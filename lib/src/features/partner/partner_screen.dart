@@ -29,6 +29,7 @@ import '../../data/destination_store.dart';
 import '../../data/device_access.dart';
 import '../../data/geo_service.dart';
 import '../../data/models.dart';
+import '../../data/waze_route_eta.dart';
 import '../../data/obd/obd_session.dart';
 import '../../data/my_ride_repository.dart' show favouriteRiderIdsProvider, serviceDispatchConfigsProvider;
 import '../../data/partner_doc_check.dart';
@@ -349,6 +350,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     });
     if (next != null) {
       _alertSeen.add(next);
+      _prefetchWazeEta(open.where((r) => r.id == next).firstOrNull);
       unawaited(HapticFeedback.heavyImpact());
       unawaited(SystemSound.play(SystemSoundType.alert));
       _ringAlert();
@@ -370,10 +372,22 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
 
   void _stopAlertSound() => unawaited(_alertSound.stop());
 
+  /// Start the Waze "To pickup" ETA fetch in the background the moment a request
+  /// is spotlit or tapped — before the request sheet is built — so the chip
+  /// reads it from the cache (does nothing unless an admin turned it on, 0450).
+  void _prefetchWazeEta(RideRequest? r) {
+    final me = _me;
+    if (r == null || me == null) return;
+    final lat = r.pickupLat, lng = r.pickupLng;
+    if (lat == null || lng == null) return;
+    ref.read(wazeRouteEtaProvider).prefetch(r.id, me, LatLng(lat, lng));
+  }
+
   /// A request on the queue tapped: it comes up in the request sheet
   /// (inDrive's), with a fresh countdown, as a new one would.
   void _openRequest(RideRequest r) {
     if (_accepting != null) return;
+    _prefetchWazeEta(r);
     _stopAlertSound();
     _alertSeen.add(r.id);
     setState(() {

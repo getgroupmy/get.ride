@@ -9,6 +9,7 @@ import 'screens/messaging_screen.dart';
 import 'screens/ride_display_screen.dart';
 import 'screens/scheduling_surcharge_screen.dart';
 import 'screens/dispatch_ladder_screen.dart';
+import 'screens/waze_route_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/dispatch/admin_dispatch_screen.dart';
 import 'screens/documents_screen.dart';
@@ -64,6 +65,7 @@ final adminRoute = ShellRoute(
     GoRoute(path: '/admin/commission', builder: (_, _) => const AdminCommissionScreen()),
     GoRoute(path: '/admin/ride-display', builder: (_, _) => const AdminRideDisplayScreen()),
     GoRoute(path: '/admin/scheduling-surcharge', builder: (_, _) => const AdminSchedulingSurchargeScreen()),
+    GoRoute(path: '/admin/waze-route', builder: (_, _) => const AdminWazeRouteScreen()),
     GoRoute(path: '/admin/dispatch-ladder', builder: (_, _) => const AdminDispatchLadderScreen()),
     GoRoute(path: '/admin/fare-tariffs', builder: (_, _) => const AdminFareTariffsScreen()),
     GoRoute(path: '/admin/messaging', builder: (_, _) => const AdminMessagingScreen()),

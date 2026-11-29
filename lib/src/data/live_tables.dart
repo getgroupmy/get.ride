@@ -31,6 +31,8 @@ const liveSettingTables = <String>[
   // Per-service / per-region advance-booking surcharge overrides (0415).
   'scheduling_surcharge_rates',
   'dispatch_ladder_rules',
+  // Waze WebView route source: per-region driver "To pickup" ETA switch (0450).
+  'waze_route_rules',
   'airport_areas',
   'multi_gate',
   // Place types: each Multi-Gate place's icon and colour (0264).
