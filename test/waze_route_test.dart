@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_ride/src/core/commission.dart' show Geo;
 import 'package:get_ride/src/core/waze_route.dart';
 
 void main() {
@@ -76,6 +77,56 @@ void main() {
       expect(WazeRouteSettings.fromMap(s.toMap()), isA<WazeRouteSettings>()
           .having((x) => x.driverPickupEta, 'on', true)
           .having((x) => x.timeoutSeconds, 'timeout', 6));
+    });
+  });
+
+  group('resolveWazeRouteRule / resolveWazeRouteSettings', () {
+    const my = Geo(country: 'Malaysia', state: 'Selangor', city: 'Kajang', suburb: 'Sungai Chua');
+    const master = WazeRouteRule(level: 'master', driverPickupEta: true, timeoutSeconds: 5);
+    const country = WazeRouteRule(level: 'country', country: 'Malaysia', driverPickupEta: true, timeoutSeconds: 4);
+    const state = WazeRouteRule(
+        level: 'state', country: 'Malaysia', state: 'Selangor', driverPickupEta: true, timeoutSeconds: 6);
+
+    test('master applies everywhere', () {
+      expect(resolveWazeRouteRule([master], geo: my)?.level, 'master');
+      expect(resolveWazeRouteRule([master], geo: const Geo(country: 'Thailand'))?.level, 'master');
+    });
+
+    test('the narrowest matching region wins', () {
+      expect(resolveWazeRouteRule([master, country, state], geo: my)?.timeoutSeconds, 6);
+      expect(resolveWazeRouteRule([master, country], geo: my)?.timeoutSeconds, 4);
+      // Outside Selangor the state row drops out; the country row still applies.
+      expect(resolveWazeRouteRule([country, state], geo: const Geo(country: 'Malaysia', state: 'Penang'))?.level,
+          'country');
+    });
+
+    test('no match → null rule and the default (off) settings', () {
+      expect(resolveWazeRouteRule([country], geo: const Geo(country: 'Singapore')), isNull);
+      expect(resolveWazeRouteSettings([country], geo: const Geo(country: 'Singapore')).driverPickupEta, isFalse);
+      expect(resolveWazeRouteSettings(const [], geo: my).timeoutSeconds, 3);
+    });
+
+    test('inactive rows are ignored', () {
+      const off = WazeRouteRule(level: 'master', driverPickupEta: true, active: false);
+      expect(resolveWazeRouteRule([off], geo: my), isNull);
+    });
+
+    test('resolveWazeRouteSettings returns the matched settings', () {
+      final s = resolveWazeRouteSettings([master, state], geo: my);
+      expect([s.driverPickupEta, s.timeoutSeconds], [true, 6]);
+    });
+
+    test('fromRow maps the columns and clamps the timeout', () {
+      final r = WazeRouteRule.fromRow({
+        'level': 'country',
+        'country': 'Malaysia',
+        'driver_pickup_eta': true,
+        'timeout_seconds': 99,
+        'active': true,
+        'priority': 2,
+      });
+      expect([r.level, r.country, r.driverPickupEta, r.timeoutSeconds, r.priority],
+          ['country', 'Malaysia', true, 10, 2]);
     });
   });
 }

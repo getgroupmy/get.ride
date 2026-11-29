@@ -7,6 +7,9 @@ library;
 
 import 'dart:convert';
 
+import 'commission.dart' show Geo;
+import 'ride_bidding.dart' show placeNameMatches;
+
 /// A distance (km) and driving time (whole minutes) read off Waze.
 class WazeEstimate {
   const WazeEstimate({required this.km, required this.minutes});
@@ -129,3 +132,118 @@ class WazeRouteSettings {
 
   Map<String, dynamic> toMap() => {'driverPickupEta': driverPickupEta, 'timeoutSeconds': timeoutSeconds};
 }
+
+/// A per-region Waze-route rule (migration 0450): for one region scope (master /
+/// country / state / city / suburb), whether the driver "To pickup" ETA is read
+/// from Waze there, and the timeout. Resolved narrowest-first like a commission
+/// rate (core/commission.dart) and the scheduling surcharge
+/// (scheduling_surcharge.dart). With no matching row the app keeps the current
+/// flow, so the table is purely additive.
+class WazeRouteRule {
+  const WazeRouteRule({
+    required this.level,
+    this.driverPickupEta = false,
+    this.timeoutSeconds = 3,
+    this.active = true,
+    this.country,
+    this.state,
+    this.city,
+    this.suburb,
+    this.id,
+    this.priority = 0,
+    this.updatedAt,
+  });
+
+  factory WazeRouteRule.fromRow(Map<String, dynamic> r) => WazeRouteRule(
+        level: r['level'] as String,
+        driverPickupEta: r['driver_pickup_eta'] == true,
+        timeoutSeconds: WazeRouteSettings._clampTimeout(r['timeout_seconds']),
+        active: r['active'] != false,
+        country: r['country'] as String?,
+        state: r['state'] as String?,
+        city: r['city'] as String?,
+        suburb: r['suburb'] as String?,
+        id: r['id'] as String?,
+        priority: (r['priority'] as num?)?.toInt() ?? 0,
+        updatedAt: DateTime.tryParse('${r['updated_at'] ?? ''}'),
+      );
+
+  final String level;
+  final bool driverPickupEta;
+  final int timeoutSeconds;
+  final bool active;
+  final String? country, state, city, suburb, id;
+  final int priority;
+  final DateTime? updatedAt;
+
+  /// This rule's settings as the device runs them.
+  WazeRouteSettings get settings =>
+      WazeRouteSettings(driverPickupEta: driverPickupEta, timeoutSeconds: timeoutSeconds);
+}
+
+String? _norm(String? v) {
+  final t = (v ?? '').trim();
+  return t.isEmpty ? null : t;
+}
+
+bool _place(String? rule, String? here) {
+  final r = _norm(rule), p = _norm(here);
+  return r != null && p != null && (r.toLowerCase() == p.toLowerCase() || placeNameMatches(r, p));
+}
+
+bool _parent(String? rule, String? here) => _norm(rule) == null || _norm(here) == null || _place(rule, here);
+
+const _rank = {'suburb': 5, 'city': 4, 'state': 3, 'country': 2, 'master': 1};
+
+bool _regionApplies(WazeRouteRule r, Geo g) => switch (r.level) {
+      'suburb' => _place(r.suburb, g.suburb) && _parent(r.city, g.city) && _parent(r.state, g.state) &&
+          _parent(r.country, g.country),
+      'city' => _place(r.city, g.city) && _parent(r.state, g.state) && _parent(r.country, g.country),
+      'state' => _place(r.state, g.state) && _parent(r.country, g.country),
+      'country' => _place(r.country, g.country),
+      'master' => true,
+      _ => false,
+    };
+
+int _named(WazeRouteRule r) => [r.country, r.state, r.city].where((v) => v != null).length;
+
+/// The Waze-route rule that applies in [geo], narrowest-first; null when none
+/// matches (the caller then keeps the current flow). Mirrors
+/// resolveSchedulingSurchargeRule.
+WazeRouteRule? resolveWazeRouteRule(List<WazeRouteRule> rules, {Geo geo = const Geo()}) {
+  final hits = rules.where((r) => r.active && _regionApplies(r, geo)).toList()
+    ..sort((a, b) {
+      int by(int x, int y) => y.compareTo(x);
+      return [
+        by(_rank[a.level] ?? 0, _rank[b.level] ?? 0),
+        by(a.priority, b.priority),
+        by(_named(a), _named(b)),
+        (b.updatedAt ?? DateTime(0)).compareTo(a.updatedAt ?? DateTime(0)),
+        (a.id ?? '').compareTo(b.id ?? ''),
+      ].firstWhere((v) => v != 0, orElse: () => 0);
+    });
+  return hits.firstOrNull;
+}
+
+/// The Waze-route settings the device runs in [geo]: the matching rule's
+/// settings, else the default (off, so the current flow is kept).
+WazeRouteSettings resolveWazeRouteSettings(List<WazeRouteRule> rules, {Geo geo = const Geo()}) =>
+    resolveWazeRouteRule(rules, geo: geo)?.settings ?? const WazeRouteSettings();
+
+/// Which geography fields a level needs (mirrors commission's `requiredScope`).
+List<String> wazeRouteRequiredScope(String level) => switch (level) {
+      'country' => ['country'],
+      'state' => ['country', 'state'],
+      'city' => ['country', 'state', 'city'],
+      'suburb' => ['country', 'state', 'city', 'suburb'],
+      _ => const [],
+    };
+
+/// The scope in words: "Everywhere", or "Kajang, Selangor, Malaysia".
+String wazeRouteScopeLabel(Map<String, dynamic> r) => switch (r['level']) {
+      'master' => 'Everywhere',
+      _ => [r['suburb'], r['city'], r['state'], r['country']]
+          .whereType<String>()
+          .where((s) => s.trim().isNotEmpty)
+          .join(', '),
+    };

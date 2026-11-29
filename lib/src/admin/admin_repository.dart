@@ -596,6 +596,26 @@ class AdminRepository {
   Future<void> setSchedulingSurchargeRateActive(String id, bool active) =>
       _updateOne('scheduling_surcharge_rates', id, {'active': active, 'updated_at': _now});
 
+  // ---- Waze route rules (0450) ---------------------------------------------
+
+  /// Per-region Waze driver-ETA rows, newest first.
+  Future<List<Map<String, dynamic>>> wazeRouteRules() async => List<Map<String, dynamic>>.from(
+        await _db.from('waze_route_rules').select().order('updated_at', ascending: false),
+      );
+
+  Future<void> saveWazeRouteRule(Map<String, dynamic> row) {
+    final data = {...row, 'updated_at': _now};
+    return row['id'] == null
+        ? _db.from('waze_route_rules').insert(data..remove('id'))
+        : _updateOne('waze_route_rules', row['id'] as String, data);
+  }
+
+  Future<void> deleteWazeRouteRule(String id) => _db.from('waze_route_rules').delete().eq('id', id);
+
+  /// Turns one rule on or off without touching the rest of it.
+  Future<void> setWazeRouteRuleActive(String id, bool active) =>
+      _updateOne('waze_route_rules', id, {'active': active, 'updated_at': _now});
+
   // ---- Staged dispatch ladder rules (0417) ---------------------------------
 
   /// Per-service / per-region dispatch-ladder rows, newest first.
