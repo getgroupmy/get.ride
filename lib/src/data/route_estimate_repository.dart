@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/fare_timing.dart';
 import '../core/route_estimate.dart';
+import '../core/waze_booking_fare.dart';
 import '../providers.dart';
 import 'function_region.dart';
 import 'route_eta.dart';
@@ -83,6 +84,39 @@ class RouteEstimateRepository {
       return null;
     }
   }
+
+  /// The server's booking fare for a device-read Waze distance
+  /// (`ride_waze_booking_fare`, migration 0451): the device sends the distance,
+  /// time and the quote it is already showing; the server bounds the distance
+  /// against its own straight-line measure, prices it on its own tariff, and
+  /// never returns more than the quote. Null when the RPC can't be reached; a
+  /// [WazeBookingFare] with `ok:false` (and a reason) when the region is off,
+  /// the distance is out of band, or it would cost more than the quote — the
+  /// caller then keeps the current fare.
+  Future<WazeBookingFare?> wazeBookingFare({
+    required String service,
+    required LatLng pickup,
+    required LatLng drop,
+    required double distanceKm,
+    required double durationMin,
+    required double quote,
+  }) async {
+    try {
+      final res = await _db.rpc('ride_waze_booking_fare', params: {
+        'p_service': service,
+        'p_pickup_lat': pickup.latitude,
+        'p_pickup_lng': pickup.longitude,
+        'p_drop_lat': drop.latitude,
+        'p_drop_lng': drop.longitude,
+        'p_distance_km': distanceKm,
+        'p_duration_min': durationMin,
+        'p_quote': quote,
+      });
+      return parseWazeBookingFare(res);
+    } catch (_) {
+      return null;
+    }
+  }
 }
 
 /// Apple Maps' answer on the phone as an estimate (provider `apple_device`,
@@ -92,6 +126,19 @@ RouteEstimate deviceAppleEstimate(double km, double minutes, int stops) => Route
       durationMin: minutes.ceilToDouble(),
       summary: 'Apple Maps on the iPhone',
       provider: 'apple_device',
+      stops: stops,
+    );
+
+/// A Waze reading taken by the hidden WebView on the rider's own device
+/// (provider `waze_device`, shown as "Waze" with a green source icon). The
+/// distance and time are the device's; the fare is priced and bounded by the
+/// server ([RouteEstimateRepository.wazeBookingFare]), so the client never
+/// bills this distance itself.
+RouteEstimate deviceWazeEstimate(double km, double minutes, int stops) => RouteEstimate(
+      distanceKm: (km * 10).round() / 10,
+      durationMin: minutes.ceilToDouble(),
+      summary: 'Waze on this device',
+      provider: 'waze_device',
       stops: stops,
     );
 

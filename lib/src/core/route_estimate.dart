@@ -86,13 +86,19 @@ enum EstimateSource {
   /// "gmap", "apple", "osrm", or an AI provider's id (and an older proxy's estimate, which
   /// names an AI provider or nothing).
   static EstimateSource of(RouteEstimate e) => switch (e.provider) {
-        'waze' => EstimateSource.waze,
+        'waze' || 'waze_device' => EstimateSource.waze,
         'gmap' => EstimateSource.gmap,
         'apple' || 'apple_device' => EstimateSource.apple,
         'osrm' => EstimateSource.road,
         _ => EstimateSource.ai,
       };
 }
+
+/// Whether an estimate is the in-app Waze reading taken on the rider's own
+/// device (provider `waze_device`, migration 0451) rather than a server-sourced
+/// Waze estimate. The confirm screen shows this one's source icon in green, to
+/// mark that the distance was read on the device and priced by the server.
+bool wazeFromDevice(RouteEstimate? e) => e?.provider == 'waze_device';
 
 class RouteEstimate {
   const RouteEstimate({

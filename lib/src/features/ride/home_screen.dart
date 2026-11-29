@@ -4861,6 +4861,11 @@ class RouteBasisLine extends StatelessWidget {
         : '${formatDistance(a.distanceKm)} · ${formatDuration(a.durationMin)}'
             '${source!.withTraffic ? ' with traffic' : ' without live traffic'}';
     final chipFg = source == null || source.withTraffic ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant;
+    // The in-app Waze reading (its distance priced by the server) shows its
+    // source icon in green, to set it apart from a server-sourced estimate.
+    final sourceIconColor = wazeFromDevice(a)
+        ? (t.brightness == Brightness.dark ? const Color(0xFF66BB6A) : const Color(0xFF2E7D32))
+        : chipFg;
     final note = demandNote;
     final line = Row(children: [
       Flexible(child: Text(text, key: const ValueKey('route-basis'), style: t.textTheme.bodyMedium)),
@@ -4901,7 +4906,7 @@ class RouteBasisLine extends StatelessWidget {
                         },
                         key: ValueKey('route-source-${source.name}'),
                         size: 14,
-                        color: chipFg,
+                        color: sourceIconColor,
                       ),
                       const SizedBox(width: 3),
                       Text(source.label, style: t.textTheme.labelSmall?.copyWith(color: chipFg, fontWeight: FontWeight.w700)),
