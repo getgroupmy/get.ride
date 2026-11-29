@@ -113,6 +113,33 @@ Platform notes: render **offscreen** (zero-size / behind content), not truly
 backgrounded; iOS throttles hidden webviews; requires network + (Point 2)
 location permission; degrade cleanly with no connectivity.
 
+## 6a. Keep the WebView as light as possible
+
+It never renders anything a person sees, so strip it to the data path — it should
+cost no more than a background network call:
+
+- **Read the routing JSON; don't render the map.** The win is catching Waze's own
+  route XHR/fetch response (`routingRequest` — distance + time) and stopping: no
+  tiles, no paint. If the number is only in the DOM, still block everything below.
+- **Block every non-essential resource** (images, CSS, fonts, media, analytics,
+  trackers) at request time — load only the HTML + the JS that fires the route
+  call. `flutter_inappwebview` gives `contentBlockers` / `shouldInterceptRequest`
+  and `WKContentRuleList` for this; plain `webview_flutter` can't block
+  subresources, so the **package choice is part of this requirement**.
+- **Never attach it to the view tree** — 0×0 / offscreen, so no layout,
+  compositing or paint; `setLoadsImagesAutomatically(false)` on Android, a zero-
+  frame WKWebView on iOS.
+- **Everything else off** — DOM storage/IndexedDB, in-webview geolocation, zoom,
+  media autoplay, back/forward cache; an **ephemeral, non-persistent** data store
+  (iOS `WKWebsiteDataStore.nonPersistent`, Android cleared) so nothing accumulates.
+- **Stop the instant the number lands** — `stopLoading()` + dispose/`destroy()` as
+  soon as the route is captured or the timeout fires; don't wait for full page
+  load; free the native instance rather than pooling it.
+- **One at a time** — single-flight: at most one live WebView, only for the request
+  being presented, never one per incoming request.
+- **Cache the answer** per request id (and coarse driver fix) for a short TTL — the
+  lightest fetch is the one skipped on re-open. **Pause/abort when backgrounded.**
+
 ## 7. Admin control (per region, default **off**)
 
 - Resolve on the **existing region hierarchy** — `master` + country / state /
