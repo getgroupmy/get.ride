@@ -328,7 +328,7 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
               key: const ValueKey('waze-route-driver-eta'),
               contentPadding: EdgeInsets.zero,
               title: const Text('Driver — To pickup ETA'),
-              subtitle: const Text('Read the driver → pickup time and distance from Waze'),
+              subtitle: const Text('Read the driver to pickup time and distance from Waze'),
               value: _driverEta,
               onChanged: (v) => setState(() => _driverEta = v),
             ),
