@@ -1,6 +1,7 @@
 import { assertEquals } from "jsr:@std/assert@1.0.19";
 
 import {
+  extractStampAcross,
   isMyKadNumber,
   isOcrReader,
   mykadFromExtract,
@@ -144,6 +145,21 @@ Deno.test("readTypedExtract: the fields and read_by, or a short reason", () => {
   assertEquals(readTypedExtract(200, { read_by: "model", fields: {} }), { fields: {}, readBy: "model" });
   assertEquals(readTypedExtract(200, { fields: "x" }), { fields: {}, readBy: "" }, "no usable fields or read_by");
   assertEquals(readTypedExtract(503, null), { error: "GET.ocr: HTTP 503" });
+});
+
+Deno.test("extractStampAcross: true only when GET.ocr's clear_of_stamp check is present and failed", () => {
+  // The check as a list entry ({name, passed} or {name, status}).
+  assertEquals(extractStampAcross({ checks: [{ name: "clear_of_stamp", passed: false }] }), true);
+  assertEquals(extractStampAcross({ checks: [{ name: "clear_of_stamp", passed: true }] }), false, "stands clear");
+  assertEquals(extractStampAcross({ checks: [{ name: "clear_of_stamp", status: "fail" }] }), true, "status form");
+  assertEquals(extractStampAcross({ checks: [{ name: "readable", passed: false }] }), false, "a different check");
+  // The check as a keyed boolean.
+  assertEquals(extractStampAcross({ checks: { clear_of_stamp: false } }), true);
+  assertEquals(extractStampAcross({ checks: { clear_of_stamp: true } }), false);
+  // No stamp check (an older GET.ocr, or no stamp found) → not stamped.
+  assertEquals(extractStampAcross({ checks: [], checks_passed: true }), false);
+  assertEquals(extractStampAcross({ read_by: "labels", fields: { name: "AHMAD" } }), false);
+  assertEquals(extractStampAcross(null), false);
 });
 
 Deno.test("isMyKadNumber: 12 digits, dashes optional", () => {

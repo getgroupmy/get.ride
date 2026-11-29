@@ -452,6 +452,12 @@ class _IdUploadFormState extends ConsumerState<IdUploadForm> {
               _slot('Back', _back, false),
             ],
           ),
+          const SizedBox(height: 8),
+          Text(
+            'Send a clear photo — do not write, stamp or mark over the name, number or address, or it cannot be read.',
+            key: const ValueKey('id-clean-hint'),
+            style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
+          ),
           if (read != null && (read.name != null || read.ic != null)) ...[
             const SizedBox(height: 10),
             Text(

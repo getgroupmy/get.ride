@@ -56,6 +56,7 @@ import {
 } from "../_shared/id_read.ts";
 import { base64, type FaceServer } from "../_shared/face_server.ts";
 import {
+  extractStampAcross,
   handleOcrRead,
   isMyKadNumber,
   isOcrReader,
@@ -151,7 +152,10 @@ async function profileIc(userId: string): Promise<string | null> {
 // type "mykad"), or null when its reader did not follow the card or GET.ocr is
 // absent — then the text readers run. A short timeout caps GET.ocr falling back
 // to its slow model on a picture its reader can't follow.
-async function readProfileMykad(apiProviders: unknown, image: Uint8Array): Promise<MyKadRead | null> {
+async function readProfileMykad(
+  apiProviders: unknown,
+  image: Uint8Array,
+): Promise<{ read: MyKadRead } | { stamped: true } | null> {
   const server = ocrServer(apiProviders);
   if (!server) return null;
   try {
@@ -162,12 +166,20 @@ async function readProfileMykad(apiProviders: unknown, image: Uint8Array): Promi
       body: r.body,
       signal: AbortSignal.timeout(OCR_TYPED_EXTRACT_TIMEOUT_MS),
     });
-    const read = readTypedExtract(res.status, await res.json().catch(() => null));
+    const json = await res.json().catch(() => null);
+    const read = readTypedExtract(res.status, json);
     if ("error" in read) {
       console.log(`[id-read] mykad extract: ${read.error}`);
       return null;
     }
-    return mykadFromExtract(read.readBy, read.fields);
+    const mykad = mykadFromExtract(read.readBy, read.fields);
+    if (mykad) return { read: mykad };
+    // The reader followed the card but could not get the name + number; when a
+    // stamp or watermark lies across the data (GET.ocr's clear_of_stamp check
+    // failed), say so rather than guess on or fall to a text read that the same
+    // ink would also corrupt.
+    if (read.readBy === "labels" && extractStampAcross(json)) return { stamped: true };
+    return null;
   } catch (e) {
     console.log(`[id-read] mykad extract: ${e instanceof Error ? e.message : e}`);
     return null;
@@ -222,7 +234,10 @@ async function handleProfileRead(
   // not follow the card.
   if (mykadReaderOn(docReading) && isMyKadNumber(doc.ic)) {
     const mykad = await readProfileMykad(apiProviders, image);
-    if (mykad) return { body: { state: "read", ...mykad, doc_type: "mykad" }, status: 200 };
+    if (mykad && "read" in mykad) {
+      return { body: { state: "read", ...mykad.read, doc_type: "mykad" }, status: 200 };
+    }
+    if (mykad && "stamped" in mykad) return { body: { state: "not_read", reason: "stamped" }, status: 200 };
   }
 
   // get.ocr is the primary text reader; Google Vision is the fallback (0444).
@@ -380,7 +395,9 @@ Deno.serve(async (req) => {
     },
     async mykadRead(image) {
       const mykad = await readProfileMykad(await setting("api_providers"), image);
-      return mykad ? { name: mykad.name, ic: mykad.ic, passport: null, expiry: mykad.expiry } : null;
+      return mykad && "read" in mykad
+        ? { name: mykad.read.name, ic: mykad.read.ic, passport: null, expiry: mykad.read.expiry }
+        : null;
     },
   }, req.headers.get("x-push-secret"));
   return reply(result.body, result.status);
