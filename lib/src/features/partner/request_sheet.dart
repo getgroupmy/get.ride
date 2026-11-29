@@ -17,6 +17,7 @@ import '../../data/geo_service.dart';
 import '../../data/models.dart';
 import '../../data/route_eta.dart';
 import '../../data/route_estimate_repository.dart';
+import '../../data/waze_route_eta.dart';
 import '../../providers.dart';
 import '../../core/rider_rating.dart';
 import '../../data/city_ride_repository.dart';
@@ -164,6 +165,20 @@ class _RideRequestSheetState extends ConsumerState<RideRequestSheet> {
   Future<void> _loadPickupEta() async {
     final me = widget.me, a = _pickup;
     if (me == null || a == null) return;
+    // Waze first, when the admin turned it on for the pickup region (0450): a
+    // hidden WebView reads the driver → pickup distance and time. Null unless on
+    // and it answers in time — then the Apple / fare-chain / heuristic flow
+    // below, exactly as today.
+    try {
+      final waze = await ref.read(wazeRouteEtaProvider).pickupEta(widget.request.id, me, a);
+      if (!mounted) return;
+      if (waze != null) {
+        setState(() => _pickupEta = waze);
+        return;
+      }
+    } catch (_) {
+      // Any failure keeps the Apple / fare-chain / heuristic flow below.
+    }
     final apple = await routeEtaToPickup(me, a);
     if (!mounted) return;
     if (apple != null) {
