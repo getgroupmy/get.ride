@@ -2172,7 +2172,7 @@ class CalculatingFareOverlay extends StatelessWidget {
   const CalculatingFareOverlay({
     super.key,
     this.title = 'Calculating fare',
-    this.message = 'Checking live traffic and distance for the best estimate…',
+    this.message = fareStageChecking,
   });
 
   final String title;
@@ -2207,10 +2207,14 @@ class CalculatingFareOverlay extends StatelessWidget {
                         style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, fontSize: 18),
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        message,
-                        textAlign: TextAlign.center,
-                        style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant, height: 1.45),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 240),
+                        child: Text(
+                          message,
+                          key: ValueKey(message),
+                          textAlign: TextAlign.center,
+                          style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant, height: 1.45),
+                        ),
                       ),
                     ],
                   ),
@@ -2227,6 +2231,19 @@ class CalculatingFareOverlay extends StatelessWidget {
 /// What adding a stop is doing, step by step, in the "Calculating fare"
 /// box; one step after another.
 const addStopSteps = ['Calculating additional distance', 'Calculating additional fare', 'Updating route'];
+
+/// The main "Calculating fare" overlay's steps, shown one after another as a
+/// fare is worked out: the route and traffic are read (Stage 1, the real wait),
+/// then the fare is priced, then the result is shown.
+const fareStageChecking = 'Checking live traffic and distance for the best estimate…';
+const fareStageCalculating = 'Calculating your fare…';
+const fareStagePreparing = 'Preparing your fare…';
+
+/// Pricing and the final step are near-instant on a plain fare, so each is held
+/// at least this long so it is seen rather than flashing past; Stage 1 takes
+/// however long the route read takes.
+const fareStageCalcDwell = Duration(milliseconds: 420);
+const fareStagePrepareDwell = Duration(milliseconds: 360);
 
 /// The "Calculating fare" box over whatever screen is open, its title the
 /// [step] adding a stop is on. Closed with `Navigator.pop`.

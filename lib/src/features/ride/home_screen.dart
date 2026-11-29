@@ -332,6 +332,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   WazeBookingFare? _wazeFare;
   int _routeSeq = 0;
 
+  /// The step the "Calculating fare" overlay shows (confirm_parts): the route and
+  /// traffic read, then pricing, then the result.
+  final _fareStage = ValueNotifier<String>(fareStageChecking);
+
   /// A stop being added: its own steps show, then what it adds.
   bool _addingStop = false;
 
@@ -942,6 +946,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   @override
   void dispose() {
     _routeEnds.dispose();
+    _fareStage.dispose();
     _confirmBack.set(false, _leaveConfirm);
     _changes.dispose();
     _carsTick.dispose();
@@ -1213,6 +1218,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       return;
     }
     // Whether GET.ride serves the trip at all, alongside the route.
+    _fareStage.value = fareStageChecking;
     unawaited(_checkCoverage(seq, a, List.of(_stops), b));
     setState(() {
       _routing = true;
@@ -1275,6 +1281,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     if (!mounted || seq != _routeSeq) return;
     // Only an estimate through every stop prices this trip.
     final aiEst = estimateCoversStops(ai?.estimate, via.length) ? ai?.estimate : null;
+    // Stage 2: the route and traffic are in hand; the fare is priced now. On the
+    // main overlay this step is held a short moment so it reads rather than
+    // flashing past; adding a stop runs its own steps, so it is skipped there.
+    _fareStage.value = fareStageCalculating;
+    final pricedFrom = DateTime.now();
     // Point 1 (0451): when the admin turned the booking fare on for the pickup
     // region, the hidden WebView reads the pickup to drop route and the server
     // prices it, never above the quote the rider would otherwise see. Priced
@@ -1284,6 +1295,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     // route, so it turns this off too.
     final wazeFare = await _wazeBookingFare(a.point, b.point, aiEst);
     if (!mounted || seq != _routeSeq) return;
+    if (!_addingStop) {
+      final shown = DateTime.now().difference(pricedFrom);
+      if (shown < fareStageCalcDwell) {
+        await Future<void>.delayed(fareStageCalcDwell - shown);
+        if (!mounted || seq != _routeSeq) return;
+      }
+      // Stage 3: the fare is ready; a brief beat before it is shown.
+      _fareStage.value = fareStagePreparing;
+      await Future<void>.delayed(fareStagePrepareDwell);
+      if (!mounted || seq != _routeSeq) return;
+    }
     setState(() {
       _wazeFare = wazeFare;
       _ai = wazeFare != null
@@ -4443,7 +4465,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     Widget calculating(Widget body) => Stack(children: [
           Positioned.fill(child: body),
           // Adding a stop shows its own steps instead.
-          if (confirming && _routing && !_addingStop) const Positioned.fill(child: CalculatingFareOverlay()),
+          if (confirming && _routing && !_addingStop)
+            Positioned.fill(
+              child: ValueListenableBuilder<String>(
+                valueListenable: _fareStage,
+                builder: (_, message, _) => CalculatingFareOverlay(message: message),
+              ),
+            ),
         ]);
     if (wide) {
       // On a foldable held open as a book, line the panel/map divide up with
