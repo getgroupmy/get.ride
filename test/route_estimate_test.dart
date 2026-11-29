@@ -94,4 +94,17 @@ void main() {
     expect(estimateCoversStops(through, 1), isFalse);
     expect(estimateCoversStops(null, 0), isFalse);
   });
+
+  test('the in-app Waze reading is a Waze source, flagged as from the device', () {
+    const device = RouteEstimate(distanceKm: 6.2, durationMin: 14, provider: 'waze_device');
+    const server = RouteEstimate(distanceKm: 6.2, durationMin: 14, provider: 'waze');
+    // Both show the Waze icon on the chip...
+    expect(EstimateSource.of(device), EstimateSource.waze);
+    expect(EstimateSource.of(server), EstimateSource.waze);
+    // ...but only the device reading is flagged, so its icon shows in green.
+    expect(wazeFromDevice(device), isTrue);
+    expect(wazeFromDevice(server), isFalse);
+    expect(wazeFromDevice(const RouteEstimate(distanceKm: 1, durationMin: 1, provider: 'apple_device')), isFalse);
+    expect(wazeFromDevice(null), isFalse);
+  });
 }

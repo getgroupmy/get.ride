@@ -72,10 +72,19 @@ void main() {
       expect(WazeRouteSettings.fromMap({'timeout': '4'}).timeoutSeconds, 4);
     });
 
+    test('bookingFare defaults off and reads either key spelling', () {
+      expect(const WazeRouteSettings().bookingFare, isFalse);
+      expect(WazeRouteSettings.fromMap({'bookingFare': true}).bookingFare, isTrue);
+      expect(WazeRouteSettings.fromMap({'booking_fare': true}).bookingFare, isTrue);
+      // The driver-ETA flag does not turn the fare on.
+      expect(WazeRouteSettings.fromMap({'driver_pickup_eta': true}).bookingFare, isFalse);
+    });
+
     test('round-trips through its map', () {
-      const s = WazeRouteSettings(driverPickupEta: true, timeoutSeconds: 6);
+      const s = WazeRouteSettings(driverPickupEta: true, bookingFare: true, timeoutSeconds: 6);
       expect(WazeRouteSettings.fromMap(s.toMap()), isA<WazeRouteSettings>()
           .having((x) => x.driverPickupEta, 'on', true)
+          .having((x) => x.bookingFare, 'fare', true)
           .having((x) => x.timeoutSeconds, 'timeout', 6));
     });
   });
@@ -127,6 +136,26 @@ void main() {
       });
       expect([r.level, r.country, r.driverPickupEta, r.timeoutSeconds, r.priority],
           ['country', 'Malaysia', true, 10, 2]);
+      // The booking fare defaults off and the bound K to 2.0 when the row omits them.
+      expect([r.bookingFare, r.fareBoundK], [false, 2.0]);
+    });
+
+    test('fromRow reads the booking fare and clamps the bound K to 1.2–5', () {
+      final on = WazeRouteRule.fromRow({'level': 'master', 'booking_fare': true, 'fare_bound_k': 7});
+      expect([on.bookingFare, on.fareBoundK], [true, 5.0], reason: '7 clamps down to 5');
+      final tight = WazeRouteRule.fromRow({'level': 'master', 'fare_bound_k': 0.5});
+      expect([tight.bookingFare, tight.fareBoundK], [false, 1.2], reason: '0.5 clamps up to 1.2');
+      final str = WazeRouteRule.fromRow({'level': 'master', 'fare_bound_k': '2.5'});
+      expect(str.fareBoundK, 2.5, reason: 'a stringy number is read');
+    });
+
+    test('settings carry the booking-fare flag to the device', () {
+      const rule = WazeRouteRule(level: 'master', bookingFare: true, fareBoundK: 2.5);
+      expect(rule.settings.bookingFare, isTrue);
+      expect(resolveWazeRouteSettings([rule], geo: const Geo(country: 'Malaysia')).bookingFare, isTrue);
+      // A rule with only the driver ETA leaves the fare off on the device.
+      const etaOnly = WazeRouteRule(level: 'master', driverPickupEta: true);
+      expect(resolveWazeRouteSettings([etaOnly], geo: const Geo()).bookingFare, isFalse);
     });
   });
 }

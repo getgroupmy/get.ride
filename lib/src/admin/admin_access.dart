@@ -107,7 +107,7 @@ final adminModules = <String, AdminModule>{
       const AdminModule('scheduling-surcharge', 'Advance-booking surcharge', ['admin-settings-scheduling-surcharge']),
   'dispatch-ladder':
       const AdminModule('dispatch-ladder', 'Dispatch ladder', ['admin-settings-dispatch-ladder']),
-  'waze-route': const AdminModule('waze-route', 'Waze route (driver ETA)', ['admin-settings-waze-route']),
+  'waze-route': const AdminModule('waze-route', 'Waze route source', ['admin-settings-waze-route']),
   'fare-tariffs': const AdminModule('fare-tariffs', 'Fare tariffs', ['admin-settings-fare-tariffs']),
   'messaging': const AdminModule('messaging', 'SMS / WhatsApp', ['admin-settings-messaging']),
   // Order dispatch (0251): the console, stands, groups and fleets, IDs.

@@ -105,11 +105,16 @@ WazeEstimate? _fromText(String s) {
 /// device runs them. Off by default; the timeout is the wait before the current
 /// estimate takes over, clamped to a sane 2–10 s.
 class WazeRouteSettings {
-  const WazeRouteSettings({this.driverPickupEta = false, this.timeoutSeconds = 3});
+  const WazeRouteSettings({this.driverPickupEta = false, this.bookingFare = false, this.timeoutSeconds = 3});
 
-  /// Point 2: read the driver → pickup ETA from Waze. (Point 1, the booking
-  /// fare, is a separate flag added when the server fare guard ships.)
+  /// Point 2: read the driver-to-pickup ETA from Waze.
   final bool driverPickupEta;
+
+  /// Point 1 (migration 0451): price the rider's booking fare on the Waze
+  /// distance read on their own device, server-validated. The device reads this
+  /// to decide whether to run the hidden WebView at all; the distance bound and
+  /// the pricing stay on the server.
+  final bool bookingFare;
 
   /// Seconds to wait for Waze before falling back.
   final int timeoutSeconds;
@@ -122,27 +127,37 @@ class WazeRouteSettings {
   }
 
   /// From a stored settings map (tolerant of a few key spellings). Defaults —
-  /// off, 3 s — stand for a missing or unreadable value, so an older database
-  /// just keeps the current estimate.
+  /// both off, 3 s — stand for a missing or unreadable value, so an older
+  /// database just keeps the current flow.
   factory WazeRouteSettings.fromMap(Map<String, dynamic>? m) {
     if (m == null) return const WazeRouteSettings();
-    final on = m['driverPickupEta'] == true || m['driver_pickup_eta'] == true || m['driverEta'] == true;
-    return WazeRouteSettings(driverPickupEta: on, timeoutSeconds: _clampTimeout(m['timeoutSeconds'] ?? m['timeout_s'] ?? m['timeout']));
+    final eta = m['driverPickupEta'] == true || m['driver_pickup_eta'] == true || m['driverEta'] == true;
+    final fare = m['bookingFare'] == true || m['booking_fare'] == true;
+    return WazeRouteSettings(
+      driverPickupEta: eta,
+      bookingFare: fare,
+      timeoutSeconds: _clampTimeout(m['timeoutSeconds'] ?? m['timeout_s'] ?? m['timeout']),
+    );
   }
 
-  Map<String, dynamic> toMap() => {'driverPickupEta': driverPickupEta, 'timeoutSeconds': timeoutSeconds};
+  Map<String, dynamic> toMap() =>
+      {'driverPickupEta': driverPickupEta, 'bookingFare': bookingFare, 'timeoutSeconds': timeoutSeconds};
 }
 
-/// A per-region Waze-route rule (migration 0450): for one region scope (master /
-/// country / state / city / suburb), whether the driver "To pickup" ETA is read
-/// from Waze there, and the timeout. Resolved narrowest-first like a commission
-/// rate (core/commission.dart) and the scheduling surcharge
+/// A per-region Waze-route rule (migration 0450; 0451 adds the booking fare):
+/// for one region scope (master / country / state / city / suburb), whether the
+/// driver "To pickup" ETA is read from Waze there, whether the rider booking
+/// fare is priced on the device's Waze distance, the fare distance bound K, and
+/// the timeout. Resolved narrowest-first like a commission rate
+/// (core/commission.dart) and the scheduling surcharge
 /// (scheduling_surcharge.dart). With no matching row the app keeps the current
 /// flow, so the table is purely additive.
 class WazeRouteRule {
   const WazeRouteRule({
     required this.level,
     this.driverPickupEta = false,
+    this.bookingFare = false,
+    this.fareBoundK = 2.0,
     this.timeoutSeconds = 3,
     this.active = true,
     this.country,
@@ -157,6 +172,8 @@ class WazeRouteRule {
   factory WazeRouteRule.fromRow(Map<String, dynamic> r) => WazeRouteRule(
         level: r['level'] as String,
         driverPickupEta: r['driver_pickup_eta'] == true,
+        bookingFare: r['booking_fare'] == true,
+        fareBoundK: _clampFareBoundK(r['fare_bound_k']),
         timeoutSeconds: WazeRouteSettings._clampTimeout(r['timeout_seconds']),
         active: r['active'] != false,
         country: r['country'] as String?,
@@ -170,6 +187,8 @@ class WazeRouteRule {
 
   final String level;
   final bool driverPickupEta;
+  final bool bookingFare;
+  final double fareBoundK;
   final int timeoutSeconds;
   final bool active;
   final String? country, state, city, suburb, id;
@@ -177,8 +196,16 @@ class WazeRouteRule {
   final DateTime? updatedAt;
 
   /// This rule's settings as the device runs them.
-  WazeRouteSettings get settings =>
-      WazeRouteSettings(driverPickupEta: driverPickupEta, timeoutSeconds: timeoutSeconds);
+  WazeRouteSettings get settings => WazeRouteSettings(
+      driverPickupEta: driverPickupEta, bookingFare: bookingFare, timeoutSeconds: timeoutSeconds);
+}
+
+/// The fare bound K as the database constrains it (reject a Waze distance beyond
+/// straight-line x K; the DB allows 1.2–5), defaulting to 2.0 for a missing or
+/// out-of-range value.
+double _clampFareBoundK(Object? v) {
+  final d = v is num ? v.toDouble() : (v is String ? double.tryParse(v.trim()) : null);
+  return (d ?? 2.0).clamp(1.2, 5.0);
 }
 
 String? _norm(String? v) {

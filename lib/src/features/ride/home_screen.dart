@@ -113,6 +113,7 @@ import '../../core/permission_ask.dart';
 import '../permissions/permission_actions.dart' show askPermission;
 import '../../data/models.dart';
 import '../../data/route_estimate_repository.dart';
+import '../../data/waze_booking_fare_service.dart';
 import '../../data/ride_pet_repository.dart' show petConfigProvider;
 import '../../data/ride_draft_store.dart';
 import '../../data/ride_option_providers.dart';
@@ -325,6 +326,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   final List<Place> _stops = [];
   RouteInfo? _route;
   RouteEstimate? _ai;
+  // Point 1 (0451): the server's Waze-device fare for this route, when the admin
+  // turned the booking fare on for the pickup region and the hidden WebView +
+  // server priced one within the quote. Null keeps the current fare.
+  WazeBookingFare? _wazeFare;
   int _routeSeq = 0;
 
   /// A stop being added: its own steps show, then what it adds.
@@ -1212,6 +1217,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     setState(() {
       _routing = true;
       _ai = null;
+      _wazeFare = null;
     });
     // The map route draws the line; the AI's traffic-aware estimate, when
     // there is one, is what the fare is priced on (Expo ride-confirm). A
@@ -1267,9 +1273,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       ai = null;
     }
     if (!mounted || seq != _routeSeq) return;
+    // Only an estimate through every stop prices this trip.
+    final aiEst = estimateCoversStops(ai?.estimate, via.length) ? ai?.estimate : null;
+    // Point 1 (0451): when the admin turned the booking fare on for the pickup
+    // region, the hidden WebView reads the pickup to drop route and the server
+    // prices it, never above the quote the rider would otherwise see. Priced
+    // here, inside the fare window, so the shown fare never changes a moment
+    // later. Off / Waze slow / out of band / over the quote: null, and the
+    // client fare stands, exactly as today. "Turn off AI fare" keeps the plain
+    // route, so it turns this off too.
+    final wazeFare = await _wazeBookingFare(a.point, b.point, aiEst);
+    if (!mounted || seq != _routeSeq) return;
     setState(() {
-      // Only an estimate through every stop prices this trip.
-      _ai = estimateCoversStops(ai?.estimate, via.length) ? ai?.estimate : null;
+      _wazeFare = wazeFare;
+      _ai = wazeFare != null
+          ? deviceWazeEstimate(wazeFare.distanceKm ?? aiEst?.distanceKm ?? 0,
+              wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length)
+          : aiEst;
       _routing = false;
     });
     if (ai != null && ai.unavailable && mounted) {
@@ -1282,6 +1302,33 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
           actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
         ),
       ));
+    }
+  }
+
+  /// The server's Waze-device booking fare for the selected service, when the
+  /// region's booking-fare switch is on (migration 0451); null to keep the
+  /// current fare. The quote is the base route fare the rider would otherwise
+  /// see, which the server never exceeds. Runs the hidden WebView, so it is
+  /// awaited inside the fare window only when the switch is on.
+  Future<WazeBookingFare?> _wazeBookingFare(LatLng pickup, LatLng drop, RouteEstimate? aiEst) async {
+    if (_rideDisplay.aiFareOff) return null;
+    final r = _route;
+    if (r == null) return null;
+    final basis = fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: aiEst);
+    final quote = quoteFare(_tariffFor(_service), basis.distanceKm, basis.durationMin,
+            multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
+        .fare;
+    final a = _pickupArea;
+    try {
+      return await ref.read(wazeBookingFareServiceProvider).fare(
+            service: _service.name,
+            pickup: pickup,
+            drop: drop,
+            quote: quote,
+            pickupGeo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb),
+          );
+    } catch (_) {
+      return null;
     }
   }
 
@@ -1627,10 +1674,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// [s]'s fare on the AI's traffic-aware basis, before the options' charges.
   double _routeFareFor(RideService s) {
     final b = _basis;
-    return b == null
-        ? 0
-        : quoteFare(_tariffFor(s), b.distanceKm, b.durationMin, multiplier: s.multiplier, rates: s.rates, fallbackCurrency: AppConfig.currency)
-            .fare;
+    if (b == null) return 0;
+    // Point 1 (0451): the server's Waze-device fare wins for the selected
+    // service — already bounded and capped at the quote; the options and
+    // surcharges stack on top the same way. Null keeps the client tariff.
+    final waze = _wazeFare;
+    if (waze != null && waze.usable && s.name == _service.name) return waze.fare!;
+    return quoteFare(_tariffFor(s), b.distanceKm, b.durationMin, multiplier: s.multiplier, rates: s.rates, fallbackCurrency: AppConfig.currency)
+        .fare;
   }
 
   /// Ride Options at the pickup (Admin → Display Settings → Ride Options →
@@ -4861,6 +4912,11 @@ class RouteBasisLine extends StatelessWidget {
         : '${formatDistance(a.distanceKm)} · ${formatDuration(a.durationMin)}'
             '${source!.withTraffic ? ' with traffic' : ' without live traffic'}';
     final chipFg = source == null || source.withTraffic ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant;
+    // The in-app Waze reading (its distance priced by the server) shows its
+    // source icon in green, to set it apart from a server-sourced estimate.
+    final sourceIconColor = wazeFromDevice(a)
+        ? (t.brightness == Brightness.dark ? const Color(0xFF66BB6A) : const Color(0xFF2E7D32))
+        : chipFg;
     final note = demandNote;
     final line = Row(children: [
       Flexible(child: Text(text, key: const ValueKey('route-basis'), style: t.textTheme.bodyMedium)),
@@ -4901,7 +4957,7 @@ class RouteBasisLine extends StatelessWidget {
                         },
                         key: ValueKey('route-source-${source.name}'),
                         size: 14,
-                        color: chipFg,
+                        color: sourceIconColor,
                       ),
                       const SizedBox(width: 3),
                       Text(source.label, style: t.textTheme.labelSmall?.copyWith(color: chipFg, fontWeight: FontWeight.w700)),

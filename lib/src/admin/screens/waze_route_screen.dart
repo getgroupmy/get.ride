@@ -30,11 +30,24 @@ String wazeRouteLevelLabel(Object? level) => switch ('$level') {
       final l => '${l[0].toUpperCase()}${l.substring(1)}',
     };
 
-/// The rule in words: "Driver ETA on · 4s wait", or "Driver ETA off".
+/// The rule in words: the features that are on, each with its key setting — e.g.
+/// "Driver ETA · 4s wait · Rider fare · max 2x", or "Off" when neither is on.
 String wazeRouteSummaryLabel(Map<String, dynamic> r) {
-  if (r['driver_pickup_eta'] != true) return 'Driver ETA off';
-  final t = (r['timeout_seconds'] as num?)?.toInt() ?? 3;
-  return 'Driver ETA on · ${t}s wait';
+  final parts = <String>[];
+  if (r['driver_pickup_eta'] == true) {
+    final t = (r['timeout_seconds'] as num?)?.toInt() ?? 3;
+    parts.add('Driver ETA · ${t}s wait');
+  }
+  if (r['booking_fare'] == true) {
+    parts.add('Rider fare · max ${wazeFareBoundLabel(r['fare_bound_k'])}');
+  }
+  return parts.isEmpty ? 'Off' : parts.join(' · ');
+}
+
+/// The fare distance bound K as a short label: 2.0 → "2x", 2.5 → "2.5x".
+String wazeFareBoundLabel(Object? k) {
+  final d = (k is num ? k.toDouble() : (k is String ? double.tryParse(k.trim()) : null)) ?? 2.0;
+  return d == d.roundToDouble() ? '${d.toInt()}x' : '${d}x';
 }
 
 class AdminWazeRouteScreen extends ConsumerWidget {
@@ -59,7 +72,7 @@ class AdminWazeRouteScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final canEdit = ref.watch(moduleAccessProvider('waze-route')) == AccessLevel.edit;
     return AdminPage(
-      title: 'Waze route (driver ETA)',
+      title: 'Waze route source',
       module: 'waze-route',
       body: AsyncView(
         value: ref.watch(wazeRouteAdminProvider),
@@ -76,17 +89,23 @@ class AdminWazeRouteScreen extends ConsumerWidget {
                 child: const ExpansionTile(
                   key: ValueKey('waze-route-how'),
                   leading: Icon(Icons.info_outline),
-                  title: Text('How the driver Waze ETA works'),
+                  title: Text('How the Waze route source works'),
                   childrenPadding: EdgeInsets.fromLTRB(16, 0, 16, 16),
                   expandedCrossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'When on for the pickup region, a driver who gets a new request sees the "To pickup" time and '
-                      'distance read from Waze in the background, instead of the built-in estimate. The most specific '
-                      'active row wins: suburb > city > state > country > master (everywhere). The timeout is how long '
-                      'the app waits for Waze before it shows the current estimate instead (2–10 seconds). With no row '
-                      'here — or if Waze is slow or unreachable — the driver sees the current estimate, exactly as '
-                      'today. Changes apply live on drivers\' phones.',
+                      'When on for the pickup region, two things can read from a hidden Waze WebView in the '
+                      'background. The most specific active row wins: suburb > city > state > country > master '
+                      '(everywhere).\n\n'
+                      'Driver — To pickup ETA shows a driver who gets a new request the "To pickup" time and '
+                      'distance from Waze instead of the built-in estimate; the timeout is how long the app waits '
+                      'for Waze first (2–10 seconds).\n\n'
+                      'Rider — booking fare prices the rider booking fare on the Waze distance read on their own '
+                      'device. The number is never billed as-is: the server bounds it against its own straight-line '
+                      'measure (within the distance bound) and re-prices it on the fare card, and never charges more '
+                      'than the quote already shown — a device can only make a ride cheaper, never dearer.\n\n'
+                      'With no row here — or if Waze is slow or unreachable — everything stays exactly as today. '
+                      'Both are off until you turn them on. Changes apply live on phones.',
                       key: ValueKey('waze-route-how-text'),
                     ),
                   ],
@@ -206,6 +225,9 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
   late String _level = (widget.row?['level'] as String?) ?? 'master';
   // A brand-new region is added to turn the ETA on; an existing row keeps its value.
   late bool _driverEta = widget.row == null ? true : widget.row!['driver_pickup_eta'] == true;
+  // The booking fare is a pricing change, so it is opt-in — off for a new region.
+  late bool _bookingFare = widget.row?['booking_fare'] == true;
+  late double _fareBoundK = ((widget.row?['fare_bound_k'] as num?)?.toDouble() ?? 2.0).clamp(1.5, 5.0);
   late int _timeout = ((widget.row?['timeout_seconds'] as num?)?.toInt() ?? 3).clamp(2, 10);
   late bool _active = widget.row?['active'] != false;
   late final _priority = TextEditingController(text: '${widget.row?['priority'] ?? 0}');
@@ -244,6 +266,8 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
       'level': _level,
       'driver_pickup_eta': _driverEta,
       'timeout_seconds': _timeout,
+      'booking_fare': _bookingFare,
+      'fare_bound_k': _fareBoundK,
       'active': _active,
       'priority': priority,
       'note': _note.text.trim().isEmpty ? null : _note.text.trim(),
@@ -364,6 +388,55 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
                 style: TextStyle(fontSize: 12),
               ),
             ),
+            const SizedBox(height: 4),
+            SwitchListTile(
+              key: const ValueKey('waze-route-booking-fare'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Rider — booking fare'),
+              subtitle: const Text(
+                  'Price the booking fare on the Waze distance the rider device reads, checked and priced on the server'),
+              value: _bookingFare,
+              onChanged: (v) => setState(() => _bookingFare = v),
+            ),
+            if (_bookingFare) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(children: [
+                  const Expanded(child: Text('Distance bound')),
+                  IconButton(
+                    key: const ValueKey('waze-route-fare-bound-minus'),
+                    tooltip: 'Tighter',
+                    onPressed: _fareBoundK <= 1.5
+                        ? null
+                        : () => setState(() => _fareBoundK = (_fareBoundK - 0.5).clamp(1.5, 5.0)),
+                    icon: const Icon(Icons.remove_circle_outline),
+                  ),
+                  SizedBox(
+                    width: 48,
+                    child: Text(wazeFareBoundLabel(_fareBoundK),
+                        key: const ValueKey('waze-route-fare-bound-value'),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleMedium),
+                  ),
+                  IconButton(
+                    key: const ValueKey('waze-route-fare-bound-plus'),
+                    tooltip: 'Looser',
+                    onPressed: _fareBoundK >= 5.0
+                        ? null
+                        : () => setState(() => _fareBoundK = (_fareBoundK + 0.5).clamp(1.5, 5.0)),
+                    icon: const Icon(Icons.add_circle_outline),
+                  ),
+                ]),
+              ),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Reject a Waze distance beyond this multiple of the straight-line distance — a guard on a bad '
+                  'reading. 2x suits most cities.',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             TextField(
               key: const ValueKey('waze-route-priority'),
