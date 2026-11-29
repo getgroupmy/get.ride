@@ -4911,12 +4911,17 @@ class RouteBasisLine extends StatelessWidget {
         ? '${formatDistance(route.distanceKm)} · ${formatDuration(route.durationMin)}'
         : '${formatDistance(a.distanceKm)} · ${formatDuration(a.durationMin)}'
             '${source!.withTraffic ? ' with traffic' : ' without live traffic'}';
-    final chipFg = source == null || source.withTraffic ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant;
-    // The in-app Waze reading (its distance priced by the server) shows its
-    // source icon in green, to set it apart from a server-sourced estimate.
-    final sourceIconColor = wazeFromDevice(a)
-        ? (t.brightness == Brightness.dark ? const Color(0xFF66BB6A) : const Color(0xFF2E7D32))
-        : chipFg;
+    // The in-app Waze reading (distance read on the rider's device, priced by
+    // the server) gets a filled amber pill so a rider can tell it apart from a
+    // server-sourced Waze; the info tooltip and screen reader say which, so it
+    // never rests on colour alone. Every other source keeps the usual chip.
+    final deviceWaze = wazeFromDevice(a);
+    final chipBg = deviceWaze
+        ? const Color(0xFFB45309)
+        : (source == null || source.withTraffic ? t.colorScheme.primaryContainer : t.colorScheme.surfaceContainerHighest);
+    final chipFg = deviceWaze
+        ? const Color(0xFFFFFFFF)
+        : (source == null || source.withTraffic ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant);
     final note = demandNote;
     final line = Row(children: [
       Flexible(child: Text(text, key: const ValueKey('route-basis'), style: t.textTheme.bodyMedium)),
@@ -4925,13 +4930,15 @@ class RouteBasisLine extends StatelessWidget {
         // Tapped (or hovered, or long-pressed) it says where the numbers came
         // from; a screen reader reads the same with the mark.
         Tooltip(
-          message: source.explainer,
+          message: deviceWaze ? 'Distance read on your phone from Waze, priced on our server' : source.explainer,
           triggerMode: TooltipTriggerMode.tap,
           showDuration: const Duration(seconds: 5),
           excludeFromSemantics: true,
           child: Semantics(
             container: true,
-            label: '${source.spoken}. ${source.explainer}',
+            label: deviceWaze
+                ? 'Waze estimate read on your device. Distance read on your phone from Waze, priced on our server'
+                : '${source.spoken}. ${source.explainer}',
             excludeSemantics: true,
             child: ConstrainedBox(
               // A 44-high tap area around the small chip.
@@ -4943,7 +4950,7 @@ class RouteBasisLine extends StatelessWidget {
                   // The road chip is quieter: it says live traffic was missing.
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: source.withTraffic ? t.colorScheme.primaryContainer : t.colorScheme.surfaceContainerHighest,
+                    color: chipBg,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -4957,7 +4964,7 @@ class RouteBasisLine extends StatelessWidget {
                         },
                         key: ValueKey('route-source-${source.name}'),
                         size: 14,
-                        color: sourceIconColor,
+                        color: chipFg,
                       ),
                       const SizedBox(width: 3),
                       Text(source.label, style: t.textTheme.labelSmall?.copyWith(color: chipFg, fontWeight: FontWeight.w700)),

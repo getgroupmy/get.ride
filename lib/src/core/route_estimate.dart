@@ -96,7 +96,7 @@ enum EstimateSource {
 
 /// Whether an estimate is the in-app Waze reading taken on the rider's own
 /// device (provider `waze_device`, migration 0451) rather than a server-sourced
-/// Waze estimate. The confirm screen shows this one's source icon in green, to
+/// Waze estimate. The confirm screen fills this one's source chip amber, to
 /// mark that the distance was read on the device and priced by the server.
 bool wazeFromDevice(RouteEstimate? e) => e?.provider == 'waze_device';
 
