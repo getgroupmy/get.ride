@@ -139,6 +139,9 @@ String idReadReasonText(Object? reason) {
     'no_text' || 'nothing_found' =>
       'The reader found no text on the ID — it may be blurred, dark or at an angle. '
           'Ask the user to re-upload a sharper photo.',
+    'stamped' =>
+      'A stamp or watermark on the ID photo is covering the card. Ask the user to re-upload '
+          'a clean photo of the IC with nothing written or stamped over the name, number or address.',
     '' => "The ID image couldn't be read — check the reader keys (GET.ocr / Cloud Vision) "
         'and that the photo is sharp.',
     _ => r, // a reader's own message, e.g. a Google Vision error sentence

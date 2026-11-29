@@ -153,6 +153,8 @@ void main() {
       expect(idReadReasonText('no_text'), contains('no text'));
       expect(idReadReasonText('nothing_found'), contains('no text'));
       expect(idReadReasonText('no_image'), contains('No ID image'));
+      expect(idReadReasonText('stamped'), contains('stamp'));
+      expect(idReadReasonText('stamped'), contains('re-upload'));
     });
 
     test('an empty or null reason is the generic fallback', () {

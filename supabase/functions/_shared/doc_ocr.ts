@@ -182,6 +182,34 @@ export function readTypedExtract(
 }
 
 /**
+ * Whether GET.ocr's typed read found a stamp or watermark lying ACROSS the
+ * card's data: the `clear_of_stamp` check is present and did not pass. GET.ocr
+ * adds that check only when it finds a stamp at all, and a fail means the stamp
+ * covers the number, name or address — so what was read there may be wrong or
+ * missing and the caller should ask for a clean photo rather than trust it.
+ * Older GET.ocr builds omit the check, so this is false. Tolerates the check
+ * arriving as a list entry ({name, passed}/{name, status}) or a keyed boolean.
+ * Pure.
+ */
+export function extractStampAcross(body: unknown): boolean {
+  const b = (body ?? {}) as Record<string, unknown>;
+  const failed = (c: unknown): boolean => {
+    const o = (c ?? {}) as Record<string, unknown>;
+    return o.passed === false || o.ok === false || o.status === "fail" || o.status === "failed";
+  };
+  const checks = b.checks;
+  if (Array.isArray(checks)) {
+    for (const c of checks) {
+      if ((c as { name?: unknown } | null)?.name === "clear_of_stamp") return failed(c);
+    }
+  } else if (checks && typeof checks === "object") {
+    const c = (checks as Record<string, unknown>).clear_of_stamp;
+    if (c !== undefined) return typeof c === "boolean" ? c === false : failed(c);
+  }
+  return false;
+}
+
+/**
  * A MyKad number (12 digits, dashes optional): the gate for reading a profile's
  * ID as a MyKad by position rather than by parsing its text.
  */
