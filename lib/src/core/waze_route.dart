@@ -39,8 +39,10 @@ double? _pos(Object? v) {
 /// can settle on how the reader extracts the number without touching this:
 ///
 ///  * the normalised `{ km, min }` the injected reader is meant to send;
-///  * Waze's own routing JSON — a `results` list of `{ length (metres),
-///    crossTime (seconds) }`, or `totalRouteLength` / `totalRouteTime`;
+///  * Waze's live-map user-drive JSON — `alternatives[].response` with
+///    `totalLength` (metres) + `totalSeconds` (the fastest alternative taken,
+///    the shape GET.route reads); a legacy `results` list of `{ length,
+///    crossTime }`; or `totalRouteLength` / `totalRouteTime`;
 ///  * a scraped text fragment like `"2.3 km"` + `"16 min"`.
 WazeEstimate? parseWazeRoute(Object? payload) {
   Object? p = payload;
@@ -60,6 +62,28 @@ WazeEstimate? parseWazeRoute(Object? payload) {
   final km = _pos(m['km'] ?? m['distance_km'] ?? m['distanceKm']);
   final min = _pos(m['min'] ?? m['minutes'] ?? m['duration_min'] ?? m['durationMin']);
   if (km != null && min != null) return WazeEstimate(km: km, minutes: min.round());
+
+  // Waze live-map user-drive shape: the fastest alternatives[].response, each
+  // with totalLength (metres) + totalSeconds. This is what the device reader
+  // and GET.route both read off the live-map route API.
+  final alternatives = m['alternatives'];
+  if (alternatives is List && alternatives.isNotEmpty) {
+    double? bestKm;
+    int? bestMin;
+    var bestSecs = double.infinity;
+    for (final a in alternatives) {
+      if (a is! Map) continue;
+      final r = a['response'];
+      if (r is! Map) continue;
+      final len = r['totalLength'], sec = r['totalSeconds'];
+      if (len is num && sec is num && len > 0 && sec > 0 && sec.toDouble() < bestSecs) {
+        bestSecs = sec.toDouble();
+        bestKm = len.toDouble() / 1000;
+        bestMin = (sec.toDouble() / 60).round();
+      }
+    }
+    if (bestKm != null && bestMin != null) return WazeEstimate(km: bestKm, minutes: bestMin);
+  }
 
   // Waze routing shape: sum the legs (length in metres, crossTime in seconds).
   final response = m['response'];
@@ -99,6 +123,114 @@ WazeEstimate? _fromText(String s) {
   final total = (mins ?? 0) + hours * 60;
   if (total <= 0) return null;
   return WazeEstimate(km: km, minutes: total);
+}
+
+/// The live-map page the device parks on to mint a reCAPTCHA token and call
+/// Waze's route API same-origin (no CORS, the real WebKit TLS fingerprint).
+const String wazeLiveMapUrl = 'https://www.waze.com/live-map/';
+
+/// The live map's reCAPTCHA Enterprise site key (GET.route/browser_client.py);
+/// the page mints the `x-recaptcha-token` the route API requires.
+const String wazeSiteKey = '6Lf4WdUqAAAAAEUYUvzyLYIkO3PoFAqi8ZHGiDLW';
+
+/// The Waze routing cluster a coordinate belongs to: 'il' | 'na' | 'row'
+/// (Malaysia is 'row'). The live-map route API needs the right cluster or it
+/// answers no route. Mirrors GET.route's geo_env (waze/refs.py).
+String wazeGeoEnv(double lat, double lng) {
+  if (lat >= 29.0 && lat <= 33.6 && lng >= 34.0 && lng <= 36.0) return 'il';
+  if (lat >= 24.5 && lng >= -170.0 && lng <= -52.0) return 'na'; // USA + Canada
+  if (lat >= 18.0 && lat <= 23.0 && lng >= -161.0 && lng <= -154.0) return 'na'; // Hawaii
+  if (lat >= 51.0 && (lng <= -130.0 || lng >= 170.0)) return 'na'; // Alaska + the Aleutians
+  return 'row';
+}
+
+/// The reader injected into a WebView already on [wazeLiveMapUrl]: wait for
+/// grecaptcha, mint a token, POST Waze's own same-origin user-drive route API
+/// (the geo_env resolved from the pickup, exactly as GET.route calls it), retry
+/// on a refused token, and post a compact JSON on the `GetRideWaze` channel —
+/// `{ ok: true, km, min, ... }` that parseWazeRoute reads, or
+/// `{ ok: false, stage, ... }` naming where it stopped. Pure (a string builder),
+/// so the exact script is unit-testable and the same reader drives the headless
+/// leaf and the on-device test panel.
+String wazeReaderJs({
+  required double fromLat,
+  required double fromLng,
+  required double toLat,
+  required double toLng,
+  int nPaths = 1,
+}) {
+  final env = wazeGeoEnv(fromLat, fromLng);
+  final body = jsonEncode({
+    'from': {'x': fromLng, 'y': fromLat},
+    'to': {'x': toLng, 'y': toLat},
+    'nPaths': nPaths,
+    'useCase': 'LIVEMAP_PLANNING',
+    'arriveAt': false,
+  });
+  return '''
+(function () {
+  var t0 = Date.now();
+  function post(o) { try { o.totalMs = Date.now() - t0; GetRideWaze.postMessage(JSON.stringify(o)); } catch (e) {} }
+  function ready() { return !!(window.grecaptcha && window.grecaptcha.enterprise && window.grecaptcha.enterprise.execute); }
+  var waited = 0;
+  (function waitReady() {
+    if (ready()) { attempt(1); return; }
+    waited += 250;
+    if (waited > 20000) { post({ ok: false, stage: 'grecaptcha', error: 'grecaptcha.enterprise not ready' }); return; }
+    setTimeout(waitReady, 250);
+  })();
+  function attempt(n) {
+    var mintAt = Date.now();
+    grecaptcha.enterprise.execute('$wazeSiteKey', { action: 'api' }).then(function (token) {
+      if (!token) { post({ ok: false, stage: 'mint', error: 'empty token', attempt: n }); return; }
+      var mintMs = Date.now() - mintAt;
+      fetch('https://www.waze.com/live-map/api/user-drive?geo_env=$env', {
+        method: 'POST',
+        headers: { 'x-recaptcha-token': token, 'content-type': 'application/json; charset=UTF-8', 'accept': 'application/json, text/plain, */*' },
+        body: '$body'
+      }).then(function (resp) {
+        resp.text().then(function (text) {
+          if (resp.status === 403 || resp.status === 429) {
+            if (n < 3) { attempt(n + 1); return; }
+            post({ ok: false, stage: 'refused', status: resp.status, attempt: n, tokenLen: (token || '').length, body: text.slice(0, 200) });
+            return;
+          }
+          var json = null; try { json = JSON.parse(text); } catch (e) {}
+          if (!resp.ok) { post({ ok: false, stage: 'http', status: resp.status, attempt: n, mintMs: mintMs, tokenLen: (token || '').length, body: text.slice(0, 300) }); return; }
+          var alts = (json && json.alternatives) || [];
+          if ((!alts || alts.length === 0) && json && json.error) {
+            post({ ok: false, stage: 'route', status: resp.status, error: String(json.error), code: (json.code == null ? null : json.code), mintMs: mintMs });
+            return;
+          }
+          var best = null;
+          for (var i = 0; i < alts.length; i++) {
+            var r = alts[i] && alts[i].response;
+            if (r && typeof r.totalLength === 'number' && typeof r.totalSeconds === 'number') {
+              if (!best || r.totalSeconds < best.totalSeconds) best = r;
+            }
+          }
+          if (!best) { post({ ok: false, stage: 'parse', status: resp.status, alternatives: alts.length, mintMs: mintMs, body: text.slice(0, 300) }); return; }
+          var toll = null;
+          try { toll = best.tollPriceInfo ? (typeof best.tollPriceInfo === 'string' ? JSON.parse(best.tollPriceInfo) : best.tollPriceInfo) : null; } catch (e) {}
+          post({
+            ok: true,
+            km: best.totalLength / 1000,
+            min: Math.round(best.totalSeconds / 60),
+            status: resp.status,
+            alternatives: alts.length,
+            attempt: n,
+            isToll: !!best.isToll,
+            tollPrice: toll ? (toll.tollPrice == null ? null : toll.tollPrice) : null,
+            tollCurrency: toll ? (toll.tollPriceCurrencyCode || null) : null,
+            routeName: best.routeName || null,
+            mintMs: mintMs
+          });
+        });
+      }, function (err) { post({ ok: false, stage: 'fetch', error: String(err), attempt: n, mintMs: mintMs }); });
+    }, function (err) { post({ ok: false, stage: 'mint', error: String(err), attempt: n }); });
+  }
+})();
+''';
 }
 
 /// The admin's Waze-route settings for the region a device resolved, as the

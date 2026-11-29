@@ -15,6 +15,7 @@ import '../../widgets/search_select.dart';
 import '../admin_access.dart';
 import '../admin_providers.dart';
 import '../widgets/admin_widgets.dart';
+import 'waze_device_test.dart';
 import 'geo/geo_data.dart' show regionsProvider;
 import 'geo/geo_logic.dart' show RegionEntry, RegionLevel, regionNamesAt;
 
@@ -162,6 +163,8 @@ class AdminWazeRouteScreen extends ConsumerWidget {
                   onTap: canEdit ? () => _edit(context, ref, r) : null,
                 ),
               ),
+            const SizedBox(height: 8),
+            const WazeDeviceTestCard(),
           ]);
         },
       ),

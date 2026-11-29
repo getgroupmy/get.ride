@@ -32,6 +32,23 @@ void main() {
       expect(parseWazeRoute({'totalRouteLength': 2300, 'totalRouteTime': 960}), const WazeEstimate(km: 2.3, minutes: 16));
     });
 
+    test("Waze's live-map user-drive shape: the fastest alternative (metres, seconds)", () {
+      final payload = {
+        'alternatives': [
+          {'response': {'totalLength': 9000, 'totalSeconds': 1200}}, // 9 km, 20 min
+          {'response': {'totalLength': 8300, 'totalSeconds': 840}}, // 8.3 km, 14 min — fastest
+        ],
+      };
+      expect(parseWazeRoute(payload), const WazeEstimate(km: 8.3, minutes: 14));
+      // The reader's own {ok, km, min} still takes the fast path.
+      expect(parseWazeRoute('{"ok":true,"km":8.3,"min":14}'), const WazeEstimate(km: 8.3, minutes: 14));
+      // A structured failure the reader posts carries no distance/time.
+      expect(parseWazeRoute('{"ok":false,"stage":"grecaptcha"}'), isNull);
+      // Empty / malformed alternatives are ignored.
+      expect(parseWazeRoute({'alternatives': const []}), isNull);
+      expect(parseWazeRoute({'alternatives': [{'response': {'totalLength': 0, 'totalSeconds': 0}}]}), isNull);
+    });
+
     test('a scraped text fragment', () {
       expect(parseWazeRoute('ETA 16 min · 2.3 km'), const WazeEstimate(km: 2.3, minutes: 16));
       expect(parseWazeRoute('1 h 5 min · 72.0 km'), const WazeEstimate(km: 72, minutes: 65));
@@ -156,6 +173,36 @@ void main() {
       // A rule with only the driver ETA leaves the fare off on the device.
       const etaOnly = WazeRouteRule(level: 'master', driverPickupEta: true);
       expect(resolveWazeRouteSettings([etaOnly], geo: const Geo()).bookingFare, isFalse);
+    });
+  });
+
+  group('wazeGeoEnv', () {
+    test('clusters a coordinate the way GET.route does', () {
+      expect(wazeGeoEnv(3.157, 101.712), 'row', reason: 'Kuala Lumpur');
+      expect(wazeGeoEnv(40.758, -73.985), 'na', reason: 'New York');
+      expect(wazeGeoEnv(49.28, -123.12), 'na', reason: 'Vancouver');
+      expect(wazeGeoEnv(32.08, 34.78), 'il', reason: 'Tel Aviv');
+      expect(wazeGeoEnv(51.507, -0.128), 'row', reason: 'London is ROW');
+      expect(wazeGeoEnv(-6.2, 106.8), 'row', reason: 'Jakarta');
+      expect(wazeGeoEnv(21.3, -157.86), 'na', reason: 'Honolulu');
+    });
+  });
+
+  group('wazeReaderJs', () {
+    test('calls Waze user-drive on the right cluster with the coordinates + site key', () {
+      final js = wazeReaderJs(fromLat: 3.157, fromLng: 101.712, toLat: 3.1177, toLng: 101.677);
+      expect(js, contains('/live-map/api/user-drive?geo_env=row'));
+      expect(js, contains(wazeSiteKey));
+      expect(js, contains('GetRideWaze.postMessage'));
+      // x is longitude, y is latitude (Waze's order), for both pickup and drop.
+      expect(js, contains('"x":101.712'));
+      expect(js, contains('"y":3.157'));
+      expect(js, contains('"x":101.677'));
+      expect(js, contains('"useCase":"LIVEMAP_PLANNING"'));
+    });
+
+    test('picks the cluster from the pickup coordinates', () {
+      expect(wazeReaderJs(fromLat: 40.7, fromLng: -74.0, toLat: 40.8, toLng: -73.9), contains('geo_env=na'));
     });
   });
 }
