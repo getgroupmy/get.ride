@@ -477,34 +477,29 @@ class _IdReviewSheetState extends ConsumerState<_IdReviewSheet> {
     }
     setState(() => _busy = true);
     final rc = choice;
+    final verified = decision == 'Verified';
     final ok = await runAdminAction(
       context,
       () async {
-        // Write the fields the reviewer chose from the ID image first, then
-        // verify (there is no admin UPDATE policy, so this goes through the RPC).
-        // The scan also captures the document type it read (id_type) and whether
-        // the document is OK — its name and IC match the keyed ones (0448).
-        if (decision == 'Verified' && _idRead != null) {
+        // The reviewer's decision is the verdict on the documents: Verify sets
+        // documents_ok to OK, Reject sets it to No (shown on the card, still
+        // editable from Edit user details). On a verify we also write the fields
+        // the reviewer kept from the ID image and the document type the scan read
+        // (id_type, 0448). There is no admin UPDATE policy, so this goes through
+        // the RPC.
+        final fields = <String, dynamic>{'documents_ok': verified};
+        if (verified && _idRead != null) {
           final rows = idReviewRows(profile: _row, read: _idRead!);
-          // id_type and documents_ok are only written when the scan actually
-          // identified a document type: with no type the read can't judge the
-          // document, so documents_ok is left be ("unknown", not "not OK") —
-          // which also keeps an older id-read (one that returns no doc_type yet)
-          // from clobbering the flag.
-          final fields = <String, dynamic>{
-            ...idReviewChosen(rows, _choice),
-            if (idReadType(_idRead!) != null) ...{
-              'id_type': idReadType(_idRead!),
-              'documents_ok': idDocumentsOk(rows, _idRead!),
-            },
-          };
-          if (fields.isNotEmpty) await ref.read(identityRepositoryProvider).setProfileIdFields(_id, fields);
+          fields.addAll(idReviewChosen(rows, _choice));
+          final type = idReadType(_idRead!);
+          if (type != null) fields['id_type'] = type;
         }
+        await ref.read(identityRepositoryProvider).setProfileIdFields(_id, fields);
         await ref
             .read(identityRepositoryProvider)
-            .reviewProfileId(_id, verified: decision == 'Verified', reason: rc?.reason, note: rc?.note);
+            .reviewProfileId(_id, verified: verified, reason: rc?.reason, note: rc?.note);
       },
-      success: decision == 'Verified' ? 'ID verified' : 'ID rejected',
+      success: verified ? 'ID verified' : 'ID rejected',
     );
     if (!mounted) return;
     setState(() => _busy = false);
@@ -657,7 +652,7 @@ class _IdReviewSheetState extends ConsumerState<_IdReviewSheet> {
         'Nationality': _row['nationality'] ?? '—',
         'Address': _row['address'] ?? '—',
         'ID Expiry': formatStoredDateForUser(_row['id_expiry_date']),
-        'Documents OK': _row['documents_ok'] == true ? 'Yes' : 'No',
+        'Documents OK': _row['documents_ok'] == true ? 'OK' : 'No',
       }),
       if (img != null && canEdit) ...[
         const SizedBox(height: 4),
