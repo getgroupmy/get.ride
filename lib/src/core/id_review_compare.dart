@@ -105,6 +105,22 @@ String idTypeLabel(Object? idType) {
   return IdDocType.parse(k)?.label ?? k;
 }
 
+/// Whether the scan confirms the document is OK: it read as a recognised ID
+/// type AND its name and IC both match what the person keyed. The admin can
+/// still override the Documents OK toggle afterwards. [rows] come from
+/// [idReviewRows]; [read] is the id-read map.
+bool idDocumentsOk(List<IdFieldRow> rows, Map<String, dynamic> read) {
+  if (idReadType(read) == null) return false;
+  bool matches(String key) {
+    for (final r in rows) {
+      if (r.key == key) return r.hasRead && !r.differs;
+    }
+    return false;
+  }
+
+  return matches('name') && matches('ic');
+}
+
 /// Why the ID image couldn't be read, in the reviewer's words, from the
 /// id-read function's not_read / error [reason]. A known code becomes a
 /// specific line that names what to fix — a missing reader key, a photo that

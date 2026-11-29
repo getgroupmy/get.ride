@@ -91,6 +91,30 @@ void main() {
     });
   });
 
+  group('idDocumentsOk', () {
+    final profile = {'name': 'SITI BINTI YUSOF', 'ic': '900101145678'};
+
+    test('OK when the type is recognised and name + IC match the keyed', () {
+      final read = {'doc_type': 'mykad', 'name': 'SITI BINTI YUSOF', 'ic': '900101-14-5678'};
+      expect(idDocumentsOk(idReviewRows(profile: profile, read: read), read), isTrue);
+    });
+
+    test('not OK when the name does not match', () {
+      final read = {'doc_type': 'mykad', 'name': 'SOMEONE ELSE', 'ic': '900101-14-5678'};
+      expect(idDocumentsOk(idReviewRows(profile: profile, read: read), read), isFalse);
+    });
+
+    test('not OK when the IC was not read', () {
+      final read = {'doc_type': 'mykad', 'name': 'SITI BINTI YUSOF'};
+      expect(idDocumentsOk(idReviewRows(profile: profile, read: read), read), isFalse);
+    });
+
+    test('not OK when the document type was not identified', () {
+      final read = {'name': 'SITI BINTI YUSOF', 'ic': '900101-14-5678'};
+      expect(idDocumentsOk(idReviewRows(profile: profile, read: read), read), isFalse);
+    });
+  });
+
   group('idReviewChosen', () {
     final profile = {'name': 'OLD NAME', 'ic': '111', 'birth_date': null, 'gender': null, 'address': 'OLD'};
     final read = {'name': 'NEW NAME', 'birth': '1990-01-02', 'gender': 'female', 'address': 'NEW ADDRESS'};
