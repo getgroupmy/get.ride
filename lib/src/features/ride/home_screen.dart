@@ -1390,21 +1390,34 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     final quote = quoteFare(_tariffFor(_service), basis.distanceKm, basis.durationMin,
             multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
         .fare;
-    // The demand surge the quote carries (the AI fare over the plain route), so
-    // the server surges the device fare too — a high-demand trip shows the high
-    // fare and the demand band, not the flat card. Clamped as the server does.
+    // The plain-route fare (the map provider's own distance, no AI). Used twice
+    // below: as the demand base, and as the floor of the cap the server is held
+    // to.
     final usualBasis = fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: null);
     final usual = quoteFare(_tariffFor(_service), usualBasis.distanceKm, usualBasis.durationMin,
             multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
         .fare;
+    // The demand surge the quote carries (the AI fare over the plain route), so
+    // the server surges the device fare too — a high-demand trip shows the high
+    // fare and the demand band, not the flat card. Clamped as the server does.
     final demand = usual > 0 ? (quote / usual).clamp(1.0, 5.0).toDouble() : 1.0;
+    // The cap the server fare may not exceed, and the reason an accurate Waze
+    // read was being sent to a fallback: never the AI fare alone. The AI estimate
+    // can under-measure the distance (a shorter guess than the real road route),
+    // so its fare can sit *below* the honest plain-route fare — and an on-device
+    // Waze read priced between the two then reads as over_quote and loses to a
+    // fallback (Apple Maps / standard). Capping at max(AI fare, route fare) lets
+    // the true Waze read price the ride (it is bounded by the route fare it can
+    // never exceed), while a real demand surge (AI over route) still rides on top
+    // via `demand`.
+    final cap = quote > usual ? quote : usual;
     final a = _pickupArea;
     try {
       return await ref.read(wazeBookingFareServiceProvider).fare(
             service: _service.name,
             pickup: pickup,
             drop: drop,
-            quote: quote,
+            quote: cap,
             demand: demand,
             pickupGeo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb),
           );
