@@ -505,8 +505,8 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
                   padding: EdgeInsets.only(top: 6),
                   child: Text(
                     'Apple Maps is read on the phone itself and is iPhone-only, so Android has no Apple Maps step. '
-                    "Device Waze only means no fallback: where Waze can't be read the rider sees no fare and cannot "
-                    'book here, so pick that only where the on-device read is reliable.',
+                    "Device Waze only means no AI or Apple Maps step: where Waze can't be read the plain route fare is "
+                    'used, so the rider can always book.',
                     style: TextStyle(fontSize: 12),
                   ),
                 ),

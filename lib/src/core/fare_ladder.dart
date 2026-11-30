@@ -27,8 +27,9 @@ enum FareRung {
   standard,
 }
 
-/// A named per-platform fallback chain. [strict] is Waze alone (no fallback):
-/// where Waze can't be read the rider sees no fare and cannot book.
+/// A named per-platform fallback chain. [strict] lists Waze alone — no AI or
+/// Apple Maps step — and the caller prices the plain route when Waze can't be
+/// read, so the rider can always book.
 enum FareChain {
   strict, // Waze only — no fallback (both platforms)
   wazeAiStandard, // Waze, then AI fare, then standard (today's behaviour; both platforms)
@@ -50,8 +51,8 @@ extension FareChainRungs on FareChain {
           ],
       };
 
-  /// Waze only, no fallback: a region where the rider cannot book without a
-  /// usable on-device Waze read.
+  /// Waze with no AI or Apple Maps step: the caller falls back to the plain
+  /// route fare when there is no usable on-device Waze read.
   bool get strict => this == FareChain.strict;
 
   /// The value stored in the rule's per-platform column.

@@ -340,9 +340,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   // otherwise — the chain then falls through to the plain route (standard).
   double? _appleFareKm;
   double? _appleFareMin;
-  // In-app Waze only (strict, 0452): no usable on-device Waze fare in a strict
-  // region, so there is no fare and booking is blocked until Waze can be read.
-  bool _wazeStrictBlocked = false;
   int _routeSeq = 0;
 
   /// The step the "Calculating fare" overlay shows (confirm_parts): the route and
@@ -1241,7 +1238,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       _wazeFare = null;
       _appleFareKm = null;
       _appleFareMin = null;
-      _wazeStrictBlocked = false;
     });
     // The map route draws the line; the AI's traffic-aware estimate, when
     // there is one, is what the fare is priced on (Expo ride-confirm). A
@@ -1339,7 +1335,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         appleMin = apple?.minutes;
       }
     }
-    final strictBlocked = _wazeStrictForPickup() && !(wazeFare?.usable ?? false);
     setState(() {
       _wazeFare = wazeFare;
       _appleFareKm = appleKm;
@@ -1348,7 +1343,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
           ? deviceWazeEstimate(wazeFare.distanceKm ?? aiEst?.distanceKm ?? 0,
               wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length, trend: aiEst?.trend)
           : aiEst;
-      _wazeStrictBlocked = strictBlocked;
       _routing = false;
     });
     if (kDebugMode) {
@@ -1387,58 +1381,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     final r = _route;
     if (r == null) return null;
     final basis = fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: aiEst);
-    final quote = quoteFare(_tariffFor(_service), basis.distanceKm, basis.durationMin,
+    // The AI-estimate fare, kept only to derive the demand surge below.
+    final aiFare = quoteFare(_tariffFor(_service), basis.distanceKm, basis.durationMin,
             multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
         .fare;
-    // The plain-route fare (the map provider's own distance, no AI). Used twice
-    // below: as the demand base, and as the floor of the cap the server is held
-    // to.
+    // The plain-route fare (the map provider's own distance, no AI), the demand base.
     final usualBasis = fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: null);
     final usual = quoteFare(_tariffFor(_service), usualBasis.distanceKm, usualBasis.durationMin,
             multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
         .fare;
-    // The demand surge the quote carries (the AI fare over the plain route), so
+    // The demand surge the AI fare carries (the AI fare over the plain route), so
     // the server surges the device fare too — a high-demand trip shows the high
     // fare and the demand band, not the flat card. Clamped as the server does.
-    final demand = usual > 0 ? (quote / usual).clamp(1.0, 5.0).toDouble() : 1.0;
-    // The cap the server fare may not exceed, and the reason an accurate Waze
-    // read was being sent to a fallback: never the AI fare alone. The AI estimate
-    // can under-measure the distance (a shorter guess than the real road route),
-    // so its fare can sit *below* the honest plain-route fare — and an on-device
-    // Waze read priced between the two then reads as over_quote and loses to a
-    // fallback (Apple Maps / standard). Capping at max(AI fare, route fare) lets
-    // the true Waze read price the ride (it is bounded by the route fare it can
-    // never exceed), while a real demand surge (AI over route) still rides on top
-    // via `demand`.
-    final cap = quote > usual ? quote : usual;
+    final demand = usual > 0 ? (aiFare / usual).clamp(1.0, 5.0).toDouble() : 1.0;
+    // No price cap on a valid read: the on-device Waze fare prices the ride
+    // whenever the read succeeds — even when Waze's route is dearer than the AI or
+    // plain route — so "use the device Waze read whenever it is available" holds.
+    // The server's out-of-band guard (Waze distance within the region's set
+    // multiple of the straight line) stays the only check on a bad read, so the
+    // quote passed sits above any fare that guard can let through.
+    const noPriceCap = 1e9;
     final a = _pickupArea;
     try {
       return await ref.read(wazeBookingFareServiceProvider).fare(
             service: _service.name,
             pickup: pickup,
             drop: drop,
-            quote: cap,
+            quote: noPriceCap,
             demand: demand,
             pickupGeo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb),
           );
     } catch (_) {
       return null;
     }
-  }
-
-  /// Whether the pickup region is "in-app Waze only" (strict, 0452) with the
-  /// booking fare on: the fare must come from the on-device Waze read, with no
-  /// fallback. Resolved from the cached rules and the pickup's area; off by
-  /// default and wherever the booking fare is not also on.
-  bool _wazeStrictForPickup() {
-    final rules = ref.read(wazeRouteRulesProvider).value ?? const <WazeRouteRule>[];
-    final a = _pickupArea;
-    final rule = resolveWazeRouteRule(rules,
-        geo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb));
-    if (rule == null || !rule.bookingFare) return false;
-    // Strict (no fallback) is now per platform (fare_ladder): on iPhone it is
-    // the iPhone chain, on Android the Android chain.
-    return resolveFareChain(rule, isIOS: canAskAppleMapsOnDevice).strict;
   }
 
   /// The region's ride-display switches for the pickup (0412): whether to turn
@@ -2547,11 +2522,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   Future<void> _book({bool retried = false}) async {
     final a = _pickup, b = _drop, r = _basis;
     if (a == null || b == null || r == null) return;
-    if (_wazeStrictBlocked) {
-      showInfo(context,
-          "This area prices on a live Waze reading, and we couldn't get one. Pull down to refresh and try again.");
-      return;
-    }
     final forWhom = _forOtherOn ? bookedFor(_otherName.text, _otherPhone.text) : null;
     if (_forOtherOn && forWhom == null) {
       showInfo(context, bookForProblem(_otherName.text, _otherPhone.text) ?? "Enter the passenger's details.");
