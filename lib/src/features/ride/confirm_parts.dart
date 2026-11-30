@@ -2232,18 +2232,14 @@ class CalculatingFareOverlay extends StatelessWidget {
 /// box; one step after another.
 const addStopSteps = ['Calculating additional distance', 'Calculating additional fare', 'Updating route'];
 
-/// The main "Calculating fare" overlay's steps, shown one after another as a
-/// fare is worked out: the route and traffic are read (Stage 1, the real wait),
-/// then the fare is priced, then the result is shown.
+/// The main "Calculating fare" overlay's two steps, tied to the real events as
+/// a fare is worked out: the route and traffic are read (Stage 1, the real
+/// wait), then the fare is priced (Stage 2 — the on-device Waze read, when it is
+/// on, is the real wait here). The overlay clears the moment the fare is
+/// published, so it never narrates work after the fare is in, and neither step
+/// is padded with an artificial delay.
 const fareStageChecking = 'Checking live traffic and distance for the best estimate…';
 const fareStageCalculating = 'Calculating your fare…';
-const fareStagePreparing = 'Preparing your fare…';
-
-/// Pricing and the final step are near-instant on a plain fare, so each is held
-/// at least this long so it is seen rather than flashing past; Stage 1 takes
-/// however long the route read takes.
-const fareStageCalcDwell = Duration(milliseconds: 420);
-const fareStagePrepareDwell = Duration(milliseconds: 360);
 
 /// The "Calculating fare" box over whatever screen is open, its title the
 /// [step] adding a stop is on. Closed with `Navigator.pop`.

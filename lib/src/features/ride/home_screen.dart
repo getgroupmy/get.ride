@@ -1288,11 +1288,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     if (!mounted || seq != _routeSeq) return;
     // Only an estimate through every stop prices this trip.
     final aiEst = estimateCoversStops(ai?.estimate, via.length) ? ai?.estimate : null;
-    // Stage 2: the route and traffic are in hand; the fare is priced now. On the
-    // main overlay this step is held a short moment so it reads rather than
-    // flashing past; adding a stop runs its own steps, so it is skipped there.
+    // Stage 2: the route and traffic are in hand; the fare is priced now (the
+    // on-device Waze read below, when the region's switch is on, is the real
+    // wait of this step). The overlay follows this and clears the moment the
+    // fare is published below, so it never narrates work after the fare is in
+    // and the rider is not held a beat longer than the pricing itself takes.
     _fareStage.value = fareStageCalculating;
-    final pricedFrom = DateTime.now();
     // Point 1 (0451): when the admin turned the booking fare on for the pickup
     // region, the hidden WebView reads the pickup to drop route and the server
     // prices it, never above the quote the rider would otherwise see. Priced
@@ -1302,17 +1303,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     // route, so it turns this off too.
     final wazeFare = await _wazeBookingFare(a.point, b.point, aiEst);
     if (!mounted || seq != _routeSeq) return;
-    if (!_addingStop) {
-      final shown = DateTime.now().difference(pricedFrom);
-      if (shown < fareStageCalcDwell) {
-        await Future<void>.delayed(fareStageCalcDwell - shown);
-        if (!mounted || seq != _routeSeq) return;
-      }
-      // Stage 3: the fare is ready; a brief beat before it is shown.
-      _fareStage.value = fareStagePreparing;
-      await Future<void>.delayed(fareStagePrepareDwell);
-      if (!mounted || seq != _routeSeq) return;
-    }
     final strictBlocked = _wazeStrictForPickup() && !(wazeFare?.usable ?? false);
     setState(() {
       _wazeFare = wazeFare;
