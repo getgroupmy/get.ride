@@ -24,7 +24,7 @@ void main() {
   }
 
   WazeBookingFareRpc rpcReturning(WazeBookingFare? v, {void Function()? onCall}) =>
-      ({required service, required pickup, required drop, required distanceKm, required durationMin, required quote, double demand = 1}) async {
+      ({required service, required pickup, required drop, required distanceKm, required durationMin, required quote, double demand = 1, double? routeMin}) async {
         onCall?.call();
         return v;
       };

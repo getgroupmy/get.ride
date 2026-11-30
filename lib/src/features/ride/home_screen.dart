@@ -1341,7 +1341,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       _appleFareMin = appleMin;
       _ai = wazeFare != null
           ? deviceWazeEstimate(wazeFare.distanceKm ?? aiEst?.distanceKm ?? 0,
-              wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length, trend: aiEst?.trend)
+              wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length,
+              // The server's trend off the device Waze time vs the plain route
+              // (0456) lights the arrows; the AI estimate's is the fallback.
+              trend: wazeFare.trend ?? aiEst?.trend)
           : aiEst;
       _routing = false;
     });
@@ -1409,6 +1412,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
             drop: drop,
             quote: noPriceCap,
             demand: demand,
+            routeMin: r.durationMin,
             pickupGeo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb),
           );
     } catch (_) {

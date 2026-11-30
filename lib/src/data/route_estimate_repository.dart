@@ -101,6 +101,7 @@ class RouteEstimateRepository {
     required double durationMin,
     required double quote,
     double demand = 1,
+    double? routeMin,
   }) async {
     final base = {
       'p_service': service,
@@ -112,15 +113,21 @@ class RouteEstimateRepository {
       'p_duration_min': durationMin,
       'p_quote': quote,
     };
+    final demanded = {...base, 'p_demand': demand};
     try {
-      return parseWazeBookingFare(
-          await _db.rpc('ride_waze_booking_fare', params: {...base, 'p_demand': demand}));
+      // Newest (0456): the fare, the demand surge and the Waze-time trend arrows.
+      return parseWazeBookingFare(await _db.rpc('ride_waze_booking_fare',
+          params: routeMin == null ? demanded : {...demanded, 'p_route_min': routeMin}));
     } catch (_) {
-      // Older database without the demand param (migration 0453): price flat.
+      // Older database without p_route_min (0456) and/or p_demand (0453).
       try {
-        return parseWazeBookingFare(await _db.rpc('ride_waze_booking_fare', params: base));
+        return parseWazeBookingFare(await _db.rpc('ride_waze_booking_fare', params: demanded));
       } catch (_) {
-        return null;
+        try {
+          return parseWazeBookingFare(await _db.rpc('ride_waze_booking_fare', params: base));
+        } catch (_) {
+          return null;
+        }
       }
     }
   }
