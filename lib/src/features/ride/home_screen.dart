@@ -115,7 +115,8 @@ import '../../data/models.dart';
 import '../../data/route_estimate_repository.dart';
 import '../../data/waze_booking_fare_service.dart';
 import '../../data/waze_route_config.dart' show wazeRouteRulesProvider;
-import '../../core/waze_route.dart' show WazeRouteRule, resolveWazeRouteSettings;
+import '../../core/fare_ladder.dart';
+import '../../core/waze_route.dart' show WazeRouteRule, resolveWazeRouteRule;
 import 'waze_warm_reader.dart';
 import '../../data/ride_pet_repository.dart' show petConfigProvider;
 import '../../data/ride_draft_store.dart';
@@ -333,6 +334,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   // turned the booking fare on for the pickup region and the hidden WebView +
   // server priced one within the quote. Null keeps the current fare.
   WazeBookingFare? _wazeFare;
+  // The on-device Apple Maps distance (iPhone, MKDirections), read for the
+  // deviceAppleMaps rung of the per-platform fallback chain (fare_ladder) when
+  // Waze did not price the fare and the region's chain reaches that rung. Null
+  // otherwise — the chain then falls through to the plain route (standard).
+  double? _appleFareKm;
+  double? _appleFareMin;
   // In-app Waze only (strict, 0452): no usable on-device Waze fare in a strict
   // region, so there is no fare and booking is blocked until Waze can be read.
   bool _wazeStrictBlocked = false;
@@ -1220,6 +1227,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       setState(() {
         _route = null;
         _ai = null;
+        _appleFareKm = null;
+        _appleFareMin = null;
       });
       return;
     }
@@ -1230,6 +1239,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       _routing = true;
       _ai = null;
       _wazeFare = null;
+      _appleFareKm = null;
+      _appleFareMin = null;
       _wazeStrictBlocked = false;
     });
     // The map route draws the line; the AI's traffic-aware estimate, when
@@ -1303,9 +1314,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     // route, so it turns this off too.
     final wazeFare = await _wazeBookingFare(a.point, b.point, aiEst);
     if (!mounted || seq != _routeSeq) return;
+    // deviceAppleMaps rung (fare_ladder): on iPhone, when the Waze read did not
+    // price the fare and the region's chain reaches the Apple Maps rung before
+    // any available earlier rung, read the on-device Apple Maps distance for the
+    // flat fallback basis. Skipped when Waze priced it, the chain has no Apple
+    // rung, or the AI rung is taken first — so it costs an extra MKDirections
+    // call only when it is the fare that will actually be used.
+    double? appleKm, appleMin;
+    if (!(wazeFare?.usable ?? false) && canAskAppleMapsOnDevice) {
+      var reachApple = false;
+      for (final rung in _fareRungs) {
+        if (rung == FareRung.deviceWaze) continue;
+        if (rung == FareRung.aiFare && !_rideDisplay.aiFareOff && aiEst != null) break;
+        if (rung == FareRung.deviceAppleMaps) {
+          reachApple = true;
+          break;
+        }
+        if (rung == FareRung.standard && _route != null) break;
+      }
+      if (reachApple) {
+        final apple = await appleRouteThrough([a.point, ...via, b.point], timing.appWait);
+        if (!mounted || seq != _routeSeq) return;
+        appleKm = apple?.km;
+        appleMin = apple?.minutes;
+      }
+    }
     final strictBlocked = _wazeStrictForPickup() && !(wazeFare?.usable ?? false);
     setState(() {
       _wazeFare = wazeFare;
+      _appleFareKm = appleKm;
+      _appleFareMin = appleMin;
       _ai = wazeFare != null
           ? deviceWazeEstimate(wazeFare.distanceKm ?? aiEst?.distanceKm ?? 0,
               wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length, trend: aiEst?.trend)
@@ -1313,6 +1351,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       _wazeStrictBlocked = strictBlocked;
       _routing = false;
     });
+    if (kDebugMode) {
+      // Which fare rung paid, for the diagnostic — the first available in the
+      // region's per-platform chain (fare_ladder).
+      final rung = (wazeFare?.usable ?? false)
+          ? FareRung.deviceWaze
+          : _fareRungs.firstWhere(
+              (r) =>
+                  (r == FareRung.aiFare && !_rideDisplay.aiFareOff && aiEst != null) ||
+                  (r == FareRung.deviceAppleMaps && appleKm != null) ||
+                  r == FareRung.standard,
+              orElse: () => FareRung.standard);
+      debugPrint('[waze] fare rung: ${rung.name}');
+    }
     if (ai != null && ai.unavailable && mounted) {
       unawaited(showAppDialog<void>(id: 'home.update-route',
         context: context,
@@ -1368,11 +1419,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// default and wherever the booking fare is not also on.
   bool _wazeStrictForPickup() {
     final rules = ref.read(wazeRouteRulesProvider).value ?? const <WazeRouteRule>[];
-    if (!rules.any((r) => r.wazeOnly && r.bookingFare)) return false;
     final a = _pickupArea;
-    final s = resolveWazeRouteSettings(rules,
+    final rule = resolveWazeRouteRule(rules,
         geo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb));
-    return s.wazeOnly && s.bookingFare;
+    if (rule == null || !rule.bookingFare) return false;
+    // Strict (no fallback) is now per platform (fare_ladder): on iPhone it is
+    // the iPhone chain, on Android the Android chain.
+    return resolveFareChain(rule, isIOS: canAskAppleMapsOnDevice).strict;
   }
 
   /// The region's ride-display switches for the pickup (0412): whether to turn
@@ -1385,12 +1438,52 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         geo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb));
   }
 
+  /// The region's per-platform fallback chain of fare sources (fare_ladder): the
+  /// order the device walks when the on-device Waze read did not price the fare.
+  /// Off, or no booking-fare rule here, keeps today's Waze → AI → standard flow.
+  List<FareRung> get _fareRungs {
+    final rules = ref.read(wazeRouteRulesProvider).value ?? const <WazeRouteRule>[];
+    final a = _pickupArea;
+    final rule = resolveWazeRouteRule(rules,
+        geo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb));
+    if (rule == null || !rule.bookingFare) return FareChain.wazeAiStandard.rungs;
+    return resolveFareRungs(rule, isIOS: canAskAppleMapsOnDevice);
+  }
+
+  /// The basis (distance, time) the fallback fare is priced on, chosen by the
+  /// region's chain: the first available of the AI-adjusted route, the on-device
+  /// Apple Maps distance (iPhone), or the plain route. "Turn off AI fare" drops
+  /// the AI rung. The Waze rung is priced server-side, not from a basis, so it is
+  /// skipped here. For the default chain (Waze → AI → standard) this is exactly
+  /// fareBasis(route, ai) as before.
   ({double distanceKm, double durationMin})? get _basis {
     final r = _route;
-    if (r == null) return null;
-    // "Turn off AI fare" prices on the plain route (no AI estimate).
-    final ai = _rideDisplay.aiFareOff ? null : _ai;
-    return fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: ai);
+    for (final rung in _fareRungs) {
+      if (rung == FareRung.aiFare && !_rideDisplay.aiFareOff && _ai != null && r != null) {
+        return fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: _ai);
+      }
+      if (rung == FareRung.deviceAppleMaps && _appleFareKm != null && _appleFareMin != null) {
+        return fareBasis(routeKm: _appleFareKm!, routeMin: _appleFareMin!, ai: null);
+      }
+      if (rung == FareRung.standard && r != null) {
+        return fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: null);
+      }
+      // deviceWaze is priced server-side, not from a basis; skip it here.
+    }
+    return r == null ? null : fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: null);
+  }
+
+  /// Whether the fare being shown is demand-aware, so the high-demand band may
+  /// show: the Waze fare (server-surged) or the AI rung. A chain that falls to
+  /// the Apple or standard rung prices flat, with no demand band.
+  bool get _demandActive {
+    if (_wazeFare?.usable ?? false) return true;
+    for (final rung in _fareRungs) {
+      if (rung == FareRung.aiFare && !_rideDisplay.aiFareOff && _ai != null) return true;
+      if (rung == FareRung.deviceAppleMaps && _appleFareKm != null) return false;
+      if (rung == FareRung.standard && _route != null) return false;
+    }
+    return false;
   }
 
   Future<void> _addStop() async {
@@ -1922,7 +2015,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// traffic-aware basis over the same on the plain route, while the trend
   /// is up; null otherwise.
   ({double amount, double factor})? _upliftFor(RideService s) {
-    if (_ai?.trend?.direction != FareTrendDirection.up || _basis == null) return null;
+    if (!_demandActive || _ai?.trend?.direction != FareTrendDirection.up || _basis == null) return null;
     return demandUplift(_recommendedFor(s), _usualFor(s));
   }
 
@@ -3735,7 +3828,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     }
     // A fare off the usual, fixed or offered (bidding): inDrive's demand
     // band in the promo bar's place.
-    final demand = _basis != null && !_routing ? ai?.trend : null;
+    final demand = _basis != null && !_routing && _demandActive ? ai?.trend : null;
     // The promo bar (0242) only when a code fits the trip: one applied, or
     // some to pick from. A demo rider's trips get none.
     _syncPromos(confirming);
