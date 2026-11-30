@@ -135,7 +135,11 @@ class AdminWazeRouteScreen extends ConsumerWidget {
                   title: Text(
                     wazeRouteSummaryLabel(r),
                     key: ValueKey('waze-route-summary-${r['id']}'),
-                    maxLines: 1,
+                    // Both features on reads "Driver ETA · 10s wait · Rider fare
+                    // · max 5x · strict" — too long for one line on a phone, so
+                    // it wraps rather than clipping the booking-fare half off.
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   subtitle: Text([
                     wazeRouteLevelLabel(r['level']),
