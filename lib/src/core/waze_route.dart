@@ -158,6 +158,7 @@ String wazeReaderJs({
   required double toLat,
   required double toLng,
   int nPaths = 1,
+  DateTime? departAt,
 }) {
   final env = wazeGeoEnv(fromLat, fromLng);
   final body = jsonEncode({
@@ -166,6 +167,9 @@ String wazeReaderJs({
     'nPaths': nPaths,
     'useCase': 'LIVEMAP_PLANNING',
     'arriveAt': false,
+    // A scheduled ride (scheduled_traffic.dart): Waze's own "leave at", in
+    // epoch milliseconds, as the live map's planner sends it.
+    if (departAt != null) 'startTime': departAt.millisecondsSinceEpoch,
   });
   return '''
 (function () {

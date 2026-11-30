@@ -7,6 +7,8 @@
 // switches and always asks for numeric distance_km and duration_min, because
 // that is what fares are priced on and what parseEstimate reads.
 
+import { departSentence } from "./depart_at.ts";
+
 export interface LatLng {
   latitude: number;
   longitude: number;
@@ -260,9 +262,17 @@ export function stopsClause(stops: LatLng[]): string {
 }
 
 /** The full user prompt sent to the AI. */
-export function buildPrompt(req: ResolvedRequest, origin: LatLng, destination: LatLng, stops: LatLng[] = []): string {
+export function buildPrompt(
+  req: ResolvedRequest,
+  origin: LatLng,
+  destination: LatLng,
+  stops: LatLng[] = [],
+  departAt: Date | null = null,
+): string {
   const via = stopsClause(stops);
-  return `${fillTemplate(req.promptTemplate, origin, destination).trim()}${via ? ` ${via}` : ""} ${formatClause(req)}`;
+  // A scheduled ride (depart_at.ts): the AI is asked for that departure.
+  const when = departAt ? departSentence(departAt) : "";
+  return `${fillTemplate(req.promptTemplate, origin, destination).trim()}${via ? ` ${via}` : ""}${when} ${formatClause(req)}`;
 }
 
 /** How long a failed key rests (a month is 30 days). */

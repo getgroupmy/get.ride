@@ -23,8 +23,9 @@ Deno.test("serverTimingOf: Waze and Google Maps 2 s each, Apple 1.5 s, AI 5 s, O
 Deno.test("appTimingOf: the app waits 5 s, iPhones ask Apple Maps for 1.5 s, unless set", () => {
   assertEquals(appTimingOf(undefined), DEFAULT_APP_TIMING);
   assertEquals(appTimingOf({ appWaitSeconds: 8, deviceApple: false, deviceAppleSeconds: 3 }), {
-    appWaitMs: 8_000, deviceApple: false, deviceAppleMs: 3_000,
+    appWaitMs: 8_000, deviceApple: false, deviceAppleMs: 3_000, scheduledTraffic: true,
   });
+  assertEquals(appTimingOf({ scheduledTraffic: false }).scheduledTraffic, false);
   assertEquals(appTimingOf({ appWaitSeconds: 1 }).appWaitMs, 2_000);
 });
 

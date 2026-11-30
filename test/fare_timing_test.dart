@@ -23,7 +23,9 @@ void main() {
       expect([t.wazeSeconds, t.gmapSeconds, t.appleSeconds, t.aiSeconds, t.osrmSeconds], [2.5, 1, 10, 5, 0.5]);
       expect([t.appWaitSeconds, t.deviceApple, t.deviceAppleSeconds], [7.5, false, 1]);
       expect(FareTiming.fromJson(server: t.serverJson(), app: t.appJson()), t);
-      expect(t.appJson().keys, ['appWaitSeconds', 'deviceApple', 'deviceAppleSeconds']);
+      expect(t.appJson().keys, ['appWaitSeconds', 'deviceApple', 'deviceAppleSeconds', 'scheduledTraffic']);
+      expect(d.scheduledTraffic, isTrue);
+      expect(FareTiming.fromJson(app: {'scheduledTraffic': false}).scheduledTraffic, isFalse);
     });
 
     test('an iPhone answer is badged Apple Maps', () {
@@ -94,6 +96,17 @@ void main() {
       final resume = bodies.firstWhere((x) => x.containsKey('resume'));
       expect(resume['resume'], ['ai', 'osrm']);
       expect(bodies.any((x) => x['report']?['success'] == false), isTrue);
+    });
+
+    test('a scheduled ride sends its pickup time and keeps Apple Maps on the server', () async {
+      answers = [
+        {'ok': true, 'estimate': {'distance_km': 67.9, 'duration_min': 68, 'provider': 'waze'}, 'depart_at': '2026-12-03T08:15:00Z'},
+      ];
+      final r = await repo(apple: () async => fail('not asked'))
+          .estimateDetailed(a, b, departAt: DateTime.utc(2026, 12, 3, 8, 15));
+      expect(r?.estimate?.durationMin, 68);
+      expect(bodies.single['depart_at'], '2026-12-03T08:15:00.000Z');
+      expect(bodies.single.containsKey('device'), isFalse);
     });
 
     test('switched off in Admin: an ordinary request', () async {

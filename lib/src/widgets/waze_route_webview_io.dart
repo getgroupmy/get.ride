@@ -23,7 +23,7 @@ import '../core/waze_route.dart' show wazeLiveMapUrl, wazeReaderJs;
 /// [from]→[to] route from Waze's same-origin route API, returning the reader's
 /// raw JSON string (for parseWazeRoute) within [timeout]; null on any failure or
 /// no answer in time.
-Future<String?> wazeRouteViaWebView(LatLng from, LatLng to, Duration timeout) async {
+Future<String?> wazeRouteViaWebView(LatLng from, LatLng to, Duration timeout, {DateTime? departAt}) async {
   final done = Completer<String?>();
   WebViewController? controller;
   Timer? timer;
@@ -38,6 +38,7 @@ Future<String?> wazeRouteViaWebView(LatLng from, LatLng to, Duration timeout) as
     fromLng: from.longitude,
     toLat: to.latitude,
     toLng: to.longitude,
+    departAt: departAt,
   );
   try {
     controller = WebViewController()

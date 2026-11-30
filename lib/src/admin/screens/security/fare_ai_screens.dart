@@ -853,6 +853,18 @@ class _FareAiState extends ConsumerState<AdminFareAiScreen> {
             if (f.deviceApple)
               row('deviceAppleSeconds', 'Apple Maps on the iPhone', 'How long the phone waits for Apple Maps.',
                   f.deviceAppleSeconds, (v) => set(f.copyWith(deviceAppleSeconds: v))),
+            SwitchListTile(
+              key: const ValueKey('timing-scheduledTraffic'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Scheduled rides: price on the pickup time\'s traffic'),
+              subtitle: const Text(
+                'A ride booked for later asks Waze, Google Maps, Apple Maps and the AI for the traffic expected at '
+                'its pickup time, not now. Pickups within 10 minutes use live traffic. The rider sees the same '
+                'screen; the fare is fixed when it is booked.',
+              ),
+              value: f.scheduledTraffic,
+              onChanged: canEdit ? (v) => set(f.copyWith(scheduledTraffic: v)) : null,
+            ),
             if (tooLong) ...[
               const SizedBox(height: 8),
               Row(key: const ValueKey('timing-too-long'), children: [

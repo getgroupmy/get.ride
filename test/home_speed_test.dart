@@ -82,6 +82,7 @@ class _TimedAi implements RouteEstimateRepository {
     LatLng to, {
     List<LatLng> via = const [],
     FareTiming timing = FareTiming.defaults,
+    DateTime? departAt,
   }) => Future.delayed(after, () => fails ? throw StateError('AI down') : _aiEstimate);
 
   @override

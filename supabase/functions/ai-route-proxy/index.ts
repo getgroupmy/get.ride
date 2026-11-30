@@ -107,8 +107,11 @@ import {
   pickLiveFirst,
 } from "../_shared/live_balance.ts";
 import { nasRouteRequest, parseNasLink } from "../_shared/geo_nas.ts";
+import { departAtFor, departAtParam } from "../_shared/depart_at.ts";
 import {
+  type AppTiming,
   appTimingOf,
+  DEFAULT_APP_TIMING,
   deviceChain,
   deviceReportOf,
   fetchWithin,
@@ -324,6 +327,8 @@ Deno.serve(async (req: Request) => {
     resume?: unknown;
     /** The phone's Apple Maps answer, for the response log. */
     report?: unknown;
+    /** A scheduled ride's pickup time (ISO 8601): priced on the traffic expected then (depart_at.ts). */
+    depart_at?: unknown;
   };
   try {
     body = await req.json();
@@ -390,9 +395,17 @@ Deno.serve(async (req: Request) => {
   if (chain.length === 0) {
     return json({ ok: true, estimate: null, reason: "service_disabled" });
   }
+  // The apps' switches (fare_timing), read only when this request needs one.
+  const app = body.device === "ios_mapkit" || body.depart_at !== undefined
+    ? await appTiming(admin)
+    : DEFAULT_APP_TIMING;
+  // A scheduled ride (fare_timing.scheduledTraffic): every route server and the
+  // AI are asked for the traffic expected at the pickup time. Null: live traffic.
+  const departAt = departAtFor(body.depart_at, new Date(), app.scheduledTraffic);
   // An iPhone that asks Apple Maps itself (fare_timing.deviceApple): Apple
-  // Maps' place in the order is handed to the phone.
-  const onDevice = body.device === "ios_mapkit" && await deviceAppleOn(admin);
+  // Maps' place in the order is handed to the phone. Not for a scheduled ride:
+  // the phone's Apple Maps reads live traffic, the Apple Maps server the pickup time's.
+  const onDevice = body.device === "ios_mapkit" && app.deviceApple && !departAt;
   if (onDevice) chain = deviceChain(chain);
   const resuming = Array.isArray(body.resume);
   if (resuming) chain = resumeSteps(chain, body.resume);
@@ -420,6 +433,7 @@ Deno.serve(async (req: Request) => {
     testFuture: testAccountCheck(rpcTestAccountLookup((fn, args) => admin.rpc(fn, args)))(userId),
     liveFirst,
     timing: serverTimingOf(config as Record<string, unknown>),
+    departAt,
   };
   let reason = "no_estimate";
   for (const [i, step] of chain.entries()) {
@@ -436,7 +450,9 @@ Deno.serve(async (req: Request) => {
       : step === "ai"
       ? await estimateFromAi(ctx)
       : await estimateFromOsrm(ctx);
-    if (r.estimate) return json({ ok: true, estimate: r.estimate });
+    if (r.estimate) {
+      return json({ ok: true, estimate: r.estimate, ...(departAt ? { depart_at: departAtParam(departAt) } : {}) });
+    }
     reason = r.reason;
   }
   return json({ ok: true, estimate: null, reason });
@@ -457,15 +473,18 @@ interface StepContext {
   liveFirst?: LiveFirst;
   /** The time limits per step (Admin › Fare AI › Time limits). */
   timing: ServerTiming;
+  /** A scheduled ride's pickup time (depart_at.ts); null for live traffic. */
+  departAt: Date | null;
 }
 
-/** Whether iPhones ask Apple Maps themselves (`fare_timing.deviceApple`,
- * on unless an admin turned it off). An unreadable setting: on. */
+/** The apps' switches (`fare_timing`): whether iPhones ask Apple Maps
+ * themselves and whether scheduled rides get the pickup time's traffic, both
+ * on unless an admin turned them off. An unreadable setting: the defaults. */
 // deno-lint-ignore no-explicit-any
-async function deviceAppleOn(admin: any): Promise<boolean> {
+async function appTiming(admin: any): Promise<AppTiming> {
   const { data, error } = await admin.from("app_settings").select("value").eq("key", "fare_timing").maybeSingle();
-  if (error) return true;
-  return appTimingOf(data?.value).deviceApple;
+  if (error) return DEFAULT_APP_TIMING;
+  return appTimingOf(data?.value);
 }
 
 /** Logs a phone's Apple Maps (MapKit) answer in the response log, as
@@ -576,7 +595,7 @@ async function estimateFromAi(ctx: StepContext): Promise<StepResult> {
   if (available.length === 0) return { estimate: null, reason: "keys_cooling_down" };
 
   const request = resolveRequest(config.request);
-  const prompt = buildPrompt(request, origin, destination, stops);
+  const prompt = buildPrompt(request, origin, destination, stops, ctx.departAt);
   const trendSettings = resolveTrendSettings(config.trend);
 
   for (const cand of available) {
@@ -633,7 +652,7 @@ async function estimateFromAi(ctx: StepContext): Promise<StepResult> {
       error: errorMsg,
       latency_ms: latencyMs,
       raw_response: result.content ? result.content.substring(0, 4000) : null,
-      extra: withStops(parsed ? extrasOf(parsed) : null, stops),
+      extra: withDepartAt(withStops(parsed ? extrasOf(parsed) : null, stops), ctx.departAt),
       standard_duration_min: standard?.min ?? null,
       standard_distance_km: standard?.km ?? null,
       // Only when true: a database before 0241 has no such column.
@@ -747,7 +766,7 @@ async function estimateFromRouteServers(ctx: StepContext, kind: RouteServerKind)
     const left = deadline - Date.now();
     if (left < 300) return { estimate: null, reason: `${p}_out_of_time` };
     const started = Date.now();
-    const result = await askWazeServer(server, points, fetch, left, kind.sourceName);
+    const result = await askWazeServer(server, points, fetch, left, kind.sourceName, ctx.departAt);
     const latencyMs = Date.now() - started;
     const parsed: RouteEstimate | null = result.estimate ? { ...result.estimate } : null;
     const standard = await ctx.standardFuture;
@@ -777,7 +796,7 @@ async function estimateFromRouteServers(ctx: StepContext, kind: RouteServerKind)
       error: result.error,
       latency_ms: latencyMs,
       raw_response: result.raw ? result.raw.substring(0, 4000) : null,
-      extra: withLiveFirst(withStops(parsed ? extrasOf(parsed) : null, stops), ctx.liveFirst),
+      extra: withDepartAt(withLiveFirst(withStops(parsed ? extrasOf(parsed) : null, stops), ctx.liveFirst), ctx.departAt),
       standard_duration_min: standard?.min ?? null,
       standard_distance_km: standard?.km ?? null,
       ...((await ctx.testFuture) ? { is_test: true } : {}),
@@ -872,6 +891,11 @@ function extrasOf(e: RouteEstimate): Record<string, unknown> | null {
 /** Notes which live-traffic step went first (the balance) on a Waze / Google Maps log row. */
 function withLiveFirst(extra: Record<string, unknown> | null, liveFirst?: LiveFirst): Record<string, unknown> | null {
   return liveFirst ? { ...(extra ?? {}), live_first: liveFirst } : extra;
+}
+
+/** A scheduled ride's pickup time in the response log, so a forecast fare is told from a live one. */
+function withDepartAt(extra: Record<string, unknown> | null, departAt: Date | null): Record<string, unknown> | null {
+  return departAt ? { ...(extra ?? {}), depart_at: departAtParam(departAt) } : extra;
 }
 
 function withStops(extra: Record<string, unknown> | null, stops: LatLng[]): Record<string, unknown> | null {

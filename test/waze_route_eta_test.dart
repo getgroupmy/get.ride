@@ -18,7 +18,7 @@ void main() {
 
   test('off (no rules): null, and the WebView is never opened', () async {
     var calls = 0;
-    final c = make(rules: const [], fetch: (_, _, _) async {
+    final c = make(rules: const [], fetch: (_, _, _, {departAt}) async {
       calls++;
       return '{"km":2.3,"min":16}';
     });
@@ -28,7 +28,7 @@ void main() {
 
   test('a master row with the driver ETA off: null, no WebView', () async {
     var calls = 0;
-    final c = make(rules: const [WazeRouteRule(level: 'master')], fetch: (_, _, _) async {
+    final c = make(rules: const [WazeRouteRule(level: 'master')], fetch: (_, _, _, {departAt}) async {
       calls++;
       return '{"km":2.3,"min":16}';
     });
@@ -39,7 +39,7 @@ void main() {
   test('on: the Waze answer, parsed to the chip shape', () async {
     final c = make(
       rules: const [WazeRouteRule(level: 'master', driverPickupEta: true)],
-      fetch: (_, _, _) async => '{"km":2.3,"min":16}',
+      fetch: (_, _, _, {departAt}) async => '{"km":2.3,"min":16}',
     );
     expect(await c.read(wazeRouteEtaProvider).pickupEta('r1', from, to), (km: 2.3, minutes: 16));
   });
@@ -48,7 +48,7 @@ void main() {
     var calls = 0;
     final c = make(
       rules: const [WazeRouteRule(level: 'master', driverPickupEta: true)],
-      fetch: (_, _, _) async {
+      fetch: (_, _, _, {departAt}) async {
         calls++;
         await Future<void>.delayed(const Duration(milliseconds: 10));
         return 'ETA 16 min · 2.3 km';
@@ -64,7 +64,7 @@ void main() {
   test('an unparseable answer is null, so the current estimate is kept', () async {
     final c = make(
       rules: const [WazeRouteRule(level: 'master', driverPickupEta: true)],
-      fetch: (_, _, _) async => 'no numbers here',
+      fetch: (_, _, _, {departAt}) async => 'no numbers here',
     );
     expect(await c.read(wazeRouteEtaProvider).pickupEta('r1', from, to), isNull);
   });

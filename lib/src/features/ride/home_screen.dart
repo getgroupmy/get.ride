@@ -37,6 +37,7 @@ import '../../core/driver_eta.dart';
 import '../../core/fare.dart';
 import '../../core/fare_info.dart' show demandIncludesNote, demandUplift, demandUpliftLabel, fareRateLines;
 import '../../core/scheduled_rides.dart';
+import '../../core/scheduled_traffic.dart';
 import '../../core/search_timer.dart';
 import '../../core/smart_address.dart' show isCoordinateLabel;
 import '../../core/fare_tariff.dart';
@@ -1256,9 +1257,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
             .timeout(const Duration(milliseconds: 400), onTimeout: () => FareTiming.defaults)
             .catchError((_) => FareTiming.defaults);
     if (!mounted || seq != _routeSeq) return;
+    // A scheduled ride is priced on the traffic expected at its pickup time
+    // (Admin › Fare AI › Time limits); null prices live traffic, as for now.
+    final departAt = forecastDepartAt(_scheduleAt, now: DateTime.now(), on: timing.scheduledTraffic);
     final aiFuture = ref
         .read(routeEstimateRepositoryProvider)
-        .estimateDetailed(a.point, b.point, via: via, timing: timing)
+        .estimateDetailed(a.point, b.point, via: via, timing: timing, departAt: departAt)
         .timeout(timing.appWait, onTimeout: () => null);
     final r = await ref.read(geoServiceProvider).route(a.point, b.point, via: via);
     if (!mounted || seq != _routeSeq) return;
@@ -1308,7 +1312,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     // later. Off / Waze slow / out of band / over the quote: null, and the
     // client fare stands, exactly as today. "Turn off AI fare" keeps the plain
     // route, so it turns this off too.
-    final wazeFare = await _wazeBookingFare(a.point, b.point, aiEst);
+    final wazeFare = await _wazeBookingFare(a.point, b.point, aiEst, departAt: departAt);
     if (!mounted || seq != _routeSeq) return;
     // deviceAppleMaps rung (fare_ladder): on iPhone, when the Waze read did not
     // price the fare and the region's chain reaches the Apple Maps rung before
@@ -1317,7 +1321,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     // rung, or the AI rung is taken first — so it costs an extra MKDirections
     // call only when it is the fare that will actually be used.
     double? appleKm, appleMin;
-    if (!(wazeFare?.usable ?? false) && canAskAppleMapsOnDevice) {
+    // Not for a scheduled ride: the phone's Apple Maps reads live traffic only
+    // (the Apple Maps server step answered for the pickup time instead).
+    if (!(wazeFare?.usable ?? false) && canAskAppleMapsOnDevice && departAt == null) {
       var reachApple = false;
       for (final rung in _fareRungs) {
         if (rung == FareRung.deviceWaze) continue;
@@ -1379,7 +1385,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// current fare. The quote is the base route fare the rider would otherwise
   /// see, which the server never exceeds. Runs the hidden WebView, so it is
   /// awaited inside the fare window only when the switch is on.
-  Future<WazeBookingFare?> _wazeBookingFare(LatLng pickup, LatLng drop, RouteEstimate? aiEst) async {
+  Future<WazeBookingFare?> _wazeBookingFare(LatLng pickup, LatLng drop, RouteEstimate? aiEst,
+      {DateTime? departAt}) async {
     if (_rideDisplay.aiFareOff) return null;
     final r = _route;
     if (r == null) return null;
@@ -1414,6 +1421,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
             demand: demand,
             routeMin: r.durationMin,
             pickupGeo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb),
+            departAt: departAt,
           );
     } catch (_) {
       return null;
@@ -1892,12 +1900,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       return;
     }
     final at = await _pickLater(c);
-    if (at != null && mounted) setState(() => _scheduleAt = at);
+    if (at != null && mounted) _setScheduleAt(at);
   }
 
   /// The Now side of the toggle: drop any scheduled pickup time (book for now).
   void _selectNow() {
-    if (_scheduleAt != null) setState(() => _scheduleAt = null);
+    if (_scheduleAt != null) _setScheduleAt(null);
+  }
+
+  /// A new pickup time (null: now). The fare is priced on the traffic expected
+  /// then (scheduled_traffic.dart), so a trip already routed is priced again
+  /// behind the usual "Calculating fare" box; the fare booked is that one.
+  void _setScheduleAt(DateTime? at) {
+    final before = _scheduleAt;
+    setState(() => _scheduleAt = at);
+    if (_repriceForTime(before, at)) unawaited(_updateRoute());
+  }
+
+  /// Whether a change of pickup time changes what the fare is priced on: only
+  /// with a trip to price and the switch on (Admin › Fare AI › Time limits).
+  bool _repriceForTime(DateTime? before, DateTime? after) {
+    if (_pickup == null || _drop == null || before == after) return false;
+    final timing = ref.read(fareTimingProvider).value ?? FareTiming.defaults;
+    final now = DateTime.now();
+    return forecastDepartAt(before, now: now, on: timing.scheduledTraffic) !=
+        forecastDepartAt(after, now: now, on: timing.scheduledTraffic);
   }
 
   /// The ride sheet's booking row. When the Later chip is on, the Now/Later
@@ -3070,11 +3097,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// time (see [_openLaterFromChip]) and books on "Find a driver".
   Future<void> _bookLater(DateTime at) async {
     if (!mounted) return;
+    final before = _scheduleAt;
     setState(() => _scheduleAt = at);
+    // Priced on the traffic expected at the pickup time before it is booked.
+    if (_repriceForTime(before, at)) await _updateRoute();
+    if (!mounted) return;
     try {
       await _find();
     } finally {
-      if (mounted && _scheduleAt != null) setState(() => _scheduleAt = null);
+      if (mounted && _scheduleAt != null) _setScheduleAt(null);
     }
   }
 

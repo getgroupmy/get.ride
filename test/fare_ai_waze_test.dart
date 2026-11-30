@@ -270,6 +270,8 @@ void main() {
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Save changes'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
     final c = repo.saved.single;
@@ -495,10 +497,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('timing-deviceAppleSeconds')), findsNothing);
 
+    // Scheduled rides on the pickup time's traffic: on by default, turned off here.
+    expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('timing-scheduledTraffic'))).value, isTrue);
+    await tester.tap(find.byKey(const ValueKey('timing-scheduledTraffic')));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
     final f = repo.saved.single.timing;
-    expect([f.wazeSeconds, f.gmapSeconds, f.deviceApple], [15, 0.5, false]);
+    expect([f.wazeSeconds, f.gmapSeconds, f.deviceApple, f.scheduledTraffic], [15, 0.5, false, false]);
     expect(repo.saved.single.toJson()['timing']['wazeSeconds'], 15);
   });
 

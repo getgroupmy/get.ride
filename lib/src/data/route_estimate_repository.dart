@@ -37,20 +37,25 @@ class RouteEstimateRepository {
   /// ([aiEstimateUnavailable]); null when the function could not be reached.
   /// [via] are the trip's stops in order: the AI prices the whole trip
   /// through them (see [estimateCoversStops]). [timing] says whether and
-  /// how long an iPhone asks Apple Maps itself.
+  /// how long an iPhone asks Apple Maps itself. [departAt] is a scheduled
+  /// ride's pickup time (scheduled_traffic.dart): the server asks every
+  /// provider for the traffic expected then, and the phone's own Apple Maps
+  /// (live traffic only) is not used.
   Future<({RouteEstimate? estimate, bool unavailable})?> estimateDetailed(
     LatLng from,
     LatLng to, {
     List<LatLng> via = const [],
     FareTiming timing = FareTiming.defaults,
+    DateTime? departAt,
   }) async {
     Map<String, double> point(LatLng p) => {'latitude': p.latitude, 'longitude': p.longitude};
     final trip = <String, dynamic>{
       'origin': point(from),
       'destination': point(to),
       if (via.isNotEmpty) 'waypoints': [for (final p in via) point(p)],
+      if (departAt != null) 'depart_at': departAt.toUtc().toIso8601String(),
     };
-    final onDevice = _onIphone && timing.deviceApple;
+    final onDevice = _onIphone && timing.deviceApple && departAt == null;
     try {
       final res = await _db.functions.invokeNearDb(
         'ai-route-proxy',
