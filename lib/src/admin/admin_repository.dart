@@ -611,16 +611,36 @@ class AdminRepository {
           : _updateOne('waze_route_rules', row['id'] as String, data);
     }
 
-    try {
-      await write(row);
-    } catch (e) {
-      // Older database without the strict column (migration 0452): keep the
-      // rest of the rule; the strict switch takes effect once the column is in.
-      final s = e.toString();
-      if (row.containsKey('waze_only') && (s.contains('waze_only') || s.contains('42703'))) {
-        await write({...row}..remove('waze_only'));
-      } else {
-        rethrow;
+    // Columns added by later migrations — strict (0452) and the per-platform
+    // fallback ladder (0454). An older database lacks them; drop whichever one it
+    // rejects and retry, so the rest of the rule still saves and the setting
+    // takes effect once the migration lands. Newest first: a database is likelier
+    // to be missing the latest column, and a bare 42703 does not name it.
+    const optional = ['fallback_ios', 'fallback_android', 'waze_only'];
+    var attempt = Map<String, dynamic>.of(row);
+    for (var i = 0; i <= optional.length; i++) {
+      try {
+        await write(attempt);
+        return;
+      } catch (e) {
+        final s = e.toString();
+        String? drop;
+        for (final c in optional) {
+          if (attempt.containsKey(c) && s.contains(c)) {
+            drop = c;
+            break;
+          }
+        }
+        if (drop == null && s.contains('42703')) {
+          for (final c in optional) {
+            if (attempt.containsKey(c)) {
+              drop = c;
+              break;
+            }
+          }
+        }
+        if (drop == null) rethrow;
+        attempt = Map<String, dynamic>.of(attempt)..remove(drop);
       }
     }
   }

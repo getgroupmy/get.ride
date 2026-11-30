@@ -6,6 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/fare_ladder.dart';
 import '../../core/waze_route.dart';
 import '../../data/live_tables.dart';
 import '../../data/waze_booking_fare_service.dart' show wazeLastReadProvider;
@@ -238,8 +239,11 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
   late bool _driverEta = widget.row == null ? true : widget.row!['driver_pickup_eta'] == true;
   // The booking fare is a pricing change, so it is opt-in — off for a new region.
   late bool _bookingFare = widget.row?['booking_fare'] == true;
-  // In-app Waze only (strict): opt-in, off for a new region.
-  late bool _wazeOnly = widget.row?['waze_only'] == true;
+  // The per-platform fallback chain (migration 0454): a new region defaults to
+  // today's behaviour; an existing one takes its stored value, else its legacy
+  // waze_only flag (strict).
+  late FareChain _fallbackIos = _initialChain(isIOS: true);
+  late FareChain _fallbackAndroid = _initialChain(isIOS: false);
   late double _fareBoundK = ((widget.row?['fare_bound_k'] as num?)?.toDouble() ?? 2.0).clamp(1.5, 5.0);
   late int _timeout = ((widget.row?['timeout_seconds'] as num?)?.toInt() ?? 3).clamp(2, 20);
   late bool _active = widget.row?['active'] != false;
@@ -261,6 +265,18 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
     super.dispose();
   }
 
+  /// The chain to show for [isIOS]: the row's stored key when valid, else a new
+  /// region's default (today's Waze → AI → standard), else the row's waze_only
+  /// flag mapped to strict — so an older row reads the same as it ran.
+  FareChain _initialChain({required bool isIOS}) {
+    final row = widget.row;
+    if (row == null) return FareChain.wazeAiStandard;
+    final key = (isIOS ? row['fallback_ios'] : row['fallback_android']) as String?;
+    final stored = fareChainFromKey(key, isIOS: isIOS);
+    if (stored != null) return stored;
+    return row['waze_only'] == true ? FareChain.strict : FareChain.wazeAiStandard;
+  }
+
   void _save() {
     for (final k in wazeRouteRequiredScope(_level)) {
       if (_fields[k]!.text.trim().isEmpty) {
@@ -280,7 +296,12 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
       'driver_pickup_eta': _driverEta,
       'timeout_seconds': _timeout,
       'booking_fare': _bookingFare,
-      'waze_only': _bookingFare && _wazeOnly,
+      // Legacy single flag, for app builds before migration 0454: strict only
+      // when both platforms are strict, so an older build never blocks a rider
+      // where the admin allowed a fallback on that platform.
+      'waze_only': _bookingFare && _fallbackIos.strict && _fallbackAndroid.strict,
+      'fallback_ios': _bookingFare ? _fallbackIos.key : null,
+      'fallback_android': _bookingFare ? _fallbackAndroid.key : null,
       'fare_bound_k': _fareBoundK,
       'active': _active,
       'priority': priority,
@@ -451,14 +472,44 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
                   style: TextStyle(fontSize: 12),
                 ),
               ),
-              SwitchListTile(
-                key: const ValueKey('waze-route-waze-only'),
-                contentPadding: EdgeInsets.zero,
-                title: const Text('In-app Waze only (strict)'),
-                subtitle: const Text(
-                    "Price only on the device Waze read — no fallback. Where Waze can't be read the rider sees no fare and cannot book here, so turn this on only where the on-device read is reliable."),
-                value: _wazeOnly,
-                onChanged: (v) => setState(() => _wazeOnly = v),
+              const SizedBox(height: 8),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text("Fallback when Waze can't be read", style: TextStyle(fontWeight: FontWeight.w600)),
+              ),
+              const SizedBox(height: 4),
+              SearchableDropdownFormField<FareChain>(
+                key: const ValueKey('waze-route-fallback-ios'),
+                decoration: const InputDecoration(labelText: 'iPhone', isDense: true),
+                isExpanded: true,
+                initialValue: _fallbackIos,
+                items: [
+                  for (final c in fareChainsFor(isIOS: true)) DropdownMenuItem(value: c, child: Text(c.label)),
+                ],
+                onChanged: (v) => setState(() => _fallbackIos = v ?? _fallbackIos),
+              ),
+              const SizedBox(height: 8),
+              SearchableDropdownFormField<FareChain>(
+                key: const ValueKey('waze-route-fallback-android'),
+                decoration: const InputDecoration(labelText: 'Android', isDense: true),
+                isExpanded: true,
+                initialValue: _fallbackAndroid,
+                items: [
+                  for (final c in fareChainsFor(isIOS: false)) DropdownMenuItem(value: c, child: Text(c.label)),
+                ],
+                onChanged: (v) => setState(() => _fallbackAndroid = v ?? _fallbackAndroid),
+              ),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Text(
+                    'Apple Maps is read on the phone itself and is iPhone-only, so Android has no Apple Maps step. '
+                    "Device Waze only means no fallback: where Waze can't be read the rider sees no fare and cannot "
+                    'book here, so pick that only where the on-device read is reliable.',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                ),
               ),
             ],
             const SizedBox(height: 12),

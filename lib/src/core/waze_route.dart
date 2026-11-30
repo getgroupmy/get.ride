@@ -312,6 +312,8 @@ class WazeRouteRule {
     this.id,
     this.priority = 0,
     this.updatedAt,
+    this.fallbackIos,
+    this.fallbackAndroid,
   });
 
   factory WazeRouteRule.fromRow(Map<String, dynamic> r) => WazeRouteRule(
@@ -329,6 +331,8 @@ class WazeRouteRule {
         id: r['id'] as String?,
         priority: (r['priority'] as num?)?.toInt() ?? 0,
         updatedAt: DateTime.tryParse('${r['updated_at'] ?? ''}'),
+        fallbackIos: r['fallback_ios'] as String?,
+        fallbackAndroid: r['fallback_android'] as String?,
       );
 
   final String level;
@@ -341,6 +345,12 @@ class WazeRouteRule {
   final String? country, state, city, suburb, id;
   final int priority;
   final DateTime? updatedAt;
+
+  /// The per-platform fare fallback chain keys (migration 0454); null on an
+  /// older row, which resolveFareChain (fare_ladder.dart) then derives from
+  /// wazeOnly. Kept as raw strings so this file stays free of the ladder model.
+  final String? fallbackIos;
+  final String? fallbackAndroid;
 
   /// This rule's settings as the device runs them.
   WazeRouteSettings get settings => WazeRouteSettings(
