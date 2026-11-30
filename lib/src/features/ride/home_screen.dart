@@ -114,6 +114,8 @@ import '../permissions/permission_actions.dart' show askPermission;
 import '../../data/models.dart';
 import '../../data/route_estimate_repository.dart';
 import '../../data/waze_booking_fare_service.dart';
+import '../../data/waze_route_config.dart' show wazeRouteRulesProvider;
+import 'waze_warm_reader.dart';
 import '../../data/ride_pet_repository.dart' show petConfigProvider;
 import '../../data/ride_draft_store.dart';
 import '../../data/ride_option_providers.dart';
@@ -4461,9 +4463,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       footer: wide ? footer : null,
     );
 
+    // The hidden warm Waze reader (a WebView parked on the live map) is mounted
+    // while the device booking fare is enabled anywhere, so a fare reads Waze in
+    // ~1s rather than waiting out a cold load; off, it is never created and
+    // nothing changes. The specific region gate still lives in the fare service.
+    final deviceWazePossible =
+        ref.watch(wazeRouteRulesProvider).value?.any((r) => r.bookingFare) ?? false;
     // While the fare is being worked out (Expo's "Calculating fare").
     Widget calculating(Widget body) => Stack(children: [
           Positioned.fill(child: body),
+          if (deviceWazePossible) const Positioned(top: 0, left: 0, child: WazeWarmWebView()),
           // Adding a stop shows its own steps instead.
           if (confirming && _routing && !_addingStop)
             Positioned.fill(

@@ -26,8 +26,22 @@ typedef WazeWebViewFetch = Future<String?> Function(LatLng from, LatLng to, Dura
 
 typedef WazePickupEta = ({double km, int minutes});
 
-/// The WebView leaf, as a provider so a test can swap in a fake.
-final wazeWebViewFetchProvider = Provider<WazeWebViewFetch>((_) => wazeRouteViaWebView);
+/// Holds the warm reader's fetch while a WazeWarmWebView is mounted (a hidden
+/// WebView parked on Waze's live map). A plain holder, read per fetch, so the
+/// parked reader is used in place of the cold leaf the moment it is set.
+class WazeWarmReaderHolder {
+  WazeWebViewFetch? fetch;
+}
+
+final wazeWarmReaderProvider = Provider<WazeWarmReaderHolder>((_) => WazeWarmReaderHolder());
+
+/// The WebView fetch, as a provider so a test can swap in a fake. Uses the warm
+/// reader when one is parked (it answers in ~1s, within the fare wait), else the
+/// cold per-call leaf (which a short wait outlasts).
+final wazeWebViewFetchProvider = Provider<WazeWebViewFetch>((ref) {
+  final holder = ref.watch(wazeWarmReaderProvider);
+  return (from, to, timeout) => (holder.fetch ?? wazeRouteViaWebView)(from, to, timeout);
+});
 
 final wazeRouteEtaProvider = Provider<WazeRouteEtaService>((ref) => WazeRouteEtaService(ref));
 
