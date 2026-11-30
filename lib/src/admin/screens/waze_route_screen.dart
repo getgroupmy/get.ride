@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/waze_route.dart';
 import '../../data/live_tables.dart';
+import '../../data/waze_booking_fare_service.dart' show wazeLastReadProvider;
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
@@ -101,7 +102,7 @@ class AdminWazeRouteScreen extends ConsumerWidget {
                       '(everywhere).\n\n'
                       'Driver — To pickup ETA shows a driver who gets a new request the "To pickup" time and '
                       'distance from Waze instead of the built-in estimate; the timeout is how long the app waits '
-                      'for Waze first (2–10 seconds).\n\n'
+                      'for Waze first (2–20 seconds).\n\n'
                       'Rider — booking fare prices the rider booking fare on the Waze distance read on their own '
                       'device. The number is never billed as-is: the server bounds it against its own straight-line '
                       'measure (within the distance bound) and re-prices it on the fare card, and never charges more '
@@ -170,6 +171,8 @@ class AdminWazeRouteScreen extends ConsumerWidget {
               ),
             const SizedBox(height: 8),
             const WazeDeviceTestCard(),
+            const SizedBox(height: 12),
+            const WazeLastReadCard(),
           ]);
         },
       ),
@@ -238,7 +241,7 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
   // In-app Waze only (strict): opt-in, off for a new region.
   late bool _wazeOnly = widget.row?['waze_only'] == true;
   late double _fareBoundK = ((widget.row?['fare_bound_k'] as num?)?.toDouble() ?? 2.0).clamp(1.5, 5.0);
-  late int _timeout = ((widget.row?['timeout_seconds'] as num?)?.toInt() ?? 3).clamp(2, 10);
+  late int _timeout = ((widget.row?['timeout_seconds'] as num?)?.toInt() ?? 3).clamp(2, 20);
   late bool _active = widget.row?['active'] != false;
   late final _priority = TextEditingController(text: '${widget.row?['priority'] ?? 0}');
   late final _note = TextEditingController(text: widget.row?['note'] as String?);
@@ -387,7 +390,7 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
                 IconButton(
                   key: const ValueKey('waze-route-timeout-plus'),
                   tooltip: 'More',
-                  onPressed: _timeout >= 10 ? null : () => setState(() => _timeout += 1),
+                  onPressed: _timeout >= 20 ? null : () => setState(() => _timeout += 1),
                   icon: const Icon(Icons.add_circle_outline),
                 ),
               ]),
@@ -395,7 +398,8 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
             const Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'How long to wait for Waze before the current estimate is shown (2–10s).',
+                'How long to wait for Waze before the current estimate is shown (2–20s). '
+                'A longer wait catches a slow read, at the cost of the rider waiting longer before the fare shows.',
                 style: TextStyle(fontSize: 12),
               ),
             ),
@@ -495,6 +499,72 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
           child: const Text('Save'),
         ),
       ],
+    );
+  }
+}
+
+/// Shows why the last on-device booking-fare read ended on this device — the
+/// reason a fare fell back (timed out, reCAPTCHA refused, network error, …),
+/// read from wazeLastReadProvider. A timeout points at a longer "Wait for Waze";
+/// a refusal does not. Web-safe (no WebView), so it sits on the shared screen.
+class WazeLastReadCard extends ConsumerWidget {
+  const WazeLastReadCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: ValueListenableBuilder<WazeReadLog?>(
+          valueListenable: ref.watch(wazeLastReadProvider),
+          builder: (context, log, _) {
+            if (log == null) {
+              return Row(children: [
+                Icon(Icons.history, size: 18, color: scheme.onSurfaceVariant),
+                const SizedBox(width: 8),
+                const Expanded(
+                  child: Text('Last booking-fare read: none yet on this device',
+                      key: ValueKey('waze-last-read-label'), style: TextStyle(fontSize: 13)),
+                ),
+              ]);
+            }
+            final ok = log.ok;
+            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Icon(ok ? Icons.check_circle_outline : Icons.error_outline,
+                    size: 18, color: ok ? scheme.primary : scheme.error),
+                const SizedBox(width: 8),
+                const Expanded(
+                    child: Text('Last booking-fare read', style: TextStyle(fontWeight: FontWeight.w600))),
+                Text('${(log.ms / 1000).toStringAsFixed(1)}s',
+                    style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+              ]),
+              const SizedBox(height: 6),
+              Text(
+                log.outcome.label,
+                key: const ValueKey('waze-last-read-label'),
+                style: TextStyle(fontSize: 13, color: ok ? null : scheme.error),
+              ),
+              if (log.km != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text('${log.km!.toStringAsFixed(1)} km read from Waze', style: const TextStyle(fontSize: 12)),
+                ),
+              if (log.outcome.moreTimeWouldHelp)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text('A longer "Wait for Waze" above may catch this read.',
+                      style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+                ),
+              if (log.raw != null) ...[
+                const SizedBox(height: 8),
+                SelectableText(log.raw!, style: const TextStyle(fontFamily: 'monospace', fontSize: 11)),
+              ],
+            ]);
+          },
+        ),
+      ),
     );
   }
 }

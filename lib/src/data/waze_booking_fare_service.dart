@@ -10,6 +10,7 @@
 // The region gating is the same as the driver ETA (waze_route_eta.dart); the
 // hidden WebView and the RPC are both injected as providers so the orchestration
 // is tested without a WebView or a database.
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -42,6 +43,12 @@ final wazeBookingFareRpcProvider = Provider<WazeBookingFareRpc>(
 final wazeBookingFareServiceProvider =
     Provider<WazeBookingFareService>((ref) => WazeBookingFareService(ref));
 
+/// The last on-device Waze read the booking fare ran on this device, for the
+/// admin diagnostic (Admin → Waze route source). A plain notifier updated on
+/// every read, so a fare that fell back can be explained — timed out, reCAPTCHA
+/// refused, network error, and so on.
+final wazeLastReadProvider = Provider<ValueNotifier<WazeReadLog?>>((_) => ValueNotifier<WazeReadLog?>(null));
+
 class WazeBookingFareService {
   WazeBookingFareService(this._ref);
 
@@ -72,13 +79,24 @@ class WazeBookingFareService {
     if (!settings.bookingFare) return null;
 
     // The hidden WebView reads the pickup → drop route; nothing usable keeps the
-    // current fare.
-    WazeEstimate? route;
+    // current fare. The read's outcome is recorded (wazeLastReadProvider) so a
+    // fare that fell back is explainable in Admin → Waze route source — a
+    // timeout (a longer wait may catch it) reads differently from a reCAPTCHA
+    // refusal (more time would not help).
+    final readStart = DateTime.now();
+    String? raw;
     try {
-      route = parseWazeRoute(await _ref.read(wazeWebViewFetchProvider)(pickup, drop, settings.timeout));
+      raw = await _ref.read(wazeWebViewFetchProvider)(pickup, drop, settings.timeout);
     } catch (_) {
-      return null;
+      raw = null;
     }
+    final log = classifyWazeRead(raw, ms: DateTime.now().difference(readStart).inMilliseconds, at: DateTime.now());
+    _ref.read(wazeLastReadProvider).value = log;
+    if (kDebugMode) {
+      debugPrint('[waze] booking read: ${log.outcome.label} '
+          '(${log.ms}ms${log.stage == null ? '' : ', stage ${log.stage}'}${log.status == null ? '' : ', http ${log.status}'})');
+    }
+    final route = parseWazeRoute(raw);
     if (route == null) return null;
 
     // The server bounds + prices it, never above the quote; only a usable fare

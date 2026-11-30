@@ -235,7 +235,7 @@ String wazeReaderJs({
 
 /// The admin's Waze-route settings for the region a device resolved, as the
 /// device runs them. Off by default; the timeout is the wait before the current
-/// estimate takes over, clamped to a sane 2–10 s.
+/// estimate takes over, clamped to a sane 2–20 s.
 class WazeRouteSettings {
   const WazeRouteSettings(
       {this.driverPickupEta = false, this.bookingFare = false, this.wazeOnly = false, this.timeoutSeconds = 3});
@@ -261,7 +261,7 @@ class WazeRouteSettings {
 
   static int _clampTimeout(Object? v) {
     final n = v is num ? v.round() : (v is String ? int.tryParse(v.trim()) : null);
-    return (n ?? 3).clamp(2, 10);
+    return (n ?? 3).clamp(2, 20);
   }
 
   /// From a stored settings map (tolerant of a few key spellings). Defaults —
@@ -421,3 +421,101 @@ String wazeRouteScopeLabel(Map<String, dynamic> r) => switch (r['level']) {
           .where((s) => s.trim().isNotEmpty)
           .join(', '),
     };
+
+/// Why the last on-device Waze read ended — the reason a booking fare fell back
+/// to the normal flow. Read off the `stage` the injected reader (wazeReaderJs)
+/// posts on a miss, plus a timeout when nothing comes back within the wait.
+enum WazeReadOutcome {
+  ok, // a usable route came back
+  timedOut, // nothing answered within the wait (slow network, or the reader not warmed)
+  recaptchaRefused, // Waze rejected the minted token (403/429) — reader stage 'refused'
+  recaptchaNotReady, // the token never loaded/minted — reader stage 'grecaptcha' / 'mint'
+  noRoute, // Waze answered but returned no usable route — reader stage 'route' / 'parse'
+  httpError, // Waze answered with an error status — reader stage 'http'
+  networkError, // the fetch itself failed — reader stage 'fetch'
+  unknown, // a payload that could not be placed
+}
+
+extension WazeReadOutcomeLabel on WazeReadOutcome {
+  /// A short line for the admin diagnostic.
+  String get label => switch (this) {
+        WazeReadOutcome.ok => 'Read OK',
+        WazeReadOutcome.timedOut => 'Timed out — no answer within the wait (slow, or the reader was not warmed)',
+        WazeReadOutcome.recaptchaRefused => 'reCAPTCHA refused — Waze rejected the token (403/429)',
+        WazeReadOutcome.recaptchaNotReady => 'reCAPTCHA not ready — the token never minted on the page',
+        WazeReadOutcome.noRoute => 'No route — Waze answered but returned no route',
+        WazeReadOutcome.httpError => 'HTTP error — Waze answered with an error status',
+        WazeReadOutcome.networkError => 'Network error reaching Waze',
+        WazeReadOutcome.unknown => 'Unknown read result',
+      };
+
+  /// Only a timeout is a case a longer "Wait for Waze" could have caught; a
+  /// refusal or network error would miss however long the app waits.
+  bool get moreTimeWouldHelp => this == WazeReadOutcome.timedOut;
+}
+
+/// One on-device Waze read, kept for the admin diagnostic (Admin → Waze route
+/// source): what happened, how long it ran, the reader's stage and HTTP status
+/// if any, the distance on a hit, and the raw payload (trimmed).
+class WazeReadLog {
+  const WazeReadLog({required this.outcome, required this.ms, this.stage, this.status, this.km, this.raw, this.at});
+
+  final WazeReadOutcome outcome;
+  final int ms;
+  final String? stage;
+  final int? status;
+  final double? km;
+  final String? raw;
+  final DateTime? at;
+
+  bool get ok => outcome == WazeReadOutcome.ok;
+}
+
+String _trimWazeRaw(String s) => s.length <= 500 ? s : '${s.substring(0, 500)}…';
+
+/// Classify what one on-device read returned. [raw] is the reader's payload, or
+/// null/empty when nothing came back within the wait (a timeout). Pure, so the
+/// reasons are unit-tested; the live read records the result for the admin panel.
+WazeReadLog classifyWazeRead(String? raw, {required int ms, DateTime? at}) {
+  final t = raw?.trim() ?? '';
+  if (t.isEmpty) return WazeReadLog(outcome: WazeReadOutcome.timedOut, ms: ms, at: at);
+  Map<String, Object?>? m;
+  try {
+    final d = jsonDecode(t);
+    if (d is Map) m = d.map((k, v) => MapEntry('$k', v));
+  } catch (_) {}
+  // A non-JSON fragment (a scraped "2.3 km ... 16 min") is a hit if it parses.
+  if (m == null) {
+    final est = parseWazeRoute(t);
+    return WazeReadLog(
+      outcome: est == null ? WazeReadOutcome.unknown : WazeReadOutcome.ok,
+      ms: ms,
+      km: est?.km,
+      raw: _trimWazeRaw(t),
+      at: at,
+    );
+  }
+  final stage = m['stage'] == null ? null : '${m['stage']}';
+  final status = m['status'] is num ? (m['status']! as num).toInt() : null;
+  if (m['ok'] == true) {
+    final est = parseWazeRoute(t);
+    return WazeReadLog(
+      outcome: est == null ? WazeReadOutcome.noRoute : WazeReadOutcome.ok,
+      ms: ms,
+      stage: stage,
+      status: status,
+      km: est?.km,
+      raw: _trimWazeRaw(t),
+      at: at,
+    );
+  }
+  final outcome = switch (stage) {
+    'refused' => WazeReadOutcome.recaptchaRefused,
+    'grecaptcha' || 'mint' => WazeReadOutcome.recaptchaNotReady,
+    'http' => WazeReadOutcome.httpError,
+    'fetch' => WazeReadOutcome.networkError,
+    'route' || 'parse' => WazeReadOutcome.noRoute,
+    _ => WazeReadOutcome.unknown,
+  };
+  return WazeReadLog(outcome: outcome, ms: ms, stage: stage, status: status, raw: _trimWazeRaw(t), at: at);
+}
