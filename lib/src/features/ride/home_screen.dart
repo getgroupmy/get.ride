@@ -1318,7 +1318,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       _wazeFare = wazeFare;
       _ai = wazeFare != null
           ? deviceWazeEstimate(wazeFare.distanceKm ?? aiEst?.distanceKm ?? 0,
-              wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length)
+              wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length, trend: aiEst?.trend)
           : aiEst;
       _wazeStrictBlocked = strictBlocked;
       _routing = false;
@@ -1349,6 +1349,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     final quote = quoteFare(_tariffFor(_service), basis.distanceKm, basis.durationMin,
             multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
         .fare;
+    // The demand surge the quote carries (the AI fare over the plain route), so
+    // the server surges the device fare too — a high-demand trip shows the high
+    // fare and the demand band, not the flat card. Clamped as the server does.
+    final usualBasis = fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: null);
+    final usual = quoteFare(_tariffFor(_service), usualBasis.distanceKm, usualBasis.durationMin,
+            multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
+        .fare;
+    final demand = usual > 0 ? (quote / usual).clamp(1.0, 5.0).toDouble() : 1.0;
     final a = _pickupArea;
     try {
       return await ref.read(wazeBookingFareServiceProvider).fare(
@@ -1356,6 +1364,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
             pickup: pickup,
             drop: drop,
             quote: quote,
+            demand: demand,
             pickupGeo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb),
           );
     } catch (_) {

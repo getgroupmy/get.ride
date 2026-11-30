@@ -32,6 +32,7 @@ typedef WazeBookingFareRpc = Future<WazeBookingFare?> Function({
   required double distanceKm,
   required double durationMin,
   required double quote,
+  double demand,
 });
 
 final wazeBookingFareRpcProvider = Provider<WazeBookingFareRpc>(
@@ -55,6 +56,7 @@ class WazeBookingFareService {
     required LatLng pickup,
     required LatLng drop,
     required double quote,
+    double demand = 1,
     Geo? pickupGeo,
   }) async {
     final rules = await _rules();
@@ -89,6 +91,7 @@ class WazeBookingFareService {
         distanceKm: route.km,
         durationMin: route.minutes.toDouble(),
         quote: quote,
+        demand: demand,
       );
       return result != null && result.usable ? result : null;
     } catch (_) {

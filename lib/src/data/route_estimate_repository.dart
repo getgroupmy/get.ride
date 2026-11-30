@@ -100,21 +100,28 @@ class RouteEstimateRepository {
     required double distanceKm,
     required double durationMin,
     required double quote,
+    double demand = 1,
   }) async {
+    final base = {
+      'p_service': service,
+      'p_pickup_lat': pickup.latitude,
+      'p_pickup_lng': pickup.longitude,
+      'p_drop_lat': drop.latitude,
+      'p_drop_lng': drop.longitude,
+      'p_distance_km': distanceKm,
+      'p_duration_min': durationMin,
+      'p_quote': quote,
+    };
     try {
-      final res = await _db.rpc('ride_waze_booking_fare', params: {
-        'p_service': service,
-        'p_pickup_lat': pickup.latitude,
-        'p_pickup_lng': pickup.longitude,
-        'p_drop_lat': drop.latitude,
-        'p_drop_lng': drop.longitude,
-        'p_distance_km': distanceKm,
-        'p_duration_min': durationMin,
-        'p_quote': quote,
-      });
-      return parseWazeBookingFare(res);
+      return parseWazeBookingFare(
+          await _db.rpc('ride_waze_booking_fare', params: {...base, 'p_demand': demand}));
     } catch (_) {
-      return null;
+      // Older database without the demand param (migration 0453): price flat.
+      try {
+        return parseWazeBookingFare(await _db.rpc('ride_waze_booking_fare', params: base));
+      } catch (_) {
+        return null;
+      }
     }
   }
 }
@@ -134,11 +141,12 @@ RouteEstimate deviceAppleEstimate(double km, double minutes, int stops) => Route
 /// distance and time are the device's; the fare is priced and bounded by the
 /// server ([RouteEstimateRepository.wazeBookingFare]), so the client never
 /// bills this distance itself.
-RouteEstimate deviceWazeEstimate(double km, double minutes, int stops) => RouteEstimate(
+RouteEstimate deviceWazeEstimate(double km, double minutes, int stops, {FareTrend? trend}) => RouteEstimate(
       distanceKm: (km * 10).round() / 10,
       durationMin: minutes.ceilToDouble(),
       summary: 'Waze on this device',
       provider: 'waze_device',
+      trend: trend,
       stops: stops,
     );
 
