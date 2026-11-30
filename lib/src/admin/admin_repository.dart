@@ -603,11 +603,26 @@ class AdminRepository {
         await _db.from('waze_route_rules').select().order('updated_at', ascending: false),
       );
 
-  Future<void> saveWazeRouteRule(Map<String, dynamic> row) {
-    final data = {...row, 'updated_at': _now};
-    return row['id'] == null
-        ? _db.from('waze_route_rules').insert(data..remove('id'))
-        : _updateOne('waze_route_rules', row['id'] as String, data);
+  Future<void> saveWazeRouteRule(Map<String, dynamic> row) async {
+    Future<void> write(Map<String, dynamic> r) {
+      final data = {...r, 'updated_at': _now};
+      return row['id'] == null
+          ? _db.from('waze_route_rules').insert(data..remove('id'))
+          : _updateOne('waze_route_rules', row['id'] as String, data);
+    }
+
+    try {
+      await write(row);
+    } catch (e) {
+      // Older database without the strict column (migration 0452): keep the
+      // rest of the rule; the strict switch takes effect once the column is in.
+      final s = e.toString();
+      if (row.containsKey('waze_only') && (s.contains('waze_only') || s.contains('42703'))) {
+        await write({...row}..remove('waze_only'));
+      } else {
+        rethrow;
+      }
+    }
   }
 
   Future<void> deleteWazeRouteRule(String id) => _db.from('waze_route_rules').delete().eq('id', id);

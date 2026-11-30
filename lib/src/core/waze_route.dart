@@ -237,7 +237,8 @@ String wazeReaderJs({
 /// device runs them. Off by default; the timeout is the wait before the current
 /// estimate takes over, clamped to a sane 2–10 s.
 class WazeRouteSettings {
-  const WazeRouteSettings({this.driverPickupEta = false, this.bookingFare = false, this.timeoutSeconds = 3});
+  const WazeRouteSettings(
+      {this.driverPickupEta = false, this.bookingFare = false, this.wazeOnly = false, this.timeoutSeconds = 3});
 
   /// Point 2: read the driver-to-pickup ETA from Waze.
   final bool driverPickupEta;
@@ -247,6 +248,11 @@ class WazeRouteSettings {
   /// to decide whether to run the hidden WebView at all; the distance bound and
   /// the pricing stay on the server.
   final bool bookingFare;
+
+  /// In-app Waze only (strict, migration 0452): the booking fare must come from
+  /// the on-device Waze read, with no fallback to the server chain or the client
+  /// tariff. Resolved on the device; the server still bounds, prices and caps.
+  final bool wazeOnly;
 
   /// Seconds to wait for Waze before falling back.
   final int timeoutSeconds;
@@ -265,15 +271,21 @@ class WazeRouteSettings {
     if (m == null) return const WazeRouteSettings();
     final eta = m['driverPickupEta'] == true || m['driver_pickup_eta'] == true || m['driverEta'] == true;
     final fare = m['bookingFare'] == true || m['booking_fare'] == true;
+    final only = m['wazeOnly'] == true || m['waze_only'] == true;
     return WazeRouteSettings(
       driverPickupEta: eta,
       bookingFare: fare,
+      wazeOnly: only,
       timeoutSeconds: _clampTimeout(m['timeoutSeconds'] ?? m['timeout_s'] ?? m['timeout']),
     );
   }
 
-  Map<String, dynamic> toMap() =>
-      {'driverPickupEta': driverPickupEta, 'bookingFare': bookingFare, 'timeoutSeconds': timeoutSeconds};
+  Map<String, dynamic> toMap() => {
+        'driverPickupEta': driverPickupEta,
+        'bookingFare': bookingFare,
+        'wazeOnly': wazeOnly,
+        'timeoutSeconds': timeoutSeconds,
+      };
 }
 
 /// A per-region Waze-route rule (migration 0450; 0451 adds the booking fare):
@@ -289,6 +301,7 @@ class WazeRouteRule {
     required this.level,
     this.driverPickupEta = false,
     this.bookingFare = false,
+    this.wazeOnly = false,
     this.fareBoundK = 2.0,
     this.timeoutSeconds = 3,
     this.active = true,
@@ -305,6 +318,7 @@ class WazeRouteRule {
         level: r['level'] as String,
         driverPickupEta: r['driver_pickup_eta'] == true,
         bookingFare: r['booking_fare'] == true,
+        wazeOnly: r['waze_only'] == true,
         fareBoundK: _clampFareBoundK(r['fare_bound_k']),
         timeoutSeconds: WazeRouteSettings._clampTimeout(r['timeout_seconds']),
         active: r['active'] != false,
@@ -320,6 +334,7 @@ class WazeRouteRule {
   final String level;
   final bool driverPickupEta;
   final bool bookingFare;
+  final bool wazeOnly;
   final double fareBoundK;
   final int timeoutSeconds;
   final bool active;
@@ -329,7 +344,7 @@ class WazeRouteRule {
 
   /// This rule's settings as the device runs them.
   WazeRouteSettings get settings => WazeRouteSettings(
-      driverPickupEta: driverPickupEta, bookingFare: bookingFare, timeoutSeconds: timeoutSeconds);
+      driverPickupEta: driverPickupEta, bookingFare: bookingFare, wazeOnly: wazeOnly, timeoutSeconds: timeoutSeconds);
 }
 
 /// The fare bound K as the database constrains it (reject a Waze distance beyond

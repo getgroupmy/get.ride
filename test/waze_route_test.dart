@@ -97,6 +97,13 @@ void main() {
       expect(WazeRouteSettings.fromMap({'driver_pickup_eta': true}).bookingFare, isFalse);
     });
 
+    test('wazeOnly (strict) defaults off, reads either key spelling, round-trips', () {
+      expect(const WazeRouteSettings().wazeOnly, isFalse);
+      expect(WazeRouteSettings.fromMap({'wazeOnly': true}).wazeOnly, isTrue);
+      expect(WazeRouteSettings.fromMap({'waze_only': true}).wazeOnly, isTrue);
+      expect(WazeRouteSettings.fromMap(const WazeRouteSettings(wazeOnly: true).toMap()).wazeOnly, isTrue);
+    });
+
     test('round-trips through its map', () {
       const s = WazeRouteSettings(driverPickupEta: true, bookingFare: true, timeoutSeconds: 6);
       expect(WazeRouteSettings.fromMap(s.toMap()), isA<WazeRouteSettings>()
@@ -164,6 +171,12 @@ void main() {
       expect([tight.bookingFare, tight.fareBoundK], [false, 1.2], reason: '0.5 clamps up to 1.2');
       final str = WazeRouteRule.fromRow({'level': 'master', 'fare_bound_k': '2.5'});
       expect(str.fareBoundK, 2.5, reason: 'a stringy number is read');
+    });
+
+    test('fromRow reads the strict flag and the settings carry it', () {
+      final strict = WazeRouteRule.fromRow({'level': 'master', 'booking_fare': true, 'waze_only': true});
+      expect([strict.wazeOnly, strict.settings.wazeOnly], [true, true]);
+      expect(WazeRouteRule.fromRow({'level': 'master'}).wazeOnly, isFalse);
     });
 
     test('settings carry the booking-fare flag to the device', () {

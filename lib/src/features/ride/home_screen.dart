@@ -115,6 +115,7 @@ import '../../data/models.dart';
 import '../../data/route_estimate_repository.dart';
 import '../../data/waze_booking_fare_service.dart';
 import '../../data/waze_route_config.dart' show wazeRouteRulesProvider;
+import '../../core/waze_route.dart' show WazeRouteRule, resolveWazeRouteSettings;
 import 'waze_warm_reader.dart';
 import '../../data/ride_pet_repository.dart' show petConfigProvider;
 import '../../data/ride_draft_store.dart';
@@ -332,6 +333,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   // turned the booking fare on for the pickup region and the hidden WebView +
   // server priced one within the quote. Null keeps the current fare.
   WazeBookingFare? _wazeFare;
+  // In-app Waze only (strict, 0452): no usable on-device Waze fare in a strict
+  // region, so there is no fare and booking is blocked until Waze can be read.
+  bool _wazeStrictBlocked = false;
   int _routeSeq = 0;
 
   /// The step the "Calculating fare" overlay shows (confirm_parts): the route and
@@ -1226,6 +1230,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       _routing = true;
       _ai = null;
       _wazeFare = null;
+      _wazeStrictBlocked = false;
     });
     // The map route draws the line; the AI's traffic-aware estimate, when
     // there is one, is what the fare is priced on (Expo ride-confirm). A
@@ -1308,12 +1313,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       await Future<void>.delayed(fareStagePrepareDwell);
       if (!mounted || seq != _routeSeq) return;
     }
+    final strictBlocked = _wazeStrictForPickup() && !(wazeFare?.usable ?? false);
     setState(() {
       _wazeFare = wazeFare;
       _ai = wazeFare != null
           ? deviceWazeEstimate(wazeFare.distanceKm ?? aiEst?.distanceKm ?? 0,
               wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length)
           : aiEst;
+      _wazeStrictBlocked = strictBlocked;
       _routing = false;
     });
     if (ai != null && ai.unavailable && mounted) {
@@ -1354,6 +1361,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     } catch (_) {
       return null;
     }
+  }
+
+  /// Whether the pickup region is "in-app Waze only" (strict, 0452) with the
+  /// booking fare on: the fare must come from the on-device Waze read, with no
+  /// fallback. Resolved from the cached rules and the pickup's area; off by
+  /// default and wherever the booking fare is not also on.
+  bool _wazeStrictForPickup() {
+    final rules = ref.read(wazeRouteRulesProvider).value ?? const <WazeRouteRule>[];
+    if (!rules.any((r) => r.wazeOnly && r.bookingFare)) return false;
+    final a = _pickupArea;
+    final s = resolveWazeRouteSettings(rules,
+        geo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb));
+    return s.wazeOnly && s.bookingFare;
   }
 
   /// The region's ride-display switches for the pickup (0412): whether to turn
@@ -2422,6 +2442,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   Future<void> _book({bool retried = false}) async {
     final a = _pickup, b = _drop, r = _basis;
     if (a == null || b == null || r == null) return;
+    if (_wazeStrictBlocked) {
+      showInfo(context,
+          "This area prices on a live Waze reading, and we couldn't get one. Pull down to refresh and try again.");
+      return;
+    }
     final forWhom = _forOtherOn ? bookedFor(_otherName.text, _otherPhone.text) : null;
     if (_forOtherOn && forWhom == null) {
       showInfo(context, bookForProblem(_otherName.text, _otherPhone.text) ?? "Enter the passenger's details.");

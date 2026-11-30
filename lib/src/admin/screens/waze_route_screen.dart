@@ -40,7 +40,8 @@ String wazeRouteSummaryLabel(Map<String, dynamic> r) {
     parts.add('Driver ETA · ${t}s wait');
   }
   if (r['booking_fare'] == true) {
-    parts.add('Rider fare · max ${wazeFareBoundLabel(r['fare_bound_k'])}');
+    parts.add('Rider fare · max ${wazeFareBoundLabel(r['fare_bound_k'])}'
+        '${r['waze_only'] == true ? ' · strict' : ''}');
   }
   return parts.isEmpty ? 'Off' : parts.join(' · ');
 }
@@ -230,6 +231,8 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
   late bool _driverEta = widget.row == null ? true : widget.row!['driver_pickup_eta'] == true;
   // The booking fare is a pricing change, so it is opt-in — off for a new region.
   late bool _bookingFare = widget.row?['booking_fare'] == true;
+  // In-app Waze only (strict): opt-in, off for a new region.
+  late bool _wazeOnly = widget.row?['waze_only'] == true;
   late double _fareBoundK = ((widget.row?['fare_bound_k'] as num?)?.toDouble() ?? 2.0).clamp(1.5, 5.0);
   late int _timeout = ((widget.row?['timeout_seconds'] as num?)?.toInt() ?? 3).clamp(2, 10);
   late bool _active = widget.row?['active'] != false;
@@ -270,6 +273,7 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
       'driver_pickup_eta': _driverEta,
       'timeout_seconds': _timeout,
       'booking_fare': _bookingFare,
+      'waze_only': _bookingFare && _wazeOnly,
       'fare_bound_k': _fareBoundK,
       'active': _active,
       'priority': priority,
@@ -438,6 +442,15 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
                   'reading. 2x suits most cities.',
                   style: TextStyle(fontSize: 12),
                 ),
+              ),
+              SwitchListTile(
+                key: const ValueKey('waze-route-waze-only'),
+                contentPadding: EdgeInsets.zero,
+                title: const Text('In-app Waze only (strict)'),
+                subtitle: const Text(
+                    "Price only on the device Waze read — no fallback. Where Waze can't be read the rider sees no fare and cannot book here, so turn this on only where the on-device read is reliable."),
+                value: _wazeOnly,
+                onChanged: (v) => setState(() => _wazeOnly = v),
               ),
             ],
             const SizedBox(height: 12),
