@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/route_chip.dart' show routeChipColorsKey;
 import '../core/commission_promotions.dart';
 import '../core/promo_codes.dart';
 import '../core/provided_permits.dart' show providedPermitDocRow;
@@ -574,6 +575,18 @@ class AdminRepository {
   /// Turns one rule on or off without touching the rest of it.
   Future<void> setRideDisplayRuleActive(String id, bool active) =>
       _updateOne('ride_display_rules', id, {'active': active, 'updated_at': _now});
+
+  /// The app-wide route chip colours (0457), `{key: {hex, text}}`.
+  Future<Map<String, dynamic>> routeChipColors() async {
+    final row = await _db.from('app_settings').select('value').eq('key', routeChipColorsKey).maybeSingle();
+    final v = row?['value'];
+    return v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
+  }
+
+  Future<void> saveRouteChipColors(Map<String, dynamic> colors) => _db.from('app_settings').upsert(
+        {'key': routeChipColorsKey, 'value': colors, 'updated_at': _now},
+        onConflict: 'key',
+      );
 
   // ---- Advance-booking surcharge rates (0415) ------------------------------
 

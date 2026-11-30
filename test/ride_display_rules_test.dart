@@ -114,6 +114,18 @@ void main() {
       expect(r.distanceTimeOff, isFalse);
       expect(r.active, isTrue);
       expect(r.priority, 3);
+      expect(r.providerChipOff, isFalse);
+      expect(r.trafficChip, isFalse);
+    });
+
+    test('reads the route chip switches (0457) and the narrowest rule carries them', () {
+      final r = RideDisplayRule.fromRow({'level': 'master', 'provider_chip_off': true, 'traffic_chip': true});
+      expect(r.providerChipOff, isTrue);
+      expect(r.trafficChip, isTrue);
+      final d = resolveRideDisplay([r], geo: kl);
+      expect(d.providerChipOff, isTrue);
+      expect(d.trafficChip, isTrue);
+      expect(resolveRideDisplay(const [], geo: kl).trafficChip, isFalse);
     });
   });
 

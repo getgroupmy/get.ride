@@ -4528,6 +4528,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       route: _route,
       ai: ai,
       hideDistanceTime: rideDisplay.distanceTimeOff,
+      showProviderChip: !rideDisplay.providerChipOff,
+      trafficChip: rideDisplay.trafficChip,
+      routeChipColors: ref.watch(routeChipColorsProvider).value ?? const {},
       routing: _routing,
       services: _services,
       service: _service,
@@ -4773,6 +4776,9 @@ class _BookingPanel extends StatelessWidget {
     required this.route,
     this.ai,
     this.hideDistanceTime = false,
+    this.showProviderChip = true,
+    this.trafficChip = false,
+    this.routeChipColors = const {},
     required this.routing,
     required this.services,
     required this.service,
@@ -4841,6 +4847,11 @@ class _BookingPanel extends StatelessWidget {
   /// The region "distance & time off" switch (0411): hide the "12 km · 24 min"
   /// line. "AI fare off" is already carried by [ai] being null.
   final bool hideDistanceTime;
+
+  /// The region route chip switches (0457) and the app-wide chip colours.
+  final bool showProviderChip;
+  final bool trafficChip;
+  final Map<String, RouteChipStyle> routeChipColors;
 
   /// Admin → Display → Disclaimer box height / left-right.
   final Offset disclaimerOffset;
@@ -4969,6 +4980,9 @@ class _BookingPanel extends StatelessWidget {
                   child: RouteBasisLine(
                     route: route!,
                     ai: ai,
+                    showProvider: showProviderChip,
+                    trafficChip: trafficChip,
+                    colors: routeChipColors,
                     // The fare line says when the chosen fare includes high demand.
                     demandNote: s0Uplift(),
                   ),
@@ -5035,10 +5049,27 @@ final routeAiExplainer = EstimateSource.ai.explainer;
 /// traffic), the AI, or the road (OSRM, no live traffic). The plain road
 /// route the app works out itself has none.
 class RouteBasisLine extends StatelessWidget {
-  const RouteBasisLine({super.key, required this.route, this.ai, this.demandNote});
+  const RouteBasisLine({
+    super.key,
+    required this.route,
+    this.ai,
+    this.demandNote,
+    this.showProvider = true,
+    this.trafficChip = false,
+    this.colors = const {},
+  });
 
   final RouteInfo route;
   final RouteEstimate? ai;
+
+  /// Ride display (0457): false hides the provider name chip ("Waze",
+  /// "Google Maps", ...); the tooltip and screen reader still say the source.
+  final bool showProvider;
+
+  /// Ride display (0457): "with traffic" is drawn as a chip in the colour of
+  /// the provider that priced the trip ([colors], Admin → Ride display).
+  final bool trafficChip;
+  final Map<String, RouteChipStyle> colors;
 
   /// "Includes high demand +RM1" while the trend raises the chosen fare.
   final String? demandNote;
@@ -5048,74 +5079,119 @@ class RouteBasisLine extends StatelessWidget {
     final t = Theme.of(context);
     final a = ai;
     final source = a == null ? null : EstimateSource.of(a);
-    final text = a == null
+    final traffic = source == null ? null : (source.withTraffic ? 'with traffic' : 'without live traffic');
+    final asChip = trafficChip && a != null;
+    final base = a == null
         ? '${formatDistance(route.distanceKm)} · ${formatDuration(route.durationMin)}'
-        : '${formatDistance(a.distanceKm)} · ${formatDuration(a.durationMin)}'
-            '${source!.withTraffic ? ' with traffic' : ' without live traffic'}';
+        : '${formatDistance(a.distanceKm)} · ${formatDuration(a.durationMin)}';
+    final text = asChip || traffic == null ? base : '$base $traffic';
+    final chipStyle = a == null ? null : routeChipStyleFor(routeChipKeyFor(a), colors);
     // The in-app Waze reading (distance read on the rider's device, priced by
     // the server) gets a filled amber pill so a rider can tell it apart from a
     // server-sourced Waze; the info tooltip and screen reader say which, so it
     // never rests on colour alone. Every other source keeps the usual chip.
     final deviceWaze = wazeFromDevice(a);
-    final chipBg = deviceWaze
-        ? const Color(0xFFB45309)
-        : (source == null || source.withTraffic ? t.colorScheme.primaryContainer : t.colorScheme.surfaceContainerHighest);
-    final chipFg = deviceWaze
-        ? const Color(0xFFFFFFFF)
-        : (source == null || source.withTraffic ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant);
-    final note = demandNote;
-    final line = Row(children: [
-      Flexible(child: Text(text, key: const ValueKey('route-basis'), style: t.textTheme.bodyMedium)),
-      if (source != null) ...[
-        const SizedBox(width: 6),
-        // Tapped (or hovered, or long-pressed) it says where the numbers came
-        // from; a screen reader reads the same with the mark.
-        Tooltip(
-          message: deviceWaze ? 'Distance read on your phone from Waze, priced on our server' : source.explainer,
+    // With the coloured traffic chip on, the provider chip goes quiet grey so
+    // the two don't compete; the colour then says the source.
+    final chipBg = asChip
+        ? t.colorScheme.surfaceContainerHighest
+        : deviceWaze
+            ? const Color(0xFFB45309)
+            : (source == null || source.withTraffic ? t.colorScheme.primaryContainer : t.colorScheme.surfaceContainerHighest);
+    final chipFg = asChip
+        ? t.colorScheme.onSurfaceVariant
+        : deviceWaze
+            ? const Color(0xFFFFFFFF)
+            : (source == null || source.withTraffic ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant);
+    final tipMessage = source == null
+        ? ''
+        : deviceWaze
+            ? 'Distance read on your phone from Waze, priced on our server'
+            : source.explainer;
+    final spoken = source == null
+        ? ''
+        : deviceWaze
+            ? 'Waze estimate read on your device. Distance read on your phone from Waze, priced on our server'
+            : '${source.spoken}. ${source.explainer}';
+    Widget explained(Widget chip, {required String label}) => Tooltip(
+          message: tipMessage,
           triggerMode: TooltipTriggerMode.tap,
           showDuration: const Duration(seconds: 5),
           excludeFromSemantics: true,
           child: Semantics(
             container: true,
-            label: deviceWaze
-                ? 'Waze estimate read on your device. Distance read on your phone from Waze, priced on our server'
-                : '${source.spoken}. ${source.explainer}',
+            label: label,
             excludeSemantics: true,
             child: ConstrainedBox(
               // A 44-high tap area around the small chip.
               constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
-              child: Center(
-                widthFactor: 1,
-                child: Container(
-                  key: const ValueKey('route-ai'),
-                  // The road chip is quieter: it says live traffic was missing.
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: chipBg,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(
-                        switch (source) {
-                          EstimateSource.waze => Icons.traffic_outlined,
-                          EstimateSource.gmap => Icons.map_outlined,
-                          EstimateSource.apple => Icons.explore_outlined,
-                          EstimateSource.ai => Icons.auto_awesome,
-                          EstimateSource.road => Icons.alt_route,
-                        },
-                        key: ValueKey('route-source-${source.name}'),
-                        size: 14,
-                        color: chipFg,
-                      ),
-                      const SizedBox(width: 3),
-                      Text(source.label, style: t.textTheme.labelSmall?.copyWith(color: chipFg, fontWeight: FontWeight.w700)),
-                      const SizedBox(width: 3),
-                      Icon(Icons.info_outline, size: 14, color: chipFg),
-                    ]),
-                ),
-              ),
+              child: Center(widthFactor: 1, child: chip),
             ),
           ),
+        );
+    final note = demandNote;
+    final line = Row(children: [
+      Flexible(child: Text(text, key: const ValueKey('route-basis'), style: t.textTheme.bodyMedium)),
+      if (asChip && chipStyle != null && traffic != null) ...[
+        const SizedBox(width: 6),
+        // The coloured "with traffic" chip; its tooltip and screen reader name
+        // the source, so it never rests on colour alone.
+        explained(
+          Container(
+            key: const ValueKey('route-traffic-chip'),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: Color(chipArgb(chipStyle.hex)),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              traffic,
+              style: t.textTheme.labelSmall?.copyWith(color: Color(routeChipInk(chipStyle)), fontWeight: FontWeight.w700),
+            ),
+          ),
+          label: '$traffic. $spoken',
+        ),
+      ],
+      if (source != null && showProvider) ...[
+        const SizedBox(width: 6),
+        // Tapped (or hovered, or long-pressed) it says where the numbers came
+        // from; a screen reader reads the same with the mark.
+        explained(
+          Container(
+            key: const ValueKey('route-ai'),
+            // The road chip is quieter: it says live traffic was missing.
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: chipBg,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(
+                switch (source) {
+                  EstimateSource.waze => Icons.traffic_outlined,
+                  EstimateSource.gmap => Icons.map_outlined,
+                  EstimateSource.apple => Icons.explore_outlined,
+                  EstimateSource.ai => Icons.auto_awesome,
+                  EstimateSource.road => Icons.alt_route,
+                },
+                key: ValueKey('route-source-${source.name}'),
+                size: 14,
+                color: chipFg,
+              ),
+              const SizedBox(width: 3),
+              Text(source.label, style: t.textTheme.labelSmall?.copyWith(color: chipFg, fontWeight: FontWeight.w700)),
+              const SizedBox(width: 3),
+              Icon(Icons.info_outline, size: 14, color: chipFg),
+            ]),
+          ),
+          label: spoken,
+        ),
+      ] else if (source != null && !asChip) ...[
+        // Provider chip hidden and no traffic chip: a small info mark keeps
+        // the source one tap away (and read aloud).
+        explained(
+          Icon(Icons.info_outline, key: const ValueKey('route-source-info'), size: 16, color: t.colorScheme.onSurfaceVariant),
+          label: spoken,
         ),
       ],
     ]);
