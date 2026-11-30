@@ -119,17 +119,18 @@ select pg_temp.check(
 
 reset role;
 
--- 7. Signed-in only; security definer with an empty search_path.
+-- 7. Signed-in only; security definer with an empty search_path. 0456 added
+-- p_route_min, so the function now takes ten arguments (nine still call it).
 select pg_temp.check(
   has_function_privilege('authenticated',
-    'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric)', 'execute')
+    'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric, numeric)', 'execute')
   and not has_function_privilege('anon',
-    'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric)', 'execute'),
+    'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric, numeric)', 'execute'),
   'ride_waze_booking_fare is open to signed-in callers and not to anon');
 select pg_temp.check(
   (select p.prosecdef and p.proconfig @> array['search_path=""']
      from pg_proc p
-    where p.oid = 'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric)'::regprocedure),
+    where p.oid = 'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric, numeric)'::regprocedure),
   'ride_waze_booking_fare is security definer with an empty search_path');
 
 rollback;
