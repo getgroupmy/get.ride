@@ -97,6 +97,41 @@ Deno.test("askWazeServer: one call per leg with the key, legs added", async () =
   assertEquals(r.estimate?.duration_min, 45);
 });
 
+Deno.test("legUrl: a scheduled ride asks for the traffic at its pickup time", () => {
+  assertEquals(
+    legUrl(server, klcc, klia, new Date("2026-12-03T08:15:00.500Z")),
+    "https://route1.getride.my/routes/search?from=3.157900%2C101.711600&to=2.745600%2C101.709900&max_routes=1" +
+      "&depart_at=2026-12-03T08%3A15%3A00Z",
+  );
+});
+
+Deno.test("askWazeServer: scheduled, each leg leaves when the one before arrives; summary says expected traffic", async () => {
+  const seen: { url: string; key: string | null }[] = [];
+  const r = await askWazeServer(
+    server,
+    [klcc, putrajaya, klia],
+    fakeFetch([
+      { status: 200, body: { routes: [{ name: "A", distance_meters: 30_000, duration_seconds: 1_800 }] } },
+      { status: 200, body: { routes: [{ name: "B", distance_meters: 20_000, duration_seconds: 900 }] } },
+    ], seen),
+    3_000,
+    "Waze",
+    new Date("2026-12-03T08:15:00Z"),
+  );
+  assertEquals(new URL(seen[0].url).searchParams.get("depart_at"), "2026-12-03T08:15:00Z");
+  assertEquals(new URL(seen[1].url).searchParams.get("depart_at"), "2026-12-03T08:45:00Z");
+  assertEquals(r.estimate?.duration_min, 45);
+  assertEquals(r.estimate?.summary, "Via A, then B (Waze expected traffic)");
+});
+
+Deno.test("askWazeServer: live traffic sends no depart_at", async () => {
+  const seen: { url: string; key: string | null }[] = [];
+  await askWazeServer(server, [klcc, klia], fakeFetch([
+    { status: 200, body: { routes: [{ name: "A", distance_meters: 30_000, duration_seconds: 1_800 }] } },
+  ], seen));
+  assertEquals(new URL(seen[0].url).searchParams.has("depart_at"), false);
+});
+
 Deno.test("askWazeServer: an error answer fails the server with its message", async () => {
   const r = await askWazeServer(server, [klcc, klia], fakeFetch([
     { status: 401, body: { error: "missing or wrong X-Route-Key" } },

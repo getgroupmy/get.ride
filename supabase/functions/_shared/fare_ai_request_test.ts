@@ -223,3 +223,12 @@ Deno.test("implausibleDistance: believable answers pass", () => {
   assertEquals(implausibleDistance(42.5, null), null, "no road distance to compare: only the 3,000 km cap");
   assertEquals(implausibleDistance(0, 10), null);
 });
+
+Deno.test("buildPrompt: a scheduled ride names its departure; live traffic is unchanged", () => {
+  const req = resolveRequest(undefined);
+  const live = buildPrompt(req, a, b);
+  assertEquals(buildPrompt(req, a, b, [], null), live);
+  const p = buildPrompt(req, a, b, [], new Date("2026-12-03T08:15:00Z"));
+  assertStringIncludes(p, "departs at 2026-12-03T08:15:00Z (UTC)");
+  assertStringIncludes(p, "Respond with ONLY");
+});

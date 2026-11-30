@@ -40,6 +40,8 @@
  *     deno test supabase/functions/_shared/waze_route_test.ts
  */
 
+import { departAtParam, legDepartAt } from "./depart_at.ts";
+
 /** The `provider` an estimate and its log row carry. */
 export const WAZE_PROVIDER = "waze";
 export const GMAP_PROVIDER = "gmap";
@@ -283,9 +285,11 @@ export const anyArea = (servers: WazeServer[]) => servers.some((s) => !!s.area);
 
 const ll = (p: LatLng) => `${p.latitude.toFixed(6)},${p.longitude.toFixed(6)}`;
 
-/** The GET.route URL for one leg. */
-export function legUrl(server: { url: string }, from: LatLng, to: LatLng): string {
+/** The GET.route URL for one leg; with [departAt] (a scheduled ride,
+ * depart_at.ts) the server is asked for the traffic expected then. */
+export function legUrl(server: { url: string }, from: LatLng, to: LatLng, departAt?: Date | null): string {
   const q = new URLSearchParams({ from: ll(from), to: ll(to), max_routes: "1" });
+  if (departAt) q.set("depart_at", departAtParam(departAt));
   return `${server.url}/routes/search?${q}`;
 }
 
@@ -306,7 +310,11 @@ function firstRoute(body: unknown): WazeRoute | null {
 
 /** The legs' routes added up into one estimate, or null when a leg lacks
  * its distance or time. [sourceName] names the data in the summary. */
-export function estimateFromLegs(legs: WazeRoute[], sourceName = WAZE_KIND.sourceName): WazeEstimate | null {
+export function estimateFromLegs(
+  legs: WazeRoute[],
+  sourceName = WAZE_KIND.sourceName,
+  forecast = false,
+): WazeEstimate | null {
   let meters = 0, seconds = 0;
   const names: string[] = [];
   const tolls: WazeTollBooth[] = [];
@@ -329,8 +337,8 @@ export function estimateFromLegs(legs: WazeRoute[], sourceName = WAZE_KIND.sourc
     distance_km: Math.round(meters / 100) / 10,
     duration_min: Math.ceil(seconds / 60),
     summary: names.length
-      ? `Via ${names.join(", then ")} (${sourceName} live traffic)`
-      : `${sourceName} live traffic`,
+      ? `Via ${names.join(", then ")} (${sourceName} ${forecast ? "expected traffic" : "live traffic"})`
+      : `${sourceName} ${forecast ? "expected traffic" : "live traffic"}`,
     toll_count: tolls.length,
     toll_total: Math.round(tolls.reduce((sum, t) => sum + t.charge, 0) * 100) / 100,
     tolls,
@@ -355,6 +363,7 @@ export async function askWazeServer(
   fetchImpl: Fetch = fetch,
   budgetMs = WAZE_TRIP_BUDGET_MS,
   sourceName = WAZE_KIND.sourceName,
+  departAt: Date | null = null,
 ): Promise<WazeResult> {
   const deadline = Date.now() + budgetMs;
   const legs: WazeRoute[] = [];
@@ -367,7 +376,11 @@ export async function askWazeServer(
       return { estimate: null, httpStatus: status, error: `No answer within ${budgetMs / 1000} s`, raw: raws.join("\n") || null };
     }
     try {
-      const res = await fetchImpl(legUrl(server, points[i], points[i + 1]), {
+      // A scheduled ride: each leg leaves when the one before it arrives.
+      const leaves = departAt
+        ? legDepartAt(departAt, legs.map((l) => Number(l.duration_seconds) / 60))
+        : null;
+      const res = await fetchImpl(legUrl(server, points[i], points[i + 1], leaves), {
         headers: { "X-Route-Key": server.key, accept: "application/json" },
         signal: AbortSignal.timeout(left),
       });
@@ -409,7 +422,7 @@ export async function askWazeServer(
     if (!route) return { estimate: null, httpStatus: status, error: "No route in the answer", raw: raws.join("\n") };
     legs.push(route);
   }
-  const estimate = estimateFromLegs(legs, sourceName);
+  const estimate = estimateFromLegs(legs, sourceName, !!departAt);
   return {
     estimate,
     httpStatus: status,

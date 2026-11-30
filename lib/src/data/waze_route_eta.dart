@@ -21,8 +21,9 @@ import 'waze_route_config.dart';
 export '../core/waze_route.dart';
 
 /// Fetches Waze's rendered route for from→to as a raw payload for
-/// parseWazeRoute, within a timeout; null on any failure.
-typedef WazeWebViewFetch = Future<String?> Function(LatLng from, LatLng to, Duration timeout);
+/// parseWazeRoute, within a timeout; null on any failure. [departAt] asks for
+/// the traffic Waze expects then (a scheduled ride); null is live traffic.
+typedef WazeWebViewFetch = Future<String?> Function(LatLng from, LatLng to, Duration timeout, {DateTime? departAt});
 
 typedef WazePickupEta = ({double km, int minutes});
 
@@ -40,7 +41,8 @@ final wazeWarmReaderProvider = Provider<WazeWarmReaderHolder>((_) => WazeWarmRea
 /// cold per-call leaf (which a short wait outlasts).
 final wazeWebViewFetchProvider = Provider<WazeWebViewFetch>((ref) {
   final holder = ref.watch(wazeWarmReaderProvider);
-  return (from, to, timeout) => (holder.fetch ?? wazeRouteViaWebView)(from, to, timeout);
+  return (from, to, timeout, {departAt}) =>
+      (holder.fetch ?? wazeRouteViaWebView)(from, to, timeout, departAt: departAt);
 });
 
 final wazeRouteEtaProvider = Provider<WazeRouteEtaService>((ref) => WazeRouteEtaService(ref));

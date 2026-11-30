@@ -22,6 +22,8 @@
  *                       the order, or right after Waze and Google Maps when
  *                       Apple Maps isn't in it (default on)
  *   deviceAppleSeconds  how long the iPhone waits for Apple Maps (default 1.5)
+ *   scheduledTraffic    a scheduled ride is priced on the traffic expected at
+ *                       its pickup time (depart_at.ts; default on)
  *
  * The hand-off: an iPhone sends `device: "ios_mapkit"`. When the order
  * reaches Apple Maps (deviceChain), ai-route-proxy stops and answers
@@ -84,9 +86,15 @@ export interface AppTiming {
   appWaitMs: number;
   deviceApple: boolean;
   deviceAppleMs: number;
+  scheduledTraffic: boolean;
 }
 
-export const DEFAULT_APP_TIMING: AppTiming = { appWaitMs: 5_000, deviceApple: true, deviceAppleMs: 1_500 };
+export const DEFAULT_APP_TIMING: AppTiming = {
+  appWaitMs: 5_000,
+  deviceApple: true,
+  deviceAppleMs: 1_500,
+  scheduledTraffic: true,
+};
 
 /** The apps' side from the `fare_timing` setting. */
 export function appTimingOf(raw: unknown): AppTiming {
@@ -96,6 +104,7 @@ export function appTimingOf(raw: unknown): AppTiming {
     appWaitMs: ms(t.appWaitSeconds, "appWaitSeconds", d.appWaitMs),
     deviceApple: t.deviceApple !== false,
     deviceAppleMs: ms(t.deviceAppleSeconds, "deviceAppleSeconds", d.deviceAppleMs),
+    scheduledTraffic: t.scheduledTraffic !== false,
   };
 }
 

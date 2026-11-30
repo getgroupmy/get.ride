@@ -4,4 +4,4 @@
 import 'package:latlong2/latlong.dart';
 
 /// Always null on the web — see waze_route_webview_io.dart for the native leaf.
-Future<String?> wazeRouteViaWebView(LatLng from, LatLng to, Duration timeout) async => null;
+Future<String?> wazeRouteViaWebView(LatLng from, LatLng to, Duration timeout, {DateTime? departAt}) async => null;

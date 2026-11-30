@@ -22,6 +22,7 @@ class FareTiming {
     this.appWaitSeconds = 5,
     this.deviceApple = true,
     this.deviceAppleSeconds = 1.5,
+    this.scheduledTraffic = true,
   });
 
   static const defaults = FareTiming();
@@ -61,6 +62,10 @@ class FareTiming {
   /// How long an iPhone waits for Apple Maps.
   final double deviceAppleSeconds;
 
+  /// A scheduled ride is priced on the traffic expected at its pickup time
+  /// (scheduled_traffic.dart), not on right-now traffic.
+  final bool scheduledTraffic;
+
   static double _sec(Object? v, String name, double fallback) {
     if (v is! num || !v.isFinite) return fallback;
     final (lo, hi) = bounds[name]!;
@@ -82,6 +87,7 @@ class FareTiming {
       appWaitSeconds: _sec(a['appWaitSeconds'], 'appWaitSeconds', d.appWaitSeconds),
       deviceApple: a['deviceApple'] != false,
       deviceAppleSeconds: _sec(a['deviceAppleSeconds'], 'deviceAppleSeconds', d.deviceAppleSeconds),
+      scheduledTraffic: a['scheduledTraffic'] != false,
     );
   }
 
@@ -89,7 +95,12 @@ class FareTiming {
       {'wazeSeconds': wazeSeconds, 'gmapSeconds': gmapSeconds, 'appleSeconds': appleSeconds, 'aiSeconds': aiSeconds, 'osrmSeconds': osrmSeconds};
 
   Map<String, dynamic> appJson() =>
-      {'appWaitSeconds': appWaitSeconds, 'deviceApple': deviceApple, 'deviceAppleSeconds': deviceAppleSeconds};
+      {
+        'appWaitSeconds': appWaitSeconds,
+        'deviceApple': deviceApple,
+        'deviceAppleSeconds': deviceAppleSeconds,
+        'scheduledTraffic': scheduledTraffic,
+      };
 
   Duration get appWait => Duration(milliseconds: (appWaitSeconds * 1000).round());
   Duration get deviceAppleWait => Duration(milliseconds: (deviceAppleSeconds * 1000).round());
@@ -103,6 +114,7 @@ class FareTiming {
     double? appWaitSeconds,
     bool? deviceApple,
     double? deviceAppleSeconds,
+    bool? scheduledTraffic,
   }) =>
       FareTiming(
         wazeSeconds: wazeSeconds ?? this.wazeSeconds,
@@ -113,6 +125,7 @@ class FareTiming {
         appWaitSeconds: appWaitSeconds ?? this.appWaitSeconds,
         deviceApple: deviceApple ?? this.deviceApple,
         deviceAppleSeconds: deviceAppleSeconds ?? this.deviceAppleSeconds,
+        scheduledTraffic: scheduledTraffic ?? this.scheduledTraffic,
       );
 
   @override
@@ -125,9 +138,11 @@ class FareTiming {
       other.osrmSeconds == osrmSeconds &&
       other.appWaitSeconds == appWaitSeconds &&
       other.deviceApple == deviceApple &&
-      other.deviceAppleSeconds == deviceAppleSeconds;
+      other.deviceAppleSeconds == deviceAppleSeconds &&
+      other.scheduledTraffic == scheduledTraffic;
 
   @override
   int get hashCode =>
-      Object.hash(wazeSeconds, gmapSeconds, appleSeconds, aiSeconds, osrmSeconds, appWaitSeconds, deviceApple, deviceAppleSeconds);
+      Object.hash(wazeSeconds, gmapSeconds, appleSeconds, aiSeconds, osrmSeconds, appWaitSeconds, deviceApple,
+          deviceAppleSeconds, scheduledTraffic);
 }

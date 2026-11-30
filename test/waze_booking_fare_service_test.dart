@@ -37,7 +37,7 @@ void main() {
     var web = 0, rpc = 0;
     final c = make(
       rules: const [],
-      fetch: (_, _, _) async {
+      fetch: (_, _, _, {departAt}) async {
         web++;
         return '{"km":8,"min":16}';
       },
@@ -51,7 +51,7 @@ void main() {
     var web = 0;
     final c = make(
       rules: const [WazeRouteRule(level: 'master')], // bookingFare defaults off
-      fetch: (_, _, _) async {
+      fetch: (_, _, _, {departAt}) async {
         web++;
         return '{"km":8,"min":16}';
       },
@@ -64,7 +64,7 @@ void main() {
   test('on + a usable server fare: the fare is returned', () async {
     final c = make(
       rules: const [WazeRouteRule(level: 'master', bookingFare: true)],
-      fetch: (_, _, _) async => '{"km":8,"min":16}',
+      fetch: (_, _, _, {departAt}) async => '{"km":8,"min":16}',
       rpc: rpcReturning(priced),
     );
     final r = await run(c);
@@ -76,7 +76,7 @@ void main() {
     var rpc = 0;
     final c = make(
       rules: const [WazeRouteRule(level: 'master', bookingFare: true)],
-      fetch: (_, _, _) async => 'no numbers here',
+      fetch: (_, _, _, {departAt}) async => 'no numbers here',
       rpc: rpcReturning(priced, onCall: () => rpc++),
     );
     expect(await run(c), isNull);
@@ -86,7 +86,7 @@ void main() {
   test('the server refused (not usable): null, the current fare is kept', () async {
     final c = make(
       rules: const [WazeRouteRule(level: 'master', bookingFare: true)],
-      fetch: (_, _, _) async => '{"km":8,"min":16}',
+      fetch: (_, _, _, {departAt}) async => '{"km":8,"min":16}',
       rpc: rpcReturning(const WazeBookingFare(ok: false, reason: 'over_quote')),
     );
     expect(await run(c, quote: 18), isNull);
@@ -95,9 +95,26 @@ void main() {
   test('the RPC could not be reached (null): null', () async {
     final c = make(
       rules: const [WazeRouteRule(level: 'master', bookingFare: true)],
-      fetch: (_, _, _) async => '{"km":8,"min":16}',
+      fetch: (_, _, _, {departAt}) async => '{"km":8,"min":16}',
       rpc: rpcReturning(null),
     );
     expect(await run(c), isNull);
+  });
+
+  test('a scheduled ride reads the traffic Waze expects at the pickup time', () async {
+    DateTime? asked = DateTime(2000);
+    final at = DateTime.utc(2026, 12, 3, 8, 15);
+    final c = make(
+      rules: const [WazeRouteRule(level: 'master', bookingFare: true)],
+      fetch: (_, _, _, {departAt}) async {
+        asked = departAt;
+        return '{"km":8,"min":16}';
+      },
+      rpc: rpcReturning(priced),
+    );
+    await c.read(wazeBookingFareServiceProvider).fare(service: 'Ride', pickup: pickup, drop: drop, quote: 25, departAt: at);
+    expect(asked, at);
+    await run(c);
+    expect(asked, isNull);
   });
 }

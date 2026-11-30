@@ -102,6 +102,7 @@ class _SlowAi implements RouteEstimateRepository {
     LatLng to, {
     List<LatLng> via = const [],
     FareTiming timing = FareTiming.defaults,
+    DateTime? departAt,
   }) => answer.future;
 
   @override
@@ -121,6 +122,7 @@ class _StopsAi implements RouteEstimateRepository {
     LatLng to, {
     List<LatLng> via = const [],
     FareTiming timing = FareTiming.defaults,
+    DateTime? departAt,
   }) async {
     asked.add(via);
     return (

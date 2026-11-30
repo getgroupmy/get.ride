@@ -67,6 +67,7 @@ class WazeBookingFareService {
     double demand = 1,
     double? routeMin,
     Geo? pickupGeo,
+    DateTime? departAt,
   }) async {
     final rules = await _rules();
     if (rules.isEmpty) return null; // Off / older backend: no geocode, no WebView.
@@ -88,7 +89,8 @@ class WazeBookingFareService {
     final readStart = DateTime.now();
     String? raw;
     try {
-      raw = await _ref.read(wazeWebViewFetchProvider)(pickup, drop, settings.timeout);
+      // A scheduled ride reads the traffic Waze expects at its pickup time.
+      raw = await _ref.read(wazeWebViewFetchProvider)(pickup, drop, settings.timeout, departAt: departAt);
     } catch (_) {
       raw = null;
     }

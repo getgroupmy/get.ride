@@ -58,7 +58,7 @@ class _WazeWarmWebViewState extends ConsumerState<WazeWarmWebView> {
   /// Read the [from]->[to] route off the warm page: wait for the parked map
   /// (usually already loaded), inject the reader, and return its raw JSON for
   /// parseWazeRoute; null on any failure or no answer within [timeout].
-  Future<String?> _read(LatLng from, LatLng to, Duration timeout) async {
+  Future<String?> _read(LatLng from, LatLng to, Duration timeout, {DateTime? departAt}) async {
     final c = _controller;
     if (c == null || !mounted) return null;
     try {
@@ -84,6 +84,7 @@ class _WazeWarmWebViewState extends ConsumerState<WazeWarmWebView> {
         fromLng: from.longitude,
         toLat: to.latitude,
         toLng: to.longitude,
+        departAt: departAt,
       ));
     } catch (_) {
       if (!done.isCompleted) done.complete(null);
