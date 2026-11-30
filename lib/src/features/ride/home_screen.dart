@@ -114,6 +114,10 @@ import '../permissions/permission_actions.dart' show askPermission;
 import '../../data/models.dart';
 import '../../data/route_estimate_repository.dart';
 import '../../data/waze_booking_fare_service.dart';
+import '../../data/waze_route_config.dart' show wazeRouteRulesProvider;
+import '../../core/fare_ladder.dart';
+import '../../core/waze_route.dart' show WazeRouteRule, resolveWazeRouteRule;
+import 'waze_warm_reader.dart';
 import '../../data/ride_pet_repository.dart' show petConfigProvider;
 import '../../data/ride_draft_store.dart';
 import '../../data/ride_option_providers.dart';
@@ -330,7 +334,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   // turned the booking fare on for the pickup region and the hidden WebView +
   // server priced one within the quote. Null keeps the current fare.
   WazeBookingFare? _wazeFare;
+  // The on-device Apple Maps distance (iPhone, MKDirections), read for the
+  // deviceAppleMaps rung of the per-platform fallback chain (fare_ladder) when
+  // Waze did not price the fare and the region's chain reaches that rung. Null
+  // otherwise — the chain then falls through to the plain route (standard).
+  double? _appleFareKm;
+  double? _appleFareMin;
   int _routeSeq = 0;
+
+  /// The step the "Calculating fare" overlay shows (confirm_parts): the route and
+  /// traffic read, then pricing, then the result.
+  final _fareStage = ValueNotifier<String>(fareStageChecking);
 
   /// A stop being added: its own steps show, then what it adds.
   bool _addingStop = false;
@@ -942,6 +956,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   @override
   void dispose() {
     _routeEnds.dispose();
+    _fareStage.dispose();
     _confirmBack.set(false, _leaveConfirm);
     _changes.dispose();
     _carsTick.dispose();
@@ -1209,15 +1224,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       setState(() {
         _route = null;
         _ai = null;
+        _appleFareKm = null;
+        _appleFareMin = null;
       });
       return;
     }
     // Whether GET.ride serves the trip at all, alongside the route.
+    _fareStage.value = fareStageChecking;
     unawaited(_checkCoverage(seq, a, List.of(_stops), b));
     setState(() {
       _routing = true;
       _ai = null;
       _wazeFare = null;
+      _appleFareKm = null;
+      _appleFareMin = null;
     });
     // The map route draws the line; the AI's traffic-aware estimate, when
     // there is one, is what the fare is priced on (Expo ride-confirm). A
@@ -1275,6 +1295,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     if (!mounted || seq != _routeSeq) return;
     // Only an estimate through every stop prices this trip.
     final aiEst = estimateCoversStops(ai?.estimate, via.length) ? ai?.estimate : null;
+    // Stage 2: the route and traffic are in hand; the fare is priced now (the
+    // on-device Waze read below, when the region's switch is on, is the real
+    // wait of this step). The overlay follows this and clears the moment the
+    // fare is published below, so it never narrates work after the fare is in
+    // and the rider is not held a beat longer than the pricing itself takes.
+    _fareStage.value = fareStageCalculating;
     // Point 1 (0451): when the admin turned the booking fare on for the pickup
     // region, the hidden WebView reads the pickup to drop route and the server
     // prices it, never above the quote the rider would otherwise see. Priced
@@ -1284,14 +1310,57 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     // route, so it turns this off too.
     final wazeFare = await _wazeBookingFare(a.point, b.point, aiEst);
     if (!mounted || seq != _routeSeq) return;
+    // deviceAppleMaps rung (fare_ladder): on iPhone, when the Waze read did not
+    // price the fare and the region's chain reaches the Apple Maps rung before
+    // any available earlier rung, read the on-device Apple Maps distance for the
+    // flat fallback basis. Skipped when Waze priced it, the chain has no Apple
+    // rung, or the AI rung is taken first — so it costs an extra MKDirections
+    // call only when it is the fare that will actually be used.
+    double? appleKm, appleMin;
+    if (!(wazeFare?.usable ?? false) && canAskAppleMapsOnDevice) {
+      var reachApple = false;
+      for (final rung in _fareRungs) {
+        if (rung == FareRung.deviceWaze) continue;
+        if (rung == FareRung.aiFare && !_rideDisplay.aiFareOff && aiEst != null) break;
+        if (rung == FareRung.deviceAppleMaps) {
+          reachApple = true;
+          break;
+        }
+        if (rung == FareRung.standard && _route != null) break;
+      }
+      if (reachApple) {
+        final apple = await appleRouteThrough([a.point, ...via, b.point], timing.appWait);
+        if (!mounted || seq != _routeSeq) return;
+        appleKm = apple?.km;
+        appleMin = apple?.minutes;
+      }
+    }
     setState(() {
       _wazeFare = wazeFare;
+      _appleFareKm = appleKm;
+      _appleFareMin = appleMin;
       _ai = wazeFare != null
           ? deviceWazeEstimate(wazeFare.distanceKm ?? aiEst?.distanceKm ?? 0,
-              wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length)
+              wazeFare.durationMin ?? aiEst?.durationMin ?? 0, via.length,
+              // The server's trend off the device Waze time vs the plain route
+              // (0456) lights the arrows; the AI estimate's is the fallback.
+              trend: wazeFare.trend ?? aiEst?.trend)
           : aiEst;
       _routing = false;
     });
+    if (kDebugMode) {
+      // Which fare rung paid, for the diagnostic — the first available in the
+      // region's per-platform chain (fare_ladder).
+      final rung = (wazeFare?.usable ?? false)
+          ? FareRung.deviceWaze
+          : _fareRungs.firstWhere(
+              (r) =>
+                  (r == FareRung.aiFare && !_rideDisplay.aiFareOff && aiEst != null) ||
+                  (r == FareRung.deviceAppleMaps && appleKm != null) ||
+                  r == FareRung.standard,
+              orElse: () => FareRung.standard);
+      debugPrint('[waze] fare rung: ${rung.name}');
+    }
     if (ai != null && ai.unavailable && mounted) {
       unawaited(showAppDialog<void>(id: 'home.update-route',
         context: context,
@@ -1315,16 +1384,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     final r = _route;
     if (r == null) return null;
     final basis = fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: aiEst);
-    final quote = quoteFare(_tariffFor(_service), basis.distanceKm, basis.durationMin,
+    // The AI-estimate fare, kept only to derive the demand surge below.
+    final aiFare = quoteFare(_tariffFor(_service), basis.distanceKm, basis.durationMin,
             multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
         .fare;
+    // The plain-route fare (the map provider's own distance, no AI), the demand base.
+    final usualBasis = fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: null);
+    final usual = quoteFare(_tariffFor(_service), usualBasis.distanceKm, usualBasis.durationMin,
+            multiplier: _service.multiplier, rates: _service.rates, fallbackCurrency: AppConfig.currency)
+        .fare;
+    // The demand surge the AI fare carries (the AI fare over the plain route), so
+    // the server surges the device fare too — a high-demand trip shows the high
+    // fare and the demand band, not the flat card. Clamped as the server does.
+    final demand = usual > 0 ? (aiFare / usual).clamp(1.0, 5.0).toDouble() : 1.0;
+    // No price cap on a valid read: the on-device Waze fare prices the ride
+    // whenever the read succeeds — even when Waze's route is dearer than the AI or
+    // plain route — so "use the device Waze read whenever it is available" holds.
+    // The server's out-of-band guard (Waze distance within the region's set
+    // multiple of the straight line) stays the only check on a bad read, so the
+    // quote passed sits above any fare that guard can let through.
+    const noPriceCap = 1e9;
     final a = _pickupArea;
     try {
       return await ref.read(wazeBookingFareServiceProvider).fare(
             service: _service.name,
             pickup: pickup,
             drop: drop,
-            quote: quote,
+            quote: noPriceCap,
+            demand: demand,
+            routeMin: r.durationMin,
             pickupGeo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb),
           );
     } catch (_) {
@@ -1342,12 +1430,52 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         geo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb));
   }
 
+  /// The region's per-platform fallback chain of fare sources (fare_ladder): the
+  /// order the device walks when the on-device Waze read did not price the fare.
+  /// Off, or no booking-fare rule here, keeps today's Waze → AI → standard flow.
+  List<FareRung> get _fareRungs {
+    final rules = ref.read(wazeRouteRulesProvider).value ?? const <WazeRouteRule>[];
+    final a = _pickupArea;
+    final rule = resolveWazeRouteRule(rules,
+        geo: Geo(country: a?.country, state: a?.state, city: a?.city, suburb: a?.suburb));
+    if (rule == null || !rule.bookingFare) return FareChain.wazeAiStandard.rungs;
+    return resolveFareRungs(rule, isIOS: canAskAppleMapsOnDevice);
+  }
+
+  /// The basis (distance, time) the fallback fare is priced on, chosen by the
+  /// region's chain: the first available of the AI-adjusted route, the on-device
+  /// Apple Maps distance (iPhone), or the plain route. "Turn off AI fare" drops
+  /// the AI rung. The Waze rung is priced server-side, not from a basis, so it is
+  /// skipped here. For the default chain (Waze → AI → standard) this is exactly
+  /// fareBasis(route, ai) as before.
   ({double distanceKm, double durationMin})? get _basis {
     final r = _route;
-    if (r == null) return null;
-    // "Turn off AI fare" prices on the plain route (no AI estimate).
-    final ai = _rideDisplay.aiFareOff ? null : _ai;
-    return fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: ai);
+    for (final rung in _fareRungs) {
+      if (rung == FareRung.aiFare && !_rideDisplay.aiFareOff && _ai != null && r != null) {
+        return fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: _ai);
+      }
+      if (rung == FareRung.deviceAppleMaps && _appleFareKm != null && _appleFareMin != null) {
+        return fareBasis(routeKm: _appleFareKm!, routeMin: _appleFareMin!, ai: null);
+      }
+      if (rung == FareRung.standard && r != null) {
+        return fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: null);
+      }
+      // deviceWaze is priced server-side, not from a basis; skip it here.
+    }
+    return r == null ? null : fareBasis(routeKm: r.distanceKm, routeMin: r.durationMin, ai: null);
+  }
+
+  /// Whether the fare being shown is demand-aware, so the high-demand band may
+  /// show: the Waze fare (server-surged) or the AI rung. A chain that falls to
+  /// the Apple or standard rung prices flat, with no demand band.
+  bool get _demandActive {
+    if (_wazeFare?.usable ?? false) return true;
+    for (final rung in _fareRungs) {
+      if (rung == FareRung.aiFare && !_rideDisplay.aiFareOff && _ai != null) return true;
+      if (rung == FareRung.deviceAppleMaps && _appleFareKm != null) return false;
+      if (rung == FareRung.standard && _route != null) return false;
+    }
+    return false;
   }
 
   Future<void> _addStop() async {
@@ -1879,7 +2007,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// traffic-aware basis over the same on the plain route, while the trend
   /// is up; null otherwise.
   ({double amount, double factor})? _upliftFor(RideService s) {
-    if (_ai?.trend?.direction != FareTrendDirection.up || _basis == null) return null;
+    if (!_demandActive || _ai?.trend?.direction != FareTrendDirection.up || _basis == null) return null;
     return demandUplift(_recommendedFor(s), _usualFor(s));
   }
 
@@ -3687,7 +3815,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     }
     // A fare off the usual, fixed or offered (bidding): inDrive's demand
     // band in the promo bar's place.
-    final demand = _basis != null && !_routing ? ai?.trend : null;
+    final demand = _basis != null && !_routing && _demandActive ? ai?.trend : null;
     // The promo bar (0242) only when a code fits the trip: one applied, or
     // some to pick from. A demo rider's trips get none.
     _syncPromos(confirming);
@@ -4400,6 +4528,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       route: _route,
       ai: ai,
       hideDistanceTime: rideDisplay.distanceTimeOff,
+      showProviderChip: !rideDisplay.providerChipOff,
+      trafficChip: rideDisplay.trafficChip,
+      routeChipColors: ref.watch(routeChipColorsProvider).value ?? const {},
       routing: _routing,
       services: _services,
       service: _service,
@@ -4439,11 +4570,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       footer: wide ? footer : null,
     );
 
+    // The hidden warm Waze reader (a WebView parked on the live map) is mounted
+    // while the device booking fare is enabled anywhere, so a fare reads Waze in
+    // ~1s rather than waiting out a cold load; off, it is never created and
+    // nothing changes. The specific region gate still lives in the fare service.
+    final deviceWazePossible =
+        ref.watch(wazeRouteRulesProvider).value?.any((r) => r.bookingFare) ?? false;
     // While the fare is being worked out (Expo's "Calculating fare").
     Widget calculating(Widget body) => Stack(children: [
           Positioned.fill(child: body),
+          if (deviceWazePossible) const Positioned(top: 0, left: 0, child: WazeWarmWebView()),
           // Adding a stop shows its own steps instead.
-          if (confirming && _routing && !_addingStop) const Positioned.fill(child: CalculatingFareOverlay()),
+          if (confirming && _routing && !_addingStop)
+            Positioned.fill(
+              child: ValueListenableBuilder<String>(
+                valueListenable: _fareStage,
+                builder: (_, message, _) => CalculatingFareOverlay(message: message),
+              ),
+            ),
         ]);
     if (wide) {
       // On a foldable held open as a book, line the panel/map divide up with
@@ -4632,6 +4776,9 @@ class _BookingPanel extends StatelessWidget {
     required this.route,
     this.ai,
     this.hideDistanceTime = false,
+    this.showProviderChip = true,
+    this.trafficChip = false,
+    this.routeChipColors = const {},
     required this.routing,
     required this.services,
     required this.service,
@@ -4700,6 +4847,11 @@ class _BookingPanel extends StatelessWidget {
   /// The region "distance & time off" switch (0411): hide the "12 km · 24 min"
   /// line. "AI fare off" is already carried by [ai] being null.
   final bool hideDistanceTime;
+
+  /// The region route chip switches (0457) and the app-wide chip colours.
+  final bool showProviderChip;
+  final bool trafficChip;
+  final Map<String, RouteChipStyle> routeChipColors;
 
   /// Admin → Display → Disclaimer box height / left-right.
   final Offset disclaimerOffset;
@@ -4828,6 +4980,9 @@ class _BookingPanel extends StatelessWidget {
                   child: RouteBasisLine(
                     route: route!,
                     ai: ai,
+                    showProvider: showProviderChip,
+                    trafficChip: trafficChip,
+                    colors: routeChipColors,
                     // The fare line says when the chosen fare includes high demand.
                     demandNote: s0Uplift(),
                   ),
@@ -4894,10 +5049,27 @@ final routeAiExplainer = EstimateSource.ai.explainer;
 /// traffic), the AI, or the road (OSRM, no live traffic). The plain road
 /// route the app works out itself has none.
 class RouteBasisLine extends StatelessWidget {
-  const RouteBasisLine({super.key, required this.route, this.ai, this.demandNote});
+  const RouteBasisLine({
+    super.key,
+    required this.route,
+    this.ai,
+    this.demandNote,
+    this.showProvider = true,
+    this.trafficChip = false,
+    this.colors = const {},
+  });
 
   final RouteInfo route;
   final RouteEstimate? ai;
+
+  /// Ride display (0457): false hides the provider name chip ("Waze",
+  /// "Google Maps", ...); the tooltip and screen reader still say the source.
+  final bool showProvider;
+
+  /// Ride display (0457): "with traffic" is drawn as a chip in the colour of
+  /// the provider that priced the trip ([colors], Admin → Ride display).
+  final bool trafficChip;
+  final Map<String, RouteChipStyle> colors;
 
   /// "Includes high demand +RM1" while the trend raises the chosen fare.
   final String? demandNote;
@@ -4907,67 +5079,119 @@ class RouteBasisLine extends StatelessWidget {
     final t = Theme.of(context);
     final a = ai;
     final source = a == null ? null : EstimateSource.of(a);
-    final text = a == null
+    final traffic = source == null ? null : (source.withTraffic ? 'with traffic' : 'without live traffic');
+    final asChip = trafficChip && a != null;
+    final base = a == null
         ? '${formatDistance(route.distanceKm)} · ${formatDuration(route.durationMin)}'
-        : '${formatDistance(a.distanceKm)} · ${formatDuration(a.durationMin)}'
-            '${source!.withTraffic ? ' with traffic' : ' without live traffic'}';
-    final chipFg = source == null || source.withTraffic ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant;
-    // The in-app Waze reading (its distance priced by the server) shows its
-    // source icon in green, to set it apart from a server-sourced estimate.
-    final sourceIconColor = wazeFromDevice(a)
-        ? (t.brightness == Brightness.dark ? const Color(0xFF66BB6A) : const Color(0xFF2E7D32))
-        : chipFg;
-    final note = demandNote;
-    final line = Row(children: [
-      Flexible(child: Text(text, key: const ValueKey('route-basis'), style: t.textTheme.bodyMedium)),
-      if (source != null) ...[
-        const SizedBox(width: 6),
-        // Tapped (or hovered, or long-pressed) it says where the numbers came
-        // from; a screen reader reads the same with the mark.
-        Tooltip(
-          message: source.explainer,
+        : '${formatDistance(a.distanceKm)} · ${formatDuration(a.durationMin)}';
+    final text = asChip || traffic == null ? base : '$base $traffic';
+    final chipStyle = a == null ? null : routeChipStyleFor(routeChipKeyFor(a), colors);
+    // The in-app Waze reading (distance read on the rider's device, priced by
+    // the server) gets a filled amber pill so a rider can tell it apart from a
+    // server-sourced Waze; the info tooltip and screen reader say which, so it
+    // never rests on colour alone. Every other source keeps the usual chip.
+    final deviceWaze = wazeFromDevice(a);
+    // With the coloured traffic chip on, the provider chip goes quiet grey so
+    // the two don't compete; the colour then says the source.
+    final chipBg = asChip
+        ? t.colorScheme.surfaceContainerHighest
+        : deviceWaze
+            ? const Color(0xFFB45309)
+            : (source == null || source.withTraffic ? t.colorScheme.primaryContainer : t.colorScheme.surfaceContainerHighest);
+    final chipFg = asChip
+        ? t.colorScheme.onSurfaceVariant
+        : deviceWaze
+            ? const Color(0xFFFFFFFF)
+            : (source == null || source.withTraffic ? t.colorScheme.onPrimaryContainer : t.colorScheme.onSurfaceVariant);
+    final tipMessage = source == null
+        ? ''
+        : deviceWaze
+            ? 'Distance read on your phone from Waze, priced on our server'
+            : source.explainer;
+    final spoken = source == null
+        ? ''
+        : deviceWaze
+            ? 'Waze estimate read on your device. Distance read on your phone from Waze, priced on our server'
+            : '${source.spoken}. ${source.explainer}';
+    Widget explained(Widget chip, {required String label}) => Tooltip(
+          message: tipMessage,
           triggerMode: TooltipTriggerMode.tap,
           showDuration: const Duration(seconds: 5),
           excludeFromSemantics: true,
           child: Semantics(
             container: true,
-            label: '${source.spoken}. ${source.explainer}',
+            label: label,
             excludeSemantics: true,
             child: ConstrainedBox(
               // A 44-high tap area around the small chip.
               constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
-              child: Center(
-                widthFactor: 1,
-                child: Container(
-                  key: const ValueKey('route-ai'),
-                  // The road chip is quieter: it says live traffic was missing.
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: source.withTraffic ? t.colorScheme.primaryContainer : t.colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(
-                        switch (source) {
-                          EstimateSource.waze => Icons.traffic_outlined,
-                          EstimateSource.gmap => Icons.map_outlined,
-                          EstimateSource.apple => Icons.explore_outlined,
-                          EstimateSource.ai => Icons.auto_awesome,
-                          EstimateSource.road => Icons.alt_route,
-                        },
-                        key: ValueKey('route-source-${source.name}'),
-                        size: 14,
-                        color: sourceIconColor,
-                      ),
-                      const SizedBox(width: 3),
-                      Text(source.label, style: t.textTheme.labelSmall?.copyWith(color: chipFg, fontWeight: FontWeight.w700)),
-                      const SizedBox(width: 3),
-                      Icon(Icons.info_outline, size: 14, color: chipFg),
-                    ]),
-                ),
-              ),
+              child: Center(widthFactor: 1, child: chip),
             ),
           ),
+        );
+    final note = demandNote;
+    final line = Row(children: [
+      Flexible(child: Text(text, key: const ValueKey('route-basis'), style: t.textTheme.bodyMedium)),
+      if (asChip && chipStyle != null && traffic != null) ...[
+        const SizedBox(width: 6),
+        // The coloured "with traffic" chip; its tooltip and screen reader name
+        // the source, so it never rests on colour alone.
+        explained(
+          Container(
+            key: const ValueKey('route-traffic-chip'),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: Color(chipArgb(chipStyle.hex)),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              traffic,
+              style: t.textTheme.labelSmall?.copyWith(color: Color(routeChipInk(chipStyle)), fontWeight: FontWeight.w700),
+            ),
+          ),
+          label: '$traffic. $spoken',
+        ),
+      ],
+      if (source != null && showProvider) ...[
+        const SizedBox(width: 6),
+        // Tapped (or hovered, or long-pressed) it says where the numbers came
+        // from; a screen reader reads the same with the mark.
+        explained(
+          Container(
+            key: const ValueKey('route-ai'),
+            // The road chip is quieter: it says live traffic was missing.
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: chipBg,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(
+                switch (source) {
+                  EstimateSource.waze => Icons.traffic_outlined,
+                  EstimateSource.gmap => Icons.map_outlined,
+                  EstimateSource.apple => Icons.explore_outlined,
+                  EstimateSource.ai => Icons.auto_awesome,
+                  EstimateSource.road => Icons.alt_route,
+                },
+                key: ValueKey('route-source-${source.name}'),
+                size: 14,
+                color: chipFg,
+              ),
+              const SizedBox(width: 3),
+              Text(source.label, style: t.textTheme.labelSmall?.copyWith(color: chipFg, fontWeight: FontWeight.w700)),
+              const SizedBox(width: 3),
+              Icon(Icons.info_outline, size: 14, color: chipFg),
+            ]),
+          ),
+          label: spoken,
+        ),
+      ] else if (source != null && !asChip) ...[
+        // Provider chip hidden and no traffic chip: a small info mark keeps
+        // the source one tap away (and read aloud).
+        explained(
+          Icon(Icons.info_outline, key: const ValueKey('route-source-info'), size: 16, color: t.colorScheme.onSurfaceVariant),
+          label: spoken,
         ),
       ],
     ]);

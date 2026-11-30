@@ -2172,7 +2172,7 @@ class CalculatingFareOverlay extends StatelessWidget {
   const CalculatingFareOverlay({
     super.key,
     this.title = 'Calculating fare',
-    this.message = 'Checking live traffic and distance for the best estimate…',
+    this.message = fareStageChecking,
   });
 
   final String title;
@@ -2207,10 +2207,14 @@ class CalculatingFareOverlay extends StatelessWidget {
                         style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, fontSize: 18),
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        message,
-                        textAlign: TextAlign.center,
-                        style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant, height: 1.45),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 240),
+                        child: Text(
+                          message,
+                          key: ValueKey(message),
+                          textAlign: TextAlign.center,
+                          style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant, height: 1.45),
+                        ),
                       ),
                     ],
                   ),
@@ -2227,6 +2231,15 @@ class CalculatingFareOverlay extends StatelessWidget {
 /// What adding a stop is doing, step by step, in the "Calculating fare"
 /// box; one step after another.
 const addStopSteps = ['Calculating additional distance', 'Calculating additional fare', 'Updating route'];
+
+/// The main "Calculating fare" overlay's two steps, tied to the real events as
+/// a fare is worked out: the route and traffic are read (Stage 1, the real
+/// wait), then the fare is priced (Stage 2 — the on-device Waze read, when it is
+/// on, is the real wait here). The overlay clears the moment the fare is
+/// published, so it never narrates work after the fare is in, and neither step
+/// is padded with an artificial delay.
+const fareStageChecking = 'Checking live traffic and distance for the best estimate…';
+const fareStageCalculating = 'Calculating your fare…';
 
 /// The "Calculating fare" box over whatever screen is open, its title the
 /// [step] adding a stop is on. Closed with `Navigator.pop`.

@@ -32,6 +32,23 @@ void main() {
       expect(parseWazeRoute({'totalRouteLength': 2300, 'totalRouteTime': 960}), const WazeEstimate(km: 2.3, minutes: 16));
     });
 
+    test("Waze's live-map user-drive shape: the fastest alternative (metres, seconds)", () {
+      final payload = {
+        'alternatives': [
+          {'response': {'totalLength': 9000, 'totalSeconds': 1200}}, // 9 km, 20 min
+          {'response': {'totalLength': 8300, 'totalSeconds': 840}}, // 8.3 km, 14 min — fastest
+        ],
+      };
+      expect(parseWazeRoute(payload), const WazeEstimate(km: 8.3, minutes: 14));
+      // The reader's own {ok, km, min} still takes the fast path.
+      expect(parseWazeRoute('{"ok":true,"km":8.3,"min":14}'), const WazeEstimate(km: 8.3, minutes: 14));
+      // A structured failure the reader posts carries no distance/time.
+      expect(parseWazeRoute('{"ok":false,"stage":"grecaptcha"}'), isNull);
+      // Empty / malformed alternatives are ignored.
+      expect(parseWazeRoute({'alternatives': const []}), isNull);
+      expect(parseWazeRoute({'alternatives': [{'response': {'totalLength': 0, 'totalSeconds': 0}}]}), isNull);
+    });
+
     test('a scraped text fragment', () {
       expect(parseWazeRoute('ETA 16 min · 2.3 km'), const WazeEstimate(km: 2.3, minutes: 16));
       expect(parseWazeRoute('1 h 5 min · 72.0 km'), const WazeEstimate(km: 72, minutes: 65));
@@ -68,7 +85,8 @@ void main() {
       expect(WazeRouteSettings.fromMap({'driver_pickup_eta': true}).driverPickupEta, isTrue);
       expect(WazeRouteSettings.fromMap({'timeoutSeconds': 5}).timeout, const Duration(seconds: 5));
       expect(WazeRouteSettings.fromMap({'timeout_s': 1}).timeoutSeconds, 2, reason: 'clamped up');
-      expect(WazeRouteSettings.fromMap({'timeout': 99}).timeoutSeconds, 10, reason: 'clamped down');
+      expect(WazeRouteSettings.fromMap({'timeout': 99}).timeoutSeconds, 20, reason: 'clamped down to the raised cap');
+      expect(WazeRouteSettings.fromMap({'timeout': 15}).timeoutSeconds, 15, reason: 'the raised cap allows 11–20 s');
       expect(WazeRouteSettings.fromMap({'timeout': '4'}).timeoutSeconds, 4);
     });
 
@@ -78,6 +96,13 @@ void main() {
       expect(WazeRouteSettings.fromMap({'booking_fare': true}).bookingFare, isTrue);
       // The driver-ETA flag does not turn the fare on.
       expect(WazeRouteSettings.fromMap({'driver_pickup_eta': true}).bookingFare, isFalse);
+    });
+
+    test('wazeOnly (strict) defaults off, reads either key spelling, round-trips', () {
+      expect(const WazeRouteSettings().wazeOnly, isFalse);
+      expect(WazeRouteSettings.fromMap({'wazeOnly': true}).wazeOnly, isTrue);
+      expect(WazeRouteSettings.fromMap({'waze_only': true}).wazeOnly, isTrue);
+      expect(WazeRouteSettings.fromMap(const WazeRouteSettings(wazeOnly: true).toMap()).wazeOnly, isTrue);
     });
 
     test('round-trips through its map', () {
@@ -135,7 +160,7 @@ void main() {
         'priority': 2,
       });
       expect([r.level, r.country, r.driverPickupEta, r.timeoutSeconds, r.priority],
-          ['country', 'Malaysia', true, 10, 2]);
+          ['country', 'Malaysia', true, 20, 2]);
       // The booking fare defaults off and the bound K to 2.0 when the row omits them.
       expect([r.bookingFare, r.fareBoundK], [false, 2.0]);
     });
@@ -149,6 +174,12 @@ void main() {
       expect(str.fareBoundK, 2.5, reason: 'a stringy number is read');
     });
 
+    test('fromRow reads the strict flag and the settings carry it', () {
+      final strict = WazeRouteRule.fromRow({'level': 'master', 'booking_fare': true, 'waze_only': true});
+      expect([strict.wazeOnly, strict.settings.wazeOnly], [true, true]);
+      expect(WazeRouteRule.fromRow({'level': 'master'}).wazeOnly, isFalse);
+    });
+
     test('settings carry the booking-fare flag to the device', () {
       const rule = WazeRouteRule(level: 'master', bookingFare: true, fareBoundK: 2.5);
       expect(rule.settings.bookingFare, isTrue);
@@ -156,6 +187,89 @@ void main() {
       // A rule with only the driver ETA leaves the fare off on the device.
       const etaOnly = WazeRouteRule(level: 'master', driverPickupEta: true);
       expect(resolveWazeRouteSettings([etaOnly], geo: const Geo()).bookingFare, isFalse);
+    });
+  });
+
+  group('wazeGeoEnv', () {
+    test('clusters a coordinate the way GET.route does', () {
+      expect(wazeGeoEnv(3.157, 101.712), 'row', reason: 'Kuala Lumpur');
+      expect(wazeGeoEnv(40.758, -73.985), 'na', reason: 'New York');
+      expect(wazeGeoEnv(49.28, -123.12), 'na', reason: 'Vancouver');
+      expect(wazeGeoEnv(32.08, 34.78), 'il', reason: 'Tel Aviv');
+      expect(wazeGeoEnv(51.507, -0.128), 'row', reason: 'London is ROW');
+      expect(wazeGeoEnv(-6.2, 106.8), 'row', reason: 'Jakarta');
+      expect(wazeGeoEnv(21.3, -157.86), 'na', reason: 'Honolulu');
+    });
+  });
+
+  group('wazeReaderJs', () {
+    test('calls Waze user-drive on the right cluster with the coordinates + site key', () {
+      final js = wazeReaderJs(fromLat: 3.157, fromLng: 101.712, toLat: 3.1177, toLng: 101.677);
+      expect(js, contains('/live-map/api/user-drive?geo_env=row'));
+      expect(js, contains(wazeSiteKey));
+      expect(js, contains('GetRideWaze.postMessage'));
+      // x is longitude, y is latitude (Waze's order), for both pickup and drop.
+      expect(js, contains('"x":101.712'));
+      expect(js, contains('"y":3.157'));
+      expect(js, contains('"x":101.677'));
+      expect(js, contains('"useCase":"LIVEMAP_PLANNING"'));
+    });
+
+    test('picks the cluster from the pickup coordinates', () {
+      expect(wazeReaderJs(fromLat: 40.7, fromLng: -74.0, toLat: 40.8, toLng: -73.9), contains('geo_env=na'));
+    });
+  });
+
+  group('classifyWazeRead', () {
+    WazeReadOutcome of(String? raw) => classifyWazeRead(raw, ms: 1200).outcome;
+
+    test('nothing back within the wait is a timeout', () {
+      expect(of(null), WazeReadOutcome.timedOut);
+      expect(of('   '), WazeReadOutcome.timedOut);
+      expect(classifyWazeRead(null, ms: 10000).outcome.moreTimeWouldHelp, isTrue);
+    });
+
+    test('a usable route is ok, carrying the distance', () {
+      final log = classifyWazeRead('{"ok":true,"km":41.6,"min":50,"status":201}', ms: 900);
+      expect(log.outcome, WazeReadOutcome.ok);
+      expect(log.ok, isTrue);
+      expect(log.km, 41.6);
+      expect(log.status, 201);
+      expect(log.ms, 900);
+      expect(log.outcome.moreTimeWouldHelp, isFalse);
+    });
+
+    test('ok:true with no usable route is noRoute, not ok', () {
+      expect(of('{"ok":true}'), WazeReadOutcome.noRoute);
+    });
+
+    test('each reader stage maps to its reason', () {
+      expect(of('{"ok":false,"stage":"refused","status":403}'), WazeReadOutcome.recaptchaRefused);
+      expect(of('{"ok":false,"stage":"grecaptcha"}'), WazeReadOutcome.recaptchaNotReady);
+      expect(of('{"ok":false,"stage":"mint"}'), WazeReadOutcome.recaptchaNotReady);
+      expect(of('{"ok":false,"stage":"http","status":500}'), WazeReadOutcome.httpError);
+      expect(of('{"ok":false,"stage":"fetch","error":"TypeError"}'), WazeReadOutcome.networkError);
+      expect(of('{"ok":false,"stage":"route"}'), WazeReadOutcome.noRoute);
+      expect(of('{"ok":false,"stage":"parse"}'), WazeReadOutcome.noRoute);
+      expect(of('{"ok":false,"stage":"mystery"}'), WazeReadOutcome.unknown);
+    });
+
+    test('a refusal records the HTTP status and is not helped by more time', () {
+      final log = classifyWazeRead('{"ok":false,"stage":"refused","status":429,"attempt":3}', ms: 1500);
+      expect(log.outcome, WazeReadOutcome.recaptchaRefused);
+      expect(log.status, 429);
+      expect(log.stage, 'refused');
+      expect(log.outcome.moreTimeWouldHelp, isFalse);
+    });
+
+    test('a scraped text fragment that parses is a hit; junk is unknown', () {
+      expect(of('2.3 km · 16 min'), WazeReadOutcome.ok);
+      expect(of('hello'), WazeReadOutcome.unknown);
+    });
+
+    test('the raw payload is kept (trimmed) for the panel', () {
+      expect(classifyWazeRead('{"ok":false,"stage":"http"}', ms: 1).raw, '{"ok":false,"stage":"http"}');
+      expect(classifyWazeRead('x' * 800, ms: 1).raw!.length, lessThanOrEqualTo(501));
     });
   });
 }

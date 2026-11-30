@@ -109,19 +109,28 @@ select pg_temp.check(
   (public.ride_waze_booking_fare('Ride', 3.1579, 101.7116, 3.1177, 101.6774, 8.0, 16, 30) ->> 'fare')::numeric = 21.00,
   'within a 30.00 quote, the ride bills the server 21.00');
 
+-- 6b. The demand factor surges the device fare like the normal fare (0453):
+-- 8 km = 21.00 at 2x demand = 42.00, within a 50.00 quote; an 8-argument call
+-- with no p_demand still prices flat at 21.00 (the cases above).
+select pg_temp.check(
+  (select (j->>'ok') = 'true' and (j->>'fare')::numeric = 42.00
+     from (select public.ride_waze_booking_fare('Ride', 3.1579, 101.7116, 3.1177, 101.6774, 8.0, 16, 50, 2) as j) s),
+  'a 2x demand factor surges the 21.00 card fare to 42.00 within a 50.00 quote');
+
 reset role;
 
--- 7. Signed-in only; security definer with an empty search_path.
+-- 7. Signed-in only; security definer with an empty search_path. 0456 added
+-- p_route_min, so the function now takes ten arguments (nine still call it).
 select pg_temp.check(
   has_function_privilege('authenticated',
-    'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric)', 'execute')
+    'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric, numeric)', 'execute')
   and not has_function_privilege('anon',
-    'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric)', 'execute'),
+    'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric, numeric)', 'execute'),
   'ride_waze_booking_fare is open to signed-in callers and not to anon');
 select pg_temp.check(
   (select p.prosecdef and p.proconfig @> array['search_path=""']
      from pg_proc p
-    where p.oid = 'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric)'::regprocedure),
+    where p.oid = 'public.ride_waze_booking_fare(text, double precision, double precision, double precision, double precision, numeric, numeric, numeric, numeric, numeric)'::regprocedure),
   'ride_waze_booking_fare is security definer with an empty search_path');
 
 rollback;

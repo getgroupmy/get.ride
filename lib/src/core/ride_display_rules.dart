@@ -15,6 +15,8 @@ class RideDisplayRule {
     required this.level,
     this.aiFareOff = false,
     this.distanceTimeOff = false,
+    this.providerChipOff = false,
+    this.trafficChip = false,
     this.active = true,
     this.country,
     this.state,
@@ -29,6 +31,8 @@ class RideDisplayRule {
         level: r['level'] as String,
         aiFareOff: r['ai_fare_off'] == true,
         distanceTimeOff: r['distance_time_off'] == true,
+        providerChipOff: r['provider_chip_off'] == true,
+        trafficChip: r['traffic_chip'] == true,
         active: r['active'] != false,
         country: r['country'] as String?,
         state: r['state'] as String?,
@@ -41,16 +45,27 @@ class RideDisplayRule {
 
   final String level;
   final bool aiFareOff, distanceTimeOff, active;
+
+  /// Hide the provider name chip ("Waze", "Google Maps"…) after the time (0457).
+  final bool providerChipOff;
+
+  /// Draw "with traffic" as a chip in the provider's colour (0457).
+  final bool trafficChip;
   final String? country, state, city, suburb, id;
   final int priority;
   final DateTime? updatedAt;
 }
 
-/// What the ride home should show for a pickup: both switches, defaulting to
-/// "show everything" (nothing turned off).
+/// What the ride home should show for a pickup: the switches, defaulting to
+/// "show everything" (nothing turned off) and today's plain "with traffic".
 class RideDisplay {
-  const RideDisplay({this.aiFareOff = false, this.distanceTimeOff = false});
-  final bool aiFareOff, distanceTimeOff;
+  const RideDisplay({
+    this.aiFareOff = false,
+    this.distanceTimeOff = false,
+    this.providerChipOff = false,
+    this.trafficChip = false,
+  });
+  final bool aiFareOff, distanceTimeOff, providerChipOff, trafficChip;
 }
 
 /// The default: the AI fare and the distance·time line both show.
@@ -104,7 +119,14 @@ RideDisplayRule? resolveRideDisplayRule(List<RideDisplayRule> rules, {Geo geo = 
 /// Both display switches for a pickup in [geo]; "show everything" with no rule.
 RideDisplay resolveRideDisplay(List<RideDisplayRule> rules, {Geo geo = const Geo()}) {
   final r = resolveRideDisplayRule(rules, geo: geo);
-  return r == null ? rideDisplayShown : RideDisplay(aiFareOff: r.aiFareOff, distanceTimeOff: r.distanceTimeOff);
+  return r == null
+      ? rideDisplayShown
+      : RideDisplay(
+          aiFareOff: r.aiFareOff,
+          distanceTimeOff: r.distanceTimeOff,
+          providerChipOff: r.providerChipOff,
+          trafficChip: r.trafficChip,
+        );
 }
 
 /// Which geography fields a level needs (mirrors commission's `requiredScope`,

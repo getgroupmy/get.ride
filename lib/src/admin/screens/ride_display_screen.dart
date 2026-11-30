@@ -1,11 +1,14 @@
 // Admin → Ride display: region switches (migration 0412). Per Country / State
 // / City / Suburb (and one master default), an admin turns off the AI fare
 // (its pricing and badge) and/or the "12 km · 24 min" distance·time line on the
-// ride home. Scoped and resolved exactly like the commission rate.
+// ride home. Scoped and resolved exactly like the commission rate. 0457 adds
+// the route chip switches (hide the provider name chip, draw "with traffic" as
+// a coloured chip) and the app-wide chip colours, one per provider.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ride_display_rules.dart';
+import '../../core/route_chip.dart';
 import '../../data/live_tables.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -22,6 +25,11 @@ final rideDisplayRulesAdminProvider = FutureProvider.autoDispose((ref) {
   return ref.watch(adminRepositoryProvider).rideDisplayRules();
 });
 
+final routeChipColorsAdminProvider = FutureProvider.autoDispose((ref) async {
+  ref.watchLive('app_settings');
+  return parseRouteChipColors(await ref.watch(adminRepositoryProvider).routeChipColors());
+});
+
 const rideDisplayLevels = ['master', 'country', 'state', 'city', 'suburb'];
 
 String rideDisplayLevelLabel(Object? level) => switch ('$level') {
@@ -29,14 +37,20 @@ String rideDisplayLevelLabel(Object? level) => switch ('$level') {
       final l => '${l[0].toUpperCase()}${l.substring(1)}',
     };
 
-/// What a rule turns off, in words: "AI fare + Distance & time", "AI fare",
-/// "Distance & time", or "Nothing (shows all)".
+/// What a rule does, in words: "AI fare + Distance & time off", "Provider
+/// chip off · Traffic chip on", or "Nothing off (shows all)".
 String rideDisplayEffectLabel(Map<String, dynamic> r) {
   final parts = [
     if (r['ai_fare_off'] == true) 'AI fare',
     if (r['distance_time_off'] == true) 'Distance & time',
+    if (r['provider_chip_off'] == true) 'Provider chip',
   ];
-  return parts.isEmpty ? 'Nothing off (shows all)' : '${parts.join(' + ')} off';
+  final traffic = r['traffic_chip'] == true;
+  if (parts.isEmpty && !traffic) return 'Nothing off (shows all)';
+  return [
+    if (parts.isNotEmpty) '${parts.join(' + ')} off',
+    if (traffic) 'Traffic chip on',
+  ].join(' · ');
 }
 
 class AdminRideDisplayScreen extends ConsumerWidget {
@@ -86,7 +100,10 @@ class AdminRideDisplayScreen extends ConsumerWidget {
                       'For the pickup region, the most specific active rule wins: suburb > city > state > '
                       'country > master. Turn off the AI fare to price rides on the plain route and hide the '
                       '"AI" estimate badge; turn off distance & time to hide the "12 km · 24 min" line. '
-                      'With no rule, both show, as before. Changes apply live on riders\' phones.',
+                      'Hide the provider chip to drop the "Waze" / "Google Maps" / "Apple Maps" / "AI" '
+                      'name, and turn on the traffic chip to draw "with traffic" in the provider\'s colour '
+                      '(colours below, one set for every region). '
+                      'With no rule, everything shows as before. Changes apply live on riders\' phones.',
                       key: ValueKey('ride-display-how-text'),
                     ),
                   ],
@@ -138,6 +155,8 @@ class AdminRideDisplayScreen extends ConsumerWidget {
                   onTap: canEdit ? () => _edit(context, ref, r) : null,
                 ),
               ),
+            const SizedBox(height: 16),
+            RouteChipColorsCard(canEdit: canEdit),
           ]);
         },
       ),
@@ -202,6 +221,8 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
   late bool _active = widget.row?['active'] != false;
   late bool _aiOff = widget.row?['ai_fare_off'] == true;
   late bool _distOff = widget.row?['distance_time_off'] == true;
+  late bool _providerOff = widget.row?['provider_chip_off'] == true;
+  late bool _trafficChip = widget.row?['traffic_chip'] == true;
   late final _priority = TextEditingController(text: '${widget.row?['priority'] ?? 0}');
   late final _note = TextEditingController(text: widget.row?['note'] as String?);
   late final _fields = {
@@ -221,8 +242,8 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
   }
 
   void _save() {
-    if (!_aiOff && !_distOff) {
-      setState(() => _error = 'Turn off at least one of AI fare or distance & time.');
+    if (!_aiOff && !_distOff && !_providerOff && !_trafficChip) {
+      setState(() => _error = 'Turn on at least one switch.');
       return;
     }
     for (final k in rideDisplayRequiredScope(_level)) {
@@ -242,6 +263,8 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
       'level': _level,
       'ai_fare_off': _aiOff,
       'distance_time_off': _distOff,
+      'provider_chip_off': _providerOff,
+      'traffic_chip': _trafficChip,
       'active': _active,
       'priority': priority,
       'note': _note.text.trim().isEmpty ? null : _note.text.trim(),
@@ -340,6 +363,22 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
               value: _distOff,
               onChanged: (v) => setState(() => _distOff = v),
             ),
+            SwitchListTile(
+              key: const ValueKey('ride-display-provider-off'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Hide the provider chip'),
+              subtitle: const Text('Drop the "Waze" / "Google Maps" / "Apple Maps" / "AI" name; tapping the line still says the source'),
+              value: _providerOff,
+              onChanged: (v) => setState(() => _providerOff = v),
+            ),
+            SwitchListTile(
+              key: const ValueKey('ride-display-traffic-chip'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('"With traffic" as a coloured chip'),
+              subtitle: const Text('Coloured by the provider that priced the trip (Traffic chip colours)'),
+              value: _trafficChip,
+              onChanged: (v) => setState(() => _trafficChip = v),
+            ),
             const SizedBox(height: 12),
             TextField(
               key: const ValueKey('ride-display-priority'),
@@ -378,6 +417,169 @@ class _RuleDialogState extends ConsumerState<_RuleDialog> {
           child: const Text('Save'),
         ),
       ],
+    );
+  }
+}
+
+/// Traffic chip colours (0457), one set for every region: per provider a hex,
+/// its text colour (automatic, white or black) and how readable the pair is.
+/// The rows come from [routeChipProviders], so a new provider shows up here on
+/// its own, in the grey it starts in.
+class RouteChipColorsCard extends ConsumerStatefulWidget {
+  const RouteChipColorsCard({super.key, required this.canEdit});
+  final bool canEdit;
+
+  @override
+  ConsumerState<RouteChipColorsCard> createState() => _RouteChipColorsCardState();
+}
+
+class _RouteChipColorsCardState extends ConsumerState<RouteChipColorsCard> {
+  /// The admin's edits not yet saved; null until the saved colours load.
+  Map<String, RouteChipStyle>? _draft;
+  final _hex = <String, TextEditingController>{};
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    for (final c in _hex.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _load(Map<String, RouteChipStyle> saved) {
+    _draft = {for (final p in routeChipProviders()) p.key: routeChipStyleFor(p.key, saved)};
+    for (final p in routeChipProviders()) {
+      (_hex[p.key] ??= TextEditingController()).text = _draft![p.key]!.hex;
+    }
+  }
+
+  void _set(String key, RouteChipStyle style) => setState(() => _draft![key] = style);
+
+  Future<void> _save() async {
+    setState(() => _saving = true);
+    final ok = await runAdminAction(
+      context,
+      () => ref.read(adminRepositoryProvider).saveRouteChipColors(routeChipColorsToJson(_draft!)),
+      success: 'Chip colours saved',
+    );
+    if (ok) ref.invalidate(routeChipColorsAdminProvider);
+    if (mounted) setState(() => _saving = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final saved = ref.watch(routeChipColorsAdminProvider);
+    if (_draft == null && saved.hasValue) _load(saved.value!);
+    final draft = _draft;
+    return Card(
+      key: const ValueKey('route-chip-colors'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text('Traffic chip colours (all regions)', style: t.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(
+            'Used where a rule turns on the traffic chip. Text is set automatically to the more readable of '
+            'white and black, or pick one; a pair under ${chipMinContrast.toStringAsFixed(1)}:1 is flagged.',
+            style: t.textTheme.bodySmall,
+          ),
+          if (draft == null)
+            const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator()))
+          else ...[
+            for (final p in routeChipProviders()) _row(context, p, draft[p.key]!),
+            if (widget.canEdit)
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton(
+                  key: const ValueKey('route-chip-save'),
+                  style: FilledButton.styleFrom(minimumSize: const Size(64, 44)),
+                  onPressed: _saving ? null : _save,
+                  child: const Text('Save colours'),
+                ),
+              ),
+          ],
+        ]),
+      ),
+    );
+  }
+
+  Widget _row(BuildContext context, RouteChipProvider p, RouteChipStyle style) {
+    final t = Theme.of(context);
+    final fill = chipArgb(style.hex);
+    final ink = routeChipInk(style);
+    final ratio = chipContrast(fill, ink);
+    final low = ratio < chipMinContrast;
+    return Padding(
+      key: ValueKey('route-chip-row-${p.key}'),
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(p.name, style: t.textTheme.titleSmall),
+              Text(p.detail, style: t.textTheme.bodySmall),
+            ]),
+          ),
+          Container(
+            key: ValueKey('route-chip-preview-${p.key}'),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(color: Color(fill), borderRadius: BorderRadius.circular(999)),
+            child: Text(
+              p.key == 'road' ? 'without live traffic' : 'with traffic',
+              style: t.textTheme.labelSmall?.copyWith(color: Color(ink), fontWeight: FontWeight.w700),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          SizedBox(
+            width: 130,
+            child: TextField(
+              key: ValueKey('route-chip-hex-${p.key}'),
+              controller: _hex[p.key],
+              enabled: widget.canEdit,
+              decoration: const InputDecoration(labelText: 'Hex', isDense: true),
+              onChanged: (v) {
+                final h = normalizeChipHex(v);
+                if (h != null) _set(p.key, RouteChipStyle(hex: h, text: style.text));
+              },
+            ),
+          ),
+          SegmentedButton<RouteChipText>(
+            key: ValueKey('route-chip-text-${p.key}'),
+            showSelectedIcon: false,
+            segments: const [
+              ButtonSegment(value: RouteChipText.auto, label: Text('Auto')),
+              ButtonSegment(value: RouteChipText.white, label: Text('White')),
+              ButtonSegment(value: RouteChipText.black, label: Text('Black')),
+            ],
+            selected: {style.text},
+            onSelectionChanged: widget.canEdit ? (v) => _set(p.key, RouteChipStyle(hex: style.hex, text: v.first)) : null,
+          ),
+          if (widget.canEdit)
+            TextButton(
+              key: ValueKey('route-chip-reset-${p.key}'),
+              onPressed: () {
+                _hex[p.key]!.text = p.defaultHex;
+                _set(p.key, RouteChipStyle(hex: p.defaultHex));
+              },
+              child: const Text('Reset'),
+            ),
+        ]),
+        const SizedBox(height: 4),
+        Row(children: [
+          Icon(low ? Icons.warning_amber_rounded : Icons.check_circle_outline,
+              size: 16, color: low ? t.colorScheme.error : t.colorScheme.onSurfaceVariant),
+          const SizedBox(width: 4),
+          Text(
+            'Contrast ${ratio.toStringAsFixed(1)}:1${low ? ' · hard to read' : ''}',
+            key: ValueKey('route-chip-contrast-${p.key}'),
+            style: t.textTheme.bodySmall?.copyWith(color: low ? t.colorScheme.error : null),
+          ),
+        ]),
+      ]),
     );
   }
 }

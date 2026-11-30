@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/route_chip.dart' show routeChipColorsKey;
 import '../core/commission_promotions.dart';
 import '../core/promo_codes.dart';
 import '../core/provided_permits.dart' show providedPermitDocRow;
@@ -575,6 +576,18 @@ class AdminRepository {
   Future<void> setRideDisplayRuleActive(String id, bool active) =>
       _updateOne('ride_display_rules', id, {'active': active, 'updated_at': _now});
 
+  /// The app-wide route chip colours (0457), `{key: {hex, text}}`.
+  Future<Map<String, dynamic>> routeChipColors() async {
+    final row = await _db.from('app_settings').select('value').eq('key', routeChipColorsKey).maybeSingle();
+    final v = row?['value'];
+    return v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
+  }
+
+  Future<void> saveRouteChipColors(Map<String, dynamic> colors) => _db.from('app_settings').upsert(
+        {'key': routeChipColorsKey, 'value': colors, 'updated_at': _now},
+        onConflict: 'key',
+      );
+
   // ---- Advance-booking surcharge rates (0415) ------------------------------
 
   /// Per-service / per-region scheduled-ride surcharge rows, newest first.
@@ -603,11 +616,46 @@ class AdminRepository {
         await _db.from('waze_route_rules').select().order('updated_at', ascending: false),
       );
 
-  Future<void> saveWazeRouteRule(Map<String, dynamic> row) {
-    final data = {...row, 'updated_at': _now};
-    return row['id'] == null
-        ? _db.from('waze_route_rules').insert(data..remove('id'))
-        : _updateOne('waze_route_rules', row['id'] as String, data);
+  Future<void> saveWazeRouteRule(Map<String, dynamic> row) async {
+    Future<void> write(Map<String, dynamic> r) {
+      final data = {...r, 'updated_at': _now};
+      return row['id'] == null
+          ? _db.from('waze_route_rules').insert(data..remove('id'))
+          : _updateOne('waze_route_rules', row['id'] as String, data);
+    }
+
+    // Columns added by later migrations — strict (0452) and the per-platform
+    // fallback ladder (0454). An older database lacks them; drop whichever one it
+    // rejects and retry, so the rest of the rule still saves and the setting
+    // takes effect once the migration lands. Newest first: a database is likelier
+    // to be missing the latest column, and a bare 42703 does not name it.
+    const optional = ['fallback_ios', 'fallback_android', 'waze_only'];
+    var attempt = Map<String, dynamic>.of(row);
+    for (var i = 0; i <= optional.length; i++) {
+      try {
+        await write(attempt);
+        return;
+      } catch (e) {
+        final s = e.toString();
+        String? drop;
+        for (final c in optional) {
+          if (attempt.containsKey(c) && s.contains(c)) {
+            drop = c;
+            break;
+          }
+        }
+        if (drop == null && s.contains('42703')) {
+          for (final c in optional) {
+            if (attempt.containsKey(c)) {
+              drop = c;
+              break;
+            }
+          }
+        }
+        if (drop == null) rethrow;
+        attempt = Map<String, dynamic>.of(attempt)..remove(drop);
+      }
+    }
   }
 
   Future<void> deleteWazeRouteRule(String id) => _db.from('waze_route_rules').delete().eq('id', id);

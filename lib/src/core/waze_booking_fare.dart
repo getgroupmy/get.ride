@@ -6,6 +6,8 @@
 // the pure shape of that answer — parsing only, no IO.
 library;
 
+import 'route_estimate.dart' show FareTrend, parseFareTrend;
+
 /// The answer from `ride_waze_booking_fare`: a priced fare, or a reason the
 /// device should keep its current fare instead.
 class WazeBookingFare {
@@ -16,6 +18,7 @@ class WazeBookingFare {
     this.distanceKm,
     this.durationMin,
     this.reason,
+    this.trend,
   });
 
   /// The server accepted the distance and priced a fare.
@@ -39,6 +42,10 @@ class WazeBookingFare {
   /// `not_authorized` (no signed-in caller).
   final String? reason;
 
+  /// The fare-trend arrows the server decided from the device Waze time vs the
+  /// plain route (migration 0456), display only; null when there is no trend.
+  final FareTrend? trend;
+
   /// A fare the device can actually bill: priced, positive, and tagged as the
   /// device Waze reading. Anything else means keep the current fare.
   bool get usable => ok && (fare ?? 0) > 0 && source == 'waze_device';
@@ -59,5 +66,6 @@ WazeBookingFare? parseWazeBookingFare(Object? payload) {
     distanceKm: _d(m['distance_km']),
     durationMin: _d(m['duration_min']),
     reason: m['reason'] is String ? m['reason'] as String : null,
+    trend: parseFareTrend(m['trend']),
   );
 }
