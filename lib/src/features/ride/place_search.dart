@@ -615,6 +615,9 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
       usage: _usage,
       airportId: gateAreaAt(a, p.point, rule: rule ?? _areaRule)?.id,
       boundedIds: {for (final x in a) if (x.isPlace) x.id},
+      // A district or town picked is that area, not the station or mall its
+      // label point happens to fall inside.
+      types: [...p.types, p.primaryType],
     );
   }
 

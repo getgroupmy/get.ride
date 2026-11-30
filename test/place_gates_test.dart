@@ -197,6 +197,69 @@ void main() {
       );
       expect(unbounded?.id, 'mall', reason: 'no boundary: matched as before');
     });
+
+    test('a district inside a station boundary is the district, not the station (Bukit Bintang)', () {
+      const mrt = (id: 'bbmrt', values: <String, dynamic>{'name': 'Bukit Bintang (MRT)'});
+      final exits = [
+        _gate('f', 'bbmrt', 'Exit F (Jalan Sultan Ismail)', mode: 'drop'),
+        _gate('c', 'bbmrt', 'Exit C (Jalan Bukit Bintang)', mode: 'drop'),
+      ];
+      // The district's label point sits at the junction the station's fence
+      // covers, so gateAreaAt hands the station as airportId.
+      const at = LatLng(3.1467, 101.7100);
+      GatedPlace? match(Iterable<String?> types, {String? name = 'Bukit Bintang'}) => matchGatedPlace(
+        places: [mrt],
+        gates: exits,
+        point: at,
+        name: name,
+        usage: GateUsage.drop,
+        airportId: 'bbmrt',
+        boundedIds: const {'bbmrt'},
+        types: types,
+      );
+      expect(match(const ['sublocality_level_1', 'sublocality', 'political']), isNull,
+          reason: 'the whole district never opens the station exits');
+      expect(match(const ['neighborhood', 'political']), isNull);
+      expect(match(const ['subway_station', 'transit_station', 'point_of_interest', 'establishment'])?.id, 'bbmrt',
+          reason: 'the station itself still opens its exits');
+      expect(match(const [], name: null)?.id, 'bbmrt', reason: 'a dropped pin inside the fence: unchanged');
+    });
+
+    test('a town is not captured by a gated place that shares its name', () {
+      const sentral = (id: 'sentral', values: <String, dynamic>{'name': 'Putrajaya Sentral', 'lat': 2.93, 'lon': 101.67});
+      final gates = [_gate('g1', 'sentral', 'Main Entrance')];
+      const town = LatLng(2.9264, 101.6964); // kilometres from the station: only the name could match
+      expect(
+        matchGatedPlace(places: [sentral], gates: gates, point: town, name: 'Putrajaya', types: const ['locality', 'political']),
+        isNull,
+      );
+      expect(matchGatedPlace(places: [sentral], gates: gates, point: town, name: 'Putrajaya')?.id, 'sentral',
+          reason: 'without types the name match is unchanged');
+    });
+  });
+
+  group('isAreaResult', () {
+    test('a district, neighbourhood, town or postcode is an area', () {
+      expect(isAreaResult(const ['sublocality_level_1', 'sublocality', 'political']), isTrue);
+      expect(isAreaResult(const ['neighborhood', 'political']), isTrue);
+      expect(isAreaResult(const ['locality', 'political']), isTrue);
+      expect(isAreaResult(const ['postal_code']), isTrue);
+      expect(isAreaResult(const [null, 'administrative_area_level_2']), isTrue, reason: 'a primaryType alone counts');
+    });
+
+    test('a business, station, building or address is a spot, even with an area type', () {
+      expect(isAreaResult(const ['subway_station', 'transit_station', 'point_of_interest', 'establishment']), isFalse);
+      expect(isAreaResult(const ['airport', 'point_of_interest', 'establishment']), isFalse);
+      expect(isAreaResult(const ['street_address']), isFalse);
+      expect(isAreaResult(const ['premise']), isFalse);
+      expect(isAreaResult(const ['political', 'point_of_interest', 'establishment']), isFalse);
+    });
+
+    test('a street, or no types at all, is not an area', () {
+      expect(isAreaResult(const ['route']), isFalse);
+      expect(isAreaResult(const <String>[]), isFalse);
+      expect(isAreaResult(const [null]), isFalse);
+    });
   });
 
   test('an exact name wins over a nearer place (an airport result at its boundary centre)', () {

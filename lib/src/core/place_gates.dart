@@ -16,6 +16,53 @@ import 'airport_queue.dart';
 /// genuinely is the place, named differently, still matches by name.
 const gateMatchRadiusKm = 0.25;
 
+/// Google place types that name a whole area: a country, a state, a town, a
+/// district, a neighbourhood, a postcode.
+const _areaTypes = {
+  'country',
+  'administrative_area_level_1',
+  'administrative_area_level_2',
+  'administrative_area_level_3',
+  'administrative_area_level_4',
+  'administrative_area_level_5',
+  'administrative_area_level_6',
+  'administrative_area_level_7',
+  'colloquial_area',
+  'locality',
+  'sublocality',
+  'sublocality_level_1',
+  'sublocality_level_2',
+  'sublocality_level_3',
+  'sublocality_level_4',
+  'sublocality_level_5',
+  'neighborhood',
+  'postal_code',
+  'postal_code_prefix',
+  'postal_code_suffix',
+  'postal_town',
+  'political',
+  'archipelago',
+  'continent',
+};
+
+/// Google place types that mark one spot: a business, a landmark, a station,
+/// a building, an address. A result with one of these is a spot even if it
+/// also carries an area type.
+const _spotTypes = {'establishment', 'point_of_interest', 'premise', 'subpremise', 'street_address'};
+
+/// Whether a search result with these Google [types] (its `types` and its
+/// `primaryType`) is a whole area rather than a spot in it: an area type and
+/// no spot type. An area's position is only a label point for somewhere much
+/// larger than any gated place, so it is never matched to one
+/// ([matchGatedPlace]): "Bukit Bintang", the district, is labelled at the
+/// junction the Bukit Bintang MRT station's boundary covers, and must not
+/// open the station's exits. No types (a dropped pin, a saved place) is not
+/// an area.
+bool isAreaResult(Iterable<String?> types) {
+  final t = {for (final x in types) if (x != null && x.isNotEmpty) x};
+  return t.any(_areaTypes.contains) && !t.any(_spotTypes.contains);
+}
+
 enum GateUsage { pickup, drop }
 
 /// An admin row: `{id, values}`.
@@ -121,8 +168,14 @@ GatedPlace? matchGatedPlace({
   GateUsage? usage,
   String? airportId,
   Set<String> boundedIds = const {},
+  Iterable<String?> types = const [],
 }) {
   if (places.isEmpty) return null;
+  // A whole area (a district, a town, a postcode: [isAreaResult]) is never at
+  // a gated place, by its boundary, its name or nearness: its point is only a
+  // label for somewhere larger, so one that lands inside a station's fence
+  // must not open the station's gates.
+  if (isAreaResult(types)) return null;
   final q = _normalize(name ?? '');
   // A place the admin has drawn a boundary for ([boundedIds]) is matched by
   // that boundary alone — the caller passes it as [airportId] when the point
