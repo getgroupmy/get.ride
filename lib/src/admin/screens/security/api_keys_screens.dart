@@ -557,11 +557,16 @@ class AdminApiKeysScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               Card(
                 color: Colors.orange.withValues(alpha: 0.1),
+                // Since 0143 only admins can read api_providers; the server
+                // functions use the keys. The map profile (the geo function)
+                // still hands phones a traffic-tile URL with its key in it.
                 child: const ListTile(
-                  leading: Icon(Icons.warning_amber, color: Colors.orange),
-                  title: Text('These keys are shipped to every app'),
-                  subtitle: Text('The provider list is one app_settings row that any client can read, because the '
-                      'apps call these services directly. Only store keys restricted to your apps / referrers.'),
+                  key: ValueKey('api-keys-privacy-note'),
+                  leading: Icon(Icons.lock_outline, color: Colors.orange),
+                  title: Text('Only admins and GET.ride\'s server read these keys'),
+                  subtitle: Text('Riders\' and drivers\' apps can\'t read them: the server uses them for you. '
+                      'The exception is a map key the map shows on the phone (such as a traffic layer), which '
+                      'reaches the app, so keep map keys restricted to your apps and websites.'),
                 ),
               ),
               Card(
