@@ -417,8 +417,8 @@ class _RouteEditorState extends ConsumerState<_RouteEditor> {
               Text(
                 r.direction == MessagingDirection.inbound
                     ? 'SMS the get.sms phones receive come here. Set its webhook to …/functions/v1/getsms-webhook '
-                          'and save its webhook secret in API Keys → GET.sms.'
-                    : 'Sent through get.sms, with the key saved in API Keys → GET.sms. Its own phones carry them.',
+                          'and save its webhook secret in API Keys > GET.sms.'
+                    : 'Sent through get.sms, with the key saved in API Keys > GET.sms. Its own phones carry them.',
                 key: ValueKey('messaging-getsms-${r.channel.id}-${r.direction.id}'),
                 style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t, background: cardSurfaceColor(t))),
               )
