@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -167,7 +168,39 @@ bool _isNoConnection(Object e) {
       s.contains('Network is unreachable');
 }
 
-String errorText(Object e) => _isNoConnection(e) ? noConnectionMessage : _errorText(e);
+String errorText(Object e) => authServerAnswerText(e) ?? (_isNoConnection(e) ? noConnectionMessage : _errorText(e));
+
+/// The server answered, with a 5xx: Auth reports that as an
+/// [AuthRetryableFetchException] too, the same type as no network at all,
+/// so a refusal such as "Sign-in by SMS is unavailable right now" (the SMS
+/// gateway offline, send_sms_hook) read as "Couldn't reach GET.ride. Check
+/// your connection". When the answer carries a message it is shown as
+/// written; otherwise "GET.ride answered with an error". Null when nothing
+/// answered (no status code): that one is a connection problem.
+String? authServerAnswerText(Object e) {
+  if (e is! AuthRetryableFetchException) return null;
+  final status = int.tryParse(e.statusCode ?? '');
+  if (status == null) return null;
+  return authBodyMessage(e.message) ?? serverErrorMessage;
+}
+
+/// The server answered with an error that names nothing more.
+const serverErrorMessage = 'GET.ride answered with an error. Try again in a moment.';
+
+/// The `msg` / `message` / `error_description` of an Auth error body, when
+/// [body] is one; null for anything else (an HTML page, empty).
+String? authBodyMessage(String? body) {
+  if (body == null || body.trim().isEmpty) return null;
+  try {
+    final data = jsonDecode(body);
+    if (data is! Map) return null;
+    for (final k in const ['msg', 'message', 'error_description']) {
+      final v = data[k];
+      if (v is String && v.trim().isNotEmpty && v.trim().length <= 300) return v.trim();
+    }
+  } catch (_) {}
+  return null;
+}
 
 /// Whether [e] is a programming fault or an unreadable reply rather than a
 /// message meant for people.
