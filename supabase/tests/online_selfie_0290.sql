@@ -326,9 +326,11 @@ select pg_temp.check((select face_server = 'GET.eKYC' from public.partner_online
   'the server nickname is kept, trimmed');
 select pg_temp.check(public.online_selfie_check_store(
   (select id from public.partner_online_checks where user_id = '00000000-0000-0000-0000-0000000290b2' and state = 'answered'),
-  '{"state": "match", "score": 90, "provider": "aws", "server": "GET.eKYC"}') is not null
-  and (select face_server is null from public.partner_online_checks
-        where user_id = '00000000-0000-0000-0000-0000000290b2' and state = 'answered'),
+  '{"state": "match", "score": 90, "provider": "aws", "server": "GET.eKYC"}') is not null,
+  'an AWS answer is stored');
+-- Read in its own statement: one statement doesn't see its own update.
+select pg_temp.check((select face_server is null from public.partner_online_checks
+                       where user_id = '00000000-0000-0000-0000-0000000290b2' and state = 'answered'),
   'an AWS answer names no face server');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000290b1');
 set local role authenticated;
