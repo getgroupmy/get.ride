@@ -9,6 +9,7 @@ import '../core/auth_utils.dart';
 import '../core/app_display.dart' show isRegistrationClosed, registrationClosedPinMessage;
 import '../core/installed_app.dart';
 import '../core/phone_rules.dart';
+import '../core/sms_code.dart';
 import '../features/auth/passkey/passkey.dart' as pk;
 import 'meter_session_store.dart';
 import 'session_guard.dart';
@@ -217,6 +218,52 @@ class AuthRepository {
     await guard.claim();
     storeReviewSignedIn = true;
     return null;
+  }
+
+  /// Whether to offer "text us for a code" (get.sms reply, migration 0460):
+  /// off whenever the server or get.sms can't say, so sign-in never waits on it.
+  Future<SmsCodeStatus> smsCodeStatus() async {
+    try {
+      final res = await _db.functions
+          .invoke('getsms-otp', body: {'action': 'status'})
+          .timeout(const Duration(seconds: 6));
+      return SmsCodeStatus.fromJson(res.data);
+    } catch (_) {
+      return SmsCodeStatus.off;
+    }
+  }
+
+  /// Signs in with a code get.sms texted back ([SmsCodeStatus]). The server
+  /// checks it with get.sms for [phone] and applies GET.ride's sign-in rules.
+  /// Null when signed in, else what to tell the person. [isNew]: the account
+  /// was made just now (it still chooses a PIN).
+  Future<({String? error, bool isNew})> signInWithSmsCode(String phone, String code) async {
+    int status;
+    Object? body;
+    try {
+      final res = await _db.functions.invoke(
+        'getsms-otp',
+        body: {'action': 'verify', 'phone': normalizeE164(phone), 'code': code},
+      );
+      status = res.status;
+      body = res.data;
+    } on FunctionException catch (e) {
+      status = e.status;
+      body = e.details;
+    } catch (_) {
+      return (error: smsCodeErrorText(503, null), isNew: false);
+    }
+    final m = body is Map ? body : const {};
+    final session = m['session'];
+    final token = session is Map ? session['refresh_token'] : null;
+    if (status != 200 || token is! String || token.isEmpty) return (error: smsCodeErrorText(status, body), isNew: false);
+    // A new account chooses its PIN before it enters the app: set before the
+    // session lands, so the router holds it on that page.
+    if (m['new'] == true) pinSetupPending = true;
+    await _db.auth.setSession(token);
+    await guard.claim();
+    offerPasskeyAfterSignIn = true;
+    return (error: null, isNew: m['new'] == true);
   }
 
   /// Set by a store review sign-in: the app shows the permissions notice

@@ -53,6 +53,21 @@ limit) or reports failed or expired goes straight back to those phones. Other
 channels wait for get.sms (the sweep retries up to three times) or fail with
 its reason.
 
+### Sign-in code by SMS request (0460)
+
+An add-on, switched on and off in Admin > SMS / WhatsApp ("Reply with a
+code", saved on get.sms): the PIN page and the SMS-code page offer "Text
+GETRIDE to +60 … and we'll text you back a code". The `getsms-otp` function
+applies GET.ride's own rules first (`getsms_code_gate`: SMS sign-in on, blocked
+numbers, allowed countries, the country's phone rules, a deleted account, sign-up
+open for a new number, six tries a number per 15 minutes), then asks get.sms
+whether the code is right for that very number, then signs in the pin-login way
+(the same server password, so other devices stay signed in). From the PIN page it
+is Forgot PIN: a new PIN after. Hidden whenever it is off, get.sms can't be
+reached, or none of its phones is online. get.sms's "inbound" variant (the person
+texts a code shown on screen) is not used: an SMS sender can be faked, and that
+alone would prove the number.
+
 ## Face match (selfie against the ID photo)
 
 Used by Documents → Sign-in checks (migration 0281, `face-compare` function).

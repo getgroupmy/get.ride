@@ -416,6 +416,11 @@ verify_jwt = false
 [functions.getsms-webhook]
 verify_jwt = false
 
+# Sign-in code by SMS request (0460): no session yet when signing in; the
+# admin actions check the caller's token themselves.
+[functions.getsms-otp]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

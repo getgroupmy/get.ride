@@ -10,6 +10,7 @@
 //   message.failed / expired / cancelled  → failed; a sign-in code goes to
 //                                           the gateway phones instead
 //   sms.received                          → filed in sms_inbox
+//   otp.requested / refused / verified    → getsms_otp_events (0460)
 //
 // getsms_apply does it, once: get.sms retries a non-2xx after 5 s, 30 s and
 // 2 min, and a repeated event changes nothing.
@@ -22,7 +23,7 @@
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { getsmsWebhookSecrets, HANDLED_EVENTS, webhookSignatureValid } from "../_shared/getsms.ts";
+import { getsmsWebhookSecrets, HANDLED_EVENTS, OTP_EVENTS, webhookSignatureValid } from "../_shared/getsms.ts";
 
 const reply = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -52,6 +53,15 @@ Deno.serve(async (req) => {
     event = JSON.parse(raw);
   } catch {
     return reply({ error: "bad_request" }, 400);
+  }
+  // Sign-in code events (0460): their own table, once each.
+  if (OTP_EVENTS.has(String(event.event))) {
+    const { data, error } = await db.rpc("getsms_otp_event", { p: event });
+    if (error) {
+      console.log(`getsms-webhook: ${event.event}: ${error.message}`);
+      return reply({ error: "failed" }, 500);
+    }
+    return reply({ ok: true, result: data });
   }
   if (!HANDLED_EVENTS.has(String(event.event))) return reply({ ok: true, result: "ignored" });
 

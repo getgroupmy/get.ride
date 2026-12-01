@@ -612,6 +612,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('route:/login/phone', SurfaceKind.page, 'Phone', 'lib/src/app.dart', path: '/login/phone'),
   SurfaceEntry('route:/login/pin', SurfaceKind.page, 'Pin', 'lib/src/app.dart', path: '/login/pin'),
   SurfaceEntry('route:/login/set-pin', SurfaceKind.page, 'Set pin', 'lib/src/app.dart', path: '/login/set-pin'),
+  SurfaceEntry('route:/login/text-code', SurfaceKind.page, 'Text code', 'lib/src/app.dart', path: '/login/text-code'),
   SurfaceEntry('route:/meter', SurfaceKind.page, 'Meter', 'lib/src/app.dart', path: '/meter'),
   SurfaceEntry('route:/meter/destination', SurfaceKind.page, 'Hail destination', 'lib/src/app.dart', path: '/meter/destination'),
   SurfaceEntry('route:/meter/printer', SurfaceKind.page, 'Printer', 'lib/src/app.dart', path: '/meter/printer'),

@@ -9,6 +9,7 @@ import '../../core/auth_utils.dart';
 import '../../data/auth_repository.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
+import 'text_code_screen.dart';
 
 /// SMS code verification.
 ///
@@ -155,6 +156,8 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 child: Text(_cooldown > 0 ? 'Resend code in ${_cooldown}s' : 'Resend code'),
               ),
             ),
+            // get.sms (0460): text us instead, shown only while it is on.
+            SmsCodeOffer(phone: widget.phone, next: widget.next, createUser: widget.createUser),
           ]),
         ),
       ),

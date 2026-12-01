@@ -7,6 +7,7 @@ import '../../data/auth_repository.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
+import 'text_code_screen.dart';
 
 /// Returning user: sign in with the 6-digit PIN.
 class PinScreen extends ConsumerStatefulWidget {
@@ -127,6 +128,9 @@ class _PinScreenState extends ConsumerState<PinScreen> {
                 child: const Text('Forgot PIN? Verify by SMS'),
               ),
             ),
+            // get.sms (0460): the same as Forgot PIN, a new PIN after; shown
+            // only while it is switched on and get.sms answers.
+            SmsCodeOffer(phone: widget.phone, next: 'set-pin'),
           ]),
         ),
       ),

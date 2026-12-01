@@ -9,6 +9,7 @@ import 'package:get_ride/src/admin/admin_registry.dart';
 import 'package:get_ride/src/admin/screens/messaging_screen.dart';
 import 'package:get_ride/src/core/messaging.dart';
 import 'package:get_ride/src/core/session_access.dart';
+import 'package:get_ride/src/core/sms_code.dart';
 import 'package:get_ride/src/data/messaging_repository.dart';
 import 'package:get_ride/src/providers.dart';
 import 'package:get_ride/src/widgets/search_select.dart';
@@ -50,6 +51,8 @@ class _FakeRepo extends MessagingRepository {
   Future<List<SessionKey>> sessionKeys() async => const [];
   @override
   Future<MarketingReach> marketingReach() async => (optedIn: 12, withPhone: 40);
+  @override
+  Future<SmsCodeAdmin> smsCodeSettings() async => const SmsCodeAdmin(configured: false);
 
   final marketingSent = <(List<String>, String)>[];
   MarketingSmsResult marketingAnswer = const MarketingSmsResult(queued: 1, notOptedIn: 2, noAccount: 1);

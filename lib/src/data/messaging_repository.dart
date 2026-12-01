@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/messaging.dart';
 import '../core/session_access.dart';
+import '../core/sms_code.dart';
 import '../core/sms_fallback.dart';
 import '../core/sms_limits.dart';
 import '../providers.dart';
@@ -168,6 +169,16 @@ class MessagingRepository {
   }
 
   Future<void> revokeSessionKey(String id) => _db.rpc('admin_session_key_revoke', params: {'p_id': id});
+
+  /// Sign-in code by SMS request (0460): get.sms's settings, through
+  /// getsms-otp (editors of this page only; the key stays on the server).
+  Future<SmsCodeAdmin> smsCodeSettings() async =>
+      SmsCodeAdmin.fromJson((await _db.functions.invoke('getsms-otp', body: {'action': 'admin_get'})).data);
+
+  /// Saves [changes] on get.sms; its settings as they now are.
+  Future<SmsCodeAdmin> saveSmsCodeSettings(Map<String, dynamic> changes) async => SmsCodeAdmin.fromJson(
+    (await _db.functions.invoke('getsms-otp', body: {'action': 'admin_set', 'changes': changes})).data,
+  );
 
   /// Alerts, confirmed by the app, and texted, over the last [hours].
   Future<SmsFallbackSummary> smsFallbackSummary({int hours = 24}) async =>
