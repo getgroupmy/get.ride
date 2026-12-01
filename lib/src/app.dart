@@ -71,6 +71,7 @@ import 'features/partner/telematics_screen.dart';
 import 'features/partner/ride_extras_parts.dart' show RideExtrasScreen;
 import 'features/install/app_install_screen.dart';
 import 'features/auth/otp_screen.dart';
+import 'features/auth/text_code_screen.dart';
 import 'features/ev/ev_order_screen.dart';
 import 'features/meter/hail_destination_screen.dart';
 import 'features/meter/meter_screen.dart';
@@ -378,6 +379,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               next: s.uri.queryParameters['next'] ?? 'set-pin',
               pin: ResyncPin.value,
               createUser: s.uri.queryParameters['new'] == '1',
+            ),
+          ),
+          GoRoute(
+            path: 'text-code',
+            builder: (_, s) => TextCodeScreen(
+              phone: signInStepPhone(s.uri.queryParameters),
+              next: s.uri.queryParameters['next'] ?? 'set-pin',
+              pin: ResyncPin.value,
             ),
           ),
           GoRoute(

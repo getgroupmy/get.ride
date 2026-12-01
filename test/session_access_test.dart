@@ -7,6 +7,7 @@ import 'package:get_ride/src/admin/admin_access.dart';
 import 'package:get_ride/src/admin/admin_providers.dart';
 import 'package:get_ride/src/admin/screens/messaging_screen.dart';
 import 'package:get_ride/src/admin/screens/session_access_card.dart' show SessionKeyDialog;
+import 'package:get_ride/src/core/sms_code.dart';
 import 'package:get_ride/src/core/messaging.dart';
 import 'package:get_ride/src/core/page_inventory.g.dart';
 import 'package:get_ride/src/core/session_access.dart';
@@ -59,6 +60,8 @@ class _FakeRepo extends MessagingRepository {
   Future<List<Map<String, dynamic>>> recentInbox({int limit = 20}) async => const [];
   @override
   Future<List<SessionKey>> sessionKeys() async => keys;
+  @override
+  Future<SmsCodeAdmin> smsCodeSettings() async => const SmsCodeAdmin(configured: false);
 
   @override
   Future<({String key, DateTime? expiresAt})> createSessionKey({

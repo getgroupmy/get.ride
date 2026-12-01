@@ -174,3 +174,7 @@ export const HANDLED_EVENTS = new Set([
   "message.cancelled",
   "sms.received",
 ]);
+
+/** get.sms's sign-in code events (0460): kept in getsms_otp_events, never
+ * sms_outbox (they carry no external_ref). */
+export const OTP_EVENTS = new Set(["otp.requested", "otp.refused", "otp.verified"]);
