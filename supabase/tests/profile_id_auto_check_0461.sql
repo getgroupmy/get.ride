@@ -21,6 +21,7 @@ begin
     raise exception 'FAILED: %', p_what;
   end if;
 end $$;
+grant execute on function pg_temp.check(boolean, text) to authenticated;
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-0000000461a1', '60100004611'),

@@ -200,23 +200,23 @@ begin
                and v_face.file_url is not distinct from v_prof.id_image;
 
   if v_read_no is null then
-    v_reasons := v_reasons || 'id_not_read';
+    v_reasons := array_append(v_reasons, 'id_not_read'::text);
   elsif not v_ic_match then
-    v_reasons := v_reasons || 'id_mismatch';
+    v_reasons := array_append(v_reasons, 'id_mismatch'::text);
   end if;
   if not v_live then
-    v_reasons := v_reasons || 'no_live_selfie';
+    v_reasons := array_append(v_reasons, 'no_live_selfie'::text);
   end if;
   if not v_face_ok then
-    v_reasons := v_reasons || case
+    v_reasons := array_append(v_reasons, case
       when v_face.state is null or v_face.state = 'pending' then 'face_pending'
       when v_face.state = 'match' and v_face.file_url is distinct from v_prof.id_image then 'face_pending'
       when v_face.state = 'match' then 'face_low'
-      else 'face_no_match' end;
+      else 'face_no_match' end::text);
   end if;
   v_verified := v_ic_match and v_live and v_face_ok and v_auto;
   if v_ic_match and v_live and v_face_ok and not v_auto then
-    v_reasons := v_reasons || 'auto_off';
+    v_reasons := array_append(v_reasons, 'auto_off'::text);
   end if;
 
   -- The number matches: the rest of the person's details come from the ID.
