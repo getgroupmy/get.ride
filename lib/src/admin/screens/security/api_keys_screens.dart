@@ -475,6 +475,42 @@ class AdminApiKeysScreen extends ConsumerWidget {
   Future<void> _patch(BuildContext context, WidgetRef ref, ApiKeyEntry k, ApiKeyEntry Function(ApiKeyEntry) f) =>
       _mutate(context, ref, (l) => updateKey(l, providerId, serviceId, k.id, f));
 
+  /// A key's nickname ("GET.eKYC", "NAS"): what the admin calls it here and
+  /// wherever a result names the server that answered (0458, face matches).
+  Future<void> _rename(BuildContext context, WidgetRef ref, ApiKeyEntry k) async {
+    final c = TextEditingController(text: k.label);
+    final name = await showAppDialog<String>(id: 'api-keys.rename',
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Nickname'),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          TextField(
+            key: const ValueKey('api-key-nickname'),
+            controller: c,
+            autofocus: true,
+            maxLength: keyNicknameMax,
+            decoration: const InputDecoration(labelText: 'Nickname', hintText: 'e.g. GET.eKYC or NAS'),
+            onSubmitted: (t) => Navigator.pop(ctx, t),
+          ),
+          const Text('Shown here and wherever a result names the server that answered.'),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+            key: const ValueKey('api-key-nickname-save'),
+            onPressed: () => Navigator.pop(ctx, c.text),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    c.dispose();
+    final next = keyNickname(name);
+    if (next == null || next == k.label || !context.mounted) return;
+    await _mutate(context, ref, (l) => updateKey(l, providerId, serviceId, k.id, (x) => x.copyWith(label: next)),
+        success: 'Renamed to $next');
+  }
+
   Future<void> _delete(BuildContext context, WidgetRef ref, ApiKeyEntry k) async {
     if (!await confirm(context, 'Delete key', 'Remove "${k.label}"?', ok: 'Delete')) return;
     if (context.mounted) await _mutate(context, ref, (l) => removeKey(l, providerId, serviceId, k.id), success: 'Key removed');
@@ -597,6 +633,12 @@ class AdminApiKeysScreen extends ConsumerWidget {
                               icon: const Icon(Icons.restart_alt, size: 16),
                               child: const Text('Reset'),
                               onPressed: () => _patch(context, ref, k, (x) => x.copyWith(useCount: 0, failedCount: 0)),
+                            ),
+                            BusyButton.text(
+                              key: ValueKey('api-key-rename-${k.id}'),
+                              icon: const Icon(Icons.edit_outlined, size: 16),
+                              child: const Text('Rename'),
+                              onPressed: () => _rename(context, ref, k),
                             ),
                             BusyButton.text(
                               icon: const Icon(Icons.power_settings_new, size: 16),

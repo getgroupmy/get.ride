@@ -27,6 +27,9 @@ export interface FaceServer {
   /** https://host[:port][/path], no trailing slash. */
   url: string;
   secret: string;
+  /** The key's nickname in Admin → API Keys ("GET.eKYC", "NAS"), shown to the
+   * admin as the server that answered. */
+  name?: string;
 }
 
 /** The stored value, split into address and secret; null when it isn't one. */
@@ -50,20 +53,57 @@ export function parseFaceServer(value: string | null | undefined): FaceServer | 
 interface KeyEntry {
   value?: unknown;
   disabled?: unknown;
+  label?: unknown;
+}
+
+/** Every usable "Face match server" key in Admin → API Keys, in their order:
+ * the first is asked first and the others are its backups (a server that
+ * does not answer, or answers an error, hands over to the next). */
+export function faceServerKeys(apiProviders: unknown): FaceServer[] {
+  const list = Array.isArray(apiProviders) ? apiProviders : (apiProviders as { providers?: unknown })?.providers;
+  if (!Array.isArray(list)) return [];
+  const p = list.find((x) => x?.id === FACE_SERVER_PROVIDER);
+  const s = (p?.services ?? []).find((x: { id?: string }) => x?.id === FACE_SERVER_SERVICE);
+  const out: FaceServer[] = [];
+  for (const k of (Array.isArray(s?.keys) ? s.keys as KeyEntry[] : [])) {
+    if (k?.disabled === true || typeof k?.value !== "string") continue;
+    const server = parseFaceServer(k.value);
+    const name = typeof k.label === "string" ? k.label.trim().slice(0, 60) : "";
+    if (server) out.push(name ? { ...server, name } : server);
+  }
+  return out;
 }
 
 /** The first usable "Face match server" key in Admin → API Keys, or null. */
 export function faceServerKey(apiProviders: unknown): FaceServer | null {
-  const list = Array.isArray(apiProviders) ? apiProviders : (apiProviders as { providers?: unknown })?.providers;
-  if (!Array.isArray(list)) return null;
-  const p = list.find((x) => x?.id === FACE_SERVER_PROVIDER);
-  const s = (p?.services ?? []).find((x: { id?: string }) => x?.id === FACE_SERVER_SERVICE);
-  for (const k of (Array.isArray(s?.keys) ? s.keys as KeyEntry[] : [])) {
-    if (k?.disabled === true || typeof k?.value !== "string") continue;
-    const server = parseFaceServer(k.value);
-    if (server) return server;
+  return faceServerKeys(apiProviders)[0] ?? null;
+}
+
+/** Asks [servers] in order until one gives an answer (a score, or "no face"):
+ * a server that is down or answers an error hands over to the next. When none
+ * answers, the last one's failure stands: its error answer, or, when it could
+ * not be reached at all, the same throw a single server gave (so the caller
+ * still says "couldn't reach it"). */
+export async function compareOnServers(
+  servers: FaceServer[],
+  ask: (server: FaceServer) => Promise<{ status: number; body: unknown }>,
+): Promise<{ status: number; body: unknown; server?: FaceServer }> {
+  let last: { status: number; body: unknown; server?: FaceServer } | null = null;
+  let thrown: unknown = null;
+  for (const server of servers) {
+    try {
+      const answer = await ask(server);
+      // Which server answered (its nickname), for the admin.
+      if (!readServerCompare(answer.status, answer.body).failed) return { ...answer, server };
+      last = { ...answer, server };
+      thrown = null;
+    } catch (e) {
+      thrown = e;
+      last = null;
+    }
   }
-  return null;
+  if (thrown !== null) throw thrown;
+  return last ?? { status: 0, body: null };
 }
 
 export interface ServerRequest {

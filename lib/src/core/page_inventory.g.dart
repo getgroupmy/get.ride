@@ -71,6 +71,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:airport-areas.name', SurfaceKind.modal, 'Airport areas · Name', 'lib/src/admin/screens/geo/airport_editor.dart'),
   SurfaceEntry('modal:api-keys.ask-text', SurfaceKind.modal, 'Api keys · Text', 'lib/src/admin/screens/security/api_keys_screens.dart'),
   SurfaceEntry('modal:api-keys.delete', SurfaceKind.modal, 'Api keys · Delete', 'lib/src/admin/screens/security/api_keys_screens.dart'),
+  SurfaceEntry('modal:api-keys.rename', SurfaceKind.modal, 'Api keys · Rename', 'lib/src/admin/screens/security/api_keys_screens.dart'),
   SurfaceEntry('modal:app-build-widgets.show-app-install-qr', SurfaceKind.modal, 'App build widgets · App install qr', 'lib/src/widgets/app_build_widgets.dart'),
   SurfaceEntry('modal:app-icon-changed.take-icon-change', SurfaceKind.modal, 'App icon changed · Take icon change', 'lib/src/widgets/app_icon_changed.dart'),
   SurfaceEntry('modal:app-icon.edit-window', SurfaceKind.modal, 'App icon · Edit window', 'lib/src/admin/screens/meterapp/app_icon_card.dart'),

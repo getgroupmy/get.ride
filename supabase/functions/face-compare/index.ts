@@ -116,12 +116,15 @@ async function saveScore(
   score: number | null,
   provider: FaceProvider | null,
   reason: string | null,
+  server: string | null = null,
 ) {
   const { error } = await db.from("identity_checks").update({
     face_state: state,
     face_score: score,
     face_provider: provider,
     face_reason: reason,
+    // The face server's nickname that answered (0458; Admin → API Keys).
+    face_server: server,
     face_checked_at: new Date().toISOString(),
   }).eq("id", id);
   if (error) throw error;
@@ -426,12 +429,13 @@ Deno.serve(async (req) => {
       });
       return { status: res.status, body: await res.json().catch(() => null) };
     },
-    async save(id, state, score, provider, reason) {
+    async save(id, state, score, provider, reason, server) {
       const { error } = await db.from("identity_checks").update({
         face_state: state,
         face_score: score,
         face_provider: provider,
         face_reason: reason,
+        face_server: server ?? null,
         face_checked_at: new Date().toISOString(),
       }).eq("id", id);
       if (error) throw error;
