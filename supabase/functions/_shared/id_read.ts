@@ -220,8 +220,37 @@ function mrzSecondLine(text: string): string | null {
 
 const CARD_END = /\b(WARGANEGARA|PEMASTAUTIN|ISLAM|LELAKI|PEREMPUAN|KRISTIAN|BUDDHA|HINDU|BUKAN|PERMANENT RESIDENT)\b/;
 
-/** A MyKad front's address: the lines under the name, up to the citizenship line (at most 5). */
-function myKadAddress(text: string, name: string | null): string | null {
+/**
+ * [line] of a MyKad address without the card's number or a piece of it: the
+ * whole number (YYMMDD-PB-###G, dashes or spaces optional), its tail
+ * (DD-PB-###G, as a split read leaves it) or its head (YYMMDD-PB), and, when
+ * [ic] is known, any run of its digits six long or more. Tidies the commas and
+ * spaces left over. The same rule as the app's stripIdNumberFromAddress.
+ */
+export function stripIcFromAddress(line: string, ic: string | null): string {
+  let out = line
+    .replace(/\b\d{6}\s*-?\s*\d{2}\s*-?\s*\d{4}\b/g, " ")
+    .replace(/\b\d{2}\s*-\s*\d{2}\s*-\s*\d{4}\b/g, " ")
+    .replace(/\b\d{6}\s*-\s*\d{2}\b(?!\s*\d)/g, " ");
+  const digits = (ic ?? "").replace(/\D/g, "");
+  if (digits.length === 12) {
+    for (const part of [digits.slice(6), digits.slice(4), digits.slice(0, 8)]) {
+      out = out.replace(new RegExp(`\\b${part}\\b`, "g"), " ");
+    }
+  }
+  return out.replace(/\s+/g, " ").replace(/\s*,\s*(,\s*)+/g, ", ").replace(/^[\s,]+|[\s,]+$/g, "").trim();
+}
+
+/** A whole address (lines joined by ", ") with the card's number taken out of each part. */
+export function cleanIdAddress(address: string | null, ic: string | null): string | null {
+  if (!address) return null;
+  const parts = address.split(",").map((p) => stripIcFromAddress(p, ic)).filter((p) => p.length > 0);
+  return parts.length ? parts.join(", ") : null;
+}
+
+/** A MyKad front's address: the lines under the name, up to the citizenship line (at most 5),
+ * without the card's number (a split read can leave its tail on an address line). */
+function myKadAddress(text: string, name: string | null, ic: string | null = null): string | null {
   if (!name) return null;
   const lines = text.split(/[\r\n]+/).map((l) => l.trim()).filter((l) => l.length > 0);
   const nameAt = lines.findIndex((l) => l.toUpperCase().replace(/\s+/g, " ") === name.toUpperCase());
@@ -229,7 +258,8 @@ function myKadAddress(text: string, name: string | null): string | null {
   const out: string[] = [];
   for (let i = nameAt + 1; i < lines.length && out.length < 5; i++) {
     if (CARD_END.test(lines[i].toUpperCase())) break;
-    out.push(lines[i]);
+    const kept = stripIcFromAddress(lines[i], ic);
+    if (kept) out.push(kept);
   }
   return out.length ? out.join(", ") : null;
 }
@@ -264,7 +294,7 @@ export function readIdFull(text: string, now: Date = new Date()): IdFull {
     birth: icDob(base.ic, now),
     gender: icGender(base.ic),
     nationality: base.ic ? myKadNationality(text) : null,
-    address: myKadAddress(text, base.name),
+    address: myKadAddress(text, base.name, base.ic),
   };
 }
 
@@ -576,5 +606,61 @@ export async function handleRegistrationRead(
     };
   } catch {
     return { status: 503, body: { error: "unavailable" } };
+  }
+}
+
+// ---- Sign-up ID auto-check (migration 0461) ---------------------------------------------------
+// Once face-compare has an answer for a person's ID photo, the database asks
+// POST { profile_id, by: "database" } with x-push-secret. The card is read the
+// way the admin review reads it, and what was read goes to the database's
+// profile_id_auto_apply, which decides (number + blink + face) and fills the
+// profile from the ID. A card nothing could read still goes, as an empty read,
+// so the check is recorded ("ID not read") for the admin and the person.
+
+export interface ProfileAutoCheckDeps {
+  /** Whether the x-push-secret header is the database's webhook secret. */
+  webhookSecretOk(secret: string): Promise<boolean>;
+  /** The admin review's read of the profile's ID photo ({ state: "read", ...fields } or not). */
+  read(profileId: string): Promise<Record<string, unknown>>;
+  /** profile_id_auto_apply(p_user, p_read). */
+  apply(profileId: string, read: Record<string, unknown>): Promise<Record<string, unknown>>;
+}
+
+/** Whether [input] is the database asking for a profile's ID auto-check. */
+export function isProfileAutoCheck(input: unknown): input is { profile_id: string; by: "database" } {
+  const o = input as { profile_id?: unknown; by?: unknown } | null;
+  return typeof o?.profile_id === "string" && o.by === "database";
+}
+
+/** The read fields profile_id_auto_apply takes (nothing for a card not read). */
+export function autoCheckRead(read: Record<string, unknown>): Record<string, unknown> {
+  if (read.state !== "read") return {};
+  const out: Record<string, unknown> = {};
+  for (const k of ["ic", "passport", "name", "birth", "gender", "nationality", "address", "expiry", "doc_type"]) {
+    const v = read[k];
+    if (typeof v === "string" && v.trim()) out[k] = v.trim();
+  }
+  if (typeof out.address === "string") {
+    const clean = cleanIdAddress(out.address, typeof out.ic === "string" ? out.ic : null);
+    if (clean) out.address = clean;
+    else delete out.address;
+  }
+  return out;
+}
+
+export async function handleProfileAutoCheck(
+  input: { profile_id: string },
+  secret: string | null,
+  deps: ProfileAutoCheckDeps,
+): Promise<Result> {
+  const s = (secret ?? "").trim();
+  if (!s || !(await deps.webhookSecretOk(s))) return { status: 403, body: { error: "not_authorized" } };
+  if (!/^[0-9a-f-]{36}$/i.test(input.profile_id)) return { status: 400, body: { error: "bad_request" } };
+  try {
+    const read = await deps.read(input.profile_id);
+    const applied = await deps.apply(input.profile_id, autoCheckRead(read));
+    return { status: 200, body: { state: read.state === "read" ? "read" : "not_read", ...applied } };
+  } catch (e) {
+    return { status: 503, body: { error: "unavailable", detail: e instanceof Error ? e.message : String(e) } };
   }
 }

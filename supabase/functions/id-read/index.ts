@@ -34,6 +34,11 @@
 // reason: "nas" } while the NAS has the ID; what the NAS can't read the
 // database hands on: POST { check_id, by: "database" } with x-push-secret.
 //
+// Sign-up ID auto-check (0461): POST { profile_id, by: "database" } with
+// x-push-secret once face-compare answered for the person's ID photo; the card
+// is read as above and handed to profile_id_auto_apply, which verifies it when
+// the typed number, the blink check and the face match all pass.
+//
 // Deploy: supabase functions deploy id-read --no-verify-jwt (the database
 // calls it without a user token; see supabase/config.toml)
 // ============================================================================
@@ -44,8 +49,10 @@ import { storageObject } from "../_shared/face_compare.ts";
 import {
   DOCUMENT_PAGES,
   handleIdRead,
+  handleProfileAutoCheck,
   handleRegistrationRead,
   type IdCheckRow,
+  isProfileAutoCheck,
   isRegistrationRead,
   MAX_IMAGE_BYTES,
   readDocType,
@@ -213,7 +220,13 @@ async function handleProfileRead(
   const allowed = await callerCanEditHere(authorization, DOCUMENT_PAGES);
   if (allowed === null) return { body: { error: "not_signed_in" }, status: 401 };
   if (!allowed) return { body: { error: "not_authorized" }, status: 403 };
+  return await readProfileId(profileId);
+}
 
+// The profile's ID photo read for its full field set, the way the admin review
+// reads it. No caller check: the admin path and the database's auto-check
+// (0461, x-push-secret) each check their caller first.
+async function readProfileId(profileId: string): Promise<{ body: Record<string, unknown>; status: number }> {
   const doc = await profileIdDoc(profileId);
   if (!doc) return { body: { state: "not_read", reason: "no_image" }, status: 200 };
   const where = doc.url.length <= 1000 ? storageObject(doc.url) : null;
@@ -302,6 +315,23 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
 
   const input = await req.json().catch(() => null);
+  // The sign-up ID auto-check (0461): the database asks once face-compare answered.
+  if (isProfileAutoCheck(input)) {
+    const r = await handleProfileAutoCheck(input, req.headers.get("x-push-secret"), {
+      async webhookSecretOk(secret) {
+        const { data, error } = await db.rpc("push_webhook_secret_ok", { p_secret: secret });
+        if (error) console.log("[id-read] secret check:", error.message);
+        return data === true;
+      },
+      read: async (id) => (await readProfileId(id)).body,
+      async apply(id, read) {
+        const { data, error } = await db.rpc("profile_id_auto_apply", { p_user: id, p_read: read });
+        if (error) throw error;
+        return (data ?? {}) as Record<string, unknown>;
+      },
+    });
+    return reply(r.body, r.status);
+  }
   const profileId = (input as { profile_id?: unknown } | null)?.profile_id;
   if (typeof profileId === "string") {
     const r = await handleProfileRead(profileId, req.headers.get("Authorization"));

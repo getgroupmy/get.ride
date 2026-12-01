@@ -20,6 +20,7 @@ import '../../../widgets/date_boxes.dart';
 import '../../../core/signin_checks.dart' show RejectChoice, faceMatchText;
 import '../../../core/id_review_compare.dart';
 import '../../../data/identity_repository.dart';
+import '../../../widgets/id_auto_check_panel.dart';
 import '../../widgets/reject_reason.dart';
 import '../dispatch/dispatch_roles_card.dart';
 
@@ -616,6 +617,7 @@ class _IdReviewSheetState extends ConsumerState<_IdReviewSheet> {
     final status = idDisplayStatus(_row);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text('ID Verification • $status', style: Theme.of(context).textTheme.titleSmall),
+      if (img != null) IdAutoCheckPanel(userId: _id, currentImage: img, forAdmin: true),
       const SizedBox(height: 12),
       if (img == null)
         const Padding(padding: EdgeInsets.all(24), child: Center(child: Text('No ID image uploaded')))

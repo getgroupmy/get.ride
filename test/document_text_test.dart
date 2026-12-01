@@ -32,6 +32,26 @@ PEREMPUAN
       expect(r.nationality, 'Malaysian');
     });
 
+    test('the card number (or a piece of it) never lands in the address', () {
+      const t = '''
+780908-07-5695
+KAMARUDIN BIN MOHD
+HUSSAIN
+15 JALAN BP 19
+TAMAN BAYU PERMAI 08-07-5695
+48000 RAWANG
+SELANGOR
+WARGANEGARA
+''';
+      final r = readIdText(t, IdDocType.mykad, now: _now);
+      expect(r.number, '780908-07-5695');
+      expect(r.address, '15 JALAN BP 19, TAMAN BAYU PERMAI, 48000 RAWANG, SELANGOR');
+      expect(stripIdNumberFromAddress('TAMAN BAYU PERMAI 780908075695', '780908-07-5695'), 'TAMAN BAYU PERMAI');
+      expect(stripIdNumberFromAddress('NO 12 JALAN SS2/24', '900101-14-5678'), 'NO 12 JALAN SS2/24');
+      expect(stripIdNumberFromAddress('47300 PETALING JAYA', null), '47300 PETALING JAYA', reason: 'a postcode stays');
+      expect(stripIdNumberFromAddress('08-07-5695', '780908-07-5695'), '');
+    });
+
     test('a long name wrapping onto a second line', () {
       const t = '''
 020315 10 1234

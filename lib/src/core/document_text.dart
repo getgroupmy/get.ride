@@ -246,6 +246,29 @@ bool _endsCard(String l) => RegExp(
       r'\b(WARGANEGARA|PEMASTAUTIN|ISLAM|LELAKI|PEREMPUAN|KRISTIAN|BUDDHA|HINDU|BUKAN|PERMANENT RESIDENT)\b',
     ).hasMatch(l.toUpperCase());
 
+/// [line] of a MyKad address without the card's number or a piece of it:
+/// the whole number (YYMMDD-PB-###G, dashes or spaces optional), its tail
+/// (PB-###G, as a split read leaves it) or its head (YYMMDD-PB), and, when
+/// [number] is known, any run of its digits six long or more. Commas and
+/// spaces left over are tidied. Pure.
+String stripIdNumberFromAddress(String line, String? number) {
+  var out = line
+      .replaceAll(RegExp(r'\b\d{6}\s*-?\s*\d{2}\s*-?\s*\d{4}\b'), ' ')
+      .replaceAll(RegExp(r'\b\d{2}\s*-\s*\d{2}\s*-\s*\d{4}\b'), ' ')
+      .replaceAll(RegExp(r'\b\d{6}\s*-\s*\d{2}\b(?!\s*\d)'), ' ');
+  final digits = (number ?? '').replaceAll(RegExp(r'\D'), '');
+  if (digits.length == 12) {
+    for (final part in [digits.substring(6), digits.substring(4), digits.substring(0, 8)]) {
+      out = out.replaceAll(RegExp('\\b${RegExp.escape(part)}\\b'), ' ');
+    }
+  }
+  return out
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAll(RegExp(r'\s*,\s*(,\s*)+'), ', ')
+      .replaceAll(RegExp(r'^[\s,]+|[\s,]+$'), '')
+      .trim();
+}
+
 /// A MyKad's or MyPR's front: the number (YYMMDD-PB-###G), the name under it
 /// (two lines when it wraps), the address under that (to the line with the
 /// postcode), the date of birth from the number, and the citizenship word.
@@ -281,7 +304,10 @@ IdRead readMyKadText(String text, {IdDocType type = IdDocType.mykad, DateTime? n
     for (; i < lines.length; i++) {
       final l = lines[i];
       if (_endsCard(l)) break;
-      address.add(l);
+      // The card's number (or a piece of it) never belongs to the address:
+      // a read that splits the number can leave its tail on an address line.
+      final kept = stripIdNumberFromAddress(l, number);
+      if (kept.isNotEmpty) address.add(kept);
       if (address.length >= 5) break;
     }
   }

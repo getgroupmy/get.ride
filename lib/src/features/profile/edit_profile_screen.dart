@@ -15,6 +15,7 @@ import '../../providers.dart';
 import '../ride/rider_id_gate_flow.dart' show runIdVerification;
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
+import '../../widgets/id_auto_check_panel.dart';
 import '../../widgets/live_selfie.dart';
 import '../../widgets/side_menu_host.dart';
 import '../../widgets/net_image.dart';
@@ -44,6 +45,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   bool _busy = false;
   bool _uploading = false;
   bool _uploadingId = false;
+
+  /// An ID photo was just sent: the server's check (0461) is awaited on screen.
+  bool _checkingId = false;
   String? _emailError;
   String? _idError;
 
@@ -157,7 +161,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
           .read(accountRepositoryProvider)
           .uploadIdImage(photo.bytes, ext: photo.ext, contentType: photo.contentType);
       ref.invalidate(profileProvider);
-      if (mounted) showInfo(context, 'ID photo saved');
+      if (mounted) {
+        setState(() => _checkingId = true);
+        showInfo(context, 'ID photo saved');
+      }
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -327,6 +334,14 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     ),
                   ),
                 ),
+              ),
+            if (p != null && idImage != null && (p.idVerified == null || _checkingId))
+              IdAutoCheckPanel(
+                userId: p.id,
+                currentImage: idImage,
+                forAdmin: false,
+                waiting: _checkingId,
+                onVerified: () => ref.invalidate(profileProvider),
               ),
             BusyButton.outlined(
               key: const ValueKey('profile-id-photo'),
