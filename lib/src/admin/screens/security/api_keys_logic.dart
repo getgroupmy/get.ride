@@ -411,6 +411,17 @@ List<ApiProviderDef> addKey(List<ApiProviderDef> list, String providerId, String
           ),
         ]);
 
+/// The longest key nickname (the face-check record keeps 60 characters).
+const keyNicknameMax = 60;
+
+/// A typed nickname, trimmed and at most [keyNicknameMax]; null when empty
+/// (the key keeps its name).
+String? keyNickname(String? typed) {
+  final t = (typed ?? '').trim();
+  if (t.isEmpty) return null;
+  return t.length > keyNicknameMax ? t.substring(0, keyNicknameMax) : t;
+}
+
 List<ApiProviderDef> updateKey(List<ApiProviderDef> list, String providerId, String serviceId, String keyId,
         ApiKeyEntry Function(ApiKeyEntry) patch) =>
     _mapKeys(list, providerId, serviceId, (s) => [for (final k in s.keys) k.id == keyId ? patch(k) : k]);

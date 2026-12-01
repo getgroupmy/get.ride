@@ -77,7 +77,8 @@ void refreshOnlineSelfieChecks(WidgetRef ref) {
 String onlineMatchText(Map<String, dynamic> c) => switch (c['face_state']) {
   'pending' => 'Comparing',
   null => '',
-  _ => faceMatchText(c['face_state'], c['face_score'], provider: c['face_provider'], reason: c['face_reason']),
+  _ => faceMatchText(c['face_state'], c['face_score'],
+      provider: c['face_provider'], reason: c['face_reason'], server: c['face_server']),
 };
 
 /// One line about a check, for the lists: "Going online: New phone ·

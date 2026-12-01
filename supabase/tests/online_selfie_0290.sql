@@ -316,6 +316,20 @@ select pg_temp.check((select face_state = 'error' and face_score is null and pho
                         from public.partner_online_checks
                        where user_id = '00000000-0000-0000-0000-0000000290b2' and state = 'answered'),
   'a failed compare keeps no score and sends no alert');
+-- 0458: the face server that answered is kept by its nickname.
+select pg_temp.check(public.online_selfie_check_store(
+  (select id from public.partner_online_checks where user_id = '00000000-0000-0000-0000-0000000290b2' and state = 'answered'),
+  '{"state": "match", "score": 88, "provider": "self_hosted", "server": " GET.eKYC "}')->>'low_match' = 'false',
+  'a good match from a named server');
+select pg_temp.check((select face_server = 'GET.eKYC' from public.partner_online_checks
+                       where user_id = '00000000-0000-0000-0000-0000000290b2' and state = 'answered'),
+  'the server nickname is kept, trimmed');
+select pg_temp.check(public.online_selfie_check_store(
+  (select id from public.partner_online_checks where user_id = '00000000-0000-0000-0000-0000000290b2' and state = 'answered'),
+  '{"state": "match", "score": 90, "provider": "aws", "server": "GET.eKYC"}') is not null
+  and (select face_server is null from public.partner_online_checks
+        where user_id = '00000000-0000-0000-0000-0000000290b2' and state = 'answered'),
+  'an AWS answer names no face server');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000290b1');
 set local role authenticated;
 select pg_temp.refused($q$select public.online_selfie_check_store(

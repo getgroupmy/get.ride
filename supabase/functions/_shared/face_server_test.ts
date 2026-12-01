@@ -77,13 +77,15 @@ Deno.test("faceServerKeys: every switched-on server, in order; faceServerKey is 
       id: "server",
       keys: [
         { value: "https://face.example.com:k1aaaaaaaaaaaaaaaa", disabled: true },
-        { value: "https://ekyc.example.com:k2aaaaaaaaaaaaaaaa" },
+        { value: "https://ekyc.example.com:k2aaaaaaaaaaaaaaaa", label: " GET.eKYC " },
         { value: "https://nas.example.com:k3aaaaaaaaaaaaaaaa" },
       ],
     }],
   }];
   assertEquals(faceServerKeys(providers).map((s) => s.url), ["https://ekyc.example.com", "https://nas.example.com"]);
   assertEquals(faceServerKey(providers)?.url, "https://ekyc.example.com");
+  // The nickname goes with the server; a key without one has none.
+  assertEquals(faceServerKeys(providers).map((s) => s.name ?? null), ["GET.eKYC", null]);
   assertEquals(faceServerKeys(null), []);
 });
 
@@ -98,6 +100,7 @@ Deno.test("compareOnServers: a server that fails hands over to the next", async 
   });
   assertEquals(asked, ["https://a.example.com", "https://b.example.com"]);
   assertEquals(answer.status, 200);
+  assertEquals(answer.server?.url, "https://b.example.com", "the server that answered is named");
 
   // The first one answers: the backup is not asked. "No face" is an answer.
   asked.length = 0;

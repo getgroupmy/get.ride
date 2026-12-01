@@ -1,4 +1,5 @@
--- Going-online selfie check (0290): only a real comparison is a low match.
+-- Face checks: only a real comparison is a low match, and which face server
+-- answered is kept by its nickname.
 --
 -- A compare that failed (the face server down, HTTP 525) could reach the
 -- admin as "Low selfie match: 0%, below 60%" with an alert, though no face
@@ -7,6 +8,16 @@
 -- stores no score, is never a low match and never alerts. Rows already
 -- flagged that way are cleared (not yet looked at; the alert already sent
 -- stays recorded). Everything else in the function is 0290's.
+--
+-- face_server: the nickname (Admin → API Keys → Face match server) of the
+-- self-hosted server that answered, now that face-compare asks each switched
+-- on server in turn (GET.eKYC, then the NAS). The admin screens show it in
+-- place of the generic "NAS". Going-online checks and sign-in checks keep it;
+-- older rows have none and keep showing "NAS".
+alter table public.partner_online_checks
+  add column if not exists face_server text check (face_server is null or char_length(face_server) <= 60);
+alter table public.identity_checks
+  add column if not exists face_server text check (face_server is null or char_length(face_server) <= 60);
 
 create or replace function public.online_selfie_check_store(p_id uuid, p jsonb)
 returns jsonb
@@ -45,6 +56,7 @@ begin
                          and p->'id'->>'state' in ('match', 'no_match')
                     then least(greatest((p->'id'->>'score')::numeric, 0), 100) end,
     face_provider = case when p->>'provider' in ('aws', 'self_hosted') then p->>'provider' end,
+    face_server = case when p->>'provider' = 'self_hosted' then left(nullif(btrim(p->>'server'), ''), 60) end,
     face_reason = left(nullif(p->>'reason', ''), 160),
     face_checked_at = now(),
     low_match = v_score is not null and v_score < v_low

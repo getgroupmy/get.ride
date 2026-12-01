@@ -27,6 +27,9 @@ export interface FaceServer {
   /** https://host[:port][/path], no trailing slash. */
   url: string;
   secret: string;
+  /** The key's nickname in Admin → API Keys ("GET.eKYC", "NAS"), shown to the
+   * admin as the server that answered. */
+  name?: string;
 }
 
 /** The stored value, split into address and secret; null when it isn't one. */
@@ -50,6 +53,7 @@ export function parseFaceServer(value: string | null | undefined): FaceServer | 
 interface KeyEntry {
   value?: unknown;
   disabled?: unknown;
+  label?: unknown;
 }
 
 /** Every usable "Face match server" key in Admin → API Keys, in their order:
@@ -64,7 +68,8 @@ export function faceServerKeys(apiProviders: unknown): FaceServer[] {
   for (const k of (Array.isArray(s?.keys) ? s.keys as KeyEntry[] : [])) {
     if (k?.disabled === true || typeof k?.value !== "string") continue;
     const server = parseFaceServer(k.value);
-    if (server) out.push(server);
+    const name = typeof k.label === "string" ? k.label.trim().slice(0, 60) : "";
+    if (server) out.push(name ? { ...server, name } : server);
   }
   return out;
 }
@@ -82,14 +87,15 @@ export function faceServerKey(apiProviders: unknown): FaceServer | null {
 export async function compareOnServers(
   servers: FaceServer[],
   ask: (server: FaceServer) => Promise<{ status: number; body: unknown }>,
-): Promise<{ status: number; body: unknown }> {
-  let last: { status: number; body: unknown } | null = null;
+): Promise<{ status: number; body: unknown; server?: FaceServer }> {
+  let last: { status: number; body: unknown; server?: FaceServer } | null = null;
   let thrown: unknown = null;
   for (const server of servers) {
     try {
       const answer = await ask(server);
-      if (!readServerCompare(answer.status, answer.body).failed) return answer;
-      last = answer;
+      // Which server answered (its nickname), for the admin.
+      if (!readServerCompare(answer.status, answer.body).failed) return { ...answer, server };
+      last = { ...answer, server };
       thrown = null;
     } catch (e) {
       thrown = e;

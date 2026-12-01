@@ -362,6 +362,14 @@ String? mismatchWarning(Object? mismatch) {
 
 /// Who gave a face match score (identity_checks.face_provider), as the
 /// admin reads it after the score.
+/// Who answered a face match, for the admin: the self-hosted server's
+/// nickname when it was kept (0458), else the provider's word ("NAS", "AWS").
+String? faceServerText(Object? provider, Object? server) {
+  final name = server is String ? server.trim() : '';
+  if (provider == 'self_hosted' && name.isNotEmpty) return name;
+  return faceProviderText(provider);
+}
+
 String? faceProviderText(Object? provider) => switch (provider) {
   // The self-hosted face server runs on the office NAS (0320).
   'self_hosted' => 'NAS',
@@ -391,10 +399,19 @@ String? faceReasonText(Object? reason) => switch (reason) {
 /// differ: 12% match · AWS", "Not checked · No AWS key yet". [reason] says
 /// why it isn't checked when the check itself doesn't.
 /// [browserNext]: the in-browser check (0320) scores it when no server
-/// could, while an admin has the queue open.
-String faceMatchText(Object? state, Object? score, {Object? provider, Object? reason, bool browserNext = false}) {
+/// could, while an admin has the queue open. [server]: the nickname of the
+/// face server that answered (0458, Admin → API Keys), shown in place of the
+/// generic "NAS" ("88% match · GET.eKYC").
+String faceMatchText(
+  Object? state,
+  Object? score, {
+  Object? provider,
+  Object? reason,
+  bool browserNext = false,
+  Object? server,
+}) {
   final s = (score as num?)?.toDouble();
-  final by = faceProviderText(provider);
+  final by = faceServerText(provider, server);
   String pct(String fallback) => '${s?.toStringAsFixed(0) ?? fallback}% match${by == null ? '' : ' · $by'}';
   final next = browserNext ? ' · in-browser check next' : '';
   return switch (state) {
