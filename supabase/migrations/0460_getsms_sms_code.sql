@@ -42,7 +42,7 @@ alter table public.getsms_otp_events enable row level security;
 revoke insert, update, delete on public.getsms_otp_events from anon, authenticated;
 drop policy if exists getsms_otp_events_admin_read on public.getsms_otp_events;
 create policy getsms_otp_events_admin_read on public.getsms_otp_events
-  for select to authenticated using (public.caller_is_admin());
+  for select to authenticated using ((select public.caller_is_admin()));
 
 -- A get.sms otp.* webhook, or one of getsms-otp's own outcomes ('signin.*').
 -- Once per event: get.sms retries a webhook, and the retry is 'ignored'.
