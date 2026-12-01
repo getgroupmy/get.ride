@@ -35,7 +35,7 @@ insert into public.profiles (id, name, phone, ic, id_number_typed, current_count
   ('00000000-0000-0000-0000-0000000461a2', 'Wrong Number', '60100004612', '900101-14-1111', '900101-14-1111', 'Malaysia', 'old'),
   ('00000000-0000-0000-0000-0000000461a3', 'low score', '60100004613', '850505-10-2222', '850505-10-2222', 'Malaysia', null),
   ('00000000-0000-0000-0000-0000000461a4', 'Decided', '60100004614', '880808-08-3333', '880808-08-3333', 'Malaysia', null)
-on conflict (id) do update set ic = excluded.ic, id_number_typed = excluded.id_number_typed,
+on conflict (id) do update set name = excluded.name, ic = excluded.ic, id_number_typed = excluded.id_number_typed,
   current_country = excluded.current_country, address = excluded.address, id_verified = null;
 update public.profiles set id_image = 'ids/' || id::text || '.jpg'
  where id::text like '00000000-0000-0000-0000-0000000461a%';
@@ -91,11 +91,16 @@ select pg_temp.check((select verified and ic_match and liveness and face_score =
                      'the check is recorded');
 
 -- 3. A typed number that is not the card's: nothing changes -------------------------------------
+create temp table before_a2 as
+  select name, address, birth_date, gender, id_verified, id_number_read from public.profiles
+   where id = '00000000-0000-0000-0000-0000000461a2';
 select pg_temp.check(not (public.profile_id_auto_apply('00000000-0000-0000-0000-0000000461a2', jsonb_build_object(
     'ic', '900101-14-9999', 'name', 'SOMEONE ELSE', 'address', 'ELSEWHERE'))->>'verified')::boolean,
                      'a mismatch is not verified');
-select pg_temp.check((select id_verified is null and name = 'Wrong Number' and address = 'old'
-                        from public.profiles where id = '00000000-0000-0000-0000-0000000461a2'),
+select pg_temp.check((select (p.name, p.address, p.birth_date, p.gender, p.id_verified, p.id_number_read)
+                               is not distinct from (b.name, b.address, b.birth_date, b.gender, b.id_verified, b.id_number_read)
+                          and p.name is distinct from 'SOMEONE ELSE'
+                        from public.profiles p, before_a2 b where p.id = '00000000-0000-0000-0000-0000000461a2'),
                      'a mismatch leaves the profile as typed');
 select pg_temp.check((select 'id_mismatch' = any(reasons) and not applied_from_id
                         from public.profile_id_auto_checks where user_id = '00000000-0000-0000-0000-0000000461a2'),
