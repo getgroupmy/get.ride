@@ -507,6 +507,19 @@ export const TESTS: KeyTest[] = [
       return healthRequest(server);
     },
   },
+  // ---- GET.sms (0459): GET /v1/me answers the app's name, limit and use with a good key ------------
+  {
+    id: "getsms_me",
+    provider: "getsms",
+    label: "GET.sms · this app",
+    about: "Asks GET.sms which app this API key belongs to and how many SMS it sent today. No SMS is sent.",
+    services: ["server"],
+    request: (k) => {
+      const server = parseFaceServer(k);
+      if (!server) throw new Error("not a GET.sms key");
+      return { url: `${server.url}/v1/me`, method: "GET", headers: { "X-API-Key": server.secret } };
+    },
+  },
   // ---- GET.ocr (0443): the same /health as the eKYC server, which checks the key ----------------
   {
     id: "ocr_server_health",
@@ -684,6 +697,20 @@ export function verdictOf(test: KeyTest, status: number, body: J, text: string):
     }
     if (status === 530 || status === 502 || status === 503) {
       return { result: "fail", title: "GET.eKYC isn't answering", detail: "Check the Mac mini is on and its server and Cloudflare tunnel are running." };
+    }
+  }
+  if (test.provider === "getsms") {
+    if (status === 401 || status === 403) {
+      return { result: "fail", title: "GET.sms refused the key", detail: "Create an app in its console (Apps) and save its API key here." };
+    }
+    if (okStatus && typeof body?.name === "string") {
+      const limit = typeof body?.daily_limit === "number" ? body.daily_limit : null;
+      const sent = typeof body?.sent_today === "number" ? body.sent_today : null;
+      const use = sent === null ? "" : limit ? ` ${sent} of ${limit} SMS sent today.` : ` ${sent} SMS sent today.`;
+      return { result: "ok", title: "Works", detail: `GET.sms takes the key, for the app "${body.name}".${use}` };
+    }
+    if (status === 530 || status === 502 || status === 503) {
+      return { result: "fail", title: "GET.sms isn't answering", detail: "Check the NAS is on and the server and its Cloudflare tunnel are running." };
     }
   }
   if (test.provider === "ocr") {

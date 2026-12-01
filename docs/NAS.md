@@ -36,6 +36,23 @@ Reached from the internet through **Cloudflare Tunnel** (free, getride.my is
 already on Cloudflare): no port opened on the router. Every service on it asks
 for a secret key that only get.ride's server functions hold (Admin → API Keys).
 
+## SMS (get.sms)
+
+`getgroupmy/get.sms` at `sms.getcdn.link` (migration 0459) is GET.ride's
+gateway phones made standalone: the same Android app pairs with it and sends
+from SIMs. In Admin → SMS / WhatsApp any text channel, each way, can be set to
+**get.sms**; its rows in `sms_outbox` are then sent by the `sms-forward`
+function (the insert calls it at once, a minute sweep catches anything
+missed) and finished by get.sms's signed webhook (`getsms-webhook`). Keys:
+Admin → API Keys → GET.sms (Server `https://sms.getcdn.link:sk_…`, Webhook
+secret), with a Test button.
+
+The rule above: **sign-in codes** on get.sms keep the route's GET.ride
+Gateway phones as backup. A code get.sms can't take (down, no key, its daily
+limit) or reports failed or expired goes straight back to those phones. Other
+channels wait for get.sms (the sweep retries up to three times) or fail with
+its reason.
+
 ## Face match (selfie against the ID photo)
 
 Used by Documents → Sign-in checks (migration 0281, `face-compare` function).

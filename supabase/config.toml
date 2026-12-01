@@ -408,6 +408,14 @@ verify_jwt = false
 [functions.ekyc-webhook]
 verify_jwt = false
 
+# get.sms (0459): sms-forward is called by the database with the Vault push
+# webhook secret; getsms-webhook by get.sms, which signs every request.
+[functions.sms-forward]
+verify_jwt = false
+
+[functions.getsms-webhook]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

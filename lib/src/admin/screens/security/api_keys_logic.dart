@@ -281,6 +281,16 @@ final defaultApiProviders = <ApiProviderDef>[
     _svc('webhook', 'Webhook secret',
         "Proves a result really came from GET.eKYC. The webhook secret its console showed for this app (set its webhook to …/functions/v1/ekyc-webhook)"),
   ]),
+  // GET.sms (0459, getgroupmy/get.sms on sms.getcdn.link): our own SMS
+  // gateway. A channel set to "get.sms" in Admin > SMS / WhatsApp has its SMS
+  // sent by sms-forward with the server key; getsms-webhook checks get.sms's
+  // delivery reports and received SMS with the webhook secret.
+  ApiProviderDef(id: 'getsms', name: 'GET.sms', description: 'Our own SMS gateway (sign-in codes, alerts, support)', category: 'Messaging', services: [
+    _svc('server', 'Server',
+        "Sends the SMS of channels set to get.sms. Save as the server's https address, a colon, then the app's API key from its console: https://sms.getcdn.link:sk_…"),
+    _svc('webhook', 'Webhook secret',
+        "Proves a delivery report or a received SMS really came from GET.sms. The webhook secret its console showed for this app (set its webhook to …/functions/v1/getsms-webhook)"),
+  ]),
   // GET.ocr (get.ocr on ocr.getcdn.link): our own OCR server for reading a
   // document's photo. A selectable reader in Admin > Settings > Document
   // reading (DocReaderId.getOcr), and watched here when "Monitor this server"
