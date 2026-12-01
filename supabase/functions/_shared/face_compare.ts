@@ -25,7 +25,7 @@
  */
 
 import { type AwsKey, parseAwsKey } from "./aws_sigv4.ts";
-import { base64, type FaceServer, faceServerKey, readServerCompare } from "./face_server.ts";
+import { base64, compareOnServers, type FaceServer, faceServerKeys, readServerCompare } from "./face_server.ts";
 
 export { base64 };
 
@@ -236,7 +236,8 @@ export async function handleFaceCompare(input: unknown, authorization: string | 
     if (!other) return { status: 200, body: { state: "not_checked", reason: "no_pair" } };
     const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
     const key = rekognitionKey(apiProviders);
-    const server = faceServerKey(apiProviders);
+    const servers = faceServerKeys(apiProviders);
+    const server = servers[0] ?? null;
     const plan = planFor(verify, key !== null, server !== null);
     if (plan.reason) {
       // No server to ask: the in-browser check scores it, when it is on,
@@ -265,7 +266,7 @@ export async function handleFaceCompare(input: unknown, authorization: string | 
       if (provider !== used) fellBack = true;
       used = provider;
       if (provider === "self_hosted") {
-        const answer = await deps.compareSelfHosted(server!, src, dst)
+        const answer = await compareOnServers(servers, (one) => deps.compareSelfHosted(one, src, dst))
           .then((x) => readServerCompare(x.status, x.body))
           .catch((e) => ({
             state: "error" as const,
@@ -388,7 +389,8 @@ export async function handleDocumentFaceCompare(
     if (!src.selfie_url) return await done("not_checked", null, null, "no_live_selfie");
     const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
     const key = rekognitionKey(apiProviders);
-    const server = faceServerKey(apiProviders);
+    const servers = faceServerKeys(apiProviders);
+    const server = servers[0] ?? null;
     const plan = planFor(verify, key !== null, server !== null);
     if (plan.reason) return await done("not_checked", null, null, plan.reason);
     const a = storageObject(src.selfie_url), b = storageObject(src.file_url);
@@ -405,7 +407,7 @@ export async function handleDocumentFaceCompare(
     for (const provider of plan.order) {
       used = provider;
       if (provider === "self_hosted") {
-        const answer = await deps.compareSelfHosted(server!, selfie, card)
+        const answer = await compareOnServers(servers, (one) => deps.compareSelfHosted(one, selfie, card))
           .then((x) => readServerCompare(x.status, x.body))
           .catch(() => ({ state: "error" as const, score: null, failed: true, detail: "Self-hosted server: no answer" }));
         r = { state: answer.state, score: answer.score, ...(answer.detail ? { detail: answer.detail } : {}) };
@@ -527,7 +529,8 @@ export async function handleOnlineFaceCompare(
     if (!src.photo_url && !src.id_url) return await notChecked("no_pair");
     const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
     const key = rekognitionKey(apiProviders);
-    const server = faceServerKey(apiProviders);
+    const servers = faceServerKeys(apiProviders);
+    const server = servers[0] ?? null;
     const plan = planFor(verify, key !== null, server !== null);
     if (plan.reason) return await notChecked(plan.reason);
     const at = (url: string | null) => {
@@ -546,7 +549,7 @@ export async function handleOnlineFaceCompare(
       for (const provider of plan.order) {
         used = provider;
         if (provider === "self_hosted") {
-          const answer = await deps.compareSelfHosted(server!, selfie, other)
+          const answer = await compareOnServers(servers, (one) => deps.compareSelfHosted(one, selfie, other))
             .then((x) => readServerCompare(x.status, x.body))
             .catch(() => ({ state: "error" as const, score: null, failed: true, detail: "Self-hosted server: no answer" }));
           r = { state: answer.state, score: answer.score };

@@ -326,6 +326,12 @@ String onlineCheckReasonText(Object? reason) => switch (reason) {
 };
 
 /// Where a check stands, in a word, for the admin.
+/// Whether the going-online check's face was actually compared (a match or a
+/// no-match with a score). An error, "no face" or "couldn't check" is not, and
+/// is never shown as "Low selfie match" or "Needs a closer look" (0458).
+bool onlineFaceCompared(Map<String, dynamic> c) =>
+    (c['face_state'] == 'match' || c['face_state'] == 'no_match') && c['face_score'] is num;
+
 String onlineCheckStateText(Map<String, dynamic> c) => switch (c['state']) {
   'due' => switch (c['last_skip']) {
     'not_now' => 'Not answered: Not now',
@@ -333,5 +339,7 @@ String onlineCheckStateText(Map<String, dynamic> c) => switch (c['state']) {
     _ => 'Waiting for the selfie',
   },
   'lapsed' => 'Not answered',
-  _ => c['closer'] == true ? 'Needs a closer look' : (c['reviewed_at'] != null ? 'Looked at' : 'Online'),
+  _ => c['closer'] == true && onlineFaceCompared(c)
+      ? 'Needs a closer look'
+      : (c['reviewed_at'] != null ? 'Looked at' : 'Online'),
 };

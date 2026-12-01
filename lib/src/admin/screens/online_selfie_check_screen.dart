@@ -103,7 +103,7 @@ class OnlineCheckTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = row;
-    final closer = c['closer'] == true;
+    final closer = c['closer'] == true && onlineFaceCompared(c);
     final t = Theme.of(context);
     return ListTile(
       key: ValueKey('online-check-${c['id']}'),
@@ -313,7 +313,10 @@ class _OnlineSelfieCheckViewState extends ConsumerState<OnlineSelfieCheckView> {
     final t = Theme.of(context);
     final access = ref.watch(adminAccessProvider).value ?? AdminAccess.none;
     final watch = WatchEntry.maybe(c['watch']);
-    final closer = c['closer'] == true;
+    // A low match is only a face that was compared (0458): an error or
+    // "couldn't check" is never shown as a low score.
+    final compared = onlineFaceCompared(c);
+    final closer = c['closer'] == true && compared;
     final answered = c['state'] == 'answered';
     String score(Object? s) => s is num ? '${s.round()}%' : 'Not compared';
     return Column(

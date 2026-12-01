@@ -389,6 +389,9 @@ void main() {
       expect(s, contains('Live: blinked'));
       expect(onlineCheckStateText({'state': 'due', 'last_skip': 'timeout'}), 'Not answered: time ran out');
       expect(onlineCheckStateText(_row()), 'Needs a closer look');
+      expect(onlineFaceCompared(_row()), isTrue);
+      expect(onlineFaceCompared({..._row(score: 0), 'face_state': 'error'}), isFalse);
+      expect(onlineFaceCompared({..._row(), 'face_state': 'not_checked', 'face_score': null}), isFalse);
       expect(faceReasonText('not_sent'), "The face match couldn't be asked");
     });
 
@@ -701,6 +704,30 @@ void main() {
         expect(find.text('Test Partner is back on the normal rule.'), findsOneWidget);
         await _tap(tester, find.byKey(const ValueKey('notice-ok')));
         expect(repo.log, ['unwatch $_partner']);
+      });
+
+      testWidgets('a compare that failed is never "Low selfie match: 0%"', (tester) async {
+        // An old row: flagged before 0458 with an error and a 0 score.
+        final repo = _Repo(one: {
+          ..._row(score: 0),
+          'face_state': 'error',
+          'face_provider': 'self_hosted',
+          'face_reason': 'Self-hosted server: HTTP 525',
+          'photo_score': null,
+          'id_score': null,
+        });
+        await _pump(
+          tester,
+          const OnlineSelfieCheckScreen(id: _check),
+          b: b,
+          size: const Size(500, 1600),
+          overrides: [
+            onlineSelfieRepositoryProvider.overrideWithValue(repo),
+            partnerRemoteRepositoryProvider.overrideWithValue(_Remote()),
+          ],
+        );
+        expect(find.byKey(const ValueKey('online-selfie-closer')), findsNothing);
+        expect(find.textContaining('Low selfie match'), findsNothing);
       });
 
       testWidgets("the alert's page: the match, Call, Go offline, Add to watch list, Looked at it", (tester) async {

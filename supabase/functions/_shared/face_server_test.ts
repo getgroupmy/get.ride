@@ -1,8 +1,11 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 
 import {
+  compareOnServers,
   compareRequest,
+  type FaceServer,
   faceServerKey,
+  faceServerKeys,
   healthRequest,
   parseFaceServer,
   readServerCompare,
@@ -65,4 +68,53 @@ Deno.test("the server's answers in face-compare's words", () => {
   assertEquals(readServerCompare(502, null).failed, true);
   assertEquals(readServerCompare(200, { similarity: "high" }).failed, true);
   assertEquals(readServerCompare(200, { similarity: 7 }).failed, true);
+});
+
+Deno.test("faceServerKeys: every switched-on server, in order; faceServerKey is the first", () => {
+  const providers = [{
+    id: "face_match",
+    services: [{
+      id: "server",
+      keys: [
+        { value: "https://face.example.com:k1aaaaaaaaaaaaaaaa", disabled: true },
+        { value: "https://ekyc.example.com:k2aaaaaaaaaaaaaaaa" },
+        { value: "https://nas.example.com:k3aaaaaaaaaaaaaaaa" },
+      ],
+    }],
+  }];
+  assertEquals(faceServerKeys(providers).map((s) => s.url), ["https://ekyc.example.com", "https://nas.example.com"]);
+  assertEquals(faceServerKey(providers)?.url, "https://ekyc.example.com");
+  assertEquals(faceServerKeys(null), []);
+});
+
+Deno.test("compareOnServers: a server that fails hands over to the next", async () => {
+  const servers: FaceServer[] = [{ url: "https://a.example.com", secret: "a" }, { url: "https://b.example.com", secret: "b" }];
+  const asked: string[] = [];
+  const answer = await compareOnServers(servers, (s) => {
+    asked.push(s.url);
+    return Promise.resolve(
+      s.url.includes("a.") ? { status: 525, body: null } : { status: 200, body: { similarity: 0.88, verified: true } },
+    );
+  });
+  assertEquals(asked, ["https://a.example.com", "https://b.example.com"]);
+  assertEquals(answer.status, 200);
+
+  // The first one answers: the backup is not asked. "No face" is an answer.
+  asked.length = 0;
+  const noFace = await compareOnServers(servers, (s) => {
+    asked.push(s.url);
+    return Promise.resolve({ status: 422, body: { error: "no_face" } });
+  });
+  assertEquals(asked, ["https://a.example.com"]);
+  assertEquals(noFace.status, 422);
+
+  // None answers: the last one's failure; the first one down still hands over.
+  const none = await compareOnServers(servers, (s) =>
+    s.url.includes("a.") ? Promise.reject(new Error("down")) : Promise.resolve({ status: 503, body: null }));
+  assertEquals(none.status, 503);
+  // The last one could not be reached at all: its throw stands, as with one server.
+  let threw = false;
+  await compareOnServers(servers, () => Promise.reject(new TypeError("connection refused"))).catch(() => threw = true);
+  assertEquals(threw, true);
+  assertEquals((await compareOnServers([], () => Promise.resolve({ status: 200, body: null }))).status, 0);
 });
