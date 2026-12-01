@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/core/auth_utils.dart';
 import 'package:get_ride/src/widgets/common.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthRetryableFetchException;
 
 void main() {
   const policy = PinPolicy(maxAttempts: 5, lockMinutes: 15);
@@ -49,5 +50,22 @@ void main() {
     expect(errorText(const SocketException('Failed host lookup: x.supabase.co')), noConnectionMessage);
     expect(errorText(Exception('ClientException: Connection closed')), noConnectionMessage);
     expect(errorText(StateError('Something else')), 'Something else');
+    // Auth's own "couldn't send": no status code, nothing answered.
+    expect(errorText(AuthRetryableFetchException(message: 'ClientException: Failed host lookup')), noConnectionMessage);
+  });
+
+  test('a server that answered with a refusal is not "check your connection"', () {
+    // The SMS gateway offline (send_sms_hook): Auth answers 503 with the reason.
+    final gatewayOff = AuthRetryableFetchException(
+      message: '{"code":503,"error_code":"unexpected_failure","msg":"Sign-in by SMS is unavailable right now. Please try again later."}',
+      statusCode: '503',
+    );
+    expect(errorText(gatewayOff), 'Sign-in by SMS is unavailable right now. Please try again later.');
+    // An answer that names nothing (a proxy's HTML page, an empty body).
+    expect(errorText(AuthRetryableFetchException(message: '<html>Bad gateway</html>', statusCode: '502')), serverErrorMessage);
+    expect(errorText(AuthRetryableFetchException(message: '', statusCode: '500')), serverErrorMessage);
+    expect(authBodyMessage('{"message":" Try later "}'), 'Try later');
+    expect(authBodyMessage('[1]'), isNull);
+    expect(authBodyMessage(null), isNull);
   });
 }
