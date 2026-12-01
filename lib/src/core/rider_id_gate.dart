@@ -15,6 +15,7 @@ class RiderIdGateRule {
     this.selfie = true,
     this.allowPhoto = true,
     this.autoVerifyScore = defaultAutoVerifyScore,
+    this.autoSignup = true,
   });
 
   static const defaultNthBooking = 1, defaultAutoVerifyScore = 85;
@@ -43,6 +44,11 @@ class RiderIdGateRule {
   /// a human; below it the submission waits for admin review.
   final int autoVerifyScore;
 
+  /// Whether a sign-up ID is approved by itself when the typed ID number
+  /// matches the card, the selfie passed the blink check and it matches the ID
+  /// photo at [autoVerifyScore] (migration 0461). On by default.
+  final bool autoSignup;
+
   factory RiderIdGateRule.fromJson(Object? json) {
     if (json is! Map) return standard;
     int n(String k, int f, int lo, int hi) => json[k] is num ? (json[k] as num).round().clamp(lo, hi) : f;
@@ -54,6 +60,7 @@ class RiderIdGateRule {
       selfie: json['selfie'] != false,
       allowPhoto: json['allowPhoto'] != false,
       autoVerifyScore: n('autoVerifyScore', defaultAutoVerifyScore, minScore, maxScore),
+      autoSignup: json['autoSignup'] != false,
     );
   }
 
@@ -64,6 +71,7 @@ class RiderIdGateRule {
     'selfie': selfie,
     'allowPhoto': allowPhoto,
     'autoVerifyScore': autoVerifyScore,
+    'autoSignup': autoSignup,
   };
 
   @override
@@ -74,10 +82,11 @@ class RiderIdGateRule {
       other.nthBooking == nthBooking &&
       other.selfie == selfie &&
       other.allowPhoto == allowPhoto &&
-      other.autoVerifyScore == autoVerifyScore;
+      other.autoVerifyScore == autoVerifyScore &&
+      other.autoSignup == autoSignup;
 
   @override
-  int get hashCode => Object.hash(require, idType, nthBooking, selfie, allowPhoto, autoVerifyScore);
+  int get hashCode => Object.hash(require, idType, nthBooking, selfie, allowPhoto, autoVerifyScore, autoSignup);
 }
 
 /// The whole admin config: a map of 'master' and country names to rules.

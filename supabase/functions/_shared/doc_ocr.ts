@@ -19,7 +19,7 @@
  */
 import { base64, type FaceServer, parseFaceServer } from "./face_server.ts";
 import { storageObject } from "./face_compare.ts";
-import { MAX_IMAGE_BYTES, REGISTRATION_READS_PER_DAY, type Result } from "./id_read.ts";
+import { cleanIdAddress, MAX_IMAGE_BYTES, REGISTRATION_READS_PER_DAY, type Result } from "./id_read.ts";
 
 export const OCR_PROVIDER = "ocr";
 export const OCR_SERVICE = "server";
@@ -245,7 +245,7 @@ export function mykadFromExtract(readBy: string, fields: Record<string, unknown>
     birth,
     gender: sex === "male" || sex === "m" ? "male" : sex === "female" || sex === "f" ? "female" : null,
     nationality: String(fields.citizenship ?? "").trim().toUpperCase() === "WARGANEGARA" ? "MYS" : null,
-    address: str(fields.address),
+    address: cleanIdAddress(str(fields.address), ic),
     expiry: null,
   };
 }

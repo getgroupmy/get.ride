@@ -297,6 +297,23 @@ class IdentityRepository {
   /// newest rider-gate ID check (a GET.eKYC capture or the face-match
   /// fallback), to re-score its face against the stored selfie; null when the
   /// rider has none — a plain profile upload, with no selfie to match.
+  /// The newest sign-up ID auto-check for [userId] (profile_id_auto_checks,
+  /// migration 0461): an admin reads anyone's, a person their own. Null when
+  /// there is none or the table is not there yet.
+  Future<Map<String, dynamic>?> latestIdAutoCheck(String userId) async {
+    try {
+      return await _db
+          .from('profile_id_auto_checks')
+          .select()
+          .eq('user_id', userId)
+          .order('created_at', ascending: false)
+          .limit(1)
+          .maybeSingle();
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<String?> latestRiderIdCheck(String profileId) async {
     try {
       final row = await _db

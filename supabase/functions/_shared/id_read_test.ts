@@ -2,6 +2,10 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 
 import {
   type CardRead,
+  autoCheckRead,
+  cleanIdAddress,
+  handleProfileAutoCheck,
+  isProfileAutoCheck,
   handleIdRead,
   handleRegistrationRead,
   icDob,
@@ -15,6 +19,7 @@ import {
   readDocType,
   readIdFull,
   readVision,
+  stripIcFromAddress,
   type RegistrationReadDeps,
   visionKey,
   visionOn,
@@ -461,4 +466,81 @@ Deno.test("registration: someone else's file, no session, phone only, too many",
   await handleRegistrationRead(reg(), "Bearer u1", many.d);
   await handleRegistrationRead(reg(), "Bearer u1", many.d);
   assertEquals((await handleRegistrationRead(reg(), "Bearer u1", many.d)).status, 429);
+});
+
+Deno.test("the card number (or a piece of it) never lands in a MyKad address", () => {
+  const text = [
+    "KAD PENGENALAN",
+    "780908-07-5695",
+    "KAMARUDIN BIN MOHD HUSSAIN",
+    "15 JALAN BP 19",
+    "TAMAN BAYU PERMAI 08-07-5695",
+    "48000 RAWANG",
+    "SELANGOR",
+    "WARGANEGARA",
+  ].join("\n");
+  const r = readIdFull(text);
+  assertEquals(r.ic, "780908-07-5695");
+  assertEquals(r.address, "15 JALAN BP 19, TAMAN BAYU PERMAI, 48000 RAWANG, SELANGOR");
+  assertEquals(stripIcFromAddress("TAMAN BAYU PERMAI 780908075695", "780908-07-5695"), "TAMAN BAYU PERMAI");
+  assertEquals(stripIcFromAddress("47300 PETALING JAYA", null), "47300 PETALING JAYA");
+  assertEquals(cleanIdAddress("15 JALAN BP 19, TAMAN BAYU PERMAI 08-07-5695", "780908-07-5695"),
+    "15 JALAN BP 19, TAMAN BAYU PERMAI");
+  assertEquals(cleanIdAddress("08-07-5695", "780908-07-5695"), null);
+});
+
+Deno.test("auto-check: only the database, with the webhook secret, may ask", async () => {
+  const calls: string[] = [];
+  const deps = {
+    webhookSecretOk: (s: string) => Promise.resolve(s === "right"),
+    read: () => {
+      calls.push("read");
+      return Promise.resolve({ state: "read" });
+    },
+    apply: () => {
+      calls.push("apply");
+      return Promise.resolve({ verified: true });
+    },
+  };
+  const id = "00000000-0000-0000-0000-0000000461a1";
+  assertEquals((await handleProfileAutoCheck({ profile_id: id }, null, deps)).status, 403);
+  assertEquals((await handleProfileAutoCheck({ profile_id: id }, "wrong", deps)).status, 403);
+  assertEquals(calls, []);
+  assertEquals((await handleProfileAutoCheck({ profile_id: "x" }, "right", deps)).status, 400);
+  assert(isProfileAutoCheck({ profile_id: id, by: "database" }));
+  assert(!isProfileAutoCheck({ profile_id: id }), "the admin's read is not the auto-check");
+});
+
+Deno.test("auto-check: the read goes to the database, an unread card as nothing", async () => {
+  let sent: Record<string, unknown> | null = null;
+  const deps = (read: Record<string, unknown>) => ({
+    webhookSecretOk: () => Promise.resolve(true),
+    read: () => Promise.resolve(read),
+    apply: (_: string, r: Record<string, unknown>) => {
+      sent = r;
+      return Promise.resolve({ verified: false, reasons: ["face_low"] });
+    },
+  });
+  const id = "00000000-0000-0000-0000-0000000461a1";
+  const ok = await handleProfileAutoCheck({ profile_id: id }, "s", deps({
+    state: "read",
+    ic: "780908-07-5695",
+    name: "KAMARUDIN",
+    gender: "male",
+    address: "15 JALAN BP 19, TAMAN BAYU PERMAI 08-07-5695, 48000 RAWANG",
+    expiry: null,
+  }));
+  assertEquals(ok.status, 200);
+  assertEquals(ok.body.state, "read");
+  assertEquals(ok.body.reasons, ["face_low"]);
+  assertEquals(sent, {
+    ic: "780908-07-5695",
+    name: "KAMARUDIN",
+    gender: "male",
+    address: "15 JALAN BP 19, TAMAN BAYU PERMAI, 48000 RAWANG",
+  });
+  const none = await handleProfileAutoCheck({ profile_id: id }, "s", deps({ state: "not_read", reason: "no_text" }));
+  assertEquals(none.body.state, "not_read");
+  assertEquals(sent, {});
+  assertEquals(autoCheckRead({ state: "read", address: "08-07-5695", ic: "780908-07-5695" }), { ic: "780908-07-5695" });
 });

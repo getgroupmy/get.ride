@@ -185,6 +185,7 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
   late RiderVerifyMethod _method = widget.method;
   late String _idType = widget.rule.idType;
   late bool _allowPhoto = widget.rule.allowPhoto;
+  late bool _autoSignup = widget.rule.autoSignup;
 
   bool get _isMaster => widget.country == 'master';
   bool get _isNew => widget.country == null;
@@ -215,6 +216,7 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
           selfie: widget.rule.selfie,
           allowPhoto: _allowPhoto,
           autoVerifyScore: (score ?? RiderIdGateRule.defaultAutoVerifyScore).toInt(),
+          autoSignup: _autoSignup,
         ),
       );
     }
@@ -231,6 +233,7 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
         selfie: widget.rule.selfie,
         allowPhoto: _allowPhoto,
         autoVerifyScore: score.toInt(),
+        autoSignup: _autoSignup,
       ),
     );
   }
@@ -316,6 +319,21 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
                   value: _allowPhoto,
                   onChanged: (v) => setState(() => _allowPhoto = v),
                 ),
+              ],
+              const SizedBox(height: 8),
+              SwitchListTile(
+                key: const ValueKey('rider-id-gate-auto-signup'),
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Approve sign-up IDs automatically'),
+                subtitle: const Text(
+                  'Verified only when all pass: the ID number typed matches the card, the selfie passed the '
+                  'blink check, and the selfie matches the ID photo at the face score. When the number matches, '
+                  'the name, birth date, gender and address always come from the ID.',
+                ),
+                value: _autoSignup,
+                onChanged: (v) => setState(() => _autoSignup = v),
+              ),
+              if (showEkyc || _autoSignup) ...[
                 const SizedBox(height: 8),
                 AdminNumberField(
                   key: const ValueKey('rider-id-gate-score'),
@@ -328,7 +346,7 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
-                    'At or above this score a strong match verifies the rider at once; below it an admin reviews it.',
+                    'At or above this score a strong match verifies the rider (or a sign-up ID) at once; below it an admin reviews it.',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
