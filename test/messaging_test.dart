@@ -139,6 +139,57 @@ void main() {
     });
   });
 
+  group('get.sms (0459)', () {
+    test('every text channel can use it; a call cannot', () {
+      expect(MessagingChannel.otp.transports, contains(MessagingTransport.getsms));
+      expect(MessagingChannel.supportCall.transports, isNot(contains(MessagingTransport.getsms)));
+      final r = MessagingRoute.fromRow({'channel': 'support_message', 'direction': 'outbound', 'transport': 'getsms'})!;
+      expect(r.transport, MessagingTransport.getsms);
+      expect(MessagingTransport.getsms.label, 'get.sms');
+    });
+
+    test('only outbound sign-in codes keep backup gateway phones', () {
+      final otp = MessagingRoute(
+        channel: MessagingChannel.otp,
+        direction: MessagingDirection.outbound,
+        transport: MessagingTransport.getsms,
+        deviceIds: const ['g'],
+      );
+      expect(otp.keepsDevices, isTrue);
+      expect(otp.toRow()['device_ids'], ['g']);
+      expect(otp.toRow()['transport'], 'getsms');
+      final support = MessagingRoute(
+        channel: MessagingChannel.supportMessage,
+        direction: MessagingDirection.outbound,
+        transport: MessagingTransport.getsms,
+        deviceIds: const ['g'],
+      );
+      expect(support.keepsDevices, isFalse);
+      expect(support.toRow()['device_ids'], isEmpty);
+      expect(getsmsKeepsBackupPhones(MessagingChannel.otp, MessagingDirection.inbound), isFalse);
+    });
+
+    test('needs no phone of its own, and an outage of backup phones is not one', () {
+      final otp = MessagingRoute(
+        channel: MessagingChannel.otp,
+        direction: MessagingDirection.outbound,
+        transport: MessagingTransport.getsms,
+      );
+      expect(messagingRouteProblem(otp, const []), isNull);
+      final offline = _device('g', ago: const Duration(hours: 2));
+      expect(
+        gatewayOutage(
+          [
+            otp.copyWith(deviceIds: ['g']),
+          ],
+          [offline],
+          _now,
+        ),
+        isNull,
+      );
+    });
+  });
+
   test('device presence and numbers', () {
     expect(deviceSeenLabel(_device('x'), _now), 'Never seen');
     expect(deviceSeenLabel(_device('x', ago: const Duration(minutes: 2)), _now), 'Online');
@@ -211,6 +262,67 @@ void main() {
       'enabled': true,
     });
     // Let the success note and any realtime retry run out.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
+  });
+
+  testWidgets('support messages on get.sms save without a phone; sign-in codes keep a backup phone', (tester) async {
+    tester.view.physicalSize = const Size(900, 8000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final repo = _FakeRepo([_device('g', ago: const Duration(seconds: 30))]);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          supabaseProvider.overrideWithValue(_db),
+          adminAccessProvider.overrideWith((_) async => const AdminAccess([AdminGrant(page: '*', edit: true)])),
+          messagingRepositoryProvider.overrideWithValue(repo),
+          messagingClockProvider.overrideWithValue(() => _now),
+        ],
+        child: const MaterialApp(home: AdminMessagingScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    Future<void> pick(String route) async {
+      final seg = find.descendant(
+        of: find.byKey(ValueKey('messaging-transport-$route')),
+        matching: find.text('get.sms'),
+      );
+      await tester.tap(seg);
+      await tester.pumpAndSettle();
+      final on = find.byKey(ValueKey('messaging-enabled-$route'));
+      if (!tester.widget<Switch>(on).value) {
+        await tester.tap(on);
+        await tester.pumpAndSettle();
+      }
+    }
+
+    await pick('support_message-outbound');
+    expect(find.byKey(const ValueKey('messaging-getsms-support_message-outbound')), findsOneWidget);
+    expect(find.byKey(const ValueKey('messaging-device-support_message-outbound-g')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('messaging-save-support_message-outbound')));
+    await tester.pumpAndSettle();
+    expect(repo.saved.single.toRow(), {
+      'channel': 'support_message',
+      'direction': 'outbound',
+      'transport': 'getsms',
+      'device_ids': <String>[],
+      'whatsapp_number': null,
+      'enabled': true,
+    });
+    // The "saved" note is a modal with an OK.
+    await tester.tap(find.text('OK').last);
+    await tester.pumpAndSettle();
+
+    await pick('otp-outbound');
+    expect(find.byKey(const ValueKey('messaging-getsms-backup-otp')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('messaging-device-otp-outbound-g')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('messaging-save-otp-outbound')));
+    await tester.pumpAndSettle();
+    expect(repo.saved.last.toRow()['transport'], 'getsms');
+    expect(repo.saved.last.toRow()['device_ids'], ['g']);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(minutes: 1));
   });

@@ -313,3 +313,27 @@ Deno.test("GET.ocr: /health with the API key", async () => {
   assertEquals(((await run(530, "error code: 1033")).body as { title: string }).title, "GET.ocr isn't answering");
   assertEquals(testsFor("ocr", "server")[0].id, "ocr_server_health");
 });
+
+Deno.test("GET.sms: /v1/me with the API key", async () => {
+  const keys = [{ id: "getsms", services: [{ id: "server", keys: [{ id: "s1", value: "https://sms.getcdn.link:sk_0123456789abcdefghij" }] }] }];
+  const sent: HttpRequest[] = [];
+  const d = (status: number, text: string): KeyTestDeps => ({
+    settings: () => Promise.resolve({ apiProviders: keys, config: null }),
+    fetch: (r) => {
+      sent.push(r);
+      return Promise.resolve({ status, text });
+    },
+    now: () => 0,
+  });
+  const run = (status: number, text: string) =>
+    runKeyTest({ provider: "getsms", service: "server", key: "s1", test: "getsms_me" }, d(status, text));
+  const ok = await run(200, '{"id":"app_1","name":"get.ride","daily_limit":5000,"sent_today":12}');
+  assertEquals((ok.body as { result: string }).result, "ok");
+  assert((ok.body as { detail: string }).detail.includes("12 of 5000"), "today's use is shown");
+  assertEquals(sent[0].url, "https://sms.getcdn.link/v1/me");
+  assertEquals(sent[0].headers?.["X-API-Key"], "sk_0123456789abcdefghij");
+  assert(!JSON.stringify(ok.body).includes("sk_0123456789abcdefghij"), "the key is never shown");
+  assertEquals(((await run(401, '{"detail":"bad key"}')).body as { title: string }).title, "GET.sms refused the key");
+  assertEquals(((await run(530, "error code: 1033")).body as { title: string }).title, "GET.sms isn't answering");
+  assertEquals(testsFor("getsms", "server")[0].id, "getsms_me");
+});

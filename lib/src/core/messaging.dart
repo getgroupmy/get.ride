@@ -2,7 +2,8 @@
 // 0120): which signed-in device carries each channel, each way. Pure.
 //
 // - OTP, marketing blasts and support messages go by SMS (a GET.ride Gateway
-//   phone's SIM) or WhatsApp (the Business Cloud API number);
+//   phone's SIM), get.sms (our standalone SMS gateway, migration 0459) or
+//   WhatsApp (the Business Cloud API number);
 // - a support call is the in-app VoIP call: its devices are the ones that
 //   ring (inbound) or place the call (outbound).
 
@@ -21,8 +22,9 @@ enum MessagingChannel {
   bool get isCall => this == MessagingChannel.supportCall;
 
   /// The transports this channel can use.
-  List<MessagingTransport> get transports =>
-      isCall ? const [MessagingTransport.voip] : const [MessagingTransport.sms, MessagingTransport.whatsapp];
+  List<MessagingTransport> get transports => isCall
+      ? const [MessagingTransport.voip]
+      : const [MessagingTransport.sms, MessagingTransport.getsms, MessagingTransport.whatsapp];
 
   /// The directions this channel has: an ops alert only goes out.
   List<MessagingDirection> get directions =>
@@ -44,6 +46,11 @@ enum MessagingDirection {
 
 enum MessagingTransport {
   sms('sms', 'SMS'),
+
+  /// get.sms (sms.getcdn.link, migration 0459): the sms-forward function
+  /// hands the channel's SMS to it. Its devices are the gateway phones that
+  /// send a sign-in code when get.sms can't ([getsmsKeepsBackupPhones]).
+  getsms('getsms', 'get.sms'),
   whatsapp('whatsapp', 'WhatsApp'),
   voip('voip', 'VoIP');
 
@@ -53,7 +60,7 @@ enum MessagingTransport {
 
   /// The device capability that carries it; WhatsApp is the Cloud API's.
   String? get capability => switch (this) {
-    MessagingTransport.sms => 'sms',
+    MessagingTransport.sms || MessagingTransport.getsms => 'sms',
     MessagingTransport.voip => 'voip',
     MessagingTransport.whatsapp => null,
   };
@@ -196,16 +203,28 @@ class MessagingRoute {
     );
   }
 
+  /// Whether this route keeps gateway phones: SMS and VoIP always; get.sms
+  /// only for outbound sign-in codes, as their backup ([getsmsKeepsBackupPhones]).
+  bool get keepsDevices =>
+      transport.capability != null &&
+      (transport != MessagingTransport.getsms || getsmsKeepsBackupPhones(channel, direction));
+
   Map<String, dynamic> toRow() => {
     'channel': channel.id,
     'direction': direction.id,
     'transport': transport.id,
     // Devices only for a transport that runs on one; a number only for WhatsApp.
-    'device_ids': transport.capability == null ? <String>[] : deviceIds,
+    'device_ids': keepsDevices ? deviceIds : <String>[],
     'whatsapp_number': transport == MessagingTransport.whatsapp ? whatsappNumber?.trim() : null,
     'enabled': enabled,
   };
 }
+
+/// Whether a get.sms route keeps backup gateway phones: only outbound sign-in
+/// codes, which have to work when get.sms (the NAS) is down (docs/NAS.md).
+/// The server puts a code get.sms can't send back on these phones.
+bool getsmsKeepsBackupPhones(MessagingChannel c, MessagingDirection d) =>
+    c == MessagingChannel.otp && d == MessagingDirection.outbound;
 
 /// The devices that can carry [t]: gateways with SMS for SMS, devices with
 /// VoIP for a call; none for WhatsApp (the Cloud API sends).
@@ -224,6 +243,9 @@ String? messagingRouteProblem(MessagingRoute r, List<MessagingDevice> devices) {
     case MessagingTransport.whatsapp:
       final n = r.whatsappNumber?.trim() ?? '';
       if (!_phone.hasMatch(n)) return 'Enter the WhatsApp Business number, e.g. +60 12 345 6789.';
+    // get.sms's own phones carry it; backup phones are a choice.
+    case MessagingTransport.getsms:
+      break;
     case MessagingTransport.sms:
     case MessagingTransport.voip:
       final usable = devicesFor(r.transport, devices).map((d) => d.id).toSet();

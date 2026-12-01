@@ -413,9 +413,18 @@ class _RouteEditorState extends ConsumerState<_RouteEditor> {
                   isDense: true,
                 ),
               )
+            else if (r.transport == MessagingTransport.getsms && !r.keepsDevices)
+              Text(
+                r.direction == MessagingDirection.inbound
+                    ? 'SMS the get.sms phones receive come here. Set its webhook to …/functions/v1/getsms-webhook '
+                          'and save its webhook secret in API Keys > GET.sms.'
+                    : 'Sent through get.sms, with the key saved in API Keys > GET.sms. Its own phones carry them.',
+                key: ValueKey('messaging-getsms-${r.channel.id}-${r.direction.id}'),
+                style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t, background: cardSurfaceColor(t))),
+              )
             else if (usable.isEmpty)
               Text(
-                r.transport == MessagingTransport.sms
+                r.transport.capability == 'sms'
                     ? 'No gateway phone yet. Install the GET.ride Gateway app on an Android phone with a SIM '
                           'and pair it with "Pair a gateway phone" above; it then appears here.'
                     : 'No device yet. A device appears here once an admin signs in to the app on it.',
@@ -447,6 +456,16 @@ class _RouteEditorState extends ConsumerState<_RouteEditor> {
                           : null,
                     ),
                 ],
+              ),
+            if (r.transport == MessagingTransport.getsms && r.keepsDevices)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  'Sent through get.sms. When get.sms is down or can\'t send a code, the phones ticked here send it '
+                  'instead, so sign-in keeps working.',
+                  key: ValueKey('messaging-getsms-backup-${r.channel.id}'),
+                  style: t.textTheme.bodySmall,
+                ),
               ),
             if (r.transport == MessagingTransport.sms && r.deviceIds.length > 1)
               Padding(
@@ -789,7 +808,8 @@ class _MarketingReachNote extends StatelessWidget {
 /// until it is removed from Devices.
 Future<void> showGatewayPairingCode(BuildContext context, WidgetRef ref) async {
   final label = TextEditingController();
-  final name = await showAppDialog<String>(id: 'messaging.show-gateway-pairing-code',
+  final name = await showAppDialog<String>(
+    id: 'messaging.show-gateway-pairing-code',
     context: context,
     builder: (c) => AlertDialog(
       title: const Text('Pair a gateway phone'),
@@ -815,7 +835,8 @@ Future<void> showGatewayPairingCode(BuildContext context, WidgetRef ref) async {
   final code = answer?['code'] as String?;
   if (!ok || code == null || !context.mounted) return;
   final expires = DateTime.tryParse('${answer?['expires_at']}')?.toLocal();
-  await showAppDialog<void>(id: 'messaging.show-gateway-pairing-code-2',
+  await showAppDialog<void>(
+    id: 'messaging.show-gateway-pairing-code-2',
     context: context,
     builder: (c) {
       final t = Theme.of(c);
