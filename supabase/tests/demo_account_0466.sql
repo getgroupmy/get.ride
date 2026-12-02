@@ -3,9 +3,9 @@
 --   * off by default: the number looks up and signs in like any other;
 --   * on: the lookup answers `demo`, demo_sign_in takes only 123456, and
 --     names the account on the number (none after a reset);
---   * the reset retires every live account on the number (never the store
---     review one), frees the number, ends its sessions; the hourly job only
---     resets while the switch is on;
+--   * the reset erases every account on the number (never the store review
+--     one) with its rides, partner record, vehicles and wallets (0467); the
+--     hourly job only resets while the switch is on;
 --   * only the service role signs in; only an admin reads or changes it.
 --
 --   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/demo_account_0466.sql
@@ -71,21 +71,38 @@ select pg_temp.check((select r->>'user_id' = '00000000-0000-0000-0000-0000000466
 select pg_temp.check((select count(*) >= 3 from public.demo_account_events where kind = 'sign_in'),
                      'every try is logged');
 
--- 3. The hourly job only while on; the reset retires the account ------------------------------------
+-- What the account made: a ride, a partner record with its vehicle, a wallet.
+insert into public.ride_requests (id, rider_id)
+values ('00000000-0000-0000-0000-0000000466c1', '00000000-0000-0000-0000-0000000466a1');
+insert into public.partners (id, auth_user_id, name, phone)
+values ('00000000-0000-0000-0000-0000000466d1', '00000000-0000-0000-0000-0000000466a1', 'Demo', '60123456789');
+insert into public.vehicle (id, owner_partner_id, plate)
+values ('00000000-0000-0000-0000-0000000466e1', '00000000-0000-0000-0000-0000000466d1', 'DEMO466');
+insert into public.wallets (user_id, wallet_type) values ('00000000-0000-0000-0000-0000000466a1', 'get_wallet')
+on conflict do nothing;
+
+-- 3. The hourly job only while on; the reset erases the account and all it made (0467) ------------------------------------
 update public.demo_account_settings set enabled = false where id = 1;
 select public.demo_account_cron();
 select pg_temp.check((select deleted_at is null from public.profiles where id = '00000000-0000-0000-0000-0000000466a1'),
                      'off: the hourly job leaves it');
 update public.demo_account_settings set enabled = true where id = 1;
 select public.demo_account_cron();
-select pg_temp.check((select deleted_at is not null and phone is null and deleted_phone = '60123456789'
-                        from public.profiles where id = '00000000-0000-0000-0000-0000000466a1'),
-                     'on: retired, the number freed');
-select pg_temp.check((select phone is null and banned_until > now() from auth.users
-                       where id = '00000000-0000-0000-0000-0000000466a1'), 'its login can''t sign in again');
+select pg_temp.check(not exists (select 1 from public.profiles where id = '00000000-0000-0000-0000-0000000466a1'),
+                     'on: the account is erased, no Deleted row left (0467)');
+select pg_temp.check(not exists (select 1 from auth.users where id = '00000000-0000-0000-0000-0000000466a1'),
+                     'its login is erased');
 select pg_temp.check(not exists (select 1 from public.active_sessions
                                   where user_id = '00000000-0000-0000-0000-0000000466a1'),
                      'its session is ended');
+select pg_temp.check(not exists (select 1 from public.ride_requests where id = '00000000-0000-0000-0000-0000000466c1'),
+                     'its ride is erased');
+select pg_temp.check(not exists (select 1 from public.partners where id = '00000000-0000-0000-0000-0000000466d1'),
+                     'its partner record is erased');
+select pg_temp.check(not exists (select 1 from public.vehicle where id = '00000000-0000-0000-0000-0000000466e1'),
+                     'its vehicle is erased');
+select pg_temp.check(not exists (select 1 from public.wallets where user_id = '00000000-0000-0000-0000-0000000466a1'),
+                     'its wallet is erased');
 select pg_temp.check((select last_reset_at is not null and last_reset_accounts = 1 and resets >= 1
                         from public.demo_account_settings where id = 1), 'the reset is recorded');
 select pg_temp.check((select (r->>'new')::boolean
