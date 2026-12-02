@@ -428,7 +428,14 @@ class AdminUsersScreen extends ConsumerWidget {
   /// the list card's quick actions. True when it saved.
   static Future<bool> _setStatus(BuildContext ctx, WidgetRef ref, Map<String, dynamic> u, String s) async {
     if (s == 'deleted' &&
-        !await confirm(ctx, 'Mark as deleted?', 'The account is hidden from the app but its data is kept.')) {
+        !await confirm(
+          ctx,
+          'Delete this account?',
+          'The account is deleted as if the person deleted it: they are signed out at their next step, can no '
+              'longer sign in, and the number is freed for a new account. Open requests and upcoming bookings are '
+              'cancelled. Their rides and history are kept. An account on a trip can\'t be deleted until it ends.',
+          ok: 'Delete',
+        )) {
       return false;
     }
     if (!ctx.mounted) return false;
