@@ -24,7 +24,8 @@ on conflict do nothing;
 insert into public.profiles (id) select id from auth.users
  where id::text like '00000000-0000-0000-0000-0000000464%'
 on conflict do nothing;
-update public.profiles set id_verified = null, name = 'Test Driver', ic = '820304-14-5377',
+update public.profiles set id_verified = null, name = 'Test Driver',
+       ic = '820304-14-' || right(id::text, 4),
        id_image = 'https://x.test/id-front.jpg', id_image_back = null
  where id::text like '00000000-0000-0000-0000-0000000464%';
 
