@@ -348,6 +348,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           resyncPin: ResyncPin.value,
           phone: SignInPhone.value,
         );
+        if (step == '/login') AuthRepository.pinSetupPending = false;
         if (step != null) return step;
       }
       // A fresh OTP session still has to choose a PIN before entering the app.
@@ -379,6 +380,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               next: s.uri.queryParameters['next'] ?? 'set-pin',
               pin: ResyncPin.value,
               createUser: s.uri.queryParameters['new'] == '1',
+              demo: s.uri.queryParameters['demo'] == '1',
             ),
           ),
           GoRoute(

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/demo_account.dart' show accountGoneMessage;
 import '../../core/sign_in_security.dart';
 import '../../data/session_guard.dart';
 import '../../providers.dart';
@@ -108,29 +109,38 @@ class _PasskeySignInButtonState extends ConsumerState<PasskeySignInButton> {
 }
 
 /// "You signed in on another device…", once, after this device was
-/// signed out by a newer sign-in elsewhere (migration 0180).
+/// signed out by a newer sign-in elsewhere (migration 0180); or "This account
+/// was reset or removed…" when its account is gone (deleted, or the demo
+/// account reset, 0466).
 class SignedOutElsewhereNote extends StatelessWidget {
   const SignedOutElsewhereNote({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: signedOutElsewhere,
-      builder: (context, shown, _) {
-        if (!shown) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: Listenable.merge([signedOutElsewhere, signedOutAccountGone]),
+      builder: (context, _) {
+        final gone = signedOutAccountGone.value;
+        if (!gone && !signedOutElsewhere.value) return const SizedBox.shrink();
         final t = Theme.of(context);
         return Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: Card(
-            key: const ValueKey('signed-out-elsewhere'),
+            key: ValueKey(gone ? 'signed-out-account-gone' : 'signed-out-elsewhere'),
             color: t.colorScheme.secondaryContainer,
             child: ListTile(
-              leading: Icon(Icons.devices_other, color: t.colorScheme.onSecondaryContainer),
-              title: Text(signedOutElsewhereMessageFor(signedOutAllowance.value), style: TextStyle(color: t.colorScheme.onSecondaryContainer)),
+              leading: Icon(gone ? Icons.restart_alt : Icons.devices_other, color: t.colorScheme.onSecondaryContainer),
+              title: Text(
+                gone ? accountGoneMessage : signedOutElsewhereMessageFor(signedOutAllowance.value),
+                style: TextStyle(color: t.colorScheme.onSecondaryContainer),
+              ),
               trailing: IconButton(
                 tooltip: 'Dismiss',
                 icon: Icon(Icons.close, color: t.colorScheme.onSecondaryContainer),
-                onPressed: () => signedOutElsewhere.value = false,
+                onPressed: () {
+                  signedOutElsewhere.value = false;
+                  signedOutAccountGone.value = false;
+                },
               ),
             ),
           ),

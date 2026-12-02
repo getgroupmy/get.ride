@@ -164,6 +164,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 style: FilledButton.styleFrom(minimumSize: big, shape: shape, textStyle: label),
                 onPressed: () {
                   signedOutElsewhere.value = false;
+                  signedOutAccountGone.value = false;
                   // The page asked for before sign-in rides along (`to`).
                   context.push(signInAddress('/login/phone'));
                 },

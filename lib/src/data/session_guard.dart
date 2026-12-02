@@ -15,6 +15,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/demo_account.dart';
 import '../core/installed_app.dart';
 import '../core/sign_in_security.dart';
 import '../providers.dart';
@@ -41,12 +42,19 @@ final signedOutElsewhere = ValueNotifier<bool>(false);
 /// (0298); worded into the sign-out note.
 final signedOutAllowance = ValueNotifier<int>(1);
 
+/// Set when this device was signed out because its account is gone (deleted,
+/// or the demo account reset, 0466); the sign-in screen says so and clears it.
+final signedOutAccountGone = ValueNotifier<bool>(false);
+
 /// How often an open app checks it is still the account's device, beside
 /// the live row and every resume.
 const sessionCheckEvery = Duration(minutes: 3);
 
 class SessionGuard {
-  SessionGuard(this._db, {required this.deviceId, this.label, this.platform});
+  SessionGuard(this._db, {required this.deviceId, this.label, this.platform}) {
+    // Any error shown in the app that says the account is gone signs out here.
+    accountGoneHandler = () => unawaited(signOutHere(gone: true));
+  }
 
   final SupabaseClient _db;
   final Future<String> Function() deviceId;
@@ -78,6 +86,7 @@ class SessionGuard {
       if (r is Map && r['current'] == false) await signOutHere();
     } catch (e) {
       if (isSignedInElsewhere(e)) await signOutHere();
+      if (isAccountGone(e)) await signOutHere(gone: true);
     }
   }
 
@@ -90,6 +99,7 @@ class SessionGuard {
       if (await _db.rpc('session_is_current') == false) await signOutHere();
     } catch (e) {
       if (isSignedInElsewhere(e)) await signOutHere();
+      if (isAccountGone(e)) await signOutHere(gone: true);
     }
   }
 
@@ -123,11 +133,16 @@ class SessionGuard {
   }
 
   /// Signs out on this device only (the session is already gone on the
-  /// server) and leaves the reason for the sign-in screen.
-  Future<void> signOutHere() async {
+  /// server) and leaves the reason for the sign-in screen: signed in
+  /// elsewhere, or [gone] (the account was deleted or the demo reset).
+  Future<void> signOutHere({bool gone = false}) async {
     if (_signingOut || _db.auth.currentSession == null) return;
     _signingOut = true;
-    signedOutElsewhere.value = true;
+    if (gone) {
+      signedOutAccountGone.value = true;
+    } else {
+      signedOutElsewhere.value = true;
+    }
     unwatch();
     await MeterSessionStore.clear();
     try {

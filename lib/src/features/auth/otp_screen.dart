@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/auth_utils.dart';
+import '../../core/demo_account.dart';
 import '../../data/auth_repository.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
@@ -21,13 +22,24 @@ import 'text_code_screen.dart';
 bool otpShortScreen(MediaQueryData mq) => mq.size.height - mq.viewInsets.bottom < 300;
 
 class OtpScreen extends ConsumerStatefulWidget {
-  const OtpScreen({super.key, required this.phone, required this.next, this.pin, this.createUser = false});
+  const OtpScreen({
+    super.key,
+    required this.phone,
+    required this.next,
+    this.pin,
+    this.createUser = false,
+    this.demo = false,
+  });
   final String phone;
   final String next;
   final String? pin;
 
   /// Whether a resend may create the account (a confirmed new sign-up only).
   final bool createUser;
+
+  /// The demo number (0466): the demo code is checked by the server, no SMS
+  /// is sent, and there is nothing to resend.
+  final bool demo;
 
   @override
   ConsumerState<OtpScreen> createState() => _OtpScreenState();
@@ -42,7 +54,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
   @override
   void initState() {
     super.initState();
-    _startCooldown();
+    if (!widget.demo) _startCooldown();
   }
 
   void _startCooldown() {
@@ -63,6 +75,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
 
   Future<void> _verify([String? _]) async {
     if (_code.text.length != 6 || _busy) return;
+    if (widget.demo) return _verifyDemo();
     setState(() => _busy = true);
     final auth = ref.read(authRepositoryProvider);
     final next = otpNextFor(widget.next, pin: widget.pin);
@@ -89,6 +102,25 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
       AuthRepository.pinSetupPending = false;
       _code.clear();
       if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// The demo account (0466): a new one (or one without a PIN) chooses its
+  /// PIN next; one already set up goes where sign-in was heading.
+  Future<void> _verifyDemo() async {
+    setState(() => _busy = true);
+    final landing = signInLanding();
+    try {
+      final r = await ref.read(authRepositoryProvider).signInDemo(widget.phone, _code.text);
+      if (!mounted) return;
+      if (r.error != null) {
+        _code.clear();
+        showInfo(context, r.error!);
+        return;
+      }
+      context.go(AuthRepository.pinSetupPending ? signInAddress('/login/set-pin') : landing);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -128,7 +160,11 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
               const SizedBox(height: 4),
             ],
             Text(
-              widget.phone.isEmpty
+              key: const ValueKey('otp-intro'),
+              widget.demo
+                  ? 'Demo account. Enter the demo code ($demoAccountCode). No SMS is sent, and the account '
+                      'is reset every hour at :30.'
+                  : widget.phone.isEmpty
                   ? 'Enter the 6-digit code sent by SMS to your number'
                   : 'Enter the 6-digit code sent by SMS to ${widget.phone}',
             ),
@@ -146,6 +182,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                     : const Text('Verify'),
               ),
             ),
+            if (!widget.demo) ...[
             const SizedBox(height: 8),
             // A button, not a line of text: an icon and its own width.
             Center(
@@ -158,6 +195,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
             ),
             // get.sms (0460): text us instead, shown only while it is on.
             SmsCodeOffer(phone: widget.phone, next: widget.next, createUser: widget.createUser),
+            ],
           ]),
         ),
       ),

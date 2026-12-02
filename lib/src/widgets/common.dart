@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/demo_account.dart' show handleAccountGone;
 import '../core/store_review.dart' show isStoreReviewRefusal, storeReviewRefusal;
 import 'app_notice.dart';
 import 'loading_skeleton.dart';
@@ -272,7 +273,14 @@ Future<void> showIdNumberTaken(BuildContext context) {
 }
 
 /// [e] in plain words, as a modal with an OK ([showAppNotice]).
-void showError(BuildContext context, Object e) => unawaited(
+/// An error saying the account is gone (deleted, or the demo account reset)
+/// shows nothing: the device signs out and the sign-in screen says why.
+void showError(BuildContext context, Object e) {
+  if (handleAccountGone(e)) return;
+  _showError(context, e);
+}
+
+void _showError(BuildContext context, Object e) => unawaited(
   isIdNumberTaken(e)
       ? showIdNumberTaken(context)
       : showAppNotice(id: 'notice.error', context: context, message: errorText(e), kind: NoticeKind.error),
@@ -297,9 +305,12 @@ Future<void> showNotice(BuildContext context, {String? title, required String me
 
 /// An error as a modal with one OK (owner rule: popups are modals, never a
 /// bar at the bottom).
-Future<void> showErrorNotice(BuildContext context, Object e, {String? title}) => isIdNumberTaken(e)
-    ? showIdNumberTaken(context)
-    : showNotice(context, title: title, message: errorText(e));
+Future<void> showErrorNotice(BuildContext context, Object e, {String? title}) async {
+  if (handleAccountGone(e)) return;
+  return isIdNumberTaken(e)
+      ? showIdNumberTaken(context)
+      : showNotice(context, title: title, message: errorText(e));
+}
 
 /// Booking a ride is locked while the driver is online.
 Future<void> showGoOfflineToBook(BuildContext context) => showNotice(

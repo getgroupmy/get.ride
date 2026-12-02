@@ -56,6 +56,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
 
   Future<void> _continue() async {
     signedOutElsewhere.value = false;
+    signedOutAccountGone.value = false;
     // Started when this screen opened (build watches it), so usually done.
     final blocked = await deviceBlockedWithin(ref.read(deviceBlockedProvider.future));
     if (!mounted) return;
@@ -82,6 +83,12 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
       if (lookup.isStoreReview) {
         final problem = await auth.signInStoreReview(phone);
         if (problem != null && mounted) showInfo(context, problem);
+        return;
+      }
+      // The demo number while the admin has it on (0466): the demo code,
+      // no SMS; a new account still goes on to choose its PIN.
+      if (lookup.isDemo) {
+        context.push(signInStepPath('/login/otp', phone, {'next': 'set-pin', 'demo': '1'}));
         return;
       }
       if (!lookup.hasProfile) {
