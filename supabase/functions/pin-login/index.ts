@@ -147,7 +147,13 @@ Deno.serve(async (req) => {
         if (error || !data.user) throw error ?? new Error("no user");
         return data.user.id;
       },
-      setPassword,
+      // The number is confirmed too: an SMS sign-in started on the demo
+      // number before the switch was on leaves an Auth user whose phone is
+      // unconfirmed, which a password sign-in refuses.
+      async setPassword(userId, password) {
+        const { error } = await admin.auth.admin.updateUserById(userId, { password, phone_confirm: true });
+        if (error) throw error;
+      },
       signIn,
       accountPassword: (userId) => accountPassword(passwordKey, userId),
     });
