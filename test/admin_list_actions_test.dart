@@ -71,6 +71,14 @@ class _Admin extends AdminRepository {
   @override
   Future<void> updateVehicle(String id, Map<String, dynamic> patch) async => vehiclePatches.add(patch);
 
+  final reviewLookups = <String>[];
+
+  @override
+  Future<String?> vehicleApplicationPartner(String vehicleId, {String? owner}) async {
+    reviewLookups.add(vehicleId);
+    return null;
+  }
+
   @override
   Future<List<Map<String, dynamic>>> tickets() async => [
     {'id': 't1', 'ticket_number': 7, 'subject': 'Lost phone', 'status': 'open'},
@@ -274,6 +282,20 @@ void main() {
         await tester.tap(find.widgetWithText(FilledButton, 'Block'));
         await tester.pumpAndSettle();
         expect(admin.vehiclePatches.single, {'status': 'blocked'});
+        expect(tester.takeException(), isNull);
+      });
+      testWidgets('vehicles: the sheet offers Review documents; with no application it says so', (tester) async {
+        final (admin, _) = await pump(tester, const AdminPartnersScreen(vehicles: true));
+        await tester.tap(find.text('WXY 1 Proton Saga').first);
+        await tester.pumpAndSettle();
+        final review = find.byKey(const ValueKey('vehicle-open-review'));
+        await tester.ensureVisible(review);
+        await tester.pumpAndSettle();
+        expect(find.text('Review documents'), findsOneWidget);
+        await tester.tap(review);
+        await tester.pumpAndSettle();
+        expect(admin.reviewLookups, ['v1']);
+        expect(find.text('No partner application uses this vehicle yet.'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     });

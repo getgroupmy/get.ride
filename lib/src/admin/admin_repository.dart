@@ -171,6 +171,22 @@ class AdminRepository {
   Future<void> updatePartner(String id, Map<String, dynamic> patch) =>
       _updateOne('partners', id, {...patch, 'updated_at': _now});
 
+  /// The partner whose application registers vehicle [vehicleId] (the newest),
+  /// else [owner] (the vehicle's owner partner): whose Review application the
+  /// vehicle's documents are checked on. Null when neither.
+  Future<String?> vehicleApplicationPartner(String vehicleId, {String? owner}) async {
+    final row = await _db
+        .from('partners')
+        .select('id')
+        .eq('registration_vehicle_id', vehicleId)
+        .order('joined_at', ascending: false)
+        .limit(1)
+        .maybeSingle();
+    final id = row?['id'] as String?;
+    if (id != null) return id;
+    return (owner ?? '').trim().isEmpty ? null : owner!.trim();
+  }
+
   Future<List<Map<String, dynamic>>> vehicles() async =>
       List<Map<String, dynamic>>.from(await _db.from('vehicle').select().order('joined_at', ascending: false));
 
