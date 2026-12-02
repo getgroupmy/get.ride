@@ -757,6 +757,29 @@ class AdminPartnersScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
         ],
+        // The vehicle's documents are checked on its partner's application
+        // (the partner who registered it, else its owner).
+        if (vehicles && ref.read(pageAccessProvider('admin-partner-edit')) != AccessLevel.none) ...[
+          OutlinedButton.icon(
+            key: const ValueKey('vehicle-open-review'),
+            icon: const Icon(Icons.rule),
+            label: const Text('Review documents'),
+            onPressed: () async {
+              final partnerId = await ref
+                  .read(adminRepositoryProvider)
+                  .vehicleApplicationPartner(id, owner: p['owner_partner_id'] as String?);
+              if (!ctx.mounted) return;
+              if (partnerId == null) {
+                showInfo(ctx, 'No partner application uses this vehicle yet.');
+                return;
+              }
+              Navigator.pop(ctx);
+              await context.push('/admin/m/partner-review?id=$partnerId');
+              ref.invalidate(adminVehiclesProvider);
+            },
+          ),
+          const SizedBox(height: 8),
+        ],
         vehicles
             ? _editButton(ctx, ref, 'admin-vehicle-edit', '/admin/m/vehicle-edit', id, () => ref.invalidate(adminVehiclesProvider))
             : _editButton(ctx, ref, 'admin-partner-edit', '/admin/m/partner-edit', id, () => ref.invalidate(adminPartnersProvider)),
