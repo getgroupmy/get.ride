@@ -28,11 +28,21 @@
 //           429 { error: "rate_limited", retry_after }
 //           400 / 503 as above
 //
+// Demo account (migration 0466, _shared/demo_login.ts):
+// Request:  POST { action: "demo", phone: "+60123456789", code: "123456" }
+// Response: 200 { session, new, needs_pin }  while Admin › App Settings ›
+//               Demo account is on (the account is made when there is none)
+//           401 { error: "wrong_code" }
+//           403 { error: "demo_off" }     (off, or another number)
+//           429 { error: "rate_limited", retry_after }
+//           400 / 503 as above
+//
 // Deploy (there is no session yet, so the gateway must not ask for one):
 //   supabase functions deploy pin-login --no-verify-jwt
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { accountPassword, clientIp, handlePinLogin, type PinLoginSession } from "../_shared/pin_login.ts";
+import { handleDemoLogin, isDemoLoginBody } from "../_shared/demo_login.ts";
 import { handleStoreReviewLogin, isStoreReviewBody } from "../_shared/store_review.ts";
 
 const corsHeaders = {
@@ -120,6 +130,28 @@ Deno.serve(async (req) => {
       accountPassword: (userId) => accountPassword(passwordKey, userId),
     });
     return json(review.body, review.status);
+  }
+
+  // The demo account (0466): the database checks the switch, the number,
+  // the code and the rate limit, and logs the try.
+  if (isDemoLoginBody(body)) {
+    const demo = await handleDemoLogin(body, clientIp(req.headers), {
+      async check(r, ip) {
+        const { data, error } = await admin.rpc("demo_sign_in", { p_phone: r.phone, p_code: r.code, p_ip: ip });
+        if (error) throw new Error(error.message);
+        return data;
+      },
+      authPhone,
+      async createUser(phone) {
+        const { data, error } = await admin.auth.admin.createUser({ phone, phone_confirm: true });
+        if (error || !data.user) throw error ?? new Error("no user");
+        return data.user.id;
+      },
+      setPassword,
+      signIn,
+      accountPassword: (userId) => accountPassword(passwordKey, userId),
+    });
+    return json(demo.body, demo.status);
   }
 
   const result = await handlePinLogin(body, clientIp(req.headers), {

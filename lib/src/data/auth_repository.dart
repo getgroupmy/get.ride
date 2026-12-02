@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../core/auth_utils.dart';
+import '../core/demo_account.dart';
 import '../core/app_display.dart' show isRegistrationClosed, registrationClosedPinMessage;
 import '../core/installed_app.dart';
 import '../core/phone_rules.dart';
@@ -22,6 +23,7 @@ class PhoneLookup {
     required this.hasPin,
     required this.isDeleted,
     this.isStoreReview = false,
+    this.isDemo = false,
   });
   final bool hasProfile;
   final bool hasPin;
@@ -30,6 +32,10 @@ class PhoneLookup {
   /// The store review number while Admin › App Settings › Store review
   /// login is on (0333): signed in without SMS code or PIN.
   final bool isStoreReview;
+
+  /// The demo number while Admin › App Settings › Demo account is on
+  /// (0466): signed in with the demo code, no SMS.
+  final bool isDemo;
 }
 
 /// Outcome of a PIN sign-in attempt.
@@ -114,6 +120,7 @@ class AuthRepository {
         hasPin: r['has_pin'] == true,
         isDeleted: r['is_deleted'] == true,
         isStoreReview: r['store_review'] == true,
+        isDemo: r['demo'] == true,
       );
     } on PostgrestException catch (e) {
       final wait = parseRateLimitSeconds(e.message);
@@ -263,6 +270,37 @@ class AuthRepository {
     await _db.auth.setSession(token);
     await guard.claim();
     offerPasskeyAfterSignIn = true;
+    return (error: null, isNew: m['new'] == true);
+  }
+
+  /// Signs in to the demo account (0466) with [code] through pin-login's
+  /// demo action. Null when signed in, else what to tell the person.
+  /// [isNew]: the account was made just now (it still chooses a PIN).
+  Future<({String? error, bool isNew})> signInDemo(String phone, String code) async {
+    int status;
+    Object? body;
+    try {
+      final res = await _db.functions.invokeNearDb(
+        'pin-login',
+        body: {'action': 'demo', 'phone': normalizeE164(phone), 'code': code},
+      );
+      status = res.status;
+      body = res.data;
+    } on FunctionException catch (e) {
+      status = e.status;
+      body = e.details;
+    } catch (_) {
+      return (error: demoCodeErrorText(503, null), isNew: false);
+    }
+    final m = body is Map ? body : const {};
+    final session = m['session'];
+    final token = session is Map ? session['refresh_token'] : null;
+    if (status != 200 || token is! String || token.isEmpty) return (error: demoCodeErrorText(status, body), isNew: false);
+    // An account without a PIN chooses one before it enters the app: set
+    // before the session lands, so the router holds it on that page.
+    if (m['needs_pin'] == true || m['new'] == true) pinSetupPending = true;
+    await _db.auth.setSession(token);
+    await guard.claim();
     return (error: null, isNew: m['new'] == true);
   }
 

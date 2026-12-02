@@ -274,6 +274,9 @@ String signInStepPhone(Map<String, String> query) => query['phone'] ?? SignInPho
 /// Null: the step can show. /login/closed needs no number: reloaded, it
 /// still explains itself, without the number.
 String? signInStepRedirect(String location, Map<String, String> query, {String? resyncPin, String? phone}) {
+  // Choosing a PIN needs the account: signed out on the way (the demo
+  // account reset, 0466, or the account deleted) starts again at sign-in.
+  if (location == '/login/set-pin') return '/login';
   const steps = {'/login/pin', '/login/otp', '/login/text-code'};
   if (!steps.contains(location)) return null;
   final number = query['phone'] ?? phone ?? '';

@@ -21,6 +21,7 @@ import '../safety/sos_ops_card.dart';
 import '../security/pin_policy_card.dart';
 import '../security/sign_in_security_card.dart';
 import '../security/location_checkins_admin_card.dart';
+import '../security/demo_account_card.dart';
 import '../security/store_review_card.dart';
 import '../hourly_hire_card.dart';
 import '../multi_hire_card.dart';
@@ -531,6 +532,9 @@ class _AdminSiteSettingsScreenState extends ConsumerState<AdminSiteSettingsScree
                 const SizedBox(height: 8),
                 // Store review login (0333).
                 StoreReviewCard(canEdit: canEdit),
+                const SizedBox(height: 8),
+                // Demo account: +60 12-345 6789, code 123456, reset hourly (0466).
+                DemoAccountCard(canEdit: canEdit),
                 const SizedBox(height: 8),
                 // Passenger location check-ins when the app is closed (0333).
                 LocationCheckinsAdminCard(canEdit: canEdit),
