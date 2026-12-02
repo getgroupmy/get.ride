@@ -689,12 +689,13 @@ DocsApprovalCheck vehicleDocsCheck(Iterable<Map<String, dynamic>> rows, {DateTim
 }
 
 /// A vehicle's documents, the newest upload of each kind (`doc_id`), in the
-/// order given (newest first, as `vehicleDocuments` reads them).
+/// order given (newest first, as `vehicleDocuments` reads them). A row with
+/// no `doc_id` is its own kind and is always kept.
 List<Map<String, dynamic>> newestVehicleDocs(Iterable<Map<String, dynamic>> rows) {
   final seen = <String>{};
   return [
     for (final r in rows)
-      if (seen.add('${r['doc_id'] ?? r['id']}')) r,
+      if ('${r['doc_id'] ?? ''}'.isEmpty || seen.add('${r['doc_id']}')) r,
   ];
 }
 

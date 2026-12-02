@@ -49,6 +49,8 @@ void main() {
         {'id': 'b1', 'doc_id': 'rd2', 'status': 'Pending Review'},
       ];
       expect(newestVehicleDocs(rows).map((r) => r['id']), ['a2', 'b1']);
+      // Rows with no document type are never folded together.
+      expect(newestVehicleDocs([{'status': 'Approved'}, {'status': 'Rejected'}]), hasLength(2));
     });
 
     test('what is still waiting, by name and status', () {

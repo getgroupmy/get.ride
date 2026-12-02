@@ -60,9 +60,9 @@ Future<bool> confirmVehicleApprovable(
               const SizedBox(height: 12),
               Text('Waiting for approval', style: t.textTheme.titleSmall),
               const SizedBox(height: 4),
-              for (final w in waiting)
+              for (final (i, w) in waiting.indexed)
                 Padding(
-                  key: ValueKey('vehicle-awaiting-${w.name}'),
+                  key: ValueKey('vehicle-awaiting-$i'),
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(children: [
                     Icon(Icons.description_outlined, size: 18, color: mutedTextColor(t)),
