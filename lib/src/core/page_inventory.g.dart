@@ -544,6 +544,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('route:/admin/m/vehicle-edit', SurfaceKind.page, 'Vehicle edit', 'lib/src/admin/screens/people/people_module.dart', path: '/admin/m/vehicle-edit'),
   SurfaceEntry('route:/admin/m/vehicle-make-model', SurfaceKind.page, 'Vehicle make model', 'lib/src/admin/screens/catalogue/catalogue_module.dart', path: '/admin/m/vehicle-make-model'),
   SurfaceEntry('route:/admin/m/vehicle-permits', SurfaceKind.page, 'Vehicle permits', 'lib/src/admin/screens/people/people_module.dart', path: '/admin/m/vehicle-permits'),
+  SurfaceEntry('route:/admin/m/vehicle-review', SurfaceKind.page, 'Vehicle review', 'lib/src/admin/screens/people/people_module.dart', path: '/admin/m/vehicle-review'),
   SurfaceEntry('route:/admin/m/vehicle-services', SurfaceKind.page, 'Vehicle services', 'lib/src/admin/screens/catalogue/catalogue_module.dart', path: '/admin/m/vehicle-services'),
   SurfaceEntry('route:/admin/messaging', SurfaceKind.page, 'Admin messaging', 'lib/src/admin/admin_routes.dart', path: '/admin/messaging'),
   SurfaceEntry('route:/admin/partners', SurfaceKind.page, 'Admin partners', 'lib/src/admin/admin_routes.dart', path: '/admin/partners'),

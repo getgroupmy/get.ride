@@ -30,6 +30,7 @@ import 'people/account_deletion_section.dart';
 import 'people/people_data.dart';
 import 'people/people_logic.dart' show permitOptions, serviceAreaText, vehicleStatusOptions;
 import 'people/vehicle_screens.dart' show confirmVehicleApprovable;
+import 'people/vehicle_review_screen.dart' show openVehicleDocumentReview;
 import 'security/sign_in_security_card.dart';
 import '../../data/live_tables.dart';
 import '../../widgets/page_style_host.dart';
@@ -589,6 +590,10 @@ class AdminPartnersScreen extends ConsumerWidget {
             documents: () => ref.read(peopleRepositoryProvider).vehicleDocuments(id),
             plate: '${p['plate'] ?? ''}',
             documentsOk: p['documents_ok'] == true,
+            onReview: () async {
+              await openVehicleDocumentReview(ctx, ref, vehicleId: id, ownerPartnerId: p['owner_partner_id'] as String?);
+              ref.invalidate(adminVehiclesProvider);
+            },
           )) {
         return false;
       }
@@ -758,23 +763,17 @@ class AdminPartnersScreen extends ConsumerWidget {
           const SizedBox(height: 8),
         ],
         // The vehicle's documents are checked on its partner's application
-        // (the partner who registered it, else its owner).
+        // (the partner who registered it, else its owner), or on the vehicle's
+        // own review page when no partner is linked.
         if (vehicles && ref.read(pageAccessProvider('admin-partner-edit')) != AccessLevel.none) ...[
           OutlinedButton.icon(
             key: const ValueKey('vehicle-open-review'),
             icon: const Icon(Icons.rule),
             label: const Text('Review documents'),
             onPressed: () async {
-              final partnerId = await ref
-                  .read(adminRepositoryProvider)
-                  .vehicleApplicationPartner(id, owner: p['owner_partner_id'] as String?);
-              if (!ctx.mounted) return;
-              if (partnerId == null) {
-                showInfo(ctx, 'No partner application uses this vehicle yet.');
-                return;
-              }
               Navigator.pop(ctx);
-              await context.push('/admin/m/partner-review?id=$partnerId');
+              await openVehicleDocumentReview(context, ref,
+                  vehicleId: id, ownerPartnerId: p['owner_partner_id'] as String?);
               ref.invalidate(adminVehiclesProvider);
             },
           ),

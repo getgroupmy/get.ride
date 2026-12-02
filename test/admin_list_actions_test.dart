@@ -4,6 +4,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:get_ride/src/admin/admin_access.dart';
 import 'package:get_ride/src/admin/admin_filters.dart';
 import 'package:get_ride/src/admin/admin_providers.dart';
@@ -72,11 +73,12 @@ class _Admin extends AdminRepository {
   Future<void> updateVehicle(String id, Map<String, dynamic> patch) async => vehiclePatches.add(patch);
 
   final reviewLookups = <String>[];
+  String? applicationPartner;
 
   @override
   Future<String?> vehicleApplicationPartner(String vehicleId, {String? owner}) async {
     reviewLookups.add(vehicleId);
-    return null;
+    return applicationPartner;
   }
 
   @override
@@ -146,8 +148,10 @@ void main() {
         List<Map<String, dynamic>> docs = const [],
         Size size = const Size(1000, 1600),
         double textScale = 1,
+        GoRouter Function(Widget screen)? router,
+        String? applicationPartner,
       }) async {
-        final admin = _Admin();
+        final admin = _Admin()..applicationPartner = applicationPartner;
         final dialled = <Uri>[];
         tester.platformDispatcher.textScaleFactorTestValue = textScale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -167,7 +171,9 @@ void main() {
                 return true;
               }),
             ],
-            child: MaterialApp(theme: appTheme(b), home: screen),
+            child: router == null
+                ? MaterialApp(theme: appTheme(b), home: screen)
+                : MaterialApp.router(theme: appTheme(b), routerConfig: router(screen)),
           ),
         );
         await tester.pumpAndSettle();
@@ -257,7 +263,8 @@ void main() {
           tester,
           const AdminPartnersScreen(vehicles: true),
           docs: [
-            {'status': 'Pending Review'},
+            {'doc_id': 'rd1', 'doc_name': 'Puspakom', 'status': 'Pending Review'},
+            {'doc_id': 'rd2', 'doc_name': 'Insurance', 'status': 'Approved'},
           ],
         );
         await tester.tap(find.byKey(const ValueKey('call-v1')));
@@ -272,6 +279,9 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('quick-approved-v1')));
         await tester.pumpAndSettle();
         expect(find.text('Documents not fully approved'), findsOneWidget);
+        expect(find.text('Waiting for approval'), findsOneWidget);
+        expect(find.byKey(const ValueKey('vehicle-awaiting-Puspakom')), findsOneWidget);
+        expect(find.text('Pending Review'), findsOneWidget);
         expect(admin.vehiclePatches, isEmpty);
         await tester.tap(find.text('Cancel'));
         await tester.pumpAndSettle();
@@ -284,8 +294,19 @@ void main() {
         expect(admin.vehiclePatches.single, {'status': 'blocked'});
         expect(tester.takeException(), isNull);
       });
-      testWidgets('vehicles: the sheet offers Review documents; with no application it says so', (tester) async {
-        final (admin, _) = await pump(tester, const AdminPartnersScreen(vehicles: true));
+      GoRouter Function(Widget) routes(List<String> opened) => (screen) => GoRouter(routes: [
+            GoRoute(path: '/', builder: (_, _) => screen),
+            GoRoute(path: '/admin/m/partner-review', builder: (_, s) {
+              opened.add(s.uri.toString());
+              return const Text('partner review');
+            }),
+            GoRoute(path: '/admin/m/vehicle-review', builder: (_, s) {
+              opened.add(s.uri.toString());
+              return const Text('vehicle review');
+            }),
+          ]);
+
+      Future<void> tapReview(WidgetTester tester) async {
         await tester.tap(find.text('WXY 1 Proton Saga').first);
         await tester.pumpAndSettle();
         final review = find.byKey(const ValueKey('vehicle-open-review'));
@@ -294,8 +315,23 @@ void main() {
         expect(find.text('Review documents'), findsOneWidget);
         await tester.tap(review);
         await tester.pumpAndSettle();
+      }
+
+      testWidgets('vehicles: Review documents opens the vehicle review page when no partner is linked', (tester) async {
+        final opened = <String>[];
+        final (admin, _) = await pump(tester, const AdminPartnersScreen(vehicles: true), router: routes(opened));
+        await tapReview(tester);
         expect(admin.reviewLookups, ['v1']);
-        expect(find.text('No partner application uses this vehicle yet.'), findsOneWidget);
+        expect(opened, ['/admin/m/vehicle-review?id=v1']);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('vehicles: Review documents opens the partner\'s Review application when one is linked', (tester) async {
+        final opened = <String>[];
+        await pump(tester, const AdminPartnersScreen(vehicles: true),
+            router: routes(opened), applicationPartner: 'p9');
+        await tapReview(tester);
+        expect(opened, ['/admin/m/partner-review?id=p9']);
         expect(tester.takeException(), isNull);
       });
     });
