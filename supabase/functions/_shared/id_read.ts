@@ -257,8 +257,13 @@ function myKadAddress(text: string, name: string | null, ic: string | null = nul
   if (nameAt < 0) return null;
   const out: string[] = [];
   for (let i = nameAt + 1; i < lines.length && out.length < 5; i++) {
-    if (CARD_END.test(lines[i].toUpperCase())) break;
-    const kept = stripIcFromAddress(lines[i], ic);
+    // The words printed beside the photo (WARGANEGARA, ISLAM, LELAKI…) end the
+    // address; a read can put them on the same line as an address line, and
+    // then only the part before them is address and the lines after still are.
+    const end = lines[i].toUpperCase().search(CARD_END);
+    const before = end < 0 ? lines[i] : lines[i].slice(0, end);
+    if (end >= 0 && !before.trim()) break;
+    const kept = stripIcFromAddress(before, ic);
     if (kept) out.push(kept);
   }
   return out.length ? out.join(", ") : null;

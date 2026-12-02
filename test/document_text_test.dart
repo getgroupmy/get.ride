@@ -361,4 +361,12 @@ Tarikh Pendaftaran : 15/03/2021
       expect(readVehicleGrantText('').isEmpty, isTrue);
     });
   });
+
+  test('words beside the photo on an address line end the line, not the address', () {
+    const text = 'KAD PENGENALAN\nMALAYSIA\nIDENTITY CARD\n720805-01-5011\nL SALLEHIN BIN MISRO\n'
+        'BLOK F-13-20\nPPR KAMPUNG BARU AIR PANAS\nJALAN USAHAWAN 6, SETAPAK WARGANEGARA\n'
+        '53200 KUALA LUMPUR ISLAM LELAKI\nW. PERSEKUTUAN(KL)';
+    expect(readIdText(text, IdDocType.mykad, now: _now).address,
+        'BLOK F-13-20, PPR KAMPUNG BARU AIR PANAS, JALAN USAHAWAN 6, SETAPAK, 53200 KUALA LUMPUR, W. PERSEKUTUAN(KL)');
+  });
 }

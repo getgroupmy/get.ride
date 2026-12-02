@@ -242,9 +242,14 @@ final _nameLine = RegExp(r"^[A-Z][A-Z '@./-]+$");
 bool _looksLikeName(String l) =>
     _nameLine.hasMatch(l) && !l.split(' ').any((w) => _notNameWords.contains(w.replaceAll(RegExp(r'[^A-Z]'), '')));
 
-bool _endsCard(String l) => RegExp(
-      r'\b(WARGANEGARA|PEMASTAUTIN|ISLAM|LELAKI|PEREMPUAN|KRISTIAN|BUDDHA|HINDU|BUKAN|PERMANENT RESIDENT)\b',
-    ).hasMatch(l.toUpperCase());
+final _cardEnd = RegExp(
+  r'\b(WARGANEGARA|PEMASTAUTIN|ISLAM|LELAKI|PEREMPUAN|KRISTIAN|BUDDHA|HINDU|BUKAN|PERMANENT RESIDENT)\b',
+);
+
+bool _endsCard(String l) => _cardEnd.hasMatch(l.toUpperCase());
+
+/// Where the first word printed beside the photo starts in [l], or -1.
+int _cardEndAt(String l) => _cardEnd.firstMatch(l.toUpperCase())?.start ?? -1;
 
 /// [line] of a MyKad address without the card's number or a piece of it:
 /// the whole number (YYMMDD-PB-###G, dashes or spaces optional), its tail
@@ -303,10 +308,15 @@ IdRead readMyKadText(String text, {IdDocType type = IdDocType.mykad, DateTime? n
   if (name != null) {
     for (; i < lines.length; i++) {
       final l = lines[i];
-      if (_endsCard(l)) break;
+      // The words printed beside the photo (WARGANEGARA, ISLAM, LELAKI…) end the
+      // address; a read can put them on the same line as an address line, and
+      // then only the part before them is address and the lines after still are.
+      final end = _cardEndAt(l);
+      final before = end < 0 ? l : l.substring(0, end);
+      if (end >= 0 && before.trim().isEmpty) break;
       // The card's number (or a piece of it) never belongs to the address:
       // a read that splits the number can leave its tail on an address line.
-      final kept = stripIdNumberFromAddress(l, number);
+      final kept = stripIdNumberFromAddress(before, number);
       if (kept.isNotEmpty) address.add(kept);
       if (address.length >= 5) break;
     }
