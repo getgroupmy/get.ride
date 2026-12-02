@@ -544,3 +544,18 @@ Deno.test("auto-check: the read goes to the database, an unread card as nothing"
   assertEquals(sent, {});
   assertEquals(autoCheckRead({ state: "read", address: "08-07-5695", ic: "780908-07-5695" }), { ic: "780908-07-5695" });
 });
+
+Deno.test("readIdFull: words beside the photo on an address line end the line, not the address", () => {
+  const text = [
+    "KAD PENGENALAN", "MALAYSIA", "IDENTITY CARD", "720805-01-5011", "L SALLEHIN BIN MISRO",
+    "BLOK F-13-20", "PPR KAMPUNG BARU AIR PANAS", "JALAN USAHAWAN 6, SETAPAK WARGANEGARA",
+    "53200 KUALA LUMPUR ISLAM LELAKI", "W. PERSEKUTUAN(KL)",
+  ].join("\n");
+  assertEquals(
+    readIdFull(text).address,
+    "BLOK F-13-20, PPR KAMPUNG BARU AIR PANAS, JALAN USAHAWAN 6, SETAPAK, 53200 KUALA LUMPUR, W. PERSEKUTUAN(KL)",
+  );
+  // A line that starts with them still ends the address.
+  const plain = ["720805-01-5011", "L SALLEHIN BIN MISRO", "BLOK F-13-20", "WARGANEGARA", "ISLAM LELAKI", "X"].join("\n");
+  assertEquals(readIdFull(plain).address, "BLOK F-13-20");
+});
