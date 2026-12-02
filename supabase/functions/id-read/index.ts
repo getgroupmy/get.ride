@@ -39,6 +39,10 @@
 // is read as above and handed to profile_id_auto_apply, which verifies it when
 // the typed number, the blink check and the face match all pass.
 //
+// Partner review "Run ID check" (0468): POST { profile_id, run: "auto_check" }
+// with an admin session that edits Documents or Partners runs the sign-up
+// auto-check above now and returns its answer ({ verified, reasons, ... }).
+//
 // Deploy: supabase functions deploy id-read --no-verify-jwt (the database
 // calls it without a user token; see supabase/config.toml)
 // ============================================================================
@@ -49,9 +53,11 @@ import { storageObject } from "../_shared/face_compare.ts";
 import {
   DOCUMENT_PAGES,
   handleIdRead,
+  handleAdminAutoCheck,
   handleProfileAutoCheck,
   handleRegistrationRead,
   type IdCheckRow,
+  isAdminAutoCheck,
   isProfileAutoCheck,
   isRegistrationRead,
   MAX_IMAGE_BYTES,
@@ -86,6 +92,9 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Max-Age": "7200",
 };
+
+/** Who may run a profile's ID check from a partner's Review application. */
+const ADMIN_AUTO_CHECK_PAGES = [...DOCUMENT_PAGES, "admin-partners", "admin-partner-edit"];
 
 const reply = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -323,6 +332,20 @@ Deno.serve(async (req) => {
         if (error) console.log("[id-read] secret check:", error.message);
         return data === true;
       },
+      read: async (id) => (await readProfileId(id)).body,
+      async apply(id, read) {
+        const { data, error } = await db.rpc("profile_id_auto_apply", { p_user: id, p_read: read });
+        if (error) throw error;
+        return (data ?? {}) as Record<string, unknown>;
+      },
+    });
+    return reply(r.body, r.status);
+  }
+  // "Run ID check" on a partner's Review application (0468): the same
+  // check, run by an admin and answered at once.
+  if (isAdminAutoCheck(input)) {
+    const r = await handleAdminAutoCheck(input, req.headers.get("Authorization"), {
+      canRun: (authorization) => callerCanEditHere(authorization, ADMIN_AUTO_CHECK_PAGES),
       read: async (id) => (await readProfileId(id)).body,
       async apply(id, read) {
         const { data, error } = await db.rpc("profile_id_auto_apply", { p_user: id, p_read: read });

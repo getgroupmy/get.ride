@@ -673,3 +673,59 @@ ReviewViews reviewViewsFor(String key, List<ReviewLogEntry> log, String? me) {
 /// Whether a line is decided only once its document has been opened: one
 /// with something to view.
 bool reviewNeedsView(ReviewLine l) => l.files.isNotEmpty;
+
+/// The identity lines a verified ID approves by itself (0464): the details
+/// read off the ID card and the card's photos. Where the ID is not verified
+/// (no eKYC, or the sign-up check did not pass), each is checked by hand.
+const idCheckedReviewKeys = {
+  'details.name',
+  'details.birth_date',
+  'details.address',
+  'details.nationality',
+  'details.id_number',
+  'id.front',
+  'id.back',
+};
+
+/// Whether [profile]'s ID is verified (profiles.id_verified).
+bool reviewIdVerified(Map<String, dynamic>? profile) => '${profile?['id_verified'] ?? ''}' == 'Verified';
+
+/// Whether line [key] waits for the admin's own check because the ID was not
+/// verified by eKYC: an identity line, the ID unverified, and no decision yet.
+bool reviewNeedsManualIdCheck(String key, {required bool idVerified, required bool decided}) =>
+    idCheckedReviewKeys.contains(key) && !idVerified && !decided;
+
+/// One reason the ID check did not verify an ID (profile_id_auto_apply,
+/// 0461), in words for the admin.
+String idCheckReasonText(String reason) => switch (reason) {
+      'id_not_read' => "the ID card couldn't be read",
+      'id_mismatch' => "the ID number typed doesn't match the card",
+      'no_live_selfie' => 'there is no live selfie to match',
+      'face_pending' => 'the face match is still running',
+      'face_no_match' => "the selfie and the ID photo aren't the same person",
+      'face_low' => 'the face match is below the pass score',
+      'auto_off' => 'automatic approval is switched off',
+      _ => reason.replaceAll('_', ' '),
+    };
+
+/// What "Run ID check" tells the admin (0468), from id-read's answer.
+String idCheckRunMessage(Map<String, dynamic> r) {
+  if (r['verified'] == true) {
+    return 'The ID passed. Name, date of birth, address, nationality, ID number and the ID photos are approved.';
+  }
+  if (r['skipped'] == 'decided') {
+    return 'This ID was already decided by an admin (${r['status'] ?? 'decided'}), so it was not checked again. '
+        'Check each identity line yourself.';
+  }
+  final error = r['error'];
+  if (error != null) {
+    return switch ('$error') {
+      'not_authorized' => "You can't run the ID check: it needs edit access to Partners or Documents.",
+      _ => "The ID check couldn't run right now. Try again, or check each identity line yourself.",
+    };
+  }
+  final reasons = [for (final x in (r['reasons'] is List ? r['reasons'] as List : const [])) idCheckReasonText('$x')];
+  return reasons.isEmpty
+      ? 'The ID was not verified. Check each identity line yourself.'
+      : 'The ID was not verified: ${reasons.join('; ')}. Check each identity line yourself.';
+}

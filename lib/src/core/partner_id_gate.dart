@@ -8,6 +8,7 @@
 // without a database or a camera.
 library;
 
+import 'dial_countries.dart' show splitE164;
 import 'document_text.dart' show IdDocType, idShowsNonCitizen;
 
 /// The admin's per-country rule for partner identity verification: a map of
@@ -97,4 +98,20 @@ bool partnerIdGateBlocks({
     return pickedCitizensOnly && !idProvesCitizenship(idType, nationality);
   }
   return config.requiredIn(country);
+}
+
+/// The country the partner identity gate is read for: the first service
+/// country or the nationality ([registration], uploadCountry), else the
+/// profile's current country, else the country of the phone number (+60 is
+/// Malaysia). A partner with none of the first two filled in used to read as
+/// "no country" and skip the gate, which is how an application could reach
+/// review with no eKYC at all.
+String? partnerGateCountry({String? registration, String? currentCountry, String? phone}) {
+  for (final c in [registration, currentCountry]) {
+    if ((c ?? '').trim().isNotEmpty) return c!.trim();
+  }
+  final p = (phone ?? '').trim();
+  if (p.isEmpty) return null;
+  final (country, _) = splitE164(p.startsWith('+') ? p : '+$p');
+  return country.code.isEmpty ? null : country.name;
 }

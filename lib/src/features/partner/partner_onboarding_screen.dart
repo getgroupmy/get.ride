@@ -11,7 +11,7 @@ import '../../admin/screens/people/people_logic.dart';
 import '../../admin/screens/people/people_widgets.dart';
 import '../../core/app_display.dart' show partnerRegistrationPausedMessage, partnerRegistrationPausedTitle;
 import '../../core/partner_doc_check.dart' show ServiceReadiness, renewalWindowDays, summarizeDocIssues;
-import '../../core/partner_id_gate.dart' show PartnerIdGateConfig;
+import '../../core/partner_id_gate.dart' show PartnerIdGateConfig, partnerGateCountry;
 import '../../core/partner_onboarding.dart';
 import '../../core/partner_registration.dart';
 import '../../core/partner_type_rules.dart' show EffectiveTypeRules, citizensOnlyTypes, partnerTypesAvailableIn;
@@ -234,13 +234,17 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
       // first service country, else nationality — at the identity step, before
       // the service area is picked, that is the nationality).
       final idGate = await ref.read(partnerIdGateConfigProvider.future).catchError((_) => PartnerIdGateConfig.empty);
-      final idCountry = uploadCountry(s.partner, s.profile);
+      final idCountry = partnerGateCountry(
+        registration: uploadCountry(s.partner, s.profile),
+        currentCountry: '${s.profile?['current_country'] ?? ''}',
+        phone: '${s.profile?['phone'] ?? s.partner['phone'] ?? ''}',
+      );
       if (!mounted) return;
       setState(() {
         _typeEntries = settled[1] as _Entries;
         _s = s.copyWith(needs: _needsFor(s.partner));
         _photoStep = !photoStepDone(s.profile, s.partner, onPhone: _onPhone);
-        _identityRequired = idGate.requiredIn(idCountry.isEmpty ? null : idCountry);
+        _identityRequired = idGate.requiredIn(idCountry);
         // Opened for one step (`?step=`): there, unless an earlier one is
         // still missing. Only on the first load.
         if (_viewing == null && widget.startAt != null) {

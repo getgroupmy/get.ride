@@ -282,6 +282,23 @@ class IdentityRepository {
 
   /// Compares one document with the person's photo against their live
   /// selfie again (0288; Admin › Documents › Check again).
+  /// Admin, partner Review application "Run ID check" (0468): matches the
+  /// person's ID photo against their selfie again, then runs the sign-up ID
+  /// check now (read the card, match the number, blink and face). A verified
+  /// ID approves the identity lines by itself (0464). The answer: { verified,
+  /// reasons, ... }, or { error } when it could not run.
+  Future<Map<String, dynamic>> runIdCheck(String userId) async {
+    await compareDocumentFace('national_id', userId);
+    try {
+      final res = await _db.functions.invoke('id-read', body: {'profile_id': userId, 'run': 'auto_check'});
+      return _map(res.data);
+    } on FunctionException catch (e) {
+      return {'error': '${_map(e.details)['error'] ?? e.status}'};
+    } catch (_) {
+      return {'error': 'unavailable'};
+    }
+  }
+
   Future<Map<String, dynamic>> compareDocumentFace(String kind, String id) async {
     try {
       final res = await _db.functions.invoke('face-compare', body: {

@@ -124,6 +124,9 @@ class _ReviewRepo implements PartnerReviewRepository {
   List<RuleProblem> ruleChecks = const [];
   List<RuleOverride> overrides = const [];
 
+  /// The partner's profile (a test may mark the ID verified, 0468).
+  Map<String, dynamic> profile = _profile;
+
   @override
   Future<void> viewed({required String partnerId, required String key}) async {
     calls.add('view $key');
@@ -133,7 +136,7 @@ class _ReviewRepo implements PartnerReviewRepository {
   @override
   Future<ReviewApplication?> application(String partnerId) async => ReviewApplication(
         partner: partner,
-        profile: _profile,
+        profile: profile,
         vehicle: _vehicle,
         providerDocs: _providerDocs,
         vehicleDocs: _vehicleDocs,
@@ -448,6 +451,36 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+
+    testWidgets('an ID eKYC did not verify: manual approval, each identity line marked, Run ID check', (tester) async {
+      await pump(tester);
+      expect(find.byKey(const ValueKey('review-id-check')), findsOneWidget);
+      expect(find.textContaining('Manual approval: eKYC did not verify this ID'), findsOneWidget);
+      expect(find.byKey(const ValueKey('review-run-id-check')), findsOneWidget);
+      for (final k in idCheckedReviewKeys) {
+        expect(find.byKey(ValueKey('review-manual-$k')), findsOneWidget, reason: k);
+      }
+      // Not an identity line: no marker.
+      expect(find.byKey(const ValueKey('review-manual-details.photo')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('an ID verified by eKYC: said so, no markers, nothing to run', (tester) async {
+      final r = _ReviewRepo()..profile = {..._profile, 'id_verified': 'Verified'};
+      await pump(tester, repo: r);
+      expect(find.textContaining('ID verified by eKYC'), findsOneWidget);
+      expect(find.byKey(const ValueKey('review-run-id-check')), findsNothing);
+      for (final k in idCheckedReviewKeys) {
+        expect(find.byKey(ValueKey('review-manual-$k')), findsNothing, reason: k);
+      }
+    });
+
+    testWidgets('no ID photo yet: manual approval, nothing to run', (tester) async {
+      final r = _ReviewRepo()..profile = {..._profile, 'id_image': null};
+      await pump(tester, repo: r);
+      expect(find.textContaining('no ID photo yet'), findsOneWidget);
+      expect(find.byKey(const ValueKey('review-run-id-check')), findsNothing);
+    });
 
     testWidgets('an application decided before the vehicle service line is approved as before', (tester) async {
       final repo = await pump(

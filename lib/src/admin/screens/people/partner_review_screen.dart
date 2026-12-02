@@ -12,11 +12,14 @@ import '../../../core/partner_review.dart';
 import '../../../core/signin_checks.dart' show faceNeedsCloserLook, livenessText, rejectNotes;
 import '../../../core/partner_registration.dart' show closerLookReasonText;
 import '../../../core/vehicle_onboarding.dart' show VehicleServiceOption;
+import '../../../data/identity_repository.dart';
 import '../../../data/partner_review_repository.dart';
 import '../../../providers.dart' show currentUserIdProvider;
+import '../../../widgets/app_notice.dart';
 import '../../../widgets/busy.dart';
 import '../../../widgets/common.dart';
 import '../../../widgets/date_boxes.dart';
+import '../../../widgets/id_auto_check_panel.dart';
 import '../../../widgets/in_app_page.dart';
 import '../../../widgets/page_style_host.dart';
 import '../../../widgets/search_select.dart';
@@ -340,11 +343,17 @@ class _ReviewBody extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(4, 16, 4, 6),
                   child: Text(group.label, style: t.textTheme.titleMedium),
                 ),
+                // Where the details come from: the ID check (eKYC), with
+                // "Run ID check" when it has not verified the ID (0468).
+                if (group == ReviewGroup.details)
+                  _IdentityCheckCard(app: app, enabled: open, onChecked: () => _reload(ref)),
                 for (final l in list)
                   _LineCard(
                     line: l,
                     item: app.items[l.key],
                     face: l.faceKey == null ? null : app.faces[l.faceKey],
+                    manualId: reviewNeedsManualIdCheck(l.key,
+                        idVerified: reviewIdVerified(app.profile), decided: app.items[l.key] != null),
                     enabled: open,
                     views: reviewViewsFor(l.key, app.log, me),
                     log: [for (final e in app.log) if (e.itemKey == l.key) e],
@@ -430,6 +439,7 @@ class _LineCard extends StatelessWidget {
     required this.line,
     required this.item,
     required this.face,
+    this.manualId = false,
     required this.enabled,
     required this.views,
     required this.log,
@@ -444,6 +454,10 @@ class _LineCard extends StatelessWidget {
   final ReviewLine line;
   final ReviewItem? item;
   final Map<String, dynamic>? face;
+
+  /// The ID was not verified by eKYC, so this identity line is checked by
+  /// hand (0468).
+  final bool manualId;
   final bool enabled;
   final ReviewViews views;
   final List<ReviewLogEntry> log;
@@ -510,6 +524,15 @@ class _LineCard extends StatelessWidget {
               ]),
             ),
           ]),
+          if (manualId)
+            Row(key: ValueKey('review-manual-${line.key}'), children: [
+              Icon(Icons.manage_search, size: 18, color: c.tertiary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text('Not verified by eKYC: check it yourself, or run the ID check above.',
+                    style: t.textTheme.bodySmall),
+              ),
+            ]),
           if (line.flag != null)
             Row(children: [
               Icon(Icons.flag_outlined, size: 18, color: c.error),
@@ -733,4 +756,94 @@ class _ReviewEditDialogState extends State<ReviewEditDialog> {
           FilledButton(key: const ValueKey('review-edit-save'), onPressed: _save, child: const Text('Save')),
         ],
       );
+}
+
+/// The top of "Your details": whether eKYC verified the ID (then the identity
+/// lines were approved by themselves, 0464) and, when it did not, why, with
+/// "Run ID check": the sign-up ID check run now (0468), as Rescan ID on the
+/// user's ID documents page.
+class _IdentityCheckCard extends ConsumerStatefulWidget {
+  const _IdentityCheckCard({required this.app, required this.enabled, required this.onChecked});
+  final ReviewApplication app;
+  final bool enabled;
+  final VoidCallback onChecked;
+
+  @override
+  ConsumerState<_IdentityCheckCard> createState() => _IdentityCheckCardState();
+}
+
+class _IdentityCheckCardState extends ConsumerState<_IdentityCheckCard> {
+  bool _running = false;
+
+  String get _userId => '${widget.app.profile?['id'] ?? widget.app.partner['auth_user_id'] ?? ''}';
+
+  Future<void> _run() async {
+    setState(() => _running = true);
+    final r = await ref.read(identityRepositoryProvider).runIdCheck(_userId);
+    if (!mounted) return;
+    setState(() => _running = false);
+    ref.invalidate(idAutoCheckProvider(_userId));
+    widget.onChecked();
+    await showAppNotice(
+      id: 'notice.partner-review-id-check',
+      context: context,
+      title: r['verified'] == true ? 'ID verified' : 'ID not verified',
+      message: idCheckRunMessage(r),
+      kind: r['verified'] == true ? NoticeKind.info : NoticeKind.error,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final c = t.colorScheme;
+    final verified = reviewIdVerified(widget.app.profile);
+    final image = '${widget.app.profile?['id_image'] ?? ''}'.trim();
+    return Card(
+      key: const ValueKey('review-id-check'),
+      margin: const EdgeInsets.only(bottom: 8),
+      elevation: 0,
+      color: verified ? c.primaryContainer : c.tertiaryContainer,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(verified ? Icons.verified_user : Icons.manage_search,
+                color: verified ? c.onPrimaryContainer : c.onTertiaryContainer),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                verified
+                    ? 'ID verified by eKYC. Name, date of birth, address, nationality, ID number and the ID photos '
+                        'were approved automatically.'
+                    : image.isEmpty
+                        ? 'Manual approval: no ID photo yet, so eKYC could not check the ID. Check each identity '
+                            'line yourself, or send the application back for the ID.'
+                        : 'Manual approval: eKYC did not verify this ID. Run the ID check, or check each identity '
+                            'line yourself.',
+                key: const ValueKey('review-id-check-text'),
+                style: t.textTheme.bodyMedium?.copyWith(
+                    color: verified ? c.onPrimaryContainer : c.onTertiaryContainer),
+              ),
+            ),
+          ]),
+          if (!verified && image.isNotEmpty && _userId.isNotEmpty)
+            IdAutoCheckPanel(userId: _userId, currentImage: image, forAdmin: true),
+          if (!verified && widget.enabled && image.isNotEmpty && _userId.isNotEmpty)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: BusyButton.tonal(
+                key: const ValueKey('review-run-id-check'),
+                onPressed: _running ? null : _run,
+                icon: _running
+                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.document_scanner_outlined),
+                child: Text(_running ? 'Checking ID…' : 'Run ID check'),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
 }
