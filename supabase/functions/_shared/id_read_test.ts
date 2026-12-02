@@ -4,7 +4,9 @@ import {
   type CardRead,
   autoCheckRead,
   cleanIdAddress,
+  handleAdminAutoCheck,
   handleProfileAutoCheck,
+  isAdminAutoCheck,
   isProfileAutoCheck,
   handleIdRead,
   handleRegistrationRead,
@@ -558,4 +560,32 @@ Deno.test("readIdFull: words beside the photo on an address line end the line, n
   // A line that starts with them still ends the address.
   const plain = ["720805-01-5011", "L SALLEHIN BIN MISRO", "BLOK F-13-20", "WARGANEGARA", "ISLAM LELAKI", "X"].join("\n");
   assertEquals(readIdFull(plain).address, "BLOK F-13-20");
+});
+
+Deno.test("admin ID check: an admin who edits Documents or Partners runs it now", async () => {
+  const calls: string[] = [];
+  const deps = (can: boolean | null) => ({
+    canRun: () => Promise.resolve(can),
+    read: () => {
+      calls.push("read");
+      return Promise.resolve({ state: "read", ic: "780908-07-5695" });
+    },
+    apply: (_: string, r: Record<string, unknown>) => {
+      calls.push(`apply ${r.ic}`);
+      return Promise.resolve({ verified: true, reasons: [] });
+    },
+  });
+  const id = "00000000-0000-0000-0000-0000000468a1";
+  assertEquals((await handleAdminAutoCheck({ profile_id: id }, null, deps(true))).status, 401);
+  assertEquals((await handleAdminAutoCheck({ profile_id: id }, "Bearer x", deps(false))).status, 403);
+  assertEquals((await handleAdminAutoCheck({ profile_id: id }, "Bearer x", deps(null))).status, 403);
+  assertEquals(calls, [], "nothing is read for someone who may not");
+  const ok = await handleAdminAutoCheck({ profile_id: id }, "Bearer x", deps(true));
+  assertEquals(ok.status, 200);
+  assertEquals(ok.body, { state: "read", verified: true, reasons: [] });
+  assertEquals(calls, ["read", "apply 780908-07-5695"]);
+  assertEquals((await handleAdminAutoCheck({ profile_id: "x" }, "Bearer x", deps(true))).status, 400);
+  assert(isAdminAutoCheck({ profile_id: id, run: "auto_check" }));
+  assert(!isAdminAutoCheck({ profile_id: id }), "the plain admin read is not the check");
+  assert(!isProfileAutoCheck({ profile_id: id, run: "auto_check" }), "nor the database's");
 });

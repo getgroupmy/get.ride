@@ -660,6 +660,44 @@ export async function handleProfileAutoCheck(
 ): Promise<Result> {
   const s = (secret ?? "").trim();
   if (!s || !(await deps.webhookSecretOk(s))) return { status: 403, body: { error: "not_authorized" } };
+  return runProfileAutoCheck(input.profile_id, deps);
+}
+
+// ---- The same check, run by an admin (partner review, 0468) --------------------------------------
+// "Run ID check" on a partner's Review application: POST { profile_id,
+// run: "auto_check" } with an admin session that may edit the Documents or
+// Partners pages. The card is read and decided exactly as the sign-up
+// auto-check does, and the answer comes back at once ({ verified, reasons,
+// ... }); a verified ID approves the identity lines by itself (0464).
+
+export interface AdminAutoCheckDeps {
+  /** Whether the session may run it (edits Documents or Partners). */
+  canRun(authorization: string | null): Promise<boolean | null>;
+  read(profileId: string): Promise<Record<string, unknown>>;
+  apply(profileId: string, read: Record<string, unknown>): Promise<Record<string, unknown>>;
+}
+
+/** Whether [input] is an admin asking to run a profile's ID check now. */
+export function isAdminAutoCheck(input: unknown): input is { profile_id: string; run: "auto_check" } {
+  const o = input as { profile_id?: unknown; run?: unknown } | null;
+  return typeof o?.profile_id === "string" && o.run === "auto_check";
+}
+
+export async function handleAdminAutoCheck(
+  input: { profile_id: string },
+  authorization: string | null,
+  deps: AdminAutoCheckDeps,
+): Promise<Result> {
+  if (!authorization) return { status: 401, body: { error: "not_signed_in" } };
+  if ((await deps.canRun(authorization)) !== true) return { status: 403, body: { error: "not_authorized" } };
+  return runProfileAutoCheck(input.profile_id, deps);
+}
+
+async function runProfileAutoCheck(
+  profileId: string,
+  deps: Pick<ProfileAutoCheckDeps, "read" | "apply">,
+): Promise<Result> {
+  const input = { profile_id: profileId };
   if (!/^[0-9a-f-]{36}$/i.test(input.profile_id)) return { status: 400, body: { error: "bad_request" } };
   try {
     const read = await deps.read(input.profile_id);

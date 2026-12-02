@@ -227,6 +227,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:notice.mygig-demo', SurfaceKind.modal, 'Notice · Mygig demo', 'lib/src/features/mygig/mygig_new_screen.dart'),
   SurfaceEntry('modal:notice.notifications', SurfaceKind.modal, 'Notice · Notifications', 'lib/src/features/notifications/notifications_screen.dart'),
   SurfaceEntry('modal:notice.notifications-off', SurfaceKind.modal, 'Notice · Notifications off', 'lib/src/widgets/notifications_off_banner.dart'),
+  SurfaceEntry('modal:notice.partner-review-id-check', SurfaceKind.modal, 'Notice · Partner review id check', 'lib/src/admin/screens/people/partner_review_screen.dart'),
   SurfaceEntry('modal:notice.partner-trip', SurfaceKind.modal, 'Notice · Partner trip', 'lib/src/features/partner/partner_trip_screen.dart'),
   SurfaceEntry('modal:notice.permissions', SurfaceKind.modal, 'Notice · Permissions', 'lib/src/widgets/permissions_notice.dart'),
   SurfaceEntry('modal:notice.phone-rule', SurfaceKind.modal, 'Notice · Phone rule', 'lib/src/features/auth/phone_screen.dart'),
