@@ -179,7 +179,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     try {
       final config = await ref.read(riderIdGateConfigProvider.future);
       final profile = await ref.read(profileProvider.future);
-      return config.ruleForRider(currentCountry: profile?.currentCountry, nationality: profile?.nationality) ??
+      return config.ruleForRider(
+              currentCountry: profile?.currentCountry, nationality: profile?.nationality, phone: profile?.phone) ??
           RiderIdGateRule.standard;
     } catch (_) {
       return RiderIdGateRule.standard;
