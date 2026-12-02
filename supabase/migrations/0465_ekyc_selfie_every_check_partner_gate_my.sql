@@ -4,8 +4,8 @@
 --    only for a rider (purpose 'rider_gate'). A dispatch sign-in check
 --    (purpose 'first') copied the selfie into storage but nothing pointed at
 --    it. Now every check records its selfie: a rider's as before (Pending
---    Review, beside the ID), any other's as a record with no review status of
---    its own (the ID check beside it carries the decision, so the Sign-in
+--    Review, beside the ID), any other's as a profile selfie with no review
+--    status (the ID check beside it carries the decision, so the Sign-in
 --    checks queue is not doubled). A passed selfie is also the person's live
 --    selfie (live_selfie_url), which the document face checks compare against.
 -- 2. The partner registration identity gate (0442) is switched on for
@@ -91,13 +91,16 @@ begin
 
   -- The selfie is kept as its own check for every purpose (0465): a rider's
   -- waits for review beside the ID, as the rider flow does (0343); any
-  -- other's is a record only (no status), the ID check carrying the decision.
+  -- other's is kept as a profile selfie (no status: identity_checks allows a
+  -- check without one only as purpose 'profile'), the ID check carrying the
+  -- decision.
   if v_selfie is not null then
     insert into public.identity_checks (
       user_id, kind, purpose, file_url, liveness, liveness_detail, face_score, face_state, face_provider,
       face_checked_at, status, ekyc_verification, ekyc_status, ekyc_reasons)
     values (
-      s.user_id, 'selfie', s.purpose, v_selfie, v_live, case when v_live = 'passed' then 'turn' end,
+      s.user_id, 'selfie', case when s.purpose = 'rider_gate' then 'rider_gate' else 'profile' end,
+      v_selfie, v_live, case when v_live = 'passed' then 'turn' end,
       v_score, coalesce(v_face, 'not_checked'), 'ekyc', now(),
       case when s.purpose = 'rider_gate' then 'Pending Review' end,
       s.verification_id, v_status, v_reasons);

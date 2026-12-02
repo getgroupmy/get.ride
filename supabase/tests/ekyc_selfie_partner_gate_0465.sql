@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Regression test for migration 0465:
---   * a dispatch ('first') GET.eKYC check keeps its selfie as a selfie check
---     with no review status of its own (the ID check carries the decision);
+--   * a dispatch ('first') GET.eKYC check keeps its selfie as a profile selfie
+--     with no review status (the ID check carries the decision);
 --   * a rider's selfie still waits for review beside the ID;
 --   * the partner identity gate is on for Malaysia.
 --
@@ -42,7 +42,7 @@ select public.ekyc_apply((select id from ids where k = 'staff'), jsonb_build_obj
   'face', jsonb_build_object('score', 93, 'state', 'match'), 'liveness', 'passed'));
 select pg_temp.check((select count(*) = 1 from public.identity_checks
                        where user_id = '00000000-0000-0000-0000-0000000465b1' and kind = 'selfie'
-                         and purpose = 'first' and status is null and liveness = 'passed'
+                         and purpose = 'profile' and status is null and liveness = 'passed'
                          and file_url = '00000000-0000-0000-0000-0000000465b1/signin/ekyc_selfie.jpg'),
   'the dispatch selfie is kept, with no review status of its own');
 select pg_temp.check((select status = 'Pending Review' from public.identity_checks
