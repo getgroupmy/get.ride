@@ -73,8 +73,9 @@ class DemoAccountCard extends ConsumerWidget {
     if (!await confirm(
       context,
       'Reset the demo account?',
-      'Every account on the demo number is retired now, as a deleted account is: its rides and history '
-          'stay, and anyone using it is signed out at their next step. The next sign-in starts a new account.',
+      'Every account on the demo number is erased now, with everything it made: its rides, partner record, '
+          'vehicles and wallet. Anyone using it is signed out at their next step. The next sign-in starts a new '
+          'account.',
       ok: 'Reset now',
     )) {
       return;
@@ -106,8 +107,9 @@ class DemoAccountCard extends ConsumerWidget {
               const SizedBox(height: 2),
               Text(
                 'On, +${s.phone} signs in with the code ${s.code} and no SMS, into a real account that can '
-                'do everything: sign up as a user, then register as a partner. It is reset every hour at :30, '
-                'and anyone using it is sent back to the sign-in screen at their next step. '
+                'do everything: sign up as a user, then register as a partner. Every hour at :30 it is erased '
+                'with everything it made (rides, partner record, vehicles, wallet), and anyone using it is sent '
+                'back to the sign-in screen at their next step. '
                 'Off, the number signs in like any other and nothing is reset.',
                 style: t.textTheme.bodySmall?.copyWith(color: muted),
               ),

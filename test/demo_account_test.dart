@@ -74,7 +74,7 @@ void main() {
     test('last reset line', () {
       String when(DateTime d) => '${d.hour}:${d.minute}';
       expect(demoLastResetLine(null, 0, when: when), 'Not reset yet.');
-      expect(demoLastResetLine(DateTime(2026, 12, 2, 9, 30), 1, when: when), contains('1 account retired'));
+      expect(demoLastResetLine(DateTime(2026, 12, 2, 9, 30), 1, when: when), contains('1 account erased'));
       expect(demoLastResetLine(DateTime(2026, 12, 2, 9, 30), 0, when: when), contains('nothing to reset'));
     });
   });
@@ -115,7 +115,7 @@ void main() {
       expect(find.text('Demo account'), findsOneWidget);
       expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('demo-account-on'))).value, isTrue);
       expect(find.textContaining('Next reset'), findsOneWidget);
-      expect(find.textContaining('2 accounts retired'), findsOneWidget);
+      expect(find.textContaining('2 accounts erased'), findsOneWidget);
       expect(find.byKey(const ValueKey('demo-account-reset')), findsOneWidget);
     });
 

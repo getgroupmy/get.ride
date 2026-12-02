@@ -55,8 +55,8 @@ String demoLastResetLine(DateTime? at, int accounts, {required String Function(D
   if (at == null) return 'Not reset yet.';
   final what = switch (accounts) {
     0 => 'nothing to reset',
-    1 => '1 account retired',
-    _ => '$accounts accounts retired',
+    1 => '1 account erased',
+    _ => '$accounts accounts erased',
   };
   return 'Last reset ${when(at.toLocal())} ($what).';
 }
