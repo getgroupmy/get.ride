@@ -6,6 +6,8 @@
 // Pure.
 library;
 
+import 'partner_id_gate.dart' show gateCountryKey, partnerGateCountry;
+
 /// One country's rule (or the 'master' default).
 class RiderIdGateRule {
   const RiderIdGateRule({
@@ -109,11 +111,18 @@ class RiderIdGateConfig {
   RiderIdGateRule? ruleFor(String? country) =>
       (country != null ? rules[country] : null) ?? rules['master'];
 
-  /// The rule for a rider, matched exactly as the server does
-  /// (rider_id_gate_block): where they are now first, then their nationality,
-  /// then the master default, else none.
-  RiderIdGateRule? ruleForRider({String? currentCountry, String? nationality}) =>
-      _exact(currentCountry) ?? _exact(nationality) ?? rules['master'];
+  /// The rule for a rider, matched as the server does (rider_id_gate_block,
+  /// 0470): where they are now; their nationality as written, then read as
+  /// its country (Malaysian / MY / MYS is Malaysia); the country of their
+  /// [phone] number (+60 is Malaysia); then the master default, else none.
+  /// A rider with no country filled in used to get the master rule and skip a
+  /// country's ID check.
+  RiderIdGateRule? ruleForRider({String? currentCountry, String? nationality, String? phone}) =>
+      _exact(currentCountry) ??
+      _exact(nationality) ??
+      _exact(gateCountryKey(nationality, rules.keys)) ??
+      _exact(partnerGateCountry(phone: phone)) ??
+      rules['master'];
 
   RiderIdGateRule? _exact(String? country) {
     final key = country?.trim() ?? '';
@@ -128,10 +137,11 @@ bool riderIdGateBlocks({
   required RiderIdGateConfig config,
   required String? country,
   String? currentCountry,
+  String? phone,
   required int priorBookings,
   required bool verified,
 }) {
-  final rule = config.ruleForRider(currentCountry: currentCountry, nationality: country);
+  final rule = config.ruleForRider(currentCountry: currentCountry, nationality: country, phone: phone);
   if (rule == null || !rule.require || verified) return false;
   return priorBookings >= (rule.nthBooking - 1);
 }

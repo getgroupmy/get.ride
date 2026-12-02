@@ -44,11 +44,13 @@ Future<bool> ensureRiderIdVerified(BuildContext context, WidgetRef ref) async {
       config: config,
       currentCountry: profile?.currentCountry,
       country: profile?.nationality,
+      phone: profile?.phone,
       priorBookings: profile?.totalRides ?? 0,
       verified: profile?.isIdVerified ?? false,
     );
     if (!blocked) return true;
-    rule = config.ruleForRider(currentCountry: profile?.currentCountry, nationality: profile?.nationality) ??
+    rule = config.ruleForRider(
+            currentCountry: profile?.currentCountry, nationality: profile?.nationality, phone: profile?.phone) ??
         RiderIdGateRule.standard;
   } catch (_) {
     // The rule or profile is unreadable (a transient error, a test without

@@ -79,6 +79,22 @@ void main() {
     test('a blank current country is ignored', () {
       expect(cfg.ruleForRider(currentCountry: '  ', nationality: 'Malaysia')?.require, isTrue);
     });
+
+    test('a nationality is read as its country (0470)', () {
+      expect(cfg.ruleForRider(nationality: 'Malaysian')?.require, isTrue);
+      expect(cfg.ruleForRider(nationality: 'MYS')?.require, isTrue);
+    });
+
+    test('no country filled in: the phone number\'s country, not the master rule (0470)', () {
+      expect(cfg.ruleForRider(phone: '+60123456789')?.require, isTrue);
+      expect(cfg.ruleForRider(phone: '60123456789')?.require, isTrue, reason: 'stored without the +');
+      expect(cfg.ruleForRider(phone: '+6591234567')?.require, isFalse, reason: 'Singapore has no rule: master');
+      expect(cfg.ruleForRider()?.require, isFalse);
+      expect(
+          riderIdGateBlocks(config: cfg, country: null, phone: '+60123456789', priorBookings: 0, verified: false),
+          isTrue,
+          reason: 'the demo account booked with no ID check');
+    });
   });
 
   group('riderIdGateBlocks uses current country first', () {
