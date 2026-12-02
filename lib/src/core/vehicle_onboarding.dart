@@ -234,6 +234,13 @@ bool vehicleAgeDocApplies(Map<String, dynamic> values, int? vehicleYear, {DateTi
 /// partner's types and service area. [vehicleYear] (year of manufacture)
 /// drops documents whose age floor the car has not reached; null keeps every
 /// document (the car's age is not yet known).
+/// Whether a Required Documents entry is the Vehicle Ownership Certificate
+/// (readAs 'voc', migration 0388): the vehicle grant itself (0462).
+bool isVocDocument(Map<String, dynamic> values) => values['readAs'] == 'voc';
+
+/// The vehicle documents a driver uploads. With the grant already uploaded
+/// ([grantUploaded]) the VOC is not asked for again: they are one document,
+/// "VOC / Vehicle grant" (migration 0462).
 List<RequiredDoc> vehicleRequiredDocs({
   required Iterable<({String id, Map<String, dynamic> values})> requiredDocuments,
   required Set<String> vehicleTypeIds,
@@ -241,10 +248,14 @@ List<RequiredDoc> vehicleRequiredDocs({
   required ServiceArea area,
   int? vehicleYear,
   DateTime? now,
+  bool grantUploaded = false,
 }) =>
     resolveRequiredDocs(
       requiredDocuments.where(
-        (e) => isVehicleDocument(e.values, vehicleTypeIds) && vehicleAgeDocApplies(e.values, vehicleYear, now: now),
+        (e) =>
+            isVehicleDocument(e.values, vehicleTypeIds) &&
+            vehicleAgeDocApplies(e.values, vehicleYear, now: now) &&
+            !(grantUploaded && isVocDocument(e.values)),
       ),
       partnerTypeNames: partnerTypes,
       countries: area.countries,

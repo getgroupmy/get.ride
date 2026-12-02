@@ -512,6 +512,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
         partnerTypes: parseStringList(s.partner['partner_types']),
         area: ServiceArea.fromRow(s.partner),
         vehicleYear: int.tryParse(RegExp(r'\d{4}').firstMatch('${_vehicle?['year'] ?? ''}')?.group(0) ?? ''),
+        grantUploaded: '${_vehicle?['grant_front_url'] ?? ''}'.trim().isNotEmpty,
       );
 
   // ---- Layout ----------------------------------------------------------------

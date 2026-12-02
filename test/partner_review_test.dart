@@ -269,6 +269,25 @@ void main() {
       expect(lines.firstWhere((l) => l.key == 'vehicle.engine_cc').value, '1300 cc');
     });
 
+    test('the grant is the VOC: one line, and its filed copy is not listed again (0462)', () {
+      final vehicle = {..._vehicle, 'grant_front_url': 'https://x.test/grant.jpg'};
+      final lines = applicationReviewLines(
+        profile: _profile,
+        partner: _partner(),
+        vehicle: vehicle,
+        providerDocs: _providerDocs,
+        vehicleDocs: [
+          ..._vehicleDocs,
+          {'id': 'd9', 'doc_id': 'rdvoc', 'doc_name': 'VOC / Vehicle grant', 'file_url': 'https://x.test/grant.jpg',
+           'status': 'Approved', 'uploaded_at': '2026-10-03T00:00:00Z'},
+        ],
+        serviceStatuses: _statuses,
+      );
+      expect(lines.firstWhere((l) => l.key == 'vehicle.grant').label, 'VOC / Vehicle grant');
+      expect(lines.map((l) => l.key), isNot(contains('doc:vehicle:rdvoc')));
+      expect(isGrantFiledAsVoc({'file_url': 'https://x.test/other.jpg'}, vehicle), isFalse);
+    });
+
     test('a vehicle owned by someone else needs the authorisation letter; a mismatched ID is flagged', () {
       final lines = applicationReviewLines(
         profile: {..._profile, 'id_mismatch': true, 'id_number_typed': '1', 'id_number_read': '2'},
