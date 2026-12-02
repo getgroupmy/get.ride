@@ -248,6 +248,27 @@ void main() {
           area: area,
         );
 
+    test('with the grant uploaded the VOC is not asked for again (0462)', () {
+      final ids = vehicleRequiredDocs(
+        requiredDocuments: [optional, voc],
+        vehicleTypeIds: const {vehicleType},
+        partnerTypes: const ['Teksi'],
+        area: area,
+        grantUploaded: true,
+      ).map((d) => d.id);
+      expect(ids, ['brochure']);
+      expect(compulsoryDocsComplete(
+        vehicleRequiredDocs(
+          requiredDocuments: [optional, voc],
+          vehicleTypeIds: const {vehicleType},
+          partnerTypes: const ['Teksi'],
+          area: area,
+          grantUploaded: true,
+        ),
+        const {},
+      ), isTrue);
+    });
+
     test('the VOC is a compulsory vehicle document everywhere', () {
       final vocDoc = docs().firstWhere((d) => d.id == 'voc');
       expect(vocDoc.name, 'Vehicle Ownership Certificate');

@@ -1438,7 +1438,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
           Card(
             child: ListTile(
               leading: const Icon(Icons.description_outlined),
-              title: const Text('Vehicle grant'),
+              title: const Text('VOC / Vehicle grant'),
               subtitle: const Text("Saved to this vehicle's record"),
               trailing: TextButton(
                 key: const ValueKey('grant-replace'),

@@ -219,6 +219,17 @@ String? _url(Object? v) {
 }
 
 /// The newest row of each document (by `doc_id`), in name order.
+/// The grant and the Vehicle Ownership Certificate are one document (0462).
+const vocGrantLabel = 'VOC / Vehicle grant';
+
+/// Whether vehicle document [d] is the vehicle's grant filed as its VOC when
+/// the grant line was approved (0462): the same photo, already reviewed on the
+/// "VOC / Vehicle grant" line, so it is not listed a second time.
+bool isGrantFiledAsVoc(Map<String, dynamic> d, Map<String, dynamic>? vehicle) {
+  final grant = _text(vehicle?['grant_front_url']);
+  return grant != null && _text(d['file_url']) == grant;
+}
+
 List<Map<String, dynamic>> _newestDocs(Iterable<Map<String, dynamic>> rows) {
   final byDoc = <String, Map<String, dynamic>>{};
   for (final r in rows) {
@@ -392,7 +403,7 @@ List<ReviewLine> applicationReviewLines({
       ReviewLine(
         key: 'vehicle.grant',
         group: ReviewGroup.vehicle,
-        label: 'Vehicle grant',
+        label: vocGrantLabel,
         files: [?_url(vehicle['grant_front_url']), ?_url(vehicle['grant_back_url'])],
         value: _url(vehicle['grant_front_url']) == null ? 'Not added' : null,
       ),
@@ -457,7 +468,8 @@ List<ReviewLine> applicationReviewLines({
       );
 
   lines.addAll([
-    for (final d in _newestDocs(vehicleDocs.where((d) => _text(d['permit_type_id']) == null)))
+    for (final d in _newestDocs(vehicleDocs.where(
+        (d) => _text(d['permit_type_id']) == null && !isGrantFiledAsVoc(d, vehicle))))
       doc('vehicle', ReviewGroup.vehicleDocs, d),
     for (final d in _newestDocs(providerDocs)) doc('provider', ReviewGroup.serviceDocs, d),
   ]);
