@@ -34,9 +34,33 @@ class PartnerIdGateConfig {
   /// (their first service country, else their nationality): the country's own
   /// rule, else the master default, else false.
   bool requiredIn(String? country) {
-    final key = country?.trim() ?? '';
-    return (key.isEmpty ? null : require[key]) ?? require['master'] ?? false;
+    final key = gateCountryKey(country, require.keys);
+    return (key == null ? null : require[key]) ?? require['master'] ?? false;
   }
+}
+
+/// Nationality spellings a profile holds for a country, mapped to the
+/// country's name as the rules are keyed ("Malaysian", "MY", "MYS" →
+/// Malaysia). At the identity step the gate is read for the nationality.
+const _countryAliases = {
+  'MALAYSIAN': 'MALAYSIA',
+  'MY': 'MALAYSIA',
+  'MYS': 'MALAYSIA',
+};
+
+/// The key among [keys] that [country] names, ignoring case and spacing and
+/// reading a nationality as its country; null when none matches.
+String? gateCountryKey(String? country, Iterable<String> keys) {
+  String norm(String s) => s.trim().toUpperCase().replaceAll(RegExp(r'\s+'), ' ');
+  final raw = norm(country ?? '');
+  if (raw.isEmpty) return null;
+  final want = _countryAliases[raw] ?? raw;
+  for (final k in keys) {
+    if (k == 'master') continue;
+    final n = norm(k);
+    if (n == raw || n == want || (_countryAliases[n] ?? n) == want) return k;
+  }
+  return null;
 }
 
 /// Whether an ID establishes citizenship: only a citizen's national ID card

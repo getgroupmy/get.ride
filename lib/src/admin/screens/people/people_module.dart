@@ -13,6 +13,7 @@ import 'partner_screens.dart';
 import 'user_screens.dart';
 import 'vehicle_permits_screen.dart';
 import 'vehicle_screens.dart';
+import 'vehicle_review_screen.dart';
 
 String _id(GoRouterState s) => s.uri.queryParameters['id'] ?? '';
 
@@ -30,6 +31,7 @@ final peopleRoutes = <RouteBase>[
   GoRoute(path: '/admin/m/team-changes', builder: (_, _) => const TeamChangesScreen()),
   GoRoute(path: '/admin/m/vehicle-add', builder: (_, _) => const VehicleAddScreen()),
   GoRoute(path: '/admin/m/vehicle-edit', builder: (_, s) => VehicleEditScreen(id: _id(s))),
+  GoRoute(path: '/admin/m/vehicle-review', builder: (_, s) => VehicleReviewScreen(id: _id(s))),
   GoRoute(
     path: '/admin/m/vehicle-permits',
     builder: (_, s) => VehiclePermitsScreen(initialCountry: s.uri.queryParameters['country']),
@@ -139,6 +141,15 @@ const peopleEntries = <AdminScreenEntry>[
     path: '/admin/m/vehicle-edit',
     pages: ['admin-vehicle-edit'],
     icon: Icons.car_repair_outlined,
+    listed: false,
+  ),
+  AdminScreenEntry(
+    section: 'People',
+    title: 'Review vehicle',
+    subtitle: 'A vehicle with no partner application: its documents, then the vehicle',
+    path: '/admin/m/vehicle-review',
+    pages: [VehicleReviewScreen.page],
+    icon: Icons.rule,
     listed: false,
   ),
 ];

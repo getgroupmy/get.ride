@@ -14,6 +14,7 @@ import 'people_logic.dart';
 import 'people_widgets.dart';
 import 'vehicle_drivers.dart';
 import 'vehicle_permits_screen.dart' show VehiclePermitsSection;
+import 'vehicle_review_screen.dart' show openVehicleDocumentReview;
 import 'vehicle_service_checks.dart';
 import '../geo/geo_data.dart' show regionVehicleTypesProvider;
 import '../geo/geo_logic.dart' show ServiceOption;
@@ -23,37 +24,71 @@ import '../../../core/vehicle_onboarding.dart' show vehicleAgeDocApplies;
 import '../../../widgets/page_style_host.dart';
 
 /// Whether a vehicle may be approved (Expo `runApprovalDocCheck`): only
-/// once every one of its documents is approved. Otherwise says why, offers
-/// the vehicle documents review queue, and answers false. When the
-/// documents can't be read it falls back to the "Documents complete" flag.
-/// Both the vehicle form and the vehicle list's status picker ask this.
+/// once every one of its documents (the newest upload of each) is approved.
+/// Otherwise says why, lists each document still waiting, offers Review
+/// documents ([onReview]: the vehicle's partner application or its own review
+/// page, openVehicleDocumentReview), and answers false. When the documents
+/// can't be read it falls back to the "Documents complete" flag. Both the
+/// vehicle form and the vehicle list's status picker ask this.
 Future<bool> confirmVehicleApprovable(
   BuildContext context, {
   required Future<List<Map<String, dynamic>>> Function() documents,
   required String plate,
   required bool documentsOk,
+  Future<void> Function()? onReview,
 }) async {
   List<Map<String, dynamic>>? docs;
   try {
-    docs = await documents();
+    docs = newestVehicleDocs(await documents());
   } catch (_) {}
   if (!context.mounted) return false;
   final check = docs == null ? null : vehicleDocsCheck(docs);
   final msg = check?.blockMessage(plate) ??
       (check == null && !documentsOk ? '$plate has documents that still need review. Approve them first.' : null);
   if (msg == null) return true;
+  final waiting = docs == null ? const <({String name, String status})>[] : vehicleDocsAwaiting(docs);
   final review = await showAppDialog<bool>(id: 'vehicle.confirm-vehicle-approvable',
     context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(check != null && !check.hasAny ? 'No documents uploaded' : 'Documents not fully approved'),
-      content: Text(msg),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Review documents')),
-      ],
-    ),
+    builder: (ctx) {
+      final t = Theme.of(ctx);
+      return AlertDialog(
+        title: Text(check != null && !check.hasAny ? 'No documents uploaded' : 'Documents not fully approved'),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(msg),
+            if (waiting.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text('Waiting for approval', style: t.textTheme.titleSmall),
+              const SizedBox(height: 4),
+              for (final (i, w) in waiting.indexed)
+                Padding(
+                  key: ValueKey('vehicle-awaiting-$i'),
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(children: [
+                    Icon(Icons.description_outlined, size: 18, color: mutedTextColor(t)),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(w.name)),
+                    const SizedBox(width: 8),
+                    Text(w.status, style: TextStyle(color: docStatusColor(w.status), fontWeight: FontWeight.w600)),
+                  ]),
+                ),
+            ],
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Review documents')),
+        ],
+      );
+    },
   );
-  if (review == true && context.mounted) context.go('/admin/documents?kind=vehicle');
+  if (review == true && context.mounted) {
+    if (onReview != null) {
+      await onReview();
+    } else {
+      context.go('/admin/documents?kind=vehicle');
+    }
+  }
   return false;
 }
 
@@ -165,6 +200,8 @@ class _VehicleFormState extends ConsumerState<_VehicleForm> {
         documents: () => repo.vehicleDocuments(r!['id'] as String),
         plate: _s('plate'),
         documentsOk: _docsOk,
+        onReview: () => openVehicleDocumentReview(context, ref,
+            vehicleId: r!['id'] as String, ownerPartnerId: r!['owner_partner_id'] as String?),
       );
       if (!allowed || !mounted) return;
     }
@@ -328,7 +365,7 @@ class _VehicleFormState extends ConsumerState<_VehicleForm> {
             ),
             if (_isEdit) ...[
               _VehiclePhotos(row: r!, enabled: canEdit),
-              _VehicleDocumentsList(vehicleId: r!['id'] as String),
+              _VehicleDocumentsList(vehicleId: r!['id'] as String, ownerPartnerId: r!['owner_partner_id'] as String?),
               VehicleDriversSection(vehicleId: r!['id'] as String, canEdit: canEdit),
               const SectionTitle('Status'),
               ChoiceChips(
@@ -434,8 +471,9 @@ final _vehicleDocsProvider = FutureProvider.autoDispose.family<List<Map<String, 
 });
 
 class _VehicleDocumentsList extends ConsumerWidget {
-  const _VehicleDocumentsList({required this.vehicleId});
+  const _VehicleDocumentsList({required this.vehicleId, this.ownerPartnerId});
   final String vehicleId;
+  final String? ownerPartnerId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -443,7 +481,9 @@ class _VehicleDocumentsList extends ConsumerWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SectionTitle('Uploaded documents',
           trailing: TextButton(
-              onPressed: () => context.go('/admin/documents?kind=vehicle'), child: const Text('Review documents'))),
+              onPressed: () => openVehicleDocumentReview(context, ref,
+                  vehicleId: vehicleId, ownerPartnerId: ownerPartnerId),
+              child: const Text('Review documents'))),
       value.when(
         skipLoadingOnReload: true,
         loading: () => const LoadingSkeleton(rows: 3),

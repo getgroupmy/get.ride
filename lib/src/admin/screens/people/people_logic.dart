@@ -688,6 +688,26 @@ DocsApprovalCheck vehicleDocsCheck(Iterable<Map<String, dynamic>> rows, {DateTim
       total: total, approved: approved, pending: pending, rejected: rejected, expired: expired, failed: failed);
 }
 
+/// A vehicle's documents, the newest upload of each kind (`doc_id`), in the
+/// order given (newest first, as `vehicleDocuments` reads them). A row with
+/// no `doc_id` is its own kind and is always kept.
+List<Map<String, dynamic>> newestVehicleDocs(Iterable<Map<String, dynamic>> rows) {
+  final seen = <String>{};
+  return [
+    for (final r in rows)
+      if ('${r['doc_id'] ?? ''}'.isEmpty || seen.add('${r['doc_id']}')) r,
+  ];
+}
+
+/// The documents standing between a vehicle and its approval: each one not
+/// approved (pending, rejected, expired, failed), newest upload of each kind,
+/// as name and the status shown.
+List<({String name, String status})> vehicleDocsAwaiting(Iterable<Map<String, dynamic>> rows, {DateTime? now}) => [
+      for (final r in rows)
+        if (docDisplayStatus(r, now: now) != 'Approved')
+          (name: '${r['doc_name'] ?? r['doc_id'] ?? 'Document'}', status: docDisplayStatus(r, now: now)),
+    ];
+
 class DocFlags {
   const DocFlags({
     this.requireStartDate = false,

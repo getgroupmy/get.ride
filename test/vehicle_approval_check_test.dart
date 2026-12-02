@@ -95,6 +95,10 @@ void main() {
           ),
           findsOneWidget,
         );
+        // Each document still waiting is listed with its status.
+        expect(find.text('Waiting for approval'), findsOneWidget);
+        expect(find.text('Pending Review'), findsOneWidget);
+        expect(find.text('Rejected'), findsOneWidget);
         await tester.tap(find.text('Cancel'));
         await tester.pumpAndSettle();
         expect(find.byType(AlertDialog), findsNothing);

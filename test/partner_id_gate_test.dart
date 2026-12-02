@@ -128,4 +128,14 @@ void main() {
       );
     });
   });
+
+  test('the Malaysia rule is read for a nationality however it is stored', () {
+    const config = PartnerIdGateConfig({'Malaysia': true});
+    for (final n in ['Malaysia', 'Malaysian', 'MALAYSIA', 'malaysia ', 'MY', 'MYS']) {
+      expect(config.requiredIn(n), isTrue, reason: n);
+    }
+    expect(config.requiredIn('Indonesian'), isFalse);
+    expect(config.requiredIn(null), isFalse);
+    expect(const PartnerIdGateConfig({'master': true}).requiredIn('Thai'), isTrue);
+  });
 }
