@@ -16,8 +16,10 @@ create or replace function pg_temp.check(p_ok boolean, p_what text) returns void
 begin if not coalesce(p_ok, false) then raise exception 'FAILED: %', p_what; end if; end $$;
 
 insert into auth.users (id) values
+  ('00000000-0000-0000-0000-0000000464a1'),  -- admin
   ('00000000-0000-0000-0000-0000000464b1'),
-  ('00000000-0000-0000-0000-0000000464b2')
+  ('00000000-0000-0000-0000-0000000464b2'),
+  ('00000000-0000-0000-0000-0000000464b3')   -- verified in an admin's session
 on conflict do nothing;
 insert into public.profiles (id) select id from auth.users
  where id::text like '00000000-0000-0000-0000-0000000464%'
@@ -31,8 +33,13 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
   ('00000000-0000-0000-0000-0000000464f1', '00000000-0000-0000-0000-0000000464b1', 'Test Driver', '+60100004641',
    'unapproved', '{Test0464 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}'),
   ('00000000-0000-0000-0000-0000000464f2', '00000000-0000-0000-0000-0000000464b2', 'Test Approved', '+60100004642',
-   'approved', '{Test0464 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}')
+   'approved', '{Test0464 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}'),
+  ('00000000-0000-0000-0000-0000000464f3', '00000000-0000-0000-0000-0000000464b3', 'Test Admin Verify', '+60100004643',
+   'unapproved', '{Test0464 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}')
 on conflict (id) do nothing;
+insert into public.admin_access (profile_id, page, access_level) values
+  ('00000000-0000-0000-0000-0000000464a1', 'admin-partners', 'edit')
+on conflict do nothing;
 
 -- The admin had rejected the address on the open application (not yet fixed).
 insert into public.partner_review_items (partner_id, item_key, item_group, label, state, note) values
@@ -59,5 +66,16 @@ select pg_temp.check((select seen_value is not distinct from public.partner_revi
 select pg_temp.check(not exists (select 1 from public.partner_review_items
                                   where partner_id = '00000000-0000-0000-0000-0000000464f2'),
   'an approved application is not touched');
+
+-- An admin's Verify runs this in their session: the ID photo needs no view first.
+select set_config('request.jwt.claims',
+  json_build_object('sub', '00000000-0000-0000-0000-0000000464a1', 'role', 'authenticated')::text, true);
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000464a1', true);
+update public.profiles set id_verified = 'Verified' where id = '00000000-0000-0000-0000-0000000464b3';
+select set_config('request.jwt.claims', '', true);
+select set_config('request.jwt.claim.sub', '', true);
+select pg_temp.check((select state = 'approved' from public.partner_review_items
+                       where partner_id = '00000000-0000-0000-0000-0000000464f3' and item_key = 'id.front'),
+  'verified in an admin''s session: the ID photo line is approved without a view');
 
 rollback;

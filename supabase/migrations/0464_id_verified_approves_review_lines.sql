@@ -14,6 +14,48 @@
 -- Open applications whose ID is already Verified are filled in once below.
 -- ============================================================================
 
+-- ---- The view-first guard lets this approval through ------------------------------------------
+-- As 0438, plus: the approval below (app.partner_review_auto = 'on', set only
+-- for its own inserts) is the ID's verification, not an admin deciding a line
+-- unseen, so it needs no view. An admin's Verify runs it in their session,
+-- where the guard would otherwise refuse the ID photo lines.
+create or replace function public.partner_review_items_viewed()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  me uuid := auth.uid();
+  since timestamptz;
+begin
+  if me is null or not public.caller_is_admin() then
+    return new;
+  end if;
+  if coalesce(current_setting('app.partner_review_auto', true), '') = 'on' then
+    return new;
+  end if;
+  if tg_op = 'UPDATE' and new.state is not distinct from old.state
+     and new.decided_at is not distinct from old.decided_at then
+    return new;
+  end if;
+  if public.partner_review_has_document(new.item_key)
+     and public.partner_review_has_file(public.partner_review_value(new.partner_id, new.item_key)) then
+    select max(at) into since from public.partner_review_log
+     where partner_id = new.partner_id and item_key = new.item_key and action = 'pending';
+    if not exists (
+      select 1 from public.partner_review_log
+       where partner_id = new.partner_id and item_key = new.item_key and action = 'viewed'
+         and actor_id = me and at > coalesce(since, '-infinity'::timestamptz)
+    ) then
+      raise exception 'REVIEW_VIEW_FIRST' using errcode = '22023',
+        hint = 'Open the document first: it is decided only once you have viewed it.';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
 create or replace function public.partner_review_approve_id_lines(p_partner uuid)
 returns integer
 language plpgsql
@@ -37,6 +79,7 @@ begin
   if not found or pr.id_verified::text is distinct from 'Verified' then
     return 0;
   end if;
+  perform set_config('app.partner_review_auto', 'on', true);
   for l in
     select * from (values
       ('details.name', 'details', 'Full name'),
@@ -62,6 +105,7 @@ begin
       n := n + 1;
     end if;
   end loop;
+  perform set_config('app.partner_review_auto', '', true);
   return n;
 end;
 $$;

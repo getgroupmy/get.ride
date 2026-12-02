@@ -19,7 +19,12 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true);
   perform set_config('request.jwt.claim.sub', p::text, true);
 end $$;
-grant execute on function pg_temp.check(boolean, text), pg_temp.as_user(uuid) to authenticated;
+create or replace function pg_temp.as_db() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', '', true);
+  perform set_config('request.jwt.claim.sub', '', true);
+end $$;
+grant execute on function pg_temp.check(boolean, text), pg_temp.as_user(uuid), pg_temp.as_db() to authenticated;
 
 insert into auth.users (id) values
   ('00000000-0000-0000-0000-0000000462a1'),  -- admin, EDIT on Partners
@@ -88,6 +93,7 @@ set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000462a1');
 select public.partner_review_approve('00000000-0000-0000-0000-0000000462f1');
 reset role;
+select pg_temp.as_db();
 select pg_temp.check((select status::text = 'approved' from public.vehicle where id = '00000000-0000-0000-0000-0000000462c1'),
   'the vehicle is approved with no override');
 select pg_temp.check(not exists (select 1 from public.partner_rule_overrides
