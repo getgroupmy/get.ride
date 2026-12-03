@@ -26,6 +26,7 @@ import {
   ekycServer,
   ekycWebhookSecrets,
   FINAL,
+  livenessDiagnostics,
   portraitPassed,
   type MyKadFields,
   webhookSignatureValid,
@@ -129,6 +130,18 @@ Deno.serve(async (req) => {
     if (!res.ok) throw new Error(`result: HTTP ${res.status}`);
     const v = await res.json() as Record<string, unknown>;
     if (!FINAL.has(String(v.status))) return reply({ ignored: "not decided" });
+
+    // The liveness numbers (0473), kept on the session and logged, so a failed
+    // liveness can be tuned at GET.eKYC without the console. Numbers and short
+    // codes only. Best effort: never stops the check being recorded.
+    try {
+      const diagnostics = livenessDiagnostics(v);
+      console.log("ekyc-webhook: liveness", vid, JSON.stringify(diagnostics));
+      const { error: de } = await db.from("ekyc_sessions").update({ diagnostics }).eq("id", session.id);
+      if (de) console.log("ekyc-webhook: diagnostics:", vid, de.message.slice(0, 200));
+    } catch (e) {
+      console.log("ekyc-webhook: diagnostics:", vid, String(e instanceof Error ? e.message : e).slice(0, 200));
+    }
 
     // Copy the photos into the person's own folder, where admins' review
     // screens and the profile already look.
