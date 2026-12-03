@@ -64,6 +64,7 @@ void main() {
     bool testOverride = false,
     Future<void> Function()? onOverride,
     List<(List<IdReadFix>, String?)>? reports,
+    List<String>? addresses,
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
@@ -85,7 +86,7 @@ void main() {
                 reports?.add((fixes, note));
                 if (fail != null) throw fail;
                 return taken;
-              }, onOverride: onOverride),
+              }, onOverride: onOverride, saveCurrentAddress: addresses == null ? null : (a) async => addresses.add(a)),
             ),
             child: const Text('go'),
           ),
@@ -162,6 +163,22 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('id-read-ok')));
       await tester.pumpAndSettle();
       expect(results, [IdReadAnswer.confirmed]);
+    });
+
+    testWidgets('a current address goes beside the ID address, never over it', (tester) async {
+      final results = <IdReadAnswer?>[];
+      final addresses = <String>[];
+      await open(tester, results, read: approved, addresses: addresses);
+      await tester.tap(find.byKey(const ValueKey('id-read-current-address-button')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('current-address-field')), 'NO 9, JALAN BARU, KL');
+      await tester.tap(find.byKey(const ValueKey('current-address-save')));
+      await tester.pumpAndSettle();
+      expect(addresses, ['NO 9, JALAN BARU, KL']);
+      expect(find.textContaining('NO 25, JALAN ECO MAJESTIC'), findsOneWidget, reason: 'the ID address stays');
+      expect(find.byKey(const ValueKey('id-read-current-address')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 15));
+      expect(results, isEmpty, reason: 'adding it stopped the countdown');
     });
 
     testWidgets("Something's wrong stops the countdown and reports", (tester) async {

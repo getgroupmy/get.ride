@@ -520,6 +520,13 @@ class Profile {
   String? get currentCountry => raw['current_country'] as String?;
   String? get idNumber => raw['ic'] as String?;
   String? get address => raw['address'] as String?;
+
+  /// The [address] came from the person's ID (0477): they can't change it,
+  /// only add where they live now as [currentAddress].
+  bool get addressFromId => raw['address_from_id'] == true;
+
+  /// Where the person lives now, when not at the ID's address (0477).
+  String? get currentAddress => raw['current_address'] as String?;
   String? get idImage => raw['id_image'] as String?;
 
   /// Date of birth, as stored (yyyy-mm-dd); read from the ID at verification.

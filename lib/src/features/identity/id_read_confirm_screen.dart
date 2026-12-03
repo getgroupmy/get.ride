@@ -23,6 +23,7 @@ import '../../widgets/common.dart' show ResponsiveCenter, showError;
 import '../../widgets/busy.dart';
 import '../../widgets/date_boxes.dart';
 import '../../widgets/page_style_host.dart';
+import '../profile/current_address.dart';
 
 /// How the person answered.
 enum IdReadAnswer {
@@ -59,12 +60,20 @@ const idReadVerifiedSeconds = 10;
 /// [onOverride] clears the test data of a test check's duplicate
 /// ([IdCheckRead.testOverride], 0476); it throws when refused.
 Future<IdReadAnswer?> showIdReadConfirm(BuildContext context, IdCheckRead read, IdReadAnswerFn answer,
-        {required IdReadReportFn report, Future<void> Function()? onOverride}) =>
+        {required IdReadReportFn report,
+        Future<void> Function()? onOverride,
+        Future<void> Function(String address)? saveCurrentAddress}) =>
     Navigator.of(context).push<IdReadAnswer>(
       AppPageRoute(
         id: 'identity.id-read-confirm',
         fullscreenDialog: true,
-        builder: (_) => IdReadConfirmScreen(read: read, answer: answer, report: report, onOverride: onOverride),
+        builder: (_) => IdReadConfirmScreen(
+          read: read,
+          answer: answer,
+          report: report,
+          onOverride: onOverride,
+          saveCurrentAddress: saveCurrentAddress,
+        ),
       ),
     );
 
@@ -90,12 +99,16 @@ class IdReadConfirmScreen extends StatefulWidget {
     required this.answer,
     required this.report,
     this.onOverride,
+    this.saveCurrentAddress,
   });
 
   final IdCheckRead read;
   final IdReadAnswerFn answer;
   final IdReadReportFn report;
   final Future<void> Function()? onOverride;
+
+  /// Saves where the person lives now, beside the ID's address (0477).
+  final Future<void> Function(String address)? saveCurrentAddress;
 
   @override
   State<IdReadConfirmScreen> createState() => _IdReadConfirmScreenState();
@@ -200,6 +213,42 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     if (duplicate) return setState(() => _duplicate = true);
     _close(confirm ? IdReadAnswer.confirmed : IdReadAnswer.wrong);
   }
+
+  /// The address on the ID stays; where they live now goes beside it (0477).
+  String? _currentAddress;
+
+  Future<void> _addCurrentAddress() async {
+    _stopCountdown();
+    final v = await askCurrentAddress(context, current: _currentAddress);
+    if (v == null || !mounted) return;
+    try {
+      await widget.saveCurrentAddress!(v);
+    } catch (e) {
+      if (mounted) showError(context, e);
+      return;
+    }
+    if (mounted) setState(() => _currentAddress = v.isEmpty ? null : v);
+  }
+
+  /// "Live somewhere else?": shown under the details when the ID has an address.
+  List<Widget> _currentAddressRow(TextStyle? muted) => [
+    if (widget.saveCurrentAddress != null && (widget.read.address ?? '').isNotEmpty) ...[
+      if (_currentAddress != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text('Current address: $_currentAddress', key: const ValueKey('id-read-current-address'), style: muted),
+        ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          key: const ValueKey('id-read-current-address-button'),
+          icon: const Icon(Icons.add_location_alt_outlined),
+          label: Text(_currentAddress == null ? 'Live somewhere else? Add current address' : 'Change current address'),
+          onPressed: _addCurrentAddress,
+        ),
+      ),
+    ],
+  ];
 
   /// Something's wrong: which lines, what they should be, and a note.
   Future<void> _wrong() async {
@@ -314,6 +363,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     Text('We saved these details from your ID to your profile.', textAlign: TextAlign.center, style: muted),
     const SizedBox(height: 16),
     _details(muted),
+    ..._currentAddressRow(muted),
     const SizedBox(height: 8),
     Text(
       "If something isn't right, tell us. Your details stay saved and you stay verified while our team checks "
@@ -339,6 +389,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     Text('We read these from your ID. Check each one before we save them to your profile.', style: muted),
     const SizedBox(height: 16),
     _details(muted),
+    ..._currentAddressRow(muted),
     const SizedBox(height: 8),
     Text(
       'Your ID is still checked by our team. Booking and driving open once it is approved, '

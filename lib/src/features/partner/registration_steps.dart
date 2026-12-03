@@ -334,6 +334,12 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
   /// The date of birth boxes, for their own message.
   final _dobBoxes = GlobalKey<DateBoxesFieldState>(debugLabel: 'details-dob');
   late final _address = TextEditingController(text: _t(_p['address']));
+
+  /// Where they live now, beside the ID's address (0477).
+  late final _currentAddress = TextEditingController(text: _t(_p['current_address']));
+
+  /// The address came from a verified ID (0477): shown, never changed here.
+  late final bool _addressFromId = _p['address_from_id'] == true;
   bool _reading = false;
 
   /// Null before reading; true when something was read.
@@ -347,7 +353,7 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
 
   @override
   void dispose() {
-    for (final c in [_nationality, _name, _dob, _address]) {
+    for (final c in [_nationality, _name, _dob, _address, _currentAddress]) {
       c.dispose();
     }
     super.dispose();
@@ -370,7 +376,7 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
       if (r.nationality != null && _nationality.text.isEmpty) _nationality.text = r.nationality!;
       if (r.name != null && _name.text.isEmpty) _name.text = r.name!;
       if (r.dateOfBirth != null && _dob.text.isEmpty) _dob.text = isoDate(r.dateOfBirth!);
-      if (r.address != null && _address.text.isEmpty) _address.text = r.address!;
+      if (r.address != null && _address.text.isEmpty && !_addressFromId) _address.text = r.address!;
       if (_dob.text.isEmpty && (_type == IdDocType.mykad || _type == IdDocType.mypr)) {
         final d = dobFromMyKad(_typed);
         if (d != null) _dob.text = isoDate(d);
@@ -441,7 +447,9 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
         'nationality': _nationality.text.trim().isEmpty ? null : _nationality.text.trim(),
         'id_name': _name.text.trim().toUpperCase(),
         'birth_date': isoDate(birth!),
-        'address': _address.text.trim(),
+        if (!_addressFromId) 'address': _address.text.trim(),
+        if (_currentAddress.text.trim() != _t(_p['current_address']).trim())
+          'current_address': _currentAddress.text.trim().isEmpty ? null : _currentAddress.text.trim(),
       });
       final s2 = s.copyWith(profile: profile);
       return s2.copyWith(partner: await repo.patchPartner(s2, withRegistrationStep(s2.partner, regStepDetails)));
@@ -554,7 +562,20 @@ class _DetailsStepState extends ConsumerState<DetailsStep> {
         isRequired: true,
       ),
       const SizedBox(height: 12),
-      RegField(controller: _address, label: 'Address (as on ID)', enabled: !busy, maxLines: 3),
+      RegField(
+        controller: _address,
+        label: _addressFromId ? 'Address (from your verified ID)' : 'Address (as on ID)',
+        enabled: !busy && !_addressFromId,
+        maxLines: 3,
+      ),
+      // Where they live now, when not at the ID's address (0477).
+      RegField(
+        key: const ValueKey('details-current-address'),
+        controller: _currentAddress,
+        label: 'Current address, if different (optional)',
+        enabled: !busy,
+        maxLines: 3,
+      ),
       Text(
         'The ID number, full name and date of birth are what the admin checks against the ID photo.'
         '${_type == IdDocType.mykad || _type == IdDocType.mypr ? ' For a ${_type!.label}, the date of birth must match the first six digits of the number.' : ''}'

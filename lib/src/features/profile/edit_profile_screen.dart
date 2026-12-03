@@ -40,6 +40,14 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   final _email = TextEditingController();
   final _idNumber = TextEditingController();
   final _address = TextEditingController();
+  final _currentAddress = TextEditingController();
+
+  /// The address came from the ID (0477): shown, never changed here.
+  bool _addressFromId = false;
+
+  /// The current address as loaded: sent only when it changed, so an app
+  /// without the column still saves.
+  String _loadedCurrentAddress = '';
   String _country = '';
   bool _loaded = false;
   bool _busy = false;
@@ -57,6 +65,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     _email.dispose();
     _idNumber.dispose();
     _address.dispose();
+    _currentAddress.dispose();
     super.dispose();
   }
 
@@ -76,8 +85,12 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       await ref.read(accountRepositoryProvider).updateProfile(
             name: locked ? null : _name.text.trim(),
             email: email.isEmpty ? null : email,
-            identity: identityPatch(country: _country, idNumber: _idNumber.text, address: _address.text)
-              ..removeWhere((k, _) => locked && k == 'ic'),
+            identity: {
+              ...identityPatch(country: _country, idNumber: _idNumber.text, address: _address.text)
+                ..removeWhere((k, _) => (locked && k == 'ic') || (_addressFromId && k == 'address')),
+              if (_currentAddress.text.trim() != _loadedCurrentAddress)
+                'current_address': _currentAddress.text.trim().isEmpty ? null : _currentAddress.text.trim(),
+            },
           );
       ref.invalidate(profileProvider);
       if (mounted) context.pop();
@@ -211,6 +224,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       _country = p.nationality ?? '';
       _idNumber.text = p.idNumber ?? '';
       _address.text = p.address ?? '';
+      _currentAddress.text = p.currentAddress ?? '';
+      _loadedCurrentAddress = _currentAddress.text.trim();
+      _addressFromId = p.addressFromId;
       _loaded = true;
     }
     final t = Theme.of(context);
@@ -372,10 +388,28 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             TextField(
               key: const ValueKey('profile-address'),
               controller: _address,
+              enabled: !_addressFromId,
               textInputAction: TextInputAction.newline,
               minLines: 2,
               maxLines: 4,
-              decoration: const InputDecoration(labelText: 'Address', hintText: 'As printed on your ID'),
+              decoration: InputDecoration(
+                labelText: 'Address',
+                hintText: 'As printed on your ID',
+                helperText: _addressFromId ? 'From your ID. If you live somewhere else, add it below.' : null,
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              key: const ValueKey('profile-current-address'),
+              controller: _currentAddress,
+              textInputAction: TextInputAction.newline,
+              minLines: 2,
+              maxLines: 4,
+              maxLength: 300,
+              decoration: const InputDecoration(
+                labelText: 'Current address (optional)',
+                hintText: 'Where you live now, if not the address on your ID',
+              ),
             ),
             const SizedBox(height: 24),
             BusyButton.filled(onPressed: _busy ? null : _save, child: const Text('Save')),

@@ -98,6 +98,10 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
             return duplicate;
           },
           onOverride: () => repo.testOverride(started.sessionId),
+          saveCurrentAddress: (address) async {
+            await ref.read(accountRepositoryProvider).setCurrentAddress(address);
+            ref.invalidate(profileProvider);
+          },
         );
         verified = verified || (read.verified && answered != IdReadAnswer.duplicate);
       }

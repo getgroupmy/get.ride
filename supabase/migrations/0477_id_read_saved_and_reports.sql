@@ -46,7 +46,53 @@
 --    erased), 429 (it has 20 reports), 422 (malformed) and 404 "verification
 --    not found"; so does 30 days of trying. Until GET.eKYC has the endpoint
 --    (404 "Not Found", 405), reports simply wait.
+--
+-- 6. The address on the ID is never overwritten by the person. Once an
+--    address came from an ID (profiles.address_from_id), the person cannot
+--    change profiles.address themselves (ADDRESS_FROM_ID); only a new ID
+--    reading or the admin can. Where they live now goes beside it, in
+--    profiles.current_address, which they add and change freely.
 -- ============================================================================
+
+-- ---- 0. The address from the ID, and where the person lives now ---------------------------------
+alter table public.profiles
+  add column if not exists address_from_id boolean not null default false,
+  add column if not exists current_address text;
+do $$
+begin
+  if not exists (select 1 from pg_constraint
+                  where conrelid = 'public.profiles'::regclass and conname = 'profiles_current_address_len') then
+    alter table public.profiles
+      add constraint profiles_current_address_len check (current_address is null or length(current_address) <= 300);
+  end if;
+end $$;
+
+-- The person's own update can't change an address that came from their ID,
+-- nor mark it as not from the ID. A new reading of an ID
+-- (identity_save_read, which says so for its own update) and the admin can.
+create or replace function public.profiles_id_address_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if coalesce(current_setting('app.id_address_write', true), '') = 'on'
+     or auth.uid() is null or auth.uid() <> old.id or public.caller_is_admin() then
+    return new;
+  end if;
+  new.address_from_id := old.address_from_id;
+  if old.address_from_id and new.address is distinct from old.address then
+    raise exception 'ADDRESS_FROM_ID' using errcode = '42501',
+      hint = 'Your address comes from your ID and can''t be changed. Add where you live now as your current address.';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists trg_profiles_id_address_guard on public.profiles;
+create trigger trg_profiles_id_address_guard
+  before update of address, address_from_id on public.profiles
+  for each row execute function public.profiles_id_address_guard();
 
 -- ---- 1. Saved from the ID --------------------------------------------------------------------------
 create or replace function public.identity_save_read(p_check uuid)
@@ -81,6 +127,7 @@ begin
       null;
     end;
   end if;
+  perform set_config('app.id_address_write', 'on', true);
   update public.profiles set
     name = coalesce(c.read_name, name),
     id_name = coalesce(c.read_name, id_name),
@@ -88,12 +135,14 @@ begin
     gender = coalesce(case when c.read_gender in ('male', 'female', 'other')
                            then c.read_gender::public.gender_type end, gender),
     address = coalesce(c.read_address, address),
+    address_from_id = address_from_id or c.read_address is not null,
     id_number_read = coalesce(v_no, id_number_read),
     id_expiry_date = coalesce(c.read_expiry, id_expiry_date),
     nationality = coalesce(nullif(btrim(coalesce(nationality, '')), ''),
                            case when c.read_nationality = 'MYS' then 'Malaysian' else c.read_nationality end)
    where id = c.user_id;
-  return found;
+  perform set_config('app.id_address_write', 'off', true);
+  return true;
 end;
 $$;
 revoke execute on function public.identity_save_read(uuid) from public, anon, authenticated;
@@ -404,7 +453,8 @@ begin
     'check', jsonb_build_object('id', c.id, 'status', c.status, 'doc_type', c.doc_type,
                                 'front', c.file_url, 'back', c.file_url_back, 'ekyc_verification', c.ekyc_verification),
     'profile', jsonb_build_object('name', p.name, 'id_number', p.ic, 'birth', p.birth_date, 'gender', p.gender,
-                                  'nationality', p.nationality, 'address', p.address, 'expiry', p.id_expiry_date));
+                                  'nationality', p.nationality, 'address', p.address, 'expiry', p.id_expiry_date,
+                                  'current_address', p.current_address));
 end;
 $$;
 revoke execute on function public.admin_identity_report(uuid) from public, anon;
@@ -474,7 +524,7 @@ begin
   end if;
   v := nullif(btrim(p_values->>'address'), '');
   if v is not null then
-    update public.profiles set address = left(v, 300) where id = r.user_id;
+    update public.profiles set address = left(v, 300), address_from_id = true where id = r.user_id;
     v_done := v_done || 'Address';
   end if;
   v := nullif(btrim(p_values->>'expiry'), '');

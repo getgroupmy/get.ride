@@ -309,6 +309,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:printer.delete', SurfaceKind.modal, 'Printer · Delete', 'lib/src/features/meter/printer_screen.dart'),
   SurfaceEntry('modal:printer.pick-ble-printer-2', SurfaceKind.modal, 'Printer · Ble printer', 'lib/src/features/meter/printer_screen.dart'),
   SurfaceEntry('modal:printer.pick-classic-printer-2', SurfaceKind.modal, 'Printer · Classic printer', 'lib/src/features/meter/printer_screen.dart'),
+  SurfaceEntry('modal:profile.current-address', SurfaceKind.modal, 'Profile · Current address', 'lib/src/features/profile/current_address.dart'),
   SurfaceEntry('modal:region-rules-editor.edit', SurfaceKind.modal, 'Region rules editor · Edit', 'lib/src/admin/screens/geo/region_rules_editor.dart'),
   SurfaceEntry('modal:region-scope.pick', SurfaceKind.modal, 'Region scope · Pick', 'lib/src/admin/widgets/region_scope_picker.dart'),
   SurfaceEntry('modal:review.demo-qr-pay', SurfaceKind.modal, 'Review · Demo qr pay', 'lib/src/features/store_review/demo_flows.dart'),
