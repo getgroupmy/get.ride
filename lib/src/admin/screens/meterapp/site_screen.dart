@@ -533,7 +533,7 @@ class _AdminSiteSettingsScreenState extends ConsumerState<AdminSiteSettingsScree
                 // Store review login (0333).
                 StoreReviewCard(canEdit: canEdit),
                 const SizedBox(height: 8),
-                // Demo account: +60 12-345 6789, code 123456, reset hourly (0466).
+                // Demo account: +60 12-345 6789, code 123456, reset every half hour (0466, 0474).
                 DemoAccountCard(canEdit: canEdit),
                 const SizedBox(height: 8),
                 // Passenger location check-ins when the app is closed (0333).

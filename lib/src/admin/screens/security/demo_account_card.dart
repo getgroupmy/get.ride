@@ -1,6 +1,6 @@
 // Admin › Settings › App Settings › Demo account (migration 0466): while on,
 // +60 12-345 6789 signs in with the code 123456 (no SMS) into a real account
-// that can do everything, reset every hour at :30 and from here.
+// that can do everything, reset every half hour (:00 and :30) and from here.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,7 +32,7 @@ class DemoAccountState {
   final int liveAccounts;
   final int signInsLastDay;
 
-  /// Whether the hourly reset can run (pg_cron on the database).
+  /// Whether the half-hourly reset can run (pg_cron on the database).
   final bool scheduled;
 
   factory DemoAccountState.fromJson(Object? json) {
@@ -107,9 +107,9 @@ class DemoAccountCard extends ConsumerWidget {
               const SizedBox(height: 2),
               Text(
                 'On, +${s.phone} signs in with the code ${s.code} and no SMS, into a real account that can '
-                'do everything: sign up as a user, then register as a partner. Every hour at :30 it is erased '
-                'with everything it made (rides, partner record, vehicles, wallet), and anyone using it is sent '
-                'back to the sign-in screen at their next step. '
+                'do everything: sign up as a user, then register as a partner. Every half hour, at :00 and :30, '
+                'it is erased with everything it made (rides, partner record, vehicles, wallet), and anyone '
+                'using it is sent back to the sign-in screen at their next step. '
                 'Off, the number signs in like any other and nothing is reset.',
                 style: t.textTheme.bodySmall?.copyWith(color: muted),
               ),
@@ -123,7 +123,7 @@ class DemoAccountCard extends ConsumerWidget {
                   s.enabled
                       ? (s.scheduled
                           ? 'Next reset ${formatTime(nextDemoReset(DateTime.now()))}'
-                          : 'The hourly reset needs pg_cron on the database: reset by hand below.')
+                          : 'The half-hourly reset needs pg_cron on the database: reset by hand below.')
                       : 'Nothing is reset while off.',
                 ),
               ),
