@@ -346,6 +346,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:sign-in-security.allow-devices', SurfaceKind.modal, 'Sign in security · Allow devices', 'lib/src/admin/screens/security/sign_in_security_card.dart'),
   SurfaceEntry('modal:sign-in-security.save', SurfaceKind.modal, 'Sign in security · Save', 'lib/src/admin/screens/security/sign_in_security_card.dart'),
   SurfaceEntry('modal:sign-in-security.sign-out-everywhere', SurfaceKind.modal, 'Sign in security · Sign out everywhere', 'lib/src/admin/screens/security/sign_in_security_card.dart'),
+  SurfaceEntry('modal:signup.id-later', SurfaceKind.modal, 'Signup · Id later', 'lib/src/features/auth/signup_photo_screen.dart'),
   SurfaceEntry('modal:site.edit', SurfaceKind.modal, 'Site · Edit', 'lib/src/admin/screens/meterapp/site_screen.dart'),
   SurfaceEntry('modal:site.publish-icon', SurfaceKind.modal, 'Site · Publish icon', 'lib/src/admin/screens/meterapp/site_screen.dart'),
   SurfaceEntry('modal:statements.edit', SurfaceKind.modal, 'Statements · Edit', 'lib/src/features/partner/statements_screen.dart'),

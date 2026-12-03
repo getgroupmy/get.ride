@@ -77,6 +77,7 @@ import 'partner_mode_picker.dart' show pendingPartnerModeProvider;
 import 'request_sheet.dart';
 import 'ride_extras_parts.dart';
 import 'partner_status_panel.dart';
+import 'partner_id_gate_flow.dart' show ensurePartnerIdBeforeStart;
 import 'scheduled_jobs_screen.dart' show PartnerUpcomingBookingCard;
 import 'city_to_city_driver_screen.dart' show PartnerCityToCityCard;
 import 'vehicle_picker.dart';
@@ -1307,13 +1308,18 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
               onRetry: () => ref.invalidate(partnerProvider),
               data: (p) {
                 void openOnboarding() => context.push('/drive/onboarding');
+                // A new partner verifies their identity first, and goes on
+                // once it is approved.
+                Future<void> getStarted() async {
+                  if (await ensurePartnerIdBeforeStart(context, ref) && context.mounted) openOnboarding();
+                }
                 if (p == null) {
                   return EmptyState(
                     icon: Icons.badge_outlined,
                     title: 'Become a GET.ride partner',
                     message: 'Earn by driving with GET.ride. Add your details and documents, and you can take jobs '
                         'here once an admin approves your account.',
-                    action: FilledButton(onPressed: openOnboarding, child: const Text('Get started')),
+                    action: FilledButton(onPressed: getStarted, child: const Text('Get started')),
                   );
                 }
                 if (!partnerCanDrive(p)) {

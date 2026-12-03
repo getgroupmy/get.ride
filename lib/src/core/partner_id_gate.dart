@@ -33,10 +33,12 @@ class PartnerIdGateConfig {
 
   /// Whether verification is required for a partner registering in [country]
   /// (their first service country, else their nationality): the country's own
-  /// rule, else the master default, else false.
+  /// rule, else the master default, else required.
   bool requiredIn(String? country) {
     final key = gateCountryKey(country, require.keys);
-    return (key == null ? null : require[key]) ?? require['master'] ?? false;
+    // Required unless the admin said otherwise for the country or the master
+    // rule: a country with no rule of its own verifies too.
+    return (key == null ? null : require[key]) ?? require['master'] ?? true;
   }
 }
 

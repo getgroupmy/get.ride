@@ -16,7 +16,7 @@ import '../../core/document_text.dart'
     show IdDocType, IdRead, genderFromMrz, genderFromMyKad, nationalityCode, readIdText;
 import '../../core/rider_id_gate.dart';
 import '../../providers.dart';
-import '../../widgets/common.dart' show showInfo, showError;
+import '../../widgets/common.dart' show showInfo, showError, showNotice;
 import '../../widgets/live_selfie.dart' show LiveSelfie, takeLiveSelfie;
 import '../../widgets/live_selfie/on_device.dart' show readImageText;
 import '../../widgets/page_style_host.dart';
@@ -58,8 +58,29 @@ Future<bool> ensureRiderIdVerified(BuildContext context, WidgetRef ref) async {
     return true;
   }
   if (!context.mounted) return false;
+  if (await idCheckPending(ref)) {
+    if (context.mounted) await showIdUnderReview(context, 'book');
+    return false;
+  }
+  if (!context.mounted) return false;
   return _runVerify(context, ref, rule);
 }
+
+/// Whether this account's ID is already with the team for review (read
+/// fresh: the admin may have decided since).
+Future<bool> idCheckPending(WidgetRef ref) async {
+  ref.invalidate(idCheckPendingProvider);
+  return ref.read(idCheckPendingProvider.future).catchError((_) => false);
+}
+
+/// The one thing to say while an ID waits for the team: wait, don't start
+/// the check again. [what] is what opens once it's approved ('book', 'drive').
+Future<void> showIdUnderReview(BuildContext context, String what) => showNotice(
+      context,
+      title: 'Your ID is being reviewed',
+      message: "Our team is checking your ID. We'll let you know as soon as it's approved, "
+          'and then you can $what.',
+    );
 
 Future<bool> _runVerify(BuildContext context, WidgetRef ref, RiderIdGateRule rule) async {
   final go = await showAppDialog<bool>(

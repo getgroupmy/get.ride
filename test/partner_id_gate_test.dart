@@ -18,14 +18,16 @@ void main() {
       expect(parsed.requiredIn('Malaysia'), isTrue);
       expect(parsed.requiredIn('Singapore'), isTrue);
       expect(parsed.requiredIn('Indonesia'), isFalse);
-      // Unusable JSON reads as empty (off everywhere).
-      expect(PartnerIdGateConfig.fromJson(null).requiredIn('Malaysia'), isFalse);
-      expect(PartnerIdGateConfig.empty.requiredIn('Malaysia'), isFalse);
+      // Unusable JSON reads as empty: no rule anywhere, so required.
+      expect(PartnerIdGateConfig.fromJson(null).requiredIn('Malaysia'), isTrue);
+      expect(PartnerIdGateConfig.empty.requiredIn('Malaysia'), isTrue);
     });
 
-    test('no master means off by default', () {
-      const cfg = PartnerIdGateConfig({'Malaysia': true});
-      expect(cfg.requiredIn('Thailand'), isFalse);
+    test('no rule for the country and no master: required (unless set to not required)', () {
+      const cfg = PartnerIdGateConfig({'Malaysia': true, 'Thailand': false});
+      expect(cfg.requiredIn('Indonesia'), isTrue);
+      expect(cfg.requiredIn(null), isTrue);
+      expect(cfg.requiredIn('Thailand'), isFalse, reason: 'the admin set it to not required');
     });
   });
 
@@ -130,7 +132,7 @@ void main() {
   });
 
   test('the Malaysia rule is read for a nationality however it is stored', () {
-    const config = PartnerIdGateConfig({'Malaysia': true});
+    const config = PartnerIdGateConfig({'master': false, 'Malaysia': true});
     for (final n in ['Malaysia', 'Malaysian', 'MALAYSIA', 'malaysia ', 'MY', 'MYS']) {
       expect(config.requiredIn(n), isTrue, reason: n);
     }

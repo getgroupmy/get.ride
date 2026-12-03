@@ -5,11 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../core/avatar.dart';
 import '../../core/date_order.dart' show formatStoredDateForUser;
 import '../../core/rider_id_gate.dart';
-import '../../data/rider_id_gate_repository.dart' show riderIdGateConfigProvider;
+import '../../data/rider_id_gate_repository.dart' show idCheckPendingProvider, riderIdGateConfigProvider;
 import '../ride/rider_id_gate_flow.dart' show runIdVerification;
 import '../../data/identity_repository.dart' show recordProfileSelfie;
 import '../../providers.dart';
 import '../../widgets/busy.dart';
+import '../../widgets/page_style_host.dart';
 import '../../widgets/common.dart';
 import '../../widgets/live_selfie.dart';
 import '../../widgets/net_image.dart';
@@ -120,7 +121,10 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
     final t = Theme.of(context);
     final p = ref.watch(profileProvider).value;
     final muted = t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant);
-    final done = _verified != null;
+    // An ID already with the team (sent for review before, the app reopened
+    // since): wait for its decision, never start the check again.
+    final pending = _verified == null && ref.watch(idCheckPendingProvider).value == true;
+    final done = _verified != null || pending;
     Widget step(int n, String text) => Card(
           margin: const EdgeInsets.only(bottom: 8),
           child: ListTile(leading: CircleAvatar(radius: 16, child: Text('$n')), title: Text(text)),
@@ -223,7 +227,17 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
       ],
     ];
     return Scaffold(
-      appBar: AppBar(automaticallyImplyLeading: false),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: done
+            ? null
+            : IconButton(
+                key: const ValueKey('signup-id-close'),
+                tooltip: 'Close',
+                icon: const Icon(Icons.close),
+                onPressed: _checking ? null : () => _later(check),
+              ),
+      ),
       body: SingleChildScrollView(
         child: ResponsiveCenter(
           maxWidth: 440,
@@ -232,6 +246,31 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
         ),
       ),
     );
+  }
+
+  /// The X: an optional check is skipped; a required one asks first, as
+  /// booking and driving stay locked until the ID is verified.
+  Future<void> _later(SignupIdCheck check) async {
+    if (check == SignupIdCheck.optional) return _done();
+    final later = await showAppDialog<bool>(
+      id: 'signup.id-later',
+      context: context,
+      builder: (c) => AlertDialog(
+        key: const ValueKey('signup-id-later'),
+        title: const Text('Verify later?'),
+        content: const Text('You can look around the app, but booking a ride and driving stay locked until your '
+            'ID is verified. You can verify any time from Book or Drive.'),
+        actions: [
+          TextButton(
+            key: const ValueKey('signup-id-later-yes'),
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Later'),
+          ),
+          FilledButton(onPressed: () => Navigator.pop(c, false), child: const Text('Verify now')),
+        ],
+      ),
+    );
+    if (later == true && mounted) _done();
   }
 
   /// The old step, where the country turned the identity check off.
