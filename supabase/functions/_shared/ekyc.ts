@@ -100,6 +100,13 @@ export function duplicateFaceOf(config: unknown): DuplicateFace {
   return (config as { duplicateFace?: unknown } | null)?.duplicateFace === true ? "reject" : "review";
 }
 
+/** Whether GET.eKYC's page offers "Choose from gallery" for the ID photo
+ * (0475): only when the admin's allowGallery switch is on; off by default,
+ * so only the live camera is offered. */
+export function allowGalleryOf(config: unknown): boolean {
+  return (config as { allowGallery?: unknown } | null)?.allowGallery === true;
+}
+
 export function createBody(
   userId: string,
   purpose: EkycPurpose,
@@ -107,12 +114,14 @@ export function createBody(
   mode: LivenessMode | null = null,
   approval: ApprovalMode = "strict",
   duplicateFace: DuplicateFace = "review",
+  allowGallery = false,
 ) {
   return {
     external_ref: userId,
     // A get.ekyc that does not know these yet ignores them (its own rules).
     approval_mode: approval,
     duplicate_face: duplicateFace,
+    allow_gallery: allowGallery,
     // Riders and stand staff show an identity document; get.ekyc finds which.
     document_type: "auto",
     require_liveness: true,
