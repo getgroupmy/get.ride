@@ -13,7 +13,9 @@
 --     profile alone and puts the person's note on the check for the admin.
 --
 -- A duplicate ID stops it. When the ID number is already on another live
--- GET.ride account, or GET.eKYC flagged the document as a duplicate, the check
+-- GET.ride account, or GET.eKYC flagged the document number as a duplicate
+-- (duplicate_document, or document_details_changed: the same number with
+-- another name or birth date), the check
 -- is dropped (Rejected, reason 'duplicate_id'): nothing goes to the profile,
 -- nothing waits for review or is approved, and the person is told to contact
 -- the admin. Their next ID check starts GET.eKYC again.
@@ -154,7 +156,9 @@ begin
   end if;
   -- 0472: the ID number is on another account (here, or GET.eKYC says so):
   -- the check is dropped, never reviewed or approved.
-  v_dup := 'duplicate_document' = any(v_reasons)
+  -- GET.eKYC's same-number codes: duplicate_document, or document_details_changed
+  -- (the same number with another name or birth date, which replaces it).
+  v_dup := v_reasons && array['duplicate_document', 'document_details_changed']
            or public.identity_number_taken(s.user_id,
                 coalesce(nullif(btrim(v_read->>'ic'), ''), nullif(btrim(v_read->>'passport'), '')));
 
@@ -377,7 +381,7 @@ with dup as (
    where c.kind = 'id'
      and c.status = 'Pending Review'
      and c.ekyc_verification is not null
-     and ('duplicate_document' = any(coalesce(c.ekyc_reasons, '{}'))
+     and (coalesce(c.ekyc_reasons, '{}') && array['duplicate_document', 'document_details_changed']
           or public.identity_number_taken(c.user_id, coalesce(c.read_ic, c.read_passport)))
   returning c.user_id, c.ekyc_verification
 )
