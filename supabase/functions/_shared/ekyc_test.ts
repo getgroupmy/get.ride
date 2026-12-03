@@ -151,6 +151,12 @@ Deno.test("no MyKad override → GET.eKYC's own fields, exactly as before", () =
   assertEquals(absent.read, asNull.read, "a null override is the same as none");
   assertEquals((absent.read as Record<string, unknown>).name, "SITI BINTI YUSOF");
   assertEquals((absent.read as Record<string, unknown>).gender, "female");
+  assertEquals(absent.read_source, "ekyc", "GET.eKYC's own fields");
+  const ocr = applyPayload(base, { front: "u/f.jpg" }, {
+    name: "SITI BINTI YUSOF", ic: "900101-14-5678", birth: "1990-01-01", gender: "female", nationality: "MYS",
+    address: "1 JALAN A",
+  });
+  assertEquals(ocr.read_source, "getocr", "GET.ocr read the MyKad");
 });
 
 Deno.test("a passport in review, face uncertain, liveness failed", () => {

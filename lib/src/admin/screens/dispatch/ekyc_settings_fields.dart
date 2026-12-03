@@ -41,11 +41,12 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
 
   // riderGate is kept as stored (riders are now chosen per country in Rider
   // verification), so an older config round-trips unchanged.
-  EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test}) => EkycConfig(
+  EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test, bool? autoApprove}) => EkycConfig(
         on: on ?? c.on,
         riderGate: c.riderGate,
         dispatchId: dispatchId ?? c.dispatchId,
         test: test ?? c.test,
+        autoApprove: autoApprove ?? c.autoApprove,
         serverKey: c.serverKey,
         webhookKey: c.webhookKey,
       );
@@ -93,6 +94,9 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
         tile('ekyc-dispatch', 'Dispatch sign-in: the ID step',
             'An admin still approves each ID; the selfie step on a new phone stays as it is',
             c.dispatchId, on && c.on ? (v) => _set(_with(c, dispatchId: v)) : null),
+        tile('ekyc-auto-approve', 'Auto-approve when every check passes',
+            'GET.eKYC approved the ID, the face matches and the selfie is live. Off: an admin approves every ID',
+            c.autoApprove, on && c.on ? (v) => _set(_with(c, autoApprove: v)) : null),
         tile('ekyc-test', 'Test mode', 'Checks are marked as tests on GET.eKYC and deleted there after 48 hours', c.test,
             on ? (v) => _set(_with(c, test: v)) : null),
         if (c.missingKeys != null)

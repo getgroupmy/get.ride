@@ -376,6 +376,7 @@ String? faceProviderText(Object? provider) => switch (provider) {
   'aws' => 'AWS',
   'browser' => 'in-browser',
   'ekyc' => 'GET.eKYC',
+  'getocr' => 'GET.ocr',
   _ => null,
 };
 
@@ -692,6 +693,7 @@ String? readSourceText(Object? source) => switch (source) {
   'vision' => 'Google Vision',
   'nas' => 'the office NAS',
   'ekyc' => 'GET.eKYC',
+  'getocr' => 'GET.ocr',
   _ => null,
 };
 

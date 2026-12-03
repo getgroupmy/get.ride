@@ -224,6 +224,9 @@ export function applyPayload(
     back: photos.back ?? null,
     selfie: photos.selfie ?? null,
     read,
+    // Who read the card's fields: GET.ocr's MyKad position reader when the
+    // webhook used it, else GET.eKYC's own extraction (0472).
+    read_source: mykad ? "getocr" : "ekyc",
     face: { score, state: faceState },
     liveness: byName("liveness")?.status === "pass" ? "passed" : "not_checked",
   };

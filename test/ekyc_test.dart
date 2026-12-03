@@ -12,7 +12,14 @@ void main() {
     expect(c.uses('rider_gate'), isTrue);
     expect(c.uses('first'), isFalse);
     expect(EkycConfig.fromJson({'on': false, 'riderGate': true}).uses('rider_gate'), isFalse);
-    expect(c.toJson(), {'on': true, 'riderGate': true, 'dispatchId': false, 'test': false});
+    expect(c.toJson(), {'on': true, 'riderGate': true, 'dispatchId': false, 'test': false, 'autoApprove': true});
+  });
+
+  test('auto-approve is on unless the admin switched it off (0472)', () {
+    expect(EkycConfig.fromJson(null).autoApprove, isTrue);
+    expect(EkycConfig.fromJson({'autoApprove': true}).autoApprove, isTrue);
+    expect(EkycConfig.fromJson({'autoApprove': false}).autoApprove, isFalse);
+    expect(EkycConfig.fromJson({'autoApprove': false}).toJson()['autoApprove'], false);
   });
 
   test('the next step after a GET.eKYC check (primary, with a fallback)', () {
@@ -55,6 +62,7 @@ void main() {
     expect(ekycVerdictText(null, null), isNull);
     expect(faceProviderText('ekyc'), 'GET.eKYC');
     expect(readSourceText('ekyc'), 'GET.eKYC');
+    expect(readSourceText('getocr'), 'GET.ocr');
   });
 
   test('each identity document is named for the admin (0441)', () {

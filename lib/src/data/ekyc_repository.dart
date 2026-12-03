@@ -4,6 +4,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/ekyc.dart';
+import '../core/id_check_read.dart';
 import '../providers.dart';
 
 /// The switches, re-read when invalidated. Off on any error, so the usual
@@ -48,6 +49,41 @@ class EkycRepository {
       await Future<void>.delayed(const Duration(seconds: 2));
     }
     return state;
+  }
+
+  /// What the session's ID check read off the card, while that check still
+  /// waits for review (0472), for the person to confirm. Null when there is
+  /// no such check, nothing was read, or it can't be read now.
+  Future<IdCheckRead?> readFor(String sessionId) async {
+    try {
+      final db = _ref.read(supabaseProvider);
+      final s = await db.from('ekyc_sessions').select('check_id').eq('id', sessionId).maybeSingle();
+      final checkId = s?['check_id'];
+      if (checkId is! String) return null;
+      final row = await db
+          .from('identity_checks')
+          .select(
+            'id, doc_type, read_name, read_ic, read_passport, read_birth, read_gender, read_nationality, '
+            'read_address, read_expiry',
+          )
+          .eq('id', checkId)
+          .eq('status', 'Pending Review')
+          .maybeSingle();
+      final read = IdCheckRead.fromRow(row);
+      return read == null || read.isEmpty ? null : read;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// The person's answer on what was read (identity_read_confirm, 0472):
+  /// [confirm] saves the details to their profile; otherwise [note] goes to
+  /// the team. Returns whether the ID number is already on another account
+  /// (then it was left off this profile).
+  Future<bool> confirmRead(String checkId, {required bool confirm, String? note}) async {
+    final res = await _ref.read(supabaseProvider).rpc('identity_read_confirm',
+        params: {'p_check': checkId, 'p_confirm': confirm, 'p_note': note});
+    return res is Map && res['id_taken'] == true;
   }
 
   Future<EkycConfig> setConfig(EkycConfig c) async =>

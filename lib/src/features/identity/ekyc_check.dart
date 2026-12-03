@@ -16,6 +16,7 @@ import '../../providers.dart';
 import '../../widgets/common.dart' show showError, showInfo;
 import '../../widgets/in_app_page.dart' show webViewSupported;
 import '../../widgets/page_style_host.dart';
+import 'id_read_confirm_screen.dart';
 
 /// How a GET.eKYC check ended: [sent] when the person finished it, [verified]
 /// when the server already verified them (riders, 0343), and [unavailable]
@@ -57,23 +58,51 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
   if (!context.mounted) return (sent: sent, verified: false, unavailable: false);
 
   var verified = false;
+  IdReadAnswer? answered;
   if (sent) {
-    // The webhook usually lands within seconds of the page closing.
-    final state = await _working(context, 'Checking your ID…', () => repo.waitForResult(started.sessionId));
+    // The webhook usually lands within seconds of the page closing; GET.eKYC
+    // may take a little longer to decide, so wait up to 45 seconds.
+    final state = await _working(context, 'Reading your ID…',
+        () => repo.waitForResult(started.sessionId, timeout: const Duration(seconds: 45)));
     if (state == 'completed' && purpose == 'rider_gate') {
       ref.invalidate(profileProvider);
       try {
         verified = (await ref.read(profileProvider.future))?.isIdVerified ?? false;
       } catch (_) {}
     }
+    // Not verified yet: show what was read off the ID for the person to
+    // confirm (0472). Confirming saves it to their profile; the ID still
+    // waits for the team.
+    if (state == 'completed' && !verified && context.mounted) {
+      final read = await repo.readFor(started.sessionId);
+      if (read != null && context.mounted) {
+        answered = await showIdReadConfirm(context, read, ({required bool confirm, String? note}) async {
+          final taken = await repo.confirmRead(read.checkId, confirm: confirm, note: note);
+          ref.invalidate(profileProvider);
+          return taken;
+        });
+      }
+    }
   }
   if (!context.mounted) return (sent: sent, verified: verified, unavailable: false);
-  final msg = ekycEndMessage(outcome, verified: verified);
+  final msg = (verified ? null : idReadEndMessage(answered)) ?? ekycEndMessage(outcome, verified: verified);
   if (msg != null) {
     sent || verified ? showInfo(context, msg) : showError(context, msg);
   }
   return (sent: sent, verified: verified, unavailable: false);
 }
+
+/// What to say once the person answered the details read off their ID; null
+/// when they closed it without answering (the usual message then).
+String? idReadEndMessage(IdReadAnswer? answer) => switch (answer) {
+      IdReadAnswer.confirmed =>
+        "Saved to your profile. Our team is checking your ID and we'll let you know once it's approved.",
+      IdReadAnswer.confirmedIdTaken =>
+        "Saved to your profile, except your ID number: it's already on another GET.ride account. "
+            "Our team is checking your ID and we'll let you know.",
+      IdReadAnswer.wrong => "Thanks. Our team will check your ID and correct your details, and we'll let you know.",
+      null => null,
+    };
 
 /// The web and desktop apps: the check's page in a new browser tab, then the
 /// person says they are done and the server's record of the session decides.
