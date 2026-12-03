@@ -3,8 +3,10 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 import { hmacSha256Hex } from "./payments/crypto.ts";
 import {
   applyPayload,
+  approvalModeOf,
   createBody,
   docTypeOf,
+  duplicateFaceOf,
   ekycServer,
   ekycWebhookSecrets,
   livenessModeOf,
@@ -50,6 +52,21 @@ Deno.test("what get.ekyc is asked for", () => {
   assertEquals(b.require_liveness, true);
   assertEquals(b.redirect_url, "getride://ekyc/rider");
   assertEquals(createBody("u", "first", true).test, true);
+  assertEquals(b.approval_mode, "strict");
+});
+
+Deno.test("the admin's auto-approve switch picks GET.eKYC's approval rule (0472)", () => {
+  assertEquals(approvalModeOf(null), "strict", "on by default");
+  assertEquals(approvalModeOf({ autoApprove: true }), "strict");
+  assertEquals(approvalModeOf({ autoApprove: false }), "manual");
+  assertEquals(createBody("u", "rider_gate", false, null, "manual").approval_mode, "manual");
+});
+
+Deno.test("the admin's duplicate-face switch asks GET.eKYC to reject a face on another account (0472)", () => {
+  assertEquals(duplicateFaceOf(null), "review", "off by default");
+  assertEquals(duplicateFaceOf({ duplicateFace: true }), "reject");
+  assertEquals(createBody("u", "rider_gate", false).duplicate_face, "review");
+  assertEquals(createBody("u", "rider_gate", false, null, "strict", "reject").duplicate_face, "reject");
 });
 
 Deno.test("every identity document keeps its own type (0441)", () => {
@@ -151,6 +168,12 @@ Deno.test("no MyKad override → GET.eKYC's own fields, exactly as before", () =
   assertEquals(absent.read, asNull.read, "a null override is the same as none");
   assertEquals((absent.read as Record<string, unknown>).name, "SITI BINTI YUSOF");
   assertEquals((absent.read as Record<string, unknown>).gender, "female");
+  assertEquals(absent.read_source, "ekyc", "GET.eKYC's own fields");
+  const ocr = applyPayload(base, { front: "u/f.jpg" }, {
+    name: "SITI BINTI YUSOF", ic: "900101-14-5678", birth: "1990-01-01", gender: "female", nationality: "MYS",
+    address: "1 JALAN A",
+  });
+  assertEquals(ocr.read_source, "getocr", "GET.ocr read the MyKad");
 });
 
 Deno.test("a passport in review, face uncertain, liveness failed", () => {

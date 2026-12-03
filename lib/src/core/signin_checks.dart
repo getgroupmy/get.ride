@@ -42,9 +42,16 @@ const rejectReasons = <String, String>{
   'other': 'Other',
 };
 
+/// Reasons only the system sets (never offered to the admin): a check dropped
+/// because its ID number is on another account (0472).
+const systemRejectReasons = <String, String>{
+  'duplicate_id': 'ID on another account',
+  'duplicate_face': 'Face on another account',
+};
+
 /// "Photo blurry: Use better light", or the note alone, or null.
 String? rejectReasonText(Object? reason, [Object? note]) {
-  final r = rejectReasons['${reason ?? ''}'];
+  final r = rejectReasons['${reason ?? ''}'] ?? systemRejectReasons['${reason ?? ''}'];
   final n = '${note ?? ''}'.trim();
   if (r == null && n.isEmpty) return null;
   if (r == null || (reason == 'other' && n.isNotEmpty)) return n;
@@ -376,6 +383,7 @@ String? faceProviderText(Object? provider) => switch (provider) {
   'aws' => 'AWS',
   'browser' => 'in-browser',
   'ekyc' => 'GET.eKYC',
+  'getocr' => 'GET.ocr',
   _ => null,
 };
 
@@ -692,6 +700,7 @@ String? readSourceText(Object? source) => switch (source) {
   'vision' => 'Google Vision',
   'nas' => 'the office NAS',
   'ekyc' => 'GET.eKYC',
+  'getocr' => 'GET.ocr',
   _ => null,
 };
 

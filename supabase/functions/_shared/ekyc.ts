@@ -84,9 +84,35 @@ export function livenessModeOf(config: unknown): LivenessMode {
 
 /** The body get.ekyc's POST /v1/verifications gets from us. [mode] null leaves
  * liveness_mode out, for a get.ekyc that does not know it yet. */
-export function createBody(userId: string, purpose: EkycPurpose, test: boolean, mode: LivenessMode | null = null) {
+/** GET.eKYC's approval rule for one check, from the admin's switch (0472):
+ * on (the default) approves without a person only a machine-confirmed
+ * document (a validated MyKad number, passport check digits or chip) with the
+ * face match and liveness passed; off leaves every check for review. */
+export type ApprovalMode = "strict" | "manual";
+export function approvalModeOf(config: unknown): ApprovalMode {
+  return (config as { autoApprove?: unknown } | null)?.autoApprove === false ? "manual" : "strict";
+}
+
+/** What GET.eKYC does with a selfie matching another account's approved face
+ * (0472): "reject" when the admin's duplicateFace switch is on, else "review". */
+export type DuplicateFace = "review" | "reject";
+export function duplicateFaceOf(config: unknown): DuplicateFace {
+  return (config as { duplicateFace?: unknown } | null)?.duplicateFace === true ? "reject" : "review";
+}
+
+export function createBody(
+  userId: string,
+  purpose: EkycPurpose,
+  test: boolean,
+  mode: LivenessMode | null = null,
+  approval: ApprovalMode = "strict",
+  duplicateFace: DuplicateFace = "review",
+) {
   return {
     external_ref: userId,
+    // A get.ekyc that does not know these yet ignores them (its own rules).
+    approval_mode: approval,
+    duplicate_face: duplicateFace,
     // Riders and stand staff show an identity document; get.ekyc finds which.
     document_type: "auto",
     require_liveness: true,
@@ -224,6 +250,9 @@ export function applyPayload(
     back: photos.back ?? null,
     selfie: photos.selfie ?? null,
     read,
+    // Who read the card's fields: GET.ocr's MyKad position reader when the
+    // webhook used it, else GET.eKYC's own extraction (0472).
+    read_source: mykad ? "getocr" : "ekyc",
     face: { score, state: faceState },
     liveness: byName("liveness")?.status === "pass" ? "passed" : "not_checked",
   };

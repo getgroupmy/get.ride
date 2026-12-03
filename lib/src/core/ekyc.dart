@@ -14,6 +14,8 @@ class EkycConfig {
     this.riderGate = false,
     this.dispatchId = false,
     this.test = false,
+    this.autoApprove = true,
+    this.duplicateFace = false,
     this.serverKey,
     this.webhookKey,
   });
@@ -27,6 +29,8 @@ class EkycConfig {
       riderGate: b('riderGate'),
       dispatchId: b('dispatchId'),
       test: b('test'),
+      autoApprove: m['autoApprove'] != false,
+      duplicateFace: b('duplicateFace'),
       serverKey: k('serverKey'),
       webhookKey: k('webhookKey'),
     );
@@ -38,6 +42,15 @@ class EkycConfig {
   final bool riderGate;
   final bool dispatchId;
   final bool test;
+
+  /// Approve a rider's ID without a person when GET.eKYC approved it and its
+  /// face match and liveness passed (0472, default on). Off: every check
+  /// waits for an admin.
+  final bool autoApprove;
+
+  /// The same face on another account stops the check, like a duplicate ID
+  /// number (0472, default off).
+  final bool duplicateFace;
 
   /// Only admins are told whether the keys are in Admin → API Keys.
   final bool? serverKey;
@@ -54,7 +67,15 @@ class EkycConfig {
     return missing.isEmpty ? null : 'Add ${missing.join(' and ')} in Admin, API Keys, GET.eKYC.';
   }
 
-  Map<String, Object> toJson() => {'on': on, 'riderGate': riderGate, 'dispatchId': dispatchId, 'test': test};
+  Map<String, Object> toJson() =>
+      {
+        'on': on,
+        'riderGate': riderGate,
+        'dispatchId': dispatchId,
+        'test': test,
+        'autoApprove': autoApprove,
+        'duplicateFace': duplicateFace,
+      };
 }
 
 /// The one-time page ekyc-start returned, or null when the answer is unusable.

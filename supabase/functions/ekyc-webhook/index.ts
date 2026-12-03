@@ -58,6 +58,9 @@ async function setting(key: string): Promise<unknown> {
 
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
 
+/** What GET.eKYC's reviewer reads on a check GET.ride closed as a duplicate. */
+const DUPLICATE_CLOSE_REASON = "GET.ride: this ID number is already on another account; the person was asked to contact the admin.";
+
 // A MyKad read straight off GET.ocr's own position reader (POST /v1/extract type
 // "mykad"), mapped to the fields ekyc_apply stores, or null when its reader did
 // not follow the card or GET.ocr is absent — then GET.eKYC's own extraction is
@@ -166,11 +169,28 @@ Deno.serve(async (req) => {
       mykad = await readMykadFields(providers, front.bytes);
     }
 
-    const { error } = await db.rpc("ekyc_apply", {
+    const { data: applied, error } = await db.rpc("ekyc_apply", {
       p_session: session.id,
       p: applyPayload(v, { front: front.url, back: back?.url ?? null, selfie: selfie?.url ?? null }, mykad),
     });
     if (error) throw new Error(`apply: ${error.message}`);
+
+    // A duplicate ID is dropped here (0472): close GET.eKYC's own copy too, so
+    // it leaves its review queue (kept as evidence, no webhook back). Best
+    // effort: a get.ekyc without the route, or one not in review, is left be.
+    if ((applied as { duplicate?: unknown } | null)?.duplicate === true && v.status === "review") {
+      try {
+        const r = await fetch(`${server.url}/v1/verifications/${vid}/close`, {
+          method: "POST",
+          headers: { "X-API-Key": server.secret, "Content-Type": "application/json" },
+          body: JSON.stringify({ reason: DUPLICATE_CLOSE_REASON }),
+          signal: AbortSignal.timeout(EKYC_TIMEOUT_MS),
+        });
+        if (!r.ok) console.log("ekyc-webhook: close:", vid, r.status);
+      } catch (e) {
+        console.log("ekyc-webhook: close:", vid, String(e instanceof Error ? e.message : e).slice(0, 200));
+      }
+    }
 
     // Three-step liveness: the step-back portrait becomes the profile picture
     // when get.ekyc passed it (well framed, the same live person). Best effort:

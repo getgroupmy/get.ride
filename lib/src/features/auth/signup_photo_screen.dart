@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/avatar.dart';
 import '../../core/date_order.dart' show formatStoredDateForUser;
 import '../../core/rider_id_gate.dart';
+import '../../data/models.dart' show Profile;
 import '../../data/rider_id_gate_repository.dart' show idCheckPendingProvider, riderIdGateConfigProvider;
 import '../ride/rider_id_gate_flow.dart' show runIdVerification;
 import '../../data/identity_repository.dart' show recordProfileSelfie;
@@ -174,29 +175,7 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
             leading: CircleAvatar(radius: 28, backgroundImage: NetworkImage(p!.avatarUrl!)),
             title: const Text('Your step-back photo is now your profile picture.'),
           ),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(children: [
-              for (final (label, value) in [
-                ('Name', p?.name),
-                ('ID number', p?.idNumber),
-                ('Date of birth', p?.birthDate == null ? null : formatStoredDateForUser(p!.birthDate)),
-                ('Gender', switch (p?.gender) { 'male' => 'Male', 'female' => 'Female', _ => null }),
-                ('Nationality', p?.nationality),
-                ('Address', p?.address),
-              ])
-                if ((value ?? '').trim().isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      SizedBox(width: 110, child: Text(label, style: muted)),
-                      Expanded(child: Text(value!, textAlign: TextAlign.end)),
-                    ]),
-                  ),
-            ]),
-          ),
-        ),
+        _details(p, muted),
         const SizedBox(height: 4),
         Text('Saved to your profile. Your ID, date of birth and gender can only be changed by our team.',
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
@@ -218,6 +197,13 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
           textAlign: TextAlign.center,
           style: muted,
         ),
+        // The details read off the ID, once the person confirmed them (0472).
+        if ((p?.idNumber ?? '').trim().isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('Saved to your profile', key: const ValueKey('signup-id-saved'), style: t.textTheme.titleSmall),
+          const SizedBox(height: 4),
+          _details(p, muted),
+        ],
         const SizedBox(height: 20),
         FilledButton(
           key: const ValueKey('signup-id-continue'),
@@ -247,6 +233,31 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
       ),
     );
   }
+
+  /// The person's details on their profile, as read off their ID.
+  Widget _details(Profile? p, TextStyle? muted) => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(children: [
+        for (final (label, value) in [
+          ('Name', p?.name),
+          ('ID number', p?.idNumber),
+          ('Date of birth', p?.birthDate == null ? null : formatStoredDateForUser(p!.birthDate)),
+          ('Gender', switch (p?.gender) { 'male' => 'Male', 'female' => 'Female', _ => null }),
+          ('Nationality', p?.nationality),
+          ('Address', p?.address),
+        ])
+          if ((value ?? '').trim().isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(width: 110, child: Text(label, style: muted)),
+                Expanded(child: Text(value!, textAlign: TextAlign.end)),
+              ]),
+            ),
+      ]),
+    ),
+  );
 
   /// The X: an optional check is skipped; a required one asks first, as
   /// booking and driving stay locked until the ID is verified.

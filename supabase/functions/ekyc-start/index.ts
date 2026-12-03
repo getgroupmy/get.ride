@@ -19,7 +19,7 @@
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { createBody, EKYC_TIMEOUT_MS, type EkycPurpose, ekycServer, livenessModeOf } from "../_shared/ekyc.ts";
+import { approvalModeOf, createBody, duplicateFaceOf, EKYC_TIMEOUT_MS, type EkycPurpose, ekycServer, livenessModeOf } from "../_shared/ekyc.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
       fetch(`${server.url}/v1/verifications`, {
         method: "POST",
         headers: { "X-API-Key": server.secret, "Content-Type": "application/json" },
-        body: JSON.stringify(createBody(uid, purpose as EkycPurpose, config.test === true, m)),
+        body: JSON.stringify(createBody(uid, purpose as EkycPurpose, config.test === true, m, approvalModeOf(config), duplicateFaceOf(config))),
         signal: AbortSignal.timeout(EKYC_TIMEOUT_MS),
       });
     let res = await create(mode === "turns" ? null : mode);

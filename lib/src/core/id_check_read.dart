@@ -1,0 +1,111 @@
+// What an ID check read off the card (identity_checks.read_*), shown to the
+// person to confirm before it goes to their profile (migration 0472).
+
+/// The read_* columns of one ID check, as the person sees them.
+class IdCheckRead {
+  const IdCheckRead({
+    required this.checkId,
+    this.name,
+    this.idNumber,
+    this.birth,
+    this.gender,
+    this.nationality,
+    this.address,
+    this.expiry,
+    this.docType,
+    this.duplicate = false,
+    this.duplicateFace = false,
+  });
+
+  /// identity_checks.id, for identity_read_confirm.
+  final String checkId;
+  final String? name;
+
+  /// The IC number, else the passport number.
+  final String? idNumber;
+
+  /// yyyy-mm-dd, as stored.
+  final String? birth;
+  final String? gender;
+
+  /// ISO alpha-3 ('MYS').
+  final String? nationality;
+  final String? address;
+
+  /// yyyy-mm-dd; a MyKad has none.
+  final String? expiry;
+  final String? docType;
+
+  /// The ID number is already on another account: the check was dropped
+  /// (Rejected, 'duplicate_id', 0472) and the person must contact the admin.
+  final bool duplicate;
+
+  /// The duplicate is the face, not the ID number (reason 'duplicate_face').
+  final bool duplicateFace;
+
+  /// From an identity_checks row; null without an id.
+  static IdCheckRead? fromRow(Map<String, dynamic>? row) {
+    final id = row?['id'];
+    if (row == null || id is! String || id.isEmpty) return null;
+    String? s(String k) {
+      final v = row[k];
+      if (v == null) return null;
+      final t = '$v'.trim();
+      return t.isEmpty ? null : t;
+    }
+
+    return IdCheckRead(
+      checkId: id,
+      name: s('read_name'),
+      idNumber: s('read_ic') ?? s('read_passport'),
+      birth: s('read_birth'),
+      gender: s('read_gender'),
+      nationality: s('read_nationality'),
+      address: s('read_address'),
+      expiry: s('read_expiry'),
+      docType: s('doc_type'),
+      duplicate: row['status'] == 'Rejected' &&
+          (row['reject_reason'] == 'duplicate_id' || row['reject_reason'] == 'duplicate_face'),
+      duplicateFace: row['status'] == 'Rejected' && row['reject_reason'] == 'duplicate_face',
+    );
+  }
+
+  /// Nothing was read: there is nothing to confirm.
+  bool get isEmpty => [name, idNumber, birth, gender, nationality, address].every((v) => v == null);
+
+  /// The ID number's label for this document.
+  String get idNumberLabel => switch (docType) {
+    'passport' || 'ikad' => 'Passport number',
+    'mykad' => 'IC number',
+    _ => 'ID number',
+  };
+}
+
+/// The person's word for a gender read off an ID.
+String? genderLabel(String? gender) => switch (gender) {
+  'male' => 'Male',
+  'female' => 'Female',
+  'other' => 'Other',
+  _ => null,
+};
+
+/// The person's word for a nationality code read off an ID.
+String? nationalityLabel(String? code) => switch (code) {
+  null => null,
+  'MYS' => 'Malaysian',
+  'SGP' => 'Singaporean',
+  'IDN' => 'Indonesian',
+  'THA' => 'Thai',
+  'PHL' => 'Filipino',
+  'BRN' => 'Bruneian',
+  'IND' => 'Indian',
+  'CHN' => 'Chinese',
+  'BGD' => 'Bangladeshi',
+  'NPL' => 'Nepali',
+  'PAK' => 'Pakistani',
+  'MMR' => 'Myanmar',
+  'VNM' => 'Vietnamese',
+  'GBR' => 'British',
+  'USA' => 'American',
+  _ => code,
+};
