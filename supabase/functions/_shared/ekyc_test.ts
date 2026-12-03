@@ -3,6 +3,8 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 import { hmacSha256Hex } from "./payments/crypto.ts";
 import {
   allowGalleryOf,
+  duplicateMatches,
+  isTestVerification,
   applyPayload,
   approvalModeOf,
   createBody,
@@ -263,4 +265,26 @@ Deno.test("the admin's gallery switch: GET.eKYC's page offers the gallery only w
   assertEquals(allowGalleryOf({ allowGallery: true }), true);
   assertEquals(createBody("u", "rider_gate", false).allow_gallery, false);
   assertEquals(createBody("u", "rider_gate", false, null, "strict", "review", true).allow_gallery, true);
+});
+
+Deno.test("a duplicate's earlier GET.eKYC checks are kept for a test override (0476)", () => {
+  const v = {
+    status: "review",
+    result: {
+      checks: [
+        { name: "duplicate", status: "fail", detail: { matches: ["ver_0123456789abcdef", "ver_0123456789abcdef", "not-an-id", 7] } },
+      ],
+    },
+  };
+  assertEquals(duplicateMatches(v), ["ver_0123456789abcdef"]);
+  assertEquals(applyPayload(v, { front: "u/f.jpg" }).duplicate_matches, ["ver_0123456789abcdef"]);
+  assertEquals(duplicateMatches({}), []);
+  assertEquals(duplicateMatches({ result: { checks: [{ name: "duplicate", status: "pass" }] } }), []);
+});
+
+Deno.test("only a test verification is ever deleted by an override (0476)", () => {
+  assertEquals(isTestVerification({ test: true }), true);
+  assertEquals(isTestVerification({ test: false }), false);
+  assertEquals(isTestVerification({ test: "true" }), false);
+  assertEquals(isTestVerification(null), false);
 });

@@ -15,6 +15,7 @@ class IdCheckRead {
     this.docType,
     this.duplicate = false,
     this.duplicateFace = false,
+    this.testOverride = false,
   });
 
   /// identity_checks.id, for identity_read_confirm.
@@ -42,6 +43,26 @@ class IdCheckRead {
 
   /// The duplicate is the face, not the ID number (reason 'duplicate_face').
   final bool duplicateFace;
+
+  /// A test check's duplicate whose earlier holder is test data only: the
+  /// person may override it (0476). Never for a real account's ID.
+  final bool testOverride;
+
+  /// The same read, with [testOverride] set.
+  IdCheckRead withTestOverride(bool v) => IdCheckRead(
+        checkId: checkId,
+        name: name,
+        idNumber: idNumber,
+        birth: birth,
+        gender: gender,
+        nationality: nationality,
+        address: address,
+        expiry: expiry,
+        docType: docType,
+        duplicate: duplicate,
+        duplicateFace: duplicateFace,
+        testOverride: v,
+      );
 
   /// From an identity_checks row; null without an id.
   static IdCheckRead? fromRow(Map<String, dynamic>? row) {

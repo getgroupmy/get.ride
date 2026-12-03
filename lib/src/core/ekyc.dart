@@ -157,3 +157,14 @@ String? ekycVerdictText(Object? status, Object? reasons) {
       .toList();
   return why.isEmpty ? word : '$word: ${why.join(', ')}';
 }
+
+/// GET.eKYC's page link with the app's own theme (0476): [theme] 'light' or
+/// 'dark' is added as theme=…, keeping the link's other parameters; anything
+/// else (the app on System) leaves it out, so the page follows the phone as
+/// the app does.
+String ekycPageUrl(String url, String? theme) {
+  if (theme != 'light' && theme != 'dark') return url;
+  final u = Uri.tryParse(url);
+  if (u == null) return url;
+  return u.replace(queryParameters: {...u.queryParameters, 'theme': theme}).toString();
+}
