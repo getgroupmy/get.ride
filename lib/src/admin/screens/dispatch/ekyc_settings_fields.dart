@@ -41,7 +41,8 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
 
   // riderGate is kept as stored (riders are now chosen per country in Rider
   // verification), so an older config round-trips unchanged.
-  EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test, bool? autoApprove, bool? duplicateFace}) =>
+  EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test, bool? autoApprove, bool? duplicateFace,
+          bool? allowGallery}) =>
       EkycConfig(
         on: on ?? c.on,
         riderGate: c.riderGate,
@@ -49,6 +50,7 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
         test: test ?? c.test,
         autoApprove: autoApprove ?? c.autoApprove,
         duplicateFace: duplicateFace ?? c.duplicateFace,
+        allowGallery: allowGallery ?? c.allowGallery,
         serverKey: c.serverKey,
         webhookKey: c.webhookKey,
       );
@@ -104,6 +106,10 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
             'A selfie matching the face on another approved account stops the check, as a duplicate ID number does. '
             'Off: it goes to an admin',
             c.duplicateFace, on && c.on ? (v) => _set(_with(c, duplicateFace: v)) : null),
+        tile('ekyc-allow-gallery', 'Allow an ID photo from the gallery',
+            'GET.eKYC shows "Choose from gallery" for the ID. Off: only the live camera, so an old or someone '
+            "else's photo can't be used",
+            c.allowGallery, on && c.on ? (v) => _set(_with(c, allowGallery: v)) : null),
         tile('ekyc-test', 'Test mode', 'Checks are marked as tests on GET.eKYC and deleted there after 48 hours', c.test,
             on ? (v) => _set(_with(c, test: v)) : null),
         if (c.missingKeys != null)

@@ -16,6 +16,7 @@ class EkycConfig {
     this.test = false,
     this.autoApprove = true,
     this.duplicateFace = false,
+    this.allowGallery = false,
     this.serverKey,
     this.webhookKey,
   });
@@ -31,6 +32,7 @@ class EkycConfig {
       test: b('test'),
       autoApprove: m['autoApprove'] != false,
       duplicateFace: b('duplicateFace'),
+      allowGallery: b('allowGallery'),
       serverKey: k('serverKey'),
       webhookKey: k('webhookKey'),
     );
@@ -51,6 +53,10 @@ class EkycConfig {
   /// The same face on another account stops the check, like a duplicate ID
   /// number (0472, default off).
   final bool duplicateFace;
+
+  /// GET.eKYC's page offers "Choose from gallery" for the ID photo (0475,
+  /// default off): off, only the live camera, so an old photo can't be used.
+  final bool allowGallery;
 
   /// Only admins are told whether the keys are in Admin → API Keys.
   final bool? serverKey;
@@ -75,6 +81,7 @@ class EkycConfig {
         'test': test,
         'autoApprove': autoApprove,
         'duplicateFace': duplicateFace,
+        'allowGallery': allowGallery,
       };
 }
 

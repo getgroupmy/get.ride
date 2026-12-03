@@ -2,6 +2,7 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 
 import { hmacSha256Hex } from "./payments/crypto.ts";
 import {
+  allowGalleryOf,
   applyPayload,
   approvalModeOf,
   createBody,
@@ -254,4 +255,12 @@ Deno.test("the liveness numbers kept for GET.eKYC: numbers and codes only (0473)
   });
   assert(!JSON.stringify(d).includes("SITI"), "no read fields");
   assertEquals(livenessDiagnostics({}), {});
+});
+
+Deno.test("the admin's gallery switch: GET.eKYC's page offers the gallery only when on (0475)", () => {
+  assertEquals(allowGalleryOf(null), false, "off by default");
+  assertEquals(allowGalleryOf({ allowGallery: "yes" }), false);
+  assertEquals(allowGalleryOf({ allowGallery: true }), true);
+  assertEquals(createBody("u", "rider_gate", false).allow_gallery, false);
+  assertEquals(createBody("u", "rider_gate", false, null, "strict", "review", true).allow_gallery, true);
 });
