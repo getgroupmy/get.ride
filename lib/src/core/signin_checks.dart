@@ -44,7 +44,10 @@ const rejectReasons = <String, String>{
 
 /// Reasons only the system sets (never offered to the admin): a check dropped
 /// because its ID number is on another account (0472).
-const systemRejectReasons = <String, String>{'duplicate_id': 'ID on another account'};
+const systemRejectReasons = <String, String>{
+  'duplicate_id': 'ID on another account',
+  'duplicate_face': 'Face on another account',
+};
 
 /// "Photo blurry: Use better light", or the note alone, or null.
 String? rejectReasonText(Object? reason, [Object? note]) {

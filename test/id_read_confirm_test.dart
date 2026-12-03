@@ -39,6 +39,8 @@ void main() {
       isTrue,
     );
     expect(IdCheckRead.fromRow(const {'id': 'c', 'status': 'Rejected', 'reject_reason': 'other'})!.duplicate, isFalse);
+    final face = IdCheckRead.fromRow(const {'id': 'c', 'status': 'Rejected', 'reject_reason': 'duplicate_face'})!;
+    expect([face.duplicate, face.duplicateFace], [true, true]);
     final passport = IdCheckRead.fromRow(const {'id': 'c', 'doc_type': 'passport', 'read_passport': 'A123'})!;
     expect([passport.idNumber, passport.idNumberLabel], ['A123', 'Passport number']);
   });
@@ -137,6 +139,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls, isEmpty);
     expect(results, [IdReadAnswer.duplicate], reason: 'closing still stops the flow');
+  });
+
+  testWidgets('a face on another account says so', (tester) async {
+    final results = <IdReadAnswer?>[];
+    await open(tester, results, read: {...row, 'status': 'Rejected', 'reject_reason': 'duplicate_face'});
+    expect(find.text('You already have an account'), findsOneWidget);
+    expect(find.textContaining('Your face matches another GET.ride account'), findsOneWidget);
+    expect(find.byKey(const ValueKey('id-read-confirm')), findsNothing);
   });
 
   testWidgets('a refusal stays on the page', (tester) async {

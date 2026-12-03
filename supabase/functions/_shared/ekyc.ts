@@ -93,17 +93,26 @@ export function approvalModeOf(config: unknown): ApprovalMode {
   return (config as { autoApprove?: unknown } | null)?.autoApprove === false ? "manual" : "strict";
 }
 
+/** What GET.eKYC does with a selfie matching another account's approved face
+ * (0472): "reject" when the admin's duplicateFace switch is on, else "review". */
+export type DuplicateFace = "review" | "reject";
+export function duplicateFaceOf(config: unknown): DuplicateFace {
+  return (config as { duplicateFace?: unknown } | null)?.duplicateFace === true ? "reject" : "review";
+}
+
 export function createBody(
   userId: string,
   purpose: EkycPurpose,
   test: boolean,
   mode: LivenessMode | null = null,
   approval: ApprovalMode = "strict",
+  duplicateFace: DuplicateFace = "review",
 ) {
   return {
     external_ref: userId,
-    // A get.ekyc that does not know it yet ignores it (its own strict rule).
+    // A get.ekyc that does not know these yet ignores them (its own rules).
     approval_mode: approval,
+    duplicate_face: duplicateFace,
     // Riders and stand staff show an identity document; get.ekyc finds which.
     document_type: "auto",
     require_liveness: true,

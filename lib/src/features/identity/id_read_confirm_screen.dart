@@ -106,7 +106,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_duplicate ? 'ID already registered' : 'Check your details'),
+          title: Text(_duplicate ? 'Already registered' : 'Check your details'),
           leading: IconButton(
             key: const ValueKey('id-read-close'),
             tooltip: 'Close',
@@ -173,15 +173,18 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     Icon(Icons.badge_outlined, size: 64, color: t.colorScheme.error),
     const SizedBox(height: 8),
     Text(
-      'This ID is already registered',
+      widget.read.duplicateFace ? 'You already have an account' : 'This ID is already registered',
       key: const ValueKey('id-read-duplicate'),
       textAlign: TextAlign.center,
       style: t.textTheme.headlineSmall,
     ),
     const SizedBox(height: 8),
     Text(
-      '${widget.read.idNumber == null ? 'This ID number' : 'The ID number ${widget.read.idNumber}'} is already used by '
-      "another GET.ride account, so we can't continue. Please contact our admin team to sort it out.",
+      widget.read.duplicateFace
+          ? "Your face matches another GET.ride account, so we can't continue. Please contact our admin team to "
+                'sort it out.'
+          : '${widget.read.idNumber == null ? 'This ID number' : 'The ID number ${widget.read.idNumber}'} is already '
+                "used by another GET.ride account, so we can't continue. Please contact our admin team to sort it out.",
       textAlign: TextAlign.center,
       style: t.textTheme.bodyLarge,
     ),

@@ -12,7 +12,7 @@ void main() {
     expect(c.uses('rider_gate'), isTrue);
     expect(c.uses('first'), isFalse);
     expect(EkycConfig.fromJson({'on': false, 'riderGate': true}).uses('rider_gate'), isFalse);
-    expect(c.toJson(), {'on': true, 'riderGate': true, 'dispatchId': false, 'test': false, 'autoApprove': true});
+    expect(c.toJson(), {'on': true, 'riderGate': true, 'dispatchId': false, 'test': false, 'autoApprove': true, 'duplicateFace': false});
   });
 
   test('auto-approve is on unless the admin switched it off (0472)', () {
@@ -20,6 +20,8 @@ void main() {
     expect(EkycConfig.fromJson({'autoApprove': true}).autoApprove, isTrue);
     expect(EkycConfig.fromJson({'autoApprove': false}).autoApprove, isFalse);
     expect(EkycConfig.fromJson({'autoApprove': false}).toJson()['autoApprove'], false);
+    expect(EkycConfig.fromJson(null).duplicateFace, isFalse, reason: 'a matching face goes to an admin by default');
+    expect(EkycConfig.fromJson({'duplicateFace': true}).duplicateFace, isTrue);
   });
 
   test('the next step after a GET.eKYC check (primary, with a fallback)', () {

@@ -20,6 +20,11 @@
 -- nothing waits for review or is approved, and the person is told to contact
 -- the admin. Their next ID check starts GET.eKYC again.
 --
+-- duplicateFace (app_settings 'ekyc', default off): the admin's switch for
+-- "the same face on another account stops it too". On, ekyc-start asks
+-- GET.eKYC for duplicate_face "reject", and a check whose reasons carry
+-- duplicate_face is dropped the same way (reason 'duplicate_face').
+--
 -- Only the person's own ID check still waiting for review, and never over an
 -- ID already verified or an approved partner's details (support changes
 -- those). The answer is kept on the check (user_confirmed, user_note) for the
@@ -63,7 +68,8 @@ alter table public.identity_checks add constraint identity_checks_read_source_ch
 alter table public.identity_checks drop constraint if exists identity_checks_reject_reason_check;
 alter table public.identity_checks add constraint identity_checks_reject_reason_check
   check (reject_reason is null or reject_reason in
-    ('blurry', 'face_unclear', 'name_mismatch', 'expired', 'wrong_document', 'other', 'duplicate_id'));
+    ('blurry', 'face_unclear', 'name_mismatch', 'expired', 'wrong_document', 'other', 'duplicate_id',
+     'duplicate_face'));
 
 create or replace function public.identity_reason_text(p_reason text)
 returns text
@@ -79,6 +85,7 @@ as $$
     when 'wrong_document' then 'Wrong document'
     when 'other' then 'Other'
     when 'duplicate_id' then 'ID on another account'
+    when 'duplicate_face' then 'Face on another account'
     else null end;
 $$;
 
@@ -121,6 +128,7 @@ declare
   -- 0472: GET.ocr's MyKad reader or GET.eKYC's own extraction.
   v_source text := case when p->>'read_source' in ('ekyc', 'getocr') then p->>'read_source' else 'ekyc' end;
   v_dup boolean;
+  v_dup_face boolean;
   v_check uuid;
   v_applied jsonb := jsonb_build_object('verified', false, 'pending', true);
   v_paths_ok boolean;
@@ -161,6 +169,11 @@ begin
   v_dup := v_reasons && array['duplicate_document', 'document_details_changed']
            or public.identity_number_taken(s.user_id,
                 coalesce(nullif(btrim(v_read->>'ic'), ''), nullif(btrim(v_read->>'passport'), '')));
+  -- The same face on another account, when the admin's duplicateFace is on.
+  v_dup_face := not v_dup and 'duplicate_face' = any(v_reasons)
+                and coalesce((select (value->>'duplicateFace')::boolean from public.app_settings where key = 'ekyc'),
+                             false);
+  v_dup := v_dup or v_dup_face;
 
   insert into public.identity_checks (
     user_id, kind, purpose, doc_type, file_url, file_url_back, liveness, liveness_detail,
@@ -182,8 +195,9 @@ begin
     public.identity_read_mismatch(s.user_id, v_read->>'name', coalesce(nullif(v_read->>'ic', ''), v_read->>'passport')),
     v_score, coalesce(v_face, 'not_checked'), 'ekyc', now(),
     case when v_dup then 'Rejected' else 'Pending Review' end,
-    case when v_dup then 'duplicate_id' end,
-    case when v_dup then 'This ID number is already on another GET.ride account.' end,
+    case when v_dup_face then 'duplicate_face' when v_dup then 'duplicate_id' end,
+    case when v_dup_face then 'This face is already on another GET.ride account.'
+         when v_dup then 'This ID number is already on another GET.ride account.' end,
     case when v_dup then now() end,
     s.verification_id, v_status, v_reasons)
   returning id into v_check;
@@ -248,7 +262,8 @@ begin
     'riderGate', coalesce((v->>'riderGate')::boolean, false),
     'dispatchId', coalesce((v->>'dispatchId')::boolean, false),
     'test', coalesce((v->>'test')::boolean, false),
-    'autoApprove', coalesce((v->>'autoApprove')::boolean, true));
+    'autoApprove', coalesce((v->>'autoApprove')::boolean, true),
+    'duplicateFace', coalesce((v->>'duplicateFace')::boolean, false));
   if auth.uid() is not null and public.identity_admin_reads() then
     v_out := v_out || jsonb_build_object(
       'serverKey', public.identity_key_ready('ekyc', 'server'),
@@ -277,7 +292,7 @@ begin
   if jsonb_typeof(p) is distinct from 'object' then
     raise exception 'bad_request' using errcode = '22023';
   end if;
-  foreach k in array array['on', 'riderGate', 'dispatchId', 'test', 'autoApprove'] loop
+  foreach k in array array['on', 'riderGate', 'dispatchId', 'test', 'autoApprove', 'duplicateFace'] loop
     if p ? k then
       if jsonb_typeof(p->k) is distinct from 'boolean' then
         raise exception 'EKYC_BAD_SETTING' using errcode = '22023', hint = k || ' must be true or false';

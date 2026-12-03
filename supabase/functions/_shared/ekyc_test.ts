@@ -6,6 +6,7 @@ import {
   approvalModeOf,
   createBody,
   docTypeOf,
+  duplicateFaceOf,
   ekycServer,
   ekycWebhookSecrets,
   livenessModeOf,
@@ -59,6 +60,13 @@ Deno.test("the admin's auto-approve switch picks GET.eKYC's approval rule (0472)
   assertEquals(approvalModeOf({ autoApprove: true }), "strict");
   assertEquals(approvalModeOf({ autoApprove: false }), "manual");
   assertEquals(createBody("u", "rider_gate", false, null, "manual").approval_mode, "manual");
+});
+
+Deno.test("the admin's duplicate-face switch asks GET.eKYC to reject a face on another account (0472)", () => {
+  assertEquals(duplicateFaceOf(null), "review", "off by default");
+  assertEquals(duplicateFaceOf({ duplicateFace: true }), "reject");
+  assertEquals(createBody("u", "rider_gate", false).duplicate_face, "review");
+  assertEquals(createBody("u", "rider_gate", false, null, "strict", "reject").duplicate_face, "reject");
 });
 
 Deno.test("every identity document keeps its own type (0441)", () => {

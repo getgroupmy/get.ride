@@ -14,6 +14,7 @@ class IdCheckRead {
     this.expiry,
     this.docType,
     this.duplicate = false,
+    this.duplicateFace = false,
   });
 
   /// identity_checks.id, for identity_read_confirm.
@@ -39,6 +40,9 @@ class IdCheckRead {
   /// (Rejected, 'duplicate_id', 0472) and the person must contact the admin.
   final bool duplicate;
 
+  /// The duplicate is the face, not the ID number (reason 'duplicate_face').
+  final bool duplicateFace;
+
   /// From an identity_checks row; null without an id.
   static IdCheckRead? fromRow(Map<String, dynamic>? row) {
     final id = row?['id'];
@@ -60,7 +64,9 @@ class IdCheckRead {
       address: s('read_address'),
       expiry: s('read_expiry'),
       docType: s('doc_type'),
-      duplicate: row['status'] == 'Rejected' && row['reject_reason'] == 'duplicate_id',
+      duplicate: row['status'] == 'Rejected' &&
+          (row['reject_reason'] == 'duplicate_id' || row['reject_reason'] == 'duplicate_face'),
+      duplicateFace: row['status'] == 'Rejected' && row['reject_reason'] == 'duplicate_face',
     );
   }
 
