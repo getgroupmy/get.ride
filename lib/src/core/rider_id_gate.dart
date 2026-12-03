@@ -8,6 +8,19 @@ library;
 
 import 'partner_id_gate.dart' show gateCountryKey, partnerGateCountry;
 
+/// The identity check after Set PIN, per country (migration 0471).
+enum SignupIdCheck {
+  required('Required', 'Photo ID and live selfie, no skip'),
+  optional('Optional', 'Same check, with Skip for now'),
+  off('Off', 'A live selfie for the profile photo, no ID');
+
+  const SignupIdCheck(this.label, this.hint);
+  final String label;
+  final String hint;
+
+  static SignupIdCheck parse(Object? v) => values.where((e) => e.name == '$v').firstOrNull ?? required;
+}
+
 /// One country's rule (or the 'master' default).
 class RiderIdGateRule {
   const RiderIdGateRule({
@@ -18,6 +31,7 @@ class RiderIdGateRule {
     this.allowPhoto = true,
     this.autoVerifyScore = defaultAutoVerifyScore,
     this.autoSignup = true,
+    this.signup = SignupIdCheck.required,
   });
 
   static const defaultNthBooking = 1, defaultAutoVerifyScore = 85;
@@ -51,6 +65,11 @@ class RiderIdGateRule {
   /// photo at [autoVerifyScore] (migration 0461). On by default.
   final bool autoSignup;
 
+  /// The identity check at sign-up, after Set PIN (migration 0471): required
+  /// (no skip, the default), optional (Skip for now) or off (the old photo
+  /// step, no ID).
+  final SignupIdCheck signup;
+
   factory RiderIdGateRule.fromJson(Object? json) {
     if (json is! Map) return standard;
     int n(String k, int f, int lo, int hi) => json[k] is num ? (json[k] as num).round().clamp(lo, hi) : f;
@@ -63,6 +82,7 @@ class RiderIdGateRule {
       allowPhoto: json['allowPhoto'] != false,
       autoVerifyScore: n('autoVerifyScore', defaultAutoVerifyScore, minScore, maxScore),
       autoSignup: json['autoSignup'] != false,
+      signup: SignupIdCheck.parse(json['signup']),
     );
   }
 
@@ -74,6 +94,7 @@ class RiderIdGateRule {
     'allowPhoto': allowPhoto,
     'autoVerifyScore': autoVerifyScore,
     'autoSignup': autoSignup,
+    'signup': signup.name,
   };
 
   @override
@@ -85,10 +106,12 @@ class RiderIdGateRule {
       other.selfie == selfie &&
       other.allowPhoto == allowPhoto &&
       other.autoVerifyScore == autoVerifyScore &&
-      other.autoSignup == autoSignup;
+      other.autoSignup == autoSignup &&
+      other.signup == signup;
 
   @override
-  int get hashCode => Object.hash(require, idType, nthBooking, selfie, allowPhoto, autoVerifyScore, autoSignup);
+  int get hashCode =>
+      Object.hash(require, idType, nthBooking, selfie, allowPhoto, autoVerifyScore, autoSignup, signup);
 }
 
 /// The whole admin config: a map of 'master' and country names to rules.

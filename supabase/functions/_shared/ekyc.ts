@@ -72,13 +72,25 @@ export async function webhookSignatureValid(
   return false;
 }
 
-/** The body get.ekyc's POST /v1/verifications gets from us. */
-export function createBody(userId: string, purpose: EkycPurpose, test: boolean) {
+/** How the selfie's liveness is captured: get.ekyc's default head turns, or
+ * the three steps (still selfie, one random move, step-back portrait) whose
+ * last photo becomes the profile picture. */
+export type LivenessMode = "turns" | "three_step";
+
+/** The admin's choice (Admin › Settings › eKYC), three steps unless set to turns. */
+export function livenessModeOf(config: unknown): LivenessMode {
+  return (config as { livenessMode?: unknown } | null)?.livenessMode === "turns" ? "turns" : "three_step";
+}
+
+/** The body get.ekyc's POST /v1/verifications gets from us. [mode] null leaves
+ * liveness_mode out, for a get.ekyc that does not know it yet. */
+export function createBody(userId: string, purpose: EkycPurpose, test: boolean, mode: LivenessMode | null = null) {
   return {
     external_ref: userId,
     // Riders and stand staff show an identity document; get.ekyc finds which.
     document_type: "auto",
     require_liveness: true,
+    ...(mode ? { liveness_mode: mode } : {}),
     test,
     // The page runs inside the app, which hears the end through the bridge;
     // this is only the way back if it is ever opened in a browser.
@@ -215,6 +227,13 @@ export function applyPayload(
     face: { score, state: faceState },
     liveness: byName("liveness")?.status === "pass" ? "passed" : "not_checked",
   };
+}
+
+/** Whether get.ekyc's step-back portrait (three-step liveness) is good to use
+ * as the profile picture: its "portrait" check passed. */
+export function portraitPassed(v: Record<string, unknown>): boolean {
+  const checks = ((v.result ?? {}) as Record<string, unknown>).checks;
+  return Array.isArray(checks) && checks.some((c) => c?.name === "portrait" && c?.status === "pass");
 }
 
 /** The webhook's verdict is final only for these; anything else is ignored. */

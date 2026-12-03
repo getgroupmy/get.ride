@@ -186,6 +186,7 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
   late String _idType = widget.rule.idType;
   late bool _allowPhoto = widget.rule.allowPhoto;
   late bool _autoSignup = widget.rule.autoSignup;
+  late SignupIdCheck _signup = widget.rule.signup;
 
   bool get _isMaster => widget.country == 'master';
   bool get _isNew => widget.country == null;
@@ -217,6 +218,7 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
           allowPhoto: _allowPhoto,
           autoVerifyScore: (score ?? RiderIdGateRule.defaultAutoVerifyScore).toInt(),
           autoSignup: _autoSignup,
+          signup: _signup,
         ),
       );
     }
@@ -234,6 +236,7 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
         allowPhoto: _allowPhoto,
         autoVerifyScore: score.toInt(),
         autoSignup: _autoSignup,
+        signup: _signup,
       ),
     );
   }
@@ -321,6 +324,26 @@ class _RiderVerifyDialogState extends State<_RiderVerifyDialog> {
                 ),
               ],
               const SizedBox(height: 8),
+              Text('At sign-up', style: Theme.of(context).textTheme.titleSmall),
+              const SizedBox(height: 4),
+              SegmentedButton<SignupIdCheck>(
+                key: const ValueKey('rider-id-gate-signup'),
+                segments: [
+                  for (final c in SignupIdCheck.values) ButtonSegment(value: c, label: Text(c.label)),
+                ],
+                selected: {_signup},
+                onSelectionChanged: (v) => setState(() => _signup = v.first),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 4, bottom: 4),
+                child: Text(
+                  '${_signup.hint}. After Set PIN: photo ID, then a three-step live selfie through GET.eKYC '
+                  '(still, one random move, step back); the step-back photo becomes the profile picture.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                ),
+              ),
               SwitchListTile(
                 key: const ValueKey('rider-id-gate-auto-signup'),
                 contentPadding: EdgeInsets.zero,
