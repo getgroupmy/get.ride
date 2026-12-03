@@ -356,7 +356,9 @@ export const WAZE_TRIP_BUDGET_MS = 3_000;
 
 /** Asks one server for the whole trip (one call per leg, in order), all of
  * it within [budgetMs]. A leg that fails fails the server, so the caller
- * moves on to the next one. */
+ * moves on to the next one. [clientRef] is the rider as get.map knows them
+ * (map_capture.ts, a salted hash): sent as X-Client-Ref, the servers pass it
+ * on with their answer to get.map, and it changes nothing else. */
 export async function askWazeServer(
   server: WazeServer,
   points: LatLng[],
@@ -364,6 +366,7 @@ export async function askWazeServer(
   budgetMs = WAZE_TRIP_BUDGET_MS,
   sourceName = WAZE_KIND.sourceName,
   departAt: Date | null = null,
+  clientRef: string | null = null,
 ): Promise<WazeResult> {
   const deadline = Date.now() + budgetMs;
   const legs: WazeRoute[] = [];
@@ -381,7 +384,11 @@ export async function askWazeServer(
         ? legDepartAt(departAt, legs.map((l) => Number(l.duration_seconds) / 60))
         : null;
       const res = await fetchImpl(legUrl(server, points[i], points[i + 1], leaves), {
-        headers: { "X-Route-Key": server.key, accept: "application/json" },
+        headers: {
+          "X-Route-Key": server.key,
+          accept: "application/json",
+          ...(clientRef ? { "X-Client-Ref": clientRef } : {}),
+        },
         signal: AbortSignal.timeout(left),
       });
       status = res.status;

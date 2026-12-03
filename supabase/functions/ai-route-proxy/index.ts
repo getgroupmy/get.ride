@@ -109,6 +109,13 @@ import {
 import { nasRouteRequest, parseNasLink } from "../_shared/geo_nas.ts";
 import { departAtFor, departAtParam } from "../_shared/depart_at.ts";
 import {
+  captureMap,
+  clientRef as mapClientRef,
+  deviceReportEvent,
+  inBackground,
+  ownMapCaptureConfig,
+} from "../_shared/map_capture.ts";
+import {
   type AppTiming,
   appTimingOf,
   DEFAULT_APP_TIMING,
@@ -434,6 +441,7 @@ Deno.serve(async (req: Request) => {
     liveFirst,
     timing: serverTimingOf(config as Record<string, unknown>),
     departAt,
+    clientRef: await mapClientRef(userId, ownMapCaptureConfig()?.salt),
   };
   let reason = "no_estimate";
   for (const [i, step] of chain.entries()) {
@@ -475,6 +483,8 @@ interface StepContext {
   timing: ServerTiming;
   /** A scheduled ride's pickup time (depart_at.ts); null for live traffic. */
   departAt: Date | null;
+  /** The rider as get.map knows them (map_capture.ts): sent to the route servers as X-Client-Ref. */
+  clientRef: string | null;
 }
 
 /** The apps' switches (`fare_timing`): whether iPhones ask Apple Maps
@@ -500,6 +510,15 @@ async function logDeviceReport(
 ): Promise<Response> {
   const r = deviceReportOf(raw);
   if (!r) return json({ ok: false, error: "report must be { success, distance_km, duration_min, latency_ms }" }, 400);
+  // To get.map too (map_capture.ts): the phone's Apple Maps touches no server that could send it.
+  const mapConfig = ownMapCaptureConfig();
+  if (mapConfig) {
+    inBackground((async () => {
+      const event = deviceReportEvent(origin, destination, stops, r);
+      event.client_ref = await mapClientRef(userId, mapConfig.salt);
+      await captureMap(event, mapConfig);
+    })());
+  }
   const test = await testAccountCheck(rpcTestAccountLookup((fn, args) => admin.rpc(fn, args)))(userId);
   const standard = r.success ? await standardRoute(origin, destination, stops) : null;
   const { error } = await admin.from("fare_ai_responses").insert({
@@ -766,7 +785,7 @@ async function estimateFromRouteServers(ctx: StepContext, kind: RouteServerKind)
     const left = deadline - Date.now();
     if (left < 300) return { estimate: null, reason: `${p}_out_of_time` };
     const started = Date.now();
-    const result = await askWazeServer(server, points, fetch, left, kind.sourceName, ctx.departAt);
+    const result = await askWazeServer(server, points, fetch, left, kind.sourceName, ctx.departAt, ctx.clientRef);
     const latencyMs = Date.now() - started;
     const parsed: RouteEstimate | null = result.estimate ? { ...result.estimate } : null;
     const standard = await ctx.standardFuture;
