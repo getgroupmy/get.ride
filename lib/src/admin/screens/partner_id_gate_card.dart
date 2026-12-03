@@ -74,7 +74,8 @@ class PartnerIdGateCard extends ConsumerWidget {
 
   Widget _list(BuildContext context, WidgetRef ref, PartnerIdGateConfig config) {
     final countries = (config.require.keys.toSet()..remove('master')).toList()..sort();
-    bool req(String c) => config.require[c] ?? false;
+    // No master rule: required (a country with no rule verifies too).
+    bool req(String c) => config.require[c] ?? (c == 'master');
 
     Widget row({required String label, required String key, required bool isMaster}) {
       final on = req(key);

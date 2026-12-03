@@ -23,7 +23,8 @@ void main() {
     expect(RiderIdGateRule.standard.signup, SignupIdCheck.required);
   });
 
-  Future<void> pump(WidgetTester tester, {SignupIdCheck? rule, Map<String, dynamic> profile = const {}}) async {
+  Future<void> pump(WidgetTester tester,
+      {SignupIdCheck? rule, Map<String, dynamic> profile = const {}, bool pending = false}) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -33,6 +34,7 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: [
         riderIdGateConfigProvider.overrideWith((ref) async => config),
+        idCheckPendingProvider.overrideWith((ref) async => pending),
         profileProvider.overrideWith((ref) async => Profile({'id': 'me', 'name': 'Ali', ...profile})),
       ],
       child: MaterialApp.router(
@@ -75,5 +77,37 @@ void main() {
   testWidgets('an account already verified is not asked again', (tester) async {
     await pump(tester, rule: SignupIdCheck.required, profile: {'id_verified': 'Verified'});
     expect(find.byKey(const ValueKey('signup-id-title')), findsNothing);
+  });
+
+  testWidgets('an ID already with the team: the review view, not the check again', (tester) async {
+    await pump(tester, rule: SignupIdCheck.required, pending: true);
+    expect(find.byKey(const ValueKey('signup-id-review')), findsOneWidget);
+    expect(find.byKey(const ValueKey('signup-id-start')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('signup-id-continue')));
+    await tester.pumpAndSettle();
+    expect(find.text('map'), findsOneWidget);
+  });
+
+  testWidgets('required: the X asks first, then goes on with booking locked', (tester) async {
+    await pump(tester, rule: SignupIdCheck.required);
+    await tester.tap(find.byKey(const ValueKey('signup-id-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('signup-id-later')), findsOneWidget);
+    expect(find.textContaining('stay locked until your ID is verified'), findsOneWidget);
+    await tester.tap(find.text('Verify now'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('signup-id-title')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('signup-id-close')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('signup-id-later-yes')));
+    await tester.pumpAndSettle();
+    expect(find.text('map'), findsOneWidget);
+  });
+
+  testWidgets('optional: the X skips', (tester) async {
+    await pump(tester, rule: SignupIdCheck.optional);
+    await tester.tap(find.byKey(const ValueKey('signup-id-close')));
+    await tester.pumpAndSettle();
+    expect(find.text('map'), findsOneWidget);
   });
 }

@@ -79,3 +79,25 @@ class RiderIdGateRepository {
 }
 
 final riderIdGateRepositoryProvider = Provider((ref) => RiderIdGateRepository(ref));
+
+/// Whether this account's ID check is waiting for an admin (identity_checks
+/// row of kind 'id' still 'Pending Review'; their own rows are readable,
+/// 0281). While it waits, the ID gates say so instead of starting the check
+/// again. False when unreadable: the gate then offers the check, as before.
+final idCheckPendingProvider = FutureProvider<bool>((ref) async {
+  try {
+    final db = ref.watch(supabaseProvider);
+    final me = db.auth.currentUser?.id;
+    if (me == null) return false;
+    final rows = await db
+        .from('identity_checks')
+        .select('id')
+        .eq('user_id', me)
+        .eq('kind', 'id')
+        .eq('status', 'Pending Review')
+        .limit(1);
+    return (rows as List).isNotEmpty;
+  } catch (_) {
+    return false;
+  }
+});

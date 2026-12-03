@@ -58,7 +58,7 @@ void main() {
     test('a Malaysian number is gated where Malaysia requires it', () {
       const config = PartnerIdGateConfig({'Malaysia': true});
       expect(config.requiredIn(partnerGateCountry(phone: '+60123456789')), isTrue);
-      expect(config.requiredIn(null), isFalse, reason: 'no country at all is how it was skipped');
+      expect(config.requiredIn(null), isTrue, reason: 'no country at all is no longer a way past it');
     });
   });
 }

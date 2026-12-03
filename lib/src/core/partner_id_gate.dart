@@ -16,12 +16,16 @@ import 'document_text.dart' show IdDocType, idShowsNonCitizen;
 /// Stored in app_settings.partner_id_gate as {country: {require: bool}},
 /// the same shape as the live-selfie gate (0401).
 class PartnerIdGateConfig {
-  const PartnerIdGateConfig(this.require);
+  const PartnerIdGateConfig(this.require, {this.readable = true});
 
   /// country name (or 'master') -> required.
   final Map<String, bool> require;
 
-  static const empty = PartnerIdGateConfig({});
+  /// False when the rules could not be read (offline, an error): then no
+  /// country is gated here, and the admin review stays the backstop.
+  final bool readable;
+
+  static const empty = PartnerIdGateConfig({}, readable: false);
 
   factory PartnerIdGateConfig.fromJson(Object? json) {
     if (json is! Map) return empty;
@@ -33,10 +37,13 @@ class PartnerIdGateConfig {
 
   /// Whether verification is required for a partner registering in [country]
   /// (their first service country, else their nationality): the country's own
-  /// rule, else the master default, else false.
+  /// rule, else the master default, else required.
   bool requiredIn(String? country) {
+    if (!readable) return false;
     final key = gateCountryKey(country, require.keys);
-    return (key == null ? null : require[key]) ?? require['master'] ?? false;
+    // Required unless the admin said otherwise for the country or the master
+    // rule: a country with no rule of its own verifies too.
+    return (key == null ? null : require[key]) ?? require['master'] ?? true;
   }
 }
 

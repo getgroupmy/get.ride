@@ -14,7 +14,7 @@ import '../../core/partner_id_gate.dart';
 import '../../core/rider_id_gate.dart' show RiderIdGateRule;
 import '../../providers.dart';
 import '../../widgets/page_style_host.dart';
-import '../ride/rider_id_gate_flow.dart' show runIdVerification;
+import '../ride/rider_id_gate_flow.dart' show idCheckPending, runIdVerification, showIdUnderReview;
 
 /// The admin's per-country partner gate (partner_id_gate_config RPC, 0442),
 /// re-read when invalidated. Empty (off everywhere) on any error.
@@ -75,6 +75,13 @@ Future<bool> ensurePartnerIdVerified(
   );
   if (!blocked) return true;
   if (!context.mounted) return false;
+  // An ID already with the team: wait for its decision rather than run the
+  // check again (an unverified partner goes on only once it is approved).
+  if (!verified && await idCheckPending(ref)) {
+    if (context.mounted) await showIdUnderReview(context, 'carry on with your partner registration');
+    return false;
+  }
+  if (!context.mounted) return false;
 
   final go = await showAppDialog<bool>(
     id: 'partner.id-verify-intro',
@@ -94,12 +101,34 @@ Future<bool> ensurePartnerIdVerified(
     ref,
     RiderIdGateRule.standard,
     verifiedMessage: 'Identity verified. You can continue your registration.',
-    pendingMessage:
-        'Thanks — your ID is being submitted for review. You can continue your registration now.',
+    pendingMessage: "Thanks. Your ID is with our team for review. We'll let you know once it's approved, "
+        'and then you can carry on with your registration.',
   );
-  // Once a check is submitted the partner may go on — the admin reviews the
-  // whole application. An already-verified partner may go on regardless.
-  return result.submitted || verified;
+  // Only an approved ID lets an unverified partner go on (approved by itself
+  // or by the team); one sent for review waits. An already-verified partner
+  // may go on regardless.
+  return result.verified || verified;
+}
+
+/// The partner's "Get started": the identity check comes first. An unverified
+/// person verifies here (GET.eKYC) and goes on only once their ID is approved,
+/// wherever the country's partner rule asks for it (every country, unless the
+/// admin set one to not required).
+Future<bool> ensurePartnerIdBeforeStart(BuildContext context, WidgetRef ref) async {
+  final String? country;
+  try {
+    final p = await ref.read(profileProvider.future);
+    if (p?.isIdVerified ?? false) return true;
+    country = partnerGateCountry(
+      registration: p?.nationality,
+      currentCountry: p?.currentCountry,
+      phone: p?.phone,
+    );
+  } catch (_) {
+    return true; // unreadable: the identity step and the admin review still ask
+  }
+  if (!context.mounted) return false;
+  return ensurePartnerIdVerified(context, ref, country: country, pickedCitizensOnly: false);
 }
 
 /// The intro before a partner verifies their identity at registration.
