@@ -48,7 +48,9 @@ void main() {
   test('what the app says after the answer', () {
     expect(idReadEndMessage(IdReadAnswer.confirmed), contains('Saved to your profile'));
     expect(idReadEndMessage(IdReadAnswer.duplicate), isNull, reason: 'the page itself said it');
-    expect(idReadEndMessage(IdReadAnswer.wrong), contains('correct your details'));
+    expect(idReadEndMessage(IdReadAnswer.wrong), contains("correct what's wrong"));
+    expect(idReadEndMessage(IdReadAnswer.wrong, verified: true), contains("You're verified"));
+    expect(idReadEndMessage(IdReadAnswer.confirmed, verified: true), isNull, reason: 'the page said it');
     expect(idReadEndMessage(IdReadAnswer.overridden), isNull, reason: 'the check runs again');
     expect(idReadEndMessage(null), isNull);
   });
@@ -61,6 +63,8 @@ void main() {
     Map<String, dynamic> read = row,
     bool testOverride = false,
     Future<void> Function()? onOverride,
+    List<(List<IdReadFix>, String?)>? reports,
+    List<String>? addresses,
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
@@ -78,7 +82,11 @@ void main() {
                 calls.add((confirm, note));
                 if (fail != null) throw fail;
                 return taken;
-              }, onOverride: onOverride),
+              }, report: (fixes, note) async {
+                reports?.add((fixes, note));
+                if (fail != null) throw fail;
+                return taken;
+              }, onOverride: onOverride, saveCurrentAddress: addresses == null ? null : (a) async => addresses.add(a)),
             ),
             child: const Text('go'),
           ),
@@ -102,19 +110,95 @@ void main() {
     expect(results, [IdReadAnswer.confirmed]);
   });
 
-  testWidgets("Something's wrong sends the note, not the details", (tester) async {
+  testWidgets("Something's wrong reports the ticked lines and what they should be (0477)", (tester) async {
     final results = <IdReadAnswer?>[];
-    final calls = await open(tester, results);
+    final reports = <(List<IdReadFix>, String?)>[];
+    final calls = await open(tester, results, reports: reports);
     await tester.tap(find.byKey(const ValueKey('id-read-wrong')));
     await tester.pumpAndSettle();
     final send = find.byKey(const ValueKey('id-read-wrong-send'));
-    expect(tester.widget<FilledButton>(send).onPressed, isNull, reason: 'a note is needed');
-    await tester.enterText(find.byKey(const ValueKey('id-read-wrong-note')), 'Name spelt wrong');
+    expect(tester.widget<FilledButton>(send).onPressed, isNull, reason: 'a tick or a note is needed');
+    await tester.tap(find.byKey(const ValueKey('id-read-fix-name')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('id-read-fix-name-value')), 'KABIR SINGH');
+    await tester.enterText(find.byKey(const ValueKey('id-read-wrong-note')), 'One letter off');
     await tester.pump();
     await tester.tap(send);
     await tester.pumpAndSettle();
-    expect(calls, [(false, 'Name spelt wrong')]);
+    expect(calls, isEmpty, reason: 'a report, not Confirm');
+    expect(reports, hasLength(1));
+    expect(reports.single.$1, [(field: 'name', correct: 'KABIR SINGH')]);
+    expect(reports.single.$2, 'One letter off');
     expect(results, [IdReadAnswer.wrong]);
+    expect(idReadFixesJson(reports.single.$1), [
+      {'field': 'name', 'correct': 'KABIR SINGH'},
+    ]);
+  });
+
+  group('verified straight away (0477)', () {
+    const approved = {...row, 'status': 'Approved'};
+
+    testWidgets('shows what was saved and closes by itself after 10 seconds', (tester) async {
+      final results = <IdReadAnswer?>[];
+      await open(tester, results, read: approved);
+      expect(find.byKey(const ValueKey('id-read-verified')), findsOneWidget);
+      expect(find.text('KABEER SINGH'), findsOneWidget);
+      expect(find.byKey(const ValueKey('id-read-confirm')), findsNothing, reason: 'nothing to confirm');
+      expect(find.text('OK (10)'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('OK (7)'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 7));
+      await tester.pumpAndSettle();
+      expect(results, [IdReadAnswer.confirmed]);
+    });
+
+    testWidgets('a touch stops the countdown; OK still closes', (tester) async {
+      final results = <IdReadAnswer?>[];
+      await open(tester, results, read: approved);
+      await tester.tap(find.byKey(const ValueKey('id-read-verified')));
+      await tester.pump();
+      expect(find.text('OK'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 15));
+      expect(results, isEmpty, reason: 'it waits for them');
+      await tester.tap(find.byKey(const ValueKey('id-read-ok')));
+      await tester.pumpAndSettle();
+      expect(results, [IdReadAnswer.confirmed]);
+    });
+
+    testWidgets('a current address goes beside the ID address, never over it', (tester) async {
+      final results = <IdReadAnswer?>[];
+      final addresses = <String>[];
+      await open(tester, results, read: approved, addresses: addresses);
+      await tester.tap(find.byKey(const ValueKey('id-read-current-address-button')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('current-address-field')), 'NO 9, JALAN BARU, KL');
+      await tester.tap(find.byKey(const ValueKey('current-address-save')));
+      await tester.pumpAndSettle();
+      expect(addresses, ['NO 9, JALAN BARU, KL']);
+      expect(find.textContaining('NO 25, JALAN ECO MAJESTIC'), findsOneWidget, reason: 'the ID address stays');
+      expect(find.byKey(const ValueKey('id-read-current-address')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 15));
+      expect(results, isEmpty, reason: 'adding it stopped the countdown');
+    });
+
+    testWidgets("Something's wrong stops the countdown and reports", (tester) async {
+      final results = <IdReadAnswer?>[];
+      final reports = <(List<IdReadFix>, String?)>[];
+      await open(tester, results, read: approved, reports: reports);
+      await tester.tap(find.byKey(const ValueKey('id-read-wrong')));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 15));
+      expect(results, isEmpty, reason: 'the countdown stopped');
+      await tester.tap(find.byKey(const ValueKey('id-read-fix-gender')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('id-read-fix-gender-female')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('id-read-wrong-send')));
+      await tester.pumpAndSettle();
+      expect(reports.single.$1, [(field: 'gender', correct: 'female')]);
+      expect(reports.single.$2, isNull);
+      expect(results, [IdReadAnswer.wrong]);
+    });
   });
 
   testWidgets('an ID number found on another account on Confirm stops the flow', (tester) async {

@@ -51,10 +51,11 @@ class EkycRepository {
     return state;
   }
 
-  /// What the session's ID check read off the card while it waits for
-  /// review, for the person to confirm, or the check dropped as a duplicate
-  /// ID (0472), for them to be told. Null when there is no such check,
-  /// nothing was read, or it can't be read now.
+  /// What the session's ID check read off the card: while it waits for
+  /// review, for the person to confirm; once approved (0477), to show what
+  /// was saved; or the check dropped as a duplicate ID (0472), for them to be
+  /// told. Null when there is no such check, nothing was read, or it can't be
+  /// read now.
   Future<IdCheckRead?> readFor(String sessionId) async {
     try {
       final db = _ref.read(supabaseProvider);
@@ -78,7 +79,8 @@ class EkycRepository {
         } catch (_) {}
         return read.withTestOverride(override);
       }
-      return row?['status'] != 'Pending Review' || read.isEmpty ? null : read;
+      final status = row?['status'];
+      return (status != 'Pending Review' && status != 'Approved') || read.isEmpty ? null : read;
     } catch (_) {
       return null;
     }
@@ -91,6 +93,19 @@ class EkycRepository {
   Future<bool> confirmRead(String checkId, {required bool confirm, String? note}) async {
     final res = await _ref.read(supabaseProvider).rpc('identity_read_confirm',
         params: {'p_check': checkId, 'p_confirm': confirm, 'p_note': note});
+    return res is Map && res['duplicate'] == true;
+  }
+
+  /// The person's report that lines read off their ID are wrong
+  /// (identity_read_report, 0477): the details stay saved, a support ticket
+  /// opens for the team and GET.eKYC is told. Returns true when the ID number
+  /// turned out to be on another account (the check was dropped).
+  Future<bool> report(String checkId, List<IdReadFix> fixes, {String? note}) async {
+    final res = await _ref.read(supabaseProvider).rpc('identity_read_report', params: {
+      'p_check': checkId,
+      'p_fields': idReadFixesJson(fixes),
+      'p_note': (note ?? '').trim().isEmpty ? null : note!.trim(),
+    });
     return res is Map && res['duplicate'] == true;
   }
 

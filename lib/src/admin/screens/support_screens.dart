@@ -20,6 +20,7 @@ import '../admin_access.dart';
 import '../admin_providers.dart';
 import '../widgets/admin_widgets.dart';
 import '../widgets/trip_audio_panel.dart';
+import 'id_report_panel.dart';
 import 'support_agents.dart';
 import '../../data/live_tables.dart';
 import '../../widgets/storage_image.dart';
@@ -359,6 +360,17 @@ class _AdminSupportChatScreenState extends ConsumerState<AdminSupportChatScreen>
                       onPressed: () => context.go('/admin/rides?ride=${ticket['request_id']}'),
                       child: const Text('Open the trip'),
                     ),
+            ),
+          // An ID details report (0477): what was read wrong, and Apply.
+          if (ticket != null && ticket['identity_report_id'] != null)
+            IdReportPanel(
+              key: ValueKey('id-report-${ticket['identity_report_id']}'),
+              ticketId: widget.ticketId,
+              canEdit: canEdit,
+              onApplied: () {
+                ref.invalidate(adminTicketsProvider);
+                _load();
+              },
             ),
           if (ticket != null && ticket['profile_id'] != null)
             TripAudioPanel(profileId: '${ticket['profile_id']}', ticketId: widget.ticketId, canEdit: canEdit),

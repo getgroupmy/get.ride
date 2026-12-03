@@ -18,6 +18,7 @@ import '../../widgets/side_menu_host.dart';
 import '../settings/change_pin_screen.dart' show pinSetProvider;
 import '../team/team_profile_card.dart' show TeamProfileCard;
 import 'account_screen.dart' show confirmSignOut;
+import 'current_address.dart';
 import 'referral_screen.dart' show myReferrerProvider;
 
 /// An ID or passport number with all but its last four characters hidden:
@@ -162,7 +163,30 @@ class _ProfileBody extends ConsumerWidget {
             (p?.idNumber ?? '').trim().isEmpty ? 'Not set' : maskIdNumber(p!.idNumber!),
             key: const ValueKey('profile-id'),
           ),
-          row(Icons.home_outlined, 'Address', shown(p?.address)),
+          row(Icons.home_outlined, p?.addressFromId == true ? 'Address (from your ID)' : 'Address', shown(p?.address)),
+          // Where they live now, beside the ID's address (0477).
+          if ((p?.currentAddress ?? '').trim().isNotEmpty)
+            row(Icons.location_on_outlined, 'Current address', p!.currentAddress!.trim(),
+                key: const ValueKey('profile-current-address')),
+          if (p != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const ValueKey('profile-current-address-button'),
+                icon: const Icon(Icons.add_location_alt_outlined),
+                label: Text(currentAddressAction(p.currentAddress)),
+                onPressed: () async {
+                  final v = await askCurrentAddress(context, current: p.currentAddress);
+                  if (v == null) return;
+                  try {
+                    await ref.read(accountRepositoryProvider).setCurrentAddress(v);
+                    ref.invalidate(profileProvider);
+                  } catch (e) {
+                    if (context.mounted) showError(context, e);
+                  }
+                },
+              ),
+            ),
         ]),
         // Team (0358): join / change team + view members. Hides itself when the
         // team status is unavailable (legacy session, or before 0358).

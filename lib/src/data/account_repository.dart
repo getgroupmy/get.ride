@@ -42,6 +42,16 @@ class AccountRepository {
     }).eq('id', _uid);
   }
 
+  /// Where the person lives now, beside the address from their ID (0477);
+  /// blank clears it.
+  Future<void> setCurrentAddress(String address) async {
+    final v = address.trim();
+    await _db.from('profiles').update({
+      'current_address': v.isEmpty ? null : v,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    }).eq('id', _uid);
+  }
+
   /// Uploads a profile photo to this account's folder in `avatars` and
   /// saves its public URL on the profile. Returns the URL.
   Future<String> uploadAvatar(Uint8List bytes, {required String ext, required String contentType}) async {
