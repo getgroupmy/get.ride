@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/ekyc.dart';
 import '../../data/ekyc_repository.dart';
+import '../../data/rider_id_gate_repository.dart' show idCheckPendingProvider;
 import '../../providers.dart';
 import '../../widgets/common.dart' show showError, showInfo;
 import '../../widgets/in_app_page.dart' show webViewSupported;
@@ -77,12 +78,18 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
       final read = await repo.readFor(started.sessionId);
       if (read != null && context.mounted) {
         answered = await showIdReadConfirm(context, read, ({required bool confirm, String? note}) async {
-          final taken = await repo.confirmRead(read.checkId, confirm: confirm, note: note);
+          final duplicate = await repo.confirmRead(read.checkId, confirm: confirm, note: note);
           ref.invalidate(profileProvider);
-          return taken;
+          return duplicate;
         });
       }
     }
+  }
+  // A duplicate ID: the check was dropped. Nothing was sent for review, so
+  // the flow stops here and the next try starts GET.eKYC again.
+  if (answered == IdReadAnswer.duplicate) {
+    ref.invalidate(idCheckPendingProvider);
+    return none;
   }
   if (!context.mounted) return (sent: sent, verified: verified, unavailable: false);
   final msg = (verified ? null : idReadEndMessage(answered)) ?? ekycEndMessage(outcome, verified: verified);
@@ -97,9 +104,8 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
 String? idReadEndMessage(IdReadAnswer? answer) => switch (answer) {
       IdReadAnswer.confirmed =>
         "Saved to your profile. Our team is checking your ID and we'll let you know once it's approved.",
-      IdReadAnswer.confirmedIdTaken =>
-        "Saved to your profile, except your ID number: it's already on another GET.ride account. "
-            "Our team is checking your ID and we'll let you know.",
+      // The page itself told them to contact the admin.
+      IdReadAnswer.duplicate => null,
       IdReadAnswer.wrong => "Thanks. Our team will check your ID and correct your details, and we'll let you know.",
       null => null,
     };

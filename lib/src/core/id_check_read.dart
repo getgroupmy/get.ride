@@ -13,6 +13,7 @@ class IdCheckRead {
     this.address,
     this.expiry,
     this.docType,
+    this.duplicate = false,
   });
 
   /// identity_checks.id, for identity_read_confirm.
@@ -33,6 +34,10 @@ class IdCheckRead {
   /// yyyy-mm-dd; a MyKad has none.
   final String? expiry;
   final String? docType;
+
+  /// The ID number is already on another account: the check was dropped
+  /// (Rejected, 'duplicate_id', 0472) and the person must contact the admin.
+  final bool duplicate;
 
   /// From an identity_checks row; null without an id.
   static IdCheckRead? fromRow(Map<String, dynamic>? row) {
@@ -55,6 +60,7 @@ class IdCheckRead {
       address: s('read_address'),
       expiry: s('read_expiry'),
       docType: s('doc_type'),
+      duplicate: row['status'] == 'Rejected' && row['reject_reason'] == 'duplicate_id',
     );
   }
 

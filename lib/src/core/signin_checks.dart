@@ -40,6 +40,7 @@ const rejectReasons = <String, String>{
   'expired': 'Expired',
   'wrong_document': 'Wrong document',
   'other': 'Other',
+  'duplicate_id': 'ID on another account',
 };
 
 /// "Photo blurry: Use better light", or the note alone, or null.

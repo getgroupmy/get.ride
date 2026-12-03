@@ -33,36 +33,53 @@ void main() {
     expect(IdCheckRead.fromRow(null), isNull);
     expect(IdCheckRead.fromRow(const {'read_name': 'X'}), isNull, reason: 'no id');
     expect(IdCheckRead.fromRow(const {'id': 'c'})!.isEmpty, isTrue);
+    expect(r.duplicate, isFalse);
+    expect(
+      IdCheckRead.fromRow(const {'id': 'c', 'status': 'Rejected', 'reject_reason': 'duplicate_id'})!.duplicate,
+      isTrue,
+    );
+    expect(IdCheckRead.fromRow(const {'id': 'c', 'status': 'Rejected', 'reject_reason': 'other'})!.duplicate, isFalse);
     final passport = IdCheckRead.fromRow(const {'id': 'c', 'doc_type': 'passport', 'read_passport': 'A123'})!;
     expect([passport.idNumber, passport.idNumberLabel], ['A123', 'Passport number']);
   });
 
   test('what the app says after the answer', () {
     expect(idReadEndMessage(IdReadAnswer.confirmed), contains('Saved to your profile'));
-    expect(idReadEndMessage(IdReadAnswer.confirmedIdTaken), contains('another GET.ride account'));
+    expect(idReadEndMessage(IdReadAnswer.duplicate), isNull, reason: 'the page itself said it');
     expect(idReadEndMessage(IdReadAnswer.wrong), contains('correct your details'));
     expect(idReadEndMessage(null), isNull);
   });
 
-  Future<List<(bool, String?)>> open(WidgetTester tester, List<IdReadAnswer?> results,
-      {Object? fail, bool taken = false}) async {
+  Future<List<(bool, String?)>> open(
+    WidgetTester tester,
+    List<IdReadAnswer?> results, {
+    Object? fail,
+    bool taken = false,
+    Map<String, dynamic> read = row,
+  }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final calls = <(bool, String?)>[];
-    await tester.pumpWidget(MaterialApp(
-      home: Builder(
-        builder: (context) => TextButton(
-          onPressed: () async => results.add(await showIdReadConfirm(context, IdCheckRead.fromRow(row)!,
-              ({required bool confirm, String? note}) async {
-            calls.add((confirm, note));
-            if (fail != null) throw fail;
-            return taken;
-          })),
-          child: const Text('go'),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () async => results.add(
+              await showIdReadConfirm(context, IdCheckRead.fromRow(read)!, ({
+                required bool confirm,
+                String? note,
+              }) async {
+                calls.add((confirm, note));
+                if (fail != null) throw fail;
+                return taken;
+              }),
+            ),
+            child: const Text('go'),
+          ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
     return calls;
@@ -95,12 +112,31 @@ void main() {
     expect(results, [IdReadAnswer.wrong]);
   });
 
-  testWidgets('an ID number already on another account', (tester) async {
+  testWidgets('an ID number found on another account on Confirm stops the flow', (tester) async {
     final results = <IdReadAnswer?>[];
-    await open(tester, results, taken: true);
+    final calls = await open(tester, results, taken: true);
     await tester.tap(find.byKey(const ValueKey('id-read-confirm')));
     await tester.pumpAndSettle();
-    expect(results, [IdReadAnswer.confirmedIdTaken]);
+    expect(calls, [(true, null)]);
+    expect(results, isEmpty, reason: 'it stays open to say what to do');
+    expect(find.byKey(const ValueKey('id-read-duplicate')), findsOneWidget);
+    expect(find.textContaining('830825-08-6367'), findsOneWidget);
+    expect(find.byKey(const ValueKey('id-read-confirm')), findsNothing, reason: 'no way to go on');
+    await tester.tap(find.byKey(const ValueKey('id-read-duplicate-ok')));
+    await tester.pumpAndSettle();
+    expect(results, [IdReadAnswer.duplicate]);
+  });
+
+  testWidgets('a check the server already dropped opens on the duplicate page', (tester) async {
+    final results = <IdReadAnswer?>[];
+    final calls = await open(tester, results, read: {...row, 'status': 'Rejected', 'reject_reason': 'duplicate_id'});
+    expect(find.byKey(const ValueKey('id-read-duplicate')), findsOneWidget);
+    expect(find.byKey(const ValueKey('id-read-contact-admin')), findsOneWidget);
+    expect(find.byKey(const ValueKey('id-read-confirm')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('id-read-close')));
+    await tester.pumpAndSettle();
+    expect(calls, isEmpty);
+    expect(results, [IdReadAnswer.duplicate], reason: 'closing still stops the flow');
   });
 
   testWidgets('a refusal stays on the page', (tester) async {

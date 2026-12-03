@@ -51,9 +51,10 @@ class EkycRepository {
     return state;
   }
 
-  /// What the session's ID check read off the card, while that check still
-  /// waits for review (0472), for the person to confirm. Null when there is
-  /// no such check, nothing was read, or it can't be read now.
+  /// What the session's ID check read off the card while it waits for
+  /// review, for the person to confirm, or the check dropped as a duplicate
+  /// ID (0472), for them to be told. Null when there is no such check,
+  /// nothing was read, or it can't be read now.
   Future<IdCheckRead?> readFor(String sessionId) async {
     try {
       final db = _ref.read(supabaseProvider);
@@ -62,15 +63,14 @@ class EkycRepository {
       if (checkId is! String) return null;
       final row = await db
           .from('identity_checks')
-          .select(
-            'id, doc_type, read_name, read_ic, read_passport, read_birth, read_gender, read_nationality, '
-            'read_address, read_expiry',
-          )
+          .select('id, status, reject_reason, doc_type, read_name, read_ic, read_passport, read_birth, read_gender, '
+              'read_nationality, read_address, read_expiry')
           .eq('id', checkId)
-          .eq('status', 'Pending Review')
           .maybeSingle();
       final read = IdCheckRead.fromRow(row);
-      return read == null || read.isEmpty ? null : read;
+      if (read == null) return null;
+      if (read.duplicate) return read;
+      return row?['status'] != 'Pending Review' || read.isEmpty ? null : read;
     } catch (_) {
       return null;
     }
@@ -78,12 +78,12 @@ class EkycRepository {
 
   /// The person's answer on what was read (identity_read_confirm, 0472):
   /// [confirm] saves the details to their profile; otherwise [note] goes to
-  /// the team. Returns whether the ID number is already on another account
-  /// (then it was left off this profile).
+  /// the team. Returns true when the ID number turned out to be on another
+  /// account: the check was dropped and nothing was saved.
   Future<bool> confirmRead(String checkId, {required bool confirm, String? note}) async {
     final res = await _ref.read(supabaseProvider).rpc('identity_read_confirm',
         params: {'p_check': checkId, 'p_confirm': confirm, 'p_note': note});
-    return res is Map && res['id_taken'] == true;
+    return res is Map && res['duplicate'] == true;
   }
 
   Future<EkycConfig> setConfig(EkycConfig c) async =>
