@@ -1,6 +1,6 @@
 // The demo account (migration 0466): +60 12-345 6789 signs in with the code
 // 123456 (no SMS) while Admin › Settings › App Settings › Demo account is on,
-// and is reset every hour at :30. Anyone still in it is signed out at their
+// and is reset every half hour, at :00 and :30. Anyone still in it is signed out at their
 // next step.
 
 /// The code the demo number signs in with.
@@ -61,8 +61,9 @@ String demoLastResetLine(DateTime? at, int accounts, {required String Function(D
   return 'Last reset ${when(at.toLocal())} ($what).';
 }
 
-/// The next :30 after [now], when the hourly reset runs.
+/// The next :00 or :30 after [now], when the half-hourly reset runs (0474).
 DateTime nextDemoReset(DateTime now) {
-  final half = DateTime(now.year, now.month, now.day, now.hour, 30);
-  return now.isBefore(half) ? half : half.add(const Duration(hours: 1));
+  final hour = DateTime(now.year, now.month, now.day, now.hour);
+  final half = hour.add(const Duration(minutes: 30));
+  return now.isBefore(half) ? half : hour.add(const Duration(hours: 1));
 }

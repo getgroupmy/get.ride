@@ -64,11 +64,12 @@ void main() {
     });
   });
 
-  group('the hourly reset', () {
-    test('next :30', () {
+  group('the half-hourly reset', () {
+    test('next :00 or :30', () {
       expect(nextDemoReset(DateTime(2026, 12, 2, 9, 10)), DateTime(2026, 12, 2, 9, 30));
-      expect(nextDemoReset(DateTime(2026, 12, 2, 9, 30)), DateTime(2026, 12, 2, 10, 30));
-      expect(nextDemoReset(DateTime(2026, 12, 2, 23, 45)), DateTime(2026, 12, 3, 0, 30));
+      expect(nextDemoReset(DateTime(2026, 12, 2, 9, 30)), DateTime(2026, 12, 2, 10));
+      expect(nextDemoReset(DateTime(2026, 12, 2, 9, 0)), DateTime(2026, 12, 2, 9, 30));
+      expect(nextDemoReset(DateTime(2026, 12, 2, 23, 45)), DateTime(2026, 12, 3));
     });
 
     test('last reset line', () {
