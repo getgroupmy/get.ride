@@ -41,10 +41,11 @@
 --    with Idempotency-Key = the report's id. Field names are GET.eKYC's own
 --    (full_name, id_number, date_of_birth, sex, citizenship, address,
 --    expiry_date). The cron job ekyc-feedback (every 10 minutes) reads the
---    answers and sends again until GET.eKYC takes it (2xx, or 409 already
---    received), backing off to six hours; after 30 days it stops and the
---    report says 'failed'. Until GET.eKYC has the endpoint (404), reports
---    simply wait.
+--    answers and sends again until GET.eKYC takes it (2xx), backing off to six
+--    hours. GET.eKYC's final refusals end it as 'failed': 409 (verification
+--    erased), 429 (it has 20 reports), 422 (malformed) and 404 "verification
+--    not found"; so does 30 days of trying. Until GET.eKYC has the endpoint
+--    (404 "Not Found", 405), reports simply wait.
 -- ============================================================================
 
 -- ---- 1. Saved from the ID --------------------------------------------------------------------------
@@ -601,13 +602,15 @@ as $$
 declare
   r public.identity_reports;
   v_code int;
+  v_detail text;
   v_done boolean;
   v_sent int := 0;
   v_tried int := 0;
 begin
   for r in select * from public.identity_reports where feedback_state = 'pending' and feedback_request_id is not null
   loop
-    select h.status_code, true into v_code, v_done from net._http_response h where h.id = r.feedback_request_id;
+    select h.status_code, left(coalesce(h.content, ''), 300), true into v_code, v_detail, v_done
+      from net._http_response h where h.id = r.feedback_request_id;
     if v_done is null then
       -- No answer yet; after an hour it is taken as lost and sent again.
       if r.feedback_next_at is null or r.feedback_next_at < now() - interval '1 hour' then
@@ -616,12 +619,17 @@ begin
       continue;
     end if;
     delete from net._http_response h where h.id = r.feedback_request_id;
-    if v_code between 200 and 299 or v_code = 409 then
+    if v_code between 200 and 299 then
       update public.identity_reports
          set feedback_state = 'sent', feedback_status = v_code, feedback_sent_at = now(), feedback_request_id = null
        where id = r.id;
       v_sent := v_sent + 1;
-    elsif r.created_at < now() - interval '30 days' then
+    -- Final answers, never sent again: 409 the verification was erased,
+    -- 429 it has its 20 reports, 422 refused as malformed, and a 404 from the
+    -- endpoint itself ("verification not found"). A 404 "Not Found" (or 405)
+    -- is a GET.eKYC without the endpoint yet: it waits.
+    elsif v_code in (409, 422, 429) or (v_code = 404 and v_detail ilike '%verification not found%')
+          or r.created_at < now() - interval '30 days' then
       update public.identity_reports set feedback_state = 'failed', feedback_status = v_code, feedback_request_id = null
        where id = r.id;
     else
@@ -631,6 +639,7 @@ begin
        where id = r.id;
     end if;
     v_done := null;
+    v_detail := null;
   end loop;
 
   for r in select * from public.identity_reports
