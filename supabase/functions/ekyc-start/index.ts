@@ -7,6 +7,9 @@
 // app only ever sees the page's link. The result arrives at ekyc-webhook.
 //
 // Request:  POST { purpose: "rider_gate" | "first" } with the user's token.
+// The selfie runs get.ekyc's three steps (still, one random move, step-back
+// portrait) unless Admin › Settings › eKYC sets livenessMode "turns"; the
+// portrait becomes the profile picture (ekyc-webhook).
 // Response: 200 { url, session_id, expires_at }
 //           400 bad_request · 401 not_signed_in · 403 ekyc_off
 //           503 no_key · 502 unavailable
@@ -16,7 +19,7 @@
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { createBody, EKYC_TIMEOUT_MS, type EkycPurpose, ekycServer } from "../_shared/ekyc.ts";
+import { createBody, EKYC_TIMEOUT_MS, type EkycPurpose, ekycServer, livenessModeOf } from "../_shared/ekyc.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -68,12 +71,23 @@ Deno.serve(async (req) => {
 
   let created: Record<string, unknown>;
   try {
-    const res = await fetch(`${server.url}/v1/verifications`, {
-      method: "POST",
-      headers: { "X-API-Key": server.secret, "Content-Type": "application/json" },
-      body: JSON.stringify(createBody(uid, purpose as EkycPurpose, config.test === true)),
-      signal: AbortSignal.timeout(EKYC_TIMEOUT_MS),
-    });
+    // The three-step selfie (still, one move, step-back portrait) unless the
+    // admin chose the head turns. A get.ekyc that doesn't know liveness_mode
+    // yet refuses the request: it is asked once more without it, so the check
+    // still runs with its own turns.
+    const mode = livenessModeOf(config);
+    const create = (m: typeof mode | null) =>
+      fetch(`${server.url}/v1/verifications`, {
+        method: "POST",
+        headers: { "X-API-Key": server.secret, "Content-Type": "application/json" },
+        body: JSON.stringify(createBody(uid, purpose as EkycPurpose, config.test === true, m)),
+        signal: AbortSignal.timeout(EKYC_TIMEOUT_MS),
+      });
+    let res = await create(mode === "turns" ? null : mode);
+    if ((res.status === 400 || res.status === 422) && mode !== "turns") {
+      console.log("ekyc-start: GET.eKYC refused liveness_mode, asking without it", res.status);
+      res = await create(null);
+    }
     created = await res.json().catch(() => ({}));
     if (!res.ok || typeof created.id !== "string" || typeof created.hosted_url !== "string") {
       console.error("ekyc-start: GET.eKYC answered", res.status, created?.detail ?? "");

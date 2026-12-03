@@ -3,6 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/avatar.dart';
+import '../../core/date_order.dart' show formatStoredDateForUser;
+import '../../core/rider_id_gate.dart';
+import '../../data/rider_id_gate_repository.dart' show riderIdGateConfigProvider;
+import '../ride/rider_id_gate_flow.dart' show runIdVerification;
 import '../../data/identity_repository.dart' show recordProfileSelfie;
 import '../../providers.dart';
 import '../../widgets/busy.dart';
@@ -71,8 +75,167 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
 
   void _done() => context.go(widget.next);
 
+  /// The identity step's state: null before it runs, then verified or sent
+  /// for review (migration 0471).
+  bool? _verified;
+  bool _checking = false;
+
+  Future<void> _verify(RiderIdGateRule rule) async {
+    setState(() => _checking = true);
+    final r = await runIdVerification(
+      context,
+      ref,
+      rule,
+      verifiedMessage: "You're verified.",
+      pendingMessage: 'Thanks. Your ID is with our team for a quick check.',
+    );
+    if (!mounted) return;
+    ref.invalidate(profileProvider);
+    setState(() {
+      _checking = false;
+      if (r.verified || r.submitted) _verified = r.verified;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    // The country's rule for the identity check at sign-up (0471): the
+    // person's country, else nationality, else the phone number's (0470).
+    // Unreadable (offline, an older database): the photo step as before; the
+    // booking and partner gates still ask for the ID later.
+    final config = ref.watch(riderIdGateConfigProvider);
+    final p = ref.watch(profileProvider).value;
+    if (config.isLoading && !config.hasValue) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    final rule = config.hasValue
+        ? config.requireValue.ruleForRider(currentCountry: p?.currentCountry, nationality: p?.nationality, phone: p?.phone)
+        : null;
+    final check = rule == null || p?.isIdVerified == true && _verified == null ? SignupIdCheck.off : rule.signup;
+    if (check == SignupIdCheck.off) return _photoStep(context);
+    return _identityStep(context, rule!, check);
+  }
+
+  Widget _identityStep(BuildContext context, RiderIdGateRule rule, SignupIdCheck check) {
+    final t = Theme.of(context);
+    final p = ref.watch(profileProvider).value;
+    final muted = t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant);
+    final done = _verified != null;
+    Widget step(int n, String text) => Card(
+          margin: const EdgeInsets.only(bottom: 8),
+          child: ListTile(leading: CircleAvatar(radius: 16, child: Text('$n')), title: Text(text)),
+        );
+    final passportOnly = rule.idType == 'passport';
+    final children = <Widget>[
+      if (!done) ...[
+        Text('Verify your identity', key: const ValueKey('signup-id-title'), style: t.textTheme.headlineSmall),
+        const SizedBox(height: 8),
+        Text(
+          '${check == SignupIdCheck.required ? 'Every account is verified before it can book or drive.' : 'Verify now and you can book from day one.'} '
+          'It takes about a minute.',
+          style: t.textTheme.bodyLarge,
+        ),
+        const SizedBox(height: 20),
+        step(1, passportOnly ? 'A photo of your passport' : 'A photo of your MyKad or passport'),
+        if (!passportOnly) step(2, 'The back of your MyKad'),
+        step(passportOnly ? 2 : 3,
+            'A live selfie in 3 quick steps: look at the camera, one move, then hold the phone further away. '
+            'The last photo becomes your profile picture.'),
+        const SizedBox(height: 8),
+        Text('Checked by GET.eKYC. Your ID is seen only by GET.ride\'s team, and the photos are kept 7 days to '
+            'improve the checks.', style: muted),
+        const SizedBox(height: 24),
+        BusyButton.filled(
+          key: const ValueKey('signup-id-start'),
+          onPressed: _checking ? null : () => _verify(rule),
+          child: const Text('Start'),
+        ),
+        if (check == SignupIdCheck.optional)
+          TextButton(
+            key: const ValueKey('signup-id-skip'),
+            onPressed: _checking ? null : _done,
+            child: const Text('Skip for now'),
+          ),
+      ] else if (_verified == true) ...[
+        Icon(Icons.verified, size: 72, color: t.colorScheme.primary),
+        const SizedBox(height: 8),
+        Text("You're verified", key: const ValueKey('signup-id-verified'), textAlign: TextAlign.center,
+            style: t.textTheme.headlineSmall),
+        const SizedBox(height: 4),
+        Text('We filled these in from your ID.', textAlign: TextAlign.center, style: muted),
+        const SizedBox(height: 16),
+        if ((p?.avatarUrl ?? '').isNotEmpty)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: CircleAvatar(radius: 28, backgroundImage: NetworkImage(p!.avatarUrl!)),
+            title: const Text('Your step-back photo is now your profile picture.'),
+          ),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(children: [
+              for (final (label, value) in [
+                ('Name', p?.name),
+                ('ID number', p?.idNumber),
+                ('Date of birth', p?.birthDate == null ? null : formatStoredDateForUser(p!.birthDate)),
+                ('Gender', switch (p?.gender) { 'male' => 'Male', 'female' => 'Female', _ => null }),
+                ('Nationality', p?.nationality),
+                ('Address', p?.address),
+              ])
+                if ((value ?? '').trim().isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      SizedBox(width: 110, child: Text(label, style: muted)),
+                      Expanded(child: Text(value!, textAlign: TextAlign.end)),
+                    ]),
+                  ),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text('Saved to your profile. Your ID, date of birth and gender can only be changed by our team.',
+            style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+        const SizedBox(height: 20),
+        FilledButton(
+          key: const ValueKey('signup-id-continue'),
+          onPressed: _done,
+          child: Text(widget.next == driverSignupLanding ? 'Continue to partner registration' : 'Start booking'),
+        ),
+      ] else ...[
+        Icon(Icons.hourglass_top, size: 64, color: t.colorScheme.tertiary),
+        const SizedBox(height: 8),
+        Text('Sent for review', key: const ValueKey('signup-id-review'), textAlign: TextAlign.center,
+            style: t.textTheme.headlineSmall),
+        const SizedBox(height: 8),
+        Text(
+          "Our team checks IDs quickly and we'll let you know. You can look around the app, but "
+          '${widget.next == driverSignupLanding ? 'you can go online' : 'booking opens'} once you\'re verified.',
+          textAlign: TextAlign.center,
+          style: muted,
+        ),
+        const SizedBox(height: 20),
+        FilledButton(
+          key: const ValueKey('signup-id-continue'),
+          onPressed: _done,
+          child: Text(widget.next == driverSignupLanding ? 'Continue to partner registration' : 'Look around'),
+        ),
+      ],
+    ];
+    return Scaffold(
+      appBar: AppBar(automaticallyImplyLeading: false),
+      body: SingleChildScrollView(
+        child: ResponsiveCenter(
+          maxWidth: 440,
+          padding: const EdgeInsets.all(24),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+        ),
+      ),
+    );
+  }
+
+  /// The old step, where the country turned the identity check off.
+  Widget _photoStep(BuildContext context) {
     final t = Theme.of(context);
     final p = ref.watch(profileProvider).value;
     final url = p?.avatarUrl;

@@ -1,7 +1,16 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 
 import { hmacSha256Hex } from "./payments/crypto.ts";
-import { applyPayload, createBody, docTypeOf, ekycServer, ekycWebhookSecrets, webhookSignatureValid } from "./ekyc.ts";
+import {
+  applyPayload,
+  createBody,
+  docTypeOf,
+  ekycServer,
+  ekycWebhookSecrets,
+  livenessModeOf,
+  portraitPassed,
+  webhookSignatureValid,
+} from "./ekyc.ts";
 
 const providers = [
   { id: "face_match", services: [{ id: "server", keys: [{ value: "https://face.example:abcdefghijklmnop1" }] }] },
@@ -165,4 +174,20 @@ Deno.test("a passport in review, face uncertain, liveness failed", () => {
 Deno.test("no face found on the card", () => {
   const p = applyPayload({ status: "review", result: { checks: [{ name: "face_match", status: "skipped", code: "face_missing" }] } }, { front: "u/f.jpg" });
   assertEquals(p.face, { score: null, state: "no_face" });
+});
+
+Deno.test("three-step liveness: asked for unless the admin chose the turns", () => {
+  assertEquals(livenessModeOf(null), "three_step");
+  assertEquals(livenessModeOf({}), "three_step");
+  assertEquals(livenessModeOf({ livenessMode: "turns" }), "turns");
+  assertEquals(createBody("u1", "rider_gate", false, "three_step").liveness_mode, "three_step");
+  assertEquals("liveness_mode" in createBody("u1", "rider_gate", false), false, "an older get.ekyc is not sent it");
+});
+
+Deno.test("the step-back portrait is used only when its check passed", () => {
+  const v = (status: string) => ({ result: { checks: [{ name: "liveness", status: "pass" }, { name: "portrait", status }] } });
+  assertEquals(portraitPassed(v("pass")), true);
+  assertEquals(portraitPassed(v("skipped")), false);
+  assertEquals(portraitPassed({ result: { checks: [{ name: "liveness", status: "pass" }] } }), false);
+  assertEquals(portraitPassed({}), false);
 });
