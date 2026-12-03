@@ -9,6 +9,7 @@ import {
   duplicateFaceOf,
   ekycServer,
   ekycWebhookSecrets,
+  livenessDiagnostics,
   livenessModeOf,
   portraitPassed,
   webhookSignatureValid,
@@ -213,4 +214,44 @@ Deno.test("the step-back portrait is used only when its check passed", () => {
   assertEquals(portraitPassed(v("skipped")), false);
   assertEquals(portraitPassed({ result: { checks: [{ name: "liveness", status: "pass" }] } }), false);
   assertEquals(portraitPassed({}), false);
+});
+
+Deno.test("the liveness numbers kept for GET.eKYC: numbers and codes only (0473)", () => {
+  const d = livenessDiagnostics({
+    status: "review",
+    reasons: ["liveness_challenge_failed", "a reason with spaces"],
+    liveness_challenge: "up",
+    approval_mode: "strict",
+    duplicate_face: "review",
+    result: {
+      extracted: { full_name: "SITI BINTI ALI", id_number: "900101-14-5678" },
+      checks: [
+        {
+          name: "liveness",
+          status: "fail",
+          code: "liveness_challenge_failed",
+          detail: { step: "move", move: "up", pitch_change: 0.052, yaw_change: 0.01, note: "free text here", nested: { a: 1 } },
+        },
+        { name: "portrait", status: "pass", detail: { portrait_scale: 0.81, min_similarity: 0.62 } },
+        { name: "auto_approval", status: "fail", detail: { mode: "strict" } },
+        { name: "face_match", status: "pass", detail: { score: 82 } },
+      ],
+    },
+  });
+  assertEquals(d, {
+    status: "review",
+    liveness_challenge: "up",
+    approval_mode: "strict",
+    duplicate_face: "review",
+    reasons: ["liveness_challenge_failed"],
+    liveness: {
+      status: "fail",
+      code: "liveness_challenge_failed",
+      detail: { step: "move", move: "up", pitch_change: 0.052, yaw_change: 0.01 },
+    },
+    portrait: { status: "pass", detail: { portrait_scale: 0.81, min_similarity: 0.62 } },
+    auto_approval: { status: "fail", detail: { mode: "strict" } },
+  });
+  assert(!JSON.stringify(d).includes("SITI"), "no read fields");
+  assertEquals(livenessDiagnostics({}), {});
 });

@@ -265,5 +265,60 @@ export function portraitPassed(v: Record<string, unknown>): boolean {
   return Array.isArray(checks) && checks.some((c) => c?.name === "portrait" && c?.status === "pass");
 }
 
+/** The checks whose numbers GET.eKYC needs to tune its liveness (0473). */
+const DIAGNOSTIC_CHECKS = ["liveness", "portrait", "auto_approval"];
+
+/** A value kept in the diagnostics: a finite number, a boolean, or a short
+ * code (letters, digits, _ . : -). Anything else (free text, nested objects,
+ * a name or an ID number) is left out, so no personal data is kept. */
+function diagnosticValue(v: unknown): number | boolean | string | undefined {
+  if (typeof v === "number") return Number.isFinite(v) ? v : undefined;
+  if (typeof v === "boolean") return v;
+  if (typeof v === "string" && v.length <= 40 && /^[A-Za-z0-9_.:-]+$/.test(v)) return v;
+  return undefined;
+}
+
+function diagnosticObject(o: unknown, max = 30): Record<string, number | boolean | string> {
+  const out: Record<string, number | boolean | string> = {};
+  if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+  for (const [k, v] of Object.entries(o as Record<string, unknown>)) {
+    if (Object.keys(out).length >= max) break;
+    if (!/^[A-Za-z0-9_]{1,40}$/.test(k)) continue;
+    const d = diagnosticValue(v);
+    if (d !== undefined) out[k] = d;
+  }
+  return out;
+}
+
+/**
+ * The liveness numbers of one verification, for GET.eKYC to tune its
+ * thresholds (0473): the liveness, portrait and auto_approval checks' status,
+ * code and detail (step, move, pitch_change, yaw_change, still_yaw,
+ * portrait_scale, min_similarity, mode, …), the top-level liveness_challenge,
+ * and the approval_mode / duplicate_face GET.eKYC used. Numbers and short
+ * codes only, never the read fields.
+ */
+export function livenessDiagnostics(v: Record<string, unknown>): Record<string, unknown> {
+  const result = (v.result ?? {}) as Record<string, unknown>;
+  const checks = Array.isArray(result.checks) ? result.checks as Record<string, unknown>[] : [];
+  const out: Record<string, unknown> = {
+    ...diagnosticObject({
+      status: v.status,
+      liveness_challenge: v.liveness_challenge ?? result.liveness_challenge,
+      approval_mode: v.approval_mode,
+      duplicate_face: v.duplicate_face,
+    }),
+  };
+  if (Array.isArray(v.reasons)) {
+    out.reasons = v.reasons.map(diagnosticValue).filter((r) => typeof r === "string").slice(0, 20);
+  }
+  for (const name of DIAGNOSTIC_CHECKS) {
+    const c = checks.find((x) => x?.name === name);
+    if (!c) continue;
+    out[name] = { ...diagnosticObject({ status: c.status, code: c.code }), detail: diagnosticObject(c.detail) };
+  }
+  return out;
+}
+
 /** The webhook's verdict is final only for these; anything else is ignored. */
 export const FINAL = new Set(["approved", "review", "rejected"]);
