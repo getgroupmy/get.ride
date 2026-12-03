@@ -18,9 +18,11 @@ void main() {
       expect(parsed.requiredIn('Malaysia'), isTrue);
       expect(parsed.requiredIn('Singapore'), isTrue);
       expect(parsed.requiredIn('Indonesia'), isFalse);
-      // Unusable JSON reads as empty: no rule anywhere, so required.
-      expect(PartnerIdGateConfig.fromJson(null).requiredIn('Malaysia'), isTrue);
-      expect(PartnerIdGateConfig.empty.requiredIn('Malaysia'), isTrue);
+      // Rules that could not be read gate nobody (the admin review is the
+      // backstop); rules read with nothing for the country are required.
+      expect(PartnerIdGateConfig.fromJson(null).requiredIn('Malaysia'), isFalse);
+      expect(PartnerIdGateConfig.empty.requiredIn('Malaysia'), isFalse);
+      expect(PartnerIdGateConfig.fromJson(const {}).requiredIn('Malaysia'), isTrue);
     });
 
     test('no rule for the country and no master: required (unless set to not required)', () {
