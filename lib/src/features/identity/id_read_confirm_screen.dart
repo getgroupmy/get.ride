@@ -1,19 +1,27 @@
 // After a GET.eKYC check (0472): what was read off the person's ID, for them
 // to confirm. Confirm saves it to their profile (identity_read_confirm); the
-// ID itself still waits for GET.eKYC or the team to approve it. Something's
-// wrong keeps the profile as it is and sends the person's note to the team.
+// ID itself still waits for GET.eKYC or the team to approve it.
+//
+// 0477: an ID approved straight away shows the same details as "You're
+// verified · Saved to your profile", with OK counting down from 10 (it stops
+// as soon as the person touches or scrolls the page). Either way, Something's
+// wrong lets them tick the lines that are wrong and say what each should be:
+// the details stay saved, a ticket opens for the team (identity_read_report)
+// and GET.eKYC is told, and a verified person stays verified.
 // An ID number already on another account stops it: the check is dropped,
 // nothing is saved, and the person is told to contact the admin. A TEST
 // check whose duplicate is test data only (0476) first offers "Override": the
 // test data is cleared and the check starts again; declined, the person is
 // back on "Already registered".
+import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/date_order.dart' show formatStoredDateForUser;
 import '../../core/id_check_read.dart';
 import '../../widgets/common.dart' show ResponsiveCenter, showError;
 import '../../widgets/busy.dart';
+import '../../widgets/date_boxes.dart';
 import '../../widgets/page_style_host.dart';
 
 /// How the person answered.
@@ -30,41 +38,63 @@ enum IdReadAnswer {
   overridden,
 }
 
-/// The answer callback: true/false confirm, with the person's note on a
-/// "Something's wrong". Returns true when the ID number turned out to be on
-/// another account (the check was dropped). Throws on a server refusal.
+/// The answer callback: Confirm. Returns true when the ID number turned out
+/// to be on another account (the check was dropped). Throws on a server
+/// refusal.
 typedef IdReadAnswerFn = Future<bool> Function({required bool confirm, String? note});
 
-/// Shows [read] for the person to confirm. Returns their answer, or null when
-/// they closed it without one.
+/// The report callback (0477): the lines the person says are wrong, and
+/// their note. Returns true when the ID number turned out to be on another
+/// account. Throws on a server refusal.
+typedef IdReadReportFn = Future<bool> Function(List<IdReadFix> fixes, String? note);
+
+/// What the report form returns: the lines ticked, and the note.
+typedef IdReadWrongAnswer = ({List<IdReadFix> fixes, String? note});
+
+/// How long the verified page waits before it closes by itself.
+const idReadVerifiedSeconds = 10;
+
+/// Shows [read] for the person to confirm, or (verified) what was saved.
+/// Returns their answer, or null when they closed it without one.
 /// [onOverride] clears the test data of a test check's duplicate
 /// ([IdCheckRead.testOverride], 0476); it throws when refused.
 Future<IdReadAnswer?> showIdReadConfirm(BuildContext context, IdCheckRead read, IdReadAnswerFn answer,
-        {Future<void> Function()? onOverride}) =>
+        {required IdReadReportFn report, Future<void> Function()? onOverride}) =>
     Navigator.of(context).push<IdReadAnswer>(
       AppPageRoute(
         id: 'identity.id-read-confirm',
         fullscreenDialog: true,
-        builder: (_) => IdReadConfirmScreen(read: read, answer: answer, onOverride: onOverride),
+        builder: (_) => IdReadConfirmScreen(read: read, answer: answer, report: report, onOverride: onOverride),
       ),
     );
 
-/// The rows shown, in order: label and value, empty ones left out.
-List<(String, String)> idReadRows(IdCheckRead r) => [
-  ('Name', r.name),
-  (r.idNumberLabel, r.idNumber),
-  ('Date of birth', r.birth == null ? null : formatStoredDateForUser(r.birth)),
-  ('Gender', genderLabel(r.gender)),
-  ('Nationality', nationalityLabel(r.nationality)),
-  ('Address', r.address),
-  ('ID expires', r.expiry == null ? null : formatStoredDateForUser(r.expiry)),
-].where((e) => (e.$2 ?? '').trim().isNotEmpty).map((e) => (e.$1, e.$2!)).toList();
+/// The lines shown, in order: the field's key, its label and the value read,
+/// empty ones left out.
+List<(String, String, String)> idReadLines(IdCheckRead r) => [
+  ('name', 'Name', r.name),
+  ('id_number', r.idNumberLabel, r.idNumber),
+  ('birth', 'Date of birth', r.birth == null ? null : formatStoredDateForUser(r.birth)),
+  ('gender', 'Gender', genderLabel(r.gender)),
+  ('nationality', 'Nationality', nationalityLabel(r.nationality)),
+  ('address', 'Address', r.address),
+  ('expiry', 'ID expires', r.expiry == null ? null : formatStoredDateForUser(r.expiry)),
+].where((e) => (e.$3 ?? '').trim().isNotEmpty).map((e) => (e.$1, e.$2, e.$3!)).toList();
+
+/// The rows shown, in order: label and value.
+List<(String, String)> idReadRows(IdCheckRead r) => [for (final l in idReadLines(r)) (l.$2, l.$3)];
 
 class IdReadConfirmScreen extends StatefulWidget {
-  const IdReadConfirmScreen({super.key, required this.read, required this.answer, this.onOverride});
+  const IdReadConfirmScreen({
+    super.key,
+    required this.read,
+    required this.answer,
+    required this.report,
+    this.onOverride,
+  });
 
   final IdCheckRead read;
   final IdReadAnswerFn answer;
+  final IdReadReportFn report;
   final Future<void> Function()? onOverride;
 
   @override
@@ -75,13 +105,43 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
   late bool _duplicate = widget.read.duplicate;
   bool _overriding = false;
 
+  /// The verified page's countdown; null once it stopped.
+  Timer? _timer;
+  int _left = idReadVerifiedSeconds;
+
   bool get _canOverride => _duplicate && widget.read.testOverride && widget.onOverride != null;
+  bool get _verified => widget.read.verified && !_duplicate;
 
   @override
   void initState() {
     super.initState();
     // A test check's duplicate of test data: ask straight away (0476).
     if (_canOverride) WidgetsBinding.instance.addPostFrameCallback((_) => _offerOverride());
+    // Verified (0477): OK closes it by itself, unless the person engages.
+    if (_verified) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) return;
+        if (_left <= 1) {
+          _stopCountdown();
+          _close(IdReadAnswer.confirmed);
+        } else {
+          setState(() => _left--);
+        }
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  /// A touch or scroll on the page: it stays until they choose.
+  void _stopCountdown() {
+    if (_timer == null) return;
+    _timer!.cancel();
+    if (mounted) setState(() => _timer = null);
   }
 
   /// "Test data already exists for this ID": Override clears it and the check
@@ -141,14 +201,25 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     _close(confirm ? IdReadAnswer.confirmed : IdReadAnswer.wrong);
   }
 
+  /// Something's wrong: which lines, what they should be, and a note.
   Future<void> _wrong() async {
-    final note = await showAppDialog<String>(
+    _stopCountdown();
+    final sent = await showAppDialog<IdReadWrongAnswer>(
       id: 'identity.id-read-wrong',
       context: context,
-      builder: (_) => const _WrongDialog(),
+      builder: (_) => _WrongDialog(lines: idReadLines(widget.read), verified: _verified),
     );
-    if (note == null || !mounted) return;
-    await _send(confirm: false, note: note);
+    if (sent == null || !mounted) return;
+    final bool duplicate;
+    try {
+      duplicate = await widget.report(sent.fixes, sent.note);
+    } catch (e) {
+      if (mounted) showError(context, e);
+      return;
+    }
+    if (!mounted) return;
+    if (duplicate) return setState(() => _duplicate = true);
+    _close(IdReadAnswer.wrong);
   }
 
   /// The support page, after closing this one: the flow has stopped.
@@ -169,7 +240,11 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_duplicate ? 'Already registered' : 'Check your details'),
+          title: Text(_duplicate
+              ? 'Already registered'
+              : _verified
+                  ? 'Saved to your profile'
+                  : 'Check your details'),
           leading: IconButton(
             key: const ValueKey('id-read-close'),
             tooltip: 'Close',
@@ -177,13 +252,26 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
             onPressed: () => _close(),
           ),
         ),
-        body: SingleChildScrollView(
-          child: ResponsiveCenter(
-            maxWidth: 440,
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: _duplicate ? _duplicateView(t, muted) : _confirmView(t, muted),
+        body: Listener(
+          onPointerDown: (_) => _stopCountdown(),
+          child: NotificationListener<ScrollStartNotification>(
+            onNotification: (_) {
+              _stopCountdown();
+              return false;
+            },
+            child: SingleChildScrollView(
+              child: ResponsiveCenter(
+                maxWidth: 440,
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: _duplicate
+                      ? _duplicateView(t, muted)
+                      : _verified
+                          ? _verifiedView(t, muted)
+                          : _confirmView(t, muted),
+                ),
+              ),
             ),
           ),
         ),
@@ -191,31 +279,66 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     );
   }
 
+  Widget _details(TextStyle? muted) => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
+          for (final (label, value) in idReadRows(widget.read))
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(width: 120, child: Text(label, style: muted)),
+                  Expanded(child: Text(value, textAlign: TextAlign.end)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+
+  /// Verified (0477): what was saved, OK with its countdown, and the report.
+  List<Widget> _verifiedView(ThemeData t, TextStyle? muted) => [
+    Icon(Icons.verified, size: 56, color: t.colorScheme.primary),
+    const SizedBox(height: 8),
+    Text(
+      "You're verified",
+      key: const ValueKey('id-read-verified'),
+      textAlign: TextAlign.center,
+      style: t.textTheme.headlineSmall,
+    ),
+    const SizedBox(height: 8),
+    Text('We saved these details from your ID to your profile.', textAlign: TextAlign.center, style: muted),
+    const SizedBox(height: 16),
+    _details(muted),
+    const SizedBox(height: 8),
+    Text(
+      "If something isn't right, tell us. Your details stay saved and you stay verified while our team checks "
+      'your ID and corrects it.',
+      style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
+    ),
+    const SizedBox(height: 20),
+    FilledButton(
+      key: const ValueKey('id-read-ok'),
+      onPressed: () {
+        _stopCountdown();
+        _close(IdReadAnswer.confirmed);
+      },
+      child: Text(_timer == null ? 'OK' : 'OK ($_left)'),
+    ),
+    const SizedBox(height: 8),
+    TextButton(key: const ValueKey('id-read-wrong'), onPressed: _wrong, child: const Text("Something's wrong")),
+  ];
+
   List<Widget> _confirmView(ThemeData t, TextStyle? muted) => [
     Text('Is this right?', key: const ValueKey('id-read-title'), style: t.textTheme.headlineSmall),
     const SizedBox(height: 8),
     Text('We read these from your ID. Check each one before we save them to your profile.', style: muted),
     const SizedBox(height: 16),
-    Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          children: [
-            for (final (label, value) in idReadRows(widget.read))
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(width: 120, child: Text(label, style: muted)),
-                    Expanded(child: Text(value, textAlign: TextAlign.end)),
-                  ],
-                ),
-              ),
-          ],
-        ),
-      ),
-    ),
+    _details(muted),
     const SizedBox(height: 8),
     Text(
       'Your ID is still checked by our team. Booking and driving open once it is approved, '
@@ -280,9 +403,13 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
   ];
 }
 
-/// What is wrong, for the team; returns the note, or null on Cancel.
+/// Something's wrong (0477): a tick for each line that is wrong, what it
+/// should be, and a note. Returns them, or null on Cancel.
 class _WrongDialog extends StatefulWidget {
-  const _WrongDialog();
+  const _WrongDialog({required this.lines, required this.verified});
+
+  final List<(String, String, String)> lines;
+  final bool verified;
 
   @override
   State<_WrongDialog> createState() => _WrongDialogState();
@@ -290,42 +417,110 @@ class _WrongDialog extends StatefulWidget {
 
 class _WrongDialogState extends State<_WrongDialog> {
   final _note = TextEditingController();
+  final _ticked = <String>{};
+  final _fix = <String, TextEditingController>{};
+  final _gender = <String, String>{};
+
+  TextEditingController _c(String field) => _fix.putIfAbsent(field, TextEditingController.new);
 
   @override
   void dispose() {
     _note.dispose();
+    for (final c in _fix.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const Text("What's wrong?"),
-    content: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Text(
-          "Tell our team what isn't right. We won't save these details; the team checks your ID "
-          'and corrects them.',
+  bool get _canSend => _ticked.isNotEmpty || _note.text.trim().isNotEmpty;
+
+  void _send() {
+    final fixes = <IdReadFix>[
+      for (final (field, _, _) in widget.lines)
+        if (_ticked.contains(field)) (field: field, correct: field == 'gender' ? _gender[field] : _fix[field]?.text),
+    ];
+    final note = _note.text.trim();
+    Navigator.pop(context, (fixes: fixes, note: note.isEmpty ? null : note));
+  }
+
+  Widget _correction(String field) {
+    final now = DateTime.now();
+    return switch (field) {
+      'birth' || 'expiry' => DateBoxesField(
+          key: ValueKey('id-read-fix-$field-value'),
+          label: 'It should be',
+          controller: _c(field),
+          firstDate: field == 'birth' ? DateTime(now.year - 120) : DateTime(now.year - 20),
+          lastDate: field == 'birth' ? now : DateTime(now.year + 30),
         ),
-        const SizedBox(height: 12),
-        TextField(
-          key: const ValueKey('id-read-wrong-note'),
-          controller: _note,
-          maxLength: 500,
-          maxLines: 3,
-          decoration: const InputDecoration(hintText: 'For example: my name is spelt wrong'),
-          onChanged: (_) => setState(() {}),
+      'gender' => Wrap(spacing: 8, children: [
+          for (final (v, l) in const [('male', 'Male'), ('female', 'Female')])
+            ChoiceChip(
+              key: ValueKey('id-read-fix-gender-$v'),
+              label: Text(l),
+              selected: _gender[field] == v,
+              onSelected: (_) => setState(() => _gender[field] = v),
+            ),
+        ]),
+      _ => TextField(
+          key: ValueKey('id-read-fix-$field-value'),
+          controller: _c(field),
+          maxLength: 300,
+          maxLines: field == 'address' ? 3 : 1,
+          textCapitalization: TextCapitalization.characters,
+          decoration: const InputDecoration(labelText: 'It should be', hintText: 'As on your ID'),
+        ),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return AlertDialog(
+      scrollable: true,
+      title: const Text("What's wrong?"),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(widget.verified
+              ? 'Tick each line that is wrong and tell us what it should be. You stay verified; our team checks '
+                  'your ID and corrects it.'
+              : 'Tick each line that is wrong and tell us what it should be. We save your details as read; our '
+                  'team checks your ID and corrects them.'),
+          const SizedBox(height: 8),
+          for (final (field, label, value) in widget.lines) ...[
+            CheckboxListTile(
+              key: ValueKey('id-read-fix-$field'),
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: _ticked.contains(field),
+              onChanged: (v) => setState(() => v == true ? _ticked.add(field) : _ticked.remove(field)),
+              title: Text(label),
+              subtitle: Text(value, style: TextStyle(color: t.colorScheme.onSurfaceVariant)),
+            ),
+            if (_ticked.contains(field))
+              Padding(padding: const EdgeInsets.only(left: 8, bottom: 8), child: _correction(field)),
+          ],
+          const SizedBox(height: 8),
+          TextField(
+            key: const ValueKey('id-read-wrong-note'),
+            controller: _note,
+            maxLength: 500,
+            maxLines: 3,
+            decoration: const InputDecoration(labelText: 'Anything else (optional)'),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        FilledButton(
+          key: const ValueKey('id-read-wrong-send'),
+          onPressed: _canSend ? _send : null,
+          child: const Text('Send to the team'),
         ),
       ],
-    ),
-    actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-      FilledButton(
-        key: const ValueKey('id-read-wrong-send'),
-        onPressed: _note.text.trim().isEmpty ? null : () => Navigator.pop(context, _note.text.trim()),
-        child: const Text('Send to the team'),
-      ),
-    ],
-  );
+    );
+  }
 }

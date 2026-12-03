@@ -78,17 +78,28 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
         verified = (await ref.read(profileProvider.future))?.isIdVerified ?? false;
       } catch (_) {}
     }
-    // Not verified yet: show what was read off the ID for the person to
-    // confirm (0472). Confirming saves it to their profile; the ID still
-    // waits for the team.
-    if (state == 'completed' && !verified && context.mounted) {
+    // What was read off the ID: waiting for the team, for the person to
+    // confirm (0472); verified, to show what was saved (0477). Either way
+    // they may report a line that is wrong.
+    if (state == 'completed' && context.mounted) {
       final read = await repo.readFor(started.sessionId);
       if (read != null && context.mounted) {
-        answered = await showIdReadConfirm(context, read, ({required bool confirm, String? note}) async {
-          final duplicate = await repo.confirmRead(read.checkId, confirm: confirm, note: note);
-          ref.invalidate(profileProvider);
-          return duplicate;
-        }, onOverride: () => repo.testOverride(started.sessionId));
+        answered = await showIdReadConfirm(
+          context,
+          read,
+          ({required bool confirm, String? note}) async {
+            final duplicate = await repo.confirmRead(read.checkId, confirm: confirm, note: note);
+            ref.invalidate(profileProvider);
+            return duplicate;
+          },
+          report: (fixes, note) async {
+            final duplicate = await repo.report(read.checkId, fixes, note: note);
+            ref.invalidate(profileProvider);
+            return duplicate;
+          },
+          onOverride: () => repo.testOverride(started.sessionId),
+        );
+        verified = verified || (read.verified && answered != IdReadAnswer.duplicate);
       }
     }
   }
@@ -105,7 +116,10 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
     return none;
   }
   if (!context.mounted) return (sent: sent, verified: verified, unavailable: false);
-  final msg = (verified ? null : idReadEndMessage(answered)) ?? ekycEndMessage(outcome, verified: verified);
+  // The page already said what happened; only a report gets a word after it.
+  final msg = answered == null
+      ? ekycEndMessage(outcome, verified: verified)
+      : idReadEndMessage(answered, verified: verified);
   if (msg != null) {
     sent || verified ? showInfo(context, msg) : showError(context, msg);
   }
@@ -113,13 +127,19 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
 }
 
 /// What to say once the person answered the details read off their ID; null
-/// when they closed it without answering (the usual message then).
-String? idReadEndMessage(IdReadAnswer? answer) => switch (answer) {
-      IdReadAnswer.confirmed =>
-        "Saved to your profile. Our team is checking your ID and we'll let you know once it's approved.",
+/// when the page itself said it (or they closed it without answering).
+String? idReadEndMessage(IdReadAnswer? answer, {bool verified = false}) => switch (answer) {
+      // Verified: the page showed "You're verified" and what was saved.
+      IdReadAnswer.confirmed => verified
+          ? null
+          : "Saved to your profile. Our team is checking your ID and we'll let you know once it's approved.",
       // The page itself told them to contact the admin.
       IdReadAnswer.duplicate || IdReadAnswer.overridden => null,
-      IdReadAnswer.wrong => "Thanks. Our team will check your ID and correct your details, and we'll let you know.",
+      IdReadAnswer.wrong => verified
+          ? "Thanks. You're verified and your details are saved. Our team will check your ID, correct what's "
+              'wrong and let you know. You can follow it in Help, My tickets.'
+          : "Thanks. Your details are saved. Our team will check your ID, correct what's wrong and let you know. "
+              'You can follow it in Help, My tickets.',
       null => null,
     };
 

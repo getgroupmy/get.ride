@@ -16,6 +16,7 @@ class IdCheckRead {
     this.duplicate = false,
     this.duplicateFace = false,
     this.testOverride = false,
+    this.verified = false,
   });
 
   /// identity_checks.id, for identity_read_confirm.
@@ -48,6 +49,11 @@ class IdCheckRead {
   /// person may override it (0476). Never for a real account's ID.
   final bool testOverride;
 
+  /// The check was approved (0477): these details are already saved to the
+  /// profile and the person is verified. They are shown what was saved, and
+  /// may still report a line that is wrong.
+  final bool verified;
+
   /// The same read, with [testOverride] set.
   IdCheckRead withTestOverride(bool v) => IdCheckRead(
         checkId: checkId,
@@ -62,6 +68,7 @@ class IdCheckRead {
         duplicate: duplicate,
         duplicateFace: duplicateFace,
         testOverride: v,
+        verified: verified,
       );
 
   /// From an identity_checks row; null without an id.
@@ -88,6 +95,7 @@ class IdCheckRead {
       duplicate: row['status'] == 'Rejected' &&
           (row['reject_reason'] == 'duplicate_id' || row['reject_reason'] == 'duplicate_face'),
       duplicateFace: row['status'] == 'Rejected' && row['reject_reason'] == 'duplicate_face',
+      verified: row['status'] == 'Approved',
     );
   }
 
@@ -130,3 +138,13 @@ String? nationalityLabel(String? code) => switch (code) {
   'USA' => 'American',
   _ => code,
 };
+
+/// One line the person says is wrong (identity_read_report, 0477): the
+/// [field] ('name', 'id_number', 'birth', 'gender', 'nationality', 'address',
+/// 'expiry') and what it should be, when they said.
+typedef IdReadFix = ({String field, String? correct});
+
+/// The fixes as identity_read_report takes them.
+List<Map<String, String?>> idReadFixesJson(List<IdReadFix> fixes) => [
+      for (final f in fixes) {'field': f.field, 'correct': (f.correct ?? '').trim().isEmpty ? null : f.correct!.trim()},
+    ];
