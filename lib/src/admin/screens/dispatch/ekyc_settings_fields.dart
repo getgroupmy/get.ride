@@ -95,7 +95,8 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
             'An admin still approves each ID; the selfie step on a new phone stays as it is',
             c.dispatchId, on && c.on ? (v) => _set(_with(c, dispatchId: v)) : null),
         tile('ekyc-auto-approve', 'Auto-approve when every check passes',
-            'GET.eKYC approved the ID, the face matches and the selfie is live. Off: an admin approves every ID',
+            'A MyKad or passport GET.eKYC confirmed, a matching face and a live selfie are approved at once. '
+            'Off: an admin approves every ID',
             c.autoApprove, on && c.on ? (v) => _set(_with(c, autoApprove: v)) : null),
         tile('ekyc-test', 'Test mode', 'Checks are marked as tests on GET.eKYC and deleted there after 48 hours', c.test,
             on ? (v) => _set(_with(c, test: v)) : null),

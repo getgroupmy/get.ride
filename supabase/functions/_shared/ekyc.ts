@@ -84,9 +84,26 @@ export function livenessModeOf(config: unknown): LivenessMode {
 
 /** The body get.ekyc's POST /v1/verifications gets from us. [mode] null leaves
  * liveness_mode out, for a get.ekyc that does not know it yet. */
-export function createBody(userId: string, purpose: EkycPurpose, test: boolean, mode: LivenessMode | null = null) {
+/** GET.eKYC's approval rule for one check, from the admin's switch (0472):
+ * on (the default) approves without a person only a machine-confirmed
+ * document (a validated MyKad number, passport check digits or chip) with the
+ * face match and liveness passed; off leaves every check for review. */
+export type ApprovalMode = "strict" | "manual";
+export function approvalModeOf(config: unknown): ApprovalMode {
+  return (config as { autoApprove?: unknown } | null)?.autoApprove === false ? "manual" : "strict";
+}
+
+export function createBody(
+  userId: string,
+  purpose: EkycPurpose,
+  test: boolean,
+  mode: LivenessMode | null = null,
+  approval: ApprovalMode = "strict",
+) {
   return {
     external_ref: userId,
+    // A get.ekyc that does not know it yet ignores it (its own strict rule).
+    approval_mode: approval,
     // Riders and stand staff show an identity document; get.ekyc finds which.
     document_type: "auto",
     require_liveness: true,

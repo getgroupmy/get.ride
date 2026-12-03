@@ -3,6 +3,7 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 import { hmacSha256Hex } from "./payments/crypto.ts";
 import {
   applyPayload,
+  approvalModeOf,
   createBody,
   docTypeOf,
   ekycServer,
@@ -50,6 +51,14 @@ Deno.test("what get.ekyc is asked for", () => {
   assertEquals(b.require_liveness, true);
   assertEquals(b.redirect_url, "getride://ekyc/rider");
   assertEquals(createBody("u", "first", true).test, true);
+  assertEquals(b.approval_mode, "strict");
+});
+
+Deno.test("the admin's auto-approve switch picks GET.eKYC's approval rule (0472)", () => {
+  assertEquals(approvalModeOf(null), "strict", "on by default");
+  assertEquals(approvalModeOf({ autoApprove: true }), "strict");
+  assertEquals(approvalModeOf({ autoApprove: false }), "manual");
+  assertEquals(createBody("u", "rider_gate", false, null, "manual").approval_mode, "manual");
 });
 
 Deno.test("every identity document keeps its own type (0441)", () => {

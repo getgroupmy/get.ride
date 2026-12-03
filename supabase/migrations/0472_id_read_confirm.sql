@@ -30,7 +30,9 @@
 -- autoApprove (app_settings 'ekyc', default on): the admin's switch for
 -- approving a rider's ID without a person when GET.eKYC approved it and its
 -- face match and liveness passed. Off: every GET.eKYC check waits for an admin,
--- whatever GET.eKYC said. ekyc-start also sends it to GET.eKYC with each check.
+-- whatever GET.eKYC said. ekyc-start also sends it to GET.eKYC with each check
+-- as approval_mode: on "strict" (a machine-confirmed MyKad / passport, face and
+-- liveness passed), off "manual".
 -- ============================================================================
 
 -- ---- 1. The person's answer, kept on the check --------------------------------------------------
