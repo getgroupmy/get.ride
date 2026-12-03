@@ -11,6 +11,14 @@
 // portrait) unless Admin › Settings › eKYC sets livenessMode "turns"; the
 // portrait becomes the profile picture (ekyc-webhook).
 // Response: 200 { url, session_id, expires_at }
+//
+// Test override (0476): POST { action: "test_override", session_id } — a TEST
+// check of the caller's that was stopped as a duplicate ID, where no real
+// GET.ride account holds the number (ekyc_test_override_check): each earlier
+// GET.eKYC check it matched is fetched, refused unless it says test:true, and
+// deleted (DELETE /v1/verifications/{id}), and the number comes off GET.ride's
+// test accounts. The app then starts a new check.
+// Response: 200 { ok } · 403 refused (real data) · 502 unavailable
 //           400 bad_request · 401 not_signed_in · 403 ekyc_off
 //           503 no_key · 502 unavailable
 //
@@ -19,7 +27,17 @@
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { allowGalleryOf, approvalModeOf, createBody, duplicateFaceOf, EKYC_TIMEOUT_MS, type EkycPurpose, ekycServer, livenessModeOf } from "../_shared/ekyc.ts";
+import {
+  allowGalleryOf,
+  approvalModeOf,
+  createBody,
+  duplicateFaceOf,
+  EKYC_TIMEOUT_MS,
+  type EkycPurpose,
+  ekycServer,
+  isTestVerification,
+  livenessModeOf,
+} from "../_shared/ekyc.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -59,6 +77,7 @@ Deno.serve(async (req) => {
   if (whoErr || !uid) return reply({ error: "not_signed_in" }, 401);
 
   const body = await req.json().catch(() => ({})) as Record<string, unknown>;
+  if (body.action === "test_override") return await testOverride(uid, body.session_id);
   const purpose = body.purpose;
   if (purpose !== "rider_gate" && purpose !== "first") return reply({ error: "bad_request" }, 400);
 
@@ -109,3 +128,39 @@ Deno.serve(async (req) => {
 
   return reply({ url: created.hosted_url, session_id: session.id, expires_at: created.hosted_url_expires_at ?? null });
 });
+
+/** Clears the test data a test check's duplicate matched (0476); see the header. */
+async function testOverride(uid: string, sessionId: unknown): Promise<Response> {
+  if (typeof sessionId !== "string" || !/^[0-9a-f-]{36}$/i.test(sessionId)) return reply({ error: "bad_request" }, 400);
+  const { data: state, error } = await db.rpc("ekyc_test_override_check", { p_session: sessionId, p_user: uid });
+  if (error || (state as { allowed?: unknown } | null)?.allowed !== true) return reply({ error: "refused" }, 403);
+  const matches = Array.isArray((state as { matches?: unknown }).matches)
+    ? ((state as { matches: unknown[] }).matches).filter((m): m is string => typeof m === "string" && /^ver_[0-9a-f]{8,40}$/.test(m))
+    : [];
+
+  const server = ekycServer(await setting("api_providers"));
+  if (!server) return reply({ error: "no_key" }, 503);
+  try {
+    for (const id of matches) {
+      const url = `${server.url}/v1/verifications/${id}`;
+      const got = await fetch(url, { headers: { "X-API-Key": server.secret }, signal: AbortSignal.timeout(EKYC_TIMEOUT_MS) });
+      if (got.status === 404) continue; // already gone
+      if (!got.ok) throw new Error(`get ${id}: HTTP ${got.status}`);
+      // Only test data is ever deleted: a real check is never touched.
+      if (!isTestVerification(await got.json().catch(() => null))) return reply({ error: "refused" }, 403);
+      const del = await fetch(url, {
+        method: "DELETE",
+        headers: { "X-API-Key": server.secret },
+        signal: AbortSignal.timeout(EKYC_TIMEOUT_MS),
+      });
+      if (!del.ok && del.status !== 404) throw new Error(`delete ${id}: HTTP ${del.status}`);
+    }
+  } catch (e) {
+    console.error("ekyc-start: test override:", String(e instanceof Error ? e.message : e).slice(0, 200));
+    return reply({ error: "unavailable" }, 502);
+  }
+  const { error: ae } = await db.rpc("ekyc_test_override_apply", { p_session: sessionId, p_user: uid });
+  if (ae) return reply({ error: "refused" }, 403);
+  console.log("ekyc-start: test override", sessionId, "deleted", matches.length);
+  return reply({ ok: true, deleted: matches.length });
+}

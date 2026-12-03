@@ -49,6 +49,7 @@ void main() {
     expect(idReadEndMessage(IdReadAnswer.confirmed), contains('Saved to your profile'));
     expect(idReadEndMessage(IdReadAnswer.duplicate), isNull, reason: 'the page itself said it');
     expect(idReadEndMessage(IdReadAnswer.wrong), contains('correct your details'));
+    expect(idReadEndMessage(IdReadAnswer.overridden), isNull, reason: 'the check runs again');
     expect(idReadEndMessage(null), isNull);
   });
 
@@ -58,6 +59,8 @@ void main() {
     Object? fail,
     bool taken = false,
     Map<String, dynamic> read = row,
+    bool testOverride = false,
+    Future<void> Function()? onOverride,
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
@@ -68,14 +71,14 @@ void main() {
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () async => results.add(
-              await showIdReadConfirm(context, IdCheckRead.fromRow(read)!, ({
+              await showIdReadConfirm(context, IdCheckRead.fromRow(read)!.withTestOverride(testOverride), ({
                 required bool confirm,
                 String? note,
               }) async {
                 calls.add((confirm, note));
                 if (fail != null) throw fail;
                 return taken;
-              }),
+              }, onOverride: onOverride),
             ),
             child: const Text('go'),
           ),
@@ -165,5 +168,54 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls, isEmpty);
     expect(results, [null]);
+  });
+
+  group('a test check whose duplicate is test data (0476)', () {
+    const dropped = {...row, 'status': 'Rejected', 'reject_reason': 'duplicate_id'};
+
+    testWidgets('Override clears the test data and starts again', (tester) async {
+      final results = <IdReadAnswer?>[];
+      var overrides = 0;
+      await open(tester, results, read: dropped, testOverride: true, onOverride: () async => overrides++);
+      expect(find.byKey(const ValueKey('id-read-test-override-title')), findsOneWidget, reason: 'asked at once');
+      expect(find.textContaining('830825-08-6367'), findsWidgets);
+      await tester.tap(find.byKey(const ValueKey('id-read-test-override-yes')));
+      await tester.pumpAndSettle();
+      expect(overrides, 1);
+      expect(results, [IdReadAnswer.overridden]);
+    });
+
+    testWidgets('Not now goes back to Already registered', (tester) async {
+      final results = <IdReadAnswer?>[];
+      var overrides = 0;
+      await open(tester, results, read: dropped, testOverride: true, onOverride: () async => overrides++);
+      await tester.tap(find.byKey(const ValueKey('id-read-test-override-no')));
+      await tester.pumpAndSettle();
+      expect(overrides, 0);
+      expect(results, isEmpty);
+      expect(find.byKey(const ValueKey('id-read-duplicate')), findsOneWidget);
+      expect(find.byKey(const ValueKey('id-read-contact-admin')), findsOneWidget);
+      // They can still change their mind.
+      await tester.tap(find.byKey(const ValueKey('id-read-test-override-again')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('id-read-test-override-title')), findsOneWidget);
+    });
+
+    testWidgets('a refused override stays on Already registered', (tester) async {
+      final results = <IdReadAnswer?>[];
+      await open(tester, results, read: dropped, testOverride: true, onOverride: () async => throw Exception('refused'));
+      await tester.tap(find.byKey(const ValueKey('id-read-test-override-yes')));
+      await tester.pumpAndSettle();
+      expect(results, isEmpty);
+      expect(find.textContaining("couldn't clear the test data"), findsOneWidget);
+    });
+
+    testWidgets('real data is never offered an override', (tester) async {
+      final results = <IdReadAnswer?>[];
+      await open(tester, results, read: dropped, onOverride: () async {});
+      expect(find.byKey(const ValueKey('id-read-test-override-title')), findsNothing);
+      expect(find.byKey(const ValueKey('id-read-test-override-again')), findsNothing);
+      expect(find.byKey(const ValueKey('id-read-duplicate')), findsOneWidget);
+    });
   });
 }

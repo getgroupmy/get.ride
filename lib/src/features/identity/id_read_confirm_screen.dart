@@ -3,7 +3,10 @@
 // ID itself still waits for GET.eKYC or the team to approve it. Something's
 // wrong keeps the profile as it is and sends the person's note to the team.
 // An ID number already on another account stops it: the check is dropped,
-// nothing is saved, and the person is told to contact the admin.
+// nothing is saved, and the person is told to contact the admin. A TEST
+// check whose duplicate is test data only (0476) first offers "Override": the
+// test data is cleared and the check starts again; declined, the person is
+// back on "Already registered".
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,6 +24,10 @@ enum IdReadAnswer {
   /// The ID number is already on another account: the check was dropped and
   /// the flow stops (0472). The next try starts the check again.
   duplicate,
+
+  /// A test check's duplicate of test data: the test data was cleared and
+  /// the check starts again (0476).
+  overridden,
 }
 
 /// The answer callback: true/false confirm, with the person's note on a
@@ -30,12 +37,15 @@ typedef IdReadAnswerFn = Future<bool> Function({required bool confirm, String? n
 
 /// Shows [read] for the person to confirm. Returns their answer, or null when
 /// they closed it without one.
-Future<IdReadAnswer?> showIdReadConfirm(BuildContext context, IdCheckRead read, IdReadAnswerFn answer) =>
+/// [onOverride] clears the test data of a test check's duplicate
+/// ([IdCheckRead.testOverride], 0476); it throws when refused.
+Future<IdReadAnswer?> showIdReadConfirm(BuildContext context, IdCheckRead read, IdReadAnswerFn answer,
+        {Future<void> Function()? onOverride}) =>
     Navigator.of(context).push<IdReadAnswer>(
       AppPageRoute(
         id: 'identity.id-read-confirm',
         fullscreenDialog: true,
-        builder: (_) => IdReadConfirmScreen(read: read, answer: answer),
+        builder: (_) => IdReadConfirmScreen(read: read, answer: answer, onOverride: onOverride),
       ),
     );
 
@@ -51,10 +61,11 @@ List<(String, String)> idReadRows(IdCheckRead r) => [
 ].where((e) => (e.$2 ?? '').trim().isNotEmpty).map((e) => (e.$1, e.$2!)).toList();
 
 class IdReadConfirmScreen extends StatefulWidget {
-  const IdReadConfirmScreen({super.key, required this.read, required this.answer});
+  const IdReadConfirmScreen({super.key, required this.read, required this.answer, this.onOverride});
 
   final IdCheckRead read;
   final IdReadAnswerFn answer;
+  final Future<void> Function()? onOverride;
 
   @override
   State<IdReadConfirmScreen> createState() => _IdReadConfirmScreenState();
@@ -62,6 +73,58 @@ class IdReadConfirmScreen extends StatefulWidget {
 
 class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
   late bool _duplicate = widget.read.duplicate;
+  bool _overriding = false;
+
+  bool get _canOverride => _duplicate && widget.read.testOverride && widget.onOverride != null;
+
+  @override
+  void initState() {
+    super.initState();
+    // A test check's duplicate of test data: ask straight away (0476).
+    if (_canOverride) WidgetsBinding.instance.addPostFrameCallback((_) => _offerOverride());
+  }
+
+  /// "Test data already exists for this ID": Override clears it and the check
+  /// starts again; Not now leaves the person on "Already registered".
+  Future<void> _offerOverride() async {
+    if (!mounted || _overriding) return;
+    final number = widget.read.idNumber;
+    final go = await showAppDialog<bool>(
+      id: 'identity.id-read-test-override',
+      context: context,
+      builder: (ctx) => AlertDialog(
+        icon: const Icon(Icons.science_outlined),
+        title: const Text('Test data for this ID', key: ValueKey('id-read-test-override-title')),
+        content: Text('${number == null ? 'This ID' : 'The ID number $number'} is on test data from an earlier '
+            'test check. Override it to clear that test data and run the identity check again?'),
+        actions: [
+          TextButton(
+            key: const ValueKey('id-read-test-override-no'),
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Not now'),
+          ),
+          FilledButton(
+            key: const ValueKey('id-read-test-override-yes'),
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Override'),
+          ),
+        ],
+      ),
+    );
+    if (go != true || !mounted) return;
+    setState(() => _overriding = true);
+    try {
+      await widget.onOverride!();
+    } catch (e) {
+      if (mounted) {
+        setState(() => _overriding = false);
+        showError(context, "We couldn't clear the test data. Please contact the admin team.");
+      }
+      return;
+    }
+    if (mounted) Navigator.of(context).pop(IdReadAnswer.overridden);
+  }
 
   void _close([IdReadAnswer? a]) => Navigator.of(context).pop(_duplicate ? IdReadAnswer.duplicate : a);
 
@@ -203,6 +266,17 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     ),
     const SizedBox(height: 8),
     TextButton(key: const ValueKey('id-read-duplicate-ok'), onPressed: () => _close(), child: const Text('OK')),
+    if (_canOverride) ...[
+      const SizedBox(height: 8),
+      _overriding
+          ? const Center(child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)))
+          : TextButton.icon(
+              key: const ValueKey('id-read-test-override-again'),
+              onPressed: _offerOverride,
+              icon: const Icon(Icons.science_outlined),
+              label: const Text('This is test data: override'),
+            ),
+    ],
   ];
 }
 

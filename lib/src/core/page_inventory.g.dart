@@ -157,6 +157,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:home.update-route', SurfaceKind.modal, 'Home · Update route', 'lib/src/features/ride/home_screen.dart'),
   SurfaceEntry('modal:identity.ekyc-browser', SurfaceKind.modal, 'Identity · Ekyc browser', 'lib/src/features/identity/ekyc_check.dart'),
   SurfaceEntry('modal:identity.ekyc-working', SurfaceKind.modal, 'Identity · Ekyc working', 'lib/src/features/identity/ekyc_check.dart'),
+  SurfaceEntry('modal:identity.id-read-test-override', SurfaceKind.modal, 'Identity · Id read test override', 'lib/src/features/identity/id_read_confirm_screen.dart'),
   SurfaceEntry('modal:identity.id-read-wrong', SurfaceKind.modal, 'Identity · Id read wrong', 'lib/src/features/identity/id_read_confirm_screen.dart'),
   SurfaceEntry('modal:maps.heading', SurfaceKind.modal, 'Maps · Heading', 'lib/src/admin/screens/maps/maps_screen.dart'),
   SurfaceEntry('modal:maps.usage-tab', SurfaceKind.modal, 'Maps · Usage tab', 'lib/src/admin/screens/maps/maps_screen.dart'),

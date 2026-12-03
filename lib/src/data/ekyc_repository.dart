@@ -69,7 +69,15 @@ class EkycRepository {
           .maybeSingle();
       final read = IdCheckRead.fromRow(row);
       if (read == null) return null;
-      if (read.duplicate) return read;
+      if (read.duplicate) {
+        // A test check's duplicate of test data only may be overridden (0476).
+        var override = false;
+        try {
+          final st = await db.rpc('ekyc_test_override_state', params: {'p_session': sessionId});
+          override = st is Map && st['allowed'] == true;
+        } catch (_) {}
+        return read.withTestOverride(override);
+      }
       return row?['status'] != 'Pending Review' || read.isEmpty ? null : read;
     } catch (_) {
       return null;
@@ -84,6 +92,15 @@ class EkycRepository {
     final res = await _ref.read(supabaseProvider).rpc('identity_read_confirm',
         params: {'p_check': checkId, 'p_confirm': confirm, 'p_note': note});
     return res is Map && res['duplicate'] == true;
+  }
+
+  /// Clears the test data a test check's duplicate matched (ekyc-start's
+  /// test_override, 0476), so a new check can run. Throws when refused.
+  Future<void> testOverride(String sessionId) async {
+    final res = await _ref.read(supabaseProvider).functions.invoke('ekyc-start',
+        body: {'action': 'test_override', 'session_id': sessionId});
+    final data = res.data;
+    if (data is! Map || data['ok'] != true) throw Exception(data is Map ? data['error'] ?? 'refused' : 'refused');
   }
 
   Future<EkycConfig> setConfig(EkycConfig c) async =>

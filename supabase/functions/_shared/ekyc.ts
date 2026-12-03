@@ -264,7 +264,21 @@ export function applyPayload(
     read_source: mykad ? "getocr" : "ekyc",
     face: { score, state: faceState },
     liveness: byName("liveness")?.status === "pass" ? "passed" : "not_checked",
+    // The earlier GET.eKYC checks a duplicate matched (0476), for a test override.
+    duplicate_matches: duplicateMatches(v),
   };
+}
+
+/** The earlier GET.eKYC checks this one's document or face matched: the
+ * "duplicate" check's detail.matches (verification ids, up to 10). */
+export function duplicateMatches(v: Record<string, unknown>): string[] {
+  const checks = ((v.result ?? {}) as Record<string, unknown>).checks;
+  if (!Array.isArray(checks)) return [];
+  const d = checks.find((c) => c?.name === "duplicate") as { detail?: { matches?: unknown } } | undefined;
+  const m = d?.detail?.matches;
+  return Array.isArray(m)
+    ? [...new Set(m.filter((x): x is string => typeof x === "string" && /^ver_[0-9a-f]{8,40}$/.test(x)))].slice(0, 10)
+    : [];
 }
 
 /** Whether get.ekyc's step-back portrait (three-step liveness) is good to use
@@ -331,3 +345,9 @@ export function livenessDiagnostics(v: Record<string, unknown>): Record<string, 
 
 /** The webhook's verdict is final only for these; anything else is ignored. */
 export const FINAL = new Set(["approved", "review", "rejected"]);
+
+/** Whether a GET.eKYC verification (GET /v1/verifications/{id}) is a test
+ * one, the only kind a test override deletes (0476). */
+export function isTestVerification(v: unknown): boolean {
+  return (v as { test?: unknown } | null)?.test === true;
+}

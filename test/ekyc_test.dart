@@ -79,4 +79,12 @@ void main() {
     expect(idDocumentWord('id_card'), 'ID card');
     expect(idDocumentWord(null), 'MyKad', reason: 'checks from before 0441');
   });
+
+  test("GET.eKYC's page follows the app's theme (0476)", () {
+    const url = 'https://ekyc.getcdn.link/v/abc?t=1';
+    expect(ekycPageUrl(url, 'dark'), 'https://ekyc.getcdn.link/v/abc?t=1&theme=dark');
+    expect(ekycPageUrl(url, 'light'), 'https://ekyc.getcdn.link/v/abc?t=1&theme=light');
+    expect(ekycPageUrl(url, null), url, reason: 'System: the page follows the phone');
+    expect(ekycPageUrl('https://e.x/v/abc', 'dark'), 'https://e.x/v/abc?theme=dark');
+  });
 }

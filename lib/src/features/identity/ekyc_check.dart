@@ -44,6 +44,13 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
   if (!context.mounted) return none;
 
   final lang = Localizations.localeOf(context).languageCode == 'ms' ? 'ms' : 'en';
+  // The page follows the app's own theme (0476), as the header above it does;
+  // on System neither is told, so both follow the phone.
+  final pageUrl = ekycPageUrl(started.url, switch (ref.read(themeModeProvider)) {
+    ThemeMode.light => 'light',
+    ThemeMode.dark => 'dark',
+    ThemeMode.system => null,
+  });
   // On Android and iOS the page runs inside the app. The web and desktop
   // apps can't show a page inside, so it opens in a new tab and the person
   // taps Done when it says so; the server's record says whether it was sent.
@@ -51,9 +58,9 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
       ? await Navigator.of(context).push<EkycResult>(AppPageRoute(
           id: 'identity.ekyc',
           fullscreenDialog: true,
-          builder: (_) => EkycWebViewFlow(hostedUrl: started.url, language: lang),
+          builder: (_) => EkycWebViewFlow(hostedUrl: pageUrl, language: lang),
         ))
-      : await _inBrowserTab(context, repo, started);
+      : await _inBrowserTab(context, repo, (url: pageUrl, sessionId: started.sessionId));
   final outcome = result?.outcome ?? EkycOutcome.cancelled;
   final sent = result?.sent ?? false;
   if (!context.mounted) return (sent: sent, verified: false, unavailable: false);
@@ -81,9 +88,15 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
           final duplicate = await repo.confirmRead(read.checkId, confirm: confirm, note: note);
           ref.invalidate(profileProvider);
           return duplicate;
-        });
+        }, onOverride: () => repo.testOverride(started.sessionId));
       }
     }
+  }
+  // Test data overridden (0476): the earlier test checks are gone, so the
+  // check runs again from the start.
+  if (answered == IdReadAnswer.overridden && context.mounted) {
+    ref.invalidate(idCheckPendingProvider);
+    return runEkycCheck(context, ref, purpose, canFallBack: canFallBack);
   }
   // A duplicate ID: the check was dropped. Nothing was sent for review, so
   // the flow stops here and the next try starts GET.eKYC again.
@@ -105,7 +118,7 @@ String? idReadEndMessage(IdReadAnswer? answer) => switch (answer) {
       IdReadAnswer.confirmed =>
         "Saved to your profile. Our team is checking your ID and we'll let you know once it's approved.",
       // The page itself told them to contact the admin.
-      IdReadAnswer.duplicate => null,
+      IdReadAnswer.duplicate || IdReadAnswer.overridden => null,
       IdReadAnswer.wrong => "Thanks. Our team will check your ID and correct your details, and we'll let you know.",
       null => null,
     };
