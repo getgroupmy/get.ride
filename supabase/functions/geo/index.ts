@@ -31,6 +31,10 @@
 // a browser asks the CORS preflight once and keeps it (Access-Control-Max-Age);
 // a GET with a query string still works.
 //
+// Every place search, details, reverse geocode and route line is also sent to
+// get.map, the map database on the office Mac mini (_shared/map_capture.ts), in
+// the background, with the caller as a salted hash. Off without GETMAP_URL.
+//
 // Deploy (the gateway checks for the project's key or a session):
 //   supabase functions deploy geo
 // ============================================================================
@@ -49,6 +53,7 @@ import {
   RefusedSessions,
 } from "../_shared/geo_handler.ts";
 import { type NasLink, parseNasLink } from "../_shared/geo_nas.ts";
+import { captureMap, clientRef, geoCaptureEvent, ownMapCaptureConfig } from "../_shared/map_capture.ts";
 import { clientIp } from "../_shared/pin_login.ts";
 import { rpcTestAccountLookup, testAccountCheck } from "../_shared/test_traffic.ts";
 
@@ -210,6 +215,7 @@ Deno.serve(async (req) => {
     });
   };
   try {
+    const started = Date.now();
     const answer = await handleGeo(params, clientIp(req.headers), {
       settings,
       call,
@@ -325,6 +331,16 @@ Deno.serve(async (req) => {
         return res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
       },
     });
+    // A map search: to get.map too, after the answer (map_capture.ts).
+    const mapConfig = ownMapCaptureConfig();
+    const mapEvent = mapConfig ? geoCaptureEvent(params, answer, Date.now() - started) : null;
+    if (mapEvent) {
+      background((async () => {
+        const uid = await callerOf(req.headers.get("Authorization")).catch(() => null);
+        mapEvent.client_ref = await clientRef(uid, mapConfig!.salt);
+        await captureMap(mapEvent, mapConfig);
+      })());
+    }
     return new Response(JSON.stringify(answer.body), {
       status: answer.status,
       headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },

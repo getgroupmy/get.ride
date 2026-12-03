@@ -385,3 +385,14 @@ Deno.test("restMs: the retry setting, or longer when the server asked, at most a
   assertEquals(restMs(60_000, 3600), 3_600_000);
   assertEquals(restMs(60_000, 999_999), 86_400_000);
 });
+
+Deno.test("askWazeServer: the rider's get.map ref goes as X-Client-Ref, only when there is one", async () => {
+  const refs: (string | null)[] = [];
+  const fetchRef = (_url: string, init: RequestInit) => {
+    refs.push(new Headers(init.headers).get("X-Client-Ref"));
+    return Promise.resolve(new Response(JSON.stringify({ routes: [{ distance_meters: 9_000, duration_seconds: 600 }] })));
+  };
+  await askWazeServer(server, [klcc, klia], fetchRef, 3_000, WAZE_KIND.sourceName, null, "0123abcd");
+  await askWazeServer(server, [klcc, klia], fetchRef);
+  assertEquals(refs, ["0123abcd", null]);
+});
