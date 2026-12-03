@@ -122,6 +122,7 @@ void main() {
       expect(rejectChoiceProblem('expired', ''), isNull);
       expect(rejectNotes('blurry', ' Try daylight '), 'Photo blurry: Try daylight');
       expect(rejectNotes('other', 'Glare on the card'), 'Glare on the card');
+      expect(rejectReasonText('duplicate_id'), 'ID on another account', reason: 'set by the system only');
       expect(rejectReasonText(null, null), isNull);
     });
 

@@ -40,12 +40,15 @@ const rejectReasons = <String, String>{
   'expired': 'Expired',
   'wrong_document': 'Wrong document',
   'other': 'Other',
-  'duplicate_id': 'ID on another account',
 };
+
+/// Reasons only the system sets (never offered to the admin): a check dropped
+/// because its ID number is on another account (0472).
+const systemRejectReasons = <String, String>{'duplicate_id': 'ID on another account'};
 
 /// "Photo blurry: Use better light", or the note alone, or null.
 String? rejectReasonText(Object? reason, [Object? note]) {
-  final r = rejectReasons['${reason ?? ''}'];
+  final r = rejectReasons['${reason ?? ''}'] ?? systemRejectReasons['${reason ?? ''}'];
   final n = '${note ?? ''}'.trim();
   if (r == null && n.isEmpty) return null;
   if (r == null || (reason == 'other' && n.isNotEmpty)) return n;
