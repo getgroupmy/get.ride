@@ -55,8 +55,9 @@ $$;
 revoke execute on function public.ekyc_test_override_check(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.ekyc_test_override_check(uuid, uuid) to service_role;
 
--- Whether [p_user] is a GET.ride test account (tester list or the demo number).
-create or replace function public.is_test_account(p_user uuid)
+-- Whether [p_user] is a GET.ride test account for an override: the tester
+-- list or the demo number (is_test_account, 0241, is the tester list only).
+create or replace function public.ekyc_override_test_user(p_user uuid)
 returns boolean
 language sql
 stable
@@ -68,7 +69,7 @@ as $$
                   where pr.id = p_user
                     and pr.phone = (select d.phone from public.demo_account_settings d where d.id = 1));
 $$;
-revoke execute on function public.is_test_account(uuid) from public, anon, authenticated;
+revoke execute on function public.ekyc_override_test_user(uuid) from public, anon, authenticated;
 
 -- ekyc-start, after GET.eKYC deleted its test checks: GET.ride's side is
 -- cleared. Returns the storage paths (bucket ID_Image) for ekyc-start to remove.
@@ -100,14 +101,14 @@ begin
     select pr.id from public.profiles pr
      where v_key is not null and pr.id <> p_user
        and (public.reg_id_key(pr.ic) = v_key or public.reg_id_key(pr.id_number_read) = v_key)
-       and public.is_test_account(pr.id));
+       and public.ekyc_override_test_user(pr.id));
   -- Whose checks may go: the person, and test accounts only.
   v_users := array(
     select distinct u from (
       select p_user as u
       union all select unnest(v_holders)
       union all select c.user_id from public.identity_checks c
-                 where c.ekyc_verification = any(v_vers) and public.is_test_account(c.user_id)) x);
+                 where c.ekyc_verification = any(v_vers) and public.ekyc_override_test_user(c.user_id)) x);
 
   -- The checks: those of the deleted GET.eKYC checks, and the ID checks of
   -- this number with the selfies of the same GET.eKYC run.
