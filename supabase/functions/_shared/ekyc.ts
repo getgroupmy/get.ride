@@ -288,8 +288,11 @@ export function portraitPassed(v: Record<string, unknown>): boolean {
   return Array.isArray(checks) && checks.some((c) => c?.name === "portrait" && c?.status === "pass");
 }
 
-/** The checks whose numbers GET.eKYC needs to tune its liveness (0473). */
-const DIAGNOSTIC_CHECKS = ["liveness", "portrait", "auto_approval"];
+/** The checks whose numbers GET.eKYC needs to tune its liveness (0473), and
+ * the still selfie's quality (which issue sent a check to review, with its
+ * measures: face_px, sharpness, brightness, yaw, roll_deg, pitch,
+ * detector_score), so a review can be explained after a reset. */
+const DIAGNOSTIC_CHECKS = ["liveness", "portrait", "auto_approval", "selfie_quality"];
 
 /** A value kept in the diagnostics: a finite number, a boolean, or a short
  * code (letters, digits, _ . : -). Anything else (free text, nested objects,
@@ -301,12 +304,18 @@ function diagnosticValue(v: unknown): number | boolean | string | undefined {
   return undefined;
 }
 
-function diagnosticObject(o: unknown, max = 30): Record<string, number | boolean | string> {
-  const out: Record<string, number | boolean | string> = {};
+function diagnosticObject(o: unknown, max = 30): Record<string, number | boolean | string | string[]> {
+  const out: Record<string, number | boolean | string | string[]> = {};
   if (!o || typeof o !== "object" || Array.isArray(o)) return out;
   for (const [k, v] of Object.entries(o as Record<string, unknown>)) {
     if (Object.keys(out).length >= max) break;
     if (!/^[A-Za-z0-9_]{1,40}$/.test(k)) continue;
+    if (Array.isArray(v)) {
+      // A list of short codes (selfie_quality's issues); anything else is left out.
+      const codes = v.map(diagnosticValue).filter((x): x is string => typeof x === "string").slice(0, 10);
+      if (codes.length > 0) out[k] = codes;
+      continue;
+    }
     const d = diagnosticValue(v);
     if (d !== undefined) out[k] = d;
   }
