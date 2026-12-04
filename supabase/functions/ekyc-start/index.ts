@@ -24,6 +24,11 @@
 //           400 bad_request · 401 not_signed_in · 403 ekyc_off
 //           503 no_key · 502 unavailable
 //
+// Photo purge (0481): POST { action: "photo_purge" } with the header
+// x-push-secret (the database's push webhook secret, checked by
+// push_webhook_secret_ok) — removes the photos account_file_purge queued.
+// Response: 200 { ok, removed } · 401 wrong secret · 502 unavailable
+//
 // Deploy: supabase functions deploy ekyc-start --no-verify-jwt (it checks the
 // user's token itself, like the other functions; see supabase/config.toml)
 // ============================================================================
@@ -69,6 +74,15 @@ async function setting(key: string): Promise<unknown> {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return reply({ error: "bad_request" }, 405);
+
+  // 0481: the database asks (push webhook secret) for the queued test photos
+  // to be removed; the request carries nothing, the queue is read here.
+  const pushSecret = (req.headers.get("x-push-secret") ?? "").trim();
+  if (pushSecret) {
+    const { data: okSecret } = await db.rpc("push_webhook_secret_ok", { p_secret: pushSecret });
+    if (okSecret !== true) return reply({ error: "not_signed_in" }, 401);
+    return await photoPurge();
+  }
 
   const authorization = req.headers.get("Authorization");
   if (!authorization) return reply({ error: "not_signed_in" }, 401);
@@ -186,6 +200,44 @@ async function testOverride(uid: string, sessionId: unknown): Promise<Response> 
   console.log("ekyc-start: test override", sessionId, "deleted", matches.length, "forgotten", forgotten.length,
     "photos", paths.length);
   return reply({ ok: true, deleted: matches.length + forgotten.length });
+}
+
+/**
+ * 0481: removes the files the database queued (a demo account's at its reset,
+ * the test accounts' it cleared, files whose account, partner, vehicle or ride
+ * is gone) and tells it which went. A photo already gone
+ * counts as removed; the rest are tried again on the next run (five tries).
+ */
+const PURGE_BUCKETS = new Set([
+  "ID_Image",
+  "avatars",
+  "ride-pets",
+  "provider-documents",
+  "vehicle-documents",
+  "ride-chat-media",
+]);
+
+async function photoPurge(): Promise<Response> {
+  const { data, error } = await db.rpc("account_file_purge_take");
+  if (error) return reply({ error: "unavailable" }, 502);
+  const byBucket = new Map<string, string[]>();
+  for (const row of (Array.isArray(data) ? data : []) as { bucket?: unknown; path?: unknown }[]) {
+    if (typeof row.bucket === "string" && PURGE_BUCKETS.has(row.bucket) && typeof row.path === "string") {
+      byBucket.set(row.bucket, [...(byBucket.get(row.bucket) ?? []), row.path]);
+    }
+  }
+  let removed = 0;
+  for (const [bucket, paths] of byBucket) {
+    const { error: re } = await db.storage.from(bucket).remove(paths);
+    if (re) {
+      console.log("ekyc-start: photo purge:", bucket, String(re.message).slice(0, 200));
+      continue;
+    }
+    const { data: n } = await db.rpc("account_file_purge_done", { p_bucket: bucket, p_paths: paths });
+    removed += typeof n === "number" ? n : 0;
+  }
+  console.log("ekyc-start: photo purge removed", removed);
+  return reply({ ok: true, removed });
 }
 
 /**
