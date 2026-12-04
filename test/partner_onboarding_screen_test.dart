@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/admin/screens/people/people_data.dart';
 import 'package:get_ride/src/admin/screens/people/doc_pdf.dart';
+import 'package:get_ride/src/widgets/doc_camera.dart';
 import 'package:get_ride/src/admin/screens/people/people_logic.dart';
 import 'package:get_ride/src/app.dart' show appTheme;
 import 'package:get_ride/src/core/app_display.dart';
@@ -256,6 +257,7 @@ class _Harness {
   final _FakeVehicles vehicles;
   final Map<String, String?> texts;
   int gates = 0;
+  final cameraTitles = <String>[];
 }
 
 Future<_Harness> _pump(
@@ -296,6 +298,10 @@ Future<_Harness> _pump(
       }),
       docPhotoPickerProvider.overrideWithValue((_) async => (bytes: Uint8List(4), name: 'doc.jpg')),
       docPdfToolsProvider.overrideWithValue(const _FakePdf()),
+      docCameraProvider.overrideWithValue((_, title) async {
+        h.cameraTitles.add(title);
+        return (bytes: Uint8List(4), name: 'grant.jpg');
+      }),
       docPhotoFromSourceProvider.overrideWithValue((_) async => (bytes: Uint8List(4), name: 'doc.jpg')),
       registrationLocatorProvider.overrideWithValue(() async => here),
     ],
@@ -734,6 +740,7 @@ void main() {
       expect(find.text('Read my grant'), findsNothing, reason: 'reading starts on its own');
       await _addGrant(tester, secondPage: true);
       expect(h.repo.uploads, ['vehicle-grant:front', 'vehicle-grant:back']);
+      expect(h.cameraTitles, ['Vehicle grant · page 1'], reason: 'the camera is the document camera; page 2 came from the gallery');
       expect(find.text('Check your vehicle details'), findsOneWidget);
       expect(find.text('WXY 1234'), findsOneWidget);
       _noOverflow(tester);

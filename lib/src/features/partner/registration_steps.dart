@@ -26,6 +26,7 @@ import '../../data/vehicle_onboarding_repository.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/date_boxes.dart';
+import '../../widgets/doc_camera.dart';
 import '../../widgets/live_selfie_gate.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/search_select.dart';
@@ -1237,7 +1238,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
       if (!mounted) return;
       if (await _askSecondPage() && mounted) {
         final next = await _chooseGrantSource(pdf: false);
-        final second = next == null || !mounted ? null : await _pickGrantPhoto(next);
+        final second = next == null || !mounted ? null : await _pickGrantPhoto(next, page: 2);
         if (second != null && mounted) await _storeGrant('back', second.bytes, second.name);
       }
     }
@@ -1292,8 +1293,10 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     );
   }
 
-  Future<PickedPeopleFile?> _pickGrantPhoto(_GrantSource source) => switch (source) {
-        _GrantSource.camera => ref.read(docPhotoFromSourceProvider)(PhotoSource.camera),
+  /// The camera is the document camera: a guide frame, and the shutter only
+  /// once the whole page is found.
+  Future<PickedPeopleFile?> _pickGrantPhoto(_GrantSource source, {int page = 1}) => switch (source) {
+        _GrantSource.camera => ref.read(docCameraProvider)(context, 'Vehicle grant · page $page'),
         _GrantSource.gallery => ref.read(docPhotoFromSourceProvider)(PhotoSource.gallery),
         _ => ref.read(docPhotoPickerProvider)(context),
       };
