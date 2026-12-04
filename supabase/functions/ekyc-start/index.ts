@@ -16,8 +16,10 @@
 // check of the caller's that was stopped as a duplicate ID, where no real
 // GET.ride account holds the number (ekyc_test_override_check): each earlier
 // GET.eKYC check it matched is fetched, refused unless it says test:true, and
-// deleted (DELETE /v1/verifications/{id}), and the number comes off GET.ride's
-// test accounts. The app then starts a new check.
+// deleted (DELETE /v1/verifications/{id}), as is the stopped check itself
+// (0478); GET.ride's side is cleared (ekyc_test_override_apply: the ID and
+// selfie checks, the test accounts' ID details) and their photos removed. The
+// app then starts a new check.
 // Response: 200 { ok } · 403 refused (real data) · 502 unavailable
 //           400 bad_request · 401 not_signed_in · 403 ekyc_off
 //           503 no_key · 502 unavailable
@@ -36,6 +38,7 @@ import {
   type EkycPurpose,
   ekycServer,
   isTestVerification,
+  overridePaths,
   livenessModeOf,
 } from "../_shared/ekyc.ts";
 
@@ -134,9 +137,11 @@ async function testOverride(uid: string, sessionId: unknown): Promise<Response> 
   if (typeof sessionId !== "string" || !/^[0-9a-f-]{36}$/i.test(sessionId)) return reply({ error: "bad_request" }, 400);
   const { data: state, error } = await db.rpc("ekyc_test_override_check", { p_session: sessionId, p_user: uid });
   if (error || (state as { allowed?: unknown } | null)?.allowed !== true) return reply({ error: "refused" }, 403);
-  const matches = Array.isArray((state as { matches?: unknown }).matches)
-    ? ((state as { matches: unknown[] }).matches).filter((m): m is string => typeof m === "string" && /^ver_[0-9a-f]{8,40}$/.test(m))
-    : [];
+  // The matched test checks and (0478) the stopped check itself, so its card
+  // image doesn't come back as image_reused on the very next try.
+  const st = state as { matches?: unknown; own?: unknown };
+  const ids = [...(Array.isArray(st.matches) ? st.matches : []), st.own];
+  const matches = [...new Set(ids.filter((m): m is string => typeof m === "string" && /^ver_[0-9a-f]{8,40}$/.test(m)))];
 
   const server = ekycServer(await setting("api_providers"));
   if (!server) return reply({ error: "no_key" }, 503);
@@ -159,8 +164,15 @@ async function testOverride(uid: string, sessionId: unknown): Promise<Response> 
     console.error("ekyc-start: test override:", String(e instanceof Error ? e.message : e).slice(0, 200));
     return reply({ error: "unavailable" }, 502);
   }
-  const { error: ae } = await db.rpc("ekyc_test_override_apply", { p_session: sessionId, p_user: uid });
+  const { data: applied, error: ae } = await db.rpc("ekyc_test_override_apply", { p_session: sessionId, p_user: uid });
   if (ae) return reply({ error: "refused" }, 403);
-  console.log("ekyc-start: test override", sessionId, "deleted", matches.length);
+  // 0478: the deleted checks' ID and selfie photos. Best effort: the records
+  // are gone either way.
+  const paths = overridePaths(applied);
+  if (paths.length > 0) {
+    const { error: re } = await db.storage.from("ID_Image").remove(paths);
+    if (re) console.log("ekyc-start: test override photos:", String(re.message).slice(0, 200));
+  }
+  console.log("ekyc-start: test override", sessionId, "deleted", matches.length, "photos", paths.length);
   return reply({ ok: true, deleted: matches.length });
 }

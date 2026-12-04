@@ -351,3 +351,17 @@ export const FINAL = new Set(["approved", "review", "rejected"]);
 export function isTestVerification(v: unknown): boolean {
   return (v as { test?: unknown } | null)?.test === true;
 }
+
+/**
+ * The ID_Image paths ekyc_test_override_apply (0478) returned for removal:
+ * only "<user uuid>/..." object paths, without "..", at most 200.
+ */
+export function overridePaths(applied: unknown): string[] {
+  const raw = (applied as { paths?: unknown } | null)?.paths;
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((p): p is string =>
+      typeof p === "string" && /^[0-9a-f-]{36}\/[^\s]+$/i.test(p) && !p.includes("..") && p.length <= 400
+    )
+    .slice(0, 200);
+}

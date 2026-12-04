@@ -169,7 +169,8 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
         icon: const Icon(Icons.science_outlined),
         title: const Text('Test data for this ID', key: ValueKey('id-read-test-override-title')),
         content: Text('${number == null ? 'This ID' : 'The ID number $number'} is on test data from an earlier '
-            'test check. Override it to clear that test data and run the identity check again?'),
+            'test check. Override deletes that test data, here and at GET.eKYC: the earlier ID and selfie photos, '
+            'their checks and the ID details on the test accounts. Then the identity check runs again.'),
         actions: [
           TextButton(
             key: const ValueKey('id-read-test-override-no'),

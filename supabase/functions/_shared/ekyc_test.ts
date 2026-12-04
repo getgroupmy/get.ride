@@ -5,6 +5,7 @@ import {
   allowGalleryOf,
   duplicateMatches,
   isTestVerification,
+  overridePaths,
   applyPayload,
   approvalModeOf,
   createBody,
@@ -287,4 +288,22 @@ Deno.test("only a test verification is ever deleted by an override (0476)", () =
   assertEquals(isTestVerification({ test: false }), false);
   assertEquals(isTestVerification({ test: "true" }), false);
   assertEquals(isTestVerification(null), false);
+});
+
+Deno.test("overridePaths keeps only a person's ID_Image object paths", () => {
+  const u = "0b9c2d4e-1111-4a2b-9c3d-123456789abc";
+  assertEquals(
+    overridePaths({
+      paths: [
+        `${u}/signin/ekyc_document_front_1.jpg`,
+        "../other/file.jpg",
+        `${u}/../x.jpg`,
+        "not-a-uuid/file.jpg",
+        42,
+      ],
+    }),
+    [`${u}/signin/ekyc_document_front_1.jpg`],
+  );
+  assertEquals(overridePaths(null), []);
+  assertEquals(overridePaths({ paths: "x" }), []);
 });
