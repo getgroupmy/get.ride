@@ -694,6 +694,58 @@ void main() {
       _noOverflow(tester);
     });
 
+    testWidgets('Register vehicle: the grant\'s owner ID differs, so the consent letter is needed (${b.name})', (tester) async {
+      final h = await _pump(
+        tester,
+        OnboardingState(
+          profile: _detailsDone,
+          partner: _partner({
+            ..._photo, ..._area, 'phone': '+60123456789', 'partner_types': ['eHailing'],
+            'registration_steps': ['details'],
+          }),
+        ),
+        brightness: b,
+        texts: {'vehicle-grant/front': _grantText.replaceFirst('900101-14-5678', '850505-10-1234')},
+      );
+      await _addGrant(tester);
+      expect(find.text('850505-10-1234'), findsOneWidget, reason: "the owner's ID is read from the grant");
+      expect(find.textContaining("The owner's ID number on the grant doesn't match your ID."), findsOneWidget);
+      expect(find.text('Owner matches your ID. Nothing more is needed.'), findsNothing);
+      await _tap(tester, find.byKey(const ValueKey('vehicle-save')));
+      final v = h.vehicles.updates.last;
+      expect(v['owner_match'], 'other');
+      expect(v['grant_owner_id'], '850505-10-1234');
+      expect(find.byKey(const ValueKey('vehicle-authorisation')), findsOneWidget);
+      _noOverflow(tester);
+    });
+
+    testWidgets('Register vehicle: what the grant lacks (colour) is keyed in on the next screen (${b.name})', (tester) async {
+      final h = await _pump(
+        tester,
+        OnboardingState(
+          profile: _detailsDone,
+          partner: _partner({
+            ..._photo, ..._area, 'phone': '+60123456789', 'partner_types': ['eHailing'],
+            'registration_steps': ['details'],
+          }),
+        ),
+        brightness: b,
+        texts: {'vehicle-grant/front': _grantText.replaceFirst('Warna : SILVER\n', '')},
+      );
+      await _addGrant(tester);
+      expect(find.text('Check your vehicle details'), findsOneWidget);
+      await _tap(tester, find.byKey(const ValueKey('vehicle-save')));
+      expect(h.vehicles.updates, isEmpty, reason: 'nothing saved while the colour is missing');
+      expect(find.text('One detail is not on your grant'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'Colour'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'Make'), findsNothing, reason: 'only what is missing');
+      await tester.enterText(find.widgetWithText(TextField, 'Colour'), 'grey');
+      await _tap(tester, find.byKey(const ValueKey('vehicle-save-missing')));
+      expect(h.vehicles.updates.last['color'], 'GREY');
+      expect(find.text('Your vehicle'), findsOneWidget);
+      _noOverflow(tester);
+    });
+
     testWidgets('Register vehicle: the vehicle service, set by the make & model or chosen (${b.name})', (tester) async {
       final h = await _pump(
         tester,

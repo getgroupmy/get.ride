@@ -102,7 +102,10 @@ export function ocrExtractRequest(server: FaceServer, imageBase64: string, field
  * map (model degraded, nothing found) comes back as { fields: {} }, which the
  * caller treats as "nothing read" and falls back.
  */
-export function readOcrExtract(status: number, body: unknown): { fields: Record<string, unknown> } | { error: string } {
+export function readOcrExtract(
+  status: number,
+  body: unknown,
+): { fields: Record<string, unknown>; label?: string } | { error: string } {
   const b = (body ?? {}) as Record<string, unknown>;
   if (status < 200 || status >= 300) {
     const why = typeof b.message === "string" ? b.message : typeof b.error === "string" ? b.error : `HTTP ${status}`;
@@ -110,11 +113,14 @@ export function readOcrExtract(status: number, body: unknown): { fields: Record<
   }
   const flat = (v: unknown): Record<string, unknown> | null =>
     v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : null;
+  // The document's name as people say it (document_label), when GET.ocr gives one.
+  const label = (v: unknown) => (typeof v === "string" && v.trim() ? { label: v.trim().slice(0, 120) } : {});
   const top = flat(b.fields);
-  if (top) return { fields: top };
+  if (top) return { fields: top, ...label(b.document_label) };
   const docs = b.documents;
-  const first = Array.isArray(docs) ? flat((docs[0] as { fields?: unknown } | undefined)?.fields) : null;
-  return { fields: first ?? {} };
+  const doc0 = Array.isArray(docs) ? docs[0] as { fields?: unknown; document_label?: unknown } | undefined : undefined;
+  const first = flat(doc0?.fields);
+  return { fields: first ?? {}, ...(first ? label(doc0?.document_label) : {}) };
 }
 
 // ---- MyKad read by position (GET.ocr's own reader, no text parsing) ---------------------------------

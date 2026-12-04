@@ -140,6 +140,7 @@ class RegField extends StatelessWidget {
     this.keyboard,
     this.mono = false,
     this.caps = true,
+    this.onChanged,
   });
   final TextEditingController controller;
   final String label;
@@ -148,6 +149,7 @@ class RegField extends StatelessWidget {
   final TextInputType? keyboard;
   final bool mono;
   final bool caps;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -155,6 +157,7 @@ class RegField extends StatelessWidget {
         child: TextField(
           controller: controller,
           enabled: enabled,
+          onChanged: onChanged,
           maxLines: maxLines,
           minLines: 1,
           keyboardType: keyboard,

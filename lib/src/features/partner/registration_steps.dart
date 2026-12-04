@@ -1113,7 +1113,7 @@ class _DriverPermitStepState extends ConsumerState<DriverPermitStep> {
 
 // ---- Register vehicle ------------------------------------------------------------------------------------
 
-enum _VehiclePhase { grant, details, finish }
+enum _VehiclePhase { grant, details, missing, finish }
 
 class VehicleRegistrationStep extends ConsumerStatefulWidget {
   const VehicleRegistrationStep({super.key, required this.host, required this.vehicle, required this.onVehicle, this.now});
@@ -1159,6 +1159,20 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
 
   /// Vehicle Make & Model, for the service GET.ride set per make & model.
   List<Map<String, dynamic>> _catalogue = const [];
+
+  /// The details the grant didn't give (the MyJPJ e-VOC has no colour),
+  /// asked for on their own after the check screen.
+  List<String> _missing = const [];
+
+  List<String> _missingDetails() => [
+        if (_plate.text.trim().isEmpty) 'plate',
+        if (_make.text.trim().isEmpty) 'make',
+        if (_model.text.trim().isEmpty) 'model',
+        if (_year.text.trim().isEmpty) 'year',
+        if (_colour.text.trim().isEmpty) 'colour',
+        if (_registered.text.trim().isEmpty) 'registered',
+        if (_owner.text.trim().isEmpty) 'owner',
+      ];
 
   List<TextEditingController> get _all =>
       [_plate, _make, _model, _year, _colour, _engine, _chassis, _registered, _cc, _owner, _ownerId];
@@ -1399,12 +1413,17 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     });
   }
 
+  String get _driverName {
+    final p = _s.profile;
+    return _t(p?['id_name']).isNotEmpty ? _t(p?['id_name']) : _t(p?['name']);
+  }
+
   OwnerMatch get _ownerMatch {
     final p = _s.profile;
     return ownerMatchFor(
       owner: _owner.text,
       ownerId: _ownerId.text,
-      driverName: _t(p?['id_name']).isNotEmpty ? _t(p?['id_name']) : _t(p?['name']),
+      driverName: _driverName,
       driverId: _t(p?['ic']),
       companyName: _t(_s.partner['company_name']),
       companyRegNo: _t(_s.partner['company_reg_no']),
@@ -1420,6 +1439,15 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
       );
 
   Future<void> _saveVehicle() async {
+    if (_phase == _VehiclePhase.details) {
+      final missing = _missingDetails();
+      if (missing.isNotEmpty) {
+        return setState(() {
+          _missing = missing;
+          _phase = _VehiclePhase.missing;
+        });
+      }
+    }
     final plate = normalizePlate(_plate.text);
     if (plate.isEmpty || _make.text.trim().isEmpty || _model.text.trim().isEmpty) {
       return showNotice(context, message: 'Enter the plate number, make and model.');
@@ -1640,7 +1668,12 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               decoration: const InputDecoration(labelText: 'Registered owner', border: OutlineInputBorder()),
             ),
           ),
-          RegField(controller: _ownerId, label: "Owner's ID or company number (if printed)", enabled: !busy),
+          RegField(
+            controller: _ownerId,
+            label: "Owner's ID or company number (No. ID)",
+            enabled: !busy,
+            onChanged: (_) => setState(() {}),
+          ),
           RegNotice(
             key: const ValueKey('vehicle-owner-check'),
             icon: match == OwnerMatch.other ? Icons.info_outline : Icons.verified_user,
@@ -1649,12 +1682,58 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               Text(switch (match) {
                 OwnerMatch.driver => 'Owner matches your ID. Nothing more is needed.',
                 OwnerMatch.company => 'Owner matches your company. Nothing more is needed.',
-                OwnerMatch.other =>
-                  "The owner doesn't match ${hasCompany ? 'you or your company' : 'your ID'}. After saving, add the owner's permission to drive this vehicle.",
+                OwnerMatch.other => ownerMismatchText(
+                    owner: _owner.text,
+                    ownerId: _ownerId.text,
+                    driverName: _driverName,
+                    driverId: _t(_s.profile?['ic']),
+                    hasCompany: hasCompany,
+                  ),
               }),
             ],
           ),
           BusyButton.filled(key: const ValueKey('vehicle-save'), onPressed: busy ? null : _saveVehicle, child: const Text('Save vehicle')),
+        ]);
+      case _VehiclePhase.missing:
+        Widget field(String key) => switch (key) {
+              'plate' => RegField(controller: _plate, label: 'Plate number', enabled: !busy),
+              'make' => RegField(controller: _make, label: 'Make', enabled: !busy),
+              'model' => RegField(controller: _model, label: 'Model', enabled: !busy),
+              'year' => RegField(controller: _year, label: 'Year made', enabled: !busy, keyboard: TextInputType.number),
+              'colour' => RegField(controller: _colour, label: 'Colour', enabled: !busy),
+              'registered' => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: DateBoxesField(
+                    key: const ValueKey('vehicle-missing-registered'),
+                    label: 'Registered on',
+                    controller: _registered,
+                    enabled: !busy,
+                    isRequired: true,
+                    firstDate: DateTime(1950),
+                    lastDate: DateTime.now(),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ),
+              _ => RegField(controller: _owner, label: 'Registered owner', enabled: !busy),
+            };
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _title(
+            context,
+            _missing.length == 1 ? 'One detail is not on your grant' : 'Some details are not on your grant',
+            'Key in what is missing, as it is on your vehicle, then save.',
+          ),
+          for (final k in _missing) field(k),
+          BusyButton.filled(
+            key: const ValueKey('vehicle-save-missing'),
+            onPressed: busy ? null : _saveVehicle,
+            child: const Text('Save vehicle'),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            key: const ValueKey('vehicle-missing-back'),
+            onPressed: busy ? null : () => setState(() => _phase = _VehiclePhase.details),
+            child: const Text('Back to the details'),
+          ),
         ]);
       case _VehiclePhase.finish:
         final v = _v!;

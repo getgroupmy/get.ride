@@ -357,6 +357,33 @@ Tarikh Pendaftaran : 15/03/2021
       expect(plateKey('hwa 8812'), plateKey(r.plate));
     });
 
+    test('MyJPJ e-VOC: chassis and engine under one label, chassis first', () {
+      const t = 'No. Pendaftaran : VRH1348\nNo. ID : 830101145678\nNama Pemunya Berdaftar : AINA BINTI RAHMAN\n'
+          'No. Chasis / No. Enjin : PL1CG2SVRVG052772 / 15EFZT6PA1513971\nBuatan / Nama Model : PROTON / S70 1.5TD FLAGSHIP X\n'
+          'Keupayaan Enjin : 1499SP\nBahan Bakar : PETROL\nJenis Badan / Tahun Dibuat : MOTOKAR / 2026\n'
+          'Tarikh Pendaftaran : 23/07/2026';
+      final r = readVehicleGrantText(t);
+      expect(r.chassisNo, 'PL1CG2SVRVG052772');
+      expect(r.engineNo, '15EFZT6PA1513971');
+      expect(r.plate, 'VRH 1348');
+      expect(r.make, 'PROTON');
+      expect(r.model, 'S70 1.5TD FLAGSHIP X');
+      expect(r.engineCc, 1499);
+      expect(r.year, 2026);
+      expect(r.registrationDate, DateTime(2026, 7, 23));
+      expect(r.ownerName, 'AINA BINTI RAHMAN');
+      expect(r.ownerId, '830101-14-5678', reason: 'the e-VOC labels the IC "No. ID"');
+    });
+
+    test('one label for both numbers: the value on the next line, or engine first', () {
+      final next = readVehicleGrantText('No. Chasis / No. Enjin\nPL1CG2SVRVG052772 / 15EFZT6PA1513971');
+      expect(next.chassisNo, 'PL1CG2SVRVG052772');
+      expect(next.engineNo, '15EFZT6PA1513971');
+      final swapped = readVehicleGrantText('Engine No / Chassis No : 1NR-F123456 / PM2B200S00412345');
+      expect(swapped.engineNo, '1NR-F123456');
+      expect(swapped.chassisNo, 'PM2B200S00412345');
+    });
+
     test('nothing readable', () {
       expect(readVehicleGrantText('').isEmpty, isTrue);
     });

@@ -216,9 +216,13 @@ enum OwnerMatch {
   static OwnerMatch? parse(Object? v) => values.where((m) => m.key == '$v').firstOrNull;
 }
 
-/// Who the grant's registered owner is: the driver (by ID number, else by
-/// name), their company (by registration number, else by name), or
-/// someone else. Someone else needs the owner's authorisation letter.
+/// Who the grant's registered owner is: the driver, their company (by
+/// registration number, else by name), or someone else. Someone else needs
+/// the owner's authorisation (consent) letter.
+///
+/// The driver is matched by the ID number when the grant and the driver's
+/// ID both have one: a different number is someone else even with the same
+/// name. With no number on the grant, the name decides.
 OwnerMatch ownerMatchFor({
   required String owner,
   String? ownerId,
@@ -227,12 +231,33 @@ OwnerMatch ownerMatchFor({
   String? companyName,
   String? companyRegNo,
 }) {
-  if (sameIdNumber(ownerId, driverId) || namesMatch(owner, driverName)) return OwnerMatch.driver;
+  final byId = idKey(ownerId).isNotEmpty && idKey(driverId).isNotEmpty;
+  if (byId ? sameIdNumber(ownerId, driverId) : namesMatch(owner, driverName)) return OwnerMatch.driver;
   final reg = idKey(companyRegNo);
   final oid = idKey(ownerId);
   if (oid.isNotEmpty && reg.isNotEmpty && reg.contains(oid)) return OwnerMatch.company;
   if (companyNamesMatch(owner, companyName)) return OwnerMatch.company;
   return OwnerMatch.other;
+}
+
+/// Why the owner is someone else, in words for the driver: the ID number,
+/// the name, or both differ from the driver's ID.
+String ownerMismatchText({
+  required String owner,
+  String? ownerId,
+  required String driverName,
+  String? driverId,
+  bool hasCompany = false,
+}) {
+  final you = hasCompany ? 'you or your company' : 'your ID';
+  final idDiffers = idKey(ownerId).isNotEmpty && idKey(driverId).isNotEmpty && !sameIdNumber(ownerId, driverId);
+  final nameDiffers = !namesMatch(owner, driverName);
+  final what = idDiffers && nameDiffers
+      ? "The owner's name and ID number on the grant don't match $you"
+      : idDiffers
+          ? "The owner's ID number on the grant doesn't match $you"
+          : "The owner on the grant doesn't match $you";
+  return "$what. After saving, add the owner's consent (authorisation) letter to drive this vehicle.";
 }
 
 // ---- Driver permit checks ------------------------------------------------------------------------------
