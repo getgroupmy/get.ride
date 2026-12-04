@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/admin/screens/people/people_logic.dart';
 import 'package:get_ride/src/core/partner_onboarding.dart';
 import 'package:get_ride/src/core/partner_registration.dart';
+import 'package:get_ride/src/data/partner_onboarding_repository.dart';
 
 Map<String, dynamic> _partner({
   String? avatar,
@@ -276,5 +279,23 @@ void main() {
     expect(msg, contains("can't be changed here"));
     expect(msg, contains('Contact support'));
     expect(partnerTypesLockedMessage(Exception('PARTNER_TYPE_NOT_AVAILABLE')), isNull);
+  });
+
+  // The wizard's profile is loaded with an explicit column list: a column it
+  // reads but does not load is always empty there. id_verified was missing,
+  // so a partner verified by GET.eKYC was sent to "Take photos of your ID".
+  test('the wizard loads every profile column it reads', () {
+    final loaded = PartnerOnboardingRepository.profileColumns.split(',').map((c) => c.trim()).toSet();
+    final read = <String>{};
+    final key = RegExp(r"(?:\b_p|\bprofile\??)\[\s*'([a-z_]+)'\]");
+    for (final path in [
+      'lib/src/features/partner/partner_onboarding_screen.dart',
+      'lib/src/features/partner/registration_steps.dart',
+      'lib/src/core/partner_onboarding.dart',
+    ]) {
+      read.addAll(key.allMatches(File(path).readAsStringSync()).map((m) => m.group(1)!));
+    }
+    expect(read, contains('id_verified'));
+    expect(read.difference(loaded), isEmpty);
   });
 }
