@@ -12,6 +12,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/admin/screens/people/people_data.dart';
+import 'package:get_ride/src/admin/screens/people/doc_pdf.dart';
 import 'package:get_ride/src/admin/screens/people/people_logic.dart';
 import 'package:get_ride/src/app.dart' show appTheme;
 import 'package:get_ride/src/core/app_display.dart';
@@ -294,6 +295,8 @@ Future<_Harness> _pump(
         return true;
       }),
       docPhotoPickerProvider.overrideWithValue((_) async => (bytes: Uint8List(4), name: 'doc.jpg')),
+      docPdfToolsProvider.overrideWithValue(const _FakePdf()),
+      docPhotoFromSourceProvider.overrideWithValue((_) async => (bytes: Uint8List(4), name: 'doc.jpg')),
       registrationLocatorProvider.overrideWithValue(() async => here),
     ],
     child: MaterialApp(
@@ -321,6 +324,27 @@ Future<void> _tap(WidgetTester tester, Finder f) async {
   await tester.pump();
   await tester.tap(f);
   await _settle(tester);
+}
+
+/// The one grant button: a photo from the camera, then no second page.
+Future<void> _addGrant(WidgetTester tester, {bool secondPage = false}) async {
+  await _tap(tester, find.byKey(const ValueKey('grant-add')));
+  await _tap(tester, find.byKey(const ValueKey('grant-source-camera')));
+  if (secondPage) {
+    await _tap(tester, find.byKey(const ValueKey('grant-page2-add')));
+    expect(find.byKey(const ValueKey('grant-source-pdf')), findsNothing, reason: 'page 2 is a photo');
+    await _tap(tester, find.byKey(const ValueKey('grant-source-gallery')));
+  } else {
+    await _tap(tester, find.byKey(const ValueKey('grant-page2-skip')));
+  }
+}
+
+class _FakePdf extends DocPdfTools {
+  const _FakePdf();
+  @override
+  Future<PickedPeopleFile?> pick() async => (bytes: Uint8List(4096), name: 'e-VOC.pdf');
+  @override
+  Future<List<Uint8List>> pagesPng(Uint8List pdf, {int max = 2}) async => [Uint8List(4), Uint8List(4)];
 }
 
 void _noOverflow(WidgetTester tester) => expect(tester.takeException(), isNull);
@@ -622,8 +646,7 @@ void main() {
         texts: {'vehicle-grant/front': _grantText},
       );
       expect(find.text('Register your vehicle'), findsOneWidget);
-      await _tap(tester, find.byKey(const ValueKey('grant-front')));
-      await _tap(tester, find.byKey(const ValueKey('grant-read')));
+      await _addGrant(tester);
       expect(find.text('Check your vehicle details'), findsOneWidget);
       expect(find.text('WXY 1234'), findsOneWidget);
       // 2009: 17 years old, over eHailing's 15. Paused, not refused.
@@ -672,8 +695,7 @@ void main() {
           (id: 'comfort', values: <String, dynamic>{'name': 'Comfort'}),
         ]),
       );
-      await _tap(tester, find.byKey(const ValueKey('grant-front')));
-      await _tap(tester, find.byKey(const ValueKey('grant-read')));
+      await _addGrant(tester);
       // PERODUA BEZZA: GET.ride set Ride for it, so it is filled in.
       expect(find.text('Vehicle service *'), findsOneWidget);
       expect(find.text('Ride · from make & model'), findsOneWidget);
@@ -691,6 +713,37 @@ void main() {
       await _tap(tester, find.byKey(const ValueKey('vehicle-save')));
       expect(h.vehicles.updates.last['service_id'], 'comfort');
       expect(h.vehicles.updates.last['model'], 'AXIA');
+      _noOverflow(tester);
+    });
+
+    testWidgets('Register vehicle: one button, a second page, or the PDF\'s two pages (${b.name})', (tester) async {
+      Future<_Harness> start() => _pump(
+            tester,
+            OnboardingState(
+              profile: _detailsDone,
+              partner: _partner({
+                ..._photo, ..._area, 'phone': '+60123456789', 'partner_types': ['eHailing'],
+                'registration_steps': ['details'],
+              }),
+            ),
+            brightness: b,
+            texts: {'vehicle-grant/front': _grantText},
+          );
+      var h = await start();
+      expect(find.byKey(const ValueKey('grant-add')), findsOneWidget);
+      expect(find.text('Read my grant'), findsNothing, reason: 'reading starts on its own');
+      await _addGrant(tester, secondPage: true);
+      expect(h.repo.uploads, ['vehicle-grant:front', 'vehicle-grant:back']);
+      expect(find.text('Check your vehicle details'), findsOneWidget);
+      expect(find.text('WXY 1234'), findsOneWidget);
+      _noOverflow(tester);
+
+      h = await start();
+      await _tap(tester, find.byKey(const ValueKey('grant-add')));
+      await _tap(tester, find.byKey(const ValueKey('grant-source-pdf')));
+      expect(find.byKey(const ValueKey('grant-page2-add')), findsNothing, reason: 'a PDF brings its own pages');
+      expect(h.repo.uploads, ['vehicle-grant:front', 'vehicle-grant:back']);
+      expect(find.text('Check your vehicle details'), findsOneWidget);
       _noOverflow(tester);
     });
 
