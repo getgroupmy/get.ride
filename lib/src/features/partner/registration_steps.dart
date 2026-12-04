@@ -1399,12 +1399,17 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     });
   }
 
+  String get _driverName {
+    final p = _s.profile;
+    return _t(p?['id_name']).isNotEmpty ? _t(p?['id_name']) : _t(p?['name']);
+  }
+
   OwnerMatch get _ownerMatch {
     final p = _s.profile;
     return ownerMatchFor(
       owner: _owner.text,
       ownerId: _ownerId.text,
-      driverName: _t(p?['id_name']).isNotEmpty ? _t(p?['id_name']) : _t(p?['name']),
+      driverName: _driverName,
       driverId: _t(p?['ic']),
       companyName: _t(_s.partner['company_name']),
       companyRegNo: _t(_s.partner['company_reg_no']),
@@ -1640,7 +1645,12 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               decoration: const InputDecoration(labelText: 'Registered owner', border: OutlineInputBorder()),
             ),
           ),
-          RegField(controller: _ownerId, label: "Owner's ID or company number (if printed)", enabled: !busy),
+          RegField(
+            controller: _ownerId,
+            label: "Owner's ID or company number (No. ID)",
+            enabled: !busy,
+            onChanged: (_) => setState(() {}),
+          ),
           RegNotice(
             key: const ValueKey('vehicle-owner-check'),
             icon: match == OwnerMatch.other ? Icons.info_outline : Icons.verified_user,
@@ -1649,8 +1659,13 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               Text(switch (match) {
                 OwnerMatch.driver => 'Owner matches your ID. Nothing more is needed.',
                 OwnerMatch.company => 'Owner matches your company. Nothing more is needed.',
-                OwnerMatch.other =>
-                  "The owner doesn't match ${hasCompany ? 'you or your company' : 'your ID'}. After saving, add the owner's permission to drive this vehicle.",
+                OwnerMatch.other => ownerMismatchText(
+                    owner: _owner.text,
+                    ownerId: _ownerId.text,
+                    driverName: _driverName,
+                    driverId: _t(_s.profile?['ic']),
+                    hasCompany: hasCompany,
+                  ),
               }),
             ],
           ),

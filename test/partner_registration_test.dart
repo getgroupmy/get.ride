@@ -118,6 +118,20 @@ void main() {
     expect(m('Cahaya Teksi Sdn Bhd'), OwnerMatch.company);
     expect(m('X', id: '201901012345'), OwnerMatch.company);
     expect(m('BINTANG TEKSI SDN. BHD.'), OwnerMatch.other);
+    // The grant's ID number decides when it has one: the same name with
+    // another number is someone else (needs the owner's consent letter).
+    expect(m('AINA BINTI RAHMAN', id: '900101145678'), OwnerMatch.driver);
+    expect(m('AINA BINTI RAHMAN', id: '850505-10-1234'), OwnerMatch.other);
+    expect(m('AINA BINTI RAHMA', id: '900101-14-5678'), OwnerMatch.driver, reason: 'a name cut short still matches by ID');
+  });
+
+  test("why the owner isn't the driver, in words", () {
+    String t(String owner, String? id) =>
+        ownerMismatchText(owner: owner, ownerId: id, driverName: 'AINA BINTI RAHMAN', driverId: '900101-14-5678');
+    expect(t('AINA BINTI RAHMAN', '850505-10-1234'), startsWith("The owner's ID number on the grant doesn't match your ID."));
+    expect(t('SITI', '850505-10-1234'), startsWith("The owner's name and ID number on the grant don't match your ID."));
+    expect(t('SITI', null), startsWith("The owner on the grant doesn't match your ID."));
+    expect(t('SITI', null), endsWith("add the owner's consent (authorisation) letter to drive this vehicle."));
   });
 
   group('driver permit checks', () {
