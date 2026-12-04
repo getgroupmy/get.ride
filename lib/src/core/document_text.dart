@@ -734,7 +734,7 @@ class VehicleGrantRead {
 
 final _grantPlateLabel = _re(r'\b(no\.? pendaftaran(?! kenderaan baru)|registration no|registration number|no\.? daftar|vehicle no)\b\.?');
 final _grantOwnerLabel = _re(r'\b(nama pemunya(?: berdaftar)?|pemunya berdaftar|registered owner|owner(?:.s)? name|nama pemilik|pemilik)\b');
-final _grantOwnerIdLabel = _re(r'\b(no\.? pengenalan|no\.? k/?p|no\.? syarikat|id no|identification no|owner id)\b\.?');
+final _grantOwnerIdLabel = _re(r'\b(no\.? pengenalan|no\.? k/?p|no\.? syarikat|id no|identification no|owner id|no\.? id)\b\.?');
 final _grantMakeModelLabel = _re(r'\b(buatan\s*/\s*nama model|buatan/model|make\s*/\s*model)\b');
 final _grantMakeLabel = _re(r'\b(buatan|make|jenama)\b');
 final _grantModelLabel = _re(r'\b(nama model|model)\b');
@@ -742,6 +742,28 @@ final _grantCcLabel = _re(r'\b(keupayaan enjin|kapasiti enjin|engine capacity|is
 final _grantEngineLabel = _re(r'\b(no\.? enjin|engine no|engine number|nombor enjin)\b\.?');
 final _grantChassisLabel = _re(r'\b(no\.? casis|chassis no|chassis number|no\.? chasis|vin)\b\.?');
 final _grantColourLabel = _re(r'\b(warna|colou?r)\b');
+
+/// One label for both numbers, as the MyJPJ e-VOC prints it: "No. Chasis /
+/// No. Enjin : PL1CG… / 15EFZ…" (chassis first), or the other way round.
+final _chassisThenEngine = _re(r'\b(?:no\.?\s*c(?:h)?ass?is|chassis(?: no| number)?|vin)\s*/\s*(?:no\.?\s*enjin|engine(?: no| number)?)\b\.?');
+final _engineThenChassis = _re(r'\b(?:no\.?\s*enjin|engine(?: no| number)?)\s*/\s*(?:no\.?\s*c(?:h)?ass?is|chassis(?: no| number)?|vin)\b\.?');
+
+/// The chassis and engine numbers under one shared label, split at the "/";
+/// null when the grant prints them on lines of their own.
+({String? chassis, String? engine})? _sharedChassisEngine(List<String> upper) {
+  for (var i = 0; i < upper.length; i++) {
+    final ce = _chassisThenEngine.firstMatch(upper[i]);
+    final ec = ce == null ? _engineThenChassis.firstMatch(upper[i]) : null;
+    final m = ce ?? ec;
+    if (m == null) continue;
+    var rest = upper[i].substring(m.end).replaceFirst(RegExp(r'^\s*[:.;\-=]*\s*'), '').trim();
+    if (rest.isEmpty && i + 1 < upper.length) rest = upper[i + 1].trim();
+    final parts = rest.split('/').map((p) => p.trim().split(RegExp(r'\s+')).first).toList();
+    String? at(int n) => n < parts.length && parts[n].length >= 3 ? parts[n] : null;
+    return ce != null ? (chassis: at(0), engine: at(1)) : (chassis: at(1), engine: at(0));
+  }
+  return null;
+}
 final _grantYearLabel = _re(r'\b(tahun dibuat|tahun buatan|year of manufacture|year made|tahun)\b');
 final _grantRegDateLabel = _re(r'\b(tarikh pendaftaran|registration date|date of registration|tarikh daftar)\b');
 final _anyGrantLabel = _re(
@@ -769,8 +791,9 @@ VehicleGrantRead readVehicleGrantText(String text) {
   }
   final ccText = v(_grantCcLabel) ?? RegExp(r'\b(\d{3,5})\s?CC\b').firstMatch(all)?[1];
   final cc = ccText == null ? null : int.tryParse(RegExp(r'\d{2,5}').firstMatch(ccText)?[0] ?? '');
-  final engine = v(_grantEngineLabel)?.split(' ').first;
-  final chassis = v(_grantChassisLabel)?.split(' ').first;
+  final shared = _sharedChassisEngine(upper);
+  final engine = shared != null ? shared.engine : v(_grantEngineLabel)?.split(' ').first;
+  final chassis = shared != null ? shared.chassis : v(_grantChassisLabel)?.split(' ').first;
   final colour = v(_grantColourLabel);
   final yearText = v(_grantYearLabel);
   final year = int.tryParse(RegExp(r'\b(19|20)\d{2}\b').firstMatch(yearText ?? '')?[0] ?? '');
