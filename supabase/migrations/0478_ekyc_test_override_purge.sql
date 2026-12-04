@@ -18,6 +18,9 @@
 --     read, the name on the ID, the ID photo, its expiry, the verified state
 --     and an address that came from the ID are cleared.
 --
+-- And the demo account's test checks leave GET.eKYC when it is erased (see
+-- the last section), so the next demo account doesn't match them.
+--
 -- Never real data: only the person's own checks and GET.ride test accounts'
 -- (Admin's tester list, the demo number) are touched, and an override is
 -- still only offered when no real account holds the number (0476).
@@ -155,3 +158,118 @@ end;
 $$;
 revoke execute on function public.ekyc_test_override_apply(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.ekyc_test_override_apply(uuid, uuid) to service_role;
+
+-- ---- The demo account's test checks leave GET.eKYC with it ------------------------------------------
+-- The demo account is erased every half hour (0467) and comes back as a new
+-- account, so to GET.eKYC each new demo account is another person: its card
+-- picture matched the earlier demo accounts' test checks (image_reused, in any
+-- status) and nothing was approved by itself. Now, whenever a test check's
+-- session goes (the demo erase, or any account deleted, as its sessions
+-- cascade), that GET.eKYC test check is queued for deletion there, and the
+-- cron job ekyc-purge sends DELETE /v1/verifications/{id} until GET.eKYC
+-- takes it. Only test checks (ekyc_sessions.test): a real check is never sent.
+create table if not exists public.ekyc_purge_queue (
+  verification_id text primary key check (verification_id ~ '^ver_[0-9a-zA-Z]{8,40}$'),
+  reason text not null default 'account_gone',
+  request_id bigint,
+  attempts int not null default 0,
+  next_at timestamptz not null default now(),
+  last_status int,
+  state text not null default 'pending' check (state in ('pending', 'done', 'failed')),
+  done_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists ekyc_purge_queue_due on public.ekyc_purge_queue (next_at) where state = 'pending';
+alter table public.ekyc_purge_queue enable row level security;
+revoke all on public.ekyc_purge_queue from anon, authenticated;
+
+create or replace function public.ekyc_sessions_purge_test()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if old.test and old.verification_id ~ '^ver_[0-9a-zA-Z]{8,40}$' then
+    insert into public.ekyc_purge_queue (verification_id) values (old.verification_id)
+    on conflict (verification_id) do nothing;
+  end if;
+  return old;
+end;
+$$;
+drop trigger if exists trg_ekyc_sessions_purge_test on public.ekyc_sessions;
+create trigger trg_ekyc_sessions_purge_test
+  before delete on public.ekyc_sessions
+  for each row execute function public.ekyc_sessions_purge_test();
+
+-- Every 10 minutes: read GET.eKYC's answers (204/200 and 404 are done, 409
+-- "still processing" and anything else are tried again, backing off; after
+-- 10 tries it stops), then send up to 50 due deletions.
+create or replace function public.ekyc_purge_run()
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  q public.ekyc_purge_queue;
+  k record;
+  v_code int;
+  v_done boolean;
+  v_ok int := 0;
+  v_sent int := 0;
+begin
+  for q in select * from public.ekyc_purge_queue where state = 'pending' and request_id is not null loop
+    select h.status_code, true into v_code, v_done from net._http_response h where h.id = q.request_id;
+    if v_done is null then
+      if q.next_at < now() - interval '1 hour' then
+        update public.ekyc_purge_queue set request_id = null, next_at = now() where verification_id = q.verification_id;
+      end if;
+      continue;
+    end if;
+    delete from net._http_response h where h.id = q.request_id;
+    if v_code between 200 and 299 or v_code = 404 then
+      update public.ekyc_purge_queue set state = 'done', last_status = v_code, request_id = null, done_at = now()
+       where verification_id = q.verification_id;
+      v_ok := v_ok + 1;
+    elsif q.attempts >= 10 then
+      update public.ekyc_purge_queue set state = 'failed', last_status = v_code, request_id = null
+       where verification_id = q.verification_id;
+    else
+      update public.ekyc_purge_queue
+         set last_status = v_code, request_id = null,
+             next_at = now() + least(interval '6 hours', interval '5 minutes' * power(2, least(q.attempts, 6)))
+       where verification_id = q.verification_id;
+    end if;
+    v_done := null;
+  end loop;
+
+  select * into k from public.ekyc_server_key();
+  if k.url is null then
+    return jsonb_build_object('done', v_ok, 'sent', 0);
+  end if;
+  for q in select * from public.ekyc_purge_queue
+            where state = 'pending' and request_id is null and next_at <= now()
+            order by next_at limit 50 loop
+    update public.ekyc_purge_queue
+       set request_id = net.http_delete(
+             url := k.url || '/v1/verifications/' || q.verification_id,
+             headers := jsonb_build_object('X-API-Key', k.secret),
+             timeout_milliseconds := 20000),
+           attempts = attempts + 1, next_at = now()
+     where verification_id = q.verification_id;
+    v_sent := v_sent + 1;
+  end loop;
+  return jsonb_build_object('done', v_ok, 'sent', v_sent);
+end;
+$$;
+revoke execute on function public.ekyc_purge_run() from public, anon, authenticated;
+
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.unschedule(jobid) from cron.job where jobname = 'ekyc-purge';
+    perform cron.schedule('ekyc-purge', '*/10 * * * *', $job$select public.ekyc_purge_run()$job$);
+  end if;
+end;
+$$;
