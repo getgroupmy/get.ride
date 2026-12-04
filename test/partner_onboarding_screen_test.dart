@@ -332,12 +332,22 @@ Future<void> _tap(WidgetTester tester, Finder f) async {
   await _settle(tester);
 }
 
+/// Lets a sheet or modal finish sliding in, so a tap lands on it.
+Future<void> _sheetOpen(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 150));
+  }
+}
+
 /// The one grant button: a photo from the camera, then no second page.
 Future<void> _addGrant(WidgetTester tester, {bool secondPage = false}) async {
   await _tap(tester, find.byKey(const ValueKey('grant-add')));
+  await _sheetOpen(tester);
   await _tap(tester, find.byKey(const ValueKey('grant-source-camera')));
+  await _sheetOpen(tester);
   if (secondPage) {
     await _tap(tester, find.byKey(const ValueKey('grant-page2-add')));
+    await _sheetOpen(tester);
     expect(find.byKey(const ValueKey('grant-source-pdf')), findsNothing, reason: 'page 2 is a photo');
     await _tap(tester, find.byKey(const ValueKey('grant-source-gallery')));
   } else {
@@ -747,7 +757,9 @@ void main() {
 
       h = await start();
       await _tap(tester, find.byKey(const ValueKey('grant-add')));
+      await _sheetOpen(tester);
       await _tap(tester, find.byKey(const ValueKey('grant-source-pdf')));
+      await _sheetOpen(tester);
       expect(find.byKey(const ValueKey('grant-page2-add')), findsNothing, reason: 'a PDF brings its own pages');
       expect(h.repo.uploads, ['vehicle-grant:front', 'vehicle-grant:back']);
       expect(find.text('Check your vehicle details'), findsOneWidget);
