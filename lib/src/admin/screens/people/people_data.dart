@@ -359,6 +359,19 @@ final docPhotoPickerProvider = Provider<Future<PickedPeopleFile?> Function(Build
   (_) => pickPeopleFile,
 );
 
+/// A document photo from the camera or the gallery, scaled down for storage
+/// (for a screen that offers the choice itself). Behind a seam for tests.
+Future<PickedPeopleFile?> pickPeopleFileFrom(PhotoSource source) async {
+  final photo = await pickImageFrom(source);
+  if (photo == null) return null;
+  final img = await shrinkPickedDocImage(photo);
+  return (bytes: img.bytes, name: img.name);
+}
+
+final docPhotoFromSourceProvider = Provider<Future<PickedPeopleFile?> Function(PhotoSource source)>(
+  (_) => pickPeopleFileFrom,
+);
+
 /// Cuts a region out of a document photo off the UI thread.
 typedef CropImageRegion = Future<Uint8List?> Function(Uint8List bytes, FractionBox box);
 

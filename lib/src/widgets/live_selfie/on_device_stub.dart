@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart' show DeviceOrientation;
 
+import '../../core/doc_detect.dart';
 import '../../core/liveness.dart';
 import '../../core/signin_checks.dart';
 
@@ -20,3 +21,10 @@ ImageFormatGroup? streamFormat() => null;
 Future<CardRead?> readCardPhoto(Uint8List bytes) async => null;
 
 Future<String?> readImageText(Uint8List bytes) async => null;
+
+abstract class FrameText {
+  Future<DocSample?> sample(CameraImage image, CameraDescription camera, DeviceOrientation orientation);
+  Future<void> close();
+}
+
+FrameText? openFrameText() => null;

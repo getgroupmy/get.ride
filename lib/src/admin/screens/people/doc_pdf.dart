@@ -52,6 +52,19 @@ class DocPdfTools {
     } catch (_) {}
     return null;
   }
+
+  /// Up to [max] pages as PNG bytes (empty when the PDF can't be rendered),
+  /// for a document with a back page, like a vehicle grant.
+  Future<List<Uint8List>> pagesPng(Uint8List pdf, {int max = 2}) async {
+    final out = <Uint8List>[];
+    try {
+      await for (final page in Printing.raster(pdf, pages: [for (var i = 0; i < max; i++) i], dpi: 150)) {
+        out.add(await page.toPng());
+        if (out.length >= max) break;
+      }
+    } catch (_) {}
+    return out;
+  }
 }
 
 final docPdfToolsProvider = Provider<DocPdfTools>((_) => const DocPdfTools());
