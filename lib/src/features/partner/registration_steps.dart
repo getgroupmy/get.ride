@@ -853,20 +853,6 @@ class _DriverPermitStepState extends ConsumerState<DriverPermitStep> {
   bool _reading = false;
   bool? _read;
 
-  /// The details the grant didn't give (the MyJPJ e-VOC has no colour),
-  /// asked for on their own after the check screen.
-  List<String> _missing = const [];
-
-  List<String> _missingDetails() => [
-        if (_plate.text.trim().isEmpty) 'plate',
-        if (_make.text.trim().isEmpty) 'make',
-        if (_model.text.trim().isEmpty) 'model',
-        if (_year.text.trim().isEmpty) 'year',
-        if (_colour.text.trim().isEmpty) 'colour',
-        if (_registered.text.trim().isEmpty) 'registered',
-        if (_owner.text.trim().isEmpty) 'owner',
-      ];
-
   List<TextEditingController> get _all => [_card, _from, _until, _service, _issuer, _name, _ic, _operator, _licence, _plate];
 
   @override
@@ -1173,6 +1159,20 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
 
   /// Vehicle Make & Model, for the service GET.ride set per make & model.
   List<Map<String, dynamic>> _catalogue = const [];
+
+  /// The details the grant didn't give (the MyJPJ e-VOC has no colour),
+  /// asked for on their own after the check screen.
+  List<String> _missing = const [];
+
+  List<String> _missingDetails() => [
+        if (_plate.text.trim().isEmpty) 'plate',
+        if (_make.text.trim().isEmpty) 'make',
+        if (_model.text.trim().isEmpty) 'model',
+        if (_year.text.trim().isEmpty) 'year',
+        if (_colour.text.trim().isEmpty) 'colour',
+        if (_registered.text.trim().isEmpty) 'registered',
+        if (_owner.text.trim().isEmpty) 'owner',
+      ];
 
   List<TextEditingController> get _all =>
       [_plate, _make, _model, _year, _colour, _engine, _chassis, _registered, _cc, _owner, _ownerId];
