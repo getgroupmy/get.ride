@@ -231,8 +231,12 @@ OwnerMatch ownerMatchFor({
   String? companyName,
   String? companyRegNo,
 }) {
-  final byId = idKey(ownerId).isNotEmpty && idKey(driverId).isNotEmpty;
-  if (byId ? sameIdNumber(ownerId, driverId) : namesMatch(owner, driverName)) return OwnerMatch.driver;
+  // By the number when both are MyKad numbers; an old IC (7 digits) or
+  // another kind of number can't be compared, so the name decides then.
+  bool myKad(String? s) => RegExp(r'^\d{12}$').hasMatch(idKey(s));
+  final byId = myKad(ownerId) && myKad(driverId);
+  if (sameIdNumber(ownerId, driverId)) return OwnerMatch.driver;
+  if (!byId && namesMatch(owner, driverName)) return OwnerMatch.driver;
   final reg = idKey(companyRegNo);
   final oid = idKey(ownerId);
   if (oid.isNotEmpty && reg.isNotEmpty && reg.contains(oid)) return OwnerMatch.company;
@@ -250,7 +254,8 @@ String ownerMismatchText({
   bool hasCompany = false,
 }) {
   final you = hasCompany ? 'you or your company' : 'your ID';
-  final idDiffers = idKey(ownerId).isNotEmpty && idKey(driverId).isNotEmpty && !sameIdNumber(ownerId, driverId);
+  bool myKad(String? s) => RegExp(r'^\d{12}$').hasMatch(idKey(s));
+  final idDiffers = myKad(ownerId) && myKad(driverId) && !sameIdNumber(ownerId, driverId);
   final nameDiffers = !namesMatch(owner, driverName);
   final what = idDiffers && nameDiffers
       ? "The owner's name and ID number on the grant don't match $you"

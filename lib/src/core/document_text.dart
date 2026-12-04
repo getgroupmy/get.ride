@@ -734,7 +734,7 @@ class VehicleGrantRead {
 
 final _grantPlateLabel = _re(r'\b(no\.? pendaftaran(?! kenderaan baru)|registration no|registration number|no\.? daftar|vehicle no)\b\.?');
 final _grantOwnerLabel = _re(r'\b(nama pemunya(?: berdaftar)?|pemunya berdaftar|registered owner|owner(?:.s)? name|nama pemilik|pemilik)\b');
-final _grantOwnerIdLabel = _re(r'\b(no\.? pengenalan|no\.? k/?p|no\.? syarikat|id no|identification no|owner id|no\.? id)\b\.?');
+final _grantOwnerIdLabel = _re(r'\b(no\.? pengenalan|no\.? k/?p|no\.? syarikat|id no|identification no|owner id|no\.?\s*id)\b\.?');
 final _grantMakeModelLabel = _re(r'\b(buatan\s*/\s*nama model|buatan/model|make\s*/\s*model)\b');
 final _grantMakeLabel = _re(r'\b(buatan|make|jenama)\b');
 final _grantModelLabel = _re(r'\b(nama model|model)\b');
@@ -769,6 +769,34 @@ final _grantRegDateLabel = _re(r'\b(tarikh pendaftaran|registration date|date of
 final _anyGrantLabel = _re(
     r'\b(no\.? pendaftaran|registration|nama|pemunya|owner|pengenalan|buatan|make|model|keupayaan|kapasiti|engine|enjin|casis|chassis|warna|colou?r|tahun|year|tarikh|date|bahan bakar|fuel|kelas|class|status|jenis badan|body)\b');
 
+/// The tag under the owner's ID on the old paper grant (JPJK2): [MAL] for a
+/// person, [SKT] for a company, and the like.
+final _idTag = RegExp(r'\[\s*[A-Z]{2,4}\s*[\]\)]|\(\s*(?:MAL|SKT)\s*[\]\)]');
+
+/// The owner's ID on the old paper grant: not labelled, at the right of the
+/// name over its tag ("660108086613 [MAL]", "AS0324427-H [SKT]").
+final _taggedOwnerId = RegExp(r'\b([A-Z]{0,2}\d[0-9A-Z\-]{5,14})\s*(?:\[\s*[A-Z]{2,4}\s*[\]\)]|\(\s*(?:MAL|SKT)\s*[\]\)])');
+
+/// The registered owner's line. The old paper grant splits the label over
+/// two lines ("Nama Pemunya" / "Berdaftar"), so "BERDAFTAR" is never the name.
+String? _grantOwnerText(List<String> upper) {
+  final skip = RegExp(r'^[\s:.;\-=]*(BERDAFTAR)?[\s:.;\-=]*$');
+  for (var i = 0; i < upper.length; i++) {
+    final m = _grantOwnerLabel.firstMatch(upper[i]);
+    if (m == null) continue;
+    var rest = upper[i].substring(m.end).replaceFirst(RegExp(r'^[\s:.;\-=]*(BERDAFTAR)?[\s:.;\-=]*'), '');
+    final stop = _anyGrantLabel.firstMatch(rest);
+    if (stop != null) rest = rest.substring(0, stop.start);
+    if (rest.trim().isNotEmpty) return rest.trim();
+    for (var j = i + 1; j < upper.length && j <= i + 3; j++) {
+      if (skip.hasMatch(upper[j])) continue;
+      if (_anyGrantLabel.hasMatch(upper[j])) break;
+      return upper[j].replaceFirst(RegExp(r'^[\s:.;\-=]+'), '').trim();
+    }
+  }
+  return null;
+}
+
 /// A vehicle ownership certificate (JPJ grant, VOC, MyJPJ e-VOC): plate,
 /// make and model, year made, colour, engine and chassis numbers,
 /// registration date, engine capacity and the registered owner.
@@ -799,9 +827,13 @@ VehicleGrantRead readVehicleGrantText(String text) {
   final year = int.tryParse(RegExp(r'\b(19|20)\d{2}\b').firstMatch(yearText ?? '')?[0] ?? '');
   final regText = v(_grantRegDateLabel);
   final reg = regText == null ? null : datesIn(regText).firstOrNull;
-  var owner = v(_grantOwnerLabel);
+  final ownerText = _grantOwnerText(upper);
+  // The old paper grant prints the owner's ID beside the name; keep the name.
+  var owner = ownerText?.replaceAll(_idTag, ' ').replaceFirst(RegExp(r'\s+\S*\d.*$'), '').trim();
   if (owner != null && !RegExp(r'[A-Z]').hasMatch(owner)) owner = null;
-  final ownerIdText = v(_grantOwnerIdLabel);
+  final ownerIdText = v(_grantOwnerIdLabel) ??
+      _taggedOwnerId.firstMatch(all)?[1] ??
+      RegExp(r'\b\d{6}-?\d{2}-?\d{4}\b').firstMatch(ownerText ?? '')?[0];
   String? ownerId;
   if (ownerIdText != null) {
     final ic = _icNumber.firstMatch(ownerIdText);
