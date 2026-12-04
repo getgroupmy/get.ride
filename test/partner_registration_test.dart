@@ -123,6 +123,8 @@ void main() {
     expect(m('AINA BINTI RAHMAN', id: '900101145678'), OwnerMatch.driver);
     expect(m('AINA BINTI RAHMAN', id: '850505-10-1234'), OwnerMatch.other);
     expect(m('AINA BINTI RAHMA', id: '900101-14-5678'), OwnerMatch.driver, reason: 'a name cut short still matches by ID');
+    expect(m('AINA BINTI RAHMAN', id: '1234567'), OwnerMatch.driver, reason: 'an old IC: the name decides');
+    expect(m('SITI', id: '1234567'), OwnerMatch.other);
   });
 
   test("why the owner isn't the driver, in words", () {

@@ -357,6 +357,99 @@ Tarikh Pendaftaran : 15/03/2021
       expect(plateKey('hwa 8812'), plateKey(r.plate));
     });
 
+    test('old paper grant (JPJK2): the owner\'s ID has no label, only its [MAL] tag', () {
+      const text = '''
+JABATAN PENGANGKUTAN JALAN MALAYSIA
+PERAKUAN PENDAFTARAN KENDERAAN
+No. Siri B 1234567
+NO. PENDAFTARAN: PQR7022
+Nama Pemunya
+Berdaftar
+: AINA BINTI RAHMAN 900101145678
+[MAL]
+Alamat : 12 JALAN SS2/24
+47300 PETALING JAYA SELANGOR
+No. Enjin : K3VE123
+No. Casis : PM2B200S000000001
+Buatan : PERODUA
+Nama Model : AXIA - 1000 AV (AUTO)
+Keupayaan Enjin : 998
+Bahan Bakar : PETROL
+Warna : BIRU
+Kelas Kegunaan : PERSENDIRIAN-MOTOKAR INDIVIDU
+Jenis Badan : MOTOKAR
+Tahun Dibuat : 2015
+Tarikh Pendaftaran : 26/06/2015
+Status Pemunya : PERSENDIRIAN
+''';
+      final r = readVehicleGrantText(text);
+      expect(r.plate, 'PQR 7022');
+      expect(r.ownerName, 'AINA BINTI RAHMAN', reason: 'not "BERDAFTAR", and the ID kept out of the name');
+      expect(r.ownerId, '900101-14-5678');
+      expect(r.make, 'PERODUA');
+      expect(r.model, 'AXIA - 1000 AV (AUTO)');
+      expect(r.engineNo, 'K3VE123');
+      expect(r.chassisNo, 'PM2B200S000000001');
+      expect(r.engineCc, 998);
+      expect(r.colour, 'BIRU');
+      expect(r.year, 2015);
+      expect(r.registrationDate, DateTime(2015, 6, 26));
+    });
+
+    test('old paper grant: a company ([SKT]) and an old 7-digit IC', () {
+      final company = readVehicleGrantText('''
+NO. PENDAFTARAN: PJN3495
+AS0000001-H
+[SKT]
+Nama Pemunya Berdaftar : CAHAYA TEKSI SDN BHD
+No. Enjin : QG16C000001
+No. Casis : PN8CFAN16TCC00001
+Warna : MERAH
+Status Pemunya : SYARIKAT/PERTUBUHAN
+''');
+      expect(company.ownerId, 'AS0000001-H');
+      expect(company.ownerName, 'CAHAYA TEKSI SDN BHD');
+      final oldIc = readVehicleGrantText('''
+NO. PENDAFTARAN: BH9906
+Nama Pemunya Berdaftar : TAN AH KOW 1234567 [MAL]
+Warna :
+Kelas Kegunaan : PERSENDIRIAN-MOTOKAR INDIVIDU
+''');
+      expect(oldIc.ownerId, '1234567');
+      expect(oldIc.ownerName, 'TAN AH KOW');
+      expect(oldIc.colour, isNull, reason: 'left blank on the grant: keyed in on the next screen');
+    });
+
+    test('new grant (Sijil Pemilikan Kenderaan): No. ID, shared chassis/engine, body / year', () {
+      final r = readVehicleGrantText('''
+SIJIL PEMILIKAN KENDERAAN
+JABATAN PENGANGKUTAN JALAN
+No. Pendaftaran : WXY7427
+No.  ID : 900101145678
+Nama Pemunya Berdaftar : AINA BINTI RAHMAN
+Alamat : NO 12 JALAN SS2/24
+No. Chasis / No. Enjin : PL1BT3SRRPB000001 / S4PEWW0001
+Buatan / Nama Model : PROTON / SAGA 1.3 AUTOMATIK PREMIUM S
+Keupayaan Enjin : 1332
+Bahan Bakar : PETROL
+Status Asal : PEMASANGAN TEMPATAN
+Kelas Kegunaan : PERSENDIRIAN-MOTOKAR INDIVIDU
+Jenis Badan / Tahun Dibuat : MOTOKAR / 2022
+Tarikh Pendaftaran : 12/07/2022
+''');
+      expect(r.plate, 'WXY 7427');
+      expect(r.ownerId, '900101-14-5678');
+      expect(r.ownerName, 'AINA BINTI RAHMAN');
+      expect(r.chassisNo, 'PL1BT3SRRPB000001');
+      expect(r.engineNo, 'S4PEWW0001');
+      expect(r.make, 'PROTON');
+      expect(r.model, 'SAGA 1.3 AUTOMATIK PREMIUM S');
+      expect(r.engineCc, 1332);
+      expect(r.year, 2022);
+      expect(r.registrationDate, DateTime(2022, 7, 12));
+      expect(r.colour, isNull, reason: 'the new grant prints no colour');
+    });
+
     test('MyJPJ e-VOC: chassis and engine under one label, chassis first', () {
       const t = 'No. Pendaftaran : VRH1348\nNo. ID : 830101145678\nNama Pemunya Berdaftar : AINA BINTI RAHMAN\n'
           'No. Chasis / No. Enjin : PL1CG2SVRVG052772 / 15EFZT6PA1513971\nBuatan / Nama Model : PROTON / S70 1.5TD FLAGSHIP X\n'
