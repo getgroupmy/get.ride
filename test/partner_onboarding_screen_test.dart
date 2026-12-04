@@ -740,7 +740,7 @@ void main() {
       expect(find.text('Read my grant'), findsNothing, reason: 'reading starts on its own');
       await _addGrant(tester, secondPage: true);
       expect(h.repo.uploads, ['vehicle-grant:front', 'vehicle-grant:back']);
-      expect(h.cameraTitles, ['Vehicle grant · page 1'], reason: 'the camera is the document camera; page 2 came from the gallery');
+      expect(h.cameraTitles, ['Ownership certificate · page 1'], reason: 'the camera is the document camera; page 2 came from the gallery');
       expect(find.text('Check your vehicle details'), findsOneWidget);
       expect(find.text('WXY 1234'), findsOneWidget);
       _noOverflow(tester);

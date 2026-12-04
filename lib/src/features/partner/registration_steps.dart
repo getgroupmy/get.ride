@@ -1257,7 +1257,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-            child: Text(pdf ? 'Add your vehicle grant' : 'Add page 2', style: Theme.of(ctx).textTheme.titleMedium),
+            child: Text(pdf ? 'Add your ownership certificate' : 'Add page 2', style: Theme.of(ctx).textTheme.titleMedium),
           ),
           if (phone) ...[
             ListTile(
@@ -1296,7 +1296,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
   /// The camera is the document camera: a guide frame, and the shutter only
   /// once the whole page is found.
   Future<PickedPeopleFile?> _pickGrantPhoto(_GrantSource source, {int page = 1}) => switch (source) {
-        _GrantSource.camera => ref.read(docCameraProvider)(context, 'Vehicle grant · page $page'),
+        _GrantSource.camera => ref.read(docCameraProvider)(context, 'Ownership certificate · page $page'),
         _GrantSource.gallery => ref.read(docPhotoFromSourceProvider)(PhotoSource.gallery),
         _ => ref.read(docPhotoPickerProvider)(context),
       };
@@ -1330,7 +1330,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
         context: context,
         builder: (ctx) => AlertDialog(
           title: const Text('Add page 2?'),
-          content: const Text('If your grant has a back or a second page, add it too so every detail can be read.'),
+          content: const Text('If your certificate has a back or a second page, add it too so every detail can be read.'),
           actions: [
             TextButton(
               key: const ValueKey('grant-page2-skip'),
@@ -1542,7 +1542,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _title(context, 'Register your vehicle',
               'Start with your vehicle ownership certificate. We keep it on your vehicle record and fill in the vehicle details from it.'),
-          Text('Vehicle grant (geran) / VOC / vehicle registration certificate', style: t.textTheme.bodyMedium),
+          Text('Vehicle ownership certificate (geran / VOC)', style: t.textTheme.bodyMedium),
           const SizedBox(height: 4),
           Text('Take a photo of each page (up to 2) or upload the PDF. We read it for you.', style: t.textTheme.bodySmall),
           const SizedBox(height: 16),
@@ -1555,8 +1555,8 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
                 : _uploading == 'back'
                     ? 'Adding page 2…'
                     : _reading
-                        ? 'Reading your grant…'
-                        : 'Add your vehicle grant'),
+                        ? 'Reading your certificate…'
+                        : 'Add your ownership certificate'),
           ),
           if (_reading || _uploading != null) ...[
             const SizedBox(height: 12),
@@ -1576,14 +1576,14 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
             tone: _read == false ? NoticeTone.info : NoticeTone.done,
             children: [
               Text(_read == false
-                  ? "We couldn't read the grant. Type the details as they are on it."
-                  : 'Read from your vehicle grant. Check each line, then continue.'),
+                  ? "We couldn't read the certificate. Type the details as they are on it."
+                  : 'Read from your ownership certificate. Check each line, then continue.'),
             ],
           ),
           Card(
             child: ListTile(
               leading: const Icon(Icons.description_outlined),
-              title: const Text('VOC / Vehicle grant'),
+              title: const Text('Vehicle ownership certificate (geran)'),
               subtitle: const Text("Saved to this vehicle's record"),
               trailing: TextButton(
                 key: const ValueKey('grant-replace'),
