@@ -182,6 +182,37 @@ Deno.serve(async (req) => {
       mykad = await readMykadFields(providers, front.bytes);
     }
 
+    // Saved before ekyc_apply marks the session completed (0480), so the app,
+    // which reloads as soon as it sees the check done, finds the photo there.
+    // Three-step liveness: the step-back portrait becomes the profile picture
+    // when get.ekyc passed it (well framed, the same live person). Best effort:
+    // the check is already recorded either way.
+    if (portraitPassed(v)) {
+      try {
+        const r = await get("/media/portrait");
+        if (r.ok) {
+          const bytes = new Uint8Array(await r.arrayBuffer());
+          const type = r.headers.get("Content-Type") ?? "image/jpeg";
+          if (bytes.length > 0 && bytes.length <= MAX_PHOTO_BYTES) {
+            const ext = type.includes("png") ? "png" : type.includes("webp") ? "webp" : "jpg";
+            const path = `${session.user_id}/avatar_${stamp}.${ext}`;
+            const up = await db.storage.from("avatars").upload(path, bytes, { contentType: type, upsert: true });
+            if (up.error) throw new Error(up.error.message);
+            const url = db.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+            // 0480: recorded as a live selfie, on the profile and on a partner
+            // still applying, so sign-up's Profile photo step is complete.
+            const { error: pe } = await db.rpc("ekyc_portrait_saved", {
+              p_user: session.user_id,
+              p_url: url,
+              p_verification: vid,
+            });
+            if (pe) throw new Error(pe.message);
+          }
+        }
+      } catch (e) {
+        console.log("ekyc-webhook: portrait:", vid, String(e instanceof Error ? e.message : e).slice(0, 200));
+      }
+    }
     const { data: applied, error } = await db.rpc("ekyc_apply", {
       p_session: session.id,
       p: applyPayload(v, { front: front.url, back: back?.url ?? null, selfie: selfie?.url ?? null }, mykad),
@@ -205,30 +236,6 @@ Deno.serve(async (req) => {
       }
     }
 
-    // Three-step liveness: the step-back portrait becomes the profile picture
-    // when get.ekyc passed it (well framed, the same live person). Best effort:
-    // the check is already recorded either way.
-    if (portraitPassed(v)) {
-      try {
-        const r = await get("/media/portrait");
-        if (r.ok) {
-          const bytes = new Uint8Array(await r.arrayBuffer());
-          const type = r.headers.get("Content-Type") ?? "image/jpeg";
-          if (bytes.length > 0 && bytes.length <= MAX_PHOTO_BYTES) {
-            const ext = type.includes("png") ? "png" : type.includes("webp") ? "webp" : "jpg";
-            const path = `${session.user_id}/avatar_${stamp}.${ext}`;
-            const up = await db.storage.from("avatars").upload(path, bytes, { contentType: type, upsert: true });
-            if (up.error) throw new Error(up.error.message);
-            const url = db.storage.from("avatars").getPublicUrl(path).data.publicUrl;
-            const { error: pe } = await db.from("profiles")
-              .update({ avatar_url: url, updated_at: new Date().toISOString() }).eq("id", session.user_id);
-            if (pe) throw new Error(pe.message);
-          }
-        }
-      } catch (e) {
-        console.log("ekyc-webhook: portrait:", vid, String(e instanceof Error ? e.message : e).slice(0, 200));
-      }
-    }
     return reply({ ok: true });
   } catch (e) {
     const why = String(e instanceof Error ? e.message : e).slice(0, 300);
