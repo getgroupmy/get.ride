@@ -261,6 +261,36 @@ Deno.test("the liveness numbers kept for GET.eKYC: numbers and codes only (0473)
   assertEquals(livenessDiagnostics({}), {});
 });
 
+Deno.test("the selfie's quality is kept: which issue, and its measures", () => {
+  const d = livenessDiagnostics({
+    status: "review",
+    reasons: ["selfie_quality_low"],
+    result: {
+      checks: [
+        {
+          name: "selfie_quality",
+          status: "fail",
+          code: "selfie_quality_low",
+          detail: {
+            issues: ["face_blurry", "face_too_dark", "a free text issue", 7],
+            sharpness: 41.2, brightness: 52, yaw: 0.04, roll_deg: 3.1, pitch: 0.5, detector_score: 0.93, face_px: 210,
+            names: [{ full_name: "SITI" }],
+          },
+        },
+      ],
+    },
+  });
+  assertEquals(d.selfie_quality, {
+    status: "fail",
+    code: "selfie_quality_low",
+    detail: {
+      issues: ["face_blurry", "face_too_dark"],
+      sharpness: 41.2, brightness: 52, yaw: 0.04, roll_deg: 3.1, pitch: 0.5, detector_score: 0.93, face_px: 210,
+    },
+  });
+  assert(!JSON.stringify(d).includes("SITI"));
+});
+
 Deno.test("the admin's gallery switch: GET.eKYC's page offers the gallery only when on (0475)", () => {
   assertEquals(allowGalleryOf(null), false, "off by default");
   assertEquals(allowGalleryOf({ allowGallery: "yes" }), false);
