@@ -55,6 +55,7 @@ import {
   visionRequest,
 } from "../_shared/doc_ai.ts";
 import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } from "../_shared/doc_ocr.ts";
+import { docCheckFieldsFrom, ocrExtractTypeRequest, ocrKindOf, ocrTypeFor } from "../_shared/doc_ocr_types.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -242,7 +243,31 @@ Deno.serve(async (req: Request) => {
   let ocrFields: Record<string, unknown> | null = null;
   const { data: ocrRow } = await admin.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
   const ocrSrv = ocrServer(ocrRow?.value);
-  if (ocrSrv) {
+  // GET.ocr's own type for this kind of document first (doc_ocr_types.ts):
+  // its reader for that form, with its fields put back into ours.
+  const askedKeys = (ctx.permitFields ?? []).map((f) => f.key);
+  const ocrKind = ctx.isTaxiPermit ? null : ocrKindOf(ctx.docName, askedKeys);
+  let ocrReachable = true;
+  if (ocrSrv && ocrKind) {
+    const type = ocrTypeFor(ocrKind, ctx.docName, askedKeys);
+    try {
+      const r = ocrExtractTypeRequest(ocrSrv, front.base64, type);
+      const res = await fetch(r.url, {
+        method: r.method,
+        headers: r.headers,
+        body: r.body,
+        signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
+      });
+      const read = readOcrExtract(res.status, await res.json().catch(() => null));
+      if (!("error" in read)) ocrFields = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
+      else console.log(`[document-ai-verify] GET.ocr ${type}: ${read.error}`);
+    } catch (e) {
+      ocrReachable = false;
+      console.log(`[document-ai-verify] GET.ocr ${type}: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  // Otherwise (no type of its own, or nothing read): our own field list.
+  if (ocrSrv && !ocrFields && ocrReachable) {
     try {
       const r = ocrExtractRequest(ocrSrv, front.base64, docOcrExtractFields(ctx));
       const res = await fetch(r.url, {

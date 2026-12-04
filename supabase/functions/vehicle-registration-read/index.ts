@@ -20,6 +20,7 @@ import {
   readOcrExtract,
   serverReaders,
 } from "../_shared/doc_ocr.ts";
+import { ocrExtractTypeRequest, registrationFrom } from "../_shared/doc_ocr_types.ts";
 
 function bearerToken(header: string | null): string | null {
   if (!header) return null;
@@ -120,7 +121,29 @@ Deno.serve(async (req: Request) => {
   if (serverReaders(docRow?.value ?? null).includes("getOcr")) {
     const server = ocrServer(apiRow?.value ?? null);
     if (server) {
+      // GET.ocr's own vehicle_registration reader first (doc_ocr_types.ts), then our own
+      // field list as before (not after a timeout: GET.ocr is not answering).
+      let reachable = true;
       try {
+        const rq = ocrExtractTypeRequest(server, image.base64, "vehicle_registration");
+        const res = await fetch(rq.url, {
+          method: rq.method,
+          headers: rq.headers,
+          body: rq.body,
+          signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
+        });
+        const got = readOcrExtract(res.status, await res.json().catch(() => null));
+        if (!("error" in got)) {
+          const fields = normalizeRegistration(registrationFrom(got.fields));
+          if (hasAnyField(fields)) return json({ ok: true, fields, read: true });
+        } else {
+          console.log(`[vehicle-registration-read] get.ocr vehicle_registration: ${got.error}`);
+        }
+      } catch (e) {
+        reachable = false;
+        console.log(`[vehicle-registration-read] get.ocr vehicle_registration error: ${e instanceof Error ? e.message : e}`);
+      }
+      if (reachable) try {
         const rq = ocrExtractRequest(server, image.base64, REGISTRATION_EXTRACT_FIELDS);
         const res = await fetch(rq.url, {
           method: rq.method,
