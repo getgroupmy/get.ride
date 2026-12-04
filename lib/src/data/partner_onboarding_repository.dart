@@ -55,10 +55,16 @@ class PartnerOnboardingRepository {
     return id;
   }
 
+  // Every profile column the wizard reads: id_verified decides whether the
+  // identity check replaced the National ID step (without it a verified
+  // partner was sent to "Take photos of your ID" again).
+  static const profileColumns = 'id, name, phone, email, ic, address, address_from_id, current_address, '
+      'current_country, avatar_url, profile_image, id_image, nationality, id_type, id_verified, '
+      'id_number_typed, id_number_read, id_mismatch, id_name, id_image_back, birth_date';
+
   Future<Map<String, dynamic>?> _profile() => _db
       .from('profiles')
-      .select('id, name, phone, email, ic, address, avatar_url, profile_image, id_image, nationality, id_type, '
-          'id_number_typed, id_number_read, id_mismatch, id_name, id_image_back, birth_date')
+      .select(profileColumns)
       .eq('id', _uid)
       .maybeSingle();
 
