@@ -365,3 +365,17 @@ export function overridePaths(applied: unknown): string[] {
     )
     .slice(0, 200);
 }
+
+/**
+ * GET.eKYC's answer to forget-test-matches (0479): the ids it erased and the
+ * ids it skipped as still processing, each a well-formed verification id.
+ */
+export function forgetResult(body: unknown): { deleted: string[]; skipped: string[] } {
+  const b = (body ?? {}) as { deleted?: unknown; skipped_processing?: unknown };
+  const ok = (v: unknown): v is string => typeof v === "string" && /^ver_[0-9a-f]{8,40}$/.test(v);
+  const deleted = Array.isArray(b.deleted)
+    ? b.deleted.map((d) => (d as { id?: unknown } | null)?.id).filter(ok).slice(0, 200)
+    : [];
+  const skipped = Array.isArray(b.skipped_processing) ? b.skipped_processing.filter(ok).slice(0, 200) : [];
+  return { deleted, skipped };
+}

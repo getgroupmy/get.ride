@@ -5,6 +5,7 @@ import {
   allowGalleryOf,
   duplicateMatches,
   isTestVerification,
+  forgetResult,
   overridePaths,
   applyPayload,
   approvalModeOf,
@@ -306,4 +307,17 @@ Deno.test("overridePaths keeps only a person's ID_Image object paths", () => {
   );
   assertEquals(overridePaths(null), []);
   assertEquals(overridePaths({ paths: "x" }), []);
+});
+
+Deno.test("forgetResult reads the erased and still-processing ids", () => {
+  assertEquals(
+    forgetResult({
+      deleted: [{ id: "ver_d8d4cf6f45bbd0bfaeec4496", matched: ["image"] }, { id: "bad" }, null],
+      count: 1,
+      skipped_processing: ["ver_0123456789abcdef", 7],
+    }),
+    { deleted: ["ver_d8d4cf6f45bbd0bfaeec4496"], skipped: ["ver_0123456789abcdef"] },
+  );
+  assertEquals(forgetResult(null), { deleted: [], skipped: [] });
+  assertEquals(forgetResult({ deleted: [], count: 0 }), { deleted: [], skipped: [] });
 });

@@ -38,6 +38,7 @@ import {
   type EkycPurpose,
   ekycServer,
   isTestVerification,
+  forgetResult,
   overridePaths,
   livenessModeOf,
 } from "../_shared/ekyc.ts";
@@ -145,6 +146,11 @@ async function testOverride(uid: string, sessionId: unknown): Promise<Response> 
 
   const server = ekycServer(await setting("api_providers"));
   if (!server) return reply({ error: "no_key" }, 503);
+  // 0479: first GET.eKYC forgets every other TEST check matching the stopped
+  // one (document, face or picture, any status, any account), which a
+  // duplicate's own list can miss; then the stopped check itself is deleted.
+  const own = typeof st.own === "string" && /^ver_[0-9a-f]{8,40}$/.test(st.own) ? st.own : null;
+  const forgotten = own ? await forgetTestMatches(server, own) : [];
   try {
     for (const id of matches) {
       const url = `${server.url}/v1/verifications/${id}`;
@@ -164,7 +170,11 @@ async function testOverride(uid: string, sessionId: unknown): Promise<Response> 
     console.error("ekyc-start: test override:", String(e instanceof Error ? e.message : e).slice(0, 200));
     return reply({ error: "unavailable" }, 502);
   }
-  const { data: applied, error: ae } = await db.rpc("ekyc_test_override_apply", { p_session: sessionId, p_user: uid });
+  const { data: applied, error: ae } = await db.rpc("ekyc_test_override_apply", {
+    p_session: sessionId,
+    p_user: uid,
+    p_more: forgotten,
+  });
   if (ae) return reply({ error: "refused" }, 403);
   // 0478: the deleted checks' ID and selfie photos. Best effort: the records
   // are gone either way.
@@ -173,6 +183,39 @@ async function testOverride(uid: string, sessionId: unknown): Promise<Response> 
     const { error: re } = await db.storage.from("ID_Image").remove(paths);
     if (re) console.log("ekyc-start: test override photos:", String(re.message).slice(0, 200));
   }
-  console.log("ekyc-start: test override", sessionId, "deleted", matches.length, "photos", paths.length);
-  return reply({ ok: true, deleted: matches.length });
+  console.log("ekyc-start: test override", sessionId, "deleted", matches.length, "forgotten", forgotten.length,
+    "photos", paths.length);
+  return reply({ ok: true, deleted: matches.length + forgotten.length });
+}
+
+/**
+ * POST /v1/verifications/{id}/forget-test-matches on the stopped TEST check:
+ * the ids GET.eKYC erased. Matches still being checked are asked for again
+ * (twice, a few seconds apart). Best effort: a GET.eKYC without the route yet
+ * (404 "Not Found", 405), a 409 or an error leaves the override to its own
+ * deletions, as before.
+ */
+async function forgetTestMatches(server: { url: string; secret: string }, id: string): Promise<string[]> {
+  const out: string[] = [];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await fetch(`${server.url}/v1/verifications/${id}/forget-test-matches`, {
+        method: "POST",
+        headers: { "X-API-Key": server.secret },
+        signal: AbortSignal.timeout(EKYC_TIMEOUT_MS),
+      });
+      if (!r.ok) {
+        console.log("ekyc-start: forget-test-matches:", id, r.status);
+        break;
+      }
+      const f = forgetResult(await r.json().catch(() => null));
+      out.push(...f.deleted);
+      if (f.skipped.length === 0) break;
+      await new Promise((ok) => setTimeout(ok, 3000));
+    } catch (e) {
+      console.log("ekyc-start: forget-test-matches:", id, String(e instanceof Error ? e.message : e).slice(0, 200));
+      break;
+    }
+  }
+  return [...new Set(out)];
 }
