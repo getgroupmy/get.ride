@@ -732,7 +732,7 @@ void main() {
       _noOverflow(tester);
     });
 
-    testWidgets('Register vehicle: one button, a second page, or the PDF\'s two pages (${b.name})', (tester) async {
+    testWidgets('Register vehicle: one button, then a second page (${b.name})', (tester) async {
       Future<_Harness> start() => _pump(
             tester,
             OnboardingState(
@@ -745,7 +745,7 @@ void main() {
             brightness: b,
             texts: {'vehicle-grant/front': _grantText},
           );
-      var h = await start();
+      final h = await start();
       expect(find.byKey(const ValueKey('grant-add')), findsOneWidget);
       expect(find.text('Read my grant'), findsNothing, reason: 'reading starts on its own');
       await _addGrant(tester, secondPage: true);
@@ -754,8 +754,21 @@ void main() {
       expect(find.text('Check your vehicle details'), findsOneWidget);
       expect(find.text('WXY 1234'), findsOneWidget);
       _noOverflow(tester);
+    });
 
-      h = await start();
+    testWidgets('Register vehicle: a PDF brings its first two pages (${b.name})', (tester) async {
+      final h = await _pump(
+        tester,
+        OnboardingState(
+          profile: _detailsDone,
+          partner: _partner({
+            ..._photo, ..._area, 'phone': '+60123456789', 'partner_types': ['eHailing'],
+            'registration_steps': ['details'],
+          }),
+        ),
+        brightness: b,
+        texts: {'vehicle-grant/front': _grantText},
+      );
       await _tap(tester, find.byKey(const ValueKey('grant-add')));
       await _sheetOpen(tester);
       await _tap(tester, find.byKey(const ValueKey('grant-source-pdf')));
