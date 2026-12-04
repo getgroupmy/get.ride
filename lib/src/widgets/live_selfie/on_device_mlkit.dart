@@ -140,7 +140,7 @@ class _MlKitText implements FrameText {
     if (l == null) return const DocSample(lines: 0);
     // Boxes past the edge mean the frame was the other way round.
     final (fw, fh) = r! > w * 1.05 || b! > h * 1.05 ? (h, w) : (w, h);
-    return DocSample(lines: lines, text: DocBox(l / fw, t! / fh, r / fw, b / fh));
+    return DocSample(lines: lines, text: DocBox(l / fw, t! / fh, r / fw, b! / fh));
   }
 
   @override
