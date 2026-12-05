@@ -21,6 +21,15 @@ void main() {
     expect(EkycConfig.fromJson({'autoApprove': true}).autoApprove, isTrue);
     expect(EkycConfig.fromJson({'autoApprove': false}).autoApprove, isFalse);
     expect(EkycConfig.fromJson({'autoApprove': false}).toJson()['autoApprove'], false);
+  });
+
+  test('the approval choice: strict, standard or manual; older settings read from autoApprove', () {
+    expect(EkycConfig.fromJson(null).approval, 'strict');
+    expect(EkycConfig.fromJson({'autoApprove': false}).approval, 'manual');
+    expect(EkycConfig.fromJson({'autoApprove': true, 'approvalMode': 'standard'}).approval, 'standard');
+    expect(EkycConfig.fromJson({'approvalMode': 'loose'}).approval, 'strict');
+    expect(EkycConfig.fromJson({'autoApprove': true, 'approvalMode': 'standard'}).toJson()['approvalMode'], 'standard');
+    expect(EkycConfig.fromJson({'autoApprove': true}).toJson().containsKey('approvalMode'), isFalse);
     expect(EkycConfig.fromJson(null).duplicateFace, isFalse, reason: 'a matching face goes to an admin by default');
     expect(EkycConfig.fromJson({'duplicateFace': true}).duplicateFace, isTrue);
     expect(EkycConfig.fromJson(null).allowGallery, isFalse, reason: 'the live camera only, by default');

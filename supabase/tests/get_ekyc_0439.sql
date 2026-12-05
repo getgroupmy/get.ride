@@ -75,6 +75,13 @@ select pg_temp.check((public.set_ekyc_config('{"on": true, "riderGate": true}')-
   'admin turns on GET eKYC for the rider check');
 select pg_temp.check(public.ekyc_in_use('rider_gate') and not public.ekyc_in_use('first'),
   'only the uses switched on');
+-- The approval choice (0483): strict, standard or manual, autoApprove kept in step.
+select pg_temp.refused($$select public.set_ekyc_config('{"approvalMode": "loose"}')$$, 'an approval mode that is not one of the three');
+select pg_temp.check((public.set_ekyc_config('{"approvalMode": "manual"}')->>'autoApprove')::boolean = false,
+  'manual switches autoApprove off');
+select pg_temp.check(public.set_ekyc_config('{"approvalMode": "standard"}') @> '{"approvalMode": "standard", "autoApprove": true}',
+  'standard is saved and auto-approves');
+select pg_temp.check(public.set_ekyc_config('{"approvalMode": "strict"}')->>'approvalMode' = 'strict', 'back to strict');
 reset role;
 
 -- 1. Sessions (as the ekyc-start function makes them) ------------------------------------------------
