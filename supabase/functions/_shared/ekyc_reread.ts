@@ -3,7 +3,7 @@
  * again (0484): the person's stored card photo once more, or a new photo of
  * the front they took. GET.ocr's MyKad reader reads it, with a longer wait than
  * the webhook's; ekyc_reread_apply keeps the read when the IC is the same, and
- * approves the check when the stored photo now has its name and address.
+ * approves the check once it has its name and address.
  * Deps are injected so the handler is tested without a server.
  */
 import type { MyKadRead } from "./doc_ocr.ts";

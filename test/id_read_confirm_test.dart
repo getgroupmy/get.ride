@@ -325,8 +325,8 @@ void main() {
 
       expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'address': true, 'verified': true})), isNull);
       expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'address': true})), contains('Our team checks your ID'));
-      expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'address': true}, newPhoto: true)),
-          contains('checks the new photo'));
+      expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'address': true, 'verified': true},
+          newPhoto: true)), isNull, reason: 'a new photo verifies too');
       expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'left': 2})),
           allOf(contains("couldn't read your address"), contains('2 more times')));
       expect(idRereadMessage(IdReread.fromJson({'read': false, 'left': 1})),

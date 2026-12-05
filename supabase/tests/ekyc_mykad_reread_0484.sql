@@ -73,15 +73,15 @@ select pg_temp.check((select id_verified = 'Verified' and address like '12 JALAN
 select pg_temp.check((select status = 'Approved' and read_name = 'AINA BINTI RAHMAN' and reread_count = 1
                         from public.identity_checks where id = pg_temp.chk('d1')), 'the check is approved');
 
--- 2. A new photo: the details are filled but the team checks it.
+-- 2. A new photo: the details are filled and it is approved too.
 set local role service_role;
-select pg_temp.check(not (public.ekyc_reread_apply(pg_temp.chk('d2'), '00000000-0000-0000-0000-0000000484d2',
+select pg_temp.check((public.ekyc_reread_apply(pg_temp.chk('d2'), '00000000-0000-0000-0000-0000000484d2',
     pg_temp.read('d2', '900101-14-5620'),
     'https://x.supabase.co/storage/v1/object/public/ID_Image/00000000-0000-0000-0000-0000000484d2/signin/reread.jpg')
-    ->>'verified')::boolean, 'a new photo is not verified by itself');
+    ->>'verified')::boolean, 'a new photo with the same IC: verified');
 reset role;
-select pg_temp.check((select status = 'Pending Review' and read_address is not null and reread_front like '%/reread.jpg'
-                        from public.identity_checks where id = pg_temp.chk('d2')), 'it waits with the new photo kept');
+select pg_temp.check((select status = 'Approved' and read_address is not null and reread_front like '%/reread.jpg'
+                        from public.identity_checks where id = pg_temp.chk('d2')), 'approved, the new photo kept');
 
 -- 3. Another card's IC: nothing kept; nothing read: counted; a fourth try refused.
 set local role service_role;

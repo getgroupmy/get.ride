@@ -3,11 +3,12 @@
 -- (ekyc-reread, with a longer wait than the webhook's), or a new photo of the
 -- front they take. Three tries per check.
 --
--- The read must carry the same IC number as the check. A read of the stored
--- photo (the one GET.eKYC checked) then fills the name and address, and the
--- check is approved as ekyc_apply would have approved it. A new photo is not
--- the one GET.eKYC checked, so it fills the details but the check waits for
--- the team, with the new photo beside the old one.
+-- The read must carry the same IC number as the check. It then fills the name
+-- and address, and the check is approved as ekyc_apply would have approved it
+-- (the owner's rule: it does not go to Pending Review), whether the stored
+-- photo or a new one was read; a new photo is kept beside the old one
+-- (reread_front) for the team to see. Other documents have no address to
+-- read and are approved without one, as before (0483).
 
 alter table public.identity_checks
   add column if not exists reread_count integer not null default 0,
@@ -87,10 +88,8 @@ begin
      set mismatch = public.identity_read_mismatch(c.user_id, c.read_name, c.read_ic)
    where id = p_check;
 
-  -- The stored photo, now with its name and address: approved as ekyc_apply
-  -- would have (0483). A new photo waits for the team.
-  if p_front is null
-     and not public.ekyc_read_incomplete(c.read_name, c.read_address)
+  -- Now with its name and address: approved as ekyc_apply would have (0483).
+  if not public.ekyc_read_incomplete(c.read_name, c.read_address)
      and c.purpose = 'rider_gate'
      and c.ekyc_status = 'approved'
      and coalesce((select (value->>'autoApprove')::boolean from public.app_settings where key = 'ekyc'), true) then

@@ -200,9 +200,7 @@ String? idRereadMessage(IdReread r) {
     return 'That is a different card. Please use the same MyKad you used for the check.$tries';
   }
   if (r.read && r.name && r.address) {
-    return r.newPhoto
-        ? "Thanks, we read your name and address. Our team checks the new photo and we'll let you know."
-        : "Thanks, we read your name and address. Our team checks your ID and we'll let you know.";
+    return "Thanks, we read your name and address. Our team checks your ID and we'll let you know.";
   }
   final missing = r.read && r.name
       ? 'your address'

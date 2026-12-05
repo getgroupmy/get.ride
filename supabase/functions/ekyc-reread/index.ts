@@ -5,8 +5,8 @@
 // again at the person's ask (0484): their stored card photo once more, or a new
 // photo of the front. GET.ocr's MyKad reader reads it with a longer wait than
 // the webhook's; ekyc_reread_apply keeps the read when the IC is the same and
-// approves the check when the stored photo now has its name and address. A new
-// photo waits for the team. Three tries per check.
+// approves the check once it has its name and address (a new photo is kept
+// beside the old one). Three tries per check.
 //
 // Request:  POST { check_id, photo? (base64 JPEG) } with the user's token
 // Response: 200 { read, name, address, verified, other_card?, left }
