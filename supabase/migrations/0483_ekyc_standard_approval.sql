@@ -104,3 +104,24 @@ revoke execute on function public.ekyc_config() from public, anon;
 grant execute on function public.ekyc_config() to authenticated, service_role;
 revoke execute on function public.set_ekyc_config(jsonb) from public, anon;
 grant execute on function public.set_ekyc_config(jsonb) to authenticated;
+
+-- The owner's rule: a MyKad opens the rider gate without a person only when
+-- its name and address were read (by GET.ocr's MyKad reader or GET.eKYC's
+-- own). Otherwise the approved check waits for an admin, whatever the mode.
+do $$
+declare
+  d text := pg_get_functiondef('public.ekyc_apply'::regproc);
+  f text := 'elsif\s+s\.purpose\s*=\s*''rider_gate''\s+and\s+v_status\s*=\s*''approved''';
+  n int;
+begin
+  select count(*) into n from regexp_matches(d, f, 'g');
+  if n <> 1 then
+    raise exception 'ekyc_apply: the rider gate approval was found % times', n;
+  end if;
+  execute regexp_replace(d, f,
+    'elsif s.purpose = ''rider_gate'' and v_status = ''approved''
+     and (v_doc is distinct from ''mykad''
+          or (nullif(btrim(v_read->>''name''), '''') is not null
+              and nullif(btrim(v_read->>''address''), '''') is not null))');
+end;
+$$;

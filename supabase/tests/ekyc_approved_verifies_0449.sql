@@ -44,7 +44,7 @@ create or replace function pg_temp.apply(p_k text, p_status text, p_live text) r
     'status', p_status, 'doc_type', 'mykad',
     'front', '00000000-0000-0000-0000-0000000449' || p_k || '/signin/ekyc_front.jpg',
     'selfie', '00000000-0000-0000-0000-0000000449' || p_k || '/signin/ekyc_selfie.jpg',
-    'read', jsonb_build_object('name', 'SITI AMINAH'),
+    'read', jsonb_build_object('name', 'SITI AMINAH', 'address', '12 JALAN MAWAR'),
     'face', jsonb_build_object('score', 80, 'state', 'match'), 'liveness', p_live))
 $$;
 grant execute on function pg_temp.apply(text, text, text) to service_role;
