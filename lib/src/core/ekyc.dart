@@ -92,7 +92,7 @@ class EkycConfig {
         'dispatchId': dispatchId,
         'test': test,
         'autoApprove': autoApprove,
-        if (approvalMode != null) 'approvalMode': approvalMode!,
+        'approvalMode': ?approvalMode,
         'duplicateFace': duplicateFace,
         'allowGallery': allowGallery,
       };
