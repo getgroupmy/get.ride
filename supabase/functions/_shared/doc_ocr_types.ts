@@ -32,14 +32,100 @@ export type OcrType =
   | "ssm_certificate"
   | "bank_letter";
 
-/** POST /v1/extract with one of GET.ocr's own types (no field list). */
-export function ocrExtractTypeRequest(server: FaceServer, imageBase64: string, type: OcrType) {
-  return {
-    url: `${server.url}/v1/extract`,
-    method: "POST" as const,
-    headers: { "Content-Type": "application/json", "X-API-Key": server.secret },
-    body: JSON.stringify({ file: imageBase64, type }),
-  };
+// ---- One call: what the paper is, whether it is the one asked for, and its fields -------------------
+
+/**
+ * POST /v1/analyse (multipart): GET.ocr says what the paper is, whether it is
+ * the [type] expected, and reads its fields as that type (want identify,extract).
+ */
+export function ocrAnalyseRequest(server: FaceServer, imageBase64: string, type: OcrType) {
+  const bin = atob(imageBase64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const body = new FormData();
+  body.append("file", new Blob([bytes]), "document");
+  body.append("expect", type);
+  body.append("want", "identify,extract");
+  return { url: `${server.url}/v1/analyse`, method: "POST" as const, headers: { "X-API-Key": server.secret }, body };
+}
+
+/** What /v1/analyse said about a paper expected to be one type. */
+export type OcrAnalysed =
+  /** Read as the type expected. [confirmed]: true, the paper says it is that type; null, it does not say
+   *  (read on our word: not the same as wrong). [layout]: which version, e.g. old_vehicle_registration_card. */
+  | { fields: Record<string, unknown>; label?: string; layout?: string; confirmed: boolean | null }
+  /** The paper says, by its form or heading, that it is another one: [label] names it. */
+  | { wrong: { type: string | null; label: string } }
+  /** Nothing to read: an error, a failed read ([retryable]: the same may work later), or no text. */
+  | { error: string; retryable?: boolean };
+
+export function readOcrAnalyse(status: number, body: unknown): OcrAnalysed {
+  const b = (body ?? {}) as Record<string, unknown>;
+  if (status < 200 || status >= 300) {
+    const why = typeof b.message === "string" ? b.message : typeof b.error === "string" ? b.error : `HTTP ${status}`;
+    return { error: `GET.ocr: ${String(why).slice(0, 160)}`, retryable: status >= 500 || status === 429 };
+  }
+  const id = (b.identify ?? {}) as Record<string, unknown>;
+  const ex = (b.extract ?? {}) as Record<string, unknown>;
+  const text = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 120) : undefined);
+  if (id.matches_expected === false) {
+    return { wrong: { type: text(id.type) ?? null, label: text(id.label) ?? "another document" } };
+  }
+  if (ex.status === "done" && ex.fields && typeof ex.fields === "object" && !Array.isArray(ex.fields)) {
+    // The version's name where the page shows one ("Old vehicle registration card"), else the kind's.
+    const label = text(id.layout_label) ?? text(id.label), layout = text(id.layout ?? ex.layout);
+    return {
+      fields: ex.fields as Record<string, unknown>,
+      ...(label ? { label } : {}),
+      ...(layout ? { layout } : {}),
+      confirmed: id.matches_expected === true ? true : null,
+    };
+  }
+  if (ex.status === "failed") {
+    return { error: `GET.ocr: ${text(ex.error) ?? "failed"}`, retryable: ex.retryable === true };
+  }
+  return { error: `GET.ocr: ${text(ex.reason) ?? text(id.reason) ?? "nothing read"}` };
+}
+
+/** The parts of a document check's verdict that GET.ocr's naming of the paper can settle. */
+export interface PaperVerdict {
+  isReal: boolean;
+  isRelevant: boolean;
+  matchesTitle: boolean;
+  detectedTitle: string;
+  reason: string;
+}
+
+/**
+ * GET.ocr's naming of the paper over the vision model's: a paper whose form or
+ * heading says it is another one is not the document asked for, whatever the
+ * model thought; one GET.ocr confirms is. Whether it is genuine stays the
+ * model's (isReal). Not confirmed (null) changes nothing.
+ */
+export function applyOcrIdentity<T extends PaperVerdict>(
+  result: T,
+  ocr: { wrong: { label: string } } | { confirmed: boolean | null; label?: string } | null,
+  docName: string,
+): T {
+  if (!ocr) return result;
+  if ("wrong" in ocr) {
+    return {
+      ...result,
+      isRelevant: false,
+      matchesTitle: false,
+      detectedTitle: ocr.wrong.label,
+      reason: `This is a ${ocr.wrong.label}, not the ${docName} asked for.`,
+    };
+  }
+  if (ocr.confirmed === true && !result.isRelevant) {
+    return {
+      ...result,
+      isRelevant: true,
+      matchesTitle: result.isReal,
+      detectedTitle: ocr.label ?? result.detectedTitle,
+    };
+  }
+  return result;
 }
 
 const s = (v: unknown, n = 120): string | null => {

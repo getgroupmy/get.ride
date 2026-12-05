@@ -403,6 +403,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('page:display.ride-option-places', SurfaceKind.page, 'Display · Ride option places', 'lib/src/admin/screens/meterapp/display_screen.dart'),
   SurfaceEntry('page:display.stepper', SurfaceKind.page, 'Display · Stepper', 'lib/src/admin/screens/meterapp/display_screen.dart'),
   SurfaceEntry('page:doc-camera.capture', SurfaceKind.page, 'Doc camera · Capture', 'lib/src/widgets/doc_camera.dart'),
+  SurfaceEntry('page:doc-camera.ocr-capture', SurfaceKind.page, 'Doc camera · Ocr capture', 'lib/src/widgets/doc_camera.dart'),
   SurfaceEntry('page:driver-code.scan', SurfaceKind.page, 'Driver code · Scan', 'lib/src/features/ride/driver_code_sheet.dart'),
   SurfaceEntry('page:driver.city-to-city-post', SurfaceKind.page, 'Driver · City to city post', 'lib/src/features/partner/city_to_city_post_trip.dart'),
   SurfaceEntry('page:driver.city-to-city-seat-trip', SurfaceKind.page, 'Driver · City to city seat trip', 'lib/src/features/partner/city_to_city_post_trip.dart'),

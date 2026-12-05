@@ -258,6 +258,7 @@ class _Harness {
   final Map<String, String?> texts;
   int gates = 0;
   final cameraTitles = <String>[];
+  final cameraKinds = <String?>[];
 }
 
 Future<_Harness> _pump(
@@ -298,8 +299,9 @@ Future<_Harness> _pump(
       }),
       docPhotoPickerProvider.overrideWithValue((_) async => (bytes: Uint8List(4), name: 'doc.jpg')),
       docPdfToolsProvider.overrideWithValue(const _FakePdf()),
-      docCameraProvider.overrideWithValue((_, title) async {
+      docCameraProvider.overrideWithValue((_, title, {expect}) async {
         h.cameraTitles.add(title);
+        h.cameraKinds.add(expect);
         return (bytes: Uint8List(4), name: 'grant.jpg');
       }),
       docPhotoFromSourceProvider.overrideWithValue((_) async => (bytes: Uint8List(4), name: 'doc.jpg')),
@@ -803,6 +805,7 @@ void main() {
       await _addGrant(tester, secondPage: true);
       expect(h.repo.uploads, ['vehicle-grant:front', 'vehicle-grant:back']);
       expect(h.cameraTitles, ['Vehicle grant · page 1'], reason: 'the camera is the document camera; page 2 came from the gallery');
+      expect(h.cameraKinds, ['vehicle_registration'], reason: "GET.ocr's capture screen is asked for a vehicle registration");
       expect(find.text('Check your vehicle details'), findsOneWidget);
       expect(find.text('WXY 1234'), findsOneWidget);
       _noOverflow(tester);

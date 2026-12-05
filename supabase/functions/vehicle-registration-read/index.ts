@@ -20,7 +20,7 @@ import {
   readOcrExtract,
   serverReaders,
 } from "../_shared/doc_ocr.ts";
-import { ocrExtractTypeRequest, registrationFrom } from "../_shared/doc_ocr_types.ts";
+import { ocrAnalyseRequest, registrationFrom, readOcrAnalyse } from "../_shared/doc_ocr_types.ts";
 
 function bearerToken(header: string | null): string | null {
   if (!header) return null;
@@ -125,15 +125,19 @@ Deno.serve(async (req: Request) => {
       // field list as before (not after a timeout: GET.ocr is not answering).
       let reachable = true;
       try {
-        const rq = ocrExtractTypeRequest(server, image.base64, "vehicle_registration");
+        const rq = ocrAnalyseRequest(server, image.base64, "vehicle_registration");
         const res = await fetch(rq.url, {
           method: rq.method,
           headers: rq.headers,
           body: rq.body,
           signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
         });
-        const got = readOcrExtract(res.status, await res.json().catch(() => null));
-        if (!("error" in got)) {
+        const got = readOcrAnalyse(res.status, await res.json().catch(() => null));
+        if ("wrong" in got) {
+          // The paper says it is another one: nothing to prefill, and say which.
+          return json({ ok: true, fields: normalizeRegistration({}), read: false, wrong_document: got.wrong.label });
+        }
+        if ("fields" in got) {
           const fields = normalizeRegistration(registrationFrom(got.fields));
           if (hasAnyField(fields)) return json({ ok: true, fields, read: true });
         } else {

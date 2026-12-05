@@ -10,6 +10,7 @@ import 'dart:async';
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:get_ocr/get_ocr.dart' show OcrCapture, OcrCaptureScreen;
 import 'package:material_ui/material_ui.dart';
 
 import '../admin/screens/meterapp/pick_image.dart' show PickedImage, imageContentType, imageExt, shrinkPickedDocImage;
@@ -32,11 +33,32 @@ Future<DocPhoto?> takeDocPhoto(BuildContext context, {required String title, dou
       ),
     );
 
-/// [takeDocPhoto], scaled down for storage like every document photo; behind
-/// a seam so tests run without a camera.
-final docCameraProvider = Provider<Future<DocPhoto?> Function(BuildContext context, String title)>(
-  (_) => (context, title) async {
-    final shot = await takeDocPhoto(context, title: title);
+/// GET.ocr's capture screen (packages/get_ocr) for a paper of GET.ocr's kind
+/// [expect] (e.g. `vehicle_registration`): a frame shaped for that paper, live
+/// checks for blur, glare and the paper filling the frame, and a photo cropped
+/// to the frame. The gallery stays the caller's own choice, so it is off here.
+Future<DocPhoto?> takeOcrDocPhoto(BuildContext context, {required String expect}) async {
+  final lang = Localizations.maybeLocaleOf(context)?.languageCode == 'ms' ? 'ms' : 'en';
+  final shot = await Navigator.of(context).push<OcrCapture>(
+    AppPageRoute(
+      id: 'doc-camera.ocr-capture',
+      fullscreenDialog: true,
+      builder: (_) => OcrCaptureScreen(expect: expect, language: lang, allowGallery: false),
+    ),
+  );
+  return shot == null ? null : (bytes: shot.jpeg, name: shot.filename);
+}
+
+/// The document camera for [title], scaled down for storage like every
+/// document photo; behind a seam so tests run without a camera. With GET.ocr's
+/// kind [expect], phones (Android, iOS) use GET.ocr's capture screen; the web
+/// and desktops, and papers without a kind, keep [takeDocPhoto].
+final docCameraProvider = Provider<Future<DocPhoto?> Function(BuildContext context, String title, {String? expect})>(
+  (_) => (context, title, {expect}) async {
+    final phone = !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+    final shot = expect != null && phone
+        ? await takeOcrDocPhoto(context, expect: expect)
+        : await takeDocPhoto(context, title: title);
     if (shot == null) return null;
     final ext = imageExt(shot.name);
     final PickedImage photo = (bytes: shot.bytes, name: shot.name, ext: ext, contentType: imageContentType(ext));
