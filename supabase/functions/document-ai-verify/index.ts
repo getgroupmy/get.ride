@@ -55,7 +55,14 @@ import {
   visionRequest,
 } from "../_shared/doc_ai.ts";
 import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } from "../_shared/doc_ocr.ts";
-import { docCheckFieldsFrom, ocrExtractTypeRequest, ocrKindOf, ocrTypeFor } from "../_shared/doc_ocr_types.ts";
+import {
+  applyOcrIdentity,
+  docCheckFieldsFrom,
+  ocrAnalyseRequest,
+  ocrKindOf,
+  ocrTypeFor,
+  readOcrAnalyse,
+} from "../_shared/doc_ocr_types.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -248,26 +255,36 @@ Deno.serve(async (req: Request) => {
   const askedKeys = (ctx.permitFields ?? []).map((f) => f.key);
   const ocrKind = ctx.isTaxiPermit ? null : ocrKindOf(ctx.docName, askedKeys);
   let ocrReachable = true;
+  // What GET.ocr said the paper is (/v1/analyse): another paper, or confirmed / not confirmed.
+  let ocrIdentity: Parameters<typeof applyOcrIdentity>[1] = null;
   if (ocrSrv && ocrKind) {
     const type = ocrTypeFor(ocrKind, ctx.docName, askedKeys);
     try {
-      const r = ocrExtractTypeRequest(ocrSrv, front.base64, type);
+      const r = ocrAnalyseRequest(ocrSrv, front.base64, type);
       const res = await fetch(r.url, {
         method: r.method,
         headers: r.headers,
         body: r.body,
         signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
       });
-      const read = readOcrExtract(res.status, await res.json().catch(() => null));
-      if (!("error" in read)) ocrFields = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
-      else console.log(`[document-ai-verify] GET.ocr ${type}: ${read.error}`);
+      const read = readOcrAnalyse(res.status, await res.json().catch(() => null));
+      if ("wrong" in read) {
+        ocrIdentity = read;
+        console.log(`[document-ai-verify] GET.ocr ${type}: the paper is ${read.wrong.type ?? "another"}`);
+      } else if ("fields" in read) {
+        ocrIdentity = read;
+        ocrFields = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
+      } else {
+        console.log(`[document-ai-verify] GET.ocr ${type}: ${read.error}`);
+      }
     } catch (e) {
       ocrReachable = false;
       console.log(`[document-ai-verify] GET.ocr ${type}: ${e instanceof Error ? e.message : e}`);
     }
   }
-  // Otherwise (no type of its own, or nothing read): our own field list.
-  if (ocrSrv && !ocrFields && ocrReachable) {
+  // Otherwise (no type of its own, or nothing read): our own field list. Not for
+  // a paper GET.ocr named as another one: its fields are not this document's.
+  if (ocrSrv && !ocrFields && ocrReachable && !(ocrIdentity && "wrong" in ocrIdentity)) {
     try {
       const r = ocrExtractRequest(ocrSrv, front.base64, docOcrExtractFields(ctx));
       const res = await fetch(r.url, {
@@ -306,7 +323,10 @@ Deno.serve(async (req: Request) => {
       }
       const text = responseText(provider, await res.json());
       const result = text ? normalizeResult(text, ctx, new Date()) : null;
-      if (result) return json({ ok: true, result: ocrFields ? applyOcrFields(result, ocrFields, ctx) : result });
+      if (result) {
+        const read = ocrFields ? applyOcrFields(result, ocrFields, ctx) : result;
+        return json({ ok: true, result: applyOcrIdentity(read, ocrIdentity, ctx.docName) });
+      }
       console.log(`[document-ai-verify] ${provider} key ${k.label ?? k.id}: unparseable answer`);
       break;
     } catch (e) {

@@ -6,14 +6,15 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 
 import {
+  applyOcrIdentity,
   docCheckFieldsFrom,
-  ocrExtractTypeRequest,
+  ocrAnalyseRequest,
   ocrKindOf,
   ocrTypeFor,
   permitFrom,
+  readOcrAnalyse,
   registrationFrom,
 } from "./doc_ocr_types.ts";
-import { readOcrExtract } from "./doc_ocr.ts";
 import { normalizePermit } from "./vehicle_permit.ts";
 import { normalizeRegistration } from "./vehicle_registration.ts";
 
@@ -155,12 +156,80 @@ Deno.test("the grant and the permit in the readers' own names", () => {
   assertEquals(permit, { document_number: "EVP1", expiry_date: "2027-01-01", plate: "WXY1234", authority: null });
 });
 
-Deno.test("the request names the type and sends no field list; the label comes back", () => {
-  const rq = ocrExtractTypeRequest({ url: "https://ocr.example", secret: "k" }, "QUJD", "vehicle_registration");
-  assertEquals(rq.url, "https://ocr.example/v1/extract");
+Deno.test("one /v1/analyse call: the file, the type expected and want identify,extract", async () => {
+  const rq = ocrAnalyseRequest({ url: "https://ocr.example", secret: "k" }, "QUJD", "vehicle_registration");
+  assertEquals(rq.url, "https://ocr.example/v1/analyse");
+  assertEquals(rq.method, "POST");
   assertEquals(rq.headers["X-API-Key"], "k");
-  assertEquals(JSON.parse(rq.body), { file: "QUJD", type: "vehicle_registration" });
-  const got = readOcrExtract(200, { fields: { plate_number: "A1" }, document_label: "Vehicle registration certificate" });
-  assertEquals(got, { fields: { plate_number: "A1" }, label: "Vehicle registration certificate" });
-  assertEquals(readOcrExtract(200, { fields: { a: 1 } }), { fields: { a: 1 } });
+  assertEquals(rq.body.get("expect"), "vehicle_registration");
+  assertEquals(rq.body.get("want"), "identify,extract");
+  const file = rq.body.get("file") as File;
+  assertEquals(await file.text(), "ABC");
+});
+
+Deno.test("analyse: the fields of the paper asked for, with its layout's name", () => {
+  const got = readOcrAnalyse(200, {
+    identify: {
+      type: "vehicle_registration",
+      label: "Vehicle registration",
+      layout: "old_vehicle_registration_card",
+      layout_label: "Vehicle registration card (JPJK2)",
+      matches_expected: true,
+    },
+    extract: { status: "done", fields: { plate_number: "WXY1234", owner_id_type: "person" } },
+  });
+  assertEquals(got, {
+    fields: { plate_number: "WXY1234", owner_id_type: "person" },
+    label: "Vehicle registration card (JPJK2)",
+    layout: "old_vehicle_registration_card",
+    confirmed: true,
+  });
+  // Not confirmed (null) is never "wrong": the fields are still read.
+  const unsure = readOcrAnalyse(200, {
+    identify: { type: null, label: "Unknown", reason: "not_recognised", matches_expected: null },
+    extract: { status: "done", fields: { plate_number: "A1" } },
+  });
+  assert("fields" in unsure);
+  assertEquals(unsure.confirmed, null);
+});
+
+Deno.test("analyse: another paper is said by name, not read as this one", () => {
+  const got = readOcrAnalyse(200, {
+    identify: { type: "road_tax", label: "Road tax", layout_label: "Road tax (digital)", matches_expected: false },
+    extract: { status: "skipped", reason: "not_expected" },
+  });
+  assert("wrong" in got);
+  assertEquals(got.wrong.type, "road_tax");
+});
+
+Deno.test("analyse: a failure says whether to try again", () => {
+  const busy = readOcrAnalyse(503, null);
+  assert("error" in busy);
+  assertEquals(busy.retryable, true);
+  const bad = readOcrAnalyse(400, { error: "bad_file" });
+  assert("error" in bad);
+  assert(!bad.retryable);
+  const failed = readOcrAnalyse(200, {
+    identify: { type: "vehicle_registration", matches_expected: true },
+    extract: { status: "failed", error: "model_timeout", retryable: true },
+  });
+  assert("error" in failed);
+  assertEquals(failed.retryable, true);
+});
+
+Deno.test("GET.ocr's naming overrides the vision verdict: wrong paper, and a confirmed one", () => {
+  const model = { isReal: true, isRelevant: true, matchesTitle: true, detectedTitle: "Grant", reason: "ok", extra: 1 };
+  const wrong = applyOcrIdentity(model, { wrong: { label: "Road tax" } }, "Vehicle grant");
+  assertEquals(wrong.isRelevant, false);
+  assertEquals(wrong.matchesTitle, false);
+  assertEquals(wrong.detectedTitle, "Road tax");
+  assert(wrong.reason.includes("Road tax") && wrong.reason.includes("Vehicle grant"));
+  assertEquals(wrong.extra, 1);
+  const doubted = { ...model, isRelevant: false, matchesTitle: false };
+  const ok = applyOcrIdentity(doubted, { confirmed: true, label: "Vehicle ownership certificate" }, "Vehicle grant");
+  assertEquals(ok.isRelevant, true);
+  assertEquals(ok.matchesTitle, true);
+  // Not confirmed, or no GET.ocr answer: the model's verdict stands.
+  assertEquals(applyOcrIdentity(doubted, { confirmed: null }, "Vehicle grant"), doubted);
+  assertEquals(applyOcrIdentity(doubted, null, "Vehicle grant"), doubted);
 });
