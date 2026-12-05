@@ -1307,10 +1307,12 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     );
   }
 
-  /// The camera is the document camera: a guide frame, and the shutter only
-  /// once the whole page is found.
+  /// The camera is GET.ocr's capture screen for a vehicle registration on a
+  /// phone (a frame for the paper, the shutter once it is sharp and in the
+  /// frame), the document camera elsewhere.
   Future<PickedPeopleFile?> _pickGrantPhoto(_GrantSource source, {int page = 1}) => switch (source) {
-        _GrantSource.camera => ref.read(docCameraProvider)(context, 'Vehicle grant · page $page'),
+        _GrantSource.camera =>
+          ref.read(docCameraProvider)(context, 'Vehicle grant · page $page', expect: 'vehicle_registration'),
         _GrantSource.gallery => ref.read(docPhotoFromSourceProvider)(PhotoSource.gallery),
         _ => ref.read(docPhotoPickerProvider)(context),
       };

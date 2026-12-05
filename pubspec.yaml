@@ -71,6 +71,10 @@ dependencies:
   # downloadable from the eKYC console). The ID check runs inside the app.
   get_ekyc:
     path: packages/get_ekyc
+  # GET.ocr's Flutter capture package (getgroupmy/get.ocr, sdk/flutter/get_ocr):
+  # the document camera with a frame for the paper and live quality checks.
+  get_ocr:
+    path: packages/get_ocr
   flutter_native_contact_picker: ^0.0.12
   web: ^1.1.1
   # Passkey sign-in on Android and iOS (Credential Manager and
