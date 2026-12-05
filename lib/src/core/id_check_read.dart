@@ -99,6 +99,11 @@ class IdCheckRead {
     );
   }
 
+  /// A MyKad held because its name or address was not read (0483): the
+  /// person can have the card read again, or take a new photo (0484).
+  bool get needsReread =>
+      docType == 'mykad' && !verified && !duplicate && ((name ?? '').trim().isEmpty || (address ?? '').trim().isEmpty);
+
   /// Nothing was read: there is nothing to confirm.
   bool get isEmpty => [name, idNumber, birth, gender, nationality, address].every((v) => v == null);
 
@@ -108,6 +113,102 @@ class IdCheckRead {
     'mykad' => 'IC number',
     _ => 'ID number',
   };
+}
+
+/// How reading a held MyKad again went (ekyc-reread, 0484).
+class IdReread {
+  const IdReread({
+    this.read = false,
+    this.name = false,
+    this.address = false,
+    this.verified = false,
+    this.otherCard = false,
+    this.left,
+    this.error,
+    this.newPhoto = false,
+    this.check,
+  });
+
+  /// The function's answer; [newPhoto] when the person sent a new photo.
+  factory IdReread.fromJson(Object? json, {bool newPhoto = false, IdCheckRead? check}) {
+    final m = json is Map ? json : const {};
+    final left = m['left'];
+    return IdReread(
+      read: m['read'] == true,
+      name: m['name'] == true,
+      address: m['address'] == true,
+      verified: m['verified'] == true,
+      otherCard: m['other_card'] == true,
+      left: left is num ? left.toInt() : null,
+      error: m['error'] is String ? m['error'] as String : (m.isEmpty ? 'failed' : null),
+      newPhoto: newPhoto,
+      check: check,
+    );
+  }
+
+  final bool read;
+  final bool name;
+  final bool address;
+  final bool verified;
+  final bool otherCard;
+
+  /// Tries left on this check.
+  final int? left;
+
+  /// closed · limit · not_found · no_photo · bad_photo · unavailable · failed.
+  final String? error;
+  final bool newPhoto;
+
+  /// The check as it is now, to show.
+  final IdCheckRead? check;
+
+  IdReread withCheck(IdCheckRead? c) => IdReread(
+        read: read,
+        name: name,
+        address: address,
+        verified: verified,
+        otherCard: otherCard,
+        left: left,
+        error: error,
+        newPhoto: newPhoto,
+        check: c,
+      );
+}
+
+/// What the person is told after reading again; null when the page itself
+/// shows it (verified).
+String? idRereadMessage(IdReread r) {
+  final tries = r.left == null || r.left! <= 0
+      ? ''
+      : ' You can try ${r.left == 1 ? 'once more' : '${r.left} more times'}.';
+  switch (r.error) {
+    case null:
+      break;
+    case 'limit':
+      return "You've tried 3 times. Our team will check your ID and add your name and address.";
+    case 'closed':
+      return 'This ID check is no longer waiting, so there is nothing to read again.';
+    case 'unavailable':
+      return 'Our card reader is busy. Please try again in a minute.';
+    case 'bad_photo':
+      return "We couldn't use that photo. Please take it again.";
+    default:
+      return "We couldn't read your card just now. Please try again.";
+  }
+  if (r.verified) return null;
+  if (r.otherCard) {
+    return 'That is a different card. Please use the same MyKad you used for the check.$tries';
+  }
+  if (r.read && r.name && r.address) {
+    return "Thanks, we read your name and address. Our team checks your ID and we'll let you know.";
+  }
+  final missing = r.read && r.name
+      ? 'your address'
+      : r.read && r.address
+      ? 'your name'
+      : 'your name and address';
+  return "We still couldn't read $missing. Take a new photo of the front of your MyKad: flat on a table, in good "
+      'light, without glare.$tries';
 }
 
 /// The person's word for a gender read off an ID.

@@ -14,6 +14,7 @@ import '../../core/partner_id_gate.dart';
 import '../../core/rider_id_gate.dart' show RiderIdGateRule;
 import '../../providers.dart';
 import '../../widgets/page_style_host.dart';
+import '../identity/ekyc_check.dart' show offerHeldMykadReread;
 import '../ride/rider_id_gate_flow.dart' show idCheckPending, runIdVerification, showIdUnderReview;
 
 /// The admin's per-country partner gate (partner_id_gate_config RPC, 0442),
@@ -78,7 +79,11 @@ Future<bool> ensurePartnerIdVerified(
   // An ID already with the team: wait for its decision rather than run the
   // check again (an unverified partner goes on only once it is approved).
   if (!verified && await idCheckPending(ref)) {
-    if (context.mounted) await showIdUnderReview(context, 'carry on with your partner registration');
+    // A MyKad held without its name or address: read it again (0484).
+    if (!context.mounted) return false;
+    final held = await offerHeldMykadReread(context, ref);
+    if (held == true) return true;
+    if (held == null && context.mounted) await showIdUnderReview(context, 'carry on with your partner registration');
     return false;
   }
   if (!context.mounted) return false;

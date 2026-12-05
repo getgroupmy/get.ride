@@ -14,14 +14,17 @@
 // test data is cleared and the check starts again; declined, the person is
 // back on "Already registered".
 import 'dart:async';
+import 'dart:typed_data';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/id_check_read.dart';
-import '../../widgets/common.dart' show ResponsiveCenter, showError;
+import '../../widgets/common.dart' show ResponsiveCenter, showError, showInfo;
 import '../../widgets/busy.dart';
 import '../../widgets/date_boxes.dart';
+import '../../widgets/doc_camera.dart' show docCameraProvider;
 import '../../widgets/page_style_host.dart';
 import '../profile/current_address.dart';
 
@@ -49,6 +52,10 @@ typedef IdReadAnswerFn = Future<bool> Function({required bool confirm, String? n
 /// account. Throws on a server refusal.
 typedef IdReadReportFn = Future<bool> Function(List<IdReadFix> fixes, String? note);
 
+/// Reads a held MyKad again (0484): the stored photo, or [photo], a new
+/// photo of the front. Returns how it went and the check as it is now.
+typedef IdRereadFn = Future<IdReread> Function({Uint8List? photo});
+
 /// What the report form returns: the lines ticked, and the note.
 typedef IdReadWrongAnswer = ({List<IdReadFix> fixes, String? note});
 
@@ -62,7 +69,8 @@ const idReadVerifiedSeconds = 10;
 Future<IdReadAnswer?> showIdReadConfirm(BuildContext context, IdCheckRead read, IdReadAnswerFn answer,
         {required IdReadReportFn report,
         Future<void> Function()? onOverride,
-        Future<void> Function(String address)? saveCurrentAddress}) =>
+        Future<void> Function(String address)? saveCurrentAddress,
+        IdRereadFn? reread}) =>
     Navigator.of(context).push<IdReadAnswer>(
       AppPageRoute(
         id: 'identity.id-read-confirm',
@@ -73,6 +81,7 @@ Future<IdReadAnswer?> showIdReadConfirm(BuildContext context, IdCheckRead read, 
           report: report,
           onOverride: onOverride,
           saveCurrentAddress: saveCurrentAddress,
+          reread: reread,
         ),
       ),
     );
@@ -100,6 +109,7 @@ class IdReadConfirmScreen extends StatefulWidget {
     required this.report,
     this.onOverride,
     this.saveCurrentAddress,
+    this.reread,
   });
 
   final IdCheckRead read;
@@ -110,11 +120,16 @@ class IdReadConfirmScreen extends StatefulWidget {
   /// Saves where the person lives now, beside the ID's address (0477).
   final Future<void> Function(String address)? saveCurrentAddress;
 
+  /// Reads a held MyKad again (0484); without it, no such offer.
+  final IdRereadFn? reread;
+
   @override
   State<IdReadConfirmScreen> createState() => _IdReadConfirmScreenState();
 }
 
 class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
+  /// What is shown: the check as read, or as read again (0484).
+  late IdCheckRead _read = widget.read;
   late bool _duplicate = widget.read.duplicate;
   bool _overriding = false;
 
@@ -122,8 +137,8 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
   Timer? _timer;
   int _left = idReadVerifiedSeconds;
 
-  bool get _canOverride => _duplicate && widget.read.testOverride && widget.onOverride != null;
-  bool get _verified => widget.read.verified && !_duplicate;
+  bool get _canOverride => _duplicate && _read.testOverride && widget.onOverride != null;
+  bool get _verified => _read.verified && !_duplicate;
 
   @override
   void initState() {
@@ -161,7 +176,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
   /// starts again; Not now leaves the person on "Already registered".
   Future<void> _offerOverride() async {
     if (!mounted || _overriding) return;
-    final number = widget.read.idNumber;
+    final number = _read.idNumber;
     final go = await showAppDialog<bool>(
       id: 'identity.id-read-test-override',
       context: context,
@@ -233,7 +248,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
 
   /// "Live somewhere else?": shown under the details when the ID has an address.
   List<Widget> _currentAddressRow(TextStyle? muted) => [
-    if (widget.saveCurrentAddress != null && (widget.read.address ?? '').isNotEmpty) ...[
+    if (widget.saveCurrentAddress != null && (_read.address ?? '').isNotEmpty) ...[
       if (_currentAddress != null)
         Padding(
           padding: const EdgeInsets.only(top: 8),
@@ -257,7 +272,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     final sent = await showAppDialog<IdReadWrongAnswer>(
       id: 'identity.id-read-wrong',
       context: context,
-      builder: (_) => _WrongDialog(lines: idReadLines(widget.read), verified: _verified),
+      builder: (_) => _WrongDialog(lines: idReadLines(_read), verified: _verified),
     );
     if (sent == null || !mounted) return;
     final bool duplicate;
@@ -271,6 +286,92 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     if (duplicate) return setState(() => _duplicate = true);
     _close(IdReadAnswer.wrong);
   }
+
+  /// A held MyKad read again (0484): the stored photo, or a new one of the
+  /// front. Verified, the page becomes "You're verified"; otherwise the
+  /// person is told how it went, and the details shown are the new ones.
+  Future<void> _rereadCard({required bool newPhoto}) async {
+    Uint8List? photo;
+    if (newPhoto) {
+      final shot = await ProviderScope.containerOf(context, listen: false)
+          .read(docCameraProvider)(context, 'MyKad · front', expect: 'mykad');
+      if (shot == null || !mounted) return;
+      photo = shot.bytes;
+    }
+    setState(() => _rereading = true);
+    final IdReread r;
+    try {
+      r = await widget.reread!(photo: photo);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _rereading = false);
+        showError(context, "We couldn't read your card just now. Please try again.");
+      }
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _rereading = false;
+      if (r.check != null) _read = r.check!;
+      if (r.error == 'limit' || (r.left != null && r.left! <= 0)) _rereadSpent = true;
+    });
+    final message = idRereadMessage(r);
+    if (message != null) showInfo(context, message);
+  }
+
+  bool _rereading = false;
+  bool _rereadSpent = false;
+
+  /// "We couldn't read your name and address": read the card again, or take
+  /// a new photo of the front (0484).
+  List<Widget> _rereadBox(ThemeData t, TextStyle? muted) => [
+    if (widget.reread != null && _read.needsReread && !_rereadSpent)
+      Card(
+        key: const ValueKey('id-read-reread-box'),
+        color: t.colorScheme.secondaryContainer,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                (_read.name ?? '').trim().isEmpty && (_read.address ?? '').trim().isEmpty
+                    ? "We couldn't read your name and address"
+                    : (_read.name ?? '').trim().isEmpty
+                    ? "We couldn't read your name"
+                    : "We couldn't read your address",
+                style: t.textTheme.titleMedium,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Your MyKad needs both before your ID can be approved. Read your card again, or take a new photo of '
+                'the front.',
+                style: muted,
+              ),
+              const SizedBox(height: 12),
+              if (_rereading)
+                const Center(child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)))
+              else ...[
+                FilledButton.tonalIcon(
+                  key: const ValueKey('id-read-reread'),
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Read my card again'),
+                  onPressed: () => _rereadCard(newPhoto: false),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  key: const ValueKey('id-read-new-photo'),
+                  icon: const Icon(Icons.photo_camera_outlined),
+                  label: const Text('Take a new photo of the front'),
+                  onPressed: () => _rereadCard(newPhoto: true),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    if (widget.reread != null && _read.needsReread && !_rereadSpent) const SizedBox(height: 16),
+  ];
 
   /// The support page, after closing this one: the flow has stopped.
   void _contactAdmin() {
@@ -334,7 +435,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
       padding: const EdgeInsets.all(12),
       child: Column(
         children: [
-          for (final (label, value) in idReadRows(widget.read))
+          for (final (label, value) in idReadRows(_read))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Row(
@@ -389,6 +490,7 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     const SizedBox(height: 8),
     Text('We read these from your ID. Check each one before we save them to your profile.', style: muted),
     const SizedBox(height: 16),
+    ..._rereadBox(t, muted),
     _details(muted),
     ..._currentAddressRow(muted),
     const SizedBox(height: 8),
@@ -411,17 +513,17 @@ class _IdReadConfirmScreenState extends State<IdReadConfirmScreen> {
     Icon(Icons.badge_outlined, size: 64, color: t.colorScheme.error),
     const SizedBox(height: 8),
     Text(
-      widget.read.duplicateFace ? 'You already have an account' : 'This ID is already registered',
+      _read.duplicateFace ? 'You already have an account' : 'This ID is already registered',
       key: const ValueKey('id-read-duplicate'),
       textAlign: TextAlign.center,
       style: t.textTheme.headlineSmall,
     ),
     const SizedBox(height: 8),
     Text(
-      widget.read.duplicateFace
+      _read.duplicateFace
           ? "Your face matches another GET.ride account, so we can't continue. Please contact our admin team to "
                 'sort it out.'
-          : '${widget.read.idNumber == null ? 'This ID number' : 'The ID number ${widget.read.idNumber}'} is already '
+          : '${_read.idNumber == null ? 'This ID number' : 'The ID number ${_read.idNumber}'} is already '
                 "used by another GET.ride account, so we can't continue. Please contact our admin team to sort it out.",
       textAlign: TextAlign.center,
       style: t.textTheme.bodyLarge,

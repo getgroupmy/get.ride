@@ -23,7 +23,7 @@ import '../../widgets/page_style_host.dart';
 import '../../data/rider_id_gate_repository.dart';
 import '../../core/ekyc.dart' show EkycConfig, EkycNext, ekycNext;
 import '../../data/ekyc_repository.dart' show ekycConfigProvider;
-import '../identity/ekyc_check.dart' show runEkycCheck;
+import '../identity/ekyc_check.dart' show offerHeldMykadReread, runEkycCheck;
 
 /// The server's refusal when a booking needs ID verification first (0342).
 bool isRiderIdRequired(Object error) => '$error'.contains('RIDER_ID_REQUIRED');
@@ -59,6 +59,10 @@ Future<bool> ensureRiderIdVerified(BuildContext context, WidgetRef ref) async {
   }
   if (!context.mounted) return false;
   if (await idCheckPending(ref)) {
+    // A MyKad held without its name or address: read it again (0484).
+    if (!context.mounted) return false;
+    final held = await offerHeldMykadReread(context, ref);
+    if (held != null) return held;
     if (context.mounted) await showIdUnderReview(context, 'book');
     return false;
   }

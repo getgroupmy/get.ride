@@ -1,7 +1,11 @@
 // GET.eKYC (migration 0439): the admin's switches, starting a check on the
 // server (ekyc-start, which holds the API key) and waiting for its result
 // (ekyc-webhook writes it; the person may read their own session).
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show FunctionException;
 
 import '../core/ekyc.dart';
 import '../core/id_check_read.dart';
@@ -80,9 +84,75 @@ class EkycRepository {
         return read.withTestOverride(override);
       }
       final status = row?['status'];
-      return (status != 'Pending Review' && status != 'Approved') || read.isEmpty ? null : read;
+      // A held MyKad is shown even with nothing read, to be read again (0484).
+      return (status != 'Pending Review' && status != 'Approved') || (read.isEmpty && !read.needsReread) ? null : read;
     } catch (_) {
       return null;
+    }
+  }
+
+  /// The person's newest MyKad check held without its name or address
+  /// (0483), to offer reading it again (0484); null when there is none.
+  Future<IdCheckRead?> heldMykad() async {
+    try {
+      final db = _ref.read(supabaseProvider);
+      final me = db.auth.currentUser?.id;
+      if (me == null) return null;
+      final row = await db
+          .from('identity_checks')
+          .select('id, status, reject_reason, doc_type, read_name, read_ic, read_passport, read_birth, read_gender, '
+              'read_nationality, read_address, read_expiry, reread_count')
+          .eq('user_id', me)
+          .eq('kind', 'id')
+          .eq('doc_type', 'mykad')
+          .eq('status', 'Pending Review')
+          .order('created_at', ascending: false)
+          .limit(1)
+          .maybeSingle();
+      final read = IdCheckRead.fromRow(row);
+      final tries = row?['reread_count'];
+      if (read == null || !read.needsReread || (tries is num && tries >= 3)) return null;
+      return read;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Reads a held MyKad check again (ekyc-reread, 0484): its stored photo,
+  /// or [photo], a new photo of the front. The check as it is now comes back
+  /// with the answer.
+  Future<IdReread> reread(String checkId, {Uint8List? photo}) async {
+    final db = _ref.read(supabaseProvider);
+    Object? body;
+    try {
+      final res = await db.functions.invoke('ekyc-reread', body: {
+        'check_id': checkId,
+        if (photo != null) 'photo': base64Encode(photo),
+      });
+      body = res.data is String ? jsonDecode(res.data as String) : res.data;
+    } on FunctionException catch (e) {
+      body = e.details;
+      if (body is String) {
+        try {
+          body = jsonDecode(body);
+        } catch (_) {
+          body = null;
+        }
+      }
+      if (body is! Map) body = {'error': 'failed'};
+    }
+    final r = IdReread.fromJson(body, newPhoto: photo != null);
+    if (r.error != null) return r;
+    try {
+      final row = await db
+          .from('identity_checks')
+          .select('id, status, reject_reason, doc_type, read_name, read_ic, read_passport, read_birth, read_gender, '
+              'read_nationality, read_address, read_expiry')
+          .eq('id', checkId)
+          .maybeSingle();
+      return r.withCheck(IdCheckRead.fromRow(row));
+    } catch (_) {
+      return r;
     }
   }
 
