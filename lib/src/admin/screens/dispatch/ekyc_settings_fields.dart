@@ -107,11 +107,12 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
           child: SearchableDropdownFormField<String>(
             key: const ValueKey('ekyc-approval'),
             initialValue: c.approval,
+            isExpanded: true,
             decoration: const InputDecoration(labelText: 'Approve without a person'),
             items: const [
-              DropdownMenuItem(value: 'strict', child: Text('Strict: a confirmed MyKad or passport')),
-              DropdownMenuItem(value: 'standard', child: Text('Standard: any ID with every check clean')),
-              DropdownMenuItem(value: 'manual', child: Text('Manual: an admin approves every ID')),
+              DropdownMenuItem(value: 'strict', child: Text('Strict')),
+              DropdownMenuItem(value: 'standard', child: Text('Standard')),
+              DropdownMenuItem(value: 'manual', child: Text('Manual')),
             ],
             onChanged: on && c.on
                 ? (v) {
