@@ -1,8 +1,12 @@
+import 'dart:typed_data';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/core/id_check_read.dart';
 import 'package:get_ride/src/features/identity/ekyc_check.dart' show idReadEndMessage;
 import 'package:get_ride/src/features/identity/id_read_confirm_screen.dart';
+import 'package:get_ride/src/widgets/doc_camera.dart' show docCameraProvider;
 
 // What a GET.eKYC check read off the ID, for the person to confirm (0472).
 void main() {
@@ -300,6 +304,115 @@ void main() {
       expect(find.byKey(const ValueKey('id-read-test-override-title')), findsNothing);
       expect(find.byKey(const ValueKey('id-read-test-override-again')), findsNothing);
       expect(find.byKey(const ValueKey('id-read-duplicate')), findsOneWidget);
+    });
+  });
+
+  group('a MyKad held without its name or address is read again (0484)', () {
+    const held = {
+      'id': 'chk2',
+      'status': 'Pending Review',
+      'doc_type': 'mykad',
+      'read_name': 'AINA BINTI RAHMAN',
+      'read_ic': '900101-14-5678',
+    };
+
+    test('which checks need it, and what the person is told', () {
+      expect(IdCheckRead.fromRow(held)!.needsReread, isTrue);
+      expect(IdCheckRead.fromRow({...held, 'read_address': '12 JALAN MAWAR'})!.needsReread, isFalse);
+      expect(IdCheckRead.fromRow({...held, 'status': 'Approved'})!.needsReread, isFalse, reason: 'verified');
+      expect(IdCheckRead.fromRow({...held, 'doc_type': 'passport'})!.needsReread, isFalse);
+      expect(IdCheckRead.fromRow({...held, 'read_name': ' '})!.needsReread, isTrue);
+
+      expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'address': true, 'verified': true})), isNull);
+      expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'address': true})), contains('Our team checks your ID'));
+      expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'address': true}, newPhoto: true)),
+          contains('checks the new photo'));
+      expect(idRereadMessage(IdReread.fromJson({'read': true, 'name': true, 'left': 2})),
+          allOf(contains("couldn't read your address"), contains('2 more times')));
+      expect(idRereadMessage(IdReread.fromJson({'read': false, 'left': 1})),
+          allOf(contains('your name and address'), contains('once more')));
+      expect(idRereadMessage(IdReread.fromJson({'read': false, 'other_card': true, 'left': 0})),
+          allOf(contains('different card'), isNot(contains('try'))));
+      expect(idRereadMessage(IdReread.fromJson({'error': 'limit'})), contains('3 times'));
+      expect(idRereadMessage(IdReread.fromJson({'error': 'unavailable'})), contains('busy'));
+      expect(IdReread.fromJson(null).error, 'failed');
+    });
+
+    Future<List<Uint8List?>> openHeld(WidgetTester tester, List<IdReread> answers, {Uint8List? shot}) async {
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final sent = <Uint8List?>[];
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            docCameraProvider.overrideWithValue((context, title, {expect}) async =>
+                shot == null ? null : (bytes: shot, name: '$expect.jpg')),
+          ],
+          child: MaterialApp(
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showIdReadConfirm(
+                  context,
+                  IdCheckRead.fromRow(held)!,
+                  ({required bool confirm, String? note}) async => false,
+                  report: (fixes, note) async => false,
+                  reread: ({photo}) async {
+                    sent.add(photo);
+                    return answers.removeAt(0);
+                  },
+                ),
+                child: const Text('go'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('go'));
+      await tester.pumpAndSettle();
+      return sent;
+    }
+
+    testWidgets('reading the stored card again verifies the person', (tester) async {
+      final approved = IdCheckRead.fromRow({...held, 'status': 'Approved', 'read_address': '12 JALAN MAWAR'});
+      final sent = await openHeld(tester, [
+        IdReread.fromJson({'read': true, 'name': true, 'address': true, 'verified': true, 'left': 2}, check: approved),
+      ]);
+      expect(find.byKey(const ValueKey('id-read-reread-box')), findsOneWidget);
+      expect(find.text("We couldn't read your address"), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('id-read-reread')));
+      await tester.pumpAndSettle();
+      expect(sent, [null], reason: 'the stored photo');
+      expect(find.byKey(const ValueKey('id-read-verified')), findsOneWidget);
+      expect(find.text('12 JALAN MAWAR'), findsOneWidget);
+    });
+
+    testWidgets('a read still without the address says so and the box stays', (tester) async {
+      await openHeld(tester, [IdReread.fromJson({'read': true, 'name': true, 'left': 1})]);
+      await tester.tap(find.byKey(const ValueKey('id-read-reread')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining("still couldn't read your address"), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      await tester.tap(find.text('OK').last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('id-read-reread-box')), findsOneWidget);
+    });
+
+    testWidgets('a new photo of the front is sent; the box goes once the tries are spent', (tester) async {
+      final photo = Uint8List.fromList([1, 2, 3]);
+      final sent = await openHeld(tester, [IdReread.fromJson({'read': false, 'left': 0})], shot: photo);
+      await tester.tap(find.byKey(const ValueKey('id-read-new-photo')));
+      await tester.pumpAndSettle();
+      expect(sent, [photo]);
+      await tester.tap(find.text('OK').last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('id-read-reread-box')), findsNothing);
+      expect(find.byKey(const ValueKey('id-read-confirm')), findsOneWidget, reason: 'they can still confirm');
+    });
+
+    testWidgets('no box without the reader', (tester) async {
+      await open(tester, <IdReadAnswer?>[], read: held);
+      expect(find.byKey(const ValueKey('id-read-reread-box')), findsNothing, reason: 'no reread callback');
     });
   });
 }

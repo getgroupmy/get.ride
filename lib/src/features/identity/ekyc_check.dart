@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/ekyc.dart';
+import '../../core/id_check_read.dart';
 import '../../data/ekyc_repository.dart';
 import '../../data/rider_id_gate_repository.dart' show idCheckPendingProvider;
 import '../../providers.dart';
@@ -84,26 +85,9 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
     if (state == 'completed' && context.mounted) {
       final read = await repo.readFor(started.sessionId);
       if (read != null && context.mounted) {
-        answered = await showIdReadConfirm(
-          context,
-          read,
-          ({required bool confirm, String? note}) async {
-            final duplicate = await repo.confirmRead(read.checkId, confirm: confirm, note: note);
-            ref.invalidate(profileProvider);
-            return duplicate;
-          },
-          report: (fixes, note) async {
-            final duplicate = await repo.report(read.checkId, fixes, note: note);
-            ref.invalidate(profileProvider);
-            return duplicate;
-          },
-          onOverride: () => repo.testOverride(started.sessionId),
-          saveCurrentAddress: (address) async {
-            await ref.read(accountRepositoryProvider).setCurrentAddress(address);
-            ref.invalidate(profileProvider);
-          },
-        );
-        verified = verified || (read.verified && answered != IdReadAnswer.duplicate);
+        final shown = await openIdRead(context, ref, read, onOverride: () => repo.testOverride(started.sessionId));
+        answered = shown.answered;
+        verified = verified || shown.verified;
       }
     }
   }
@@ -132,6 +116,65 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
 
 /// What to say once the person answered the details read off their ID; null
 /// when the page itself said it (or they closed it without answering).
+/// Shows what was read off the ID ([showIdReadConfirm]) with its answers
+/// wired to the server: confirm, report, the current address and, for a MyKad
+/// held without its name or address, reading it again (0484). [verified] when
+/// the person is verified at the end (already, or by reading it again).
+Future<({IdReadAnswer? answered, bool verified})> openIdRead(
+  BuildContext context,
+  WidgetRef ref,
+  IdCheckRead read, {
+  Future<void> Function()? onOverride,
+}) async {
+  final repo = ref.read(ekycRepositoryProvider);
+  var rereadVerified = false;
+  final answered = await showIdReadConfirm(
+    context,
+    read,
+    ({required bool confirm, String? note}) async {
+      final duplicate = await repo.confirmRead(read.checkId, confirm: confirm, note: note);
+      ref.invalidate(profileProvider);
+      return duplicate;
+    },
+    report: (fixes, note) async {
+      final duplicate = await repo.report(read.checkId, fixes, note: note);
+      ref.invalidate(profileProvider);
+      return duplicate;
+    },
+    onOverride: onOverride,
+    saveCurrentAddress: (address) async {
+      await ref.read(accountRepositoryProvider).setCurrentAddress(address);
+      ref.invalidate(profileProvider);
+    },
+    reread: ({photo}) async {
+      final r = await repo.reread(read.checkId, photo: photo);
+      if (r.verified) {
+        rereadVerified = true;
+        ref.invalidate(profileProvider);
+        ref.invalidate(idCheckPendingProvider);
+      }
+      return r;
+    },
+  );
+  return (
+    answered: answered,
+    verified: (read.verified || rereadVerified) && answered != IdReadAnswer.duplicate,
+  );
+}
+
+/// A MyKad check of the person's held without its name or address (0483),
+/// shown with "Read my card again" (0484) instead of "being reviewed". True
+/// when they are verified at the end; null when there is no such check.
+Future<bool?> offerHeldMykadReread(BuildContext context, WidgetRef ref) async {
+  final held = await ref.read(ekycRepositoryProvider).heldMykad();
+  if (held == null || !context.mounted) return null;
+  final shown = await openIdRead(context, ref, held);
+  if (!context.mounted) return shown.verified;
+  final msg = idReadEndMessage(shown.answered, verified: shown.verified);
+  if (msg != null) showInfo(context, msg);
+  return shown.verified;
+}
+
 String? idReadEndMessage(IdReadAnswer? answer, {bool verified = false}) => switch (answer) {
       // Verified: the page showed "You're verified" and what was saved.
       IdReadAnswer.confirmed => verified
