@@ -65,6 +65,11 @@ Deno.test("the admin's auto-approve switch picks GET.eKYC's approval rule (0472)
   assertEquals(approvalModeOf(null), "strict", "on by default");
   assertEquals(approvalModeOf({ autoApprove: true }), "strict");
   assertEquals(approvalModeOf({ autoApprove: false }), "manual");
+  assertEquals(approvalModeOf({ autoApprove: true, approvalMode: "standard" }), "standard", "the admin's choice wins");
+  assertEquals(approvalModeOf({ autoApprove: false, approvalMode: "manual" }), "manual");
+  assertEquals(approvalModeOf({ approvalMode: "strict" }), "strict");
+  assertEquals(approvalModeOf({ autoApprove: false, approvalMode: "loose" }), "manual", "an unknown mode falls back");
+  assertEquals(createBody("u", "rider_gate", false, null, "standard").approval_mode, "standard");
   assertEquals(createBody("u", "rider_gate", false, null, "manual").approval_mode, "manual");
 });
 

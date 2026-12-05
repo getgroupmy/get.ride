@@ -84,13 +84,20 @@ export function livenessModeOf(config: unknown): LivenessMode {
 
 /** The body get.ekyc's POST /v1/verifications gets from us. [mode] null leaves
  * liveness_mode out, for a get.ekyc that does not know it yet. */
-/** GET.eKYC's approval rule for one check, from the admin's switch (0472):
- * on (the default) approves without a person only a machine-confirmed
- * document (a validated MyKad number, passport check digits or chip) with the
- * face match and liveness passed; off leaves every check for review. */
-export type ApprovalMode = "strict" | "manual";
+/** GET.eKYC's approval rule for one check, from the admin's choice (0472,
+ * 0483): "strict" (the default) approves without a person only a
+ * machine-confirmed document (a validated MyKad number, passport check digits
+ * or chip) with the face match and liveness passed; "standard" approves any
+ * ID whose every check is clean (a driving licence or foreign ID too);
+ * "manual" leaves every check for review. A setting from before 0483 has only
+ * autoApprove: off is manual, on is strict. */
+export type ApprovalMode = "strict" | "standard" | "manual";
 export function approvalModeOf(config: unknown): ApprovalMode {
-  return (config as { autoApprove?: unknown } | null)?.autoApprove === false ? "manual" : "strict";
+  const c = config as { autoApprove?: unknown; approvalMode?: unknown } | null;
+  if (c?.approvalMode === "strict" || c?.approvalMode === "standard" || c?.approvalMode === "manual") {
+    return c.approvalMode;
+  }
+  return c?.autoApprove === false ? "manual" : "strict";
 }
 
 /** What GET.eKYC does with a selfie matching another account's approved face

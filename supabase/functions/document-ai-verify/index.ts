@@ -1,22 +1,18 @@
 // ============================================================================
 // document-ai-verify — Supabase Edge Function
 // ----------------------------------------------------------------------------
-// AI check of a partner's uploaded document photo(s): is it a real document,
-// is it the one asked for, and what does it say (number, dates, insurer, and
-// for a taxi driver permit the permit fields and where the portrait is).
+// Check of a partner's uploaded document photo(s): is it a document, is it
+// the one asked for, and what does it say (number, dates, insurer, and a
+// permit type's own fields).
 //
-// Replaces the apps sending ID photos straight from the phone to a
-// third-party endpoint. The provider and its API keys are the ones the admin
-// configured for fare AI (`app_settings` row `fare_ai_provider`), read here
-// with the service-role key so they never reach a client. Optional overrides
-// in that row: `documentProvider` (a different provider for documents) and
-// `documentModels.<provider>` (a vision model); `documentChecksEnabled:false`
-// switches the check off.
+// The owner's rule: GET.eKYC reads it (POST /v1/documents/read, our GET.eKYC
+// server key from api_providers), and GET.ocr only when GET.eKYC can't
+// (unreachable, too slow, a server error, or the photo was not readable). No
+// third-party AI is sent a document. `engine` in the result says which read it.
 //
 // Only partners (a partners row of their own) and admins may call it, each
-// held to a few checks an hour (doc_ai, auth_rate_take): every call spends
-// the operator's AI key on two images. The images are sent to the provider and
-// discarded: nothing is stored or logged here.
+// held to a few checks an hour (doc_ai, auth_rate_take). The images are sent
+// to GET.eKYC / GET.ocr and discarded: nothing is stored or logged here.
 //
 // Request (POST, Authorization: Bearer <user access token>):
 //   { "front": "data:image/jpeg;base64,...", "back"?: "data:...",
@@ -24,9 +20,8 @@
 //                  "isPwd"?, "startDate"?, "expiryDate"?, "isTaxiPermit"? } }
 // Response:
 //   { "ok": true, "result": DocumentAiVerificationResult | null, "reason"? }
-//   result is null when checks are off, no usable key exists, the provider
-//   cannot read images, or every key failed — the upload goes ahead and an
-//   admin reviews it, as before.
+//   result is null when neither GET.eKYC nor GET.ocr could read it — the
+//   upload goes ahead and an admin reviews it, as before.
 //
 // Deploy:
 //   supabase functions deploy document-ai-verify --no-verify-jwt
@@ -36,33 +31,26 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 import {
-  applyOcrFields,
   bearerToken,
-  keyRefused,
-  buildUserText,
-  DEFAULT_VISION_MODELS,
   docOcrExtractFields,
-  type InlineImage,
   IMAGE_TYPES,
-  isVisionProvider,
+  type InlineImage,
   MAX_IMAGE_BYTES,
-  normalizeResult,
-  ocrReferenceText,
   parseContext,
   parseImage,
   parseStorageImageUrl,
-  responseText,
-  visionRequest,
 } from "../_shared/doc_ai.ts";
 import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } from "../_shared/doc_ocr.ts";
+import { docCheckFieldsFrom, ocrAnalyseRequest, ocrKindOf, ocrTypeFor, readOcrAnalyse } from "../_shared/doc_ocr_types.ts";
+import { ekycServer } from "../_shared/ekyc.ts";
 import {
-  applyOcrIdentity,
-  docCheckFieldsFrom,
-  ocrAnalyseRequest,
-  ocrKindOf,
-  ocrTypeFor,
-  readOcrAnalyse,
-} from "../_shared/doc_ocr_types.ts";
+  EKYC_DOC_READ_TIMEOUT_MS,
+  ekycDocReadRequest,
+  ekycDocTypeFor,
+  readEkycDocument,
+  verdictFromEkyc,
+  verdictFromOcr,
+} from "../_shared/ekyc_docs.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -78,23 +66,6 @@ function json(payload: unknown, status = 200): Response {
   });
 }
 
-interface AiKey {
-  id: string;
-  label?: string;
-  key: string;
-  enabled?: boolean;
-}
-
-interface Config {
-  serviceEnabled?: boolean;
-  provider?: string;
-  documentChecksEnabled?: boolean;
-  documentProvider?: string;
-  documentModels?: Record<string, string>;
-  keys?: Record<string, AiKey[]>;
-}
-
-const PROVIDER_TIMEOUT_MS = 45_000;
 /** How long to wait for a stored image when re-scanning from a storage URL. */
 const IMAGE_FETCH_TIMEOUT_MS = 15_000;
 
@@ -207,58 +178,50 @@ Deno.serve(async (req: Request) => {
     if (back != null) images.push(back);
   }
 
-  const { data: row, error: rowErr } = await admin
-    .from("app_settings")
-    .select("value")
-    .eq("key", "fare_ai_provider")
-    .maybeSingle();
-  if (rowErr) {
-    console.log(`[document-ai-verify] config read failed: ${rowErr.message}`);
-    return json({ ok: false, error: "config_unavailable" }, 500);
-  }
-  const config = (row?.value ?? {}) as Config;
-  if (config.documentChecksEnabled === false) return json({ ok: true, result: null, reason: "disabled" });
-
-  const provider = config.documentProvider ?? config.provider ?? "gemini";
-  if (!isVisionProvider(provider)) return json({ ok: true, result: null, reason: "provider_no_vision" });
-  const model = config.documentModels?.[provider] ?? DEFAULT_VISION_MODELS[provider];
-  const keys = (config.keys?.[provider] ?? []).filter(
-    (k) => k && k.enabled !== false && typeof k.key === "string" && k.key.trim().length > 0,
-  );
-  if (keys.length === 0) return json({ ok: true, result: null, reason: "no_keys" });
-
-  // Leave out keys fare AI has put on cooldown. Document checks only read
-  // that state: a failed image call must not take a key away from fares.
-  const { data: states } = await admin
-    .from("fare_ai_key_states")
-    .select("key_id, disabled_until")
-    .in("key_id", keys.map((k) => k.id));
-  const now = Date.now();
-  const cooling = new Set(
-    (states ?? [])
-      .filter((s: { disabled_until: string | null }) => s.disabled_until && new Date(s.disabled_until).getTime() > now)
-      .map((s: { key_id: string }) => s.key_id),
-  );
-  const usable = keys.filter((k) => !cooling.has(k.id));
-  if (usable.length === 0) return json({ ok: true, result: null, reason: "keys_cooling_down" });
-
-  // GET.ocr reads the document's fields + type from the front first (migration
-  // 0444): it is the authoritative document reader, so its text wins over the
-  // AI's, and the AI is handed the reading as a reference for what the document
-  // is. The AI still judges authenticity. No GET.ocr key — or any failure —
-  // leaves exactly the AI-only flow as before.
-  let ocrFields: Record<string, unknown> | null = null;
-  const { data: ocrRow } = await admin.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
-  const ocrSrv = ocrServer(ocrRow?.value);
-  // GET.ocr's own type for this kind of document first (doc_ocr_types.ts):
-  // its reader for that form, with its fields put back into ours.
+  // The owner's rule: GET.eKYC reads the document, GET.ocr only when GET.eKYC
+  // can't (unreachable, too slow, a server error, or it could not read the
+  // photo). No third-party AI is sent a document. Nothing is stored here.
+  const { data: provRow } = await admin.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
   const askedKeys = (ctx.permitFields ?? []).map((f) => f.key);
-  const ocrKind = ctx.isTaxiPermit ? null : ocrKindOf(ctx.docName, askedKeys);
+  const kind = ctx.isTaxiPermit ? null : ocrKindOf(ctx.docName, askedKeys);
+  const now = new Date();
+
+  const ekyc = ekycServer(provRow?.value);
+  if (ekyc) {
+    let type = ekycDocTypeFor(kind, ctx.docName, ctx.isTaxiPermit === true);
+    for (let tries = 0; tries < 2; tries++) {
+      try {
+        const r = ekycDocReadRequest(ekyc, front, images[1] ?? null, type);
+        const res = await fetch(r.url, {
+          method: r.method,
+          headers: r.headers,
+          body: r.body,
+          signal: AbortSignal.timeout(EKYC_DOC_READ_TIMEOUT_MS),
+        });
+        const got = readEkycDocument(res.status, await res.json().catch(() => null));
+        if ("read" in got) return json({ ok: true, result: verdictFromEkyc(got.read, askedKeys, ctx, now) });
+        console.log(`[document-ai-verify] get.ekyc ${type}: ${got.fallback}`);
+        // A type GET.eKYC does not know: once more, letting it tell.
+        if (got.fallback === "unknown_type" && type !== "auto") {
+          type = "auto";
+          continue;
+        }
+      } catch (e) {
+        console.log(`[document-ai-verify] get.ekyc ${type}: ${e instanceof Error ? e.message : e}`);
+      }
+      break;
+    }
+  }
+
+  // GET.ocr: what the paper is and its fields (/v1/analyse with its own type),
+  // else our own field list for a kind it has no type for.
+  const ocrSrv = ocrServer(provRow?.value);
+  if (!ocrSrv) return json({ ok: true, result: null, reason: ekyc ? "ekyc_failed" : "no_reader" });
+  let ocrIdentity: Parameters<typeof verdictFromOcr>[0] | null = null;
+  let ocrFields: Record<string, unknown> | null = null;
   let ocrReachable = true;
-  // What GET.ocr said the paper is (/v1/analyse): another paper, or confirmed / not confirmed.
-  let ocrIdentity: Parameters<typeof applyOcrIdentity>[1] = null;
-  if (ocrSrv && ocrKind) {
-    const type = ocrTypeFor(ocrKind, ctx.docName, askedKeys);
+  if (kind) {
+    const type = ocrTypeFor(kind, ctx.docName, askedKeys);
     try {
       const r = ocrAnalyseRequest(ocrSrv, front.base64, type);
       const res = await fetch(r.url, {
@@ -270,21 +233,18 @@ Deno.serve(async (req: Request) => {
       const read = readOcrAnalyse(res.status, await res.json().catch(() => null));
       if ("wrong" in read) {
         ocrIdentity = read;
-        console.log(`[document-ai-verify] GET.ocr ${type}: the paper is ${read.wrong.type ?? "another"}`);
       } else if ("fields" in read) {
         ocrIdentity = read;
         ocrFields = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
       } else {
-        console.log(`[document-ai-verify] GET.ocr ${type}: ${read.error}`);
+        console.log(`[document-ai-verify] get.ocr ${type}: ${read.error}`);
       }
     } catch (e) {
       ocrReachable = false;
-      console.log(`[document-ai-verify] GET.ocr ${type}: ${e instanceof Error ? e.message : e}`);
+      console.log(`[document-ai-verify] get.ocr ${type}: ${e instanceof Error ? e.message : e}`);
     }
   }
-  // Otherwise (no type of its own, or nothing read): our own field list. Not for
-  // a paper GET.ocr named as another one: its fields are not this document's.
-  if (ocrSrv && !ocrFields && ocrReachable && !(ocrIdentity && "wrong" in ocrIdentity)) {
+  if (!ocrFields && ocrReachable && !(ocrIdentity && "wrong" in ocrIdentity)) {
     try {
       const r = ocrExtractRequest(ocrSrv, front.base64, docOcrExtractFields(ctx));
       const res = await fetch(r.url, {
@@ -294,45 +254,14 @@ Deno.serve(async (req: Request) => {
         signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
       });
       const read = readOcrExtract(res.status, await res.json().catch(() => null));
-      if (!("error" in read) && Object.keys(read.fields).length > 0) ocrFields = read.fields;
-      else if ("error" in read) console.log(`[document-ai-verify] GET.ocr extract: ${read.error}`);
+      if (!("error" in read) && Object.keys(read.fields).length > 0) {
+        ocrFields = read.fields;
+        ocrIdentity ??= { confirmed: null, label: typeof read.fields.documentType === "string" ? read.fields.documentType : undefined };
+      } else if ("error" in read) console.log(`[document-ai-verify] get.ocr extract: ${read.error}`);
     } catch (e) {
-      console.log(`[document-ai-verify] GET.ocr extract: ${e instanceof Error ? e.message : e}`);
+      console.log(`[document-ai-verify] get.ocr extract: ${e instanceof Error ? e.message : e}`);
     }
   }
-  const ocrRef = ocrFields ? ocrReferenceText(ocrFields) : null;
-
-  // The next key is tried only when this one was refused (401/403): any other
-  // failure (bad image, quota, timeout, an answer that doesn't parse) would
-  // repeat on every key, so the first one ends the check.
-  const userText = buildUserText(ctx, images.length > 1) + (ocrRef ? ` ${ocrRef}` : "");
-  for (const k of usable) {
-    const request = visionRequest(provider, model, k.key.trim(), userText, images);
-    try {
-      const res = await fetch(request.url, {
-        method: "POST",
-        headers: request.headers,
-        body: JSON.stringify(request.body),
-        signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
-      });
-      if (!res.ok) {
-        console.log(`[document-ai-verify] ${provider} key ${k.label ?? k.id}: HTTP ${res.status}`);
-        await res.body?.cancel();
-        if (keyRefused(res.status)) continue;
-        break;
-      }
-      const text = responseText(provider, await res.json());
-      const result = text ? normalizeResult(text, ctx, new Date()) : null;
-      if (result) {
-        const read = ocrFields ? applyOcrFields(result, ocrFields, ctx) : result;
-        return json({ ok: true, result: applyOcrIdentity(read, ocrIdentity, ctx.docName) });
-      }
-      console.log(`[document-ai-verify] ${provider} key ${k.label ?? k.id}: unparseable answer`);
-      break;
-    } catch (e) {
-      console.log(`[document-ai-verify] ${provider} key ${k.label ?? k.id}: ${e instanceof Error ? e.message : e}`);
-      break;
-    }
-  }
-  return json({ ok: true, result: null, reason: "all_keys_failed" });
+  if (!ocrIdentity) return json({ ok: true, result: null, reason: "not_read" });
+  return json({ ok: true, result: verdictFromOcr(ocrIdentity, ocrFields, ctx, now) });
 });

@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/ekyc.dart';
 import '../../../data/ekyc_repository.dart';
 import '../../../widgets/common.dart';
+import '../../../widgets/search_select.dart';
 
 class EkycSettingsFields extends ConsumerStatefulWidget {
   const EkycSettingsFields({super.key, this.enabled = true});
@@ -41,14 +42,17 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
 
   // riderGate is kept as stored (riders are now chosen per country in Rider
   // verification), so an older config round-trips unchanged.
-  EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test, bool? autoApprove, bool? duplicateFace,
+  EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test, String? approval, bool? duplicateFace,
           bool? allowGallery}) =>
       EkycConfig(
         on: on ?? c.on,
         riderGate: c.riderGate,
         dispatchId: dispatchId ?? c.dispatchId,
         test: test ?? c.test,
-        autoApprove: autoApprove ?? c.autoApprove,
+        // autoApprove stays in step for readers from before 0483 (ekyc_apply's
+        // switch): off only for manual.
+        autoApprove: approval == null ? c.autoApprove : approval != 'manual',
+        approvalMode: approval ?? c.approvalMode,
         duplicateFace: duplicateFace ?? c.duplicateFace,
         allowGallery: allowGallery ?? c.allowGallery,
         serverKey: c.serverKey,
@@ -98,10 +102,36 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
         tile('ekyc-dispatch', 'Dispatch sign-in: the ID step',
             'An admin still approves each ID; the selfie step on a new phone stays as it is',
             c.dispatchId, on && c.on ? (v) => _set(_with(c, dispatchId: v)) : null),
-        tile('ekyc-auto-approve', 'Auto-approve when every check passes',
-            'A MyKad or passport GET.eKYC confirmed, a matching face and a live selfie are approved at once. '
-            'Off: an admin approves every ID',
-            c.autoApprove, on && c.on ? (v) => _set(_with(c, autoApprove: v)) : null),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: SearchableDropdownFormField<String>(
+            key: const ValueKey('ekyc-approval'),
+            initialValue: c.approval,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Approve without a person'),
+            items: const [
+              DropdownMenuItem(value: 'strict', child: Text('Strict')),
+              DropdownMenuItem(value: 'standard', child: Text('Standard')),
+              DropdownMenuItem(value: 'manual', child: Text('Manual')),
+            ],
+            onChanged: on && c.on
+                ? (v) {
+                    if (v != null && v != c.approval) _set(_with(c, approval: v));
+                  }
+                : null,
+          ),
+        ),
+        Text(
+          switch (c.approval) {
+            'standard' => 'A driving licence or foreign ID is approved at once too, when it is read in full, the face '
+                'matches and the selfie is live. Anything GET.eKYC flags still goes to an admin.',
+            'manual' => 'Every ID waits for an admin.',
+            _ => 'A MyKad or passport GET.eKYC confirmed (its number, check digits or chip), a matching face and a '
+                'live selfie are approved at once; any other ID goes to an admin.',
+          },
+          key: const ValueKey('ekyc-approval-note'),
+          style: muted,
+        ),
         tile('ekyc-duplicate-face', 'Stop when the face is on another account',
             'A selfie matching the face on another approved account stops the check, as a duplicate ID number does. '
             'Off: it goes to an admin',

@@ -15,6 +15,7 @@ class EkycConfig {
     this.dispatchId = false,
     this.test = false,
     this.autoApprove = true,
+    this.approvalMode,
     this.duplicateFace = false,
     this.allowGallery = false,
     this.serverKey,
@@ -31,6 +32,7 @@ class EkycConfig {
       dispatchId: b('dispatchId'),
       test: b('test'),
       autoApprove: m['autoApprove'] != false,
+      approvalMode: const {'strict', 'standard', 'manual'}.contains(m['approvalMode']) ? m['approvalMode'] as String : null,
       duplicateFace: b('duplicateFace'),
       allowGallery: b('allowGallery'),
       serverKey: k('serverKey'),
@@ -49,6 +51,16 @@ class EkycConfig {
   /// face match and liveness passed (0472, default on). Off: every check
   /// waits for an admin.
   final bool autoApprove;
+
+  /// GET.eKYC's approval rule (0483), as stored; null for a setting from
+  /// before it, read from [autoApprove]. See [approval].
+  final String? approvalMode;
+
+  /// 'strict': only a MyKad, passport or chip GET.eKYC confirmed, with a
+  /// matching face and a live selfie, is approved without a person.
+  /// 'standard': any ID whose every check is clean (a driving licence or a
+  /// foreign ID too). 'manual': an admin approves every ID.
+  String get approval => approvalMode ?? (autoApprove ? 'strict' : 'manual');
 
   /// The same face on another account stops the check, like a duplicate ID
   /// number (0472, default off).
@@ -80,6 +92,7 @@ class EkycConfig {
         'dispatchId': dispatchId,
         'test': test,
         'autoApprove': autoApprove,
+        'approvalMode': ?approvalMode,
         'duplicateFace': duplicateFace,
         'allowGallery': allowGallery,
       };
