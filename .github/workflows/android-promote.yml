@@ -1,0 +1,64 @@
+# Promote an Android build already on Google Play from one track to another
+# (internal testing to production), without building or uploading again.
+#
+# android-release.yml uploads a new build to a track. Once it has been tried
+# there, this puts the same version code on a higher track in one edit
+# (scripts/play_promote.ts). On production it goes live once Play's review
+# approves it. Uses the PLAY_SERVICE_ACCOUNT secret, which needs "Release to
+# production" in Play Console › Users and permissions for production.
+name: Android promote
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: Version code to promote (empty for the newest on the "from" track)
+        type: string
+        required: false
+      from:
+        description: Track it is on
+        type: choice
+        options: [internal, alpha, beta]
+        default: internal
+      to:
+        description: Track it goes to
+        type: choice
+        options: [production, beta, alpha]
+        default: production
+      notes:
+        description: Release notes (empty to keep the ones it has)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Promote
+        env:
+          PLAY_SERVICE_ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT }}
+          PLAY_PACKAGE_NAME: com.taxxee.teksi
+          PLAY_FROM: ${{ inputs.from }}
+          PLAY_TO: ${{ inputs.to }}
+          PLAY_VERSION_CODE: ${{ inputs.version_code }}
+          PLAY_RELEASE_NOTES: ${{ inputs.notes }}
+        run: |
+          set -o pipefail
+          if [ -z "$PLAY_SERVICE_ACCOUNT" ]; then
+            echo "Missing Actions secret PLAY_SERVICE_ACCOUNT (docs/store-release.md)" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "### Android promote" >> "$GITHUB_STEP_SUMMARY"
+          deno run --allow-read --allow-env --allow-net scripts/play_promote.ts 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
