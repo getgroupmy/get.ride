@@ -34,6 +34,7 @@ String autoCheckReasonText(String reason) => switch (reason) {
   'plate_photo_pending' => 'The vehicle photos have not been checked for the plate yet.',
   'no_plate_photo' => 'None of the four vehicle photos shows the plate.',
   'off' => 'Auto-approve is off.',
+  'manual' => 'This document is approved by an admin or approver.',
   _ => reason,
 };
 

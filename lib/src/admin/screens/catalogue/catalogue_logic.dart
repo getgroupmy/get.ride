@@ -937,6 +937,15 @@ String regionSummary(Map<String, dynamic> v) {
   return '${list.length} region${list.length == 1 ? '' : 's'}';
 }
 
+/// Whether a Required Document is approved by itself after it is read
+/// (`autoApprove`, 0491): on unless set off, read as the server does
+/// (required_document_auto_approve).
+bool autoApproveOf(Map<String, dynamic> v) {
+  final x = v['autoApprove'];
+  if (x is String) return !const {'false', '0', 'no', 'off'}.contains(x.trim().toLowerCase());
+  return jsBool(x, true);
+}
+
 /// Boolean option flags on a required document, in display order.
 const requiredDocOptions = [
   (key: 'requireStartDate', title: 'Start Date', desc: 'Partner enters the document start date'),
@@ -970,6 +979,7 @@ class RequiredDocForm {
     List<RegionSelection>? regions,
     Map<String, bool>? options,
     this.isTaxiPermit = false,
+    this.autoApprove = true,
     this.hasPhoto,
     this.readAs,
     this.vehicleAgeMin,
@@ -998,6 +1008,7 @@ class RequiredDocForm {
       regions: regions,
       options: {for (final o in requiredDocOptions) o.key: jsBool(v[o.key])},
       isTaxiPermit: jsBool(v['isTaxiPermit']),
+      autoApprove: autoApproveOf(v),
       hasPhoto: v['hasPhoto'] is bool ? v['hasPhoto'] as bool : null,
       readAs: v['readAs'] is String && '${v['readAs']}'.isNotEmpty ? v['readAs'] as String : null,
       vehicleAgeMin: vehicleDocMinAge(v),
@@ -1020,6 +1031,10 @@ class RequiredDocForm {
   List<RegionSelection> regions;
   Map<String, bool> options;
   bool isTaxiPermit;
+
+  /// Approved by itself once GET.eKYC / GET.ocr read it and it matches (0491);
+  /// off: an admin or approver approves it. On unless the admin turns it off.
+  bool autoApprove;
 
   /// "Has the person's photo" (0288); null until the admin sets it: on for
   /// licences, permits and IDs by name ([effectiveHasPhoto]).
@@ -1081,6 +1096,7 @@ ValuesResult buildRequiredDocValues({
     'regions': jsonEncode(form.regions.map((r) => r.toJson()).toList()),
     for (final o in requiredDocOptions) o.key: form.options[o.key] ?? false,
     'isTaxiPermit': form.isTaxiPermit,
+    'autoApprove': form.autoApprove,
     'hasPhoto': form.effectiveHasPhoto,
     'readAs': form.effectiveReadAs,
     // null clears the floor ("all ages"); Expo merges, so send it explicitly.

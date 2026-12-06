@@ -381,6 +381,7 @@ class _RequiredDocumentsScreenState extends ConsumerState<RequiredDocumentsScree
           const SizedBox(height: 4),
           Wrap(spacing: 4, runSpacing: 4, children: [
             Pill(summary, icon: summary == 'Global' ? Icons.public : Icons.place_outlined),
+            if (!autoApproveOf(v)) const Pill('Manual approval', icon: Icons.how_to_reg_outlined),
             if (minAge != null) Pill('Vehicles ≥ $minAge yrs', icon: Icons.directions_car_outlined),
             if (forTypes.isNotEmpty) Pill('Compulsory for ${forTypes.join(', ')}', icon: Icons.priority_high),
             for (final r in byAge.entries)
@@ -733,6 +734,16 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
               ),
               style: Theme.of(context).textTheme.bodySmall,
             ),
+          ),
+          SwitchListTile(
+            key: const ValueKey('required-doc-auto-approve'),
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Auto-approve after reading'),
+            subtitle: Text(f.autoApprove
+                ? 'Approved by itself once GET.eKYC or GET.ocr has read it and everything matches.'
+                : 'Read and checked, then waits for an admin or approver to approve it.'),
+            value: f.autoApprove,
+            onChanged: (x) => setState(() => f.autoApprove = x),
           ),
           const SectionLabel('Taxi Driver Permit', hint: 'For partner-teksi driver permit'),
           SwitchListTile(
