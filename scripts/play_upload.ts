@@ -32,7 +32,7 @@ import {
 
 const API = "https://androidpublisher.googleapis.com";
 const UPLOAD = `${API}/upload/androidpublisher/v3/applications`;
-const EDITS = `${API}/androidpublisher/v3/applications`;
+export const EDITS = `${API}/androidpublisher/v3/applications`;
 
 /** The scope that makes the token a Play token. */
 export const SCOPE = "https://www.googleapis.com/auth/androidpublisher";
@@ -278,7 +278,7 @@ export function messageOf(body: string): string {
   return body;
 }
 
-async function call(
+export async function call(
   url: string,
   token: string,
   init: RequestInit = {},

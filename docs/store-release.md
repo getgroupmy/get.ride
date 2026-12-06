@@ -70,9 +70,11 @@ run **Actions → iOS submit for review** (`ios-submit-review.yml`,
 `scripts/ci/asc_submit.ts`) with its build number. It waits until the build
 is in TestFlight, puts it on the App Store version for the `pubspec.yaml`
 version (starting one if the last is live), sets What's New and submits it.
-"Dry run" only says what it would do. **Play production**:
-the release rolls out once Play's review approves it. Either review takes
-hours to days.
+"Dry run" only says what it would do. **Play production**: after internal
+testing, run **Actions → Android promote** (`android-promote.yml`,
+`scripts/play_promote.ts`): it puts the same version code on production
+without a new build, and it rolls out once Play's review approves it.
+Either review takes hours to days.
 
 ## Setup
 
