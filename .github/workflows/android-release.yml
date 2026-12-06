@@ -60,7 +60,7 @@ concurrency:
 jobs:
   release:
     name: Build and upload
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, ARM64, m4pro]
     # The per-processor APKs are one more Gradle build than before.
     timeout-minutes: 75
     # contents: write to publish the APK as the android-latest release.
