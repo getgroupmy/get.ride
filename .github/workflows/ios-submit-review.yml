@@ -1,0 +1,78 @@
+# Submit an uploaded iOS build for App Store review.
+#
+# ios-release.yml uploads a build; it reaches TestFlight once Apple has
+# processed it. This takes that build to the App Store: it waits until the
+# build is processed, puts it on the App Store version for the version in
+# pubspec.yaml (starting one if the last is live), sets What's New, and
+# submits it for review (scripts/ci/asc_submit.ts). Apple's review is still
+# hours to days.
+#
+# Runs on Ubuntu with the same App Store Connect key as the upload
+# (APP_STORE_CONNECT_KEY_ID, _ISSUER_ID, _KEY_P8; see docs/store-release.md).
+# "Dry run" says what it would do and changes nothing.
+name: iOS submit for review
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number to submit (empty for the newest of the pubspec version)
+        type: string
+        required: false
+      whats_new:
+        description: What's New on the App Store (one line)
+        type: string
+        required: false
+      dry_run:
+        description: Only say what it would do
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-submit-review
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Check the App Store Connect key
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+        run: |
+          missing=""
+          [ -n "$KEY_ID" ] || missing="$missing APP_STORE_CONNECT_KEY_ID"
+          [ -n "$ISSUER" ] || missing="$missing APP_STORE_CONNECT_ISSUER_ID"
+          [ -n "$P8" ] || missing="$missing APP_STORE_CONNECT_KEY_P8"
+          if [ -n "$missing" ]; then
+            echo "Missing Actions secrets:$missing (docs/store-release.md)" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Submit
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          ASC_BUNDLE_ID: com.taxxee.teksi
+          ASC_BUILD: ${{ inputs.build }}
+          ASC_WHATS_NEW: ${{ inputs.whats_new }}
+          ASC_DRY_RUN: ${{ inputs.dry_run }}
+          ASC_WAIT_MINUTES: '60'
+        run: |
+          set -o pipefail
+          echo "### iOS submit for review" >> "$GITHUB_STEP_SUMMARY"
+          deno run --allow-read=pubspec.yaml --allow-env \
+            --allow-net=api.appstoreconnect.apple.com \
+            scripts/ci/asc_submit.ts 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
