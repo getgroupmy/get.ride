@@ -4,7 +4,11 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/doc_authenticity.dart';
 import '../../../core/doc_kinds.dart' show docKindAsk, ocrCaptureType;
+import '../../../data/doc_authenticity_repository.dart';
+import '../../../widgets/doc_authenticity_notice.dart';
+import '../catalogue/document_authenticity_screen.dart' show docAuthEvidenceNeedsLook, docAuthEvidenceStatus, showDocAuthEvidence;
 import '../../../widgets/doc_camera.dart' show docCameraProvider;
 import '../meterapp/pick_image.dart' show PhotoSource, choosePhotoSource;
 import '../../../core/photo_quality.dart' show PhotoQuality;
@@ -902,13 +906,37 @@ class PartnerDocsUploader extends ConsumerStatefulWidget {
 class _PartnerDocsUploaderState extends ConsumerState<PartnerDocsUploader> {
   late Future<List<Map<String, dynamic>>> _uploads = _load();
 
+  /// Staff: the authenticity evidence for these documents' files (0486), by URL.
+  Map<String, Map<String, dynamic>> _evidence = const {};
+
   Future<List<Map<String, dynamic>>> _load() async {
     final repo = ref.read(peopleRepositoryProvider);
     final vehicleId = widget.vehicleId;
     final rows =
         vehicleId == null ? await repo.providerDocuments(widget.partnerId) : await repo.vehicleDocuments(vehicleId);
     widget.onUploads?.call(latestUploadByDoc(rows));
+    if (widget.adminView) {
+      unawaited(_loadEvidence(rows));
+    } else {
+      // A new upload: its check starts again.
+      ref.invalidate(myDocAuthenticityProvider);
+    }
     return rows;
+  }
+
+  Future<void> _loadEvidence(List<Map<String, dynamic>> rows) async {
+    final files = [
+      for (final r in rows)
+        for (final k in const ['file_url', 'file_url_back', 'pending_file_url'])
+          if (r[k] is String && (r[k] as String).isNotEmpty) r[k] as String,
+    ];
+    if (files.isEmpty) return;
+    try {
+      final list = await ref.read(docAuthenticityRepositoryProvider).evidence(files: files, limit: 500);
+      if (mounted) setState(() => _evidence = {for (final e in list) '${e['file_url']}': e});
+    } catch (_) {
+      // Not staff, or not reachable: the cards show without it.
+    }
   }
 
   Future<void> _open(RequiredDoc d, Map<String, dynamic>? existing) async {
@@ -946,6 +974,10 @@ class _PartnerDocsUploaderState extends ConsumerState<PartnerDocsUploader> {
           if (snap.hasError) return Text(errorText(snap.error!));
           if (!snap.hasData) return const LoadingSkeleton(rows: 2, leading: false);
           final uploads = latestUploadByDoc(snap.data!);
+          // The uploader's own authenticity states (0486); empty in shadow mode.
+          final auth = widget.adminView
+              ? const <String, DocAuthCheck>{}
+              : docAuthByUrl(ref.watch(myDocAuthenticityProvider).value ?? const []);
           final p = uploadProgress(widget.docs, uploads);
           final now = widget.now ?? DateTime.now();
           final issues = widget.actionSummary ? partnerDocIssues(widget.docs, snap.data!, now: now) : const <DocIssue>[];
@@ -962,6 +994,13 @@ class _PartnerDocsUploaderState extends ConsumerState<PartnerDocsUploader> {
                 final status = u == null ? null : docDisplayStatus(u, now: now);
                 final opens = widget.renewalLock && u != null ? renewalOpensOn(u, now: now) : null;
                 final rejection = u == null ? null : docRejectionNote(u);
+                final files = [u?['file_url'], u?['file_url_back'], u?['pending_file_url']];
+                final authCheck = u == null ? null : docAuthFor(auth, files);
+                final shownAuth = authCheck != null && docAuthStatusLabel(authCheck.state) != null ? authCheck : null;
+                final flagged = [
+                  for (final f in files)
+                    if (_evidence[f] case final e? when docAuthEvidenceNeedsLook(e)) e,
+                ];
                 return Card(
                   child: ListTile(
                     leading: Icon(d.compulsory ? Icons.gpp_maybe_outlined : Icons.verified_user_outlined,
@@ -981,18 +1020,41 @@ class _PartnerDocsUploaderState extends ConsumerState<PartnerDocsUploader> {
                           padding: const EdgeInsets.only(top: 4),
                           child: Text(rejection, style: TextStyle(color: t.colorScheme.error)),
                         ),
+                      if (shownAuth != null) DocAuthStatusLine(check: shownAuth),
+                      // Staff: flagged as possibly edited; opens the evidence.
+                      for (final e in flagged)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: ActionChip(
+                            key: ValueKey('doc-auth-evidence-${e['id']}'),
+                            avatar: Icon(Icons.gpp_maybe_outlined, size: 16, color: t.colorScheme.error),
+                            label: Text(docAuthEvidenceStatus(e)),
+                            labelStyle: TextStyle(color: t.colorScheme.error, fontSize: 12),
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () async {
+                              await showDocAuthEvidence(context, ref, e);
+                              if (mounted) setState(() => _uploads = _load());
+                            },
+                          ),
+                        ),
                     ]),
                     isThreeLine: true,
-                    trailing: status == null
+                    trailing: shownAuth != null
+                        ? DocAuthChip(check: shownAuth)
+                        : status == null
                         ? Text(widget.enabled ? 'Tap to upload' : 'Not uploaded', style: t.textTheme.labelSmall)
                         : Chip(
                             label: Text(status),
                             labelStyle: TextStyle(color: docStatusColor(status), fontSize: 12),
                             visualDensity: VisualDensity.compact,
                           ),
-                    onTap: widget.enabled && opens == null
-                        ? () => _open(d, u)
-                        : (u?['file_url'] != null ? () => openStoredFile(context, '${u!['file_url']}') : null),
+                    onTap: shownAuth != null && shownAuth.state != DocAuthState.checking
+                        // What the check found, with Resubmit document right there.
+                        ? () => showDocAuthMessage(context, shownAuth,
+                            onResubmit: widget.enabled ? () => _open(d, u) : null)
+                        : widget.enabled && opens == null
+                            ? () => _open(d, u)
+                            : (u?['file_url'] != null ? () => openStoredFile(context, '${u!['file_url']}') : null),
                   ),
                 );
               }),

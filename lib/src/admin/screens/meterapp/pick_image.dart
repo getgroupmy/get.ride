@@ -119,6 +119,8 @@ Future<PickedImage> shrinkPickedDocImage(PickedImage photo, {ImageBytesJob? shri
     out = await (shrink ?? shrinkDocPhotoBytes)(photo.bytes);
   } catch (_) {}
   if (out == null) return photo;
+  // Kept for the authenticity check (0486), which looks at the photo as taken.
+  rememberDocOriginal(out, photo.bytes);
   return _picked(out, jpgName(photo.name));
 }
 

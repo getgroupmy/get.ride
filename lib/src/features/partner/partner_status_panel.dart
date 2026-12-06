@@ -14,6 +14,7 @@ import '../../data/partner_onboarding_repository.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
+import '../../widgets/doc_authenticity_notice.dart' show DocAuthToDoCard;
 import '../../widgets/page_style_host.dart';
 import 'changes_needed.dart';
 
@@ -117,6 +118,8 @@ class PartnerStatusPanel extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // A document that must be uploaded again (0486).
+              const DocAuthToDoCard(),
               Icon(_icon(v.kind), size: 48, color: danger ? t.colorScheme.error : t.colorScheme.outline),
               const SizedBox(height: 12),
               Text(v.title, style: t.textTheme.titleMedium, textAlign: TextAlign.center),

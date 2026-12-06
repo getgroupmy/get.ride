@@ -99,6 +99,7 @@ class _ApproverDialogState extends State<ApproverDialog> {
   late bool _verifyId = widget.current?['can_verify_id'] == true;
   late bool _manageVehicle = widget.current?['can_manage_vehicle'] == true;
   late bool _viewLocation = widget.current?['can_view_location'] == true;
+  late bool _overrideAuth = widget.current?['can_override_authenticity'] == true;
   late String _scope = _scopeLabels.containsKey(widget.current?['scope']) ? '${widget.current?['scope']}' : 'referral';
   late bool _useOwn = widget.current?['use_own_region'] != false;
   late bool _conflict = widget.current?['conflict_guard'] != false;
@@ -136,6 +137,7 @@ class _ApproverDialogState extends State<ApproverDialog> {
         'can_verify_id': _editProfile && _verifyId,
         'can_manage_vehicle': _manageVehicle,
         'can_view_location': _viewLocation,
+        'can_override_authenticity': _overrideAuth,
         'scope': _scope,
         'use_own_region': _useOwn,
         'conflict_guard': _conflict,
@@ -227,6 +229,16 @@ class _ApproverDialogState extends State<ApproverDialog> {
               subtitle: const Text('A live map of where their team is now — God View, limited to the people they cover.'),
               value: _viewLocation,
               onChanged: (v) => setState(() => _viewLocation = v),
+            ),
+            SwitchListTile(
+              key: const ValueKey('approver-override-authenticity'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Override authenticity'),
+              subtitle: const Text(
+                  'Clear a document flagged as possibly edited, with a written reason (audited). Only for people '
+                  'they cover, never their own.'),
+              value: _overrideAuth,
+              onChanged: (v) => setState(() => _overrideAuth = v),
             ),
             if (_delete)
               SwitchListTile(

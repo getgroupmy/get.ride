@@ -436,7 +436,9 @@ begin
                 and (k.claimed_until is null or k.claimed_until < now()))
      or exists (select 1 from public.document_authenticity_checks k
                  where k.original_path is not null and k.original_deleted_at is null
-                   and k.release_original_at is not null and k.status not in ('checking', 'retry_pending')) then
+                   and k.status not in ('checking', 'retry_pending')
+                   and (k.release_original_at is not null
+                        or (k.subject is null and k.created_at < now() - interval '7 days'))) then
     return public.document_authenticity_kick();
   end if;
   return false;
@@ -984,8 +986,11 @@ set search_path = ''
 as $$
   select k.id, k.original_path from public.document_authenticity_checks k
    where k.original_path is not null and k.original_deleted_at is null
-     and k.release_original_at is not null and k.status not in ('checking', 'retry_pending')
-   order by k.release_original_at
+     and k.status not in ('checking', 'retry_pending')
+     and (k.release_original_at is not null
+          -- an upload never saved into a document (the person gave up): a week
+          or (k.subject is null and k.created_at < now() - interval '7 days'))
+   order by k.release_original_at nulls last
    limit least(greatest(coalesce(p_limit, 50), 1), 200);
 $$;
 revoke execute on function public.document_authenticity_originals_due(integer) from public, anon, authenticated;
@@ -1111,14 +1116,20 @@ revoke execute on function public.document_authenticity_user_reason(public.docum
 
 -- The uploader's own files. Empty while not enforcing (shadow mode shows nothing).
 create or replace function public.document_authenticity_mine()
-returns table (id uuid, file_url text, subject text, subject_id text, part text, state text, reason text,
-               flags integer)
+returns table (id uuid, file_url text, subject text, subject_id text, part text, doc_name text, vehicle_id text,
+               state text, reason text, flags integer)
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select k.id, k.file_url, k.subject, k.subject_id, k.part, public.document_authenticity_user_state(k),
+  select k.id, k.file_url, k.subject, k.subject_id, k.part, k.doc_name,
+         case k.subject
+           when 'vehicle' then k.subject_id
+           when 'vehicle_documents' then (select d.vehicle_id::text from public.vehicle_documents d
+                                           where d.id::text = k.subject_id)
+         end,
+         public.document_authenticity_user_state(k),
          public.document_authenticity_user_reason(k), public.document_authenticity_flags(k)
     from public.document_authenticity_checks k
    where auth.uid() is not null and k.owner_id = auth.uid() and public.document_authenticity_enforced()

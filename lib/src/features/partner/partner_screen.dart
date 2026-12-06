@@ -23,6 +23,7 @@ import '../../core/partner_doc_check.dart';
 import '../../core/partner_queue.dart';
 import '../../core/premium_plus.dart' show plusPriorityFirst, premiumRefusalReason;
 import '../../widgets/app_notice.dart' show showAppNotice;
+import '../../widgets/doc_authenticity_notice.dart' show DocAuthToDoCard;
 import '../../core/request_alert.dart';
 import '../../core/taxi_meter.dart';
 import '../../data/destination_store.dart';
@@ -1385,6 +1386,9 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                         ),
                       ),
                     ),
+                    // A document that must be uploaded again (0486), under the
+                    // switch: the first item is the sheet's peek row.
+                    const DocAuthToDoCard(),
                     // myGiG today against the daily limit, and the pass (0329).
                     if (partnerCanDrive(p)) MygigTodayLine(lat: _me?.latitude, lng: _me?.longitude),
                     // A driver asking this partner to take over their trip (0199).
