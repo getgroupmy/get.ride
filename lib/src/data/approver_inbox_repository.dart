@@ -1288,6 +1288,13 @@ class ApproverInboxRepository {
     return r == null ? null : DocDetail.fromJson(Map<String, dynamic>.from(r as Map));
   }
 
+  /// What was read off a covered member's document and what they typed
+  /// (0492): {read, entered}. Null when out of scope.
+  Future<Map<String, dynamic>?> documentEntered(String source, String id) async {
+    final r = await _db.rpc('approver_document_entered', params: {'p_source': source, 'p_id': id});
+    return r is Map ? Map<String, dynamic>.from(r) : null;
+  }
+
   /// A covered member's vehicles (migration 0364): the ones registered under
   /// them and the ones they're assigned to use. Null when out of scope.
   Future<MemberVehicles?> memberVehicles(String memberId) async {
@@ -1715,6 +1722,18 @@ final approverDocumentDetailProvider =
   if (ref.watch(currentUserIdProvider) == null) return null;
   try {
     return await ref.watch(approverInboxRepositoryProvider).documentDetail(key.source, key.id);
+  } catch (_) {
+    return null;
+  }
+});
+
+/// What was read and what the partner typed on a document approved by hand
+/// (0492), keyed by (source, id). Null on error, out of scope, or nothing typed.
+final approverDocumentEnteredProvider =
+    FutureProvider.autoDispose.family<Map<String, dynamic>?, ({String source, String id})>((ref, key) async {
+  if (ref.watch(currentUserIdProvider) == null || (key.source != 'partner' && key.source != 'vehicle')) return null;
+  try {
+    return await ref.watch(approverInboxRepositoryProvider).documentEntered(key.source, key.id);
   } catch (_) {
     return null;
   }

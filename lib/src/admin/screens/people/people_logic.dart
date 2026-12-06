@@ -720,6 +720,7 @@ class DocFlags {
     this.isTaxiPermit = false,
     this.hasPhoto = false,
     this.readAs,
+    this.autoApprove = true,
   });
 
   factory DocFlags.fromValues(Map<String, dynamic> v) => DocFlags(
@@ -733,6 +734,7 @@ class DocFlags {
         isTaxiPermit: _truthy(v['isTaxiPermit'], false),
         hasPhoto: requiredDocHasPhoto(v),
         readAs: docKindFor(v),
+        autoApprove: requiredDocAutoApprove(v),
       );
 
   final bool requireStartDate, requireExpiryDate, requireDocumentNumber, requireInsuranceProvider, isPwd,
@@ -749,6 +751,20 @@ class DocFlags {
   /// What the document is read as (document reading, part 2): every field
   /// printed on it is asked of the AI check. Null: the number and dates only.
   final DocKind? readAs;
+
+  /// "Auto-approve after reading" (0491): approved by itself once read and
+  /// matching, the details read only; off, the partner can correct what was
+  /// read and an admin or approver approves it (0492).
+  final bool autoApprove;
+}
+
+/// Whether a Required Document is approved by itself after reading (0491):
+/// on unless set off, as the server's required_document_auto_approve.
+bool requiredDocAutoApprove(Map<String, dynamic> v) {
+  final x = v['autoApprove'];
+  if (x == null) return true;
+  if (x is bool) return x;
+  return !const {'false', '0', 'no', 'off', ''}.contains('$x'.trim().toLowerCase());
 }
 
 /// Names that carry the holder's photo: licences, permits, IDs (0288).
@@ -834,16 +850,45 @@ List<String> docTypeIdsNamed(Iterable<({String id, Map<String, dynamic> values})
   ];
 }
 
+/// The admin's "compulsory from this vehicle age" rules (`compulsoryFromAge`,
+/// a JSON object or map of Partner Service type → whole years, 0 for any
+/// age): the document is compulsory for partners of that type once the
+/// vehicle is that many years old or older (age = this year − year of
+/// manufacture), and optional, as set, otherwise.
+Map<String, int> compulsoryFromAge(Map<String, dynamic> values) {
+  var raw = values['compulsoryFromAge'];
+  if (raw is String) {
+    try {
+      raw = raw.trim().isEmpty ? null : jsonDecode(raw);
+    } catch (_) {
+      raw = null;
+    }
+  }
+  if (raw is! Map) return const {};
+  return {
+    for (final e in raw.entries)
+      if ('${e.key}'.trim().isNotEmpty)
+        if ((e.value is num ? (e.value as num).toInt() : int.tryParse('${e.value}'.trim())) case final n? when n >= 0)
+          '${e.key}'.trim(): n,
+  };
+}
+
 /// Resolves the required documents that apply (Expo `RequiredDocsChecklist` /
 /// `RequiredDocsUploader`, which share these rules). [docTypeIds] null (or
 /// containing `__ALL__`) means no doc-type filter; [partnerTypeNames] null
 /// means docs tagged by partner type are all shown, as on the admin screens.
+///
+/// [vehicleYear] (year of manufacture) decides the "compulsory from this
+/// vehicle age" rules ([compulsoryFromAge]); null applies them (the car's age
+/// is not known yet, so a compliance document is never quietly dropped).
 List<RequiredDoc> resolveRequiredDocs(
   Iterable<({String id, Map<String, dynamic> values})> entries, {
   List<String>? docTypeIds,
   List<String>? partnerTypeNames,
   List<String> countries = const [],
   List<({String country, String state})> states = const [],
+  int? vehicleYear,
+  DateTime? now,
 }) {
   final allowedTypes = docTypeIds == null || docTypeIds.isEmpty || docTypeIds.contains(allToken)
       ? null
@@ -882,8 +927,13 @@ List<RequiredDoc> resolveRequiredDocs(
     final flags = DocFlags.fromValues(v);
     // Compulsory for partners with one of these Partner Service types,
     // whatever the region setting says (optional for everyone else).
+    final age = vehicleYear == null ? null : (now ?? DateTime.now()).year - vehicleYear;
     final forced = allowedPartnerTypes != null &&
-        parseStringList(v['compulsoryPartnerTypes']).map((x) => x.trim().toLowerCase()).any(allowedPartnerTypes.contains);
+        (parseStringList(v['compulsoryPartnerTypes']).map((x) => x.trim().toLowerCase()).any(allowedPartnerTypes.contains) ||
+            // Compulsory for a type once the vehicle is old enough (a Puspakom
+            // inspection: eHailing from 4 years, Teksi from new).
+            compulsoryFromAge(v).entries.any((r) =>
+                allowedPartnerTypes.contains(r.key.toLowerCase()) && (age == null || age >= r.value)));
     RequiredDoc doc(bool compulsory, String scope, List<String> labels) => RequiredDoc(
         id: e.id,
         name: name,
@@ -935,6 +985,15 @@ Map<String, Map<String, dynamic>> latestUploadByDoc(Iterable<Map<String, dynamic
   return (uploaded: uploaded, compulsoryLeft: (compulsory - uploaded).clamp(0, compulsory));
 }
 
+/// The photos a document upload needs: the front, and the back when it has
+/// one (a PDF is a single file). All a partner gives (0487): the details are
+/// read off the document.
+String? validateDocImages(DocFlags f, {required bool hasFront, required bool hasBack, required bool frontIsPdf}) {
+  if (!hasFront) return 'Please upload the document image first.';
+  if (f.requireFrontBack && !frontIsPdf && !hasBack) return 'Please upload the back of the document.';
+  return null;
+}
+
 /// Fields a document upload must collect, and whether they are filled
 /// (Expo `DocumentUploadModal` steps).
 String? validateDocUpload(
@@ -947,8 +1006,8 @@ String? validateDocUpload(
   required String expiryDate,
   required String? insuranceProviderId,
 }) {
-  if (!hasFront) return 'Please upload the document image first.';
-  if (f.requireFrontBack && !frontIsPdf && !hasBack) return 'Please upload the back of the document.';
+  final images = validateDocImages(f, hasFront: hasFront, hasBack: hasBack, frontIsPdf: frontIsPdf);
+  if (images != null) return images;
   if (f.requireDocumentNumber && documentNumber.trim().isEmpty) return 'Please enter the document number.';
   if (f.requireStartDate && !isValidIsoDate(startDate)) return 'Please enter a valid start date.';
   if (f.requireExpiryDate && !isValidIsoDate(expiryDate)) return 'Please enter a valid expiry date.';

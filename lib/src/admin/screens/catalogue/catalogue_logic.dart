@@ -17,6 +17,7 @@ import '../../../core/service_tree.dart';
 import '../../../core/vehicle_onboarding.dart' show vehicleDocMinAge;
 import '../../admin_settings_models.dart';
 import '../people/people_logic.dart' show defaultDocHasPhoto;
+import '../people/people_logic.dart' as people show compulsoryFromAge, requiredDocAutoApprove;
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -936,6 +937,11 @@ String regionSummary(Map<String, dynamic> v) {
   return '${list.length} region${list.length == 1 ? '' : 's'}';
 }
 
+/// Whether a Required Document is approved by itself after it is read
+/// (`autoApprove`, 0491): on unless set off, read as the server does
+/// (required_document_auto_approve).
+bool autoApproveOf(Map<String, dynamic> v) => people.requiredDocAutoApprove(v);
+
 /// Boolean option flags on a required document, in display order.
 const requiredDocOptions = [
   (key: 'requireStartDate', title: 'Start Date', desc: 'Partner enters the document start date'),
@@ -969,10 +975,13 @@ class RequiredDocForm {
     List<RegionSelection>? regions,
     Map<String, bool>? options,
     this.isTaxiPermit = false,
+    this.autoApprove = true,
     this.hasPhoto,
     this.readAs,
     this.vehicleAgeMin,
-  })  : docTypes = docTypes ?? [],
+    Map<String, int>? compulsoryFromAge,
+  })  : compulsoryFromAge = compulsoryFromAge ?? {},
+        docTypes = docTypes ?? [],
         partnerTypes = partnerTypes ?? [],
         compulsoryPartnerTypes = compulsoryPartnerTypes ?? [],
         regions = regions ?? [],
@@ -995,9 +1004,11 @@ class RequiredDocForm {
       regions: regions,
       options: {for (final o in requiredDocOptions) o.key: jsBool(v[o.key])},
       isTaxiPermit: jsBool(v['isTaxiPermit']),
+      autoApprove: autoApproveOf(v),
       hasPhoto: v['hasPhoto'] is bool ? v['hasPhoto'] as bool : null,
       readAs: v['readAs'] is String && '${v['readAs']}'.isNotEmpty ? v['readAs'] as String : null,
       vehicleAgeMin: vehicleDocMinAge(v),
+      compulsoryFromAge: Map.of(people.compulsoryFromAge(v)),
     );
   }
 
@@ -1017,6 +1028,10 @@ class RequiredDocForm {
   Map<String, bool> options;
   bool isTaxiPermit;
 
+  /// Approved by itself once GET.eKYC / GET.ocr read it and it matches (0491);
+  /// off: an admin or approver approves it. On unless the admin turns it off.
+  bool autoApprove;
+
   /// "Has the person's photo" (0288); null until the admin sets it: on for
   /// licences, permits and IDs by name ([effectiveHasPhoto]).
   bool? hasPhoto;
@@ -1034,6 +1049,11 @@ class RequiredDocForm {
   /// all ages. Only meaningful on a Vehicle document; the car's age is
   /// `currentYear - year of manufacture`.
   int? vehicleAgeMin;
+
+  /// Compulsory for a Partner Service type once the vehicle is this many
+  /// years old or older (0: any age), and optional, as set, otherwise. Only
+  /// on a Vehicle document; e.g. a Puspakom inspection: eHailing 4, Teksi 0.
+  Map<String, int> compulsoryFromAge;
 
   void toggleRegion(RegionSelection r) {
     regions = regions.any((x) => x.key == r.key)
@@ -1072,10 +1092,15 @@ ValuesResult buildRequiredDocValues({
     'regions': jsonEncode(form.regions.map((r) => r.toJson()).toList()),
     for (final o in requiredDocOptions) o.key: form.options[o.key] ?? false,
     'isTaxiPermit': form.isTaxiPermit,
+    'autoApprove': form.autoApprove,
     'hasPhoto': form.effectiveHasPhoto,
     'readAs': form.effectiveReadAs,
     // null clears the floor ("all ages"); Expo merges, so send it explicitly.
     'vehicleAgeMin': (form.vehicleAgeMin != null && form.vehicleAgeMin! > 0) ? form.vehicleAgeMin : null,
+    'compulsoryFromAge': jsonEncode({
+      for (final e in form.compulsoryFromAge.entries)
+        if (e.value >= 0) e.key: e.value,
+    }),
   };
   // Expo merges onto the existing values so unknown keys survive.
   return (values: {...?editing?.values, ...values}, error: null);

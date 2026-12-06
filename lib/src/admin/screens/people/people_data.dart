@@ -325,6 +325,35 @@ class PeopleRepository {
     }
   }
 
+  /// "Something's wrong" with what was read off a partner's own document
+  /// (0487): the lines that are wrong with what each should be, and a note.
+  /// The document stays as it is; a ticket opens for the team. Returns the
+  /// ticket's number.
+  Future<int?> reportDocumentRead({
+    required String table,
+    required String id,
+    required List<({String field, String? correct})> fixes,
+    String? note,
+  }) async {
+    final res = await _db.rpc('document_read_report', params: {
+      'p_table': table,
+      'p_id': id,
+      'p_fields': [for (final f in fixes) {'field': f.field, 'correct': f.correct}],
+      'p_note': note,
+    });
+    return res is Map ? (res['ticket_number'] as num?)?.toInt() : null;
+  }
+
+  /// A partner's corrections to what was read off a document approved by
+  /// hand (0492): kept apart from the reading for the reviewer.
+  Future<void> savePartnerDocDetails({
+    required String table,
+    required String id,
+    required Map<String, String?> fields,
+  }) async {
+    await _db.rpc('document_partner_details', params: {'p_table': table, 'p_id': id, 'p_fields': fields});
+  }
+
   // ---- Storage -------------------------------------------------------------
 
   /// Uploads [file] (and, for a document image, its list thumbnail beside

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/doc_auto_check.dart' show autoApproveRuleText;
 import '../../../core/doc_kinds.dart' show docKindById, docKinds;
 import '../../../core/vehicle_onboarding.dart' show vehicleDocMinAge, vehicleDocTypeIds;
+import '../people/people_logic.dart' show compulsoryFromAge;
 import '../../../widgets/busy.dart';
 import '../../../widgets/common.dart';
 import '../../../widgets/search_select.dart';
@@ -361,6 +362,7 @@ class _RequiredDocumentsScreenState extends ConsumerState<RequiredDocumentsScree
     final summary = regionSummary(v);
     final forTypes = parseLooseList(v['compulsoryPartnerTypes']);
     final minAge = vehicleDocMinAge(v);
+    final byAge = compulsoryFromAge(v);
     Iterable<Widget> tags(List<String> l) => [
           for (final t in l.take(5)) Pill(t),
           if (l.length > 5) Pill('+${l.length - 5}'),
@@ -379,8 +381,12 @@ class _RequiredDocumentsScreenState extends ConsumerState<RequiredDocumentsScree
           const SizedBox(height: 4),
           Wrap(spacing: 4, runSpacing: 4, children: [
             Pill(summary, icon: summary == 'Global' ? Icons.public : Icons.place_outlined),
+            if (!autoApproveOf(v)) const Pill('Manual approval', icon: Icons.how_to_reg_outlined),
             if (minAge != null) Pill('Vehicles ≥ $minAge yrs', icon: Icons.directions_car_outlined),
             if (forTypes.isNotEmpty) Pill('Compulsory for ${forTypes.join(', ')}', icon: Icons.priority_high),
+            for (final r in byAge.entries)
+              Pill(r.value == 0 ? 'Compulsory for ${r.key}' : 'Compulsory for ${r.key} from ${r.value} yrs',
+                  icon: Icons.priority_high),
             ...tags(types),
             ...tags(partnerLabels),
           ]),
@@ -422,6 +428,17 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
   late final _desc = TextEditingController(text: f.description);
   late final _vehicleAge = TextEditingController(text: f.vehicleAgeMin?.toString() ?? '');
   late bool _vehicleAgeLimited = f.vehicleAgeMin != null;
+
+  /// "Compulsory from vehicle age" per Partner Service type: empty for none.
+  late final Map<String, TextEditingController> _ageFor = {
+    for (final n in widget.partnerTypes)
+      n: TextEditingController(
+          text: f.compulsoryFromAge.entries
+              .where((e) => e.key.toLowerCase() == n.toLowerCase())
+              .map((e) => '${e.value}')
+              .firstOrNull ??
+              ''),
+  };
   late final Set<String> _vehicleTypeIds =
       vehicleDocTypeIds(widget.docTypes.map((d) => (id: d.id, values: d.values)));
   String _regionFilter = '';
@@ -436,6 +453,9 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
     _name.dispose();
     _desc.dispose();
     _vehicleAge.dispose();
+    for (final c in _ageFor.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -452,6 +472,24 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
     } else {
       f.vehicleAgeMin = null;
     }
+    final byAge = <String, int>{};
+    if (_isVehicleDoc) {
+      for (final e in _ageFor.entries) {
+        final t = e.value.text.trim();
+        if (t.isEmpty) continue;
+        final years = int.tryParse(t);
+        if (years == null || years < 0) {
+          return setState(() => _error = 'Enter the vehicle age for ${e.key} in whole years (0 for any age), or leave it empty.');
+        }
+        byAge[e.key] = years;
+      }
+    }
+    // Rules for types no longer listed stay as they were.
+    f.compulsoryFromAge = {
+      for (final e in f.compulsoryFromAge.entries)
+        if (!_ageFor.keys.any((n) => n.toLowerCase() == e.key.toLowerCase())) e.key: e.value,
+      ...byAge,
+    };
     final r = buildRequiredDocValues(entries: widget.entries, editing: widget.entry, form: f);
     if (r.error != null) return setState(() => _error = r.error);
     Navigator.pop(context, r.values);
@@ -632,6 +670,28 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
                 ),
               ),
           ],
+          if (_isVehicleDoc && widget.partnerTypes.isNotEmpty) ...[
+            const SectionLabel('Compulsory from vehicle age',
+                hint: 'Compulsory for a Partner Service type once the vehicle is this many years old '
+                    '(0 = any age); optional for the others. Leave empty for none'),
+            for (final n in widget.partnerTypes)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(children: [
+                  Expanded(child: Text(n)),
+                  SizedBox(
+                    width: 120,
+                    child: TextField(
+                      key: ValueKey('required-doc-age-$n'),
+                      controller: _ageFor[n],
+                      enabled: widget.canEdit,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(isDense: true, suffixText: 'yrs', hintText: '—'),
+                    ),
+                  ),
+                ]),
+              ),
+          ],
           const SectionLabel('Upload Requirements', hint: 'Fields partners must fill at every upload'),
           for (final o in requiredDocOptions)
             SwitchListTile(
@@ -674,6 +734,16 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
               ),
               style: Theme.of(context).textTheme.bodySmall,
             ),
+          ),
+          SwitchListTile(
+            key: const ValueKey('required-doc-auto-approve'),
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Auto-approve after reading'),
+            subtitle: Text(f.autoApprove
+                ? 'Approved by itself once GET.eKYC or GET.ocr has read it and everything matches.'
+                : 'Read and checked, then waits for an admin or approver to approve it.'),
+            value: f.autoApprove,
+            onChanged: (x) => setState(() => f.autoApprove = x),
           ),
           const SectionLabel('Taxi Driver Permit', hint: 'For partner-teksi driver permit'),
           SwitchListTile(

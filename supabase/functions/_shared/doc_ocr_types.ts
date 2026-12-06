@@ -204,13 +204,34 @@ export function ocrKindOf(docName: string, fieldKeys: string[]): OcrKind | null 
   return null;
 }
 
+/** A PSV or GDL (vocational) licence asked for on its own, not a driving
+ *  licence that may also carry one. */
+export function isVocationalDoc(docName: string): boolean {
+  return /\bpsv\b|vocational|vokasional|\bgdl\b/i.test(docName) && !/driving|memandu|\bcdl\b/i.test(docName);
+}
+
+/** The vocational classes a vocational licence asked for must carry: PSV,
+ *  GDL, or either when its name says neither. */
+export function vocationalTypesWanted(docName: string): string[] {
+  const t = [/\bpsv\b/i.test(docName) ? "PSV" : null, /\bgdl\b/i.test(docName) ? "GDL" : null]
+    .filter((x): x is string => x != null);
+  return t.length ? t : ["PSV", "GDL"];
+}
+
+/** Whether any of [texts] names one of the [wanted] vocational classes
+ *  ("PSV D", "GDL E", "PSV(E)…"). */
+export function namesVocationalClass(texts: unknown[], wanted: string[]): boolean {
+  const re = new RegExp(`\\b(${wanted.join("|")})\\b`, "i");
+  return texts.some((t) => typeof t === "string" && re.test(t));
+}
+
 /** The GET.ocr type for [kind]; a PSV licence is GET.ocr's vocational licence. */
 export function ocrTypeFor(kind: OcrKind, docName: string, fieldKeys: string[] = []): OcrType {
   switch (kind) {
     case "grant":
       return "vehicle_registration";
     case "licence": {
-      const psvOnly = /\bpsv\b|vocational|vokasional|\bgdl\b/i.test(docName) && !/driving|memandu|\bcdl\b/i.test(docName);
+      const psvOnly = isVocationalDoc(docName);
       return psvOnly || (fieldKeys.includes("psvClass") && !fieldKeys.includes("classes"))
         ? "vocational_licence"
         : "driving_licence";
@@ -266,7 +287,12 @@ function kindFields(type: OcrType, f: Record<string, unknown>): { common: Common
       };
     case "vocational_licence":
       return {
-        common: { startDate: s(f.issue_date), expiryDate: s(f.expiry_date) },
+        // Its number is printed on the front or the back, by who issued it.
+        common: {
+          documentNumber: s(f.licence_number) ?? s(f.document_number),
+          startDate: s(f.issue_date),
+          expiryDate: s(f.expiry_date),
+        },
         fields: {
           fullName: s(f.holder_name), idNumber: s(f.id_number), licenceType: s(f.licence_types),
           psvClass: s(f.classes), validFrom: s(f.issue_date), psvValidTo: s(f.expiry_date),
@@ -279,7 +305,7 @@ function kindFields(type: OcrType, f: Record<string, unknown>): { common: Common
         fields: {
           plate: s(f.plate_number), validFrom: s(f.period_start), validTo: s(f.expiry_date),
           serial: s(f.serial_number), classOfUse: s(f.usage_class), engineCc: s(f.engine_capacity_cc),
-          fee: s(f.amount), owner: s(f.owner_name),
+          fee: s(f.amount), owner: s(f.owner_name), ownerId: s(f.owner_id_number) ?? s(f.id_number),
         },
       };
     case "motor_insurance":

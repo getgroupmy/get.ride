@@ -51,8 +51,9 @@ export interface AutoCheckSource {
   expiry_date: string | null;
   /** The vehicle a vehicle paper belongs to. */
   vehicle: { plate: string | null; owner_name: string | null; owner_ids: string[] } | null;
-  /** The partner's ID and passport numbers and names as GET.ride knows them. */
-  person: { ids: string[]; names: string[] };
+  /** The partner's ID and passport numbers and names as GET.ride knows them,
+   *  and the plates of the vehicles they own or are assigned to (0490). */
+  person: { ids: string[]; names: string[]; plates?: string[] };
   /** Admin › Settings › Document reading › Auto-approve. */
   on: boolean;
 }
@@ -69,6 +70,9 @@ export interface AutoCheck {
     names: string[];
     expiry: string | null;
     number: string | null;
+    /** The start date and the insurer, filled in on the document when left empty. */
+    start?: string | null;
+    insurer?: string | null;
   };
 }
 
@@ -109,7 +113,9 @@ const ask = (key: string, label: string): PermitFieldAsk => ({ key, label, label
 const PLATE = ask("plate", "Vehicle registration (plate) number");
 const ASKS: Record<OcrKind, PermitFieldAsk[]> = {
   grant: [PLATE, ask("ownerName", "Registered owner's name"), ask("ownerId", "Registered owner's ID / IC number")],
-  roadtax: [PLATE, ask("owner", "Owner's name")],
+  // The paper LKM names the owner; the MyJPJ digital LKM prints the owner's
+  // IC number (after the VEL code) and no name.
+  roadtax: [PLATE, ask("owner", "Owner's name"), ask("ownerId", "Registered owner's ID / IC number")],
   cover: [PLATE, ask("insuredName", "Insured person's name"), ask("insuredId", "Insured person's ID / IC number")],
   evp: [PLATE, ask("holderName", "Permit holder's name"), ask("holderId", "Permit holder's ID / IC number")],
   puspakom: [PLATE],
@@ -127,11 +133,19 @@ export function autoCheckAsks(kind: OcrKind | null, table: DocTable): PermitFiel
     : [ask("fullName", "Holder's full name"), ask("idNumber", "Holder's ID, IC or passport number")];
 }
 
+/** The taxi driver card (Kad Pemandu): the Required Document marked as the taxi permit. */
+export function isTaxiPermitDoc(src: AutoCheckSource): boolean {
+  return src.values?.isTaxiPermit === true || src.values?.isTaxiPermit === "true";
+}
+
 export function autoCheckContext(src: AutoCheckSource, kind: OcrKind | null): DocumentAiContext {
+  const taxi = isTaxiPermitDoc(src);
+  const asks = autoCheckAsks(kind, src.table);
   return {
     docName: (src.doc_name ?? "Document").slice(0, 120),
-    isTaxiPermit: src.values?.isTaxiPermit === true || src.values?.isTaxiPermit === "true",
-    permitFields: autoCheckAsks(kind, src.table),
+    isTaxiPermit: taxi,
+    // The card names the vehicle driven as a taxi (No. Kenderaan).
+    permitFields: taxi && !asks.some((a) => a.key === "plate") ? [...asks, PLATE] : asks,
   };
 }
 
@@ -182,7 +196,7 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
   const holderNames = [pf.fullName, pf.holderName, pf.insuredName, pf.ownerName, pf.holder, tp?.name].map(str)
     .filter((v): v is string => !!v);
   const number = str(result?.extracted.documentNumber);
-  const expiry = str(result?.extracted.expiryDate);
+  const expiry = str(result?.extracted.expiryDate) ?? str(tp?.validityTo);
   const isVehicle = src.table === "vehicle_documents";
   const out = (ok: boolean): AutoCheck => ({
     ok,
@@ -194,6 +208,8 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
       names: [...new Set(isVehicle ? ownerNames : holderNames)],
       expiry,
       number,
+      start: str(result?.extracted.startDate),
+      insurer: str(result?.extracted.insuranceProviderName),
     },
   });
 
@@ -238,6 +254,13 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
     if (holderNames.length && src.person.names.length &&
       !holderNames.some((n) => src.person.names.some((m) => sameName(n, m)))) {
       reasons.push("name_differs");
+    }
+    // A Kad Pemandu names the vehicle driven as a taxi: one the partner owns
+    // or is assigned to (a second driver drives someone else's taxi).
+    if (isTaxiPermitDoc(src)) {
+      const plates = (src.person.plates ?? []).map(normCode).filter(Boolean);
+      if (!plate) reasons.push("no_plate_read");
+      else if (!plates.includes(normCode(plate))) reasons.push("plate_not_yours");
     }
   }
   return out(reasons.length === 0);
