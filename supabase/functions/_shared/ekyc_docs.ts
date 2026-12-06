@@ -10,7 +10,7 @@ import {
   type DocumentAiVerificationResult,
   type InlineImage,
 } from "./doc_ai.ts";
-import type { OcrKind } from "./doc_ocr_types.ts";
+import { isVocationalDoc, namesVocationalClass, type OcrKind, vocationalTypesWanted } from "./doc_ocr_types.ts";
 import type { FaceServer } from "./face_server.ts";
 
 /** GET.eKYC reads one document at a time, so allow it a while. */
@@ -21,7 +21,9 @@ export type DocCheckResult = DocumentAiVerificationResult & { engine: DocEngine 
 
 /** GET.eKYC's document_type for a GET.ride document (its /guide/meta list), or
  *  "auto" to let it tell. A PSV or GDL licence is read as a driving licence:
- *  GET.eKYC reads its vocational classes there. */
+ *  GET.eKYC has no type of its own for it and reads its vocational classes
+ *  there, so a plain driving licence "matches" too. [verdictFromEkyc] asks for
+ *  the vocational class itself. */
 export function ekycDocTypeFor(kind: OcrKind | null, docName: string, isTaxiPermit = false): string {
   if (isTaxiPermit || /taxi permit|permit teksi/i.test(docName)) return "taxi_permit";
   if (/medical|perubatan|jpjl8a/i.test(docName)) return "medical_report";
@@ -166,15 +168,25 @@ function pick(fields: Record<string, unknown>, ...keys: string[]): string | null
  * field the check asks for), so applyOcrFields puts them in place. Null when
  * nothing was read.
  */
-export function ekycCheckFields(answer: EkycDocAnswer, askedKeys: string[]): Record<string, unknown> | null {
+export function ekycCheckFields(
+  answer: EkycDocAnswer,
+  askedKeys: string[],
+  vocational = false,
+): Record<string, unknown> | null {
   const f = answer.fields;
   const out: Record<string, unknown> = {};
   const put = (k: string, v: string | null) => {
     if (v != null) out[k] = v;
   };
-  put("documentNumber", pick(f, "document_number", "number", "permit_number", "policy_number", "certificate_number", "licence_number"));
+  put("documentNumber", pick(f, ...EKYC_NUMBER_KEYS));
   put("startDate", pick(f, "start_date", "valid_from", "issue_date"));
-  put("expiryDate", pick(f, "expiry_date", "valid_to", "valid_until"));
+  // A vocational licence's expiry is its PSV / GDL validity.
+  put(
+    "expiryDate",
+    vocational
+      ? pick(f, "vocational_expiry_date", "psv_expiry_date", "gdl_expiry_date", "expiry_date", "valid_to", "valid_until")
+      : pick(f, "expiry_date", "valid_to", "valid_until"),
+  );
   put("insuranceProviderName", pick(f, "insurer", "insurance_company", "insurer_name"));
   put("issuanceCountry", answer.country);
   for (const key of askedKeys) {
@@ -183,6 +195,55 @@ export function ekycCheckFields(answer: EkycDocAnswer, askedKeys: string[]): Rec
   if (Object.keys(out).length === 0 || (Object.keys(out).length === 1 && out.issuanceCountry)) return null;
   if (answer.name) [out.documentType, out.documentName] = [answer.name, answer.name];
   return out;
+}
+
+/** Where GET.eKYC may put a document's own number. */
+export const EKYC_NUMBER_KEYS = [
+  "document_number",
+  "number",
+  "permit_number",
+  "policy_number",
+  "certificate_number",
+  "licence_number",
+];
+
+/** The document number GET.eKYC read off one side alone (the back of a
+ *  licence), or null. */
+export function ekycNumberFrom(status: number, body: unknown): string | null {
+  if (status < 200 || status >= 300 || !body || typeof body !== "object") return null;
+  const f = (body as Record<string, unknown>).fields;
+  if (!f || typeof f !== "object" || Array.isArray(f)) return null;
+  return pick(f as Record<string, unknown>, ...EKYC_NUMBER_KEYS);
+}
+
+/**
+ * A driving licence read side by side: everything from the front, the
+ * document number from the back. A Malaysian licence prints its number on
+ * the back only, so without one read there it has none (a number off the
+ * front is another one); elsewhere the front's number stays.
+ */
+export function withBackNumber(answer: EkycDocAnswer, backNumber: string | null): EkycDocAnswer {
+  const fields = { ...answer.fields };
+  const malaysian = /^(MYS|MY|MALAYSIA)$/i.test(answer.country ?? "");
+  const front = pick(fields, ...EKYC_NUMBER_KEYS);
+  for (const k of EKYC_NUMBER_KEYS) delete fields[k];
+  const number = backNumber ?? (malaysian ? null : front);
+  if (number) fields.document_number = number;
+  return { ...answer, fields };
+}
+
+/** Whether GET.eKYC read one of the [wanted] vocational classes (PSV, GDL):
+ *  its vocational_classes lines, or its psv / gdl flags. */
+export function ekycHasVocational(fields: Record<string, unknown>, wanted: string[]): boolean {
+  const lines = Array.isArray(fields.vocational_classes) ? fields.vocational_classes : [];
+  const texts: unknown[] = lines.map((l) =>
+    l && typeof l === "object" ? (l as Record<string, unknown>).type : l
+  );
+  for (const w of wanted) {
+    const v = fields[w.toLowerCase()];
+    if (v === true || (typeof v === "string" && v.trim() && !/^(no|false|tidak)$/i.test(v.trim()))) return true;
+  }
+  return namesVocationalClass(texts, wanted);
 }
 
 /** An empty result, filled by applyOcrFields. */
@@ -208,10 +269,18 @@ export function verdictFromEkyc(
   ctx: DocumentAiContext,
   now: Date,
 ): DocCheckResult {
-  const wrong = answer.matches_expected === false;
   const isReal = !answer.not_document;
+  // A PSV / GDL licence asked for: a driving licence without that class is
+  // another document, whatever GET.eKYC matched it as.
+  const vocational = isVocationalDoc(ctx.docName);
+  const wanted = vocationalTypesWanted(ctx.docName);
+  const noClass = vocational && isReal && answer.matches_expected !== false && !ekycHasVocational(answer.fields, wanted);
+  const wrong = answer.matches_expected === false || noClass;
   const reason = answer.not_document
     ? (answer.issue ?? "This is not a document.")
+    : noClass
+    ? `This is ${answer.name ? `a ${answer.name}` : "a driving licence"} with no ${wanted.join(" or ")} class on it, ` +
+      `not the ${ctx.docName} asked for.`
     : wrong
     ? `This is ${answer.name ? `a ${answer.name}` : "another document"}, not the ${ctx.docName} asked for.`
     : answer.expired === true
@@ -229,7 +298,7 @@ export function verdictFromEkyc(
     rawText: "",
     verifiedAt: now.toISOString(),
   };
-  const fields = wrong ? null : ekycCheckFields(answer, askedKeys);
+  const fields = wrong ? null : ekycCheckFields(answer, askedKeys, vocational);
   return { ...(fields ? applyOcrFields(base, fields, ctx, now) : base), engine: "get.ekyc" };
 }
 
@@ -244,15 +313,24 @@ export function verdictFromOcr(
   ctx: DocumentAiContext,
   now: Date,
 ): DocCheckResult {
-  const wrong = "wrong" in identity;
-  const label = wrong ? identity.wrong.label : identity.label ?? "";
+  const named = "wrong" in identity;
+  const label = named ? identity.wrong.label : identity.label ?? "";
+  // A PSV / GDL licence asked for: GET.ocr confirmed it is one, or a
+  // vocational class was read off it. Else it may be a plain driving licence.
+  const wanted = vocationalTypesWanted(ctx.docName);
+  const noClass = !named && isVocationalDoc(ctx.docName) && !("confirmed" in identity && identity.confirmed === true) &&
+    !namesVocationalClass([fields?.pf_psvClass, fields?.pf_licenceType, label], wanted);
+  const wrong = named || noClass;
   const base: DocumentAiVerificationResult = {
     isReal: true,
     isRelevant: !wrong,
     matchesTitle: !wrong,
     detectedTitle: label,
     confidence: wrong ? 0.3 : "confirmed" in identity && identity.confirmed === true ? 0.6 : 0.4,
-    reason: wrong
+    reason: noClass
+      ? `No ${wanted.join(" or ")} class could be read on it: it may be a driving licence, not the ${ctx.docName} ` +
+        "asked for."
+      : wrong
       ? `This is a ${label}, not the ${ctx.docName} asked for.`
       : "Read by GET.ocr; whether it is genuine was not checked.",
     extracted: blank(ctx),

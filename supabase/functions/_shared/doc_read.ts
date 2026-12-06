@@ -10,16 +10,26 @@
  */
 import { docOcrExtractFields, type DocumentAiContext, type InlineImage } from "./doc_ai.ts";
 import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } from "./doc_ocr.ts";
-import { docCheckFieldsFrom, ocrAnalyseRequest, type OcrKind, ocrTypeFor, readOcrAnalyse } from "./doc_ocr_types.ts";
+import {
+  docCheckFieldsFrom,
+  isVocationalDoc,
+  ocrAnalyseRequest,
+  type OcrKind,
+  type OcrType,
+  ocrTypeFor,
+  readOcrAnalyse,
+} from "./doc_ocr_types.ts";
 import { ekycServer } from "./ekyc.ts";
 import {
   type DocCheckResult,
   EKYC_DOC_READ_TIMEOUT_MS,
   ekycDocReadRequest,
   ekycDocTypeFor,
+  ekycNumberFrom,
   readEkycDocument,
   verdictFromEkyc,
   verdictFromOcr,
+  withBackNumber,
 } from "./ekyc_docs.ts";
 
 export type Fetcher = (url: string, init: RequestInit) => Promise<Response>;
@@ -47,13 +57,36 @@ export async function readDocument(
   const get: Fetcher = opts.fetch ?? ((u, i) => fetch(u, i));
   const log = opts.log ?? ((m: string) => console.log(m));
   const [front, back] = images;
+  // A driving licence with its back: every detail from the front, the
+  // document number from the back only (a Malaysian licence prints it
+  // there). A PSV / GDL licence's number may be on either side: both are
+  // read together.
+  const sides = kind === "licence" && back != null && !isVocationalDoc(ctx.docName);
 
   const ekyc = ekycServer(apiProviders);
   if (ekyc) {
     let type = ekycDocTypeFor(kind, ctx.docName, ctx.isTaxiPermit === true);
+    // The back on its own, for its number, while the front is read.
+    const backNumber: Promise<string | null> = sides
+      ? (async () => {
+        try {
+          const r = ekycDocReadRequest(ekyc, back, null, type);
+          const res = await get(r.url, {
+            method: r.method,
+            headers: r.headers,
+            body: r.body,
+            signal: AbortSignal.timeout(EKYC_DOC_READ_TIMEOUT_MS),
+          });
+          return ekycNumberFrom(res.status, await res.json().catch(() => null));
+        } catch (e) {
+          log(`get.ekyc back: ${e instanceof Error ? e.message : e}`);
+          return null;
+        }
+      })()
+      : Promise.resolve(null);
     for (let tries = 0; tries < 2; tries++) {
       try {
-        const r = ekycDocReadRequest(ekyc, front, back ?? null, type);
+        const r = ekycDocReadRequest(ekyc, front, sides ? null : back ?? null, type);
         const res = await get(r.url, {
           method: r.method,
           headers: r.headers,
@@ -61,7 +94,10 @@ export async function readDocument(
           signal: AbortSignal.timeout(EKYC_DOC_READ_TIMEOUT_MS),
         });
         const got = readEkycDocument(res.status, await res.json().catch(() => null));
-        if ("read" in got) return { result: verdictFromEkyc(got.read, askedKeys, ctx, now) };
+        if ("read" in got) {
+          const read = sides ? withBackNumber(got.read, await backNumber) : got.read;
+          return { result: verdictFromEkyc(read, askedKeys, ctx, now) };
+        }
         log(`get.ekyc ${type}: ${got.fallback}`);
         // A type GET.eKYC does not know: once more, letting it tell.
         if (got.fallback === "unknown_type" && type !== "auto") {
@@ -80,22 +116,37 @@ export async function readDocument(
   let identity: Parameters<typeof verdictFromOcr>[0] | null = null;
   let fields: Record<string, unknown> | null = null;
   let reachable = true;
+  /** GET.ocr's reading of one side as [type]. */
+  const analyse = async (side: InlineImage, type: OcrType) => {
+    const r = ocrAnalyseRequest(ocrSrv, side.base64, type);
+    const res = await get(r.url, {
+      method: r.method,
+      headers: r.headers,
+      body: r.body,
+      signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
+    });
+    return readOcrAnalyse(res.status, await res.json().catch(() => null));
+  };
   if (kind) {
     const type = ocrTypeFor(kind, ctx.docName, askedKeys);
     try {
-      const r = ocrAnalyseRequest(ocrSrv, front.base64, type);
-      const res = await get(r.url, {
-        method: r.method,
-        headers: r.headers,
-        body: r.body,
-        signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
-      });
-      const read = readOcrAnalyse(res.status, await res.json().catch(() => null));
+      const read = await analyse(front, type);
       if ("wrong" in read) {
         identity = read;
       } else if ("fields" in read) {
         identity = read;
         fields = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
+        // The licence's number off its back: always for a driving licence,
+        // for a PSV / GDL one when the front has none.
+        if (kind === "licence" && back && fields && (sides || !fields.documentNumber)) {
+          try {
+            const b = await analyse(back, type);
+            const n = "fields" in b ? docCheckFieldsFrom(type, b.fields, [])?.documentNumber : null;
+            if (typeof n === "string" && n) [fields.documentNumber, fields.pf_serialNumber] = [n, n];
+          } catch (e) {
+            log(`get.ocr ${type} back: ${e instanceof Error ? e.message : e}`);
+          }
+        }
       } else {
         log(`get.ocr ${type}: ${read.error}`);
       }
