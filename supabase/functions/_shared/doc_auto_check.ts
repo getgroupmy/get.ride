@@ -112,7 +112,9 @@ const ask = (key: string, label: string): PermitFieldAsk => ({ key, label, label
 const PLATE = ask("plate", "Vehicle registration (plate) number");
 const ASKS: Record<OcrKind, PermitFieldAsk[]> = {
   grant: [PLATE, ask("ownerName", "Registered owner's name"), ask("ownerId", "Registered owner's ID / IC number")],
-  roadtax: [PLATE, ask("owner", "Owner's name")],
+  // The paper LKM names the owner; the MyJPJ digital LKM prints the owner's
+  // IC number (after the VEL code) and no name.
+  roadtax: [PLATE, ask("owner", "Owner's name"), ask("ownerId", "Registered owner's ID / IC number")],
   cover: [PLATE, ask("insuredName", "Insured person's name"), ask("insuredId", "Insured person's ID / IC number")],
   evp: [PLATE, ask("holderName", "Permit holder's name"), ask("holderId", "Permit holder's ID / IC number")],
   puspakom: [PLATE],

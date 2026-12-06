@@ -305,7 +305,7 @@ function kindFields(type: OcrType, f: Record<string, unknown>): { common: Common
         fields: {
           plate: s(f.plate_number), validFrom: s(f.period_start), validTo: s(f.expiry_date),
           serial: s(f.serial_number), classOfUse: s(f.usage_class), engineCc: s(f.engine_capacity_cc),
-          fee: s(f.amount), owner: s(f.owner_name),
+          fee: s(f.amount), owner: s(f.owner_name), ownerId: s(f.owner_id_number) ?? s(f.id_number),
         },
       };
     case "motor_insurance":
