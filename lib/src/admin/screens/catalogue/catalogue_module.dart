@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../admin_registry.dart';
 import 'assign_service_screens.dart';
 import 'catalogue_logic.dart';
+import 'document_authenticity_screen.dart';
 import 'document_reading_screen.dart';
 import 'document_screens.dart';
 import 'driver_service_locks_screen.dart';
@@ -45,6 +46,7 @@ final catalogueRoutes = <RouteBase>[
   GoRoute(path: '/admin/m/required-documents', builder: (_, _) => const RequiredDocumentsScreen()),
   GoRoute(path: '/admin/m/payout-providers', builder: (_, _) => const PayoutProvidersScreen()),
   GoRoute(path: documentReadingPath, builder: (_, _) => const DocumentReadingScreen()),
+  GoRoute(path: documentAuthenticityPath, builder: (_, _) => const DocumentAuthenticityScreen()),
   GoRoute(path: '/admin/m/vehicle-make-model', builder: (_, _) => const VehicleMakeModelScreen()),
   GoRoute(path: '/admin/m/assign-service', builder: (_, _) => const AssignServiceScreen()),
   GoRoute(
@@ -133,6 +135,14 @@ const catalogueEntries = <AdminScreenEntry>[
     path: documentReadingPath,
     pages: [documentReadingPage],
     icon: Icons.document_scanner_outlined,
+  ),
+  AdminScreenEntry(
+    section: 'Services & catalogue',
+    title: 'Document authenticity',
+    subtitle: 'Documents flagged as possibly edited, with the evidence; clear one by hand',
+    path: documentAuthenticityPath,
+    pages: [documentReadingPage],
+    icon: Icons.gpp_maybe_outlined,
   ),
   AdminScreenEntry(
     section: 'Services & catalogue',

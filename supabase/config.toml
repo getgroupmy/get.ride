@@ -426,6 +426,9 @@ verify_jwt = false
 [functions.document-auto-check]
 verify_jwt = false
 
+[functions.document-authenticity]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

@@ -38,6 +38,7 @@ import 'core/my_qr.dart' show QrKind, isQrLinkLocation, qrSchemeLinkLocation;
 import 'core/trip_card.dart' show tripCardLinkLocation;
 import 'core/partner_remote_action.dart' show RemoteActionRequest, remoteActionIdFromPush, remoteActionLinkLocation, remoteActionRoute;
 import 'features/approver/approver_inbox_screen.dart';
+import 'admin/screens/catalogue/document_authenticity_screen.dart' show DocumentAuthenticityScreen, approverAuthenticityPath;
 import 'features/approver/my_team_screen.dart';
 import 'admin/screens/god_view_screen.dart' show GodViewScreen;
 import 'data/approver_inbox_repository.dart' show TeamMember;
@@ -634,6 +635,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/dispatch', builder: (_, _) => const DispatchScreen()),
           // Approvals (0349/0350): a delegated approver's scoped document inbox.
           GoRoute(path: '/approvals', builder: (_, _) => const ApproverInboxScreen()),
+          // Document authenticity (0486): the flagged files the approver covers.
+          GoRoute(path: approverAuthenticityPath, builder: (_, _) => const DocumentAuthenticityScreen()),
           // My Team (0357): the people an approver covers; a member opens with
           // the TeamMember as `extra`.
           GoRoute(path: '/my-team', builder: (_, _) => const MyTeamScreen()),

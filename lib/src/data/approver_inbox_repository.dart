@@ -26,6 +26,7 @@ class ApproverGrant {
     required this.canVerifyId,
     this.canManageVehicle = false,
     this.canViewLocation = false,
+    this.canOverrideAuthenticity = false,
     required this.scope,
     required this.docTypes,
   });
@@ -54,6 +55,10 @@ class ApproverGrant {
   /// Whether the approver may open Team Location — a God View of the team they
   /// cover (migration 0406). Off by default.
   final bool canViewLocation;
+
+  /// Whether the approver may clear a flagged document by hand, with a
+  /// reason (migration 0486). Off by default.
+  final bool canOverrideAuthenticity;
   final String scope;
   final List<String> docTypes;
 
@@ -67,6 +72,7 @@ class ApproverGrant {
         canVerifyId: j['can_verify_id'] == true,
         canManageVehicle: j['can_manage_vehicle'] == true,
         canViewLocation: j['can_view_location'] == true,
+        canOverrideAuthenticity: j['can_override_authenticity'] == true,
         scope: (j['scope'] as String?) ?? 'referral',
         docTypes: [for (final t in (j['doc_types'] as List? ?? const [])) t as String],
       );

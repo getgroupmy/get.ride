@@ -244,8 +244,11 @@ String? pushRouteFor(Map<String, dynamic> data) {
       return id is String && id.isNotEmpty ? '/drive/trip/${Uri.encodeComponent(id)}' : '/drive';
     case 'partner_status':
     case 'document_status':
+    case 'document_authenticity':
       // An approval decision on the partner account or one of its documents
-      // (migration 0127): the Drive tab shows where onboarding stands.
+      // (migration 0127): the Drive tab shows where onboarding stands. A
+      // document to upload again after the authenticity check (0486) is
+      // listed at its top.
       return '/drive';
     case 'partner_review':
       // A driver sent back the changes an admin asked for (0289): to the

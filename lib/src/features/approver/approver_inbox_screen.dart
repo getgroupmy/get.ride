@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../admin/screens/meterapp/pick_image.dart' show pickDocumentImage;
 import '../../core/document_ai.dart';
@@ -55,6 +56,15 @@ class ApproverInboxScreen extends ConsumerWidget {
         child: Scaffold(
           appBar: AppBar(
             title: const Text('Approvals'),
+            actions: [
+              // Flagged as possibly edited (0486): the evidence, for the people covered.
+              IconButton(
+                key: const ValueKey('approvals-authenticity'),
+                tooltip: 'Document authenticity',
+                icon: const Icon(Icons.gpp_maybe_outlined),
+                onPressed: () => context.push('/approvals/authenticity'),
+              ),
+            ],
             bottom: const TabBar(
               isScrollable: true,
               tabs: [

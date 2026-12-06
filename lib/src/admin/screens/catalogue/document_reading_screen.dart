@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/document_reading.dart';
@@ -16,6 +17,7 @@ import '../../../widgets/page_style_host.dart';
 import '../../admin_providers.dart';
 import '../../widgets/admin_widgets.dart';
 import 'catalogue_widgets.dart' show canEditPage;
+import 'document_authenticity_screen.dart' show DocAuthenticityEnforceCard, documentAuthenticityPath;
 
 const documentReadingPath = '/admin/m/document-reading';
 
@@ -158,6 +160,11 @@ class _DocumentReadingScreenState extends ConsumerState<DocumentReadingScreen> {
               ),
               const SizedBox(height: 16),
               _AutoApproveCard(canEdit: canEdit),
+              const SizedBox(height: 16),
+              DocAuthenticityEnforceCard(
+                canEdit: canEdit,
+                onOpenList: () => context.push(documentAuthenticityPath),
+              ),
               const SizedBox(height: 16),
               _NasCard(
                 cfg: cfg,
