@@ -106,3 +106,95 @@ String autoApproveRuleText({
   return 'Approved automatically (when Auto-approve is on) once it is read on the server and '
       '${parts.isEmpty ? last : '${parts.join(', ')} and $last'}. Otherwise an admin reviews it, with the reasons.';
 }
+
+// ---- The partner's side (0487) --------------------------------------------------------------------------
+
+/// One reason in the partner's words, or null when it is nothing for them to
+/// fix (the team checks it, or the check is still running).
+String? autoCheckPartnerText(String reason) => switch (reason) {
+  'not_read' => "We couldn't read it. Take a sharp photo in good light, with all four corners in view.",
+  'not_a_photo' => "We couldn't read this file. Upload a photo of the document.",
+  'too_big' => 'The file is too large. Upload a smaller photo.',
+  'no_file' => "We couldn't open the file. Upload it again.",
+  'not_a_document' => "This doesn't look like a document.",
+  'wrong_document' => 'This looks like a different document, not the one asked for.',
+  'expired' => 'This document has expired. Upload the renewed one.',
+  'no_expiry_read' => "We couldn't read the expiry date.",
+  'expiry_differs' => "We couldn't read the expiry date clearly.",
+  'no_plate_read' => "We couldn't read the plate number.",
+  'plate_differs' => "The plate number on it isn't this vehicle's.",
+  'owner_id_differs' || 'owner_name_differs' => "The owner on it doesn't match the vehicle's grant.",
+  'no_owner_read' => "We couldn't read the owner's name or ID number.",
+  'id_differs' => "The ID number on it isn't yours.",
+  'no_id_read' => "We couldn't read the ID number on it.",
+  'name_differs' => "The name on it isn't yours.",
+  'no_name_read' => "We couldn't read the name on it.",
+  'face_selfie' => "The photo on it doesn't match your selfie.",
+  'face_id' => "The photo on it doesn't match your ID photo.",
+  'no_plate_photo' => 'None of your vehicle photos shows the plate clearly.',
+  _ => null,
+};
+
+/// Waits the database may still clear by itself (0485).
+const _pendingWaits = {'face_pending', 'plate_photo_pending', 'stale'};
+
+/// Where a partner's freshly uploaded document stands, for the page after
+/// the upload.
+enum DocReadState {
+  /// Being read and checked.
+  checking,
+
+  /// Approved: saved.
+  approved,
+
+  /// Not approved yet, with nothing for the partner to fix: the team checks it.
+  review,
+
+  /// Not approved: what is wrong, and Upload again (else the team checks it).
+  problem,
+
+  /// Rejected by the team.
+  rejected,
+}
+
+/// [doc]'s state, and the reasons in the partner's words. [timedOut]: the
+/// page stopped waiting for the server.
+({DocReadState state, List<String> reasons}) docReadOutcome(Map<String, dynamic> doc, {bool timedOut = false}) {
+  final status = '${doc['status'] ?? ''}';
+  if (status == 'Approved') return (state: DocReadState.approved, reasons: const []);
+  if (status == 'Rejected') {
+    final note = '${doc['reviewer_notes'] ?? ''}'.trim();
+    return (state: DocReadState.rejected, reasons: [if (note.isNotEmpty) note]);
+  }
+  final c = doc['auto_check'];
+  final read = c is Map && c['file_url'] != null && c['file_url'] == doc['file_url'];
+  if (!read) return (state: timedOut ? DocReadState.review : DocReadState.checking, reasons: const []);
+  final waiting = _list(c['waiting']);
+  final reasons = <String>[];
+  for (final r in [..._list(c['reasons']), ...waiting]) {
+    final text = autoCheckPartnerText(r);
+    if (text != null && !reasons.contains(text)) reasons.add(text);
+  }
+  if (reasons.isNotEmpty) return (state: DocReadState.problem, reasons: reasons);
+  if (!timedOut && waiting.any(_pendingWaits.contains)) return (state: DocReadState.checking, reasons: const []);
+  return (state: DocReadState.review, reasons: const []);
+}
+
+/// The details read off [doc], as shown to the partner: the field's key (as
+/// document_read_report takes it), its label and the value, empty ones left
+/// out. Dates stay yyyy-mm-dd; the page formats them.
+List<(String, String, String)> docReadLines(Map<String, dynamic> doc) {
+  final c = doc['auto_check'];
+  final r = c is Map && c['read'] is Map ? c['read'] as Map : const {};
+  String s(Object? v) => v == null ? '' : '$v'.trim();
+  String first(Object? a, Object? b) => s(a).isNotEmpty ? s(a) : s(b);
+  return [
+    ('number', 'Document number', first(doc['document_number'], r['number'])),
+    ('start', 'Start date', first(doc['start_date'], r['start'])),
+    ('expiry', 'Expiry date', first(doc['expiry_date'], r['expiry'])),
+    ('insurer', 'Insurer', first(doc['insurance_provider_name'], r['insurer'])),
+    ('plate', 'Vehicle plate', s(r['plate'])),
+    ('name', 'Name', _list(r['names']).join(', ')),
+    ('id_number', 'ID number', _list(r['ids']).join(', ')),
+  ].where((e) => e.$3.isNotEmpty).toList();
+}

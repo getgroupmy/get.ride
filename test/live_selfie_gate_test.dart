@@ -127,7 +127,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Tap to upload'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Save'));
+        await tester.tap(find.text(user == null ? 'Save' : 'Upload'));
         await tester.pumpAndSettle();
         return (people: people, gates: gates);
       }

@@ -69,6 +69,9 @@ export interface AutoCheck {
     names: string[];
     expiry: string | null;
     number: string | null;
+    /** The start date and the insurer, filled in on the document when left empty. */
+    start?: string | null;
+    insurer?: string | null;
   };
 }
 
@@ -194,6 +197,8 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
       names: [...new Set(isVehicle ? ownerNames : holderNames)],
       expiry,
       number,
+      start: str(result?.extracted.startDate),
+      insurer: str(result?.extracted.insuranceProviderName),
     },
   });
 

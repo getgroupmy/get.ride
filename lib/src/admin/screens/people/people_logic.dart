@@ -935,6 +935,15 @@ Map<String, Map<String, dynamic>> latestUploadByDoc(Iterable<Map<String, dynamic
   return (uploaded: uploaded, compulsoryLeft: (compulsory - uploaded).clamp(0, compulsory));
 }
 
+/// The photos a document upload needs: the front, and the back when it has
+/// one (a PDF is a single file). All a partner gives (0487): the details are
+/// read off the document.
+String? validateDocImages(DocFlags f, {required bool hasFront, required bool hasBack, required bool frontIsPdf}) {
+  if (!hasFront) return 'Please upload the document image first.';
+  if (f.requireFrontBack && !frontIsPdf && !hasBack) return 'Please upload the back of the document.';
+  return null;
+}
+
 /// Fields a document upload must collect, and whether they are filled
 /// (Expo `DocumentUploadModal` steps).
 String? validateDocUpload(
@@ -947,8 +956,8 @@ String? validateDocUpload(
   required String expiryDate,
   required String? insuranceProviderId,
 }) {
-  if (!hasFront) return 'Please upload the document image first.';
-  if (f.requireFrontBack && !frontIsPdf && !hasBack) return 'Please upload the back of the document.';
+  final images = validateDocImages(f, hasFront: hasFront, hasBack: hasBack, frontIsPdf: frontIsPdf);
+  if (images != null) return images;
   if (f.requireDocumentNumber && documentNumber.trim().isEmpty) return 'Please enter the document number.';
   if (f.requireStartDate && !isValidIsoDate(startDate)) return 'Please enter a valid start date.';
   if (f.requireExpiryDate && !isValidIsoDate(expiryDate)) return 'Please enter a valid expiry date.';

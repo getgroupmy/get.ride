@@ -22,6 +22,7 @@ import '../../../widgets/in_app_page.dart';
 import '../../../widgets/loading_skeleton.dart';
 import '../../widgets/admin_widgets.dart';
 import 'doc_pdf.dart';
+import 'doc_read_result.dart';
 import 'people_data.dart';
 import 'partner_live.dart';
 import 'partner_live_card.dart' show PartnerLivePill;
@@ -950,7 +951,39 @@ class _PartnerDocsUploaderState extends ConsumerState<PartnerDocsUploader> {
         vehicleId: widget.vehicleId,
       ),
     );
-    if (saved == true && mounted) setState(() => _uploads = _load());
+    if (saved != true || !mounted) return;
+    setState(() => _uploads = _load());
+    if (widget.authUserId != null) await _afterUpload(d);
+  }
+
+  /// A partner's upload (0487): what was read and whether it was approved,
+  /// then Upload again, or on to the next document still missing, rejected
+  /// or expired (compulsory first); none left, back to the list.
+  Future<void> _afterUpload(RequiredDoc d) async {
+    final repo = ref.read(peopleRepositoryProvider);
+    final table = widget.vehicleId == null ? 'provider_documents' : 'vehicle_documents';
+    Future<List<Map<String, dynamic>>> rows() => widget.vehicleId == null
+        ? repo.providerDocuments(widget.partnerId)
+        : repo.vehicleDocuments(widget.vehicleId!);
+    final next = await showDocReadResult(
+      context,
+      docName: d.name,
+      load: () async => latestUploadByDoc(await rows())[d.id],
+      report: (fixes, note) async {
+        final doc = latestUploadByDoc(await rows())[d.id];
+        if (doc == null) throw StateError('This document is not there any more.');
+        return repo.reportDocumentRead(table: table, id: '${doc['id']}', fixes: fixes, note: note);
+      },
+    );
+    if (!mounted || next == null) return;
+    final all = await rows();
+    if (!mounted) return;
+    setState(() => _uploads = _load());
+    final uploads = latestUploadByDoc(all);
+    if (next == DocReadNext.uploadAgain) return _open(d, uploads[d.id]);
+    final issue = partnerDocIssues(widget.docs, all, now: widget.now).where((i) => i.id != d.id).firstOrNull;
+    final nextDoc = issue == null ? null : widget.docs.where((x) => x.id == issue.id).firstOrNull;
+    if (nextDoc != null) await _open(nextDoc, uploads[nextDoc.id]);
   }
 
   @override
@@ -1096,11 +1129,16 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
   /// no back is asked for.
   bool _frontIsPdf = false;
   bool _rasterizing = false;
-  late final _number = TextEditingController(text: '${widget.existing?['document_number'] ?? ''}');
-  late final _start = TextEditingController(text: '${widget.existing?['start_date'] ?? ''}');
-  late final _expiry = TextEditingController(text: '${widget.existing?['expiry_date'] ?? ''}');
-  late String? _insurerId = widget.existing?['insurance_provider_id'] as String?;
-  late bool _pwd = widget.existing?['is_pwd'] == true;
+  /// A partner uploading their own document (0487): they only upload; every
+  /// detail is read off the new document (nothing kept from the last one)
+  /// and they can't change it. The admin keeps the full form.
+  bool get _partner => widget.authUserId != null;
+  String _was(String key) => _partner ? '' : '${widget.existing?[key] ?? ''}';
+  late final _number = TextEditingController(text: _was('document_number'));
+  late final _start = TextEditingController(text: _was('start_date'));
+  late final _expiry = TextEditingController(text: _was('expiry_date'));
+  late String? _insurerId = _partner ? null : widget.existing?['insurance_provider_id'] as String?;
+  late bool _pwd = !_partner && widget.existing?['is_pwd'] == true;
   bool _busy = false;
   List<({String id, Map<String, dynamic> values})> _insurers = const [];
 
@@ -1147,7 +1185,9 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
 
   Future<void> _save() async {
     final f = widget.doc.flags;
-    final err = validateDocUpload(
+    final err = _partner
+        ? validateDocImages(f, hasFront: _front != null, hasBack: _back != null, frontIsPdf: _frontIsPdf)
+        : validateDocUpload(
       f,
       hasFront: _front != null,
       hasBack: _back != null,
@@ -1158,8 +1198,9 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
       insuranceProviderId: _insurerId,
     );
     if (err != null) return showError(context, err);
+    // A partner's details are read, not typed: nothing to check on the form.
     // The date boxes say under themselves what is wrong (an expired date).
-    if (_form.currentState?.validate() == false) return;
+    if (!_partner && _form.currentState?.validate() == false) return;
     // A document with the person's photo, sent by the person: a live selfie
     // first, on a phone (0288). An admin's upload for them isn't held.
     if (f.hasPhoto && widget.authUserId != null) {
@@ -1201,7 +1242,8 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
         flags: f,
         documentNumber: _number.text,
         insuranceProviderId: _insurerId,
-        insuranceProviderName: insurer == null ? null : '${insurer.values['name'] ?? ''}',
+        insuranceProviderName:
+            insurer == null ? (_partner ? _ai?.insuranceProviderName : null) : '${insurer.values['name'] ?? ''}',
         isPwd: _pwd,
         startDate: _start.text,
         expiryDate: _expiry.text,
@@ -1220,7 +1262,7 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
       } else {
         await repo.saveVehicleDocument({...payload, 'vehicle_id': vehicleId});
       }
-    }, success: 'Document uploaded');
+    }, success: _partner ? null : 'Document uploaded'); // a partner sees the next page
     if (!mounted) return;
     setState(() => _busy = false);
     if (ok) Navigator.pop(context, true);
@@ -1406,6 +1448,19 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
     );
   }
 
+  /// A partner's upload: only whether the document is being read.
+  List<Widget> _partnerReading(BuildContext context) => [
+        if (_aiRunning)
+          const Padding(
+            padding: EdgeInsets.only(top: 12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              LinearProgressIndicator(),
+              SizedBox(height: 4),
+              Text('Reading the document…'),
+            ]),
+          ),
+      ];
+
   @override
   Widget build(BuildContext context) {
     final f = widget.doc.flags;
@@ -1417,7 +1472,16 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
           child: Form(
             key: _form,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            if (widget.existing != null)
+            if (_partner)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  'Take a clear photo of the whole document. We read every detail off it and check it; '
+                  'the next page shows what we read.${widget.existing == null ? '' : ' A new upload replaces the current one.'}',
+                  key: const ValueKey('doc-upload-partner-intro'),
+                ),
+              )
+            else if (widget.existing != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text('Current status: ${docDisplayStatus(widget.existing!)}. A new upload resets it to Pending Review.'),
@@ -1457,6 +1521,7 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
                 ),
               ),
             if (_quality != null && !_frontIsPdf) PhotoQualityChips(quality: _quality!),
+            if (_partner) ..._partnerReading(context) else ...[
             _aiCard(context),
             if (_read != null) DocReadFieldsForm(key: ObjectKey(_read), fields: _read!),
             const SizedBox(height: 12),
@@ -1498,13 +1563,14 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
                 value: _pwd,
                 onChanged: (v) => setState(() => _pwd = v),
               ),
+            ],
             ]),
           ),
         ),
       ),
       actions: [
         TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: const Text('Cancel')),
-        BusyButton.filled(onPressed: _busy || _aiRunning ? null : _save, child: Text(_busy ? 'Uploading…' : 'Save')),
+        BusyButton.filled(onPressed: _busy || _aiRunning ? null : _save, child: Text(_busy ? 'Uploading…' : (_partner ? 'Upload' : 'Save'))),
       ],
     );
   }
