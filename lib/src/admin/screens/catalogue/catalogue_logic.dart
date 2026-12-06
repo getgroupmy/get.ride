@@ -17,6 +17,7 @@ import '../../../core/service_tree.dart';
 import '../../../core/vehicle_onboarding.dart' show vehicleDocMinAge;
 import '../../admin_settings_models.dart';
 import '../people/people_logic.dart' show defaultDocHasPhoto;
+import '../people/people_logic.dart' as people show compulsoryFromAge;
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -972,7 +973,9 @@ class RequiredDocForm {
     this.hasPhoto,
     this.readAs,
     this.vehicleAgeMin,
-  })  : docTypes = docTypes ?? [],
+    Map<String, int>? compulsoryFromAge,
+  })  : compulsoryFromAge = compulsoryFromAge ?? {},
+        docTypes = docTypes ?? [],
         partnerTypes = partnerTypes ?? [],
         compulsoryPartnerTypes = compulsoryPartnerTypes ?? [],
         regions = regions ?? [],
@@ -998,6 +1001,7 @@ class RequiredDocForm {
       hasPhoto: v['hasPhoto'] is bool ? v['hasPhoto'] as bool : null,
       readAs: v['readAs'] is String && '${v['readAs']}'.isNotEmpty ? v['readAs'] as String : null,
       vehicleAgeMin: vehicleDocMinAge(v),
+      compulsoryFromAge: Map.of(people.compulsoryFromAge(v)),
     );
   }
 
@@ -1034,6 +1038,11 @@ class RequiredDocForm {
   /// all ages. Only meaningful on a Vehicle document; the car's age is
   /// `currentYear - year of manufacture`.
   int? vehicleAgeMin;
+
+  /// Compulsory for a Partner Service type once the vehicle is this many
+  /// years old or older (0: any age), and optional, as set, otherwise. Only
+  /// on a Vehicle document; e.g. a Puspakom inspection: eHailing 4, Teksi 0.
+  Map<String, int> compulsoryFromAge;
 
   void toggleRegion(RegionSelection r) {
     regions = regions.any((x) => x.key == r.key)
@@ -1076,6 +1085,10 @@ ValuesResult buildRequiredDocValues({
     'readAs': form.effectiveReadAs,
     // null clears the floor ("all ages"); Expo merges, so send it explicitly.
     'vehicleAgeMin': (form.vehicleAgeMin != null && form.vehicleAgeMin! > 0) ? form.vehicleAgeMin : null,
+    'compulsoryFromAge': jsonEncode({
+      for (final e in form.compulsoryFromAge.entries)
+        if (e.value >= 0) e.key: e.value,
+    }),
   };
   // Expo merges onto the existing values so unknown keys survive.
   return (values: {...?editing?.values, ...values}, error: null);

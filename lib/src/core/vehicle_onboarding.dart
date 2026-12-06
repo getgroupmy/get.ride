@@ -260,6 +260,8 @@ List<RequiredDoc> vehicleRequiredDocs({
       partnerTypeNames: partnerTypes,
       countries: area.countries,
       states: area.statePairs(),
+      vehicleYear: vehicleYear,
+      now: now,
     );
 
 /// The service a vehicle is registered for (migration 0249): the one its make

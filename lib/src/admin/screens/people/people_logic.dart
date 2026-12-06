@@ -834,16 +834,45 @@ List<String> docTypeIdsNamed(Iterable<({String id, Map<String, dynamic> values})
   ];
 }
 
+/// The admin's "compulsory from this vehicle age" rules (`compulsoryFromAge`,
+/// a JSON object or map of Partner Service type → whole years, 0 for any
+/// age): the document is compulsory for partners of that type once the
+/// vehicle is that many years old or older (age = this year − year of
+/// manufacture), and optional, as set, otherwise.
+Map<String, int> compulsoryFromAge(Map<String, dynamic> values) {
+  var raw = values['compulsoryFromAge'];
+  if (raw is String) {
+    try {
+      raw = raw.trim().isEmpty ? null : jsonDecode(raw);
+    } catch (_) {
+      raw = null;
+    }
+  }
+  if (raw is! Map) return const {};
+  return {
+    for (final e in raw.entries)
+      if ('${e.key}'.trim().isNotEmpty)
+        if ((e.value is num ? (e.value as num).toInt() : int.tryParse('${e.value}'.trim())) case final n? when n >= 0)
+          '${e.key}'.trim(): n,
+  };
+}
+
 /// Resolves the required documents that apply (Expo `RequiredDocsChecklist` /
 /// `RequiredDocsUploader`, which share these rules). [docTypeIds] null (or
 /// containing `__ALL__`) means no doc-type filter; [partnerTypeNames] null
 /// means docs tagged by partner type are all shown, as on the admin screens.
+///
+/// [vehicleYear] (year of manufacture) decides the "compulsory from this
+/// vehicle age" rules ([compulsoryFromAge]); null applies them (the car's age
+/// is not known yet, so a compliance document is never quietly dropped).
 List<RequiredDoc> resolveRequiredDocs(
   Iterable<({String id, Map<String, dynamic> values})> entries, {
   List<String>? docTypeIds,
   List<String>? partnerTypeNames,
   List<String> countries = const [],
   List<({String country, String state})> states = const [],
+  int? vehicleYear,
+  DateTime? now,
 }) {
   final allowedTypes = docTypeIds == null || docTypeIds.isEmpty || docTypeIds.contains(allToken)
       ? null
@@ -882,8 +911,13 @@ List<RequiredDoc> resolveRequiredDocs(
     final flags = DocFlags.fromValues(v);
     // Compulsory for partners with one of these Partner Service types,
     // whatever the region setting says (optional for everyone else).
+    final age = vehicleYear == null ? null : (now ?? DateTime.now()).year - vehicleYear;
     final forced = allowedPartnerTypes != null &&
-        parseStringList(v['compulsoryPartnerTypes']).map((x) => x.trim().toLowerCase()).any(allowedPartnerTypes.contains);
+        (parseStringList(v['compulsoryPartnerTypes']).map((x) => x.trim().toLowerCase()).any(allowedPartnerTypes.contains) ||
+            // Compulsory for a type once the vehicle is old enough (a Puspakom
+            // inspection: eHailing from 4 years, Teksi from new).
+            compulsoryFromAge(v).entries.any((r) =>
+                allowedPartnerTypes.contains(r.key.toLowerCase()) && (age == null || age >= r.value)));
     RequiredDoc doc(bool compulsory, String scope, List<String> labels) => RequiredDoc(
         id: e.id,
         name: name,
