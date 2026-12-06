@@ -1563,8 +1563,8 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     if (ok != false) return true;
     var go = false;
     await showAppNotice(
-      context: context,
       id: 'notice.vehicle-plate-photo',
+      context: context,
       key: const ValueKey('plate-photo-notice'),
       title: 'Show the number plate',
       message: 'None of the four photos shows the number plate ${_t(v['plate'])}. '
