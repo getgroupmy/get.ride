@@ -33,6 +33,7 @@ import {
 } from "../_shared/ekyc.ts";
 import { base64 } from "../_shared/face_server.ts";
 import {
+  extractTimings,
   mykadFromExtract,
   mykadReaderOn,
   OCR_TYPED_EXTRACT_TIMEOUT_MS,
@@ -65,20 +66,25 @@ const DUPLICATE_CLOSE_REASON = "GET.ride: this ID number is already on another a
 // A MyKad read straight off GET.ocr's own position reader (POST /v1/extract type
 // "mykad"), mapped to the fields ekyc_apply stores, or null when its reader did
 // not follow the card or GET.ocr is absent — then GET.eKYC's own extraction is
-// kept. A short timeout caps GET.ocr falling back to its slow model. Mirrors
-// id-read's readProfileMykad; the verdict stays GET.eKYC's, only the fields move.
+// kept. model "never" (get.ocr#41): GET.ocr reads by position only and answers
+// needs_model at once rather than wait for its model; the short timeout stays as
+// a cap. Mirrors id-read's readProfileMykad; the verdict stays GET.eKYC's, only
+// the fields move. A card left unread can be read again by the person (0484).
 async function readMykadFields(providers: unknown, image: Uint8Array): Promise<MyKadFields | null> {
   const server = ocrServer(providers);
   if (!server) return null;
   try {
-    const r = typedExtractRequest(server, base64(image), "mykad");
+    const r = typedExtractRequest(server, base64(image), "mykad", "never");
     const res = await fetch(r.url, {
       method: r.method,
       headers: r.headers,
       body: r.body,
       signal: AbortSignal.timeout(OCR_TYPED_EXTRACT_TIMEOUT_MS),
     });
-    const read = readTypedExtract(res.status, await res.json().catch(() => null));
+    const json = await res.json().catch(() => null);
+    const took = extractTimings(json);
+    if (took) console.log(`ekyc-webhook: mykad extract ${res.status} ${took}`);
+    const read = readTypedExtract(res.status, json);
     if ("error" in read) {
       console.log(`ekyc-webhook: mykad extract: ${read.error}`);
       return null;

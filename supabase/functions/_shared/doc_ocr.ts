@@ -155,16 +155,43 @@ export const OCR_TYPED_EXTRACT_TIMEOUT_MS = 8000;
 
 /**
  * POST /v1/extract naming a built-in document type (no field spec): GET.ocr
- * reads it by position from its own layout, no model. [type] is "mykad" &co.;
- * the answer carries read_by "labels" when its reader followed the document.
+ * reads it by position from its own layout. [type] is "mykad" &co.; the answer
+ * carries read_by "labels" when its reader followed the document. With
+ * [model] "never" (get.ocr#41) GET.ocr never waits for its model: a card its
+ * reader can't follow answers 422 needs_model at once — for the reads with a
+ * short wait, which would rather read the text themselves or ask for a better
+ * photo. Without it, the model may step in (a slower read).
  */
-export function typedExtractRequest(server: FaceServer, imageBase64: string, type: string) {
+export function typedExtractRequest(
+  server: FaceServer,
+  imageBase64: string,
+  type: string,
+  model?: "never",
+) {
   return {
     url: `${server.url}/v1/extract`,
     method: "POST" as const,
     headers: { "Content-Type": "application/json", "X-API-Key": server.secret },
-    body: JSON.stringify({ file: imageBase64, type }),
+    body: JSON.stringify(model ? { file: imageBase64, type, model } : { file: imageBase64, type }),
   };
+}
+
+/**
+ * GET.ocr's step times (get.ocr#40: picture_ms, fields_ms, model_ms, total_ms)
+ * as one short log line, numbers only, or "" when the answer has none (an older
+ * GET.ocr). Pure.
+ */
+export function extractTimings(body: unknown): string {
+  const t = (body as { timings?: unknown } | null)?.timings;
+  if (!t || typeof t !== "object") return "";
+  const parts: string[] = [];
+  for (const k of ["picture_ms", "fields_ms", "model_ms", "total_ms"]) {
+    const v = (t as Record<string, unknown>)[k];
+    if (typeof v === "number" && Number.isFinite(v)) parts.push(`${k}=${Math.round(v)}`);
+  }
+  const by = (body as { read_by?: unknown }).read_by;
+  if (parts.length && typeof by === "string" && /^[a-z_]{1,20}$/.test(by)) parts.push(`read_by=${by}`);
+  return parts.join(" ");
 }
 
 /**

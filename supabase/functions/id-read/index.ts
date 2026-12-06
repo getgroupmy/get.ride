@@ -70,6 +70,7 @@ import {
 import { base64, type FaceServer } from "../_shared/face_server.ts";
 import {
   extractStampAcross,
+  extractTimings,
   handleOcrRead,
   isMyKadNumber,
   isOcrReader,
@@ -166,8 +167,9 @@ async function profileIc(userId: string): Promise<string | null> {
 
 // A MyKad read straight off GET.ocr's own position reader (POST /v1/extract
 // type "mykad"), or null when its reader did not follow the card or GET.ocr is
-// absent — then the text readers run. A short timeout caps GET.ocr falling back
-// to its slow model on a picture its reader can't follow.
+// absent — then the text readers run. model "never" (get.ocr#41): a picture its
+// reader can't follow answers needs_model at once instead of waiting for its
+// model; the short timeout stays as a cap.
 async function readProfileMykad(
   apiProviders: unknown,
   image: Uint8Array,
@@ -175,7 +177,7 @@ async function readProfileMykad(
   const server = ocrServer(apiProviders);
   if (!server) return null;
   try {
-    const r = typedExtractRequest(server, base64(image), "mykad");
+    const r = typedExtractRequest(server, base64(image), "mykad", "never");
     const res = await fetch(r.url, {
       method: r.method,
       headers: r.headers,
@@ -183,6 +185,8 @@ async function readProfileMykad(
       signal: AbortSignal.timeout(OCR_TYPED_EXTRACT_TIMEOUT_MS),
     });
     const json = await res.json().catch(() => null);
+    const took = extractTimings(json);
+    if (took) console.log(`[id-read] mykad extract ${res.status} ${took}`);
     const read = readTypedExtract(res.status, json);
     if ("error" in read) {
       console.log(`[id-read] mykad extract: ${read.error}`);
