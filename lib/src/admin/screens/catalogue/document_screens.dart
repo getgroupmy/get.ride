@@ -359,6 +359,7 @@ class _RequiredDocumentsScreenState extends ConsumerState<RequiredDocumentsScree
     final pTypes = parseLooseList(v['partnerTypes']);
     final partnerLabels = pTypes.contains(allToken) ? ['All Partner Service types'] : pTypes;
     final summary = regionSummary(v);
+    final forTypes = parseLooseList(v['compulsoryPartnerTypes']);
     final minAge = vehicleDocMinAge(v);
     Iterable<Widget> tags(List<String> l) => [
           for (final t in l.take(5)) Pill(t),
@@ -379,6 +380,7 @@ class _RequiredDocumentsScreenState extends ConsumerState<RequiredDocumentsScree
           Wrap(spacing: 4, runSpacing: 4, children: [
             Pill(summary, icon: summary == 'Global' ? Icons.public : Icons.place_outlined),
             if (minAge != null) Pill('Vehicles ≥ $minAge yrs', icon: Icons.directions_car_outlined),
+            if (forTypes.isNotEmpty) Pill('Compulsory for ${forTypes.join(', ')}', icon: Icons.priority_high),
             ...tags(types),
             ...tags(partnerLabels),
           ]),
@@ -572,6 +574,32 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
             )
           else
             _regionPicker(),
+          const SectionLabel('Compulsory for these Partner Service types',
+              hint: 'Compulsory for partners with any of these, optional (as set above) for the others'),
+          Wrap(
+            key: const ValueKey('required-doc-compulsory-types'),
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              if (widget.partnerTypes.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Text('No Partner Service types yet. Add some in Partner Service type settings.'),
+                ),
+              for (final n in widget.partnerTypes)
+                FilterChip(
+                  label: Text(n),
+                  selected: f.compulsoryPartnerTypes.any((x) => x.toLowerCase() == n.toLowerCase()),
+                  onSelected: (on) => setState(() {
+                    f.compulsoryPartnerTypes = [
+                      for (final x in f.compulsoryPartnerTypes)
+                        if (x.toLowerCase() != n.toLowerCase()) x,
+                      if (on) n,
+                    ];
+                  }),
+                ),
+            ],
+          ),
           if (_isVehicleDoc) ...[
             const SectionLabel('Vehicle age', hint: 'Only request this document for older vehicles'),
             Align(

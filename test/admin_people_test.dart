@@ -436,6 +436,25 @@ void main() {
       expect(docs.firstWhere((d) => d.id == 'regional').scope, 'state');
     });
 
+    test('compulsory for some Partner Service types, optional for the others', () {
+      final psv = [
+        entry('psv', {
+          'name': 'PSV Licence',
+          'regionsGlobal': true,
+          'required': false,
+          'regionsGlobalCompulsory': false,
+          'compulsoryPartnerTypes': '["eHailing","Teksi"]',
+        }),
+      ];
+      RequiredDoc of(List<String>? types) => resolveRequiredDocs(psv, partnerTypeNames: types).single;
+      expect(of(['ehailing']).compulsory, isTrue);
+      expect(of(['TEKSI']).compulsory, isTrue);
+      expect(of(['Delivery', 'Teksi']).compulsory, isTrue);
+      expect(of(['Delivery']).compulsory, isFalse);
+      expect(of(['pHailing']).compulsory, isFalse);
+      expect(of(null).compulsory, isFalse);
+    });
+
     test('regional docs need a matching region once a context exists', () {
       final docs = resolveRequiredDocs(entries, countries: ['Japan']);
       expect(docs.any((d) => d.id == 'regional'), isFalse);

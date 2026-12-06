@@ -961,6 +961,7 @@ class RequiredDocForm {
     this.description = '',
     List<String>? docTypes,
     List<String>? partnerTypes,
+    List<String>? compulsoryPartnerTypes,
     this.required = true,
     this.active = true,
     this.regionsGlobal = true,
@@ -973,6 +974,7 @@ class RequiredDocForm {
     this.vehicleAgeMin,
   })  : docTypes = docTypes ?? [],
         partnerTypes = partnerTypes ?? [],
+        compulsoryPartnerTypes = compulsoryPartnerTypes ?? [],
         regions = regions ?? [],
         options = options ?? {for (final o in requiredDocOptions) o.key: false};
 
@@ -983,6 +985,7 @@ class RequiredDocForm {
       description: str(v['description']),
       docTypes: parseLooseList(v['docTypes']),
       partnerTypes: parseLooseList(v['partnerTypes']),
+      compulsoryPartnerTypes: parseLooseList(v['compulsoryPartnerTypes']),
       required: jsBool(v['required'], true),
       active: jsBool(v['active'], true),
       regionsGlobal: v.containsKey('regionsGlobal') && v['regionsGlobal'] != null
@@ -1002,6 +1005,10 @@ class RequiredDocForm {
   String description;
   List<String> docTypes;
   List<String> partnerTypes;
+
+  /// Partner Service types the document is compulsory for, whatever the
+  /// region setting says; optional (as set) for the others.
+  List<String> compulsoryPartnerTypes;
   bool required;
   bool active;
   bool regionsGlobal;
@@ -1057,6 +1064,7 @@ ValuesResult buildRequiredDocValues({
     'description': form.description.trim(),
     'docTypes': jsonEncode(form.docTypes),
     'partnerTypes': jsonEncode(form.partnerTypes),
+    'compulsoryPartnerTypes': jsonEncode(form.compulsoryPartnerTypes),
     'required': form.required,
     'active': form.active,
     'regionsGlobal': form.regionsGlobal,

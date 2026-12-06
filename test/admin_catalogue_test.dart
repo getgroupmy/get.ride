@@ -450,6 +450,14 @@ void main() {
       expect(g.regionsGlobal, isFalse);
     });
 
+    test('compulsory Partner Service types are kept and saved', () {
+      final f = RequiredDocForm.fromValues({'name': 'PSV Licence', 'compulsoryPartnerTypes': '["eHailing","Teksi"]'});
+      expect(f.compulsoryPartnerTypes, ['eHailing', 'Teksi']);
+      final saved = buildRequiredDocValues(entries: const [], form: f).values;
+      expect(jsonDecode(saved['compulsoryPartnerTypes'] as String), ['eHailing', 'Teksi']);
+      expect(RequiredDocForm.fromValues({'name': 'X'}).compulsoryPartnerTypes, isEmpty);
+    });
+
     test('region toggling and compulsory cycling', () {
       final f = RequiredDocForm();
       const r = RegionSelection(type: 'country', country: 'MY', compulsory: false);

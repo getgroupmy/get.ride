@@ -880,8 +880,18 @@ List<RequiredDoc> resolveRequiredDocs(
     final globalCompulsory = _truthy(v['regionsGlobalCompulsory'] ?? v['required'], true);
     final regions = _parseRegions(v['regions']);
     final flags = DocFlags.fromValues(v);
+    // Compulsory for partners with one of these Partner Service types,
+    // whatever the region setting says (optional for everyone else).
+    final forced = allowedPartnerTypes != null &&
+        parseStringList(v['compulsoryPartnerTypes']).map((x) => x.trim().toLowerCase()).any(allowedPartnerTypes.contains);
     RequiredDoc doc(bool compulsory, String scope, List<String> labels) => RequiredDoc(
-        id: e.id, name: name, description: description, compulsory: compulsory, scope: scope, labels: labels, flags: flags);
+        id: e.id,
+        name: name,
+        description: description,
+        compulsory: compulsory || forced,
+        scope: scope,
+        labels: labels,
+        flags: flags);
 
     if (isGlobal) {
       out.add(doc(globalCompulsory, 'global', const ['Global']));
