@@ -65,8 +65,12 @@ Raise it there for a new store version.
 ## What no button can do
 
 **Skip review.** TestFlight and Play internal testing reach testers
-within minutes of processing. **App Store**: the build is uploaded, and
-you still submit it for review in App Store Connect. **Play production**:
+within minutes of processing. **App Store**: the build is uploaded; then
+run **Actions → iOS submit for review** (`ios-submit-review.yml`,
+`scripts/ci/asc_submit.ts`) with its build number. It waits until the build
+is in TestFlight, puts it on the App Store version for the `pubspec.yaml`
+version (starting one if the last is live), sets What's New and submits it.
+"Dry run" only says what it would do. **Play production**:
 the release rolls out once Play's review approves it. Either review takes
 hours to days.
 
