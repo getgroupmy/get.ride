@@ -18,7 +18,7 @@
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { mykadFromExtract, ocrServer, readTypedExtract, typedExtractRequest } from "../_shared/doc_ocr.ts";
+import { extractTimings, mykadFromExtract, ocrServer, readTypedExtract, typedExtractRequest } from "../_shared/doc_ocr.ts";
 import { handleEkycReread, REREAD_TIMEOUT_MS } from "../_shared/ekyc_reread.ts";
 import { base64 } from "../_shared/face_server.ts";
 
@@ -77,7 +77,12 @@ Deno.serve(async (req) => {
           body: r.body,
           signal: AbortSignal.timeout(REREAD_TIMEOUT_MS),
         });
-        const read = readTypedExtract(res.status, await res.json().catch(() => null));
+        // No model "never": the person is waiting on purpose, so GET.ocr's
+        // model may step in on a card its reader can't follow.
+        const json = await res.json().catch(() => null);
+        const took = extractTimings(json);
+        if (took) console.log(`ekyc-reread: mykad extract ${res.status} ${took}`);
+        const read = readTypedExtract(res.status, json);
         if ("error" in read) return read;
         return mykadFromExtract(read.readBy, read.fields);
       } catch (e) {

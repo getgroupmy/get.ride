@@ -2,6 +2,7 @@ import { assertEquals } from "jsr:@std/assert@1.0.19";
 
 import {
   extractStampAcross,
+  extractTimings,
   isMyKadNumber,
   isOcrReader,
   mykadFromExtract,
@@ -135,6 +136,22 @@ Deno.test("typedExtractRequest: POST /v1/extract naming a built-in type, no fiel
   assertEquals(r.method, "POST");
   assertEquals(r.headers["X-API-Key"], OCR_SECRET);
   assertEquals(JSON.parse(r.body), { file: "YWJj", type: "mykad" });
+  const never = typedExtractRequest({ url: "https://ocr.getcdn.link", secret: OCR_SECRET }, "YWJj", "mykad", "never");
+  assertEquals(JSON.parse(never.body), { file: "YWJj", type: "mykad", model: "never" }, "no wait for the model");
+});
+
+Deno.test("extractTimings: GET.ocr's step times, numbers only", () => {
+  assertEquals(
+    extractTimings({
+      read_by: "labels",
+      fields: { name: "AHMAD" },
+      timings: { picture_ms: 950.4, fields_ms: 12, model_ms: 0, total_ms: 970 },
+    }),
+    "picture_ms=950 fields_ms=12 model_ms=0 total_ms=970 read_by=labels",
+  );
+  assertEquals(extractTimings({ read_by: "labels" }), "", "an older GET.ocr has no timings");
+  assertEquals(extractTimings(null), "");
+  assertEquals(extractTimings({ timings: { total_ms: "x" } }), "");
 });
 
 Deno.test("readTypedExtract: the fields and read_by, or a short reason", () => {
