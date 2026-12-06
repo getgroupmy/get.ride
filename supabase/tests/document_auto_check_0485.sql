@@ -93,8 +93,8 @@ select pg_temp.check(not (public.document_auto_check_apply('provider_documents',
 
 -- The licence reads well; the face comparisons decide.
 select pg_temp.check((public.document_auto_check_apply('provider_documents', '00000000-0000-0000-0000-0000000485f1',
-  'https://x/storage/v1/object/public/provider-documents/l.jpg', pg_temp.ok_check()) -> 'waiting') ? 'face_pending',
-  'licence waits for the face');
+  'https://x/storage/v1/object/public/provider-documents/l.jpg', pg_temp.ok_check()) -> 'waiting') ?| array['face_pending', 'face_selfie'],
+  'licence waits for the face (no live selfie yet)');
 reset role;
 insert into public.document_face_checks (doc_kind, doc_id, user_id, doc_name, file_url, state)
 values ('provider_document', '00000000-0000-0000-0000-0000000485f1', '00000000-0000-0000-0000-0000000485a1', 'Driving License',

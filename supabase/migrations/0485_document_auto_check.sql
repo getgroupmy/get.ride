@@ -367,10 +367,10 @@ begin
   end if;
 
   if not coalesce((d.auto_check ->> 'ok')::boolean, false) then
-    v_wait := v_wait || 'read';
+    v_wait := array_append(v_wait, 'read');
   end if;
   if d.auto_check ->> 'file_url' is distinct from d.file_url then
-    v_wait := v_wait || 'stale';
+    v_wait := array_append(v_wait, 'stale');
   end if;
   select r.values into v_values from public.required_document r where r.id::text = d.doc_id;
   if v_values is not null and public.required_document_has_photo(v_values) then
@@ -378,26 +378,26 @@ begin
      where f.doc_kind = case when p_table = 'vehicle_documents' then 'vehicle_document' else 'provider_document' end
        and f.doc_id = p_id::text;
     if v_face.doc_id is null or v_face.state = 'pending' or v_face.id_state is null or v_face.id_state = 'pending' then
-      v_wait := v_wait || 'face_pending';
+      v_wait := array_append(v_wait, 'face_pending');
     else
       if v_face.state is distinct from 'match' then
-        v_wait := v_wait || 'face_selfie';
+        v_wait := array_append(v_wait, 'face_selfie');
       end if;
       if v_face.id_state is distinct from 'match' then
-        v_wait := v_wait || 'face_id';
+        v_wait := array_append(v_wait, 'face_id');
       end if;
     end if;
   end if;
   if d.vehicle_id is not null then
     select v.photos_check into v_photos from public.vehicle v where v.id = d.vehicle_id;
     if v_photos is null then
-      v_wait := v_wait || 'plate_photo_pending';
+      v_wait := array_append(v_wait, 'plate_photo_pending');
     elsif not coalesce((v_photos ->> 'ok')::boolean, false) then
-      v_wait := v_wait || 'no_plate_photo';
+      v_wait := array_append(v_wait, 'no_plate_photo');
     end if;
   end if;
   if not public.document_auto_approve_on() then
-    v_wait := v_wait || 'off';
+    v_wait := array_append(v_wait, 'off');
   end if;
 
   if cardinality(v_wait) > 0 then
