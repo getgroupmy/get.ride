@@ -383,3 +383,8 @@ Deno.test("insurance: applyOcrFields applies the rule to insurance only", () => 
   assertEquals(isInsuranceDoc("Takaful cover note"), true);
   assertEquals(isInsuranceDoc("Driving Licence"), false);
 });
+
+Deno.test("insurance: a schedule whose 'To' year is printed wrong ends a year from 'From'", () => {
+  // From 03-09-2026 To 02-09-2024 on the paper itself (made-up dates of the same shape).
+  assertEquals(insuranceExpiry("2026-09-03", "2024-09-02", new Date("2026-12-06T00:00:00Z")).expiryDate, "2027-09-02");
+});
