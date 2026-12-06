@@ -4,7 +4,9 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/doc_kinds.dart' show docKindAsk;
+import '../../../core/doc_kinds.dart' show docKindAsk, ocrCaptureType;
+import '../../../widgets/doc_camera.dart' show docCameraProvider;
+import '../meterapp/pick_image.dart' show PhotoSource, choosePhotoSource;
 import '../../../core/photo_quality.dart' show PhotoQuality;
 import '../../../core/document_ai.dart';
 import '../../../core/partner_doc_check.dart';
@@ -1163,7 +1165,7 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
   }
 
   Future<void> _pick(bool back) async {
-    final file = await ref.read(docPhotoPickerProvider)(context);
+    final file = await _photo(back);
     if (file == null || !mounted) return;
     setState(() {
       if (back) {
@@ -1176,6 +1178,21 @@ class _DocUploadDialogState extends ConsumerState<DocUploadDialog> {
     });
     if (!back) unawaited(_checkPhoto(file.bytes));
     unawaited(_runAi());
+  }
+
+  /// A photo of the document. On a phone, for a document GET.ocr knows (an
+  /// insurance, road tax, licence, permit, inspection...), the camera is
+  /// GET.ocr's capture screen, as for the vehicle grant: it finds the page and
+  /// checks it is the paper asked for. The gallery stays a choice.
+  Future<PickedPeopleFile?> _photo(bool back) async {
+    final kind = widget.doc.flags.readAs;
+    final expect = kind == null ? null : ocrCaptureType(kind, widget.doc.name);
+    if (expect == null || !ref.read(docKindCameraOnProvider)) return ref.read(docPhotoPickerProvider)(context);
+    final source = await choosePhotoSource(context);
+    if (source == null || !mounted) return null;
+    if (source == PhotoSource.gallery) return ref.read(docPhotoFromSourceProvider)(source);
+    final shot = await ref.read(docCameraProvider)(context, '${widget.doc.name}${back ? ' · back' : ''}', expect: expect);
+    return shot == null ? null : (bytes: shot.bytes, name: shot.name);
   }
 
   /// Uploads a PDF in place of the photos: its first page becomes the front.

@@ -28,6 +28,21 @@ class VehicleOnboardingRepository {
   VehicleOnboardingRepository(this._db, {this.thumbnail});
   final SupabaseClient _db;
 
+  /// Whether one of the vehicle's four photos shows its plate (0485,
+  /// document-auto-check reads them with GET.ocr): true or false, or null
+  /// when it could not be checked (the admin reviews the photos as before).
+  Future<bool?> platePhotoCheck(String vehicleId) async {
+    try {
+      final res = await _db.functions.invoke('document-auto-check', body: {
+        'vehicle_photos': {'id': vehicleId},
+      });
+      final ok = (res.data as Map?)?['ok'];
+      return ok is bool ? ok : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Makes a photo's list thumbnail (an isolate by default).
   final ImageBytesJob? thumbnail;
 

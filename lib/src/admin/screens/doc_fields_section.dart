@@ -5,6 +5,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/doc_auto_check.dart';
 import '../../core/doc_kinds.dart';
 import 'catalogue/catalogue_data.dart' show catalogueEntriesProvider, requiredDocumentsCategory;
 
@@ -229,4 +230,48 @@ String nasReadingStatus(Map r) {
     'failed' => "couldn't read it",
     _ => [if (c != null) '$c% sure', if (ms != null) '${(ms / 1000).toStringAsFixed(1)} s'].join(', '),
   };
+}
+
+/// The server's own reading of the document (0485): approved automatically,
+/// or what it is waiting on for the admin.
+class AutoCheckSection extends StatelessWidget {
+  const AutoCheckSection({super.key, required this.doc});
+  final Map<String, dynamic> doc;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = autoCheckSummary(doc);
+    if (s == null) return const SizedBox.shrink();
+    final t = Theme.of(context);
+    final good = s.approved || (s.ok && s.reasons.isEmpty);
+    return Padding(
+      key: const ValueKey('doc-auto-check'),
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Icon(good ? Icons.verified_outlined : Icons.pending_outlined, size: 18,
+              color: good ? t.colorScheme.primary : t.colorScheme.tertiary),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              s.approved ? 'Approved automatically · read by ${s.engine}' : 'Auto-check · read by ${s.engine}',
+              style: t.textTheme.titleSmall,
+            ),
+          ),
+        ]),
+        if (s.read.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Wrap(spacing: 6, runSpacing: 4, children: [
+              for (final v in s.read) Chip(visualDensity: VisualDensity.compact, label: Text(v)),
+            ]),
+          ),
+        for (final r in s.reasons)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text('• $r', style: t.textTheme.bodySmall),
+          ),
+      ]),
+    );
+  }
 }

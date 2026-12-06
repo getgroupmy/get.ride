@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -357,6 +359,12 @@ Future<PickedPeopleFile?> pickPeopleFile([BuildContext? context]) async {
 /// plugins.
 final docPhotoPickerProvider = Provider<Future<PickedPeopleFile?> Function(BuildContext context)>(
   (_) => pickPeopleFile,
+);
+
+/// Whether the document upload offers GET.ocr's capture camera (a phone, and
+/// not a widget test, which keeps [docPhotoPickerProvider]).
+final docKindCameraOnProvider = Provider<bool>(
+  (_) => offersCamera() && !(!kIsWeb && Platform.environment.containsKey('FLUTTER_TEST')),
 );
 
 /// A document photo from the camera or the gallery, scaled down for storage

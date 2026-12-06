@@ -368,6 +368,13 @@ Deno.serve(async (req) => {
         });
         if (error) throw error;
       },
+      async storeId(kind, id, state, score, provider, reason, idUrl) {
+        const { error } = await db.rpc("document_face_check_store_id", {
+          p_kind: kind, p_id: id, p_state: state, p_score: score, p_provider: provider, p_reason: reason,
+          p_id_url: idUrl,
+        });
+        if (error) console.log("[face-compare] id store:", error.message);
+      },
     });
     return reply(doc.body, doc.status);
   }

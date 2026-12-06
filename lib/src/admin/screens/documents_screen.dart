@@ -329,6 +329,7 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
           ),
         // Every field printed on it, read and checked (document reading, part 2).
         DocFieldsSection(doc: d),
+        AutoCheckSection(doc: d),
         NasReadingSection(doc: d),
         if (ai != null) ...[
           const SizedBox(height: 12),

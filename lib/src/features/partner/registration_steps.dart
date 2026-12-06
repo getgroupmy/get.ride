@@ -23,6 +23,7 @@ import '../../core/vehicle_onboarding.dart';
 import '../../data/document_text_reader.dart';
 import '../../data/partner_onboarding_repository.dart';
 import '../../data/vehicle_onboarding_repository.dart';
+import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/date_boxes.dart';
@@ -1138,6 +1139,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
   final Map<String, Uint8List> _bytes = {};
   String? _uploading;
   bool _reading = false;
+  bool _checkingPlate = false;
   bool? _read;
 
   late final _plate = TextEditingController();
@@ -1549,6 +1551,31 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     }
   }
 
+  /// One of the four photos must show the number plate for the vehicle to be
+  /// approved automatically (0485). None does: the partner retakes one, or
+  /// goes on and an admin reviews the photos. Not checked: goes on.
+  Future<bool> _platePhotoShown(Map<String, dynamic> v) async {
+    if ((v['photos_check'] as Map?)?['ok'] == true) return true;
+    setState(() => _checkingPlate = true);
+    final ok = await ref.read(vehicleOnboardingRepositoryProvider).platePhotoCheck(v['id'] as String);
+    if (!mounted) return false;
+    setState(() => _checkingPlate = false);
+    if (ok != false) return true;
+    var go = false;
+    await showAppNotice(
+      context: context,
+      id: 'notice.vehicle-plate-photo',
+      key: const ValueKey('plate-photo-notice'),
+      title: 'Show the number plate',
+      message: 'None of the four photos shows the number plate ${_t(v['plate'])}. '
+          'Retake the front or back photo with the plate clear and straight on, so your vehicle can be approved automatically.',
+      closeLabel: 'Retake a photo',
+      actionLabel: 'Continue anyway',
+      onAction: () => go = true,
+    );
+    return go;
+  }
+
   Future<void> _finish() async {
     final v = _v!;
     if (vehiclePhotoSlots.any((s) => _t(v['image_$s']).isEmpty)) {
@@ -1557,6 +1584,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
     if (OwnerMatch.parse(v['owner_match']) == OwnerMatch.other && _t(v['authorisation_letter_url']).isEmpty) {
       return showNotice(context, message: "Add the owner's authorisation letter.");
     }
+    if (!await _platePhotoShown(v) || !mounted) return;
     await widget.host.save((s) async {
       final repo = ref.read(partnerOnboardingRepositoryProvider);
       return s.copyWith(partner: await repo.patchPartner(s, withRegistrationStep(s.partner, regStepVehicle)));
@@ -1566,7 +1594,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    final busy = widget.host.busy || _reading;
+    final busy = widget.host.busy || _reading || _checkingPlate;
     switch (_phase) {
       case _VehiclePhase.grant:
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -1810,7 +1838,11 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               onTap: busy ? null : () => _uploadVehicleFile('image_$slot', 'photos'),
             ),
           const SizedBox(height: 16),
-          BusyButton.filled(key: const ValueKey('vehicle-continue'), onPressed: busy ? null : _finish, child: const Text('Continue')),
+          BusyButton.filled(
+            key: const ValueKey('vehicle-continue'),
+            onPressed: busy ? null : _finish,
+            child: Text(_checkingPlate ? 'Checking the photos for the plate…' : 'Continue'),
+          ),
         ]);
     }
   }

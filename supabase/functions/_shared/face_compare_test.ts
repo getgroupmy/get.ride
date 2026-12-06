@@ -310,6 +310,38 @@ Deno.test("document: no live selfie, or no provider, is not checked", async () =
   assert(off.stored[0].startsWith("driver_permit"));
 });
 
+Deno.test("document: a licence is compared with the ID photo too (0485)", async () => {
+  const ids: string[] = [];
+  const { d, stored } = docDeps({
+    source: () =>
+      Promise.resolve({
+        user_id: "u1",
+        file_url: `${URL}/u1/licence.jpg`,
+        selfie_url: `${URL}/u1/signin/selfie_1.jpg`,
+        id_url: `${URL}/u1/id_front.jpg`,
+      }),
+    // The bytes say which photo it is: 1 the selfie, 2 the ID, 3 the licence.
+    download: (_b, path) => Promise.resolve(new Uint8Array([path.includes("selfie") ? 1 : path.includes("id_front") ? 2 : 3])),
+    compare: (_k, source) =>
+      Promise.resolve({ status: 200, body: { FaceMatches: [{ Similarity: source[0] === 2 ? 97 : 95 }] } }),
+    storeId: (kind, id, state, score, provider, reason, url) => {
+      ids.push(`${kind} ${id} ${state} ${score} ${provider} ${reason} ${url?.endsWith("id_front.jpg")}`);
+      return Promise.resolve();
+    },
+  });
+  const r = await handleDocumentFaceCompare(body("provider_document"), { authorization: null, secret: "db-secret" }, d);
+  assertEquals(r.body, { state: "match", score: 95, provider: "aws" });
+  assertEquals(ids, [`provider_document ${DOC} match 97 aws null true`]);
+  assertEquals(stored, [`provider_document ${DOC} match 95 aws null`]);
+
+  // No ID photo on record: kept as not checked. The National ID itself is not compared with itself.
+  const none: string[] = [];
+  const x = docDeps({ storeId: (_k, _i, state, _s, _p, reason) => (none.push(`${state} ${reason}`), Promise.resolve()) });
+  await handleDocumentFaceCompare(body("vehicle_document"), { authorization: null, secret: "db-secret" }, x.d);
+  await handleDocumentFaceCompare(body("national_id"), { authorization: null, secret: "db-secret" }, x.d);
+  assertEquals(none, ["not_checked no_id_photo"]);
+});
+
 // ---- 0290: the selfie when going online -----------------------------------------------------------
 
 const ONLINE = "00000000-0000-0000-0000-000000000290";
