@@ -271,6 +271,50 @@ class AutoCheckSection extends StatelessWidget {
             padding: const EdgeInsets.only(top: 4),
             child: Text('• $r', style: t.textTheme.bodySmall),
           ),
+        DocEntryCompare(read: (doc['auto_check'] as Map?)?['read'], entered: doc['partner_entered']),
+      ]),
+    );
+  }
+}
+
+/// What was read off the document next to what the partner typed (0492),
+/// for the admin or approver who approves it by hand. Nothing when the
+/// partner typed nothing.
+class DocEntryCompare extends StatelessWidget {
+  const DocEntryCompare({super.key, required this.read, required this.entered});
+  final Object? read;
+  final Object? entered;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = docEntryCompare(read, entered);
+    if (rows.isEmpty) return const SizedBox.shrink();
+    final t = Theme.of(context);
+    final muted = t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant);
+    return Padding(
+      key: const ValueKey('doc-entry-compare'),
+      padding: const EdgeInsets.only(top: 10),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text('Read from the document · entered by the partner', style: t.textTheme.titleSmall),
+        const SizedBox(height: 4),
+        for (final r in rows)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              SizedBox(width: 120, child: Text(r.label, style: muted)),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Read: ${r.read.isEmpty ? '—' : r.read}'),
+                  Text(
+                    'Entered: ${r.typed.isEmpty ? '—' : r.typed}',
+                    style: r.same ? null : TextStyle(color: t.colorScheme.error, fontWeight: FontWeight.w600),
+                  ),
+                ]),
+              ),
+              Icon(r.same ? Icons.check : Icons.edit_note, size: 18,
+                  color: r.same ? Colors.green.shade700 : t.colorScheme.error),
+            ]),
+          ),
       ]),
     );
   }

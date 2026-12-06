@@ -974,6 +974,13 @@ class _PartnerDocsUploaderState extends ConsumerState<PartnerDocsUploader> {
         if (doc == null) throw StateError('This document is not there any more.');
         return repo.reportDocumentRead(table: table, id: '${doc['id']}', fixes: fixes, note: note);
       },
+      // Auto-approve off (0491): the partner corrects what was read (0492).
+      manual: !d.flags.autoApprove,
+      save: (fields) async {
+        final doc = latestUploadByDoc(await rows())[d.id];
+        if (doc == null) throw StateError('This document is not there any more.');
+        await repo.savePartnerDocDetails(table: table, id: '${doc['id']}', fields: fields);
+      },
     );
     if (!mounted || next == null) return;
     final all = await rows();

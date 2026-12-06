@@ -720,6 +720,7 @@ class DocFlags {
     this.isTaxiPermit = false,
     this.hasPhoto = false,
     this.readAs,
+    this.autoApprove = true,
   });
 
   factory DocFlags.fromValues(Map<String, dynamic> v) => DocFlags(
@@ -733,6 +734,7 @@ class DocFlags {
         isTaxiPermit: _truthy(v['isTaxiPermit'], false),
         hasPhoto: requiredDocHasPhoto(v),
         readAs: docKindFor(v),
+        autoApprove: requiredDocAutoApprove(v),
       );
 
   final bool requireStartDate, requireExpiryDate, requireDocumentNumber, requireInsuranceProvider, isPwd,
@@ -749,6 +751,20 @@ class DocFlags {
   /// What the document is read as (document reading, part 2): every field
   /// printed on it is asked of the AI check. Null: the number and dates only.
   final DocKind? readAs;
+
+  /// "Auto-approve after reading" (0491): approved by itself once read and
+  /// matching, the details read only; off, the partner can correct what was
+  /// read and an admin or approver approves it (0492).
+  final bool autoApprove;
+}
+
+/// Whether a Required Document is approved by itself after reading (0491):
+/// on unless set off, as the server's required_document_auto_approve.
+bool requiredDocAutoApprove(Map<String, dynamic> v) {
+  final x = v['autoApprove'];
+  if (x == null) return true;
+  if (x is bool) return x;
+  return !const {'false', '0', 'no', 'off', ''}.contains('$x'.trim().toLowerCase());
 }
 
 /// Names that carry the holder's photo: licences, permits, IDs (0288).

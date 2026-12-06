@@ -12,6 +12,11 @@
 // Something's wrong ticks the lines that are wrong with what each should be:
 // the document stays as it is (approved stays approved) and a ticket opens
 // for the team (document_read_report).
+//
+// A document with Auto-approve off (0491) is approved by an admin or
+// approver: the page shows the details read in boxes the partner can correct,
+// and Save keeps what they typed apart from what was read (0492), so the
+// reviewer sees both. It doesn't move on by itself.
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -44,6 +49,10 @@ typedef DocReadLoad = Future<Map<String, dynamic>?> Function();
 /// number. Throws on a refusal.
 typedef DocReadReport = Future<int?> Function(List<({String field, String? correct})> fixes, String? note);
 
+/// Saves the partner's corrections on a document approved by hand (0492).
+/// Throws on a refusal.
+typedef DocReadSave = Future<void> Function(Map<String, String?> fields);
+
 /// What the report form returns: the lines ticked, and the note.
 typedef DocReadReportAnswer = ({List<({String field, String? correct})> fixes, String? note});
 
@@ -54,11 +63,13 @@ Future<DocReadNext?> showDocReadResult(
   required String docName,
   required DocReadLoad load,
   required DocReadReport report,
+  bool manual = false,
+  DocReadSave? save,
 }) => Navigator.of(context).push<DocReadNext>(
   AppPageRoute(
     id: 'partner-docs.read-result',
     fullscreenDialog: true,
-    builder: (_) => DocReadResultScreen(docName: docName, load: load, report: report),
+    builder: (_) => DocReadResultScreen(docName: docName, load: load, report: report, manual: manual, save: save),
   ),
 );
 
@@ -68,6 +79,8 @@ class DocReadResultScreen extends StatefulWidget {
     required this.docName,
     required this.load,
     required this.report,
+    this.manual = false,
+    this.save,
     this.poll = docReadPoll,
     this.wait = docReadWait,
   });
@@ -75,6 +88,10 @@ class DocReadResultScreen extends StatefulWidget {
   final String docName;
   final DocReadLoad load;
   final DocReadReport report;
+
+  /// Auto-approve off (0491): the partner can correct the details read.
+  final bool manual;
+  final DocReadSave? save;
   final Duration poll;
   final Duration wait;
 
@@ -94,6 +111,11 @@ class _DocReadResultScreenState extends State<DocReadResultScreen> {
   int _left = docReadSeconds;
   bool _stopped = false;
 
+  /// The partner's corrections (a document approved by hand), by field.
+  final _entry = <String, TextEditingController>{};
+  bool _saving = false;
+  bool _saved = false;
+
   ({DocReadState state, List<String> reasons}) get _outcome =>
       _doc == null ? (state: DocReadState.checking, reasons: const []) : docReadOutcome(_doc!, timedOut: _timedOut);
 
@@ -107,6 +129,9 @@ class _DocReadResultScreenState extends State<DocReadResultScreen> {
   void dispose() {
     _poll?.cancel();
     _timer?.cancel();
+    for (final c in _entry.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -134,6 +159,8 @@ class _DocReadResultScreenState extends State<DocReadResultScreen> {
   void _startCountdown(DocReadState state) {
     if (_stopped || _timer != null) return;
     if (state != DocReadState.approved && state != DocReadState.review) return;
+    // Waiting for an admin or approver: it stays while the partner checks it.
+    if (_editable(state)) return;
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       if (_left <= 1) {
@@ -157,6 +184,62 @@ class _DocReadResultScreenState extends State<DocReadResultScreen> {
     _poll?.cancel();
     _timer?.cancel();
     if (mounted) Navigator.of(context).pop(next);
+  }
+
+  /// The details can be corrected: approved by hand, still waiting for review.
+  bool _editable(DocReadState state) =>
+      widget.manual &&
+      widget.save != null &&
+      '${_doc?['status'] ?? ''}' == 'Pending Review' &&
+      (state == DocReadState.review || state == DocReadState.problem);
+
+  TextEditingController _box(String field, String value) =>
+      _entry.putIfAbsent(field, () => TextEditingController(text: value));
+
+  Future<void> _saveEntry() async {
+    _stopCountdown();
+    final doc = _doc;
+    if (doc == null || _saving) return;
+    final fields = {for (final (f, _, _) in docEntryFields(doc)) f: _entry[f]?.text.trim()};
+    setState(() => _saving = true);
+    try {
+      await widget.save!(fields);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _saving = false);
+        showError(context, e);
+      }
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _saving = false;
+      _saved = true;
+    });
+    showInfo(context, 'Saved. Our team checks your document against these details and approves it.');
+  }
+
+  Widget _entryBox(String field, String label, String value) {
+    final now = DateTime.now();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: switch (field) {
+        'start' || 'expiry' => DateBoxesField(
+          key: ValueKey('doc-entry-$field'),
+          label: label,
+          controller: _box(field, value),
+          firstDate: DateTime(now.year - 30),
+          lastDate: DateTime(now.year + 30),
+        ),
+        _ => TextField(
+          key: ValueKey('doc-entry-$field'),
+          controller: _box(field, value),
+          maxLength: 120,
+          textCapitalization: TextCapitalization.characters,
+          decoration: InputDecoration(labelText: label, counterText: ''),
+        ),
+      },
+    );
   }
 
   Future<void> _wrong() async {
@@ -274,6 +357,7 @@ class _DocReadResultScreenState extends State<DocReadResultScreen> {
       ),
     };
     final countdown = _timer != null;
+    final editable = _doc != null && _editable(o.state);
     return [
       Icon(icon, size: 56, color: color),
       const SizedBox(height: 8),
@@ -298,7 +382,33 @@ class _DocReadResultScreenState extends State<DocReadResultScreen> {
           ),
         ),
       const SizedBox(height: 16),
-      if (lines.isNotEmpty)
+      if (editable) ...[
+        Card(
+          key: const ValueKey('doc-entry-details'),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [for (final (f, label, value) in docEntryFields(_doc!)) _entryBox(f, label, value)],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          _saved
+              ? 'Saved. Our team checks the document against these details and approves it.'
+              : 'Read from your document. Check each detail and correct anything that is wrong, then Save. Our '
+                    'team checks the document and approves it.',
+          style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const ValueKey('doc-entry-save'),
+          onPressed: _saving ? null : _saveEntry,
+          icon: const Icon(Icons.save_outlined),
+          label: Text(_saved ? 'Save again' : 'Save details'),
+        ),
+      ] else if (lines.isNotEmpty)
         Card(
           key: const ValueKey('doc-read-details'),
           child: Padding(
@@ -325,7 +435,7 @@ class _DocReadResultScreenState extends State<DocReadResultScreen> {
             ),
           ),
         ),
-      if (lines.isNotEmpty) ...[
+      if (lines.isNotEmpty && !editable) ...[
         const SizedBox(height: 8),
         Text(
           _reported
@@ -358,7 +468,7 @@ class _DocReadResultScreenState extends State<DocReadResultScreen> {
           },
           child: Text(countdown ? 'OK ($_left)' : 'OK'),
         ),
-      if (lines.isNotEmpty && !_reported) ...[
+      if (lines.isNotEmpty && !_reported && !editable) ...[
         const SizedBox(height: 8),
         TextButton(key: const ValueKey('doc-read-wrong'), onPressed: _wrong, child: const Text("Something's wrong")),
       ],

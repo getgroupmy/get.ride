@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../admin/screens/doc_fields_section.dart' show DocEntryCompare;
 import '../../admin/screens/meterapp/pick_image.dart' show pickDocumentImage;
+import '../../core/doc_auto_check.dart' show docEntryCompare;
 import '../../core/document_ai.dart';
 import '../../core/secure_screen.dart';
 import '../../data/approver_inbox_repository.dart';
@@ -867,6 +869,13 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
         child: Text(label, style: text.labelMedium?.copyWith(color: fg, fontWeight: FontWeight.w600)),
       );
+    }
+
+    // What the partner typed on a document approved by hand (0492), next to
+    // what was read off it.
+    final entered = ref.watch(approverDocumentEnteredProvider((source: widget.doc.source, id: widget.doc.id))).value;
+    if (entered != null && docEntryCompare(entered['read'], entered['entered']).isNotEmpty) {
+      sections.add(DocEntryCompare(read: entered['read'], entered: entered['entered']));
     }
 
     // Read-from-document vs stored. A differing row that maps to an editable

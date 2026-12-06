@@ -202,3 +202,69 @@ List<(String, String, String)> docReadLines(Map<String, dynamic> doc) {
     ('id_number', 'ID number', _list(r['ids']).join(', ')),
   ].where((e) => e.$3.isNotEmpty).toList();
 }
+
+// ---- Corrected by the partner (0492) ---------------------------------------------------------------
+
+/// The details a partner can correct on a document approved by hand: the
+/// number and dates always, the others when they were read. The value is what
+/// they typed before, else what was read.
+List<(String, String, String)> docEntryFields(Map<String, dynamic> doc) {
+  final read = {for (final (f, _, v) in docReadLines(doc)) f: v};
+  final e = doc['partner_entered'];
+  final typed = e is Map && e['fields'] is Map ? e['fields'] as Map : const {};
+  const labels = {
+    'number': 'Document number',
+    'start': 'Start date',
+    'expiry': 'Expiry date',
+    'insurer': 'Insurer',
+    'plate': 'Vehicle plate',
+    'name': 'Name',
+    'id_number': 'ID number',
+  };
+  return [
+    for (final MapEntry(key: f, value: label) in labels.entries)
+      if (const {'number', 'start', 'expiry'}.contains(f) || read.containsKey(f) || typed.containsKey(f))
+        (f, label, '${typed[f] ?? read[f] ?? ''}'.trim()),
+  ];
+}
+
+/// What was read off the document next to what the partner typed, for the
+/// admin or approver who approves it: (label, read, typed, same). Empty when
+/// the partner typed nothing.
+List<({String label, String read, String typed, bool same})> docEntryCompare(Object? read, Object? entered) {
+  final r = read is Map ? read : const {};
+  final t = entered is Map && entered['fields'] is Map ? entered['fields'] as Map : const {};
+  if (t.isEmpty) return const [];
+  String s(Object? v) => v is List ? v.map((x) => '$x').join(', ') : v == null ? '' : '$v'.trim();
+  final readOf = {
+    'number': s(r['number']),
+    'start': s(r['start']),
+    'expiry': s(r['expiry']),
+    'insurer': s(r['insurer']),
+    'plate': s(r['plate']),
+    'name': s(r['names']),
+    'id_number': s(r['ids']),
+  };
+  const labels = {
+    'number': 'Document number',
+    'start': 'Start date',
+    'expiry': 'Expiry date',
+    'insurer': 'Insurer',
+    'plate': 'Vehicle plate',
+    'name': 'Name',
+    'id_number': 'ID number',
+  };
+  String norm(String v) => v.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');
+  return [
+    for (final MapEntry(key: f, value: label) in labels.entries)
+      if (t.containsKey(f))
+        (
+          label: label,
+          read: readOf[f]!,
+          typed: s(t[f]),
+          same: norm(readOf[f]!) == norm(s(t[f])) ||
+              (f == 'name' || f == 'id_number') &&
+                  readOf[f]!.split(', ').map(norm).contains(norm(s(t[f]))),
+        ),
+  ];
+}

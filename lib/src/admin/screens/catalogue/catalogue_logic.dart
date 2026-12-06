@@ -17,7 +17,7 @@ import '../../../core/service_tree.dart';
 import '../../../core/vehicle_onboarding.dart' show vehicleDocMinAge;
 import '../../admin_settings_models.dart';
 import '../people/people_logic.dart' show defaultDocHasPhoto;
-import '../people/people_logic.dart' as people show compulsoryFromAge;
+import '../people/people_logic.dart' as people show compulsoryFromAge, requiredDocAutoApprove;
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -940,11 +940,7 @@ String regionSummary(Map<String, dynamic> v) {
 /// Whether a Required Document is approved by itself after it is read
 /// (`autoApprove`, 0491): on unless set off, read as the server does
 /// (required_document_auto_approve).
-bool autoApproveOf(Map<String, dynamic> v) {
-  final x = v['autoApprove'];
-  if (x is String) return !const {'false', '0', 'no', 'off'}.contains(x.trim().toLowerCase());
-  return jsBool(x, true);
-}
+bool autoApproveOf(Map<String, dynamic> v) => people.requiredDocAutoApprove(v);
 
 /// Boolean option flags on a required document, in display order.
 const requiredDocOptions = [
