@@ -16,6 +16,7 @@ String autoCheckReasonText(String reason) => switch (reason) {
   'expiry_differs' => 'The expiry read is not the one entered.',
   'no_plate_read' => 'No plate number could be read.',
   'plate_differs' => "The plate is not the vehicle's.",
+  'plate_not_yours' => "The vehicle number is not one of the partner's vehicles.",
   'owner_id_differs' => "The owner's ID number is not the grant's.",
   'owner_name_differs' => "The owner's name is not the grant's.",
   'no_owner_read' => "The owner's name or ID number could not be read.",
@@ -123,6 +124,8 @@ String? autoCheckPartnerText(String reason) => switch (reason) {
   'expiry_differs' => "We couldn't read the expiry date clearly.",
   'no_plate_read' => "We couldn't read the plate number.",
   'plate_differs' => "The plate number on it isn't this vehicle's.",
+  'plate_not_yours' =>
+    "The vehicle number on it isn't one of your vehicles. Add the taxi first, or ask its owner to give you access.",
   'owner_id_differs' || 'owner_name_differs' => "The owner on it doesn't match the vehicle's grant.",
   'no_owner_read' => "We couldn't read the owner's name or ID number.",
   'id_differs' => "The ID number on it isn't yours.",

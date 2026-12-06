@@ -172,6 +172,7 @@ export function ekycCheckFields(
   answer: EkycDocAnswer,
   askedKeys: string[],
   vocational = false,
+  taxi = false,
 ): Record<string, unknown> | null {
   const f = answer.fields;
   const out: Record<string, unknown> = {};
@@ -192,10 +193,28 @@ export function ekycCheckFields(
   for (const key of askedKeys) {
     put(`pf_${key}`, pick(f, key, snake(key), ...(ALIASES[key] ?? [])));
   }
+  // A taxi driver card (Kad Pemandu): its own fields, as applyOcrTaxi takes them.
+  if (taxi) {
+    for (const [key, keys] of TAXI_KEYS) put(key, pick(f, ...keys));
+  }
   if (Object.keys(out).length === 0 || (Object.keys(out).length === 1 && out.issuanceCountry)) return null;
   if (answer.name) [out.documentType, out.documentName] = [answer.name, answer.name];
   return out;
 }
+
+/** A Kad Pemandu's fields in GET.eKYC's words. */
+const TAXI_KEYS: [string, string[]][] = [
+  ["name", ["full_name", "name", "holder_name"]],
+  ["idNumber", ["id_number", "ic_number", "nric"]],
+  ["vehicleNumber", ["vehicle_number", "plate", "plate_number"]],
+  ["validityFrom", ["valid_from", "start_date", "issue_date"]],
+  ["validityTo", ["valid_to", "expiry_date", "valid_until"]],
+  ["driverType", ["driver_type", "category"]],
+  ["licenceReferenceNumber", ["licence_reference_number", "reference_number", "permit_number", "document_number"]],
+  ["licenceClass", ["licence_class", "class"]],
+  ["companyName", ["company_name", "operator", "company"]],
+  ["address", ["address"]],
+];
 
 /** Where GET.eKYC may put a document's own number. */
 export const EKYC_NUMBER_KEYS = [
@@ -298,7 +317,7 @@ export function verdictFromEkyc(
     rawText: "",
     verifiedAt: now.toISOString(),
   };
-  const fields = wrong ? null : ekycCheckFields(answer, askedKeys, vocational);
+  const fields = wrong ? null : ekycCheckFields(answer, askedKeys, vocational, ctx.isTaxiPermit === true);
   return { ...(fields ? applyOcrFields(base, fields, ctx, now) : base), engine: "get.ekyc" };
 }
 

@@ -51,8 +51,9 @@ export interface AutoCheckSource {
   expiry_date: string | null;
   /** The vehicle a vehicle paper belongs to. */
   vehicle: { plate: string | null; owner_name: string | null; owner_ids: string[] } | null;
-  /** The partner's ID and passport numbers and names as GET.ride knows them. */
-  person: { ids: string[]; names: string[] };
+  /** The partner's ID and passport numbers and names as GET.ride knows them,
+   *  and the plates of the vehicles they own or are assigned to (0490). */
+  person: { ids: string[]; names: string[]; plates?: string[] };
   /** Admin › Settings › Document reading › Auto-approve. */
   on: boolean;
 }
@@ -132,11 +133,19 @@ export function autoCheckAsks(kind: OcrKind | null, table: DocTable): PermitFiel
     : [ask("fullName", "Holder's full name"), ask("idNumber", "Holder's ID, IC or passport number")];
 }
 
+/** The taxi driver card (Kad Pemandu): the Required Document marked as the taxi permit. */
+export function isTaxiPermitDoc(src: AutoCheckSource): boolean {
+  return src.values?.isTaxiPermit === true || src.values?.isTaxiPermit === "true";
+}
+
 export function autoCheckContext(src: AutoCheckSource, kind: OcrKind | null): DocumentAiContext {
+  const taxi = isTaxiPermitDoc(src);
+  const asks = autoCheckAsks(kind, src.table);
   return {
     docName: (src.doc_name ?? "Document").slice(0, 120),
-    isTaxiPermit: src.values?.isTaxiPermit === true || src.values?.isTaxiPermit === "true",
-    permitFields: autoCheckAsks(kind, src.table),
+    isTaxiPermit: taxi,
+    // The card names the vehicle driven as a taxi (No. Kenderaan).
+    permitFields: taxi && !asks.some((a) => a.key === "plate") ? [...asks, PLATE] : asks,
   };
 }
 
@@ -187,7 +196,7 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
   const holderNames = [pf.fullName, pf.holderName, pf.insuredName, pf.ownerName, pf.holder, tp?.name].map(str)
     .filter((v): v is string => !!v);
   const number = str(result?.extracted.documentNumber);
-  const expiry = str(result?.extracted.expiryDate);
+  const expiry = str(result?.extracted.expiryDate) ?? str(tp?.validityTo);
   const isVehicle = src.table === "vehicle_documents";
   const out = (ok: boolean): AutoCheck => ({
     ok,
@@ -245,6 +254,13 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
     if (holderNames.length && src.person.names.length &&
       !holderNames.some((n) => src.person.names.some((m) => sameName(n, m)))) {
       reasons.push("name_differs");
+    }
+    // A Kad Pemandu names the vehicle driven as a taxi: one the partner owns
+    // or is assigned to (a second driver drives someone else's taxi).
+    if (isTaxiPermitDoc(src)) {
+      const plates = (src.person.plates ?? []).map(normCode).filter(Boolean);
+      if (!plate) reasons.push("no_plate_read");
+      else if (!plates.includes(normCode(plate))) reasons.push("plate_not_yours");
     }
   }
   return out(reasons.length === 0);
