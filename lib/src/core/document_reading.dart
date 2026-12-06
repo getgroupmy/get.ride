@@ -286,3 +286,7 @@ String readerSeen(ConnectedReader r, DateTime now) {
               : '${d.inDays} days';
   return '${r.online ? 'Online' : 'Offline'}, last seen $ago ago';
 }
+
+/// Whether an upload's document check goes to the server: GET.ocr or the
+/// cloud reader on (the server reads with GET.eKYC first, then GET.ocr).
+bool docCheckServerOn(DocumentReadingConfig c) => c.isOn(DocReaderId.getOcr) || c.isOn(DocReaderId.cloud);

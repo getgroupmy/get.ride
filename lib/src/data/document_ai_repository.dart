@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/document_ai.dart';
-import '../core/document_reading.dart' show DocReaderId;
+import '../core/document_reading.dart' show docCheckServerOn;
 import '../providers.dart';
 import 'document_reading_repository.dart';
 
@@ -16,8 +16,9 @@ class DocumentAiRepository {
   DocumentAiRepository(this._db, [this._cloudOn]);
   final SupabaseClient _db;
 
-  /// Whether the cloud reader is switched on (Admin › Settings › Document
-  /// reading); unasked, it is.
+  /// Whether a server reader is switched on (Admin › Settings › Document
+  /// reading: GET.ocr or the cloud reader; the server reads with GET.eKYC
+  /// first, then GET.ocr); unasked, it is.
   final Future<bool> Function()? _cloudOn;
 
   static const _function = 'document-ai-verify';
@@ -67,6 +68,6 @@ class DocumentAiRepository {
 final documentAiRepositoryProvider = Provider(
   (ref) => DocumentAiRepository(
     ref.watch(supabaseProvider),
-    () async => (await ref.read(documentReadingConfigProvider.future)).isOn(DocReaderId.cloud),
+    () async => docCheckServerOn(await ref.read(documentReadingConfigProvider.future)),
   ),
 );

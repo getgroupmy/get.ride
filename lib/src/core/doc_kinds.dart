@@ -447,3 +447,25 @@ String docFieldsSummary(List<DocFieldRow> rows) {
   ];
   return '$read of ${rows.length} fields read${parts.isEmpty ? '' : ': ${parts.join(', ')}'}.';
 }
+
+/// GET.ocr's capture type for a document read as [kind] (the phone camera
+/// that finds and checks the page, as the vehicle grant uses), or null for a
+/// kind GET.ocr has no type for. A PSV-only licence is its vocational licence.
+String? ocrCaptureType(DocKind kind, String docName) => switch (kind.id) {
+  'grant' => 'vehicle_registration',
+  'licence' => RegExp(r'\bpsv\b|vocational|vokasional|\bgdl\b', caseSensitive: false).hasMatch(docName) &&
+          !RegExp(r'driving|memandu|\bcdl\b', caseSensitive: false).hasMatch(docName)
+      ? 'vocational_licence'
+      : 'driving_licence',
+  'roadtax' => 'road_tax',
+  'cover' => 'motor_insurance',
+  'evp' => 'driver_permit',
+  'puspakom' => 'vehicle_inspection',
+  'ssm' => 'ssm_certificate',
+  'bank' => 'bank_letter',
+  'mykad' => 'mykad',
+  'taxi' => 'driver_card',
+  'authorisation' => 'authorisation_letter',
+  'certificate' => 'certificate',
+  _ => null,
+};

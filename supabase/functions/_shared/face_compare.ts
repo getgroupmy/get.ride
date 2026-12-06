@@ -343,6 +343,9 @@ export interface DocumentSource {
   user_id: string;
   file_url: string | null;
   selfie_url: string | null;
+  /** The person's ID photo (0485), for a partner or vehicle document with
+   *  their photo: the document is compared with it as well as the selfie. */
+  id_url?: string | null;
 }
 
 export interface DocumentFaceDeps {
@@ -364,6 +367,16 @@ export interface DocumentFaceDeps {
     provider: FaceProvider | null,
     reason: string | null,
     selfieUrl: string | null,
+  ): Promise<void>;
+  /** The document against the ID photo (0485, document_face_check_store_id). */
+  storeId?(
+    kind: DocumentKind,
+    id: string,
+    state: FaceState,
+    score: number | null,
+    provider: FaceProvider | null,
+    reason: string | null,
+    idUrl: string | null,
   ): Promise<void>;
 }
 
@@ -400,42 +413,52 @@ export async function handleDocumentFaceCompare(
         body: { state, score, ...(provider ? { provider } : {}), ...(reason ? { reason } : {}) },
       };
     };
-    if (!src.selfie_url) return await done("not_checked", null, null, "no_live_selfie");
     const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
     const key = rekognitionKey(apiProviders);
     const servers = faceServerKeys(apiProviders);
-    const server = servers[0] ?? null;
-    const plan = planFor(verify, key !== null, server !== null);
-    if (plan.reason) return await done("not_checked", null, null, plan.reason);
-    const a = storageObject(src.selfie_url), b = storageObject(src.file_url);
-    const [selfie, card] = await Promise.all([
-      a ? deps.download(a.bucket, a.path) : null,
-      b ? deps.download(b.bucket, b.path) : null,
-    ]);
-    if (!selfie || !card) return await done("not_checked", null, null, "no_photo");
-    if (selfie.length > MAX_IMAGE_BYTES || card.length > MAX_IMAGE_BYTES) {
-      return await done("not_checked", null, null, "too_big");
-    }
-    let r: { state: FaceState; score: number | null; detail?: string } = { state: "error", score: null };
-    let used: FaceProvider = plan.order[0];
-    for (const provider of plan.order) {
-      used = provider;
-      if (provider === "self_hosted") {
-        const answer = await compareOnServers(servers, (one) => deps.compareSelfHosted(one, selfie, card))
-          .then((x) => readServerCompare(x.status, x.body))
-          .catch(() => ({ state: "error" as const, score: null, failed: true, detail: "Self-hosted server: no answer" }));
-        r = { state: answer.state, score: answer.score, ...(answer.detail ? { detail: answer.detail } : {}) };
-        if (answer.failed) continue;
+    const plan = planFor(verify, key !== null, servers[0] != null);
+    const b = storageObject(src.file_url);
+    const card = b ? await deps.download(b.bucket, b.path) : null;
+
+    // One face photo against the document, in the admin's order.
+    const compareWith = async (photoUrl: string | null, missing: string) => {
+      if (!photoUrl) return { state: "not_checked" as FaceState, score: null, provider: null, reason: missing };
+      if (plan.reason) return { state: "not_checked" as FaceState, score: null, provider: null, reason: plan.reason };
+      const a = storageObject(photoUrl);
+      const photo = a ? await deps.download(a.bucket, a.path) : null;
+      if (!photo || !card) return { state: "not_checked" as FaceState, score: null, provider: null, reason: "no_photo" };
+      if (photo.length > MAX_IMAGE_BYTES || card.length > MAX_IMAGE_BYTES) {
+        return { state: "not_checked" as FaceState, score: null, provider: null, reason: "too_big" };
+      }
+      let r: { state: FaceState; score: number | null; detail?: string } = { state: "error", score: null };
+      let used: FaceProvider = plan.order[0];
+      for (const provider of plan.order) {
+        used = provider;
+        if (provider === "self_hosted") {
+          const answer = await compareOnServers(servers, (one) => deps.compareSelfHosted(one, photo, card))
+            .then((x) => readServerCompare(x.status, x.body))
+            .catch(() => ({ state: "error" as const, score: null, failed: true, detail: "Self-hosted server: no answer" }));
+          r = { state: answer.state, score: answer.score, ...(answer.detail ? { detail: answer.detail } : {}) };
+          if (answer.failed) continue;
+          break;
+        }
+        const answer = await deps.compare(key!, photo, card)
+          .then((x) => readCompare(x.status, x.body))
+          .catch(() => ({ state: "error" as const, score: null, detail: "AWS: no answer" }));
+        r = answer;
+        if (answer.state === "error") continue;
         break;
       }
-      const answer = await deps.compare(key!, selfie, card)
-        .then((x) => readCompare(x.status, x.body))
-        .catch(() => ({ state: "error" as const, score: null, detail: "AWS: no answer" }));
-      r = answer;
-      if (answer.state === "error") continue;
-      break;
+      return { state: r.state, score: r.score, provider: used as FaceProvider | null, reason: r.state === "error" ? (r.detail ?? "error") : null };
+    };
+
+    // A partner or vehicle document with the person's photo: their ID photo too (0485).
+    if (deps.storeId && (req.kind === "provider_document" || req.kind === "vehicle_document")) {
+      const idr = await compareWith(src.id_url ?? null, "no_id_photo");
+      await deps.storeId(req.kind, req.id, idr.state, idr.score, idr.provider, idr.reason, src.id_url ?? null);
     }
-    return await done(r.state, r.score, used, r.state === "error" ? (r.detail ?? "error") : null);
+    const r = await compareWith(src.selfie_url, "no_live_selfie");
+    return await done(r.state, r.score, r.provider, r.reason);
   } catch {
     return { status: 503, body: { error: "unavailable" } };
   }

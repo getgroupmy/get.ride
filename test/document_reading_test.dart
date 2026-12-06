@@ -46,6 +46,18 @@ class _Repo extends DocumentReadingRepository {
 
   @override
   Future<void> remove(String id) async => removed.add(id);
+
+  bool auto = true;
+  final autoSets = <bool>[];
+
+  @override
+  Future<bool> autoApprove() async => auto;
+
+  @override
+  Future<bool> setAutoApprove(bool on) async {
+    autoSets.add(on);
+    return auto = on;
+  }
 }
 
 class _FakeIdentity extends IdentityRepository {
@@ -176,6 +188,23 @@ void main() {
       expect(repo.saves.last.nasJobs[NasJob.qr], isFalse);
     });
 
+    testWidgets('Auto-approve: on by default, switched off and saved (0485)', (tester) async {
+      final repo = await _pump(tester);
+      final sw = find.byKey(const ValueKey('doc-auto-approve'));
+      expect(tester.widget<SwitchListTile>(sw).value, isTrue);
+      await tester.ensureVisible(sw);
+      await tester.pumpAndSettle();
+      await tester.tap(sw);
+      await tester.pumpAndSettle();
+      expect(repo.autoSets, [false]);
+      expect(tester.widget<SwitchListTile>(sw).value, isFalse);
+    });
+
+    testWidgets('Auto-approve: read-only sees the switch locked', (tester) async {
+      await _pump(tester, fullAdmin: false, edit: false);
+      expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('doc-auto-approve'))).onChanged, isNull);
+    });
+
     testWidgets('the NAS: status, today and disconnect', (tester) async {
       final repo = await _pump(tester, readers: _nas);
       expect(find.textContaining('DS224+ · Online, last seen'), findsOneWidget);
@@ -219,6 +248,12 @@ void main() {
       expect(asked, 1);
       expect(r.result, isNull);
       expect(r.reason, 'off');
+    });
+
+    test('GET.ocr on reads uploads on the server even with the cloud reader off', () {
+      final c = DocumentReadingConfig.defaults.toggled(DocReaderId.cloud, false);
+      expect(docCheckServerOn(c), isTrue);
+      expect(docCheckServerOn(c.toggled(DocReaderId.getOcr, false)), isFalse);
     });
 
     test('every reader off: nothing is read, the fields open empty', () async {

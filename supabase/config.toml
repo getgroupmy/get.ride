@@ -421,6 +421,11 @@ verify_jwt = false
 [functions.getsms-otp]
 verify_jwt = false
 
+# Document auto-check (0485): called by the database with the Vault push
+# webhook secret; a partner's token is checked in the function.
+[functions.document-auto-check]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

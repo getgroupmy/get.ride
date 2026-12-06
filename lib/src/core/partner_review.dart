@@ -17,6 +17,7 @@ library;
 
 import '../admin/screens/people/people_logic.dart' show parseStringList;
 import 'date_order.dart' show formatStoredDateForUser;
+import 'doc_auto_check.dart' show platePhotoText;
 import 'document_text.dart' show IdDocType;
 import 'partner_onboarding.dart' show OnboardingStep;
 
@@ -438,6 +439,11 @@ List<ReviewLine> applicationReviewLines({
         files: [
           for (final k in const ['image_front', 'image_left', 'image_right', 'image_back']) ?_url(vehicle[k]),
         ],
+        // 0485: GET.ocr read the plate on the photos.
+        value: platePhotoText(vehicle),
+        flag: (vehicle['photos_check'] is Map && (vehicle['photos_check'] as Map)['ok'] == false)
+            ? 'No photo shows the plate'
+            : null,
       ),
       if (owner == 'other' || _url(vehicle['authorisation_letter_url']) != null)
         ReviewLine(

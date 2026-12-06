@@ -32,7 +32,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 import {
   bearerToken,
-  docOcrExtractFields,
   IMAGE_TYPES,
   type InlineImage,
   MAX_IMAGE_BYTES,
@@ -40,17 +39,8 @@ import {
   parseImage,
   parseStorageImageUrl,
 } from "../_shared/doc_ai.ts";
-import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } from "../_shared/doc_ocr.ts";
-import { docCheckFieldsFrom, ocrAnalyseRequest, ocrKindOf, ocrTypeFor, readOcrAnalyse } from "../_shared/doc_ocr_types.ts";
-import { ekycServer } from "../_shared/ekyc.ts";
-import {
-  EKYC_DOC_READ_TIMEOUT_MS,
-  ekycDocReadRequest,
-  ekycDocTypeFor,
-  readEkycDocument,
-  verdictFromEkyc,
-  verdictFromOcr,
-} from "../_shared/ekyc_docs.ts";
+import { readDocument } from "../_shared/doc_read.ts";
+import { ocrKindOf } from "../_shared/doc_ocr_types.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -179,89 +169,12 @@ Deno.serve(async (req: Request) => {
   }
 
   // The owner's rule: GET.eKYC reads the document, GET.ocr only when GET.eKYC
-  // can't (unreachable, too slow, a server error, or it could not read the
-  // photo). No third-party AI is sent a document. Nothing is stored here.
+  // can't (_shared/doc_read.ts). No third-party AI is sent a document.
   const { data: provRow } = await admin.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
   const askedKeys = (ctx.permitFields ?? []).map((f) => f.key);
   const kind = ctx.isTaxiPermit ? null : ocrKindOf(ctx.docName, askedKeys);
-  const now = new Date();
-
-  const ekyc = ekycServer(provRow?.value);
-  if (ekyc) {
-    let type = ekycDocTypeFor(kind, ctx.docName, ctx.isTaxiPermit === true);
-    for (let tries = 0; tries < 2; tries++) {
-      try {
-        const r = ekycDocReadRequest(ekyc, front, images[1] ?? null, type);
-        const res = await fetch(r.url, {
-          method: r.method,
-          headers: r.headers,
-          body: r.body,
-          signal: AbortSignal.timeout(EKYC_DOC_READ_TIMEOUT_MS),
-        });
-        const got = readEkycDocument(res.status, await res.json().catch(() => null));
-        if ("read" in got) return json({ ok: true, result: verdictFromEkyc(got.read, askedKeys, ctx, now) });
-        console.log(`[document-ai-verify] get.ekyc ${type}: ${got.fallback}`);
-        // A type GET.eKYC does not know: once more, letting it tell.
-        if (got.fallback === "unknown_type" && type !== "auto") {
-          type = "auto";
-          continue;
-        }
-      } catch (e) {
-        console.log(`[document-ai-verify] get.ekyc ${type}: ${e instanceof Error ? e.message : e}`);
-      }
-      break;
-    }
-  }
-
-  // GET.ocr: what the paper is and its fields (/v1/analyse with its own type),
-  // else our own field list for a kind it has no type for.
-  const ocrSrv = ocrServer(provRow?.value);
-  if (!ocrSrv) return json({ ok: true, result: null, reason: ekyc ? "ekyc_failed" : "no_reader" });
-  let ocrIdentity: Parameters<typeof verdictFromOcr>[0] | null = null;
-  let ocrFields: Record<string, unknown> | null = null;
-  let ocrReachable = true;
-  if (kind) {
-    const type = ocrTypeFor(kind, ctx.docName, askedKeys);
-    try {
-      const r = ocrAnalyseRequest(ocrSrv, front.base64, type);
-      const res = await fetch(r.url, {
-        method: r.method,
-        headers: r.headers,
-        body: r.body,
-        signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
-      });
-      const read = readOcrAnalyse(res.status, await res.json().catch(() => null));
-      if ("wrong" in read) {
-        ocrIdentity = read;
-      } else if ("fields" in read) {
-        ocrIdentity = read;
-        ocrFields = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
-      } else {
-        console.log(`[document-ai-verify] get.ocr ${type}: ${read.error}`);
-      }
-    } catch (e) {
-      ocrReachable = false;
-      console.log(`[document-ai-verify] get.ocr ${type}: ${e instanceof Error ? e.message : e}`);
-    }
-  }
-  if (!ocrFields && ocrReachable && !(ocrIdentity && "wrong" in ocrIdentity)) {
-    try {
-      const r = ocrExtractRequest(ocrSrv, front.base64, docOcrExtractFields(ctx));
-      const res = await fetch(r.url, {
-        method: r.method,
-        headers: r.headers,
-        body: r.body,
-        signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
-      });
-      const read = readOcrExtract(res.status, await res.json().catch(() => null));
-      if (!("error" in read) && Object.keys(read.fields).length > 0) {
-        ocrFields = read.fields;
-        ocrIdentity ??= { confirmed: null, label: typeof read.fields.documentType === "string" ? read.fields.documentType : undefined };
-      } else if ("error" in read) console.log(`[document-ai-verify] get.ocr extract: ${read.error}`);
-    } catch (e) {
-      console.log(`[document-ai-verify] get.ocr extract: ${e instanceof Error ? e.message : e}`);
-    }
-  }
-  if (!ocrIdentity) return json({ ok: true, result: null, reason: "not_read" });
-  return json({ ok: true, result: verdictFromOcr(ocrIdentity, ocrFields, ctx, now) });
+  const read = await readDocument(provRow?.value, images, ctx, kind, askedKeys, new Date(), {
+    log: (m) => console.log(`[document-ai-verify] ${m}`),
+  });
+  return json({ ok: true, result: read.result, ...(read.reason ? { reason: read.reason } : {}) });
 });

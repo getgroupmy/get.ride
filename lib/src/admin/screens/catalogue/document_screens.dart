@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/doc_auto_check.dart' show autoApproveRuleText;
 import '../../../core/doc_kinds.dart' show docKindById, docKinds;
 import '../../../core/vehicle_onboarding.dart' show vehicleDocMinAge, vehicleDocTypeIds;
 import '../../../widgets/busy.dart';
@@ -632,6 +633,20 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
+          // 0485: how this document, new or old, is read and approved automatically.
+          Padding(
+            key: const ValueKey('required-doc-auto-rule'),
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              autoApproveRuleText(
+                readAs: f.effectiveReadAs,
+                vehicleDoc: _isVehicleDoc,
+                requireExpiry: f.options['requireExpiryDate'] ?? false,
+                hasPhoto: f.effectiveHasPhoto,
+              ),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
           const SectionLabel('Taxi Driver Permit', hint: 'For partner-teksi driver permit'),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
@@ -649,7 +664,7 @@ class _RequiredDocEditorState extends State<_RequiredDocEditor> {
             title: const Text("Has the person's photo"),
             subtitle: const Text(
                 'Licences, permits and IDs with the holder\'s photo. The upload is matched against the person\'s live '
-                'selfie (taken first on a phone); a low match marks the application "Needs a closer look".'),
+                'selfie (taken first on a phone) and their ID photo; a low match marks the application "Needs a closer look".'),
             value: f.effectiveHasPhoto,
             onChanged: (x) => setState(() => f.hasPhoto = x),
           ),

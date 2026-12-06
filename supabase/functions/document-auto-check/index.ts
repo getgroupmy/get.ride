@@ -1,0 +1,155 @@
+// ============================================================================
+// document-auto-check — Supabase Edge Function (migration 0485)
+// ----------------------------------------------------------------------------
+// The server's own reading of a partner or vehicle document saved for review,
+// compared with the vehicle (plate, the grant's owner) or the partner (ID or
+// passport number); the database approves it when everything matches and the
+// admin's Auto-approve is on. Also reads the plate on the four vehicle photos.
+// See _shared/doc_auto_check.ts.
+//
+// Request:  POST { document: { table, id } }    x-push-secret (the database)
+//           POST { vehicle_photos: { id } }      x-push-secret, or the
+//                                                vehicle's partner's token
+// Response: 200 { ... } · 400 bad_request · 401 not_signed_in ·
+//           403 not_authorized · 404 not_found · 429 rate_limited ·
+//           503 unavailable
+//
+// Deploy: supabase functions deploy document-auto-check --no-verify-jwt
+//   (the database calls it with its secret; a partner's token is checked here)
+// ============================================================================
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+import { type AutoCheckSource, type DocTable, handleAutoCheck, type PhotoSlot } from "../_shared/doc_auto_check.ts";
+import { readDocument } from "../_shared/doc_read.ts";
+import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } from "../_shared/doc_ocr.ts";
+import { storageObject } from "../_shared/face_compare.ts";
+import { base64 } from "../_shared/face_server.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-push-secret",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Max-Age": "7200",
+};
+
+const url = Deno.env.get("SUPABASE_URL") ?? "";
+const db = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+
+/** Only documents and vehicle photos are read here. */
+const BUCKETS = ["provider-documents", "vehicle-documents"];
+
+async function apiProviders(): Promise<unknown> {
+  const { data } = await db.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
+  return data?.value ?? null;
+}
+
+const PLATE_FIELDS = {
+  plate_number: {
+    type: "string",
+    description:
+      "The vehicle's registration number exactly as printed on its number plate. Empty when no number plate is visible.",
+  },
+};
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const reply = (body: unknown, status: number) =>
+    new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  if (req.method !== "POST") return reply({ error: "bad_request" }, 405);
+  const input = await req.json().catch(() => null);
+
+  try {
+    const out = await handleAutoCheck(input, {
+      authorization: req.headers.get("Authorization"),
+      secret: req.headers.get("x-push-secret"),
+    }, {
+      async webhookSecretOk(secret) {
+        const { data } = await db.rpc("push_webhook_secret_ok", { p_secret: secret });
+        return data === true;
+      },
+      async caller(authorization) {
+        const token = authorization?.replace(/^Bearer\s+/i, "").trim();
+        if (!token) return null;
+        const { data, error } = await db.auth.getUser(token);
+        return error ? null : data?.user?.id ?? null;
+      },
+      async rateOk(uid) {
+        const { data, error } = await db.rpc("auth_rate_take", {
+          p_bucket: "plate_photos",
+          p_key: uid,
+          p_limit: 10,
+          p_window: "1 hour",
+        });
+        return !error && data === 0;
+      },
+      async source(table: DocTable, id: string) {
+        const { data, error } = await db.rpc("document_auto_check_source", { p_table: table, p_id: id });
+        if (error) throw error;
+        return (data as AutoCheckSource | null) ?? null;
+      },
+      async download(fileUrl) {
+        const o = storageObject(fileUrl);
+        if (!o || !BUCKETS.includes(o.bucket)) return null;
+        const { data, error } = await db.storage.from(o.bucket).download(o.path);
+        return error || !data ? null : new Uint8Array(await data.arrayBuffer());
+      },
+      async read(images, ctx, kind) {
+        return await readDocument(
+          await apiProviders(),
+          images,
+          ctx,
+          kind,
+          (ctx.permitFields ?? []).map((f) => f.key),
+          new Date(),
+          { log: (m) => console.log(`[document-auto-check] ${m}`) },
+        );
+      },
+      async apply(table, id, fileUrl, check) {
+        const { data, error } = await db.rpc("document_auto_check_apply", {
+          p_table: table,
+          p_id: id,
+          p_file: fileUrl,
+          p_check: check,
+        });
+        if (error) throw error;
+        return (data ?? {}) as Record<string, unknown>;
+      },
+      async vehicle(id) {
+        const { data, error } = await db.rpc("vehicle_photos_source", { p_vehicle: id });
+        if (error) throw error;
+        return (data as { plate: string | null; owner: string | null; photos: Partial<Record<PhotoSlot, string | null>> } | null) ??
+          null;
+      },
+      async readPlate(bytes) {
+        const server = ocrServer(await apiProviders());
+        if (!server) return { error: "no GET.ocr key" };
+        try {
+          const r = ocrExtractRequest(server, base64(bytes), PLATE_FIELDS);
+          const res = await fetch(r.url, {
+            method: r.method,
+            headers: r.headers,
+            body: r.body,
+            signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
+          });
+          const read = readOcrExtract(res.status, await res.json().catch(() => null));
+          if ("error" in read) return { error: read.error };
+          const plate = read.fields.plate_number;
+          return typeof plate === "string" && plate.trim() ? plate.trim().slice(0, 20) : null;
+        } catch (e) {
+          return { error: e instanceof Error ? e.message : String(e) };
+        }
+      },
+      async applyPhotos(id, check) {
+        const { data, error } = await db.rpc("vehicle_photos_check_apply", { p_vehicle: id, p_check: check });
+        if (error) throw error;
+        return (data ?? {}) as Record<string, unknown>;
+      },
+    });
+    return reply(out.body, out.status);
+  } catch (e) {
+    console.log("[document-auto-check]", e instanceof Error ? e.message : e);
+    return reply({ error: "unavailable" }, 503);
+  }
+});

@@ -157,6 +157,8 @@ class _DocumentReadingScreenState extends ConsumerState<DocumentReadingScreen> {
                 onConnectGpu: fullAdmin ? () => _connect(DocReaderId.gpu) : null,
               ),
               const SizedBox(height: 16),
+              _AutoApproveCard(canEdit: canEdit),
+              const SizedBox(height: 16),
               _NasCard(
                 cfg: cfg,
                 readers: readers,
@@ -172,6 +174,61 @@ class _DocumentReadingScreenState extends ConsumerState<DocumentReadingScreen> {
             ]),
           );
         },
+      ),
+    );
+  }
+}
+
+/// Auto-approve (0485): documents the server read and found matching are
+/// approved at once; the rest wait for the admin with the reasons shown.
+class _AutoApproveCard extends ConsumerStatefulWidget {
+  const _AutoApproveCard({required this.canEdit});
+  final bool canEdit;
+
+  @override
+  ConsumerState<_AutoApproveCard> createState() => _AutoApproveCardState();
+}
+
+class _AutoApproveCardState extends ConsumerState<_AutoApproveCard> {
+  bool? _on;
+
+  Future<void> _set(bool on) async {
+    final before = _on;
+    setState(() => _on = on);
+    var stored = on;
+    final ok = await runAdminAction(context, () async {
+      stored = await ref.read(documentReadingRepositoryProvider).setAutoApprove(on);
+    });
+    if (!mounted) return;
+    setState(() => _on = ok ? stored : before);
+    if (ok) ref.invalidate(documentAutoApproveProvider);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final on = _on ?? ref.watch(documentAutoApproveProvider).value;
+    if (on == null) return const SizedBox.shrink();
+    final t = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          SwitchListTile(
+            key: const ValueKey('doc-auto-approve'),
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Auto-approve documents that match'),
+            value: on,
+            onChanged: widget.canEdit ? _set : null,
+          ),
+          Text(
+            'Each partner and vehicle document is read again on the server (GET.eKYC, then GET.ocr) and approved '
+            "when it matches: a vehicle paper's plate and owner are the grant's (VOC) and one of the four vehicle "
+            "photos shows the plate; a partner's paper carries their ID or passport number; a document with their "
+            'photo matches both their live selfie and their ID photo; a required expiry is read and in the future. '
+            'Anything else waits for you, with the reasons shown on the document.',
+            style: t.textTheme.bodySmall,
+          ),
+        ]),
       ),
     );
   }

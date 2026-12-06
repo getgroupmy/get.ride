@@ -135,6 +135,16 @@ class _FakeVehicles extends VehicleOnboardingRepository {
       ..addAll(rows);
   }
 
+  /// 0485: whether a photo shows the plate (null: not checked).
+  bool? plateOk;
+  int plateChecks = 0;
+
+  @override
+  Future<bool?> platePhotoCheck(String vehicleId) async {
+    plateChecks++;
+    return plateOk;
+  }
+
   @override
   Future<String> uploadPhoto(String vehicleId, String slot, Uint8List bytes, String fileName) async =>
       'https://x/storage/v1/object/public/vehicle-documents/$vehicleId/photos/$slot.jpg';
@@ -690,7 +700,15 @@ void main() {
         await _tap(tester, find.byKey(ValueKey('vehicle-photo-$slot')));
       }
       expect(find.byKey(const ValueKey('vehicle-authorisation')), findsNothing, reason: 'the owner is the driver');
+      // 0485: no photo shows the plate: asked to retake one, or go on.
+      h.vehicles.plateOk = false;
       await _tap(tester, find.byKey(const ValueKey('vehicle-continue')));
+      expect(find.byKey(const ValueKey('plate-photo-notice')), findsOneWidget);
+      expect(h.vehicles.plateChecks, 1);
+      await _tap(tester, find.text('Retake a photo'));
+      expect(find.text('Upload vehicle documents'), findsNothing, reason: 'stays to retake a photo');
+      await _tap(tester, find.byKey(const ValueKey('vehicle-continue')));
+      await _tap(tester, find.text('Continue anyway'));
       expect(h.repo.patches.last['registration_steps'], ['details', 'vehicle']);
       expect(find.text('Upload vehicle documents'), findsOneWidget);
       _noOverflow(tester);
