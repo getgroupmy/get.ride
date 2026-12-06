@@ -450,18 +450,22 @@ export function normalizeResult(raw: string, ctx: DocumentAiContext, now: Date):
     ? [...new Set((ex.documentNumbers as unknown[]).map((v) => clip(v)).filter((v): v is string => !!v))].slice(0, 12)
     : [];
   const confidence = Number(p.confidence ?? 0);
+  const startDate = normDate(ex.startDate);
+  const dates = isInsuranceDoc(ctx.docName)
+    ? insuranceExpiry(startDate, normDate(ex.expiryDate), now)
+    : { expiryDate: normDate(ex.expiryDate), note: null };
   return {
     isReal: Boolean(p.isReal),
     isRelevant: Boolean(p.isRelevant),
     matchesTitle: Boolean(p.matchesTitle ?? (p.isReal && p.isRelevant)),
     detectedTitle: String(p.detectedTitle ?? "").slice(0, 120),
     confidence: Number.isFinite(confidence) ? Math.max(0, Math.min(1, confidence)) : 0,
-    reason: String(p.reason ?? "").slice(0, 400),
+    reason: `${String(p.reason ?? "")}${dates.note ? ` ${dates.note}` : ""}`.trim().slice(0, 400),
     extracted: {
       documentNumber: clip(ex.documentNumber),
       documentNumbers: numbers,
-      startDate: normDate(ex.startDate),
-      expiryDate: normDate(ex.expiryDate),
+      startDate,
+      expiryDate: dates.expiryDate,
       insuranceProviderName: clip(ex.insuranceProviderName),
       isPwd: typeof ex.isPwd === "boolean" ? ex.isPwd : null,
       issuanceCountry: clip(ex.issuanceCountry),
@@ -605,6 +609,56 @@ function applyOcrPermitFields(
   return out;
 }
 
+
+/** An insurance or takaful paper (policy, certificate, cover note). */
+export function isInsuranceDoc(docName: string | null | undefined): boolean {
+  return /insur|insuran|takaful|cover\s*note/i.test(docName ?? "");
+}
+
+/** yyyy-mm-dd, a number of months later (end of month kept in range). */
+function addMonthsIso(iso: string, months: number, days = 0): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1 + months, d + days));
+  return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(t.getUTCDate())}`;
+}
+
+/**
+ * The owner's rule: insurance runs at least a year from its start date
+ * unless the paper says otherwise. A year from 2025-08-31 ends 2026-08-30.
+ *
+ *   * a start date and no expiry: the expiry is a year on;
+ *   * an expiry before the start, or more than 13 months after it (a misread
+ *     year, e.g. 2076): the expiry is a year on;
+ *   * a shorter period the paper states is kept;
+ *   * no start date and an expiry more than 13 months away: left empty for
+ *     the person to type, as it can't be right.
+ */
+export function insuranceExpiry(
+  startDate: string | null,
+  expiryDate: string | null,
+  now: Date,
+): { expiryDate: string | null; note: string | null } {
+  const isIso = (v: string | null): v is string => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  if (isIso(startDate)) {
+    const yearOn = addMonthsIso(startDate, 12, -1);
+    const latest = addMonthsIso(startDate, 13);
+    if (!isIso(expiryDate)) {
+      return { expiryDate: yearOn, note: "Expiry date set to one year from the start date; check it." };
+    }
+    if (expiryDate < startDate || expiryDate > latest) {
+      return { expiryDate: yearOn, note: "The expiry date read didn't fit the start date, so it was set to one year from the start date; check it." };
+    }
+    return { expiryDate, note: null };
+  }
+  if (isIso(expiryDate)) {
+    const today = `${now.getUTCFullYear()}-${pad2(now.getUTCMonth() + 1)}-${pad2(now.getUTCDate())}`;
+    if (expiryDate > addMonthsIso(today, 13)) {
+      return { expiryDate: null, note: "The expiry date read is too far ahead for insurance; type it in." };
+    }
+  }
+  return { expiryDate, note: null };
+}
+
 /**
  * Overlay GET.ocr's /v1/extract reading onto the AI result: GET.ocr is the
  * authoritative reader, so each text field it read wins over the AI's, and its
@@ -617,15 +671,25 @@ export function applyOcrFields(
   result: DocumentAiVerificationResult,
   fields: Record<string, unknown>,
   ctx: DocumentAiContext,
+  now: Date = new Date(),
 ): DocumentAiVerificationResult {
   const ex = result.extracted;
+  const startDate = normDate(fields.startDate) ?? ex.startDate;
+  let expiryDate = normDate(fields.expiryDate) ?? ex.expiryDate;
+  let reason = result.reason;
+  if (isInsuranceDoc(ctx.docName)) {
+    const fixed = insuranceExpiry(startDate, expiryDate, now);
+    if (fixed.note) reason = `${reason} ${fixed.note}`.trim().slice(0, 400);
+    expiryDate = fixed.expiryDate;
+  }
   return {
     ...result,
+    reason,
     extracted: {
       ...ex,
       documentNumber: clip(fields.documentNumber) ?? ex.documentNumber,
-      startDate: normDate(fields.startDate) ?? ex.startDate,
-      expiryDate: normDate(fields.expiryDate) ?? ex.expiryDate,
+      startDate,
+      expiryDate,
       insuranceProviderName: clip(fields.insuranceProviderName) ?? ex.insuranceProviderName,
       issuanceCountry: clip(fields.issuanceCountry) ?? ex.issuanceCountry,
       documentName: clip(fields.documentName) ?? clip(fields.documentType) ?? ex.documentName,

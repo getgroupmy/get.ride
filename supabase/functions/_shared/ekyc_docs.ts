@@ -230,7 +230,7 @@ export function verdictFromEkyc(
     verifiedAt: now.toISOString(),
   };
   const fields = wrong ? null : ekycCheckFields(answer, askedKeys);
-  return { ...(fields ? applyOcrFields(base, fields, ctx) : base), engine: "get.ekyc" };
+  return { ...(fields ? applyOcrFields(base, fields, ctx, now) : base), engine: "get.ekyc" };
 }
 
 /**
@@ -259,5 +259,5 @@ export function verdictFromOcr(
     rawText: "",
     verifiedAt: now.toISOString(),
   };
-  return { ...(fields && !wrong ? applyOcrFields(base, fields, ctx) : base), engine: "get.ocr" };
+  return { ...(fields && !wrong ? applyOcrFields(base, fields, ctx, now) : base), engine: "get.ocr" };
 }

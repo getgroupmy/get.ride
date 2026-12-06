@@ -7,6 +7,8 @@ import { assert, assertEquals, assertStringIncludes } from "jsr:@std/assert@1.0.
 
 import {
   applyOcrFields,
+  insuranceExpiry,
+  isInsuranceDoc,
   keyRefused,
   bearerToken,
   buildUserText,
@@ -332,4 +334,52 @@ Deno.test("GET.ocr overlays a permit type's own fields; a plain doc's permit/tax
   );
   assertEquals(plain.extracted.taxiPermit, null);
   assertEquals(plain.extracted.permitFields, null);
+});
+
+// ---- Insurance runs a year from its start date (the owner's rule) ----------------------------------
+Deno.test("insurance: a year from the start date fills a missing expiry", () => {
+  const r = insuranceExpiry("2025-08-31", null, new Date("2026-01-10T00:00:00Z"));
+  assertEquals(r.expiryDate, "2026-08-30");
+  assert(r.note);
+});
+
+Deno.test("insurance: a misread year (2076) becomes a year from the start date", () => {
+  assertEquals(insuranceExpiry("2025-08-31", "2076-08-30", new Date()).expiryDate, "2026-08-30");
+  assertEquals(insuranceExpiry("2025-08-31", "2016-08-30", new Date()).expiryDate, "2026-08-30");
+});
+
+Deno.test("insurance: a period the paper states is kept", () => {
+  const year = insuranceExpiry("2025-08-31", "2026-08-30", new Date());
+  assertEquals(year, { expiryDate: "2026-08-30", note: null });
+  // A shorter cover note stays as stated.
+  assertEquals(insuranceExpiry("2025-08-31", "2025-11-30", new Date()).expiryDate, "2025-11-30");
+});
+
+Deno.test("insurance: a leap day start ends the day before a year on", () => {
+  assertEquals(insuranceExpiry("2024-02-29", null, new Date()).expiryDate, "2025-02-28");
+  assertEquals(insuranceExpiry("2026-01-01", null, new Date()).expiryDate, "2026-12-31");
+});
+
+Deno.test("insurance: no start date and an expiry decades away is left for the person", () => {
+  const now = new Date("2026-12-06T00:00:00Z");
+  assertEquals(insuranceExpiry(null, "2076-08-30", now).expiryDate, null);
+  assertEquals(insuranceExpiry(null, "2027-08-30", now).expiryDate, "2027-08-30");
+});
+
+Deno.test("insurance: applyOcrFields applies the rule to insurance only", () => {
+  const base = {
+    isReal: true, isRelevant: true, matchesTitle: true, detectedTitle: "", confidence: 0.9,
+    reason: "Read by GET.eKYC.", rawText: "", verifiedAt: "",
+    extracted: {
+      documentNumber: null, documentNumbers: [], startDate: null, expiryDate: null, insuranceProviderName: null,
+      isPwd: null, issuanceCountry: null, documentName: null, taxiPermit: null, permitFields: null,
+    },
+  };
+  const ins = applyOcrFields(base, { startDate: "2025-08-31", expiryDate: "2076-08-30" }, { docName: "Vehicle Insurance" });
+  assertEquals(ins.extracted.expiryDate, "2026-08-30");
+  assertStringIncludes(ins.reason, "one year from the start date");
+  const road = applyOcrFields(base, { startDate: "2025-08-31", expiryDate: "2076-08-30" }, { docName: "Road Tax" });
+  assertEquals(road.extracted.expiryDate, "2076-08-30");
+  assertEquals(isInsuranceDoc("Takaful cover note"), true);
+  assertEquals(isInsuranceDoc("Driving Licence"), false);
 });
