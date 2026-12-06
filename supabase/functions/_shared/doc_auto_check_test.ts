@@ -137,6 +137,23 @@ Deno.test("partner paper: the ID or passport number is the partner's", () => {
   );
 });
 
+Deno.test("partner paper: a bank letter's holder is the partner", () => {
+  const bank = partnerSrc({ doc_name: "Bank statement", values: {} });
+  assertEquals(decideDocument(bank, result({ holder: "AINA BINTI RAHMAN" }, { expiryDate: null }), NOW).reasons, []);
+  assertEquals(decideDocument(bank, result({ holder: "SITI BINTI ALI" }, { expiryDate: null }), NOW).reasons, ["name_differs"]);
+  assertEquals(decideDocument(bank, result({}, { expiryDate: null }), NOW).reasons, ["no_name_read"]);
+});
+
+Deno.test("a new Required Document: read and checked by its Read as, or the generic fields", () => {
+  // Added later by the admin, read as nothing GET.ocr knows: the holder's ID still decides.
+  const cert = partnerSrc({ doc_name: "Good conduct certificate", values: { readAs: "certificate" } });
+  assertEquals(autoCheckKind(cert.values, cert.doc_name!), null);
+  assertEquals(decideDocument(cert, result({ fullName: "AINA RAHMAN", idNumber: "900101145678" }, { expiryDate: null }), NOW).reasons, []);
+  // A new vehicle paper: the plate decides.
+  const permit = vehicleSrc({ doc_name: "Port access pass", values: { readAs: "none" } });
+  assertEquals(decideDocument(permit, result({ plate: "WXY1234" }), NOW).reasons, []);
+});
+
 Deno.test("not a document, the wrong one, or not read", () => {
   assertEquals(decideDocument(partnerSrc(), result({ idNumber: "900101145678" }, {}, { isReal: false }), NOW).reasons, ["not_a_document"]);
   assertEquals(decideDocument(partnerSrc(), result({ idNumber: "900101145678" }, {}, { matchesTitle: false }), NOW).reasons, ["wrong_document"]);

@@ -39,4 +39,17 @@ void main() {
     expect(ocrCaptureType(k('puspakom'), 'Inspection'), 'vehicle_inspection');
     expect(ocrCaptureType(k('evp'), 'EVP'), 'driver_permit');
   });
+
+  test('every Required Document, new ones too, shows how it is auto-approved', () {
+    expect(
+      autoApproveRuleText(readAs: 'cover', vehicleDoc: true, requireExpiry: true, hasPhoto: false),
+      "Approved automatically (when Auto-approve is on) once it is read on the server and the plate on it is the "
+      "vehicle's, the owner's ID number or name is the grant's (VOC), one of the four vehicle photos shows the plate "
+      'and the expiry is read from it and in the future. Otherwise an admin reviews it, with the reasons.',
+    );
+    expect(autoApproveRuleText(readAs: 'none', vehicleDoc: false, requireExpiry: false, hasPhoto: true),
+        contains("the ID or passport number on it is the partner's and the photo on it matches the partner's live selfie and ID photo"));
+    expect(autoApproveRuleText(readAs: 'ssm', vehicleDoc: false, requireExpiry: false, hasPhoto: false),
+        startsWith('Not approved automatically'));
+  });
 }

@@ -23,6 +23,7 @@ String autoCheckReasonText(String reason) => switch (reason) {
   'no_partner_id' => 'GET.ride has no ID number for the partner to compare with.',
   'no_id_read' => 'No ID or passport number could be read.',
   'name_differs' => "The name is not the partner's.",
+  'no_name_read' => "The account holder's name could not be read.",
   // What the database waits on (auto_check.waiting).
   'read' => 'The reading did not match.',
   'stale' => 'A newer photo is being read.',
@@ -74,4 +75,34 @@ String? platePhotoText(Map<String, dynamic> vehicle) {
   return c['ok'] == true && seen is String
       ? 'The plate shows on the $seen photo.'
       : 'None of the four photos shows the plate.';
+}
+
+/// How a Required Document is auto-checked (0485), for the admin adding or
+/// editing it: the same rules apply to every document, today's and new ones,
+/// by what it is read as ([readAs], a DocKind id or 'none').
+String autoApproveRuleText({
+  required String readAs,
+  required bool vehicleDoc,
+  required bool requireExpiry,
+  required bool hasPhoto,
+}) {
+  final parts = <String>[];
+  if (vehicleDoc) {
+    parts.add("the plate on it is the vehicle's");
+    if (readAs == 'grant' || readAs == 'voc' || readAs == 'cover') {
+      parts.add("the owner's ID number or name is the grant's (VOC)");
+    }
+    parts.add('one of the four vehicle photos shows the plate');
+  } else if (readAs == 'ssm') {
+    return 'Not approved automatically: it carries no personal ID number. An admin reviews it.';
+  } else if (readAs == 'bank') {
+    parts.add("the account holder's name is the partner's");
+  } else {
+    parts.add("the ID or passport number on it is the partner's");
+  }
+  if (requireExpiry) parts.add('the expiry is read from it and in the future');
+  if (hasPhoto) parts.add("the photo on it matches the partner's live selfie and ID photo");
+  final last = parts.removeLast();
+  return 'Approved automatically (when Auto-approve is on) once it is read on the server and '
+      '${parts.isEmpty ? last : '${parts.join(', ')} and $last'}. Otherwise an admin reviews it, with the reasons.';
 }

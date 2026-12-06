@@ -226,6 +226,10 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
     if ((kind === "grant" || kind === "cover") && !idHit && !nameHit && !reasons.some((r) => r.startsWith("owner_"))) {
       reasons.push("no_owner_read");
     }
+  } else if (autoCheckKind(src.values, src.doc_name ?? "") === "bank") {
+    // A bank letter names the account holder, with no ID number on it.
+    if (!holderNames.length) reasons.push("no_name_read");
+    else if (!holderNames.some((n) => src.person.names.some((m) => sameName(n, m)))) reasons.push("name_differs");
   } else {
     const known = src.person.ids.map(normCode).filter(Boolean);
     const candidates = [...holderIds, ...(number ? [number] : [])].map(normCode).filter(Boolean);
