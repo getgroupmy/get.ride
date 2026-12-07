@@ -153,6 +153,34 @@ create trigger trg_profile_portrait_subject_erased
   before delete on public.profile_portrait_subjects
   for each row execute function public.profile_portrait_subject_erased();
 
+-- A finally deleted account (admin_final_delete_account blanks the profile
+-- rather than deleting it): the AI picture goes with the real photo, open
+-- requests stop, and the study photos are erased at GET.image (the subject's
+-- delete queues it).
+create or replace function public.profile_portrait_account_deleted()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.final_deleted_at is not null and old.final_deleted_at is null then
+    update public.profiles set ai_edited_portrait = null, ai_edited_portrait_at = null where id = new.id;
+    update public.partners set ai_edited_portrait = null where auth_user_id = new.id;
+    update public.profile_portraits
+       set status = 'cancelled', error = 'account_deleted', finished_at = now()
+     where user_id = new.id and status in ('held', 'queued', 'sent');
+    delete from public.profile_portrait_subjects where user_id = new.id;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.profile_portrait_account_deleted() from public, anon, authenticated;
+drop trigger if exists trg_profiles_portrait_account_deleted on public.profiles;
+create trigger trg_profiles_portrait_account_deleted
+  after update of final_deleted_at on public.profiles
+  for each row execute function public.profile_portrait_account_deleted();
+
 -- ---- Asking the function ------------------------------------------------------------------------------
 create or replace function public.profile_portrait_kick()
 returns boolean

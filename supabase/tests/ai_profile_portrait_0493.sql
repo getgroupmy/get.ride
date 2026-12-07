@@ -139,9 +139,14 @@ values ('00000000-0000-0000-0000-0000000493a2', 'id', 'rider_gate', 'https://x/I
 select pg_temp.check((select status = 'cancelled' from public.profile_portraits
                        where user_id = '00000000-0000-0000-0000-0000000493a2'), 'rejected: never sent');
 
--- An erased person's study photos are erased at GET.image too.
-delete from public.profile_portrait_subjects where user_id = '00000000-0000-0000-0000-0000000493a1';
-select pg_temp.check((select count(*) = 1 from public.profile_portrait_outbox where kind = 'erase'), 'erase owed');
+-- A finally deleted account: the picture goes, and the study photos are erased at GET.image too.
+update public.profiles set final_deleted_at = now() where id = '00000000-0000-0000-0000-0000000493a1';
+select pg_temp.check((select ai_edited_portrait is null from public.profiles
+                       where id = '00000000-0000-0000-0000-0000000493a1'), 'the picture goes');
+select pg_temp.check((select count(*) = 1 from public.profile_portrait_outbox
+                       where kind = 'erase' and length(payload ->> 'subject') = 64), 'erase owed');
+select pg_temp.check(not exists (select 1 from public.profile_portrait_subjects
+                                  where user_id = '00000000-0000-0000-0000-0000000493a1'), 'the subject is gone here');
 
 rollback;
 select 'ai_profile_portrait_0493: all passed';
