@@ -16,6 +16,7 @@ import {
 import {
   OCR_EXTRACT_TIMEOUT_MS,
   ocrExtractRequest,
+  ocrRefFor,
   ocrServer,
   readOcrExtract,
   serverReaders,
@@ -124,8 +125,11 @@ Deno.serve(async (req: Request) => {
       // GET.ocr's own driver_permit reader first (doc_ocr_types.ts), then our own
       // field list as before (not after a timeout: GET.ocr is not answering).
       let reachable = true;
+      // get.ocr's reference: the slot, with the uploader's verified ID number
+      // when a partner's own staff uploads it (an admin's upload: the slot only).
+      const ref = await ocrRefFor(admin, appr ? uid : null, "driver_permit");
       try {
-        const rq = ocrAnalyseRequest(server, image.base64, "driver_permit");
+        const rq = ocrAnalyseRequest(server, image.base64, "driver_permit", ref);
         const res = await fetch(rq.url, {
           method: rq.method,
           headers: rq.headers,
@@ -148,7 +152,7 @@ Deno.serve(async (req: Request) => {
         console.log(`[vehicle-permit-read] get.ocr driver_permit error: ${e instanceof Error ? e.message : e}`);
       }
       if (reachable) try {
-        const rq = ocrExtractRequest(server, image.base64, PERMIT_EXTRACT_FIELDS);
+        const rq = ocrExtractRequest(server, image.base64, PERMIT_EXTRACT_FIELDS, ref);
         const res = await fetch(rq.url, {
           method: rq.method,
           headers: rq.headers,

@@ -37,9 +37,11 @@ import {
   mykadFromExtract,
   mykadReaderOn,
   OCR_TYPED_EXTRACT_TIMEOUT_MS,
+  ocrRefFor,
   ocrServer,
   readTypedExtract,
   typedExtractRequest,
+  uploadSlot,
 } from "../_shared/doc_ocr.ts";
 
 const reply = (body: unknown, status = 200) =>
@@ -70,11 +72,11 @@ const DUPLICATE_CLOSE_REASON = "GET.ride: this ID number is already on another a
 // needs_model at once rather than wait for its model; the short timeout stays as
 // a cap. Mirrors id-read's readProfileMykad; the verdict stays GET.eKYC's, only
 // the fields move. A card left unread can be read again by the person (0484).
-async function readMykadFields(providers: unknown, image: Uint8Array): Promise<MyKadFields | null> {
+async function readMykadFields(providers: unknown, image: Uint8Array, ref: string | null): Promise<MyKadFields | null> {
   const server = ocrServer(providers);
   if (!server) return null;
   try {
-    const r = typedExtractRequest(server, base64(image), "mykad", "never");
+    const r = typedExtractRequest(server, base64(image), "mykad", "never", ref);
     const res = await fetch(r.url, {
       method: r.method,
       headers: r.headers,
@@ -152,7 +154,7 @@ Deno.serve(async (req) => {
     // Copy the photos into the person's own folder, where admins' review
     // screens and the profile already look.
     const stamp = Date.now();
-    const copy = async (kind: string): Promise<{ url: string; bytes: Uint8Array } | null> => {
+    const copy = async (kind: string): Promise<{ url: string; path: string; bytes: Uint8Array } | null> => {
       const r = await get(`/media/${kind}`);
       if (r.status === 404) return null;
       if (!r.ok) throw new Error(`${kind}: HTTP ${r.status}`);
@@ -167,7 +169,7 @@ Deno.serve(async (req) => {
       // stores), so the admin review screens and the profile can sign and show
       // it; ekyc_apply still binds it to the person (ekyc_photo_bound). The bytes
       // are kept so GET.ocr can read a MyKad off the front without fetching again.
-      return { url: db.storage.from("ID_Image").getPublicUrl(path).data.publicUrl, bytes };
+      return { url: db.storage.from("ID_Image").getPublicUrl(path).data.publicUrl, path, bytes };
     };
     const front = await copy("document_front");
     if (!front) throw new Error("no document photo");
@@ -185,7 +187,7 @@ Deno.serve(async (req) => {
       docTypeOf((extracted ?? {}) as Record<string, unknown>) === "mykad" &&
       mykadReaderOn(await setting("document_reading"))
     ) {
-      mykad = await readMykadFields(providers, front.bytes);
+      mykad = await readMykadFields(providers, front.bytes, await ocrRefFor(db, session.user_id, uploadSlot(front.path)));
     }
 
     // Saved before ekyc_apply marks the session completed (0480), so the app,

@@ -305,7 +305,13 @@ export interface AutoCheckDeps {
   source(table: DocTable, id: string): Promise<AutoCheckSource | null>;
   /** Downloads a stored file by its URL; null when it is not ours or gone. */
   download(url: string): Promise<Uint8Array | null>;
-  read(images: InlineImage[], ctx: DocumentAiContext, kind: OcrKind | null): Promise<{ result: DocCheckResult | null; reason?: string }>;
+  /** [src]: the document read, so index.ts can name it in get.ocr's reference. */
+  read(
+    images: InlineImage[],
+    ctx: DocumentAiContext,
+    kind: OcrKind | null,
+    src?: AutoCheckSource,
+  ): Promise<{ result: DocCheckResult | null; reason?: string }>;
   apply(table: DocTable, id: string, fileUrl: string | null, check: AutoCheck): Promise<Record<string, unknown>>;
   /** The vehicle's plate, owner and four photos (vehicle_photos_source). */
   vehicle(id: string): Promise<
@@ -313,7 +319,7 @@ export interface AutoCheckDeps {
   >;
   /** GET.ocr's reading of the plate on one photo: the text, null for none,
    *  or an error when GET.ocr could not answer. */
-  readPlate(bytes: Uint8Array): Promise<string | null | { error: string }>;
+  readPlate(bytes: Uint8Array, about?: { userId: string | null; slot: string }): Promise<string | null | { error: string }>;
   applyPhotos(id: string, check: PhotosCheck): Promise<Record<string, unknown>>;
 }
 
@@ -362,7 +368,7 @@ export async function handleAutoCheck(
         missing.push(slot);
         return;
       }
-      const got = await deps.readPlate(bytes);
+      const got = await deps.readPlate(bytes, { userId: v.owner, slot: `vehicle_photo:${slot}` });
       if (got && typeof got === "object") unavailable = true;
       else reads[slot] = got;
     }));
@@ -404,7 +410,7 @@ export async function handleAutoCheck(
     }
     images.push({ mime, base64: b64(bytes) });
   }
-  const read = await deps.read(images, autoCheckContext(src, kind), kind);
+  const read = await deps.read(images, autoCheckContext(src, kind), kind, src);
   // No reader answered: nothing is kept, the admin reviews it as before.
   if (!read.result && read.reason !== "not_read") return { status: 200, body: { skipped: read.reason ?? "no_reader" } };
   const check = decideDocument(src, read.result, now);

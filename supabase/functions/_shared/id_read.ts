@@ -400,7 +400,7 @@ export interface IdReadDeps {
   /** Read [image] with GET.ocr; null when no GET.ocr key is set, { error } when
    *  the server failed. Google Vision stays this module's own call (annotate),
    *  so get.ocr's import never has to reach this shared module. */
-  ocrText?(image: Uint8Array): Promise<{ text: string } | { error: string } | null>;
+  ocrText?(image: Uint8Array, about?: { userId: string; path: string | null }): Promise<{ text: string } | { error: string } | null>;
   /** Whether a MyKad read by position (GET.ocr's own /v1/extract reader) is
    *  wanted for this check's owner: the admin switched the MyKad reader on
    *  (document_reading.mykadReader, migration 0447) and the person's keyed IC is
@@ -412,7 +412,7 @@ export interface IdReadDeps {
    *  card, so the text readers run. Only asked when mykadReaderWanted answered
    *  true. GET.ocr's own import stays in index.ts, so this module never reaches
    *  the doc_ocr helpers (as with ocrText). */
-  mykadRead?(image: Uint8Array): Promise<CardRead | null>;
+  mykadRead?(image: Uint8Array, about?: { userId: string; path: string | null }): Promise<CardRead | null>;
 }
 
 export interface Result {
@@ -488,7 +488,7 @@ async function readServerSide(row: IdCheckRow, apiProviders: unknown, deps: IdRe
   if (deps.mykadReaderWanted && deps.mykadRead && (await deps.mykadReaderWanted(row.user_id))) {
     image = where ? await deps.download(where.bucket, where.path) : null;
     if (image && image.length <= MAX_IMAGE_BYTES) {
-      const card = await deps.mykadRead(image);
+      const card = await deps.mykadRead(image, { userId: row.user_id, path: where?.path ?? null });
       if (card) return await storeRead(row, card, deps);
     }
   }
@@ -498,7 +498,7 @@ async function readServerSide(row: IdCheckRow, apiProviders: unknown, deps: IdRe
     if (image === undefined) image = where ? await deps.download(where.bucket, where.path) : null;
     if (!image) return { status: 200, body: { state: "not_read", reason: "no_photo" } };
     if (image.length > MAX_IMAGE_BYTES) return { status: 200, body: { state: "not_read", reason: "too_big" } };
-    const v = await deps.ocrText(image);
+    const v = await deps.ocrText(image, { userId: row.user_id, path: where?.path ?? null });
     if (v && !("error" in v) && v.text.trim()) return await storeRead(row, readCardText(v.text), deps);
     // No GET.ocr key, GET.ocr down, or nothing read → Google Vision, same image.
     return await readWithVision(row, apiProviders, deps, image);

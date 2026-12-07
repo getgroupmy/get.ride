@@ -19,11 +19,12 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 import {
   AUTHENTICITY_TIMEOUT_MS,
+  authenticitySlot,
   type ClaimedCheck,
   handleAuthenticity,
   ORIGINALS_BUCKET,
 } from "../_shared/doc_authenticity.ts";
-import { ocrServer } from "../_shared/doc_ocr.ts";
+import { ocrRefFor, ocrServer } from "../_shared/doc_ocr.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -90,6 +91,11 @@ Deno.serve(async (req) => {
         if (!BUCKETS.has(bucket) || path.includes("..")) return null;
         const { data, error } = await db.storage.from(bucket).download(path);
         return error || !data ? null : new Uint8Array(await data.arrayBuffer());
+      },
+      // get.ocr's reference: the slot, with the owner's verified ID number.
+      async refFor(c) {
+        const { data } = await db.from("document_authenticity_checks").select("owner_id").eq("id", c.id).maybeSingle();
+        return await ocrRefFor(db, (data as { owner_id?: string | null } | null)?.owner_id ?? null, authenticitySlot(c));
       },
       async call(r) {
         const res = await fetch(r.url, {

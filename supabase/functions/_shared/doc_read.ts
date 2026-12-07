@@ -52,7 +52,12 @@ export async function readDocument(
   kind: OcrKind | null,
   askedKeys: string[],
   now: Date,
-  opts: { fetch?: Fetcher; log?: (m: string) => void } = {},
+  opts: {
+    fetch?: Fetcher;
+    log?: (m: string) => void;
+    /** get.ocr's reference for one side of the document (doc_ocr.ts ocrRef). */
+    refFor?: (side: "front" | "back") => string | null;
+  } = {},
 ): Promise<DocRead> {
   const get: Fetcher = opts.fetch ?? ((u, i) => fetch(u, i));
   const log = opts.log ?? ((m: string) => console.log(m));
@@ -118,7 +123,7 @@ export async function readDocument(
   let reachable = true;
   /** GET.ocr's reading of one side as [type]. */
   const analyse = async (side: InlineImage, type: OcrType) => {
-    const r = ocrAnalyseRequest(ocrSrv, side.base64, type);
+    const r = ocrAnalyseRequest(ocrSrv, side.base64, type, opts.refFor?.(side === back ? "back" : "front") ?? null);
     const res = await get(r.url, {
       method: r.method,
       headers: r.headers,
@@ -157,7 +162,7 @@ export async function readDocument(
   }
   if (!fields && reachable && !(identity && "wrong" in identity)) {
     try {
-      const r = ocrExtractRequest(ocrSrv, front.base64, docOcrExtractFields(ctx));
+      const r = ocrExtractRequest(ocrSrv, front.base64, docOcrExtractFields(ctx), opts.refFor?.("front") ?? null);
       const res = await get(r.url, {
         method: r.method,
         headers: r.headers,

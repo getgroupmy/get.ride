@@ -165,6 +165,9 @@ Deno.test("one /v1/analyse call: the file, the type expected and want identify,e
   assertEquals(rq.body.get("want"), "identify,extract");
   const file = rq.body.get("file") as File;
   assertEquals(await file.text(), "ABC");
+  assertEquals(rq.body.get("external_ref"), null);
+  const withRef = ocrAnalyseRequest({ url: "https://ocr.example", secret: "k" }, "QUJD", "road_tax", "doc:road_tax:front");
+  assertEquals(withRef.body.get("external_ref"), "doc:road_tax:front");
 });
 
 Deno.test("analyse: the fields of the paper asked for, with its layout's name", () => {

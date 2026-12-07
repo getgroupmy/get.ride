@@ -9,6 +9,7 @@ import {
   AUTHENTICITY_MAX_BYTES,
   type AuthenticityDeps,
   authenticityRequest,
+  authenticitySlot,
   type ClaimedCheck,
   documentTypeFor,
   handleAuthenticity,
@@ -246,6 +247,11 @@ Deno.test("the request: multipart file, type, side, and the key in X-API-Key", a
     side: null,
   });
   assertEquals(bare.body.get("document_type"), null);
+  assertEquals(bare.body.get("external_ref"), null);
+  const withRef = authenticityRequest(server, JPEG, { documentType: null, side: null, ref: "vehicle_documents:front" });
+  assertEquals(withRef.body.get("external_ref"), "vehicle_documents:front");
+  assertEquals(authenticitySlot({ subject: "vehicle_documents", part: "file_url_back", path: "x" }), "vehicle_documents:file_url_back");
+  assertEquals(authenticitySlot({ subject: null, part: null, path: "x" }), "document");
   assertEquals(
     sniffContentType(new TextEncoder().encode("%PDF-1.7")).type,
     "application/pdf",

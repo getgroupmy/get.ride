@@ -1,6 +1,7 @@
 import { assertEquals } from "jsr:@std/assert@1.0.19";
 
 import {
+  docSlot,
   extractStampAcross,
   extractTimings,
   isMyKadNumber,
@@ -8,6 +9,8 @@ import {
   mykadFromExtract,
   mykadReaderOn,
   ocrExtractRequest,
+  ocrRef,
+  ocrRefFor,
   ocrRequest,
   ocrServer,
   readOcr,
@@ -15,6 +18,8 @@ import {
   readTypedExtract,
   serverReaders,
   typedExtractRequest,
+  uploadSlot,
+  verifiedIdNumberOf,
 } from "./doc_ocr.ts";
 
 const OCR_SECRET = "ocr_live_0123456789abcdef";
@@ -235,4 +240,66 @@ Deno.test("mykadReaderOn: only when the admin switched it on", () => {
   assertEquals(mykadReaderOn({ readers: [{ id: "getOcr", on: true }] }), false, "off by default");
   assertEquals(mykadReaderOn({}), false);
   assertEquals(mykadReaderOn(null), false);
+});
+
+// ---- Your reference (external_ref): the slot, then the verified ID number. Made-up values only. ----
+
+Deno.test("the reference: the slot, and the verified ID number after it", () => {
+  assertEquals(ocrRef("mykad:back"), "mykad:back");
+  assertEquals(ocrRef("mykad:back", "900101-01-1234"), "mykad:back:900101011234");
+  assertEquals(ocrRef("passport", "a 1234567"), "passport:A1234567");
+  assertEquals(ocrRef("vehicle_photo:front", null), "vehicle_photo:front");
+  assertEquals(ocrRef("  "), null);
+  assertEquals(ocrRef("x".repeat(300), "1")?.length, 200);
+});
+
+Deno.test("only a verified ID number is sent", () => {
+  assertEquals(verifiedIdNumberOf({ id_verified: "Verified", id_number_read: "900101011234", ic: "x" }), "900101011234");
+  assertEquals(verifiedIdNumberOf({ id_verified: "Verified", id_number_read: null, ic: "900101-01-1234" }), "900101-01-1234");
+  assertEquals(verifiedIdNumberOf({ id_verified: "Pending", id_number_read: "900101011234" }), null);
+  assertEquals(verifiedIdNumberOf({ id_verified: null, ic: "900101011234" }), null);
+  assertEquals(verifiedIdNumberOf({ id_verified: "Verified", id_number_read: " - ", ic: null }), null);
+  assertEquals(verifiedIdNumberOf(null), null);
+});
+
+Deno.test("the slot from the storage path, never a person's id", () => {
+  assertEquals(uploadSlot("u1/signin/ekyc_document_front_1796294728026.jpg"), "ekyc_document_front");
+  assertEquals(uploadSlot("u1/vehicle/image_back.jpg"), "image_back");
+  assertEquals(uploadSlot("0b4c3d6e-0000-4000-8000-000000000001/signin/1796294728026.jpg"), "signin");
+  assertEquals(uploadSlot("0b4c3d6e-0000-4000-8000-000000000001/0b4c3d6e-0000-4000-8000-000000000002.png"), "upload");
+  assertEquals(uploadSlot(null), "upload");
+  assertEquals(docSlot("Road Tax (LKM)"), "doc:road_tax_lkm");
+  assertEquals(docSlot(""), "doc");
+});
+
+Deno.test("every reading call carries external_ref when there is one, and none without", () => {
+  const srv = { url: "https://ocr.getcdn.link", secret: OCR_SECRET };
+  const ref = "mykad:front:900101011234";
+  assertEquals(JSON.parse(ocrRequest(srv, new Uint8Array([1]), ref).body).external_ref, ref);
+  assertEquals(JSON.parse(ocrExtractRequest(srv, "YWJj", { a: "string" }, ref).body).external_ref, ref);
+  assertEquals(JSON.parse(typedExtractRequest(srv, "YWJj", "mykad", "never", ref).body).external_ref, ref);
+  assertEquals(JSON.parse(typedExtractRequest(srv, "YWJj", "mykad", undefined, ref).body).model, undefined);
+  assertEquals("external_ref" in JSON.parse(ocrRequest(srv, new Uint8Array([1])).body), false);
+  assertEquals("external_ref" in JSON.parse(typedExtractRequest(srv, "YWJj", "mykad", "never", "").body), false);
+});
+
+Deno.test("ocrRefFor reads the profile once, and falls back to the slot", async () => {
+  const asked: string[] = [];
+  const db = (row: unknown, fail = false) => ({
+    from: (t: string) => ({
+      select: (_c: string) => ({
+        eq: (_k: string, v: string) => ({
+          maybeSingle: () => {
+            asked.push(`${t}:${v}`);
+            return fail ? Promise.reject(new Error("down")) : Promise.resolve({ data: row });
+          },
+        }),
+      }),
+    }),
+  });
+  assertEquals(await ocrRefFor(db({ id_verified: "Verified", id_number_read: "900101011234" }), "u1", "mykad:back"), "mykad:back:900101011234");
+  assertEquals(asked, ["profiles:u1"]);
+  assertEquals(await ocrRefFor(db({ id_verified: "Pending", id_number_read: "900101011234" }), "u1", "mykad:back"), "mykad:back");
+  assertEquals(await ocrRefFor(db(null, true), "u1", "mykad:back"), "mykad:back");
+  assertEquals(await ocrRefFor(db(null), null, "vehicle_registration"), "vehicle_registration");
 });

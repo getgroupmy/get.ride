@@ -40,6 +40,7 @@ import {
   parseStorageImageUrl,
 } from "../_shared/doc_ai.ts";
 import { readDocument } from "../_shared/doc_read.ts";
+import { docSlot, ocrRef, verifiedIdNumberFor } from "../_shared/doc_ocr.ts";
 import { ocrKindOf } from "../_shared/doc_ocr_types.ts";
 
 const corsHeaders = {
@@ -173,8 +174,12 @@ Deno.serve(async (req: Request) => {
   const { data: provRow } = await admin.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
   const askedKeys = (ctx.permitFields ?? []).map((f) => f.key);
   const kind = ctx.isTaxiPermit ? null : ocrKindOf(ctx.docName, askedKeys);
+  // get.ocr's reference: the document and side, with the partner's verified ID
+  // number when they check their own (an admin's check: the slot only).
+  const idNo = partnerRow ? await verifiedIdNumberFor(admin, uid) : null;
   const read = await readDocument(provRow?.value, images, ctx, kind, askedKeys, new Date(), {
     log: (m) => console.log(`[document-ai-verify] ${m}`),
+    refFor: (side) => ocrRef(`${docSlot(ctx.docName)}:${side}`, idNo),
   });
   return json({ ok: true, result: read.result, ...(read.reason ? { reason: read.reason } : {}) });
 });
