@@ -40,7 +40,7 @@ language plpgsql
 set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') and not public.caller_is_admin()
+  if current_user in ('anon', 'authenticated') and not public.caller_admin_can_write(tg_table_name)
      and new.ai_edited_portrait is distinct from old.ai_edited_portrait then
     raise exception 'AI_PORTRAIT_PROTECTED' using errcode = '42501',
       hint = 'The profile picture is made from your verified photo.';
