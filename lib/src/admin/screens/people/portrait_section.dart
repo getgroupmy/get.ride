@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/ai_portrait.dart';
 import '../../../data/portrait_repository.dart';
@@ -43,7 +44,8 @@ class AdminPortraitSection extends ConsumerWidget {
         ),
       ],
     );
-    final making = v.requests.isNotEmpty && const {'held', 'queued', 'sent'}.contains(v.requests.first['status']);
+    final making = v.making;
+    final status = v.statusText;
     return Card(
       key: const ValueKey('admin-portrait'),
       margin: const EdgeInsets.only(top: 12),
@@ -61,7 +63,28 @@ class AdminPortraitSection extends ConsumerWidget {
             photo('Real photo', v.source ?? v.real, const ValueKey('admin-portrait-real')),
             photo('AI picture (shown)', v.picture, const ValueKey('admin-portrait-ai')),
           ]),
-          if (canEdit) ...[
+          if (status != null) ...[
+            const SizedBox(height: 8),
+            Row(children: [
+              Icon(making ? Icons.hourglass_top : Icons.info_outline, size: 18, color: t.colorScheme.onSurfaceVariant),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(status, key: const ValueKey('admin-portrait-status'), style: t.textTheme.bodyMedium),
+              ),
+            ]),
+          ],
+          if (canEdit && v.picture == null && v.canMakeFirst) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: BusyButton.tonal(
+                key: const ValueKey('admin-portrait-make'),
+                onPressed: () => _make(context, ref),
+                icon: const Icon(Icons.auto_awesome_outlined),
+                child: const Text('Make the picture'),
+              ),
+            ),
+          ] else if (canEdit && v.picture != null) ...[
             const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerLeft,
@@ -92,6 +115,23 @@ class AdminPortraitSection extends ConsumerWidget {
         ]),
       ),
     );
+  }
+
+  Future<void> _make(BuildContext context, WidgetRef ref) async {
+    try {
+      await ref.read(portraitRepositoryProvider).adminMake(userId);
+      ref.invalidate(adminPortraitProvider(userId));
+      if (context.mounted) showInfo(context, 'The picture is being made. It shows here when it is ready.');
+    } catch (e) {
+      if (!context.mounted) return;
+      // The server's refusals (0496) carry the admin's reason in the hint.
+      final hint = e is PostgrestException ? e.hint?.trim() : null;
+      if (hint != null && hint.isNotEmpty && (e as PostgrestException).message.startsWith('PORTRAIT_')) {
+        showInfo(context, hint);
+      } else {
+        showError(context, e);
+      }
+    }
   }
 
   Future<void> _regenerate(BuildContext context, WidgetRef ref) async {
