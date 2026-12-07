@@ -138,15 +138,24 @@ String? portraitErrorText(Object e, DateTime now) {
 
 /// The admin's view of a person's picture (admin_profile_portrait).
 class AdminPortrait {
-  const AdminPortrait({this.real, this.source, this.picture, this.requests = const []});
+  const AdminPortrait({
+    this.on = true,
+    this.real,
+    this.source,
+    this.ekycState,
+    this.picture,
+    this.requests = const [],
+  });
 
   factory AdminPortrait.fromJson(Map<String, dynamic>? j) {
     if (j == null) return const AdminPortrait();
     String? s(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
     final list = j['requests'];
     return AdminPortrait(
+      on: j['on'] != false,
       real: s(j['real']),
       source: s(j['source']),
+      ekycState: s(j['ekyc_state']),
       picture: s(j['picture']),
       requests: [
         if (list is List)
@@ -154,6 +163,12 @@ class AdminPortrait {
       ],
     );
   }
+
+  /// AI pictures are switched on (Admin › Settings).
+  final bool on;
+
+  /// The eKYC check behind [source]: approved, rejected, waiting; null without a portrait.
+  final String? ekycState;
 
   /// The real photo on the profile (avatar_url).
   final String? real;
@@ -164,6 +179,32 @@ class AdminPortrait {
   /// The AI picture everyone sees.
   final String? picture;
   final List<Map<String, dynamic>> requests;
+
+  /// The newest request's status, or null when none was ever made.
+  String? get lastStatus => requests.isEmpty ? null : requests.first['status'] as String?;
+
+  /// A picture is being made right now.
+  bool get making => const {'held', 'queued', 'sent'}.contains(lastStatus);
+
+  /// The admin can make the first picture: an approved eKYC portrait, no
+  /// picture and nothing being made (it was missed, or the last try didn't work).
+  bool get canMakeFirst => on && picture == null && source != null && ekycState == 'approved' && !making;
+
+  /// Where the picture stands, in words; null when it is in use and nothing is happening.
+  String? get statusText {
+    if (!on) return 'AI pictures are switched off in Settings.';
+    if (making) return portraitStatusLabel(lastStatus);
+    if (picture != null) return null;
+    if (source == null) {
+      return 'No picture yet: this person has no eKYC portrait. '
+          'It is made from the portrait once they pass eKYC.';
+    }
+    if (ekycState == 'rejected') return 'No picture: the eKYC check was turned down.';
+    if (ekycState != 'approved') return 'Waiting for the eKYC check to be approved.';
+    final last = lastStatus;
+    if (last == null) return 'Missed: no picture was made. Make it below.';
+    return 'Not made (${portraitStatusLabel(last)}). Make it below.';
+  }
 }
 
 /// A request's status in words, for the admin.
