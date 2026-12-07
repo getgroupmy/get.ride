@@ -548,6 +548,22 @@ export const TESTS: KeyTest[] = [
       return { url: `${server.url}/getride-key-test`, method: "GET", headers: { Authorization: `Bearer ${server.secret}` } };
     },
   },
+  // ---- GET.redis live locations (0501): its status, which needs the key and stores nothing ----
+  {
+    id: "redis_live_key",
+    provider: "redis",
+    label: "GET.redis · live locations key",
+    about: "Asks GET.redis's live locations API how many drivers it holds: it answers only to a key it takes. " +
+      "Nothing is stored and no driver is told.",
+    services: ["live"],
+    request: (k) => {
+      const server = parseFaceServer(k);
+      if (!server || !/\/live\/v1\/[a-z][a-z0-9_-]{1,30}$/.test(server.url) || !server.secret.startsWith("grc_")) {
+        throw new Error("not a GET.redis live locations key: https://redis.getcdn.link/live/v1/<instance>:grc_…");
+      }
+      return { url: `${server.url}/status`, method: "GET", headers: { Authorization: `Bearer ${server.secret}` } };
+    },
+  },
   // ---- GET.image (0493): its /health doesn't check the key, so ask for a job that isn't there ----
   // A key it takes answers "Job not found" (404); a key it refuses, 401. No photo, no job.
   {
@@ -757,6 +773,20 @@ export function verdictOf(test: KeyTest, status: number, body: J, text: string):
     if (status === 530 || status === 502 || status === 503) {
       return { result: "fail", title: "GET.image isn't answering", detail: "Check the Mac mini is on and its server and Cloudflare tunnel are running." };
     }
+  }
+  if (test.id === "redis_live_key" && status === 404) {
+    return {
+      result: "fail",
+      title: "GET.redis has no live locations API yet",
+      detail: "Update it on the Mac mini (its console, System → Update), then test again.",
+    };
+  }
+  if (test.id === "redis_live_key" && okStatus && body?.ok === true) {
+    return {
+      result: "ok",
+      title: "Works",
+      detail: `GET.redis is up and takes the key (${body?.drivers_recent ?? 0} driver(s) reported in the last 3 minutes).`,
+    };
   }
   if (test.provider === "redis") {
     if (status === 401 || status === 403) {

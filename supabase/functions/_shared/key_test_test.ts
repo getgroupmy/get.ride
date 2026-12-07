@@ -364,3 +364,32 @@ Deno.test("GET.sms: /v1/me with the API key", async () => {
   assertEquals(((await run(530, "error code: 1033")).body as { title: string }).title, "GET.sms isn't answering");
   assertEquals(testsFor("getsms", "server")[0].id, "getsms_me");
 });
+
+Deno.test("GET.redis live locations: its status with the key", async () => {
+  const value = "https://redis.getcdn.link/live/v1/test-live:grc_0123456789abcdefghijklmn";
+  const keys = [{ id: "redis", services: [{ id: "live", keys: [{ id: "l1", value }] }] }];
+  const sent: HttpRequest[] = [];
+  const d = (status: number, text: string): KeyTestDeps => ({
+    settings: () => Promise.resolve({ apiProviders: keys, config: null }),
+    fetch: (r) => {
+      sent.push(r);
+      return Promise.resolve({ status, text });
+    },
+    now: () => 0,
+  });
+  const run = (status: number, text: string) =>
+    runKeyTest({ provider: "redis", service: "live", key: "l1", test: "redis_live_key" }, d(status, text));
+  const ok = await run(200, '{"ok":true,"drivers_recent":3,"drivers_held":5,"at":1}');
+  assertEquals((ok.body as { result: string }).result, "ok");
+  assert((ok.body as { detail: string }).detail.includes("3 driver(s)"));
+  assertEquals(sent[0].url, "https://redis.getcdn.link/live/v1/test-live/status");
+  assertEquals(sent[0].headers?.["Authorization"], "Bearer grc_0123456789abcdefghijklmn");
+  assert(!JSON.stringify(ok.body).includes("grc_0123456789abcdefghijklmn"), "the key is never shown");
+  assertEquals(((await run(401, '{"detail":"this key cannot use this instance"}')).body as { title: string }).title,
+    "GET.redis refused the key");
+  // GET.redis not yet updated: no live API there.
+  assertEquals(((await run(404, '{"detail":"Not Found"}')).body as { title: string }).title,
+    "GET.redis has no live locations API yet");
+  assertEquals(((await run(530, "error code: 1033")).body as { title: string }).title, "GET.redis isn't answering");
+  assertEquals(testsFor("redis", "live")[0].id, "redis_live_key");
+});
