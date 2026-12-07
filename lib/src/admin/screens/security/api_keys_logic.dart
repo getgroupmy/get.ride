@@ -300,6 +300,12 @@ final defaultApiProviders = <ApiProviderDef>[
     _svc('server', 'Server',
         "Reads a document's photo (IDs, permits, vehicle papers). Save as the server's https address, a colon, then the API key from its console: https://ocr.getcdn.link:ocr_…"),
   ]),
+  // GET.image (image.getcdn.link): our own image server. Makes the AI
+  // profile picture from an approved eKYC portrait (0493, profile-portrait).
+  ApiProviderDef(id: 'image', name: 'GET.image', description: 'Our own image server for AI profile pictures', category: 'Identity', services: [
+    _svc('server', 'Server',
+        "Makes the AI profile picture from the eKYC portrait. Save as the server's https address, a colon, then the get.ride app key from its console: https://image.getcdn.link:…"),
+  ]),
   // Visitor stats on the office NAS (0321, deploy/nas-stats): the nas-stats
   // function reads today's numbers from Umami with it.
   ApiProviderDef(id: 'umami', name: 'Umami', description: 'Visitor stats on the office NAS (deploy/nas-stats)', category: 'Analytics', services: [

@@ -1,0 +1,47 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../core/ai_portrait.dart';
+import '../providers.dart';
+import 'live_tables.dart';
+
+/// The AI profile picture (migration 0493): the person's own state and
+/// regenerate, and the admin's view.
+class PortraitRepository {
+  PortraitRepository(this._db);
+  final SupabaseClient _db;
+
+  Future<PortraitState> mine() async {
+    final r = await _db.rpc('my_profile_portrait');
+    return PortraitState.fromJson(r is Map ? Map<String, dynamic>.from(r) : null);
+  }
+
+  /// Asks for a new picture with [comment] (once every 24 hours).
+  Future<void> regenerate(String comment) => _db.rpc('profile_portrait_regenerate', params: {'p_comment': comment.trim()});
+
+  Future<AdminPortrait> adminView(String userId) async {
+    final r = await _db.rpc('admin_profile_portrait', params: {'p_user': userId});
+    return AdminPortrait.fromJson(r is Map ? Map<String, dynamic>.from(r) : null);
+  }
+
+  /// An admin's regenerate: at any time, the comment optional.
+  Future<void> adminRegenerate(String userId, String comment) => _db.rpc(
+    'admin_profile_portrait_regenerate',
+    params: {'p_user': userId, 'p_comment': comment.trim().isEmpty ? null : comment.trim()},
+  );
+}
+
+final portraitRepositoryProvider = Provider((ref) => PortraitRepository(ref.watch(supabaseProvider)));
+
+/// The signed-in person's AI picture; reloads when their profile changes
+/// (a new picture lands on profiles.ai_edited_portrait).
+final myPortraitProvider = FutureProvider.autoDispose<PortraitState>((ref) async {
+  if (ref.watch(currentUserIdProvider) == null) return const PortraitState();
+  ref.watchLive('profiles');
+  return ref.watch(portraitRepositoryProvider).mine();
+});
+
+final adminPortraitProvider = FutureProvider.autoDispose.family<AdminPortrait, String>((ref, userId) async {
+  ref.watchLive('profiles');
+  return ref.watch(portraitRepositoryProvider).adminView(userId);
+});

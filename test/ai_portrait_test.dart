@@ -1,0 +1,135 @@
+// The AI profile picture (0493): it is shown instead of the real photo
+// everywhere, the person can ask for a new one once every 24 hours with a
+// comment about the clothes, background or framing (never the face or body),
+// and the admin sees the real photo beside it. Made-up values only.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_ride/src/admin/screens/people/portrait_section.dart';
+import 'package:get_ride/src/core/ai_portrait.dart';
+import 'package:get_ride/src/data/models.dart';
+import 'package:get_ride/src/data/portrait_repository.dart';
+import 'package:get_ride/src/features/profile/portrait_regenerate.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+final _now = DateTime.utc(2026, 12, 7, 10);
+
+void main() {
+  test('the AI picture is the one shown; the real photo is kept', () {
+    final p = Profile({'id': 'u1', 'avatar_url': 'https://x.test/real.jpg', 'ai_edited_portrait': 'https://x.test/ai.png'});
+    expect(p.avatarUrl, 'https://x.test/ai.png');
+    expect(p.realAvatarUrl, 'https://x.test/real.jpg');
+    expect(p.hasAiPortrait, isTrue);
+    final before = Profile({'id': 'u1', 'avatar_url': 'https://x.test/real.jpg', 'ai_edited_portrait': ' '});
+    expect(before.avatarUrl, 'https://x.test/real.jpg');
+    expect(before.hasAiPortrait, isFalse);
+    final driver = Partner({'id': 'p1', 'avatar_url': 'https://x.test/real.jpg', 'ai_edited_portrait': 'https://x.test/ai.png'});
+    expect(driver.avatarUrl, 'https://x.test/ai.png');
+  });
+
+  test('comments: clothes and background yes, the face or body no', () {
+    expect(portraitCommentProblem('lighter blue shirt, straighten the collar'), isNull);
+    expect(portraitCommentProblem('baju biru muda'), isNull);
+    expect(portraitCommentProblem(''), isNull);
+    expect(portraitCommentProblem('make me look younger'), portraitFaceMessage);
+    expect(portraitCommentProblem('buang parut di muka'), portraitFaceMessage);
+    expect(portraitCommentProblem('Remove my BEARD'), portraitFaceMessage);
+    expect(portraitCommentProblem('a' * 201), contains('200'));
+  });
+
+  test('once every 24 hours, and not while one is being made', () {
+    final ready = PortraitState.fromJson({'ready': true, 'picture': 'https://x.test/ai.png', 'status': 'done'});
+    expect(ready.canRegenerate(_now), isTrue);
+    final making = PortraitState.fromJson({'ready': true, 'status': 'sent'});
+    expect(making.canRegenerate(_now), isFalse);
+    expect(making.note(_now), contains('being made'));
+    final waiting = PortraitState.fromJson({
+      'ready': true,
+      'status': 'done',
+      'next_allowed_at': _now.add(const Duration(hours: 5, minutes: 10)).toIso8601String(),
+    });
+    expect(waiting.canRegenerate(_now), isFalse);
+    expect(waiting.note(_now), 'You can ask for a new picture again in 6 hours.');
+    final turnedDown = PortraitState.fromJson({'ready': true, 'status': 'rejected_face', 'kind': 'regenerate'});
+    expect(turnedDown.note(_now), contains('stays the same'));
+    expect(PortraitState.fromJson({'ready': false}).canRegenerate(_now), isFalse);
+  });
+
+  test("the server's refusals in plain words", () {
+    final wait = PostgrestException(message: 'PORTRAIT_WAIT', hint: '2026-12-07T10:40:00Z');
+    expect(portraitErrorText(wait, _now), 'You can ask for a new picture once every 24 hours. Try again in 40 minutes.');
+    expect(portraitErrorText(const PostgrestException(message: 'PORTRAIT_COMMENT_FACE'), _now), portraitFaceMessage);
+    expect(portraitErrorText(const PostgrestException(message: 'other'), _now), isNull);
+    expect(portraitErrorText(Exception('x'), _now), isNull);
+  });
+
+  testWidgets('New picture opens the sheet; a face comment is turned away before sending', (tester) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        myPortraitProvider.overrideWith(
+          (ref) async => PortraitState.fromJson({'ready': true, 'picture': 'https://x.test/ai.png', 'status': 'done'}),
+        ),
+      ],
+      child: MaterialApp(home: Scaffold(body: Center(child: PortraitRegenerateRow(now: _now)))),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('profile-portrait-regenerate')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Ask for a new picture'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('profile-portrait-comment')), 'make me look younger');
+    await tester.pump();
+    expect(find.text(portraitFaceMessage), findsOneWidget);
+    final send = tester.widget<FilledButton>(
+      find.descendant(of: find.byKey(const ValueKey('profile-portrait-send')), matching: find.byType(FilledButton)),
+    );
+    expect(send.onPressed, isNull);
+    await tester.enterText(find.byKey(const ValueKey('profile-portrait-comment')), 'a lighter shirt');
+    await tester.pump();
+    expect(find.text(portraitFaceMessage), findsNothing);
+  });
+
+  testWidgets('New picture is off while the 24 hours run, and says when', (tester) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        myPortraitProvider.overrideWith((ref) async => PortraitState.fromJson({
+          'ready': true,
+          'status': 'done',
+          'next_allowed_at': _now.add(const Duration(minutes: 30)).toIso8601String(),
+        })),
+      ],
+      child: MaterialApp(home: Scaffold(body: Center(child: PortraitRegenerateRow(now: _now)))),
+    ));
+    await tester.pumpAndSettle();
+    final b = tester.widget<TextButton>(
+      find.descendant(of: find.byKey(const ValueKey('profile-portrait-regenerate')), matching: find.byType(TextButton)),
+    );
+    expect(b.onPressed, isNull);
+    expect(find.text('You can ask for a new picture again in 30 minutes.'), findsOneWidget);
+  });
+
+  testWidgets('the admin sees the real photo beside the AI picture, and every request', (tester) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        adminPortraitProvider('u1').overrideWith((ref) async => AdminPortrait.fromJson({
+          'real': 'https://x.test/real.jpg',
+          'source': 'https://x.test/real.jpg',
+          'picture': 'https://x.test/ai.png',
+          'requests': [
+            {'kind': 'regenerate', 'status': 'done', 'comment': 'lighter shirt', 'face_score': 93, 'created_at': '2026-12-07T09:00:00Z'},
+            {'kind': 'first', 'status': 'rejected_face', 'face_score': 41, 'created_at': '2026-12-06T09:00:00Z'},
+          ],
+        })),
+      ],
+      child: const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AdminPortraitSection(userId: 'u1')))),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('admin-portrait-real')), findsOneWidget);
+    expect(find.byKey(const ValueKey('admin-portrait-ai')), findsOneWidget);
+    expect(find.text('In use'), findsOneWidget);
+    expect(find.text('Turned down: not the same face'), findsOneWidget);
+    expect(find.textContaining('“lighter shirt”'), findsOneWidget);
+    expect(find.byKey(const ValueKey('admin-portrait-regenerate')), findsOneWidget);
+  });
+}
