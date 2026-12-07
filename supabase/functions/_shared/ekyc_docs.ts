@@ -1,6 +1,6 @@
 /**
  * A partner's or a vehicle's document read by GET.eKYC (POST /v1/documents/read),
- * with GET.ocr as the fallback — the owner's rule: no third-party AI reads a
+ * (the first reader for IDs and licences, the backup for vehicle papers: doc_read.ts) — the owner's rule: no third-party AI reads a
  * document. Pure helpers for document-ai-verify; the result keeps the shape the
  * app stores in ai_verification (DocumentAiVerificationResult) plus `engine`.
  */

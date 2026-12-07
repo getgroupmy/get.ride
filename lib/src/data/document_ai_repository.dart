@@ -17,8 +17,8 @@ class DocumentAiRepository {
   final SupabaseClient _db;
 
   /// Whether a server reader is switched on (Admin › Settings › Document
-  /// reading: GET.ocr or the cloud reader; the server reads with GET.eKYC
-  /// first, then GET.ocr); unasked, it is.
+  /// reading: GET.ocr or the cloud reader; the server reads vehicle and
+  /// business papers with GET.ocr first, IDs and licences with GET.eKYC first); unasked, it is.
   final Future<bool> Function()? _cloudOn;
 
   static const _function = 'document-ai-verify';
