@@ -1,0 +1,141 @@
+name: GET RIDE Emulator Smoke Tests
+
+# Builds the app, installs it on the Android emulator and the iOS simulator
+# on the Mac mini that carries the android-emulator label (mac-mini-90),
+# launches it, and fails if it does not stay running. A screenshot of each
+# is kept as an artifact.
+
+on:
+  push:
+    branches: [main]
+  # Runs on a PR only when this file changes, so edits to it are tried first.
+  pull_request:
+    paths: [.github/workflows/emulator-smoke-tests.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emulator-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_ID: com.taxxee.teksi
+
+jobs:
+  android:
+    runs-on: [self-hosted, macOS, ARM64, android-emulator]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Configure tools
+        shell: bash
+        run: |
+          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+          echo "/opt/homebrew/share/flutter/bin" >> "$GITHUB_PATH"
+          echo "$HOME/Library/Android/sdk/platform-tools" >> "$GITHUB_PATH"
+          echo "$HOME/Library/Android/sdk/emulator" >> "$GITHUB_PATH"
+          echo "ANDROID_HOME=$HOME/Library/Android/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$HOME/Library/Android/sdk" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Android
+        run: flutter build apk --debug --no-pub
+
+      - name: Start emulator
+        shell: bash
+        run: |
+          emulator -avd ci_pixel_api36 -no-window -no-audio -no-snapshot -no-boot-anim > emulator.log 2>&1 &
+          adb wait-for-device
+          for i in $(seq 1 90); do
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && exit 0
+            sleep 2
+          done
+          echo "Emulator did not finish booting"; exit 1
+
+      - name: Install and launch
+        shell: bash
+        run: |
+          adb install -r build/app/outputs/flutter-apk/app-debug.apk
+          adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
+          sleep 30
+          adb exec-out screencap -p > android.png
+          if ! adb shell pidof "$APP_ID" >/dev/null; then
+            echo "App is not running 30s after launch"
+            adb logcat -d -t 300 > logcat.txt
+            exit 1
+          fi
+          adb logcat -d -t 300 > logcat.txt
+
+      - name: Upload results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: android-emulator-smoke
+          path: |
+            android.png
+            logcat.txt
+            emulator.log
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Stop emulator
+        if: always()
+        run: adb emu kill || true
+
+  ios:
+    runs-on: [self-hosted, macOS, ARM64, android-emulator]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Configure tools
+        shell: bash
+        run: |
+          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+          echo "/opt/homebrew/share/flutter/bin" >> "$GITHUB_PATH"
+          echo "LANG=en_US.UTF-8" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build iOS for the simulator
+        run: flutter build ios --simulator --debug --no-pub
+
+      - name: Boot simulator
+        run: |
+          xcrun simctl boot ci_iphone || true
+          xcrun simctl bootstatus ci_iphone -b
+
+      - name: Install and launch
+        shell: bash
+        run: |
+          xcrun simctl install ci_iphone build/ios/iphonesimulator/Runner.app
+          xcrun simctl launch ci_iphone "$APP_ID"
+          sleep 30
+          xcrun simctl io ci_iphone screenshot ios.png
+          if ! xcrun simctl spawn ci_iphone launchctl list | grep -q "$APP_ID"; then
+            echo "App is not running 30s after launch"
+            exit 1
+          fi
+
+      - name: Upload results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: ios-simulator-smoke
+          path: ios.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Shut down simulator
+        if: always()
+        run: |
+          xcrun simctl uninstall ci_iphone "$APP_ID" || true
+          xcrun simctl shutdown ci_iphone || true
