@@ -1,6 +1,6 @@
 name: GET RIDE Emulator Smoke Tests
 
-# Builds the app, installs it on the Android emulator and the iOS simulator
+# Builds the app, installs it on the Android emulator and the iOS simulators (iPhone 18 Pro, iPhone Duo)
 # on the Mac mini that carries the android-emulator label (mac-mini-90),
 # launches it, and fails if it does not stay running. A screenshot of each
 # is kept as an artifact.
@@ -91,6 +91,14 @@ jobs:
   ios:
     runs-on: [self-hosted, macOS, ARM64, android-emulator]
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      # One at a time: both simulators share the runner's build folder.
+      max-parallel: 1
+      matrix:
+        sim: [ci_iphone, ci_iphone_duo]
+    env:
+      SIM: ${{ matrix.sim }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v5
@@ -110,17 +118,17 @@ jobs:
 
       - name: Boot simulator
         run: |
-          xcrun simctl boot ci_iphone || true
-          xcrun simctl bootstatus ci_iphone -b
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
 
       - name: Install and launch
         shell: bash
         run: |
-          xcrun simctl install ci_iphone build/ios/iphonesimulator/Runner.app
-          xcrun simctl launch ci_iphone "$APP_ID"
+          xcrun simctl install "$SIM" build/ios/iphonesimulator/Runner.app
+          xcrun simctl launch "$SIM" "$APP_ID"
           sleep 30
-          xcrun simctl io ci_iphone screenshot ios.png
-          if ! xcrun simctl spawn ci_iphone launchctl list | grep -q "$APP_ID"; then
+          xcrun simctl io "$SIM" screenshot ios.png
+          if ! xcrun simctl spawn "$SIM" launchctl list | grep -q "$APP_ID"; then
             echo "App is not running 30s after launch"
             exit 1
           fi
@@ -129,7 +137,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
         with:
-          name: ios-simulator-smoke
+          name: ios-simulator-smoke-${{ matrix.sim }}
           path: ios.png
           if-no-files-found: warn
           retention-days: 7
@@ -137,5 +145,5 @@ jobs:
       - name: Shut down simulator
         if: always()
         run: |
-          xcrun simctl uninstall ci_iphone "$APP_ID" || true
-          xcrun simctl shutdown ci_iphone || true
+          xcrun simctl uninstall "$SIM" "$APP_ID" || true
+          xcrun simctl shutdown "$SIM" || true
