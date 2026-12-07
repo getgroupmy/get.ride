@@ -55,7 +55,8 @@ class _FakeRepo extends ApproverInboxRepository {
   Future<void> review(ApproverDoc doc, String action, {String? note}) async => reviewed = (doc.id, action);
 }
 
-Future<_FakeRepo> _openSheet(WidgetTester tester, {ApproverGrant? grant, DocDetail? detail = _detail}) async {
+Future<_FakeRepo> _openSheet(WidgetTester tester,
+    {ApproverGrant? grant, DocDetail? detail = _detail, List<ApproverDoc> docs = const [_idDoc], SignupIdPhoto? signup}) async {
   tester.view.physicalSize = const Size(1200, 2800);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.resetPhysicalSize);
@@ -68,7 +69,8 @@ Future<_FakeRepo> _openSheet(WidgetTester tester, {ApproverGrant? grant, DocDeta
         currentUserIdProvider.overrideWith((ref) => 'me'),
         approverSelfProvider.overrideWith((ref) async => grant ?? _grant()),
         approverMemberWalletProvider.overrideWith((ref, id) async => null),
-        approverOwnerDocumentsProvider.overrideWith((ref, id) async => const [_idDoc]),
+        approverOwnerDocumentsProvider.overrideWith((ref, id) async => docs),
+        approverMemberIdPhotoProvider.overrideWith((ref, id) async => signup),
         approverDocumentDetailProvider.overrideWith((ref, key) async => detail),
       ],
       child: MaterialApp(theme: appTheme(Brightness.light), home: const MyTeamMemberScreen(member: _member)),
@@ -127,5 +129,22 @@ void main() {
     await _openSheet(tester, grant: _grant(approve: false));
     expect(find.byKey(const ValueKey('id-verify')), findsNothing);
     expect(find.byKey(const ValueKey('id-reject')), findsNothing);
+  });
+
+  testWidgets('no ID check: the photo given at sign-up shows, read only', (tester) async {
+    await _openSheet(tester, docs: const [],
+        signup: const SignupIdPhoto(front: 'https://example.invalid/front.jpg', expiry: '2030-05-01'));
+    expect(find.byKey(const ValueKey('approver-signup-id')), findsOneWidget);
+    expect(find.text('Uploaded at sign-up, before ID checks'), findsOneWidget);
+    expect(find.text('Front'), findsOneWidget);
+    expect(find.text('14 Aug 1988'), findsOneWidget);
+    expect(find.text('No ID on file'), findsNothing);
+    expect(find.byKey(const ValueKey('id-verify')), findsNothing);
+    expect(find.byKey(const ValueKey('id-reject')), findsNothing);
+  });
+
+  testWidgets('no ID check and no sign-up photo: No ID on file', (tester) async {
+    await _openSheet(tester, docs: const []);
+    expect(find.text('No ID on file'), findsOneWidget);
   });
 }

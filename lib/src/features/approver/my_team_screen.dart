@@ -3128,6 +3128,8 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
           data: (docs) {
             final doc = _idDoc(docs);
             if (doc == null) {
+              final signup = ref.watch(approverMemberIdPhotoProvider(member.id)).value;
+              if (signup != null) return _signupIdView(text, cs, signup);
               return const Padding(
                 padding: EdgeInsets.all(28),
                 child: EmptyState(
@@ -3214,6 +3216,41 @@ class _IdDetailSheetState extends ConsumerState<_IdDetailSheet> {
           },
         ),
       ),
+    );
+  }
+
+  /// The ID photo the member gave at sign-up, before ID checks (0502): shown
+  /// read only, since there is no check to approve or reject.
+  Widget _signupIdView(TextTheme text, ColorScheme cs, SignupIdPhoto p) {
+    final ic = malaysianIcInfo(member.ic);
+    return ListView(
+      key: const ValueKey('approver-signup-id'),
+      shrinkWrap: true,
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 20),
+      children: [
+        Text('Identity document', style: text.titleLarge),
+        const SizedBox(height: 2),
+        Text('Uploaded at sign-up, before ID checks',
+            style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            if (p.front != null) _idImage(cs, p.front, 'Front'),
+            if (p.front != null && p.back != null) const SizedBox(width: 10),
+            if (p.back != null) _idImage(cs, p.back, 'Back'),
+          ],
+        ),
+        const SizedBox(height: 16),
+        _infoRow(text, cs, 'Date of birth', _fmtDob(ic.dob)),
+        _infoRow(text, cs, 'Gender', ic.gender ?? '—'),
+        _infoRow(text, cs, 'Expiry', _fmtStored(p.expiry)),
+        const SizedBox(height: 10),
+        Text(
+          'This photo was not read or checked. There is nothing to approve or reject here; '
+          'ask for a new ID through eKYC to have it checked.',
+          style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+        ),
+      ],
     );
   }
 
