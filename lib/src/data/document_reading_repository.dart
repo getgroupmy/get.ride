@@ -34,6 +34,35 @@ class DocumentReadingRepository {
 
   Future<bool> setAutoApprove(bool on) async =>
       await _db.rpc('admin_document_auto_approve_set', params: {'p_on': on}) != false;
+
+  /// Re-read (0498): the server reads [id] in [table] again. Answers when the
+  /// last reading was made, so [rereadResult] can tell the new one.
+  Future<String?> reread(String table, String id) async {
+    final r = await _db.rpc('admin_document_reread', params: {'p_table': table, 'p_id': id});
+    return r is Map ? r['checked_at'] as String? : null;
+  }
+
+  /// The new reading of [id] once it is in (its checked_at is not [before]),
+  /// asking every [every] up to [wait]; null when it did not come in.
+  Future<Map<String, dynamic>?> rereadResult(
+    String table,
+    String id,
+    String? before, {
+    Duration wait = const Duration(seconds: 60),
+    Duration every = const Duration(seconds: 3),
+  }) async {
+    final until = DateTime.now().add(wait);
+    while (DateTime.now().isBefore(until)) {
+      await Future<void>.delayed(every);
+      final row = await _db.from(table).select('auto_check').eq('id', id).maybeSingle();
+      final c = row?['auto_check'];
+      if (c is Map && c['checked_at'] != null && c['checked_at'] != before) return Map<String, dynamic>.from(c);
+    }
+    return null;
+  }
+
+  /// Every waiting document GET.eKYC read, read again (300 at most a call).
+  Future<int> rereadEkyc() async => (await _db.rpc('admin_documents_reread_ekyc') as num?)?.toInt() ?? 0;
 }
 
 final documentReadingRepositoryProvider = Provider((ref) => DocumentReadingRepository(ref.watch(supabaseProvider)));

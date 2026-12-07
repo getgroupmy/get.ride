@@ -52,4 +52,22 @@ void main() {
     expect(autoApproveRuleText(readAs: 'ssm', vehicleDoc: false, requireExpiry: false, hasPhoto: false),
         startsWith('Not approved automatically'));
   });
+
+  test('Re-read (0498): what the new reading found, or that it is still coming', () {
+    final text = rereadResultText({
+      'ok': true,
+      'engine': 'get.ocr',
+      'reasons': <String>[],
+      'waiting': ['manual'],
+      'read': {'plate': 'TST1234', 'expiry': '2027-06-30'},
+    });
+    expect(text, startsWith('Read again by GET.ocr: Plate TST1234 · Expires 2027-06-30.'));
+    expect(text, contains('approved by an admin or approver'));
+    expect(rereadResultText({'engine': 'get.ekyc', 'read': {}, 'approved_at': '2026-12-07T08:00:00Z'}),
+        'Read again by GET.eKYC: nothing could be read.\nIt matched and was approved automatically.');
+    expect(rereadResultText(null), startsWith('Sent to be read again'));
+    expect(rereadAllText(0), contains('Nothing was sent'));
+    expect(rereadAllText(1), startsWith('1 document is'));
+    expect(rereadAllText(12), startsWith('12 documents are'));
+  });
 }

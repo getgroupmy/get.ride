@@ -10,6 +10,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:admin-dispatch.account-checks', SurfaceKind.modal, 'Admin dispatch · Account checks', 'lib/src/admin/screens/dispatch/signin_checks_fields.dart'),
   SurfaceEntry('modal:admin-doc-reading.code', SurfaceKind.modal, 'Admin doc reading · Code', 'lib/src/admin/screens/catalogue/document_reading_screen.dart'),
   SurfaceEntry('modal:admin-doc-reading.connect', SurfaceKind.modal, 'Admin doc reading · Connect', 'lib/src/admin/screens/catalogue/document_reading_screen.dart'),
+  SurfaceEntry('modal:admin-doc-reading.reread-ekyc', SurfaceKind.modal, 'Admin doc reading · Reread ekyc', 'lib/src/admin/screens/catalogue/document_reading_screen.dart'),
   SurfaceEntry('modal:admin-documents.authenticity-evidence', SurfaceKind.modal, 'Admin documents · Authenticity evidence', 'lib/src/admin/screens/catalogue/document_authenticity_screen.dart'),
   SurfaceEntry('modal:admin-documents.authenticity-override', SurfaceKind.modal, 'Admin documents · Authenticity override', 'lib/src/admin/screens/catalogue/document_authenticity_screen.dart'),
   SurfaceEntry('modal:admin-documents.edit-details', SurfaceKind.modal, 'Admin documents · Edit details', 'lib/src/admin/screens/documents_screen.dart'),

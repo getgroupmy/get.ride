@@ -230,6 +230,17 @@ Deno.test("handler: not pending, switched off, a PDF, no reader", async () => {
   assertEquals((await h({ read: () => Promise.resolve({ result: null, reason: "no_reader" }) })).body, { skipped: "no_reader" });
 });
 
+Deno.test("handler: an admin's Re-read is read and kept whatever the status or switch", async () => {
+  const log = { applied: [] as AutoCheck[], photos: [] as unknown[] };
+  const again = { ...DOC, reread: true };
+  for (const src of [vehicleSrc({ doc_name: "Road Tax", status: "Approved" }), vehicleSrc({ doc_name: "Road Tax", on: false })]) {
+    const r = await handleAutoCheck(again, { authorization: null, secret: "good" }, deps({ source: () => Promise.resolve(src) }, log), NOW);
+    assertEquals(r.status, 200);
+  }
+  assertEquals(log.applied.length, 2);
+  assertEquals((await handleAutoCheck(again, { authorization: "Bearer partner", secret: null }, deps())).status, 403);
+});
+
 const PHOTOS = { vehicle_photos: { id: "00000000-0000-0000-0000-0000000000c1" } };
 
 Deno.test("photos: the partner asks for their own vehicle; the database for any", async () => {

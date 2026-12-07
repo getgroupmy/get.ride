@@ -334,7 +334,7 @@ function b64(bytes: Uint8Array): string {
 }
 
 /**
- * POST { document: { table, id } } (the database only) or
+ * POST { document: { table, id }, reread? } (the database only) or
  * POST { vehicle_photos: { id } } (the database, or the vehicle's partner).
  */
 export async function handleAutoCheck(
@@ -387,8 +387,11 @@ export async function handleAutoCheck(
 
   const src = await deps.source(table, id);
   if (!src) return { status: 404, body: { error: "not_found" } };
-  if (src.status !== "Pending Review") return { status: 200, body: { skipped: "not_pending" } };
-  if (!src.on) return { status: 200, body: { skipped: "off" } };
+  // An admin's Re-read (0498) is read and kept whatever the status and the
+  // switch; document_auto_decide still approves only a waiting one, when on.
+  const reread = (input as Record<string, unknown> | null)?.reread === true;
+  if (!reread && src.status !== "Pending Review") return { status: 200, body: { skipped: "not_pending" } };
+  if (!reread && !src.on) return { status: 200, body: { skipped: "off" } };
 
   const kind = autoCheckKind(src.values, src.doc_name ?? "");
   const files = [src.file_url, src.file_url_back].filter((u): u is string => !!u);

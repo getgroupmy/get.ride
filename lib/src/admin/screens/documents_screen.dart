@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -17,6 +18,8 @@ import '../../widgets/date_boxes.dart';
 import '../../core/doc_kinds.dart' show DocOnFile;
 import '../../core/signin_checks.dart' show faceMatchText, faceNeedsCloserLook, livenessText, rejectNotes;
 import '../../data/identity_repository.dart' show identityRepositoryProvider;
+import '../../data/document_reading_repository.dart' show documentReadingRepositoryProvider;
+import '../../core/doc_auto_check.dart' show rereadResultText;
 import '../widgets/reject_reason.dart';
 import 'doc_fields_section.dart';
 import 'online_selfie_check_screen.dart' show onlineSelfieCloserCountProvider;
@@ -304,6 +307,13 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
               child: const Text('Check again'),
               onPressed: () => _faceAgain(ctx, d),
             ),
+          if (canEdit && (d['file_url'] as String?)?.startsWith('http') == true)
+            BusyButton.outlined(
+              key: const ValueKey('doc-reread'),
+              icon: const Icon(Icons.document_scanner_outlined),
+              child: const Text('Re-read'),
+              onPressed: () => _reread(ctx, d),
+            ),
           for (final (label, key) in [('View front', 'file_url'), ('View back', 'file_url_back')])
             if ((d[key] as String?)?.startsWith('http') == true)
               OutlinedButton.icon(
@@ -380,6 +390,33 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
     ref.invalidate(adminDocsProvider(_table));
     // Not awaited: the button stops spinning while the answer is read.
     unawaited(showNotice(sheet, title: 'Face match', message: documentFaceText(r)));
+  }
+
+  /// Reads the document again on the server (0498): vehicle and business
+  /// papers by GET.ocr first now, so one GET.eKYC read before is read again.
+  Future<void> _reread(BuildContext sheet, Map<String, dynamic> d) async {
+    final repo = ref.read(documentReadingRepositoryProvider);
+    final id = '${d['id']}';
+    String? before;
+    try {
+      before = await repo.reread(_table, id);
+    } catch (e) {
+      final hint = e is PostgrestException ? e.hint : null;
+      if (!sheet.mounted) return;
+      unawaited(hint != null && hint.isNotEmpty
+          ? showNotice(sheet, title: 'Re-read', message: hint)
+          : showErrorNotice(sheet, e, title: 'Re-read'));
+      return;
+    }
+    Map<String, dynamic>? fresh;
+    try {
+      fresh = await repo.rereadResult(_table, id, before);
+    } catch (_) {}
+    if (!mounted) return;
+    ref.invalidate(adminDocsProvider(_table));
+    if (!sheet.mounted) return;
+    // Not awaited: the button stops spinning while the answer is read.
+    unawaited(showNotice(sheet, title: 'Re-read', message: rereadResultText(fresh)));
   }
 
   Future<void> _editDetails(BuildContext sheet, Map<String, dynamic> d) async {

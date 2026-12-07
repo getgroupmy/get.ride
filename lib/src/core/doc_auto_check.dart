@@ -268,3 +268,26 @@ List<({String label, String read, String typed, bool same})> docEntryCompare(Obj
         ),
   ];
 }
+
+/// What a Re-read (0498) found, for the admin: who read it, what, and what it
+/// still waits on. [autoCheck] is the document's new `auto_check`; null when
+/// the new reading did not come in while the app waited.
+String rereadResultText(Object? autoCheck) {
+  if (autoCheck is! Map) {
+    return 'Sent to be read again. It can take a minute: open the document again to see the new reading.';
+  }
+  final s = autoCheckSummary({'auto_check': autoCheck})!;
+  final lines = [
+    s.read.isEmpty ? 'Read again by ${s.engine}: nothing could be read.' : 'Read again by ${s.engine}: ${s.read.join(' · ')}.',
+    if (s.approved) 'It matched and was approved automatically.',
+    for (final r in s.reasons) '• $r',
+  ];
+  return lines.join('\n');
+}
+
+/// The admin's "Re-read GET.eKYC's readings" (0498), in words.
+String rereadAllText(int sent) => switch (sent) {
+  0 => 'No waiting document was read by GET.eKYC. Nothing was sent.',
+  1 => '1 document is being read again. Its new reading shows on it in a minute or two.',
+  _ => '$sent documents are being read again. Their new readings show on them in a few minutes.',
+};
