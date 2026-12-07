@@ -129,6 +129,8 @@ void main() {
     // The non-editable Country row differs but has no Fix.
     expect(find.text('differs'), findsOneWidget);
 
+    await tester.ensureVisible(find.byKey(const ValueKey('doc-fix-number')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('doc-fix-number')));
     await tester.pumpAndSettle();
     // Only the document number changed; the other required field is resent as-is.

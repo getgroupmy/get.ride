@@ -9,6 +9,7 @@ import {
   decideDocument,
   decidePhotos,
   handleAutoCheck,
+  KIND_FIELDS,
   normCode,
   sameName,
   sniffImage,
@@ -78,7 +79,7 @@ Deno.test("kind: the admin's readAs, else the name", () => {
 });
 
 Deno.test("asks: the plate and owner on vehicle papers, the holder on a partner's", () => {
-  assertEquals(autoCheckAsks("cover", "vehicle_documents").map((a) => a.key), ["plate", "insuredName", "insuredId"]);
+  assertEquals(autoCheckAsks("cover", "vehicle_documents").map((a) => a.key).slice(0, 3), ["plate", "insuredName", "insuredId"]);
   assertEquals(autoCheckAsks(null, "vehicle_documents").map((a) => a.key), ["plate", "ownerName", "ownerId"]);
   assertEquals(autoCheckAsks(null, "provider_documents").map((a) => a.key), ["fullName", "idNumber"]);
 });
@@ -267,4 +268,26 @@ Deno.test("photos: GET.ocr down and no plate found: nothing kept", async () => {
   }, log));
   assertEquals(r.status, 503);
   assertEquals(log.photos.length, 0);
+});
+
+Deno.test("every field of a kind is read, as the app lists it (doc_kinds.dart)", () => {
+  const dart = Deno.readTextFileSync("lib/src/core/doc_kinds.dart");
+  const kinds: Record<string, string[]> = {};
+  let cur: string | null = null;
+  for (const m of dart.matchAll(/DocKind\('(\w+)'|DocField\('(\w+)',/g)) {
+    if (m[1]) kinds[cur = m[1]] = [];
+    else if (cur) kinds[cur].push(m[2]);
+  }
+  for (const [kind, fields] of Object.entries(KIND_FIELDS)) {
+    assertEquals(fields.map(([k]) => k), kinds[kind], kind);
+  }
+  const asks = autoCheckAsks("roadtax", "vehicle_documents").map((a) => a.key);
+  assertEquals(asks.slice(0, 3), ["plate", "owner", "ownerId"], "the ones compared first");
+  for (const k of ["validFrom", "validTo", "serial", "classOfUse", "engineCc", "fee"]) assert(asks.includes(k), k);
+  assertEquals(new Set(asks).size, asks.length, "each once");
+});
+
+Deno.test("the server keeps every field it read, for the review screen", () => {
+  const c = decideDocument(vehicleSrc({ doc_name: "Road Tax" }), result({ plate: "WXY1234", fee: "90.00", engineCc: "" }), NOW);
+  assertEquals(c.read.fields, { plate: "WXY1234", fee: "90.00" });
 });

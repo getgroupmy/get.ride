@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../admin/screens/doc_fields_section.dart' show DocEntryCompare;
 import '../../admin/screens/meterapp/pick_image.dart' show pickDocumentImage;
 import '../../core/doc_auto_check.dart' show docEntryCompare;
+import '../../core/doc_captured.dart' show capturedDoc;
 import '../../core/document_ai.dart';
 import '../../core/secure_screen.dart';
 import '../../data/approver_inbox_repository.dart';
@@ -17,6 +19,7 @@ import '../../widgets/date_boxes.dart';
 import '../../widgets/offline_strip.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/storage_image.dart';
+import 'approver_document_reading_screen.dart' show openApproverDocumentReading;
 
 /// Side menu → Approvals: the documents waiting for review in this approver's
 /// scope (migrations 0349/0350). Tapping a row opens the uploaded image(s); an
@@ -709,6 +712,46 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
     }
   }
 
+  /// Re-read (0499): the server reads the stored photo again; the approver
+  /// is told what it captured, or that it is still coming.
+  Future<void> _reread() async {
+    final repo = ref.read(approverInboxRepositoryProvider);
+    final doc = widget.doc;
+    setState(() => _busy = true);
+    try {
+      final before = await repo.reread(doc);
+      final fresh = await repo.rereadResult(doc, before);
+      if (!mounted) return;
+      final key = (source: doc.source, id: doc.id);
+      ref.invalidate(approverDocumentDetailProvider(key));
+      ref.invalidate(approverDocumentReadingProvider(key));
+      ref.invalidate(approverDocumentEnteredProvider(key));
+      widget.onChanged?.call();
+      setState(() => _busy = false);
+      final captured = fresh == null ? null : capturedDoc(fresh, today: DateTime.now());
+      unawaited(showAppNotice(
+        id: 'notice.approver',
+        context: context,
+        message: fresh == null
+            ? 'Sent to be read again. It can take a minute: open Captured details to see the new reading.'
+            : captured == null
+                ? 'Read again.'
+                : 'Read again by ${captured.engine ?? 'the server'}: ${captured.summary}.',
+        kind: fresh == null ? NoticeKind.info : NoticeKind.success,
+      ));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      final hint = e is PostgrestException ? e.hint : null;
+      unawaited(showAppNotice(
+        id: 'notice.approver',
+        context: context,
+        message: hint != null && hint.isNotEmpty ? hint : "Couldn't ask for it to be read again. Try again.",
+        kind: NoticeKind.error,
+      ));
+    }
+  }
+
   Future<void> _replace() async {
     final picked = await pickDocumentImage(context);
     if (picked == null || !mounted) return;
@@ -1260,6 +1303,24 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   style: OutlinedButton.styleFrom(foregroundColor: cs.error, side: BorderSide(color: cs.error)),
                   onPressed: _busy ? null : () => setState(() => _mode = _ViewerMode.reject),
                   child: const Text('Reject'),
+                ),
+              if (widget.doc.source == 'partner' || widget.doc.source == 'vehicle')
+                OutlinedButton.icon(
+                  key: const ValueKey('approver-captured'),
+                  onPressed: _busy
+                      ? null
+                      : () => openApproverDocumentReading(context, widget.doc, onChanged: widget.onChanged),
+                  icon: const Icon(Icons.fact_check_outlined, size: 18),
+                  label: const Text('Captured details'),
+                ),
+              if ((canApprove || canUpload) &&
+                  (widget.doc.source == 'partner' || widget.doc.source == 'vehicle') &&
+                  (widget.doc.fileUrl ?? '').isNotEmpty)
+                OutlinedButton.icon(
+                  key: const ValueKey('approver-reread'),
+                  onPressed: _busy ? null : _reread,
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: const Text('Re-read'),
                 ),
               if (canUpload && widget.doc.hasCapturedFields && pending)
                 OutlinedButton.icon(
