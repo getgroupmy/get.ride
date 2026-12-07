@@ -5,9 +5,9 @@
 // the one asked for, and what does it say (number, dates, insurer, and a
 // permit type's own fields).
 //
-// The owner's rule: GET.eKYC reads it (POST /v1/documents/read, our GET.eKYC
-// server key from api_providers), and GET.ocr only when GET.eKYC can't
-// (unreachable, too slow, a server error, or the photo was not readable). No
+// The owner's rule (_shared/doc_read.ts): vehicle and business papers are read
+// by GET.ocr first, IDs and licences by GET.eKYC first (POST
+// /v1/documents/read), each the other's backup when it can't read it. No
 // third-party AI is sent a document. `engine` in the result says which read it.
 //
 // Only partners (a partners row of their own) and admins may call it, each
@@ -169,8 +169,8 @@ Deno.serve(async (req: Request) => {
     if (back != null) images.push(back);
   }
 
-  // The owner's rule: GET.eKYC reads the document, GET.ocr only when GET.eKYC
-  // can't (_shared/doc_read.ts). No third-party AI is sent a document.
+  // The owner's rule: vehicle papers GET.ocr first, IDs and licences GET.eKYC
+  // first, each the other's backup (_shared/doc_read.ts). No third-party AI is sent a document.
   const { data: provRow } = await admin.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
   const askedKeys = (ctx.permitFields ?? []).map((f) => f.key);
   const kind = ctx.isTaxiPermit ? null : ocrKindOf(ctx.docName, askedKeys);

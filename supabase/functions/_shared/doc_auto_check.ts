@@ -3,8 +3,8 @@
  * or vehicle document once it is saved, and whether it matches.
  *
  * The database asks (x-push-secret) when a document's photo is saved for
- * review. The stored photo is read the owner's way (GET.eKYC, then GET.ocr:
- * doc_read.ts), never the app's own verdict, and the read is compared:
+ * review. The stored photo is read the owner's way (vehicle papers GET.ocr
+ * first, IDs and licences GET.eKYC first: doc_read.ts), never the app's own verdict, and the read is compared:
  *
  *   every document   a document, the one asked for, not expired; where an
  *                    expiry is required it is read and in the future;

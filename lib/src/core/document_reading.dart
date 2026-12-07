@@ -288,5 +288,6 @@ String readerSeen(ConnectedReader r, DateTime now) {
 }
 
 /// Whether an upload's document check goes to the server: GET.ocr or the
-/// cloud reader on (the server reads with GET.eKYC first, then GET.ocr).
+/// cloud reader on (the server reads vehicle papers with GET.ocr first, IDs and
+/// licences with GET.eKYC first).
 bool docCheckServerOn(DocumentReadingConfig c) => c.isOn(DocReaderId.getOcr) || c.isOn(DocReaderId.cloud);

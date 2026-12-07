@@ -9,7 +9,7 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 
 import type { DocumentAiContext } from "./doc_ai.ts";
-import { readDocument } from "./doc_read.ts";
+import { ocrReadsFirst, readDocument } from "./doc_read.ts";
 
 const now = new Date("2026-12-06T08:00:00Z");
 const img = (b: string) => ({ mime: "image/jpeg", base64: btoa(b) });
@@ -132,14 +132,20 @@ Deno.test("GET.ocr: a PSV licence with no PSV class read is not taken; a confirm
     identify: { matches_expected: null, label: "Driving licence" },
     extract: { status: "done", fields: { holder_name: "TEST DRIVER", classes: "B2 D", expiry_date: "2029-04-30" } },
   }));
-  const no = await readDocument(ocrOnly, [FRONT], psvCtx, "licence", ["psvClass"], now, { fetch: cdl.fetch, log: () => {} });
+  const no = await readDocument(ocrOnly, [FRONT], psvCtx, "licence", ["psvClass"], now, {
+    fetch: cdl.fetch,
+    log: () => {},
+  });
   assert(!no.result!.matchesTitle);
 
   const psv = fakeServer(() => ({
     identify: { matches_expected: true, label: "Vocational licence" },
     extract: { status: "done", fields: { holder_name: "TEST DRIVER", classes: "PSV D", expiry_date: "2028-02-28" } },
   }));
-  const yes = await readDocument(ocrOnly, [FRONT], psvCtx, "licence", ["psvClass"], now, { fetch: psv.fetch, log: () => {} });
+  const yes = await readDocument(ocrOnly, [FRONT], psvCtx, "licence", ["psvClass"], now, {
+    fetch: psv.fetch,
+    log: () => {},
+  });
   assert(yes.result!.matchesTitle);
   assertEquals(yes.result!.extracted.expiryDate, "2028-02-28");
 });
@@ -160,4 +166,75 @@ Deno.test("GET.ocr: a driving licence's number from its back", async () => {
   });
   assertEquals(r.result!.extracted.documentNumber, "LIC-0002");
   assertEquals(r.result!.extracted.permitFields?.classes, "B2 D");
+});
+
+// ---- Which reader goes first ------------------------------------------------
+
+const both = [...ekycOnly, ...ocrOnly];
+const roadTaxCtx: DocumentAiContext = { docName: "Road Tax (LKM)", permitFields: [] };
+const ocrRoadTax = {
+  identify: { matches_expected: true, label: "Road tax (e-LKM)" },
+  extract: {
+    status: "done",
+    fields: { plate_number: "TST 1234", expiry_date: "2027-06-30", serial_number: "LKM-0001" },
+  },
+};
+const ekycRoadTax = {
+  readable: true,
+  document_type: "road_tax",
+  name: "Road tax",
+  country: "MYS",
+  matches_expected: true,
+  fields: { plate_number: "F5", expiry_date: "2027-06-30" },
+};
+
+Deno.test("vehicle and business papers go to GET.ocr first; licences and IDs to GET.eKYC", () => {
+  for (const k of ["grant", "roadtax", "cover", "evp", "puspakom", "ssm", "bank"] as const) assert(ocrReadsFirst(k), k);
+  assert(!ocrReadsFirst("licence"));
+  assert(!ocrReadsFirst(null));
+});
+
+Deno.test("a road tax: GET.ocr reads it and GET.eKYC is not asked", async () => {
+  const srv = fakeServer((_, url) => url.includes("ocr.test") ? ocrRoadTax : ekycRoadTax);
+  const r = await readDocument(both, [FRONT], roadTaxCtx, "roadtax", [], now, { fetch: srv.fetch, log: () => {} });
+  assertEquals(r.result!.engine, "get.ocr");
+  assertEquals(r.result!.extracted.expiryDate, "2027-06-30");
+  assert(srv.calls.every((c) => c.url.includes("ocr.test")), "GET.eKYC not called");
+});
+
+Deno.test("a road tax with GET.ocr down: GET.eKYC reads it", async () => {
+  const calls: string[] = [];
+  const fetch = async (url: string, _init: RequestInit) => {
+    calls.push(url);
+    if (url.includes("ocr.test")) throw new Error("connection refused");
+    return new Response(JSON.stringify(ekycRoadTax), { status: 200 });
+  };
+  const r = await readDocument(both, [FRONT], roadTaxCtx, "roadtax", [], now, { fetch, log: () => {} });
+  assertEquals(r.result!.engine, "get.ekyc");
+  assert(calls.some((u) => u.includes("ekyc.test")));
+});
+
+Deno.test("a road tax GET.ocr says is another document: GET.eKYC is not asked", async () => {
+  const srv = fakeServer((_, url) =>
+    url.includes("ocr.test") ? { identify: { matches_expected: false, label: "Insurance cover note" } } : ekycRoadTax
+  );
+  const r = await readDocument(both, [FRONT], roadTaxCtx, "roadtax", [], now, { fetch: srv.fetch, log: () => {} });
+  assertEquals(r.result!.engine, "get.ocr");
+  assert(!r.result!.matchesTitle);
+  assert(srv.calls.every((c) => c.url.includes("ocr.test")));
+});
+
+Deno.test("a driving licence still goes to GET.eKYC first", async () => {
+  const srv = fakeServer((_, url) => url.includes("ekyc.test") ? cdlFront : ocrRoadTax);
+  const r = await readDocument(both, [FRONT], licenceCtx, "licence", ["classes"], now, {
+    fetch: srv.fetch,
+    log: () => {},
+  });
+  assertEquals(r.result!.engine, "get.ekyc");
+  assert(srv.calls.every((c) => c.url.includes("ekyc.test")));
+});
+
+Deno.test("no reader set up", async () => {
+  const r = await readDocument([], [FRONT], roadTaxCtx, "roadtax", [], now, { log: () => {} });
+  assertEquals(r, { result: null, reason: "no_reader" });
 });

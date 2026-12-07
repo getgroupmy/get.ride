@@ -228,7 +228,8 @@ class _AutoApproveCardState extends ConsumerState<_AutoApproveCard> {
             onChanged: widget.canEdit ? _set : null,
           ),
           Text(
-            'Each partner and vehicle document is read again on the server (GET.eKYC, then GET.ocr) and approved '
+            'Each partner and vehicle document is read again on the server (vehicle and business papers by GET.ocr, IDs '
+            "and licences by GET.eKYC, each the other's backup) and approved "
             "when it matches: a vehicle paper's plate and owner are the grant's (VOC) and one of the four vehicle "
             "photos shows the plate; a partner's paper carries their ID or passport number; a document with their "
             'photo matches both their live selfie and their ID photo; a required expiry is read and in the future. '
