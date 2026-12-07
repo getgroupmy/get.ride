@@ -284,7 +284,8 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: Icon(icon, size: 18, color: r.captured ? color : t.colorScheme.error),
+          child: Icon(r.captured || !r.row.field.optional ? icon : Icons.edit_note,
+              size: 18, color: r.captured ? color : (r.row.field.optional ? t.colorScheme.outline : t.colorScheme.error)),
         ),
         const SizedBox(width: 10),
         Expanded(
@@ -292,7 +293,11 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
             Text(r.row.field.label, style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
             if (r.captured)
               SelectableText(r.row.read!, style: t.textTheme.bodyMedium)
-            else
+            else if (r.row.field.optional) ...[
+              Text(r.row.onFile == null ? 'Not keyed in yet' : 'Keyed in: ${r.row.onFile}',
+                  style: t.textTheme.bodyMedium),
+              Text(r.row.field.notOnAll!, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+            ] else
               Text('Not captured', style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.error)),
             if (r.captured && r.row.onFile != null && v != FieldVerdict.match)
               Text('On file: ${r.row.onFile}', style: t.textTheme.bodySmall),
