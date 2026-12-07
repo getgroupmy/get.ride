@@ -533,6 +533,25 @@ export const TESTS: KeyTest[] = [
       return healthRequest(server);
     },
   },
+  // ---- GET.image (0493): its /health doesn't check the key, so ask for a job that isn't there ----
+  // A key it takes answers "Job not found" (404); a key it refuses, 401. No photo, no job.
+  {
+    id: "image_server_key",
+    provider: "image",
+    label: "GET.image · key",
+    about: "Asks GET.image about a job that doesn't exist: it answers \"not found\" only to a key it takes. " +
+      "No photo is sent and no picture is made.",
+    services: ["server"],
+    request: (k) => {
+      const server = parseFaceServer(k);
+      if (!server) throw new Error("not a GET.image key");
+      return {
+        url: `${server.url}/v1/jobs/getride-key-test`,
+        method: "GET",
+        headers: { Authorization: `Bearer ${server.secret}` },
+      };
+    },
+  },
   // ---- The self-hosted face match server (sign-in checks, 0283) ------------------------------
   {
     id: "face_server_health",
@@ -711,6 +730,17 @@ export function verdictOf(test: KeyTest, status: number, body: J, text: string):
     }
     if (status === 530 || status === 502 || status === 503) {
       return { result: "fail", title: "GET.sms isn't answering", detail: "Check the NAS is on and the server and its Cloudflare tunnel are running." };
+    }
+  }
+  if (test.provider === "image") {
+    if (status === 401 || status === 403) {
+      return { result: "fail", title: "GET.image refused the key", detail: "Create an app key in its console and save it here." };
+    }
+    if (status === 404 && /job not found/i.test(String(body?.detail ?? text))) {
+      return { result: "ok", title: "Works", detail: "GET.image is up and takes the key." };
+    }
+    if (status === 530 || status === 502 || status === 503) {
+      return { result: "fail", title: "GET.image isn't answering", detail: "Check the Mac mini is on and its server and Cloudflare tunnel are running." };
     }
   }
   if (test.provider === "ocr") {

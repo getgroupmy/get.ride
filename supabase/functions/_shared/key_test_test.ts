@@ -314,6 +314,33 @@ Deno.test("GET.ocr: /health with the API key", async () => {
   assertEquals(testsFor("ocr", "server")[0].id, "ocr_server_health");
 });
 
+Deno.test("GET.image: a made-up job with the app key", async () => {
+  const keys = [{ id: "image", services: [{ id: "server", keys: [{ id: "i1", value: "https://image.getcdn.link:img_0123456789abcdefghij" }] }] }];
+  const sent: HttpRequest[] = [];
+  const d = (status: number, text: string): KeyTestDeps => ({
+    settings: () => Promise.resolve({ apiProviders: keys, config: null }),
+    fetch: (r) => {
+      sent.push(r);
+      return Promise.resolve({ status, text });
+    },
+    now: () => 0,
+  });
+  const run = (status: number, text: string) =>
+    runKeyTest({ provider: "image", service: "server", key: "i1", test: "image_server_key" }, d(status, text));
+  const ok = await run(404, '{"detail":"Job not found"}');
+  assertEquals((ok.body as { result: string; title: string }).result, "ok");
+  assertEquals(sent[0].url, "https://image.getcdn.link/v1/jobs/getride-key-test");
+  assertEquals(sent[0].method, "GET");
+  assertEquals(sent[0].headers?.["Authorization"], "Bearer img_0123456789abcdefghij");
+  assert(!JSON.stringify(ok.body).includes("img_0123456789abcdefghij"), "the key is never shown");
+  assertEquals(((await run(401, '{"detail":"Invalid application credentials"}')).body as { title: string }).title,
+    "GET.image refused the key");
+  assertEquals(((await run(530, "error code: 1033")).body as { title: string }).title, "GET.image isn't answering");
+  // A 404 from something else (a wrong address) is not a pass.
+  assert(((await run(404, "<html>Not Found</html>")).body as { result: string }).result !== "ok");
+  assertEquals(testsFor("image", "server")[0].id, "image_server_key");
+});
+
 Deno.test("GET.sms: /v1/me with the API key", async () => {
   const keys = [{ id: "getsms", services: [{ id: "server", keys: [{ id: "s1", value: "https://sms.getcdn.link:sk_0123456789abcdefghij" }] }] }];
   const sent: HttpRequest[] = [];
