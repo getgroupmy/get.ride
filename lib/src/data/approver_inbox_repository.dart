@@ -1082,6 +1082,13 @@ class ApproverInboxRepository {
 
   /// Every document of one covered person, across all three stores and every
   /// status (migration 0357). The server re-checks the scope.
+  /// The ID photo [ownerId] gave at sign-up (profiles.id_image, 0502), for a
+  /// member with no ID check; null when they have a check or no photo.
+  Future<SignupIdPhoto?> memberIdPhoto(String ownerId) async {
+    final r = await _db.rpc('approver_member_id_photo', params: {'p_owner': ownerId});
+    return r is Map ? SignupIdPhoto.fromJson(Map<String, dynamic>.from(r)) : null;
+  }
+
   Future<List<ApproverDoc>> ownerDocuments(String ownerId) async => [
         for (final r in (await _db.rpc('approver_owner_documents', params: {'p_owner': ownerId}) as List))
           ApproverDoc.fromJson(Map<String, dynamic>.from(r as Map)),
@@ -1643,6 +1650,32 @@ final approverPendingUploadsProvider =
 
 /// Every document of one covered team member (My Team → member → Documents,
 /// migration 0357).
+/// A member's sign-up ID photo when they have no ID check (0502).
+final approverMemberIdPhotoProvider =
+    FutureProvider.autoDispose.family<SignupIdPhoto?, String>((ref, ownerId) async {
+  if (ref.watch(currentUserIdProvider) == null) return null;
+  return ref.watch(approverInboxRepositoryProvider).memberIdPhoto(ownerId);
+});
+
+/// The ID photo a member gave at sign-up, before ID checks: read only.
+class SignupIdPhoto {
+  const SignupIdPhoto({this.front, this.back, this.type, this.expiry});
+
+  factory SignupIdPhoto.fromJson(Map<String, dynamic> j) {
+    String? s(Object? v) {
+      final t = v?.toString().trim() ?? '';
+      return t.isEmpty ? null : t;
+    }
+
+    return SignupIdPhoto(front: s(j['front']), back: s(j['back']), type: s(j['type']), expiry: s(j['expiry']));
+  }
+
+  final String? front;
+  final String? back;
+  final String? type;
+  final String? expiry;
+}
+
 final approverOwnerDocumentsProvider =
     FutureProvider.autoDispose.family<List<ApproverDoc>, String>((ref, ownerId) async {
   if (ref.watch(currentUserIdProvider) == null) return const <ApproverDoc>[];
