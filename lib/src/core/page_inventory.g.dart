@@ -47,6 +47,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:admin.driver-rating-tag-add', SurfaceKind.modal, 'Admin · Driver rating tag add', 'lib/src/admin/screens/driver_rating_admin.dart'),
   SurfaceEntry('modal:admin.driver-service-locks.drivers', SurfaceKind.modal, 'Admin · Drivers', 'lib/src/admin/screens/catalogue/driver_service_locks_screen.dart'),
   SurfaceEntry('modal:admin.driver-service-locks.remove', SurfaceKind.modal, 'Admin · Remove', 'lib/src/admin/screens/catalogue/driver_service_locks_screen.dart'),
+  SurfaceEntry('modal:admin.duplicate-id-faces', SurfaceKind.modal, 'Admin · Duplicate id faces', 'lib/src/admin/screens/duplicate_faces_dialog.dart'),
   SurfaceEntry('modal:admin.family-cap', SurfaceKind.modal, 'Admin · Family cap', 'lib/src/admin/screens/family/family_list_screen.dart'),
   SurfaceEntry('modal:admin.family-decline', SurfaceKind.modal, 'Admin · Family decline', 'lib/src/admin/screens/family/family_list_screen.dart'),
   SurfaceEntry('modal:admin.family-place', SurfaceKind.modal, 'Admin · Family place', 'lib/src/admin/screens/family/family_settings_screen.dart'),

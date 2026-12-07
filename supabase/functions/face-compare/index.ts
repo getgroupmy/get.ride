@@ -27,6 +27,10 @@
 // (x-push-secret) or an admin, and keeps the better score
 // (online_selfie_check_store), which alerts on a low match.
 //
+// Whose face is it (0495): POST { duplicate: { check_id } } with the admin's
+// session token scores an ID check turned down as a duplicate against the
+// photos of the account(s) with the same ID number; nothing is stored.
+//
 // Deploy: supabase functions deploy face-compare --no-verify-jwt (the database
 // calls it without a user token; see supabase/config.toml)
 // ============================================================================
@@ -43,6 +47,7 @@ import {
   type FaceProvider,
   type FaceState,
   handleDocumentFaceCompare,
+  handleDuplicateFaceCompare,
   handleFaceCompare,
   handleOnlineFaceCompare,
   ONLINE_FACE_PAGES,
@@ -339,6 +344,22 @@ Deno.serve(async (req) => {
       },
     });
     return reply(online.body, online.status);
+  }
+  if ((input as { duplicate?: unknown } | null)?.duplicate !== undefined) {
+    const dup = await handleDuplicateFaceCompare(input, req.headers.get("Authorization"), {
+      canReview: (authorization) => callerCanEditHere(authorization, DOCUMENT_PAGES),
+      async sources(id) {
+        const { data, error } = await db.rpc("duplicate_face_sources", { p_check: id });
+        if (error) throw error;
+        return data ?? null;
+      },
+      apiProviders: () => setting("api_providers"),
+      verifySettings: () => setting("dispatch_verify"),
+      download,
+      compare: awsCompare,
+      compareSelfHosted: serverCompare,
+    });
+    return reply(dup.body, dup.status);
   }
   if (documentRequest(input) !== null || (input as { document?: unknown } | null)?.document !== undefined) {
     const doc = await handleDocumentFaceCompare(input, {

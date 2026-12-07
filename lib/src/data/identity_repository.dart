@@ -280,6 +280,19 @@ class IdentityRepository {
     }
   }
 
+  /// Whose face is it (0495): an ID check turned down as a duplicate,
+  /// scored against the photos of the account(s) with the same ID number.
+  Future<Map<String, dynamic>> compareDuplicateFaces(String checkId) async {
+    try {
+      final res = await _db.functions.invoke('face-compare', body: {
+        'duplicate': {'check_id': checkId},
+      });
+      return _map(res.data);
+    } on FunctionException catch (e) {
+      return {'error': '${_map(e.details)['error'] ?? e.status}'};
+    }
+  }
+
   /// Compares one document with the person's photo against their live
   /// selfie again (0288; Admin › Documents › Check again).
   /// Admin, partner Review application "Run ID check" (0468): matches the

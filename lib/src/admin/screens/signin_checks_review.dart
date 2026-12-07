@@ -38,6 +38,7 @@ import '../admin_access.dart';
 import '../admin_providers.dart';
 import '../widgets/admin_widgets.dart';
 import '../widgets/reject_reason.dart';
+import 'duplicate_faces_dialog.dart';
 import 'online_selfie_check_screen.dart';
 
 final signInChecksProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, String>(
@@ -455,6 +456,13 @@ class _SignInCheckSheetState extends ConsumerState<SignInCheckSheet> {
               icon: const Icon(Icons.face_retouching_natural_outlined),
               child: Text(_comparing ? 'Comparing' : 'Compare selfie with ID'),
             ),
+            if (!selfie && canEdit && c['reject_reason'] == 'duplicate_id')
+              TextButton.icon(
+                key: const ValueKey('signin-check-duplicate-faces'),
+                onPressed: () => showDuplicateFaces(context, '${c['id']}'),
+                icon: const Icon(Icons.people_outline),
+                label: const Text('Compare with the account that has this ID'),
+              ),
             if (!selfie && canEdit)
               BusyButton.text(
                 key: const ValueKey('signin-check-read-again'),
