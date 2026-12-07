@@ -1,9 +1,13 @@
 name: GET RIDE Emulator Smoke Tests
 
-# Builds the app, installs it on the Android emulator and the iOS simulators (iPhone 18 Pro, iPhone Duo)
+# Builds the app, installs it on the Android emulator
 # on the Mac mini that carries the android-emulator label (mac-mini-90),
 # launches it, and fails if it does not stay running. A screenshot of each
 # is kept as an artifact.
+#
+# There is no iOS simulator job: the app uses Google ML Kit, which has no
+# Apple Silicon simulator build, and the simulators on this Mac are Apple
+# Silicon only.
 
 on:
   push:
@@ -21,35 +25,60 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  APP_ID: com.taxxee.teksi
+  ANDROID_APP_ID: com.taxxee.teksi
 
 jobs:
   android:
     runs-on: [self-hosted, macOS, ARM64, android-emulator]
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout source
         uses: actions/checkout@v5
 
-      - name: Configure tools
-        shell: bash
-        run: |
-          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
-          echo "/opt/homebrew/share/flutter/bin" >> "$GITHUB_PATH"
-          echo "$HOME/Library/Android/sdk/platform-tools" >> "$GITHUB_PATH"
-          echo "$HOME/Library/Android/sdk/emulator" >> "$GITHUB_PATH"
-          echo "ANDROID_HOME=$HOME/Library/Android/sdk" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$HOME/Library/Android/sdk" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # The same pin as this repo's other workflows.
+          flutter-version: 3.47.7
+          cache: true
 
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Configure Android SDK
+        shell: bash
+        run: |
+          echo "ANDROID_HOME=$HOME/Library/Android/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$HOME/Library/Android/sdk" >> "$GITHUB_ENV"
+          echo "$HOME/Library/Android/sdk/platform-tools" >> "$GITHUB_PATH"
+          echo "$HOME/Library/Android/sdk/emulator" >> "$GITHUB_PATH"
+
       - name: Build Android
         run: flutter build apk --debug --no-pub
+
+      # Every repo has its own runner process on this Mac, but there is one
+      # Android emulator: wait for any other repo's job to finish with it. A lock older
+      # than an hour is left over from a job that died, and is cleared.
+      - name: Wait for the Android emulator
+        shell: bash
+        working-directory: .
+        run: |
+          lock=/tmp/ci-android-emulator.lock
+          until mkdir "$lock" 2>/dev/null; do
+            if [ -n "$(find "$lock" -maxdepth 0 -mmin +60 2>/dev/null)" ]; then rmdir "$lock"; continue; fi
+            echo "Another job is using the Android emulator; waiting..."; sleep 15
+          done
+          echo "LOCK_DIR=$lock" >> "$GITHUB_ENV"
 
       - name: Start emulator
         shell: bash
         run: |
+          adb emu kill >/dev/null 2>&1 || true
           emulator -avd ci_pixel_api36 -no-window -no-audio -no-snapshot -no-boot-anim > emulator.log 2>&1 &
           adb wait-for-device
           for i in $(seq 1 90); do
@@ -62,15 +91,17 @@ jobs:
         shell: bash
         run: |
           adb install -r build/app/outputs/flutter-apk/app-debug.apk
-          adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
+          # The launcher entry can be an activity-alias (app icon variants),
+          # so ask the package manager which activity opens the app.
+          activity=$(adb shell cmd package resolve-activity --brief "$ANDROID_APP_ID" | tail -1 | tr -d '\r')
+          echo "Launching $activity"
+          adb shell am start -W -n "$activity"
           sleep 30
           adb exec-out screencap -p > android.png
-          if ! adb shell pidof "$APP_ID" >/dev/null; then
-            echo "App is not running 30s after launch"
-            adb logcat -d -t 300 > logcat.txt
-            exit 1
-          fi
           adb logcat -d -t 300 > logcat.txt
+          if ! adb shell pidof "$ANDROID_APP_ID" >/dev/null; then
+            echo "App is not running 30s after launch"; exit 1
+          fi
 
       - name: Upload results
         if: ${{ !cancelled() }}
@@ -86,64 +117,12 @@ jobs:
 
       - name: Stop emulator
         if: always()
-        run: adb emu kill || true
-
-  ios:
-    runs-on: [self-hosted, macOS, ARM64, android-emulator]
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      # One at a time: both simulators share the runner's build folder.
-      max-parallel: 1
-      matrix:
-        sim: [ci_iphone, ci_iphone_duo]
-    env:
-      SIM: ${{ matrix.sim }}
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v5
-
-      - name: Configure tools
-        shell: bash
         run: |
-          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
-          echo "/opt/homebrew/share/flutter/bin" >> "$GITHUB_PATH"
-          echo "LANG=en_US.UTF-8" >> "$GITHUB_ENV"
+          adb uninstall "$ANDROID_APP_ID" >/dev/null 2>&1 || true
+          adb emu kill || true
 
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build iOS for the simulator
-        run: flutter build ios --simulator --debug --no-pub
-
-      - name: Boot simulator
-        run: |
-          xcrun simctl boot "$SIM" || true
-          xcrun simctl bootstatus "$SIM" -b
-
-      - name: Install and launch
-        shell: bash
-        run: |
-          xcrun simctl install "$SIM" build/ios/iphonesimulator/Runner.app
-          xcrun simctl launch "$SIM" "$APP_ID"
-          sleep 30
-          xcrun simctl io "$SIM" screenshot ios.png
-          if ! xcrun simctl spawn "$SIM" launchctl list | grep -q "$APP_ID"; then
-            echo "App is not running 30s after launch"
-            exit 1
-          fi
-
-      - name: Upload results
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v6
-        with:
-          name: ios-simulator-smoke-${{ matrix.sim }}
-          path: ios.png
-          if-no-files-found: warn
-          retention-days: 7
-
-      - name: Shut down simulator
+      - name: Release the Android emulator
         if: always()
-        run: |
-          xcrun simctl uninstall "$SIM" "$APP_ID" || true
-          xcrun simctl shutdown "$SIM" || true
+        shell: bash
+        working-directory: .
+        run: '[ -n "$LOCK_DIR" ] && rmdir "$LOCK_DIR" || true'
