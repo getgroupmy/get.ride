@@ -73,6 +73,9 @@ export interface AutoCheck {
     /** The start date and the insurer, filled in on the document when left empty. */
     start?: string | null;
     insurer?: string | null;
+    /** Every field read off it, by the app's DocKind keys (KIND_FIELDS), for
+     *  the review screen's "captured vs required". */
+    fields?: Record<string, string>;
   };
 }
 
@@ -124,10 +127,127 @@ const ASKS: Record<OcrKind, PermitFieldAsk[]> = {
   bank: [ask("holder", "Account holder's name")],
 };
 
-/** The fields read to compare: the kind's, else the plate and owner (a
- *  vehicle paper) or the holder's name and ID number (a partner's). */
+/** Every field of each kind GET.ocr reads, as the app's DocKind lists it
+ *  (lib/src/core/doc_kinds.dart, kept in step by doc_auto_check_test.ts): the
+ *  server's reading captures all of them, so the review screen shows each. */
+export const KIND_FIELDS: Record<OcrKind, [string, string][]> = {
+  grant: [
+    ["plate", "Plate"],
+    ["ownerName", "Owner name"],
+    ["ownerId", "Owner IC or company number"],
+    ["ownerAddress", "Owner address"],
+    ["makeModel", "Make and model"],
+    ["bodyType", "Body type"],
+    ["colour", "Colour"],
+    ["fuel", "Fuel"],
+    ["engine", "Engine number"],
+    ["chassis", "Chassis number"],
+    ["engineCc", "Engine cc"],
+    ["year", "Year of manufacture"],
+    ["registered", "Registration date"],
+    ["classOfUse", "Class of use"],
+    ["seats", "Seating capacity"],
+    ["ownershipClaim", "Ownership claim (financier)"],
+    ["origin", "Origin"],
+    ["serial", "Grant serial number"],
+  ],
+  roadtax: [
+    ["plate", "Plate"],
+    ["validFrom", "Valid from"],
+    ["validTo", "Valid until"],
+    ["serial", "LKM serial number"],
+    ["classOfUse", "Class of use"],
+    ["engineCc", "Engine cc"],
+    ["fee", "Fee (RM)"],
+    ["owner", "Owner"],
+  ],
+  cover: [
+    ["insurer", "Insurer"],
+    ["coverNoteNumber", "Cover note number"],
+    ["policyNumber", "Policy number"],
+    ["insuredName", "Insured name"],
+    ["insuredId", "Insured IC or company number"],
+    ["plate", "Vehicle plate"],
+    ["makeModel", "Make and model"],
+    ["year", "Year of manufacture"],
+    ["chassis", "Chassis number"],
+    ["engine", "Engine number"],
+    ["engineCcSeats", "Engine cc and seats"],
+    ["coverType", "Type of cover (Comprehensive, Third party fire & theft, Third party)"],
+    ["periodFrom", "Period of insurance from"],
+    ["periodTo", "Period of insurance to"],
+    ["eHailing", "E-hailing cover (endorsement or e-hailing policy, annual or per-day)"],
+    ["authorisedDrivers", "Authorised drivers (names, or \"all drivers\")"],
+    ["sumInsured", "Sum insured (RM)"],
+    ["ncd", "NCD (%)"],
+    ["excess", "Excess (RM)"],
+    ["financier", "Hire purchase / financier"],
+  ],
+  evp: [
+    ["permitNumber", "Permit number"],
+    ["plate", "Vehicle plate"],
+    ["holderName", "Holder name"],
+    ["holderId", "Holder ID number"],
+    ["operator", "E-hailing operator"],
+    ["validFrom", "Valid from"],
+    ["validTo", "Valid until"],
+    ["makeModel", "Make and model"],
+    ["authority", "Issuing authority (APAD, Sabah, Sarawak)"],
+    ["hasQr", "QR code present (yes/no)"],
+  ],
+  puspakom: [
+    ["reportNumber", "Report or certificate number"],
+    ["inspectionType", "Inspection type"],
+    ["result", "Result"],
+    ["inspected", "Inspection date"],
+    ["validTo", "Valid until / next inspection"],
+    ["centre", "Centre"],
+    ["plate", "Plate"],
+    ["chassis", "Chassis number"],
+    ["engine", "Engine number"],
+    ["odometer", "Odometer (km)"],
+  ],
+  licence: [
+    ["fullName", "Name"],
+    ["idNumber", "ID number"],
+    ["licenceType", "Licence type (CDL, PDL, LDL, GDL)"],
+    ["classes", "Licence classes"],
+    ["validFrom", "Class valid from"],
+    ["validTo", "Class valid until"],
+    ["psvClass", "PSV class"],
+    ["psvValidTo", "PSV valid until"],
+    ["address", "Address"],
+    ["nationality", "Nationality"],
+    ["serialNumber", "Licence serial number"],
+    ["hasQr", "QR code present (yes/no)"],
+  ],
+  ssm: [
+    ["companyName", "Company name"],
+    ["regNumber", "Registration number"],
+    ["type", "Type (Sdn Bhd, Enterprise, PLT)"],
+    ["registered", "Registration date"],
+    ["address", "Business address"],
+    ["status", "Status"],
+    ["directors", "Directors or owners"],
+    ["expiry", "Expiry (sole proprietor, partnership)"],
+  ],
+  bank: [
+    ["bank", "Bank"],
+    ["holder", "Account holder"],
+    ["accountNumber", "Account number"],
+    ["statementDate", "Statement date"],
+  ],
+};
+
+/** The fields read: the kind's to compare first, then every other field it
+ *  prints (KIND_FIELDS); else the plate and owner (a vehicle paper) or the
+ *  holder's name and ID number (a partner's). */
 export function autoCheckAsks(kind: OcrKind | null, table: DocTable): PermitFieldAsk[] {
-  if (kind) return ASKS[kind];
+  if (kind) {
+    const asked = ASKS[kind];
+    const rest = KIND_FIELDS[kind].filter(([k]) => !asked.some((a) => a.key === k)).map(([k, l]) => ask(k, l));
+    return [...asked, ...rest];
+  }
   return table === "vehicle_documents"
     ? [PLATE, ask("ownerName", "Owner's name"), ask("ownerId", "Owner's ID / IC number")]
     : [ask("fullName", "Holder's full name"), ask("idNumber", "Holder's ID, IC or passport number")];
@@ -210,6 +330,12 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
       number,
       start: str(result?.extracted.startDate),
       insurer: str(result?.extracted.insuranceProviderName),
+      fields: Object.fromEntries(
+        Object.entries(pf).flatMap(([k, v]) => {
+          const t = str(v);
+          return t ? [[k, t.slice(0, 160)]] : [];
+        }),
+      ),
     },
   });
 

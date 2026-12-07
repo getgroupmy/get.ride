@@ -1295,6 +1295,38 @@ class ApproverInboxRepository {
     return r is Map ? Map<String, dynamic>.from(r) : null;
   }
 
+  /// What was captured off a covered member's document against what its type
+  /// requires (0499): `approver_document_reading`. Null when out of scope.
+  Future<Map<String, dynamic>?> documentReading(String source, String id) async {
+    final r = await _db.rpc('approver_document_reading', params: {'p_source': source, 'p_id': id});
+    return r is Map ? Map<String, dynamic>.from(r) : null;
+  }
+
+  /// Re-read (0499): the server reads the stored photo again. Answers when
+  /// the last reading was made, for [rereadResult].
+  Future<String?> reread(ApproverDoc doc) async {
+    final r = await _db.rpc('approver_document_reread', params: {'p_source': doc.source, 'p_id': doc.id});
+    return r is Map ? r['checked_at'] as String? : null;
+  }
+
+  /// The document's reading once the new one is in (its checked_at is not
+  /// [before]), asking every [every] up to [wait]; null when it did not come.
+  Future<Map<String, dynamic>?> rereadResult(
+    ApproverDoc doc,
+    String? before, {
+    Duration wait = const Duration(seconds: 60),
+    Duration every = const Duration(seconds: 3),
+  }) async {
+    final until = DateTime.now().add(wait);
+    while (DateTime.now().isBefore(until)) {
+      await Future<void>.delayed(every);
+      final r = await documentReading(doc.source, doc.id);
+      final c = r?['auto_check'];
+      if (c is Map && c['checked_at'] != null && c['checked_at'] != before) return r;
+    }
+    return null;
+  }
+
   /// A covered member's vehicles (migration 0364): the ones registered under
   /// them and the ones they're assigned to use. Null when out of scope.
   Future<MemberVehicles?> memberVehicles(String memberId) async {
@@ -1734,6 +1766,18 @@ final approverDocumentEnteredProvider =
   if (ref.watch(currentUserIdProvider) == null || (key.source != 'partner' && key.source != 'vehicle')) return null;
   try {
     return await ref.watch(approverInboxRepositoryProvider).documentEntered(key.source, key.id);
+  } catch (_) {
+    return null;
+  }
+});
+
+/// What was captured off a document against what its type requires (0499),
+/// keyed by (source, id). Null on error, out of scope, or an ID check.
+final approverDocumentReadingProvider =
+    FutureProvider.autoDispose.family<Map<String, dynamic>?, ({String source, String id})>((ref, key) async {
+  if (ref.watch(currentUserIdProvider) == null || (key.source != 'partner' && key.source != 'vehicle')) return null;
+  try {
+    return await ref.watch(approverInboxRepositoryProvider).documentReading(key.source, key.id);
   } catch (_) {
     return null;
   }
