@@ -23,9 +23,10 @@ on conflict (id) do update set name = excluded.name, ic = excluded.ic, avatar_ur
 insert into public.identity_checks (user_id, kind, purpose, file_url, liveness, liveness_detail)
 values ('00000000-0000-0000-0000-0000000495d1', 'selfie', 'profile', 'https://x/avatars/d1/avatar.jpg', 'passed', 'blink');
 
-insert into public.identity_checks (user_id, kind, purpose, file_url, face_provider, ekyc_verification, liveness, liveness_detail)
+insert into public.identity_checks (user_id, kind, purpose, file_url, face_provider, ekyc_verification, liveness, liveness_detail,
+                                    status)
 values ('00000000-0000-0000-0000-0000000495d2', 'selfie', 'rider_gate', 'https://x/ID_Image/d2/ekyc_selfie_1.jpg', 'ekyc',
-        'ver_0495aaaaaaaa', 'passed', 'turn');
+        'ver_0495aaaaaaaa', 'passed', 'turn', 'Pending Review');
 insert into public.identity_checks (id, user_id, kind, purpose, file_url, face_provider, ekyc_verification, read_ic,
                                     status, reject_reason)
 values ('00000000-0000-0000-0000-0000000495e1', '00000000-0000-0000-0000-0000000495d2', 'id', 'rider_gate',
