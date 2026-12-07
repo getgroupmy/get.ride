@@ -21,6 +21,7 @@ import '../admin_providers.dart';
 import '../widgets/admin_widgets.dart';
 import 'geo/geo_data.dart' show regionsProvider;
 import 'geo/geo_logic.dart' show RegionEntry, RegionLevel, regionNamesAt;
+import 'live_locations_card.dart';
 
 final dispatchLadderAdminProvider = FutureProvider.autoDispose((ref) {
   ref.watchLive('dispatch_ladder_rules');
@@ -95,6 +96,7 @@ class AdminDispatchLadderScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            LiveLocationsCard(canEdit: canEdit),
             if (canEdit)
               Align(
                 alignment: Alignment.centerLeft,

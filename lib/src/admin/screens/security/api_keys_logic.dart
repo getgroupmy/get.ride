@@ -304,9 +304,11 @@ final defaultApiProviders = <ApiProviderDef>[
   // server functions as a cache through its cache API (redis_cache.ts):
   // our own servers' readings of the same photo are kept a day. Optional:
   // without it, or with the Mac mini off, everything works as before.
-  ApiProviderDef(id: 'redis', name: 'GET.redis', description: 'Our own Redis, a cache for the server functions', category: 'Infrastructure', services: [
+  ApiProviderDef(id: 'redis', name: 'GET.redis', description: 'Our own Redis: a cache for the server functions, and live driver locations', category: 'Infrastructure', services: [
     _svc('cache', 'Cache API',
         "Keeps our servers' readings of the same photo for a day, so reading it again is instant. Save as the instance's cache API address, a colon, then a cache API key from its console (instance › Cache API keys): https://redis.getcdn.link/cache/v1/getride-cache:grc_…"),
+    _svc('live', 'Live locations',
+        "Drivers' moves for dispatch, on an instance of its own (0501). Save as the instance's Live URL, a colon, then a key from its console (instance › Cache API keys): https://redis.getcdn.link/live/v1/getride-live:grc_…. Then turn it on in Admin › Dispatch ladder › Live locations."),
   ]),
   // GET.image (image.getcdn.link): our own image server. Makes the AI
   // profile picture from an approved eKYC portrait (0493, profile-portrait).

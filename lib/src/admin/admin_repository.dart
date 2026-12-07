@@ -39,6 +39,20 @@ class AdminRepository {
     }
   }
 
+  // ---- Live locations on GET.redis (0501) ------------------------------------
+
+  /// The switch, the saved key and how GET.redis last answered.
+  Future<Map<String, dynamic>> liveLocations() async =>
+      Map<String, dynamic>.from(await _db.rpc('live_locations_admin') as Map);
+
+  Future<Map<String, dynamic>> setLiveLocations(bool on, {int? dbEverySeconds}) async => Map<String, dynamic>.from(
+        await _db.rpc('set_live_locations', params: {'p_on': on, 'p_db_every_s': dbEverySeconds}) as Map,
+      );
+
+  /// Asks GET.redis now: {ok, status, drivers_recent, error}.
+  Future<Map<String, dynamic>> testLiveLocations() async =>
+      Map<String, dynamic>.from(await _db.rpc('live_locations_test') as Map);
+
   // ---- Access --------------------------------------------------------------
 
   Future<AdminAccess> myAccess() async {
