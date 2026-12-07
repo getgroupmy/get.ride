@@ -396,6 +396,12 @@ Deno.serve(async (req) => {
         });
         if (error) console.log("[face-compare] id store:", error.message);
       },
+      async storeServers(kind, id, server, idServer) {
+        const { error } = await db.rpc("document_face_check_store_servers", {
+          p_kind: kind, p_id: id, p_server: server, p_id_server: idServer,
+        });
+        if (error) console.log("[face-compare] server store:", error.message);
+      },
     });
     return reply(doc.body, doc.status);
   }

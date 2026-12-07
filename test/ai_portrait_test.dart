@@ -134,6 +134,78 @@ void main() {
     expect(find.byKey(const ValueKey('admin-portrait-regenerate')), findsOneWidget);
   });
 
+  test('the admin always sees where the picture stands', () {
+    AdminPortrait v(Map<String, dynamic> j) => AdminPortrait.fromJson(j);
+    final none = v({'real': 'https://x.test/real.jpg'});
+    expect(none.statusText, contains('no eKYC portrait'));
+    expect(none.canMakeFirst, isFalse);
+    final rejected = v({'source': 'https://x.test/p.jpg', 'ekyc_state': 'rejected'});
+    expect(rejected.statusText, contains('turned down'));
+    expect(rejected.canMakeFirst, isFalse);
+    expect(v({'source': 'https://x.test/p.jpg', 'ekyc_state': 'waiting'}).statusText, contains('Waiting for the eKYC'));
+    final missed = v({'source': 'https://x.test/p.jpg', 'ekyc_state': 'approved'});
+    expect(missed.statusText, startsWith('Missed'));
+    expect(missed.canMakeFirst, isTrue);
+    final failed = v({
+      'source': 'https://x.test/p.jpg',
+      'ekyc_state': 'approved',
+      'requests': [
+        {'kind': 'first', 'status': 'failed'},
+      ],
+    });
+    expect(failed.statusText, contains("Couldn't be made"));
+    expect(failed.canMakeFirst, isTrue);
+    final queued = v({
+      'source': 'https://x.test/p.jpg',
+      'ekyc_state': 'approved',
+      'requests': [
+        {'kind': 'first', 'status': 'queued'},
+      ],
+    });
+    expect(queued.statusText, 'Waiting to be sent');
+    expect(queued.canMakeFirst, isFalse);
+    expect(v({'source': 'https://x.test/p.jpg', 'ekyc_state': 'approved', 'picture': 'https://x.test/ai.png'}).statusText, isNull);
+    final off = v({'on': false, 'source': 'https://x.test/p.jpg', 'ekyc_state': 'approved'});
+    expect(off.statusText, contains('switched off'));
+    expect(off.canMakeFirst, isFalse);
+  });
+
+  testWidgets('a missed picture: the status and Make the picture, which asks the server once', (tester) async {
+    final repo = _FakeBackfillRepo();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        portraitRepositoryProvider.overrideWithValue(repo),
+        adminPortraitProvider('u1').overrideWith(
+          (ref) async => AdminPortrait.fromJson({'source': 'https://x.test/p.jpg', 'ekyc_state': 'approved'}),
+        ),
+      ],
+      child: const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AdminPortraitSection(userId: 'u1')))),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Missed'), findsOneWidget);
+    expect(find.byKey(const ValueKey('admin-portrait-regenerate')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('admin-portrait-make')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(repo.made, ['u1']);
+    expect(find.textContaining('being made'), findsOneWidget);
+  });
+
+  testWidgets('no eKYC portrait: says why, and no button', (tester) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        adminPortraitProvider('u1').overrideWith((ref) async => AdminPortrait.fromJson({'real': 'https://x.test/real.jpg'})),
+      ],
+      child: const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AdminPortraitSection(userId: 'u1')))),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('admin-portrait-status')), findsOneWidget);
+    expect(find.textContaining('no eKYC portrait'), findsOneWidget);
+    expect(find.byKey(const ValueKey('admin-portrait-make')), findsNothing);
+    expect(find.byKey(const ValueKey('admin-portrait-regenerate')), findsNothing);
+  });
+
   test('the backfill says what it did', () {
     expect(portraitBackfillResult(0), contains('Nothing was added'));
     expect(portraitBackfillResult(1), startsWith('1 picture is queued'));
@@ -170,6 +242,11 @@ void main() {
 
 class _FakeBackfillRepo implements PortraitRepository {
   int runs = 0;
+  final made = <String>[];
+
+  @override
+  Future<void> adminMake(String userId) async => made.add(userId);
+
   @override
   Future<int> adminBackfill() async {
     runs++;
