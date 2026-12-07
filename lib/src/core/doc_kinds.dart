@@ -34,6 +34,9 @@ enum DocCheck {
   /// The vehicle's make and model.
   makeModel,
 
+  /// The vehicle's colour, as the partner keyed it in.
+  colour,
+
   /// The vehicle's year of manufacture.
   year,
 
@@ -54,9 +57,15 @@ enum DocCheck {
 }
 
 class DocField {
-  const DocField(this.key, this.label, {this.local = '', this.date = false, this.check = DocCheck.none, this.expect});
+  const DocField(this.key, this.label,
+      {this.local = '', this.date = false, this.check = DocCheck.none, this.expect, this.notOnAll});
   final String key;
   final String label;
+
+  /// Printed on some versions of the document only: why it may be missing
+  /// and where it comes from instead. Not counted as required.
+  final String? notOnAll;
+  bool get optional => notOnAll != null;
 
   /// The label as printed in Malay, when it differs.
   final String local;
@@ -169,7 +178,10 @@ final docKinds = <DocKind>[
     const DocField('ownerAddress', 'Owner address', local: 'Alamat'),
     const DocField('makeModel', 'Make and model', local: 'Buatan / nama model', check: DocCheck.makeModel),
     const DocField('bodyType', 'Body type', local: 'Jenis badan'),
-    const DocField('colour', 'Colour', local: 'Warna'),
+    const DocField('colour', 'Colour',
+        local: 'Warna',
+        check: DocCheck.colour,
+        notOnAll: 'Only on the older printed grant, not on the MyJPJ e-VOC or VOC: the partner keys it in.'),
     const DocField('fuel', 'Fuel', local: 'Bahan bakar'),
     const DocField('engine', 'Engine number', local: 'No. enjin', check: DocCheck.engine),
     const DocField('chassis', 'Chassis number', local: 'No. casis', check: DocCheck.chassis),
@@ -320,6 +332,7 @@ class DocOnFile {
     this.model,
     this.year,
     this.ownerName,
+    this.colour,
   });
 
   final String? name;
@@ -333,6 +346,9 @@ class DocOnFile {
 
   /// The vehicle's registered owner (grant owner), when known.
   final String? ownerName;
+
+  /// The vehicle's colour as the partner keyed it in.
+  final String? colour;
 
   String? get makeModel => [make, model].whereType<String>().where((s) => s.trim().isNotEmpty).join(' ').trim().nullIfEmpty;
 }
@@ -403,6 +419,14 @@ List<DocFieldRow> checkDocFields(DocKind kind, Map<String, dynamic> read, DocOnF
             if (mm == null || value == null) return row(mm, null);
             final want = _norm(onFile.model ?? mm);
             return row(mm, want.isNotEmpty && _norm(value).contains(want));
+          case DocCheck.colour:
+            final c = onFile.colour;
+            if (c == null || value == null) return row(c, null);
+            final a = _norm(value), b = _norm(c);
+            final same = a.contains(b) || b.contains(a);
+            // An older grant prints it in Malay (PUTIH), the partner may type
+            // White: a difference is for the approver to look at, not a mismatch.
+            return row(c, same, same ? null : 'Not the colour keyed in (the grant prints it in Malay).', !same);
           case DocCheck.year:
             return row(onFile.year, onFile.year == null ? null : _norm(value ?? '') == _norm(onFile.year!));
           case DocCheck.owner:

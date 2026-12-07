@@ -51,6 +51,8 @@ const _doc = ApproverDoc(
 );
 
 void main() {
+  colourTests();
+
   test('the newest capture wins: the server reading over the upload, a scan over both', () {
     final d = capturedDoc(_reading(), today: _today)!;
     expect(d.kind.id, 'roadtax');
@@ -117,6 +119,16 @@ void main() {
     expect(find.byKey(const ValueKey('reading-use-photo')), findsNothing, reason: 'only after a rescan');
   });
 
+  testWidgets('an e-VOC shows the colour the partner keyed in, not "Not captured"', (tester) async {
+    await pump(tester, reading: _evoc());
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('reading-field-colour')), 200,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.text('Keyed in: WHITE'), findsOneWidget);
+    expect(find.textContaining('not on the MyJPJ e-VOC or VOC'), findsOneWidget);
+    expect(find.textContaining('Not captured: ').evaluate().map((e) => (e.widget as Text).data).join(),
+        isNot(contains('Colour')));
+  });
+
   testWidgets('a view-only approver sees the details but no buttons', (tester) async {
     await pump(tester, grant: _grant(approve: false, upload: false));
     expect(find.byKey(const ValueKey('reading-summary')), findsOneWidget);
@@ -148,5 +160,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Captured details'), findsWidgets);
     expect(find.byKey(const ValueKey('reading-summary')), findsOneWidget);
+  });
+}
+
+/// A MyJPJ e-VOC: no colour printed; the partner keyed it in.
+Map<String, dynamic> _evoc({Map<String, dynamic> readFields = const {}}) => {
+      'doc_id': 'voc',
+      'doc_name': 'VOC / Vehicle grant',
+      'read_as': 'voc',
+      'has_file': true,
+      'ai_verification': null,
+      'read_fields': null,
+      'auto_check': {
+        'engine': 'get.ocr',
+        'checked_at': '2026-12-07T06:30:00Z',
+        'read': {'fields': {'plate': 'TST1234', 'chassis': 'TESTCHASSIS0001', ...readFields}},
+      },
+      'on_file': {'plate': 'TST 1234', 'chassis': 'TESTCHASSIS0001', 'colour': 'WHITE'},
+    };
+
+void colourTests() {
+  test('the colour is not required: an e-VOC or VOC has none, the partner keys it in', () {
+    final d = capturedDoc(_evoc(), today: _today)!;
+    expect(d.kind.id, 'grant');
+    expect(d.missing.map((r) => r.row.field.key), isNot(contains('colour')));
+    expect(d.required.map((r) => r.row.field.key), isNot(contains('colour')));
+    expect(d.summary, startsWith('2 of ${d.kind.fields.length - 1} required fields captured'));
+    final c = d.rows.firstWhere((r) => r.row.field.key == 'colour');
+    expect([c.captured, c.row.onFile], [false, 'WHITE']);
+  });
+
+  test('an older grant that prints the colour: compared with what was keyed in, Malay is only to check', () {
+    final same = capturedDoc(_evoc(readFields: {'colour': 'WHITE'}), today: _today)!;
+    expect(same.rows.firstWhere((r) => r.row.field.key == 'colour').row.verdict, FieldVerdict.match);
+    expect(same.required.map((r) => r.row.field.key), contains('colour'));
+    final malay = capturedDoc(_evoc(readFields: {'colour': 'PUTIH'}), today: _today)!;
+    expect(malay.rows.firstWhere((r) => r.row.field.key == 'colour').row.verdict, FieldVerdict.check);
   });
 }

@@ -36,13 +36,17 @@ class CapturedDoc {
   final DateTime? checkedAt;
 
   int get captured => rows.where((r) => r.captured).length;
-  List<CapturedRow> get missing => [for (final r in rows) if (!r.captured) r];
+
+  /// A field printed on some versions only (the colour, not on the MyJPJ
+  /// e-VOC or VOC) is required only when it was read.
+  List<CapturedRow> get required => [for (final r in rows) if (r.captured || !r.row.field.optional) r];
+  List<CapturedRow> get missing => [for (final r in rows) if (!r.captured && !r.row.field.optional) r];
 
   /// "6 of 8 required fields captured · 1 doesn't match · 1 to check."
   String get summary {
     int n(FieldVerdict v) => rows.where((r) => r.row.verdict == v).length;
     return [
-      '$captured of ${rows.length} required fields captured',
+      '$captured of ${required.length} required fields captured',
       if (n(FieldVerdict.mismatch) > 0) "${n(FieldVerdict.mismatch)} doesn't match",
       if (n(FieldVerdict.check) > 0) '${n(FieldVerdict.check)} to check',
     ].join(' · ');
@@ -87,6 +91,7 @@ DocOnFile capturedOnFile(Object? m) {
     model: f['model'],
     year: f['year'],
     ownerName: f['owner_name'],
+    colour: f['colour'],
   );
 }
 
