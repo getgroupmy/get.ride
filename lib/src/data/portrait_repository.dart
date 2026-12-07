@@ -29,6 +29,13 @@ class PortraitRepository {
     'admin_profile_portrait_regenerate',
     params: {'p_user': userId, 'p_comment': comment.trim().isEmpty ? null : comment.trim()},
   );
+
+  /// Queues a first picture for everyone verified before AI pictures (0494);
+  /// answers how many.
+  Future<int> adminBackfill() async {
+    final r = await _db.rpc('admin_profile_portrait_backfill');
+    return r is num ? r.toInt() : 0;
+  }
 }
 
 final portraitRepositoryProvider = Provider((ref) => PortraitRepository(ref.watch(supabaseProvider)));

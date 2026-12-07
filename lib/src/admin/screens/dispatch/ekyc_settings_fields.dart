@@ -11,6 +11,7 @@ import '../../../core/ekyc.dart';
 import '../../../data/ekyc_repository.dart';
 import '../../../widgets/common.dart';
 import '../../../widgets/search_select.dart';
+import 'ai_portrait_backfill.dart';
 
 class EkycSettingsFields extends ConsumerStatefulWidget {
   const EkycSettingsFields({super.key, this.enabled = true});
@@ -148,6 +149,7 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
             child: Text(c.missingKeys!,
                 key: const ValueKey('ekyc-keys-note'), style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.error)),
           ),
+        AiPortraitBackfillTile(enabled: widget.enabled),
       ],
     );
   }
