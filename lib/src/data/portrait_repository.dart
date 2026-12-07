@@ -30,6 +30,9 @@ class PortraitRepository {
     params: {'p_user': userId, 'p_comment': comment.trim().isEmpty ? null : comment.trim()},
   );
 
+  /// Makes a missed first picture from the approved eKYC portrait (0496).
+  Future<void> adminMake(String userId) => _db.rpc('admin_profile_portrait_make', params: {'p_user': userId});
+
   /// Queues a first picture for everyone verified before AI pictures (0494);
   /// answers how many.
   Future<int> adminBackfill() async {

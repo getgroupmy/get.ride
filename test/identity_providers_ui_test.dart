@@ -179,7 +179,7 @@ void main() {
           }),
         );
         await _pump(tester, const IdentityProviderFields(), identity, b);
-        expect(find.textContaining('NAS, then AWS, then in-browser'), findsOneWidget, reason: 'the default');
+        expect(find.textContaining('GET.eKYC (NAS backup), then AWS, then in-browser'), findsOneWidget, reason: 'the default');
         expect(find.textContaining('Phone, then NAS'), findsOneWidget, reason: 'Google Vision off by default');
         expect(find.byKey(const ValueKey('face-provider-note')), findsOneWidget, reason: 'no AWS key or server yet');
         expect(find.textContaining('First 1,000 reads a month free'), findsOneWidget);
@@ -189,7 +189,7 @@ void main() {
 
         await _tap(tester, find.byKey(const ValueKey('face-order-down-aws')));
         expect(identity.calls, ['face nas:true,browser:true,aws:true']);
-        expect(find.textContaining('NAS, then in-browser, then AWS'), findsOneWidget);
+        expect(find.textContaining('GET.eKYC (NAS backup), then in-browser, then AWS'), findsOneWidget);
 
         await _tap(tester, find.byKey(const ValueKey('id-reader-switch-vision')));
         expect(identity.calls.last, 'read phone:true,nas:true,vision:true');
@@ -204,7 +204,7 @@ void main() {
       testWidgets('read only without edit', (tester) async {
         final identity = _Identity(const IdentityConfig(faceProvider: 'self_hosted', awsKey: true, faceServer: true));
         await _pump(tester, const IdentityProviderFields(enabled: false), identity, b);
-        expect(find.textContaining('compared by: NAS, then in-browser'), findsOneWidget);
+        expect(find.textContaining('compared by: GET.eKYC (NAS backup), then in-browser'), findsOneWidget);
         expect(find.byKey(const ValueKey('face-provider-note')), findsNothing, reason: 'its key is there');
         final up = tester.widget<IconButton>(find.byKey(const ValueKey('face-order-down-nas')));
         expect(up.onPressed, isNull);

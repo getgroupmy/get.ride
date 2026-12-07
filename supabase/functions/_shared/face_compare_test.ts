@@ -609,3 +609,55 @@ Deno.test("duplicate: no other account, no face match set up, a missing photo", 
   const p2 = (r2.body.accounts as { pairs: { state: string; reason: string }[] }[])[0].pairs;
   assert(p2.every((p) => p.state === "not_checked" && p.reason === "no_photo"));
 });
+
+// ---- GET.eKYC matches the faces first; the NAS is its backup (made-up keys) -------------------------
+
+const withEkyc = [...providers, {
+  id: "ekyc",
+  services: [{ id: "server", keys: [{ id: "e1", value: "https://ekyc.example.test:ek_0123456789abcdefghij" }] }],
+}];
+
+Deno.test("document: GET.eKYC answers first, and is named", async () => {
+  const asked: string[] = [];
+  const servers: string[] = [];
+  const { d, stored } = docDeps({
+    apiProviders: () => Promise.resolve(withEkyc),
+    verifySettings: () => Promise.resolve({ faceProvider: "self_hosted_aws" }),
+    compareSelfHosted: (server) => {
+      asked.push(server.url);
+      return Promise.resolve({ status: 200, body: { similarity: 0.93, verified: true } });
+    },
+    storeServers: (_k, _id, server, idServer) => {
+      servers.push(`${server} ${idServer}`);
+      return Promise.resolve();
+    },
+  });
+  const r = await handleDocumentFaceCompare(body("national_id"), { authorization: null, secret: "db-secret" }, d);
+  assertEquals(r.body, { state: "match", score: 93, provider: "self_hosted", server: "GET.eKYC" });
+  assertEquals(asked, ["https://ekyc.example.test"]);
+  assertEquals(stored, [`national_id ${DOC} match 93 self_hosted null`]);
+  assertEquals(servers, ["GET.eKYC null"]);
+});
+
+Deno.test("document: GET.eKYC down, the NAS answers", async () => {
+  const asked: string[] = [];
+  const servers: string[] = [];
+  const { d } = docDeps({
+    apiProviders: () => Promise.resolve(withEkyc),
+    verifySettings: () => Promise.resolve({ faceProvider: "self_hosted" }),
+    compareSelfHosted: (server) => {
+      asked.push(server.url);
+      return server.url.includes("ekyc")
+        ? Promise.resolve({ status: 503, body: null })
+        : Promise.resolve({ status: 200, body: { similarity: 0.5, verified: false } });
+    },
+    storeServers: (_k, _id, server) => {
+      servers.push(String(server));
+      return Promise.resolve();
+    },
+  });
+  const r = await handleDocumentFaceCompare(body("national_id"), { authorization: null, secret: "db-secret" }, d);
+  assertEquals(r.body, { state: "no_match", score: 50, provider: "self_hosted" });
+  assertEquals(asked, ["https://ekyc.example.test", "https://face.getride.my"]);
+  assertEquals(servers, ["null"]);
+});

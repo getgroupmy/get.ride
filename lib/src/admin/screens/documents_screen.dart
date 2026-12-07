@@ -161,7 +161,7 @@ bool documentNeedsCloserLook(Map<String, dynamic> d) {
 /// "Checking…" while the server works on it.
 String documentFaceText(Map<String, dynamic> f) => f['state'] == 'pending'
     ? 'Checking the face match…'
-    : faceMatchText(f['state'], f['score'], provider: f['provider'], reason: f['reason']);
+    : faceMatchText(f['state'], f['score'], provider: f['provider'], reason: f['reason'], server: f['server']);
 
 /// How the selfie it was matched with was taken.
 String documentSelfieText(Map<String, dynamic> f) => f['reason'] == 'no_live_selfie' || f['selfie_url'] == null

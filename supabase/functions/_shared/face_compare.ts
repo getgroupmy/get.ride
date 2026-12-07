@@ -25,7 +25,8 @@
  */
 
 import { type AwsKey, parseAwsKey } from "./aws_sigv4.ts";
-import { base64, compareOnServers, type FaceServer, faceServerKeys, readServerCompare } from "./face_server.ts";
+import { base64, compareOnServers, type FaceServer, readServerCompare } from "./face_server.ts";
+import { faceServersWithEkyc } from "./ekyc.ts";
 
 export { base64 };
 
@@ -244,7 +245,7 @@ export async function handleFaceCompare(input: unknown, authorization: string | 
     if (!other) return { status: 200, body: { state: "not_checked", reason: "no_pair" } };
     const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
     const key = rekognitionKey(apiProviders);
-    const servers = faceServerKeys(apiProviders);
+    const servers = faceServersWithEkyc(apiProviders);
     const server = servers[0] ?? null;
     const plan = planFor(verify, key !== null, server !== null);
     if (plan.reason) {
@@ -378,6 +379,8 @@ export interface DocumentFaceDeps {
     reason: string | null,
     idUrl: string | null,
   ): Promise<void>;
+  /** Which face server answered each comparison (its nickname, e.g. "GET.eKYC"; 0497). */
+  storeServers?(kind: DocumentKind, id: string, server: string | null, idServer: string | null): Promise<void>;
 }
 
 export function documentRequest(input: unknown): { kind: DocumentKind; id: string } | null {
@@ -415,13 +418,20 @@ export async function handleDocumentFaceCompare(
     };
     const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
     const key = rekognitionKey(apiProviders);
-    const servers = faceServerKeys(apiProviders);
+    const servers = faceServersWithEkyc(apiProviders);
     const plan = planFor(verify, key !== null, servers[0] != null);
     const b = storageObject(src.file_url);
     const card = b ? await deps.download(b.bucket, b.path) : null;
 
     // One face photo against the document, in the admin's order.
-    const compareWith = async (photoUrl: string | null, missing: string) => {
+    type Compared = {
+      state: FaceState;
+      score: number | null;
+      provider: FaceProvider | null;
+      reason: string | null;
+      server?: string | null;
+    };
+    const compareWith = async (photoUrl: string | null, missing: string): Promise<Compared> => {
       if (!photoUrl) return { state: "not_checked" as FaceState, score: null, provider: null, reason: missing };
       if (plan.reason) return { state: "not_checked" as FaceState, score: null, provider: null, reason: plan.reason };
       const a = storageObject(photoUrl);
@@ -432,11 +442,15 @@ export async function handleDocumentFaceCompare(
       }
       let r: { state: FaceState; score: number | null; detail?: string } = { state: "error", score: null };
       let used: FaceProvider = plan.order[0];
+      let serverName: string | null = null;
       for (const provider of plan.order) {
         used = provider;
         if (provider === "self_hosted") {
           const answer = await compareOnServers(servers, (one) => deps.compareSelfHosted(one, photo, card))
-            .then((x) => readServerCompare(x.status, x.body))
+            .then((x) => {
+              serverName = x.server?.name ?? null;
+              return readServerCompare(x.status, x.body);
+            })
             .catch(() => ({ state: "error" as const, score: null, failed: true, detail: "Self-hosted server: no answer" }));
           r = { state: answer.state, score: answer.score, ...(answer.detail ? { detail: answer.detail } : {}) };
           if (answer.failed) continue;
@@ -449,16 +463,28 @@ export async function handleDocumentFaceCompare(
         if (answer.state === "error") continue;
         break;
       }
-      return { state: r.state, score: r.score, provider: used as FaceProvider | null, reason: r.state === "error" ? (r.detail ?? "error") : null };
+      return {
+        state: r.state,
+        score: r.score,
+        provider: used as FaceProvider | null,
+        reason: r.state === "error" ? (r.detail ?? "error") : null,
+        server: used === "self_hosted" ? serverName : null,
+      };
     };
 
     // A partner or vehicle document with the person's photo: their ID photo too (0485).
+    let idServer: string | null = null;
     if (deps.storeId && (req.kind === "provider_document" || req.kind === "vehicle_document")) {
       const idr = await compareWith(src.id_url ?? null, "no_id_photo");
+      idServer = idr.server ?? null;
       await deps.storeId(req.kind, req.id, idr.state, idr.score, idr.provider, idr.reason, src.id_url ?? null);
     }
     const r = await compareWith(src.selfie_url, "no_live_selfie");
-    return await done(r.state, r.score, r.provider, r.reason);
+    const out = await done(r.state, r.score, r.provider, r.reason);
+    if (deps.storeServers) {
+      await deps.storeServers(req.kind, req.id, r.server ?? null, idServer).catch(() => {});
+    }
+    return r.server ? { ...out, body: { ...out.body, server: r.server } } : out;
   } catch {
     return { status: 503, body: { error: "unavailable" } };
   }
@@ -569,7 +595,7 @@ export async function handleOnlineFaceCompare(
     if (!src.photo_url && !src.id_url) return await notChecked("no_pair");
     const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
     const key = rekognitionKey(apiProviders);
-    const servers = faceServerKeys(apiProviders);
+    const servers = faceServersWithEkyc(apiProviders);
     const server = servers[0] ?? null;
     const plan = planFor(verify, key !== null, server !== null);
     if (plan.reason) return await notChecked(plan.reason);
@@ -723,7 +749,7 @@ export async function handleDuplicateFaceCompare(
     if (!others.length) return { status: 200, body: { accounts: [], reason: "no_other_account" } };
     const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
     const key = rekognitionKey(apiProviders);
-    const servers = faceServerKeys(apiProviders);
+    const servers = faceServersWithEkyc(apiProviders);
     const plan = planFor(verify, key !== null, servers.length > 0);
 
     const bytes = new Map<string, Uint8Array | null>();
