@@ -546,16 +546,31 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       if (!mounted) return;
       Navigator.pop(context);
       unawaited(showAppNotice(id: 'notice.approver', context: context, message: ok, kind: NoticeKind.success));
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
+      // Decided meanwhile: approved automatically after a reading (Re-read),
+      // or by another approver. The server finds no waiting document.
+      final decided = e is PostgrestException && e.message.contains('APPROVER_NOT_FOUND');
+      if (decided) _refreshDecided();
       unawaited(showAppNotice(
         id: 'notice.approver',
         context: context,
-        message: "Couldn't save. Try again.",
-        kind: NoticeKind.error,
+        message: decided
+            ? 'This document was already decided, approved automatically or by another approver. '
+                'Its status is shown here and the list is refreshed.'
+            : "Couldn't save. Try again.",
+        kind: decided ? NoticeKind.info : NoticeKind.error,
       ));
     }
+  }
+
+  /// The document is no longer waiting: refresh its detail (which carries the
+  /// live status) and the waiting list.
+  void _refreshDecided() {
+    ref.invalidate(approverPendingProvider);
+    ref.invalidate(approverDocumentDetailProvider((source: widget.doc.source, id: widget.doc.id)));
+    widget.onChanged?.call();
   }
 
   Future<void> _review(String action, {String? note}) => _run(
@@ -727,16 +742,30 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       ref.invalidate(approverDocumentReadingProvider(key));
       ref.invalidate(approverDocumentEnteredProvider(key));
       widget.onChanged?.call();
+      // A waiting document that now matches is approved by the reading.
+      String? nowStatus;
+      if (doc.isPending && fresh != null) {
+        try {
+          nowStatus = (await ref.read(approverDocumentDetailProvider(key).future))?.status;
+        } catch (_) {}
+        if (nowStatus != null && nowStatus != 'Pending Review') ref.invalidate(approverPendingProvider);
+      }
+      if (!mounted) return;
       setState(() => _busy = false);
       final captured = fresh == null ? null : capturedDoc(fresh, today: DateTime.now());
+      final read = fresh == null
+          ? 'Sent to be read again. It can take a minute: open Captured details to see the new reading.'
+          : captured == null
+              ? 'Read again.'
+              : 'Read again by ${captured.engine ?? 'the server'}: ${captured.summary}.';
       unawaited(showAppNotice(
         id: 'notice.approver',
         context: context,
-        message: fresh == null
-            ? 'Sent to be read again. It can take a minute: open Captured details to see the new reading.'
-            : captured == null
-                ? 'Read again.'
-                : 'Read again by ${captured.engine ?? 'the server'}: ${captured.summary}.',
+        message: nowStatus == 'Approved'
+            ? '$read It matches, so it was approved automatically.'
+            : nowStatus != null && nowStatus != 'Pending Review'
+                ? '$read It is now $nowStatus.'
+                : read,
         kind: fresh == null ? NoticeKind.info : NoticeKind.success,
       ));
     } catch (e) {
@@ -1265,7 +1294,11 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       );
     }
 
-    final pending = widget.doc.isPending;
+    // The live status: a reading (Re-read) or another approver may have
+    // decided it since the list was loaded.
+    final status = ref.watch(approverDocumentDetailProvider((source: widget.doc.source, id: widget.doc.id))).value?.status ??
+        widget.doc.status;
+    final pending = (status ?? 'Pending Review') == 'Pending Review';
     return Padding(
       padding: pad,
       child: Column(
@@ -1273,8 +1306,8 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
         children: [
           // A document that is already decided shows its status; approve /
           // reject / edit no longer apply, but replace / delete still can.
-          if (!pending && (widget.doc.status ?? '').isNotEmpty) ...[
-            _statusLine(context, widget.doc.status!, cs),
+          if (!pending && (status ?? '').isNotEmpty) ...[
+            _statusLine(context, status!, cs),
             const SizedBox(height: 10),
           ],
           if (canApprove && pending)
