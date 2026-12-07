@@ -6,6 +6,10 @@ import {
   type CheckRow,
   type DocumentFaceDeps,
   documentRequest,
+  type DuplicateFaceDeps,
+  duplicatePairs,
+  duplicateRequest,
+  handleDuplicateFaceCompare,
   type FaceCompareDeps,
   faceOrder,
   faceSetting,
@@ -516,4 +520,92 @@ Deno.test("order: only the in-browser check on: not checked here, for the browse
     browser: true,
   });
   assertEquals(x.calls, []);
+});
+
+
+// ---- Whose face is it? (0495) ----------------------------------------------------------------------
+const DUP = "00000000-0000-0000-0000-000000000495";
+const dupSources = {
+  user_id: "u-new",
+  id_number: "900101011234",
+  card: `${URL}/u-new/signin/ekyc_document_front_1.jpg`,
+  selfie: `${URL}/u-new/signin/ekyc_selfie_1.jpg`,
+  others: [{
+    user_id: "u-old",
+    name: "TEST OLDER",
+    created_at: "2026-11-20T00:00:00Z",
+    partner: "unapproved",
+    selfie: "https://x.supabase.co/storage/v1/object/public/avatars/u-old/avatar_1.jpg",
+    avatar: "https://x.supabase.co/storage/v1/object/public/avatars/u-old/avatar_1.jpg",
+    card: null,
+  }],
+};
+
+function dupDeps(over: Partial<DuplicateFaceDeps> = {}) {
+  const asked: string[] = [];
+  const d: DuplicateFaceDeps = {
+    canReview: (a) => Promise.resolve(a === "Bearer admin" ? true : a === "Bearer rider" ? false : null),
+    sources: (id) => Promise.resolve(id === DUP ? structuredClone(dupSources) : null),
+    apiProviders: () => Promise.resolve(providers),
+    verifySettings: () => Promise.resolve({ faceProvider: "self_hosted" }),
+    download: (_b, path) => Promise.resolve(new TextEncoder().encode(path)),
+    compare: () => Promise.resolve({ status: 200, body: { FaceMatches: [{ Similarity: 91 }] } }),
+    compareSelfHosted: (_s, a, b) => {
+      asked.push(`${new TextDecoder().decode(a)} | ${new TextDecoder().decode(b)}`);
+      return Promise.resolve({ status: 200, body: { similarity: 0.9, model: "SFace" } });
+    },
+    ...over,
+  };
+  return { d, asked };
+}
+
+Deno.test("duplicate: only an admin who edits Documents, with a check id", async () => {
+  assertEquals(duplicateRequest({ duplicate: { check_id: DUP } }), { checkId: DUP });
+  assertEquals(duplicateRequest({ duplicate: { check_id: "x" } }), null);
+  const { d } = dupDeps();
+  assertEquals((await handleDuplicateFaceCompare({ duplicate: { check_id: "x" } }, "Bearer admin", d)).status, 400);
+  assertEquals((await handleDuplicateFaceCompare({ duplicate: { check_id: DUP } }, null, d)).status, 401);
+  assertEquals((await handleDuplicateFaceCompare({ duplicate: { check_id: DUP } }, "Bearer rider", d)).status, 403);
+  assertEquals(
+    (await handleDuplicateFaceCompare({ duplicate: { check_id: "00000000-0000-0000-0000-000000000000" } }, "Bearer admin", d))
+      .status,
+    404,
+  );
+});
+
+Deno.test("duplicate: this selfie and ID photo against each of the other account's photos, once each", async () => {
+  // The other account's selfie and profile photo are the same file: asked once.
+  const pairs = duplicatePairs(dupSources, dupSources.others[0]);
+  assertEquals(pairs.map((p) => `${p.mine}-${p.theirs}`), ["selfie-selfie", "card-selfie"]);
+  const { d, asked } = dupDeps();
+  const r = await handleDuplicateFaceCompare({ duplicate: { check_id: DUP } }, "Bearer admin", d);
+  assertEquals(r.status, 200);
+  const acc = (r.body.accounts as { user_id: string; pairs: { state: string; score: number; provider: string }[] }[]);
+  assertEquals(acc.length, 1);
+  assertEquals(acc[0].user_id, "u-old");
+  assertEquals(acc[0].pairs.map((p) => [p.state, p.score, p.provider]), [
+    ["match", 90, "self_hosted"],
+    ["match", 90, "self_hosted"],
+  ]);
+  assertEquals(asked, [
+    "u-new/signin/ekyc_selfie_1.jpg | u-old/avatar_1.jpg",
+    "u-new/signin/ekyc_document_front_1.jpg | u-old/avatar_1.jpg",
+  ]);
+});
+
+Deno.test("duplicate: no other account, no face match set up, a missing photo", async () => {
+  const none = dupDeps({ sources: () => Promise.resolve({ ...structuredClone(dupSources), others: [] }) });
+  const r0 = await handleDuplicateFaceCompare({ duplicate: { check_id: DUP } }, "Bearer admin", none.d);
+  assertEquals(r0.body, { accounts: [], reason: "no_other_account" });
+
+  const off = dupDeps({ verifySettings: () => Promise.resolve({ faceProvider: "off" }) });
+  const r1 = await handleDuplicateFaceCompare({ duplicate: { check_id: DUP } }, "Bearer admin", off.d);
+  const p1 = (r1.body.accounts as { pairs: { state: string; reason: string }[] }[])[0].pairs;
+  assert(p1.every((p) => p.state === "not_checked" && p.reason === "off"));
+  assertEquals(off.asked.length, 0);
+
+  const gone = dupDeps({ download: (_b, path) => Promise.resolve(path.includes("u-old") ? null : new Uint8Array([1])) });
+  const r2 = await handleDuplicateFaceCompare({ duplicate: { check_id: DUP } }, "Bearer admin", gone.d);
+  const p2 = (r2.body.accounts as { pairs: { state: string; reason: string }[] }[])[0].pairs;
+  assert(p2.every((p) => p.state === "not_checked" && p.reason === "no_photo"));
 });

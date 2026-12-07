@@ -628,3 +628,154 @@ export async function handleOnlineFaceCompare(
     return { status: 503, body: { error: "unavailable" } };
   }
 }
+
+// ---- Whose face is it? (0495) --------------------------------------------------------------------
+// An ID check turned down because its number is on another account: this
+// check's selfie and ID photo against that account's selfie, profile photo
+// and ID photo, scored with the admin's face match order. Nothing is stored:
+// the admin decides.
+
+export interface DuplicateOther {
+  user_id: string;
+  name?: string | null;
+  phone?: string | null;
+  created_at?: string | null;
+  deleted?: boolean;
+  partner?: string | null;
+  selfie?: string | null;
+  avatar?: string | null;
+  card?: string | null;
+}
+
+export interface DuplicateSources {
+  user_id: string;
+  id_number?: string | null;
+  card?: string | null;
+  selfie?: string | null;
+  others: DuplicateOther[];
+}
+
+export interface DuplicatePair {
+  /** "selfie" or "card": this check's photo. */
+  mine: "selfie" | "card";
+  /** "selfie", "avatar" or "card": the other account's photo. */
+  theirs: "selfie" | "avatar" | "card";
+  mine_url: string;
+  theirs_url: string;
+  state: FaceState;
+  score: number | null;
+  provider?: FaceProvider;
+  reason?: string;
+}
+
+export interface DuplicateFaceDeps {
+  canReview(authorization: string | null): Promise<boolean | null>;
+  sources(checkId: string): Promise<DuplicateSources | null>;
+  apiProviders(): Promise<unknown>;
+  verifySettings(): Promise<unknown>;
+  download(bucket: string, path: string): Promise<Uint8Array | null>;
+  compare(key: AwsKey, source: Uint8Array, target: Uint8Array): Promise<{ status: number; body: unknown }>;
+  compareSelfHosted(server: FaceServer, selfie: Uint8Array, card: Uint8Array): Promise<{ status: number; body: unknown }>;
+}
+
+export function duplicateRequest(input: unknown): { checkId: string } | null {
+  const d = (input as { duplicate?: unknown } | null)?.duplicate as { check_id?: unknown } | null | undefined;
+  const id = d?.check_id;
+  return typeof id === "string" && /^[0-9a-f-]{36}$/i.test(id) ? { checkId: id } : null;
+}
+
+/** The pairs to score: this check's selfie and ID photo against each of the other account's photos. */
+export function duplicatePairs(src: DuplicateSources, other: DuplicateOther): Omit<DuplicatePair, "state" | "score">[] {
+  const mine = ([["selfie", src.selfie], ["card", src.card]] as const).filter(([, u]) => !!u);
+  const seen = new Set<string>();
+  const theirs = ([["selfie", other.selfie], ["avatar", other.avatar], ["card", other.card]] as const)
+    .filter(([, u]) => {
+      if (!u || seen.has(u)) return false;
+      seen.add(u);
+      return true;
+    });
+  const out: Omit<DuplicatePair, "state" | "score">[] = [];
+  for (const [m, mu] of mine) {
+    for (const [t, tu] of theirs) out.push({ mine: m, theirs: t, mine_url: mu!, theirs_url: tu! });
+  }
+  return out;
+}
+
+export async function handleDuplicateFaceCompare(
+  input: unknown,
+  authorization: string | null,
+  deps: DuplicateFaceDeps,
+): Promise<Result> {
+  const req = duplicateRequest(input);
+  if (!req) return { status: 400, body: { error: "bad_request" } };
+  let allowed: boolean | null;
+  try {
+    allowed = await deps.canReview(authorization);
+  } catch {
+    return { status: 503, body: { error: "unavailable" } };
+  }
+  if (allowed === null) return { status: 401, body: { error: "not_signed_in" } };
+  if (!allowed) return { status: 403, body: { error: "not_authorized" } };
+  try {
+    const src = await deps.sources(req.checkId);
+    if (!src) return { status: 404, body: { error: "not_found" } };
+    const others = Array.isArray(src.others) ? src.others : [];
+    if (!others.length) return { status: 200, body: { accounts: [], reason: "no_other_account" } };
+    const [apiProviders, verify] = await Promise.all([deps.apiProviders(), deps.verifySettings()]);
+    const key = rekognitionKey(apiProviders);
+    const servers = faceServerKeys(apiProviders);
+    const plan = planFor(verify, key !== null, servers.length > 0);
+
+    const bytes = new Map<string, Uint8Array | null>();
+    const get = async (url: string) => {
+      if (!bytes.has(url)) {
+        const o = storageObject(url);
+        const b = o ? await deps.download(o.bucket, o.path).catch(() => null) : null;
+        bytes.set(url, b && b.length <= MAX_IMAGE_BYTES ? b : null);
+      }
+      return bytes.get(url) ?? null;
+    };
+    const score = async (a: Uint8Array, b: Uint8Array) => {
+      let r: { state: FaceState; score: number | null } = { state: "error", score: null };
+      let used: FaceProvider = plan.order[0];
+      for (const provider of plan.order) {
+        used = provider;
+        if (provider === "self_hosted") {
+          const answer = await compareOnServers(servers, (one) => deps.compareSelfHosted(one, a, b))
+            .then((x) => readServerCompare(x.status, x.body))
+            .catch(() => ({ state: "error" as const, score: null, failed: true }));
+          r = { state: answer.state, score: answer.score };
+          if (answer.failed) continue;
+          break;
+        }
+        r = await deps.compare(key!, a, b)
+          .then((x) => readCompare(x.status, x.body))
+          .catch(() => ({ state: "error" as const, score: null }));
+        if (r.state === "error") continue;
+        break;
+      }
+      return { ...r, provider: used };
+    };
+
+    const accounts = [];
+    for (const other of others) {
+      const pairs: DuplicatePair[] = [];
+      for (const p of duplicatePairs(src, other)) {
+        if (plan.reason) {
+          pairs.push({ ...p, state: "not_checked", score: null, reason: plan.reason });
+          continue;
+        }
+        const [a, b] = await Promise.all([get(p.mine_url), get(p.theirs_url)]);
+        if (!a || !b) {
+          pairs.push({ ...p, state: "not_checked", score: null, reason: "no_photo" });
+          continue;
+        }
+        pairs.push({ ...p, ...(await score(a, b)) });
+      }
+      accounts.push({ ...other, pairs });
+    }
+    return { status: 200, body: { id_number: src.id_number ?? null, accounts } };
+  } catch {
+    return { status: 503, body: { error: "unavailable" } };
+  }
+}

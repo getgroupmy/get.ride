@@ -331,6 +331,8 @@ void main() {
           identity: identity,
         );
         await _tap(tester, find.text('open'));
+        expect(find.byKey(const ValueKey('signin-check-duplicate-faces')), findsNothing,
+            reason: 'only for an ID turned down because its number is on another account');
         expect(find.byKey(const ValueKey('signin-check-mismatch')), findsOneWidget);
         expect(find.text('Not checked · in-browser check next'), findsOneWidget, reason: 'no face match yet; the browser scores it (0320)');
         // The status chip is the shared admin one; the sheet's own words are checked.
@@ -344,6 +346,38 @@ void main() {
         await _tap(tester, find.byKey(const ValueKey('reason-name_mismatch')));
         await _tap(tester, find.byKey(const ValueKey('reason-reject')));
         expect(identity.sent.single, 'review c1 reject name_mismatch');
+      });
+
+      testWidgets('an ID on another account: compare with that account', (tester) async {
+        final row = {
+          'id': 'c2',
+          'user_id': 'u2',
+          'kind': 'id',
+          'doc_type': 'mykad',
+          'purpose': 'rider_gate',
+          'status': 'Rejected',
+          'reject_reason': 'duplicate_id',
+          'read_ic': '900101-14-5678',
+          'created_at': DateTime.now().toUtc().toIso8601String(),
+        };
+        await _pump(
+          tester,
+          Builder(
+            builder: (context) => TextButton(
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => Scaffold(
+                    body: SingleChildScrollView(child: SignInCheckSheet(row: row, onChanged: () {})),
+                  ),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+          b: b,
+        );
+        await _tap(tester, find.text('open'));
+        expect(find.byKey(const ValueKey('signin-check-duplicate-faces')), findsOneWidget);
       });
     });
   }
