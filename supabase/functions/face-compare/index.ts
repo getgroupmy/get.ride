@@ -51,7 +51,7 @@ import {
 } from "../_shared/face_compare.ts";
 import { compareRequest, FACE_SERVER_TIMEOUT_MS } from "../_shared/face_server.ts";
 import { type IdFull, MAX_IMAGE_BYTES, readIdFull, readVision, visionKey, visionRequest } from "../_shared/id_read.ts";
-import { OCR_TIMEOUT_MS, ocrRequest, ocrServer, readOcr, serverReaders } from "../_shared/doc_ocr.ts";
+import { OCR_TIMEOUT_MS, ocrRefFor, ocrRequest, ocrServer, readOcr, serverReaders, uploadSlot } from "../_shared/doc_ocr.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -153,7 +153,7 @@ const riderGender = (v: unknown): string | null =>
  * configured, the image is missing/too big, or nothing was read; the caller
  * then falls back to the client's values.
  */
-async function serverReadId(idFrontUrl: string): Promise<IdFull | null> {
+async function serverReadId(idFrontUrl: string, rider: string): Promise<IdFull | null> {
   try {
     const where = storageObject(idFrontUrl);
     const image = where ? await download(where.bucket, where.path) : null;
@@ -171,7 +171,7 @@ async function serverReadId(idFrontUrl: string): Promise<IdFull | null> {
     const tryOcr = async (): Promise<IdFull | null> => {
       const server = ocrServer(apiProviders);
       if (!server) return null;
-      const rq = ocrRequest(server, image);
+      const rq = ocrRequest(server, image, await ocrRefFor(db, rider, uploadSlot(where?.path)));
       const res = await fetch(rq.url, {
         method: rq.method,
         headers: rq.headers,
@@ -230,7 +230,7 @@ async function handleRiderVerify(body: unknown, authorization: string | null): P
   // Re-read the ID server-side (Vision). The server read WINS for every field
   // it could read — a client value only fills a field the server missed, or
   // stands in entirely when Vision isn't configured (read_source 'phone').
-  const srv = await serverReadId(idFrontUrl);
+  const srv = await serverReadId(idFrontUrl, rider);
 
   // Record the submission (service role).
   const { data: idRow, error: idErr } = await db.from("identity_checks").insert({

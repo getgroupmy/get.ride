@@ -79,12 +79,15 @@ import {
   mykadReaderOn,
   OCR_TIMEOUT_MS,
   OCR_TYPED_EXTRACT_TIMEOUT_MS,
+  type OcrAbout,
+  ocrRefFor,
   ocrRequest,
   ocrServer,
   readOcr,
   readTypedExtract,
   serverReaders,
   typedExtractRequest,
+  uploadSlot,
 } from "../_shared/doc_ocr.ts";
 
 const corsHeaders = {
@@ -134,8 +137,11 @@ async function annotate(key: string, image: Uint8Array) {
 }
 
 // get.ocr (0443): POST the registration document to our own OCR server.
-async function ocrCall(server: FaceServer, image: Uint8Array) {
-  const r = ocrRequest(server, image);
+// [about] names the upload in get.ocr's reference (the slot, and the verified ID
+// number once the person has one).
+async function ocrCall(server: FaceServer, image: Uint8Array, about?: OcrAbout) {
+  const ref = about ? await ocrRefFor(db, about.userId, uploadSlot(about.path)) : null;
+  const r = ocrRequest(server, image, ref);
   const res = await fetch(r.url, {
     method: r.method,
     headers: r.headers,
@@ -173,11 +179,13 @@ async function profileIc(userId: string): Promise<string | null> {
 async function readProfileMykad(
   apiProviders: unknown,
   image: Uint8Array,
+  about?: OcrAbout,
 ): Promise<{ read: MyKadRead } | { stamped: true } | null> {
   const server = ocrServer(apiProviders);
   if (!server) return null;
   try {
-    const r = typedExtractRequest(server, base64(image), "mykad", "never");
+    const ref = about ? await ocrRefFor(db, about.userId, uploadSlot(about.path)) : null;
+    const r = typedExtractRequest(server, base64(image), "mykad", "never", ref);
     const res = await fetch(r.url, {
       method: r.method,
       headers: r.headers,
@@ -246,6 +254,7 @@ async function readProfileId(profileId: string): Promise<{ body: Record<string, 
   const image = where ? await download(where.bucket, where.path) : null;
   if (!image) return { body: { state: "not_read", reason: "no_image" }, status: 200 };
   if (image.length > MAX_IMAGE_BYTES) return { body: { state: "not_read", reason: "too_big" }, status: 200 };
+  const about: OcrAbout = { userId: profileId, path: where?.path ?? null };
 
   const apiProviders = await setting("api_providers");
   const docReading = await setting("document_reading");
@@ -259,7 +268,7 @@ async function readProfileId(profileId: string): Promise<{ body: Record<string, 
   // read_by) decides. Falls back to the text readers below when its reader did
   // not follow the card.
   if (mykadReaderOn(docReading) && isMyKadNumber(doc.ic)) {
-    const mykad = await readProfileMykad(apiProviders, image);
+    const mykad = await readProfileMykad(apiProviders, image, about);
     if (mykad && "read" in mykad) {
       return { body: { state: "read", ...mykad.read, doc_type: "mykad" }, status: 200 };
     }
@@ -279,7 +288,7 @@ async function readProfileId(profileId: string): Promise<{ body: Record<string, 
       lastReason = "ocr_off";
       return null;
     }
-    const ans = await ocrCall(server, image);
+    const ans = await ocrCall(server, image, about);
     const v = readOcr(ans.status, ans.body);
     if ("error" in v) {
       lastReason = "ocr_down";
@@ -433,10 +442,10 @@ Deno.serve(async (req) => {
     // profile read; the sign-in gate above (Vision on) still decides whether the
     // person may ask the server at all.
     serverReaders: async () => serverReaders(await setting("document_reading")),
-    async ocrText(image) {
+    async ocrText(image, about) {
       const server = ocrServer(await setting("api_providers"));
       if (!server) return null;
-      const ans = await ocrCall(server, image);
+      const ans = await ocrCall(server, image, about);
       return readOcr(ans.status, ans.body);
     },
     // A MyKad is read by position off GET.ocr's own reader (no text parsing),
@@ -450,8 +459,8 @@ Deno.serve(async (req) => {
       if (!mykadReaderOn(await setting("document_reading"))) return false;
       return isMyKadNumber(await profileIc(userId));
     },
-    async mykadRead(image) {
-      const mykad = await readProfileMykad(await setting("api_providers"), image);
+    async mykadRead(image, about) {
+      const mykad = await readProfileMykad(await setting("api_providers"), image, about);
       return mykad && "read" in mykad
         ? { name: mykad.read.name, ic: mykad.read.ic, passport: null, expiry: mykad.read.expiry }
         : null;

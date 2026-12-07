@@ -33,7 +33,8 @@ export interface RereadDeps {
   upload(uid: string, bytes: Uint8Array): Promise<string>;
   /** GET.ocr's MyKad read: the card, null when its reader did not follow it,
    *  or an error (no GET.ocr, a timeout, a refusal). */
-  readMykad(bytes: Uint8Array): Promise<MyKadRead | null | { error: string }>;
+  /** [about]: whose card and where it sits, for get.ocr's reference. */
+  readMykad(bytes: Uint8Array, about?: { userId: string; path: string | null }): Promise<MyKadRead | null | { error: string }>;
   /** ekyc_reread_apply; throws with the database's code. */
   apply(check: string, uid: string, read: MyKadRead | null, front: string | null): Promise<Record<string, unknown>>;
 }
@@ -108,7 +109,7 @@ export async function handleEkycReread(
     if (!bytes) return { status: 404, body: { error: "no_photo" } };
   }
 
-  const read = await deps.readMykad(bytes);
+  const read = await deps.readMykad(bytes, { userId: uid, path: fresh ? `${uid}/signin/ekyc_front_reread` : idImagePath(check.file_url) });
   if (read && "error" in read) {
     // GET.ocr absent or down: not the person's try, so it is not counted.
     console.log("ekyc-reread:", read.error);

@@ -51,13 +51,110 @@ export function ocrServer(apiProviders: unknown): FaceServer | null {
  * text, no per-line boxes — the app's field readers only need the text). The
  * key goes in X-API-Key, the header get.ocr reads on every /v1 call.
  */
-export function ocrRequest(server: FaceServer, image: Uint8Array) {
+export function ocrRequest(server: FaceServer, image: Uint8Array, ref?: string | null) {
   return {
     url: `${server.url}/v1/ocr`,
     method: "POST" as const,
     headers: { "Content-Type": "application/json", "X-API-Key": server.secret },
-    body: JSON.stringify({ file: base64(image), detail: "text" }),
+    body: JSON.stringify({ file: base64(image), detail: "text", ...refField(ref) }),
   };
+}
+
+// ---- Your reference (get.ocr's external_ref) ------------------------------------------------------
+//
+// Every get.ocr call names the upload it is for in external_ref, which get.ocr
+// keeps beside the reading in its console ("Your reference"): the slot
+// ("mykad:back", "vehicle_photo:front") and, once the person's ID is verified,
+// their verified ID number after it (the owner's choice). Nothing else about
+// the person. get.ocr cuts it at 200 characters.
+
+/** The longest external_ref get.ocr keeps. */
+export const OCR_REF_MAX = 200;
+
+/** The reference for one upload: the slot, then the verified ID number when there is one. */
+export function ocrRef(slot: string, verifiedIdNumber?: string | null): string | null {
+  const s = slot.trim().replace(/\s+/g, "_");
+  if (!s) return null;
+  const id = (verifiedIdNumber ?? "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  return (id ? `${s}:${id}` : s).slice(0, OCR_REF_MAX);
+}
+
+/**
+ * The slot an upload sits in, from its storage path: the file name without the
+ * extension and the trailing time stamp, e.g. ".../ekyc_document_front_1796294728026.jpg"
+ * is "ekyc_document_front" and ".../image_back.jpg" is "image_back". A file
+ * name that is only digits or a random id gives the folder it sits in.
+ */
+export function uploadSlot(path: string | null | undefined, fallback = "upload"): string {
+  const parts = (path ?? "").split("/").filter(Boolean);
+  const clean = (seg: string) =>
+    seg.replace(/\.[A-Za-z0-9]{1,5}$/, "").replace(/([_-]\d{6,})+$/, "").toLowerCase().replace(/[^a-z0-9_:-]/g, "_");
+  const name = clean(parts.at(-1) ?? "");
+  const looksRandom = !name || /^[0-9_-]+$/.test(name) || /^[0-9a-f-]{16,}$/.test(name);
+  if (!looksRandom) return name.slice(0, 80);
+  for (const seg of parts.slice(0, -1).reverse()) {
+    const c = clean(seg);
+    if (c && !/^[0-9_-]+$/.test(c) && !/^[0-9a-f-]{16,}$/.test(c)) return c.slice(0, 80);
+  }
+  return fallback;
+}
+
+/** Whose upload a get.ocr call is for, and where it sits (for the reference). */
+export interface OcrAbout {
+  userId: string | null;
+  path: string | null;
+}
+
+/** The external_ref body field, or nothing when there is no reference. */
+export function refField(ref?: string | null): { external_ref?: string } {
+  const r = (ref ?? "").trim();
+  return r ? { external_ref: r.slice(0, OCR_REF_MAX) } : {};
+}
+
+/** A person's verified ID number: only when profiles.id_verified is 'Verified'. */
+export function verifiedIdNumberOf(
+  profile: { id_verified?: unknown; id_number_read?: unknown; ic?: unknown } | null | undefined,
+): string | null {
+  if (!profile || profile.id_verified !== "Verified") return null;
+  for (const v of [profile.id_number_read, profile.ic]) {
+    if (typeof v === "string" && v.replace(/[^A-Za-z0-9]/g, "")) return v;
+  }
+  return null;
+}
+
+/** The one call ocrRefFor makes on the service-role client. */
+interface ProfileReader {
+  from(table: string): {
+    select(cols: string): {
+      eq(col: string, v: string): { maybeSingle(): PromiseLike<{ data: unknown }> };
+    };
+  };
+}
+
+/**
+ * The reference for [slot] of [userId]'s upload, looking up their verified ID
+ * number with [db] (the function's service-role client). Never throws.
+ */
+export async function ocrRefFor(db: unknown, userId: string | null | undefined, slot: string): Promise<string | null> {
+  return ocrRef(slot, await verifiedIdNumberFor(db, userId));
+}
+
+/** [userId]'s verified ID number read with [db] (service role); null when none or on error. */
+export async function verifiedIdNumberFor(db: unknown, userId: string | null | undefined): Promise<string | null> {
+  if (!userId) return null;
+  try {
+    const { data } = await (db as ProfileReader).from("profiles").select("id_verified, id_number_read, ic").eq("id", userId)
+      .maybeSingle();
+    return verifiedIdNumberOf(data as Record<string, unknown> | null);
+  } catch {
+    return null;
+  }
+}
+
+/** The slot of a document named [docName] ("Road Tax" → "doc:road_tax"), for the reference. */
+export function docSlot(docName: string | null | undefined): string {
+  const n = (docName ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60);
+  return n ? `doc:${n}` : "doc";
 }
 
 /** get.ocr's answer: the text it read, or what went wrong in a few words. */
@@ -87,12 +184,17 @@ export const OCR_EXTRACT_TIMEOUT_MS = 45000;
  * for vehicle documents (plate, make, expiry) that Gemini reads today: GET.ocr
  * is tried first (migration 0444) and Gemini is the fallback.
  */
-export function ocrExtractRequest(server: FaceServer, imageBase64: string, fields: Record<string, unknown>) {
+export function ocrExtractRequest(
+  server: FaceServer,
+  imageBase64: string,
+  fields: Record<string, unknown>,
+  ref?: string | null,
+) {
   return {
     url: `${server.url}/v1/extract`,
     method: "POST" as const,
     headers: { "Content-Type": "application/json", "X-API-Key": server.secret },
-    body: JSON.stringify({ file: imageBase64, type: "custom", fields: JSON.stringify(fields) }),
+    body: JSON.stringify({ file: imageBase64, type: "custom", fields: JSON.stringify(fields), ...refField(ref) }),
   };
 }
 
@@ -167,12 +269,13 @@ export function typedExtractRequest(
   imageBase64: string,
   type: string,
   model?: "never",
+  ref?: string | null,
 ) {
   return {
     url: `${server.url}/v1/extract`,
     method: "POST" as const,
     headers: { "Content-Type": "application/json", "X-API-Key": server.secret },
-    body: JSON.stringify(model ? { file: imageBase64, type, model } : { file: imageBase64, type }),
+    body: JSON.stringify({ file: imageBase64, type, ...(model ? { model } : {}), ...refField(ref) }),
   };
 }
 
@@ -324,8 +427,8 @@ export interface OcrReadDeps {
   spend(uid: string, limit: number): Promise<boolean>;
   apiProviders(): Promise<unknown>;
   download(bucket: string, path: string): Promise<Uint8Array | null>;
-  /** POST the image to get.ocr's /v1/ocr. */
-  ocr(server: FaceServer, image: Uint8Array): Promise<{ status: number; body: unknown }>;
+  /** POST the image to get.ocr's /v1/ocr; [about] names the upload in its reference. */
+  ocr(server: FaceServer, image: Uint8Array, about?: OcrAbout): Promise<{ status: number; body: unknown }>;
 }
 
 /**
@@ -352,7 +455,7 @@ export async function handleOcrRead(input: unknown, authorization: string | null
     const image = await deps.download(where.bucket, where.path);
     if (!image) return { status: 200, body: { state: "not_read", reason: "no_photo" } };
     if (image.length > MAX_IMAGE_BYTES) return { status: 200, body: { state: "not_read", reason: "too_big" } };
-    const answer = await deps.ocr(server, image);
+    const answer = await deps.ocr(server, image, { userId: uid, path: where.path });
     const v = readOcr(answer.status, answer.body);
     if ("error" in v) return { status: 200, body: { state: "error", detail: v.error } };
     const text = v.text.trim();

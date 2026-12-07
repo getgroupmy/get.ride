@@ -192,7 +192,7 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
 export function authenticityRequest(
   server: FaceServer,
   bytes: Uint8Array,
-  opts: { documentType: string | null; side: string | null },
+  opts: { documentType: string | null; side: string | null; ref?: string | null },
 ) {
   const { type, ext } = sniffContentType(bytes);
   const copy = new Uint8Array(new ArrayBuffer(bytes.length));
@@ -201,6 +201,8 @@ export function authenticityRequest(
   form.append("file", new Blob([copy], { type }), `document.${ext}`);
   if (opts.documentType) form.append("document_type", opts.documentType);
   if (opts.side) form.append("side", opts.side);
+  const ref = (opts.ref ?? "").trim();
+  if (ref) form.append("external_ref", ref.slice(0, 200));
   return {
     url: `${server.url}/v1/authenticity/check`,
     method: "POST" as const,
@@ -374,6 +376,17 @@ export interface AuthenticityDeps {
   originalsDeleted(ids: string[]): Promise<unknown>;
   now(): number;
   log?(message: string): void;
+  /** get.ocr's reference for [c] (doc_ocr.ts ocrRef); null or absent: none. */
+  refFor?(c: ClaimedCheck): Promise<string | null>;
+}
+
+/** The slot of a claimed check, e.g. "partner_documents:front" or "profiles:id_image". */
+export function authenticitySlot(c: Pick<ClaimedCheck, "subject" | "part" | "path">): string {
+  const clean = (v: string | null) => (v ?? "").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "");
+  const subject = clean(c.subject);
+  const part = clean(c.part);
+  if (subject && part) return `${subject}:${part}`;
+  return subject || part || "document";
 }
 
 /** One claimed row: the original (else the stored copy), GET.ocr, the record. */
@@ -405,9 +418,11 @@ export async function screenOne(
   }
   let read: AuthenticityRead;
   try {
+    const ref = deps.refFor ? await deps.refFor(c).catch(() => null) : null;
     const res = await deps.call(authenticityRequest(server, bytes, {
       documentType: documentTypeFor(c.subject, c.part, c.doc_name),
       side: sideFor(c.part),
+      ref,
     }));
     read = readAuthenticity(res.status, res.body, sha);
   } catch (e) {

@@ -38,7 +38,7 @@ export type OcrType =
  * POST /v1/analyse (multipart): GET.ocr says what the paper is, whether it is
  * the [type] expected, and reads its fields as that type (want identify,extract).
  */
-export function ocrAnalyseRequest(server: FaceServer, imageBase64: string, type: OcrType) {
+export function ocrAnalyseRequest(server: FaceServer, imageBase64: string, type: OcrType, ref?: string | null) {
   const bin = atob(imageBase64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -46,6 +46,8 @@ export function ocrAnalyseRequest(server: FaceServer, imageBase64: string, type:
   body.append("file", new Blob([bytes]), "document");
   body.append("expect", type);
   body.append("want", "identify,extract");
+  const r = (ref ?? "").trim();
+  if (r) body.append("external_ref", r.slice(0, 200));
   return { url: `${server.url}/v1/analyse`, method: "POST" as const, headers: { "X-API-Key": server.secret }, body };
 }
 

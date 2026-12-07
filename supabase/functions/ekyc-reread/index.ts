@@ -18,7 +18,15 @@
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { extractTimings, mykadFromExtract, ocrServer, readTypedExtract, typedExtractRequest } from "../_shared/doc_ocr.ts";
+import {
+  extractTimings,
+  mykadFromExtract,
+  ocrRefFor,
+  ocrServer,
+  readTypedExtract,
+  typedExtractRequest,
+  uploadSlot,
+} from "../_shared/doc_ocr.ts";
 import { handleEkycReread, REREAD_TIMEOUT_MS } from "../_shared/ekyc_reread.ts";
 import { base64 } from "../_shared/face_server.ts";
 
@@ -65,12 +73,13 @@ Deno.serve(async (req) => {
       if (up.error) throw new Error(up.error.message);
       return db.storage.from("ID_Image").getPublicUrl(path).data.publicUrl;
     },
-    readMykad: async (bytes) => {
+    readMykad: async (bytes, about) => {
       const { data } = await db.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
       const server = ocrServer(data?.value ?? null);
       if (!server) return { error: "no GET.ocr key" };
       try {
-        const r = typedExtractRequest(server, base64(bytes), "mykad");
+        const ref = about ? await ocrRefFor(db, about.userId, uploadSlot(about.path)) : null;
+        const r = typedExtractRequest(server, base64(bytes), "mykad", undefined, ref);
         const res = await fetch(r.url, {
           method: r.method,
           headers: r.headers,

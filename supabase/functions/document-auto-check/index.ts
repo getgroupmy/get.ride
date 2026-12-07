@@ -21,7 +21,15 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 import { type AutoCheckSource, type DocTable, handleAutoCheck, type PhotoSlot } from "../_shared/doc_auto_check.ts";
 import { readDocument } from "../_shared/doc_read.ts";
-import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } from "../_shared/doc_ocr.ts";
+import {
+  docSlot,
+  OCR_EXTRACT_TIMEOUT_MS,
+  ocrExtractRequest,
+  ocrRef,
+  ocrServer,
+  readOcrExtract,
+  verifiedIdNumberFor,
+} from "../_shared/doc_ocr.ts";
 import { storageObject } from "../_shared/face_compare.ts";
 import { base64 } from "../_shared/face_server.ts";
 
@@ -52,6 +60,17 @@ const PLATE_FIELDS = {
       "The vehicle's registration number exactly as printed on its number plate. Empty when no number plate is visible.",
   },
 };
+
+// Whose document it is: the row's own user, else its partner's (as
+// document_auto_check_source finds them). Null when not found.
+async function documentOwner(table: DocTable, id: string): Promise<string | null> {
+  const { data } = await db.from(table).select("auth_user_id, partner_id").eq("id", id).maybeSingle();
+  const row = data as { auth_user_id?: string | null; partner_id?: string | null } | null;
+  if (row?.auth_user_id) return row.auth_user_id;
+  if (!row?.partner_id) return null;
+  const { data: p } = await db.from("partners").select("auth_user_id").eq("id", row.partner_id).maybeSingle();
+  return (p as { auth_user_id?: string | null } | null)?.auth_user_id ?? null;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -95,7 +114,9 @@ Deno.serve(async (req) => {
         const { data, error } = await db.storage.from(o.bucket).download(o.path);
         return error || !data ? null : new Uint8Array(await data.arrayBuffer());
       },
-      async read(images, ctx, kind) {
+      async read(images, ctx, kind, src) {
+        // get.ocr's reference: the document and side, with its owner's verified ID number.
+        const idNo = src ? await verifiedIdNumberFor(db, await documentOwner(src.table, src.id)) : null;
         return await readDocument(
           await apiProviders(),
           images,
@@ -103,7 +124,10 @@ Deno.serve(async (req) => {
           kind,
           (ctx.permitFields ?? []).map((f) => f.key),
           new Date(),
-          { log: (m) => console.log(`[document-auto-check] ${m}`) },
+          {
+            log: (m) => console.log(`[document-auto-check] ${m}`),
+            refFor: (side) => ocrRef(`${docSlot(ctx.docName)}:${side}`, idNo),
+          },
         );
       },
       async apply(table, id, fileUrl, check) {
@@ -122,11 +146,12 @@ Deno.serve(async (req) => {
         return (data as { plate: string | null; owner: string | null; photos: Partial<Record<PhotoSlot, string | null>> } | null) ??
           null;
       },
-      async readPlate(bytes) {
+      async readPlate(bytes, about) {
         const server = ocrServer(await apiProviders());
         if (!server) return { error: "no GET.ocr key" };
         try {
-          const r = ocrExtractRequest(server, base64(bytes), PLATE_FIELDS);
+          const ref = about ? ocrRef(about.slot, await verifiedIdNumberFor(db, about.userId)) : null;
+          const r = ocrExtractRequest(server, base64(bytes), PLATE_FIELDS, ref);
           const res = await fetch(r.url, {
             method: r.method,
             headers: r.headers,
