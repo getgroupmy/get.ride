@@ -22,17 +22,24 @@ import '../../widgets/app_notice.dart';
 import '../../widgets/page_style_host.dart';
 
 /// Opens the Captured details of [doc] (a partner's or a vehicle's paper).
-Future<void> openApproverDocumentReading(BuildContext context, ApproverDoc doc, {VoidCallback? onChanged}) =>
+/// With [reread] it at once asks the server to read the stored photo again
+/// (the document card's Rescan), whatever the document's status.
+Future<void> openApproverDocumentReading(BuildContext context, ApproverDoc doc,
+        {VoidCallback? onChanged, bool reread = false}) =>
     Navigator.of(context).push(AppPageRoute<void>(
       id: 'approver.document-reading',
-      builder: (_) => ApproverDocumentReadingScreen(doc: doc, onChanged: onChanged),
+      builder: (_) => ApproverDocumentReadingScreen(doc: doc, onChanged: onChanged, reread: reread),
     ));
 
 class ApproverDocumentReadingScreen extends ConsumerStatefulWidget {
-  const ApproverDocumentReadingScreen({super.key, required this.doc, this.onChanged, this.today});
+  const ApproverDocumentReadingScreen(
+      {super.key, required this.doc, this.onChanged, this.today, this.reread = false});
 
   final ApproverDoc doc;
   final VoidCallback? onChanged;
+
+  /// Read the stored photo again as soon as the page opens.
+  final bool reread;
 
   /// For tests; else now.
   final DateTime? today;
@@ -50,6 +57,16 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
   ({Uint8List bytes, String contentType})? _scanPhoto;
 
   ({String source, String id}) get _key => (source: widget.doc.source, id: widget.doc.id);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.reread) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_reread());
+      });
+    }
+  }
 
   /// Busy with [text] shown, or idle when null.
   void _working(String? text) => setState(() {

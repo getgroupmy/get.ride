@@ -11,7 +11,6 @@ import '../../admin/admin_providers.dart' show adminAccessProvider;
 import '../../admin/screens/people/people_logic.dart' show partnerTypeOptions;
 import '../../admin/screens/people/people_widgets.dart' show PartnerTypeField;
 import '../../admin/screens/meterapp/pick_image.dart' show pickDocumentImage, PickedImage;
-import '../../core/document_ai.dart' show docAiRequestBody, docAiAutofill, docAiUnavailableText;
 import '../../core/ic_info.dart' show malaysianIcInfo;
 import '../../core/permits.dart' show PermitItem, PermitStatus;
 import '../../widgets/date_boxes.dart' show DateBoxesField;
@@ -21,7 +20,6 @@ import '../../data/document_ai_repository.dart' show documentAiRepositoryProvide
 import '../../data/partner_doc_check.dart' show partnerTypeEntriesProvider;
 import '../../data/vehicle_catalog_repository.dart'
     show VehicleCatalogEntry, vehicleCatalogProvider, vehicleCatalogRepositoryProvider, resolveScannedVehicle;
-import '../../data/storage_links.dart' show signedStorageUrl;
 import '../../widgets/app_notice.dart';
 import '../../widgets/common.dart';
 import '../../widgets/offline_strip.dart';
@@ -29,6 +27,7 @@ import '../../widgets/page_style_host.dart';
 import '../../widgets/phone_number_field.dart' show PhoneNumberField;
 import '../../widgets/search_select.dart';
 import '../../widgets/storage_image.dart';
+import 'approver_document_reading_screen.dart' show openApproverDocumentReading;
 import 'approver_inbox_screen.dart' show ApproverInboxScreen, openApproverDocument;
 
 /// Maps an approver_add_credit error to a message for the approver; null when
@@ -2104,7 +2103,8 @@ class _MyTeamMemberScreenState extends ConsumerState<MyTeamMemberScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 14, 10, 4),
               child: Text(
-                'Approve / Reject review the document; Upload or Rescan adds a new image '
+                'Approve / Reject review the document; Rescan reads the stored image again and '
+                'shows what it read, without changing the document; Upload adds a new image '
                 'on the driver’s behalf as a pending replacement, and the previous approved '
                 'image stays live until it is approved. Every action re-checks your grant’s '
                 'scope and permission on the server before any change.',
@@ -2517,9 +2517,9 @@ class _DocCardState extends ConsumerState<_DocCard> {
 
   void _openViewer() => openApproverDocument(context, doc, onChanged: widget.onChanged);
 
-  /// Re-submit the document's CURRENT stored image to the server scanner and
-  /// write back what it extracts — document number, start and expiry — without
-  /// capturing a new photo. Reuses the id-read reader and the edit-fields RPC.
+  /// Rescan: the server reads the document's stored photo again (any status;
+  /// the status and the image stay as they are) and Captured details opens
+  /// to show the new reading. A wrong field is corrected there.
   Future<void> _rescanInPlace() async {
     final d = doc;
     if (d.fileUrl == null || d.fileUrl!.isEmpty) {
@@ -2528,63 +2528,7 @@ class _DocCardState extends ConsumerState<_DocCard> {
         message: 'There is no uploaded image to re-scan yet.', kind: NoticeKind.info));
       return;
     }
-    setState(() => _busy = true);
-    try {
-      // Hand the scanner the stored image's signed URL and let it fetch the
-      // bytes server-side — the browser blocks a client-side read of that
-      // cross-origin image, which is why the in-place re-scan failed on web.
-      final link = await signedStorageUrl(d.fileUrl!);
-      final repo = ref.read(documentAiRepositoryProvider);
-      final outcome = await repo.verify(docAiRequestBody(
-        frontUrl: link,
-        docName: d.docLabel,
-        documentNumber: d.requiresNumber ? d.documentNumber : null,
-        startDate: d.requiresStart ? d.startDate : null,
-        expiryDate: d.requiresExpiry ? d.expiryDate : null,
-      ));
-      final r = outcome.result;
-      if (r == null) {
-        if (!mounted) return;
-        setState(() => _busy = false);
-        unawaited(showAppNotice(
-          id: 'notice.approver-doc', context: context,
-          message: docAiUnavailableText(outcome.reason), kind: NoticeKind.error));
-        return;
-      }
-      // Overwrite the captured fields with what the scan read (a correction).
-      final fill = docAiAutofill(
-        r,
-        requireDocumentNumber: d.requiresNumber,
-        requireStartDate: d.requiresStart,
-        requireExpiryDate: d.requiresExpiry,
-        requireInsuranceProvider: false,
-        pwdFlag: false,
-        documentNumber: '', startDate: '', expiryDate: '',
-        insurerId: null, isPwd: false, insurers: const [],
-      );
-      await ref.read(approverInboxRepositoryProvider).editFields(
-            d,
-            documentNumber: fill.documentNumber,
-            startDate: fill.startDate,
-            expiryDate: fill.expiryDate,
-          );
-      if (!mounted) return;
-      widget.onChanged();
-      unawaited(showAppNotice(
-        id: 'notice.approver-doc', context: context,
-        message: 'Re-scanned — the captured details were updated.', kind: NoticeKind.success));
-    } catch (e) {
-      if (!mounted) return;
-      final m = e is PostgrestException ? e.message : e.toString();
-      unawaited(showAppNotice(
-        id: 'notice.approver-doc', context: context,
-        message: m.contains('not_allowed')
-            ? "You can't re-scan this document."
-            : "Couldn't re-scan the document. Try again.",
-        kind: NoticeKind.error));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+    await openApproverDocumentReading(context, d, onChanged: widget.onChanged, reread: true);
   }
 
   @override

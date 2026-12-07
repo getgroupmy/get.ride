@@ -11,8 +11,27 @@ import 'package:get_ride/src/data/approver_inbox_repository.dart';
 import 'package:get_ride/src/features/approver/approver_document_reading_screen.dart';
 import 'package:get_ride/src/features/approver/approver_inbox_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthClientOptions, SupabaseClient;
 
 final _today = DateTime(2026, 12, 7);
+
+/// Records the server re-reads asked for; the new reading comes at once.
+class _RereadRepo extends ApproverInboxRepository {
+  _RereadRepo()
+      : super(SupabaseClient('http://localhost', 'test-anon-key',
+            authOptions: const AuthClientOptions(autoRefreshToken: false)));
+  final rereads = <String>[];
+  @override
+  Future<String?> reread(ApproverDoc doc) async {
+    rereads.add(doc.id);
+    return '2026-12-07T06:30:00Z';
+  }
+
+  @override
+  Future<Map<String, dynamic>?> rereadResult(ApproverDoc doc, String? before,
+          {Duration wait = const Duration(seconds: 60), Duration every = const Duration(seconds: 3)}) async =>
+      {'checked_at': '2026-12-07T07:00:00Z'};
+}
 
 /// A road tax read at upload (1 field) and again on the server (more).
 Map<String, dynamic> _reading({Map<String, dynamic>? autoCheck}) => {
@@ -159,6 +178,30 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('approver-captured')));
     await tester.pumpAndSettle();
     expect(find.text('Captured details'), findsWidgets);
+    expect(find.byKey(const ValueKey('reading-summary')), findsOneWidget);
+  });
+
+  testWidgets("the card's Rescan reads an approved document's stored photo again, status untouched", (tester) async {
+    final repo = _RereadRepo();
+    const approved = ApproverDoc(
+      source: 'vehicle', id: 'd2', ownerId: 'm1', ownerName: 'TEST PARTNER', ownerPhone: null,
+      docKey: 'rt', docLabel: 'Road Tax (LKM)', fileUrl: 'https://example.invalid/front.jpg', fileUrlBack: null,
+      status: 'Approved',
+    );
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        approverInboxRepositoryProvider.overrideWithValue(repo),
+        approverSelfProvider.overrideWith((ref) async => _grant()),
+        approverDocumentReadingProvider.overrideWith((ref, key) async => _reading()),
+      ],
+      child: MaterialApp(
+        theme: appTheme(Brightness.light),
+        home: ApproverDocumentReadingScreen(doc: approved, today: _today, reread: true),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(repo.rereads, ['d2']);
+    expect(find.text('Read again. The fields below are the new reading.'), findsOneWidget);
     expect(find.byKey(const ValueKey('reading-summary')), findsOneWidget);
   });
 }
