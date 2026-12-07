@@ -4,6 +4,7 @@
 // and the admin sees the real photo beside it. Made-up values only.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_ride/src/admin/screens/dispatch/ai_portrait_backfill.dart';
 import 'package:get_ride/src/admin/screens/people/portrait_section.dart';
 import 'package:get_ride/src/core/ai_portrait.dart';
 import 'package:get_ride/src/data/models.dart';
@@ -132,4 +133,49 @@ void main() {
     expect(find.textContaining('“lighter shirt”'), findsOneWidget);
     expect(find.byKey(const ValueKey('admin-portrait-regenerate')), findsOneWidget);
   });
+
+  test('the backfill says what it did', () {
+    expect(portraitBackfillResult(0), contains('Nothing was added'));
+    expect(portraitBackfillResult(1), startsWith('1 picture is queued'));
+    expect(portraitBackfillResult(4), startsWith('4 pictures are queued'));
+  });
+
+  testWidgets('the admin backfill asks first, then runs once', (tester) async {
+    final repo = _FakeBackfillRepo();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [portraitRepositoryProvider.overrideWithValue(repo)],
+      child: const MaterialApp(home: Scaffold(body: AiPortraitBackfillTile())),
+    ));
+    await tester.tap(find.byKey(const ValueKey('ai-portrait-backfill-run')));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.tap(find.text('Cancel'));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(repo.runs, 0, reason: 'cancel runs nothing');
+    await tester.tap(find.byKey(const ValueKey('ai-portrait-backfill-run')));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.tap(find.byKey(const ValueKey('ai-portrait-backfill-confirm')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(repo.runs, 1);
+    expect(find.textContaining('4 pictures are queued'), findsOneWidget);
+  });
+}
+
+class _FakeBackfillRepo implements PortraitRepository {
+  int runs = 0;
+  @override
+  Future<int> adminBackfill() async {
+    runs++;
+    return 4;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
