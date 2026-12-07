@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/doc_auto_check.dart' show rereadAllText;
 import '../../../core/document_reading.dart';
 import '../../../data/document_reading_repository.dart';
 import '../../../widgets/common.dart';
@@ -211,6 +212,37 @@ class _AutoApproveCardState extends ConsumerState<_AutoApproveCard> {
     if (ok) ref.invalidate(documentAutoApproveProvider);
   }
 
+  /// Every waiting document GET.eKYC read is read again (0498), vehicle and
+  /// business papers by GET.ocr first now.
+  Future<void> _rereadEkyc() async {
+    final go = await showAppDialog<bool>(
+      id: 'admin-doc-reading.reread-ekyc',
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text("Re-read GET.eKYC's readings"),
+        content: const Text(
+          'Every document still waiting for review that GET.eKYC read is read again on the server, vehicle and '
+          'business papers by GET.ocr first. A document that now matches is approved when Auto-approve is on.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          FilledButton(
+            key: const ValueKey('doc-reread-ekyc-confirm'),
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Re-read'),
+          ),
+        ],
+      ),
+    );
+    if (go != true || !mounted) return;
+    var sent = 0;
+    final ok = await runAdminAction(context, () async {
+      sent = await ref.read(documentReadingRepositoryProvider).rereadEkyc();
+    });
+    if (!ok || !mounted) return;
+    await showNotice(context, title: 'Re-read', message: rereadAllText(sent));
+  }
+
   @override
   Widget build(BuildContext context) {
     final on = _on ?? ref.watch(documentAutoApproveProvider).value;
@@ -236,6 +268,18 @@ class _AutoApproveCardState extends ConsumerState<_AutoApproveCard> {
             'Anything else waits for you, with the reasons shown on the document.',
             style: t.textTheme.bodySmall,
           ),
+          if (widget.canEdit) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                key: const ValueKey('doc-reread-ekyc'),
+                icon: const Icon(Icons.document_scanner_outlined),
+                label: const Text("Re-read GET.eKYC's readings"),
+                onPressed: _rereadEkyc,
+              ),
+            ),
+          ],
         ]),
       ),
     );
