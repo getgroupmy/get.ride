@@ -17,6 +17,7 @@
 
 import { parseAwsKey, signedJsonPost } from "./aws_sigv4.ts";
 import { healthRequest, parseFaceServer } from "./face_server.ts";
+import { redisServer } from "./redis_cache.ts";
 
 export const APP_ID = "com.taxxee.teksi";
 export const SITE = "https://getride.my/";
@@ -533,6 +534,20 @@ export const TESTS: KeyTest[] = [
       return healthRequest(server);
     },
   },
+  // ---- GET.redis (redis_cache.ts): read a key that isn't there; only a key it takes gets "not in the cache" ----
+  {
+    id: "redis_cache_key",
+    provider: "redis",
+    label: "GET.redis · cache key",
+    about: "Asks GET.redis's cache API for a value that isn't there: it answers \"not in the cache\" only to a key " +
+      "it takes. Nothing is stored.",
+    services: ["cache"],
+    request: (k) => {
+      const server = redisServer([{ id: "redis", services: [{ id: "cache", keys: [{ value: k }] }] }]);
+      if (!server) throw new Error("not a GET.redis cache key: https://redis.getcdn.link/cache/v1/<instance>:grc_…");
+      return { url: `${server.url}/getride-key-test`, method: "GET", headers: { Authorization: `Bearer ${server.secret}` } };
+    },
+  },
   // ---- GET.image (0493): its /health doesn't check the key, so ask for a job that isn't there ----
   // A key it takes answers "Job not found" (404); a key it refuses, 401. No photo, no job.
   {
@@ -741,6 +756,28 @@ export function verdictOf(test: KeyTest, status: number, body: J, text: string):
     }
     if (status === 530 || status === 502 || status === 503) {
       return { result: "fail", title: "GET.image isn't answering", detail: "Check the Mac mini is on and its server and Cloudflare tunnel are running." };
+    }
+  }
+  if (test.provider === "redis") {
+    if (status === 401 || status === 403) {
+      return {
+        result: "fail",
+        title: "GET.redis refused the key",
+        detail: "Make a cache API key for this instance in its console (instance → Cache API keys) and save it here.",
+      };
+    }
+    if (status === 404 || okStatus) {
+      return { result: "ok", title: "Works", detail: "GET.redis is up and takes the key." };
+    }
+    if (status === 429) {
+      return { result: "warn", title: "The key works, but it is over its rate limit", detail: "Try again in a moment." };
+    }
+    if (status === 530 || status === 502 || status === 503) {
+      return {
+        result: "fail",
+        title: "GET.redis isn't answering",
+        detail: "Check the Mac mini is on and get.redis, the cache instance and its Cloudflare tunnel are running.",
+      };
     }
   }
   if (test.provider === "ocr") {
