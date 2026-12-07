@@ -474,7 +474,7 @@ class OrderSlot {
 /// The face match order's entries: name and what it does.
 const faceOrderNames = <String, (String, String)>{
   'aws': ('AWS Rekognition', 'In the cloud, about USD 1 for 1,000 checks. Needs the key in API Keys.'),
-  'nas': ('Office NAS', 'The face server on the office NAS. Free; needs the NAS on.'),
+  'nas': ('GET.eKYC, then the office NAS', 'GET.eKYC matches the faces; the face server on the office NAS is its backup.'),
   'browser': (
     'In-browser check',
     'Runs in the admin web app while someone has Sign-in checks open. Free; not in the phone apps.',
@@ -544,7 +544,7 @@ String orderText(List<OrderSlot> order, Map<String, String> words) {
   return on.isEmpty ? 'Off' : on.join(', then ');
 }
 
-const faceOrderWords = {'aws': 'AWS', 'nas': 'NAS', 'browser': 'in-browser'};
+const faceOrderWords = {'aws': 'AWS', 'nas': 'GET.eKYC (NAS backup)', 'browser': 'in-browser'};
 const idReaderWords = {'phone': 'Phone', 'nas': 'NAS', 'vision': 'Google Vision'};
 
 /// dispatch_verify_config's answer: the renewal window, the settings and,

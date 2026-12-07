@@ -18,9 +18,9 @@ import {
   compareOnServers,
   compareRequest,
   FACE_SERVER_TIMEOUT_MS,
-  faceServerKeys,
   readServerCompare,
 } from "../_shared/face_server.ts";
+import { faceServersWithEkyc } from "../_shared/ekyc.ts";
 import { IMAGE_TIMEOUT_MS, imageServer } from "../_shared/get_image.ts";
 import { type ByJob, type Claimed, handleProfilePortrait, type OutboxItem } from "../_shared/profile_portrait.ts";
 
@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
   if (body.length > 20000) return reply({ error: "bad_request" }, 413);
 
   try {
-    let faceServers: ReturnType<typeof faceServerKeys> | null = null;
+    let faceServers: ReturnType<typeof faceServersWithEkyc> | null = null;
     const out = await handleProfilePortrait({
       body,
       pushSecret: req.headers.get("x-push-secret"),
@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
       },
       async server() {
         const p = await providers();
-        faceServers = faceServerKeys(p);
+        faceServers = faceServersWithEkyc(p);
         return imageServer(p);
       },
       async call(c) {
@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
         return db.storage.from("avatars").getPublicUrl(path).data.publicUrl;
       },
       async compare(a, b) {
-        const servers = faceServers ?? faceServerKeys(await providers());
+        const servers = faceServers ?? faceServersWithEkyc(await providers());
         if (servers.length === 0) return { state: "error", score: null };
         const answer = await compareOnServers(servers, async (one) => {
           const r = compareRequest(one, a, b);
