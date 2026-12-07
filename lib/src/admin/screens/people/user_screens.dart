@@ -11,6 +11,7 @@ import '../../widgets/phone_card.dart';
 import 'people_data.dart';
 import 'people_logic.dart';
 import 'people_widgets.dart';
+import 'portrait_section.dart';
 import '../../../widgets/in_app_page.dart';
 import '../../../widgets/net_image.dart';
 import '../../../data/live_tables.dart';
@@ -180,6 +181,7 @@ class _UserEditFormState extends ConsumerState<_UserEditForm> {
                 },
               ),
             ),
+            AdminPortraitSection(userId: '${r['id']}', canEdit: canEdit),
             const SectionTitle('Personal'),
             FormColumns(children: [
               PeopleField(controller: _name, label: 'Full name', hint: 'Jane Doe', icon: Icons.person_outline, enabled: canEdit),

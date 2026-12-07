@@ -21,6 +21,7 @@ import '../../widgets/side_menu_host.dart';
 import '../../widgets/net_image.dart';
 import '../../widgets/storage_image.dart';
 import '../../widgets/page_style_host.dart';
+import 'portrait_regenerate.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key, this.pickPhoto = pickImage, this.takeSelfie = takeLiveAvatar});
@@ -252,14 +253,19 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       fallback: const Icon(Icons.person, size: 44),
                     ),
             ),
-            Center(
-              child: BusyButton.text(
-                key: const ValueKey('profile-photo-change'),
-                onPressed: _uploading || _busy || locked ? null : _changePhoto,
-                icon: const Icon(Icons.photo_camera_outlined),
-                child: Text(p?.avatarUrl == null ? 'Add photo' : 'Change photo'),
+            // An AI picture (0493) is changed by asking for a new one, never
+            // by putting another photo in its place.
+            if (p?.hasAiPortrait ?? false)
+              const Center(child: PortraitRegenerateRow())
+            else
+              Center(
+                child: BusyButton.text(
+                  key: const ValueKey('profile-photo-change'),
+                  onPressed: _uploading || _busy || locked ? null : _changePhoto,
+                  icon: const Icon(Icons.photo_camera_outlined),
+                  child: Text(p?.avatarUrl == null ? 'Add photo' : 'Change photo'),
+                ),
               ),
-            ),
             const SizedBox(height: 8),
             if (locked) ...[
               Card(

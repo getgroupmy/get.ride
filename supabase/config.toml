@@ -429,6 +429,11 @@ verify_jwt = false
 [functions.document-authenticity]
 verify_jwt = false
 
+# AI profile picture (0493): called by the database with the Vault push
+# webhook secret, and by GET.image with its signed callback.
+[functions.profile-portrait]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

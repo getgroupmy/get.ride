@@ -502,7 +502,15 @@ class Profile {
   String? get name => raw['name'] as String?;
   String? get phone => raw['phone'] as String?;
   String? get email => raw['email'] as String?;
-  String? get avatarUrl => (raw['avatar_url'] ?? raw['profile_image']) as String?;
+  /// The picture everyone sees: the AI picture made from the eKYC portrait
+  /// (0493) when there is one, else the photo on the profile.
+  String? get avatarUrl => _nz(raw['ai_edited_portrait']) ?? (raw['avatar_url'] ?? raw['profile_image']) as String?;
+
+  /// The real photo (the eKYC portrait or an uploaded one), kept for KYC and the admin.
+  String? get realAvatarUrl => (raw['avatar_url'] ?? raw['profile_image']) as String?;
+
+  /// An AI picture is in use (0493): the photo is changed by asking for a new one.
+  bool get hasAiPortrait => _nz(raw['ai_edited_portrait']) != null;
   String? get referralCode => raw['referral_code'] as String?;
   int get totalRides => _i(raw['total_rides']) ?? 0;
   /// The account's rating as a rider, where the server keeps one; null until
@@ -552,7 +560,8 @@ class Partner {
   String? get plate => raw['plate'] as String?;
   double? get rating => _d(raw['rating']);
   String? get status => raw['status'] as String?;
-  String? get avatarUrl => raw['avatar_url'] as String?;
+  /// The picture everyone sees: the AI picture (0493) first, else the photo.
+  String? get avatarUrl => _nz(raw['ai_edited_portrait']) ?? raw['avatar_url'] as String?;
 
   /// An admin has approved the account (`approved`, or a permit status):
   /// it can take work. Mirrors `partnerStatusView(...).canDrive`.
@@ -642,3 +651,6 @@ class SupportMessage {
   DateTime? get createdAt => _t(raw['created_at']);
   bool get fromUser => senderRole == 'user';
 }
+
+/// [v] when it is a non-blank string, else null.
+String? _nz(Object? v) => v is String && v.trim().isNotEmpty ? v : null;

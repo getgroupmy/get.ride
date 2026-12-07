@@ -1,0 +1,179 @@
+/// The AI profile picture (migration 0493). Once a person's GET.eKYC check is
+/// approved, GET.image makes a professional picture from the eKYC portrait;
+/// when the face check says it is the same person, it is the picture everyone
+/// sees (`profiles.ai_edited_portrait`). The real portrait stays in
+/// `avatar_url` for KYC and the admin.
+///
+/// The person can ask for a new picture once every 24 hours, with a comment
+/// about the clothes, background or framing — never the face or body.
+library;
+
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+/// Longest regenerate comment.
+const portraitCommentMax = 200;
+
+/// The words the server turns away (profile_portrait_comment_problem, 0493):
+/// the face, the body, age and looks. Colour words stay allowed.
+final _faceWords = RegExp(
+  r'\b(face|faces|facial|wajah|muka|eyes?|mata|nose|hidung|lips?|bibir|mouth|mulut|teeth|gigi|'
+  r'chin|dagu|jaw|cheeks?|pipi|skin|kulit|complexion|younger|older|age|umur|slim|slimmer|'
+  r'thin|thinner|fat|fatter|kurus|gemuk|weight|body|badan|tubuh|taller|height|scars?|parut|'
+  r'moles?|wrinkles?|kedut|acne|jerawat|pimples?|beard|janggut|moustache|mustache|misai|'
+  r'makeup|make-up|mekap|solek|eyebrows?|kening|forehead|dahi|ears?|telinga|whiter|fairer|'
+  r'celebrity|selebriti|look like|looks like|seperti)\b',
+  caseSensitive: false,
+);
+
+/// Said when a comment asks about the face or body.
+const portraitFaceMessage =
+    'Your face stays as it is in your verified photo. Ask about the clothes, background or framing instead.';
+
+/// What is wrong with a comment, in words for the person, or null.
+String? portraitCommentProblem(String comment) {
+  final c = comment.trim();
+  if (c.isEmpty) return null;
+  if (c.length > portraitCommentMax) return 'Keep your comment under $portraitCommentMax characters.';
+  if (_faceWords.hasMatch(c)) return portraitFaceMessage;
+  return null;
+}
+
+/// The person's AI picture and their latest request (my_profile_portrait).
+class PortraitState {
+  const PortraitState({
+    this.on = true,
+    this.picture,
+    this.ready = false,
+    this.status,
+    this.kind,
+    this.comment,
+    this.nextAllowedAt,
+  });
+
+  factory PortraitState.fromJson(Map<String, dynamic>? j) {
+    if (j == null) return const PortraitState();
+    String? s(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
+    return PortraitState(
+      on: j['on'] != false,
+      picture: s(j['picture']),
+      ready: j['ready'] == true,
+      status: s(j['status']),
+      kind: s(j['kind']),
+      comment: s(j['comment']),
+      nextAllowedAt: DateTime.tryParse(s(j['next_allowed_at']) ?? '')?.toUtc(),
+    );
+  }
+
+  final bool on;
+
+  /// The AI picture in use, if there is one.
+  final String? picture;
+
+  /// The eKYC check is approved: a picture can be made.
+  final bool ready;
+
+  /// held, queued, sent, done, rejected_face, failed or cancelled.
+  final String? status;
+  final String? kind;
+  final String? comment;
+
+  /// When the person may ask again (null: now).
+  final DateTime? nextAllowedAt;
+
+  /// A picture is being made.
+  bool get making => status == 'held' || status == 'queued' || status == 'sent';
+
+  /// The person may ask for a new picture now.
+  bool canRegenerate(DateTime now) =>
+      on && ready && !making && (nextAllowedAt == null || !nextAllowedAt!.isAfter(now));
+
+  /// One line under the picture, or null.
+  String? note(DateTime now) {
+    if (!on || !ready) return null;
+    if (making) return 'Your new picture is being made. It shows here when it is ready.';
+    if (status == 'rejected_face' && kind == 'regenerate') {
+      return "The new picture didn't keep your face as it is, so your picture stays the same.";
+    }
+    if (status == 'failed' && kind == 'regenerate') return "The new picture couldn't be made. Try again later.";
+    final next = nextAllowedAt;
+    if (next != null && next.isAfter(now)) return 'You can ask for a new picture again ${waitText(next, now)}.';
+    return null;
+  }
+}
+
+/// "in 5 hours", "in 40 minutes", "in a minute".
+String waitText(DateTime at, DateTime now) {
+  final d = at.difference(now);
+  if (d.inHours >= 1) {
+    final h = (d.inMinutes / 60).ceil();
+    return 'in $h hour${h == 1 ? '' : 's'}';
+  }
+  final m = d.inMinutes + (d.inSeconds % 60 > 0 ? 1 : 0);
+  return m <= 1 ? 'in a minute' : 'in $m minutes';
+}
+
+/// The server's refusal of a regenerate, in words for the person; null when
+/// [e] is not one.
+String? portraitErrorText(Object e, DateTime now) {
+  if (e is! PostgrestException) return null;
+  switch (e.message) {
+    case 'PORTRAIT_WAIT':
+      final at = DateTime.tryParse(e.hint ?? '')?.toUtc();
+      return at == null
+          ? 'You can ask for a new picture once every 24 hours.'
+          : 'You can ask for a new picture once every 24 hours. Try again ${waitText(at, now)}.';
+    case 'PORTRAIT_BUSY':
+      return 'Your new picture is being made. It shows on your profile when it is ready.';
+    case 'PORTRAIT_NOT_READY':
+      return 'Your picture is made once your identity check is approved.';
+    case 'PORTRAIT_COMMENT_FACE':
+      return portraitFaceMessage;
+    case 'PORTRAIT_COMMENT_LONG':
+      return 'Keep your comment under $portraitCommentMax characters.';
+    case 'PORTRAIT_OFF':
+      return 'New pictures are not available right now.';
+  }
+  return null;
+}
+
+/// The admin's view of a person's picture (admin_profile_portrait).
+class AdminPortrait {
+  const AdminPortrait({this.real, this.source, this.picture, this.requests = const []});
+
+  factory AdminPortrait.fromJson(Map<String, dynamic>? j) {
+    if (j == null) return const AdminPortrait();
+    String? s(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
+    final list = j['requests'];
+    return AdminPortrait(
+      real: s(j['real']),
+      source: s(j['source']),
+      picture: s(j['picture']),
+      requests: [
+        if (list is List)
+          for (final r in list.whereType<Map>()) Map<String, dynamic>.from(r),
+      ],
+    );
+  }
+
+  /// The real photo on the profile (avatar_url).
+  final String? real;
+
+  /// The eKYC portrait pictures are made from.
+  final String? source;
+
+  /// The AI picture everyone sees.
+  final String? picture;
+  final List<Map<String, dynamic>> requests;
+}
+
+/// A request's status in words, for the admin.
+String portraitStatusLabel(String? status) => switch (status) {
+  'held' => 'Waiting for the eKYC check',
+  'queued' => 'Waiting to be sent',
+  'sent' => 'Being made at GET.image',
+  'done' => 'In use',
+  'rejected_face' => 'Turned down: not the same face',
+  'failed' => "Couldn't be made",
+  'cancelled' => 'Cancelled',
+  _ => status ?? '—',
+};
