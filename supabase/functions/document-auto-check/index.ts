@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
         const { data, error } = await db.storage.from(o.bucket).download(o.path);
         return error || !data ? null : new Uint8Array(await data.arrayBuffer());
       },
-      async read(images, ctx, kind, src) {
+      async read(images, ctx, kind, src, fresh) {
         // get.ocr's reference: the document and side, with its owner's verified ID number.
         const idNo = src ? await verifiedIdNumberFor(db, await documentOwner(src.table, src.id)) : null;
         return await readDocument(
@@ -127,6 +127,7 @@ Deno.serve(async (req) => {
           {
             log: (m) => console.log(`[document-auto-check] ${m}`),
             refFor: (side) => ocrRef(`${docSlot(ctx.docName)}:${side}`, idNo),
+            fresh,
           },
         );
       },

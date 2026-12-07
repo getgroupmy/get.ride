@@ -23,6 +23,7 @@ import {
   readOcrAnalyse,
 } from "./doc_ocr_types.ts";
 import { ekycServer } from "./ekyc.ts";
+import { cachedFetcher, type RedisCache, redisCache } from "./redis_cache.ts";
 import {
   type DocCheckResult,
   EKYC_DOC_READ_TIMEOUT_MS,
@@ -66,10 +67,19 @@ export async function readDocument(
     log?: (m: string) => void;
     /** get.ocr's reference for one side of the document (doc_ocr.ts ocrRef). */
     refFor?: (side: "front" | "back") => string | null;
+    /** GET.redis (redis_cache.ts): the readings of the same request are kept
+     *  there for a day. Default: from Admin → API Keys; null for none. */
+    cache?: RedisCache | null;
+    /** Read again (Re-read): ask the servers, not the cache. */
+    fresh?: boolean;
   } = {},
 ): Promise<DocRead> {
-  const get: Fetcher = opts.fetch ?? ((u, i) => fetch(u, i));
   const log = opts.log ?? ((m: string) => console.log(m));
+  const get: Fetcher = cachedFetcher(
+    opts.fetch ?? ((u, i) => fetch(u, i)),
+    opts.cache === undefined ? redisCache(apiProviders, { log }) : opts.cache,
+    { prefix: "read", fresh: opts.fresh },
+  );
   const [front, back] = images;
   // A driving licence with its back: every detail from the front, the
   // document number from the back only (a Malaysian licence prints it

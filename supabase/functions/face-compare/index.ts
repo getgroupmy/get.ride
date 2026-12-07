@@ -38,6 +38,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 import { callerCanEditHere } from "../_shared/admin_page.ts";
 import { signedJsonPost } from "../_shared/aws_sigv4.ts";
+import { cachedFetcher, redisCache } from "../_shared/redis_cache.ts";
 import {
   base64,
   type CheckRow,
@@ -81,6 +82,22 @@ async function setting(key: string): Promise<unknown> {
   return data?.value ?? null;
 }
 
+// Our face servers' answer to the same two photos, kept a day on GET.redis
+// (redis_cache.ts) when its key is set: a check repeated on the same photos
+// answers at once. The key is looked up again every 5 minutes.
+type Fetch = (url: string, init: RequestInit) => Promise<Response>;
+let faceFetchAt = 0;
+let faceFetchP: Promise<Fetch> | null = null;
+function faceFetch(url: string, init: RequestInit): Promise<Response> {
+  if (!faceFetchP || Date.now() - faceFetchAt > 300_000) {
+    faceFetchAt = Date.now();
+    faceFetchP = setting("api_providers")
+      .then((p) => cachedFetcher((u, i) => fetch(u, i), redisCache(p), { prefix: "face" }))
+      .catch(() => (u: string, i: RequestInit) => fetch(u, i));
+  }
+  return faceFetchP.then((f) => f(url, init));
+}
+
 async function download(bucket: string, path: string): Promise<Uint8Array | null> {
   const { data, error } = await db.storage.from(bucket).download(path);
   if (error || !data) return null;
@@ -100,7 +117,7 @@ async function awsCompare(key: Parameters<typeof signedJsonPost>[0], source: Uin
 
 async function serverCompare(server: Parameters<typeof compareRequest>[0], selfie: Uint8Array, card: Uint8Array) {
   const r = compareRequest(server, selfie, card);
-  const res = await fetch(r.url, {
+  const res = await faceFetch(r.url, {
     method: r.method,
     headers: r.headers,
     body: r.body,
@@ -455,7 +472,7 @@ Deno.serve(async (req) => {
     },
     async compareSelfHosted(server, selfie, card) {
       const r = compareRequest(server, selfie, card);
-      const res = await fetch(r.url, {
+      const res = await faceFetch(r.url, {
         method: r.method,
         headers: r.headers,
         body: r.body,

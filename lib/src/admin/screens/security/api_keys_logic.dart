@@ -300,6 +300,14 @@ final defaultApiProviders = <ApiProviderDef>[
     _svc('server', 'Server',
         "Reads a document's photo (IDs, permits, vehicle papers). Save as the server's https address, a colon, then the API key from its console: https://ocr.getcdn.link:ocr_…"),
   ]),
+  // GET.redis (redis.getcdn.link): the office Mac mini's Redis, used by the
+  // server functions as a cache through its cache API (redis_cache.ts):
+  // our own servers' readings of the same photo are kept a day. Optional:
+  // without it, or with the Mac mini off, everything works as before.
+  ApiProviderDef(id: 'redis', name: 'GET.redis', description: 'Our own Redis, a cache for the server functions', category: 'Infrastructure', services: [
+    _svc('cache', 'Cache API',
+        "Keeps our servers' readings of the same photo for a day, so reading it again is instant. Save as the instance's cache API address, a colon, then a cache API key from its console (instance › Cache API keys): https://redis.getcdn.link/cache/v1/getride-cache:grc_…"),
+  ]),
   // GET.image (image.getcdn.link): our own image server. Makes the AI
   // profile picture from an approved eKYC portrait (0493, profile-portrait).
   ApiProviderDef(id: 'image', name: 'GET.image', description: 'Our own image server for AI profile pictures', category: 'Identity', services: [
