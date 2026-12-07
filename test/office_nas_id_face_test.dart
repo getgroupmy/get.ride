@@ -87,7 +87,7 @@ void main() {
   test('the rows, from the server\'s answer', () {
     final rows = {for (final (k, v) in nasIdFaceRows(_answer)) k: v};
     expect(rows['ID card reading (MyKad, passport) for sign-in checks'], 'Phone, then NAS, then Google Vision');
-    expect(rows['Face match order'], 'AWS, then NAS, then in-browser');
+    expect(rows['Face match order'], 'AWS, then GET.eKYC (NAS backup), then in-browser');
     expect(rows['In-browser check'], 'Runs while an admin has the queue open');
     expect(rows['Read today'], '84 cards · 2.1 s each · 3 passed on');
     expect(rows['Faces scored today'], 'AWS 12 · in-browser 4');
@@ -109,7 +109,7 @@ void main() {
       testWidgets('the tab as the mockup has it, and the orders under it', (tester) async {
         final identity = await _pump(tester, b);
         expect(find.text('ID and face'), findsOneWidget);
-        expect(find.text('AWS, then NAS, then in-browser'), findsOneWidget);
+        expect(find.text('AWS, then GET.eKYC (NAS backup), then in-browser'), findsOneWidget);
         expect(find.text('84 cards · 2.1 s each · 3 passed on'), findsOneWidget);
         expect(find.textContaining('Only the fields asked for go back'), findsOneWidget);
         expect(unreadableTexts(tester, find.byKey(const ValueKey('office-nas-id-face'))), isEmpty);

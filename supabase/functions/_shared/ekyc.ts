@@ -12,7 +12,7 @@
  *     deno test supabase/functions/_shared/ekyc_test.ts
  */
 import { hmacSha256Hex, sameHex } from "./payments/crypto.ts";
-import { type FaceServer, parseFaceServer } from "./face_server.ts";
+import { type FaceServer, faceServerKeys, parseFaceServer } from "./face_server.ts";
 
 export const EKYC_PROVIDER = "ekyc";
 export const EKYC_TIMEOUT_MS = 20000;
@@ -41,6 +41,23 @@ export function ekycServer(apiProviders: unknown): FaceServer | null {
     if (s) return s;
   }
   return null;
+}
+
+/** The nickname a face check answered by GET.eKYC is shown with. */
+export const EKYC_FACE_NAME = "GET.eKYC";
+
+/**
+ * The face servers to ask, in order: GET.eKYC first (its POST /compare is the
+ * face server's own, with the same GET.eKYC server key), then every "Face
+ * match server" key (the NAS) as its backups. A face server key that points at
+ * GET.eKYC itself is not asked twice. The owner's choice: faces are matched by
+ * GET.eKYC, the NAS and AWS stay as fallbacks.
+ */
+export function faceServersWithEkyc(apiProviders: unknown): FaceServer[] {
+  const ekyc = ekycServer(apiProviders);
+  const rest = faceServerKeys(apiProviders);
+  if (!ekyc) return rest;
+  return [{ ...ekyc, name: EKYC_FACE_NAME }, ...rest.filter((s) => s.url !== ekyc.url)];
 }
 
 /** Every usable webhook secret (more than one while rotating). */

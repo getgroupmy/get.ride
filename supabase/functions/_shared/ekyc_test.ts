@@ -12,8 +12,10 @@ import {
   createBody,
   docTypeOf,
   duplicateFaceOf,
+  EKYC_FACE_NAME,
   ekycServer,
   ekycWebhookSecrets,
+  faceServersWithEkyc,
   livenessDiagnostics,
   livenessModeOf,
   portraitPassed,
@@ -36,6 +38,23 @@ Deno.test("the server key and webhook secrets come from Admin → API Keys", () 
   assertEquals(ekycServer({ providers }), ekycServer(providers));
   assertEquals(ekycServer([]), null);
   assertEquals(ekycWebhookSecrets(providers), ["whsec-0123456789abcdef"]);
+});
+
+Deno.test("faces: GET.eKYC first with its own key, the NAS after it, never twice", () => {
+  assertEquals(faceServersWithEkyc(providers), [
+    { url: "https://ekyc.getcdn.link", secret: "ek_abcdefghijklmnopqrstuv", name: EKYC_FACE_NAME },
+    { url: "https://face.example", secret: "abcdefghijklmnop1" },
+  ]);
+  // A face server key that is GET.eKYC itself is not asked again.
+  const same = [
+    ...providers.filter((p) => p.id !== "face_match"),
+    { id: "face_match", services: [{ id: "server", keys: [{ value: "https://ekyc.getcdn.link:ek_abcdefghijklmnopqrstuv" }] }] },
+  ];
+  assertEquals(faceServersWithEkyc(same).map((s) => s.name), [EKYC_FACE_NAME]);
+  // No GET.eKYC key: the NAS alone, as before.
+  assertEquals(faceServersWithEkyc(providers.filter((p) => p.id !== "ekyc")), [
+    { url: "https://face.example", secret: "abcdefghijklmnop1" },
+  ]);
 });
 
 Deno.test("webhook signatures: right secret, fresh, untampered", async () => {
