@@ -68,7 +68,7 @@ class AdminPortraitSection extends ConsumerWidget {
           ]),
           if (v.pending != null) ...[
             const SizedBox(height: 12),
-            PortraitReviewCard(review: v.pending!, showName: false, canEdit: canEdit),
+            PortraitReviewCard(review: v.pending!, showName: false, canEdit: canEdit, showPhotos: false, userId: userId),
           ],
           if (status != null) ...[
             const SizedBox(height: 8),
