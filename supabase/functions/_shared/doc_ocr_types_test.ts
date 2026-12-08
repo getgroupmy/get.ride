@@ -7,16 +7,20 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 
 import {
   applyOcrIdentity,
+  appKindOf,
   docCheckFieldsFrom,
+  fillGaps,
   junkReading,
   missingKeyFields,
-  OCR_KEY_FIELDS,
+  missingScanFields,
+  DOC_KEY_FIELDS,
   ocrAnalyseRequest,
   ocrKindOf,
   ocrTypeFor,
   permitFrom,
   readOcrAnalyse,
   registrationFrom,
+  SCAN_KEY_FIELDS,
 } from "./doc_ocr_types.ts";
 import { normalizePermit } from "./vehicle_permit.ts";
 import { normalizeRegistration } from "./vehicle_registration.ts";
@@ -249,7 +253,7 @@ Deno.test("a grant's make and model, given as one field", () => {
 
 Deno.test("the key fields that send a paper to GET.ocr Vision are each kind's, and printed on every version", () => {
   const src = Deno.readTextFileSync("lib/src/core/doc_kinds.dart");
-  for (const [kind, keys] of Object.entries(OCR_KEY_FIELDS)) {
+  for (const [kind, keys] of Object.entries(DOC_KEY_FIELDS)) {
     const block = src.split(/\n\s*DocKind\('/).find((b) => b.startsWith(`${kind}'`));
     assert(block, `doc_kinds.dart has ${kind}`);
     const body = block.split(/\n\s*\]\),/)[0];
@@ -277,4 +281,19 @@ Deno.test("what is missing or junk sends a paper to GET.ocr Vision", () => {
   assertEquals(junkReading("engine", "TESTENGINE1"), false);
   assertEquals(junkReading("ownerName", "TEST OWNER SDN BHD"), false);
   assertEquals(junkReading("plate", "TST 1234"), false);
+});
+
+Deno.test("Vision fills the gaps and the junk of a first reading, and nothing else", () => {
+  const into: Record<string, unknown> = { plate: "TST1234", vin: "/NO.", engine_number: null, make: "PROTON" };
+  const filled = fillGaps(into, { plate: "OTHER", vin: "TESTCHASSIS0001", engine_number: "TESTENGINE1", make: "X" });
+  assertEquals(filled.sort(), ["engine_number", "vin"]);
+  assertEquals(into, { plate: "TST1234", vin: "TESTCHASSIS0001", engine_number: "TESTENGINE1", make: "PROTON" });
+  assertEquals(
+    missingScanFields(SCAN_KEY_FIELDS.registration, { plate: "TST1234", make: "PROTON", year: 2020, vin: "X" }),
+    ["vin", "engine_number"],
+  );
+  assertEquals(appKindOf("Kad Pemandu Teksi", []), "taxi");
+  assertEquals(appKindOf("VOC", []), "grant");
+  assertEquals(missingKeyFields(null, null, []), ["*"], "nothing read off a paper of no known kind");
+  assertEquals(missingKeyFields(null, { pf_title: "A COURSE" }, ["title"]), []);
 });

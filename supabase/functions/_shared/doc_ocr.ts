@@ -173,6 +173,10 @@ export function isOcrReader(input: unknown): boolean {
   return (input as { reader?: unknown } | null)?.reader === OCR_READER;
 }
 
+/** GET.ocr Vision (engine=vision) reads a page with a vision model: slower
+ *  than the first reading, so it is allowed longer. */
+export const OCR_VISION_TIMEOUT_MS = 75_000;
+
 /** How long to wait for GET.ocr's /v1/extract (its model reads the fields). */
 export const OCR_EXTRACT_TIMEOUT_MS = 45000;
 
@@ -189,12 +193,19 @@ export function ocrExtractRequest(
   imageBase64: string,
   fields: Record<string, unknown>,
   ref?: string | null,
+  engine?: "vision",
 ) {
   return {
     url: `${server.url}/v1/extract`,
     method: "POST" as const,
     headers: { "Content-Type": "application/json", "X-API-Key": server.secret },
-    body: JSON.stringify({ file: imageBase64, type: "custom", fields: JSON.stringify(fields), ...refField(ref) }),
+    body: JSON.stringify({
+      file: imageBase64,
+      type: "custom",
+      fields: JSON.stringify(fields),
+      ...(engine ? { engine } : {}),
+      ...refField(ref),
+    }),
   };
 }
 

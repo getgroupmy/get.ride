@@ -385,3 +385,56 @@ Deno.test("every key field read: GET.ocr Vision is not asked", async () => {
   assertEquals(r.result!.vision, undefined);
   assertEquals(srv.calls.map((c) => c.engine), ["standard"]);
 });
+
+Deno.test("a licence GET.eKYC read without the holder's name: GET.ocr Vision reads it as a driving licence", async () => {
+  const keys = ["fullName", "idNumber", "validTo", "classes"];
+  const ctx: DocumentAiContext = {
+    docName: "Driving License",
+    permitFields: keys.map((key) => ({ key, label: key, labelLocal: null, kind: "text" as const })),
+  };
+  const asked: { url: string; engine: string; expect: string }[] = [];
+  const fetch = async (url: string, init: RequestInit) => {
+    const form = init.body as FormData;
+    if (url.includes("ekyc.test")) {
+      const { full_name: _, ...rest } = cdlFront.fields;
+      return new Response(JSON.stringify({ ...cdlFront, fields: rest }), { status: 200 });
+    }
+    asked.push({ url, engine: String(form.get("engine")), expect: String(form.get("expect")) });
+    return new Response(
+      JSON.stringify({
+        identify: { matches_expected: true, label: "Driving licence" },
+        extract: { status: "done", fields: { holder_name: "TEST DRIVER", id_number: "OTHER-ID" } },
+      }),
+      { status: 200 },
+    );
+  };
+  const r = await readDocument(both, [FRONT], ctx, "licence", keys, now, { fetch, log: () => {} });
+  assertEquals(asked.map((a) => [a.engine, a.expect]), [["vision", "driving_licence"]], "sent with its type");
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals(pf.fullName, "TEST DRIVER", "the name from Vision");
+  assertEquals(pf.idNumber, "900101-01-0001", "GET.eKYC's ID number stays");
+  assertEquals(r.result!.engine, "get.ekyc");
+  assertEquals(r.result!.vision, ["fullName"]);
+});
+
+Deno.test("a paper GET.ocr has no type for (a taxi card): Vision reads our field list again", async () => {
+  const keys = ["cardNumber", "fullName", "idNumber", "validTo"];
+  const ctx: DocumentAiContext = {
+    docName: "Kad Pemandu Teksi",
+    permitFields: keys.map((key) => ({ key, label: key, labelLocal: null, kind: "text" as const })),
+  };
+  const bodies: Record<string, unknown>[] = [];
+  const fetch = async (_url: string, init: RequestInit) => {
+    const b = JSON.parse(String(init.body));
+    bodies.push(b);
+    const fields = b.engine === "vision"
+      ? { pf_fullName: "TEST DRIVER", pf_validTo: "2027-01-31", pf_cardNumber: "OTHER" }
+      : { documentType: "Kad Pemandu", pf_cardNumber: "TST-0001", pf_idNumber: "900101-01-0001" };
+    return new Response(JSON.stringify({ fields }), { status: 200 });
+  };
+  const r = await readDocument(ocrOnly, [FRONT], ctx, null, keys, now, { fetch, log: () => {} });
+  assertEquals(bodies.map((b) => [b.type, b.engine ?? "standard"]), [["custom", "standard"], ["custom", "vision"]]);
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals([pf.cardNumber, pf.fullName, pf.validTo], ["TST-0001", "TEST DRIVER", "2027-01-31"]);
+  assertEquals(r.result!.vision?.sort(), ["fullName", "validTo"]);
+});

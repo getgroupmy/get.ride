@@ -159,12 +159,12 @@ const people = (v: unknown): string | null => {
 // ---- What must be read off each kind -----------------------------------------------------------
 
 /**
- * The fields of each kind (doc_kinds.dart keys) that a reading must have:
- * those it is checked by and that every version of the paper prints (never a
- * `notOnAll` one). One missing, or read as plain junk, sends the paper to
- * GET.ocr Vision (doc_read.ts).
+ * The fields of each kind (doc_kinds.dart ids and keys) that a reading must
+ * have: those it is checked by and that every version of the paper prints
+ * (never a `notOnAll` one). One missing, or read as plain junk, sends the
+ * paper to GET.ocr Vision for a second look (doc_read.ts).
  */
-export const OCR_KEY_FIELDS: Record<OcrKind, string[]> = {
+export const DOC_KEY_FIELDS: Record<string, string[]> = {
   grant: ["plate", "ownerName", "makeModel", "engine", "chassis", "year"],
   licence: ["fullName", "idNumber", "validTo"],
   roadtax: ["plate", "validTo"],
@@ -173,15 +173,28 @@ export const OCR_KEY_FIELDS: Record<OcrKind, string[]> = {
   puspakom: ["plate", "result", "validTo"],
   ssm: ["companyName", "regNumber"],
   bank: ["holder", "accountNumber"],
+  mykad: ["icNumber", "fullName"],
+  passport: ["passportNumber", "fullName"],
+  taxi: ["fullName", "idNumber", "validTo"],
+  authorisation: ["ownerName", "driverName", "driverId", "plate"],
+  certificate: ["holderName"],
 };
 
-const CODE_KEYS = new Set(["engine", "chassis"]);
-const NAME_KEYS = new Set(["ownerName", "insuredName", "holderName", "fullName", "holder", "companyName"]);
+const CODE_KEYS = new Set(["engine", "chassis", "vin", "engine_number"]);
+const NAME_KEYS = new Set([
+  "ownerName",
+  "insuredName",
+  "holderName",
+  "fullName",
+  "holder",
+  "companyName",
+  "driverName",
+]);
 const LABEL_WORDS = /\b(NAMA|PEMUNYA|BERDAFTAR|BARU|PEMILIK|OWNERS?|REGISTERED|NAME|PENDAFTARAN|NO|TUAN|PUNYA)\b/g;
 
-/** A value read for [key] that is plainly not one: an engine or chassis
- *  number with no digit or under 4 characters, a name of label words only
- *  (the same rules as migration 0511's grant_code_junk / grant_name_junk). */
+/** A value read for [key] that is plainly not one: nothing, an engine or
+ *  chassis number with no digit or under 4 characters, a name of label words
+ *  only (the same rules as migration 0511's grant_code_junk / grant_name_junk). */
 export function junkReading(key: string, v: unknown): boolean {
   const t = typeof v === "string" ? v.trim() : v == null ? "" : String(v);
   if (!t) return true;
@@ -195,15 +208,61 @@ export function junkReading(key: string, v: unknown): boolean {
   return false;
 }
 
-/** The key fields of [kind] that were asked for ([askedKeys]) and that
- *  [fields] (docCheckFieldsFrom's, `pf_<key>`) lacks or read as junk. */
+/**
+ * What a reading ([fields]: `pf_<key>` and the common fields) of a [kind]
+ * document lacks: its key fields that were asked for ([askedKeys]) and are
+ * missing or junk. A kind with no list (or none known): ["*"] when nothing at
+ * all was read, else nothing.
+ */
 export function missingKeyFields(
-  kind: OcrKind,
+  kind: string | null,
   fields: Record<string, unknown> | null,
   askedKeys: string[],
 ): string[] {
+  const keys = kind ? DOC_KEY_FIELDS[kind] : undefined;
+  if (!keys) {
+    const any = Object.entries(fields ?? {}).some(([k, v]) =>
+      k !== "documentType" && k !== "documentName" && !junkReading(k, v)
+    );
+    return any ? [] : ["*"];
+  }
   const asked = new Set(askedKeys);
-  return OCR_KEY_FIELDS[kind].filter((k) => asked.has(k) && junkReading(k, fields?.[`pf_${k}`]));
+  return keys.filter((k) => asked.has(k) && junkReading(k, fields?.[`pf_${k}`]));
+}
+
+/** The fields a sign-up scan of a grant / an EVP (vehicle_registration.ts,
+ *  vehicle_permit.ts) must have before GET.ocr Vision is not asked. */
+export const SCAN_KEY_FIELDS = {
+  registration: ["plate", "make", "year", "vin", "engine_number"],
+  permit: ["document_number", "expiry_date", "plate"],
+};
+
+/** Of [keys], those [f] lacks or read as junk. */
+export function missingScanFields(keys: string[], f: object): string[] {
+  return keys.filter((k) => junkReading(k, (f as Record<string, unknown>)[k]));
+}
+
+/**
+ * GET.ocr Vision's second reading [more] into the first ([into], changed in
+ * place): a field the first left empty, or read as junk, takes Vision's (when
+ * Vision's is not junk too); what the first read stays. Returns the keys
+ * filled (`pf_` taken off).
+ */
+export function fillGaps(target: object, more: object): string[] {
+  const into = target as Record<string, unknown>;
+  const filled: string[] = [];
+  for (const [k, v] of Object.entries(more)) {
+    if (v == null || v === "") continue;
+    const key = k.startsWith("pf_") ? k.slice(3) : k;
+    const have = into[k];
+    const gap = have == null || (typeof have === "string" && !have.trim());
+    const fix = !gap && k !== "documentType" && k !== "documentName" && junkReading(key, have) &&
+      !junkReading(key, v);
+    if (!gap && !fix) continue;
+    into[k] = v;
+    filled.push(key);
+  }
+  return filled;
 }
 
 // ---- Which kind a document check is ------------------------------------------------------------
@@ -261,6 +320,22 @@ export function ocrKindOf(docName: string, fieldKeys: string[]): OcrKind | null 
   if (best) return best;
   for (const [re, kind] of GUESSES) {
     if (re.test(docName)) return kind in SIGNATURE ? kind as OcrKind : null;
+  }
+  return null;
+}
+
+/** The app's kind (doc_kinds.dart id) of a document check: GET.ocr's kind,
+ *  else one it has no type for (a taxi card, an ID...), from the fields asked
+ *  for, else the name. Null when nothing tells. */
+export function appKindOf(docName: string, fieldKeys: string[]): string | null {
+  const k = ocrKindOf(docName, fieldKeys);
+  if (k) return k;
+  const keys = new Set(fieldKeys);
+  for (const [kind, sig] of Object.entries(OTHER_SIGNATURE)) {
+    if (sig.some((x) => keys.has(x))) return kind;
+  }
+  for (const [re, kind] of GUESSES) {
+    if (re.test(docName)) return kind;
   }
   return null;
 }

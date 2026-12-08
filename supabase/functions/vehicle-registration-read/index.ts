@@ -15,13 +15,21 @@ import {
 } from "../_shared/vehicle_registration.ts";
 import {
   OCR_EXTRACT_TIMEOUT_MS,
+  OCR_VISION_TIMEOUT_MS,
   ocrExtractRequest,
   ocrRefFor,
   ocrServer,
   readOcrExtract,
   serverReaders,
 } from "../_shared/doc_ocr.ts";
-import { ocrAnalyseRequest, registrationFrom, readOcrAnalyse } from "../_shared/doc_ocr_types.ts";
+import {
+  fillGaps,
+  missingScanFields,
+  ocrAnalyseRequest,
+  registrationFrom,
+  readOcrAnalyse,
+  SCAN_KEY_FIELDS,
+} from "../_shared/doc_ocr_types.ts";
 
 function bearerToken(header: string | null): string | null {
   if (!header) return null;
@@ -143,7 +151,31 @@ Deno.serve(async (req: Request) => {
         }
         if ("fields" in got) {
           const fields = normalizeRegistration(registrationFrom(got.fields));
-          if (hasAnyField(fields)) return json({ ok: true, fields, read: true });
+          if (hasAnyField(fields)) {
+            // A field the paper must show missed, or read as junk: GET.ocr
+            // Vision reads it again as the same type; it only fills the gaps.
+            if (missingScanFields(SCAN_KEY_FIELDS.registration, fields).length) {
+              try {
+                const vq = ocrAnalyseRequest(server, image.base64, "vehicle_registration", ref, "vision");
+                const vr = await fetch(vq.url, {
+                  method: vq.method,
+                  headers: vq.headers,
+                  body: vq.body,
+                  signal: AbortSignal.timeout(OCR_VISION_TIMEOUT_MS),
+                });
+                const v = readOcrAnalyse(vr.status, await vr.json().catch(() => null));
+                if ("fields" in v) {
+                  const filled = fillGaps(fields, normalizeRegistration(registrationFrom(v.fields)));
+                  console.log(`[vehicle-registration-read] get.ocr vision: filled ${filled.length}`);
+                } else {
+                  console.log(`[vehicle-registration-read] get.ocr vision: ${"wrong" in v ? v.wrong.label : v.error}`);
+                }
+              } catch (e) {
+                console.log(`[vehicle-registration-read] get.ocr vision error: ${e instanceof Error ? e.message : e}`);
+              }
+            }
+            return json({ ok: true, fields, read: true });
+          }
         } else {
           console.log(`[vehicle-registration-read] get.ocr vehicle_registration: ${got.error}`);
         }
