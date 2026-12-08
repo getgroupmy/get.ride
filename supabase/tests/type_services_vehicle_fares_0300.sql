@@ -116,7 +116,7 @@ reset role;
 -- With a vehicle in session, nothing is missing.
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status) values
   ('00000000-0000-0000-0000-0000000300f1', '00000000-0000-0000-0000-0000000300b1', '00000000-0000-0000-0000-0000000300e1',
-   'TST 3001', 'Testmake', 'Alpha', 'White', 'approved');
+   'TST3001', 'Testmake', 'Alpha', 'White', 'approved');
 insert into public.vehicle_active_session (vehicle_id, user_id) values
   ('00000000-0000-0000-0000-0000000300f1', '00000000-0000-0000-0000-0000000300b1');
 select pg_temp.check(public.driver_vehicle_missing('00000000-0000-0000-0000-0000000300b1', 'Car 300') is null,

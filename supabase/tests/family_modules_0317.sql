@@ -115,7 +115,7 @@ on conflict (service_id) do update set rate = 0.12, active = true;
 insert into public.partners (id, auth_user_id, name, phone, status, partner_types, service_countries, service_states,
                              rating, total_rides, make, model, plate) values
   ('00000000-0000-0000-0000-00000317f0e1', '00000000-0000-0000-0000-00000317f0b1', 'Hafiz Sample', '+60100031779',
-   'approved', '{eHailing}', '{Semenanjung 317}', '{Semenanjung 317|Kuala Lumpur 317}', 4.9, 300, 'Honda', 'City', 'VKB 317');
+   'approved', '{eHailing}', '{Semenanjung 317}', '{Semenanjung 317|Kuala Lumpur 317}', 4.9, 300, 'Honda', 'City', 'VKB317');
 update public.partners set driving_since = current_date - interval '10 years'
  where id = '00000000-0000-0000-0000-00000317f0e1';
 

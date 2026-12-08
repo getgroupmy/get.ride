@@ -37,7 +37,7 @@ insert into public.admin_access (profile_id, page, access_level) values
 on conflict do nothing;
 
 insert into public.vehicle (id, auth_user_id, plate, year, color, status, documents_ok) values
-  ('00000000-0000-0000-0000-0000000289f1', '00000000-0000-0000-0000-0000000289b1', 'TST 289', '2018', 'GREY',
+  ('00000000-0000-0000-0000-0000000289f1', '00000000-0000-0000-0000-0000000289b1', 'TST289', '2018', 'GREY',
    'unapproved', true);
 insert into public.partners (id, auth_user_id, name, phone, status, documents_ok, partner_types, registration_vehicle_id) values
   ('00000000-0000-0000-0000-000000028901', '00000000-0000-0000-0000-0000000289b1', 'Test Driver', '+60110000389',

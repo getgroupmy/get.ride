@@ -76,11 +76,11 @@ update public.states set boundary_polys = array['((101,3),(102,3),(102,4),(101,4
  where country = 'Testland 270' and name = 'North 270';
 
 insert into public.partners (id, auth_user_id, name, phone, status, plate, vehicle, vehicle_type) values
-  ('00000000-0000-0000-0000-0000000270e1', '00000000-0000-0000-0000-0000000270d1', 'Hafiz', '60127000011', 'approved', 'VJK 270', 'Perodua Bezza', 'Car'),
-  ('00000000-0000-0000-0000-0000000270e2', '00000000-0000-0000-0000-0000000270d2', 'Siti', '60127000012', 'approved', 'WXY 270', 'Honda City', 'Car'),
-  ('00000000-0000-0000-0000-0000000270e3', '00000000-0000-0000-0000-0000000270d3', 'Kumar', '60127000013', 'approved', 'BMM 270', 'Yamaha Y16', 'Motorcycle'),
-  ('00000000-0000-0000-0000-0000000270e4', '00000000-0000-0000-0000-0000000270d4', 'Jason', '60127000014', 'approved', 'WTF 270', 'Honda Civic', 'Car'),
-  ('00000000-0000-0000-0000-0000000270e5', '00000000-0000-0000-0000-0000000270d5', 'Lim', '60127000015', 'approved', 'BQW 270', 'Isuzu', 'Lorry');
+  ('00000000-0000-0000-0000-0000000270e1', '00000000-0000-0000-0000-0000000270d1', 'Hafiz', '60127000011', 'approved', 'VJK270', 'Perodua Bezza', 'Car'),
+  ('00000000-0000-0000-0000-0000000270e2', '00000000-0000-0000-0000-0000000270d2', 'Siti', '60127000012', 'approved', 'WXY270', 'Honda City', 'Car'),
+  ('00000000-0000-0000-0000-0000000270e3', '00000000-0000-0000-0000-0000000270d3', 'Kumar', '60127000013', 'approved', 'BMM270', 'Yamaha Y16', 'Motorcycle'),
+  ('00000000-0000-0000-0000-0000000270e4', '00000000-0000-0000-0000-0000000270d4', 'Jason', '60127000014', 'approved', 'WTF270', 'Honda Civic', 'Car'),
+  ('00000000-0000-0000-0000-0000000270e5', '00000000-0000-0000-0000-0000000270d5', 'Lim', '60127000015', 'approved', 'BQW270', 'Isuzu', 'Lorry');
 
 insert into public.driver_presence (profile_id, online, lat, lng, updated_at) values
   ('00000000-0000-0000-0000-0000000270d1', true, 3.5, 101.5, now()),
@@ -103,7 +103,7 @@ insert into public.ride_requests (id, rider_id, partner_id, status, service, pic
     partner_plate, rider_phone, partner_phone, suburb, city, started_at, duration_min) values
   ('00000000-0000-0000-0000-000000027001', '00000000-0000-0000-0000-0000000270f1', '00000000-0000-0000-0000-0000000270d3',
    'on_trip', 'Motorcycle', 3.55, 101.55, 3.9, 101.9, 3.61, 101.61, now() - interval '1 minute', 3.62, 101.62, now(),
-   'BMM 270', '+60127000021', '+60127000013', 'Mid 270', 'Hill 270', now() - interval '5 minutes', 25),
+   'BMM270', '+60127000021', '+60127000013', 'Mid 270', 'Hill 270', now() - interval '5 minutes', 25),
   ('00000000-0000-0000-0000-000000027002', '00000000-0000-0000-0000-0000000270f2', null,
    'open', 'Car', 3.45, 101.45, 3.1, 101.1, null, null, null, null, null, null,
    null, '+60127000022', null, null, 'Hill 270', null, null);
@@ -164,7 +164,7 @@ create temp table s0270 as select pg_temp.mine(public.god_view_snapshot()) as m,
                                   pg_temp.mine(public.god_view_snapshot(p_show_offline => true)) as off;
 select pg_temp.check((select m->'00000000-0000-0000-0000-0000000270d1'->>'status' = 'free' from s0270), 'an online partner is free');
 select pg_temp.check((select m->'00000000-0000-0000-0000-0000000270d1'->>'kind' = 'partner'
-                         and m->'00000000-0000-0000-0000-0000000270d1'->>'plate' = 'VJK 270'
+                         and m->'00000000-0000-0000-0000-0000000270d1'->>'plate' = 'VJK270'
                          and m->'00000000-0000-0000-0000-0000000270d1'->>'partner_row_id' = '00000000-0000-0000-0000-0000000270e1'
                         from s0270), 'a partner''s card');
 select pg_temp.check((select m->'00000000-0000-0000-0000-0000000270d3'->>'status' = 'sos'

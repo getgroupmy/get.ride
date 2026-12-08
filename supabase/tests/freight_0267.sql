@@ -56,11 +56,11 @@ insert into public.partners (auth_user_id, name, phone, status)
 select u.id, 'Driver ' || right(u.id::text, 2), '6013100' || right(u.id::text, 4), 'approved'
   from auth.users u where u.id::text like '00000000-0000-0000-0000-0000000267d%';
 insert into public.vehicle (id, auth_user_id, plate, make, model, color, status, service_id, service_approved_id) values
-  ('00000000-0000-0000-0000-0000000267f1', '00000000-0000-0000-0000-0000000267d1', 'TST 2671', 'Testmake', 'Van',
+  ('00000000-0000-0000-0000-0000000267f1', '00000000-0000-0000-0000-0000000267d1', 'TST2671', 'Testmake', 'Van',
    'White', 'approved', '00000000-0000-0000-0000-000000026751', '00000000-0000-0000-0000-000000026751'),
-  ('00000000-0000-0000-0000-0000000267f2', '00000000-0000-0000-0000-0000000267d2', 'TST 2672', 'Testmake', 'Car',
+  ('00000000-0000-0000-0000-0000000267f2', '00000000-0000-0000-0000-0000000267d2', 'TST2672', 'Testmake', 'Car',
    'Blue', 'approved', '00000000-0000-0000-0000-000000026753', '00000000-0000-0000-0000-000000026753'),
-  ('00000000-0000-0000-0000-0000000267f3', '00000000-0000-0000-0000-0000000267d3', 'TST 2673', 'Testmake', 'Lorry',
+  ('00000000-0000-0000-0000-0000000267f3', '00000000-0000-0000-0000-0000000267d3', 'TST2673', 'Testmake', 'Lorry',
    'Red', 'approved', '00000000-0000-0000-0000-000000026752', '00000000-0000-0000-0000-000000026752');
 update public.vehicle set service_approved_id = service_id where id::text like '00000000-0000-0000-0000-0000000267f%';
 insert into public.driver_presence (profile_id, online, lat, lng)

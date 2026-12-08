@@ -31,7 +31,7 @@ insert into public.partners (id, auth_user_id, name, phone) values
   ('00000000-0000-0000-0000-0000039701b1', '00000000-0000-0000-0000-0000000397b1', 'Member Seven', '+60100003972')
 on conflict (id) do nothing;
 insert into public.vehicle (id, auth_user_id, plate, make, model) values
-  ('00000000-0000-0000-0000-000003970101', '00000000-0000-0000-0000-0000000397b1', 'WXY 7397', 'Proton', 'Saga')
+  ('00000000-0000-0000-0000-000003970101', '00000000-0000-0000-0000-0000000397b1', 'WXY7397', 'Proton', 'Saga')
 on conflict (id) do nothing;
 
 -- A required partner document (docTypes not a vehicle category) and a required

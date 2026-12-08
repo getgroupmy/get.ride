@@ -251,7 +251,7 @@ reset role;
 -- 4. Vehicle permit and age: reported, never refused ----------------------------------------------------
 select pg_temp.as_db();
 insert into public.vehicle (id, plate, auth_user_id, owner_partner_id, status, year) values
-  ('00000000-0000-0000-0000-0000000305c3', 'TST 3053', '00000000-0000-0000-0000-0000000305b3',
+  ('00000000-0000-0000-0000-0000000305c3', 'TST3053', '00000000-0000-0000-0000-0000000305b3',
    '00000000-0000-0000-0000-0000000305f3', 'unapproved', '2010');
 update public.partners set registration_vehicle_id = '00000000-0000-0000-0000-0000000305c3'
  where id = '00000000-0000-0000-0000-0000000305f3';

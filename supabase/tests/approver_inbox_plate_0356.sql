@@ -47,8 +47,8 @@ grant execute on function pg_temp.check(boolean, text), pg_temp.as_user(uuid) to
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000356a1');
 
--- 1. A vehicle document carries its vehicle's plate, trimmed.
-select pg_temp.check((select plate = 'TST 3561' from public.approver_pending_documents()
+-- 1. A vehicle document carries its vehicle's plate, trimmed (saved without spaces, 0506).
+select pg_temp.check((select plate = 'TST3561' from public.approver_pending_documents()
                        where doc_pk = '00000000-0000-0000-0000-0000003562f1'),
   'a vehicle document carries its vehicle''s plate, trimmed');
 

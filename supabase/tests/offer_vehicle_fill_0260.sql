@@ -56,9 +56,9 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status,
                             service_countries, partner_types, energy_type, joined_at) values
   ('00000000-0000-0000-0000-0000000260f1', '00000000-0000-0000-0000-0000000260b1', '00000000-0000-0000-0000-0000000260e1',
-   'TST 2601', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{eHailing}', 'Petrol', now() - interval '3 days'),
+   'TST2601', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{eHailing}', 'Petrol', now() - interval '3 days'),
   ('00000000-0000-0000-0000-0000000260f2', '00000000-0000-0000-0000-0000000260b2', '00000000-0000-0000-0000-0000000260e2',
-   'TST 2602', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{eHailing}', 'Petrol', now() - interval '3 days');
+   'TST2602', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{eHailing}', 'Petrol', now() - interval '3 days');
 
 insert into public.driver_presence (profile_id, online, lat, lng) values
   ('00000000-0000-0000-0000-0000000260b1', true, 3.1, 101.6),
@@ -152,7 +152,7 @@ select pg_temp.check(pg_temp.car('00000000-0000-0000-0000-000000026004') = '- | 
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000260a1');
 select pg_temp.check(
-  (select partner_plate = 'TST 2601' and partner_vehicle = 'Silver Testmake Alpha'
+  (select partner_plate = 'TST2601' and partner_vehicle = 'Silver Testmake Alpha'
      from public.ride_requests where id = '00000000-0000-0000-0000-000000026001'),
   'the rider sees the plate and car on the offer');
 reset role;

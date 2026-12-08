@@ -62,7 +62,7 @@ on conflict (profile_id) do update set active = true, scope = 'all';
 insert into public.partners (id, name, phone, auth_user_id) values
   ('00000000-0000-0000-0000-0000000486b1', 'AINA BINTI RAHMAN', '60100004861', '00000000-0000-0000-0000-0000000486a1');
 insert into public.vehicle (id, plate, auth_user_id) values
-  ('00000000-0000-0000-0000-0000000486c1', 'WXY 1234', '00000000-0000-0000-0000-0000000486a1');
+  ('00000000-0000-0000-0000-0000000486c1', 'WXY1234', '00000000-0000-0000-0000-0000000486a1');
 insert into public.app_settings (key, value) values ('document_auto_approve', '{"on": false}')
 on conflict (key) do update set value = excluded.value;
 delete from public.app_settings where key = 'document_authenticity';

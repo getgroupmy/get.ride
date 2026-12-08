@@ -86,7 +86,7 @@ select set_config('request.jwt.claims', '', true);
 insert into public.partners (id, auth_user_id, name, phone, status) values
   ('00000000-0000-0000-0000-000000293b01', '00000000-0000-0000-0000-000000293a04', 'Aina', '+60110000293', 'approved');
 insert into public.vehicle (id, auth_user_id, plate, make, model, color, status) values
-  ('00000000-0000-0000-0000-000000293c01', '00000000-0000-0000-0000-000000293a04', 'WXY 1234', 'Perodua', 'Bezza',
+  ('00000000-0000-0000-0000-000000293c01', '00000000-0000-0000-0000-000000293a04', 'WXY1234', 'Perodua', 'Bezza',
    'White', 'approved');
 insert into public.provider_documents (id, partner_id, auth_user_id, doc_id, doc_name, file_url) values
   ('00000000-0000-0000-0000-000000293d01', '00000000-0000-0000-0000-000000293b01',

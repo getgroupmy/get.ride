@@ -131,7 +131,7 @@ insert into public.get_coin_settings (id, coins_per_currency) select 'master', 1
 insert into public.partners (id, auth_user_id, name, phone, status, partner_types, service_countries, service_states,
                              rating, total_rides, make, model, plate) values
   ('00000000-0000-0000-0000-0000000309e1', '00000000-0000-0000-0000-0000000309b1', 'Hafiz Rahman', '+60100030901',
-   'approved', '{eHailing}', '{Semenanjung 309}', '{Semenanjung 309|Kuala Lumpur 309}', 4.9, 300, 'Toyota', 'Vios', 'WXY 1234'),
+   'approved', '{eHailing}', '{Semenanjung 309}', '{Semenanjung 309|Kuala Lumpur 309}', 4.9, 300, 'Toyota', 'Vios', 'WXY1234'),
   ('00000000-0000-0000-0000-0000000309e2', '00000000-0000-0000-0000-0000000309b2', 'Driver Dua 309', '+60100030902',
    'approved', '{eHailing}', '{Semenanjung 309}', '{Semenanjung 309|Kuala Lumpur 309}', 4.5, 10, null, null, null);
 update public.partners set driving_since = current_date - interval '10 years'

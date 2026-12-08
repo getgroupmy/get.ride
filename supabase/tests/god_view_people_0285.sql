@@ -68,7 +68,7 @@ update public.states set boundary_polys = array['((121,13),(122,13),(122,14),(12
 
 insert into public.partners (id, auth_user_id, name, phone, status, plate, vehicle, vehicle_type) values
   ('00000000-0000-0000-0000-0000000285e1', '00000000-0000-0000-0000-0000000285d1', 'Hafiz 285', '60128500011',
-   'approved', 'VJK 285', 'Perodua Bezza', 'Car');
+   'approved', 'VJK285', 'Perodua Bezza', 'Car');
 insert into public.driver_presence (profile_id, online, lat, lng, updated_at) values
   ('00000000-0000-0000-0000-0000000285d1', true, 13.5, 121.5, now())
 on conflict (profile_id) do update set online = excluded.online, lat = excluded.lat, lng = excluded.lng,

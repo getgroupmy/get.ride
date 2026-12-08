@@ -45,7 +45,7 @@ on conflict (id) do update set name = excluded.name;
 insert into public.partners (id, name, phone, auth_user_id) values
   ('00000000-0000-0000-0000-0000000487b1', 'TEST PARTNER', '60100004871', '00000000-0000-0000-0000-0000000487a1');
 insert into public.vehicle (id, plate, auth_user_id) values
-  ('00000000-0000-0000-0000-0000000487c1', 'TST 4870', '00000000-0000-0000-0000-0000000487a1');
+  ('00000000-0000-0000-0000-0000000487c1', 'TST4870', '00000000-0000-0000-0000-0000000487a1');
 insert into public.app_settings (key, value) values ('document_auto_approve', '{"on": false}')
 on conflict (key) do update set value = excluded.value;
 

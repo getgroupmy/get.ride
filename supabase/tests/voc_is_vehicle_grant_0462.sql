@@ -55,9 +55,9 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
    'unapproved', '{Test0462 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}')
 on conflict (id) do nothing;
 insert into public.vehicle (id, plate, auth_user_id, owner_partner_id, status, year, grant_front_url) values
-  ('00000000-0000-0000-0000-0000000462c1', 'GRT 4621', '00000000-0000-0000-0000-0000000462b1',
+  ('00000000-0000-0000-0000-0000000462c1', 'GRT4621', '00000000-0000-0000-0000-0000000462b1',
    '00000000-0000-0000-0000-0000000462f1', 'unapproved', '2022', 'https://x.test/grant-4621.jpg'),
-  ('00000000-0000-0000-0000-0000000462c2', 'GRT 4622', '00000000-0000-0000-0000-0000000462b2',
+  ('00000000-0000-0000-0000-0000000462c2', 'GRT4622', '00000000-0000-0000-0000-0000000462b2',
    '00000000-0000-0000-0000-0000000462f2', 'unapproved', '2022', 'https://x.test/grant-4622.jpg')
 on conflict (id) do nothing;
 update public.partners set registration_vehicle_id = '00000000-0000-0000-0000-0000000462c1', documents_ok = true

@@ -60,9 +60,9 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status,
                             service_countries, partner_types, energy_type, joined_at) values
   ('00000000-0000-0000-0000-0000000254f1', '00000000-0000-0000-0000-0000000254b1', '00000000-0000-0000-0000-0000000254e1',
-   'TST 2541', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{eHailing,TEKSI}', 'EV', now() - interval '3 days'),
+   'TST2541', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{eHailing,TEKSI}', 'EV', now() - interval '3 days'),
   ('00000000-0000-0000-0000-0000000254f2', '00000000-0000-0000-0000-0000000254b2', '00000000-0000-0000-0000-0000000254e2',
-   'TST 2542', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{eHailing}', 'Diesel', now());
+   'TST2542', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{eHailing}', 'Diesel', now());
 insert into public.vehicle_active_session (vehicle_id, user_id) values
   ('00000000-0000-0000-0000-0000000254f1', '00000000-0000-0000-0000-0000000254b1'),
   ('00000000-0000-0000-0000-0000000254f2', '00000000-0000-0000-0000-0000000254b2');

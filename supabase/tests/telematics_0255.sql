@@ -68,17 +68,17 @@ insert into public.admin_access (profile_id, page, access_level) values
   ('00000000-0000-0000-0000-0000000255a3', 'admin-settings-ip-access', 'edit')
 on conflict do nothing;
 insert into public.partners (id, auth_user_id, name, phone, status, plate, display_id) values
-  ('00000000-0000-0000-0000-0000000255e1', '00000000-0000-0000-0000-0000000255d1', 'Ahmad', '60125500011', 'approved', 'WXY 1234', 'D-2551'),
-  ('00000000-0000-0000-0000-0000000255e2', '00000000-0000-0000-0000-0000000255d2', 'Siti', '60125500012', 'approved', 'VBN 5521', 'D-2552'),
+  ('00000000-0000-0000-0000-0000000255e1', '00000000-0000-0000-0000-0000000255d1', 'Ahmad', '60125500011', 'approved', 'WXY1234', 'D-2551'),
+  ('00000000-0000-0000-0000-0000000255e2', '00000000-0000-0000-0000-0000000255d2', 'Siti', '60125500012', 'approved', 'VBN5521', 'D-2552'),
   ('00000000-0000-0000-0000-0000000255e3', '00000000-0000-0000-0000-0000000255f1', 'Sunlight Taxi', '60125500021', 'approved', null, 'D-2553');
 insert into public.dispatch_groups (id, name, kind, fleet_owner_partner_id) values
   ('00000000-0000-0000-0000-0000000255c1', 'Sunlight Taxi', 'fleet', '00000000-0000-0000-0000-0000000255e3');
 insert into public.dispatch_fleet_owners (group_id, user_id, name) values
   ('00000000-0000-0000-0000-0000000255c1', '00000000-0000-0000-0000-0000000255f1', 'Sunlight Taxi');
 insert into public.vehicle (id, plate, make, model, auth_user_id, owner_partner_id, status) values
-  ('00000000-0000-0000-0000-0000000255b6', 'WXY 1234', 'Perodua', 'Bezza', '00000000-0000-0000-0000-0000000255f1',
+  ('00000000-0000-0000-0000-0000000255b6', 'WXY1234', 'Perodua', 'Bezza', '00000000-0000-0000-0000-0000000255f1',
    '00000000-0000-0000-0000-0000000255e3', 'approved'),
-  ('00000000-0000-0000-0000-0000000255b7', 'VBN 5521', 'Proton', 'Saga', '00000000-0000-0000-0000-0000000255d2',
+  ('00000000-0000-0000-0000-0000000255b7', 'VBN5521', 'Proton', 'Saga', '00000000-0000-0000-0000-0000000255d2',
    '00000000-0000-0000-0000-0000000255e2', 'approved');
 insert into public.vehicle_active_session (vehicle_id, user_id, partner_id) values
   ('00000000-0000-0000-0000-0000000255b6', '00000000-0000-0000-0000-0000000255d1', '00000000-0000-0000-0000-0000000255e1');
@@ -95,11 +95,11 @@ insert into public.dispatch_stand_people (stand_id, user_id, role, can_reports) 
 insert into public.ride_requests (id, status, service, partner_id, partner_plate, distance_km,
     partner_accept_lat, partner_accept_lng, pickup_lat, pickup_lng, drop_lat, drop_lng,
     accepted_at, arrived_at, started_at, completed_at, stand_id, ticket_no, dispatch_mode) values
-  ('00000000-0000-0000-0000-000000025501', 'completed', 'Comfort', '00000000-0000-0000-0000-0000000255d1', 'WXY 1234', 7,
+  ('00000000-0000-0000-0000-000000025501', 'completed', 'Comfort', '00000000-0000-0000-0000-0000000255d1', 'WXY1234', 7,
    3.16, 101.70, 3.15, 101.70, 3.20, 101.70,
    now() - interval '50 minutes', now() - interval '40 minutes', now() - interval '38 minutes', now() - interval '10 minutes',
    null, null, null),
-  ('00000000-0000-0000-0000-000000025502', 'completed', 'Ride', '00000000-0000-0000-0000-0000000255d1', 'WXY 1234', 9,
+  ('00000000-0000-0000-0000-000000025502', 'completed', 'Ride', '00000000-0000-0000-0000-0000000255d1', 'WXY1234', 9,
    3.16, 101.70, 3.15, 101.70, 3.22, 101.70,
    now() - interval '50 minutes', now() - interval '40 minutes', now() - interval '38 minutes', now() - interval '10 minutes',
    '00000000-0000-0000-0000-0000000255c2', 'PV255-0001', 'assign'),
@@ -107,11 +107,11 @@ insert into public.ride_requests (id, status, service, partner_id, partner_plate
    null, null, 3.15, 101.70, 3.19, 101.70,
    now() - interval '50 minutes', now() - interval '40 minutes', now() - interval '38 minutes', now() - interval '10 minutes',
    null, null, null),
-  ('00000000-0000-0000-0000-000000025504', 'completed', 'Comfort', '00000000-0000-0000-0000-0000000255d1', 'WXY 1234', 4,
+  ('00000000-0000-0000-0000-000000025504', 'completed', 'Comfort', '00000000-0000-0000-0000-0000000255d1', 'WXY1234', 4,
    3.16, 101.70, 3.15, 101.70, 3.18, 101.70,
    now() - interval '50 minutes', now() - interval '40 minutes', now() - interval '38 minutes', now() - interval '10 minutes',
    null, null, null),
-  ('00000000-0000-0000-0000-000000025505', 'accepted', 'Ride', '00000000-0000-0000-0000-0000000255d1', 'WXY 1234', 4,
+  ('00000000-0000-0000-0000-000000025505', 'accepted', 'Ride', '00000000-0000-0000-0000-0000000255d1', 'WXY1234', 4,
    3.16, 101.70, 3.15, 101.70, 3.18, 101.70,
    now() - interval '5 minutes', null, null, null, null, null, null);
 insert into public.meter_trips (id, partner_id, started_at, ended_at, distance_km, fare, total, plate) values
@@ -255,7 +255,7 @@ select pg_temp.check((pg_temp.summary(null, '00000000-0000-0000-0000-0000000255b
 select pg_temp.refused($q$select pg_temp.summary('00000000-0000-0000-0000-0000000255d2')$q$, 'a driver reading another');
 select pg_temp.refused($q$select public.telematics_summary(now() - interval '400 days', now(), 'day')$q$, 'more than a year');
 select pg_temp.refused($q$select public.telematics_summary(now() - interval '30 days', now(), 'hour')$q$, 'a month by the hour');
-select pg_temp.check((select count(*) = 1 and bool_and(r->>'plate' = 'WXY 1234') and bool_and((r->>'trips')::int = 4)
+select pg_temp.check((select count(*) = 1 and bool_and(r->>'plate' = 'WXY1234') and bool_and((r->>'trips')::int = 4)
                         from jsonb_array_elements(pg_temp.list('vehicle')) r),
   'the driver''s own vehicles');
 select pg_temp.check((select count(*) = 3 from public.ride_telematics), 'the driver reads their own rows');
@@ -277,7 +277,7 @@ select pg_temp.check((select count(*) = 2 from jsonb_array_elements(pg_temp.list
                        where r->>'driver_code' in ('D-2551', 'D-2552')),
   'the drivers in the period');
 select pg_temp.check((select (r->>'online_km')::numeric = 13 and r->>'driver_name' = 'Ahmad'
-                        from jsonb_array_elements(pg_temp.list('pair')) r where r->>'plate' = 'WXY 1234'),
+                        from jsonb_array_elements(pg_temp.list('pair')) r where r->>'plate' = 'WXY1234'),
   'the pair row');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000255a3');
 select pg_temp.refused($q$select pg_temp.summary('00000000-0000-0000-0000-0000000255d2')$q$, 'an admin without the page');
@@ -289,7 +289,7 @@ select pg_temp.check((select (s->>'trips')::int = 4 and (s->>'online_km')::numer
   'the fleet''s totals');
 select pg_temp.check((pg_temp.summary('00000000-0000-0000-0000-0000000255d2', null, '00000000-0000-0000-0000-0000000255c1')->>'trips')::int = 0,
   'a driver outside the fleet''s cars shows nothing');
-select pg_temp.check((select count(*) = 1 and bool_and(r->>'plate' = 'WXY 1234')
+select pg_temp.check((select count(*) = 1 and bool_and(r->>'plate' = 'WXY1234')
                         from jsonb_array_elements(pg_temp.list('vehicle', '00000000-0000-0000-0000-0000000255c1')) r),
   'the fleet''s vehicles in the period');
 select pg_temp.refused($q$select pg_temp.summary('00000000-0000-0000-0000-0000000255d1')$q$, 'a fleet owner outside their fleet view');

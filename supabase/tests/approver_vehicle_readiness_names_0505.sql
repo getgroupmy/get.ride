@@ -30,7 +30,7 @@ insert into public.partners (id, name, phone, auth_user_id, ic) values
   ('00000000-0000-0000-0000-0000000505b1', 'TEST PARTNER', '60100005051', '00000000-0000-0000-0000-0000000505a1',
    '900101-01-0505');
 insert into public.vehicle (id, plate, auth_user_id) values
-  ('00000000-0000-0000-0000-0000000505c1', 'TST 505', '00000000-0000-0000-0000-0000000505a1');
+  ('00000000-0000-0000-0000-0000000505c1', 'TST505', '00000000-0000-0000-0000-0000000505a1');
 
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000505a0');
