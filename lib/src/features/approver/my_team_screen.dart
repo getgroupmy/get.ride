@@ -3860,6 +3860,7 @@ class _VehicleDetailSheet extends ConsumerStatefulWidget {
 class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
   String? _busyAssignment;
   bool _busyAction = false;
+  String? _openingDoc; // vehicle document id being opened
 
   Future<void> _setAccess(String assignmentId, String action) async {
     setState(() => _busyAssignment = assignmentId);
@@ -4510,9 +4511,15 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
       if (d.expiry != null) 'Exp ${d.expiry}',
       if (d.provider != null) d.provider,
     ].join(' · ');
+    final opening = _openingDoc == d.id;
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        // Tap to view and review it (Approve / Reject / Rescan), as in Approvals.
+        key: ValueKey('vehicle-doc-${d.id}'),
+        onTap: _openingDoc != null ? null : () => _openVehicleDoc(d),
+        child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -4531,8 +4538,14 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
                 ),
                 if (d.status != null)
                   Text(d.status!, style: t.textTheme.labelMedium?.copyWith(
-                      color: d.status == 'Approved' ? Colors.green.shade800 : cs.onSurfaceVariant,
+                      color: d.status == 'Approved'
+                          ? Colors.green.shade800
+                          : (d.status == 'Pending Review' ? cs.primary : cs.onSurfaceVariant),
                       fontWeight: FontWeight.w600)),
+                const SizedBox(width: 4),
+                opening
+                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                    : Icon(Icons.chevron_right, size: 20, color: cs.onSurfaceVariant),
               ],
             ),
             // Nudge the member while a vehicle document isn't approved.
@@ -4551,8 +4564,35 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
             ],
           ],
         ),
+        ),
       ),
     );
+  }
+
+  /// Open a vehicle document in the approver's document viewer to view and
+  /// review it, as from Approvals. Found among the member's documents.
+  Future<void> _openVehicleDoc(VehicleDoc d) async {
+    setState(() => _openingDoc = d.id);
+    ApproverDoc? doc;
+    try {
+      final docs = await ref.read(approverInboxRepositoryProvider).ownerDocuments(widget.memberId);
+      doc = docs.where((x) => x.source == 'vehicle' && x.id == d.id).firstOrNull;
+    } catch (_) {}
+    if (!mounted) return;
+    setState(() => _openingDoc = null);
+    if (doc == null) {
+      unawaited(showAppNotice(
+        id: 'notice.approver-vehicle', context: context,
+        message: "Couldn't open this document. Open it from the owner's Documents tab.",
+        kind: NoticeKind.error));
+      return;
+    }
+    await openApproverDocument(context, doc, onChanged: () {
+      ref.invalidate(approverVehicleDetailProvider(widget.vehicleId));
+      ref.invalidate(approverMemberVehiclesProvider(widget.memberId));
+      ref.invalidate(approverOwnerDocumentsProvider(widget.memberId));
+    });
+    if (mounted) ref.invalidate(approverVehicleDetailProvider(widget.vehicleId));
   }
 }
 
