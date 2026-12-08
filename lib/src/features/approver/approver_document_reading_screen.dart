@@ -31,6 +31,19 @@ Future<void> openApproverDocumentReading(BuildContext context, ApproverDoc doc,
       builder: (_) => ApproverDocumentReadingScreen(doc: doc, onChanged: onChanged, reread: reread),
     ));
 
+/// The read fields an approver can copy onto the vehicle with "Use reading" (0511).
+const useReadingFields = {'chassis', 'engine', 'ownerName', 'year', 'makeModel'};
+
+/// Whether a row offers "Use reading": the server read it, it differs from
+/// what is on the vehicle, and the vehicle keeps that field.
+bool offersUseReading(String source, CapturedRow r) =>
+    source == 'vehicle' &&
+    r.captured &&
+    r.from == CapturedFrom.server &&
+    r.row.onFile != null &&
+    (r.row.verdict == FieldVerdict.mismatch || r.row.verdict == FieldVerdict.check) &&
+    useReadingFields.contains(r.row.field.key);
+
 class ApproverDocumentReadingScreen extends ConsumerStatefulWidget {
   const ApproverDocumentReadingScreen(
       {super.key, required this.doc, this.onChanged, this.today, this.reread = false});
@@ -103,6 +116,25 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
     }
   }
 
+  Future<void> _useReading(CapturedRow r) async {
+    final repo = ref.read(approverInboxRepositoryProvider);
+    _working('Saving ${r.row.field.label.toLowerCase()} on the vehicle…');
+    try {
+      final value = await repo.useReading(widget.doc, r.row.field.key);
+      if (!mounted) return;
+      ref.invalidate(approverDocumentReadingProvider(_key));
+      ref.invalidate(approverDocumentDetailProvider(_key));
+      widget.onChanged?.call();
+      _working(null);
+      _notice('${r.row.field.label} on the vehicle is now ${value ?? r.row.read}.', NoticeKind.success);
+    } catch (e) {
+      if (!mounted) return;
+      _working(null);
+      final hint = e is PostgrestException ? e.hint : null;
+      _notice(hint != null && hint.isNotEmpty ? hint : "Couldn't save it on the vehicle. Try again.", NoticeKind.error);
+    }
+  }
+
   Future<void> _rescan(DocKind kind) async {
     final picked = await pickDocumentImage(context);
     if (picked == null || !mounted) return;
@@ -171,6 +203,7 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
     final grant = ref.watch(approverSelfProvider).value;
     final canAct = (grant?.canApprove ?? false) || (grant?.canUpload ?? false);
     final canUpload = grant?.canUpload ?? false;
+    final canFix = canUpload || (grant?.canManageVehicle ?? false);
     final reading = ref.watch(approverDocumentReadingProvider(_key));
     final data = reading.value;
     final doc = data == null ? null : capturedDoc(data, scan: _scan, today: widget.today ?? DateTime.now());
@@ -216,7 +249,7 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
                     ),
                   ),
                 const SizedBox(height: 8),
-                for (final r in doc.rows) _row(context, r),
+                for (final r in doc.rows) _row(context, r, canFix: canFix),
                 if (doc.kind.notKept.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
@@ -278,7 +311,7 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
     );
   }
 
-  Widget _row(BuildContext context, CapturedRow r) {
+  Widget _row(BuildContext context, CapturedRow r, {bool canFix = false}) {
     final t = Theme.of(context);
     final v = r.row.verdict;
     final color = switch (v) {
@@ -327,6 +360,16 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
               Text(r.row.note!, style: t.textTheme.bodySmall?.copyWith(color: color)),
             if (r.from != null)
               Text(capturedFromText(r.from!), style: t.textTheme.labelSmall?.copyWith(color: t.colorScheme.outline)),
+            if (canFix && offersUseReading(widget.doc.source, r))
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  key: ValueKey('reading-use-${r.row.field.key}'),
+                  onPressed: _busy ? null : () => _useReading(r),
+                  icon: const Icon(Icons.published_with_changes, size: 18),
+                  label: const Text('Use reading'),
+                ),
+              ),
           ]),
         ),
       ]),

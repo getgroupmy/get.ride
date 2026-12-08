@@ -148,6 +148,32 @@ void main() {
         isNot(contains('Colour')));
   });
 
+  test('"Use reading" is offered for a server reading that differs from the vehicle', () {
+    final d = capturedDoc(_evoc(readFields: {'engine': 'TESTENGINE9'}), today: _today)!;
+    final row = (String k) => d.rows.firstWhere((r) => r.row.field.key == k);
+    expect(offersUseReading('vehicle', row('chassis')), isFalse, reason: 'it matches');
+    expect(offersUseReading('vehicle', row('plate')), isFalse, reason: 'the plate is not changed this way');
+    expect(offersUseReading('partner', row('chassis')), isFalse);
+    final swapped = capturedDoc(_evoc(readFields: {'chassis': 'TESTCHASSIS0002'}), today: _today)!;
+    expect(offersUseReading('vehicle', swapped.rows.firstWhere((r) => r.row.field.key == 'chassis')), isTrue);
+  });
+
+  testWidgets('a differing chassis has "Use reading"; a view-only approver does not', (tester) async {
+    final reading = _evoc(readFields: {'chassis': 'TESTCHASSIS0002'});
+    await pump(tester, reading: reading);
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('reading-field-chassis')), 200,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const ValueKey('reading-use-chassis')), findsOneWidget);
+    expect(find.byKey(const ValueKey('reading-use-plate')), findsNothing);
+  });
+
+  testWidgets('a view-only approver has no "Use reading"', (tester) async {
+    await pump(tester, grant: _grant(approve: false, upload: false), reading: _evoc(readFields: {'chassis': 'TESTCHASSIS0002'}));
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('reading-field-chassis')), 200,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const ValueKey('reading-use-chassis')), findsNothing);
+  });
+
   testWidgets('a view-only approver sees the details but no buttons', (tester) async {
     await pump(tester, grant: _grant(approve: false, upload: false));
     expect(find.byKey(const ValueKey('reading-summary')), findsOneWidget);
