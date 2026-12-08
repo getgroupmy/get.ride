@@ -319,7 +319,7 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
   const tp = result?.extracted.taxiPermit ?? null;
   const isVehicle = src.table === "vehicle_documents";
   // The vehicle's plate, when it was read into another field (a cover note's
-  // insured ID read as "MD-S1467"): the plate, not an owner's ID number.
+  // insured ID read as "WX-Y1234"): the plate, not an owner's ID number.
   const vehiclePlate = isVehicle ? normCode(src.vehicle?.plate) : "";
   const isVehiclePlate = (v: string) => vehiclePlate !== "" && normCode(v) === vehiclePlate;
   const plate = str(pf.plate) ?? str(tp?.vehicleNumber) ??
