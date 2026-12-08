@@ -150,7 +150,7 @@ void main() {
 
   test('"Use reading" is offered for a server reading that differs from the vehicle', () {
     final d = capturedDoc(_evoc(readFields: {'engine': 'TESTENGINE9'}), today: _today)!;
-    final row = (String k) => d.rows.firstWhere((r) => r.row.field.key == k);
+    CapturedRow row(String k) => d.rows.firstWhere((r) => r.row.field.key == k);
     expect(offersUseReading('vehicle', row('chassis')), isFalse, reason: 'it matches');
     expect(offersUseReading('vehicle', row('plate')), isFalse, reason: 'the plate is not changed this way');
     expect(offersUseReading('partner', row('chassis')), isFalse);
