@@ -34,12 +34,12 @@ Future<void> openApproverDocumentReading(BuildContext context, ApproverDoc doc,
 /// The read fields an approver can copy onto the vehicle with "Use reading" (0511).
 const useReadingFields = {'chassis', 'engine', 'ownerName', 'year', 'makeModel'};
 
-/// Whether a row offers "Use reading": the server read it, it differs from
+/// Whether a row offers "Use reading": the server (or GET.ocr Vision) read it, it differs from
 /// what is on the vehicle, and the vehicle keeps that field.
 bool offersUseReading(String source, CapturedRow r) =>
     source == 'vehicle' &&
     r.captured &&
-    r.from == CapturedFrom.server &&
+    (r.from == CapturedFrom.server || r.from == CapturedFrom.vision) &&
     r.row.onFile != null &&
     (r.row.verdict == FieldVerdict.mismatch || r.row.verdict == FieldVerdict.check) &&
     useReadingFields.contains(r.row.field.key);

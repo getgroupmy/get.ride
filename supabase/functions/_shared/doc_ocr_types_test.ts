@@ -8,6 +8,9 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 import {
   applyOcrIdentity,
   docCheckFieldsFrom,
+  junkReading,
+  missingKeyFields,
+  OCR_KEY_FIELDS,
   ocrAnalyseRequest,
   ocrKindOf,
   ocrTypeFor,
@@ -242,4 +245,36 @@ Deno.test("a grant's make and model, given as one field", () => {
   assertEquals(f?.pf_makeModel, "PERODUA BEZZA");
   const both = docCheckFieldsFrom("vehicle_registration", { make: "PERODUA", model: "BEZZA", make_model: "X" }, ["makeModel"]);
   assertEquals(both?.pf_makeModel, "PERODUA BEZZA", "make and model, when given apart, come first");
+});
+
+Deno.test("the key fields that send a paper to GET.ocr Vision are each kind's, and printed on every version", () => {
+  const src = Deno.readTextFileSync("lib/src/core/doc_kinds.dart");
+  for (const [kind, keys] of Object.entries(OCR_KEY_FIELDS)) {
+    const block = src.split(/\n\s*DocKind\('/).find((b) => b.startsWith(`${kind}'`));
+    assert(block, `doc_kinds.dart has ${kind}`);
+    const body = block.split(/\n\s*\]\),/)[0];
+    for (const key of keys) {
+      const field = body.split(/DocField\(/).find((f) => f.startsWith(`'${key}'`));
+      assert(field, `${kind} has ${key}`);
+      assert(!/notOnAll:/.test(field.split(/\),\s*\n/)[0]), `${kind}.${key} is printed on every version`);
+    }
+  }
+});
+
+Deno.test("what is missing or junk sends a paper to GET.ocr Vision", () => {
+  const asked = ["plate", "ownerName", "engine", "chassis", "colour"];
+  assertEquals(missingKeyFields("grant", null, asked), ["plate", "ownerName", "engine", "chassis"]);
+  assertEquals(
+    missingKeyFields("grant", {
+      pf_plate: "TST 1234",
+      pf_ownerName: "NAMA PEMUNYA BERDAFTAR",
+      pf_engine: "/NO.",
+      pf_chassis: "TESTCHASSIS0001",
+    }, asked),
+    ["ownerName", "engine"],
+  );
+  assertEquals(missingKeyFields("grant", { pf_plate: "TST 1234" }, ["plate", "colour"]), [], "colour is not a key field");
+  assertEquals(junkReading("engine", "TESTENGINE1"), false);
+  assertEquals(junkReading("ownerName", "TEST OWNER SDN BHD"), false);
+  assertEquals(junkReading("plate", "TST 1234"), false);
 });

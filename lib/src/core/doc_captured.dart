@@ -6,12 +6,15 @@
 import 'doc_kinds.dart';
 
 /// Where a captured value came from, the newest winning.
-enum CapturedFrom { upload, partner, server, scan }
+/// [vision]: the server's reading, from GET.ocr Vision's second look (the
+/// first reading missed the field or read it as junk).
+enum CapturedFrom { upload, partner, server, vision, scan }
 
 String capturedFromText(CapturedFrom f) => switch (f) {
   CapturedFrom.upload => 'At upload',
   CapturedFrom.partner => 'Typed by the partner',
   CapturedFrom.server => 'Server reading',
+  CapturedFrom.vision => 'Read by GET.ocr Vision',
   CapturedFrom.scan => 'Your scan',
 };
 
@@ -120,10 +123,12 @@ CapturedDoc? capturedDoc(Map<String, dynamic> reading, {Map<String, String?> sca
   fill('expiry', server['expiry']);
   fill('validFrom', server['start']);
 
+  final vision = {if (server['vision'] is List) for (final k in server['vision'] as List) '$k'};
   final layers = <(CapturedFrom, Map<String, String>)>[
     (CapturedFrom.upload, _strings(ex is Map ? ex['permitFields'] : null)),
     (CapturedFrom.partner, _strings(rf is Map ? rf['fields'] : null)),
-    (CapturedFrom.server, serverFields),
+    (CapturedFrom.server, {for (final e in serverFields.entries) if (!vision.contains(e.key)) e.key: e.value}),
+    (CapturedFrom.vision, {for (final e in serverFields.entries) if (vision.contains(e.key)) e.key: e.value}),
     (CapturedFrom.scan, _strings(scan)),
   ];
   final value = <String, String>{};

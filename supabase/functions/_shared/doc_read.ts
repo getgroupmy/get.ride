@@ -16,6 +16,8 @@ import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } 
 import {
   docCheckFieldsFrom,
   isVocationalDoc,
+  junkReading,
+  missingKeyFields,
   ocrAnalyseRequest,
   type OcrKind,
   type OcrType,
@@ -35,6 +37,9 @@ import {
   verdictFromOcr,
   withBackNumber,
 } from "./ekyc_docs.ts";
+
+/** GET.ocr Vision reads a page with a vision model: slower than the first reading. */
+export const OCR_VISION_TIMEOUT_MS = 75_000;
 
 export type Fetcher = (url: string, init: RequestInit) => Promise<Response>;
 
@@ -156,18 +161,20 @@ export async function readDocument(
     let fields: Record<string, unknown> | null = null;
     let reachable = true;
     /** GET.ocr's reading of one side as [type]. */
-    const analyse = async (side: InlineImage, type: OcrType) => {
+    let vision: string[] = [];
+    const analyse = async (side: InlineImage, type: OcrType, engine?: "vision") => {
       const r = ocrAnalyseRequest(
         ocrSrv,
         side.base64,
         type,
         opts.refFor?.(side === back ? "back" : "front") ?? null,
+        engine,
       );
       const res = await get(r.url, {
         method: r.method,
         headers: r.headers,
         body: r.body,
-        signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
+        signal: AbortSignal.timeout(engine ? OCR_VISION_TIMEOUT_MS : OCR_EXTRACT_TIMEOUT_MS),
       });
       return readOcrAnalyse(res.status, await res.json().catch(() => null));
     };
@@ -219,6 +226,52 @@ export async function readDocument(
         reachable = false;
         log(`get.ocr ${type}: ${e instanceof Error ? e.message : e}`);
       }
+      // A field the paper must show was not read, or read as junk (a label
+      // word for the owner, an engine number with no digit): GET.ocr Vision
+      // reads the photo again. It only fills what is missing or junk; what
+      // the first reading got stays.
+      const missing = reachable && !(identity && "wrong" in identity)
+        ? missingKeyFields(kind, fields, askedKeys)
+        : [];
+      if (missing.length) {
+        const sidesToRead = kind === "grant" && back ? [front, back] : [front];
+        for (const side of sidesToRead) {
+          const want = missingKeyFields(kind, fields, askedKeys);
+          if (!want.length) break;
+          try {
+            const v = await analyse(side, type, "vision");
+            if ("wrong" in v) {
+              log(`get.ocr vision ${type}: says ${v.wrong.label}`);
+              break;
+            }
+            if (!("fields" in v)) {
+              log(`get.ocr vision ${type}: ${v.error}`);
+              break;
+            }
+            identity ??= v;
+            const more = docCheckFieldsFrom(type, v.fields, askedKeys, v.label) ?? {};
+            fields ??= {};
+            for (const [k, val] of Object.entries(more)) {
+              if (val == null || val === "") continue;
+              const key = k.startsWith("pf_") ? k.slice(3) : k;
+              const have = fields[k];
+              const gap = have == null || have === "";
+              // A key field read as junk is replaced, if Vision's is not junk too.
+              const fix = !gap && want.includes(key) && !junkReading(key, val);
+              if (!gap && !fix) continue;
+              if (!gap && k === "documentType") continue;
+              fields[k] = val;
+              if (k.startsWith("pf_")) vision.push(key);
+            }
+          } catch (e) {
+            log(`get.ocr vision ${type}: ${e instanceof Error ? e.message : e}`);
+            break;
+          }
+        }
+        vision = [...new Set(vision)];
+        log(`get.ocr vision ${type}: asked for ${missing.length} field(s), filled ${vision.length}`);
+        if (fields && Object.keys(fields).length === 0) fields = null;
+      }
     }
     if (!fields && reachable && !(identity && "wrong" in identity)) {
       try {
@@ -250,7 +303,8 @@ export async function readDocument(
       }
     }
     if (!identity) return null;
-    const read = { result: verdictFromOcr(identity, fields, ctx, now) };
+    const verdict = verdictFromOcr(identity, fields, ctx, now);
+    const read = { result: vision.length ? { ...verdict, vision } : verdict };
     return fields || "wrong" in identity ? { done: read } : { partial: read };
   };
 

@@ -38,7 +38,13 @@ export type OcrType =
  * POST /v1/analyse (multipart): GET.ocr says what the paper is, whether it is
  * the [type] expected, and reads its fields as that type (want identify,extract).
  */
-export function ocrAnalyseRequest(server: FaceServer, imageBase64: string, type: OcrType, ref?: string | null) {
+export function ocrAnalyseRequest(
+  server: FaceServer,
+  imageBase64: string,
+  type: OcrType,
+  ref?: string | null,
+  engine?: "vision",
+) {
   const bin = atob(imageBase64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -46,6 +52,9 @@ export function ocrAnalyseRequest(server: FaceServer, imageBase64: string, type:
   body.append("file", new Blob([bytes]), "document");
   body.append("expect", type);
   body.append("want", "identify,extract");
+  // GET.ocr Vision: a vision model reads the picture itself (handwriting,
+  // hard photos, crossed-out print). Slower; the same fields come back.
+  if (engine) body.append("engine", engine);
   const r = (ref ?? "").trim();
   if (r) body.append("external_ref", r.slice(0, 200));
   return { url: `${server.url}/v1/analyse`, method: "POST" as const, headers: { "X-API-Key": server.secret }, body };
@@ -146,6 +155,56 @@ const people = (v: unknown): string | null => {
   const names = v.map((p) => s((p as { name?: unknown } | null)?.name)).filter((x): x is string => !!x);
   return names.length ? names.join(", ").slice(0, 240) : null;
 };
+
+// ---- What must be read off each kind -----------------------------------------------------------
+
+/**
+ * The fields of each kind (doc_kinds.dart keys) that a reading must have:
+ * those it is checked by and that every version of the paper prints (never a
+ * `notOnAll` one). One missing, or read as plain junk, sends the paper to
+ * GET.ocr Vision (doc_read.ts).
+ */
+export const OCR_KEY_FIELDS: Record<OcrKind, string[]> = {
+  grant: ["plate", "ownerName", "makeModel", "engine", "chassis", "year"],
+  licence: ["fullName", "idNumber", "validTo"],
+  roadtax: ["plate", "validTo"],
+  cover: ["plate", "insuredName", "periodTo"],
+  evp: ["plate", "holderName", "validTo"],
+  puspakom: ["plate", "result", "validTo"],
+  ssm: ["companyName", "regNumber"],
+  bank: ["holder", "accountNumber"],
+};
+
+const CODE_KEYS = new Set(["engine", "chassis"]);
+const NAME_KEYS = new Set(["ownerName", "insuredName", "holderName", "fullName", "holder", "companyName"]);
+const LABEL_WORDS = /\b(NAMA|PEMUNYA|BERDAFTAR|BARU|PEMILIK|OWNERS?|REGISTERED|NAME|PENDAFTARAN|NO|TUAN|PUNYA)\b/g;
+
+/** A value read for [key] that is plainly not one: an engine or chassis
+ *  number with no digit or under 4 characters, a name of label words only
+ *  (the same rules as migration 0511's grant_code_junk / grant_name_junk). */
+export function junkReading(key: string, v: unknown): boolean {
+  const t = typeof v === "string" ? v.trim() : v == null ? "" : String(v);
+  if (!t) return true;
+  if (CODE_KEYS.has(key)) {
+    const c = t.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    return c.length < 4 || !/[0-9]/.test(c);
+  }
+  if (NAME_KEYS.has(key)) {
+    return t.toUpperCase().replace(LABEL_WORDS, "").replace(/[^A-Z]/g, "").length < 2;
+  }
+  return false;
+}
+
+/** The key fields of [kind] that were asked for ([askedKeys]) and that
+ *  [fields] (docCheckFieldsFrom's, `pf_<key>`) lacks or read as junk. */
+export function missingKeyFields(
+  kind: OcrKind,
+  fields: Record<string, unknown> | null,
+  askedKeys: string[],
+): string[] {
+  const asked = new Set(askedKeys);
+  return OCR_KEY_FIELDS[kind].filter((k) => asked.has(k) && junkReading(k, fields?.[`pf_${k}`]));
+}
 
 // ---- Which kind a document check is ------------------------------------------------------------
 
