@@ -13,7 +13,7 @@ void main() {
     expect(c.uses('first'), isFalse);
     expect(EkycConfig.fromJson({'on': false, 'riderGate': true}).uses('rider_gate'), isFalse);
     expect(c.toJson(), {'on': true, 'riderGate': true, 'dispatchId': false, 'test': false, 'autoApprove': true, 'duplicateFace': false,
-        'allowGallery': false});
+        'allowGallery': false, 'spoofAutoApprove': true});
   });
 
   test('auto-approve is on unless the admin switched it off (0472)', () {
@@ -35,6 +35,10 @@ void main() {
     expect(EkycConfig.fromJson(null).allowGallery, isFalse, reason: 'the live camera only, by default');
     expect(EkycConfig.fromJson({'allowGallery': true}).allowGallery, isTrue);
     expect(EkycConfig.fromJson({'allowGallery': true}).toJson()['allowGallery'], true);
+    expect(EkycConfig.fromJson(null).spoofAutoApprove, isTrue,
+        reason: 'a lone possible spoof is approved by default (0508)');
+    expect(EkycConfig.fromJson({'spoofAutoApprove': false}).spoofAutoApprove, isFalse);
+    expect(EkycConfig.fromJson({'spoofAutoApprove': false}).toJson()['spoofAutoApprove'], false);
   });
 
   test('the next step after a GET.eKYC check (primary, with a fallback)', () {

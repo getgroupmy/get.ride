@@ -18,6 +18,7 @@ class EkycConfig {
     this.approvalMode,
     this.duplicateFace = false,
     this.allowGallery = false,
+    this.spoofAutoApprove = true,
     this.serverKey,
     this.webhookKey,
   });
@@ -35,6 +36,7 @@ class EkycConfig {
       approvalMode: const {'strict', 'standard', 'manual'}.contains(m['approvalMode']) ? m['approvalMode'] as String : null,
       duplicateFace: b('duplicateFace'),
       allowGallery: b('allowGallery'),
+      spoofAutoApprove: m['spoofAutoApprove'] != false,
       serverKey: k('serverKey'),
       webhookKey: k('webhookKey'),
     );
@@ -70,6 +72,12 @@ class EkycConfig {
   /// default off): off, only the live camera, so an old photo can't be used.
   final bool allowGallery;
 
+  /// A check GET.eKYC sent back only for "possible spoof" is approved when the
+  /// liveness passed, the face matches at the country's score and the name and
+  /// number read agree with the profile (0508, default on). Off: it goes to an
+  /// admin.
+  final bool spoofAutoApprove;
+
   /// Only admins are told whether the keys are in Admin → API Keys.
   final bool? serverKey;
   final bool? webhookKey;
@@ -95,6 +103,7 @@ class EkycConfig {
         'approvalMode': ?approvalMode,
         'duplicateFace': duplicateFace,
         'allowGallery': allowGallery,
+        'spoofAutoApprove': spoofAutoApprove,
       };
 }
 
