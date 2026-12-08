@@ -61,4 +61,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('No live selfies to verify'), findsOneWidget);
   });
+
+  testWidgets('To review filters All / User / Partner / Vehicle, with counts', (tester) async {
+    await _pump(tester, [
+      ..._docs,
+      _doc(id: 'vd1', source: 'vehicle', docKey: 'rt', label: 'Road Tax'),
+    ]);
+    expect(find.text('All · 3'), findsOneWidget, reason: 'the selfie is on the Liveness tab');
+    expect(find.text('User · 1'), findsOneWidget);
+    expect(find.text('Partner · 1'), findsOneWidget);
+    expect(find.text('Vehicle · 1'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('review-kind-vehicle')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('approver-doc-vd1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('approver-doc-id1')), findsNothing);
+    expect(find.byKey(const ValueKey('approver-doc-pd1')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('review-kind-user')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('approver-doc-id1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('approver-doc-vd1')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('review-kind-all')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('approver-doc-pd1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('approver-doc-vd1')), findsOneWidget);
+  });
+
+  testWidgets('the chips stay when there is nothing to review', (tester) async {
+    await _pump(tester, const []);
+    expect(find.text('Nothing to review'), findsOneWidget);
+    expect(find.text('All · 0'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('review-kind-partner')));
+    await tester.pumpAndSettle();
+    expect(find.text('No partner documents to review'), findsOneWidget);
+  });
 }
