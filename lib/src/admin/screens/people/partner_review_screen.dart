@@ -510,11 +510,17 @@ class _LineCard extends StatelessWidget {
                 ),
                 if (reviewNeedsView(line))
                   Text(
-                    locked
-                        ? (views.count == 0 ? 'Not opened yet: view it to decide' : 'View it again to decide · $seen')
-                        : seen!,
+                    // Already approved (by the ID check or the approved VOC,
+                    // 0464 / 0513): nothing to decide, so no warning; opening
+                    // it is only needed to change the decision.
+                    locked && state == ReviewState.approved
+                        ? (seen == null ? 'View it to change this' : 'View it again to change this · $seen')
+                        : locked
+                            ? (views.count == 0 ? 'Not opened yet: view it to decide' : 'View it again to decide · $seen')
+                            : seen!,
                     key: ValueKey('review-views-${line.key}'),
-                    style: t.textTheme.bodySmall?.copyWith(color: locked ? c.error : mutedTextColor(t)),
+                    style: t.textTheme.bodySmall?.copyWith(
+                        color: locked && state != ReviewState.approved ? c.error : mutedTextColor(t)),
                   ),
                 if (item?.state == ReviewState.edited && item?.oldValue != null)
                   Text(
