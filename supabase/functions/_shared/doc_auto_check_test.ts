@@ -111,6 +111,22 @@ Deno.test("vehicle paper: another plate, another owner, nothing read", () => {
   assertEquals(decideDocument(vehicleSrc({ doc_name: "Road Tax" }), result({ plate: "WXY 1234" }), NOW).reasons, []);
 });
 
+Deno.test("vehicle paper: the plate read into another field is the plate, not an owner's ID", () => {
+  // A cover note for a family member's policy: the plate read as the insured ID.
+  const c = decideDocument(
+    vehicleSrc(),
+    result({ insuredId: "WX-Y1234", insuredName: "SITI BINTI ALI" }),
+    NOW,
+  );
+  assertEquals(c.read.plate, "WX-Y1234");
+  assertEquals(c.reasons, ["owner_name_differs"]);
+  // Not a plate: a real ID number that is someone else's still differs.
+  assertEquals(
+    decideDocument(vehicleSrc(), result({ insuredId: "880202105555" }), NOW).reasons,
+    ["no_plate_read", "owner_id_differs"],
+  );
+});
+
 Deno.test("expiry: required and read, in the future, the one saved", () => {
   const src = vehicleSrc({ doc_name: "Road Tax" });
   assertEquals(decideDocument(src, result({ plate: "WXY1234" }, { expiryDate: null }), NOW).reasons, ["no_expiry_read"]);
@@ -129,6 +145,15 @@ Deno.test("partner paper: the ID or passport number is the partner's", () => {
   assertEquals(
     decideDocument(partnerSrc(), result({ idNumber: "900101145678", fullName: "SITI BINTI ALI" }), NOW).reasons,
     ["name_differs"],
+  );
+  // The partner's ID number with the name misread: passes when a word is shared.
+  assertEquals(
+    decideDocument(partnerSrc(), result({ idNumber: "900101145678", fullName: "A1NA BINTI RAHMAN" }), NOW).reasons,
+    [],
+  );
+  assertEquals(
+    decideDocument(partnerSrc(), result({ idNumber: "880202105555", fullName: "A1NA BINTI RAHMAN" }), NOW).reasons,
+    ["id_differs", "name_differs"],
   );
   // A passport: its number is the document number.
   assertEquals(
