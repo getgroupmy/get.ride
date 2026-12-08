@@ -1,33 +1,32 @@
 -- ============================================================================
--- 0512: an admin approves each AI profile picture before anyone sees it.
+-- 0512: admins review the AI profile pictures in use, and decline the wrong ones.
 --
--- The face-match score alone can't tell a fair likeness from "the same
--- person, made younger and given a beard": the pictures in use scored 83% to
--- about 93%, and a clearly different face passed at 86%. So:
+-- The face-match score alone can't tell a fair likeness from a different
+-- face: the pictures in use scored 83% to about 93%, and a clearly different
+-- face passed at 86%. So a person looks at each one:
 --
 --   * A picture that passes the face check (still 80% or more, get_image.ts
---     MIN_FACE_SCORE; below that it is turned down as before) waits for an
---     admin: profile_portraits.review = 'pending'. Nobody sees it until then:
---     the person keeps the photo they have (their real photo, or the AI
---     picture an admin approved before).
---   * admin_profile_portrait_review(id, approve): Approve makes it the picture
---     everyone sees; Keep real photo leaves things as they are.
+--     MIN_FACE_SCORE) is shown at once, as before, and is listed for review:
+--     profile_portraits.review = 'pending'.
+--   * admin_profile_portrait_review(id, approve): Approve marks it checked.
+--     Decline takes it off the profile, so everyone sees the real eKYC photo,
+--     and asks GET.image for a new picture straight away; that one is shown
+--     once it passes the face check and is listed for review in turn.
 --   * admin_profile_portrait_use_real(user): takes the AI picture off a
---     profile, so everyone sees the real photo again.
---   * admin_profile_portrait_reviews(): the pictures waiting, oldest first.
---   * Every AI picture in use now goes back to the real photo and waits for
---     review, so none stays visible unchecked.
+--     profile without asking for a new one.
+--   * admin_profile_portrait_reviews(): the pictures not yet reviewed, oldest first.
+--   * Every AI picture in use now is listed for review; it stays shown.
 -- Each decision is logged in admin_audit_log.
 -- ============================================================================
 
 alter table public.profile_portraits add column if not exists review text
-  check (review is null or review in ('pending', 'approved', 'kept_real'));
+  check (review is null or review in ('pending', 'approved', 'declined', 'replaced'));
 alter table public.profile_portraits add column if not exists reviewed_by uuid;
 alter table public.profile_portraits add column if not exists reviewed_at timestamptz;
 create index if not exists profile_portraits_review_idx on public.profile_portraits (finished_at)
   where review = 'pending';
 
--- ---- A passed picture waits for an admin ---------------------------------------------------------
+-- ---- A passed picture is shown and listed for review ---------------------------------------------
 create or replace function public.profile_portrait_finish(p_id uuid, p_state text, p_result_url text,
                                                           p_score numeric, p_detail text)
 returns jsonb
@@ -46,7 +45,15 @@ begin
     return jsonb_build_object('done', false);
   end if;
   if p_state = 'applied' and nullif(btrim(coalesce(p_result_url, '')), '') is not null then
-    -- Not shown yet: an admin approves it first (0512).
+    update public.profiles
+       set ai_edited_portrait = p_result_url, ai_edited_portrait_at = now(), updated_at = now()
+     where id = r.user_id;
+    update public.partners set ai_edited_portrait = p_result_url, updated_at = now()
+     where auth_user_id = r.user_id;
+    -- An older picture still to review is no longer shown: nothing to decide.
+    update public.profile_portraits set review = 'replaced'
+     where user_id = r.user_id and review = 'pending' and id <> r.id;
+    -- Shown at once, and listed for an admin to review (0512).
     update public.profile_portraits
        set status = 'done', result_url = p_result_url, face_score = p_score, error = null,
            claimed_until = null, finished_at = now(), review = 'pending'
@@ -90,6 +97,9 @@ set search_path = ''
 as $$
 declare
   r public.profile_portraits;
+  v_shown boolean;
+  v_new jsonb;
+  v_why text;
 begin
   if not public.caller_is_admin() then
     raise exception 'not_authorized' using errcode = '42501';
@@ -97,34 +107,38 @@ begin
   select * into r from public.profile_portraits where id = p_id for update;
   if r.id is null or r.status <> 'done' or r.review is distinct from 'pending'
      or nullif(btrim(coalesce(r.result_url, '')), '') is null then
-    raise exception 'PORTRAIT_NOT_PENDING' using errcode = 'P0001', hint = 'This picture has already been decided.';
-  end if;
-  if p_approve and exists (select 1 from public.profile_portraits x
-                            where x.user_id = r.user_id and x.status = 'done' and x.id <> r.id
-                              and x.finished_at > r.finished_at) then
-    raise exception 'PORTRAIT_STALE' using errcode = 'P0001',
-      hint = 'A newer picture was made for this person. Decide on that one instead.';
-  end if;
-
-  if p_approve then
-    update public.profiles
-       set ai_edited_portrait = r.result_url, ai_edited_portrait_at = now(), updated_at = now()
-     where id = r.user_id;
-    update public.partners set ai_edited_portrait = r.result_url, updated_at = now()
-     where auth_user_id = r.user_id;
-    -- Older pictures still waiting are no longer needed.
-    update public.profile_portraits
-       set review = 'kept_real', reviewed_by = auth.uid(), reviewed_at = now()
-     where user_id = r.user_id and review = 'pending' and id <> r.id;
+    raise exception 'PORTRAIT_NOT_PENDING' using errcode = 'P0001', hint = 'This picture has already been reviewed.';
   end if;
   update public.profile_portraits
-     set review = case when p_approve then 'approved' else 'kept_real' end,
+     set review = case when p_approve then 'approved' else 'declined' end,
          reviewed_by = auth.uid(), reviewed_at = now()
    where id = r.id;
+
+  if not p_approve then
+    select coalesce(p.ai_edited_portrait = r.result_url, false) into v_shown
+      from public.profiles p where p.id = r.user_id;
+    if v_shown then
+      -- Everyone sees the real eKYC photo until the new picture passes.
+      update public.profiles
+         set ai_edited_portrait = null, ai_edited_portrait_at = null, updated_at = now()
+       where id = r.user_id;
+      update public.partners set ai_edited_portrait = null, updated_at = now()
+       where auth_user_id = r.user_id and ai_edited_portrait = r.result_url;
+    end if;
+    -- And a new picture is asked for (GET.image hears the last one wasn't kept).
+    begin
+      v_new := public.profile_portrait_request(r.user_id, null, true);
+    exception when others then
+      v_why := sqlerrm;  -- one is already being made, or there is no photo to make it from
+    end;
+  end if;
+
   insert into public.admin_audit_log (actor_id, action, target_profile_id, detail)
-  values (auth.uid(), case when p_approve then 'portrait.approved' else 'portrait.kept_real' end, r.user_id,
-          jsonb_build_object('portrait', r.id, 'face_score', r.face_score));
-  return jsonb_build_object('ok', true, 'approved', p_approve);
+  values (auth.uid(), case when p_approve then 'portrait.approved' else 'portrait.declined' end, r.user_id,
+          jsonb_build_object('portrait', r.id, 'face_score', r.face_score, 'new_request', v_new ->> 'id',
+                             'not_requested', v_why));
+  return jsonb_build_object('ok', true, 'approved', p_approve,
+                            'new_request', v_new ->> 'id', 'not_requested', v_why);
 end;
 $$;
 revoke execute on function public.admin_profile_portrait_review(uuid, boolean) from public, anon;
@@ -147,8 +161,8 @@ begin
   update public.partners set ai_edited_portrait = null, updated_at = now()
    where auth_user_id = p_user and ai_edited_portrait is not null;
   update public.profile_portraits
-     set review = 'kept_real', reviewed_by = auth.uid(), reviewed_at = now()
-   where user_id = p_user and status = 'done' and review in ('pending', 'approved');
+     set review = 'declined', reviewed_by = auth.uid(), reviewed_at = now()
+   where user_id = p_user and status = 'done' and review = 'pending';
   insert into public.admin_audit_log (actor_id, action, target_profile_id, detail)
   values (auth.uid(), 'portrait.use_real', p_user, '{}'::jsonb);
   return jsonb_build_object('ok', true);
@@ -157,7 +171,7 @@ $$;
 revoke execute on function public.admin_profile_portrait_use_real(uuid) from public, anon;
 grant execute on function public.admin_profile_portrait_use_real(uuid) to authenticated;
 
--- ---- The pictures waiting ---------------------------------------------------------------------------
+-- ---- The pictures not yet reviewed ---------------------------------------------------------------------------
 create or replace function public.admin_profile_portrait_reviews()
 returns jsonb
 language plpgsql
@@ -173,7 +187,7 @@ begin
     select jsonb_agg(jsonb_build_object(
              'id', x.id, 'user_id', x.user_id, 'name', p.name, 'kind', x.kind, 'comment', x.comment,
              'by_admin', x.by_admin, 'real', x.source_url, 'picture', x.result_url,
-             'current', nullif(p.ai_edited_portrait, ''), 'face_score', x.face_score,
+             'shown', coalesce(p.ai_edited_portrait = x.result_url, false), 'face_score', x.face_score,
              'finished_at', x.finished_at)
            order by x.finished_at)
       from public.profile_portraits x
@@ -265,28 +279,15 @@ $$;
 revoke execute on function public.my_profile_portrait() from public, anon;
 grant execute on function public.my_profile_portrait() to authenticated;
 
--- ---- Every picture in use goes back to the real photo and waits for review ----------------------------
+-- ---- Every picture in use now is listed for review (it stays shown) -----------------------------------
 with shown as (
   select p.id as user_id, p.ai_edited_portrait as url
     from public.profiles p
    where nullif(btrim(coalesce(p.ai_edited_portrait, '')), '') is not null
-), marked as (
-  update public.profile_portraits x
-     set review = 'pending'
-    from shown s
-   where x.user_id = s.user_id and x.status = 'done' and x.result_url = s.url and x.review is null
-  returning x.user_id
-), logged as (
-  insert into public.admin_audit_log (actor_id, action, target_profile_id, detail)
-  select null, 'portrait.review_reset', s.user_id, jsonb_build_object('reason', '0512')
-    from shown s
-  returning 1
 )
-select (select count(*) from shown) as shown, (select count(*) from marked) as marked, (select count(*) from logged) as logged;
-
-update public.partners set ai_edited_portrait = null, updated_at = now()
- where ai_edited_portrait is not null;
-update public.profiles set ai_edited_portrait = null, ai_edited_portrait_at = null, updated_at = now()
- where ai_edited_portrait is not null;
+update public.profile_portraits x
+   set review = 'pending'
+  from shown s
+ where x.user_id = s.user_id and x.status = 'done' and x.result_url = s.url and x.review is null;
 
 notify pgrst, 'reload schema';

@@ -79,7 +79,7 @@ class PortraitState {
   final String? kind;
   final String? comment;
 
-  /// An admin's decision on the newest picture (0512): pending, approved or kept_real.
+  /// An admin's review of the newest picture (0512): pending, approved, declined or replaced.
   final String? review;
 
   /// When the person may ask again (null: now).
@@ -96,12 +96,6 @@ class PortraitState {
   String? note(DateTime now) {
     if (!on || !ready) return null;
     if (making) return 'Your new picture is being made. It shows here when it is ready.';
-    if (status == 'done' && review == 'pending') {
-      return 'Your new picture is being checked. It shows here once it is approved.';
-    }
-    if (status == 'done' && review == 'kept_real') {
-      return "Your new picture wasn't used, so your picture stays the same.";
-    }
     if (status == 'rejected_face' && kind == 'regenerate') {
       return "The new picture didn't keep your face as it is, so your picture stays the same.";
     }
@@ -232,7 +226,10 @@ class AdminPortrait {
   String? get statusText {
     if (!on) return 'AI pictures are switched off in Settings.';
     if (making) return portraitStatusLabel(lastStatus);
-    if (pending != null) return 'A new picture is waiting for your decision below. Nobody sees it until you approve it.';
+    if (pending != null && picture == pending!.picture) {
+      return 'This picture is shown but not reviewed yet. Decline it below if it is not the same person: '
+          'the real photo shows again and a new picture is made.';
+    }
     if (picture != null) return null;
     if (lastStatus == 'done') return 'Everyone sees the real photo. You can make a new AI picture below.';
     if (!hasEkycSource && fallback != null) {
@@ -260,9 +257,10 @@ String portraitStatusLabel(String? status, [String? review]) => switch (status) 
   'queued' => 'Waiting to be sent',
   'sent' => 'Being made at GET.image',
   'done' => switch (review) {
-    'pending' => 'Waiting for an admin',
-    'approved' => 'Approved',
-    'kept_real' => 'Not used: real photo kept',
+    'pending' => 'In use, not reviewed',
+    'approved' => 'In use, approved',
+    'declined' => 'Declined by an admin',
+    'replaced' => 'Replaced by a newer picture',
     _ => 'Made',
   },
   'rejected_face' => 'Turned down: not the same face',
@@ -271,7 +269,7 @@ String portraitStatusLabel(String? status, [String? review]) => switch (status) 
   _ => status ?? '—',
 };
 
-/// A picture that passed the face check and waits for an admin's decision
+/// A picture that passed the face check and is not reviewed yet
 /// (admin_profile_portrait_reviews, 0512).
 class PortraitReview {
   const PortraitReview({
@@ -280,7 +278,7 @@ class PortraitReview {
     this.name,
     this.real,
     required this.picture,
-    this.current,
+    this.shown = true,
     this.faceScore,
     this.kind,
     this.comment,
@@ -294,7 +292,7 @@ class PortraitReview {
       name: s(j['name']),
       real: s(j['real']),
       picture: s(j['picture']) ?? '',
-      current: s(j['current']),
+      shown: j['shown'] != false,
       faceScore: j['face_score'] is num ? (j['face_score'] as num).toDouble() : double.tryParse('${j['face_score']}'),
       kind: s(j['kind']),
       comment: s(j['comment']),
@@ -311,8 +309,8 @@ class PortraitReview {
   /// The new AI picture.
   final String picture;
 
-  /// The AI picture shown now, when a regenerate is waiting.
-  final String? current;
+  /// The picture is the one everyone sees now.
+  final bool shown;
   final double? faceScore;
   final String? kind;
   final String? comment;

@@ -88,11 +88,12 @@ select public.profile_portrait_sent(
 select pg_temp.check((select public.profile_portrait_finish(b.id, 'applied', 'https://x/avatars/a1/ai.png', 92, null)
                              ->> 'consent_version' like 'signup-terms:%'
                         from public.profile_portrait_by_job('job0493two') b), 'applied, with the terms as consent');
--- 0512: nobody sees it until an admin approves it.
-select pg_temp.check((select ai_edited_portrait is null from public.profiles
-                       where id = '00000000-0000-0000-0000-0000000493a1'), 'not shown before review');
+select pg_temp.check((select ai_edited_portrait = 'https://x/avatars/a1/ai.png' and avatar_url = 'https://x/avatars/a1/real.jpg'
+                        from public.profiles where id = '00000000-0000-0000-0000-0000000493a1'),
+                     'the AI picture is shown at once, the real photo kept');
+-- 0512: and listed for an admin to review.
 select pg_temp.check((select review = 'pending' and status = 'done' from public.profile_portraits
-                       where user_id = '00000000-0000-0000-0000-0000000493a1'), 'waiting for an admin');
+                       where user_id = '00000000-0000-0000-0000-0000000493a1'), 'listed for review');
 insert into public.profiles (id, name) values ('00000000-0000-0000-0000-0000000493a9', 'TEST ADMIN')
 on conflict (id) do update set name = excluded.name;
 insert into public.admin_access (profile_id, page, access_level) values
@@ -102,13 +103,17 @@ select set_config('t0493.pid', (select id::text from public.profile_portraits
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000493a9');
 select pg_temp.check((select count(*) >= 1 from jsonb_array_elements(public.admin_profile_portrait_reviews()) x
-                       where x ->> 'user_id' = '00000000-0000-0000-0000-0000000493a1'), 'in the review list');
+                       where x ->> 'user_id' = '00000000-0000-0000-0000-0000000493a1' and (x ->> 'shown')::boolean),
+                     'in the review list, shown');
 select public.admin_profile_portrait_review(current_setting('t0493.pid')::uuid, true);
+select pg_temp.check(pg_temp.raises($q$select public.admin_profile_portrait_review(current_setting('t0493.pid')::uuid, false)$q$,
+                                    'PORTRAIT_NOT_PENDING'), 'reviewed once');
 reset role;
 select pg_temp.as_user(null);
-select pg_temp.check((select ai_edited_portrait = 'https://x/avatars/a1/ai.png' and avatar_url = 'https://x/avatars/a1/real.jpg'
-                        from public.profiles where id = '00000000-0000-0000-0000-0000000493a1'),
-                     'approved: the AI picture is shown, the real photo kept');
+select pg_temp.check((select review = 'approved' from public.profile_portraits where id = current_setting('t0493.pid')::uuid)
+                     and (select ai_edited_portrait = 'https://x/avatars/a1/ai.png' from public.profiles
+                           where id = '00000000-0000-0000-0000-0000000493a1'),
+                     'approved: still shown');
 select pg_temp.check((select ai_edited_portrait = 'https://x/avatars/a1/ai.png' from public.partners
                        where id = '00000000-0000-0000-0000-0000000493b1'), 'on the partner too');
 select pg_temp.check((select public.my_ride_driver_card(p) ->> 'avatar_url' = 'https://x/avatars/a1/ai.png'
@@ -157,6 +162,26 @@ values ('00000000-0000-0000-0000-0000000493a2', 'id', 'rider_gate', 'https://x/I
         'ver_0493bbbb', 'Rejected');
 select pg_temp.check((select status = 'cancelled' from public.profile_portraits
                        where user_id = '00000000-0000-0000-0000-0000000493a2'), 'rejected: never sent');
+
+-- 0512: a declined picture comes off at once and a new one is asked for.
+update public.profile_portraits set result_url = 'https://x/avatars/a1/ai.png', review = 'pending'
+ where user_id = '00000000-0000-0000-0000-0000000493a1' and kind = 'regenerate';
+select set_config('t0493.pid', (select id::text from public.profile_portraits
+                                  where user_id = '00000000-0000-0000-0000-0000000493a1' and kind = 'regenerate'), true);
+set local role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000493a9');
+select pg_temp.check((public.admin_profile_portrait_review(current_setting('t0493.pid')::uuid, false) ->> 'new_request') is not null,
+                     'decline asks for a new picture');
+reset role;
+select pg_temp.as_user(null);
+select pg_temp.check((select ai_edited_portrait is null from public.profiles
+                       where id = '00000000-0000-0000-0000-0000000493a1'), 'declined: the real photo shows');
+select pg_temp.check((select count(*) = 1 from public.profile_portraits
+                       where user_id = '00000000-0000-0000-0000-0000000493a1' and by_admin and status = 'queued'
+                         and reference_url is null), 'a new picture is queued, with nothing to copy from');
+select pg_temp.check((select count(*) = 1 from public.admin_audit_log
+                       where action = 'portrait.declined' and target_profile_id = '00000000-0000-0000-0000-0000000493a1'),
+                     'the decline is logged');
 
 -- A finally deleted account: the picture goes, and the study photos are erased at GET.image too.
 update public.profiles set final_deleted_at = now() where id = '00000000-0000-0000-0000-0000000493a1';

@@ -1,7 +1,8 @@
 // Admin › Settings › GET.eKYC › Review AI pictures (migration 0512): every AI
-// profile picture that passed the face check waits here until an admin
-// approves it. The face score can't tell a fair likeness from a different
-// face, so nobody sees a picture an admin hasn't looked at.
+// profile picture that passed the face check is shown at once and listed here
+// until an admin reviews it. The face score can't tell a fair likeness from a
+// different face, so an admin looks: Decline puts the real eKYC photo back
+// and asks for a new picture.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -54,17 +55,17 @@ class PortraitPhoto extends StatelessWidget {
   }
 }
 
-/// Approve or keep the real photo; refreshes what shows. The server's refusal
+/// Approve, or decline (real photo back, a new picture asked for); refreshes what shows. The server's refusal
 /// (already decided, a newer picture) is said in its own words.
 Future<void> decidePortrait(BuildContext context, WidgetRef ref, PortraitReview r, {required bool approve}) async {
   try {
-    await ref.read(portraitRepositoryProvider).adminReview(r.id, approve: approve);
+    final res = await ref.read(portraitRepositoryProvider).adminReview(r.id, approve: approve);
     ref.invalidate(adminPortraitReviewsProvider);
     if (r.userId != null) ref.invalidate(adminPortraitProvider(r.userId!));
     if (context.mounted) {
       showInfo(
         context,
-        approve ? 'Approved: everyone now sees this picture.' : 'Not used: the photo everyone sees stays as it was.',
+        approve ? 'Approved. This picture stays in use.' : portraitDeclinedText(res),
       );
     }
   } catch (e) {
@@ -78,8 +79,13 @@ Future<void> decidePortrait(BuildContext context, WidgetRef ref, PortraitReview 
   }
 }
 
+/// What a decline did, from the server's answer.
+String portraitDeclinedText(Map<String, dynamic>? res) => res?['new_request'] != null
+    ? 'Declined. Everyone sees the real photo, and a new picture is being made. It shows once it passes the face check.'
+    : 'Declined. Everyone sees the real photo. A new picture could not be asked for now; use Make a new picture on the person.';
+
 /// The new picture beside the real photo (and the one shown now, for a new
-/// picture of someone who has one), with Approve and Keep real photo.
+/// picture of someone who has one), with Approve and Decline.
 class PortraitReviewCard extends ConsumerWidget {
   const PortraitReviewCard({super.key, required this.review, this.showName = true, this.canEdit = true});
 
@@ -107,13 +113,12 @@ class PortraitReviewCard extends ConsumerWidget {
           const SizedBox(height: 8),
           Wrap(spacing: 16, runSpacing: 12, children: [
             PortraitPhoto(label: 'Real photo', url: r.real),
-            PortraitPhoto(label: 'New AI picture', url: r.picture),
-            if (r.current != null) PortraitPhoto(label: 'Shown now', url: r.current),
+            PortraitPhoto(label: r.shown ? 'AI picture (shown)' : 'AI picture', url: r.picture),
           ]),
           const SizedBox(height: 8),
           Text(
             'Approve only if it is clearly the same person: same face, age, skin tone and hair, '
-            'with nothing added (a beard, glasses, marks).',
+            'with nothing added (a beard, glasses, marks). Decline puts the real photo back and makes a new picture.',
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           if (canEdit) ...[
@@ -126,10 +131,10 @@ class PortraitReviewCard extends ConsumerWidget {
                 child: const Text('Approve'),
               ),
               BusyButton.tonal(
-                key: ValueKey('portrait-keep-real-${r.id}'),
+                key: ValueKey('portrait-decline-${r.id}'),
                 onPressed: () => decidePortrait(context, ref, r, approve: false),
                 icon: const Icon(Icons.close),
-                child: const Text('Keep real photo'),
+                child: const Text('Decline'),
               ),
             ]),
           ],
@@ -155,7 +160,7 @@ class PortraitReviewsScreen extends ConsumerWidget {
                 key: ValueKey('portrait-reviews-empty'),
                 child: Padding(
                   padding: EdgeInsets.all(24),
-                  child: Text('No pictures are waiting. New ones show here once they pass the face check.'),
+                  child: Text('Every AI picture has been reviewed. New ones show here once they pass the face check.'),
                 ),
               )
             : ListView(

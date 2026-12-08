@@ -56,7 +56,7 @@ class AdminPortraitSection extends ConsumerWidget {
           Text('AI profile picture', style: t.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(
-            'Everyone sees the AI picture once an admin approves it; until then, the real photo. '
+            'Everyone sees the AI picture once it passes the face check; an admin can decline it below. '
             'The real photo stays for KYC and review.',
             style: t.textTheme.bodySmall,
           ),
@@ -134,7 +134,7 @@ class AdminPortraitSection extends ConsumerWidget {
     try {
       await ref.read(portraitRepositoryProvider).adminMake(userId);
       ref.invalidate(adminPortraitProvider(userId));
-      if (context.mounted) showInfo(context, 'The picture is being made. It waits here for your approval when it is ready.');
+      if (context.mounted) showInfo(context, 'The picture is being made. It shows once it passes the face check, and is listed for review.');
     } catch (e) {
       if (!context.mounted) return;
       // The server's refusals (0496) carry the admin's reason in the hint.
@@ -217,7 +217,7 @@ class AdminPortraitSection extends ConsumerWidget {
     try {
       await ref.read(portraitRepositoryProvider).adminRegenerate(userId, text);
       ref.invalidate(adminPortraitProvider(userId));
-      if (context.mounted) showInfo(context, 'A new picture is being made. It waits here for your approval when it is ready.');
+      if (context.mounted) showInfo(context, 'A new picture is being made. It shows once it passes the face check, and is listed for review.');
     } catch (e) {
       if (!context.mounted) return;
       final msg = portraitErrorText(e, DateTime.now().toUtc());
