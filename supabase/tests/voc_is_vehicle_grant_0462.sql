@@ -100,11 +100,13 @@ select pg_temp.check(not exists (select 1 from public.partner_rule_overrides
                                   where partner_id = '00000000-0000-0000-0000-0000000462f1'),
   'no override was recorded');
 
--- 4. A rejected grant line files nothing ----------------------------------------------------------
+-- 4. A rejected grant line leaves no VOC waiting or approved -------------------------------------
+-- (0509 files the grant as a waiting VOC when it is saved; rejecting the line rejects it.)
 insert into public.partner_review_items (partner_id, item_key, item_group, label, state, note) values
   ('00000000-0000-0000-0000-0000000462f2', 'vehicle.grant', 'vehicle', 'VOC / Vehicle grant', 'rejected', 'Blurry');
 select pg_temp.check(not exists (select 1 from public.vehicle_documents
-                                  where vehicle_id = '00000000-0000-0000-0000-0000000462c2'),
+                                  where vehicle_id = '00000000-0000-0000-0000-0000000462c2'
+                                    and status is distinct from 'Rejected'),
   'a rejected grant is not filed as the VOC');
 select pg_temp.check(public.vehicle_voc_state('00000000-0000-0000-0000-0000000462c2') = 'present',
   'and the VOC is still only present');
