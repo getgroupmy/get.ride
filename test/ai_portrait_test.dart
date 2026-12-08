@@ -5,6 +5,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/admin/screens/dispatch/ai_portrait_backfill.dart';
+import 'package:get_ride/src/admin/screens/people/portrait_reviews_screen.dart';
 import 'package:get_ride/src/admin/screens/people/portrait_section.dart';
 import 'package:get_ride/src/core/ai_portrait.dart';
 import 'package:get_ride/src/data/models.dart';
@@ -128,7 +129,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('admin-portrait-real')), findsOneWidget);
     expect(find.byKey(const ValueKey('admin-portrait-ai')), findsOneWidget);
-    expect(find.text('In use'), findsOneWidget);
+    expect(find.text('Made'), findsOneWidget);
     expect(find.text('Turned down: not the same face'), findsOneWidget);
     expect(find.textContaining('“lighter shirt”'), findsOneWidget);
     expect(find.byKey(const ValueKey('admin-portrait-regenerate')), findsOneWidget);
@@ -260,6 +261,64 @@ void main() {
     expect(repo.runs, 1);
     expect(find.textContaining('4 pictures are queued'), findsOneWidget);
   });
+
+  test('a finished picture is shown and listed for review; decline says what happens next', () {
+    final r = PortraitReview.fromJson({
+      'id': 'r1', 'user_id': 'u1', 'name': 'Test Person', 'kind': 'regenerate', 'comment': 'blue shirt',
+      'real': 'https://x.test/real.jpg', 'picture': 'https://x.test/ai.png', 'shown': true, 'face_score': 86,
+    });
+    expect(r.id, 'r1');
+    expect(r.userId, 'u1');
+    expect(r.picture, 'https://x.test/ai.png');
+    expect(r.shown, isTrue);
+    expect(r.scoreText, isNotNull);
+    expect(portraitStatusLabel('done', 'pending'), 'In use, not reviewed');
+    expect(portraitStatusLabel('done', 'approved'), 'In use, approved');
+    expect(portraitStatusLabel('done', 'declined'), 'Declined by an admin');
+    expect(portraitStatusLabel('done', 'replaced'), 'Replaced by a newer picture');
+    expect(portraitDeclinedText({'new_request': 'n1'}), contains('a new picture is being made'));
+    expect(portraitDeclinedText({'new_request': null, 'not_requested': 'PORTRAIT_BUSY'}), contains('could not be asked for'));
+    expect(portraitStatusLabel('done'), 'Made');
+  });
+
+  testWidgets('the review card has Approve and Decline', (tester) async {
+    final r = PortraitReview.fromJson({
+      'id': 'r1', 'user_id': 'u1', 'name': 'Test Person', 'kind': 'first',
+      'real': 'https://x.test/real.jpg', 'picture': 'https://x.test/ai.png', 'face_score': 90,
+    });
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(home: Scaffold(body: SingleChildScrollView(child: PortraitReviewCard(review: r)))),
+    ));
+    await tester.pump();
+    expect(find.text('Test Person'), findsOneWidget);
+    expect(find.text('Real photo'), findsOneWidget);
+    expect(find.text('AI picture (shown)'), findsOneWidget);
+    expect(find.byKey(const ValueKey('portrait-approve-r1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('portrait-decline-r1')), findsOneWidget);
+  });
+
+  testWidgets('a shown picture not yet reviewed is on the admin section, with Decline and Use real photo', (tester) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        adminPortraitProvider('u1').overrideWith((ref) async => AdminPortrait.fromJson({
+          'real': 'https://x.test/real.jpg',
+          'source': 'https://x.test/real.jpg',
+          'picture': 'https://x.test/ai.png',
+          'pending': {'id': 'r9', 'user_id': 'u1', 'real': 'https://x.test/real.jpg', 'picture': 'https://x.test/ai.png', 'face_score': 88, 'kind': 'first'},
+          'requests': [
+            {'kind': 'first', 'status': 'done', 'review': 'pending', 'face_score': 88, 'created_at': '2026-12-07T09:00:00Z'},
+          ],
+        })),
+      ],
+      child: const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AdminPortraitSection(userId: 'u1')))),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('portrait-approve-r9')), findsOneWidget);
+    expect(find.byKey(const ValueKey('portrait-decline-r9')), findsOneWidget);
+    expect(find.text('In use, not reviewed'), findsOneWidget);
+    expect(find.textContaining('shown but not reviewed yet'), findsOneWidget);
+    expect(find.byKey(const ValueKey('admin-portrait-use-real')), findsOneWidget);
+  });
 }
 
 class _FakeBackfillRepo implements PortraitRepository {
@@ -277,4 +336,5 @@ class _FakeBackfillRepo implements PortraitRepository {
 
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+
 }

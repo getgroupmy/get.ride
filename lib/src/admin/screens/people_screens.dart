@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/account_deletion.dart';
+import '../../core/ai_portrait.dart' show shownPhotoOf;
 import '../../core/auth_utils.dart' show capitaliseName;
 import '../../core/partner_registration.dart' show closerLookReasonText;
 import '../../core/partner_status.dart';
@@ -466,7 +467,7 @@ class AdminUsersScreen extends ConsumerWidget {
       title: (u['name'] as String?)?.isNotEmpty == true ? u['name'] as String : 'User',
       builder: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          _avatar(u['avatar_url'] ?? u['profile_image']),
+          _avatar(shownPhotoOf(u)),
           const SizedBox(width: 12),
           StatusChip(userStatus(u), label: userFilters[userStatus(u)]),
         ]),
@@ -535,7 +536,7 @@ class AdminUsersScreen extends ConsumerWidget {
         onOpen: (u) => _open(context, ref, u),
         tile: (u) => _RecordCard(
           id: '${u['id']}',
-          leading: _avatar(u['avatar_url'] ?? u['profile_image']),
+          leading: _avatar(shownPhotoOf(u)),
           title: (u['name'] as String?)?.isNotEmpty == true ? u['name'] as String : '(no name)',
           subtitle: [
             u['phone'] ?? u['deleted_phone'],
@@ -657,7 +658,7 @@ class AdminPartnersScreen extends ConsumerWidget {
       title: title.isEmpty ? 'Vehicle' : title,
       builder: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          _avatar(p['avatar_url'] ?? p['image_front']),
+          _avatar(shownPhotoOf(p, fallback: p['image_front'])),
           const SizedBox(width: 12),
           // In the list filters' words, not the stored slugs.
           StatusChip(
@@ -823,7 +824,7 @@ class AdminPartnersScreen extends ConsumerWidget {
             : null,
         tile: (p) => _RecordCard(
           id: '${p['id']}',
-          leading: _avatar(p['avatar_url'] ?? p['image_front']),
+          leading: _avatar(shownPhotoOf(p, fallback: p['image_front'])),
           title: vehicles ? _vehicleTitle(p) : ((p['name'] as String?) ?? '(no name)'),
           subtitle: vehicles
               ? [p['owner_name'], p['display_id']].whereType<String>().join(' · ')

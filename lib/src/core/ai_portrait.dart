@@ -47,6 +47,7 @@ class PortraitState {
     this.status,
     this.kind,
     this.comment,
+    this.review,
     this.nextAllowedAt,
   });
 
@@ -60,6 +61,7 @@ class PortraitState {
       status: s(j['status']),
       kind: s(j['kind']),
       comment: s(j['comment']),
+      review: s(j['review']),
       nextAllowedAt: DateTime.tryParse(s(j['next_allowed_at']) ?? '')?.toUtc(),
     );
   }
@@ -76,6 +78,9 @@ class PortraitState {
   final String? status;
   final String? kind;
   final String? comment;
+
+  /// An admin's review of the newest picture (0512): pending, approved, declined or replaced.
+  final String? review;
 
   /// When the person may ask again (null: now).
   final DateTime? nextAllowedAt;
@@ -146,6 +151,7 @@ class AdminPortrait {
     this.fallback,
     this.fallbackFrom,
     this.picture,
+    this.pending,
     this.requests = const [],
   });
 
@@ -161,6 +167,7 @@ class AdminPortrait {
       fallback: s(j['fallback']),
       fallbackFrom: s(j['fallback_from']),
       picture: s(j['picture']),
+      pending: j['pending'] is Map ? PortraitReview.fromJson(Map<String, dynamic>.from(j['pending'] as Map)) : null,
       requests: [
         if (list is List)
           for (final r in list.whereType<Map>()) Map<String, dynamic>.from(r),
@@ -187,6 +194,9 @@ class AdminPortrait {
 
   /// The AI picture everyone sees.
   final String? picture;
+
+  /// A picture that passed the face check and waits for an admin (0512).
+  final PortraitReview? pending;
   final List<Map<String, dynamic>> requests;
 
   /// The newest request's status, or null when none was ever made.
@@ -204,7 +214,8 @@ class AdminPortrait {
 
   /// The admin can make the first picture: a photo to make it from, no
   /// picture and nothing being made (it was missed, or the last try didn't work).
-  bool get canMakeFirst => on && picture == null && adminCanMake && !making;
+  bool get canMakeFirst =>
+      on && picture == null && pending == null && lastStatus != 'done' && adminCanMake && !making;
 
   /// The photo the admin's picture is made from, in words.
   String get makeFromText => hasEkycSource
@@ -215,7 +226,12 @@ class AdminPortrait {
   String? get statusText {
     if (!on) return 'AI pictures are switched off in Settings.';
     if (making) return portraitStatusLabel(lastStatus);
+    if (pending != null && picture == pending!.picture) {
+      return 'This picture is shown but not reviewed yet. Decline it below if it is not the same person: '
+          'the real photo shows again and a new picture is made.';
+    }
     if (picture != null) return null;
+    if (lastStatus == 'done') return 'Everyone sees the real photo. You can make a new AI picture below.';
     if (!hasEkycSource && fallback != null) {
       final why = source == null
           ? 'This person has no eKYC portrait'
@@ -234,14 +250,81 @@ class AdminPortrait {
   }
 }
 
-/// A request's status in words, for the admin.
-String portraitStatusLabel(String? status) => switch (status) {
+/// A request's status in words, for the admin; [review] (0512) says what
+/// became of a finished picture.
+String portraitStatusLabel(String? status, [String? review]) => switch (status) {
   'held' => 'Waiting for the eKYC check',
   'queued' => 'Waiting to be sent',
   'sent' => 'Being made at GET.image',
-  'done' => 'In use',
+  'done' => switch (review) {
+    'pending' => 'In use, not reviewed',
+    'approved' => 'In use, approved',
+    'declined' => 'Declined by an admin',
+    'replaced' => 'Replaced by a newer picture',
+    _ => 'Made',
+  },
   'rejected_face' => 'Turned down: not the same face',
   'failed' => "Couldn't be made",
   'cancelled' => 'Cancelled',
   _ => status ?? '—',
 };
+
+/// A picture that passed the face check and is not reviewed yet
+/// (admin_profile_portrait_reviews, 0512).
+class PortraitReview {
+  const PortraitReview({
+    required this.id,
+    this.userId,
+    this.name,
+    this.real,
+    required this.picture,
+    this.shown = true,
+    this.faceScore,
+    this.kind,
+    this.comment,
+  });
+
+  factory PortraitReview.fromJson(Map<String, dynamic> j) {
+    String? s(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
+    return PortraitReview(
+      id: '${j['id']}',
+      userId: s(j['user_id']),
+      name: s(j['name']),
+      real: s(j['real']),
+      picture: s(j['picture']) ?? '',
+      shown: j['shown'] != false,
+      faceScore: j['face_score'] is num ? (j['face_score'] as num).toDouble() : double.tryParse('${j['face_score']}'),
+      kind: s(j['kind']),
+      comment: s(j['comment']),
+    );
+  }
+
+  final String id;
+  final String? userId;
+  final String? name;
+
+  /// The real photo the picture was made from.
+  final String? real;
+
+  /// The new AI picture.
+  final String picture;
+
+  /// The picture is the one everyone sees now.
+  final bool shown;
+  final double? faceScore;
+  final String? kind;
+  final String? comment;
+
+  /// "Face 88.0%", or null when there is no score.
+  String? get scoreText => faceScore == null ? null : 'Face ${faceScore!.toStringAsFixed(1)}%';
+}
+
+/// The photo everyone sees for a profile or partner row: the approved AI
+/// picture when there is one, else the real photo, else [fallback]. Screens
+/// that check identity (KYC, approvals, permits) use the real photo instead.
+String? shownPhotoOf(Map<String, dynamic>? row, {Object? fallback}) {
+  String? s(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
+  if (row == null) return s(fallback);
+  return s(row['ai_edited_portrait']) ?? s(row['avatar_url']) ?? s(row['profile_image']) ?? s(fallback);
+}
+

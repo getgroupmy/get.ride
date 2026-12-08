@@ -113,16 +113,17 @@ export function sniffType(b: Uint8Array): string {
   return "application/octet-stream";
 }
 
-/** POST /v1/jobs: the real portrait, and on a regenerate the current picture and the comment. */
+/** POST /v1/jobs: the real portrait, and on a regenerate the comment. Never the
+ * current AI picture as a reference: the model copied its face, so a wrong face
+ * came back on every regenerate. */
 export function submitCall(
   server: FaceServer,
-  input: { portrait: Uint8Array; reference?: Uint8Array | null; comment?: string | null; callbackUrl: string },
+  input: { portrait: Uint8Array; comment?: string | null; callbackUrl: string },
 ): ImageCall {
   const form = new FormData();
   form.set("preset", IMAGE_PRESET);
   form.set("callback_url", input.callbackUrl);
   form.set("image", file(input.portrait, "portrait"));
-  if (input.reference) form.set("reference", file(input.reference, "reference"));
   const comment = (input.comment ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
   if (comment) form.set("comment", comment);
   return { url: `${server.url}/v1/jobs`, method: "POST", headers: auth(server), body: form };

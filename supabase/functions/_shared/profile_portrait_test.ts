@@ -133,6 +133,7 @@ Deno.test("the run: only with the push secret; sends what is queued and delivers
   assertEquals(log, ["outbox o1 true", "outbox o2 true", "sent req2 job0123456789"]);
   const submit = calls.find((c) => c.url.endsWith("/v1/jobs"))!;
   assertEquals(submit.body!.get("comment"), "lighter shirt");
+  assertEquals(submit.body!.get("reference"), null, "the current picture is never sent: its face would be copied");
   assertEquals(submit.body!.get("callback_url"), "https://p.supabase.co/functions/v1/profile-portrait");
   assertEquals(calls[0].method, "DELETE");
 });

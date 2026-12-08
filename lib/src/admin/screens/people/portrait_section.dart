@@ -8,6 +8,7 @@ import '../../../widgets/busy.dart';
 import '../../../widgets/common.dart';
 import '../../../widgets/net_image.dart';
 import '../../../widgets/page_style_host.dart';
+import 'portrait_reviews_screen.dart';
 
 /// The admin's view of a person's AI profile picture (0493): the real photo
 /// beside the AI picture everyone sees, every request with its comment and
@@ -55,14 +56,20 @@ class AdminPortraitSection extends ConsumerWidget {
           Text('AI profile picture', style: t.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(
-            'Everyone sees the AI picture. The real photo stays for KYC and review.',
+            'Everyone sees the AI picture once it passes the face check; an admin can decline it below. '
+            'The real photo stays for KYC and review.',
             style: t.textTheme.bodySmall,
           ),
           const SizedBox(height: 12),
           Wrap(spacing: 16, runSpacing: 12, children: [
             photo('Real photo', v.source ?? v.real, const ValueKey('admin-portrait-real')),
-            photo('AI picture (shown)', v.picture, const ValueKey('admin-portrait-ai')),
+            photo(v.picture == null ? 'AI picture (none shown)' : 'AI picture (shown)', v.picture,
+                const ValueKey('admin-portrait-ai')),
           ]),
+          if (v.pending != null) ...[
+            const SizedBox(height: 12),
+            PortraitReviewCard(review: v.pending!, showName: false, canEdit: canEdit),
+          ],
           if (status != null) ...[
             const SizedBox(height: 8),
             Row(children: [
@@ -84,17 +91,23 @@ class AdminPortraitSection extends ConsumerWidget {
                 child: Text(v.hasEkycSource ? 'Make the picture' : 'Make the picture from ${v.makeFromText}'),
               ),
             ),
-          ] else if (canEdit && v.picture != null) ...[
+          ] else if (canEdit && (v.picture != null || v.lastStatus == 'done')) ...[
             const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: BusyButton.tonal(
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              BusyButton.tonal(
                 key: const ValueKey('admin-portrait-regenerate'),
                 onPressed: making || !v.adminCanMake ? null : () => _regenerate(context, ref),
                 icon: const Icon(Icons.auto_awesome_outlined),
                 child: Text(making ? 'A picture is being made' : 'Make a new picture'),
               ),
-            ),
+              if (v.picture != null)
+                BusyButton.outlined(
+                  key: const ValueKey('admin-portrait-use-real'),
+                  onPressed: () => _useReal(context, ref),
+                  icon: const Icon(Icons.undo),
+                  child: const Text('Use real photo'),
+                ),
+            ]),
           ],
           if (v.requests.isNotEmpty) ...[
             const SizedBox(height: 8),
@@ -103,7 +116,7 @@ class AdminPortraitSection extends ConsumerWidget {
                 dense: true,
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(r['kind'] == 'regenerate' ? Icons.refresh : Icons.verified_user_outlined),
-                title: Text(portraitStatusLabel(r['status'] as String?)),
+                title: Text(portraitStatusLabel(r['status'] as String?, r['review'] as String?)),
                 subtitle: Text([
                   if (r['kind'] == 'regenerate') (r['by_admin'] == true ? 'Admin' : 'Asked by the person'),
                   if ((r['comment'] as String?)?.isNotEmpty ?? false) '“${r['comment']}”',
@@ -121,7 +134,7 @@ class AdminPortraitSection extends ConsumerWidget {
     try {
       await ref.read(portraitRepositoryProvider).adminMake(userId);
       ref.invalidate(adminPortraitProvider(userId));
-      if (context.mounted) showInfo(context, 'The picture is being made. It shows here when it is ready.');
+      if (context.mounted) showInfo(context, 'The picture is being made. It shows once it passes the face check, and is listed for review.');
     } catch (e) {
       if (!context.mounted) return;
       // The server's refusals (0496) carry the admin's reason in the hint.
@@ -131,6 +144,36 @@ class AdminPortraitSection extends ConsumerWidget {
       } else {
         showError(context, e);
       }
+    }
+  }
+
+  Future<void> _useReal(BuildContext context, WidgetRef ref) async {
+    final ok = await showAppDialog<bool>(
+      id: 'admin.portrait-use-real',
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Use the real photo?'),
+        content: const Text(
+          'The AI picture is taken off this profile and everyone sees the real photo again. '
+          'You can make a new AI picture later.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          FilledButton(
+            key: const ValueKey('admin-portrait-use-real-confirm'),
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Use real photo'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    try {
+      await ref.read(portraitRepositoryProvider).adminUseReal(userId);
+      ref.invalidate(adminPortraitProvider(userId));
+      if (context.mounted) showInfo(context, 'Everyone now sees the real photo.');
+    } catch (e) {
+      if (context.mounted) showError(context, e);
     }
   }
 
@@ -174,7 +217,7 @@ class AdminPortraitSection extends ConsumerWidget {
     try {
       await ref.read(portraitRepositoryProvider).adminRegenerate(userId, text);
       ref.invalidate(adminPortraitProvider(userId));
-      if (context.mounted) showInfo(context, 'A new picture is being made. It replaces the current one when it is ready.');
+      if (context.mounted) showInfo(context, 'A new picture is being made. It shows once it passes the face check, and is listed for review.');
     } catch (e) {
       if (!context.mounted) return;
       final msg = portraitErrorText(e, DateTime.now().toUtc());

@@ -11,6 +11,7 @@ import '../../widgets/phone_card.dart';
 import 'people_data.dart';
 import 'people_logic.dart';
 import 'people_widgets.dart';
+import 'ekyc_photo_slot.dart';
 import 'portrait_section.dart';
 import '../../../widgets/in_app_page.dart';
 import '../../../widgets/net_image.dart';
@@ -21,6 +22,7 @@ import '../../../widgets/date_boxes.dart';
 import '../../../core/signin_checks.dart' show RejectChoice, faceMatchText;
 import '../../../core/id_review_compare.dart';
 import '../../../data/identity_repository.dart';
+import '../../../data/portrait_repository.dart';
 import '../../../widgets/id_auto_check_panel.dart';
 import '../../widgets/reject_reason.dart';
 import '../dispatch/dispatch_roles_card.dart';
@@ -169,17 +171,20 @@ class _UserEditFormState extends ConsumerState<_UserEditForm> {
             const SectionTitle('Profile Image'),
             Align(
               alignment: Alignment.centerLeft,
-              child: ImageSlot(
-                label: 'Photo',
-                url: (r['profile_image'] ?? r['avatar_url']) as String?,
-                pending: _profileFile,
-                width: 140,
-                enabled: canEdit,
-                onPick: () async {
-                  final f = await pickPeopleFile(context);
-                  if (f != null) setState(() => _profileFile = f);
-                },
-              ),
+              child: isEkycVerifiedPhoto(ref.watch(adminPortraitProvider('${r['id']}')).value, r['avatar_url'] as String?)
+                  // The approved eKYC selfie: view and download, never replace.
+                  ? EkycPhotoSlot(url: r['avatar_url'] as String, userId: '${r['id']}')
+                  : ImageSlot(
+                      label: 'Photo',
+                      url: (r['profile_image'] ?? r['avatar_url']) as String?,
+                      pending: _profileFile,
+                      width: 140,
+                      enabled: canEdit,
+                      onPick: () async {
+                        final f = await pickPeopleFile(context);
+                        if (f != null) setState(() => _profileFile = f);
+                      },
+                    ),
             ),
             AdminPortraitSection(userId: '${r['id']}', canEdit: canEdit),
             const SectionTitle('Personal'),
