@@ -143,13 +143,13 @@ insert into public.commission_service_rates (service_id, service_name, rate) val
 insert into public.partners (id, auth_user_id, name, phone, status, partner_types, service_countries, service_states,
                              rating, total_rides, make, model, plate) values
   ('00000000-0000-0000-0000-0000000307e1', '00000000-0000-0000-0000-0000000307b1', 'Driver Satu 307', '+60100030701',
-   'approved', '{eHailing}', '{Semenanjung 307}', '{Semenanjung 307|Kuala Lumpur 307}', 4.9, 312, 'Proton', 'X50', 'VKA 3071'),
+   'approved', '{eHailing}', '{Semenanjung 307}', '{Semenanjung 307|Kuala Lumpur 307}', 4.9, 312, 'Proton', 'X50', 'VKA3071'),
   ('00000000-0000-0000-0000-0000000307e2', '00000000-0000-0000-0000-0000000307b2', 'Driver Dua 307', '+60100030702',
    'approved', '{eHailing}', '{Semenanjung 307}', '{Semenanjung 307|Kuala Lumpur 307}', 4.5, 10, null, null, null),
   ('00000000-0000-0000-0000-0000000307e3', '00000000-0000-0000-0000-0000000307b3', 'Driver Tiga 307', '+60100030703',
    'approved', '{eHailing}', '{Semenanjung 307}', '{Semenanjung 307|Perak 307}', 4.7, 50, null, null, null),
   ('00000000-0000-0000-0000-0000000307e4', '00000000-0000-0000-0000-0000000307b4', 'Driver Empat 307', '+60100030704',
-   'approved', '{eHailing}', '{Semenanjung 307}', '{}', 4.8, 198, 'Honda', 'City', 'WQB 3074');
+   'approved', '{eHailing}', '{Semenanjung 307}', '{}', 4.8, 198, 'Honda', 'City', 'WQB3074');
 update public.partners set driving_since = current_date - interval '10 years'
  where id in ('00000000-0000-0000-0000-0000000307e1', '00000000-0000-0000-0000-0000000307e3',
               '00000000-0000-0000-0000-0000000307e4');
@@ -300,7 +300,7 @@ select pg_temp.check((select status = 'offered' from public.c2c_bookings where i
 select pg_temp.check(pg_temp.offer('00000000-0000-0000-0000-0000000307b1', 't1', 145, '15 minutes') = 'ok 1',
   'offering again');
 select pg_temp.check((select count(*) = 1 and min(price) = 145 and min(driver_name) = 'Driver Satu 307'
-                             and min(car) = 'Proton X50' and min(plate) = 'VKA 3071' and min(driver_trips) = 312
+                             and min(car) = 'Proton X50' and min(plate) = 'VKA3071' and min(driver_trips) = 312
                         from public.c2c_offers where booking_id = pg_temp.id('t1')),
   'offering again changes the one offer; the driver as the rider sees them');
 select pg_temp.check(pg_temp.offer('00000000-0000-0000-0000-0000000307b4', 't1', 150) = 'ok 1', 'a second driver offers');

@@ -46,10 +46,10 @@ insert into public.profiles (id, name, phone, app_version, app_platform) values
 on conflict (id) do update set name = excluded.name, phone = excluded.phone,
   app_version = excluded.app_version, app_platform = excluded.app_platform;
 insert into public.partners (auth_user_id, name, phone, status, partner_types, plate, vehicle, vehicle_type) values
-  ('00000000-0000-0000-0000-0000000331d1', 'Hafiz Contoh', '+60100331001', 'approved', '{"Gig Car 331"}', 'WXY 2481', 'Perodua Bezza', 'Sedan'),
-  ('00000000-0000-0000-0000-0000000331d2', 'Lee Sample', '+60100331002', 'approved', '{"Gig Car 331"}', 'VBC 7720', 'Toyota Innova', 'MPV'),
-  ('00000000-0000-0000-0000-0000000331d3', 'Tan Sample', '+60100331003', 'approved', '{"Gig Car 331"}', 'WRT 1189', 'Perodua Axia', 'Hatchback'),
-  ('00000000-0000-0000-0000-0000000331d4', 'Wong Sample', '+60100331004', 'approved', '{TEKSI}', 'WTT 4410', 'Proton Saga', 'Sedan');
+  ('00000000-0000-0000-0000-0000000331d1', 'Hafiz Contoh', '+60100331001', 'approved', '{"Gig Car 331"}', 'WXY2481', 'Perodua Bezza', 'Sedan'),
+  ('00000000-0000-0000-0000-0000000331d2', 'Lee Sample', '+60100331002', 'approved', '{"Gig Car 331"}', 'VBC7720', 'Toyota Innova', 'MPV'),
+  ('00000000-0000-0000-0000-0000000331d3', 'Tan Sample', '+60100331003', 'approved', '{"Gig Car 331"}', 'WRT1189', 'Perodua Axia', 'Hatchback'),
+  ('00000000-0000-0000-0000-0000000331d4', 'Wong Sample', '+60100331004', 'approved', '{TEKSI}', 'WTT4410', 'Proton Saga', 'Sedan');
 insert into public.driver_presence (profile_id, online, lat, lng, updated_at) values
   ('00000000-0000-0000-0000-0000000331d1', true, 3.11, 101.66, now()),
   ('00000000-0000-0000-0000-0000000331d2', true, 3.112, 101.662, now()),
@@ -293,7 +293,7 @@ select pg_temp.check(pg_temp.value_as(pg_temp.d(1), format('select public.mygig_
   pg_temp.id('ra1'))) like 'MYGIG_NOT_FOUND%', 'not on the driver''s phone when the way is a link');
 select pg_temp.j(null, format('select public.mygig_reassign_answer(null, %L, ''confirm'', true)::text',
   (select v->>'token' from t where k = 'r1')));
-select pg_temp.check((select partner_id = pg_temp.d(2) and status = 'accepted' and arrived_at is null and partner_plate = 'VBC 7720'
+select pg_temp.check((select partner_id = pg_temp.d(2) and status = 'accepted' and arrived_at is null and partner_plate = 'VBC7720'
                              and (mygig->>'reassignKept')::numeric = 12 from pg_temp.ride('r1')),
   'confirmed: the ride is Lee''s, coming to the pickup again');
 select pg_temp.check((select stage = 'done' and answered_via = 'link' and kept = 12

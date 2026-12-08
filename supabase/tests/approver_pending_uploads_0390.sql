@@ -26,7 +26,7 @@ on conflict (id) do update set name = excluded.name, phone = excluded.phone;
 
 insert into public.vehicle (id, auth_user_id, plate, make, model, color, status) values
   ('00000000-0000-0000-0000-0000039001f1', '00000000-0000-0000-0000-0000000390b1',
-   'WXY 3901', 'Testmake', 'Sedan', 'Blue', 'approved')
+   'WXY3901', 'Testmake', 'Sedan', 'Blue', 'approved')
 on conflict (id) do nothing;
 
 -- Able is a partner, so partner/driver documents are listed for them (0398).
@@ -77,7 +77,7 @@ select pg_temp.check(
            where e->>'member_id' = '00000000-0000-0000-0000-0000000390b1'
              and e->>'source' = 'vehicle'
              and e->>'doc_id' = '00000000-0000-0000-0000-0000039002d2'
-             and e->>'plate' = 'WXY 3901'),
+             and e->>'plate' = 'WXY3901'),
   'the covered member''s missing vehicle document is listed with its plate');
 
 -- A search that matches nobody returns an empty array (and still does not raise).

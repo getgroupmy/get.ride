@@ -253,7 +253,7 @@ on conflict do nothing;
 insert into public.partners (id, auth_user_id, name, phone, status, plate, vehicle, vehicle_type,
                              service_countries, service_states) values
   ('00000000-0000-0000-0000-0000000275e3', '00000000-0000-0000-0000-0000000275b3', 'Nur', '60127500023', 'approved',
-   'NL 275', 'Proton Saga', 'Car', array['Arealand 275'], array['East 275']);
+   'NL275', 'Proton Saga', 'Car', array['Arealand 275'], array['East 275']);
 insert into public.push_tokens (profile_id, token, platform, last_lat, last_lng, located_at,
                                 area_country, area_state, area_city) values
   ('00000000-0000-0000-0000-0000000275b2', 'pa275-b2', 'android', null, null, null, null, null, null),
@@ -276,7 +276,7 @@ select pg_temp.check((select (a1->'b1'->>'reason') = 'no_app' and (a1->'b1'->>'k
                          and (a1->'b2'->>'reason') = 'never_located' and (a1->'b2'->>'app_version') = '1.2.0'
                          and (a1->'b2'->>'token_platform') = 'android'
                          and (a1->'b3'->>'reason') = 'no_app' and (a1->'b3'->>'kind') = 'partner'
-                         and (a1->'b3'->>'plate') = 'NL 275'
+                         and (a1->'b3'->>'plate') = 'NL275'
                          and (a1->'b3'->>'partner_row_id') = '00000000-0000-0000-0000-0000000275e3'
                          and (a1->'b4'->>'reason') = 'stale'
                          and (a1->'b4'->>'last_seen_at')::timestamptz = now() - interval '10 days'

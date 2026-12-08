@@ -46,11 +46,11 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status,
                             service_countries, service_states, partner_types, energy_type) values
   ('00000000-0000-0000-0000-0000002880f1', '00000000-0000-0000-0000-0000002880d1', '00000000-0000-0000-0000-0000002880e1',
-   'TST 2881', 'Testmake', 'Alpha', 'White', 'approved', '{Malaysia}', '{Selangor}', '{eHailing,Teksi}', 'Petrol'),
+   'TST2881', 'Testmake', 'Alpha', 'White', 'approved', '{Malaysia}', '{Selangor}', '{eHailing,Teksi}', 'Petrol'),
   ('00000000-0000-0000-0000-0000002880f2', '00000000-0000-0000-0000-0000002880d2', '00000000-0000-0000-0000-0000002880e2',
-   'TST 2882', 'Testmake', 'Beta', 'Grey', 'approved', '{Malaysia}', '{Selangor}', '{eHailing}', 'Petrol'),
+   'TST2882', 'Testmake', 'Beta', 'Grey', 'approved', '{Malaysia}', '{Selangor}', '{eHailing}', 'Petrol'),
   ('00000000-0000-0000-0000-0000002880f3', '00000000-0000-0000-0000-0000002880d3', '00000000-0000-0000-0000-0000002880e3',
-   'TST 2883', 'Testmake', 'Gamma', 'Blue', 'approved', '{Malaysia}', '{Selangor}', '{eHailing}', 'Petrol');
+   'TST2883', 'Testmake', 'Gamma', 'Blue', 'approved', '{Malaysia}', '{Selangor}', '{eHailing}', 'Petrol');
 
 insert into public.vehicle_active_session (vehicle_id, user_id) values
   ('00000000-0000-0000-0000-0000002880f1', '00000000-0000-0000-0000-0000002880d1'),

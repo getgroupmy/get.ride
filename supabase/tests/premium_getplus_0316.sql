@@ -157,9 +157,9 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
    'approved', '{eHailing}', '{Testland 316}', 5, 900);
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, year, registration_date, status) values
   ('00000000-0000-0000-0000-0000000316d1', '00000000-0000-0000-0000-0000000316b1', '00000000-0000-0000-0000-0000000316e1',
-   'TST 3161', 'Testmake', 'Alpha', extract(year from current_date)::text, current_date - 100, 'approved'),
+   'TST3161', 'Testmake', 'Alpha', extract(year from current_date)::text, current_date - 100, 'approved'),
   ('00000000-0000-0000-0000-0000000316d2', '00000000-0000-0000-0000-0000000316b2', '00000000-0000-0000-0000-0000000316e2',
-   'TST 3162', 'Oldmake', 'Beta', (extract(year from current_date)::int - 9)::text, null, 'approved');
+   'TST3162', 'Oldmake', 'Beta', (extract(year from current_date)::int - 9)::text, null, 'approved');
 insert into public.vehicle_active_session (vehicle_id, user_id) values
   ('00000000-0000-0000-0000-0000000316d1', '00000000-0000-0000-0000-0000000316b1');
 

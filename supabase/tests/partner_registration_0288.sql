@@ -41,7 +41,7 @@ insert into public.partners (id, auth_user_id, name, phone, status, avatar_url) 
    'unapproved', null);
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, year) values
   ('00000000-0000-0000-0000-0000000288f1', '00000000-0000-0000-0000-0000000288b1',
-   '00000000-0000-0000-0000-000000028801', 'TST 288', '2005');
+   '00000000-0000-0000-0000-000000028801', 'TST288', '2005');
 insert into public.required_document (id, values) values
   ('00000000-0000-0000-0000-0000000288d1', '{"name": "Driving License"}'),
   ('00000000-0000-0000-0000-0000000288d2', '{"name": "Vehicle Insurance"}'),

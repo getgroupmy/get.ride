@@ -32,7 +32,7 @@ insert into public.referrals (referrer_user_id, referred_user_id, code) values
   ('00000000-0000-0000-0000-0000000358a1', '00000000-0000-0000-0000-0000000358b2', 'TEAMALPHA')
 on conflict (referred_user_id) do nothing;
 insert into public.vehicle (id, auth_user_id, plate, make, model, color, status) values
-  ('00000000-0000-0000-0000-0000035801f1', '00000000-0000-0000-0000-0000000358a1', ' VAB 3581 ', 'Testmake', 'Van', 'White', 'approved')
+  ('00000000-0000-0000-0000-0000035801f1', '00000000-0000-0000-0000-0000000358a1', 'VAB3581', 'Testmake', 'Van', 'White', 'approved')
 on conflict (id) do nothing;
 
 insert into public.admin_access (profile_id, page, access_level) values
@@ -68,7 +68,7 @@ select pg_temp.check(
 
 -- 4. team_members lists Lead A first, with the trimmed plate, then the two members.
 select pg_temp.check(
-  (select is_lead and plate = 'VAB 3581'
+  (select is_lead and plate = 'VAB3581'
      from public.team_members()
     where member_id = '00000000-0000-0000-0000-0000000358a1'),
   'the lead is flagged and carries the trimmed plate');

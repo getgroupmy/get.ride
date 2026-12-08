@@ -22,7 +22,7 @@ update public.profiles set name = 'Aminah Binti Abu' where id = '00000000-0000-0
 update public.profiles set name = 'Daniel Lee', phone = '+60110000161' where id = '00000000-0000-0000-0000-0000000161b1';
 update public.profiles set referral_code = 'amin-22' where id = '00000000-0000-0000-0000-0000000161a1';
 insert into public.partners (auth_user_id, name, phone, status, plate) values
-  ('00000000-0000-0000-0000-0000000161b1', 'Dan', '+60110000161', 'approved', 'WXY 1610'),
+  ('00000000-0000-0000-0000-0000000161b1', 'Dan', '+60110000161', 'approved', 'WXY1610'),
   ('00000000-0000-0000-0000-0000000161b2', 'Eve', '+60110000162', 'approved', null),
   ('00000000-0000-0000-0000-0000000161b3', 'Fay', '+60110000163', 'blocked', null),
   ('00000000-0000-0000-0000-0000000161b4', 'Gus', '+60110000164', 'unapproved', null);

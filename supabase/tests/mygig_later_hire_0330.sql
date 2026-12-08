@@ -50,8 +50,8 @@ insert into public.profiles (id, name, phone, app_version, app_platform) values
 on conflict (id) do update set name = excluded.name, phone = excluded.phone,
   app_version = excluded.app_version, app_platform = excluded.app_platform;
 insert into public.partners (auth_user_id, name, phone, status, partner_types, plate, vehicle) values
-  ('00000000-0000-0000-0000-0000000330d1', 'Hafiz Contoh', '+60100330001', 'approved', '{"Gig Car 330"}', 'WXY 2481', 'Perodua Bezza'),
-  ('00000000-0000-0000-0000-0000000330d2', 'Lee Sample', '+60100330002', 'approved', '{"Gig Car 330"}', 'VBC 7720', 'Toyota Innova');
+  ('00000000-0000-0000-0000-0000000330d1', 'Hafiz Contoh', '+60100330001', 'approved', '{"Gig Car 330"}', 'WXY2481', 'Perodua Bezza'),
+  ('00000000-0000-0000-0000-0000000330d2', 'Lee Sample', '+60100330002', 'approved', '{"Gig Car 330"}', 'VBC7720', 'Toyota Innova');
 insert into public.driver_presence (profile_id, online, lat, lng, updated_at) values
   ('00000000-0000-0000-0000-0000000330d1', true, 3.11, 101.66, now()),
   ('00000000-0000-0000-0000-0000000330d2', true, 3.11, 101.66, now())

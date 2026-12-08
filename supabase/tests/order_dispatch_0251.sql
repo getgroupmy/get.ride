@@ -44,10 +44,10 @@ insert into public.admin_access (profile_id, page, access_level) values
   ('00000000-0000-0000-0000-0000000251a2', 'admin-dispatch-stands', 'read')
 on conflict do nothing;
 insert into public.partners (auth_user_id, name, phone, status, plate, vehicle_type) values
-  ('00000000-0000-0000-0000-0000000251d1', 'Ali', '60100000011', 'approved', 'WXY 1234', 'Taxi'),
-  ('00000000-0000-0000-0000-0000000251d2', 'Hafiz', '60100000012', 'approved', 'WWQ 507', 'Taxi'),
-  ('00000000-0000-0000-0000-0000000251d3', 'Siti', '60100000013', 'approved', 'VDE 4471', 'Taxi'),
-  ('00000000-0000-0000-0000-0000000251d4', 'Wong', '60100000014', 'approved', 'WTT 9902', 'Taxi');
+  ('00000000-0000-0000-0000-0000000251d1', 'Ali', '60100000011', 'approved', 'WXY1234', 'Taxi'),
+  ('00000000-0000-0000-0000-0000000251d2', 'Hafiz', '60100000012', 'approved', 'WWQ507', 'Taxi'),
+  ('00000000-0000-0000-0000-0000000251d3', 'Siti', '60100000013', 'approved', 'VDE4471', 'Taxi'),
+  ('00000000-0000-0000-0000-0000000251d4', 'Wong', '60100000014', 'approved', 'WTT9902', 'Taxi');
 
 insert into public.dispatch_stands (id, name, kind, code, lat, lng, allow_fixed_fare, settlement,
                                     fee_type, fee_value, fee_bearer, platform_fee_type, platform_fee_value, owner_id) values
@@ -228,7 +228,7 @@ select pg_temp.check(jsonb_array_length(public.dispatch_board()) = 1, 'the board
 -- The car Ali drives today (his active session): colour, make, model, plate.
 reset role;
 insert into public.vehicle (id, plate, color, make, model, status) values
-  ('00000000-0000-0000-0000-0000000251c2', 'VBA 8821', 'Silver', 'Toyota', 'Vios', 'approved');
+  ('00000000-0000-0000-0000-0000000251c2', 'VBA8821', 'Silver', 'Toyota', 'Vios', 'approved');
 insert into public.vehicle_active_session (vehicle_id, user_id)
 values ('00000000-0000-0000-0000-0000000251c2', '00000000-0000-0000-0000-0000000251d1');
 insert into public.driver_presence (profile_id, online, lat, lng, updated_at)
@@ -236,7 +236,7 @@ values ('00000000-0000-0000-0000-0000000251d1', true, 3.1491, 101.7131, now())
 on conflict (profile_id) do update set online = true, lat = excluded.lat, lng = excluded.lng, updated_at = now();
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000251a5');
-select pg_temp.check((select d->>'vehicle' = 'Silver Toyota Vios' and d->>'plate' = 'VBA 8821' and d->>'state' = 'at_stand'
+select pg_temp.check((select d->>'vehicle' = 'Silver Toyota Vios' and d->>'plate' = 'VBA8821' and d->>'state' = 'at_stand'
                         from jsonb_array_elements(public.dispatch_drivers('00000000-0000-0000-0000-0000000251e1')) d
                        where d->>'id' = '00000000-0000-0000-0000-0000000251d1'),
   'the driver list shows the car the driver is driving, not just their record''s');
@@ -257,11 +257,11 @@ select pg_temp.accept(pg_temp.id('closed'), '00000000-0000-0000-0000-0000000251d
 select pg_temp.check((select status = 'accepted' from public.ride_requests where id = pg_temp.id('closed')),
   'the member takes it');
 reset role;
-select pg_temp.check((select partner_vehicle = 'Silver Toyota Vios' and partner_plate = 'VBA 8821'
+select pg_temp.check((select partner_vehicle = 'Silver Toyota Vios' and partner_plate = 'VBA8821'
                         from public.ride_requests where id = pg_temp.id('closed')),
   'the order carries the car the driver is driving');
 select pg_temp.check(exists (select 1 from public.sms_outbox where to_phone = '+60125550001'
-                               and body like '%your driver is Ali, Silver Toyota Vios, VBA 8821%'),
+                               and body like '%your driver is Ali, Silver Toyota Vios, VBA8821%'),
   'the customer is texted the driver, the car and the plate');
 set local role authenticated;
 
@@ -456,7 +456,7 @@ select pg_temp.check((public.dispatch_report('00000000-0000-0000-0000-0000000251
 -- 11. A fleet vehicle's driver waits for an admin -------------------------------------------------------
 reset role;
 insert into public.vehicle (id, auth_user_id, plate, status) values
-  ('00000000-0000-0000-0000-0000000251c1', '00000000-0000-0000-0000-0000000251a7', 'FLT 1', 'unapproved');
+  ('00000000-0000-0000-0000-0000000251c1', '00000000-0000-0000-0000-0000000251a7', 'FLT1', 'unapproved');
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000251a7');
 select public.dispatch_fleet_link_vehicle('00000000-0000-0000-0000-0000000251f3', '00000000-0000-0000-0000-0000000251c1');
@@ -667,8 +667,8 @@ insert into public.profiles (id, name) values
   ('00000000-0000-0000-0000-0000000251d5', 'Kumar'), ('00000000-0000-0000-0000-0000000251d6', 'Lina')
 on conflict (id) do update set name = excluded.name;
 insert into public.partners (auth_user_id, name, phone, status, plate, vehicle_type) values
-  ('00000000-0000-0000-0000-0000000251d5', 'Kumar', '60100000015', 'approved', 'BKR 15', 'Ride 251'),
-  ('00000000-0000-0000-0000-0000000251d6', 'Lina', '60100000016', 'approved', 'BLN 16', 'Premium 251');
+  ('00000000-0000-0000-0000-0000000251d5', 'Kumar', '60100000015', 'approved', 'BKR15', 'Ride 251'),
+  ('00000000-0000-0000-0000-0000000251d6', 'Lina', '60100000016', 'approved', 'BLN16', 'Premium 251');
 insert into public.settings_entries (id, category, values, position) values
   ('00000000-0000-0000-0000-000000025161', 'vehicle-services', '{"name":"Ride 251"}', 1),
   ('00000000-0000-0000-0000-000000025164', 'vehicle-services', '{"name":"Premium 251"}', 4);
@@ -676,9 +676,9 @@ delete from public.vehicle_service_order;
 insert into public.vehicle_service_order (service_id, rank) values
   ('00000000-0000-0000-0000-000000025161', 1), ('00000000-0000-0000-0000-000000025164', 4);
 insert into public.vehicle (auth_user_id, plate, make, model, color, status, service_id, service_approved_id) values
-  ('00000000-0000-0000-0000-0000000251d5', 'BKR 15', 'Perodua', 'Bezza', 'White', 'approved',
+  ('00000000-0000-0000-0000-0000000251d5', 'BKR15', 'Perodua', 'Bezza', 'White', 'approved',
    '00000000-0000-0000-0000-000000025161', '00000000-0000-0000-0000-000000025161'),
-  ('00000000-0000-0000-0000-0000000251d6', 'BLN 16', 'Toyota', 'Camry', 'Black', 'approved',
+  ('00000000-0000-0000-0000-0000000251d6', 'BLN16', 'Toyota', 'Camry', 'Black', 'approved',
    '00000000-0000-0000-0000-000000025164', '00000000-0000-0000-0000-000000025164');
 insert into public.dispatch_group_members (group_id, driver_id, status) values
   ('00000000-0000-0000-0000-0000000251f1', '00000000-0000-0000-0000-0000000251d5', 'approved'),

@@ -50,9 +50,9 @@ insert into public.profiles (id, name, phone, ic, id_type, app_version, app_plat
 on conflict (id) do update set name = excluded.name, phone = excluded.phone, ic = excluded.ic, id_type = excluded.id_type,
   app_version = excluded.app_version, app_platform = excluded.app_platform;
 insert into public.partners (auth_user_id, name, phone, status, partner_types, plate, vehicle) values
-  ('00000000-0000-0000-0000-0000000329d1', 'Hafiz Contoh', '+60100329001', 'approved', '{"Gig Car 329"}', 'WXY 2481', 'Perodua Bezza'),
-  ('00000000-0000-0000-0000-0000000329d2', 'Lee Sample', '+60100329002', 'approved', '{"Gig Car 329"}', 'VBC 7720', 'Toyota Innova'),
-  ('00000000-0000-0000-0000-0000000329d3', 'Tan Sample', '+60100329003', 'approved', '{TEKSI}', 'WRT 1189', 'Proton Saga');
+  ('00000000-0000-0000-0000-0000000329d1', 'Hafiz Contoh', '+60100329001', 'approved', '{"Gig Car 329"}', 'WXY2481', 'Perodua Bezza'),
+  ('00000000-0000-0000-0000-0000000329d2', 'Lee Sample', '+60100329002', 'approved', '{"Gig Car 329"}', 'VBC7720', 'Toyota Innova'),
+  ('00000000-0000-0000-0000-0000000329d3', 'Tan Sample', '+60100329003', 'approved', '{TEKSI}', 'WRT1189', 'Proton Saga');
 insert into public.driver_presence (profile_id, online, lat, lng, updated_at) values
   ('00000000-0000-0000-0000-0000000329d1', true, 3.11, 101.66, now()),
   ('00000000-0000-0000-0000-0000000329d2', true, 3.11, 101.66, now()),
@@ -424,7 +424,7 @@ select pg_temp.check((select status = 'accepted' and partner_id = '00000000-0000
                         and rider_id = '00000000-0000-0000-0000-0000000329a1' and payment_mode = 'Get Pay'
                         and mygig->>'way' = 'app' and mygig->>'via' = 'app'
                         and exists (select 1 from public.ride_request_private x where x.request_id = r.id and x.share_token is not null)
-                        and partner_plate = 'VBC 7720'
+                        and partner_plate = 'VBC7720'
                         and public.ride_amount_due(r) = (mygig #>> '{quote,total}')::numeric
                         and (mygig #>> '{terms,canCharge}')::boolean
                       from public.ride_requests r where id = pg_temp.id('r1')),

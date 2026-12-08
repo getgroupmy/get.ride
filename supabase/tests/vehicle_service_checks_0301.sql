@@ -73,19 +73,19 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
 -- v6: the same, approved before 0301 (no rows). v5: no type.
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, status, year, registration_date, partner_types) values
   ('00000000-0000-0000-0000-0000000301d1', '00000000-0000-0000-0000-0000000301b1', '00000000-0000-0000-0000-0000000301c1',
-   'TST 3011', 'unapproved', (extract(year from current_date)::int - 15)::text,
+   'TST3011', 'unapproved', (extract(year from current_date)::int - 15)::text,
    (current_date - interval '15 years' - interval '10 days')::date, '{Test301 Ride,Test301 Cab}'),
   ('00000000-0000-0000-0000-0000000301d2', '00000000-0000-0000-0000-0000000301b1', '00000000-0000-0000-0000-0000000301c1',
-   'TST 3012', 'unapproved', (extract(year from current_date)::int - 15)::text, null, '{}'),
+   'TST3012', 'unapproved', (extract(year from current_date)::int - 15)::text, null, '{}'),
   ('00000000-0000-0000-0000-0000000301d3', '00000000-0000-0000-0000-0000000301b1', '00000000-0000-0000-0000-0000000301c1',
-   'TST 3013', 'unapproved', (extract(year from current_date)::int - 30)::text, null, '{}'),
+   'TST3013', 'unapproved', (extract(year from current_date)::int - 30)::text, null, '{}'),
   ('00000000-0000-0000-0000-0000000301d4', '00000000-0000-0000-0000-0000000301b2', '00000000-0000-0000-0000-0000000301c2',
-   'TST 3014', 'unapproved', (extract(year from current_date)::int - 15)::text,
+   'TST3014', 'unapproved', (extract(year from current_date)::int - 15)::text,
    (current_date - interval '15 years' - interval '10 days')::date, '{}'),
   ('00000000-0000-0000-0000-0000000301d5', '00000000-0000-0000-0000-0000000301b3', null,
-   'TST 3015', 'unapproved', (extract(year from current_date)::int - 30)::text, null, '{}'),
+   'TST3015', 'unapproved', (extract(year from current_date)::int - 30)::text, null, '{}'),
   ('00000000-0000-0000-0000-0000000301d6', '00000000-0000-0000-0000-0000000301b2', '00000000-0000-0000-0000-0000000301c2',
-   'TST 3016', 'approved', (extract(year from current_date)::int - 15)::text,
+   'TST3016', 'approved', (extract(year from current_date)::int - 15)::text,
    (current_date - interval '15 years' - interval '10 days')::date, '{}');
 update public.partners set registration_vehicle_id = '00000000-0000-0000-0000-0000000301d1'
  where id = '00000000-0000-0000-0000-0000000301c1';

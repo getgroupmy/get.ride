@@ -160,9 +160,9 @@ insert into public.get_coin_settings (id, coins_per_currency) select 'master', 1
 insert into public.partners (id, auth_user_id, name, phone, status, partner_types, service_countries, service_states,
                              rating, total_rides, make, model, plate) values
   ('00000000-0000-0000-0000-0000000310e1', '00000000-0000-0000-0000-0000000310b1', 'Hafiz Rahman', '+60100031091',
-   'approved', '{eHailing}', '{Semenanjung 310}', '{Semenanjung 310|Kuala Lumpur 310}', 4.9, 300, 'Honda', 'City', 'VKB 5512'),
+   'approved', '{eHailing}', '{Semenanjung 310}', '{Semenanjung 310|Kuala Lumpur 310}', 4.9, 300, 'Honda', 'City', 'VKB5512'),
   ('00000000-0000-0000-0000-0000000310e2', '00000000-0000-0000-0000-0000000310b2', 'Nurul Aina', '+60100031092',
-   'approved', '{eHailing}', '{Semenanjung 310}', '{Semenanjung 310|Kuala Lumpur 310}', 4.9, 120, 'Perodua', 'Bezza', 'WA 310');
+   'approved', '{eHailing}', '{Semenanjung 310}', '{Semenanjung 310|Kuala Lumpur 310}', 4.9, 120, 'Perodua', 'Bezza', 'WA310');
 update public.partners set driving_since = current_date - interval '10 years'
  where id in ('00000000-0000-0000-0000-0000000310e1', '00000000-0000-0000-0000-0000000310e2');
 
@@ -292,7 +292,7 @@ insert into t select 'B', (pg_temp.post('00000000-0000-0000-0000-0000000310b2', 
 select pg_temp.check(pg_temp.id('A') is not null and pg_temp.id('B') is not null, 'two trips posted');
 select pg_temp.check((select seat_price = 45 and join_mode = 'instant' and door_pickup and door_max_km = 5
                              and door_per_km = 1 and from_place->>'city' = 'Kuala Lumpur 310'
-                             and driver_name = 'Hafiz Rahman' and plate = 'VKB 5512'
+                             and driver_name = 'Hafiz Rahman' and plate = 'VKB5512'
                         from public.c2c_trips where id = pg_temp.id('A')), 'trip A as posted');
 select pg_temp.check((select seat_price = 40 and join_mode = 'approve' and women_only
                         from public.c2c_trips where id = pg_temp.id('B')), 'trip B as posted');

@@ -125,7 +125,7 @@ insert into public.c2c_country_permits (country, permit_type_id, position) value
 insert into public.partners (id, auth_user_id, name, phone, status, partner_types, service_countries, service_states,
                              rating, total_rides, make, model, plate) values
   ('00000000-0000-0000-0000-0000000308e1', '00000000-0000-0000-0000-0000000308b1', 'Driver Satu 308', '+60100030801',
-   'approved', '{eHailing}', '{Semenanjung 308}', '{Semenanjung 308|Kuala Lumpur 308}', 4.9, 312, 'Proton', 'X50', 'VKA 3081'),
+   'approved', '{eHailing}', '{Semenanjung 308}', '{Semenanjung 308|Kuala Lumpur 308}', 4.9, 312, 'Proton', 'X50', 'VKA3081'),
   ('00000000-0000-0000-0000-0000000308e2', '00000000-0000-0000-0000-0000000308b2', 'Driver Dua 308', '+60100030802',
    'approved', '{eHailing}', '{Semenanjung 308}', '{Semenanjung 308|Kuala Lumpur 308}', 4.5, 10, null, null, null),
   ('00000000-0000-0000-0000-0000000308e3', '00000000-0000-0000-0000-0000000308b3', 'Driver Tiga 308', '+60100030803',

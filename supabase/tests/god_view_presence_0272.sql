@@ -69,10 +69,10 @@ update public.states set boundary_polys = array['((130,30),(131,30),(131,31),(13
  where country = 'Testland 272' and name = 'North 272';
 
 insert into public.partners (id, auth_user_id, name, phone, status, plate, vehicle, vehicle_type) values
-  ('00000000-0000-0000-0000-0000000272e1', '00000000-0000-0000-0000-0000000272d1', 'Amir', '60127200021', 'approved', 'NR 272', 'Proton Saga', 'Car'),
-  ('00000000-0000-0000-0000-0000000272e2', '00000000-0000-0000-0000-0000000272d2', 'Bala', '60127200022', 'approved', 'OLD 272', 'Proton X50', 'Car'),
-  ('00000000-0000-0000-0000-0000000272e3', '00000000-0000-0000-0000-0000000272d3', 'Chong', '60127200023', 'approved', 'AO 272', 'Honda Wave', 'Motorcycle'),
-  ('00000000-0000-0000-0000-0000000272e4', '00000000-0000-0000-0000-0000000272d4', 'Dina', '60127200024', 'approved', 'FR 272', 'Perodua Myvi', 'Car');
+  ('00000000-0000-0000-0000-0000000272e1', '00000000-0000-0000-0000-0000000272d1', 'Amir', '60127200021', 'approved', 'NR272', 'Proton Saga', 'Car'),
+  ('00000000-0000-0000-0000-0000000272e2', '00000000-0000-0000-0000-0000000272d2', 'Bala', '60127200022', 'approved', 'OLD272', 'Proton X50', 'Car'),
+  ('00000000-0000-0000-0000-0000000272e3', '00000000-0000-0000-0000-0000000272d3', 'Chong', '60127200023', 'approved', 'AO272', 'Honda Wave', 'Motorcycle'),
+  ('00000000-0000-0000-0000-0000000272e4', '00000000-0000-0000-0000-0000000272d4', 'Dina', '60127200024', 'approved', 'FR272', 'Perodua Myvi', 'Car');
 
 insert into public.driver_presence (profile_id, online, lat, lng, updated_at) values
   ('00000000-0000-0000-0000-0000000272d1', true, 30.5, 130.5, now() - interval '2 hours'),
@@ -229,7 +229,7 @@ select pg_temp.check((select not (live ? '00000000-0000-0000-0000-0000000272d2')
   'a partner left online 30 h ago is only a last known position');
 select pg_temp.check((select live->'00000000-0000-0000-0000-0000000272d3'->>'status' = 'always_on'
                          and live->'00000000-0000-0000-0000-0000000272d3'->>'kind' = 'partner'
-                         and live->'00000000-0000-0000-0000-0000000272d3'->>'plate' = 'AO 272'
+                         and live->'00000000-0000-0000-0000-0000000272d3'->>'plate' = 'AO272'
                          and (live->'00000000-0000-0000-0000-0000000272d3'->>'lat')::float8 = 30.6 from s0272),
   'an offline partner whose phone reports from the background is an Always on partner, where the phone is');
 select pg_temp.check((select live->'00000000-0000-0000-0000-0000000272d4'->>'status' = 'free' from s0272),

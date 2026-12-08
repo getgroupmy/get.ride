@@ -68,7 +68,7 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
    'unapproved', '{}', 'pHailing 0304,Fleet 0304');
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status, partner_types) values
   ('00000000-0000-0000-0000-0000000304f1', '00000000-0000-0000-0000-0000000304b1', '00000000-0000-0000-0000-0000000304e1',
-   'TST 3041', 'Testmake', 'Alpha', 'White', 'approved', '{pHailing 0304}');
+   'TST3041', 'Testmake', 'Alpha', 'White', 'approved', '{pHailing 0304}');
 insert into public.vehicle_service_status (vehicle_id, service, status, max_age_years, limit_type, set_by_admin) values
   ('00000000-0000-0000-0000-0000000304f1', 'pHailing 0304', 'paused_age', 10, 'pHailing 0304', true);
 

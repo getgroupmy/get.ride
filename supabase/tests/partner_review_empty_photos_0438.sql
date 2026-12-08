@@ -30,7 +30,7 @@ on conflict do nothing;
 
 -- A registration vehicle with no photos: image_front/left/right/back all null.
 insert into public.vehicle (id, auth_user_id, plate, year, color, status, documents_ok) values
-  ('00000000-0000-0000-0000-0000000438f1', '00000000-0000-0000-0000-0000000438b1', 'TST 438', '2019', 'BLACK',
+  ('00000000-0000-0000-0000-0000000438f1', '00000000-0000-0000-0000-0000000438b1', 'TST438', '2019', 'BLACK',
    'unapproved', true);
 insert into public.partners (id, auth_user_id, name, phone, status, documents_ok, partner_types, registration_vehicle_id) values
   ('00000000-0000-0000-0000-000000043801', '00000000-0000-0000-0000-0000000438b1', 'Photos Test Driver', '+60110000438',

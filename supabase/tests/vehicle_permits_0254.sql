@@ -60,9 +60,9 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status,
                             service_countries, partner_types, energy_type, joined_at) values
   ('00000000-0000-0000-0000-0000000254f1', '00000000-0000-0000-0000-0000000254b1', '00000000-0000-0000-0000-0000000254e1',
-   'TST 2541', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{eHailing,TEKSI}', 'EV', now() - interval '3 days'),
+   'TST2541', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{eHailing,TEKSI}', 'EV', now() - interval '3 days'),
   ('00000000-0000-0000-0000-0000000254f2', '00000000-0000-0000-0000-0000000254b2', '00000000-0000-0000-0000-0000000254e2',
-   'TST 2542', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{eHailing}', 'Diesel', now());
+   'TST2542', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{eHailing}', 'Diesel', now());
 insert into public.vehicle_active_session (vehicle_id, user_id) values
   ('00000000-0000-0000-0000-0000000254f1', '00000000-0000-0000-0000-0000000254b1'),
   ('00000000-0000-0000-0000-0000000254f2', '00000000-0000-0000-0000-0000000254b2');
@@ -164,7 +164,7 @@ select pg_temp.check((select online from public.driver_presence where profile_id
 
 -- 3. Enforcement on ---------------------------------------------------------------------------------
 update public.permit_country_settings set enforce = true where country = 'Malaysia';
-select pg_temp.check(public.driver_permit_problem('00000000-0000-0000-0000-0000000254b2') like '%TST 2542 is missing%',
+select pg_temp.check(public.driver_permit_problem('00000000-0000-0000-0000-0000000254b2') like '%TST2542 is missing%',
   'without a permit the driver is held up, and told which permit');
 select pg_temp.check(public.driver_permit_problem('00000000-0000-0000-0000-0000000254b1') is null,
   'a vehicle with its permit is not held up');
@@ -178,7 +178,7 @@ select pg_temp.check((select online from public.driver_presence where profile_id
   'with a permit the driver goes online');
 
 -- 3b. Soft rollout: permit_enable_grace gives the permit-less fleet grace -------
--- With enforcement on, TST 2542 (no permit) is held up. An admin — not a driver
+-- With enforcement on, TST2542 (no permit) is held up. An admin — not a driver
 -- — grants the country's fleet its grace window, and the permit-less vehicle may
 -- work for the grace days instead of being cut off at once.
 set local role authenticated;
@@ -210,10 +210,10 @@ select pg_temp.check(
   (select permit_bypass_until from public.vehicle where id = '00000000-0000-0000-0000-0000000254f2')
     > now() + interval '9 days',
   'grace is only extended, never shortened');
--- Clear the grace so the sections below see TST 2542 held up again.
+-- Clear the grace so the sections below see TST2542 held up again.
 update public.vehicle set permit_bypass_until = null, permit_bypass_set_at = null, permit_bypass_set_by = null
  where id = '00000000-0000-0000-0000-0000000254f2';
-select pg_temp.check(public.driver_permit_problem('00000000-0000-0000-0000-0000000254b2') like '%TST 2542 is missing%',
+select pg_temp.check(public.driver_permit_problem('00000000-0000-0000-0000-0000000254b2') like '%TST2542 is missing%',
   'with the grace cleared the driver is held up again');
 
 insert into public.ride_requests (id, rider_id, status, pickup_lat, pickup_lng, fare) values
@@ -335,7 +335,7 @@ select pg_temp.refused($q$select public.admin_vehicle_permits('Malaysia')$q$, 'n
 select pg_temp.as_user('00000000-0000-0000-0000-0000000254c1');
 select pg_temp.check(
   (select count(*) = 2 from jsonb_array_elements(public.admin_vehicle_permits('Malaysia')) c
-    where c->>'plate' like 'TST 254%'),
+    where c->>'plate' like 'TST254%'),
   'the admin lists the country''s vehicles');
 reset role;
 
@@ -350,7 +350,7 @@ select pg_temp.check(
     where doc_id = '00000000-0000-0000-0000-0000000254d1'),
   'a permit 15 days from expiry is reminded');
 select pg_temp.check(
-  (select body like 'Your E-hailing vehicle permit (eVP) for TST 2541 expires in 15 days (%). GET.ride is renewing it with APAD.'
+  (select body like 'Your E-hailing vehicle permit (eVP) for TST2541 expires in 15 days (%). GET.ride is renewing it with APAD.'
      from public.notification_outbox
     where profile_id = '00000000-0000-0000-0000-0000000254b1' and kind = 'document_expiry'),
   'the driver is told, with the issuer');

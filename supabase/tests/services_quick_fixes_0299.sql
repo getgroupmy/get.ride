@@ -102,7 +102,7 @@ insert into public.permit_types (id, country, key, name, applies_to, uploader) v
   ('00000000-0000-0000-0000-0000000299f9', 'Testland 0299', 'tst-evp', 'Test EVP', 'vehicle', 'admin');
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status) values
   ('00000000-0000-0000-0000-0000000299f1', '00000000-0000-0000-0000-0000000299b1', '00000000-0000-0000-0000-0000000299e1',
-   'TST 2991', 'Testmake', 'Alpha', 'White', 'approved');
+   'TST2991', 'Testmake', 'Alpha', 'White', 'approved');
 insert into public.vehicle_service_status (vehicle_id, service, status, permit_name, permit_type) values
   ('00000000-0000-0000-0000-0000000299f1', 'eHailing', 'waiting_permit', 'Test EVP', 'tst-evp'),
   ('00000000-0000-0000-0000-0000000299f1', 'Teksi', 'waiting_permit', 'Other permit', 'tst-other');

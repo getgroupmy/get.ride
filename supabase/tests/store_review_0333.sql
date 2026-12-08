@@ -473,7 +473,7 @@ insert into public.profiles (id, name) values ('00000000-0000-0000-0000-00000003
 on conflict (id) do update set name = excluded.name;
 insert into public.partners (id, auth_user_id, name, phone, status, plate, vehicle, vehicle_type) values
   ('00000000-0000-0000-0000-0000000333e1', '00000000-0000-0000-0000-0000000333d1', 'Dev', '60123330001', 'approved',
-   'SR 333', 'Proton Saga', 'Car');
+   'SR333', 'Proton Saga', 'Car');
 insert into public.push_tokens (profile_id, token, location_always, bg_key_hash) values
   ('00000000-0000-0000-0000-0000000333a1', 'sr333-rider', true,
    encode(extensions.digest(convert_to('rider333rider333rider333rider333rider333', 'UTF8'), 'sha256'), 'hex')),

@@ -53,12 +53,12 @@ insert into public.dispatch_groups (id, name, kind) values
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status,
                             service_countries, service_states, partner_types, energy_type, dispatch_fleet_id) values
   ('00000000-0000-0000-0000-0000000263f1', '00000000-0000-0000-0000-0000000263d1', '00000000-0000-0000-0000-0000000263e1',
-   'TST 2631', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{Selangor}', '{eHailing}', 'Petrol',
+   'TST2631', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{Selangor}', '{eHailing}', 'Petrol',
    '00000000-0000-0000-0000-0000000263f0'),
   ('00000000-0000-0000-0000-0000000263f2', '00000000-0000-0000-0000-0000000263d1', '00000000-0000-0000-0000-0000000263e1',
-   'TST 2632', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{Selangor}', '{eHailing}', 'Petrol', null),
+   'TST2632', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{Selangor}', '{eHailing}', 'Petrol', null),
   ('00000000-0000-0000-0000-0000000263f3', '00000000-0000-0000-0000-0000000263d2', '00000000-0000-0000-0000-0000000263e2',
-   'TST 2633', 'Testmake', 'Gamma', 'Red', 'approved', '{Malaysia}', '{Penang}', '{eHailing}', 'Petrol', null);
+   'TST2633', 'Testmake', 'Gamma', 'Red', 'approved', '{Malaysia}', '{Penang}', '{eHailing}', 'Petrol', null);
 
 insert into public.vehicle_active_session (vehicle_id, user_id) values
   ('00000000-0000-0000-0000-0000000263f1', '00000000-0000-0000-0000-0000000263d1'),
@@ -327,7 +327,7 @@ update public.vehicle_active_session set vehicle_id = '00000000-0000-0000-0000-0
 -- ---- 5. The Services page's read ---------------------------------------------------------------------
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000263d1');
-select pg_temp.check((public.driver_services_for(null) #>> '{vehicle,plate}') = 'TST 2631', 'the car in use');
+select pg_temp.check((public.driver_services_for(null) #>> '{vehicle,plate}') = 'TST2631', 'the car in use');
 select pg_temp.check((public.driver_services_for(null) #>> '{keys,hail:meter,on}')::boolean = false,
   'the meter is off for car 1');
 select pg_temp.check((public.driver_services_for('00000000-0000-0000-0000-0000000263f2') #>> '{keys,hail:meter,on}')::boolean,

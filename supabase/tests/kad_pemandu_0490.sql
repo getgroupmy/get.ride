@@ -45,16 +45,16 @@ insert into public.partners (id, name, phone, auth_user_id, driver_permit_ic) va
   ('00000000-0000-0000-0000-0000000490b1', 'TEST TAXI DRIVER', '60100004901',
    '00000000-0000-0000-0000-0000000490a1', '850505-05-0490');
 insert into public.vehicle (id, plate, auth_user_id) values
-  ('00000000-0000-0000-0000-0000000490c1', 'TST 4900', '00000000-0000-0000-0000-0000000490a1'),
-  ('00000000-0000-0000-0000-0000000490c2', 'TST 4901', '00000000-0000-0000-0000-0000000490a2'),
-  ('00000000-0000-0000-0000-0000000490c3', 'TST 4902', '00000000-0000-0000-0000-0000000490a2'),
-  ('00000000-0000-0000-0000-0000000490c4', 'TST 4903', '00000000-0000-0000-0000-0000000490a2');
+  ('00000000-0000-0000-0000-0000000490c1', 'TST4900', '00000000-0000-0000-0000-0000000490a1'),
+  ('00000000-0000-0000-0000-0000000490c2', 'TST4901', '00000000-0000-0000-0000-0000000490a2'),
+  ('00000000-0000-0000-0000-0000000490c3', 'TST4902', '00000000-0000-0000-0000-0000000490a2'),
+  ('00000000-0000-0000-0000-0000000490c4', 'TST4903', '00000000-0000-0000-0000-0000000490a2');
 insert into public.vehicle_user_assignment (vehicle_id, user_id, role, approval, is_active) values
   ('00000000-0000-0000-0000-0000000490c2', '00000000-0000-0000-0000-0000000490a1', 'driver', 'approved', true),
   ('00000000-0000-0000-0000-0000000490c3', '00000000-0000-0000-0000-0000000490a1', 'driver', 'rejected', true);
 
 select pg_temp.check(public.person_vehicle_plates('00000000-0000-0000-0000-0000000490a1')
-                       = '["TST 4900", "TST 4901"]'::jsonb,
+                       = '["TST4900", "TST4901"]'::jsonb,
                      'their own taxi and the one they drive; not a rejected one, not someone else''s');
 
 insert into public.provider_documents (id, partner_id, auth_user_id, doc_id, doc_name, file_url, status)
@@ -62,7 +62,7 @@ select '00000000-0000-0000-0000-0000000490d1', '00000000-0000-0000-0000-00000004
        '00000000-0000-0000-0000-0000000490a1', rd.id::text, 'Driver Permit (Kad Pemandu)',
        'https://x/provider-documents/p/kad/front-1.jpg', 'Pending Review'
   from public.required_document rd where coalesce((rd.values->>'isTaxiPermit')::boolean, false) limit 1;
-select pg_temp.check((select s->'person'->'plates' = '["TST 4900", "TST 4901"]'::jsonb
+select pg_temp.check((select s->'person'->'plates' = '["TST4900", "TST4901"]'::jsonb
                              and (s->'values'->>'isTaxiPermit')::boolean
                              and s->'person'->'ids' ? '900101-14-0490'
                              and not (s->'person'->'ids' ? '850505-05-0490')

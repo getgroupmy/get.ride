@@ -37,8 +37,8 @@ insert into public.admin_access (profile_id, page, access_level) values
   ('00000000-0000-0000-0000-00000252da01', '*', 'edit')
 on conflict do nothing;
 insert into public.partners (auth_user_id, name, phone, status, plate, vehicle_type) values
-  ('00000000-0000-0000-0000-00000252dd01', 'Ali', '60100025211', 'approved', 'WPL 2521', 'Taxi'),
-  ('00000000-0000-0000-0000-00000252dd02', 'Hafiz', '60100025212', 'approved', 'WPL 2522', 'Taxi');
+  ('00000000-0000-0000-0000-00000252dd01', 'Ali', '60100025211', 'approved', 'WPL2521', 'Taxi'),
+  ('00000000-0000-0000-0000-00000252dd02', 'Hafiz', '60100025212', 'approved', 'WPL2522', 'Taxi');
 -- RM 2 from the customer; the platform takes 20 % of it; the stand keeps RM 1.60.
 insert into public.dispatch_stands (id, name, kind, code, lat, lng, allow_fixed_fare, settlement,
                                     fee_type, fee_value, fee_bearer, platform_fee_type, platform_fee_value, owner_id) values

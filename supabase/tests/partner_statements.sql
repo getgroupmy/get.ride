@@ -49,8 +49,8 @@ insert into public.admin_access (profile_id, page, access_level) values
   ('00000000-0000-0000-0000-0000000201f1', 'admin-settings-partner-statements', 'read');
 insert into public.partners (auth_user_id, name, phone, status, display_id, ic, plate, joined_at) values
   ('00000000-0000-0000-0000-0000000201a1', 'Ahmad Bin Ali', '60120000201', 'approved', 'GR201A', '900101-14-5678',
-   'WXY 201', '2026-01-01'),
-  ('00000000-0000-0000-0000-0000000201b1', 'Bala Kumar', '60120000202', 'approved', 'GR201B', null, 'WXY 202',
+   'WXY201', '2026-01-01'),
+  ('00000000-0000-0000-0000-0000000201b1', 'Bala Kumar', '60120000202', 'approved', 'GR201B', null, 'WXY202',
    '2026-01-01');
 
 update public.app_settings set value = value || '{"earningSurcharges": ["Airport"], "weekStart": "monday"}'

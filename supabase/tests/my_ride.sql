@@ -22,7 +22,7 @@ insert into public.profiles (id) select id from auth.users
 on conflict do nothing;
 update public.profiles set name = 'Aminah Binti Abu' where id = '00000000-0000-0000-0000-0000000160a1';
 insert into public.partners (auth_user_id, name, phone, status, plate) values
-  ('00000000-0000-0000-0000-0000000160b1', 'Dan', '+60110000161', 'approved', 'WXY 1600'),
+  ('00000000-0000-0000-0000-0000000160b1', 'Dan', '+60110000161', 'approved', 'WXY1600'),
   ('00000000-0000-0000-0000-0000000160b2', 'Eve', '+60110000162', 'approved', null),
   ('00000000-0000-0000-0000-0000000160b3', 'Fay', '+60110000163', 'blocked', null),
   ('00000000-0000-0000-0000-0000000160b4', 'Gus', '+60110000164', 'approved', null);
@@ -125,7 +125,7 @@ select pg_temp.check(not (public.add_favourite_driver((select code from codes wh
                             #> '{driver}' ? 'phone'),
                      'no phone number comes back');
 select pg_temp.check(public.add_favourite_driver((select code from codes where uid = '00000000-0000-0000-0000-0000000160b1'))
-                       #>> '{driver,plate}' = 'WXY 1600',
+                       #>> '{driver,plate}' = 'WXY1600',
                      'the plate comes back');
 select pg_temp.check(public.add_favourite_driver((select code from codes where uid = '00000000-0000-0000-0000-0000000160b3'))
                        ->>'error' = 'unavailable',

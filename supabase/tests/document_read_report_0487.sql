@@ -45,7 +45,7 @@ on conflict (id) do update set name = excluded.name;
 insert into public.partners (id, name, phone, auth_user_id) values
   ('00000000-0000-0000-0000-0000000487b1', 'TEST PARTNER', '60100004871', '00000000-0000-0000-0000-0000000487a1');
 insert into public.vehicle (id, plate, auth_user_id) values
-  ('00000000-0000-0000-0000-0000000487c1', 'TST 4870', '00000000-0000-0000-0000-0000000487a1');
+  ('00000000-0000-0000-0000-0000000487c1', 'TST4870', '00000000-0000-0000-0000-0000000487a1');
 insert into public.app_settings (key, value) values ('document_auto_approve', '{"on": false}')
 on conflict (key) do update set value = excluded.value;
 
@@ -55,7 +55,7 @@ insert into public.vehicle_documents (id, vehicle_id, partner_id, doc_id, doc_na
    'insurance', 'Vehicle Insurance', 'https://x/vehicle-documents/v/ins/front-1.jpg', 'Pending Review', null);
 select public.document_auto_check_apply('vehicle_documents', '00000000-0000-0000-0000-0000000487d1',
   'https://x/vehicle-documents/v/ins/front-1.jpg',
-  '{"ok": true, "reasons": [], "read": {"plate": "TST 4870", "number": "POL-0001", "start": "2026-09-03",
+  '{"ok": true, "reasons": [], "read": {"plate": "TST4870", "number": "POL-0001", "start": "2026-09-03",
     "expiry": "2027-09-02", "insurer": "Test Insurance Berhad"}}');
 select pg_temp.check((select document_number = 'POL-0001' and start_date = '2026-09-03' and expiry_date = '2027-09-02'
                              and insurance_provider_name = 'Test Insurance Berhad'

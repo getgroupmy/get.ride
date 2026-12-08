@@ -321,7 +321,7 @@ insert into public.provider_documents (partner_id, auth_user_id, doc_id, doc_nam
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status,
                             service_countries, partner_types, energy_type, joined_at) values
   ('00000000-0000-0000-0000-0000000306d1', '00000000-0000-0000-0000-0000000306b1', '00000000-0000-0000-0000-0000000306e1',
-   'TST 3061', 'Testmake', 'Alpha', 'Silver', 'approved', '{Semenanjung 306}', '{eHailing}', 'Petrol', now());
+   'TST3061', 'Testmake', 'Alpha', 'Silver', 'approved', '{Semenanjung 306}', '{eHailing}', 'Petrol', now());
 insert into public.vehicle_active_session (vehicle_id, user_id) values
   ('00000000-0000-0000-0000-0000000306d1', '00000000-0000-0000-0000-0000000306b1');
 insert into public.vehicle_documents (vehicle_id, permit_type_id, status, doc_id, doc_name, expiry_date) values

@@ -56,9 +56,9 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
 insert into public.vehicle (id, auth_user_id, owner_partner_id, plate, make, model, color, status,
                             service_countries, partner_types, energy_type, joined_at) values
   ('00000000-0000-0000-0000-0000000260f1', '00000000-0000-0000-0000-0000000260b1', '00000000-0000-0000-0000-0000000260e1',
-   'TST 2601', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{eHailing}', 'Petrol', now() - interval '3 days'),
+   'TST2601', 'Testmake', 'Alpha', 'Silver', 'approved', '{Malaysia}', '{eHailing}', 'Petrol', now() - interval '3 days'),
   ('00000000-0000-0000-0000-0000000260f2', '00000000-0000-0000-0000-0000000260b2', '00000000-0000-0000-0000-0000000260e2',
-   'TST 2602', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{eHailing}', 'Petrol', now() - interval '3 days');
+   'TST2602', 'Testmake', 'Beta', 'Blue', 'approved', '{Malaysia}', '{eHailing}', 'Petrol', now() - interval '3 days');
 
 insert into public.driver_presence (profile_id, online, lat, lng) values
   ('00000000-0000-0000-0000-0000000260b1', true, 3.1, 101.6),
@@ -128,7 +128,7 @@ reset role;
 
 select pg_temp.check(
   pg_temp.car('00000000-0000-0000-0000-000000026001')
-    = 'TST 2601 | Silver Testmake Alpha | 00000000-0000-0000-0000-0000000260f1',
+    = 'TST2601 | Silver Testmake Alpha | 00000000-0000-0000-0000-0000000260f1',
   'the open bid gets the plate, the car and the vehicle when the session starts: '
     || pg_temp.car('00000000-0000-0000-0000-000000026001'));
 select pg_temp.check(
@@ -152,7 +152,7 @@ select pg_temp.check(pg_temp.car('00000000-0000-0000-0000-000000026004') = '- | 
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000260a1');
 select pg_temp.check(
-  (select partner_plate = 'TST 2601' and partner_vehicle = 'Silver Testmake Alpha'
+  (select partner_plate = 'TST2601' and partner_vehicle = 'Silver Testmake Alpha'
      from public.ride_requests where id = '00000000-0000-0000-0000-000000026001'),
   'the rider sees the plate and car on the offer');
 reset role;
@@ -187,14 +187,14 @@ update public.ride_requests set partner_live_lat = 3.1, partner_live_lng = 101.6
 reset role;
 select pg_temp.check(
   pg_temp.car('00000000-0000-0000-0000-000000026004')
-    = 'TST 2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
+    = 'TST2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
   'the driver''s next write on the bid fills the plate, car and vehicle: '
     || pg_temp.car('00000000-0000-0000-0000-000000026004'));
 
 -- A blank card on a ride with its vehicle already stamped: the rider's write fills it.
 update public.ride_requests set partner_plate = ' ', partner_vehicle = null
  where id = '00000000-0000-0000-0000-000000026004';
-select pg_temp.check(pg_temp.car('00000000-0000-0000-0000-000000026004') = 'TST 2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
+select pg_temp.check(pg_temp.car('00000000-0000-0000-0000-000000026004') = 'TST2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
   'a server write that blanks the card is filled back at once');
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000260a4');
@@ -203,7 +203,7 @@ update public.ride_requests set user_live_lat = 3.1, user_live_lng = 101.6, user
 reset role;
 select pg_temp.check(
   pg_temp.car('00000000-0000-0000-0000-000000026004')
-    = 'TST 2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
+    = 'TST2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
   'the rider''s write keeps the filled card: ' || pg_temp.car('00000000-0000-0000-0000-000000026004'));
 
 -- The completed ride is still untouched by a later write.

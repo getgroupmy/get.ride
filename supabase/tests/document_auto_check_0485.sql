@@ -27,7 +27,7 @@ on conflict (id) do update set name = excluded.name, ic = excluded.ic;
 insert into public.partners (id, name, phone, auth_user_id, ic) values
   ('00000000-0000-0000-0000-0000000485b1', 'AINA BINTI RAHMAN', '60100004851', '00000000-0000-0000-0000-0000000485a1', '900101145678');
 insert into public.vehicle (id, plate, auth_user_id, grant_owner_name, grant_owner_id) values
-  ('00000000-0000-0000-0000-0000000485c1', 'WXY 1234', '00000000-0000-0000-0000-0000000485a1', 'AINA BINTI RAHMAN', '900101-14-5678');
+  ('00000000-0000-0000-0000-0000000485c1', 'WXY1234', '00000000-0000-0000-0000-0000000485a1', 'AINA BINTI RAHMAN', '900101-14-5678');
 insert into public.required_document (id, values) values
   ('00000000-0000-0000-0000-0000000485d1', '{"name": "Vehicle Insurance", "requireExpiryDate": true, "hasPhoto": false}'),
   ('00000000-0000-0000-0000-0000000485d2', '{"name": "Driving License", "requireExpiryDate": true, "hasPhoto": true}');
@@ -50,7 +50,7 @@ set local role service_role;
 
 -- The source the function reads.
 select pg_temp.check(
-  (public.document_auto_check_source('vehicle_documents', '00000000-0000-0000-0000-0000000485e1') -> 'vehicle' ->> 'plate') = 'WXY 1234'
+  (public.document_auto_check_source('vehicle_documents', '00000000-0000-0000-0000-0000000485e1') -> 'vehicle' ->> 'plate') = 'WXY1234'
   and (public.document_auto_check_source('vehicle_documents', '00000000-0000-0000-0000-0000000485e1') -> 'person' -> 'ids') ? '900101145678',
   'source carries the vehicle and the partner');
 

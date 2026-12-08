@@ -48,12 +48,12 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
    'unapproved', '{Test0402 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}')
 on conflict (id) do nothing;
 insert into public.vehicle (id, plate, auth_user_id, owner_partner_id, status, year) values
-  ('00000000-0000-0000-0000-0000000402c1', 'VOC 4021', '00000000-0000-0000-0000-0000000402b1',
+  ('00000000-0000-0000-0000-0000000402c1', 'VOC4021', '00000000-0000-0000-0000-0000000402b1',
    '00000000-0000-0000-0000-0000000402f1', 'unapproved', '2022'),
-  ('00000000-0000-0000-0000-0000000402c2', 'VOC 4022', '00000000-0000-0000-0000-0000000402b2',
+  ('00000000-0000-0000-0000-0000000402c2', 'VOC4022', '00000000-0000-0000-0000-0000000402b2',
    '00000000-0000-0000-0000-0000000402f2', 'unapproved', '2022'),
   -- Legacy: already approved, no VOC on file.
-  ('00000000-0000-0000-0000-0000000402c3', 'VOC 4023', '00000000-0000-0000-0000-0000000402b3',
+  ('00000000-0000-0000-0000-0000000402c3', 'VOC4023', '00000000-0000-0000-0000-0000000402b3',
    '00000000-0000-0000-0000-0000000402f3', 'approved', '2018')
 on conflict (id) do nothing;
 update public.partners set registration_vehicle_id = '00000000-0000-0000-0000-0000000402c1'

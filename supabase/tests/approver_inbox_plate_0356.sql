@@ -20,7 +20,7 @@ insert into public.profiles (id, name, phone) values
 on conflict (id) do update set name = excluded.name;
 
 insert into public.vehicle (id, auth_user_id, plate, make, model, color) values
-  ('00000000-0000-0000-0000-0000003561f1', '00000000-0000-0000-0000-0000000356b1', ' TST 3561 ', 'Testmake', 'Car', 'Black')
+  ('00000000-0000-0000-0000-0000003561f1', '00000000-0000-0000-0000-0000000356b1', 'TST3561', 'Testmake', 'Car', 'Black')
 on conflict (id) do nothing;
 insert into public.vehicle_documents (id, vehicle_id, auth_user_id, doc_id, doc_name, status, file_url) values
   ('00000000-0000-0000-0000-0000003562f1', '00000000-0000-0000-0000-0000003561f1',
@@ -47,8 +47,8 @@ grant execute on function pg_temp.check(boolean, text), pg_temp.as_user(uuid) to
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000356a1');
 
--- 1. A vehicle document carries its vehicle's plate, trimmed.
-select pg_temp.check((select plate = 'TST 3561' from public.approver_pending_documents()
+-- 1. A vehicle document carries its vehicle's plate, trimmed (saved without spaces, 0506).
+select pg_temp.check((select plate = 'TST3561' from public.approver_pending_documents()
                        where doc_pk = '00000000-0000-0000-0000-0000003562f1'),
   'a vehicle document carries its vehicle''s plate, trimmed');
 
