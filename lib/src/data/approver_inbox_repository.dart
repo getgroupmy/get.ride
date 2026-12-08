@@ -1330,6 +1330,14 @@ class ApproverInboxRepository {
 
   /// Re-read (0499): the server reads the stored photo again. Answers when
   /// the last reading was made, for [rereadResult].
+  /// "Use reading" (0511): set one of the vehicle's details to what the
+  /// server read off [doc] for [field] (chassis, engine, ownerName, year,
+  /// makeModel). The server takes the value from the reading itself.
+  Future<String?> useReading(ApproverDoc doc, String field) async {
+    final r = await _db.rpc('approver_use_reading', params: {'p_source': doc.source, 'p_id': doc.id, 'p_field': field});
+    return r is Map ? r['value'] as String? : null;
+  }
+
   Future<String?> reread(ApproverDoc doc) async {
     final r = await _db.rpc('approver_document_reread', params: {'p_source': doc.source, 'p_id': doc.id});
     return r is Map ? r['checked_at'] as String? : null;
