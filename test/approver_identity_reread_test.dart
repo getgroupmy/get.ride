@@ -81,11 +81,17 @@ void main() {
     expect(find.textContaining('Read again: name TEST PERSON'), findsOneWidget);
   });
 
-  testWidgets('no Re-read on a selfie, a decided ID, or for a view-only approver', (tester) async {
+  testWidgets('no Re-read on a selfie', (tester) async {
     await pump(tester, _id(key: 'selfie'));
     expect(find.byKey(const ValueKey('approver-id-reread')), findsNothing);
+  });
+
+  testWidgets('no Re-read on a decided ID', (tester) async {
     await pump(tester, _id(status: 'Approved'));
     expect(find.byKey(const ValueKey('approver-id-reread')), findsNothing);
+  });
+
+  testWidgets('no Re-read for a view-only approver', (tester) async {
     await pump(tester, _id(), grant: _grant(approve: false, upload: false));
     expect(find.byKey(const ValueKey('approver-id-reread')), findsNothing);
   });
