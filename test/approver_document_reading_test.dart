@@ -228,9 +228,19 @@ void colourTests() {
     expect(d.kind.id, 'grant');
     expect(d.missing.map((r) => r.row.field.key), isNot(contains('colour')));
     expect(d.required.map((r) => r.row.field.key), isNot(contains('colour')));
-    expect(d.summary, startsWith('2 of ${d.kind.fields.length - 1} required fields captured'));
+    expect(d.summary, startsWith('2 of ${d.kind.fields.length - 3} required fields captured'));
     final c = d.rows.firstWhere((r) => r.row.field.key == 'colour');
     expect([c.captured, c.row.onFile], [false, 'WHITE']);
+  });
+
+  test('the seating capacity and ownership claim are not required: an e-VOC or VOC has neither', () {
+    final d = capturedDoc(_evoc(), today: _today)!;
+    for (final k in ['seats', 'ownershipClaim']) {
+      expect(d.missing.map((r) => r.row.field.key), isNot(contains(k)));
+      expect(d.required.map((r) => r.row.field.key), isNot(contains(k)));
+    }
+    final read = capturedDoc(_evoc(readFields: {'seats': '5'}), today: _today)!;
+    expect(read.required.map((r) => r.row.field.key), contains('seats'), reason: 'an older grant that prints it');
   });
 
   test('an older grant that prints the colour: compared with what was keyed in, Malay is only to check', () {
