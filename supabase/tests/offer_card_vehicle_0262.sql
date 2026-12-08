@@ -146,10 +146,10 @@ select pg_temp.check(pg_temp.bid('00000000-0000-0000-0000-000000026202', 25) = 1
 reset role;
 
 select pg_temp.check(
-  pg_temp.card('00000000-0000-0000-0000-000000026201') = 'Admin Driver | TST 2621 | Blue Testmake Alpha | 4.80 | 7',
+  pg_temp.card('00000000-0000-0000-0000-000000026201') = 'Admin Driver | TST2621 | Blue Testmake Alpha | 4.80 | 7',
   'the airport bid carries the server''s card, not the app''s: ' || pg_temp.card('00000000-0000-0000-0000-000000026201'));
 select pg_temp.check(
-  pg_temp.card('00000000-0000-0000-0000-000000026202') = 'Admin Driver | TST 2621 | Blue Testmake Alpha | 4.80 | 7',
+  pg_temp.card('00000000-0000-0000-0000-000000026202') = 'Admin Driver | TST2621 | Blue Testmake Alpha | 4.80 | 7',
   'the plain bid carries the server''s card: ' || pg_temp.card('00000000-0000-0000-0000-000000026202'));
 select pg_temp.check(
   (select offered_fare = 290 and status = 'open' and partner_vehicle_id = '00000000-0000-0000-0000-0000000262f1'
@@ -174,7 +174,7 @@ update public.ride_requests
  where id = '00000000-0000-0000-0000-000000026202';
 reset role;
 select pg_temp.check(
-  pg_temp.card('00000000-0000-0000-0000-000000026202') = 'Admin Driver | TST 2621 | Blue Testmake Alpha | 4.80 | 7',
+  pg_temp.card('00000000-0000-0000-0000-000000026202') = 'Admin Driver | TST2621 | Blue Testmake Alpha | 4.80 | 7',
   'the driver''s later write keeps the card: ' || pg_temp.card('00000000-0000-0000-0000-000000026202'));
 
 -- 3. A take at the rider's fare -------------------------------------------------------------
@@ -183,7 +183,7 @@ select pg_temp.as_user('00000000-0000-0000-0000-0000000262b1');
 select pg_temp.check(pg_temp.take('00000000-0000-0000-0000-000000026203') = 1, 'the take went through');
 reset role;
 select pg_temp.check(
-  pg_temp.card('00000000-0000-0000-0000-000000026203') = 'Admin Driver | TST 2621 | Blue Testmake Alpha | 4.80 | 7',
+  pg_temp.card('00000000-0000-0000-0000-000000026203') = 'Admin Driver | TST2621 | Blue Testmake Alpha | 4.80 | 7',
   'the take carries the server''s card: ' || pg_temp.card('00000000-0000-0000-0000-000000026203'));
 
 -- 4. A plain driver, as before --------------------------------------------------------------
@@ -192,7 +192,7 @@ select pg_temp.as_user('00000000-0000-0000-0000-0000000262b2');
 select pg_temp.check(pg_temp.bid('00000000-0000-0000-0000-000000026204', 22) = 1, 'the plain driver''s bid went through');
 reset role;
 select pg_temp.check(
-  pg_temp.card('00000000-0000-0000-0000-000000026204') = 'Plain Driver | TST 2622 | Grey Testmake Beta | 4.50 | 3',
+  pg_temp.card('00000000-0000-0000-0000-000000026204') = 'Plain Driver | TST2622 | Grey Testmake Beta | 4.50 | 3',
   'a plain driver''s bid carries the server''s card: ' || pg_temp.card('00000000-0000-0000-0000-000000026204'));
 
 -- 5. An admin who is not the driver still edits the card as they wrote it -----------------

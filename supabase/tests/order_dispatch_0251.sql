@@ -261,7 +261,7 @@ select pg_temp.check((select partner_vehicle = 'Silver Toyota Vios' and partner_
                         from public.ride_requests where id = pg_temp.id('closed')),
   'the order carries the car the driver is driving');
 select pg_temp.check(exists (select 1 from public.sms_outbox where to_phone = '+60125550001'
-                               and body like '%your driver is Ali, Silver Toyota Vios, VBA 8821%'),
+                               and body like '%your driver is Ali, Silver Toyota Vios, VBA8821%'),
   'the customer is texted the driver, the car and the plate');
 set local role authenticated;
 

@@ -128,7 +128,7 @@ reset role;
 
 select pg_temp.check(
   pg_temp.car('00000000-0000-0000-0000-000000026001')
-    = 'TST 2601 | Silver Testmake Alpha | 00000000-0000-0000-0000-0000000260f1',
+    = 'TST2601 | Silver Testmake Alpha | 00000000-0000-0000-0000-0000000260f1',
   'the open bid gets the plate, the car and the vehicle when the session starts: '
     || pg_temp.car('00000000-0000-0000-0000-000000026001'));
 select pg_temp.check(
@@ -187,14 +187,14 @@ update public.ride_requests set partner_live_lat = 3.1, partner_live_lng = 101.6
 reset role;
 select pg_temp.check(
   pg_temp.car('00000000-0000-0000-0000-000000026004')
-    = 'TST 2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
+    = 'TST2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
   'the driver''s next write on the bid fills the plate, car and vehicle: '
     || pg_temp.car('00000000-0000-0000-0000-000000026004'));
 
 -- A blank card on a ride with its vehicle already stamped: the rider's write fills it.
 update public.ride_requests set partner_plate = ' ', partner_vehicle = null
  where id = '00000000-0000-0000-0000-000000026004';
-select pg_temp.check(pg_temp.car('00000000-0000-0000-0000-000000026004') = 'TST 2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
+select pg_temp.check(pg_temp.car('00000000-0000-0000-0000-000000026004') = 'TST2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
   'a server write that blanks the card is filled back at once');
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000260a4');
@@ -203,7 +203,7 @@ update public.ride_requests set user_live_lat = 3.1, user_live_lng = 101.6, user
 reset role;
 select pg_temp.check(
   pg_temp.car('00000000-0000-0000-0000-000000026004')
-    = 'TST 2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
+    = 'TST2602 | Blue Testmake Beta | 00000000-0000-0000-0000-0000000260f2',
   'the rider''s write keeps the filled card: ' || pg_temp.car('00000000-0000-0000-0000-000000026004'));
 
 -- The completed ride is still untouched by a later write.

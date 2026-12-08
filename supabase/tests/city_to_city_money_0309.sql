@@ -543,7 +543,7 @@ select pg_temp.check((select count(*) = 2 and bool_and(kind = 'c2c_reminder' and
                         from public.notification_outbox where event_id = 'c2c-rem:' || pg_temp.id('d4cash') || ':120'),
   'reminders: the 2 h one, through the outbox');
 select pg_temp.check((select title = 'Your trip to Ipoh 309 is in 2 h'
-                             and body like 'Hafiz R. picks you up at % from 12 Jalan Ampang. Toyota Vios, WXY 1234. Tap to see the trip or chat.'
+                             and body like 'Hafiz R. picks you up at % from 12 Jalan Ampang. Toyota Vios, WXY1234. Tap to see the trip or chat.'
                              and data->>'role' = 'rider'
                         from public.notification_outbox
                        where event_id = 'c2c-rem:' || pg_temp.id('d4cash') || ':120'

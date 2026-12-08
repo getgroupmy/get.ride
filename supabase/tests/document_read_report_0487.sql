@@ -55,7 +55,7 @@ insert into public.vehicle_documents (id, vehicle_id, partner_id, doc_id, doc_na
    'insurance', 'Vehicle Insurance', 'https://x/vehicle-documents/v/ins/front-1.jpg', 'Pending Review', null);
 select public.document_auto_check_apply('vehicle_documents', '00000000-0000-0000-0000-0000000487d1',
   'https://x/vehicle-documents/v/ins/front-1.jpg',
-  '{"ok": true, "reasons": [], "read": {"plate": "TST 4870", "number": "POL-0001", "start": "2026-09-03",
+  '{"ok": true, "reasons": [], "read": {"plate": "TST4870", "number": "POL-0001", "start": "2026-09-03",
     "expiry": "2027-09-02", "insurer": "Test Insurance Berhad"}}');
 select pg_temp.check((select document_number = 'POL-0001' and start_date = '2026-09-03' and expiry_date = '2027-09-02'
                              and insurance_provider_name = 'Test Insurance Berhad'
