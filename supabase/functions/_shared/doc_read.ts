@@ -11,11 +11,22 @@
  * document-auto-check (the server's own check of the stored file). The
  * network is injected so it is tested without a server.
  */
-import { docOcrExtractFields, type DocumentAiContext, type InlineImage } from "./doc_ai.ts";
-import { OCR_EXTRACT_TIMEOUT_MS, ocrExtractRequest, ocrServer, readOcrExtract } from "./doc_ocr.ts";
+import { applyOcrFields, docOcrExtractFields, type DocumentAiContext, type InlineImage } from "./doc_ai.ts";
 import {
+  OCR_EXTRACT_TIMEOUT_MS,
+  OCR_VISION_TIMEOUT_MS,
+  ocrExtractRequest,
+  READ_BUDGET_MS,
+  ocrServer,
+  readOcrExtract,
+} from "./doc_ocr.ts";
+import {
+  appKindOf,
   docCheckFieldsFrom,
+  dropUnfounded,
+  fillGaps,
   isVocationalDoc,
+  missingKeyFields,
   ocrAnalyseRequest,
   type OcrKind,
   type OcrType,
@@ -88,6 +99,102 @@ export async function readDocument(
   const sides = kind === "licence" && back != null &&
     !isVocationalDoc(ctx.docName);
 
+  // GET.ocr Vision is slow: a call never runs past the reading's budget.
+  const started = Date.now();
+  const visionTimeout = () => Math.min(OCR_VISION_TIMEOUT_MS, READ_BUDGET_MS - (Date.now() - started));
+  /** GET.ocr's reading of one side as [type]; [engine] "vision": GET.ocr Vision's. */
+  const analyse = async (side: InlineImage, type: OcrType, engine?: "vision") => {
+    const r = ocrAnalyseRequest(
+      ocrSrv!,
+      side.base64,
+      type,
+      opts.refFor?.(side === back ? "back" : "front") ?? null,
+      engine,
+    );
+    const res = await get(r.url, {
+      method: r.method,
+      headers: r.headers,
+      body: r.body,
+      signal: AbortSignal.timeout(engine ? visionTimeout() : OCR_EXTRACT_TIMEOUT_MS),
+    });
+    const body = await res.json().catch(() => null);
+    return readOcrAnalyse(res.status, engine ? dropUnfounded(body) : body);
+  };
+  /** GET.ocr's reading of the front by our own field list; [engine] "vision": GET.ocr Vision's. */
+  const extract = async (engine?: "vision") => {
+    const r = ocrExtractRequest(
+      ocrSrv!,
+      front.base64,
+      docOcrExtractFields(ctx),
+      opts.refFor?.("front") ?? null,
+      engine,
+    );
+    const res = await get(r.url, {
+      method: r.method,
+      headers: r.headers,
+      body: r.body,
+      signal: AbortSignal.timeout(engine ? visionTimeout() : OCR_EXTRACT_TIMEOUT_MS),
+    });
+    const body = await res.json().catch(() => null);
+    return readOcrExtract(res.status, engine ? dropUnfounded(body) : body);
+  };
+  /** The document as the app knows it (doc_kinds.dart), for what it must show. */
+  const appKind = kind ?? appKindOf(ctx.docName, askedKeys);
+  /**
+   * GET.ocr Vision's second look, when [fields] (a first reading: `pf_<key>`
+   * and the common fields) lacks a field the document must show or read it
+   * as junk. The photo is sent again as the same document type, with
+   * engine=vision; what it reads fills [fields] (in place) only where the
+   * first reading left a gap. Returns the fields filled (doc_kinds.dart keys).
+   * Vision down, not installed or saying it is another paper: nothing changes.
+   */
+  const visionFill = async (fields: Record<string, unknown>): Promise<string[]> => {
+    const missing = missingKeyFields(appKind, fields, askedKeys);
+    if (!ocrSrv || !missing.length) return [];
+    const type = kind ? ocrTypeFor(kind, ctx.docName, askedKeys) : null;
+    const label = type ?? "custom";
+    const filled: string[] = [];
+    // A grant's back is read too when its front leaves a gap (a two-page VOC).
+    for (const side of type && kind === "grant" && back ? [front, back] : [front]) {
+      if (side !== front && !missingKeyFields(appKind, fields, askedKeys).length) break;
+      // GET.ocr's Mac runs one model at a time, so Vision is asked only with
+      // time left for it.
+      if (visionTimeout() < 20_000) {
+        log(`get.ocr vision ${label}: no time left`);
+        break;
+      }
+      try {
+        let more: Record<string, unknown> | null;
+        if (type) {
+          const v = await analyse(side, type, "vision");
+          if ("wrong" in v) {
+            log(`get.ocr vision ${label}: says ${v.wrong.label}`);
+            break;
+          }
+          if (!("fields" in v)) {
+            log(`get.ocr vision ${label}: ${v.error}`);
+            break;
+          }
+          more = docCheckFieldsFrom(type, v.fields, askedKeys, v.label);
+        } else {
+          const v = await extract("vision");
+          if ("error" in v) {
+            log(`get.ocr vision ${label}: ${v.error}`);
+            break;
+          }
+          more = v.fields;
+        }
+        filled.push(...fillGaps(fields, more ?? {}));
+      } catch (e) {
+        log(`get.ocr vision ${label}: ${e instanceof Error ? e.message : e}`);
+        break;
+      }
+    }
+    const shown = [...new Set(filled)].filter((k) => k !== "documentType" && k !== "documentName");
+    log(`get.ocr vision ${label}: ${missing.length} field(s) missing, ${shown.length} filled`);
+    return shown;
+  };
+
   /** GET.eKYC's reading, or null when it has none. */
   const viaEkyc = async (): Promise<DocRead | null> => {
     if (!ekyc) return null;
@@ -155,22 +262,6 @@ export async function readDocument(
     let identity: Parameters<typeof verdictFromOcr>[0] | null = null;
     let fields: Record<string, unknown> | null = null;
     let reachable = true;
-    /** GET.ocr's reading of one side as [type]. */
-    const analyse = async (side: InlineImage, type: OcrType) => {
-      const r = ocrAnalyseRequest(
-        ocrSrv,
-        side.base64,
-        type,
-        opts.refFor?.(side === back ? "back" : "front") ?? null,
-      );
-      const res = await get(r.url, {
-        method: r.method,
-        headers: r.headers,
-        body: r.body,
-        signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
-      });
-      return readOcrAnalyse(res.status, await res.json().catch(() => null));
-    };
     if (kind) {
       const type = ocrTypeFor(kind, ctx.docName, askedKeys);
       try {
@@ -222,22 +313,7 @@ export async function readDocument(
     }
     if (!fields && reachable && !(identity && "wrong" in identity)) {
       try {
-        const r = ocrExtractRequest(
-          ocrSrv,
-          front.base64,
-          docOcrExtractFields(ctx),
-          opts.refFor?.("front") ?? null,
-        );
-        const res = await get(r.url, {
-          method: r.method,
-          headers: r.headers,
-          body: r.body,
-          signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
-        });
-        const read = readOcrExtract(
-          res.status,
-          await res.json().catch(() => null),
-        );
+        const read = await extract();
         if (!("error" in read) && Object.keys(read.fields).length > 0) {
           fields = read.fields;
           identity ??= {
@@ -249,24 +325,60 @@ export async function readDocument(
         log(`get.ocr extract: ${e instanceof Error ? e.message : e}`);
       }
     }
+    // A field the paper must show missed, or read as junk: GET.ocr Vision.
+    let vision: string[] = [];
+    if (reachable && !(identity && "wrong" in identity)) {
+      const into = fields ?? {};
+      vision = await visionFill(into);
+      if (Object.keys(into).length) {
+        fields = into;
+        identity ??= {
+          confirmed: null,
+          label: typeof into.documentType === "string" ? into.documentType : undefined,
+        };
+      }
+    }
     if (!identity) return null;
-    const read = { result: verdictFromOcr(identity, fields, ctx, now) };
+    const verdict = verdictFromOcr(identity, fields, ctx, now);
+    const read = { result: vision.length ? { ...verdict, vision } : verdict };
     return fields || "wrong" in identity ? { done: read } : { partial: read };
   };
 
   const ekyc = ekycServer(apiProviders);
   const ocrSrv = ocrServer(apiProviders);
   if (!ekyc && !ocrSrv) return { result: null, reason: "no_reader" };
+  /** GET.eKYC's reading with GET.ocr Vision's for the fields it missed. */
+  const ekycWithVision = async (e: DocRead): Promise<DocRead> => {
+    const r = e.result;
+    if (!r || !ocrSrv || !r.isRelevant) return e;
+    const ex = r.extracted;
+    const have: Record<string, unknown> = {
+      documentNumber: ex.documentNumber,
+      startDate: ex.startDate,
+      expiryDate: ex.expiryDate,
+      ...Object.fromEntries(Object.entries(ex.permitFields ?? {}).map(([k, v]) => [`pf_${k}`, v])),
+    };
+    const before = { ...have };
+    const filled = await visionFill(have);
+    if (!filled.length) return e;
+    // Only what GET.eKYC left empty or junk: its own reading stands.
+    const gaps = Object.fromEntries(
+      Object.entries(have).filter(([k, v]) => v !== before[k] && k !== "documentType" && k !== "documentName"),
+    );
+    const merged = applyOcrFields(r, gaps, ctx, now);
+    return { ...e, result: { ...r, ...merged, engine: r.engine, vision: filled } };
+  };
+
   if (ocrReadsFirst(kind)) {
     const o = await viaOcr();
     if (o?.done) return o.done;
     const e = await viaEkyc();
-    if (e) return e;
+    if (e) return await ekycWithVision(e);
     return o?.partial ??
       { result: null, reason: ocrSrv ? "not_read" : "ekyc_failed" };
   }
   const e = await viaEkyc();
-  if (e) return e;
+  if (e) return await ekycWithVision(e);
   if (!ocrSrv) return { result: null, reason: "ekyc_failed" };
   const o = await viaOcr();
   return o?.done ?? o?.partial ?? { result: null, reason: "not_read" };

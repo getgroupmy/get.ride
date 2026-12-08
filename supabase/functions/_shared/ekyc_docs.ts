@@ -17,7 +17,12 @@ import type { FaceServer } from "./face_server.ts";
 export const EKYC_DOC_READ_TIMEOUT_MS = 35_000;
 
 export type DocEngine = "get.ekyc" | "get.ocr";
-export type DocCheckResult = DocumentAiVerificationResult & { engine: DocEngine };
+export type DocCheckResult = DocumentAiVerificationResult & {
+  engine: DocEngine;
+  /** The fields (doc_kinds.dart keys) GET.ocr Vision read when the first
+   *  reading missed them (doc_read.ts). */
+  vision?: string[];
+};
 
 /** GET.eKYC's document_type for a GET.ride document (its /guide/meta list), or
  *  "auto" to let it tell. A PSV or GDL licence is read as a driving licence:

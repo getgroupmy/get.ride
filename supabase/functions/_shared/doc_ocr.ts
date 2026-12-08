@@ -173,6 +173,16 @@ export function isOcrReader(input: unknown): boolean {
   return (input as { reader?: unknown } | null)?.reader === OCR_READER;
 }
 
+/** GET.ocr Vision (engine=vision) reads a page with a vision model (up to
+ *  180 s a page on GET.ocr's side) and then its model fills the fields: far
+ *  slower than the first reading. A call is allowed this long at most, and
+ *  never past the time the edge function has left (see doc_read.ts). */
+export const OCR_VISION_TIMEOUT_MS = 100_000;
+
+/** A whole reading (first pass, GET.eKYC and Vision) ends within this, under
+ *  the edge function's own limit: Vision is not started without 20 s left. */
+export const READ_BUDGET_MS = 140_000;
+
 /** How long to wait for GET.ocr's /v1/extract (its model reads the fields). */
 export const OCR_EXTRACT_TIMEOUT_MS = 45000;
 
@@ -189,12 +199,19 @@ export function ocrExtractRequest(
   imageBase64: string,
   fields: Record<string, unknown>,
   ref?: string | null,
+  engine?: "vision",
 ) {
   return {
     url: `${server.url}/v1/extract`,
     method: "POST" as const,
     headers: { "Content-Type": "application/json", "X-API-Key": server.secret },
-    body: JSON.stringify({ file: imageBase64, type: "custom", fields: JSON.stringify(fields), ...refField(ref) }),
+    body: JSON.stringify({
+      file: imageBase64,
+      type: "custom",
+      fields: JSON.stringify(fields),
+      ...(engine ? { engine } : {}),
+      ...refField(ref),
+    }),
   };
 }
 

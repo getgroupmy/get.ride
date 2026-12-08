@@ -284,3 +284,157 @@ Deno.test("GET.ocr: a grant on one photo is read once", async () => {
   assertEquals(r.result!.extracted.permitFields?.ownerName, "TEST OWNER");
   assertEquals(srv.calls.length, 1);
 });
+
+/** The engine each call asked for ("standard" when none). */
+function engineServer(answer: (side: string, engine: string) => { status?: number; body: unknown }) {
+  const calls: { side: string; engine: string }[] = [];
+  const fetch = async (_url: string, init: RequestInit) => {
+    const form = init.body as FormData;
+    const side = await (form.get("file") as Blob).text();
+    const engine = String(form.get("engine") ?? "standard");
+    calls.push({ side, engine });
+    const a = answer(side, engine);
+    return new Response(JSON.stringify(a.body), { status: a.status ?? 200 });
+  };
+  return { calls, fetch };
+}
+const grantRead = (fields: Record<string, unknown>) => ({
+  body: { identify: { matches_expected: true, label: "Vehicle grant" }, extract: { status: "done", fields } },
+});
+const grantKeys = ["plate", "ownerName", "engine", "chassis"];
+const grantCtx2: DocumentAiContext = {
+  docName: "VOC / Vehicle grant",
+  permitFields: grantKeys.map((key) => ({ key, label: key, labelLocal: null, kind: "text" as const })),
+};
+
+Deno.test("GET.ocr Vision reads a grant again when its owner was not read, and fills only that", async () => {
+  const srv = engineServer((_side, engine) =>
+    engine === "vision"
+      ? grantRead({ plate_number: "VIS 9999", owner_name: "TEST OWNER", engine_number: "VISENGINE9" })
+      : grantRead({ plate_number: "TST 1234", engine_number: "TESTENGINE1", chassis_number: "TESTCHASSIS0001" })
+  );
+  const r = await readDocument(ocrOnly, [FRONT], grantCtx2, "grant", grantKeys, now, { fetch: srv.fetch, log: () => {} });
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals(pf.ownerName, "TEST OWNER", "the owner from Vision");
+  assertEquals(pf.plate, "TST 1234", "the first reading's plate stays");
+  assertEquals(pf.engine, "TESTENGINE1", "the first reading's engine stays");
+  assertEquals(r.result!.vision, ["ownerName"]);
+  assertEquals(srv.calls.map((c) => c.engine), ["standard", "vision"]);
+});
+
+Deno.test("GET.ocr Vision replaces an owner read as label words and an engine number with no digit", async () => {
+  const srv = engineServer((_side, engine) =>
+    engine === "vision"
+      ? grantRead({ owner_name: "TEST OWNER", engine_number: "TESTENGINE1" })
+      : grantRead({
+        plate_number: "TST 1234",
+        owner_name: "NAMA PEMUNYA BERDAFTAR",
+        engine_number: "/NO.",
+        chassis_number: "TESTCHASSIS0001",
+      })
+  );
+  const r = await readDocument(ocrOnly, [FRONT], grantCtx2, "grant", grantKeys, now, { fetch: srv.fetch, log: () => {} });
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals([pf.ownerName, pf.engine], ["TEST OWNER", "TESTENGINE1"]);
+  assertEquals(r.result!.vision?.sort(), ["engine", "ownerName"]);
+});
+
+Deno.test("a grant on two photos: Vision reads the back only when the front left a gap", async () => {
+  const srv = engineServer((side, engine) =>
+    engine === "standard"
+      ? grantRead(side === "front" ? { plate_number: "TST 1234", engine_number: "TESTENGINE1" } : {})
+      : grantRead(side === "front" ? { owner_name: "TEST OWNER" } : { chassis_number: "TESTCHASSIS0001" })
+  );
+  const r = await readDocument(ocrOnly, [FRONT, BACK], grantCtx2, "grant", grantKeys, now, {
+    fetch: srv.fetch,
+    log: () => {},
+  });
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals([pf.ownerName, pf.chassis], ["TEST OWNER", "TESTCHASSIS0001"]);
+  assertEquals(srv.calls.map((c) => `${c.side}:${c.engine}`), [
+    "front:standard",
+    "back:standard",
+    "front:vision",
+    "back:vision",
+  ]);
+});
+
+Deno.test("GET.ocr Vision not installed or down: the first reading stands", async () => {
+  const srv = engineServer((_side, engine) =>
+    engine === "vision"
+      ? { status: 503, body: { error: "reader_unavailable", message: "the vision reader is not available" } }
+      : grantRead({ plate_number: "TST 1234", engine_number: "TESTENGINE1", chassis_number: "TESTCHASSIS0001" })
+  );
+  const r = await readDocument(ocrOnly, [FRONT], grantCtx2, "grant", grantKeys, now, { fetch: srv.fetch, log: () => {} });
+  assertEquals(r.result!.extracted.permitFields?.plate, "TST 1234");
+  assertEquals(r.result!.extracted.permitFields?.ownerName ?? null, null);
+  assertEquals(r.result!.vision, undefined);
+  assertEquals(r.result!.engine, "get.ocr");
+});
+
+Deno.test("every key field read: GET.ocr Vision is not asked", async () => {
+  const srv = engineServer(() =>
+    grantRead({
+      plate_number: "TST 1234",
+      owner_name: "TEST OWNER",
+      engine_number: "TESTENGINE1",
+      chassis_number: "TESTCHASSIS0001",
+    })
+  );
+  const r = await readDocument(ocrOnly, [FRONT], grantCtx2, "grant", grantKeys, now, { fetch: srv.fetch, log: () => {} });
+  assertEquals(r.result!.vision, undefined);
+  assertEquals(srv.calls.map((c) => c.engine), ["standard"]);
+});
+
+Deno.test("a licence GET.eKYC read without the holder's name: GET.ocr Vision reads it as a driving licence", async () => {
+  const keys = ["fullName", "idNumber", "validTo", "classes"];
+  const ctx: DocumentAiContext = {
+    docName: "Driving License",
+    permitFields: keys.map((key) => ({ key, label: key, labelLocal: null, kind: "text" as const })),
+  };
+  const asked: { url: string; engine: string; expect: string }[] = [];
+  const fetch = async (url: string, init: RequestInit) => {
+    const form = init.body as FormData;
+    if (url.includes("ekyc.test")) {
+      const { full_name: _, ...rest } = cdlFront.fields;
+      return new Response(JSON.stringify({ ...cdlFront, fields: rest }), { status: 200 });
+    }
+    asked.push({ url, engine: String(form.get("engine")), expect: String(form.get("expect")) });
+    return new Response(
+      JSON.stringify({
+        identify: { matches_expected: true, label: "Driving licence" },
+        extract: { status: "done", fields: { holder_name: "TEST DRIVER", id_number: "OTHER-ID" } },
+      }),
+      { status: 200 },
+    );
+  };
+  const r = await readDocument(both, [FRONT], ctx, "licence", keys, now, { fetch, log: () => {} });
+  assertEquals(asked.map((a) => [a.engine, a.expect]), [["vision", "driving_licence"]], "sent with its type");
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals(pf.fullName, "TEST DRIVER", "the name from Vision");
+  assertEquals(pf.idNumber, "900101-01-0001", "GET.eKYC's ID number stays");
+  assertEquals(r.result!.engine, "get.ekyc");
+  assertEquals(r.result!.vision, ["fullName"]);
+});
+
+Deno.test("a paper GET.ocr has no type for (a taxi card): Vision reads our field list again", async () => {
+  const keys = ["cardNumber", "fullName", "idNumber", "validTo"];
+  const ctx: DocumentAiContext = {
+    docName: "Kad Pemandu Teksi",
+    permitFields: keys.map((key) => ({ key, label: key, labelLocal: null, kind: "text" as const })),
+  };
+  const bodies: Record<string, unknown>[] = [];
+  const fetch = async (_url: string, init: RequestInit) => {
+    const b = JSON.parse(String(init.body));
+    bodies.push(b);
+    const fields = b.engine === "vision"
+      ? { pf_fullName: "TEST DRIVER", pf_validTo: "2027-01-31", pf_cardNumber: "OTHER" }
+      : { documentType: "Kad Pemandu", pf_cardNumber: "TST-0001", pf_idNumber: "900101-01-0001" };
+    return new Response(JSON.stringify({ fields }), { status: 200 });
+  };
+  const r = await readDocument(ocrOnly, [FRONT], ctx, null, keys, now, { fetch, log: () => {} });
+  assertEquals(bodies.map((b) => [b.type, b.engine ?? "standard"]), [["custom", "standard"], ["custom", "vision"]]);
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals([pf.cardNumber, pf.fullName, pf.validTo], ["TST-0001", "TEST DRIVER", "2027-01-31"]);
+  assertEquals(r.result!.vision?.sort(), ["fullName", "validTo"]);
+});

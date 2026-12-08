@@ -38,7 +38,13 @@ export type OcrType =
  * POST /v1/analyse (multipart): GET.ocr says what the paper is, whether it is
  * the [type] expected, and reads its fields as that type (want identify,extract).
  */
-export function ocrAnalyseRequest(server: FaceServer, imageBase64: string, type: OcrType, ref?: string | null) {
+export function ocrAnalyseRequest(
+  server: FaceServer,
+  imageBase64: string,
+  type: OcrType,
+  ref?: string | null,
+  engine?: "vision",
+) {
   const bin = atob(imageBase64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -46,9 +52,33 @@ export function ocrAnalyseRequest(server: FaceServer, imageBase64: string, type:
   body.append("file", new Blob([bytes]), "document");
   body.append("expect", type);
   body.append("want", "identify,extract");
+  // GET.ocr Vision: a vision model reads the picture itself (handwriting,
+  // hard photos, crossed-out print). Slower; the same fields come back.
+  if (engine) body.append("engine", engine);
   const r = (ref ?? "").trim();
   if (r) body.append("external_ref", r.slice(0, 200));
   return { url: `${server.url}/v1/analyse`, method: "POST" as const, headers: { "X-API-Key": server.secret }, body };
+}
+
+/**
+ * A GET.ocr answer (/v1/analyse or /v1/extract) without the fields its
+ * `evidence` grades "low": the model gave them but the page text does not
+ * print them. Vision's reading is taken only where the page shows it.
+ */
+export function dropUnfounded(body: unknown): unknown {
+  if (!body || typeof body !== "object") return body;
+  const obj = (v: unknown) => v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : null;
+  const strip = (part: unknown): unknown => {
+    const p = obj(part), f = obj(p?.fields), ev = obj(p?.evidence);
+    if (!p || !f || !ev) return part;
+    return { ...p, fields: Object.fromEntries(Object.entries(f).filter(([k]) => ev[k] !== "low")) };
+  };
+  const b = body as Record<string, unknown>;
+  return {
+    ...(strip(b) as Record<string, unknown>),
+    ...(b.extract ? { extract: strip(b.extract) } : {}),
+    ...(Array.isArray(b.documents) ? { documents: b.documents.map(strip) } : {}),
+  };
 }
 
 /** What /v1/analyse said about a paper expected to be one type. */
@@ -147,6 +177,115 @@ const people = (v: unknown): string | null => {
   return names.length ? names.join(", ").slice(0, 240) : null;
 };
 
+// ---- What must be read off each kind -----------------------------------------------------------
+
+/**
+ * The fields of each kind (doc_kinds.dart ids and keys) that a reading must
+ * have: those it is checked by and that every version of the paper prints
+ * (never a `notOnAll` one). One missing, or read as plain junk, sends the
+ * paper to GET.ocr Vision for a second look (doc_read.ts).
+ */
+export const DOC_KEY_FIELDS: Record<string, string[]> = {
+  grant: ["plate", "ownerName", "makeModel", "engine", "chassis", "year"],
+  licence: ["fullName", "idNumber", "validTo"],
+  roadtax: ["plate", "validTo"],
+  cover: ["plate", "insuredName", "periodTo"],
+  evp: ["plate", "holderName", "validTo"],
+  puspakom: ["plate", "result", "validTo"],
+  ssm: ["companyName", "regNumber"],
+  bank: ["holder", "accountNumber"],
+  mykad: ["icNumber", "fullName"],
+  passport: ["passportNumber", "fullName"],
+  taxi: ["fullName", "idNumber", "validTo"],
+  authorisation: ["ownerName", "driverName", "driverId", "plate"],
+  certificate: ["holderName"],
+};
+
+const CODE_KEYS = new Set(["engine", "chassis", "vin", "engine_number"]);
+const NAME_KEYS = new Set([
+  "ownerName",
+  "insuredName",
+  "holderName",
+  "fullName",
+  "holder",
+  "companyName",
+  "driverName",
+]);
+const LABEL_WORDS = /\b(NAMA|PEMUNYA|BERDAFTAR|BARU|PEMILIK|OWNERS?|REGISTERED|NAME|PENDAFTARAN|NO|TUAN|PUNYA)\b/g;
+
+/** A value read for [key] that is plainly not one: nothing, an engine or
+ *  chassis number with no digit or under 4 characters, a name of label words
+ *  only (the same rules as migration 0511's grant_code_junk / grant_name_junk). */
+export function junkReading(key: string, v: unknown): boolean {
+  const t = typeof v === "string" ? v.trim() : v == null ? "" : String(v);
+  if (!t) return true;
+  if (CODE_KEYS.has(key)) {
+    const c = t.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    return c.length < 4 || !/[0-9]/.test(c);
+  }
+  if (NAME_KEYS.has(key)) {
+    return t.toUpperCase().replace(LABEL_WORDS, "").replace(/[^A-Z]/g, "").length < 2;
+  }
+  return false;
+}
+
+/**
+ * What a reading ([fields]: `pf_<key>` and the common fields) of a [kind]
+ * document lacks: its key fields that were asked for ([askedKeys]) and are
+ * missing or junk. A kind with no list (or none known): ["*"] when nothing at
+ * all was read, else nothing.
+ */
+export function missingKeyFields(
+  kind: string | null,
+  fields: Record<string, unknown> | null,
+  askedKeys: string[],
+): string[] {
+  const keys = kind ? DOC_KEY_FIELDS[kind] : undefined;
+  if (!keys) {
+    const any = Object.entries(fields ?? {}).some(([k, v]) =>
+      k !== "documentType" && k !== "documentName" && !junkReading(k, v)
+    );
+    return any ? [] : ["*"];
+  }
+  const asked = new Set(askedKeys);
+  return keys.filter((k) => asked.has(k) && junkReading(k, fields?.[`pf_${k}`]));
+}
+
+/** The fields a sign-up scan of a grant / an EVP (vehicle_registration.ts,
+ *  vehicle_permit.ts) must have before GET.ocr Vision is not asked. */
+export const SCAN_KEY_FIELDS = {
+  registration: ["plate", "make", "year", "vin", "engine_number"],
+  permit: ["document_number", "expiry_date", "plate"],
+};
+
+/** Of [keys], those [f] lacks or read as junk. */
+export function missingScanFields(keys: string[], f: object): string[] {
+  return keys.filter((k) => junkReading(k, (f as Record<string, unknown>)[k]));
+}
+
+/**
+ * GET.ocr Vision's second reading [more] into the first ([into], changed in
+ * place): a field the first left empty, or read as junk, takes Vision's (when
+ * Vision's is not junk too); what the first read stays. Returns the keys
+ * filled (`pf_` taken off).
+ */
+export function fillGaps(target: object, more: object): string[] {
+  const into = target as Record<string, unknown>;
+  const filled: string[] = [];
+  for (const [k, v] of Object.entries(more)) {
+    if (v == null || v === "") continue;
+    const key = k.startsWith("pf_") ? k.slice(3) : k;
+    const have = into[k];
+    const gap = have == null || (typeof have === "string" && !have.trim());
+    const fix = !gap && k !== "documentType" && k !== "documentName" && junkReading(key, have) &&
+      !junkReading(key, v);
+    if (!gap && !fix) continue;
+    into[k] = v;
+    filled.push(key);
+  }
+  return filled;
+}
+
 // ---- Which kind a document check is ------------------------------------------------------------
 
 /** The kinds that have a GET.ocr type. */
@@ -202,6 +341,22 @@ export function ocrKindOf(docName: string, fieldKeys: string[]): OcrKind | null 
   if (best) return best;
   for (const [re, kind] of GUESSES) {
     if (re.test(docName)) return kind in SIGNATURE ? kind as OcrKind : null;
+  }
+  return null;
+}
+
+/** The app's kind (doc_kinds.dart id) of a document check: GET.ocr's kind,
+ *  else one it has no type for (a taxi card, an ID...), from the fields asked
+ *  for, else the name. Null when nothing tells. */
+export function appKindOf(docName: string, fieldKeys: string[]): string | null {
+  const k = ocrKindOf(docName, fieldKeys);
+  if (k) return k;
+  const keys = new Set(fieldKeys);
+  for (const [kind, sig] of Object.entries(OTHER_SIGNATURE)) {
+    if (sig.some((x) => keys.has(x))) return kind;
+  }
+  for (const [re, kind] of GUESSES) {
+    if (re.test(docName)) return kind;
   }
   return null;
 }

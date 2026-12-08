@@ -91,6 +91,23 @@ void main() {
     expect(scanned.rows.firstWhere((r) => r.row.field.key == 'plate').row.verdict, FieldVerdict.mismatch);
   });
 
+  test('a field GET.ocr Vision filled in says so', () {
+    final d = capturedDoc(
+        _reading(autoCheck: {
+          'engine': 'get.ocr',
+          'checked_at': '2026-12-07T06:30:00Z',
+          'read': {
+            'fields': {'plate': 'TST1234', 'owner': 'TEST PARTNER'},
+            'vision': ['owner'],
+          },
+        }),
+        today: _today)!;
+    final owner = d.rows.firstWhere((r) => r.row.field.key == 'owner');
+    expect(owner.from, CapturedFrom.vision);
+    expect(capturedFromText(owner.from!), 'Read by GET.ocr Vision');
+    expect(d.rows.firstWhere((r) => r.row.field.key == 'plate').from, CapturedFrom.server);
+  });
+
   test('not read on the server yet: what was read at upload; a document read as nothing has no list', () {
     final d = capturedDoc(_reading(autoCheck: const {}), today: _today)!;
     expect(d.engine, isNull);

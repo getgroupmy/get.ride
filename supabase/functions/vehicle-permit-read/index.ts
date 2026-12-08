@@ -15,13 +15,23 @@ import {
 } from "../_shared/vehicle_permit.ts";
 import {
   OCR_EXTRACT_TIMEOUT_MS,
+  OCR_VISION_TIMEOUT_MS,
   ocrExtractRequest,
+  READ_BUDGET_MS,
   ocrRefFor,
   ocrServer,
   readOcrExtract,
   serverReaders,
 } from "../_shared/doc_ocr.ts";
-import { ocrAnalyseRequest, permitFrom, readOcrAnalyse } from "../_shared/doc_ocr_types.ts";
+import {
+  dropUnfounded,
+  fillGaps,
+  missingScanFields,
+  ocrAnalyseRequest,
+  permitFrom,
+  readOcrAnalyse,
+  SCAN_KEY_FIELDS,
+} from "../_shared/doc_ocr_types.ts";
 
 function bearerToken(header: string | null): string | null {
   if (!header) return null;
@@ -125,6 +135,7 @@ Deno.serve(async (req: Request) => {
       // GET.ocr's own driver_permit reader first (doc_ocr_types.ts), then our own
       // field list as before (not after a timeout: GET.ocr is not answering).
       let reachable = true;
+      const started = Date.now();
       // get.ocr's reference: the slot, with the uploader's verified ID number
       // when a partner's own staff uploads it (an admin's upload: the slot only).
       const ref = await ocrRefFor(admin, appr ? uid : null, "driver_permit");
@@ -143,7 +154,33 @@ Deno.serve(async (req: Request) => {
         }
         if ("fields" in got) {
           const fields = normalizePermit(permitFrom(got.fields));
-          if (hasAnyField(fields)) return json({ ok: true, fields, read: true });
+          if (hasAnyField(fields)) {
+            // A field the paper must show missed, or read as junk: GET.ocr
+            // Vision reads it again as the same type; it only fills the gaps.
+            if (missingScanFields(SCAN_KEY_FIELDS.permit, fields).length) {
+              try {
+                const vq = ocrAnalyseRequest(server, image.base64, "driver_permit", ref, "vision");
+                const vr = await fetch(vq.url, {
+                  method: vq.method,
+                  headers: vq.headers,
+                  body: vq.body,
+                  signal: AbortSignal.timeout(
+                    Math.max(1_000, Math.min(OCR_VISION_TIMEOUT_MS, READ_BUDGET_MS - (Date.now() - started))),
+                  ),
+                });
+                const v = readOcrAnalyse(vr.status, dropUnfounded(await vr.json().catch(() => null)));
+                if ("fields" in v) {
+                  const filled = fillGaps(fields, normalizePermit(permitFrom(v.fields)));
+                  console.log(`[vehicle-permit-read] get.ocr vision: filled ${filled.length}`);
+                } else {
+                  console.log(`[vehicle-permit-read] get.ocr vision: ${"wrong" in v ? v.wrong.label : v.error}`);
+                }
+              } catch (e) {
+                console.log(`[vehicle-permit-read] get.ocr vision error: ${e instanceof Error ? e.message : e}`);
+              }
+            }
+            return json({ ok: true, fields, read: true });
+          }
         } else {
           console.log(`[vehicle-permit-read] get.ocr driver_permit: ${got.error}`);
         }

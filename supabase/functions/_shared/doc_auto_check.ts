@@ -76,6 +76,8 @@ export interface AutoCheck {
     /** Every field read off it, by the app's DocKind keys (KIND_FIELDS), for
      *  the review screen's "captured vs required". */
     fields?: Record<string, string>;
+    /** The fields GET.ocr Vision read when the first reading missed them. */
+    vision?: string[];
   };
 }
 
@@ -351,6 +353,7 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
           return t ? [[k, t.slice(0, 160)]] : [];
         }),
       ),
+      ...(result?.vision?.length ? { vision: result.vision } : {}),
     },
   });
 
