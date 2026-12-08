@@ -114,6 +114,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:delete-account.run', SurfaceKind.modal, 'Delete account · Run', 'lib/src/features/settings/delete_account_screen.dart'),
   SurfaceEntry('modal:dialog.approver-approve-member', SurfaceKind.modal, 'Dialog · Approver approve member', 'lib/src/features/approver/my_team_screen.dart'),
   SurfaceEntry('modal:dialog.approver-approve-vehicle', SurfaceKind.modal, 'Dialog · Approver approve vehicle', 'lib/src/features/approver/my_team_screen.dart'),
+  SurfaceEntry('modal:dialog.approver-approve-vehicle-sheet', SurfaceKind.modal, 'Dialog · Approver approve vehicle sheet', 'lib/src/features/approver/my_team_screen.dart'),
   SurfaceEntry('modal:dialog.approver-id-reject', SurfaceKind.modal, 'Dialog · Approver id reject', 'lib/src/features/approver/my_team_screen.dart'),
   SurfaceEntry('modal:dialog.approver-presence', SurfaceKind.modal, 'Dialog · Approver presence', 'lib/src/features/approver/my_team_screen.dart'),
   SurfaceEntry('modal:dialog.approver-request-liveness', SurfaceKind.modal, 'Dialog · Approver request liveness', 'lib/src/features/approver/my_team_screen.dart'),

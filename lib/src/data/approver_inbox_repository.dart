@@ -502,16 +502,22 @@ class MemberVehicles {
 /// member / vehicle status badges. [allApproved] is true when there are
 /// required docs and all are Approved, or when there are none at all.
 class DocReadiness {
-  const DocReadiness({required this.total, required this.approved, required this.allApproved});
+  const DocReadiness({
+    required this.total, required this.approved, required this.allApproved, this.waiting = const [],
+  });
   final int total;
   final int approved;
   final bool allApproved;
+
+  /// The names of the required documents not yet approved (vehicle, 0505).
+  final List<String> waiting;
   int get notApproved => total - approved;
 
   static DocReadiness fromJson(Map<String, dynamic> j) => DocReadiness(
         total: (j['total'] as num?)?.toInt() ?? 0,
         approved: (j['approved'] as num?)?.toInt() ?? 0,
         allApproved: j['all_approved'] == true,
+        waiting: [for (final w in (j['waiting'] as List?) ?? const []) if (w is String) w],
       );
 }
 
@@ -1766,6 +1772,16 @@ final approverVehicleDetailProvider =
     FutureProvider.autoDispose.family<VehicleDetail?, String>((ref, vehicleId) async {
   if (ref.watch(currentUserIdProvider) == null) return null;
   return ref.watch(approverInboxRepositoryProvider).vehicleDetail(vehicleId);
+});
+
+/// Whether a vehicle's required documents are all approved, and which are not
+/// (My Team → Vehicle sheet's "Approve vehicle", 0379/0505). Follows the
+/// vehicle's detail, so it refreshes when a document there is approved.
+final approverVehicleReadinessProvider =
+    FutureProvider.autoDispose.family<DocReadiness?, String>((ref, vehicleId) async {
+  if (ref.watch(currentUserIdProvider) == null) return null;
+  await ref.watch(approverVehicleDetailProvider(vehicleId).future);
+  return ref.watch(approverInboxRepositoryProvider).vehicleDocReadiness(vehicleId);
 });
 
 /// The Services & Permits card for a vehicle (My Team → Vehicle sheet, 0369).

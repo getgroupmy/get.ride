@@ -31,9 +31,9 @@ const _vehicles = MemberVehicles(
   allowed: [],
 );
 
-VehicleDetail _detail({required bool canManage, bool vocMissing = false}) => VehicleDetail(
+VehicleDetail _detail({required bool canManage, bool vocMissing = false, String status = 'approved'}) => VehicleDetail(
       id: 'v1', plate: 'BMT4420', make: 'Perodua', model: 'Myvi', color: 'Silver', year: '2021',
-      descriptor: 'Perodua · Myvi · Silver · 2021', status: 'approved', ownerName: 'Self',
+      descriptor: 'Perodua · Myvi · Silver · 2021', status: status, ownerName: 'Self',
       canManage: canManage, vocMissing: vocMissing,
     );
 
@@ -143,9 +143,13 @@ void _bigWindow(WidgetTester tester) {
   addTearDown(tester.view.resetDevicePixelRatio);
 }
 
-Future<_FakeRepo> _openSheet(WidgetTester tester, {required bool canManage, VehiclePermits? permitCard, bool vocMissing = false}) async {
+Future<_FakeRepo> _openSheet(WidgetTester tester,
+    {required bool canManage, VehiclePermits? permitCard, bool vocMissing = false,
+    String status = 'approved', DocReadiness? readiness}) async {
   _bigWindow(tester);
-  final repo = _FakeRepo()..permitCard = permitCard;
+  final repo = _FakeRepo()
+    ..permitCard = permitCard
+    ..vehicleReadiness = readiness;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -155,7 +159,8 @@ Future<_FakeRepo> _openSheet(WidgetTester tester, {required bool canManage, Vehi
         approverOwnerDocumentsProvider.overrideWith((ref, id) async => const <ApproverDoc>[]),
         approverMemberWalletProvider.overrideWith((ref, id) async => null),
         approverMemberVehiclesProvider.overrideWith((ref, id) async => _vehicles),
-        approverVehicleDetailProvider.overrideWith((ref, id) async => _detail(canManage: canManage, vocMissing: vocMissing)),
+        approverVehicleDetailProvider.overrideWith(
+            (ref, id) async => _detail(canManage: canManage, vocMissing: vocMissing, status: status)),
         approverAddableVehicleDocsProvider.overrideWith((ref, id) async =>
             const [AddableDoc(docId: 'veh-type', name: 'Inspection (Puspakom)', required: true)]),
       ],
@@ -424,6 +429,34 @@ void main() {
     // No confirm dialog; the vehicle detail sheet opens instead and nothing is approved.
     expect(find.byKey(const ValueKey('vehicle-status-confirm')), findsNothing);
     expect(repo.updatedVehicle, isNull);
+  });
+
+  testWidgets('Approve vehicle in the sheet: waits for the named documents', (tester) async {
+    final repo = await _openSheet(tester, canManage: true, status: 'unapproved',
+        readiness: const DocReadiness(total: 3, approved: 2, allApproved: false, waiting: ['VOC / Vehicle grant']));
+    final button = find.byKey(const ValueKey('vehicle-approve'));
+    expect(button, findsOneWidget);
+    expect(tester.widget<ButtonStyleButton>(button).onPressed, isNull);
+    expect(find.text('Waiting for: VOC / Vehicle grant'), findsOneWidget);
+    expect(repo.updatedVehicle, isNull);
+  });
+
+  testWidgets('Approve vehicle in the sheet: ready → confirm → approves', (tester) async {
+    final repo = await _openSheet(tester, canManage: true, status: 'unapproved',
+        readiness: const DocReadiness(total: 3, approved: 3, allApproved: true));
+    await tester.ensureVisible(find.byKey(const ValueKey('vehicle-approve')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('vehicle-approve')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('vehicle-approve-confirm')));
+    await tester.pumpAndSettle();
+    expect(repo.updatedVehicle, 'v1');
+    expect(repo.updatedPatch?['status'], 'approved');
+  });
+
+  testWidgets('an approved vehicle shows no Approve vehicle button', (tester) async {
+    await _openSheet(tester, canManage: true);
+    expect(find.byKey(const ValueKey('vehicle-approve-card')), findsNothing);
   });
 
   testWidgets('member status: an approved member can be toggled to unapproved', (tester) async {

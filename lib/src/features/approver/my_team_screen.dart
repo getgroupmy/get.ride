@@ -4005,6 +4005,13 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
                       doc: ad, onUpload: () => _addVehicleDocument(ad),
                       memberId: widget.memberId, source: 'vehicle', vehicleId: widget.vehicleId,
                       canUpload: ref.watch(approverSelfProvider).value?.canUpload ?? false),
+                // Approve the vehicle itself, once every required document is
+                // approved; until then, say which ones it waits for.
+                if (widget.ownerSelf && v.status != 'approved' &&
+                    (ref.watch(approverSelfProvider).value?.canManageVehicle ?? false)) ...[
+                  const SizedBox(height: 16),
+                  _approveVehicleCard(t, cs, v),
+                ],
                 if (v.canManage) ...[
                   const SizedBox(height: 18),
                   Row(
@@ -4050,6 +4057,87 @@ class _VehicleDetailSheetState extends ConsumerState<_VehicleDetailSheet> {
         },
       ),
     );
+  }
+
+  Widget _approveVehicleCard(ThemeData t, ColorScheme cs, VehicleDetail v) {
+    final readiness = ref.watch(approverVehicleReadinessProvider(widget.vehicleId));
+    final r = readiness.asData?.value;
+    final ready = r != null && r.allApproved;
+    final String note;
+    if (readiness.isLoading) {
+      note = 'Checking the documents…';
+    } else if (r == null) {
+      note = "Couldn't check the documents. Close and open the vehicle again.";
+    } else if (ready) {
+      note = 'All required vehicle documents are approved.';
+    } else if (r.waiting.isNotEmpty) {
+      note = 'Waiting for: ${r.waiting.join(', ')}';
+    } else {
+      note = '${r.notApproved} required vehicle document${r.notApproved == 1 ? '' : 's'} still need approval.';
+    }
+    return Container(
+      key: const ValueKey('vehicle-approve-card'),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: cs.surfaceContainerHighest.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: cs.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton.icon(
+            key: const ValueKey('vehicle-approve'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+            onPressed: ready && !_busyAction ? () => _approveVehicle(v) : null,
+            icon: const Icon(Icons.verified_outlined, size: 20),
+            label: const Text('Approve vehicle'),
+          ),
+          const SizedBox(height: 8),
+          Text(note,
+              key: const ValueKey('vehicle-approve-note'),
+              style: t.textTheme.bodySmall?.copyWith(
+                  color: ready ? cs.onSurfaceVariant : cs.error, fontWeight: ready ? null : FontWeight.w600)),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _approveVehicle(VehicleDetail v) async {
+    final ok = await showAppDialog<bool>(
+      id: 'dialog.approver-approve-vehicle-sheet', context: context,
+      builder: (c) => AlertDialog(
+        title: Text('Approve ${v.plate}?'),
+        content: const Text('All required vehicle documents are approved. Mark this vehicle Approved?'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          FilledButton(
+            key: const ValueKey('vehicle-approve-confirm'),
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Approve')),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _busyAction = true);
+    try {
+      await ref.read(approverInboxRepositoryProvider).updateVehicle(widget.vehicleId, {'status': 'approved'});
+      ref.invalidate(approverVehicleDetailProvider(widget.vehicleId));
+      ref.invalidate(approverMemberVehiclesProvider(widget.memberId));
+      if (!mounted) return;
+      unawaited(showAppNotice(
+        id: 'notice.approver-vehicle', context: context,
+        message: '${v.plate} approved.', kind: NoticeKind.success));
+    } catch (e) {
+      if (!mounted) return;
+      final m = e is PostgrestException ? e.message : e.toString();
+      unawaited(showAppNotice(
+        id: 'notice.approver-vehicle', context: context,
+        message: m.contains('not_allowed') ? "You can't change this vehicle's status." : "Couldn't approve the vehicle. Try again.",
+        kind: NoticeKind.error));
+    } finally {
+      if (mounted) setState(() => _busyAction = false);
+    }
   }
 
   /// Revoke the member's access to this (allowed-to-use) vehicle, then close.
