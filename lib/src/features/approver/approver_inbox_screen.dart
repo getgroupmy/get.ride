@@ -95,59 +95,134 @@ class ApproverInboxScreen extends ConsumerWidget {
 
   static bool _isLiveness(ApproverDoc d) => d.source == 'identity' && d.docKey == 'selfie';
 
-  /// The checks waiting for this approver's review. [liveness] true shows only
-  /// live-selfie verifications (migration 0401); false shows everything else.
-  Widget _reviewTab(BuildContext context, WidgetRef ref, {required bool liveness}) {
+  Widget _reviewTab(BuildContext context, WidgetRef ref, {required bool liveness}) =>
+      _ReviewTab(liveness: liveness, open: (d) => _openDocument(context, d));
+
+  Future<void> _openDocument(BuildContext context, ApproverDoc d) => openApproverDocument(context, d);
+}
+
+/// Which To review filter a document falls under: 'user' (ID checks and any
+/// other personal document), 'partner' or 'vehicle'.
+String approverReviewKind(ApproverDoc d) => switch (d.source) {
+      'partner' => 'partner',
+      'vehicle' => 'vehicle',
+      _ => 'user',
+    };
+
+/// The checks waiting for this approver's review. [liveness] true shows only
+/// live-selfie verifications (migration 0401); false shows everything else,
+/// with All / User / Partner / Vehicle chips.
+class _ReviewTab extends ConsumerStatefulWidget {
+  const _ReviewTab({required this.liveness, required this.open});
+  final bool liveness;
+  final void Function(ApproverDoc) open;
+
+  @override
+  ConsumerState<_ReviewTab> createState() => _ReviewTabState();
+}
+
+class _ReviewTabState extends ConsumerState<_ReviewTab> {
+  String? _kind; // null (all) | 'user' | 'partner' | 'vehicle'
+
+  @override
+  Widget build(BuildContext context) {
+    final liveness = widget.liveness;
     final value = ref.watch(approverPendingProvider);
     return OfflineStrip.over(AsyncView<List<ApproverDoc>>(
       value: value,
       onRetry: () => ref.invalidate(approverPendingProvider),
       data: (all) {
-        final docs = [for (final d in all) if (_isLiveness(d) == liveness) d];
+        final tab = [for (final d in all) if (ApproverInboxScreen._isLiveness(d) == liveness) d];
+        final docs = liveness || _kind == null ? tab : [for (final d in tab) if (approverReviewKind(d) == _kind) d];
+        final Widget body;
         if (docs.isEmpty) {
-          return refreshableEmpty(
+          body = refreshableEmpty(
             onRefresh: () async => ref.invalidate(approverPendingProvider),
             child: EmptyState(
               icon: liveness ? Icons.face_retouching_natural_outlined : Icons.fact_check_outlined,
-              title: liveness ? 'No live selfies to verify' : 'Nothing to review',
+              title: liveness
+                  ? 'No live selfies to verify'
+                  : _kind == null
+                      ? 'Nothing to review'
+                      : 'No ${_kindLabel(_kind!).toLowerCase()} documents to review',
               message: liveness
                   ? 'Live selfies people have submitted for verification appear here, within the scope your admin set.'
                   : 'Documents waiting for your review appear here, within the scope your admin set.',
             ),
           );
-        }
-        return RefreshIndicator(
-          onRefresh: () async => ref.invalidate(approverPendingProvider),
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            itemCount: docs.length,
-            separatorBuilder: (_, _) => const Divider(height: 1, indent: 72),
-            itemBuilder: (context, i) {
-              final d = docs[i];
-              final cs = Theme.of(context).colorScheme;
-              return ResponsiveCenter(
-                maxWidth: 760,
-                child: ListTile(
-                  key: ValueKey('approver-doc-${d.id}'),
-                  leading: CircleAvatar(
-                    backgroundColor: cs.surfaceContainerHighest,
-                    foregroundColor: cs.onSurfaceVariant,
-                    child: Icon(liveness ? Icons.face_outlined : iconFor(d.source)),
+        } else {
+          body = RefreshIndicator(
+            onRefresh: () async => ref.invalidate(approverPendingProvider),
+            child: ListView.separated(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              itemCount: docs.length,
+              separatorBuilder: (_, _) => const Divider(height: 1, indent: 72),
+              itemBuilder: (context, i) {
+                final d = docs[i];
+                final cs = Theme.of(context).colorScheme;
+                return ResponsiveCenter(
+                  maxWidth: 760,
+                  child: ListTile(
+                    key: ValueKey('approver-doc-${d.id}'),
+                    leading: CircleAvatar(
+                      backgroundColor: cs.surfaceContainerHighest,
+                      foregroundColor: cs.onSurfaceVariant,
+                      child: Icon(liveness ? Icons.face_outlined : ApproverInboxScreen.iconFor(d.source)),
+                    ),
+                    title: Text(d.docLabel, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    subtitle: Text(ApproverInboxScreen.ownerLine(d), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => widget.open(d),
                   ),
-                  title: Text(d.docLabel, maxLines: 2, overflow: TextOverflow.ellipsis),
-                  subtitle: Text(ownerLine(d), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _openDocument(context, d),
-                ),
-              );
-            },
-          ),
+                );
+              },
+            ),
+          );
+        }
+        if (liveness) return body;
+        int count(String k) => tab.where((d) => approverReviewKind(d) == k).length;
+        return Column(
+          children: [
+            _chips(tab.length, count('user'), count('partner'), count('vehicle')),
+            Expanded(child: body),
+          ],
         );
       },
     ));
   }
 
-  Future<void> _openDocument(BuildContext context, ApproverDoc d) => openApproverDocument(context, d);
+  static String _kindLabel(String kind) => switch (kind) {
+        'user' => 'User',
+        'partner' => 'Partner',
+        _ => 'Vehicle',
+      };
+
+  Widget _chips(int all, int users, int partners, int vehicles) {
+    Widget chip(String? kind, String label, int n) => Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: ChoiceChip(
+            key: ValueKey('review-kind-${kind ?? 'all'}'),
+            label: Text('$label · $n'),
+            selected: _kind == kind,
+            onSelected: (_) => setState(() => _kind = kind),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: ResponsiveCenter(
+        maxWidth: 760,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(children: [
+            chip(null, 'All', all),
+            chip('user', 'User', users),
+            chip('partner', 'Partner', partners),
+            chip('vehicle', 'Vehicle', vehicles),
+          ]),
+        ),
+      ),
+    );
+  }
 }
 
 /// Wrap an empty state so it can still be pulled down to refresh: an
