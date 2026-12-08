@@ -33,6 +33,23 @@ class PortraitRepository {
   /// Makes a missed first picture from the approved eKYC portrait (0496).
   Future<void> adminMake(String userId) => _db.rpc('admin_profile_portrait_make', params: {'p_user': userId});
 
+  /// The pictures waiting for an admin's decision (0512), oldest first.
+  Future<List<PortraitReview>> adminReviews() async {
+    final r = await _db.rpc('admin_profile_portrait_reviews');
+    return [
+      if (r is List)
+        for (final x in r.whereType<Map>()) PortraitReview.fromJson(Map<String, dynamic>.from(x)),
+    ];
+  }
+
+  /// Approve: the picture becomes the one everyone sees. Otherwise the real
+  /// photo (or the picture approved before) stays.
+  Future<void> adminReview(String portraitId, {required bool approve}) =>
+      _db.rpc('admin_profile_portrait_review', params: {'p_id': portraitId, 'p_approve': approve});
+
+  /// Takes the AI picture off the profile: everyone sees the real photo again.
+  Future<void> adminUseReal(String userId) => _db.rpc('admin_profile_portrait_use_real', params: {'p_user': userId});
+
   /// Queues a first picture for everyone verified before AI pictures (0494);
   /// answers how many.
   Future<int> adminBackfill() async {
@@ -54,4 +71,9 @@ final myPortraitProvider = FutureProvider.autoDispose<PortraitState>((ref) async
 final adminPortraitProvider = FutureProvider.autoDispose.family<AdminPortrait, String>((ref, userId) async {
   ref.watchLive('profiles');
   return ref.watch(portraitRepositoryProvider).adminView(userId);
+});
+
+final adminPortraitReviewsProvider = FutureProvider.autoDispose<List<PortraitReview>>((ref) async {
+  ref.watchLive('profiles');
+  return ref.watch(portraitRepositoryProvider).adminReviews();
 });

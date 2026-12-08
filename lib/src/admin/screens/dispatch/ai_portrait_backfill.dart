@@ -9,12 +9,13 @@ import '../../../data/portrait_repository.dart';
 import '../../../widgets/busy.dart';
 import '../../../widgets/common.dart';
 import '../../../widgets/page_style_host.dart';
+import '../people/portrait_reviews_screen.dart';
 
 /// What the admin is told after the backfill ran.
 String portraitBackfillResult(int n) => switch (n) {
   0 => 'Everyone verified already has a picture or a request. Nothing was added.',
-  1 => '1 picture is queued. It shows on that profile once GET.image has made it and the face check passes.',
-  _ => '$n pictures are queued. They are made a few at a time and show on each profile once the face check passes.',
+  1 => '1 picture is queued. Once GET.image has made it and the face check passes, it waits in Review AI pictures.',
+  _ => '$n pictures are queued. They are made a few at a time and wait in Review AI pictures once the face check passes.',
 };
 
 class AiPortraitBackfillTile extends ConsumerWidget {
@@ -34,20 +35,29 @@ class AiPortraitBackfillTile extends ConsumerWidget {
         children: [
           Text('AI profile pictures', style: t.textTheme.titleSmall),
           Text(
-            'New pictures are made after each approved GET.eKYC check. People verified before AI pictures '
+            'New pictures are made after each approved GET.eKYC check. Each one that passes the face check '
+            'waits for an admin to approve it before anyone sees it. People verified before AI pictures '
             'started can be given one here, from their eKYC portrait. Nobody is asked for twice.',
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: BusyButton.tonal(
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            BusyButton.tonal(
               key: const ValueKey('ai-portrait-backfill-run'),
               onPressed: enabled ? () => _run(context, ref) : null,
               icon: const Icon(Icons.auto_awesome_outlined),
               child: const Text('Make pictures for people verified earlier'),
             ),
-          ),
+            Consumer(builder: (context, ref, _) {
+              final n = ref.watch(adminPortraitReviewsProvider).value?.length;
+              return OutlinedButton.icon(
+                key: const ValueKey('ai-portrait-reviews-open'),
+                onPressed: () => openPortraitReviews(context),
+                icon: const Icon(Icons.fact_check_outlined),
+                label: Text(n == null || n == 0 ? 'Review AI pictures' : 'Review AI pictures ($n waiting)'),
+              );
+            }),
+          ]),
         ],
       ),
     );
@@ -61,7 +71,7 @@ class AiPortraitBackfillTile extends ConsumerWidget {
         title: const Text('Make AI pictures?'),
         content: const Text(
           'Everyone with an approved eKYC portrait and no AI picture gets one, made from that portrait. '
-          'It replaces the photo others see once the face check passes.',
+          'It replaces the photo others see once it passes the face check and an admin approves it.',
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
