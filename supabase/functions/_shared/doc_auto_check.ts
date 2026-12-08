@@ -294,6 +294,15 @@ export function sameName(a: string | null | undefined, b: string | null | undefi
   return short.every((t) => have.has(t));
 }
 
+/** A name read with mistakes that is still recognisably [b]'s: a word of
+ *  three letters or more (joiners left out) in both. Only ever used together
+ *  with the person's own ID number read off the same document. */
+export function nameOverlaps(a: string | null | undefined, b: string | null | undefined): boolean {
+  if (!a || !b) return false;
+  const have = new Set(nameTokens(b).filter((t) => t.length >= 3));
+  return nameTokens(a).some((t) => t.length >= 3 && have.has(t));
+}
+
 const str = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
 
 /** yyyy-mm-dd of [d] in Malaysia (UTC+8), where the documents are. */
@@ -308,8 +317,15 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
   const reasons: string[] = [];
   const pf = result?.extracted.permitFields ?? {};
   const tp = result?.extracted.taxiPermit ?? null;
-  const plate = str(pf.plate) ?? str(tp?.vehicleNumber);
-  const ownerIds = [pf.ownerId, pf.insuredId, pf.holderId].map(str).filter((v): v is string => !!v);
+  const isVehicle = src.table === "vehicle_documents";
+  // The vehicle's plate, when it was read into another field (a cover note's
+  // insured ID read as "WX-Y1234"): the plate, not an owner's ID number.
+  const vehiclePlate = isVehicle ? normCode(src.vehicle?.plate) : "";
+  const isVehiclePlate = (v: string) => vehiclePlate !== "" && normCode(v) === vehiclePlate;
+  const plate = str(pf.plate) ?? str(tp?.vehicleNumber) ??
+    (vehiclePlate ? Object.values(pf).map(str).find((v): v is string => !!v && isVehiclePlate(v)) ?? null : null);
+  const ownerIds = [pf.ownerId, pf.insuredId, pf.holderId].map(str)
+    .filter((v): v is string => !!v && !isVehiclePlate(v));
   const ownerNames = [pf.ownerName, pf.owner, pf.insuredName, pf.holderName].map(str).filter((v): v is string => !!v);
   const holderIds = [pf.idNumber, pf.holderId, pf.insuredId, pf.ownerId, tp?.idNumber].map(str)
     .filter((v): v is string => !!v);
@@ -317,7 +333,6 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
     .filter((v): v is string => !!v);
   const number = str(result?.extracted.documentNumber);
   const expiry = str(result?.extracted.expiryDate) ?? str(tp?.validityTo);
-  const isVehicle = src.table === "vehicle_documents";
   const out = (ok: boolean): AutoCheck => ({
     ok,
     reasons,
@@ -377,8 +392,12 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
     const candidates = [...holderIds, ...(number ? [number] : [])].map(normCode).filter(Boolean);
     const idHit = candidates.some((c) => known.includes(c));
     if (!idHit) reasons.push(holderIds.length || number ? (known.length ? "id_differs" : "no_partner_id") : "no_id_read");
-    if (holderNames.length && src.person.names.length &&
-      !holderNames.some((n) => src.person.names.some((m) => sameName(n, m)))) {
+    // With the partner's own ID number on it, a name read with mistakes
+    // ("A1NA BINTI RAHMAN" for "AINA BINTI RAHMAN") passes when it shares a
+    // word with theirs; the photo on it is still compared with their face.
+    const nameOk = (n: string) =>
+      src.person.names.some((m) => sameName(n, m) || (idHit && nameOverlaps(n, m)));
+    if (holderNames.length && src.person.names.length && !holderNames.some(nameOk)) {
       reasons.push("name_differs");
     }
     // A Kad Pemandu names the vehicle driven as a taxi: one the partner owns

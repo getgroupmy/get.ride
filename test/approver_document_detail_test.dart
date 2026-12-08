@@ -89,6 +89,20 @@ void main() {
     expect(find.text('differs'), findsOneWidget);
   });
 
+  testWidgets('a field neither read nor stored says "not on this document", not "differs"', (tester) async {
+    await _pump(tester, detail: const DocDetail(
+      status: 'Pending Review',
+      read: [
+        DocReadRow(field: 'ID no.', read: '830314025001', stored: '830314025001', match: true),
+        DocReadRow(field: 'Owner', read: '', stored: null, match: false),
+      ],
+    ));
+    expect(find.byKey(const ValueKey('doc-read-not-on-document')), findsOneWidget);
+    expect(find.text('not on this document'), findsOneWidget);
+    expect(find.text('differs'), findsNothing);
+    expect(find.textContaining('stored:'), findsNothing);
+  });
+
   testWidgets('no detail: no rich sections', (tester) async {
     await _pump(tester, detail: null);
     expect(find.text('AI VERIFICATION'), findsNothing);

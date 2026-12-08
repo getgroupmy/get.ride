@@ -823,6 +823,9 @@ class DocReadRow {
   final String? read;
   final String? stored;
   final bool match;
+
+  /// Nothing was read and nothing is stored: the field is not on this document.
+  bool get notOnDocument => (read ?? '').trim().isEmpty && (stored ?? '').trim().isEmpty;
 }
 
 /// The AI verification summary for a document (migration 0365).
