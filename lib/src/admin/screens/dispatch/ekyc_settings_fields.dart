@@ -44,7 +44,7 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
   // riderGate is kept as stored (riders are now chosen per country in Rider
   // verification), so an older config round-trips unchanged.
   EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test, String? approval, bool? duplicateFace,
-          bool? allowGallery}) =>
+          bool? allowGallery, bool? spoofAutoApprove}) =>
       EkycConfig(
         on: on ?? c.on,
         riderGate: c.riderGate,
@@ -56,6 +56,7 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
         approvalMode: approval ?? c.approvalMode,
         duplicateFace: duplicateFace ?? c.duplicateFace,
         allowGallery: allowGallery ?? c.allowGallery,
+        spoofAutoApprove: spoofAutoApprove ?? c.spoofAutoApprove,
         serverKey: c.serverKey,
         webhookKey: c.webhookKey,
       );
@@ -133,6 +134,11 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
           key: const ValueKey('ekyc-approval-note'),
           style: muted,
         ),
+        tile('ekyc-spoof-auto-approve', 'Approve a "possible spoof" when all else is strong',
+            'Only possible spoof flagged, the head turn passed, the face matches at the country\'s score and the name '
+            'and ID number match the profile: approved at once. Off: it goes to an admin',
+            c.spoofAutoApprove,
+            on && c.on && c.approval != 'manual' ? (v) => _set(_with(c, spoofAutoApprove: v)) : null),
         tile('ekyc-duplicate-face', 'Stop when the face is on another account',
             'A selfie matching the face on another approved account stops the check, as a duplicate ID number does. '
             'Off: it goes to an admin',
