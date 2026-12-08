@@ -170,6 +170,28 @@ void main() {
     expect(off.canMakeFirst, isFalse);
   });
 
+  test('no approved eKYC portrait: the admin can make it from the profile photo or a selfie (0503)', () {
+    AdminPortrait v(Map<String, dynamic> j) => AdminPortrait.fromJson(j);
+    final photo = v({'real': 'https://x.test/real.jpg', 'fallback': 'https://x.test/real.jpg', 'fallback_from': 'profile_photo'});
+    expect(photo.canMakeFirst, isTrue);
+    expect(photo.adminCanMake, isTrue);
+    expect(photo.makeFromText, 'their profile photo');
+    expect(photo.statusText, 'This person has no eKYC portrait. You can make the picture from their profile photo below.');
+    final selfie = v({'fallback': 'https://x.test/s.jpg', 'fallback_from': 'selfie'});
+    expect(selfie.makeFromText, 'their latest selfie');
+    final rejected = v({
+      'source': 'https://x.test/p.jpg', 'ekyc_state': 'rejected',
+      'fallback': 'https://x.test/real.jpg', 'fallback_from': 'profile_photo',
+    });
+    expect(rejected.statusText, startsWith('The eKYC check was turned down.'));
+    expect(rejected.canMakeFirst, isTrue);
+    final approved = v({'source': 'https://x.test/p.jpg', 'ekyc_state': 'approved'});
+    expect(approved.makeFromText, 'the eKYC portrait');
+    final made = v({'picture': 'https://x.test/ai.png', 'fallback': 'https://x.test/real.jpg', 'fallback_from': 'profile_photo'});
+    expect(made.canMakeFirst, isFalse);
+    expect(made.adminCanMake, isTrue, reason: 'Make a new picture stays on');
+  });
+
   testWidgets('a missed picture: the status and Make the picture, which asks the server once', (tester) async {
     final repo = _FakeBackfillRepo();
     await tester.pumpWidget(ProviderScope(

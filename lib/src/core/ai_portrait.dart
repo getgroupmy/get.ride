@@ -143,6 +143,8 @@ class AdminPortrait {
     this.real,
     this.source,
     this.ekycState,
+    this.fallback,
+    this.fallbackFrom,
     this.picture,
     this.requests = const [],
   });
@@ -156,6 +158,8 @@ class AdminPortrait {
       real: s(j['real']),
       source: s(j['source']),
       ekycState: s(j['ekyc_state']),
+      fallback: s(j['fallback']),
+      fallbackFrom: s(j['fallback_from']),
       picture: s(j['picture']),
       requests: [
         if (list is List)
@@ -176,6 +180,11 @@ class AdminPortrait {
   /// The eKYC portrait pictures are made from.
   final String? source;
 
+  /// Without an approved eKYC portrait (0503): the photo an admin's picture is
+  /// made from instead, and where it came from (profile_photo or selfie).
+  final String? fallback;
+  final String? fallbackFrom;
+
   /// The AI picture everyone sees.
   final String? picture;
   final List<Map<String, dynamic>> requests;
@@ -186,17 +195,35 @@ class AdminPortrait {
   /// A picture is being made right now.
   bool get making => const {'held', 'queued', 'sent'}.contains(lastStatus);
 
-  /// The admin can make the first picture: an approved eKYC portrait, no
+  /// An approved eKYC portrait to make pictures from.
+  bool get hasEkycSource => source != null && ekycState == 'approved';
+
+  /// The admin can make pictures: from the approved eKYC portrait, or else
+  /// (0503) from the profile photo or the newest selfie.
+  bool get adminCanMake => hasEkycSource || fallback != null;
+
+  /// The admin can make the first picture: a photo to make it from, no
   /// picture and nothing being made (it was missed, or the last try didn't work).
-  bool get canMakeFirst => on && picture == null && source != null && ekycState == 'approved' && !making;
+  bool get canMakeFirst => on && picture == null && adminCanMake && !making;
+
+  /// The photo the admin's picture is made from, in words.
+  String get makeFromText => hasEkycSource
+      ? 'the eKYC portrait'
+      : (fallbackFrom == 'selfie' ? 'their latest selfie' : 'their profile photo');
 
   /// Where the picture stands, in words; null when it is in use and nothing is happening.
   String? get statusText {
     if (!on) return 'AI pictures are switched off in Settings.';
     if (making) return portraitStatusLabel(lastStatus);
     if (picture != null) return null;
+    if (!hasEkycSource && fallback != null) {
+      final why = source == null
+          ? 'This person has no eKYC portrait'
+          : (ekycState == 'rejected' ? 'The eKYC check was turned down' : 'The eKYC check is not approved yet');
+      return '$why. You can make the picture from $makeFromText below.';
+    }
     if (source == null) {
-      return 'No picture yet: this person has no eKYC portrait. '
+      return 'No picture yet: this person has no eKYC portrait and no photo to make one from. '
           'It is made from the portrait once they pass eKYC.';
     }
     if (ekycState == 'rejected') return 'No picture: the eKYC check was turned down.';
