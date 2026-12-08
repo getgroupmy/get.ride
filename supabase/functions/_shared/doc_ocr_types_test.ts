@@ -9,6 +9,7 @@ import {
   applyOcrIdentity,
   appKindOf,
   docCheckFieldsFrom,
+  dropUnfounded,
   fillGaps,
   junkReading,
   missingKeyFields,
@@ -296,4 +297,19 @@ Deno.test("Vision fills the gaps and the junk of a first reading, and nothing el
   assertEquals(appKindOf("VOC", []), "grant");
   assertEquals(missingKeyFields(null, null, []), ["*"], "nothing read off a paper of no known kind");
   assertEquals(missingKeyFields(null, { pf_title: "A COURSE" }, ["title"]), []);
+});
+
+Deno.test("Vision's fields the page does not print (evidence low) are not taken", () => {
+  const analysed = dropUnfounded({
+    identify: { matches_expected: true },
+    extract: {
+      status: "done",
+      fields: { owner_name: "TEST OWNER", engine_number: "MADE UP" },
+      evidence: { owner_name: "high", engine_number: "low" },
+    },
+  }) as { extract: { fields: Record<string, unknown> } };
+  assertEquals(analysed.extract.fields, { owner_name: "TEST OWNER" });
+  const extracted = dropUnfounded({ fields: { a: "1", b: "2" }, evidence: { b: "low" } }) as { fields: unknown };
+  assertEquals(extracted.fields, { a: "1" });
+  assertEquals(dropUnfounded({ fields: { a: "1" } }), { fields: { a: "1" } }, "no evidence: as it came");
 });

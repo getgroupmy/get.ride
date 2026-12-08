@@ -60,6 +60,27 @@ export function ocrAnalyseRequest(
   return { url: `${server.url}/v1/analyse`, method: "POST" as const, headers: { "X-API-Key": server.secret }, body };
 }
 
+/**
+ * A GET.ocr answer (/v1/analyse or /v1/extract) without the fields its
+ * `evidence` grades "low": the model gave them but the page text does not
+ * print them. Vision's reading is taken only where the page shows it.
+ */
+export function dropUnfounded(body: unknown): unknown {
+  if (!body || typeof body !== "object") return body;
+  const obj = (v: unknown) => v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : null;
+  const strip = (part: unknown): unknown => {
+    const p = obj(part), f = obj(p?.fields), ev = obj(p?.evidence);
+    if (!p || !f || !ev) return part;
+    return { ...p, fields: Object.fromEntries(Object.entries(f).filter(([k]) => ev[k] !== "low")) };
+  };
+  const b = body as Record<string, unknown>;
+  return {
+    ...(strip(b) as Record<string, unknown>),
+    ...(b.extract ? { extract: strip(b.extract) } : {}),
+    ...(Array.isArray(b.documents) ? { documents: b.documents.map(strip) } : {}),
+  };
+}
+
 /** What /v1/analyse said about a paper expected to be one type. */
 export type OcrAnalysed =
   /** Read as the type expected. [confirmed]: true, the paper says it is that type; null, it does not say

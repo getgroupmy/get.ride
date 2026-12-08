@@ -17,12 +17,14 @@ import {
   OCR_EXTRACT_TIMEOUT_MS,
   OCR_VISION_TIMEOUT_MS,
   ocrExtractRequest,
+  READ_BUDGET_MS,
   ocrRefFor,
   ocrServer,
   readOcrExtract,
   serverReaders,
 } from "../_shared/doc_ocr.ts";
 import {
+  dropUnfounded,
   fillGaps,
   missingScanFields,
   ocrAnalyseRequest,
@@ -133,6 +135,7 @@ Deno.serve(async (req: Request) => {
       // GET.ocr's own driver_permit reader first (doc_ocr_types.ts), then our own
       // field list as before (not after a timeout: GET.ocr is not answering).
       let reachable = true;
+      const started = Date.now();
       // get.ocr's reference: the slot, with the uploader's verified ID number
       // when a partner's own staff uploads it (an admin's upload: the slot only).
       const ref = await ocrRefFor(admin, appr ? uid : null, "driver_permit");
@@ -161,9 +164,11 @@ Deno.serve(async (req: Request) => {
                   method: vq.method,
                   headers: vq.headers,
                   body: vq.body,
-                  signal: AbortSignal.timeout(OCR_VISION_TIMEOUT_MS),
+                  signal: AbortSignal.timeout(
+                    Math.max(1_000, Math.min(OCR_VISION_TIMEOUT_MS, READ_BUDGET_MS - (Date.now() - started))),
+                  ),
                 });
-                const v = readOcrAnalyse(vr.status, await vr.json().catch(() => null));
+                const v = readOcrAnalyse(vr.status, dropUnfounded(await vr.json().catch(() => null)));
                 if ("fields" in v) {
                   const filled = fillGaps(fields, normalizePermit(permitFrom(v.fields)));
                   console.log(`[vehicle-permit-read] get.ocr vision: filled ${filled.length}`);

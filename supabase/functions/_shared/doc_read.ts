@@ -16,12 +16,14 @@ import {
   OCR_EXTRACT_TIMEOUT_MS,
   OCR_VISION_TIMEOUT_MS,
   ocrExtractRequest,
+  READ_BUDGET_MS,
   ocrServer,
   readOcrExtract,
 } from "./doc_ocr.ts";
 import {
   appKindOf,
   docCheckFieldsFrom,
+  dropUnfounded,
   fillGaps,
   isVocationalDoc,
   missingKeyFields,
@@ -97,6 +99,9 @@ export async function readDocument(
   const sides = kind === "licence" && back != null &&
     !isVocationalDoc(ctx.docName);
 
+  // GET.ocr Vision is slow: a call never runs past the reading's budget.
+  const started = Date.now();
+  const visionTimeout = () => Math.min(OCR_VISION_TIMEOUT_MS, READ_BUDGET_MS - (Date.now() - started));
   /** GET.ocr's reading of one side as [type]; [engine] "vision": GET.ocr Vision's. */
   const analyse = async (side: InlineImage, type: OcrType, engine?: "vision") => {
     const r = ocrAnalyseRequest(
@@ -110,9 +115,10 @@ export async function readDocument(
       method: r.method,
       headers: r.headers,
       body: r.body,
-      signal: AbortSignal.timeout(engine ? OCR_VISION_TIMEOUT_MS : OCR_EXTRACT_TIMEOUT_MS),
+      signal: AbortSignal.timeout(engine ? visionTimeout() : OCR_EXTRACT_TIMEOUT_MS),
     });
-    return readOcrAnalyse(res.status, await res.json().catch(() => null));
+    const body = await res.json().catch(() => null);
+    return readOcrAnalyse(res.status, engine ? dropUnfounded(body) : body);
   };
   /** GET.ocr's reading of the front by our own field list; [engine] "vision": GET.ocr Vision's. */
   const extract = async (engine?: "vision") => {
@@ -127,9 +133,10 @@ export async function readDocument(
       method: r.method,
       headers: r.headers,
       body: r.body,
-      signal: AbortSignal.timeout(engine ? OCR_VISION_TIMEOUT_MS : OCR_EXTRACT_TIMEOUT_MS),
+      signal: AbortSignal.timeout(engine ? visionTimeout() : OCR_EXTRACT_TIMEOUT_MS),
     });
-    return readOcrExtract(res.status, await res.json().catch(() => null));
+    const body = await res.json().catch(() => null);
+    return readOcrExtract(res.status, engine ? dropUnfounded(body) : body);
   };
   /** The document as the app knows it (doc_kinds.dart), for what it must show. */
   const appKind = kind ?? appKindOf(ctx.docName, askedKeys);
@@ -150,6 +157,12 @@ export async function readDocument(
     // A grant's back is read too when its front leaves a gap (a two-page VOC).
     for (const side of type && kind === "grant" && back ? [front, back] : [front]) {
       if (side !== front && !missingKeyFields(appKind, fields, askedKeys).length) break;
+      // GET.ocr's Mac runs one model at a time, so Vision is asked only with
+      // time left for it.
+      if (visionTimeout() < 20_000) {
+        log(`get.ocr vision ${label}: no time left`);
+        break;
+      }
       try {
         let more: Record<string, unknown> | null;
         if (type) {
