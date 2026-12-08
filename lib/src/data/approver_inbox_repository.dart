@@ -1343,6 +1343,39 @@ class ApproverInboxRepository {
     return null;
   }
 
+  /// Re-read an ID check (0507): its MyKad / passport photo goes back to the
+  /// ID readers. Answers when it was last read, for [identityRereadResult].
+  Future<String?> identityReread(ApproverDoc doc) async {
+    final r = await _db.rpc('approver_identity_reread', params: {'p_check': doc.id});
+    return r is Map ? r['read_at'] as String? : null;
+  }
+
+  /// What was read off a covered member's ID check (0507): read_at, reading,
+  /// name, ic, passport, nationality, expiry, mismatch. Null when out of scope.
+  Future<Map<String, dynamic>?> identityReadState(String checkId) async {
+    final r = await _db.rpc('approver_identity_read_state', params: {'p_check': checkId});
+    return r is Map ? Map<String, dynamic>.from(r) : null;
+  }
+
+  /// The ID check's reading once the new one is in (its read_at is not
+  /// [before] and it is no longer being read), asking every [every] up to
+  /// [wait]; null when it did not come.
+  Future<Map<String, dynamic>?> identityRereadResult(
+    ApproverDoc doc,
+    String? before, {
+    Duration wait = const Duration(seconds: 60),
+    Duration every = const Duration(seconds: 3),
+  }) async {
+    final until = DateTime.now().add(wait);
+    while (DateTime.now().isBefore(until)) {
+      await Future<void>.delayed(every);
+      final r = await identityReadState(doc.id);
+      if (r == null) return null;
+      if (r['reading'] != true && r['read_at'] != null && r['read_at'] != before) return r;
+    }
+    return null;
+  }
+
   /// A covered member's vehicles (migration 0364): the ones registered under
   /// them and the ones they're assigned to use. Null when out of scope.
   Future<MemberVehicles?> memberVehicles(String memberId) async {

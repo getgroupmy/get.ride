@@ -781,6 +781,40 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
     }
   }
 
+  /// Re-read an ID check (0507): its photo goes back to the ID readers; the
+  /// approver is told what was read, or that it is still coming.
+  Future<void> _rereadId() async {
+    final repo = ref.read(approverInboxRepositoryProvider);
+    final doc = widget.doc;
+    setState(() => _busy = true);
+    try {
+      final before = await repo.identityReread(doc);
+      final fresh = await repo.identityRereadResult(doc, before);
+      if (!mounted) return;
+      final key = (source: doc.source, id: doc.id);
+      ref.invalidate(approverDocumentDetailProvider(key));
+      ref.invalidate(approverDocumentEnteredProvider(key));
+      widget.onChanged?.call();
+      setState(() => _busy = false);
+      unawaited(showAppNotice(
+        id: 'notice.approver',
+        context: context,
+        message: identityRereadText(fresh),
+        kind: fresh == null ? NoticeKind.info : NoticeKind.success,
+      ));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      final hint = e is PostgrestException ? e.hint : null;
+      unawaited(showAppNotice(
+        id: 'notice.approver',
+        context: context,
+        message: hint != null && hint.isNotEmpty ? hint : "Couldn't ask for it to be read again. Try again.",
+        kind: NoticeKind.error,
+      ));
+    }
+  }
+
   Future<void> _replace() async {
     final picked = await pickDocumentImage(context);
     if (picked == null || !mounted) return;
@@ -1359,6 +1393,17 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   icon: const Icon(Icons.refresh, size: 18),
                   label: const Text('Re-read'),
                 ),
+              if ((canApprove || canUpload) &&
+                  widget.doc.source == 'identity' &&
+                  widget.doc.docKey != 'selfie' &&
+                  pending &&
+                  (widget.doc.fileUrl ?? '').isNotEmpty)
+                OutlinedButton.icon(
+                  key: const ValueKey('approver-id-reread'),
+                  onPressed: _busy ? null : _rereadId,
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: const Text('Re-read'),
+                ),
               if (canUpload && widget.doc.hasCapturedFields && pending)
                 OutlinedButton.icon(
                   key: const ValueKey('approver-edit-fields'),
@@ -1387,4 +1432,29 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
       ),
     );
   }
+}
+
+/// What the approver is told after an ID check was read again (0507): what
+/// was read, and what differs from the person's profile; or that it is coming.
+String identityRereadText(Map<String, dynamic>? r) {
+  if (r == null) {
+    return 'Sent to be read again. It can take a minute: close and open this ID to see the new reading.';
+  }
+  String? f(String k) {
+    final v = (r[k] as String?)?.trim();
+    return v == null || v.isEmpty ? null : v;
+  }
+
+  final parts = [
+    if (f('name') != null) 'name ${f('name')}',
+    if (f('ic') != null) 'ID no ${f('ic')}',
+    if (f('passport') != null) 'passport ${f('passport')}',
+    if (f('nationality') != null) 'nationality ${f('nationality')}',
+  ];
+  final read =
+      parts.isEmpty ? 'Read again, but nothing could be read off the photo.' : 'Read again: ${parts.join(', ')}.';
+  final mismatch = (r['mismatch'] as List?)?.whereType<String>().toList() ?? const <String>[];
+  if (mismatch.isEmpty) return parts.isEmpty ? read : '$read It matches the profile.';
+  final what = mismatch.map((m) => m == 'ic' ? 'ID no' : m).join(' and ');
+  return '$read The $what differs from the profile.';
 }
