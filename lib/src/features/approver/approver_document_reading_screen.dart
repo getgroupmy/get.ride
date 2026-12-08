@@ -311,7 +311,12 @@ class _ReadingState extends ConsumerState<ApproverDocumentReadingScreen> {
             if (r.captured)
               SelectableText(r.row.read!, style: t.textTheme.bodyMedium)
             else if (r.row.field.optional) ...[
-              Text(r.row.onFile == null ? 'Not keyed in yet' : 'Keyed in: ${r.row.onFile}',
+              Text(
+                  r.row.onFile != null
+                      ? 'Keyed in: ${r.row.onFile}'
+                      : r.row.field.check == DocCheck.none
+                          ? 'Not on this document'
+                          : 'Not keyed in yet',
                   style: t.textTheme.bodyMedium),
               Text(r.row.field.notOnAll!, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
             ] else
