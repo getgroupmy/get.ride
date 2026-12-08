@@ -604,6 +604,18 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('a document already approved (by the ID check) shows no warning, only how to change it', (tester) async {
+      await pump(tester, repo: _ReviewRepo(viewedAll: false, items: {
+        'id.front': const ReviewItem(
+            key: 'id.front', group: ReviewGroup.nationalId, label: 'ID front photo', state: ReviewState.approved),
+      }));
+      final note = find.byKey(const ValueKey('review-views-id.front'));
+      await tester.ensureVisible(note);
+      expect(tester.widget<Text>(note).data, 'View it to change this');
+      expect(tester.widget<Text>(find.byKey(const ValueKey('review-views-id.back'))).data,
+          'Not opened yet: view it to decide', reason: 'a line still to decide keeps the warning');
+    });
+
     testWidgets('while it is with the driver nothing can be changed', (tester) async {
       await pump(tester, repo: _ReviewRepo(status: 'changes-needed'));
       expect(find.byKey(const ValueKey('review-with-driver')), findsOneWidget);
