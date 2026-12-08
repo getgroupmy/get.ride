@@ -9,6 +9,7 @@ import 'package:get_ride/src/app.dart' show appTheme;
 import 'package:get_ride/src/data/approver_inbox_repository.dart';
 import 'package:get_ride/src/core/permits.dart' show PermitItem;
 import 'package:get_ride/src/data/permits_repository.dart' show VehiclePermits;
+import 'package:get_ride/src/features/approver/approver_inbox_screen.dart' show ApproverDocumentViewer;
 import 'package:get_ride/src/features/approver/my_team_screen.dart';
 import 'package:get_ride/src/providers.dart' show currentUserIdProvider;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -31,9 +32,10 @@ const _vehicles = MemberVehicles(
   allowed: [],
 );
 
-VehicleDetail _detail({required bool canManage, bool vocMissing = false}) => VehicleDetail(
+VehicleDetail _detail({required bool canManage, bool vocMissing = false, String status = 'approved',
+        List<VehicleDoc> documents = const []}) => VehicleDetail(
       id: 'v1', plate: 'BMT4420', make: 'Perodua', model: 'Myvi', color: 'Silver', year: '2021',
-      descriptor: 'Perodua · Myvi · Silver · 2021', status: 'approved', ownerName: 'Self',
+      descriptor: 'Perodua · Myvi · Silver · 2021', status: status, ownerName: 'Self', documents: documents,
       canManage: canManage, vocMissing: vocMissing,
     );
 
@@ -126,8 +128,10 @@ class _FakeRepo extends ApproverInboxRepository {
     return (id: 'new-veh-doc', ownerId: 'm1');
   }
 
+  List<ApproverDoc> docs = const <ApproverDoc>[];
+
   @override
-  Future<List<ApproverDoc>> ownerDocuments(String ownerId) async => const <ApproverDoc>[];
+  Future<List<ApproverDoc>> ownerDocuments(String ownerId) async => docs;
 
   @override
   Future<TeamPage> coveredPartners(
@@ -143,9 +147,15 @@ void _bigWindow(WidgetTester tester) {
   addTearDown(tester.view.resetDevicePixelRatio);
 }
 
-Future<_FakeRepo> _openSheet(WidgetTester tester, {required bool canManage, VehiclePermits? permitCard, bool vocMissing = false}) async {
+Future<_FakeRepo> _openSheet(WidgetTester tester,
+    {required bool canManage, VehiclePermits? permitCard, bool vocMissing = false,
+    String status = 'approved', DocReadiness? readiness,
+    List<VehicleDoc> documents = const [], List<ApproverDoc> ownerDocs = const []}) async {
   _bigWindow(tester);
-  final repo = _FakeRepo()..permitCard = permitCard;
+  final repo = _FakeRepo()
+    ..permitCard = permitCard
+    ..vehicleReadiness = readiness
+    ..docs = ownerDocs;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -155,7 +165,10 @@ Future<_FakeRepo> _openSheet(WidgetTester tester, {required bool canManage, Vehi
         approverOwnerDocumentsProvider.overrideWith((ref, id) async => const <ApproverDoc>[]),
         approverMemberWalletProvider.overrideWith((ref, id) async => null),
         approverMemberVehiclesProvider.overrideWith((ref, id) async => _vehicles),
-        approverVehicleDetailProvider.overrideWith((ref, id) async => _detail(canManage: canManage, vocMissing: vocMissing)),
+        approverVehicleDetailProvider.overrideWith(
+            (ref, id) async => _detail(canManage: canManage, vocMissing: vocMissing, status: status, documents: documents)),
+        approverDocumentDetailProvider.overrideWith((ref, key) async => null),
+        approverDocumentEnteredProvider.overrideWith((ref, key) async => null),
         approverAddableVehicleDocsProvider.overrideWith((ref, id) async =>
             const [AddableDoc(docId: 'veh-type', name: 'Inspection (Puspakom)', required: true)]),
       ],
@@ -424,6 +437,62 @@ void main() {
     // No confirm dialog; the vehicle detail sheet opens instead and nothing is approved.
     expect(find.byKey(const ValueKey('vehicle-status-confirm')), findsNothing);
     expect(repo.updatedVehicle, isNull);
+  });
+
+  testWidgets('Approve vehicle in the sheet: waits for the named documents', (tester) async {
+    final repo = await _openSheet(tester, canManage: true, status: 'unapproved',
+        readiness: const DocReadiness(total: 3, approved: 2, allApproved: false, waiting: ['VOC / Vehicle grant']));
+    final button = find.byKey(const ValueKey('vehicle-approve'));
+    expect(button, findsOneWidget);
+    expect(tester.widget<ButtonStyleButton>(button).onPressed, isNull);
+    expect(find.text('Waiting for: VOC / Vehicle grant'), findsOneWidget);
+    expect(repo.updatedVehicle, isNull);
+  });
+
+  testWidgets('Approve vehicle in the sheet: ready → confirm → approves', (tester) async {
+    final repo = await _openSheet(tester, canManage: true, status: 'unapproved',
+        readiness: const DocReadiness(total: 3, approved: 3, allApproved: true));
+    await tester.ensureVisible(find.byKey(const ValueKey('vehicle-approve')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('vehicle-approve')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('vehicle-approve-confirm')));
+    await tester.pumpAndSettle();
+    expect(repo.updatedVehicle, 'v1');
+    expect(repo.updatedPatch?['status'], 'approved');
+  });
+
+  testWidgets('tapping a vehicle document opens it for review', (tester) async {
+    await _openSheet(tester, canManage: true,
+        documents: const [VehicleDoc(id: 'vd1', name: 'Vehicle Insurance', status: 'Pending Review', hasFile: true)],
+        ownerDocs: const [
+          ApproverDoc(
+            source: 'vehicle', id: 'vd1', ownerId: 'm1', ownerName: 'Mohd Faizul', ownerPhone: '+60123456789',
+            docKey: 'insurance', docLabel: 'Vehicle Insurance',
+            fileUrl: 'https://example.invalid/insurance.jpg', fileUrlBack: null, status: 'Pending Review',
+          ),
+        ]);
+    await tester.ensureVisible(find.byKey(const ValueKey('vehicle-doc-vd1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('vehicle-doc-vd1')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(ApproverDocumentViewer), findsOneWidget);
+  });
+
+  testWidgets('a vehicle document that cannot be found says so', (tester) async {
+    await _openSheet(tester, canManage: true,
+        documents: const [VehicleDoc(id: 'vd2', name: 'Road Tax (LKM)', status: 'Approved', hasFile: true)]);
+    await tester.ensureVisible(find.byKey(const ValueKey('vehicle-doc-vd2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('vehicle-doc-vd2')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("Couldn't open this document"), findsOneWidget);
+  });
+
+  testWidgets('an approved vehicle shows no Approve vehicle button', (tester) async {
+    await _openSheet(tester, canManage: true);
+    expect(find.byKey(const ValueKey('vehicle-approve-card')), findsNothing);
   });
 
   testWidgets('member status: an approved member can be toggled to unapproved', (tester) async {
