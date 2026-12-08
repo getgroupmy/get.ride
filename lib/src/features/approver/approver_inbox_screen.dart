@@ -955,7 +955,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
     if (detail.read.isNotEmpty) {
       sections.add(header('READ FROM DOCUMENT VS STORED'));
       for (final r in detail.read) {
-        final canFix = !r.match && r.read != null && (_editableFor(r)?.required ?? false);
+        final canFix = !r.match && !r.notOnDocument && r.read != null && (_editableFor(r)?.required ?? false);
         sections.add(Padding(
           padding: const EdgeInsets.symmetric(vertical: 5),
           child: Row(
@@ -968,7 +968,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   children: [
                     Text(r.read ?? '—', style: text.bodyMedium),
                     // The stored value only matters when it differs from the read.
-                    if (!r.match)
+                    if (!r.match && !r.notOnDocument)
                       Text('stored: ${r.stored ?? '—'}',
                           style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                   ],
@@ -981,6 +981,10 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
                   const SizedBox(width: 2),
                   Text('match', style: text.labelMedium?.copyWith(color: Colors.green.shade800, fontWeight: FontWeight.w600)),
                 ])
+              else if (r.notOnDocument)
+                Text('not on this document',
+                    key: const ValueKey('doc-read-not-on-document'),
+                    style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant))
               else if (canFix)
                 TextButton(
                   key: ValueKey('doc-fix-${_editableFor(r)!.kind}'),
