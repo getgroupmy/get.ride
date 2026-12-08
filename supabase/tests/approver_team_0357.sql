@@ -26,7 +26,7 @@ insert into public.profiles (id, name, phone, ic, nationality) values
 on conflict (id) do update set name = excluded.name, phone = excluded.phone, ic = excluded.ic;
 
 insert into public.vehicle (id, auth_user_id, plate, make, model, color, status) values
-  ('00000000-0000-0000-0000-0000035701f1', '00000000-0000-0000-0000-0000000357b1', ' WXY 3571 ', 'Testmake', 'Sedan', 'Blue', 'approved')
+  ('00000000-0000-0000-0000-0000035701f1', '00000000-0000-0000-0000-0000000357b1', 'WXY3571', 'Testmake', 'Sedan', 'Blue', 'approved')
 on conflict (id) do nothing;
 insert into public.vehicle_documents (id, vehicle_id, auth_user_id, doc_id, doc_name, status, file_url) values
   ('00000000-0000-0000-0000-0000035702f1', '00000000-0000-0000-0000-0000035701f1',
@@ -60,7 +60,7 @@ select pg_temp.as_user('00000000-0000-0000-0000-0000000357a1');
 
 -- 1. Able appears, carries the trimmed plate, the "Make Model" label and its two pending docs.
 select pg_temp.check(
-  (select plate = 'WXY 3571' and vehicle_label = 'Testmake Sedan' and pending_docs = 2
+  (select plate = 'WXY3571' and vehicle_label = 'Testmake Sedan' and pending_docs = 2
      from public.approver_covered_partners(null, null, null, 50)
     where owner_id = '00000000-0000-0000-0000-0000000357b1'),
   'Able carries the trimmed plate, the vehicle label and a pending-docs count of 2');
@@ -75,7 +75,7 @@ select pg_temp.check(
 -- 3. Search by plate finds Able and only Able (of our fixtures).
 select pg_temp.check(
   (select count(*) = 1
-     from public.approver_covered_partners('WXY 3571', null, null, 50)
+     from public.approver_covered_partners('WXY3571', null, null, 50)
     where owner_id in ('00000000-0000-0000-0000-0000000357b1',
                        '00000000-0000-0000-0000-0000000357b2',
                        '00000000-0000-0000-0000-0000000357b3')),

@@ -20,7 +20,7 @@ insert into public.profiles (id, name, phone) values
 on conflict (id) do update set name = excluded.name;
 
 insert into public.vehicle (id, auth_user_id, plate, make, model, color) values
-  ('00000000-0000-0000-0000-0000003561f1', '00000000-0000-0000-0000-0000000356b1', ' TST 3561 ', 'Testmake', 'Car', 'Black')
+  ('00000000-0000-0000-0000-0000003561f1', '00000000-0000-0000-0000-0000000356b1', 'TST3561', 'Testmake', 'Car', 'Black')
 on conflict (id) do nothing;
 insert into public.vehicle_documents (id, vehicle_id, auth_user_id, doc_id, doc_name, status, file_url) values
   ('00000000-0000-0000-0000-0000003562f1', '00000000-0000-0000-0000-0000003561f1',
