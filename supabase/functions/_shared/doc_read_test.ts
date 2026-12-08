@@ -238,3 +238,49 @@ Deno.test("no reader set up", async () => {
   const r = await readDocument([], [FRONT], roadTaxCtx, "roadtax", [], now, { log: () => {} });
   assertEquals(r, { result: null, reason: "no_reader" });
 });
+
+// ---- A vehicle grant on two photos -------------------------------------------
+
+const grantCtx: DocumentAiContext = {
+  docName: "VOC / Vehicle grant",
+  permitFields: ["plate", "ownerName", "engine", "registered"].map((key) => ({
+    key,
+    label: key,
+    labelLocal: null,
+    kind: "text" as const,
+  })),
+};
+
+Deno.test("GET.ocr: a grant's back fills what its front lacks", async () => {
+  const srv = fakeServer((sides) => ({
+    identify: { matches_expected: true, label: "Vehicle grant" },
+    extract: {
+      status: "done",
+      fields: sides[0] === "back"
+        ? { owner_name: "TEST OWNER", registration_date: "2020-02-03", engine_number: "BACK-ENGINE" }
+        : { plate_number: "TST 1234", engine_number: "TESTENGINE1", certificate_serial: "TSTSERIAL1" },
+    },
+  }));
+  const r = await readDocument(ocrOnly, [FRONT, BACK], grantCtx, "grant", ["plate", "ownerName", "engine", "registered"],
+    now, { fetch: srv.fetch, log: () => {} });
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals(pf.ownerName, "TEST OWNER", "the owner off the back");
+  assertEquals(pf.registered, "2020-02-03");
+  assertEquals(r.result!.extracted.startDate, "2020-02-03");
+  assertEquals(pf.engine, "TESTENGINE1", "the front's reading is kept");
+  assertEquals(r.result!.extracted.documentNumber, "TSTSERIAL1");
+  assertEquals(srv.calls.map((c) => c.sides[0]).sort(), ["back", "front"]);
+});
+
+Deno.test("GET.ocr: a grant on one photo is read once", async () => {
+  const srv = fakeServer(() => ({
+    identify: { matches_expected: true, label: "Vehicle grant" },
+    extract: { status: "done", fields: { plate_number: "TST 1234", owner_name: "TEST OWNER" } },
+  }));
+  const r = await readDocument(ocrOnly, [FRONT], grantCtx, "grant", ["plate", "ownerName"], now, {
+    fetch: srv.fetch,
+    log: () => {},
+  });
+  assertEquals(r.result!.extracted.permitFields?.ownerName, "TEST OWNER");
+  assertEquals(srv.calls.length, 1);
+});

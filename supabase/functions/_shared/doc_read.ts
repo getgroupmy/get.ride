@@ -198,6 +198,20 @@ export async function readDocument(
               );
             }
           }
+          // A vehicle grant on two photos (a two-page VOC, or the e-VOC's
+          // halves): what the front lacks is read off the back.
+          if (kind === "grant" && back && fields) {
+            try {
+              const b = await analyse(back, type);
+              const more = "fields" in b ? docCheckFieldsFrom(type, b.fields, askedKeys) : null;
+              for (const [k, v] of Object.entries(more ?? {})) {
+                const have = fields[k];
+                if (v != null && v !== "" && (have == null || have === "")) fields[k] = v;
+              }
+            } catch (e) {
+              log(`get.ocr ${type} back: ${e instanceof Error ? e.message : e}`);
+            }
+          }
         } else {
           log(`get.ocr ${type}: ${read.error}`);
         }
