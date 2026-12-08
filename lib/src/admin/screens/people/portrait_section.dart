@@ -81,7 +81,7 @@ class AdminPortraitSection extends ConsumerWidget {
                 key: const ValueKey('admin-portrait-make'),
                 onPressed: () => _make(context, ref),
                 icon: const Icon(Icons.auto_awesome_outlined),
-                child: const Text('Make the picture'),
+                child: Text(v.hasEkycSource ? 'Make the picture' : 'Make the picture from ${v.makeFromText}'),
               ),
             ),
           ] else if (canEdit && v.picture != null) ...[
@@ -90,7 +90,7 @@ class AdminPortraitSection extends ConsumerWidget {
               alignment: Alignment.centerLeft,
               child: BusyButton.tonal(
                 key: const ValueKey('admin-portrait-regenerate'),
-                onPressed: making || v.source == null ? null : () => _regenerate(context, ref),
+                onPressed: making || !v.adminCanMake ? null : () => _regenerate(context, ref),
                 icon: const Icon(Icons.auto_awesome_outlined),
                 child: Text(making ? 'A picture is being made' : 'Make a new picture'),
               ),
