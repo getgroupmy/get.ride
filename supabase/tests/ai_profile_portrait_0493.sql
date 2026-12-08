@@ -97,12 +97,13 @@ insert into public.profiles (id, name) values ('00000000-0000-0000-0000-00000004
 on conflict (id) do update set name = excluded.name;
 insert into public.admin_access (profile_id, page, access_level) values
   ('00000000-0000-0000-0000-0000000493a9', '*', 'edit') on conflict do nothing;
+select set_config('t0493.pid', (select id::text from public.profile_portraits
+                                  where user_id = '00000000-0000-0000-0000-0000000493a1' and status = 'done'), true);
 set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000493a9');
 select pg_temp.check((select count(*) >= 1 from jsonb_array_elements(public.admin_profile_portrait_reviews()) x
                        where x ->> 'user_id' = '00000000-0000-0000-0000-0000000493a1'), 'in the review list');
-select public.admin_profile_portrait_review(
-  (select id from public.profile_portraits where user_id = '00000000-0000-0000-0000-0000000493a1' and status = 'done'), true);
+select public.admin_profile_portrait_review(current_setting('t0493.pid')::uuid, true);
 reset role;
 select pg_temp.as_user(null);
 select pg_temp.check((select ai_edited_portrait = 'https://x/avatars/a1/ai.png' and avatar_url = 'https://x/avatars/a1/real.jpg'
