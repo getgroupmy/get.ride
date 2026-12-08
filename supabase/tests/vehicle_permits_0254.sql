@@ -335,7 +335,7 @@ select pg_temp.refused($q$select public.admin_vehicle_permits('Malaysia')$q$, 'n
 select pg_temp.as_user('00000000-0000-0000-0000-0000000254c1');
 select pg_temp.check(
   (select count(*) = 2 from jsonb_array_elements(public.admin_vehicle_permits('Malaysia')) c
-    where c->>'plate' like 'TST 254%'),
+    where c->>'plate' like 'TST254%'),
   'the admin lists the country''s vehicles');
 reset role;
 
