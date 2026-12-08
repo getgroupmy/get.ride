@@ -43,7 +43,7 @@ Deno.test("the signature is get.image's: HMAC of stamp.body keyed with the hex S
   assert(/^sha256=[0-9a-f]{64}$/.test(sig));
 });
 
-Deno.test("a new picture sends the portrait only; a regenerate adds the picture to keep and the comment", () => {
+Deno.test("a new picture sends the portrait only; a regenerate adds only the comment, never the current picture", () => {
   const first = submitCall(server, { portrait: JPG, callbackUrl: "https://p.supabase.co/functions/v1/profile-portrait" });
   assertEquals(first.url, "https://image.example.test/v1/jobs");
   assertEquals(first.headers.Authorization, `Bearer ${KEY}`);
@@ -56,11 +56,10 @@ Deno.test("a new picture sends the portrait only; a regenerate adds the picture 
 
   const again = submitCall(server, {
     portrait: JPG,
-    reference: PNG,
     comment: "  lighter\n shirt ",
     callbackUrl: "https://p.supabase.co/functions/v1/profile-portrait",
   });
-  assertEquals((again.body!.get("reference") as File).type, "image/png");
+  assertEquals(again.body!.get("reference"), null);
   assertEquals(again.body!.get("comment"), "lighter shirt");
 });
 

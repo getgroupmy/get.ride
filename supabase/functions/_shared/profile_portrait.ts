@@ -194,10 +194,8 @@ export async function runQueue(server: FaceServer, deps: PortraitDeps): Promise<
       await deps.retry(c.id, "portrait_missing", 60, true);
       continue;
     }
-    const reference = c.reference_url ? await deps.download(c.reference_url) : null;
     const r = await deps.call(submitCall(server, {
       portrait,
-      reference,
       comment: c.kind === "regenerate" ? c.comment : null,
       callbackUrl: deps.callbackUrl,
     })).catch(() => ({ status: 0, json: null, bytes: null }));
