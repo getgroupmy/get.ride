@@ -13,6 +13,7 @@
 -- the waiting VOC's photo; an approved VOC is left as it is. 0462's approval
 -- then approves this same document rather than filing a second one.
 --
+-- A grant line rejected on the application rejects that waiting VOC.
 -- Once a VOC is filed, the "please upload" requests for it are cleared.
 -- Vehicles with a grant and no VOC document at all get theirs filed now.
 -- ============================================================================
@@ -122,6 +123,39 @@ drop trigger if exists trg_vehicle_grant_files_voc on public.vehicle;
 create trigger trg_vehicle_grant_files_voc
   after insert or update of grant_front_url, grant_back_url on public.vehicle
   for each row execute function public.vehicle_grant_files_voc();
+
+-- ---- The application's grant line decides the filed VOC ----------------------------------------------
+-- As 0462, plus: a grant line rejected on the application rejects the VOC
+-- filed from that grant while it waits, with the reviewer's note.
+create or replace function public.partner_review_grant_files_voc()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_vehicle uuid;
+begin
+  if new.item_key = 'vehicle.grant' and (tg_op = 'INSERT' or old.state is distinct from new.state) then
+    select p.registration_vehicle_id into v_vehicle from public.partners p where p.id = new.partner_id;
+    if v_vehicle is not null and new.state in ('approved', 'edited') then
+      perform public.vehicle_file_grant_as_voc(v_vehicle, new.reviewer_id);
+    elsif v_vehicle is not null and new.state = 'rejected' then
+      perform set_config('app.partner_review_batch', 'on', true);
+      update public.vehicle_documents d
+         set status = 'Rejected', reviewer_notes = coalesce(new.note, d.reviewer_notes),
+             reviewed_at = now(), reviewed_by = coalesce(new.reviewer_id, d.reviewed_by)
+        from public.vehicle v, public.required_document rd
+       where v.id = v_vehicle and d.vehicle_id = v.id and d.file_url = v.grant_front_url
+         and rd.id::text = d.doc_id and rd.values->>'readAs' = 'voc'
+         and d.status = 'Pending Review';
+      perform set_config('app.partner_review_batch', '', true);
+    end if;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.partner_review_grant_files_voc() from public, anon, authenticated;
 
 -- ---- Vehicles whose grant has no VOC document yet ----------------------------------------------------
 select public.vehicle_grant_sync_voc(v.id)
