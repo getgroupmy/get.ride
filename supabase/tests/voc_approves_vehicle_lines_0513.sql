@@ -87,5 +87,19 @@ select pg_temp.check((select state = 'approved' from public.partner_review_items
                        where partner_id = '00000000-0000-0000-0000-0000000513f1' and item_key = 'details.photo'),
   'the eKYC portrait is approved with the check');
 
+-- A service document approved (as the auto-check or an approver does) approves its line.
+insert into public.provider_documents (id, partner_id, auth_user_id, doc_id, doc_name, file_url) values
+  ('00000000-0000-0000-0000-0000000513e1', '00000000-0000-0000-0000-0000000513f1',
+   '00000000-0000-0000-0000-0000000513b1', 'doc-0513-licence', 'Driving License', 'https://x.test/licence-0513.jpg');
+select pg_temp.check(not exists (select 1 from public.partner_review_items
+                                  where partner_id = '00000000-0000-0000-0000-0000000513f1'
+                                    and item_key = 'doc:provider:doc-0513-licence'),
+  'a document waiting for review leaves its line alone');
+update public.provider_documents set status = 'Approved' where id = '00000000-0000-0000-0000-0000000513e1';
+select pg_temp.check((select state = 'approved' and item_group = 'service_documents' from public.partner_review_items
+                       where partner_id = '00000000-0000-0000-0000-0000000513f1'
+                         and item_key = 'doc:provider:doc-0513-licence'),
+  'the approved document approves its line');
+
 rollback;
 select 'voc_approves_vehicle_lines_0513: all passed';
