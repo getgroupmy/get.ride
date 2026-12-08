@@ -99,5 +99,29 @@ select pg_temp.check((select count(*) = 1
                        where r->>'field' = 'Start date'), 'a permit keeps its start date row');
 reset role;
 
+-- A document read only by GET.ocr / the NAS (auto_check): its rows follow that reading.
+update public.vehicle_documents d
+   set ai_verification = null, document_number = 'TSTSERIAL1',
+       auto_check = '{"read": {"number": null, "start": null, "fields": {"serial": "TSTSERIAL1", "registered": "2020-02-03"}}}'
+  from voc_doc where d.id = voc_doc.id;
+update public.vehicle_documents
+   set document_number = 'TSTP-1', expiry_date = '2027-01-01',
+       auto_check = '{"read": {"number": "TSTP-1", "expiry": "2027-01-02"}}'
+ where id = '00000000-0000-0000-0000-0000000510e2';
+set local role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000510a0');
+select pg_temp.check((select count(*) = 2 and bool_and((r->>'match')::boolean)
+                        from voc_doc, jsonb_array_elements(public.approver_document_detail('vehicle', voc_doc.id)->'read') r
+                       where (r->>'field' = 'Document no.' and r->>'read' = 'TSTSERIAL1')
+                          or (r->>'field' = 'Registration date' and r->>'read' = '2020-02-03')),
+                     'a VOC read by GET.ocr: its serial and registration date are shown');
+select pg_temp.check((select count(*) = 2
+                        from jsonb_array_elements(public.approver_document_detail('vehicle',
+                               '00000000-0000-0000-0000-0000000510e2')->'read') r
+                       where (r->>'field' = 'Document no.' and r->>'read' = 'TSTP-1' and (r->>'match')::boolean)
+                          or (r->>'field' = 'Expiry' and r->>'read' = '2027-01-02' and not (r->>'match')::boolean)),
+                     'a permit read by GET.ocr: its number and expiry are shown');
+reset role;
+
 select 'ALL OK' as result;
 rollback;

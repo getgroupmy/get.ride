@@ -4,6 +4,9 @@
 -- The VOC / Vehicle grant (readAs 'voc') has no "start date" of its own: the
 -- date on it is the registration date (Tarikh Pendaftaran). Now:
 --
+--   * the approver's read-vs-stored rows also follow the document reader's
+--     reading (auto_check: GET.ocr or the NAS) where the AI reading has
+--     nothing, so a document read only by GET.ocr no longer shows "—";
 --   * the approver's read-vs-stored row for a VOC is "Registration date";
 --     it shows what the VOC's own reading found and, when the VOC has not
 --     been read yet (one filed from the sign-up grant, 0509), the
@@ -21,24 +24,40 @@ begin
   v_new := regexp_replace(v_def, 'v_ex\s+jsonb;',
     'v_ex      jsonb;
   v_voc     boolean := false;
-  v_reg     text;');
+  v_reg     text;
+  v_rd      jsonb;');
   v_new := regexp_replace(v_new,
     '(v_ex := case when jsonb_typeof\(v_ai -> ''extracted''\) = ''object'' then v_ai -> ''extracted'' end;)',
     '\1
-    -- 0510: a VOC''s date is the registration date; before the VOC is read,
-    -- what the sign-up grant read is shown.
+    -- 0510: the rows also follow the document reader''s reading (auto_check,
+    -- GET.ocr / NAS) where the AI reading has nothing; a VOC''s date is its
+    -- registration date and, before the VOC is read, the sign-up grant''s.
     if p_source = ''vehicle'' then
-      select true, coalesce(nullif(v_ex->>''startDate'', ''''), nullif(v_ex->>''registered'', ''''),
-                            nullif(v_ex->>''registrationDate'', ''''), to_char(v.registration_date, ''YYYY-MM-DD''))
-        into v_voc, v_reg
+      select vd.auto_check->''read'', rd.id is not null, to_char(v.registration_date, ''YYYY-MM-DD'')
+        into v_rd, v_voc, v_reg
         from public.vehicle_documents vd
-        join public.required_document rd on rd.id::text = vd.doc_id and rd.values->>''readAs'' = ''voc''
+        left join public.required_document rd on rd.id::text = vd.doc_id and rd.values->>''readAs'' = ''voc''
         left join public.vehicle v on v.id = vd.vehicle_id
        where vd.id = p_id;
-      v_voc := coalesce(v_voc, false);
-      if v_voc and v_reg is not null then
-        v_ex := coalesce(v_ex, ''{}''::jsonb) || jsonb_build_object(''startDate'', v_reg);
-      end if;
+    elsif p_source = ''partner'' then
+      select pd.auto_check->''read'' into v_rd from public.provider_documents pd where pd.id = p_id;
+    end if;
+    v_voc := coalesce(v_voc, false);
+    if jsonb_typeof(v_rd) = ''object'' then
+      v_ex := jsonb_strip_nulls(jsonb_build_object(
+                ''documentNumber'', coalesce(nullif(v_rd->>''number'', ''''),
+                                           case when v_voc then nullif(v_rd->''fields''->>''serial'', '''') end),
+                ''startDate'', coalesce(nullif(v_rd->>''start'', ''''),
+                                      case when v_voc then nullif(v_rd->''fields''->>''registered'', '''') end),
+                ''expiryDate'', nullif(v_rd->>''expiry'', '''')))
+              || coalesce(v_ex, ''{}''::jsonb);
+    end if;
+    if v_voc then
+      v_ex := coalesce(v_ex, ''{}''::jsonb)
+              || jsonb_build_object(''startDate'', coalesce(nullif(v_ex->>''startDate'', ''''),
+                                                         nullif(v_ex->>''registered'', ''''),
+                                                         nullif(v_ex->>''registrationDate'', ''''), v_reg));
+      v_ex := jsonb_strip_nulls(v_ex);
     end if;');
   v_new := regexp_replace(v_new,
     '''field'',''Start date'',',
