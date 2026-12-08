@@ -320,3 +320,13 @@ class PortraitReview {
   /// "Face 88.0%", or null when there is no score.
   String? get scoreText => faceScore == null ? null : 'Face ${faceScore!.toStringAsFixed(1)}%';
 }
+
+/// The photo everyone sees for a profile or partner row: the approved AI
+/// picture when there is one, else the real photo, else [fallback]. Screens
+/// that check identity (KYC, approvals, permits) use the real photo instead.
+String? shownPhotoOf(Map<String, dynamic>? row, {Object? fallback}) {
+  String? s(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
+  if (row == null) return s(fallback);
+  return s(row['ai_edited_portrait']) ?? s(row['avatar_url']) ?? s(row['profile_image']) ?? s(fallback);
+}
+
