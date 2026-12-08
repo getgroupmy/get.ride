@@ -202,11 +202,9 @@ final docKinds = <DocKind>[
     const DocField('plate', 'Plate', local: 'No. pendaftaran', check: DocCheck.plate),
     const DocField('validFrom', 'Valid from', local: 'Sah dari', date: true),
     const DocField('validTo', 'Valid until', local: 'Tamat tempoh', date: true, check: DocCheck.validUntil),
-    const DocField('serial', 'LKM serial number', local: 'No. siri LKM'),
     const DocField('classOfUse', 'Class of use', local: 'Kelas kegunaan'),
     const DocField('engineCc', 'Engine cc', local: 'Sukatan isi padu'),
     const DocField('fee', 'Fee (RM)', local: 'Bayaran'),
-    const DocField('owner', 'Owner', local: 'Tuan punya', check: DocCheck.owner),
   ]),
   DocKind('puspakom', 'Puspakom inspection', [
     const DocField('reportNumber', 'Report or certificate number', local: 'No. laporan / sijil'),
