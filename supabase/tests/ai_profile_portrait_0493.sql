@@ -26,6 +26,7 @@ grant execute on function pg_temp.raises(text, text), pg_temp.check(boolean, tex
 create or replace function public.profile_portrait_kick() returns boolean language sql as $$ select false $$;
 
 insert into auth.users (id, phone) values
+  ('00000000-0000-0000-0000-0000000493a9', '60100004939'),
   ('00000000-0000-0000-0000-0000000493a1', '60100004931'),
   ('00000000-0000-0000-0000-0000000493a2', '60100004932')
 on conflict do nothing;
@@ -87,9 +88,26 @@ select public.profile_portrait_sent(
 select pg_temp.check((select public.profile_portrait_finish(b.id, 'applied', 'https://x/avatars/a1/ai.png', 92, null)
                              ->> 'consent_version' like 'signup-terms:%'
                         from public.profile_portrait_by_job('job0493two') b), 'applied, with the terms as consent');
+-- 0512: nobody sees it until an admin approves it.
+select pg_temp.check((select ai_edited_portrait is null from public.profiles
+                       where id = '00000000-0000-0000-0000-0000000493a1'), 'not shown before review');
+select pg_temp.check((select review = 'pending' and status = 'done' from public.profile_portraits
+                       where user_id = '00000000-0000-0000-0000-0000000493a1'), 'waiting for an admin');
+insert into public.profiles (id, name) values ('00000000-0000-0000-0000-0000000493a9', 'TEST ADMIN')
+on conflict (id) do update set name = excluded.name;
+insert into public.admin_access (profile_id, page, access_level) values
+  ('00000000-0000-0000-0000-0000000493a9', '*', 'edit') on conflict do nothing;
+set local role authenticated;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000493a9');
+select pg_temp.check((select count(*) >= 1 from jsonb_array_elements(public.admin_profile_portrait_reviews()) x
+                       where x ->> 'user_id' = '00000000-0000-0000-0000-0000000493a1'), 'in the review list');
+select public.admin_profile_portrait_review(
+  (select id from public.profile_portraits where user_id = '00000000-0000-0000-0000-0000000493a1' and status = 'done'), true);
+reset role;
+select pg_temp.as_user(null);
 select pg_temp.check((select ai_edited_portrait = 'https://x/avatars/a1/ai.png' and avatar_url = 'https://x/avatars/a1/real.jpg'
                         from public.profiles where id = '00000000-0000-0000-0000-0000000493a1'),
-                     'the AI picture is shown, the real photo kept');
+                     'approved: the AI picture is shown, the real photo kept');
 select pg_temp.check((select ai_edited_portrait = 'https://x/avatars/a1/ai.png' from public.partners
                        where id = '00000000-0000-0000-0000-0000000493b1'), 'on the partner too');
 select pg_temp.check((select public.my_ride_driver_card(p) ->> 'avatar_url' = 'https://x/avatars/a1/ai.png'

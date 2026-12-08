@@ -261,23 +261,6 @@ void main() {
     expect(repo.runs, 1);
     expect(find.textContaining('4 pictures are queued'), findsOneWidget);
   });
-}
-
-class _FakeBackfillRepo implements PortraitRepository {
-  int runs = 0;
-  final made = <String>[];
-
-  @override
-  Future<void> adminMake(String userId) async => made.add(userId);
-
-  @override
-  Future<int> adminBackfill() async {
-    runs++;
-    return 4;
-  }
-
-  @override
-  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 
   test('a finished picture waits for an admin before anyone sees it', () {
     final r = PortraitReview.fromJson({
@@ -331,4 +314,22 @@ class _FakeBackfillRepo implements PortraitRepository {
     expect(find.text('Waiting for an admin'), findsOneWidget);
     expect(find.byKey(const ValueKey('admin-portrait-use-real')), findsOneWidget);
   });
+}
+
+class _FakeBackfillRepo implements PortraitRepository {
+  int runs = 0;
+  final made = <String>[];
+
+  @override
+  Future<void> adminMake(String userId) async => made.add(userId);
+
+  @override
+  Future<int> adminBackfill() async {
+    runs++;
+    return 4;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+
 }
