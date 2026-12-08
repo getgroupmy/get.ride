@@ -57,11 +57,13 @@ class PortraitPhoto extends StatelessWidget {
 
 /// Approve, or decline (real photo back, a new picture asked for); refreshes what shows. The server's refusal
 /// (already decided, a newer picture) is said in its own words.
-Future<void> decidePortrait(BuildContext context, WidgetRef ref, PortraitReview r, {required bool approve}) async {
+Future<void> decidePortrait(BuildContext context, WidgetRef ref, PortraitReview r,
+    {required bool approve, String? userId}) async {
+  final uid = r.userId ?? userId;
   try {
     final res = await ref.read(portraitRepositoryProvider).adminReview(r.id, approve: approve);
     ref.invalidate(adminPortraitReviewsProvider);
-    if (r.userId != null) ref.invalidate(adminPortraitProvider(r.userId!));
+    if (uid != null) ref.invalidate(adminPortraitProvider(uid));
     if (context.mounted) {
       showInfo(
         context,
@@ -87,11 +89,24 @@ String portraitDeclinedText(Map<String, dynamic>? res) => res?['new_request'] !=
 /// The new picture beside the real photo (and the one shown now, for a new
 /// picture of someone who has one), with Approve and Decline.
 class PortraitReviewCard extends ConsumerWidget {
-  const PortraitReviewCard({super.key, required this.review, this.showName = true, this.canEdit = true});
+  const PortraitReviewCard({
+    super.key,
+    required this.review,
+    this.showName = true,
+    this.canEdit = true,
+    this.showPhotos = true,
+    this.userId,
+  });
 
   final PortraitReview review;
   final bool showName;
   final bool canEdit;
+
+  /// Off on the person's own page, which shows both photos already.
+  final bool showPhotos;
+
+  /// The person, when [review] doesn't name them (the person's own page).
+  final String? userId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -110,11 +125,13 @@ class PortraitReviewCard extends ConsumerWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (showName) Text(r.name ?? 'No name', style: t.textTheme.titleMedium),
           if (facts.isNotEmpty) Text(facts, style: t.textTheme.bodySmall),
+          if (showPhotos) ...[
           const SizedBox(height: 8),
           Wrap(spacing: 16, runSpacing: 12, children: [
             PortraitPhoto(label: 'Real photo', url: r.real),
             PortraitPhoto(label: r.shown ? 'AI picture (shown)' : 'AI picture', url: r.picture),
           ]),
+          ],
           const SizedBox(height: 8),
           Text(
             'Approve only if it is clearly the same person: same face, age, skin tone and hair, '
@@ -126,13 +143,13 @@ class PortraitReviewCard extends ConsumerWidget {
             Wrap(spacing: 8, runSpacing: 8, children: [
               BusyButton.filled(
                 key: ValueKey('portrait-approve-${r.id}'),
-                onPressed: () => decidePortrait(context, ref, r, approve: true),
+                onPressed: () => decidePortrait(context, ref, r, approve: true, userId: userId),
                 icon: const Icon(Icons.check),
                 child: const Text('Approve'),
               ),
               BusyButton.tonal(
                 key: ValueKey('portrait-decline-${r.id}'),
-                onPressed: () => decidePortrait(context, ref, r, approve: false),
+                onPressed: () => decidePortrait(context, ref, r, approve: false, userId: userId),
                 icon: const Icon(Icons.close),
                 child: const Text('Decline'),
               ),

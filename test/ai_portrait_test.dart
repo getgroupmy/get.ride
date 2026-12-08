@@ -319,11 +319,53 @@ void main() {
     expect(find.textContaining('shown but not reviewed yet'), findsOneWidget);
     expect(find.byKey(const ValueKey('admin-portrait-use-real')), findsOneWidget);
   });
+
+  testWidgets('on the person page, Approve refreshes that page so the box goes', (tester) async {
+    final repo = _FakeBackfillRepo();
+    var loads = 0;
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        portraitRepositoryProvider.overrideWithValue(repo),
+        adminPortraitProvider('u1').overrideWith((ref) async {
+          loads++;
+          return AdminPortrait.fromJson({
+            'real': 'https://x.test/real.jpg',
+            'source': 'https://x.test/real.jpg',
+            'picture': 'https://x.test/ai.png',
+            // As the server sends it: no user_id, no real.
+            if (repo.reviewed.isEmpty)
+              'pending': {'id': 'r9', 'picture': 'https://x.test/ai.png', 'face_score': 88, 'kind': 'first'},
+            'requests': [
+              {'kind': 'first', 'status': 'done', 'review': repo.reviewed.isEmpty ? 'pending' : 'approved', 'face_score': 88, 'created_at': '2026-12-07T09:00:00Z'},
+            ],
+          });
+        }),
+      ],
+      child: const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AdminPortraitSection(userId: 'u1')))),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Real photo'), findsOneWidget, reason: 'the page shows both photos once, not again in the box');
+    await tester.tap(find.byKey(const ValueKey('portrait-approve-r9')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(repo.reviewed, ['r9:true']);
+    expect(loads, greaterThan(1));
+    expect(find.byKey(const ValueKey('portrait-approve-r9')), findsNothing);
+    expect(find.text('In use, approved'), findsOneWidget);
+  });
 }
 
 class _FakeBackfillRepo implements PortraitRepository {
   int runs = 0;
   final made = <String>[];
+  final reviewed = <String>[];
+
+  @override
+  Future<Map<String, dynamic>?> adminReview(String portraitId, {required bool approve}) async {
+    reviewed.add('$portraitId:$approve');
+    return {'ok': true, 'approved': approve};
+  }
 
   @override
   Future<void> adminMake(String userId) async => made.add(userId);
