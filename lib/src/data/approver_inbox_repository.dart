@@ -134,6 +134,16 @@ class ApproverDoc {
   final bool requiresStart;
   final bool requiresExpiry;
 
+  /// A VOC / Vehicle grant: its date is the vehicle's registration date
+  /// (Tarikh Pendaftaran), stored as the start date (migration 0510).
+  bool get isVehicleGrant {
+    final l = docLabel.toLowerCase();
+    return source == 'vehicle' && (RegExp(r'\bvoc\b').hasMatch(l) || l.contains('vehicle grant'));
+  }
+
+  /// What the start date is called on this document.
+  String get startDateLabel => isVehicleGrant ? 'Registration date' : 'Start date';
+
   /// Whether this document type captures any field an approver can correct.
   /// identity is never editable here (the server refuses it).
   bool get hasCapturedFields =>

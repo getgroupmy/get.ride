@@ -679,7 +679,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
     if (doc.source != 'partner' && doc.source != 'vehicle') return null;
     return switch (r.field) {
       'Document no.' => (kind: 'number', required: doc.requiresNumber),
-      'Start date' => (kind: 'start', required: doc.requiresStart),
+      'Start date' || 'Registration date' => (kind: 'start', required: doc.requiresStart),
       'Expiry' => (kind: 'expiry', required: doc.requiresExpiry),
       _ => null,
     };
@@ -1225,7 +1225,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
 
     if (doc.requiresNumber) row('Document number', doc.documentNumber);
     if (doc.requiresStart) {
-      row('Start date', doc.startDate == null ? null : formatStoredDateForUser(doc.startDate));
+      row(doc.startDateLabel, doc.startDate == null ? null : formatStoredDateForUser(doc.startDate));
     }
     if (doc.requiresExpiry) {
       final d = DateTime.tryParse(doc.expiryDate ?? '');
@@ -1369,7 +1369,7 @@ class _DocumentViewerState extends ConsumerState<ApproverDocumentViewer> {
             if (doc.requiresStart) ...[
               DateBoxesField(
                 key: const ValueKey('approver-edit-start'),
-                label: 'Start date',
+                label: doc.startDateLabel,
                 controller: _start,
                 isRequired: true,
                 enabled: !_busy,
