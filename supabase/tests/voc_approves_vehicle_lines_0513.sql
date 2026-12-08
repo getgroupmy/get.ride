@@ -73,5 +73,19 @@ select pg_temp.check(not exists (select 1 from public.partner_review_items
                                   where partner_id = '00000000-0000-0000-0000-0000000513f2'),
   'an approved application is not touched');
 
+-- The profile photo: the eKYC portrait, approved with the eKYC check.
+create or replace function public.profile_portrait_kick() returns boolean language sql as $$ select false $$;
+select public.ekyc_portrait_saved('00000000-0000-0000-0000-0000000513b1',
+  'https://x.test/storage/v1/object/public/avatars/b1/ekyc.jpg', 'ver_0513aaaa');
+select pg_temp.check(not exists (select 1 from public.partner_review_items
+                                  where partner_id = '00000000-0000-0000-0000-0000000513f1' and item_key = 'details.photo'),
+  'the photo waits for the eKYC check');
+insert into public.identity_checks (user_id, kind, purpose, file_url, face_provider, ekyc_verification, status)
+values ('00000000-0000-0000-0000-0000000513b1', 'id', 'rider_gate', 'https://x.test/ID_Image/b1/front.jpg', 'ekyc',
+        'ver_0513aaaa', 'Approved');
+select pg_temp.check((select state = 'approved' from public.partner_review_items
+                       where partner_id = '00000000-0000-0000-0000-0000000513f1' and item_key = 'details.photo'),
+  'the eKYC portrait is approved with the check');
+
 rollback;
 select 'voc_approves_vehicle_lines_0513: all passed';

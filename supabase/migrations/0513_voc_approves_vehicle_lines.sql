@@ -18,7 +18,13 @@
 -- keeps that decision, except one rejected that the driver has since fixed.
 -- Vehicle service and Vehicle photos are not on the grant and are untouched.
 --
--- Open applications whose VOC is already approved are filled in once below.
+-- The Profile photo line too: when the photo on the profile is the person's
+-- eKYC portrait (the live selfie taken in the eKYC check) and that check is
+-- approved, the line is approved the same way, when the check is approved or
+-- the photo is saved, whichever comes last.
+--
+-- Open applications whose VOC or eKYC check is already approved are filled
+-- in once below.
 -- ============================================================================
 
 create or replace function public.partner_review_approve_vehicle_lines(p_partner uuid)
@@ -119,5 +125,93 @@ select public.partner_review_approve_vehicle_lines(pa.id)
   from public.partners pa
  where pa.registration_vehicle_id is not null
    and public.vehicle_voc_state(pa.registration_vehicle_id) = 'approved';
+
+-- ---- The profile photo: the approved eKYC portrait ---------------------------------------------------
+create or replace function public.partner_review_approve_photo_line(p_partner uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  p   public.partners%rowtype;
+  v_src record;
+  v_photo text;
+  v_done boolean;
+begin
+  select * into p from public.partners where id = p_partner;
+  if not found or p.auth_user_id is null then
+    return 0;
+  end if;
+  if p.status::text in ('approved', 'blocked', 'changes-needed') or p.status::text like 'permit-%' then
+    return 0;
+  end if;
+  select * into v_src from public.profile_portrait_source(p.auth_user_id);
+  select nullif(btrim(pr.avatar_url), '') into v_photo from public.profiles pr where pr.id = p.auth_user_id;
+  if v_src.url is null or v_photo is distinct from v_src.url
+     or public.profile_portrait_ekyc_state(p.auth_user_id, v_src.verification, v_src.at) <> 'approved' then
+    return 0;
+  end if;
+  perform set_config('app.partner_review_auto', 'on', true);
+  insert into public.partner_review_items as i
+    (partner_id, item_key, item_group, label, state, seen_value, decided_at)
+  values
+    (p_partner, 'details.photo', 'details', 'Profile photo', 'approved', to_jsonb(v_photo), now())
+  on conflict (partner_id, item_key) do update
+    set state = 'approved', note = null, seen_value = excluded.seen_value,
+        decided_at = now(), sent_at = null, fixed_at = null, kept_at = null
+    where i.state = 'rejected' and i.fixed_at is not null;
+  v_done := found;
+  perform set_config('app.partner_review_auto', '', true);
+  return case when v_done then 1 else 0 end;
+end;
+$$;
+revoke execute on function public.partner_review_approve_photo_line(uuid) from public, anon, authenticated;
+
+-- The eKYC check approved, or the photo saved: try the line.
+create or replace function public.partner_review_photo_line_trigger()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user uuid;
+begin
+  if tg_table_name = 'identity_checks' then
+    if new.kind <> 'id' or coalesce(new.face_provider, '') <> 'ekyc' or new.status is distinct from 'Approved'
+       or (tg_op = 'UPDATE' and old.status is not distinct from new.status) then
+      return null;
+    end if;
+    v_user := new.user_id;
+  else
+    if old.avatar_url is not distinct from new.avatar_url then
+      return null;
+    end if;
+    v_user := new.id;
+  end if;
+  begin
+    perform public.partner_review_approve_photo_line(pa.id)
+       from public.partners pa where pa.auth_user_id = v_user;
+  exception when others then
+    raise warning 'partner_review_photo_line_trigger: %', sqlerrm;
+  end;
+  return null;
+end;
+$$;
+revoke execute on function public.partner_review_photo_line_trigger() from public, anon, authenticated;
+drop trigger if exists trg_identity_checks_photo_review_line on public.identity_checks;
+create trigger trg_identity_checks_photo_review_line
+  after insert or update of status on public.identity_checks
+  for each row execute function public.partner_review_photo_line_trigger();
+drop trigger if exists trg_profiles_photo_review_line on public.profiles;
+create trigger trg_profiles_photo_review_line
+  after update of avatar_url on public.profiles
+  for each row execute function public.partner_review_photo_line_trigger();
+
+-- Open applications whose eKYC portrait is already approved.
+select public.partner_review_approve_photo_line(pa.id)
+  from public.partners pa
+ where pa.auth_user_id is not null;
 
 notify pgrst, 'reload schema';
