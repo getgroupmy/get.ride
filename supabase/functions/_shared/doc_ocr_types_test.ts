@@ -236,3 +236,10 @@ Deno.test("GET.ocr's naming overrides the vision verdict: wrong paper, and a con
   assertEquals(applyOcrIdentity(doubted, { confirmed: null }, "Vehicle grant"), doubted);
   assertEquals(applyOcrIdentity(doubted, null, "Vehicle grant"), doubted);
 });
+
+Deno.test("a grant's make and model, given as one field", () => {
+  const f = docCheckFieldsFrom("vehicle_registration", { make_model: "PERODUA BEZZA", plate_number: "WXY1234" }, ["makeModel"]);
+  assertEquals(f?.pf_makeModel, "PERODUA BEZZA");
+  const both = docCheckFieldsFrom("vehicle_registration", { make: "PERODUA", model: "BEZZA", make_model: "X" }, ["makeModel"]);
+  assertEquals(both?.pf_makeModel, "PERODUA BEZZA", "make and model, when given apart, come first");
+});

@@ -271,7 +271,7 @@ function kindFields(type: OcrType, f: Record<string, unknown>): { common: Common
         common: { documentNumber: s(f.certificate_serial), startDate: s(f.registration_date) },
         fields: {
           plate: s(f.plate_number), ownerName: s(f.owner_name), ownerId: s(f.owner_id_number),
-          ownerAddress: s(f.owner_address, 240), makeModel: join(f.make, f.model), bodyType: s(f.body_type),
+          ownerAddress: s(f.owner_address, 240), makeModel: join(f.make, f.model) ?? s(f.make_model), bodyType: s(f.body_type),
           colour: s(f.colour), fuel: s(f.fuel_type), engine: s(f.engine_number), chassis: s(f.chassis_number),
           engineCc: s(f.engine_capacity_cc), year: s(f.year_made), registered: s(f.registration_date),
           classOfUse: s(f.usage_class), ownershipClaim: s(f.ownership_claim), origin: s(f.origin_status),
