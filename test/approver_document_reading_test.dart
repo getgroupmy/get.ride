@@ -52,7 +52,7 @@ Map<String, dynamic> _reading({Map<String, dynamic>? autoCheck}) => {
             'read': {
               'plate': 'TST1234',
               'expiry': '2026-12-19',
-              'fields': {'plate': 'TST1234', 'validFrom': '2025-12-20', 'fee': '90.00', 'serial': 'LKM-0001', 'owner': 'TEST PARTNER'},
+              'fields': {'plate': 'TST1234', 'validFrom': '2025-12-20', 'fee': '90.00'},
             },
           },
       'on_file': {'name': 'TEST PARTNER', 'plate': 'TST 1234'},
@@ -82,7 +82,7 @@ void main() {
     expect(plate.row.verdict, FieldVerdict.match, reason: 'the plate on file, spaces aside');
     // The expiry from the server's summary fills Valid until.
     expect(d.rows.firstWhere((r) => r.row.field.key == 'validTo').row.read, '2026-12-19');
-    expect(d.summary, startsWith('6 of 8 required fields captured'));
+    expect(d.summary, startsWith('4 of 6 required fields captured'));
     expect(d.missing.map((r) => r.row.field.key), ['classOfUse', 'engineCc']);
 
     final scanned = capturedDoc(_reading(), scan: {'classOfUse': 'PERSENDIRIAN', 'plate': 'XYZ9'}, today: _today)!;
@@ -97,14 +97,14 @@ void main() {
           'engine': 'get.ocr',
           'checked_at': '2026-12-07T06:30:00Z',
           'read': {
-            'fields': {'plate': 'TST1234', 'owner': 'TEST PARTNER'},
-            'vision': ['owner'],
+            'fields': {'plate': 'TST1234', 'fee': '90.00'},
+            'vision': ['fee'],
           },
         }),
         today: _today)!;
-    final owner = d.rows.firstWhere((r) => r.row.field.key == 'owner');
-    expect(owner.from, CapturedFrom.vision);
-    expect(capturedFromText(owner.from!), 'Read by GET.ocr Vision');
+    final fee = d.rows.firstWhere((r) => r.row.field.key == 'fee');
+    expect(fee.from, CapturedFrom.vision);
+    expect(capturedFromText(fee.from!), 'Read by GET.ocr Vision');
     expect(d.rows.firstWhere((r) => r.row.field.key == 'plate').from, CapturedFrom.server);
   });
 

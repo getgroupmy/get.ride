@@ -307,8 +307,10 @@ Deno.test("every field of a kind is read, as the app lists it (doc_kinds.dart)",
     assertEquals(fields.map(([k]) => k), kinds[kind], kind);
   }
   const asks = autoCheckAsks("roadtax", "vehicle_documents").map((a) => a.key);
-  assertEquals(asks.slice(0, 3), ["plate", "owner", "ownerId"], "the ones compared first");
-  for (const k of ["validFrom", "validTo", "serial", "classOfUse", "engineCc", "fee"]) assert(asks.includes(k), k);
+  assertEquals(asks[0], "plate", "the one compared first");
+  // Neither the paper LKM nor the MyJPJ one shows the owner, and neither shows a serial number on its face.
+  for (const k of ["owner", "ownerId", "serial"]) assert(!asks.includes(k), k);
+  for (const k of ["validFrom", "validTo", "classOfUse", "engineCc", "fee"]) assert(asks.includes(k), k);
   assertEquals(new Set(asks).size, asks.length, "each once");
 });
 
