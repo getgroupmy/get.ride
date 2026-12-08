@@ -208,7 +208,9 @@ set local role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000289b2');
 select pg_temp.check((select count(*) = 0 from public.partner_review_items), 'someone else sees none of it');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000289b1');
-select pg_temp.check((select count(*) = 7 from public.partner_review_items), 'the driver sees every line sent');
+-- (reviewer_id: the admin's lines; the approved VOC also approves the vehicle lines it proves, 0513)
+select pg_temp.check((select count(*) = 7 from public.partner_review_items where reviewer_id is not null),
+  'the driver sees every line sent');
 select pg_temp.raises($q$select public.partner_review_resubmit()$q$, 'REVIEW_ITEMS_LEFT',
   'sending again with rejected lines left');
 update public.profiles set id_image = 'https://x.test/id-front-2.jpg' where id = '00000000-0000-0000-0000-0000000289b1';
@@ -230,7 +232,7 @@ select pg_temp.check((select count(*) = 0 from public.partner_review_items
   where partner_id = '00000000-0000-0000-0000-000000028901' and item_key in ('id.front', 'doc:provider:doc-licence')),
   'the fixed lines go back unreviewed');
 select pg_temp.check((select count(*) = 5 from public.partner_review_items
-  where partner_id = '00000000-0000-0000-0000-000000028901'), 'the other decisions stay');
+  where partner_id = '00000000-0000-0000-0000-000000028901' and reviewer_id is not null), 'the other decisions stay');
 select pg_temp.check((select count(*) = 1 from public.admin_audit_log where action = 'partner.review_resubmit'),
   'sending again is in the audit log');
 set local role authenticated;
