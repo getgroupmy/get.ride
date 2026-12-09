@@ -113,55 +113,61 @@ class SideMenuHostState extends State<SideMenuHost> with SingleTickerProviderSta
               onPopInvokedWithResult: (didPop, _) {
                 if (!didPop) close();
               },
+              // Each layer keeps its place (keys): the page is never rebuilt
+              // when the menu appears, and the one gesture layer below is
+              // the same widget closed and open, so a swipe that starts on
+              // the edge strip carries on once the menu starts to show
+              // (swapping the strip for the scrim mid-swipe ended the drag
+              // and left the menu a sliver open).
               child: Stack(
                 children: [
                   if (v > 0)
                     Positioned(
+                      key: const ValueKey('side-menu-panel-slot'),
                       left: -_width * (1 - v),
                       top: 0,
                       bottom: 0,
                       width: _width,
                       child: _SideMenuScope(state: this, enabled: true, child: widget.menu),
                     ),
-                  Positioned(left: _width * v, top: 0, bottom: 0, width: c.maxWidth, child: page!),
-                  if (v > 0)
-                    Positioned(
-                      left: _width * v,
-                      top: 0,
-                      bottom: 0,
-                      width: c.maxWidth,
-                      // A screen reader can close the menu from here too: one
-                      // labelled node, not a bare one under it.
-                      child: Semantics(
-                        button: true,
-                        label: 'Close menu',
-                        onTap: close,
-                        excludeSemantics: true,
-                        child: GestureDetector(
-                          key: const ValueKey('side-menu-scrim'),
-                          behavior: HitTestBehavior.opaque,
-                          onTap: close,
-                          onHorizontalDragUpdate: _drag,
-                          onHorizontalDragEnd: _settle,
-                          child: ColoredBox(color: Colors.black.withValues(alpha: 0.5 * v)),
-                        ),
-                      ),
-                    )
-                  else
-                    // A swipe in from the left edge opens the menu, over
-                    // whatever the page does with a drag there.
-                    Positioned(
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: SideMenuHost.edge,
+                  Positioned(
+                    key: const ValueKey('side-menu-page-slot'),
+                    left: _width * v,
+                    top: 0,
+                    bottom: 0,
+                    width: c.maxWidth,
+                    child: page!,
+                  ),
+                  // Closed: a strip along the left edge where a swipe in opens
+                  // the menu, over whatever the page does with a drag there.
+                  // Open: the dimmed page, where a tap or a swipe back closes
+                  // it, and which a screen reader reads as one "Close menu"
+                  // button.
+                  Positioned(
+                    key: const ValueKey('side-menu-gesture-slot'),
+                    left: _width * v,
+                    top: 0,
+                    bottom: 0,
+                    width: v > 0 ? c.maxWidth : SideMenuHost.edge,
+                    child: Semantics(
+                      button: v > 0,
+                      label: v > 0 ? 'Close menu' : null,
+                      onTap: v > 0 ? close : null,
+                      excludeSemantics: true,
                       child: GestureDetector(
-                        key: const ValueKey('side-menu-edge'),
-                        behavior: HitTestBehavior.translucent,
+                        behavior: v > 0 ? HitTestBehavior.opaque : HitTestBehavior.translucent,
+                        onTap: v > 0 ? close : null,
                         onHorizontalDragUpdate: _drag,
                         onHorizontalDragEnd: _settle,
+                        child: v > 0
+                            ? ColoredBox(
+                                key: const ValueKey('side-menu-scrim'),
+                                color: Colors.black.withValues(alpha: 0.5 * v),
+                              )
+                            : const SizedBox.expand(key: ValueKey('side-menu-edge')),
                       ),
                     ),
+                  ),
                 ],
               ),
             );

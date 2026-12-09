@@ -39,6 +39,25 @@ Future<void> _pump(WidgetTester tester, {bool enabled = true}) async {
   );
 }
 
+class _Counted extends StatefulWidget {
+  const _Counted({required this.onInit});
+  final VoidCallback onInit;
+
+  @override
+  State<_Counted> createState() => _CountedState();
+}
+
+class _CountedState extends State<_Counted> {
+  @override
+  void initState() {
+    super.initState();
+    widget.onInit();
+  }
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('page')));
+}
+
 void main() {
   final width = SideMenuHost.widthFor(400);
 
@@ -92,6 +111,56 @@ void main() {
     await tester.dragFrom(const Offset(150, 400), const Offset(200, 0));
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.byType(_Page)).dx, 0);
+  });
+
+  testWidgets('a slow swipe in from the edge follows the finger all the way (one swipe, not two)', (tester) async {
+    await _pump(tester);
+    // Small steps, as a finger moves: the menu starts to show after the
+    // first one, and the swipe must carry on rather than stop there.
+    final g = await tester.startGesture(const Offset(5, 400));
+    final seen = <double>[];
+    for (var i = 0; i < 25; i++) {
+      await g.moveBy(const Offset(10, 0));
+      await tester.pump(const Duration(milliseconds: 50));
+      seen.add(tester.getTopLeft(find.byType(_Page)).dx);
+    }
+    expect(seen.where((x) => x > 0).toSet().length, greaterThan(10), reason: 'the page moves with every step: $seen');
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.byType(_Page)).dx, width, reason: 'past halfway: open');
+
+    // A slow swipe back closes it the same way.
+    final back = await tester.startGesture(const Offset(380, 400));
+    for (var i = 0; i < 25; i++) {
+      await back.moveBy(const Offset(-10, 0));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await back.up();
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.byType(_Page)).dx, 0);
+  });
+
+  testWidgets('opening the menu keeps the page as it was (not rebuilt)', (tester) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var builtFresh = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SideMenuHost(
+          menu: const ColoredBox(key: ValueKey('menu'), color: Colors.white, child: SizedBox.expand()),
+          child: _Counted(onInit: () => builtFresh++),
+        ),
+      ),
+    );
+    expect(builtFresh, 1);
+    await tester.dragFrom(const Offset(5, 400), const Offset(250, 0));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('menu')), findsOneWidget);
+    await tester.tapAt(const Offset(380, 400));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('menu')), findsNothing);
+    expect(builtFresh, 1, reason: 'the page kept its state through open and close');
   });
 
   testWidgets('a page opened from a tab keeps its back arrow', (tester) async {
