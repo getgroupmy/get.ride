@@ -24,6 +24,9 @@ import '../../../core/id_review_compare.dart';
 import '../../../data/identity_repository.dart';
 import '../../../data/portrait_repository.dart';
 import '../../../widgets/id_auto_check_panel.dart';
+import '../../../widgets/app_notice.dart';
+import '../../../core/id_auto_check.dart' show idFaceRecheckLine;
+import '../../../core/partner_review.dart' show idCheckRunMessage;
 import '../../widgets/reject_reason.dart';
 import '../dispatch/dispatch_roles_card.dart';
 
@@ -430,6 +433,7 @@ class _IdReviewSheetState extends ConsumerState<_IdReviewSheet> {
   Map<String, dynamic>? _faceResult;
   final Map<String, IdSource> _choice = {};
   bool _reading = false;
+  bool _rechecking = false;
 
   /// Why the last read found nothing (idReadReasonText), shown inline; null
   /// until a read has failed.
@@ -544,6 +548,31 @@ class _IdReviewSheetState extends ConsumerState<_IdReviewSheet> {
       _choice.clear();
     });
     if (!ok && !silent && mounted) showInfo(context, _readReason!);
+  }
+
+  /// Re-check face: scores the selfie against the ID photo again on the face
+  /// server (GET.eKYC, in the admin's face order) and re-runs the sign-up ID
+  /// check (0468, as "Run ID check" on a partner review), so the "Not
+  /// approved automatically" box shows the new score. A pass verifies the ID
+  /// as at sign-up; anything else leaves the decision to the reviewer.
+  Future<void> _recheckFace() async {
+    setState(() => _rechecking = true);
+    final r = await ref.read(identityRepositoryProvider).runIdCheck(_id);
+    if (!mounted) return;
+    ref.invalidate(idAutoCheckProvider(_id));
+    final c = r['error'] == null ? await ref.read(idAutoCheckProvider(_id).future).catchError((_) => null) : null;
+    if (!mounted) return;
+    setState(() => _rechecking = false);
+    final verified = r['verified'] == true;
+    if (verified) widget.onChanged();
+    await showAppNotice(
+      id: 'notice.user-id-face',
+      context: context,
+      title: verified ? 'ID verified' : 'Face checked again',
+      message: r['error'] == null ? '${idFaceRecheckLine(c)}.\n\n${idCheckRunMessage(r)}' : idCheckRunMessage(r),
+      kind: r['error'] == null ? NoticeKind.info : NoticeKind.error,
+    );
+    if (verified && mounted) Navigator.pop(context);
   }
 
   Future<void> _removeImage() async {
@@ -676,6 +705,18 @@ class _IdReviewSheetState extends ConsumerState<_IdReviewSheet> {
             child: Text(_reading ? 'Reading ID…' : 'Rescan ID'),
           ),
         ),
+        if (img.startsWith('http') && !isPdfUri(img))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: BusyButton.text(
+              key: const ValueKey('id-face-recheck'),
+              onPressed: (_busy || _reading || _rechecking) ? null : _recheckFace,
+              icon: _rechecking
+                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.face_retouching_natural_outlined),
+              child: Text(_rechecking ? 'Checking face…' : 'Re-check face (GET.eKYC)'),
+            ),
+          ),
         if (_faceResult != null)
           Padding(
             padding: const EdgeInsets.only(top: 6),

@@ -263,6 +263,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:notice.trip-receipt', SurfaceKind.modal, 'Notice · Trip receipt', 'lib/src/features/ride/trip_receipt_screen.dart'),
   SurfaceEntry('modal:notice.trip-report', SurfaceKind.modal, 'Notice · Trip report', 'lib/src/features/ride/trip_safety_parts.dart'),
   SurfaceEntry('modal:notice.trip-safety', SurfaceKind.modal, 'Notice · Trip safety', 'lib/src/widgets/trip_safety.dart'),
+  SurfaceEntry('modal:notice.user-id-face', SurfaceKind.modal, 'Notice · User id face', 'lib/src/admin/screens/people/user_screens.dart'),
   SurfaceEntry('modal:notice.vehicle-access', SurfaceKind.modal, 'Notice · Vehicle access', 'lib/src/features/partner/vehicle_access_requests_screen.dart'),
   SurfaceEntry('modal:notice.vehicle-plate-photo', SurfaceKind.modal, 'Notice · Vehicle plate photo', 'lib/src/features/partner/registration_steps.dart'),
   SurfaceEntry('modal:notice.voice-note', SurfaceKind.modal, 'Notice · Voice note', 'lib/src/widgets/voice_note.dart'),
