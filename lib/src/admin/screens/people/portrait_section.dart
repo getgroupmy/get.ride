@@ -116,7 +116,7 @@ class AdminPortraitSection extends ConsumerWidget {
                 dense: true,
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(r['kind'] == 'regenerate' ? Icons.refresh : Icons.verified_user_outlined),
-                title: Text(portraitStatusLabel(r['status'] as String?, r['review'] as String?)),
+                title: Text(portraitStatusLabel(r['status'] as String?, r['review'] as String?, r['error'] as String?)),
                 subtitle: Text([
                   if (r['kind'] == 'regenerate') (r['by_admin'] == true ? 'Admin' : 'Asked by the person'),
                   if ((r['comment'] as String?)?.isNotEmpty ?? false) '“${r['comment']}”',

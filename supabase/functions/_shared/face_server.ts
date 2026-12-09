@@ -133,12 +133,19 @@ export interface ServerAnswer {
   /** The server is down or refused us: worth asking AWS instead. */
   failed: boolean;
   detail?: string;
+  /** On no_face, which photo had none (GET.eKYC's 422 says): image1, image2 or both. */
+  missing?: "image1" | "image2" | "both";
 }
 
 /** The server's answer to /compare, in face-compare's words. */
 export function readServerCompare(status: number, body: unknown): ServerAnswer {
   const b = (body ?? {}) as Record<string, unknown>;
-  if (status === 422 && b.error === "no_face") return { state: "no_face", score: null, failed: false };
+  if (status === 422 && b.error === "no_face") {
+    const m = b.missing;
+    return m === "image1" || m === "image2" || m === "both"
+      ? { state: "no_face", score: null, failed: false, missing: m }
+      : { state: "no_face", score: null, failed: false };
+  }
   if (status < 200 || status >= 300) {
     const why = status === 401 || status === 403 ? "key refused" : `HTTP ${status}`;
     return { state: "error", score: null, failed: true, detail: `Self-hosted server: ${why}` };

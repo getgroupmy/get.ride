@@ -279,6 +279,12 @@ void main() {
     expect(portraitDeclinedText({'new_request': 'n1'}), contains('a new picture is being made'));
     expect(portraitDeclinedText({'new_request': null, 'not_requested': 'PORTRAIT_BUSY'}), contains('could not be asked for'));
     expect(portraitStatusLabel('done'), 'Made');
+    expect(portraitStatusLabel('rejected_face'), 'Turned down: not the same face');
+    expect(portraitStatusLabel('rejected_face', null, 'no_match'), 'Turned down: not the same face');
+    expect(portraitStatusLabel('rejected_face', null, 'no_face'), 'Turned down: no face found');
+    expect(portraitStatusLabel('rejected_face', null, 'no_face_photo'), 'Turned down: no face found in the real photo');
+    expect(portraitStatusLabel('rejected_face', null, 'no_face_picture'), 'Turned down: no face found in the AI picture');
+    expect(portraitStatusLabel('rejected_face', null, 'no_face_both'), 'Turned down: no face found in either photo');
   });
 
   testWidgets('the review card has Approve and Decline', (tester) async {

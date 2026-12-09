@@ -84,6 +84,22 @@ Deno.test("someone else's face: not used, get.image hears it wasn't kept", async
   assertEquals(calls.find((c) => c.url.endsWith("/feedback"))!.body!.get("kept"), "false");
 });
 
+Deno.test("no face: which photo had none is kept with the refusal", async () => {
+  const kept: (string | null)[] = [];
+  for (const missing of ["image1", "image2", "both", undefined]) {
+    const { deps } = fake({ compare: () => Promise.resolve({ state: "no_face", score: null, missing }) });
+    const log: string[] = [];
+    deps.log = (m) => log.push(m);
+    deps.finish = (_id, _state, _url, _score, detail) => {
+      kept.push(detail);
+      return Promise.resolve({ done: true });
+    };
+    await handleProfilePortrait(await callback(), deps);
+    if (missing) assertEquals(log.some((l) => l.startsWith("req1: no_face_")), true);
+  }
+  assertEquals(kept, ["no_face_photo", "no_face_picture", "no_face_both", "no_face"]);
+});
+
 Deno.test("the face-match server is down: nothing decided, get.image is asked to call again", async () => {
   const { deps, log } = fake({ compare: () => Promise.resolve({ state: "error", score: null }) });
   const r = await handleProfilePortrait(await callback(), deps);

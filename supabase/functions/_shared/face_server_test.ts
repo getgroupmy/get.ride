@@ -59,6 +59,13 @@ Deno.test("the server's answers in face-compare's words", () => {
   assertEquals(readServerCompare(200, { similarity: 0.31, model: "SFace" }), { state: "no_match", score: 31, failed: false });
   assertEquals(readServerCompare(200, { similarity: 0.9, verified: false }).state, "no_match", "the server's verdict wins");
   assertEquals(readServerCompare(422, { error: "no_face" }), { state: "no_face", score: null, failed: false });
+  assertEquals(readServerCompare(422, { error: "no_face", missing: "image2" }), {
+    state: "no_face",
+    score: null,
+    failed: false,
+    missing: "image2",
+  });
+  assertEquals(readServerCompare(422, { error: "no_face", missing: "nose" }), { state: "no_face", score: null, failed: false });
   assertEquals(readServerCompare(401, { error: "bad_key" }), {
     state: "error",
     score: null,
