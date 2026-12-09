@@ -95,6 +95,11 @@ List<IdAutoCheckLine> idAutoCheckLines(IdAutoCheck c, {required bool forAdmin}) 
   ];
 }
 
+/// Admin › User ID Documents, "Re-check face": the face line of the check
+/// that just ran again, for the result notice.
+String idFaceRecheckLine(IdAutoCheck? c) =>
+    c == null ? 'Selfie vs ID photo: no new result' : idAutoCheckLines(c, forAdmin: true).last.text;
+
 /// A face comparison's state in words, for the admin.
 String idAutoFaceText(String? state) => switch (state) {
       'no_match' => 'not the same person',

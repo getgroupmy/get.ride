@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/core/id_auto_check.dart';
 import 'package:get_ride/src/core/rider_id_gate.dart';
@@ -76,5 +78,22 @@ void main() {
     expect(off.autoSignup, isFalse);
     expect(off.toJson()['autoSignup'], false);
     expect(off == RiderIdGateRule.fromJson(const {}), isFalse);
+  });
+
+  test('Re-check face: the notice gives the new face line, or says there is none', () {
+    expect(idFaceRecheckLine(IdAutoCheck.fromJson(row())), 'Selfie matches the ID photo (89%)');
+    expect(idFaceRecheckLine(IdAutoCheck.fromJson(row(face: 'no_match', score: null, verified: false))),
+        'Selfie vs ID photo: not the same person');
+    expect(idFaceRecheckLine(IdAutoCheck.fromJson(row(score: 62, verified: false))),
+        'Selfie vs ID photo: 62% (needs 85). Compare the two photos.');
+    expect(idFaceRecheckLine(null), 'Selfie vs ID photo: no new result');
+  });
+
+  test('Re-check face is on the admin ID review sheet and refreshes its box', () {
+    final src = File('lib/src/admin/screens/people/user_screens.dart').readAsStringSync();
+    expect(src, contains("ValueKey('id-face-recheck')"));
+    expect(src, contains('runIdCheck(_id)'));
+    expect(src, contains('ref.invalidate(idAutoCheckProvider(_id))'));
+    expect(src, contains("id: 'notice.user-id-face'"));
   });
 }
