@@ -286,6 +286,24 @@ Deno.test("photos: the partner asks for their own vehicle; the database for any"
   assertEquals(r.body.seen_in, "front");
 });
 
+Deno.test("photos: read one at a time, stopping at the first that shows the plate", async () => {
+  const asked: string[] = [];
+  let open = 0;
+  let most = 0;
+  const r = await handleAutoCheck(PHOTOS, { authorization: null, secret: "good" }, deps({
+    readPlate: async (_b, about) => {
+      asked.push(about?.slot ?? "");
+      most = Math.max(most, ++open);
+      await Promise.resolve();
+      open--;
+      return about?.slot === "vehicle_photo:back" ? "WXY 1234" : null;
+    },
+  }));
+  assertEquals(r.body.seen_in, "back");
+  assertEquals(asked, ["vehicle_photo:front", "vehicle_photo:back"], "the side photos are not sent");
+  assertEquals(most, 1, "never two at once");
+});
+
 Deno.test("photos: GET.ocr down and no plate found: nothing kept", async () => {
   const log = { applied: [] as AutoCheck[], photos: [] as unknown[] };
   const r = await handleAutoCheck(PHOTOS, { authorization: null, secret: "good" }, deps({

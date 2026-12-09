@@ -242,6 +242,21 @@ export function readOcrExtract(
   return { fields: first ?? {}, ...(first ? label(doc0?.document_label) : {}) };
 }
 
+/**
+ * The plate GET.ocr read on one vehicle photo: the plate, null when the photo
+ * shows none, or an error when GET.ocr could not answer. A photo with no text
+ * at all (a side view, a dark shot) is GET.ocr's 422 `no_text`: no plate, not
+ * GET.ocr down, so the other photos still decide.
+ */
+export function plateFromOcrExtract(status: number, body: unknown): string | null | { error: string } {
+  const b = (body ?? {}) as Record<string, unknown>;
+  if (status === 422 && b.error === "no_text") return null;
+  const read = readOcrExtract(status, body);
+  if ("error" in read) return { error: `${read.error} (${status}${typeof b.error === "string" ? ` ${b.error}` : ""})` };
+  const plate = read.fields.plate_number;
+  return typeof plate === "string" && plate.trim() ? plate.trim().slice(0, 20) : null;
+}
+
 // ---- MyKad read by position (GET.ocr's own reader, no text parsing) ---------------------------------
 //
 // A MyKad's fields come out of GET.ocr's own reader, which reads by position

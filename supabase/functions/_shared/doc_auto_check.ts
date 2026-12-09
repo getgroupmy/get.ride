@@ -508,17 +508,22 @@ export async function handleAutoCheck(
     const reads: Partial<Record<PhotoSlot, string | null>> = {};
     const missing: PhotoSlot[] = [];
     let unavailable = false;
-    await Promise.all(PHOTO_SLOTS.map(async (slot) => {
+    // One photo at a time, front first, stopping at the first that shows the
+    // plate: GET.ocr reads one picture at a time, so sending all four at once
+    // only queues them there (and a burst of vehicles ran its pool dry).
+    const want = normCode(v.plate);
+    for (const slot of PHOTO_SLOTS) {
       const url = v.photos[slot];
       const bytes = url ? await deps.download(url) : null;
       if (!bytes) {
         missing.push(slot);
-        return;
+        continue;
       }
       const got = await deps.readPlate(bytes, { userId: v.owner, slot: `vehicle_photo:${slot}` });
       if (got && typeof got === "object") unavailable = true;
       else reads[slot] = got;
-    }));
+      if (want && typeof got === "string" && normCode(got) === want) break;
+    }
     const check = decidePhotos(v.plate, reads, PHOTO_SLOTS.filter((s) => missing.includes(s)));
     // GET.ocr down and nothing found: not the partner's fault, nothing kept.
     if (unavailable && !check.ok) return { status: 503, body: { error: "unavailable" } };

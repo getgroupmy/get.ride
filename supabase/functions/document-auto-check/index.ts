@@ -27,7 +27,7 @@ import {
   ocrExtractRequest,
   ocrRef,
   ocrServer,
-  readOcrExtract,
+  plateFromOcrExtract,
   verifiedIdNumberFor,
 } from "../_shared/doc_ocr.ts";
 import { storageObject } from "../_shared/face_compare.ts";
@@ -153,18 +153,29 @@ Deno.serve(async (req) => {
         try {
           const ref = about ? ocrRef(about.slot, await verifiedIdNumberFor(db, about.userId)) : null;
           const r = ocrExtractRequest(server, base64(bytes), PLATE_FIELDS, ref);
-          const res = await fetch(r.url, {
-            method: r.method,
-            headers: r.headers,
-            body: r.body,
-            signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
-          });
-          const read = readOcrExtract(res.status, await res.json().catch(() => null));
-          if ("error" in read) return { error: read.error };
-          const plate = read.fields.plate_number;
-          return typeof plate === "string" && plate.trim() ? plate.trim().slice(0, 20) : null;
+          const send = () =>
+            fetch(r.url, {
+              method: r.method,
+              headers: r.headers,
+              body: r.body,
+              signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
+            });
+          let res = await send();
+          // GET.ocr busy (503, Retry-After): wait as asked, at most 10 s, and try once more.
+          if (res.status === 503) {
+            const wait = Math.min(10, Math.max(1, Number(res.headers.get("retry-after")) || 5));
+            await res.body?.cancel();
+            await new Promise((ok) => setTimeout(ok, wait * 1000));
+            res = await send();
+          }
+          const got = plateFromOcrExtract(res.status, await res.json().catch(() => null));
+          // The status and GET.ocr's error code only: no image, plate or person.
+          if (got && typeof got === "object") console.warn(`plate read ${about?.slot ?? ""}: ${got.error}`);
+          return got;
         } catch (e) {
-          return { error: e instanceof Error ? e.message : String(e) };
+          const why = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+          console.warn(`plate read ${about?.slot ?? ""}: ${why.slice(0, 160)}`);
+          return { error: why };
         }
       },
       async applyPhotos(id, check) {
