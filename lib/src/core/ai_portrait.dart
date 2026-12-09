@@ -252,7 +252,9 @@ class AdminPortrait {
 
 /// A request's status in words, for the admin; [review] (0512) says what
 /// became of a finished picture.
-String portraitStatusLabel(String? status, [String? review]) => switch (status) {
+/// [error] is why it was turned down (profile_portraits.error): on no_face,
+/// which photo the face server found no face in (no_face_photo / _picture / _both).
+String portraitStatusLabel(String? status, [String? review, String? error]) => switch (status) {
   'held' => 'Waiting for the eKYC check',
   'queued' => 'Waiting to be sent',
   'sent' => 'Being made at GET.image',
@@ -263,7 +265,13 @@ String portraitStatusLabel(String? status, [String? review]) => switch (status) 
     'replaced' => 'Replaced by a newer picture',
     _ => 'Made',
   },
-  'rejected_face' => 'Turned down: not the same face',
+  'rejected_face' => switch (error) {
+    'no_face_photo' => 'Turned down: no face found in the real photo',
+    'no_face_picture' => 'Turned down: no face found in the AI picture',
+    'no_face_both' => 'Turned down: no face found in either photo',
+    'no_face' => 'Turned down: no face found',
+    _ => 'Turned down: not the same face',
+  },
   'failed' => "Couldn't be made",
   'cancelled' => 'Cancelled',
   _ => status ?? '—',

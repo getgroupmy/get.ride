@@ -76,7 +76,7 @@ export interface PortraitDeps {
   /** Stores the picture; answers its public URL. */
   upload(path: string, bytes: Uint8Array): Promise<string>;
   /** The face-match server's verdict on two photos. */
-  compare(a: Uint8Array, b: Uint8Array): Promise<{ state: string; score: number | null }>;
+  compare(a: Uint8Array, b: Uint8Array): Promise<{ state: string; score: number | null; missing?: string }>;
   claim(limit: number): Promise<Claimed[]>;
   sent(id: string, jobId: string): Promise<void>;
   retry(id: string, error: string, delaySeconds: number, giveUp: boolean): Promise<void>;
@@ -139,7 +139,9 @@ export async function finishJob(
 
   let url: string | null = null;
   if (verdict === "applied") url = await deps.upload(picturePath(row.user_id, deps.now()), picture.bytes);
-  const done = await deps.finish(row.id, verdict, url, answer.score, verdict === "rejected_face" ? answer.state : null);
+  const detail = verdict === "rejected_face" ? noFaceDetail(answer) : null;
+  if (detail?.startsWith("no_face_")) deps.log(`${row.id}: ${detail}`);
+  const done = await deps.finish(row.id, verdict, url, answer.score, detail);
   if (!done.done) return "ignored";
 
   // What get.image learns from: kept or not, the comment, and (under the
@@ -209,6 +211,24 @@ export async function runQueue(server: FaceServer, deps: PortraitDeps): Promise<
     }
   }
   return out;
+}
+
+/**
+ * Why a picture was turned down, as kept on the request (profile_portraits.error):
+ * the face server's state, and on no_face which photo had none. The real
+ * photo is sent as image1 and the picture as image2 (compare(real, picture)),
+ * so: no_face_photo, no_face_picture or no_face_both; plain no_face when the
+ * server didn't say.
+ */
+export function noFaceDetail(answer: { state: string; missing?: string }): string {
+  if (answer.state !== "no_face") return answer.state;
+  return answer.missing === "image1"
+    ? "no_face_photo"
+    : answer.missing === "image2"
+    ? "no_face_picture"
+    : answer.missing === "both"
+    ? "no_face_both"
+    : "no_face";
 }
 
 export async function handleProfilePortrait(
