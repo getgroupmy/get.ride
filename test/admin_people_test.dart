@@ -409,6 +409,18 @@ void main() {
       expect(c.blockMessage('X'), contains('1/4 vehicle documents are approved (1 pending, 1 rejected, 1 expired)'));
       expect(vehicleDocsCheck([{'status': 'Approved'}]).blockMessage('X'), isNull);
     });
+
+    test('compulsory documents the server still waits for (0517)', () {
+      expect(vehicleReadinessFrom(null), isNull);
+      final r = vehicleReadinessFrom({'all_approved': false, 'waiting': ['Road Tax (LKM)', ' ', 'Inspection (Puspakom)']})!;
+      expect(r.allApproved, isFalse);
+      expect(r.waiting, ['Road Tax (LKM)', 'Inspection (Puspakom)']);
+      expect(vehicleReadinessBlock(r, 'WPK 1'),
+          'WPK 1 still needs Road Tax (LKM), Inspection (Puspakom) approved. Approve them before approving the vehicle.');
+      expect(vehicleReadinessBlock(vehicleReadinessFrom({'all_approved': true, 'waiting': []}), 'X'), isNull);
+      expect(vehicleReadinessBlock(null, 'X'), isNull, reason: 'the server could not say: the other checks decide');
+      expect(vehicleReadinessBlock((allApproved: false, waiting: const []), 'X'), contains('still has required documents'));
+    });
   });
 
   group('required documents', () {

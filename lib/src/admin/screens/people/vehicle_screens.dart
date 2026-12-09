@@ -24,7 +24,9 @@ import '../../../core/vehicle_onboarding.dart' show vehicleAgeDocApplies;
 import '../../../widgets/page_style_host.dart';
 
 /// Whether a vehicle may be approved (Expo `runApprovalDocCheck`): only
-/// once every one of its documents (the newest upload of each) is approved.
+/// once every one of its documents (the newest upload of each) is approved
+/// and, by [readiness] (0517), every compulsory document is, as automatic
+/// approval counts them (an older car's Puspakom inspection, say).
 /// Otherwise says why, lists each document still waiting, offers Review
 /// documents ([onReview]: the vehicle's partner application or its own review
 /// page, openVehicleDocumentReview), and answers false. When the documents
@@ -36,17 +38,30 @@ Future<bool> confirmVehicleApprovable(
   required String plate,
   required bool documentsOk,
   Future<void> Function()? onReview,
+  Future<VehicleReadiness?> Function()? readiness,
 }) async {
   List<Map<String, dynamic>>? docs;
   try {
     docs = newestVehicleDocs(await documents());
   } catch (_) {}
+  VehicleReadiness? ready;
+  try {
+    ready = await readiness?.call();
+  } catch (_) {}
   if (!context.mounted) return false;
   final check = docs == null ? null : vehicleDocsCheck(docs);
   final msg = check?.blockMessage(plate) ??
-      (check == null && !documentsOk ? '$plate has documents that still need review. Approve them first.' : null);
+      (check == null && !documentsOk ? '$plate has documents that still need review. Approve them first.' : null) ??
+      vehicleReadinessBlock(ready, plate);
   if (msg == null) return true;
-  final waiting = docs == null ? const <({String name, String status})>[] : vehicleDocsAwaiting(docs);
+  final onFile = docs == null ? const <({String name, String status})>[] : vehicleDocsAwaiting(docs);
+  final waiting = [
+    ...onFile,
+    // Compulsory documents the server still waits for that aren't listed above
+    // (not uploaded yet, or an older approval that has expired).
+    for (final n in ready?.waiting ?? const <String>[])
+      if (!onFile.any((w) => w.name.toLowerCase() == n.toLowerCase())) (name: n, status: 'Not approved'),
+  ];
   final review = await showAppDialog<bool>(id: 'vehicle.confirm-vehicle-approvable',
     context: context,
     builder: (ctx) {
@@ -200,6 +215,7 @@ class _VehicleFormState extends ConsumerState<_VehicleForm> {
         documents: () => repo.vehicleDocuments(r!['id'] as String),
         plate: _s('plate'),
         documentsOk: _docsOk,
+        readiness: () => repo.vehicleReadiness(r!['id'] as String),
         onReview: () => openVehicleDocumentReview(context, ref,
             vehicleId: r!['id'] as String, ownerPartnerId: r!['owner_partner_id'] as String?),
       );

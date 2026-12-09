@@ -216,6 +216,16 @@ class PeopleRepository {
 
   Future<Map<String, dynamic>?> vehicle(String id) => _db.from('vehicle').select().eq('id', id).maybeSingle();
 
+  /// The vehicle's compulsory documents and which still wait (0517), as
+  /// automatic approval counts them. Null when the server can't say.
+  Future<VehicleReadiness?> vehicleReadiness(String id) async {
+    try {
+      return vehicleReadinessFrom(await _db.rpc('admin_vehicle_doc_readiness', params: {'p_vehicle': id}));
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<List<Map<String, dynamic>>> vehicles() async =>
       List<Map<String, dynamic>>.from(await _db.from('vehicle').select().order('joined_at', ascending: false));
 

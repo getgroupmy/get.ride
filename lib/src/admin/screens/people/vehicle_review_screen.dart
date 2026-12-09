@@ -46,6 +46,13 @@ final vehicleReviewDocsProvider = FutureProvider.autoDispose.family<List<Map<Str
   return ref.watch(peopleRepositoryProvider).vehicleDocuments(id);
 });
 
+/// The vehicle's compulsory documents by the server's list (0517), refreshed
+/// with its documents. Null when the server can't say.
+final vehicleReviewReadinessProvider = FutureProvider.autoDispose.family<VehicleReadiness?, String>((ref, id) async {
+  await ref.watch(vehicleReviewDocsProvider(id).future);
+  return ref.watch(peopleRepositoryProvider).vehicleReadiness(id);
+});
+
 final _vehicleReviewRowProvider = FutureProvider.autoDispose.family<Map<String, dynamic>?, String>(
     (ref, id) => ref.watch(peopleRepositoryProvider).vehicle(id));
 
@@ -60,6 +67,7 @@ class VehicleReviewScreen extends ConsumerWidget {
     final canEdit = ref.watch(pageAccessProvider(page)) == AccessLevel.edit;
     final vehicle = ref.watch(_vehicleReviewRowProvider(id)).value;
     final docs = ref.watch(vehicleReviewDocsProvider(id));
+    final readiness = ref.watch(vehicleReviewReadinessProvider(id)).value;
     final plate = '${vehicle?['plate'] ?? ''}'.trim();
     return AdminPage(
       title: plate.isEmpty ? 'Review vehicle' : 'Review $plate',
@@ -71,6 +79,8 @@ class VehicleReviewScreen extends ConsumerWidget {
         data: (rows) {
           final newest = newestVehicleDocs(rows);
           final check = vehicleDocsCheck(newest);
+          // Every document on file approved, and every compulsory one too.
+          final ready = check.ok && (readiness?.allApproved ?? true);
           final t = Theme.of(context);
           return ListView(padding: const EdgeInsets.all(16), children: [
             Text(
@@ -96,7 +106,7 @@ class VehicleReviewScreen extends ConsumerWidget {
               BusyButton.filled(
                 key: const ValueKey('vehicle-review-approve'),
                 icon: const Icon(Icons.verified),
-                onPressed: check.ok && vehicle?['status'] != 'approved'
+                onPressed: ready && vehicle?['status'] != 'approved'
                     ? () async {
                         final ok = await runAdminAction(
                           context,
@@ -110,7 +120,14 @@ class VehicleReviewScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                check.ok ? 'Every document is approved.' : 'Approve every document to approve the vehicle.',
+                !check.ok
+                    ? 'Approve every document to approve the vehicle.'
+                    : ready
+                        ? 'Every document is approved.'
+                        : (readiness?.waiting ?? const <String>[]).isEmpty
+                            ? 'Some required documents still need approval.'
+                            : 'Waiting for: ${readiness!.waiting.join(', ')}',
+                key: const ValueKey('vehicle-review-approve-note'),
                 textAlign: TextAlign.center,
                 style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
               ),
