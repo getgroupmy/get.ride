@@ -10,6 +10,7 @@ import 'package:get_ride/src/admin/admin_filters.dart';
 import 'package:get_ride/src/admin/admin_providers.dart';
 import 'package:get_ride/src/admin/admin_repository.dart';
 import 'package:get_ride/src/admin/screens/people/people_data.dart';
+import 'package:get_ride/src/admin/screens/people/people_logic.dart' show VehicleReadiness;
 import 'package:get_ride/src/admin/screens/people_screens.dart';
 import 'package:get_ride/src/admin/screens/support_agents.dart';
 import 'package:get_ride/src/admin/widgets/admin_widgets.dart' show StatusChip;
@@ -116,6 +117,10 @@ class _People extends PeopleRepository {
 
   @override
   Future<List<Map<String, dynamic>>> vehicleDocuments(String vehicleId) async => docs;
+
+  // The server's compulsory-document list isn't reachable here.
+  @override
+  Future<VehicleReadiness?> vehicleReadiness(String id) async => null;
 }
 
 void main() {

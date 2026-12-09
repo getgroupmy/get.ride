@@ -598,6 +598,7 @@ class AdminPartnersScreen extends ConsumerWidget {
             documents: () => ref.read(peopleRepositoryProvider).vehicleDocuments(id),
             plate: '${p['plate'] ?? ''}',
             documentsOk: p['documents_ok'] == true,
+            readiness: () => ref.read(peopleRepositoryProvider).vehicleReadiness(id),
             onReview: () async {
               await openVehicleDocumentReview(ctx, ref, vehicleId: id, ownerPartnerId: p['owner_partner_id'] as String?);
               ref.invalidate(adminVehiclesProvider);

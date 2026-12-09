@@ -29,8 +29,12 @@ class _Admin extends AdminRepository {
 }
 
 class _People extends PeopleRepository {
-  _People(this.docs) : super(_db);
+  _People(this.docs, {this.readiness}) : super(_db);
   List<Map<String, dynamic>> docs;
+  VehicleReadiness? readiness;
+
+  @override
+  Future<VehicleReadiness?> vehicleReadiness(String id) async => readiness;
 
   @override
   Future<List<Map<String, dynamic>>> vehicleDocuments(String vehicleId) async => docs;
@@ -122,4 +126,40 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('vehicle review: a compulsory document missing keeps Approve vehicle off', (tester) async {
+    final admin = _Admin();
+    final people = _People([
+      {'id': 'd2', 'doc_id': 'rd2', 'doc_name': 'Insurance', 'status': 'Approved'},
+    ], readiness: (allApproved: false, waiting: ['Inspection (Puspakom)', 'Road Tax (LKM)']));
+    await tester.binding.setSurfaceSize(const Size(900, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        supabaseProvider.overrideWithValue(_db),
+        ...quietLiveOverrides,
+        adminAccessProvider.overrideWith((_) async => AdminAccess([AdminGrant(page: '*', edit: true)])),
+        adminRepositoryProvider.overrideWithValue(admin),
+        peopleRepositoryProvider.overrideWithValue(people),
+      ],
+      child: MaterialApp(theme: appTheme(Brightness.light), home: const VehicleReviewScreen(id: 'v1')),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('1/1 documents approved'), findsOneWidget);
+    final approveVehicle = find.byKey(const ValueKey('vehicle-review-approve'));
+    await tester.ensureVisible(approveVehicle);
+    expect(tester.widget<FilledButton>(find.descendant(of: approveVehicle, matching: find.byType(FilledButton))).onPressed,
+        isNull, reason: 'Puspakom and Road Tax are still waiting');
+    expect(find.text('Waiting for: Inspection (Puspakom), Road Tax (LKM)'), findsOneWidget);
+
+    people.readiness = (allApproved: true, waiting: const []);
+    final container = ProviderScope.containerOf(tester.element(find.byType(VehicleReviewScreen)));
+    container.invalidate(vehicleReviewDocsProvider('v1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Every document is approved.'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.descendant(of: approveVehicle, matching: find.byType(FilledButton))).onPressed,
+        isNotNull);
+    expect(tester.takeException(), isNull);
+  });
 }

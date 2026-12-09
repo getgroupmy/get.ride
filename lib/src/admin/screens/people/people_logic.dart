@@ -636,6 +636,31 @@ String? docRejectionNote(Map<String, dynamic> row) {
   return note.isEmpty ? null : 'Rejected: $note';
 }
 
+/// Whether a vehicle's compulsory documents are all approved, by the server's
+/// list (admin_vehicle_doc_readiness, 0517: the owner's Partner Service
+/// types, service area and the car's age, as automatic approval counts them)
+/// and the names still waiting.
+typedef VehicleReadiness = ({bool allApproved, List<String> waiting});
+
+/// [VehicleReadiness] from the server's answer; null when there is none.
+VehicleReadiness? vehicleReadinessFrom(Object? r) {
+  if (r is! Map) return null;
+  final waiting = r['waiting'];
+  return (
+    allApproved: r['all_approved'] == true,
+    waiting: waiting is List ? [for (final w in waiting) if ('$w'.trim().isNotEmpty) '$w'.trim()] : const <String>[],
+  );
+}
+
+/// Why a vehicle can't be approved yet by [r], or null when it can (or the
+/// server could not say).
+String? vehicleReadinessBlock(VehicleReadiness? r, String plate) {
+  if (r == null || r.allApproved) return null;
+  return r.waiting.isEmpty
+      ? '$plate still has required documents to approve. Approve them before approving the vehicle.'
+      : '$plate still needs ${r.waiting.join(', ')} approved. Approve ${r.waiting.length == 1 ? 'it' : 'them'} before approving the vehicle.';
+}
+
 class DocsApprovalCheck {
   const DocsApprovalCheck({
     this.total = 0,

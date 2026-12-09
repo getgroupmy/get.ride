@@ -6,6 +6,7 @@ import 'quiet_live.dart';
 import 'package:get_ride/src/admin/admin_providers.dart';
 import 'package:get_ride/src/admin/admin_repository.dart';
 import 'package:get_ride/src/admin/screens/people/people_data.dart';
+import 'package:get_ride/src/admin/screens/people/people_logic.dart' show VehicleReadiness;
 import 'package:get_ride/src/admin/screens/people/vehicle_screens.dart';
 import 'package:get_ride/src/admin/screens/people_screens.dart';
 import 'package:get_ride/src/app.dart' show appTheme;
@@ -37,17 +38,22 @@ class _Admin extends AdminRepository {
 }
 
 class _People extends PeopleRepository {
-  _People(this.docs) : super(_db);
+  _People(this.docs, {this.readiness}) : super(_db);
   final List<Map<String, dynamic>>? docs;
+  final VehicleReadiness? readiness;
 
   @override
   Future<List<Map<String, dynamic>>> vehicleDocuments(String vehicleId) async => docs ?? (throw StateError('offline'));
+
+  @override
+  Future<VehicleReadiness?> vehicleReadiness(String id) async => readiness;
 }
 
 void main() {
   for (final b in Brightness.values) {
     group('approving a vehicle (${b.name})', () {
-      Future<bool?> check(WidgetTester tester, List<Map<String, dynamic>>? docs, {bool documentsOk = false}) async {
+      Future<bool?> check(WidgetTester tester, List<Map<String, dynamic>>? docs,
+          {bool documentsOk = false, VehicleReadiness? readiness}) async {
         bool? result;
         await tester.pumpWidget(
           MaterialApp(
@@ -60,6 +66,7 @@ void main() {
                     documents: () async => docs ?? (throw StateError('offline')),
                     plate: 'WXY 1',
                     documentsOk: documentsOk,
+                    readiness: () async => readiness,
                   ),
                   child: const Text('Approve'),
                 ),
@@ -104,6 +111,30 @@ void main() {
         expect(find.byType(AlertDialog), findsNothing);
       });
 
+      testWidgets('refuses while a compulsory document is missing, though all on file are approved', (tester) async {
+        final ok = await check(tester, [
+          {'doc_name': 'Road Tax (LKM)', 'status': 'Approved'},
+        ], readiness: (allApproved: false, waiting: ['Inspection (Puspakom)']));
+        expect(ok, isNull, reason: 'still waiting on the dialog');
+        expect(find.text('Documents not fully approved'), findsOneWidget);
+        expect(
+          find.text('WXY 1 still needs Inspection (Puspakom) approved. Approve it before approving the vehicle.'),
+          findsOneWidget,
+        );
+        // The missing document is listed, the approved one is not.
+        expect(find.text('Inspection (Puspakom)'), findsOneWidget);
+        expect(find.text('Not approved'), findsOneWidget);
+        expect(find.text('Road Tax (LKM)'), findsNothing);
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+        expect(
+          await check(tester, [
+            {'status': 'Approved'},
+          ], readiness: (allApproved: true, waiting: const [])),
+          isTrue,
+        );
+      });
+
       testWidgets('refuses a vehicle with no documents', (tester) async {
         await check(tester, const []);
         expect(find.text('No documents uploaded'), findsOneWidget);
@@ -121,7 +152,7 @@ void main() {
   }
 
   group('the vehicle list status picker', () {
-    Future<_Admin> pump(WidgetTester tester, List<Map<String, dynamic>> docs) async {
+    Future<_Admin> pump(WidgetTester tester, List<Map<String, dynamic>> docs, {VehicleReadiness? readiness}) async {
       final admin = _Admin();
       await tester.binding.setSurfaceSize(const Size(1000, 1600));
       addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -132,7 +163,7 @@ void main() {
             ...quietLiveOverrides,
             adminAccessProvider.overrideWith((_) async => const AdminAccess([AdminGrant(page: '*', edit: true)])),
             adminRepositoryProvider.overrideWithValue(admin),
-            peopleRepositoryProvider.overrideWithValue(_People(docs)),
+            peopleRepositoryProvider.overrideWithValue(_People(docs, readiness: readiness)),
           ],
           child: MaterialApp(theme: appTheme(Brightness.light), home: const AdminPartnersScreen(vehicles: true)),
         ),
@@ -160,6 +191,16 @@ void main() {
       await tester.tap(find.widgetWithText(ChoiceChip, 'Approved').last);
       await tester.pumpAndSettle();
       expect(admin.patches.single, {'status': 'approved'});
+    });
+
+    testWidgets('refuses to approve while a compulsory document is missing', (tester) async {
+      final admin = await pump(tester, [
+        {'status': 'Approved'},
+      ], readiness: (allApproved: false, waiting: ['VOC / Vehicle grant']));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Approved').last);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('WXY 1 still needs VOC / Vehicle grant approved'), findsOneWidget);
+      expect(admin.patches, isEmpty);
     });
 
     testWidgets('other statuses are not checked', (tester) async {
