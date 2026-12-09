@@ -27,7 +27,7 @@ import {
   ocrExtractRequest,
   ocrRef,
   ocrServer,
-  readOcrExtract,
+  plateFromOcrExtract,
   verifiedIdNumberFor,
 } from "../_shared/doc_ocr.ts";
 import { storageObject } from "../_shared/face_compare.ts";
@@ -159,12 +159,14 @@ Deno.serve(async (req) => {
             body: r.body,
             signal: AbortSignal.timeout(OCR_EXTRACT_TIMEOUT_MS),
           });
-          const read = readOcrExtract(res.status, await res.json().catch(() => null));
-          if ("error" in read) return { error: read.error };
-          const plate = read.fields.plate_number;
-          return typeof plate === "string" && plate.trim() ? plate.trim().slice(0, 20) : null;
+          const got = plateFromOcrExtract(res.status, await res.json().catch(() => null));
+          // The status and GET.ocr's error code only: no image, plate or person.
+          if (got && typeof got === "object") console.warn(`plate read ${about?.slot ?? ""}: ${got.error}`);
+          return got;
         } catch (e) {
-          return { error: e instanceof Error ? e.message : String(e) };
+          const why = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+          console.warn(`plate read ${about?.slot ?? ""}: ${why.slice(0, 160)}`);
+          return { error: why };
         }
       },
       async applyPhotos(id, check) {

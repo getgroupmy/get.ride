@@ -14,6 +14,7 @@ import {
   ocrRequest,
   ocrServer,
   readOcr,
+  plateFromOcrExtract,
   readOcrExtract,
   readTypedExtract,
   serverReaders,
@@ -302,4 +303,14 @@ Deno.test("ocrRefFor reads the profile once, and falls back to the slot", async 
   assertEquals(await ocrRefFor(db({ id_verified: "Pending", id_number_read: "900101011234" }), "u1", "mykad:back"), "mykad:back");
   assertEquals(await ocrRefFor(db(null, true), "u1", "mykad:back"), "mykad:back");
   assertEquals(await ocrRefFor(db(null), null, "vehicle_registration"), "vehicle_registration");
+});
+
+Deno.test("plateFromOcrExtract: a photo with no text has no plate; GET.ocr failing is an error with its code", () => {
+  assertEquals(plateFromOcrExtract(200, { fields: { plate_number: " WXY 1234 " } }), "WXY 1234");
+  assertEquals(plateFromOcrExtract(200, { fields: { plate_number: "" } }), null);
+  assertEquals(plateFromOcrExtract(422, { error: "no_text", message: "nothing to extract" }), null);
+  assertEquals(plateFromOcrExtract(503, { error: "extraction_unavailable" }), {
+    error: "GET.ocr: extraction_unavailable (503 extraction_unavailable)",
+  });
+  assertEquals(plateFromOcrExtract(502, null), { error: "GET.ocr: HTTP 502 (502)" });
 });
