@@ -95,6 +95,7 @@ import {
   WAZE_PROVIDER,
   type WazeServer,
 } from "../_shared/waze_route.ts";
+import { isSamePlaceTrip } from "../_shared/same_place.ts";
 import { chainOf, OSRM_PROVIDER, osrmEstimate } from "../_shared/fare_chain.ts";
 import {
   appleBalanceApplies,
@@ -394,6 +395,12 @@ Deno.serve(async (req: Request) => {
 
   if (body.report) {
     return logDeviceReport(admin, userId, origin, destination, stops, body.report);
+  }
+
+  // Pickup and drop in the same place (asked before the drop was set): no
+  // server is asked, so none is benched for the real trip a moment later.
+  if (isSamePlaceTrip(origin, destination, stops)) {
+    return json({ ok: true, estimate: null, reason: "same_place" });
   }
 
   // The admin's order (Waze → Google Maps → AI → OSRM and the like): the first step with an
