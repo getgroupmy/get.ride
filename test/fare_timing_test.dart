@@ -61,6 +61,16 @@ void main() {
 
     const a = LatLng(3.158, 101.712), b = LatLng(2.93, 101.87);
 
+    test('pickup and drop in the same place: the route servers are not asked', () async {
+      final r = await repo(apple: () async => fail('not asked')).estimateDetailed(a, const LatLng(3.1581, 101.712));
+      expect(r?.estimate, isNull);
+      expect(r?.unavailable, isFalse);
+      expect(bodies, isEmpty);
+      expect(isSamePlaceTrip(a, a), isTrue);
+      expect(isSamePlaceTrip(a, b), isFalse);
+      expect(isSamePlaceTrip(a, a, via: [b]), isFalse);
+    });
+
     test('Waze answers: the phone only says it can ask Apple Maps', () async {
       answers = [
         {'ok': true, 'estimate': {'distance_km': 46.9, 'duration_min': 46, 'provider': 'waze'}},
