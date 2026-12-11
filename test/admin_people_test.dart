@@ -333,6 +333,17 @@ void main() {
       expect(vehicleForPlate(vs, ' wpk 1234 ')?['make'], 'Perodua');
       expect(vehicleForPlate(vs, ''), isNull);
     });
+
+    test('Edit Partner finds the sign-up vehicle when the partner has no plate (0288)', () {
+      final vs = [
+        {'id': 'v1', 'plate': 'WPK 1234', 'make': 'Perodua'},
+        {'id': 'v2', 'plate': 'ABC 1', 'make': 'Proton'},
+      ];
+      expect(partnerVehicle(vs, {'plate': 'abc 1', 'registration_vehicle_id': 'v1'})?['id'], 'v2');
+      expect(partnerVehicle(vs, {'plate': null, 'registration_vehicle_id': 'v1'})?['id'], 'v1');
+      expect(partnerVehicle(vs, {'plate': '', 'registration_vehicle_id': 'gone'}), isNull);
+      expect(partnerVehicle(vs, {'plate': null}), isNull);
+    });
   });
 
   group('vehicles', () {

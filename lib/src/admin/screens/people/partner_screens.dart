@@ -534,7 +534,7 @@ class _PartnerEditFormState extends ConsumerState<_PartnerEditForm> {
     if (list.isNotEmpty) return list;
     return '${p['partner_type'] ?? ''}'.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
   }();
-  late Map<String, dynamic>? _vehicle = vehicleForPlate(widget.data.vehicles, p['plate']);
+  late Map<String, dynamic>? _vehicle = partnerVehicle(widget.data.vehicles, p);
   bool _saving = false;
 
   /// When the driver's licence was first issued (0306): City to City counts
