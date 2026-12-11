@@ -202,7 +202,7 @@ export const DOC_KEY_FIELDS: Record<string, string[]> = {
 };
 
 const CODE_KEYS = new Set(["engine", "chassis", "vin", "engine_number"]);
-const NAME_KEYS = new Set([
+export const NAME_KEYS = new Set([
   "ownerName",
   "insuredName",
   "holderName",
@@ -211,6 +211,16 @@ const NAME_KEYS = new Set([
   "companyName",
   "driverName",
 ]);
+/** A name made of a document heading's words only, run together. */
+const HEADING_ONLY = new RegExp(
+  "^(?:" + [
+    "DRIVING", "DRIVERS?", "LICEN[CS]ES?", "LESEN", "MEMANDU", "MALAYSIA", "VOCATIONAL", "VOKASIONAL",
+    "COMPETENT", "PROBATIONARY", "PSV", "GDL", "CDL", "PDL", "LDL", "KAD", "PENGENALAN", "IDENTITY",
+    "CARD", "PASSPORT", "PASPORT", "JABATAN", "PENGANGKUTAN", "JALAN", "ROAD", "TRANSPORT", "DEPARTMENT",
+    "PERMIT", "KERAJAAN", "GOVERNMENT",
+  ].join("|") + ")+$",
+);
+
 const LABEL_WORDS = /\b(NAMA|PEMUNYA|BERDAFTAR|BARU|PEMILIK|OWNERS?|REGISTERED|NAME|PENDAFTARAN|NO|TUAN|PUNYA)\b/g;
 
 /** A value read for [key] that is plainly not one: nothing, an engine or
@@ -224,6 +234,9 @@ export function junkReading(key: string, v: unknown): boolean {
     return c.length < 4 || !/[0-9]/.test(c);
   }
   if (NAME_KEYS.has(key)) {
+    // A document's heading read as the name ("DRIVING LICENCE",
+    // "DRIVINGLICENCE", "LESEN MEMANDU MALAYSIA") is not one.
+    if (HEADING_ONLY.test(t.toUpperCase().replace(/[^A-Z]/g, ""))) return true;
     return t.toUpperCase().replace(LABEL_WORDS, "").replace(/[^A-Z]/g, "").length < 2;
   }
   return false;
