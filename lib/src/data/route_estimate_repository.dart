@@ -13,6 +13,20 @@ import 'route_eta.dart';
 /// null when it has no answer (see [appleRouteThrough]).
 typedef DeviceAppleRoute = Future<({double km, double minutes})?> Function(List<LatLng> points, Duration within);
 
+/// Closer than this, a trip's pickup and drop are the same place
+/// (`_shared/same_place.ts` on the server).
+const samePlaceMeters = 50.0;
+
+/// True when every leg of [from] → [via] → [to] is shorter than
+/// [samePlaceMeters]: there is no trip to route.
+bool isSamePlaceTrip(LatLng from, LatLng to, {List<LatLng> via = const []}) {
+  final points = [from, ...via, to];
+  for (var i = 1; i < points.length; i++) {
+    if (const Distance()(points[i - 1], points[i]) >= samePlaceMeters) return false;
+  }
+  return true;
+}
+
 /// Asks `ai-route-proxy` for a traffic-aware estimate. Any failure (function
 /// not deployed, AI switched off, no keys, offline) is no estimate: the map
 /// route still prices the ride. Unlike Expo there is no client-side
@@ -48,6 +62,9 @@ class RouteEstimateRepository {
     FareTiming timing = FareTiming.defaults,
     DateTime? departAt,
   }) async {
+    // Pickup and drop in the same place (the drop not set yet): nothing to
+    // route, and asking would only bench the route servers for the real trip.
+    if (isSamePlaceTrip(from, to, via: via)) return (estimate: null, unavailable: false);
     Map<String, double> point(LatLng p) => {'latitude': p.latitude, 'longitude': p.longitude};
     final trip = <String, dynamic>{
       'origin': point(from),

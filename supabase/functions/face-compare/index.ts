@@ -53,6 +53,7 @@ import {
   handleOnlineFaceCompare,
   ONLINE_FACE_PAGES,
   type Result,
+  profileIdCard,
   storageObject,
 } from "../_shared/face_compare.ts";
 import { compareRequest, FACE_SERVER_TIMEOUT_MS } from "../_shared/face_server.ts";
@@ -438,7 +439,11 @@ Deno.serve(async (req) => {
         .neq("purpose", "profile").neq("status", "Rejected")
         .order("created_at", { ascending: false }).limit(1).maybeSingle();
       if (error) throw error;
-      return (data as CheckRow | null) ?? null;
+      if (data || row.kind !== "selfie") return (data as CheckRow | null) ?? null;
+      // No ID check (signed up or verified another way): the ID card on the profile.
+      const { data: p, error: pe } = await db.from("profiles").select("id_image").eq("id", row.user_id).maybeSingle();
+      if (pe) throw pe;
+      return profileIdCard(row, p?.id_image);
     },
     async apiProviders() {
       const { data, error } = await db.from("app_settings").select("value").eq("key", "api_providers").maybeSingle();
