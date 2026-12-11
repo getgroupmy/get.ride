@@ -151,6 +151,18 @@ export interface CheckRow {
   file_url: string;
 }
 
+/** The ID card kept on the profile (profiles.id_image), as the counterpart
+ * of a selfie that has no ID check of its own: someone who signed up or was
+ * verified another way, then sent a selfie for a new phone. It carries the
+ * selfie's own id, so the score is saved once, on the selfie. Null when
+ * there is no stored picture. */
+export function profileIdCard(row: CheckRow, idImage: unknown): CheckRow | null {
+  if (row.kind !== "selfie" || typeof idImage !== "string") return null;
+  const url = idImage.trim();
+  if (!storageObject(url)) return null;
+  return { id: row.id, user_id: row.user_id, kind: "id", file_url: url };
+}
+
 /** Where a stored file is: bucket and path, from its storage URL. */
 export function storageObject(url: string | null | undefined): { bucket: string; path: string } | null {
   const m = /\/storage\/v1\/object\/(?:public|sign|authenticated)\/([^/]+)\/([^?#]+)/.exec(url ?? "");
