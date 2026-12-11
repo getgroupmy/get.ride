@@ -20,6 +20,7 @@ import {
   type OnlineFaceDeps,
   type OnlineResult,
   planFor,
+  profileIdCard,
   providerPlan,
   readCompare,
   rekognitionKey,
@@ -129,6 +130,29 @@ Deno.test("without a key, or a pair, it is not checked", async () => {
   assertEquals(none.saved, [`${ID} not_checked null null no_aws_key`]);
   const alone = deps({ counterpart: () => Promise.resolve(null) });
   assertEquals((await handleFaceCompare({ check_id: ID }, "Bearer admin", alone.d)).body.reason, "no_pair");
+});
+
+Deno.test("a selfie with no ID check is compared with the ID card on the profile", async () => {
+  const onProfile = profileIdCard(selfie, ` ${URL}/u1/front.jpg `);
+  assertEquals(onProfile, { id: ID, user_id: "u1", kind: "id", file_url: `${URL}/u1/front.jpg` });
+  const sent: number[][] = [];
+  const { d, saved } = deps({
+    counterpart: () => Promise.resolve(onProfile),
+    compare: (_k, a, b) => {
+      sent.push([a.length, b.length]);
+      return Promise.resolve({ status: 200, body: { FaceMatches: [{ Similarity: 91 }] } });
+    },
+  });
+  const r = await handleFaceCompare({ check_id: ID }, "Bearer admin", d);
+  assertEquals(r.body.state, "match");
+  assertEquals(sent.length, 1);
+  // Kept once, on the selfie: the profile's card has no check of its own.
+  assertEquals(saved, [`${ID} match 91 aws null`]);
+});
+
+Deno.test("no picture on the profile, or an ID row, gives no profile card", () => {
+  for (const bad of [null, undefined, "", "  ", "not a url", 7]) assertEquals(profileIdCard(selfie, bad), null);
+  assertEquals(profileIdCard(card, `${URL}/u1/front.jpg`), null);
 });
 
 Deno.test("base64 of a large photo", () => {
