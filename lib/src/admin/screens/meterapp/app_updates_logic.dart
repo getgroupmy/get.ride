@@ -38,6 +38,16 @@ bool forceUpdateOn(List<SettingEntry> rows) {
   return false;
 }
 
+/// Whether a newer App Store / Google Play build stops older phones: on
+/// unless a platform's row has it switched off.
+bool storeCheckOn(List<SettingEntry> rows) {
+  for (final p in appUpdatePlatforms) {
+    final v = appUpdateRowFor(rows, p)?.values['storeCheck'];
+    if (v == false || v == 'false') return false;
+  }
+  return true;
+}
+
 /// What is wrong with a platform's versions, or null when they can be
 /// saved. [latest] is required; [min] may be blank, never above [latest].
 String? appUpdateProblem(String latest, String min) {
@@ -58,12 +68,14 @@ Map<String, dynamic> appUpdateValues(
   required String latest,
   required String min,
   required bool force,
+  bool storeCheck = true,
 }) => {
   ...?stored,
   'platform': '${stored?['platform'] ?? ''}'.trim().isEmpty ? appUpdatePlatformLabel(platform) : stored!['platform'],
   'version': latest.trim(),
   'minVersion': min.trim(),
   'forceUpdate': force,
+  'storeCheck': storeCheck,
 };
 
 /// One line of the installed-versions list.

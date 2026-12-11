@@ -33,6 +33,16 @@ void main() {
       expect(forceUpdateOn(const []), isFalse);
     });
 
+    test('Require the newest store build is on unless a platform switched it off', () {
+      expect(storeCheckOn(rows), isTrue);
+      expect(storeCheckOn(const []), isTrue);
+      final off = appUpdateValues(rows[1].values, platform: 'android', latest: '1.4.7', min: '', force: false,
+          storeCheck: false);
+      expect(off['storeCheck'], isFalse);
+      expect(AppVersionRule.fromValues(off)!.storeCheck, isFalse);
+      expect(AppVersionRule.fromValues(rows[1].values)!.storeCheck, isTrue);
+    });
+
     test('saving keeps the store link and platform name', () {
       final v = appUpdateValues(rows[1].values, platform: 'android', latest: ' 1.4.7 ', min: '', force: false);
       expect(v, {
@@ -41,6 +51,7 @@ void main() {
         'minVersion': '',
         'forceUpdate': false,
         'storeUrl': 'market://x',
+        'storeCheck': true,
       });
       final fresh = appUpdateValues(null, platform: 'ios', latest: '1.4.7', min: '1.4.5', force: true);
       expect(fresh['platform'], 'iOS');

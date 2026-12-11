@@ -10,6 +10,7 @@ class AppVersionRule {
     this.minVersion,
     this.forceUpdate = false,
     this.storeUrl,
+    this.storeCheck = true,
   });
 
   /// Free text from the admin form ("iOS", "Android", "All"…).
@@ -27,6 +28,11 @@ class AppVersionRule {
   /// Where the update button sends the user; see [updateStoreUrl].
   final String? storeUrl;
 
+  /// A newer build live in the App Store or Google Play stops this one
+  /// (after any trip in progress) until it is updated. On unless the admin
+  /// switched it off (App updates: "Require the newest store build").
+  final bool storeCheck;
+
   /// Null when the row has no usable latest version: a half-filled row must
   /// never be what locks a driver out of the app.
   static AppVersionRule? fromValues(Map<String, dynamic> values) {
@@ -39,12 +45,14 @@ class AppVersionRule {
     if (latest == null || parseVersion(latest) == null) return null;
     final min = text('minVersion');
     final force = values['forceUpdate'];
+    final store = values['storeCheck'];
     return AppVersionRule(
       platform: text('platform') ?? '',
       latest: latest,
       minVersion: min != null && parseVersion(min) != null ? min : null,
       forceUpdate: force == true || force == 'true',
       storeUrl: text('storeUrl'),
+      storeCheck: store != false && store != 'false',
     );
   }
 }
@@ -92,12 +100,66 @@ String rulePlatform(String raw) {
 enum UpdateKind { none, optional, required }
 
 class UpdateVerdict {
-  const UpdateVerdict(this.kind, {this.latest, this.storeUrl});
+  const UpdateVerdict(this.kind, {this.latest, this.storeUrl, this.fromStore = false});
   const UpdateVerdict.none() : this(UpdateKind.none);
 
   final UpdateKind kind;
   final String? latest;
   final String? storeUrl;
+
+  /// Required because the store has a newer build ([resolveStoreUpdate]),
+  /// not because of the admin's versions: it waits for a trip in progress.
+  final bool fromStore;
+}
+
+/// The rule [resolveUpdate] reads for [platform]: its own row, else "All".
+AppVersionRule? ruleFor(List<AppVersionRule> rules, String platform) {
+  for (final r in rules) {
+    if (rulePlatform(r.platform) == platform) return r;
+  }
+  return rules.where((r) => rulePlatform(r.platform) == 'all').firstOrNull;
+}
+
+/// What the App Store or Google Play said about this phone's build.
+/// [newer]: the store offers a newer build than the installed one.
+/// [version]: the store's version (iOS) or version code (Android), to show.
+typedef StoreLatest = ({bool newer, String? version});
+
+/// The admin's verdict, made required when the store has a newer build and
+/// the admin has not switched the store check off. An admin requirement
+/// wins (it does not wait for a trip). No answer from the store (null),
+/// the web, or a newer build not offered yet: the admin's verdict as is.
+UpdateVerdict resolveStoreUpdate(
+  UpdateVerdict admin,
+  List<AppVersionRule> rules, {
+  required String platform,
+  required StoreLatest? store,
+}) {
+  if (admin.kind == UpdateKind.required || platform == 'web' || store == null || !store.newer) return admin;
+  final rule = ruleFor(rules, platform);
+  if (rule != null && !rule.storeCheck) return admin;
+  return UpdateVerdict(
+    UpdateKind.required,
+    latest: store.version ?? admin.latest,
+    storeUrl: updateStoreUrl(platform, rule?.storeUrl),
+    fromStore: true,
+  );
+}
+
+/// The App Store's live version from Apple's lookup answer
+/// (`itunes.apple.com/lookup?bundleId=…`), or null when the answer is not
+/// about [bundleId] or has no usable version.
+String? appStoreVersionFromLookup(Object? json, String bundleId) {
+  if (json is! Map) return null;
+  final results = json['results'];
+  if (results is! List) return null;
+  for (final r in results) {
+    if (r is Map && r['bundleId'] == bundleId) {
+      final v = '${r['version'] ?? ''}'.trim();
+      return parseVersion(v) == null ? null : v;
+    }
+  }
+  return null;
 }
 
 /// What this build must do. [platform] is `ios`, `android`, `web`,
@@ -105,14 +167,7 @@ class UpdateVerdict {
 /// is always the latest one, so it is never asked to update.
 UpdateVerdict resolveUpdate(List<AppVersionRule> rules, {required String platform, required String current}) {
   if (platform == 'web' || parseVersion(current) == null) return const UpdateVerdict.none();
-  AppVersionRule? rule;
-  for (final r in rules) {
-    if (rulePlatform(r.platform) == platform) {
-      rule = r;
-      break;
-    }
-  }
-  rule ??= rules.where((r) => rulePlatform(r.platform) == 'all').firstOrNull;
+  final rule = ruleFor(rules, platform);
   if (rule == null || compareVersions(current, rule.latest) >= 0) {
     // Already on (or past) the latest; a min version above latest is an
     // admin typo, not a reason to lock everyone out.
@@ -129,6 +184,9 @@ UpdateVerdict resolveUpdate(List<AppVersionRule> rules, {required String platfor
 
 /// The app's Android package (`android/app/build.gradle.kts`).
 const androidPackage = 'com.taxxee.teksi';
+
+/// The app's iOS bundle id (`ios/Runner.xcodeproj`), for Apple's lookup.
+const iosBundleId = 'com.taxxee.teksi';
 
 /// The app's App Store listing. Unlike the Play address it can't be derived
 /// from the bundle id (App Store pages are per-app numbers), so it is fixed
