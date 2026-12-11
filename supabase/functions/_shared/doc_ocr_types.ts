@@ -217,7 +217,7 @@ const HEADING_ONLY = new RegExp(
     "DRIVING", "DRIVERS?", "LICEN[CS]ES?", "LESEN", "MEMANDU", "MALAYSIA", "VOCATIONAL", "VOKASIONAL",
     "COMPETENT", "PROBATIONARY", "PSV", "GDL", "CDL", "PDL", "LDL", "KAD", "PENGENALAN", "IDENTITY",
     "CARD", "PASSPORT", "PASPORT", "JABATAN", "PENGANGKUTAN", "JALAN", "ROAD", "TRANSPORT", "DEPARTMENT",
-    "PERMIT", "KERAJAAN", "GOVERNMENT",
+    "PERMIT", "KERAJAAN", "GOVERNMENT", "FULLSCREEN", "FULL", "SCREEN", "VIEW",
   ].join("|") + ")+$",
 );
 
@@ -452,7 +452,7 @@ function kindFields(type: OcrType, f: Record<string, unknown>): { common: Common
         fields: {
           fullName: s(f.holder_name), idNumber: s(f.id_number), licenceType: s(f.licence_type), classes: s(f.classes),
           validFrom: s(f.issue_date), validTo: s(f.expiry_date), address: s(f.address, 240),
-          nationality: s(f.nationality), serialNumber: s(f.licence_number),
+          nationality: s(f.nationality), serialNumber: s(f.serial_number) ?? s(f.licence_number),
         },
       };
     case "vocational_licence":

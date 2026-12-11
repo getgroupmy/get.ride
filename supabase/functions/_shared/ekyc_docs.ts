@@ -29,6 +29,9 @@ export type DocCheckResult = DocumentAiVerificationResult & {
   /** The fields (doc_kinds.dart keys) GET.ocr Vision read when the first
    *  reading missed them (doc_read.ts). */
   vision?: string[];
+  /** The fields GET.ocr's own reader filled where GET.eKYC's reading left
+   *  them empty (a driving licence: doc_read.ts). */
+  ocr?: string[];
 };
 
 /** GET.eKYC's document_type for a GET.ride document (its /guide/meta list), or
