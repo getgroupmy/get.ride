@@ -13,7 +13,7 @@ void main() {
     expect(c.uses('first'), isFalse);
     expect(EkycConfig.fromJson({'on': false, 'riderGate': true}).uses('rider_gate'), isFalse);
     expect(c.toJson(), {'on': true, 'riderGate': true, 'dispatchId': false, 'test': false, 'autoApprove': true, 'duplicateFace': false,
-        'allowGallery': false, 'spoofAutoApprove': true});
+        'allowGallery': false, 'spoofAutoApprove': true, 'selfieChecks': true});
   });
 
   test('auto-approve is on unless the admin switched it off (0472)', () {
@@ -79,6 +79,15 @@ void main() {
     expect(ekycVerdictText('approved', []), 'Approved');
     expect(ekycVerdictText('review', ['face_match_uncertain', 'name_mismatch']), 'Needs review: face match uncertain, name mismatch');
     expect(ekycVerdictText(null, null), isNull);
+    // 0520: new-phone and going-online selfies, on by default while GET.eKYC is on.
+    final cfg = EkycConfig.fromJson({'on': true});
+    expect(cfg.selfieChecks, isTrue);
+    expect(cfg.uses('recheck'), isTrue);
+    expect(cfg.uses('online'), isTrue);
+    expect(cfg.uses('first'), isFalse);
+    expect(EkycConfig.fromJson({'on': true, 'selfieChecks': false}).uses('online'), isFalse);
+    expect(EkycConfig.fromJson({'selfieChecks': true}).uses('recheck'), isFalse, reason: 'GET.eKYC itself off');
+    expect(cfg.toJson()['selfieChecks'], isTrue);
     expect(ekycVerdictText('review', ['record_face_mismatch']),
         'Needs review: the face differs from the one GET.eKYC has on record');
     expect(ekycVerdictText('review', ['record_face_uncertain']),

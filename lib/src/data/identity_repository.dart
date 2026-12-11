@@ -77,13 +77,16 @@ class IdentityRepository {
   }
 
   /// Sends a selfie (taken for a grant, or again on a new phone).
+  /// A selfie GET.eKYC took (0520) names its session instead of a photo.
   Future<void> sendSelfie(LiveSelfie selfie, {bool recheck = false}) async {
-    final url = await uploadPhoto(selfie.bytes, 'selfie');
+    final session = selfie.ekycSession;
+    final url = session == null ? await uploadPhoto(selfie.bytes, 'selfie') : null;
     await _db.rpc('identity_check_submit', params: {
       'p': {
         'kind': 'selfie',
         'purpose': recheck ? 'recheck' : 'first',
-        'file_url': url,
+        'file_url': ?url,
+        'ekyc_session': ?session,
         'liveness': selfie.liveness,
         'liveness_detail': ?selfie.detail,
         'device': await deviceKey(),

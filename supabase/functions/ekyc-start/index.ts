@@ -7,6 +7,9 @@
 // app only ever sees the page's link. The result arrives at ekyc-webhook.
 //
 // Request:  POST { purpose: "rider_gate" | "first" } with the user's token.
+//           POST { purpose: "recheck" } or { purpose: "online", check_id } (0520):
+//           a selfie-only check for a new phone or going online (check_id: the
+//           partner_online_checks row it answers, the caller's own, still due).
 // The selfie runs get.ekyc's three steps (still, one random move, step-back
 // portrait) unless Admin › Settings › eKYC sets livenessMode "turns"; the
 // portrait becomes the profile picture (ekyc-webhook).
@@ -42,6 +45,7 @@ import {
   EKYC_TIMEOUT_MS,
   type EkycPurpose,
   ekycServer,
+  isSelfiePurpose,
   isTestVerification,
   forgetResult,
   overridePaths,
@@ -97,7 +101,19 @@ Deno.serve(async (req) => {
   const body = await req.json().catch(() => ({})) as Record<string, unknown>;
   if (body.action === "test_override") return await testOverride(uid, body.session_id);
   const purpose = body.purpose;
-  if (purpose !== "rider_gate" && purpose !== "first") return reply({ error: "bad_request" }, 400);
+  if (purpose !== "rider_gate" && purpose !== "first" && !isSelfiePurpose(purpose)) {
+    return reply({ error: "bad_request" }, 400);
+  }
+  // A going-online selfie answers one check of the caller's, still due.
+  let onlineCheck: string | null = null;
+  if (purpose === "online") {
+    const id = body.check_id;
+    if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) return reply({ error: "bad_request" }, 400);
+    const { data: due } = await db.from("partner_online_checks").select("id")
+      .eq("id", id).eq("user_id", uid).eq("state", "due").maybeSingle();
+    if (!due) return reply({ error: "bad_request" }, 400);
+    onlineCheck = id;
+  }
 
   const { data: inUse } = await db.rpc("ekyc_in_use", { p_purpose: purpose });
   if (inUse !== true) return reply({ error: "ekyc_off" }, 403);
@@ -141,6 +157,7 @@ Deno.serve(async (req) => {
     purpose,
     verification_id: created.id,
     test: config.test === true,
+    ...(onlineCheck ? { online_check: onlineCheck } : {}),
   }).select("id").single();
   if (error || !session) return reply({ error: "unavailable" }, 502);
 

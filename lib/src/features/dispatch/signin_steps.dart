@@ -23,7 +23,7 @@ import '../../widgets/date_boxes.dart';
 import '../../widgets/live_selfie.dart';
 import '../../widgets/live_selfie/on_device.dart' as on_device;
 import '../../widgets/page_style_host.dart';
-import '../identity/ekyc_check.dart' show runEkycCheck;
+import '../identity/ekyc_check.dart' show runEkycCheck, takeSelfieThroughEkyc;
 
 typedef TakeSelfie = Future<LiveSelfie?> Function(BuildContext context);
 typedef PickIdPhoto = Future<PickedImage?> Function(BuildContext context);
@@ -218,7 +218,11 @@ class _SelfieStepState extends ConsumerState<_SelfieStep> {
   bool _busy = false;
 
   Future<void> _take() async {
-    final selfie = await widget.takeSelfie(context);
+    // A new phone (0520): GET.eKYC's page and liveness, the app's camera when
+    // it is off or can't be reached. The first selfie stays the app's camera.
+    final selfie = widget.checks.recheckOnly
+        ? await takeSelfieThroughEkyc(context, ref, 'recheck', widget.takeSelfie)
+        : await widget.takeSelfie(context);
     if (selfie == null || !mounted) return;
     setState(() => _busy = true);
     try {

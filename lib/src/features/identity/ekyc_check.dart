@@ -15,8 +15,10 @@ import '../../core/id_check_read.dart';
 import '../../data/ekyc_repository.dart';
 import '../../data/rider_id_gate_repository.dart' show idCheckPendingProvider;
 import '../../providers.dart';
+import '../../widgets/app_notice.dart' show showAppNotice;
 import '../../widgets/common.dart' show showError, showInfo;
 import '../../widgets/in_app_page.dart' show webViewSupported;
+import '../../widgets/live_selfie.dart' show LiveSelfie;
 import '../../widgets/page_style_host.dart';
 import 'id_read_confirm_screen.dart';
 
@@ -112,6 +114,77 @@ Future<EkycCheckEnd> runEkycCheck(BuildContext context, WidgetRef ref, String pu
     sent || verified ? showInfo(context, msg) : showError(context, msg);
   }
   return (sent: sent, verified: verified, unavailable: false);
+}
+
+/// How a GET.eKYC selfie check (0520) ended: the [selfie] to send, or
+/// [fallBack] when GET.eKYC is off, can't start or sent no result (the app's
+/// own camera takes it instead), or neither when the person closed the page.
+typedef EkycSelfieEnd = ({LiveSelfie? selfie, bool fallBack});
+
+/// A new phone's selfie ('recheck') or the going-online selfie ('online',
+/// [checkId] the check it answers) on GET.eKYC's page: its liveness, matched
+/// with the face GET.eKYC has on record (the first time, it asks for the ID
+/// too). Never throws.
+Future<EkycSelfieEnd> runEkycSelfie(BuildContext context, WidgetRef ref, String purpose, {String? checkId}) async {
+  const fallBack = (selfie: null, fallBack: true);
+  try {
+    final config = await ref.read(ekycConfigProvider.future);
+    if (!config.uses(purpose)) return fallBack;
+  } catch (_) {
+    return fallBack;
+  }
+  if (!context.mounted) return (selfie: null, fallBack: false);
+  final repo = ref.read(ekycRepositoryProvider);
+  final ({String url, String sessionId}) started;
+  try {
+    started = await _working(context, 'Starting the selfie check…', () => repo.start(purpose, checkId: checkId));
+  } catch (_) {
+    return fallBack;
+  }
+  if (!context.mounted) return (selfie: null, fallBack: false);
+  final lang = Localizations.localeOf(context).languageCode == 'ms' ? 'ms' : 'en';
+  final pageUrl = ekycPageUrl(started.url, switch (ref.read(themeModeProvider)) {
+    ThemeMode.light => 'light',
+    ThemeMode.dark => 'dark',
+    ThemeMode.system => null,
+  });
+  final EkycResult? result = webViewSupported
+      ? await Navigator.of(context).push<EkycResult>(AppPageRoute(
+          id: 'identity.ekyc-selfie',
+          fullscreenDialog: true,
+          builder: (_) => EkycWebViewFlow(hostedUrl: pageUrl, language: lang),
+        ))
+      : await _inBrowserTab(context, repo, (url: pageUrl, sessionId: started.sessionId));
+  if (!(result?.sent ?? false) || !context.mounted) return (selfie: null, fallBack: false);
+  final state = await _working(context, 'Checking your selfie…',
+      () => repo.waitForResult(started.sessionId, timeout: const Duration(seconds: 45)));
+  if (state == 'completed') return (selfie: LiveSelfie.ekyc(started.sessionId), fallBack: false);
+  // No result came through: the app's own camera, so nobody is stuck.
+  if (context.mounted) {
+    await showAppNotice(
+      context: context,
+      id: 'notice.ekyc-selfie-fallback',
+      title: "The check didn't come through",
+      message: "Take the selfie with the app's camera instead.",
+    );
+  }
+  return fallBack;
+}
+
+/// The selfie for [purpose] through GET.eKYC (0520), or [camera] (the app's
+/// own check) when GET.eKYC is off, can't start or sent no result. Null when
+/// the person backed out.
+Future<LiveSelfie?> takeSelfieThroughEkyc(
+  BuildContext context,
+  WidgetRef ref,
+  String purpose,
+  Future<LiveSelfie?> Function(BuildContext context) camera, {
+  String? checkId,
+}) async {
+  final end = await runEkycSelfie(context, ref, purpose, checkId: checkId);
+  if (end.selfie != null) return end.selfie;
+  if (!end.fallBack || !context.mounted) return null;
+  return camera(context);
 }
 
 /// What to say once the person answered the details read off their ID; null

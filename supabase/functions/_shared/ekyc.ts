@@ -19,7 +19,13 @@ export const EKYC_TIMEOUT_MS = 20000;
 /** How old a webhook may be (seconds) before it is refused as a replay. */
 export const WEBHOOK_TOLERANCE_S = 300;
 
-export type EkycPurpose = "rider_gate" | "first";
+export type EkycPurpose = "rider_gate" | "first" | "recheck" | "online";
+
+/** A selfie check (0520): a new phone ("recheck") or going online ("online"),
+ * matched by GET.eKYC with the face it has on record for the person. */
+export function isSelfiePurpose(p: unknown): p is "recheck" | "online" {
+  return p === "recheck" || p === "online";
+}
 
 interface KeyEntry {
   value?: unknown;
@@ -147,13 +153,18 @@ export function createBody(
     duplicate_face: duplicateFace,
     allow_gallery: allowGallery,
     // Riders and stand staff show an identity document; get.ekyc finds which.
-    document_type: "auto",
+    // A selfie check (0520) is the live selfie only, matched with the face
+    // GET.eKYC has on record; with none yet, GET.eKYC asks for the ID first
+    // and that becomes the record (no "enrol": the owner's choice).
+    ...(isSelfiePurpose(purpose) ? { document_type: "selfie", checks: "selfie_only" } : { document_type: "auto" }),
     require_liveness: true,
     ...(mode ? { liveness_mode: mode } : {}),
     test,
     // The page runs inside the app, which hears the end through the bridge;
     // this is only the way back if it is ever opened in a browser.
-    redirect_url: `getride://ekyc/${purpose === "first" ? "dispatch" : "rider"}`,
+    redirect_url: `getride://ekyc/${
+      purpose === "first" ? "dispatch" : isSelfiePurpose(purpose) ? "selfie" : "rider"
+    }`,
   };
 }
 
@@ -223,7 +234,7 @@ export interface MyKadFields {
  */
 export function applyPayload(
   v: Record<string, unknown>,
-  photos: { front: string; back?: string | null; selfie?: string | null },
+  photos: { front?: string | null; back?: string | null; selfie?: string | null },
   mykad: MyKadFields | null = null,
 ): Record<string, unknown> {
   const result = (v.result ?? {}) as Record<string, unknown>;
@@ -279,7 +290,7 @@ export function applyPayload(
     status: v.status,
     reasons: Array.isArray(v.reasons) ? v.reasons.filter((r) => typeof r === "string").slice(0, 20) : [],
     doc_type: docType,
-    front: photos.front,
+    front: photos.front ?? null,
     back: photos.back ?? null,
     selfie: photos.selfie ?? null,
     read,

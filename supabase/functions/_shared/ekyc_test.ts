@@ -10,6 +10,7 @@ import {
   applyPayload,
   approvalModeOf,
   createBody,
+  isSelfiePurpose,
   docTypeOf,
   duplicateFaceOf,
   EKYC_FACE_NAME,
@@ -78,6 +79,31 @@ Deno.test("what get.ekyc is asked for", () => {
   assertEquals(b.redirect_url, "getride://ekyc/rider");
   assertEquals(createBody("u", "first", true).test, true);
   assertEquals(b.approval_mode, "strict");
+});
+
+Deno.test("a new-phone or going-online selfie is a selfie-only check (0520)", () => {
+  for (const purpose of ["recheck", "online"] as const) {
+    const b = createBody("user-1", purpose, false) as Record<string, unknown>;
+    assertEquals(b.external_ref, "user-1", "matched with the face on record for this person");
+    assertEquals(b.checks, "selfie_only");
+    assertEquals(b.document_type, "selfie");
+    assertEquals(b.enrol, undefined, "no enrol: with no face on record GET.eKYC asks for the ID first");
+    assertEquals(b.require_liveness, true);
+    assertEquals(b.redirect_url, "getride://ekyc/selfie");
+  }
+  assertEquals((createBody("u", "first", false) as Record<string, unknown>).checks, undefined);
+  assert(isSelfiePurpose("online") && isSelfiePurpose("recheck"));
+  assert(!isSelfiePurpose("first") && !isSelfiePurpose("rider_gate") && !isSelfiePurpose(null));
+});
+
+Deno.test("a selfie check's result without an ID keeps front empty", () => {
+  const p = applyPayload({
+    status: "approved",
+    result: { checks: [{ name: "face_match", status: "pass" }, { name: "liveness", status: "pass" }], scores: { face_score: 91 } },
+  }, { selfie: "https://x/storage/v1/object/public/ID_Image/u/signin/ekyc_selfie_1.jpg" });
+  assertEquals(p.front, null);
+  assertEquals(p.liveness, "passed");
+  assertEquals(p.face, { score: 91, state: "match" });
 });
 
 Deno.test("the admin's auto-approve switch picks GET.eKYC's approval rule (0472)", () => {

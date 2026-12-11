@@ -1,7 +1,8 @@
 // The selfie check when a partner goes online (migration 0290). On a phone
 // the server says whether one is due (a new phone, a random check, the
 // watch list, which reads as random); a modal says why, with "Take selfie"
-// (the live camera: two moves, then a straight photo; no file) and "Not now" (stay offline),
+// (GET.eKYC's page and liveness, 0520, or the app's live camera: two moves,
+// then a straight photo; no file) and "Not now" (stay offline),
 // and the time to answer (3 minutes, the admin's) counting down. Run out of
 // time and they stay offline. Once the selfie is in they go online whatever
 // the match: the server compares it with their profile photo and ID photo
@@ -14,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/online_selfie.dart';
 import '../../data/online_selfie_repository.dart';
+import '../identity/ekyc_check.dart' show EkycSelfieEnd, runEkycSelfie;
 import '../../widgets/common.dart';
 import '../../widgets/live_selfie.dart';
 import '../../widgets/page_style_host.dart';
@@ -28,6 +30,15 @@ typedef OnlineSelfieTaker = Future<LiveSelfie?> Function(BuildContext context, D
 
 /// The live camera, closed at the deadline (overridden in tests).
 final onlineSelfieTakerProvider = Provider<OnlineSelfieTaker>((_) => takeLiveSelfieBefore);
+
+/// The selfie on GET.eKYC's page for going-online check [checkId] (0520);
+/// overridden in tests.
+typedef OnlineEkycSelfie = Future<EkycSelfieEnd> Function(BuildContext context, WidgetRef ref, String checkId);
+
+Future<EkycSelfieEnd> _onlineEkycSelfie(BuildContext context, WidgetRef ref, String checkId) =>
+    runEkycSelfie(context, ref, 'online', checkId: checkId);
+
+final onlineEkycSelfieProvider = Provider<OnlineEkycSelfie>((_) => _onlineEkycSelfie);
 
 Future<LiveSelfie?> takeLiveSelfieBefore(BuildContext context, DateTime deadline) async {
   final nav = Navigator.of(context);
@@ -108,7 +119,13 @@ Future<bool> ensureOnlineSelfie(
     return false;
   }
   if (!context.mounted) return false;
-  final selfie = await ref.read(onlineSelfieTakerProvider)(context, deadline);
+  // GET.eKYC's page and liveness (0520); the app's camera when it is off or
+  // can't be reached. A check started in time is answered in time, however
+  // long GET.eKYC takes (the first time it asks for the ID too).
+  final ekyc = await ref.read(onlineEkycSelfieProvider)(context, ref, id);
+  if (!context.mounted) return false;
+  final selfie = ekyc.selfie ??
+      (ekyc.fallBack ? await ref.read(onlineSelfieTakerProvider)(context, deadline) : null);
   if (selfie == null || !selfie.live) {
     if (!DateTime.now().isBefore(deadline)) return timeUp();
     await repo.skip(id, 'not_now');

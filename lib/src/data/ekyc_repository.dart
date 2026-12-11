@@ -29,8 +29,12 @@ class EkycRepository {
 
   /// A one-time page for the signed-in person. Throws with the function's
   /// error code when refused.
-  Future<({String url, String sessionId})> start(String purpose) async {
-    final res = await _ref.read(supabaseProvider).functions.invoke('ekyc-start', body: {'purpose': purpose});
+  /// [checkId]: the going-online check a selfie answers (purpose 'online').
+  Future<({String url, String sessionId})> start(String purpose, {String? checkId}) async {
+    final res = await _ref
+        .read(supabaseProvider)
+        .functions
+        .invoke('ekyc-start', body: {'purpose': purpose, 'check_id': ?checkId});
     final started = parseEkycStart(res.data);
     if (started == null) throw StateError('ekyc-start: ${res.data}');
     return started;

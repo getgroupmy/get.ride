@@ -723,6 +723,10 @@ const _liveMoveWords = {
   'right': 'turned right',
   'up': 'looked up',
   'down': 'looked down',
+  // 0520: GET.eKYC's own page and liveness; with 'id' when it asked for the
+  // ID too (no face on record yet).
+  'ekyc': 'checked by GET.eKYC',
+  'id': 'with their ID, the first time',
 };
 
 /// Below this a document's face match needs a closer look (0288; the

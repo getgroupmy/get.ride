@@ -133,6 +133,8 @@ void main() {
       expect(faceMatchText(null, null), 'Not checked');
       expect(livenessText('passed', 'blink'), 'Live: blinked');
       expect(livenessText('passed', 'turn'), 'Live: turned head');
+      expect(livenessText('passed', 'ekyc'), 'Live: checked by GET.eKYC');
+      expect(livenessText('passed', 'ekyc+id'), 'Live: checked by GET.eKYC, with their ID, the first time');
       expect(livenessText('passed', 'left+blink+straight'), 'Live: turned left, blinked · photo taken looking straight');
       expect(livenessText('passed', 'up+right+straight'), 'Live: looked up, turned right · photo taken looking straight');
       expect(livenessText('not_checked'), 'Live check: not checked');

@@ -70,14 +70,17 @@ class OnlineSelfieRepository {
   }
 
   /// Sends the live selfie for check [id].
+  /// A selfie GET.eKYC took (0520) names its session instead of a photo.
   Future<void> submit(String id, LiveSelfie selfie) async {
-    final url = await _identity.uploadPhoto(selfie.bytes, 'online_selfie');
+    final session = selfie.ekycSession;
+    final url = session == null ? await _identity.uploadPhoto(selfie.bytes, 'online_selfie') : null;
     await _db.rpc(
       'online_selfie_check_submit',
       params: {
         'p_id': id,
         'p': {
-          'file_url': url,
+          'file_url': ?url,
+          'ekyc_session': ?session,
           'liveness': selfie.liveness,
           'liveness_detail': ?selfie.detail,
           'model': ?await deviceModel(),
