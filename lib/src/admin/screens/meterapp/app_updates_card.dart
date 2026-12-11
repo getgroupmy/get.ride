@@ -67,6 +67,7 @@ class _AppUpdatesFormState extends ConsumerState<_AppUpdatesForm> {
   final _latest = {for (final p in appUpdatePlatforms) p: TextEditingController()};
   final _min = {for (final p in appUpdatePlatforms) p: TextEditingController()};
   bool _force = false;
+  bool _store = true;
   String _adopted = '';
 
   /// The stored state as text, so another admin's save is picked up while
@@ -77,11 +78,13 @@ class _AppUpdatesFormState extends ConsumerState<_AppUpdatesForm> {
       '${appUpdateRowFor(rows, p)?.values['minVersion'] ?? ''}',
     ],
     '${forceUpdateOn(rows)}',
+    '${storeCheckOn(rows)}',
   ].join('|');
 
   String get _current => [
     for (final p in appUpdatePlatforms) ...[_latest[p]!.text.trim(), _min[p]!.text.trim()],
     '$_force',
+    '$_store',
   ].join('|');
 
   void _adopt(List<SettingEntry> rows) {
@@ -91,6 +94,7 @@ class _AppUpdatesFormState extends ConsumerState<_AppUpdatesForm> {
       _min[p]!.text = '${v?['minVersion'] ?? ''}';
     }
     _force = forceUpdateOn(rows);
+    _store = storeCheckOn(rows);
     _adopted = _signature(rows);
   }
 
@@ -155,6 +159,7 @@ class _AppUpdatesFormState extends ConsumerState<_AppUpdatesForm> {
           latest: _latest[p]!.text,
           min: _min[p]!.text,
           force: _force,
+          storeCheck: _store,
         );
         await repo.saveSetting(appVersionCategory, id: row?.id, values: values);
       }
@@ -231,6 +236,19 @@ class _AppUpdatesFormState extends ConsumerState<_AppUpdatesForm> {
                     ? 'Every phone below the latest version is stopped on "Update required" — nothing else in '
                           'the app can be used until it is updated.'
                     : 'Off: only phones below the minimum are stopped; the rest may update later.',
+              ),
+            ),
+            SwitchListTile(
+              key: const ValueKey('app-updates-store'),
+              contentPadding: EdgeInsets.zero,
+              value: _store,
+              onChanged: widget.canEdit ? (v) => setState(() => _store = v) : null,
+              title: const Text('Require the newest store build'),
+              subtitle: Text(
+                _store
+                    ? 'When a newer build is live in the App Store or Google Play, older phones show '
+                          '"Update required" (after any trip in progress) until they update.'
+                    : 'Off: a new store build does not stop older phones.',
               ),
             ),
             if (widget.canEdit) ...[

@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/config.dart';
 import 'package:get_ride/src/core/app_version.dart';
 import 'package:get_ride/src/data/app_version_repository.dart';
+import 'package:get_ride/src/data/store_update_repository.dart';
+import 'package:get_ride/src/features/meter/meter_auto_launch.dart' show rideInProgressProvider;
 import 'package:get_ride/src/features/partner/driver_online.dart';
 import 'package:get_ride/src/features/shell/update_gate.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -124,6 +126,133 @@ void main() {
       expect(updateStoreUrl('ios', 'App Store'), iosAppStoreUrl);
       expect(updateStoreUrl('macos', 'App Store'), isNull);
       expect(updateStoreUrl('android', 'file:///x'), 'https://play.google.com/store/apps/details?id=com.taxxee.teksi');
+    });
+  });
+
+  group('a newer store build', () {
+    const none = UpdateVerdict.none();
+    const rule = AppVersionRule(platform: 'Android', latest: '1.4.9');
+    const store = (newer: true, version: '265');
+
+    test('is required, from the store, with the store link', () {
+      final v = resolveStoreUpdate(none, const [rule], platform: 'android', store: store);
+      expect(v.kind, UpdateKind.required);
+      expect(v.fromStore, isTrue);
+      expect(v.latest, '265');
+      expect(v.storeUrl, 'https://play.google.com/store/apps/details?id=com.taxxee.teksi');
+    });
+
+    test('with no rows at all still counts', () {
+      expect(resolveStoreUpdate(none, const [], platform: 'ios', store: (newer: true, version: '1.4.11')).kind,
+          UpdateKind.required);
+    });
+
+    test('does nothing when the store has none, no answer, the web, or the admin switched it off', () {
+      expect(resolveStoreUpdate(none, const [rule], platform: 'android', store: (newer: false, version: null)).kind,
+          UpdateKind.none);
+      expect(resolveStoreUpdate(none, const [rule], platform: 'android', store: null).kind, UpdateKind.none);
+      expect(resolveStoreUpdate(none, const [rule], platform: 'web', store: store).kind, UpdateKind.none);
+      const off = AppVersionRule(platform: 'Android', latest: '1.4.9', storeCheck: false);
+      expect(resolveStoreUpdate(none, const [off], platform: 'android', store: store).kind, UpdateKind.none);
+    });
+
+    test("the admin's own requirement wins and does not wait for a trip", () {
+      const admin = UpdateVerdict(UpdateKind.required, latest: '2.0.0');
+      final v = resolveStoreUpdate(admin, const [rule], platform: 'android', store: store);
+      expect(v.fromStore, isFalse);
+      expect(v.latest, '2.0.0');
+    });
+
+    test("Apple's lookup: the live version of this app only", () {
+      Map<String, Object> answer(String bundle, String version) => {
+            'resultCount': 1,
+            'results': [
+              {'bundleId': bundle, 'version': version},
+            ],
+          };
+      expect(appStoreVersionFromLookup(answer(iosBundleId, '1.4.11'), iosBundleId), '1.4.11');
+      expect(appStoreVersionFromLookup(answer('com.other.app', '9.0'), iosBundleId), isNull);
+      expect(appStoreVersionFromLookup(answer(iosBundleId, 'soon'), iosBundleId), isNull);
+      expect(appStoreVersionFromLookup({'resultCount': 0, 'results': []}, iosBundleId), isNull);
+      expect(appStoreVersionFromLookup('not json', iosBundleId), isNull);
+    });
+  });
+
+  group('UpdateGate and the store', () {
+    Future<ProviderContainer> pump(
+      WidgetTester tester, {
+      required bool trip,
+      bool storeCheck = true,
+      bool playUpdates = true,
+      List<String>? opened,
+    }) async {
+      final container = ProviderContainer(
+        overrides: [
+          appUpdateProvider.overrideWith((_) async => const UpdateVerdict.none()),
+          appVersionRulesProvider.overrideWith(
+            (_) async => [AppVersionRule(platform: 'All', latest: '1.0.0', storeCheck: storeCheck)],
+          ),
+          storeLatestCheckProvider.overrideWithValue(() async => (newer: true, version: '265')),
+          rideInProgressProvider.overrideWith((_) async => trip),
+          playImmediateUpdateProvider.overrideWithValue(() async => playUpdates),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.read(driverOnlineProvider.notifier).set(true);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            home: UpdateGate(
+              openStore: (url) async {
+                opened?.add(url);
+                return true;
+              },
+              child: const Scaffold(body: Text('the app')),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return container;
+    }
+
+    testWidgets('stops the app and takes a driver offline when no trip is on', (tester) async {
+      final c = await pump(tester, trip: false);
+      expect(find.text('the app'), findsNothing);
+      expect(find.text('Update required'), findsOneWidget);
+      expect(find.textContaining('A new version of GET.ride is out'), findsOneWidget);
+      expect(c.read(driverOnlineProvider), isFalse);
+    });
+
+    testWidgets("Update now opens Google Play's own update first", (tester) async {
+      final opened = <String>[];
+      await pump(tester, trip: false, opened: opened);
+      await tester.tap(find.text('Update now'));
+      await tester.pumpAndSettle();
+      expect(opened, isEmpty);
+    });
+
+    testWidgets("Update now opens the store page when Play's update can't run", (tester) async {
+      final opened = <String>[];
+      await pump(tester, trip: false, playUpdates: false, opened: opened);
+      await tester.tap(find.text('Update now'));
+      await tester.pumpAndSettle();
+      expect(opened, hasLength(1));
+    });
+
+    testWidgets('waits for a trip in progress, saying so, and keeps the driver online', (tester) async {
+      final c = await pump(tester, trip: true);
+      expect(find.text('the app'), findsOneWidget);
+      expect(find.byKey(const ValueKey('update-after-trip')), findsOneWidget);
+      expect(find.text('Update required'), findsNothing);
+      expect(c.read(driverOnlineProvider), isTrue);
+    });
+
+    testWidgets('the admin switched it off: the app as normal', (tester) async {
+      await pump(tester, trip: false, storeCheck: false);
+      expect(find.text('the app'), findsOneWidget);
+      expect(find.text('Update required'), findsNothing);
     });
   });
 

@@ -10,6 +10,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/app_builds.dart';
 import '../../core/app_version.dart';
 import '../../data/app_version_repository.dart';
+import '../../data/store_update_repository.dart';
+import '../meter/meter_auto_launch.dart' show rideInProgressProvider;
 import '../partner/driver_online.dart';
 import '../../core/installed_app.dart';
 import '../../platform/device_abis.dart';
@@ -54,9 +56,26 @@ final updateLinkResolverProvider = Provider<UpdateLinkResolver>(
 /// the user dismissed, so it is not shown again until a newer one ships.
 const updateDismissedKey = 'update_dismissed_version';
 
-/// Admin → Settings → App Version. A build the admin requires to update
-/// gets an "Update required" screen in place of the app; one that is only
-/// behind gets a card it can dismiss. Until the rows are read — or when they
+/// What stops this build: the admin's App Version rows, made required when
+/// the App Store or Google Play has a newer build (resolveStoreUpdate).
+final updateVerdictProvider = Provider<UpdateVerdict>((ref) {
+  final admin = ref.watch(appUpdateProvider).value ?? const UpdateVerdict.none();
+  final rules = ref.watch(appVersionRulesProvider).value ?? const [];
+  final store = ref.watch(storeLatestProvider).value;
+  return resolveStoreUpdate(admin, rules, platform: currentPlatformKey(), store: store);
+});
+
+/// How often the store is asked again while the app is open.
+const storeRecheckEvery = Duration(minutes: 30);
+
+/// How often a phone waiting for its trip to end asks whether it has.
+const tripRecheckEvery = Duration(minutes: 1);
+
+/// Admin → Settings → App Version, and the stores. A build the admin
+/// requires to update, or one the App Store or Google Play has a newer build
+/// of, gets an "Update required" screen in place of the app (a store update
+/// waits for a trip in progress to end); one that is only behind gets a card
+/// it can dismiss. Until the rows and the store are read — or when they
 /// cannot be — the app is shown as normal.
 class UpdateGate extends ConsumerStatefulWidget {
   const UpdateGate({super.key, required this.child, this.openStore});
@@ -70,16 +89,53 @@ class UpdateGate extends ConsumerStatefulWidget {
   ConsumerState<UpdateGate> createState() => _UpdateGateState();
 }
 
-class _UpdateGateState extends ConsumerState<UpdateGate> {
+class _UpdateGateState extends ConsumerState<UpdateGate> with WidgetsBindingObserver {
   /// Null until read; the card waits for it so a dismissed one never flashes.
   String? _dismissed;
   bool _prefsRead = false;
   bool _hidden = false;
+  Timer? _storeTimer;
+  Timer? _tripTimer;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(_readDismissed());
+    _storeTimer = Timer.periodic(storeRecheckEvery, (_) => _recheck());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _storeTimer?.cancel();
+    _tripTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _recheck();
+  }
+
+  /// Asks the store again (and whether a trip is still on).
+  void _recheck() {
+    if (!mounted) return;
+    ref.invalidate(storeLatestProvider);
+    ref.invalidate(rideInProgressProvider);
+  }
+
+  /// While a store update waits for the trip, asks every minute whether it
+  /// has ended; stops once it has.
+  void _watchTrip(bool waiting) {
+    if (waiting && _tripTimer == null) {
+      _tripTimer = Timer.periodic(tripRecheckEvery, (_) {
+        if (mounted) ref.invalidate(rideInProgressProvider);
+      });
+    } else if (!waiting && _tripTimer != null) {
+      _tripTimer!.cancel();
+      _tripTimer = null;
+    }
   }
 
   Future<void> _readDismissed() async {
@@ -99,6 +155,9 @@ class _UpdateGateState extends ConsumerState<UpdateGate> {
   }
 
   Future<void> _update(UpdateVerdict v) async {
+    // Google Play's own update screen, when this build came from Play.
+    if (v.fromStore && await ref.read(playImmediateUpdateProvider)()) return;
+    if (!mounted) return;
     final configured = v.storeUrl;
     if (configured == null) return;
     final url = await ref.read(updateLinkResolverProvider)(configured);
@@ -111,7 +170,18 @@ class _UpdateGateState extends ConsumerState<UpdateGate> {
 
   @override
   Widget build(BuildContext context) {
-    final v = ref.watch(appUpdateProvider).value ?? const UpdateVerdict.none();
+    final v = ref.watch(updateVerdictProvider);
+    // A newer store build waits for the trip in progress (the owner's
+    // choice); the admin's own requirement does not.
+    final storeBlock = v.kind == UpdateKind.required && v.fromStore;
+    final trip = storeBlock ? ref.watch(rideInProgressProvider) : null;
+    final tripWait = storeBlock && (trip!.value ?? false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _watchTrip(tripWait);
+    });
+    // Not known yet whether a trip is on: nothing is stopped until it is.
+    if (storeBlock && !trip!.hasValue && trip.isLoading) return widget.child;
+    if (tripWait) return _AfterTripNotice(child: widget.child);
     if (v.kind == UpdateKind.required) {
       // Nothing may be done on this build, taking rides included: a driver
       // who was on the Drive switch goes offline, so requests stop being
@@ -140,6 +210,57 @@ class _UpdateGateState extends ConsumerState<UpdateGate> {
                   verdict: v,
                   onLater: () => _dismiss(v.latest!),
                   onUpdate: v.storeUrl == null ? null : () => _update(v),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The app as normal during a trip, with a line saying the update is needed
+/// once it ends.
+class _AfterTripNotice extends StatelessWidget {
+  const _AfterTripNotice({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Stack(
+      children: [
+        child,
+        Positioned(
+          left: 12,
+          right: 12,
+          top: 0,
+          child: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: Material(
+                  key: const ValueKey('update-after-trip'),
+                  elevation: 4,
+                  color: cs.tertiaryContainer,
+                  borderRadius: BorderRadius.circular(12),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    child: Row(
+                      children: [
+                        Icon(Icons.system_update, color: cs.onTertiaryContainer),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'A new version of GET.ride is out. Update when this trip ends.',
+                            style: TextStyle(color: cs.onTertiaryContainer),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -233,8 +354,10 @@ class UpdateRequiredView extends StatelessWidget {
                   Text('Update required', style: text.headlineSmall, textAlign: TextAlign.center),
                   const SizedBox(height: 12),
                   Text(
-                    'This version of GET.ride (${InstalledApp.version}) is no longer supported. '
-                    'Please update to version ${verdict.latest} to keep using the app.',
+                    verdict.fromStore
+                        ? 'A new version of GET.ride is out. Update to keep using the app.'
+                        : 'This version of GET.ride (${InstalledApp.version}) is no longer supported. '
+                              'Please update to version ${verdict.latest} to keep using the app.',
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),
