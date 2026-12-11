@@ -15,7 +15,7 @@
       "continue": true
     },
     {
-      "src": "/(flutter_service_worker\\.js|flutter_bootstrap\\.js|main\\.dart\\.js|index\\.html|build\\.json)",
+      "src": "/(flutter_service_worker\\.js|flutter_bootstrap\\.js|main\\.dart\\.js|index\\.html|build\\.json|landing/index\\.html|landing/landing\\.js)",
       "headers": {
         "cache-control": "no-cache"
       },
@@ -42,7 +42,71 @@
       "dest": "/privacy.html"
     },
     {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.getride.my"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-getride-host"
+        }
+      ],
+      "dest": "/landing/index.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "getride.my"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-getride-host"
+        }
+      ],
+      "dest": "/landing/index.html"
+    },
+    {
       "handle": "filesystem"
+    },
+    {
+      "src": "/(?!_vercel/|\\.well-known/).*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.getride.my"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-getride-host"
+        }
+      ],
+      "dest": "/landing/go.html"
+    },
+    {
+      "src": "/(?!_vercel/|\\.well-known/).*",
+      "has": [
+        {
+          "type": "host",
+          "value": "getride.my"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-getride-host"
+        }
+      ],
+      "dest": "/landing/go.html"
     },
     {
       "src": "/(?!_vercel/|\\.well-known/).*",
