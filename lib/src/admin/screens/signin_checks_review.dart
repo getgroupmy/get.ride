@@ -23,7 +23,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/ekyc.dart' show ekycVerdictText;
+import '../../core/ekyc.dart' show ekycRecordFaceDiffers, ekycVerdictText;
 import '../../core/signin_checks.dart';
 import '../../data/identity_repository.dart';
 import '../../data/storage_links.dart' show signedStorageUrl;
@@ -167,7 +167,9 @@ class _SignInChecksReviewState extends ConsumerState<SignInChecksReview> {
                   : rows.where((c) => checkMatches(c, _query)).toList();
               final low = config?.faceLowScore ?? defaultFaceLowScore;
               bool uploadCloser(Map<String, dynamic> c) =>
-                  c['status'] == 'Pending Review' && signInFaceCloser(c['face_state'], c['face_score'], lowScore: low);
+                  c['status'] == 'Pending Review' &&
+                  (signInFaceCloser(c['face_state'], c['face_score'], lowScore: low) ||
+                      ekycRecordFaceDiffers(c['ekyc_reasons']));
               // Low matches first; then the uploads, the newest first, the
               // calm going-online checks among them.
               final items = <(Map<String, dynamic>, bool)>[
@@ -442,8 +444,11 @@ class _SignInCheckSheetState extends ConsumerState<SignInCheckSheet> {
             browserNext: config?.browserOn == true && c['status'] == 'Pending Review',
           ),
           if (c['status'] == 'Pending Review' &&
-              signInFaceCloser(c['face_state'], c['face_score'], lowScore: config?.faceLowScore ?? defaultFaceLowScore))
-            'Look': 'Needs a closer look',
+              (signInFaceCloser(c['face_state'], c['face_score'], lowScore: config?.faceLowScore ?? defaultFaceLowScore) ||
+                  ekycRecordFaceDiffers(c['ekyc_reasons'])))
+            'Look': ekycRecordFaceDiffers(c['ekyc_reasons'])
+                ? 'Needs a closer look: not the face GET.eKYC has on record'
+                : 'Needs a closer look',
           'Phone': c['phone'],
           'Sent': dateText(c['created_at']),
           if (c['reviewed_at'] != null) 'Reviewed': '${dateText(c['reviewed_at'])} · ${c['reviewer'] ?? ''}',
