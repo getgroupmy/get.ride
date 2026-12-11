@@ -1,8 +1,10 @@
 // Every selfie in the app (0281): the front camera, and while it is open the
-// person blinks or turns their head, checked on the phone by its face
-// detector (core/liveness.dart, live_selfie/on_device.dart). On a phone
-// (Android, iOS) with a camera the photo is only taken once that check
-// passes: no shutter without it and no photo from a file. If the check can't
+// person makes two moves picked at random (turn left or right, look up or
+// down, blink), an arrow on the camera showing which way, checked on the
+// phone by its face detector (core/liveness.dart, live_selfie/on_device.dart).
+// The photo is then taken by itself once they look straight at the camera
+// with both eyes open. On a phone (Android, iOS) with a camera the photo is
+// only taken that way: no shutter and no photo from a file. If the check can't
 // start there, a modal says so and offers to try again. Where there is no
 // detector (the web, desktops) the photo is taken plain and recorded as
 // 'not_checked'; with no camera at all, a photo is chosen from a file, also
@@ -26,10 +28,11 @@ class LiveSelfie {
   final Uint8List bytes;
   final String name;
 
-  /// 'passed' (blinked or turned while the camera was open) or 'not_checked'.
+  /// 'passed' (made the moves while the camera was open) or 'not_checked'.
   final String liveness;
 
-  /// 'blink' or 'turn' when passed.
+  /// The moves when passed, then 'straight' for the photo: 'left+blink+straight'.
+  /// Older selfies kept 'blink' or 'turn'.
   final String? detail;
 
   bool get live => liveness == 'passed';
@@ -63,7 +66,7 @@ bool get liveSelfieOnPhone =>
     !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
 class LiveSelfieScreen extends StatefulWidget {
-  const LiveSelfieScreen({super.key, this.cameras, this.pickFile, this.challenge, this.onPhone, this.openFaces});
+  const LiveSelfieScreen({super.key, this.cameras, this.pickFile, this.moves, this.onPhone, this.openFaces});
 
   /// The cameras (overridden in tests); the phone's by default.
   final Future<List<CameraDescription>> Function()? cameras;
@@ -71,8 +74,8 @@ class LiveSelfieScreen extends StatefulWidget {
   /// A photo from a file, where there is no camera (overridden in tests).
   final Future<PickedImage?> Function()? pickFile;
 
-  /// What to ask (random by default).
-  final LiveChallenge? challenge;
+  /// What to ask (two random moves by default).
+  final List<LiveMove>? moves;
 
   /// Whether the live check is required (a phone; overridden in tests).
   final bool? onPhone;
@@ -89,7 +92,7 @@ enum _Mode { starting, live, plain, noCamera, checkFailed }
 class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
   CameraController? _cam;
   FrameFaces? _faces;
-  late final LivenessTracker _tracker = LivenessTracker(widget.challenge ?? LiveChallenge.pick());
+  late final LivenessTracker _tracker = LivenessTracker(widget.moves ?? LiveMove.pick());
   _Mode _mode = _Mode.starting;
   bool _busyFrame = false;
   bool _taking = false;
@@ -181,7 +184,7 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
         icon: const Icon(Icons.face_retouching_off),
         title: const Text("The face check couldn't start"),
         content: const Text(
-          'The selfie is taken once you blink or turn your head, checked on this phone. Close other apps '
+          'The selfie is taken once you follow the moves on the screen, checked on this phone. Close other apps '
           'using the camera, allow camera access for GET.ride, then try again.',
         ),
         actions: [
@@ -240,7 +243,7 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
         bytes: bytes,
         name: x.name.isEmpty ? 'selfie.jpg' : x.name,
         liveness: live ? 'passed' : 'not_checked',
-        detail: live ? _tracker.challenge.detail : null,
+        detail: live ? _tracker.detail : null,
       ));
     } catch (_) {
       if (mounted) {
@@ -306,7 +309,10 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(21),
                             child: cam != null && cam.value.isInitialized
-                                ? CameraPreview(cam)
+                                ? Stack(fit: StackFit.expand, children: [
+                                    CameraPreview(cam),
+                                    if (_mode == _Mode.live && !_taking) LiveMoveArrow(hint: _tracker.hint, move: _tracker.move),
+                                  ])
                                 : Center(
                                     child: _mode == _Mode.starting
                                         ? const CircularProgressIndicator()
@@ -328,7 +334,8 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
-                        'Checked on this phone, to show it is really you.',
+                        '${liveStepText(_tracker)} · Checked on this phone, to show it is really you.',
+                        key: const ValueKey('selfie-step'),
                         textAlign: TextAlign.center,
                         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
                       ),
@@ -379,6 +386,51 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
                     ),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Move 1 of 2", then "Photo" once the moves are done.
+String liveStepText(LivenessTracker t) {
+  final m = t.move;
+  return m == null ? 'Photo' : 'Move ${t.done + 1} of ${t.moves.length}';
+}
+
+/// The arrow on the camera: which way to turn or look, on the side it means.
+/// The preview is a mirror, so the person's left is the screen's left.
+class LiveMoveArrow extends StatelessWidget {
+  const LiveMoveArrow({super.key, required this.hint, required this.move});
+
+  final LiveHint hint;
+  final LiveMove? move;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = move;
+    // Only while a move is asked for; straight and the photo need no arrow.
+    if (m == null || hint != LiveHint.doIt) return const SizedBox.shrink();
+    final (icon, align) = switch (m) {
+      LiveMove.left => (Icons.arrow_back_rounded, Alignment.centerLeft),
+      LiveMove.right => (Icons.arrow_forward_rounded, Alignment.centerRight),
+      LiveMove.up => (Icons.arrow_upward_rounded, Alignment.topCenter),
+      LiveMove.down => (Icons.arrow_downward_rounded, Alignment.bottomCenter),
+      LiveMove.blink => (Icons.visibility_off_outlined, Alignment.topCenter),
+    };
+    return IgnorePointer(
+      child: Align(
+        alignment: align,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: DecoratedBox(
+            key: ValueKey('selfie-arrow-${m.detail}'),
+            decoration: const BoxDecoration(color: Color(0x99000000), shape: BoxShape.circle),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Icon(icon, size: 56, color: Colors.white, semanticLabel: m.prompt),
             ),
           ),
         ),

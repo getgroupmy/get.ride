@@ -1,7 +1,7 @@
 // The selfie check when a partner goes online (migration 0290). On a phone
 // the server says whether one is due (a new phone, a random check, the
 // watch list, which reads as random); a modal says why, with "Take selfie"
-// (the live camera: blink or turn, no file) and "Not now" (stay offline),
+// (the live camera: two moves, then a straight photo; no file) and "Not now" (stay offline),
 // and the time to answer (3 minutes, the admin's) counting down. Run out of
 // time and they stay offline. Once the selfie is in they go online whatever
 // the match: the server compares it with their profile photo and ID photo
@@ -220,7 +220,7 @@ class _OnlineSelfieAskDialogState extends State<OnlineSelfieAskDialog> {
           children: [
             Text(onlineSelfiePrompt(widget.due.reason), key: const ValueKey('online-selfie-reason')),
             const SizedBox(height: 12),
-            Text("Live check: blink or turn your head. Photos from a file can't be used.", style: muted),
+            Text("Live check: follow the arrows, then look straight at the camera. Photos from a file can't be used.", style: muted),
             const SizedBox(height: 12),
             Row(
               children: [

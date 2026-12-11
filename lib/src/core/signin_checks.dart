@@ -705,13 +705,24 @@ String? readSourceText(Object? source) => switch (source) {
 };
 
 /// The admin's word for a selfie's live check.
-String livenessText(Object? liveness, [Object? detail]) => switch (liveness) {
-  'passed' => switch (detail) {
-    'blink' => 'Live: blinked',
-    'turn' => 'Live: turned head',
-    _ => 'Live',
-  },
-  _ => 'Live check: not checked',
+String livenessText(Object? liveness, [Object? detail]) {
+  if (liveness != 'passed') return 'Live check: not checked';
+  // 'left+blink+straight' (two moves, then the photo looking straight);
+  // older selfies kept one: 'blink' or 'turn'.
+  final parts = '${detail ?? ''}'.split('+').where((p) => p.isNotEmpty).toList();
+  final moves = [for (final p in parts) ?_liveMoveWords[p]];
+  final straight = parts.contains('straight');
+  if (moves.isEmpty) return straight ? 'Live · photo taken looking straight' : 'Live';
+  return 'Live: ${moves.join(', ')}${straight ? ' · photo taken looking straight' : ''}';
+}
+
+const _liveMoveWords = {
+  'blink': 'blinked',
+  'turn': 'turned head',
+  'left': 'turned left',
+  'right': 'turned right',
+  'up': 'looked up',
+  'down': 'looked down',
 };
 
 /// Below this a document's face match needs a closer look (0288; the

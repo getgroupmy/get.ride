@@ -1,5 +1,5 @@
 // Android and iOS: ML Kit on the phone itself. Faces in the camera's frames
-// (eyes open, head turn) for the live selfie, and the text on an ID photo
+// (eyes open, head turn and tilt) for the live selfie, and the text on an ID photo
 // for its name, IC number and expiry. Nothing leaves the phone. Desktops
 // build this too and get null: ML Kit is for phones only.
 import 'dart:io';
@@ -58,6 +58,7 @@ class _MlKitFaces implements FrameFaces {
       leftEyeOpen: f.leftEyeOpenProbability,
       rightEyeOpen: f.rightEyeOpenProbability,
       yaw: f.headEulerAngleY,
+      pitch: f.headEulerAngleX,
       width: across <= 0 ? 0.5 : f.boundingBox.width / across,
     );
   }

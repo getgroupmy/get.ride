@@ -1,7 +1,7 @@
 // Owner rule (0288): a document with the person's photo on it (the National
 // ID, a Kad Pemandu, a driving licence, any Required Document marked "Has
 // the person's photo") is matched against a live selfie. On a phone the
-// person must have one (the blink or turn check passed) before such a
+// person must have one (the live check passed) before such a
 // document is sent: if not, a modal asks them to take it now. Where the
 // check can't run (the web, desktops) the document is sent anyway and the
 // server records the match as not checked, flagged for the admin.
@@ -41,7 +41,7 @@ Future<bool> ensureLiveSelfie(
       title: const Text('Take a live selfie first'),
       content: const Text(
         'This document has your photo on it, so we match it with a live selfie. Hold the phone at eye level; '
-        'the photo is taken when you blink or turn your head.',
+        'the photo is taken after two moves, when you look straight at the camera.',
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
