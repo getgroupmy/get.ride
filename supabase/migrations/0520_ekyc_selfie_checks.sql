@@ -322,7 +322,7 @@ begin
     -- GET.eKYC's match with the face it has on record (or the ID it just read).
     e.face_score, e.face_state, case when e.id is not null then 'ekyc' end,
     case when e.id is not null then e.completed_at end,
-    e.verification_id, e.ekyc_status, case when e.id is not null then e.ekyc_reasons end)
+    e.verification_id, e.ekyc_status, coalesce(case when e.id is not null then e.ekyc_reasons end, '{}'))
   returning id into v_id;
 
   if e.id is not null then
