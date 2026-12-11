@@ -278,6 +278,8 @@ class _SignInCheckSheetState extends ConsumerState<SignInCheckSheet> {
         'face_state': r['state'],
         'face_score': r['score'],
         'face_provider': r['provider'],
+        // Which face server answered ("GET.eKYC"), not the generic "NAS".
+        'face_server': r['server'],
         'face_reason': r['reason'],
       };
     });
