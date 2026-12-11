@@ -511,6 +511,20 @@ Map<String, dynamic>? vehicleForPlate(Iterable<Map<String, dynamic>> vehicles, O
   return null;
 }
 
+/// The partner's vehicle for Edit Partner: the one matching its plate, else
+/// the vehicle it signed up with (0288's registration_vehicle_id), whose plate
+/// the partner record does not hold.
+Map<String, dynamic>? partnerVehicle(Iterable<Map<String, dynamic>> vehicles, Map<String, dynamic> partner) {
+  final byPlate = vehicleForPlate(vehicles, partner['plate']);
+  if (byPlate != null) return byPlate;
+  final id = '${partner['registration_vehicle_id'] ?? ''}';
+  if (id.isEmpty) return null;
+  for (final v in vehicles) {
+    if ('${v['id']}' == id) return v;
+  }
+  return null;
+}
+
 // ---- Vehicles --------------------------------------------------------------
 
 const permitOptions = <String, String>{
