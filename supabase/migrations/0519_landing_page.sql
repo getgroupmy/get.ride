@@ -1,5 +1,5 @@
 -- ============================================================================
--- 0518 · The getride.my landing page, edited in Admin
+-- 0519 · The getride.my landing page, edited in Admin
 -- ============================================================================
 -- getride.my is now a landing page about GET.ride; the web app moved to
 -- app.getride.my (deploy/vercel_output_config.json, cloudflare/subdomain-proxy).

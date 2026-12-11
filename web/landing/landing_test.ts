@@ -6,7 +6,7 @@
  * The failures worth catching: a sign-in or invite link landing on the
  * marketing page instead of the app, a link or colour the admin typed
  * running as code, a Malay page with holes in it, and the page's built-in
- * copy drifting from what migration 0518 seeds.
+ * copy drifting from what migration 0519 seeds.
  */
 import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 import "./landing.js";
@@ -119,8 +119,8 @@ Deno.test("every text slot in the page has a field in the content", () => {
   }
 });
 
-Deno.test("the page's built-in copy is what migration 0518 seeds", async () => {
-  const sql = await Deno.readTextFile(new URL("../../supabase/migrations/0518_landing_page.sql", import.meta.url));
+Deno.test("the page's built-in copy is what migration 0519 seeds", async () => {
+  const sql = await Deno.readTextFile(new URL("../../supabase/migrations/0519_landing_page.sql", import.meta.url));
   const seed = sql.match(/\$landing\$([\s\S]*?)\$landing\$/)![1];
   assertEquals(JSON.parse(seed), defaults);
 });

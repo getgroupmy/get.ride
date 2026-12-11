@@ -1,5 +1,5 @@
 // The getride.my landing page (web/landing/index.html): fills the page from
-// the content Admin › Meter & app › Landing page publishes (migration 0518,
+// the content Admin › Meter & app › Landing page publishes (migration 0519,
 // landing_page_public), in English or Malay.
 //
 // Every word comes from the content and goes in as text, never as HTML, and
