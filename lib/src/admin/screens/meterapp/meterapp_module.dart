@@ -11,6 +11,8 @@ import 'always_on_screen.dart';
 import 'app_release_screen.dart';
 import 'display_screen.dart';
 import 'ev_profiles_screen.dart';
+import 'landing_page_logic.dart' show landingPage;
+import 'landing_page_screen.dart';
 import 'media_gallery_screen.dart';
 import 'meter_digital_screen.dart';
 import 'mock_screen.dart';
@@ -37,6 +39,7 @@ final meterappRoutes = <RouteBase>[
   GoRoute(path: '/admin/m/mock', builder: (_, _) => const AdminMockSettingsScreen()),
   GoRoute(path: '/admin/m/page-settings', builder: (_, _) => const AdminPageSettingsScreen()),
   GoRoute(path: '/admin/m/site', builder: (_, _) => const AdminSiteSettingsScreen()),
+  GoRoute(path: '/admin/m/landing-page', builder: (_, _) => const AdminLandingPageScreen()),
   // App Icon and Splash Screen are sections of App Settings now; their old
   // addresses (bookmarks, the sub-admin page list) still land there.
   GoRoute(path: '/admin/m/app-icon', redirect: (_, _) => '/admin/m/site'),
@@ -91,6 +94,14 @@ const meterappEntries = <AdminScreenEntry>[
     // either keeps their access.
     pages: ['admin-settings-site', 'admin-settings-app-icon', 'admin-settings-splash'],
     icon: Icons.language,
+  ),
+  AdminScreenEntry(
+    section: 'Meter & app',
+    title: 'Landing page',
+    subtitle: 'getride.my: words in English & Malay, pictures, links, preview & publish',
+    path: '/admin/m/landing-page',
+    pages: [landingPage],
+    icon: Icons.public,
   ),
   AdminScreenEntry(
     section: 'Meter & app',
