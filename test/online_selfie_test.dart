@@ -26,6 +26,7 @@ import 'package:get_ride/src/core/signin_checks.dart';
 import 'package:get_ride/src/data/identity_repository.dart';
 import 'package:get_ride/src/data/online_selfie_repository.dart';
 import 'package:get_ride/src/data/partner_remote_repository.dart';
+import 'package:get_ride/src/features/identity/ekyc_check.dart' show EkycSelfieEnd;
 import 'package:get_ride/src/features/partner/online_selfie_check.dart';
 import 'package:get_ride/src/providers.dart';
 import 'package:get_ride/src/widgets/live_selfie.dart';
@@ -74,7 +75,7 @@ class _Repo extends OnlineSelfieRepository {
   @override
   Future<void> submit(String id, LiveSelfie selfie) async {
     if (submitError != null) throw submitError!;
-    log.add('submit ${selfie.liveness}');
+    log.add(['submit ${selfie.liveness}', ?selfie.ekycSession].join(' '));
   }
 
   @override
@@ -270,10 +271,21 @@ class _GoOnlineState extends ConsumerState<_GoOnline> {
   );
 }
 
-List<Override> _phone(_Repo repo, {String platform = 'android', OnlineSelfieTaker? taker}) => [
+List<Override> _phone(
+  _Repo repo, {
+  String platform = 'android',
+  OnlineSelfieTaker? taker,
+  EkycSelfieEnd ekyc = (selfie: null, fallBack: true),
+  List<String>? ekycAsked,
+}) => [
   onlineSelfieRepositoryProvider.overrideWithValue(repo),
   onlineSelfiePlatformProvider.overrideWithValue(platform),
   onlineSelfieTakerProvider.overrideWithValue(taker ?? (_, _) async => _selfie),
+  // GET.eKYC (0520): off unless a test says otherwise, so the app's camera.
+  onlineEkycSelfieProvider.overrideWithValue((_, _, checkId) async {
+    ekycAsked?.add(checkId);
+    return ekyc;
+  }),
 ];
 
 String _state(WidgetTester tester) => tester.widget<Text>(find.byKey(const ValueKey('state'))).data!;
@@ -525,6 +537,75 @@ void main() {
         expect(find.text('The time to answer ran out. Tap Go online to try again.'), findsOneWidget);
         await _tap(tester, find.byKey(const ValueKey('notice-ok')));
         expect(_state(tester), 'OFFLINE');
+      });
+
+      testWidgets("GET.eKYC's selfie goes in without the app's camera (0520)", (tester) async {
+        final repo = _Repo();
+        final asked = <String>[];
+        var camera = 0;
+        await _pump(
+          tester,
+          const _GoOnline(),
+          b: b,
+          overrides: _phone(
+            repo,
+            taker: (_, _) async {
+              camera++;
+              return _selfie;
+            },
+            ekyc: (selfie: LiveSelfie.ekyc('session-1'), fallBack: false),
+            ekycAsked: asked,
+          ),
+        );
+        await _tap(tester, find.byKey(const ValueKey('go')));
+        await _tap(tester, find.byKey(const ValueKey('online-selfie-take')));
+        await _tap(tester, find.byKey(const ValueKey('online-selfie-start')));
+        expect(_state(tester), 'ONLINE');
+        expect(asked, [_check], reason: 'GET.eKYC is asked for this check');
+        expect(camera, 0, reason: "the app's camera is not opened");
+        expect(repo.log, ['submit passed session-1']);
+      });
+
+      testWidgets("GET.eKYC off or unreachable: the app's camera (0520)", (tester) async {
+        final repo = _Repo();
+        var camera = 0;
+        await _pump(
+          tester,
+          const _GoOnline(),
+          b: b,
+          overrides: _phone(repo, taker: (_, _) async {
+            camera++;
+            return _selfie;
+          }),
+        );
+        await _tap(tester, find.byKey(const ValueKey('go')));
+        await _tap(tester, find.byKey(const ValueKey('online-selfie-take')));
+        await _tap(tester, find.byKey(const ValueKey('online-selfie-start')));
+        expect(camera, 1);
+        expect(repo.log, ['submit passed']);
+      });
+
+      testWidgets("GET.eKYC's page closed without finishing: offline, no camera", (tester) async {
+        final repo = _Repo();
+        var camera = 0;
+        await _pump(
+          tester,
+          const _GoOnline(),
+          b: b,
+          overrides: _phone(
+            repo,
+            taker: (_, _) async {
+              camera++;
+              return _selfie;
+            },
+            ekyc: (selfie: null, fallBack: false),
+          ),
+        );
+        await _tap(tester, find.byKey(const ValueKey('go')));
+        await _tap(tester, find.byKey(const ValueKey('online-selfie-take')));
+        expect(_state(tester), 'OFFLINE');
+        expect(camera, 0);
+        expect(repo.log, ['skip not_now']);
       });
 
       testWidgets('the camera closed without a selfie: offline', (tester) async {

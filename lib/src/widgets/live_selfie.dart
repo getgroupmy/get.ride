@@ -23,7 +23,22 @@ import 'live_selfie/on_device.dart';
 
 /// A selfie and how it was taken.
 class LiveSelfie {
-  const LiveSelfie({required this.bytes, this.name = 'selfie.jpg', this.liveness = 'not_checked', this.detail});
+  const LiveSelfie({
+    required this.bytes,
+    this.name = 'selfie.jpg',
+    this.liveness = 'not_checked',
+    this.detail,
+    this.ekycSession,
+  });
+
+  /// A selfie GET.eKYC took on its own page (0520): the photo is already on
+  /// the server, kept on [session]; the check is sent naming it.
+  LiveSelfie.ekyc(String session)
+    : bytes = Uint8List(0),
+      name = 'selfie.jpg',
+      liveness = 'passed',
+      detail = 'ekyc',
+      ekycSession = session;
 
   final Uint8List bytes;
   final String name;
@@ -34,6 +49,9 @@ class LiveSelfie {
   /// The moves when passed, then 'straight' for the photo: 'left+blink+straight'.
   /// Older selfies kept 'blink' or 'turn'.
   final String? detail;
+
+  /// GET.eKYC's session holding the selfie (0520); null for the app's camera.
+  final String? ekycSession;
 
   bool get live => liveness == 'passed';
 

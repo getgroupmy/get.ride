@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/ekyc.dart' show ekycVerdictText;
 import '../../core/online_selfie.dart';
 import '../../core/partner_remote_action.dart';
 import '../../core/signin_checks.dart';
@@ -390,6 +391,12 @@ class _OnlineSelfieCheckViewState extends ConsumerState<OnlineSelfieCheckView> {
           if (answered && c['face_state'] != 'pending') 'Profile photo match': score(c['photo_score']),
           if (answered && c['face_state'] != 'pending') 'ID photo match': score(c['id_score']),
           if (answered) 'Live check': livenessText(c['liveness'], c['liveness_detail']),
+          // 0520: GET.eKYC's verdict and its match with the face it has on record.
+          if (answered && c['ekyc_status'] != null)
+            'GET.eKYC': [
+              ?ekycVerdictText(c['ekyc_status'], c['ekyc_reasons']),
+              if (c['ekyc_score'] is num) '${(c['ekyc_score'] as num).toStringAsFixed(0)}% match',
+            ].join(' · '),
           if (!answered) 'Answer': onlineCheckStateText(c),
           'Asked': dateText(c['created_at']),
           if (c['answered_at'] != null) 'Taken': dateText(c['answered_at']),

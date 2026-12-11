@@ -19,6 +19,7 @@ class EkycConfig {
     this.duplicateFace = false,
     this.allowGallery = false,
     this.spoofAutoApprove = true,
+    this.selfieChecks = true,
     this.serverKey,
     this.webhookKey,
   });
@@ -37,6 +38,7 @@ class EkycConfig {
       duplicateFace: b('duplicateFace'),
       allowGallery: b('allowGallery'),
       spoofAutoApprove: m['spoofAutoApprove'] != false,
+      selfieChecks: m['selfieChecks'] != false,
       serverKey: k('serverKey'),
       webhookKey: k('webhookKey'),
     );
@@ -78,11 +80,22 @@ class EkycConfig {
   /// admin.
   final bool spoofAutoApprove;
 
+  /// A new phone's selfie and the going-online selfie are taken on GET.eKYC's
+  /// page with its liveness and matched with the face it has on record
+  /// (0520, default on). Off, or GET.eKYC unreachable: the app's own camera.
+  final bool selfieChecks;
+
   /// Only admins are told whether the keys are in Admin → API Keys.
   final bool? serverKey;
   final bool? webhookKey;
 
-  bool uses(String purpose) => on && (purpose == 'rider_gate' ? riderGate : purpose == 'first' && dispatchId);
+  bool uses(String purpose) => on &&
+      switch (purpose) {
+        'rider_gate' => riderGate,
+        'first' => dispatchId,
+        'recheck' || 'online' => selfieChecks,
+        _ => false,
+      };
 
   /// What is missing for it to work, for the admin; null when ready.
   String? get missingKeys {
@@ -104,6 +117,7 @@ class EkycConfig {
         'duplicateFace': duplicateFace,
         'allowGallery': allowGallery,
         'spoofAutoApprove': spoofAutoApprove,
+        'selfieChecks': selfieChecks,
       };
 }
 

@@ -426,6 +426,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('page:family.invite', SurfaceKind.page, 'Family · Invite', 'lib/src/features/family/family_screen.dart'),
   SurfaceEntry('page:home.open-offer-fare', SurfaceKind.page, 'Home · Offer fare', 'lib/src/features/ride/home_screen.dart'),
   SurfaceEntry('page:identity.ekyc', SurfaceKind.page, 'Identity · Ekyc', 'lib/src/features/identity/ekyc_check.dart'),
+  SurfaceEntry('page:identity.ekyc-selfie', SurfaceKind.page, 'Identity · Ekyc selfie', 'lib/src/features/identity/ekyc_check.dart'),
   SurfaceEntry('page:identity.id-read-confirm', SurfaceKind.page, 'Identity · Id read confirm', 'lib/src/features/identity/id_read_confirm_screen.dart'),
   SurfaceEntry('page:in-app.open-in-app', SurfaceKind.page, 'In app · In app', 'lib/src/widgets/in_app_page.dart'),
   SurfaceEntry('page:in-app.payment-page', SurfaceKind.page, 'In app · Payment page', 'lib/src/widgets/in_app_page.dart'),

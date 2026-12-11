@@ -44,7 +44,7 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
   // riderGate is kept as stored (riders are now chosen per country in Rider
   // verification), so an older config round-trips unchanged.
   EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test, String? approval, bool? duplicateFace,
-          bool? allowGallery, bool? spoofAutoApprove}) =>
+          bool? allowGallery, bool? spoofAutoApprove, bool? selfieChecks}) =>
       EkycConfig(
         on: on ?? c.on,
         riderGate: c.riderGate,
@@ -57,6 +57,7 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
         duplicateFace: duplicateFace ?? c.duplicateFace,
         allowGallery: allowGallery ?? c.allowGallery,
         spoofAutoApprove: spoofAutoApprove ?? c.spoofAutoApprove,
+        selfieChecks: selfieChecks ?? c.selfieChecks,
         serverKey: c.serverKey,
         webhookKey: c.webhookKey,
       );
@@ -101,9 +102,12 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
             style: muted,
           ),
         ),
-        tile('ekyc-dispatch', 'Dispatch sign-in: the ID step',
-            'An admin still approves each ID; the selfie step on a new phone stays as it is',
+        tile('ekyc-dispatch', 'Dispatch sign-in: the ID step', 'An admin still approves each ID',
             c.dispatchId, on && c.on ? (v) => _set(_with(c, dispatchId: v)) : null),
+        tile('ekyc-selfie-checks', 'New phone and going-online selfies',
+            "Taken on GET.eKYC's page with its liveness and matched with the face it has on record; the first time, "
+            "it asks for the ID too. Off, or GET.eKYC can't be reached: the app's own camera check",
+            c.selfieChecks, on && c.on ? (v) => _set(_with(c, selfieChecks: v)) : null),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: SearchableDropdownFormField<String>(

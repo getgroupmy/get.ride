@@ -11,6 +11,12 @@
 // them as identity checks for the admin (riders may be auto-verified, 0343).
 // A failure answers 500, and get.ekyc tries again (after 5 s and 30 s).
 //
+// A selfie check (0520, session purpose "recheck" or "online"): only the
+// selfie is copied (and, when GET.eKYC asked for the ID too, the card), and
+// ekyc_selfie_store keeps the verdict on the session for the app to send with
+// the new-phone or going-online check. The portrait is not made the profile
+// picture and no identity check is written here.
+//
 // Request:  POST from get.ekyc { event: "verification.completed", id, status, … }
 // Response: 200 { ok } · 200 { ignored } · 401 bad_signature · 500 failed
 //
@@ -26,6 +32,7 @@ import {
   ekycServer,
   ekycWebhookSecrets,
   FINAL,
+  isSelfiePurpose,
   livenessDiagnostics,
   portraitPassed,
   type MyKadFields,
@@ -121,7 +128,8 @@ Deno.serve(async (req) => {
   const vid = typeof event.id === "string" ? event.id : "";
   if (event.event !== "verification.completed" || !FINAL.has(String(event.status))) return reply({ ignored: "event" });
 
-  const { data: session } = await db.from("ekyc_sessions").select("id, user_id, state").eq("verification_id", vid).maybeSingle();
+  const { data: session } = await db.from("ekyc_sessions").select("id, user_id, state, purpose").eq("verification_id", vid)
+    .maybeSingle();
   if (!session) return reply({ ignored: "unknown verification" });
   if (session.state === "completed") return reply({ ignored: "already recorded" });
 
@@ -171,6 +179,20 @@ Deno.serve(async (req) => {
       // are kept so GET.ocr can read a MyKad off the front without fetching again.
       return { url: db.storage.from("ID_Image").getPublicUrl(path).data.publicUrl, path, bytes };
     };
+    if (isSelfiePurpose(session.purpose)) {
+      const selfiePhoto = await copy("selfie");
+      if (!selfiePhoto) throw new Error("no selfie photo");
+      // GET.eKYC had no face on record and asked for the ID too: kept with
+      // the selfie in the person's folder, for the admin.
+      const card = await copy("document_front");
+      const { error: se } = await db.rpc("ekyc_selfie_store", {
+        p_session: session.id,
+        p: applyPayload(v, { front: card?.url ?? null, selfie: selfiePhoto.url }),
+      });
+      if (se) throw new Error(`store: ${se.message}`);
+      return reply({ ok: true });
+    }
+
     const front = await copy("document_front");
     if (!front) throw new Error("no document photo");
     const back = await copy("document_back");
