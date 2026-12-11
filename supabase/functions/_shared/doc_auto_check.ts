@@ -78,6 +78,8 @@ export interface AutoCheck {
     fields?: Record<string, string>;
     /** The fields GET.ocr Vision read when the first reading missed them. */
     vision?: string[];
+    /** The fields GET.ocr's reader filled where GET.eKYC's left them empty. */
+    ocr?: string[];
   };
 }
 
@@ -351,6 +353,7 @@ export function decideDocument(src: AutoCheckSource, result: DocCheckResult | nu
         }),
       ),
       ...(result?.vision?.length ? { vision: result.vision } : {}),
+      ...(result?.ocr?.length ? { ocr: result.ocr } : {}),
     },
   });
 

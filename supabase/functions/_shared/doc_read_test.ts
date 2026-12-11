@@ -386,7 +386,7 @@ Deno.test("every key field read: GET.ocr Vision is not asked", async () => {
   assertEquals(srv.calls.map((c) => c.engine), ["standard"]);
 });
 
-Deno.test("a licence GET.eKYC read without the holder's name: GET.ocr Vision reads it as a driving licence", async () => {
+Deno.test("a licence GET.eKYC read without the holder's name: GET.ocr's reader fills it, Vision not asked", async () => {
   const keys = ["fullName", "idNumber", "validTo", "classes"];
   const ctx: DocumentAiContext = {
     docName: "Driving License",
@@ -409,12 +409,47 @@ Deno.test("a licence GET.eKYC read without the holder's name: GET.ocr Vision rea
     );
   };
   const r = await readDocument(both, [FRONT], ctx, "licence", keys, now, { fetch, log: () => {} });
-  assertEquals(asked.map((a) => [a.engine, a.expect]), [["vision", "driving_licence"]], "sent with its type");
+  assertEquals(asked.map((a) => [a.engine, a.expect]), [["null", "driving_licence"]], "GET.ocr's own reader, its type");
   const pf = r.result!.extracted.permitFields ?? {};
-  assertEquals(pf.fullName, "TEST DRIVER", "the name from Vision");
+  assertEquals(pf.fullName, "TEST DRIVER", "the name from GET.ocr");
   assertEquals(pf.idNumber, "900101-01-0001", "GET.eKYC's ID number stays");
   assertEquals(r.result!.engine, "get.ekyc");
+  assertEquals(r.result!.ocr, ["fullName"]);
+  assertEquals(r.result!.vision, undefined);
+});
+
+Deno.test("a licence whose name neither GET.eKYC nor GET.ocr's reader read: GET.ocr Vision does", async () => {
+  const keys = ["fullName", "idNumber", "validTo", "classes"];
+  const ctx: DocumentAiContext = {
+    docName: "Driving License",
+    permitFields: keys.map((key) => ({ key, label: key, labelLocal: null, kind: "text" as const })),
+  };
+  const asked: string[] = [];
+  const fetch = async (url: string, init: RequestInit) => {
+    const form = init.body as FormData;
+    if (url.includes("ekyc.test")) {
+      // The card's heading read as the name: no name.
+      return new Response(JSON.stringify({ ...cdlFront, fields: { ...cdlFront.fields, full_name: "DRIVINGLICENCE" } }), {
+        status: 200,
+      });
+    }
+    const engine = String(form.get("engine"));
+    asked.push(engine);
+    const fields = engine === "vision" ? { holder_name: "TEST DRIVER" } : { nationality: "MALAYSIA" };
+    return new Response(
+      JSON.stringify({ identify: { matches_expected: true, label: "Driving licence" }, extract: { status: "done", fields } }),
+      { status: 200 },
+    );
+  };
+  const keys2 = [...keys, "nationality"];
+  const ctx2 = { ...ctx, permitFields: keys2.map((key) => ({ key, label: key, labelLocal: null, kind: "text" as const })) };
+  const r = await readDocument(both, [FRONT], ctx2, "licence", keys2, now, { fetch, log: () => {} });
+  assertEquals(asked, ["null", "vision"]);
+  const pf = r.result!.extracted.permitFields ?? {};
+  assertEquals(pf.fullName, "TEST DRIVER");
+  assertEquals(pf.nationality, "MALAYSIA");
   assertEquals(r.result!.vision, ["fullName"]);
+  assertEquals(r.result!.ocr, ["nationality"]);
 });
 
 Deno.test("a paper GET.ocr has no type for (a taxi card): Vision reads our field list again", async () => {

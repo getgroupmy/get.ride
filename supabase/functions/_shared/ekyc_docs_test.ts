@@ -120,3 +120,38 @@ Deno.test("GET.ocr's fallback: its fields, and that it did not judge if genuine"
   assert(!w.isRelevant);
   assertEquals(w.detectedTitle, "Road tax");
 });
+
+Deno.test("a licence's heading read as the name is no name; its other lines in GET.eKYC's words", () => {
+  const got = readEkycDocument(200, {
+    document_type: "driving_licence",
+    name: "Driving licence",
+    country: "MYS",
+    matches_expected: true,
+    readable: true,
+    missing: [],
+    expired: false,
+    fields: {
+      full_name: "DRIVINGLICENCE",
+      holder_name: "TEST HOLDER BIN SAMPLE",
+      license_type: "CDL",
+      citizenship: "MALAYSIA",
+      licence_serial_number: "S0000001",
+      has_qr_code: true,
+    },
+  });
+  assert("read" in got);
+  const f = ekycCheckFields(got.read, ["fullName", "licenceType", "nationality", "serialNumber", "hasQr"]);
+  assertEquals(f?.pf_fullName, "TEST HOLDER BIN SAMPLE");
+  assertEquals(f?.pf_licenceType, "CDL");
+  assertEquals(f?.pf_nationality, "MALAYSIA");
+  assertEquals(f?.pf_serialNumber, "S0000001");
+  assertEquals(f?.pf_hasQr, "Yes");
+
+  const only = readEkycDocument(200, {
+    document_type: "driving_licence", name: "Driving licence", country: "MYS", matches_expected: true,
+    readable: true, missing: [], expired: false,
+    fields: { full_name: "LESEN MEMANDU MALAYSIA", expiry_date: "2028-01-31" },
+  });
+  assert("read" in only);
+  assertEquals(ekycCheckFields(only.read, ["fullName"])?.pf_fullName, undefined);
+});

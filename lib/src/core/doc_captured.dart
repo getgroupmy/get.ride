@@ -8,12 +8,15 @@ import 'doc_kinds.dart';
 /// Where a captured value came from, the newest winning.
 /// [vision]: the server's reading, from GET.ocr Vision's second look (the
 /// first reading missed the field or read it as junk).
-enum CapturedFrom { upload, partner, server, vision, scan }
+/// [ocr]: the server's reading, from GET.ocr's own reader where GET.eKYC's
+/// left the field empty (a driving licence).
+enum CapturedFrom { upload, partner, server, ocr, vision, scan }
 
 String capturedFromText(CapturedFrom f) => switch (f) {
   CapturedFrom.upload => 'At upload',
   CapturedFrom.partner => 'Typed by the partner',
   CapturedFrom.server => 'Server reading',
+  CapturedFrom.ocr => 'Read by GET.ocr',
   CapturedFrom.vision => 'Read by GET.ocr Vision',
   CapturedFrom.scan => 'Your scan',
 };
@@ -124,10 +127,15 @@ CapturedDoc? capturedDoc(Map<String, dynamic> reading, {Map<String, String?> sca
   fill('validFrom', server['start']);
 
   final vision = {if (server['vision'] is List) for (final k in server['vision'] as List) '$k'};
+  final ocr = {if (server['ocr'] is List) for (final k in server['ocr'] as List) '$k'}..removeAll(vision);
   final layers = <(CapturedFrom, Map<String, String>)>[
     (CapturedFrom.upload, _strings(ex is Map ? ex['permitFields'] : null)),
     (CapturedFrom.partner, _strings(rf is Map ? rf['fields'] : null)),
-    (CapturedFrom.server, {for (final e in serverFields.entries) if (!vision.contains(e.key)) e.key: e.value}),
+    (CapturedFrom.server, {
+      for (final e in serverFields.entries)
+        if (!vision.contains(e.key) && !ocr.contains(e.key)) e.key: e.value,
+    }),
+    (CapturedFrom.ocr, {for (final e in serverFields.entries) if (ocr.contains(e.key)) e.key: e.value}),
     (CapturedFrom.vision, {for (final e in serverFields.entries) if (vision.contains(e.key)) e.key: e.value}),
     (CapturedFrom.scan, _strings(scan)),
   ];

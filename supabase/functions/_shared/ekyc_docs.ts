@@ -10,7 +10,14 @@ import {
   type DocumentAiVerificationResult,
   type InlineImage,
 } from "./doc_ai.ts";
-import { isVocationalDoc, namesVocationalClass, type OcrKind, vocationalTypesWanted } from "./doc_ocr_types.ts";
+import {
+  isVocationalDoc,
+  junkReading,
+  NAME_KEYS,
+  namesVocationalClass,
+  type OcrKind,
+  vocationalTypesWanted,
+} from "./doc_ocr_types.ts";
 import type { FaceServer } from "./face_server.ts";
 
 /** GET.eKYC reads one document at a time, so allow it a while. */
@@ -22,6 +29,9 @@ export type DocCheckResult = DocumentAiVerificationResult & {
   /** The fields (doc_kinds.dart keys) GET.ocr Vision read when the first
    *  reading missed them (doc_read.ts). */
   vision?: string[];
+  /** The fields GET.ocr's own reader filled where GET.eKYC's reading left
+   *  them empty (a driving licence: doc_read.ts). */
+  ocr?: string[];
 };
 
 /** GET.eKYC's document_type for a GET.ride document (its /guide/meta list), or
@@ -157,7 +167,21 @@ const ALIASES: Record<string, string[]> = {
   validTo: ["expiry_date"],
   validFrom: ["start_date"],
   psvValidTo: ["vocational_expiry_date", "psv_expiry_date"],
+  // A driving licence's own lines, in the other words GET.eKYC may use.
+  licenceType: ["licence_type", "license_type", "licence_types", "license_types", "licence_category"],
+  nationality: ["nationality", "citizenship", "warganegara", "nationality_code"],
+  serialNumber: ["serial_number", "licence_serial_number", "license_serial_number", "serial_no", "serial"],
+  hasQr: ["has_qr", "qr_code", "qr_present", "has_qr_code", "qr"],
 };
+
+/** The first of [keys] that reads as a name, not a label or heading. */
+function pickName(fields: Record<string, unknown>, key: string, keys: string[]): string | null {
+  for (const k of keys) {
+    const v = text(fields[k]);
+    if (v && !junkReading(key, v)) return v;
+  }
+  return null;
+}
 
 function pick(fields: Record<string, unknown>, ...keys: string[]): string | null {
   for (const k of keys) {
@@ -196,7 +220,10 @@ export function ekycCheckFields(
   put("insuranceProviderName", pick(f, "insurer", "insurance_company", "insurer_name"));
   put("issuanceCountry", answer.country);
   for (const key of askedKeys) {
-    put(`pf_${key}`, pick(f, key, snake(key), ...(ALIASES[key] ?? [])));
+    const keys = [key, snake(key), ...(ALIASES[key] ?? [])];
+    // A name read off the document's heading ("DRIVING LICENCE") is no
+    // name: the next candidate, else none, so GET.ocr Vision looks again.
+    put(`pf_${key}`, NAME_KEYS.has(key) ? pickName(f, key, keys) : pick(f, ...keys));
   }
   // A taxi driver card (Kad Pemandu): its own fields, as applyOcrTaxi takes them.
   if (taxi) {

@@ -108,6 +108,23 @@ void main() {
     expect(d.rows.firstWhere((r) => r.row.field.key == 'plate').from, CapturedFrom.server);
   });
 
+  test("a field GET.ocr's own reader filled in says so", () {
+    final d = capturedDoc(
+        _reading(autoCheck: {
+          'engine': 'get.ekyc',
+          'checked_at': '2026-12-07T06:30:00Z',
+          'read': {
+            'fields': {'plate': 'TST1234', 'fee': '90.00'},
+            'ocr': ['fee'],
+          },
+        }),
+        today: _today)!;
+    final fee = d.rows.firstWhere((r) => r.row.field.key == 'fee');
+    expect(fee.from, CapturedFrom.ocr);
+    expect(capturedFromText(fee.from!), 'Read by GET.ocr');
+    expect(d.rows.firstWhere((r) => r.row.field.key == 'plate').from, CapturedFrom.server);
+  });
+
   test('not read on the server yet: what was read at upload; a document read as nothing has no list', () {
     final d = capturedDoc(_reading(autoCheck: const {}), today: _today)!;
     expect(d.engine, isNull);

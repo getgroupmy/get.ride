@@ -26,6 +26,7 @@ import {
   dropUnfounded,
   fillGaps,
   isVocationalDoc,
+  junkReading,
   missingKeyFields,
   ocrAnalyseRequest,
   type OcrKind,
@@ -279,10 +280,12 @@ export async function readDocument(
           ) {
             try {
               const b = await analyse(back, type);
-              const n = "fields" in b ? docCheckFieldsFrom(type, b.fields, [])?.documentNumber : null;
-              if (typeof n === "string" && n) {
-                [fields.documentNumber, fields.pf_serialNumber] = [n, n];
-              }
+              const more = "fields" in b ? docCheckFieldsFrom(type, b.fields, ["serialNumber"]) : null;
+              const n = more?.documentNumber;
+              if (typeof n === "string" && n) fields.documentNumber = n;
+              // Its serial number (the back's own, else the licence number).
+              const serial = typeof more?.pf_serialNumber === "string" && more.pf_serialNumber ? more.pf_serialNumber : n;
+              if (typeof serial === "string" && serial) fields.pf_serialNumber = serial;
             } catch (e) {
               log(
                 `get.ocr ${type} back: ${e instanceof Error ? e.message : e}`,
@@ -359,14 +362,67 @@ export async function readDocument(
       ...Object.fromEntries(Object.entries(ex.permitFields ?? {}).map(([k, v]) => [`pf_${k}`, v])),
     };
     const before = { ...have };
+    // A driving licence: what GET.eKYC left empty, GET.ocr's own reader
+    // fills (its front, and its back for the serial number).
+    const ocrFilled = kind === "licence" ? await ocrFill(have) : [];
     const filled = await visionFill(have);
-    if (!filled.length) return e;
+    if (!filled.length && !ocrFilled.length) return e;
     // Only what GET.eKYC left empty or junk: its own reading stands.
     const gaps = Object.fromEntries(
       Object.entries(have).filter(([k, v]) => v !== before[k] && k !== "documentType" && k !== "documentName"),
     );
     const merged = applyOcrFields(r, gaps, ctx, now);
-    return { ...e, result: { ...r, ...merged, engine: r.engine, vision: filled } };
+    return {
+      ...e,
+      result: {
+        ...r,
+        ...merged,
+        engine: r.engine,
+        ...(filled.length ? { vision: filled } : {}),
+        ...(ocrFilled.length ? { ocr: ocrFilled.filter((k) => !filled.includes(k)) } : {}),
+      },
+    };
+  };
+
+  /** GET.ocr's reader (not Vision) for a licence's fields left empty or junk
+   *  in [have] (`pf_<key>` and the common fields), filled in place; the
+   *  doc_kinds keys it filled. Its front, then its back when the serial
+   *  number is still missing. */
+  const ocrFill = async (have: Record<string, unknown>): Promise<string[]> => {
+    if (!ocrSrv || !kind) return [];
+    const empty = (k: string) => junkReading(k.replace(/^pf_/, ""), have[k]);
+    const wanted = askedKeys.filter((k) => empty(`pf_${k}`));
+    if (!wanted.length) return [];
+    const type = ocrTypeFor(kind, ctx.docName, askedKeys);
+    const filled: string[] = [];
+    const take = (more: Record<string, unknown> | null) => {
+      for (const [k, v] of Object.entries(more ?? {})) {
+        if (k === "documentType" || k === "documentName" || v == null || v === "") continue;
+        if (k.startsWith("pf_") && !askedKeys.includes(k.slice(3))) continue;
+        if (!empty(k) || junkReading(k.replace(/^pf_/, ""), v)) continue;
+        have[k] = v;
+        if (k.startsWith("pf_")) filled.push(k.slice(3));
+      }
+    };
+    for (const side of back ? [front, back] : [front]) {
+      if (side === back && !(askedKeys.includes("serialNumber") && empty("pf_serialNumber"))) break;
+      try {
+        const read = await analyse(side, type);
+        if (!("fields" in read)) {
+          log(`get.ocr ${type}${side === back ? " back" : ""}: ${"error" in read ? read.error : "not this document"}`);
+          if (side === front) break;
+          continue;
+        }
+        const more = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
+        // Off the back, only the serial number (its other lines are the front's).
+        take(side === back ? { pf_serialNumber: more?.pf_serialNumber } : more);
+      } catch (e) {
+        log(`get.ocr ${type}${side === back ? " back" : ""}: ${e instanceof Error ? e.message : e}`);
+        break;
+      }
+    }
+    log(`get.ocr ${type}: ${wanted.length} field(s) empty after GET.eKYC, ${filled.length} filled`);
+    return filled;
   };
 
   if (ocrReadsFirst(kind)) {

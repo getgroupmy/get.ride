@@ -281,6 +281,12 @@ Deno.test("what is missing or junk sends a paper to GET.ocr Vision", () => {
   assertEquals(missingKeyFields("grant", { pf_plate: "TST 1234" }, ["plate", "colour"]), [], "colour is not a key field");
   assertEquals(junkReading("engine", "TESTENGINE1"), false);
   assertEquals(junkReading("ownerName", "TEST OWNER SDN BHD"), false);
+  // A document's heading read as the name.
+  assertEquals(junkReading("fullName", "DRIVINGLICENCE"), true);
+  assertEquals(junkReading("fullName", "Driving Licence"), true);
+  assertEquals(junkReading("fullName", "LESEN MEMANDU MALAYSIA"), true);
+  assertEquals(junkReading("fullName", "TEST DRIVER BIN SAMPLE"), false);
+  assertEquals(junkReading("fullName", "NORLESEN BINTI CONTOH"), false);
   assertEquals(junkReading("plate", "TST 1234"), false);
 });
 
