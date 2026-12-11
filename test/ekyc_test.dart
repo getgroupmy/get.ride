@@ -88,6 +88,14 @@ void main() {
     expect(EkycConfig.fromJson({'on': true, 'selfieChecks': false}).uses('online'), isFalse);
     expect(EkycConfig.fromJson({'selfieChecks': true}).uses('recheck'), isFalse, reason: 'GET.eKYC itself off');
     expect(cfg.toJson()['selfieChecks'], isTrue);
+    expect(ekycVerdictText('review', ['record_face_mismatch']),
+        'Needs review: the face differs from the one GET.eKYC has on record');
+    expect(ekycVerdictText('review', ['record_face_uncertain']),
+        'Needs review: the face may differ from the one GET.eKYC has on record');
+    expect(ekycRecordFaceDiffers(['record_face_mismatch']), isTrue);
+    expect(ekycRecordFaceDiffers(['record_face_uncertain', 'name_mismatch']), isTrue);
+    expect(ekycRecordFaceDiffers(['face_match_uncertain']), isFalse);
+    expect(ekycRecordFaceDiffers(null), isFalse);
     expect(faceProviderText('ekyc'), 'GET.eKYC');
     expect(readSourceText('ekyc'), 'GET.eKYC');
     expect(readSourceText('getocr'), 'GET.ocr');

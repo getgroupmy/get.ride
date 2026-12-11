@@ -179,6 +179,19 @@ EkycNext ekycNext({required bool sent, required bool verified, required bool una
 
 /// GET.eKYC's own verdict on a check, for the admin reviewing it: what it
 /// decided and why ("Needs review: face match uncertain, name mismatch").
+/// GET.eKYC's reasons that read better in words of their own.
+const _ekycReasonWords = {
+  // An ID check whose selfie is not the face GET.eKYC already has for this
+  // person (their earlier ID check or enrolled selfie).
+  'record_face_mismatch': 'the face differs from the one GET.eKYC has on record',
+  'record_face_uncertain': 'the face may differ from the one GET.eKYC has on record',
+};
+
+/// Whether GET.eKYC found the face differs, or may differ, from the one it
+/// has on record for this person: a closer look for the admin.
+bool ekycRecordFaceDiffers(Object? reasons) =>
+    reasons is List && reasons.any((r) => r == 'record_face_mismatch' || r == 'record_face_uncertain');
+
 String? ekycVerdictText(Object? status, Object? reasons) {
   final word = switch (status) {
     'approved' => 'Approved',
@@ -189,7 +202,7 @@ String? ekycVerdictText(Object? status, Object? reasons) {
   if (word == null) return null;
   final why = (reasons is List ? reasons : const [])
       .whereType<String>()
-      .map((r) => r.replaceAll('_', ' '))
+      .map((r) => _ekycReasonWords[r] ?? r.replaceAll('_', ' '))
       .toList();
   return why.isEmpty ? word : '$word: ${why.join(', ')}';
 }
