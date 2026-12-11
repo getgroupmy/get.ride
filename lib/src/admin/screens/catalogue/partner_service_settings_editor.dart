@@ -68,7 +68,7 @@ class PartnerServiceSettingsEditor extends StatelessWidget {
         key: const ValueKey('pst-live-selfie-required'),
         contentPadding: EdgeInsets.zero,
         title: const Text('Live selfie'),
-        subtitle: const Text('The registration selfie must be taken with the live check (blink or turn) in these '
+        subtitle: const Text('The registration selfie must be taken with the live check (two moves, then a straight photo) in these '
             'regions. A selfie taken without it (uploaded, or from an old app) is refused until it is retaken — '
             'before this it was only flagged for a closer look.'),
         value: _s.liveSelfie.required,

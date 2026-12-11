@@ -124,7 +124,7 @@ class _SelfieChecksSettingsFormState extends ConsumerState<SelfieChecksSettingsF
             children: [
               Text(
                 "When a partner goes online on a phone, they may be asked for a live selfie. It is compared with "
-                "their approved profile photo and their ID photo. The live check (blink or turn) is required; there "
+                "their approved profile photo and their ID photo. The live check (two moves, then a straight photo) is required; there "
                 "is no photo from a file. They always go online once the selfie is taken. The web and desktops are "
                 "never asked.",
                 style: muted,

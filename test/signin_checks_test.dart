@@ -2,6 +2,7 @@
 // reading dispatch_my_checks, the step shown, the waiting lines, the
 // admin's words and switches, the rejection reasons, reading a MyKad or a
 // passport, and the live selfie's blink and head turn.
+import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/core/liveness.dart';
 import 'package:get_ride/src/core/signin_checks.dart';
@@ -131,6 +132,9 @@ void main() {
       expect(faceMatchText('no_match', 12), 'Faces differ: 12% match');
       expect(faceMatchText(null, null), 'Not checked');
       expect(livenessText('passed', 'blink'), 'Live: blinked');
+      expect(livenessText('passed', 'turn'), 'Live: turned head');
+      expect(livenessText('passed', 'left+blink+straight'), 'Live: turned left, blinked · photo taken looking straight');
+      expect(livenessText('passed', 'up+right+straight'), 'Live: looked up, turned right · photo taken looking straight');
       expect(livenessText('not_checked'), 'Live check: not checked');
       expect(mismatchWarning(['name', 'ic']), "The name and IC number read from the card doesn't match the profile.");
       expect(mismatchWarning(const []), isNull);
@@ -170,51 +174,118 @@ void main() {
   });
 
   group('the live selfie', () {
-    const open = FaceSample(leftEyeOpen: 0.95, rightEyeOpen: 0.9, yaw: 2);
-    const shut = FaceSample(leftEyeOpen: 0.05, rightEyeOpen: 0.1, yaw: 2);
+    const straight = FaceSample(leftEyeOpen: 0.95, rightEyeOpen: 0.9, yaw: 2, pitch: 1);
+    const shut = FaceSample(leftEyeOpen: 0.05, rightEyeOpen: 0.1, yaw: 2, pitch: 1);
+    const left = FaceSample(leftEyeOpen: 0.9, rightEyeOpen: 0.9, yaw: 30 * yawForPersonLeft, pitch: 0);
+    const right = FaceSample(leftEyeOpen: 0.9, rightEyeOpen: 0.9, yaw: -30 * yawForPersonLeft, pitch: 0);
+    const up = FaceSample(leftEyeOpen: 0.9, rightEyeOpen: 0.9, yaw: 0, pitch: 20);
+    const down = FaceSample(leftEyeOpen: 0.9, rightEyeOpen: 0.9, yaw: 0, pitch: -20);
 
-    test('a blink is open, shut, open', () {
-      final t = LivenessTracker(LiveChallenge.blink);
-      expect(t.feed(open), isFalse);
+    /// Straight, held: the photo.
+    bool photo(LivenessTracker t) {
+      t.feed(straight);
+      return t.feed(straight);
+    }
+
+    test('two moves, then the photo only when straight with eyes open, held', () {
+      final t = LivenessTracker([LiveMove.left, LiveMove.blink]);
+      expect(t.feed(straight), isFalse);
+      expect(t.text, 'Turn your head to your left');
+      expect(t.feed(left), isFalse, reason: 'left done');
+      expect(t.move, LiveMove.blink);
+      expect(t.done, 1);
+      expect(t.feed(straight), isFalse);
       expect(t.text, 'Blink slowly');
-      expect(t.feed(open), isFalse);
       expect(t.feed(shut), isFalse);
-      expect(t.feed(open), isTrue);
+      expect(t.feed(straight), isFalse, reason: 'the blink is done; the photo waits for a held, straight face');
+      expect(t.move, isNull);
+      expect(t.text, 'Hold still');
+      expect(t.feed(straight), isTrue);
       expect(t.passed, isTrue);
+      expect(t.detail, 'left+blink+straight');
     });
 
-    test('a photo held up never blinks', () {
-      final t = LivenessTracker(LiveChallenge.blink);
-      for (var i = 0; i < 20; i++) {
-        expect(t.feed(open), isFalse);
+    test('each move goes its own way; the other way does not count', () {
+      for (final (m, did, other) in [
+        (LiveMove.left, left, right),
+        (LiveMove.right, right, left),
+        (LiveMove.up, up, down),
+        (LiveMove.down, down, up),
+      ]) {
+        final t = LivenessTracker([m]);
+        t.feed(straight);
+        expect(t.feed(other), isFalse, reason: '$m: the other way');
+        expect(t.move, m);
+        t.feed(did);
+        expect(t.move, isNull, reason: '$m done');
+        expect(photo(t), isTrue);
       }
     });
 
-    test('a head turn is straight, then turned', () {
-      final t = LivenessTracker(LiveChallenge.turn);
-      expect(t.feed(const FaceSample(yaw: 30)), isFalse, reason: 'not straight first');
+    test('a move counts only from looking straight first', () {
+      final t = LivenessTracker([LiveMove.left]);
+      expect(t.feed(left), isFalse);
       expect(t.text, 'Look straight at the camera');
-      expect(t.feed(const FaceSample(yaw: 3)), isFalse);
-      expect(t.feed(const FaceSample(yaw: -15)), isFalse);
-      expect(t.feed(const FaceSample(yaw: -31)), isTrue);
+      expect(t.move, LiveMove.left, reason: 'already turned is not a turn');
     });
 
-    test('no face, two faces or too far start again', () {
-      final t = LivenessTracker(LiveChallenge.blink);
-      t.feed(open);
-      t.feed(shut);
+    test('no photo while turned, tilted or with eyes shut', () {
+      final t = LivenessTracker([LiveMove.up]);
+      t.feed(straight);
+      t.feed(up);
+      expect(t.feed(left), isFalse);
+      expect(t.text, 'Turn your head back to the middle');
+      expect(t.feed(down), isFalse);
+      expect(t.text, 'Lift your chin a little');
+      expect(t.feed(up), isFalse);
+      expect(t.text, 'Lower your chin a little');
+      expect(t.feed(shut), isFalse);
+      expect(t.text, 'Open your eyes');
+      expect(t.feed(straight), isFalse, reason: 'one straight frame is not held');
+      expect(t.feed(shut), isFalse, reason: 'a blink breaks the hold');
+      expect(t.feed(straight), isFalse);
+      expect(t.feed(straight), isTrue);
+    });
+
+    test('a photo held up never blinks', () {
+      final t = LivenessTracker([LiveMove.blink, LiveMove.left]);
+      for (var i = 0; i < 20; i++) {
+        expect(t.feed(straight), isFalse);
+      }
+    });
+
+    test('no face or two faces start the moves again', () {
+      final t = LivenessTracker([LiveMove.left, LiveMove.right]);
+      t.feed(straight);
+      t.feed(left);
+      expect(t.done, 1);
       t.feed(const FaceSample(faces: 2));
       expect(t.text, 'Only you in the picture, please');
-      expect(t.feed(open), isFalse, reason: 'the shut eyes before do not count after a second face');
+      expect(t.done, 0);
+      t.feed(straight);
+      t.feed(left);
       t.feed(const FaceSample(faces: 0));
-      expect(t.text, 'Put your face in the circle');
-      t.feed(const FaceSample(width: 0.1, leftEyeOpen: 1, rightEyeOpen: 1));
+      expect(t.text, 'Put your face in the frame');
+      expect(t.done, 0);
+      t.feed(const FaceSample(width: 0.1, leftEyeOpen: 1, rightEyeOpen: 1, yaw: 0));
       expect(t.text, 'Come a little closer');
     });
 
-    test('the challenge kept with the selfie', () {
-      expect(LiveChallenge.blink.detail, 'blink');
-      expect(LiveChallenge.turn.detail, 'turn');
+    test('two different moves in a random order', () {
+      for (var i = 0; i < 50; i++) {
+        final m = LiveMove.pick(random: Random(i));
+        expect(m, hasLength(2));
+        expect(m.toSet(), hasLength(2));
+      }
+      expect({for (var i = 0; i < 200; i++) ...LiveMove.pick(random: Random(i))}, LiveMove.values.toSet());
+    });
+
+    test('what is kept fits the column (40 characters)', () {
+      for (final a in LiveMove.values) {
+        for (final b in LiveMove.values) {
+          expect(LivenessTracker([a, b]).detail.length, lessThanOrEqualTo(40));
+        }
+      }
     });
   });
 }

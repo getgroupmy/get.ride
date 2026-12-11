@@ -240,7 +240,7 @@ class _SelfieStepState extends ConsumerState<_SelfieStep> {
       title: c.recheckOnly ? 'New phone: take a selfie' : 'Take a selfie',
       text: c.recheckOnly
           ? "You're signed in on a phone we haven't seen before. Take a selfie to show it's you."
-          : 'A live photo of you, with the front camera. You will be asked to blink or turn your head.',
+          : 'A live photo of you, with the front camera. You will be asked to make two moves, then look straight at the camera.',
       top: rejected == null ? null : RejectedBanner(what: 'photo', reason: rejected),
       child: BusyButton.filled(
         key: const ValueKey('step-selfie'),

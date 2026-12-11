@@ -843,7 +843,7 @@ class _PartnerOnboardingScreenState extends ConsumerState<PartnerOnboardingScree
     return _section(
       title: 'Add a profile photo',
       subtitle: needsLive
-          ? 'Partners need a live selfie: the photo is taken when you blink or turn your head. Riders see it before pickup.'
+          ? 'Partners need a live selfie: the photo is taken after two moves, when you look straight at the camera. Riders see it before pickup.'
           : 'Partners need a clear photo of their face. Riders see it before pickup.',
       children: [
         Center(

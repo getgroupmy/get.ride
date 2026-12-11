@@ -203,7 +203,7 @@ SubmitRefusal submitRefusal(RuleProblem p, {IdDocType? idType, String idNumber =
     case RegRule.liveSelfie:
       return (
         title: 'Retake your selfie',
-        body: '$type in $place needs a selfie taken with the live check (blink or turn). '
+        body: '$type in $place needs a selfie taken with the live check (two moves, then a straight photo). '
             'Retake your profile photo, then submit again.',
         note: 'Sent back by the server, so it applies to every app version. Your answers are kept.',
         action: 'Retake selfie',
