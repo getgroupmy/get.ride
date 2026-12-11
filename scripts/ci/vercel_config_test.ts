@@ -163,3 +163,49 @@ Deno.test("the inline scripts in index.html are covered", async () => {
   const script = directives(securityRoute().headers!["content-security-policy-report-only"]).get("script-src");
   assertStringIncludes((script ?? []).join(" "), "'unsafe-inline'");
 });
+
+// getride.my and www.getride.my show the landing page (web/landing); the app
+// is at app.getride.my, which the Cloudflare worker fetches from www with the
+// x-getride-host header set, so those requests still get the app.
+type HostRoute = Route & {
+  has?: { type: string; value?: string; key?: string }[];
+  missing?: { type: string; key?: string }[];
+};
+const landingHosts = ["www.getride.my", "getride.my"];
+const routes = config.routes as HostRoute[];
+const fsIndex = routes.findIndex((r) => r.handle === "filesystem");
+
+function forHost(r: HostRoute, host: string): boolean {
+  return (r.has ?? []).some((h) => h.type === "host" && h.value === host) &&
+    (r.missing ?? []).some((m) => m.type === "header" && m.key === "x-getride-host");
+}
+
+Deno.test("landing hosts: / is the landing page, ahead of the files", () => {
+  for (const host of landingHosts) {
+    const i = routes.findIndex((r) => r.src === "/" && forHost(r, host));
+    assert(i > 0 && i < fsIndex, `${host} / before filesystem`);
+    assertEquals(routes[i].dest, "/landing/index.html");
+  }
+});
+
+Deno.test("landing hosts: old app addresses go to app.getride.my, after the files", () => {
+  const appFallback = routes.findIndex((r) => r.dest === "/index.html" && !r.has);
+  for (const host of landingHosts) {
+    const i = routes.findIndex((r) => r.dest === "/landing/go.html" && forHost(r, host));
+    assert(i > fsIndex && i < appFallback, `${host} go.html between filesystem and the app`);
+  }
+});
+
+Deno.test("every landing route lets the worker's app requests through", () => {
+  for (const r of routes) {
+    if (r.dest?.startsWith("/landing/")) {
+      assert(forHost(r, "www.getride.my") || forHost(r, "getride.my"), `${r.src} is host-bound`);
+    }
+  }
+});
+
+Deno.test("the landing page and its script are never cached stale", () => {
+  const noCache = routes.find((r) => r.headers?.["cache-control"] === "no-cache");
+  assertStringIncludes(noCache!.src!, "landing/index\\.html");
+  assertStringIncludes(noCache!.src!, "landing/landing\\.js");
+});

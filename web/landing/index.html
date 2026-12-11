@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- The getride.my landing page. Its words, links and pictures are edited
+       in Admin › Meter & app › Landing page (landing.js fills them in). The
+       web app itself is at app.getride.my. -->
+  <title>GET.ride: rides, parcels and freight in Malaysia</title>
+  <meta name="description" content="Book a car now or for later, hire a driver by the hour, send a parcel or move a load, with fares priced on live traffic before you confirm.">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta name="getride-anon" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxbGF2b2drZ3l3eHNwdXhnaXdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NTk5NzQsImV4cCI6MjA5NDAzNTk3NH0.xzx_EdvoOeTLxNQTIzG0EiF9H34OlHirHAdSVA4_aG0">
+  <meta name="getride-stats" content="">
+  <script src="/stats.js" async></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+  <style>
+    :root { --accent: #2DABE2; --ink: #111827; --muted: #4B5563; --soft: #F2F9FD; --line: #E5E7EB; --link: #0B6E99; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 400 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+    body.pending main, body.pending header, body.pending footer { opacity: 0; }
+    main, header, footer { transition: opacity .2s; }
+    h1, h2, h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; margin: 0; text-wrap: balance; }
+    p { margin: 0; }
+    a { color: var(--link); }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--link); }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid transparent; }
+    .btn.dark { background: var(--ink); color: #fff; }
+    .btn.accent { background: var(--accent); color: #062A3B; }
+    .btn.line { background: #fff; color: var(--ink); border-color: #D1D5DB; }
+    .preview-bar { background: #FEF3C7; color: #78350F; text-align: center; padding: 8px 16px; font-size: 14px; font-weight: 600; }
+    header { border-bottom: 1px solid var(--line); }
+    .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 14px; padding-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 22px "Space Grotesk", sans-serif; }
+    .brand .mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 18px; }
+    .brand img { height: 36px; width: auto; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 22px; flex: 1 1 auto; }
+    nav a { color: #374151; text-decoration: none; font-weight: 500; font-size: 15px; }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .lang { display: flex; border: 1px solid #D1D5DB; border-radius: 10px; overflow: hidden; }
+    .lang button { font: 600 13px Inter, sans-serif; border: 0; background: #fff; color: var(--muted); min-width: 44px; min-height: 40px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .hero { background: var(--soft); }
+    .hero .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+    .hero .copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+    .hero h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.04; letter-spacing: -.02em; }
+    .hero .copy p { font-size: 19px; color: var(--muted); max-width: 540px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .art { flex: 1 1 340px; min-width: 0; display: flex; justify-content: center; }
+    .art img { max-width: 100%; border-radius: 24px; }
+    .phone { width: 300px; max-width: 100%; aspect-ratio: 300 / 580; border-radius: 42px; background: var(--ink); padding: 11px; }
+    .screen { position: relative; height: 100%; border-radius: 32px; overflow: hidden; background: #E4EFE8; }
+    .screen .roads { position: absolute; inset: 0; background: linear-gradient(118deg, transparent 46%, #fff 46% 49%, transparent 49%), linear-gradient(28deg, transparent 58%, #F9E7A8 58% 61%, transparent 61%), linear-gradient(160deg, transparent 30%, #fff 30% 32%, transparent 32%); }
+    .screen svg { position: absolute; left: 0; top: 36px; width: 100%; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 22px 22px 0 0; padding: 16px; display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+    .sheet b { font: 700 16px "Space Grotesk", sans-serif; }
+    .sheet .row { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-weight: 600; }
+    .sheet .row.on { border: 2px solid var(--accent); }
+    .sheet .go { background: var(--ink); color: #fff; text-align: center; padding: 11px; border-radius: 12px; font-weight: 600; }
+    .pill { align-self: flex-start; padding: 2px 9px; border-radius: 999px; background: #E6F5FC; color: var(--link); font-weight: 600; font-size: 12px; }
+    section.block .wrap { padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 32px; }
+    section.block h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; }
+    .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .card { padding: 24px; border-radius: 18px; background: #F8FAFB; border: 1px solid #EEF2F4; display: flex; flex-direction: column; gap: 8px; }
+    .card .mark { font: 700 14px "Space Grotesk", sans-serif; color: var(--link); }
+    .card h3 { font-size: 21px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .dark { background: var(--ink); color: #F9FAFB; }
+    .dark .eyebrow { color: #7FD0F0; }
+    .dark .split { display: flex; flex-wrap: wrap; gap: 40px; }
+    .dark .split > div { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    .dark .split p { color: #D1D5DB; font-size: 17px; }
+    .dark ul { flex: 1 1 400px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .dark li { padding: 20px; border-radius: 14px; background: #1F2937; color: #E5E7EB; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+    .dark li strong { color: #fff; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; padding-top: 80px; padding-bottom: 80px; }
+    .pair > div { padding: 32px; border-radius: 22px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+    .pair h2 { font-size: 30px; line-height: 1.15; }
+    .pair p { color: var(--muted); }
+    .drive { background: var(--soft); }
+    .biz { background: #F7F5EF; }
+    .biz .eyebrow { color: #7A5B12; }
+    .download { background: #E6F5FC; }
+    .download .wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding-top: 56px; padding-bottom: 56px; }
+    .download h2 { font-size: 32px; flex: 1 1 360px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 48px; justify-content: space-between; padding-top: 40px; padding-bottom: 48px; font-size: 14px; color: var(--muted); }
+    footer .who { display: flex; flex-direction: column; gap: 4px; }
+    footer .who b { color: var(--ink); font: 700 18px "Space Grotesk", sans-serif; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; }
+  </style>
+</head>
+<body class="pending">
+  <div id="preview-bar" class="preview-bar" hidden>Preview of the draft: not published yet</div>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="/" aria-label="GET.ride home">
+        <span id="logo-mark" class="mark" aria-hidden="true">G</span>
+        <img id="logo-img" alt="" hidden>
+        <span>GET.ride</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#services" data-section="services" data-t="navServices"></a>
+        <a href="#safety" data-section="safety" data-t="navSafety"></a>
+        <a href="#drive" data-section="drive" data-t="navDrive"></a>
+        <a href="#business" data-section="business" data-t="navBusiness"></a>
+      </nav>
+      <div class="actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+        </div>
+        <a class="btn line" data-app href="https://app.getride.my/" data-t="logIn"></a>
+        <a class="btn dark" data-app href="https://app.getride.my/" data-t="openApp"></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="copy">
+          <span class="eyebrow" data-t="heroEyebrow"></span>
+          <h1 data-t="heroTitle"></h1>
+          <p data-t="heroBody"></p>
+          <div class="ctas">
+            <a class="btn accent" data-app href="https://app.getride.my/" data-t="heroPrimary"></a>
+            <a class="btn line" href="#download" data-section="download" data-t="heroSecondary"></a>
+          </div>
+        </div>
+        <div class="art">
+          <img id="hero-img" alt="" hidden>
+          <div id="hero-phone" class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="roads"></div>
+              <svg viewBox="0 0 296 300"><path d="M70 230 C 110 190, 120 150, 170 130 S 230 80, 230 60" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="230" r="9" fill="#2DABE2" stroke="#fff" stroke-width="3"/><circle cx="230" cy="60" r="9" fill="#111827" stroke="#fff" stroke-width="3"/></svg>
+              <div class="sheet">
+                <b>GET.ride</b>
+                <span class="pill">Waze · with traffic</span>
+                <div class="row on"><span>GET.car</span><span>RM</span></div>
+                <div class="row"><span>GET.xl</span><span>RM</span></div>
+                <div class="go">Confirm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="block" data-section="services">
+      <div class="wrap">
+        <div><span class="eyebrow" data-t="servicesEyebrow"></span><h2 data-t="servicesTitle"></h2></div>
+        <ul id="services-list" class="cards"></ul>
+      </div>
+    </section>
+
+    <section id="safety" class="block dark" data-section="safety">
+      <div class="wrap">
+        <div class="split">
+          <div><span class="eyebrow" data-t="safetyEyebrow"></span><h2 data-t="safetyTitle"></h2><p data-t="safetyBody"></p></div>
+          <ul id="safety-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap pair">
+      <div id="drive" class="drive" data-section="drive">
+        <span class="eyebrow" data-t="driveEyebrow"></span>
+        <h2 data-t="driveTitle"></h2>
+        <p data-t="driveBody"></p>
+        <a class="btn dark" data-app href="https://app.getride.my/" data-t="driveButton"></a>
+      </div>
+      <div id="business" class="biz" data-section="business">
+        <span class="eyebrow" data-t="businessEyebrow"></span>
+        <h2 data-t="businessTitle"></h2>
+        <p data-t="businessBody"></p>
+        <a id="sales" class="btn line" hidden data-t="businessButton"></a>
+      </div>
+    </div>
+
+    <section id="download" class="download" data-section="download">
+      <div class="wrap">
+        <h2 data-t="downloadTitle"></h2>
+        <div class="ctas">
+          <a id="store-apple" class="btn dark" hidden>App Store</a>
+          <a id="store-google" class="btn dark" hidden>Google Play</a>
+          <a class="btn line" data-app href="https://app.getride.my/" data-t="downloadWeb"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="who"><b>GET.ride</b><span id="company"></span><span id="address"></span></div>
+      <div id="footer-links" class="links"></div>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap">GET.ride: <a href="https://app.getride.my/">open the app</a>.</p><style>body.pending main, body.pending header, body.pending footer { opacity: 1; }</style></noscript>
+  <script id="landing-default" type="application/json">
+{
+  "v": 1,
+  "accent": "#2DABE2",
+  "logoUrl": "",
+  "heroImageUrl": "",
+  "appUrl": "https://app.getride.my/",
+  "appStoreUrl": "",
+  "googlePlayUrl": "",
+  "salesEmail": "",
+  "companyName": "",
+  "companyRegNo": "",
+  "companyAddress": "",
+  "sections": {
+    "services": true,
+    "safety": true,
+    "drive": true,
+    "business": true,
+    "download": true
+  },
+  "text": {
+    "en": {
+      "seoTitle": "GET.ride: rides, parcels and freight in Malaysia",
+      "seoDescription": "Book a car now or for later, hire a driver by the hour, send a parcel or move a load, with fares priced on live traffic before you confirm.",
+      "navServices": "Services",
+      "navDrive": "Drive with us",
+      "navBusiness": "For business",
+      "navSafety": "Safety",
+      "logIn": "Log in",
+      "openApp": "Open the app",
+      "heroEyebrow": "Made in Malaysia",
+      "heroTitle": "Rides, parcels and freight. One app.",
+      "heroBody": "Book a car now or for later, hire a driver by the hour, send a parcel across town or move a load across the state, with fares priced on live traffic before you confirm.",
+      "heroPrimary": "Book a ride on the web",
+      "heroSecondary": "Get the phone app",
+      "servicesEyebrow": "Services",
+      "servicesTitle": "Everything that moves, in one account",
+      "services": [
+        {
+          "title": "Ride",
+          "text": "A car to your door now, with the fare fixed before you confirm."
+        },
+        {
+          "title": "Scheduled",
+          "text": "Book an airport run or a morning pickup days ahead, priced on the traffic expected then."
+        },
+        {
+          "title": "My Ride",
+          "text": "Hire a driver by the hour or the day, in their car or yours."
+        },
+        {
+          "title": "Courier",
+          "text": "Documents and parcels picked up and dropped the same day."
+        },
+        {
+          "title": "Freight",
+          "text": "Vans and lorries for moves and loads, with quotes from partners."
+        },
+        {
+          "title": "Family",
+          "text": "Book for parents and children and pay from one GET.wallet, within limits you set."
+        }
+      ],
+      "safetyEyebrow": "Safety",
+      "safetyTitle": "Every driver checked before their first trip",
+      "safetyBody": "Identity verified with a live face check. Driving licence, PSV and vehicle papers reviewed and kept in date. Trips shared with the family members you choose.",
+      "safety": [
+        {
+          "title": "Verified ID",
+          "text": "eKYC with a face match on every driver and partner."
+        },
+        {
+          "title": "Documents in date",
+          "text": "Licence, PSV, road tax and insurance checked."
+        },
+        {
+          "title": "Family",
+          "text": "A pickup code for children, women drivers on request."
+        },
+        {
+          "title": "Upfront fares",
+          "text": "Priced on live traffic, shown before you book."
+        }
+      ],
+      "driveEyebrow": "Drive with us",
+      "driveTitle": "Earn on your own hours",
+      "driveBody": "Drive, deliver or haul with your own vehicle. Upload your papers in the app; most are checked automatically.",
+      "driveButton": "Become a partner",
+      "businessEyebrow": "For business",
+      "businessTitle": "Staff travel and deliveries on one bill",
+      "businessBody": "Company accounts, monthly statements and a dispatch console for your team.",
+      "businessButton": "Talk to sales",
+      "downloadTitle": "Get GET.ride on your phone",
+      "downloadWeb": "Use it on the web",
+      "footerLinks": [
+        {
+          "label": "Privacy",
+          "url": "/privacy"
+        },
+        {
+          "label": "Delete my account",
+          "url": "https://app.getride.my/delete-account"
+        }
+      ]
+    },
+    "ms": {
+      "seoTitle": "GET.ride: tumpangan, bungkusan dan kargo di Malaysia",
+      "seoDescription": "Tempah kereta sekarang atau untuk kemudian, upah pemandu ikut jam, hantar bungkusan atau pindahkan barang, dengan tambang berdasarkan trafik semasa sebelum anda sahkan.",
+      "navServices": "Perkhidmatan",
+      "navDrive": "Memandu bersama kami",
+      "navBusiness": "Untuk perniagaan",
+      "navSafety": "Keselamatan",
+      "logIn": "Log masuk",
+      "openApp": "Buka aplikasi",
+      "heroEyebrow": "Buatan Malaysia",
+      "heroTitle": "Tumpangan, bungkusan dan kargo. Satu aplikasi.",
+      "heroBody": "Tempah kereta sekarang atau untuk kemudian, upah pemandu ikut jam, hantar bungkusan merentasi bandar atau pindahkan barang merentasi negeri, dengan tambang berdasarkan trafik semasa sebelum anda sahkan.",
+      "heroPrimary": "Tempah di web",
+      "heroSecondary": "Dapatkan aplikasi telefon",
+      "servicesEyebrow": "Perkhidmatan",
+      "servicesTitle": "Semua yang bergerak, dalam satu akaun",
+      "services": [
+        {
+          "title": "Tumpangan",
+          "text": "Kereta ke pintu anda sekarang, dengan tambang ditetapkan sebelum anda sahkan."
+        },
+        {
+          "title": "Berjadual",
+          "text": "Tempah perjalanan ke lapangan terbang atau jemputan pagi lebih awal, ikut trafik yang dijangka ketika itu."
+        },
+        {
+          "title": "My Ride",
+          "text": "Upah pemandu ikut jam atau hari, dengan kereta mereka atau kereta anda."
+        },
+        {
+          "title": "Kurier",
+          "text": "Dokumen dan bungkusan diambil dan dihantar pada hari yang sama."
+        },
+        {
+          "title": "Kargo",
+          "text": "Van dan lori untuk pindah rumah dan barang, dengan sebut harga daripada rakan kongsi."
+        },
+        {
+          "title": "Keluarga",
+          "text": "Tempah untuk ibu bapa dan anak-anak dan bayar dari satu GET.wallet, dalam had yang anda tetapkan."
+        }
+      ],
+      "safetyEyebrow": "Keselamatan",
+      "safetyTitle": "Setiap pemandu disemak sebelum perjalanan pertama",
+      "safetyBody": "Identiti disahkan dengan semakan wajah secara langsung. Lesen memandu, PSV dan dokumen kenderaan disemak dan sentiasa sah. Perjalanan dikongsi dengan ahli keluarga yang anda pilih.",
+      "safety": [
+        {
+          "title": "ID disahkan",
+          "text": "eKYC dengan padanan wajah untuk setiap pemandu dan rakan kongsi."
+        },
+        {
+          "title": "Dokumen sah",
+          "text": "Lesen, PSV, cukai jalan dan insurans disemak."
+        },
+        {
+          "title": "Keluarga",
+          "text": "Kod jemputan untuk kanak-kanak, pemandu wanita atas permintaan."
+        },
+        {
+          "title": "Tambang awal",
+          "text": "Berdasarkan trafik semasa, ditunjukkan sebelum anda tempah."
+        }
+      ],
+      "driveEyebrow": "Memandu bersama kami",
+      "driveTitle": "Jana pendapatan ikut masa anda",
+      "driveBody": "Memandu, menghantar atau mengangkut dengan kenderaan sendiri. Muat naik dokumen anda dalam aplikasi; kebanyakannya disemak secara automatik.",
+      "driveButton": "Jadi rakan kongsi",
+      "businessEyebrow": "Untuk perniagaan",
+      "businessTitle": "Perjalanan kakitangan dan penghantaran dalam satu bil",
+      "businessBody": "Akaun syarikat, penyata bulanan dan konsol penghantaran untuk pasukan anda.",
+      "businessButton": "Hubungi jualan",
+      "downloadTitle": "Dapatkan GET.ride di telefon anda",
+      "downloadWeb": "Guna di web",
+      "footerLinks": [
+        {
+          "label": "Privasi",
+          "url": "/privacy"
+        },
+        {
+          "label": "Padam akaun saya",
+          "url": "https://app.getride.my/delete-account"
+        }
+      ]
+    }
+  }
+}
+  </script>
+  <script src="/landing/landing.js"></script>
+</body>
+</html>

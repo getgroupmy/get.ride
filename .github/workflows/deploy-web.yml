@@ -110,6 +110,8 @@ jobs:
             --dart-define=WEB_BUILD_ID="$GITHUB_SHA"
           printf '{"build":"%s"}\n' "$GITHUB_SHA" > build/web/build.json
           scripts/ci/stats_meta.sh build/web/index.html
+          # The getride.my landing page (web/landing) counts its visitors too.
+          scripts/ci/stats_meta.sh build/web/landing/index.html
 
       - name: Link the Vercel project
         if: steps.secrets.outputs.present == 'true'

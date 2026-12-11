@@ -95,6 +95,13 @@ export const ZONE = "getride.my";
  */
 export const DEFAULT_TARGET = "www.getride.my";
 
+/**
+ * The header that tells Vercel a request is for the web app, not the
+ * landing page (`missing` in deploy/vercel_output_config.json's landing
+ * routes). Its value is the host the visitor typed.
+ */
+export const APP_HOST_HEADER = "x-getride-host";
+
 /** The subdomain that carries the backend (see "api.getride.my" above). */
 export const DEFAULT_API_LABEL = "api";
 
@@ -190,11 +197,17 @@ export function upstream(rawUrl, config = configFrom({})) {
   // The backend's second address: straight to the Supabase project.
   if (label === config.apiLabel) return { target: `https://${config.apiTarget}${rest}`, api: true };
 
+  // The target's front page is the getride.my landing page; a subdomain
+  // (app.getride.my, qr.getride.my) is the web app, so its front page is
+  // asked for by the app's own file. With the header set in handle(), this
+  // keeps a cached landing page from ever being served as the app.
+  const appRest = url.pathname === "/" ? `/index.html${url.search}` : rest;
+
   // A subdomain of a subdomain is nobody's, and Cloudflare's Universal
   // SSL certificate (`getride.my`, `*.getride.my`) does not cover it.
   if (label.includes(".")) return { redirect: `https://${ZONE}${rest}` };
 
-  return { target: `https://${config.target}${rest}` };
+  return { target: `https://${config.target}${appRest}` };
 }
 
 /**
@@ -248,7 +261,13 @@ export async function handle(request, env, fetcher) {
   // point: they become the target, which Vercel holds a certificate for.
   // Manual redirects, so one the origin writes is corrected rather than
   // silently followed on the visitor's behalf.
-  const response = await fetcher(new Request(decision.target, request), {
+  const upstreamRequest = new Request(decision.target, request);
+  // Vercel serves the landing page on the apex and www, and the web app to
+  // any request that carries this header (deploy/vercel_output_config.json):
+  // every subdomain this worker serves is the web app. The backend is not
+  // told: Supabase has no use for it.
+  if (!decision.api) upstreamRequest.headers.set(APP_HOST_HEADER, new URL(request.url).host);
+  const response = await fetcher(upstreamRequest, {
     redirect: "manual",
   });
 

@@ -16,6 +16,7 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 import {
   ALWAYS_PASS,
+  APP_HOST_HEADER,
   configFrom,
   DEFAULT_TARGET,
   handle,
@@ -31,8 +32,13 @@ const config = configFrom({});
 // upstream(): every decision branch
 
 Deno.test("a subdomain is proxied to the target, path and query kept", () => {
+  // The front page is asked for by the app's own file: the target's "/"
+  // is the landing page (deploy/vercel_output_config.json).
   assertEquals(upstream("https://qr.getride.my/", config), {
-    target: "https://www.getride.my/",
+    target: "https://www.getride.my/index.html",
+  });
+  assertEquals(upstream("https://app.getride.my/?ref=AbC", config), {
+    target: "https://www.getride.my/index.html?ref=AbC",
   });
   assertEquals(upstream("https://qr.getride.my/ref/AbC123?x=1&y=2", config), {
     target: "https://www.getride.my/ref/AbC123?x=1&y=2",
@@ -88,7 +94,7 @@ Deno.test("PASS_THROUGH subdomains are left alone", () => {
   const c = configFrom({ PASS_THROUGH: "api, mail.getride.my" });
   assertEquals(upstream("https://api.getride.my/v1", c), null);
   assertEquals(upstream("https://mail.getride.my/", c), null);
-  assertEquals(upstream("https://qr.getride.my/", c), { target: "https://www.getride.my/" });
+  assertEquals(upstream("https://qr.getride.my/", c), { target: "https://www.getride.my/index.html" });
 });
 
 Deno.test("two labels deep is redirected to the apex", () => {
@@ -113,7 +119,7 @@ Deno.test("the host is read case-insensitively and without its port", () => {
     target: "https://www.getride.my/ref/T",
   });
   assertEquals(upstream("https://qr.getride.my:8443/", config), {
-    target: "https://www.getride.my/",
+    target: "https://www.getride.my/index.html",
   });
 });
 
@@ -278,6 +284,22 @@ Deno.test("an error status from the upstream is passed on as it is", async () =>
   const res = await handle(new Request("https://qr.getride.my/.well-known/assetlinks.json"), {}, fetcher);
   assertEquals(res.status, 404);
   assertEquals(res.statusText, "Not Found");
+});
+
+Deno.test("every proxied request says it is for the web app, with the visitor's host", async () => {
+  const { fetcher, calls } = fakeOrigin(() => new Response("ok"));
+  await handle(new Request("https://app.getride.my/ride/1"), {}, fetcher);
+  assertEquals(calls[0].url, "https://www.getride.my/ride/1");
+  assertEquals(calls[0].headers.get(APP_HOST_HEADER), "app.getride.my");
+});
+
+Deno.test("the backend is not sent the web-app header", async () => {
+  const seen: Request[] = [];
+  await handle(new Request("https://api.getride.my/rest/v1/x"), {}, (req) => {
+    seen.push(req);
+    return Promise.resolve(new Response("ok"));
+  });
+  assertEquals(seen[0].headers.get(APP_HOST_HEADER), null);
 });
 
 Deno.test("TARGET_HOST from the environment is where the request goes", async () => {
