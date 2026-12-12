@@ -8,10 +8,12 @@ import {
   askWazeServer,
   cleanServerUrl,
   estimateFromLegs,
+  findRouteServer,
   GMAP_KIND,
   gmapServersOf,
   healthVerdict,
   legUrl,
+  routeTestVerdict,
   orderServersFor,
   placeFromRegions,
   restMs,
@@ -395,4 +397,25 @@ Deno.test("askWazeServer: the rider's get.map ref goes as X-Client-Ref, only whe
   await askWazeServer(server, [klcc, klia], fetchRef, 3_000, WAZE_KIND.sourceName, null, "0123abcd");
   await askWazeServer(server, [klcc, klia], fetchRef);
   assertEquals(refs, ["0123abcd", null]);
+});
+
+Deno.test("Test now finds the notice's server among Waze, Google Maps and Apple Maps", () => {
+  const srv = (id: string) => ({ id, label: `Server ${id}`, url: "https://route.example.test", key: "test-key-0001", enabled: true });
+  const config = { wazeServers: [srv("w1")], gmapServers: [srv("g1")], appleServers: [srv("a1")] };
+  assertEquals(findRouteServer(config, "w1")?.kind, WAZE_KIND);
+  assertEquals(findRouteServer(config, "g1")?.kind, GMAP_KIND);
+  assertEquals(findRouteServer(config, "a1")?.kind, APPLE_KIND);
+  assertEquals(findRouteServer(config, "a1")?.server.label, "Server a1");
+  assertEquals(findRouteServer(config, "gone"), null);
+  assertEquals(findRouteServer(config, null), null);
+  assertEquals(findRouteServer(null, "w1"), null);
+});
+
+Deno.test("Test now is back up only when a route came back and the health check agrees", () => {
+  const ok = { state: "ok" as const, detail: null };
+  const down = { state: "down" as const, detail: "Waze is refusing this server: ConnectError" };
+  assertEquals(routeTestVerdict({ ok: true, error: null }, ok), { ok: true, detail: null });
+  assertEquals(routeTestVerdict({ ok: false, error: "No answer within 60 s" }, down), { ok: false, detail: "No answer within 60 s" });
+  assertEquals(routeTestVerdict({ ok: false, error: null }, ok), { ok: false, detail: "No route came back." });
+  assertEquals(routeTestVerdict({ ok: true, error: null }, down), { ok: false, detail: down.detail });
 });

@@ -17,7 +17,7 @@
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { faceServerKey, FACE_SERVER_TIMEOUT_MS, healthRequest } from "../_shared/face_server.ts";
+import { faceServerKey, pingFaceServer } from "../_shared/face_server.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", {
   auth: { persistSession: false, autoRefreshToken: false },
@@ -51,33 +51,7 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ state: "disabled" }), { status: 200 });
     }
 
-    const r = healthRequest(server);
-    let state: "ok" | "down" = "down";
-    let detail: string | null = null;
-    try {
-      const res = await fetch(r.url, {
-        method: r.method,
-        headers: r.headers,
-        signal: AbortSignal.timeout(FACE_SERVER_TIMEOUT_MS),
-      });
-      if (res.ok) {
-        const body = await res.json().catch(() => null);
-        if ((body as { status?: unknown } | null)?.status === "ok") {
-          state = "ok";
-        } else {
-          detail = "Health check: the server answered but not with status ok.";
-        }
-      } else {
-        detail = res.status === 401 || res.status === 403
-          ? "Health check: the key was refused."
-          : `Health check: HTTP ${res.status}.`;
-      }
-    } catch (e) {
-      detail = e instanceof Error && e.name === "TimeoutError"
-        ? "Health check: no answer within 15 s."
-        : "Health check: couldn't reach the server.";
-    }
-
+    const { state, detail } = await pingFaceServer(server);
     await report(state, detail);
     return new Response(JSON.stringify({ state, detail }), { status: 200 });
   } catch (e) {

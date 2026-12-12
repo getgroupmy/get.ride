@@ -24,6 +24,9 @@
 // "auto" (liveBalance.apple) it sets that share too (apple_first_pct, 0416),
 // against Waze, and keeps it low while Apple Maps refuses for its quota.
 //
+// "Test now" on its alert is service-test's (_shared/waze_route.ts
+// routeServerHealth is the same check).
+//
 // Deployed --no-verify-jwt: it authenticates itself with the webhook secret.
 //
 // Deploy: supabase functions deploy waze-server-health --no-verify-jwt
@@ -44,10 +47,9 @@ import {
 import {
   APPLE_KIND,
   GMAP_KIND,
-  healthVerdict,
+  routeServerHealth,
   routeServersOf,
   type RouteServerKind,
-  WAZE_HEALTH_TIMEOUT_MS,
   WAZE_KIND,
   type WazeServer,
 } from "../_shared/waze_route.ts";
@@ -60,22 +62,7 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
 async function check({ server, kind }: { server: WazeServer; kind: RouteServerKind }) {
-  let status: number | null = null;
-  let body: unknown = null;
-  let failure: string | undefined;
-  try {
-    const res = await fetch(`${server.url}/health`, {
-      headers: { "X-Route-Key": server.key, accept: "application/json" },
-      signal: AbortSignal.timeout(WAZE_HEALTH_TIMEOUT_MS),
-    });
-    status = res.status;
-    body = await res.json().catch(() => null);
-  } catch (e) {
-    failure = e instanceof Error && e.name === "TimeoutError"
-      ? `Health check: no answer within ${WAZE_HEALTH_TIMEOUT_MS / 1000} s.`
-      : "Health check: couldn't reach the server.";
-  }
-  const verdict = healthVerdict(status, body, failure, kind.sourceName);
+  const verdict = await routeServerHealth(server, kind);
   const { error } = await db.rpc("waze_server_health_report", {
     p_server_id: server.id,
     p_label: server.label,
