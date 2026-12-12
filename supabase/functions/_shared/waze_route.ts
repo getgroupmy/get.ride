@@ -482,3 +482,38 @@ export function healthVerdict(
   }
   return { state: "ok", detail: null };
 }
+
+// ---- An admin's "Test now" (the Route server offline notice) ------------------------------------
+
+/** A short trip in central Kuala Lumpur (KL Sentral to KLCC) that "Test now"
+ * asks the server for: a real lookup, so GET.route's own health shows
+ * whether the map source answers again. */
+export const ROUTE_TEST_TRIP: LatLng[] = [
+  { latitude: 3.1340, longitude: 101.6862 },
+  { latitude: 3.1579, longitude: 101.7123 },
+];
+
+/** The route server with [id] in the Fare AI settings, of any kind (Waze,
+ * Google Maps, Apple Maps); null when it is not there any more. */
+export function findRouteServer(
+  config: Record<string, unknown> | null | undefined,
+  id: unknown,
+): { server: WazeServer; kind: RouteServerKind } | null {
+  if (typeof id !== "string" || !id) return null;
+  for (const kind of [WAZE_KIND, GMAP_KIND, APPLE_KIND]) {
+    const server = routeServersOf(config, kind).find((s) => s.id === id);
+    if (server) return { server, kind };
+  }
+  return null;
+}
+
+/** What "Test now" tells the admin: back up only when the real lookup gave a
+ * route and the health check then agreed; otherwise why not. */
+export function routeTestVerdict(
+  lookup: { ok: boolean; error: string | null },
+  health: HealthVerdict,
+): { ok: boolean; detail: string | null } {
+  if (lookup.ok && health.state === "ok") return { ok: true, detail: null };
+  if (!lookup.ok) return { ok: false, detail: lookup.error ?? health.detail ?? "No route came back." };
+  return { ok: false, detail: health.detail };
+}

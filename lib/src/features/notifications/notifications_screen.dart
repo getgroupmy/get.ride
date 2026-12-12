@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../admin/admin_providers.dart' show adminAccessProvider;
 import '../../core/inbox.dart';
+import '../../core/route_server_test.dart';
 import '../../data/notifications_repository.dart';
+import '../../data/route_server_test_repository.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/common.dart';
 import '../../widgets/side_menu_tiles.dart' show openAppRoute;
@@ -26,6 +29,7 @@ class NotificationsScreen extends ConsumerWidget {
     final items = inboxFor(value.value ?? const [], mode);
     final rows = groupInbox(items);
     final anyUnread = items.any((i) => i.unread);
+    final canTestRoutes = ref.watch(adminAccessProvider).value?.canEdit(const [routeServerTestPage]) ?? false;
     NotificationsRepository repo() => ref.read(notificationsRepositoryProvider);
 
     Future<void> run(Future<void> Function() action) async {
@@ -101,6 +105,10 @@ class NotificationsScreen extends ConsumerWidget {
                           count: row.count,
                           rowUnread: row.unread,
                           now: now ?? DateTime.now(),
+                          action: switch (canTestRoutes ? routeServerOfflineId(item) : null) {
+                            final String server => RouteServerTestButton(key: ValueKey('route-test-${item.id}'), server: server),
+                            null => null,
+                          },
                           onTap: () {
                             if (row.unread) unawaited(run(() => repo().markRead(row.unreadIds)));
                             final route = item.route;
@@ -120,7 +128,15 @@ class NotificationsScreen extends ConsumerWidget {
 /// One row: an icon for what it is about, the title (bold while unread),
 /// the text, when, and an unread dot.
 class InboxTile extends StatelessWidget {
-  const InboxTile({super.key, required this.item, required this.now, required this.onTap, this.count = 1, this.rowUnread});
+  const InboxTile({
+    super.key,
+    required this.item,
+    required this.now,
+    required this.onTap,
+    this.count = 1,
+    this.rowUnread,
+    this.action,
+  });
 
   final InboxItem item;
 
@@ -132,6 +148,9 @@ class InboxTile extends StatelessWidget {
   bool get unread => rowUnread ?? item.unread;
   final DateTime now;
   final VoidCallback onTap;
+
+  /// A button under the text (a Route server offline notice's "Test now").
+  final Widget? action;
 
   static IconData iconFor(InboxIcon icon) => switch (icon) {
     InboxIcon.ride => Icons.local_taxi_outlined,
@@ -176,6 +195,7 @@ class InboxTile extends StatelessWidget {
           Text(inboxBodyText(item.body), maxLines: 3, overflow: TextOverflow.ellipsis),
           const SizedBox(height: 4),
           Text(inboxWhen(item.createdAt, now), style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+          if (action != null) Padding(padding: const EdgeInsets.only(top: 6), child: action),
         ],
       ),
       trailing: unread
@@ -189,4 +209,46 @@ class InboxTile extends StatelessWidget {
       isThreeLine: true,
     );
   }
+}
+
+/// "Test now" on a Route server offline notice (admins who can edit Fare AI):
+/// asks the server for a real short trip and says whether it is back up. A
+/// pass is recorded like the minute's check, so the alert clears and the
+/// admins are told it is back online.
+class RouteServerTestButton extends ConsumerStatefulWidget {
+  const RouteServerTestButton({super.key, required this.server});
+
+  final String server;
+
+  @override
+  ConsumerState<RouteServerTestButton> createState() => _RouteServerTestButtonState();
+}
+
+class _RouteServerTestButtonState extends ConsumerState<RouteServerTestButton> {
+  bool _busy = false;
+
+  Future<void> _test() async {
+    setState(() => _busy = true);
+    final r = await ref.read(routeServerTestRepositoryProvider).test(widget.server);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    unawaited(showAppNotice(
+      id: 'notice.notifications',
+      context: context,
+      message: r.message,
+      kind: r.ok ? NoticeKind.success : NoticeKind.error,
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: OutlinedButton.icon(
+      onPressed: _busy ? null : _test,
+      icon: _busy
+          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+          : const Icon(Icons.network_check, size: 18),
+      label: Text(_busy ? 'Testing…' : 'Test now'),
+    ),
+  );
 }

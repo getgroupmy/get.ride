@@ -24,7 +24,16 @@
 // "auto" (liveBalance.apple) it sets that share too (apple_first_pct, 0416),
 // against Waze, and keeps it low while Apple Maps refuses for its quota.
 //
-// Deployed --no-verify-jwt: it authenticates itself with the webhook secret.
+// "Test now" (an admin with edit access to Fare AI, from the Route server
+// offline notice): POST { action: "test", server: <id> } with the admin's
+// token. It asks that server for a real short trip (ROUTE_TEST_TRIP), then
+// runs the health check, which records the result as the minute's check does
+// (back online clears the alert and tells the admins).
+// Response: 200 { ok, state, label, detail, latency_ms } · 403 admin_only
+//           · 404 not_found (no longer in the settings)
+//
+// Deployed --no-verify-jwt: it authenticates itself with the webhook secret
+// or, for "Test now", the admin's token.
 //
 // Deploy: supabase functions deploy waze-server-health --no-verify-jwt
 // ============================================================================
@@ -41,10 +50,15 @@ import {
   nextAutoShare,
   type StepStats,
 } from "../_shared/live_balance.ts";
+import { callerCanEditHere, FARE_AI_PAGES } from "../_shared/admin_page.ts";
 import {
   APPLE_KIND,
+  askWazeServer,
+  findRouteServer,
   GMAP_KIND,
   healthVerdict,
+  ROUTE_TEST_TRIP,
+  routeTestVerdict,
   routeServersOf,
   type RouteServerKind,
   WAZE_HEALTH_TIMEOUT_MS,
@@ -154,11 +168,42 @@ async function updateAppleBalance(config: Record<string, unknown>, rows: Row[], 
   return decision;
 }
 
+/** "Test now": one server, a real lookup, then its health check, recorded. */
+async function testNow(req: Request): Promise<Response> {
+  const can = await callerCanEditHere(req.headers.get("Authorization"), FARE_AI_PAGES).catch(() => false);
+  if (can !== true) return json({ error: "admin_only" }, 403);
+  const body = await req.json().catch(() => ({})) as Record<string, unknown>;
+  if (body.action !== "test") return json({ error: "bad_request" }, 400);
+  try {
+    const { data, error } = await db.from("app_settings").select("value").eq("key", "fare_ai_provider").maybeSingle();
+    if (error) throw error;
+    const found = findRouteServer((data?.value ?? {}) as Record<string, unknown>, body.server);
+    if (!found) return json({ error: "not_found" }, 404);
+    const started = Date.now();
+    // A test may wake a cold container (Chrome takes 20-40 s).
+    const lookup = await askWazeServer(found.server, ROUTE_TEST_TRIP, fetch, 60_000, found.kind.sourceName);
+    const latency = Date.now() - started;
+    const health = await check(found);
+    const verdict = routeTestVerdict({ ok: lookup.estimate != null, error: lookup.error }, health);
+    return json({
+      ok: verdict.ok,
+      state: verdict.ok ? "online" : "offline",
+      label: found.server.label,
+      detail: verdict.detail,
+      latency_ms: latency,
+    });
+  } catch (e) {
+    console.log("[waze-server-health] test:", e instanceof Error ? e.message : String(e));
+    return json({ error: "unavailable" }, 503);
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   // Only the database webhook may run this (it carries the Vault secret).
   const secret = (req.headers.get("x-push-secret") ?? "").trim();
+  if (!secret) return testNow(req);
   const ok = secret ? (await db.rpc("push_webhook_secret_ok", { p_secret: secret })).data === true : false;
   if (!ok) return json({ error: "not_authorized" }, 403);
 
