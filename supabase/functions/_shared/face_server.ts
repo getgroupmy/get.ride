@@ -167,3 +167,33 @@ export function base64(bytes: Uint8Array): string {
   }
   return btoa(s);
 }
+
+/** One /health ping of the face match server, as face-server-health and
+ * "Test now" (service-test) run it. */
+export async function pingFaceServer(
+  server: FaceServer,
+  fetchFn: typeof fetch = fetch,
+): Promise<{ state: "ok" | "down"; detail: string | null }> {
+  const r = healthRequest(server);
+  try {
+    const res = await fetchFn(r.url, { method: r.method, headers: r.headers, signal: AbortSignal.timeout(FACE_SERVER_TIMEOUT_MS) });
+    if (res.ok) {
+      const body = await res.json().catch(() => null);
+      return (body as { status?: unknown } | null)?.status === "ok"
+        ? { state: "ok", detail: null }
+        : { state: "down", detail: "Health check: the server answered but not with status ok." };
+    }
+    await res.body?.cancel();
+    return {
+      state: "down",
+      detail: res.status === 401 || res.status === 403 ? "Health check: the key was refused." : `Health check: HTTP ${res.status}.`,
+    };
+  } catch (e) {
+    return {
+      state: "down",
+      detail: e instanceof Error && e.name === "TimeoutError"
+        ? `Health check: no answer within ${FACE_SERVER_TIMEOUT_MS / 1000} s.`
+        : "Health check: couldn't reach the server.",
+    };
+  }
+}

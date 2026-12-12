@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/inbox.dart';
+import '../../core/service_alert_test.dart';
 import '../../data/notifications_repository.dart';
+import '../../data/service_test_repository.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/common.dart';
 import '../../widgets/side_menu_tiles.dart' show openAppRoute;
@@ -101,6 +103,9 @@ class NotificationsScreen extends ConsumerWidget {
                           count: row.count,
                           rowUnread: row.unread,
                           now: now ?? DateTime.now(),
+                          action: isServiceDownAlert(item)
+                              ? ServiceTestButton(key: ValueKey('service-test-${item.id}'), notification: item.id)
+                              : null,
                           onTap: () {
                             if (row.unread) unawaited(run(() => repo().markRead(row.unreadIds)));
                             final route = item.route;
@@ -120,7 +125,15 @@ class NotificationsScreen extends ConsumerWidget {
 /// One row: an icon for what it is about, the title (bold while unread),
 /// the text, when, and an unread dot.
 class InboxTile extends StatelessWidget {
-  const InboxTile({super.key, required this.item, required this.now, required this.onTap, this.count = 1, this.rowUnread});
+  const InboxTile({
+    super.key,
+    required this.item,
+    required this.now,
+    required this.onTap,
+    this.count = 1,
+    this.rowUnread,
+    this.action,
+  });
 
   final InboxItem item;
 
@@ -132,6 +145,9 @@ class InboxTile extends StatelessWidget {
   bool get unread => rowUnread ?? item.unread;
   final DateTime now;
   final VoidCallback onTap;
+
+  /// A button under the text (a service alert's "Test now").
+  final Widget? action;
 
   static IconData iconFor(InboxIcon icon) => switch (icon) {
     InboxIcon.ride => Icons.local_taxi_outlined,
@@ -176,6 +192,7 @@ class InboxTile extends StatelessWidget {
           Text(inboxBodyText(item.body), maxLines: 3, overflow: TextOverflow.ellipsis),
           const SizedBox(height: 4),
           Text(inboxWhen(item.createdAt, now), style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+          if (action != null) Padding(padding: const EdgeInsets.only(top: 6), child: action),
         ],
       ),
       trailing: unread
@@ -189,4 +206,47 @@ class InboxTile extends StatelessWidget {
       isThreeLine: true,
     );
   }
+}
+
+/// "Test now" on a service alert (a route server, the face match server, a
+/// monitored server, an SMS gateway phone, a document reader, the NAS uptime
+/// monitor): checks it again now and says whether it is back up. A pass is
+/// recorded like the scheduled check, so the alert clears and the admins are
+/// told it is back online.
+class ServiceTestButton extends ConsumerStatefulWidget {
+  const ServiceTestButton({super.key, required this.notification});
+
+  final String notification;
+
+  @override
+  ConsumerState<ServiceTestButton> createState() => _ServiceTestButtonState();
+}
+
+class _ServiceTestButtonState extends ConsumerState<ServiceTestButton> {
+  bool _busy = false;
+
+  Future<void> _test() async {
+    setState(() => _busy = true);
+    final r = await ref.read(serviceTestRepositoryProvider).test(widget.notification);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    unawaited(showAppNotice(
+      id: 'notice.notifications',
+      context: context,
+      message: r.message,
+      kind: r.ok ? NoticeKind.success : NoticeKind.error,
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: OutlinedButton.icon(
+      onPressed: _busy ? null : _test,
+      icon: _busy
+          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+          : const Icon(Icons.network_check, size: 18),
+      label: Text(_busy ? 'Testing…' : 'Test now'),
+    ),
+  );
 }

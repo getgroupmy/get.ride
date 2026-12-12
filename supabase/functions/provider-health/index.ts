@@ -24,7 +24,7 @@
 // ============================================================================
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { healthState, type MonitorTarget, monitorTargets, PROVIDER_HEALTH_TIMEOUT_MS } from "../_shared/provider_health.ts";
+import { monitorTargets, pingMonitorTarget } from "../_shared/provider_health.ts";
 
 const db = createClient(Deno.env.get("SUPABASE_URL") ?? "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", {
   auth: { persistSession: false, autoRefreshToken: false },
@@ -34,27 +34,6 @@ async function setting(key: string): Promise<unknown> {
   const { data, error } = await db.from("app_settings").select("value").eq("key", key).maybeSingle();
   if (error) throw error;
   return data?.value ?? null;
-}
-
-async function ping(t: MonitorTarget): Promise<{ state: "ok" | "down"; detail: string | null }> {
-  try {
-    const res = await fetch(`${t.url}/health`, {
-      method: "GET",
-      headers: t.apiKey ? { "x-api-key": t.apiKey } : {},
-      redirect: "manual",
-      signal: AbortSignal.timeout(PROVIDER_HEALTH_TIMEOUT_MS),
-    });
-    await res.body?.cancel();
-    const state = healthState({ status: res.status });
-    return { state, detail: state === "down" ? `Health check: HTTP ${res.status}.` : null };
-  } catch (e) {
-    return {
-      state: "down",
-      detail: e instanceof Error && e.name === "TimeoutError"
-        ? "Health check: no answer within 10 s."
-        : "Health check: couldn't reach the server.",
-    };
-  }
 }
 
 Deno.serve(async (req) => {
@@ -74,7 +53,7 @@ Deno.serve(async (req) => {
 
     const results: Record<string, string> = {};
     for (const t of targets) {
-      const { state, detail } = await ping(t);
+      const { state, detail } = await pingMonitorTarget(t);
       results[t.id] = state;
       const { error } = await db.rpc("provider_health_report", {
         p_provider_id: t.id,

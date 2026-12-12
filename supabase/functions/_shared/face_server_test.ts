@@ -128,3 +128,13 @@ Deno.test("compareOnServers: a server that fails hands over to the next", async 
   assertEquals(threw, true);
   assertEquals((await compareOnServers([], () => Promise.resolve({ status: 200, body: null }))).status, 0);
 });
+
+Deno.test("pingFaceServer: status ok is up; a refused key, an HTTP error or no answer is down", async () => {
+  const { pingFaceServer } = await import("./face_server.ts");
+  const server = { url: "https://face.example.test", secret: "test-secret-0123456789" };
+  const answer = (status: number, body: unknown) => () => Promise.resolve(new Response(JSON.stringify(body), { status }));
+  assertEquals(await pingFaceServer(server, answer(200, { status: "ok" })), { state: "ok", detail: null });
+  assertEquals((await pingFaceServer(server, answer(401, {}))).detail, "Health check: the key was refused.");
+  assertEquals((await pingFaceServer(server, answer(502, {}))).detail, "Health check: HTTP 502.");
+  assertEquals((await pingFaceServer(server, () => Promise.reject(new TypeError("down")))).state, "down");
+});
