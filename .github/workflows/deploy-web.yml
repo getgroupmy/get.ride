@@ -109,6 +109,17 @@ jobs:
             --dart-define-from-file="$RUNNER_TEMP/map-defines.json" \
             --dart-define=WEB_BUILD_ID="$GITHUB_SHA"
           printf '{"build":"%s"}\n' "$GITHUB_SHA" > build/web/build.json
+          # Each deploy loads its scripts under its own URL (?v=<commit>), so
+          # a browser that cached an earlier deploy's flutter_bootstrap.js or
+          # main.dart.js cannot run that old code again after a reload -- the
+          # "GET.ride has been updated" card would otherwise come back
+          # every time Reload is pressed. index.html itself is no-cache.
+          sed -i "s#\"mainJsPath\":\"main.dart.js\"#\"mainJsPath\":\"main.dart.js?v=$GITHUB_SHA\"#" build/web/flutter_bootstrap.js
+          grep -q "main.dart.js?v=$GITHUB_SHA" build/web/flutter_bootstrap.js \
+            || { echo "::error::flutter_bootstrap.js has no mainJsPath to stamp"; exit 1; }
+          sed -i "s#src=\"flutter_bootstrap.js\"#src=\"flutter_bootstrap.js?v=$GITHUB_SHA\"#" build/web/index.html
+          grep -q "flutter_bootstrap.js?v=$GITHUB_SHA" build/web/index.html \
+            || { echo "::error::index.html has no flutter_bootstrap.js script to stamp"; exit 1; }
           scripts/ci/stats_meta.sh build/web/index.html
           # The getride.my landing page (web/landing) counts its visitors too.
           scripts/ci/stats_meta.sh build/web/landing/index.html
