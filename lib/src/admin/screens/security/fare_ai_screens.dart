@@ -81,14 +81,25 @@ class _FareAiState extends ConsumerState<AdminFareAiScreen> {
   /// The logged answers' AI and standard minutes, for the trend measure.
   List<Map<String, dynamic>> _trendSample = const [];
 
+  /// Re-reads the servers' health every minute, as often as it is checked,
+  /// so a server that comes back turns green without leaving the page.
+  Timer? _healthTimer;
+
   @override
   void initState() {
     super.initState();
     _load();
+    _healthTimer = Timer.periodic(const Duration(minutes: 1), (_) => _refreshHealth());
+  }
+
+  Future<void> _refreshHealth() async {
+    final h = await ref.read(securityRepositoryProvider).wazeServerHealth();
+    if (mounted && h.isNotEmpty) setState(() => _health = h);
   }
 
   @override
   void dispose() {
+    _healthTimer?.cancel();
     for (final c in _controllers.values) {
       c.label.dispose();
       c.key.dispose();
@@ -1054,7 +1065,7 @@ class _FareAiState extends ConsumerState<AdminFareAiScreen> {
                   child: const Text('Reset'),
                 ),
             ])
-          else if (st?.lastError != null)
+          else if (st?.lastError != null && !(_health[s.id]?.supersedes(st?.lastUsedAt) ?? false))
             Text('Last error: ${st!.lastError}', maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Colors.red)),
           if (canEdit)
