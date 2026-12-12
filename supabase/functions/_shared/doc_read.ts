@@ -274,6 +274,7 @@ export async function readDocument(
           fields = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
           // The licence's number off its back: always for a driving licence,
           // for a PSV / GDL one when the front has none.
+          if (kind === "licence" && fields) delete fields.pf_serialNumber;
           if (
             kind === "licence" && back && fields &&
             (sides || !fields.documentNumber)
@@ -283,8 +284,9 @@ export async function readDocument(
               const more = "fields" in b ? docCheckFieldsFrom(type, b.fields, ["serialNumber"]) : null;
               const n = more?.documentNumber;
               if (typeof n === "string" && n) fields.documentNumber = n;
-              // Its serial number (the back's own, else the licence number).
-              const serial = typeof more?.pf_serialNumber === "string" && more.pf_serialNumber ? more.pf_serialNumber : n;
+              // Its serial number: only the back's own, read by position (never
+              // the licence number, never the front).
+              const serial = more?.pf_serialNumber;
               if (typeof serial === "string" && serial) fields.pf_serialNumber = serial;
             } catch (e) {
               log(
@@ -414,8 +416,10 @@ export async function readDocument(
           continue;
         }
         const more = docCheckFieldsFrom(type, read.fields, askedKeys, read.label);
-        // Off the back, only the serial number (its other lines are the front's).
-        take(side === back ? { pf_serialNumber: more?.pf_serialNumber } : more);
+        // Off the back, only the serial number (its other lines are the front's);
+        // the serial number only off the back.
+        const { pf_serialNumber: serial, ...frontOnly } = more ?? {};
+        take(side === back ? { pf_serialNumber: serial } : frontOnly);
       } catch (e) {
         log(`get.ocr ${type}${side === back ? " back" : ""}: ${e instanceof Error ? e.message : e}`);
         break;
