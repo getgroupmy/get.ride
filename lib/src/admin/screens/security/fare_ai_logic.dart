@@ -931,6 +931,16 @@ class WazeServerHealth {
         'offline' => 'Offline since ${formatRelative(failingSince, now: now)}${detail != null ? ' — $detail' : ''}',
         _ => 'Not checked yet',
       };
+
+  /// Whether this check passed after the server was last used, so a
+  /// "Last error" from that use is out of date and the card hides it.
+  bool supersedes(String? lastUsedAt) {
+    if (state != 'online') return false;
+    final ok = DateTime.tryParse(lastOkAt ?? '');
+    if (ok == null) return false;
+    final used = DateTime.tryParse(lastUsedAt ?? '');
+    return used == null || ok.isAfter(used);
+  }
 }
 
 /// The Waze / Google Maps / Apple Maps balance (`fare_ai_provider.liveBalance`,

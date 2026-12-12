@@ -18,8 +18,10 @@ class _Repo implements SecurityRepository {
   @override
   Future<FareAiConfig> fareAiConfig() async => config;
 
+  Map<String, FareAiKeyState> states = {};
+
   @override
-  Future<Map<String, FareAiKeyState>> fareAiKeyStates() async => {};
+  Future<Map<String, FareAiKeyState>> fareAiKeyStates() async => states;
 
   @override
   Future<List<Map<String, dynamic>>> fareAiTrendSample({int limit = 300}) async => const [];
@@ -535,5 +537,47 @@ void main() {
     expect(find.text('Offline since 12m ago — Health check: HTTP 502.'), findsOneWidget);
     expect(find.text('Online · checked just now'), findsOneWidget);
   });
-}
 
+  test('a passing check after the last use hides that use\'s error', () {
+    final t0 = DateTime.utc(2026, 1, 1, 8);
+    String at(int min) => t0.add(Duration(minutes: min)).toIso8601String();
+    expect(WazeServerHealth(state: 'online', lastOkAt: at(30)).supersedes(at(0)), isTrue);
+    expect(WazeServerHealth(state: 'online', lastOkAt: at(30)).supersedes(null), isTrue);
+    expect(WazeServerHealth(state: 'online', lastOkAt: at(0)).supersedes(at(30)), isFalse);
+    expect(WazeServerHealth(state: 'offline', lastOkAt: at(30)).supersedes(at(0)), isFalse);
+    expect(const WazeServerHealth(state: 'online').supersedes(at(0)), isFalse);
+  });
+
+  testWidgets('the card turns green and drops the old error once the check passes', (tester) async {
+    tester.view.physicalSize = const Size(900, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final now = DateTime.now().toUtc();
+    String ago(int min) => now.subtract(Duration(minutes: min)).toIso8601String();
+    final repo = _Repo(normalizeFareAi(null).copyWith(chain: ['waze', 'ai', 'osrm'], wazeServers: [
+      WazeServer.create(id: 's1', label: 'PJ', url: 'https://route1.getride.my', key: 'k'),
+    ]))
+      ..states = {
+        's1': FareAiKeyState(keyId: 's1', usageCount: 3, failCount: 1, lastUsedAt: ago(420), lastError: 'HTTP 503: busy'),
+      }
+      ..health = {
+        's1': WazeServerHealth(state: 'offline', failingSince: ago(420), detail: 'Pool: no answer'),
+      };
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        securityRepositoryProvider.overrideWithValue(repo),
+        adminAccessProvider.overrideWith((ref) async => const AdminAccess([AdminGrant(page: '*', edit: true)])),
+      ],
+      child: const MaterialApp(home: AdminFareAiScreen()),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Offline since 7h ago — Pool: no answer'), findsOneWidget);
+    expect(find.text('Last error: HTTP 503: busy'), findsOneWidget);
+
+    repo.health = {'s1': WazeServerHealth(state: 'online', lastOkAt: ago(0), lastCheckedAt: ago(0))};
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Online · checked just now'), findsOneWidget);
+    expect(find.textContaining('Last error'), findsNothing);
+  });
+}
