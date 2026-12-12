@@ -370,7 +370,7 @@ String? mismatchWarning(Object? mismatch) {
 /// Who gave a face match score (identity_checks.face_provider), as the
 /// admin reads it after the score.
 /// Who answered a face match, for the admin: the self-hosted server's
-/// nickname when it was kept (0458), else the provider's word ("NAS", "AWS").
+/// nickname when it was kept (0458), else the provider's word ("Mac mini", "AWS").
 String? faceServerText(Object? provider, Object? server) {
   final name = server is String ? server.trim() : '';
   if (provider == 'self_hosted' && name.isNotEmpty) return name;
@@ -379,7 +379,7 @@ String? faceServerText(Object? provider, Object? server) {
 
 String? faceProviderText(Object? provider) => switch (provider) {
   // The self-hosted face server runs on the office NAS (0320).
-  'self_hosted' => 'NAS',
+  'self_hosted' => 'Mac mini',
   'aws' => 'AWS',
   'browser' => 'in-browser',
   'ekyc' => 'GET.eKYC',
@@ -409,7 +409,7 @@ String? faceReasonText(Object? reason) => switch (reason) {
 /// [browserNext]: the in-browser check (0320) scores it when no server
 /// could, while an admin has the queue open. [server]: the nickname of the
 /// face server that answered (0458, Admin → API Keys), shown in place of the
-/// generic "NAS" ("88% match · GET.eKYC").
+/// generic "Mac mini" ("88% match · GET.eKYC").
 String faceMatchText(
   Object? state,
   Object? score, {
@@ -474,7 +474,7 @@ class OrderSlot {
 /// The face match order's entries: name and what it does.
 const faceOrderNames = <String, (String, String)>{
   'aws': ('AWS Rekognition', 'In the cloud, about USD 1 for 1,000 checks. Needs the key in API Keys.'),
-  'nas': ('GET.eKYC, then the office NAS', 'GET.eKYC matches the faces; the face server on the office NAS is its backup.'),
+  'nas': ('GET.eKYC, then the office Mac minis', 'GET.eKYC matches the faces; the face server on the office Mac minis is its backup.'),
   'browser': (
     'In-browser check',
     'Runs in the admin web app while someone has Sign-in checks open. Free; not in the phone apps.',
@@ -484,7 +484,7 @@ const faceOrderNames = <String, (String, String)>{
 /// The ID card reading order's entries: name and what it does.
 const idReaderNames = <String, (String, String)>{
   'phone': ('Phone', 'The phone reads the card as it is photographed. Free, not on the web.'),
-  'nas': ('Office NAS', 'The document reader on the office NAS. Free; needs the NAS on.'),
+  'nas': ('Office servers', 'The document reader on the office Mac minis. Free; needs the Mac mini on.'),
   'vision': ('Google Vision', 'In the cloud. First 1,000 reads a month free. Needs the key in API Keys.'),
 };
 
@@ -538,14 +538,14 @@ List<OrderSlot> toggledSlot(List<OrderSlot> order, String id, bool on) =>
 
 bool orderHas(List<OrderSlot> order, String id) => order.any((x) => x.id == id && x.on);
 
-/// "NAS, then AWS, then in-browser"; "Off" when nothing is on.
+/// "Mac mini, then AWS, then in-browser"; "Off" when nothing is on.
 String orderText(List<OrderSlot> order, Map<String, String> words) {
   final on = [for (final x in order) if (x.on) words[x.id] ?? x.id];
   return on.isEmpty ? 'Off' : on.join(', then ');
 }
 
-const faceOrderWords = {'aws': 'AWS', 'nas': 'GET.eKYC (NAS backup)', 'browser': 'in-browser'};
-const idReaderWords = {'phone': 'Phone', 'nas': 'NAS', 'vision': 'Google Vision'};
+const faceOrderWords = {'aws': 'AWS', 'nas': 'GET.eKYC (Mac mini backup)', 'browser': 'in-browser'};
+const idReaderWords = {'phone': 'Phone', 'nas': 'Mac mini', 'vision': 'Google Vision'};
 
 /// dispatch_verify_config's answer: the renewal window, the settings and,
 /// for an admin, whether each service has a key (never the key) and whether
@@ -698,7 +698,7 @@ String idDocumentWord(String? docType) => switch (docType) {
 String? readSourceText(Object? source) => switch (source) {
   'phone' => 'the phone',
   'vision' => 'Google Vision',
-  'nas' => 'the office NAS',
+  'nas' => 'the office Mac minis',
   'ekyc' => 'GET.eKYC',
   'getocr' => 'GET.ocr',
   _ => null,

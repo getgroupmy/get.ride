@@ -6,10 +6,10 @@ import 'package:get_ride/src/core/signin_checks.dart';
 
 void main() {
   test('the face match in words, with who gave it', () {
-    expect(faceMatchText('match', 82.4, provider: 'self_hosted'), '82% match · NAS');
+    expect(faceMatchText('match', 82.4, provider: 'self_hosted'), '82% match · Mac mini');
     expect(faceMatchText('match', 91, provider: 'aws'), '91% match · AWS');
     expect(faceMatchText('no_match', 12, provider: 'aws'), 'Faces differ: 12% match · AWS');
-    expect(faceMatchText('error', null, provider: 'self_hosted'), "Couldn't check · NAS");
+    expect(faceMatchText('error', null, provider: 'self_hosted'), "Couldn't check · Mac mini");
     // GET.eKYC answers as the first face server and is named (0497).
     expect(faceMatchText('no_match', 12, provider: 'self_hosted', server: 'GET.eKYC'), 'Faces differ: 12% match · GET.eKYC');
     expect(faceMatchText('match', 71, provider: 'browser'), '71% match · in-browser');
@@ -67,7 +67,7 @@ void main() {
   test('the orders: saved, else 0283\'s choice; moved, switched, in words', () {
     const legacy = IdentityConfig(faceProvider: 'self_hosted', idRead: 'vision');
     expect(legacy.faceOrder, const [OrderSlot('nas', true), OrderSlot('aws', false), OrderSlot('browser', true)]);
-    expect(orderText(legacy.idReaders, idReaderWords), 'Google Vision, then Phone, then NAS');
+    expect(orderText(legacy.idReaders, idReaderWords), 'Google Vision, then Phone, then Mac mini');
     final c = IdentityConfig.fromJson({
       'faceProvider': 'aws',
       'faceOrder': [
@@ -122,6 +122,6 @@ void main() {
     expect(signInFaceCloser('no_match', 0), isTrue);
     expect(signInFaceCloser('no_face', null), isTrue);
     expect(signInFaceCloser('not_checked', null), isFalse, reason: 'the admin compares by eye');
-    expect(readSourceText('nas'), 'the office NAS');
+    expect(readSourceText('nas'), 'the office Mac minis');
   });
 }

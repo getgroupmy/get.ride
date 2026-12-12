@@ -131,7 +131,7 @@ const catalogueEntries = <AdminScreenEntry>[
   AdminScreenEntry(
     section: 'Services & catalogue',
     title: 'Document reading',
-    subtitle: 'Who reads document photos, in what order: phone, office NAS, cloud',
+    subtitle: 'Who reads document photos, in what order: phone, office Mac minis, cloud',
     path: documentReadingPath,
     pages: [documentReadingPage],
     icon: Icons.document_scanner_outlined,

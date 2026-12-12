@@ -126,7 +126,7 @@ export async function handleTestDb(input: unknown, key: string | null, deps: Tes
   } catch (e) {
     const word = errorWord(e);
     if (word === "TESTDB_KEY_INVALID") {
-      return { status: 401, body: { error: word, hint: "Connect the runner again from Admin -> Settings -> Office NAS." } };
+      return { status: 401, body: { error: word, hint: "Connect the runner again from Admin -> Settings -> Office servers." } };
     }
     if (word) return { status: 400, body: { error: word } };
     throw e;

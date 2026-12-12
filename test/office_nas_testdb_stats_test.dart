@@ -314,7 +314,7 @@ void main() {
         await _pump(tester, brightness: b, tab: 'stats', stats: const VisitorStats.unreachable());
         expect(find.text('1,284'), findsNothing);
         expect(find.text('–'), findsNWidgets(4));
-        expect(_text(tester, 'stats-state'), startsWith('NAS off'));
+        expect(_text(tester, 'stats-state'), startsWith('Mac mini off'));
       });
     });
   }

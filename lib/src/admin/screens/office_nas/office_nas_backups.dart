@@ -63,8 +63,8 @@ class _OfficeNasBackupsState extends ConsumerState<OfficeNasBackups> {
       context,
       () => ref.read(officeNasRepositoryProvider).request(kind),
       success: kind == RunKind.backup
-          ? 'The NAS starts the backup within a minute. It shows below when it is done.'
-          : 'The NAS starts the restore test within a minute. It restores into the test copy on the NAS, never the '
+          ? 'The Mac mini starts the backup within a minute. It shows below when it is done.'
+          : 'The Mac mini starts the restore test within a minute. It restores into the test copy on the Mac mini, never the '
               'live database.',
     );
     if (ok) ref.invalidate(officeNasProvider);
@@ -96,7 +96,7 @@ class _OfficeNasBackupsState extends ConsumerState<OfficeNasBackups> {
             _RunsCard(nas: nas),
             const SizedBox(height: 12),
             Text(
-              'Backups are encrypted on the NAS with a key only you hold (printed once at setup). A restore never '
+              'Backups are encrypted on the Mac mini with a key only you hold (printed once at setup). A restore never '
               'touches the live database: it goes into the test copy.',
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
@@ -159,7 +159,7 @@ class _StatusCard extends StatelessWidget {
               child: Text(waitingRestore ? 'Restore test running…' : 'Run a restore test'),
             ),
             if (!nas.connected)
-              Text('Connect the NAS on Overview first.', style: t.textTheme.bodySmall),
+              Text('Connect the Mac mini on Overview first.', style: t.textTheme.bodySmall),
           ]),
         ]),
       ),
@@ -258,7 +258,7 @@ class _BucketsCard extends StatelessWidget {
           const NasCardTitle(Icons.folder_copy_outlined, 'Storage buckets'),
           Text(
             buckets.isEmpty
-                ? 'Every bucket is copied: new and changed files each night. The NAS lists them here after its first '
+                ? 'Every bucket is copied: new and changed files each night. The Mac mini lists them here after its first '
                     'check-in, to leave some out.'
                 : '$copied of ${buckets.length} copied: new and changed files each night. Tap one to leave it out.',
             style: t.textTheme.bodySmall,
@@ -305,7 +305,7 @@ class _RestoreCard extends StatelessWidget {
               key: const ValueKey('office-nas-restore-on'),
               contentPadding: EdgeInsets.zero,
               title: const Text('Test a restore every month'),
-              subtitle: const Text("That night's dump is restored into the test database on the NAS and checked."),
+              subtitle: const Text("That night's dump is restored into the test database on the Mac mini and checked."),
               value: cfg.restoreTestOn,
               onChanged: canEdit ? (v) => onChange(cfg.copyWith(restoreTestOn: v)) : null,
             ),
@@ -367,7 +367,7 @@ class _OffsiteCard extends StatelessWidget {
               initialValue: cfg.lastCopyOn == null ? null : DateTime.tryParse(cfg.lastCopyOn!),
               lastDate: today,
               enabled: canEdit,
-              helperText: 'The NAS can\'t see Hyper Backup: set the date of its last good run by hand.',
+              helperText: 'The Mac mini can\'t see Hyper Backup: set the date of its last good run by hand.',
               onChanged: (d) {
                 if (d == null) return;
                 final s = '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-'

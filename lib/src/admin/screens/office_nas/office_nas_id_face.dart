@@ -31,7 +31,7 @@ List<(String, String)> nasIdFaceRows(Map<String, dynamic> m) {
   final passed = (reads['passed_on'] as num?)?.toInt() ?? 0;
   final closer = (m['closer'] as num?)?.toInt() ?? 0;
   final scored = [
-    for (final (k, label) in const [('aws', 'AWS'), ('self_hosted', 'NAS'), ('browser', 'in-browser')])
+    for (final (k, label) in const [('aws', 'AWS'), ('self_hosted', 'Mac mini'), ('browser', 'in-browser')])
       if ((faces[k] as num? ?? 0) > 0) '$label ${faces[k]}',
   ];
   return [
@@ -39,10 +39,10 @@ List<(String, String)> nasIdFaceRows(Map<String, dynamic> m) {
     ('Face match order', orderText(c.faceOrder, faceOrderWords)),
     ('In-browser check', c.browserOn ? 'Runs while an admin has the queue open' : 'Off'),
     (
-      'NAS document reader',
+      'Mac mini document reader',
       reader == null
           ? 'Not connected'
-          : '${reader['label'] ?? 'Office NAS'} · ${reader['online'] == true ? 'Online' : 'Offline'}',
+          : '${reader['label'] ?? 'Office servers'} · ${reader['online'] == true ? 'Online' : 'Offline'}',
     ),
     (
       'Read today',

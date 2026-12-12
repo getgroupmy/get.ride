@@ -14,8 +14,8 @@ final officeNasRoutes = <RouteBase>[
 const officeNasEntries = <AdminScreenEntry>[
   AdminScreenEntry(
     section: 'Security & integrations',
-    title: 'Office NAS',
-    subtitle: 'Backups, uptime, maps, ID and face, test database and visitor stats on the office NAS',
+    title: 'Office servers',
+    subtitle: 'Backups, uptime, maps, ID and face, test database and visitor stats on the office Mac minis',
     path: officeNasPath,
     pages: [officeNasPage],
     icon: Icons.dns_outlined,

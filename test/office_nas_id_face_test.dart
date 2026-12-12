@@ -86,22 +86,22 @@ Future<_Identity> _pump(WidgetTester tester, Brightness b, {bool edit = true}) a
 void main() {
   test('the rows, from the server\'s answer', () {
     final rows = {for (final (k, v) in nasIdFaceRows(_answer)) k: v};
-    expect(rows['ID card reading (MyKad, passport) for sign-in checks'], 'Phone, then NAS, then Google Vision');
-    expect(rows['Face match order'], 'AWS, then GET.eKYC (NAS backup), then in-browser');
+    expect(rows['ID card reading (MyKad, passport) for sign-in checks'], 'Phone, then Mac mini, then Google Vision');
+    expect(rows['Face match order'], 'AWS, then GET.eKYC (Mac mini backup), then in-browser');
     expect(rows['In-browser check'], 'Runs while an admin has the queue open');
     expect(rows['Read today'], '84 cards · 2.1 s each · 3 passed on');
     expect(rows['Faces scored today'], 'AWS 12 · in-browser 4');
     expect(rows['Below 60% match'], 'Marked "Needs a closer look" · 2 waiting');
-    expect(rows['NAS document reader'], 'DS224+ office · Online');
+    expect(rows['Mac mini document reader'], 'DS224+ office · Online');
     final none = {for (final (k, v) in nasIdFaceRows(const {})) k: v};
-    expect(none['NAS document reader'], 'Not connected');
+    expect(none['Mac mini document reader'], 'Not connected');
     expect(none['Read today'], 'None yet');
   });
 
   test('on the Settings hub, grantable on its own page', () {
     final e = allAdminEntries.singleWhere((e) => e.path == officeNasPath);
     expect(e.pages, ['admin-settings-office-nas']);
-    expect(e.title, 'Office NAS');
+    expect(e.title, 'Office servers');
   });
 
   for (final b in Brightness.values) {
@@ -109,7 +109,7 @@ void main() {
       testWidgets('the tab as the mockup has it, and the orders under it', (tester) async {
         final identity = await _pump(tester, b);
         expect(find.text('ID and face'), findsOneWidget);
-        expect(find.text('AWS, then GET.eKYC (NAS backup), then in-browser'), findsOneWidget);
+        expect(find.text('AWS, then GET.eKYC (Mac mini backup), then in-browser'), findsOneWidget);
         expect(find.text('84 cards · 2.1 s each · 3 passed on'), findsOneWidget);
         expect(find.textContaining('Only the fields asked for go back'), findsOneWidget);
         expect(unreadableTexts(tester, find.byKey(const ValueKey('office-nas-id-face'))), isEmpty);

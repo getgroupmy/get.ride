@@ -96,10 +96,10 @@ String groupedNumber(int n) => NumberFormat.decimalPattern('en').format(n);
 /// The line under the numbers, or instead of them.
 String statsStateText(VisitorStats s) => switch (s.state) {
       StatsState.on => 'Counting.',
-      StatsState.paused => 'Turned off here. The site still sends visits to the NAS while its build has the stats script.',
+      StatsState.paused => 'Turned off here. The site still sends visits to the Mac mini while its build has the stats script.',
       StatsState.notSet => s.reason == 'key'
           ? 'No Umami key yet: add it in API Keys, Umami (view-only user).'
           : 'No website ID yet: copy it from Umami (Settings, Websites, Edit) into the box below.',
       StatsState.refused => 'Umami refused the name and password (or token) in API Keys.',
-      StatsState.nasOff => "NAS off: the stats can't be read now. Visits aren't counted while it is off; nothing else is affected.",
+      StatsState.nasOff => "Mac mini off: the stats can't be read now. Visits aren't counted while it is off; nothing else is affected.",
     };

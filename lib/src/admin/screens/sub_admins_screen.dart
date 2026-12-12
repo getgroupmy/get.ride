@@ -62,7 +62,7 @@ final grantablePages = <String, String>{
   premiumPlusPage: 'Settings · Premium and GET.Plus',
   familyAdminPage: 'People · Family',
   mygigAdminPage: 'Operations · myGiG',
-  officeNasPage: 'Settings · Office NAS',
+  officeNasPage: 'Settings · Office servers',
   riderLiveMapPage: 'Settings · Rider live map',
 };
 

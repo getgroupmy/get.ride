@@ -330,7 +330,7 @@ class NasAgent {
 
   factory NasAgent.fromJson(Map<String, dynamic> j) => NasAgent(
         id: '${j['id']}',
-        label: '${j['label'] ?? 'Office NAS'}',
+        label: '${j['label'] ?? 'Office servers'}',
         model: j['model'] as String?,
         appVersion: j['app_version'] as String?,
         lastSeenAt: _time(j['last_seen_at']),
@@ -452,7 +452,7 @@ class UptimeTarget {
   String get where => switch (kind) {
         'database' => 'The database',
         'gateways' => 'Each SMS gateway phone, from when it last checked in',
-        'nas' => 'The office NAS, from when it last checked in',
+        'nas' => 'The office Mac minis, from when it last checked in',
         'backup' => 'A backup that finished in the last 26 hours',
         _ => url == '{payment}'
             ? 'The payment gateway in use'
@@ -803,10 +803,10 @@ typedef Card3 = ({String status, Tone tone, String note});
 Card3 backupCard(OfficeNasState s) {
   final b = s.lastBackup;
   final offsite = offsiteText(s);
-  if (!s.connected) return (status: 'Not connected', tone: Tone.idle, note: 'Connect the NAS to start');
+  if (!s.connected) return (status: 'Not connected', tone: Tone.idle, note: 'Connect the Mac mini to start');
   if (!s.backup.on) return (status: 'Switched off', tone: Tone.warn, note: offsite);
   if (s.service('backup')?.detail['keyReady'] == false) {
-    return (status: 'Waiting for the key', tone: Tone.warn, note: 'Run setup-key on the NAS');
+    return (status: 'Waiting for the key', tone: Tone.warn, note: 'Run setup-key on the Mac mini');
   }
   if (b == null) return (status: 'No backup yet', tone: Tone.warn, note: offsite);
   final when = whenText(b.finishedAt ?? b.startedAt, s.now);
@@ -831,7 +831,7 @@ String offsiteText(OfficeNasState s) {
 /// The Overview's Uptime card.
 Card3 uptimeCard(OfficeNasState s) {
   final rows = [for (final r in s.uptimeRows()) if (r.target.on && r.status != null) r.status!];
-  if (rows.isEmpty) return (status: 'Not checked yet', tone: Tone.idle, note: 'Checks start once the NAS or the cloud runs');
+  if (rows.isEmpty) return (status: 'Not checked yet', tone: Tone.idle, note: 'Checks start once the Mac mini or the cloud runs');
   final up = rows.where((r) => r.status == UptimeStatus.up || r.status == UptimeStatus.slow).length;
   final last = s.alerts.where((a) => a.kind == 'down').firstOrNull;
   return (

@@ -97,8 +97,8 @@ class _OfficeNasMapsTabState extends ConsumerState<OfficeNasMapsTab> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Put this code in the NAS maps .env as PAIR_CODE and start it (deploy/nas-maps/README.md). It works '
-                'once, ${until == null ? 'for 10 minutes' : 'until $until'}. The NAS only calls out to GET.ride; '
+                'Put this code in the Mac mini maps .env as PAIR_CODE and start it (deploy/nas-maps/README.md). It works '
+                'once, ${until == null ? 'for 10 minutes' : 'until $until'}. The Mac mini only calls out to GET.ride; '
                 'GET.ride reaches its maps through its Cloudflare Tunnel, so no ports are opened on your network.',
                 style: t.textTheme.bodySmall,
               ),
@@ -208,7 +208,7 @@ class _ConnectDialog extends StatefulWidget {
 }
 
 class _ConnectDialogState extends State<_ConnectDialog> {
-  final _label = TextEditingController(text: 'Office NAS');
+  final _label = TextEditingController(text: 'Office servers');
 
   @override
   void dispose() {
@@ -218,7 +218,7 @@ class _ConnectDialogState extends State<_ConnectDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Connect the NAS maps'),
+    title: const Text('Connect the Mac mini maps'),
     content: TextField(
       key: const ValueKey('nas-maps-label'),
       controller: _label,
@@ -297,14 +297,14 @@ class _StatusCard extends StatelessWidget {
                   TextButton(
                     key: const ValueKey('nas-maps-connect'),
                     onPressed: onConnect,
-                    child: Text(status.servers.isEmpty ? 'Connect the NAS' : 'Connect again'),
+                    child: Text(status.servers.isEmpty ? 'Connect the Mac mini' : 'Connect again'),
                   ),
               ],
             ),
             const SizedBox(height: 4),
             if (status.servers.isEmpty)
               Text(
-                'Run deploy/nas-maps on the NAS (Docker, about 5 GB of memory), then connect it here with a code. '
+                'Run deploy/nas-maps on the Mac mini (Docker, about 5 GB of memory), then connect it here with a code. '
                 'GET.ride then asks it for routes and searches before the paid providers, and asks the next one '
                 'whenever it is off or slow.',
                 style: t.textTheme.bodySmall,
@@ -349,7 +349,7 @@ class _StatusCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    'The NAS has not told GET.ride its tunnel address and secret yet: set MAPS_URL and MAPS_SECRET '
+                    'The Mac mini has not told GET.ride its tunnel address and secret yet: set MAPS_URL and MAPS_SECRET '
                     'in its .env.',
                     key: const ValueKey('nas-maps-no-tunnel'),
                     style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.error),
@@ -386,7 +386,7 @@ class _StatusCard extends StatelessWidget {
             ],
             const SizedBox(height: 8),
             Text(
-              'Who gets the NAS, and before or after which provider, is set in Admin > Maps: pick '
+              'Who gets the Mac mini, and before or after which provider, is set in Admin > Maps: pick '
               '"${mapProviderLabel('nas')}" in the lists.',
               style: t.textTheme.bodySmall,
             ),
@@ -457,7 +457,7 @@ class _DefaultRuleCardState extends State<_DefaultRuleCard> {
                 onChanged: widget.canEdit ? (v) => set(rule.withPart(p, v)) : null,
               ),
             const SizedBox(height: 8),
-            Text('Wait for the NAS ${nasSeconds(timeout)}', style: t.textTheme.titleSmall),
+            Text('Wait for the Mac mini ${nasSeconds(timeout)}', style: t.textTheme.titleSmall),
             Slider(
               key: const ValueKey('nas-maps-default-timeout'),
               min: nasTimeoutMin.toDouble(),
@@ -474,7 +474,7 @@ class _DefaultRuleCardState extends State<_DefaultRuleCard> {
                   : null,
             ),
             Text(
-              'A route or search the NAS has not answered by then goes to the next provider in Admin > Maps.'
+              'A route or search the Mac mini has not answered by then goes to the next provider in Admin > Maps.'
               '${widget.saved ? ' Saved.' : ''}',
               key: const ValueKey('nas-maps-default-note'),
               style: t.textTheme.bodySmall,
@@ -620,7 +620,7 @@ class _RegionRuleDialogState extends State<_RegionRuleDialog> {
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   ownWait
-                      ? 'Wait for the NAS ${nasSeconds(_rule.timeoutMs)}'
+                      ? 'Wait for the Mac mini ${nasSeconds(_rule.timeoutMs)}'
                       : 'Wait as the Default rule (${nasSeconds(widget.defaults.timeoutMs)})',
                 ),
                 value: ownWait,
@@ -677,7 +677,7 @@ class _UsageCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('What the NAS answered', style: t.textTheme.titleMedium),
+            Text('What the Mac mini answered', style: t.textTheme.titleMedium),
             const SizedBox(height: 8),
             Table(
               columnWidths: const {

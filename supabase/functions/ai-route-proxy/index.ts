@@ -713,17 +713,17 @@ async function estimateFromOsrm(ctx: StepContext): Promise<StepResult> {
     const { data } = await admin.rpc("nas_maps_link", { p_lat: origin.latitude, p_lng: origin.longitude });
     const link = parseNasLink(data);
     if (link?.routes) {
-      label = "Office NAS";
+      label = "Office servers";
       const points = [origin, ...stops, destination].map((p) => [p.latitude, p.longitude] as [number, number]);
       const r = nasRouteRequest(link, points);
       const res = await fetch(r.url, { headers: r.headers, signal: AbortSignal.timeout(ctx.timing.osrmMs) });
       const body = res.ok ? await res.json() : null;
       const m = Number(body?.routes?.[0]?.distance), sec = Number(body?.routes?.[0]?.duration);
       if (m > 0 && sec > 0) route = { km: m / 1000, min: sec / 60 };
-      else error = `Office NAS: ${res.ok ? "no route" : `HTTP ${res.status}`}`;
+      else error = `Office servers: ${res.ok ? "no route" : `HTTP ${res.status}`}`;
     }
   } catch (e) {
-    error = `Office NAS: ${e instanceof Error ? e.message : String(e)}`;
+    error = `Office servers: ${e instanceof Error ? e.message : String(e)}`;
   }
   if (!route) {
     const standard = await ctx.standardFuture;

@@ -49,7 +49,7 @@ class SmsCodeCard extends ConsumerWidget {
                 }
                 if (!s.reachable) {
                   return Text(
-                    "get.sms isn't answering, so this is hidden in the app. Check the NAS and its tunnel, then reload.",
+                    "get.sms isn't answering, so this is hidden in the app. Check the Mac mini and its tunnel, then reload.",
                     key: const ValueKey('sms-code-unreachable'),
                     style: TextStyle(color: t.colorScheme.error),
                   );

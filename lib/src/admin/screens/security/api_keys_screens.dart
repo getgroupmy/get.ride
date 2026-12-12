@@ -475,7 +475,7 @@ class AdminApiKeysScreen extends ConsumerWidget {
   Future<void> _patch(BuildContext context, WidgetRef ref, ApiKeyEntry k, ApiKeyEntry Function(ApiKeyEntry) f) =>
       _mutate(context, ref, (l) => updateKey(l, providerId, serviceId, k.id, f));
 
-  /// A key's nickname ("GET.eKYC", "NAS"): what the admin calls it here and
+  /// A key's nickname ("GET.eKYC", "Mac mini"): what the admin calls it here and
   /// wherever a result names the server that answered (0458, face matches).
   Future<void> _rename(BuildContext context, WidgetRef ref, ApiKeyEntry k) async {
     final c = TextEditingController(text: k.label);
@@ -489,7 +489,7 @@ class AdminApiKeysScreen extends ConsumerWidget {
             controller: c,
             autofocus: true,
             maxLength: keyNicknameMax,
-            decoration: const InputDecoration(labelText: 'Nickname', hintText: 'e.g. GET.eKYC or NAS'),
+            decoration: const InputDecoration(labelText: 'Nickname', hintText: 'e.g. GET.eKYC or Mac mini'),
             onSubmitted: (t) => Navigator.pop(ctx, t),
           ),
           const Text('Shown here and wherever a result names the server that answered.'),
