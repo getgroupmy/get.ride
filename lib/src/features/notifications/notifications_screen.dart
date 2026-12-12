@@ -3,11 +3,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../admin/admin_providers.dart' show adminAccessProvider;
 import '../../core/inbox.dart';
-import '../../core/route_server_test.dart';
+import '../../core/service_alert_test.dart';
 import '../../data/notifications_repository.dart';
-import '../../data/route_server_test_repository.dart';
+import '../../data/service_test_repository.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/common.dart';
 import '../../widgets/side_menu_tiles.dart' show openAppRoute;
@@ -29,7 +28,6 @@ class NotificationsScreen extends ConsumerWidget {
     final items = inboxFor(value.value ?? const [], mode);
     final rows = groupInbox(items);
     final anyUnread = items.any((i) => i.unread);
-    final canTestRoutes = ref.watch(adminAccessProvider).value?.canEdit(const [routeServerTestPage]) ?? false;
     NotificationsRepository repo() => ref.read(notificationsRepositoryProvider);
 
     Future<void> run(Future<void> Function() action) async {
@@ -105,10 +103,9 @@ class NotificationsScreen extends ConsumerWidget {
                           count: row.count,
                           rowUnread: row.unread,
                           now: now ?? DateTime.now(),
-                          action: switch (canTestRoutes ? routeServerOfflineId(item) : null) {
-                            final String server => RouteServerTestButton(key: ValueKey('route-test-${item.id}'), server: server),
-                            null => null,
-                          },
+                          action: isServiceDownAlert(item)
+                              ? ServiceTestButton(key: ValueKey('service-test-${item.id}'), notification: item.id)
+                              : null,
                           onTap: () {
                             if (row.unread) unawaited(run(() => repo().markRead(row.unreadIds)));
                             final route = item.route;
@@ -149,7 +146,7 @@ class InboxTile extends StatelessWidget {
   final DateTime now;
   final VoidCallback onTap;
 
-  /// A button under the text (a Route server offline notice's "Test now").
+  /// A button under the text (a service alert's "Test now").
   final Widget? action;
 
   static IconData iconFor(InboxIcon icon) => switch (icon) {
@@ -211,25 +208,26 @@ class InboxTile extends StatelessWidget {
   }
 }
 
-/// "Test now" on a Route server offline notice (admins who can edit Fare AI):
-/// asks the server for a real short trip and says whether it is back up. A
-/// pass is recorded like the minute's check, so the alert clears and the
-/// admins are told it is back online.
-class RouteServerTestButton extends ConsumerStatefulWidget {
-  const RouteServerTestButton({super.key, required this.server});
+/// "Test now" on a service alert (a route server, the face match server, a
+/// monitored server, an SMS gateway phone, a document reader, the NAS uptime
+/// monitor): checks it again now and says whether it is back up. A pass is
+/// recorded like the scheduled check, so the alert clears and the admins are
+/// told it is back online.
+class ServiceTestButton extends ConsumerStatefulWidget {
+  const ServiceTestButton({super.key, required this.notification});
 
-  final String server;
+  final String notification;
 
   @override
-  ConsumerState<RouteServerTestButton> createState() => _RouteServerTestButtonState();
+  ConsumerState<ServiceTestButton> createState() => _ServiceTestButtonState();
 }
 
-class _RouteServerTestButtonState extends ConsumerState<RouteServerTestButton> {
+class _ServiceTestButtonState extends ConsumerState<ServiceTestButton> {
   bool _busy = false;
 
   Future<void> _test() async {
     setState(() => _busy = true);
-    final r = await ref.read(routeServerTestRepositoryProvider).test(widget.server);
+    final r = await ref.read(serviceTestRepositoryProvider).test(widget.notification);
     if (!mounted) return;
     setState(() => _busy = false);
     unawaited(showAppNotice(

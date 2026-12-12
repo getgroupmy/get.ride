@@ -517,3 +517,28 @@ export function routeTestVerdict(
   if (!lookup.ok) return { ok: false, detail: lookup.error ?? health.detail ?? "No route came back." };
   return { ok: false, detail: health.detail };
 }
+
+/** One /health ping of a route server, as waze-server-health and "Test now"
+ * (service-test) run it: GET.route answers whether its latest map call worked. */
+export async function routeServerHealth(
+  server: WazeServer,
+  kind: RouteServerKind,
+  fetchFn: Fetch = fetch,
+): Promise<HealthVerdict> {
+  let status: number | null = null;
+  let body: unknown = null;
+  let failure: string | undefined;
+  try {
+    const res = await fetchFn(`${server.url}/health`, {
+      headers: { "X-Route-Key": server.key, accept: "application/json" },
+      signal: AbortSignal.timeout(WAZE_HEALTH_TIMEOUT_MS),
+    });
+    status = res.status;
+    body = await res.json().catch(() => null);
+  } catch (e) {
+    failure = e instanceof Error && e.name === "TimeoutError"
+      ? `Health check: no answer within ${WAZE_HEALTH_TIMEOUT_MS / 1000} s.`
+      : "Health check: couldn't reach the server.";
+  }
+  return healthVerdict(status, body, failure, kind.sourceName);
+}

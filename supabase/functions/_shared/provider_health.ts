@@ -105,3 +105,29 @@ export function healthState(r: { status?: number; failed?: boolean }): "ok" | "d
   const s = r.status ?? 0;
   return s === 0 || s >= 500 ? "down" : "ok";
 }
+
+/** One /health ping of a monitored server, as provider-health and "Test now"
+ * (service-test) run it. */
+export async function pingMonitorTarget(
+  t: MonitorTarget,
+  fetchFn: typeof fetch = fetch,
+): Promise<{ state: "ok" | "down"; detail: string | null }> {
+  try {
+    const res = await fetchFn(`${t.url}/health`, {
+      method: "GET",
+      headers: t.apiKey ? { "x-api-key": t.apiKey } : {},
+      redirect: "manual",
+      signal: AbortSignal.timeout(PROVIDER_HEALTH_TIMEOUT_MS),
+    });
+    await res.body?.cancel();
+    const state = healthState({ status: res.status });
+    return { state, detail: state === "down" ? `Health check: HTTP ${res.status}.` : null };
+  } catch (e) {
+    return {
+      state: "down",
+      detail: e instanceof Error && e.name === "TimeoutError"
+        ? `Health check: no answer within ${PROVIDER_HEALTH_TIMEOUT_MS / 1000} s.`
+        : "Health check: couldn't reach the server.",
+    };
+  }
+}
