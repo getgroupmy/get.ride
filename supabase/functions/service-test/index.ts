@@ -12,7 +12,7 @@
 //     scheduled check does: back up clears the alert and tells the admins.
 //   * SMS gateway phone, document reader: they check in, so their last
 //     check-in decides; the minute's check runs at once, so back up is told.
-//   * office NAS uptime: a round from the cloud now (uptime_record with
+//   * uptime monitor (Admin › Office NAS › Uptime): a round from the cloud now (uptime_record with
 //     uptime_local_results, and uptime-check for web addresses and the
 //     database), then the target's state.
 //
@@ -113,7 +113,7 @@ async function uptime(alertId: string): Promise<Result | null> {
   const target = alert?.target_id as string | undefined;
   if (!target) return null;
   if (alert?.kind === "resolved") return { ok: true, label: "The service", detail: "This notice already says it is back up." };
-  // What the database can tell by itself (gateway phones, the NAS, the backup) …
+  // What the database can tell by itself (gateway phones, the office server, the backup) …
   await rpc("uptime_record", { p_source: "cloud", p_results: await rpc("uptime_local_results") });
   // … and the web addresses and the database, from the cloud.
   const { data: t } = await db.from("uptime_targets").select("name, kind").eq("id", target).maybeSingle();
@@ -129,7 +129,7 @@ async function uptime(alertId: string): Promise<Result | null> {
   const { data: s } = await db.from("uptime_state").select("last_status, last_detail, last_ms")
     .eq("target_id", target).eq("source", "cloud").maybeSingle();
   const label = (t?.name as string | undefined) ?? (target.startsWith("gateway:") ? "The SMS gateway" : "The service");
-  if (!s) return { ok: false, label, detail: "Not checked from the cloud. Check it on the office NAS." };
+  if (!s) return { ok: false, label, detail: "Not checked from the cloud. Check it on its own monitor." };
   const status = s.last_status as string;
   return {
     ok: status === "up" || status === "slow",
