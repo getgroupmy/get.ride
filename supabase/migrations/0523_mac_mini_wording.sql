@@ -385,7 +385,9 @@ begin
 end;
 $$;
 revoke execute on function public.nas_backup_finished(text, uuid, boolean, bigint, integer, bigint, bigint, text, jsonb)
+  from public, anon, authenticated;
 grant execute on function public.nas_backup_finished(text, uuid, boolean, bigint, integer, bigint, bigint, text, jsonb)
+  to service_role;
 
 -- nas_backup_started (from 0318_nas_backups_uptime)
 create or replace function public.nas_backup_started(
