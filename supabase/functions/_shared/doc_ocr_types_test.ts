@@ -319,3 +319,12 @@ Deno.test("Vision's fields the page does not print (evidence low) are not taken"
   assertEquals(extracted.fields, { a: "1" });
   assertEquals(dropUnfounded({ fields: { a: "1" } }), { fields: { a: "1" } }, "no evidence: as it came");
 });
+
+Deno.test("a driving licence's serial number is GET.ocr's serial_number, never its licence number", () => {
+  assertEquals(docCheckFieldsFrom("driving_licence", { licence_number: "LIC-0001" }, ["serialNumber"])?.pf_serialNumber, undefined);
+  assertEquals(
+    docCheckFieldsFrom("driving_licence", { licence_number: "LIC-0001", serial_number: "SER-0001" }, ["serialNumber"])
+      ?.pf_serialNumber,
+    "SER-0001",
+  );
+});

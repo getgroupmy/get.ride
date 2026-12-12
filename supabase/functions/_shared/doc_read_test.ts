@@ -473,3 +473,30 @@ Deno.test("a paper GET.ocr has no type for (a taxi card): Vision reads our field
   assertEquals([pf.cardNumber, pf.fullName, pf.validTo], ["TST-0001", "TEST DRIVER", "2027-01-31"]);
   assertEquals(r.result!.vision?.sort(), ["fullName", "validTo"]);
 });
+
+Deno.test("a licence's serial number comes only from GET.ocr's serial_number off the back", async () => {
+  const keys = ["fullName", "serialNumber"];
+  const ctx: DocumentAiContext = {
+    docName: "Driving License",
+    permitFields: keys.map((key) => ({ key, label: key, labelLocal: null, kind: "text" as const })),
+  };
+  const ocrAnswer = (fields: Record<string, unknown>) => ({
+    identify: { matches_expected: true, label: "Driving licence" },
+    extract: { status: "done", fields },
+  });
+  for (const [backFields, want] of [
+    [{ licence_number: "LIC-0001" }, undefined], // the licence number is not the serial
+    [{ serial_number: "SER-0001", serial_code: "AB0001" }, "SER-0001"],
+  ] as const) {
+    const srv = fakeServer((sides, url) => {
+      if (url.includes("ekyc.test")) return cdlFront;
+      return sides[0] === "back"
+        ? ocrAnswer(backFields)
+        : ocrAnswer({ holder_name: "TEST DRIVER", serial_number: "FRONT-0001", licence_number: "LIC-0001" });
+    });
+    const r = await readDocument(both, [FRONT, BACK], ctx, "licence", keys, now, { fetch: srv.fetch, log: () => {} });
+    const pf = r.result!.extracted.permitFields ?? {};
+    assertEquals(pf.serialNumber ?? undefined, want, JSON.stringify(backFields));
+    assertEquals(r.result!.ocr?.includes("serialNumber") ?? false, want != null);
+  }
+});

@@ -452,7 +452,7 @@ function kindFields(type: OcrType, f: Record<string, unknown>): { common: Common
         fields: {
           fullName: s(f.holder_name), idNumber: s(f.id_number), licenceType: s(f.licence_type), classes: s(f.classes),
           validFrom: s(f.issue_date), validTo: s(f.expiry_date), address: s(f.address, 240),
-          nationality: s(f.nationality), serialNumber: s(f.serial_number) ?? s(f.licence_number),
+          nationality: s(f.nationality), serialNumber: s(f.serial_number),
         },
       };
     case "vocational_licence":
