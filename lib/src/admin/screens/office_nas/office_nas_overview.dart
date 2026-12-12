@@ -159,14 +159,14 @@ class OfficeNasOverview extends ConsumerWidget {
     return AsyncView(
       value: value,
       onRetry: () => ref.invalidate(officeNasProvider),
-      errorTitle: "Couldn't load the NAS",
+      errorTitle: "Couldn't load the Mac mini",
       data: (nas) {
         final t = Theme.of(context);
         return ResponsiveCenter(
           maxWidth: 1100,
           child: ListView(padding: const EdgeInsets.symmetric(vertical: 16), children: [
             Text(
-              'get.ride keeps working when the NAS is off: everything here is a fallback or a side job. Each '
+              'get.ride keeps working when the Mac mini is off: everything here is a fallback or a side job. Each '
               'service connects out with its own key; no ports open.',
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
@@ -226,7 +226,7 @@ class _ConnectionCard extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Put this code in the NAS app\'s .env as PAIR_CODE and start it (deploy/nas-backup/README.md). It works '
+              'Put this code in the Mac mini app\'s .env as PAIR_CODE and start it (deploy/nas-backup/README.md). It works '
               'once, ${until == null ? 'for 10 minutes' : 'until $until'}. The app only calls out to get.ride, so no '
               'ports are opened on your network.',
               style: t.textTheme.bodySmall,
@@ -242,7 +242,7 @@ class _ConnectionCard extends ConsumerWidget {
   Future<void> _disconnect(BuildContext context, WidgetRef ref, NasAgent a) async {
     if (!await confirm(context, 'Disconnect ${a.label}?',
         'Backups and the checks from the office stop at once and its key stops working. The backups already on the '
-        'NAS stay there.',
+        'Mac mini stay there.',
         ok: 'Disconnect')) {
       return;
     }
@@ -266,13 +266,13 @@ class _ConnectionCard extends ConsumerWidget {
                 ? TextButton(
                     key: const ValueKey('office-nas-connect'),
                     onPressed: () => _connect(context, ref),
-                    child: Text(nas.agents.isEmpty ? 'Connect the NAS' : 'Connect again'),
+                    child: Text(nas.agents.isEmpty ? 'Connect the Mac mini' : 'Connect again'),
                   )
                 : null,
           ),
           if (nas.agents.isEmpty)
             Text(
-              'Not connected yet. Run the get.ride backup app in Docker on the NAS and give it a connection code'
+              'Not connected yet. Run the get.ride backup app in Docker on the Mac mini and give it a connection code'
               '${fullAdmin ? '' : ' (a full admin makes one)'}.',
               style: t.textTheme.bodySmall,
             ),
@@ -311,7 +311,7 @@ class _ConnectDialog extends StatefulWidget {
 }
 
 class _ConnectDialogState extends State<_ConnectDialog> {
-  final _label = TextEditingController(text: 'Office NAS');
+  final _label = TextEditingController(text: 'Office servers');
 
   @override
   void dispose() {
@@ -321,7 +321,7 @@ class _ConnectDialogState extends State<_ConnectDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Connect the NAS'),
+        title: const Text('Connect the Mac mini'),
         content: TextField(
           key: const ValueKey('office-nas-label'),
           controller: _label,

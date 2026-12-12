@@ -197,7 +197,7 @@ Deno.test("profile: the NAS first while it is on, left out while it is off", asy
   assertEquals(o.tiles.light, null, "the app's own map");
   // deno-lint-ignore no-explicit-any
   assertEquals(((await handleGeo(q("action=profile&role=rider&device=web"), "ip", offline.d)).body as any).profile.refused,
-    { light: "The office NAS is offline", dark: "The office NAS is offline" });
+    { light: "The office Mac minis are offline", dark: "The office Mac minis are offline" });
 
   const unused = deps(LINK, () => Promise.reject(new Error("x")));
   await handleGeo(q("action=profile&role=rider&device=android"), "ip", unused.d);

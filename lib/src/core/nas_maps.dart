@@ -443,7 +443,7 @@ class NasMapsServer {
     String? s(Object? v) => v is String && v.trim().isNotEmpty ? v.trim() : null;
     return NasMapsServer(
       id: '${json['id']}',
-      label: s(json['label']) ?? 'Office NAS',
+      label: s(json['label']) ?? 'Office servers',
       model: s(json['model']),
       appVersion: s(json['app_version']),
       lastSeenAt: DateTime.tryParse('${json['last_seen_at']}')?.toLocal(),

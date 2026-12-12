@@ -231,7 +231,7 @@ void main() {
         expect(tileOptionsFor('light', d), isNot(contains('nas')), reason: d);
       }
       expect(tileOptionsFor('satellite', 'web'), isNot(contains('nas')));
-      expect(mapProviderLabel('nas'), 'Office NAS (OpenStreetMap)');
+      expect(mapProviderLabel('nas'), 'Office servers (OpenStreetMap)');
       expect(keylessProviders, contains('nas'));
       expect(freeProviders, isNot(contains('nas')), reason: 'asked through the geo function, so it is tested');
     });
@@ -339,7 +339,7 @@ void main() {
     testWidgets('not connected yet', (tester) async {
       await _pump(tester, status: NasMapsStatus.fromJson({'settings': {}}));
       expect(_text(tester, 'nas-maps-headline'), 'Not connected');
-      expect(find.text('Connect the NAS'), findsOneWidget);
+      expect(find.text('Connect the Mac mini'), findsOneWidget);
       expect(_text(tester, 'nas-maps-saved'), 'Saved in 30 days: about USD 0.00');
     });
 

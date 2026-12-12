@@ -11,15 +11,15 @@ void main() {
     });
 
     test('no nickname, or another provider: the usual word', () {
-      expect(faceServerText('self_hosted', null), 'NAS');
-      expect(faceServerText('self_hosted', '   '), 'NAS');
+      expect(faceServerText('self_hosted', null), 'Mac mini');
+      expect(faceServerText('self_hosted', '   '), 'Mac mini');
       expect(faceServerText('aws', 'GET.eKYC'), 'AWS');
     });
 
     test('faceMatchText names the server that answered', () {
       expect(faceMatchText('match', 88.05, provider: 'self_hosted', server: 'GET.eKYC'), '88% match · GET.eKYC');
       expect(faceMatchText('error', null, provider: 'self_hosted', server: 'NAS'), "Couldn't check · NAS");
-      expect(faceMatchText('match', 88.05, provider: 'self_hosted'), '88% match · NAS');
+      expect(faceMatchText('match', 88.05, provider: 'self_hosted'), '88% match · Mac mini');
     });
   });
 

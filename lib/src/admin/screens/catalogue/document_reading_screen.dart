@@ -110,7 +110,7 @@ class _DocumentReadingScreenState extends ConsumerState<DocumentReadingScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Start the GET.ride reader on the ${kind == DocReaderId.nas ? 'NAS' : 'PC'} and enter this code. '
+              'Start the GET.ride reader on the ${kind == DocReaderId.nas ? 'Mac mini' : 'PC'} and enter this code. '
               'It works once, ${until == null ? 'for 10 minutes' : 'until $until'}. The reader only calls out to '
               'GET.ride, so no ports are opened on your network.',
               style: t.textTheme.bodySmall,
@@ -307,7 +307,7 @@ class _ConnectDialogState extends State<_ConnectDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(widget.kind == DocReaderId.nas ? 'Connect a NAS' : 'Connect a GPU reading PC'),
+        title: Text(widget.kind == DocReaderId.nas ? 'Connect a Mac mini' : 'Connect a GPU reading PC'),
         content: TextField(
           key: const ValueKey('doc-reader-label'),
           controller: _label,
@@ -464,18 +464,18 @@ class _NasCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.storage),
             const SizedBox(width: 8),
-            Expanded(child: Text('Office NAS', style: t.textTheme.titleMedium)),
+            Expanded(child: Text('Office servers', style: t.textTheme.titleMedium)),
             if (onConnect != null)
               TextButton(
                 key: const ValueKey('doc-reader-connect-nas'),
                 onPressed: onConnect,
-                child: Text(nas.isEmpty ? 'Connect a NAS' : 'Connect another'),
+                child: Text(nas.isEmpty ? 'Connect a Mac mini' : 'Connect another'),
               ),
           ]),
           const SizedBox(height: 4),
           if (nas.isEmpty)
             Text(
-              'No NAS connected yet. Run the GET.ride reader in Docker on the NAS and enter a connection code. '
+              'No Mac mini connected yet. Run the GET.ride reader in Docker on the Mac mini and enter a connection code. '
               'It reads plates and document numbers in the background.',
               style: t.textTheme.bodySmall,
             )
@@ -485,7 +485,7 @@ class _NasCard extends StatelessWidget {
                 key: const ValueKey('doc-reading-waiting'), style: t.textTheme.bodySmall),
           ],
           const Divider(height: 24),
-          Text('What the NAS reads', style: t.textTheme.titleSmall),
+          Text('What the Mac mini reads', style: t.textTheme.titleSmall),
           for (final job in NasJob.values)
             SwitchListTile(
               key: ValueKey('doc-reader-job-${job.name}'),
@@ -498,12 +498,12 @@ class _NasCard extends StatelessWidget {
           const SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text('Whole documents'),
-            subtitle: Text('Too heavy for a NAS: done by a GPU reading PC or the cloud reader.'),
+            subtitle: Text('Too heavy for a Mac mini: done by a GPU reading PC or the cloud reader.'),
             value: false,
             onChanged: null,
           ),
           const SizedBox(height: 8),
-          Text('Pass on when the NAS is less than ${cfg.passOnBelow}% sure', style: t.textTheme.titleSmall),
+          Text('Pass on when the Mac mini is less than ${cfg.passOnBelow}% sure', style: t.textTheme.titleSmall),
           Slider(
             key: const ValueKey('doc-reader-pass-on'),
             min: 50,

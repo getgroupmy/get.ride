@@ -258,7 +258,7 @@ final defaultApiProviders = <ApiProviderDef>[
   // The uptime monitor's alerts (0318, the uptime-check function): a bot made
   // with @BotFather (deploy/nas-backup/README.md, step 6).
   ApiProviderDef(id: 'telegram', name: 'Telegram', description: 'Telegram bot for alerts', category: 'Messaging', services: [
-    _svc('bot', 'Bot', 'Bot token from @BotFather (123456:ABC…), for the Office NAS uptime alerts'),
+    _svc('bot', 'Bot', 'Bot token from @BotFather (123456:ABC…), for the Office servers uptime alerts'),
   ]),
   // The face-compare function (0281): a selfie against the ID photo, as a
   // score for the admin reviewing a dispatch ID.
@@ -318,7 +318,7 @@ final defaultApiProviders = <ApiProviderDef>[
   ]),
   // Visitor stats on the office NAS (0321, deploy/nas-stats): the nas-stats
   // function reads today's numbers from Umami with it.
-  ApiProviderDef(id: 'umami', name: 'Umami', description: 'Visitor stats on the office NAS (deploy/nas-stats)', category: 'Analytics', services: [
+  ApiProviderDef(id: 'umami', name: 'Umami', description: 'Visitor stats on the office Mac minis (deploy/nas-stats)', category: 'Analytics', services: [
     _svc('api', 'Umami (view-only user)',
         "Reads today's visitor numbers. Save as the address, a space, then a view-only Umami user's name, a colon and its password: https://stats.getride.my getride:PASSWORD"),
   ]),

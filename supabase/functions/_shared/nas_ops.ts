@@ -92,7 +92,7 @@ export async function handleNasOps(input: unknown, key: string | null, deps: Nas
     return { status: 400, body: { error: "bad_request", hint: "Unknown action." } };
   }
   if (!key || key.length < 32) {
-    return { status: 401, body: { error: "NAS_KEY_INVALID", hint: "Send the NAS key in x-nas-key." } };
+    return { status: 401, body: { error: "NAS_KEY_INVALID", hint: "Send the Mac mini key in x-nas-key." } };
   }
 
   try {
@@ -153,7 +153,7 @@ export async function handleNasOps(input: unknown, key: string | null, deps: Nas
   } catch (e) {
     const word = errorWord(e);
     if (word === "NAS_KEY_INVALID") {
-      return { status: 401, body: { error: word, hint: "Connect the NAS again from Admin -> Settings -> Office NAS." } };
+      return { status: 401, body: { error: word, hint: "Connect the Mac mini again from Admin -> Settings -> Office servers." } };
     }
     if (word) return { status: 400, body: { error: word } };
     throw e;

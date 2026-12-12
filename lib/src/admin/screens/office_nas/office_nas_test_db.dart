@@ -138,7 +138,7 @@ class _OfficeNasTestDbTabState extends ConsumerState<OfficeNasTestDbTab> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Put this code in the test database runner\'s .env on the NAS (PAIR_CODE) and start it. It works once, '
+                'Put this code in the test database runner\'s .env on the Mac mini (PAIR_CODE) and start it. It works once, '
                 '${until == null ? 'for 10 minutes' : 'until $until'}. The runner only calls out to get.ride, so no '
                 'ports are opened on your network.',
                 style: t.textTheme.bodySmall,
@@ -279,7 +279,7 @@ class _OfficeNasTestDbTabState extends ConsumerState<OfficeNasTestDbTab> {
                       Text('Try migration from PR #', style: t.textTheme.titleMedium),
                       const SizedBox(height: 4),
                       Text(
-                        "The NAS takes the PR's new or changed files in supabase/migrations, applies them in order to a "
+                        "The Mac mini takes the PR's new or changed files in supabase/migrations, applies them in order to a "
                         "throw-away copy of last night's copy, runs them a second time (they must be re-runnable) and "
                         'reports here.',
                         style: t.textTheme.bodySmall,
@@ -387,7 +387,7 @@ class _ConnectDialog extends StatefulWidget {
 }
 
 class _ConnectDialogState extends State<_ConnectDialog> {
-  final _label = TextEditingController(text: 'Office NAS');
+  final _label = TextEditingController(text: 'Office servers');
 
   @override
   void dispose() {
@@ -456,7 +456,7 @@ class _RunnerCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               r == null
-                  ? 'Run the test database in Docker on the NAS (deploy/nas-testdb) and connect it with a code.'
+                  ? 'Run the test database in Docker on the Mac mini (deploy/nas-testdb) and connect it with a code.'
                   : [
                       if (!r.online && r.lastSeenAt != null) 'Last seen ${whenText(r.lastSeenAt, now)}',
                       ?r.model,

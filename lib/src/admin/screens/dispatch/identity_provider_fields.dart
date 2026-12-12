@@ -59,7 +59,7 @@ class _IdentityProviderFieldsState extends ConsumerState<IdentityProviderFields>
         s == null ? const SizedBox.shrink() : Padding(padding: const EdgeInsets.only(top: 4), child: Text(s, key: ValueKey(key), style: warn));
     final nasMissing = c.nasReader == false &&
         (orderHas(c.idReaders, 'nas'))
-        ? 'No NAS connected yet: connect it in Admin, Settings, Document reading. Until then it is skipped.'
+        ? 'No Mac mini connected yet: connect it in Admin, Settings, Document reading. Until then it is skipped.'
         : null;
     return Column(
       key: const ValueKey('identity-providers'),
@@ -118,7 +118,7 @@ class _IdentityProviderFieldsState extends ConsumerState<IdentityProviderFields>
         ),
         Text(
           'Reads the name, IC or passport number, birth date and expiry off the card, to check against the '
-          'profile: ${orderText(c.idReaders, idReaderWords)}. The NAS and Google Vision also read for the web and '
+          'profile: ${orderText(c.idReaders, idReaderWords)}. The Mac mini and Google Vision also read for the web and '
           'desktop, where the phone can\'t. Google Vision: first 1,000 reads a month free.',
           key: const ValueKey('id-read-help'),
           style: muted,

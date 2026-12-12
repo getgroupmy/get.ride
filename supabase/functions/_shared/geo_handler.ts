@@ -404,7 +404,7 @@ export async function handleGeo(params: URLSearchParams, ip: string, deps: GeoDe
     if (profileUsesNas(profile)) {
       nas = await (deps.nas?.(null) ?? Promise.resolve(null)).catch(() => null);
       for (const slot of ["light", "dark"] as const) {
-        if (profile.tiles[slot] === NAS && !nas?.tiles) why[slot] = nas?.online ? "The NAS map is off" : "The office NAS is offline";
+        if (profile.tiles[slot] === NAS && !nas?.tiles) why[slot] = nas?.online ? "The Mac mini map is off" : "The office Mac minis are offline";
       }
       profile = withNas(profile, nas);
     }
@@ -750,10 +750,10 @@ async function askNas(
 
   const link = await (deps.nas?.(point) ?? Promise.resolve(null)).catch(() => null);
   if (!link?.online) {
-    later(deps.count(NAS, kind, false, false, link ? "The office NAS is offline" : "No office NAS is connected"));
-    return bad("The office NAS is offline.", 503);
+    later(deps.count(NAS, kind, false, false, link ? "The office Mac minis are offline" : "No office Mac mini is connected"));
+    return bad("The office Mac minis are offline.", 503);
   }
-  if (!link[nasPart(kind)]) return bad("The office NAS is off here.", 403);
+  if (!link[nasPart(kind)]) return bad("The office Mac minis are off here.", 403);
 
   const started = Date.now();
   try {

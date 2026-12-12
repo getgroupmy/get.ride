@@ -147,7 +147,7 @@ class _OfficeNasUptimeState extends ConsumerState<OfficeNasUptime> {
             const SizedBox(height: 12),
             Text(
               'Down for ${cfg.failAfter} ${cfg.failAfter == 1 ? 'check' : 'checks in a row'}: alert. Back up: '
-              '"resolved". The monitor also runs on a cloud function, so a dead NAS is reported too.',
+              '"resolved". The monitor also runs on a cloud function, so a dead Mac mini is reported too.',
               key: const ValueKey('office-nas-uptime-note'),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
@@ -379,14 +379,14 @@ class _ChecksCard extends StatelessWidget {
           const NasCardTitle(Icons.tune, 'Checks'),
           NasStepper(
             label: 'Alert after',
-            hint: 'Failed checks in a row from the NAS or the cloud',
+            hint: 'Failed checks in a row from the Mac mini or the cloud',
             value: '${cfg.failAfter}',
             valueKey: const ValueKey('office-nas-fail-after'),
             onDown: canEdit && cfg.failAfter > 1 ? () => onChange(cfg.copyWith(failAfter: cfg.failAfter - 1)) : null,
             onUp: canEdit && cfg.failAfter < 10 ? () => onChange(cfg.copyWith(failAfter: cfg.failAfter + 1)) : null,
           ),
           NasStepper(
-            label: 'From the NAS every',
+            label: 'From the Mac mini every',
             value: min(cfg.nasEveryMinutes),
             valueKey: const ValueKey('office-nas-nas-every'),
             onDown: canEdit && cfg.nasEveryMinutes > 1
@@ -398,7 +398,7 @@ class _ChecksCard extends StatelessWidget {
           ),
           NasStepper(
             label: 'From the cloud every',
-            hint: 'Also covers the gateway phones, the NAS itself and last night\'s backup',
+            hint: 'Also covers the gateway phones, the Mac mini itself and last night\'s backup',
             value: min(cfg.cloudEveryMinutes),
             valueKey: const ValueKey('office-nas-cloud-every'),
             onDown: canEdit && cfg.cloudEveryMinutes > 1
@@ -587,7 +587,7 @@ class _TargetDialogState extends State<_TargetDialog> {
                 CheckboxListTile(
                   key: const ValueKey('office-nas-target-from-nas'),
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('From the office NAS'),
+                  title: const Text('From the office Mac minis'),
                   value: _fromNas,
                   onChanged: (v) => setState(() => _fromNas = v ?? true),
                 ),

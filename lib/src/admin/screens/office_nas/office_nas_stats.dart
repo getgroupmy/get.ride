@@ -1,7 +1,7 @@
 // Admin › Settings › Office NAS › Visitor stats (migration 0321,
 // deploy/nas-stats): today's visitors, install page views, top page and top
 // source on getride.my and qr.getride.my, read from Umami on the NAS by the
-// nas-stats function (key in API Keys › Umami). "NAS off" when it can't be
+// nas-stats function (key in API Keys › Umami). "Mac mini off" when it can't be
 // reached; nothing else depends on it.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -148,7 +148,7 @@ class _OfficeNasStatsTabState extends ConsumerState<OfficeNasStatsTab> {
                         key: const ValueKey('stats-on'),
                         contentPadding: EdgeInsets.zero,
                         title: const Text('Show the stats here'),
-                        subtitle: const Text('Off: this page stops asking the NAS.'),
+                        subtitle: const Text('Off: this page stops asking the Mac mini.'),
                         value: s.on,
                         onChanged: canEdit ? (on) => _save(s.copyWith(on: on)) : null,
                       ),
@@ -195,8 +195,8 @@ class _OfficeNasStatsTabState extends ConsumerState<OfficeNasStatsTab> {
               ),
               const SizedBox(height: 12),
               Text(
-                "Umami on the NAS for getride.my and qr.getride.my: no cookies, no personal data, no banner needed. If "
-                "the NAS is off, visits just aren't counted.",
+                "Umami on the Mac mini for getride.my and qr.getride.my: no cookies, no personal data, no banner needed. If "
+                "the Mac mini is off, visits just aren't counted.",
                 style: t.textTheme.bodySmall,
               ),
             ],

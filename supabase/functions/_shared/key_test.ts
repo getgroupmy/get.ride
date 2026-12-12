@@ -760,7 +760,7 @@ export function verdictOf(test: KeyTest, status: number, body: J, text: string):
       return { result: "ok", title: "Works", detail: `GET.sms takes the key, for the app "${body.name}".${use}` };
     }
     if (status === 530 || status === 502 || status === 503) {
-      return { result: "fail", title: "GET.sms isn't answering", detail: "Check the NAS is on and the server and its Cloudflare tunnel are running." };
+      return { result: "fail", title: "GET.sms isn't answering", detail: "Check the Mac mini is on and the server and its Cloudflare tunnel are running." };
     }
   }
   if (test.provider === "image") {
@@ -835,7 +835,7 @@ export function verdictOf(test: KeyTest, status: number, body: J, text: string):
       };
     }
     if (status === 530 || status === 502 || status === 503) {
-      return { result: "fail", title: "The server isn't answering", detail: "Check the NAS is on and both containers (face-server, cloudflared) are running." };
+      return { result: "fail", title: "The server isn't answering", detail: "Check the Mac mini is on and both containers (face-server, cloudflared) are running." };
     }
   }
   if (!okStatus) {

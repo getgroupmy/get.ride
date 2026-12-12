@@ -182,7 +182,7 @@ class NasReadingSection extends StatelessWidget {
       key: const ValueKey('doc-nas'),
       padding: const EdgeInsets.only(top: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Read by ${rows.first['reader_label'] ?? 'the office NAS'}', style: t.textTheme.titleSmall),
+        Text('Read by ${rows.first['reader_label'] ?? 'the office Mac minis'}', style: t.textTheme.titleSmall),
         for (final r in rows)
           Padding(
             padding: const EdgeInsets.only(top: 4),

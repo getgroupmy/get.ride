@@ -141,7 +141,7 @@ class TestDbRunner {
 
   factory TestDbRunner.fromJson(Map<String, dynamic> m) => TestDbRunner(
         id: '${m['id'] ?? ''}',
-        label: '${m['label'] ?? 'Office NAS'}',
+        label: '${m['label'] ?? 'Office servers'}',
         model: m['model'] as String?,
         appVersion: m['app_version'] as String?,
         lastSeenAt: DateTime.tryParse('${m['last_seen_at']}')?.toLocal(),

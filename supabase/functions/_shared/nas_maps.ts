@@ -82,7 +82,7 @@ export async function handleNasMaps(input: unknown, key: string | null, deps: Na
 
   if (action !== "heartbeat") return { status: 400, body: { error: "bad_request", hint: "Unknown action." } };
   if (!key || key.length < 32) {
-    return { status: 401, body: { error: "NAS_KEY_INVALID", hint: "Send the NAS key in x-nas-key." } };
+    return { status: 401, body: { error: "NAS_KEY_INVALID", hint: "Send the Mac mini key in x-nas-key." } };
   }
   const status = typeof body.status === "string" && STATUSES.has(body.status) ? body.status : "degraded";
   try {
@@ -101,7 +101,7 @@ export async function handleNasMaps(input: unknown, key: string | null, deps: Na
     if (errorWord(e) === "NAS_KEY_INVALID") {
       return {
         status: 401,
-        body: { error: "NAS_KEY_INVALID", hint: "Connect the NAS again from Admin -> Settings -> Office NAS -> Maps." },
+        body: { error: "NAS_KEY_INVALID", hint: "Connect the Mac mini again from Admin -> Settings -> Office servers -> Maps." },
       };
     }
     throw e;

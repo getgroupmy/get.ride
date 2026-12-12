@@ -16,7 +16,7 @@ class OfficeNasStatsRepository {
       NasStatsSettings.fromJson(await _db.rpc('admin_nas_stats_set', params: {'p': s.toJson()}));
 
   /// Today's numbers, or why there are none. Never throws: a function that
-  /// can't be reached reads as "NAS off".
+  /// can't be reached reads as "Mac mini off".
   Future<VisitorStats> today() async {
     try {
       final res = await _db.functions.invoke('nas-stats', body: const {});

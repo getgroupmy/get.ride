@@ -74,7 +74,7 @@ class _OfficeNasScreenState extends ConsumerState<OfficeNasScreen> {
       length: officeNasTabs.length,
       initialIndex: start < 0 ? 0 : start,
       child: AdminPage(
-        title: 'Office NAS',
+        title: 'Office servers',
         page: officeNasPage,
         actions: [if (nas != null) Padding(padding: const EdgeInsets.only(right: 12), child: NasOnlineChip(nas))],
         bottom: TabBar(

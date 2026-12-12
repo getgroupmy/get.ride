@@ -14,7 +14,7 @@ library;
 
 enum DocReaderId {
   phone('Driver\'s phone', 'Photo check and the fields, at upload. Free and instant.'),
-  nas('Office NAS', 'Plates and document numbers, read in the background.'),
+  nas('Office servers', 'Plates and document numbers, read in the background.'),
   gpu('GPU reading PC', 'Whole documents, read in-house.'),
   cloud('Cloud reader', 'Google Cloud Vision or the vision AI set in API Keys. Whole documents.'),
   getOcr('GET.ocr', 'Our own GET.ocr server reads the whole document. Needs its key in API Keys.');
@@ -183,7 +183,7 @@ class DocumentReadingConfig {
 List<DocReaderSlot> shownReaders(DocumentReadingConfig c, {required bool gpuConnected}) =>
     [for (final r in c.readers) if (r.id != DocReaderId.gpu || gpuConnected) r];
 
-/// "Documents go to: Driver's phone, then Office NAS, then Cloud reader."
+/// "Documents go to: Driver's phone, then Office servers, then Cloud reader."
 String readingSummary(List<DocReaderSlot> shown) {
   final on = [for (final r in shown) if (r.on) r.id.label];
   if (on.isEmpty) return 'Every reader is off: documents wait for a person.';

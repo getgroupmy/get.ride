@@ -113,7 +113,7 @@ String mapProviderLabel(String p, {String slot = '', String device = ''}) => swi
   'locationiq' => 'LocationIQ',
   'amazon' => 'Amazon Location (GrabMaps)',
   'amazon_js' => 'Amazon Location map (GrabMaps)',
-  'nas' => 'Office NAS (OpenStreetMap)',
+  'nas' => 'Office servers (OpenStreetMap)',
   'nominatim' => 'OpenStreetMap (Nominatim)',
   'osrm' => 'OpenStreetMap (OSRM)',
   'straight' => 'Straight line (no roads)',

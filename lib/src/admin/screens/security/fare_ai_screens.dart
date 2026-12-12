@@ -454,10 +454,10 @@ class _FareAiState extends ConsumerState<AdminFareAiScreen> {
               const SizedBox(height: 8),
               Text(
                 'Each step is asked only when the one before has no answer. Waze: live traffic, distance and tolls '
-                'from the GET.route pool on the office NAS. Google Maps: Google\'s recommended route and live time '
-                'from the Traffic Scraper on the office NAS (no toll prices). Each step has its own time (Time limits below). AI: the provider below. OSRM: road distance and '
-                'time without traffic, from the office NAS maps (or the OSRM server when the NAS is off). '
-                'Apple Maps: Apple\'s route and time from GET.route Apple Maps on the office NAS (Apple\'s official '
+                'from the GET.route pool on the office Mac minis. Google Maps: Google\'s recommended route and live time '
+                'from the Traffic Scraper on the office Mac minis (no toll prices). Each step has its own time (Time limits below). AI: the provider below. OSRM: road distance and '
+                'time without traffic, from the office Mac mini maps (or the OSRM server when the Mac mini is off). '
+                'Apple Maps: Apple\'s route and time from GET.route Apple Maps on the office Mac minis (Apple\'s official '
                 'Maps Server API, 25,000 calls a day, no toll prices); it has its own 1.5 seconds. The Waze / Google '
                 'Maps balance only swaps those two; Apple Maps keeps its place.',
                 style: t.textTheme.bodySmall,
@@ -633,7 +633,7 @@ class _FareAiState extends ConsumerState<AdminFareAiScreen> {
             const SizedBox(height: 4),
             Text(
               'Which one a fare asks first. The other is that fare\'s backup, in its own time (Time limits). '
-              'Waze answers about 368 lookups a minute (GET.route pool); Google Maps about 70 (one NAS).',
+              'Waze answers about 368 lookups a minute (GET.route pool); Google Maps about 70 (one Mac mini).',
               style: t.textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
@@ -706,7 +706,7 @@ class _FareAiState extends ConsumerState<AdminFareAiScreen> {
       Text(
         'A share of fares asks Apple Maps first, taken from Waze\'s part; Google Maps\' share stays as set above. '
         'Apple Maps answers through Apple\'s official Maps Server API: 25,000 calls a day for the team, and the '
-        'NAS server allows 20 a minute, so keep the share small when traffic is high.',
+        'Mac mini server allows 20 a minute, so keep the share small when traffic is high.',
         style: t.textTheme.bodySmall,
       ),
       const SizedBox(height: 12),
@@ -828,12 +828,12 @@ class _FareAiState extends ConsumerState<AdminFareAiScreen> {
               row('gmapSeconds', 'Google Maps', 'Every Google Maps server tried, together.', f.gmapSeconds,
                   (v) => set(f.copyWith(gmapSeconds: v))),
             if (c.uses('apple'))
-              row('appleSeconds', 'Apple Maps server', 'GET.route Apple Maps on the office NAS.', f.appleSeconds,
+              row('appleSeconds', 'Apple Maps server', 'GET.route Apple Maps on the office Mac minis.', f.appleSeconds,
                   (v) => set(f.copyWith(appleSeconds: v))),
             if (c.uses('ai'))
               row('aiSeconds', 'AI, each key', 'Each AI key tried, one after another.', f.aiSeconds, (v) => set(f.copyWith(aiSeconds: v))),
             if (c.uses('osrm'))
-              row('osrmSeconds', 'OSRM (office NAS)', 'Else the public OSRM server\'s answer is used.', f.osrmSeconds,
+              row('osrmSeconds', 'OSRM (office Mac minis)', 'Else the public OSRM server\'s answer is used.', f.osrmSeconds,
                   (v) => set(f.copyWith(osrmSeconds: v))),
             row('appWaitSeconds', 'Rider app waits in all',
                 '"Calculating fare". Past it the app prices the plain route on the phone.', f.appWaitSeconds,
@@ -899,12 +899,12 @@ class _FareAiState extends ConsumerState<AdminFareAiScreen> {
     final t = Theme.of(context);
     final servers = kind.of(c);
     final what = switch (kind) {
-      _ServerKind.gmap => 'Each Traffic Scraper container on the office NAS (getgroupmy/get.route.backup) is one '
+      _ServerKind.gmap => 'Each Traffic Scraper container on the office Mac minis (getgroupmy/get.route.backup) is one '
           'server. It reads Google Maps\' recommended route and live time; it is asked with the time Waze leaves.',
-      _ServerKind.apple => 'Each GET.route Apple Maps container on the office NAS (getgroupmy/get.route.apple) is '
+      _ServerKind.apple => 'Each GET.route Apple Maps container on the office Mac minis (getgroupmy/get.route.apple) is '
           'one server. It asks Apple\'s official Maps Server API (25,000 calls a day for the team); when the day\'s '
           'calls are used up the server rests until Apple\'s quota resets.',
-      _ServerKind.waze => 'Each GET.route container on the office NAS is one server.',
+      _ServerKind.waze => 'Each GET.route container on the office Mac minis is one server.',
     };
     return [
       const SizedBox(height: 16),
