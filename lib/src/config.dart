@@ -44,10 +44,11 @@ class AppConfig {
   static const storeBuild = bool.fromEnvironment('STORE_BUILD');
 
   /// Leave out the "coming soon" services and menu rows, without the rest of
-  /// [storeBuild] (`--dart-define=HIDE_COMING_SOON=true` in android-release.yml):
-  /// the Play build then matches the App Store look — only the services that
-  /// work are shown — while keeping the App Release and install screens that a
-  /// store build drops. iOS already hides them through [storeBuild].
+  /// [storeBuild] (`--dart-define=HIDE_COMING_SOON=true` in android-release.yml
+  /// and deploy-web.yml): the Play build and the website then match the App
+  /// Store look — only the services that work are shown — while keeping the
+  /// App Release and install screens that a store build drops. iOS already
+  /// hides them through [storeBuild].
   static const hideComingSoon = bool.fromEnvironment('HIDE_COMING_SOON');
 
   /// The version compiled in, used only until the platform's own is read
