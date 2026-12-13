@@ -2243,6 +2243,7 @@ class _PersonRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final p = person;
+    final notMoved = godViewNotMovedSince(p, now);
     return Material(
       color: selected ? t.colorScheme.secondaryContainer.withValues(alpha: 0.5) : Colors.transparent,
       child: InkWell(
@@ -2265,6 +2266,15 @@ class _PersonRow extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, color: t.colorScheme.onSurfaceVariant),
                   ),
+                  // On its own line, so it never squeezes the name and car.
+                  if (notMoved != null)
+                    Text(
+                      notMoved,
+                      key: ValueKey('god-view-row-not-moved-${p.id}'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 11, color: t.colorScheme.onSurfaceVariant),
+                    ),
                 ]),
               ),
               const SizedBox(width: 8),
@@ -2272,7 +2282,7 @@ class _PersonRow extends StatelessWidget {
                 _StatusPill(status: p.status),
                 const SizedBox(height: 2),
                 Text(
-                  godViewNotMovedSince(p, now) ?? godViewAge(p.updatedAt, now),
+                  godViewAge(p.updatedAt, now),
                   style: TextStyle(fontSize: 11, color: t.colorScheme.onSurfaceVariant),
                 ),
               ]),

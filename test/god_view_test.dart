@@ -907,6 +907,13 @@ void main() {
         expect(since, startsWith('Not moved since '));
         expect(find.descendant(of: find.byKey(const ValueKey('god-view-row-u6')), matching: find.text(since)),
             findsOneWidget);
+        // Its own line under the name and car, not squeezed beside them.
+        final line = tester.getRect(find.byKey(const ValueKey('god-view-row-not-moved-u6')));
+        final name = tester.getRect(find.descendant(
+            of: find.byKey(const ValueKey('god-view-row-u6')),
+            matching: find.text(_people.firstWhere((p) => p.id == 'u6').displayName)));
+        expect(line.top, greaterThan(name.bottom));
+        expect(line.left, name.left);
         await _openDetails(tester, 'u6');
         expect(find.byKey(const ValueKey('god-view-not-moved')), findsOneWidget);
         expect(find.byKey(const ValueKey('god-view-ping')), findsOneWidget);
