@@ -4,7 +4,8 @@
 --   * the resolver: the most specific region that says something decides
 --     (country on, state inherit, city off); an explicit Off beats a list
 --     above; a list from before switches offers only those; an unknown
---     place or service, and Service hours rules, are allowed (null);
+--     place or service are allowed (null); Service hours rules are
+--     checked since 0524 (supabase/tests/server_service_hours_0524.sql);
 --   * the check: off lets everything through, record keeps a log row and
 --     lets it through, refuse raises SERVICE_NOT_OFFERED_HERE with the
 --     reason (bookings for later too);
@@ -158,8 +159,8 @@ select pg_temp.check(public.service_offered_at('Premium 302', 'Nowhere 302', '',
 select pg_temp.check(public.service_offered_at('Nothing 302', 'Switchland 302', '', '', '') is null, 'an unknown service: null');
 select pg_temp.check(public.service_offered_at('', 'Switchland 302', '', '', '') is null, 'no service: null');
 select pg_temp.check(public.service_offered_at('hail:meter', 'Switchland 302', '', '', '') is null, 'street hail: null');
-select pg_temp.check(public.service_offered_at('Ride 302', 'Hourland 302', '', '', '') is null,
-  'a Service hours rule around: the app decides by the clock');
+select pg_temp.check(public.service_offered_at('Ride 302', 'Hourland 302', '', '', '') = false,
+  'a Service hours rule with no id counts for nothing (as the app): the switch decides (0524)');
 select pg_temp.check(public.service_offered_at('00000000-0000-0000-0000-000000030212', 'Switchland 302', 'Midstate 302',
                                                'Offtown 302', '') = false, 'a service by its id');
 -- One region at a time, as the app's resolver.
