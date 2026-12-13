@@ -107,7 +107,8 @@ jobs:
           # (lib/src/core/web_build.dart).
           flutter build web --release --no-web-resources-cdn \
             --dart-define-from-file="$RUNNER_TEMP/map-defines.json" \
-            --dart-define=WEB_BUILD_ID="$GITHUB_SHA"
+            --dart-define=WEB_BUILD_ID="$GITHUB_SHA" \
+            --dart-define=HIDE_COMING_SOON=true
           printf '{"build":"%s"}\n' "$GITHUB_SHA" > build/web/build.json
           # Each deploy loads its scripts under its own URL (?v=<commit>), so
           # a browser that cached an earlier deploy's flutter_bootstrap.js or

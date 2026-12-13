@@ -495,6 +495,12 @@ void main() {
           reason: 'the store review account');
     });
 
+    test('the website and the Play build hide coming soon like the App Store', () {
+      for (final f in ['.github/workflows/deploy-web.yml', '.github/workflows/android-release.yml']) {
+        expect(File(f).readAsStringSync(), contains('--dart-define=HIDE_COMING_SOON=true'), reason: f);
+      }
+    });
+
     test('the iPhone store build only', () {
       expect(iosStoreBuild(storeBuild: true, platform: TargetPlatform.iOS, web: false), isTrue);
       expect(iosStoreBuild(storeBuild: true, platform: TargetPlatform.android, web: false), isFalse);
