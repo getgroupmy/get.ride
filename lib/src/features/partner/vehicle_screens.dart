@@ -9,6 +9,7 @@ import '../../admin/screens/people/people_data.dart';
 import '../../admin/screens/people/people_logic.dart';
 import '../../admin/screens/people/people_widgets.dart';
 import '../../core/partner_onboarding.dart';
+import '../../core/date_order.dart' show isoDate;
 import '../../core/partner_registration.dart';
 import '../../core/saved_drafts.dart';
 import '../../core/vehicle_onboarding.dart';
@@ -26,6 +27,7 @@ import '../../widgets/loading_skeleton.dart';
 import '../../widgets/back_or_go_button.dart';
 import '../../widgets/side_menu_host.dart';
 import '../../widgets/page_style_host.dart';
+import 'grant_capture.dart';
 import 'vehicle_service_parts.dart';
 
 typedef _Entries = List<({String id, Map<String, dynamic> values})>;
@@ -263,6 +265,15 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
 
   final _plate = TextEditingController();
   String? _plateError;
+
+  /// The grant added on the first step (grant_capture.dart), before the
+  /// vehicle is made from it; [_grantStage] while it is stored and read.
+  GrantCapture? _grant;
+  String? _grantStage;
+
+  /// Make and model typed only when the grant had none to read.
+  final _make = TextEditingController();
+  final _model = TextEditingController();
   final _year = TextEditingController();
   final _color = TextEditingController();
   final _ownerName = TextEditingController();
@@ -298,7 +309,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
   @override
   void dispose() {
     _saver.dispose();
-    for (final c in [_plate, _year, _color, _ownerName, _ownerPhone, _ownerIc]) {
+    for (final c in [_plate, _make, _model, _year, _color, _ownerName, _ownerPhone, _ownerIc]) {
       c.dispose();
     }
     super.dispose();
@@ -420,19 +431,103 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
 
   // ---- Steps -----------------------------------------------------------------
 
+  /// "Add your vehicle grant": stored and read, the same as sign-up.
+  Future<GrantCapture?> _captureGrant() async {
+    final ctx = _ctx;
+    if (ctx == null || _busy || _grantStage != null) return null;
+    final g = await captureVehicleGrant(context, ref, partnerId: ctx.partnerId, onStage: (stage) {
+      if (mounted) setState(() => _grantStage = stage);
+    });
+    if (mounted && _grantStage != null) setState(() => _grantStage = null);
+    return g;
+  }
+
+  /// The first step: the grant, its plate read off it (typed only when it
+  /// could not be read).
+  Future<void> _addGrant() async {
+    final g = await _captureGrant();
+    if (g == null || !mounted) return;
+    setState(() {
+      _grant = g;
+      _plate.text = normalizePlate(g.read.plate ?? '');
+      _plateError = null;
+    });
+  }
+
+  /// What the grant gives the vehicle record: make & model (which the
+  /// partner can't change), year, colour and the rest, and the service the
+  /// make & model has in Vehicle Make & Model.
+  Map<String, dynamic> _grantPatch(GrantCapture g) {
+    final r = g.read;
+    String? up(Object? v) {
+      final t = '${v ?? ''}'.trim();
+      return t.isEmpty ? null : t.toUpperCase();
+    }
+
+    final make = up(r.make), model = up(r.model);
+    final row = make == null || model == null ? null : matchMakeModel(_catalogue, make, model);
+    final year = r.year ?? r.registrationDate?.year;
+    return {
+      'grant_front_url': g.front,
+      'grant_back_url': g.back.isEmpty ? null : g.back,
+      if (make != null && model != null) ...{
+        'make': make,
+        'model': model,
+        'vehicle_type': up(row?['vehicle_type']) == null ? null : '${row!['vehicle_type']}'.trim(),
+        'service_id': '${row?['service_id'] ?? ''}'.trim().isEmpty ? null : '${row!['service_id']}'.trim(),
+      },
+      if (year != null) 'year': '$year',
+      if (up(r.colour) != null) 'color': up(r.colour),
+      if (up(r.engineNo) != null) 'engine_number': up(r.engineNo),
+      if (up(r.chassisNo) != null) 'vin': up(r.chassisNo),
+      if (r.registrationDate != null) 'registration_date': isoDate(r.registrationDate!),
+      if (r.engineCc != null) 'engine_cc': r.engineCc,
+      if (up(r.ownerName) != null) 'grant_owner_name': up(r.ownerName),
+      if (up(r.ownerId) != null) 'grant_owner_id': '${r.ownerId}'.trim(),
+    };
+  }
+
   Future<void> _savePlate() async {
+    final g = _grant;
+    if (g == null) return showError(context, 'Add your vehicle grant first.');
     final plate = normalizePlate(_plate.text);
     setState(() => _plateError = plate.isEmpty ? 'Enter the plate number' : null);
     if (plate.isEmpty) return;
-    await _save(() => _repo.startWithPlate(plate, _ctx!.partner));
+    // Make & model next, read from the grant, for its service.
+    await _save(() async {
+      final v = await _repo.startWithPlate(plate, _ctx!.partner);
+      return _repo.patch(v, _grantPatch(g));
+    }, stayOn: VehicleStep.makeModel);
+    if (mounted && _v != null) setState(() => _grant = null);
   }
 
+  /// A vehicle started before the grant came first: its grant now, for
+  /// the same plate.
+  Future<void> _addGrantToVehicle() async {
+    final g = await _captureGrant();
+    if (g == null || !mounted) return;
+    final read = normalizePlate(g.read.plate ?? '');
+    final plate = normalizePlate('${_v?['plate'] ?? ''}');
+    if (read.isNotEmpty && read != plate) {
+      return showError(context, 'This grant is for $read, not $plate. Add the grant for $plate.');
+    }
+    await _save(() => _repo.patch(_v!, _grantPatch(g)), stayOn: VehicleStep.makeModel);
+  }
+
+  bool get _hasGrant => '${_v?['grant_front_url'] ?? ''}'.trim().isNotEmpty;
+
   Future<void> _saveMakeModel() async {
-    final m = _makeModel;
-    if (m == null || m.make.isEmpty) return showError(context, 'Please select the make and model.');
+    // From the grant; typed (as on it) only when it couldn't be read.
+    final typed = _makeModel == null;
+    final make = typed ? _make.text.trim().toUpperCase() : _makeModel!.make;
+    final model = typed ? _model.text.trim().toUpperCase() : _makeModel!.model;
+    if (make.isEmpty || model.isEmpty) {
+      return showError(context, _hasGrant ? 'Enter the make and model as they are on your grant.' : 'Add your vehicle grant first.');
+    }
+    final row = typed ? matchMakeModel(_catalogue, make, model) : null;
     // Its service: the make & model's, else the driver's choice (0249).
     final service = vehicleServiceChoice(
-      mapped: _mapped,
+      mapped: typed ? makeModelService(_catalogue, make, model) : _mapped,
       chosen: _serviceId,
       canChoose: (ref.read(vehicleServiceOptionsProvider).value ?? const []).isNotEmpty,
     );
@@ -441,9 +536,11 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       return showError(context, service.problem!);
     }
     await _save(() => _repo.patch(_v!, {
-          'make': m.make,
-          'model': m.model,
-          'vehicle_type': m.vehicleType.isEmpty ? null : m.vehicleType,
+          if (typed) ...{
+            'make': make,
+            'model': model,
+            'vehicle_type': '${row?['vehicle_type'] ?? ''}'.trim().isEmpty ? null : '${row!['vehicle_type']}'.trim(),
+          },
           'service_id': service.serviceId,
         }));
   }
@@ -473,7 +570,10 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
   void _chooseOwn(bool own) {
     setState(() {
       _ownVehicle = own;
-      final d = own ? ownOwnerDetails(_ctx?.partner, _ctx?.profile) : (name: '', phone: '', ic: '');
+      // Someone else's: the registered owner on the grant, to check.
+      final d = own
+          ? ownOwnerDetails(_ctx?.partner, _ctx?.profile)
+          : (name: '${_v?['grant_owner_name'] ?? ''}'.trim(), phone: '', ic: '${_v?['grant_owner_id'] ?? ''}'.trim());
       _ownerName.text = d.name;
       _ownerPhone.text = d.phone;
       _ownerIc.text = d.ic;
@@ -646,6 +746,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     List<TextInputFormatter>? formatters,
     TextInputAction action = TextInputAction.next,
     ValueChanged<String>? onSubmitted,
+    ValueChanged<String>? onChanged,
   }) =>
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
@@ -655,55 +756,15 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
           keyboardType: keyboard,
           textInputAction: action,
           onSubmitted: onSubmitted,
+          onChanged: onChanged,
           inputFormatters: formatters,
           decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
         ),
       );
 
   Widget _stepBody(VehicleStep step) => switch (step) {
-        VehicleStep.plate => _section(
-            title: "What's the plate number?",
-            subtitle: 'If you started registering this vehicle before, you will carry on where you stopped.',
-            children: [
-              TextField(
-                controller: _plate,
-                enabled: !_busy,
-                textCapitalization: TextCapitalization.characters,
-                textInputAction: TextInputAction.done,
-                decoration: InputDecoration(
-                  labelText: 'Plate number',
-                  border: const OutlineInputBorder(),
-                  errorText: _plateError,
-                ),
-                onChanged: (_) {
-                  if (_plateError != null) setState(() => _plateError = null);
-                },
-                onSubmitted: (_) => _savePlate(),
-              ),
-              const SizedBox(height: 16),
-              _continue(_savePlate, label: 'Continue'),
-            ],
-          ),
-        VehicleStep.makeModel => _section(
-            title: 'Make and model',
-            subtitle: 'Choose your vehicle from the list.',
-            children: [
-              MakeModelField(value: _makeModel, enabled: !_busy, onChanged: (m) => setState(() => _makeModel = m)),
-              if (_makeModel != null)
-                VehicleServiceField(
-                  key: const ValueKey('vehicle-service'),
-                  mapped: _mapped,
-                  value: _serviceId,
-                  enabled: !_busy,
-                  errorText: _serviceError,
-                  onChanged: (v) => setState(() {
-                    _serviceId = v;
-                    _serviceError = null;
-                  }),
-                ),
-              _continue(_saveMakeModel),
-            ],
-          ),
+        VehicleStep.plate => _grantStep(),
+        VehicleStep.makeModel => _makeModelStep(),
         VehicleStep.yearColor => _section(
             title: 'Year and colour',
             subtitle: 'As shown on the registration card.',
@@ -721,6 +782,134 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
         VehicleStep.documents => _documentsStep(),
         VehicleStep.done => _doneStep(),
       };
+
+  /// "Add your vehicle grant" (busy while stored and read).
+  Widget _grantButton(Future<void> Function() onPressed, {String label = 'Add your vehicle grant'}) {
+    final stage = _grantStage;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      BusyButton.filled(
+        key: const ValueKey('vehicle-grant-add'),
+        icon: const Icon(Icons.document_scanner_outlined),
+        onPressed: _busy || stage != null ? null : onPressed,
+        child: Text(switch (stage) {
+          'front' => 'Adding page 1…',
+          'back' => 'Adding page 2…',
+          'reading' => 'Reading your grant…',
+          _ => label,
+        }),
+      ),
+      if (stage != null) ...[const SizedBox(height: 12), const LinearProgressIndicator()],
+    ]);
+  }
+
+  Widget _grantStep() {
+    final t = Theme.of(context);
+    final g = _grant;
+    if (g == null) {
+      return _section(
+        title: 'Add your vehicle grant',
+        subtitle: 'The vehicle grant (geran kenderaan) or MyJPJ e-VOC. We read the plate, make and model, year and '
+            'owner from it. If you started registering this vehicle before, you will carry on where you stopped.',
+        children: [
+          _grantButton(_addGrant),
+          const SizedBox(height: 8),
+          Text('Take a photo of each page (up to 2) or upload the PDF, in good light so every line can be read.',
+              style: t.textTheme.bodySmall),
+        ],
+      );
+    }
+    final readPlate = normalizePlate(g.read.plate ?? '').isNotEmpty;
+    return _section(
+      title: readPlate ? 'Is this your plate?' : "We couldn't read the plate",
+      subtitle: readPlate
+          ? 'Read from your vehicle grant. The make and model come from it too.'
+          : 'Type the plate number as it is on your grant, or add a clearer photo.',
+      children: [
+        TextField(
+          key: const ValueKey('vehicle-grant-plate'),
+          controller: _plate,
+          // As on the grant: only typed when it couldn't be read.
+          readOnly: readPlate,
+          enabled: !_busy,
+          textCapitalization: TextCapitalization.characters,
+          textInputAction: TextInputAction.done,
+          decoration: InputDecoration(
+            labelText: 'Plate number',
+            border: const OutlineInputBorder(),
+            errorText: _plateError,
+            helperText: readPlate ? 'From your vehicle grant' : null,
+          ),
+          onChanged: (_) {
+            if (_plateError != null) setState(() => _plateError = null);
+          },
+          onSubmitted: (_) => _savePlate(),
+        ),
+        const SizedBox(height: 16),
+        _continue(_savePlate, label: 'Continue'),
+        const SizedBox(height: 8),
+        TextButton(
+          key: const ValueKey('vehicle-grant-again'),
+          onPressed: _busy || _grantStage != null ? null : _addGrant,
+          child: const Text('Add the grant again'),
+        ),
+      ],
+    );
+  }
+
+  /// Make and model as on the grant: shown, not chosen. Typed (as on it)
+  /// only when it had none to read; a vehicle started before the grant
+  /// came first adds it here.
+  Widget _makeModelStep() {
+    final t = Theme.of(context);
+    final m = _makeModel;
+    if (m == null && !_hasGrant) {
+      return _section(
+        title: 'Make and model',
+        subtitle: 'They come from your vehicle grant. Add it to carry on.',
+        children: [_grantButton(_addGrantToVehicle)],
+      );
+    }
+    final typedMapped = m == null ? makeModelService(_catalogue, _make.text, _model.text) : '';
+    final showService = m != null || (_make.text.trim().isNotEmpty && _model.text.trim().isNotEmpty);
+    return _section(
+      title: 'Make and model',
+      subtitle: m != null
+          ? (_hasGrant ? 'As on your vehicle grant.' : 'As registered for this vehicle.')
+          : "We couldn't read them from your grant. Type them as they are on it.",
+      children: [
+        if (m != null)
+          Card(
+            key: const ValueKey('vehicle-make-model'),
+            child: ListTile(
+              leading: const Icon(Icons.directions_car_outlined),
+              title: Text('${m.make} ${m.model}'.trim(), style: t.textTheme.titleMedium),
+              subtitle: Text(_hasGrant ? 'From your vehicle grant' : 'Add your grant to confirm it'),
+            ),
+          )
+        else ...[
+          _field(_make, 'Make', onChanged: (_) => setState(() {})),
+          _field(_model, 'Model', action: TextInputAction.done, onChanged: (_) => setState(() {})),
+        ],
+        if (showService)
+          VehicleServiceField(
+            key: const ValueKey('vehicle-service'),
+            mapped: m != null ? _mapped : typedMapped,
+            value: _serviceId,
+            enabled: !_busy,
+            errorText: _serviceError,
+            onChanged: (v) => setState(() {
+              _serviceId = v;
+              _serviceError = null;
+            }),
+          ),
+        _continue(_saveMakeModel),
+        if (!_hasGrant) ...[
+          const SizedBox(height: 8),
+          _grantButton(_addGrantToVehicle),
+        ],
+      ],
+    );
+  }
 
   Widget _photosStep() {
     final v = _v!;

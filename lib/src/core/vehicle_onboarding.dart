@@ -8,7 +8,7 @@
 import '../admin/screens/people/people_logic.dart';
 
 enum VehicleStep {
-  plate('plate', 'Plate'),
+  plate('plate', 'Grant'),
   makeModel('make-model', 'Make & model'),
   yearColor('year-color', 'Year & colour'),
   photos('photos', 'Photos'),

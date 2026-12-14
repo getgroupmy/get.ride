@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../admin/screens/meterapp/pick_image.dart' show PickedImage, PhotoSource, offersCamera;
+import '../../admin/screens/meterapp/pick_image.dart' show PickedImage;
 import '../../admin/screens/people/doc_pdf.dart';
 import '../../admin/screens/people/people_data.dart';
 import '../../admin/screens/people/people_logic.dart';
@@ -27,10 +27,10 @@ import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/date_boxes.dart';
-import '../../widgets/doc_camera.dart';
 import '../../widgets/live_selfie_gate.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/search_select.dart';
+import 'grant_capture.dart';
 import 'registration_parts.dart';
 import 'vehicle_service_parts.dart';
 
@@ -1129,14 +1129,10 @@ class VehicleRegistrationStep extends ConsumerStatefulWidget {
   ConsumerState<VehicleRegistrationStep> createState() => _VehicleRegistrationStepState();
 }
 
-/// Where the vehicle grant comes from.
-enum _GrantSource { camera, gallery, file, pdf }
-
 class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationStep> {
   late Map<String, dynamic>? _v = widget.vehicle;
   late _VehiclePhase _phase = _v == null ? _VehiclePhase.grant : _VehiclePhase.finish;
   String? _grantFront = '', _grantBack = '';
-  final Map<String, Uint8List> _bytes = {};
   String? _uploading;
   bool _reading = false;
   bool _checkingPlate = false;
@@ -1233,170 +1229,22 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
   ServiceArea get _area => ServiceArea.fromRow(_s.partner);
   List<String> get _services => vehicleServicesOf(parseStringList(_s.partner['partner_types']), widget.host.typeValues);
 
-  /// The one "Add your vehicle grant" button: a photo (taken or chosen,
-  /// then an optional second page) or a PDF (its first two pages), then the
-  /// grant is read with the readers Admin › Settings › Document reading sets.
+  /// The one "Add your vehicle grant" button (grant_capture.dart): a photo
+  /// or a PDF, stored and read, then shown to check.
   Future<void> _addGrant() async {
-    final source = await _chooseGrantSource(pdf: true);
-    if (source == null || !mounted) return;
-    // A fresh grant replaces any page added before.
-    setState(() => _grantBack = '');
-    _bytes.remove('back');
-    if (source == _GrantSource.pdf) {
-      final pages = await _pickGrantPdf();
-      if (pages.isEmpty || !mounted) return;
-      if (!await _storeGrant('front', pages[0], 'grant-page-1.png')) return;
-      if (pages.length > 1 && !await _storeGrant('back', pages[1], 'grant-page-2.png')) return;
-    } else {
-      final first = await _pickGrantPhoto(source);
-      if (first == null || !mounted) return;
-      if (!await _storeGrant('front', first.bytes, first.name)) return;
+    final g = await captureVehicleGrant(context, ref, partnerId: _s.partnerId, onStage: (stage) {
       if (!mounted) return;
-      if (await _askSecondPage() && mounted) {
-        final next = await _chooseGrantSource(pdf: false);
-        final second = next == null || !mounted ? null : await _pickGrantPhoto(next, page: 2);
-        if (second != null && mounted) await _storeGrant('back', second.bytes, second.name);
-      }
-    }
-    if (mounted && _t(_grantFront).isNotEmpty) await _readGrant();
-  }
-
-  /// Take a photo / Choose from gallery (or Choose a photo off a phone) and,
-  /// with [pdf], Upload a PDF. Null when dismissed.
-  Future<_GrantSource?> _chooseGrantSource({required bool pdf}) {
-    final phone = offersCamera();
-    return showAppSheet<_GrantSource>(
-      id: 'partner.grant-source',
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-            child: Text(pdf ? 'Add your vehicle grant' : 'Add page 2', style: Theme.of(ctx).textTheme.titleMedium),
-          ),
-          if (phone) ...[
-            ListTile(
-              key: const ValueKey('grant-source-camera'),
-              leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text('Take a photo'),
-              onTap: () => Navigator.pop(ctx, _GrantSource.camera),
-            ),
-            ListTile(
-              key: const ValueKey('grant-source-gallery'),
-              leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Choose from gallery'),
-              onTap: () => Navigator.pop(ctx, _GrantSource.gallery),
-            ),
-          ] else
-            ListTile(
-              key: const ValueKey('grant-source-file'),
-              leading: const Icon(Icons.image_outlined),
-              title: const Text('Choose a photo'),
-              onTap: () => Navigator.pop(ctx, _GrantSource.file),
-            ),
-          if (pdf)
-            ListTile(
-              key: const ValueKey('grant-source-pdf'),
-              leading: const Icon(Icons.picture_as_pdf_outlined),
-              title: const Text('Upload a PDF'),
-              subtitle: const Text('e.g. MyJPJ e-VOC'),
-              onTap: () => Navigator.pop(ctx, _GrantSource.pdf),
-            ),
-          const SizedBox(height: 8),
-        ]),
-      ),
-    );
-  }
-
-  /// The camera is GET.ocr's capture screen for a vehicle registration on a
-  /// phone (a frame for the paper, the shutter once it is sharp and in the
-  /// frame), the document camera elsewhere.
-  Future<PickedPeopleFile?> _pickGrantPhoto(_GrantSource source, {int page = 1}) => switch (source) {
-        _GrantSource.camera =>
-          ref.read(docCameraProvider)(context, 'Vehicle grant · page $page', expect: 'vehicle_registration'),
-        _GrantSource.gallery => ref.read(docPhotoFromSourceProvider)(PhotoSource.gallery),
-        _ => ref.read(docPhotoPickerProvider)(context),
-      };
-
-  /// A PDF's first two pages as images (the raw PDF is never stored).
-  Future<List<Uint8List>> _pickGrantPdf() async {
-    final tools = ref.read(docPdfToolsProvider);
-    try {
-      final file = await tools.pick();
-      if (file == null) return const [];
-      final problem = docPdfProblem(file.name, file.bytes.length);
-      if (problem != null) {
-        if (mounted) await showNotice(context, message: problem);
-        return const [];
-      }
-      final pages = await tools.pagesPng(file.bytes, max: 2);
-      if (pages.isEmpty && mounted) {
-        await showNotice(context, message: "That PDF couldn't be opened. Take a photo of it instead.");
-      }
-      return pages;
-    } catch (e) {
-      if (mounted) await showErrorNotice(context, e);
-      return const [];
-    }
-  }
-
-  /// Whether the grant has a back or second page to add.
-  Future<bool> _askSecondPage() async =>
-      await showAppDialog<bool>(
-        id: 'partner.second-page',
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Add page 2?'),
-          content: const Text('If your grant has a back or a second page, add it too so every detail can be read.'),
-          actions: [
-            TextButton(
-              key: const ValueKey('grant-page2-skip'),
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('No, read it'),
-            ),
-            FilledButton(
-              key: const ValueKey('grant-page2-add'),
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Add page 2'),
-            ),
-          ],
-        ),
-      ) ??
-      false;
-
-  Future<bool> _storeGrant(String side, Uint8List bytes, String name) async {
-    setState(() => _uploading = side);
-    try {
-      final repo = ref.read(partnerOnboardingRepositoryProvider);
-      final url = await repo.uploadPartnerFile(_s.partnerId, 'vehicle-grant', side, bytes, name);
-      _bytes[side] = bytes;
-      if (!mounted) return false;
-      setState(() => side == 'front' ? _grantFront = url : _grantBack = url);
-      return true;
-    } catch (e) {
-      if (mounted) await showErrorNotice(context, e);
-      return false;
-    } finally {
-      if (mounted) setState(() => _uploading = null);
-    }
-  }
-
-  Future<void> _readGrant() async {
-    setState(() => _reading = true);
-    final reader = ref.read(documentTextReaderProvider);
-    var text = '';
-    for (final (side, url) in [('front', _grantFront), ('back', _grantBack)]) {
-      if (_t(url).isEmpty) continue;
-      try {
-        final got = await reader(_bytes[side] ?? Uint8List(0), fileUrl: url);
-        if (got != null) text = '$text\n$got';
-      } catch (_) {}
-    }
-    final r = readVehicleGrantText(text);
-    if (!mounted) return;
+      setState(() {
+        _uploading = stage == 'front' || stage == 'back' ? stage : null;
+        _reading = stage == 'reading';
+      });
+    });
+    if (g == null || !mounted) return;
+    final r = g.read;
     setState(() {
-      _reading = false;
+      // A fresh grant replaces any page added before.
+      _grantFront = g.front;
+      _grantBack = g.back;
       _read = !r.isEmpty;
       _phase = _VehiclePhase.details;
       void put(TextEditingController c, Object? v) {
