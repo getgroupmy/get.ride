@@ -20,6 +20,8 @@ class EkycConfig {
     this.allowGallery = false,
     this.spoofAutoApprove = true,
     this.selfieChecks = true,
+    this.newPhoneAutoApprove = true,
+    this.newPhoneMinScore = 80,
     this.serverKey,
     this.webhookKey,
   });
@@ -39,6 +41,11 @@ class EkycConfig {
       allowGallery: b('allowGallery'),
       spoofAutoApprove: m['spoofAutoApprove'] != false,
       selfieChecks: m['selfieChecks'] != false,
+      newPhoneAutoApprove: m['newPhoneAutoApprove'] != false,
+      newPhoneMinScore: switch (m['newPhoneMinScore']) {
+        final num n when n >= 50 && n <= 100 => n.round(),
+        _ => 80,
+      },
       serverKey: k('serverKey'),
       webhookKey: k('webhookKey'),
     );
@@ -85,6 +92,16 @@ class EkycConfig {
   /// (0520, default on). Off, or GET.eKYC unreachable: the app's own camera.
   final bool selfieChecks;
 
+  /// A new phone's selfie is approved without a person when the ID is
+  /// verified, the live check passed and the face matched at
+  /// [newPhoneMinScore] or more (0527, default on). Off: an admin approves
+  /// each one. It doesn't need GET.eKYC on.
+  final bool newPhoneAutoApprove;
+
+  /// The face match a new phone's selfie needs to approve itself, 50-100
+  /// (default 80).
+  final int newPhoneMinScore;
+
   /// Only admins are told whether the keys are in Admin → API Keys.
   final bool? serverKey;
   final bool? webhookKey;
@@ -118,6 +135,8 @@ class EkycConfig {
         'allowGallery': allowGallery,
         'spoofAutoApprove': spoofAutoApprove,
         'selfieChecks': selfieChecks,
+        'newPhoneAutoApprove': newPhoneAutoApprove,
+        'newPhoneMinScore': newPhoneMinScore,
       };
 }
 

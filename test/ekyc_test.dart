@@ -13,7 +13,19 @@ void main() {
     expect(c.uses('first'), isFalse);
     expect(EkycConfig.fromJson({'on': false, 'riderGate': true}).uses('rider_gate'), isFalse);
     expect(c.toJson(), {'on': true, 'riderGate': true, 'dispatchId': false, 'test': false, 'autoApprove': true, 'duplicateFace': false,
-        'allowGallery': false, 'spoofAutoApprove': true, 'selfieChecks': true});
+        'allowGallery': false, 'spoofAutoApprove': true, 'selfieChecks': true, 'newPhoneAutoApprove': true,
+        'newPhoneMinScore': 80});
+  });
+
+  test("a new phone's selfie approves itself by default at 80% (0527)", () {
+    expect(EkycConfig.fromJson(null).newPhoneAutoApprove, isTrue);
+    expect(EkycConfig.fromJson(null).newPhoneMinScore, 80);
+    final off = EkycConfig.fromJson({'newPhoneAutoApprove': false, 'newPhoneMinScore': 90});
+    expect(off.newPhoneAutoApprove, isFalse);
+    expect(off.newPhoneMinScore, 90);
+    expect(off.toJson()['newPhoneMinScore'], 90);
+    expect(EkycConfig.fromJson({'newPhoneMinScore': 20}).newPhoneMinScore, 80, reason: 'out of 50-100: the default');
+    expect(EkycConfig.fromJson({'newPhoneMinScore': 'high'}).newPhoneMinScore, 80);
   });
 
   test('auto-approve is on unless the admin switched it off (0472)', () {

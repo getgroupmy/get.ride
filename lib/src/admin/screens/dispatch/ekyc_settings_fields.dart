@@ -44,7 +44,8 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
   // riderGate is kept as stored (riders are now chosen per country in Rider
   // verification), so an older config round-trips unchanged.
   EkycConfig _with(EkycConfig c, {bool? on, bool? dispatchId, bool? test, String? approval, bool? duplicateFace,
-          bool? allowGallery, bool? spoofAutoApprove, bool? selfieChecks}) =>
+          bool? allowGallery, bool? spoofAutoApprove, bool? selfieChecks, bool? newPhoneAutoApprove,
+          int? newPhoneMinScore}) =>
       EkycConfig(
         on: on ?? c.on,
         riderGate: c.riderGate,
@@ -58,6 +59,8 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
         allowGallery: allowGallery ?? c.allowGallery,
         spoofAutoApprove: spoofAutoApprove ?? c.spoofAutoApprove,
         selfieChecks: selfieChecks ?? c.selfieChecks,
+        newPhoneAutoApprove: newPhoneAutoApprove ?? c.newPhoneAutoApprove,
+        newPhoneMinScore: newPhoneMinScore ?? c.newPhoneMinScore,
         serverKey: c.serverKey,
         webhookKey: c.webhookKey,
       );
@@ -108,6 +111,26 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
             "Taken on GET.eKYC's page with its liveness and matched with the face it has on record; the first time, "
             "it asks for the ID too. Off, or GET.eKYC can't be reached: the app's own camera check",
             c.selfieChecks, on && c.on ? (v) => _set(_with(c, selfieChecks: v)) : null),
+        // Not tied to GET.eKYC: the app's own camera check counts the same.
+        tile('ekyc-new-phone-auto', "Approve a new phone's selfie without a person",
+            'When the ID is verified, the live check passed and the face matches at the score below. '
+            'Anything else waits for an admin',
+            c.newPhoneAutoApprove, on ? (v) => _set(_with(c, newPhoneAutoApprove: v)) : null),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: SearchableDropdownFormField<int>(
+            key: const ValueKey('ekyc-new-phone-score'),
+            initialValue: newPhoneScores.contains(c.newPhoneMinScore) ? c.newPhoneMinScore : 80,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: "New phone's selfie: face match needed"),
+            items: [for (final n in newPhoneScores) DropdownMenuItem(value: n, child: Text('$n% or more'))],
+            onChanged: on && c.newPhoneAutoApprove
+                ? (v) {
+                    if (v != null && v != c.newPhoneMinScore) _set(_with(c, newPhoneMinScore: v));
+                  }
+                : null,
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: SearchableDropdownFormField<String>(
@@ -164,3 +187,6 @@ class _EkycSettingsFieldsState extends ConsumerState<EkycSettingsFields> {
     );
   }
 }
+
+/// The face-match scores the admin may pick for a new phone's selfie (0527).
+const newPhoneScores = [60, 65, 70, 75, 80, 85, 90, 95];
