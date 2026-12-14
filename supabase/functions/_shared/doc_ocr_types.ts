@@ -221,6 +221,9 @@ const HEADING_ONLY = new RegExp(
   ].join("|") + ")+$",
 );
 
+/** A street, a post box or a 5-digit postcode: an address, not a name. */
+const ADDRESS_LINE = /\b(JALAN|JLN|LORONG|LRG|PERSIARAN|PETI SURAT|P\.?O\.? BOX)\b|\b\d{5}\b/;
+
 const LABEL_WORDS = /\b(NAMA|PEMUNYA|BERDAFTAR|BARU|PEMILIK|OWNERS?|REGISTERED|NAME|PENDAFTARAN|NO|TUAN|PUNYA)\b/g;
 
 /** A value read for [key] that is plainly not one: nothing, an engine or
@@ -237,6 +240,9 @@ export function junkReading(key: string, v: unknown): boolean {
     // A document's heading read as the name ("DRIVING LICENCE",
     // "DRIVINGLICENCE", "LESEN MEMANDU MALAYSIA") is not one.
     if (HEADING_ONLY.test(t.toUpperCase().replace(/[^A-Z]/g, ""))) return true;
+    // An address line or an ID number read as the name.
+    if (ADDRESS_LINE.test(t.toUpperCase())) return true;
+    if (/^[A-Z]?\d[\d\-\/ ]*$/i.test(t)) return true;
     return t.toUpperCase().replace(LABEL_WORDS, "").replace(/[^A-Z]/g, "").length < 2;
   }
   return false;

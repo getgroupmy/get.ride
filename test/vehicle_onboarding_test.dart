@@ -337,4 +337,40 @@ void main() {
       expect(vehicleFinishRoute({'status': 'rejected', 'documents_ok': true}), isNull);
     });
   });
+
+  group('splitServiceDocs (0525)', () {
+    RequiredDoc doc(String id, {bool compulsory = true}) => RequiredDoc(
+          id: id,
+          name: id,
+          description: '',
+          compulsory: compulsory,
+          scope: 'global',
+          labels: const [],
+          flags: const DocFlags(),
+        );
+    final byType = {
+      'Teksi': [doc('grant'), doc('inspection')],
+      'eHailing': [doc('grant'), doc('inspection', compulsory: false)],
+    };
+    List<RequiredDoc> docsFor(List<String> types) => [
+          for (final t in types) ...byType[t]!,
+        ];
+    final all = [doc('grant'), doc('inspection'), doc('photo', compulsory: false)];
+
+    test('a document only one service needs becomes optional, named with that service', () {
+      final r = splitServiceDocs(all: all, docsFor: docsFor, services: ['Teksi', 'eHailing']);
+      expect(r.onlyFor, {'inspection': ['Teksi']});
+      final insp = r.docs.firstWhere((d) => d.id == 'inspection');
+      expect(insp.compulsory, isFalse);
+      expect(insp.labels.last, 'Needed for Teksi: you can add it later');
+      expect(r.docs.firstWhere((d) => d.id == 'grant').compulsory, isTrue, reason: 'every service needs it');
+      expect(r.docs.map((d) => d.id), ['grant', 'inspection', 'photo'], reason: 'order kept');
+    });
+
+    test('with one service nothing changes', () {
+      final r = splitServiceDocs(all: all, docsFor: docsFor, services: ['Teksi']);
+      expect(r.onlyFor, isEmpty);
+      expect(r.docs.firstWhere((d) => d.id == 'inspection').compulsory, isTrue);
+    });
+  });
 }

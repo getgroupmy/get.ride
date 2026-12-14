@@ -288,6 +288,11 @@ Deno.test("what is missing or junk sends a paper to GET.ocr Vision", () => {
   assertEquals(junkReading("fullName", "TEST DRIVER BIN SAMPLE"), false);
   assertEquals(junkReading("fullName", "NORLESEN BINTI CONTOH"), false);
   assertEquals(junkReading("plate", "TST 1234"), false);
+  // An address or an ID number read as the owner's name.
+  assertEquals(junkReading("ownerName", "41200 KLANG SELANGOR"), true);
+  assertEquals(junkReading("ownerName", "LOT 1 JALAN CONTOH"), true);
+  assertEquals(junkReading("ownerName", "900101-14-5678"), true);
+  assertEquals(junkReading("ownerName", "S"), true);
 });
 
 Deno.test("Vision fills the gaps and the junk of a first reading, and nothing else", () => {

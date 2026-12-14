@@ -364,31 +364,45 @@ class ServiceFacts {
 /// Why a service is paused for this car (0288, `vehicle_service_status`):
 /// the Partner Service type it comes through and what holds it.
 class VehicleServiceBlock {
-  const VehicleServiceBlock({required this.status, required this.type, this.maxAgeYears, this.permitName});
+  const VehicleServiceBlock({
+    required this.status,
+    required this.type,
+    this.maxAgeYears,
+    this.permitName,
+    this.documentName,
+  });
 
   static VehicleServiceBlock? fromJson(Object? j) {
     if (j is! Map) return null;
     final status = '${j['status'] ?? ''}';
-    if (status != 'paused_age' && status != 'waiting_permit') return null;
+    if (status != 'paused_age' && status != 'waiting_permit' && status != 'waiting_document') return null;
     return VehicleServiceBlock(
       status: status,
       type: '${j['type'] ?? ''}'.trim(),
       maxAgeYears: _int(j['max_age_years']),
       permitName: '${j['permit_name'] ?? ''}'.trim().isEmpty ? null : '${j['permit_name']}'.trim(),
+      documentName: '${j['document_name'] ?? ''}'.trim().isEmpty ? null : '${j['document_name']}'.trim(),
     );
   }
 
-  /// paused_age or waiting_permit.
+  /// paused_age, waiting_permit or waiting_document (0525: a document only
+  /// this service needs, such as Teksi's Puspakom inspection).
   final String status;
   final String type;
   final int? maxAgeYears;
   final String? permitName;
+  final String? documentName;
+
+  /// The driver uploads what it waits for (0525).
+  bool get waitingDocument => status == 'waiting_document';
 
   /// "eHailing paused: vehicle over the 15-year limit", "eHailing waiting for
   /// the vehicle permit" (the server's vehicle_service_block_text).
-  String get text => status == 'paused_age'
-      ? '$type paused: vehicle over the ${maxAgeYears ?? '?'}-year limit'
-      : '$type waiting for the vehicle permit';
+  String get text => switch (status) {
+        'paused_age' => '$type paused: vehicle over the ${maxAgeYears ?? '?'}-year limit',
+        'waiting_document' => '$type waiting for ${documentName ?? 'a document'}',
+        _ => '$type waiting for the vehicle permit',
+      };
 }
 
 int? _int(Object? v) => v is num ? v.toInt() : int.tryParse('${v ?? ''}'.trim());
@@ -520,6 +534,7 @@ class ServiceRow {
     this.on = true,
     this.reason,
     this.lock,
+    this.waitingDocument,
   });
 
   /// The switch's key (DriverServiceKey).
@@ -534,6 +549,9 @@ class ServiceRow {
 
   /// Set by get.ride: the switch can't be changed.
   final ServiceLock? lock;
+
+  /// The document this service waits for on this car (0525), to upload.
+  final String? waitingDocument;
 
 
   /// Whether the driver may flip it.
@@ -585,6 +603,7 @@ List<ServiceSection> servicesPageSections(
           on: s.on,
           lock: s.lock,
           reason: ineligibleReason(s, own: own, orderEnforced: o.orderEnforced, regionOk: !regionOff.contains(s.id)),
+          waitingDocument: s.vehicleBlock?.waitingDocument == true ? (s.vehicleBlock!.documentName ?? 'a document') : null,
         ),
   ];
   // What the car can do first, the greyed ones after, each in the catalogue's order.
@@ -793,3 +812,18 @@ String describeServiceKey(String key, Map<String, String> names) {
 
 /// "Kept off" / "Kept on", for the admin's list.
 String lockModeLabel(bool on) => on ? 'Kept on' : 'Kept off';
+
+/// The documents the car's services wait for (0525), each with the
+/// services it turns on: {Inspection (Puspakom): [Teksi]}. Services the
+/// driver switched off are left out.
+Map<String, List<String>> waitingServiceDocuments(DriverServicesOverview o) {
+  final out = <String, List<String>>{};
+  for (final s in o.services) {
+    final b = s.vehicleBlock;
+    if (b == null || !b.waitingDocument || s.pref == false) continue;
+    final list = out.putIfAbsent(b.documentName ?? 'a document', () => []);
+    final who = b.type.isEmpty ? s.name : b.type;
+    if (!list.contains(who)) list.add(who);
+  }
+  return out;
+}

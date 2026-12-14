@@ -10,7 +10,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:get_ride/src/admin/screens/people/people_data.dart';
 import 'package:get_ride/src/app.dart' show appTheme;
 import 'package:get_ride/src/core/vehicle_onboarding.dart' show vehicleLooksLikeDraft, vehicleServiceMissing;
+import 'package:get_ride/src/data/document_text_reader.dart';
 import 'package:get_ride/src/data/live_tables.dart';
+import 'package:get_ride/src/widgets/doc_camera.dart';
 import 'package:get_ride/src/data/partner_onboarding_repository.dart';
 import 'package:get_ride/src/data/vehicle_onboarding_repository.dart';
 import 'package:get_ride/src/features/partner/vehicle_screens.dart';
@@ -44,7 +46,19 @@ class _FakeOnboarding extends PartnerOnboardingRepository {
   _FakeOnboarding() : super(_db);
   @override
   Future<OnboardingState> load({bool mayStart = true}) async => const OnboardingState(profile: {}, partner: _partner);
+
+  @override
+  Future<String> uploadPartnerFile(String partnerId, String folder, String side, Uint8List bytes, String fileName) async =>
+      'https://x/$partnerId/$folder/$side.jpg';
 }
+
+/// A made-up grant, as GET.ocr reads it.
+const _grantText = 'SIJIL PEMILIKAN KENDERAAN\nNo. Pendaftaran : ABC 1234\nNama Pemunya Berdaftar : TEST OWNER\n'
+    'No. Pengenalan : 000000-00-0000\nBuatan/Nama Model : PERODUA BEZZA\nKeupayaan Enjin : 1329\n'
+    'No. Enjin : ENG0001\nNo. Casis : CHS0000000001\nTahun Dibuat : 2020\nTarikh Pendaftaran : 15/03/2020';
+
+/// What the grant reader returns in a test (null: nothing could be read).
+String? _grantRead = _grantText;
 
 class _FakeVehicles extends VehicleOnboardingRepository {
   _FakeVehicles({this.existing, this.taken = false, this.removable = true}) : super(_db);
@@ -164,6 +178,9 @@ Future<_FakeVehicles> _pump(
       peopleRepositoryProvider.overrideWithValue(people ?? _FakePeople()),
       // No realtime socket in a test.
       liveTablesProvider.overrideWith(_QuietLive.new),
+      documentTextReaderProvider.overrideWithValue((bytes, {fileUrl}) async => _grantRead),
+      docCameraProvider.overrideWithValue((_, title, {expect}) async => (bytes: Uint8List(4), name: 'grant.jpg')),
+      docPhotoPickerProvider.overrideWithValue((_) async => (bytes: Uint8List(4), name: 'grant.jpg')),
       ...extra,
     ],
     child: router == null
@@ -182,7 +199,20 @@ Future<void> _frames(WidgetTester tester) async {
   }
 }
 
+/// "Add your vehicle grant": a photo, no page 2.
+Future<void> _addGrant(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('vehicle-grant-add')));
+  await _frames(tester);
+  final camera = find.byKey(const ValueKey('grant-source-camera'));
+  await tester.tap(camera.evaluate().isEmpty ? find.byKey(const ValueKey('grant-source-file')) : camera);
+  await _frames(tester);
+  await tester.tap(find.byKey(const ValueKey('grant-page2-skip')));
+  await _frames(tester);
+}
+
 void main() {
+  setUp(() => _grantRead = _grantText);
+
   testWidgets('Welcome back: a vehicle being added is remembered with its next step, until it is finished', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await _pump(
@@ -198,27 +228,83 @@ void main() {
     expect(draftSummary(d!, d.savedAt).detail, 'WXY 1 · Year & colour next');
   });
 
-  testWidgets('a new vehicle starts at the plate and normalises it', (tester) async {
-    final repo = await _pump(tester, const VehicleOnboardingScreen());
-    expect(find.text("What's the plate number?"), findsOneWidget);
-    await tester.enterText(find.byType(TextField), '  wxy   1 ');
+  testWidgets('a vehicle deleted since it was opened: "removed", and My vehicles instead of Try again', (tester) async {
+    final router = GoRouter(initialLocation: '/v', routes: [
+      GoRoute(path: '/v', builder: (_, _) => const VehicleOnboardingScreen(vehicleId: 'gone')),
+      GoRoute(path: '/drive/vehicles', builder: (_, _) => const Text('vehicles list')),
+    ]);
+    await _pump(tester, const SizedBox(), router: router, vehicles: _FakeVehicles());
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('This vehicle was removed'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('vehicle-gone-list')));
+    await tester.pumpAndSettle();
+    expect(find.text('vehicles list'), findsOneWidget);
+  });
+
+  testWidgets('a new vehicle starts with its grant: plate, make & model and the rest come from it', (tester) async {
+    final repo = await _pump(
+      tester,
+      const VehicleOnboardingScreen(),
+      people: _FakePeople(catalogue: const [
+        {'make': 'Perodua', 'model': 'Bezza', 'service_id': 'ride', 'vehicle_type': 'Sedan'},
+      ]),
+    );
+    expect(find.text('Add your vehicle grant'), findsWidgets);
+    await _addGrant(tester);
+    expect(find.text('Is this your plate?'), findsOneWidget);
+    final plate = tester.widget<TextField>(find.byKey(const ValueKey('vehicle-grant-plate')));
+    expect(plate.controller!.text, 'ABC 1234');
+    expect(plate.readOnly, isTrue, reason: 'as on the grant');
     await tester.tap(find.text('Continue'));
-    await tester.pump();
-    await tester.pump();
-    expect(repo.startedWith, 'WXY 1');
+    await _frames(tester);
+    expect(repo.startedWith, 'ABC 1234');
+    final p = repo.patches.single;
+    expect(p['make'], 'PERODUA');
+    expect(p['model'], startsWith('BEZZA'));
+    expect(p['year'], '2020');
+    expect(p['registration_date'], '2020-03-15');
+    expect(p['grant_front_url'], contains('vehicle-grant/front'));
+    expect(p['grant_owner_name'], isNotNull);
+    // Make & model next: shown, not chosen; no list to pick from.
     expect(find.text('Make and model'), findsOneWidget);
+    expect(find.byKey(const ValueKey('vehicle-make-model')), findsOneWidget);
+    expect(find.text('Select make & model'), findsNothing);
+    expect(find.text('From your vehicle grant'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets("a grant whose plate can't be read: the plate is typed and normalised", (tester) async {
+    _grantRead = null;
+    final repo = await _pump(tester, const VehicleOnboardingScreen());
+    await _addGrant(tester);
+    expect(find.text("We couldn't read the plate"), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('vehicle-grant-plate')), '  wxy   1 ');
+    await tester.tap(find.text('Continue'));
+    await _frames(tester);
+    expect(repo.startedWith, 'WXY 1');
+    expect(repo.patches.single['grant_front_url'], contains('vehicle-grant/front'));
+    // No make or model read: typed as on the grant.
+    expect(find.text("We couldn't read them from your grant. Type them as they are on it."), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextField, 'Make'), 'proton');
+    await tester.enterText(find.widgetWithText(TextField, 'Model'), 'saga');
+    await tester.pump();
+    await tester.tap(find.text('Save and continue'));
+    await _frames(tester);
+    expect(repo.patches.last, {'make': 'PROTON', 'model': 'SAGA', 'vehicle_type': null, 'service_id': null});
+    expect(find.text('Year and colour'), findsOneWidget);
   });
 
   testWidgets('a plate on another account explains what to do', (tester) async {
     await _pump(tester, const VehicleOnboardingScreen(), vehicles: _FakeVehicles(taken: true));
-    await tester.enterText(find.byType(TextField), 'ABC 9');
+    await _addGrant(tester);
     await tester.tap(find.text('Continue'));
     await tester.pump();
     await tester.pump();
     await pumpNotice(tester);
     expect(find.textContaining('already registered to another account'), findsOneWidget);
     await closeNotice(tester);
-    expect(find.text("What's the plate number?"), findsOneWidget);
+    expect(find.text('Is this your plate?'), findsOneWidget);
   });
 
   testWidgets('year and colour are both required', (tester) async {
@@ -306,26 +392,22 @@ void main() {
       ],
     );
 
-    testWidgets('make & model the list sets no service for: the driver chooses one (${b.name})', (tester) async {
+    testWidgets('a draft started before the grant: make & model come from it; the driver chooses the service (${b.name})',
+        (tester) async {
+      _grantRead = _grantText.replaceFirst('PERODUA BEZZA', 'PROTON SAGA');
       final repo = await _pump(tester, const VehicleOnboardingScreen(vehicleId: 'v1'),
-          brightness: b, people: people(), vehicles: _FakeVehicles(existing: const {'id': 'v1', 'plate': 'WXY 1'}));
+          brightness: b, people: people(), vehicles: _FakeVehicles(existing: const {'id': 'v1', 'plate': 'ABC 1234'}));
       expect(find.text('Make and model'), findsOneWidget);
-      await tester.tap(find.text('Select make & model'));
-      await _frames(tester);
-      // Cascade: Energy/Fuel -> Make -> Model. The fixtures carry no energy, so
-      // both group under "Other".
-      await tester.tap(find.text('Other'));
-      await _frames(tester);
-      await tester.tap(find.text('Proton'));
-      await _frames(tester);
-      await tester.tap(find.text('Proton Saga'));
-      await _frames(tester);
+      expect(find.text('Select make & model'), findsNothing, reason: 'no list to pick from');
+      await _addGrant(tester);
+      expect(repo.patches.single['make'], 'PROTON');
+      expect(find.text('PROTON SAGA'), findsOneWidget);
       expect(find.text('Vehicle service *'), findsOneWidget);
       await tester.tap(find.text('Save and continue'));
       await tester.pump();
       await closeNotice(tester);
       expect(find.text(vehicleServiceMissing), findsOneWidget);
-      expect(repo.patches, isEmpty);
+      expect(repo.patches, hasLength(1));
       await tester.tap(find.byKey(const ValueKey('vehicle-service')));
       await _frames(tester);
       await tester.tap(find.text('Comfort').last);
@@ -333,28 +415,29 @@ void main() {
       await tester.tap(find.text('Save and continue'));
       await tester.pump();
       await tester.pump();
-      expect(repo.patches.single, {'make': 'Proton', 'model': 'Saga', 'vehicle_type': null, 'service_id': 'comfort'});
+      expect(repo.patches.last, {'service_id': 'comfort'});
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a grant for a different plate is not added to the draft (${b.name})', (tester) async {
+      final repo = await _pump(tester, const VehicleOnboardingScreen(vehicleId: 'v1'),
+          brightness: b, people: people(), vehicles: _FakeVehicles(existing: const {'id': 'v1', 'plate': 'WXY 1'}));
+      await _addGrant(tester);
+      await pumpNotice(tester);
+      expect(find.textContaining('This grant is for ABC 1234, not WXY 1'), findsOneWidget);
+      await closeNotice(tester);
+      expect(repo.patches, isEmpty);
     });
 
     testWidgets('make & model with a service set by GET.ride: filled in, read-only (${b.name})', (tester) async {
       final repo = await _pump(tester, const VehicleOnboardingScreen(vehicleId: 'v1'),
-          brightness: b, people: people(), vehicles: _FakeVehicles(existing: const {'id': 'v1', 'plate': 'WXY 1'}));
-      await tester.tap(find.text('Select make & model'));
-      await _frames(tester);
-      // Cascade: Energy/Fuel -> Make -> Model. The fixtures carry no energy, so
-      // both group under "Other".
-      await tester.tap(find.text('Other'));
-      await _frames(tester);
-      await tester.tap(find.text('Perodua'));
-      await _frames(tester);
-      await tester.tap(find.text('Perodua Bezza'));
-      await _frames(tester);
+          brightness: b, people: people(), vehicles: _FakeVehicles(existing: const {'id': 'v1', 'plate': 'ABC 1234'}));
+      await _addGrant(tester);
       expect(find.text('Ride · from make & model'), findsOneWidget);
       await tester.tap(find.text('Save and continue'));
       await tester.pump();
       await tester.pump();
-      expect(repo.patches.single['service_id'], 'ride');
+      expect(repo.patches.last['service_id'], 'ride');
       expect(tester.takeException(), isNull);
     });
 

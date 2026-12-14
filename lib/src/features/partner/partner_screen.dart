@@ -8,6 +8,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/driver_services.dart' show DriverServicesOverview, waitingServiceDocuments;
+import '../../data/driver_services_repository.dart' show driverServicesRepositoryProvider;
 import '../../core/hourly_hire.dart' show RideHire, hireTitle;
 import '../../data/permits_repository.dart';
 import '../../data/dispatch_repository.dart' show dispatchRepositoryProvider;
@@ -643,6 +645,8 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     if (!mounted) return gone;
     if (v && !await _vehiclePermitCleared()) return _refusal ?? "You can't go online yet.";
     if (!mounted) return gone;
+    if (v && !await _serviceDocumentsAsked()) return _refusal ?? 'A document is waiting to be uploaded.';
+    if (!mounted) return gone;
     // Last, so nobody takes a selfie only to be held up by another check:
     // the selfie check on a phone (0290). Once taken they go online
     // whatever the match.
@@ -791,6 +795,57 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     return false;
   }
 
+  /// Cars already asked about this session (0525), so going online again
+  /// doesn't ask twice.
+  final Set<String> _docsAskedFor = {};
+
+  /// A service of this car waiting for a document only it needs (0525:
+  /// Teksi's Puspakom inspection): asked once per car, the driver uploads
+  /// it now or goes online with the other services. True to go on.
+  Future<bool> _serviceDocumentsAsked() async {
+    DriverServicesOverview o;
+    try {
+      o = await ref.read(driverServicesRepositoryProvider).overview().timeout(goOnlineCheckTimeout);
+    } catch (_) {
+      return true;
+    }
+    final car = o.car;
+    if (car == null || _docsAskedFor.contains(car.id)) return true;
+    final waiting = waitingServiceDocuments(o);
+    if (waiting.isEmpty || !mounted) return true;
+    _docsAskedFor.add(car.id);
+    final lines = [
+      for (final e in waiting.entries) '${e.value.join(' and ')} needs ${e.key} for this vehicle.',
+    ];
+    final upload = await showAppDialog<bool>(
+      id: 'partner.service-document-needed',
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const ValueKey('service-document-needed'),
+        title: const Text('A document is needed'),
+        content: Text('${lines.join('\n')}\n\nUntil it is uploaded and approved, that service stays off. '
+            'You can go online now for your other services.'),
+        actions: [
+          TextButton(
+            key: const ValueKey('service-document-later'),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Go online without it'),
+          ),
+          FilledButton(
+            key: const ValueKey('service-document-upload'),
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Upload now'),
+          ),
+        ],
+      ),
+    );
+    if (upload != true) return true;
+    _refusal = 'Upload the document, then go online.';
+    if (mounted) unawaited(context.push('/drive/vehicles/${car.id}'));
+    return false;
+  }
+
   /// TEKSI from the mode picker or the service list (Expo `partner-teksi`):
   /// the documents and the vehicle, then the permit screen, where Start
   /// Pickup holds the hire to the permit's checks.
@@ -873,6 +928,9 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
   Future<List<AssignableVehicle>?> _vehicleNeeded(Partner partner, {required bool teksi}) async {
     if (await _vehicleRequired(partner, teksi: teksi) != true) return null;
     List<AssignableVehicle> vehicles;
+    // Read afresh: the screen keeps the list it loaded, which may still
+    // hold a vehicle deleted since (an admin removing a draft).
+    ref.invalidate(assignableVehiclesProvider);
     try {
       vehicles = await ref.read(assignableVehiclesProvider.future).timeout(goOnlineCheckTimeout);
     } catch (_) {

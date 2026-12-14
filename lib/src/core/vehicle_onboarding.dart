@@ -8,7 +8,7 @@
 import '../admin/screens/people/people_logic.dart';
 
 enum VehicleStep {
-  plate('plate', 'Plate'),
+  plate('plate', 'Grant'),
   makeModel('make-model', 'Make & model'),
   yearColor('year-color', 'Year & colour'),
   photos('photos', 'Photos'),
@@ -346,4 +346,43 @@ String vehicleServicePreviewText(Map<String, dynamic> r) {
   if (now.isEmpty) return '$service: would be added, $wouldWords';
   if (would.isEmpty) return '$service: would be removed (the vehicle no longer has this type)';
   return '$service: ${vehicleServiceStatusWords(now)} now, would be $wouldWords';
+}
+
+/// The vehicle's documents with those only some of its [services] need made
+/// optional (0525): a vehicle registered for Teksi and eHailing can be sent
+/// without the Puspakom inspection only Teksi needs (from new; eHailing from
+/// 4 years old). That service waits for it on the server ('waiting_document')
+/// while the others work. [onlyFor] names, per such document, the services
+/// that need it. [all] is the vehicle's list for all its types, [docsFor]
+/// the list for the given Partner Service types (both vehicleRequiredDocs).
+/// With one service nothing changes.
+({List<RequiredDoc> docs, Map<String, List<String>> onlyFor}) splitServiceDocs({
+  required List<RequiredDoc> all,
+  required List<RequiredDoc> Function(List<String> types) docsFor,
+  required List<String> services,
+}) {
+  if (services.length < 2) return (docs: all, onlyFor: const {});
+  final needs = {
+    for (final s in services) s: {for (final d in docsFor([s])) if (d.compulsory) d.id},
+  };
+  final onlyFor = <String, List<String>>{};
+  final docs = <RequiredDoc>[];
+  for (final d in all) {
+    final by = [for (final s in services) if (needs[s]!.contains(d.id)) s];
+    if (!d.compulsory || by.isEmpty || by.length == services.length) {
+      docs.add(d);
+      continue;
+    }
+    onlyFor[d.id] = by;
+    docs.add(RequiredDoc(
+      id: d.id,
+      name: d.name,
+      description: d.description,
+      compulsory: false,
+      scope: d.scope,
+      labels: [...d.labels, 'Needed for ${by.join(' and ')}: you can add it later'],
+      flags: d.flags,
+    ));
+  }
+  return (docs: docs, onlyFor: onlyFor);
 }
