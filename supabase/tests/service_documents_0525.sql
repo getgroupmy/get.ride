@@ -125,6 +125,10 @@ insert into public.ride_requests (rider_id, partner_vehicle_id, status, rider_na
                                   pickup_lat, pickup_lng, drop_lat, drop_lng)
 values ('00000000-0000-0000-0000-0000000525b1', '00000000-0000-0000-0000-0000000525d1', 'cancelled',
         'Person 525', '+60100000525', 3.15, 101.71, 3.14, 101.69);
+-- The booking's own triggers may set its vehicle from the driver; point it at v1.
+update public.ride_requests set partner_vehicle_id = '00000000-0000-0000-0000-0000000525d1',
+                                vehicle_id = '00000000-0000-0000-0000-0000000525d1'
+ where rider_id = '00000000-0000-0000-0000-0000000525b1';
 select pg_temp.check(public.vehicle_has_trips('00000000-0000-0000-0000-0000000525d1'), 'v1 has a trip');
 select pg_temp.check(
   pg_temp.error_of($q$delete from public.vehicle where id = '00000000-0000-0000-0000-0000000525d1'$q$) = 'VEHICLE_HAS_TRIPS',
