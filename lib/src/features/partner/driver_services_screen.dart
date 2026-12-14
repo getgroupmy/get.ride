@@ -185,6 +185,9 @@ class _DriverServicesScreenState extends ConsumerState<DriverServicesScreen> {
                             row: s.rows[i],
                             on: _pending[s.rows[i].key] ?? s.rows[i].shownOn,
                             onChanged: (v) => _flip(car, s.rows[i], v, extrasOff),
+                            // 0525: a service waiting for a document opens the
+                            // car's documents to upload it.
+                            onUpload: () => context.push('/drive/vehicles/${car.id}'),
                           ),
                         ],
                       ],
@@ -328,10 +331,11 @@ class PlateChip extends StatelessWidget {
 }
 
 class _ServiceTile extends StatelessWidget {
-  const _ServiceTile({required this.row, required this.on, required this.onChanged});
+  const _ServiceTile({required this.row, required this.on, required this.onChanged, this.onUpload});
   final ServiceRow row;
   final bool on;
   final ValueChanged<bool> onChanged;
+  final VoidCallback? onUpload;
 
   IconData get _icon => switch (row.kind) {
     ServiceRowKind.service => Icons.directions_car_outlined,
@@ -374,6 +378,14 @@ class _ServiceTile extends StatelessWidget {
                   text: row.reason!,
                   background: cs.tertiaryContainer,
                   foreground: cs.onTertiaryContainer,
+                ),
+              if (greyed && row.waitingDocument != null && onUpload != null)
+                TextButton.icon(
+                  key: ValueKey('driver-service-upload-${row.key}'),
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 36)),
+                  onPressed: onUpload,
+                  icon: const Icon(Icons.upload_file_outlined, size: 18),
+                  label: Text('Upload ${row.waitingDocument}'),
                 ),
               if (lock != null)
                 _Badge(

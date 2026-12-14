@@ -639,14 +639,111 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     }
   }
 
-  List<RequiredDoc> _docs() => vehicleRequiredDocs(
+  /// The vehicle's Partner Service types: its own, else the partner's.
+  List<String> get _vehicleTypes {
+    final own = parseStringList(_v?['partner_types']);
+    return own.isNotEmpty ? own : parseStringList(_ctx?.partner['partner_types']);
+  }
+
+  /// The partner's types that need a vehicle (Teksi, eHailing), all of
+  /// them, and those this vehicle is used for.
+  List<String> _servicesFor(List<String> types) {
+    final entries = ref.read(partnerTypeEntriesProvider).value;
+    if (entries == null) return const [];
+    return vehicleServicesOf(types, [for (final e in entries) e.values]);
+  }
+
+  List<RequiredDoc> _docsFor(List<String> types) => vehicleRequiredDocs(
         requiredDocuments: _requiredDocs,
         vehicleTypeIds: _vehicleTypeIds,
-        partnerTypes: parseStringList(_ctx?.partner['partner_types']),
+        partnerTypes: types,
         area: ServiceArea.fromRow(_ctx?.partner),
         vehicleYear: int.tryParse(RegExp(r'\d{4}').firstMatch('${_v?['year'] ?? ''}')?.group(0) ?? ''),
         grantUploaded: '${_v?['grant_front_url'] ?? ''}'.trim().isNotEmpty,
       );
+
+  /// The documents, with those only some services need made optional
+  /// (0525): that service waits for it, the vehicle doesn't.
+  ({List<RequiredDoc> docs, Map<String, List<String>> onlyFor}) _docSplit() => splitServiceDocs(
+        all: _docsFor(_vehicleTypes),
+        docsFor: _docsFor,
+        services: _servicesFor(_vehicleTypes),
+      );
+
+  List<RequiredDoc> _docs() => _docSplit().docs;
+
+  /// Takes [service] off this vehicle, or puts it back: its documents are
+  /// then not asked for, or asked for again.
+  Future<void> _setService(String service, bool on) async {
+    final all = _servicesFor(parseStringList(_ctx?.partner['partner_types']));
+    final now = _servicesFor(_vehicleTypes);
+    final next = [for (final s in all) if (s == service ? on : now.contains(s)) s];
+    if (next.isEmpty) return showError(context, 'Keep at least one service for this vehicle.');
+    if (!on) {
+      final ok = await showAppDialog<bool>(
+        id: 'vehicles.remove-service',
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text("Don't use this vehicle for $service?"),
+          content: Text("Its $service documents won't be asked for. You can add $service back here later."),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+            FilledButton(
+              key: const ValueKey('vehicle-service-remove-confirm'),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text('Remove $service'),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    // The non-vehicle types stay as they are.
+    final others = [for (final t in _vehicleTypes) if (!all.contains(t)) t];
+    await _save(() => _repo.patch(_v!, {'partner_types': [...others, ...next]}), stayOn: VehicleStep.documents);
+  }
+
+  /// The services this vehicle is used for, each removable while there is
+  /// more than one; and what a document only some of them need means.
+  Widget _servicesCard(Map<String, List<String>> onlyFor, List<RequiredDoc> docs) {
+    final t = Theme.of(context);
+    final all = _servicesFor(parseStringList(_ctx?.partner['partner_types']));
+    if (all.length < 2) return const SizedBox.shrink();
+    final on = _servicesFor(_vehicleTypes);
+    String name(String id) => docs.firstWhere((d) => d.id == id).name;
+    return Card(
+      key: const ValueKey('vehicle-services'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Services for this vehicle', style: t.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text('Take off a service you won\'t use it for: its documents are then not asked for.',
+              style: t.textTheme.bodySmall),
+          const SizedBox(height: 12),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final s in all)
+              FilterChip(
+                key: ValueKey('vehicle-service-$s'),
+                label: Text(s),
+                selected: on.contains(s),
+                onSelected: _busy || (on.contains(s) && on.length < 2) ? null : (v) => _setService(s, v),
+              ),
+          ]),
+          for (final e in onlyFor.entries) ...[
+            const SizedBox(height: 12),
+            Text(
+              '${name(e.key)} is only needed for ${e.value.join(' and ')}. You can submit without it: '
+              '${e.value.join(' and ')} stays off for this vehicle until it is uploaded and approved, '
+              'and you will be asked for it when you go online.',
+              key: ValueKey('vehicle-service-doc-${e.key}'),
+              style: t.textTheme.bodyMedium,
+            ),
+          ],
+        ]),
+      ),
+    );
+  }
 
   // ---- Layout ----------------------------------------------------------------
 
@@ -972,7 +1069,8 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       );
 
   Widget _documentsStep() {
-    final docs = _docs();
+    final split = _docSplit();
+    final docs = split.docs;
     final v = _v!;
     final entries = ref.watch(partnerTypeEntriesProvider).value;
     final made = _registered;
@@ -989,8 +1087,9 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
             regLabel: made == null ? 'Vehicle age' : 'Made ${made.year}',
             registered: made,
           ),
+        if (entries != null) _servicesCard(split.onlyFor, docs),
         PartnerDocsUploader(
-          key: ValueKey('${v['id']}:${docs.map((d) => d.id).join(',')}'),
+          key: ValueKey('${v['id']}:${docs.map((d) => '${d.id}${d.compulsory ? '!' : ''}').join(',')}'),
           partnerId: _ctx!.partnerId,
           vehicleId: v['id'] as String,
           docs: docs,

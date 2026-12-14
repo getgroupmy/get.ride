@@ -787,14 +787,29 @@ String? _grantOwnerText(List<String> upper) {
     var rest = upper[i].substring(m.end).replaceFirst(RegExp(r'^[\s:.;\-=]*(BERDAFTAR)?[\s:.;\-=]*'), '');
     final stop = _anyGrantLabel.firstMatch(rest);
     if (stop != null) rest = rest.substring(0, stop.start);
-    if (rest.trim().isNotEmpty) return rest.trim();
+    if (_looksLikeOwner(rest)) return rest.trim();
     for (var j = i + 1; j < upper.length && j <= i + 3; j++) {
       if (skip.hasMatch(upper[j])) continue;
       if (_anyGrantLabel.hasMatch(upper[j])) break;
-      return upper[j].replaceFirst(RegExp(r'^[\s:.;\-=]+'), '').trim();
+      final line = upper[j].replaceFirst(RegExp(r'^[\s:.;\-=]+'), '').trim();
+      if (_looksLikeOwner(line)) return line;
     }
   }
   return null;
+}
+
+/// Words and shapes of an address line, which some grants print beside or
+/// under the owner's name: a street, a lot, a postcode.
+final _addressLine = RegExp(
+    r'\b(JALAN|JLN|LORONG|LRG|LOT|TAMAN|TMN|KAMPUNG|KAMPONG|KG|BATU|BLOK|BLOCK|PERSIARAN|LEBUH|LEBUHRAYA|JLN\.|NO\.|PETI SURAT|P\.?O\.? BOX|APARTMENT|PANGSAPURI|FLAT|KOMPLEKS|BANDAR|SEKSYEN|MUKIM|DAERAH)\b|\b\d{5}\b');
+
+/// Whether an owner line reads as a name: not an address, not just a
+/// number or an ID, and at least three letters.
+bool _looksLikeOwner(String line) {
+  final t = line.replaceAll(_idTag, ' ').trim();
+  if (t.isEmpty || _addressLine.hasMatch(t)) return false;
+  final name = t.replaceFirst(RegExp(r'\s+\S*\d.*$'), '').trim();
+  return RegExp(r'[A-Z]').allMatches(name).length >= 3 && !RegExp(r'^[A-Z]?\d').hasMatch(name);
 }
 
 /// A vehicle ownership certificate (JPJ grant, VOC, MyJPJ e-VOC): plate,

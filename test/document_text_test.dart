@@ -341,6 +341,17 @@ Tarikh Pendaftaran : 15/03/2021
       expect(r.registrationDate, DateTime(2021, 3, 15));
     });
 
+    test('an address, an ID or a stray letter beside the owner label is never the name', () {
+      String? owner(String lines) => readVehicleGrantText(
+              'SIJIL PEMILIKAN KENDERAAN\nNo. Pendaftaran : QAB 1234\nNama Pemunya Berdaftar :\n$lines\nBuatan : PROTON')
+          .ownerName;
+      expect(owner('41200 KLANG SELANGOR\nAINA BINTI RAHMAN'), 'AINA BINTI RAHMAN');
+      expect(owner('LOT 12 JALAN MAWAR\nAINA BINTI RAHMAN'), 'AINA BINTI RAHMAN');
+      expect(owner('900101-14-5678\nAINA BINTI RAHMAN'), 'AINA BINTI RAHMAN');
+      expect(owner('S\nAINA BINTI RAHMAN'), 'AINA BINTI RAHMAN');
+      expect(owner('88300 KOTA KINABALU SABAH'), isNull, reason: 'no name at all: none rather than an address');
+    });
+
     test('English VOC with separate make and model', () {
       const t = 'VEHICLE OWNERSHIP CERTIFICATE\nRegistration No: HWA 8812\nRegistered Owner: CAHAYA TEKSI SDN. BHD.\n'
           'Make: PROTON\nModel: PERSONA 1.6\nEngine Capacity: 1597 cc\nColour: WHITE\nYear of Manufacture: 2009\n'

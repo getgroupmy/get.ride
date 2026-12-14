@@ -368,4 +368,28 @@ void main() {
       expect(describeServiceKey('extra:child-seat', names), 'child seat');
     });
   });
+
+  group('a service waiting for a document (0525)', () {
+    test('the block reads the document and the page names it', () {
+      final b = VehicleServiceBlock.fromJson({'status': 'waiting_document', 'type': 'Teksi', 'document_name': 'Inspection'})!;
+      expect(b.waitingDocument, isTrue);
+      expect(b.text, 'Teksi waiting for Inspection');
+      expect(VehicleServiceBlock.fromJson({'status': 'active', 'type': 'Teksi'}), isNull);
+    });
+
+    test('waitingServiceDocuments lists each document with its services, skipping ones switched off', () {
+      const wait = VehicleServiceBlock(status: 'waiting_document', type: 'Teksi', documentName: 'Inspection');
+      const o = DriverServicesOverview(
+        car: DriverCar(id: 'v1', plate: 'WXY 1234', serviceId: 'ride'),
+        services: [
+          ServiceFacts(id: 'teksi', name: 'Teksi', vehicleBlock: wait),
+          ServiceFacts(id: 'teksi-xl', name: 'Teksi XL', vehicleBlock: wait),
+          ServiceFacts(id: 'off', name: 'Off', pref: false, vehicleBlock: wait),
+          ServiceFacts(id: 'ride', name: 'Ride'),
+        ],
+      );
+      expect(waitingServiceDocuments(o), {'Inspection': ['Teksi']});
+      expect(waitingServiceDocuments(const DriverServicesOverview()), isEmpty);
+    });
+  });
 }
