@@ -4,7 +4,7 @@
 --   * Approving the VOC approves the grant, plate, make, model and year lines
 --     (lines with no value are left alone);
 --   * a line the admin edited keeps that decision;
---   * an application already approved is not touched.
+--   * an application already approved is ticked too (0529).
 --
 -- Runs in one transaction and is rolled back. Made-up values only.
 -- ============================================================================
@@ -69,9 +69,10 @@ select pg_temp.check(not exists (select 1 from public.partner_review_items
                                   where partner_id = '00000000-0000-0000-0000-0000000513f1'
                                     and item_key in ('vehicle.vin', 'vehicle.engine_number', 'vehicle.color')),
   'lines with no value are left for the reviewer');
-select pg_temp.check(not exists (select 1 from public.partner_review_items
-                                  where partner_id = '00000000-0000-0000-0000-0000000513f2'),
-  'an approved application is not touched');
+select pg_temp.check((select count(*) = 4 from public.partner_review_items
+                       where partner_id = '00000000-0000-0000-0000-0000000513f2' and state = 'approved'
+                         and item_key in ('vehicle.grant', 'vehicle.plate', 'vehicle.model', 'vehicle.year')),
+  'an approved application has its lines ticked too (0529)');
 
 -- The profile photo: the eKYC portrait, approved with the eKYC check.
 create or replace function public.profile_portrait_kick() returns boolean language sql as $$ select false $$;

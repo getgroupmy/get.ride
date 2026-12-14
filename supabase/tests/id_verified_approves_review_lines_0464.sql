@@ -4,7 +4,7 @@
 --   * Verifying the ID approves name, birth date, address, nationality, ID
 --     number and the front photo (the back only when uploaded);
 --   * a line the admin rejected (not yet fixed) keeps the rejection;
---   * an application already approved is not touched.
+--   * an application with the driver (changes-needed) is not touched (0529 ticks approved ones).
 --
 --   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/id_verified_approves_review_lines_0464.sql
 --
@@ -34,7 +34,7 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
   ('00000000-0000-0000-0000-0000000464f1', '00000000-0000-0000-0000-0000000464b1', 'Test Driver', '+60100004641',
    'unapproved', '{Test0464 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}'),
   ('00000000-0000-0000-0000-0000000464f2', '00000000-0000-0000-0000-0000000464b2', 'Test Approved', '+60100004642',
-   'approved', '{Test0464 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}'),
+   'changes-needed', '{Test0464 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}'),
   ('00000000-0000-0000-0000-0000000464f3', '00000000-0000-0000-0000-0000000464b3', 'Test Admin Verify', '+60100004643',
    'unapproved', '{Test0464 Car}', '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}')
 on conflict (id) do nothing;
@@ -66,7 +66,7 @@ select pg_temp.check((select seen_value is not distinct from public.partner_revi
   'the value seen is stored as on a manual approval');
 select pg_temp.check(not exists (select 1 from public.partner_review_items
                                   where partner_id = '00000000-0000-0000-0000-0000000464f2'),
-  'an approved application is not touched');
+  'an application with the driver is not touched');
 
 -- An admin's Verify runs this in their session: the ID photo needs no view first.
 select set_config('request.jwt.claims',
