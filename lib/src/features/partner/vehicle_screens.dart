@@ -349,7 +349,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
         if (id != null) _repo.vehicle(id),
       ]);
       final v = id == null ? null : settled[2] as Map<String, dynamic>?;
-      if (id != null && v == null) throw StateError('This vehicle was not found.');
+      if (id != null && v == null) throw const _VehicleGone();
       var catalogue = const <Map<String, dynamic>>[];
       try {
         catalogue = await people.makeModels();
@@ -753,7 +753,20 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       unawaited(_refresh());
     });
     Widget body;
-    if (_loadError != null) {
+    if (_loadError is _VehicleGone) {
+      // Deleted since it was opened (an admin removing a draft): trying
+      // again can't help, so go to the vehicles that are there.
+      body = EmptyState(
+        icon: Icons.no_crash_outlined,
+        title: 'This vehicle was removed',
+        message: 'It is no longer on your account. Add your vehicle again or pick another one.',
+        action: FilledButton(
+          key: const ValueKey('vehicle-gone-list'),
+          onPressed: () => context.go('/drive/vehicles'),
+          child: const Text('My vehicles'),
+        ),
+      );
+    } else if (_loadError != null) {
       body = EmptyState(
         icon: Icons.cloud_off,
         title: 'Could not load the vehicle',
@@ -1144,4 +1157,9 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       BusyButton.outlined(onPressed: _busy ? null : _finish, child: const Text('Done')),
     ]);
   }
+}
+
+/// The vehicle asked for is not on the server any more.
+class _VehicleGone implements Exception {
+  const _VehicleGone();
 }

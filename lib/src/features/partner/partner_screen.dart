@@ -928,6 +928,9 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
   Future<List<AssignableVehicle>?> _vehicleNeeded(Partner partner, {required bool teksi}) async {
     if (await _vehicleRequired(partner, teksi: teksi) != true) return null;
     List<AssignableVehicle> vehicles;
+    // Read afresh: the screen keeps the list it loaded, which may still
+    // hold a vehicle deleted since (an admin removing a draft).
+    ref.invalidate(assignableVehiclesProvider);
     try {
       vehicles = await ref.read(assignableVehiclesProvider.future).timeout(goOnlineCheckTimeout);
     } catch (_) {

@@ -228,6 +228,20 @@ void main() {
     expect(draftSummary(d!, d.savedAt).detail, 'WXY 1 · Year & colour next');
   });
 
+  testWidgets('a vehicle deleted since it was opened: "removed", and My vehicles instead of Try again', (tester) async {
+    final router = GoRouter(initialLocation: '/v', routes: [
+      GoRoute(path: '/v', builder: (_, _) => const VehicleOnboardingScreen(vehicleId: 'gone')),
+      GoRoute(path: '/drive/vehicles', builder: (_, _) => const Text('vehicles list')),
+    ]);
+    await _pump(tester, const SizedBox(), router: router, vehicles: _FakeVehicles());
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('This vehicle was removed'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('vehicle-gone-list')));
+    await tester.pumpAndSettle();
+    expect(find.text('vehicles list'), findsOneWidget);
+  });
+
   testWidgets('a new vehicle starts with its grant: plate, make & model and the rest come from it', (tester) async {
     final repo = await _pump(
       tester,
