@@ -231,6 +231,27 @@ bool isGrantFiledAsVoc(Map<String, dynamic> d, Map<String, dynamic>? vehicle) {
   return grant != null && _text(d['file_url']) == grant;
 }
 
+/// Whether [name] is the vehicle grant's document: "VOC / Vehicle grant", or
+/// its older name "Vehicle Ownership Certificate".
+bool isVocDocName(String? name) {
+  final l = (name ?? '').toLowerCase();
+  return RegExp(r'\bvoc\b').hasMatch(l) || l.contains('vehicle grant') || l.contains('ownership certificate');
+}
+
+/// The VOC uploaded as a vehicle document when the vehicle has no grant photo
+/// of its own (0528 then copies it to the vehicle): the newest one not
+/// rejected. It is shown on the "VOC / Vehicle grant" line, not twice.
+Map<String, dynamic>? vocDocForGrant(Iterable<Map<String, dynamic>> vehicleDocs, Map<String, dynamic>? vehicle) {
+  if (vehicle == null || _text(vehicle['grant_front_url']) != null) return null;
+  Map<String, dynamic>? best;
+  for (final d in vehicleDocs) {
+    if (_text(d['permit_type_id']) != null || _text(d['file_url']) == null) continue;
+    if (!isVocDocName(_text(d['doc_name'])) || d['status'] == 'Rejected') continue;
+    if (best == null || '${d['uploaded_at'] ?? ''}'.compareTo('${best['uploaded_at'] ?? ''}') > 0) best = d;
+  }
+  return best;
+}
+
 List<Map<String, dynamic>> _newestDocs(Iterable<Map<String, dynamic>> rows) {
   final byDoc = <String, Map<String, dynamic>>{};
   for (final r in rows) {
@@ -398,15 +419,19 @@ List<ReviewLine> applicationReviewLines({
     editValue: types,
   ));
 
+  final vocDoc = vocDocForGrant(vehicleDocs, vehicle);
   if (vehicle != null) {
     final owner = v('owner_match');
+    final grantFiles = vocDoc != null
+        ? [?_url(vocDoc['file_url']), ?_url(vocDoc['file_url_back'])]
+        : [?_url(vehicle['grant_front_url']), ?_url(vehicle['grant_back_url'])];
     lines.addAll([
       ReviewLine(
         key: 'vehicle.grant',
         group: ReviewGroup.vehicle,
         label: vocGrantLabel,
-        files: [?_url(vehicle['grant_front_url']), ?_url(vehicle['grant_back_url'])],
-        value: _url(vehicle['grant_front_url']) == null ? 'Not added' : null,
+        files: grantFiles,
+        value: grantFiles.isEmpty ? 'Not added' : null,
       ),
       field(ReviewGroup.vehicle, 'vehicle.plate', 'Plate', v('plate')),
       field(ReviewGroup.vehicle, 'vehicle.make', 'Make', v('make')),
@@ -475,7 +500,8 @@ List<ReviewLine> applicationReviewLines({
 
   lines.addAll([
     for (final d in _newestDocs(vehicleDocs.where(
-        (d) => _text(d['permit_type_id']) == null && !isGrantFiledAsVoc(d, vehicle))))
+        (d) => _text(d['permit_type_id']) == null && !isGrantFiledAsVoc(d, vehicle) &&
+            (vocDoc == null || '${d['doc_id']}' != '${vocDoc['doc_id']}'))))
       doc('vehicle', ReviewGroup.vehicleDocs, d),
     for (final d in _newestDocs(providerDocs)) doc('provider', ReviewGroup.serviceDocs, d),
   ]);

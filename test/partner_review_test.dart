@@ -291,6 +291,30 @@ void main() {
       expect(isGrantFiledAsVoc({'file_url': 'https://x.test/other.jpg'}, vehicle), isFalse);
     });
 
+    test('a VOC uploaded as a document is the grant line when the vehicle has no grant (0528)', () {
+      final vehicle = {..._vehicle, 'grant_front_url': null, 'grant_back_url': null};
+      final lines = applicationReviewLines(
+        profile: _profile,
+        partner: _partner(),
+        vehicle: vehicle,
+        providerDocs: _providerDocs,
+        vehicleDocs: [
+          ..._vehicleDocs,
+          {'id': 'd8', 'doc_id': 'rdvoc', 'doc_name': 'Vehicle Ownership Certificate', 'file_url': 'https://x.test/old.jpg',
+           'status': 'Rejected', 'uploaded_at': '2026-10-01T00:00:00Z'},
+          {'id': 'd9', 'doc_id': 'rdvoc', 'doc_name': 'Vehicle Ownership Certificate', 'file_url': 'https://x.test/voc.jpg',
+           'status': 'Approved', 'uploaded_at': '2026-10-03T00:00:00Z'},
+        ],
+        serviceStatuses: _statuses,
+      );
+      final grant = lines.firstWhere((l) => l.key == 'vehicle.grant');
+      expect(grant.files, ['https://x.test/voc.jpg']);
+      expect(grant.value, isNull);
+      expect(lines.map((l) => l.key), isNot(contains('doc:vehicle:rdvoc')));
+      expect(isVocDocName('Vehicle Ownership Certificate'), isTrue);
+      expect(isVocDocName('Vehicle Insurance'), isFalse);
+    });
+
     test('a vehicle owned by someone else needs the authorisation letter; a mismatched ID is flagged', () {
       final lines = applicationReviewLines(
         profile: {..._profile, 'id_mismatch': true, 'id_number_typed': '1', 'id_number_read': '2'},
