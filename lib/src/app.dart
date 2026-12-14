@@ -1302,7 +1302,28 @@ class _GetRideAppState extends ConsumerState<GetRideApp> {
     super.dispose();
   }
 
-  void _open(String route) => ref.read(routerProvider).go(route);
+  /// Opens [route] for a tapped notification (or a popup's Open). It waits
+  /// for the app's navigator and the end of the current frame, so a tap
+  /// that lands while the app is coming back to the front (mid-navigation)
+  /// does not take it down, and a failure is logged rather than thrown.
+  void _open(String route) => unawaited(_openWhenReady(route));
+
+  Future<void> _openWhenReady(String route) async {
+    for (var i = 0; i < 60 && mounted; i++) {
+      final router = ref.read(routerProvider);
+      if (router.routerDelegate.navigatorKey.currentContext != null) {
+        await WidgetsBinding.instance.endOfFrame;
+        if (!mounted) return;
+        try {
+          if ('${router.routerDelegate.currentConfiguration.uri}' != route) router.go(route);
+        } catch (e, st) {
+          debugPrint('[push] could not open $route: $e\n$st');
+        }
+        return;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+  }
 
   /// Support's request [id] (Edit Partner › Change status, 0286), or the
   /// driver's open one: run through the driver's own buttons

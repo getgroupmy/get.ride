@@ -50,8 +50,17 @@ abstract final class AppLaunch {
     firstAppLocation = path;
   }
 
+  /// The page a tapped notification opened this run on: the launch is that
+  /// page, not home, so the launch rules (the driver's console, the meter)
+  /// leave it there.
+  static String? fromNotification;
+
+  /// Notes that a notification launched the app onto [route].
+  static void openedFromNotification(String route) => fromNotification = route;
+
   /// Whether this run started on home, so home is the launch landing.
-  static bool get startedHome => firstAppLocation == null || firstAppLocation == '/';
+  static bool get startedHome =>
+      (fromNotification == null || fromNotification == '/') && (firstAppLocation == null || firstAppLocation == '/');
 }
 
 /// A tablet, as Expo's `useResponsive` decides it: the shortest side at
