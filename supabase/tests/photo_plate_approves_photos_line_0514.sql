@@ -4,7 +4,7 @@
 --   * no check, or a failed one: the line waits for the reviewer;
 --   * the check passing approves it, with the four photos as its seen value;
 --   * new photos clear the check (0485) and the decision stays the reviewer's;
---   * an application already approved is not touched.
+--   * an application with the driver (changes-needed) is not touched (0529 ticks approved ones).
 --
 -- Runs in one transaction and is rolled back. Made-up values only.
 -- ============================================================================
@@ -36,7 +36,7 @@ insert into public.partners (id, auth_user_id, name, phone, status, partner_type
    'unapproved', '{Test0514 Car}', '00000000-0000-0000-0000-0000000514c1',
    '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}'),
   ('00000000-0000-0000-0000-0000000514f2', '00000000-0000-0000-0000-0000000514b2', 'Test Approved', '+60100005142',
-   'approved', '{Test0514 Car}', '00000000-0000-0000-0000-0000000514c2',
+   'changes-needed', '{Test0514 Car}', '00000000-0000-0000-0000-0000000514c2',
    '{Malaysia}', '{Malaysia|Selangor}', '{Malaysia|Selangor|Ampang}')
 on conflict (id) do nothing;
 
@@ -69,6 +69,6 @@ select public.vehicle_photos_check_apply('00000000-0000-0000-0000-0000000514c2',
   '{"ok": true, "seen_in": "front", "reads": {"front": "TST5142"}, "missing": []}');
 select pg_temp.check(not exists (select 1 from public.partner_review_items
                                   where partner_id = '00000000-0000-0000-0000-0000000514f2'),
-  'an approved application is not touched');
+  'an application with the driver is not touched');
 
 rollback;
