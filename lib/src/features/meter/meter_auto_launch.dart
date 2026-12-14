@@ -230,6 +230,9 @@ Future<void> maybeAutoLaunchMeter(BuildContext context, WidgetRef ref) async {
     return;
   }
   if (!context.mounted) return;
+  // A notification tapped while this was being worked out opened its own
+  // page: that stays.
+  if (!AppLaunch.startedHome) return;
   switch (target) {
     case LaunchPartnerTrip(:final requestId):
       unawaited(GoRouter.of(context).push('/drive/trip/$requestId'));

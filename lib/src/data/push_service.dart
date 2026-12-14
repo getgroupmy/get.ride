@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../core/call_ring.dart';
+import '../core/launch_destination.dart' show AppLaunch;
 import '../core/push_logic.dart';
 import 'call_ringer.dart';
 
@@ -139,6 +140,8 @@ class PushService {
       if (message != null) unawaited(_ack(message.data, 'read'));
       final route = message == null ? null : pushRouteFor(message.data);
       if (route == null) return;
+      // The launch is this notification's page, not the launch rules' one.
+      AppLaunch.openedFromNotification(route);
       if (_taps.hasListener) {
         _taps.add(route);
       } else {

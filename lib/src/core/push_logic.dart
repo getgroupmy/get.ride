@@ -104,6 +104,10 @@ String? pushPlatformName(TargetPlatform platform) => switch (platform) {
 /// triggers attach (migrations 0067 / 0077 / 0129 / 0131). Null
 /// opens the app wherever it was.
 String? pushRouteFor(Map<String, dynamic> data) {
+  // A page the server names itself (the office NAS alerts, 0318): any in-app
+  // path, never an outside link.
+  final named = data['route'];
+  if (named is String && named.startsWith('/') && !named.startsWith('//')) return named;
   switch (data['type']) {
     case 'ride_request':
     case 'ride_request_fare_raised':
@@ -257,6 +261,36 @@ String? pushRouteFor(Map<String, dynamic> data) {
       return partner is String && partner.isNotEmpty
           ? '/admin/m/partner-review?id=${Uri.encodeComponent(partner)}'
           : '/admin/partners';
+    case 'document_request':
+      // An approver asked for a document (Pending Upload › Notify, 0396):
+      // where the person uploads it.
+      final vehicle = data['vehicle_id'];
+      if (data['source'] == 'vehicle') {
+        return vehicle is String && vehicle.isNotEmpty ? '/drive/vehicles/${Uri.encodeComponent(vehicle)}' : '/drive/vehicles';
+      }
+      return '/drive/onboarding';
+    case 'document_expiry':
+      // A document running out (0254): the vehicle's documents, else the
+      // driver's own.
+      return data['doc_table'] == 'vehicle_documents' ? '/drive/vehicles' : '/drive/onboarding';
+    // The admins' server alerts: the page that server is set up on.
+    case 'waze_server_status':
+      // A Waze route server down or back (0411 / 0522).
+      return '/admin/waze-route';
+    case 'provider_server_status':
+      // A monitored server in Admin › API Keys (0440).
+      return '/admin/m/api-keys';
+    case 'face_server_status':
+      // The face match server on the office NAS (0347).
+      return '/admin/m/office-nas';
+    case 'doc_reader_status':
+      // A document reader (0348).
+      return '/admin/m/document-reading';
+    case 'gateway_status':
+      // An SMS gateway phone (0178): SMS / WhatsApp.
+      return '/admin/messaging';
+    case 'office_nas':
+      return '/admin/m/office-nas';
     case 'vehicle_status':
       final vehicle = data['vehicle_id'];
       return vehicle is String && vehicle.isNotEmpty ? '/drive/vehicles/${Uri.encodeComponent(vehicle)}' : '/drive';
