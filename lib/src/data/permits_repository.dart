@@ -152,6 +152,123 @@ List<PermitRequest> _requests(Object? res) => [
     if (r is Map) PermitRequest.fromJson(r.cast<String, dynamic>()),
 ];
 
+/// One row of the permit board (migration 0533): a request or an ended
+/// exemption (Pending), a vehicle on an exemption (Temporary), or an approved
+/// permit (Approved).
+class PermitBoardItem {
+  const PermitBoardItem({
+    required this.kind,
+    required this.vehicleId,
+    this.requestId,
+    this.documentId,
+    this.permitTypeId,
+    this.permitName = '',
+    this.plate = '',
+    this.vehicleLabel = '',
+    this.ownerName = '',
+    this.note,
+    this.createdAt,
+    this.bypassUntil,
+    this.bypassSetAt,
+    this.bypassSetByName,
+    this.documentNumber,
+    this.validUntil,
+    this.permitState,
+    this.fileUrl,
+    this.reviewedByName,
+    this.defaultDays,
+    this.canExempt = false,
+    this.canRevoke = false,
+  });
+
+  factory PermitBoardItem.fromJson(Map<String, dynamic> j) {
+    String? s(Object? v) {
+      final t = v?.toString().trim();
+      return t == null || t.isEmpty ? null : t;
+    }
+
+    DateTime? d(Object? v) => v == null ? null : DateTime.tryParse(v.toString());
+    return PermitBoardItem(
+      kind: s(j['kind']) ?? '',
+      vehicleId: s(j['vehicle_id']) ?? '',
+      requestId: s(j['request_id']),
+      documentId: s(j['document_id']),
+      permitTypeId: s(j['permit_type_id']),
+      permitName: s(j['permit_name']) ?? '',
+      plate: s(j['plate']) ?? '',
+      vehicleLabel: s(j['vehicle_label']) ?? '',
+      ownerName: s(j['requested_by_name']) ?? s(j['owner_name']) ?? '',
+      note: s(j['note']),
+      createdAt: d(j['created_at']),
+      bypassUntil: d(j['bypass_until']),
+      bypassSetAt: d(j['bypass_set_at']),
+      bypassSetByName: s(j['bypass_set_by_name']),
+      documentNumber: s(j['document_number']),
+      validUntil: d(j['valid_until']),
+      permitState: s(j['permit_state']),
+      fileUrl: s(j['file_url']),
+      reviewedByName: s(j['reviewed_by_name']),
+      defaultDays: (j['default_days'] as num?)?.toInt(),
+      canExempt: j['can_exempt'] == true,
+      canRevoke: j['can_revoke'] == true,
+    );
+  }
+
+  /// request or ended (Pending), temporary, approved.
+  final String kind;
+  final String vehicleId;
+  final String? requestId;
+  final String? documentId;
+  final String? permitTypeId;
+  final String permitName;
+  final String plate;
+  final String vehicleLabel;
+
+  /// Who asked (a request), else the vehicle's owner.
+  final String ownerName;
+  final String? note;
+
+  /// When asked, when the exemption ended, or when the permit was approved.
+  final DateTime? createdAt;
+  final DateTime? bypassUntil;
+  final DateTime? bypassSetAt;
+  final String? bypassSetByName;
+  final String? documentNumber;
+  final DateTime? validUntil;
+
+  /// with, expired, pending or without.
+  final String? permitState;
+  final String? fileUrl;
+  final String? reviewedByName;
+
+  /// The country's exemption days.
+  final int? defaultDays;
+  final bool canExempt;
+  final bool canRevoke;
+
+  bool get isRequest => kind == 'request';
+  bool get isEnded => kind == 'ended';
+
+  /// What the search box matches.
+  String get searchText => [plate, vehicleLabel, ownerName, permitName, documentNumber ?? ''].join(' ').toLowerCase();
+}
+
+class PermitBoard {
+  const PermitBoard({this.pending = const [], this.temporary = const [], this.approved = const []});
+
+  factory PermitBoard.fromJson(Map<String, dynamic> j) {
+    List<PermitBoardItem> list(Object? v) => [
+      for (final r in (v as List?) ?? const [])
+        if (r is Map) PermitBoardItem.fromJson(r.cast<String, dynamic>()),
+    ];
+    return PermitBoard(pending: list(j['pending']), temporary: list(j['temporary']), approved: list(j['approved']));
+  }
+
+  final List<PermitBoardItem> pending;
+  final List<PermitBoardItem> temporary;
+  final List<PermitBoardItem> approved;
+}
+
 class PermitsRepository {
   PermitsRepository(this._db);
   final SupabaseClient _db;
@@ -259,14 +376,39 @@ class PermitsRepository {
   /// The driver's requests: open ones and those settled in the last 30 days.
   Future<List<PermitRequest>> myPermitRequests() async => _requests(await _db.rpc('my_permit_requests'));
 
-  /// The open requests an admin or approver can act on.
-  Future<List<PermitRequest>> permitRequestsToHandle() async =>
-      _requests(await _db.rpc('permit_requests_to_handle'));
-
-  /// Gives the request's vehicle a temporary exemption (its permit bypass).
-  Future<PermitRequest> exemptPermitRequest(String requestId) async {
-    final res = await _db.rpc('permit_request_exempt', params: {'p_request': requestId});
+  /// Gives the request's vehicle a temporary exemption (its permit bypass)
+  /// for [days], or the country's days when null.
+  Future<PermitRequest> exemptPermitRequest(String requestId, {int? days}) async {
+    final res = await _db.rpc('permit_request_exempt', params: {'p_request': requestId, 'p_days': ?days});
     return PermitRequest.fromJson((res as Map).cast<String, dynamic>());
+  }
+
+  /// The permit board: Pending, Temporary and Approved (0533).
+  Future<PermitBoard> permitBoard() async {
+    final res = await _db.rpc('permit_board');
+    return PermitBoard.fromJson(((res as Map?) ?? const {}).cast<String, dynamic>());
+  }
+
+  /// Gives (or changes) a vehicle's exemption: [days], or the country's when null. Returns its end.
+  Future<DateTime?> exemptVehicle(String vehicleId, {int? days}) async {
+    final res = await _db.rpc('permit_board_exempt', params: {'p_vehicle': vehicleId, 'p_days': ?days});
+    return res == null ? null : DateTime.tryParse(res.toString());
+  }
+
+  /// Ends a vehicle's exemption now.
+  Future<void> endExemption(String vehicleId) =>
+      _db.rpc('permit_board_end_exemption', params: {'p_vehicle': vehicleId});
+
+  /// Revokes an approved permit; with [exempt], gives an exemption of [days]
+  /// (the country's when null) in the same step. Returns the exemption's end.
+  Future<DateTime?> revokePermit(String documentId, {bool exempt = false, int? days}) async {
+    final res = await _db.rpc('permit_board_revoke', params: {
+      'p_document': documentId,
+      'p_exempt': exempt,
+      'p_days': ?days,
+    });
+    final until = res is Map ? res['bypass_until'] : null;
+    return until == null ? null : DateTime.tryParse(until.toString());
   }
 
   /// Saves an admin's upload of a vehicle permit (approved: it is GET.ride's own).
@@ -327,7 +469,7 @@ final myPermitRequestsProvider = FutureProvider.autoDispose<List<PermitRequest>>
   (ref) => ref.watch(permitsRepositoryProvider).myPermitRequests(),
 );
 
-/// The permit requests waiting for the admin or approver.
-final permitRequestsToHandleProvider = FutureProvider.autoDispose<List<PermitRequest>>(
-  (ref) => ref.watch(permitsRepositoryProvider).permitRequestsToHandle(),
+/// The permit board for the admin or approver (Pending, Temporary, Approved).
+final permitBoardProvider = FutureProvider.autoDispose<PermitBoard>(
+  (ref) => ref.watch(permitsRepositoryProvider).permitBoard(),
 );

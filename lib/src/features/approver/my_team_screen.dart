@@ -17,7 +17,7 @@ import '../../core/permits.dart' show PermitItem, PermitStatus;
 import '../../widgets/date_boxes.dart' show DateBoxesField;
 import '../../core/secure_screen.dart';
 import '../../data/approver_inbox_repository.dart';
-import '../../data/permits_repository.dart' show PermitRequest;
+import '../../data/permits_repository.dart' show PermitBoardItem;
 import '../../data/document_ai_repository.dart' show documentAiRepositoryProvider;
 import '../../data/partner_doc_check.dart' show partnerTypeEntriesProvider;
 import '../../data/vehicle_catalog_repository.dart'
@@ -4868,25 +4868,29 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
   }
 }
 
-/// A driver's permit request (migration 0532): the approver puts the permit
-/// on file with [VehiclePermitSheet]. True when saved.
-Future<bool?> openApproverPermitUpload(BuildContext context, WidgetRef ref, PermitRequest r) async {
-  final card = await ref.read(approverVehiclePermitCardProvider(r.vehicleId).future);
-  final permit = card?.permits.where((p) => p.typeId == r.permitTypeId).firstOrNull;
+/// The permit board's Upload permit (migrations 0532/0533): the approver puts
+/// the permit on file with [VehiclePermitSheet] — the one the row names, else
+/// the first the vehicle still needs. True when saved.
+Future<bool?> openApproverPermitUpload(BuildContext context, WidgetRef ref, PermitBoardItem item) async {
+  final card = await ref.read(approverVehiclePermitCardProvider(item.vehicleId).future);
+  final permits = card?.permits ?? const <PermitItem>[];
+  final permit = permits.where((p) => p.typeId == item.permitTypeId).firstOrNull ??
+      permits.where((p) => p.state != 'with').firstOrNull ??
+      permits.firstOrNull;
   if (!context.mounted) return null;
   if (permit == null) {
     unawaited(showAppNotice(
       id: 'notice.approver-permit', context: context,
-      message: "This vehicle isn't in your scope, or the permit no longer applies to it.", kind: NoticeKind.error));
+      message: "This vehicle isn't in your scope, or no permit applies to it.", kind: NoticeKind.error));
     return null;
   }
   final saved = await showAppSheet<bool>(
     id: 'approvals.permit-upload',
     context: context,
     isScrollControlled: true,
-    builder: (_) => VehiclePermitSheet(vehicleId: r.vehicleId, plate: card?.plate ?? r.plate, permit: permit),
+    builder: (_) => VehiclePermitSheet(vehicleId: item.vehicleId, plate: card?.plate ?? item.plate, permit: permit),
   );
-  if (saved == true) ref.invalidate(approverVehiclePermitCardProvider(r.vehicleId));
+  if (saved == true) ref.invalidate(approverVehiclePermitCardProvider(item.vehicleId));
   return saved;
 }
 

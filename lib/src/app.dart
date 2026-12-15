@@ -634,7 +634,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           // Order dispatch (0251): a stand's console, its staff and charges, a fleet.
           GoRoute(path: '/dispatch', builder: (_, _) => const DispatchScreen()),
           // Approvals (0349/0350): a delegated approver's scoped document inbox.
-          GoRoute(path: '/approvals', builder: (_, s) => ApproverInboxScreen(initialTab: s.uri.queryParameters['tab'])),
+          GoRoute(
+            path: '/approvals',
+            builder: (_, s) => ApproverInboxScreen(
+              initialTab: s.uri.queryParameters['tab'],
+              section: s.uri.queryParameters['section'],
+            ),
+          ),
           // Document authenticity (0486): the flagged files the approver covers.
           GoRoute(path: approverAuthenticityPath, builder: (_, _) => const DocumentAuthenticityScreen()),
           // My Team (0357): the people an approver covers; a member opens with

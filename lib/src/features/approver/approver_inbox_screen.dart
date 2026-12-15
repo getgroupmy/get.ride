@@ -18,7 +18,7 @@ import '../../widgets/common.dart';
 import '../../widgets/date_boxes.dart';
 import '../../widgets/offline_strip.dart';
 import '../../widgets/page_style_host.dart';
-import '../../widgets/permit_requests_list.dart';
+import '../../widgets/permit_board_view.dart';
 import '../../widgets/storage_image.dart';
 import 'approver_document_reading_screen.dart' show openApproverDocumentReading;
 import 'my_team_screen.dart' show openApproverPermitUpload;
@@ -28,10 +28,13 @@ import 'my_team_screen.dart' show openApproverPermitUpload;
 /// approver with can_approve decides it there (0351). The server re-checks the
 /// scope and permission before writing.
 class ApproverInboxScreen extends ConsumerWidget {
-  const ApproverInboxScreen({super.key, this.initialTab});
+  const ApproverInboxScreen({super.key, this.initialTab, this.section});
 
   /// `permits` opens on the Permits tab (a permit request's push).
   final String? initialTab;
+
+  /// The Permits tab's list: pending, temporary or approved.
+  final String? section;
 
   static IconData iconFor(String source) => switch (source) {
         'partner' => Icons.badge_outlined,
@@ -93,10 +96,11 @@ class ApproverInboxScreen extends ConsumerWidget {
               _reviewTab(context, ref, liveness: false),
               _reviewTab(context, ref, liveness: true),
               const _PendingUploadTab(),
-              // Drivers' permit requests (migration 0532).
-              PermitRequestsList(
-                sheetId: 'approvals.permit-request',
-                onUpload: (c, r) => openApproverPermitUpload(c, ref, r),
+              // Drivers' permit requests and exemptions, and permits on file (0532/0533).
+              PermitBoardView(
+                idPrefix: 'approvals',
+                initial: permitBoardSectionFrom(section),
+                onUpload: (c, i) => openApproverPermitUpload(c, ref, i),
               ),
             ],
           ),

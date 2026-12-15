@@ -25,8 +25,8 @@ import 'doc_fields_section.dart';
 import 'online_selfie_check_screen.dart' show onlineSelfieCloserCountProvider;
 import 'signin_checks_review.dart';
 import 'people/permit_type_editor.dart' show showPermitUploadDialog;
-import '../../data/permits_repository.dart' show PermitRequest, permitRequestsToHandleProvider, permitsRepositoryProvider;
-import '../../widgets/permit_requests_list.dart';
+import '../../data/permits_repository.dart' show PermitBoardItem, permitBoardProvider, permitsRepositoryProvider;
+import '../../widgets/permit_board_view.dart';
 
 final adminDocsProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, String>(
   (ref, table) async {
@@ -189,11 +189,12 @@ const _docFilters = {
 };
 
 class AdminDocumentsScreen extends ConsumerStatefulWidget {
-  const AdminDocumentsScreen({super.key, this.vehicle = false, this.signIn = false, this.permits = false});
+  const AdminDocumentsScreen({super.key, this.vehicle = false, this.signIn = false, this.permits = false, this.permitSection});
   final bool vehicle;
 
-  /// Opens on the drivers' permit requests (0532).
+  /// Opens on the permit board (0532/0533), on [permitSection]'s list.
   final bool permits;
+  final String? permitSection;
 
   /// Opens on the dispatch IDs' selfies and IDs (0281).
   final bool signIn;
@@ -210,19 +211,24 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
 
   String get _table => _vehicle ? 'vehicle_documents' : 'provider_documents';
 
-  /// A driver's permit request: upload the permit (a PDF, or a photo kept as one).
-  Future<bool?> _uploadPermit(BuildContext context, PermitRequest r) async {
+  /// The permit board's Upload permit: the permit the row names, else the
+  /// first the vehicle still needs (a PDF, or a photo kept as one).
+  Future<bool?> _uploadPermit(BuildContext context, PermitBoardItem item) async {
     final repo = ref.read(permitsRepositoryProvider);
-    final (vehicle, types) = await (repo.adminVehicle(r.vehicleId), repo.permitTypes()).wait;
-    final type = types.where((t) => t.id == r.permitTypeId).firstOrNull;
+    final (vehicle, types) = await (repo.adminVehicle(item.vehicleId), repo.permitTypes()).wait;
+    final permits = vehicle?.permits ?? const [];
+    final existing = permits.where((p) => p.typeId == item.permitTypeId).firstOrNull ??
+        permits.where((p) => p.state != 'with').firstOrNull ??
+        permits.firstOrNull;
+    final type = types.where((t) => t.id == (existing?.typeId ?? item.permitTypeId)).firstOrNull;
     if (!context.mounted) return null;
     if (vehicle == null || type == null) {
-      showError(context, 'This vehicle or permit type is no longer available.');
+      showError(context, 'No permit applies to this vehicle any more.');
       return null;
     }
-    final existing = vehicle.permits.where((p) => p.typeId == r.permitTypeId).firstOrNull;
     return showPermitUploadDialog(context, vehicle: vehicle, type: type, existing: existing?.fileUrl == null ? null : existing);
   }
+
 
   /// A permit GET.ride still has to upload: read-only (no file, nothing to
   /// edit, delete or approve here), with the way into the application.
@@ -606,9 +612,9 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
                 ButtonSegment(
                   value: 'permits',
                   // Drivers asking for a missing vehicle permit (0532).
-                  label: Text(switch (ref.watch(permitRequestsToHandleProvider).value?.length ?? 0) {
-                    final n when n > 0 => 'Permit requests ($n)',
-                    _ => 'Permit requests',
+                  label: Text(switch (ref.watch(permitBoardProvider).value?.pending.length ?? 0) {
+                    final n when n > 0 => 'Permits ($n)',
+                    _ => 'Permits',
                   }),
                   icon: const Icon(Icons.assignment_late_outlined),
                 ),
@@ -621,7 +627,13 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
         if (_tab == 'signin')
           const Expanded(child: SignInChecksReview())
         else if (_tab == 'permits')
-          Expanded(child: PermitRequestsList(sheetId: 'admin-documents.permit-request', onUpload: _uploadPermit))
+          Expanded(
+            child: PermitBoardView(
+              idPrefix: 'admin-documents',
+              initial: permitBoardSectionFrom(widget.permitSection),
+              onUpload: _uploadPermit,
+            ),
+          )
         else ...[
         FilterBar(
           filters: _docFilters,
