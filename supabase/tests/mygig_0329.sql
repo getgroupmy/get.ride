@@ -58,6 +58,20 @@ insert into public.driver_presence (profile_id, online, lat, lng, updated_at) va
   ('00000000-0000-0000-0000-0000000329d2', true, 3.11, 101.66, now()),
   ('00000000-0000-0000-0000-0000000329d3', true, 3.11, 101.66, now())
 on conflict (profile_id) do update set online = true, updated_at = now();
+-- 0530: myGiG needs an active vehicle; each test driver is driving one.
+insert into public.vehicle (id, auth_user_id, plate, make, model, status)
+select gen_random_uuid(), d.profile_id, coalesce(nullif(p.plate, ''), 'T530' || right(d.profile_id::text, 6)),
+       nullif(split_part(coalesce(p.vehicle, ''), ' ', 1), ''),
+       nullif(trim(substr(coalesce(p.vehicle, ''), length(split_part(coalesce(p.vehicle, ''), ' ', 1)) + 1)), ''),
+       'approved'
+  from public.driver_presence d
+  left join public.partners p on p.auth_user_id = d.profile_id
+ where d.profile_id::text like '00000000-0000-0000-0000-0000000329%'
+   and not exists (select 1 from public.vehicle v where v.auth_user_id = d.profile_id);
+insert into public.vehicle_active_session (vehicle_id, user_id)
+select v.id, v.auth_user_id from public.vehicle v
+ where v.auth_user_id::text like '00000000-0000-0000-0000-0000000329%'
+   and not exists (select 1 from public.vehicle_active_session s where s.user_id = v.auth_user_id);
 insert into public.admin_access (profile_id, page, access_level)
 values ('00000000-0000-0000-0000-0000000329e1', 'admin-mygig', 'edit');
 -- The partner type with myGiG on, and a published app version.
@@ -259,6 +273,14 @@ update public.driver_presence set online = false where profile_id = '00000000-00
 select pg_temp.check(pg_temp.value_as('00000000-0000-0000-0000-0000000329d1',
   'select public.mygig_lookup_phone(''10 032 9011'', 3.11, 101.66)::text') like 'MYGIG_OFFLINE%', 'only while online');
 update public.driver_presence set online = true where profile_id = '00000000-0000-0000-0000-0000000329d1';
+-- 0530: and only with an active vehicle.
+create temp table t530_session as
+  select * from public.vehicle_active_session where user_id = '00000000-0000-0000-0000-0000000329d1';
+delete from public.vehicle_active_session where user_id = '00000000-0000-0000-0000-0000000329d1';
+select pg_temp.check(pg_temp.value_as('00000000-0000-0000-0000-0000000329d1',
+  'select public.mygig_lookup_phone(''10 032 9011'', 3.11, 101.66)::text') like 'MYGIG_NO_VEHICLE%', 'only with an active vehicle');
+insert into public.vehicle_active_session select * from t530_session;
+drop table t530_session;
 select pg_temp.check(pg_temp.value_as('00000000-0000-0000-0000-0000000329d3',
   'select public.mygig_lookup_phone(''10 032 9011'', 3.11, 101.66)::text') like 'MYGIG_TYPE%', 'only with myGiG access');
 select pg_temp.rule('{"lookupPer10Min": 5}');

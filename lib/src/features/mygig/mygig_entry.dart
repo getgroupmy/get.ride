@@ -17,7 +17,7 @@ import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
 import 'mygig_delivery_new.dart' show mygigDeliveryNewPath;
 import 'mygig_delivery_settings.dart' show mygigDeliverySettingsPath;
-import 'mygig_vehicle.dart' show ensureMygigVehicle;
+import 'mygig_vehicle.dart' show ensureMygigOnline, ensureMygigVehicle;
 
 /// Where myGiG lives in the driver app.
 const mygigNewPath = '/drive/mygig';
@@ -25,9 +25,11 @@ const mygigSettingsPath = '/drive/mygig/settings';
 const mygigPassPath = '/drive/mygig/pass';
 
 /// The driver taps myGiG (button or menu) at [lat]/[lng].
-/// myGiG needs an active vehicle first ([ensureMygigVehicle]).
+/// myGiG needs an active vehicle first ([ensureMygigVehicle]), and the
+/// driver online ([ensureMygigOnline]).
 Future<void> openMygig(BuildContext context, WidgetRef ref, {double? lat, double? lng}) async {
   if (!await ensureMygigVehicle(context, ref) || !context.mounted) return;
+  if (!await ensureMygigOnline(context, ref) || !context.mounted) return;
   MygigConfig c;
   try {
     c = await ref.read(mygigRepositoryProvider).config(lat: lat, lng: lng);

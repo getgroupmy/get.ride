@@ -14,8 +14,10 @@ import '../../admin/screens/meterapp/display_logic.dart'
 import '../../core/vehicle_assignment.dart';
 import '../../core/vehicle_onboarding.dart' show firstVehicleStep;
 import '../../data/vehicle_assignment_repository.dart';
+import '../../widgets/app_notice.dart' show showAppNotice;
 import '../../widgets/common.dart' show showInfo;
 import '../../widgets/page_style_host.dart';
+import '../partner/driver_online.dart' show driverOnlineProvider;
 import '../partner/partner_menu.dart' show partnerMenuAction;
 import '../partner/vehicle_picker.dart' show VehiclePickerSheet;
 
@@ -28,6 +30,28 @@ bool mygigLockedFor(List<AssignableVehicle>? vehicles) => vehicles != null && !v
 
 /// Whether myGiG is greyed out for want of an active vehicle, watched.
 bool mygigNeedsVehicle(WidgetRef ref) => mygigLockedFor(ref.watch(assignableVehiclesProvider).value);
+
+/// Whether a side menu row is greyed out: the three myGiG rows without an
+/// active vehicle, and myGiG itself while the driver is offline too.
+bool mygigRowLocked(WidgetRef ref, String id) {
+  if (!mygigVehicleMenuIds.contains(id)) return false;
+  if (mygigNeedsVehicle(ref)) return true;
+  return id == mygigMenuItemId && !ref.watch(driverOnlineProvider);
+}
+
+/// myGiG needs the driver online as well (the server refuses MYGIG_OFFLINE):
+/// true when they are, else the modal saying so.
+Future<bool> ensureMygigOnline(BuildContext context, WidgetRef ref) async {
+  if (ref.read(driverOnlineProvider)) return true;
+  await showAppNotice(
+    id: 'notice.mygig',
+    context: context,
+    title: 'Go online for myGiG',
+    message: 'myGiG needs you online with your active vehicle. Turn on Online on the home screen, '
+        'then tap myGiG again.',
+  );
+  return false;
+}
 
 /// The modal's words for [gate]: title, message and button.
 ({String title, String message, String button}) mygigVehicleAsk(VehicleGate gate, List<AssignableVehicle> vehicles) {
@@ -147,5 +171,7 @@ Future<bool> ensureMygigVehicle(BuildContext context, WidgetRef ref, {VoidCallba
 /// ([close]) when a page opens.
 Future<void> mygigMenuAfterVehicle(BuildContext context, WidgetRef ref, String id, {required VoidCallback close}) async {
   if (!await ensureMygigVehicle(context, ref, beforeOpen: close) || !context.mounted) return;
+  if (id == mygigMenuItemId && !await ensureMygigOnline(context, ref)) return;
+  if (!context.mounted) return;
   partnerMenuAction(context, ref, id, close: close);
 }
