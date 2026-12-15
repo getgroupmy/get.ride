@@ -10,12 +10,14 @@ import 'package:uuid/uuid.dart';
 import '../../admin/admin_providers.dart' show adminAccessProvider;
 import '../../admin/screens/people/people_logic.dart' show partnerTypeOptions;
 import '../../admin/screens/people/people_widgets.dart' show PartnerTypeField;
+import '../../admin/screens/people/doc_pdf.dart' show docPdfToolsProvider, docPdfProblem, pdfPreviewName;
 import '../../admin/screens/meterapp/pick_image.dart' show pickDocumentImage, PickedImage;
 import '../../core/ic_info.dart' show malaysianIcInfo;
 import '../../core/permits.dart' show PermitItem, PermitStatus;
 import '../../widgets/date_boxes.dart' show DateBoxesField;
 import '../../core/secure_screen.dart';
 import '../../data/approver_inbox_repository.dart';
+import '../../data/permits_repository.dart' show PermitRequest;
 import '../../data/document_ai_repository.dart' show documentAiRepositoryProvider;
 import '../../data/partner_doc_check.dart' show partnerTypeEntriesProvider;
 import '../../data/vehicle_catalog_repository.dart'
@@ -4658,7 +4660,7 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
       id: 'approver.vehicle-permit',
       context: context,
       isScrollControlled: true,
-      builder: (_) => _VehiclePermitSheet(vehicleId: widget.vehicleId, plate: widget.plate, permit: p),
+      builder: (_) => VehiclePermitSheet(vehicleId: widget.vehicleId, plate: widget.plate, permit: p),
     );
     if (saved == true) ref.invalidate(approverVehiclePermitCardProvider(widget.vehicleId));
   }
@@ -4866,21 +4868,43 @@ class _PermitsSectionState extends ConsumerState<_PermitsSection> {
   }
 }
 
+/// A driver's permit request (migration 0532): the approver puts the permit
+/// on file with [VehiclePermitSheet]. True when saved.
+Future<bool?> openApproverPermitUpload(BuildContext context, WidgetRef ref, PermitRequest r) async {
+  final card = await ref.read(approverVehiclePermitCardProvider(r.vehicleId).future);
+  final permit = card?.permits.where((p) => p.typeId == r.permitTypeId).firstOrNull;
+  if (!context.mounted) return null;
+  if (permit == null) {
+    unawaited(showAppNotice(
+      id: 'notice.approver-permit', context: context,
+      message: "This vehicle isn't in your scope, or the permit no longer applies to it.", kind: NoticeKind.error));
+    return null;
+  }
+  final saved = await showAppSheet<bool>(
+    id: 'approvals.permit-upload',
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => VehiclePermitSheet(vehicleId: r.vehicleId, plate: card?.plate ?? r.plate, permit: permit),
+  );
+  if (saved == true) ref.invalidate(approverVehiclePermitCardProvider(r.vehicleId));
+  return saved;
+}
+
 /// Put a vehicle permit (the EVP / APAD e-hailing permit, or any other) on file
 /// (migration 0386): type or scan its number and expiry. "Scan a photo" runs
 /// the same AI reader the upload forms use and fills the fields; the chosen
 /// image is attached after saving. Pops `true` when the permit was written.
-class _VehiclePermitSheet extends ConsumerStatefulWidget {
-  const _VehiclePermitSheet({required this.vehicleId, this.plate, required this.permit});
+class VehiclePermitSheet extends ConsumerStatefulWidget {
+  const VehiclePermitSheet({super.key, required this.vehicleId, this.plate, required this.permit});
   final String vehicleId;
   final String? plate;
   final PermitItem permit;
 
   @override
-  ConsumerState<_VehiclePermitSheet> createState() => _VehiclePermitSheetState();
+  ConsumerState<VehiclePermitSheet> createState() => VehiclePermitSheetState();
 }
 
-class _VehiclePermitSheetState extends ConsumerState<_VehiclePermitSheet> {
+class VehiclePermitSheetState extends ConsumerState<VehiclePermitSheet> {
   final _number = TextEditingController();
   final _expiry = TextEditingController();
   PickedImage? _image;
@@ -4913,6 +4937,28 @@ class _VehiclePermitSheetState extends ConsumerState<_VehiclePermitSheet> {
   Future<void> _scan() async {
     final picked = await pickDocumentImage(context);
     if (picked == null || !mounted) return;
+    await _read(picked);
+  }
+
+  /// A PDF of the permit: its first page becomes the image that is read and
+  /// stored (approver-upload keeps images only).
+  Future<void> _pdf() async {
+    final tools = ref.read(docPdfToolsProvider);
+    final f = await tools.pick();
+    if (f == null || !mounted) return;
+    final problem = docPdfProblem(f.name, f.bytes.length);
+    final png = problem == null ? await tools.firstPagePng(f.bytes) : null;
+    if (!mounted) return;
+    if (png == null) {
+      unawaited(showAppNotice(
+        id: 'notice.approver-permit', context: context,
+        message: problem ?? "That PDF couldn't be read. Try a photo instead.", kind: NoticeKind.error));
+      return;
+    }
+    await _read((bytes: png, name: pdfPreviewName(f.name), ext: 'png', contentType: 'image/png'));
+  }
+
+  Future<void> _read(PickedImage picked) async {
     setState(() {
       _image = picked;
       _scanning = true;
@@ -5015,6 +5061,13 @@ class _VehiclePermitSheetState extends ConsumerState<_VehiclePermitSheet> {
                   ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.document_scanner_outlined, size: 18),
               label: Text(_image == null ? 'Scan a photo' : 'Photo selected · scan again'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const ValueKey('permit-pdf'),
+              onPressed: (_busy || _scanning) ? null : _pdf,
+              icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+              label: const Text('Choose a PDF'),
             ),
             if (_readPlate != null) ...[
               const SizedBox(height: 12),

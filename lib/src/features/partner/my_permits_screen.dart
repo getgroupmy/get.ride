@@ -71,7 +71,15 @@ class MyPermitsBody extends StatelessWidget {
           for (final v in shown) ...[
             for (final p in v.permits)
               if (driverPermitBanner(p, today, bypassUntil: v.bypassUntil, plate: v.plate) case final b?)
-                PermitBanner(key: ValueKey('permit-banner-${p.typeId}'), title: b.title, body: b.body, blocked: b.blocked),
+                PermitBanner(
+                  key: ValueKey('permit-banner-${p.typeId}'),
+                  title: b.title,
+                  body: b.body,
+                  blocked: b.blocked,
+                  request: b.blocked && v.vehicleId != null
+                      ? PermitRequestAction(vehicleId: v.vehicleId!, permit: p, plate: v.plate ?? '')
+                      : null,
+                ),
             VehiclePermitsCard(vehicle: v, today: today),
             const SizedBox(height: 16),
           ],
@@ -131,12 +139,14 @@ class VehiclePermitsCard extends StatelessWidget {
 }
 
 /// The warning over a permit: expiring (amber) or blocking (red), with
-/// Contact support when it blocks.
+/// Contact support when it blocks, and [request] (Request permit) for a
+/// vehicle permit.
 class PermitBanner extends StatelessWidget {
-  const PermitBanner({super.key, required this.title, required this.body, required this.blocked});
+  const PermitBanner({super.key, required this.title, required this.body, required this.blocked, this.request});
   final String title;
   final String body;
   final bool blocked;
+  final Widget? request;
 
   @override
   Widget build(BuildContext context) {
@@ -160,16 +170,142 @@ class PermitBanner extends StatelessWidget {
           ],
           if (blocked) ...[
             const SizedBox(height: 8),
-            OutlinedButton(
-              key: const ValueKey('permit-contact-support'),
-              onPressed: () => GoRouter.maybeOf(context)?.push('/account/support'),
-              child: const Text('Contact support'),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                ?request,
+                OutlinedButton(
+                  key: const ValueKey('permit-contact-support'),
+                  onPressed: () => GoRouter.maybeOf(context)?.push('/account/support'),
+                  child: const Text('Contact support'),
+                ),
+              ],
             ),
           ],
         ],
       ),
     );
   }
+}
+
+/// Request permit: asks GET.ride (admins and approvers) for a missing vehicle
+/// permit; they give a temporary exemption or upload it. Once asked it reads
+/// "Requested on (date)" until then.
+class PermitRequestAction extends ConsumerStatefulWidget {
+  const PermitRequestAction({super.key, required this.vehicleId, required this.permit, this.plate = ''});
+  final String vehicleId;
+  final PermitItem permit;
+  final String plate;
+
+  @override
+  ConsumerState<PermitRequestAction> createState() => _PermitRequestActionState();
+}
+
+class _PermitRequestActionState extends ConsumerState<PermitRequestAction> {
+  bool _busy = false;
+
+  Future<void> _request() async {
+    final p = widget.permit;
+    final note = await showAppDialog<String>(
+      id: 'permits.request',
+      context: context,
+      builder: (_) => _PermitRequestDialog(permitName: p.name, plate: widget.plate),
+    );
+    if (note == null || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(permitsRepositoryProvider)
+          .requestPermit(widget.vehicleId, p.typeId, note: note.isEmpty ? null : note);
+      ref.invalidate(myPermitRequestsProvider);
+      if (mounted) showInfo(context, "Request sent. You'll be notified when GET.ride has acted on it.");
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final requests = ref.watch(myPermitRequestsProvider).value ?? const <PermitRequest>[];
+    final open = requests
+        .where((r) => r.isOpen && r.vehicleId == widget.vehicleId && r.permitTypeId == widget.permit.typeId)
+        .firstOrNull;
+    if (open != null) {
+      return PermitBadge(
+        key: const ValueKey('permit-request-waiting'),
+        text: 'Requested on ${formatDateForUser(open.createdAt?.toLocal())} · waiting for GET.ride',
+        tone: PermitBadgeTone.warn,
+      );
+    }
+    return FilledButton.icon(
+      key: const ValueKey('permit-request-button'),
+      onPressed: _busy ? null : _request,
+      icon: _busy
+          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+          : const Icon(Icons.assignment_outlined),
+      label: const Text('Request permit'),
+    );
+  }
+}
+
+/// Request a permit: what happens next, and an optional note. Pops the note
+/// ('' for none), or null when cancelled.
+class _PermitRequestDialog extends StatefulWidget {
+  const _PermitRequestDialog({required this.permitName, required this.plate});
+  final String permitName;
+  final String plate;
+
+  @override
+  State<_PermitRequestDialog> createState() => _PermitRequestDialogState();
+}
+
+class _PermitRequestDialogState extends State<_PermitRequestDialog> {
+  final _note = TextEditingController();
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    key: const ValueKey('permit-request-dialog'),
+    title: Text('Request ${widget.permitName}'),
+    content: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'GET.ride will be asked for the ${widget.permitName}${widget.plate.isEmpty ? '' : ' for ${widget.plate}'}. '
+            "They can give you a temporary exemption or upload the permit. You'll be notified.",
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const ValueKey('permit-request-note'),
+            controller: _note,
+            maxLength: 300,
+            maxLines: 3,
+            minLines: 1,
+            decoration: const InputDecoration(labelText: 'Note (optional)'),
+          ),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+      FilledButton(
+        key: const ValueKey('permit-request-send'),
+        onPressed: () => Navigator.pop(context, _note.text.trim()),
+        child: const Text('Send request'),
+      ),
+    ],
+  );
 }
 
 /// The trip screen's small button: the vehicle being driven's permits in a

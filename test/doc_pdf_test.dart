@@ -28,6 +28,9 @@ class _FakePdf implements DocPdfTools {
 
   @override
   Future<List<Uint8List>> pagesPng(Uint8List pdf, {int max = 2}) async => renders ? [_png] : const [];
+
+  @override
+  Future<Uint8List> imageAsPdf(Uint8List image) async => Uint8List(2048);
 }
 
 class _FakePeople implements PeopleRepository {

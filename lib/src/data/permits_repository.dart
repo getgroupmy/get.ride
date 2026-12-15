@@ -84,6 +84,74 @@ class MyPermits {
       vehicles.where((v) => v.active).firstOrNull ?? (vehicles.length == 1 ? vehicles.single : null);
 }
 
+/// A driver's request for a missing vehicle permit (migration 0532): open
+/// until an admin or approver gives a temporary exemption or uploads it.
+class PermitRequest {
+  const PermitRequest({
+    required this.id,
+    required this.vehicleId,
+    required this.permitTypeId,
+    required this.state,
+    this.note,
+    this.createdAt,
+    this.resolvedAt,
+    this.bypassUntil,
+    this.plate = '',
+    this.vehicleLabel = '',
+    this.permitName = '',
+    this.requestedByName = '',
+    this.requestedByPhone = '',
+    this.canExempt = false,
+  });
+
+  factory PermitRequest.fromJson(Map<String, dynamic> j) {
+    String s(Object? v) => v?.toString() ?? '';
+    DateTime? d(Object? v) => v == null ? null : DateTime.tryParse(v.toString());
+    return PermitRequest(
+      id: s(j['id']),
+      vehicleId: s(j['vehicle_id']),
+      permitTypeId: s(j['permit_type_id']),
+      state: s(j['state']),
+      note: j['note'] as String?,
+      createdAt: d(j['created_at']),
+      resolvedAt: d(j['resolved_at']),
+      bypassUntil: d(j['bypass_until']),
+      plate: s(j['plate']),
+      vehicleLabel: s(j['vehicle_label']).trim(),
+      permitName: s(j['permit_name']),
+      requestedByName: s(j['requested_by_name']),
+      requestedByPhone: s(j['requested_by_phone']),
+      canExempt: j['can_exempt'] == true,
+    );
+  }
+
+  final String id;
+  final String vehicleId;
+  final String permitTypeId;
+
+  /// open, exempted or uploaded.
+  final String state;
+  final String? note;
+  final DateTime? createdAt;
+  final DateTime? resolvedAt;
+  final DateTime? bypassUntil;
+  final String plate;
+  final String vehicleLabel;
+  final String permitName;
+  final String requestedByName;
+  final String requestedByPhone;
+
+  /// The caller may give a temporary exemption (permit_requests_to_handle).
+  final bool canExempt;
+
+  bool get isOpen => state == 'open';
+}
+
+List<PermitRequest> _requests(Object? res) => [
+  for (final r in (res as List?) ?? const [])
+    if (r is Map) PermitRequest.fromJson(r.cast<String, dynamic>()),
+];
+
 class PermitsRepository {
   PermitsRepository(this._db);
   final SupabaseClient _db;
@@ -178,6 +246,29 @@ class PermitsRepository {
     ];
   }
 
+  /// The driver asks GET.ride for a missing vehicle permit (the open one when already asked).
+  Future<PermitRequest> requestPermit(String vehicleId, String permitTypeId, {String? note}) async {
+    final res = await _db.rpc('permit_request_create', params: {
+      'p_vehicle': vehicleId,
+      'p_type': permitTypeId,
+      'p_note': ?note,
+    });
+    return PermitRequest.fromJson((res as Map).cast<String, dynamic>());
+  }
+
+  /// The driver's requests: open ones and those settled in the last 30 days.
+  Future<List<PermitRequest>> myPermitRequests() async => _requests(await _db.rpc('my_permit_requests'));
+
+  /// The open requests an admin or approver can act on.
+  Future<List<PermitRequest>> permitRequestsToHandle() async =>
+      _requests(await _db.rpc('permit_requests_to_handle'));
+
+  /// Gives the request's vehicle a temporary exemption (its permit bypass).
+  Future<PermitRequest> exemptPermitRequest(String requestId) async {
+    final res = await _db.rpc('permit_request_exempt', params: {'p_request': requestId});
+    return PermitRequest.fromJson((res as Map).cast<String, dynamic>());
+  }
+
   /// Saves an admin's upload of a vehicle permit (approved: it is GET.ride's own).
   Future<void> saveVehiclePermit({
     required String vehicleId,
@@ -230,3 +321,13 @@ final ridePermitsProvider = FutureProvider.autoDispose.family<VehiclePermits?, S
 
 /// The driver's own permits.
 final myPermitsProvider = FutureProvider.autoDispose<MyPermits>((ref) => ref.watch(permitsRepositoryProvider).myPermits());
+
+/// The driver's permit requests (My permit's Request button).
+final myPermitRequestsProvider = FutureProvider.autoDispose<List<PermitRequest>>(
+  (ref) => ref.watch(permitsRepositoryProvider).myPermitRequests(),
+);
+
+/// The permit requests waiting for the admin or approver.
+final permitRequestsToHandleProvider = FutureProvider.autoDispose<List<PermitRequest>>(
+  (ref) => ref.watch(permitsRepositoryProvider).permitRequestsToHandle(),
+);
