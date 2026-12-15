@@ -320,6 +320,7 @@ class SideMenuPanel extends ConsumerWidget {
             ),
           ),
         const SideMenuSocialLinks(),
+        const SideMenuBuildLabel(),
       ],
     );
   }
