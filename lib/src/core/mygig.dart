@@ -691,6 +691,7 @@ String mygigRefusalText(String code) => switch (code) {
   'MYGIG_LIMIT' => 'You reached today’s myGiG limit.',
   'MYGIG_PASS_NEEDED' => 'Get a myGiG pass to take myGiG rides.',
   'MYGIG_OFFLINE' => 'Go online to take a myGiG ride.',
+  'MYGIG_NO_VEHICLE' => 'myGiG needs an active vehicle. Choose the vehicle you are driving first.',
   'MYGIG_ENDED' => 'This request has ended. Send it again.',
   _ => 'myGiG isn’t available right now.',
 };

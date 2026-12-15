@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_ride/src/core/mygig.dart' show mygigRefusalText;
 import 'package:get_ride/src/core/vehicle_assignment.dart';
 import 'package:get_ride/src/features/mygig/mygig_vehicle.dart';
 
@@ -30,6 +31,11 @@ void main() {
     final ask = mygigVehicleAsk(vehicleGateFor(const []), const []);
     expect(ask.title, 'myGiG needs an active vehicle');
     expect(ask.message, contains('active'));
+  });
+
+  test('the server refusals read as words', () {
+    expect(mygigRefusalText('MYGIG_NO_VEHICLE'), contains('active vehicle'));
+    expect(mygigRefusalText('MYGIG_OFFLINE'), contains('online'));
   });
 
   test('the three myGiG menu rows are the ones locked', () {

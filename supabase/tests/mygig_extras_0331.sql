@@ -56,6 +56,16 @@ insert into public.driver_presence (profile_id, online, lat, lng, updated_at) va
   ('00000000-0000-0000-0000-0000000331d3', true, 3.113, 101.661, now()),
   ('00000000-0000-0000-0000-0000000331d4', true, 3.114, 101.663, now())
 on conflict (profile_id) do update set online = true, lat = excluded.lat, lng = excluded.lng, updated_at = now();
+-- 0530: myGiG needs an active vehicle; each test driver is driving one.
+insert into public.vehicle (id, auth_user_id, plate, status)
+select gen_random_uuid(), d.profile_id, 'T530' || right(d.profile_id::text, 6), 'approved'
+  from public.driver_presence d
+ where d.profile_id::text like '00000000-0000-0000-0000-0000000331%'
+   and not exists (select 1 from public.vehicle v where v.auth_user_id = d.profile_id);
+insert into public.vehicle_active_session (vehicle_id, user_id)
+select v.id, v.auth_user_id from public.vehicle v
+ where v.auth_user_id::text like '00000000-0000-0000-0000-0000000331%'
+   and not exists (select 1 from public.vehicle_active_session s where s.user_id = v.auth_user_id);
 insert into public.admin_access (profile_id, page, access_level)
 values ('00000000-0000-0000-0000-0000000331e1', 'admin-mygig', 'edit');
 insert into public.settings_entries (category, values, position, active) values

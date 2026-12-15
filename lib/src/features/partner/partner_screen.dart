@@ -1769,7 +1769,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
         ),
       // myGiG (0329).
       if (canDrive && mygigButtonShows(gig))
-        _mygigShortcut(noVehicle, _floatingButton(
+        _mygigShortcut(noVehicle || !ref.watch(driverOnlineProvider), _floatingButton(
           key: const ValueKey('partner-mygig'),
           tooltip: 'myGiG',
           icon: Icons.hail,
