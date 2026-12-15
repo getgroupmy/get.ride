@@ -3,6 +3,7 @@
 import 'page_surfaces.dart';
 
 const pageInventory = <SurfaceEntry>[
+  SurfaceEntry('modal:\${widget.idPrefix}.permit-confirm', SurfaceKind.modal, '\${widget · Permit confirm', 'lib/src/widgets/permit_board_view.dart'),
   SurfaceEntry('modal:account-deletion-section.account-deletion-section', SurfaceKind.modal, 'Account deletion section · Account deletion section', 'lib/src/admin/screens/people/account_deletion_section.dart'),
   SurfaceEntry('modal:account-deletion-section.edit-grace', SurfaceKind.modal, 'Account deletion section · Edit grace', 'lib/src/admin/screens/people/account_deletion_section.dart'),
   SurfaceEntry('modal:account-deletion-section.edit-retention', SurfaceKind.modal, 'Account deletion section · Edit retention', 'lib/src/admin/screens/people/account_deletion_section.dart'),
@@ -243,7 +244,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:notice.partner-review-id-check', SurfaceKind.modal, 'Notice · Partner review id check', 'lib/src/admin/screens/people/partner_review_screen.dart'),
   SurfaceEntry('modal:notice.partner-trip', SurfaceKind.modal, 'Notice · Partner trip', 'lib/src/features/partner/partner_trip_screen.dart'),
   SurfaceEntry('modal:notice.permissions', SurfaceKind.modal, 'Notice · Permissions', 'lib/src/widgets/permissions_notice.dart'),
-  SurfaceEntry('modal:notice.permit-request', SurfaceKind.modal, 'Notice · Permit request', 'lib/src/widgets/permit_requests_list.dart'),
+  SurfaceEntry('modal:notice.permit-board', SurfaceKind.modal, 'Notice · Permit board', 'lib/src/widgets/permit_board_view.dart'),
   SurfaceEntry('modal:notice.phone-rule', SurfaceKind.modal, 'Notice · Phone rule', 'lib/src/features/auth/phone_screen.dart'),
   SurfaceEntry('modal:notice.place-search', SurfaceKind.modal, 'Notice · Place search', 'lib/src/features/ride/place_search.dart'),
   SurfaceEntry('modal:notice.plus', SurfaceKind.modal, 'Notice · Plus', 'lib/src/features/wallet/plus_screen.dart'),
@@ -676,6 +677,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('route:/wallet/receive', SurfaceKind.page, 'Receive qr', 'lib/src/app.dart', path: '/wallet/receive'),
   SurfaceEntry('route:/wallet/scan', SurfaceKind.page, 'Scan pay', 'lib/src/app.dart', path: '/wallet/scan'),
   SurfaceEntry('route:/wallet/trade', SurfaceKind.page, 'Coin trade', 'lib/src/app.dart', path: '/wallet/trade'),
+  SurfaceEntry('sheet:\${widget.idPrefix}.permit-actions', SurfaceKind.sheet, '\${widget · Permit actions', 'lib/src/widgets/permit_board_view.dart'),
   SurfaceEntry('sheet:admin-office-nas.uptime-history', SurfaceKind.sheet, 'Admin office nas · Uptime history', 'lib/src/admin/screens/office_nas/office_nas_uptime.dart'),
   SurfaceEntry('sheet:admin-partner-type.rule-failures', SurfaceKind.sheet, 'Admin partner type · Rule failures', 'lib/src/admin/screens/catalogue/partner_rule_failures.dart'),
   SurfaceEntry('sheet:admin-reports.change-columns', SurfaceKind.sheet, 'Admin reports · Change columns', 'lib/src/admin/screens/reports/reports_screen.dart'),
