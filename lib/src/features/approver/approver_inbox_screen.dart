@@ -134,10 +134,19 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
       data: (all) {
         final tab = [for (final d in all) if (ApproverInboxScreen._isLiveness(d) == liveness) d];
         final docs = liveness || _kind == null ? tab : [for (final d in tab) if (approverReviewKind(d) == _kind) d];
+        // Your own pending documents (0531): greyed out, not counted.
+        final ownAll = ref.watch(approverOwnPendingProvider).value ?? const <ApproverDoc>[];
+        final ownTab = [for (final d in ownAll) if (ApproverInboxScreen._isLiveness(d) == liveness) d];
+        final own = liveness || _kind == null ? ownTab : [for (final d in ownTab) if (approverReviewKind(d) == _kind) d];
+        Future<void> refresh() async {
+          ref.invalidate(approverPendingProvider);
+          ref.invalidate(approverOwnPendingProvider);
+        }
+
         final Widget body;
-        if (docs.isEmpty) {
+        if (docs.isEmpty && own.isEmpty) {
           body = refreshableEmpty(
-            onRefresh: () async => ref.invalidate(approverPendingProvider),
+            onRefresh: refresh,
             child: EmptyState(
               icon: liveness ? Icons.face_retouching_natural_outlined : Icons.fact_check_outlined,
               title: liveness
@@ -151,31 +160,52 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
             ),
           );
         } else {
-          body = RefreshIndicator(
-            onRefresh: () async => ref.invalidate(approverPendingProvider),
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              itemCount: docs.length,
-              separatorBuilder: (_, _) => const Divider(height: 1, indent: 72),
-              itemBuilder: (context, i) {
-                final d = docs[i];
-                final cs = Theme.of(context).colorScheme;
-                return ResponsiveCenter(
-                  maxWidth: 760,
+          final cs = Theme.of(context).colorScheme;
+          Widget row(ApproverDoc d, {bool mine = false}) => ResponsiveCenter(
+                maxWidth: 760,
+                child: Opacity(
+                  opacity: mine ? 0.5 : 1,
                   child: ListTile(
-                    key: ValueKey('approver-doc-${d.id}'),
+                    key: ValueKey('${mine ? 'approver-own' : 'approver-doc'}-${d.id}'),
                     leading: CircleAvatar(
                       backgroundColor: cs.surfaceContainerHighest,
                       foregroundColor: cs.onSurfaceVariant,
                       child: Icon(liveness ? Icons.face_outlined : ApproverInboxScreen.iconFor(d.source)),
                     ),
                     title: Text(d.docLabel, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(ApproverInboxScreen.ownerLine(d), maxLines: 1, overflow: TextOverflow.ellipsis),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => widget.open(d),
+                    subtitle: Text(
+                      mine ? '${ApproverInboxScreen.ownerLine(d)} · Your own' : ApproverInboxScreen.ownerLine(d),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: Icon(mine ? Icons.lock_outline : Icons.chevron_right),
+                    onTap: mine ? () => _explainOwn(context) : () => widget.open(d),
                   ),
-                );
-              },
+                ),
+              );
+          final items = <Widget>[
+            for (final d in docs) row(d),
+            if (own.isNotEmpty)
+              ResponsiveCenter(
+                maxWidth: 760,
+                child: Padding(
+                  key: const ValueKey('approver-own-header'),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                  child: Text(
+                    'Your own · another approver reviews these',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(color: cs.onSurfaceVariant),
+                  ),
+                ),
+              ),
+            for (final d in own) row(d, mine: true),
+          ];
+          body = RefreshIndicator(
+            onRefresh: refresh,
+            child: ListView.separated(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              itemCount: items.length,
+              separatorBuilder: (_, _) => const Divider(height: 1, indent: 72),
+              itemBuilder: (context, i) => items[i],
             ),
           );
         }
@@ -190,6 +220,15 @@ class _ReviewTabState extends ConsumerState<_ReviewTab> {
       },
     ));
   }
+
+  /// A greyed-out own document was tapped: why it can't be reviewed here.
+  static Future<void> _explainOwn(BuildContext context) => showAppNotice(
+        id: 'notice.approver-own',
+        context: context,
+        title: 'Your own document',
+        message: 'You can\u2019t review your own documents. Another approver or an admin reviews this one, '
+            'and you\u2019ll be told when it is approved or rejected.',
+      );
 
   static String _kindLabel(String kind) => switch (kind) {
         'user' => 'User',

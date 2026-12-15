@@ -213,6 +213,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:notice.approver-doc-request', SurfaceKind.modal, 'Notice · Approver doc request', 'lib/src/features/approver/approver_inbox_screen.dart'),
   SurfaceEntry('modal:notice.approver-edit', SurfaceKind.modal, 'Notice · Approver edit', 'lib/src/features/approver/my_team_screen.dart'),
   SurfaceEntry('modal:notice.approver-id', SurfaceKind.modal, 'Notice · Approver id', 'lib/src/features/approver/my_team_screen.dart'),
+  SurfaceEntry('modal:notice.approver-own', SurfaceKind.modal, 'Notice · Approver own', 'lib/src/features/approver/approver_inbox_screen.dart'),
   SurfaceEntry('modal:notice.approver-payout', SurfaceKind.modal, 'Notice · Approver payout', 'lib/src/features/approver/my_team_screen.dart'),
   SurfaceEntry('modal:notice.approver-permit', SurfaceKind.modal, 'Notice · Approver permit', 'lib/src/features/approver/my_team_screen.dart'),
   SurfaceEntry('modal:notice.approver-phone', SurfaceKind.modal, 'Notice · Approver phone', 'lib/src/features/approver/my_team_screen.dart'),
