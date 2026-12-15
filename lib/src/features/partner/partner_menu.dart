@@ -34,6 +34,7 @@ import '../../widgets/side_menu_tiles.dart';
 import '../meter/meter_session_toggle.dart';
 import 'driver_online.dart';
 import '../mygig/mygig_entry.dart' show mygigButtonShows;
+import '../mygig/mygig_vehicle.dart' show mygigMenuAfterVehicle, mygigNeedsVehicle, mygigVehicleMenuIds;
 import '../../widgets/page_style_host.dart';
 
 /// The driver menu (Expo `PartnerSideSheet`), arranged by Admin → Display
@@ -198,6 +199,7 @@ class PartnerMenuSheet extends ConsumerWidget {
     final mode = hideSoon(sideMenuModeButton(blob, 'partner'), ref.watch(hideComingSoonProvider));
     final nav = GoRouter.of(context);
     final sheet = Navigator.of(context);
+    final noVehicle = mygigNeedsVehicle(ref);
     return SafeArea(
       child: ListView(
         key: const ValueKey('partner-menu'),
@@ -215,6 +217,9 @@ class PartnerMenuSheet extends ConsumerWidget {
               color: e.id == 'sign-out' ? Theme.of(context).colorScheme.error : null,
               beforeOpen: () => Navigator.pop(context),
               builtIn: (c, id) => _builtIn(c, ref, id),
+              onLocked: noVehicle && mygigVehicleMenuIds.contains(e.id)
+                  ? () => mygigMenuAfterVehicle(context, ref, e.id, close: () => Navigator.pop(context))
+                  : null,
             ),
           if (mode != null)
             Padding(

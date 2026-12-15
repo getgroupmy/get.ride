@@ -25,6 +25,7 @@ import '../partner/driver_online.dart';
 import '../store_review/store_review_host.dart' show showHowItWorks;
 import '../../data/driver_services_repository.dart' show servicesPageAvailableProvider;
 import '../partner/partner_menu.dart' show partnerMenuAction, partnerMenuRowShows;
+import '../mygig/mygig_vehicle.dart' show mygigMenuAfterVehicle, mygigNeedsVehicle, mygigVehicleMenuIds;
 import '../meter/meter_session_toggle.dart';
 import '../partner/partner_mode_picker.dart' show openPartnerMode;
 import '../profile/account_screen.dart' show riderMenuAction, riderMenuRowShows;
@@ -142,6 +143,7 @@ class PartnerSideMenu extends ConsumerWidget {
     final mode = hideSoon(sideMenuModeButton(blob, 'partner'), hide);
     final profile = sideMenuProfile(blob, 'partner');
     final meterRouter = GoRouter.maybeOf(context);
+    final noVehicle = mygigNeedsVehicle(ref);
     return SideMenuPanel(
       key: const ValueKey('partner-side-menu'),
       showProfile: profile.show,
@@ -172,6 +174,9 @@ class PartnerSideMenu extends ConsumerWidget {
               color: e.id == 'sign-out' ? Theme.of(context).colorScheme.error : null,
               beforeOpen: close,
               builtIn: (c, id) => partnerMenuAction(c, ref, id, close: close),
+              onLocked: noVehicle && mygigVehicleMenuIds.contains(e.id)
+                  ? () => mygigMenuAfterVehicle(context, ref, e.id, close: close)
+                  : null,
             ),
           ],
       ],
