@@ -128,7 +128,12 @@ class SideMenuTile extends StatelessWidget {
     this.color,
     this.beforeOpen,
     this.plain = false,
+    this.onLocked,
   });
+
+  /// When set, the row is greyed out with a lock and a tap runs this instead
+  /// of opening the item (myGiG without an active vehicle).
+  final VoidCallback? onLocked;
 
   final MenuEntry entry;
   final bool Function(BuildContext context, String id) builtIn;
@@ -142,6 +147,10 @@ class SideMenuTile extends StatelessWidget {
   final VoidCallback? beforeOpen;
 
   void _tap(BuildContext context) {
+    if (onLocked != null) {
+      onLocked!();
+      return;
+    }
     if (entry.comingSoon) {
       showComingSoon(context);
       return;
@@ -167,6 +176,28 @@ class SideMenuTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (onLocked != null) {
+      final muted = plain ? SideMenuColors.of(context).muted : Theme.of(context).disabledColor;
+      return Semantics(
+        hint: 'Needs an active vehicle',
+        child: plain
+            ? SideMenuRow(
+                key: ValueKey('menu-${entry.id}'),
+                icon: menuIcon(entry),
+                label: entry.label,
+                color: muted,
+                trailing: Icon(Icons.lock_outline, size: 18, color: muted),
+                onTap: () => _tap(context),
+              )
+            : ListTile(
+                key: ValueKey('menu-${entry.id}'),
+                leading: menuIconWidget(entry, color: muted),
+                title: Text(entry.label, style: TextStyle(color: muted)),
+                trailing: Icon(Icons.lock_outline, color: muted),
+                onTap: () => _tap(context),
+              ),
+      );
+    }
     if (plain) {
       return SideMenuRow(
         key: ValueKey('menu-${entry.id}'),

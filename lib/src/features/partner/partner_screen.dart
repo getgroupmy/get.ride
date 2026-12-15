@@ -43,6 +43,7 @@ import '../mygig/mygig_entry.dart' show MygigTodayLine, mygigButtonShows, openMy
 import '../mygig/mygig_hotspots_screen.dart' show mygigHotspotsOn, mygigHotspotsPath;
 import '../mygig/mygig_reassign.dart' show MygigReassignInbox;
 import '../mygig/mygig_scheduled_screen.dart' show mygigScheduledPath;
+import '../mygig/mygig_vehicle.dart' show ensureMygigVehicle, mygigNeedsVehicle;
 import '../../providers.dart';
 import '../../data/driver_presence.dart' show driverPresenceProvider;
 import '../../core/ride_offers.dart';
@@ -1728,6 +1729,17 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
   Widget _floatingButton({Key? key, required String tooltip, required IconData icon, required BusyAction onPressed}) =>
       BusyFab(key: key, tooltip: tooltip, onPressed: onPressed, child: Icon(icon));
 
+  /// A myGiG shortcut greyed out while the driver has no active vehicle; a
+  /// tap then asks for one ([ensureMygigVehicle]) before [then] runs.
+  Widget _mygigShortcut(bool locked, Widget button) => locked
+      ? Opacity(opacity: 0.4, child: Semantics(hint: 'Needs an active vehicle', child: button))
+      : button;
+
+  BusyAction _afterVehicle(BusyAction then) => () async {
+    if (!await ensureMygigVehicle(context, ref) || !mounted) return;
+    await then();
+  };
+
   /// The driver map's shortcut buttons, built once for the wide-screen row and
   /// for the phone's collapsible toolbar. [onTap], when given, runs before each
   /// shortcut's action — the toolbar passes its collapse so a tap tucks it away.
@@ -1735,6 +1747,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     final partner = ref.watch(partnerProvider);
     final gig = ref.watch(mygigConfigProvider(mygigAt(_me?.latitude, _me?.longitude))).value;
     final canDrive = partner.value != null && partnerCanDrive(partner.value!);
+    final noVehicle = canDrive && mygigNeedsVehicle(ref);
     BusyAction wrap(BusyAction f) => onTap == null
         ? f
         : () async {
@@ -1756,32 +1769,32 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
         ),
       // myGiG (0329).
       if (canDrive && mygigButtonShows(gig))
-        _floatingButton(
+        _mygigShortcut(noVehicle, _floatingButton(
           key: const ValueKey('partner-mygig'),
           tooltip: 'myGiG',
           icon: Icons.hail,
           onPressed: wrap(() => openMygig(context, ref, lat: _me?.latitude, lng: _me?.longitude)),
-        ),
+        )),
       // myGiG hotspots (0331).
       if (canDrive && gig != null && mygigButtonShows(gig) && mygigHotspotsOn(gig.settings.raw))
-        _floatingButton(
+        _mygigShortcut(noVehicle, _floatingButton(
           key: const ValueKey('partner-mygig-hotspots'),
           tooltip: 'myGiG hotspots',
           icon: Icons.local_fire_department,
-          onPressed: wrap(() => context.push(mygigHotspotsPath)),
-        ),
+          onPressed: wrap(_afterVehicle(() => context.push(mygigHotspotsPath))),
+        )),
       // Scheduled myGiG (0330), with a count.
       if (canDrive && gig != null && (mygigButtonShows(gig) || gig.scheduledCount > 0))
-        BusyFab(
+        _mygigShortcut(noVehicle, BusyFab(
           key: const ValueKey('partner-mygig-scheduled'),
           tooltip: gig.scheduledCount == 0 ? 'Scheduled myGiG' : 'Scheduled myGiG: ${gig.scheduledCount}',
-          onPressed: wrap(() => context.push(mygigScheduledPath)),
+          onPressed: wrap(_afterVehicle(() => context.push(mygigScheduledPath))),
           child: Badge(
             isLabelVisible: gig.scheduledCount > 0,
             label: Text('${gig.scheduledCount}'),
             child: const Icon(Icons.event_available),
           ),
-        ),
+        )),
       if (canDrive && (ref.watch(scheduledRidesConfigProvider).value?.enabled ?? false))
         _floatingButton(
           tooltip: 'Scheduled rides',
