@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_callkit_incoming/entities/call_event.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:latlong2/latlong.dart';
@@ -109,6 +110,35 @@ class PushService {
     }
   }
 
+  /// Notifications already opened, by message id, so a tap seen twice (as
+  /// the launch message and as an opened-app event) opens its page once.
+  final Set<String> _openedIds = {};
+
+  bool _firstTap(RemoteMessage message) {
+    final id = message.messageId;
+    if (id == null || id.isEmpty) return true;
+    return _openedIds.add(id);
+  }
+
+  Future<void> _takeInitialMessage({required bool launch}) async {
+    try {
+      final message = await _messaging.getInitialMessage();
+      if (message == null || !_firstTap(message)) return;
+      unawaited(_ack(message.data, 'read'));
+      final route = pushRouteFor(message.data);
+      if (route == null) return;
+      // The launch is this notification's page, not the launch rules' one.
+      if (launch) AppLaunch.openedFromNotification(route);
+      if (_taps.hasListener) {
+        _taps.add(route);
+      } else {
+        _pendingRoute = route;
+      }
+    } catch (e) {
+      debugPrint('[push] initial message: $e');
+    }
+  }
+
   void _listen() {
     if (defaultTargetPlatform == TargetPlatform.iOS) {
       // Show banners while the app is open, as the Expo app does.
@@ -132,22 +162,22 @@ class PushService {
       }, onError: (Object _) {});
     }
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
+      if (!_firstTap(message)) return;
       unawaited(_ack(message.data, 'read'));
       final route = pushRouteFor(message.data);
       if (route != null) _taps.add(route);
     });
-    _messaging.getInitialMessage().then((message) {
-      if (message != null) unawaited(_ack(message.data, 'read'));
-      final route = message == null ? null : pushRouteFor(message.data);
-      if (route == null) return;
-      // The launch is this notification's page, not the launch rules' one.
-      AppLaunch.openedFromNotification(route);
-      if (_taps.hasListener) {
-        _taps.add(route);
-      } else {
-        _pendingRoute = route;
+    unawaited(_takeInitialMessage(launch: true));
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      // On iOS (UIScene) the plugin can learn of the tapped notification a
+      // moment after the app first asks, so the first answer is empty and the
+      // tap is lost. Ask again shortly after launch, and whenever the app
+      // comes back to the front; each notification is opened only once.
+      for (final wait in const [Duration(milliseconds: 1200), Duration(seconds: 3)]) {
+        Future<void>.delayed(wait, () => _takeInitialMessage(launch: true));
       }
-    }).catchError((Object e) => debugPrint('[push] initial message: $e'));
+      AppLifecycleListener(onResume: () => unawaited(_takeInitialMessage(launch: false)));
+    }
 
     _messaging.onTokenRefresh.listen((token) {
       // A rotated token replaces the stored one: the old row goes, so this
