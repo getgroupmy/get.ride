@@ -30,6 +30,7 @@ import '../../data/obd/obd_session.dart';
 import '../../data/scheduled_ride_repository.dart' show scheduledRidesConfigProvider;
 import '../../providers.dart';
 import '../../widgets/common.dart';
+import '../../widgets/side_menu_style.dart' show SideMenuBuildLabel;
 import '../../widgets/side_menu_tiles.dart';
 import '../meter/meter_session_toggle.dart';
 import 'driver_online.dart';
@@ -243,6 +244,7 @@ class PartnerMenuSheet extends ConsumerWidget {
                 },
               ),
             ),
+          const SideMenuBuildLabel(),
         ],
       ),
     );

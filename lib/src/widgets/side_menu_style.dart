@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:material_ui/material_ui.dart';
+
+import '../core/installed_app.dart';
 import 'net_image.dart';
 
 /// Every side menu's look (the user's, the driver's and the admin's), taken
@@ -342,4 +345,41 @@ class _InstagramGlyph extends CustomPainter {
 
   @override
   bool shouldRepaint(_InstagramGlyph old) => old.color != color;
+}
+
+/// "iOS 319", "Android 175": the platform and the installed build number, at
+/// the foot of every menu, so support can see which build someone is on.
+/// Web (no build number) shows its version.
+String appBuildLabel({required String platform, String? build, required String version}) {
+  final b = (build ?? '').trim();
+  return b.isEmpty ? '$platform $version' : '$platform $b';
+}
+
+/// The platform's name for [appBuildLabel].
+String appPlatformName() {
+  if (kIsWeb) return 'Web';
+  return switch (defaultTargetPlatform) {
+    TargetPlatform.iOS => 'iOS',
+    TargetPlatform.android => 'Android',
+    TargetPlatform.macOS => 'macOS',
+    TargetPlatform.windows => 'Windows',
+    TargetPlatform.linux => 'Linux',
+    TargetPlatform.fuchsia => 'Fuchsia',
+  };
+}
+
+/// The build line under the menu ([appBuildLabel]).
+class SideMenuBuildLabel extends StatelessWidget {
+  const SideMenuBuildLabel({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 6, bottom: 4),
+    child: Text(
+      appBuildLabel(platform: appPlatformName(), build: InstalledApp.build, version: InstalledApp.version),
+      key: const ValueKey('menu-build'),
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 12, color: SideMenuColors.of(context).muted),
+    ),
+  );
 }
