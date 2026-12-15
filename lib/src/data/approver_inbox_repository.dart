@@ -1557,6 +1557,13 @@ class ApproverInboxRepository {
           ApproverDoc.fromJson(Map<String, dynamic>.from(r as Map)),
       ];
 
+  /// The caller's own pending documents, which the conflict guard keeps out
+  /// of [pending] (0531): shown greyed out, for another approver to review.
+  Future<List<ApproverDoc>> ownPending() async => [
+        for (final r in (await _db.rpc('approver_own_pending_documents') as List))
+          ApproverDoc.fromJson(Map<String, dynamic>.from(r as Map)),
+      ];
+
   /// Approve or reject [doc]. [action] is 'approve' or 'reject'; a reject needs
   /// a [note]. The server re-checks the scope and permission before writing.
   Future<void> review(ApproverDoc doc, String action, {String? note}) async {
@@ -1688,6 +1695,17 @@ final isApproverProvider = Provider.autoDispose<bool>((ref) => ref.watch(approve
 final approverPendingProvider = FutureProvider.autoDispose<List<ApproverDoc>>((ref) async {
   if (ref.watch(currentUserIdProvider) == null) return const <ApproverDoc>[];
   return ref.watch(approverInboxRepositoryProvider).pending();
+});
+
+/// The approver's own pending documents (greyed out in the inbox). Empty on
+/// any error, so the inbox itself is never held up by it.
+final approverOwnPendingProvider = FutureProvider.autoDispose<List<ApproverDoc>>((ref) async {
+  if (ref.watch(currentUserIdProvider) == null) return const <ApproverDoc>[];
+  try {
+    return await ref.watch(approverInboxRepositoryProvider).ownPending();
+  } catch (_) {
+    return const <ApproverDoc>[];
+  }
 });
 
 /// How many documents wait in the approver's inbox — the side-menu Approvals
