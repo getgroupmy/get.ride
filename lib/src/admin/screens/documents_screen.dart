@@ -24,6 +24,9 @@ import '../widgets/reject_reason.dart';
 import 'doc_fields_section.dart';
 import 'online_selfie_check_screen.dart' show onlineSelfieCloserCountProvider;
 import 'signin_checks_review.dart';
+import 'people/permit_type_editor.dart' show showPermitUploadDialog;
+import '../../data/permits_repository.dart' show PermitRequest, permitRequestsToHandleProvider, permitsRepositoryProvider;
+import '../../widgets/permit_requests_list.dart';
 
 final adminDocsProvider = FutureProvider.autoDispose.family<List<Map<String, dynamic>>, String>(
   (ref, table) async {
@@ -186,8 +189,11 @@ const _docFilters = {
 };
 
 class AdminDocumentsScreen extends ConsumerStatefulWidget {
-  const AdminDocumentsScreen({super.key, this.vehicle = false, this.signIn = false});
+  const AdminDocumentsScreen({super.key, this.vehicle = false, this.signIn = false, this.permits = false});
   final bool vehicle;
+
+  /// Opens on the drivers' permit requests (0532).
+  final bool permits;
 
   /// Opens on the dispatch IDs' selfies and IDs (0281).
   final bool signIn;
@@ -197,12 +203,26 @@ class AdminDocumentsScreen extends ConsumerStatefulWidget {
 }
 
 class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
-  late String _tab = widget.signIn ? 'signin' : (widget.vehicle ? 'vehicle' : 'partner');
+  late String _tab = widget.permits ? 'permits' : (widget.signIn ? 'signin' : (widget.vehicle ? 'vehicle' : 'partner'));
   bool get _vehicle => _tab == 'vehicle';
   String _filter = 'Pending Review';
   String _query = '';
 
   String get _table => _vehicle ? 'vehicle_documents' : 'provider_documents';
+
+  /// A driver's permit request: upload the permit (a PDF, or a photo kept as one).
+  Future<bool?> _uploadPermit(BuildContext context, PermitRequest r) async {
+    final repo = ref.read(permitsRepositoryProvider);
+    final (vehicle, types) = await (repo.adminVehicle(r.vehicleId), repo.permitTypes()).wait;
+    final type = types.where((t) => t.id == r.permitTypeId).firstOrNull;
+    if (!context.mounted) return null;
+    if (vehicle == null || type == null) {
+      showError(context, 'This vehicle or permit type is no longer available.');
+      return null;
+    }
+    final existing = vehicle.permits.where((p) => p.typeId == r.permitTypeId).firstOrNull;
+    return showPermitUploadDialog(context, vehicle: vehicle, type: type, existing: existing?.fileUrl == null ? null : existing);
+  }
 
   /// A permit GET.ride still has to upload: read-only (no file, nothing to
   /// edit, delete or approve here), with the way into the application.
@@ -583,13 +603,26 @@ class _AdminDocumentsScreenState extends ConsumerState<AdminDocumentsScreen> {
                   }),
                   icon: const Icon(Icons.verified_user_outlined),
                 ),
+                ButtonSegment(
+                  value: 'permits',
+                  // Drivers asking for a missing vehicle permit (0532).
+                  label: Text(switch (ref.watch(permitRequestsToHandleProvider).value?.length ?? 0) {
+                    final n when n > 0 => 'Permit requests ($n)',
+                    _ => 'Permit requests',
+                  }),
+                  icon: const Icon(Icons.assignment_late_outlined),
+                ),
               ],
               selected: {_tab},
               onSelectionChanged: (v) => setState(() => _tab = v.first),
             ),
           ),
         ),
-        if (_tab == 'signin') const Expanded(child: SignInChecksReview()) else ...[
+        if (_tab == 'signin')
+          const Expanded(child: SignInChecksReview())
+        else if (_tab == 'permits')
+          Expanded(child: PermitRequestsList(sheetId: 'admin-documents.permit-request', onUpload: _uploadPermit))
+        else ...[
         FilterBar(
           filters: _docFilters,
           selected: _filter,

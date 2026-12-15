@@ -164,6 +164,10 @@ A tester session rendered every screen as an iPhone would show it and sent each 
   - GET.credit is taken only when the new subscription activates, not when it is bought.
   - If there isn't enough GET.credit at that moment, the subscription fails and the driver gets a notification saying why.
 
+## Permits
+
+- Buy a permit from GET.wallet (parked 15 Dec 2026): on My permit, beside Request permit, the driver buys the missing vehicle permit and the price is taken from their GET.wallet balance.
+
 ## Owner setup
 
 - Online payment: wallet top-up through the payment gateway is built (Fiuu, Billplz; FPX and e-wallets). Add the merchant account keys in Admin › Payment gateways, then turn Card back on. DuitNow QR top-up is not built.

@@ -9,6 +9,8 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import 'people_data.dart';
@@ -51,6 +53,19 @@ class DocPdfTools {
       }
     } catch (_) {}
     return null;
+  }
+
+  /// A photo of a document as a one-page A4 PDF (a permit kept as a PDF
+  /// when it was photographed).
+  Future<Uint8List> imageAsPdf(Uint8List image) async {
+    final doc = pw.Document();
+    final img = pw.MemoryImage(image);
+    doc.addPage(pw.Page(
+      pageFormat: PdfPageFormat.a4,
+      margin: const pw.EdgeInsets.all(18),
+      build: (_) => pw.Center(child: pw.Image(img, fit: pw.BoxFit.contain)),
+    ));
+    return doc.save();
   }
 
   /// Up to [max] pages as PNG bytes (empty when the PDF can't be rendered),

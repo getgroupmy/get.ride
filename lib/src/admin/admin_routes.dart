@@ -47,6 +47,7 @@ final adminRoute = ShellRoute(
       builder: (_, s) => AdminDocumentsScreen(
         vehicle: s.uri.queryParameters['kind'] == 'vehicle',
         signIn: s.uri.queryParameters['kind'] == 'signin',
+        permits: s.uri.queryParameters['kind'] == 'permits',
       ),
     ),
     GoRoute(

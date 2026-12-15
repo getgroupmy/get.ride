@@ -12,6 +12,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 const _sent = <Map<String, dynamic>>[
   {'type': 'identity_check', 'for': 'person'},
   {'type': 'identity_check', 'for': 'admin', 'check_id': 'c1'},
+  {'type': 'permit_request', 'for': 'admin', 'request_id': 'r1'},
+  {'type': 'permit_request', 'for': 'approver', 'request_id': 'r1'},
+  {'type': 'permit_request_done', 'request_id': 'r1', 'vehicle_id': 'v1'},
   {'type': 'online_selfie_check', 'for': 'admin', 'check_id': 'c1'},
   {'type': 'document_status', 'document_id': 'd1', 'status': 'Approved', 'table': 'provider_documents'},
   {'type': 'document_request', 'source': 'partner', 'doc_key': 'k1'},

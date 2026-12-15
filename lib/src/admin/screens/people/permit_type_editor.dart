@@ -4,6 +4,7 @@
 // of a vehicle permit (the PDF, its fields read by the AI from the type's
 // own labels, checked and saved).
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +23,7 @@ import '../../../widgets/search_select.dart';
 import '../../admin_access.dart';
 import '../../admin_providers.dart';
 import '../../widgets/admin_widgets.dart';
+import '../meterapp/pick_image.dart' show pickDocumentImage;
 import 'doc_pdf.dart';
 import 'people_data.dart';
 import 'vehicle_permits_screen.dart';
@@ -803,6 +805,28 @@ class _PermitUploadDialogState extends ConsumerState<PermitUploadDialog> {
     if (pdf == null || !mounted) return;
     final problem = docPdfProblem(pdf.name, pdf.bytes.length);
     if (problem != null) return showError(context, problem);
+    await _use(pdf);
+  }
+
+  /// A photo of the permit, kept as a one-page PDF like an uploaded one.
+  Future<void> _pickImage() async {
+    final tools = ref.read(docPdfToolsProvider);
+    final photo = await pickDocumentImage(context);
+    if (photo == null || !mounted) return;
+    final Uint8List bytes;
+    try {
+      bytes = await tools.imageAsPdf(photo.bytes);
+    } catch (_) {
+      if (mounted) showError(context, "That image couldn't be used. Try a JPG or PNG.");
+      return;
+    }
+    if (!mounted) return;
+    final base = photo.name.replaceFirst(RegExp(r'\.[A-Za-z0-9]+$'), '');
+    await _use((bytes: bytes, name: '${base.isEmpty ? 'permit' : base}.pdf'));
+  }
+
+  Future<void> _use(PickedPeopleFile pdf) async {
+    final tools = ref.read(docPdfToolsProvider);
     setState(() {
       _pdf = pdf;
       _reading = true;
@@ -904,6 +928,12 @@ class _PermitUploadDialogState extends ConsumerState<PermitUploadDialog> {
                       onPressed: _busy || _reading ? null : _pick,
                       icon: const Icon(Icons.picture_as_pdf_outlined),
                       label: Text(_pdf == null ? 'Choose PDF${widget.type.issuer.isEmpty ? '' : ' from ${widget.type.issuer}'}' : _pdf!.name),
+                    ),
+                    OutlinedButton.icon(
+                      key: const ValueKey('permit-pick-image'),
+                      onPressed: _busy || _reading ? null : _pickImage,
+                      icon: const Icon(Icons.image_outlined),
+                      label: const Text('Or a photo'),
                     ),
                     if (existingLink != null)
                       OutlinedButton(

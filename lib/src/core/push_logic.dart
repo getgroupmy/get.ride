@@ -128,6 +128,13 @@ String? pushRouteFor(Map<String, dynamic> data) {
       // A dispatch ID's selfie or ID (0281): to the admin, the queue; to the
       // person, the decision on their sign-in steps.
       return data['for'] == 'admin' ? '/admin/documents?kind=signin' : '/dispatch';
+    case 'permit_request':
+      // A driver asked for a missing vehicle permit (0532): the admin's
+      // Documents › Permit requests, or the approver's Approvals › Permits.
+      return data['for'] == 'admin' ? '/admin/documents?kind=permits' : '/approvals?tab=permits';
+    case 'permit_request_done':
+      // The driver's request got an exemption or its permit (0532).
+      return '/drive/permits';
     case 'online_selfie_check':
       // A low selfie match when a partner went online (0290): to the admin,
       // that check, with Call partner, Go offline and Add to watch list.

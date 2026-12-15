@@ -18,15 +18,20 @@ import '../../widgets/common.dart';
 import '../../widgets/date_boxes.dart';
 import '../../widgets/offline_strip.dart';
 import '../../widgets/page_style_host.dart';
+import '../../widgets/permit_requests_list.dart';
 import '../../widgets/storage_image.dart';
 import 'approver_document_reading_screen.dart' show openApproverDocumentReading;
+import 'my_team_screen.dart' show openApproverPermitUpload;
 
 /// Side menu → Approvals: the documents waiting for review in this approver's
 /// scope (migrations 0349/0350). Tapping a row opens the uploaded image(s); an
 /// approver with can_approve decides it there (0351). The server re-checks the
 /// scope and permission before writing.
 class ApproverInboxScreen extends ConsumerWidget {
-  const ApproverInboxScreen({super.key});
+  const ApproverInboxScreen({super.key, this.initialTab});
+
+  /// `permits` opens on the Permits tab (a permit request's push).
+  final String? initialTab;
 
   static IconData iconFor(String source) => switch (source) {
         'partner' => Icons.badge_outlined,
@@ -57,7 +62,8 @@ class ApproverInboxScreen extends ConsumerWidget {
     // during recording — a screenshot can't be blocked there).
     return SecureScreen(
       child: DefaultTabController(
-        length: 3,
+        length: 4,
+        initialIndex: initialTab == 'permits' ? 3 : 0,
         child: Scaffold(
           appBar: AppBar(
             title: const Text('Approvals'),
@@ -76,6 +82,7 @@ class ApproverInboxScreen extends ConsumerWidget {
                 Tab(key: ValueKey('approvals-tab-review'), text: 'To review'),
                 Tab(key: ValueKey('approvals-tab-liveness'), text: 'Liveness'),
                 Tab(key: ValueKey('approvals-tab-pending'), text: 'Pending Upload'),
+                Tab(key: ValueKey('approvals-tab-permits'), text: 'Permits'),
               ],
             ),
           ),
@@ -86,6 +93,11 @@ class ApproverInboxScreen extends ConsumerWidget {
               _reviewTab(context, ref, liveness: false),
               _reviewTab(context, ref, liveness: true),
               const _PendingUploadTab(),
+              // Drivers' permit requests (migration 0532).
+              PermitRequestsList(
+                sheetId: 'approvals.permit-request',
+                onUpload: (c, r) => openApproverPermitUpload(c, ref, r),
+              ),
             ],
           ),
         ),
