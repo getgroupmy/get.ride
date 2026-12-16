@@ -68,5 +68,23 @@ values ('marketing', '+60100005411', 'Test 541: all done.');
 select pg_temp.check((select body from public.sms_outbox where to_phone = '+60100005411' and channel = 'marketing' limit 1)
   = 'Test 541: all done.', 'marketing stays as the admin typed it');
 
+-- The sign-in code for a new sign-up: in the language the app asked in.
+insert into public.server_texts (en) values ('Your GET.ride code is {code}. Do not share it.') on conflict do nothing;
+insert into public.server_text_translations (en, lang, text)
+values ('Your GET.ride code is {code}. Do not share it.', 'ms', 'Kod GET.ride anda ialah {code}. Jangan kongsi.')
+on conflict do nothing;
+update public.sms_settings set message_template = 'Your GET.ride code is {code}. Do not share it.' where id = 1;
+select public.send_sms_hook(jsonb_build_object(
+  'user', jsonb_build_object('phone', '+60123400541', 'user_metadata', jsonb_build_object('language', 'ms')),
+  'sms', jsonb_build_object('otp', '123456')));
+select pg_temp.check((select body from public.sms_outbox where to_phone = '+60123400541' order by created_at desc limit 1)
+  = (select replace(text, '{code}', '123456') from public.server_text_translations
+      where en = 'Your GET.ride code is {code}. Do not share it.' and lang = 'ms'),
+  'a new sign-up''s code SMS in the language the app showed');
+select public.send_sms_hook(jsonb_build_object(
+  'user', jsonb_build_object('phone', '+60123400542'), 'sms', jsonb_build_object('otp', '654321')));
+select pg_temp.check((select body from public.sms_outbox where to_phone = '+60123400542' order by created_at desc limit 1)
+  = 'Your GET.ride code is 654321. Do not share it.', 'no language given: English');
+
 do $$ begin raise notice 'server_text_translations_0541: all checks passed'; end $$;
 rollback;

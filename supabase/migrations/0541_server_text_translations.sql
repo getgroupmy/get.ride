@@ -16,6 +16,8 @@
 --   * send_push_webhook: a push to one person (profileId) is sent in their
 --     language. send-push stores what it is given in the notifications page,
 --     so the page reads the same.
+--   * send_sms_hook: the sign-in code SMS in the account's language, or for
+--     a new sign-up in the language the app shows (sent with the request).
 --   * sms_outbox: an SMS to a phone that has an account goes in that
 --     account's language (marketing, typed by an admin, as it is); a phone
 --     with no account (a parcel recipient) gets the English.
@@ -229,7 +231,7 @@ begin
   end if;
   select coalesce(p.language, p.device_language) into v_lang
     from public.profiles p
-   where p.phone = new.to_phone and p.deleted_at is null
+   where p.phone = any (array[new.to_phone, ltrim(new.to_phone, '+')]) and p.deleted_at is null
    limit 1;
   if public.server_language_key(v_lang) <> 'en' then
     new.body := left(public.server_localize_text(new.body, v_lang), 1600);
@@ -244,6 +246,138 @@ drop trigger if exists aa_sms_outbox_localize on public.sms_outbox;
 create trigger aa_sms_outbox_localize
   before insert on public.sms_outbox
   for each row execute function public.sms_outbox_localize();
+
+-- ---- The sign-in code SMS: 0292's hook, in the person's language ------------------------------------
+-- A number with an account: its language. A new sign-up: the language the
+-- app shows, passed with the code request (user data "language").
+create or replace function public.send_sms_hook(event jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_phone text := public.sms_e164(event #>> '{user,phone}');
+  v_user  uuid;
+  v_code  text := event #>> '{sms,otp}';
+  v_reason text;
+  v_template text;
+  v_outbox uuid;
+  v_new   boolean;
+  v_rule  jsonb;
+  v_iso   text;
+  v_limit integer;
+  v_today integer;
+  v_safe  boolean;
+  v_body  text;
+  v_lang  text;
+  r uuid;
+begin
+  begin
+    v_user := (event #>> '{user,id}')::uuid;
+  exception when others then
+    v_user := null;
+  end;
+  -- One request at a time per number, so two at once can't both pass.
+  perform pg_advisory_xact_lock(hashtextextended('sms_otp|' || coalesce(v_phone, ''), 149));
+
+  -- A number with no account yet: checked for its length, mobile digits
+  -- and closed registration too.
+  v_new := not exists (select 1 from public.profiles p
+                        where p.phone = any (array[v_phone, ltrim(coalesce(v_phone, ''), '+')]) and p.deleted_at is null);
+  v_safe := public.phone_is_safe(v_phone);
+  v_rule := public.phone_rule_check(v_phone, v_new);
+  select (x.r).iso, (x.r).daily_code_limit into v_iso, v_limit from public.phone_country_rule(v_phone) x;
+  if v_rule ? 'code' then
+    insert into public.sms_log (phone, user_id, status, reason, country_iso)
+    values (coalesce(v_phone, ''), v_user, 'blocked', lower(v_rule->>'code'), v_iso);
+    return jsonb_build_object('error', jsonb_build_object('http_code', 403, 'message', public.phone_rule_message(v_rule)));
+  end if;
+  -- The country's daily limit stops new numbers; people with an account
+  -- (Forgot PIN) still get theirs.
+  if v_new and not v_safe and v_limit is not null then
+    perform pg_advisory_xact_lock(hashtextextended('sms_otp_country|' || v_iso, 292));
+    v_today := public.phone_codes_today(v_iso);
+    if v_today >= v_limit then
+      insert into public.sms_log (phone, user_id, status, reason, country_iso)
+      values (coalesce(v_phone, ''), v_user, 'blocked', 'phone_daily_limit', v_iso);
+      return jsonb_build_object('error', jsonb_build_object('http_code', 429,
+        'message', public.phone_rule_message(jsonb_build_object('code', 'PHONE_DAILY_LIMIT'))));
+    end if;
+  end if;
+
+  v_reason := public.sms_otp_refusal(v_phone);
+  if v_reason is null and coalesce(v_code, '') = '' then
+    v_reason := 'no_code';
+  end if;
+  if v_reason is not null then
+    insert into public.sms_log (phone, user_id, status, reason, country_iso) values (coalesce(v_phone, ''), v_user, 'blocked', v_reason, v_iso);
+    return public.sms_refusal_message(v_reason, public.sms_otp_wait_seconds(v_phone, v_reason));
+  end if;
+
+  select message_template into v_template from public.sms_settings where id = 1;
+  v_body := replace(coalesce(v_template, 'Your GET.ride code is {code}. Do not share it.'), '{code}', v_code);
+  -- 0541: in the person's language: their account's, else the one the app
+  -- asked in (a new sign-up passes it as user data).
+  begin
+    v_lang := coalesce(
+      (select coalesce(p.language, p.device_language) from public.profiles p
+        where p.phone = any (array[v_phone, ltrim(coalesce(v_phone, ''), '+')]) and p.deleted_at is null limit 1),
+      nullif(event #>> '{user,user_metadata,language}', ''));
+    if v_lang = any (public.app_language_codes()) and public.server_language_key(v_lang) <> 'en' then
+      v_body := left(public.server_localize_text(v_body, v_lang), 1600);
+    end if;
+  exception when others then
+    null; -- the English goes out
+  end;
+  insert into public.sms_outbox (to_phone, body, channel, created_by)
+  values (v_phone, v_body, 'otp', null)
+  returning id into v_outbox;
+  insert into public.sms_log (phone, user_id, status, outbox_id, reason, country_iso)
+  values (v_phone, v_user, 'queued', v_outbox, case when v_safe then 'safe_number' end, v_iso);
+  if v_safe then
+    update public.otp_safe_numbers set last_used_at = now() where phone = v_phone;
+  end if;
+
+  -- 80% of the day's limit: the admins hear once a day.
+  if v_limit is not null and v_limit > 0 then
+    v_today := public.phone_codes_today(v_iso);
+    if v_today * 5 >= v_limit * 4
+       and exists (select 1 from public.country_phone_rules c
+                    where c.iso = v_iso and c.alerted_on is distinct from (now() at time zone 'Asia/Kuala_Lumpur')::date) then
+      update public.country_phone_rules set alerted_on = (now() at time zone 'Asia/Kuala_Lumpur')::date where iso = v_iso;
+      begin
+        for r in select * from public.phone_limit_alert_recipients() loop
+          perform public.approval_push_send(r,
+            jsonb_build_object('title', 'Sign-in codes',
+                               'body', v_today || ' of ' || v_limit || ' codes sent today to numbers from '
+                                       || coalesce((select c.name from public.countries c where upper(c.values->>'isoCode') = v_iso limit 1), v_iso) || '.'),
+            jsonb_build_object('type', 'phone_code_limit', 'iso', v_iso, 'for', 'admin'));
+        end loop;
+      exception when others then
+        null;  -- an alert never stops a code
+      end;
+    end if;
+  end if;
+  return '{}'::jsonb;
+exception when others then
+  begin
+    insert into public.sms_log (phone, user_id, status, reason)
+    values (coalesce(v_phone, ''), v_user, 'failed', left(sqlerrm, 200));
+  exception when others then
+    null;
+  end;
+  return public.sms_refusal_message('error');
+end;
+$function$;
+revoke execute on function public.send_sms_hook(jsonb) from public, anon, authenticated;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'supabase_auth_admin') then
+    execute 'grant execute on function public.send_sms_hook(jsonb) to supabase_auth_admin';
+  end if;
+end $$;
+
 
 -- ---- The wordings and their translations (generated: scripts/server_texts.py) ---------------------
 -- @@PUSH_SEED@@

@@ -137,6 +137,16 @@ String appLanguageCodeFor(Locale locale) {
 /// writes pushes in it while the user has not picked one (0541).
 String phoneAppLanguage(Iterable<Locale> phone) => appLanguageCodeFor(resolveAppLocale(null, phone));
 
+/// The language the app shows now: the one picked on this phone, else the
+/// phone's. For requests made before there is an account (the code SMS).
+Future<String> currentAppLanguageCode() async {
+  try {
+    final v = (await SharedPreferences.getInstance()).getString('app_language');
+    if (v != null && appLanguageCodes.contains(v)) return v;
+  } catch (_) {}
+  return phoneAppLanguage(WidgetsBinding.instance.platformDispatcher.locales);
+}
+
 /// The user's choice: one of [appLanguageCodes], or null for the phone's language.
 class AppLanguageNotifier extends Notifier<String?> {
   static const _key = 'app_language';
