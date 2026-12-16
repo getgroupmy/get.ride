@@ -6,6 +6,7 @@ library;
 
 import '../admin/screens/meterapp/display_logic.dart';
 import 'expo_routes.dart';
+import '../l10n/l10n.dart' show appText;
 
 class MenuEntry {
   const MenuEntry({
@@ -134,5 +135,5 @@ List<MenuEntry> resolveSideMenu(Map<String, dynamic> settings, String menu, {Nav
 ({String label, bool comingSoon})? hideSoon(({String label, bool comingSoon})? mode, bool hide) =>
     mode != null && hide && mode.comingSoon ? null : mode;
 
-const comingSoonTitle = 'Coming Soon';
-const comingSoonBody = "This feature isn't available yet.";
+String get comingSoonTitle => appText.kSideMenuComingSoonTitle;
+String get comingSoonBody => appText.kSideMenuComingSoonBody;

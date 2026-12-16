@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/call_ring.dart';
 import '../core/push_logic.dart';
 import 'background_ack.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The phone's own incoming-call screen for ride calls (migration 0134):
 /// CallKit on an iPhone, flutter_callkit_incoming's full-screen call on
@@ -72,28 +73,28 @@ CallKitParams callKitParams(CallRing ring) => CallKitParams(
   id: ring.callId,
   nameCaller: ring.callerName,
   appName: 'GET.ride',
-  handle: 'Ride call',
+  handle: appText.kCallRingerHandle,
   type: 0,
   duration: ring.ringMillis,
   extra: ring.extra,
-  missedCallNotification: const NotificationParams(
+  missedCallNotification: NotificationParams(
     showNotification: true,
     isShowCallback: false,
-    subtitle: 'Missed call about your ride',
+    subtitle: appText.kCallRingerMissedSubtitle,
   ),
-  android: const AndroidParams(
+  android: AndroidParams(
     isCustomNotification: true,
     isShowLogo: false,
     ringtonePath: 'system_ringtone_default',
     backgroundColor: '#1F2937',
     actionColor: '#22C55E',
     textColor: '#FFFFFF',
-    incomingCallNotificationChannelName: 'Ride calls',
-    missedCallNotificationChannelName: 'Missed ride calls',
+    incomingCallNotificationChannelName: appText.kCallRingerChannel,
+    missedCallNotificationChannelName: appText.kCallRingerMissedChannel,
     isShowFullLockedScreen: true,
     isImportant: true,
-    textAccept: 'Accept',
-    textDecline: 'Decline',
+    textAccept: appText.kCallRingerAccept,
+    textDecline: appText.kCallRingerDecline,
   ),
   ios: const IOSParams(
     handleType: 'generic',

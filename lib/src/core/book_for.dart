@@ -2,6 +2,7 @@
 // go at a time, and may book any number for other people, one per
 // passenger. Pure.
 import '../data/models.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Who a ride is booked for, when it is not the rider.
 typedef BookedFor = ({String name, String phone});
@@ -17,8 +18,8 @@ class DuplicateRideRequest implements Exception {
 
   @override
   String toString() => forOthers
-      ? 'You already have a ride on the go for this passenger.'
-      : 'You already have a ride request on the go. Only one can be sent at a time.';
+      ? appText.kBookForDuplicateForOthers
+      : appText.kBookForDuplicateOwn;
 }
 
 bool isDuplicateRideError(Object? message) => '${message ?? ''}'.contains(duplicateRideError);
@@ -34,10 +35,10 @@ String cleanBookForPhone(String raw) {
 /// Why the passenger's details can't be booked, or null when they can.
 String? bookForProblem(String name, String phone) {
   final n = name.trim();
-  if (n.isEmpty) return "Enter the passenger's name.";
-  if (n.length > 80) return 'The name is too long.';
+  if (n.isEmpty) return appText.kBookForEnterName;
+  if (n.length > 80) return appText.kBookForNameTooLong;
   final digits = cleanBookForPhone(phone).replaceAll('+', '');
-  if (digits.length < 6 || digits.length > 15) return "Enter the passenger's phone number.";
+  if (digits.length < 6 || digits.length > 15) return appText.kBookForEnterPhone;
   return null;
 }
 

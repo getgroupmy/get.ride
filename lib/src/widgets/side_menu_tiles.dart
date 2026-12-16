@@ -111,8 +111,8 @@ Future<void> showComingSoon(BuildContext context) => showAppDialog<void>(id: 'si
   context: context,
   builder: (c) => AlertDialog(
     key: const ValueKey('menu-coming-soon'),
-    title: const Text(comingSoonTitle),
-    content: const Text(comingSoonBody),
+    title: Text(comingSoonTitle),
+    content: Text(comingSoonBody),
     actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
   ),
 );

@@ -21682,5 +21682,947 @@
   },
   "familyChildPassenger": "Child passenger",
   "familyWrongCodeLockedWait": "Wrong code too many times: the parent gets a call and the ride waits for a new code.",
-  "familyCheckCode": "Check code"
+  "familyCheckCode": "Check code",
+  "kHelpKb1Title": "How do I sign up?",
+  "@kHelpKb1Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb1Answer": "Enter your mobile number on the first screen and tap Sign up & send code. We text you a 6-digit code; type it in, then choose a 6-digit sign-in PIN. You can add a friend's referral code on the same step.\n\nIf the operator has paused new sign-ups, a number with no account is told so and cannot register yet; existing accounts can still sign in.",
+  "@kHelpKb1Answer": {
+    "description": "Help assistant: the answer to \"How do I sign up?\"."
+  },
+  "kHelpKb2Title": "How do I sign in?",
+  "@kHelpKb2Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb2Answer": "Enter your mobile number. If you already have an account, type your 6-digit PIN; no SMS is needed, and the same PIN works on any device. After 5 wrong PINs, sign-in is locked for 15 minutes.",
+  "@kHelpKb2Answer": {
+    "description": "Help assistant: the answer to \"How do I sign in?\"."
+  },
+  "kHelpKb3Title": "I forgot my PIN",
+  "@kHelpKb3Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb3Answer": "On the PIN screen tap Forgot PIN? Verify by SMS. We text a code to your number; enter it and choose a new PIN.\n\nAlready signed in? Go to Settings > Change sign-in PIN and choose Forgot PIN? there: the code goes to your account's own number.",
+  "@kHelpKb3Answer": {
+    "description": "Help assistant: the answer to \"I forgot my PIN\"."
+  },
+  "kHelpKb3Action": "Change sign-in PIN",
+  "@kHelpKb3Action": {
+    "description": "Help assistant: the button under the answer to \"I forgot my PIN\" that opens the screen it names."
+  },
+  "kHelpKb4Title": "How do I change my PIN?",
+  "@kHelpKb4Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb4Answer": "Go to Settings > Change sign-in PIN. Enter your current PIN, choose a new 6-digit PIN and type it again. The new PIN works straight away in both GET.ride apps.",
+  "@kHelpKb4Answer": {
+    "description": "Help assistant: the answer to \"How do I change my PIN?\"."
+  },
+  "kHelpKb4Action": "Change sign-in PIN",
+  "@kHelpKb4Action": {
+    "description": "Help assistant: the button under the answer to \"How do I change my PIN?\" that opens the screen it names."
+  },
+  "kHelpKb5Title": "I'm not getting the SMS code",
+  "@kHelpKb5Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb5Answer": "Check the number and country code are right, wait a minute, then tap Resend code. Make sure your phone has signal and is not blocking messages from unknown senders. If it still does not arrive, the Connection diagnostics button on the phone-number screen checks the connection and can send a test code.",
+  "@kHelpKb5Answer": {
+    "description": "Help assistant: the answer to \"I'm not getting the SMS code\"."
+  },
+  "kHelpKb6Title": "How do I change my phone number?",
+  "@kHelpKb6Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb6Answer": "Go to Settings > Change phone number and enter the new number. We text a code to it; the change takes effect once you enter the code. Your sign-in PIN stays the same. A number that already belongs to another account cannot be used.",
+  "@kHelpKb6Answer": {
+    "description": "Help assistant: the answer to \"How do I change my phone number?\"."
+  },
+  "kHelpKb6Action": "Change phone number",
+  "@kHelpKb6Action": {
+    "description": "Help assistant: the button under the answer to \"How do I change my phone number?\" that opens the screen it names."
+  },
+  "kHelpKb7Title": "How do I change my name or profile photo?",
+  "@kHelpKb7Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb7Answer": "Open Account > Edit profile (or tap your name at the top of the menu). You can change your name and email and take or choose a profile photo. Drivers see your photo when they pick you up.",
+  "@kHelpKb7Answer": {
+    "description": "Help assistant: the answer to \"How do I change my name or profile photo?\"."
+  },
+  "kHelpKb7Action": "Edit profile",
+  "@kHelpKb7Action": {
+    "description": "Help assistant: the button under the answer to \"How do I change my name or profile photo?\" that opens the screen it names."
+  },
+  "kHelpKb8Title": "How do I switch to dark mode?",
+  "@kHelpKb8Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb8Answer": "Go to Settings > Appearance and choose Light, Dark or System. System follows your phone's setting.",
+  "@kHelpKb8Answer": {
+    "description": "Help assistant: the answer to \"How do I switch to dark mode?\"."
+  },
+  "kHelpKb8Action": "Open Settings",
+  "@kHelpKb8Action": {
+    "description": "Help assistant: the button under the answer to \"How do I switch to dark mode?\" that opens the screen it names."
+  },
+  "kHelpKb9Title": "What do the tabs do?",
+  "@kHelpKb9Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb9Answer": "Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings. The menu button opens the side menu with the same pages. Account > User guide explains every part of the app.",
+  "@kHelpKb9Answer": {
+    "description": "Help assistant: the answer to \"What do the tabs do?\"."
+  },
+  "kHelpKb9Action": "Open the user guide",
+  "@kHelpKb9Action": {
+    "description": "Help assistant: the button under the answer to \"What do the tabs do?\" that opens the screen it names."
+  },
+  "kHelpKb10Title": "How do I book a ride?",
+  "@kHelpKb10Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb10Answer": "On Ride, the pickup is your current location. Tap Where to?, search for your destination, pick a recent or saved place, or choose on the map. Pick a service, pay by cash or GET.wallet, add a note for the driver if you like, and tap Find a driver. Nearby drivers are asked straight away; a request nobody accepts expires after 7 minutes.",
+  "@kHelpKb10Answer": {
+    "description": "Help assistant: the answer to \"How do I book a ride?\"."
+  },
+  "kHelpKb10Action": "Book a ride",
+  "@kHelpKb10Action": {
+    "description": "Help assistant: the button under the answer to \"How do I book a ride?\" that opens the screen it names."
+  },
+  "kHelpKb11Title": "How is the fare calculated?",
+  "@kHelpKb11Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb11Answer": "The fare is estimated from the route's distance and time, using live traffic where it is available, and priced on the service you pick. Estimated tolls are shown separately and are not included in the fare. Where offers are allowed you can set your own fare before booking (from 70% to 400% of the recommended fare).",
+  "@kHelpKb11Answer": {
+    "description": "Help assistant: the answer to \"How is the fare calculated?\"."
+  },
+  "kHelpKb12Title": "Can I offer my own fare?",
+  "@kHelpKb12Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb12Answer": "Where offers are allowed in your area, the booking sheet shows the recommended fare with − and + buttons, and you can type your own amount from 70% to 400% of it. Drivers may also send you a counter-offer while you wait; accept it, decline it, or raise your fare. Only one driver's offer stands at a time.",
+  "@kHelpKb12Answer": {
+    "description": "Help assistant: the answer to \"Can I offer my own fare?\"."
+  },
+  "kHelpKb12Action": "Book a ride",
+  "@kHelpKb12Action": {
+    "description": "Help assistant: the button under the answer to \"Can I offer my own fare?\" that opens the screen it names."
+  },
+  "kHelpKb13Title": "How do I raise my fare while waiting?",
+  "@kHelpKb13Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb13Answer": "While your request is still looking for a driver, use the raise buttons (+RM1, +RM5 or +RM10) on the ride screen. A raise can take the fare up to 4 times the first quote; it clears any standing driver offer and alerts drivers again. If nobody has accepted after a while the app offers to raise the fare for you.",
+  "@kHelpKb13Answer": {
+    "description": "Help assistant: the answer to \"How do I raise my fare while waiting?\"."
+  },
+  "kHelpKb14Title": "A driver offered a different price",
+  "@kHelpKb14Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb14Answer": "A driver's counter-offer appears as a card on the ride screen with their car and rating. Accept to book that driver at their price, or Decline to keep waiting at your fare. An offer stands for 45 seconds; if a newer offer replaces it, only the one shown can be accepted.",
+  "@kHelpKb14Answer": {
+    "description": "Help assistant: the answer to \"A driver offered a different price\"."
+  },
+  "kHelpKb15Title": "Can I add stops on the way?",
+  "@kHelpKb15Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb15Answer": "Yes. On the booking sheet tap Add another stop. You can add up to 4 stops between the pickup and the destination; they are visited in order, and the route and the fare go through them. The driver sees every stop.",
+  "@kHelpKb15Answer": {
+    "description": "Help assistant: the answer to \"Can I add stops on the way?\"."
+  },
+  "kHelpKb15Action": "Book a ride",
+  "@kHelpKb15Action": {
+    "description": "Help assistant: the button under the answer to \"Can I add stops on the way?\" that opens the screen it names."
+  },
+  "kHelpKb16Title": "How do I book a ride for someone else?",
+  "@kHelpKb16Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb16Answer": "On the booking sheet choose Book for someone else and enter the passenger's name and phone number, or Choose from contacts. You can book any number of rides for other people, one per passenger, as well as your own. Share the ride link with them so they can follow the car and see the trip code.",
+  "@kHelpKb16Answer": {
+    "description": "Help assistant: the answer to \"How do I book a ride for someone else?\"."
+  },
+  "kHelpKb16Action": "Book a ride",
+  "@kHelpKb16Action": {
+    "description": "Help assistant: the button under the answer to \"How do I book a ride for someone else?\" that opens the screen it names."
+  },
+  "kHelpKb17Title": "How do I save Home and Work?",
+  "@kHelpKb17Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb17Answer": "On Where to?, open the Saved tab. Set Home and Work, and add any other places you go to often, each with an entrance to wait at. Saved places are kept on your account and only you can see them. You need to be signed in.",
+  "@kHelpKb17Answer": {
+    "description": "Help assistant: the answer to \"How do I save Home and Work?\"."
+  },
+  "kHelpKb17Action": "Book a ride",
+  "@kHelpKb17Action": {
+    "description": "Help assistant: the button under the answer to \"How do I save Home and Work?\" that opens the screen it names."
+  },
+  "kHelpKb18Title": "Can I pay by cash or wallet?",
+  "@kHelpKb18Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb18Answer": "Choose cash or GET.wallet on the booking sheet before you book. If you have GET.coin, you can also switch on GET.coin to take part of the fare off at drop-off; you pay the rest as usual.",
+  "@kHelpKb18Answer": {
+    "description": "Help assistant: the answer to \"Can I pay by cash or wallet?\"."
+  },
+  "kHelpKb19Title": "Do promo codes work?",
+  "@kHelpKb19Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb19Answer": "The booking sheet has a promo code box, but no promotions are running at the moment, so codes are not accepted. Ride rewards in GET.coin and referral bonuses are the current ways to save.",
+  "@kHelpKb19Answer": {
+    "description": "Help assistant: the answer to \"Do promo codes work?\"."
+  },
+  "kHelpKb20Title": "GET.ride is unavailable here",
+  "@kHelpKb20Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb20Answer": "GET.ride only runs inside the regions the operator has set up, and a region can be paused. If your pickup, a stop or the destination is outside them, the app says so and offers to change that point. Try a nearby main road or remove the stop. If you see Service Not Available at sign-in, your network has been blocked; try another connection or contact support.",
+  "@kHelpKb20Answer": {
+    "description": "Help assistant: the answer to \"GET.ride is unavailable here\"."
+  },
+  "kHelpKb21Title": "Can I request a child seat or bring a pet?",
+  "@kHelpKb21Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb21Answer": "Open Options on the booking sheet to ask for a child safety seat, say you are travelling with a pet, or that you are more passengers than a standard car seats. Add anything else in the note for your driver.",
+  "@kHelpKb21Answer": {
+    "description": "Help assistant: the answer to \"Can I request a child seat or bring a pet?\"."
+  },
+  "kHelpKb22Title": "How do I track my driver?",
+  "@kHelpKb22Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb22Answer": "Once a driver accepts, the ride screen shows their name, photo, car, plate and rating, and moves their car on the map as they drive to you. It updates live; if you close the app, opening it again returns you to the ride.",
+  "@kHelpKb22Answer": {
+    "description": "Help assistant: the answer to \"How do I track my driver?\"."
+  },
+  "kHelpKb23Title": "What is the trip code?",
+  "@kHelpKb23Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb23Answer": "The trip code is shown on your ride screen until the trip starts. Tell it to the driver when they arrive: they enter it to confirm they have the right passenger before starting the trip. Never share it before the car arrives.",
+  "@kHelpKb23Answer": {
+    "description": "Help assistant: the answer to \"What is the trip code?\"."
+  },
+  "kHelpKb24Title": "How do I contact my driver?",
+  "@kHelpKb24Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb24Answer": "Use Call or Message on the ride screen once a driver has accepted. Call rings your driver in the app over mobile data or Wi-Fi, without showing either phone number; press and hold Call for an ordinary phone call when their number is available. Message opens the in-app chat for this ride.",
+  "@kHelpKb24Answer": {
+    "description": "Help assistant: the answer to \"How do I contact my driver?\"."
+  },
+  "kHelpKb25Title": "How do I cancel a ride?",
+  "@kHelpKb25Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb25Answer": "Before the trip starts, tap Cancel ride on the ride screen and pick a reason; it is cancelled straight away. Once you are on the trip, the button becomes Request cancellation: the driver is asked to confirm, and the screen shows Cancellation requested until they do.",
+  "@kHelpKb25Answer": {
+    "description": "Help assistant: the answer to \"How do I cancel a ride?\"."
+  },
+  "kHelpKb26Title": "My driver cancelled",
+  "@kHelpKb26Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb26Answer": "A driver can only cancel before you are on board, and gives a reason, which the ride screen shows. You are not charged for a cancelled ride. You can book another ride from the map straight away.",
+  "@kHelpKb26Answer": {
+    "description": "Help assistant: the answer to \"My driver cancelled\"."
+  },
+  "kHelpKb26Action": "Book a ride",
+  "@kHelpKb26Action": {
+    "description": "Help assistant: the button under the answer to \"My driver cancelled\" that opens the screen it names."
+  },
+  "kHelpKb27Title": "How do I share my ride with family?",
+  "@kHelpKb27Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb27Answer": "Tap the share button on the ride screen. It sends a getride.my link that anyone can open, with or without an account, to follow the car on a map. The link shows the driver, the car and the route, but never phone numbers.",
+  "@kHelpKb27Answer": {
+    "description": "Help assistant: the answer to \"How do I share my ride with family?\"."
+  },
+  "kHelpKb28Title": "What does SOS do?",
+  "@kHelpKb28Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb28Answer": "During a ride, tap SOS · Emergency. You can call 999 (police, ambulance and fire) or alert your emergency contacts by SMS with your location, the driver and the car. Outside a ride, Account > Safety > Emergency SOS messages your contacts with a map link to where you are.",
+  "@kHelpKb28Answer": {
+    "description": "Help assistant: the answer to \"What does SOS do?\"."
+  },
+  "kHelpKb28Action": "Open Safety",
+  "@kHelpKb28Action": {
+    "description": "Help assistant: the button under the answer to \"What does SOS do?\" that opens the screen it names."
+  },
+  "kHelpKb29Title": "How do I add emergency contacts?",
+  "@kHelpKb29Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb29Answer": "Go to Account > Emergency contacts and add up to 5 people, typed in or picked from your contacts. They are who Emergency SOS messages. Add at least one before you need SOS.",
+  "@kHelpKb29Answer": {
+    "description": "Help assistant: the answer to \"How do I add emergency contacts?\"."
+  },
+  "kHelpKb29Action": "Emergency contacts",
+  "@kHelpKb29Action": {
+    "description": "Help assistant: the button under the answer to \"How do I add emergency contacts?\" that opens the screen it names."
+  },
+  "kHelpKb30Title": "What is VoiceProtection?",
+  "@kHelpKb30Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb30Answer": "VoiceProtection is a switch in Settings and Safety. With it on, the driver's phone records trip audio from Start trip to the end of the ride. The recording stays on that phone, is never played back in the app and is deleted after 24 hours. It only reaches our team if a ride is reported and a support agent asks for it. While it records, the passenger sees \"Your driver is recording audio for safety\" on their trip screen. Phones only.",
+  "@kHelpKb30Answer": {
+    "description": "Help assistant: the answer to \"What is VoiceProtection?\"."
+  },
+  "kHelpKb30Action": "Open Safety",
+  "@kHelpKb30Action": {
+    "description": "Help assistant: the button under the answer to \"What is VoiceProtection?\" that opens the screen it names."
+  },
+  "kHelpKb31Title": "Where are my past trips and receipts?",
+  "@kHelpKb31Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb31Answer": "Open Trips for the rides you booked; as a driver, open Trip history in the driver menu for the trips you drove. Tap a finished one for its receipt, with the booking number, route, times, driver and car, payment mode, the fare and any tolls or other charges. Print it, or tap PDF to share or download it. Tap the booking ID at the top to copy it.",
+  "@kHelpKb31Answer": {
+    "description": "Help assistant: the answer to \"Where are my past trips and receipts?\"."
+  },
+  "kHelpKb31Action": "Open Trips",
+  "@kHelpKb31Action": {
+    "description": "Help assistant: the button under the answer to \"Where are my past trips and receipts?\" that opens the screen it names."
+  },
+  "kHelpKb32Title": "Why was I charged tolls?",
+  "@kHelpKb32Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb32Answer": "Tolls and other charges are declared by the driver when the trip ends and are listed on their own lines of your receipt, separate from the trip fare. If something looks wrong, open the trip and contact support with the booking number.",
+  "@kHelpKb32Answer": {
+    "description": "Help assistant: the answer to \"Why was I charged tolls?\"."
+  },
+  "kHelpKb32Action": "Open Trips",
+  "@kHelpKb32Action": {
+    "description": "Help assistant: the button under the answer to \"Why was I charged tolls?\" that opens the screen it names."
+  },
+  "kHelpKb33Title": "How do I earn GET.coin from rides?",
+  "@kHelpKb33Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb33Answer": "A completed trip can earn GET.coin, priced on the ride's fare. The reward is claimed on the ride screen when the trip finishes, or from the receipt if the trip finished while the app was closed. Each ride pays its reward once.",
+  "@kHelpKb33Answer": {
+    "description": "Help assistant: the answer to \"How do I earn GET.coin from rides?\"."
+  },
+  "kHelpKb33Action": "Open Trips",
+  "@kHelpKb33Action": {
+    "description": "Help assistant: the button under the answer to \"How do I earn GET.coin from rides?\" that opens the screen it names."
+  },
+  "kHelpKb34Title": "What are GET.wallet, GET.credit and GET.coin?",
+  "@kHelpKb34Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb34Answer": "GET.wallet is your main balance, used as a rider and as a driver. GET.credit is for partners: it pays ride commission and in-app services and is recharged from GET.wallet; it can go below zero when commission is owed. GET.coin is a reward coin you can use on fares and QR payments, trade against GET.wallet or send to others.",
+  "@kHelpKb34Answer": {
+    "description": "Help assistant: the answer to \"What are GET.wallet, GET.credit and GET.coin?\"."
+  },
+  "kHelpKb34Action": "Open Wallet",
+  "@kHelpKb34Action": {
+    "description": "Help assistant: the button under the answer to \"What are GET.wallet, GET.credit and GET.coin?\" that opens the screen it names."
+  },
+  "kHelpKb35Title": "How do I top up my wallet?",
+  "@kHelpKb35Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb35Answer": "In-app top-up is not available yet: no payment gateway is connected, so GET.wallet cannot be reloaded from the app. Contact support if you need funds added. GET.coin can be earned from rides and referrals in the meantime.",
+  "@kHelpKb35Answer": {
+    "description": "Help assistant: the answer to \"How do I top up my wallet?\"."
+  },
+  "kHelpKb35Action": "Chat with support",
+  "@kHelpKb35Action": {
+    "description": "Help assistant: the button under the answer to \"How do I top up my wallet?\" that opens the screen it names."
+  },
+  "kHelpKb36Title": "How do I send GET.coin to someone?",
+  "@kHelpKb36Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb36Answer": "Open Wallet > GET.coin: buy, sell, send, choose Send and enter the other person's phone number or wallet ID and the amount. They get a request to accept; nothing moves until they do, and the request expires after 15 minutes. You can withdraw it while you wait. For privacy you only see a short form of their name.",
+  "@kHelpKb36Answer": {
+    "description": "Help assistant: the answer to \"How do I send GET.coin to someone?\"."
+  },
+  "kHelpKb36Action": "Send GET.coin",
+  "@kHelpKb36Action": {
+    "description": "Help assistant: the button under the answer to \"How do I send GET.coin to someone?\" that opens the screen it names."
+  },
+  "kHelpKb37Title": "Someone sent me GET.coin",
+  "@kHelpKb37Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb37Answer": "An approval card appears over whatever screen you are on, naming the sender and the amount. Accept to receive the coins, or decline. A request you leave expires after 15 minutes.",
+  "@kHelpKb37Answer": {
+    "description": "Help assistant: the answer to \"Someone sent me GET.coin\"."
+  },
+  "kHelpKb37Action": "Open Wallet",
+  "@kHelpKb37Action": {
+    "description": "Help assistant: the button under the answer to \"Someone sent me GET.coin\" that opens the screen it names."
+  },
+  "kHelpKb38Title": "How do I buy or sell GET.coin?",
+  "@kHelpKb38Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb38Answer": "Open Wallet > GET.coin: buy, sell, send. Buying takes RM from GET.wallet and selling puts it back. The buy and sell prices are shown before you confirm and are set by the operator; the trade settles at the server's price.",
+  "@kHelpKb38Answer": {
+    "description": "Help assistant: the answer to \"How do I buy or sell GET.coin?\"."
+  },
+  "kHelpKb38Action": "Trade GET.coin",
+  "@kHelpKb38Action": {
+    "description": "Help assistant: the button under the answer to \"How do I buy or sell GET.coin?\" that opens the screen it names."
+  },
+  "kHelpKb39Title": "How do I pay with a QR code?",
+  "@kHelpKb39Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb39Answer": "Open Wallet > Scan & Pay and point the camera at the code (or paste it). A merchant's code is paid from GET.wallet, optionally part-paid with GET.coin. A GET.ride account's code opens Send, addressed to that account.",
+  "@kHelpKb39Answer": {
+    "description": "Help assistant: the answer to \"How do I pay with a QR code?\"."
+  },
+  "kHelpKb39Action": "Scan & Pay",
+  "@kHelpKb39Action": {
+    "description": "Help assistant: the button under the answer to \"How do I pay with a QR code?\" that opens the screen it names."
+  },
+  "kHelpKb40Title": "How do I receive money with my QR?",
+  "@kHelpKb40Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb40Answer": "Open Wallet > Receive to show your code, optionally with a fixed amount (valid for 60 seconds). GET.coin QR shows the same code with your wallet ID.",
+  "@kHelpKb40Answer": {
+    "description": "Help assistant: the answer to \"How do I receive money with my QR?\"."
+  },
+  "kHelpKb40Action": "Show my QR",
+  "@kHelpKb40Action": {
+    "description": "Help assistant: the button under the answer to \"How do I receive money with my QR?\" that opens the screen it names."
+  },
+  "kHelpKb41Title": "Where is my wallet history?",
+  "@kHelpKb41Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb41Answer": "Open Wallet > See all. History pages through your transactions a month at a time, with tabs per wallet (GET.credit for partners), category chips such as Ride, Reward, Referral and Transfer, and details for each row.",
+  "@kHelpKb41Answer": {
+    "description": "Help assistant: the answer to \"Where is my wallet history?\"."
+  },
+  "kHelpKb41Action": "Wallet history",
+  "@kHelpKb41Action": {
+    "description": "Help assistant: the button under the answer to \"Where is my wallet history?\" that opens the screen it names."
+  },
+  "kHelpKb42Title": "How do referrals work?",
+  "@kHelpKb42Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb42Answer": "Open Account > Invite friends for your code and invite link. A friend who signs up as a new account and enters your code on the set-PIN step earns bonus GET.coin for both of you. A code is only accepted by an account created in the last 7 days.",
+  "@kHelpKb42Answer": {
+    "description": "Help assistant: the answer to \"How do referrals work?\"."
+  },
+  "kHelpKb42Action": "Invite friends",
+  "@kHelpKb42Action": {
+    "description": "Help assistant: the button under the answer to \"How do referrals work?\" that opens the screen it names."
+  },
+  "kHelpKb43Title": "How do I become a driver?",
+  "@kHelpKb43Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb43Answer": "Open the Drive tab and tap Get started. The application goes in order: a live selfie if you have no profile photo yet, your service area, the Partner Service types you will offer, your national ID (MyKad, MyPR or passport) and the details read from it, then, where your services need them, your company, your driver permit and your vehicle with its documents, and last the service documents. It resumes where you left off. Once submitted, an admin reviews it; you can take jobs once your account is approved.",
+  "@kHelpKb43Answer": {
+    "description": "Help assistant: the answer to \"How do I become a driver?\"."
+  },
+  "kHelpKb43Action": "Start your application",
+  "@kHelpKb43Action": {
+    "description": "Help assistant: the button under the answer to \"How do I become a driver?\" that opens the screen it names."
+  },
+  "kHelpKb44Title": "My partner application was rejected",
+  "@kHelpKb44Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb44Answer": "The Drive tab shows Application not approved with the admin's reason. Fix what they pointed out (usually a document), then tap Send for review again. You can also contact support from that screen.",
+  "@kHelpKb44Answer": {
+    "description": "Help assistant: the answer to \"My partner application was rejected\"."
+  },
+  "kHelpKb44Action": "Open Drive",
+  "@kHelpKb44Action": {
+    "description": "Help assistant: the button under the answer to \"My partner application was rejected\" that opens the screen it names."
+  },
+  "kHelpKb45Title": "How long does approval take?",
+  "@kHelpKb45Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb45Answer": "Your application is with an admin for review; the Drive tab shows Waiting for approval until they decide, and you are notified when they do. If it says Documents needed, an admin wants some documents updated: upload any that are rejected or expired.",
+  "@kHelpKb45Answer": {
+    "description": "Help assistant: the answer to \"How long does approval take?\"."
+  },
+  "kHelpKb45Action": "Open Drive",
+  "@kHelpKb45Action": {
+    "description": "Help assistant: the button under the answer to \"How long does approval take?\" that opens the screen it names."
+  },
+  "kHelpKb46Title": "How do I upload or renew my documents?",
+  "@kHelpKb46Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb46Answer": "Open Drive (or the driver menu > Documents). Each required document shows its status; upload a new photo of any that is rejected or expired. Photos are checked automatically where possible and then reviewed by an admin.",
+  "@kHelpKb46Answer": {
+    "description": "Help assistant: the answer to \"How do I upload or renew my documents?\"."
+  },
+  "kHelpKb46Action": "Update documents",
+  "@kHelpKb46Action": {
+    "description": "Help assistant: the button under the answer to \"How do I upload or renew my documents?\" that opens the screen it names."
+  },
+  "kHelpKb47Title": "How do I register my vehicle?",
+  "@kHelpKb47Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb47Answer": "Go to Drive > My vehicles > Add vehicle. Enter the plate, make and model, year and colour, add four photos and the owner (or choose my own vehicle), then upload the vehicle's documents. It is reviewed by an admin. A plate already registered to another account cannot be added.",
+  "@kHelpKb47Answer": {
+    "description": "Help assistant: the answer to \"How do I register my vehicle?\"."
+  },
+  "kHelpKb47Action": "Add a vehicle",
+  "@kHelpKb47Action": {
+    "description": "Help assistant: the button under the answer to \"How do I register my vehicle?\" that opens the screen it names."
+  },
+  "kHelpKb48Title": "How do I go online and take requests?",
+  "@kHelpKb48Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb48Answer": "On the Drive tab, switch yourself online. Open requests are listed nearest first; accept one to take it. Auto-accept takes new requests for you, and Allow OfferMe requests lets you send your own price where the rider allows it. Your documents are checked before you go online.",
+  "@kHelpKb48Answer": {
+    "description": "Help assistant: the answer to \"How do I go online and take requests?\"."
+  },
+  "kHelpKb48Action": "Open Drive",
+  "@kHelpKb48Action": {
+    "description": "Help assistant: the button under the answer to \"How do I go online and take requests?\" that opens the screen it names."
+  },
+  "kHelpKb49Title": "How do I offer a price to a rider?",
+  "@kHelpKb49Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb49Answer": "On a request open to offers, tap Offer price and pick a preset (+20%, +30% or +50%). The rider has up to 45 seconds to answer; you see whether you won, were outbid, declined, or the rider raised the fare. Turn off Allow OfferMe requests to take riders' prices only.",
+  "@kHelpKb49Answer": {
+    "description": "Help assistant: the answer to \"How do I offer a price to a rider?\"."
+  },
+  "kHelpKb50Title": "How do I complete a trip?",
+  "@kHelpKb50Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb50Answer": "On the trip screen: Navigate opens your navigation app, then mark Arrived, enter the rider's trip code, Start the trip and Complete it at the drop-off, declaring any tolls or other charges. Commission is taken from GET.credit when the trip completes.",
+  "@kHelpKb50Answer": {
+    "description": "Help assistant: the answer to \"How do I complete a trip?\"."
+  },
+  "kHelpKb51Title": "Why was commission taken from GET.credit?",
+  "@kHelpKb51Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb51Answer": "The platform's commission is charged to GET.credit once per completed trip, at the rate the operator set for your area. GET.credit may go below zero when commission is owed. Recharge it from GET.wallet on the Wallet screen.",
+  "@kHelpKb51Answer": {
+    "description": "Help assistant: the answer to \"Why was commission taken from GET.credit?\"."
+  },
+  "kHelpKb51Action": "Open Wallet",
+  "@kHelpKb51Action": {
+    "description": "Help assistant: the button under the answer to \"Why was commission taken from GET.credit?\" that opens the screen it names."
+  },
+  "kHelpKb52Title": "What is destination mode?",
+  "@kHelpKb52Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb52Answer": "While online on the Drive tab, set where you are heading and switch destination mode on. Requests that bring you at least 2 km closer are listed first and marked Toward your destination; auto-accept takes only those.",
+  "@kHelpKb52Answer": {
+    "description": "Help assistant: the answer to \"What is destination mode?\"."
+  },
+  "kHelpKb52Action": "Open Drive",
+  "@kHelpKb52Action": {
+    "description": "Help assistant: the button under the answer to \"What is destination mode?\" that opens the screen it names."
+  },
+  "kHelpKb53Title": "How do shared vehicles work?",
+  "@kHelpKb53Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb53Answer": "A car can be driven by its owner and by drivers an admin adds. Choose the car on the Drive tab's Vehicle card; only one driver can use it at a time. Tap Hand back when you finish so the next driver can take it.",
+  "@kHelpKb53Answer": {
+    "description": "Help assistant: the answer to \"How do shared vehicles work?\"."
+  },
+  "kHelpKb53Action": "Open Drive",
+  "@kHelpKb53Action": {
+    "description": "Help assistant: the button under the answer to \"How do shared vehicles work?\" that opens the screen it names."
+  },
+  "kHelpKb54Title": "Which navigation app opens?",
+  "@kHelpKb54Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb54Answer": "Settings > Navigation app lets you choose Google Maps, Waze or (on Apple devices) Apple Maps. The Navigate button on a trip opens the one you chose.",
+  "@kHelpKb54Answer": {
+    "description": "Help assistant: the answer to \"Which navigation app opens?\"."
+  },
+  "kHelpKb54Action": "Open Settings",
+  "@kHelpKb54Action": {
+    "description": "Help assistant: the button under the answer to \"Which navigation app opens?\" that opens the screen it names."
+  },
+  "kHelpKb55Title": "What is TEKSI mode?",
+  "@kHelpKb55Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb55Answer": "TEKSI is the metered taxi service; e-hailing takes ride requests from the app. A partner with both types picks one from Partner Mode in the menu. TEKSI opens your taxi driver permit, where the Meter Digital button starts the meter; your documents, vehicle and permit are checked first.",
+  "@kHelpKb55Answer": {
+    "description": "Help assistant: the answer to \"What is TEKSI mode?\"."
+  },
+  "kHelpKb55Action": "Driver permit",
+  "@kHelpKb55Action": {
+    "description": "Help assistant: the button under the answer to \"What is TEKSI mode?\" that opens the screen it names."
+  },
+  "kHelpKb56Title": "How does Meter Digital work?",
+  "@kHelpKb56Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb56Answer": "Meter Digital bills street hires on the operator's rate card. It measures the trip with the car's OBD-II reader when one is linked, and falls back to GPS where the rate card allows. Press START when the passenger is in, PAUSE / RESUME as needed, and END at the destination. DAY / NIGHT and EXTRA keys apply the night rate and extra charges. A running hire cannot be left until it is ended.",
+  "@kHelpKb56Answer": {
+    "description": "Help assistant: the answer to \"How does Meter Digital work?\"."
+  },
+  "kHelpKb56Action": "Open the meter",
+  "@kHelpKb56Action": {
+    "description": "Help assistant: the button under the answer to \"How does Meter Digital work?\" that opens the screen it names."
+  },
+  "kHelpKb57Title": "What happens when I end a hire?",
+  "@kHelpKb57Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb57Answer": "END stops the fare at once. Then declare the passengers, luggage, tolls and other charges, and whether an airport was involved (which adds its surcharge). RESUME HIRE puts the passenger back and restarts from now. The hire is saved to the trip log with a receipt you can print or copy.",
+  "@kHelpKb57Answer": {
+    "description": "Help assistant: the answer to \"What happens when I end a hire?\"."
+  },
+  "kHelpKb57Action": "Open the meter",
+  "@kHelpKb57Action": {
+    "description": "Help assistant: the button under the answer to \"What happens when I end a hire?\" that opens the screen it names."
+  },
+  "kHelpKb58Title": "Why can't I open the meter?",
+  "@kHelpKb58Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb58Answer": "Before the meter opens, the app checks that your TEKSI documents are in order, that you have a vehicle, and that your taxi driver permit matches your IC, has not expired and belongs to the vehicle you are driving. The message says which check failed; update the document or choose the right vehicle.",
+  "@kHelpKb58Answer": {
+    "description": "Help assistant: the answer to \"Why can't I open the meter?\"."
+  },
+  "kHelpKb58Action": "Driver permit",
+  "@kHelpKb58Action": {
+    "description": "Help assistant: the button under the answer to \"Why can't I open the meter?\" that opens the screen it names."
+  },
+  "kHelpKb59Title": "How do I connect an OBD-II reader?",
+  "@kHelpKb59Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb59Answer": "From the meter's reader button, open the OBD-II reader screen. Add a Wi-Fi reader by its address or scan for a Bluetooth LE reader (it will not appear in your phone's own Bluetooth list), select it and connect. The link reconnects by itself. A browser cannot connect to a reader.",
+  "@kHelpKb59Answer": {
+    "description": "Help assistant: the answer to \"How do I connect an OBD-II reader?\"."
+  },
+  "kHelpKb59Action": "OBD-II reader",
+  "@kHelpKb59Action": {
+    "description": "Help assistant: the button under the answer to \"How do I connect an OBD-II reader?\" that opens the screen it names."
+  },
+  "kHelpKb60Title": "What does Vehicle information show?",
+  "@kHelpKb60Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb60Answer": "With an OBD-II reader linked, Vehicle information shows the odometer, fuel level and an estimated range, the VIN and ECU identity, stored and pending trouble codes, readiness monitors and every parameter the car reports.",
+  "@kHelpKb60Answer": {
+    "description": "Help assistant: the answer to \"What does Vehicle information show?\"."
+  },
+  "kHelpKb60Action": "Vehicle information",
+  "@kHelpKb60Action": {
+    "description": "Help assistant: the button under the answer to \"What does Vehicle information show?\" that opens the screen it names."
+  },
+  "kHelpKb61Title": "How do I set up a receipt printer?",
+  "@kHelpKb61Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb61Answer": "From the meter's printer button, add a Bluetooth LE printer found with the in-app scan, or a Wi-Fi printer by IP address (port 9100), choose the paper width (58 or 80 mm), select it and run a test print. Receipts then print straight to it.",
+  "@kHelpKb61Answer": {
+    "description": "Help assistant: the answer to \"How do I set up a receipt printer?\"."
+  },
+  "kHelpKb61Action": "Receipt printer",
+  "@kHelpKb61Action": {
+    "description": "Help assistant: the button under the answer to \"How do I set up a receipt printer?\" that opens the screen it names."
+  },
+  "kHelpKb62Title": "Where is my taxi driver permit?",
+  "@kHelpKb62Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb62Answer": "TEKSI partners see their permit from Drive > the permit badge: the uploaded taxi driver permit, its review status and expiry (with a warning within 30 days). Upload a new one from your documents when it is renewed.",
+  "@kHelpKb62Answer": {
+    "description": "Help assistant: the answer to \"Where is my taxi driver permit?\"."
+  },
+  "kHelpKb62Action": "Driver permit",
+  "@kHelpKb62Action": {
+    "description": "Help assistant: the button under the answer to \"Where is my taxi driver permit?\" that opens the screen it names."
+  },
+  "kHelpKb63Title": "How do I contact support?",
+  "@kHelpKb63Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb63Answer": "Open Help & support and tap Chat with us. Our team replies in the chat, and you can send photos or videos. Use Call support in the chat for an in-app voice call.",
+  "@kHelpKb63Answer": {
+    "description": "Help assistant: the answer to \"How do I contact support?\"."
+  },
+  "kHelpKb63Action": "Chat with support",
+  "@kHelpKb63Action": {
+    "description": "Help assistant: the button under the answer to \"How do I contact support?\" that opens the screen it names."
+  },
+  "kHelpKb64Title": "How do I report a problem with a ride?",
+  "@kHelpKb64Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb64Answer": "Open the trip from Trips to find its booking number, then start a chat in Help & support and tell us what happened. For a lost item, include what it is and where you sat. In an emergency, use SOS first.",
+  "@kHelpKb64Answer": {
+    "description": "Help assistant: the answer to \"How do I report a problem with a ride?\"."
+  },
+  "kHelpKb64Action": "Chat with support",
+  "@kHelpKb64Action": {
+    "description": "Help assistant: the button under the answer to \"How do I report a problem with a ride?\" that opens the screen it names."
+  },
+  "kHelpKb65Title": "Will I get notifications?",
+  "@kHelpKb65Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb65Answer": "On Android and iPhone the app sends push notifications for ride requests (partners), GET.coin transfers and updates from the operator. Allow notifications for GET.ride in your phone's settings. Tapping one opens the right screen.",
+  "@kHelpKb65Answer": {
+    "description": "Help assistant: the answer to \"Will I get notifications?\"."
+  },
+  "kHelpKb66Title": "Can I order a TEKSI EV?",
+  "@kHelpKb66Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb66Answer": "Account > Book TEKSI EV walks you through choosing a model and specification, the order fee, owner, plate, financing, delivery advisor and delivery date. Nothing is charged in the app; payments are recorded by the back office. You can leave and resume the order later.",
+  "@kHelpKb66Answer": {
+    "description": "Help assistant: the answer to \"Can I order a TEKSI EV?\"."
+  },
+  "kHelpKb66Action": "Book TEKSI EV",
+  "@kHelpKb66Action": {
+    "description": "Help assistant: the button under the answer to \"Can I order a TEKSI EV?\" that opens the screen it names."
+  },
+  "kHelpKb67Title": "How do I add help articles?",
+  "@kHelpKb67Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb67Answer": "Admin > Settings > Help articles lists every article. Create, edit, switch off or delete them, and set the audience and an optional in-app action. The Unanswered questions tab shows what people asked that nothing matched, or that they marked unhelpful; Create article from this starts a new article from the question.",
+  "@kHelpKb67Answer": {
+    "description": "Help assistant: the answer to \"How do I add help articles?\"."
+  },
+  "kHelpKb67Action": "Help articles",
+  "@kHelpKb67Action": {
+    "description": "Help assistant: the button under the answer to \"How do I add help articles?\" that opens the screen it names."
+  },
+  "kHelpKb68Title": "How do I review partner documents?",
+  "@kHelpKb68Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb68Answer": "Admin > Documents is the review queue: open a document's files and its automatic check, then approve or reject with a note. Admin > Partners sets a partner's status; a rejection or block carries a reason the partner sees.",
+  "@kHelpKb68Answer": {
+    "description": "Help assistant: the answer to \"How do I review partner documents?\"."
+  },
+  "kHelpKb68Action": "Documents",
+  "@kHelpKb68Action": {
+    "description": "Help assistant: the button under the answer to \"How do I review partner documents?\" that opens the screen it names."
+  },
+  "kHelpKb69Title": "How do I send a push notification to everyone?",
+  "@kHelpKb69Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb69Answer": "Admin > Push notifications sends a message to everyone, passengers or partners, and keeps a history of what was sent.",
+  "@kHelpKb69Answer": {
+    "description": "Help assistant: the answer to \"How do I send a push notification to everyone?\"."
+  },
+  "kHelpKb69Action": "Push notifications",
+  "@kHelpKb69Action": {
+    "description": "Help assistant: the button under the answer to \"How do I send a push notification to everyone?\" that opens the screen it names."
+  },
+  "kHelpKb70Title": "How do I delete my account?",
+  "@kHelpKb70Title": {
+    "description": "Help assistant: a built-in help article's question (its title)."
+  },
+  "kHelpKb70Answer": "Settings > Delete account. Confirm with your PIN or an SMS code. You can't delete during a ride; upcoming scheduled rides are cancelled free. Your rides, receipts and any balance are kept on record and frozen, and your number is free to sign up again as a new account. If you come back, ask support to link your old history to the new account.",
+  "@kHelpKb70Answer": {
+    "description": "Help assistant: the answer to \"How do I delete my account?\"."
+  },
+  "kHelpKb70Action": "Delete account",
+  "@kHelpKb70Action": {
+    "description": "Help assistant: the button under the answer to \"How do I delete my account?\" that opens the screen it names."
+  },
+  "kBookForDuplicateForOthers": "You already have a ride on the go for this passenger.",
+  "@kBookForDuplicateForOthers": {
+    "description": "Booking for someone else: shown when that passenger already has a ride on the go."
+  },
+  "kBookForDuplicateOwn": "You already have a ride request on the go. Only one can be sent at a time.",
+  "@kBookForDuplicateOwn": {
+    "description": "Booking: shown when the rider already has a ride request of their own on the go."
+  },
+  "kBookForEnterName": "Enter the passenger's name.",
+  "@kBookForEnterName": {
+    "description": "Booking for someone else: the passenger's name is empty."
+  },
+  "kBookForNameTooLong": "The name is too long.",
+  "@kBookForNameTooLong": {
+    "description": "Booking for someone else: the passenger's name is over 80 characters."
+  },
+  "kBookForEnterPhone": "Enter the passenger's phone number.",
+  "@kBookForEnterPhone": {
+    "description": "Booking for someone else: the passenger's phone number is missing or not a phone number."
+  },
+  "kFareTeksiDescription": "Metered taxi",
+  "@kFareTeksiDescription": {
+    "description": "Booking sheet: the description under the Teksi service (fallback list)."
+  },
+  "kFareRideDescription": "Everyday rides",
+  "@kFareRideDescription": {
+    "description": "Booking sheet: the description under the Ride service (fallback list)."
+  },
+  "kFareComfortDescription": "Newer, roomier cars",
+  "@kFareComfortDescription": {
+    "description": "Booking sheet: the description under the Comfort service (fallback list)."
+  },
+  "kFareSixSeaterDescription": "Up to 6 seats",
+  "@kFareSixSeaterDescription": {
+    "description": "Booking sheet: the description under the 6-seater service (fallback list)."
+  },
+  "kFarePremiumDescription": "Executive cars",
+  "@kFarePremiumDescription": {
+    "description": "Booking sheet: the description under the Premium service (fallback list)."
+  },
+  "kRideReadAloudYourPassenger": "Your passenger",
+  "@kRideReadAloudYourPassenger": {
+    "description": "Spoken to the driver: who sent a ride message, when the passenger's name is unknown."
+  },
+  "kRideReadAloudSharedLocation": "{who} shared a location.",
+  "@kRideReadAloudSharedLocation": {
+    "description": "Spoken to the driver when the passenger shares a location in the ride chat. {who}: the passenger's name or 'Your passenger'.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideReadAloudSentPhoto": "{who} sent a photo.",
+  "@kRideReadAloudSentPhoto": {
+    "description": "Spoken to the driver when the passenger sends a photo in the ride chat. {who}: the passenger's name or 'Your passenger'.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideReadAloudSentVoiceNote": "{who} sent a voice note.",
+  "@kRideReadAloudSentVoiceNote": {
+    "description": "Spoken to the driver when the passenger sends a voice note in the ride chat. {who}: the passenger's name or 'Your passenger'.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideReadAloudSentMessage": "{who} sent a message.",
+  "@kRideReadAloudSentMessage": {
+    "description": "Spoken to the driver when the passenger sends an empty message in the ride chat. {who}: the passenger's name or 'Your passenger'.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideReadAloudSays": "{who} says: {body}",
+  "@kRideReadAloudSays": {
+    "description": "Spoken to the driver: the passenger's ride-chat message read aloud. {who}: the passenger's name or 'Your passenger'; {body}: the message text.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "kSideMenuComingSoonTitle": "Coming Soon",
+  "@kSideMenuComingSoonTitle": {
+    "description": "Popup title when a menu item or tile has no page yet."
+  },
+  "kSideMenuComingSoonBody": "This feature isn't available yet.",
+  "@kSideMenuComingSoonBody": {
+    "description": "Popup text when a menu item or tile has no page yet."
+  },
+  "kSignInSecurityPasskeyWrongAddress": "Passkeys work on {host} and in the GET.ride phone app, not on this page. Open {host} to save one or sign in with it.",
+  "@kSignInSecurityPasskeyWrongAddress": {
+    "description": "Passkeys page and sign-in, on a web address where passkeys can't work. {host}: the web address (www.getride.my), keep as is.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "kSignInSecuritySignedOutElsewhere": "You signed in on another device, so you've been signed out here. If that wasn't you, sign in again and change your PIN.",
+  "@kSignInSecuritySignedOutElsewhere": {
+    "description": "Popup on a device that was signed out because the account signed in on another device."
+  },
+  "kSignInSecuritySignedOutAllowedDevices": "This account is signed in on its allowed number of devices ({allowed}), so this one, signed in longest ago, was signed out. If that wasn't you, sign in again and change your PIN.",
+  "@kSignInSecuritySignedOutAllowedDevices": {
+    "description": "Popup on a device signed out because the account reached its allowed number of devices. {allowed}: that number (2 or more).",
+    "placeholders": {
+      "allowed": {
+        "type": "String"
+      }
+    }
+  },
+  "kSupportMediaSendPhotoOrVideo": "Send a photo or a video.",
+  "@kSupportMediaSendPhotoOrVideo": {
+    "description": "Support chat: the picked file is not a photo or video."
+  },
+  "kSupportMediaFileUnreadable": "That file couldn't be read.",
+  "@kSupportMediaFileUnreadable": {
+    "description": "Support chat: the picked file is empty or unreadable."
+  },
+  "kSupportMediaFileTooBig": "Choose a file under 50 MB.",
+  "@kSupportMediaFileTooBig": {
+    "description": "Support chat: the picked file is too big."
+  },
+  "kCallRingerHandle": "Ride call",
+  "@kCallRingerHandle": {
+    "description": "Phone's incoming call screen: the line under the caller's name for a call about a ride."
+  },
+  "kCallRingerMissedSubtitle": "Missed call about your ride",
+  "@kCallRingerMissedSubtitle": {
+    "description": "Missed call notification: the line under the caller's name."
+  },
+  "kCallRingerChannel": "Ride calls",
+  "@kCallRingerChannel": {
+    "description": "Android notification settings: the name of the channel for incoming ride calls."
+  },
+  "kCallRingerMissedChannel": "Missed ride calls",
+  "@kCallRingerMissedChannel": {
+    "description": "Android notification settings: the name of the channel for missed ride calls."
+  },
+  "kCallRingerAccept": "Accept",
+  "@kCallRingerAccept": {
+    "description": "Incoming ride call screen: the button that answers the call."
+  },
+  "kCallRingerDecline": "Decline",
+  "@kCallRingerDecline": {
+    "description": "Incoming ride call screen: the button that rejects the call."
+  },
+  "kRideRepositorySignInToBook": "Sign in to book a ride.",
+  "@kRideRepositorySignInToBook": {
+    "description": "Booking: shown when the rider is not signed in."
+  },
+  "kRideRepositoryChooseDestination": "Choose where you are going.",
+  "@kRideRepositoryChooseDestination": {
+    "description": "Booking: shown when no destination was chosen."
+  },
+  "kRideRepositoryBookForUnavailable": "Booking for someone else isn't available yet. Please try again later.",
+  "@kRideRepositoryBookForUnavailable": {
+    "description": "Booking for someone else: the server can't take such bookings yet."
+  },
+  "kRideRepositoryCannotShare": "This ride can't be shared.",
+  "@kRideRepositoryCannotShare": {
+    "description": "Trip screen: the share link could not be made."
+  }
 }

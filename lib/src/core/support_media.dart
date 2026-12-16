@@ -4,6 +4,8 @@
 /// `type` (`image` / `video`) and `media_url`.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// Largest attachment accepted, in bytes. A phone video of a minute or so.
 const supportMediaMaxBytes = 50 * 1024 * 1024;
 
@@ -69,8 +71,8 @@ String supportSummary(String type, String? body) => switch (type) {
 
 /// Why a picked file can't be sent, or null.
 String? supportMediaProblem(String name, int bytes) {
-  if (supportMediaKind(fileExt(name)) == null) return 'Send a photo or a video.';
-  if (bytes <= 0) return "That file couldn't be read.";
-  if (bytes > supportMediaMaxBytes) return 'Choose a file under 50 MB.';
+  if (supportMediaKind(fileExt(name)) == null) return appText.kSupportMediaSendPhotoOrVideo;
+  if (bytes <= 0) return appText.kSupportMediaFileUnreadable;
+  if (bytes > supportMediaMaxBytes) return appText.kSupportMediaFileTooBig;
   return null;
 }

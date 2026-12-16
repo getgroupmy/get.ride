@@ -35805,6 +35805,1362 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check code'**
   String get familyCheckCode;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I sign up?'**
+  String get kHelpKb1Title;
+
+  /// Help assistant: the answer to "How do I sign up?".
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your mobile number on the first screen and tap Sign up & send code. We text you a 6-digit code; type it in, then choose a 6-digit sign-in PIN. You can add a friend\'s referral code on the same step.\n\nIf the operator has paused new sign-ups, a number with no account is told so and cannot register yet; existing accounts can still sign in.'**
+  String get kHelpKb1Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I sign in?'**
+  String get kHelpKb2Title;
+
+  /// Help assistant: the answer to "How do I sign in?".
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your mobile number. If you already have an account, type your 6-digit PIN; no SMS is needed, and the same PIN works on any device. After 5 wrong PINs, sign-in is locked for 15 minutes.'**
+  String get kHelpKb2Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'I forgot my PIN'**
+  String get kHelpKb3Title;
+
+  /// Help assistant: the answer to "I forgot my PIN".
+  ///
+  /// In en, this message translates to:
+  /// **'On the PIN screen tap Forgot PIN? Verify by SMS. We text a code to your number; enter it and choose a new PIN.\n\nAlready signed in? Go to Settings > Change sign-in PIN and choose Forgot PIN? there: the code goes to your account\'s own number.'**
+  String get kHelpKb3Answer;
+
+  /// Help assistant: the button under the answer to "I forgot my PIN" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Change sign-in PIN'**
+  String get kHelpKb3Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change my PIN?'**
+  String get kHelpKb4Title;
+
+  /// Help assistant: the answer to "How do I change my PIN?".
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings > Change sign-in PIN. Enter your current PIN, choose a new 6-digit PIN and type it again. The new PIN works straight away in both GET.ride apps.'**
+  String get kHelpKb4Answer;
+
+  /// Help assistant: the button under the answer to "How do I change my PIN?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Change sign-in PIN'**
+  String get kHelpKb4Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not getting the SMS code'**
+  String get kHelpKb5Title;
+
+  /// Help assistant: the answer to "I'm not getting the SMS code".
+  ///
+  /// In en, this message translates to:
+  /// **'Check the number and country code are right, wait a minute, then tap Resend code. Make sure your phone has signal and is not blocking messages from unknown senders. If it still does not arrive, the Connection diagnostics button on the phone-number screen checks the connection and can send a test code.'**
+  String get kHelpKb5Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change my phone number?'**
+  String get kHelpKb6Title;
+
+  /// Help assistant: the answer to "How do I change my phone number?".
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings > Change phone number and enter the new number. We text a code to it; the change takes effect once you enter the code. Your sign-in PIN stays the same. A number that already belongs to another account cannot be used.'**
+  String get kHelpKb6Answer;
+
+  /// Help assistant: the button under the answer to "How do I change my phone number?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Change phone number'**
+  String get kHelpKb6Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change my name or profile photo?'**
+  String get kHelpKb7Title;
+
+  /// Help assistant: the answer to "How do I change my name or profile photo?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Account > Edit profile (or tap your name at the top of the menu). You can change your name and email and take or choose a profile photo. Drivers see your photo when they pick you up.'**
+  String get kHelpKb7Answer;
+
+  /// Help assistant: the button under the answer to "How do I change my name or profile photo?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get kHelpKb7Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I switch to dark mode?'**
+  String get kHelpKb8Title;
+
+  /// Help assistant: the answer to "How do I switch to dark mode?".
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings > Appearance and choose Light, Dark or System. System follows your phone\'s setting.'**
+  String get kHelpKb8Answer;
+
+  /// Help assistant: the button under the answer to "How do I switch to dark mode?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get kHelpKb8Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What do the tabs do?'**
+  String get kHelpKb9Title;
+
+  /// Help assistant: the answer to "What do the tabs do?".
+  ///
+  /// In en, this message translates to:
+  /// **'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings. The menu button opens the side menu with the same pages. Account > User guide explains every part of the app.'**
+  String get kHelpKb9Answer;
+
+  /// Help assistant: the button under the answer to "What do the tabs do?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the user guide'**
+  String get kHelpKb9Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I book a ride?'**
+  String get kHelpKb10Title;
+
+  /// Help assistant: the answer to "How do I book a ride?".
+  ///
+  /// In en, this message translates to:
+  /// **'On Ride, the pickup is your current location. Tap Where to?, search for your destination, pick a recent or saved place, or choose on the map. Pick a service, pay by cash or GET.wallet, add a note for the driver if you like, and tap Find a driver. Nearby drivers are asked straight away; a request nobody accepts expires after 7 minutes.'**
+  String get kHelpKb10Answer;
+
+  /// Help assistant: the button under the answer to "How do I book a ride?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a ride'**
+  String get kHelpKb10Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How is the fare calculated?'**
+  String get kHelpKb11Title;
+
+  /// Help assistant: the answer to "How is the fare calculated?".
+  ///
+  /// In en, this message translates to:
+  /// **'The fare is estimated from the route\'s distance and time, using live traffic where it is available, and priced on the service you pick. Estimated tolls are shown separately and are not included in the fare. Where offers are allowed you can set your own fare before booking (from 70% to 400% of the recommended fare).'**
+  String get kHelpKb11Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Can I offer my own fare?'**
+  String get kHelpKb12Title;
+
+  /// Help assistant: the answer to "Can I offer my own fare?".
+  ///
+  /// In en, this message translates to:
+  /// **'Where offers are allowed in your area, the booking sheet shows the recommended fare with − and + buttons, and you can type your own amount from 70% to 400% of it. Drivers may also send you a counter-offer while you wait; accept it, decline it, or raise your fare. Only one driver\'s offer stands at a time.'**
+  String get kHelpKb12Answer;
+
+  /// Help assistant: the button under the answer to "Can I offer my own fare?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a ride'**
+  String get kHelpKb12Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I raise my fare while waiting?'**
+  String get kHelpKb13Title;
+
+  /// Help assistant: the answer to "How do I raise my fare while waiting?".
+  ///
+  /// In en, this message translates to:
+  /// **'While your request is still looking for a driver, use the raise buttons (+RM1, +RM5 or +RM10) on the ride screen. A raise can take the fare up to 4 times the first quote; it clears any standing driver offer and alerts drivers again. If nobody has accepted after a while the app offers to raise the fare for you.'**
+  String get kHelpKb13Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'A driver offered a different price'**
+  String get kHelpKb14Title;
+
+  /// Help assistant: the answer to "A driver offered a different price".
+  ///
+  /// In en, this message translates to:
+  /// **'A driver\'s counter-offer appears as a card on the ride screen with their car and rating. Accept to book that driver at their price, or Decline to keep waiting at your fare. An offer stands for 45 seconds; if a newer offer replaces it, only the one shown can be accepted.'**
+  String get kHelpKb14Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Can I add stops on the way?'**
+  String get kHelpKb15Title;
+
+  /// Help assistant: the answer to "Can I add stops on the way?".
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. On the booking sheet tap Add another stop. You can add up to 4 stops between the pickup and the destination; they are visited in order, and the route and the fare go through them. The driver sees every stop.'**
+  String get kHelpKb15Answer;
+
+  /// Help assistant: the button under the answer to "Can I add stops on the way?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a ride'**
+  String get kHelpKb15Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I book a ride for someone else?'**
+  String get kHelpKb16Title;
+
+  /// Help assistant: the answer to "How do I book a ride for someone else?".
+  ///
+  /// In en, this message translates to:
+  /// **'On the booking sheet choose Book for someone else and enter the passenger\'s name and phone number, or Choose from contacts. You can book any number of rides for other people, one per passenger, as well as your own. Share the ride link with them so they can follow the car and see the trip code.'**
+  String get kHelpKb16Answer;
+
+  /// Help assistant: the button under the answer to "How do I book a ride for someone else?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a ride'**
+  String get kHelpKb16Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I save Home and Work?'**
+  String get kHelpKb17Title;
+
+  /// Help assistant: the answer to "How do I save Home and Work?".
+  ///
+  /// In en, this message translates to:
+  /// **'On Where to?, open the Saved tab. Set Home and Work, and add any other places you go to often, each with an entrance to wait at. Saved places are kept on your account and only you can see them. You need to be signed in.'**
+  String get kHelpKb17Answer;
+
+  /// Help assistant: the button under the answer to "How do I save Home and Work?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a ride'**
+  String get kHelpKb17Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Can I pay by cash or wallet?'**
+  String get kHelpKb18Title;
+
+  /// Help assistant: the answer to "Can I pay by cash or wallet?".
+  ///
+  /// In en, this message translates to:
+  /// **'Choose cash or GET.wallet on the booking sheet before you book. If you have GET.coin, you can also switch on GET.coin to take part of the fare off at drop-off; you pay the rest as usual.'**
+  String get kHelpKb18Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Do promo codes work?'**
+  String get kHelpKb19Title;
+
+  /// Help assistant: the answer to "Do promo codes work?".
+  ///
+  /// In en, this message translates to:
+  /// **'The booking sheet has a promo code box, but no promotions are running at the moment, so codes are not accepted. Ride rewards in GET.coin and referral bonuses are the current ways to save.'**
+  String get kHelpKb19Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride is unavailable here'**
+  String get kHelpKb20Title;
+
+  /// Help assistant: the answer to "GET.ride is unavailable here".
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride only runs inside the regions the operator has set up, and a region can be paused. If your pickup, a stop or the destination is outside them, the app says so and offers to change that point. Try a nearby main road or remove the stop. If you see Service Not Available at sign-in, your network has been blocked; try another connection or contact support.'**
+  String get kHelpKb20Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Can I request a child seat or bring a pet?'**
+  String get kHelpKb21Title;
+
+  /// Help assistant: the answer to "Can I request a child seat or bring a pet?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Options on the booking sheet to ask for a child safety seat, say you are travelling with a pet, or that you are more passengers than a standard car seats. Add anything else in the note for your driver.'**
+  String get kHelpKb21Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I track my driver?'**
+  String get kHelpKb22Title;
+
+  /// Help assistant: the answer to "How do I track my driver?".
+  ///
+  /// In en, this message translates to:
+  /// **'Once a driver accepts, the ride screen shows their name, photo, car, plate and rating, and moves their car on the map as they drive to you. It updates live; if you close the app, opening it again returns you to the ride.'**
+  String get kHelpKb22Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What is the trip code?'**
+  String get kHelpKb23Title;
+
+  /// Help assistant: the answer to "What is the trip code?".
+  ///
+  /// In en, this message translates to:
+  /// **'The trip code is shown on your ride screen until the trip starts. Tell it to the driver when they arrive: they enter it to confirm they have the right passenger before starting the trip. Never share it before the car arrives.'**
+  String get kHelpKb23Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I contact my driver?'**
+  String get kHelpKb24Title;
+
+  /// Help assistant: the answer to "How do I contact my driver?".
+  ///
+  /// In en, this message translates to:
+  /// **'Use Call or Message on the ride screen once a driver has accepted. Call rings your driver in the app over mobile data or Wi-Fi, without showing either phone number; press and hold Call for an ordinary phone call when their number is available. Message opens the in-app chat for this ride.'**
+  String get kHelpKb24Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I cancel a ride?'**
+  String get kHelpKb25Title;
+
+  /// Help assistant: the answer to "How do I cancel a ride?".
+  ///
+  /// In en, this message translates to:
+  /// **'Before the trip starts, tap Cancel ride on the ride screen and pick a reason; it is cancelled straight away. Once you are on the trip, the button becomes Request cancellation: the driver is asked to confirm, and the screen shows Cancellation requested until they do.'**
+  String get kHelpKb25Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'My driver cancelled'**
+  String get kHelpKb26Title;
+
+  /// Help assistant: the answer to "My driver cancelled".
+  ///
+  /// In en, this message translates to:
+  /// **'A driver can only cancel before you are on board, and gives a reason, which the ride screen shows. You are not charged for a cancelled ride. You can book another ride from the map straight away.'**
+  String get kHelpKb26Answer;
+
+  /// Help assistant: the button under the answer to "My driver cancelled" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a ride'**
+  String get kHelpKb26Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I share my ride with family?'**
+  String get kHelpKb27Title;
+
+  /// Help assistant: the answer to "How do I share my ride with family?".
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the share button on the ride screen. It sends a getride.my link that anyone can open, with or without an account, to follow the car on a map. The link shows the driver, the car and the route, but never phone numbers.'**
+  String get kHelpKb27Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What does SOS do?'**
+  String get kHelpKb28Title;
+
+  /// Help assistant: the answer to "What does SOS do?".
+  ///
+  /// In en, this message translates to:
+  /// **'During a ride, tap SOS · Emergency. You can call 999 (police, ambulance and fire) or alert your emergency contacts by SMS with your location, the driver and the car. Outside a ride, Account > Safety > Emergency SOS messages your contacts with a map link to where you are.'**
+  String get kHelpKb28Answer;
+
+  /// Help assistant: the button under the answer to "What does SOS do?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Safety'**
+  String get kHelpKb28Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add emergency contacts?'**
+  String get kHelpKb29Title;
+
+  /// Help assistant: the answer to "How do I add emergency contacts?".
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Account > Emergency contacts and add up to 5 people, typed in or picked from your contacts. They are who Emergency SOS messages. Add at least one before you need SOS.'**
+  String get kHelpKb29Answer;
+
+  /// Help assistant: the button under the answer to "How do I add emergency contacts?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts'**
+  String get kHelpKb29Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What is VoiceProtection?'**
+  String get kHelpKb30Title;
+
+  /// Help assistant: the answer to "What is VoiceProtection?".
+  ///
+  /// In en, this message translates to:
+  /// **'VoiceProtection is a switch in Settings and Safety. With it on, the driver\'s phone records trip audio from Start trip to the end of the ride. The recording stays on that phone, is never played back in the app and is deleted after 24 hours. It only reaches our team if a ride is reported and a support agent asks for it. While it records, the passenger sees \"Your driver is recording audio for safety\" on their trip screen. Phones only.'**
+  String get kHelpKb30Answer;
+
+  /// Help assistant: the button under the answer to "What is VoiceProtection?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Safety'**
+  String get kHelpKb30Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Where are my past trips and receipts?'**
+  String get kHelpKb31Title;
+
+  /// Help assistant: the answer to "Where are my past trips and receipts?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Trips for the rides you booked; as a driver, open Trip history in the driver menu for the trips you drove. Tap a finished one for its receipt, with the booking number, route, times, driver and car, payment mode, the fare and any tolls or other charges. Print it, or tap PDF to share or download it. Tap the booking ID at the top to copy it.'**
+  String get kHelpKb31Answer;
+
+  /// Help assistant: the button under the answer to "Where are my past trips and receipts?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Trips'**
+  String get kHelpKb31Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Why was I charged tolls?'**
+  String get kHelpKb32Title;
+
+  /// Help assistant: the answer to "Why was I charged tolls?".
+  ///
+  /// In en, this message translates to:
+  /// **'Tolls and other charges are declared by the driver when the trip ends and are listed on their own lines of your receipt, separate from the trip fare. If something looks wrong, open the trip and contact support with the booking number.'**
+  String get kHelpKb32Answer;
+
+  /// Help assistant: the button under the answer to "Why was I charged tolls?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Trips'**
+  String get kHelpKb32Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I earn GET.coin from rides?'**
+  String get kHelpKb33Title;
+
+  /// Help assistant: the answer to "How do I earn GET.coin from rides?".
+  ///
+  /// In en, this message translates to:
+  /// **'A completed trip can earn GET.coin, priced on the ride\'s fare. The reward is claimed on the ride screen when the trip finishes, or from the receipt if the trip finished while the app was closed. Each ride pays its reward once.'**
+  String get kHelpKb33Answer;
+
+  /// Help assistant: the button under the answer to "How do I earn GET.coin from rides?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Trips'**
+  String get kHelpKb33Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What are GET.wallet, GET.credit and GET.coin?'**
+  String get kHelpKb34Title;
+
+  /// Help assistant: the answer to "What are GET.wallet, GET.credit and GET.coin?".
+  ///
+  /// In en, this message translates to:
+  /// **'GET.wallet is your main balance, used as a rider and as a driver. GET.credit is for partners: it pays ride commission and in-app services and is recharged from GET.wallet; it can go below zero when commission is owed. GET.coin is a reward coin you can use on fares and QR payments, trade against GET.wallet or send to others.'**
+  String get kHelpKb34Answer;
+
+  /// Help assistant: the button under the answer to "What are GET.wallet, GET.credit and GET.coin?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet'**
+  String get kHelpKb34Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I top up my wallet?'**
+  String get kHelpKb35Title;
+
+  /// Help assistant: the answer to "How do I top up my wallet?".
+  ///
+  /// In en, this message translates to:
+  /// **'In-app top-up is not available yet: no payment gateway is connected, so GET.wallet cannot be reloaded from the app. Contact support if you need funds added. GET.coin can be earned from rides and referrals in the meantime.'**
+  String get kHelpKb35Answer;
+
+  /// Help assistant: the button under the answer to "How do I top up my wallet?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with support'**
+  String get kHelpKb35Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I send GET.coin to someone?'**
+  String get kHelpKb36Title;
+
+  /// Help assistant: the answer to "How do I send GET.coin to someone?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet > GET.coin: buy, sell, send, choose Send and enter the other person\'s phone number or wallet ID and the amount. They get a request to accept; nothing moves until they do, and the request expires after 15 minutes. You can withdraw it while you wait. For privacy you only see a short form of their name.'**
+  String get kHelpKb36Answer;
+
+  /// Help assistant: the button under the answer to "How do I send GET.coin to someone?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Send GET.coin'**
+  String get kHelpKb36Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Someone sent me GET.coin'**
+  String get kHelpKb37Title;
+
+  /// Help assistant: the answer to "Someone sent me GET.coin".
+  ///
+  /// In en, this message translates to:
+  /// **'An approval card appears over whatever screen you are on, naming the sender and the amount. Accept to receive the coins, or decline. A request you leave expires after 15 minutes.'**
+  String get kHelpKb37Answer;
+
+  /// Help assistant: the button under the answer to "Someone sent me GET.coin" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet'**
+  String get kHelpKb37Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I buy or sell GET.coin?'**
+  String get kHelpKb38Title;
+
+  /// Help assistant: the answer to "How do I buy or sell GET.coin?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet > GET.coin: buy, sell, send. Buying takes RM from GET.wallet and selling puts it back. The buy and sell prices are shown before you confirm and are set by the operator; the trade settles at the server\'s price.'**
+  String get kHelpKb38Answer;
+
+  /// Help assistant: the button under the answer to "How do I buy or sell GET.coin?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade GET.coin'**
+  String get kHelpKb38Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I pay with a QR code?'**
+  String get kHelpKb39Title;
+
+  /// Help assistant: the answer to "How do I pay with a QR code?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet > Scan & Pay and point the camera at the code (or paste it). A merchant\'s code is paid from GET.wallet, optionally part-paid with GET.coin. A GET.ride account\'s code opens Send, addressed to that account.'**
+  String get kHelpKb39Answer;
+
+  /// Help assistant: the button under the answer to "How do I pay with a QR code?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan & Pay'**
+  String get kHelpKb39Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I receive money with my QR?'**
+  String get kHelpKb40Title;
+
+  /// Help assistant: the answer to "How do I receive money with my QR?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet > Receive to show your code, optionally with a fixed amount (valid for 60 seconds). GET.coin QR shows the same code with your wallet ID.'**
+  String get kHelpKb40Answer;
+
+  /// Help assistant: the button under the answer to "How do I receive money with my QR?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my QR'**
+  String get kHelpKb40Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my wallet history?'**
+  String get kHelpKb41Title;
+
+  /// Help assistant: the answer to "Where is my wallet history?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet > See all. History pages through your transactions a month at a time, with tabs per wallet (GET.credit for partners), category chips such as Ride, Reward, Referral and Transfer, and details for each row.'**
+  String get kHelpKb41Answer;
+
+  /// Help assistant: the button under the answer to "Where is my wallet history?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet history'**
+  String get kHelpKb41Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do referrals work?'**
+  String get kHelpKb42Title;
+
+  /// Help assistant: the answer to "How do referrals work?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Account > Invite friends for your code and invite link. A friend who signs up as a new account and enters your code on the set-PIN step earns bonus GET.coin for both of you. A code is only accepted by an account created in the last 7 days.'**
+  String get kHelpKb42Answer;
+
+  /// Help assistant: the button under the answer to "How do referrals work?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get kHelpKb42Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I become a driver?'**
+  String get kHelpKb43Title;
+
+  /// Help assistant: the answer to "How do I become a driver?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Drive tab and tap Get started. The application goes in order: a live selfie if you have no profile photo yet, your service area, the Partner Service types you will offer, your national ID (MyKad, MyPR or passport) and the details read from it, then, where your services need them, your company, your driver permit and your vehicle with its documents, and last the service documents. It resumes where you left off. Once submitted, an admin reviews it; you can take jobs once your account is approved.'**
+  String get kHelpKb43Answer;
+
+  /// Help assistant: the button under the answer to "How do I become a driver?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your application'**
+  String get kHelpKb43Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'My partner application was rejected'**
+  String get kHelpKb44Title;
+
+  /// Help assistant: the answer to "My partner application was rejected".
+  ///
+  /// In en, this message translates to:
+  /// **'The Drive tab shows Application not approved with the admin\'s reason. Fix what they pointed out (usually a document), then tap Send for review again. You can also contact support from that screen.'**
+  String get kHelpKb44Answer;
+
+  /// Help assistant: the button under the answer to "My partner application was rejected" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Drive'**
+  String get kHelpKb44Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How long does approval take?'**
+  String get kHelpKb45Title;
+
+  /// Help assistant: the answer to "How long does approval take?".
+  ///
+  /// In en, this message translates to:
+  /// **'Your application is with an admin for review; the Drive tab shows Waiting for approval until they decide, and you are notified when they do. If it says Documents needed, an admin wants some documents updated: upload any that are rejected or expired.'**
+  String get kHelpKb45Answer;
+
+  /// Help assistant: the button under the answer to "How long does approval take?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Drive'**
+  String get kHelpKb45Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I upload or renew my documents?'**
+  String get kHelpKb46Title;
+
+  /// Help assistant: the answer to "How do I upload or renew my documents?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Drive (or the driver menu > Documents). Each required document shows its status; upload a new photo of any that is rejected or expired. Photos are checked automatically where possible and then reviewed by an admin.'**
+  String get kHelpKb46Answer;
+
+  /// Help assistant: the button under the answer to "How do I upload or renew my documents?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Update documents'**
+  String get kHelpKb46Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I register my vehicle?'**
+  String get kHelpKb47Title;
+
+  /// Help assistant: the answer to "How do I register my vehicle?".
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Drive > My vehicles > Add vehicle. Enter the plate, make and model, year and colour, add four photos and the owner (or choose my own vehicle), then upload the vehicle\'s documents. It is reviewed by an admin. A plate already registered to another account cannot be added.'**
+  String get kHelpKb47Answer;
+
+  /// Help assistant: the button under the answer to "How do I register my vehicle?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a vehicle'**
+  String get kHelpKb47Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I go online and take requests?'**
+  String get kHelpKb48Title;
+
+  /// Help assistant: the answer to "How do I go online and take requests?".
+  ///
+  /// In en, this message translates to:
+  /// **'On the Drive tab, switch yourself online. Open requests are listed nearest first; accept one to take it. Auto-accept takes new requests for you, and Allow OfferMe requests lets you send your own price where the rider allows it. Your documents are checked before you go online.'**
+  String get kHelpKb48Answer;
+
+  /// Help assistant: the button under the answer to "How do I go online and take requests?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Drive'**
+  String get kHelpKb48Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I offer a price to a rider?'**
+  String get kHelpKb49Title;
+
+  /// Help assistant: the answer to "How do I offer a price to a rider?".
+  ///
+  /// In en, this message translates to:
+  /// **'On a request open to offers, tap Offer price and pick a preset (+20%, +30% or +50%). The rider has up to 45 seconds to answer; you see whether you won, were outbid, declined, or the rider raised the fare. Turn off Allow OfferMe requests to take riders\' prices only.'**
+  String get kHelpKb49Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I complete a trip?'**
+  String get kHelpKb50Title;
+
+  /// Help assistant: the answer to "How do I complete a trip?".
+  ///
+  /// In en, this message translates to:
+  /// **'On the trip screen: Navigate opens your navigation app, then mark Arrived, enter the rider\'s trip code, Start the trip and Complete it at the drop-off, declaring any tolls or other charges. Commission is taken from GET.credit when the trip completes.'**
+  String get kHelpKb50Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Why was commission taken from GET.credit?'**
+  String get kHelpKb51Title;
+
+  /// Help assistant: the answer to "Why was commission taken from GET.credit?".
+  ///
+  /// In en, this message translates to:
+  /// **'The platform\'s commission is charged to GET.credit once per completed trip, at the rate the operator set for your area. GET.credit may go below zero when commission is owed. Recharge it from GET.wallet on the Wallet screen.'**
+  String get kHelpKb51Answer;
+
+  /// Help assistant: the button under the answer to "Why was commission taken from GET.credit?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Wallet'**
+  String get kHelpKb51Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What is destination mode?'**
+  String get kHelpKb52Title;
+
+  /// Help assistant: the answer to "What is destination mode?".
+  ///
+  /// In en, this message translates to:
+  /// **'While online on the Drive tab, set where you are heading and switch destination mode on. Requests that bring you at least 2 km closer are listed first and marked Toward your destination; auto-accept takes only those.'**
+  String get kHelpKb52Answer;
+
+  /// Help assistant: the button under the answer to "What is destination mode?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Drive'**
+  String get kHelpKb52Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do shared vehicles work?'**
+  String get kHelpKb53Title;
+
+  /// Help assistant: the answer to "How do shared vehicles work?".
+  ///
+  /// In en, this message translates to:
+  /// **'A car can be driven by its owner and by drivers an admin adds. Choose the car on the Drive tab\'s Vehicle card; only one driver can use it at a time. Tap Hand back when you finish so the next driver can take it.'**
+  String get kHelpKb53Answer;
+
+  /// Help assistant: the button under the answer to "How do shared vehicles work?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Drive'**
+  String get kHelpKb53Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Which navigation app opens?'**
+  String get kHelpKb54Title;
+
+  /// Help assistant: the answer to "Which navigation app opens?".
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > Navigation app lets you choose Google Maps, Waze or (on Apple devices) Apple Maps. The Navigate button on a trip opens the one you chose.'**
+  String get kHelpKb54Answer;
+
+  /// Help assistant: the button under the answer to "Which navigation app opens?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get kHelpKb54Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What is TEKSI mode?'**
+  String get kHelpKb55Title;
+
+  /// Help assistant: the answer to "What is TEKSI mode?".
+  ///
+  /// In en, this message translates to:
+  /// **'TEKSI is the metered taxi service; e-hailing takes ride requests from the app. A partner with both types picks one from Partner Mode in the menu. TEKSI opens your taxi driver permit, where the Meter Digital button starts the meter; your documents, vehicle and permit are checked first.'**
+  String get kHelpKb55Answer;
+
+  /// Help assistant: the button under the answer to "What is TEKSI mode?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver permit'**
+  String get kHelpKb55Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How does Meter Digital work?'**
+  String get kHelpKb56Title;
+
+  /// Help assistant: the answer to "How does Meter Digital work?".
+  ///
+  /// In en, this message translates to:
+  /// **'Meter Digital bills street hires on the operator\'s rate card. It measures the trip with the car\'s OBD-II reader when one is linked, and falls back to GPS where the rate card allows. Press START when the passenger is in, PAUSE / RESUME as needed, and END at the destination. DAY / NIGHT and EXTRA keys apply the night rate and extra charges. A running hire cannot be left until it is ended.'**
+  String get kHelpKb56Answer;
+
+  /// Help assistant: the button under the answer to "How does Meter Digital work?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the meter'**
+  String get kHelpKb56Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What happens when I end a hire?'**
+  String get kHelpKb57Title;
+
+  /// Help assistant: the answer to "What happens when I end a hire?".
+  ///
+  /// In en, this message translates to:
+  /// **'END stops the fare at once. Then declare the passengers, luggage, tolls and other charges, and whether an airport was involved (which adds its surcharge). RESUME HIRE puts the passenger back and restarts from now. The hire is saved to the trip log with a receipt you can print or copy.'**
+  String get kHelpKb57Answer;
+
+  /// Help assistant: the button under the answer to "What happens when I end a hire?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the meter'**
+  String get kHelpKb57Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I open the meter?'**
+  String get kHelpKb58Title;
+
+  /// Help assistant: the answer to "Why can't I open the meter?".
+  ///
+  /// In en, this message translates to:
+  /// **'Before the meter opens, the app checks that your TEKSI documents are in order, that you have a vehicle, and that your taxi driver permit matches your IC, has not expired and belongs to the vehicle you are driving. The message says which check failed; update the document or choose the right vehicle.'**
+  String get kHelpKb58Answer;
+
+  /// Help assistant: the button under the answer to "Why can't I open the meter?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver permit'**
+  String get kHelpKb58Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I connect an OBD-II reader?'**
+  String get kHelpKb59Title;
+
+  /// Help assistant: the answer to "How do I connect an OBD-II reader?".
+  ///
+  /// In en, this message translates to:
+  /// **'From the meter\'s reader button, open the OBD-II reader screen. Add a Wi-Fi reader by its address or scan for a Bluetooth LE reader (it will not appear in your phone\'s own Bluetooth list), select it and connect. The link reconnects by itself. A browser cannot connect to a reader.'**
+  String get kHelpKb59Answer;
+
+  /// Help assistant: the button under the answer to "How do I connect an OBD-II reader?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'OBD-II reader'**
+  String get kHelpKb59Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'What does Vehicle information show?'**
+  String get kHelpKb60Title;
+
+  /// Help assistant: the answer to "What does Vehicle information show?".
+  ///
+  /// In en, this message translates to:
+  /// **'With an OBD-II reader linked, Vehicle information shows the odometer, fuel level and an estimated range, the VIN and ECU identity, stored and pending trouble codes, readiness monitors and every parameter the car reports.'**
+  String get kHelpKb60Answer;
+
+  /// Help assistant: the button under the answer to "What does Vehicle information show?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle information'**
+  String get kHelpKb60Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I set up a receipt printer?'**
+  String get kHelpKb61Title;
+
+  /// Help assistant: the answer to "How do I set up a receipt printer?".
+  ///
+  /// In en, this message translates to:
+  /// **'From the meter\'s printer button, add a Bluetooth LE printer found with the in-app scan, or a Wi-Fi printer by IP address (port 9100), choose the paper width (58 or 80 mm), select it and run a test print. Receipts then print straight to it.'**
+  String get kHelpKb61Answer;
+
+  /// Help assistant: the button under the answer to "How do I set up a receipt printer?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt printer'**
+  String get kHelpKb61Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my taxi driver permit?'**
+  String get kHelpKb62Title;
+
+  /// Help assistant: the answer to "Where is my taxi driver permit?".
+  ///
+  /// In en, this message translates to:
+  /// **'TEKSI partners see their permit from Drive > the permit badge: the uploaded taxi driver permit, its review status and expiry (with a warning within 30 days). Upload a new one from your documents when it is renewed.'**
+  String get kHelpKb62Answer;
+
+  /// Help assistant: the button under the answer to "Where is my taxi driver permit?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver permit'**
+  String get kHelpKb62Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I contact support?'**
+  String get kHelpKb63Title;
+
+  /// Help assistant: the answer to "How do I contact support?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open Help & support and tap Chat with us. Our team replies in the chat, and you can send photos or videos. Use Call support in the chat for an in-app voice call.'**
+  String get kHelpKb63Answer;
+
+  /// Help assistant: the button under the answer to "How do I contact support?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with support'**
+  String get kHelpKb63Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I report a problem with a ride?'**
+  String get kHelpKb64Title;
+
+  /// Help assistant: the answer to "How do I report a problem with a ride?".
+  ///
+  /// In en, this message translates to:
+  /// **'Open the trip from Trips to find its booking number, then start a chat in Help & support and tell us what happened. For a lost item, include what it is and where you sat. In an emergency, use SOS first.'**
+  String get kHelpKb64Answer;
+
+  /// Help assistant: the button under the answer to "How do I report a problem with a ride?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with support'**
+  String get kHelpKb64Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Will I get notifications?'**
+  String get kHelpKb65Title;
+
+  /// Help assistant: the answer to "Will I get notifications?".
+  ///
+  /// In en, this message translates to:
+  /// **'On Android and iPhone the app sends push notifications for ride requests (partners), GET.coin transfers and updates from the operator. Allow notifications for GET.ride in your phone\'s settings. Tapping one opens the right screen.'**
+  String get kHelpKb65Answer;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'Can I order a TEKSI EV?'**
+  String get kHelpKb66Title;
+
+  /// Help assistant: the answer to "Can I order a TEKSI EV?".
+  ///
+  /// In en, this message translates to:
+  /// **'Account > Book TEKSI EV walks you through choosing a model and specification, the order fee, owner, plate, financing, delivery advisor and delivery date. Nothing is charged in the app; payments are recorded by the back office. You can leave and resume the order later.'**
+  String get kHelpKb66Answer;
+
+  /// Help assistant: the button under the answer to "Can I order a TEKSI EV?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Book TEKSI EV'**
+  String get kHelpKb66Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add help articles?'**
+  String get kHelpKb67Title;
+
+  /// Help assistant: the answer to "How do I add help articles?".
+  ///
+  /// In en, this message translates to:
+  /// **'Admin > Settings > Help articles lists every article. Create, edit, switch off or delete them, and set the audience and an optional in-app action. The Unanswered questions tab shows what people asked that nothing matched, or that they marked unhelpful; Create article from this starts a new article from the question.'**
+  String get kHelpKb67Answer;
+
+  /// Help assistant: the button under the answer to "How do I add help articles?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Help articles'**
+  String get kHelpKb67Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I review partner documents?'**
+  String get kHelpKb68Title;
+
+  /// Help assistant: the answer to "How do I review partner documents?".
+  ///
+  /// In en, this message translates to:
+  /// **'Admin > Documents is the review queue: open a document\'s files and its automatic check, then approve or reject with a note. Admin > Partners sets a partner\'s status; a rejection or block carries a reason the partner sees.'**
+  String get kHelpKb68Answer;
+
+  /// Help assistant: the button under the answer to "How do I review partner documents?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get kHelpKb68Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I send a push notification to everyone?'**
+  String get kHelpKb69Title;
+
+  /// Help assistant: the answer to "How do I send a push notification to everyone?".
+  ///
+  /// In en, this message translates to:
+  /// **'Admin > Push notifications sends a message to everyone, passengers or partners, and keeps a history of what was sent.'**
+  String get kHelpKb69Answer;
+
+  /// Help assistant: the button under the answer to "How do I send a push notification to everyone?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get kHelpKb69Action;
+
+  /// Help assistant: a built-in help article's question (its title).
+  ///
+  /// In en, this message translates to:
+  /// **'How do I delete my account?'**
+  String get kHelpKb70Title;
+
+  /// Help assistant: the answer to "How do I delete my account?".
+  ///
+  /// In en, this message translates to:
+  /// **'Settings > Delete account. Confirm with your PIN or an SMS code. You can\'t delete during a ride; upcoming scheduled rides are cancelled free. Your rides, receipts and any balance are kept on record and frozen, and your number is free to sign up again as a new account. If you come back, ask support to link your old history to the new account.'**
+  String get kHelpKb70Answer;
+
+  /// Help assistant: the button under the answer to "How do I delete my account?" that opens the screen it names.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get kHelpKb70Action;
+
+  /// Booking for someone else: shown when that passenger already has a ride on the go.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a ride on the go for this passenger.'**
+  String get kBookForDuplicateForOthers;
+
+  /// Booking: shown when the rider already has a ride request of their own on the go.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a ride request on the go. Only one can be sent at a time.'**
+  String get kBookForDuplicateOwn;
+
+  /// Booking for someone else: the passenger's name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the passenger\'s name.'**
+  String get kBookForEnterName;
+
+  /// Booking for someone else: the passenger's name is over 80 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'The name is too long.'**
+  String get kBookForNameTooLong;
+
+  /// Booking for someone else: the passenger's phone number is missing or not a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the passenger\'s phone number.'**
+  String get kBookForEnterPhone;
+
+  /// Booking sheet: the description under the Teksi service (fallback list).
+  ///
+  /// In en, this message translates to:
+  /// **'Metered taxi'**
+  String get kFareTeksiDescription;
+
+  /// Booking sheet: the description under the Ride service (fallback list).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday rides'**
+  String get kFareRideDescription;
+
+  /// Booking sheet: the description under the Comfort service (fallback list).
+  ///
+  /// In en, this message translates to:
+  /// **'Newer, roomier cars'**
+  String get kFareComfortDescription;
+
+  /// Booking sheet: the description under the 6-seater service (fallback list).
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 6 seats'**
+  String get kFareSixSeaterDescription;
+
+  /// Booking sheet: the description under the Premium service (fallback list).
+  ///
+  /// In en, this message translates to:
+  /// **'Executive cars'**
+  String get kFarePremiumDescription;
+
+  /// Spoken to the driver: who sent a ride message, when the passenger's name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your passenger'**
+  String get kRideReadAloudYourPassenger;
+
+  /// Spoken to the driver when the passenger shares a location in the ride chat. {who}: the passenger's name or 'Your passenger'.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} shared a location.'**
+  String kRideReadAloudSharedLocation(String who);
+
+  /// Spoken to the driver when the passenger sends a photo in the ride chat. {who}: the passenger's name or 'Your passenger'.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} sent a photo.'**
+  String kRideReadAloudSentPhoto(String who);
+
+  /// Spoken to the driver when the passenger sends a voice note in the ride chat. {who}: the passenger's name or 'Your passenger'.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} sent a voice note.'**
+  String kRideReadAloudSentVoiceNote(String who);
+
+  /// Spoken to the driver when the passenger sends an empty message in the ride chat. {who}: the passenger's name or 'Your passenger'.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} sent a message.'**
+  String kRideReadAloudSentMessage(String who);
+
+  /// Spoken to the driver: the passenger's ride-chat message read aloud. {who}: the passenger's name or 'Your passenger'; {body}: the message text.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} says: {body}'**
+  String kRideReadAloudSays(String who, String body);
+
+  /// Popup title when a menu item or tile has no page yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get kSideMenuComingSoonTitle;
+
+  /// Popup text when a menu item or tile has no page yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature isn\'t available yet.'**
+  String get kSideMenuComingSoonBody;
+
+  /// Passkeys page and sign-in, on a web address where passkeys can't work. {host}: the web address (www.getride.my), keep as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkeys work on {host} and in the GET.ride phone app, not on this page. Open {host} to save one or sign in with it.'**
+  String kSignInSecurityPasskeyWrongAddress(String host);
+
+  /// Popup on a device that was signed out because the account signed in on another device.
+  ///
+  /// In en, this message translates to:
+  /// **'You signed in on another device, so you\'ve been signed out here. If that wasn\'t you, sign in again and change your PIN.'**
+  String get kSignInSecuritySignedOutElsewhere;
+
+  /// Popup on a device signed out because the account reached its allowed number of devices. {allowed}: that number (2 or more).
+  ///
+  /// In en, this message translates to:
+  /// **'This account is signed in on its allowed number of devices ({allowed}), so this one, signed in longest ago, was signed out. If that wasn\'t you, sign in again and change your PIN.'**
+  String kSignInSecuritySignedOutAllowedDevices(String allowed);
+
+  /// Support chat: the picked file is not a photo or video.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a photo or a video.'**
+  String get kSupportMediaSendPhotoOrVideo;
+
+  /// Support chat: the picked file is empty or unreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'That file couldn\'t be read.'**
+  String get kSupportMediaFileUnreadable;
+
+  /// Support chat: the picked file is too big.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file under 50 MB.'**
+  String get kSupportMediaFileTooBig;
+
+  /// Phone's incoming call screen: the line under the caller's name for a call about a ride.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride call'**
+  String get kCallRingerHandle;
+
+  /// Missed call notification: the line under the caller's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed call about your ride'**
+  String get kCallRingerMissedSubtitle;
+
+  /// Android notification settings: the name of the channel for incoming ride calls.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride calls'**
+  String get kCallRingerChannel;
+
+  /// Android notification settings: the name of the channel for missed ride calls.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed ride calls'**
+  String get kCallRingerMissedChannel;
+
+  /// Incoming ride call screen: the button that answers the call.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get kCallRingerAccept;
+
+  /// Incoming ride call screen: the button that rejects the call.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get kCallRingerDecline;
+
+  /// Booking: shown when the rider is not signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to book a ride.'**
+  String get kRideRepositorySignInToBook;
+
+  /// Booking: shown when no destination was chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where you are going.'**
+  String get kRideRepositoryChooseDestination;
+
+  /// Booking for someone else: the server can't take such bookings yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking for someone else isn\'t available yet. Please try again later.'**
+  String get kRideRepositoryBookForUnavailable;
+
+  /// Trip screen: the share link could not be made.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride can\'t be shared.'**
+  String get kRideRepositoryCannotShare;
 }
 
 class _AppLocalizationsDelegate

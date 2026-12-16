@@ -21307,4 +21307,770 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'Check code';
+
+  @override
+  String get kHelpKb1Title => 'How do I sign up?';
+
+  @override
+  String get kHelpKb1Answer =>
+      'Enter your mobile number on the first screen and tap Sign up & send code. We text you a 6-digit code; type it in, then choose a 6-digit sign-in PIN. You can add a friend\'s referral code on the same step.\n\nIf the operator has paused new sign-ups, a number with no account is told so and cannot register yet; existing accounts can still sign in.';
+
+  @override
+  String get kHelpKb2Title => 'How do I sign in?';
+
+  @override
+  String get kHelpKb2Answer =>
+      'Enter your mobile number. If you already have an account, type your 6-digit PIN; no SMS is needed, and the same PIN works on any device. After 5 wrong PINs, sign-in is locked for 15 minutes.';
+
+  @override
+  String get kHelpKb3Title => 'I forgot my PIN';
+
+  @override
+  String get kHelpKb3Answer =>
+      'On the PIN screen tap Forgot PIN? Verify by SMS. We text a code to your number; enter it and choose a new PIN.\n\nAlready signed in? Go to Settings > Change sign-in PIN and choose Forgot PIN? there: the code goes to your account\'s own number.';
+
+  @override
+  String get kHelpKb3Action => 'Change sign-in PIN';
+
+  @override
+  String get kHelpKb4Title => 'How do I change my PIN?';
+
+  @override
+  String get kHelpKb4Answer =>
+      'Go to Settings > Change sign-in PIN. Enter your current PIN, choose a new 6-digit PIN and type it again. The new PIN works straight away in both GET.ride apps.';
+
+  @override
+  String get kHelpKb4Action => 'Change sign-in PIN';
+
+  @override
+  String get kHelpKb5Title => 'I\'m not getting the SMS code';
+
+  @override
+  String get kHelpKb5Answer =>
+      'Check the number and country code are right, wait a minute, then tap Resend code. Make sure your phone has signal and is not blocking messages from unknown senders. If it still does not arrive, the Connection diagnostics button on the phone-number screen checks the connection and can send a test code.';
+
+  @override
+  String get kHelpKb6Title => 'How do I change my phone number?';
+
+  @override
+  String get kHelpKb6Answer =>
+      'Go to Settings > Change phone number and enter the new number. We text a code to it; the change takes effect once you enter the code. Your sign-in PIN stays the same. A number that already belongs to another account cannot be used.';
+
+  @override
+  String get kHelpKb6Action => 'Change phone number';
+
+  @override
+  String get kHelpKb7Title => 'How do I change my name or profile photo?';
+
+  @override
+  String get kHelpKb7Answer =>
+      'Open Account > Edit profile (or tap your name at the top of the menu). You can change your name and email and take or choose a profile photo. Drivers see your photo when they pick you up.';
+
+  @override
+  String get kHelpKb7Action => 'Edit profile';
+
+  @override
+  String get kHelpKb8Title => 'How do I switch to dark mode?';
+
+  @override
+  String get kHelpKb8Answer =>
+      'Go to Settings > Appearance and choose Light, Dark or System. System follows your phone\'s setting.';
+
+  @override
+  String get kHelpKb8Action => 'Open Settings';
+
+  @override
+  String get kHelpKb9Title => 'What do the tabs do?';
+
+  @override
+  String get kHelpKb9Answer =>
+      'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings. The menu button opens the side menu with the same pages. Account > User guide explains every part of the app.';
+
+  @override
+  String get kHelpKb9Action => 'Open the user guide';
+
+  @override
+  String get kHelpKb10Title => 'How do I book a ride?';
+
+  @override
+  String get kHelpKb10Answer =>
+      'On Ride, the pickup is your current location. Tap Where to?, search for your destination, pick a recent or saved place, or choose on the map. Pick a service, pay by cash or GET.wallet, add a note for the driver if you like, and tap Find a driver. Nearby drivers are asked straight away; a request nobody accepts expires after 7 minutes.';
+
+  @override
+  String get kHelpKb10Action => 'Book a ride';
+
+  @override
+  String get kHelpKb11Title => 'How is the fare calculated?';
+
+  @override
+  String get kHelpKb11Answer =>
+      'The fare is estimated from the route\'s distance and time, using live traffic where it is available, and priced on the service you pick. Estimated tolls are shown separately and are not included in the fare. Where offers are allowed you can set your own fare before booking (from 70% to 400% of the recommended fare).';
+
+  @override
+  String get kHelpKb12Title => 'Can I offer my own fare?';
+
+  @override
+  String get kHelpKb12Answer =>
+      'Where offers are allowed in your area, the booking sheet shows the recommended fare with − and + buttons, and you can type your own amount from 70% to 400% of it. Drivers may also send you a counter-offer while you wait; accept it, decline it, or raise your fare. Only one driver\'s offer stands at a time.';
+
+  @override
+  String get kHelpKb12Action => 'Book a ride';
+
+  @override
+  String get kHelpKb13Title => 'How do I raise my fare while waiting?';
+
+  @override
+  String get kHelpKb13Answer =>
+      'While your request is still looking for a driver, use the raise buttons (+RM1, +RM5 or +RM10) on the ride screen. A raise can take the fare up to 4 times the first quote; it clears any standing driver offer and alerts drivers again. If nobody has accepted after a while the app offers to raise the fare for you.';
+
+  @override
+  String get kHelpKb14Title => 'A driver offered a different price';
+
+  @override
+  String get kHelpKb14Answer =>
+      'A driver\'s counter-offer appears as a card on the ride screen with their car and rating. Accept to book that driver at their price, or Decline to keep waiting at your fare. An offer stands for 45 seconds; if a newer offer replaces it, only the one shown can be accepted.';
+
+  @override
+  String get kHelpKb15Title => 'Can I add stops on the way?';
+
+  @override
+  String get kHelpKb15Answer =>
+      'Yes. On the booking sheet tap Add another stop. You can add up to 4 stops between the pickup and the destination; they are visited in order, and the route and the fare go through them. The driver sees every stop.';
+
+  @override
+  String get kHelpKb15Action => 'Book a ride';
+
+  @override
+  String get kHelpKb16Title => 'How do I book a ride for someone else?';
+
+  @override
+  String get kHelpKb16Answer =>
+      'On the booking sheet choose Book for someone else and enter the passenger\'s name and phone number, or Choose from contacts. You can book any number of rides for other people, one per passenger, as well as your own. Share the ride link with them so they can follow the car and see the trip code.';
+
+  @override
+  String get kHelpKb16Action => 'Book a ride';
+
+  @override
+  String get kHelpKb17Title => 'How do I save Home and Work?';
+
+  @override
+  String get kHelpKb17Answer =>
+      'On Where to?, open the Saved tab. Set Home and Work, and add any other places you go to often, each with an entrance to wait at. Saved places are kept on your account and only you can see them. You need to be signed in.';
+
+  @override
+  String get kHelpKb17Action => 'Book a ride';
+
+  @override
+  String get kHelpKb18Title => 'Can I pay by cash or wallet?';
+
+  @override
+  String get kHelpKb18Answer =>
+      'Choose cash or GET.wallet on the booking sheet before you book. If you have GET.coin, you can also switch on GET.coin to take part of the fare off at drop-off; you pay the rest as usual.';
+
+  @override
+  String get kHelpKb19Title => 'Do promo codes work?';
+
+  @override
+  String get kHelpKb19Answer =>
+      'The booking sheet has a promo code box, but no promotions are running at the moment, so codes are not accepted. Ride rewards in GET.coin and referral bonuses are the current ways to save.';
+
+  @override
+  String get kHelpKb20Title => 'GET.ride is unavailable here';
+
+  @override
+  String get kHelpKb20Answer =>
+      'GET.ride only runs inside the regions the operator has set up, and a region can be paused. If your pickup, a stop or the destination is outside them, the app says so and offers to change that point. Try a nearby main road or remove the stop. If you see Service Not Available at sign-in, your network has been blocked; try another connection or contact support.';
+
+  @override
+  String get kHelpKb21Title => 'Can I request a child seat or bring a pet?';
+
+  @override
+  String get kHelpKb21Answer =>
+      'Open Options on the booking sheet to ask for a child safety seat, say you are travelling with a pet, or that you are more passengers than a standard car seats. Add anything else in the note for your driver.';
+
+  @override
+  String get kHelpKb22Title => 'How do I track my driver?';
+
+  @override
+  String get kHelpKb22Answer =>
+      'Once a driver accepts, the ride screen shows their name, photo, car, plate and rating, and moves their car on the map as they drive to you. It updates live; if you close the app, opening it again returns you to the ride.';
+
+  @override
+  String get kHelpKb23Title => 'What is the trip code?';
+
+  @override
+  String get kHelpKb23Answer =>
+      'The trip code is shown on your ride screen until the trip starts. Tell it to the driver when they arrive: they enter it to confirm they have the right passenger before starting the trip. Never share it before the car arrives.';
+
+  @override
+  String get kHelpKb24Title => 'How do I contact my driver?';
+
+  @override
+  String get kHelpKb24Answer =>
+      'Use Call or Message on the ride screen once a driver has accepted. Call rings your driver in the app over mobile data or Wi-Fi, without showing either phone number; press and hold Call for an ordinary phone call when their number is available. Message opens the in-app chat for this ride.';
+
+  @override
+  String get kHelpKb25Title => 'How do I cancel a ride?';
+
+  @override
+  String get kHelpKb25Answer =>
+      'Before the trip starts, tap Cancel ride on the ride screen and pick a reason; it is cancelled straight away. Once you are on the trip, the button becomes Request cancellation: the driver is asked to confirm, and the screen shows Cancellation requested until they do.';
+
+  @override
+  String get kHelpKb26Title => 'My driver cancelled';
+
+  @override
+  String get kHelpKb26Answer =>
+      'A driver can only cancel before you are on board, and gives a reason, which the ride screen shows. You are not charged for a cancelled ride. You can book another ride from the map straight away.';
+
+  @override
+  String get kHelpKb26Action => 'Book a ride';
+
+  @override
+  String get kHelpKb27Title => 'How do I share my ride with family?';
+
+  @override
+  String get kHelpKb27Answer =>
+      'Tap the share button on the ride screen. It sends a getride.my link that anyone can open, with or without an account, to follow the car on a map. The link shows the driver, the car and the route, but never phone numbers.';
+
+  @override
+  String get kHelpKb28Title => 'What does SOS do?';
+
+  @override
+  String get kHelpKb28Answer =>
+      'During a ride, tap SOS · Emergency. You can call 999 (police, ambulance and fire) or alert your emergency contacts by SMS with your location, the driver and the car. Outside a ride, Account > Safety > Emergency SOS messages your contacts with a map link to where you are.';
+
+  @override
+  String get kHelpKb28Action => 'Open Safety';
+
+  @override
+  String get kHelpKb29Title => 'How do I add emergency contacts?';
+
+  @override
+  String get kHelpKb29Answer =>
+      'Go to Account > Emergency contacts and add up to 5 people, typed in or picked from your contacts. They are who Emergency SOS messages. Add at least one before you need SOS.';
+
+  @override
+  String get kHelpKb29Action => 'Emergency contacts';
+
+  @override
+  String get kHelpKb30Title => 'What is VoiceProtection?';
+
+  @override
+  String get kHelpKb30Answer =>
+      'VoiceProtection is a switch in Settings and Safety. With it on, the driver\'s phone records trip audio from Start trip to the end of the ride. The recording stays on that phone, is never played back in the app and is deleted after 24 hours. It only reaches our team if a ride is reported and a support agent asks for it. While it records, the passenger sees \"Your driver is recording audio for safety\" on their trip screen. Phones only.';
+
+  @override
+  String get kHelpKb30Action => 'Open Safety';
+
+  @override
+  String get kHelpKb31Title => 'Where are my past trips and receipts?';
+
+  @override
+  String get kHelpKb31Answer =>
+      'Open Trips for the rides you booked; as a driver, open Trip history in the driver menu for the trips you drove. Tap a finished one for its receipt, with the booking number, route, times, driver and car, payment mode, the fare and any tolls or other charges. Print it, or tap PDF to share or download it. Tap the booking ID at the top to copy it.';
+
+  @override
+  String get kHelpKb31Action => 'Open Trips';
+
+  @override
+  String get kHelpKb32Title => 'Why was I charged tolls?';
+
+  @override
+  String get kHelpKb32Answer =>
+      'Tolls and other charges are declared by the driver when the trip ends and are listed on their own lines of your receipt, separate from the trip fare. If something looks wrong, open the trip and contact support with the booking number.';
+
+  @override
+  String get kHelpKb32Action => 'Open Trips';
+
+  @override
+  String get kHelpKb33Title => 'How do I earn GET.coin from rides?';
+
+  @override
+  String get kHelpKb33Answer =>
+      'A completed trip can earn GET.coin, priced on the ride\'s fare. The reward is claimed on the ride screen when the trip finishes, or from the receipt if the trip finished while the app was closed. Each ride pays its reward once.';
+
+  @override
+  String get kHelpKb33Action => 'Open Trips';
+
+  @override
+  String get kHelpKb34Title => 'What are GET.wallet, GET.credit and GET.coin?';
+
+  @override
+  String get kHelpKb34Answer =>
+      'GET.wallet is your main balance, used as a rider and as a driver. GET.credit is for partners: it pays ride commission and in-app services and is recharged from GET.wallet; it can go below zero when commission is owed. GET.coin is a reward coin you can use on fares and QR payments, trade against GET.wallet or send to others.';
+
+  @override
+  String get kHelpKb34Action => 'Open Wallet';
+
+  @override
+  String get kHelpKb35Title => 'How do I top up my wallet?';
+
+  @override
+  String get kHelpKb35Answer =>
+      'In-app top-up is not available yet: no payment gateway is connected, so GET.wallet cannot be reloaded from the app. Contact support if you need funds added. GET.coin can be earned from rides and referrals in the meantime.';
+
+  @override
+  String get kHelpKb35Action => 'Chat with support';
+
+  @override
+  String get kHelpKb36Title => 'How do I send GET.coin to someone?';
+
+  @override
+  String get kHelpKb36Answer =>
+      'Open Wallet > GET.coin: buy, sell, send, choose Send and enter the other person\'s phone number or wallet ID and the amount. They get a request to accept; nothing moves until they do, and the request expires after 15 minutes. You can withdraw it while you wait. For privacy you only see a short form of their name.';
+
+  @override
+  String get kHelpKb36Action => 'Send GET.coin';
+
+  @override
+  String get kHelpKb37Title => 'Someone sent me GET.coin';
+
+  @override
+  String get kHelpKb37Answer =>
+      'An approval card appears over whatever screen you are on, naming the sender and the amount. Accept to receive the coins, or decline. A request you leave expires after 15 minutes.';
+
+  @override
+  String get kHelpKb37Action => 'Open Wallet';
+
+  @override
+  String get kHelpKb38Title => 'How do I buy or sell GET.coin?';
+
+  @override
+  String get kHelpKb38Answer =>
+      'Open Wallet > GET.coin: buy, sell, send. Buying takes RM from GET.wallet and selling puts it back. The buy and sell prices are shown before you confirm and are set by the operator; the trade settles at the server\'s price.';
+
+  @override
+  String get kHelpKb38Action => 'Trade GET.coin';
+
+  @override
+  String get kHelpKb39Title => 'How do I pay with a QR code?';
+
+  @override
+  String get kHelpKb39Answer =>
+      'Open Wallet > Scan & Pay and point the camera at the code (or paste it). A merchant\'s code is paid from GET.wallet, optionally part-paid with GET.coin. A GET.ride account\'s code opens Send, addressed to that account.';
+
+  @override
+  String get kHelpKb39Action => 'Scan & Pay';
+
+  @override
+  String get kHelpKb40Title => 'How do I receive money with my QR?';
+
+  @override
+  String get kHelpKb40Answer =>
+      'Open Wallet > Receive to show your code, optionally with a fixed amount (valid for 60 seconds). GET.coin QR shows the same code with your wallet ID.';
+
+  @override
+  String get kHelpKb40Action => 'Show my QR';
+
+  @override
+  String get kHelpKb41Title => 'Where is my wallet history?';
+
+  @override
+  String get kHelpKb41Answer =>
+      'Open Wallet > See all. History pages through your transactions a month at a time, with tabs per wallet (GET.credit for partners), category chips such as Ride, Reward, Referral and Transfer, and details for each row.';
+
+  @override
+  String get kHelpKb41Action => 'Wallet history';
+
+  @override
+  String get kHelpKb42Title => 'How do referrals work?';
+
+  @override
+  String get kHelpKb42Answer =>
+      'Open Account > Invite friends for your code and invite link. A friend who signs up as a new account and enters your code on the set-PIN step earns bonus GET.coin for both of you. A code is only accepted by an account created in the last 7 days.';
+
+  @override
+  String get kHelpKb42Action => 'Invite friends';
+
+  @override
+  String get kHelpKb43Title => 'How do I become a driver?';
+
+  @override
+  String get kHelpKb43Answer =>
+      'Open the Drive tab and tap Get started. The application goes in order: a live selfie if you have no profile photo yet, your service area, the Partner Service types you will offer, your national ID (MyKad, MyPR or passport) and the details read from it, then, where your services need them, your company, your driver permit and your vehicle with its documents, and last the service documents. It resumes where you left off. Once submitted, an admin reviews it; you can take jobs once your account is approved.';
+
+  @override
+  String get kHelpKb43Action => 'Start your application';
+
+  @override
+  String get kHelpKb44Title => 'My partner application was rejected';
+
+  @override
+  String get kHelpKb44Answer =>
+      'The Drive tab shows Application not approved with the admin\'s reason. Fix what they pointed out (usually a document), then tap Send for review again. You can also contact support from that screen.';
+
+  @override
+  String get kHelpKb44Action => 'Open Drive';
+
+  @override
+  String get kHelpKb45Title => 'How long does approval take?';
+
+  @override
+  String get kHelpKb45Answer =>
+      'Your application is with an admin for review; the Drive tab shows Waiting for approval until they decide, and you are notified when they do. If it says Documents needed, an admin wants some documents updated: upload any that are rejected or expired.';
+
+  @override
+  String get kHelpKb45Action => 'Open Drive';
+
+  @override
+  String get kHelpKb46Title => 'How do I upload or renew my documents?';
+
+  @override
+  String get kHelpKb46Answer =>
+      'Open Drive (or the driver menu > Documents). Each required document shows its status; upload a new photo of any that is rejected or expired. Photos are checked automatically where possible and then reviewed by an admin.';
+
+  @override
+  String get kHelpKb46Action => 'Update documents';
+
+  @override
+  String get kHelpKb47Title => 'How do I register my vehicle?';
+
+  @override
+  String get kHelpKb47Answer =>
+      'Go to Drive > My vehicles > Add vehicle. Enter the plate, make and model, year and colour, add four photos and the owner (or choose my own vehicle), then upload the vehicle\'s documents. It is reviewed by an admin. A plate already registered to another account cannot be added.';
+
+  @override
+  String get kHelpKb47Action => 'Add a vehicle';
+
+  @override
+  String get kHelpKb48Title => 'How do I go online and take requests?';
+
+  @override
+  String get kHelpKb48Answer =>
+      'On the Drive tab, switch yourself online. Open requests are listed nearest first; accept one to take it. Auto-accept takes new requests for you, and Allow OfferMe requests lets you send your own price where the rider allows it. Your documents are checked before you go online.';
+
+  @override
+  String get kHelpKb48Action => 'Open Drive';
+
+  @override
+  String get kHelpKb49Title => 'How do I offer a price to a rider?';
+
+  @override
+  String get kHelpKb49Answer =>
+      'On a request open to offers, tap Offer price and pick a preset (+20%, +30% or +50%). The rider has up to 45 seconds to answer; you see whether you won, were outbid, declined, or the rider raised the fare. Turn off Allow OfferMe requests to take riders\' prices only.';
+
+  @override
+  String get kHelpKb50Title => 'How do I complete a trip?';
+
+  @override
+  String get kHelpKb50Answer =>
+      'On the trip screen: Navigate opens your navigation app, then mark Arrived, enter the rider\'s trip code, Start the trip and Complete it at the drop-off, declaring any tolls or other charges. Commission is taken from GET.credit when the trip completes.';
+
+  @override
+  String get kHelpKb51Title => 'Why was commission taken from GET.credit?';
+
+  @override
+  String get kHelpKb51Answer =>
+      'The platform\'s commission is charged to GET.credit once per completed trip, at the rate the operator set for your area. GET.credit may go below zero when commission is owed. Recharge it from GET.wallet on the Wallet screen.';
+
+  @override
+  String get kHelpKb51Action => 'Open Wallet';
+
+  @override
+  String get kHelpKb52Title => 'What is destination mode?';
+
+  @override
+  String get kHelpKb52Answer =>
+      'While online on the Drive tab, set where you are heading and switch destination mode on. Requests that bring you at least 2 km closer are listed first and marked Toward your destination; auto-accept takes only those.';
+
+  @override
+  String get kHelpKb52Action => 'Open Drive';
+
+  @override
+  String get kHelpKb53Title => 'How do shared vehicles work?';
+
+  @override
+  String get kHelpKb53Answer =>
+      'A car can be driven by its owner and by drivers an admin adds. Choose the car on the Drive tab\'s Vehicle card; only one driver can use it at a time. Tap Hand back when you finish so the next driver can take it.';
+
+  @override
+  String get kHelpKb53Action => 'Open Drive';
+
+  @override
+  String get kHelpKb54Title => 'Which navigation app opens?';
+
+  @override
+  String get kHelpKb54Answer =>
+      'Settings > Navigation app lets you choose Google Maps, Waze or (on Apple devices) Apple Maps. The Navigate button on a trip opens the one you chose.';
+
+  @override
+  String get kHelpKb54Action => 'Open Settings';
+
+  @override
+  String get kHelpKb55Title => 'What is TEKSI mode?';
+
+  @override
+  String get kHelpKb55Answer =>
+      'TEKSI is the metered taxi service; e-hailing takes ride requests from the app. A partner with both types picks one from Partner Mode in the menu. TEKSI opens your taxi driver permit, where the Meter Digital button starts the meter; your documents, vehicle and permit are checked first.';
+
+  @override
+  String get kHelpKb55Action => 'Driver permit';
+
+  @override
+  String get kHelpKb56Title => 'How does Meter Digital work?';
+
+  @override
+  String get kHelpKb56Answer =>
+      'Meter Digital bills street hires on the operator\'s rate card. It measures the trip with the car\'s OBD-II reader when one is linked, and falls back to GPS where the rate card allows. Press START when the passenger is in, PAUSE / RESUME as needed, and END at the destination. DAY / NIGHT and EXTRA keys apply the night rate and extra charges. A running hire cannot be left until it is ended.';
+
+  @override
+  String get kHelpKb56Action => 'Open the meter';
+
+  @override
+  String get kHelpKb57Title => 'What happens when I end a hire?';
+
+  @override
+  String get kHelpKb57Answer =>
+      'END stops the fare at once. Then declare the passengers, luggage, tolls and other charges, and whether an airport was involved (which adds its surcharge). RESUME HIRE puts the passenger back and restarts from now. The hire is saved to the trip log with a receipt you can print or copy.';
+
+  @override
+  String get kHelpKb57Action => 'Open the meter';
+
+  @override
+  String get kHelpKb58Title => 'Why can\'t I open the meter?';
+
+  @override
+  String get kHelpKb58Answer =>
+      'Before the meter opens, the app checks that your TEKSI documents are in order, that you have a vehicle, and that your taxi driver permit matches your IC, has not expired and belongs to the vehicle you are driving. The message says which check failed; update the document or choose the right vehicle.';
+
+  @override
+  String get kHelpKb58Action => 'Driver permit';
+
+  @override
+  String get kHelpKb59Title => 'How do I connect an OBD-II reader?';
+
+  @override
+  String get kHelpKb59Answer =>
+      'From the meter\'s reader button, open the OBD-II reader screen. Add a Wi-Fi reader by its address or scan for a Bluetooth LE reader (it will not appear in your phone\'s own Bluetooth list), select it and connect. The link reconnects by itself. A browser cannot connect to a reader.';
+
+  @override
+  String get kHelpKb59Action => 'OBD-II reader';
+
+  @override
+  String get kHelpKb60Title => 'What does Vehicle information show?';
+
+  @override
+  String get kHelpKb60Answer =>
+      'With an OBD-II reader linked, Vehicle information shows the odometer, fuel level and an estimated range, the VIN and ECU identity, stored and pending trouble codes, readiness monitors and every parameter the car reports.';
+
+  @override
+  String get kHelpKb60Action => 'Vehicle information';
+
+  @override
+  String get kHelpKb61Title => 'How do I set up a receipt printer?';
+
+  @override
+  String get kHelpKb61Answer =>
+      'From the meter\'s printer button, add a Bluetooth LE printer found with the in-app scan, or a Wi-Fi printer by IP address (port 9100), choose the paper width (58 or 80 mm), select it and run a test print. Receipts then print straight to it.';
+
+  @override
+  String get kHelpKb61Action => 'Receipt printer';
+
+  @override
+  String get kHelpKb62Title => 'Where is my taxi driver permit?';
+
+  @override
+  String get kHelpKb62Answer =>
+      'TEKSI partners see their permit from Drive > the permit badge: the uploaded taxi driver permit, its review status and expiry (with a warning within 30 days). Upload a new one from your documents when it is renewed.';
+
+  @override
+  String get kHelpKb62Action => 'Driver permit';
+
+  @override
+  String get kHelpKb63Title => 'How do I contact support?';
+
+  @override
+  String get kHelpKb63Answer =>
+      'Open Help & support and tap Chat with us. Our team replies in the chat, and you can send photos or videos. Use Call support in the chat for an in-app voice call.';
+
+  @override
+  String get kHelpKb63Action => 'Chat with support';
+
+  @override
+  String get kHelpKb64Title => 'How do I report a problem with a ride?';
+
+  @override
+  String get kHelpKb64Answer =>
+      'Open the trip from Trips to find its booking number, then start a chat in Help & support and tell us what happened. For a lost item, include what it is and where you sat. In an emergency, use SOS first.';
+
+  @override
+  String get kHelpKb64Action => 'Chat with support';
+
+  @override
+  String get kHelpKb65Title => 'Will I get notifications?';
+
+  @override
+  String get kHelpKb65Answer =>
+      'On Android and iPhone the app sends push notifications for ride requests (partners), GET.coin transfers and updates from the operator. Allow notifications for GET.ride in your phone\'s settings. Tapping one opens the right screen.';
+
+  @override
+  String get kHelpKb66Title => 'Can I order a TEKSI EV?';
+
+  @override
+  String get kHelpKb66Answer =>
+      'Account > Book TEKSI EV walks you through choosing a model and specification, the order fee, owner, plate, financing, delivery advisor and delivery date. Nothing is charged in the app; payments are recorded by the back office. You can leave and resume the order later.';
+
+  @override
+  String get kHelpKb66Action => 'Book TEKSI EV';
+
+  @override
+  String get kHelpKb67Title => 'How do I add help articles?';
+
+  @override
+  String get kHelpKb67Answer =>
+      'Admin > Settings > Help articles lists every article. Create, edit, switch off or delete them, and set the audience and an optional in-app action. The Unanswered questions tab shows what people asked that nothing matched, or that they marked unhelpful; Create article from this starts a new article from the question.';
+
+  @override
+  String get kHelpKb67Action => 'Help articles';
+
+  @override
+  String get kHelpKb68Title => 'How do I review partner documents?';
+
+  @override
+  String get kHelpKb68Answer =>
+      'Admin > Documents is the review queue: open a document\'s files and its automatic check, then approve or reject with a note. Admin > Partners sets a partner\'s status; a rejection or block carries a reason the partner sees.';
+
+  @override
+  String get kHelpKb68Action => 'Documents';
+
+  @override
+  String get kHelpKb69Title => 'How do I send a push notification to everyone?';
+
+  @override
+  String get kHelpKb69Answer =>
+      'Admin > Push notifications sends a message to everyone, passengers or partners, and keeps a history of what was sent.';
+
+  @override
+  String get kHelpKb69Action => 'Push notifications';
+
+  @override
+  String get kHelpKb70Title => 'How do I delete my account?';
+
+  @override
+  String get kHelpKb70Answer =>
+      'Settings > Delete account. Confirm with your PIN or an SMS code. You can\'t delete during a ride; upcoming scheduled rides are cancelled free. Your rides, receipts and any balance are kept on record and frozen, and your number is free to sign up again as a new account. If you come back, ask support to link your old history to the new account.';
+
+  @override
+  String get kHelpKb70Action => 'Delete account';
+
+  @override
+  String get kBookForDuplicateForOthers =>
+      'You already have a ride on the go for this passenger.';
+
+  @override
+  String get kBookForDuplicateOwn =>
+      'You already have a ride request on the go. Only one can be sent at a time.';
+
+  @override
+  String get kBookForEnterName => 'Enter the passenger\'s name.';
+
+  @override
+  String get kBookForNameTooLong => 'The name is too long.';
+
+  @override
+  String get kBookForEnterPhone => 'Enter the passenger\'s phone number.';
+
+  @override
+  String get kFareTeksiDescription => 'Metered taxi';
+
+  @override
+  String get kFareRideDescription => 'Everyday rides';
+
+  @override
+  String get kFareComfortDescription => 'Newer, roomier cars';
+
+  @override
+  String get kFareSixSeaterDescription => 'Up to 6 seats';
+
+  @override
+  String get kFarePremiumDescription => 'Executive cars';
+
+  @override
+  String get kRideReadAloudYourPassenger => 'Your passenger';
+
+  @override
+  String kRideReadAloudSharedLocation(String who) {
+    return '$who shared a location.';
+  }
+
+  @override
+  String kRideReadAloudSentPhoto(String who) {
+    return '$who sent a photo.';
+  }
+
+  @override
+  String kRideReadAloudSentVoiceNote(String who) {
+    return '$who sent a voice note.';
+  }
+
+  @override
+  String kRideReadAloudSentMessage(String who) {
+    return '$who sent a message.';
+  }
+
+  @override
+  String kRideReadAloudSays(String who, String body) {
+    return '$who says: $body';
+  }
+
+  @override
+  String get kSideMenuComingSoonTitle => 'Coming Soon';
+
+  @override
+  String get kSideMenuComingSoonBody => 'This feature isn\'t available yet.';
+
+  @override
+  String kSignInSecurityPasskeyWrongAddress(String host) {
+    return 'Passkeys work on $host and in the GET.ride phone app, not on this page. Open $host to save one or sign in with it.';
+  }
+
+  @override
+  String get kSignInSecuritySignedOutElsewhere =>
+      'You signed in on another device, so you\'ve been signed out here. If that wasn\'t you, sign in again and change your PIN.';
+
+  @override
+  String kSignInSecuritySignedOutAllowedDevices(String allowed) {
+    return 'This account is signed in on its allowed number of devices ($allowed), so this one, signed in longest ago, was signed out. If that wasn\'t you, sign in again and change your PIN.';
+  }
+
+  @override
+  String get kSupportMediaSendPhotoOrVideo => 'Send a photo or a video.';
+
+  @override
+  String get kSupportMediaFileUnreadable => 'That file couldn\'t be read.';
+
+  @override
+  String get kSupportMediaFileTooBig => 'Choose a file under 50 MB.';
+
+  @override
+  String get kCallRingerHandle => 'Ride call';
+
+  @override
+  String get kCallRingerMissedSubtitle => 'Missed call about your ride';
+
+  @override
+  String get kCallRingerChannel => 'Ride calls';
+
+  @override
+  String get kCallRingerMissedChannel => 'Missed ride calls';
+
+  @override
+  String get kCallRingerAccept => 'Accept';
+
+  @override
+  String get kCallRingerDecline => 'Decline';
+
+  @override
+  String get kRideRepositorySignInToBook => 'Sign in to book a ride.';
+
+  @override
+  String get kRideRepositoryChooseDestination => 'Choose where you are going.';
+
+  @override
+  String get kRideRepositoryBookForUnavailable =>
+      'Booking for someone else isn\'t available yet. Please try again later.';
+
+  @override
+  String get kRideRepositoryCannotShare => 'This ride can\'t be shared.';
 }
