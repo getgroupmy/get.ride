@@ -171,7 +171,7 @@ select pg_temp.check((select address from public.profiles where id = '00000000-0
   = 'No. 1, Jalan Ujian, 47300 Petaling Jaya', 'the admin''s address is on the profile');
 select pg_temp.check((select address from public.partners where id = '00000000-0000-0000-0000-000000028901')
   = 'No. 1, Jalan Ujian, 47300 Petaling Jaya', 'and on the partner row (0277)');
-select pg_temp.check((select color from public.vehicle where id = '00000000-0000-0000-0000-0000000289f1') = 'SILVER',
+select pg_temp.check((select color from public.vehicle where id = '00000000-0000-0000-0000-0000000289f1') = 'Silver',
   'the admin''s colour is on the vehicle');
 select pg_temp.check((select partner_types = array['TEKSI'] and partner_type = 'TEKSI' from public.partners
   where id = '00000000-0000-0000-0000-000000028901'), 'the admin''s services are on the partner row');

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../widgets/vehicle_colour_field.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../widgets/busy.dart';
@@ -325,7 +326,7 @@ class _VehicleFormState extends ConsumerState<_VehicleForm> {
                   icon: Icons.calendar_today_outlined,
                   keyboardType: TextInputType.number,
                   enabled: canEdit),
-              PeopleField(controller: _color, label: 'Colour', hint: 'White', icon: Icons.palette_outlined, enabled: canEdit),
+              VehicleColourField(controller: _color, enabled: canEdit, before: _s('colour_before')),
             ]),
             const SectionTitle('Owner'),
             Focus(

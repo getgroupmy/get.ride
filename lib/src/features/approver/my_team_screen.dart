@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/vehicle_colours.dart' show vehicleColourCanonical;
+import '../../widgets/vehicle_colour_field.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
@@ -5334,7 +5336,8 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
   /// seats off the certificate wins over the model's usual count.
   void _applyRegistration(VehicleRegistration r) {
     if (r.plate != null) _plate.text = r.plate!;
-    if (r.color != null) _color.text = r.color!;
+    final colour = vehicleColourCanonical(r.color);
+    if (colour != null) _color.text = colour;
     if (r.year != null) _year.text = r.year!;
     if (r.vin != null) _vin.text = r.vin!;
     if (r.engineNumber != null) _engine.text = r.engineNumber!;
@@ -5528,12 +5531,7 @@ class _VehicleEditSheetState extends ConsumerState<_VehicleEditSheet> {
               Row(
                 children: [
                   Expanded(
-                    child: TextFormField(
-                      key: const ValueKey('vehicle-edit-color'),
-                      controller: _color,
-                      textCapitalization: TextCapitalization.words,
-                      decoration: const InputDecoration(labelText: 'Colour', border: OutlineInputBorder()),
-                    ),
+                    child: VehicleColourField(key: const ValueKey('vehicle-edit-color'), controller: _color),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

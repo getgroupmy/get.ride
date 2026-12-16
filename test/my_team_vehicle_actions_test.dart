@@ -4,6 +4,7 @@
 // tests over MyTeamMemberScreen with a fake repository, so nothing hits the net.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'vehicle_colour_pick.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/app.dart' show appTheme;
 import 'package:get_ride/src/data/approver_inbox_repository.dart';
@@ -260,7 +261,7 @@ void main() {
     expect(find.text('Myvi'), findsWidgets);
 
     // Change the colour and save.
-    await tester.enterText(find.byKey(const ValueKey('vehicle-edit-color')), 'Blue');
+    await pickVehicleColour(tester, 'Blue');
     await tester.ensureVisible(find.byKey(const ValueKey('vehicle-edit-save')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('vehicle-edit-save')));

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/vehicle_colours.dart' show vehicleColourCanonical;
+import '../../widgets/vehicle_colour_field.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../admin/screens/people/people_data.dart';
@@ -477,7 +479,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
         'service_id': '${row?['service_id'] ?? ''}'.trim().isEmpty ? null : '${row!['service_id']}'.trim(),
       },
       if (year != null) 'year': '$year',
-      if (up(r.colour) != null) 'color': up(r.colour),
+      if (vehicleColourCanonical(r.colour) != null) 'color': vehicleColourCanonical(r.colour),
       if (up(r.engineNo) != null) 'engine_number': up(r.engineNo),
       if (up(r.chassisNo) != null) 'vin': up(r.chassisNo),
       if (r.registrationDate != null) 'registration_date': isoDate(r.registrationDate!),
@@ -883,7 +885,11 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
                 FilteringTextInputFormatter.digitsOnly,
                 LengthLimitingTextInputFormatter(4),
               ]),
-              _field(_color, 'Colour', action: TextInputAction.done, onSubmitted: (_) => _saveYearColor()),
+              VehicleColourField(
+                controller: _color,
+                enabled: !_busy,
+                before: '${_v?['colour_before'] ?? ''}',
+              ),
               _continue(_saveYearColor),
             ],
           ),
