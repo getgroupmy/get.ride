@@ -21315,4 +21315,1190 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'কোড যাচাই করুন';
+
+  @override
+  String get kAiPortraitFaceMessage =>
+      'Your face stays as it is in your verified photo. Ask about the clothes, background or framing instead.';
+
+  @override
+  String kAiPortraitCommentTooLong(String max) {
+    return 'Keep your comment under $max characters.';
+  }
+
+  @override
+  String get kAiPortraitBeingMadeHere =>
+      'Your new picture is being made. It shows here when it is ready.';
+
+  @override
+  String get kAiPortraitFaceChanged =>
+      'The new picture didn\'t keep your face as it is, so your picture stays the same.';
+
+  @override
+  String get kAiPortraitFailed =>
+      'The new picture couldn\'t be made. Try again later.';
+
+  @override
+  String kAiPortraitAskAgainWhen(String when) {
+    return 'You can ask for a new picture again $when.';
+  }
+
+  @override
+  String kAiPortraitInHour(String count) {
+    return 'in $count hour';
+  }
+
+  @override
+  String kAiPortraitInHours(String count) {
+    return 'in $count hours';
+  }
+
+  @override
+  String get kAiPortraitInAMinute => 'in a minute';
+
+  @override
+  String kAiPortraitInMinutes(String count) {
+    return 'in $count minutes';
+  }
+
+  @override
+  String get kAiPortraitOncePerDay =>
+      'You can ask for a new picture once every 24 hours.';
+
+  @override
+  String kAiPortraitWaitTryAgain(String when) {
+    return 'You can ask for a new picture once every 24 hours. Try again $when.';
+  }
+
+  @override
+  String get kAiPortraitBusy =>
+      'Your new picture is being made. It shows on your profile when it is ready.';
+
+  @override
+  String get kAiPortraitNotReady =>
+      'Your picture is made once your identity check is approved.';
+
+  @override
+  String get kAiPortraitOff => 'New pictures are not available right now.';
+
+  @override
+  String get kCityToCitySeatsParcelSmall => 'Small';
+
+  @override
+  String get kCityToCitySeatsParcelMedium => 'Medium';
+
+  @override
+  String get kCityToCitySeatsParcelLarge => 'Large';
+
+  @override
+  String get kCityToCitySeatsParcelSmallHint =>
+      'Fits on a lap: an envelope or a shoebox';
+
+  @override
+  String get kCityToCitySeatsParcelMediumHint => 'A cabin bag';
+
+  @override
+  String get kCityToCitySeatsParcelLargeHint => 'A suitcase';
+
+  @override
+  String kCityToCitySeatsMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String kCityToCitySeatsHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String kCityToCitySeatsHoursMinutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get kCityToCitySeatsFixedPrice => 'This route has a fixed seat price.';
+
+  @override
+  String kCityToCitySeatsAtLeast(String amount) {
+    return 'A seat is at least $amount.';
+  }
+
+  @override
+  String kCityToCitySeatsAtMost(String amount) {
+    return 'A seat is at most $amount.';
+  }
+
+  @override
+  String get kCityToCitySeatsHintFixed => 'Fixed by GET.ride for this route';
+
+  @override
+  String get kCityToCitySeatsHintFree =>
+      'Any price; riders see it before booking';
+
+  @override
+  String kCityToCitySeatsHintRange(String low, String high) {
+    return 'Allowed $low to $high a seat (admin\'s range)';
+  }
+
+  @override
+  String kCityToCitySeatsDoorLine(String km, String perKm) {
+    return 'Door pickup within $km km (+ $perKm a km)';
+  }
+
+  @override
+  String get kCityToCitySeatsOnce => 'Once';
+
+  @override
+  String get kCityToCitySeatsEveryDay => 'Every day';
+
+  @override
+  String get kCityToCitySeatsWeekdays => 'Weekdays';
+
+  @override
+  String get kCityToCitySeatsEveryWeek => 'Every week';
+
+  @override
+  String get kCityToCitySeatsRepeatEveryDay => 'Repeat every day';
+
+  @override
+  String get kCityToCitySeatsRepeatWeekdays => 'Repeat on weekdays';
+
+  @override
+  String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
+    return 'Repeat every $weekday';
+  }
+
+  @override
+  String kCityToCitySeatsEveryWeekday(String weekday) {
+    return 'Every $weekday';
+  }
+
+  @override
+  String get kCityToCitySeatsOnlyApproved =>
+      'Only approved drivers can post a trip.';
+
+  @override
+  String get kCityToCitySeatsNotOffered =>
+      'Per-seat trips aren\'t offered from here yet.';
+
+  @override
+  String get kCityToCitySeatsCantTakeRoute => 'You can\'t take this route yet.';
+
+  @override
+  String kCityToCitySeatsEarnLine(String seats, String price, String total) {
+    return '$seats x $price = $total';
+  }
+
+  @override
+  String get kCityToCitySeatsCommissionOff =>
+      'City to City commission comes off what riders pay.';
+
+  @override
+  String kCityToCitySeatsYouKeep(String amount, String pct) {
+    return 'You keep $amount after the $pct% City to City commission.';
+  }
+
+  @override
+  String kCityToCitySeatsPostOne(String seats) {
+    return 'Post trip with $seats seat';
+  }
+
+  @override
+  String kCityToCitySeatsPostMany(String seats) {
+    return 'Post trip with $seats seats';
+  }
+
+  @override
+  String kCityToCitySeatsPostTrips(String button, String trips) {
+    return '$button ($trips trips)';
+  }
+
+  @override
+  String get kCityToCitySeatsStatusPosted => 'Posted';
+
+  @override
+  String get kCityToCitySeatsStatusOnTrip => 'On the trip';
+
+  @override
+  String get kCityToCitySeatsStatusDone => 'Done';
+
+  @override
+  String get kCityToCitySeatsStatusCancelled => 'Cancelled';
+
+  @override
+  String kCityToCitySeatsRoute(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String kCityToCitySeatsSizeParcel(String size) {
+    return '$size parcel';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsOne(String count) {
+    return '$count seat';
+  }
+
+  @override
+  String kCityToCitySeatsSeatsMany(String count) {
+    return '$count seats';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickup(String clock, String place) {
+    return '${clock}Door: $place';
+  }
+
+  @override
+  String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
+    return '${clock}Door: $place, $km km off';
+  }
+
+  @override
+  String kCityToCitySeatsPayCash(String amount) {
+    return '$amount, cash';
+  }
+
+  @override
+  String kCityToCitySeatsPayPaidInApp(String amount) {
+    return '$amount, paid in app';
+  }
+
+  @override
+  String kCityToCitySeatsPayRefunded(String amount) {
+    return '$amount, refunded';
+  }
+
+  @override
+  String kCityToCitySeatsPayAfterTrip(String amount) {
+    return '$amount, in app after the trip';
+  }
+
+  @override
+  String get kCityToCitySeatsNameEach => 'Name each passenger, one a seat.';
+
+  @override
+  String get kCityToCitySeatsTagWomenOnly => 'Women only';
+
+  @override
+  String get kCityToCitySeatsTagInstant => 'Instant';
+
+  @override
+  String get kCityToCitySeatsTagDriverApproves => 'Driver approves';
+
+  @override
+  String get kCityToCitySeatsTagDoorPickup => 'Door pickup';
+
+  @override
+  String get kCityToCitySeatsTagTakesParcels => 'Takes parcels';
+
+  @override
+  String get kCityToCitySeatsFull => 'full';
+
+  @override
+  String kCityToCitySeatsLeftOne(String count) {
+    return '$count seat left';
+  }
+
+  @override
+  String kCityToCitySeatsLeftMany(String count) {
+    return '$count seats left';
+  }
+
+  @override
+  String get kCityToCitySeatsJoinInstant => 'Instant: booked when you tap';
+
+  @override
+  String kCityToCitySeatsJoinApproveOne(String hours) {
+    return 'The driver approves: you hear back within $hours hour';
+  }
+
+  @override
+  String kCityToCitySeatsJoinApproveMany(String hours) {
+    return 'The driver approves: you hear back within $hours hours';
+  }
+
+  @override
+  String kCityToCitySeatsSendParcel(String total) {
+    return 'Send parcel · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestParcel(String total) {
+    return 'Request parcel space · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookOne(String seats, String total) {
+    return 'Book $seats seat · $total';
+  }
+
+  @override
+  String kCityToCitySeatsBookMany(String seats, String total) {
+    return 'Book $seats seats · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestOne(String seats, String total) {
+    return 'Request $seats seat · $total';
+  }
+
+  @override
+  String kCityToCitySeatsRequestMany(String seats, String total) {
+    return 'Request $seats seats · $total';
+  }
+
+  @override
+  String get kCityToCitySeatsWholeCar => 'whole car';
+
+  @override
+  String get kCityToCitySeatsParcel => 'parcel';
+
+  @override
+  String get kCityToCitySeatsFareBack => 'The fare held came back to you.';
+
+  @override
+  String get kCityToCitySeatsDeclined => 'The driver declined this request.';
+
+  @override
+  String get kCityToCitySeatsExpired => 'The driver didn\'t answer in time.';
+
+  @override
+  String get kCityToCitySeatsDriverCancelled =>
+      'The driver cancelled this trip.';
+
+  @override
+  String kCityToCitySeatsDoorNote(String km, String extra) {
+    return 'Door pickup · $km km off route · + $extra';
+  }
+
+  @override
+  String get kDocAuthenticityIdDocument => 'ID document';
+
+  @override
+  String get kDocAuthenticityDriverPermit => 'Driver permit';
+
+  @override
+  String get kDocAuthenticityCompanyRegistration =>
+      'Company registration (SSM)';
+
+  @override
+  String get kDocAuthenticityVehicleGrant => 'Vehicle grant (VOC)';
+
+  @override
+  String get kDocAuthenticityAuthorisationLetter => 'Authorisation letter';
+
+  @override
+  String get kDocAuthenticityHireAgreement => 'Hire agreement';
+
+  @override
+  String get kDocAuthenticityVehiclePhoto => 'Vehicle photo';
+
+  @override
+  String get kDocAuthenticityDocument => 'Document';
+
+  @override
+  String get kDocDetectPointCamera => 'Point the camera at the whole page';
+
+  @override
+  String get kDocDetectMoveCloser => 'Move closer';
+
+  @override
+  String get kDocDetectMoveBack =>
+      'Move back so the whole page fits in the frame';
+
+  @override
+  String get kDocDetectKeepMiddle => 'Keep the page in the middle of the frame';
+
+  @override
+  String get kDocDetectHoldSteady => 'Hold steady';
+
+  @override
+  String get kDocDetectPageFound => 'Page found. Take the photo';
+
+  @override
+  String get kDocumentTextPassport => 'Passport';
+
+  @override
+  String get kDocumentTextLicence => 'Licence';
+
+  @override
+  String get kDocumentTextMykadHint => 'Malaysian citizens.';
+
+  @override
+  String get kDocumentTextMyprHint => 'Permanent residents (red card).';
+
+  @override
+  String get kDocumentTextPassportHint => 'Everyone else.';
+
+  @override
+  String get kDocumentTextLicenceHint => 'A driving licence with your photo.';
+
+  @override
+  String get kDocumentTextPhotoPage => 'Photo page';
+
+  @override
+  String get kDocumentTextVisaPass => 'Visa / work pass';
+
+  @override
+  String get kDocumentTextFront => 'Front';
+
+  @override
+  String get kDocumentTextBack => 'Back';
+
+  @override
+  String kDocumentTextDriverSt(String n) {
+    return '${n}st driver';
+  }
+
+  @override
+  String kDocumentTextDriverNd(String n) {
+    return '${n}nd driver';
+  }
+
+  @override
+  String kDocumentTextDriverRd(String n) {
+    return '${n}rd driver';
+  }
+
+  @override
+  String kDocumentTextDriverTh(String n) {
+    return '${n}th driver';
+  }
+
+  @override
+  String get kImageShareSavedDownloads => 'Image saved to your downloads';
+
+  @override
+  String get kImageShareSaved => 'Image saved';
+
+  @override
+  String kImageShareSavedTo(String path) {
+    return 'Image saved to $path';
+  }
+
+  @override
+  String get kImageShareFailed =>
+      'Couldn\'t save the image. Try Share instead.';
+
+  @override
+  String get kMyRideOnline => 'Online';
+
+  @override
+  String get kMyRideSeenLastHour => 'Seen in the last hour';
+
+  @override
+  String get kMyRideSeenToday => 'Seen today';
+
+  @override
+  String get kMyRideAway => 'Away';
+
+  @override
+  String get kMyRideInvalidCode =>
+      'That doesn\'t look like a My Ride code. Codes are 8 letters and numbers.';
+
+  @override
+  String get kMyRideNotFound =>
+      'No driver has that code. Check it with your driver.';
+
+  @override
+  String get kMyRideOwnCode => 'That\'s your own code.';
+
+  @override
+  String get kMyRideUnavailable => 'This driver can\'t be added right now.';
+
+  @override
+  String get kMyRideRateLimited =>
+      'Too many codes tried. Please wait a while and try again.';
+
+  @override
+  String get kMyRideNoProfile => 'Finish setting up your account first.';
+
+  @override
+  String get kMyRideExpiredCode =>
+      'This GET.me code has expired. Ask the driver for their current code.';
+
+  @override
+  String get kMyRideWrongCode => 'That isn\'t a driver\'s GET.me code.';
+
+  @override
+  String get kMyRideAddFailed => 'Couldn\'t add the driver. Please try again.';
+
+  @override
+  String kMyRideLimitReached(String max) {
+    return 'You have $max favourite drivers already. Remove one to add another.';
+  }
+
+  @override
+  String get kMygigDeliverySmall => 'Small';
+
+  @override
+  String get kMygigDeliveryMedium => 'Medium';
+
+  @override
+  String get kMygigDeliveryLarge => 'Large';
+
+  @override
+  String get kMygigDeliveryBulky => 'Bulky';
+
+  @override
+  String get kMygigDeliverySmallHint => 'Envelope or small box, up to 5 kg';
+
+  @override
+  String get kMygigDeliveryMediumHint => 'Shoebox, up to 10 kg';
+
+  @override
+  String get kMygigDeliveryLargeHint => 'Carton, up to 30 kg';
+
+  @override
+  String get kMygigDeliveryBulkyHint => 'Furniture, appliances, up to 300 kg';
+
+  @override
+  String get kMygigDeliveryMotorbike => 'Motorbike';
+
+  @override
+  String get kMygigDeliveryCar => 'Car';
+
+  @override
+  String get kMygigDeliveryVan => 'Van';
+
+  @override
+  String get kMygigDeliveryNotOffered => 'not offered';
+
+  @override
+  String kMygigDeliveryNeedsA(String vehicle) {
+    return 'needs a $vehicle';
+  }
+
+  @override
+  String kMygigDeliveryNeedsAOr(String vehicles, String last) {
+    return 'needs a $vehicles or $last';
+  }
+
+  @override
+  String get kMygigDeliveryOr => ' or ';
+
+  @override
+  String kMygigDeliveryLineDelivery(String vehicle, String km) {
+    return 'Delivery · $vehicle · $km km';
+  }
+
+  @override
+  String kMygigDeliveryLineDeliveryDrops(
+    String vehicle,
+    String km,
+    String drops,
+  ) {
+    return 'Delivery · $vehicle · $km km · $drops drop-offs';
+  }
+
+  @override
+  String kMygigDeliveryLineSize(String size) {
+    return 'Size · $size';
+  }
+
+  @override
+  String kMygigDeliveryLineWeight(String freeKg, String kg) {
+    return 'Weight over $freeKg kg · $kg kg';
+  }
+
+  @override
+  String get kMygigDeliveryLineFragile => 'Fragile handling';
+
+  @override
+  String kMygigDeliveryLineExtraDrops(String count) {
+    return 'Extra drop-offs · $count';
+  }
+
+  @override
+  String get kMygigDeliveryLineCover => 'Cover';
+
+  @override
+  String kMygigDeliveryLineCoverAbove(String pct, String amount) {
+    return 'Cover · $pct% above $amount';
+  }
+
+  @override
+  String get kMygigDeliveryLineRounded => 'Rounded up';
+
+  @override
+  String get kMygigDeliveryChooseWhat => 'Choose what is being sent.';
+
+  @override
+  String get kMygigDeliveryTakePhoto => 'Take a photo of the item.';
+
+  @override
+  String get kMygigDeliveryNoProhibited =>
+      'The sender must confirm there are no prohibited items.';
+
+  @override
+  String get kMygigDeliverySenderPhone => 'Enter the sender’s phone.';
+
+  @override
+  String get kMygigDeliveryFinishSenderPhone =>
+      'Finish the sender’s phone number, or clear it.';
+
+  @override
+  String get kMygigDeliveryBlockedNumber => 'You blocked this number.';
+
+  @override
+  String get kMygigDeliveryNoRecipientPays =>
+      'You don’t take recipient pays (Delivery settings).';
+
+  @override
+  String get kMygigDeliveryRecipientPaysOff =>
+      'get.ride has switched off recipient pays.';
+
+  @override
+  String get kMygigDeliveryBusinessPays =>
+      'A business account pays the delivery itself.';
+
+  @override
+  String get kMygigDeliveryNoCod =>
+      'You don’t take cash on delivery (Delivery settings).';
+
+  @override
+  String get kMygigDeliveryCodOff =>
+      'get.ride has switched off cash on delivery here.';
+
+  @override
+  String get kMygigDeliveryWorkingOut => 'Working out the price…';
+
+  @override
+  String get kMygigDeliveryCodAmount =>
+      'Enter the amount to collect, or switch cash on delivery off.';
+
+  @override
+  String get kMygigDeliveryDepositPhone =>
+      'A sender without in-app payment pays a refundable deposit by link: enter their phone.';
+
+  @override
+  String get kMygigDeliveryChooseWay => 'Choose how the sender accepts.';
+
+  @override
+  String get kMygigDeliveryCheckSeal =>
+      'Check the item matches and write the seal code on it first.';
+
+  @override
+  String get kMygigDeliveryCollectFirst => 'Collect the payment first.';
+
+  @override
+  String get kMygigDeliveryHandoverPhoto => 'Take the hand-over photo.';
+
+  @override
+  String get kMygigDeliveryCodeOrPhoto =>
+      'Enter the delivery code, or hand it to someone else with a photo.';
+
+  @override
+  String get kMygigDeliveryEnterCode => 'Enter the delivery code.';
+
+  @override
+  String kMygigDeliveryNoType(String type) {
+    return 'You don’t take $type (Delivery settings).';
+  }
+
+  @override
+  String kMygigDeliveryCantCarry(String vehicle) {
+    return 'Your $vehicle can’t carry this size.';
+  }
+
+  @override
+  String kMygigDeliveryTooHeavy(String vehicle, String kg) {
+    return 'Too heavy for your $vehicle (up to $kg kg).';
+  }
+
+  @override
+  String kMygigDeliveryValueOver(String amount) {
+    return 'The declared value is over the $amount limit.';
+  }
+
+  @override
+  String get kMygigDeliverySenderNameNotRegistered =>
+      'Enter the sender’s name: this number isn’t registered.';
+
+  @override
+  String get kMygigDeliverySenderName => 'Enter the sender’s name.';
+
+  @override
+  String kMygigDeliveryChooseDrop(String n) {
+    return 'Choose drop-off$n.';
+  }
+
+  @override
+  String kMygigDeliveryRecipientPhone(String n) {
+    return 'Enter the recipient’s phone for drop-off$n.';
+  }
+
+  @override
+  String kMygigDeliveryBlockedDrop(String n) {
+    return 'You blocked the number for drop-off$n.';
+  }
+
+  @override
+  String kMygigDeliveryRecipientName(String n) {
+    return 'Enter the recipient’s name for drop-off$n.';
+  }
+
+  @override
+  String get kMygigDeliveryCodRegistered =>
+      'Cash on delivery needs a registered sender: the money goes to their GET.wallet. Nothing can be paid out to someone without the app.';
+
+  @override
+  String kMygigDeliveryCodMax(String amount) {
+    return 'Cash on delivery is up to $amount.';
+  }
+
+  @override
+  String kMygigDeliveryDeposit(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fee,
+  ) {
+    return 'No app account to charge later, so a refundable deposit of $total is paid by link when the sender accepts: return up to $ret, waiting up to $waitMin min $wait, and a $fee guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+  }
+
+  @override
+  String kMygigDeliveryDepositFare(
+    String total,
+    String ret,
+    String waitMin,
+    String wait,
+    String fare,
+    String fee,
+  ) {
+    return 'No app account to charge later, so a refundable deposit of $total is paid by link when the sender accepts: return up to $ret, waiting up to $waitMin min $wait, the delivery fare $fare in case the recipient doesn’t pay, and a $fee guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+  }
+
+  @override
+  String kMygigDeliveryFailed(String most) {
+    return 'Nobody there or refused: you pay $most at most.';
+  }
+
+  @override
+  String kMygigDeliveryFailedDeposit(String most, String deposit) {
+    return 'Nobody there or refused: you pay $most at most, from the $deposit deposit paid now and refunded when it’s delivered.';
+  }
+
+  @override
+  String kMygigDeliveryFailedInApp(String most, String payName) {
+    return 'Nobody there or refused: you pay $most at most, from $payName only if it happens.';
+  }
+
+  @override
+  String get kMygigDeliveryAskedRecipientThey =>
+      'If the recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.';
+
+  @override
+  String get kMygigDeliveryAskedRecipientYou =>
+      'If the recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.';
+
+  @override
+  String get kMygigDeliveryAskedARecipientThey =>
+      'If a recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.';
+
+  @override
+  String get kMygigDeliveryAskedARecipientYou =>
+      'If a recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.';
+
+  @override
+  String kMygigDeliveryAcceptPay(String amount) {
+    return 'Accept and pay $amount';
+  }
+
+  @override
+  String kMygigDeliveryAccept(String amount) {
+    return 'Accept · $amount';
+  }
+
+  @override
+  String get kMygigDeliveryCodeGiven => 'Delivery code given';
+
+  @override
+  String get kMygigDeliveryHandedRecipient =>
+      'Handed to the recipient, with a photo';
+
+  @override
+  String kMygigDeliveryHandedTo(String name) {
+    return 'Handed to $name, with a photo';
+  }
+
+  @override
+  String kMygigDeliveryReturnFee(String amount) {
+    return 'Return fee $amount';
+  }
+
+  @override
+  String kMygigDeliveryChargedTo(String payName) {
+    return 'Charged to $payName when it’s back';
+  }
+
+  @override
+  String get kMygigDeliveryFromReturnDeposit =>
+      'From the sender’s return deposit';
+
+  @override
+  String kMygigDeliveryPays(String name, String amount) {
+    return '$name pays $amount';
+  }
+
+  @override
+  String get kMygigDeliveryPaidAcknowledged => 'Paid and acknowledged';
+
+  @override
+  String get kMygigDeliveryWaitingAcceptPay =>
+      'Waiting for them to accept and pay';
+
+  @override
+  String kMygigDeliveryPaysByLink(String name, String amount) {
+    return '$name pays $amount by link';
+  }
+
+  @override
+  String get kMygigDeliveryPaidOnLink => 'Paid on the link';
+
+  @override
+  String get kMygigDeliveryWaitingPayment => 'Waiting for the payment';
+
+  @override
+  String kMygigDeliveryPaysInCash(String name, String amount) {
+    return '$name pays $amount in cash';
+  }
+
+  @override
+  String get kMygigDeliveryYouConfirmed => 'You confirmed it';
+
+  @override
+  String get kMygigDeliveryConfirmWhenHave => 'Confirm when you have it';
+
+  @override
+  String kMygigDeliveryConfirmedOnLink(String name) {
+    return '$name confirmed it on the link';
+  }
+
+  @override
+  String kMygigDeliveryWaitingConfirmLink(String name) {
+    return 'waiting for $name to confirm on the link';
+  }
+
+  @override
+  String get kMygigDeliveryPhotoNow => 'Photo of the item now';
+
+  @override
+  String get kMygigDeliverySavedWithReturn => 'Saved with the return';
+
+  @override
+  String get kMygigDeliveryShowsCondition =>
+      'Shows its condition before it goes back';
+
+  @override
+  String kMygigDeliveryAcknowledges(String name) {
+    return '$name acknowledges';
+  }
+
+  @override
+  String get kMygigDeliveryKnowsComing =>
+      'They know it’s coming and have the return code';
+
+  @override
+  String get kMygigDeliveryAskedInApp => 'Asked in their app';
+
+  @override
+  String get kMygigDeliveryAskedOnLink => 'Asked on a WhatsApp / SMS link';
+
+  @override
+  String get kMygigDeliveryTakePhotoFirst => 'Take a photo of the item first.';
+
+  @override
+  String kMygigDeliveryTakePhotosFirst(String count) {
+    return 'Take $count photos of the item first.';
+  }
+
+  @override
+  String kMygigDeliverySenderPaysLinkFirst(String amount) {
+    return 'The sender pays $amount by link first.';
+  }
+
+  @override
+  String kMygigDeliveryCollectCashFirst(String amount) {
+    return 'Collect $amount in cash from the sender first.';
+  }
+
+  @override
+  String kMygigDeliveryWaitRecipient(String min, String name) {
+    return 'Waiting after $min min: added to what $name pays.';
+  }
+
+  @override
+  String kMygigDeliveryWaitInApp(String min, String payName) {
+    return 'Waiting after $min min: charged to $payName.';
+  }
+
+  @override
+  String kMygigDeliveryWaitDeposit(String min) {
+    return 'Waiting after $min min: paid from the sender’s deposit. When that is used up, start a return: you’re never left waiting unpaid.';
+  }
+
+  @override
+  String kMygigDeliveryWaitDepositLeft(String min, String left) {
+    return 'Waiting after $min min: paid from the sender’s deposit ($left left). When that is used up, start a return: you’re never left waiting unpaid.';
+  }
+
+  @override
+  String get kPartnerRemoteActionGoOnline => 'Support asked you to go online';
+
+  @override
+  String get kPartnerRemoteActionGoOffline => 'Support asked you to go offline';
+
+  @override
+  String get kPartnerRemoteActionUseVehicle =>
+      'Support asked you to use a vehicle';
+
+  @override
+  String get kPartnerRemoteActionHandBack =>
+      'Support asked you to hand back your vehicle';
+
+  @override
+  String get kPartnerStatusActive => 'Active';
+
+  @override
+  String get kPartnerStatusBlockedTitle => 'Account blocked';
+
+  @override
+  String get kPartnerStatusBlockedMessage =>
+      'Your partner account has been blocked, so you cannot take jobs. Contact support if you think this is a mistake.';
+
+  @override
+  String get kPartnerStatusRejectedTitle => 'Application not approved';
+
+  @override
+  String get kPartnerStatusRejectedMessage =>
+      'An admin could not approve your application. Fix what they pointed out, then send it back for review.';
+
+  @override
+  String get kPartnerStatusChangesTitle => 'Changes needed';
+
+  @override
+  String get kPartnerStatusChangesMessage =>
+      'An admin checked your application. Tap a line marked below to see why and fix it.';
+
+  @override
+  String get kPartnerStatusIncompleteTitle => 'Finish your partner application';
+
+  @override
+  String get kPartnerStatusIncompleteMessage =>
+      'A few steps are still missing before an admin can review your account.';
+
+  @override
+  String get kPartnerStatusDocsTitle => 'Documents needed';
+
+  @override
+  String get kPartnerStatusDocsMessage =>
+      'An admin needs some of your documents updated before approving your account. Check your documents and upload any that are rejected or expired.';
+
+  @override
+  String get kPartnerStatusWaitingTitle => 'Waiting for approval';
+
+  @override
+  String get kPartnerStatusWaitingMessage =>
+      'Your application is with an admin for review. You can take jobs here once your account is approved.';
+
+  @override
+  String get kPartnerStatusResubmittedMessage =>
+      'You sent your application back for review. You can take jobs here once an admin approves it.';
+
+  @override
+  String get kPermissionAskLocationOffPhone => 'Location is off on this phone';
+
+  @override
+  String get kPermissionAskLocationOffTitle =>
+      'Location is turned off for GET.ride';
+
+  @override
+  String get kPermissionAskNotificationsOffTitle =>
+      'Notifications are turned off for GET.ride';
+
+  @override
+  String get kPermissionAskServiceOff =>
+      'Your phone\'s Location is switched off, so GET.ride can\'t find your pickup. Open Location settings and turn it on.';
+
+  @override
+  String get kPermissionAskWebLocation =>
+      'Your browser is blocking location for this site. Tap the lock icon next to the address, set Location to Allow, then reload the page.';
+
+  @override
+  String get kPermissionAskWebNotifications =>
+      'Your browser is blocking notifications for this site. Tap the lock icon next to the address, set Notifications to Allow, then reload the page.';
+
+  @override
+  String get kPermissionAskLocationIos =>
+      'Location is turned off for GET.ride. Open Settings > Location and choose While Using the App.';
+
+  @override
+  String get kPermissionAskLocationAndroid =>
+      'Location is turned off for GET.ride. Open Settings > Permissions > Location and choose Allow while using the app.';
+
+  @override
+  String get kPermissionAskNotificationsIos =>
+      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on Allow Notifications.';
+
+  @override
+  String get kPermissionAskNotificationsAndroid =>
+      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on All GET.ride notifications.';
+
+  @override
+  String get kPermissionAskHintWeb =>
+      'Blocked by your browser: use the lock icon next to the address.';
+
+  @override
+  String get kPermissionAskHintLocation =>
+      'Refused before, so your phone won\'t ask again. Allow it in Settings.';
+
+  @override
+  String get kPermissionAskHintNotifications =>
+      'Refused before, so your phone won\'t ask again. Turn them on in Settings.';
+
+  @override
+  String get kPickupSlotsToday => 'Today';
+
+  @override
+  String get kPrintersNameTooLong => 'Name must be 60 characters or fewer.';
+
+  @override
+  String get kPrintersEnterIp => 'Enter the printer\'s IP address.';
+
+  @override
+  String get kPrintersValidHost => 'Enter a valid IP address or hostname.';
+
+  @override
+  String get kPrintersPort =>
+      'Port must be a whole number between 1 and 65535.';
+
+  @override
+  String get kPrintersPickScan => 'Pick the printer from the scan.';
+
+  @override
+  String get kPrintersPickPaired => 'Pick the printer from the paired devices.';
+
+  @override
+  String get kPrintersIsReader =>
+      'That device is your OBD-II reader, not a printer. Pick the printer instead.';
+
+  @override
+  String get kPrintersBrowser =>
+      'A browser cannot print to a receipt printer. Use the phone app.';
+
+  @override
+  String get kPrintersIphoneClassic =>
+      'An iPhone only talks to classic Bluetooth printers that are Apple MFi certified. Use a Bluetooth LE or Wi-Fi printer.';
+
+  @override
+  String get kPrintersClassicAndroidOnly =>
+      'Classic Bluetooth printers work from the Android phone app. Use a Bluetooth LE or Wi-Fi printer here.';
+
+  @override
+  String kPrintersNotSupported(String label) {
+    return '$label printers are not supported.';
+  }
+
+  @override
+  String get kPrintersNotBonded =>
+      'Pair the printer in Android Bluetooth settings first, then pick it again here.';
+
+  @override
+  String get kPrintersBluetoothOff => 'Bluetooth is off. Turn it on to print.';
+
+  @override
+  String get kPrintersPermission =>
+      'GET.ride is not allowed to use Bluetooth. Allow \"Nearby devices\" in the phone\'s settings for this app.';
+
+  @override
+  String get kPrintersNoBluetooth => 'This phone has no Bluetooth.';
+
+  @override
+  String kPrintersOutOfRange(String name) {
+    return '$name is off or out of range. Switch it on, keep it close to this phone and make sure no other phone is connected to it.';
+  }
+
+  @override
+  String kPrintersDropped(String name) {
+    return 'The connection to $name dropped while printing. Check the printer and try again.';
+  }
+
+  @override
+  String kPrintersCouldNotPrint(String name) {
+    return 'Could not print to $name.';
+  }
+
+  @override
+  String kPrintersCouldNotPrintWhy(String name, String message) {
+    return 'Could not print to $name: $message.';
+  }
+
+  @override
+  String get kServerTimeoutMessage =>
+      'The server is taking too long to answer. Please try again.';
+
+  @override
+  String get kServerTimeoutUnconfirmed =>
+      'The server didn\'t confirm this in time. It may still have gone through, so check your wallet history before trying again.';
+
+  @override
+  String get kRideShareLooking => 'Looking for a driver';
+
+  @override
+  String get kRideShareDriverOnWay => 'The driver is on the way to the pickup';
+
+  @override
+  String kRideShareNamedDriverOnWay(String driver) {
+    return '$driver is on the way to the pickup';
+  }
+
+  @override
+  String get kRideShareDriverArrived => 'The driver has arrived at the pickup';
+
+  @override
+  String kRideShareNamedDriverArrived(String driver) {
+    return '$driver has arrived at the pickup';
+  }
+
+  @override
+  String kRideShareOnTrip(String passenger, String drop) {
+    return '$passenger is on the way to $drop';
+  }
+
+  @override
+  String kRideShareArrived(String passenger, String drop) {
+    return '$passenger arrived at $drop';
+  }
+
+  @override
+  String get kRideShareCancelled => 'This ride was cancelled';
+
+  @override
+  String get kRideShareExpired => 'No driver was found for this ride';
+
+  @override
+  String get kAccountRepositoryNotSignedIn => 'Not signed in';
+
+  @override
+  String get kAccountRepositorySendPhotoVideo => 'Send a photo or a video.';
+
+  @override
+  String get kAccountRepositoryNothingRecorded => 'Nothing was recorded.';
+
+  @override
+  String kVehicleScanSupported(String base) {
+    return 'Supported parameters $base';
+  }
+
+  @override
+  String get kVehicleScanReading => 'Reading parameters';
+
+  @override
+  String get kVehicleScanMonitors => 'Readiness monitors';
+
+  @override
+  String get kVehicleScanIdentity => 'Vehicle identity';
 }

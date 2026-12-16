@@ -21682,5 +21682,1487 @@
   },
   "familyChildPassenger": "Child passenger",
   "familyWrongCodeLockedWait": "Wrong code too many times: the parent gets a call and the ride waits for a new code.",
-  "familyCheckCode": "Check code"
+  "familyCheckCode": "Check code",
+  "kAiPortraitFaceMessage": "Your face stays as it is in your verified photo. Ask about the clothes, background or framing instead.",
+  "kAiPortraitCommentTooLong": "Keep your comment under {max} characters.",
+  "@kAiPortraitCommentTooLong": {
+    "description": "Shown under the comment box when asking for a new AI profile picture. max: The longest comment allowed, a number (200).",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kAiPortraitBeingMadeHere": "Your new picture is being made. It shows here when it is ready.",
+  "kAiPortraitFaceChanged": "The new picture didn't keep your face as it is, so your picture stays the same.",
+  "kAiPortraitFailed": "The new picture couldn't be made. Try again later.",
+  "kAiPortraitAskAgainWhen": "You can ask for a new picture again {when}.",
+  "@kAiPortraitAskAgainWhen": {
+    "description": "Under the AI profile picture. when: When, e.g. \"in 5 hours\", \"in a minute\" (kAiPortraitIn… texts).",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "kAiPortraitInHour": "in {count} hour",
+  "@kAiPortraitInHour": {
+    "description": "Fills \"when\" in kAiPortraitAskAgainWhen / kAiPortraitWaitTryAgain; count is 1. count: 1",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kAiPortraitInHours": "in {count} hours",
+  "@kAiPortraitInHours": {
+    "description": "Fills \"when\" in kAiPortraitAskAgainWhen / kAiPortraitWaitTryAgain. count: Number of hours (2 or more).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kAiPortraitInAMinute": "in a minute",
+  "@kAiPortraitInAMinute": {
+    "description": "Fills \"when\" in kAiPortraitAskAgainWhen / kAiPortraitWaitTryAgain."
+  },
+  "kAiPortraitInMinutes": "in {count} minutes",
+  "@kAiPortraitInMinutes": {
+    "description": "Fills \"when\" in kAiPortraitAskAgainWhen / kAiPortraitWaitTryAgain. count: Number of minutes (2 or more).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kAiPortraitOncePerDay": "You can ask for a new picture once every 24 hours.",
+  "kAiPortraitWaitTryAgain": "You can ask for a new picture once every 24 hours. Try again {when}.",
+  "@kAiPortraitWaitTryAgain": {
+    "description": "Popup when asking for a new AI picture too soon. when: When, e.g. \"in 5 hours\" (kAiPortraitIn… texts).",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "kAiPortraitBusy": "Your new picture is being made. It shows on your profile when it is ready.",
+  "kAiPortraitNotReady": "Your picture is made once your identity check is approved.",
+  "kAiPortraitOff": "New pictures are not available right now.",
+  "kCityToCitySeatsParcelSmall": "Small",
+  "@kCityToCitySeatsParcelSmall": {
+    "description": "Parcel size (City to City seat trips)."
+  },
+  "kCityToCitySeatsParcelMedium": "Medium",
+  "@kCityToCitySeatsParcelMedium": {
+    "description": "Parcel size (City to City seat trips)."
+  },
+  "kCityToCitySeatsParcelLarge": "Large",
+  "@kCityToCitySeatsParcelLarge": {
+    "description": "Parcel size (City to City seat trips)."
+  },
+  "kCityToCitySeatsParcelSmallHint": "Fits on a lap: an envelope or a shoebox",
+  "@kCityToCitySeatsParcelSmallHint": {
+    "description": "Under the Small parcel size."
+  },
+  "kCityToCitySeatsParcelMediumHint": "A cabin bag",
+  "@kCityToCitySeatsParcelMediumHint": {
+    "description": "Under the Medium parcel size."
+  },
+  "kCityToCitySeatsParcelLargeHint": "A suitcase",
+  "@kCityToCitySeatsParcelLargeHint": {
+    "description": "Under the Large parcel size."
+  },
+  "kCityToCitySeatsMinutes": "{minutes} min",
+  "@kCityToCitySeatsMinutes": {
+    "description": "A duration, e.g. \"45 min\". minutes: Number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsHours": "{hours} h",
+  "@kCityToCitySeatsHours": {
+    "description": "A duration, e.g. \"2 h\". hours: Number of hours.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsHoursMinutes": "{hours} h {minutes} min",
+  "@kCityToCitySeatsHoursMinutes": {
+    "description": "A duration, e.g. \"1 h 30 min\". hours: Number of hours.; minutes: Number of minutes.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsFixedPrice": "This route has a fixed seat price.",
+  "kCityToCitySeatsAtLeast": "A seat is at least {amount}.",
+  "@kCityToCitySeatsAtLeast": {
+    "description": "Driver posting a seat trip. amount: Money, e.g. \"RM 35\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsAtMost": "A seat is at most {amount}.",
+  "@kCityToCitySeatsAtMost": {
+    "description": "Driver posting a seat trip. amount: Money, e.g. \"RM 56\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsHintFixed": "Fixed by GET.ride for this route",
+  "@kCityToCitySeatsHintFixed": {
+    "description": "Under the seat price on the driver's post-trip screen."
+  },
+  "kCityToCitySeatsHintFree": "Any price; riders see it before booking",
+  "@kCityToCitySeatsHintFree": {
+    "description": "Under the seat price on the driver's post-trip screen."
+  },
+  "kCityToCitySeatsHintRange": "Allowed {low} to {high} a seat (admin's range)",
+  "@kCityToCitySeatsHintRange": {
+    "description": "Under the seat price on the driver's post-trip screen. low: Lowest price with currency, e.g. \"RM 35\".; high: Highest price without currency, e.g. \"56\".",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsDoorLine": "Door pickup within {km} km (+ {perKm} a km)",
+  "@kCityToCitySeatsDoorLine": {
+    "description": "Tick box on the driver's post-trip screen. km: Distance, e.g. \"5\".; perKm: Money per km, e.g. \"RM 1\".",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "perKm": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsOnce": "Once",
+  "@kCityToCitySeatsOnce": {
+    "description": "How a seat trip repeats: not at all."
+  },
+  "kCityToCitySeatsEveryDay": "Every day",
+  "@kCityToCitySeatsEveryDay": {
+    "description": "How a seat trip repeats."
+  },
+  "kCityToCitySeatsWeekdays": "Weekdays",
+  "@kCityToCitySeatsWeekdays": {
+    "description": "How a seat trip repeats."
+  },
+  "kCityToCitySeatsEveryWeek": "Every week",
+  "@kCityToCitySeatsEveryWeek": {
+    "description": "How a seat trip repeats."
+  },
+  "kCityToCitySeatsRepeatEveryDay": "Repeat every day",
+  "kCityToCitySeatsRepeatWeekdays": "Repeat on weekdays",
+  "kCityToCitySeatsRepeatEveryWeekday": "Repeat every {weekday}",
+  "@kCityToCitySeatsRepeatEveryWeekday": {
+    "description": "Tick box on the driver's post-trip screen. weekday: Day of the week, e.g. \"Saturday\".",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsEveryWeekday": "Every {weekday}",
+  "@kCityToCitySeatsEveryWeekday": {
+    "description": "Tag on a repeating seat trip in the rider's search list. weekday: Day of the week, e.g. \"Saturday\".",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsOnlyApproved": "Only approved drivers can post a trip.",
+  "kCityToCitySeatsNotOffered": "Per-seat trips aren't offered from here yet.",
+  "kCityToCitySeatsCantTakeRoute": "You can't take this route yet.",
+  "kCityToCitySeatsEarnLine": "{seats} x {price} = {total}",
+  "@kCityToCitySeatsEarnLine": {
+    "description": "Driver's post-trip screen: \"If every seat is booked\". seats: Number of seats.; price: Seat price, e.g. \"RM 45\".; total: Total, e.g. \"RM 135\".",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsCommissionOff": "City to City commission comes off what riders pay.",
+  "kCityToCitySeatsYouKeep": "You keep {amount} after the {pct}% City to City commission.",
+  "@kCityToCitySeatsYouKeep": {
+    "description": "Driver's post-trip screen. amount: Money, e.g. \"RM 118.80\".; pct: Commission percent, e.g. \"12\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsPostOne": "Post trip with {seats} seat",
+  "@kCityToCitySeatsPostOne": {
+    "description": "Button; seats is 1. seats: 1",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsPostMany": "Post trip with {seats} seats",
+  "@kCityToCitySeatsPostMany": {
+    "description": "Button. seats: Number of seats.",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsPostTrips": "{button} ({trips} trips)",
+  "@kCityToCitySeatsPostTrips": {
+    "description": "Button for a repeating trip, e.g. \"Post trip with 3 seats (4 trips)\". button: kCityToCitySeatsPostOne/PostMany text.; trips: Number of trips (2 or more).",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      },
+      "trips": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsStatusPosted": "Posted",
+  "@kCityToCitySeatsStatusPosted": {
+    "description": "Status of a seat trip the driver posted."
+  },
+  "kCityToCitySeatsStatusOnTrip": "On the trip",
+  "@kCityToCitySeatsStatusOnTrip": {
+    "description": "Status of a seat trip the driver posted."
+  },
+  "kCityToCitySeatsStatusDone": "Done",
+  "@kCityToCitySeatsStatusDone": {
+    "description": "Status of a seat trip the driver posted."
+  },
+  "kCityToCitySeatsStatusCancelled": "Cancelled",
+  "@kCityToCitySeatsStatusCancelled": {
+    "description": "Status of a seat trip the driver posted."
+  },
+  "kCityToCitySeatsRoute": "{from} to {to}",
+  "@kCityToCitySeatsRoute": {
+    "description": "A seat trip's route, e.g. \"Kuala Lumpur to Ipoh\". from: Start city.; to: End city.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsSizeParcel": "{size} parcel",
+  "@kCityToCitySeatsSizeParcel": {
+    "description": "On a driver's booking row, e.g. \"small parcel\". size: Parcel size in lower case (kCityToCitySeatsParcel…).",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsSeatsOne": "{count} seat",
+  "@kCityToCitySeatsSeatsOne": {
+    "description": "e.g. \"1 seat\"; count is 1. count: 1",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsSeatsMany": "{count} seats",
+  "@kCityToCitySeatsSeatsMany": {
+    "description": "e.g. \"2 seats\". count: Number of seats.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsDoorPickup": "{clock}Door: {place}",
+  "@kCityToCitySeatsDoorPickup": {
+    "description": "A booking's pickup line. clock is \"8:15 \" (with a space) or empty. clock: Time with a trailing space, or empty.; place: Pickup address.",
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsDoorPickupKm": "{clock}Door: {place}, {km} km off",
+  "@kCityToCitySeatsDoorPickupKm": {
+    "description": "A booking's pickup line. clock is \"8:15 \" (with a space) or empty. clock: Time with a trailing space, or empty.; place: Pickup address.; km: Distance off the route, e.g. \"2.4\".",
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsPayCash": "{amount}, cash",
+  "@kCityToCitySeatsPayCash": {
+    "description": "How a seat booking is paid, on the driver's trip. amount: Fare, e.g. \"RM 45\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsPayPaidInApp": "{amount}, paid in app",
+  "@kCityToCitySeatsPayPaidInApp": {
+    "description": "How a seat booking is paid, on the driver's trip. amount: Fare, e.g. \"RM 45\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsPayRefunded": "{amount}, refunded",
+  "@kCityToCitySeatsPayRefunded": {
+    "description": "How a seat booking is paid, on the driver's trip. amount: Fare, e.g. \"RM 45\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsPayAfterTrip": "{amount}, in app after the trip",
+  "@kCityToCitySeatsPayAfterTrip": {
+    "description": "How a seat booking is paid, on the driver's trip. amount: Fare, e.g. \"RM 45\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsNameEach": "Name each passenger, one a seat.",
+  "kCityToCitySeatsTagWomenOnly": "Women only",
+  "@kCityToCitySeatsTagWomenOnly": {
+    "description": "Tag on a seat trip in the rider's search list."
+  },
+  "kCityToCitySeatsTagInstant": "Instant",
+  "@kCityToCitySeatsTagInstant": {
+    "description": "Tag on a seat trip in the rider's search list."
+  },
+  "kCityToCitySeatsTagDriverApproves": "Driver approves",
+  "@kCityToCitySeatsTagDriverApproves": {
+    "description": "Tag on a seat trip in the rider's search list."
+  },
+  "kCityToCitySeatsTagDoorPickup": "Door pickup",
+  "@kCityToCitySeatsTagDoorPickup": {
+    "description": "Tag on a seat trip in the rider's search list."
+  },
+  "kCityToCitySeatsTagTakesParcels": "Takes parcels",
+  "@kCityToCitySeatsTagTakesParcels": {
+    "description": "Tag on a seat trip in the rider's search list."
+  },
+  "kCityToCitySeatsFull": "full",
+  "@kCityToCitySeatsFull": {
+    "description": "A seat trip with no seats left, in \"Hafiz R. 4.9 · Honda City · full\"."
+  },
+  "kCityToCitySeatsLeftOne": "{count} seat left",
+  "@kCityToCitySeatsLeftOne": {
+    "description": "count is 1. count: 1",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsLeftMany": "{count} seats left",
+  "@kCityToCitySeatsLeftMany": {
+    "description": "Seats left on a trip. count: Number of seats.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsJoinInstant": "Instant: booked when you tap",
+  "kCityToCitySeatsJoinApproveOne": "The driver approves: you hear back within {hours} hour",
+  "@kCityToCitySeatsJoinApproveOne": {
+    "description": "hours is 1. hours: 1",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsJoinApproveMany": "The driver approves: you hear back within {hours} hours",
+  "@kCityToCitySeatsJoinApproveMany": {
+    "description": "Rider booking a seat. hours: Number of hours.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsSendParcel": "Send parcel · {total}",
+  "@kCityToCitySeatsSendParcel": {
+    "description": "Button. total: Money, e.g. \"RM 15\".",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsRequestParcel": "Request parcel space · {total}",
+  "@kCityToCitySeatsRequestParcel": {
+    "description": "Button. total: Money, e.g. \"RM 15\".",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsBookOne": "Book {seats} seat · {total}",
+  "@kCityToCitySeatsBookOne": {
+    "description": "Button; seats is 1. seats: 1; total: Money, e.g. \"RM 45\".",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsBookMany": "Book {seats} seats · {total}",
+  "@kCityToCitySeatsBookMany": {
+    "description": "Button. seats: Number of seats.; total: Money, e.g. \"RM 92.40\".",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsRequestOne": "Request {seats} seat · {total}",
+  "@kCityToCitySeatsRequestOne": {
+    "description": "Button; seats is 1. seats: 1; total: Money, e.g. \"RM 45\".",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsRequestMany": "Request {seats} seats · {total}",
+  "@kCityToCitySeatsRequestMany": {
+    "description": "Button. seats: Number of seats.; total: Money, e.g. \"RM 92.40\".",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kCityToCitySeatsWholeCar": "whole car",
+  "@kCityToCitySeatsWholeCar": {
+    "description": "What a City to City booking is, on the rider's My trips row."
+  },
+  "kCityToCitySeatsParcel": "parcel",
+  "@kCityToCitySeatsParcel": {
+    "description": "What a City to City booking is, on the rider's My trips row."
+  },
+  "kCityToCitySeatsFareBack": "The fare held came back to you.",
+  "kCityToCitySeatsDeclined": "The driver declined this request.",
+  "kCityToCitySeatsExpired": "The driver didn't answer in time.",
+  "kCityToCitySeatsDriverCancelled": "The driver cancelled this trip.",
+  "kCityToCitySeatsDoorNote": "Door pickup · {km} km off route · + {extra}",
+  "@kCityToCitySeatsDoorNote": {
+    "description": "Rider booking a seat with door pickup. km: Distance, e.g. \"2.4\".; extra: Money, e.g. \"RM 2.40\".",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocAuthenticityIdDocument": "ID document",
+  "@kDocAuthenticityIdDocument": {
+    "description": "A document's name in the list of documents to upload again."
+  },
+  "kDocAuthenticityDriverPermit": "Driver permit",
+  "@kDocAuthenticityDriverPermit": {
+    "description": "A document's name in the list of documents to upload again."
+  },
+  "kDocAuthenticityCompanyRegistration": "Company registration (SSM)",
+  "@kDocAuthenticityCompanyRegistration": {
+    "description": "A document's name in the list of documents to upload again."
+  },
+  "kDocAuthenticityVehicleGrant": "Vehicle grant (VOC)",
+  "@kDocAuthenticityVehicleGrant": {
+    "description": "A document's name in the list of documents to upload again."
+  },
+  "kDocAuthenticityAuthorisationLetter": "Authorisation letter",
+  "@kDocAuthenticityAuthorisationLetter": {
+    "description": "A document's name in the list of documents to upload again."
+  },
+  "kDocAuthenticityHireAgreement": "Hire agreement",
+  "@kDocAuthenticityHireAgreement": {
+    "description": "A document's name in the list of documents to upload again."
+  },
+  "kDocAuthenticityVehiclePhoto": "Vehicle photo",
+  "@kDocAuthenticityVehiclePhoto": {
+    "description": "A document's name in the list of documents to upload again."
+  },
+  "kDocAuthenticityDocument": "Document",
+  "@kDocAuthenticityDocument": {
+    "description": "A document's name in the list of documents to upload again."
+  },
+  "kDocDetectPointCamera": "Point the camera at the whole page",
+  "@kDocDetectPointCamera": {
+    "description": "Hint on the document camera."
+  },
+  "kDocDetectMoveCloser": "Move closer",
+  "@kDocDetectMoveCloser": {
+    "description": "Hint on the document camera."
+  },
+  "kDocDetectMoveBack": "Move back so the whole page fits in the frame",
+  "@kDocDetectMoveBack": {
+    "description": "Hint on the document camera."
+  },
+  "kDocDetectKeepMiddle": "Keep the page in the middle of the frame",
+  "@kDocDetectKeepMiddle": {
+    "description": "Hint on the document camera."
+  },
+  "kDocDetectHoldSteady": "Hold steady",
+  "@kDocDetectHoldSteady": {
+    "description": "Hint on the document camera."
+  },
+  "kDocDetectPageFound": "Page found. Take the photo",
+  "@kDocDetectPageFound": {
+    "description": "Hint on the document camera."
+  },
+  "kDocumentTextPassport": "Passport",
+  "@kDocumentTextPassport": {
+    "description": "ID type a driver registers with."
+  },
+  "kDocumentTextLicence": "Licence",
+  "@kDocumentTextLicence": {
+    "description": "ID type a driver registers with (a driving licence)."
+  },
+  "kDocumentTextMykadHint": "Malaysian citizens.",
+  "@kDocumentTextMykadHint": {
+    "description": "Who uses MyKad, under the ID type."
+  },
+  "kDocumentTextMyprHint": "Permanent residents (red card).",
+  "@kDocumentTextMyprHint": {
+    "description": "Who uses MyPR, under the ID type."
+  },
+  "kDocumentTextPassportHint": "Everyone else.",
+  "@kDocumentTextPassportHint": {
+    "description": "Who uses a passport, under the ID type."
+  },
+  "kDocumentTextLicenceHint": "A driving licence with your photo.",
+  "@kDocumentTextLicenceHint": {
+    "description": "Under the Licence ID type."
+  },
+  "kDocumentTextPhotoPage": "Photo page",
+  "@kDocumentTextPhotoPage": {
+    "description": "Passport photo to upload: the photo page."
+  },
+  "kDocumentTextVisaPass": "Visa / work pass",
+  "@kDocumentTextVisaPass": {
+    "description": "Passport photo to upload: the visa or work pass."
+  },
+  "kDocumentTextFront": "Front",
+  "@kDocumentTextFront": {
+    "description": "ID photo to upload: the front."
+  },
+  "kDocumentTextBack": "Back",
+  "@kDocumentTextBack": {
+    "description": "ID photo to upload: the back."
+  },
+  "kDocumentTextDriverSt": "{n}st driver",
+  "@kDocumentTextDriverSt": {
+    "description": "A driver's place on a shared taxi permit, e.g. \"1st driver\" (n ends in 1 (1, 21…)). n: The position, a number.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocumentTextDriverNd": "{n}nd driver",
+  "@kDocumentTextDriverNd": {
+    "description": "A driver's place on a shared taxi permit, e.g. \"1st driver\" (n ends in 2). n: The position, a number.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocumentTextDriverRd": "{n}rd driver",
+  "@kDocumentTextDriverRd": {
+    "description": "A driver's place on a shared taxi permit, e.g. \"1st driver\" (n ends in 3). n: The position, a number.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocumentTextDriverTh": "{n}th driver",
+  "@kDocumentTextDriverTh": {
+    "description": "A driver's place on a shared taxi permit, e.g. \"1st driver\" (other numbers). n: The position, a number.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kImageShareSavedDownloads": "Image saved to your downloads",
+  "kImageShareSaved": "Image saved",
+  "kImageShareSavedTo": "Image saved to {path}",
+  "@kImageShareSavedTo": {
+    "description": "After saving an image. path: Where the file was saved (a file path).",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "kImageShareFailed": "Couldn't save the image. Try Share instead.",
+  "kMyRideOnline": "Online",
+  "@kMyRideOnline": {
+    "description": "When a favourite driver was last seen taking rides (My Ride)."
+  },
+  "kMyRideSeenLastHour": "Seen in the last hour",
+  "@kMyRideSeenLastHour": {
+    "description": "When a favourite driver was last seen taking rides (My Ride)."
+  },
+  "kMyRideSeenToday": "Seen today",
+  "@kMyRideSeenToday": {
+    "description": "When a favourite driver was last seen taking rides (My Ride)."
+  },
+  "kMyRideAway": "Away",
+  "@kMyRideAway": {
+    "description": "When a favourite driver was last seen taking rides (My Ride)."
+  },
+  "kMyRideInvalidCode": "That doesn't look like a My Ride code. Codes are 8 letters and numbers.",
+  "kMyRideNotFound": "No driver has that code. Check it with your driver.",
+  "kMyRideOwnCode": "That's your own code.",
+  "kMyRideUnavailable": "This driver can't be added right now.",
+  "kMyRideRateLimited": "Too many codes tried. Please wait a while and try again.",
+  "kMyRideNoProfile": "Finish setting up your account first.",
+  "kMyRideExpiredCode": "This GET.me code has expired. Ask the driver for their current code.",
+  "kMyRideWrongCode": "That isn't a driver's GET.me code.",
+  "kMyRideAddFailed": "Couldn't add the driver. Please try again.",
+  "kMyRideLimitReached": "You have {max} favourite drivers already. Remove one to add another.",
+  "@kMyRideLimitReached": {
+    "description": "Adding a favourite driver (My Ride). max: The most favourite drivers allowed, a number.",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliverySmall": "Small",
+  "@kMygigDeliverySmall": {
+    "description": "myGiG delivery parcel size."
+  },
+  "kMygigDeliveryMedium": "Medium",
+  "@kMygigDeliveryMedium": {
+    "description": "myGiG delivery parcel size."
+  },
+  "kMygigDeliveryLarge": "Large",
+  "@kMygigDeliveryLarge": {
+    "description": "myGiG delivery parcel size."
+  },
+  "kMygigDeliveryBulky": "Bulky",
+  "@kMygigDeliveryBulky": {
+    "description": "myGiG delivery parcel size."
+  },
+  "kMygigDeliverySmallHint": "Envelope or small box, up to 5 kg",
+  "@kMygigDeliverySmallHint": {
+    "description": "Under the Small parcel size."
+  },
+  "kMygigDeliveryMediumHint": "Shoebox, up to 10 kg",
+  "@kMygigDeliveryMediumHint": {
+    "description": "Under the Medium parcel size."
+  },
+  "kMygigDeliveryLargeHint": "Carton, up to 30 kg",
+  "@kMygigDeliveryLargeHint": {
+    "description": "Under the Large parcel size."
+  },
+  "kMygigDeliveryBulkyHint": "Furniture, appliances, up to 300 kg",
+  "@kMygigDeliveryBulkyHint": {
+    "description": "Under the Bulky parcel size."
+  },
+  "kMygigDeliveryMotorbike": "Motorbike",
+  "@kMygigDeliveryMotorbike": {
+    "description": "A driver's vehicle for myGiG deliveries."
+  },
+  "kMygigDeliveryCar": "Car",
+  "@kMygigDeliveryCar": {
+    "description": "A driver's vehicle for myGiG deliveries."
+  },
+  "kMygigDeliveryVan": "Van",
+  "@kMygigDeliveryVan": {
+    "description": "A driver's vehicle for myGiG deliveries."
+  },
+  "kMygigDeliveryNotOffered": "not offered",
+  "@kMygigDeliveryNotOffered": {
+    "description": "After a parcel size's hint when no vehicle may carry it: \"Shoebox, up to 10 kg · not offered\"."
+  },
+  "kMygigDeliveryNeedsA": "needs a {vehicle}",
+  "@kMygigDeliveryNeedsA": {
+    "description": "After a parcel size's hint: \"· needs a van\". vehicle: Vehicle name in lower case (kMygigDeliveryCar…).",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryNeedsAOr": "needs a {vehicles} or {last}",
+  "@kMygigDeliveryNeedsAOr": {
+    "description": "After a parcel size's hint: \"· needs a car or van\". vehicles: Vehicle names in lower case, joined with kMygigDeliveryOr.; last: The last vehicle name in lower case.",
+    "placeholders": {
+      "vehicles": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryOr": " or ",
+  "@kMygigDeliveryOr": {
+    "description": "Joins vehicle names in kMygigDeliveryNeedsAOr (keep the spaces)."
+  },
+  "kMygigDeliveryLineDelivery": "Delivery · {vehicle} · {km} km",
+  "@kMygigDeliveryLineDelivery": {
+    "description": "A line of a delivery's price. vehicle: Vehicle name, e.g. \"Car\".; km: Distance, e.g. \"4.2\".",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryLineDeliveryDrops": "Delivery · {vehicle} · {km} km · {drops} drop-offs",
+  "@kMygigDeliveryLineDeliveryDrops": {
+    "description": "A line of a delivery's price. vehicle: Vehicle name, e.g. \"Car\".; km: Distance, e.g. \"4.2\".; drops: Number of drop-offs (2 or more).",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "drops": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryLineSize": "Size · {size}",
+  "@kMygigDeliveryLineSize": {
+    "description": "A line of a delivery's price. size: Parcel size, e.g. \"Medium\".",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryLineWeight": "Weight over {freeKg} kg · {kg} kg",
+  "@kMygigDeliveryLineWeight": {
+    "description": "A line of a delivery's price. freeKg: Free weight, a number.; kg: Parcel weight, a number.",
+    "placeholders": {
+      "freeKg": {
+        "type": "String"
+      },
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryLineFragile": "Fragile handling",
+  "@kMygigDeliveryLineFragile": {
+    "description": "A line of a delivery's price."
+  },
+  "kMygigDeliveryLineExtraDrops": "Extra drop-offs · {count}",
+  "@kMygigDeliveryLineExtraDrops": {
+    "description": "A line of a delivery's price. count: Number of extra drop-offs.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryLineCover": "Cover",
+  "@kMygigDeliveryLineCover": {
+    "description": "A line of a delivery's price: the cover (insurance) fee."
+  },
+  "kMygigDeliveryLineCoverAbove": "Cover · {pct}% above {amount}",
+  "@kMygigDeliveryLineCoverAbove": {
+    "description": "A line of a delivery's price. pct: Percent, e.g. \"1\".; amount: Money, e.g. \"RM300\".",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryLineRounded": "Rounded up",
+  "@kMygigDeliveryLineRounded": {
+    "description": "A line of a delivery's price."
+  },
+  "kMygigDeliveryChooseWhat": "Choose what is being sent.",
+  "kMygigDeliveryTakePhoto": "Take a photo of the item.",
+  "kMygigDeliveryNoProhibited": "The sender must confirm there are no prohibited items.",
+  "kMygigDeliverySenderPhone": "Enter the sender’s phone.",
+  "kMygigDeliveryFinishSenderPhone": "Finish the sender’s phone number, or clear it.",
+  "kMygigDeliveryBlockedNumber": "You blocked this number.",
+  "kMygigDeliveryNoRecipientPays": "You don’t take recipient pays (Delivery settings).",
+  "kMygigDeliveryRecipientPaysOff": "get.ride has switched off recipient pays.",
+  "kMygigDeliveryBusinessPays": "A business account pays the delivery itself.",
+  "kMygigDeliveryNoCod": "You don’t take cash on delivery (Delivery settings).",
+  "kMygigDeliveryCodOff": "get.ride has switched off cash on delivery here.",
+  "kMygigDeliveryWorkingOut": "Working out the price…",
+  "kMygigDeliveryCodAmount": "Enter the amount to collect, or switch cash on delivery off.",
+  "kMygigDeliveryDepositPhone": "A sender without in-app payment pays a refundable deposit by link: enter their phone.",
+  "kMygigDeliveryChooseWay": "Choose how the sender accepts.",
+  "kMygigDeliveryCheckSeal": "Check the item matches and write the seal code on it first.",
+  "kMygigDeliveryCollectFirst": "Collect the payment first.",
+  "kMygigDeliveryHandoverPhoto": "Take the hand-over photo.",
+  "kMygigDeliveryCodeOrPhoto": "Enter the delivery code, or hand it to someone else with a photo.",
+  "kMygigDeliveryEnterCode": "Enter the delivery code.",
+  "kMygigDeliveryNoType": "You don’t take {type} (Delivery settings).",
+  "@kMygigDeliveryNoType": {
+    "description": "Driver making a delivery. type: Item type in lower case, e.g. \"documents\" (from the admin's list).",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryCantCarry": "Your {vehicle} can’t carry this size.",
+  "@kMygigDeliveryCantCarry": {
+    "description": "Driver making a delivery. vehicle: Vehicle name in lower case, e.g. \"motorbike\".",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryTooHeavy": "Too heavy for your {vehicle} (up to {kg} kg).",
+  "@kMygigDeliveryTooHeavy": {
+    "description": "Driver making a delivery. vehicle: Vehicle name in lower case.; kg: Most weight, a number.",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryValueOver": "The declared value is over the {amount} limit.",
+  "@kMygigDeliveryValueOver": {
+    "description": "Driver making a delivery. amount: Money, e.g. \"RM2,000\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliverySenderNameNotRegistered": "Enter the sender’s name: this number isn’t registered.",
+  "kMygigDeliverySenderName": "Enter the sender’s name.",
+  "kMygigDeliveryChooseDrop": "Choose drop-off{n}.",
+  "@kMygigDeliveryChooseDrop": {
+    "description": "Driver making a delivery. n: The drop-off's number with a space before it (\" 2\"), or empty when there is one drop-off.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryRecipientPhone": "Enter the recipient’s phone for drop-off{n}.",
+  "@kMygigDeliveryRecipientPhone": {
+    "description": "Driver making a delivery. n: The drop-off's number with a space before it (\" 2\"), or empty when there is one drop-off.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryBlockedDrop": "You blocked the number for drop-off{n}.",
+  "@kMygigDeliveryBlockedDrop": {
+    "description": "Driver making a delivery. n: The drop-off's number with a space before it (\" 2\"), or empty when there is one drop-off.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryRecipientName": "Enter the recipient’s name for drop-off{n}.",
+  "@kMygigDeliveryRecipientName": {
+    "description": "Driver making a delivery. n: The drop-off's number with a space before it (\" 2\"), or empty when there is one drop-off.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryCodRegistered": "Cash on delivery needs a registered sender: the money goes to their GET.wallet. Nothing can be paid out to someone without the app.",
+  "kMygigDeliveryCodMax": "Cash on delivery is up to {amount}.",
+  "@kMygigDeliveryCodMax": {
+    "description": "Driver making a delivery. amount: Money, e.g. \"RM1,000\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryDeposit": "No app account to charge later, so a refundable deposit of {total} is paid by link when the sender accepts: return up to {ret}, waiting up to {waitMin} min {wait}, and a {fee} guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.",
+  "@kMygigDeliveryDeposit": {
+    "description": "The deposit, on the price step and the sender's page. total: Deposit, e.g. \"RM40\".; ret: Most for the return, money.; waitMin: Minutes of waiting, a number.; wait: Most for waiting, money.; fee: Guarantee fee, money.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "ret": {
+        "type": "String"
+      },
+      "waitMin": {
+        "type": "String"
+      },
+      "wait": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryDepositFare": "No app account to charge later, so a refundable deposit of {total} is paid by link when the sender accepts: return up to {ret}, waiting up to {waitMin} min {wait}, the delivery fare {fare} in case the recipient doesn’t pay, and a {fee} guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.",
+  "@kMygigDeliveryDepositFare": {
+    "description": "The deposit, on the price step and the sender's page (recipient pays). total: Deposit, e.g. \"RM40\".; ret: Most for the return, money.; waitMin: Minutes of waiting, a number.; wait: Most for waiting, money.; fare: Delivery fare, money.; fee: Guarantee fee, money.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "ret": {
+        "type": "String"
+      },
+      "waitMin": {
+        "type": "String"
+      },
+      "wait": {
+        "type": "String"
+      },
+      "fare": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryFailed": "Nobody there or refused: you pay {most} at most.",
+  "@kMygigDeliveryFailed": {
+    "description": "\"If it comes back\", the sender accepting a delivery. most: Money.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryFailedDeposit": "Nobody there or refused: you pay {most} at most, from the {deposit} deposit paid now and refunded when it’s delivered.",
+  "@kMygigDeliveryFailedDeposit": {
+    "description": "\"If it comes back\", the sender accepting a delivery. most: Money.; deposit: Deposit, money.",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryFailedInApp": "Nobody there or refused: you pay {most} at most, from {payName} only if it happens.",
+  "@kMygigDeliveryFailedInApp": {
+    "description": "\"If it comes back\", the sender accepting a delivery. most: Money.; payName: How they pay, e.g. \"GET.wallet\".",
+    "placeholders": {
+      "most": {
+        "type": "String"
+      },
+      "payName": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryAskedRecipientThey": "If the recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.",
+  "kMygigDeliveryAskedRecipientYou": "If the recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.",
+  "kMygigDeliveryAskedARecipientThey": "If a recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.",
+  "kMygigDeliveryAskedARecipientYou": "If a recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.",
+  "kMygigDeliveryAcceptPay": "Accept and pay {amount}",
+  "@kMygigDeliveryAcceptPay": {
+    "description": "The sender's button. amount: Money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryAccept": "Accept · {amount}",
+  "@kMygigDeliveryAccept": {
+    "description": "The sender's button. amount: Money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryCodeGiven": "Delivery code given",
+  "kMygigDeliveryHandedRecipient": "Handed to the recipient, with a photo",
+  "kMygigDeliveryHandedTo": "Handed to {name}, with a photo",
+  "@kMygigDeliveryHandedTo": {
+    "description": "How a drop-off was handed over. name: Who took it, e.g. \"Guard Ali\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryReturnFee": "Return fee {amount}",
+  "@kMygigDeliveryReturnFee": {
+    "description": "On the driver's return screen. amount: Money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryChargedTo": "Charged to {payName} when it’s back",
+  "@kMygigDeliveryChargedTo": {
+    "description": "On the driver's return screen. payName: How the sender pays, e.g. \"GET.wallet\".",
+    "placeholders": {
+      "payName": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryFromReturnDeposit": "From the sender’s return deposit",
+  "kMygigDeliveryPays": "{name} pays {amount}",
+  "@kMygigDeliveryPays": {
+    "description": "On the driver's return screen. name: The sender's name.; amount: Money.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryPaidAcknowledged": "Paid and acknowledged",
+  "kMygigDeliveryWaitingAcceptPay": "Waiting for them to accept and pay",
+  "kMygigDeliveryPaysByLink": "{name} pays {amount} by link",
+  "@kMygigDeliveryPaysByLink": {
+    "description": "On the driver's return screen. name: The recipient's name.; amount: Money.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryPaidOnLink": "Paid on the link",
+  "kMygigDeliveryWaitingPayment": "Waiting for the payment",
+  "kMygigDeliveryPaysInCash": "{name} pays {amount} in cash",
+  "@kMygigDeliveryPaysInCash": {
+    "description": "On the driver's return screen. name: The recipient's name.; amount: Money.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryYouConfirmed": "You confirmed it",
+  "kMygigDeliveryConfirmWhenHave": "Confirm when you have it",
+  "kMygigDeliveryConfirmedOnLink": "{name} confirmed it on the link",
+  "@kMygigDeliveryConfirmedOnLink": {
+    "description": "On the driver's return screen. name: The recipient's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryWaitingConfirmLink": "waiting for {name} to confirm on the link",
+  "@kMygigDeliveryWaitingConfirmLink": {
+    "description": "On the driver's return screen. Follows \" · \". name: The recipient's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryPhotoNow": "Photo of the item now",
+  "kMygigDeliverySavedWithReturn": "Saved with the return",
+  "kMygigDeliveryShowsCondition": "Shows its condition before it goes back",
+  "kMygigDeliveryAcknowledges": "{name} acknowledges",
+  "@kMygigDeliveryAcknowledges": {
+    "description": "On the driver's return screen. name: The sender's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryKnowsComing": "They know it’s coming and have the return code",
+  "kMygigDeliveryAskedInApp": "Asked in their app",
+  "kMygigDeliveryAskedOnLink": "Asked on a WhatsApp / SMS link",
+  "kMygigDeliveryTakePhotoFirst": "Take a photo of the item first.",
+  "kMygigDeliveryTakePhotosFirst": "Take {count} photos of the item first.",
+  "@kMygigDeliveryTakePhotosFirst": {
+    "description": "Before Start delivery. count: Number of photos (2 or more).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliverySenderPaysLinkFirst": "The sender pays {amount} by link first.",
+  "@kMygigDeliverySenderPaysLinkFirst": {
+    "description": "Before Start delivery. amount: Money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryCollectCashFirst": "Collect {amount} in cash from the sender first.",
+  "@kMygigDeliveryCollectCashFirst": {
+    "description": "Before Start delivery. amount: Money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryWaitRecipient": "Waiting after {min} min: added to what {name} pays.",
+  "@kMygigDeliveryWaitRecipient": {
+    "description": "Driver at a drop-off. min: Free minutes, a number.; name: The recipient's name.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryWaitInApp": "Waiting after {min} min: charged to {payName}.",
+  "@kMygigDeliveryWaitInApp": {
+    "description": "Driver at a drop-off. min: Free minutes, a number.; payName: How the sender pays, e.g. \"GET.wallet\".",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "payName": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryWaitDeposit": "Waiting after {min} min: paid from the sender’s deposit. When that is used up, start a return: you’re never left waiting unpaid.",
+  "@kMygigDeliveryWaitDeposit": {
+    "description": "Driver at a drop-off. min: Free minutes, a number.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "kMygigDeliveryWaitDepositLeft": "Waiting after {min} min: paid from the sender’s deposit ({left} left). When that is used up, start a return: you’re never left waiting unpaid.",
+  "@kMygigDeliveryWaitDepositLeft": {
+    "description": "Driver at a drop-off. min: Free minutes, a number.; left: Money left of the deposit.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerRemoteActionGoOnline": "Support asked you to go online",
+  "@kPartnerRemoteActionGoOnline": {
+    "description": "Popup on the driver's phone when support asks it to do something; followed by \". Tap to confirm\"."
+  },
+  "kPartnerRemoteActionGoOffline": "Support asked you to go offline",
+  "@kPartnerRemoteActionGoOffline": {
+    "description": "Popup on the driver's phone when support asks it to do something; followed by \". Tap to confirm\"."
+  },
+  "kPartnerRemoteActionUseVehicle": "Support asked you to use a vehicle",
+  "@kPartnerRemoteActionUseVehicle": {
+    "description": "Popup on the driver's phone when support asks it to do something; followed by \". Tap to confirm\"."
+  },
+  "kPartnerRemoteActionHandBack": "Support asked you to hand back your vehicle",
+  "@kPartnerRemoteActionHandBack": {
+    "description": "Popup on the driver's phone when support asks it to do something; followed by \". Tap to confirm\"."
+  },
+  "kPartnerStatusActive": "Active",
+  "@kPartnerStatusActive": {
+    "description": "A partner account that can take jobs."
+  },
+  "kPartnerStatusBlockedTitle": "Account blocked",
+  "kPartnerStatusBlockedMessage": "Your partner account has been blocked, so you cannot take jobs. Contact support if you think this is a mistake.",
+  "kPartnerStatusRejectedTitle": "Application not approved",
+  "kPartnerStatusRejectedMessage": "An admin could not approve your application. Fix what they pointed out, then send it back for review.",
+  "kPartnerStatusChangesTitle": "Changes needed",
+  "kPartnerStatusChangesMessage": "An admin checked your application. Tap a line marked below to see why and fix it.",
+  "kPartnerStatusIncompleteTitle": "Finish your partner application",
+  "kPartnerStatusIncompleteMessage": "A few steps are still missing before an admin can review your account.",
+  "kPartnerStatusDocsTitle": "Documents needed",
+  "kPartnerStatusDocsMessage": "An admin needs some of your documents updated before approving your account. Check your documents and upload any that are rejected or expired.",
+  "kPartnerStatusWaitingTitle": "Waiting for approval",
+  "kPartnerStatusWaitingMessage": "Your application is with an admin for review. You can take jobs here once your account is approved.",
+  "kPartnerStatusResubmittedMessage": "You sent your application back for review. You can take jobs here once an admin approves it.",
+  "kPermissionAskLocationOffPhone": "Location is off on this phone",
+  "kPermissionAskLocationOffTitle": "Location is turned off for GET.ride",
+  "kPermissionAskNotificationsOffTitle": "Notifications are turned off for GET.ride",
+  "kPermissionAskServiceOff": "Your phone's Location is switched off, so GET.ride can't find your pickup. Open Location settings and turn it on.",
+  "kPermissionAskWebLocation": "Your browser is blocking location for this site. Tap the lock icon next to the address, set Location to Allow, then reload the page.",
+  "@kPermissionAskWebLocation": {
+    "description": "\"Location\" and \"Allow\" are the browser's own words."
+  },
+  "kPermissionAskWebNotifications": "Your browser is blocking notifications for this site. Tap the lock icon next to the address, set Notifications to Allow, then reload the page.",
+  "@kPermissionAskWebNotifications": {
+    "description": "\"Notifications\" and \"Allow\" are the browser's own words."
+  },
+  "kPermissionAskLocationIos": "Location is turned off for GET.ride. Open Settings > Location and choose While Using the App.",
+  "@kPermissionAskLocationIos": {
+    "description": "iPhone; use the names of the phone's own settings in this language."
+  },
+  "kPermissionAskLocationAndroid": "Location is turned off for GET.ride. Open Settings > Permissions > Location and choose Allow while using the app.",
+  "@kPermissionAskLocationAndroid": {
+    "description": "Android; use the names of the phone's own settings in this language."
+  },
+  "kPermissionAskNotificationsIos": "Notifications are turned off for GET.ride. Open Settings > Notifications and turn on Allow Notifications.",
+  "@kPermissionAskNotificationsIos": {
+    "description": "iPhone; use the names of the phone's own settings in this language."
+  },
+  "kPermissionAskNotificationsAndroid": "Notifications are turned off for GET.ride. Open Settings > Notifications and turn on All GET.ride notifications.",
+  "@kPermissionAskNotificationsAndroid": {
+    "description": "Android; use the names of the phone's own settings in this language."
+  },
+  "kPermissionAskHintWeb": "Blocked by your browser: use the lock icon next to the address.",
+  "kPermissionAskHintLocation": "Refused before, so your phone won't ask again. Allow it in Settings.",
+  "kPermissionAskHintNotifications": "Refused before, so your phone won't ask again. Turn them on in Settings.",
+  "kPickupSlotsToday": "Today",
+  "@kPickupSlotsToday": {
+    "description": "On the pickup date wheel."
+  },
+  "kPrintersNameTooLong": "Name must be 60 characters or fewer.",
+  "kPrintersEnterIp": "Enter the printer's IP address.",
+  "kPrintersValidHost": "Enter a valid IP address or hostname.",
+  "kPrintersPort": "Port must be a whole number between 1 and 65535.",
+  "kPrintersPickScan": "Pick the printer from the scan.",
+  "kPrintersPickPaired": "Pick the printer from the paired devices.",
+  "kPrintersIsReader": "That device is your OBD-II reader, not a printer. Pick the printer instead.",
+  "kPrintersBrowser": "A browser cannot print to a receipt printer. Use the phone app.",
+  "kPrintersIphoneClassic": "An iPhone only talks to classic Bluetooth printers that are Apple MFi certified. Use a Bluetooth LE or Wi-Fi printer.",
+  "kPrintersClassicAndroidOnly": "Classic Bluetooth printers work from the Android phone app. Use a Bluetooth LE or Wi-Fi printer here.",
+  "kPrintersNotSupported": "{label} printers are not supported.",
+  "@kPrintersNotSupported": {
+    "description": "Printer settings. label: How the printer connects, e.g. \"Wi-Fi\".",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "kPrintersNotBonded": "Pair the printer in Android Bluetooth settings first, then pick it again here.",
+  "kPrintersBluetoothOff": "Bluetooth is off. Turn it on to print.",
+  "kPrintersPermission": "GET.ride is not allowed to use Bluetooth. Allow \"Nearby devices\" in the phone's settings for this app.",
+  "@kPrintersPermission": {
+    "description": "\"Nearby devices\" is the phone's own name for the permission."
+  },
+  "kPrintersNoBluetooth": "This phone has no Bluetooth.",
+  "kPrintersOutOfRange": "{name} is off or out of range. Switch it on, keep it close to this phone and make sure no other phone is connected to it.",
+  "@kPrintersOutOfRange": {
+    "description": "Printing a receipt. name: The printer's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kPrintersDropped": "The connection to {name} dropped while printing. Check the printer and try again.",
+  "@kPrintersDropped": {
+    "description": "Printing a receipt. name: The printer's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kPrintersCouldNotPrint": "Could not print to {name}.",
+  "@kPrintersCouldNotPrint": {
+    "description": "Printing a receipt. name: The printer's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kPrintersCouldNotPrintWhy": "Could not print to {name}: {message}.",
+  "@kPrintersCouldNotPrintWhy": {
+    "description": "Printing a receipt. name: The printer's name.; message: The phone's own error message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "kServerTimeoutMessage": "The server is taking too long to answer. Please try again.",
+  "kServerTimeoutUnconfirmed": "The server didn't confirm this in time. It may still have gone through, so check your wallet history before trying again.",
+  "kRideShareLooking": "Looking for a driver",
+  "@kRideShareLooking": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends."
+  },
+  "kRideShareDriverOnWay": "The driver is on the way to the pickup",
+  "@kRideShareDriverOnWay": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends."
+  },
+  "kRideShareNamedDriverOnWay": "{driver} is on the way to the pickup",
+  "@kRideShareNamedDriverOnWay": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends. driver: The driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideShareDriverArrived": "The driver has arrived at the pickup",
+  "@kRideShareDriverArrived": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends."
+  },
+  "kRideShareNamedDriverArrived": "{driver} has arrived at the pickup",
+  "@kRideShareNamedDriverArrived": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends. driver: The driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideShareOnTrip": "{passenger} is on the way to {drop}",
+  "@kRideShareOnTrip": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends. passenger: The passenger's name.; drop: The drop-off place.",
+    "placeholders": {
+      "passenger": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideShareArrived": "{passenger} arrived at {drop}",
+  "@kRideShareArrived": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends. passenger: The passenger's name.; drop: The drop-off place.",
+    "placeholders": {
+      "passenger": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideShareCancelled": "This ride was cancelled",
+  "@kRideShareCancelled": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends."
+  },
+  "kRideShareExpired": "No driver was found for this ride",
+  "@kRideShareExpired": {
+    "description": "Headline of the shared-trip page a rider sends to family or friends."
+  },
+  "kAccountRepositoryNotSignedIn": "Not signed in",
+  "kAccountRepositorySendPhotoVideo": "Send a photo or a video.",
+  "@kAccountRepositorySendPhotoVideo": {
+    "description": "Sending a file in a support chat that is not a photo or video."
+  },
+  "kAccountRepositoryNothingRecorded": "Nothing was recorded.",
+  "@kAccountRepositoryNothingRecorded": {
+    "description": "Sending an empty voice note in a support chat."
+  },
+  "kVehicleScanSupported": "Supported parameters {base}",
+  "@kVehicleScanSupported": {
+    "description": "Progress of the vehicle (OBD) scan. base: A technical PID range code, e.g. \"00\".",
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "kVehicleScanReading": "Reading parameters",
+  "@kVehicleScanReading": {
+    "description": "Progress of the vehicle (OBD) scan."
+  },
+  "kVehicleScanMonitors": "Readiness monitors",
+  "@kVehicleScanMonitors": {
+    "description": "Progress of the vehicle (OBD) scan."
+  },
+  "kVehicleScanIdentity": "Vehicle identity",
+  "@kVehicleScanIdentity": {
+    "description": "Progress of the vehicle (OBD) scan."
+  }
 }

@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../data/models.dart';
 import 'sos.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Where shared rides are opened: the web app, which needs no account.
 const rideShareBase = 'https://getride.my';
@@ -90,13 +91,15 @@ class SharedRide {
 
 /// What the shared page leads with.
 String sharedRideHeadline(SharedRide r) => switch (r.status) {
-  RideStatus.open => 'Looking for a driver',
-  RideStatus.accepted => '${r.driverName ?? 'The driver'} is on the way to the pickup',
-  RideStatus.arrived => '${r.driverName ?? 'The driver'} has arrived at the pickup',
-  RideStatus.onTrip => '${r.passenger} is on the way to ${r.dropName}',
-  RideStatus.completed => '${r.passenger} arrived at ${r.dropName}',
-  RideStatus.cancelled => 'This ride was cancelled',
-  RideStatus.expired => 'No driver was found for this ride',
+  RideStatus.open => appText.kRideShareLooking,
+  RideStatus.accepted =>
+    r.driverName == null ? appText.kRideShareDriverOnWay : appText.kRideShareNamedDriverOnWay(r.driverName!),
+  RideStatus.arrived =>
+    r.driverName == null ? appText.kRideShareDriverArrived : appText.kRideShareNamedDriverArrived(r.driverName!),
+  RideStatus.onTrip => appText.kRideShareOnTrip(r.passenger, r.dropName),
+  RideStatus.completed => appText.kRideShareArrived(r.passenger, r.dropName),
+  RideStatus.cancelled => appText.kRideShareCancelled,
+  RideStatus.expired => appText.kRideShareExpired,
 };
 
 /// How to recognise the car: `White Perodua Myvi`, from the registered

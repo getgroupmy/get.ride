@@ -7,6 +7,8 @@
 // driver types it in. Pure, so it is tested on synthetic text only.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 // ---- Shared ---------------------------------------------------------------------------------------
 
 List<String> _lines(String text) => [
@@ -133,23 +135,35 @@ String? _plateIn(String s) {
 
 /// The ID a driver registers with.
 enum IdDocType {
-  mykad('mykad', 'MyKad', 'Malaysian citizens.'),
-  mypr('mypr', 'MyPR', 'Permanent residents (red card).'),
-  passport('passport', 'Passport', 'Everyone else.'),
-  licence('licence', 'Licence', 'A driving licence with your photo.');
+  mykad('mykad'),
+  mypr('mypr'),
+  passport('passport'),
+  licence('licence');
 
-  const IdDocType(this.key, this.label, this.hint);
+  const IdDocType(this.key);
 
   /// The value kept in `profiles.id_type`.
   final String key;
-  final String label;
-  final String hint;
+  String get label => switch (this) {
+    mykad => 'MyKad',
+    mypr => 'MyPR',
+    passport => appText.kDocumentTextPassport,
+    licence => appText.kDocumentTextLicence,
+  };
+  String get hint => switch (this) {
+    mykad => appText.kDocumentTextMykadHint,
+    mypr => appText.kDocumentTextMyprHint,
+    passport => appText.kDocumentTextPassportHint,
+    licence => appText.kDocumentTextLicenceHint,
+  };
 
   static IdDocType? parse(Object? v) => values.where((t) => t.key == '$v').firstOrNull;
 
   /// The two photos asked for.
   (String, String) get photoSides =>
-      this == passport ? ('Photo page', 'Visa / work pass') : ('Front', 'Back');
+      this == passport
+          ? (appText.kDocumentTextPhotoPage, appText.kDocumentTextVisaPass)
+          : (appText.kDocumentTextFront, appText.kDocumentTextBack);
 }
 
 /// What was read off an ID: nulls for what wasn't found.
@@ -597,15 +611,14 @@ class DriverPermitRead {
 
 /// "1st driver", "2nd driver", "3rd driver", "4th driver".
 String driverPositionLabel(int n) {
-  final suffix = n % 100 >= 11 && n % 100 <= 13
-      ? 'th'
+  return n % 100 >= 11 && n % 100 <= 13
+      ? appText.kDocumentTextDriverTh('$n')
       : switch (n % 10) {
-          1 => 'st',
-          2 => 'nd',
-          3 => 'rd',
-          _ => 'th',
+          1 => appText.kDocumentTextDriverSt('$n'),
+          2 => appText.kDocumentTextDriverNd('$n'),
+          3 => appText.kDocumentTextDriverRd('$n'),
+          _ => appText.kDocumentTextDriverTh('$n'),
         };
-  return '$n$suffix driver';
 }
 
 final _permitCardLabel = _re(r'\b(no\.? kad|card no|card number|no\.? kad pemandu|nombor kad|permit no)\b\.?');

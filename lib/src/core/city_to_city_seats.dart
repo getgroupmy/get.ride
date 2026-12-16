@@ -15,6 +15,7 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import 'city_to_city.dart';
 import 'commission.dart' show Geo;
+import '../l10n/l10n.dart' show appText;
 
 /// The admin page key for the per-seat rules (0310), grantable on its own.
 const c2cSeatsPage = 'admin-settings-city-to-city-seats';
@@ -90,14 +91,22 @@ enum C2cSeatRangeMode {
 
 /// The biggest parcel a trip takes.
 enum C2cParcelSize {
-  small('small', 'Small', 'Fits on a lap: an envelope or a shoebox'),
-  medium('medium', 'Medium', 'A cabin bag'),
-  large('large', 'Large', 'A suitcase');
+  small('small'),
+  medium('medium'),
+  large('large');
 
-  const C2cParcelSize(this.key, this.label, this.hint);
+  const C2cParcelSize(this.key);
   final String key;
-  final String label;
-  final String hint;
+  String get label => switch (this) {
+    small => appText.kCityToCitySeatsParcelSmall,
+    medium => appText.kCityToCitySeatsParcelMedium,
+    large => appText.kCityToCitySeatsParcelLarge,
+  };
+  String get hint => switch (this) {
+    small => appText.kCityToCitySeatsParcelSmallHint,
+    medium => appText.kCityToCitySeatsParcelMediumHint,
+    large => appText.kCityToCitySeatsParcelLargeHint,
+  };
   static C2cParcelSize of(Object? v) => values.firstWhere((m) => m.key == v, orElse: () => small);
 }
 
@@ -349,9 +358,9 @@ String c2cSeatRuleSummary(C2cSeatTerms t) {
 
 /// "60 min", "2 h", "1 h 30 min".
 String c2cMinutesText(int minutes) {
-  if (minutes < 60) return '$minutes min';
+  if (minutes < 60) return appText.kCityToCitySeatsMinutes('$minutes');
   final h = minutes ~/ 60, m = minutes % 60;
-  return m == 0 ? '$h h' : '$h h $m min';
+  return m == 0 ? appText.kCityToCitySeatsHours('$h') : appText.kCityToCitySeatsHoursMinutes('$h', '$m');
 }
 
 // ---- The price ----------------------------------------------------------------------------------------
@@ -400,20 +409,22 @@ class C2cSeatLimits {
 
   /// Why [p] isn't allowed, or null.
   String? problem(double p) {
-    if (mode == C2cSeatPriceMode.fixed) return p == price ? null : 'This route has a fixed seat price.';
-    if (p < low) return 'A seat is at least ${c2cMoney(low, currency)}.';
+    if (mode == C2cSeatPriceMode.fixed) return p == price ? null : appText.kCityToCitySeatsFixedPrice;
+    if (p < low) return appText.kCityToCitySeatsAtLeast(c2cMoney(low, currency));
     final top = high;
-    if (top != null && p > top) return 'A seat is at most ${c2cMoney(top, currency)}.';
+    if (top != null && p > top) return appText.kCityToCitySeatsAtMost(c2cMoney(top, currency));
     return null;
   }
 
   /// What the post screen says under the price: "Allowed RM 35 to 56 a
   /// seat (admin's range)".
   String get hint => switch (mode) {
-    C2cSeatPriceMode.fixed => 'Fixed by GET.ride for this route',
-    C2cSeatPriceMode.free => 'Any price; riders see it before booking',
-    C2cSeatPriceMode.range =>
-      'Allowed ${c2cMoney(low, currency)} to ${c2cMoney(high ?? low, currency).replaceFirst(RegExp(r'^[A-Z]+ '), '')} a seat (admin\'s range)',
+    C2cSeatPriceMode.fixed => appText.kCityToCitySeatsHintFixed,
+    C2cSeatPriceMode.free => appText.kCityToCitySeatsHintFree,
+    C2cSeatPriceMode.range => appText.kCityToCitySeatsHintRange(
+      c2cMoney(low, currency),
+      c2cMoney(high ?? low, currency).replaceFirst(RegExp(r'^[A-Z]+ '), ''),
+    ),
   };
 }
 
@@ -477,20 +488,25 @@ double c2cDoorExtra(double km, double perKm) =>
 
 /// "Door pickup within 5 km (+ RM 1 a km)".
 String c2cDoorLine(double maxKm, double perKm, [String currency = 'MYR']) =>
-    'Door pickup within ${_km(maxKm)} km (+ ${c2cMoney(perKm, currency)} a km)';
+    appText.kCityToCitySeatsDoorLine(_km(maxKm), c2cMoney(perKm, currency));
 
 String _km(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
 
 /// How a trip repeats.
 enum C2cRepeat {
-  none('none', 'Once'),
-  daily('daily', 'Every day'),
-  weekdays('weekdays', 'Weekdays'),
-  weekly('weekly', 'Every week');
+  none('none'),
+  daily('daily'),
+  weekdays('weekdays'),
+  weekly('weekly');
 
-  const C2cRepeat(this.key, this.label);
+  const C2cRepeat(this.key);
   final String key;
-  final String label;
+  String get label => switch (this) {
+    none => appText.kCityToCitySeatsOnce,
+    daily => appText.kCityToCitySeatsEveryDay,
+    weekdays => appText.kCityToCitySeatsWeekdays,
+    weekly => appText.kCityToCitySeatsEveryWeek,
+  };
   static C2cRepeat of(Object? v) => values.firstWhere((m) => m.key == v, orElse: () => none);
 }
 
@@ -516,10 +532,18 @@ List<DateTime> c2cRepeatDates(DateTime start, C2cRepeat mode, DateTime until, {i
 
 /// "Repeat every Saturday", "Repeat on weekdays", "Repeat every day".
 String c2cRepeatLine(C2cRepeat mode, DateTime start) => switch (mode) {
-  C2cRepeat.none => 'Once',
-  C2cRepeat.daily => 'Repeat every day',
-  C2cRepeat.weekdays => 'Repeat on weekdays',
-  C2cRepeat.weekly => 'Repeat every ${DateFormat('EEEE').format(start)}',
+  C2cRepeat.none => appText.kCityToCitySeatsOnce,
+  C2cRepeat.daily => appText.kCityToCitySeatsRepeatEveryDay,
+  C2cRepeat.weekdays => appText.kCityToCitySeatsRepeatWeekdays,
+  C2cRepeat.weekly => appText.kCityToCitySeatsRepeatEveryWeekday(DateFormat('EEEE').format(start)),
+};
+
+/// A repeating trip's tag in the search list: "Every Saturday", "Weekdays", "Every day".
+String _c2cRepeatTag(C2cRepeat mode, DateTime start) => switch (mode) {
+  C2cRepeat.none => appText.kCityToCitySeatsOnce,
+  C2cRepeat.daily => appText.kCityToCitySeatsEveryDay,
+  C2cRepeat.weekdays => appText.kCityToCitySeatsWeekdays,
+  C2cRepeat.weekly => appText.kCityToCitySeatsEveryWeekday(DateFormat('EEEE').format(start)),
 };
 
 // ---- Posting ------------------------------------------------------------------------------------------
@@ -559,27 +583,29 @@ class C2cPostTerms {
 
   /// Why the driver can't post this route at all, or null.
   String? get block {
-    if (!approved) return 'Only approved drivers can post a trip.';
-    if (!terms.seatsOn || !available) return "Per-seat trips aren't offered from here yet.";
-    if (!eligibility.ok) return c2cLockLine(eligibility) ?? "You can't take this route yet.";
+    if (!approved) return appText.kCityToCitySeatsOnlyApproved;
+    if (!terms.seatsOn || !available) return appText.kCityToCitySeatsNotOffered;
+    if (!eligibility.ok) return c2cLockLine(eligibility) ?? appText.kCityToCitySeatsCantTakeRoute;
     return null;
   }
 }
 
 /// "3 x RM 45 = RM 135": the post screen's "If every seat is booked".
 String c2cEarnLine(int seats, double price, [String currency = 'MYR']) =>
-    '$seats x ${c2cMoney(price, currency)} = ${c2cMoney(c2cRound2(seats * price), currency)}';
+    appText.kCityToCitySeatsEarnLine('$seats', c2cMoney(price, currency), c2cMoney(c2cRound2(seats * price), currency));
 
 /// "You keep RM 118.80 after the 12% City to City commission."
 String c2cSeatKeepLine(double total, double? rate, [String currency = 'MYR']) {
-  if (rate == null) return 'City to City commission comes off what riders pay.';
+  if (rate == null) return appText.kCityToCitySeatsCommissionOff;
   final pct = (rate * 100).toStringAsFixed(rate * 100 == (rate * 100).roundToDouble() ? 0 : 1);
-  return 'You keep ${c2cMoney(c2cRound2(total * (1 - rate)), currency)} after the $pct% City to City commission.';
+  return appText.kCityToCitySeatsYouKeep(c2cMoney(c2cRound2(total * (1 - rate)), currency), pct);
 }
 
 /// "Post trip with 3 seats".
-String c2cPostButton(int seats, {int trips = 1}) =>
-    'Post trip with $seats ${seats == 1 ? 'seat' : 'seats'}${trips > 1 ? ' ($trips trips)' : ''}';
+String c2cPostButton(int seats, {int trips = 1}) {
+  final s = seats == 1 ? appText.kCityToCitySeatsPostOne('$seats') : appText.kCityToCitySeatsPostMany('$seats');
+  return trips > 1 ? appText.kCityToCitySeatsPostTrips(s, '$trips') : s;
+}
 
 // ---- Trips and seat bookings ---------------------------------------------------------------------------
 
@@ -608,14 +634,19 @@ class C2cMeetingPoint {
 
 /// Where a trip is.
 enum C2cTripStatus {
-  scheduled('scheduled', 'Posted'),
-  onTrip('on_trip', 'On the trip'),
-  completed('completed', 'Done'),
-  cancelled('cancelled', 'Cancelled');
+  scheduled('scheduled'),
+  onTrip('on_trip'),
+  completed('completed'),
+  cancelled('cancelled');
 
-  const C2cTripStatus(this.key, this.label);
+  const C2cTripStatus(this.key);
   final String key;
-  final String label;
+  String get label => switch (this) {
+    scheduled => appText.kCityToCitySeatsStatusPosted,
+    onTrip => appText.kCityToCitySeatsStatusOnTrip,
+    completed => appText.kCityToCitySeatsStatusDone,
+    cancelled => appText.kCityToCitySeatsStatusCancelled,
+  };
   static C2cTripStatus of(Object? v) => values.firstWhere((s) => s.key == v, orElse: () => scheduled);
   bool get ended => this == completed || this == cancelled;
 }
@@ -763,7 +794,8 @@ class C2cTrip {
   final List<C2cSeatBooking> bookings;
 
   /// "Kuala Lumpur to Ipoh".
-  String get route => '${fromPlace.city ?? fromPlace.state ?? fromName} to ${toPlace.city ?? toPlace.state ?? toName}';
+  String get route =>
+      appText.kCityToCitySeatsRoute(fromPlace.city ?? fromPlace.state ?? fromName, toPlace.city ?? toPlace.state ?? toName);
 
   /// "Hafiz R. 4.9".
   String get driverLine => [driverName, if (driverRating != null) driverRating!.toStringAsFixed(1)].join(' ');
@@ -862,23 +894,29 @@ class C2cSeatBooking {
   /// "Farah T. 4.8 · 2 seats" / "Farah T. · small parcel".
   String get who => [
     [riderName, if (riderRating != null) riderRating!.toStringAsFixed(1)].join(' '),
-    parcel ? '${parcelSize?.label.toLowerCase() ?? 'small'} parcel' : '$seats ${seats == 1 ? 'seat' : 'seats'}',
+    parcel
+        ? appText.kCityToCitySeatsSizeParcel((parcelSize ?? C2cParcelSize.small).label.toLowerCase())
+        : _seatsText(seats),
   ].join(' · ');
 
   /// "8:15 Bus stop, Jalan Pahang" / "Door: 12 Jalan Ampang, 2.4 km off".
   String get pickupLine {
     final clock = leaveAt == null ? '' : '${c2cClock(leaveAt!)} ';
     return door
-        ? '${clock}Door: $pickupName${doorKm == null ? '' : ', ${_km(doorKm!)} km off'}'
+        ? doorKm == null
+              ? appText.kCityToCitySeatsDoorPickup(clock, pickupName)
+              : appText.kCityToCitySeatsDoorPickupKm(clock, pickupName, _km(doorKm!))
         : '$clock$pickupName';
   }
 
   /// "RM 90, cash" / "RM 47.40, paid in app" / "RM 45, in app after the trip".
-  String get payLine => '${c2cMoney(fare, currency)}, ${cash ? 'cash' : payStatus == 'held' || payStatus == 'paid'
-      ? 'paid in app'
-      : payStatus == 'refunded'
-      ? 'refunded'
-      : 'in app after the trip'}';
+  String get payLine {
+    final m = c2cMoney(fare, currency);
+    if (cash) return appText.kCityToCitySeatsPayCash(m);
+    if (payStatus == 'held' || payStatus == 'paid') return appText.kCityToCitySeatsPayPaidInApp(m);
+    if (payStatus == 'refunded') return appText.kCityToCitySeatsPayRefunded(m);
+    return appText.kCityToCitySeatsPayAfterTrip(m);
+  }
 }
 
 /// The names of a seat booking's passengers ([{name, familyMemberId?}]).
@@ -904,24 +942,26 @@ List<Map<String, dynamic>> c2cPassengersJson(List<C2cPassenger> list) => [
 String? c2cNamesProblem(int seats, List<C2cPassenger> list) {
   if (seats <= 1) return null;
   final named = list.take(seats).where((p) => p.name.trim().isNotEmpty).length;
-  return named == seats && list.length >= seats ? null : 'Name each passenger, one a seat.';
+  return named == seats && list.length >= seats ? null : appText.kCityToCitySeatsNameEach;
 }
 
 /// A trip's tags in the search list: (label, tone) with tone 'good',
 /// 'pink' or ''.
 List<(String, String)> c2cTripTags(C2cTrip t) => [
-  if (t.womenOnly) ('Women only', 'pink'),
-  t.instant ? ('Instant', 'good') : ('Driver approves', ''),
-  if (t.doorPickup) ('Door pickup', ''),
-  if (t.repeat != C2cRepeat.none) (c2cRepeatLine(t.repeat, t.leaveAt).replaceFirst('Repeat e', 'E').replaceFirst('Repeat on w', 'W'), ''),
-  if (t.parcelsLeft > 0) ('Takes parcels', ''),
+  if (t.womenOnly) (appText.kCityToCitySeatsTagWomenOnly, 'pink'),
+  t.instant ? (appText.kCityToCitySeatsTagInstant, 'good') : (appText.kCityToCitySeatsTagDriverApproves, ''),
+  if (t.doorPickup) (appText.kCityToCitySeatsTagDoorPickup, ''),
+  if (t.repeat != C2cRepeat.none) (_c2cRepeatTag(t.repeat, t.leaveAt), ''),
+  if (t.parcelsLeft > 0) (appText.kCityToCitySeatsTagTakesParcels, ''),
 ];
 
 /// "Hafiz R. 4.9 · Honda City · 2 seats left".
 String c2cTripDriverLine(C2cTrip t) => [
   t.driverLine,
   if (t.car != null) t.car!,
-  t.seatsLeft == 0 ? 'full' : '${t.seatsLeft} ${t.seatsLeft == 1 ? 'seat' : 'seats'} left',
+  t.seatsLeft == 0
+      ? appText.kCityToCitySeatsFull
+      : (t.seatsLeft == 1 ? appText.kCityToCitySeatsLeftOne('${t.seatsLeft}') : appText.kCityToCitySeatsLeftMany('${t.seatsLeft}')),
 ].join(' · ');
 
 /// "2 h 30 min".
@@ -930,8 +970,10 @@ String c2cDurationText(double min) => c2cMinutesText(min.round());
 /// "Instant: booked when you tap" / "The driver approves: they answer
 /// within 2 hours".
 String c2cJoinLine(C2cTrip t, {int approveHours = 2}) => t.instant
-    ? 'Instant: booked when you tap'
-    : 'The driver approves: you hear back within $approveHours ${approveHours == 1 ? 'hour' : 'hours'}';
+    ? appText.kCityToCitySeatsJoinInstant
+    : (approveHours == 1
+          ? appText.kCityToCitySeatsJoinApproveOne('$approveHours')
+          : appText.kCityToCitySeatsJoinApproveMany('$approveHours'));
 
 /// The total for [seats] seats at [price] with door pickup's [doorExtra].
 double c2cSeatTotal(double price, int seats, {double doorExtra = 0}) => c2cRound2(price * seats + doorExtra);
@@ -939,25 +981,33 @@ double c2cSeatTotal(double price, int seats, {double doorExtra = 0}) => c2cRound
 /// "Book 2 seats · RM 92.40" / "Request 1 seat · RM 45" / "Send parcel · RM 15".
 String c2cBookButton(int seats, double total, {bool instant = true, bool parcel = false, String currency = 'MYR'}) =>
     parcel
-        ? '${instant ? 'Send parcel' : 'Request parcel space'} · ${c2cMoney(total, currency)}'
-        : '${instant ? 'Book' : 'Request'} $seats ${seats == 1 ? 'seat' : 'seats'} · ${c2cMoney(total, currency)}';
+        ? (instant ? appText.kCityToCitySeatsSendParcel(c2cMoney(total, currency)) : appText.kCityToCitySeatsRequestParcel(c2cMoney(total, currency)))
+        : instant
+        ? (seats == 1
+              ? appText.kCityToCitySeatsBookOne('$seats', c2cMoney(total, currency))
+              : appText.kCityToCitySeatsBookMany('$seats', c2cMoney(total, currency)))
+        : (seats == 1
+              ? appText.kCityToCitySeatsRequestOne('$seats', c2cMoney(total, currency))
+              : appText.kCityToCitySeatsRequestMany('$seats', c2cMoney(total, currency)));
 
 /// What the rider's My trips row says a booking is: "whole car", "2 seats",
 /// "parcel".
 String c2cBookingKind(C2cBooking b) => !b.perSeat
-    ? 'whole car'
+    ? appText.kCityToCitySeatsWholeCar
     : b.item == 'parcel'
-    ? 'parcel'
-    : '${b.passengers} ${b.passengers == 1 ? 'seat' : 'seats'}';
+    ? appText.kCityToCitySeatsParcel
+    : _seatsText(b.passengers);
+
+String _seatsText(int n) => n == 1 ? appText.kCityToCitySeatsSeatsOne('$n') : appText.kCityToCitySeatsSeatsMany('$n');
 
 /// The words for a seat booking's end: declined, lapsed, cancelled with the
 /// trip.
 String c2cSeatEndLine(C2cBooking b) {
-  final back = b.payStatus == 'refunded' ? ' The fare held came back to you.' : '';
+  final back = b.payStatus == 'refunded' ? ' ${appText.kCityToCitySeatsFareBack}' : '';
   return switch (b.status) {
-    C2cStatus.declined => 'The driver declined this request.$back',
-    C2cStatus.expired => "The driver didn't answer in time.$back",
-    _ when b.cancelledBy == 'driver' => 'The driver cancelled this trip.$back',
+    C2cStatus.declined => '${appText.kCityToCitySeatsDeclined}$back',
+    C2cStatus.expired => '${appText.kCityToCitySeatsExpired}$back',
+    _ when b.cancelledBy == 'driver' => '${appText.kCityToCitySeatsDriverCancelled}$back',
     _ => '',
   };
 }
@@ -995,4 +1045,4 @@ double c2cKmBetween(double lat1, double lng1, double lat2, double lng2) {
 
 /// "My address: 12 Jalan Ampang" and "Door pickup · 2.4 km off route · + RM 2.40".
 String c2cDoorNote(double km, double extra, [String currency = 'MYR']) =>
-    'Door pickup · ${_km(km)} km off route · + ${c2cMoney(extra, currency)}';
+    appText.kCityToCitySeatsDoorNote(_km(km), c2cMoney(extra, currency));

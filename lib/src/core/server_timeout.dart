@@ -9,6 +9,7 @@
 library;
 
 import 'dart:async';
+import '../l10n/l10n.dart' show appText;
 
 /// The database and sign-in: a normal answer takes well under a second.
 const defaultRequestTimeout = Duration(seconds: 20);
@@ -68,10 +69,8 @@ class ServerTimeout extends TimeoutException {
   String toString() => message ?? serverTimeoutMessage;
 }
 
-const serverTimeoutMessage = 'The server is taking too long to answer. Please try again.';
-const unconfirmedTimeoutMessage =
-    "The server didn't confirm this in time. It may still have gone through, so check your "
-    'wallet history before trying again.';
+String get serverTimeoutMessage => appText.kServerTimeoutMessage;
+String get unconfirmedTimeoutMessage => appText.kServerTimeoutUnconfirmed;
 
 /// The words for [error] when it is a [ServerTimeout], else null -- for the
 /// screens that map errors to their own messages and would otherwise say

@@ -6,6 +6,8 @@
 /// nothing extra; it only lets the usual review carry on.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// The uploader's view of one file (document_authenticity_mine).
 enum DocAuthState {
   /// Being checked (a few minutes after the upload).
@@ -124,14 +126,14 @@ class DocAuthCheck {
   String get label {
     if (docName != null) return docName!;
     return switch (part) {
-      'id_image' || 'id_image_back' => 'ID document',
-      'driver_permit_front_url' || 'driver_permit_back_url' => 'Driver permit',
-      'company_document_url' || 'document_url' => 'Company registration (SSM)',
-      'grant_front_url' || 'grant_back_url' => 'Vehicle grant (VOC)',
-      'authorisation_letter_url' => 'Authorisation letter',
-      'hire_agreement_url' => 'Hire agreement',
-      'image_front' || 'image_back' || 'image_left' || 'image_right' => 'Vehicle photo',
-      _ => 'Document',
+      'id_image' || 'id_image_back' => appText.kDocAuthenticityIdDocument,
+      'driver_permit_front_url' || 'driver_permit_back_url' => appText.kDocAuthenticityDriverPermit,
+      'company_document_url' || 'document_url' => appText.kDocAuthenticityCompanyRegistration,
+      'grant_front_url' || 'grant_back_url' => appText.kDocAuthenticityVehicleGrant,
+      'authorisation_letter_url' => appText.kDocAuthenticityAuthorisationLetter,
+      'hire_agreement_url' => appText.kDocAuthenticityHireAgreement,
+      'image_front' || 'image_back' || 'image_left' || 'image_right' => appText.kDocAuthenticityVehiclePhoto,
+      _ => appText.kDocAuthenticityDocument,
     };
   }
 }
