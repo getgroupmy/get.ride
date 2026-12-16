@@ -13,7 +13,7 @@ office Mac mini instead of Vercel, with a preview for each pull request.
   - the landing page and `landing/go.html` for visitors to `getride.my` and `www`;
   - the app for the `*.getride.my` worker (`x-getride-host`) and every other host;
   - `/privacy`;
-  - the app-link files under `/.well-known/`.
+  - the app-link and passkey-origin files under `/.well-known/`.
   A routing change to that file fails `nginx_conf_test.ts` until the generator
   learns it.
 - `.github/workflows/web-image.yml` builds the image on arm64, like the Mac

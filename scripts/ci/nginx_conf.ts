@@ -17,7 +17,8 @@
  *   * every response gets the security headers;
  *   * the files a browser must never keep (the service worker, the boot
  *     scripts, the two index pages, build.json) get `cache-control: no-cache`,
- *     the app-link files `application/json` for an hour, and everything else
+ *     the files in WELL_KNOWN_JSON `application/json` for an hour (app links,
+ *     passkey origins), and everything else
  *     Vercel's own default, `public, max-age=0, must-revalidate`;
  *   * `/privacy` is privacy.html;
  *   * on getride.my and www.getride.my, a request without `x-getride-host`
@@ -55,6 +56,13 @@ export const DEFAULT_CACHE = "public, max-age=0, must-revalidate";
 
 const NOT_RESERVED = "/(?!_vercel/|\\.well-known/).*";
 
+/**
+ * The files under /.well-known/ that have a route of their own (a JSON type
+ * and a cache time), in the order deploy/vercel_output_config.json lists
+ * them: app links (scripts/ci/app_links.ts) and the passkey origins.
+ */
+export const WELL_KNOWN_JSON = ["apple-app-site-association", "webauthn", "assetlinks.json"] as const;
+
 /** What the routes must look like, apart from header values. */
 function shape(r: Route): string {
   return JSON.stringify({
@@ -83,14 +91,20 @@ function landingRoute(src: string, host: string, dest: string): Route {
  */
 export function checkRoutes(config: VercelConfig): void {
   const r = config.routes;
-  if (config.version !== 3 || r.length !== 11) {
-    throw new Error(`expected 11 routes of build output API version 3, found ${r.length} (version ${config.version})`);
+  const count = 9 + WELL_KNOWN_JSON.length;
+  if (config.version !== 3 || r.length !== count) {
+    throw new Error(
+      `expected ${count} routes of build output API version 3, found ${r.length} (version ${config.version})`,
+    );
   }
   const want: Route[] = [
     { src: "/.*", headers: r[0].headers, continue: true },
     { src: r[1].src, headers: { "cache-control": "" }, continue: true },
-    { src: "/\\.well-known/apple-app-site-association", headers: { "content-type": "", "cache-control": "" }, continue: true },
-    { src: "/\\.well-known/assetlinks\\.json", headers: { "content-type": "", "cache-control": "" }, continue: true },
+    ...WELL_KNOWN_JSON.map((f): Route => ({
+      src: "/\\.well-known/" + escapeRegex(f),
+      headers: { "content-type": "", "cache-control": "" },
+      continue: true,
+    })),
     { src: "/privacy/?", dest: "/privacy.html" },
     landingRoute("/", "www.getride.my", "/landing/index.html"),
     landingRoute("/", "getride.my", "/landing/index.html"),
@@ -146,8 +160,17 @@ export function render(config: VercelConfig): string {
   // every location carries the full set.
   const withCache = (cache: string, extra: string[] = []) =>
     [...security, header("cache-control", cache), ...extra].map((l) => "    " + l).join("\n");
-  const aasa = r[2].headers!;
-  const links = r[3].headers!;
+  const wellKnown = WELL_KNOWN_JSON.map((f, i) => {
+    const h = r[2 + i].headers!;
+    if (!/^[a-z]+\/[a-z0-9.+-]+$/.test(h["content-type"])) throw new Error(`content-type of ${f}`);
+    return `  location = /.well-known/${f} {
+    types { }
+    default_type ${h["content-type"]};
+${withCache(h["cache-control"])}
+    try_files $uri =404;
+  }
+`;
+  }).join("\n");
   const noCache = noCacheFiles(r[1].src!).map(escapeRegex).join("|");
   const landingHosts = LANDING_HOSTS.map((h) => `  ${h} 1;`).join("\n");
 
@@ -206,20 +229,7 @@ ${withCache(r[1].headers!["cache-control"])}
     try_files $uri @app;
   }
 
-  location = /.well-known/apple-app-site-association {
-    types { }
-    default_type ${aasa["content-type"]};
-${withCache(aasa["cache-control"])}
-    try_files $uri =404;
-  }
-
-  location = /.well-known/assetlinks.json {
-    types { }
-    default_type ${links["content-type"]};
-${withCache(links["cache-control"])}
-    try_files $uri =404;
-  }
-
+${wellKnown}
   # Never the app: a missing file here is a 404, as on Vercel.
   location ^~ /.well-known/ {
 ${withCache(DEFAULT_CACHE)}

@@ -137,8 +137,9 @@ fetch manifest "$other" /manifest.json
 want_code manifest 200
 want_header manifest cache-control "public, max-age=0, must-revalidate"
 
-# The app-link files, where the build made them: JSON, an hour, no redirect.
-for f in apple-app-site-association assetlinks.json; do
+# The app-link files, where the build made them, and the passkey origins
+# (always made): JSON, an hour, no redirect.
+for f in apple-app-site-association webauthn assetlinks.json; do
   name="link_${f//[^a-z]/_}"
   fetch "$name" "$other" "/.well-known/$f"
   case "$(code "$name")" in
@@ -147,7 +148,13 @@ for f in apple-app-site-association assetlinks.json; do
       want_header "$name" cache-control "max-age=3600"
       jq -e . "$work/$name.body" > /dev/null || fail "$name: not JSON"
       ;;
-    404) echo "note: /.well-known/$f is not in this build (its inputs were not set)" ;;
+    404)
+      if [ "$f" = webauthn ]; then
+        fail "$name: /.well-known/webauthn is missing (scripts/ci/app_links.ts always writes it)"
+      else
+        echo "note: /.well-known/$f is not in this build (its inputs were not set)"
+      fi
+      ;;
     *) fail "$name: status $(code "$name")" ;;
   esac
 done

@@ -8,7 +8,7 @@
  * scripts/ci/web_image_check.sh in .github/workflows/web-image.yml.
  */
 import { assert, assertEquals, assertStringIncludes, assertThrows } from "jsr:@std/assert@1.0.19";
-import { checkRoutes, DEFAULT_CACHE, noCacheFiles, render, type VercelConfig } from "./nginx_conf.ts";
+import { checkRoutes, DEFAULT_CACHE, noCacheFiles, render, type VercelConfig, WELL_KNOWN_JSON } from "./nginx_conf.ts";
 
 const path = new URL("../../deploy/vercel_output_config.json", import.meta.url);
 const text = await Deno.readTextFile(path);
@@ -25,7 +25,7 @@ Deno.test("every location, and the redirect, carries every security header with 
     .map((m) => ({ name: m[1].trim(), body: m[2] }))
     // rewrites only: the location the file is then served from answers
     .filter((b) => b.name !== "~ ^/privacy/?$");
-  assertEquals(blocks.length, 8);
+  assertEquals(blocks.length, 6 + WELL_KNOWN_JSON.length);
   const redirect = /server \{\n {2}listen 80;\n {2}server_name getride\.my;([\s\S]*?)\n\}/.exec(conf);
   assert(redirect, "the redirect server");
   blocks.push({ name: "redirect", body: redirect[1] });
@@ -63,16 +63,21 @@ Deno.test("only a visitor to getride.my or www without the worker's header gets 
 
 Deno.test("a new or changed route is refused until nginx_conf.ts serves it", () => {
   const added = fresh();
-  added.routes.splice(4, 0, { src: "/terms/?", dest: "/terms.html" });
+  const privacy = added.routes.findIndex((r) => r.dest === "/privacy.html");
+  added.routes.splice(privacy, 0, { src: "/terms/?", dest: "/terms.html" });
   assertThrows(() => checkRoutes(added));
 
   const moved = fresh();
-  moved.routes[4].dest = "/legal/privacy.html";
-  assertThrows(() => checkRoutes(moved), Error, "route 4");
+  moved.routes[privacy].dest = "/legal/privacy.html";
+  assertThrows(() => checkRoutes(moved), Error, `route ${privacy}`);
 
   const host = fresh();
-  host.routes[5].has = [{ type: "host", value: "getride.com" }];
-  assertThrows(() => checkRoutes(host), Error, "route 5");
+  host.routes[privacy + 1].has = [{ type: "host", value: "getride.com" }];
+  assertThrows(() => checkRoutes(host), Error, `route ${privacy + 1}`);
+
+  const file = fresh();
+  file.routes[3].src = "/\\.well-known/something-else";
+  assertThrows(() => checkRoutes(file), Error, "route 3");
 });
 
 Deno.test("header values change freely; ones nginx would misread are refused", () => {
@@ -91,4 +96,15 @@ Deno.test("the no-cache list is read as plain file names", () => {
   assertEquals(noCacheFiles("/(a\\.js|b/c\\.html)"), ["a.js", "b/c.html"]);
   assertThrows(() => noCacheFiles("/.*\\.js"));
   assertThrows(() => noCacheFiles("/(a\\.js|../x)"));
+});
+
+Deno.test("the app-link and passkey files are JSON for an hour, and never the app", () => {
+  const conf = render(fresh());
+  for (const f of ["apple-app-site-association", "webauthn", "assetlinks.json"]) {
+    const m = new RegExp(`location = /\\.well-known/${f.replaceAll(".", "\\.")} \\{([\\s\\S]*?)\\n {2}\\}`).exec(conf);
+    assert(m, f);
+    assertStringIncludes(m[1], "default_type application/json;", f);
+    assertStringIncludes(m[1], 'add_header cache-control "max-age=3600" always;', f);
+    assertStringIncludes(m[1], "try_files $uri =404;", f);
+  }
 });
