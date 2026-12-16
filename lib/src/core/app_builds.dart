@@ -9,6 +9,7 @@
 // when its split was not published.
 import '../config.dart' show AppConfig;
 import 'ride_share.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The 64-bit Android ABI: nearly every phone, and the default.
 const abiArm64 = 'arm64-v8a';
@@ -236,8 +237,8 @@ class AppBuild {
   String get label => switch ((version, build)) {
     (final v?, final b?) => '$v ($b)',
     (final v?, null) => v,
-    (null, final b?) => 'Build $b',
-    _ => 'Latest build',
+    (null, final b?) => appText.kAppBuildsBuild(b),
+    _ => appText.kAppBuildsLatestBuild,
   };
 
   /// What the downloaded file is.
@@ -281,19 +282,16 @@ String appInstallPageUrl(String platform, {String base = rideShareBase}) => '$ba
 
 /// The message sent with an install link.
 String appInstallShareText(AppBuild b, {String base = rideShareBase}) =>
-    'Install GET.ride ${b.label} for ${b.ios ? 'iPhone' : 'Android'}: ${appInstallPageUrl(b.platform, base: base)}';
+    appText.kAppBuildsShareText(b.label, b.ios ? 'iPhone' : 'Android', appInstallPageUrl(b.platform, base: base));
 
 /// What the tester needs to know before tapping Install.
 String appInstallHint(AppBuild b) {
-  if (!b.available) return 'No build has been published for ${b.ios ? 'iPhone' : 'Android'} yet.';
+  if (!b.available) return appText.kAppBuildsNoBuild(b.ios ? 'iPhone' : 'Android');
   if (b.ios && !b.installable) {
-    return 'This iPhone build is App Store signed: it can be downloaded (for Transporter), '
-        "but not installed directly. Use TestFlight, or add an Ad Hoc profile to the release workflow.";
+    return appText.kAppBuildsIosStoreSigned;
   }
   if (b.ios) {
-    return 'Open this page in Safari on the iPhone and tap Install. It only installs on iPhones '
-        'registered in the Ad Hoc profile.';
+    return appText.kAppBuildsIosHint;
   }
-  return 'Open this page on the Android phone and tap Install, then allow installs from your browser '
-      'when asked. If GET.ride from Google Play is installed, remove it first: this build is signed differently.';
+  return appText.kAppBuildsAndroidHint;
 }

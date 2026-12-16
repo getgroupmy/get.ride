@@ -4,6 +4,7 @@
 import 'dart:math' as math;
 
 import 'driver_eta.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The admin's setting (Admin → Display → Ride search): seconds without an
 /// offer before the search sheet offers a raise. Kept in the display
@@ -49,6 +50,6 @@ String? searchWaitHint(Map<String, double> nearestKmByType, {String? service}) {
       ? nearestKmByType[key]!
       : nearestKmByType.values.reduce(math.min);
   if (km.isNaN || km < 0) return null;
-  if (km > fewDriversKm) return 'Few drivers nearby';
-  return 'Nearest driver about ${driverEtaMinutes(km)} min away';
+  if (km > fewDriversKm) return appText.kRaiseNudgeFewDrivers;
+  return appText.kRaiseNudgeNearestDriver('${driverEtaMinutes(km)}');
 }

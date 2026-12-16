@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../providers.dart';
 import 'live_query.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Whether a kind of payment can be paid now (payment_purpose_info).
 class PaymentPurposeInfo {
@@ -120,12 +121,12 @@ class PaymentException implements Exception {
 String paymentErrorMessage(Object e) {
   final code = e is PaymentException ? e.code : '$e';
   return switch (code) {
-    'invalid_amount' => 'That amount can\'t be paid. Check the minimum and maximum.',
-    'too_many_payments' => 'Too many payments in the last hour. Try again later.',
-    'no_gateway' || 'gateway_not_ready' || 'purpose_not_open' => 'Top-up isn\'t available right now.',
-    'not_signed_in' => 'Sign in again to pay.',
-    'missing_credentials' || 'provider_error' => 'The payment provider couldn\'t start the payment. Try again later.',
-    _ => 'The payment couldn\'t be started. Check your connection and try again.',
+    'invalid_amount' => appText.kPaymentsRepositoryInvalidAmount,
+    'too_many_payments' => appText.kPaymentsRepositoryTooMany,
+    'no_gateway' || 'gateway_not_ready' || 'purpose_not_open' => appText.kPaymentsRepositoryTopUpUnavailable,
+    'not_signed_in' => appText.kPaymentsRepositorySignIn,
+    'missing_credentials' || 'provider_error' => appText.kPaymentsRepositoryProviderFailed,
+    _ => appText.kPaymentsRepositoryNotStarted,
   };
 }
 

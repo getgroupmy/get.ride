@@ -9,6 +9,7 @@
 library;
 
 import 'payment_types.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Admin › People › Business accounts: the page an admin is granted.
 const businessAccountsPage = 'admin-business-accounts';
@@ -41,13 +42,22 @@ String businessMoneyCents(num v) {
 }
 
 enum BusinessRole {
-  admin('Admin', 'Manages members, rules and invoices; books anything allowed'),
-  booker('Booker', 'Books for themselves and for others'),
-  rider('Rider', 'Books rides for themselves');
+  admin,
+  booker,
+  rider;
 
-  const BusinessRole(this.label, this.help);
-  final String label;
-  final String help;
+  /// The role's name as the member sees it (`name` is what is stored).
+  String get label => switch (this) {
+    admin => appText.kBusinessAccountsRoleAdmin,
+    booker => appText.kBusinessAccountsRoleBooker,
+    rider => appText.kBusinessAccountsRoleRider,
+  };
+
+  String get help => switch (this) {
+    admin => appText.kBusinessAccountsRoleAdminHelp,
+    booker => appText.kBusinessAccountsRoleBookerHelp,
+    rider => appText.kBusinessAccountsRoleRiderHelp,
+  };
 
   static BusinessRole parse(Object? raw) =>
       values.firstWhere((r) => r.name == raw, orElse: () => BusinessRole.rider);
@@ -574,7 +584,7 @@ class BusinessRules {
   );
 
   /// The hours must differ (from 7 until 22; may run past midnight).
-  String? get problem => hoursFrom == hoursUntil % 24 ? 'Pick different hours for from and until.' : null;
+  String? get problem => hoursFrom == hoursUntil % 24 ? appText.kBusinessAccountsPickDifferentHours : null;
 
   Map<String, dynamic> toJson() => {
     'hoursOn': hoursOn,
@@ -636,8 +646,8 @@ class BusinessMember {
 
   /// "RM 500 / month", "No limit", "Default (RM 500 / month)".
   String limitLabel(double defaultLimit) {
-    String one(double v) => v <= 0 ? 'No limit' : '${businessMoney(v)} / month';
-    return monthlyLimit == null ? 'Default (${one(defaultLimit)})' : one(monthlyLimit!);
+    String one(double v) => v <= 0 ? appText.kBusinessAccountsNoLimit : appText.kBusinessAccountsPerMonth(businessMoney(v));
+    return monthlyLimit == null ? appText.kBusinessAccountsDefaultLimit(one(defaultLimit)) : one(monthlyLimit!);
   }
 }
 
@@ -711,7 +721,8 @@ class BusinessInvoice {
   };
 
   /// "RM 4,812.40 (so far)" while the month runs.
-  String get amountLabel => '${businessMoneyCents(amount)}${status == 'open' ? ' (so far)' : ''}';
+  String get amountLabel =>
+      status == 'open' ? appText.kBusinessAccountsAmountSoFar(businessMoneyCents(amount)) : businessMoneyCents(amount);
 }
 
 const _months = [
@@ -841,13 +852,13 @@ class BusinessAccountDetail {
   BusinessTerms get terms => settings.terms ?? BusinessTerms.invoice;
 
   /// "63 trips · 41 deliveries".
-  String get monthCounts => '$monthTrips ${monthTrips == 1 ? 'trip' : 'trips'} · '
-      '$monthDeliveries ${monthDeliveries == 1 ? 'delivery' : 'deliveries'}';
+  String get monthCounts => '${monthTrips == 1 ? appText.kBusinessAccountsTripsOne('$monthTrips') : appText.kBusinessAccountsTripsMany('$monthTrips')} · '
+      '${monthDeliveries == 1 ? appText.kBusinessAccountsDeliveriesOne('$monthDeliveries') : appText.kBusinessAccountsDeliveriesMany('$monthDeliveries')}';
 
   /// "Due in 30 days", or the wallet's balance.
   String get termsLine => terms == BusinessTerms.wallet
-      ? 'Prepaid wallet ${businessMoneyCents(walletBalance)}'
-      : 'Due in ${settings.dueDays ?? 30} days';
+      ? appText.kBusinessAccountsPrepaidWallet(businessMoneyCents(walletBalance))
+      : appText.kBusinessAccountsDueInDays('${settings.dueDays ?? 30}');
 }
 
 // ---- Invoices as files ---------------------------------------------------------------------------

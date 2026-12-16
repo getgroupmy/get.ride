@@ -13,6 +13,7 @@
 import 'dart:math' as math;
 
 import '../admin/screens/meterapp/meter_logic.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// How old an OBD speed reading may be before the meter falls back to GPS.
 const obdStaleMs = 4000;
@@ -286,7 +287,7 @@ String formatMeterKm(double meters) => (math.max(0.0, meters) / 1000).toStringAs
 String describeMeterSource(MeterSource s) => switch (s) {
       MeterSource.obd => 'OBD-II',
       MeterSource.gps => 'GPS',
-      MeterSource.none => 'No signal',
+      MeterSource.none => appText.kTaxiMeterNoSignal,
     };
 
 // ---- Who gets a meter, and on what -----------------------------------------------
@@ -305,8 +306,7 @@ String? meterStartBlock(MeterProfile card, {required bool obdLinked, String? loc
   if (!sources.gps) {
     return obdLinked
         ? null
-        : "This rate card bills on the vehicle's OBD-II reader only. Connect the reader (OBD-II reader, top right) "
-            'before starting.';
+        : appText.kTaxiMeterObdOnly;
   }
   if (locationProblem != null && !(sources.obd && obdLinked)) return locationProblem;
   return null;
@@ -319,5 +319,5 @@ String describeMeterConnection({required bool gps, required bool obd, bool gpsAl
   if (g && o) return 'GPS + OBD-II';
   if (o) return 'OBD-II';
   if (g) return 'GPS';
-  return 'NO SIGNAL';
+  return appText.kTaxiMeterNoSignalCaps;
 }
