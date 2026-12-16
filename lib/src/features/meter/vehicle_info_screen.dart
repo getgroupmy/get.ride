@@ -551,7 +551,7 @@ class _ReaderCard extends StatelessWidget {
             ],
             if (obd.linked && obd.vehicleSilent && obd.evProfile == null) ...[
               const SizedBox(height: 8),
-              const Text(obdVehicleSilentMessage, key: ValueKey('obd-vehicle-silent')),
+              Text(obdVehicleSilentMessage, key: const ValueKey('obd-vehicle-silent')),
             ],
             if (obd.linked && (obd.evProfile != null || obd.evSearching || obd.evCandidates.isNotEmpty)) ...[
               const SizedBox(height: 12),

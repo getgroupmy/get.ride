@@ -6,6 +6,8 @@
 // USB serial): a command ends with a carriage return, and the reply ends with
 // the `>` prompt.
 
+import '../l10n/l10n.dart' show appText;
+
 const elmCr = '\r';
 const elmPrompt = '>';
 
@@ -45,13 +47,27 @@ const _protocolBitrate = {'6': 500, '7': 500, '8': 250, '9': 250, 'A': 250};
 /// One mode-01 parameter: its PID, how many data bytes it answers with, and
 /// how those bytes become a value.
 class ObdPid {
-  const ObdPid(this.pid, this.key, this.label, this.unit, this.bytes, this.decode);
+  const ObdPid(this.pid, this.key, this._label, this.unit, this.bytes, this.decode);
   final String pid;
   final String key;
-  final String label;
+  final String _label;
   final String unit;
   final int bytes;
   final double Function(List<int> b) decode;
+
+  /// Its name in the language on screen.
+  String get label => switch (key) {
+    'rpm' => appText.kObdPidRpm,
+    'speed' => appText.kObdPidSpeed,
+    'coolantTemp' => appText.kObdPidCoolantTemp,
+    'engineLoad' => appText.kObdPidEngineLoad,
+    'throttle' => appText.kObdPidThrottle,
+    'fuelLevel' => appText.kObdPidFuelLevel,
+    'moduleVoltage' => appText.kObdPidModuleVoltage,
+    'intakeTemp' => appText.kObdPidIntakeTemp,
+    'odometer' => appText.kObdPidOdometer,
+    _ => _label,
+  };
 
   /// The command that asks for it: mode 01 + PID.
   String get command => '01${pid.toUpperCase()}';
@@ -135,10 +151,7 @@ const obdProbeCommand = '0100';
 
 /// What the app says when the reader is connected but the vehicle answers
 /// nothing standard.
-const obdVehicleSilentMessage =
-    "The reader is connected, but the vehicle isn't answering standard OBD-II. Most electric cars don't: they "
-    'keep battery, range and odometer in their own maker-specific data. On a car with an engine, switch the '
-    'ignition on (or the car to Ready) and it will start answering.';
+String get obdVehicleSilentMessage => appText.kObdVehicleSilent;
 
 /// The data bytes of a mode-01 reply for [pid], or null when it did not
 /// answer. Tolerates echo, headers and multi-ECU replies by searching each

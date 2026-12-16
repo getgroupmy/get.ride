@@ -8,6 +8,8 @@
 // tested without a database or a camera.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// One thing still to do, as dispatch_my_checks names it.
 enum CheckNeed {
   pin,
@@ -49,9 +51,23 @@ const systemRejectReasons = <String, String>{
   'duplicate_face': 'Face on another account',
 };
 
-/// "Photo blurry: Use better light", or the note alone, or null.
-String? rejectReasonText(Object? reason, [Object? note]) {
-  final r = rejectReasons['${reason ?? ''}'] ?? systemRejectReasons['${reason ?? ''}'];
+/// [rejectReasons] and [systemRejectReasons] in the language on screen, for
+/// the person whose photo or ID it was (the stored notes stay English).
+Map<String, String> get rejectReasonWords => {
+  'blurry': appText.kSigninChecksRejectBlurry,
+  'face_unclear': appText.kSigninChecksRejectFaceUnclear,
+  'name_mismatch': appText.kSigninChecksRejectNameMismatch,
+  'expired': appText.kSigninChecksRejectExpired,
+  'wrong_document': appText.kSigninChecksRejectWrongDocument,
+  'other': appText.kSigninChecksRejectOther,
+  'duplicate_id': appText.kSigninChecksRejectDuplicateId,
+  'duplicate_face': appText.kSigninChecksRejectDuplicateFace,
+};
+
+/// "Photo blurry: Use better light", or the note alone, or null. [words]
+/// names the reasons (English when not given).
+String? rejectReasonText(Object? reason, [Object? note, Map<String, String>? words]) {
+  final r = words?['${reason ?? ''}'] ?? rejectReasons['${reason ?? ''}'] ?? systemRejectReasons['${reason ?? ''}'];
   final n = '${note ?? ''}'.trim();
   if (r == null && n.isEmpty) return null;
   if (r == null || (reason == 'other' && n.isNotEmpty)) return n;
@@ -96,7 +112,7 @@ class RecordInfo {
   final bool renewing;
 
   /// The admin's reason when it was rejected (or a renewal was), else null.
-  String? get rejection => rejectReasonText(reason, note);
+  String? get rejection => rejectReasonText(reason, note, rejectReasonWords);
 }
 
 /// The step the phone shows.
@@ -181,26 +197,26 @@ class DispatchChecks {
 
 /// What the role is called, for the phone's words.
 String roleWord(List<String> kinds) {
-  if (kinds.contains('stand_admin')) return 'stand admin';
-  if (kinds.contains('fleet_owner')) return 'fleet owner';
-  if (kinds.contains('staff')) return 'stand staff';
-  return 'dispatch';
+  if (kinds.contains('stand_admin')) return appText.kSigninChecksRoleStandAdmin;
+  if (kinds.contains('fleet_owner')) return appText.kSigninChecksRoleFleetOwner;
+  if (kinds.contains('staff')) return appText.kSigninChecksRoleStandStaff;
+  return appText.kSigninChecksRoleDispatch;
 }
 
 /// The waiting page's lines: each thing sent and where it stands.
 List<({String label, String state, bool done})> waitingLines(DispatchChecks c) => [
   if (c.asksId)
     switch (c.id.state) {
-      RecordState.ok || RecordState.renew => (label: 'ID', state: 'Approved', done: true),
-      RecordState.pending => (label: 'ID', state: 'Waiting for review', done: false),
-      _ => (label: 'ID', state: 'Not sent', done: false),
+      RecordState.ok || RecordState.renew => (label: appText.kSigninChecksLineId, state: appText.kSigninChecksStateApproved, done: true),
+      RecordState.pending => (label: appText.kSigninChecksLineId, state: appText.kSigninChecksStateWaiting, done: false),
+      _ => (label: appText.kSigninChecksLineId, state: appText.kSigninChecksStateNotSent, done: false),
     },
   if (c.asksSelfie || c.selfie.state != RecordState.missing)
     switch (c.selfie.state) {
-      RecordState.ok => (label: 'Photo', state: 'Approved', done: true),
-      RecordState.received => (label: 'Photo', state: 'Received', done: true),
-      RecordState.rejected => (label: 'Photo', state: 'Not accepted', done: false),
-      _ => (label: 'Photo', state: 'Not sent', done: false),
+      RecordState.ok => (label: appText.kSigninChecksLinePhoto, state: appText.kSigninChecksStateApproved, done: true),
+      RecordState.received => (label: appText.kSigninChecksLinePhoto, state: appText.kSigninChecksStateReceived, done: true),
+      RecordState.rejected => (label: appText.kSigninChecksLinePhoto, state: appText.kSigninChecksStateNotAccepted, done: false),
+      _ => (label: appText.kSigninChecksLinePhoto, state: appText.kSigninChecksStateNotSent, done: false),
     },
 ];
 

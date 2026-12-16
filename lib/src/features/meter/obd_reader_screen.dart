@@ -412,7 +412,7 @@ class _StatusCard extends StatelessWidget {
             ],
             if (session.linked && session.vehicleSilent && session.evProfile == null) ...[
               const SizedBox(height: 8),
-              const Text(obdVehicleSilentMessage, key: ValueKey('obd-vehicle-silent')),
+              Text(obdVehicleSilentMessage, key: const ValueKey('obd-vehicle-silent')),
             ],
             if (session.linked &&
                 (session.evProfile != null || session.evSearching || session.evCandidates.isNotEmpty)) ...[

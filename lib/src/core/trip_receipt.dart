@@ -198,7 +198,7 @@ class TripReceipt {
       counterpartLabel: asDriver ? 'Passenger' : 'Driver',
       counterpart: asDriver ? r.riderName : r.partnerName,
       vehicle: asDriver || vehicle.isEmpty ? null : vehicle,
-      cancelReason: r.status == RideStatus.cancelled ? cancelReasonLabel(r.cancelReason) : null,
+      cancelReason: r.status == RideStatus.cancelled ? cancelReasonLabel(r.cancelReason, english: true) : null,
       asDriver: asDriver,
       commission: asDriver ? r.commissionAmount : null,
       commissionRate: asDriver ? r.commissionRate : null,

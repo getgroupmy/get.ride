@@ -27137,5 +27137,1692 @@
         "description": "A service name."
       }
     }
+  },
+  "kAppPermissionsNotificationsTitle": "Notifications",
+  "@kAppPermissionsNotificationsTitle": {
+    "description": "A permission's name in Settings › Permissions."
+  },
+  "kAppPermissionsNotificationsWhy": "Ride requests, calls and trip updates while GET.ride is closed.",
+  "@kAppPermissionsNotificationsWhy": {
+    "description": "Why the app needs this permission, under its name in Settings › Permissions."
+  },
+  "kAppPermissionsLocationTitle": "Location",
+  "@kAppPermissionsLocationTitle": {
+    "description": "A permission's name in Settings › Permissions."
+  },
+  "kAppPermissionsLocationWhy": "Finding pickups, and sharing where you are while online or on a trip.",
+  "@kAppPermissionsLocationWhy": {
+    "description": "Why the app needs this permission, under its name in Settings › Permissions."
+  },
+  "kAppPermissionsMicrophoneTitle": "Microphone",
+  "@kAppPermissionsMicrophoneTitle": {
+    "description": "A permission's name in Settings › Permissions."
+  },
+  "kAppPermissionsMicrophoneWhy": "Calls with your driver, passenger or support, voice notes, and trip audio recording if you turn it on.",
+  "@kAppPermissionsMicrophoneWhy": {
+    "description": "Why the app needs this permission, under its name in Settings › Permissions."
+  },
+  "kAppPermissionsCameraTitle": "Camera",
+  "@kAppPermissionsCameraTitle": {
+    "description": "A permission's name in Settings › Permissions."
+  },
+  "kAppPermissionsCameraWhy": "Scanning QR codes and photographing your documents.",
+  "@kAppPermissionsCameraWhy": {
+    "description": "Why the app needs this permission, under its name in Settings › Permissions."
+  },
+  "kAppPermissionsBluetoothTitle": "Bluetooth",
+  "@kAppPermissionsBluetoothTitle": {
+    "description": "A permission's name in Settings › Permissions."
+  },
+  "kAppPermissionsBluetoothWhy": "OBD-II readers and receipt printers for Meter Digital.",
+  "@kAppPermissionsBluetoothWhy": {
+    "description": "Why the app needs this permission, under its name in Settings › Permissions."
+  },
+  "kAppPermissionsFullScreenCallsTitle": "Full-screen calls",
+  "@kAppPermissionsFullScreenCallsTitle": {
+    "description": "A permission's name in Settings › Permissions."
+  },
+  "kAppPermissionsFullScreenCallsWhy": "Ringing calls over the lock screen.",
+  "@kAppPermissionsFullScreenCallsWhy": {
+    "description": "Why the app needs this permission, under its name in Settings › Permissions."
+  },
+  "kAppPermissionsStateAlways": "Always",
+  "@kAppPermissionsStateAlways": {
+    "description": "A permission's status beside it in Settings › Permissions."
+  },
+  "kAppPermissionsStateAllowed": "Allowed",
+  "@kAppPermissionsStateAllowed": {
+    "description": "A permission's status beside it in Settings › Permissions."
+  },
+  "kAppPermissionsStateWhileUsing": "While using the app",
+  "@kAppPermissionsStateWhileUsing": {
+    "description": "A permission's status beside it in Settings › Permissions."
+  },
+  "kAppPermissionsStateOff": "Off",
+  "@kAppPermissionsStateOff": {
+    "description": "A permission's status beside it in Settings › Permissions."
+  },
+  "kAppPermissionsStateNotAsked": "Not asked yet",
+  "@kAppPermissionsStateNotAsked": {
+    "description": "A permission's status beside it in Settings › Permissions."
+  },
+  "kAppPermissionsStateUnknown": "Unknown",
+  "@kAppPermissionsStateUnknown": {
+    "description": "A permission's status beside it in Settings › Permissions."
+  },
+  "kAppPermissionsBackgroundDisclosure": "GET.ride collects location data to enable trip tracking, safety and ride requests, even when the app is closed or not in use.\n\nWhen it is collected in the background:\n• During a trip, for passengers and drivers: so your driver or passenger, and our safety team, can see where the car is, and SOS can share your exact position.\n• While you are online as a driver: to send you ride requests near you, match you with the closest passenger, and record the trip route and distance for the fare, the receipt and your statements.\n• While Meter Digital is running (taxi drivers): to measure the trip for the meter fare.\n• Drivers who choose \"Allow all the time\" (Always on iPhone): approximate location about every 15 minutes, or when you move about 200 m, even when the app is closed, so our safety and support team can see where you last were if you need help.\n• Passengers: only during your own trip, from pickup to drop-off. Where GET.ride offers it, you can also turn on \"Share my last location with GET.ride safety when the app is closed\" in Settings: then the same check-ins run for you too, until you turn it off. Off unless you turn it on.\n\nWho can see it: your driver or passenger, only during your trip, and the GET.ride safety and support team (on its live map). It is never sold.\n\nYour choice: you can change it any time in your phone settings. With \"While using the app\", the 15-minute check-ins never run, and location is collected only while GET.ride is open or shows that you are online, on a trip or running the meter. Drivers may need \"Always\" to go online on some phones.",
+  "@kAppPermissionsBackgroundDisclosure": {
+    "description": "The background-location disclosure: what the app collects in the background, when, why and who sees it. Shown before the phone asks for \"Allow all the time\" / \"Always\", and in Settings."
+  },
+  "kAppPermissionsBlockServiceOffTitle": "Turn on Location",
+  "@kAppPermissionsBlockServiceOffTitle": {
+    "description": "Title of a permission the user must give before going on (permission gate)."
+  },
+  "kAppPermissionsBlockServiceOffMessage": "Location is switched off on this phone.",
+  "@kAppPermissionsBlockServiceOffMessage": {
+    "description": "Why the permission is needed, on the permission gate."
+  },
+  "kAppPermissionsBlockLocationNotAskedTitle": "Allow location",
+  "@kAppPermissionsBlockLocationNotAskedTitle": {
+    "description": "Title of a permission the user must give before going on (permission gate)."
+  },
+  "kAppPermissionsBlockLocationNotAskedMessage": "GET.ride needs your location to find your pickup and the drivers near you.",
+  "@kAppPermissionsBlockLocationNotAskedMessage": {
+    "description": "Why the permission is needed, on the permission gate."
+  },
+  "kAppPermissionsBlockLocationOffTitle": "Allow location in Settings",
+  "@kAppPermissionsBlockLocationOffTitle": {
+    "description": "Title of a permission the user must give before going on (permission gate)."
+  },
+  "kAppPermissionsBlockLocationOffMessage": "Location is off for GET.ride. Turn it on in Settings.",
+  "@kAppPermissionsBlockLocationOffMessage": {
+    "description": "Why the permission is needed, on the permission gate."
+  },
+  "kAppPermissionsBlockAllTheTimeTitle": "Location all the time",
+  "@kAppPermissionsBlockAllTheTimeTitle": {
+    "description": "Title of the page that asks for location all the time."
+  },
+  "kAppPermissionsBlockNotPreciseTitle": "Precise location",
+  "@kAppPermissionsBlockNotPreciseTitle": {
+    "description": "Title of a permission the user must give before going on (permission gate)."
+  },
+  "kAppPermissionsBlockNotPreciseMessage": "GET.ride is only allowed your approximate location, which can be a few kilometres from where you are. That is too rough to find your pickup, show the cars near you or follow a trip. Allow your precise location.",
+  "@kAppPermissionsBlockNotPreciseMessage": {
+    "description": "Why the permission is needed, on the permission gate."
+  },
+  "kAppPermissionsBlockNotificationsNotAskedTitle": "Allow notifications",
+  "@kAppPermissionsBlockNotificationsNotAskedTitle": {
+    "description": "Title of a permission the user must give before going on (permission gate)."
+  },
+  "kAppPermissionsBlockNotificationsNotAskedMessage": "So you hear ride requests, calls and trip updates when GET.ride is not on screen.",
+  "@kAppPermissionsBlockNotificationsNotAskedMessage": {
+    "description": "Why the permission is needed, on the permission gate."
+  },
+  "kAppPermissionsBlockNotificationsOffTitle": "Turn on notifications",
+  "@kAppPermissionsBlockNotificationsOffTitle": {
+    "description": "Title of a permission the user must give before going on (permission gate)."
+  },
+  "kAppPermissionsBlockNotificationsOffMessage": "Notifications are off for GET.ride, so you wouldn't hear ride requests, calls or trip updates. Turn them on in Settings.",
+  "@kAppPermissionsBlockNotificationsOffMessage": {
+    "description": "Why the permission is needed, on the permission gate."
+  },
+  "kAppPermissionsPathIosAlways": "Settings > GET.ride > Location > Always",
+  "@kAppPermissionsPathIosAlways": {
+    "description": "Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language."
+  },
+  "kAppPermissionsPathAndroidAllTheTime": "Settings > Apps > GET.ride > Permissions > Location > Allow all the time",
+  "@kAppPermissionsPathAndroidAllTheTime": {
+    "description": "Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language."
+  },
+  "kAppPermissionsPathIosPrecise": "Settings > GET.ride > Location > Precise Location",
+  "@kAppPermissionsPathIosPrecise": {
+    "description": "Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language."
+  },
+  "kAppPermissionsPathAndroidPrecise": "Settings > Apps > GET.ride > Permissions > Location > Use precise location",
+  "@kAppPermissionsPathAndroidPrecise": {
+    "description": "Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language."
+  },
+  "kAppPermissionsPathIosNotifications": "Settings > GET.ride > Notifications > Allow",
+  "@kAppPermissionsPathIosNotifications": {
+    "description": "Where in the phone's own Settings app the user changes this permission. Use the phone's own menu names in this language."
+  },
+  "kCoinTradeEnterAmount": "Enter an amount greater than 0.",
+  "kCoinTradeRateUnavailable": "Coin rate unavailable. Try again.",
+  "kCoinTradeTooSmall": "Amount is too small to trade.",
+  "kCoinTradeSupplyCapReached": "Supply cap reached — no more GC can be minted.",
+  "kCoinTradeOnlyLeft": "Only {coins} left before the supply cap.",
+  "@kCoinTradeOnlyLeft": {
+    "description": "Buying GET.coin: how much can still be bought. {coins} is the coin amount, e.g. \"12.50\".",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "kCoinTradeNotEnoughWallet": "Not enough balance in GET.wallet.",
+  "kCoinTradeNotEnoughCoin": "Not enough GET.coin to sell.",
+  "kCoinTradeSignInAgain": "Sign in again to trade GET.coin.",
+  "kCoinTradeNotSetUp": "Coin trading is not set up on this server yet.",
+  "kCoinTradeFailed": "Trade failed. Please try again.",
+  "kEkycStartOff": "Identity checks are not available right now. Please try again later.",
+  "kEkycSignInAgain": "Please sign in again.",
+  "kEkycStartFailed": "We couldn't start the identity check. Check your connection and try again.",
+  "kEkycVerified": "Identity verified.",
+  "kEkycBeingReviewed": "Thanks. Your ID is being reviewed; we will let you know shortly.",
+  "kEkycTimedOut": "The identity check timed out. Please start again.",
+  "kEkycNotFinished": "The identity check didn't finish. Please try again.",
+  "kRideCancelDriverTooLong": "Driver taking too long",
+  "@kRideCancelDriverTooLong": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelDriverNotMoving": "Driver isn't moving",
+  "@kRideCancelDriverNotMoving": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelWrongCar": "Car doesn't match",
+  "@kRideCancelWrongCar": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelChangedPlans": "Changed my plans",
+  "@kRideCancelChangedPlans": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelBookedByMistake": "Booked by mistake",
+  "@kRideCancelBookedByMistake": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelDriverAskedCancel": "Driver asked me to cancel",
+  "@kRideCancelDriverAskedCancel": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelOther": "Other",
+  "@kRideCancelOther": {
+    "description": "A reason to cancel a ride, picked from a list."
+  },
+  "kRideCancelDriversTooFar": "Drivers are too far away",
+  "@kRideCancelDriversTooFar": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelHighFares": "High fares",
+  "@kRideCancelHighFares": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelAccidentalRequest": "Accidental request",
+  "@kRideCancelAccidentalRequest": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelWrongPoints": "Wrong pickup or destination point",
+  "@kRideCancelWrongPoints": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelNoOffers": "No offers from drivers",
+  "@kRideCancelNoOffers": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelBetterAlternative": "Better alternative found",
+  "@kRideCancelBetterAlternative": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the rider."
+  },
+  "kRideCancelPassengerNoShow": "Passenger no-show",
+  "@kRideCancelPassengerNoShow": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the driver."
+  },
+  "kRideCancelWrongAddress": "Wrong pickup address",
+  "@kRideCancelWrongAddress": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the driver."
+  },
+  "kRideCancelPassengerCancelled": "Passenger asked to cancel",
+  "@kRideCancelPassengerCancelled": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the driver."
+  },
+  "kRideCancelTrafficTooFar": "Too far / heavy traffic",
+  "@kRideCancelTrafficTooFar": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the driver."
+  },
+  "kRideCancelVehicleIssue": "Vehicle issue",
+  "@kRideCancelVehicleIssue": {
+    "description": "A reason to cancel a ride, picked from a list. Shown to the driver."
+  },
+  "kRideCancelDriverCancelled": "Your driver cancelled this ride.",
+  "@kRideCancelDriverCancelled": {
+    "description": "Popup to the rider when the driver cancels."
+  },
+  "kRideCancelDriverCancelledWhy": "Your driver cancelled this ride: {reason}",
+  "@kRideCancelDriverCancelledWhy": {
+    "description": "Popup to the rider when the driver cancels; {reason} is the driver's reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideCancelByYou": "Cancelled by you",
+  "@kRideCancelByYou": {
+    "description": "A cancelled trip's status in the trip list."
+  },
+  "kRideCancelByPassenger": "Cancelled by passenger",
+  "@kRideCancelByPassenger": {
+    "description": "A cancelled trip's status in the driver's trip list."
+  },
+  "kRideCancelByDriver": "Cancelled by driver",
+  "@kRideCancelByDriver": {
+    "description": "A cancelled trip's status in the rider's trip list."
+  },
+  "kRideCancelCancelled": "Cancelled",
+  "@kRideCancelCancelled": {
+    "description": "A cancelled trip's status in the trip list."
+  },
+  "kRegionServiceSwitchesThisService": "This service",
+  "@kRegionServiceSwitchesThisService": {
+    "description": "Stands for the service's name in \"{service} isn't offered here\" when its name is unknown."
+  },
+  "kRegionServiceSwitchesNotOfferedTitle": "{service} isn't offered here",
+  "@kRegionServiceSwitchesNotOfferedTitle": {
+    "description": "Title of the popup when a booking's service is off at the pickup. {service} is the service's name, e.g. \"Premium\".",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegionServiceSwitchesNotOfferedMessage": "{service} isn't offered for pickups here. Choose another service for this trip.",
+  "@kRegionServiceSwitchesNotOfferedMessage": {
+    "description": "Popup message when a booking's service is off at the pickup. {service} is the service's name.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "kSupportCallSupport": "Support",
+  "@kSupportCallSupport": {
+    "description": "Name shown on the call screen for the support team when no agent has answered yet."
+  },
+  "kSupportCallCalling": "Calling…",
+  "@kSupportCallCalling": {
+    "description": "Status under the name on the call screen."
+  },
+  "kSupportCallIncoming": "Incoming call",
+  "@kSupportCallIncoming": {
+    "description": "Status under the name on the call screen."
+  },
+  "kSupportCallConnecting": "Connecting…",
+  "@kSupportCallConnecting": {
+    "description": "Status under the name on the call screen."
+  },
+  "kSupportCallDeclined": "Call declined",
+  "@kSupportCallDeclined": {
+    "description": "Status under the name on the call screen."
+  },
+  "kSupportCallEnded": "Call ended",
+  "@kSupportCallEnded": {
+    "description": "Status under the name on the call screen."
+  },
+  "kSupportCallNoAnswer": "No answer",
+  "@kSupportCallNoAnswer": {
+    "description": "Status under the name on the call screen."
+  },
+  "kSupportCallMissed": "Missed call",
+  "@kSupportCallMissed": {
+    "description": "Status under the name on the call screen."
+  },
+  "kSupportCallCancelled": "Call cancelled",
+  "@kSupportCallCancelled": {
+    "description": "Status under the name on the call screen."
+  },
+  "kWalletHistoryCatRide": "Ride",
+  "@kWalletHistoryCatRide": {
+    "description": "A category chip that filters the wallet history."
+  },
+  "kWalletHistoryCatReward": "Reward",
+  "@kWalletHistoryCatReward": {
+    "description": "A category chip that filters the wallet history."
+  },
+  "kWalletHistoryCatReferral": "Referral",
+  "@kWalletHistoryCatReferral": {
+    "description": "A category chip that filters the wallet history."
+  },
+  "kWalletHistoryCatTransfer": "Transfer",
+  "@kWalletHistoryCatTransfer": {
+    "description": "A category chip that filters the wallet history."
+  },
+  "kWalletHistoryCatReload": "Reload",
+  "@kWalletHistoryCatReload": {
+    "description": "A category chip that filters the wallet history."
+  },
+  "kWalletHistoryCatRefund": "Refund",
+  "@kWalletHistoryCatRefund": {
+    "description": "A category chip that filters the wallet history."
+  },
+  "kWalletHistoryCatOther": "Other",
+  "@kWalletHistoryCatOther": {
+    "description": "A category chip that filters the wallet history."
+  },
+  "kWalletHistoryTopup": "Wallet Reload",
+  "@kWalletHistoryTopup": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryRechargeIn": "Recharge received",
+  "@kWalletHistoryRechargeIn": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryRechargeOut": "Recharge to GET.credit",
+  "@kWalletHistoryRechargeOut": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryPayment": "Payment",
+  "@kWalletHistoryPayment": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryCommission": "Commission",
+  "@kWalletHistoryCommission": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryRefund": "Refund",
+  "@kWalletHistoryRefund": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryReward": "Ride Reward",
+  "@kWalletHistoryReward": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryRedeem": "Paid with GET.coin",
+  "@kWalletHistoryRedeem": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryTransferOut": "Transfer Sent",
+  "@kWalletHistoryTransferOut": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryTransferIn": "Transfer Received",
+  "@kWalletHistoryTransferIn": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryReferral": "Referral Bonus",
+  "@kWalletHistoryReferral": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryAdjustment": "Adjustment",
+  "@kWalletHistoryAdjustment": {
+    "description": "A wallet transaction's title in the wallet history."
+  },
+  "kWalletHistoryMethodWallet": "Wallet Balance",
+  "@kWalletHistoryMethodWallet": {
+    "description": "How a wallet transaction was paid, in its details."
+  },
+  "kWalletHistoryMethodQr": "QR payment",
+  "@kWalletHistoryMethodQr": {
+    "description": "How a wallet transaction was paid, in its details."
+  },
+  "kWalletHistoryMethodCoinTrade": "GET.coin trade",
+  "@kWalletHistoryMethodCoinTrade": {
+    "description": "How a wallet transaction was paid, in its details."
+  },
+  "kWalletHistoryMethodRideFare": "Ride fare",
+  "@kWalletHistoryMethodRideFare": {
+    "description": "How a wallet transaction was paid, in its details."
+  },
+  "kWalletHistoryThisMonth": "This Month",
+  "@kWalletHistoryThisMonth": {
+    "description": "A month to filter the wallet history by."
+  },
+  "kWalletHistoryLastMonth": "Last Month",
+  "@kWalletHistoryLastMonth": {
+    "description": "A month to filter the wallet history by."
+  },
+  "kDeliveryAddonsCoverNotOffered": "Parcel cover isn't offered here.",
+  "@kDeliveryAddonsCoverNotOffered": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsCoverEnterValue": "Enter the value of your items to cover them.",
+  "@kDeliveryAddonsCoverEnterValue": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsCoverMax": "Parcel cover goes up to {amount} here.",
+  "@kDeliveryAddonsCoverMax": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen. {amount} is a money amount, e.g. \"RM 5,000\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsRoundTripNotOffered": "Round trip isn't offered here.",
+  "@kDeliveryAddonsRoundTripNotOffered": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsStairsFreightOnly": "Stairs are for Freight only.",
+  "@kDeliveryAddonsStairsFreightOnly": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsStairsNotOffered": "Stairs aren't offered here.",
+  "@kDeliveryAddonsStairsNotOffered": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsStairsMaxFloors": "At most {floors} floors without a lift at each end here.",
+  "@kDeliveryAddonsStairsMaxFloors": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen. {floors} is a number of floors.",
+    "placeholders": {
+      "floors": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsStairsNeedHelper": "From {floors} floors without a lift, add a helper.",
+  "@kDeliveryAddonsStairsNeedHelper": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen. {floors} is a number of floors.",
+    "placeholders": {
+      "floors": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsColdFreightOnly": "The cold truck is for Freight only.",
+  "@kDeliveryAddonsColdFreightOnly": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsColdNotOffered": "The cold truck isn't offered here.",
+  "@kDeliveryAddonsColdNotOffered": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsColdLevelNotOffered": "That temperature isn't offered here.",
+  "@kDeliveryAddonsColdLevelNotOffered": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsColdNeedsVehicle": "Choose a refrigerated vehicle for the cold truck.",
+  "@kDeliveryAddonsColdNeedsVehicle": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsCodCourierOnly": "Cash on delivery for the item is for Courier only.",
+  "@kDeliveryAddonsCodCourierOnly": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsCodNotOffered": "Cash on delivery isn't offered here.",
+  "@kDeliveryAddonsCodNotOffered": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsCodEnterCash": "Enter the cash the courier collects for the item.",
+  "@kDeliveryAddonsCodEnterCash": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen."
+  },
+  "kDeliveryAddonsCodMax": "Cash on delivery goes up to {amount} a parcel here.",
+  "@kDeliveryAddonsCodMax": {
+    "description": "Why the delivery add-ons picked can't be booked; shown on the Freight / Courier booking screen. {amount} is a money amount, e.g. \"RM 5,000\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsCoverNote": "{pct}% of the declared value, min {min}, up to {max}",
+  "@kDeliveryAddonsCoverNote": {
+    "description": "Under the parcel cover tick box: its price. {pct} is a number, {min} and {max} money amounts.",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsCodNote": "The recipient pays the driver; it reaches your GET.wallet less {pct}% (min {min})",
+  "@kDeliveryAddonsCodNote": {
+    "description": "Under the cash on delivery tick box. {pct} is a number, {min} a money amount.",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsRoundTripOff": "{pct}% off the way there",
+  "@kDeliveryAddonsRoundTripOff": {
+    "description": "Fills {price} in the round trip note. {pct} is a number.",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsRoundTripFullFare": "at the fare of the way there",
+  "@kDeliveryAddonsRoundTripFullFare": {
+    "description": "Fills {price} in the round trip note."
+  },
+  "kDeliveryAddonsRoundTripNote": "Back to the pickup after the drop-off, {price}. For example, return the empty crates or the signed papers",
+  "@kDeliveryAddonsRoundTripNote": {
+    "description": "Under the round trip tick box. {price} is \"20% off the way there\" or \"at the fare of the way there\".",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsReturnWait": "Wait at drop-off, first {minutes} min free",
+  "@kDeliveryAddonsReturnWait": {
+    "description": "A round trip's wait at the drop-off. {minutes} is a number.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsReturnWaitRule": "then {amount} a minute, up to {minutes} min",
+  "@kDeliveryAddonsReturnWaitRule": {
+    "description": "After \"Wait at drop-off, first 15 min free\". {amount} is money, {minutes} a number.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsReturnWaitFree": "no charge after",
+  "@kDeliveryAddonsReturnWaitFree": {
+    "description": "After \"Wait at drop-off, first 15 min free\" when waiting costs nothing."
+  },
+  "kDeliveryAddonsReturnLegOff": "Return leg ({pct}% off)",
+  "@kDeliveryAddonsReturnLegOff": {
+    "description": "A line of the booking's price breakdown. {pct} is a number.",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsReturnLeg": "Return leg",
+  "@kDeliveryAddonsReturnLeg": {
+    "description": "A line of the booking's price breakdown."
+  },
+  "kDeliveryAddonsCodPays": "COD: recipient pays {amount}",
+  "@kDeliveryAddonsCodPays": {
+    "description": "A line of the booking's price breakdown. {amount} is money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsCodToYou": "to you, less {amount}",
+  "@kDeliveryAddonsCodToYou": {
+    "description": "Beside \"COD: recipient pays RM 50\": the cash reaches the sender less the fee {amount}.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsClaimEnterAmount": "Enter the amount to claim.",
+  "@kDeliveryAddonsClaimEnterAmount": {
+    "description": "Parcel cover claim form check."
+  },
+  "kDeliveryAddonsClaimUpTo": "Claim up to the declared value, {amount}.",
+  "@kDeliveryAddonsClaimUpTo": {
+    "description": "Parcel cover claim form check. {amount} is money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kDeliveryAddonsClaimSayWhat": "Say what happened.",
+  "@kDeliveryAddonsClaimSayWhat": {
+    "description": "Parcel cover claim form check."
+  },
+  "kDeliveryAddonsClaimApproved": "Approved",
+  "@kDeliveryAddonsClaimApproved": {
+    "description": "A parcel cover claim's status."
+  },
+  "kDeliveryAddonsClaimRejected": "Not approved",
+  "@kDeliveryAddonsClaimRejected": {
+    "description": "A parcel cover claim's status."
+  },
+  "kDeliveryAddonsClaimWaiting": "Waiting for a decision",
+  "@kDeliveryAddonsClaimWaiting": {
+    "description": "A parcel cover claim's status."
+  },
+  "kTripCardActionCall": "Call",
+  "@kTripCardActionCall": {
+    "description": "A button on the trip card on the lock screen / notification."
+  },
+  "kTripCardActionChat": "Chat",
+  "@kTripCardActionChat": {
+    "description": "A button on the trip card on the lock screen / notification."
+  },
+  "kTripCardActionShare": "Share trip",
+  "@kTripCardActionShare": {
+    "description": "A button on the trip card on the lock screen / notification."
+  },
+  "kTripCardActionSos": "SOS",
+  "@kTripCardActionSos": {
+    "description": "A button on the trip card on the lock screen / notification."
+  },
+  "kTripCardActionCancel": "Cancel",
+  "@kTripCardActionCancel": {
+    "description": "A button on the trip card on the lock screen / notification."
+  },
+  "kTripCardActionRate": "Rate",
+  "@kTripCardActionRate": {
+    "description": "A button on the trip card on the lock screen / notification."
+  },
+  "kTripCardParcel": "Parcel",
+  "@kTripCardParcel": {
+    "description": "Trip card on the lock screen / in the notification: the parcel when its size is unknown."
+  },
+  "kTripCardParcelSmall": "Small parcel",
+  "@kTripCardParcelSmall": {
+    "description": "Trip card on the lock screen / in the notification."
+  },
+  "kTripCardParcelMedium": "Medium parcel",
+  "@kTripCardParcelMedium": {
+    "description": "Trip card on the lock screen / in the notification."
+  },
+  "kTripCardParcelLarge": "Large parcel",
+  "@kTripCardParcelLarge": {
+    "description": "Trip card on the lock screen / in the notification."
+  },
+  "kTripCardMinutes": "{minutes} min",
+  "@kTripCardMinutes": {
+    "description": "Trip card on the lock screen / in the notification: minutes left. {minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardKmLeft": "{distance} left",
+  "@kTripCardKmLeft": {
+    "description": "Trip card on the lock screen / in the notification: distance left. {distance} is e.g. \"2.3 km\".",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardYourDriver": "Your driver",
+  "@kTripCardYourDriver": {
+    "description": "Trip card on the lock screen / in the notification: stands for the driver's name when it is unknown."
+  },
+  "kTripCardPassenger": "Passenger",
+  "@kTripCardPassenger": {
+    "description": "Trip card on the lock screen / in the notification: stands for the passenger's name when it is unknown."
+  },
+  "kTripCardRoute": "{pickup} to {drop}",
+  "@kTripCardRoute": {
+    "description": "Trip card on the lock screen / in the notification: the trip's route. {pickup} and {drop} are place names.",
+    "placeholders": {
+      "pickup": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardOnTheWay": "On the way",
+  "@kTripCardOnTheWay": {
+    "description": "Trip card on the lock screen / in the notification: the short status chip."
+  },
+  "kTripCardDrvPickUp": "Pick up {rider}",
+  "@kTripCardDrvPickUp": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {rider} is the passenger's first name.",
+    "placeholders": {
+      "rider": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDrvPickUpIn": "Pick up {rider} in {minutes} min",
+  "@kTripCardDrvPickUpIn": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {rider} is the passenger's first name. {minutes} is a number of minutes.",
+    "placeholders": {
+      "rider": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDrvCollectParcel": "Collect the parcel",
+  "@kTripCardDrvCollectParcel": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardDrvCollectParcelIn": "Collect the parcel in {minutes} min",
+  "@kTripCardDrvCollectParcelIn": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDrvGoToLoading": "Go to the loading point",
+  "@kTripCardDrvGoToLoading": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardDrvLoadingIn": "Loading point in {minutes} min",
+  "@kTripCardDrvLoadingIn": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardWaiting": "Waiting",
+  "@kTripCardWaiting": {
+    "description": "Trip card on the lock screen / in the notification: the short status chip."
+  },
+  "kTripCardDrvWaitingFor": "Waiting for {rider}",
+  "@kTripCardDrvWaitingFor": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {rider} is the passenger's first name.",
+    "placeholders": {
+      "rider": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDrvCollectFrom": "Collect the parcel from {rider}",
+  "@kTripCardDrvCollectFrom": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {rider} is the passenger's first name.",
+    "placeholders": {
+      "rider": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDrvLoadingCargo": "Loading the cargo",
+  "@kTripCardDrvLoadingCargo": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardDrvAt": "At {place}",
+  "@kTripCardDrvAt": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline. {place} is the pickup.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardOnTrip": "On trip",
+  "@kTripCardOnTrip": {
+    "description": "Trip card on the lock screen / in the notification: the short status chip."
+  },
+  "kTripCardDrvToDropOff": "On the way to the drop-off",
+  "@kTripCardDrvToDropOff": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardDrvToDeliver": "On the way to deliver",
+  "@kTripCardDrvToDeliver": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardDrvDropOffAt": "Drop-off at {time}",
+  "@kTripCardDrvDropOffAt": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDrvDeliveryAt": "Delivery at {time}",
+  "@kTripCardDrvDeliveryAt": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDone": "Done",
+  "@kTripCardDone": {
+    "description": "Trip card on the lock screen / in the notification: the short status chip."
+  },
+  "kTripCardDrvTripComplete": "Trip complete",
+  "@kTripCardDrvTripComplete": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardParcelDelivered": "Parcel delivered",
+  "@kTripCardParcelDelivered": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardCargoDelivered": "Cargo delivered",
+  "@kTripCardCargoDelivered": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardFinding": "Finding",
+  "@kTripCardFinding": {
+    "description": "Trip card on the lock screen / in the notification: the short status chip."
+  },
+  "kTripCardLookingDriver": "Looking for a driver",
+  "@kTripCardLookingDriver": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardLookingCourier": "Looking for a courier",
+  "@kTripCardLookingCourier": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardLookingVan": "Looking for a van or lorry",
+  "@kTripCardLookingVan": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardFreight": "Freight",
+  "@kTripCardFreight": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline. The service when its name is unknown."
+  },
+  "kTripCardRide": "Ride",
+  "@kTripCardRide": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline. The service when its name is unknown."
+  },
+  "kTripCardOffersHere": "Offers will show here",
+  "@kTripCardOffersHere": {
+    "description": "Trip card on the lock screen / in the notification: the footer."
+  },
+  "kTripCardDriverOnTheWay": "{driver} is on the way",
+  "@kTripCardDriverOnTheWay": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or \"Your driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDriverMinAway": "{driver} is {minutes} min away",
+  "@kTripCardDriverMinAway": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or \"Your driver\". {minutes} is a number of minutes.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDriverComingParcel": "{driver} is coming for the parcel",
+  "@kTripCardDriverComingParcel": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or \"Your driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDriverPicksUpIn": "{driver} picks up in {minutes} min",
+  "@kTripCardDriverPicksUpIn": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or \"Your driver\". {minutes} is a number of minutes.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDriverComingLoad": "{driver} is coming to load",
+  "@kTripCardDriverComingLoad": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or \"Your driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDriverLoadsIn": "{driver} loads in {minutes} min",
+  "@kTripCardDriverLoadsIn": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or \"Your driver\". {minutes} is a number of minutes.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardArrived": "Arrived",
+  "@kTripCardArrived": {
+    "description": "Trip card on the lock screen / in the notification: the short status chip."
+  },
+  "kTripCardHere": "Here",
+  "@kTripCardHere": {
+    "description": "Trip card on the lock screen / in the notification: the shortest status, beside the clock (one short word)."
+  },
+  "kTripCardDriverArrived": "{driver} has arrived",
+  "@kTripCardDriverArrived": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or \"Your driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardArrivedEmphasis": "arrived",
+  "@kTripCardArrivedEmphasis": {
+    "description": "The words of \"{driver} has arrived\" shown in bold: copy them exactly from that translation."
+  },
+  "kTripCardMeetAt": "Meet at {place}",
+  "@kTripCardMeetAt": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline. {place} is the pickup.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDriverAtPickup": "{driver} is at the pickup",
+  "@kTripCardDriverAtPickup": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {driver} is the driver's first name, or \"Your driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardAtPickupEmphasis": "at the pickup",
+  "@kTripCardAtPickupEmphasis": {
+    "description": "The words of \"{driver} is at the pickup\" shown in bold: copy them exactly from that translation."
+  },
+  "kTripCardHandOver": "Hand over the parcel",
+  "@kTripCardHandOver": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline."
+  },
+  "kTripCardLoading": "Loading",
+  "@kTripCardLoading": {
+    "description": "Trip card on the lock screen / in the notification: the short status chip."
+  },
+  "kTripCardLoad": "Load",
+  "@kTripCardLoad": {
+    "description": "Trip card on the lock screen / in the notification: the shortest status (one short word)."
+  },
+  "kTripCardLoadingYourCargo": "Loading your cargo",
+  "@kTripCardLoadingYourCargo": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardDriverAtLoading": "{driver} is at the loading point",
+  "@kTripCardDriverAtLoading": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline. {driver} is the driver's first name, or \"Your driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardYouOnYourWay": "You are on your way",
+  "@kTripCardYouOnYourWay": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardYouArriveAt": "You will arrive at {time}",
+  "@kTripCardYouArriveAt": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardShareTrip": "Share your trip",
+  "@kTripCardShareTrip": {
+    "description": "Trip card on the lock screen / in the notification: the footer."
+  },
+  "kTripCardFamilyFollow": "Family can follow you live",
+  "@kTripCardFamilyFollow": {
+    "description": "Trip card on the lock screen / in the notification: the footer."
+  },
+  "kTripCardOnWay": "On way",
+  "@kTripCardOnWay": {
+    "description": "Trip card on the lock screen / in the notification: the shortest status (very short)."
+  },
+  "kTripCardParcelOnTheWay": "Parcel on the way",
+  "@kTripCardParcelOnTheWay": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardDeliversAt": "Delivers at {time}",
+  "@kTripCardDeliversAt": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardParcelPickedUp": "Parcel picked up",
+  "@kTripCardParcelPickedUp": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline."
+  },
+  "kTripCardParcelPickedUpAt": "Parcel picked up at {time}",
+  "@kTripCardParcelPickedUpAt": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline. {time} is a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardCargoOnTheWay": "Cargo on the way",
+  "@kTripCardCargoOnTheWay": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardArrivesAt": "Arrives at {time}",
+  "@kTripCardArrivesAt": {
+    "description": "Trip card on the lock screen / in the notification: the headline. {time} is a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardYouArrived": "You have arrived",
+  "@kTripCardYouArrived": {
+    "description": "Trip card on the lock screen / in the notification: the headline."
+  },
+  "kTripCardHowWasRide": "How was your ride?",
+  "@kTripCardHowWasRide": {
+    "description": "Trip card on the lock screen / in the notification: the footer."
+  },
+  "kTripCardTapToRate": "Tap to rate {driver}",
+  "@kTripCardTapToRate": {
+    "description": "Trip card on the lock screen / in the notification: the footer. {driver} is the driver's first name, or \"Your driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardDelivered": "Delivered",
+  "@kTripCardDelivered": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline."
+  },
+  "kTripCardReceivedBy": "Received by {name}",
+  "@kTripCardReceivedBy": {
+    "description": "Trip card on the lock screen / in the notification: the line under the headline. {name} is the recipient's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripCardHowWasDelivery": "How was the delivery?",
+  "@kTripCardHowWasDelivery": {
+    "description": "Trip card on the lock screen / in the notification: the footer."
+  },
+  "kTripCardHowWasMove": "How was the move?",
+  "@kTripCardHowWasMove": {
+    "description": "Trip card on the lock screen / in the notification: the footer."
+  },
+  "kLiveEtaArrivingNarrow": "Arriving in {minutes} min · {distance}",
+  "@kLiveEtaArrivingNarrow": {
+    "description": "The ETA pill on the trip map. {minutes} is a number of minutes, {distance} e.g. \"2.3 km\", {time} a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "kLiveEtaTripNarrow": "{minutes} min · {distance}",
+  "@kLiveEtaTripNarrow": {
+    "description": "The ETA pill on the trip map. {minutes} is a number of minutes, {distance} e.g. \"2.3 km\", {time} a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "kLiveEtaArriving": "Arriving in {minutes} min · {time} · {distance}",
+  "@kLiveEtaArriving": {
+    "description": "The ETA pill on the trip map. {minutes} is a number of minutes, {distance} e.g. \"2.3 km\", {time} a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "kLiveEtaTrip": "Arrive at {time} · {minutes} min · {distance}",
+  "@kLiveEtaTrip": {
+    "description": "The ETA pill on the trip map. {minutes} is a number of minutes, {distance} e.g. \"2.3 km\", {time} a clock time, e.g. \"10:42\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "kSigninChecksRoleStandAdmin": "stand admin",
+  "@kSigninChecksRoleStandAdmin": {
+    "description": "A role's name, lower case, inside sentences on the dispatch sign-in steps (e.g. \"We check the ID of every {role}\")."
+  },
+  "kSigninChecksRoleFleetOwner": "fleet owner",
+  "@kSigninChecksRoleFleetOwner": {
+    "description": "A role's name, lower case, inside sentences on the dispatch sign-in steps (e.g. \"We check the ID of every {role}\")."
+  },
+  "kSigninChecksRoleStandStaff": "stand staff",
+  "@kSigninChecksRoleStandStaff": {
+    "description": "A role's name, lower case, inside sentences on the dispatch sign-in steps (e.g. \"We check the ID of every {role}\")."
+  },
+  "kSigninChecksRoleDispatch": "dispatch",
+  "@kSigninChecksRoleDispatch": {
+    "description": "A role's name, lower case, inside sentences on the dispatch sign-in steps (e.g. \"We check the ID of every {role}\")."
+  },
+  "kSigninChecksLineId": "ID",
+  "@kSigninChecksLineId": {
+    "description": "The dispatch sign-in waiting page: the ID document sent."
+  },
+  "kSigninChecksLinePhoto": "Photo",
+  "@kSigninChecksLinePhoto": {
+    "description": "The dispatch sign-in waiting page: the selfie sent."
+  },
+  "kSigninChecksStateApproved": "Approved",
+  "@kSigninChecksStateApproved": {
+    "description": "The dispatch sign-in waiting page: where a thing sent stands."
+  },
+  "kSigninChecksStateWaiting": "Waiting for review",
+  "@kSigninChecksStateWaiting": {
+    "description": "The dispatch sign-in waiting page: where a thing sent stands."
+  },
+  "kSigninChecksStateNotSent": "Not sent",
+  "@kSigninChecksStateNotSent": {
+    "description": "The dispatch sign-in waiting page: where a thing sent stands."
+  },
+  "kSigninChecksStateReceived": "Received",
+  "@kSigninChecksStateReceived": {
+    "description": "The dispatch sign-in waiting page: where a thing sent stands."
+  },
+  "kSigninChecksStateNotAccepted": "Not accepted",
+  "@kSigninChecksStateNotAccepted": {
+    "description": "The dispatch sign-in waiting page: where a thing sent stands."
+  },
+  "kSigninChecksRejectBlurry": "Photo blurry",
+  "@kSigninChecksRejectBlurry": {
+    "description": "Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps."
+  },
+  "kSigninChecksRejectFaceUnclear": "Face not clear",
+  "@kSigninChecksRejectFaceUnclear": {
+    "description": "Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps."
+  },
+  "kSigninChecksRejectNameMismatch": "Name doesn't match",
+  "@kSigninChecksRejectNameMismatch": {
+    "description": "Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps."
+  },
+  "kSigninChecksRejectExpired": "Expired",
+  "@kSigninChecksRejectExpired": {
+    "description": "Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps."
+  },
+  "kSigninChecksRejectWrongDocument": "Wrong document",
+  "@kSigninChecksRejectWrongDocument": {
+    "description": "Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps."
+  },
+  "kSigninChecksRejectOther": "Other",
+  "@kSigninChecksRejectOther": {
+    "description": "Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps."
+  },
+  "kSigninChecksRejectDuplicateId": "ID on another account",
+  "@kSigninChecksRejectDuplicateId": {
+    "description": "Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps."
+  },
+  "kSigninChecksRejectDuplicateFace": "Face on another account",
+  "@kSigninChecksRejectDuplicateFace": {
+    "description": "Why an admin did not accept the person's selfie or ID, shown to them on the dispatch sign-in steps."
+  },
+  "kObdPidRpm": "Engine RPM",
+  "@kObdPidRpm": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdPidSpeed": "Vehicle speed",
+  "@kObdPidSpeed": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdPidCoolantTemp": "Coolant temp",
+  "@kObdPidCoolantTemp": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdPidEngineLoad": "Engine load",
+  "@kObdPidEngineLoad": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdPidThrottle": "Throttle",
+  "@kObdPidThrottle": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdPidFuelLevel": "Fuel level",
+  "@kObdPidFuelLevel": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdPidModuleVoltage": "Battery / ECU voltage",
+  "@kObdPidModuleVoltage": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdPidIntakeTemp": "Intake air temp",
+  "@kObdPidIntakeTemp": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdPidOdometer": "Odometer",
+  "@kObdPidOdometer": {
+    "description": "A live engine reading on the OBD-II reader page (Meter Digital)."
+  },
+  "kObdVehicleSilent": "The reader is connected, but the vehicle isn't answering standard OBD-II. Most electric cars don't: they keep battery, range and odometer in their own maker-specific data. On a car with an engine, switch the ignition on (or the car to Ready) and it will start answering.",
+  "@kObdVehicleSilent": {
+    "description": "OBD-II reader page: the reader is connected but the vehicle does not answer."
+  },
+  "kEvProfileSignalSoc": "Battery",
+  "@kEvProfileSignalSoc": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalRange": "Range",
+  "@kEvProfileSignalRange": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalOdometer": "Odometer",
+  "@kEvProfileSignalOdometer": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalSoh": "Battery health",
+  "@kEvProfileSignalSoh": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalAuxVoltage": "12 V battery",
+  "@kEvProfileSignalAuxVoltage": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalCharging": "Charging",
+  "@kEvProfileSignalCharging": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalSpeed": "Speed",
+  "@kEvProfileSignalSpeed": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalBatteryTemp": "Battery temperature",
+  "@kEvProfileSignalBatteryTemp": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalHvVoltage": "High-voltage battery",
+  "@kEvProfileSignalHvVoltage": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileSignalHvCurrent": "Battery current",
+  "@kEvProfileSignalHvCurrent": {
+    "description": "An electric car's live reading on the meter's EV panel."
+  },
+  "kEvProfileYes": "Yes",
+  "@kEvProfileYes": {
+    "description": "EV panel: the car is charging."
+  },
+  "kEvProfileNo": "No",
+  "@kEvProfileNo": {
+    "description": "EV panel: the car is not charging."
+  },
+  "kVehicleInfoIdVin": "VIN",
+  "@kVehicleInfoIdVin": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a vehicle identity row."
+  },
+  "kVehicleInfoIdCalibrationId": "Calibration ID",
+  "@kVehicleInfoIdCalibrationId": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a vehicle identity row."
+  },
+  "kVehicleInfoIdCvn": "Calibration verification number",
+  "@kVehicleInfoIdCvn": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a vehicle identity row."
+  },
+  "kVehicleInfoIdEcuName": "ECU name",
+  "@kVehicleInfoIdEcuName": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a vehicle identity row."
+  },
+  "kVehicleInfoCountryChina": "China",
+  "@kVehicleInfoCountryChina": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryFrance": "France",
+  "@kVehicleInfoCountryFrance": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryGermany": "Germany",
+  "@kVehicleInfoCountryGermany": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryIndonesia": "Indonesia",
+  "@kVehicleInfoCountryIndonesia": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryItaly": "Italy",
+  "@kVehicleInfoCountryItaly": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryJapan": "Japan",
+  "@kVehicleInfoCountryJapan": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryMalaysia": "Malaysia",
+  "@kVehicleInfoCountryMalaysia": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountrySouthKorea": "South Korea",
+  "@kVehicleInfoCountrySouthKorea": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryThailand": "Thailand",
+  "@kVehicleInfoCountryThailand": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryUnitedKingdom": "United Kingdom",
+  "@kVehicleInfoCountryUnitedKingdom": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoCountryUnitedStates": "United States",
+  "@kVehicleInfoCountryUnitedStates": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the country a vehicle was made in, read from its VIN."
+  },
+  "kVehicleInfoDtcStored": "Stored codes",
+  "@kVehicleInfoDtcStored": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a list of fault codes."
+  },
+  "kVehicleInfoDtcStoredHint": "Confirmed faults — these are what turn the check-engine light on.",
+  "@kVehicleInfoDtcStoredHint": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): under the list's title."
+  },
+  "kVehicleInfoDtcPending": "Pending codes",
+  "@kVehicleInfoDtcPending": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a list of fault codes."
+  },
+  "kVehicleInfoDtcPendingHint": "Seen once and not yet confirmed. They clear themselves if the fault does not repeat.",
+  "@kVehicleInfoDtcPendingHint": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): under the list's title."
+  },
+  "kVehicleInfoDtcPermanent": "Permanent codes",
+  "@kVehicleInfoDtcPermanent": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a list of fault codes."
+  },
+  "kVehicleInfoDtcPermanentHint": "Cannot be cleared by a scan tool — the vehicle erases them itself once the repair is verified.",
+  "@kVehicleInfoDtcPermanentHint": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): under the list's title."
+  },
+  "kVehicleInfoSystemPowertrain": "Powertrain",
+  "@kVehicleInfoSystemPowertrain": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to."
+  },
+  "kVehicleInfoSystemChassis": "Chassis",
+  "@kVehicleInfoSystemChassis": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to."
+  },
+  "kVehicleInfoSystemBody": "Body",
+  "@kVehicleInfoSystemBody": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to."
+  },
+  "kVehicleInfoSystemNetwork": "Network",
+  "@kVehicleInfoSystemNetwork": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to."
+  },
+  "kVehicleInfoSystemUnknown": "Unknown system",
+  "@kVehicleInfoSystemUnknown": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the vehicle system a fault code belongs to."
+  },
+  "kVehicleInfoAreaFuelAirAux": "Fuel and air metering, auxiliary emission controls",
+  "@kVehicleInfoAreaFuelAirAux": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoAreaFuelAir": "Fuel and air metering",
+  "@kVehicleInfoAreaFuelAir": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoAreaFuelAirInjector": "Fuel and air metering — injector circuit",
+  "@kVehicleInfoAreaFuelAirInjector": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoAreaIgnition": "Ignition system or misfire",
+  "@kVehicleInfoAreaIgnition": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoAreaAuxEmission": "Auxiliary emission controls",
+  "@kVehicleInfoAreaAuxEmission": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoAreaSpeedIdle": "Vehicle speed, idle control, auxiliary inputs",
+  "@kVehicleInfoAreaSpeedIdle": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoAreaComputerOutput": "Computer output circuit",
+  "@kVehicleInfoAreaComputerOutput": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoAreaTransmission": "Transmission",
+  "@kVehicleInfoAreaTransmission": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoAreaTransmissionModule": "Transmission / control module",
+  "@kVehicleInfoAreaTransmissionModule": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): what part of the engine a fault code covers."
+  },
+  "kVehicleInfoScopeGeneric": "generic (SAE)",
+  "@kVehicleInfoScopeGeneric": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a fault code that means the same on every car."
+  },
+  "kVehicleInfoScopeMaker": "manufacturer-specific",
+  "@kVehicleInfoScopeMaker": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a fault code whose meaning depends on the car maker."
+  },
+  "kVehicleInfoMonitorMisfire": "Misfire",
+  "@kVehicleInfoMonitorMisfire": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorFuelSystem": "Fuel system",
+  "@kVehicleInfoMonitorFuelSystem": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorComponents": "Components",
+  "@kVehicleInfoMonitorComponents": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorCatalyst": "Catalyst",
+  "@kVehicleInfoMonitorCatalyst": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorHeatedCatalyst": "Heated catalyst",
+  "@kVehicleInfoMonitorHeatedCatalyst": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorEvap": "Evaporative system",
+  "@kVehicleInfoMonitorEvap": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorSecondaryAir": "Secondary air system",
+  "@kVehicleInfoMonitorSecondaryAir": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorAcRefrigerant": "A/C refrigerant",
+  "@kVehicleInfoMonitorAcRefrigerant": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorOxygenSensor": "Oxygen sensor",
+  "@kVehicleInfoMonitorOxygenSensor": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorOxygenSensorHeater": "Oxygen sensor heater",
+  "@kVehicleInfoMonitorOxygenSensorHeater": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorEgr": "EGR system",
+  "@kVehicleInfoMonitorEgr": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorNmhcCatalyst": "NMHC catalyst",
+  "@kVehicleInfoMonitorNmhcCatalyst": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorNoxAftertreatment": "NOx / SCR aftertreatment",
+  "@kVehicleInfoMonitorNoxAftertreatment": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorBoostPressure": "Boost pressure",
+  "@kVehicleInfoMonitorBoostPressure": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorExhaustGasSensor": "Exhaust gas sensor",
+  "@kVehicleInfoMonitorExhaustGasSensor": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorPmFilter": "Particulate filter",
+  "@kVehicleInfoMonitorPmFilter": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoMonitorEgrVvt": "EGR and VVT",
+  "@kVehicleInfoMonitorEgrVvt": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): an emissions self-test (readiness monitor)."
+  },
+  "kVehicleInfoProbeFirmware": "Adapter firmware",
+  "@kVehicleInfoProbeFirmware": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a row about the OBD-II reader itself."
+  },
+  "kVehicleInfoProbeDeviceDescription": "Device description",
+  "@kVehicleInfoProbeDeviceDescription": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a row about the OBD-II reader itself."
+  },
+  "kVehicleInfoProbeBatteryVoltage": "Battery voltage (adapter)",
+  "@kVehicleInfoProbeBatteryVoltage": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a row about the OBD-II reader itself."
+  },
+  "kVehicleInfoProbeProtocol": "Protocol",
+  "@kVehicleInfoProbeProtocol": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a row about the OBD-II reader itself."
+  },
+  "kVehicleInfoWriteClearDtcLabel": "Clear trouble codes",
+  "@kVehicleInfoWriteClearDtcLabel": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a button that writes to the reader or the vehicle."
+  },
+  "kVehicleInfoWriteClearDtcDescription": "Mode 04 — erases stored and pending fault codes, switches the check-engine light off and resets the readiness monitors.",
+  "@kVehicleInfoWriteClearDtcDescription": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): under the button, what it does."
+  },
+  "kVehicleInfoWriteClearDtcWarningTitle": "Clear diagnostic trouble codes?",
+  "@kVehicleInfoWriteClearDtcWarningTitle": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): title of the warning before it runs."
+  },
+  "kVehicleInfoWriteClearDtcWarningBody": "This writes to your vehicle's ECU. It erases stored and pending fault codes, turns off the check-engine light and resets every readiness monitor to \"not ready\".\n\nThe underlying fault is not repaired — if it is still present the code comes back. Clearing also wipes the emissions readiness data, so the vehicle may fail an inspection until it has completed a full drive cycle.\n\nOnly do this with the engine off and the vehicle stationary.",
+  "@kVehicleInfoWriteClearDtcWarningBody": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the warning before it runs."
+  },
+  "kVehicleInfoWriteClearDtcConfirmLabel": "Clear codes",
+  "@kVehicleInfoWriteClearDtcConfirmLabel": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the button that runs it, in the warning."
+  },
+  "kVehicleInfoWriteSetProtocolLabel": "Set CAN protocol",
+  "@kVehicleInfoWriteSetProtocolLabel": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a button that writes to the reader or the vehicle."
+  },
+  "kVehicleInfoWriteSetProtocolDescription": "Pins the adapter to a specific OBD-II protocol instead of auto-detecting it. Useful when a vehicle negotiates the wrong one.",
+  "@kVehicleInfoWriteSetProtocolDescription": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): under the button, what it does."
+  },
+  "kVehicleInfoWriteSetProtocolWarningTitle": "Change the adapter protocol?",
+  "@kVehicleInfoWriteSetProtocolWarningTitle": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): title of the warning before it runs."
+  },
+  "kVehicleInfoWriteSetProtocolWarningBody": "This reconfigures the reader, not the vehicle. The live link drops while it re-negotiates, and picking a protocol your vehicle does not speak means no data at all until you set it back to automatic.",
+  "@kVehicleInfoWriteSetProtocolWarningBody": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the warning before it runs."
+  },
+  "kVehicleInfoWriteSetProtocolConfirmLabel": "Set protocol",
+  "@kVehicleInfoWriteSetProtocolConfirmLabel": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the button that runs it, in the warning."
+  },
+  "kVehicleInfoWriteResetAdapterLabel": "Reset reader",
+  "@kVehicleInfoWriteResetAdapterLabel": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a button that writes to the reader or the vehicle."
+  },
+  "kVehicleInfoWriteResetAdapterDescription": "Sends ATZ — a full adapter reset, as if it had been unplugged and plugged back in. Does not touch the vehicle.",
+  "@kVehicleInfoWriteResetAdapterDescription": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): under the button, what it does."
+  },
+  "kVehicleInfoWriteResetAdapterWarningTitle": "Reset the reader?",
+  "@kVehicleInfoWriteResetAdapterWarningTitle": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): title of the warning before it runs."
+  },
+  "kVehicleInfoWriteResetAdapterWarningBody": "The adapter restarts and the link drops. Nothing is written to the vehicle. The app reconnects afterwards, which takes a few seconds.",
+  "@kVehicleInfoWriteResetAdapterWarningBody": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the warning before it runs."
+  },
+  "kVehicleInfoWriteResetAdapterConfirmLabel": "Reset reader",
+  "@kVehicleInfoWriteResetAdapterConfirmLabel": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the button that runs it, in the warning."
+  },
+  "kVehicleInfoWriteRawCommandLabel": "Send raw command",
+  "@kVehicleInfoWriteRawCommandLabel": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): a button that writes to the reader or the vehicle."
+  },
+  "kVehicleInfoWriteRawCommandDescription": "Sends a command through the reader: AT commands go to the reader itself, OBD-II service commands on to the car's ECUs. For diagnosing an uncooperative reader, or for vehicle-specific commands you already know.",
+  "@kVehicleInfoWriteRawCommandDescription": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): under the button, what it does."
+  },
+  "kVehicleInfoWriteRawCommandWarningTitle": "Send a raw command?",
+  "@kVehicleInfoWriteRawCommandWarningTitle": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): title of the warning before it runs."
+  },
+  "kVehicleInfoWriteRawCommandWarningBody": "Raw commands are passed to the adapter, and OBD-II service commands are passed on to your vehicle's ECUs, unchecked.\n\nA mistyped command is usually harmless — the adapter answers \"?\" — but the writing services (04, 08, 2F, 31, 3E and the manufacturer-specific ranges) can change how the vehicle runs, clear data you cannot restore, or leave a module in a diagnostic state until it is power-cycled.\n\nOnly send commands you understand, with the vehicle stationary.",
+  "@kVehicleInfoWriteRawCommandWarningBody": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the warning before it runs."
+  },
+  "kVehicleInfoWriteRawCommandConfirmLabel": "Send command",
+  "@kVehicleInfoWriteRawCommandConfirmLabel": {
+    "description": "Vehicle info page (OBD-II reader, Meter Digital): the button that runs it, in the warning."
+  },
+  "kVehicleInfoWriteNeedReader": "Connect the OBD-II reader first.",
+  "@kVehicleInfoWriteNeedReader": {
+    "description": "Vehicle info page: why a write can't run now, under its button."
+  },
+  "kVehicleInfoWriteDemo": "Demo Mode is virtual data — nothing can be written to a vehicle.",
+  "@kVehicleInfoWriteDemo": {
+    "description": "Vehicle info page: why a write can't run now, under its button."
+  },
+  "kVehicleInfoWriteStopFirst": "Stop the vehicle before writing to it.",
+  "@kVehicleInfoWriteStopFirst": {
+    "description": "Vehicle info page: why a write can't run now, under its button."
+  },
+  "kVehicleInfoWriteNoMode04": "This vehicle did not report mode 04 (clear codes) as supported.",
+  "@kVehicleInfoWriteNoMode04": {
+    "description": "Vehicle info page: why a write can't run now, under its button."
+  },
+  "kVehicleInfoRawEnter": "Enter a command.",
+  "@kVehicleInfoRawEnter": {
+    "description": "Vehicle info page: what is wrong with the raw command typed."
+  },
+  "kVehicleInfoRawTooLong": "Commands are at most 24 characters.",
+  "@kVehicleInfoRawTooLong": {
+    "description": "Vehicle info page: what is wrong with the raw command typed."
+  },
+  "kVehicleInfoRawChars": "Only letters, digits and @ are valid in an ELM327 command.",
+  "@kVehicleInfoRawChars": {
+    "description": "Vehicle info page: what is wrong with the raw command typed."
+  },
+  "kVehicleInfoRawWholeBytes": "An OBD-II request is whole bytes — use an even number of hex digits.",
+  "@kVehicleInfoRawWholeBytes": {
+    "description": "Vehicle info page: what is wrong with the raw command typed."
+  },
+  "kVehicleInfoRawHex": "An OBD-II request is hexadecimal. Adapter commands start with AT.",
+  "@kVehicleInfoRawHex": {
+    "description": "Vehicle info page: what is wrong with the raw command typed."
   }
 }

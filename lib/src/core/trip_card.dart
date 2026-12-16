@@ -24,6 +24,7 @@ import '../data/models.dart';
 import 'driver_eta.dart';
 import 'format.dart';
 import 'live_eta.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Where the trip is.
 enum TripCardStage {
@@ -63,15 +64,21 @@ enum TripCardService {
 /// the ride's call, its chat, the share-trip link, the SOS sheet, the
 /// cancel question, or the trip itself (to rate it).
 enum TripCardAction {
-  call('Call'),
-  chat('Chat'),
-  share('Share trip'),
-  sos('SOS'),
-  cancel('Cancel'),
-  rate('Rate');
+  call,
+  chat,
+  share,
+  sos,
+  cancel,
+  rate;
 
-  const TripCardAction(this.label);
-  final String label;
+  String get label => switch (this) {
+    call => appText.kTripCardActionCall,
+    chat => appText.kTripCardActionChat,
+    share => appText.kTripCardActionShare,
+    sos => appText.kTripCardActionSos,
+    cancel => appText.kTripCardActionCancel,
+    rate => appText.kTripCardActionRate,
+  };
 
   static TripCardAction? parse(String? s) {
     for (final a in values) {
@@ -444,10 +451,10 @@ String _first(String? name) {
 String _clock(DateTime t) => DateFormat('h:mm').format(t.toLocal());
 
 String _parcel(String? size) => switch ((size ?? '').toUpperCase()) {
-  'S' => 'Small parcel',
-  'M' => 'Medium parcel',
-  'L' => 'Large parcel',
-  _ => 'Parcel',
+  'S' => appText.kTripCardParcelSmall,
+  'M' => appText.kTripCardParcelMedium,
+  'L' => appText.kTripCardParcelLarge,
+  _ => appText.kTripCardParcel,
 };
 
 String _join(Iterable<String?> parts) => [
@@ -456,8 +463,8 @@ String _join(Iterable<String?> parts) => [
 ].join(' · ');
 
 String _left(int? mins, double? km) => _join([
-  if (mins != null) '$mins min',
-  if (km != null) '${formatDistance(km)} left',
+  if (mins != null) appText.kTripCardMinutes('$mins'),
+  if (km != null) appText.kTripCardKmLeft(formatDistance(km)),
 ]);
 
 String _paid(RideRequest r) {
@@ -486,11 +493,11 @@ TripCard? buildTripCard(
   final mins = eta?.minutes.ceil().clamp(1, 24 * 60);
   final at = mins == null ? null : now.add(Duration(minutes: mins));
   final km = eta?.km;
-  final driverName = _first(ride.partnerName).isEmpty ? 'Your driver' : _first(ride.partnerName);
+  final driverName = _first(ride.partnerName).isEmpty ? appText.kTripCardYourDriver : _first(ride.partnerName);
   // The person in the car: the passenger booked for, else the rider.
-  final rider = _first(ride.passengerName).isEmpty ? 'Passenger' : _first(ride.passengerName);
+  final rider = _first(ride.passengerName).isEmpty ? appText.kTripCardPassenger : _first(ride.passengerName);
   final progress = tripCardProgress(stage, fraction);
-  final route = '${ride.pickupLabel} to ${ride.dropLabel}';
+  final route = appText.kTripCardRoute(ride.pickupLabel, ride.dropLabel);
 
   TripCard card({
     required String chip,
@@ -524,54 +531,54 @@ TripCard? buildTripCard(
     actions: actions.take(tripCardMaxActions).toList(),
   );
 
-  final minChip = mins == null ? null : '$mins min';
+  final minChip = mins == null ? null : appText.kTripCardMinutes('$mins');
   final clock = at == null ? null : formatTime(at);
 
   if (asDriver) {
     const talk = [TripCardAction.call, TripCardAction.chat, TripCardAction.sos];
     return switch (stage) {
       TripCardStage.toPickup => card(
-        chip: minChip ?? 'On the way',
+        chip: minChip ?? appText.kTripCardOnTheWay,
         headline: switch (service) {
-          TripCardService.ride => mins == null ? 'Pick up $rider' : 'Pick up $rider in $mins min',
-          TripCardService.courier => mins == null ? 'Collect the parcel' : 'Collect the parcel in $mins min',
-          TripCardService.freight => mins == null ? 'Go to the loading point' : 'Loading point in $mins min',
+          TripCardService.ride => mins == null ? appText.kTripCardDrvPickUp(rider) : appText.kTripCardDrvPickUpIn(rider, '$mins'),
+          TripCardService.courier => mins == null ? appText.kTripCardDrvCollectParcel : appText.kTripCardDrvCollectParcelIn('$mins'),
+          TripCardService.freight => mins == null ? appText.kTripCardDrvGoToLoading : appText.kTripCardDrvLoadingIn('$mins'),
         },
         emphasis: minChip,
         subline: _join([ride.pickupLabel, if (km != null) formatDistance(km)]),
         actions: talk,
       ),
       TripCardStage.arrived => card(
-        chip: 'Waiting',
+        chip: appText.kTripCardWaiting,
         headline: switch (service) {
-          TripCardService.ride => 'Waiting for $rider',
-          TripCardService.courier => 'Collect the parcel from $rider',
-          TripCardService.freight => 'Loading the cargo',
+          TripCardService.ride => appText.kTripCardDrvWaitingFor(rider),
+          TripCardService.courier => appText.kTripCardDrvCollectFrom(rider),
+          TripCardService.freight => appText.kTripCardDrvLoadingCargo,
         },
         emphasis: service == TripCardService.freight ? null : rider,
-        subline: 'At ${ride.pickupDoor ?? ride.pickupLabel}',
+        subline: appText.kTripCardDrvAt(ride.pickupDoor ?? ride.pickupLabel),
         actions: talk,
       ),
       TripCardStage.onTrip => card(
-        chip: clock ?? 'On trip',
-        compact: at == null ? 'On trip' : _clock(at),
+        chip: clock ?? appText.kTripCardOnTrip,
+        compact: at == null ? appText.kTripCardOnTrip : _clock(at),
         headline: clock == null
-            ? (service == TripCardService.ride ? 'On the way to the drop-off' : 'On the way to deliver')
+            ? (service == TripCardService.ride ? appText.kTripCardDrvToDropOff : appText.kTripCardDrvToDeliver)
             : switch (service) {
-                TripCardService.ride => 'Drop-off at $clock',
-                TripCardService.courier => 'Delivery at $clock',
-                TripCardService.freight => 'Drop-off at $clock',
+                TripCardService.ride => appText.kTripCardDrvDropOffAt(clock),
+                TripCardService.courier => appText.kTripCardDrvDeliveryAt(clock),
+                TripCardService.freight => appText.kTripCardDrvDropOffAt(clock),
               },
         emphasis: clock,
         subline: _join([_left(mins, km), ride.dropLabel]),
         actions: talk,
       ),
       TripCardStage.done => card(
-        chip: 'Done',
+        chip: appText.kTripCardDone,
         headline: switch (service) {
-          TripCardService.ride => 'Trip complete',
-          TripCardService.courier => 'Parcel delivered',
-          TripCardService.freight => 'Cargo delivered',
+          TripCardService.ride => appText.kTripCardDrvTripComplete,
+          TripCardService.courier => appText.kTripCardParcelDelivered,
+          TripCardService.freight => appText.kTripCardCargoDelivered,
         },
         subline: _paid(ride),
       ),
@@ -583,28 +590,28 @@ TripCard? buildTripCard(
   switch (stage) {
     case TripCardStage.finding:
       return card(
-        chip: 'Finding',
+        chip: appText.kTripCardFinding,
         headline: switch (service) {
-          TripCardService.ride => 'Looking for a driver',
-          TripCardService.courier => 'Looking for a courier',
-          TripCardService.freight => 'Looking for a van or lorry',
+          TripCardService.ride => appText.kTripCardLookingDriver,
+          TripCardService.courier => appText.kTripCardLookingCourier,
+          TripCardService.freight => appText.kTripCardLookingVan,
         },
         subline: switch (service) {
           TripCardService.courier => _join([_parcel(ride.parcelSize), ride.service]),
-          _ => ride.service ?? (service == TripCardService.freight ? 'Freight' : 'Ride'),
+          _ => ride.service ?? (service == TripCardService.freight ? appText.kTripCardFreight : appText.kTripCardRide),
         },
         footTitle: route,
-        footText: 'Offers will show here',
+        footText: appText.kTripCardOffersHere,
         actions: const [TripCardAction.cancel],
       );
     case TripCardStage.toPickup:
       return card(
-        chip: minChip ?? 'On the way',
+        chip: minChip ?? appText.kTripCardOnTheWay,
         headline: switch (service) {
-          TripCardService.ride => mins == null ? '$driverName is on the way' : '$driverName is $mins min away',
+          TripCardService.ride => mins == null ? appText.kTripCardDriverOnTheWay(driverName) : appText.kTripCardDriverMinAway(driverName, '$mins'),
           TripCardService.courier =>
-            mins == null ? '$driverName is coming for the parcel' : '$driverName picks up in $mins min',
-          TripCardService.freight => mins == null ? '$driverName is coming to load' : '$driverName loads in $mins min',
+            mins == null ? appText.kTripCardDriverComingParcel(driverName) : appText.kTripCardDriverPicksUpIn(driverName, '$mins'),
+          TripCardService.freight => mins == null ? appText.kTripCardDriverComingLoad(driverName) : appText.kTripCardDriverLoadsIn(driverName, '$mins'),
         },
         emphasis: minChip,
         subline: ride.partnerVehicle ?? '',
@@ -614,28 +621,28 @@ TripCard? buildTripCard(
     case TripCardStage.arrived:
       return switch (service) {
         TripCardService.ride => card(
-          chip: 'Arrived',
-          compact: 'Here',
-          headline: '$driverName has arrived',
-          emphasis: 'arrived',
-          subline: 'Meet at ${ride.pickupDoor ?? ride.pickupLabel}',
+          chip: appText.kTripCardArrived,
+          compact: appText.kTripCardHere,
+          headline: appText.kTripCardDriverArrived(driverName),
+          emphasis: appText.kTripCardArrivedEmphasis,
+          subline: appText.kTripCardMeetAt(ride.pickupDoor ?? ride.pickupLabel),
           withDriver: true,
           actions: coming,
         ),
         TripCardService.courier => card(
-          chip: 'Arrived',
-          compact: 'Here',
-          headline: '$driverName is at the pickup',
-          emphasis: 'at the pickup',
-          subline: 'Hand over the parcel',
+          chip: appText.kTripCardArrived,
+          compact: appText.kTripCardHere,
+          headline: appText.kTripCardDriverAtPickup(driverName),
+          emphasis: appText.kTripCardAtPickupEmphasis,
+          subline: appText.kTripCardHandOver,
           withDriver: true,
           actions: coming,
         ),
         TripCardService.freight => card(
-          chip: 'Loading',
-          compact: 'Load',
-          headline: 'Loading your cargo',
-          subline: '$driverName is at the loading point',
+          chip: appText.kTripCardLoading,
+          compact: appText.kTripCardLoad,
+          headline: appText.kTripCardLoadingYourCargo,
+          subline: appText.kTripCardDriverAtLoading(driverName),
           withDriver: true,
           actions: coming,
         ),
@@ -644,27 +651,27 @@ TripCard? buildTripCard(
       final started = ride.startedAt;
       return switch (service) {
         TripCardService.ride => card(
-          chip: 'On trip',
-          compact: at == null ? 'On trip' : _clock(at),
-          headline: clock == null ? 'You are on your way' : 'You will arrive at $clock',
+          chip: appText.kTripCardOnTrip,
+          compact: at == null ? appText.kTripCardOnTrip : _clock(at),
+          headline: clock == null ? appText.kTripCardYouOnYourWay : appText.kTripCardYouArriveAt(clock),
           emphasis: clock,
           subline: _left(mins, km),
-          footTitle: 'Share your trip',
-          footText: 'Family can follow you live',
+          footTitle: appText.kTripCardShareTrip,
+          footText: appText.kTripCardFamilyFollow,
           actions: const [TripCardAction.share, TripCardAction.sos, TripCardAction.chat],
         ),
         TripCardService.courier => card(
-          chip: 'On the way',
-          compact: at == null ? 'On way' : _clock(at),
-          headline: clock == null ? 'Parcel on the way' : 'Delivers at $clock',
+          chip: appText.kTripCardOnTheWay,
+          compact: at == null ? appText.kTripCardOnWay : _clock(at),
+          headline: clock == null ? appText.kTripCardParcelOnTheWay : appText.kTripCardDeliversAt(clock),
           emphasis: clock,
-          subline: started == null ? 'Parcel picked up' : 'Parcel picked up at ${formatTime(started)}',
+          subline: started == null ? appText.kTripCardParcelPickedUp : appText.kTripCardParcelPickedUpAt(formatTime(started)),
           actions: coming,
         ),
         TripCardService.freight => card(
-          chip: 'On the way',
-          compact: at == null ? 'On way' : _clock(at),
-          headline: clock == null ? 'Cargo on the way' : 'Arrives at $clock',
+          chip: appText.kTripCardOnTheWay,
+          compact: at == null ? appText.kTripCardOnWay : _clock(at),
+          headline: clock == null ? appText.kTripCardCargoOnTheWay : appText.kTripCardArrivesAt(clock),
           emphasis: clock,
           subline: _left(null, km),
           actions: coming,
@@ -674,30 +681,30 @@ TripCard? buildTripCard(
       final ended = ride.completedAt;
       return switch (service) {
         TripCardService.ride => card(
-          chip: 'Done',
-          headline: 'You have arrived',
+          chip: appText.kTripCardDone,
+          headline: appText.kTripCardYouArrived,
           subline: _paid(ride),
-          footTitle: 'How was your ride?',
-          footText: 'Tap to rate $driverName',
+          footTitle: appText.kTripCardHowWasRide,
+          footText: appText.kTripCardTapToRate(driverName),
           actions: const [TripCardAction.rate],
         ),
         TripCardService.courier => card(
-          chip: 'Done',
-          headline: 'Parcel delivered',
+          chip: appText.kTripCardDone,
+          headline: appText.kTripCardParcelDelivered,
           subline: _join([
-            ride.recipientName == null ? 'Delivered' : 'Received by ${ride.recipientName}',
+            ride.recipientName == null ? appText.kTripCardDelivered : appText.kTripCardReceivedBy(ride.recipientName!),
             if (ended != null) formatTime(ended),
           ]),
-          footTitle: 'How was the delivery?',
-          footText: 'Tap to rate $driverName',
+          footTitle: appText.kTripCardHowWasDelivery,
+          footText: appText.kTripCardTapToRate(driverName),
           actions: const [TripCardAction.rate],
         ),
         TripCardService.freight => card(
-          chip: 'Done',
-          headline: 'Cargo delivered',
+          chip: appText.kTripCardDone,
+          headline: appText.kTripCardCargoDelivered,
           subline: _paid(ride),
-          footTitle: 'How was the move?',
-          footText: 'Tap to rate $driverName',
+          footTitle: appText.kTripCardHowWasMove,
+          footText: appText.kTripCardTapToRate(driverName),
           actions: const [TripCardAction.rate],
         ),
       };
