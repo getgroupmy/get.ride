@@ -14,6 +14,7 @@ import 'city_to_city_parts.dart';
 import 'city_to_city_seats.dart' show openC2cSeatSearch;
 import 'city_to_city_steps.dart' show openC2cSteps;
 import 'city_to_city_trip.dart' show openC2cTrip;
+import '../../l10n/l10n.dart';
 
 /// Opens the City to City page.
 Future<void> openCityToCityPage(BuildContext context) => Navigator.of(context)
@@ -28,7 +29,7 @@ class CityToCityScreen extends ConsumerWidget {
     final look = C2cLook.of(context);
     final trips = ref.watch(c2cMyTripsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('City to City')),
+      appBar: AppBar(title: Text(context.t.cityToCity)),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () async => ref.invalidate(c2cMyTripsProvider),
@@ -40,12 +41,12 @@ class CityToCityScreen extends ConsumerWidget {
                 color: look.hero,
                 padding: const EdgeInsets.all(16),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('City to City', style: t.textTheme.bodySmall?.copyWith(color: look.onHero)),
+                  Text(context.t.cityToCity, style: t.textTheme.bodySmall?.copyWith(color: look.onHero)),
                   const SizedBox(height: 6),
-                  Text('Going further? Book a whole car to another city, door to door.',
+                  Text(context.t.cityHeroTitle,
                       style: t.textTheme.titleLarge?.copyWith(color: look.onHero, height: 1.3)),
                   const SizedBox(height: 6),
-                  Text('GET.ride shows the fare most drivers accept. You choose, drivers offer.',
+                  Text(context.t.cityHeroBody,
                       style: t.textTheme.bodyMedium?.copyWith(color: look.onHero)),
                   const SizedBox(height: 12),
                   FilledButton.icon(
@@ -53,7 +54,7 @@ class CityToCityScreen extends ConsumerWidget {
                     style: FilledButton.styleFrom(backgroundColor: look.onHero, foregroundColor: look.hero),
                     onPressed: () => openC2cSteps(context),
                     icon: const Icon(Icons.arrow_forward),
-                    label: const Text('Plan a trip'),
+                    label: Text(context.t.cityPlanATrip),
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
@@ -61,12 +62,12 @@ class CityToCityScreen extends ConsumerWidget {
                     style: OutlinedButton.styleFrom(foregroundColor: look.onHero, side: BorderSide(color: look.onHero)),
                     onPressed: () => openC2cSeatSearch(context),
                     icon: const Icon(Icons.event_seat_outlined),
-                    label: const Text('Book a seat on a posted trip'),
+                    label: Text(context.t.cityBookSeatOnPosted),
                   ),
                 ]),
               ),
               const SizedBox(height: 18),
-              Text('Your trips', style: t.textTheme.titleMedium),
+              Text(context.t.cityYourTrips, style: t.textTheme.titleMedium),
               const SizedBox(height: 8),
               AsyncView<List<C2cBooking>>(
                 value: trips,
@@ -74,7 +75,7 @@ class CityToCityScreen extends ConsumerWidget {
                 data: (list) => list.isEmpty
                     ? Padding(
                         padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Text('No City to City trips yet. Plan one above.',
+                        child: Text(context.t.cityNoTrips,
                             key: const ValueKey('c2c-no-trips'), style: t.textTheme.bodyMedium?.copyWith(color: look.muted)),
                       )
                     : Column(children: [

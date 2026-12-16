@@ -16,6 +16,7 @@ import '../../core/region_pricing.dart';
 import '../../core/scheduled_rides.dart' show ScheduledRidesConfig;
 import '../../data/geo_service.dart' show Place;
 import '../../data/hourly_hire_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart' show showError, showInfo;
 import '../../widgets/date_boxes.dart';
@@ -228,7 +229,7 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
       context,
       ScheduledRidesConfig(enabled: true, minLeadMinutes: c.leadHours * 60, maxDaysAhead: c.bookAheadDays),
       initial: _first,
-      note: 'Each day starts at this time.',
+      note: context.t.hireEachDayStarts,
     );
     if (at == null || !mounted) return;
     setState(() {
@@ -246,7 +247,7 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text('How many hours a day?', style: Theme.of(c).textTheme.titleLarge),
+            child: Text(c.t.hireHowManyHoursADay, style: Theme.of(c).textTheme.titleLarge),
           ),
           Flexible(
             child: ListView(shrinkWrap: true, children: [
@@ -288,6 +289,7 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
     final plan = business ? HirePayPlan.business : c.defaultPlan;
     final totals = chosen == null ? null : multiHireTotals(chosen.$2, widget.pricingFor(chosen.$1), plan);
     final timeProblem = c.firstDayProblem(_first, now);
+    final l = context.t;
     final ready = chosen != null && chosen.$2.available && timeProblem == null && widget.pickup != null &&
         (!business || c.allowBusiness);
 
@@ -295,13 +297,13 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
         VoidCallback? onTap}) =>
         Row(children: [
           Expanded(child: Text(label, style: t.textTheme.titleMedium)),
-          IconButton.outlined(key: ValueKey('$id-minus'), tooltip: 'Less', onPressed: minus, icon: const Icon(Icons.remove)),
+          IconButton.outlined(key: ValueKey('$id-minus'), tooltip: l.hireLess, onPressed: minus, icon: const Icon(Icons.remove)),
           TextButton(
             key: ValueKey(id),
             onPressed: onTap,
             child: Text(value, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           ),
-          IconButton.outlined(key: ValueKey('$id-plus'), tooltip: 'More', onPressed: plus, icon: const Icon(Icons.add)),
+          IconButton.outlined(key: ValueKey('$id-plus'), tooltip: l.hireMore, onPressed: plus, icon: const Icon(Icons.add)),
         ]);
 
     return Column(
@@ -313,7 +315,7 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
             ListTile(
               key: const ValueKey('hire-days-pickup'),
               leading: Icon(Icons.trip_origin, color: Colors.green.shade700),
-              title: Text(widget.pickup?.name ?? 'Set pickup'),
+              title: Text(widget.pickup?.name ?? l.hireSetPickup),
               subtitle: widget.pickup == null
                   ? null
                   : Text(widget.pickup!.address, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -326,7 +328,7 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
                 leading: Icon(Icons.more_vert, color: t.colorScheme.onSurfaceVariant),
                 title: Text(s.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                 trailing: IconButton(
-                  tooltip: 'Remove this stop',
+                  tooltip: l.hireRemoveStop,
                   icon: const Icon(Icons.close),
                   onPressed: () => widget.onRemoveStop(i),
                 ),
@@ -336,13 +338,13 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
             ListTile(
               key: const ValueKey('hire-days-drop'),
               leading: Icon(Icons.location_on, color: Colors.red.shade700),
-              title: Text(widget.drop?.name ?? 'Where to? (optional)'),
-              subtitle: widget.drop == null ? const Text('The driver stays with you all day') : null,
+              title: Text(widget.drop?.name ?? l.hireWhereToOptional),
+              subtitle: widget.drop == null ? Text(l.hireDriverStaysAllDay) : null,
               trailing: widget.drop == null
                   ? null
                   : IconButton(
                       key: const ValueKey('hire-days-drop-clear'),
-                      tooltip: 'No drop-off',
+                      tooltip: l.hireNoDropOff,
                       icon: const Icon(Icons.close),
                       onPressed: widget.onClearDrop,
                     ),
@@ -354,7 +356,7 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
                 key: const ValueKey('hire-days-add-stop'),
                 onPressed: widget.onAddStop,
                 icon: const Icon(Icons.add_location_alt_outlined),
-                label: const Text('Add a stop to the plan'),
+                label: Text(l.hireAddStopToPlan),
               ),
             ),
           ]),
@@ -362,25 +364,25 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
         const SizedBox(height: 8),
         DateBoxesField(
           key: const ValueKey('hire-days-first'),
-          label: 'First day',
+          label: l.hireFirstDay,
           controller: _date,
           firstDate: DateTime(c.earliest(now).year, c.earliest(now).month, c.earliest(now).day),
           lastDate: c.latest(now),
-          beforeFirstText: 'Book at least ${c.leadHours} hours ahead.',
-          afterLastText: 'Book up to ${c.bookAheadDays} days ahead.',
+          beforeFirstText: l.hireBookLeadHours('${c.leadHours}'),
+          afterLastText: l.hireBookAheadDays('${c.bookAheadDays}'),
           isRequired: true,
           onChanged: _setDate,
         ),
         const SizedBox(height: 4),
         Row(children: [
           Expanded(
-            child: Text('Starts at ${hireClock(_first)} each day', key: const ValueKey('hire-days-time-text')),
+            child: Text(l.hireStartsAtEachDay(hireClock(_first)), key: const ValueKey('hire-days-time-text')),
           ),
           OutlinedButton.icon(
             key: const ValueKey('hire-days-time'),
             onPressed: _pickTime,
             icon: const Icon(Icons.schedule),
-            label: const Text('Start time'),
+            label: Text(l.hireStartTime),
           ),
         ]),
         if (timeProblem != null)
@@ -392,14 +394,14 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
         const SizedBox(height: 8),
         if (c.byPeriod) ...[
           stepper(
-            'How many ${c.periodWord}s?',
+            l.hireHowManyPeriods(c.periodWord),
             c.periodsText(_periods),
             id: 'hire-days-periods',
             minus: _periods > 1 ? () => setState(() => _periods--) : null,
             plus: _periods < c.maxDays ? () => setState(() => _periods++) : null,
           ),
           const SizedBox(height: 4),
-          Text('Working days', style: t.textTheme.titleMedium),
+          Text(l.hireWorkingDays, style: t.textTheme.titleMedium),
           const SizedBox(height: 4),
           Wrap(
             key: const ValueKey('hire-days-weekdays'),
@@ -423,14 +425,14 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
           ),
         ] else
           stepper(
-            'How many days?',
-            _days == 1 ? '1 day' : '$_days days',
+            l.hireHowManyDays,
+            _days == 1 ? l.hireOneDay : l.hireNDays('$_days'),
             id: 'hire-days-count',
             minus: _days > 1 ? () => setState(() => _days--) : null,
             plus: _days < c.maxDays ? () => setState(() => _days++) : null,
           ),
         stepper(
-          'Hours a day',
+          l.hireHoursADay,
           hireHoursText(_hours),
           id: 'hire-days-hours',
           minus: _hours - 0.5 >= c.minHoursPerDay - 1e-9 ? () => setState(() => _hours = c.clampHours(_hours - 0.5)) : null,
@@ -440,10 +442,8 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
         SwitchListTile(
           key: const ValueKey('hire-days-same-driver'),
           contentPadding: EdgeInsets.zero,
-          title: const Text('Same driver every day'),
-          subtitle: Text(_sameDriver
-              ? 'If no one driver can take every day, we find a driver for each day.'
-              : 'A driver is found for each day.'),
+          title: Text(l.hireSameDriverEveryDay),
+          subtitle: Text(_sameDriver ? l.hireSameDriverFallback : l.hireDriverEachDay),
           value: _sameDriver,
           onChanged: (v) => setState(() => _sameDriver = v),
         ),
@@ -451,21 +451,21 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
           key: const ValueKey('hire-days-overnight'),
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
-          title: const Text('Overnight trip'),
+          title: Text(l.hireOvernightTrip),
           subtitle: Text(chosen == null
-              ? 'The driver stays away from home between the days.'
-              : 'The driver stays away from home: ${widget.money(chosen.$2.overnightAllowance)} a night.'),
+              ? l.hireOvernightAway
+              : l.hireOvernightAwayRate(widget.money(chosen.$2.overnightAllowance))),
           value: _overnight,
           onChanged: c.byPeriod || _days > 1 ? (v) => setState(() => _overnight = v ?? false) : null,
         ),
         const SizedBox(height: 4),
         if (widget.pickup == null)
-          Text('Set the pickup to see the prices.', style: t.textTheme.bodyMedium)
+          Text(l.hireSetPickupForPrices, style: t.textTheme.bodyMedium)
         else if (loading && offered.isEmpty)
           const Padding(padding: EdgeInsets.all(12), child: LinearProgressIndicator())
         else if (offered.isEmpty)
           Text(
-            'No vehicle can be hired by the day here yet.',
+            l.hireNoVehicleDaily,
             key: const ValueKey('hire-days-none'),
             style: t.textTheme.bodyMedium,
           )
@@ -481,8 +481,8 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
             ),
           if (chosen != null && c.byPeriod && chosen.$2.available)
             Text(
-              '${chosen.$2.days} working days · ${chosen.$2.kmPerPeriod.round()} km a ${c.periodWord} included'
-              '${chosen.$2.holidaysSkipped.isEmpty ? '' : ' · ${chosen.$2.holidaysSkipped.length} public holiday off'}',
+              '${l.hirePeriodSummary('${chosen.$2.days}', '${chosen.$2.kmPerPeriod.round()}', c.periodWord)}'
+              '${chosen.$2.holidaysSkipped.isEmpty ? '' : ' · ${l.hireHolidaysOff('${chosen.$2.holidaysSkipped.length}')}'}',
               key: const ValueKey('hire-days-period-summary'),
               style: t.textTheme.bodySmall,
             ),
@@ -499,8 +499,8 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
             padding: const EdgeInsets.only(bottom: 6),
             child: Text(
               c.allowBusiness
-                  ? 'Charged to ${pay.label.replaceFirst('Business: ', '')} as each day ends, on its monthly invoice.'
-                  : "This hire can't be charged to a business account. Choose GET.wallet.",
+                  ? l.hireChargedToBusiness(pay.label.replaceFirst('Business: ', ''))
+                  : l.hireNoBusiness,
               key: const ValueKey('hire-days-business-note'),
               style: t.textTheme.bodySmall?.copyWith(
                 color: c.allowBusiness ? t.colorScheme.onSurfaceVariant : t.colorScheme.error,
@@ -509,7 +509,7 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
           ),
         Row(children: [
           Tooltip(
-            message: 'Payment method: ${pay.label}. Change',
+            message: l.hirePaymentMethodChange(pay.label),
             child: InkResponse(
               key: const ValueKey('hire-days-payment'),
               onTap: () async {
@@ -558,7 +558,7 @@ class _MultiHirePanelState extends ConsumerState<MultiHirePanel> {
                         weekdays: c.byPeriod ? ([..._weekdays]..sort()) : const [],
                       ));
                     },
-              child: Text(totals == null ? 'Review' : 'Review · ${widget.money(totals.total)}'),
+              child: Text(totals == null ? l.hireReview : l.hireReviewPrice(widget.money(totals.total))),
             ),
           ),
         ]),
@@ -609,9 +609,10 @@ class _DayServiceCard extends StatelessWidget {
                 Text(service.name, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                 Text(
                   quote.package == hirePackageDaily
-                      ? '${money(quote.perDay)} a day · ${quote.kmPerDay.round()} km a day'
-                      : '${money(quote.periodPrice)} a ${quote.package == hirePackageMonthly ? 'month' : 'week'} · '
-                            '${quote.kmPerPeriod.round()} km included',
+                      ? context.t.hirePerDayLine(money(quote.perDay), '${quote.kmPerDay.round()}')
+                      : quote.package == hirePackageMonthly
+                      ? context.t.hirePerMonthLine(money(quote.periodPrice), '${quote.kmPerPeriod.round()}')
+                      : context.t.hirePerWeekLine(money(quote.periodPrice), '${quote.kmPerPeriod.round()}'),
                   style: t.textTheme.bodySmall,
                 ),
               ]),
@@ -699,6 +700,7 @@ class _MultiHireReviewState extends State<MultiHireReview> {
       ]),
     );
     final dates = hireDailyDates(widget.firstAt, q.days);
+    final l = context.t;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
@@ -706,53 +708,62 @@ class _MultiHireReviewState extends State<MultiHireReview> {
           key: const ValueKey('hire-days-review-sheet'),
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Review your ${c.title.toLowerCase()}', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            Text(l.hireReviewYour(c.title.toLowerCase()), style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             Text(
               '${widget.service} · ${c.byPeriod ? hirePeriodSpan(c.package, q.periods, q.weekdays, widget.firstAt, q.hours) : hireBookingSpan(widget.firstAt, q.days, q.hours)}',
               style: muted,
             ),
             Text(
-              'First day ${formatDateForUser(q.dateList.isEmpty ? widget.firstAt : q.dateList.first.at)}, '
-              'last day ${formatDateForUser(q.dateList.isEmpty ? dates.last : q.dateList.last.at)}'
-              '${q.holidaysSkipped.isEmpty ? '' : ' · ${q.holidaysSkipped.length} public holiday off'}',
+              '${l.hireFirstLastDay(formatDateForUser(q.dateList.isEmpty ? widget.firstAt : q.dateList.first.at), formatDateForUser(q.dateList.isEmpty ? dates.last : q.dateList.last.at))}'
+              '${q.holidaysSkipped.isEmpty ? '' : ' · ${l.hireHolidaysOff('${q.holidaysSkipped.length}')}'}',
               key: const ValueKey('hire-review-dates'),
               style: muted,
             ),
-            if (widget.sameDriver) Text('The same driver every day.', style: muted),
+            if (widget.sameDriver) Text(l.hireSameDriverEveryDayNote, style: muted),
             const Divider(height: 20),
             row(
               c.byPeriod
-                  ? '${c.periodsText(q.periods)}, ${q.days} working days'
-                  : '${q.days == 1 ? '1 day' : '${q.days} days'} × ${money(q.perDay)}',
+                  ? l.hireReviewPeriodsBase(c.periodsText(q.periods), '${q.days}')
+                  : l.hireDaysTimes(q.days == 1 ? l.hireOneDay : l.hireNDays('${q.days}'), money(q.perDay)),
               x.base,
               key: const ValueKey('hire-review-base'),
             ),
             for (final f in q.placeFees) row('${f.name} × ${q.days}', f.amount * q.days),
-            if (q.mealAllowance > 0) row('Driver meal allowance × ${q.days}', q.mealAllowance * q.days),
-            if (q.nights > 0) row('Overnight allowance × ${q.nights}', q.overnightAllowance * q.nights),
+            if (q.mealAllowance > 0) row(l.hireMealAllowance('${q.days}'), q.mealAllowance * q.days),
+            if (q.nights > 0) row(l.hireOvernightAllowance('${q.nights}'), q.overnightAllowance * q.nights),
             for (final e in x.lines.entries) row(e.key, e.value),
             const Divider(height: 12),
-            row('Total', x.total, bold: true, key: const ValueKey('hire-review-total')),
+            row(l.hireTotal, x.total, bold: true, key: const ValueKey('hire-review-total')),
             if (_plan != HirePayPlan.business) ...[
-              row(_plan == HirePayPlan.prepay ? 'Paid now' : 'Deposit now (${_plain(q.depositPercent)}%)', x.payNow,
+              row(_plan == HirePayPlan.prepay ? l.hirePaidNow : l.hireDepositNow(_plain(q.depositPercent)), x.payNow,
                   key: const ValueKey('hire-review-now')),
-              if (_plan == HirePayPlan.deposit) row('On day 1', x.balance, key: const ValueKey('hire-review-balance')),
+              if (_plan == HirePayPlan.deposit) row(l.hireOnDay1, x.balance, key: const ValueKey('hire-review-balance')),
             ] else
-              Text('Charged to the business account as each day ends.', style: muted),
+              Text(l.hireChargedBusinessEachDay, style: muted),
             const SizedBox(height: 8),
             Text(
-              'Free cancellation until ${formatDateForUser(until)}, ${hireClock(until)}. ${hireLateCancelText(c)}',
+              l.hireFreeCancelUntil(formatDateForUser(until), hireClock(until), hireLateCancelText(c)),
               key: const ValueKey('hire-review-cancel'),
               style: muted,
             ),
             if (c.noticeDays > 0)
-              Text('Once it has started, cancelling keeps the next ${c.noticeDays} days.', style: muted),
+              Text(l.hireNoticeDays('${c.noticeDays}'), style: muted),
             Text(
-              '${c.byPeriod ? '${q.kmPerPeriod.round()} km a ${c.periodWord}' : '${q.kmPerDay.round()} km a day'} '
-              'included${c.byPeriod && q.kmByPeriod ? ', extra km settled at the end of each ${c.periodWord}' : ''}. '
-              'Overtime ${money(q.overtimePerHour)} / hr, '
-              'extra km ${money(q.extraKm)} / km, fuel included. Tolls and parking are added as declared.',
+              c.byPeriod && q.kmByPeriod
+                  ? l.hireRatesLineSettled(
+                      l.hireKmAPeriod('${q.kmPerPeriod.round()}', c.periodWord),
+                      c.periodWord,
+                      money(q.overtimePerHour),
+                      money(q.extraKm),
+                    )
+                  : l.hireRatesLine(
+                      c.byPeriod
+                          ? l.hireKmAPeriod('${q.kmPerPeriod.round()}', c.periodWord)
+                          : l.hireKmADay('${q.kmPerDay.round()}'),
+                      money(q.overtimePerHour),
+                      money(q.extraKm),
+                    ),
               key: const ValueKey('hire-review-rates'),
               style: muted,
             ),
@@ -761,9 +772,9 @@ class _MultiHireReviewState extends State<MultiHireReview> {
               SegmentedButton<HirePayPlan>(
                 key: const ValueKey('hire-review-plan'),
                 showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(value: HirePayPlan.deposit, label: Text('Pay the deposit')),
-                  ButtonSegment(value: HirePayPlan.prepay, label: Text('Pay it all now')),
+                segments: [
+                  ButtonSegment(value: HirePayPlan.deposit, label: Text(l.hirePayDeposit)),
+                  ButtonSegment(value: HirePayPlan.prepay, label: Text(l.hirePayAllNow)),
                 ],
                 selected: {_plan},
                 onSelectionChanged: (v) => setState(() => _plan = v.first),
@@ -775,7 +786,7 @@ class _MultiHireReviewState extends State<MultiHireReview> {
               style: FilledButton.styleFrom(backgroundColor: accentFill, foregroundColor: Colors.white,
                   padding: const EdgeInsets.all(16)),
               onPressed: () => Navigator.pop(context, _plan),
-              child: Text(_plan == HirePayPlan.business ? 'Book' : 'Book · pay ${money(x.payNow)} now'),
+              child: Text(_plan == HirePayPlan.business ? l.hireBook : l.hireBookPayNow(money(x.payNow))),
             ),
           ],
         ),
@@ -805,20 +816,20 @@ class HireBookingCard extends ConsumerWidget {
         id: 'hire.booking-cancel',
         context: context,
         builder: (c) => AlertDialog(
-          title: Text('Cancel your ${booking.title.toLowerCase()}?'),
+          title: Text(c.t.hireCancelYourQuestion(booking.title.toLowerCase())),
           content: Text(
             terms.started
-                ? 'The days still to come are cancelled. ${money(terms.refund)} comes back to your GET.wallet.'
+                ? c.t.hireCancelStarted(money(terms.refund))
                 : terms.free
-                ? 'It is free to cancel now. ${money(terms.refund)} comes back to your GET.wallet.'
-                : '${money(terms.fee)} is kept for cancelling late. ${money(terms.refund)} comes back to your GET.wallet.',
+                ? c.t.hireCancelFree(money(terms.refund))
+                : c.t.hireCancelLate(money(terms.fee), money(terms.refund)),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep it')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.hireKeepIt)),
             FilledButton(
               key: const ValueKey('hire-booking-cancel-ok'),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Cancel the hire'),
+              child: Text(c.t.hireCancelTheHire),
             ),
           ],
         ),
@@ -826,7 +837,7 @@ class HireBookingCard extends ConsumerWidget {
       if (ok != true) return;
       await repo.cancelBooking(booking.id);
       ref.invalidate(myHireBookingsProvider);
-      if (context.mounted) showInfo(context, 'Your hire is cancelled.');
+      if (context.mounted) showInfo(context, context.t.hireCancelled);
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -853,7 +864,7 @@ class HireBookingCard extends ConsumerWidget {
           Text(b.statusLabel, key: ValueKey('hire-booking-status-${b.id}'),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.primary)),
           Text(b.paymentText(money), style: muted),
-          if (b.pickupAddress != null) Text('From ${b.pickupAddress}', maxLines: 2, overflow: TextOverflow.ellipsis),
+          if (b.pickupAddress != null) Text(context.t.hireFrom(b.pickupAddress!), maxLines: 2, overflow: TextOverflow.ellipsis),
           for (final d in days.take(7))
             Padding(
               padding: const EdgeInsets.only(top: 2),
@@ -864,14 +875,14 @@ class HireBookingCard extends ConsumerWidget {
               ),
             ),
           if (days.length > 7)
-            Text('and ${days.length - 7} more days, to ${hireDate(days.last.at)}', style: t.textTheme.bodySmall),
+            Text(context.t.hireAndMoreDays('${days.length - 7}', hireDate(days.last.at)), style: t.textTheme.bodySmall),
           if (b.open)
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 key: ValueKey('hire-booking-cancel-${b.id}'),
                 onPressed: () => _cancel(context, ref),
-                child: const Text('Cancel the hire'),
+                child: Text(context.t.hireCancelTheHire),
               ),
             ),
         ]),

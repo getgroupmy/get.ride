@@ -16,6 +16,7 @@ import '../../core/region_pricing.dart';
 import '../../data/geo_service.dart' show Place;
 import '../../data/hourly_hire_repository.dart';
 import '../../data/models.dart' show RideRequest;
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart' show showError, showInfo;
 import '../../widgets/page_style_host.dart';
@@ -70,7 +71,7 @@ class HireHoursStepper extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text('How many hours?', style: Theme.of(c).textTheme.titleLarge),
+            child: Text(c.t.hireHowManyHours, style: Theme.of(c).textTheme.titleLarge),
           ),
           Flexible(
             child: ListView(shrinkWrap: true, children: [
@@ -95,10 +96,10 @@ class HireHoursStepper extends StatelessWidget {
     final canDown = hours - config.hourStep >= config.minHours - 1e-9;
     final canUp = hours + config.hourStep <= config.maxHours + 1e-9;
     return Row(children: [
-      Expanded(child: Text('How long?', style: t.textTheme.titleMedium)),
+      Expanded(child: Text(context.t.hireHowLong, style: t.textTheme.titleMedium)),
       IconButton.outlined(
         key: const ValueKey('hire-hours-minus'),
-        tooltip: 'Fewer hours',
+        tooltip: context.t.hireFewerHours,
         onPressed: canDown ? () => onChanged(config.clampHours(hours - config.hourStep)) : null,
         icon: const Icon(Icons.remove),
       ),
@@ -109,7 +110,7 @@ class HireHoursStepper extends StatelessWidget {
       ),
       IconButton.outlined(
         key: const ValueKey('hire-hours-plus'),
-        tooltip: 'More hours',
+        tooltip: context.t.hireMoreHours,
         onPressed: canUp ? () => onChanged(config.clampHours(hours + config.hourStep)) : null,
         icon: const Icon(Icons.add),
       ),
@@ -209,11 +210,11 @@ class HireFareSummary extends StatelessWidget {
       key: const ValueKey('hire-fare'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        row('Hourly hire ${hireHoursText(quote.hours)}', hireBase(quote, wholeFare: wholeFare)),
+        row(context.t.hireHourlyHireLine(hireHoursText(quote.hours)), hireBase(quote, wholeFare: wholeFare)),
         for (final f in quote.placeFees) row(f.name, f.amount),
         for (final l in regionLines) row(l.label, l.amount),
         const Divider(height: 12),
-        row('Total', total, bold: true, key: const ValueKey('hire-total')),
+        row(context.t.hireTotal, total, bold: true, key: const ValueKey('hire-total')),
         const SizedBox(height: 4),
         Text(
           hireTermsLine(quote, money),
@@ -386,7 +387,8 @@ class _HireBookingPanelState extends ConsumerState<HireBookingPanel> {
     final pay = paymentChoiceFor(widget.payment, widget.payments);
     final cashRefused = pay.kind == PaymentKind.cash && !c.allowCash;
     final ready = chosen != null && chosen.$2.available && !cashRefused && widget.pickup != null;
-    final label = 'Hire · ${widget.money(total)}';
+    final l = context.t;
+    final label = l.hireBookPrice(widget.money(total));
     Future<void> book(DateTime? at) async {
       final ch = chosen;
       if (ch == null) return;
@@ -402,7 +404,7 @@ class _HireBookingPanelState extends ConsumerState<HireBookingPanel> {
             ListTile(
               key: const ValueKey('hire-pickup'),
               leading: Icon(Icons.trip_origin, color: Colors.green.shade700),
-              title: Text(widget.pickup?.name ?? 'Set pickup'),
+              title: Text(widget.pickup?.name ?? l.hireSetPickup),
               subtitle: widget.pickup == null
                   ? null
                   : Text(widget.pickup!.address, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -412,13 +414,13 @@ class _HireBookingPanelState extends ConsumerState<HireBookingPanel> {
             ListTile(
               key: const ValueKey('hire-drop'),
               leading: Icon(Icons.location_on, color: Colors.red.shade700),
-              title: Text(widget.drop?.name ?? 'Where to? (optional)'),
-              subtitle: widget.drop == null ? const Text('The driver stays with you; add a stop any time') : null,
+              title: Text(widget.drop?.name ?? l.hireWhereToOptional),
+              subtitle: widget.drop == null ? Text(l.hireDriverStaysAddStop) : null,
               trailing: widget.drop == null
                   ? null
                   : IconButton(
                       key: const ValueKey('hire-drop-clear'),
-                      tooltip: 'No drop-off',
+                      tooltip: l.hireNoDropOff,
                       icon: const Icon(Icons.close),
                       onPressed: widget.onClearDrop,
                     ),
@@ -430,12 +432,12 @@ class _HireBookingPanelState extends ConsumerState<HireBookingPanel> {
         HireHoursStepper(config: c, hours: _hours, onChanged: (h) => setState(() => _hours = h)),
         const SizedBox(height: 8),
         if (widget.pickup == null)
-          Text('Set the pickup to see the prices.', style: t.textTheme.bodyMedium)
+          Text(l.hireSetPickupForPrices, style: t.textTheme.bodyMedium)
         else if (loading && offered.isEmpty)
           const Padding(padding: EdgeInsets.all(12), child: LinearProgressIndicator())
         else if (offered.isEmpty)
           Text(
-            'No vehicle can be hired by the hour here yet.',
+            l.hireNoVehicleHourly,
             key: const ValueKey('hire-none'),
             style: t.textTheme.bodyMedium,
           )
@@ -465,7 +467,7 @@ class _HireBookingPanelState extends ConsumerState<HireBookingPanel> {
         ?widget.whoRiding,
         Row(children: [
           Tooltip(
-            message: 'Payment method: ${pay.label}. Change',
+            message: l.hirePaymentMethodChange(pay.label),
             child: InkResponse(
               key: const ValueKey('hire-payment'),
               onTap: () async {
@@ -508,7 +510,7 @@ class _HireBookingPanelState extends ConsumerState<HireBookingPanel> {
                             final at = await widget.pickLater!();
                             if (at != null) await book(at);
                           },
-                    child: Text(c.allowNow ? label : 'Hire later · ${widget.money(total)}'),
+                    child: Text(c.allowNow ? label : l.hireLaterPrice(widget.money(total))),
                   ),
           ),
         ]),
@@ -516,7 +518,7 @@ class _HireBookingPanelState extends ConsumerState<HireBookingPanel> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              'Hourly hire is paid in the app. Choose GET.wallet.',
+              l.hireCashNote,
               key: const ValueKey('hire-cash-note'),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.error),
             ),
@@ -525,7 +527,7 @@ class _HireBookingPanelState extends ConsumerState<HireBookingPanel> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              '${widget.money(chosen.$2.hold)} is held in your GET.wallet until the hire ends.',
+              l.hireHoldNote(widget.money(chosen.$2.hold)),
               key: const ValueKey('hire-hold-note'),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
@@ -574,12 +576,12 @@ Future<int?> showHireExtendSheet(
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-        child: Text('Overtime is ${money(hire.overtimeRate)} an hour, charged per ${hire.stepMinutes} min.'),
+        child: Text(c.t.hireOvertimeRate(money(hire.overtimeRate), '${hire.stepMinutes}')),
       ),
       for (final m in choices)
         ListTile(
           key: ValueKey('hire-extend-$m'),
-          title: Text('${hireMinutesText(m)} more'),
+          title: Text(c.t.hireDurationMore(hireMinutesText(m))),
           trailing: Text(money(hire.extensionAmount(m))),
           onTap: () => Navigator.pop(c, m),
         ),
@@ -599,21 +601,18 @@ Future<bool?> showHireExtendRequest(
   barrierDismissible: false,
   builder: (c) => AlertDialog(
     key: const ValueKey('hire-extend-request'),
-    title: const Text('Your driver asks for more time'),
-    content: Text(
-      '${hireMinutesText(extension.minutes)} more for ${money(extension.amount)}. '
-      'It is added to the price when the hire ends.',
-    ),
+    title: Text(c.t.hireDriverAsksMoreTime),
+    content: Text(c.t.hireExtensionFor(hireMinutesText(extension.minutes), money(extension.amount))),
     actions: [
       TextButton(
         key: const ValueKey('hire-extend-decline'),
         onPressed: () => Navigator.pop(c, false),
-        child: const Text('Decline'),
+        child: Text(c.t.hireDecline),
       ),
       FilledButton(
         key: const ValueKey('hire-extend-approve'),
         onPressed: () => Navigator.pop(c, true),
-        child: const Text('Approve'),
+        child: Text(c.t.hireApprove),
       ),
     ],
   ),
@@ -669,22 +668,21 @@ class _HireTripCardState extends ConsumerState<HireTripCard> with _MinuteTick {
       hire: h,
       choices: widget.config.extendChoices,
       money: widget.money,
-      title: 'Extend the hire',
+      title: context.t.hireExtendTheHire,
     );
     if (m == null || !mounted) return;
     final ok = await showAppDialog<bool>(
       id: 'hire.extend-confirm',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Extend the hire?'),
-        content: Text('${hireMinutesText(m)} more for ${widget.money(h.extensionAmount(m))}. '
-            'It is added to the price when the hire ends.'),
+        title: Text(c.t.hireExtendTheHireQuestion),
+        content: Text(c.t.hireExtensionFor(hireMinutesText(m), widget.money(h.extensionAmount(m)))),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.hireCancel)),
           FilledButton(
             key: const ValueKey('hire-extend-ok'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Extend'),
+            child: Text(c.t.hireExtend),
           ),
         ],
       ),
@@ -692,7 +690,7 @@ class _HireTripCardState extends ConsumerState<HireTripCard> with _MinuteTick {
     if (ok != true || !mounted) return;
     try {
       await ref.read(hourlyHireRepositoryProvider).extend(widget.ride.id, m);
-      if (mounted) showInfo(context, 'The hire is ${hireMinutesText(m)} longer.');
+      if (mounted) showInfo(context, context.t.hireLonger(hireMinutesText(m)));
     } catch (e) {
       if (mounted) showError(context, e);
     }
@@ -703,17 +701,19 @@ class _HireTripCardState extends ConsumerState<HireTripCard> with _MinuteTick {
       id: 'hire.end',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('End the hire now?'),
+        title: Text(c.t.hireEndNowQuestion),
         content: Text(
-          '${h.isDay ? 'Ending early still pays the day.' : hireEarlyEndText(widget.config.earlyEndPays, h.minHours)} '
-          'Overtime you approved and km past the ${h.kmIncluded.round()} km included are added.',
+          c.t.hireEndBody(
+            h.isDay ? c.t.hireEndingEarlyPaysDay : hireEarlyEndText(widget.config.earlyEndPays, h.minHours),
+            '${h.kmIncluded.round()}',
+          ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep going')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.hireKeepGoing)),
           FilledButton(
             key: const ValueKey('hire-end-ok'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('End hire'),
+            child: Text(c.t.hireEndHire),
           ),
         ],
       ),
@@ -736,6 +736,7 @@ class _HireTripCardState extends ConsumerState<HireTripCard> with _MinuteTick {
     final onTrip = status == 'on_trip';
     final going = {'accepted', 'arrived', 'on_trip'}.contains(status);
     final pending = h.pending;
+    final l = context.t;
     return Card(
       key: const ValueKey('hire-trip-card'),
       child: Padding(
@@ -744,18 +745,18 @@ class _HireTripCardState extends ConsumerState<HireTripCard> with _MinuteTick {
           Text(h.heading, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           if (h.started) ...[
-            Text('Time used: ${h.usedText(now)}', key: const ValueKey('hire-used')),
-            if (h.endsAt != null) Text('Ends at ${hireClock(h.endsAt!)}', key: const ValueKey('hire-ends')),
+            Text(l.hireTimeUsed(h.usedText(now)), key: const ValueKey('hire-used')),
+            if (h.endsAt != null) Text(l.hireEndsAt(hireClock(h.endsAt!)), key: const ValueKey('hire-ends')),
           ] else
-            Text('The clock starts when your trip starts. ${hireMinutesText(h.totalMinutes)} booked.'),
-          if (h.kmUsed != null) Text('${h.kmUsed!.toStringAsFixed(1)} km of ${h.kmIncluded.round()} km included'),
+            Text(l.hireClockStarts(hireMinutesText(h.totalMinutes))),
+          if (h.kmUsed != null) Text(l.hireKmOfIncluded(h.kmUsed!.toStringAsFixed(1), '${h.kmIncluded.round()}')),
           if (pending != null)
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 pending.askedBy == 'driver'
-                    ? 'Your driver asked for ${hireMinutesText(pending.minutes)} more.'
-                    : 'Waiting for an answer on ${hireMinutesText(pending.minutes)} more.',
+                    ? l.hireDriverAskedMore(hireMinutesText(pending.minutes))
+                    : l.hireWaitingAnswer(hireMinutesText(pending.minutes)),
                 style: t.textTheme.bodySmall,
               ),
             ),
@@ -766,14 +767,14 @@ class _HireTripCardState extends ConsumerState<HireTripCard> with _MinuteTick {
                 key: const ValueKey('hire-extend'),
                 onPressed: pending == null ? () => _extend(h) : null,
                 icon: const Icon(Icons.more_time),
-                label: const Text('Extend'),
+                label: Text(l.hireExtend),
               ),
               if (onTrip && widget.config.riderCanEndEarly)
                 OutlinedButton.icon(
                   key: const ValueKey('hire-end'),
                   onPressed: () => _end(h),
                   icon: const Icon(Icons.stop_circle_outlined),
-                  label: const Text('End hire'),
+                  label: Text(l.hireEndHire),
                 ),
             ]),
             if (pending != null && pending.askedBy == 'driver')
@@ -783,7 +784,7 @@ class _HireTripCardState extends ConsumerState<HireTripCard> with _MinuteTick {
                   _askedFor = null;
                   _maybeAsk();
                 },
-                child: const Text('Answer your driver'),
+                child: Text(l.hireAnswerDriver),
               ),
           ],
         ]),

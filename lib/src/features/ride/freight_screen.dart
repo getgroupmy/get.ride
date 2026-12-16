@@ -63,6 +63,7 @@ import '../../widgets/phone_number_field.dart' show PhoneNumberField;
 import '../../widgets/search_select.dart' show ListSearchFilter, searchSelectMatches;
 import '../../core/business_accounts.dart';
 import '../../data/business_repository.dart';
+import '../../l10n/l10n.dart';
 import '../business/business_booking.dart';
 import 'confirm_parts.dart' show paymentLook;
 import 'courier_parts.dart' show CourierCodeCard;
@@ -367,12 +368,12 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
     final v = _vehicle;
     if (next.coldLevel != null && _addons.coldLevel == null && v != null && !v.refrigerated) {
       final cold = _vehicles.where((x) => x.refrigerated).firstOrNull;
-      if (cold == null) return showInfo(context, 'No refrigerated vehicle is offered yet.');
+      if (cold == null) return showInfo(context, context.t.freightNoColdVehicle);
       setState(() {
         _vehicleId = cold.id;
         _addons = next;
       });
-      showInfo(context, 'Changed to ${cold.name}, a refrigerated vehicle.');
+      showInfo(context, context.t.freightChangedToCold(cold.name));
       return;
     }
     if (next.cover && !_addons.cover && (_declared ?? 0) <= 0) {
@@ -459,14 +460,14 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
       c = const ScheduledRidesConfig();
     }
     if (!mounted) return;
-    if (!c.enabled) return showInfo(context, 'Scheduled rides are not available.');
+    if (!c.enabled) return showInfo(context, context.t.freightScheduledUnavailable);
     final fare = freightFare(_offer ?? 0, _allCharges);
     final fee = schedulingFee(fare, c);
     final at = await showPickupTimeSheet(
       context,
       c,
       initial: _scheduleAt,
-      note: fee > 0 ? '+ ${_money(fee)} scheduling fee' : null,
+      note: fee > 0 ? context.t.freightSchedulingFee(_money(fee)) : null,
     );
     if (at == null || !mounted) return;
     setState(() {
@@ -503,12 +504,12 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
     // A closed body books the covered sizes only: move to the first one.
     if (k == RideOptionKind.closedBody && next.contains(k) && v != null && !v.closedBody) {
       final covered = _vehicles.where((x) => x.closedBody).firstOrNull;
-      if (covered == null) return showInfo(context, 'No closed body vehicle is offered yet.');
+      if (covered == null) return showInfo(context, context.t.freightNoClosedVehicle);
       setState(() {
         _vehicleId = covered.id;
         _options = next;
       });
-      showInfo(context, 'Changed to ${covered.name}, a closed body vehicle.');
+      showInfo(context, context.t.freightChangedToClosed(covered.name));
       return;
     }
     setState(() => _options = next);
@@ -537,8 +538,8 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
         showInfo(
           context,
           source == PhotoSource.camera
-              ? "Couldn't open the camera. Check that GET.ride may use it in Settings."
-              : "Couldn't open your photos. Check that GET.ride may use them in Settings.",
+              ? context.t.freightCameraBlocked
+              : context.t.freightPhotosBlocked,
         );
       }
       return;
@@ -588,10 +589,10 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => FreightAmountSheet(
-        title: 'Value of your items',
+        title: context.t.freightValueOfItems,
         initial: _declared,
         currencyLabel: (style?.symbol ?? _currency).trim(),
-        hint: 'Up to ${_money(cap)}. Items worth more need another way to send.',
+        hint: context.t.freightDeclaredHint(_money(cap)),
         problem: (v) => declaredValueProblem(v, cap, _money),
       ),
     );
@@ -629,6 +630,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
   );
 
   Future<void> _create({bool retried = false}) async {
+    final tr = context.t;
     final a = _pickup, b = _drop, v = _vehicle;
     final problem = freightDraftProblem(_draft) ?? _addonProblem;
     if (problem != null) return showInfo(context, problem);
@@ -640,7 +642,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
     try {
       try {
         if (await ref.read(deviceBlockedProvider.future).timeout(const Duration(seconds: 5))) {
-          if (mounted) showInfo(context, 'This device is not permitted to place a request.');
+          if (mounted) showInfo(context, context.t.freightDeviceBlocked);
           return;
         }
       } catch (_) {}
@@ -648,8 +650,8 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
       if (_time == FreightPickupTime.scheduled) {
         final c = await ref.read(scheduledRidesConfigProvider.future);
         final why = scheduleAt == null
-            ? 'Choose the pickup time.'
-            : (!c.enabled ? 'Scheduled rides are not available.' : pickupTimeProblem(scheduleAt, DateTime.now(), c));
+            ? tr.freightChooseTime
+            : (!c.enabled ? tr.freightScheduledUnavailable : pickupTimeProblem(scheduleAt, DateTime.now(), c));
         if (why != null) {
           if (mounted) showInfo(context, why);
           return;
@@ -680,7 +682,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
           ref,
           accountId: businessId,
           company: businessAccountFor(payment, ref.read(myBusinessAccountsProvider).value ?? const [])?.name ??
-              'your company',
+              context.t.freightYourCompany,
           service: v!.name,
           fare: freightFare(_offer!, charges),
           pickupAt: scheduleAt,
@@ -750,9 +752,8 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
         _saver.forget(_saved());
         await showNotice(
           context,
-          title: 'Freight scheduled',
-          message: 'Pickup ${pickupLabel(confirmedPickupAt(later, scheduleAt))}. '
-              "We'll find your driver before then and let you know.",
+          title: context.t.freightScheduledTitle,
+          message: context.t.freightScheduledMessage(pickupLabel(confirmedPickupAt(later, scheduleAt))),
         );
         if (mounted) GoRouter.maybeOf(context)?.push('/trips/scheduled');
         return;
@@ -760,7 +761,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
       // The store review account (0333): demo drivers answer on the phone.
       if (openDemoRequest(context, booked.now)) return;
       _tabs.animateTo(1);
-      showInfo(context, 'Request sent. Drivers will send you their offers.');
+      showInfo(context, context.t.freightRequestSent);
     } on DuplicateRideRequest catch (e) {
       if (mounted) showInfo(context, e.toString());
     } catch (e) {
@@ -795,12 +796,12 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
     final mine = _tabs.index == 1;
     return Scaffold(
       appBar: AppBar(
-        title: Text(mine ? 'My freight requests' : 'Freight'),
+        title: Text(mine ? context.t.freightMyRequestsTitle : context.t.freightTitle),
         bottom: TabBar(
           controller: _tabs,
-          tabs: const [
-            Tab(key: ValueKey('freight-tab-create'), text: 'Create request'),
-            Tab(key: ValueKey('freight-tab-mine'), text: 'My requests'),
+          tabs: [
+            Tab(key: const ValueKey('freight-tab-create'), text: context.t.freightTabCreate),
+            Tab(key: const ValueKey('freight-tab-mine'), text: context.t.freightTabMine),
           ],
         ),
       ),
@@ -835,20 +836,20 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
               // The route sheet's From over To.
               FreightField(
                 key: const ValueKey('freight-pickup'),
-                label: 'Pickup location',
+                label: context.t.freightPickupLocation,
                 value: _pickup == null ? null : freightAddressLabel(_pickup!),
-                leading: const Icon(Icons.emoji_people, semanticLabel: 'Pickup'),
+                leading: Icon(Icons.emoji_people, semanticLabel: context.t.freightPickup),
                 onTap: () => _address(pickup: true),
               ),
               const SizedBox(height: 12),
               FreightField(
                 key: const ValueKey('freight-drop'),
-                label: 'Destination',
+                label: context.t.freightDestination,
                 value: _drop == null ? null : freightAddressLabel(_drop!),
-                leading: const Icon(Icons.flag, semanticLabel: 'Destination'),
+                leading: Icon(Icons.flag, semanticLabel: context.t.freightDestination),
                 onTap: () => _address(pickup: false),
               ),
-              label('Pickup time'),
+              label(context.t.freightPickupTime),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final k in [FreightPickupTime.soon, FreightPickupTime.withinHour])
                   ChoiceChip(
@@ -872,25 +873,25 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
               const SizedBox(height: 12),
               FreightField(
                 key: const ValueKey('freight-description'),
-                label: 'Description of the cargo',
+                label: context.t.freightCargoDescription,
                 value: _description.isEmpty ? null : _description,
                 onTap: _describe,
               ),
               const SizedBox(height: 8),
               FreightField(
                 key: const ValueKey('freight-vehicle'),
-                label: 'Vehicle size',
+                label: context.t.freightVehicleSize,
                 value: v?.name,
-                placeholder: 'No vehicle sizes yet',
+                placeholder: context.t.freightNoVehicleSizes,
                 leading: v == null ? null : FreightVehicleImage(vehicle: v, size: 32),
                 onTap: _vehicles.isEmpty ? null : _chooseVehicle,
               ),
               if (offered.isNotEmpty) ...[
                 label(
-                  'Options',
+                  context.t.freightOptions,
                   trailing: IconButton(
                     key: const ValueKey('freight-options-info'),
-                    tooltip: 'What the options mean',
+                    tooltip: context.t.freightWhatOptionsMean,
                     visualDensity: VisualDensity.compact,
                     icon: Icon(Icons.info_outline, size: 20, color: t.colorScheme.primary),
                     onPressed: _explainOptions,
@@ -908,7 +909,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
                 ]),
               ],
               if (addonRule.offered(freight: true).isNotEmpty) ...[
-                label('Add-ons'),
+                label(context.t.freightAddons),
                 DeliveryAddonsSection(
                   freight: true,
                   addons: addonRule,
@@ -922,7 +923,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
               const SizedBox(height: 12),
               FreightField(
                 key: const ValueKey('freight-declared'),
-                label: 'Value of your items',
+                label: context.t.freightValueOfItems,
                 value: _declared == null ? null : _money(_declared!),
                 onTap: _declare,
               ),
@@ -932,26 +933,26 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
                 controlAffinity: ListTileControlAffinity.leading,
                 value: _ack,
                 onChanged: (v) => setState(() => _ack = v ?? false),
-                title: const Text('My cargo has none of the prohibited items'),
+                title: Text(context.t.freightProhibitedAck),
                 subtitle: Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton(
                     key: const ValueKey('freight-prohibited-list'),
                     style: TextButton.styleFrom(padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
                     onPressed: _showProhibited,
-                    child: const Text('See the prohibited items'),
+                    child: Text(context.t.freightSeeProhibited),
                   ),
                 ),
               ),
               FreightField(
                 key: const ValueKey('freight-recipient'),
-                label: 'Recipient (optional)',
+                label: context.t.freightRecipientOptional,
                 value: _recipient == null
                     ? null
                     : [if (_recipient!.name.trim().isNotEmpty) _recipient!.name.trim(), _recipient!.phone.trim()].join(' · '),
                 onTap: _chooseRecipient,
               ),
-              label('Payment'),
+              label(context.t.freightPayment),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final p in payments)
                   ChoiceChip(
@@ -962,7 +963,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
                     onSelected: (_) => setState(() => _payment = p.value),
                   ),
               ]),
-              label('Picture of your cargo'),
+              label(context.t.freightCargoPicture),
               Row(children: [
                 Material(
                   color: look.field,
@@ -985,14 +986,14 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    _photo == null ? 'Optional. Drivers see it once they accept.' : (_uploading ? 'Uploading...' : 'Added'),
+                    _photo == null ? context.t.freightPhotoNote : (_uploading ? context.t.freightUploading : context.t.freightAdded),
                     style: t.textTheme.bodySmall?.copyWith(color: muted),
                   ),
                 ),
                 if (_photo != null && !_uploading)
                   IconButton(
                     key: const ValueKey('freight-photo-remove'),
-                    tooltip: 'Remove the photo',
+                    tooltip: context.t.freightRemovePhoto,
                     icon: const Icon(Icons.close),
                     onPressed: () => setState(() {
                       _photo = null;
@@ -1003,9 +1004,9 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
               const SizedBox(height: 12),
               FreightField(
                 key: const ValueKey('freight-offer'),
-                label: 'Your offer',
+                label: context.t.freightYourOffer,
                 value: _offer == null ? null : _money(_offer!),
-                placeholder: 'Offer your fare',
+                placeholder: context.t.freightOfferYourFare,
                 emphasis: true,
                 onTap: _offerFare,
               ),
@@ -1014,7 +1015,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
                   padding: const EdgeInsets.only(top: 6, left: 4),
                   child: Text(
                     '${[for (final c in charges) '${c.name} ${_money(c.amount)}'].join(' · ')}. '
-                    'Total ${_money(freightFare(_offer!, charges))}',
+                    '${context.t.freightTotal(_money(freightFare(_offer!, charges)))}',
                     key: const ValueKey('freight-total'),
                     style: t.textTheme.bodySmall?.copyWith(color: muted),
                   ),
@@ -1024,7 +1025,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
                   padding: const EdgeInsets.only(top: 10),
                   child: () {
                     final b = addonBreakdown(
-                      tripLabel: [v?.name ?? 'Freight', if (_route case final r?) '${trimNumber(r.km.roundToDouble())} km']
+                      tripLabel: [v?.name ?? context.t.freightTitle, if (_route case final r?) '${trimNumber(r.km.roundToDouble())} km']
                           .join(', '),
                       offer: _offer!,
                       lines: [...charges, ...addonCharges],
@@ -1065,7 +1066,7 @@ class _FreightScreenState extends ConsumerState<FreightScreen> with SingleTicker
       DeliveryFooter(
         buttonKey: const ValueKey('freight-create'),
         hintKey: const ValueKey('freight-create-hint'),
-        label: 'Create request',
+        label: context.t.freightCreateRequest,
         busy: _booking,
         problem: problem,
         onPressed: _create,
@@ -1158,7 +1159,7 @@ class FreightSheetHead extends StatelessWidget {
         style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
       ),
     ),
-    IconButton(tooltip: 'Close', icon: const Icon(Icons.close), onPressed: () => Navigator.pop(context)),
+    IconButton(tooltip: context.t.freightClose, icon: const Icon(Icons.close), onPressed: () => Navigator.pop(context)),
   ]);
 }
 
@@ -1191,7 +1192,7 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
   Future<void> _pick({bool onMap = false}) async {
     final p = await ref.read(freightPlaceSearchProvider)(
       context,
-      title: widget.pickup ? 'Pickup address' : 'Drop-off address',
+      title: widget.pickup ? context.t.freightPickupAddress : context.t.freightDropAddress,
       near: _place?.point,
       onMap: onMap,
     );
@@ -1219,14 +1220,14 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FreightSheetHead(widget.pickup ? 'Cargo loading point' : 'Cargo drop-off point'),
+          FreightSheetHead(widget.pickup ? context.t.freightLoadingPoint : context.t.freightDropPoint),
           const SizedBox(height: 8),
           Row(children: [
             Expanded(
               child: FreightField(
                 key: const ValueKey('freight-address-search'),
-                label: 'Address',
-                placeholder: 'Search the address',
+                label: context.t.freightAddress,
+                placeholder: context.t.freightSearchAddress,
                 leading: const Icon(Icons.search),
                 value: place?.name,
                 onTap: _pick,
@@ -1234,7 +1235,7 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
             ),
             IconButton(
               key: const ValueKey('freight-address-map'),
-              tooltip: 'Pin on the map',
+              tooltip: context.t.freightPinOnMap,
               icon: const Icon(Icons.map_outlined),
               onPressed: () => _pick(onMap: true),
             ),
@@ -1249,8 +1250,8 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
               textCapitalization: TextCapitalization.words,
               style: t.textTheme.titleMedium?.copyWith(fontSize: 17, fontWeight: FontWeight.w400, color: look.onField),
               decoration: InputDecoration(
-                labelText: 'House number and street',
-                hintText: 'No. 12, Jalan Ampang, Level 3',
+                labelText: context.t.freightHouseStreet,
+                hintText: context.t.freightHouseStreetHint,
                 counterText: '',
                 filled: true,
                 fillColor: look.field,
@@ -1274,7 +1275,7 @@ class _AddressSheetState extends ConsumerState<_AddressSheet> {
               onPressed: place == null
                   ? null
                   : () => Navigator.pop(context, (details: _details.text.trim(), place: place)),
-              child: const Text('Next'),
+              child: Text(context.t.freightNext),
             ),
           ),
         ],
@@ -1304,7 +1305,7 @@ class _DescriptionSheetState extends State<_DescriptionSheet> {
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.fromLTRB(16, 8, 8, 16 + MediaQuery.viewInsetsOf(context).bottom),
     child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const FreightSheetHead('Description of the cargo'),
+      FreightSheetHead(context.t.freightCargoDescription),
       const SizedBox(height: 8),
       Padding(
         padding: const EdgeInsets.only(right: 8),
@@ -1316,9 +1317,9 @@ class _DescriptionSheetState extends State<_DescriptionSheet> {
           maxLines: 6,
           maxLength: cargoDescriptionMax,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            hintText: 'Single-door fridge and 6 boxes, 2nd floor, no lift',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            hintText: context.t.freightDescriptionHint,
+            border: const OutlineInputBorder(),
           ),
         ),
       ),
@@ -1328,7 +1329,7 @@ class _DescriptionSheetState extends State<_DescriptionSheet> {
         child: FilledButton(
           key: const ValueKey('freight-description-done'),
           onPressed: () => Navigator.pop(context, _text.text),
-          child: const Text('Done'),
+          child: Text(context.t.freightDone),
         ),
       ),
     ]),
@@ -1352,13 +1353,13 @@ class _VehicleSheet extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const FreightSheetHead('Which vehicle suits your cargo?'),
+        FreightSheetHead(context.t.freightWhichVehicle),
         Flexible(
           child: SingleChildScrollView(
             padding: const EdgeInsets.only(right: 8),
             child: ListSearchFilter(
               count: vehicles.length,
-              hint: 'Search vehicles',
+              hint: context.t.freightSearchVehicles,
               builder: (context, q) => Column(mainAxisSize: MainAxisSize.min, children: [
                 for (final v in vehicles)
                   if (q.isEmpty || searchSelectMatches(v.name, q))
@@ -1393,8 +1394,8 @@ class _VehicleSheet extends StatelessWidget {
                                       ),
                                     Wrap(spacing: 6, runSpacing: 4, children: [
                                       if (v.sizeText case final size?) _Tag(size),
-                                      if (v.closedBody) const _Tag('Closed body'),
-                                      if (off) const _Tag('Not a closed body'),
+                                      if (v.closedBody) _Tag(context.t.freightClosedBody),
+                                      if (off) _Tag(context.t.freightNotClosedBody),
                                     ]),
                                   ]),
                                 ),
@@ -1447,7 +1448,7 @@ class _OptionsInfoSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const FreightSheetHead('What the options mean'),
+          FreightSheetHead(context.t.freightWhatOptionsMean),
           for (final k in options)
             ListTile(
               key: ValueKey('freight-option-info-${k.id}'),
@@ -1460,14 +1461,14 @@ class _OptionsInfoSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(0, 4, 8, 12),
             child: Text(
-              'Helpers and options are added to your offer.',
+              context.t.freightOptionsAdded,
               textAlign: TextAlign.center,
               style: t.textTheme.bodySmall?.copyWith(color: muted),
             ),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
+            child: FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.t.freightClose)),
           ),
         ],
       ),
@@ -1484,14 +1485,17 @@ class FreightOfferSheet extends StatefulWidget {
     this.recommended,
     required this.currencyLabel,
     required this.money,
-    this.title = 'Offer your fare',
-    this.note = 'Helpers and options are added to your offer.',
+    this.title,
+    this.note,
+    this.noNote = false,
   });
   final double? initial;
 
-  /// The sheet's title, and the line under the suggestion (none: no line).
-  final String title;
+  /// The sheet's title ("Offer your fare" when none), and the line under the
+  /// suggestion ("Helpers and options …" when none; [noNote]: no line).
+  final String? title;
   final String? note;
+  final bool noNote;
   final double? recommended;
   final String currencyLabel;
   final String Function(double) money;
@@ -1527,7 +1531,7 @@ class _FreightOfferSheetState extends State<FreightOfferSheet> {
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 8, 8, 16 + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        FreightSheetHead(widget.title),
+        FreightSheetHead(widget.title ?? context.t.freightOfferYourFare),
         Padding(
           padding: const EdgeInsets.only(right: 8),
           child: TextField(
@@ -1551,7 +1555,7 @@ class _FreightOfferSheetState extends State<FreightOfferSheet> {
             textAlign: TextAlign.center,
             style: t.textTheme.bodySmall?.copyWith(color: muted),
           ),
-        if (widget.note case final note?)
+        if ((widget.noNote ? null : widget.note ?? context.t.freightOptionsAdded) case final note?)
           Padding(
             padding: const EdgeInsets.only(top: 2, right: 8),
             child: Text(
@@ -1563,7 +1567,7 @@ class _FreightOfferSheetState extends State<FreightOfferSheet> {
         const SizedBox(height: 12),
         Padding(
           padding: const EdgeInsets.only(right: 8),
-          child: FilledButton(key: const ValueKey('freight-offer-done'), onPressed: _done, child: const Text('Done')),
+          child: FilledButton(key: const ValueKey('freight-offer-done'), onPressed: _done, child: Text(context.t.freightDone)),
         ),
       ]),
     );
@@ -1640,7 +1644,7 @@ class _FreightAmountSheetState extends State<FreightAmountSheet> {
         ),
         Padding(
           padding: const EdgeInsets.only(right: 8),
-          child: FilledButton(key: const ValueKey('freight-amount-done'), onPressed: _done, child: const Text('Done')),
+          child: FilledButton(key: const ValueKey('freight-amount-done'), onPressed: _done, child: Text(context.t.freightDone)),
         ),
       ]),
     );
@@ -1662,13 +1666,13 @@ class FreightProhibitedSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const FreightSheetHead('Prohibited items'),
+          FreightSheetHead(context.t.freightProhibitedItems),
           Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.only(right: 8),
               child: ListSearchFilter(
                 count: items.length,
-                hint: 'Search items',
+                hint: context.t.freightSearchItems,
                 builder: (context, q) => Column(mainAxisSize: MainAxisSize.min, children: [
                   for (final i in items)
                     if (q.isEmpty || searchSelectMatches(i, q))
@@ -1684,7 +1688,7 @@ class FreightProhibitedSheet extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(0, 8, 8, 0),
-            child: FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
+            child: FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.t.freightClose)),
           ),
         ],
       ),
@@ -1698,13 +1702,13 @@ class FreightRecipientSheet extends StatefulWidget {
   const FreightRecipientSheet({
     super.key,
     this.initial,
-    this.note = "We'll send them the tracking link when the trip starts.",
+    this.note,
     this.phoneRequired = false,
   });
   final FreightRecipient? initial;
 
-  /// What the recipient is sent, under the fields.
-  final String note;
+  /// What the recipient is sent, under the fields (the tracking link when none).
+  final String? note;
 
   /// A courier delivery needs the phone (the code and the link go there).
   final bool phoneRequired;
@@ -1729,10 +1733,10 @@ class _FreightRecipientSheetState extends State<FreightRecipientSheet> {
   void _done() {
     final phone = _phone.trim();
     if (phone.isEmpty && widget.phoneRequired) {
-      return setState(() => _problem = "Enter the recipient's phone number.");
+      return setState(() => _problem = context.t.freightEnterRecipientPhone);
     }
     if (phone.isNotEmpty && !recipientPhoneOk(phone)) {
-      return setState(() => _problem = 'Enter a phone number, such as +60 12 345 6789.');
+      return setState(() => _problem = context.t.freightEnterPhone);
     }
     Navigator.pop(context, (name: _name.text.trim(), phone: phone));
   }
@@ -1743,7 +1747,7 @@ class _FreightRecipientSheetState extends State<FreightRecipientSheet> {
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 8, 8, 16 + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const FreightSheetHead('Who receives it?'),
+        FreightSheetHead(context.t.freightWhoReceives),
         Padding(
           padding: const EdgeInsets.only(right: 8),
           child: TextField(
@@ -1751,7 +1755,7 @@ class _FreightRecipientSheetState extends State<FreightRecipientSheet> {
             controller: _name,
             maxLength: 80,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: "Recipient's name"),
+            decoration: InputDecoration(labelText: context.t.freightRecipientName),
           ),
         ),
         Padding(
@@ -1759,7 +1763,7 @@ class _FreightRecipientSheetState extends State<FreightRecipientSheet> {
           child: PhoneNumberField(
             key: const ValueKey('freight-recipient-phone'),
             keyPrefix: 'freight-recipient-phone',
-            label: "Recipient's phone",
+            label: context.t.freightRecipientPhone,
             initialPhone: widget.initial?.phone,
             onChanged: (v) {
               _phone = v;
@@ -1775,14 +1779,14 @@ class _FreightRecipientSheetState extends State<FreightRecipientSheet> {
         Padding(
           padding: const EdgeInsets.fromLTRB(0, 8, 8, 12),
           child: Text(
-            widget.note,
+            widget.note ?? context.t.freightRecipientNote,
             textAlign: TextAlign.center,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
         ),
         Padding(
           padding: const EdgeInsets.only(right: 8),
-          child: FilledButton(key: const ValueKey('freight-recipient-done'), onPressed: _done, child: const Text('Done')),
+          child: FilledButton(key: const ValueKey('freight-recipient-done'), onPressed: _done, child: Text(context.t.freightDone)),
         ),
       ]),
     );
@@ -1811,8 +1815,8 @@ class FreightRequestsList extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(courier ? "Couldn't load your deliveries." : "Couldn't load your freight requests."),
-            TextButton(onPressed: () => ref.invalidate(provider), child: const Text('Try again')),
+            Text(courier ? context.t.freightLoadDeliveriesFailed : context.t.freightLoadRequestsFailed),
+            TextButton(onPressed: () => ref.invalidate(provider), child: Text(context.t.freightTryAgain)),
           ]),
         ),
       ),
@@ -1823,8 +1827,8 @@ class FreightRequestsList extends ConsumerWidget {
                 padding: const EdgeInsets.all(24),
                 child: Text(
                   courier
-                      ? 'No deliveries yet. Send a parcel and couriers will send you their offers.'
-                      : 'No freight requests yet. Create one and drivers will send you their offers.',
+                      ? context.t.freightNoDeliveries
+                      : context.t.freightNoRequests,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
@@ -1872,14 +1876,14 @@ class _FreightRequestCardState extends ConsumerState<FreightRequestCard> {
     final ok = await showAppDialog<bool>(id: 'ride.freight-cancel',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel this request?'),
-        content: Text('${widget.kind == DeliveryKind.courier ? 'Couriers' : 'Drivers'} will no longer see it or send offers.'),
+        title: Text(context.t.freightCancelTitle),
+        content: Text(widget.kind == DeliveryKind.courier ? context.t.freightCancelCouriers : context.t.freightCancelDrivers),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep it')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.freightKeepIt)),
           FilledButton(
             key: const ValueKey('freight-cancel-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Cancel request'),
+            child: Text(context.t.freightCancelRequest),
           ),
         ],
       ),
@@ -1943,7 +1947,7 @@ class _FreightRequestCardState extends ConsumerState<FreightRequestCard> {
               Expanded(
                 child: Text(
                   open
-                      ? '$vehicleName · your offer ${r.fareText(freightOfferOf(fare, charges))}'
+                      ? '$vehicleName · ${context.t.freightYourOfferAmount(r.fareText(freightOfferOf(fare, charges)))}'
                       : '$vehicleName · ${r.fareText(fare)}',
                   style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
@@ -1992,7 +1996,7 @@ class _FreightRequestCardState extends ConsumerState<FreightRequestCard> {
               const Divider(height: 16),
               if (offer == null)
                 Text(
-                  courier ? 'Waiting for courier offers' : 'Waiting for driver offers',
+                  courier ? context.t.freightWaitingCourierOffers : context.t.freightWaitingDriverOffers,
                   key: ValueKey('$p-request-waiting-${r.id}'),
                   style: t.textTheme.bodySmall?.copyWith(color: muted),
                 ),
@@ -2024,10 +2028,11 @@ class _FreightRequestCardState extends ConsumerState<FreightRequestCard> {
                       onAccept: _busy
                           ? null
                           : () => _run(() async {
+                              final gone = context.t.freightOfferGone;
                               final taken = await ref
                                   .read(rideRepositoryProvider)
                                   .acceptOffer(r.id, partnerId: offer.partnerId, amount: offer.amount);
-                              if (taken == null) throw StateError('That offer is no longer there.');
+                              if (taken == null) throw StateError(gone);
                               if (mounted) _open();
                             }),
                     ),
@@ -2038,7 +2043,7 @@ class _FreightRequestCardState extends ConsumerState<FreightRequestCard> {
                 child: TextButton(
                   key: ValueKey('$p-request-cancel-${r.id}'),
                   onPressed: _busy ? null : _cancel,
-                  child: const Text('Cancel request'),
+                  child: Text(context.t.freightCancelRequest),
                 ),
               ),
             ],

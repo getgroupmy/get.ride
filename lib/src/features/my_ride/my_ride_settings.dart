@@ -5,11 +5,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../l10n/l10n.dart';
+
 /// The distance choices the settings page offers; null is no limit.
 const myRideMaxKmChoices = <double?>[null, 2, 5, 10, 20, 50];
 
-/// "No limit", "5 km".
-String myRideMaxKmLabel(double? km) => km == null || km <= 0 ? 'No limit' : '${km.round()} km';
+/// "No limit", "5 km"; in the app's language when [l] is given.
+String myRideMaxKmLabel(double? km, [AppLocalizations? l]) => km == null || km <= 0
+    ? (l?.myRideNoLimit ?? 'No limit')
+    : (l?.myRideKm('${km.round()}') ?? '${km.round()} km');
 
 class MyRideSettings {
   const MyRideSettings({this.maxKm, this.onByDefault = false});

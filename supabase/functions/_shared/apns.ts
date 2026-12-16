@@ -91,7 +91,12 @@ function callerFrom(title: string): string {
  * flutter_callkit_incoming (`Data(args:)`): the call's id is the CallKit
  * UUID, and `extra` carries what the app needs to open the call.
  */
-export function voipPayload(data: Record<string, unknown>, title: string): Record<string, unknown> {
+export function voipPayload(
+  data: Record<string, unknown>,
+  title: string,
+  /** The label under the caller's name, in the person's language (0541). */
+  handle = "Ride call",
+): Record<string, unknown> {
   const str = (v: unknown) => (typeof v === "string" ? v : "");
   const callId = str(data.call_id);
   const caller = str(data.caller_name) || callerFrom(title);
@@ -100,7 +105,7 @@ export function voipPayload(data: Record<string, unknown>, title: string): Recor
     id: callId,
     nameCaller: caller,
     appName: "GET.ride",
-    handle: "Ride call",
+    handle: handle.trim() || "Ride call",
     type: 0,
     duration: RING_MS,
     extra: {

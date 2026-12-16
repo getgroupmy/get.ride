@@ -12,6 +12,7 @@ import {
   androidTokens,
   cardMessage,
   handleTripCardPush,
+  localizeCardData,
   planTripCardPushes,
   type TokenRow,
   tripCardFcmMessage,
@@ -226,4 +227,35 @@ Deno.test("a bad body or a ride that is gone sends nothing", async () => {
   const gone = await handleTripCardPush(post({ rideId: RIDE }, h), deps(null, sent, []));
   assertEquals((await gone.json()).sent, 0);
   assertEquals(sent.length, 0);
+});
+
+// ---- The card in the person's language (0541) -------------------------------
+
+Deno.test("each person's card words go through their language; names and plates do not", async () => {
+  const tokens: TokenRow[] = [
+    { token: "rider-phone", platform: "android", profile_id: RIDER, mode: "rider" },
+    { token: "driver-phone", platform: "android", profile_id: DRIVER, mode: "partner" },
+  ];
+  const plan = planTripCardPushes({ ride: ride(), settings: {} }, tokens, now);
+  assertEquals(plan.map((d) => [d.token, d.profileId]), [["rider-phone", RIDER], ["driver-phone", DRIVER]]);
+  const asked: string[][] = [];
+  const data = await localizeCardData(plan[0].data, (texts) => {
+    asked.push(texts);
+    return Promise.resolve(texts.map((t) => `[ms] ${t}`));
+  });
+  const card = JSON.parse(data.card);
+  assert(card.headline.startsWith("[ms] "), "the headline is translated");
+  assert(card.actions.every((a: { label: string }) => a.label.startsWith("[ms] ")), "the buttons too");
+  assertEquals(card.plate, "WXY 4821", "the plate is left alone");
+  assertEquals(asked.length, 1, "one lookup for the whole card");
+});
+
+Deno.test("a lookup that fails or answers short leaves the card in English", async () => {
+  const plan = planTripCardPushes({ ride: ride(), settings: {} }, [
+    { token: "rider-phone", platform: "android", profile_id: RIDER, mode: "rider" },
+  ], now);
+  assertEquals(await localizeCardData(plan[0].data, () => Promise.resolve(["only one"])), plan[0].data);
+  assertEquals(await localizeCardData(plan[0].data, () => Promise.reject(new Error("down"))), plan[0].data);
+  const end = { type: "trip_card", ride_id: RIDE, end: "1" };
+  assertEquals(await localizeCardData(end, () => Promise.resolve([])), end);
 });

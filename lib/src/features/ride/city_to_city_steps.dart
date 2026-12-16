@@ -31,6 +31,7 @@ import 'city_to_city_parts.dart';
 import 'city_to_city_seats.dart' show openC2cSeatSearch;
 import 'city_to_city_trip.dart' show openC2cTrip;
 import 'freight_screen.dart' show freightPlaceSearchProvider, freightRouteProvider;
+import '../../l10n/l10n.dart';
 
 /// Opens the trip steps.
 Future<void> openC2cSteps(BuildContext context) => Navigator.of(context)
@@ -50,8 +51,6 @@ final c2cAreaProvider = Provider<Future<Geo?> Function(LatLng)>((ref) => (p) asy
 
 /// The clock the steps read (a fixed one in tests).
 final c2cClockProvider = Provider<DateTime Function()>((_) => DateTime.now);
-
-const _heads = ['Where are you going?', 'When do you leave?', 'Which car?', 'Your fare', 'Check your trip'];
 
 class C2cStepsScreen extends ConsumerStatefulWidget {
   const C2cStepsScreen({super.key});
@@ -100,7 +99,7 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
     final near = (pickup ? _pickup : _drop) ?? _pickup ?? _drop;
     final Place? place = await ref.read(freightPlaceSearchProvider)(
       context,
-      title: pickup ? 'Pickup address' : 'Drop-off address',
+      title: pickup ? context.t.cityPickupAddress : context.t.cityDropAddress,
       near: near == null ? null : LatLng(near.lat, near.lng),
       onMap: onMap,
     );
@@ -176,7 +175,7 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
   }
 
   Future<void> _pickTime() async {
-    final t = await showTimePicker(context: context, initialTime: _time, helpText: 'Time to leave');
+    final t = await showTimePicker(context: context, initialTime: _time, helpText: context.t.cityTimeToLeave);
     if (t != null && mounted) setState(() => _time = t);
   }
 
@@ -291,16 +290,16 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Close',
+          tooltip: context.t.cityClose,
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
-        title: const Text('City to City'),
+        title: Text(context.t.cityToCity),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(
-              child: Text('Step ${_step + 1} of 5', style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
+              child: Text(context.t.cityStepOf5('${_step + 1}'), style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
             ),
           ),
         ],
@@ -327,7 +326,16 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
                   ],
                 ]),
                 const SizedBox(height: 14),
-                Text(_heads[_step], style: t.textTheme.headlineSmall),
+                Text(
+                  [
+                    context.t.cityHeadWhere,
+                    context.t.cityHeadWhen,
+                    context.t.cityHeadCar,
+                    context.t.cityHeadFare,
+                    context.t.cityHeadCheck,
+                  ][_step],
+                  style: t.textTheme.headlineSmall,
+                ),
                 const SizedBox(height: 14),
                 switch (_step) {
                   0 => _where(),
@@ -349,7 +357,7 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
                   child: OutlinedButton(
                     key: const ValueKey('c2c-back'),
                     onPressed: () => setState(() => _step--),
-                    child: const Text('Back'),
+                    child: Text(context.t.cityBack),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -361,13 +369,13 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
                       ? BusyButton.filled(
                           key: const ValueKey('c2c-next'),
                           onPressed: _canNext ? _next : null,
-                          child: const Text('Next'),
+                          child: Text(context.t.cityNext),
                         )
                       : BusyButton.filled(
                           key: const ValueKey('c2c-find-driver'),
                           onPressed: _canNext ? _book : null,
                           icon: const Icon(Icons.arrow_forward),
-                          child: const Text('Find a driver'),
+                          child: Text(context.t.cityFindADriver),
                         ),
                 ),
               ),
@@ -396,7 +404,7 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
           key: const ValueKey('c2c-swap'),
           onPressed: _pickup == null && _drop == null ? null : _swap,
           icon: const Icon(Icons.swap_vert),
-          label: const Text('Swap'),
+          label: Text(context.t.citySwap),
         ),
       ),
     ),
@@ -412,7 +420,7 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
       const LinearProgressIndicator(),
     ] else if (_pickup != null && _drop != null && _route == null) ...[
       const SizedBox(height: 12),
-      Text("We couldn't work out the road between these addresses. Pick them again.",
+      Text(context.t.cityNoRoad,
           style: TextStyle(color: C2cLook.of(context).drop)),
     ],
   ]);
@@ -435,9 +443,9 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(leave == null ? 'Pick a day' : c2cLeaveText(leave),
+              Text(leave == null ? context.t.cityPickADay : c2cLeaveText(leave),
                   style: t.textTheme.titleLarge?.copyWith(color: look.onHero, fontWeight: FontWeight.w700)),
-              Text(leave == null ? 'and a time to leave' : c2cFlexText(leave, _flexible),
+              Text(leave == null ? context.t.cityAndATime : c2cFlexText(leave, _flexible),
                   style: t.textTheme.bodyMedium?.copyWith(color: look.onHero)),
             ]),
           ),
@@ -446,14 +454,14 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
       const SizedBox(height: 14),
       DateBoxesField(
         key: const ValueKey('c2c-date'),
-        label: 'Date',
+        label: context.t.cityDate,
         controller: _date,
         firstDate: today,
         lastDate: today.add(Duration(days: days)),
         isRequired: true,
       ),
       const SizedBox(height: 12),
-      Text('Time', style: t.textTheme.labelLarge),
+      Text(context.t.cityTime, style: t.textTheme.labelLarge),
       const SizedBox(height: 4),
       Align(
         alignment: Alignment.centerLeft,
@@ -471,12 +479,12 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
       SwitchListTile(
         key: const ValueKey('c2c-flexible'),
         contentPadding: EdgeInsets.zero,
-        title: const Text('Flexible ± 30 min'),
-        subtitle: const Text('More drivers can take it'),
+        title: Text(context.t.cityFlexible30),
+        subtitle: Text(context.t.cityMoreDrivers),
         value: _flexible,
         onChanged: (v) => setState(() => _flexible = v),
       ),
-      Text('Book up to $days ${days == 1 ? 'day' : 'days'} ahead on this route.',
+      Text(days == 1 ? context.t.cityBookAheadDay('$days') : context.t.cityBookAheadDays('$days'),
           style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
       if (problem != null) ...[
         const SizedBox(height: 8),
@@ -499,8 +507,8 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Whole car', style: t.textTheme.titleMedium?.copyWith(color: look.onChosen, fontWeight: FontWeight.w600)),
-              Text('Only your group, straight to the address',
+              Text(context.t.cityWholeCar, style: t.textTheme.titleMedium?.copyWith(color: look.onChosen, fontWeight: FontWeight.w600)),
+              Text(context.t.cityOnlyYourGroup,
                   style: t.textTheme.bodySmall?.copyWith(color: look.onChosen)),
             ]),
           ),
@@ -522,8 +530,8 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Share and pay per seat', style: t.textTheme.titleMedium?.copyWith(color: look.onBox)),
-                  Text('Book a seat on a trip a driver posted', style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
+                  Text(context.t.cityShareSeat, style: t.textTheme.titleMedium?.copyWith(color: look.onBox)),
+                  Text(context.t.citySeatOnPosted, style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
                 ]),
               ),
               Icon(Icons.chevron_right, color: look.mutedOnBox),
@@ -535,14 +543,14 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
       Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Passengers', style: t.textTheme.titleSmall),
+            Text(context.t.cityPassengers, style: t.textTheme.titleSmall),
             Text(c2cPassengerHint(_passengers), style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
           ]),
         ),
         C2cRoundButton(
           key: const ValueKey('c2c-pax-down'),
           icon: Icons.remove,
-          tooltip: 'Fewer passengers',
+          tooltip: context.t.cityFewerPassengers,
           onPressed: _passengers > 1 ? () => setState(() => _passengers--) : null,
         ),
         SizedBox(
@@ -552,12 +560,12 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
         C2cRoundButton(
           key: const ValueKey('c2c-pax-up'),
           icon: Icons.add,
-          tooltip: 'More passengers',
+          tooltip: context.t.cityMorePassengers,
           onPressed: _passengers < c2cMaxPassengers ? () => setState(() => _passengers++) : null,
         ),
       ]),
       const SizedBox(height: 14),
-      Text('Luggage', style: t.textTheme.titleSmall),
+      Text(context.t.cityLuggage, style: t.textTheme.titleSmall),
       const SizedBox(height: 6),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final l in C2cLuggage.values)
@@ -647,7 +655,7 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Your fare, whole car', style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
+              Text(context.t.cityFareWholeCar, style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
               Text(c2cMoney(fare, q.currency),
                   key: const ValueKey('c2c-fare'),
                   style: t.textTheme.headlineMedium?.copyWith(color: look.onBox, fontWeight: FontWeight.w700)),
@@ -657,14 +665,14 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
             C2cRoundButton(
               key: const ValueKey('c2c-fare-down'),
               icon: Icons.remove,
-              tooltip: 'Lower fare by ${c2cMoney(5, q.currency)}',
+              tooltip: context.t.cityLowerFareBy(c2cMoney(5, q.currency)),
               onPressed: q.low == null || fare > q.low! ? () => setState(() => _fare = c2cStepFare(fare, -1, q)) : null,
             ),
             const SizedBox(width: 8),
             C2cRoundButton(
               key: const ValueKey('c2c-fare-up'),
               icon: Icons.add,
-              tooltip: 'Raise fare by ${c2cMoney(5, q.currency)}',
+              tooltip: context.t.cityRaiseFareBy(c2cMoney(5, q.currency)),
               filled: true,
               onPressed: q.high == null || fare < q.high! ? () => setState(() => _fare = c2cStepFare(fare, 1, q)) : null,
             ),
@@ -681,7 +689,7 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
             Icon(Icons.warning_amber, size: 20, color: look.onWarn),
             const SizedBox(width: 8),
             Expanded(
-              child: Text('Few drivers take this route at the bottom of the range. You may wait longer.',
+              child: Text(context.t.cityFewDriversLow,
                   style: t.textTheme.bodyMedium?.copyWith(color: look.onWarn)),
             ),
           ]),
@@ -690,8 +698,8 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
       const SizedBox(height: 10),
       Text(
         fixed
-            ? 'Every driver on this route takes the fixed fare.'
-            : 'Rounded to ${c2cMoney(start, q.currency)} to start. Drivers may offer a different price; you choose.',
+            ? context.t.cityFixedFare
+            : context.t.cityRoundedTo(c2cMoney(start, q.currency)),
         style: t.textTheme.bodySmall?.copyWith(color: look.muted),
       ),
     ]);
@@ -710,7 +718,7 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
         color: Colors.transparent,
         border: look.line,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('${c2cLeaveText(leave)}${_flexible ? ' (± 30 min)' : ''}',
+          Text('${c2cLeaveText(leave)}${_flexible ? ' ${context.t.cityFlexibleMark}' : ''}',
               style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           C2cIconLine(icon: Icons.trip_origin, color: look.accent, text: _pickup!.line),
@@ -719,19 +727,19 @@ class _C2cStepsScreenState extends ConsumerState<C2cStepsScreen> {
           C2cIconLine(icon: Icons.luggage, text: _luggage.label),
           Divider(height: 20, color: look.line),
           Row(children: [
-            Expanded(child: Text('Your fare', style: t.textTheme.bodyMedium?.copyWith(color: look.muted))),
+            Expanded(child: Text(context.t.cityYourFare, style: t.textTheme.bodyMedium?.copyWith(color: look.muted))),
             Text(c2cMoney(fare, q.currency), style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           ]),
           if (q.fareMode == C2cFareMode.card && q.addOn != 0)
             Text(
-              'Suggested ${c2cMoney(q.suggested, q.currency)}: fare card ${c2cMoney(q.fareCard ?? 0, q.currency)} + '
-              'City to City ${c2cMoney(q.addOn, q.currency)}',
+              context.t.citySuggested(c2cMoney(q.suggested, q.currency), c2cMoney(q.fareCard ?? 0, q.currency),
+                  c2cMoney(q.addOn, q.currency)),
               style: t.textTheme.bodySmall?.copyWith(color: look.muted),
             ),
         ]),
       ),
       const SizedBox(height: 14),
-      Text('Pay', style: t.textTheme.titleSmall),
+      Text(context.t.cityPay, style: t.textTheme.titleSmall),
       const SizedBox(height: 6),
       Row(children: [
         for (final p in pays) ...[
@@ -791,7 +799,7 @@ class _EndCard extends StatelessWidget {
     final look = C2cLook.of(context);
     final e = end;
     final off = pickup && e != null && available == false;
-    final where = e?.place.city ?? e?.place.state ?? e?.place.country ?? 'here';
+    final where = e?.place.city ?? e?.place.state ?? e?.place.country ?? context.t.cityHere;
     final pin = off ? look.bad : (pickup ? look.chosen : look.bad);
     final onPin = off ? look.onBad : (pickup ? look.onChosen : look.onBad);
     return C2cBox(
@@ -801,7 +809,7 @@ class _EndCard extends StatelessWidget {
         Row(children: [
           Icon(pickup ? Icons.trip_origin : Icons.location_on, size: 20, color: pickup ? look.accent : look.drop),
           const SizedBox(width: 6),
-          Text(pickup ? 'Pickup address' : 'Drop-off address', style: t.textTheme.labelLarge),
+          Text(pickup ? context.t.cityPickupAddress : context.t.cityDropAddress, style: t.textTheme.labelLarge),
         ]),
         const SizedBox(height: 6),
         InkWell(
@@ -811,7 +819,7 @@ class _EndCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Text(
-              e?.name ?? (pickup ? 'Where from? Type the exact address' : 'Where to? Type the exact address'),
+              e?.name ?? (pickup ? context.t.cityWhereFrom : context.t.cityWhereTo),
               style: e == null
                   ? t.textTheme.titleMedium?.copyWith(color: look.muted)
                   : t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w500),
@@ -824,7 +832,7 @@ class _EndCard extends StatelessWidget {
             key: ValueKey(pickup ? 'c2c-pickup-map' : 'c2c-drop-map'),
             onPressed: onMap,
             icon: const Icon(Icons.map),
-            label: const Text('Pick on map'),
+            label: Text(context.t.cityPickOnMap),
           ),
         ),
         if (e != null) ...[
@@ -842,13 +850,13 @@ class _EndCard extends StatelessWidget {
         ],
         if (off) ...[
           const SizedBox(height: 8),
-          Text("City to City isn't available from $where yet.",
+          Text(context.t.cityNotAvailableFrom(where),
               key: const ValueKey('c2c-not-available'),
               style: t.textTheme.bodyMedium?.copyWith(color: look.drop, fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
           Align(
             alignment: Alignment.centerLeft,
-            child: FilledButton(onPressed: onSearch, child: const Text('Choose another pickup')),
+            child: FilledButton(onPressed: onSearch, child: Text(context.t.cityChooseAnotherPickup)),
           ),
         ],
       ]),

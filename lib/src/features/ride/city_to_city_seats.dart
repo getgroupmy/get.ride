@@ -44,6 +44,7 @@ import 'city_to_city_parts.dart';
 import 'city_to_city_steps.dart' show c2cAreaProvider, c2cClockProvider, openC2cSteps;
 import 'city_to_city_trip.dart' show openC2cChat, openC2cTrip;
 import 'freight_screen.dart' show freightPlaceSearchProvider;
+import '../../l10n/l10n.dart';
 
 /// Opens Find a trip.
 Future<void> openC2cSeatSearch(BuildContext context) => Navigator.of(context)
@@ -104,7 +105,7 @@ class _C2cSeatSearchScreenState extends ConsumerState<C2cSeatSearchScreen> {
   }
 
   Future<void> _pick(bool from) async {
-    final end = await _pickEnd(context, ref, from ? 'From city' : 'To city', from ? _from : _to ?? _from);
+    final end = await _pickEnd(context, ref, from ? context.t.cityFromCity : context.t.cityToCityLabel, from ? _from : _to ?? _from);
     if (end == null || !mounted) return;
     setState(() {
       if (from) {
@@ -142,7 +143,7 @@ class _C2cSeatSearchScreenState extends ConsumerState<C2cSeatSearchScreen> {
     final a = _from, b = _to;
     final route = a == null || b == null
         ? null
-        : '${a.place.city ?? a.place.state ?? a.name} to ${b.place.city ?? b.place.state ?? b.name}';
+        : context.t.cityRouteFromTo(a.place.city ?? a.place.state ?? a.name, b.place.city ?? b.place.state ?? b.name);
     Widget end(String label, C2cEnd? e, bool from) => Expanded(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label, style: t.textTheme.labelLarge),
@@ -155,21 +156,21 @@ class _C2cSeatSearchScreenState extends ConsumerState<C2cSeatSearchScreen> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
           onPressed: () => _pick(from),
-          child: Text(e == null ? 'Pick' : (e.place.city ?? e.place.state ?? e.name), overflow: TextOverflow.ellipsis),
+          child: Text(e == null ? context.t.cityPick : (e.place.city ?? e.place.state ?? e.name), overflow: TextOverflow.ellipsis),
         ),
       ]),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(route ?? 'Book a seat')),
+      appBar: AppBar(title: Text(route ?? context.t.cityBookASeat)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
             SegmentedButton<bool>(
               key: const ValueKey('c2c-seat-mode'),
-              segments: const [
-                ButtonSegment(value: true, label: Text('Book a seat')),
-                ButtonSegment(value: false, label: Text('Whole car')),
+              segments: [
+                ButtonSegment(value: true, label: Text(context.t.cityBookASeat)),
+                ButtonSegment(value: false, label: Text(context.t.cityWholeCar)),
               ],
               selected: const {true},
               onSelectionChanged: (v) {
@@ -179,28 +180,28 @@ class _C2cSeatSearchScreenState extends ConsumerState<C2cSeatSearchScreen> {
               },
             ),
             const SizedBox(height: 12),
-            Row(children: [end('From city', a, true), const SizedBox(width: 10), end('To city', b, false)]),
+            Row(children: [end(context.t.cityFromCity, a, true), const SizedBox(width: 10), end(context.t.cityToCityLabel, b, false)]),
             const SizedBox(height: 10),
             DateBoxesField(
               key: const ValueKey('c2c-seat-day'),
-              label: 'Day (any in the next 14 days if empty)',
+              label: context.t.cityDayAnyNext14,
               controller: _day,
               firstDate: today,
               lastDate: today.add(const Duration(days: 90)),
             ),
             Row(children: [
-              Expanded(child: Text('Seats', style: t.textTheme.titleSmall)),
+              Expanded(child: Text(context.t.citySeats, style: t.textTheme.titleSmall)),
               C2cRoundButton(
                 key: const ValueKey('c2c-seat-search-down'),
                 icon: Icons.remove,
-                tooltip: 'Fewer seats',
+                tooltip: context.t.cityFewerSeats,
                 onPressed: _seats > 1 ? () => setState(() => _seats--) : null,
               ),
               SizedBox(width: 36, child: Text('$_seats', textAlign: TextAlign.center, style: t.textTheme.titleMedium)),
               C2cRoundButton(
                 key: const ValueKey('c2c-seat-search-up'),
                 icon: Icons.add,
-                tooltip: 'More seats',
+                tooltip: context.t.cityMoreSeats,
                 onPressed: _seats < 6 ? () => setState(() => _seats++) : null,
               ),
             ]),
@@ -210,24 +211,24 @@ class _C2cSeatSearchScreenState extends ConsumerState<C2cSeatSearchScreen> {
               child: BusyButton.filled(
                 key: const ValueKey('c2c-seat-search'),
                 onPressed: a != null && b != null ? _search : null,
-                child: const Text('Find trips'),
+                child: Text(context.t.cityFindTrips),
               ),
             ),
             if (_found != null) ...[
               const SizedBox(height: 14),
               Text(
-                [?route, if (day != null) c2cDayTime(day).split(',').first, '$_seats ${_seats == 1 ? 'seat' : 'seats'}']
+                [?route, if (day != null) c2cDayTime(day).split(',').first, _seats == 1 ? context.t.citySeatCountOne('$_seats') : context.t.citySeatCountMany('$_seats')]
                     .join(' · '),
                 key: const ValueKey('c2c-seat-search-line'),
                 style: t.textTheme.bodySmall?.copyWith(color: look.muted),
               ),
               const SizedBox(height: 8),
               if (_found!.isEmpty)
-                const EmptyState(
-                  key: ValueKey('c2c-seat-none'),
+                EmptyState(
+                  key: const ValueKey('c2c-seat-none'),
                   icon: Icons.event_seat_outlined,
-                  title: 'No trips found',
-                  message: 'Try another day, or book a whole car.',
+                  title: context.t.cityNoTripsFound,
+                  message: context.t.cityTryAnotherDay,
                 ),
               for (final trip in _found!) _TripCard(trip: trip, seats: _seats),
             ],
@@ -289,7 +290,7 @@ class _TripCard extends StatelessWidget {
               ]),
               if (!x.mayBook) ...[
                 const SizedBox(height: 6),
-                Text('Women only: verify your ID as a woman to book.',
+                Text(context.t.cityWomenOnlyVerify,
                     style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
               ],
             ]),
@@ -376,7 +377,7 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
     final end = await _pickEnd(
       context,
       ref,
-      'Your pickup address',
+      context.t.cityYourPickupAddress,
       first == null ? null : C2cEnd(name: first.name, lat: first.lat, lng: first.lng),
     );
     if (end == null || !mounted) return;
@@ -418,23 +419,23 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
 
   String? get _problem {
     final x = widget.trip;
-    if (!x.mayBook) return 'This trip is for women only.';
+    if (!x.mayBook) return context.t.cityProblemWomenOnly;
     if (_parcel) {
       if (_recipient.text.trim().isEmpty || !RegExp(r'^\+?[0-9 ]{6,20}$').hasMatch(_phone.trim())) {
-        return "Give the recipient's name and phone number.";
+        return context.t.cityProblemRecipient;
       }
     } else {
-      if (x.seatsLeft < _seats) return 'Not enough seats are left.';
+      if (x.seatsLeft < _seats) return context.t.cityProblemSeats;
       final why = c2cNamesProblem(_seats, _passengers);
       if (why != null) return why;
     }
     if (_pick == -1) {
       final q = _doorQuote;
-      if (q == null) return 'Pick your pickup address.';
-      if (!q.ok) return 'Your address is too far off the route. Pick a meeting point.';
+      if (q == null) return context.t.cityProblemPickAddress;
+      if (!q.ok) return context.t.cityProblemTooFar;
     }
-    if (_payment == null) return 'Pick how to pay.';
-    if (_held && _way == null) return 'Pick a way to pay.';
+    if (_payment == null) return context.t.cityProblemPickPay;
+    if (_held && _way == null) return context.t.cityProblemPickWay;
     return null;
   }
 
@@ -489,8 +490,8 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
       showInfo(
         context,
         r.status == 'booked'
-            ? 'Booked. ${x.driverName} sees you on the trip; reminders follow your settings.'
-            : 'Request sent. ${x.driverName} answers soon; you can chat meanwhile.',
+            ? context.t.citySeatBooked(x.driverName)
+            : context.t.citySeatRequestSent(x.driverName),
       );
       if (mounted) await openC2cTrip(context, r.id, replace: true);
     } catch (e) {
@@ -521,8 +522,10 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
     final ways = _payment == C2cPayment.family ? const [C2cPayWay.wallet] : info?.ways ?? const <C2cPayWay>[];
     if (_held && (_way == null || !ways.contains(_way))) _way = ways.firstOrNull;
     final payFrom = _payment == C2cPayment.family
-        ? '${possessive(familyPay?.hostName ?? 'Family host')} GET wallet'
-        : 'your ${_way == C2cPayWay.coin ? 'coins' : 'GET wallet'}';
+        ? context.t.cityOwnerGetWallet(possessive(familyPay?.hostName ?? context.t.cityFamilyHost))
+        : _way == C2cPayWay.coin
+        ? context.t.cityYourCoins
+        : context.t.cityYourGetWallet;
     final family = ref.watch(c2cPassengerChoicesProvider).value ?? const <C2cPassenger>[];
     final door = _doorQuote;
     final total = _total;
@@ -563,7 +566,7 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(_parcel ? 'Send a parcel' : 'Book a seat')),
+      appBar: AppBar(title: Text(_parcel ? context.t.citySendAParcel : context.t.cityBookASeat)),
       body: SafeArea(
         child: Column(children: [
           Expanded(
@@ -577,13 +580,13 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                     Text('${c2cDayTime(x.leaveAt)} · ${x.route}',
                         style: t.textTheme.titleMedium?.copyWith(color: look.onBox, fontWeight: FontWeight.w600)),
                     Text(
-                      [x.driverLine, if (x.carLine.isNotEmpty) x.carLine, '${x.seatsLeft} of ${x.seatsTotal} seats left']
+                      [x.driverLine, if (x.carLine.isNotEmpty) x.carLine, context.t.citySeatsLeftOf('${x.seatsLeft}', '${x.seatsTotal}')]
                           .join(' · '),
                       style: t.textTheme.bodyMedium?.copyWith(color: look.onBox),
                     ),
                     Text(
-                      '${x.suitcase ? '1 suitcase each' : 'Small bags only'} · ${c2cJoinLine(x)}'
-                      '${x.womenOnly ? ' · Women only' : ''}',
+                      '${x.suitcase ? context.t.citySuitcaseEach : context.t.citySmallBagsOnly} · ${c2cJoinLine(x)}'
+                      '${x.womenOnly ? ' · ${context.t.cityWomenOnly}' : ''}',
                       key: const ValueKey('c2c-seat-join-line'),
                       style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox),
                     ),
@@ -594,9 +597,9 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                   const SizedBox(height: 8),
                   SegmentedButton<bool>(
                     key: const ValueKey('c2c-seat-or-parcel'),
-                    segments: const [
-                      ButtonSegment(value: false, label: Text('A seat')),
-                      ButtonSegment(value: true, label: Text('A parcel')),
+                    segments: [
+                      ButtonSegment(value: false, label: Text(context.t.cityASeat)),
+                      ButtonSegment(value: true, label: Text(context.t.cityAParcel)),
                     ],
                     selected: {_parcel},
                     onSelectionChanged: (v) => setState(() => _parcel = v.first),
@@ -604,8 +607,10 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                 ],
                 const SizedBox(height: 10),
                 if (_parcel) ...[
-                  Text('Parcel up to ${x.parcelMaxSize?.label.toLowerCase() ?? 'small'}, '
-                      '${c2cMoney(x.parcelPrice ?? 0, x.currency)}', style: t.textTheme.titleSmall),
+                  Text(
+                      context.t.cityParcelUpTo(x.parcelMaxSize?.label.toLowerCase() ?? context.t.citySizeSmall,
+                          c2cMoney(x.parcelPrice ?? 0, x.currency)),
+                      style: t.textTheme.titleSmall),
                   const SizedBox(height: 6),
                   SegmentedButton<C2cParcelSize>(
                     key: const ValueKey('c2c-parcel-size'),
@@ -621,12 +626,12 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                   TextField(
                     key: const ValueKey('c2c-parcel-recipient'),
                     controller: _recipient,
-                    decoration: const InputDecoration(labelText: 'Who collects it'),
+                    decoration: InputDecoration(labelText: context.t.cityWhoCollects),
                   ),
                   PhoneNumberField(
                     key: const ValueKey('c2c-parcel-phone'),
                     keyPrefix: 'c2c-parcel-phone',
-                    label: 'Their phone number',
+                    label: context.t.cityTheirPhone,
                     onChanged: (v) {
                       _phone = v;
                       if (mounted) setState(() {});
@@ -636,15 +641,15 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                     key: const ValueKey('c2c-parcel-note'),
                     controller: _parcelNote,
                     maxLength: 200,
-                    decoration: const InputDecoration(labelText: "What's in it (optional)"),
+                    decoration: InputDecoration(labelText: context.t.cityWhatsInIt),
                   ),
                 ] else ...[
                   Row(children: [
-                    Expanded(child: Text('Seats', style: t.textTheme.titleSmall)),
+                    Expanded(child: Text(context.t.citySeats, style: t.textTheme.titleSmall)),
                     C2cRoundButton(
                       key: const ValueKey('c2c-seat-down'),
                       icon: Icons.remove,
-                      tooltip: 'Fewer seats',
+                      tooltip: context.t.cityFewerSeats,
                       onPressed: _seats > 1 ? () => setState(() => _seats--) : null,
                     ),
                     SizedBox(
@@ -655,7 +660,7 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                     C2cRoundButton(
                       key: const ValueKey('c2c-seat-up'),
                       icon: Icons.add,
-                      tooltip: 'More seats',
+                      tooltip: context.t.cityMoreSeats,
                       onPressed: _seats < _maxSeats
                           ? () => setState(() {
                                 _seats++;
@@ -666,11 +671,11 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                   ]),
                   if (_seats == 1 && family.isNotEmpty) ...[
                     const SizedBox(height: 6),
-                    Text('Who rides', style: t.textTheme.titleSmall),
+                    Text(context.t.cityWhoRides, style: t.textTheme.titleSmall),
                     Wrap(spacing: 6, children: [
                       ChoiceChip(
                         key: const ValueKey('c2c-seat-who-me'),
-                        label: const Text('Me'),
+                        label: Text(context.t.cityMe),
                         selected: _familyIds.first == null,
                         onSelected: (_) => setState(() {
                           _familyIds[0] = null;
@@ -691,7 +696,7 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                   ],
                   if (_seats > 1) ...[
                     const SizedBox(height: 6),
-                    Text('Who rides', style: t.textTheme.titleSmall),
+                    Text(context.t.cityWhoRides, style: t.textTheme.titleSmall),
                     if (family.isNotEmpty)
                       Wrap(spacing: 6, children: [
                         for (final f in family)
@@ -712,32 +717,32 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                         key: ValueKey('c2c-seat-name-$i'),
                         controller: _names[i],
                         maxLength: 80,
-                        decoration: InputDecoration(labelText: i == 0 ? 'You' : 'Passenger ${i + 1}', counterText: ''),
+                        decoration: InputDecoration(labelText: i == 0 ? context.t.cityYou : context.t.cityPassengerN('${i + 1}'), counterText: ''),
                       ),
                   ],
                 ],
                 const SizedBox(height: 10),
-                Text(_parcel ? 'Where to hand it over' : 'Where to meet', style: t.textTheme.titleSmall),
+                Text(_parcel ? context.t.cityWhereToHandOver : context.t.cityWhereToMeet, style: t.textTheme.titleSmall),
                 const SizedBox(height: 6),
                 for (final (i, p) in x.meetingPoints.indexed)
-                  radio(i, p.name, 'Meeting point · ${c2cClock(p.at(x.leaveAt))}', key: ValueKey('c2c-seat-point-$i')),
+                  radio(i, p.name, context.t.cityMeetingPointAt(c2cClock(p.at(x.leaveAt))), key: ValueKey('c2c-seat-point-$i')),
                 if (x.doorPickup && !_parcel)
                   radio(
                     -1,
-                    _door == null ? 'My address' : 'My address: ${_door!.name}',
+                    _door == null ? context.t.cityMyAddress : context.t.cityMyAddressName(_door!.name),
                     door == null
-                        ? 'Door pickup within ${(x.doorMaxKm ?? 0).toStringAsFixed(0)} km of the route, '
-                              '+ ${c2cMoney(x.doorPerKm ?? 0, x.currency)} a km'
+                        ? context.t.cityDoorPickupWithin(
+                            (x.doorMaxKm ?? 0).toStringAsFixed(0), c2cMoney(x.doorPerKm ?? 0, x.currency))
                         : door.ok
                         ? c2cDoorNote(door.km, door.extra, x.currency)
-                        : 'Too far: ${door.km} km off the route (up to ${x.doorMaxKm} km)',
+                        : context.t.cityTooFar('${door.km}', '${x.doorMaxKm}'),
                     key: const ValueKey('c2c-seat-door'),
                   ),
                 if (!_parcel && x.coridersOn)
-                  Text('You see who else rides once you are booked.',
+                  Text(context.t.citySeeCoriders,
                       style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
                 const SizedBox(height: 10),
-                Text('Payment', style: t.textTheme.titleSmall),
+                Text(context.t.cityPayment, style: t.textTheme.titleSmall),
                 const SizedBox(height: 6),
                 Wrap(spacing: 8, children: [
                   for (final p in payments)
@@ -765,17 +770,21 @@ class _C2cSeatBookScreenState extends ConsumerState<C2cSeatBookScreen> {
                 ],
                 if (_inApp && info != null)
                   Text(
-                    _held
-                        ? 'Paid now from $payFrom'
-                              '${info.duesTotal > 0 ? ', with ${c2cMoney(info.duesTotal, x.currency)} owed' : ''}'
-                              '${x.instant ? '' : '; back in full if the driver declines'}.'
-                        : 'Paid in the app after the trip.',
+                    !_held
+                        ? context.t.cityPaidAfterTrip
+                        : info.duesTotal > 0
+                        ? (x.instant
+                              ? context.t.cityPaidNowFromOwed(payFrom, c2cMoney(info.duesTotal, x.currency))
+                              : context.t.cityPaidNowFromOwedBack(payFrom, c2cMoney(info.duesTotal, x.currency)))
+                        : x.instant
+                        ? context.t.cityPaidNowFrom(payFrom)
+                        : context.t.cityPaidNowFromBack(payFrom),
                     key: const ValueKey('c2c-seat-pay-note'),
                     style: t.textTheme.bodySmall?.copyWith(color: look.muted),
                   ),
                 const SizedBox(height: 12),
                 Row(children: [
-                  Expanded(child: Text('Total', style: t.textTheme.titleMedium)),
+                  Expanded(child: Text(context.t.cityTotal, style: t.textTheme.titleMedium)),
                   Text(c2cMoney(total, x.currency),
                       key: const ValueKey('c2c-seat-total'),
                       style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
@@ -835,7 +844,7 @@ class C2cSeatDriverCard extends ConsumerWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(trip?.driverLine ?? 'Your driver', style: t.textTheme.titleMedium),
+              Text(trip?.driverLine ?? context.t.cityYourDriver, style: t.textTheme.titleMedium),
               if (trip != null && trip.carLine.isNotEmpty)
                 Text(trip.carLine, style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
             ]),
@@ -843,11 +852,11 @@ class C2cSeatDriverCard extends ConsumerWidget {
         ]),
         if (booking.passengerNames.length > 1) ...[
           const SizedBox(height: 8),
-          Text('Riding: ${booking.passengerNames.join(', ')}', style: t.textTheme.bodySmall),
+          Text(context.t.cityRiding(booking.passengerNames.join(', ')), style: t.textTheme.bodySmall),
         ],
         if (others.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text('Riding with you', style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
+          Text(context.t.cityRidingWithYou, style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
           Text(
             [
               for (final o in others)
@@ -883,11 +892,12 @@ class C2cSeatRequestedView extends ConsumerWidget {
             C2cBanner(
               key: const ValueKey('c2c-seat-requested-banner'),
               icon: Icons.hourglass_top,
-              title: 'Waiting for the driver',
+              title: context.t.cityWaitingForDriver,
               line: until == null
-                  ? 'The driver approves each rider.'
-                  : 'The driver answers by ${c2cClock(until)}; if not, the request lapses'
-                        '${b.payStatus == 'held' ? ' and the fare held comes back' : ''}.',
+                  ? context.t.cityDriverApproves
+                  : b.payStatus == 'held'
+                  ? context.t.cityDriverAnswersByHeld(c2cClock(until))
+                  : context.t.cityDriverAnswersBy(c2cClock(until)),
               fill: look.box,
               ink: look.onBox,
             ),
@@ -904,7 +914,7 @@ class C2cSeatRequestedView extends ConsumerWidget {
                 key: const ValueKey('c2c-seat-request-chat'),
                 onPressed: () => openC2cChat(context, b.id),
                 icon: const Icon(Icons.chat),
-                label: const Text('Chat'),
+                label: Text(context.t.cityChat),
               ),
             ),
           ],
@@ -919,7 +929,7 @@ class C2cSeatRequestedView extends ConsumerWidget {
             key: const ValueKey('c2c-seat-request-cancel'),
             style: OutlinedButton.styleFrom(foregroundColor: look.drop, side: BorderSide(color: look.drop)),
             onPressed: onCancel,
-            child: const Text('Cancel request'),
+            child: Text(context.t.cityCancelRequest),
           ),
         ),
       ),

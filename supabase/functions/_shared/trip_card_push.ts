@@ -65,6 +65,8 @@ export interface TripCardPushBody {
 export interface TripCardDelivery {
   token: string;
   role: "rider" | "driver";
+  /** Whose phone: their language is the card's (0541). */
+  profileId?: string;
   data: Record<string, string>;
   ttl: string;
 }
@@ -137,30 +139,77 @@ export function planTripCardPushes(
   if (!ride?.id) return [];
   const out: TripCardDelivery[] = [];
   const seen = new Set<string>();
-  const add = (role: "rider" | "driver", list: string[], msg: { data: Record<string, string>; ttl: string } | null) => {
+  const add = (
+    role: "rider" | "driver",
+    list: string[],
+    msg: { data: Record<string, string>; ttl: string } | null,
+    profileId: string,
+  ) => {
     if (!msg) return;
     for (const token of list) {
       if (seen.has(token)) continue;
       seen.add(token);
-      out.push({ token, role, data: msg.data, ttl: msg.ttl });
+      out.push({ token, role, profileId, data: msg.data, ttl: msg.ttl });
     }
   };
   const rider = uuidOf(ride.rider_id);
   const partner = uuidOf(ride.partner_id);
   const status = ride.status ?? "open";
-  if (rider) add("rider", androidTokens(tokens, rider, "rider"), cardMessage(ride, false, snapshot.settings, now));
+  if (rider) add("rider", androidTokens(tokens, rider, "rider"), cardMessage(ride, false, snapshot.settings, now), rider);
   // An open request's partner is at most a bidder, who has no card for it.
   if (partner && partner !== rider && status !== "open") {
-    add("driver", androidTokens(tokens, partner, "partner"), cardMessage(ride, true, snapshot.settings, now));
+    add("driver", androidTokens(tokens, partner, "partner"), cardMessage(ride, true, snapshot.settings, now), partner);
   }
   const former = uuidOf(formerPartnerId);
   if (former && former !== partner && former !== rider) {
     add("driver", androidTokens(tokens, former, "partner"), {
       data: { type: TRIP_CARD_PUSH, ride_id: ride.id, end: "1" },
       ttl: END_TTL,
-    });
+    }, former);
   }
   return out;
+}
+
+/** The words on a card a person reads (the rest is names, plates, places, numbers). */
+const CARD_TEXT_FIELDS = ["chip", "compact", "headline", "emphasis", "subline", "footTitle", "footText"] as const;
+
+/**
+ * [data]'s card in the person's language (0541): [localize] turns a list of
+ * English wordings into theirs, the same length, in one call. An end, or
+ * anything that goes wrong, is sent as it was.
+ */
+export async function localizeCardData(
+  data: Record<string, string>,
+  localize: (texts: string[]) => Promise<string[]>,
+): Promise<Record<string, string>> {
+  if (!data.card) return data;
+  try {
+    const card = JSON.parse(data.card) as Record<string, unknown> & { actions?: { label?: unknown }[] };
+    const texts: string[] = [];
+    const put: ((v: string) => void)[] = [];
+    for (const f of CARD_TEXT_FIELDS) {
+      const v = card[f];
+      if (typeof v === "string" && v.trim() !== "") {
+        texts.push(v);
+        put.push((t) => (card[f] = t));
+      }
+    }
+    for (const a of card.actions ?? []) {
+      if (typeof a.label === "string" && a.label.trim() !== "") {
+        texts.push(a.label);
+        put.push((t) => (a.label = t));
+      }
+    }
+    if (texts.length === 0) return data;
+    const out = await localize(texts);
+    if (!Array.isArray(out) || out.length !== texts.length) return data;
+    out.forEach((t, i) => {
+      if (typeof t === "string" && t.trim() !== "") put[i](t);
+    });
+    return { ...data, card: JSON.stringify(card) };
+  } catch {
+    return data;
+  }
 }
 
 /**
@@ -193,6 +242,8 @@ export interface TripCardPushDeps {
   send(message: ReturnType<typeof tripCardFcmMessage>): Promise<"sent" | "unregistered" | "failed">;
   prune(tokens: string[]): Promise<void>;
   now(): Date;
+  /** [texts] in [profileId]'s language (0541, server_localize_for); absent: English. */
+  localize?(profileId: string, texts: string[]): Promise<string[]>;
 }
 
 const reply = (body: unknown, status = 200) =>
@@ -221,7 +272,18 @@ export async function handleTripCardPush(req: Request, deps: TripCardPushDeps): 
     .filter((v): v is string => v !== null);
   if (people.length === 0) return reply({ sent: 0, failed: 0 });
   const tokens = await deps.tokens([...new Set(people)]);
-  const deliveries = planTripCardPushes(snapshot, tokens, deps.now(), former);
+  let deliveries = planTripCardPushes(snapshot, tokens, deps.now(), former);
+  // Each person's card in their language: one lookup per person, not per phone.
+  if (deps.localize) {
+    const localize = deps.localize;
+    const byPerson = new Map<string, Promise<Record<string, string>>>();
+    deliveries = await Promise.all(deliveries.map(async (d) => {
+      if (!d.profileId || !d.data.card) return d;
+      const key = `${d.profileId}|${d.role}`;
+      if (!byPerson.has(key)) byPerson.set(key, localizeCardData(d.data, (t) => localize(d.profileId!, t)));
+      return { ...d, data: await byPerson.get(key)! };
+    }));
+  }
 
   let sent = 0, failed = 0;
   const dead: string[] = [];

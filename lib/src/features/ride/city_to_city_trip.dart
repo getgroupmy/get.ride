@@ -24,6 +24,7 @@ import 'city_to_city_pay.dart';
 import 'city_to_city_seats.dart' show C2cSeatDriverCard, C2cSeatRequestedView, openC2cSeatSearch;
 import 'city_to_city_steps.dart' show c2cClockProvider, openC2cSteps;
 import 'ride_chat_screen.dart' show RideChatScreen;
+import '../../l10n/l10n.dart';
 
 /// Opens trip [id]; [replace] swaps it for the page that opened it (the
 /// steps, once the request is sent).
@@ -59,15 +60,16 @@ class C2cTripScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final booking = ref.watch(c2cBookingProvider(bookingId));
     final b = booking.value;
+    final tr = context.t;
     final title = b == null
-        ? 'City to City'
+        ? tr.cityToCity
         : b.status.waiting
-        ? 'Offers from drivers'
+        ? tr.cityOffersFromDrivers
         : b.status == C2cStatus.requested
-        ? 'Seat request'
+        ? tr.citySeatRequest
         : b.status == C2cStatus.completed
-        ? 'Trip done'
-        : 'Your trip';
+        ? tr.cityTripDone
+        : tr.cityYourTrip;
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: SafeArea(
@@ -75,7 +77,7 @@ class C2cTripScreen extends ConsumerWidget {
           value: booking,
           onRetry: () => ref.invalidate(c2cBookingProvider(bookingId)),
           data: (b) => b == null
-              ? const EmptyState(icon: Icons.route, title: 'Trip not found')
+              ? EmptyState(icon: Icons.route, title: context.t.cityTripNotFound)
               : b.status.waiting
               ? _OffersView(booking: b)
               : b.status == C2cStatus.requested
@@ -97,16 +99,16 @@ Future<void> _cancelRequest(BuildContext context, WidgetRef ref, C2cBooking b) a
     id: 'city-to-city.seat-request-cancel',
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('Cancel this request?'),
+      title: Text(context.t.cityCancelRequestQ),
       content: Text(b.payStatus == 'held'
-          ? 'It is free. The fare held comes back to you.'
-          : 'It is free. The driver is told.'),
+          ? context.t.cityCancelRequestFreeHeld
+          : context.t.cityCancelRequestFreeTold),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep request')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.cityKeepRequest)),
         FilledButton(
           key: const ValueKey('c2c-seat-request-cancel-confirm'),
           onPressed: () => Navigator.pop(c, true),
-          child: const Text('Cancel request'),
+          child: Text(context.t.cityCancelRequest),
         ),
       ],
     ),
@@ -115,7 +117,7 @@ Future<void> _cancelRequest(BuildContext context, WidgetRef ref, C2cBooking b) a
   try {
     await ref.read(cityToCityRepositoryProvider).cancel(b.id);
     _refresh(ref, b.id);
-    if (context.mounted) showInfo(context, 'Request cancelled.');
+    if (context.mounted) showInfo(context, context.t.cityRequestCancelled);
   } catch (e) {
     if (context.mounted) showError(context, e);
   }
@@ -142,14 +144,14 @@ class _TripSummary extends StatelessWidget {
         Text.rich(TextSpan(children: [
           TextSpan(text: c2cLeaveText(b.leaveAt), style: t.textTheme.titleMedium?.copyWith(color: look.onBox, fontWeight: FontWeight.w700)),
           if (b.flexible)
-            TextSpan(text: '  (± 30 min)', style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
+            TextSpan(text: '  ${context.t.cityFlexibleMark}', style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
         ])),
         const SizedBox(height: 4),
         C2cIconLine(icon: Icons.trip_origin, color: look.accent, text: b.pickupLine),
         C2cIconLine(icon: Icons.location_on, color: look.drop, text: b.dropLine),
         const SizedBox(height: 2),
         Text.rich(TextSpan(style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox), children: [
-          TextSpan(text: '${c2cTripLine(b.passengers, b.luggage)} · your fare '),
+          TextSpan(text: '${context.t.cityTripLineYourFare(c2cTripLine(b.passengers, b.luggage))} '),
           TextSpan(
             text: c2cMoney(b.fare, b.currency),
             style: TextStyle(color: look.onBox, fontWeight: FontWeight.w700),
@@ -171,14 +173,14 @@ class _OffersView extends ConsumerWidget {
       id: 'city-to-city.cancel-request',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel this request?'),
-        content: const Text('No driver is booked yet, so it is free. Drivers stop seeing it.'),
+        title: Text(context.t.cityCancelRequestQ),
+        content: Text(context.t.cityNoDriverYetFree),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep it')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.cityKeepIt)),
           FilledButton(
             key: const ValueKey('c2c-cancel-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Cancel request'),
+            child: Text(context.t.cityCancelRequest),
           ),
         ],
       ),
@@ -227,7 +229,7 @@ class _OffersView extends ConsumerWidget {
                 C2cBanner(
                   key: const ValueKey('c2c-driver-dropped'),
                   icon: Icons.info_outline,
-                  title: 'Your driver had to cancel',
+                  title: context.t.cityDriverHadToCancel,
                   line: c2cDriverDroppedLine,
                   fill: C2cLook.of(context).warn,
                   ink: C2cLook.of(context).onWarn,
@@ -260,7 +262,7 @@ class _OffersView extends ConsumerWidget {
               child: OutlinedButton(
                 key: const ValueKey('c2c-cancel-request'),
                 onPressed: () => _cancel(context, ref),
-                child: const Text('Cancel request'),
+                child: Text(context.t.cityCancelRequest),
               ),
             ),
           ),
@@ -272,7 +274,7 @@ class _OffersView extends ConsumerWidget {
                 child: FilledButton.tonal(
                   key: const ValueKey('c2c-change-fare'),
                   onPressed: () => _changeFare(context, ref),
-                  child: const Text('Change fare'),
+                  child: Text(context.t.cityChangeFare),
                 ),
               ),
             ),
@@ -334,7 +336,7 @@ class _OfferCard extends ConsumerWidget {
             Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.schedule, size: 18, color: look.muted),
               const SizedBox(width: 4),
-              Text('Can leave ${c2cClock(o.leaveAt)}', style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
+              Text(context.t.cityCanLeave(c2cClock(o.leaveAt)), style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
             ]),
           ]),
           const SizedBox(height: 10),
@@ -350,7 +352,7 @@ class _OfferCard extends ConsumerWidget {
                     if (context.mounted) showError(context, e);
                   }
                 },
-                child: const Text('Decline'),
+                child: Text(context.t.cityDecline),
               ),
             ),
             const SizedBox(width: 10),
@@ -368,7 +370,7 @@ class _OfferCard extends ConsumerWidget {
                     container.invalidate(c2cMyTripsProvider);
                   });
                 },
-                child: const Text('Accept'),
+                child: Text(context.t.cityAccept),
               ),
             ),
           ]),
@@ -396,14 +398,14 @@ class _FareDialogState extends State<_FareDialog> {
     final t = Theme.of(context);
     final q = widget.quote;
     return AlertDialog(
-      title: const Text('Change your fare'),
+      title: Text(context.t.cityChangeYourFare),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Between ${c2cMoney(q.low ?? 0, q.currency)} and ${c2cMoney(q.high ?? 0, q.currency)} on this route.'),
+        Text(context.t.cityFareBetween(c2cMoney(q.low ?? 0, q.currency), c2cMoney(q.high ?? 0, q.currency))),
         const SizedBox(height: 12),
         Row(children: [
           C2cRoundButton(
             icon: Icons.remove,
-            tooltip: 'Lower fare by ${c2cMoney(5, q.currency)}',
+            tooltip: context.t.cityLowerFareBy(c2cMoney(5, q.currency)),
             onPressed: q.low == null || _fare > q.low! ? () => setState(() => _fare = c2cStepFare(_fare, -1, q)) : null,
           ),
           Expanded(
@@ -415,18 +417,18 @@ class _FareDialogState extends State<_FareDialog> {
           C2cRoundButton(
             key: const ValueKey('c2c-new-fare-up'),
             icon: Icons.add,
-            tooltip: 'Raise fare by ${c2cMoney(5, q.currency)}',
+            tooltip: context.t.cityRaiseFareBy(c2cMoney(5, q.currency)),
             filled: true,
             onPressed: q.high == null || _fare < q.high! ? () => setState(() => _fare = c2cStepFare(_fare, 1, q)) : null,
           ),
         ]),
       ]),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Keep')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.cityKeep)),
         FilledButton(
           key: const ValueKey('c2c-new-fare-save'),
           onPressed: () => Navigator.pop(context, _fare),
-          child: const Text('Save fare'),
+          child: Text(context.t.citySaveFare),
         ),
       ],
     );
@@ -448,7 +450,7 @@ class _BookedView extends ConsumerWidget {
       final c = await ref.read(cityToCityRepositoryProvider).contact(booking.id);
       final phone = c?.phone;
       if (!context.mounted) return;
-      if (phone == null) return showInfo(context, "The driver's phone number isn't available yet.");
+      if (phone == null) return showInfo(context, context.t.cityDriverPhoneNotYet);
       await ref.read(c2cLauncherProvider)(Uri(scheme: scheme, path: phone));
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -462,16 +464,16 @@ class _BookedView extends ConsumerWidget {
       id: 'city-to-city.cancel-booking',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel this booking?'),
+        title: Text(context.t.cityCancelBookingQ),
         content: Text(fee > 0
-            ? 'It is less than ${s.cancelFreeHours} hours before you leave, so the cancel fee of '
-                  '${c2cMoney(fee, s.currency)} applies. '
-                  '${booking.payStatus == 'held' ? 'It is kept from the fare held; the rest comes back to you.' : 'It comes from your GET wallet and goes to the driver.'}'
+            ? (booking.payStatus == 'held'
+                  ? context.t.cityCancelFeeHeld('${s.cancelFreeHours}', c2cMoney(fee, s.currency))
+                  : context.t.cityCancelFeeWallet('${s.cancelFreeHours}', c2cMoney(fee, s.currency)))
             : booking.payStatus == 'held'
-            ? 'It is free to cancel now. The fare held comes back to you, and the driver is told.'
-            : 'It is free to cancel now. The driver is told.'),
+            ? context.t.cityCancelFreeHeld
+            : context.t.cityCancelFreeTold),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep booking')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.cityKeepBooking)),
           FilledButton(
             key: const ValueKey('c2c-cancel-confirm'),
             style: FilledButton.styleFrom(
@@ -479,7 +481,7 @@ class _BookedView extends ConsumerWidget {
               foregroundColor: Theme.of(c).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(c, true),
-            child: Text(fee > 0 ? 'Cancel and pay ${c2cMoney(fee, s.currency)}' : 'Cancel booking'),
+            child: Text(fee > 0 ? context.t.cityCancelAndPay(c2cMoney(fee, s.currency)) : context.t.cityCancelBooking),
           ),
         ],
       ),
@@ -492,12 +494,11 @@ class _BookedView extends ConsumerWidget {
       showInfo(
         context,
         switch (r.feeStatus) {
-          'charged' when booking.payStatus == 'held' =>
-            'Booking cancelled. The fare held came back to you, less the ${c2cMoney(r.fee, s.currency)} cancel fee.',
-          'charged' => 'Booking cancelled. ${c2cMoney(r.fee, s.currency)} was taken from your GET wallet.',
-          _ when booking.payStatus == 'held' => 'Booking cancelled. The fare held came back to your wallet.',
-          'due' => 'Booking cancelled. Your GET wallet was short, so the fee of ${c2cMoney(r.fee, s.currency)} is owed.',
-          _ => 'Booking cancelled.',
+          'charged' when booking.payStatus == 'held' => context.t.cityCancelledHeldLessFee(c2cMoney(r.fee, s.currency)),
+          'charged' => context.t.cityCancelledWalletFee(c2cMoney(r.fee, s.currency)),
+          _ when booking.payStatus == 'held' => context.t.cityCancelledHeldBack,
+          'due' => context.t.cityCancelledFeeOwed(c2cMoney(r.fee, s.currency)),
+          _ => context.t.cityBookingCancelled,
         },
       );
     } catch (e) {
@@ -518,7 +519,7 @@ class _BookedView extends ConsumerWidget {
           key: const ValueKey('c2c-chat'),
           onPressed: () => openC2cChat(context, booking.id),
           icon: const Icon(Icons.chat),
-          label: const Text('Chat'),
+          label: Text(context.t.cityChat),
         ),
       ),
       const SizedBox(width: 10),
@@ -527,14 +528,14 @@ class _BookedView extends ConsumerWidget {
           key: const ValueKey('c2c-call'),
           onPressed: () => _contact(context, ref, 'tel'),
           icon: const Icon(Icons.call),
-          label: const Text('Call'),
+          label: Text(context.t.cityCall),
         ),
       ),
     ]);
     final (bannerTitle, bannerIcon) = switch (b.status) {
-      C2cStatus.driverArriving => ('Your driver is on the way', Icons.directions_car),
-      C2cStatus.onTrip => ('On the trip', Icons.route),
-      _ => ('Booked', Icons.check_circle),
+      C2cStatus.driverArriving => (context.t.cityDriverOnTheWay, Icons.directions_car),
+      C2cStatus.onTrip => (context.t.cityOnTheTrip, Icons.route),
+      _ => (context.t.cityBooked, Icons.check_circle),
     };
     return Column(children: [
       Expanded(
@@ -545,7 +546,7 @@ class _BookedView extends ConsumerWidget {
               key: const ValueKey('c2c-booked-banner'),
               icon: bannerIcon,
               title: bannerTitle,
-              line: 'Booking ${b.ref} · ${c2cBookingKind(b)} · ${c2cMoney(b.price, b.currency)}',
+              line: context.t.cityBookingLine(b.ref, c2cBookingKind(b), c2cMoney(b.price, b.currency)),
               fill: look.good,
               ink: look.onGood,
             ),
@@ -555,7 +556,7 @@ class _BookedView extends ConsumerWidget {
             Text.rich(TextSpan(children: [
               TextSpan(text: c2cLeaveText(b.leaves), style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
               if (b.flexible && b.driverLeaveAt == null)
-                TextSpan(text: '  (± 30 min)', style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
+                TextSpan(text: '  ${context.t.cityFlexibleMark}', style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
             ])),
             const SizedBox(height: 8),
             C2cIconLine(
@@ -563,10 +564,12 @@ class _BookedView extends ConsumerWidget {
               color: look.accent,
               text: b.pickupLine,
               sub: !b.perSeat
-                  ? 'Pickup at the address'
+                  ? context.t.cityPickupAtAddress
                   : b.pickupKind == 'door'
-                  ? 'Door pickup${b.doorExtra == null ? '' : ', + ${c2cMoney(b.doorExtra!, b.currency)}'}'
-                  : 'Meeting point',
+                  ? (b.doorExtra == null
+                        ? context.t.cityDoorPickup
+                        : context.t.cityDoorPickupExtra(c2cMoney(b.doorExtra!, b.currency)))
+                  : context.t.cityMeetingPoint,
               style: t.textTheme.titleSmall,
             ),
             C2cIconLine(
@@ -580,16 +583,16 @@ class _BookedView extends ConsumerWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(
                 child: _Tile(
-                  label: 'Trip',
+                  label: context.t.cityTrip,
                   value: b.perSeat
-                      ? '${c2cBookingKind(b)}${b.seatPrice == null ? '' : ' at ${c2cMoney(b.seatPrice!, b.currency)}'}'
+                      ? (b.seatPrice == null ? c2cBookingKind(b) : context.t.cityKindAtPrice(c2cBookingKind(b), c2cMoney(b.seatPrice!, b.currency)))
                       : '${c2cCarLine(b.passengers)}, ${b.luggage.label.toLowerCase()}',
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _Tile(
-                  label: 'Payment',
+                  label: context.t.cityPayment,
                   value: c2cRiderPayLabel(b),
                   icon: switch (b.payment) {
                     C2cPayment.inApp => Icons.credit_card,
@@ -612,7 +615,7 @@ class _BookedView extends ConsumerWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(offer?.driverName ?? 'Your driver', style: t.textTheme.titleMedium),
+                      Text(offer?.driverName ?? context.t.cityYourDriver, style: t.textTheme.titleMedium),
                       if (offer != null)
                         Row(children: [
                           Icon(Icons.star, size: 16, color: look.star),
@@ -631,7 +634,7 @@ class _BookedView extends ConsumerWidget {
               ]),
             ),
             const SizedBox(height: 14),
-            Text('If plans change', style: t.textTheme.titleSmall),
+            Text(context.t.cityIfPlansChange, style: t.textTheme.titleSmall),
             const SizedBox(height: 4),
             Text(c2cCancelText(s, b.leaveAt),
                 key: const ValueKey('c2c-cancel-text'), style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
@@ -648,7 +651,7 @@ class _BookedView extends ConsumerWidget {
               key: const ValueKey('c2c-cancel-booking'),
               style: OutlinedButton.styleFrom(foregroundColor: look.drop, side: BorderSide(color: look.drop)),
               onPressed: () => _cancel(context, ref, s),
-              child: const Text('Cancel booking'),
+              child: Text(context.t.cityCancelBooking),
             ),
           ),
         ),
@@ -703,7 +706,7 @@ class _DoneViewState extends ConsumerState<_DoneView> {
       await ref.read(cityToCityRepositoryProvider).rateDriver(widget.booking.id, _stars,
           comment: _comment.text.trim().isEmpty ? null : _comment.text.trim());
       _refresh(ref, widget.booking.id);
-      if (mounted) showInfo(context, 'Thank you. Your rating helps other riders.');
+      if (mounted) showInfo(context, context.t.cityRatingThanks);
     } catch (e) {
       if (mounted) showError(context, e);
     }
@@ -722,9 +725,12 @@ class _DoneViewState extends ConsumerState<_DoneView> {
         C2cBanner(
           key: const ValueKey('c2c-done-banner'),
           icon: Icons.check_circle,
-          title: 'You have arrived',
-          line: 'Booking ${b.ref} · ${c2cMoney(b.price, b.currency)} '
-              '${b.payment == C2cPayment.cash ? 'in cash' : b.unpaid ? 'to pay in the app' : 'in the app'}',
+          title: context.t.cityYouHaveArrived,
+          line: b.payment == C2cPayment.cash
+              ? context.t.cityDoneInCash(b.ref, c2cMoney(b.price, b.currency))
+              : b.unpaid
+              ? context.t.cityDoneToPayInApp(b.ref, c2cMoney(b.price, b.currency))
+              : context.t.cityDoneInApp(b.ref, c2cMoney(b.price, b.currency)),
           fill: look.good,
           ink: look.onGood,
         ),
@@ -735,9 +741,9 @@ class _DoneViewState extends ConsumerState<_DoneView> {
             color: Colors.transparent,
             border: look.line,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('Pay for your trip', style: t.textTheme.titleMedium),
+              Text(context.t.cityPayForYourTrip, style: t.textTheme.titleMedium),
               const SizedBox(height: 4),
-              Text('In this region the fare is paid in the app after the trip: ${c2cMoney(b.price, b.currency)}.',
+              Text(context.t.cityPayAfterNote(c2cMoney(b.price, b.currency)),
                   style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
               const SizedBox(height: 8),
               FilledButton(
@@ -746,7 +752,7 @@ class _DoneViewState extends ConsumerState<_DoneView> {
                   final out = await showC2cPaySheet(context, booking: b);
                   if (out != null) _refresh(ref, b.id);
                 },
-                child: Text('Pay ${c2cMoney(b.price, b.currency)}'),
+                child: Text(context.t.cityPayAmount(c2cMoney(b.price, b.currency))),
               ),
             ]),
           ),
@@ -763,7 +769,12 @@ class _DoneViewState extends ConsumerState<_DoneView> {
               C2cAvatar(initials: offer?.initials ?? '?'),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(rated == null ? 'How was ${offer?.driverName ?? 'your driver'}?' : 'You rated this trip',
+                child: Text(
+                    rated == null
+                        ? (offer?.driverName == null
+                              ? context.t.cityHowWasYourDriver
+                              : context.t.cityHowWasName(offer!.driverName))
+                        : context.t.cityYouRatedTrip,
                     style: t.textTheme.titleMedium),
               ),
             ]),
@@ -772,7 +783,7 @@ class _DoneViewState extends ConsumerState<_DoneView> {
               for (var i = 1; i <= 5; i++)
                 IconButton(
                   key: ValueKey('c2c-star-$i'),
-                  tooltip: '$i ${i == 1 ? 'star' : 'stars'}',
+                  tooltip: i == 1 ? context.t.cityOneStar('$i') : context.t.cityStars('$i'),
                   iconSize: 36,
                   onPressed: rated != null ? null : () => setState(() => _stars = i),
                   icon: Icon(
@@ -787,13 +798,13 @@ class _DoneViewState extends ConsumerState<_DoneView> {
                 controller: _comment,
                 maxLength: 500,
                 maxLines: 2,
-                decoration: const InputDecoration(labelText: 'Anything to add? (optional)'),
+                decoration: InputDecoration(labelText: context.t.cityAnythingToAdd),
               ),
               const SizedBox(height: 4),
               BusyButton.filled(
                 key: const ValueKey('c2c-rate-send'),
                 onPressed: _stars == 0 ? null : _rate,
-                child: const Text('Send rating'),
+                child: Text(context.t.citySendRating),
               ),
             ],
           ]),
@@ -803,7 +814,7 @@ class _DoneViewState extends ConsumerState<_DoneView> {
           key: const ValueKey('c2c-plan-again'),
           onPressed: () => openC2cSteps(context),
           icon: const Icon(Icons.route),
-          label: const Text('Plan another trip'),
+          label: Text(context.t.cityPlanAnotherTrip),
         ),
       ],
     );
@@ -826,18 +837,18 @@ class _EndedView extends ConsumerWidget {
     final line = seatLine.isNotEmpty
         ? seatLine
         : expired
-        ? 'No driver took this trip before the time to leave.'
+        ? context.t.cityEndedExpired
         : b.payStatus == 'refunded' && fee == 0
-        ? 'Cancelled. The fare held in the app was given back.'
+        ? context.t.cityEndedRefunded
         : fee > 0 && b.payStatus == 'refunded'
-        ? 'Cancelled. The fare held was given back, less the ${c2cMoney(fee, b.currency)} cancel fee.'
+        ? context.t.cityEndedRefundedLessFee(c2cMoney(fee, b.currency))
         : fee > 0
         ? (b.cancelFeeStatus == 'due'
-              ? 'A cancel fee of ${c2cMoney(fee, b.currency)} is owed. Pay it in Wallet.'
-              : 'A cancel fee of ${c2cMoney(fee, b.currency)} was paid from your GET wallet.')
+              ? context.t.cityEndedFeeOwed(c2cMoney(fee, b.currency))
+              : context.t.cityEndedFeePaid(c2cMoney(fee, b.currency)))
         : b.cancelledBy == 'admin'
-        ? 'Cancelled by GET.ride. No fee.'
-        : 'Cancelled. No fee.';
+        ? context.t.cityEndedByGetRide
+        : context.t.cityEndedNoFee;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
       children: [
@@ -856,7 +867,7 @@ class _EndedView extends ConsumerWidget {
           key: const ValueKey('c2c-plan-again'),
           onPressed: () => b.perSeat ? openC2cSeatSearch(context) : openC2cSteps(context),
           icon: const Icon(Icons.route),
-          label: Text(b.perSeat ? 'Find another trip' : 'Plan the trip again'),
+          label: Text(b.perSeat ? context.t.cityFindAnotherTrip : context.t.cityPlanTripAgain),
         ),
       ],
     );
