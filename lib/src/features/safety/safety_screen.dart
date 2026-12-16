@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -41,14 +42,14 @@ Future<void> sendSos(
     final add = await showAppDialog<bool>(id: 'safety.no-emergency-contacts',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('No emergency contacts'),
-        content: const Text('Add at least one trusted contact before using Emergency SOS.'),
+        title: Text(c.t.safetyNoContactsTitle),
+        content: Text(c.t.safetyNoContactsBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.safetyCancel)),
           FilledButton(
             style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Add contact'),
+            child: Text(c.t.safetyAddContact),
           ),
         ],
       ),
@@ -60,18 +61,19 @@ Future<void> sendSos(
   final ok = await showAppDialog<bool>(id: 'safety.send-sos',
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('Send Emergency SOS?'),
+      title: Text(c.t.safetySendSosTitle),
       content: Text(
-        'We\'ll open Messages to alert ${contacts.length} contact${contacts.length > 1 ? 's' : ''} '
-        '($names) with your location.',
+        contacts.length > 1
+            ? c.t.safetySendSosBodyMany('${contacts.length}', names)
+            : c.t.safetySendSosBodyOne('${contacts.length}', names),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.safetyCancel)),
         FilledButton(
           key: const ValueKey('sos-confirm'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 40), backgroundColor: Theme.of(c).colorScheme.error),
           onPressed: () => Navigator.pop(c, true),
-          child: const Text('Send SOS'),
+          child: Text(c.t.safetySendSos),
         ),
       ],
     ),
@@ -93,7 +95,7 @@ Future<void> sendSos(
     opened = await launch(uri);
   } catch (_) {}
   if (!opened && context.mounted) {
-    showInfo(context, "Couldn't open Messages. Please contact your emergency contacts directly.");
+    showInfo(context, context.t.safetyMessagesFailed);
   }
 }
 
@@ -111,7 +113,7 @@ class SafetyScreen extends ConsumerWidget {
     final contacts = ref.watch(emergencyContactsProvider);
     final noContacts = contacts.hasValue && (contacts.value ?? const []).isEmpty;
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Safety')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(context.t.safetyTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -125,12 +127,12 @@ class SafetyScreen extends ConsumerWidget {
                     children: [
                       ListTile(
                         leading: const Icon(Icons.groups_outlined),
-                        title: const Text('Emergency contacts'),
+                        title: Text(context.t.safetyEmergencyContacts),
                         subtitle: Text(switch (contacts.value?.length) {
-                          null => 'They get an SMS with your location when you send an SOS.',
-                          0 => 'No contacts yet. Add a trusted contact.',
-                          1 => '1 contact gets an SMS with your location when you send an SOS.',
-                          final n => '$n contacts get an SMS with your location when you send an SOS.',
+                          null => context.t.safetyContactsSub,
+                          0 => context.t.safetyContactsSubNone,
+                          1 => context.t.safetyContactsSubOne,
+                          final n => context.t.safetyContactsSubMany('$n'),
                         }),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => context.go('/account/emergency'),
@@ -169,12 +171,12 @@ class SafetyScreen extends ConsumerWidget {
                       : ref.watch(storeReviewProvider)
                       ? () => showDemoSos(context, ref)
                       : () => sendSos(context, contacts.value ?? const [], launch: launch, locate: locate),
-                  child: const Text('Emergency SOS'),
+                  child: Text(context.t.safetyEmergencySos),
                 ),
                 if (noContacts) ...[
                   const SizedBox(height: 6),
                   Text(
-                    'Add a contact to enable',
+                    context.t.safetyAddContactToEnable,
                     key: const ValueKey('safety-sos-needs-contact'),
                     textAlign: TextAlign.center,
                     style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
@@ -182,7 +184,7 @@ class SafetyScreen extends ConsumerWidget {
                 ],
                 const SizedBox(height: 8),
                 Text(
-                  'In immediate danger, call $emergencyNumber.',
+                  context.t.safetyImmediateDanger(emergencyNumber),
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
                 ),

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/city_to_city.dart' show C2cBooking, C2cStatus;
 import '../../core/format.dart';
 import '../../core/ride_chat.dart';
@@ -136,7 +137,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
     final text = rideMessageText(_text.text);
     if (text == null) {
       if (_text.text.trim().length > rideMessageMaxLength) {
-        showInfo(context, 'Keep it under $rideMessageMaxLength characters.');
+        showInfo(context, context.t.tripChatKeepUnder('$rideMessageMaxLength'));
       }
       return;
     }
@@ -174,7 +175,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
     }
     try {
       final sent = await ref.read(rideChatOutboxProvider.notifier).send(p);
-      if (!sent && mounted) showInfo(context, 'No connection. It will be sent when you are back online.');
+      if (!sent && mounted) showInfo(context, context.t.tripChatQueuedOffline);
     } catch (e) {
       if (mounted) showError(context, e);
     }
@@ -183,7 +184,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
   Future<void> _shareLocation(RideChatRole role) => _run((repo) async {
     final at = await ref.read(tripFixProvider)();
     if (at == null) {
-      if (mounted) showInfo(context, "Couldn't get your location. Check that location is on.");
+      if (mounted) showInfo(context, context.t.tripChatNoLocation);
       return;
     }
     await _queue(role, RideMessageType.location, lat: at.latitude, lng: at.longitude);
@@ -203,8 +204,8 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
         showInfo(
           context,
           source == PhotoSource.camera
-              ? "Couldn't open the camera. Check that GET.ride may use it in Settings."
-              : "Couldn't open your photos. Check that GET.ride may use them in Settings.",
+              ? context.t.tripChatCameraBlocked
+              : context.t.tripChatPhotosBlocked,
         );
       }
       return;
@@ -235,9 +236,9 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
     final role = r == null ? null : rideChatRoleFor(r, uid);
     _role = role;
     final peer = switch (role) {
-      RideChatRole.rider => r?.partnerName ?? 'Your driver',
-      RideChatRole.partner => r?.passengerName ?? 'Your passenger',
-      null => 'Chat',
+      RideChatRole.rider => r?.partnerName ?? context.t.tripChatYourDriver,
+      RideChatRole.partner => r?.passengerName ?? context.t.tripChatYourPassenger,
+      null => context.t.tripChatTitle,
     };
     final phone = switch (role) {
       RideChatRole.rider => r?.partnerPhone,
@@ -264,7 +265,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
             ),
             if (role != null)
               Text(
-                role == RideChatRole.rider ? 'Your driver' : 'Your passenger',
+                role == RideChatRole.rider ? context.t.tripChatYourDriver : context.t.tripChatYourPassenger,
                 style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
           ],
@@ -289,10 +290,10 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
       body: AsyncView(
         value: ride,
         data: (r) => role == null
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.lock_outline,
-                title: 'Not your ride',
-                message: 'Only the passenger and the driver of this ride can chat here.',
+                title: context.t.tripChatNotYourRide,
+                message: context.t.tripChatNotYourRideBody,
               )
             : ResponsiveCenter(
                 maxWidth: 760,
@@ -324,7 +325,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
         : null;
     _role = role;
     final contact = role == null ? null : ref.watch(c2cContactProvider(id)).value;
-    final peer = contact?.name ?? (role == RideChatRole.partner ? 'Your passenger' : 'Your driver');
+    final peer = contact?.name ?? (role == RideChatRole.partner ? context.t.tripChatYourPassenger : context.t.tripChatYourDriver);
     final phone = contact?.phone;
     final t = Theme.of(context);
     return Scaffold(
@@ -335,7 +336,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              role == null ? 'Chat' : peer,
+              role == null ? context.t.tripChatTitle : peer,
               key: const ValueKey('ride-chat-peer'),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -344,7 +345,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
             ),
             if (role != null)
               Text(
-                role == RideChatRole.rider ? 'Your driver · City to City' : 'Your passenger · City to City',
+                role == RideChatRole.rider ? context.t.tripChatYourDriverC2c : context.t.tripChatYourPassengerC2c,
                 style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
           ],
@@ -353,7 +354,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
           if (phone != null && b != null && b.status.withDriver)
             IconButton(
               key: const ValueKey('ride-chat-call'),
-              tooltip: 'Call $peer',
+              tooltip: context.t.tripCallPeer(peer),
               onPressed: () => ref.read(rideChatLauncherProvider)(Uri(scheme: 'tel', path: phone)),
               icon: const Icon(Icons.call),
             ),
@@ -362,10 +363,10 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
       body: AsyncView<C2cBooking?>(
         value: booking,
         data: (b) => b == null || role == null
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.lock_outline,
-                title: 'Not your trip',
-                message: 'Only the rider and the driver of this trip can chat here.',
+                title: context.t.tripChatNotYourTrip,
+                message: context.t.tripChatNotYourTripBody,
               )
             : ResponsiveCenter(
                 maxWidth: 760,
@@ -375,10 +376,10 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
                     Expanded(child: _thread(role)),
                     // A seat request may be chatted on before the driver answers (0310).
                     if (b.status.withDriver || b.status == C2cStatus.requested) _composer(role) else _closedLine(t, switch (b.status) {
-                      C2cStatus.completed => 'This trip has ended. The chat is read-only.',
+                      C2cStatus.completed => context.t.tripChatC2cEnded,
                       C2cStatus.cancelled || C2cStatus.expired || C2cStatus.declined =>
-                        'This trip was cancelled. The chat is read-only.',
-                      _ => 'The chat opens once a driver is booked.',
+                        context.t.tripChatC2cCancelled,
+                      _ => context.t.tripChatC2cOpensOnBooking,
                     }),
                   ],
                 ),
@@ -408,10 +409,10 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
       if (msgs.isEmpty) {
         return EmptyState(
           icon: Icons.forum_outlined,
-          title: 'No messages yet',
+          title: context.t.tripChatNoMessages,
           message: role == RideChatRole.rider
-              ? 'Message your driver about the pickup.'
-              : 'Message your passenger about the pickup.',
+              ? context.t.tripChatEmptyRider
+              : context.t.tripChatEmptyPartner,
         );
       }
       final uid = ref.watch(currentUserIdProvider);
@@ -459,7 +460,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
                     ActionChipButton(
                       key: ValueKey('quick-$line'),
                       label: Text(line),
-                      semanticHint: 'Sends this message',
+                      semanticHint: context.t.tripChatQuickHint,
                       onPressed: _sending ? null : () => _sendQuick(role, line),
                     ),
                 ],
@@ -479,14 +480,14 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
               children: [
                 IconButton(
                   key: const ValueKey('ride-chat-location'),
-                  tooltip: 'Share my location',
+                  tooltip: context.t.tripChatShareLocation,
                   color: t.colorScheme.primary,
                   onPressed: _sending ? null : () => _shareLocation(role),
                   icon: const Icon(Icons.my_location),
                 ),
                 IconButton(
                   key: const ValueKey('ride-chat-photo'),
-                  tooltip: 'Send a photo',
+                  tooltip: context.t.tripChatSendPhoto,
                   color: t.colorScheme.primary,
                   onPressed: _sending ? null : () => _sendPhoto(role),
                   icon: const Icon(Icons.photo_camera_outlined),
@@ -500,7 +501,7 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
                     maxLength: rideMessageMaxLength,
                     textCapitalization: TextCapitalization.sentences,
                     textInputAction: TextInputAction.send,
-                    decoration: const InputDecoration(hintText: 'Type a message', counterText: ''),
+                    decoration: InputDecoration(hintText: context.t.tripChatTypeMessage, counterText: ''),
                     onSubmitted: (_) => _sendText(role),
                   ),
                 ),
@@ -508,14 +509,14 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
                 if (_hasText)
                   IconButton.filled(
                     key: const ValueKey('ride-chat-send'),
-                    tooltip: 'Send',
+                    tooltip: context.t.tripChatSend,
                     onPressed: _sending ? null : () => _sendText(role),
                     icon: const Icon(Icons.send),
                   )
                 else
                   IconButton.filled(
                     key: const ValueKey('ride-chat-voice'),
-                    tooltip: 'Record a voice note',
+                    tooltip: context.t.tripChatRecordVoice,
                     onPressed: _sending ? null : startVoiceNote,
                     icon: const Icon(Icons.mic_none),
                   ),
@@ -528,10 +529,10 @@ class _RideChatScreenState extends ConsumerState<RideChatScreen> with VoiceNoteC
   }
 
   Widget _closed(ThemeData t, RideRequest r) => _closedLine(t, switch (r.status) {
-    RideStatus.open => 'The chat opens once a driver accepts the ride.',
-    RideStatus.completed => 'This ride has ended. The chat is read-only.',
-    RideStatus.cancelled => 'This ride was cancelled. The chat is read-only.',
-    _ => 'This ride is over. The chat is read-only.',
+    RideStatus.open => context.t.tripChatOpensOnAccept,
+    RideStatus.completed => context.t.tripChatRideEnded,
+    RideStatus.cancelled => context.t.tripChatRideCancelled,
+    _ => context.t.tripChatRideOver,
   });
 
   Widget _closedLine(ThemeData t, String line) => SafeArea(
@@ -611,10 +612,10 @@ class _Bubble extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    mine ? 'My location' : 'Shared location',
+                    mine ? context.t.tripChatMyLocation : context.t.tripChatSharedLocation,
                     style: t.textTheme.bodyMedium?.copyWith(color: fg, fontWeight: FontWeight.w600),
                   ),
-                  Text('Tap to open in maps', style: t.textTheme.labelSmall?.copyWith(color: faint)),
+                  Text(context.t.tripChatTapOpenMaps, style: t.textTheme.labelSmall?.copyWith(color: faint)),
                 ],
               ),
             ),
@@ -660,7 +661,7 @@ class _Bubble extends StatelessWidget {
                     key: ValueKey('ble-delivered-${m.id}'),
                     size: 14,
                     color: faint,
-                    semanticLabel: 'Delivered by Bluetooth',
+                    semanticLabel: context.t.tripChatDeliveredBluetooth,
                   ),
                 ] else if (m.pending) ...[
                   const SizedBox(width: 4),
@@ -669,7 +670,7 @@ class _Bubble extends StatelessWidget {
                     key: ValueKey('pending-${m.id}'),
                     size: 14,
                     color: faint,
-                    semanticLabel: 'Waiting for network',
+                    semanticLabel: context.t.tripChatWaitingNetwork,
                   ),
                 ] else if (m.viaBluetooth) ...[
                   const SizedBox(width: 4),
@@ -678,7 +679,7 @@ class _Bubble extends StatelessWidget {
                     key: ValueKey('ble-received-${m.id}'),
                     size: 14,
                     color: faint,
-                    semanticLabel: 'Arrived by Bluetooth',
+                    semanticLabel: context.t.tripChatArrivedBluetooth,
                   ),
                 ] else if (tick != null) ...[
                   const SizedBox(width: 4),

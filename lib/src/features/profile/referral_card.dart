@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../core/referral.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/image_share.dart';
 
 const _brandBlue = Color(0xFF2DABE2);
@@ -33,6 +34,7 @@ class ReferralPosterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = (inviterName ?? '').trim();
+    final l = context.t;
     Widget chip(String amount, String label) => Expanded(
       child: Container(
         padding: const EdgeInsets.all(12),
@@ -97,7 +99,7 @@ class ReferralPosterCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'Sign up with this code and we both earn bonus GET.coin to spend on rides.',
+              l.accountPosterBody,
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 13, height: 1.45),
             ),
@@ -105,9 +107,9 @@ class ReferralPosterCard extends StatelessWidget {
               const SizedBox(height: 18),
               Row(
                 children: [
-                  if (referredBonus != null) chip(referredBonus!, 'for you'),
+                  if (referredBonus != null) chip(referredBonus!, l.accountPosterForYou),
                   if (referredBonus != null && referrerBonus != null) const SizedBox(width: 10),
-                  if (referrerBonus != null) chip(referrerBonus!, 'for ${name.isEmpty ? 'your friend' : name}'),
+                  if (referrerBonus != null) chip(referrerBonus!, name.isEmpty ? l.accountPosterForYourFriend : l.accountPosterForName(name)),
                 ],
               ),
             ],
@@ -118,9 +120,9 @@ class ReferralPosterCard extends StatelessWidget {
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
               child: Column(
                 children: [
-                  const Text(
-                    'YOUR REFERRAL CODE',
-                    style: TextStyle(
+                  Text(
+                    l.accountPosterYourReferralCode,
+                    style: const TextStyle(
                       color: Color(0xFF6B7280),
                       fontSize: 11,
                       letterSpacing: 1.5,
@@ -164,10 +166,10 @@ class ReferralPosterCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  const Text(
-                    'Scan to download GET.ride & join',
+                  Text(
+                    l.accountPosterScan,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Color(0xFF6B7280), fontSize: 11, fontWeight: FontWeight.w600),
+                    style: const TextStyle(color: Color(0xFF6B7280), fontSize: 11, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
@@ -210,7 +212,7 @@ class _ReferralCardSectionState extends ConsumerState<ReferralCardSection> {
       png: png,
       fileName: referralCardFileName(widget.code),
       text: referralMessage(widget.code, widget.link),
-      subject: 'Join me on GET.ride',
+      subject: mounted ? context.t.accountJoinMeSubject : 'Join me on GET.ride',
       origin: origin,
     );
   }
@@ -218,13 +220,14 @@ class _ReferralCardSectionState extends ConsumerState<ReferralCardSection> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final l = context.t;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Your invite card', style: t.textTheme.titleMedium),
+        Text(l.accountYourInviteCard, style: t.textTheme.titleMedium),
         const SizedBox(height: 4),
         Text(
-          'Share it on WhatsApp or Instagram. Friends scan the QR to get the app with your code.',
+          l.accountInviteCardHint,
           style: t.textTheme.bodySmall,
         ),
         const SizedBox(height: 12),
@@ -246,8 +249,8 @@ class _ReferralCardSectionState extends ConsumerState<ReferralCardSection> {
         const SizedBox(height: 12),
         ShareSaveImageButtons(
           keyPrefix: 'referral-card',
-          shareLabel: 'Share card',
-          saveLabel: 'Save card',
+          shareLabel: l.accountShareCard,
+          saveLabel: l.accountSaveCard,
           image: _image,
           // A browser that can't share images: the invite and its link go
           // on the clipboard instead, and it says so.

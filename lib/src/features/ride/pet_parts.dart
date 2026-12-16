@@ -9,6 +9,7 @@ import '../../core/ride_chat.dart' show ridePhotoProblem;
 import '../../core/ride_pets.dart';
 import '../../data/photo_picker.dart';
 import '../../data/ride_pet_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/chat_photo.dart' show choosePhotoSource;
 import '../../widgets/common.dart' show showError, showInfo;
 import '../../widgets/net_image.dart';
@@ -98,8 +99,8 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
         showInfo(
           context,
           source == PhotoSource.camera
-              ? "Couldn't open the camera. Check that GET.ride may use it in Settings."
-              : "Couldn't open your photos. Check that GET.ride may use them in Settings.",
+              ? context.t.placesPetCameraFailed
+              : context.t.placesPetPhotosFailed,
         );
       }
       return;
@@ -140,12 +141,12 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Your pets', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                Text(context.t.placesPetTitle, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(
                   _c.photoRequired
-                      ? 'Pick every type riding along, then a size and a photo for each pet.'
-                      : 'Pick every type riding along, then a size for each pet.',
+                      ? context.t.placesPetIntroPhoto
+                      : context.t.placesPetIntro,
                   style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
                 ),
               ]),
@@ -157,10 +158,10 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Pet types', style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+                    Text(context.t.placesPetTypes, style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),
                     ListSearchFilter(
                       count: _c.types.length,
-                      hint: 'Search pets',
+                      hint: context.t.placesPetSearch,
                       fieldKey: const ValueKey('pets-type-search'),
                       builder: (context, q) => Padding(
                         padding: const EdgeInsets.only(top: 8),
@@ -190,7 +191,7 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
               child: Row(children: [
                 Expanded(
                   child: Text(
-                    missing ?? (_uploading.isEmpty ? '' : 'Uploading photos…'),
+                    missing ?? (_uploading.isEmpty ? '' : context.t.placesPetUploading),
                     key: const ValueKey('pets-missing'),
                     style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
                   ),
@@ -200,14 +201,14 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
                   key: const ValueKey('pets-cancel'),
                   style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(context.t.placesCancel),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
                   key: const ValueKey('pets-done'),
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
                   onPressed: done ? () => Navigator.pop(context, List<RidePet>.of(pets)) : null,
-                  child: const Text('Done'),
+                  child: Text(context.t.placesDone),
                 ),
               ]),
             ),
@@ -235,7 +236,7 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
             ),
             IconButton(
               key: ValueKey('pets-minus-$type'),
-              tooltip: 'One less',
+              tooltip: context.t.placesPetOneLess,
               icon: const Icon(Icons.remove_circle_outline),
               onPressed: list.length > 1 ? () => _count(type, -1) : null,
             ),
@@ -250,7 +251,7 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
             ),
             IconButton(
               key: ValueKey('pets-plus-$type'),
-              tooltip: 'One more',
+              tooltip: context.t.placesPetOneMore,
               icon: const Icon(Icons.add_circle_outline),
               onPressed: list.length < _c.maxPerType ? () => _count(type, 1) : null,
             ),
@@ -263,7 +264,7 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(
-                    '$type ${i + 1} size',
+                    context.t.placesPetSize(type, '${i + 1}'),
                     style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 4),
@@ -300,7 +301,7 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
     } else {
       inside = Center(
         child: Text(
-          '+ Photo',
+          context.t.placesPetAddPhotoShort,
           textAlign: TextAlign.center,
           style: t.textTheme.labelSmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
@@ -309,7 +310,9 @@ class _RidePetsSheetState extends ConsumerState<RidePetsSheet> {
     final missing = _c.photoRequired && pet.photoPath == null && !busy;
     return Semantics(
       button: true,
-      label: pet.photoPath == null ? 'Add a photo of $type ${i + 1}' : 'Change the photo of $type ${i + 1}',
+      label: pet.photoPath == null
+          ? context.t.placesPetAddPhoto(type, '${i + 1}')
+          : context.t.placesPetChangePhoto(type, '${i + 1}'),
       child: Material(
         color: t.colorScheme.surfaceContainerHighest,
         shape: RoundedRectangleBorder(
@@ -391,7 +394,7 @@ class RidePetsView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              'Photos show once you accept.',
+              context.t.placesPetPhotosAfterAccept,
               key: const ValueKey('pets-photos-after-accept'),
               style: t.textTheme.bodySmall?.copyWith(color: muted),
             ),
@@ -466,7 +469,7 @@ Future<void> showRidePetPhoto(BuildContext context, RidePet pet) => showAppDialo
             child: TextButton(
               key: const ValueKey('pet-photo-close'),
               onPressed: () => Navigator.pop(c),
-              child: const Text('Close'),
+              child: Text(c.t.placesClose),
             ),
           ),
         ]),

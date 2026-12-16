@@ -36,6 +36,7 @@ import '../../widgets/map_tiles.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/ride_map.dart';
 import 'airport_door_sheet.dart' show AirportGuideViewer;
+import '../../l10n/l10n.dart';
 
 /// What the rider chose: a gate, or any gate ([door] null).
 class GatePick {
@@ -386,7 +387,7 @@ class _GatePickerSheetState extends State<GatePickerSheet> with SingleTickerProv
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
-                            selected?.name ?? 'Any gate',
+                            selected?.name ?? context.t.placesAnyGate,
                             textAlign: TextAlign.center,
                             softWrap: true,
                             style: t.textTheme.labelLarge?.copyWith(color: scheme.onInverseSurface),
@@ -407,7 +408,7 @@ class _GatePickerSheetState extends State<GatePickerSheet> with SingleTickerProv
           left: 12,
           child: IconButton.filledTonal(
             key: const ValueKey('gate-picker-back'),
-            tooltip: 'Back',
+            tooltip: context.t.placesBack,
             onPressed: widget.onClose,
             icon: const Icon(Icons.arrow_back),
           ),
@@ -530,7 +531,7 @@ class _GatePickerSheetState extends State<GatePickerSheet> with SingleTickerProv
                         ),
                         IconButton(
                           key: const ValueKey('gate-picker-close'),
-                          tooltip: 'Close',
+                          tooltip: context.t.placesClose,
                           visualDensity: VisualDensity.compact,
                           onPressed: widget.onClose,
                           icon: const Icon(Icons.close, size: 22),
@@ -551,7 +552,7 @@ class _GatePickerSheetState extends State<GatePickerSheet> with SingleTickerProv
                                 key: const ValueKey('gate-picker-empty'),
                                 padding: const EdgeInsets.symmetric(vertical: 24),
                                 child: Text(
-                                  'No gates listed here yet.',
+                                  context.t.placesNoGatesYet,
                                   textAlign: TextAlign.center,
                                   style: t.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                                 ),
@@ -574,7 +575,7 @@ class _GatePickerSheetState extends State<GatePickerSheet> with SingleTickerProv
                                       child: wheel(
                                         ValueKey('gate-picker-gates-$_group'),
                                         _gateWheel,
-                                        [if (_any == 1) 'Any gate', for (final g in gatesHere) g.name],
+                                        [if (_any == 1) context.t.placesAnyGate, for (final g in gatesHere) g.name],
                                         _onGate,
                                       ),
                                     ),
@@ -596,14 +597,14 @@ class _GatePickerSheetState extends State<GatePickerSheet> with SingleTickerProv
                       key: const ValueKey('gate-picker-done'),
                       style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                       onPressed: selected == null && _any == 0 ? null : () => widget.onDone(GatePick(selected)),
-                      child: const Text('Done'),
+                      child: Text(context.t.placesDone),
                     ),
                     // With no gates listed there is nothing else to choose.
                     if (widget.gates.isEmpty)
                       TextButton(
                         key: const ValueKey('gate-picker-any'),
                         onPressed: () => widget.onDone(const GatePick(null)),
-                        child: const Text('Any gate'),
+                        child: Text(context.t.placesAnyGate),
                       ),
                   ],
                 ),
@@ -700,7 +701,7 @@ class GateDot extends StatelessWidget {
     final size = selected ? 26.0 : 18.0;
     return Semantics(
       selected: selected,
-      label: 'Gate $letter',
+      label: context.t.placesGateLetter(letter),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
         width: size,
@@ -728,9 +729,11 @@ class GateDot extends StatelessWidget {
 /// Over the pickup pin once a gate is chosen: "Pickup point" over the
 /// gate's name, with a chevron; tapping it opens the picker again.
 class GateCallout extends StatelessWidget {
-  const GateCallout({super.key, required this.name, required this.onTap, this.label = 'Pickup point', this.leading});
+  const GateCallout({super.key, required this.name, required this.onTap, this.label, this.leading});
   final String name;
-  final String label;
+
+  /// The words over the name; "Pickup point" when not given.
+  final String? label;
   final VoidCallback onTap;
 
   /// The place type's icon (0264), before the words.
@@ -762,7 +765,7 @@ class GateCallout extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(label, style: t.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+                      Text(label ?? context.t.placesPickupPoint, style: t.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
                       Text(
                         name,
                         softWrap: true,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../l10n/l10n.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart' show Geolocator;
@@ -125,7 +126,7 @@ Future<bool> ensureMic(BuildContext context, WidgetRef ref, MicUse use) async {
   final mic = ref.read(micPermissionProvider);
   if (await mic.ensure()) return true;
   if (!context.mounted) return false;
-  final what = use == MicUse.call ? 'Calls need' : 'Voice notes need';
+  final call = use == MicUse.call;
   // Never asked (the ask was made behind the phone's own call screen, where
   // iOS can't show it): there is nothing in Settings yet, so ask here, from
   // a tap, where the system's question can appear.
@@ -136,14 +137,14 @@ Future<bool> ensureMic(BuildContext context, WidgetRef ref, MicUse use) async {
       builder: (c) => AlertDialog(
         key: const ValueKey('mic-ask'),
         icon: const Icon(Icons.mic_none),
-        title: const Text('Allow microphone'),
-        content: Text('$what your microphone. Tap Allow, then choose Allow when your phone asks.'),
+        title: Text(c.t.supportMicTitle),
+        content: Text(call ? c.t.supportMicAskCall : c.t.supportMicAskVoice),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not now')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.supportNotNow)),
           FilledButton(
             key: const ValueKey('mic-allow'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Allow'),
+            child: Text(c.t.supportAllow),
           ),
         ],
       ),
@@ -153,25 +154,24 @@ Future<bool> ensureMic(BuildContext context, WidgetRef ref, MicUse use) async {
     if (!context.mounted || await mic.status() == MicStatus.undetermined) return false;
   }
   if (!context.mounted) return false;
-  final then = use == MicUse.call ? 'the call will start when you come back' : 'you can record when you come back';
   final go = await showAppDialog<bool>(id: 'mic-gate.ensure-mic-2',
     context: context,
     builder: (c) => AlertDialog(
       key: const ValueKey('mic-needed'),
       icon: const Icon(Icons.mic_off_outlined),
-      title: const Text('Allow microphone'),
+      title: Text(c.t.supportMicTitle),
       content: Text(
         kIsWeb
-            ? '$what your microphone. Allow microphone for this site in your browser, then try again.'
-            : '$what your microphone. Turn on Microphone for GET.ride in Settings, and $then.',
+            ? (call ? c.t.supportMicWebCall : c.t.supportMicWebVoice)
+            : (call ? c.t.supportMicSettingsCall : c.t.supportMicSettingsVoice),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not now')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.supportNotNow)),
         if (!kIsWeb)
           FilledButton(
             key: const ValueKey('mic-open-settings'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Open Settings'),
+            child: Text(c.t.supportOpenSettings),
           ),
       ],
     ),

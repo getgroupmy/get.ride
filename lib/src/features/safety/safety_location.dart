@@ -8,6 +8,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -120,7 +121,7 @@ final safetyLocationProvider =
 
 /// The privacy policy, at its location / safety section.
 Future<void> openSafetyLocationInfo(BuildContext context) =>
-    openInApp(context, '${AppConfig.privacyUrl}#location-safety', title: 'Privacy Policy');
+    openInApp(context, '${AppConfig.privacyUrl}#location-safety', title: context.t.safetyPrivacyPolicy);
 
 /// Wraps the app's pages. While a case is active it shows the indicator:
 ///   * modal style: a one-time modal the first time the app is foregrounded
@@ -155,12 +156,11 @@ class _SafetyLocationNoticeState extends ConsumerState<SafetyLocationNotice> {
       id: 'notice.safety_location',
       context: context,
       key: const ValueKey('safety-location-modal'),
-      title: 'Background location is on',
-      message: 'An administrator has turned on background location for your account for a safety review. '
-          'Your location may be shared with GET.ride while this is on.',
-      actionLabel: 'Learn more',
+      title: context.t.safetyLocationTitle,
+      message: context.t.safetyLocationBody,
+      actionLabel: context.t.safetyLearnMore,
       onAction: () => unawaited(_info()),
-      closeLabel: 'OK',
+      closeLabel: context.t.safetyOk,
     );
     // The modal has been shown: now it is safe to ack.
     if (mounted) await ref.read(safetyLocationProvider.notifier).acknowledge();
@@ -203,18 +203,18 @@ class _SafetyLocationNoticeState extends ConsumerState<SafetyLocationNotice> {
               bottom: false,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: const [
-                  Icon(Icons.location_on, size: 16, color: fg),
-                  SizedBox(width: 8),
+                child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+                  const Icon(Icons.location_on, size: 16, color: fg),
+                  const SizedBox(width: 8),
                   Flexible(
                     child: Text(
-                      'Live Location Active',
-                      style: TextStyle(color: fg, fontWeight: FontWeight.w600),
+                      context.t.safetyLiveLocation,
+                      style: const TextStyle(color: fg, fontWeight: FontWeight.w600),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  SizedBox(width: 8),
-                  Icon(Icons.info_outline, size: 15, color: fg),
+                  const SizedBox(width: 8),
+                  const Icon(Icons.info_outline, size: 15, color: fg),
                 ]),
               ),
             ),
@@ -238,14 +238,14 @@ class SafetyLocationSettingsCard extends ConsumerWidget {
     if (c == null) return const SizedBox.shrink();
     final on = c.since;
     final when = on == null
-        ? ''
-        : ' on ${on.day.toString().padLeft(2, '0')}/${on.month.toString().padLeft(2, '0')}/${on.year}';
+        ? null
+        : '${on.day.toString().padLeft(2, '0')}/${on.month.toString().padLeft(2, '0')}/${on.year}';
     return Card(
       key: const ValueKey('safety-location-card'),
       child: ListTile(
         leading: const Icon(Icons.location_on_outlined),
-        title: const Text('Background location: On'),
-        subtitle: Text('Turned on by GET.ride for a safety review$when. Contact support with any questions.'),
+        title: Text(context.t.safetyLocationOn),
+        subtitle: Text(when == null ? context.t.safetyLocationTurnedOn : context.t.safetyLocationTurnedOnDate(when)),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => (onInfo ?? openSafetyLocationInfo)(context),
       ),

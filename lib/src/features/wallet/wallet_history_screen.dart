@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../core/format.dart';
 import '../../core/wallet_history.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/edge_fade_scroll.dart';
@@ -49,18 +50,18 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
     try {
       first = await ref.read(walletFirstTxProvider.future);
     } catch (_) {
-      if (mounted) showInfo(context, "Couldn't load older months. Please try again.");
+      if (mounted) showInfo(context, context.t.walletHistoryOlderFailed);
       return;
     }
     if (!mounted) return;
     final older = olderHistoryMonths(_now, first);
     if (older.isEmpty) {
-      showInfo(context, 'There are no older transactions.');
+      showInfo(context, context.t.walletHistoryNoOlder);
       return;
     }
     final m = await showSearchPicker<HistoryMonth>(
       context,
-      title: 'Choose a month',
+      title: context.t.walletChooseMonth,
       selected: older.contains(_month) ? _month : null,
       choices: [for (final m in older) (value: m, label: m.label, subtitle: null, leading: null)],
     );
@@ -82,7 +83,7 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
       appBar: AppBar(
         // The title has the bar to itself; the month is picked under it,
         // so neither is cut short on a narrow phone or at large text.
-        title: const Text('Transaction history', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text(context.t.walletHistoryTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(walletHistoryProvider(_month).future),
@@ -102,13 +103,13 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
                       key: const ValueKey('history-month'),
                       container: true,
                       button: true,
-                      label: 'Month, ${_month.label}',
-                      hint: 'Choose a month',
+                      label: context.t.walletMonthLabel(_month.label),
+                      hint: context.t.walletChooseMonth,
                       onTap: () => _monthMenu.currentState?.showButtonMenu(),
                       excludeSemantics: true,
                       child: PopupMenuButton<HistoryMonth>(
                       key: _monthMenu,
-                      tooltip: 'Month',
+                      tooltip: context.t.walletMonth,
                       initialValue: _month,
                       onSelected: (m) => m == _olderEntry ? _pickOlder() : setState(() => _month = m),
                       itemBuilder: (_) => [
@@ -117,10 +118,10 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
                         if (!_months.contains(_month)) PopupMenuItem(value: _month, child: Text(_month.label)),
                         if (ref.read(walletFirstTxProvider).value == null ||
                             olderHistoryMonths(_now, ref.read(walletFirstTxProvider).value).isNotEmpty)
-                          const PopupMenuItem(
-                            key: ValueKey('history-month-older'),
+                          PopupMenuItem(
+                            key: const ValueKey('history-month-older'),
                             value: _olderEntry,
-                            child: Text('Older…'),
+                            child: Text(context.t.walletOlder),
                           ),
                       ],
                       child: ConstrainedBox(
@@ -142,12 +143,13 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
                   // Two named one-line rows of chips, each scrolling with a
                   // fade, so the two "All"s read as two filters.
                   _FilterRow(
-                    label: 'Wallet',
+                    id: 'Wallet',
+                    label: context.t.walletFilterWallet,
                     chips: [
                       for (final w in <String?>[null, ...wallets])
                         ChoiceChip(
                           key: ValueKey('history-wallet-${w ?? 'all'}'),
-                          label: Text(w == null ? 'All' : walletTypeLabel(w)),
+                          label: Text(w == null ? context.t.walletAll : walletTypeLabel(w)),
                           selected: _wallet == w,
                           onSelected: (_) => setState(() => _wallet = w),
                         ),
@@ -155,12 +157,13 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
                   ),
                   const SizedBox(height: 8),
                   _FilterRow(
-                    label: 'Type',
+                    id: 'Type',
+                    label: context.t.walletFilterType,
                     chips: [
                       for (final c in <WalletTxCategory?>[null, ...WalletTxCategory.values])
                         FilterChip(
                           key: ValueKey('history-type-${c?.name ?? 'all'}'),
-                          label: Text(c?.label ?? 'All'),
+                          label: Text(c?.label ?? context.t.walletAll),
                           selected: _category == c,
                           onSelected: (_) => setState(() => _category = c),
                         ),
@@ -175,10 +178,11 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
                       if (rows.isEmpty) {
                         return EmptyState(
                           icon: Icons.receipt_long_outlined,
-                          title: 'No transactions',
+                          title: context.t.walletNoTransactions,
                           message: _category == null
-                              ? 'Nothing recorded for ${_month.label.toLowerCase()}.'
-                              : 'No ${_category!.label.toLowerCase()} transactions for ${_month.label.toLowerCase()}.',
+                              ? context.t.walletHistoryNothingFor(_month.label.toLowerCase())
+                              : context.t.walletHistoryNoCategoryFor(
+                                  _category!.label.toLowerCase(), _month.label.toLowerCase()),
                         );
                       }
                       return Column(
@@ -188,7 +192,7 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
                             Padding(
                               padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
                               child: Text(
-                                g.day == null ? 'Undated' : DateFormat('EEE, d MMM yyyy').format(g.day!),
+                                g.day == null ? context.t.walletUndated : DateFormat('EEE, d MMM yyyy').format(g.day!),
                                 style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.onSurfaceVariant),
                               ),
                             ),
@@ -204,7 +208,7 @@ class _WalletHistoryScreenState extends ConsumerState<WalletHistoryScreen> {
                             const SizedBox(height: 16),
                             Center(
                               child: Text(
-                                'End of history',
+                                context.t.walletEndOfHistory,
                                 key: const ValueKey('history-end'),
                                 style: t.textTheme.labelSmall?.copyWith(color: mutedTextColor(t)),
                               ),
@@ -247,7 +251,10 @@ String? walletStatusLabel(String? status) {
 
 /// "Wallet" / "Type" and the chips after it, wrapping.
 class _FilterRow extends StatelessWidget {
-  const _FilterRow({required this.label, required this.chips});
+  const _FilterRow({required this.id, required this.label, required this.chips});
+
+  /// Names the row's key, the same in every language.
+  final String id;
   final String label;
   final List<Widget> chips;
 
@@ -262,7 +269,7 @@ class _FilterRow extends StatelessWidget {
       const SizedBox(width: 8),
       Expanded(
         child: EdgeFadeScroll(
-          key: ValueKey('history-filter-$label'),
+          key: ValueKey('history-filter-$id'),
           child: Row(spacing: 8, children: chips),
         ),
       ),
@@ -304,9 +311,9 @@ class _HistoryRow extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
               decoration: BoxDecoration(color: const Color(0xFFF6C445), borderRadius: BorderRadius.circular(8)),
-              child: const Text(
-                'BONUS',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF6B4E00)),
+              child: Text(
+                context.t.walletBonus,
+                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF6B4E00)),
               ),
             ),
           ],
@@ -345,21 +352,21 @@ class _HistoryDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final rows = <(String, String)>[
-      ('Category', walletTxCategory(tx.kind).label),
-      ('Type', walletTxLabel(tx.kind, tx.note)),
-      ('Date', tx.createdAt == null ? '—' : DateFormat('dd/MM/yyyy, h.mma').format(tx.createdAt!.toLocal())),
-      ('Amount', walletAmountText(tx.walletType, tx.amount)),
-      ('Payment method', walletTxMethodLabel(tx.method)),
-      ('Wallet', walletTypeLabel(tx.walletType)),
-      if (tx.balanceAfter != null) ('Balance after', walletAmountText(tx.walletType, tx.balanceAfter!, signed: false)),
-      ('Status', tx.status == null ? 'Completed' : '${tx.status![0].toUpperCase()}${tx.status!.substring(1)}'),
-      if (tx.note != null && tx.note!.trim().isNotEmpty) ('Reference', tx.note!.trim()),
+      (context.t.walletDetailCategory, walletTxCategory(tx.kind).label),
+      (context.t.walletDetailType, walletTxLabel(tx.kind, tx.note)),
+      (context.t.walletDetailDate, tx.createdAt == null ? '—' : DateFormat('dd/MM/yyyy, h.mma').format(tx.createdAt!.toLocal())),
+      (context.t.walletAmount, walletAmountText(tx.walletType, tx.amount)),
+      (context.t.walletDetailPaymentMethod, walletTxMethodLabel(tx.method)),
+      (context.t.walletDetailWallet, walletTypeLabel(tx.walletType)),
+      if (tx.balanceAfter != null) (context.t.walletDetailBalanceAfter, walletAmountText(tx.walletType, tx.balanceAfter!, signed: false)),
+      (context.t.walletDetailStatus, tx.status == null ? context.t.walletDetailCompleted : '${tx.status![0].toUpperCase()}${tx.status!.substring(1)}'),
+      if (tx.note != null && tx.note!.trim().isNotEmpty) (context.t.walletDetailReference, tx.note!.trim()),
     ];
     return ListView(
       shrinkWrap: true,
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       children: [
-        Text('Transaction details', style: t.textTheme.titleMedium),
+        Text(context.t.walletTransactionDetails, style: t.textTheme.titleMedium),
         const SizedBox(height: 8),
         for (final (k, v) in rows)
           Padding(
@@ -378,9 +385,9 @@ class _HistoryDetails extends StatelessWidget {
         const Divider(),
         Row(
           children: [
-            Expanded(child: Text('Transaction ID\n${tx.id}', style: t.textTheme.bodySmall)),
+            Expanded(child: Text(context.t.walletTransactionId(tx.id), style: t.textTheme.bodySmall)),
             IconButton(
-              tooltip: 'Copy ID',
+              tooltip: context.t.walletCopyId,
               icon: const Icon(Icons.copy, size: 18),
               onPressed: () => Clipboard.setData(ClipboardData(text: tx.id)),
             ),

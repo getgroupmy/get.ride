@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -54,17 +55,17 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       final call = await repo.fetch(widget.callId);
       if (!mounted) return;
       if (call == null || me == null) {
-        setState(() => _loadError = 'This call is no longer available.');
+        setState(() => _loadError = context.t.supportCallUnavailable);
         return;
       }
       // Joined only where it was rung or answered by a tap: opening or
       // reloading this page on the account's other device never joins it.
       if (!ref.read(callsJoinedHereProvider).contains(call.id)) {
         setState(() => _elsewhere = call.status.isOver
-            ? 'This call has ended.'
+            ? context.t.supportCallEnded
             : call.startedBy(me)
-            ? 'Calling from another device'
-            : 'Answered on another device');
+            ? context.t.supportCallFromOtherDevice
+            : context.t.supportCallAnsweredElsewhere);
         return;
       }
       final s = CallSession(
@@ -77,7 +78,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       setState(() => _session = s);
       await s.start();
     } catch (_) {
-      if (mounted) setState(() => _loadError = "Couldn't connect the call. Please try again.");
+      if (mounted) setState(() => _loadError = context.t.supportCallConnectFailed);
     }
   }
 
@@ -120,14 +121,14 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     final call = s?.call;
     final asAgent = call != null && call.profileId != me;
     final name = call == null
-        ? (widget.peerName ?? 'Support')
+        ? (widget.peerName ?? context.t.supportSupportName)
         : callPeerName(call, asAgent: asAgent, userName: widget.peerName);
     final headline =
         _elsewhere ??
         _loadError ??
         s?.error ??
         (s == null
-            ? 'Connecting…'
+            ? context.t.supportCallConnecting
             : callHeadline(s.status, outgoing: s.outgoing, connected: s.connected, elapsed: s.elapsed));
     final live = s != null && !s.isOver;
     return PopScope(
@@ -175,7 +176,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
                         key: const ValueKey('call-close'),
                         style: FilledButton.styleFrom(minimumSize: const Size(160, 52)),
                         onPressed: _leave,
-                        child: const Text('Close'),
+                        child: Text(context.t.supportClose),
                       )
                     else
                     Row(
@@ -184,21 +185,21 @@ class _CallScreenState extends ConsumerState<CallScreen> {
                         _RoundKey(
                           key: const ValueKey('call-mute'),
                           icon: (s?.muted ?? false) ? Icons.mic_off : Icons.mic,
-                          label: (s?.muted ?? false) ? 'Unmute' : 'Mute',
+                          label: (s?.muted ?? false) ? context.t.supportCallUnmute : context.t.supportCallMute,
                           selected: s?.muted ?? false,
                           onTap: live ? s.toggleMute : null,
                         ),
                         _RoundKey(
                           key: const ValueKey('call-end'),
                           icon: Icons.call_end,
-                          label: 'End',
+                          label: context.t.supportCallEnd,
                           color: Colors.red,
                           onTap: live ? s.hangUp : (_loadError != null ? _leave : null),
                         ),
                         _RoundKey(
                           key: const ValueKey('call-speaker'),
                           icon: Icons.volume_up,
-                          label: 'Speaker',
+                          label: context.t.supportCallSpeaker,
                           selected: s?.speaker ?? false,
                           onTap: live ? s.toggleSpeaker : null,
                         ),
@@ -259,7 +260,7 @@ class _RoundKey extends StatelessWidget {
 /// an older database) is reported where the button was.
 Future<void> callSupport(BuildContext context, WidgetRef ref, {String? ticketId, String? name}) async {
   // The store review account (0333): a demo agent answers; no real call.
-  if (ref.read(storeReviewProvider)) return openDemoCall(context, name: 'GET.ride support', role: 'Support');
+  if (ref.read(storeReviewProvider)) return openDemoCall(context, name: context.t.supportGetRideSupport, role: context.t.supportSupportName);
   if (!await ensureMicForCall(context, ref) || !context.mounted) return;
   try {
     // The relay credentials come while the call rings, not after.
@@ -272,7 +273,7 @@ Future<void> callSupport(BuildContext context, WidgetRef ref, {String? ticketId,
       unawaited(showAppNotice(
         id: 'notice.support-call',
         context: context,
-        message: "Couldn't place the call. Please try again.",
+        message: context.t.supportCallPlaceFailed,
         kind: NoticeKind.error,
       ));
     }

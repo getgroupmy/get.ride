@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -113,7 +114,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
 
   Widget _title(BuildContext context) {
     final ticket = _openTicket();
-    if (ticket == null) return const Text('Support chat');
+    if (ticket == null) return Text(context.t.supportChatTitle);
     final t = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -236,7 +237,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
     }
     if (url != null && url.isNotEmpty && (m.type == 'image' || m.type == 'video')) {
       void open() =>
-          m.type == 'image' ? openPhotoViewer(context, url) : openStoredFile(context, url, title: 'Video');
+          m.type == 'image' ? openPhotoViewer(context, url) : openStoredFile(context, url, title: context.t.supportVideo);
       if (m.type == 'image') {
         return GestureDetector(
           key: ValueKey('support-image-${m.id}'),
@@ -249,7 +250,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
                 url,
                 fit: BoxFit.cover,
                 frameBuilder: boneUntilPainted(),
-                errorBuilder: (_, _, _) => Text('📷 Photo', style: TextStyle(color: fg)),
+                errorBuilder: (_, _, _) => Text(context.t.supportPhoto, style: TextStyle(color: fg)),
               ),
             ),
           ),
@@ -261,7 +262,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.play_circle_outline, color: fg),
           const SizedBox(width: 6),
-          Flexible(child: Text('Video · tap to play', style: TextStyle(color: fg))),
+          Flexible(child: Text(context.t.supportVideoTapToPlay, style: TextStyle(color: fg))),
         ]),
       );
     }
@@ -279,7 +280,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
       appBar: AppBar(toolbarHeight: _titleHeight(context), title: _title(context), actions: [
         BusyIconButton(
           key: const ValueKey('call-support'),
-          tooltip: 'Call support',
+          tooltip: context.t.supportCallSupport,
           icon: const Icon(Icons.call_outlined),
           onPressed: () => callSupport(
             context,
@@ -300,8 +301,8 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
                   ? const AsyncData(<SupportMessage>[])
                   : ref.watch(supportMessagesProvider(_ticketId!)),
               data: (msgs) => msgs.isEmpty
-                  ? const EmptyState(icon: Icons.forum_outlined, title: 'Say hello 👋',
-                      message: 'Tell us what you need help with.')
+                  ? EmptyState(icon: Icons.forum_outlined, title: context.t.supportSayHello,
+                      message: context.t.supportSayHelloBody)
                   : ListView.builder(
                       reverse: true,
                       padding: const EdgeInsets.all(12),
@@ -323,7 +324,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
                               crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                               children: [
                                 if (!mine)
-                                  Text(m.senderName ?? 'Support',
+                                  Text(m.senderName ?? context.t.supportSupportName,
                                       style: t.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700)),
                                 _content(m, mine, t),
                                 const SizedBox(height: 2),
@@ -352,7 +353,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
                   : Row(children: [
                 BusyIconButton(
                   key: const ValueKey('support-attach'),
-                  tooltip: 'Send a photo or video',
+                  tooltip: context.t.supportAttach,
                   onPressed: _sending ? null : _attach,
                   icon: const Icon(Icons.attach_file),
                 ),
@@ -362,7 +363,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
                     minLines: 1,
                     maxLines: 4,
                     textInputAction: TextInputAction.send,
-                    decoration: const InputDecoration(hintText: 'Type a message'),
+                    decoration: InputDecoration(hintText: context.t.supportTypeMessage),
                     onSubmitted: (_) => _send(),
                   ),
                 ),
@@ -370,14 +371,14 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> with Voic
                 if (_hasText)
                   IconButton.filled(
                     key: const ValueKey('support-send'),
-                    tooltip: 'Send',
+                    tooltip: context.t.supportSend,
                     onPressed: _sending ? null : _send,
                     icon: const Icon(Icons.send),
                   )
                 else
                   IconButton.filled(
                     key: const ValueKey('support-voice'),
-                    tooltip: 'Record a voice note',
+                    tooltip: context.t.supportRecordVoice,
                     onPressed: _sending ? null : startVoiceNote,
                     icon: const Icon(Icons.mic_none),
                   ),

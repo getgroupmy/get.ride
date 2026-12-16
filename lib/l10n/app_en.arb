@@ -34,6 +34,4792 @@
   "@backend": {
     "description": "Admins only: which server the app talks to."
   },
+  "homeLuggageTitle": "Luggage",
+  "@homeLuggageTitle": {
+    "description": "Title of the luggage (bags) picker sheet."
+  },
+  "homeLuggageBags": "Bags",
+  "@homeLuggageBags": {
+    "description": "Label beside the bag-count stepper."
+  },
+  "homeLuggageFewerBags": "Fewer bags",
+  "@homeLuggageFewerBags": {
+    "description": "Tooltip: remove one bag."
+  },
+  "homeLuggageMoreBags": "More bags",
+  "@homeLuggageMoreBags": {
+    "description": "Tooltip: add one bag."
+  },
+  "homeDone": "Done",
+  "@homeDone": {
+    "description": "Button that closes a picker and keeps the choice."
+  },
+  "homePassengersCapNote": "We can't fit more than this in a car! Book 2 cars instead. ",
+  "@homePassengersCapNote": {
+    "description": "Shown when the passenger count reaches the most seats a car has. Keep the trailing space."
+  },
+  "homeLearnMore": "Learn more",
+  "@homeLearnMore": {
+    "description": "Link to more information."
+  },
+  "homeGroupSizeTitle": "What's your group size?",
+  "@homeGroupSizeTitle": {
+    "description": "Title of the passenger-count picker."
+  },
+  "homeGroupSizeSubtitle": "Let's find you a ride that fits. ",
+  "@homeGroupSizeSubtitle": {
+    "description": "Followed by a \"See guidelines\" link. Keep the trailing space."
+  },
+  "homeSeeGuidelines": "See guidelines",
+  "@homeSeeGuidelines": {
+    "description": "Link to the group size guidelines."
+  },
+  "homePassengers": "Passengers",
+  "@homePassengers": {
+    "description": "Label beside the passenger-count stepper."
+  },
+  "homeFewer": "Fewer",
+  "@homeFewer": {
+    "description": "Tooltip: one passenger fewer."
+  },
+  "homeMore": "More",
+  "@homeMore": {
+    "description": "Tooltip: one passenger more."
+  },
+  "homeReset": "Reset",
+  "@homeReset": {
+    "description": "Button that sets the passenger count back to 1."
+  },
+  "homeConfirm": "Confirm",
+  "@homeConfirm": {
+    "description": "Button that confirms a choice."
+  },
+  "homeGroupGuidelinesTitle": "Group size guidelines",
+  "homeGroupGuidelinesIntro": "Pick a ride that fits everyone in your group — safely and comfortably.",
+  "homeGroupGuidelineCount": "Count everyone riding — adults, children and infants each take a seat.",
+  "homeGroupGuidelineSeatbelt": "Every passenger must wear a seatbelt; a car can only carry as many people as it has seats (up to {maxSeats} here).",
+  "@homeGroupGuidelineSeatbelt": {
+    "description": "{maxSeats} is the most seats a vehicle for this trip has, a number.",
+    "placeholders": {
+      "maxSeats": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGroupGuidelineLuggage": "Large luggage takes up space — a bigger car may be more comfortable.",
+  "homeGroupGuidelineBigger": "Bigger group? Book two cars so everyone rides safely.",
+  "homeGotIt": "Got it",
+  "@homeGotIt": {
+    "description": "Button that closes an information sheet."
+  },
+  "homeMapOverlays": "Map overlays",
+  "@homeMapOverlays": {
+    "description": "Button tooltip and sheet title: extra layers drawn on the map (busy areas, family, company trips)."
+  },
+  "homeBusyLegendTitle": "Busy:",
+  "@homeBusyLegendTitle": {
+    "description": "Start of the map legend \"Busy: low ▬ very high\" (how busy an area is with ride requests)."
+  },
+  "homeBusyLegendLow": "low",
+  "@homeBusyLegendLow": {
+    "description": "Map legend: low end of the busy scale."
+  },
+  "homeBusyLegendVeryHigh": "very high",
+  "@homeBusyLegendVeryHigh": {
+    "description": "Map legend: high end of the busy scale."
+  },
+  "homeOverlaysHint": "Turn on as many as you like.",
+  "@homeOverlaysHint": {
+    "description": "Under the Map overlays title: several overlays can be on at once."
+  },
+  "homeCarsNoteHideable": "Cars near you show when your region has them on. You can hide them in Settings.",
+  "homeCarsNote": "Cars near you show when your region has them on.",
+  "homeClose": "Close",
+  "@homeClose": {
+    "description": "Tooltip of the X that closes a sheet."
+  },
+  "homeBusyAreasUpdated": "Busy areas · {updated}",
+  "@homeBusyAreasUpdated": {
+    "description": "{updated} is when the data was refreshed, e.g. \"updated 2 min ago\" (already translated text).",
+    "placeholders": {
+      "updated": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBusyLevel": "Busy level",
+  "@homeBusyLevel": {
+    "description": "How busy an area is with ride requests."
+  },
+  "homeFaresHereNow": "Fares here now",
+  "homePickupWait": "Pickup wait",
+  "@homePickupWait": {
+    "description": "How long a rider waits here for a driver to arrive."
+  },
+  "homeNextHour": "Next hour",
+  "@homeNextHour": {
+    "description": "Label: what the busy level is expected to do over the next hour."
+  },
+  "homeSetPickupHere": "Set pickup here",
+  "@homeSetPickupHere": {
+    "description": "Button: make this place the pickup point."
+  },
+  "homeSharedWithFamily": "Shared with family",
+  "@homeSharedWithFamily": {
+    "description": "Chip: this member's location is shared with their family."
+  },
+  "homeCar": "Car",
+  "@homeCar": {
+    "description": "Label for the car a family member is riding in."
+  },
+  "homeWithDriver": "with {driver}",
+  "@homeWithDriver": {
+    "description": "{driver} is the driver's name, e.g. \"Toyota Vios, with Ali\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDroppedOff": "Dropped off",
+  "@homeDroppedOff": {
+    "description": "Label: the time the family member was dropped off."
+  },
+  "homeDropOffAbout": "Drop-off about",
+  "@homeDropOffAbout": {
+    "description": "Label: the expected drop-off time."
+  },
+  "homeCall": "Call",
+  "@homeCall": {
+    "description": "Button that phones the person."
+  },
+  "homeFamilySharedNote": "{name} can see that it's shared with the family and can stop sharing at any time.",
+  "@homeFamilySharedNote": {
+    "description": "{name} is the family member's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeYourCompany": "Your company",
+  "@homeYourCompany": {
+    "description": "Used when the company's name is unknown."
+  },
+  "homeCompanyTripTitle": "{name} · Company trip",
+  "@homeCompanyTripTitle": {
+    "description": "{name} is the colleague's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTo": "To",
+  "@homeTo": {
+    "description": "Label: where the trip is going."
+  },
+  "homePurpose": "Purpose",
+  "@homePurpose": {
+    "description": "Label: the business purpose of a company trip."
+  },
+  "homeEta": "ETA",
+  "@homeEta": {
+    "description": "Estimated time of arrival."
+  },
+  "homeMinutesShort": "{minutes} min",
+  "@homeMinutesShort": {
+    "description": "{minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCostSoFar": "Cost so far",
+  "homeShownBecauseCompanyPays": "Shown because {company} pays for this trip.",
+  "@homeShownBecauseCompanyPays": {
+    "description": "{company} is the company name.",
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCompanyTrip": "Company trip",
+  "@homeCompanyTrip": {
+    "description": "Chip on the rider's own trip paid by their company."
+  },
+  "homeLookedLately": "Looked lately: {names}",
+  "@homeLookedLately": {
+    "description": "{names} is a comma-separated list of people who looked at this trip recently.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "homePersonalTripsNeverShow": "Your personal trips never show.",
+  "homeOk": "OK",
+  "@homeOk": {
+    "description": "Button that closes a message."
+  },
+  "homeFareDetails": "Fare details",
+  "@homeFareDetails": {
+    "description": "Tooltip of the (i) on a vehicle type: opens its fare details."
+  },
+  "homeFareDetailsFor": "Fare details for {service}",
+  "@homeFareDetailsFor": {
+    "description": "Screen-reader label; {service} is the vehicle type's name, e.g. \"Economy\".",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "homePickupPoint": "Pickup point",
+  "@homePickupPoint": {
+    "description": "Small label over the pickup address on the map."
+  },
+  "homeSetPickupShort": "Set pickup",
+  "@homeSetPickupShort": {
+    "description": "Short form of \"Set pickup location\", used with large text."
+  },
+  "homeSetPickupLocation": "Set pickup location",
+  "@homeSetPickupLocation": {
+    "description": "Shown when no pickup is chosen yet."
+  },
+  "homeFindingAddress": "Finding address…",
+  "@homeFindingAddress": {
+    "description": "Shown in place of the pickup address while it is being looked up."
+  },
+  "homeRequestExpired": "Request expired",
+  "@homeRequestExpired": {
+    "description": "Title: no driver took the ride request in time."
+  },
+  "homeRequestExpiredOffer": "We couldn't find a driver in time. Try again, perhaps with a higher fare.",
+  "homeRequestExpiredRetry": "We couldn't find a driver in time. Please try again.",
+  "homeAddStop": "Add a stop",
+  "@homeAddStop": {
+    "description": "Title of the search for an extra stop on the trip."
+  },
+  "homeStopField": "Stop",
+  "@homeStopField": {
+    "description": "Label of the search box for a stop on the trip (a place to stop on the way)."
+  },
+  "homeSearchStopByName": "Search for the stop by name or address.",
+  "homeNoExtraCost": "No extra cost",
+  "@homeNoExtraCost": {
+    "description": "Adding this stop does not change the fare."
+  },
+  "homeExtraCost": "+{amount}",
+  "@homeExtraCost": {
+    "description": "{amount} is the extra fare with currency, e.g. \"RM 5.00\". Keep the plus sign.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStopRouteFailed": "Couldn't work out the route through that stop.",
+  "homeEnterYourRoute": "Enter your route",
+  "@homeEnterYourRoute": {
+    "description": "Title of the search for pickup and destination."
+  },
+  "homeTapMapPickup": "Tap the map to set the pickup",
+  "homeTapMapDestination": "Tap the map to set the destination",
+  "homeTapMapDropOff": "Tap the map to set the drop-off",
+  "homeScheduledNotAvailableNow": "Scheduled rides are not available right now.",
+  "homeNow": "Now",
+  "@homeNow": {
+    "description": "Chip: book the ride for right now (as opposed to Later)."
+  },
+  "homeLater": "Later",
+  "@homeLater": {
+    "description": "Chip: schedule the ride for a later time."
+  },
+  "homeTotalAmount": "Total: {amount}",
+  "@homeTotalAmount": {
+    "description": "{amount} is a fare with currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAirportFareAmount": "Airport fare: {amount}",
+  "@homeAirportFareAmount": {
+    "description": "{amount} is a fare with currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLabelWithTotal": "{label} · {total}",
+  "@homeLabelWithTotal": {
+    "description": "{label} is a button text such as \"Find a driver\"; {total} the fare with currency.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homePlaceFeesAtThatTime": "Place fees at that time",
+  "@homePlaceFeesAtThatTime": {
+    "description": "Dialog title: the place (airport, mall) fees change at the scheduled pickup time."
+  },
+  "homeNoPlaceFeeAtThatTime": "No place fee applies at that pickup time.",
+  "homeCancel": "Cancel",
+  "homeBook": "Book",
+  "@homeBook": {
+    "description": "Button: book the ride."
+  },
+  "homePickup": "Pickup",
+  "@homePickup": {
+    "description": "Shown when the pickup place has no name."
+  },
+  "homeDestination": "Destination",
+  "@homeDestination": {
+    "description": "Shown when the destination has no name."
+  },
+  "homeRouteStops": "{count} route stops",
+  "@homeRouteStops": {
+    "description": "{count} is a number (2 or more) of places on the route.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEnterPassengerDetails": "Enter the passenger's details.",
+  "homeDeviceNotPermitted": "Service Not Available. This device is not permitted to place a request.",
+  "homeScheduledNotAvailable": "Scheduled rides are not available.",
+  "homeServiceNotAvailableHere": "{service} is not available here right now.",
+  "@homeServiceNotAvailableHere": {
+    "description": "{service} is a vehicle type's name, e.g. \"Economy\".",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "homeYourCompanyLower": "your company",
+  "@homeYourCompanyLower": {
+    "description": "Used inside a sentence when the company's name is unknown."
+  },
+  "homePromoNotApplied": "Promo {code} was not applied. {reason}",
+  "@homePromoNotApplied": {
+    "description": "{code} is the promo code; {reason} a sentence saying why.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRideScheduled": "Ride scheduled",
+  "@homeRideScheduled": {
+    "description": "Title after a ride is booked for later."
+  },
+  "homeScheduledMessage": "Pickup {when}. We'll find your driver before then and let you know.",
+  "@homeScheduledMessage": {
+    "description": "{when} is the pickup date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "homeScheduledForMessage": "Pickup {when} for {name}. We'll find your driver before then and let you know.",
+  "@homeScheduledForMessage": {
+    "description": "{when} is the pickup date and time; {name} the passenger's name.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCouldNotBookDriver": "Couldn't book this driver",
+  "homeSchedulingFee": "+ {amount} scheduling fee",
+  "@homeSchedulingFee": {
+    "description": "{amount} is the fee with currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRideInProgress": "Ride in progress",
+  "@homeRideInProgress": {
+    "description": "Dialog title."
+  },
+  "homeRideInProgressMessage": "You already have a ride in progress. Finish or cancel it before booking another.",
+  "homeViewRide": "View ride",
+  "@homeViewRide": {
+    "description": "Button that opens the ride in progress."
+  },
+  "homeHourly": "Hourly",
+  "@homeHourly": {
+    "description": "Hire package: hire a car and driver by the hour."
+  },
+  "homePlanStopsLimit": "A plan has up to {count} stops.",
+  "@homePlanStopsLimit": {
+    "description": "{count} is a number.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAddStopToPlan": "Add a stop to the plan",
+  "@homeAddStopToPlan": {
+    "description": "Title: add a stop to a hire's plan."
+  },
+  "homeSearchStopByItsName": "Search for the stop by its name or address.",
+  "homeWhereToOptional": "Where to? (optional)",
+  "@homeWhereToOptional": {
+    "description": "Title: where a car hire ends; optional."
+  },
+  "homeHireBooked": "Hire booked",
+  "@homeHireBooked": {
+    "description": "Title after a car-with-driver hire is booked."
+  },
+  "homeHireScheduledMessage": "Pickup {when} · {hire}. We'll find your driver before then and let you know.",
+  "@homeHireScheduledMessage": {
+    "description": "{when} is the pickup date and time; {hire} the hire, e.g. \"3-hour hire\".",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "hire": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHireScheduledForMessage": "Pickup {when} · {hire} for {name}. We'll find your driver before then and let you know.",
+  "@homeHireScheduledForMessage": {
+    "description": "{when} is the pickup date and time; {hire} the hire, e.g. \"3-hour hire\"; {name} the passenger's name.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "hire": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homePackageBooked": "{title} booked",
+  "@homePackageBooked": {
+    "description": "{title} is a hire package, e.g. \"Daily hire\".",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "homePackageBookedMessage": "{span}. {payment}. We'll find your driver before then and let you know.",
+  "@homePackageBookedMessage": {
+    "description": "{span} is the dates booked; {payment} how it is paid. Both are sentences.",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      },
+      "payment": {
+        "type": "String"
+      }
+    }
+  },
+  "homeComingSoon": "Coming Soon",
+  "@homeComingSoon": {
+    "description": "Dialog title: this service is not available yet."
+  },
+  "homeAnyGate": "Any gate",
+  "@homeAnyGate": {
+    "description": "The pickup can be at any gate or entrance of the place."
+  },
+  "homeStopPickingOnMap": "Stop picking on the map",
+  "@homeStopPickingOnMap": {
+    "description": "Tooltip of the X that stops choosing a place by tapping the map."
+  },
+  "homeMenu": "Menu",
+  "@homeMenu": {
+    "description": "Tooltip of the menu button."
+  },
+  "homeBack": "Back",
+  "@homeBack": {
+    "description": "Tooltip of the back arrow."
+  },
+  "homeUseGetCoin": "Use GET.coin",
+  "@homeUseGetCoin": {
+    "description": "GET.coin is the app's reward coin; keep the name."
+  },
+  "homeAutoAcceptOffer": "Auto-accept offer of {amount}",
+  "@homeAutoAcceptOffer": {
+    "description": "{amount} is the fare with currency; a driver's offer at this fare is accepted by itself.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFindDriverFor": "Find a driver for {name}",
+  "@homeFindDriverFor": {
+    "description": "{name} is the passenger's name, or \"someone else\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSomeoneElse": "someone else",
+  "@homeSomeoneElse": {
+    "description": "Used in \"Find a driver for someone else\"."
+  },
+  "homeBookDriver": "Book {driver}",
+  "@homeBookDriver": {
+    "description": "{driver} is the driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFindDriver": "Find a driver",
+  "@homeFindDriver": {
+    "description": "Main button that sends the ride request."
+  },
+  "homeChooseYourRide": "Choose your ride",
+  "@homeChooseYourRide": {
+    "description": "Title over the list of vehicle types."
+  },
+  "homeFromTo": "{from} to {to}",
+  "@homeFromTo": {
+    "description": "{from} and {to} are the pickup and drop-off places.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "homeForPassengerStatus": "For {name} · {status}",
+  "@homeForPassengerStatus": {
+    "description": "{name} is the passenger's name; {status} the ride's status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWhereAreYouGoing": "Where are you going?",
+  "homeWhereTo": "Where to?",
+  "@homeWhereTo": {
+    "description": "Row that opens the destination search."
+  },
+  "homeWithTraffic": "with traffic",
+  "@homeWithTraffic": {
+    "description": "The trip time takes live traffic into account, e.g. \"12 km · 25 min with traffic\"."
+  },
+  "homeWithoutLiveTraffic": "without live traffic",
+  "@homeWithoutLiveTraffic": {
+    "description": "The trip time does not take live traffic into account."
+  },
+  "homeWazeDeviceTip": "Distance read on your phone from Waze, priced on our server",
+  "@homeWazeDeviceTip": {
+    "description": "Waze is a brand name."
+  },
+  "homeWazeDeviceSpoken": "Waze estimate read on your device. Distance read on your phone from Waze, priced on our server",
+  "@homeWazeDeviceSpoken": {
+    "description": "Screen-reader text. Waze is a brand name."
+  },
+  "homeBookForSomeoneElse": "Book for someone else",
+  "homeBookForSomeoneElseHint": "Their name and phone go to the driver",
+  "homeEditPassengerDetails": "Edit passenger's details",
+  "@homeEditPassengerDetails": {
+    "description": "Tooltip."
+  },
+  "confirmPickup": "Pickup",
+  "@confirmPickup": {
+    "description": "Screen-reader name of the pickup marker on the address card."
+  },
+  "confirmDropOff": "Drop-off",
+  "@confirmDropOff": {
+    "description": "Screen-reader name of the drop-off marker on the address card."
+  },
+  "confirmFromPlace": "From: {place}",
+  "@confirmFromPlace": {
+    "description": "Screen-reader label of the pickup row. {place} is the pickup address.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmSetPickup": "Set pickup",
+  "@confirmSetPickup": {
+    "description": "Shown in place of the pickup address before one is chosen."
+  },
+  "confirmSetEntrance": "Set entrance",
+  "@confirmSetEntrance": {
+    "description": "Button / sheet title: say which door or gate of the building the driver should come to."
+  },
+  "confirmEntranceChange": "Entrance {entrance}, change",
+  "@confirmEntranceChange": {
+    "description": "Screen-reader label of the entrance chip. {entrance} is the gate or door number.",
+    "placeholders": {
+      "entrance": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmEntrance": "Entrance",
+  "@confirmEntrance": {
+    "description": "Chip: the building entrance (door or gate) for pickup."
+  },
+  "confirmEntranceNumber": "Entrance {entrance}",
+  "@confirmEntranceNumber": {
+    "description": "Chip with the chosen entrance. {entrance} is the gate or door number.",
+    "placeholders": {
+      "entrance": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmToPlace": "To: {place}",
+  "@confirmToPlace": {
+    "description": "Screen-reader label of the drop-off row. {place} is the drop-off address.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmToPlaceDuration": "To: {place}, {duration}",
+  "@confirmToPlaceDuration": {
+    "description": "Screen-reader label of the drop-off row. {place} is the drop-off address, {duration} the trip time such as \"~25 min\".",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmRouteStops": "Route: {count} stops",
+  "@confirmRouteStops": {
+    "description": "Screen-reader label of the route row. {count} is the number of stops (2 or more).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmRouteStopsDuration": "Route: {count} stops, {duration}",
+  "@confirmRouteStopsDuration": {
+    "description": "Screen-reader label of the route row. {count} is the number of stops (2 or more), {duration} the trip time such as \"~25 min\".",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmRouteStopsCount": "{count} route stops",
+  "@confirmRouteStopsCount": {
+    "description": "Shown in place of the drop-off when the trip has stops. {count} is 2 or more.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmAddAnotherStop": "Add another stop",
+  "@confirmAddAnotherStop": {
+    "description": "Tooltip of the + button that adds a stop to the trip."
+  },
+  "confirmAddStop": "Add stop",
+  "@confirmAddStop": {
+    "description": "Screen-reader label of the + button that adds a stop to the trip."
+  },
+  "confirmEntranceHint": "Gate or door number, e.g. 3",
+  "@confirmEntranceHint": {
+    "description": "Hint in the empty entrance field."
+  },
+  "confirmClose": "Close",
+  "@confirmClose": {
+    "description": "Button / tooltip that closes a sheet or popup."
+  },
+  "confirmDone": "Done",
+  "@confirmDone": {
+    "description": "Button: finish typing the entrance number."
+  },
+  "confirmClearEntrance": "Clear entrance",
+  "@confirmClearEntrance": {
+    "description": "Button: remove the entrance number set before."
+  },
+  "confirmDelete": "Delete",
+  "@confirmDelete": {
+    "description": "Screen-reader name of the keypad backspace key."
+  },
+  "confirmDestinationAddresses": "Destination addresses",
+  "@confirmDestinationAddresses": {
+    "description": "Title of the sheet listing the trip's stops and destination."
+  },
+  "confirmBack": "Back",
+  "@confirmBack": {
+    "description": "Tooltip of the back arrow."
+  },
+  "confirmRemove": "Remove",
+  "@confirmRemove": {
+    "description": "Tooltip: remove this stop from the trip."
+  },
+  "confirmWasPrice": "Was {price}",
+  "@confirmWasPrice": {
+    "description": "Screen-reader label of the struck-through price before a member discount. {price} is a formatted amount.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmHighDemandUplift": "High demand, {amount}",
+  "@confirmHighDemandUplift": {
+    "description": "Screen-reader label: what high demand adds to the fare. {amount} is like \"+RM1\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmFareDetails": "Fare details",
+  "@confirmFareDetails": {
+    "description": "Button / sheet title: how the fare is worked out."
+  },
+  "confirmSeatsEta": "{seats} • {minutes} min",
+  "@confirmSeatsEta": {
+    "description": "Seats in the vehicle and minutes for the nearest driver to arrive. {seats} and {minutes} are numbers.",
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmEditFare": "Edit fare",
+  "@confirmEditFare": {
+    "description": "Tooltip of the pencil that lets the rider offer their own fare."
+  },
+  "confirmRecommendedFare": "Recommended fare",
+  "@confirmRecommendedFare": {
+    "description": "Under the fare amount: this is the fare the app recommends."
+  },
+  "confirmRecommendedFareAmount": "Recommended fare: {amount}",
+  "@confirmRecommendedFareAmount": {
+    "description": "{amount} is the recommended fare, formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmTollBooths": "Est. Toll Booths: {count}",
+  "@confirmTollBooths": {
+    "description": "Estimated number of toll booths on the route. {count} is a number.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmTollCharges": "Est. Toll Charges {amount}",
+  "@confirmTollCharges": {
+    "description": "Estimated toll charges on the route. {amount} is formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmLowerFareBy": "Lower fare by {amount}",
+  "@confirmLowerFareBy": {
+    "description": "Tooltip of the − button. {amount} is the step, formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmRaiseFareBy": "Raise fare by {amount}",
+  "@confirmRaiseFareBy": {
+    "description": "Tooltip of the + button. {amount} is the step, formatted with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmFareExcludes": "Fare does not include state entry tax, tolls, or parking fees",
+  "confirmPaymentMethod": "Payment method",
+  "@confirmPaymentMethod": {
+    "description": "Title of the sheet where the rider picks how to pay."
+  },
+  "confirmPaymentMethodChange": "Payment method: {method}. Change",
+  "@confirmPaymentMethodChange": {
+    "description": "Tooltip of the payment button. {method} is the payment method's name.",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmOptions": "Options",
+  "@confirmOptions": {
+    "description": "Ride options (child seat, pets, comments…): button tooltip and sheet title."
+  },
+  "confirmEdit": "Edit",
+  "@confirmEdit": {
+    "description": "Button: change this option's details."
+  },
+  "confirmOneLess": "One less",
+  "@confirmOneLess": {
+    "description": "Tooltip: one child seat fewer."
+  },
+  "confirmOneMore": "One more",
+  "@confirmOneMore": {
+    "description": "Tooltip: one child seat more."
+  },
+  "confirmComments": "Comments",
+  "@confirmComments": {
+    "description": "Comments for the driver: row and sheet title."
+  },
+  "confirmCommentsHint": "What your driver should know?",
+  "@confirmCommentsHint": {
+    "description": "Hint in the comments-for-the-driver field."
+  },
+  "confirmSave": "Save",
+  "@confirmSave": {
+    "description": "Button: keep the comments typed."
+  },
+  "confirmCalculatingFare": "Calculating fare",
+  "@confirmCalculatingFare": {
+    "description": "Title of the box shown while the fare is worked out."
+  },
+  "confirmAddStopWorking": "Working out what the stop adds to the trip…",
+  "confirmAddThisStop": "Add this stop?",
+  "@confirmAddThisStop": {
+    "description": "Popup title before a stop is added to the trip."
+  },
+  "confirmAdditionalCost": "Additional cost",
+  "@confirmAdditionalCost": {
+    "description": "What the new stop adds to the fare."
+  },
+  "confirmAdditionalTime": "Additional time",
+  "@confirmAdditionalTime": {
+    "description": "What the new stop adds to the trip time."
+  },
+  "confirmNoExtraTime": "No extra time",
+  "@confirmNoExtraTime": {
+    "description": "The new stop adds no time to the trip."
+  },
+  "confirmCancel": "Cancel",
+  "@confirmCancel": {
+    "description": "Button: do not add the stop."
+  },
+  "confirmAdd": "Add",
+  "@confirmAdd": {
+    "description": "Button: add the stop."
+  },
+  "confirmDemandFareDetails": "{headline}. Fare details",
+  "@confirmDemandFareDetails": {
+    "description": "Screen-reader label of the demand band. {headline} is a sentence such as \"High demand\".",
+    "placeholders": {
+      "headline": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmOk": "OK",
+  "@confirmOk": {
+    "description": "Button that closes the fare details."
+  },
+  "confirmFindDriver": "Find a driver",
+  "@confirmFindDriver": {
+    "description": "Button that books the ride now."
+  },
+  "confirmLater": "Later",
+  "@confirmLater": {
+    "description": "Button: book the ride for a later time."
+  },
+  "confirmMinimumFare": "Minimum fare is {amount}",
+  "@confirmMinimumFare": {
+    "description": "{amount} is the lowest fare the rider may offer, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmMostYouCanAdd": "That's the most you can add here",
+  "@confirmMostYouCanAdd": {
+    "description": "The rider cannot raise their fare offer any further."
+  },
+  "confirmRecommendedFareTapToOffer": "Recommended fare · tap to offer your own",
+  "confirmOfferYourFare": "Offer your fare",
+  "@confirmOfferYourFare": {
+    "description": "Title: the rider types the fare they offer to drivers."
+  },
+  "confirmDriversSeeFare": "Drivers see this fare and can accept or counter it.",
+  "confirmSetFare": "Set fare",
+  "@confirmSetFare": {
+    "description": "Button: use the fare typed."
+  },
+  "confirmUseRecommendedFare": "Use recommended fare",
+  "@confirmUseRecommendedFare": {
+    "description": "Button: use the fare the app recommends."
+  },
+  "confirmYouCanChangeFare": "You can change the recommended fare",
+  "confirmFareDoesntInclude": "Fare doesn't include state entry tax, tolls, or parking fees",
+  "confirmAutoAcceptNearest": "Automatically accept the nearest driver for {amount}",
+  "@confirmAutoAcceptNearest": {
+    "description": "{amount} is the fare, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmOneDay": "1 day",
+  "@confirmOneDay": {
+    "description": "Used in \"Book your pickup from … to 1 day ahead.\""
+  },
+  "confirmDays": "{count} days",
+  "@confirmDays": {
+    "description": "Used in \"Book your pickup from … to {count} days ahead.\" {count} is 2 or more.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmFreeCancelUntil": "Free cancellation until {until}. Your driver will be there at {pickup}.",
+  "@confirmFreeCancelUntil": {
+    "description": "{until} and {pickup} are clock times such as \"3:45 pm\".",
+    "placeholders": {
+      "until": {
+        "type": "String"
+      },
+      "pickup": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmDriverThereAt": "Your driver will be there at {pickup}. You can cancel before pickup.",
+  "@confirmDriverThereAt": {
+    "description": "{pickup} is a clock time such as \"3:45 pm\".",
+    "placeholders": {
+      "pickup": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmChooseDateTime": "Choose date and time",
+  "@confirmChooseDateTime": {
+    "description": "Title of the sheet where a scheduled ride's pickup time is chosen."
+  },
+  "confirmBookPickupRange": "Book your pickup from {from} to {days} ahead.",
+  "@confirmBookPickupRange": {
+    "description": "{from} is the shortest notice such as \"30 min\"; {days} is like \"7 days\".",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmWheelDay": "Day",
+  "@confirmWheelDay": {
+    "description": "Screen-reader name of the day wheel."
+  },
+  "confirmWheelHour": "Hour",
+  "@confirmWheelHour": {
+    "description": "Screen-reader name of the hour wheel."
+  },
+  "confirmWheelMinute": "Minute",
+  "@confirmWheelMinute": {
+    "description": "Screen-reader name of the minute wheel."
+  },
+  "confirmWheelAmPm": "AM or PM",
+  "@confirmWheelAmPm": {
+    "description": "Screen-reader name of the AM/PM wheel."
+  },
+  "confirmConfirmTime": "Confirm time",
+  "@confirmConfirmTime": {
+    "description": "Button: book the ride for the time chosen."
+  },
+  "confirmPromoZone": "You are within promo zone",
+  "@confirmPromoZone": {
+    "description": "Bar on the map: promotions apply where the rider is."
+  },
+  "confirmPromoAvailable": "Promo {code} available",
+  "@confirmPromoAvailable": {
+    "description": "{code} is a promo code such as RIDE5.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromosAvailable": "{count} promos available",
+  "@confirmPromosAvailable": {
+    "description": "{count} is 2 or more.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoAppliedAuto": "{code} applied automatically",
+  "@confirmPromoAppliedAuto": {
+    "description": "{code} is a promo code such as RIDE5.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoApplied": "{code} applied",
+  "@confirmPromoApplied": {
+    "description": "{code} is a promo code such as RIDE5.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoTapToApply": "Tap to apply",
+  "confirmPromoPayAfter": "You pay about {amount} after promo",
+  "@confirmPromoPayAfter": {
+    "description": "{amount} is the fare after the discount, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoApply": "Apply",
+  "@confirmPromoApply": {
+    "description": "Button: apply a promo code."
+  },
+  "confirmPromoChange": "Change",
+  "@confirmPromoChange": {
+    "description": "Button: change the promo code applied."
+  },
+  "confirmPromoCheckFailed": "Couldn't check the code. Please try again.",
+  "confirmPromoCode": "Promo code",
+  "@confirmPromoCode": {
+    "description": "Title of the promo code sheet."
+  },
+  "confirmPromoScheduled": "Promo for your scheduled ride",
+  "@confirmPromoScheduled": {
+    "description": "Title of the promo code sheet for a ride booked for later."
+  },
+  "confirmPromoHelp": "From a GET.ride campaign or a friend's invite",
+  "@confirmPromoHelp": {
+    "description": "Where promo codes come from. Keep GET.ride as is."
+  },
+  "confirmPromoPickupAt": "Pickup {time}",
+  "@confirmPromoPickupAt": {
+    "description": "{time} is the scheduled pickup date and time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoForThisTrip": "For this trip",
+  "@confirmPromoForThisTrip": {
+    "description": "Heading over the promos that can be used on this trip."
+  },
+  "confirmPromoYouPayAbout": "You pay about {amount}",
+  "@confirmPromoYouPayAbout": {
+    "description": "{amount} is the fare after the discount, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoAppliesByItself": "Applies by itself",
+  "@confirmPromoAppliesByItself": {
+    "description": "This promo is applied automatically."
+  },
+  "confirmPromoRemove": "Remove {code}",
+  "@confirmPromoRemove": {
+    "description": "Button: take the promo code off. {code} is a promo code such as RIDE5.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoEnterCode": "Enter promo code",
+  "confirmPromoEnterAnother": "Or enter another code",
+  "confirmPromoBookWithout": "Book without a promo",
+  "confirmPromoBookWith": "Book with {code}",
+  "@confirmPromoBookWith": {
+    "description": "Button: book using the promo code. {code} is a promo code such as RIDE5.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoAppliedMark": "Promo applied",
+  "@confirmPromoAppliedMark": {
+    "description": "Driver's mark on a request that has a promo."
+  },
+  "confirmPromoNotApplied": "Promo {code} not applied",
+  "@confirmPromoNotApplied": {
+    "description": "Driver's trip. {code} is a promo code such as RIDE5.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoEndedEarly": "The trip ended early. Collect the full amount.",
+  "@confirmPromoEndedEarly": {
+    "description": "Driver's trip: the promo did not apply."
+  },
+  "confirmPromoCollectFull": "Collect the full amount.",
+  "@confirmPromoCollectFull": {
+    "description": "Driver's trip: the promo did not apply."
+  },
+  "confirmPromoToWallet": "Promo {code}: {amount} to your GET.wallet",
+  "@confirmPromoToWallet": {
+    "description": "Driver's trip. {code} is a promo code, {amount} the discount with its currency. Keep GET.wallet as is.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoCollectCash": "Collect {amount} in cash",
+  "@confirmPromoCollectCash": {
+    "description": "Driver's trip. {amount} is what the passenger pays in cash.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoPassengerPaysRest": "The passenger pays the rest in the app",
+  "@confirmPromoPassengerPaysRest": {
+    "description": "Driver's trip."
+  },
+  "confirmPromoCodeApplied": "Promo {code} applied",
+  "@confirmPromoCodeApplied": {
+    "description": "Driver's trip. {code} is a promo code such as RIDE5.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoCollectAboutCash": "Collect about {amount} in cash. The promo amount (about {promo}) goes to your GET.wallet.",
+  "@confirmPromoCollectAboutCash": {
+    "description": "Driver's trip. {amount} is the cash to collect, {promo} the promo discount, both with their currency. Keep GET.wallet as is.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "promo": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPromoAmountToWallet": "The promo amount (about {promo}) goes to your GET.wallet.",
+  "@confirmPromoAmountToWallet": {
+    "description": "Driver's trip. {promo} is the promo discount with its currency. Keep GET.wallet as is.",
+    "placeholders": {
+      "promo": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPayNow": "Pay now",
+  "@confirmPayNow": {
+    "description": "Button: pay for the trip in the app."
+  },
+  "confirmPaidInCash": "Paid in cash",
+  "@confirmPaidInCash": {
+    "description": "Button: the rider paid the driver in cash."
+  },
+  "confirmTripComplete": "Trip complete",
+  "confirmDriverAddedCharges": "Your driver added tolls or other charges.",
+  "confirmTripFare": "Trip fare",
+  "confirmTolls": "Tolls",
+  "@confirmTolls": {
+    "description": "Toll charges on the trip."
+  },
+  "confirmOtherCharges": "Other charges",
+  "confirmPaidWithCoin": "Paid with GET.coin",
+  "@confirmPaidWithCoin": {
+    "description": "Keep GET.coin as is."
+  },
+  "confirmTotalToPay": "Total to pay",
+  "confirmBookedWith": "Booked with {method}",
+  "@confirmBookedWith": {
+    "description": "{method} is the payment method the ride was booked with.",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmWalletBalance": "GET.wallet {amount}",
+  "@confirmWalletBalance": {
+    "description": "Wallet balance. Keep GET.wallet as is. {amount} is the balance with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmCoinBalance": "GET.coin {coins}",
+  "@confirmCoinBalance": {
+    "description": "Coin balance. Keep GET.coin as is. {coins} is the number of coins.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPayWith": "Pay {amount} with",
+  "@confirmPayWith": {
+    "description": "Title over the payment methods. {amount} is the amount due, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmFamilyHost": "Family host",
+  "@confirmFamilyHost": {
+    "description": "Stands in for the name of the family member who pays, while it loads."
+  },
+  "confirmFamilyLeftThisMonth": "{amount} left this month for you",
+  "@confirmFamilyLeftThisMonth": {
+    "description": "What the rider may still spend from the family wallet this month. {amount} is with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmWithinFamilyLimit": "Within your family limit",
+  "confirmProcessingPayment": "Processing payment…",
+  "confirmTransactionFailed": "Transaction not Successful",
+  "@confirmTransactionFailed": {
+    "description": "The payment was refused."
+  },
+  "confirmBackInSeconds": "Back in {seconds} s",
+  "@confirmBackInSeconds": {
+    "description": "Countdown before the payment choices show again. {seconds} is a number.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPendingConfirmation": "Pending confirmation",
+  "@confirmPendingConfirmation": {
+    "description": "Waiting for the driver to confirm the cash payment."
+  },
+  "confirmWaitingDriverCash": "Waiting for your driver to confirm they received {amount} in cash.",
+  "@confirmWaitingDriverCash": {
+    "description": "{amount} is with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmPaymentDone": "Done",
+  "@confirmPaymentDone": {
+    "description": "Title once the trip is paid."
+  },
+  "confirmPaymentComplete": "Payment complete",
+  "confirmThanksForRiding": "Thanks for riding!",
+  "confirmCloseCountdown": "Close ({seconds})",
+  "@confirmCloseCountdown": {
+    "description": "Button that closes the popup, with the seconds until it closes by itself.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmEnough": "Enough",
+  "@confirmEnough": {
+    "description": "The balance is enough to pay."
+  },
+  "confirmNotEnough": "Not enough",
+  "@confirmNotEnough": {
+    "description": "The balance is not enough to pay."
+  },
+  "confirmTopUpToUse": "Top up to use",
+  "@confirmTopUpToUse": {
+    "description": "Add money to this balance to pay with it."
+  },
+  "trackHandoverAskTitle": "Your driver asks to hand over your trip",
+  "trackHandoverAskBody": "{who} would meet you where the car is and take you the rest of the way. Your fare stays the same.",
+  "@trackHandoverAskBody": {
+    "description": "Mid-trip handover request. {who} is the driver who would take over: a name, or 'Another driver nearby' (in English, from the server side).",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "trackDecline": "Decline",
+  "@trackDecline": {
+    "description": "Button: say no to a request or an offer."
+  },
+  "trackApprove": "Approve",
+  "@trackApprove": {
+    "description": "Button: agree to the driver handing over the trip."
+  },
+  "trackHandoverNewDriverOnWay": "{name} is on the way to take you the rest of the way. Stay with the car.",
+  "@trackHandoverNewDriverOnWay": {
+    "description": "{name} is the new driver's name, or \"Your new driver\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackHandoverYourNewDriver": "Your new driver",
+  "@trackHandoverYourNewDriver": {
+    "description": "Stands in for the new driver's name at the start of a sentence."
+  },
+  "trackHandoverFinding": "Finding a driver to take over. Your driver carries on until then.",
+  "trackLocShareNowOn": "Your driver can see your location now.",
+  "trackLocShareOffThisRide": "Your driver can no longer see your location on this ride.",
+  "trackLocShareOffAllRides": "Drivers can no longer see your location on any ride. Turn it back on here or in Settings.",
+  "trackLocSharedSemantics": "Location shared with your driver",
+  "@trackLocSharedSemantics": {
+    "description": "Screen reader label of the location sharing button (on)."
+  },
+  "trackLocNotSharedSemantics": "Location not shared with your driver",
+  "@trackLocNotSharedSemantics": {
+    "description": "Screen reader label of the location sharing button (off)."
+  },
+  "trackLocShareSheetTitle": "Smoother pickups with location sharing",
+  "trackLocShareSheetBody": "Your driver can see where you are waiting until the ride starts, while GET.ride is open.",
+  "trackLearnMore": "Learn more",
+  "trackKeepSharing": "Keep sharing",
+  "@trackKeepSharing": {
+    "description": "Button: keep sharing your location with the driver."
+  },
+  "trackShareMyLocation": "Share my location",
+  "trackTurnOff": "Turn off",
+  "@trackTurnOff": {
+    "description": "Button: turn location sharing off."
+  },
+  "trackNotNow": "Not now",
+  "trackLocOffScopeTitle": "Turn off location sharing for this ride only?",
+  "trackOnlyThisRide": "Only this ride",
+  "trackAllRides": "All rides",
+  "@trackAllRides": {
+    "description": "Button: turn location sharing off for every ride."
+  },
+  "trackSharedRideTitle": "Shared ride",
+  "@trackSharedRideTitle": {
+    "description": "Title of the page a ride's share link opens."
+  },
+  "trackSharedLoadFailed": "Couldn't load this ride. Check your connection.",
+  "trackSharedLinkInvalid": "This link has expired or is not valid.",
+  "trackOpenGetRide": "Open GET.ride",
+  "@trackOpenGetRide": {
+    "description": "Button: open the app. GET.ride is the app's name."
+  },
+  "trackSosCall": "Call {number}",
+  "@trackSosCall": {
+    "description": "{number} is the emergency phone number, e.g. 999.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "trackSosCallSubtitle": "Police, ambulance and fire",
+  "trackSosSendAlert": "Send an emergency alert",
+  "trackSosSendSubtitle": "The car's location, driver, plate and car",
+  "trackSosTooltip": "SOS · Emergency",
+  "trackTripCode": "Trip code",
+  "@trackTripCode": {
+    "description": "A short code the rider tells the driver at pickup."
+  },
+  "trackSharedTripCodeHint": "Tell the driver this code at pickup.",
+  "trackColour": "Colour: {colour}",
+  "@trackColour": {
+    "description": "The car's colour as written by the driver.",
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "trackDriverLocationUpdated": "Driver location updated {time}",
+  "@trackDriverLocationUpdated": {
+    "description": "{time} is a clock time, e.g. 3:45 PM.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trackSharedBy": "A read-only view shared by {name}. It updates by itself.",
+  "@trackSharedBy": {
+    "description": "{name} is the rider who shared the ride, or \"a GET.ride rider\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackSharedByFallback": "a GET.ride rider",
+  "@trackSharedByFallback": {
+    "description": "Stands in for the name of the rider who shared the ride, mid-sentence."
+  },
+  "trackYourRide": "Your ride",
+  "@trackYourRide": {
+    "description": "Title of the screen following the rider's current ride."
+  },
+  "trackShareRide": "Share ride",
+  "@trackShareRide": {
+    "description": "Button tooltip: share the ride's live link."
+  },
+  "trackDriverAskedCancel": "Your driver asked to cancel this ride.",
+  "trackDriverAcceptedNewDrop": "Your driver accepted the new drop-off — {fare}.",
+  "@trackDriverAcceptedNewDrop": {
+    "description": "{fare} is the new fare, e.g. RM 12.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "trackDriverKeptDrop": "Your driver kept the original drop-off.",
+  "trackDropUpdated": "Drop-off updated — {fare}.",
+  "@trackDropUpdated": {
+    "description": "{fare} is the new fare, e.g. RM 12.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "trackChange": "Change",
+  "@trackChange": {
+    "description": "Button on the drop-off: change the destination."
+  },
+  "trackDriverDeclinedCancel": "Your driver declined the cancellation. The ride continues.",
+  "trackRequestNoLongerOpen": "This request is no longer open.",
+  "trackYouRaisedFareTo": "You raised the fare to {fare}. Searching again.",
+  "@trackYouRaisedFareTo": {
+    "description": "{fare} is the new fare, e.g. RM 12.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRequestExpired": "Request expired",
+  "trackNoDriverHigherFare": "We couldn't find a driver in time. Try again, perhaps with a higher fare.",
+  "trackNoDriverTryAgain": "We couldn't find a driver in time. Please try again.",
+  "trackOk": "OK",
+  "trackYouRaisedFare": "You raised the fare",
+  "trackOfferChanged": "That offer changed before you accepted it.",
+  "trackRequestCancelled": "Request cancelled",
+  "trackConfirmAmount": "Confirm {amount}",
+  "@trackConfirmAmount": {
+    "description": "Button: confirm the raised fare. {amount} is a fare, e.g. RM 12.00.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trackConfirm": "Confirm",
+  "@trackConfirm": {
+    "description": "Button: confirm the fare."
+  },
+  "trackAutoAccept": "Auto-accept an offer of {amount}",
+  "@trackAutoAccept": {
+    "description": "Switch: accept a driver's offer at this fare by itself. {amount} is a fare, e.g. RM 12.00.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trackCancelRequest": "Cancel request",
+  "@trackCancelRequest": {
+    "description": "Button: cancel the ride request while searching for a driver."
+  },
+  "trackCancelReason": "Reason: {reason}",
+  "@trackCancelReason": {
+    "description": "{reason} is why the ride was cancelled.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "trackFindAnotherDriver": "Find another driver",
+  "trackBookAnotherRide": "Book another ride",
+  "trackDone": "Done",
+  "trackBookedFor": "Booked for {name} · {phone}",
+  "@trackBookedFor": {
+    "description": "The ride is for someone else: their name and phone number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "trackShareCodeAtPickup": "Share with your driver at pickup",
+  "trackYourDriverPeer": "your driver",
+  "@trackYourDriverPeer": {
+    "description": "Stands in for the driver's name in a call, mid-sentence."
+  },
+  "trackMessage": "Message",
+  "@trackMessage": {
+    "description": "Button: send the driver a chat message."
+  },
+  "trackBookFromMap": "You can book another ride from the map.",
+  "trackServiceRide": "Ride",
+  "@trackServiceRide": {
+    "description": "Name of the service when none is set (a ride in a car)."
+  },
+  "trackNotCharged": "Not charged",
+  "trackRequestCancellation": "Request cancellation",
+  "@trackRequestCancellation": {
+    "description": "Button: ask the driver to approve cancelling the ride."
+  },
+  "trackCancelRide": "Cancel ride",
+  "@trackCancelRide": {
+    "description": "Button"
+  },
+  "trackTripFare": "Trip fare",
+  "trackTolls": "Tolls",
+  "trackOtherCharges": "Other charges",
+  "trackPaidWithCoin": "Paid with GET.coin",
+  "@trackPaidWithCoin": {
+    "description": "GET.coin is the app's reward coin (a name)."
+  },
+  "trackPromo": "Promo {code}",
+  "@trackPromo": {
+    "description": "A promo code discount line. {code} is the promo code, may be empty.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "trackPlusDiscount": "GET.Plus member discount",
+  "@trackPlusDiscount": {
+    "description": "GET.Plus is the membership's name."
+  },
+  "trackLeftToPay": "Left to pay",
+  "trackTotalToPay": "Total to pay",
+  "trackCoinAtDropoff": "GET.coin will be applied at drop-off",
+  "trackPaidWithCoinAmount": "{amount} paid with GET.coin",
+  "@trackPaidWithCoinAmount": {
+    "description": "{amount} is money, e.g. RM 3.00.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trackCoinsUsed": "{coins} used · pay the rest as usual",
+  "@trackCoinsUsed": {
+    "description": "{coins} is a number of GET.coins, e.g. 300 coins.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "trackYouEarned": "You earned {coins}",
+  "@trackYouEarned": {
+    "description": "{coins} is a number of GET.coins, e.g. 50 coins.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRideReward": "Ride reward, added to your GET.coin",
+  "trackCancelRequestQ": "Cancel request?",
+  "trackRequestCancellationQ": "Request cancellation?",
+  "trackCancelOnTripBody": "You're on your trip. Your driver will be asked to approve the cancellation.",
+  "trackCancelAcceptedBody": "Your driver has accepted. They will be asked to approve the cancellation.",
+  "trackWhyCancelling": "Why are you cancelling?",
+  "trackTellUsMore": "Tell us more",
+  "trackKeepRide": "Keep ride",
+  "@trackKeepRide": {
+    "description": "Button: do not cancel the ride."
+  },
+  "trackWaitingForDriver": "Waiting for your driver",
+  "trackNewDropWait": "New drop-off: {place} · {fare}{countdown}. You are still heading to the original drop until the driver accepts.",
+  "@trackNewDropWait": {
+    "description": "{place} is the new drop-off, {fare} its fare, {countdown} is empty or \" · 25s\" (seconds left).",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "fare": {
+        "type": "String"
+      },
+      "countdown": {
+        "type": "String"
+      }
+    }
+  },
+  "trackSecondsShort": "{n}s",
+  "@trackSecondsShort": {
+    "description": "Seconds, short, e.g. 25s.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "trackCancelTheChange": "Cancel the change",
+  "trackCancellationRequested": "Cancellation requested",
+  "trackWaitingDriverConfirm": "Waiting for the driver to confirm · {time}",
+  "@trackWaitingDriverConfirm": {
+    "description": "{time} is the time left, e.g. 1:30.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trackDriverDidntRespond": "Your driver didn't respond",
+  "trackRideCarriesOn": "The ride carries on. You can ask again, contact support, or use SOS if you feel unsafe.",
+  "trackAskAgain": "Ask again",
+  "trackSupport": "Support",
+  "@trackSupport": {
+    "description": "Button: contact customer support."
+  },
+  "trackSos": "SOS",
+  "@trackSos": {
+    "description": "Emergency button."
+  },
+  "trackKeepRiding": "Keep riding",
+  "trackAllDriversVerified": "All drivers verified",
+  "trackOneOffer": "1 offer — choose a driver",
+  "trackNOffers": "{n} offers — choose a driver",
+  "@trackNOffers": {
+    "description": "{n} is a number of offers, 2 or more.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "trackAcceptOneThatSuits": "Accept the one that suits you",
+  "trackNoOffersYet": "No offers yet",
+  "trackRaiseAndSearch": "Raise your fare and search again",
+  "trackFareMaxed": "Your fare of {fare} is as high as it can go. Drivers nearby can still take it.",
+  "@trackFareMaxed": {
+    "description": "{fare} is a fare, e.g. RM 12.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "trackNoAnswerAtFare": "No driver has answered at {fare} yet. A higher fare often gets one sooner.",
+  "@trackNoAnswerAtFare": {
+    "description": "{fare} is a fare, e.g. RM 12.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRaiseTo": "Raise to {fare}",
+  "@trackRaiseTo": {
+    "description": "Button: raise the fare to this amount. {fare} is a fare, e.g. RM 13.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "trackKeepWaiting": "Keep waiting",
+  "trackLower": "Lower",
+  "@trackLower": {
+    "description": "Button tooltip: lower the fare."
+  },
+  "trackRaise": "Raise",
+  "@trackRaise": {
+    "description": "Button tooltip: raise the fare."
+  },
+  "trackAccept": "Accept",
+  "@trackAccept": {
+    "description": "Button: accept a driver's offer."
+  },
+  "trackAcceptOffer": "Accept {price}",
+  "@trackAcceptOffer": {
+    "description": "Screen reader label: accept the offer. {price} is a fare, e.g. RM11.00.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "trackAcceptOfferFrom": "Accept {price} from {name}",
+  "@trackAcceptOfferFrom": {
+    "description": "Screen reader label: accept the offer. {price} is a fare, {name} the driver.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackOneSecondLeft": ", 1 second left",
+  "@trackOneSecondLeft": {
+    "description": "Added after \"Accept RM11.00 from …\" for the screen reader."
+  },
+  "trackSecondsLeft": ", {n} seconds left",
+  "@trackSecondsLeft": {
+    "description": "Added after \"Accept RM11.00 from …\" for the screen reader. {n} is 0 or 2 or more.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "trackEtaMin": "{n} min",
+  "@trackEtaMin": {
+    "description": "How many minutes away the driver is.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "trackYourFare": "Your fare",
+  "@trackYourFare": {
+    "description": "Badge: this offer is the fare the rider asked for."
+  },
+  "trackADriver": "A driver",
+  "@trackADriver": {
+    "description": "Stands in for a driver's name."
+  },
+  "trackLowest": "Lowest",
+  "@trackLowest": {
+    "description": "Badge: the cheapest offer."
+  },
+  "trackChooseDriver": "Choose a driver",
+  "trackWhyCancel": "Why do you want to cancel?",
+  "trackClose": "Close",
+  "@trackClose": {
+    "description": "Button tooltip."
+  },
+  "trackSkip": "Skip",
+  "@trackSkip": {
+    "description": "Button: skip giving a reason."
+  },
+  "trackBack": "Back",
+  "@trackBack": {
+    "description": "Button tooltip."
+  },
+  "trackCancelYourRequest": "Cancel your request?",
+  "trackKeepSearching": "Keep searching",
+  "tripChatKeepUnder": "Keep it under {max} characters.",
+  "@tripChatKeepUnder": {
+    "description": "Ride chat: the message is too long. {max} is the most characters allowed.",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "tripChatQueuedOffline": "No connection. It will be sent when you are back online.",
+  "tripChatNoLocation": "Couldn't get your location. Check that location is on.",
+  "tripChatCameraBlocked": "Couldn't open the camera. Check that GET.ride may use it in Settings.",
+  "tripChatPhotosBlocked": "Couldn't open your photos. Check that GET.ride may use them in Settings.",
+  "tripChatYourDriver": "Your driver",
+  "@tripChatYourDriver": {
+    "description": "Ride chat and call: who the rider talks to."
+  },
+  "tripChatYourPassenger": "Your passenger",
+  "@tripChatYourPassenger": {
+    "description": "Ride chat: who the driver talks to."
+  },
+  "tripChatTitle": "Chat",
+  "@tripChatTitle": {
+    "description": "Ride chat screen title (noun)."
+  },
+  "tripChatNotYourRide": "Not your ride",
+  "tripChatNotYourRideBody": "Only the passenger and the driver of this ride can chat here.",
+  "tripChatYourDriverC2c": "Your driver · City to City",
+  "@tripChatYourDriverC2c": {
+    "description": "Chat subtitle on a City to City (long-distance) trip."
+  },
+  "tripChatYourPassengerC2c": "Your passenger · City to City",
+  "@tripChatYourPassengerC2c": {
+    "description": "Chat subtitle on a City to City (long-distance) trip."
+  },
+  "tripCallPeer": "Call {name}",
+  "@tripCallPeer": {
+    "description": "Button label: call this person. {name} is their name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripChatNotYourTrip": "Not your trip",
+  "tripChatNotYourTripBody": "Only the rider and the driver of this trip can chat here.",
+  "tripChatC2cEnded": "This trip has ended. The chat is read-only.",
+  "tripChatC2cCancelled": "This trip was cancelled. The chat is read-only.",
+  "tripChatC2cOpensOnBooking": "The chat opens once a driver is booked.",
+  "tripChatNoMessages": "No messages yet",
+  "tripChatEmptyRider": "Message your driver about the pickup.",
+  "tripChatEmptyPartner": "Message your passenger about the pickup.",
+  "tripChatQuickHint": "Sends this message",
+  "@tripChatQuickHint": {
+    "description": "Screen reader hint on a quick-reply button."
+  },
+  "tripChatShareLocation": "Share my location",
+  "tripChatSendPhoto": "Send a photo",
+  "tripChatTypeMessage": "Type a message",
+  "tripChatSend": "Send",
+  "@tripChatSend": {
+    "description": "Button: send the chat message."
+  },
+  "tripChatRecordVoice": "Record a voice note",
+  "tripChatOpensOnAccept": "The chat opens once a driver accepts the ride.",
+  "tripChatRideEnded": "This ride has ended. The chat is read-only.",
+  "tripChatRideCancelled": "This ride was cancelled. The chat is read-only.",
+  "tripChatRideOver": "This ride is over. The chat is read-only.",
+  "tripChatMyLocation": "My location",
+  "tripChatSharedLocation": "Shared location",
+  "tripChatTapOpenMaps": "Tap to open in maps",
+  "tripChatDeliveredBluetooth": "Delivered by Bluetooth",
+  "tripChatWaitingNetwork": "Waiting for network",
+  "tripChatArrivedBluetooth": "Arrived by Bluetooth",
+  "tripCallFromOtherDevice": "Calling from another device",
+  "tripCallAnsweredElsewhere": "Answered on another device",
+  "tripCallUnavailable": "This call is no longer available.",
+  "tripCallConnectFailed": "Couldn't connect the call. Please try again.",
+  "tripCallConnecting": "Connecting…",
+  "tripCallTitle": "Call",
+  "@tripCallTitle": {
+    "description": "Call screen heading while the name is not known yet (noun)."
+  },
+  "tripClose": "Close",
+  "@tripClose": {
+    "description": "Button: close this screen."
+  },
+  "tripCallDecline": "Decline",
+  "@tripCallDecline": {
+    "description": "Button: decline the incoming call."
+  },
+  "tripCallAccept": "Accept",
+  "@tripCallAccept": {
+    "description": "Button: answer the incoming call."
+  },
+  "tripCallUnmute": "Unmute",
+  "@tripCallUnmute": {
+    "description": "Call button: turn the microphone back on."
+  },
+  "tripCallMute": "Mute",
+  "@tripCallMute": {
+    "description": "Call button: turn the microphone off."
+  },
+  "tripCallEnd": "End",
+  "@tripCallEnd": {
+    "description": "Call button: hang up."
+  },
+  "tripCallSpeaker": "Speaker",
+  "@tripCallSpeaker": {
+    "description": "Call button: loudspeaker on/off."
+  },
+  "tripCallBookerInApp": "Call the booker in the app",
+  "tripCallInApp": "Call in the app",
+  "tripCallMoreWays": "More ways to call",
+  "@tripCallMoreWays": {
+    "description": "Screen reader hint for a long press on the Call button."
+  },
+  "tripCallButton": "Call",
+  "@tripCallButton": {
+    "description": "Button: call the other person (verb)."
+  },
+  "tripCallUsesData": "Uses mobile data or Wi-Fi",
+  "tripCallPhoneCall": "Phone call",
+  "@tripCallPhoneCall": {
+    "description": "An ordinary phone call (not in the app)."
+  },
+  "tripCallPassenger": "Passenger",
+  "@tripCallPassenger": {
+    "description": "A person riding in the car."
+  },
+  "tripCallDriver": "Driver",
+  "@tripCallDriver": {
+    "description": "The person driving the car."
+  },
+  "tripReceiptTitle": "Trip receipt",
+  "tripReceiptNotFound": "Trip not found",
+  "tripSummaryPaused": "Paused while you read. Tap Close when done.",
+  "tripSummaryClosingIn": "Closing in {seconds} s. Touch to pause.",
+  "@tripSummaryClosingIn": {
+    "description": "The summary closes by itself; {seconds} is the number of seconds left.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSummaryTitle": "Trip summary",
+  "tripReceiptIdCopied": "Booking ID copied",
+  "tripReceiptBookingId": "Booking ID",
+  "tripReceiptCopyId": "Copy booking ID",
+  "tripReceiptNoCharge": "No charge",
+  "tripReceiptPickedUp": "Picked up {time}",
+  "@tripReceiptPickedUp": {
+    "description": "{time} is a clock time, e.g. 8:02 PM.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tripReceiptDroppedOff": "Dropped off {time}",
+  "@tripReceiptDroppedOff": {
+    "description": "{time} is a clock time, e.g. 8:20 PM.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tripReceiptNotChargedYet": "Not charged yet",
+  "@tripReceiptNotChargedYet": {
+    "description": "Driver's receipt: the commission has not been taken yet."
+  },
+  "tripReceiptPlatformFees": "Platform fees",
+  "tripReceiptStandFee": "Stand fee",
+  "@tripReceiptStandFee": {
+    "description": "Fee for picking up at a taxi stand."
+  },
+  "tripReceiptYouEarn": "You earn",
+  "@tripReceiptYouEarn": {
+    "description": "Driver's receipt: their earnings for the trip."
+  },
+  "tripReceiptPrint": "Print",
+  "@tripReceiptPrint": {
+    "description": "Button: print the receipt."
+  },
+  "tripReceiptShareTitle": "Receipt {bookingNo}",
+  "@tripReceiptShareTitle": {
+    "description": "{bookingNo} is the booking number.",
+    "placeholders": {
+      "bookingNo": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetyBlocked": "{driver} is blocked.",
+  "@tripSafetyBlocked": {
+    "description": "{driver} is the driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetyUnblocked": "{driver} is unblocked.",
+  "@tripSafetyUnblocked": {
+    "description": "{driver} is the driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetySomethingWrong": "Something wrong?",
+  "tripSafetyReported": "Reported",
+  "@tripSafetyReported": {
+    "description": "This trip has been reported (a problem report was sent)."
+  },
+  "tripSafetyReportedTicket": "Reported: ticket #{number}",
+  "@tripSafetyReportedTicket": {
+    "description": "{number} is the support ticket number.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetyReportedCategory": "{reported} ({category})",
+  "@tripSafetyReportedCategory": {
+    "description": "{reported} is \"Reported\" or \"Reported: ticket #12\"; {category} is the problem picked.",
+    "placeholders": {
+      "reported": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetyReportProblem": "Report a problem with this trip",
+  "tripSafetyUnblock": "Unblock {driver}",
+  "@tripSafetyUnblock": {
+    "description": "{driver} is the driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetyBlockDriver": "Block this driver",
+  "tripSafetyHideClaim": "Hide claim details",
+  "@tripSafetyHideClaim": {
+    "description": "Insurance cover: hide how to make a claim."
+  },
+  "tripSafetyHowToClaim": "How to claim",
+  "@tripSafetyHowToClaim": {
+    "description": "Insurance cover: how to make a claim."
+  },
+  "tripSafetyTerms": "Terms: {url}",
+  "@tripSafetyTerms": {
+    "description": "{url} is a web address of the cover terms.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetyWhatHappened": "What happened?",
+  "tripSafetyReportIncludes": "The trip, route, fare and driver go with your report.",
+  "tripSafetyTellUsMore": "Tell us more (optional)",
+  "tripSafetyPhoto": "Photo",
+  "@tripSafetyPhoto": {
+    "description": "Button: add a photo to the report."
+  },
+  "tripSafetyPhotoAdded": "Photo added",
+  "tripSafetyStopRecording": "Stop {elapsed} s of {max} s",
+  "@tripSafetyStopRecording": {
+    "description": "Button while recording a voice note: {elapsed} seconds recorded of at most {max} seconds.",
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetyVoiceNote": "Voice note",
+  "@tripSafetyVoiceNote": {
+    "description": "Button: add a voice note to the report."
+  },
+  "tripSafetyVoiceNoteAdded": "Voice note added",
+  "tripSafetyAlsoBlock": "Also block {driver}",
+  "@tripSafetyAlsoBlock": {
+    "description": "{driver} is the driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetySendReport": "Send report",
+  "tripSafetyBlockTitle": "Block {driver}?",
+  "@tripSafetyBlockTitle": {
+    "description": "{driver} is the driver's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "tripSafetyBlock": "Block",
+  "@tripSafetyBlock": {
+    "description": "Button: block this driver."
+  },
+  "tripSafetyCancel": "Cancel",
+  "@tripSafetyCancel": {
+    "description": "Button: close the sheet without blocking."
+  },
+  "tripSafetyLicensedDrivers": "Licensed drivers",
+  "tripSafetyCoveredTrips": "You are covered on your trips",
+  "@tripSafetyCoveredTrips": {
+    "description": "Insurance cover on every trip."
+  },
+  "tripSafetyPermitOnReceipt": "Your driver's permit and its expiry are on each trip's receipt.",
+  "tripScheduledUpcomingRide": "Upcoming ride · {when}",
+  "@tripScheduledUpcomingRide": {
+    "description": "{when} is the pickup day and time, e.g. Tue 14 Oct, 6:30 PM.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledMore": "+{count} more",
+  "@tripScheduledMore": {
+    "description": "{count} more scheduled rides.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledTitle": "Scheduled rides",
+  "tripScheduledEmpty": "No scheduled rides",
+  "tripScheduledEmptyBody": "On the booking screen, tap Later to book a ride ahead.",
+  "@tripScheduledEmptyBody": {
+    "description": "\"Later\" is the name of the booking screen button."
+  },
+  "tripScheduledUpcoming": "Upcoming",
+  "@tripScheduledUpcoming": {
+    "description": "Heading: rides still to come."
+  },
+  "tripScheduledPast": "Past",
+  "@tripScheduledPast": {
+    "description": "Heading: rides that have happened."
+  },
+  "tripScheduledCancelTitle": "Cancel this ride?",
+  "tripScheduledLateFee": "It is less than {minutes} minutes to pickup, so a {fee} late cancellation fee applies. It comes out of your GET wallet, or is added to your next ride.",
+  "@tripScheduledLateFee": {
+    "description": "{minutes} is a number of minutes; {fee} is an amount with currency, e.g. RM 5.00.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledCancelFree": "You can cancel free of charge.",
+  "tripScheduledKeepRide": "Keep ride",
+  "@tripScheduledKeepRide": {
+    "description": "Button: do not cancel the ride."
+  },
+  "tripScheduledCancelAndPay": "Cancel and pay {fee}",
+  "@tripScheduledCancelAndPay": {
+    "description": "{fee} is an amount with currency, e.g. RM 5.00.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledCancelRide": "Cancel ride",
+  "@tripScheduledCancelRide": {
+    "description": "Button: cancel the scheduled ride."
+  },
+  "tripScheduledCancelledCharged": "Ride cancelled. {fee} was taken from your GET wallet.",
+  "@tripScheduledCancelledCharged": {
+    "description": "{fee} is an amount with currency, e.g. RM 5.00.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledCancelledDue": "Ride cancelled. The late fee will be added to your next ride.",
+  "tripScheduledCancelled": "Ride cancelled.",
+  "tripScheduledChooseDriver": "Choose a driver",
+  "tripScheduledChooseDriverBody": "Enter your driver's My Ride code or scan their GET.me QR. They're asked to accept; until then any driver can still take your ride.",
+  "@tripScheduledChooseDriverBody": {
+    "description": "\"My Ride\" and \"GET.me\" are product names."
+  },
+  "tripScheduledAskDriver": "Ask driver",
+  "@tripScheduledAskDriver": {
+    "description": "Button: send the request to the driver."
+  },
+  "tripScheduledSent": "Sent. We'll tell you when the driver answers.",
+  "tripScheduledPickup": "Pickup",
+  "@tripScheduledPickup": {
+    "description": "Placeholder when the pickup address is missing."
+  },
+  "tripScheduledNoDropOff": "No drop-off set",
+  "tripScheduledDestination": "Destination",
+  "@tripScheduledDestination": {
+    "description": "Placeholder when the drop-off address is missing."
+  },
+  "tripScheduledFor": "For {name} · {phone}",
+  "@tripScheduledFor": {
+    "description": "Ride booked for someone else: {name} and {phone} are theirs.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledSchedulingFee": "Includes {fee} scheduling fee",
+  "@tripScheduledSchedulingFee": {
+    "description": "{fee} is an amount with currency.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledPlaceFee": "Includes {amount} {label}",
+  "@tripScheduledPlaceFee": {
+    "description": "{amount} is an amount with currency; {label} is the name of the fee (e.g. airport fee).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledPromo": "Promo {code} · about −{amount} off the fare",
+  "@tripScheduledPromo": {
+    "description": "{code} is the promo code; {amount} is an amount with currency.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tripScheduledWithdraw": "Withdraw request",
+  "@tripScheduledWithdraw": {
+    "description": "Button: take back the request to a driver."
+  },
+  "tripScheduledRunDemo": "Run it now (demo)",
+  "tripScheduledTrack": "Track ride",
+  "@tripScheduledTrack": {
+    "description": "Button: follow the ride on the map."
+  },
+  "tripScheduledCancel": "Cancel",
+  "@tripScheduledCancel": {
+    "description": "Button: cancel this scheduled ride."
+  },
+  "placesFrom": "From",
+  "@placesFrom": {
+    "description": "Route sheet: the trip's start (field caption)."
+  },
+  "placesTo": "To",
+  "@placesTo": {
+    "description": "Route sheet: the trip's end (field caption)."
+  },
+  "placesAddress": "Address",
+  "@placesAddress": {
+    "description": "Place search field caption when searching an address."
+  },
+  "placesClear": "Clear",
+  "@placesClear": {
+    "description": "Tooltip: clear the typed text."
+  },
+  "placesChooseOnMap": "Choose on map",
+  "@placesChooseOnMap": {
+    "description": "Pick the place by dropping a pin on the map."
+  },
+  "placesChooseAGate": "Choose a gate",
+  "@placesChooseAGate": {
+    "description": "A place with several gates/entrances: pick one."
+  },
+  "placesOneGateChooseAGate": "1 gate · Choose a gate",
+  "@placesOneGateChooseAGate": {
+    "description": "A place with one gate/entrance."
+  },
+  "placesGatesChooseAGate": "{count} gates · Choose a gate",
+  "@placesGatesChooseAGate": {
+    "description": "A place with several gates/entrances. {count} is the number of gates (2 or more).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "placesOneMoreResultInside": "+ 1 more result inside {place}",
+  "@placesOneMoreResultInside": {
+    "description": "Search results grouped into an area. {place} is the area's name (an airport, a mall).",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placesMoreResultsInside": "+ {count} more results inside {place}",
+  "@placesMoreResultsInside": {
+    "description": "Search results grouped into an area. {count} is the number (2 or more), {place} the area's name.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placesSavePlace": "Save place",
+  "@placesSavePlace": {
+    "description": "Button: save this place to the rider's saved places."
+  },
+  "placesSaved": "Saved",
+  "@placesSaved": {
+    "description": "Tooltip: this place is already saved."
+  },
+  "placesNotFound": "Couldn't find that place. Try another.",
+  "placesSignInToSave": "Sign in to save your places",
+  "placesAddressConfirmed": "Address confirmed by Google: {address}",
+  "@placesAddressConfirmed": {
+    "description": "{address} is the street address Google confirmed.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "placesSavedTitle": "Saved: {name}",
+  "@placesSavedTitle": {
+    "description": "A saved place among search results. {name} is the saved place's name (Home, Work, ...).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesRecentName": "Recent: {name}",
+  "@placesRecentName": {
+    "description": "A recently used place among search results. {name} is the place's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAddresses": "Addresses",
+  "@placesAddresses": {
+    "description": "Heading over street-address search results."
+  },
+  "placesClose": "Close",
+  "@placesClose": {
+    "description": "Tooltip/button: close this screen."
+  },
+  "placesCurrentLocation": "Current location",
+  "@placesCurrentLocation": {
+    "description": "The rider's position right now."
+  },
+  "placesRecent": "Recent",
+  "@placesRecent": {
+    "description": "Heading over recently used places."
+  },
+  "placesEdit": "Edit",
+  "@placesEdit": {
+    "description": "Tooltip: edit this saved place."
+  },
+  "placesAddHome": "Add Home",
+  "@placesAddHome": {
+    "description": "Saved places: add the rider's home address."
+  },
+  "placesAddWork": "Add Work",
+  "@placesAddWork": {
+    "description": "Saved places: add the rider's work address."
+  },
+  "placesAnotherPlace": "Another place",
+  "@placesAnotherPlace": {
+    "description": "Saved places: add any other place."
+  },
+  "placesTabSearchResults": "Search Results",
+  "@placesTabSearchResults": {
+    "description": "Tab: places found for what was typed."
+  },
+  "placesTabSuggested": "Suggested",
+  "@placesTabSuggested": {
+    "description": "Tab: suggested places."
+  },
+  "placesTabSaved": "Saved",
+  "@placesTabSaved": {
+    "description": "Tab: the rider's saved places."
+  },
+  "placesHomeAddress": "Home address",
+  "@placesHomeAddress": {
+    "description": "Title: search for the rider's home address."
+  },
+  "placesWorkAddress": "Work address",
+  "@placesWorkAddress": {
+    "description": "Title: search for the rider's work address."
+  },
+  "placesEnterAddress": "Enter address",
+  "@placesEnterAddress": {
+    "description": "Title: search for an address to save."
+  },
+  "placesEditingPlace": "Editing {place}",
+  "@placesEditingPlace": {
+    "description": "Title of the edit-a-saved-place form. {place} is the place's name (Home, Work or the rider's own name for it).",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAddPlace": "Add {place}",
+  "@placesAddPlace": {
+    "description": "Title of the save-a-place form. {place} is Home or Work.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placesCouldNotSave": "Could not save the place. {error}",
+  "@placesCouldNotSave": {
+    "description": "{error} is the reason, from the server.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "placesCouldNotDelete": "Could not delete the place. {error}",
+  "@placesCouldNotDelete": {
+    "description": "{error} is the reason, from the server.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "placesDeleteConfirm": "Delete {place}?",
+  "@placesDeleteConfirm": {
+    "description": "Confirm deleting a saved place. {place} is its name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placesCancel": "Cancel",
+  "placesDelete": "Delete",
+  "@placesDelete": {
+    "description": "Button: delete (confirm)."
+  },
+  "placesName": "Name",
+  "@placesName": {
+    "description": "Field: the saved place's name."
+  },
+  "placesEntrance": "Entrance",
+  "@placesEntrance": {
+    "description": "Field: where at the place to be picked up (a gate, a lobby)."
+  },
+  "placesDeletePlace": "Delete place",
+  "placesSave": "Save",
+  "@placesSave": {
+    "description": "Button: save the place."
+  },
+  "placesBack": "Back",
+  "@placesBack": {
+    "description": "Tooltip/button: go back."
+  },
+  "placesAnyGate": "Any gate",
+  "@placesAnyGate": {
+    "description": "Gate picker: no particular gate/entrance, any will do."
+  },
+  "placesNoGatesYet": "No gates listed here yet.",
+  "placesDone": "Done",
+  "@placesDone": {
+    "description": "Button: finish choosing."
+  },
+  "placesGateLetter": "Gate {letter}",
+  "@placesGateLetter": {
+    "description": "Screen-reader label of a gate on the map. {letter} is the gate's letter (A, B, ...).",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "placesPickupPoint": "Pickup point",
+  "@placesPickupPoint": {
+    "description": "Over the chosen gate's name on the map: where the driver picks the rider up."
+  },
+  "placesAirportPickupQuestion": "Where should the driver pick you up?",
+  "@placesAirportPickupQuestion": {
+    "description": "Airport: choose the door to be picked up at."
+  },
+  "placesAirportDropQuestion": "Which door are you going to?",
+  "@placesAirportDropQuestion": {
+    "description": "Airport: choose the door to be dropped off at."
+  },
+  "placesAirportNamePickup": "{airport} · pickup",
+  "@placesAirportNamePickup": {
+    "description": "{airport} is the airport's name; this sheet is for the pickup.",
+    "placeholders": {
+      "airport": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAirportNameDropOff": "{airport} · drop-off",
+  "@placesAirportNameDropOff": {
+    "description": "{airport} is the airport's name; this sheet is for the drop-off.",
+    "placeholders": {
+      "airport": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAirportFee": "Airport fee",
+  "placesAddedToFare": "Added to your fare",
+  "@placesAddedToFare": {
+    "description": "Under the airport fee: it is added to the fare."
+  },
+  "placesConfirmPickup": "Confirm pickup",
+  "@placesConfirmPickup": {
+    "description": "Button: confirm the pickup door."
+  },
+  "placesConfirmDropOff": "Confirm drop-off",
+  "@placesConfirmDropOff": {
+    "description": "Button: confirm the drop-off door."
+  },
+  "placesNoStepsYet": "No steps yet.",
+  "@placesNoStepsYet": {
+    "description": "A door's walking guide has no steps."
+  },
+  "placesPickupDoors": "Pickup doors",
+  "@placesPickupDoors": {
+    "description": "Back from a door's walking guide to the list of pickup doors."
+  },
+  "placesStepOf": "Step {step} of {total}",
+  "@placesStepOf": {
+    "description": "Walking guide progress. {step} is this step's number, {total} the number of steps.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "placesNoPhoto": "No photo",
+  "placesNoTextYet": "(no text yet)",
+  "@placesNoTextYet": {
+    "description": "A guide step without words."
+  },
+  "placesPickUpHere": "Pick up here",
+  "@placesPickUpHere": {
+    "description": "Button on the guide's last step: be picked up at this door."
+  },
+  "placesNext": "Next",
+  "@placesNext": {
+    "description": "Button: next step."
+  },
+  "placesIdUnderReviewBook": "Our team is checking your ID. We'll let you know as soon as it's approved, and then you can book.",
+  "placesIdUnderReviewTitle": "Your ID is being reviewed",
+  "placesIdVerifiedBook": "Identity verified. You can book now.",
+  "placesIdPendingBook": "Thanks — your ID is being reviewed. You can book once it is approved, usually shortly.",
+  "placesIdVerifiedContinue": "Identity verified. You can continue.",
+  "placesIdPendingContinue": "Thanks — your ID is being reviewed. You can continue once it is approved, usually shortly.",
+  "placesIdCouldNotVerify": "We couldn't verify your ID. Please try again.",
+  "placesCheckingId": "Checking your ID…",
+  "placesScanNationalId": "Scan your National ID",
+  "@placesScanNationalId": {
+    "description": "ID check step: photograph the national identity card."
+  },
+  "placesScanPassport": "Scan your Passport",
+  "@placesScanPassport": {
+    "description": "ID check step: photograph the passport."
+  },
+  "placesScanLicence": "Scan your driving licence",
+  "@placesScanLicence": {
+    "description": "ID check step: photograph the driving licence."
+  },
+  "placesScanAnyId": "Scan your National ID, passport or driving licence",
+  "@placesScanAnyId": {
+    "description": "ID check step: photograph one of these IDs."
+  },
+  "placesVerifyIdToBook": "Verify your ID to book",
+  "placesVerifyIdWhy": "We need to confirm who you are before this booking. It takes a minute, once.",
+  "placesTakeSelfie": "Take a quick selfie, matched to your ID",
+  "placesCaptureLive": "Capture both live with the camera.",
+  "@placesCaptureLive": {
+    "description": "Both the ID and the selfie must be taken with the camera now, not picked from photos."
+  },
+  "placesNotNow": "Not now",
+  "placesVerify": "Verify",
+  "@placesVerify": {
+    "description": "Button: start the ID check."
+  },
+  "placesDemoMark": "DEMO",
+  "@placesDemoMark": {
+    "description": "A small badge on demo (pretend) trips and drivers, so they aren't mistaken for real ones."
+  },
+  "placesDemoDriverOnTheWay": "Driver is on the way",
+  "@placesDemoDriverOnTheWay": {
+    "description": "Demo trip: the driver is coming to the pickup."
+  },
+  "placesDemoDriverArrived": "Driver has arrived",
+  "@placesDemoDriverArrived": {
+    "description": "Demo trip: the driver is at the pickup."
+  },
+  "placesDemoOnTheWay": "On the way",
+  "@placesDemoOnTheWay": {
+    "description": "Demo trip: riding to the destination."
+  },
+  "placesSosEmergency": "SOS · Emergency",
+  "placesChat": "Chat",
+  "@placesChat": {
+    "description": "Button: message the driver."
+  },
+  "placesCourier": "Courier",
+  "@placesCourier": {
+    "description": "Who is being called: the courier (delivery person)."
+  },
+  "placesDriver": "Driver",
+  "@placesDriver": {
+    "description": "Who is being called: the driver."
+  },
+  "placesCall": "Call",
+  "@placesCall": {
+    "description": "Button: phone the driver."
+  },
+  "placesDemoTripNote": "This is a demo trip: no driver is coming and nothing is charged.",
+  "placesDemoRoute": "{pickup} to {drop}",
+  "@placesDemoRoute": {
+    "description": "A trip's route. {pickup} and {drop} are place names.",
+    "placeholders": {
+      "pickup": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAssistTitle": "What help do you need?",
+  "@placesAssistTitle": {
+    "description": "Ride option: the rider asks the driver for assistance (wheelchair, help with bags, ...)."
+  },
+  "placesAssistIntro": "Pick all that apply. Drivers see them before they accept.",
+  "placesAssistSearch": "Search help",
+  "@placesAssistSearch": {
+    "description": "Search box hint: search the kinds of assistance."
+  },
+  "placesAssistPickedBefore": "Picked before",
+  "@placesAssistPickedBefore": {
+    "description": "Heading: assistance the rider picked earlier that is no longer offered."
+  },
+  "placesAssistNoteLabel": "Anything else the driver should know",
+  "placesAssistNoteHelper": "Only the driver who takes your ride sees this.",
+  "placesAssistFlag": "Rider needs assistance",
+  "@placesAssistFlag": {
+    "description": "Shown to the driver: the rider asked for help."
+  },
+  "placesAssistNoteAfterAccept": "Any note from the rider shows once you accept.",
+  "@placesAssistNoteAfterAccept": {
+    "description": "Shown to the driver before accepting the ride."
+  },
+  "placesFareIncludes": "Fare includes {charges}",
+  "@placesFareIncludes": {
+    "description": "{charges} lists the option charges, e.g. \"Pet charge RM10 · Assistance charge RM5\".",
+    "placeholders": {
+      "charges": {
+        "type": "String"
+      }
+    }
+  },
+  "placesPetCameraFailed": "Couldn't open the camera. Check that GET.ride may use it in Settings.",
+  "placesPetPhotosFailed": "Couldn't open your photos. Check that GET.ride may use them in Settings.",
+  "placesPetTitle": "Your pets",
+  "@placesPetTitle": {
+    "description": "Ride option: the pets riding along."
+  },
+  "placesPetIntroPhoto": "Pick every type riding along, then a size and a photo for each pet.",
+  "placesPetIntro": "Pick every type riding along, then a size for each pet.",
+  "placesPetTypes": "Pet types",
+  "@placesPetTypes": {
+    "description": "Heading over the kinds of pet (Cat, Dog, ...)."
+  },
+  "placesPetSearch": "Search pets",
+  "@placesPetSearch": {
+    "description": "Search box hint: search the kinds of pet."
+  },
+  "placesPetUploading": "Uploading photos…",
+  "placesPetOneLess": "One less",
+  "@placesPetOneLess": {
+    "description": "Tooltip: one pet fewer of this type."
+  },
+  "placesPetOneMore": "One more",
+  "@placesPetOneMore": {
+    "description": "Tooltip: one more pet of this type."
+  },
+  "placesPetSize": "{pet} {number} size",
+  "@placesPetSize": {
+    "description": "Label over a pet's size choices. {pet} is the pet type (Cat, Dog), {number} which one (1, 2, ...): \"Cat 2 size\".",
+    "placeholders": {
+      "pet": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "placesPetAddPhotoShort": "+ Photo",
+  "@placesPetAddPhotoShort": {
+    "description": "Small button: add a photo of the pet."
+  },
+  "placesPetAddPhoto": "Add a photo of {pet} {number}",
+  "@placesPetAddPhoto": {
+    "description": "Screen-reader label. {pet} is the pet type, {number} which one: \"Add a photo of Cat 2\".",
+    "placeholders": {
+      "pet": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "placesPetChangePhoto": "Change the photo of {pet} {number}",
+  "@placesPetChangePhoto": {
+    "description": "Screen-reader label. {pet} is the pet type, {number} which one.",
+    "placeholders": {
+      "pet": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "placesPetPhotosAfterAccept": "Photos show once you accept.",
+  "@placesPetPhotosAfterAccept": {
+    "description": "Shown to the driver before accepting: the pet photos appear after."
+  },
+  "walletC2cYouOwe": "City to City: you owe {amount}",
+  "@walletC2cYouOwe": {
+    "description": "Wallet card heading; {amount} is a money amount like RM 12.00. \"City to City\" is a service name.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletC2cRiderFee": "{fee} cancel fee, {ref}: cancelled late when your GET wallet was short.",
+  "@walletC2cRiderFee": {
+    "description": "A City to City cancel fee the rider owes. {fee} is a money amount, {ref} the booking reference.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "walletC2cRiderFeeRoute": "{fee} cancel fee, {ref} ({route}): cancelled late when your GET wallet was short.",
+  "@walletC2cRiderFeeRoute": {
+    "description": "As walletC2cRiderFee, with {route} the trip route (e.g. KL – Penang).",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "ref": {
+        "type": "String"
+      },
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "walletC2cDriverLeft": "{owed} left of the {fee} fee for giving up {ref}.",
+  "@walletC2cDriverLeft": {
+    "description": "A driver's City to City give-up fee still owed. {owed} and {fee} are money amounts, {ref} the booking reference.",
+    "placeholders": {
+      "owed": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      },
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "walletC2cGiveUpNote": "A give-up fee comes from your next earnings first.",
+  "walletC2cPaid": "Paid {amount} from your GET wallet.",
+  "@walletC2cPaid": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPayNow": "Pay now",
+  "@walletPayNow": {
+    "description": "Button: pay the amount owed now."
+  },
+  "walletIncomingCoin": "Incoming GET.coin",
+  "@walletIncomingCoin": {
+    "description": "Title of the card when someone sends the user GET.coin."
+  },
+  "walletSomeone": "Someone",
+  "@walletSomeone": {
+    "description": "Used as {name} in walletWantsToSendYou when the sender has no name."
+  },
+  "walletWantsToSendYou": "{name} wants to send you",
+  "@walletWantsToSendYou": {
+    "description": "Followed on the next line by an amount of GET.coin. {name} is the sender.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCoinsArriveIfAccept": "Coins arrive only if you accept.",
+  "walletDecline": "Decline",
+  "@walletDecline": {
+    "description": "Button: refuse an incoming transfer."
+  },
+  "walletAccept": "Accept",
+  "@walletAccept": {
+    "description": "Button: accept an incoming transfer."
+  },
+  "walletOk": "OK",
+  "walletTitle": "Wallet",
+  "@walletTitle": {
+    "description": "Title of the Wallet page."
+  },
+  "walletNoWalletYet": "No wallet yet",
+  "walletNoWalletYetBody": "Your wallet is created with your first top-up or reward.",
+  "walletCoinsAmount": "{amount} coins",
+  "@walletCoinsAmount": {
+    "description": "A GET.coin balance; {amount} is a number like 12.50.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletScanPay": "Scan & Pay",
+  "@walletScanPay": {
+    "description": "Button and page title: scan a QR code to pay."
+  },
+  "walletReceive": "Receive",
+  "@walletReceive": {
+    "description": "Button and page title: show your code so others can pay you."
+  },
+  "walletCoinQr": "GET.coin QR",
+  "@walletCoinQr": {
+    "description": "Button and page title: your QR code for receiving GET.coin."
+  },
+  "walletTopUpTitle": "Top up GET.wallet",
+  "@walletTopUpTitle": {
+    "description": "Add money to GET.wallet."
+  },
+  "walletTopUpSubtitle": "Pay by card, online banking or e-wallet",
+  "walletCoinTradeTitle": "GET.coin: buy, sell, send",
+  "walletCoinTradeSubtitle": "Trade with GET.wallet or send coins to another account",
+  "walletPlusTitle": "GET.Plus membership",
+  "walletPlusSubtitle": "Ride discounts, priority matching and free cancels, paid monthly",
+  "walletRechargeCredit": "Recharge GET.credit",
+  "@walletRechargeCredit": {
+    "description": "Add money to GET.credit (a driver/partner balance) from GET.wallet."
+  },
+  "walletRechargeSubtitle": "Pays for in-app services and commissions. Recharge from GET.wallet.",
+  "walletRecentTransactions": "Recent transactions",
+  "walletSeeAll": "See all",
+  "walletNoTransactionsYet": "No transactions yet",
+  "walletCreditRecharged": "GET.credit recharged with {amount}.",
+  "@walletCreditRecharged": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletBalanceLine": "GET.wallet balance: {amount}",
+  "@walletBalanceLine": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletAmountRm": "Amount (RM)",
+  "@walletAmountRm": {
+    "description": "Field label; RM is the Malaysian ringgit, keep it."
+  },
+  "walletCancel": "Cancel",
+  "@walletCancel": {
+    "description": "Button: close the dialog without doing anything."
+  },
+  "walletRecharge": "Recharge",
+  "@walletRecharge": {
+    "description": "Button: confirm the GET.credit recharge."
+  },
+  "walletTopUpRange": "Enter an amount from {min} to {max}.",
+  "@walletTopUpRange": {
+    "description": "{min} and {max} are money amounts.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTopUpLoadFailed": "Top-up couldn't be loaded. Check your connection and try again.",
+  "walletTopUpUnavailable": "Top-up isn't available yet: no payment provider is set up. Contact support if you need funds added.",
+  "walletAmount": "Amount",
+  "@walletAmount": {
+    "description": "Field label: an amount of money."
+  },
+  "walletTopUpFromTo": "From {min} to {max}",
+  "@walletTopUpFromTo": {
+    "description": "Field help: the allowed range; {min} and {max} are money amounts.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTopUpTestMode": "Test mode: the provider takes test payments only, and nothing is added to your wallet.",
+  "walletContinueToPayment": "Continue to payment",
+  "walletPayWith": "Pay with {provider}",
+  "@walletPayWith": {
+    "description": "{provider} is the payment provider's name.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTopUpSecureNote": "You pay on the provider's secure page. GET.wallet is topped up once they confirm the payment.",
+  "walletTopUpPaidTest": "Test payment of {amount} received. Nothing was added to your wallet (test mode).",
+  "@walletTopUpPaidTest": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTopUpPaid": "{amount} added to GET.wallet.",
+  "@walletTopUpPaid": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTopUpWaiting": "Waiting for the provider to confirm {amount}…",
+  "@walletTopUpWaiting": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletReference": "Reference {reference}",
+  "@walletReference": {
+    "description": "A payment reference; {reference} is its code.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTopUpCancelled": "The payment was cancelled. Nothing was charged.",
+  "walletTopUpFailed": "The payment did not go through. Nothing was added to your wallet.",
+  "walletOpenPaymentAgain": "Open the payment page again",
+  "walletTryAgain": "Try again",
+  "walletDone": "Done",
+  "@walletDone": {
+    "description": "Button: close the sheet, finished."
+  },
+  "walletPlusJoinTitle": "Join GET.Plus?",
+  "walletPlusJoinBody": "{price} is taken from GET.wallet now, and again each month until you cancel. Cancel any time: GET.Plus stays until the end of the month you paid for.",
+  "@walletPlusJoinBody": {
+    "description": "{price} is the monthly price, a money amount.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "walletNotNow": "Not now",
+  "walletPayAmount": "Pay {amount}",
+  "@walletPayAmount": {
+    "description": "Button; {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusWelcome": "Welcome to GET.Plus",
+  "walletPlusPaid": "{amount} paid from GET.wallet. Your member prices show when you book.",
+  "@walletPlusPaid": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusCarriesOn": "GET.Plus carries on. It renews by itself each month.",
+  "walletTopUpFirst": "Top up first",
+  "@walletTopUpFirst": {
+    "description": "Title: GET.wallet is short, add money first."
+  },
+  "walletCouldntJoin": "Couldn't join",
+  "walletTopUp": "Top up",
+  "@walletTopUp": {
+    "description": "Button: add money to GET.wallet."
+  },
+  "walletPlusCancelTitle": "Cancel GET.Plus?",
+  "walletPlusEndsNow": "GET.Plus ends now. You can join again any time.",
+  "walletPlusKeepUntil": "You keep GET.Plus until {date}. Nothing more is taken from GET.wallet.",
+  "@walletPlusKeepUntil": {
+    "description": "{date} is a date like 5 Jan 2027.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletKeepIt": "Keep it",
+  "@walletKeepIt": {
+    "description": "Button: do not cancel the membership."
+  },
+  "walletPlusCancel": "Cancel GET.Plus",
+  "@walletPlusCancel": {
+    "description": "Button: stop the GET.Plus membership."
+  },
+  "walletPlusWillRenew": "GET.Plus will renew each month.",
+  "walletPlusMember": "You're a GET.Plus member",
+  "walletPlusCovered": "You're covered by GET.Plus",
+  "@walletPlusCovered": {
+    "description": "A family member's GET.Plus covers the user."
+  },
+  "walletPlusPriceLine": "{price} a month, paid from GET.wallet.",
+  "@walletPlusPriceLine": {
+    "description": "{price} is a money amount.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusNotOffered": "GET.Plus isn't offered where you are yet.",
+  "walletPlusDiscount": "{percent}% off your rides",
+  "@walletPlusDiscount": {
+    "description": "{percent} is a number like 10.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusUpTo": "Up to {amount} off a ride. Your driver still gets the full fare.",
+  "@walletPlusUpTo": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusDriverFullFare": "Your driver still gets the full fare.",
+  "walletPlusPriority": "Priority matching",
+  "walletPlusPriorityBody": "Your requests are shown to drivers first.",
+  "walletPlusFreeCancelsOne": "{count} free cancel a month",
+  "@walletPlusFreeCancelsOne": {
+    "description": "Used when {count} is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusFreeCancels": "{count} free cancels a month",
+  "@walletPlusFreeCancels": {
+    "description": "Used when {count} is not 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusFreeCancelsBody": "No late cancel fee while you have one left. A no-show still costs its fee.",
+  "walletPlusFamilyHint": "Your family plan covers GET.Plus here while {name} is a member.",
+  "@walletPlusFamilyHint": {
+    "description": "{name} is the family host's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPayAmountNow": "Pay {amount} now",
+  "@walletPayAmountNow": {
+    "description": "Button; {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusKeep": "Keep GET.Plus",
+  "@walletPlusKeep": {
+    "description": "Button: undo a cancel, keep renewing."
+  },
+  "walletPlusJoinFor": "Join for {price} a month",
+  "@walletPlusJoinFor": {
+    "description": "Button; {price} is a money amount.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusWalletLine": "GET.wallet: {amount}",
+  "@walletPlusWalletLine": {
+    "description": "The GET.wallet balance; {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletReceipts": "Receipts",
+  "walletPlusNoPayments": "No GET.Plus payments yet.",
+  "walletPlusReceiptJoined": "{receipt} · Joined",
+  "@walletPlusReceiptJoined": {
+    "description": "A GET.Plus receipt for joining; {receipt} is the receipt number.",
+    "placeholders": {
+      "receipt": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusReceiptRenewal": "{receipt} · Renewal",
+  "@walletPlusReceiptRenewal": {
+    "description": "A GET.Plus receipt for a monthly renewal; {receipt} is the receipt number.",
+    "placeholders": {
+      "receipt": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusReceiptPaid": "{start} to {end} · paid {paid}",
+  "@walletPlusReceiptPaid": {
+    "description": "The month a receipt covers and when it was paid; all three are dates.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "walletNotPaid": "Not paid",
+  "walletFamilyPlan": "Family plan",
+  "walletPlusFamilyLine": "{line}. You don't pay for GET.Plus while you are in the family.",
+  "@walletPlusFamilyLine": {
+    "description": "{line} says whose plan covers the user.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusFamilyNoCancels": "No free cancels left for the family this month.",
+  "walletPlusFamilyCancelsLeftOne": "{count} free cancel left for the family this month.",
+  "@walletPlusFamilyCancelsLeftOne": {
+    "description": "Used when {count} is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusFamilyCancelsLeft": "{count} free cancels left for the family this month.",
+  "@walletPlusFamilyCancelsLeft": {
+    "description": "Used when {count} is not 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusLineCancelled": "Cancelled: GET.Plus stays until {date}.",
+  "@walletPlusLineCancelled": {
+    "description": "{date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusLineRenews": "Renews on {date} for {price}.",
+  "@walletPlusLineRenews": {
+    "description": "{date} is a date, {price} a money amount.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusLineGrace": "We couldn't take this month's {price}. Top up GET.wallet by {date} to keep GET.Plus.",
+  "@walletPlusLineGrace": {
+    "description": "{price} is a money amount, {date} a date.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusLineEnded": "Your GET.Plus ended. Join again any time.",
+  "walletPlusLineExpired": "GET.Plus ended because GET.wallet was short. Join again any time.",
+  "walletPlusNoCancelsLeft": "No free cancels left this month.",
+  "walletPlusCancelsLeftOne": "{count} free cancel left this month.",
+  "@walletPlusCancelsLeftOne": {
+    "description": "Used when {count} is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPlusCancelsLeft": "{count} free cancels left this month.",
+  "@walletPlusCancelsLeft": {
+    "description": "Used when {count} is not 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "walletHistoryOlderFailed": "Couldn't load older months. Please try again.",
+  "walletHistoryNoOlder": "There are no older transactions.",
+  "walletChooseMonth": "Choose a month",
+  "walletHistoryTitle": "Transaction history",
+  "walletMonthLabel": "Month, {month}",
+  "@walletMonthLabel": {
+    "description": "Screen reader label; {month} is a month like \"December 2026\".",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "walletMonth": "Month",
+  "walletOlder": "Older…",
+  "@walletOlder": {
+    "description": "Menu entry: pick a month older than those listed."
+  },
+  "walletFilterWallet": "Wallet",
+  "@walletFilterWallet": {
+    "description": "Label before the chips that filter by wallet (GET.wallet, GET.coin, ...)."
+  },
+  "walletFilterType": "Type",
+  "@walletFilterType": {
+    "description": "Label before the chips that filter by kind of transaction."
+  },
+  "walletAll": "All",
+  "@walletAll": {
+    "description": "Filter chip: show every one."
+  },
+  "walletNoTransactions": "No transactions",
+  "walletHistoryNothingFor": "Nothing recorded for {month}.",
+  "@walletHistoryNothingFor": {
+    "description": "{month} is a month in lower case, like \"december 2026\" or \"this month\".",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "walletHistoryNoCategoryFor": "No {category} transactions for {month}.",
+  "@walletHistoryNoCategoryFor": {
+    "description": "{category} is a kind of transaction in lower case (ride, reward, ...); {month} a month in lower case.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "walletUndated": "Undated",
+  "@walletUndated": {
+    "description": "Heading for transactions with no date."
+  },
+  "walletEndOfHistory": "End of history",
+  "walletBonus": "BONUS",
+  "@walletBonus": {
+    "description": "Badge on a referral bonus transaction, in capitals."
+  },
+  "walletDetailCategory": "Category",
+  "walletDetailType": "Type",
+  "@walletDetailType": {
+    "description": "Transaction details: the kind of transaction."
+  },
+  "walletDetailDate": "Date",
+  "walletDetailPaymentMethod": "Payment method",
+  "walletDetailWallet": "Wallet",
+  "@walletDetailWallet": {
+    "description": "Transaction details: which wallet (GET.wallet, GET.coin, ...)."
+  },
+  "walletDetailBalanceAfter": "Balance after",
+  "walletDetailStatus": "Status",
+  "walletDetailCompleted": "Completed",
+  "@walletDetailCompleted": {
+    "description": "Status of a transaction that went through."
+  },
+  "walletDetailReference": "Reference",
+  "@walletDetailReference": {
+    "description": "Transaction details: its reference note."
+  },
+  "walletTransactionDetails": "Transaction details",
+  "walletTransactionId": "Transaction ID\n{id}",
+  "@walletTransactionId": {
+    "description": "{id} is the transaction's ID, shown on the second line.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCopyId": "Copy ID",
+  "walletCoinBuyTitle": "Buy GET.coin?",
+  "walletCoinSellTitle": "Sell GET.coin?",
+  "walletCoinBuyBody": "Buy {coins} for {amount} from GET.wallet at {rate}/GC.",
+  "@walletCoinBuyBody": {
+    "description": "{coins} is a GET.coin amount, {amount} money, {rate} the price of one GC (GET.coin).",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCoinSellBody": "Sell {coins} for {amount} into GET.wallet at {rate}/GC.",
+  "@walletCoinSellBody": {
+    "description": "{coins} is a GET.coin amount, {amount} money, {rate} the price of one GC (GET.coin).",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "walletBuy": "Buy",
+  "@walletBuy": {
+    "description": "Button/tab: buy GET.coin."
+  },
+  "walletSell": "Sell",
+  "@walletSell": {
+    "description": "Button/tab: sell GET.coin."
+  },
+  "walletCoinBought": "Bought {coins} for {amount}.",
+  "@walletCoinBought": {
+    "description": "{coins} is a GET.coin amount, {amount} money.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCoinSold": "Sold {coins} for {amount}.",
+  "@walletCoinSold": {
+    "description": "{coins} is a GET.coin amount, {amount} money.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWalletIdShort": "wallet {id}…",
+  "@walletWalletIdShort": {
+    "description": "Names a recipient by the start of their wallet ID, in lower case mid-sentence.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCoinSendTitle": "Send GET.coin?",
+  "walletCoinSendBody": "Ask {who} to accept {coins}. The coins only leave your wallet when they accept, and the request expires after 15 minutes.",
+  "@walletCoinSendBody": {
+    "description": "{who} is a phone number or wallet ID, {coins} a GET.coin amount.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "walletSendRequest": "Send request",
+  "walletSendTo": "Send to",
+  "@walletSendTo": {
+    "description": "Field label: who receives the GET.coin."
+  },
+  "walletSendToHint": "Phone number or wallet ID",
+  "walletSendToError": "Enter a phone number or wallet ID.",
+  "walletCodeAsksFor": "The code asks for {amount}",
+  "@walletCodeAsksFor": {
+    "description": "A scanned QR code asks for a fixed amount; {amount} is money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletThatIsCoins": "That is {coins} at the GET.coin rate.",
+  "@walletThatIsCoins": {
+    "description": "{coins} is a GET.coin amount.",
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "walletUse": "Use",
+  "@walletUse": {
+    "description": "Button: put this amount in the field."
+  },
+  "walletGcToSend": "GC to send",
+  "@walletGcToSend": {
+    "description": "Field label; GC is short for GET.coin, keep it."
+  },
+  "walletMax": "MAX",
+  "@walletMax": {
+    "description": "Chip: fill in the largest amount possible."
+  },
+  "walletNoteOptional": "Note (optional)",
+  "walletCoinSend": "Send GET.coin",
+  "walletCoinSendNote": "The recipient is asked to accept first. Nothing leaves your wallet until they do.",
+  "walletSend": "Send",
+  "@walletSend": {
+    "description": "Tab: send GET.coin to another account."
+  },
+  "walletGcToBuy": "GC to buy",
+  "@walletGcToBuy": {
+    "description": "Field label; GC is short for GET.coin, keep it."
+  },
+  "walletGcToSell": "GC to sell",
+  "@walletGcToSell": {
+    "description": "Field label; GC is short for GET.coin, keep it."
+  },
+  "walletCoinBuyHelper": "GET.wallet {balance} · up to {coins}",
+  "@walletCoinBuyHelper": {
+    "description": "{balance} is the GET.wallet balance (money), {coins} the most GET.coin that can be bought.",
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "walletYouPay": "You pay",
+  "walletYouReceive": "You receive",
+  "walletAtRate": "at {rate}/GC",
+  "@walletAtRate": {
+    "description": "{rate} is the price of one GC (GET.coin).",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCoinBuy": "Buy GET.coin",
+  "walletCoinSell": "Sell GET.coin",
+  "walletCoinServerSettles": "The server settles at its own buy or sell price.",
+  "walletTheRecipient": "The recipient",
+  "@walletTheRecipient": {
+    "description": "Stands for the person a transfer was sent to when their name is unknown, at the start of a sentence."
+  },
+  "walletTheRecipientLower": "the recipient",
+  "@walletTheRecipientLower": {
+    "description": "As walletTheRecipient, in the middle of a sentence."
+  },
+  "walletTransferCheckFailed": "Couldn't check whether {who} answered. Look in your wallet history before sending again.",
+  "@walletTransferCheckFailed": {
+    "description": "{who} is the recipient's name or phone.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTransferNoAnswer": "{who} did not answer in time. No coins were sent.",
+  "@walletTransferNoAnswer": {
+    "description": "{who} is the recipient's name or phone.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTransferCancelled": "Request cancelled. No coins were sent.",
+  "walletTransferCancelFailed": "Couldn't cancel the request.",
+  "walletWaitingFor": "Waiting for {who}",
+  "@walletWaitingFor": {
+    "description": "{who} is the recipient's name or phone.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTransferRequest": "Transfer request",
+  "walletTransferNotified": "{who} got a notification to accept {coins}. Coins move only when they accept.",
+  "@walletTransferNotified": {
+    "description": "{who} is the recipient's name or phone, {coins} a GET.coin amount.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCancelling": "Cancelling…",
+  "walletCancelRequest": "Cancel request",
+  "walletCoinAbovePeg": "Above the peg, buying costs the market price and selling pays the peg.",
+  "@walletCoinAbovePeg": {
+    "description": "The peg is GET.coin's fixed base price."
+  },
+  "walletCoinBelowPeg": "Below the peg, selling pays the market price and buying costs the peg.",
+  "@walletCoinBelowPeg": {
+    "description": "The peg is GET.coin's fixed base price."
+  },
+  "walletCoinFixedRate": "Fixed rate — set by admin, market pricing is off.",
+  "walletCoinMarketRate": "Market rate · base {base}, moves at most ±{swing}%",
+  "@walletCoinMarketRate": {
+    "description": "{base} is a price per GET.coin, {swing} a percentage number.",
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "swing": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCoinWhatsMoving": "What's moving the price",
+  "walletCoinSupply": "Coin supply: {supply} of {max} ({left} left)",
+  "@walletCoinSupply": {
+    "description": "GET.coins in circulation; all three are GET.coin amounts.",
+    "placeholders": {
+      "supply": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCoinChartBuilding": "Price chart builds as rates are recorded",
+  "walletSignInToShowCode": "Sign in to show your code",
+  "walletQrSubjectCoin": "My GET.coin code",
+  "@walletQrSubjectCoin": {
+    "description": "Subject line when sharing the user's GET.coin QR code."
+  },
+  "walletQrSubjectPay": "My GET.ride pay code",
+  "@walletQrSubjectPay": {
+    "description": "Subject line when sharing the user's pay QR code."
+  },
+  "walletMe": "me",
+  "@walletMe": {
+    "description": "Used as {name} in walletScanToSendCoin when the user has no name."
+  },
+  "walletScanToSendCoin": "Scan to send GET.coin to {name}",
+  "@walletScanToSendCoin": {
+    "description": "{name} is the user's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "walletMyCode": "My code",
+  "@walletMyCode": {
+    "description": "The user's own QR code."
+  },
+  "walletQrExpired": "QR code expired",
+  "walletCodeExpired": "This code has expired.",
+  "walletValidFor": "Valid for {seconds}s",
+  "@walletValidFor": {
+    "description": "{seconds} is a number of seconds; \"s\" is short for seconds.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "walletAccountNo": "Account no.",
+  "@walletAccountNo": {
+    "description": "Short for account number."
+  },
+  "walletCopy": "Copy",
+  "walletCopied": "Copied",
+  "walletQrReceiveNote": "Anyone who scans this in GET.ride sends you GET.coin. You accept each transfer before it arrives.",
+  "walletEnterSpecificAmount": "Enter specific amount",
+  "walletEnterNewAmount": "Enter new amount",
+  "walletRegenerate": "Regenerate",
+  "@walletRegenerate": {
+    "description": "Button: make a new QR code after the old one expired."
+  },
+  "walletCancelAmount": "Cancel amount",
+  "@walletCancelAmount": {
+    "description": "Button: remove the fixed amount from the QR code."
+  },
+  "walletConfirm": "Confirm",
+  "walletHowToPay": "How to pay",
+  "walletGotIt": "Got it",
+  "walletOwnCode": "That is your own code.",
+  "walletFlashlightUnavailable": "The flashlight isn't available right now.",
+  "walletNoFlashlight": "No flashlight on this device",
+  "walletFlashlightOff": "Turn flashlight off",
+  "walletFlashlightOn": "Turn flashlight on",
+  "walletCameraOff": "Camera access is off. Allow it in your settings to scan, or enter the code below.",
+  "walletCameraUnavailable": "The camera is not available here. Enter the code below instead.",
+  "walletScanHint": "Point the camera at a GET.ride QR code.",
+  "walletPasteCode": "Or paste a code",
+  "walletContinue": "Continue",
+  "accountInviteFriends": "Invite friends",
+  "accountSignInToInviteFriends": "Sign in to invite friends",
+  "accountYourReferralCode": "Your referral code",
+  "accountFriendsJoinedOne": "1 friend joined with your code",
+  "accountFriendsJoined": "{count} friends joined with your code",
+  "@accountFriendsJoined": {
+    "description": "How many friends signed up with your referral code; count is a number of 2 or more (or 0).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "accountCopyCode": "Copy code",
+  "@accountCopyCode": {
+    "description": "Button: copy the referral code."
+  },
+  "accountReferralCodeCopied": "Referral code copied",
+  "accountCopyInvite": "Copy invite",
+  "@accountCopyInvite": {
+    "description": "Button: copy the invite message."
+  },
+  "accountInviteCopied": "Invite copied, paste it to a friend",
+  "accountShareInvite": "Share invite",
+  "@accountShareInvite": {
+    "description": "Button: share the invite message."
+  },
+  "accountJoinMeSubject": "Join me on GET.ride",
+  "@accountJoinMeSubject": {
+    "description": "Subject line of the shared invite. GET.ride is the app name."
+  },
+  "accountReferred": "Referred",
+  "@accountReferred": {
+    "description": "This account joined through someone's referral (the inviter's name is unknown)."
+  },
+  "accountInvitedBy": "Invited by {name}",
+  "@accountInvitedBy": {
+    "description": "name is the person who invited this account.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountJoinedWithCode": "Joined with code {code}",
+  "@accountJoinedWithCode": {
+    "description": "code is a referral code.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPosterBody": "Sign up with this code and we both earn bonus GET.coin to spend on rides.",
+  "@accountPosterBody": {
+    "description": "On the shareable invite card. GET.coin is the app's reward coin."
+  },
+  "accountPosterForYou": "for you",
+  "@accountPosterForYou": {
+    "description": "Under a bonus amount on the invite card: the bonus the new friend gets."
+  },
+  "accountPosterForYourFriend": "for your friend",
+  "@accountPosterForYourFriend": {
+    "description": "Under a bonus amount on the invite card: the bonus the inviter gets, when the inviter has no name."
+  },
+  "accountPosterForName": "for {name}",
+  "@accountPosterForName": {
+    "description": "Under a bonus amount on the invite card: the bonus the inviter (name) gets.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPosterYourReferralCode": "YOUR REFERRAL CODE",
+  "@accountPosterYourReferralCode": {
+    "description": "Small capitals heading on the invite card."
+  },
+  "accountPosterScan": "Scan to download GET.ride & join",
+  "@accountPosterScan": {
+    "description": "Under the QR code on the invite card."
+  },
+  "accountYourInviteCard": "Your invite card",
+  "accountInviteCardHint": "Share it on WhatsApp or Instagram. Friends scan the QR to get the app with your code.",
+  "accountShareCard": "Share card",
+  "@accountShareCard": {
+    "description": "Button: share the invite card picture."
+  },
+  "accountSaveCard": "Save card",
+  "@accountSaveCard": {
+    "description": "Button: save the invite card picture."
+  },
+  "accountProfile": "Profile",
+  "@accountProfile": {
+    "description": "Title of the profile page."
+  },
+  "accountNotSet": "Not set",
+  "@accountNotSet": {
+    "description": "Shown for a profile detail that is empty."
+  },
+  "accountAddYourName": "Add your name",
+  "accountAccountId": "Account {id}",
+  "@accountAccountId": {
+    "description": "id is the account's number.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "accountReferredBy": "Referred by {name}",
+  "@accountReferredBy": {
+    "description": "name is the person who invited this account.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountOneRide": "1 ride",
+  "@accountOneRide": {
+    "description": "Number of trips taken."
+  },
+  "accountRideCount": "{count} rides",
+  "@accountRideCount": {
+    "description": "Number of trips taken; count is 2 or more.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "accountYourRating": "Your rating: {rating}",
+  "@accountYourRating": {
+    "description": "rating is the rider's rating from drivers, e.g. \"4.8 (12 ratings)\".",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSectionAccount": "Account",
+  "@accountSectionAccount": {
+    "description": "Section heading on the profile page."
+  },
+  "accountPhoneNumber": "Phone number",
+  "accountEmail": "Email",
+  "accountSectionIdentity": "Identity",
+  "@accountSectionIdentity": {
+    "description": "Section heading: name, ID and address details."
+  },
+  "accountCountry": "Country",
+  "accountIdPassportNo": "ID / passport no.",
+  "accountAddressFromId": "Address (from your ID)",
+  "accountAddress": "Address",
+  "@accountAddress": {
+    "description": "A home address."
+  },
+  "accountCurrentAddress": "Current address",
+  "@accountCurrentAddress": {
+    "description": "Where the person lives now (may differ from the address on their ID)."
+  },
+  "accountSectionSecurity": "Security",
+  "@accountSectionSecurity": {
+    "description": "Section heading: sign-in PIN and phone number."
+  },
+  "accountSetSignInPin": "Set sign-in PIN",
+  "accountChangeSignInPin": "Change sign-in PIN",
+  "accountChangePhoneNumber": "Change phone number",
+  "accountEditProfile": "Edit profile",
+  "accountSignOut": "Sign out",
+  "accountConfirmNewNumber": "Confirm your new number",
+  "accountYourTeam": "Your team",
+  "@accountYourTeam": {
+    "description": "Who proposed a new number, when the person's name is unknown."
+  },
+  "accountPhoneProposalBody": "{by} proposed {phone} as your new mobile number. Only you can change your sign-in number — confirm it with a code texted to the new number. Your current number keeps working until you do.",
+  "@accountPhoneProposalBody": {
+    "description": "by is a person's name (or \"Your team\"); phone is a phone number.",
+    "placeholders": {
+      "by": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNotNow": "Not now",
+  "accountConfirmNumber": "Confirm number",
+  "accountSignOutQuestion": "Sign out?",
+  "accountSignOutBody": "You will need your phone number and PIN to sign in again.",
+  "accountCancel": "Cancel",
+  "accountTitle": "Account",
+  "@accountTitle": {
+    "description": "Title of the account page."
+  },
+  "accountYourCode": "Your code {code}",
+  "@accountYourCode": {
+    "description": "code is the rider's referral code.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "accountBusiness": "Business",
+  "@accountBusiness": {
+    "description": "Menu item: business accounts (company trips and invoices)."
+  },
+  "accountDispatch": "Dispatch",
+  "@accountDispatch": {
+    "description": "Menu item: the dispatch (booking desk) pages."
+  },
+  "accountDeleteAccount": "Delete account",
+  "accountUserGuide": "User guide",
+  "accountSearchGuide": "Search the guide",
+  "accountGuideNoMatch": "Nothing matches \"{query}\".",
+  "@accountGuideNoMatch": {
+    "description": "query is what the user typed in the search box.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEnterName": "Enter a name",
+  "accountEnterPhone": "Enter a phone number",
+  "accountEnterFullPhone": "Enter a full phone number",
+  "accountAddContact": "Add contact",
+  "@accountAddContact": {
+    "description": "Emergency contact."
+  },
+  "accountEditContact": "Edit contact",
+  "@accountEditContact": {
+    "description": "Emergency contact."
+  },
+  "accountContacts": "Contacts",
+  "@accountContacts": {
+    "description": "Button: pick from the phone's contacts."
+  },
+  "accountContactNoPhone": "The selected contact has no phone number.",
+  "accountContactsOpenFailed": "Couldn't open your contacts. Please try again.",
+  "accountName": "Name",
+  "@accountName": {
+    "description": "A person's name."
+  },
+  "accountPhone": "Phone",
+  "@accountPhone": {
+    "description": "Field label: phone number."
+  },
+  "accountSave": "Save",
+  "accountDeleteContactQuestion": "Delete contact?",
+  "accountDeleteContactBody": "{name} will no longer be told about your trips in an emergency.",
+  "@accountDeleteContactBody": {
+    "description": "name is the emergency contact's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDelete": "Delete",
+  "accountEmergencyContacts": "Emergency contacts",
+  "accountNoEmergencyContacts": "No emergency contacts",
+  "accountNoEmergencyContactsBody": "Add people we can share your trip with in an emergency.",
+  "accountCallName": "Call {name}",
+  "@accountCallName": {
+    "description": "Button tooltip; name is a contact's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteName": "Delete {name}",
+  "@accountDeleteName": {
+    "description": "Button tooltip; name is a contact's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountShareTripsAutomatically": "Share my trips automatically",
+  "accountShareTripsBody": "When a trip starts, your contacts get its live link by SMS or WhatsApp.",
+  "accountNewPicture": "New picture",
+  "@accountNewPicture": {
+    "description": "Button: ask for a new AI-made profile picture."
+  },
+  "accountNewPictureBeingMade": "Your new picture is being made. It shows on your profile when it is ready.",
+  "accountAskNewPicture": "Ask for a new picture",
+  "accountNewPictureBody": "Your picture is made from your verified photo, and your face stays as it is. Tell us what to change about the clothes, background or framing. You can ask once every 24 hours.",
+  "accountWhatShouldChange": "What should change? (optional)",
+  "accountWhatShouldChangeHint": "For example: a lighter shirt, straighten the collar",
+  "accountSend": "Send",
+  "@accountSend": {
+    "description": "Button: send the request."
+  },
+  "accountAddCurrentAddress": "Add current address",
+  "accountChangeCurrentAddress": "Change current address",
+  "accountCurrentAddressBody": "Where you live now, if it is not the address on your ID. Your ID address stays as it is.",
+  "accountProfilePhotoUpdated": "Profile photo updated",
+  "accountIdentityVerified": "Identity verified.",
+  "accountIdBeingReviewed": "Thanks — your ID is being reviewed. We will let you know shortly.",
+  "accountIdPhotoSaved": "ID photo saved",
+  "accountAddPhoto": "Add photo",
+  "accountChangePhoto": "Change photo",
+  "accountIdentityLocked": "Name, ID number and photo are locked",
+  "accountIdentityLockedBody": "You are an approved partner. Contact support to change them.",
+  "@accountIdentityLockedBody": {
+    "description": "Partner means an approved driver."
+  },
+  "accountFullName": "Full name",
+  "accountEmailOptional": "Email (optional)",
+  "accountMobileNumber": "Mobile number",
+  "accountSelectCountry": "Select country",
+  "accountPhotographId": "Photograph passport or ID",
+  "accountRetakeIdPhoto": "Retake ID photo",
+  "accountPassportIdNumber": "Passport / ID number",
+  "accountAsPrintedOnId": "As printed on your ID",
+  "accountAddressFromIdHelper": "From your ID. If you live somewhere else, add it below.",
+  "accountCurrentAddressOptional": "Current address (optional)",
+  "accountCurrentAddressHint": "Where you live now, if not the address on your ID",
+  "accountSearchCountry": "Search country",
+  "accountNoCountriesMatch": "No countries match \"{query}\".",
+  "@accountNoCountriesMatch": {
+    "description": "query is what the user typed in the search box.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "accountCodeSent": "Code sent",
+  "accountVerifyYourNumber": "Verify your number",
+  "accountDemoCodeIntro": "Demo account. Enter the demo code ({code}). No SMS is sent, and the account is reset every hour at :30.",
+  "@accountDemoCodeIntro": {
+    "description": "code is the demo sign-in code. \":30\" means half past every hour.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEnterSmsCode": "Enter the 6-digit code sent by SMS to your number",
+  "accountEnterSmsCodeTo": "Enter the 6-digit code sent by SMS to {phone}",
+  "@accountEnterSmsCodeTo": {
+    "description": "phone is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "accountVerify": "Verify",
+  "@accountVerify": {
+    "description": "Button: check the code."
+  },
+  "accountResendCodeIn": "Resend code in {seconds}s",
+  "@accountResendCodeIn": {
+    "description": "seconds is a number; \"s\" is short for seconds.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "accountResendCode": "Resend code",
+  "accountWelcomeBack": "Welcome back",
+  "accountEnterPinFor": "Enter the 6-digit PIN for {phone}",
+  "@accountEnterPinFor": {
+    "description": "phone is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSignIn": "Sign in",
+  "@accountSignIn": {
+    "description": "Button."
+  },
+  "accountSignInWithSmsInstead": "Sign in with an SMS code instead",
+  "accountForgotPin": "Forgot PIN? Verify by SMS",
+  "accountSignInWithYourNumber": "Sign in with your number",
+  "accountUseDifferentNumber": "Use a different number",
+  "accountPasskeyFailed": "The passkey could not be used. Sign in with your number instead.",
+  "accountUsePasskeyAt": "Use a passkey at {host}",
+  "@accountUsePasskeyAt": {
+    "description": "host is a web address, e.g. www.getride.my.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "accountContinueWithPasskey": "Continue with passkey",
+  "accountDismiss": "Dismiss",
+  "@accountDismiss": {
+    "description": "Tooltip: close this note."
+  },
+  "accountDriverSignupNote": "After your photo you will set up your partner account: ID, the service you offer and your documents.",
+  "@accountDriverSignupNote": {
+    "description": "Partner account means a driver account."
+  },
+  "accountPinMustBe6": "PIN must be 6 digits",
+  "accountPinsDontMatch": "PINs don't match",
+  "accountReferralNotFound": "That referral code wasn't found.",
+  "accountReferralNotApplied": "The referral code couldn't be applied.",
+  "accountSetYourPin": "Set your PIN",
+  "accountSetPinIntro": "Use this 6-digit PIN to sign in on any device. No SMS needed.",
+  "accountPassengerOrDriver": "Are you a passenger or a driver?",
+  "accountPassenger": "Passenger",
+  "accountDriver": "Driver",
+  "accountChangeModeLater": "You can change the mode later",
+  "@accountChangeModeLater": {
+    "description": "Mode means passenger or driver."
+  },
+  "accountYourName": "Your name",
+  "accountNewPin": "New PIN",
+  "accountConfirmPin": "Confirm PIN",
+  "accountReferralCodeOptional": "Referral code (optional)",
+  "accountSavePin": "Save PIN",
+  "accountNoSmsArriving": "No SMS arriving?",
+  "accountSmsOfferText": "Text ",
+  "@accountSmsOfferText": {
+    "description": "Start of the sentence \"Text GETRIDE to 12345 and we'll text you back a sign-in code.\" The keyword and the number are shown in bold between the parts. Keep the trailing space."
+  },
+  "accountSmsOfferTo": " to ",
+  "@accountSmsOfferTo": {
+    "description": "Middle of the sentence \"Text GETRIDE to 12345 and we'll text you back a sign-in code.\" Keep the spaces."
+  },
+  "accountSmsOfferEnd": " and we'll text you back a sign-in code.",
+  "@accountSmsOfferEnd": {
+    "description": "End of the sentence \"Text GETRIDE to 12345 and we'll text you back a sign-in code.\" Keep the leading space."
+  },
+  "accountTextUsForCode": "Text us for a code",
+  "accountOpenMessagesText": "Open your messages app and text {keyword} to {number}.",
+  "@accountOpenMessagesText": {
+    "description": "keyword is a word to send by SMS (e.g. GETRIDE); number is a phone number.",
+    "placeholders": {
+      "keyword": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "accountTextCodeOff": "This isn't available right now. Go back and use the code we text you.",
+  "accountTextCodeIntro": "From the phone with {phone}, send this text. We'll reply with a {length}-digit code.",
+  "@accountTextCodeIntro": {
+    "description": "phone is a phone number; length is a number of digits.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSmsSendLabel": "Send",
+  "@accountSmsSendLabel": {
+    "description": "Label above the word to send by SMS (shown in capitals)."
+  },
+  "accountSmsToLabel": "To",
+  "@accountSmsToLabel": {
+    "description": "Label above the phone number to text (shown in capitals)."
+  },
+  "accountOpenMessages": "Open Messages",
+  "@accountOpenMessages": {
+    "description": "Button: open the phone's SMS app."
+  },
+  "accountCodeWeTexted": "Code we texted you",
+  "accountTextCodeOnlyFor": "The code only works for {phone}. Standard SMS rates apply.",
+  "@accountTextCodeOnlyFor": {
+    "description": "phone is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "accountCopyValue": "Copy {value}",
+  "@accountCopyValue": {
+    "description": "Button tooltip; value is a word or phone number.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEnterValidPhone": "Enter a valid phone number.",
+  "accountDeleted": "This account has been deleted. Contact support to restore it.",
+  "accountTryAnotherNumber": "Try another number",
+  "accountCreateNewAccount": "Create a new account?",
+  "accountNumberNotRecognised": "We don't recognise this number. We'll text a 6-digit code to:",
+  "accountSignUpSendCode": "Sign up & send code",
+  "accountJoinViaPhone": "Join us via phone number",
+  "accountBack": "Back",
+  "@accountBack": {
+    "description": "Tooltip: go back."
+  },
+  "accountConnectionDiagnostics": "Connection diagnostics",
+  "accountSignInOrCreate": "Sign in or create your account with your mobile number",
+  "accountNext": "Next",
+  "@accountNext": {
+    "description": "Button: go on to the next step."
+  },
+  "accountClear": "Clear",
+  "@accountClear": {
+    "description": "Tooltip: clear the phone number field."
+  },
+  "accountSlideFairTitle": "Your app for fair rides",
+  "accountSlideFairBody": "Choose the ride and the price that suit you",
+  "accountSlideSafetyTitle": "Your safety comes first",
+  "accountSlideSafetyBody": "Only verified drivers.\nChoose yours by rating and more",
+  "accountTermsOfUse": "Terms of Use",
+  "accountPrivacyPolicy": "Privacy Policy",
+  "accountSlideOf": "Slide {number} of {total}",
+  "@accountSlideOf": {
+    "description": "Screen reader label for a dot under the welcome slides.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "accountContinueWithPhone": "Continue with phone",
+  "accountTermsLead": "Joining our app means you agree with our ",
+  "@accountTermsLead": {
+    "description": "Start of \"Joining our app means you agree with our Terms of Use and Privacy Policy.\" The two names are links. Keep the trailing space."
+  },
+  "accountTermsAnd": " and ",
+  "@accountTermsAnd": {
+    "description": "Between \"Terms of Use\" and \"Privacy Policy\". Keep the spaces."
+  },
+  "accountYourRideYourWay": "Your ride, your way.",
+  "accountYoureVerifiedDot": "You're verified.",
+  "accountIdWithTeam": "Thanks. Your ID is with our team for a quick check.",
+  "accountVerifyYourIdentity": "Verify your identity",
+  "accountIdEveryAccountVerified": "Every account is verified before it can book or drive.",
+  "accountIdVerifyNowBook": "Verify now and you can book from day one.",
+  "accountIdTakesAMinute": "It takes about a minute.",
+  "accountIdStepPassport": "A photo of your passport",
+  "accountIdStepMyKadOrPassport": "A photo of your MyKad or passport",
+  "@accountIdStepMyKadOrPassport": {
+    "description": "MyKad is the Malaysian ID card; keep it as is."
+  },
+  "accountIdStepMyKadBack": "The back of your MyKad",
+  "@accountIdStepMyKadBack": {
+    "description": "MyKad is the Malaysian ID card; keep it as is."
+  },
+  "accountIdStepSelfie": "A live selfie in 3 quick steps: look at the camera, one move, then hold the phone further away. The last photo becomes your profile picture.",
+  "accountIdCheckedBy": "Checked by GET.eKYC. Your ID is seen only by GET.ride's team, and the photos are kept 7 days to improve the checks.",
+  "@accountIdCheckedBy": {
+    "description": "GET.eKYC and GET.ride are product names."
+  },
+  "accountStart": "Start",
+  "@accountStart": {
+    "description": "Button: start the ID check."
+  },
+  "accountSkipForNow": "Skip for now",
+  "accountYoureVerified": "You're verified",
+  "accountFilledFromId": "We filled these in from your ID.",
+  "accountStepBackPhoto": "Your step-back photo is now your profile picture.",
+  "@accountStepBackPhoto": {
+    "description": "The step-back photo is the last selfie, taken with the phone held further away."
+  },
+  "accountSavedToProfileLocked": "Saved to your profile. Your ID, date of birth and gender can only be changed by our team.",
+  "accountContinuePartnerRegistration": "Continue to partner registration",
+  "@accountContinuePartnerRegistration": {
+    "description": "Partner means a driver."
+  },
+  "accountStartBooking": "Start booking",
+  "accountSentForReview": "Sent for review",
+  "accountReviewBodyDriver": "Our team checks IDs quickly and we'll let you know. You can look around the app, but you can go online once you're verified.",
+  "@accountReviewBodyDriver": {
+    "description": "For a new driver; \"go online\" means start taking rides."
+  },
+  "accountReviewBodyRider": "Our team checks IDs quickly and we'll let you know. You can look around the app, but booking opens once you're verified.",
+  "accountSavedToProfile": "Saved to your profile",
+  "accountLookAround": "Look around",
+  "@accountLookAround": {
+    "description": "Button: go into the app without booking yet."
+  },
+  "accountClose": "Close",
+  "@accountClose": {
+    "description": "Tooltip."
+  },
+  "accountIdNumber": "ID number",
+  "accountDateOfBirth": "Date of birth",
+  "accountGender": "Gender",
+  "accountMale": "Male",
+  "accountFemale": "Female",
+  "accountNationality": "Nationality",
+  "accountVerifyLater": "Verify later?",
+  "accountVerifyLaterBody": "You can look around the app, but booking a ride and driving stay locked until your ID is verified. You can verify any time from Book or Drive.",
+  "@accountVerifyLaterBody": {
+    "description": "\"Book\" and \"Drive\" are the names of the app's two main tabs."
+  },
+  "accountLater": "Later",
+  "@accountLater": {
+    "description": "Button: do it later."
+  },
+  "accountVerifyNow": "Verify now",
+  "accountSkip": "Skip",
+  "@accountSkip": {
+    "description": "Button: skip this step."
+  },
+  "accountAddProfilePhoto": "Add a profile photo",
+  "accountPhotoDriversNeedOne": "Drivers need one to be approved.",
+  "accountPhotoBody": "Drivers and passengers see it on your trips. Good lighting, no hat or sunglasses, and fill the frame with your face.",
+  "accountTakeSelfie": "Take a selfie",
+  "accountTakeNewSelfie": "Take a new selfie",
+  "accountContinue": "Continue",
+  "@accountContinue": {
+    "description": "Button."
+  },
+  "safetyDriverRecordingNotice": "Your driver is recording audio for safety",
+  "@safetyDriverRecordingNotice": {
+    "description": "A passenger's trip screen while the driver's phone records the trip's audio."
+  },
+  "safetyDriverRecordingNoticeOther": "The driver is recording audio for safety",
+  "@safetyDriverRecordingNoticeOther": {
+    "description": "Someone following another person's trip (a Family host): the driver records the trip's audio."
+  },
+  "safetyPrivacyNotice": "Privacy Notice",
+  "@safetyPrivacyNotice": {
+    "description": "The title of the privacy policy page, and a link to it."
+  },
+  "safetyLearnMore": "Learn more",
+  "@safetyLearnMore": {
+    "description": "A link to more information."
+  },
+  "safetySosIntro": "Whichever you choose, GET.ride's safety team is told where you are.",
+  "safetySosAlertTeam": "Alert the GET.ride safety team",
+  "safetySosAlertTeamSub": "They see your trip and location, and get in touch",
+  "safetySosCall": "Call {number}",
+  "@safetySosCall": {
+    "description": "SOS: call the emergency number.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "The emergency phone number, e.g. 999."
+      }
+    }
+  },
+  "safetySosCallSub": "Police, ambulance and fire",
+  "safetySosContacts": "Alert my emergency contacts",
+  "safetySosSmsLocation": "SMS with your location",
+  "safetySosSmsLocationDriver": "SMS with your location, driver and car",
+  "safetySosTeamAlerted": "GET.ride's safety team has been alerted with your location.",
+  "safetySosTooltip": "SOS · Emergency",
+  "@safetySosTooltip": {
+    "description": "The tooltip of the red SOS button on the ride map."
+  },
+  "safetyNoContactsTitle": "No emergency contacts",
+  "safetyNoContactsBody": "Add at least one trusted contact before using Emergency SOS.",
+  "safetyCancel": "Cancel",
+  "safetyAddContact": "Add contact",
+  "@safetyAddContact": {
+    "description": "Button: add an emergency contact."
+  },
+  "safetySendSosTitle": "Send Emergency SOS?",
+  "safetySendSosBodyOne": "We'll open Messages to alert {count} contact ({names}) with your location.",
+  "@safetySendSosBodyOne": {
+    "description": "Confirming an SOS to one emergency contact.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number of contacts (1)."
+      },
+      "names": {
+        "type": "String",
+        "description": "The contacts' names, comma separated."
+      }
+    }
+  },
+  "safetySendSosBodyMany": "We'll open Messages to alert {count} contacts ({names}) with your location.",
+  "@safetySendSosBodyMany": {
+    "description": "Confirming an SOS to several emergency contacts.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number of contacts."
+      },
+      "names": {
+        "type": "String",
+        "description": "The contacts' names, comma separated."
+      }
+    }
+  },
+  "safetySendSos": "Send SOS",
+  "safetyMessagesFailed": "Couldn't open Messages. Please contact your emergency contacts directly.",
+  "safetyTitle": "Safety",
+  "@safetyTitle": {
+    "description": "The Safety page title."
+  },
+  "safetyEmergencyContacts": "Emergency contacts",
+  "safetyContactsSub": "They get an SMS with your location when you send an SOS.",
+  "safetyContactsSubNone": "No contacts yet. Add a trusted contact.",
+  "safetyContactsSubOne": "1 contact gets an SMS with your location when you send an SOS.",
+  "safetyContactsSubMany": "{count} contacts get an SMS with your location when you send an SOS.",
+  "@safetyContactsSubMany": {
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "The number of emergency contacts (2 or more)."
+      }
+    }
+  },
+  "safetyEmergencySos": "Emergency SOS",
+  "safetyAddContactToEnable": "Add a contact to enable",
+  "@safetyAddContactToEnable": {
+    "description": "Under the greyed SOS button: add an emergency contact to turn it on."
+  },
+  "safetyImmediateDanger": "In immediate danger, call {number}.",
+  "@safetyImmediateDanger": {
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "The emergency phone number, e.g. 999."
+      }
+    }
+  },
+  "safetyAppOnly": "Available in the phone app",
+  "@safetyAppOnly": {
+    "description": "A switch that works only in the Android and iOS apps, not on the web."
+  },
+  "safetyVoiceCompactSub": "Records trip audio, kept on your phone for 24 hours",
+  "safetyVoiceSub": "Record trip audio while you drive",
+  "safetyVoiceBody": "When on, trip audio is recorded with your phone's microphone once a ride starts. Recordings stay privately on your phone for 24 hours and are never accessible to you. They are only sent to our team if a ride is reported to support and an agent asks for them. While it records, your passenger sees \"Your driver is recording audio for safety\" on their trip screen.",
+  "@safetyVoiceBody": {
+    "description": "VoiceProtection (a product name, keep it): what the driver's switch does. The quoted line is what the passenger reads."
+  },
+  "safetyVoiceConsent": "By turning this on, you and your passengers agree to the processing of personal data for VoiceProtection, in line with the Privacy Notice.",
+  "@safetyVoiceConsent": {
+    "description": "VoiceProtection is a product name; keep it."
+  },
+  "safetyRiderAudioTitle": "Turn on audio protection?",
+  "safetyNotNow": "Not now",
+  "safetyTurnOn": "Turn on",
+  "@safetyTurnOn": {
+    "description": "Button: turn the feature on."
+  },
+  "safetyRiderAudioStaysOn": "Stays on for your next rides until you turn it off under Safety.",
+  "@safetyRiderAudioStaysOn": {
+    "description": "\"Safety\" is the Safety page."
+  },
+  "safetyAudioProtection": "Audio protection",
+  "@safetyAudioProtection": {
+    "description": "The rider's switch that records their trips' audio."
+  },
+  "safetyRiderAudioSub": "Record the trip when you ride",
+  "safetyRiderAudioBody": "When on, the trip is recorded with your phone's microphone once your driver starts it. Recordings are encrypted, stay on your phone for the hours set where you ride (usually 24), and are never playable in the app. They are only sent to our team if a ride is reported to support and an agent asks for them. Your driver sees that audio protection is on.",
+  "safetyRiderAudioRecording": "Audio protection recording",
+  "@safetyRiderAudioRecording": {
+    "description": "On the rider's trip screen: their phone is recording the trip."
+  },
+  "safetyPrivacyPolicy": "Privacy Policy",
+  "@safetyPrivacyPolicy": {
+    "description": "The title of the privacy policy page."
+  },
+  "safetyLocationTitle": "Background location is on",
+  "safetyLocationBody": "An administrator has turned on background location for your account for a safety review. Your location may be shared with GET.ride while this is on.",
+  "safetyOk": "OK",
+  "safetyLiveLocation": "Live Location Active",
+  "@safetyLiveLocation": {
+    "description": "A green strip over every page while the location is shared for a safety review."
+  },
+  "safetyLocationOn": "Background location: On",
+  "safetyLocationTurnedOn": "Turned on by GET.ride for a safety review. Contact support with any questions.",
+  "safetyLocationTurnedOnDate": "Turned on by GET.ride for a safety review on {date}. Contact support with any questions.",
+  "@safetyLocationTurnedOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The date it was turned on, e.g. 05/03/2026."
+      }
+    }
+  },
+  "supportHelpAssistant": "Help assistant",
+  "supportHelpAssistantSub": "Get an answer straight away",
+  "supportGetRideSupport": "GET.ride support",
+  "@supportGetRideSupport": {
+    "description": "The support team's name in a chat or call."
+  },
+  "supportTitle": "Help & support",
+  "supportChatWithUs": "Chat with us",
+  "supportEmptyTitle": "How can we help?",
+  "supportEmptyBody": "Start a chat and our support team will reply here.",
+  "supportNoMessages": "No messages yet",
+  "supportHelpGreeting": "Hi! Ask me anything about GET.ride: booking, payments, your account or driving. I answer from our help articles.",
+  "supportAskQuestion": "Ask a question",
+  "@supportAskQuestion": {
+    "description": "The help assistant's text box hint."
+  },
+  "supportAsk": "Ask",
+  "@supportAsk": {
+    "description": "The help assistant's send button: ask the question."
+  },
+  "supportHelpTentative": "This might help:",
+  "supportHelpNoted": "I've passed your question on so we can add an answer.",
+  "supportOpen": "Open",
+  "@supportOpen": {
+    "description": "Button: open the page a help article points to."
+  },
+  "supportChatWithSupport": "Chat with support",
+  "supportRelated": "Related questions",
+  "supportThanks": "Thanks for your feedback.",
+  "supportSorry": "Sorry that didn’t help. What next?",
+  "supportTryDifferently": "Try asking differently",
+  "supportWasHelpful": "Was this helpful?",
+  "supportHelpful": "Helpful",
+  "@supportHelpful": {
+    "description": "Thumbs-up button: the answer helped."
+  },
+  "supportNotHelpful": "Not helpful",
+  "@supportNotHelpful": {
+    "description": "Thumbs-down button: the answer did not help."
+  },
+  "supportChatTitle": "Support chat",
+  "supportVideo": "Video",
+  "@supportVideo": {
+    "description": "The title of the page that plays a video sent in the chat."
+  },
+  "supportPhoto": "📷 Photo",
+  "@supportPhoto": {
+    "description": "Stands in for a photo in the chat that could not be shown."
+  },
+  "supportVideoTapToPlay": "Video · tap to play",
+  "supportCallSupport": "Call support",
+  "supportSayHello": "Say hello 👋",
+  "supportSayHelloBody": "Tell us what you need help with.",
+  "supportSupportName": "Support",
+  "@supportSupportName": {
+    "description": "The support team as a name, for a message or call whose agent is not named."
+  },
+  "supportAttach": "Send a photo or video",
+  "supportTypeMessage": "Type a message",
+  "supportSend": "Send",
+  "@supportSend": {
+    "description": "Button: send the message."
+  },
+  "supportRecordVoice": "Record a voice note",
+  "supportCallUnavailable": "This call is no longer available.",
+  "supportCallEnded": "This call has ended.",
+  "supportCallFromOtherDevice": "Calling from another device",
+  "@supportCallFromOtherDevice": {
+    "description": "A call this account placed on its other phone or computer."
+  },
+  "supportCallAnsweredElsewhere": "Answered on another device",
+  "supportCallConnectFailed": "Couldn't connect the call. Please try again.",
+  "supportCallConnecting": "Connecting…",
+  "supportClose": "Close",
+  "@supportClose": {
+    "description": "Button: close the call screen."
+  },
+  "supportCallUnmute": "Unmute",
+  "@supportCallUnmute": {
+    "description": "Call button: turn the microphone back on."
+  },
+  "supportCallMute": "Mute",
+  "@supportCallMute": {
+    "description": "Call button: turn the microphone off."
+  },
+  "supportCallEnd": "End",
+  "@supportCallEnd": {
+    "description": "Call button: hang up."
+  },
+  "supportCallSpeaker": "Speaker",
+  "@supportCallSpeaker": {
+    "description": "Call button: play the call through the loudspeaker."
+  },
+  "supportCallPlaceFailed": "Couldn't place the call. Please try again.",
+  "supportCallIsCalling": "{name} is calling",
+  "@supportCallIsCalling": {
+    "description": "An incoming call from support.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "The caller's name, or \"Support\"."
+      }
+    }
+  },
+  "supportVoiceCall": "Voice call",
+  "supportDecline": "Decline",
+  "@supportDecline": {
+    "description": "Button: decline the incoming call."
+  },
+  "supportAnswer": "Answer",
+  "@supportAnswer": {
+    "description": "Button: answer the incoming call."
+  },
+  "supportMicTitle": "Allow microphone",
+  "supportMicAskCall": "Calls need your microphone. Tap Allow, then choose Allow when your phone asks.",
+  "@supportMicAskCall": {
+    "description": "\"Allow\" is the button on this dialog and on the phone's own question."
+  },
+  "supportMicAskVoice": "Voice notes need your microphone. Tap Allow, then choose Allow when your phone asks.",
+  "@supportMicAskVoice": {
+    "description": "\"Allow\" is the button on this dialog and on the phone's own question."
+  },
+  "supportMicWebCall": "Calls need your microphone. Allow microphone for this site in your browser, then try again.",
+  "supportMicWebVoice": "Voice notes need your microphone. Allow microphone for this site in your browser, then try again.",
+  "supportMicSettingsCall": "Calls need your microphone. Turn on Microphone for GET.ride in Settings, and the call will start when you come back.",
+  "@supportMicSettingsCall": {
+    "description": "\"Microphone\" and \"Settings\" are what the phone's own Settings app calls them."
+  },
+  "supportMicSettingsVoice": "Voice notes need your microphone. Turn on Microphone for GET.ride in Settings, and you can record when you come back.",
+  "@supportMicSettingsVoice": {
+    "description": "\"Microphone\" and \"Settings\" are what the phone's own Settings app calls them."
+  },
+  "supportNotNow": "Not now",
+  "supportAllow": "Allow",
+  "@supportAllow": {
+    "description": "Button: allow the microphone."
+  },
+  "supportOpenSettings": "Open Settings",
+  "@supportOpenSettings": {
+    "description": "Button: open the phone's Settings app."
+  },
+  "miscNotificationsUpdateFailed": "Couldn't update. Try again.",
+  "miscNotificationsTitle": "Notifications",
+  "@miscNotificationsTitle": {
+    "description": "The notifications page title."
+  },
+  "miscMarkAllRead": "Mark all read",
+  "@miscMarkAllRead": {
+    "description": "Button: mark every notification as read."
+  },
+  "miscNotificationsEmptyTitle": "No notifications yet",
+  "miscNotificationsEmptyBody": "Ride updates, approvals, GET.coin transfers and news from GET.ride appear here.",
+  "miscTimesCount": ", {count} times",
+  "@miscTimesCount": {
+    "description": "Read out by a screen reader after a notification shown ×3: the same notification came that many times. Keep the leading comma and space.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "How many times (2 or more)."
+      }
+    }
+  },
+  "miscNotification": "Notification",
+  "@miscNotification": {
+    "description": "The title of a pushed message page when the message has none."
+  },
+  "miscMessageUnavailable": "This message is no longer available",
+  "miscAddYourName": "Add your name",
+  "@miscAddYourName": {
+    "description": "The side menu's header when the profile has no name yet."
+  },
+  "miscHowItWorks": "How it works",
+  "@miscHowItWorks": {
+    "description": "Side menu button: a short tour of the app."
+  },
+  "miscPageNotFound": "Page not found",
+  "miscNotFoundTitle": "We couldn't find that page",
+  "miscNotFoundBody": "The link may be old or mistyped. Everything else is where you left it.",
+  "miscGoHome": "Go to home",
+  "@miscGoHome": {
+    "description": "Button: go to the app's home page."
+  },
+  "miscUpdateAfterTrip": "A new version of GET.ride is out. Update when this trip ends.",
+  "miscUpdateAvailable": "Update available",
+  "miscUpdateFromStore": "Version {version} is out. Update from your app store.",
+  "@miscUpdateFromStore": {
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "The new version number, e.g. 2.4.1."
+      }
+    }
+  },
+  "miscUpdateVersionOut": "Version {version} is out (you have {current}).",
+  "@miscUpdateVersionOut": {
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "The new version number, e.g. 2.4.1."
+      },
+      "current": {
+        "type": "String",
+        "description": "The version on the phone, e.g. 2.3.0."
+      }
+    }
+  },
+  "miscLater": "Later",
+  "@miscLater": {
+    "description": "Button: remind me about the update later."
+  },
+  "miscUpdate": "Update",
+  "@miscUpdate": {
+    "description": "Button: update the app."
+  },
+  "miscUpdateRequired": "Update required",
+  "miscUpdateNew": "A new version of GET.ride is out. Update to keep using the app.",
+  "miscUpdateUnsupported": "This version of GET.ride ({current}) is no longer supported. Please update to version {version} to keep using the app.",
+  "@miscUpdateUnsupported": {
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "description": "The version on the phone, e.g. 2.3.0."
+      },
+      "version": {
+        "type": "String",
+        "description": "The version needed, e.g. 2.4.1."
+      }
+    }
+  },
+  "miscUpdateNow": "Update now",
+  "@miscUpdateNow": {
+    "description": "Button: update the app."
+  },
+  "miscUpdateOpenAppStore": "Open the App Store and update GET.ride.",
+  "@miscUpdateOpenAppStore": {
+    "description": "\"App Store\" is Apple's store."
+  },
+  "miscUpdateStoreFailed": "The store couldn't be opened. Update GET.ride from your app store.",
+  "miscBeforeYouStart": "Before you start",
+  "miscPermissionsRiderBody": "GET.ride needs these to find your pickup, match you with drivers and keep you updated about your ride.",
+  "miscCheckAgain": "Check again",
+  "@miscCheckAgain": {
+    "description": "Button: check the phone's permissions again."
+  },
+  "miscSignOut": "Sign out",
   "courierCodeConfirmed": "The courier confirmed the code. Delivered.",
   "courierConfirmationCode": "Confirmation code",
   "@courierConfirmationCode": {

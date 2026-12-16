@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/inbox.dart';
@@ -72,15 +73,15 @@ class _PushMessageScreenState extends ConsumerState<PushMessageScreen> {
     final value = ref.watch(pushMessageProvider(widget.messageId));
     final row = value.value;
     return Scaffold(
-      appBar: AppBar(title: Text(row == null ? 'Notification' : '${row['title'] ?? 'Notification'}')),
+      appBar: AppBar(title: Text(row == null ? context.t.miscNotification : '${row['title'] ?? context.t.miscNotification}')),
       body: AsyncView<Map<String, dynamic>?>(
         value: value,
         onRetry: () => ref.invalidate(pushMessageProvider(widget.messageId)),
         data: (row) => row == null
-            ? const EmptyState(
-                key: ValueKey('push-message-missing'),
+            ? EmptyState(
+                key: const ValueKey('push-message-missing'),
                 icon: Icons.notifications_off_outlined,
-                title: 'This message is no longer available',
+                title: context.t.miscMessageUnavailable,
               )
             : ListView(
                 padding: const EdgeInsets.only(bottom: 24),

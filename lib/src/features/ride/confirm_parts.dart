@@ -6,6 +6,7 @@ import 'dart:math' as math;
 // promo_parts.dart).
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 
 import '../../admin/screens/commerce/get_coin.dart' show formatCoins;
 import '../../core/fare.dart';
@@ -57,7 +58,7 @@ class _Mark extends StatelessWidget {
       key: ValueKey('confirm-mark-$id'),
       size: 24,
       color: Theme.of(context).colorScheme.onSurface,
-      semanticLabel: id == 'pickup' ? 'Pickup' : 'Drop-off',
+      semanticLabel: id == 'pickup' ? context.t.confirmPickup : context.t.confirmDropOff,
     ),
   );
 }
@@ -122,7 +123,7 @@ class ConfirmAddressCard extends StatelessWidget {
                   child: Semantics(
                     container: true,
                     button: true,
-                    label: 'From: ${pickup?.name ?? 'Set pickup'}',
+                    label: context.t.confirmFromPlace(pickup?.name ?? context.t.confirmSetPickup),
                     onTap: onPickup,
                     excludeSemantics: true,
                     child: InkWell(
@@ -134,7 +135,7 @@ class ConfirmAddressCard extends StatelessWidget {
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
                           child: Text(
-                            pickup?.name ?? 'Set pickup',
+                            pickup?.name ?? context.t.confirmSetPickup,
                             style: text,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -149,7 +150,7 @@ class ConfirmAddressCard extends StatelessWidget {
                 Semantics(
                   container: true,
                   button: true,
-                  label: entrance.isEmpty ? 'Set entrance' : 'Entrance $entrance, change',
+                  label: entrance.isEmpty ? context.t.confirmSetEntrance : context.t.confirmEntranceChange(entrance),
                   onTap: onEntrance,
                   excludeSemantics: true,
                   child: InkWell(
@@ -168,7 +169,7 @@ class ConfirmAddressCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          entrance.isEmpty ? 'Entrance' : 'Entrance $entrance',
+                          entrance.isEmpty ? context.t.confirmEntrance : context.t.confirmEntranceNumber(entrance),
                           style: t.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
                         ),
                       ),
@@ -189,8 +190,12 @@ class ConfirmAddressCard extends StatelessWidget {
                     container: true,
                     button: true,
                     label: stops.isEmpty
-                        ? 'To: ${drop.name}${duration.isEmpty ? '' : ', $duration'}'
-                        : 'Route: ${stops.length + 1} stops${duration.isEmpty ? '' : ', $duration'}',
+                        ? (duration.isEmpty
+                            ? context.t.confirmToPlace(drop.name)
+                            : context.t.confirmToPlaceDuration(drop.name, duration))
+                        : (duration.isEmpty
+                            ? context.t.confirmRouteStops('${stops.length + 1}')
+                            : context.t.confirmRouteStopsDuration('${stops.length + 1}', duration)),
                     onTap: stops.isEmpty ? onDrop : onStops,
                     excludeSemantics: true,
                     child: InkWell(
@@ -207,7 +212,7 @@ class ConfirmAddressCard extends StatelessWidget {
                             return Row(children: [
                             Expanded(
                               child: Text(
-                                stops.isEmpty ? drop.name : '${stops.length + 1} route stops',
+                                stops.isEmpty ? drop.name : context.t.confirmRouteStopsCount('${stops.length + 1}'),
                                 key: const ValueKey('confirm-drop-name'),
                                 style: text,
                                 maxLines: 2,
@@ -242,12 +247,12 @@ class ConfirmAddressCard extends StatelessWidget {
                 if (onAddStop != null) ...[
                   const SizedBox(width: 8),
                   Tooltip(
-                    message: 'Add another stop',
+                    message: context.t.confirmAddAnotherStop,
                     excludeFromSemantics: true,
                     child: Semantics(
                       container: true,
                       button: true,
-                      label: 'Add stop',
+                      label: context.t.confirmAddStop,
                       onTap: onAddStop,
                       excludeSemantics: true,
                       child: InkResponse(
@@ -386,7 +391,7 @@ class _EntranceSheetState extends State<_EntranceSheet> {
               const SizedBox(width: 40),
               Expanded(
                 child: Text(
-                  'Set entrance',
+                  context.t.confirmSetEntrance,
                   textAlign: TextAlign.center,
                   style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                 ),
@@ -399,7 +404,7 @@ class _EntranceSheetState extends State<_EntranceSheet> {
                   customBorder: const CircleBorder(),
                   onTap: () => Navigator.pop(context),
                   child: Tooltip(
-                    message: 'Close',
+                    message: context.t.confirmClose,
                     child: SizedBox.square(dimension: 48, child: Icon(Icons.close, size: 22, color: ink)),
                   ),
                 ),
@@ -421,7 +426,7 @@ class _EntranceSheetState extends State<_EntranceSheet> {
                   // What to type, until something is.
                   Flexible(
                     child: Text(
-                      entranceHint,
+                      context.t.confirmEntranceHint,
                       key: const ValueKey('entrance-hint'),
                       textAlign: TextAlign.center,
                       maxLines: 2,
@@ -447,7 +452,7 @@ class _EntranceSheetState extends State<_EntranceSheet> {
                 textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               onPressed: () => Navigator.pop(context, _value),
-              child: const Text('Done'),
+              child: Text(context.t.confirmDone),
             ),
           ),
           // An entrance set before can be taken off in one go.
@@ -458,7 +463,7 @@ class _EntranceSheetState extends State<_EntranceSheet> {
                 key: const ValueKey('entrance-clear'),
                 style: TextButton.styleFrom(foregroundColor: ink),
                 onPressed: () => Navigator.pop(context, ''),
-                child: const Text('Clear entrance'),
+                child: Text(context.t.confirmClearEntrance),
               ),
             ),
           const SizedBox(height: 16),
@@ -498,7 +503,7 @@ class _EntranceSheetState extends State<_EntranceSheet> {
                         Icons.backspace_outlined,
                         size: 26,
                         color: dark ? Colors.white : Colors.black,
-                        semanticLabel: 'Delete',
+                        semanticLabel: context.t.confirmDelete,
                       ),
                     ),
                   ),
@@ -580,12 +585,12 @@ class _DestinationsSheetState extends State<_DestinationsSheet> {
             Stack(
               alignment: Alignment.center,
               children: [
-                Text('Destination addresses', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                Text(context.t.confirmDestinationAddresses, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: IconButton(
                     key: const ValueKey('route-stops-back'),
-                    tooltip: 'Back',
+                    tooltip: context.t.confirmBack,
                     icon: const Icon(Icons.arrow_back),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -620,7 +625,7 @@ class _DestinationsSheetState extends State<_DestinationsSheet> {
                       if (_list.length > 1)
                         IconButton(
                           key: ValueKey('route-stop-remove-$i'),
-                          tooltip: 'Remove',
+                          tooltip: context.t.confirmRemove,
                           icon: const Icon(Icons.close),
                           onPressed: () {
                             _list.removeAt(i);
@@ -744,7 +749,7 @@ class ConfirmServiceCard extends StatelessWidget {
       children: [
         price,
         Semantics(
-          label: 'Was $w',
+          label: context.t.confirmWasPrice(w),
           excludeSemantics: true,
           child: Text(
             w,
@@ -777,7 +782,7 @@ class ConfirmServiceCard extends StatelessWidget {
         price,
         if (u != null)
           Semantics(
-            label: 'High demand, $u',
+            label: context.t.confirmHighDemandUplift(u),
             excludeSemantics: true,
             child: Text(
               u,
@@ -904,12 +909,12 @@ class ConfirmServiceCard extends StatelessWidget {
                             child: Icon(Icons.info_outline, size: 16, color: muted),
                           )
                         : Tooltip(
-                            message: 'Fare details',
+                            message: context.t.confirmFareDetails,
                             excludeFromSemantics: true,
                             child: Semantics(
                               container: true,
                               button: true,
-                              label: 'Fare details',
+                              label: context.t.confirmFareDetails,
                               excludeSemantics: true,
                               child: InkResponse(
                                 key: const ValueKey('fare-details'),
@@ -932,7 +937,7 @@ class ConfirmServiceCard extends StatelessWidget {
                   const SizedBox(width: 2),
                   Flexible(
                     child: Text(
-                      etaMinutes == null ? '${service.seats}' : '${service.seats} • $etaMinutes min',
+                      etaMinutes == null ? '${service.seats}' : context.t.confirmSeatsEta('${service.seats}', '$etaMinutes'),
                       key: ValueKey('service-eta-${service.name}'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -1080,7 +1085,7 @@ class ConfirmServiceCard extends StatelessWidget {
                                 customBorder: const CircleBorder(),
                                 onTap: onEdit,
                                 child: Tooltip(
-                                  message: 'Edit fare',
+                                  message: context.t.confirmEditFare,
                                   child: SizedBox.square(
                                     dimension: 34,
                                     child: Icon(Icons.edit, size: 16, color: t.colorScheme.onSurface),
@@ -1208,7 +1213,7 @@ class ConfirmFareSection extends StatelessWidget {
           ),
         ),
         Text(
-          adjust == 0 ? 'Recommended fare' : 'Recommended fare: ${money(recommended)}',
+          adjust == 0 ? context.t.confirmRecommendedFare : context.t.confirmRecommendedFareAmount(money(recommended)),
           style: t.textTheme.bodyMedium?.copyWith(color: muted, fontSize: 15),
         ),
         if (earn != null)
@@ -1236,7 +1241,7 @@ class ConfirmFareSection extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                'Est. Toll Booths: $tollBooths',
+                context.t.confirmTollBooths('$tollBooths'),
                 style: t.textTheme.bodySmall?.copyWith(color: muted, decoration: TextDecoration.underline),
               ),
             ),
@@ -1245,7 +1250,7 @@ class ConfirmFareSection extends StatelessWidget {
           Padding(
             key: const ValueKey('route-tolls'),
             padding: const EdgeInsets.only(top: 2),
-            child: Text('Est. Toll Charges $tollCharges', style: t.textTheme.bodySmall?.copyWith(color: muted)),
+            child: Text(context.t.confirmTollCharges(tollCharges!), style: t.textTheme.bodySmall?.copyWith(color: muted)),
           ),
         if (placeFees.isNotEmpty)
           Padding(
@@ -1271,7 +1276,7 @@ class ConfirmFareSection extends StatelessWidget {
               context,
               key: const ValueKey('fare-lower'),
               icon: Icons.remove,
-              tip: 'Lower fare by ${money(fareOfferStep)}',
+              tip: context.t.confirmLowerFareBy(money(fareOfferStep)),
               step: -fareOfferStep,
             ),
           Expanded(
@@ -1296,7 +1301,7 @@ class ConfirmFareSection extends StatelessWidget {
               context,
               key: const ValueKey('fare-raise'),
               icon: Icons.add,
-              tip: 'Raise fare by ${money(fareOfferStep)}',
+              tip: context.t.confirmRaiseFareBy(money(fareOfferStep)),
               step: fareOfferStep,
             ),
         ],
@@ -1322,7 +1327,7 @@ class ConfirmDisclaimer extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Fare does not include state entry tax, tolls, or parking fees',
+              context.t.confirmFareExcludes,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
           ),
@@ -1375,7 +1380,7 @@ Future<String?> showPaymentSheet(
                 const SizedBox(width: 40),
                 Expanded(
                   child: Text(
-                    'Payment method',
+                    c.t.confirmPaymentMethod,
                     textAlign: TextAlign.center,
                     style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                   ),
@@ -1388,8 +1393,8 @@ Future<String?> showPaymentSheet(
                     customBorder: const CircleBorder(),
                     onTap: () => Navigator.pop(c),
                     // 48 across, and named for screen readers and on hover.
-                    child: const Tooltip(
-                      message: 'Close',
+                    child: Tooltip(
+                      message: c.t.confirmClose,
                       child: SizedBox.square(dimension: 48, child: Icon(Icons.close, size: 22)),
                     ),
                   ),
@@ -1637,7 +1642,7 @@ class ConfirmFooter extends StatelessWidget {
               Row(
                 children: [
                   Tooltip(
-                    message: 'Payment method: $payLabel. Change',
+                    message: context.t.confirmPaymentMethodChange(payLabel),
                     child: InkResponse(
                       key: const ValueKey('confirm-payment'),
                       onTap: onPayment,
@@ -1682,7 +1687,7 @@ class ConfirmFooter extends StatelessWidget {
                     const SizedBox(width: 4),
                     IconButton(
                       key: const ValueKey('confirm-options'),
-                      tooltip: 'Options',
+                      tooltip: context.t.confirmOptions,
                       iconSize: 26,
                       icon: Badge(isLabelVisible: optionsOn, smallSize: 8, child: const Icon(Icons.tune)),
                       onPressed: onOptions,
@@ -1790,7 +1795,7 @@ class _RideOptionsSheetState extends State<_RideOptionsSheet> {
       key: ValueKey('$key-edit'),
       style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
       onPressed: onEdit,
-      child: const Text('Edit'),
+      child: Text(context.t.confirmEdit),
     ),
   ]);
 
@@ -1830,7 +1835,7 @@ class _RideOptionsSheetState extends State<_RideOptionsSheet> {
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             IconButton(
               key: const ValueKey('option-child-seat-minus'),
-              tooltip: 'One less',
+              tooltip: context.t.confirmOneLess,
               icon: const Icon(Icons.remove_circle_outline),
               onPressed: n > 0 ? () => count(n - 1) : null,
             ),
@@ -1845,7 +1850,7 @@ class _RideOptionsSheetState extends State<_RideOptionsSheet> {
             ),
             IconButton(
               key: const ValueKey('option-child-seat-plus'),
-              tooltip: 'One more',
+              tooltip: context.t.confirmOneMore,
               icon: const Icon(Icons.add_circle_outline),
               onPressed: n < c.childSeatMax ? () => count(n + 1) : null,
             ),
@@ -1918,12 +1923,12 @@ class _RideOptionsSheetState extends State<_RideOptionsSheet> {
             Stack(
               alignment: Alignment.center,
               children: [
-                Text('Options', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                Text(context.t.confirmOptions, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                 Align(
                   alignment: Alignment.centerRight,
                   child: IconButton.filledTonal(
                     key: const ValueKey('ride-options-x'),
-                    tooltip: 'Close',
+                    tooltip: context.t.confirmClose,
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -1941,7 +1946,7 @@ class _RideOptionsSheetState extends State<_RideOptionsSheet> {
                 key: const ValueKey('option-comments'),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 title: Text(
-                  comment.isEmpty ? 'Comments' : comment,
+                  comment.isEmpty ? context.t.confirmComments : comment,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: comment.isEmpty ? TextStyle(color: t.colorScheme.onSurfaceVariant) : null,
@@ -1959,7 +1964,7 @@ class _RideOptionsSheetState extends State<_RideOptionsSheet> {
                 textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
               ),
               onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
+              child: Text(context.t.confirmClose),
             ),
           ],
         ),
@@ -2015,17 +2020,17 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                     alignment: Alignment.centerLeft,
                     child: IconButton(
                       key: const ValueKey('option-comments-back'),
-                      tooltip: 'Back',
+                      tooltip: context.t.confirmBack,
                       icon: const Icon(Icons.arrow_back),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
-                  Text('Comments', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                  Text(context.t.confirmComments, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                   Align(
                     alignment: Alignment.centerRight,
                     child: IconButton.filledTonal(
                       key: const ValueKey('option-comments-x'),
-                      tooltip: 'Close',
+                      tooltip: context.t.confirmClose,
                       icon: const Icon(Icons.close),
                       onPressed: () => Navigator.pop<_Comments>(context, (text: null, closeAll: true)),
                     ),
@@ -2042,7 +2047,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                 maxLength: 200,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
-                  hintText: 'What your driver should know?',
+                  hintText: context.t.confirmCommentsHint,
                   counterText: '',
                   filled: true,
                   fillColor: t.colorScheme.surfaceContainerHigh,
@@ -2060,7 +2065,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
                   textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
                 ),
                 onPressed: () => Navigator.pop<_Comments>(context, (text: _text.text.trim(), closeAll: false)),
-                child: const Text('Save'),
+                child: Text(context.t.confirmSave),
               ),
             ],
           ),
@@ -2171,11 +2176,12 @@ class ConfirmSwitch extends StatelessWidget {
 class CalculatingFareOverlay extends StatelessWidget {
   const CalculatingFareOverlay({
     super.key,
-    this.title = 'Calculating fare',
+    this.title,
     this.message = fareStageChecking,
   });
 
-  final String title;
+  /// Null for "Calculating fare".
+  final String? title;
   final String message;
 
   @override
@@ -2201,7 +2207,7 @@ class CalculatingFareOverlay extends StatelessWidget {
                       const SizedBox.square(dimension: 40, child: CircularProgressIndicator(color: confirmAccent)),
                       const SizedBox(height: 18),
                       Text(
-                        title,
+                        title ?? context.t.confirmCalculatingFare,
                         key: const ValueKey('calculating-title'),
                         textAlign: TextAlign.center,
                         style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, fontSize: 18),
@@ -2247,14 +2253,14 @@ Future<void> showAddStopProgress(BuildContext context, ValueListenable<String> s
   context: context,
   barrierDismissible: false,
   barrierColor: Colors.transparent,
-  pageBuilder: (_, _, _) => PopScope(
+  pageBuilder: (dialogContext, _, _) => PopScope(
     canPop: false,
     child: ValueListenableBuilder<String>(
       valueListenable: step,
       builder: (_, title, _) => CalculatingFareOverlay(
         key: const ValueKey('add-stop-progress'),
         title: title,
-        message: 'Working out what the stop adds to the trip…',
+        message: dialogContext.t.confirmAddStopWorking,
       ),
     ),
   ),
@@ -2293,17 +2299,17 @@ Future<bool> confirmAddStop(
     builder: (c) => AlertDialog(
       key: const ValueKey('add-stop-confirm'),
       scrollable: true,
-      title: const Text('Add this stop?'),
+      title: Text(c.t.confirmAddThisStop),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(stopName, style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
           const SizedBox(height: 12),
-          line('Additional cost', extraFare, const ValueKey('add-stop-cost')),
+          line(c.t.confirmAdditionalCost, extraFare, const ValueKey('add-stop-cost')),
           line(
-            'Additional time',
-            minutes <= 0 ? 'No extra time' : '+${formatDuration(minutes)}',
+            c.t.confirmAdditionalTime,
+            minutes <= 0 ? c.t.confirmNoExtraTime : '+${formatDuration(minutes)}',
             const ValueKey('add-stop-time'),
           ),
         ],
@@ -2312,12 +2318,12 @@ Future<bool> confirmAddStop(
         TextButton(
           key: const ValueKey('add-stop-cancel'),
           onPressed: () => Navigator.pop(c, false),
-          child: const Text('Cancel'),
+          child: Text(c.t.confirmCancel),
         ),
         FilledButton(
           key: const ValueKey('add-stop-add'),
           onPressed: () => Navigator.pop(c, true),
-          child: const Text('Add'),
+          child: Text(c.t.confirmAdd),
         ),
       ],
     ),
@@ -2349,7 +2355,7 @@ class DemandBanner extends StatelessWidget {
     return Semantics(
       container: true,
       button: true,
-      label: '${demandHeadline(trend.direction).replaceAll(' — ', ', ')}. Fare details',
+      label: context.t.confirmDemandFareDetails(demandHeadline(trend.direction).replaceAll(' — ', ', ')),
       excludeSemantics: true,
       onTap: onTap,
       child: Material(
@@ -2471,7 +2477,7 @@ Widget _okButton(BuildContext context) => SizedBox(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     onPressed: () => Navigator.of(context).pop(),
-    child: const Text('OK', style: TextStyle(fontSize: 18)),
+    child: Text(context.t.confirmOk, style: const TextStyle(fontSize: 18)),
   ),
 );
 
@@ -2488,7 +2494,7 @@ Future<void> showDemandSheet(BuildContext context, FareTrend trend, {double? fac
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Fare details', style: Theme.of(ctx).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+          Text(ctx.t.confirmFareDetails, style: Theme.of(ctx).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
           if (trend.direction == FareTrendDirection.up) ...[
             const SizedBox(height: 12),
             // How much higher, from the fare with and without the trend.
@@ -2600,7 +2606,7 @@ class FareInfoSheet extends StatelessWidget {
                 ),
               if (tollCharges != null)
                 Text(
-                  'Est. Toll Charges $tollCharges',
+                  context.t.confirmTollCharges(tollCharges!),
                   key: const ValueKey('route-tolls'),
                   style: body?.copyWith(color: t.colorScheme.onSurfaceVariant),
                 ),
@@ -2649,12 +2655,12 @@ class NowLaterButton extends StatefulWidget {
     required this.onNow,
     required this.pickLater,
     required this.onLater,
-    this.label = 'Find a driver',
+    this.label,
     this.showLater = true,
   });
 
-  /// The book-now button's words (the footer's label).
-  final String label;
+  /// The book-now button's words (the footer's label); null for "Find a driver".
+  final String? label;
 
   /// Null while the booking can't go.
   final Future<void> Function()? onNow;
@@ -2727,14 +2733,14 @@ class _NowLaterButtonState extends State<NowLaterButton> {
                 ),
                 onPressed: widget.onNow == null || _busy ? null : () => _run(false),
                 icon: nowBusy ? const BusySpinner(size: 20, color: Colors.white) : const Icon(Icons.bolt),
-                label: Text(widget.label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                label: Text(widget.label ?? context.t.confirmFindDriver, maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
             ),
             if (widget.showLater) ...[
               const SizedBox(width: 8),
               if (compact)
                 Tooltip(
-                  message: 'Later',
+                  message: context.t.confirmLater,
                 child: OutlinedButton(
                   key: const ValueKey('book-later'),
                   style: OutlinedButton.styleFrom(
@@ -2745,7 +2751,7 @@ class _NowLaterButtonState extends State<NowLaterButton> {
                   onPressed: laterOnPressed,
                   child: laterBusy
                       ? const BusySpinner(size: 20)
-                      : const Icon(Icons.event, semanticLabel: 'Later'),
+                      : Icon(Icons.event, semanticLabel: context.t.confirmLater),
                 ),
               )
             else
@@ -2759,7 +2765,7 @@ class _NowLaterButtonState extends State<NowLaterButton> {
                 ),
                 onPressed: laterOnPressed,
                 icon: laterBusy ? const BusySpinner(size: 20) : const Icon(Icons.event),
-                label: const Text('Later'),
+                label: Text(context.t.confirmLater),
               ),
             ],
           ],

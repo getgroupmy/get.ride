@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/inbox.dart';
@@ -38,7 +39,7 @@ class NotificationsScreen extends ConsumerWidget {
           unawaited(showAppNotice(
             id: 'notice.notifications',
             context: context,
-            message: "Couldn't update. Try again.",
+            message: context.t.miscNotificationsUpdateFailed,
             kind: NoticeKind.error,
           ));
         }
@@ -47,7 +48,7 @@ class NotificationsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notifications'),
+        title: Text(context.t.miscNotificationsTitle),
         actions: [
           if (anyUnread)
             TextButton(
@@ -64,7 +65,7 @@ class NotificationsScreen extends ConsumerWidget {
                     if (i.unread) i.id,
                 ]),
               ),
-              child: const Text('Mark all read'),
+              child: Text(context.t.miscMarkAllRead),
             ),
         ],
       ),
@@ -72,10 +73,10 @@ class NotificationsScreen extends ConsumerWidget {
         value: value,
         onRetry: () => ref.invalidate(notificationsProvider),
         data: (_) => items.isEmpty
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.notifications_none,
-                title: 'No notifications yet',
-                message: 'Ride updates, approvals, GET.coin transfers and news from GET.ride appear here.',
+                title: context.t.miscNotificationsEmptyTitle,
+                message: context.t.miscNotificationsEmptyBody,
               )
             : RefreshIndicator(
                 onRefresh: () async => ref.invalidate(notificationsProvider),
@@ -176,7 +177,7 @@ class InboxTile extends StatelessWidget {
           if (count > 1)
             TextSpan(
               text: '  ×$count',
-              semanticsLabel: ', $count times',
+              semanticsLabel: context.t.miscTimesCount('$count'),
               style: TextStyle(color: cs.onSurfaceVariant, fontWeight: FontWeight.w600),
             ),
         ]),

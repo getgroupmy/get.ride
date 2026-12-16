@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/ride_assistance.dart';
 import '../../core/ride_option_charges.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/media_image.dart' show MediaIcon;
 import '../../widgets/search_select.dart' show ListSearchFilter;
@@ -91,10 +92,10 @@ class _RideAssistanceSheetState extends State<RideAssistanceSheet> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('What help do you need?', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                Text(context.t.placesAssistTitle, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(
-                  'Pick all that apply. Drivers see them before they accept.',
+                  context.t.placesAssistIntro,
                   style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
                 ),
               ]),
@@ -108,7 +109,7 @@ class _RideAssistanceSheetState extends State<RideAssistanceSheet> {
                   children: [
                     ListSearchFilter(
                       count: offered.length,
-                      hint: 'Search help',
+                      hint: context.t.placesAssistSearch,
                       fieldKey: const ValueKey('assist-search'),
                       builder: (context, q) {
                         final l = q.toLowerCase();
@@ -143,7 +144,7 @@ class _RideAssistanceSheetState extends State<RideAssistanceSheet> {
                       Padding(
                         padding: const EdgeInsets.only(top: 12, bottom: 4),
                         child: Text(
-                          'Picked before',
+                          context.t.placesAssistPickedBefore,
                           style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.onSurfaceVariant),
                         ),
                       ),
@@ -166,10 +167,10 @@ class _RideAssistanceSheetState extends State<RideAssistanceSheet> {
                       maxLines: 4,
                       maxLength: assistanceNoteMax,
                       textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(
-                        labelText: 'Anything else the driver should know',
-                        helperText: 'Only the driver who takes your ride sees this.',
-                        border: OutlineInputBorder(),
+                      decoration: InputDecoration(
+                        labelText: context.t.placesAssistNoteLabel,
+                        helperText: context.t.placesAssistNoteHelper,
+                        border: const OutlineInputBorder(),
                       ),
                     ),
                   ],
@@ -192,7 +193,7 @@ class _RideAssistanceSheetState extends State<RideAssistanceSheet> {
                   key: const ValueKey('assist-cancel'),
                   style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(context.t.placesCancel),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
@@ -207,7 +208,7 @@ class _RideAssistanceSheetState extends State<RideAssistanceSheet> {
                           ),
                         )
                       : null,
-                  child: const Text('Done'),
+                  child: Text(context.t.placesDone),
                 ),
               ]),
             ),
@@ -320,7 +321,7 @@ class RideAssistanceView extends StatelessWidget {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              title ?? 'Rider needs assistance',
+              title ?? context.t.placesAssistFlag,
               key: const ValueKey('assist-flag'),
               style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
@@ -361,7 +362,7 @@ class RideAssistanceView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              "Any note from the rider shows once you accept.",
+              context.t.placesAssistNoteAfterAccept,
               key: const ValueKey('assist-note-after-accept'),
               style: t.textTheme.bodySmall?.copyWith(color: muted),
             ),
@@ -384,7 +385,7 @@ class OptionChargesLine extends StatelessWidget {
     if (text == null) return const SizedBox.shrink();
     final t = Theme.of(context);
     return Text(
-      'Fare includes $text',
+      context.t.placesFareIncludes(text),
       key: const ValueKey('option-charges-line'),
       style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
     );

@@ -13,6 +13,7 @@ import '../../core/contact_phone.dart';
 import '../../core/picked_contact.dart';
 import '../../platform/web_contacts.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
@@ -55,15 +56,16 @@ final contactPickerProvider = Provider<Future<PickedContact?> Function()?>((ref)
 });
 
 /// Why an emergency contact can't be saved yet: a name is needed, and a
-/// phone number of at least 6 digits. Nulls when it's fine.
-({String? name, String? phone}) emergencyContactErrors(String name, String phone) {
+/// phone number of at least 6 digits. Nulls when it's fine. In the user's
+/// language with [l], else English.
+({String? name, String? phone}) emergencyContactErrors(String name, String phone, [AppLocalizations? l]) {
   final digits = phone.replaceAll(RegExp(r'\D'), '');
   return (
-    name: name.trim().isEmpty ? 'Enter a name' : null,
+    name: name.trim().isEmpty ? l?.accountEnterName ?? 'Enter a name' : null,
     phone: digits.isEmpty
-        ? 'Enter a phone number'
+        ? l?.accountEnterPhone ?? 'Enter a phone number'
         : digits.length < 6
-            ? 'Enter a full phone number'
+            ? l?.accountEnterFullPhone ?? 'Enter a full phone number'
             : null,
   );
 }
@@ -88,7 +90,7 @@ class EmergencyContactsScreen extends ConsumerWidget {
           // Save checks both fields in place: the dialog stays open with the
           // reason under the field instead of closing without saving.
           void save() {
-            final errors = emergencyContactErrors(name.text, phone.text);
+            final errors = emergencyContactErrors(name.text, phone.text, ctx.t);
             setDialog(() {
               nameError = errors.name;
               phoneError = errors.phone;
@@ -103,7 +105,7 @@ class EmergencyContactsScreen extends ConsumerWidget {
             // fields (they say what they are).
             title: MediaQuery.sizeOf(ctx).height - MediaQuery.viewInsetsOf(ctx).bottom < 300
                 ? null
-                : Text(c == null ? 'Add contact' : 'Edit contact'),
+                : Text(c == null ? ctx.t.accountAddContact : ctx.t.accountEditContact),
             content: Column(mainAxisSize: MainAxisSize.min, children: [
               if (pick != null)
                 Align(
@@ -111,7 +113,7 @@ class EmergencyContactsScreen extends ConsumerWidget {
                   child: BusyButton.text(
                     key: const ValueKey('contact-pick'),
                     icon: const Icon(Icons.contacts_outlined),
-                    child: const Text('Contacts'),
+                    child: Text(ctx.t.accountContacts),
                     onPressed: () async {
                       try {
                         final p = await pick();
@@ -125,7 +127,7 @@ class EmergencyContactsScreen extends ConsumerWidget {
                           unawaited(showAppNotice(
                             id: 'notice.emergency-contacts',
                             context: ctx,
-                            message: 'The selected contact has no phone number.',
+                            message: ctx.t.accountContactNoPhone,
                           ));
                         }
                       } catch (_) {
@@ -133,7 +135,7 @@ class EmergencyContactsScreen extends ConsumerWidget {
                           unawaited(showAppNotice(
                             id: 'notice.emergency-contacts',
                             context: ctx,
-                            message: "Couldn't open your contacts. Please try again.",
+                            message: ctx.t.accountContactsOpenFailed,
                             kind: NoticeKind.error,
                           ));
                         }
@@ -146,7 +148,7 @@ class EmergencyContactsScreen extends ConsumerWidget {
                 controller: name,
                 textInputAction: TextInputAction.next,
                 textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(labelText: 'Name', errorText: nameError),
+                decoration: InputDecoration(labelText: ctx.t.accountName, errorText: nameError),
                 onChanged: (_) {
                   if (nameError != null) setDialog(() => nameError = null);
                 },
@@ -170,7 +172,7 @@ class EmergencyContactsScreen extends ConsumerWidget {
                     keyboardType: TextInputType.phone,
                     textInputAction: TextInputAction.done,
                     inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d\s+()-]'))],
-                    decoration: InputDecoration(labelText: 'Phone', errorText: phoneError, errorMaxLines: 2),
+                    decoration: InputDecoration(labelText: ctx.t.accountPhone, errorText: phoneError, errorMaxLines: 2),
                     onChanged: (_) {
                       if (phoneError != null) setDialog(() => phoneError = null);
                     },
@@ -180,8 +182,8 @@ class EmergencyContactsScreen extends ConsumerWidget {
               ]),
             ]),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-              FilledButton(key: const ValueKey('contact-save'), onPressed: save, child: const Text('Save')),
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ctx.t.accountCancel)),
+              FilledButton(key: const ValueKey('contact-save'), onPressed: save, child: Text(ctx.t.accountSave)),
             ],
           );
         },
@@ -201,10 +203,10 @@ class EmergencyContactsScreen extends ConsumerWidget {
     final ok = await showAppDialog<bool>(id: 'emergency-contacts.delete',
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete contact?'),
-        content: Text('${c.name} will no longer be told about your trips in an emergency.'),
+        title: Text(ctx.t.accountDeleteContactQuestion),
+        content: Text(ctx.t.accountDeleteContactBody(c.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ctx.t.accountCancel)),
           FilledButton(
             key: const ValueKey('contact-delete-confirm'),
             style: FilledButton.styleFrom(
@@ -212,7 +214,7 @@ class EmergencyContactsScreen extends ConsumerWidget {
               foregroundColor: Theme.of(ctx).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete'),
+            child: Text(ctx.t.accountDelete),
           ),
         ],
       ),
@@ -230,14 +232,15 @@ class EmergencyContactsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final contacts = ref.watch(emergencyContactsProvider);
     final count = contacts.value?.length ?? 0;
+    final l = context.t;
     // A floating Add on a phone; beside the title from 600 wide.
     final add = count >= maxContacts
         ? null
-        : PageAddAction(onPressed: () => _edit(context, ref), label: const Text('Add contact'));
+        : PageAddAction(onPressed: () => _edit(context, ref), label: Text(l.accountAddContact));
     return Scaffold(
       appBar: AppBar(
         leading: sideMenuLeading(context),
-        title: const Text('Emergency contacts'),
+        title: Text(l.accountEmergencyContacts),
         actions: pageAddActions(context, add),
       ),
       floatingActionButton: pageAddFab(context, add),
@@ -245,10 +248,10 @@ class EmergencyContactsScreen extends ConsumerWidget {
         value: contacts,
         onRetry: () => ref.invalidate(emergencyContactsProvider),
         data: (list) => list.isEmpty
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.contact_emergency_outlined,
-                title: 'No emergency contacts',
-                message: 'Add people we can share your trip with in an emergency.',
+                title: l.accountNoEmergencyContacts,
+                message: l.accountNoEmergencyContactsBody,
               )
             : ListView(padding: EdgeInsets.only(bottom: add == null ? 16 : addActionListBottomPadding(context)), children: [
                 ResponsiveCenter(
@@ -262,13 +265,13 @@ class EmergencyContactsScreen extends ConsumerWidget {
                           onTap: () => _edit(context, ref, c),
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             IconButton(
-                              tooltip: 'Call ${c.name}',
+                              tooltip: l.accountCallName(c.name),
                               icon: const Icon(Icons.call_outlined),
                               onPressed: () => callNumber(context, c.phone),
                             ),
                             BusyIconButton(
                               key: ValueKey('contact-delete-${c.id}'),
-                              tooltip: 'Delete ${c.name}',
+                              tooltip: l.accountDeleteName(c.name),
                               icon: const Icon(Icons.delete_outline),
                               onPressed: () => _delete(context, ref, c),
                             ),
@@ -321,10 +324,10 @@ class _TripShareModeCardState extends ConsumerState<TripShareModeCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Share my trips automatically', style: t.textTheme.titleSmall),
+            Text(context.t.accountShareTripsAutomatically, style: t.textTheme.titleSmall),
             const SizedBox(height: 2),
             Text(
-              'When a trip starts, your contacts get its live link by SMS or WhatsApp.',
+              context.t.accountShareTripsBody,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
             RadioGroup<TripShareMode>(

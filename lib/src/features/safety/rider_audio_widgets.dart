@@ -2,6 +2,7 @@
 // on the booking sheet and the Safety page, the line on the rider's ride
 // screen while it records, and the driver's "Audio protection on (rider)".
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../config.dart';
@@ -24,7 +25,7 @@ Future<bool> confirmRiderAudio(BuildContext context, RiderAudioAt at) async =>
       builder: (ctx) => AlertDialog(
         key: const ValueKey('rider-audio-consent'),
         icon: const Icon(Icons.mic_none),
-        title: const Text('Turn on audio protection?'),
+        title: Text(ctx.t.safetyRiderAudioTitle),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(riderAudioConsent(at)),
@@ -33,11 +34,11 @@ Future<bool> confirmRiderAudio(BuildContext context, RiderAudioAt at) async =>
           ]),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Not now')),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(ctx.t.safetyNotNow)),
           FilledButton(
             key: const ValueKey('rider-audio-consent-on'),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Turn on'),
+            child: Text(ctx.t.safetyTurnOn),
           ),
         ],
       ),
@@ -66,7 +67,7 @@ Future<bool> showRiderAudioPrompt(BuildContext context, RiderAudioAt at) async =
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text('Turn on audio protection?',
+                  child: Text(ctx.t.safetyRiderAudioTitle,
                       style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                 ),
               ]),
@@ -76,7 +77,7 @@ Future<bool> showRiderAudioPrompt(BuildContext context, RiderAudioAt at) async =
               Text(riderAudioPrivacyLine, style: t.textTheme.bodySmall),
               const SizedBox(height: 8),
               Text(
-                'Stays on for your next rides until you turn it off under Safety.',
+                ctx.t.safetyRiderAudioStaysOn,
                 style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
@@ -85,7 +86,7 @@ Future<bool> showRiderAudioPrompt(BuildContext context, RiderAudioAt at) async =
                   child: OutlinedButton(
                     key: const ValueKey('rider-audio-prompt-not-now'),
                     onPressed: () => Navigator.of(ctx).pop(false),
-                    child: const Text('Not now'),
+                    child: Text(ctx.t.safetyNotNow),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -93,7 +94,7 @@ Future<bool> showRiderAudioPrompt(BuildContext context, RiderAudioAt at) async =
                   child: FilledButton(
                     key: const ValueKey('rider-audio-prompt-on'),
                     onPressed: () => Navigator.of(ctx).pop(true),
-                    child: const Text('Turn on'),
+                    child: Text(ctx.t.safetyTurnOn),
                   ),
                 ),
               ]),
@@ -137,13 +138,13 @@ class RiderAudioConfirmRow extends ConsumerWidget {
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Audio protection', style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+            Text(context.t.safetyAudioProtection, style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
             Text(riderAudioSummary(at), style: t.textTheme.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
           ]),
         ),
         ConfirmSwitch(
           key: const ValueKey('rider-audio-switch'),
-          semanticLabel: 'Audio protection',
+          semanticLabel: context.t.safetyAudioProtection,
           value: s.enabled,
           onChanged: !s.loaded ? null : (v) => _toggle(context, ref, v, at),
         ),
@@ -176,8 +177,8 @@ class RiderAudioCard extends ConsumerWidget {
             key: const ValueKey('rider-audio-safety-switch'),
             contentPadding: EdgeInsets.zero,
             secondary: const Icon(Icons.mic_none),
-            title: const Text('Audio protection'),
-            subtitle: Text(supported ? 'Record the trip when you ride' : 'Available in the phone app'),
+            title: Text(context.t.safetyAudioProtection),
+            subtitle: Text(supported ? context.t.safetyRiderAudioSub : context.t.safetyAppOnly),
             value: s.enabled,
             onChanged: !s.loaded || (!supported && !s.enabled) ? null : (v) => _toggle(context, ref, v, at),
           ),
@@ -185,10 +186,7 @@ class RiderAudioCard extends ConsumerWidget {
             padding: const EdgeInsets.only(right: 8),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                'When on, the trip is recorded with your phone\'s microphone once your driver starts it. '
-                'Recordings are encrypted, stay on your phone for the hours set where you ride (usually 24), '
-                'and are never playable in the app. They are only sent to our team if a ride is reported to '
-                'support and an agent asks for them. Your driver sees that audio protection is on.',
+                context.t.safetyRiderAudioBody,
                 style: t.textTheme.bodySmall,
               ),
               const SizedBox(height: 8),
@@ -200,9 +198,9 @@ class RiderAudioCard extends ConsumerWidget {
                   foregroundColor: privacyLinkColor(t),
                   textStyle: const TextStyle(decoration: TextDecoration.underline, fontWeight: FontWeight.w600),
                 ),
-                onPressed: () => openInApp(context, AppConfig.privacyUrl, title: 'Privacy Notice'),
+                onPressed: () => openInApp(context, AppConfig.privacyUrl, title: context.t.safetyPrivacyNotice),
                 icon: const Icon(Icons.open_in_new, size: 16),
-                label: const Text('Privacy Notice'),
+                label: Text(context.t.safetyPrivacyNotice),
               ),
             ]),
           ),
@@ -232,7 +230,7 @@ class RiderAudioTripLine extends ConsumerWidget {
         Icon(recording ? Icons.fiber_manual_record : Icons.mic_off_outlined,
             size: 16, color: recording ? t.colorScheme.error : t.colorScheme.outline),
         const SizedBox(width: 6),
-        Expanded(child: Text(recording ? 'Audio protection recording' : why!, style: t.textTheme.bodySmall)),
+        Expanded(child: Text(recording ? context.t.safetyRiderAudioRecording : why!, style: t.textTheme.bodySmall)),
       ]),
     );
   }

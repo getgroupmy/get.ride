@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app.dart' show routerProvider;
+import '../../l10n/l10n.dart';
 import '../../core/call_ring.dart';
 import '../../core/ride_call.dart';
 import '../../core/support_call.dart';
@@ -24,8 +25,8 @@ import '../../widgets/page_style_host.dart';
 
 /// What a device that didn't take the call says: the account's other
 /// device answered it, or placed it.
-String? rideCallElsewhereText(RideCall? call, String? me) =>
-    call != null && call.startedBy(me) ? 'Calling from another device' : 'Answered on another device';
+String? rideCallElsewhereText(BuildContext context, RideCall? call, String? me) =>
+    call != null && call.startedBy(me) ? context.t.tripCallFromOtherDevice : context.t.tripCallAnsweredElsewhere;
 
 /// Opens the phone's dialer for the fallback phone call (overridden in tests).
 final rideCallDialerProvider = Provider<Future<bool> Function(Uri)>((ref) => launchUrl);
@@ -94,7 +95,7 @@ class _RideCallScreenState extends ConsumerState<RideCallScreen> {
       final call = await repo.fetch(widget.callId);
       if (!mounted) return;
       if (call == null || !call.involves(me)) {
-        setState(() => _error = 'This call is no longer available.');
+        setState(() => _error = context.t.tripCallUnavailable);
         return;
       }
       final now = ref.read(callClockProvider)();
@@ -131,7 +132,7 @@ class _RideCallScreenState extends ConsumerState<RideCallScreen> {
         _over(call.status == CallStatus.ringing ? call.withStatus(CallStatus.missed) : call);
       }
     } catch (_) {
-      if (mounted) setState(() => _error = "Couldn't connect the call. Please try again.");
+      if (mounted) setState(() => _error = context.t.tripCallConnectFailed);
     }
   }
 
@@ -294,10 +295,10 @@ class _RideCallScreenState extends ConsumerState<RideCallScreen> {
         !_elsewhere && s == null && call != null && call.status == CallStatus.ringing && !call.startedBy(me);
     final headline =
         _error ??
-        (_elsewhere ? rideCallElsewhereText(call, me) : null) ??
+        (_elsewhere ? rideCallElsewhereText(context, call, me) : null) ??
         s?.error ??
         (call == null
-            ? 'Connecting…'
+            ? context.t.tripCallConnecting
             : s == null
             ? callHeadline(call.status, outgoing: call.startedBy(me), connected: false)
             : callHeadline(s.status, outgoing: s.outgoing, connected: s.connected, elapsed: s.elapsed));
@@ -331,7 +332,7 @@ class _RideCallScreenState extends ConsumerState<RideCallScreen> {
                     ),
                     const SizedBox(height: 20),
                     Text(
-                      call == null ? 'Call' : rideCallPeerName(call, me),
+                      call == null ? context.t.tripCallTitle : rideCallPeerName(call, me),
                       key: const ValueKey('ride-call-peer'),
                       textAlign: TextAlign.center,
                       style: t.textTheme.headlineSmall?.copyWith(color: scheme.onSurface, fontWeight: FontWeight.w700),
@@ -361,7 +362,7 @@ class _RideCallScreenState extends ConsumerState<RideCallScreen> {
                         key: const ValueKey('ride-call-close'),
                         style: FilledButton.styleFrom(minimumSize: const Size(160, 52)),
                         onPressed: _leave,
-                        child: const Text('Close'),
+                        child: Text(context.t.tripClose),
                       )
                     else if (incoming)
                       Row(
@@ -370,14 +371,14 @@ class _RideCallScreenState extends ConsumerState<RideCallScreen> {
                           _CallKey(
                             key: const ValueKey('ride-call-decline'),
                             icon: Icons.call_end,
-                            label: 'Decline',
+                            label: context.t.tripCallDecline,
                             tone: _Tone.danger,
                             onTap: _answering ? null : _decline,
                           ),
                           _CallKey(
                             key: const ValueKey('ride-call-accept'),
                             icon: Icons.call,
-                            label: 'Accept',
+                            label: context.t.tripCallAccept,
                             tone: _Tone.go,
                             busy: _answering,
                             onTap: _answering ? null : _answer,
@@ -391,21 +392,21 @@ class _RideCallScreenState extends ConsumerState<RideCallScreen> {
                           _CallKey(
                             key: const ValueKey('ride-call-mute'),
                             icon: (s?.muted ?? false) ? Icons.mic_off : Icons.mic,
-                            label: (s?.muted ?? false) ? 'Unmute' : 'Mute',
+                            label: (s?.muted ?? false) ? context.t.tripCallUnmute : context.t.tripCallMute,
                             selected: s?.muted ?? false,
                             onTap: live ? s.toggleMute : null,
                           ),
                           _CallKey(
                             key: const ValueKey('ride-call-end'),
                             icon: Icons.call_end,
-                            label: 'End',
+                            label: context.t.tripCallEnd,
                             tone: _Tone.danger,
                             onTap: live ? s.hangUp : (_error != null ? _leave : null),
                           ),
                           _CallKey(
                             key: const ValueKey('ride-call-speaker'),
                             icon: Icons.volume_up,
-                            label: 'Speaker',
+                            label: context.t.tripCallSpeaker,
                             selected: s?.speaker ?? false,
                             onTap: live ? s.toggleSpeaker : null,
                           ),
@@ -531,13 +532,13 @@ class RideCallButton extends ConsumerWidget {
               onInApp: ring,
               onPhone: dial,
               number: number,
-              inAppTitle: direct ? 'Call the booker in the app' : 'Call in the app',
+              inAppTitle: direct ? context.t.tripCallBookerInApp : context.t.tripCallInApp,
             ),
           )
         : null;
-    final label = 'Call $peerName';
+    final label = context.t.tripCallPeer(peerName);
     return Semantics(
-      onLongPressHint: more == null ? null : 'More ways to call',
+      onLongPressHint: more == null ? null : context.t.tripCallMoreWays,
       child: compact
           // A tooltip that a long press doesn't open: the long press is the
           // phone-call menu.
@@ -553,7 +554,7 @@ class RideCallButton extends ConsumerWidget {
                 label: label,
                 onTap: call,
                 onLongPress: more,
-                onLongPressHint: more == null ? null : 'More ways to call',
+                onLongPressHint: more == null ? null : context.t.tripCallMoreWays,
                 excludeSemantics: true,
                 child: TextButton(
                   key: const ValueKey('ride-call'),
@@ -573,7 +574,7 @@ class RideCallButton extends ConsumerWidget {
               icon: const Icon(Icons.call),
               onPressed: call,
               onLongPress: more,
-              label: Semantics(label: label, excludeSemantics: true, child: const Text('Call')),
+              label: Semantics(label: label, excludeSemantics: true, child: Text(context.t.tripCallButton)),
             ),
     );
   }
@@ -583,7 +584,7 @@ class RideCallButton extends ConsumerWidget {
     required VoidCallback onInApp,
     required VoidCallback onPhone,
     required String number,
-    String inAppTitle = 'Call in the app',
+    String? inAppTitle,
   }) async {
     final choice = await showAppSheet<String>(id: 'ride-call.options',
       context: context,
@@ -595,14 +596,14 @@ class RideCallButton extends ConsumerWidget {
             ListTile(
               key: const ValueKey('ride-call-in-app'),
               leading: const Icon(Icons.wifi_calling_3),
-              title: Text(inAppTitle),
-              subtitle: const Text('Uses mobile data or Wi-Fi'),
+              title: Text(inAppTitle ?? c.t.tripCallInApp),
+              subtitle: Text(c.t.tripCallUsesData),
               onTap: () => Navigator.pop(c, 'app'),
             ),
             ListTile(
               key: const ValueKey('ride-call-phone'),
               leading: const Icon(Icons.phone_outlined),
-              title: const Text('Phone call'),
+              title: Text(c.t.tripCallPhoneCall),
               subtitle: Text(number),
               onTap: () => Navigator.pop(c, 'phone'),
             ),
@@ -641,8 +642,8 @@ Future<void> startRideCall(BuildContext context, WidgetRef ref, RideRequest ride
   if (ref.read(storeReviewProvider)) {
     final me = ref.read(currentUserIdProvider);
     final driver = me != null && me == ride.partnerId;
-    return openDemoCall(context, name: driver ? (ride.riderName ?? 'Passenger') : 'Your driver',
-        role: driver ? 'Passenger' : 'Driver');
+    return openDemoCall(context, name: driver ? (ride.riderName ?? context.t.tripCallPassenger) : context.t.tripChatYourDriver,
+        role: driver ? context.t.tripCallPassenger : context.t.tripCallDriver);
   }
   // The other phone only rings once this one can be heard.
   if (!await ensureMicForCall(context, ref) || !context.mounted) return;
@@ -669,7 +670,7 @@ Future<void> startRideCall(BuildContext context, WidgetRef ref, RideRequest ride
       context: context,
       message: rideCallFailure(e),
       kind: NoticeKind.error,
-      actionLabel: phone == null ? null : 'Phone call',
+      actionLabel: phone == null ? null : context.t.tripCallPhoneCall,
       onAction: phone == null ? null : () => dialer(Uri(scheme: 'tel', path: phone)),
     ));
   }

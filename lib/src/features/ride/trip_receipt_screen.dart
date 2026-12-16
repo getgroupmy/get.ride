@@ -10,6 +10,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../../core/format.dart';
+import '../../l10n/l10n.dart';
 import '../../core/region_time.dart';
 import '../../core/ride_rating.dart';
 import '../../core/trip_receipt.dart';
@@ -51,13 +52,13 @@ class TripReceiptScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final uid = ref.watch(currentUserIdProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Trip receipt')),
+      appBar: AppBar(title: Text(context.t.tripReceiptTitle)),
       body: AsyncView(
         value: ref.watch(tripProvider(requestId)),
         onRetry: () => ref.invalidate(tripProvider(requestId)),
         data: (r) {
           if (r == null) {
-            return const EmptyState(icon: Icons.receipt_long_outlined, title: 'Trip not found');
+            return EmptyState(icon: Icons.receipt_long_outlined, title: context.t.tripReceiptNotFound);
           }
           final asDriver = r.partnerId == uid && r.riderId != uid;
           return _ReceiptBody(
@@ -158,7 +159,7 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
         children: [
           Text(
             '${tripSummaryRatedLine(stars)} '
-            '${_paused ? 'Paused while you read. Tap Close when done.' : 'Closing in $_left s. Touch to pause.'}',
+            '${_paused ? context.t.tripSummaryPaused : context.t.tripSummaryClosingIn('$_left')}',
             key: const ValueKey('trip-summary-countdown'),
             textAlign: TextAlign.center,
             style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
@@ -168,7 +169,7 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
             key: const ValueKey('trip-summary-close'),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
             onPressed: _close,
-            child: const Text('Close'),
+            child: Text(context.t.tripClose),
           ),
         ],
       ),
@@ -176,11 +177,11 @@ class _TripSummaryScreenState extends ConsumerState<TripSummaryScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text('Trip summary'),
+        title: Text(context.t.tripSummaryTitle),
         actions: [
           IconButton(
             key: const ValueKey('trip-summary-x'),
-            tooltip: 'Close',
+            tooltip: context.t.tripClose,
             icon: const Icon(Icons.close),
             onPressed: _close,
           ),
@@ -220,7 +221,7 @@ class _BookingIdRow extends StatelessWidget {
     await Clipboard.setData(ClipboardData(text: bookingNo));
     if (!context.mounted) return;
     unawaited(
-      showAppNotice(id: 'notice.trip-receipt', context: context, message: 'Booking ID copied', kind: NoticeKind.success),
+      showAppNotice(id: 'notice.trip-receipt', context: context, message: context.t.tripReceiptIdCopied, kind: NoticeKind.success),
     );
   }
 
@@ -235,7 +236,7 @@ class _BookingIdRow extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(8, 4, 0, 8),
         child: Row(
           children: [
-            Text('Booking ID', style: t.textTheme.titleSmall),
+            Text(context.t.tripReceiptBookingId, style: t.textTheme.titleSmall),
             const SizedBox(width: 12),
             // All the room the label leaves, and shrunk rather than cut off
             // at large text: the ID is read out to support.
@@ -248,7 +249,7 @@ class _BookingIdRow extends StatelessWidget {
             ),
             IconButton(
               key: const ValueKey('receipt-copy-booking-id'),
-              tooltip: 'Copy booking ID',
+              tooltip: context.t.tripReceiptCopyId,
               icon: const Icon(Icons.copy_outlined, size: 20),
               onPressed: () => _copy(context),
             ),
@@ -306,7 +307,7 @@ class _ReceiptBody extends StatelessWidget {
                       Text(rc.statusLabel, style: t.textTheme.titleMedium),
                       const SizedBox(height: 4),
                       Text(
-                        rc.charged ? formatMoney(rc.total, rc.currency) : 'No charge',
+                        rc.charged ? formatMoney(rc.total, rc.currency) : context.t.tripReceiptNoCharge,
                         key: const ValueKey('receipt-total'),
                         style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
                       ),
@@ -354,7 +355,7 @@ class _ReceiptBody extends StatelessWidget {
                       subtitle: !rc.charged || rc.startedAt == null
                           ? null
                           : Text(
-                              'Picked up ${formatInZone(rc.startedAt, rc.timezone, pattern: 'h:mm a')}',
+                              context.t.tripReceiptPickedUp(formatInZone(rc.startedAt, rc.timezone, pattern: 'h:mm a')),
                               key: const ValueKey('receipt-picked-up'),
                             ),
                     ),
@@ -363,7 +364,7 @@ class _ReceiptBody extends StatelessWidget {
                       title: Text(rc.drop),
                       subtitle: !rc.charged || rc.endedAt == null
                           ? null
-                          : Text('Dropped off ${formatInZone(rc.endedAt, rc.timezone, pattern: 'h:mm a')}'),
+                          : Text(context.t.tripReceiptDroppedOff(formatInZone(rc.endedAt, rc.timezone, pattern: 'h:mm a'))),
                     ),
                   ],
                 ),
@@ -386,20 +387,20 @@ class _ReceiptBody extends StatelessWidget {
                         _row(
                           t,
                           rc.commissionLabel,
-                          rc.commission == null ? 'Not charged yet' : '−${formatMoney(rc.commission, rc.currency)}',
+                          rc.commission == null ? context.t.tripReceiptNotChargedYet : '−${formatMoney(rc.commission, rc.currency)}',
                         ),
                         if (rc.platformFees > 0) ...[
                           const SizedBox(height: 4),
-                          _row(t, 'Platform fees', '−${formatMoney(rc.platformFees, rc.currency)}'),
+                          _row(t, context.t.tripReceiptPlatformFees, '−${formatMoney(rc.platformFees, rc.currency)}'),
                         ],
                         if (rc.standFee > 0) ...[
                           const SizedBox(height: 4),
-                          _row(t, 'Stand fee', '−${formatMoney(rc.standFee, rc.currency)}'),
+                          _row(t, context.t.tripReceiptStandFee, '−${formatMoney(rc.standFee, rc.currency)}'),
                         ],
                         const SizedBox(height: 4),
                         KeyedSubtree(
                           key: const ValueKey('receipt-earnings'),
-                          child: _row(t, 'You earn', formatMoney(rc.earnings, rc.currency), bold: true),
+                          child: _row(t, context.t.tripReceiptYouEarn, formatMoney(rc.earnings, rc.currency), bold: true),
                         ),
                       ],
                     ],
@@ -419,7 +420,7 @@ class _ReceiptBody extends StatelessWidget {
                       name: 'GET.ride ${rc.bookingNo}',
                       onLayout: (format) => buildTripReceiptPdf(rc, format: format),
                     ),
-                    child: const Text('Print'),
+                    child: Text(context.t.tripReceiptPrint),
                   ),
                   // Share or download, asked on tap.
                   BusyButton.outlined(
@@ -428,7 +429,7 @@ class _ReceiptBody extends StatelessWidget {
                     onPressed: () => sharePdfOrDownload(
                       context,
                       filename: '${rc.bookingNo}.pdf',
-                      title: 'Receipt ${rc.bookingNo}',
+                      title: context.t.tripReceiptShareTitle(rc.bookingNo),
                       build: () => buildTripReceiptPdf(rc),
                     ),
                     child: const Text('PDF'),

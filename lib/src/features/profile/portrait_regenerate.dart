@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ai_portrait.dart';
 import '../../data/portrait_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
@@ -25,7 +26,7 @@ class PortraitRegenerateRow extends ConsumerWidget {
         key: const ValueKey('profile-portrait-regenerate'),
         onPressed: state.canRegenerate(at) ? () => showPortraitRegenerate(context, ref) : null,
         icon: const Icon(Icons.auto_awesome_outlined),
-        child: const Text('New picture'),
+        child: Text(context.t.accountNewPicture),
       ),
       if (note != null)
         Padding(
@@ -53,7 +54,7 @@ Future<void> showPortraitRegenerate(BuildContext context, WidgetRef ref) async {
   );
   if (sent == true && context.mounted) {
     ref.invalidate(myPortraitProvider);
-    showInfo(context, 'Your new picture is being made. It shows on your profile when it is ready.');
+    showInfo(context, context.t.accountNewPictureBeingMade);
   }
 }
 
@@ -97,16 +98,13 @@ class _RegenerateSheetState extends ConsumerState<_RegenerateSheet> {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final problem = portraitCommentProblem(_comment.text);
+    final l = context.t;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Ask for a new picture', style: t.textTheme.titleLarge),
+        Text(l.accountAskNewPicture, style: t.textTheme.titleLarge),
         const SizedBox(height: 8),
-        const Text(
-          'Your picture is made from your verified photo, and your face stays as it is. '
-          'Tell us what to change about the clothes, background or framing. '
-          'You can ask once every 24 hours.',
-        ),
+        Text(l.accountNewPictureBody),
         const SizedBox(height: 16),
         TextField(
           key: const ValueKey('profile-portrait-comment'),
@@ -116,8 +114,8 @@ class _RegenerateSheetState extends ConsumerState<_RegenerateSheet> {
           minLines: 2,
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
-            labelText: 'What should change? (optional)',
-            hintText: 'For example: a lighter shirt, straighten the collar',
+            labelText: l.accountWhatShouldChange,
+            hintText: l.accountWhatShouldChangeHint,
             errorText: problem,
             errorMaxLines: 3,
           ),
@@ -125,12 +123,12 @@ class _RegenerateSheetState extends ConsumerState<_RegenerateSheet> {
         ),
         const SizedBox(height: 8),
         Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.accountCancel)),
           const SizedBox(width: 8),
           BusyButton.filled(
             key: const ValueKey('profile-portrait-send'),
             onPressed: problem == null ? _send : null,
-            child: const Text('Send'),
+            child: Text(l.accountSend),
           ),
         ]),
       ]),

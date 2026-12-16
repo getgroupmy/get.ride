@@ -10,6 +10,8 @@ import '../../core/ride_offers.dart';
 import '../../core/search_stage.dart';
 import '../../widgets/ride_stop_tiles.dart';
 import '../../data/models.dart';
+import '../../l10n/gen/app_localizations.dart' show lookupAppLocalizations;
+import '../../l10n/l10n.dart';
 import 'confirm_parts.dart';
 import '../../widgets/net_image.dart';
 import '../../widgets/plate_chip.dart';
@@ -63,7 +65,7 @@ class DriversVerified extends StatelessWidget {
         const SizedBox(width: 8),
         Flexible(
           child: Text(
-            'All drivers verified',
+            context.t.trackAllDriversVerified,
             style: t.textTheme.titleMedium?.copyWith(color: color ?? t.colorScheme.onSurface),
           ),
         ),
@@ -106,8 +108,8 @@ class SearchHeader extends StatelessWidget {
     final stage = offers > 0
         ? (
             id: 'offers',
-            title: offers == 1 ? '1 offer — choose a driver' : '$offers offers — choose a driver',
-            subtitle: 'Accept the one that suits you',
+            title: offers == 1 ? context.t.trackOneOffer : context.t.trackNOffers('$offers'),
+            subtitle: context.t.trackAcceptOneThatSuits,
           )
         : searchStageAt(elapsed, bidding: bidding);
     final ink = t.colorScheme.onSurface;
@@ -220,15 +222,15 @@ class SearchRaiseCard extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              to == null ? 'No offers yet' : 'Raise your fare and search again',
+              to == null ? context.t.trackNoOffersYet : context.t.trackRaiseAndSearch,
               style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
           ),
           const SizedBox(height: 4),
           Text(
             to == null
-                ? 'Your fare of $fare is as high as it can go. Drivers nearby can still take it.'
-                : 'No driver has answered at $fare yet. A higher fare often gets one sooner.',
+                ? context.t.trackFareMaxed(fare)
+                : context.t.trackNoAnswerAtFare(fare),
             key: const ValueKey('search-raise-body'),
             style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
@@ -244,7 +246,7 @@ class SearchRaiseCard extends StatelessWidget {
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
-                child: Text('Raise to $to', textAlign: TextAlign.center),
+                child: Text(context.t.trackRaiseTo(to), textAlign: TextAlign.center),
               ),
             ),
             const SizedBox(height: 4),
@@ -255,7 +257,7 @@ class SearchRaiseCard extends StatelessWidget {
               key: const ValueKey('search-keep-waiting'),
               onPressed: onKeepWaiting,
               style: TextButton.styleFrom(foregroundColor: t.colorScheme.onSurface),
-              child: const Text('Keep waiting'),
+              child: Text(context.t.trackKeepWaiting),
             ),
           ),
         ],
@@ -335,7 +337,7 @@ class SearchFareStepper extends StatelessWidget {
                 context,
                 key: const ValueKey('search-fare-lower'),
                 icon: Icons.remove,
-                tip: 'Lower',
+                tip: context.t.trackLower,
                 onTap: canLower ? onLower : null,
               ),
               Expanded(
@@ -350,7 +352,7 @@ class SearchFareStepper extends StatelessWidget {
                 context,
                 key: const ValueKey('search-fare-raise'),
                 icon: Icons.add,
-                tip: 'Raise',
+                tip: context.t.trackRaise,
                 onTap: canRaise ? onRaise : null,
               ),
             ],
@@ -583,14 +585,15 @@ List<SearchOfferView> sortOffers(List<SearchOfferView> offers) {
 }
 
 /// What Accept is read out as: "Accept RM11.00 from Mellier, 8 seconds left".
-String offerAcceptLabel(SearchOfferView o) {
-  final from = o.name == null ? '' : ' from ${o.name}';
+String offerAcceptLabel(SearchOfferView o, [AppLocalizations? l]) {
+  l ??= lookupAppLocalizations(const Locale('en'));
+  final accept = o.name == null ? l.trackAcceptOffer(o.price) : l.trackAcceptOfferFrom(o.price, o.name!);
   final left = switch (o.secondsLeft) {
     null => '',
-    1 => ', 1 second left',
-    final n => ', $n seconds left',
+    1 => l.trackOneSecondLeft,
+    final n => l.trackSecondsLeft('$n'),
   };
-  return 'Accept ${o.price}$from$left';
+  return '$accept$left';
 }
 
 /// The Accept key with the offer's time running out across it: the bright
@@ -618,7 +621,7 @@ class OfferAcceptButton extends StatelessWidget {
       container: true,
       button: true,
       enabled: onPressed != null,
-      label: semanticLabel ?? 'Accept',
+      label: semanticLabel ?? context.t.trackAccept,
       onTap: onPressed,
       excludeSemantics: true,
       child: Material(
@@ -641,10 +644,10 @@ class OfferAcceptButton extends StatelessWidget {
                   child: ColoredBox(color: offerAcceptColor),
                 ),
               ),
-              const Center(
+              Center(
                 child: Text(
-                  'Accept',
-                  style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
+                  context.t.trackAccept,
+                  style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
                 ),
               ),
             ],
@@ -701,7 +704,7 @@ class SearchOfferCard extends StatelessWidget {
                         if (o.etaMin != null) ...[
                           const SizedBox(width: 12),
                           Text(
-                            '${o.etaMin} min',
+                            context.t.trackEtaMin('${o.etaMin}'),
                             style: t.textTheme.headlineMedium?.copyWith(color: muted, fontWeight: FontWeight.w600),
                           ),
                         ],
@@ -728,7 +731,7 @@ class SearchOfferCard extends StatelessWidget {
                     children: [
                       Icon(Icons.thumb_up, size: 16, color: t.colorScheme.onSurface),
                       const SizedBox(width: 6),
-                      Text('Your fare', style: t.textTheme.titleSmall),
+                      Text(context.t.trackYourFare, style: t.textTheme.titleSmall),
                     ],
                   ),
                 ),
@@ -759,7 +762,7 @@ class SearchOfferCard extends StatelessWidget {
                       Text.rich(
                         TextSpan(
                           children: [
-                            TextSpan(text: o.name ?? 'A driver'),
+                            TextSpan(text: o.name ?? context.t.trackADriver),
                             if (o.rating != null) ...[
                               const TextSpan(text: ' '),
                               WidgetSpan(
@@ -799,7 +802,7 @@ class SearchOfferCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: SearchGreyButton(key: o.declineKey, label: 'Decline', height: 52, onPressed: o.onDecline),
+                  child: SearchGreyButton(key: o.declineKey, label: context.t.trackDecline, height: 52, onPressed: o.onDecline),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -807,7 +810,7 @@ class SearchOfferCard extends StatelessWidget {
                     key: o.acceptKey,
                     progress: o.progress,
                     onPressed: o.onAccept,
-                    semanticLabel: offerAcceptLabel(o),
+                    semanticLabel: offerAcceptLabel(o, context.t),
                     timerKey: ValueKey('offer-countdown-${o.key}'),
                   ),
                 ),
@@ -833,7 +836,7 @@ class LowestOfferBadge extends StatelessWidget {
       margin: const EdgeInsets.only(left: 8),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(6)),
-      child: Text('Lowest', style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w700)),
+      child: Text(context.t.trackLowest, style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w700)),
     );
   }
 }
@@ -1142,7 +1145,7 @@ class ChooseDriverOverlay extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          'Choose a driver',
+                          context.t.trackChooseDriver,
                           style: t.textTheme.headlineMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 4),
@@ -1228,13 +1231,13 @@ class _WhyCancelSheet extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Why do you want to cancel?',
+                    context.t.trackWhyCancel,
                     style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
                 IconButton.filledTonal(
                   key: const ValueKey('cancel-sheet-close'),
-                  tooltip: 'Close',
+                  tooltip: context.t.trackClose,
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close),
                 ),
@@ -1253,7 +1256,7 @@ class _WhyCancelSheet extends StatelessWidget {
             const SizedBox(height: 12),
             SearchGreyButton(
               key: const ValueKey('cancel-skip'),
-              label: 'Skip',
+              label: context.t.trackSkip,
               onPressed: () => Navigator.pop(context, _skip),
             ),
           ],
@@ -1279,13 +1282,13 @@ class _SureCancelSheet extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: IconButton(
-                tooltip: 'Back',
+                tooltip: context.t.trackBack,
                 onPressed: () => Navigator.pop(context, false),
                 icon: const Icon(Icons.arrow_back),
               ),
             ),
             const SizedBox(height: 8),
-            Text('Cancel your request?', style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+            Text(context.t.trackCancelYourRequest, style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 24),
             SizedBox(
               height: 56,
@@ -1298,13 +1301,13 @@ class _SureCancelSheet extends StatelessWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 18, fontWeight: FontWeight.w600),
                 ),
-                child: const Text('Keep searching'),
+                child: Text(context.t.trackKeepSearching),
               ),
             ),
             const SizedBox(height: 12),
             SearchGreyButton(
               key: const ValueKey('cancel-confirm'),
-              label: 'Cancel request',
+              label: context.t.trackCancelRequest,
               onPressed: () => Navigator.pop(context, true),
             ),
           ],

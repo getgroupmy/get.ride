@@ -7,6 +7,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/sos.dart';
@@ -38,29 +39,29 @@ Future<void> showRideSos(BuildContext context, WidgetRef ref, {String? driver, S
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
             child: Text(
-              "Whichever you choose, GET.ride's safety team is told where you are.",
+              c.t.safetySosIntro,
               style: Theme.of(c).textTheme.bodySmall,
             ),
           ),
           ListTile(
             key: const ValueKey('sos-ops'),
             leading: const Icon(Icons.support_agent),
-            title: const Text('Alert the GET.ride safety team'),
-            subtitle: const Text('They see your trip and location, and get in touch'),
+            title: Text(c.t.safetySosAlertTeam),
+            subtitle: Text(c.t.safetySosAlertTeamSub),
             onTap: () => Navigator.pop(c, 'ops'),
           ),
           ListTile(
             key: const ValueKey('sos-call'),
             leading: const Icon(Icons.call),
-            title: const Text('Call $emergencyNumber'),
-            subtitle: const Text('Police, ambulance and fire'),
+            title: Text(c.t.safetySosCall(emergencyNumber)),
+            subtitle: Text(c.t.safetySosCallSub),
             onTap: () => Navigator.pop(c, 'call'),
           ),
           ListTile(
             key: const ValueKey('sos-contacts'),
             leading: const Icon(Icons.sms_outlined),
-            title: const Text('Alert my emergency contacts'),
-            subtitle: Text(driver == null ? 'SMS with your location' : 'SMS with your location, driver and car'),
+            title: Text(c.t.safetySosContacts),
+            subtitle: Text(driver == null ? c.t.safetySosSmsLocation : c.t.safetySosSmsLocationDriver),
             onTap: () => Navigator.pop(c, 'contacts'),
           ),
         ],
@@ -70,7 +71,7 @@ Future<void> showRideSos(BuildContext context, WidgetRef ref, {String? driver, S
   if (!context.mounted || choice == null) return;
   unawaited(_alertOps(ref, rideId));
   if (choice == 'ops') {
-    showInfo(context, "GET.ride's safety team has been alerted with your location.");
+    showInfo(context, context.t.safetySosTeamAlerted);
     return;
   }
   if (choice == 'call') {
@@ -123,7 +124,7 @@ class RideSosFab extends StatelessWidget {
             child: FloatingActionButton(
               key: const ValueKey('ride-sos'),
               heroTag: null,
-              tooltip: 'SOS · Emergency',
+              tooltip: context.t.safetySosTooltip,
               backgroundColor: const Color(0xFFE53935),
               foregroundColor: Colors.white,
               onPressed: onPressed,

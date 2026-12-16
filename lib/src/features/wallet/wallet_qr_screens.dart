@@ -14,6 +14,7 @@ import '../../core/format.dart';
 import '../../core/my_qr.dart' show parsePersonalQr;
 import '../../core/wallet_qr.dart';
 import '../../data/coin_trade_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/image_share.dart';
@@ -74,17 +75,18 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
     final name = ref.watch(profileProvider).value?.name;
     if (userId == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(widget.coin ? 'GET.coin QR' : 'Receive')),
-        body: const EmptyState(icon: Icons.lock_outline, title: 'Sign in to show your code'),
+        appBar: AppBar(title: Text(widget.coin ? context.t.walletCoinQr : context.t.walletReceive)),
+        body: EmptyState(icon: Icons.lock_outline, title: context.t.walletSignInToShowCode),
       );
     }
     final expired = _amount != null && _left <= Duration.zero;
     final payload = walletQrPayload(userId, amount: _amount);
     final quote = widget.coin ? ref.watch(coinTradeQuoteProvider).value : null;
     final qrColor = widget.coin ? Colors.black : const Color(0xFFED2E67);
+    final subject = widget.coin ? context.t.walletQrSubjectCoin : context.t.walletQrSubjectPay;
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.coin ? 'GET.coin QR' : 'Receive')),
+      appBar: AppBar(title: Text(widget.coin ? context.t.walletCoinQr : context.t.walletReceive)),
       // Share and Download pinned under the page, so a short screen (360 ×
       // 640) never leaves them below the fold.
       bottomNavigationBar: SafeArea(
@@ -117,7 +119,7 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
                 name: name,
                 amountLabel: _amount == null ? null : formatMoney(_amount),
               ),
-              subject: widget.coin ? 'My GET.coin code' : 'My GET.ride pay code',
+              subject: subject,
               origin: origin,
             ),
           ),
@@ -133,8 +135,8 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
               children: [
                 Text(
                   widget.coin
-                      ? 'Scan to send GET.coin to ${name ?? 'me'}'
-                      : name ?? 'My code',
+                      ? context.t.walletScanToSendCoin(name ?? context.t.walletMe)
+                      : name ?? context.t.walletMyCode,
                   textAlign: TextAlign.center,
                   style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
@@ -175,9 +177,9 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
                             height: 240,
                             color: Colors.white.withValues(alpha: 0.92),
                             alignment: Alignment.center,
-                            child: const Text(
-                              'QR code expired',
-                              style: TextStyle(color: Colors.black, fontWeight: FontWeight.w700),
+                            child: Text(
+                              context.t.walletQrExpired,
+                              style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w700),
                             ),
                           ),
                       ],
@@ -188,7 +190,7 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
                 if (_amount != null) ...[
                   Text(formatMoney(_amount), textAlign: TextAlign.center, style: t.textTheme.headlineSmall),
                   Text(
-                    expired ? 'This code has expired.' : 'Valid for ${_left.inSeconds}s',
+                    expired ? context.t.walletCodeExpired : context.t.walletValidFor('${_left.inSeconds}'),
                     textAlign: TextAlign.center,
                     style: t.textTheme.bodySmall,
                   ),
@@ -202,7 +204,7 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
                 const SizedBox(height: 12),
                 Card(
                   child: ListTile(
-                    title: const Text('Account no.'),
+                    title: Text(context.t.walletAccountNo),
                     // The rider-facing account number, as on Receive (the
                     // user id stays inside the code). One line in a small
                     // monospace face; Copy gives the whole of it.
@@ -219,7 +221,7 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
                       ),
                     ),
                     trailing: IconButton(
-                      tooltip: 'Copy',
+                      tooltip: context.t.walletCopy,
                       icon: const Icon(Icons.copy),
                       onPressed: () async {
                         await Clipboard.setData(
@@ -229,7 +231,7 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
                           unawaited(showAppNotice(
                             id: 'notice.wallet-qr',
                             context: context,
-                            message: 'Copied',
+                            message: context.t.walletCopied,
                             kind: NoticeKind.success,
                           ));
                         }
@@ -239,7 +241,7 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Anyone who scans this in GET.ride sends you GET.coin. You accept each transfer before it arrives.',
+                  context.t.walletQrReceiveNote,
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodySmall,
                 ),
@@ -249,12 +251,12 @@ class _ReceiveQrScreenState extends ConsumerState<ReceiveQrScreen> {
                     key: const ValueKey('qr-amount'),
                     onPressed: _askAmount,
                     icon: const Icon(Icons.edit_outlined),
-                    label: Text(_amount == null ? 'Enter specific amount' : 'Enter new amount'),
+                    label: Text(_amount == null ? context.t.walletEnterSpecificAmount : context.t.walletEnterNewAmount),
                   ),
                   if (_amount != null) ...[
                     const SizedBox(height: 8),
-                    if (expired) OutlinedButton(onPressed: () => _setAmount(_amount), child: const Text('Regenerate')),
-                    TextButton(onPressed: () => _setAmount(null), child: const Text('Cancel amount')),
+                    if (expired) OutlinedButton(onPressed: () => _setAmount(_amount), child: Text(context.t.walletRegenerate)),
+                    TextButton(onPressed: () => _setAmount(null), child: Text(context.t.walletCancelAmount)),
                   ],
                 ],
               ],
@@ -286,23 +288,23 @@ class _AmountDialogState extends State<_AmountDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Enter specific amount'),
+      title: Text(context.t.walletEnterSpecificAmount),
       content: TextField(
         controller: _c,
         autofocus: true,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-        decoration: const InputDecoration(prefixText: 'RM ', labelText: 'Amount'),
+        decoration: InputDecoration(prefixText: 'RM ', labelText: context.t.walletAmount),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.walletCancel)),
         FilledButton(
           style: FilledButton.styleFrom(minimumSize: const Size(88, 40)),
           onPressed: () {
             final v = double.tryParse(_c.text.trim());
             if (v != null && v > 0 && v <= 100000) Navigator.pop(context, (v * 100).roundToDouble() / 100);
           },
-          child: const Text('Confirm'),
+          child: Text(context.t.walletConfirm),
         ),
       ],
     );
@@ -333,7 +335,7 @@ Future<void> showScanPayHelp(BuildContext context) => showAppSheet<void>(id: 'wa
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('How to pay', style: t.textTheme.titleLarge),
+            Text(c.t.walletHowToPay, style: t.textTheme.titleLarge),
             const SizedBox(height: 12),
             for (final (i, step) in scanPayHowToSteps.indexed)
               Padding(
@@ -353,7 +355,7 @@ Future<void> showScanPayHelp(BuildContext context) => showAppSheet<void>(id: 'wa
                 ),
               ),
             const SizedBox(height: 4),
-            FilledButton(onPressed: () => Navigator.pop(c), child: const Text('Got it')),
+            FilledButton(onPressed: () => Navigator.pop(c), child: Text(c.t.walletGotIt)),
           ],
         ),
       ),
@@ -419,7 +421,7 @@ class _ScanPayScreenState extends ConsumerState<ScanPayScreen> {
       case GetAccountQr(:final userId, :final amount):
         if (userId == ref.read(currentUserIdProvider)) {
           // Scanning goes on once it is read: the camera still sees the code.
-          await showAppNotice(id: 'notice.wallet-qr', context: context, message: 'That is your own code.');
+          await showAppNotice(id: 'notice.wallet-qr', context: context, message: context.t.walletOwnCode);
           _handled = false;
           return;
         }
@@ -445,7 +447,7 @@ class _ScanPayScreenState extends ConsumerState<ScanPayScreen> {
     try {
       await ref.read(scannerTorchProvider)(_scanner);
     } catch (_) {
-      if (mounted) showInfo(context, "The flashlight isn't available right now.");
+      if (mounted) showInfo(context, context.t.walletFlashlightUnavailable);
     }
   }
 
@@ -454,7 +456,7 @@ class _ScanPayScreenState extends ConsumerState<ScanPayScreen> {
     final t = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scan & Pay'),
+        title: Text(context.t.walletScanPay),
         actions: [
           ValueListenableBuilder<MobileScannerState>(
             valueListenable: _scanner,
@@ -466,10 +468,10 @@ class _ScanPayScreenState extends ConsumerState<ScanPayScreen> {
               return IconButton(
                 key: const ValueKey('scan-torch'),
                 tooltip: !available
-                    ? 'No flashlight on this device'
+                    ? context.t.walletNoFlashlight
                     : on
-                    ? 'Turn flashlight off'
-                    : 'Turn flashlight on',
+                    ? context.t.walletFlashlightOff
+                    : context.t.walletFlashlightOn,
                 isSelected: on,
                 icon: const Icon(Icons.flashlight_off_outlined),
                 selectedIcon: const Icon(Icons.flashlight_on),
@@ -479,14 +481,14 @@ class _ScanPayScreenState extends ConsumerState<ScanPayScreen> {
           ),
           IconButton(
             key: const ValueKey('scan-help'),
-            tooltip: 'How to pay',
+            tooltip: context.t.walletHowToPay,
             icon: const Icon(Icons.help_outline),
             onPressed: () => showScanPayHelp(context),
           ),
           TextButton.icon(
             onPressed: () => context.push('/wallet/receive'),
             icon: const Icon(Icons.qr_code_2),
-            label: const Text('My code'),
+            label: Text(context.t.walletMyCode),
           ),
         ],
       ),
@@ -520,8 +522,8 @@ class _ScanPayScreenState extends ConsumerState<ScanPayScreen> {
                             padding: const EdgeInsets.all(24),
                             child: Text(
                               e.errorCode == MobileScannerErrorCode.permissionDenied
-                                  ? 'Camera access is off. Allow it in your settings to scan, or enter the code below.'
-                                  : 'The camera is not available here. Enter the code below instead.',
+                                  ? context.t.walletCameraOff
+                                  : context.t.walletCameraUnavailable,
                               textAlign: TextAlign.center,
                               style: const TextStyle(color: Colors.white),
                             ),
@@ -540,7 +542,7 @@ class _ScanPayScreenState extends ConsumerState<ScanPayScreen> {
                       : Padding(
                           padding: const EdgeInsets.only(top: 12, bottom: 16),
                           child: Text(
-                            'Point the camera at a GET.ride QR code.',
+                            context.t.walletScanHint,
                             key: const ValueKey('scan-hint'),
                             textAlign: TextAlign.center,
                             style: t.textTheme.bodyMedium,
@@ -551,10 +553,10 @@ class _ScanPayScreenState extends ConsumerState<ScanPayScreen> {
                   key: const ValueKey('scan-manual'),
                   controller: _manual,
                   decoration: InputDecoration(
-                    labelText: 'Or paste a code',
+                    labelText: context.t.walletPasteCode,
                     prefixIcon: const Icon(Icons.keyboard_outlined),
                     suffixIcon: BusyIconButton(
-                      tooltip: 'Continue',
+                      tooltip: context.t.walletContinue,
                       icon: const Icon(Icons.arrow_forward),
                       onPressed: () => _handle(_manual.text),
                     ),
