@@ -31,6 +31,7 @@ import '../../widgets/side_menu_host.dart';
 import '../../widgets/page_style_host.dart';
 import 'grant_capture.dart';
 import 'vehicle_service_parts.dart';
+import '../../l10n/l10n.dart';
 
 typedef _Entries = List<({String id, Map<String, dynamic> values})>;
 
@@ -40,9 +41,9 @@ Color _toneColor(VehicleApprovalTone t) => switch (t) {
       VehicleApprovalTone.pending => Colors.blue,
     };
 
-String _vehicleTitle(Map<String, dynamic> v) {
+String _vehicleTitle(BuildContext context, Map<String, dynamic> v) {
   final name = '${v['make'] ?? ''} ${v['model'] ?? ''}'.trim();
-  return name.isEmpty ? 'New vehicle' : name;
+  return name.isEmpty ? context.t.drvVehNewVehicle : name;
 }
 
 // ---- My vehicles -------------------------------------------------------------
@@ -82,10 +83,10 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
     final ok = await showAppDialog<bool>(id: 'vehicles.remove-draft',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(plate.isEmpty ? 'Remove this draft?' : 'Remove $plate?'),
-        content: const Text('This draft vehicle and what you entered for it will be removed. You can add it again later.'),
+        title: Text(plate.isEmpty ? context.t.drvVehRemoveDraftQ : context.t.drvVehRemovePlateQ(plate)),
+        content: Text(context.t.drvVehRemoveDraftBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.drvVehKeep)),
           FilledButton(
             key: const ValueKey('vehicle-remove-confirm'),
             style: FilledButton.styleFrom(
@@ -94,7 +95,7 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
               foregroundColor: Theme.of(c).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Remove'),
+            child: Text(context.t.drvVehRemove),
           ),
         ],
       ),
@@ -106,9 +107,8 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
       showInfo(
         context,
         removed
-            ? (plate.isEmpty ? 'Draft removed.' : '$plate removed.')
-            : "This vehicle can't be removed any more: it has been sent for review or is in use. "
-                  'Contact support if it should go.',
+            ? (plate.isEmpty ? context.t.drvVehDraftRemoved : context.t.drvVehPlateRemoved(plate))
+            : context.t.drvVehCantRemove,
       );
     } catch (e) {
       if (mounted) showError(context, e);
@@ -124,12 +124,12 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
   }
 
   /// A floating Add on a phone; beside the title from 600 wide.
-  late final _add = PageAddAction(onPressed: () => _open('/drive/vehicles/new'), label: const Text('Add vehicle'));
+  late final _add = PageAddAction(onPressed: () => _open('/drive/vehicles/new'), label: Text(context.t.drvVehAddVehicle));
 
   Widget _scaffold(BuildContext context) => Scaffold(
         appBar: AppBar(
           leading: sideMenuLeading(context),
-          title: const Text('My vehicles'),
+          title: Text(context.t.drvVehMyVehicles),
           actions: pageAddActions(context, _add),
         ),
         floatingActionButton: pageAddFab(context, _add),
@@ -139,19 +139,19 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
             if (snap.hasError) {
               return EmptyState(
                 icon: Icons.cloud_off,
-                title: 'Could not load your vehicles',
+                title: context.t.drvVehLoadVehiclesError,
                 message: errorText(snap.error!),
                 action: FilledButton(
-                    onPressed: _reload, child: const Text('Try again')),
+                    onPressed: _reload, child: Text(context.t.drvVehTryAgain)),
               );
             }
             if (!snap.hasData) return const LoadingSkeletonPage();
             final list = snap.data!;
             if (list.isEmpty) {
-              return const EmptyState(
+              return EmptyState(
                 icon: Icons.directions_car_outlined,
-                title: 'No vehicles yet',
-                message: 'Add the vehicle you will drive. An admin reviews it before you can use it.',
+                title: context.t.drvVehNoVehicles,
+                message: context.t.drvVehNoVehiclesBody,
               );
             }
             return ResponsiveCenter(
@@ -167,9 +167,9 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                     margin: const EdgeInsets.only(bottom: 12),
                     child: ListTile(
                       leading: Icon(Icons.verified_user_outlined, color: cs.onSecondaryContainer),
-                      title: Text(n == 1 ? '1 driver request' : '$n driver requests',
+                      title: Text(n == 1 ? context.t.drvVehDriverRequestOne : context.t.drvVehDriverRequests('$n'),
                           style: TextStyle(color: cs.onSecondaryContainer, fontWeight: FontWeight.w600)),
-                      subtitle: Text('Approve or decline drivers added to your vehicles.',
+                      subtitle: Text(context.t.drvVehDriverRequestsBody,
                           style: TextStyle(color: cs.onSecondaryContainer)),
                       trailing: Icon(Icons.chevron_right, color: cs.onSecondaryContainer),
                       onTap: () => _open('/drive/vehicles/requests'),
@@ -190,13 +190,13 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(_vehicleTitle(v), maxLines: 1, overflow: TextOverflow.ellipsis),
+                            Text(_vehicleTitle(context, v), maxLines: 1, overflow: TextOverflow.ellipsis),
                             const SizedBox(height: 6),
                             step == VehicleStep.done
                                 // Read as "Status: Approved", not a tick box.
                                 ? Semantics(
                                     container: true,
-                                    label: 'Status: ${approval.label}',
+                                    label: context.t.drvVehStatus(approval.label),
                                     excludeSemantics: true,
                                     child: Chip(
                                       label: Text(approval.label),
@@ -211,7 +211,7 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                                     // Short, and free to wrap: beside a delete
                                     // button and a chevron at large text, a
                                     // one-line label was clipped.
-                                    label: Text('Draft · ${step.label} next', softWrap: true, maxLines: 4),
+                                    label: Text(context.t.drvVehDraftNext(step.label), softWrap: true, maxLines: 4),
                                     visualDensity: VisualDensity.compact,
                                     materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
@@ -223,7 +223,7 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
                                 children: [
                                   IconButton(
                                     key: ValueKey('vehicle-remove-${v['id']}'),
-                                    tooltip: 'Remove draft ${v['plate'] ?? ''}'.trim(),
+                                    tooltip: context.t.drvVehRemoveDraftTooltip('${v['plate'] ?? ''}').trim(),
                                     icon: const Icon(Icons.delete_outline),
                                     onPressed: () => _remove(v),
                                   ),
@@ -491,9 +491,9 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
 
   Future<void> _savePlate() async {
     final g = _grant;
-    if (g == null) return showError(context, 'Add your vehicle grant first.');
+    if (g == null) return showError(context, context.t.drvVehAddGrantFirst);
     final plate = normalizePlate(_plate.text);
-    setState(() => _plateError = plate.isEmpty ? 'Enter the plate number' : null);
+    setState(() => _plateError = plate.isEmpty ? context.t.drvVehEnterPlate : null);
     if (plate.isEmpty) return;
     // Make & model next, read from the grant, for its service.
     await _save(() async {
@@ -511,7 +511,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     final read = normalizePlate(g.read.plate ?? '');
     final plate = normalizePlate('${_v?['plate'] ?? ''}');
     if (read.isNotEmpty && read != plate) {
-      return showError(context, 'This grant is for $read, not $plate. Add the grant for $plate.');
+      return showError(context, context.t.drvVehGrantWrongPlate(read, plate));
     }
     await _save(() => _repo.patch(_v!, _grantPatch(g)), stayOn: VehicleStep.makeModel);
   }
@@ -524,7 +524,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     final make = typed ? _make.text.trim().toUpperCase() : _makeModel!.make;
     final model = typed ? _model.text.trim().toUpperCase() : _makeModel!.model;
     if (make.isEmpty || model.isEmpty) {
-      return showError(context, _hasGrant ? 'Enter the make and model as they are on your grant.' : 'Add your vehicle grant first.');
+      return showError(context, _hasGrant ? context.t.drvVehEnterMakeModel : context.t.drvVehAddGrantFirst);
     }
     final row = typed ? matchMakeModel(_catalogue, make, model) : null;
     // Its service: the make & model's, else the driver's choice (0249).
@@ -618,7 +618,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
   }
 
   Future<void> _submit() async {
-    if (!_docsComplete) return showError(context, 'Please upload every compulsory document before submitting.');
+    if (!_docsComplete) return showError(context, context.t.drvVehUploadAllFirst);
     await _save(() => _repo.patch(_v!, {'documents_ok': true}));
   }
 
@@ -680,20 +680,20 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     final all = _servicesFor(parseStringList(_ctx?.partner['partner_types']));
     final now = _servicesFor(_vehicleTypes);
     final next = [for (final s in all) if (s == service ? on : now.contains(s)) s];
-    if (next.isEmpty) return showError(context, 'Keep at least one service for this vehicle.');
+    if (next.isEmpty) return showError(context, context.t.drvVehKeepOneService);
     if (!on) {
       final ok = await showAppDialog<bool>(
         id: 'vehicles.remove-service',
         context: context,
         builder: (c) => AlertDialog(
-          title: Text("Don't use this vehicle for $service?"),
-          content: Text("Its $service documents won't be asked for. You can add $service back here later."),
+          title: Text(context.t.drvVehRemoveServiceQ(service)),
+          content: Text(context.t.drvVehRemoveServiceBody(service)),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.drvVehCancel)),
             FilledButton(
               key: const ValueKey('vehicle-service-remove-confirm'),
               onPressed: () => Navigator.pop(c, true),
-              child: Text('Remove $service'),
+              child: Text(context.t.drvVehRemoveService(service)),
             ),
           ],
         ),
@@ -718,9 +718,9 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Services for this vehicle', style: t.textTheme.titleMedium),
+          Text(context.t.drvVehServicesTitle, style: t.textTheme.titleMedium),
           const SizedBox(height: 4),
-          Text('Take off a service you won\'t use it for: its documents are then not asked for.',
+          Text(context.t.drvVehServicesBody,
               style: t.textTheme.bodySmall),
           const SizedBox(height: 12),
           Wrap(spacing: 8, runSpacing: 8, children: [
@@ -735,9 +735,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
           for (final e in onlyFor.entries) ...[
             const SizedBox(height: 12),
             Text(
-              '${name(e.key)} is only needed for ${e.value.join(' and ')}. You can submit without it: '
-              '${e.value.join(' and ')} stays off for this vehicle until it is uploaded and approved, '
-              'and you will be asked for it when you go online.',
+              context.t.drvVehDocOnlyFor(name(e.key), e.value.join(context.t.drvVehAndJoin)),
               key: ValueKey('vehicle-service-doc-${e.key}'),
               style: t.textTheme.bodyMedium,
             ),
@@ -760,20 +758,20 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       // again can't help, so go to the vehicles that are there.
       body = EmptyState(
         icon: Icons.no_crash_outlined,
-        title: 'This vehicle was removed',
-        message: 'It is no longer on your account. Add your vehicle again or pick another one.',
+        title: context.t.drvVehRemovedTitle,
+        message: context.t.drvVehRemovedBody,
         action: FilledButton(
           key: const ValueKey('vehicle-gone-list'),
           onPressed: () => context.go('/drive/vehicles'),
-          child: const Text('My vehicles'),
+          child: Text(context.t.drvVehMyVehicles),
         ),
       );
     } else if (_loadError != null) {
       body = EmptyState(
         icon: Icons.cloud_off,
-        title: 'Could not load the vehicle',
+        title: context.t.drvVehLoadVehicleError,
         message: errorText(_loadError!),
-        action: BusyButton.filled(onPressed: _load, child: const Text('Try again')),
+        action: BusyButton.filled(onPressed: _load, child: Text(context.t.drvVehTryAgain)),
       );
     } else if (!_loaded) {
       body = const LoadingSkeletonPage();
@@ -794,7 +792,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     return Scaffold(
       appBar: AppBar(
         leading: const BackOrGoButton(fallback: '/drive/vehicles'),
-        title: Text(plate.isEmpty ? 'Add vehicle' : plate),
+        title: Text(plate.isEmpty ? context.t.drvVehAddVehicle : plate),
       ),
       body: body,
     );
@@ -807,7 +805,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       // Said once, by the bar below.
       ExcludeSemantics(
-        child: Text(reached == VehicleStep.done ? 'All steps complete' : 'Step ${reachedIndex + 1} of ${steps.length}',
+        child: Text(reached == VehicleStep.done ? context.t.drvVehAllStepsComplete : context.t.drvVehStepOf('${reachedIndex + 1}', '${steps.length}'),
             style: t.textTheme.labelLarge),
       ),
       const SizedBox(height: 8),
@@ -815,7 +813,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       // Read as "Step 1 of 6", with the share done as its value.
       LinearProgressIndicator(
         value: ((reachedIndex + 1) / steps.length).clamp(0.0, 1.0),
-        semanticsLabel: reached == VehicleStep.done ? 'All steps complete' : 'Step ${reachedIndex + 1} of ${steps.length}',
+        semanticsLabel: reached == VehicleStep.done ? context.t.drvVehAllStepsComplete : context.t.drvVehStepOf('${reachedIndex + 1}', '${steps.length}'),
         semanticsValue: '${(((reachedIndex + 1) / steps.length).clamp(0.0, 1.0) * 100).round()}%',
       ),
       const SizedBox(height: 12),
@@ -848,8 +846,8 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     ]);
   }
 
-  Widget _continue(BusyAction? onPressed, {String label = 'Save and continue'}) =>
-      BusyButton.filled(onPressed: _busy ? null : onPressed, child: Text(label));
+  Widget _continue(BusyAction? onPressed, {String? label}) =>
+      BusyButton.filled(onPressed: _busy ? null : onPressed, child: Text(label ?? context.t.drvVehSaveAndContinue));
 
   Widget _field(
     TextEditingController c,
@@ -878,10 +876,10 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
         VehicleStep.plate => _grantStep(),
         VehicleStep.makeModel => _makeModelStep(),
         VehicleStep.yearColor => _section(
-            title: 'Year and colour',
-            subtitle: 'As shown on the registration card.',
+            title: context.t.drvVehYearColourTitle,
+            subtitle: context.t.drvVehYearColourBody,
             children: [
-              _field(_year, 'Year', keyboard: TextInputType.number, formatters: [
+              _field(_year, context.t.drvVehYear, keyboard: TextInputType.number, formatters: [
                 FilteringTextInputFormatter.digitsOnly,
                 LengthLimitingTextInputFormatter(4),
               ]),
@@ -900,7 +898,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       };
 
   /// "Add your vehicle grant" (busy while stored and read).
-  Widget _grantButton(Future<void> Function() onPressed, {String label = 'Add your vehicle grant'}) {
+  Widget _grantButton(Future<void> Function() onPressed, {String? label}) {
     final stage = _grantStage;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       BusyButton.filled(
@@ -908,10 +906,10 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
         icon: const Icon(Icons.document_scanner_outlined),
         onPressed: _busy || stage != null ? null : onPressed,
         child: Text(switch (stage) {
-          'front' => 'Adding page 1…',
-          'back' => 'Adding page 2…',
-          'reading' => 'Reading your grant…',
-          _ => label,
+          'front' => context.t.drvVehAddingPage1,
+          'back' => context.t.drvVehAddingPage2,
+          'reading' => context.t.drvVehReadingGrant,
+          _ => label ?? context.t.drvVehAddGrant,
         }),
       ),
       if (stage != null) ...[const SizedBox(height: 12), const LinearProgressIndicator()],
@@ -923,23 +921,22 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     final g = _grant;
     if (g == null) {
       return _section(
-        title: 'Add your vehicle grant',
-        subtitle: 'The vehicle grant (geran kenderaan) or MyJPJ e-VOC. We read the plate, make and model, year and '
-            'owner from it. If you started registering this vehicle before, you will carry on where you stopped.',
+        title: context.t.drvVehAddGrant,
+        subtitle: context.t.drvVehAddGrantBody,
         children: [
           _grantButton(_addGrant),
           const SizedBox(height: 8),
-          Text('Take a photo of each page (up to 2) or upload the PDF, in good light so every line can be read.',
+          Text(context.t.drvVehGrantPhotoHint,
               style: t.textTheme.bodySmall),
         ],
       );
     }
     final readPlate = normalizePlate(g.read.plate ?? '').isNotEmpty;
     return _section(
-      title: readPlate ? 'Is this your plate?' : "We couldn't read the plate",
+      title: readPlate ? context.t.drvVehIsThisPlate : context.t.drvVehCouldntReadPlate,
       subtitle: readPlate
-          ? 'Read from your vehicle grant. The make and model come from it too.'
-          : 'Type the plate number as it is on your grant, or add a clearer photo.',
+          ? context.t.drvVehPlateReadBody
+          : context.t.drvVehPlateTypeBody,
       children: [
         TextField(
           key: const ValueKey('vehicle-grant-plate'),
@@ -950,10 +947,10 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
           textCapitalization: TextCapitalization.characters,
           textInputAction: TextInputAction.done,
           decoration: InputDecoration(
-            labelText: 'Plate number',
+            labelText: context.t.drvVehPlateNumber,
             border: const OutlineInputBorder(),
             errorText: _plateError,
-            helperText: readPlate ? 'From your vehicle grant' : null,
+            helperText: readPlate ? context.t.drvVehFromGrant : null,
           ),
           onChanged: (_) {
             if (_plateError != null) setState(() => _plateError = null);
@@ -961,12 +958,12 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
           onSubmitted: (_) => _savePlate(),
         ),
         const SizedBox(height: 16),
-        _continue(_savePlate, label: 'Continue'),
+        _continue(_savePlate, label: context.t.drvVehContinue),
         const SizedBox(height: 8),
         TextButton(
           key: const ValueKey('vehicle-grant-again'),
           onPressed: _busy || _grantStage != null ? null : _addGrant,
-          child: const Text('Add the grant again'),
+          child: Text(context.t.drvVehAddGrantAgain),
         ),
       ],
     );
@@ -980,18 +977,18 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     final m = _makeModel;
     if (m == null && !_hasGrant) {
       return _section(
-        title: 'Make and model',
-        subtitle: 'They come from your vehicle grant. Add it to carry on.',
+        title: context.t.drvVehMakeModel,
+        subtitle: context.t.drvVehMakeModelNoGrant,
         children: [_grantButton(_addGrantToVehicle)],
       );
     }
     final typedMapped = m == null ? makeModelService(_catalogue, _make.text, _model.text) : '';
     final showService = m != null || (_make.text.trim().isNotEmpty && _model.text.trim().isNotEmpty);
     return _section(
-      title: 'Make and model',
+      title: context.t.drvVehMakeModel,
       subtitle: m != null
-          ? (_hasGrant ? 'As on your vehicle grant.' : 'As registered for this vehicle.')
-          : "We couldn't read them from your grant. Type them as they are on it.",
+          ? (_hasGrant ? context.t.drvVehAsOnGrant : context.t.drvVehAsRegistered)
+          : context.t.drvVehCouldntReadMakeModel,
       children: [
         if (m != null)
           Card(
@@ -999,12 +996,12 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
             child: ListTile(
               leading: const Icon(Icons.directions_car_outlined),
               title: Text('${m.make} ${m.model}'.trim(), style: t.textTheme.titleMedium),
-              subtitle: Text(_hasGrant ? 'From your vehicle grant' : 'Add your grant to confirm it'),
+              subtitle: Text(_hasGrant ? context.t.drvVehFromGrant : context.t.drvVehAddGrantToConfirm),
             ),
           )
         else ...[
-          _field(_make, 'Make', onChanged: (_) => setState(() {})),
-          _field(_model, 'Model', action: TextInputAction.done, onChanged: (_) => setState(() {})),
+          _field(_make, context.t.drvVehMake, onChanged: (_) => setState(() {})),
+          _field(_model, context.t.drvVehModel, action: TextInputAction.done, onChanged: (_) => setState(() {})),
         ],
         if (showService)
           VehicleServiceField(
@@ -1031,8 +1028,8 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     final v = _v!;
     final complete = vehiclePhotoSlots.every((s) => '${v['image_$s'] ?? ''}'.trim().isNotEmpty);
     return _section(
-      title: 'Photos of the vehicle',
-      subtitle: 'One from each side: front, left, right and back, with the plate readable at the front or back.',
+      title: context.t.drvVehPhotosTitle,
+      subtitle: context.t.drvVehPhotosBody,
       children: [
         LayoutBuilder(builder: (context, c) {
           final cols = c.maxWidth >= 520 ? 4 : 2;
@@ -1042,7 +1039,13 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
               SizedBox(
                 width: w,
                 child: ImageSlot(
-                  label: '${s[0].toUpperCase()}${s.substring(1)}',
+                  label: switch (s) {
+                    'front' => context.t.drvVehPhotoFront,
+                    'left' => context.t.drvVehPhotoLeft,
+                    'right' => context.t.drvVehPhotoRight,
+                    'back' => context.t.drvVehPhotoBack,
+                    _ => '${s[0].toUpperCase()}${s.substring(1)}',
+                  },
                   url: v['image_$s'] as String?,
                   height: 110,
                   busy: _uploadingSlot == s,
@@ -1055,35 +1058,35 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
         const SizedBox(height: 16),
         _continue(
           complete ? () => setState(() => _viewing = null) : null,
-          label: complete ? 'Continue' : 'Add all four photos',
+          label: complete ? context.t.drvVehContinue : context.t.drvVehAddAllPhotos,
         ),
       ],
     );
   }
 
   Widget _ownerStep() => _section(
-        title: 'Who owns the vehicle?',
-        subtitle: 'The registered owner, as on the registration card.',
+        title: context.t.drvVehOwnerTitle,
+        subtitle: context.t.drvVehOwnerBody,
         children: [
-          Text('Is this your own vehicle?', style: Theme.of(context).textTheme.labelLarge),
+          Text(context.t.drvVehOwnQ, style: Theme.of(context).textTheme.labelLarge),
           const SizedBox(height: 8),
           Wrap(spacing: 8, children: [
             ChoiceChip(
-              label: const Text("It's my own vehicle"),
+              label: Text(context.t.drvVehOwnYes),
               selected: _ownVehicle == true,
               onSelected: _busy ? null : (_) => _chooseOwn(true),
             ),
             ChoiceChip(
-              label: const Text("It's someone else's"),
+              label: Text(context.t.drvVehOwnNo),
               selected: _ownVehicle == false,
               onSelected: _busy ? null : (_) => _chooseOwn(false),
             ),
           ]),
           const SizedBox(height: 16),
-          _field(_ownerName, "Owner's name"),
-          _field(_ownerPhone, "Owner's phone", keyboard: TextInputType.phone),
-          _field(_ownerIc, "Owner's ID number", action: TextInputAction.done),
-          _continue(_saveOwner, label: _ownVehicle == null ? 'Select an option to continue' : 'Save and continue'),
+          _field(_ownerName, context.t.drvVehOwnerName),
+          _field(_ownerPhone, context.t.drvVehOwnerPhone, keyboard: TextInputType.phone),
+          _field(_ownerIc, context.t.drvVehOwnerId, action: TextInputAction.done),
+          _continue(_saveOwner, label: _ownVehicle == null ? context.t.drvVehSelectOption : context.t.drvVehSaveAndContinue),
         ],
       );
 
@@ -1094,8 +1097,8 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
     final entries = ref.watch(partnerTypeEntriesProvider).value;
     final made = _registered;
     return _section(
-      title: 'Vehicle documents',
-      subtitle: 'Tap each document to upload it. Every compulsory one is needed before you can submit.',
+      title: context.t.drvVehDocsTitle,
+      subtitle: context.t.drvVehDocsBody,
       children: [
         // Before "Submit for review": how each service stands with this
         // vehicle, as registration shows it.
@@ -1103,7 +1106,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
           VehicleServiceStatusBlocks(
             key: const ValueKey('vehicle-service-checks'),
             statuses: _statuses([for (final e in entries) e.values]),
-            regLabel: made == null ? 'Vehicle age' : 'Made ${made.year}',
+            regLabel: made == null ? context.t.drvVehVehicleAge : context.t.drvVehMadeYear('${made.year}'),
             registered: made,
           ),
         if (entries != null) _servicesCard(split.onlyFor, docs),
@@ -1113,14 +1116,14 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
           vehicleId: v['id'] as String,
           docs: docs,
           authUserId: _ctx!.partner['auth_user_id'] as String?,
-          title: 'Required vehicle documents',
+          title: context.t.drvVehRequiredDocs,
           onUploads: (uploads) {
             final complete = compulsoryDocsComplete(docs, uploads);
             if (mounted && complete != _docsComplete) setState(() => _docsComplete = complete);
           },
         ),
         const SizedBox(height: 16),
-        _continue(_submit, label: _docsComplete ? 'Submit for review' : 'Upload every compulsory document'),
+        _continue(_submit, label: _docsComplete ? context.t.drvVehSubmitForReview : context.t.drvVehUploadEveryDoc),
       ],
     );
   }
@@ -1133,7 +1136,7 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
       Card(
         child: ListTile(
           leading: Icon(Icons.directions_car, color: _toneColor(a.tone)),
-          title: Text('${_vehicleTitle(v)} · ${a.label}'),
+          title: Text('${_vehicleTitle(context, v)} · ${a.label}'),
           subtitle: Text(a.description),
         ),
       ),
@@ -1142,8 +1145,8 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
         child: ListTile(
           key: const ValueKey('vehicle-permit-link'),
           leading: const Icon(Icons.verified_user_outlined),
-          title: const Text('Permit'),
-          subtitle: const Text('The permits for this vehicle, to show when asked'),
+          title: Text(context.t.drvVehPermit),
+          subtitle: Text(context.t.drvVehPermitBody),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/drive/vehicles/${v['id']}/permit'),
         ),
@@ -1155,12 +1158,12 @@ class _VehicleOnboardingScreenState extends ConsumerState<VehicleOnboardingScree
         vehicleId: v['id'] as String,
         docs: docs,
         authUserId: _ctx!.partner['auth_user_id'] as String?,
-        title: 'Vehicle documents',
+        title: context.t.drvVehDocsTitle,
       ),
       const SizedBox(height: 8),
-      Text('A rejected or expired document can be uploaded again here.', style: Theme.of(context).textTheme.bodySmall),
+      Text(context.t.drvVehReuploadHint, style: Theme.of(context).textTheme.bodySmall),
       const SizedBox(height: 16),
-      BusyButton.outlined(onPressed: _busy ? null : _finish, child: const Text('Done')),
+      BusyButton.outlined(onPressed: _busy ? null : _finish, child: Text(context.t.drvVehDone)),
     ]);
   }
 }

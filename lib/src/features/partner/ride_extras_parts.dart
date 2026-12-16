@@ -10,6 +10,7 @@ import '../../config.dart';
 import '../../core/ride_extras.dart';
 import '../../data/driver_extras_repository.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../data/ride_option_providers.dart';
 import '../../data/ride_pet_repository.dart' show petConfigProvider;
 import '../../providers.dart';
@@ -30,8 +31,8 @@ class RideExtrasSettingsTile extends ConsumerWidget {
       child: ListTile(
         key: const ValueKey('ride-extras-settings'),
         leading: const Icon(Icons.pets_outlined),
-        title: const Text('Ride extras I take'),
-        subtitle: Text(off.isEmpty ? 'All of them' : '${off.length} turned off'),
+        title: Text(context.t.drvTripExtrasTitle),
+        subtitle: Text(off.isEmpty ? context.t.drvTripExtrasAll : context.t.drvTripExtrasOffCount('${off.length}')),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/account/settings/ride-extras'),
       ),
@@ -53,7 +54,7 @@ class RideExtrasScreen extends ConsumerWidget {
     );
     final count = groups.fold<int>(0, (n, g) => n + g.items.length);
     return Scaffold(
-      appBar: AppBar(title: const Text('Ride extras I take')),
+      appBar: AppBar(title: Text(context.t.drvTripExtrasTitle)),
       body: AsyncView(
         value: ref.watch(myExtrasOffProvider),
         onRetry: () => ref.invalidate(myExtrasOffProvider),
@@ -74,13 +75,13 @@ class RideExtrasScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
                   child: Text(
-                    'Requests with an extra you turn off are not offered to you. Everything is on until you turn it off.',
+                    context.t.drvTripExtrasIntro,
                     style: t.textTheme.bodyMedium?.copyWith(color: mutedTextColor(t)),
                   ),
                 ),
                 ListSearchFilter(
                   count: count,
-                  hint: 'Search extras',
+                  hint: context.t.drvTripExtrasSearch,
                   fieldKey: const ValueKey('ride-extras-search'),
                   builder: (context, q) {
                     final l = q.toLowerCase();
@@ -98,7 +99,7 @@ class RideExtrasScreen extends ConsumerWidget {
                                 if (l.isEmpty || i.label.toLowerCase().contains(l) || g.title.toLowerCase().contains(l))
                                   BusySwitchListTile(
                                     key: ValueKey('ride-extra-${i.key}'),
-                                    title: Text(g.items.length == 1 && i.label == g.title ? 'I take these' : i.label),
+                                    title: Text(g.items.length == 1 && i.label == g.title ? context.t.drvTripExtrasTakeThese : i.label),
                                     value: !off.contains(i.key),
                                     onChanged: (v) => set(i.key, v),
                                   ),
@@ -151,7 +152,7 @@ class _RideExtrasDialogState extends State<RideExtrasDialog> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    final action = widget.accepting ? 'Accept' : 'Offer fare';
+    final action = widget.accepting ? context.t.drvTripAccept : context.t.drvTripOfferFare;
     return PopScope(
       canPop: false,
       // A tap outside or Back is Cancel: the ticked boxes are still saved.
@@ -160,7 +161,7 @@ class _RideExtrasDialogState extends State<RideExtrasDialog> {
       },
       child: AlertDialog(
         key: const ValueKey('ride-extras-dialog'),
-        title: const Text('Passenger added extras'),
+        title: Text(context.t.drvTripExtrasDialogTitle),
         content: SizedBox(
           width: 420,
           child: SingleChildScrollView(
@@ -176,8 +177,7 @@ class _RideExtrasDialogState extends State<RideExtrasDialog> {
                 ),
               const SizedBox(height: 8),
               Text(
-                "Only ${widget.accepting ? 'accept' : 'offer'} if you can take these. Don't want rides like this? "
-                "Turn them off and they won't show again.",
+                widget.accepting ? context.t.drvTripExtrasOnlyAccept : context.t.drvTripExtrasOnlyOffer,
                 style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t, background: t.dialogTheme.backgroundColor)),
               ),
               for (final x in widget.extras)
@@ -186,7 +186,7 @@ class _RideExtrasDialogState extends State<RideExtrasDialog> {
                   contentPadding: EdgeInsets.zero,
                   dense: true,
                   controlAffinity: ListTileControlAffinity.leading,
-                  title: Text('Stop showing ${x.label} rides'),
+                  title: Text(context.t.drvTripExtrasStop(x.label)),
                   value: _stop.contains(x.key),
                   onChanged: (v) => setState(() => v == true ? _stop.add(x.key) : _stop.remove(x.key)),
                 ),
@@ -194,7 +194,7 @@ class _RideExtrasDialogState extends State<RideExtrasDialog> {
           ),
         ),
         actions: [
-          TextButton(key: const ValueKey('ride-extras-cancel'), onPressed: () => _close(false), child: const Text('Cancel')),
+          TextButton(key: const ValueKey('ride-extras-cancel'), onPressed: () => _close(false), child: Text(context.t.drvTripCancel)),
           FilledButton(key: const ValueKey('ride-extras-go'), onPressed: () => _close(true), child: Text(action)),
         ],
       ),

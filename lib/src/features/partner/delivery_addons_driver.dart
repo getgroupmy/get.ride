@@ -13,6 +13,7 @@ import '../../core/delivery_addons.dart';
 import '../../core/freight.dart' show freightTimerText;
 import '../../data/delivery_addons_repository.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
@@ -67,9 +68,8 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
     await showAppNotice(
       context: context,
       id: 'notice.delivery-cod',
-      title: 'Delivered, COD settled',
-      message: '${_money(amount)} moved from your GET.wallet to the sender, less the ${_money(fee)} COD fee. '
-          'Keep the cash; it replaces what left your wallet.',
+      title: context.t.drvTripCodSettled,
+      message: context.t.drvTripCodSettledBody(_money(amount), _money(fee)),
     );
   });
 
@@ -78,17 +78,14 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
       id: 'partner-trip.cod-refused',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text("Recipient won't pay?"),
-        content: const Text(
-          'The trip becomes a return to the sender at the return rate, and the sender is told. Keep the parcel safe '
-          'until then.',
-        ),
+        title: Text(context.t.drvTripCodRefuseTitle),
+        content: Text(context.t.drvTripCodRefuseBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Back')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.drvTripBack)),
           FilledButton(
             key: const ValueKey('driver-cod-refused-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Bring it back'),
+            child: Text(context.t.drvTripBringItBack),
           ),
         ],
       ),
@@ -103,7 +100,7 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
     final res = await ref.read(deliveryAddonsRepositoryProvider).returnStart(r.id);
     final fee = (res['wait_fee'] as num?)?.toDouble() ?? 0;
     if (mounted && fee > 0) {
-      showInfo(context, 'The wait at the drop-off added ${_money(fee)} to the fare.');
+      showInfo(context, context.t.drvTripWaitAdded(_money(fee)));
     }
   });
 
@@ -129,14 +126,14 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Collect ${_money(cod)} cash for the item',
+                context.t.drvTripCodCollect(_money(cod)),
                 style: t.textTheme.titleSmall?.copyWith(color: c.onTertiaryContainer, fontWeight: FontWeight.w600),
               ),
             ),
           ]),
           const SizedBox(height: 4),
           Text(
-            'Hand over the parcel only after you have the cash. Your delivery fee is paid as usual.',
+            context.t.drvTripCodHandOver,
             style: t.textTheme.bodySmall?.copyWith(color: c.onTertiaryContainer),
           ),
         ]),
@@ -148,7 +145,7 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
           color: a.codRefused ? c.errorContainer : c.secondaryContainer,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-              a.codRefused ? 'Bring the parcel back' : 'Delivered, COD settled',
+              a.codRefused ? context.t.drvTripBringParcelBack : context.t.drvTripCodSettled,
               style: t.textTheme.titleSmall?.copyWith(
                 color: a.codRefused ? c.onErrorContainer : c.onSecondaryContainer,
                 fontWeight: FontWeight.w600,
@@ -157,10 +154,8 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
             const SizedBox(height: 4),
             Text(
               a.codRefused
-                  ? 'The trip becomes a return to the sender at the return rate; the sender is told. Keep the parcel '
-                      'safe until then.'
-                  : '${_money(cod)} moved from your GET.wallet to the sender, less the ${_money(a.codFee ?? 0)} COD '
-                      'fee. Keep the cash; it replaces what left your wallet.',
+                  ? context.t.drvTripCodRefusedBody
+                  : context.t.drvTripCodSettledBody(_money(cod), _money(a.codFee ?? 0)),
               style: t.textTheme.bodySmall?.copyWith(color: a.codRefused ? c.onErrorContainer : c.onSecondaryContainer),
             ),
           ]),
@@ -171,21 +166,20 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
           key: const ValueKey('driver-cod-collect'),
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           onPressed: _busy ? null : () => _collected(a),
-          child: Text('I have the ${_money(cod)} cash'),
+          child: Text(context.t.drvTripCodHaveCash(_money(cod))),
         ));
         children.add(const SizedBox(height: 8));
         children.add(OutlinedButton(
           key: const ValueKey('driver-cod-refuse'),
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           onPressed: _busy ? null : _refused,
-          child: const Text("Recipient won't pay"),
+          child: Text(context.t.drvTripCodRefuse),
         ));
       }
       children.add(Padding(
         padding: const EdgeInsets.only(top: 6),
         child: Text(
-          'Cash you hold for COD is taken from your GET.wallet at hand-over and paid to the sender. You can carry up '
-          'to ${_money(rule.codCarry)} of COD at a time.',
+          context.t.drvTripCodCarry(_money(rule.codCarry)),
           style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
       ));
@@ -209,18 +203,18 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
         outlined: true,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-            declared == null ? 'Covered parcel' : 'Covered parcel · declared ${_money(declared)}',
+            declared == null ? context.t.drvTripCoveredParcel : context.t.drvTripCoveredParcelDeclared(_money(declared)),
             style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 4),
           Text(
-            'Take a photo at pickup and at hand-over; they are kept with the trip for any claim.',
+            context.t.drvTripCoverPhotos,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 6),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            chip('Pickup photo', r.pickupProofPath != null, const ValueKey('driver-cover-pickup')),
-            chip('Hand-over photo', r.dropoffProofPath != null, const ValueKey('driver-cover-handover')),
+            chip(context.t.drvTripPickupPhoto, r.pickupProofPath != null, const ValueKey('driver-cover-pickup')),
+            chip(context.t.drvTripHandoverPhoto, r.dropoffProofPath != null, const ValueKey('driver-cover-handover')),
           ]),
         ]),
       ));
@@ -234,14 +228,18 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
       final waited = a.returnArrivedAt == null ? 0 : waitedMinutes(a.returnArrivedAt!, now);
       final text = switch (step) {
         ReturnLegStep.outward =>
-          'After the drop-off, come back to the pickup. ${returnWaitLabel(rule)}, ${returnWaitRule(rule, _money)}.',
+          context.t.drvTripReturnOutward(returnWaitLabel(rule), returnWaitRule(rule, _money)),
         ReturnLegStep.waiting =>
-          'Waiting at the drop-off: ${freightTimerText(now.difference(a.returnArrivedAt!))}. '
-              '${returnWaitLabel(rule)}; so far ${_money(returnWaitFee(waited, rule))}.',
+          context.t.drvTripReturnWaiting(
+            freightTimerText(now.difference(a.returnArrivedAt!)),
+            returnWaitLabel(rule),
+            _money(returnWaitFee(waited, rule)),
+          ),
         ReturnLegStep.returning => a.codRefused
-            ? 'Return leg: bringing the parcel back to the sender.'
-            : 'Return leg: heading back to the pickup'
-                '${(a.returnWaitFee ?? 0) > 0 ? '. The wait added ${_money(a.returnWaitFee!)}' : ''}.',
+            ? context.t.drvTripReturnBringing
+            : (a.returnWaitFee ?? 0) > 0
+                ? context.t.drvTripReturnHeadingWait(_money(a.returnWaitFee!))
+                : context.t.drvTripReturnHeading,
         ReturnLegStep.none => '',
       };
       children.add(_Card(
@@ -253,7 +251,7 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                a.picks.roundTrip ? 'Round trip' : 'Return to the sender',
+                a.picks.roundTrip ? context.t.drvTripRoundTrip : context.t.drvTripReturnToSender,
                 style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
               ),
             ),
@@ -266,7 +264,7 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
             OutlinedButton(
               key: const ValueKey('driver-return-arrived'),
               onPressed: _busy || a.codPending ? null : _arrived,
-              child: const Text("I'm at the drop-off"),
+              child: Text(context.t.drvTripAtDropoff),
             ),
           ],
           if (onTrip && step == ReturnLegStep.waiting) ...[
@@ -274,7 +272,7 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
             FilledButton(
               key: const ValueKey('driver-return-start'),
               onPressed: _busy ? null : _startBack,
-              child: const Text('Start the return leg'),
+              child: Text(context.t.drvTripStartReturn),
             ),
           ],
         ]),
@@ -292,10 +290,10 @@ class _DeliveryAddonsDriverPanelState extends ConsumerState<DeliveryAddonsDriver
         children: [
           if (floors > 0)
             Text(
-              'Stairs without a lift: ${a.picks.stairsPickup} at pickup, ${a.picks.stairsDrop} at drop-off',
+              context.t.drvTripStairs('${a.picks.stairsPickup}', '${a.picks.stairsDrop}'),
               style: t.textTheme.bodyMedium,
             ),
-          if (level != null) Text('Cold truck: ${level.name}', style: t.textTheme.bodyMedium),
+          if (level != null) Text(context.t.drvTripColdTruck(level.name), style: t.textTheme.bodyMedium),
         ],
       ));
     }
@@ -323,9 +321,9 @@ class _Card extends StatelessWidget {
 
 /// Why a delivery with add-ons can't end yet, for the driver; null when it can.
 String? addonsCompleteProblem(RideAddons a) {
-  if (a.codPending) return "Collect the cash for the item, or tap Recipient won't pay, first.";
+  if (a.codPending) return appText.drvTripCodPendingProblem;
   if (a.picks.roundTrip && a.returnStartedAt == null) {
-    return 'Start the return leg at the drop-off; the trip ends back at the pickup.';
+    return appText.drvTripReturnPendingProblem;
   }
   return null;
 }

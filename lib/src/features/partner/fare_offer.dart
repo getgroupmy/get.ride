@@ -9,6 +9,7 @@ import '../../data/models.dart';
 import '../../data/ride_repository.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/chip_button.dart';
+import '../../l10n/l10n.dart';
 
 /// Asks how much to counter-offer on [r]; answers the amount, or null.
 Future<double?> askCounterOffer(BuildContext context, RideRequest r) => showAppSheet<double>(id: 'driver.counter-offer',
@@ -45,15 +46,16 @@ class _OfferSheetState extends State<_OfferSheet> {
     final t = Theme.of(context);
     final r = widget.ride;
     final problem = counterOfferProblem(_value, _fare);
+    final l = context.t;
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Make an offer', style: t.textTheme.titleLarge),
+          Text(l.drvHomeMakeAnOffer, style: t.textTheme.titleLarge),
           Text(
-            'The rider asks ${r.fareText(_fare)} for ${r.pickupLabel} to ${r.dropLabel}.',
+            l.drvHomeRiderAsksFor(r.fareText(_fare), r.pickupLabel, r.dropLabel),
             style: t.textTheme.bodyMedium,
           ),
           const SizedBox(height: 12),
@@ -73,14 +75,14 @@ class _OfferSheetState extends State<_OfferSheet> {
             controller: _c,
             keyboardType: TextInputType.numberWithOptions(decimal: !r.pricing.wholeFare),
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r.pricing.wholeFare ? r'[0-9]' : r'[0-9.]'))],
-            decoration: InputDecoration(labelText: 'Your price', prefixText: 'RM ', errorText: problem),
+            decoration: InputDecoration(labelText: l.drvHomeYourPrice, prefixText: 'RM ', errorText: problem),
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 12),
           FilledButton(
             key: const ValueKey('send-offer'),
             onPressed: problem == null ? () => Navigator.pop(context, _value) : null,
-            child: Text('Offer ${r.fareText(_value)}'),
+            child: Text(l.drvHomeOfferAmount(r.fareText(_value))),
           ),
         ],
       ),
@@ -157,7 +159,7 @@ class _OfferPendingDialogState extends State<OfferPendingDialog> with SingleTick
       if (_outcome != null) return;
       setState(() => _left -= const Duration(seconds: 1));
       if (_left <= Duration.zero) {
-        _finish('The rider did not answer in time. Your offer was withdrawn.', withdraw: true);
+        _finish((l) => l.drvHomeOfferTimedOut, withdraw: true);
       }
     });
   }
@@ -191,13 +193,13 @@ class _OfferPendingDialogState extends State<OfferPendingDialog> with SingleTick
       case OfferOutcome.won:
         unawaited(_check());
       case OfferOutcome.outbid:
-        _finish('Another driver got this ride.');
+        _finish((l) => l.drvHomeAnotherDriverGotRide);
       case OfferOutcome.raised:
-        _finish('The rider raised the fare. You can accept it or offer again.');
+        _finish((l) => l.drvHomeRiderRaisedFare);
       case OfferOutcome.declined:
-        _finish(o.expired ? 'The rider did not answer in time. Your offer was withdrawn.' : 'The rider declined your offer.');
+        _finish((l) => o.expired ? l.drvHomeOfferTimedOut : l.drvHomeRiderDeclinedOffer);
       case OfferOutcome.closed:
-        _finish('The rider cancelled this request.');
+        _finish((l) => l.drvHomeRiderCancelledRequest);
       case OfferOutcome.pending:
         break;
     }
@@ -211,7 +213,7 @@ class _OfferPendingDialogState extends State<OfferPendingDialog> with SingleTick
     // of several drivers') says nothing of this one: only the win and the
     // end of the request count.
     if (_rowSeen && (o == OfferOutcome.outbid || o == OfferOutcome.declined || o == OfferOutcome.raised)) {
-      if (o == OfferOutcome.outbid && r.status != RideStatus.open) _finish('Another driver got this ride.');
+      if (o == OfferOutcome.outbid && r.status != RideStatus.open) _finish((l) => l.drvHomeAnotherDriverGotRide);
       return;
     }
     switch (o) {
@@ -222,13 +224,13 @@ class _OfferPendingDialogState extends State<OfferPendingDialog> with SingleTick
         _popped = true;
         Navigator.of(context).pop(r);
       case OfferOutcome.outbid:
-        _finish('Another driver got this ride.');
+        _finish((l) => l.drvHomeAnotherDriverGotRide);
       case OfferOutcome.raised:
-        _finish('The rider raised the fare to ${r.fareText(r.fare)}. You can accept it or offer again.');
+        _finish((l) => l.drvHomeRiderRaisedFareTo(r.fareText(r.fare)));
       case OfferOutcome.declined:
-        _finish('The rider declined your offer.');
+        _finish((l) => l.drvHomeRiderDeclinedOffer);
       case OfferOutcome.closed:
-        _finish('The rider cancelled this request.');
+        _finish((l) => l.drvHomeRiderCancelledRequest);
     }
   }
 
@@ -249,11 +251,14 @@ class _OfferPendingDialogState extends State<OfferPendingDialog> with SingleTick
     _rowsSub?.cancel();
   }
 
-  void _finish(String message, {bool withdraw = false}) {
+  /// [message] is read in the language on screen once the dialog is known
+  /// to be still up.
+  void _finish(String Function(AppLocalizations l) message, {bool withdraw = false}) {
     _stop();
     if (withdraw) unawaited(widget.repo.withdrawOffer(widget.ride.id).catchError((Object _) {}));
     if (!mounted) return;
-    setState(() => _outcome = message);
+    final text = message(context.t);
+    setState(() => _outcome = text);
     _closing.forward().whenComplete(() {
       if (mounted && _closing.isCompleted) _close();
     });
@@ -270,22 +275,23 @@ class _OfferPendingDialogState extends State<OfferPendingDialog> with SingleTick
   Widget build(BuildContext context) {
     final r = widget.ride;
     final outcome = _outcome;
+    final l = context.t;
     return AlertDialog(
       key: const ValueKey('offer-pending'),
-      title: Text(outcome == null ? (widget.accepting ? 'Sent to the passenger' : 'Offer sent') : 'Offer closed'),
+      title: Text(outcome == null ? (widget.accepting ? l.drvHomeSentToPassenger : l.drvHomeOfferSent) : l.drvHomeOfferClosed),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (outcome == null) ...[
             Text(
               widget.accepting
-                  ? 'You accepted ${r.fareText(widget.amount)}. Waiting for the passenger to confirm…'
-                  : 'You offered ${r.fareText(widget.amount)}. Waiting for the rider…',
+                  ? l.drvHomeYouAcceptedWaiting(r.fareText(widget.amount))
+                  : l.drvHomeYouOfferedWaiting(r.fareText(widget.amount)),
             ),
             const SizedBox(height: 12),
             LinearProgressIndicator(value: (_left.inMilliseconds / widget.window.inMilliseconds).clamp(0.0, 1.0)),
             const SizedBox(height: 4),
-            Text('${_left.inSeconds}s'),
+            Text(l.drvHomeSecondsShort('${_left.inSeconds}')),
           ] else ...[
             Text(outcome),
             const SizedBox(height: 12),
@@ -297,7 +303,7 @@ class _OfferPendingDialogState extends State<OfferPendingDialog> with SingleTick
                   children: [
                     LinearProgressIndicator(key: const ValueKey('offer-closed-timer'), value: 1 - _closing.value),
                     const SizedBox(height: 4),
-                    Text('Closing in ${(left.inMilliseconds / 1000).ceil()}s'),
+                    Text(l.drvHomeClosingIn('${(left.inMilliseconds / 1000).ceil()}')),
                   ],
                 );
               },
@@ -313,10 +319,10 @@ class _OfferPendingDialogState extends State<OfferPendingDialog> with SingleTick
               unawaited(widget.repo.withdrawOffer(r.id).catchError((Object _) {}));
               Navigator.of(context).pop();
             },
-            child: const Text('Withdraw offer'),
+            child: Text(l.drvHomeWithdrawOffer),
           )
         else
-          TextButton(onPressed: _close, child: const Text('OK')),
+          TextButton(onPressed: _close, child: Text(l.drvHomeOk)),
       ],
     );
   }

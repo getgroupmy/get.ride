@@ -18,6 +18,7 @@ import '../../core/partner_type_rules.dart' show vehicleAgeYears;
 import '../../core/vehicle_onboarding.dart';
 import '../../widgets/search_select.dart';
 import 'registration_parts.dart';
+import '../../l10n/l10n.dart';
 
 /// The services a vehicle can be registered for; empty when they can't be
 /// read (the field then asks for nothing and the server's make & model match
@@ -56,19 +57,20 @@ class VehicleServiceField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final options = ref.watch(vehicleServiceOptionsProvider).value ?? const <VehicleServiceOption>[];
     if (mapped.trim().isNotEmpty) {
-      final name = vehicleServiceName(options, mapped) ?? 'Set by GET.ride';
+      final l = context.t;
+      final name = vehicleServiceName(options, mapped) ?? l.drvVehSetByGetRide;
       return Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: InputDecorator(
           key: const ValueKey('vehicle-service-mapped'),
-          decoration: const InputDecoration(
-            labelText: label,
-            helperText: helper,
+          decoration: InputDecoration(
+            labelText: l.drvVehServiceLabel,
+            helperText: l.drvVehServiceHelper,
             helperMaxLines: 4,
-            border: OutlineInputBorder(),
-            suffixIcon: Icon(Icons.lock_outline),
+            border: const OutlineInputBorder(),
+            suffixIcon: const Icon(Icons.lock_outline),
           ),
-          child: Text('$name · from make & model'),
+          child: Text(l.drvVehServiceFromMakeModel(name)),
         ),
       );
     }
@@ -80,8 +82,8 @@ class VehicleServiceField extends ConsumerWidget {
         isExpanded: true,
         initialValue: known ? value : null,
         decoration: InputDecoration(
-          labelText: label,
-          helperText: helper,
+          labelText: context.t.drvVehServiceLabel,
+          helperText: context.t.drvVehServiceHelper,
           helperMaxLines: 4,
           errorText: errorText,
           errorMaxLines: 2,
@@ -126,7 +128,7 @@ class VehicleServiceStatusBlocks extends StatelessWidget {
           icon: Icons.event,
           tone: anyPaused ? NoticeTone.warn : NoticeTone.info,
           children: [
-            Text(age == null ? 'Vehicle age' : '$regLabel: $age years old', style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text(age == null ? context.t.drvVehVehicleAge : context.t.drvVehAgeYearsOld(regLabel, '$age'), style: const TextStyle(fontWeight: FontWeight.w600)),
             for (final s in st)
               CheckLine(
                 ok: s.state != VehicleServiceState.pausedAge,
@@ -135,8 +137,8 @@ class VehicleServiceStatusBlocks extends StatelessWidget {
               ),
             Text(
               anyPaused
-                  ? 'You can carry on. The other services work with this vehicle; the paused one turns on when you add a newer vehicle later.'
-                  : 'We remind you a year before a limit is reached.',
+                  ? context.t.drvVehAgePausedBody
+                  : context.t.drvVehAgeRemindBody,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
@@ -145,9 +147,9 @@ class VehicleServiceStatusBlocks extends StatelessWidget {
         key: const ValueKey('vehicle-permits'),
         icon: Icons.verified_outlined,
         children: [
-          const Text('Vehicle permits', style: TextStyle(fontWeight: FontWeight.w600)),
+          Text(context.t.drvVehPermitsTitle, style: TextStyle(fontWeight: FontWeight.w600)),
           for (final s in st) CheckLine(ok: s.permit == null, paused: s.permit != null, text: vehiclePermitLine(s)),
-          Text("You don't upload these; we tell you when each one is ready.", style: Theme.of(context).textTheme.bodySmall),
+          Text(context.t.drvVehPermitsBody, style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     ]);

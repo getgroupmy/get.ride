@@ -17,6 +17,7 @@ import '../../core/format.dart';
 import '../../core/place_fees.dart' show PlaceFeeGoesTo;
 import '../../core/scheduled_rides.dart';
 import '../../data/scheduled_ride_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/offer_motion.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -47,16 +48,16 @@ class ScheduledJobsScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           leading: const BackOrGoButton(fallback: '/drive'),
-          title: const Text('Scheduled rides'),
+          title: Text(context.t.drvTripScheduledTitle),
           bottom: TabBar(
             tabs: [
-              const Tab(key: ValueKey('scheduled-tab-upcoming'), text: 'Upcoming'),
+              Tab(key: const ValueKey('scheduled-tab-upcoming'), text: context.t.drvTripUpcoming),
               Tab(
                 key: const ValueKey('scheduled-tab-mine'),
                 child: Badge(
                   isLabelVisible: incoming.isNotEmpty,
                   label: Text('${incoming.length}'),
-                  child: const Padding(padding: EdgeInsets.symmetric(horizontal: 6), child: Text('My rides')),
+                  child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6), child: Text(context.t.drvTripMyRides)),
                 ),
               ),
             ],
@@ -104,18 +105,17 @@ class _UpcomingTab extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              'Every booking still without a driver, from now (${DateFormat('EEE d MMM, h:mm a').format(now)}).',
+              context.t.drvTripUpcomingNow(DateFormat('EEE d MMM, h:mm a').format(now)),
               key: const ValueKey('scheduled-upcoming-now'),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 4),
             Text(
               config.advance
-                  ? 'Book one to make it yours. It is sent to you ${config.releaseMinutes} minutes before pickup.'
+                  ? context.t.drvTripUpcomingAdvance('${config.releaseMinutes}')
                   : config.interestNoticeMinutes > 0
-                  ? "Mark the ones you'd like. ${_noticeLabel(config.interestNoticeMinutes)} before pickup you're "
-                        'told you can accept them: the first driver to accept gets it.'
-                  : 'Each one comes to drivers nearby as a request ${config.releaseMinutes} minutes before pickup.',
+                  ? context.t.drvTripUpcomingInterest(_noticeLabel(context, config.interestNoticeMinutes))
+                  : context.t.drvTripUpcomingRelease('${config.releaseMinutes}'),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
             // Hire for several days (0327): bookings taken for every day at once.
@@ -124,12 +124,12 @@ class _UpcomingTab extends ConsumerWidget {
                 OpenHireBookingCard(booking: b, money: (v) => formatMoney(v, b.currency ?? 'MYR')),
             ],
             if (all.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 32),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 32),
                 child: EmptyState(
-                  key: ValueKey('scheduled-upcoming-empty'),
+                  key: const ValueKey('scheduled-upcoming-empty'),
                   icon: Icons.event_busy_outlined,
-                  title: 'No bookings waiting for a driver',
+                  title: context.t.drvTripNoBookingsWaiting,
                 ),
               )
             else
@@ -147,8 +147,9 @@ class _UpcomingTab extends ConsumerWidget {
   }
 }
 
-String _noticeLabel(int minutes) =>
-    minutes % 60 == 0 ? '${minutes ~/ 60} ${minutes == 60 ? 'hour' : 'hours'}' : '$minutes minutes';
+String _noticeLabel(BuildContext context, int minutes) => minutes % 60 == 0
+    ? (minutes == 60 ? context.t.drvTripOneHour : context.t.drvTripHours('${minutes ~/ 60}'))
+    : context.t.drvTripMinutes('$minutes');
 
 class _UpcomingCard extends ConsumerWidget {
   const _UpcomingCard({required this.booking, required this.config});
@@ -166,8 +167,8 @@ class _UpcomingCard extends ConsumerWidget {
         : !booking.interested
         ? null
         : from != null
-        ? "We'll tell you at ${pickupLabel(from)} when you can accept it."
-        : "You'll get it as a request when it is released.";
+        ? context.t.drvTripTellYouAt(pickupLabel(from))
+        : context.t.drvTripGetAsRequest;
     return _BookingCard(
       cardKey: ValueKey('scheduled-upcoming-${ride.id}'),
       ride: ride,
@@ -181,9 +182,9 @@ class _UpcomingCard extends ConsumerWidget {
               context,
               ref,
               () => repo.accept(ride.id),
-              done: 'Ride booked for ${pickupLabel(ride.pickupAt)}. The passenger is told.',
+              done: context.t.drvTripRideBooked(pickupLabel(ride.pickupAt)),
             ),
-            child: Text(config.advance ? 'Book this ride' : 'Accept'),
+            child: Text(config.advance ? context.t.drvTripBookThisRide : context.t.drvTripAccept),
           ),
         if (!config.advance)
           booking.interested
@@ -191,7 +192,7 @@ class _UpcomingCard extends ConsumerWidget {
                   key: ValueKey('scheduled-interest-off-${ride.id}'),
                   onPressed: () => _run(context, ref, () => repo.setInterest(ride.id, false)),
                   icon: const Icon(Icons.star),
-                  child: const Text('Interested'),
+                  child: Text(context.t.drvTripInterested),
                 )
               : BusyButton.outlined(
                   key: ValueKey('scheduled-interest-on-${ride.id}'),
@@ -200,11 +201,11 @@ class _UpcomingCard extends ConsumerWidget {
                     ref,
                     () => repo.setInterest(ride.id, true),
                     done: config.interestNoticeMinutes > 0
-                        ? "Marked. We'll tell you when you can accept it."
-                        : 'Marked.',
+                        ? context.t.drvTripMarkedTell
+                        : context.t.drvTripMarked,
                   ),
                   icon: const Icon(Icons.star_border),
-                  child: const Text("I'm interested"),
+                  child: Text(context.t.drvTripImInterested),
                 ),
       ],
     );
@@ -234,7 +235,7 @@ class _MineTab extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             if (incoming.isNotEmpty) ...[
-              Text('Requests for you', style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              Text(context.t.drvTripRequestsForYou, style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
             ],
             // Kept mounted while empty, so the last offer still slides out.
@@ -244,14 +245,13 @@ class _MineTab extends ConsumerWidget {
               EmptyState(
                 key: const ValueKey('scheduled-jobs-empty'),
                 icon: Icons.event_outlined,
-                title: 'No scheduled rides yet',
+                title: context.t.drvTripNoScheduled,
                 message: config.advance
-                    ? 'Book one on Upcoming. It is sent to you ${config.releaseMinutes} minutes before pickup.'
-                    : "Mark bookings on Upcoming that you'd like, and accept one when you're told. "
-                          'Other drivers and passengers can also send you a ride here.',
+                    ? context.t.drvTripNoScheduledAdvance('${config.releaseMinutes}')
+                    : context.t.drvTripNoScheduledInterest,
               )
             else if (rides.isNotEmpty) ...[
-              Text('Your scheduled rides', style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              Text(context.t.drvTripYourScheduled, style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               for (final r in rides)
                 _JobCard(
@@ -280,7 +280,7 @@ class _OfferCard extends ConsumerWidget {
       cardKey: ValueKey('scheduled-offer-${offer.id}'),
       ride: offer.ride,
       heading: offer.incomingTitle,
-      note: 'Answer by ${pickupLabel(offer.expiresAt)}.',
+      note: context.t.drvTripAnswerBy(pickupLabel(offer.expiresAt)),
       highlight: true,
       actions: [
         BusyButton.filled(
@@ -289,14 +289,14 @@ class _OfferCard extends ConsumerWidget {
             context,
             ref,
             () => repo.answerOffer(offer.id, accept: true),
-            done: 'Ride booked for ${pickupLabel(offer.ride.pickupAt)}. The passenger is told.',
+            done: context.t.drvTripRideBooked(pickupLabel(offer.ride.pickupAt)),
           ),
-          child: const Text('Accept'),
+          child: Text(context.t.drvTripAccept),
         ),
         BusyButton.outlined(
           key: ValueKey('scheduled-offer-decline-${offer.id}'),
-          onPressed: () => _run(context, ref, () => repo.answerOffer(offer.id, accept: false), done: 'Declined.'),
-          child: const Text('Decline'),
+          onPressed: () => _run(context, ref, () => repo.answerOffer(offer.id, accept: false), done: context.t.drvTripDeclined),
+          child: Text(context.t.drvTripDecline),
         ),
       ],
     );
@@ -314,18 +314,16 @@ class _JobCard extends ConsumerWidget {
   Future<void> _handOver(BuildContext context, WidgetRef ref) async {
     final code = await askDriverCode(
       context,
-      title: 'Hand over this ride',
-      message:
-          "Enter the other driver's My Ride code or scan their GET.me QR. The ride stays yours until they "
-          'accept it; the passenger is told when they do.',
-      action: 'Send',
+      title: context.t.drvTripHandOverRide,
+      message: context.t.drvTripHandOverRideBody,
+      action: context.t.drvTripSend,
     );
     if (code == null || !context.mounted) return;
     await _run(
       context,
       ref,
       () => ref.read(scheduledRideRepositoryProvider).handOver(ride.id, code),
-      done: 'Sent. The ride is yours until they accept it.',
+      done: context.t.drvTripHandOverSent,
     );
   }
 
@@ -333,16 +331,14 @@ class _JobCard extends ConsumerWidget {
     final ok = await showAppDialog<bool>(id: 'scheduled-jobs.let-go',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text("Can't make it?"),
-        content: const Text(
-          'The ride goes back to other drivers and the passenger is told we are finding them another driver.',
-        ),
+        title: Text(context.t.drvTripCantMakeItTitle),
+        content: Text(context.t.drvTripCantMakeItBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep ride')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.drvTripKeepRide)),
           FilledButton(
             key: const ValueKey('scheduled-job-release-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Give up ride'),
+            child: Text(context.t.drvTripGiveUpRide),
           ),
         ],
       ),
@@ -364,7 +360,7 @@ class _JobCard extends ConsumerWidget {
           FilledButton.icon(
             key: ValueKey('scheduled-job-open-${ride.id}'),
             icon: const Icon(Icons.navigation_outlined),
-            label: const Text('Open trip'),
+            label: Text(context.t.drvTripOpenTrip),
             onPressed: () => context.push('/drive/trip/$rideId'),
           ),
         if (ride.status == ScheduledStatus.assigned) ...[
@@ -375,9 +371,9 @@ class _JobCard extends ConsumerWidget {
                 context,
                 ref,
                 () => ref.read(scheduledRideRepositoryProvider).withdrawOffer(waiting.id),
-                done: 'Handover withdrawn.',
+                done: context.t.drvTripHandoverWithdrawn,
               ),
-              child: const Text('Withdraw handover'),
+              child: Text(context.t.drvTripWithdrawHandover),
             )
           else
             // Not a busy button: it would spin while the code sheet is open.
@@ -385,12 +381,12 @@ class _JobCard extends ConsumerWidget {
               key: ValueKey('scheduled-job-handover-${ride.id}'),
               onPressed: () => _handOver(context, ref),
               icon: const Icon(Icons.swap_horiz),
-              label: const Text('Hand over'),
+              label: Text(context.t.drvTripHandOver),
             ),
           BusyButton.outlined(
             key: ValueKey('scheduled-job-release-${ride.id}'),
             onPressed: () => _letGo(context, ref),
-            child: const Text("Can't make it"),
+            child: Text(context.t.drvTripCantMakeIt),
           ),
         ],
       ],
@@ -460,9 +456,9 @@ class _BookingCard extends StatelessWidget {
             Text(
               [
                 // Hourly hire (0326): its span; a hire day (0327): "Daily hire · day 2 of 3".
-                if (ride.hireDayLabel case final d?) '$d · ${ride.service ?? 'Ride'}'
-                else if (ride.hireHours case final h?) '${hireSpanText(h, ride.pickupAt)} · ${ride.service ?? 'Ride'}'
-                else ride.service ?? 'Ride',
+                if (ride.hireDayLabel case final d?) '$d · ${ride.service ?? context.t.drvTripRide}'
+                else if (ride.hireHours case final h?) '${hireSpanText(h, ride.pickupAt)} · ${ride.service ?? context.t.drvTripRide}'
+                else ride.service ?? context.t.drvTripRide,
                 if (km != null && !ride.isHire) formatDistance(km),
               ].join(' · '),
               style: t.textTheme.bodySmall?.copyWith(color: muted),
@@ -475,16 +471,16 @@ class _BookingCard extends StatelessWidget {
                 [
                   for (final l in ride.placeFees)
                     '+ ${l.label} ${formatMoney(l.amount, ride.currency ?? 'MYR')}'
-                        '${l.goesTo == PlaceFeeGoesTo.pass ? ' (passed on)' : ''}',
+                        '${l.goesTo == PlaceFeeGoesTo.pass ? context.t.drvTripPassedOn : ''}',
                 ].join(' · '),
                 key: ValueKey('scheduled-place-fees-${ride.id}'),
                 style: t.textTheme.bodySmall?.copyWith(color: muted),
               ),
             ],
             const SizedBox(height: 4),
-            Text('From ${ride.pickupAddress ?? 'pickup'}', maxLines: 2, overflow: TextOverflow.ellipsis),
+            Text(context.t.drvTripFromAddress(ride.pickupAddress ?? context.t.drvTripPickupLower), maxLines: 2, overflow: TextOverflow.ellipsis),
             Text(
-              'To ${ride.dropAddress ?? (ride.isHire ? 'no drop-off set' : 'destination')}',
+              context.t.drvTripToAddress(ride.dropAddress ?? (ride.isHire ? context.t.drvTripNoDropoffSet : context.t.drvTripDestinationLower)),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: t.textTheme.bodyMedium?.copyWith(color: muted),
@@ -526,11 +522,11 @@ class PartnerUpcomingBookingCard extends ConsumerWidget {
         leading: Icon(Icons.event_available, color: on),
         // The count in the title: a long address is cut short and would hide it.
         title: Text(
-          ['Scheduled ride', pickupLabel(next.pickupAt), if (more > 0) '+$more more'].join(' · '),
+          [context.t.drvTripScheduledRide, pickupLabel(next.pickupAt), if (more > 0) context.t.drvTripPlusMore('$more')].join(' · '),
           style: TextStyle(color: on, fontWeight: FontWeight.w600),
         ),
         subtitle: Text(
-          next.pickupAddress ?? 'Pickup',
+          next.pickupAddress ?? context.t.drvTripPickup,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(color: on),

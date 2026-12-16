@@ -33,5 +33,4601 @@
   "backend": "Backend",
   "@backend": {
     "description": "Admins only: which server the app talks to."
-  }
+  },
+  "drvRegAddVehicleGrant": "Add your vehicle grant",
+  "@drvRegAddVehicleGrant": {
+    "description": "Driver sign-up: sheet title to add the vehicle registration document (grant)."
+  },
+  "drvRegAddPage2": "Add page 2",
+  "@drvRegAddPage2": {
+    "description": "Button/title: add the second page of the vehicle grant."
+  },
+  "drvRegTakePhoto": "Take a photo",
+  "drvRegChooseFromGallery": "Choose from gallery",
+  "drvRegChoosePhoto": "Choose a photo",
+  "drvRegUploadPdf": "Upload a PDF",
+  "drvRegUploadPdfExample": "e.g. MyJPJ e-VOC",
+  "@drvRegUploadPdfExample": {
+    "description": "Example of a PDF to upload; MyJPJ e-VOC is an official document name, keep as is."
+  },
+  "drvRegGrantPageTitle": "Vehicle grant · page {page}",
+  "@drvRegGrantPageTitle": {
+    "description": "Camera screen title. {page} is the page number (1 or 2).",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegPdfNotOpened": "That PDF couldn't be opened. Take a photo of it instead.",
+  "drvRegAddPage2Q": "Add page 2?",
+  "drvRegAddPage2Body": "If your grant has a back or a second page, add it too so every detail can be read.",
+  "drvRegNoReadIt": "No, read it",
+  "@drvRegNoReadIt": {
+    "description": "Button: no second page, go ahead and read the grant."
+  },
+  "drvRegIdCheckFailed": "We couldn't check your identity just now. Please check your connection and try again.",
+  "drvRegIdReviewWhat": "carry on with your partner registration",
+  "@drvRegIdReviewWhat": {
+    "description": "Ends the sentence \"...and then you can ___.\" (lower case, no full stop)."
+  },
+  "drvRegIdVerifiedMsg": "Identity verified. You can continue your registration.",
+  "drvRegIdPendingMsg": "Thanks. Your ID is with our team for review. We'll let you know once it's approved, and then you can carry on with your registration.",
+  "drvRegVerifyCitizenId": "Verify your citizen ID",
+  "drvRegVerifyIdToRegister": "Verify your identity to register",
+  "drvRegCitizenReverifyBody": "A service you picked is for citizens only. Verify a national ID that shows you are a citizen to take it on. It takes a minute.",
+  "drvRegVerifyIdBody": "We need to confirm who you are before you register. It takes a minute, once.",
+  "drvRegScanId": "Scan your ID",
+  "drvRegQuickSelfie": "Take a quick selfie, matched to your ID",
+  "drvRegNotNow": "Not now",
+  "drvRegVerify": "Verify",
+  "@drvRegVerify": {
+    "description": "Button: start the identity check."
+  },
+  "drvRegResendQ": "Send for review again?",
+  "drvRegResendBody": "Your changes go to the admin. Drive stays locked until your application is approved.",
+  "@drvRegResendBody": {
+    "description": "\"Drive\" is the name of the app tab where the driver goes online."
+  },
+  "drvRegNotYet": "Not yet",
+  "drvRegSend": "Send",
+  "@drvRegSend": {
+    "description": "Button: send the application for review."
+  },
+  "drvRegSentForReview": "Sent for review",
+  "drvRegSentForReviewBody": "An admin will check your changes. We will notify you when it is done.",
+  "drvRegChangesNeeded": "Changes needed",
+  "@drvRegChangesNeeded": {
+    "description": "Title: the admin sent the driver application back for changes."
+  },
+  "drvRegChangesNeededBody": "An admin checked your application. Tap a line marked below to see why and fix it.",
+  "drvRegSendForReviewAgain": "Send for review again",
+  "drvRegAllFixed": "Everything rejected is fixed. Admin edits can be kept as they are or changed.",
+  "drvRegItemsLeftToFix": "{count} rejected item(s) left to fix. Admin edits can be kept as they are or changed.",
+  "@drvRegItemsLeftToFix": {
+    "description": "{count} is the number of rejected items still to fix.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegContactSupport": "Contact support",
+  "drvRegApproved": "Approved",
+  "@drvRegApproved": {
+    "description": "Status of one line of the application."
+  },
+  "drvRegRejected": "Rejected",
+  "@drvRegRejected": {
+    "description": "Status of one line of the application."
+  },
+  "drvRegChangedByAdmin": "Changed by admin",
+  "@drvRegChangedByAdmin": {
+    "description": "Status: an admin edited this line of the application."
+  },
+  "drvRegAdminsNote": "Admin's note",
+  "drvRegYouEntered": "You entered",
+  "@drvRegYouEntered": {
+    "description": "Label above the value the driver entered before the admin changed it."
+  },
+  "drvRegNow": "Now",
+  "@drvRegNow": {
+    "description": "Label above the value as it is now (after the admin changed it)."
+  },
+  "drvRegValue": "Value",
+  "@drvRegValue": {
+    "description": "Label above the value of an application line."
+  },
+  "drvRegNewFileAdded": "New file added",
+  "drvRegChanged": "Changed",
+  "@drvRegChanged": {
+    "description": "Shown when the driver has changed this line."
+  },
+  "drvRegKeepAndClose": "Keep and close",
+  "@drvRegKeepAndClose": {
+    "description": "Button: keep the admin's edit and close."
+  },
+  "drvRegDone": "Done",
+  "@drvRegDone": {
+    "description": "Button: close."
+  },
+  "drvRegNotSubmitted": "Not submitted",
+  "@drvRegNotSubmitted": {
+    "description": "Chip: the application was not submitted."
+  },
+  "drvRegOk": "OK",
+  "drvRegBeforeYouSubmit": "Before you submit",
+  "drvRegNeededLaterNote": "\"Needed\" items stop the submission. \"Later\" items only pause that service until you add them.",
+  "@drvRegNeededLaterNote": {
+    "description": "\"Needed\" and \"Later\" are the status chips of the checklist; translate them the same way as those chips."
+  },
+  "drvRegNeededBeforeSubmit": "{count} needed before you can submit",
+  "@drvRegNeededBeforeSubmit": {
+    "description": "{count} is the number of checklist items still needed.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegFixFirstOne": "Fix the first one",
+  "drvRegSubmitAnyway": "Submit anyway",
+  "drvRegSubmitAnywayNote": "Submit anyway sends it; the server answers with the reason.",
+  "@drvRegSubmitAnywayNote": {
+    "description": "\"Submit anyway\" is the button above; translate it the same way."
+  },
+  "drvRegYourArea": "your area",
+  "@drvRegYourArea": {
+    "description": "Used inside \"Citizens only in {area}: \"."
+  },
+  "drvRegSomeCitizensOnly": "Some services are for citizens only",
+  "drvRegCitizensOnlyIn": "Citizens only in {area}: ",
+  "@drvRegCitizensOnlyIn": {
+    "description": "{area} is a list of states or countries, or \"your area\". Keep the colon and the space after it.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegOpenToEveryone": "Open to everyone: ",
+  "@drvRegOpenToEveryone": {
+    "description": "Followed by a list of services. Keep the colon and the space after it."
+  },
+  "drvRegNationalityChecked": "Your nationality is checked against your ID in the next steps.",
+  "drvRegDriverPermit": "Driver permit",
+  "@drvRegDriverPermit": {
+    "description": "A driving permit a service needs (when the admin gave it no name)."
+  },
+  "drvRegVehicleService": "Vehicle service",
+  "@drvRegVehicleService": {
+    "description": "Tag on a service card: the service needs a vehicle."
+  },
+  "drvRegNoVehicle": "No vehicle",
+  "@drvRegNoVehicle": {
+    "description": "Tag on a service card: the service needs no vehicle."
+  },
+  "drvRegCardCitizensOnly": "{details} · Citizens only",
+  "@drvRegCardCitizensOnly": {
+    "description": "{details} is the service card's description line (documents, vehicle age).",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegNoServiceTypes": "No Partner Service type is offered in this area yet. Change the service area, or contact support.",
+  "@drvRegNoServiceTypes": {
+    "description": "\"Partner Service\" is the app's name for a kind of work a driver/partner can register for."
+  },
+  "drvRegSearchServiceTypes": "Search Partner Service types",
+  "drvRegMayNotBeEligible": "You may not be eligible to join some services",
+  "drvRegEligibilityLead": "{lead} These services are for citizens only in your area:",
+  "@drvRegEligibilityLead": {
+    "description": "{lead} is a sentence about the ID the driver gave (e.g. \"Your ID is a passport.\").",
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegYouPicked": "You picked: ",
+  "@drvRegYouPicked": {
+    "description": "Followed by a list of services. Keep the colon and the space after it."
+  },
+  "drvRegYouPickedCarryOn": "{services}. You can carry on; the admin decides when reviewing your application.",
+  "@drvRegYouPickedCarryOn": {
+    "description": "{services} is the list of services the driver picked.",
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegOpenToYou": "Open to you: {services}.",
+  "@drvRegOpenToYou": {
+    "description": "{services} is a list of services.",
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegChangeMyServices": "Change my services",
+  "drvRegContinue": "Continue",
+  "drvRegCancel": "Cancel",
+  "drvRegTypeIdNumber": "Type your {idType} number.",
+  "@drvRegTypeIdNumber": {
+    "description": "{idType} is the kind of ID (MyKad, MyPR, Passport…).",
+    "placeholders": {
+      "idType": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegIdNumber12Digits": "A {idType} number has 12 digits, like 900101-14-5678.",
+  "@drvRegIdNumber12Digits": {
+    "description": "{idType} is the kind of ID (MyKad, MyPR). Keep the example number as is.",
+    "placeholders": {
+      "idType": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegPassportNumberRule": "A passport number has 5 to 12 letters and digits.",
+  "drvRegNationalIdNumber": "Your national ID number",
+  "drvRegIdTypeNumber": "{idType} number",
+  "@drvRegIdTypeNumber": {
+    "description": "{idType} is the kind of ID (MyKad, MyPR, Passport) or a driver permit name.",
+    "placeholders": {
+      "idType": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegTypeExactly": "{hint} Type the number exactly as it is on your ID. It is used to check your ID photos.",
+  "@drvRegTypeExactly": {
+    "description": "{hint} is a sentence about where the number is on the ID.",
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegIsThisYourIdNumber": "Is this your ID number?",
+  "drvRegCheckEveryDigit": "Check every digit. Your ID photos must show this number.",
+  "drvRegYesCorrect": "Yes, this is correct",
+  "drvRegEditNumber": "Edit number",
+  "drvRegTakeIdPhotos": "Take photos of your ID",
+  "drvRegIdNumberConfirmed": "{idType} number (confirmed)",
+  "@drvRegIdNumberConfirmed": {
+    "description": "{idType} is the kind of ID (MyKad, MyPR, Passport).",
+    "placeholders": {
+      "idType": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegChange": "Change",
+  "@drvRegChange": {
+    "description": "Button: change this value."
+  },
+  "drvRegAdded": "Added",
+  "@drvRegAdded": {
+    "description": "Status of an upload: the file is in."
+  },
+  "drvRegRequired": "Required",
+  "@drvRegRequired": {
+    "description": "Status of an upload: still needed."
+  },
+  "drvRegBothPhotosRequired": "Both photos are required. The next screen checks the number on the card against the one you confirmed, and shows the other details we read.",
+  "drvRegReadMyId": "Read my ID",
+  "drvRegIdShort": "ID",
+  "@drvRegIdShort": {
+    "description": "Short for identity document."
+  },
+  "drvRegIdNumberMismatch": "The number on your ID doesn't match the one you typed",
+  "drvRegIdMismatchBody": "You typed {typed}; the card reads {read}. Retake the photo or correct the number. If the number you typed is right, keep it: an admin will check it against your ID photo.",
+  "@drvRegIdMismatchBody": {
+    "description": "{typed} and {read} are ID numbers.",
+    "placeholders": {
+      "typed": {
+        "type": "String"
+      },
+      "read": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegKeepAsTyped": "Keep it as typed",
+  "drvRegGoBack": "Go back",
+  "drvRegDobProblem": "Date of birth: {problem}.",
+  "@drvRegDobProblem": {
+    "description": "{problem} is what is wrong with the date typed.",
+    "placeholders": {
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegCheckYourDetails": "Check your details",
+  "drvRegReadingId": "Reading your ID…",
+  "drvRegReadFromId": "Read from your {idType}. Check each line, then confirm.",
+  "@drvRegReadFromId": {
+    "description": "{idType} is the kind of ID (MyKad, MyPR, Passport) or \"ID\".",
+    "placeholders": {
+      "idType": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegIdUnread": "We couldn't read your ID. Type your details exactly as they are on it.",
+  "drvRegFaceMatchNote": "Your selfie is matched to the photo on your ID, so your account is really you.",
+  "drvRegYouTyped": "You typed",
+  "@drvRegYouTyped": {
+    "description": "Label beside the ID number the driver typed."
+  },
+  "drvRegOnTheCard": "On the card",
+  "@drvRegOnTheCard": {
+    "description": "Label beside the ID number read from the card."
+  },
+  "drvRegNotRead": "Not read",
+  "@drvRegNotRead": {
+    "description": "The number could not be read from the card."
+  },
+  "drvRegMatches": "Matches",
+  "@drvRegMatches": {
+    "description": "The number on the card matches the one typed."
+  },
+  "drvRegRetakePhoto": "Retake photo",
+  "drvRegCorrectTheNumber": "Correct the number",
+  "@drvRegCorrectTheNumber": {
+    "description": "Button: correct the ID number."
+  },
+  "drvRegCorrectNumberTitle": "Correct the number",
+  "@drvRegCorrectNumberTitle": {
+    "description": "Dialog title: type the corrected ID number."
+  },
+  "drvRegNationality": "Nationality",
+  "drvRegMayNotBeEligibleSome": "You may not be eligible for some services",
+  "drvRegTapToSeeWhich": "Tap to see which",
+  "drvRegFullNameAsOnId": "Full name (as on ID)",
+  "drvRegDateOfBirth": "Date of birth",
+  "drvRegAddressFromId": "Address (from your verified ID)",
+  "drvRegAddressAsOnId": "Address (as on ID)",
+  "drvRegCurrentAddress": "Current address, if different (optional)",
+  "drvRegDetailsNote": "The ID number, full name and date of birth are what the admin checks against the ID photo. If a line was read wrongly, correct it here.",
+  "drvRegDetailsNoteDob": "The ID number, full name and date of birth are what the admin checks against the ID photo. For a {idType}, the date of birth must match the first six digits of the number. If a line was read wrongly, correct it here.",
+  "@drvRegDetailsNoteDob": {
+    "description": "{idType} is MyKad or MyPR.",
+    "placeholders": {
+      "idType": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegConfirmDetails": "Confirm details",
+  "drvRegSave": "Save",
+  "drvRegEnterCompanyNameReg": "Enter the company name and its registration number.",
+  "drvRegNeedsBusinessOne": "{services} needs a registered business in your area.",
+  "@drvRegNeedsBusinessOne": {
+    "description": "{services} is one service name.",
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegNeedsBusinessMany": "{services} need a registered business in your area.",
+  "@drvRegNeedsBusinessMany": {
+    "description": "{services} is a list of service names.",
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegCompanyRegistration": "Your company registration",
+  "drvRegCompanyRegistrationSub": "Upload your company registration or company profile. We read your company details from it and add them to your partner profile.",
+  "drvRegSsmDocs": "SSM certificate / company profile (Form 9, Section 17, or e-Info printout)",
+  "@drvRegSsmDocs": {
+    "description": "SSM, Form 9, Section 17 and e-Info are official Malaysian company documents; keep those names."
+  },
+  "drvRegPhotoOfDocument": "Photo of the document",
+  "drvRegOrUploadPdf": "Or upload the PDF",
+  "drvRegCheckCompanyDetails": "Check your company details",
+  "drvRegCompanyUnread": "We couldn't read the document. Type the details as they are on it.",
+  "drvRegCompanyRead": "Read from your company document. These go on your partner profile.",
+  "drvRegCompanyDocument": "Company document",
+  "drvRegSavedToPartnerProfile": "Saved to your partner profile",
+  "drvRegReplace": "Replace",
+  "@drvRegReplace": {
+    "description": "Button: replace the uploaded document."
+  },
+  "drvRegCompanyName": "Company name",
+  "drvRegRegistrationNoSsm": "Registration no. (SSM)",
+  "@drvRegRegistrationNoSsm": {
+    "description": "SSM is the Malaysian companies commission; keep it."
+  },
+  "drvRegCompanyType": "Type",
+  "@drvRegCompanyType": {
+    "description": "Field label: the type of company (Sdn Bhd, sole proprietor…)."
+  },
+  "drvRegRegisteredOnLabel": "Registered on",
+  "@drvRegRegisteredOnLabel": {
+    "description": "Date field label: the date of registration."
+  },
+  "drvRegBusinessAddress": "Business address",
+  "drvRegDirectorsOwners": "Directors / owners",
+  "drvRegSeparateWithCommas": "Separate names with commas",
+  "drvRegListedAsDirector": "You are listed as a director.",
+  "drvRegNotListedAsDirector": "You aren't listed as a director or owner. The admin checks how you drive for this company.",
+  "drvRegConfirmCompany": "Confirm company",
+  "drvRegEnterPermitCardNo": "Enter the permit card number.",
+  "drvRegPermitCantSubmit": "This permit can't be submitted",
+  "drvRegSomeChecksFailed": "Some checks didn't pass",
+  "drvRegChecksFailedBody": "{problems}\n\nLook again at what was read. If it is right, confirm it: the admin checks it when reviewing your application.",
+  "@drvRegChecksFailedBody": {
+    "description": "{problems} is the list of failed checks, one per line.",
+    "placeholders": {
+      "problems": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegConfirmAnyway": "Confirm anyway",
+  "drvRegLookAgain": "Look again",
+  "drvRegIssuedBy": " issued by {issuer}",
+  "@drvRegIssuedBy": {
+    "description": "Added after a permit name; starts with a space. {issuer} is the authority (e.g. APAD).",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegUploadPermit": "Upload your driver permit",
+  "drvRegUploadPermitSub": "We read the permit and add its details to your driver profile.",
+  "drvRegYourService": "Your service",
+  "drvRegNeedsPermit": "{service} needs a driver permit in your area: {permit}{issuer}.",
+  "@drvRegNeedsPermit": {
+    "description": "{service} is a service name; {permit} the permit name; {issuer} is \" issued by …\" or empty.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "permit": {
+        "type": "String"
+      },
+      "issuer": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegDocFront": "Front",
+  "@drvRegDocFront": {
+    "description": "The front side of a document."
+  },
+  "drvRegDocBack": "Back",
+  "@drvRegDocBack": {
+    "description": "The back side of a document."
+  },
+  "drvRegPermitPrintoutFine": "A printout of the permit is fine. Photograph it in good light so every line can be read.",
+  "drvRegReadMyPermit": "Read my permit",
+  "drvRegCheckPermitDetails": "Check your permit details",
+  "drvRegPermitUnread": "We couldn't read the permit. Type the details as they are on it.",
+  "drvRegReadFromPermit": "Read from your {permit}. These go on your driver profile.",
+  "@drvRegReadFromPermit": {
+    "description": "{permit} is the driver permit's name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegSectionCard": "Card",
+  "@drvRegSectionCard": {
+    "description": "Section heading: the permit card's details."
+  },
+  "drvRegPermitNumber": "{permit} number",
+  "@drvRegPermitNumber": {
+    "description": "{permit} is the driver permit's name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegValidFrom": "Valid from",
+  "drvRegValidUntil": "Valid until",
+  "drvRegExpiredPermitHelper": "An expired permit can't be submitted",
+  "drvRegServiceType": "Service type",
+  "drvRegIssuedByLabel": "Issued by",
+  "@drvRegIssuedByLabel": {
+    "description": "Field label: who issued the permit."
+  },
+  "drvRegSectionDriver": "Driver",
+  "@drvRegSectionDriver": {
+    "description": "Section heading: the driver's details on the permit."
+  },
+  "drvRegName": "Name",
+  "@drvRegName": {
+    "description": "Field label: the person's name."
+  },
+  "drvRegMyKadNumber": "MyKad number",
+  "@drvRegMyKadNumber": {
+    "description": "MyKad is the Malaysian ID card; keep it."
+  },
+  "drvRegSectionOperator": "Operator",
+  "@drvRegSectionOperator": {
+    "description": "Section heading: the transport operator (company) on the permit."
+  },
+  "drvRegCompanyOperator": "Company / operator",
+  "drvRegOperatorLicence": "Operator licence (permit) number",
+  "drvRegSectionVehicle": "Vehicle",
+  "@drvRegSectionVehicle": {
+    "description": "Section heading."
+  },
+  "drvRegVehicleRegNumber": "Vehicle registration number",
+  "@drvRegVehicleRegNumber": {
+    "description": "The number plate."
+  },
+  "drvRegDriverForVehicle": "Driver for this vehicle",
+  "@drvRegDriverForVehicle": {
+    "description": "Dropdown: which driver (1st, 2nd…) of the vehicle the permit is for."
+  },
+  "drvRegSectionChecks": "Checks",
+  "@drvRegSectionChecks": {
+    "description": "Section heading: the checks run on the permit."
+  },
+  "drvRegChecksNote": "A failed check asks you to look again; if you confirm it anyway, the admin checks it. An expired card can't be submitted.",
+  "drvRegUploadPermitAgain": "Upload the permit again",
+  "drvRegConfirmPermit": "Confirm permit",
+  "drvRegEnterPlateMakeModel": "Enter the plate number, make and model.",
+  "drvRegEnterRegisteredDate": "Enter the date the vehicle was registered.",
+  "drvRegEnterOwnerName": "Enter the registered owner's name.",
+  "drvRegShowPlate": "Show the number plate",
+  "drvRegShowPlateBody": "None of the four photos shows the number plate {plate}. Retake the front or back photo with the plate clear and straight on, so your vehicle can be approved automatically.",
+  "@drvRegShowPlateBody": {
+    "description": "{plate} is the vehicle's number plate.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegRetakeAPhoto": "Retake a photo",
+  "drvRegContinueAnyway": "Continue anyway",
+  "drvRegAddAllFourPhotos": "Add all four photos of the vehicle.",
+  "drvRegAddAuthorisationLetter": "Add the owner's authorisation letter.",
+  "drvRegRegisterVehicle": "Register your vehicle",
+  "drvRegRegisterVehicleSub": "Start with your vehicle grant. We keep it on your vehicle record and fill in the vehicle details from it.",
+  "drvRegGrantVoc": "Vehicle grant (geran kenderaan) / VOC",
+  "@drvRegGrantVoc": {
+    "description": "\"geran kenderaan\" is the Malay name of the document and VOC its abbreviation; keep both."
+  },
+  "drvRegGrantHowTo": "Take a photo of each page (up to 2) or upload the PDF. We read it for you.",
+  "drvRegAddingPage1": "Adding page 1…",
+  "drvRegAddingPage2": "Adding page 2…",
+  "drvRegReadingGrant": "Reading your grant…",
+  "drvRegPhotographWholePage": "Photograph the whole page in good light so every line can be read.",
+  "drvRegCheckVehicleDetails": "Check your vehicle details",
+  "drvRegGrantUnread": "We couldn't read the grant. Type the details as they are on it.",
+  "drvRegGrantRead": "Read from your vehicle grant. Check each line, then continue.",
+  "drvRegVehicleGrant": "Vehicle grant (geran kenderaan)",
+  "@drvRegVehicleGrant": {
+    "description": "\"geran kenderaan\" is the Malay name of the document; keep it."
+  },
+  "drvRegSavedToVehicleRecord": "Saved to this vehicle's record",
+  "drvRegPlateNumber": "Plate number",
+  "drvRegMake": "Make",
+  "@drvRegMake": {
+    "description": "The vehicle's manufacturer (e.g. Perodua)."
+  },
+  "drvRegModel": "Model",
+  "@drvRegModel": {
+    "description": "The vehicle's model (e.g. Myvi)."
+  },
+  "drvRegYearMade": "Year made",
+  "drvRegEngineNumber": "Engine number",
+  "drvRegChassisNumber": "Chassis number",
+  "drvRegEngineCc": "Engine capacity (cc)",
+  "drvRegRegisteredYear": "Registered {year}",
+  "@drvRegRegisteredYear": {
+    "description": "{year} is the year the vehicle was registered (may be empty).",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegRegisteredOwner": "Registered owner",
+  "drvRegOwnerIdNumber": "Owner's ID or company number (No. ID)",
+  "@drvRegOwnerIdNumber": {
+    "description": "\"No. ID\" is the label on the Malaysian grant; keep it."
+  },
+  "drvRegOwnerMatchesId": "Owner matches your ID. Nothing more is needed.",
+  "drvRegOwnerMatchesCompany": "Owner matches your company. Nothing more is needed.",
+  "drvRegSaveVehicle": "Save vehicle",
+  "drvRegOneDetailMissing": "One detail is not on your grant",
+  "drvRegSomeDetailsMissing": "Some details are not on your grant",
+  "drvRegKeyInMissing": "Key in what is missing, as it is on your vehicle, then save.",
+  "drvRegBackToDetails": "Back to the details",
+  "drvRegYourVehicle": "Your vehicle",
+  "drvRegAllPhotosAdded": "All photos added. Continue to finish registering it.",
+  "drvRegAddPhotosToFinish": "Add the photos to finish registering it.",
+  "drvRegRegisteredOn": "Registered {date}",
+  "@drvRegRegisteredOn": {
+    "description": "{date} is the date the vehicle was registered.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegEdit": "Edit",
+  "drvRegAuthorisationLetter": "Authorisation letter from the owner",
+  "drvRegAuthorisationLetterHint": "Required · on letterhead, naming you and plate {plate}",
+  "@drvRegAuthorisationLetterHint": {
+    "description": "{plate} is the vehicle's number plate.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegUploaded": "Uploaded",
+  "drvRegHireAgreement": "Rental / hire-purchase agreement",
+  "drvRegOptional": "Optional",
+  "drvRegPhotosOfVehicle": "Photos of the vehicle",
+  "drvRegPhotoFront": "Front",
+  "@drvRegPhotoFront": {
+    "description": "Photo of the vehicle from the front."
+  },
+  "drvRegPhotoLeft": "Left",
+  "@drvRegPhotoLeft": {
+    "description": "Photo of the vehicle's left side."
+  },
+  "drvRegPhotoRight": "Right",
+  "@drvRegPhotoRight": {
+    "description": "Photo of the vehicle's right side."
+  },
+  "drvRegPhotoBack": "Back",
+  "@drvRegPhotoBack": {
+    "description": "Photo of the vehicle from the back."
+  },
+  "drvRegCheckingPlate": "Checking the photos for the plate…",
+  "drvRegVerifyIdentity": "Verify your identity",
+  "drvRegVerifyIdentitySub": "Before you register, confirm who you are with your ID and a quick selfie. It takes a minute, and you will not be asked for your ID again later.",
+  "drvRegIdentityVerified": "Your identity is verified.",
+  "drvRegVerifyMyIdentity": "Verify my identity",
+  "drvRegSelectArea": "Please select at least one country, state and city you will serve.",
+  "drvRegSelectServiceType": "Please select at least one Partner Service type.",
+  "@drvRegSelectServiceType": {
+    "description": "\"Partner Service\" is the app's name for a kind of work a driver/partner can register for."
+  },
+  "drvRegNotOfferedInArea": "{services} is not offered in your service area.",
+  "@drvRegNotOfferedInArea": {
+    "description": "{services} is one or more service names.",
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegUploadVehicleDocsFirst": "Please upload every compulsory vehicle document first.",
+  "drvRegUploadDocsBeforeSubmit": "Please upload every compulsory document before submitting.",
+  "drvRegCouldNotLoad": "Could not load your partner profile",
+  "drvRegTryAgain": "Try again",
+  "drvRegLoadingApplication": "Loading your application…",
+  "drvRegTakingLonger": "This is taking longer than usual.",
+  "drvRegRetry": "Retry",
+  "drvRegPartnerApplication": "Partner application",
+  "@drvRegPartnerApplication": {
+    "description": "Screen title: the driver's application to become a partner."
+  },
+  "drvRegBecomePartner": "Become a partner",
+  "@drvRegBecomePartner": {
+    "description": "Screen title: sign up to drive / work with GET.ride."
+  },
+  "drvRegAllStepsComplete": "All steps complete",
+  "drvRegStepOf": "Step {current} of {total} · {step}",
+  "@drvRegStepOf": {
+    "description": "{current} and {total} are numbers; {step} is the step's name.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegStepDoneSemantics": "{step}, done",
+  "@drvRegStepDoneSemantics": {
+    "description": "Screen reader: a finished registration step. {step} is its name.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegStepCurrentSemantics": "{step}, current step",
+  "@drvRegStepCurrentSemantics": {
+    "description": "Screen reader: the registration step open now. {step} is its name.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegDoneOpenToReview": "Done: open to review",
+  "@drvRegDoneOpenToReview": {
+    "description": "Tooltip on a finished registration step."
+  },
+  "drvRegCurrentStep": "Current step",
+  "drvRegWhereWork": "Where will you work?",
+  "drvRegWhereWorkSub": "Choose every country, state and city you will take jobs in. Your service area decides which services you can join on the next screen.",
+  "drvRegAreaFromLocation": "Filled in from your current location. Change it if you will work somewhere else.",
+  "drvRegChooseServiceType": "Choose your Partner Service type",
+  "@drvRegChooseServiceType": {
+    "description": "\"Partner Service\" is the app's name for a kind of work a driver/partner can register for."
+  },
+  "drvRegChooseServiceTypeSub": "Offered in {area}. Pick every service you will offer. Services marked Vehicle service add the vehicle steps.",
+  "@drvRegChooseServiceTypeSub": {
+    "description": "{area} is a list of cities, states or countries. \"Vehicle service\" is the tag on the service cards; translate it the same way.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegNoServicesIn": "No services offered in {area} yet",
+  "@drvRegNoServicesIn": {
+    "description": "{area} is a list of cities, states or countries.",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegPickAnotherArea": "Pick another area to see what you can drive for there.",
+  "drvRegChangeArea": "Change area",
+  "drvRegSaveAndContinue": "Save and continue",
+  "drvRegPermitsGetRideProvides": "Permits GET.ride provides",
+  "drvRegProvidedPermitsNote": "You never upload these — GET.ride uploads them for your vehicle. They show here so you can see what each service is waiting for.",
+  "drvRegPermitForService": "{permit} for {service}",
+  "@drvRegPermitForService": {
+    "description": "{permit} is a permit name, {service} a service name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegProvidedPermitWaiting": "GET.ride uploads it for your vehicle after approval. {service} turns on once it is in.",
+  "@drvRegProvidedPermitWaiting": {
+    "description": "{service} is a service name.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegProvidedPermitOnFile": "On file — uploaded by GET.ride.",
+  "drvRegYourServices": "Your services",
+  "drvRegServicesReadinessNote": "Each service turns on by itself once its own documents are approved — the others keep waiting, they don’t hold it up.",
+  "drvRegServiceReady": "Ready — its documents are approved.",
+  "drvRegWaitingOnDocs": "Waiting on your documents:\n{documents}",
+  "@drvRegWaitingOnDocs": {
+    "description": "{documents} is the list of documents still missing or under review.",
+    "placeholders": {
+      "documents": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegAddProfilePhoto": "Add a profile photo",
+  "drvRegLiveSelfieNeeded": "Partners need a live selfie: the photo is taken after two moves, when you look straight at the camera. Riders see it before pickup.",
+  "drvRegClearPhotoNeeded": "Partners need a clear photo of their face. Riders see it before pickup.",
+  "drvRegTakeSelfie": "Take a selfie",
+  "drvRegTakeNewSelfie": "Take a new selfie",
+  "drvRegKeepThisPhoto": "Keep this photo",
+  "drvRegUploadVehicleDocs": "Upload vehicle documents",
+  "drvRegRegisterVehicleFirst": "Register your vehicle first.",
+  "drvRegRegisterVehicleButton": "Register vehicle",
+  "@drvRegRegisterVehicleButton": {
+    "description": "Button: go to the step that registers the vehicle."
+  },
+  "drvRegForVehicleTapEach": "For {vehicle}. Tap each document to upload it.",
+  "@drvRegForVehicleTapEach": {
+    "description": "{vehicle} is the number plate, or \"your vehicle\".",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegYourVehicleLower": "your vehicle",
+  "@drvRegYourVehicleLower": {
+    "description": "Used inside \"For {vehicle}. …\" when there is no plate."
+  },
+  "drvRegVehicleDocuments": "Vehicle documents",
+  "drvRegUploadEveryCompulsory": "Upload every compulsory document",
+  "drvRegUploadServiceDocs": "Upload service documents",
+  "drvRegServicesNeed": "What your chosen services need: {services}.",
+  "@drvRegServicesNeed": {
+    "description": "{services} is the list of services the driver picked.",
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegServicesNeedNothing": "What your chosen services need: {services}. Nothing is set up for these services yet, so you can submit straight away.",
+  "@drvRegServicesNeedNothing": {
+    "description": "{services} is the list of services the driver picked.",
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegServiceDocuments": "Service documents",
+  "drvRegSubmitForReview": "Submit for review",
+  "drvRegPendingApproval": "Pending admin approval",
+  "drvRegApplicationSubmitted": "Application submitted",
+  "drvRegAdminChecking": "An admin is checking your ID, documents. We will notify you when it is done.",
+  "drvRegAdminCheckingWithVehicle": "An admin is checking your ID, documents and vehicle. We will notify you when it is done.",
+  "drvRegAdminAskedChanges": "An admin asked for some changes. Go back to Drive to see each one and fix it.",
+  "@drvRegAdminAskedChanges": {
+    "description": "\"Drive\" is the name of the app tab where the driver goes online."
+  },
+  "drvRegAccountStatus": "Account status: {status}.",
+  "@drvRegAccountStatus": {
+    "description": "{status} is the account's status code from the server.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegServiceNotActive": "{service} not active",
+  "@drvRegServiceNotActive": {
+    "description": "{service} is a service name.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegVehicleOverAge": "Your vehicle is over the {years}-year limit. Add a newer vehicle any time from My vehicles to turn it on.",
+  "@drvRegVehicleOverAge": {
+    "description": "{years} is the service's vehicle age limit in years. \"My vehicles\" is a page name.",
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegDriveLockedWithVehicle": "Drive stays locked until approved. Partner and vehicle are reviewed together.",
+  "@drvRegDriveLockedWithVehicle": {
+    "description": "\"Drive\" is the name of the app tab where the driver goes online."
+  },
+  "drvRegDriveLockedNoVehicle": "Drive stays locked until approved. No vehicle needed for these services.",
+  "@drvRegDriveLockedNoVehicle": {
+    "description": "\"Drive\" is the name of the app tab where the driver goes online."
+  },
+  "drvRegYourDocuments": "Your documents",
+  "drvRegRenewNote": "You can update any document that isn't approved. Approved documents with an expiry date can be renewed in the {days} days before they expire; uploading a new file moves it back to Pending Review.",
+  "@drvRegRenewNote": {
+    "description": "{days} is a number of days. \"Pending Review\" is a document status.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegAddManageVehicles": "Add or manage your vehicles",
+  "drvRegBackToDrive": "Back to Drive",
+  "@drvRegBackToDrive": {
+    "description": "\"Drive\" is the name of the app tab where the driver goes online."
+  },
+  "drvRegStepNextSemantics": "{step}, next. Opens once the steps before it are done",
+  "@drvRegStepNextSemantics": {
+    "description": "Screen reader: the next registration step. {step} is its name.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegStepLockedSemantics": "{step}, locked. Opens once the steps before it are done",
+  "@drvRegStepLockedSemantics": {
+    "description": "Screen reader: a registration step not reached yet. {step} is its name.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "drvRegStepNext": "{step} · next",
+  "@drvRegStepNext": {
+    "description": "A registration step that comes next. {step} is its name.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeSendForReviewAgainQ": "Send for review again?",
+  "drvHomeResubmitBody": "Make sure you have fixed what the admin pointed out and updated your documents. Your application goes back to the admin to review.",
+  "drvHomeNotYet": "Not yet",
+  "drvHomeSend": "Send",
+  "@drvHomeSend": {
+    "description": "Button: send the application back for review."
+  },
+  "drvHomeResubmitSent": "Sent. An admin will review your application again.",
+  "drvHomeContactSupport": "Contact support",
+  "drvHomeContinue": "Continue",
+  "@drvHomeContinue": {
+    "description": "Button: carry on with the partner application."
+  },
+  "drvHomeContinueStep": "Continue: {step}",
+  "@drvHomeContinueStep": {
+    "description": "Button: carry on with the application; step is the name of the next step.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeUpdateDocuments": "Update documents",
+  "drvHomeViewApplication": "View application",
+  "drvHomeSendForReviewAgain": "Send for review again",
+  "drvHomeStepOfLabel": "Step {step} of {total} · {label}",
+  "@drvHomeStepOfLabel": {
+    "description": "Application progress: step number, total steps and the step name.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomePartnerApplication": "Partner application",
+  "@drvHomePartnerApplication": {
+    "description": "Screen-reader label of the application progress bar."
+  },
+  "drvHomeStepOf": "Step {step} of {total}",
+  "@drvHomeStepOf": {
+    "description": "Application progress: step number and total steps.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeReasonFromAdmin": "Reason from the admin",
+  "drvHomeSentForReviewOn": "Sent for review on {date}",
+  "@drvHomeSentForReviewOn": {
+    "description": "date is when the application was sent back for review.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeSelfieWaitingOnPhone": "A selfie check is waiting on your phone.",
+  "drvHomeSelfieOnYourPhone": "Selfie check on your phone",
+  "drvHomeTimeIsUp": "Time is up",
+  "drvHomeSelfieTimeUpBody": "You didn't take the selfie in time, so you stay offline. Tap Go online to try again.",
+  "drvHomeSelfieNotSentTryAgain": "The selfie couldn't be sent. Try again.",
+  "drvHomeCouldntSendSelfie": "Couldn't send the selfie",
+  "drvHomeSelfieCheck": "Selfie check",
+  "drvHomeSelfieLiveHint": "Live check: follow the arrows, then look straight at the camera. Photos from a file can't be used.",
+  "drvHomeSelfieTimeLeft": "{time} left to answer, then you stay offline",
+  "@drvHomeSelfieTimeLeft": {
+    "description": "time is a countdown such as 2:45.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeNotNowStayOffline": "Not now (stay offline)",
+  "drvHomeTakeSelfie": "Take selfie",
+  "drvHomeCheckingSelfie": "Checking your selfie…",
+  "drvHomeItIsYou": "It is you",
+  "@drvHomeItIsYou": {
+    "description": "Selfie result: the face matches the partner."
+  },
+  "drvHomePercentMatch": "{percent}% match",
+  "@drvHomePercentMatch": {
+    "description": "Selfie result: how closely the face matches, a whole number.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeLowMatch": "Low match",
+  "@drvHomeLowMatch": {
+    "description": "Selfie result: the face does not match well."
+  },
+  "drvHomeNotChecked": "Not checked",
+  "@drvHomeNotChecked": {
+    "description": "Selfie result: the match could not be checked yet."
+  },
+  "drvHomeStartDriving": "Start driving",
+  "drvHomeToGoOnline": "To go online: {reason}",
+  "@drvHomeToGoOnline": {
+    "description": "reason is what the driver must change on the phone (for example, allow location).",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeStayOfflineUntilDone": "You stay offline until this is done.",
+  "drvHomeNotNow": "Not now",
+  "drvHomeModeTaxiDesc": "Traditional taxi service",
+  "@drvHomeModeTaxiDesc": {
+    "description": "Description of the TEKSI service in the service picker."
+  },
+  "drvHomeModeEhailingDesc": "On-demand ride requests",
+  "@drvHomeModeEhailingDesc": {
+    "description": "Description of the eHailing service in the service picker."
+  },
+  "drvHomeSelectServiceMode": "Select your service mode",
+  "drvHomeClose": "Close",
+  "drvHomeChooseHowEarn": "Choose how do you want to earn today",
+  "drvHomeChooseAssigned": "Choose from the services assigned to you",
+  "drvHomeSignOutQ": "Sign out?",
+  "drvHomeCancel": "Cancel",
+  "drvHomeSignOut": "Sign out",
+  "drvHomeHideActions": "Hide actions",
+  "drvHomeShowActions": "Show actions",
+  "drvHomeCreditBelowZero": "GET.credit is below zero",
+  "drvHomeCreditBelow": "GET.credit is below {amount}",
+  "@drvHomeCreditBelow": {
+    "description": "amount is the lowest GET.credit allowed, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeTopUpCreditBody": "Top up GET.credit to go online and take trips again.",
+  "drvHomeTopUp": "Top up",
+  "@drvHomeTopUp": {
+    "description": "Button: add money to GET.credit."
+  },
+  "drvHomeFiltersOn": "Filters on",
+  "@drvHomeFiltersOn": {
+    "description": "Title of the request filters row when some filters are in use."
+  },
+  "drvHomeRequestFilters": "Request filters",
+  "drvHomeFilterRequests": "Filter requests",
+  "@drvHomeFilterRequests": {
+    "description": "Title of the sheet where the driver filters ride requests."
+  },
+  "drvHomeMinimumFare": "Minimum fare",
+  "drvHomeAdminAllowsUpTo": "Admin allows up to {amount}",
+  "@drvHomeAdminAllowsUpTo": {
+    "description": "amount is the highest minimum fare the admin allows, with its currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeAny": "Any",
+  "@drvHomeAny": {
+    "description": "Filter value: no limit."
+  },
+  "drvHomeLower": "Lower",
+  "@drvHomeLower": {
+    "description": "Tooltip: lower the minimum fare."
+  },
+  "drvHomeRaise": "Raise",
+  "@drvHomeRaise": {
+    "description": "Tooltip: raise the minimum fare."
+  },
+  "drvHomeMaxPickupDistance": "Max pickup distance",
+  "drvHomeAdminAllowsRange": "Admin allows {min} to {max}",
+  "@drvHomeAdminAllowsRange": {
+    "description": "min and max are distances such as 2 km.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeCloser": "Closer",
+  "@drvHomeCloser": {
+    "description": "Tooltip: lower the pickup distance."
+  },
+  "drvHomeFurther": "Further",
+  "@drvHomeFurther": {
+    "description": "Tooltip: raise the pickup distance."
+  },
+  "drvHomeSortBy": "Sort by",
+  "drvHomeFiltersNote": "Filters only hide requests from your list; your acceptance rate doesn't count hidden ones. Saved on this phone and your account.",
+  "drvHomeReset": "Reset",
+  "drvHomeShowRequests": "Show requests",
+  "drvHomeMakeAnOffer": "Make an offer",
+  "drvHomeRiderAsksFor": "The rider asks {fare} for {pickup} to {drop}.",
+  "@drvHomeRiderAsksFor": {
+    "description": "fare is the rider's fare with currency; pickup and drop are place names.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      },
+      "pickup": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeYourPrice": "Your price",
+  "drvHomeOfferAmount": "Offer {fare}",
+  "@drvHomeOfferAmount": {
+    "description": "Button: send a price offer to the rider; fare is the amount with currency.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeOfferTimedOut": "The rider did not answer in time. Your offer was withdrawn.",
+  "drvHomeAnotherDriverGotRide": "Another driver got this ride.",
+  "drvHomeRiderRaisedFare": "The rider raised the fare. You can accept it or offer again.",
+  "drvHomeRiderDeclinedOffer": "The rider declined your offer.",
+  "drvHomeRiderCancelledRequest": "The rider cancelled this request.",
+  "drvHomeRiderRaisedFareTo": "The rider raised the fare to {fare}. You can accept it or offer again.",
+  "@drvHomeRiderRaisedFareTo": {
+    "description": "fare is the new fare with currency.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeSentToPassenger": "Sent to the passenger",
+  "drvHomeOfferSent": "Offer sent",
+  "drvHomeOfferClosed": "Offer closed",
+  "drvHomeYouAcceptedWaiting": "You accepted {fare}. Waiting for the passenger to confirm…",
+  "@drvHomeYouAcceptedWaiting": {
+    "description": "fare is the amount with currency.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeYouOfferedWaiting": "You offered {fare}. Waiting for the rider…",
+  "@drvHomeYouOfferedWaiting": {
+    "description": "fare is the amount with currency.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeSecondsShort": "{seconds}s",
+  "@drvHomeSecondsShort": {
+    "description": "Seconds left, short form (for example 25s).",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeClosingIn": "Closing in {seconds}s",
+  "@drvHomeClosingIn": {
+    "description": "The message closes itself in this many seconds.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeWithdrawOffer": "Withdraw offer",
+  "drvHomeOk": "OK",
+  "drvHomeOfferYourFare": "Offer your fare",
+  "drvHomeDemoAskedNothingSent": "{name} asked {fare}. Demo: nothing is sent.",
+  "@drvHomeDemoAskedNothingSent": {
+    "description": "Demo job: name is the made-up passenger, fare the amount with currency.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomePlaceToPlace": "{pickup} to {drop}",
+  "@drvHomePlaceToPlace": {
+    "description": "A trip from the pickup place to the drop-off place.",
+    "placeholders": {
+      "pickup": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeDemoJobFacts": "{km} km · {minutes} min · {payment} · {pax} pax · {bags} bags",
+  "@drvHomeDemoJobFacts": {
+    "description": "Demo job details: distance in km, minutes, how the passenger pays, number of passengers and of bags.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "payment": {
+        "type": "String"
+      },
+      "pax": {
+        "type": "String"
+      },
+      "bags": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeDemoDeclined": "{name} declined {fare} (demo).",
+  "@drvHomeDemoDeclined": {
+    "description": "Demo job: the made-up passenger said no to the fare offered.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeDemoOfferedWaiting": "You offered {fare}. Waiting for {name}…",
+  "@drvHomeDemoOfferedWaiting": {
+    "description": "Demo job: fare is the amount offered, name the made-up passenger.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeOfferAFare": "Offer a fare",
+  "drvHomeDecline": "Decline",
+  "@drvHomeDecline": {
+    "description": "Button: turn down the job."
+  },
+  "drvHomeAccept": "Accept",
+  "@drvHomeAccept": {
+    "description": "Button: take the job."
+  },
+  "drvHomeHeadingTo": "Heading to {place}",
+  "@drvHomeHeadingTo": {
+    "description": "place is the pickup place.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeArrivedAtPickup": "Arrived at pickup",
+  "drvHomeWaitingFor": "Waiting for {name}",
+  "@drvHomeWaitingFor": {
+    "description": "name is the passenger.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeStartTrip": "Start trip",
+  "drvHomeDrivingTo": "Driving to {place}",
+  "@drvHomeDrivingTo": {
+    "description": "place is the destination.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeArrivedAtDestination": "Arrived at destination",
+  "drvHomeArrivedAt": "Arrived at {place}",
+  "@drvHomeArrivedAt": {
+    "description": "place is the destination.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeCompleteTrip": "Complete trip",
+  "drvHomeTripComplete": "Trip complete",
+  "drvHomeDemoJob": "Demo job",
+  "drvHomeDemoJobNote": "A demo job: there is no passenger and nothing is paid.",
+  "drvHomeChat": "Chat",
+  "@drvHomeChat": {
+    "description": "Button: message the passenger."
+  },
+  "drvHomePassenger": "Passenger",
+  "@drvHomePassenger": {
+    "description": "Who is on the call: the passenger."
+  },
+  "drvHomeCall": "Call",
+  "@drvHomeCall": {
+    "description": "Button: phone the passenger."
+  },
+  "drvHomeSosEmergency": "SOS · Emergency",
+  "drvHomeBackToDrive": "Back to Drive",
+  "@drvHomeBackToDrive": {
+    "description": "Button: go back to the Drive screen."
+  },
+  "drvHomeBookedYouDirectly": "Booked you directly",
+  "@drvHomeBookedYouDirectly": {
+    "description": "On a ride request: the rider chose this driver directly (for example by scanning their QR code)."
+  },
+  "drvHomeMeter": "Meter",
+  "@drvHomeMeter": {
+    "description": "Fare by the taxi meter."
+  },
+  "drvHomeYourRegularRider": "Your regular rider",
+  "@drvHomeYourRegularRider": {
+    "description": "Tooltip on the gold star: this rider has the driver as a favourite."
+  },
+  "drvHomeRegularRiderForYouFirst": "Your regular rider · for you first",
+  "@drvHomeRegularRiderForYouFirst": {
+    "description": "On a ride request: the rider has the driver as a favourite, and the request is offered to this driver before others."
+  },
+  "drvHomeMinutesShort": "{minutes} min",
+  "@drvHomeMinutesShort": {
+    "description": "A time in minutes, short form (for example 13 min).",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeToPickupChip": "To pickup\n{time} · {distance}",
+  "@drvHomeToPickupChip": {
+    "description": "Map label over the pickup pin: how long and how far to drive there. Keep the line break.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeTripChip": "Trip\n{details}",
+  "@drvHomeTripChip": {
+    "description": "Map label over the drop-off pin; details is the trip time and distance. Keep the line break.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeRideRequest": "Ride request",
+  "@drvHomeRideRequest": {
+    "description": "Title of the sheet showing a new ride request to the driver."
+  },
+  "drvHomeZoomIn": "Zoom in",
+  "drvHomeZoomOut": "Zoom out",
+  "drvHomeJustNow": "just now",
+  "@drvHomeJustNow": {
+    "description": "How long ago the request was made: a moment ago."
+  },
+  "drvHomeSecondsAgo": "{seconds} s ago",
+  "@drvHomeSecondsAgo": {
+    "description": "How long ago the request was made, in seconds.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeMinutesAgo": "{minutes} min ago",
+  "@drvHomeMinutesAgo": {
+    "description": "How long ago the request was made, in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeBookedForSomeoneElse": "Booked for someone else",
+  "drvHomeRiderTripOne": "{count} trip",
+  "@drvHomeRiderTripOne": {
+    "description": "The rider's number of trips, when it is 1. The space is a non-breaking space.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeRiderTrips": "{count} trips",
+  "@drvHomeRiderTrips": {
+    "description": "The rider's number of trips. The space is a non-breaking space.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeHireKmIncluded": "{title} · {km} km included",
+  "@drvHomeHireKmIncluded": {
+    "description": "Hourly hire: title is the hire length (for example 3-hour hire), km the distance included.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomePassedOn": " (passed on)",
+  "@drvHomePassedOn": {
+    "description": "After a place fee on a request: the fee is passed on to the place, not the driver's. Keep the leading space."
+  },
+  "drvHomePassengerRaisedFare": "The passenger raised the fare from {from} to {to}.",
+  "@drvHomePassengerRaisedFare": {
+    "description": "from and to are fares with currency.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomePickupDoor": "Pickup door: {door}",
+  "@drvHomePickupDoor": {
+    "description": "door is the airport door the rider chose.",
+    "placeholders": {
+      "door": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeNoDropOffSet": "No drop-off set",
+  "drvHomeDropOffDoor": "Drop-off door: {door}",
+  "@drvHomeDropOffDoor": {
+    "description": "door is the airport door the rider chose.",
+    "placeholders": {
+      "door": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomePax": "{count} pax",
+  "@drvHomePax": {
+    "description": "Number of passengers, short form.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeBagOne": "{count} bag",
+  "@drvHomeBagOne": {
+    "description": "Number of bags, when it is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeBags": "{count} bags",
+  "@drvHomeBags": {
+    "description": "Number of bags.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeStopOne": "{count} stop",
+  "@drvHomeStopOne": {
+    "description": "Number of stops on the way, when it is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeStops": "{count} stops",
+  "@drvHomeStops": {
+    "description": "Number of stops on the way.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeTowardDestination": "Toward your destination",
+  "@drvHomeTowardDestination": {
+    "description": "The ride goes the way the driver set as their own destination."
+  },
+  "drvHomeAcceptFor": "Accept for {fare}",
+  "@drvHomeAcceptFor": {
+    "description": "Button: take the ride at this fare (amount with currency).",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeOfferAnotherFare": "Offer another fare",
+  "drvHomeSkip": "Skip",
+  "@drvHomeSkip": {
+    "description": "Button: pass on this ride request."
+  },
+  "drvHomeDeviceCannotGoOnline": "Service Not Available. This device cannot go online.",
+  "drvHomeUpdateRequiredDocuments": "Update required documents",
+  "drvHomeDocsBeforeMeter": "Before you can start the meter, please update the following:\n\n{issues}",
+  "@drvHomeDocsBeforeMeter": {
+    "description": "issues is the list of documents to update.",
+    "placeholders": {
+      "issues": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeDocsBeforeOnline": "Before you can go online, please update the following:\n\n{issues}",
+  "@drvHomeDocsBeforeOnline": {
+    "description": "issues is the list of documents to update.",
+    "placeholders": {
+      "issues": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeUpdateExpiredDocument": "Update expired document",
+  "drvHomeExpiredDocBody": "This vehicle is not approved while a document is expired, so it can't go online. Upload the renewed document and it is approved again once checked.\n\n{documents}",
+  "@drvHomeExpiredDocBody": {
+    "description": "documents is the list of expired documents.",
+    "placeholders": {
+      "documents": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeUseAnotherVehicle": "Use another vehicle",
+  "drvHomeUpdateDocument": "Update document",
+  "drvHomeStreetHailNotHere": "Street hail not available here",
+  "drvHomeNotAvailableHere": "Not available here",
+  "drvHomeTypeNotOfferedHere": "Your Partner Service type is not offered here.",
+  "drvHomeCantGoOnlineYet": "You can't go online yet",
+  "drvHomeMyPermit": "My permit",
+  "drvHomeServiceNeedsDoc": "{services} needs {document} for this vehicle.",
+  "@drvHomeServiceNeedsDoc": {
+    "description": "services is one or more service names, document the document they need.",
+    "placeholders": {
+      "services": {
+        "type": "String"
+      },
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeListAnd": " and ",
+  "@drvHomeListAnd": {
+    "description": "Joins service names in a list (A and B). Keep the spaces."
+  },
+  "drvHomeADocumentIsNeeded": "A document is needed",
+  "drvHomeServiceDocBody": "{lines}\n\nUntil it is uploaded and approved, that service stays off. You can go online now for your other services.",
+  "@drvHomeServiceDocBody": {
+    "description": "lines says which services need which document.",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeGoOnlineWithoutIt": "Go online without it",
+  "drvHomeUploadNow": "Upload now",
+  "drvHomeNoVehicleChosen": "No vehicle chosen",
+  "drvHomeNoVehicleNeeded": "No vehicle needed",
+  "drvHomeDrivingVehicle": "Driving {vehicle}",
+  "@drvHomeDrivingVehicle": {
+    "description": "Message once a vehicle is taken; vehicle is its plate or name.",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeActionStartMeter": "start the meter",
+  "@drvHomeActionStartMeter": {
+    "description": "Inserted into \"before you can {action}\"."
+  },
+  "drvHomeActionGoOnline": "go online",
+  "@drvHomeActionGoOnline": {
+    "description": "Inserted into \"before you can {action}\"."
+  },
+  "drvHomeActionAcceptRequest": "accept a request",
+  "@drvHomeActionAcceptRequest": {
+    "description": "Inserted into \"before you can {action}\"."
+  },
+  "drvHomeActionSendOffer": "send an offer",
+  "@drvHomeActionSendOffer": {
+    "description": "Inserted into \"before you can {action}\"."
+  },
+  "drvHomeYourVehicle": "Your vehicle",
+  "drvHomeFinishYourVehicle": "Finish your vehicle",
+  "drvHomeFinishVehicleBody": "{vehicle} isn't set up yet: {step} is still missing. Finish it before you can {action}.",
+  "@drvHomeFinishVehicleBody": {
+    "description": "vehicle is a plate or \"Your vehicle\", step the missing set-up step, action what the driver wants to do (for example go online).",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeFinishVehicle": "Finish vehicle",
+  "drvHomeNoVehicleReady": "No vehicle ready to drive",
+  "drvHomeNoVehicleReadyBody": "You need a vehicle before you can {action}, and none of yours can be driven yet.\n\n{reasons}",
+  "@drvHomeNoVehicleReadyBody": {
+    "description": "action is what the driver wants to do (for example go online); reasons says why each vehicle cannot be driven.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeMyVehicles": "My vehicles",
+  "drvHomeChooseAVehicle": "Choose a vehicle",
+  "drvHomeNeedVehicleAdd": "You need a vehicle before you can {action}. Add the vehicle you drive.",
+  "@drvHomeNeedVehicleAdd": {
+    "description": "action is what the driver wants to do (for example go online).",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeAddAVehicle": "Add a vehicle",
+  "drvHomeNeedVehiclePick": "You need a vehicle before you can {action}. Pick the one you are driving.",
+  "@drvHomeNeedVehiclePick": {
+    "description": "action is what the driver wants to do (for example go online).",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeChooseVehicle": "Choose vehicle",
+  "drvHomeChooseVehicleFirst": "Choose a vehicle first",
+  "drvHomePremiumNeedsMore": "Premium needs more",
+  "@drvHomePremiumNeedsMore": {
+    "description": "Title: the driver does not yet qualify for Premium requests."
+  },
+  "drvHomeAnotherDriverTookRequest": "Another driver already took this request.",
+  "drvHomeRequestNoLongerOpen": "This request is no longer open.",
+  "drvHomeYourDestination": "Your destination",
+  "drvHomeYourDestinations": "Your destinations",
+  "drvHomeSaveUpTo": "Save up to {count}. Requests heading to the one you pick come first.",
+  "@drvHomeSaveUpTo": {
+    "description": "count is how many destinations can be saved.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeRemove": "Remove",
+  "drvHomeAddDestination": "Add destination",
+  "drvHomeDestinationMode": "Destination mode",
+  "drvHomeHeadingToDestination": "Heading to {place}",
+  "@drvHomeHeadingToDestination": {
+    "description": "place is the driver's own destination.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeSetWhereHeading": "Set where you are heading to see trips that way first",
+  "drvHomeSavedTapToPick": "{count} saved. Tap to pick where you are heading",
+  "@drvHomeSavedTapToPick": {
+    "description": "count is how many destinations are saved.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeTripsTowardFirst": "Trips toward it come first; auto-accept takes only those",
+  "drvHomeOffTapToChange": "Off. Tap to change the destination",
+  "drvHomeBecomePartner": "Become a GET.ride partner",
+  "drvHomeBecomePartnerBody": "Earn by driving with GET.ride. Add your details and documents, and you can take jobs here once an admin approves your account.",
+  "drvHomeGetStarted": "Get started",
+  "drvHomeNoJobsForType": "No jobs for your Partner Service type here",
+  "drvHomeTypeNotOfferedArea": "Your Partner Service type is not offered in this area.",
+  "drvHomeBackOnline": "You're back online",
+  "drvHomeYouAreOnline": "You are online",
+  "drvHomeYouAreOffline": "You are offline",
+  "drvHomeAutoAccept": "Auto-accept",
+  "drvHomeAutoAcceptOn": "Accepting new requests automatically, nearest first",
+  "drvHomeAutoAcceptOff": "Manually review each request",
+  "drvHomeAllowOfferMe": "Allow OfferMe requests",
+  "@drvHomeAllowOfferMe": {
+    "description": "OfferMe is a product name: the rider lets drivers offer their own price."
+  },
+  "drvHomeOfferMeOn": "You can offer your own price where the rider allows it",
+  "drvHomeOfferMeOff": "Take requests at the rider's price only",
+  "drvHomeGoOnlineToReceive": "Go online to receive ride requests",
+  "drvHomeMenu": "Menu",
+  "drvHomeNeedsActiveVehicle": "Needs an active vehicle",
+  "drvHomeDriverPermit": "Driver permit",
+  "drvHomeMygigHotspots": "myGiG hotspots",
+  "@drvHomeMygigHotspots": {
+    "description": "myGiG is a product name; keep it."
+  },
+  "drvHomeScheduledMygig": "Scheduled myGiG",
+  "@drvHomeScheduledMygig": {
+    "description": "myGiG is a product name; keep it."
+  },
+  "drvHomeScheduledMygigCount": "Scheduled myGiG: {count}",
+  "@drvHomeScheduledMygigCount": {
+    "description": "myGiG is a product name; count is how many are booked.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeScheduledRides": "Scheduled rides",
+  "drvHomeWaitingForRequests": "Waiting for requests…",
+  "drvHomeNewRequestsAppear": "New requests appear here instantly.",
+  "drvHomeRide": "Ride",
+  "@drvHomeRide": {
+    "description": "Name of a request with no service type: a ride."
+  },
+  "drvHomePlusMemberFullFare": "GET.Plus member: you're paid the full fare",
+  "drvHomeDistanceAway": "{distance} away",
+  "@drvHomeDistanceAway": {
+    "description": "How far the pickup is, for example 1.2 km away.",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeDistanceTrip": "{distance} trip",
+  "@drvHomeDistanceTrip": {
+    "description": "How long the trip is, for example 6.0 km trip.",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeStopOnTheWay": "{count} stop on the way",
+  "@drvHomeStopOnTheWay": {
+    "description": "Number of stops, when it is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeStopsOnTheWay": "{count} stops on the way",
+  "@drvHomeStopsOnTheWay": {
+    "description": "Number of stops.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeDriverHasOffered": "A driver has offered {fare}",
+  "@drvHomeDriverHasOffered": {
+    "description": "fare is the amount with currency.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeOfferPrice": "Offer price",
+  "@drvHomeOfferPrice": {
+    "description": "Button: offer the rider a different price."
+  },
+  "drvHomeFareRaised": "Fare raised",
+  "drvHomeNewRequest": "New request",
+  "drvHomeSecondsSpaced": "{seconds} s",
+  "@drvHomeSecondsSpaced": {
+    "description": "Seconds left to answer, short form.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeRiderTripCount": "{count} trip",
+  "@drvHomeRiderTripCount": {
+    "description": "The rider's number of trips, when it is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeRiderTripsCount": "{count} trips",
+  "@drvHomeRiderTripsCount": {
+    "description": "The rider's number of trips.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeAboutMinutes": "~{minutes} min",
+  "@drvHomeAboutMinutes": {
+    "description": "About this many minutes to the pickup.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeAcceptFare": "Accept {fare}",
+  "@drvHomeAcceptFare": {
+    "description": "Button: take the ride at this fare (amount with currency).",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvHomeAcceptByMeter": "Accept · by meter",
+  "@drvHomeAcceptByMeter": {
+    "description": "Button: take the ride, charged by the taxi meter."
+  },
+  "drvTripHistoryTitle": "Trip history",
+  "drvTripRateName": "Rate {name}",
+  "@drvTripRateName": {
+    "description": "Driver rates the rider. {name} is the rider's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripRateRoute": "{pickup} to {drop} · {fare}",
+  "@drvTripRateRoute": {
+    "description": "The trip being rated: pickup place, drop-off place and the fare (with currency).",
+    "placeholders": {
+      "pickup": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      },
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripOneStar": "1 star",
+  "@drvTripOneStar": {
+    "description": "Tooltip on the first rating star."
+  },
+  "drvTripStars": "{count} stars",
+  "@drvTripStars": {
+    "description": "Tooltip on a rating star; {count} is 2 to 5.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripTapStar": "Tap a star. It saves straight away.",
+  "drvTripDone": "Done",
+  "@drvTripDone": {
+    "description": "Button: finished."
+  },
+  "drvTripSkip": "Skip",
+  "@drvTripSkip": {
+    "description": "Button: skip rating the rider."
+  },
+  "drvTripMyRideExplainer": "Passengers scan this or type the code in My Ride to add you as their driver.",
+  "@drvTripMyRideExplainer": {
+    "description": "My Ride code screen, driver side. \"My Ride\" is a feature name."
+  },
+  "drvTripMyRideShare": "Add me as your driver on GET.ride: open My Ride and enter my code {code}.",
+  "@drvTripMyRideShare": {
+    "description": "Text the driver shares with the QR image. {code} is the driver's My Ride code.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripRiderAdded": "Added {date}",
+  "@drvTripRiderAdded": {
+    "description": "When a passenger added the driver as a favourite; {date} is like 3 Oct 2026.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripNoRidesTogether": "No rides together yet",
+  "drvTripOneRideTogether": "1 ride together",
+  "drvTripRidesTogether": "{count} rides together",
+  "@drvTripRidesTogether": {
+    "description": "{count} is a number above 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripCodeCopied": "Code copied",
+  "drvTripChangeCodeTitle": "Change your code?",
+  "drvTripChangeCodeBody": "Your current code and QR stop working, so new passengers will need the new one.\n\nPassengers who already added you keep you: they are linked to you, not to the code.",
+  "drvTripCancel": "Cancel",
+  "drvTripChangeCode": "Change code",
+  "@drvTripChangeCode": {
+    "description": "Button: make a new My Ride code."
+  },
+  "drvTripMyRideNotYet": "My Ride isn't available yet.",
+  "drvTripNewCode": "Your new code is {code}",
+  "@drvTripNewCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    },
+    "description": "{code} is the new My Ride code."
+  },
+  "drvTripHideTitle": "Hide {name}?",
+  "@drvTripHideTitle": {
+    "description": "Confirm hiding a passenger; {name} is the passenger's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripHideBody": "Their requests won't be sent to you first and won't be starred for you. They aren't told: you just show as unavailable to them.\n\nYou can unhide them here at any time.",
+  "drvTripHide": "Hide",
+  "@drvTripHide": {
+    "description": "Button: hide this passenger from the driver's favourites."
+  },
+  "drvTripNoLongerFavourite": "This passenger no longer has you as a favourite.",
+  "drvTripRiderHidden": "{name} is hidden",
+  "@drvTripRiderHidden": {
+    "description": "{name} is a passenger's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripRiderUnhidden": "{name} can find you again",
+  "@drvTripRiderUnhidden": {
+    "description": "{name} is a passenger's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripMyRideCodeTitle": "My Ride code",
+  "@drvTripMyRideCodeTitle": {
+    "description": "Screen title. \"My Ride\" is a feature name."
+  },
+  "drvTripAfterApproval": "Available after approval",
+  "drvTripAfterApprovalBody": "Your My Ride code appears here once an admin approves your partner account.",
+  "drvTripMyRideOff": "My Ride is not available yet",
+  "drvTripMyRideOffBody": "Your My Ride code will appear here once it is switched on for your account.",
+  "drvTripYourCode": "YOUR CODE",
+  "@drvTripYourCode": {
+    "description": "Small all-caps label above the code."
+  },
+  "drvTripQrCaption": "My Ride code {code}",
+  "@drvTripQrCaption": {
+    "description": "Caption under the shared QR image.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripShareSubject": "My GET.ride code",
+  "drvTripCopyCode": "Copy code",
+  "drvTripRidersTitle": "Passengers who added you",
+  "drvTripRidersHint": "Hide one and their requests aren't sent to you first or starred.",
+  "drvTripRidersLoadFailed": "Couldn't load your passengers",
+  "drvTripRetry": "Retry",
+  "drvTripNoRiders": "No passengers yet",
+  "drvTripNoRidersBody": "Share your code and they will show here once they add you.",
+  "drvTripRiderHiddenLine": "Hidden · {details}",
+  "@drvTripRiderHiddenLine": {
+    "description": "Subtitle of a hidden passenger; {details} is like 'Added 3 Oct 2026 · 4 rides together'.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripUnhideName": "Unhide {name}",
+  "@drvTripUnhideName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "description": "Tooltip; {name} is a passenger's name."
+  },
+  "drvTripHideName": "Hide {name}",
+  "@drvTripHideName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "description": "Tooltip; {name} is a passenger's name."
+  },
+  "drvTripExtrasTitle": "Ride extras I take",
+  "@drvTripExtrasTitle": {
+    "description": "Driver setting: which ride extras (pets, help, child seat…) the driver accepts."
+  },
+  "drvTripExtrasAll": "All of them",
+  "drvTripExtrasOffCount": "{count} turned off",
+  "@drvTripExtrasOffCount": {
+    "description": "How many ride extras the driver turned off.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripExtrasIntro": "Requests with an extra you turn off are not offered to you. Everything is on until you turn it off.",
+  "drvTripExtrasSearch": "Search extras",
+  "drvTripExtrasTakeThese": "I take these",
+  "drvTripAccept": "Accept",
+  "@drvTripAccept": {
+    "description": "Button: the driver accepts the ride request."
+  },
+  "drvTripOfferFare": "Offer fare",
+  "@drvTripOfferFare": {
+    "description": "Button: the driver sends a fare offer."
+  },
+  "drvTripExtrasDialogTitle": "Passenger added extras",
+  "drvTripExtrasOnlyAccept": "Only accept if you can take these. Don't want rides like this? Turn them off and they won't show again.",
+  "drvTripExtrasOnlyOffer": "Only offer if you can take these. Don't want rides like this? Turn them off and they won't show again.",
+  "drvTripExtrasStop": "Stop showing {extra} rides",
+  "@drvTripExtrasStop": {
+    "description": "{extra} is the name of a ride extra, e.g. Cat.",
+    "placeholders": {
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripCodSettled": "Delivered, COD settled",
+  "@drvTripCodSettled": {
+    "description": "COD = cash on delivery. The parcel was handed over and the cash settled."
+  },
+  "drvTripCodSettledBody": "{amount} moved from your GET.wallet to the sender, less the {fee} COD fee. Keep the cash; it replaces what left your wallet.",
+  "@drvTripCodSettledBody": {
+    "description": "{amount} is the cash-on-delivery amount, {fee} the COD fee, both with currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripCodRefuseTitle": "Recipient won't pay?",
+  "drvTripCodRefuseBody": "The trip becomes a return to the sender at the return rate, and the sender is told. Keep the parcel safe until then.",
+  "drvTripBack": "Back",
+  "@drvTripBack": {
+    "description": "Button: go back without doing anything."
+  },
+  "drvTripBringItBack": "Bring it back",
+  "drvTripWaitAdded": "The wait at the drop-off added {amount} to the fare.",
+  "@drvTripWaitAdded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "{amount} is money with currency."
+  },
+  "drvTripCodCollect": "Collect {amount} cash for the item",
+  "@drvTripCodCollect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "{amount} is money with currency."
+  },
+  "drvTripCodHandOver": "Hand over the parcel only after you have the cash. Your delivery fee is paid as usual.",
+  "drvTripBringParcelBack": "Bring the parcel back",
+  "drvTripCodRefusedBody": "The trip becomes a return to the sender at the return rate; the sender is told. Keep the parcel safe until then.",
+  "drvTripCodHaveCash": "I have the {amount} cash",
+  "@drvTripCodHaveCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "Button; {amount} is money with currency."
+  },
+  "drvTripCodRefuse": "Recipient won't pay",
+  "@drvTripCodRefuse": {
+    "description": "Button: the parcel's recipient refuses to pay the cash on delivery."
+  },
+  "drvTripCodCarry": "Cash you hold for COD is taken from your GET.wallet at hand-over and paid to the sender. You can carry up to {amount} of COD at a time.",
+  "@drvTripCodCarry": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "{amount} is money with currency."
+  },
+  "drvTripCoveredParcel": "Covered parcel",
+  "@drvTripCoveredParcel": {
+    "description": "A parcel with insurance cover."
+  },
+  "drvTripCoveredParcelDeclared": "Covered parcel · declared {amount}",
+  "@drvTripCoveredParcelDeclared": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "{amount} is the declared value of the parcel, with currency."
+  },
+  "drvTripCoverPhotos": "Take a photo at pickup and at hand-over; they are kept with the trip for any claim.",
+  "drvTripPickupPhoto": "Pickup photo",
+  "drvTripHandoverPhoto": "Hand-over photo",
+  "drvTripReturnOutward": "After the drop-off, come back to the pickup. {waitLabel}, {waitRule}.",
+  "@drvTripReturnOutward": {
+    "description": "{waitLabel} is like 'Wait at drop-off, first 10 min free'; {waitRule} like 'then RM 0.50 a minute, up to 120 min'.",
+    "placeholders": {
+      "waitLabel": {
+        "type": "String"
+      },
+      "waitRule": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripReturnWaiting": "Waiting at the drop-off: {timer}. {waitLabel}; so far {fee}.",
+  "@drvTripReturnWaiting": {
+    "description": "{timer} is the time waited (like 4:05), {waitLabel} like 'Wait at drop-off, first 10 min free', {fee} the wait fee so far with currency.",
+    "placeholders": {
+      "timer": {
+        "type": "String"
+      },
+      "waitLabel": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripReturnBringing": "Return leg: bringing the parcel back to the sender.",
+  "drvTripReturnHeading": "Return leg: heading back to the pickup.",
+  "drvTripReturnHeadingWait": "Return leg: heading back to the pickup. The wait added {fee}.",
+  "@drvTripReturnHeadingWait": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    },
+    "description": "{fee} is the wait fee with currency."
+  },
+  "drvTripRoundTrip": "Round trip",
+  "drvTripReturnToSender": "Return to the sender",
+  "drvTripAtDropoff": "I'm at the drop-off",
+  "drvTripStartReturn": "Start the return leg",
+  "drvTripStairs": "Stairs without a lift: {pickup} at pickup, {drop} at drop-off",
+  "@drvTripStairs": {
+    "description": "{pickup} and {drop} are numbers of floors.",
+    "placeholders": {
+      "pickup": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripColdTruck": "Cold truck: {level}",
+  "@drvTripColdTruck": {
+    "description": "{level} is the name of the cold level (set by the admin).",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripCodPendingProblem": "Collect the cash for the item, or tap Recipient won't pay, first.",
+  "@drvTripCodPendingProblem": {
+    "description": "\"Recipient won't pay\" is the button drvTripCodRefuse; keep the same words."
+  },
+  "drvTripReturnPendingProblem": "Start the return leg at the drop-off; the trip ends back at the pickup.",
+  "drvTripHandover": "Hand over trip",
+  "@drvTripHandover": {
+    "description": "Button: the driver asks another partner to take over the trip mid-way."
+  },
+  "drvTripHandoverToPartner": "Hand over to a partner",
+  "drvTripHandoverCodeBody": "Scan their QR, or type their My Ride code. They'll be asked once the passenger approves.",
+  "drvTripAskThem": "Ask them",
+  "drvTripAskedPassenger": "Asked the passenger to approve.",
+  "drvTripHandoverThis": "Hand over this trip",
+  "drvTripHandoverExplain": "The passenger approves first. The partner who takes over meets you where the car is, collects the fare and pays the commission, and passes you a share of the net earnings as GET credit when the trip ends.",
+  "drvTripReasonOptional": "Reason (optional)",
+  "drvTripReasonHint": "e.g. car trouble",
+  "drvTripPartnerIChoose": "A partner I choose",
+  "drvTripScanOrEnter": "Scan their QR or enter their code",
+  "drvTripPartnersNearby": "Partners nearby",
+  "drvTripNearbyWithin": "Online within {km} km · the first to accept takes it",
+  "@drvTripNearbyWithin": {
+    "description": "{km} is a distance in kilometres.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripKeepDriving": "Keep driving until another partner takes over.",
+  "drvTripWithdraw": "Withdraw",
+  "@drvTripWithdraw": {
+    "description": "Button: take back the hand-over request."
+  },
+  "drvTripTheDriver": "the driver",
+  "@drvTripTheDriver": {
+    "description": "Used in place of a name in drvTripMeetAt when the first driver's name is unknown."
+  },
+  "drvTripMeetAt": "Meet {driver} and {passenger} where the car is",
+  "@drvTripMeetAt": {
+    "description": "{driver} is the first driver's name (or 'the driver'), {passenger} the passenger's name.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      },
+      "passenger": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripThem": "them",
+  "@drvTripThem": {
+    "description": "Used in place of a name in drvTripMeetShareSome / drvTripMeetSharePct when the first driver's name is unknown."
+  },
+  "drvTripMeetShareSome": "You collect the fare and pay the commission. A share of the net goes to {name} as GET credit when the trip ends.",
+  "@drvTripMeetShareSome": {
+    "description": "{name} is the first driver's name (or 'them').",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripMeetSharePct": "You collect the fare and pay the commission. {percent}% of the net goes to {name} as GET credit when the trip ends.",
+  "@drvTripMeetSharePct": {
+    "description": "{percent} is a number; {name} the first driver's name (or 'them').",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripPassengerWithMe": "The passenger is with me",
+  "drvTripHandedOver": "Trip handed over",
+  "drvTripAnotherPartner": "Another partner",
+  "@drvTripAnotherPartner": {
+    "description": "Used in place of a name in drvTripHandedOverBody when unknown."
+  },
+  "drvTripHandedOverBody": "{partner} is taking {passenger} the rest of the way. Wait with the passenger until they arrive.",
+  "@drvTripHandedOverBody": {
+    "description": "{partner} is the new driver's name (or 'Another partner'), {passenger} the passenger's name.",
+    "placeholders": {
+      "partner": {
+        "type": "String"
+      },
+      "passenger": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripBackToRequests": "Back to requests",
+  "drvTripToAddress": "To {address}",
+  "@drvTripToAddress": {
+    "description": "Where the trip goes; {address} is the drop-off address.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripMeetAnswerBy": "Meet them where the car is · answer by {time}",
+  "@drvTripMeetAnswerBy": {
+    "description": "{time} is a clock time like 14:05.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripDecline": "Decline",
+  "drvTripTakeOver": "Take over",
+  "@drvTripTakeOver": {
+    "description": "Button: take over the trip from the other driver."
+  },
+  "drvTripStillNoMatch": "Still doesn't match",
+  "drvTripVehicleMismatch": "Vehicle mismatch",
+  "drvTripPickedNotPermit": "The vehicle you picked ({picked}) is not the one on your permit ({permit}).",
+  "@drvTripPickedNotPermit": {
+    "description": "{picked} and {permit} are vehicle plate numbers.",
+    "placeholders": {
+      "picked": {
+        "type": "String"
+      },
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripMismatchBody": "The selected vehicle does not match your permit.\n\nPermit vehicle: {permit}\nSelected vehicle: {selected}\n\nPlease select the vehicle that matches your permit.",
+  "@drvTripMismatchBody": {
+    "description": "{permit} and {selected} are vehicle plate numbers.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      },
+      "selected": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripChooseAnother": "Choose another",
+  "drvTripSelectVehicle": "Select vehicle",
+  "drvTripSelectTariff": "Select tariff",
+  "@drvTripSelectTariff": {
+    "description": "Taxi meter tariff (fare structure)."
+  },
+  "drvTripTariffHint": "Choose the fare structure for this pickup.",
+  "drvTripServices": "Services",
+  "@drvTripServices": {
+    "description": "Button: open the driver's Services settings (which ride types they offer)."
+  },
+  "drvTripOk": "OK",
+  "drvTripCurrentLocation": "Current location",
+  "drvTripSummary": "Trip summary",
+  "drvTripHeadingTo": "Heading to {place}",
+  "@drvTripHeadingTo": {
+    "description": "{place} is the destination name and address.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripDistance": "Distance",
+  "drvTripDuration": "Duration",
+  "drvTripEdit": "Edit",
+  "@drvTripEdit": {
+    "description": "Button: change the destination."
+  },
+  "drvTripStartDriving": "Start driving",
+  "drvTripEstimatedFare": "Estimated fare",
+  "drvTripReadyToRoll": "READY TO ROLL",
+  "@drvTripReadyToRoll": {
+    "description": "Small all-caps eyebrow above 'Confirm your trip'."
+  },
+  "drvTripConfirmTrip": "Confirm your trip",
+  "drvTripPickupCaps": "PICKUP",
+  "@drvTripPickupCaps": {
+    "description": "All-caps label: where the trip starts."
+  },
+  "drvTripDropoffCaps": "DROP-OFF",
+  "@drvTripDropoffCaps": {
+    "description": "All-caps label: where the trip ends."
+  },
+  "drvTripDriveSafely": "Drive safely. Fare is an estimate; the meter bills the actual route and traffic.",
+  "drvTripStart": "Start",
+  "@drvTripStart": {
+    "description": "Button: start the taxi meter and the trip."
+  },
+  "drvTripScheduledTitle": "Scheduled rides",
+  "drvTripUpcoming": "Upcoming",
+  "@drvTripUpcoming": {
+    "description": "Tab: future bookings no driver has taken yet."
+  },
+  "drvTripMyRides": "My rides",
+  "@drvTripMyRides": {
+    "description": "Tab: the scheduled rides this driver holds or is asked to take."
+  },
+  "drvTripUpcomingNow": "Every booking still without a driver, from now ({now}).",
+  "@drvTripUpcomingNow": {
+    "description": "{now} is the current date and time, like 'Wed 16 Dec, 3:05 PM'.",
+    "placeholders": {
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripUpcomingAdvance": "Book one to make it yours. It is sent to you {minutes} minutes before pickup.",
+  "@drvTripUpcomingAdvance": {
+    "description": "{minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripUpcomingInterest": "Mark the ones you'd like. {notice} before pickup you're told you can accept them: the first driver to accept gets it.",
+  "@drvTripUpcomingInterest": {
+    "description": "{notice} is a span like '2 hours' or '45 minutes' (drvTripOneHour / drvTripHours / drvTripMinutes).",
+    "placeholders": {
+      "notice": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripUpcomingRelease": "Each one comes to drivers nearby as a request {minutes} minutes before pickup.",
+  "@drvTripUpcomingRelease": {
+    "description": "{minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripNoBookingsWaiting": "No bookings waiting for a driver",
+  "drvTripOneHour": "1 hour",
+  "drvTripHours": "{count} hours",
+  "@drvTripHours": {
+    "description": "{count} is 2 or more.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripMinutes": "{count} minutes",
+  "@drvTripMinutes": {
+    "description": "{count} is a number of minutes.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripTellYouAt": "We'll tell you at {time} when you can accept it.",
+  "@drvTripTellYouAt": {
+    "description": "{time} is a date and time like 'Wed 16 Dec, 3:05 PM'.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripGetAsRequest": "You'll get it as a request when it is released.",
+  "drvTripRideBooked": "Ride booked for {time}. The passenger is told.",
+  "@drvTripRideBooked": {
+    "description": "{time} is the pickup date and time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripBookThisRide": "Book this ride",
+  "drvTripInterested": "Interested",
+  "@drvTripInterested": {
+    "description": "Button state: the driver marked this booking as wanted (tap to unmark)."
+  },
+  "drvTripMarkedTell": "Marked. We'll tell you when you can accept it.",
+  "drvTripMarked": "Marked.",
+  "drvTripImInterested": "I'm interested",
+  "drvTripRequestsForYou": "Requests for you",
+  "drvTripNoScheduled": "No scheduled rides yet",
+  "drvTripNoScheduledAdvance": "Book one on Upcoming. It is sent to you {minutes} minutes before pickup.",
+  "@drvTripNoScheduledAdvance": {
+    "description": "\"Upcoming\" is the tab drvTripUpcoming. {minutes} is a number.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripNoScheduledInterest": "Mark bookings on Upcoming that you'd like, and accept one when you're told. Other drivers and passengers can also send you a ride here.",
+  "@drvTripNoScheduledInterest": {
+    "description": "\"Upcoming\" is the tab drvTripUpcoming."
+  },
+  "drvTripYourScheduled": "Your scheduled rides",
+  "drvTripAnswerBy": "Answer by {time}.",
+  "@drvTripAnswerBy": {
+    "description": "{time} is a date and time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripDeclined": "Declined.",
+  "drvTripHandOverRide": "Hand over this ride",
+  "drvTripHandOverRideBody": "Enter the other driver's My Ride code or scan their GET.me QR. The ride stays yours until they accept it; the passenger is told when they do.",
+  "drvTripSend": "Send",
+  "drvTripHandOverSent": "Sent. The ride is yours until they accept it.",
+  "drvTripCantMakeItTitle": "Can't make it?",
+  "drvTripCantMakeItBody": "The ride goes back to other drivers and the passenger is told we are finding them another driver.",
+  "drvTripKeepRide": "Keep ride",
+  "drvTripGiveUpRide": "Give up ride",
+  "drvTripOpenTrip": "Open trip",
+  "drvTripHandoverWithdrawn": "Handover withdrawn.",
+  "drvTripWithdrawHandover": "Withdraw handover",
+  "drvTripHandOver": "Hand over",
+  "@drvTripHandOver": {
+    "description": "Button: give this scheduled ride to another driver."
+  },
+  "drvTripCantMakeIt": "Can't make it",
+  "drvTripRide": "Ride",
+  "@drvTripRide": {
+    "description": "The service name when none is set: a ride (noun)."
+  },
+  "drvTripPassedOn": " (passed on)",
+  "@drvTripPassedOn": {
+    "description": "Added after a place fee that the passenger pays on to someone else. Keep the leading space."
+  },
+  "drvTripFromAddress": "From {address}",
+  "@drvTripFromAddress": {
+    "description": "Where the trip starts; {address} is the pickup address (or 'pickup').",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripPickupLower": "pickup",
+  "@drvTripPickupLower": {
+    "description": "Used in drvTripFromAddress when the address is unknown: the pickup point."
+  },
+  "drvTripNoDropoffSet": "no drop-off set",
+  "@drvTripNoDropoffSet": {
+    "description": "Used in drvTripToAddress for a hire with no drop-off."
+  },
+  "drvTripDestinationLower": "destination",
+  "@drvTripDestinationLower": {
+    "description": "Used in drvTripToAddress when the address is unknown."
+  },
+  "drvTripScheduledRide": "Scheduled ride",
+  "drvTripPlusMore": "+{count} more",
+  "@drvTripPlusMore": {
+    "description": "{count} more scheduled rides.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripPickup": "Pickup",
+  "@drvTripPickup": {
+    "description": "The pickup point (noun), shown when the address is unknown."
+  },
+  "drvTripPassengerAskedCancel": "The passenger asked to cancel.",
+  "drvTripPassengerAskedCancelWhy": "The passenger asked to cancel: {reason}",
+  "@drvTripPassengerAskedCancelWhy": {
+    "description": "{reason} is the reason the passenger gave.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripRideCancelled": "Ride cancelled",
+  "drvTripPhotoParcelPickup": "Take the photo of the parcel at pickup first.",
+  "drvTripPhotoCargoPickup": "Take the photo of the cargo at pickup first.",
+  "drvTripPhotoParcelDrop": "Take the photo of the parcel at drop-off first.",
+  "drvTripPhotoCargoDrop": "Take the photo of the cargo at drop-off first.",
+  "drvTripCheckChild": "Check {name}'s photo and enter the pickup code first.",
+  "@drvTripCheckChild": {
+    "description": "{name} is a child passenger's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripCantCancelNow": "This ride can't be cancelled now: the passenger is on board or it has ended.",
+  "drvTripCollectMoreTrip": "Collect {amount} more first: send the passenger a payment link, or take it in cash. The trip completes once it is paid.",
+  "@drvTripCollectMoreTrip": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "{amount} is money with currency."
+  },
+  "drvTripCollectMoreHire": "Collect {amount} more first (overtime, extra km, tolls or parking): send the passenger a payment link, or take it in cash. The day ends once it is paid.",
+  "@drvTripCollectMoreHire": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "{amount} is money with currency. A day of a hire."
+  },
+  "drvTripEndEarlyTitle": "End ride early?",
+  "drvTripNotAtDropoff": "You haven't reached the drop-off yet.",
+  "drvTripEarlyRecalc": "The fare is recalculated for the {driven} km driven of the {planned} km booked: {fare} instead of {agreed}.",
+  "@drvTripEarlyRecalc": {
+    "description": "{driven} and {planned} are distances in km; {fare} and {agreed} are fares with currency.",
+    "placeholders": {
+      "driven": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      },
+      "fare": {
+        "type": "String"
+      },
+      "agreed": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripEarlyNoDistance": "The distance driven can't be measured, so the booked fare of {fare} stands.",
+  "@drvTripEarlyNoDistance": {
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    },
+    "description": "{fare} is the fare with currency."
+  },
+  "drvTripKeepDrivingBtn": "Keep driving",
+  "@drvTripKeepDrivingBtn": {
+    "description": "Button: don't end the ride early."
+  },
+  "drvTripEndRideHere": "End ride here",
+  "drvTripFinishToLeave": "Finish the trip to leave this screen.",
+  "drvTripStopReadAloud": "Stop reading messages aloud",
+  "drvTripReadAloud": "Read messages aloud",
+  "drvTripReadAloudOff": "Messages won't be read aloud.",
+  "drvTripReadAloudOn": "Passenger messages will be read aloud.",
+  "drvTripCurrentTrip": "Current trip",
+  "drvTripArrived": "I've arrived",
+  "drvTripStartTrip": "Start trip",
+  "drvTripCompleteCollect": "Complete trip · collect {fare}",
+  "@drvTripCompleteCollect": {
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    },
+    "description": "Button; {fare} is the fare with currency."
+  },
+  "drvTripMeetTheCar": "Meet the car",
+  "drvTripHeadToPickup": "Head to pickup",
+  "drvTripWaitingPassenger": "Waiting for passenger",
+  "drvTripDriveToDestination": "Drive to destination",
+  "drvTripOnePassenger": "1 passenger",
+  "@drvTripOnePassenger": {
+    "description": "Keep the non-breaking space between the number and the word."
+  },
+  "drvTripPassengers": "{count} passengers",
+  "@drvTripPassengers": {
+    "description": "{count} is 0 or 2 or more. Keep the non-breaking space after it.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripAnotherRider": "another rider",
+  "@drvTripAnotherRider": {
+    "description": "Used in drvTripBookedBy when the booker's name is unknown."
+  },
+  "drvTripBookedBy": "Booked by {name}",
+  "@drvTripBookedBy": {
+    "description": "Who booked the ride for the passenger; {name} is a name (or 'another rider').",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripMessageName": "Message {name}",
+  "@drvTripMessageName": {
+    "description": "Tooltip: send a chat message to {name}, the passenger.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripPickupDoor": "Pickup door: {door}",
+  "@drvTripPickupDoor": {
+    "description": "{door} is a door or gate name at the pickup place.",
+    "placeholders": {
+      "door": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripDropDoor": "Drop-off door: {door}",
+  "@drvTripDropDoor": {
+    "description": "{door} is a door or gate name at the drop-off place.",
+    "placeholders": {
+      "door": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripParcel": "Parcel",
+  "drvTripCargo": "Cargo",
+  "drvTripPetsRiding": "Pets riding along",
+  "drvTripKmDriven": "{km} km driven",
+  "@drvTripKmDriven": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    },
+    "description": "{km} is a distance like 3.4."
+  },
+  "drvTripNavigate": "Navigate",
+  "@drvTripNavigate": {
+    "description": "Button: open turn-by-turn directions in a maps app."
+  },
+  "drvTripCancelRide": "Cancel ride",
+  "drvTripViewReceipt": "View receipt",
+  "drvTripBackToRequestsIn": "Back to requests ({seconds})",
+  "@drvTripBackToRequestsIn": {
+    "description": "{seconds} counts down until the screen closes.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripVoiceRecording": "VoiceProtection recording. Your passenger sees that it is on.",
+  "@drvTripVoiceRecording": {
+    "description": "VoiceProtection is a feature name; keep it."
+  },
+  "drvTripEnterCode": "Enter trip code",
+  "drvTripAskCode": "Ask the passenger for the 4-digit code shown in their app.",
+  "drvTripCompleteTrip": "Complete trip",
+  "drvTripAddCharges": "Add any tolls or other charges the passenger owes on top of the fare.",
+  "drvTripTolls": "Tolls",
+  "drvTripOtherCharges": "Other charges",
+  "drvTripChargesFor": "What are they for?",
+  "drvTripChargesForHint": "e.g. Parking",
+  "drvTripCollectAmount": "Collect {amount}",
+  "@drvTripCollectAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "{amount} is money with currency."
+  },
+  "drvTripComplete": "Complete",
+  "@drvTripComplete": {
+    "description": "Button: complete the trip."
+  },
+  "drvTripTripFare": "Trip fare",
+  "drvTripOtherChargesNote": "Other charges · {note}",
+  "@drvTripOtherChargesNote": {
+    "description": "{note} is what the driver typed the charges are for.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripTotalDue": "Total due",
+  "drvTripPaidCoin": "Paid with GET.coin",
+  "drvTripAddedToWallet": "Added to your GET.wallet",
+  "drvTripPromo": "Promo {code}",
+  "@drvTripPromo": {
+    "description": "{code} is the promo code (may be empty).",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "drvTripPlusDiscount": "GET.Plus member discount",
+  "drvTripPaidWallet": "Paid with GET.wallet",
+  "drvTripCollectFromPassenger": "Collect from passenger",
+  "drvTripWaitingPay": "Waiting for the passenger to pay",
+  "drvTripPaidCashConfirm": "Paid you in cash? Confirm it below.",
+  "drvTripPassengerPaidCash": "Passenger paid in cash",
+  "drvTripConfirmReceived": "Confirm you received {amount}",
+  "@drvTripConfirmReceived": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    },
+    "description": "{amount} is money with currency."
+  },
+  "drvTripCashReceived": "Cash received",
+  "drvTripPaidBusiness": "Paid by the business account",
+  "drvTripPaid": "Paid",
+  "drvTripConfirmCash": "Confirm cash received",
+  "drvTripCancelThisRide": "Cancel this ride?",
+  "drvTripCancelBody": "The passenger will be told you cancelled. You can't cancel once they're on board.",
+  "drvTripWhyCancel": "Why are you cancelling?",
+  "drvTripTellUsMore": "Tell us more",
+  "drvVehNewVehicle": "New vehicle",
+  "@drvVehNewVehicle": {
+    "description": "A vehicle with no make and model yet."
+  },
+  "drvVehRemoveDraftQ": "Remove this draft?",
+  "@drvVehRemoveDraftQ": {
+    "description": "Dialog title: remove a draft vehicle."
+  },
+  "drvVehRemovePlateQ": "Remove {plate}?",
+  "@drvVehRemovePlateQ": {
+    "description": "Dialog title: remove a draft vehicle. {plate} is its plate number.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehRemoveDraftBody": "This draft vehicle and what you entered for it will be removed. You can add it again later.",
+  "drvVehKeep": "Keep",
+  "@drvVehKeep": {
+    "description": "Button: keep the draft (do not remove)."
+  },
+  "drvVehRemove": "Remove",
+  "@drvVehRemove": {
+    "description": "Button: remove the draft vehicle."
+  },
+  "drvVehDraftRemoved": "Draft removed.",
+  "drvVehPlateRemoved": "{plate} removed.",
+  "@drvVehPlateRemoved": {
+    "description": "{plate} is the vehicle's plate number.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehCantRemove": "This vehicle can't be removed any more: it has been sent for review or is in use. Contact support if it should go.",
+  "drvVehAddVehicle": "Add vehicle",
+  "@drvVehAddVehicle": {
+    "description": "Button and page title: register a new vehicle."
+  },
+  "drvVehMyVehicles": "My vehicles",
+  "@drvVehMyVehicles": {
+    "description": "The driver's list of vehicles."
+  },
+  "drvVehLoadVehiclesError": "Could not load your vehicles",
+  "drvVehTryAgain": "Try again",
+  "drvVehNoVehicles": "No vehicles yet",
+  "drvVehNoVehiclesBody": "Add the vehicle you will drive. An admin reviews it before you can use it.",
+  "drvVehDriverRequestOne": "1 driver request",
+  "@drvVehDriverRequestOne": {
+    "description": "Owner of a vehicle: one driver asked to drive it."
+  },
+  "drvVehDriverRequests": "{count} driver requests",
+  "@drvVehDriverRequests": {
+    "description": "{count} is a number above 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehDriverRequestsBody": "Approve or decline drivers added to your vehicles.",
+  "drvVehStatus": "Status: {status}",
+  "@drvVehStatus": {
+    "description": "Screen reader: a vehicle's review status, e.g. Approved.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehDraftNext": "Draft · {step} next",
+  "@drvVehDraftNext": {
+    "description": "A draft vehicle; {step} is the next step to fill in, e.g. Photos.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehRemoveDraftTooltip": "Remove draft {plate}",
+  "@drvVehRemoveDraftTooltip": {
+    "description": "Tooltip; {plate} is the plate number (may be empty).",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehAddGrantFirst": "Add your vehicle grant first.",
+  "@drvVehAddGrantFirst": {
+    "description": "The vehicle grant is the registration document (geran kenderaan)."
+  },
+  "drvVehEnterPlate": "Enter the plate number",
+  "drvVehGrantWrongPlate": "This grant is for {read}, not {plate}. Add the grant for {plate}.",
+  "@drvVehGrantWrongPlate": {
+    "description": "{read} is the plate read from the grant; {plate} is the vehicle's plate.",
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehEnterMakeModel": "Enter the make and model as they are on your grant.",
+  "drvVehUploadAllFirst": "Please upload every compulsory document before submitting.",
+  "drvVehKeepOneService": "Keep at least one service for this vehicle.",
+  "drvVehRemoveServiceQ": "Don't use this vehicle for {service}?",
+  "@drvVehRemoveServiceQ": {
+    "description": "{service} is a service name, e.g. eHailing or Teksi.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehRemoveServiceBody": "Its {service} documents won't be asked for. You can add {service} back here later.",
+  "@drvVehRemoveServiceBody": {
+    "description": "{service} is a service name, e.g. eHailing.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehCancel": "Cancel",
+  "drvVehRemoveService": "Remove {service}",
+  "@drvVehRemoveService": {
+    "description": "Button; {service} is a service name, e.g. eHailing.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehServicesTitle": "Services for this vehicle",
+  "drvVehServicesBody": "Take off a service you won't use it for: its documents are then not asked for.",
+  "drvVehDocOnlyFor": "{document} is only needed for {services}. You can submit without it: {services} stays off for this vehicle until it is uploaded and approved, and you will be asked for it when you go online.",
+  "@drvVehDocOnlyFor": {
+    "description": "{document} is a document name; {services} is one or more service names joined with \" and \".",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      },
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehAndJoin": " and ",
+  "@drvVehAndJoin": {
+    "description": "Joins service names in a list: \"eHailing and Teksi\". Keep the spaces."
+  },
+  "drvVehRemovedTitle": "This vehicle was removed",
+  "drvVehRemovedBody": "It is no longer on your account. Add your vehicle again or pick another one.",
+  "drvVehLoadVehicleError": "Could not load the vehicle",
+  "drvVehAllStepsComplete": "All steps complete",
+  "drvVehStepOf": "Step {step} of {total}",
+  "@drvVehStepOf": {
+    "description": "Progress in the vehicle registration wizard.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehSaveAndContinue": "Save and continue",
+  "drvVehYearColourTitle": "Year and colour",
+  "@drvVehYearColourTitle": {
+    "description": "The vehicle's year made and colour."
+  },
+  "drvVehYearColourBody": "As shown on the registration card.",
+  "drvVehYear": "Year",
+  "@drvVehYear": {
+    "description": "Field label: the year the vehicle was made."
+  },
+  "drvVehAddingPage1": "Adding page 1…",
+  "drvVehAddingPage2": "Adding page 2…",
+  "drvVehReadingGrant": "Reading your grant…",
+  "drvVehAddGrant": "Add your vehicle grant",
+  "@drvVehAddGrant": {
+    "description": "The vehicle grant is the registration document (geran kenderaan)."
+  },
+  "drvVehAddGrantBody": "The vehicle grant (geran kenderaan) or MyJPJ e-VOC. We read the plate, make and model, year and owner from it. If you started registering this vehicle before, you will carry on where you stopped.",
+  "@drvVehAddGrantBody": {
+    "description": "Keep \"geran kenderaan\" and \"MyJPJ e-VOC\" as they are."
+  },
+  "drvVehGrantPhotoHint": "Take a photo of each page (up to 2) or upload the PDF, in good light so every line can be read.",
+  "drvVehIsThisPlate": "Is this your plate?",
+  "drvVehCouldntReadPlate": "We couldn't read the plate",
+  "drvVehPlateReadBody": "Read from your vehicle grant. The make and model come from it too.",
+  "drvVehPlateTypeBody": "Type the plate number as it is on your grant, or add a clearer photo.",
+  "drvVehPlateNumber": "Plate number",
+  "drvVehFromGrant": "From your vehicle grant",
+  "drvVehContinue": "Continue",
+  "drvVehAddGrantAgain": "Add the grant again",
+  "drvVehMakeModel": "Make and model",
+  "@drvVehMakeModel": {
+    "description": "The vehicle's brand (make) and model."
+  },
+  "drvVehMakeModelNoGrant": "They come from your vehicle grant. Add it to carry on.",
+  "drvVehAsOnGrant": "As on your vehicle grant.",
+  "drvVehAsRegistered": "As registered for this vehicle.",
+  "drvVehCouldntReadMakeModel": "We couldn't read them from your grant. Type them as they are on it.",
+  "drvVehAddGrantToConfirm": "Add your grant to confirm it",
+  "drvVehMake": "Make",
+  "@drvVehMake": {
+    "description": "Field label: the vehicle's brand, e.g. Perodua."
+  },
+  "drvVehModel": "Model",
+  "@drvVehModel": {
+    "description": "Field label: the vehicle's model, e.g. Myvi."
+  },
+  "drvVehPhotosTitle": "Photos of the vehicle",
+  "drvVehPhotosBody": "One from each side: front, left, right and back, with the plate readable at the front or back.",
+  "drvVehPhotoFront": "Front",
+  "@drvVehPhotoFront": {
+    "description": "Photo of the vehicle's front side."
+  },
+  "drvVehPhotoLeft": "Left",
+  "@drvVehPhotoLeft": {
+    "description": "Photo of the vehicle's left side."
+  },
+  "drvVehPhotoRight": "Right",
+  "@drvVehPhotoRight": {
+    "description": "Photo of the vehicle's right side."
+  },
+  "drvVehPhotoBack": "Back",
+  "@drvVehPhotoBack": {
+    "description": "Photo of the vehicle's back side (not \"go back\")."
+  },
+  "drvVehAddAllPhotos": "Add all four photos",
+  "drvVehOwnerTitle": "Who owns the vehicle?",
+  "drvVehOwnerBody": "The registered owner, as on the registration card.",
+  "drvVehOwnQ": "Is this your own vehicle?",
+  "drvVehOwnYes": "It's my own vehicle",
+  "drvVehOwnNo": "It's someone else's",
+  "drvVehOwnerName": "Owner's name",
+  "drvVehOwnerPhone": "Owner's phone",
+  "drvVehOwnerId": "Owner's ID number",
+  "drvVehSelectOption": "Select an option to continue",
+  "drvVehDocsTitle": "Vehicle documents",
+  "drvVehDocsBody": "Tap each document to upload it. Every compulsory one is needed before you can submit.",
+  "drvVehVehicleAge": "Vehicle age",
+  "drvVehMadeYear": "Made {year}",
+  "@drvVehMadeYear": {
+    "description": "The year the vehicle was made, e.g. \"Made 2019\".",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehRequiredDocs": "Required vehicle documents",
+  "drvVehSubmitForReview": "Submit for review",
+  "drvVehUploadEveryDoc": "Upload every compulsory document",
+  "drvVehPermit": "Permit",
+  "@drvVehPermit": {
+    "description": "The vehicle's operating permit (e.g. eVP)."
+  },
+  "drvVehPermitBody": "The permits for this vehicle, to show when asked",
+  "drvVehReuploadHint": "A rejected or expired document can be uploaded again here.",
+  "drvVehDone": "Done",
+  "drvVehHandBackQ": "Hand back {plate}?",
+  "@drvVehHandBackQ": {
+    "description": "Dialog title: stop driving the vehicle with plate {plate} so another driver can take it.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehHandBackBody": "You stop driving this vehicle, so another assigned driver can take it.",
+  "drvVehHandBack": "Hand back",
+  "@drvVehHandBack": {
+    "description": "Button: stop driving this vehicle and free it for another driver."
+  },
+  "drvVehCouldntLoadVehicles": "Couldn't load your vehicles",
+  "drvVehLoading": "Loading…",
+  "drvVehRetry": "Retry",
+  "drvVehPickerNoVehicles": "No vehicles yet. Add yours, or ask an admin to assign you to one.",
+  "drvVehServices": "Services",
+  "@drvVehServices": {
+    "description": "Button: the services (job types) this vehicle takes."
+  },
+  "drvVehChange": "Change",
+  "@drvVehChange": {
+    "description": "Button: pick another vehicle."
+  },
+  "drvVehNoVehicleSelected": "No vehicle selected",
+  "drvVehSelect": "Select",
+  "@drvVehSelect": {
+    "description": "Button: pick a vehicle to drive."
+  },
+  "drvVehDriving": "Driving",
+  "@drvVehDriving": {
+    "description": "Card title: the vehicle the driver is driving now."
+  },
+  "drvVehVehicle": "Vehicle",
+  "@drvVehVehicle": {
+    "description": "Card title when no vehicle is picked."
+  },
+  "drvVehChooseVehicle": "Choose a vehicle",
+  "drvVehOneDriverAtATime": "Only one driver can use a vehicle at a time.",
+  "drvVehSearchPlateModel": "Search plate or model",
+  "drvVehAddOrFinish": "Add a vehicle or finish setting one up",
+  "drvVehSetByGetRide": "Set by GET.ride",
+  "@drvVehSetByGetRide": {
+    "description": "The vehicle's service was set by GET.ride."
+  },
+  "drvVehServiceLabel": "Vehicle service *",
+  "@drvVehServiceLabel": {
+    "description": "Field label; * marks it as required."
+  },
+  "drvVehServiceHelper": "The jobs this vehicle takes. GET.ride checks it at review. When the make & model has a service set by GET.ride, it is filled in for you.",
+  "drvVehServiceFromMakeModel": "{service} · from make & model",
+  "@drvVehServiceFromMakeModel": {
+    "description": "{service} is a service name; it was set from the vehicle's make and model.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehAgeYearsOld": "{label}: {years} years old",
+  "@drvVehAgeYearsOld": {
+    "description": "{label} is e.g. \"Made 2019\" or \"Registered 2009\"; {years} is the vehicle's age.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehAgePausedBody": "You can carry on. The other services work with this vehicle; the paused one turns on when you add a newer vehicle later.",
+  "drvVehAgeRemindBody": "We remind you a year before a limit is reached.",
+  "drvVehPermitsTitle": "Vehicle permits",
+  "drvVehPermitsBody": "You don't upload these; we tell you when each one is ready.",
+  "drvVehDriverRequestsTitle": "Driver requests",
+  "@drvVehDriverRequestsTitle": {
+    "description": "Page title: drivers asking to drive the owner's vehicles."
+  },
+  "drvVehNoDriverRequests": "No driver requests",
+  "drvVehNoDriverRequestsBody": "When someone is added as a driver of your vehicle, their request appears here for you to approve or decline.",
+  "drvVehCanNowDriveYours": "{name} can now drive your vehicle.",
+  "@drvVehCanNowDriveYours": {
+    "description": "{name} is the driver's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehCanNowDrivePlate": "{name} can now drive {plate}.",
+  "@drvVehCanNowDrivePlate": {
+    "description": "{name} is the driver's name; {plate} the vehicle's plate number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehDeclinedDriver": "Declined {name}.",
+  "@drvVehDeclinedDriver": {
+    "description": "{name} is the driver's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehNotYourVehicle": "That vehicle isn't registered to you.",
+  "drvVehCouldntSave": "Couldn't save. Try again.",
+  "drvVehWantsToDriveYours": "Wants to drive your vehicle",
+  "drvVehWantsToDrive": "Wants to drive {vehicle}",
+  "@drvVehWantsToDrive": {
+    "description": "{vehicle} is the plate and/or model, e.g. \"WXY 1234 · Perodua Myvi\".",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehDecline": "Decline",
+  "@drvVehDecline": {
+    "description": "Button: refuse the driver's request."
+  },
+  "drvVehApprove": "Approve",
+  "@drvVehApprove": {
+    "description": "Button: accept the driver's request."
+  },
+  "drvVehDriverPermit": "Driver permit",
+  "@drvVehDriverPermit": {
+    "description": "The taxi driver's permit."
+  },
+  "drvVehPermitWaiting": "Your permit is waiting for approval",
+  "drvVehNoPermit": "No taxi driver permit uploaded",
+  "drvVehPermitShowsOnceApproved": "Your permit shows here, with Start pickup, once an admin approves your partner account.",
+  "drvVehUpdateDocuments": "Update documents",
+  "drvVehDriverPermitCaps": "DRIVER PERMIT",
+  "@drvVehDriverPermitCaps": {
+    "description": "Heading in capitals."
+  },
+  "drvVehPermitIntro": "Review your active permit details below, then start your pickup when you're ready to drive.",
+  "drvVehUploadPermitHint": "Upload your permit with your partner documents to show it here.",
+  "drvVehTaxiPermitCompany": "TAXI DRIVER PERMIT · {company}",
+  "@drvVehTaxiPermitCompany": {
+    "description": "Heading in capitals on the permit card; {company} is the taxi company.",
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehVerified": "VERIFIED",
+  "@drvVehVerified": {
+    "description": "Badge in capitals on an approved permit."
+  },
+  "drvVehIcNo": "IC no.",
+  "@drvVehIcNo": {
+    "description": "The identity card (MyKad) number."
+  },
+  "drvVehPermitNo": "Permit no.",
+  "drvVehClass": "Class",
+  "@drvVehClass": {
+    "description": "The driving licence class."
+  },
+  "drvVehValidFrom": "Valid from",
+  "drvVehValidTo": "Valid to",
+  "drvVehAddress": "Address",
+  "drvVehScanToVerify": "SCAN TO VERIFY",
+  "@drvVehScanToVerify": {
+    "description": "Heading in capitals next to a QR code."
+  },
+  "drvVehScanBody": "Authorities can scan this to check your permit number, IC, vehicle and expiry.",
+  "drvVehReviewStatus": "Review: {status}",
+  "@drvVehReviewStatus": {
+    "description": "{status} is the review state from the server, e.g. Approved.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehExpiredDayAgo": "Expired 1 day ago",
+  "drvVehExpiredDaysAgo": "Expired {days} days ago",
+  "@drvVehExpiredDaysAgo": {
+    "description": "{days} is a number above 1.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehExpiresToday": "Expires today",
+  "drvVehExpiresInDay": "Expires in 1 day",
+  "drvVehExpiresInDays": "Expires in {days} days",
+  "@drvVehExpiresInDays": {
+    "description": "{days} is a number above 1.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehReadyToDrive": "Ready to drive",
+  "drvVehNoVehicleYet": "No vehicle selected yet",
+  "drvVehDrivingPlate": "Driving {plate}",
+  "@drvVehDrivingPlate": {
+    "description": "{plate} is the plate of the vehicle being driven.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehStartPickup": "Start Pickup",
+  "@drvVehStartPickup": {
+    "description": "Button: start a taxi pickup."
+  },
+  "drvVehViewPermit": "View uploaded permit",
+  "drvVehMeterDigital": "Meter Digital",
+  "@drvVehMeterDigital": {
+    "description": "Name of the digital taxi meter feature."
+  },
+  "drvVehIcMismatch": "IC number mismatch",
+  "drvVehPermitExpired": "Permit expired",
+  "drvVehVehicleMismatch": "Vehicle mismatch",
+  "drvVehClose": "Close",
+  "drvVehChooseVehicleBtn": "Choose vehicle",
+  "@drvVehChooseVehicleBtn": {
+    "description": "Button: pick the vehicle the permit names."
+  },
+  "drvVehMyPermit": "My permit",
+  "@drvVehMyPermit": {
+    "description": "Page title: the driver's permits."
+  },
+  "drvVehLoadPermitsError": "Could not load your permits",
+  "drvVehNoPermits": "No permits",
+  "drvVehNoPermitsBody": "No permit is needed for your vehicle where it is registered.",
+  "drvVehOwnPermits": "Your own permits",
+  "@drvVehOwnPermits": {
+    "description": "The driver's personal permits, as opposed to the vehicle's."
+  },
+  "drvVehShowOfficer": "Show it to an enforcement officer when asked.",
+  "drvVehTemporaryPass": "Temporary pass until {date} · no permit shown to passengers",
+  "@drvVehTemporaryPass": {
+    "description": "{date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehContactSupport": "Contact support",
+  "drvVehRequestSent": "Request sent. You'll be notified when GET.ride has acted on it.",
+  "drvVehRequestedOn": "Requested on {date} · waiting for GET.ride",
+  "@drvVehRequestedOn": {
+    "description": "{date} is the date the permit was requested.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehRequestPermit": "Request permit",
+  "@drvVehRequestPermit": {
+    "description": "Button: ask GET.ride for a missing vehicle permit."
+  },
+  "drvVehRequestNamed": "Request {permit}",
+  "@drvVehRequestNamed": {
+    "description": "Dialog title; {permit} is the permit's name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehRequestBody": "GET.ride will be asked for the {permit}. They can give you a temporary exemption or upload the permit. You'll be notified.",
+  "@drvVehRequestBody": {
+    "description": "{permit} is the permit's name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehRequestBodyPlate": "GET.ride will be asked for the {permit} for {plate}. They can give you a temporary exemption or upload the permit. You'll be notified.",
+  "@drvVehRequestBodyPlate": {
+    "description": "{permit} is the permit's name; {plate} the vehicle's plate number.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      },
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehNoteOptional": "Note (optional)",
+  "drvVehSendRequest": "Send request",
+  "drvVehNoteExpired": "expired",
+  "@drvVehNoteExpired": {
+    "description": "Lower case, after the permit button label: \"Vehicle permit · expired\"."
+  },
+  "drvVehNoteBypass": "bypass",
+  "@drvVehNoteBypass": {
+    "description": "Lower case, after the permit button label: the vehicle is on a temporary pass with no permit."
+  },
+  "drvVehNoteExpiring": "expiring",
+  "@drvVehNoteExpiring": {
+    "description": "Lower case, after the permit button label: \"Vehicle permit · expiring\"."
+  },
+  "drvVehServicesPage": "Services",
+  "@drvVehServicesPage": {
+    "description": "Page title: the services (ride and delivery job types) the driver's car takes."
+  },
+  "drvVehNoDeliveryServices": "No delivery services for this car.",
+  "drvVehNoRideServices": "No ride services for this car.",
+  "drvVehPremiumCanTake": "You can take {service} requests",
+  "@drvVehPremiumCanTake": {
+    "description": "{service} is a premium service name, e.g. Premium.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehPremiumNotYet": "You don't qualify for {service} yet",
+  "@drvVehPremiumNotYet": {
+    "description": "{service} is a premium service name, e.g. Premium.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehPremiumMeetsRules": "Your car, rating and trips meet the {service} rules here.",
+  "@drvVehPremiumMeetsRules": {
+    "description": "{service} is a premium service name.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehPremiumNoRules": "No {service} rules apply here.",
+  "@drvVehPremiumNoRules": {
+    "description": "{service} is a premium service name.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehChangeCar": "Change car",
+  "drvVehUploadDoc": "Upload {document}",
+  "@drvVehUploadDoc": {
+    "description": "Button; {document} is a document name.",
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehLockUntil": "{lock} until {date}",
+  "@drvVehLockUntil": {
+    "description": "{lock} says the service is kept on or off by GET.ride; {date} is when that ends.",
+    "placeholders": {
+      "lock": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehChooseCarTitle": "Choose the car you are driving",
+  "drvVehChooseCarBody": "Services are kept for each car. Choose one to see what it can take.",
+  "drvVehChooseCar": "Choose a car",
+  "drvVehCouldntDoThat": "Couldn't do that. Try again.",
+  "drvVehStandGroups": "Stand groups",
+  "@drvVehStandGroups": {
+    "description": "Groups of drivers that serve a taxi stand, hotel, mall or terminal."
+  },
+  "drvVehStandGroupsIntro": "Taxi stands, hotels, malls and terminals send their customers to the drivers of a group. Ask to join the ones where you work; you get their orders once approved.",
+  "drvVehNoGroups": "No groups to join yet",
+  "drvVehSearchGroups": "Search groups",
+  "drvVehWaitingFor": "Waiting for {approver}.",
+  "@drvVehWaitingFor": {
+    "description": "{approver} is who approves the request, e.g. \"an admin\" or \"the fleet owner\".",
+    "placeholders": {
+      "approver": {
+        "type": "String"
+      }
+    }
+  },
+  "drvVehAskedToJoin": "Asked to join",
+  "drvVehAskToJoin": "Ask to join",
+  "@drvVehAskToJoin": {
+    "description": "Button: ask to join a driver group."
+  },
+  "drvVehRequestWithdrawn": "Request withdrawn",
+  "drvVehWithdraw": "Withdraw",
+  "@drvVehWithdraw": {
+    "description": "Button: take back a request to join."
+  },
+  "drvVehLeftGroup": "Left the group",
+  "drvVehLeave": "Leave",
+  "@drvVehLeave": {
+    "description": "Button: leave a driver group."
+  },
+  "drvCityPostWhereStarts": "Where the trip starts",
+  "@drvCityPostWhereStarts": {
+    "description": "Driver, Post a trip: title of the place search for where the trip starts."
+  },
+  "drvCityPostWhereEnds": "Where the trip ends",
+  "@drvCityPostWhereEnds": {
+    "description": "Driver, Post a trip: title of the place search for where the trip ends."
+  },
+  "drvCityPostNoRoad": "Couldn't find a road between them. Pick the places again.",
+  "drvCityPostTimeToLeave": "Time to leave",
+  "@drvCityPostTimeToLeave": {
+    "description": "Title of the time picker for when the trip leaves."
+  },
+  "drvCityPostMeetingPoint": "Meeting point",
+  "@drvCityPostMeetingPoint": {
+    "description": "Title of the place search for a meeting point where riders join the trip."
+  },
+  "drvCityPostWhenAtPlace": "When you are at {place}",
+  "@drvCityPostWhenAtPlace": {
+    "description": "Time picker title. {place} is a meeting point name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostPointLimit": "A meeting point is up to 4 hours after leaving.",
+  "drvCityPostPickEnds": "Pick where the trip starts and ends.",
+  "drvCityPostPickAgain": "Pick the places again.",
+  "drvCityPostPickDay": "Pick the day you leave.",
+  "drvCityPostLeadTime": "Leave at least 1 hour from now.",
+  "drvCityPostAheadDays": "Post up to {days} days ahead.",
+  "@drvCityPostAheadDays": {
+    "description": "{days} is a number of days.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostAddPointProblem": "Add a meeting point.",
+  "drvCityPostPriceSeatProblem": "Price a seat.",
+  "@drvCityPostPriceSeatProblem": {
+    "description": "Asks the driver to set the price of one seat."
+  },
+  "drvCityPostRepeatUntilProblem": "Pick the last day to repeat.",
+  "drvCityPostPostedMany": "Posted {count} trips.",
+  "@drvCityPostPostedMany": {
+    "description": "{count} is a number of trips (more than one).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostSkipped": "{count} skipped: you had another trip then.",
+  "@drvCityPostSkipped": {
+    "description": "{count} is a number of repeat trips not posted.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostPosted": "Trip posted. Riders can book your seats now.",
+  "drvCityPostPick": "Pick",
+  "@drvCityPostPick": {
+    "description": "Button that opens a place search when no place is chosen yet."
+  },
+  "drvCityPostATrip": "Post a trip",
+  "@drvCityPostATrip": {
+    "description": "Driver: title and button to post a city-to-city trip and sell seats in it."
+  },
+  "drvCityPostFromCity": "From city",
+  "drvCityPostToCity": "To city",
+  "drvCityPostCantPost": "Can't post this trip",
+  "drvCityPostLeaving": "Leaving",
+  "@drvCityPostLeaving": {
+    "description": "Heading above the date and time the trip leaves."
+  },
+  "drvCityPostDate": "Date",
+  "drvCityPostMeetingPoints": "Meeting points",
+  "drvCityPostPointAfter": "+{minutes} min  {place}",
+  "@drvCityPostPointAfter": {
+    "description": "{minutes}: minutes after leaving; {place}: the meeting point name. Keep the two spaces.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostRemovePlace": "Remove {place}",
+  "@drvCityPostRemovePlace": {
+    "description": "Tooltip. {place} is a meeting point name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostAddPoint": "Add a meeting point",
+  "drvCityPostWomenOnly": "Women only",
+  "@drvCityPostWomenOnly": {
+    "description": "Option: only women riders may book."
+  },
+  "drvCityPostRepeat": "Repeat this trip",
+  "drvCityPostLastDay": "Last day",
+  "@drvCityPostLastDay": {
+    "description": "Label of the last date a repeating trip runs."
+  },
+  "drvCityPostRepeatHelper": "Up to {weeks} weeks; {trips} trips",
+  "@drvCityPostRepeatHelper": {
+    "description": "{weeks}: most weeks allowed; {trips}: number of trips that will be posted.",
+    "placeholders": {
+      "weeks": {
+        "type": "String"
+      },
+      "trips": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostTakeParcels": "Take parcels in the boot",
+  "@drvCityPostTakeParcels": {
+    "description": "Boot = the car trunk."
+  },
+  "drvCityPostParcelSlots": "Parcel slots",
+  "drvCityPostUpTo": "Up to {count}",
+  "@drvCityPostUpTo": {
+    "description": "{count} is a number.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostPriceParcel": "Price a parcel",
+  "@drvCityPostPriceParcel": {
+    "description": "Label: the price the driver charges for one parcel."
+  },
+  "drvCityPostMoneyRange": "{low} to {high}",
+  "@drvCityPostMoneyRange": {
+    "description": "A price range, e.g. RM 5 to RM 20.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostInstant": "Instant booking",
+  "drvCityPostIApprove": "I approve riders",
+  "drvCityPostInstantFixed": "Riders book at once here.",
+  "drvCityPostApproveFixed": "You approve each rider here.",
+  "drvCityPostFreeSeats": "Free seats",
+  "drvCityPostSeatsHint": "Up to the seats in your car",
+  "drvCityPostPriceSeat": "Price a seat",
+  "@drvCityPostPriceSeat": {
+    "description": "Label: the price of one seat."
+  },
+  "drvCityPostLuggage": "Luggage room",
+  "drvCityPostSmallBags": "Small bags only",
+  "drvCityPostSuitcase": "1 suitcase each",
+  "drvCityPostIfFull": "If every seat is booked",
+  "drvCityLess": "Less",
+  "@drvCityLess": {
+    "description": "Tooltip of the minus button."
+  },
+  "drvCityMore": "More",
+  "@drvCityMore": {
+    "description": "Tooltip of the plus button."
+  },
+  "drvCityPostSellTitle": "Post a trip and sell seats",
+  "drvCityPostSellBody": "Going to another city anyway? Post the trip; riders book seats and pay per seat.",
+  "drvCityNoPostedTitle": "No posted trips yet",
+  "drvCityNoPostedBody": "Your posted trips and their riders show here.",
+  "drvCityRequestCountOne": "{count} request",
+  "@drvCityRequestCountOne": {
+    "description": "{count} is 1. A rider request waiting for the driver.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityRequestCountMany": "{count} requests",
+  "@drvCityRequestCountMany": {
+    "description": "{count} is a number other than 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPostedRowLine": "{when} · {booked} of {total} seats booked · {price} a seat",
+  "@drvCityPostedRowLine": {
+    "description": "{when}: day and time; {booked}/{total}: seat numbers; {price}: price of one seat.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "booked": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCitySeatDeclineTitle": "Decline this request?",
+  "drvCitySeatDeclineBody": "{rider} is told, and any fare held goes back to them.",
+  "@drvCitySeatDeclineBody": {
+    "description": "{rider} is the rider's name.",
+    "placeholders": {
+      "rider": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityKeep": "Keep",
+  "@drvCityKeep": {
+    "description": "Button: keep the request (do not decline it)."
+  },
+  "drvCityDecline": "Decline",
+  "@drvCityDecline": {
+    "description": "Button: decline a rider's request."
+  },
+  "drvCitySeatTripFinished": "Trip finished. In-app fares are paid to you less commission.",
+  "drvCityCancelTitle": "Cancel this trip?",
+  "drvCityCancelNoRider": "No rider is booked yet. Requests waiting are declined.",
+  "drvCityCancelBookingsOne": "{count} booking is cancelled and the riders told. The give-up fee of each rider's region may apply to you, once for each.",
+  "@drvCityCancelBookingsOne": {
+    "description": "{count} is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityCancelBookingsMany": "{count} bookings are cancelled and the riders told. The give-up fee of each rider's region may apply to you, once for each.",
+  "@drvCityCancelBookingsMany": {
+    "description": "{count} is a number other than 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityCancelSeries": "Also cancel the later trips of this repeat",
+  "drvCityKeepTrip": "Keep trip",
+  "@drvCityKeepTrip": {
+    "description": "Button: do not cancel or give up the trip."
+  },
+  "drvCityCancelTrip": "Cancel trip",
+  "drvCityCancelledFees": "Trip cancelled. Give-up fees of {amount} were charged.",
+  "@drvCityCancelledFees": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityCancelledTold": "Trip cancelled. The riders were told.",
+  "drvCityNoPhone": "The rider's phone number isn't available.",
+  "drvCityYourPostedTrip": "Your posted trip",
+  "drvCityTripNotFound": "Trip not found",
+  "drvCitySeatTripLine": "{booked} of {total} seats booked · {price} a seat · {mode}",
+  "@drvCitySeatTripLine": {
+    "description": "{booked}/{total}: seat numbers; {price}: price of one seat; {mode}: \"instant\" or \"you approve\".",
+    "placeholders": {
+      "booked": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityModeInstant": "instant",
+  "@drvCityModeInstant": {
+    "description": "How riders join: they book at once (lower case, inside a line)."
+  },
+  "drvCityModeApprove": "you approve",
+  "@drvCityModeApprove": {
+    "description": "How riders join: the driver approves each (lower case, inside a line)."
+  },
+  "drvCityRequests": "Requests",
+  "@drvCityRequests": {
+    "description": "Heading and tab: rider requests for the driver."
+  },
+  "drvCityNoPassengers": "No passengers yet",
+  "drvCityPassengers": "Passengers",
+  "drvCityParcelTo": "To: {name}",
+  "@drvCityParcelTo": {
+    "description": "{name} is who receives the parcel.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityChat": "Chat",
+  "@drvCityChat": {
+    "description": "Button: chat with the rider."
+  },
+  "drvCityCall": "Call",
+  "@drvCityCall": {
+    "description": "Button: phone the rider."
+  },
+  "drvCityStartTrip": "Start trip",
+  "drvCityFinishTrip": "Finish trip",
+  "drvCityAnswerWithin": "answer within {time}",
+  "@drvCityAnswerWithin": {
+    "description": "{time} is time left, e.g. 12 min. Lower case, inside a line.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityApprove": "Approve",
+  "@drvCityApprove": {
+    "description": "Button: approve a rider's request."
+  },
+  "drvCityTripRequest": "Trip request",
+  "drvCityTripDone": "Trip done",
+  "drvCityYourTrip": "Your trip",
+  "drvCityGoneTitle": "This request is no longer open",
+  "drvCityGoneBody": "Another driver was picked, or the rider cancelled it.",
+  "drvCityNote": "Note: {note}",
+  "@drvCityNote": {
+    "description": "{note} is the rider's note.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityFixedFareLine": "Fixed fare {amount} on this route.",
+  "@drvCityFixedFareLine": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityOfferBetween": "Offer between {low} and {high}.",
+  "@drvCityOfferBetween": {
+    "description": "{low} and {high} are money amounts.",
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityRidersFare": "Rider's fare",
+  "drvCityUploadPermit": "Upload permit",
+  "drvCityAddDate": "Add date",
+  "@drvCityAddDate": {
+    "description": "Button: add the date the driving licence was first issued."
+  },
+  "drvCityAtKeep": "At {keep}.",
+  "@drvCityAtKeep": {
+    "description": "{keep} is a line saying the fare and what the driver keeps.",
+    "placeholders": {
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityCanLeaveAt": "You can leave at {time}.",
+  "@drvCityCanLeaveAt": {
+    "description": "{time} is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityWithdrawOffer": "Withdraw offer",
+  "drvCityChangeOffer": "Change offer",
+  "drvCityMakeOffer": "Make offer",
+  "drvCityAccept": "Accept {amount}",
+  "@drvCityAccept": {
+    "description": "Button: accept the trip at {amount} (a money amount).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityYourOffer": "Your offer",
+  "drvCityLowerBy": "Lower by {amount}",
+  "@drvCityLowerBy": {
+    "description": "Tooltip. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityRaiseBy": "Raise by {amount}",
+  "@drvCityRaiseBy": {
+    "description": "Tooltip. {amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityFixedFareRoute": "This route has a fixed fare.",
+  "drvCityDiffOnRiders": "{diff} on the rider's {fare}",
+  "@drvCityDiffOnRiders": {
+    "description": "{diff}: how much more or less than the rider's fare, e.g. +RM 10; {fare}: the rider's fare.",
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      },
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityWhenLeave": "When can you leave?",
+  "drvCityFlexible": "The rider is fine with 30 minutes either side.",
+  "drvCityExactTime": "The rider needs this exact time.",
+  "drvCitySendOffer": "Send offer {amount}",
+  "@drvCitySendOffer": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityDrivingSinceSaved": "Saved. Routes that need more years of driving open as you reach them.",
+  "drvCityDrivingSinceTitle": "When did you start driving?",
+  "drvCityDrivingSinceBody": "The date your driving licence was first issued. You can set it once; support can change it.",
+  "drvCityLicenceIssued": "Licence first issued",
+  "drvCityDateNotFuture": "The date can't be in the future",
+  "drvCityNotNow": "Not now",
+  "drvCitySave": "Save",
+  "drvCityCompleteTitle": "Complete this trip?",
+  "drvCityCollectCash": "Collect {amount} in cash from the rider first.",
+  "@drvCityCollectCash": {
+    "description": "{amount} is a money amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityAtDropOff": "The rider is at the drop-off.",
+  "drvCityNotYet": "Not yet",
+  "drvCityCompleteTrip": "Complete trip",
+  "drvCityMarkedCollected": "Marked collected: {amount} is charged to your GET.credit, as you hold it in cash.",
+  "@drvCityMarkedCollected": {
+    "description": "{amount} is a money amount. GET.credit is a product name: do not translate.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityNothingToCollect": "Nothing left to collect: the rider has already paid it.",
+  "drvCityGiveUpFee": "You pay {amount} from your GET wallet for giving it up now.",
+  "@drvCityGiveUpFee": {
+    "description": "{amount} is a money amount. GET is the brand: keep it.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityNoFee": "There is no fee.",
+  "drvCityGivenUp": "Trip given up. The rider can pick another driver.",
+  "drvCityOnWay": "On your way to the pickup",
+  "drvCityRiderOnBoard": "Rider on board",
+  "drvCityBookedStatus": "Booked",
+  "@drvCityBookedStatus": {
+    "description": "Status of a trip the driver has been booked for."
+  },
+  "drvCityBannerLine": "Booking {ref} · whole car · {keep}",
+  "@drvCityBannerLine": {
+    "description": "{ref}: booking reference; {keep}: the fare and what the driver keeps.",
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityPickupAtAddress": "Pickup at the address",
+  "drvCityCollected": "Collected",
+  "@drvCityCollected": {
+    "description": "Button: the driver has collected the cash."
+  },
+  "drvCityNavigateDrop": "Navigate to drop-off",
+  "drvCityNavigatePickup": "Navigate to pickup",
+  "drvCityCantMakeIt": "Can't make it?",
+  "drvCityGiveUpHint": "Give the trip up before the time to leave. It goes back to drivers in the area.",
+  "drvCityGiveUpTrip": "Give up trip",
+  "drvCityGiveUpTitle": "Give up this trip?",
+  "drvCityGiveUpBody": "The request goes back to drivers in the area so the rider can pick another, and the rider is told. {fee}",
+  "@drvCityGiveUpBody": {
+    "description": "{fee} is a sentence about the give-up fee.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityWhyOptional": "Why? (optional)",
+  "drvCityTripCompleted": "Trip completed",
+  "drvCityDoneCash": "Booking {ref} · {amount} in cash",
+  "@drvCityDoneCash": {
+    "description": "{ref}: booking reference; {amount}: money amount.",
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityDoneApp": "Booking {ref} · {amount} in the app",
+  "@drvCityDoneApp": {
+    "description": "{ref}: booking reference; {amount}: money amount.",
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityDoneCommission": "Commission {commission}, you keep {keep}",
+  "@drvCityDoneCommission": {
+    "description": "Money amounts.",
+    "placeholders": {
+      "commission": {
+        "type": "String"
+      },
+      "keep": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityBookingRef": "Booking {ref}",
+  "@drvCityBookingRef": {
+    "description": "{ref} is a booking reference.",
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityRiderRated": "The rider rated you",
+  "drvCityTitle": "City to City",
+  "@drvCityTitle": {
+    "description": "Name of the City to City service (whole-car trips between cities)."
+  },
+  "drvCityBlockedTitle": "You can't take City to City trips yet",
+  "drvCitySkipNoPenalty": "Skip any request: no penalty",
+  "drvCityNoRequestsTitle": "No City to City requests right now",
+  "drvCityNoRequestsBody": "Requests from your service area show here as riders send them.",
+  "drvCityPickupArea": "Pickup: {place}",
+  "@drvCityPickupArea": {
+    "description": "{place} is an area name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityDropArea": "Drop-off: {place}",
+  "@drvCityDropArea": {
+    "description": "{place} is an area name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityWithdraw": "Withdraw",
+  "@drvCityWithdraw": {
+    "description": "Button: take back an offer."
+  },
+  "drvCityPickATime": "Pick a time",
+  "drvCityOfferAmount": "Offer {amount}",
+  "@drvCityOfferAmount": {
+    "description": "Button: offer {amount} (a money amount).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvCityRouteTo": "to",
+  "@drvCityRouteTo": {
+    "description": "Screen-reader label of the arrow between two cities, e.g. Kuala Lumpur to Ipoh."
+  },
+  "drvCityDrivingSinceCard": "Most routes need a few years of driving. Add when your licence was first issued.",
+  "drvCityNoTripsTitle": "No City to City trips yet",
+  "drvCityNoTripsBody": "Offer on a request. When the rider picks you, the trip shows here.",
+  "drvCityToday": "Today",
+  "@drvCityToday": {
+    "description": "Heading: trips today."
+  },
+  "drvCityBookedHeading": "Booked",
+  "@drvCityBookedHeading": {
+    "description": "Heading: later trips the driver is booked for."
+  },
+  "drvCityOfferedHeading": "Offered",
+  "@drvCityOfferedHeading": {
+    "description": "Heading: requests the driver has sent an offer on."
+  },
+  "drvCityOfferedTag": "Offered",
+  "@drvCityOfferedTag": {
+    "description": "Small tag on a trip the driver has offered on."
+  },
+  "drvCityDoneHeading": "Done",
+  "@drvCityDoneHeading": {
+    "description": "Heading: finished or cancelled trips."
+  },
+  "drvCityCarPlateNote": "Riders see your car and plate once booked.",
+  "drvCityCardSub": "Whole-car trips to other cities",
+  "drvCityNextTrip": "Next: {route}, {when}",
+  "@drvCityNextTrip": {
+    "description": "{route}: from and to; {when}: day and time.",
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyEarnings": "Earnings",
+  "@drvMoneyEarnings": {
+    "description": "Driver: title of the earnings page."
+  },
+  "drvMoneyStatements": "Statements",
+  "@drvMoneyStatements": {
+    "description": "Driver: earnings statements (PDF) page title and button."
+  },
+  "drvMoneyMyRatings": "My ratings",
+  "@drvMoneyMyRatings": {
+    "description": "Driver: their own rating page title and button."
+  },
+  "drvMoneyExportTodayCsv": "Export today as CSV",
+  "@drvMoneyExportTodayCsv": {
+    "description": "Driver earnings: button to export today's trips as a CSV file."
+  },
+  "drvMoneyExportWeekCsv": "Export this week as CSV",
+  "drvMoneyExportMonthCsv": "Export this month as CSV",
+  "drvMoneyPeriodToday": "Today",
+  "@drvMoneyPeriodToday": {
+    "description": "Driver earnings: period picker, today's earnings."
+  },
+  "drvMoneyPeriodThisWeek": "This week",
+  "@drvMoneyPeriodThisWeek": {
+    "description": "Driver earnings: period picker."
+  },
+  "drvMoneyPeriodThisMonth": "This month",
+  "@drvMoneyPeriodThisMonth": {
+    "description": "Driver earnings: period picker."
+  },
+  "drvMoneyPeriodWeekShort": "Week",
+  "@drvMoneyPeriodWeekShort": {
+    "description": "Driver earnings: period picker on a narrow screen, short for 'This week'."
+  },
+  "drvMoneyPeriodMonthShort": "Month",
+  "@drvMoneyPeriodMonthShort": {
+    "description": "Driver earnings: period picker on a narrow screen, short for 'This month'."
+  },
+  "drvMoneyNoCompletedTrips": "No completed trips",
+  "drvMoneyNoCompletedTripsMessage": "Trips you complete in this period show up here.",
+  "drvMoneyByDay": "By day",
+  "@drvMoneyByDay": {
+    "description": "Driver earnings: heading of the per-day list."
+  },
+  "drvMoneyOneTrip": "1 trip",
+  "drvMoneyTrips": "{count} trips",
+  "@drvMoneyTrips": {
+    "description": "Number of trips (2 or more, or 0).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyKm": "{km} km",
+  "@drvMoneyKm": {
+    "description": "A distance in kilometres; km is the number.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyCommissionAmount": "commission {amount}",
+  "@drvMoneyCommissionAmount": {
+    "description": "Driver earnings, per-day line: the commission taken that day; amount is money like 'RM 4.00'.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyTripHistory": "Trip history and receipts",
+  "drvMoneyNoTripsToExportToday": "No completed trips today to export.",
+  "drvMoneyNoTripsToExportWeek": "No completed trips this week to export.",
+  "drvMoneyNoTripsToExportMonth": "No completed trips this month to export.",
+  "drvMoneyDownloaded": "Downloaded.",
+  "@drvMoneyDownloaded": {
+    "description": "The CSV file was downloaded."
+  },
+  "drvMoneyCsvCopied": "Couldn't open sharing; the CSV is on your clipboard.",
+  "drvMoneyCsvFailed": "Couldn't export the CSV.",
+  "drvMoneyDayToday": "Today",
+  "@drvMoneyDayToday": {
+    "description": "Driver earnings: per-day list, the row for today."
+  },
+  "drvMoneyDayYesterday": "Yesterday",
+  "@drvMoneyDayYesterday": {
+    "description": "Driver earnings: per-day list, the row for yesterday."
+  },
+  "drvMoneyYouEarned": "You earned",
+  "@drvMoneyYouEarned": {
+    "description": "Driver earnings: label above the net amount."
+  },
+  "drvMoneyCompletedTrips": "Completed trips",
+  "drvMoneyMeterTrips": "Of which meter / TEKSI",
+  "@drvMoneyMeterTrips": {
+    "description": "Driver earnings: how many of the trips were taxi-meter trips. TEKSI is the official taxi term; keep it."
+  },
+  "drvMoneyFares": "Fares",
+  "drvMoneySurcharges": "Surcharges",
+  "drvMoneyFeesCollected": "Fees collected for GET.ride",
+  "drvMoneyIncentives": "Incentives",
+  "@drvMoneyIncentives": {
+    "description": "Driver earnings: bonus money for hitting targets."
+  },
+  "drvMoneyHandoverIn": "Handover share received",
+  "@drvMoneyHandoverIn": {
+    "description": "Driver earnings: money received for a trip another driver handed over."
+  },
+  "drvMoneyTips": "Tips",
+  "drvMoneyCommission": "Commission",
+  "@drvMoneyCommission": {
+    "description": "Driver earnings: the cut GET.ride takes."
+  },
+  "drvMoneyPlatformFees": "Platform fees",
+  "drvMoneyHandoverOut": "Handover share paid",
+  "@drvMoneyHandoverOut": {
+    "description": "Driver earnings: money paid to another driver for a handed-over trip."
+  },
+  "drvMoneyAdjustments": "Adjustments",
+  "drvMoneyCashTipsOne": "Cash tips you marked ({count} trip)",
+  "@drvMoneyCashTipsOne": {
+    "description": "Driver earnings: cash tips the driver noted; count is 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyCashTipsMany": "Cash tips you marked ({count} trips)",
+  "@drvMoneyCashTipsMany": {
+    "description": "Driver earnings: cash tips the driver noted; count is the number of trips.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyNotCounted": "Not counted",
+  "drvMoneyCollectedForOthers": "Collected for others {amount}",
+  "@drvMoneyCollectedForOthers": {
+    "description": "Driver earnings: taxes and tolls collected; amount is money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyCollectedForOthersHint": "Taxes and tolls: not part of what you earned",
+  "drvMoneyTaxes": "Taxes",
+  "drvMoneyTolls": "Tolls",
+  "drvMoneyOtherCharges": "Other charges",
+  "drvMoneyOtherSurcharges": "Other surcharges",
+  "drvMoneyHoursOnline": "Hours online",
+  "drvMoneyDistance": "Distance",
+  "drvMoneyLastWeeks": "Last {count} weeks",
+  "@drvMoneyLastWeeks": {
+    "description": "Driver earnings chart title; count is a number of weeks.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyNoEarningsLastWeeks": "No earnings in the last {count} weeks",
+  "@drvMoneyNoEarningsLastWeeks": {
+    "description": "count is a number of weeks.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyWeekReadout": "Week of {date} · {amount} · {trips}",
+  "@drvMoneyWeekReadout": {
+    "description": "Driver earnings chart: the selected week. date like '7 Sep', amount is money, trips like '3 trips'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "trips": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyWeekSemantics": "Week of {date}: {amount}, {count} trips",
+  "@drvMoneyWeekSemantics": {
+    "description": "Screen reader, one bar of the earnings chart. date like '7 Sep', amount is money, count a number.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyTypeWeekly": "Weekly",
+  "@drvMoneyTypeWeekly": {
+    "description": "Driver statements: tab for weekly statements."
+  },
+  "drvMoneyTypeMonthly": "Monthly",
+  "@drvMoneyTypeMonthly": {
+    "description": "Driver statements: tab for monthly statements."
+  },
+  "drvMoneyTypeAnnual": "Annual",
+  "@drvMoneyTypeAnnual": {
+    "description": "Driver statements: tab for yearly statements."
+  },
+  "drvMoneyStatementTitleWeekly": "Weekly statement · {period}",
+  "@drvMoneyStatementTitleWeekly": {
+    "description": "Title of a statement PDF; period like '7 – 13 Sep 2026'.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyStatementTitleMonthly": "Monthly statement · {period}",
+  "@drvMoneyStatementTitleMonthly": {
+    "description": "Title of a statement PDF; period like 'Sep 2026'.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyStatementTitleAnnual": "Annual statement · {period}",
+  "@drvMoneyStatementTitleAnnual": {
+    "description": "Title of a statement PDF; period is a year.",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyStatementOfflineCopy": "Couldn't reach GET.ride: this is the copy saved on this device.",
+  "drvMoneyStatusProvisional": "Provisional",
+  "@drvMoneyStatusProvisional": {
+    "description": "Statement status: the period is still open, numbers may change."
+  },
+  "drvMoneyStatusFinal": "Final",
+  "@drvMoneyStatusFinal": {
+    "description": "Statement status: the period is closed."
+  },
+  "drvMoneyStatusRevised": "Revised",
+  "@drvMoneyStatusRevised": {
+    "description": "Statement status: changed after it was final."
+  },
+  "drvMoneyNoStatementsYet": "No statements yet",
+  "drvMoneyStatementsNotApproved": "Statements start from your first week as an approved driver.",
+  "drvMoneyStatementsLoadError": "Couldn't load your statements",
+  "drvMoneyTryAgain": "Try again",
+  "drvMoneyStatementsEmpty": "Statements start from the week you joined as a driver.",
+  "drvMoneyShowEarlier": "Show earlier",
+  "@drvMoneyShowEarlier": {
+    "description": "Driver statements: button to load older statements."
+  },
+  "drvMoneyNetAmount": "net {amount}",
+  "@drvMoneyNetAmount": {
+    "description": "Driver statements list: the net earnings; amount is money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyAnnualStatementYear": "{year} annual statement",
+  "@drvMoneyAnnualStatementYear": {
+    "description": "year like 2026.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyTaxPinSubtitle": "For your income tax return (Borang B/BE)",
+  "@drvMoneyTaxPinSubtitle": {
+    "description": "Borang B/BE is the official Malaysian tax form name; keep it."
+  },
+  "drvMoneyAddPayoutAccount": "Add your payout account",
+  "drvMoneyShownOnStatements": "Shown on your statements",
+  "drvMoneyPayoutAccount": "Payout account",
+  "@drvMoneyPayoutAccount": {
+    "description": "Dialog title: the bank or e-wallet account earnings are paid to."
+  },
+  "drvMoneyBank": "Bank",
+  "drvMoneyEwallet": "e-Wallet",
+  "drvMoneyAccountNumber": "Account number",
+  "drvMoneyAccountHolder": "Account holder",
+  "drvMoneyRequired": "Required",
+  "@drvMoneyRequired": {
+    "description": "Form field error: this field must be filled in."
+  },
+  "drvMoneyAccountNumberInvalid": "Enter the 6 to 20 digit account number.",
+  "drvMoneyCancel": "Cancel",
+  "drvMoneySave": "Save",
+  "drvMoneyVerifyTitle": "Verify a statement",
+  "drvMoneyVerifyNotOurs": "Not a GET.ride statement",
+  "drvMoneyVerifyNotOursMessage": "This code doesn't match any statement GET.ride issued. Check the link or ask the driver for the original.",
+  "drvMoneyVerifyIssuedBy": "Issued by GET.ride",
+  "drvMoneyStatementNo": "Statement no.",
+  "@drvMoneyStatementNo": {
+    "description": "Short for statement number."
+  },
+  "drvMoneyDriver": "Driver",
+  "drvMoneyPeriod": "Period",
+  "@drvMoneyPeriod": {
+    "description": "The time span a statement covers."
+  },
+  "drvMoneyNetEarnings": "Net earnings",
+  "drvMoneyStatus": "Status",
+  "drvMoneyRevisedOn": "Revised on",
+  "@drvMoneyRevisedOn": {
+    "description": "Followed by a date."
+  },
+  "drvMoneyIssued": "Issued",
+  "@drvMoneyIssued": {
+    "description": "Label before the date a statement was issued."
+  },
+  "drvMoneyVerifyProvisionalNote": "A provisional statement covers a period that was still open: its numbers may have changed since.",
+  "drvMoneyVerifyCompareNote": "Compare these with the statement you were given. If they differ, the statement was altered.",
+  "drvMoneyRatingsLoadError": "Couldn't load your ratings",
+  "drvMoneyRatedFromOne": "From {count} rated trip · last {days} days",
+  "@drvMoneyRatedFromOne": {
+    "description": "count is 1; days is a number of days.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyRatedFromMany": "From {count} rated trips · last {days} days",
+  "@drvMoneyRatedFromMany": {
+    "description": "count is a number of trips; days is a number of days.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "drvMoneyRidersLiked": "What riders liked",
+  "drvMoneyNoTagsYet": "No tags yet.",
+  "drvMoneyToWorkOn": "To work on",
+  "@drvMoneyToWorkOn": {
+    "description": "Driver ratings: things riders flagged to improve."
+  },
+  "drvMoneyNothingToWorkOn": "Nothing here. Keep it up.",
+  "drvMoneyTotalsOnly": "Totals only. Riders and trips behind them are never shown.",
+  "drvMoneyTelematics": "Telematics",
+  "@drvMoneyTelematics": {
+    "description": "Driver: page about distance driven and trips."
+  },
+  "drvMoneyVehicle": "Vehicle",
+  "drvMoneyAllMyVehicles": "All my vehicles",
+  "drvMoneyTelematicsLoadError": "Couldn't load your telematics",
+  "drvMoneyTelematicsKmNote": "Kilometres are counted while you are online in the app, from your phone's location (or the car's odometer when an OBD-II reader is connected)."
 }

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/telematics.dart';
 import '../../data/telematics_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/search_select.dart';
@@ -51,8 +52,9 @@ class _TelematicsScreenState extends ConsumerState<TelematicsScreen> {
       vehicleId: _vehicle.isEmpty ? null : _vehicle,
     );
     final summary = ref.watch(telematicsSummaryProvider(query));
+    final l = context.t;
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Telematics')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(l.drvMoneyTelematics)),
       body: RefreshIndicator(
         onRefresh: () {
           ref.invalidate(telematicsListProvider);
@@ -82,9 +84,9 @@ class _TelematicsScreenState extends ConsumerState<TelematicsScreen> {
                     key: ValueKey('telematics-vehicle-${cars.length}'),
                     isExpanded: true,
                     initialValue: cars.any((c) => c.vehicleId == _vehicle) ? _vehicle : '',
-                    decoration: const InputDecoration(labelText: 'Vehicle', isDense: true),
+                    decoration: InputDecoration(labelText: l.drvMoneyVehicle, isDense: true),
                     items: [
-                      const DropdownMenuItem(value: '', child: Text('All my vehicles')),
+                      DropdownMenuItem(value: '', child: Text(l.drvMoneyAllMyVehicles)),
                       for (final c in cars)
                         DropdownMenuItem(value: c.vehicleId!, child: Text(c.vehicleLabel, overflow: TextOverflow.ellipsis)),
                     ],
@@ -93,14 +95,13 @@ class _TelematicsScreenState extends ConsumerState<TelematicsScreen> {
                   const SizedBox(height: 12),
                   AsyncView(
                     value: summary,
-                    errorTitle: "Couldn't load your telematics",
+                    errorTitle: l.drvMoneyTelematicsLoadError,
                     onRetry: () => ref.invalidate(telematicsSummaryProvider(query)),
                     data: (s) => TelematicsReport(summary: s, range: range),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Kilometres are counted while you are online in the app, from your phone\'s location '
-                    '(or the car\'s odometer when an OBD-II reader is connected).',
+                    l.drvMoneyTelematicsKmNote,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),

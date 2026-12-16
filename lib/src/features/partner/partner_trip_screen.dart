@@ -44,6 +44,7 @@ import '../../data/read_aloud.dart';
 import '../../data/reliability_repository.dart';
 import '../../data/ride_chat_repository.dart';
 import '../../data/trip_handover_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import 'rate_rider.dart';
 import '../../core/mygig.dart' show mygigMoney;
@@ -386,7 +387,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
     _cancelPrompt.update(
       context,
       askedAt: asking ? r.cancelRequestedAt : null,
-      message: why == null ? 'The passenger asked to cancel.' : 'The passenger asked to cancel: $why',
+      message: why == null ? context.t.drvTripPassengerAskedCancel : context.t.drvTripPassengerAskedCancelWhy(why),
       onDecline: () => _run(() => repo.declineCancellation(r.id)),
       onApprove: () => _run(() async {
         _approvedHere = true;
@@ -429,13 +430,13 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('trip-cancelled'),
-        title: const Text('Ride cancelled'),
+        title: Text(context.t.drvTripRideCancelled),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(notice),
           const SizedBox(height: 16),
-          CancelledCountdown(label: 'Back to requests', onDone: () => Navigator.pop(ctx)),
+          CancelledCountdown(label: context.t.drvTripBackToRequests, onDone: () => Navigator.pop(ctx)),
         ]),
-        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Back to requests'))],
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(context.t.drvTripBackToRequests))],
       ),
     );
     _cancelNoticeUp = false;
@@ -548,13 +549,13 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
   Future<void> _start(RideRequest r) async {
     // Freight (0267): the photo of the cargo at pickup comes first.
     if (r.isFreight && r.pickupProofPath == null) {
-      return showInfo(context, 'Take the photo of the ${r.isCourier ? 'parcel' : 'cargo'} at pickup first.');
+      return showInfo(context, r.isCourier ? context.t.drvTripPhotoParcelPickup : context.t.drvTripPhotoCargoPickup);
     }
     // Family (0317): a child's trip starts only once their pickup code is right.
     final child = await ref.read(familyDriverChildProvider(r.id).future).catchError((_) => null);
     if (!mounted) return;
     if (child != null && !child.verified) {
-      return showInfo(context, 'Check ${child.first}\'s photo and enter the pickup code first.');
+      return showInfo(context, context.t.drvTripCheckChild(child.first));
     }
     // myGiG (0329): the passenger is here and agreed the price: no code.
     if (isMygigRide(r)) {
@@ -595,7 +596,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
     if (done != null) return context.go('/drive');
     _approvedHere = false;
     // A failed write has already been reported by _run.
-    if (answered) showInfo(context, "This ride can't be cancelled now: the passenger is on board or it has ended.");
+    if (answered) showInfo(context, context.t.drvTripCantCancelNow);
   }
 
   /// Records where the driver is at [checkpoint] (Expo
@@ -634,7 +635,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
   /// confirmed first, then stored on the ride.
   Future<void> _complete(RideRequest r) async {
     if (r.isFreight && r.dropoffProofPath == null) {
-      return showInfo(context, 'Take the photo of the ${r.isCourier ? 'parcel' : 'cargo'} at drop-off first.');
+      return showInfo(context, r.isCourier ? context.t.drvTripPhotoParcelDrop : context.t.drvTripPhotoCargoDrop);
     }
     // The add-ons (0312): the cash on delivery settled, a round trip's
     // return leg on its way.
@@ -683,8 +684,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
         if (done?['needsPayment'] != true) _advance(r, RideStatus.completed);
       });
       if (mounted && done?['needsPayment'] == true) {
-        showInfo(context, 'Collect ${mygigMoney((done!['owed'] as num).toDouble())} more first: send the passenger a '
-            'payment link, or take it in cash. The trip completes once it is paid.');
+        showInfo(context, context.t.drvTripCollectMoreTrip(mygigMoney((done!['owed'] as num).toDouble())));
       }
       return;
     }
@@ -735,8 +735,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
         if (done?['needsPayment'] != true) _advance(r, RideStatus.completed);
       });
       if (mounted && done?['needsPayment'] == true) {
-        showInfo(context, 'Collect ${mygigMoney((done!['owed'] as num).toDouble())} more first (overtime, extra km, tolls or '
-            'parking): send the passenger a payment link, or take it in cash. The day ends once it is paid.');
+        showInfo(context, context.t.drvTripCollectMoreHire(mygigMoney((done!['owed'] as num).toDouble())));
       }
       return;
     }
@@ -809,24 +808,27 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('early-end'),
-        title: const Text('End ride early?'),
+        title: Text(context.t.drvTripEndEarlyTitle),
         content: Text(
           [
-            "You haven't reached the drop-off yet.",
+            context.t.drvTripNotAtDropoff,
             if (driven != null && planned != null)
-              'The fare is recalculated for the ${driven.toStringAsFixed(1)} km driven of the '
-                  '${planned.toStringAsFixed(1)} km booked: ${r.fareText(fare)} '
-                  'instead of ${r.fareText(agreed)}.'
+              context.t.drvTripEarlyRecalc(
+                driven.toStringAsFixed(1),
+                planned.toStringAsFixed(1),
+                r.fareText(fare),
+                r.fareText(agreed),
+              )
             else
-              "The distance driven can't be measured, so the booked fare of ${r.fareText(agreed)} stands.",
+              context.t.drvTripEarlyNoDistance(r.fareText(agreed)),
           ].join('\n\n'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Keep driving')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.t.drvTripKeepDrivingBtn)),
           FilledButton(
             key: const ValueKey('early-end-confirm'),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('End ride here'),
+            child: Text(context.t.drvTripEndRideHere),
           ),
         ],
       ),
@@ -856,7 +858,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
         unawaited(showAppNotice(
           id: 'notice.partner-trip',
           context: context,
-          message: 'Finish the trip to leave this screen.',
+          message: context.t.drvTripFinishToLeave,
         ));
       },
       child: _scaffold(ride, onTrip),
@@ -867,7 +869,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
     final on = ref.watch(readAloudProvider);
     return IconButton(
       key: const ValueKey('read-aloud-toggle'),
-      tooltip: on ? 'Stop reading messages aloud' : 'Read messages aloud',
+      tooltip: on ? context.t.drvTripStopReadAloud : context.t.drvTripReadAloud,
       isSelected: on,
       icon: Icon(on ? Icons.volume_up_outlined : Icons.volume_off_outlined),
       onPressed: () {
@@ -876,7 +878,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
         unawaited(showAppNotice(
           id: 'notice.partner-trip',
           context: context,
-          message: on ? 'Messages won\'t be read aloud.' : 'Passenger messages will be read aloud.',
+          message: on ? context.t.drvTripReadAloudOff : context.t.drvTripReadAloudOn,
         ));
       },
     );
@@ -885,7 +887,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
   Widget _scaffold(AsyncValue<RideRequest> ride, bool onTrip) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Current trip'),
+        title: Text(context.t.drvTripCurrentTrip),
         automaticallyImplyLeading: false,
         leading: onTrip
             ? null
@@ -975,9 +977,9 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
       RideStatus.accepted => BusyButton.filled(
         key: const ValueKey('trip-arrive'),
         onPressed: _busy ? null : () => _arrive(r),
-        child: const Text("I've arrived"),
+        child: Text(context.t.drvTripArrived),
       ),
-      RideStatus.arrived => BusyButton.filled(onPressed: _busy ? null : () => _start(r), child: const Text('Start trip')),
+      RideStatus.arrived => BusyButton.filled(onPressed: _busy ? null : () => _start(r), child: Text(context.t.drvTripStartTrip)),
       // Hourly hire (0326): ended with the km, the server works out the price.
       RideStatus.onTrip when !meeting && r.raw['hire_package'] != null => BusyButton.filled(
         key: const ValueKey('trip-end-hire'),
@@ -987,7 +989,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
       RideStatus.onTrip when !meeting => BusyButton.filled(
         key: const ValueKey('trip-complete'),
         onPressed: _busy ? null : () => _complete(r),
-        child: Text('Complete trip · collect ${r.fareText(r.effectiveFare)}'),
+        child: Text(context.t.drvTripCompleteCollect(r.fareText(r.effectiveFare))),
       ),
       _ => null,
     };
@@ -1021,10 +1023,10 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
       padding: const EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(switch (r.status) {
-          _ when meeting => 'Meet the car',
-          RideStatus.accepted => 'Head to pickup',
-          RideStatus.arrived => 'Waiting for passenger',
-          RideStatus.onTrip => 'Drive to destination',
+          _ when meeting => context.t.drvTripMeetTheCar,
+          RideStatus.accepted => context.t.drvTripHeadToPickup,
+          RideStatus.arrived => context.t.drvTripWaitingPassenger,
+          RideStatus.onTrip => context.t.drvTripDriveToDestination,
           _ => r.status.label,
         }, style: t.textTheme.headlineSmall),
         const SizedBox(height: 12),
@@ -1066,7 +1068,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerLeft,
-                        child: Text('${r.passengers} passenger${r.passengers == 1 ? '' : 's'}', key: const ValueKey('trip-pax')),
+                        child: Text(r.passengers == 1 ? context.t.drvTripOnePassenger : context.t.drvTripPassengers('${r.passengers}'), key: const ValueKey('trip-pax')),
                       ),
                     ),
                   ]),
@@ -1082,7 +1084,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
                     ),
                   ]),
                 ]),
-                if (r.isForOthers) Text('Booked by ${r.riderName ?? 'another rider'}'),
+                if (r.isForOthers) Text(context.t.drvTripBookedBy(r.riderName ?? context.t.drvTripAnotherRider)),
               ]),
               isThreeLine: r.isForOthers,
               // No Message or Call once the ride is cancelled.
@@ -1090,7 +1092,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
                 // The in-app chat with the passenger (migration 0129).
                 IconButton(
                   key: const ValueKey('trip-message'),
-                  tooltip: 'Message ${r.passengerName}',
+                  tooltip: context.t.drvTripMessageName(r.passengerName),
                   icon: RideChatBadge(requestId: r.id, child: const Icon(Icons.chat_bubble_outline)),
                   onPressed: () => context.push('/drive/trip/${r.id}/chat'),
                 ),
@@ -1114,7 +1116,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
                       ),
                       if (r.pickupAddress != null || r.pickupDoor != null)
                         Text(
-                          [if (r.pickupDoor case final d?) 'Pickup door: $d', ?r.pickupAddress].join('\n'),
+                          [if (r.pickupDoor case final d?) context.t.drvTripPickupDoor(d), ?r.pickupAddress].join('\n'),
                           key: const ValueKey('trip-pickup-door'),
                           maxLines: 3,
                         ),
@@ -1134,7 +1136,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
                         padding: const EdgeInsets.only(top: 2, bottom: 2),
                       ),
                       if (r.dropAddress != null || r.dropDoor != null)
-                        Text([if (r.dropDoor case final d?) 'Drop-off door: $d', ?r.dropAddress].join('\n'), maxLines: 3),
+                        Text([if (r.dropDoor case final d?) context.t.drvTripDropDoor(d), ?r.dropAddress].join('\n'), maxLines: 3),
                     ]),
             ),
             if (r.note != null) ListTile(leading: const Icon(Icons.notes), title: Text(r.note!)),
@@ -1149,7 +1151,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
                   key: const ValueKey('trip-freight'),
                   request: r,
                   locked: r.status == RideStatus.open,
-                  title: r.isCourier ? 'Parcel' : 'Cargo',
+                  title: r.isCourier ? context.t.drvTripParcel : context.t.drvTripCargo,
                 ),
               ),
             if (r.isFreight)
@@ -1169,7 +1171,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
                 child: RidePetsView(
                   key: const ValueKey('trip-pets'),
                   pets: r.pets,
-                  title: r.renamedOption(RideOptionKind.pet) ?? 'Pets riding along',
+                  title: r.renamedOption(RideOptionKind.pet) ?? context.t.drvTripPetsRiding,
                 ),
               ),
             if (r.assistance case final help?)
@@ -1189,7 +1191,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
               ),
             const Divider(height: 1),
             ListTile(
-              title: Text(r.service ?? 'Ride'),
+              title: Text(r.service ?? context.t.drvTripRide),
               subtitle: Text('${formatDistance(r.distanceKm)} · ${formatDuration(r.durationMin)}'),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 if (rideHasPromo(r)) ...[
@@ -1221,7 +1223,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
             ValueListenableBuilder(
               valueListenable: _gpsTicks,
               builder: (_, _, _) =>
-                  Text('${(_metres / 1000).toStringAsFixed(1)} km driven', style: t.textTheme.titleMedium),
+                  Text(context.t.drvTripKmDriven((_metres / 1000).toStringAsFixed(1)), style: t.textTheme.titleMedium),
             ),
           ]),
         ],
@@ -1233,7 +1235,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
           restLine(restAt == _RestAt.navigate, OutlinedButton.icon(
             key: const ValueKey('trip-navigate'),
             icon: const Icon(Icons.navigation_outlined),
-            label: const Text('Navigate'),
+            label: Text(context.t.drvTripNavigate),
             onPressed: () => _navigate(target),
           )),
         // Asking another partner to take over, or meeting the car (0199).
@@ -1257,7 +1259,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
           restLine(restAt == _RestAt.cancel, BusyButton.text(
             key: const ValueKey('trip-cancel'),
             onPressed: _busy ? null : () => _cancel(r),
-            child: const Text('Cancel ride'),
+            child: Text(context.t.drvTripCancelRide),
           )),
         // Their cancel rate, and the pause it brings over the limit (0269).
         if (driverMayCancel(r.status)) const DriverCancelRateNote(),
@@ -1269,14 +1271,14 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
           OutlinedButton.icon(
             key: const ValueKey('trip-receipt'),
             icon: const Icon(Icons.receipt_long_outlined),
-            label: const Text('View receipt'),
+            label: Text(context.t.drvTripViewReceipt),
             onPressed: () => context.push('/trips/${r.id}'),
           ),
         // Cancelled: the screen closes by itself (the passenger's cancel
         // notice, when it is up, runs the same countdown).
         if (r.status == RideStatus.cancelled) ...[
           CancelledCountdown(
-            label: 'Back to requests',
+            label: context.t.drvTripBackToRequests,
             onDone: () {
               if (!_cancelNoticeUp) _leave();
             },
@@ -1289,7 +1291,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
             onPressed: _leave,
             child: ValueListenableBuilder(
               valueListenable: _clockTicks,
-              builder: (_, _, _) => Text(_closeIn == null ? 'Back to requests' : 'Back to requests ($_closeIn)'),
+              builder: (_, _, _) => Text(_closeIn == null ? context.t.drvTripBackToRequests : context.t.drvTripBackToRequestsIn('$_closeIn')),
             ),
           ),
       ]),
@@ -1299,7 +1301,7 @@ class _PartnerTripScreenState extends ConsumerState<PartnerTripScreen> {
 
 /// The driver's line while their phone records the trip.
 @visibleForTesting
-const voiceRecordingDriverLine = 'VoiceProtection recording. Your passenger sees that it is on.';
+String get voiceRecordingDriverLine => appText.drvTripVoiceRecording;
 
 /// Shown while VoiceProtection is recording the trip (or says why it isn't).
 class _VoiceProtectionPill extends ConsumerWidget {
@@ -1319,7 +1321,7 @@ class _VoiceProtectionPill extends ConsumerWidget {
         Expanded(
           child: Text(
             // 0335: the passenger's trip screen says so while it records.
-            v.recording ? voiceRecordingDriverLine : v.error!,
+            v.recording ? context.t.drvTripVoiceRecording : v.error!,
             style: t.textTheme.bodySmall,
           ),
         ),
@@ -1377,9 +1379,9 @@ class _TripCodeDialogState extends State<_TripCodeDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       key: const ValueKey('trip-code-dialog'),
-      title: const Text('Enter trip code'),
+      title: Text(context.t.drvTripEnterCode),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
-        const Text('Ask the passenger for the 4-digit code shown in their app.'),
+        Text(context.t.drvTripAskCode),
         const SizedBox(height: 12),
         CodeField(
           controller: _code,
@@ -1389,7 +1391,7 @@ class _TripCodeDialogState extends State<_TripCodeDialog> {
         ),
       ]),
       actions: [
-        TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(context.t.drvTripCancel)),
         ValueListenableBuilder<TextEditingValue>(
           valueListenable: _code,
           builder: (_, v, _) => FilledButton(
@@ -1397,7 +1399,7 @@ class _TripCodeDialogState extends State<_TripCodeDialog> {
             onPressed: _busy || cleanTripCode(v.text) == null ? null : _submit,
             child: _busy
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Start trip'),
+                : Text(context.t.drvTripStartTrip),
           ),
         ),
       ],
@@ -1438,16 +1440,16 @@ class _ChargesDialogState extends State<_ChargesDialog> {
     const amount = TextInputType.numberWithOptions(decimal: true);
     return AlertDialog(
       key: const ValueKey('trip-charges'),
-      title: const Text('Complete trip'),
+      title: Text(context.t.drvTripCompleteTrip),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Text('Add any tolls or other charges the passenger owes on top of the fare.'),
+          Text(context.t.drvTripAddCharges),
           const SizedBox(height: 12),
           TextField(
             key: const ValueKey('charges-tolls'),
             controller: _tolls,
             keyboardType: amount,
-            decoration: const InputDecoration(labelText: 'Tolls', hintText: '0.00'),
+            decoration: InputDecoration(labelText: context.t.drvTripTolls, hintText: '0.00'),
             onChanged: (_) => setState(() => _problem = null),
           ),
           const SizedBox(height: 8),
@@ -1455,7 +1457,7 @@ class _ChargesDialogState extends State<_ChargesDialog> {
             key: const ValueKey('charges-other'),
             controller: _other,
             keyboardType: amount,
-            decoration: const InputDecoration(labelText: 'Other charges', hintText: '0.00'),
+            decoration: InputDecoration(labelText: context.t.drvTripOtherCharges, hintText: '0.00'),
             onChanged: (_) => setState(() => _problem = null),
           ),
           const SizedBox(height: 8),
@@ -1463,18 +1465,18 @@ class _ChargesDialogState extends State<_ChargesDialog> {
             key: const ValueKey('charges-note'),
             controller: _note,
             maxLength: tripChargeNoteMax,
-            decoration: const InputDecoration(labelText: 'What are they for?', hintText: 'e.g. Parking'),
+            decoration: InputDecoration(labelText: context.t.drvTripChargesFor, hintText: context.t.drvTripChargesForHint),
             onChanged: (_) => setState(() => _problem = null),
           ),
           if (_problem != null)
             Text(_problem!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
           const SizedBox(height: 4),
-          Text('Collect ${formatMoney(total, widget.currency)}',
+          Text(context.t.drvTripCollectAmount(formatMoney(total, widget.currency)),
               key: const ValueKey('charges-total'), style: Theme.of(context).textTheme.titleMedium),
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.drvTripCancel)),
         FilledButton(
           key: const ValueKey('charges-confirm'),
           onPressed: () {
@@ -1482,7 +1484,7 @@ class _ChargesDialogState extends State<_ChargesDialog> {
             if (r.charges == null) return setState(() => _problem = r.problem);
             Navigator.pop(context, r.charges);
           },
-          child: const Text('Complete'),
+          child: Text(context.t.drvTripComplete),
         ),
       ],
     );
@@ -1532,14 +1534,14 @@ class _CollectCard extends ConsumerWidget {
         // The fare, then each thing added to it (surcharges, taxes, tolls,
         // other charges), so the total adds up on screen.
         if (r.chargeLines.isNotEmpty || (r.tollCharges ?? 0) > 0 || (r.otherCharges ?? 0) > 0) ...[
-          _amountRow(t, 'Trip fare', formatMoney(r.effectiveFare, r.currency), key: const ValueKey('trip-collect-fare')),
+          _amountRow(t, context.t.drvTripTripFare, formatMoney(r.effectiveFare, r.currency), key: const ValueKey('trip-collect-fare')),
           for (final l in r.chargeLines) _amountRow(t, l.label, formatMoney(l.amount, r.currency)),
           if ((r.tollCharges ?? 0) > 0)
-            _amountRow(t, 'Tolls', formatMoney(r.tollCharges, r.currency), key: const ValueKey('trip-collect-tolls')),
+            _amountRow(t, context.t.drvTripTolls, formatMoney(r.tollCharges, r.currency), key: const ValueKey('trip-collect-tolls')),
           if ((r.otherCharges ?? 0) > 0)
             _amountRow(
               t,
-              (r.otherChargesNote ?? '').trim().isEmpty ? 'Other charges' : 'Other charges · ${r.otherChargesNote!.trim()}',
+              (r.otherChargesNote ?? '').trim().isEmpty ? context.t.drvTripOtherCharges : context.t.drvTripOtherChargesNote(r.otherChargesNote!.trim()),
               formatMoney(r.otherCharges, r.currency),
               key: const ValueKey('trip-collect-other'),
             ),
@@ -1548,7 +1550,7 @@ class _CollectCard extends ConsumerWidget {
         // trailing text is otherwise the small label size).
         ListTile(
           key: const ValueKey('trip-collect-total'),
-          title: Text('Total due', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+          title: Text(context.t.drvTripTotalDue, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           trailing: Text(
             formatMoney(r.totalDue, r.currency),
             key: const ValueKey('trip-collect-total-amount'),
@@ -1559,37 +1561,37 @@ class _CollectCard extends ConsumerWidget {
           ListTile(
             key: const ValueKey('trip-collect-coins'),
             leading: const Icon(Icons.toll_outlined, color: Color(0xFFB8860B)),
-            title: const Text('Paid with GET.coin'),
-            subtitle: const Text('Added to your GET.wallet'),
+            title: Text(context.t.drvTripPaidCoin),
+            subtitle: Text(context.t.drvTripAddedToWallet),
             trailing: Text('−${formatMoney(coins, r.currency)}'),
           ),
         if (r.promoDiscount > 0)
           ListTile(
             key: const ValueKey('trip-collect-promo'),
             leading: const Icon(Icons.local_offer_outlined),
-            title: Text('Promo ${r.promo?.code ?? ''}'.trim()),
-            subtitle: const Text('Added to your GET.wallet'),
+            title: Text(context.t.drvTripPromo(r.promo?.code ?? '').trim()),
+            subtitle: Text(context.t.drvTripAddedToWallet),
             trailing: Text('−${formatMoney(r.promoDiscount, r.currency)}'),
           ),
         if (r.plusDiscount > 0)
           ListTile(
             key: const ValueKey('trip-collect-plus'),
             leading: const Icon(Icons.workspace_premium_outlined),
-            title: const Text('GET.Plus member discount'),
-            subtitle: const Text('Added to your GET.wallet'),
+            title: Text(context.t.drvTripPlusDiscount),
+            subtitle: Text(context.t.drvTripAddedToWallet),
             trailing: Text('−${formatMoney(r.plusDiscount, r.currency)}'),
           ),
         if (paidOnline)
           ListTile(
             key: const ValueKey('trip-collect-wallet'),
             leading: const Icon(Icons.account_balance_wallet_outlined),
-            title: const Text('Paid with GET.wallet'),
-            subtitle: const Text('Added to your GET.wallet'),
+            title: Text(context.t.drvTripPaidWallet),
+            subtitle: Text(context.t.drvTripAddedToWallet),
             trailing: Text('−${formatMoney(r.paidAmount, r.currency)}'),
           ),
         const Divider(height: 1),
         ListTile(
-          title: const Text('Collect from passenger', style: TextStyle(fontWeight: FontWeight.w700)),
+          title: Text(context.t.drvTripCollectFromPassenger, style: const TextStyle(fontWeight: FontWeight.w700)),
           trailing: Text(formatMoney(paidOnline ? 0 : r.cashDue, r.currency),
               style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
         ),
@@ -1599,27 +1601,27 @@ class _CollectCard extends ConsumerWidget {
             RidePaymentStatus.due => ListTile(
                 key: const ValueKey('trip-payment-due'),
                 leading: const Icon(Icons.hourglass_top),
-                title: const Text('Waiting for the passenger to pay'),
-                subtitle: const Text('Paid you in cash? Confirm it below.'),
+                title: Text(context.t.drvTripWaitingPay),
+                subtitle: Text(context.t.drvTripPaidCashConfirm),
               ),
             RidePaymentStatus.cashPending => ListTile(
                 key: const ValueKey('trip-payment-cash'),
                 tileColor: t.colorScheme.tertiaryContainer,
                 leading: Icon(Icons.payments_outlined, color: t.colorScheme.onTertiaryContainer),
-                title: Text('Passenger paid in cash',
+                title: Text(context.t.drvTripPassengerPaidCash,
                     style: TextStyle(color: t.colorScheme.onTertiaryContainer, fontWeight: FontWeight.w700)),
-                subtitle: Text('Confirm you received ${formatMoney(r.cashDue, r.currency)}',
+                subtitle: Text(context.t.drvTripConfirmReceived(formatMoney(r.cashDue, r.currency)),
                     style: TextStyle(color: t.colorScheme.onTertiaryContainer)),
               ),
             RidePaymentStatus.paid => ListTile(
                 key: const ValueKey('trip-payment-paid'),
                 leading: const Icon(Icons.check_circle, color: Colors.green),
                 title: Text(switch (r.paidMethod) {
-                  RidePayMethod.cash => 'Cash received',
-                  RidePayMethod.getCoin => 'Paid with GET.coin',
-                  RidePayMethod.getWallet => 'Paid with GET.wallet',
-                  RidePayMethod.business => 'Paid by the business account',
-                  null => 'Paid',
+                  RidePayMethod.cash => context.t.drvTripCashReceived,
+                  RidePayMethod.getCoin => context.t.drvTripPaidCoin,
+                  RidePayMethod.getWallet => context.t.drvTripPaidWallet,
+                  RidePayMethod.business => context.t.drvTripPaidBusiness,
+                  null => context.t.drvTripPaid,
                 }),
                 trailing: r.paidAmount == null ? null : Text(formatMoney(r.paidAmount, r.currency)),
               ),
@@ -1634,13 +1636,13 @@ class _CollectCard extends ConsumerWidget {
                         key: const ValueKey('trip-confirm-cash'),
                         icon: const Icon(Icons.check),
                         onPressed: () => _confirmCash(context, ref),
-                        child: const Text('Confirm cash received'),
+                        child: Text(context.t.drvTripConfirmCash),
                       )
                     : BusyButton.outlined(
                         key: const ValueKey('trip-confirm-cash'),
                         icon: const Icon(Icons.check),
                         onPressed: () => _confirmCash(context, ref),
-                        child: const Text('Confirm cash received'),
+                        child: Text(context.t.drvTripConfirmCash),
                       ),
               ),
             ),
@@ -1675,15 +1677,15 @@ class _DriverCancelDialogState extends State<_DriverCancelDialog> {
     final value = cancelReasonValue(_picked, _other.text);
     return AlertDialog(
       key: const ValueKey('driver-cancel-dialog'),
-      title: const Text('Cancel this ride?'),
+      title: Text(context.t.drvTripCancelThisRide),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("The passenger will be told you cancelled. You can't cancel once they're on board."),
+            Text(context.t.drvTripCancelBody),
             const SizedBox(height: 8),
-            Text('Why are you cancelling?', style: Theme.of(context).textTheme.titleSmall),
+            Text(context.t.drvTripWhyCancel, style: Theme.of(context).textTheme.titleSmall),
             RadioGroup<String>(
               groupValue: _picked,
               onChanged: (v) => setState(() => _picked = v),
@@ -1706,18 +1708,18 @@ class _DriverCancelDialogState extends State<_DriverCancelDialog> {
                 controller: _other,
                 autofocus: true,
                 maxLength: 200,
-                decoration: const InputDecoration(labelText: 'Tell us more'),
+                decoration: InputDecoration(labelText: context.t.drvTripTellUsMore),
                 onChanged: (_) => setState(() {}),
               ),
           ],
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Keep ride')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.drvTripKeepRide)),
         FilledButton(
           key: const ValueKey('driver-cancel-confirm'),
           onPressed: value == null ? null : () => Navigator.pop(context, value),
-          child: const Text('Cancel ride'),
+          child: Text(context.t.drvTripCancelRide),
         ),
       ],
     );
