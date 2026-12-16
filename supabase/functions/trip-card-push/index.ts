@@ -95,6 +95,15 @@ Deno.serve(async (req) => {
         if (error) console.log("[trip-card-push] prune:", error.message);
       },
       now: () => new Date(),
+      // The card in the person's language (0541); English when the lookup fails.
+      async localize(profileId, texts) {
+        const { data, error } = await db.rpc("server_localize_for", { p_profile: profileId, p_texts: texts });
+        if (error || !Array.isArray(data)) {
+          if (error) console.log("[trip-card-push] localize:", error.message);
+          return texts;
+        }
+        return data as string[];
+      },
     });
   } catch (e) {
     console.error("[trip-card-push] failed", e);

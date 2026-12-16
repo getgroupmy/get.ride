@@ -11,6 +11,7 @@ import '../../core/contact_phone.dart' show formatPhoneDisplay;
 import '../../data/approver_inbox_repository.dart'
     show myPhoneProposalProvider, approverInboxRepositoryProvider;
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/net_image.dart';
@@ -39,7 +40,7 @@ class ProfileScreen extends ConsumerWidget {
       appBar: AppBar(
         leading: sideMenuLeading(context),
         // One way to edit: the "Edit profile" button under the details.
-        title: const Text('Profile'),
+        title: Text(context.t.accountProfile),
       ),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(profileProvider.future),
@@ -68,7 +69,8 @@ class _ProfileBody extends ConsumerWidget {
     final p = profile;
     final referrer = ref.watch(myReferrerProvider).value;
     final pinSet = ref.watch(pinSetProvider).value;
-    String shown(String? v) => (v ?? '').trim().isEmpty ? 'Not set' : v!.trim();
+    final l = context.t;
+    String shown(String? v) => (v ?? '').trim().isEmpty ? l.accountNotSet : v!.trim();
 
     Widget section(String title, List<Widget> rows) => Card(
       child: Column(
@@ -99,14 +101,14 @@ class _ProfileBody extends ConsumerWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          shown(p?.name) == 'Not set' ? 'Add your name' : p!.name!.trim(),
+          shown(p?.name) == l.accountNotSet ? l.accountAddYourName : p!.name!.trim(),
           key: const ValueKey('profile-name'),
           textAlign: TextAlign.center,
           style: t.textTheme.headlineSmall,
         ),
         if (p?.displayId case final id?)
           Text(
-            'Account $id',
+            l.accountAccountId(id),
             textAlign: TextAlign.center,
             style: TextStyle(color: muted),
           ),
@@ -116,7 +118,7 @@ class _ProfileBody extends ConsumerWidget {
             child: Chip(
               key: const ValueKey('profile-referred'),
               avatar: const Icon(Icons.card_giftcard, size: 18),
-              label: Text(referrer.name == null ? 'Referred' : 'Referred by ${referrer.name}'),
+              label: Text(referrer.name == null ? l.accountReferred : l.accountReferredBy('${referrer.name}')),
             ),
           ),
         ],
@@ -124,7 +126,7 @@ class _ProfileBody extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              '${p.totalRides} ride${p.totalRides == 1 ? '' : 's'}',
+              p.totalRides == 1 ? l.accountOneRide : l.accountRideCount('${p.totalRides}'),
               textAlign: TextAlign.center,
               style: TextStyle(color: muted),
             ),
@@ -141,7 +143,7 @@ class _ProfileBody extends ConsumerWidget {
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
-                    'Your rating: ${ownRiderRatingText(rating: p.riderRating, ratings: p.riderRatingsCount)}',
+                    l.accountYourRating(ownRiderRatingText(rating: p.riderRating, ratings: p.riderRatingsCount)),
                     textAlign: TextAlign.center,
                     style: TextStyle(color: muted),
                   ),
@@ -151,22 +153,22 @@ class _ProfileBody extends ConsumerWidget {
           ),
         const SizedBox(height: 12),
         const _PhoneProposalBanner(),
-        section('Account', [
-          row(Icons.phone_iphone, 'Phone number', shown(formatPhoneDisplay(p?.phone))),
-          row(Icons.mail_outline, 'Email', shown(p?.email)),
+        section(l.accountSectionAccount, [
+          row(Icons.phone_iphone, l.accountPhoneNumber, shown(formatPhoneDisplay(p?.phone))),
+          row(Icons.mail_outline, l.accountEmail, shown(p?.email)),
         ]),
-        section('Identity', [
-          row(Icons.flag_outlined, 'Country', shown(p?.nationality)),
+        section(l.accountSectionIdentity, [
+          row(Icons.flag_outlined, l.accountCountry, shown(p?.nationality)),
           row(
             Icons.badge_outlined,
-            'ID / passport no.',
-            (p?.idNumber ?? '').trim().isEmpty ? 'Not set' : maskIdNumber(p!.idNumber!),
+            l.accountIdPassportNo,
+            (p?.idNumber ?? '').trim().isEmpty ? l.accountNotSet : maskIdNumber(p!.idNumber!),
             key: const ValueKey('profile-id'),
           ),
-          row(Icons.home_outlined, p?.addressFromId == true ? 'Address (from your ID)' : 'Address', shown(p?.address)),
+          row(Icons.home_outlined, p?.addressFromId == true ? l.accountAddressFromId : l.accountAddress, shown(p?.address)),
           // Where they live now, beside the ID's address (0477).
           if ((p?.currentAddress ?? '').trim().isNotEmpty)
-            row(Icons.location_on_outlined, 'Current address', p!.currentAddress!.trim(),
+            row(Icons.location_on_outlined, l.accountCurrentAddress, p!.currentAddress!.trim(),
                 key: const ValueKey('profile-current-address')),
           if (p != null)
             Align(
@@ -174,7 +176,7 @@ class _ProfileBody extends ConsumerWidget {
               child: TextButton.icon(
                 key: const ValueKey('profile-current-address-button'),
                 icon: const Icon(Icons.add_location_alt_outlined),
-                label: Text(currentAddressAction(p.currentAddress)),
+                label: Text(currentAddressAction(context, p.currentAddress)),
                 onPressed: () async {
                   final v = await askCurrentAddress(context, current: p.currentAddress);
                   if (v == null) return;
@@ -191,17 +193,17 @@ class _ProfileBody extends ConsumerWidget {
         // Team (0358): join / change team + view members. Hides itself when the
         // team status is unavailable (legacy session, or before 0358).
         const TeamProfileCard(),
-        section('Security', [
+        section(l.accountSectionSecurity, [
           ListTile(
             key: const ValueKey('profile-pin'),
             leading: Icon(Icons.password, color: muted),
-            title: Text(pinSet == false ? 'Set sign-in PIN' : 'Change sign-in PIN'),
+            title: Text(pinSet == false ? l.accountSetSignInPin : l.accountChangeSignInPin),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/account/settings/pin'),
           ),
           ListTile(
             leading: Icon(Icons.phone_forwarded_outlined, color: muted),
-            title: const Text('Change phone number'),
+            title: Text(l.accountChangePhoneNumber),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/account/settings/phone'),
           ),
@@ -211,7 +213,7 @@ class _ProfileBody extends ConsumerWidget {
           key: const ValueKey('profile-edit-button'),
           onPressed: () => context.push('/account/edit'),
           icon: const Icon(Icons.edit_outlined),
-          label: const Text('Edit profile'),
+          label: Text(l.accountEditProfile),
         ),
         const SizedBox(height: 8),
         TextButton.icon(
@@ -221,7 +223,7 @@ class _ProfileBody extends ConsumerWidget {
             if (await confirmSignOut(context)) await ref.read(authRepositoryProvider).signOut();
           },
           icon: const Icon(Icons.logout),
-          label: const Text('Sign out'),
+          label: Text(l.accountSignOut),
         ),
       ],
     );
@@ -246,6 +248,7 @@ class _PhoneProposalBanner extends ConsumerWidget {
     final by = (proposal['by_name'] as String?)?.trim();
     if (id.isEmpty || phone.isEmpty) return const SizedBox.shrink();
     final t = Theme.of(context);
+    final l = context.t;
 
     Future<void> confirm() => context.push(
           '/account/settings/phone?proposal=${Uri.encodeQueryComponent(id)}'
@@ -273,16 +276,14 @@ class _PhoneProposalBanner extends ConsumerWidget {
                   Icon(Icons.phone_iphone, color: t.colorScheme.onSecondaryContainer),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text('Confirm your new number',
+                    child: Text(l.accountConfirmNewNumber,
                         style: t.textTheme.titleSmall?.copyWith(color: t.colorScheme.onSecondaryContainer)),
                   ),
                 ],
               ),
               const SizedBox(height: 6),
               Text(
-                '${by == null || by.isEmpty ? 'Your team' : by} proposed $phone as your new mobile number. '
-                'Only you can change your sign-in number — confirm it with a code texted to the new number. '
-                'Your current number keeps working until you do.',
+                l.accountPhoneProposalBody(by == null || by.isEmpty ? l.accountYourTeam : by, phone),
                 style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSecondaryContainer),
               ),
               Row(
@@ -291,13 +292,13 @@ class _PhoneProposalBanner extends ConsumerWidget {
                   TextButton(
                     key: const ValueKey('phone-proposal-dismiss'),
                     onPressed: dismiss,
-                    child: const Text('Not now'),
+                    child: Text(l.accountNotNow),
                   ),
                   const SizedBox(width: 4),
                   FilledButton(
                     key: const ValueKey('phone-proposal-confirm'),
                     onPressed: confirm,
-                    child: const Text('Confirm number'),
+                    child: Text(l.accountConfirmNumber),
                   ),
                 ],
               ),

@@ -13,6 +13,7 @@ import '../../core/coin_transfer.dart';
 import '../../core/format.dart';
 import '../../data/coin_trade_repository.dart';
 import '../../data/coin_transfer_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import 'wallet_screen.dart';
@@ -83,17 +84,15 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
     final ok = await showAppDialog<bool>(id: 'coin-trade.confirm',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(buy ? 'Buy GET.coin?' : 'Sell GET.coin?'),
+        title: Text(buy ? context.t.walletCoinBuyTitle : context.t.walletCoinSellTitle),
         content: Text(
           buy
-              ? 'Buy ${formatCoins(coins)} for ${formatMoney(value)} from GET.wallet at '
-                    '${formatCoinRate(rate, 'RM')}/GC.'
-              : 'Sell ${formatCoins(coins)} for ${formatMoney(value)} into GET.wallet at '
-                    '${formatCoinRate(rate, 'RM')}/GC.',
+              ? context.t.walletCoinBuyBody(formatCoins(coins), formatMoney(value), formatCoinRate(rate, 'RM'))
+              : context.t.walletCoinSellBody(formatCoins(coins), formatMoney(value), formatCoinRate(rate, 'RM')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(buy ? 'Buy' : 'Sell')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.walletCancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(buy ? context.t.walletBuy : context.t.walletSell)),
         ],
       ),
     );
@@ -109,8 +108,8 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
       _amount.clear();
       setState(
         () => _done = buy
-            ? 'Bought ${formatCoins(r.coins)} for ${formatMoney(r.amount)}.'
-            : 'Sold ${formatCoins(r.coins)} for ${formatMoney(r.amount)}.',
+            ? context.t.walletCoinBought(formatCoins(r.coins), formatMoney(r.amount))
+            : context.t.walletCoinSold(formatCoins(r.coins), formatMoney(r.amount)),
       );
       ref.invalidate(coinTradeQuoteProvider);
       ref.invalidate(walletBalancesProvider);
@@ -124,18 +123,15 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
 
   Future<void> _confirmSend(TransferRecipient to) async {
     final coins = _coins;
-    final who = to.phone ?? 'wallet ${to.userId!.substring(0, 8)}…';
+    final who = to.phone ?? context.t.walletWalletIdShort(to.userId!.substring(0, 8));
     final ok = await showAppDialog<bool>(id: 'coin-trade.confirm-send',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Send GET.coin?'),
-        content: Text(
-          'Ask $who to accept ${formatCoins(coins)}. The coins only leave your wallet when they accept, '
-          'and the request expires after 15 minutes.',
-        ),
+        title: Text(context.t.walletCoinSendTitle),
+        content: Text(context.t.walletCoinSendBody(who, formatCoins(coins))),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Send request')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.walletCancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(context.t.walletSendRequest)),
         ],
       ),
     );
@@ -191,10 +187,10 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
           enabled: !_busy,
           keyboardType: TextInputType.text,
           decoration: InputDecoration(
-            labelText: 'Send to',
-            hintText: 'Phone number or wallet ID',
+            labelText: context.t.walletSendTo,
+            hintText: context.t.walletSendToHint,
             prefixIcon: const Icon(Icons.person_search_outlined),
-            errorText: _recipient.text.trim().isNotEmpty && to == null ? 'Enter a phone number or wallet ID.' : null,
+            errorText: _recipient.text.trim().isNotEmpty && to == null ? context.t.walletSendToError : null,
             errorMaxLines: 2,
           ),
           onChanged: changed,
@@ -207,11 +203,11 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
           return Card(
             child: ListTile(
               leading: const Icon(Icons.qr_code_2),
-              title: Text('The code asks for ${formatMoney(widget.requestedAmount!)}'),
-              subtitle: Text('That is ${formatCoins(gc)} at the GET.coin rate.'),
+              title: Text(context.t.walletCodeAsksFor(formatMoney(widget.requestedAmount!))),
+              subtitle: Text(context.t.walletThatIsCoins(formatCoins(gc))),
               trailing: TextButton(
                 onPressed: _busy ? null : () => _setAmount(gc),
-                child: const Text('Use'),
+                child: Text(context.t.walletUse),
               ),
             ),
           );
@@ -228,7 +224,7 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
           decoration: InputDecoration(
-            labelText: 'GC to send',
+            labelText: context.t.walletGcToSend,
             suffixText: 'GC',
             helperText: 'GET.coin ${formatCoins(q.coinBalance)}',
             // Readable on the page's own (possibly tinted) background.
@@ -245,7 +241,7 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
         for (final v in const [10.0, 50.0, 100.0])
           ActionChipButton(label: Text(formatRate(v)), onPressed: _busy ? null : () => _setAmount(v)),
         ActionChipButton(
-          label: const Text('MAX'),
+          label: Text(context.t.walletMax),
           onPressed: _busy || q.coinBalance <= 0 ? null : () => _setAmount((q.coinBalance * 100).floorToDouble() / 100),
         ),
       ]),
@@ -257,7 +253,7 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
           controller: _note,
           enabled: !_busy,
           maxLength: 80,
-          decoration: const InputDecoration(labelText: 'Note (optional)'),
+          decoration: InputDecoration(labelText: context.t.walletNoteOptional),
         ),
       ),
       if (_error != null) ...[
@@ -271,11 +267,11 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
       const SizedBox(height: 16),
       BusyButton.filled(
         onPressed: _busy || problem != null ? null : () => _confirmSend(to!),
-        child: const Text('Send GET.coin'),
+        child: Text(context.t.walletCoinSend),
       ),
       const SizedBox(height: 8),
       Text(
-        'The recipient is asked to accept first. Nothing leaves your wallet until they do.',
+        context.t.walletCoinSendNote,
         style: t.textTheme.bodySmall,
         textAlign: TextAlign.center,
       ),
@@ -338,10 +334,10 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
           const SizedBox(height: 16),
         ],
         SegmentedButton<_Tab>(
-          segments: const [
-            ButtonSegment(value: _Tab.buy, label: Text('Buy'), icon: Icon(Icons.add_circle_outline)),
-            ButtonSegment(value: _Tab.sell, label: Text('Sell'), icon: Icon(Icons.remove_circle_outline)),
-            ButtonSegment(value: _Tab.send, label: Text('Send'), icon: Icon(Icons.send_outlined)),
+          segments: [
+            ButtonSegment(value: _Tab.buy, label: Text(context.t.walletBuy), icon: const Icon(Icons.add_circle_outline)),
+            ButtonSegment(value: _Tab.sell, label: Text(context.t.walletSell), icon: const Icon(Icons.remove_circle_outline)),
+            ButtonSegment(value: _Tab.send, label: Text(context.t.walletSend), icon: const Icon(Icons.send_outlined)),
           ],
           selected: {_tab},
           onSelectionChanged: _busy
@@ -364,10 +360,10 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
             decoration: InputDecoration(
-              labelText: buy ? 'GC to buy' : 'GC to sell',
+              labelText: buy ? context.t.walletGcToBuy : context.t.walletGcToSell,
               suffixText: 'GC',
               helperText: buy
-                  ? 'GET.wallet ${formatMoney(q.walletBalance)} · up to ${formatCoins(max)}'
+                  ? context.t.walletCoinBuyHelper(formatMoney(q.walletBalance), formatCoins(max))
                   : 'GET.coin ${formatCoins(q.coinBalance)}',
               helperStyle: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
               helperMaxLines: 2,
@@ -386,14 +382,14 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
           children: [
             for (final v in const [10.0, 50.0, 100.0])
               ActionChipButton(label: Text(formatRate(v)), onPressed: _busy ? null : () => _setAmount(v)),
-            ActionChipButton(label: const Text('MAX'), onPressed: _busy || max <= 0 ? null : () => _setAmount(max)),
+            ActionChipButton(label: Text(context.t.walletMax), onPressed: _busy || max <= 0 ? null : () => _setAmount(max)),
           ],
         ),
         const SizedBox(height: 16),
         Card(
           child: ListTile(
-            title: Text(buy ? 'You pay' : 'You receive'),
-            subtitle: Text('at ${formatCoinRate(rate, 'RM')}/GC'),
+            title: Text(buy ? context.t.walletYouPay : context.t.walletYouReceive),
+            subtitle: Text(context.t.walletAtRate(formatCoinRate(rate, 'RM'))),
             trailing: Text(formatMoney(value), style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
           ),
         ),
@@ -408,11 +404,11 @@ class _CoinTradeScreenState extends ConsumerState<CoinTradeScreen> {
         const SizedBox(height: 16),
         BusyButton.filled(
           onPressed: _busy || problem != null ? null : () => _confirm(q, rate),
-          child: Text(buy ? 'Buy GET.coin' : 'Sell GET.coin'),
+          child: Text(buy ? context.t.walletCoinBuy : context.t.walletCoinSell),
         ),
         const SizedBox(height: 8),
         Text(
-          'The server settles at its own buy or sell price.',
+          context.t.walletCoinServerSettles,
           style: t.textTheme.bodySmall,
           textAlign: TextAlign.center,
         ),
@@ -473,14 +469,13 @@ class _TransferWaitingDialogState extends State<TransferWaitingDialog> {
     final r = await widget.repo.fetch(widget.sent.requestId).catchError((Object _) => null);
     if (!mounted || _outcome != null) return;
     if (r != null && r.status != TransferStatus.pending) return _update(r);
-    final who = widget.recipientHint ?? 'The recipient';
+    final who = widget.recipientHint ?? context.t.walletTheRecipient;
     // Only a request the server still shows pending is known to have sent
     // nothing; one that couldn't be read may have been accepted at the end.
     setState(
       () => _outcome = r == null
-          ? "Couldn't check whether ${who == 'The recipient' ? 'the recipient' : who} answered. "
-                'Look in your wallet history before sending again.'
-          : '$who did not answer in time. No coins were sent.',
+          ? context.t.walletTransferCheckFailed(widget.recipientHint ?? context.t.walletTheRecipientLower)
+          : context.t.walletTransferNoAnswer(who),
     );
   }
 
@@ -491,9 +486,9 @@ class _TransferWaitingDialogState extends State<TransferWaitingDialog> {
     });
     try {
       await widget.repo.cancel(widget.sent.requestId);
-      if (mounted && _outcome == null) setState(() => _outcome = 'Request cancelled. No coins were sent.');
+      if (mounted && _outcome == null) setState(() => _outcome = context.t.walletTransferCancelled);
     } catch (_) {
-      if (mounted) setState(() => _error = "Couldn't cancel the request.");
+      if (mounted) setState(() => _error = context.t.walletTransferCancelFailed);
     } finally {
       if (mounted) setState(() => _cancelling = false);
     }
@@ -502,17 +497,16 @@ class _TransferWaitingDialogState extends State<TransferWaitingDialog> {
   @override
   Widget build(BuildContext context) {
     final outcome = _outcome;
-    final who = widget.recipientHint ?? 'The recipient';
+    final who = widget.recipientHint ?? context.t.walletTheRecipient;
     return PopScope(
       canPop: false,
       child: AlertDialog(
-        title: Text(outcome == null ? 'Waiting for $who' : 'Transfer request'),
+        title: Text(outcome == null ? context.t.walletWaitingFor(who) : context.t.walletTransferRequest),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (outcome == null) ...[
             const LinearProgressIndicator(),
             const SizedBox(height: 12),
-            Text('$who got a notification to accept ${formatCoins(widget.sent.coins)}. '
-                'Coins move only when they accept.'),
+            Text(context.t.walletTransferNotified(who, formatCoins(widget.sent.coins))),
           ] else
             Text(outcome),
           if (_error != null) ...[
@@ -524,10 +518,10 @@ class _TransferWaitingDialogState extends State<TransferWaitingDialog> {
           if (outcome == null)
             BusyButton.text(
               onPressed: _cancelling ? null : _cancel,
-              child: Text(_cancelling ? 'Cancelling…' : 'Cancel request'),
+              child: Text(_cancelling ? context.t.walletCancelling : context.t.walletCancelRequest),
             )
           else
-            FilledButton(onPressed: () => Navigator.pop(context, outcome), child: const Text('OK')),
+            FilledButton(onPressed: () => Navigator.pop(context, outcome), child: Text(context.t.walletOk)),
         ],
       ),
     );
@@ -578,17 +572,17 @@ class _RateCard extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Expanded(child: _PriceTile(label: 'Buy', rate: quote.prices.buyRate)),
+                  Expanded(child: _PriceTile(id: 'buy', label: context.t.walletBuy, rate: quote.prices.buyRate)),
                   const SizedBox(width: 8),
-                  Expanded(child: _PriceTile(label: 'Sell', rate: quote.prices.sellRate)),
+                  Expanded(child: _PriceTile(id: 'sell', label: context.t.walletSell, rate: quote.prices.sellRate)),
                 ],
               ),
               if (quote.prices.buyRate != quote.prices.sellRate) ...[
                 const SizedBox(height: 4),
                 Text(
                   quote.prices.marketRate >= quote.prices.peg
-                      ? 'Above the peg, buying costs the market price and selling pays the peg.'
-                      : 'Below the peg, selling pays the market price and buying costs the peg.',
+                      ? context.t.walletCoinAbovePeg
+                      : context.t.walletCoinBelowPeg,
                   style: t.textTheme.bodySmall,
                 ),
               ],
@@ -604,15 +598,14 @@ class _RateCard extends StatelessWidget {
             ],
             const SizedBox(height: 4),
             if (!s.marketEnabled)
-              const Text('Fixed rate — set by admin, market pricing is off.')
+              Text(context.t.walletCoinFixedRate)
             else ...[
               Text(
-                'Market rate · base ${formatCoinRate(market.baseRatePerGC, 'RM')}, '
-                'moves at most ±${formatRate(s.maxSwingPct)}%',
+                context.t.walletCoinMarketRate(formatCoinRate(market.baseRatePerGC, 'RM'), formatRate(s.maxSwingPct)),
               ),
               if (market.contributions.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text("What's moving the price", style: t.textTheme.labelLarge),
+                Text(context.t.walletCoinWhatsMoving, style: t.textTheme.labelLarge),
                 for (final c in market.contributions)
                   Row(
                     children: [
@@ -625,8 +618,8 @@ class _RateCard extends StatelessWidget {
             if (left != null) ...[
               const SizedBox(height: 8),
               Text(
-                'Coin supply: ${formatCoins(quote.stats.circulatingSupply)} of ${formatCoins(s.maxSupply)} '
-                '(${formatCoins(left)} left)',
+                context.t.walletCoinSupply(
+                    formatCoins(quote.stats.circulatingSupply), formatCoins(s.maxSupply), formatCoins(left)),
               ),
             ],
           ],
@@ -637,8 +630,10 @@ class _RateCard extends StatelessWidget {
 }
 
 class _PriceTile extends StatelessWidget {
-  const _PriceTile({required this.label, required this.rate});
+  const _PriceTile({required this.id, required this.label, required this.rate});
 
+  /// Names the tile's key ('buy', 'sell'), the same in every language.
+  final String id;
   final String label;
   final double rate;
 
@@ -646,7 +641,7 @@ class _PriceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     return Container(
-      key: ValueKey('coin-price-${label.toLowerCase()}'),
+      key: ValueKey('coin-price-$id'),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         border: Border.all(color: t.colorScheme.outlineVariant),
@@ -676,7 +671,7 @@ class _RateSparkline extends StatelessWidget {
       return SizedBox(
         height: 64,
         child: Center(
-          child: Text('Price chart builds as rates are recorded', style: t.textTheme.bodySmall),
+          child: Text(context.t.walletCoinChartBuilding, style: t.textTheme.bodySmall),
         ),
       );
     }

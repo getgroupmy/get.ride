@@ -3,6 +3,7 @@ import 'dart:async';
 import '../../data/mygig_repository.dart' show mygigAt, mygigConfigProvider;
 import '../mygig/mygig_entry.dart' show mygigButtonShows;
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -248,7 +249,7 @@ class SideMenuPanel extends ConsumerWidget {
     return SideMenuFrame(
       header: showProfile
           ? SideMenuHeader(
-              name: profile?.name ?? 'Add your name',
+              name: profile?.name ?? context.t.miscAddYourName,
               avatarUrl: profile?.avatarUrl,
               subtitle: SideMenuStars(rating: profile?.riderRating),
               onTap: onProfile == null ? null : () => onProfile!(context),
@@ -272,7 +273,7 @@ class SideMenuPanel extends ConsumerWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               icon: const Icon(Icons.tour_outlined),
-              label: const Text('How it works'),
+              label: Text(context.t.miscHowItWorks),
               onPressed: () {
                 SideMenuHost.of(context)?.close();
                 unawaited(showHowItWorks(context, ref));

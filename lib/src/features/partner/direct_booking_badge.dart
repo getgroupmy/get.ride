@@ -5,6 +5,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 
 /// Whether [r] was booked directly with the driver [me].
 bool bookedMeDirectly(RideRequest r, String? me) => me != null && r.directDriverId == me;
@@ -42,7 +43,7 @@ class DirectBookingLabel extends StatelessWidget {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              'Booked you directly',
+              context.t.drvHomeBookedYouDirectly,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.primary, fontWeight: FontWeight.w700),

@@ -9,6 +9,8 @@ import 'package:intl/intl.dart';
 import '../../core/format.dart';
 import '../../core/partner_statement.dart';
 import '../../data/partner_statement_repository.dart';
+import '../../l10n/l10n.dart';
+import 'statements_screen.dart' show statementStatusLabel, statementTypeLabel;
 import '../../widgets/common.dart';
 
 final statementVerificationProvider = FutureProvider.autoDispose.family<StatementVerification?, String>(
@@ -24,20 +26,19 @@ class StatementVerifyScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context);
     final c = t.colorScheme;
+    final l = context.t;
     return Scaffold(
-      appBar: AppBar(title: const Text('Verify a statement'), automaticallyImplyLeading: false),
+      appBar: AppBar(title: Text(l.drvMoneyVerifyTitle), automaticallyImplyLeading: false),
       body: AsyncView(
         value: ref.watch(statementVerificationProvider(token)),
         onRetry: () => ref.invalidate(statementVerificationProvider(token)),
         data: (v) {
           if (v == null) {
-            return const EmptyState(
-              key: ValueKey('verify-unknown'),
+            return EmptyState(
+              key: const ValueKey('verify-unknown'),
               icon: Icons.gpp_bad_outlined,
-              title: 'Not a GET.ride statement',
-              message:
-                  'This code doesn\'t match any statement GET.ride issued. Check the link or ask the driver for '
-                  'the original.',
+              title: l.drvMoneyVerifyNotOurs,
+              message: l.drvMoneyVerifyNotOursMessage,
             );
           }
           final p = v.period;
@@ -72,24 +73,22 @@ class StatementVerifyScreen extends ConsumerWidget {
                           children: [
                             Icon(Icons.verified_outlined, color: c.primary),
                             const SizedBox(width: 8),
-                            Expanded(child: Text('Issued by GET.ride', style: t.textTheme.titleMedium)),
+                            Expanded(child: Text(l.drvMoneyVerifyIssuedBy, style: t.textTheme.titleMedium)),
                           ],
                         ),
                         const SizedBox(height: 12),
-                        row('Statement no.', v.statementNo, key: const ValueKey('verify-no')),
-                        row('Driver', v.initials.isEmpty ? '—' : v.initials.split('').join('.')),
-                        row('Period', '${p.type.label} · ${p.label}'),
-                        row('Net earnings', formatMoney(v.net), key: const ValueKey('verify-net')),
-                        row('Status', p.status.label, key: const ValueKey('verify-status')),
-                        if (v.revisedAt != null) row('Revised on', date(v.revisedAt)),
-                        row('Issued', date(v.issuedAt)),
+                        row(l.drvMoneyStatementNo, v.statementNo, key: const ValueKey('verify-no')),
+                        row(l.drvMoneyDriver, v.initials.isEmpty ? '—' : v.initials.split('').join('.')),
+                        row(l.drvMoneyPeriod, '${statementTypeLabel(l, p.type)} · ${p.label}'),
+                        row(l.drvMoneyNetEarnings, formatMoney(v.net), key: const ValueKey('verify-net')),
+                        row(l.drvMoneyStatus, statementStatusLabel(l, p.status), key: const ValueKey('verify-status')),
+                        if (v.revisedAt != null) row(l.drvMoneyRevisedOn, date(v.revisedAt)),
+                        row(l.drvMoneyIssued, date(v.issuedAt)),
                         const SizedBox(height: 8),
                         Text(
                           p.status == StatementStatus.provisional
-                              ? 'A provisional statement covers a period that was still open: its numbers may have '
-                                    'changed since.'
-                              : 'Compare these with the statement you were given. If they differ, the statement was '
-                                    'altered.',
+                              ? l.drvMoneyVerifyProvisionalNote
+                              : l.drvMoneyVerifyCompareNote,
                           style: t.textTheme.bodySmall?.copyWith(color: c.onSurfaceVariant),
                         ),
                       ],

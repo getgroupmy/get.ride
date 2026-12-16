@@ -14,6 +14,7 @@ import '../../data/permission_probe.dart';
 import '../../data/permission_rules.dart';
 import '../permissions/permission_actions.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// How long a trip to Settings may take before going online is given up.
 const onlineSettingsWait = Duration(minutes: 2);
@@ -95,6 +96,7 @@ class OnlineBlockDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final path = block.settingsPath;
+    final l = context.t;
     return AlertDialog(
       key: const ValueKey('online-block'),
       // Long reasons with large phone text scroll instead of running off.
@@ -105,20 +107,20 @@ class OnlineBlockDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('To go online: ${block.message}'),
+          Text(l.drvHomeToGoOnline(block.message)),
           if (path != null) ...[
             const SizedBox(height: 12),
             Text(path, style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
           ],
           const SizedBox(height: 12),
           Text(
-            'You stay offline until this is done.',
+            l.drvHomeStayOfflineUntilDone,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Not now')),
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.drvHomeNotNow)),
         FilledButton(
           key: const ValueKey('online-block-fix'),
           onPressed: () => Navigator.pop(context, true),

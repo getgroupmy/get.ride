@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/driver_request_radius.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 
 /// The star's gold: a deep amber on light surfaces (≥ 3:1 on white and on
 /// the alert card's tint) and a bright one on dark (≥ 3:1 on near-black).
@@ -23,7 +24,7 @@ class MyRideStar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-    message: 'Your regular rider',
+    message: context.t.drvHomeYourRegularRider,
     child: Icon(Icons.star, size: size, color: myRideStarColor(Theme.of(context).brightness)),
   );
 }
@@ -104,7 +105,7 @@ class _MyRideForYouLabelState extends State<MyRideForYouLabel> {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              'Your regular rider · for you first',
+              context.t.drvHomeRegularRiderForYouFirst,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: t.textTheme.labelMedium?.copyWith(color: gold, fontWeight: FontWeight.w700),

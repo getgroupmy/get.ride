@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 
 /// Pure: whether the shortcuts are revealed (open and not force-collapsed).
 /// See test/partner_toolbar_test.dart.
@@ -39,7 +40,7 @@ class PartnerActionToolbar extends StatelessWidget {
           FloatingActionButton.small(
             key: const ValueKey('partner-toolbar-toggle'),
             heroTag: null,
-            tooltip: show ? 'Hide actions' : 'Show actions',
+            tooltip: show ? context.t.drvHomeHideActions : context.t.drvHomeShowActions,
             backgroundColor: show ? scheme.primary : null,
             foregroundColor: show ? scheme.onPrimary : null,
             onPressed: onToggle,

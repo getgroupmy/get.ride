@@ -23,6 +23,7 @@ import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
 import '../ride/hire_parts.dart' show TakeHourlyHireTile;
 import 'vehicle_picker.dart';
+import '../../l10n/l10n.dart';
 
 const driverServicesPath = '/drive/services';
 
@@ -103,7 +104,7 @@ class _DriverServicesScreenState extends ConsumerState<DriverServicesScreen> {
       if (next.hasValue && !next.isLoading && _pending.isNotEmpty) setState(_pending.clear);
     });
     return Scaffold(
-      appBar: AppBar(title: const Text('Services')),
+      appBar: AppBar(title: Text(context.t.drvVehServicesPage)),
       body: AsyncView(
         value: value,
         onRetry: () => ref.invalidate(myDriverServicesProvider),
@@ -169,7 +170,7 @@ class _DriverServicesScreenState extends ConsumerState<DriverServicesScreen> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
                     child: Text(
-                      tab == ServiceTab.deliveries ? 'No delivery services for this car.' : 'No ride services for this car.',
+                      tab == ServiceTab.deliveries ? context.t.drvVehNoDeliveryServices : context.t.drvVehNoRideServices,
                       style: t.textTheme.bodyMedium?.copyWith(color: mutedTextColor(t)),
                     ),
                   )
@@ -227,15 +228,15 @@ class PremiumStatusCard extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                ok ? 'You can take ${status.service} requests' : 'You don\'t qualify for ${status.service} yet',
+                ok ? context.t.drvVehPremiumCanTake(status.service) : context.t.drvVehPremiumNotYet(status.service),
                 style: t.textTheme.titleSmall,
               ),
               const SizedBox(height: 4),
               if (ok)
                 Text(
                   status.rulesOn
-                      ? 'Your car, rating and trips meet the ${status.service} rules here.'
-                      : 'No ${status.service} rules apply here.',
+                      ? context.t.drvVehPremiumMeetsRules(status.service)
+                      : context.t.drvVehPremiumNoRules(status.service),
                   style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
                 )
               else
@@ -295,7 +296,7 @@ class _CarCard extends StatelessWidget {
                 : TextButton(
                     key: const ValueKey('driver-services-change-car'),
                     onPressed: onChange,
-                    child: const Text('Change car'),
+                    child: Text(context.t.drvVehChangeCar),
                   ),
           ],
         ),
@@ -385,7 +386,7 @@ class _ServiceTile extends StatelessWidget {
                   style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 36)),
                   onPressed: onUpload,
                   icon: const Icon(Icons.upload_file_outlined, size: 18),
-                  label: Text('Upload ${row.waitingDocument}'),
+                  label: Text(context.t.drvVehUploadDoc('${row.waitingDocument}')),
                 ),
               if (lock != null)
                 _Badge(
@@ -393,7 +394,7 @@ class _ServiceTile extends StatelessWidget {
                   icon: Icons.lock_outline,
                   text: lock.until == null
                       ? lockLabel(lock)
-                      : '${lockLabel(lock)} until ${formatDateForUser(lock.until!.toLocal())}',
+                      : context.t.drvVehLockUntil(lockLabel(lock), formatDateForUser(lock.until!.toLocal())),
                   background: cs.secondaryContainer,
                   foreground: cs.onSecondaryContainer,
                 ),
@@ -462,16 +463,16 @@ class _NoCar extends StatelessWidget {
           children: [
             Icon(Icons.directions_car_outlined, size: 48, color: mutedTextColor(t)),
             const SizedBox(height: 12),
-            Text('Choose the car you are driving', style: t.textTheme.titleMedium, textAlign: TextAlign.center),
+            Text(context.t.drvVehChooseCarTitle, style: t.textTheme.titleMedium, textAlign: TextAlign.center),
             const SizedBox(height: 4),
             Text(
-              'Services are kept for each car. Choose one to see what it can take.',
+              context.t.drvVehChooseCarBody,
               style: t.textTheme.bodyMedium?.copyWith(color: mutedTextColor(t)),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
-            FilledButton(key: const ValueKey('driver-services-pick-car'), onPressed: onPick, child: const Text('Choose a car')),
-            TextButton(onPressed: () => context.push('/drive/vehicles'), child: const Text('My vehicles')),
+            FilledButton(key: const ValueKey('driver-services-pick-car'), onPressed: onPick, child: Text(context.t.drvVehChooseCar)),
+            TextButton(onPressed: () => context.push('/drive/vehicles'), child: Text(context.t.drvVehMyVehicles)),
           ],
         ),
       ),

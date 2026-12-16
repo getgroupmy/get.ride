@@ -13,6 +13,7 @@ import '../../data/permits_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/permit_views.dart';
+import '../../l10n/l10n.dart';
 
 /// Today, for tests.
 final permitsTodayProvider = Provider<DateTime Function()>((_) => DateTime.now);
@@ -27,14 +28,14 @@ class MyPermitsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(myPermitsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('My permit')),
+      appBar: AppBar(title: Text(context.t.drvVehMyPermit)),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => EmptyState(
           icon: Icons.cloud_off,
-          title: 'Could not load your permits',
+          title: context.t.drvVehLoadPermitsError,
           message: errorText(e),
-          action: FilledButton(onPressed: () => ref.invalidate(myPermitsProvider), child: const Text('Try again')),
+          action: FilledButton(onPressed: () => ref.invalidate(myPermitsProvider), child: Text(context.t.drvVehTryAgain)),
         ),
         data: (my) => MyPermitsBody(my: my, vehicleId: vehicleId, today: ref.watch(permitsTodayProvider)()),
       ),
@@ -56,10 +57,10 @@ class MyPermitsBody extends StatelessWidget {
         : my.vehicles.where((v) => v.vehicleId == vehicleId).toList();
     final shown = vehicles.where((v) => v.permits.isNotEmpty).toList();
     if (shown.isEmpty && my.driverPermits.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.verified_user_outlined,
-        title: 'No permits',
-        message: 'No permit is needed for your vehicle where it is registered.',
+        title: context.t.drvVehNoPermits,
+        message: context.t.drvVehNoPermitsBody,
       );
     }
     return ResponsiveCenter(
@@ -84,7 +85,7 @@ class MyPermitsBody extends StatelessWidget {
             const SizedBox(height: 16),
           ],
           if (my.driverPermits.isNotEmpty) ...[
-            Text('Your own permits', style: Theme.of(context).textTheme.titleMedium),
+            Text(context.t.drvVehOwnPermits, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             for (final p in my.driverPermits) ...[
               if (driverPermitBanner(p, today) case final b?)
@@ -94,7 +95,7 @@ class MyPermitsBody extends StatelessWidget {
             ],
           ],
           Text(
-            'Show it to an enforcement officer when asked.',
+            context.t.drvVehShowOfficer,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
         ],
@@ -124,7 +125,7 @@ class VehiclePermitsCard extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: PermitBadge(
               key: const ValueKey('permit-bypass-note'),
-              text: 'Temporary pass until ${formatDateForUser(v.bypassUntil)} · no permit shown to passengers',
+              text: context.t.drvVehTemporaryPass(formatDateForUser(v.bypassUntil)),
               tone: PermitBadgeTone.warn,
             ),
           ),
@@ -179,7 +180,7 @@ class PermitBanner extends StatelessWidget {
                 OutlinedButton(
                   key: const ValueKey('permit-contact-support'),
                   onPressed: () => GoRouter.maybeOf(context)?.push('/account/support'),
-                  child: const Text('Contact support'),
+                  child: Text(context.t.drvVehContactSupport),
                 ),
               ],
             ),
@@ -220,7 +221,7 @@ class _PermitRequestActionState extends ConsumerState<PermitRequestAction> {
           .read(permitsRepositoryProvider)
           .requestPermit(widget.vehicleId, p.typeId, note: note.isEmpty ? null : note);
       ref.invalidate(myPermitRequestsProvider);
-      if (mounted) showInfo(context, "Request sent. You'll be notified when GET.ride has acted on it.");
+      if (mounted) showInfo(context, context.t.drvVehRequestSent);
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -237,7 +238,7 @@ class _PermitRequestActionState extends ConsumerState<PermitRequestAction> {
     if (open != null) {
       return PermitBadge(
         key: const ValueKey('permit-request-waiting'),
-        text: 'Requested on ${formatDateForUser(open.createdAt?.toLocal())} · waiting for GET.ride',
+        text: context.t.drvVehRequestedOn(formatDateForUser(open.createdAt?.toLocal())),
         tone: PermitBadgeTone.warn,
       );
     }
@@ -247,7 +248,7 @@ class _PermitRequestActionState extends ConsumerState<PermitRequestAction> {
       icon: _busy
           ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
           : const Icon(Icons.assignment_outlined),
-      label: const Text('Request permit'),
+      label: Text(context.t.drvVehRequestPermit),
     );
   }
 }
@@ -275,15 +276,16 @@ class _PermitRequestDialogState extends State<_PermitRequestDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     key: const ValueKey('permit-request-dialog'),
-    title: Text('Request ${widget.permitName}'),
+    title: Text(context.t.drvVehRequestNamed(widget.permitName)),
     content: SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'GET.ride will be asked for the ${widget.permitName}${widget.plate.isEmpty ? '' : ' for ${widget.plate}'}. '
-            "They can give you a temporary exemption or upload the permit. You'll be notified.",
+            widget.plate.isEmpty
+                ? context.t.drvVehRequestBody(widget.permitName)
+                : context.t.drvVehRequestBodyPlate(widget.permitName, widget.plate),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -292,17 +294,17 @@ class _PermitRequestDialogState extends State<_PermitRequestDialog> {
             maxLength: 300,
             maxLines: 3,
             minLines: 1,
-            decoration: const InputDecoration(labelText: 'Note (optional)'),
+            decoration: InputDecoration(labelText: context.t.drvVehNoteOptional),
           ),
         ],
       ),
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.drvVehCancel)),
       FilledButton(
         key: const ValueKey('permit-request-send'),
         onPressed: () => Navigator.pop(context, _note.text.trim()),
-        child: const Text('Send request'),
+        child: Text(context.t.drvVehSendRequest),
       ),
     ],
   );
@@ -324,8 +326,8 @@ class DriverPermitButton extends ConsumerWidget {
     final today = ref.watch(permitsTodayProvider)();
     final worst = [for (final p in items) permitBadge(p, today, bypassUntil: v.bypassUntil).tone];
     final note = worst.contains(PermitBadgeTone.bad)
-        ? 'expired'
-        : (worst.contains(PermitBadgeTone.warn) ? (v.onBypass ? 'bypass' : 'expiring') : null);
+        ? context.t.drvVehNoteExpired
+        : (worst.contains(PermitBadgeTone.warn) ? (v.onBypass ? context.t.drvVehNoteBypass : context.t.drvVehNoteExpiring) : null);
     return PermitButton(
       key: const ValueKey('driver-permit-button'),
       label: label,

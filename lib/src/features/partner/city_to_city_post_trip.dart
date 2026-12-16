@@ -22,6 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/city_to_city.dart';
+import '../../l10n/l10n.dart';
 import '../../core/city_to_city_seats.dart';
 import '../../core/commission.dart' show Geo;
 import '../../data/city_to_city_repository.dart';
@@ -116,7 +117,7 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
   }
 
   Future<void> _pick({required bool from}) async {
-    final end = await _pickEnd(from ? 'Where the trip starts' : 'Where the trip ends', from ? _from : _to ?? _from);
+    final end = await _pickEnd(from ? context.t.drvCityPostWhereStarts : context.t.drvCityPostWhereEnds, from ? _from : _to ?? _from);
     if (end == null) return;
     setState(() {
       if (from) {
@@ -139,10 +140,11 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
     final a = _from, b = _to;
     if (a == null || b == null) return;
     final seq = ++_seq;
+    final noRoad = context.t.drvCityPostNoRoad;
     setState(() => _loading = true);
     try {
       final r = await ref.read(freightRouteProvider)(LatLng(a.lat, a.lng), LatLng(b.lat, b.lng));
-      if (r == null) throw StateError("Couldn't find a road between them. Pick the places again.");
+      if (r == null) throw StateError(noRoad);
       final terms = await ref.read(cityToCityRepositoryProvider).postTerms(from: a, to: b, km: r.km, min: r.min);
       if (!mounted || seq != _seq) return;
       setState(() {
@@ -170,24 +172,24 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
   }
 
   Future<void> _pickTime() async {
-    final t = await showTimePicker(context: context, initialTime: _time, helpText: 'Time to leave');
+    final t = await showTimePicker(context: context, initialTime: _time, helpText: context.t.drvCityPostTimeToLeave);
     if (t != null && mounted) setState(() => _time = t);
   }
 
   Future<void> _addPoint() async {
-    final end = await _pickEnd('Meeting point', _points.lastOrNull == null ? _from : null);
+    final end = await _pickEnd(context.t.drvCityPostMeetingPoint, _points.lastOrNull == null ? _from : null);
     if (end == null || !mounted) return;
     final base = _time.hour * 60 + _time.minute;
     final last = _points.isEmpty ? 0 : _points.last.minutes;
     final t = await showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: ((base + last + 15) ~/ 60) % 24, minute: (base + last + 15) % 60),
-      helpText: 'When you are at ${end.name}',
+      helpText: context.t.drvCityPostWhenAtPlace(end.name),
     );
     if (t == null || !mounted) return;
     final minutes = (t.hour * 60 + t.minute - base + 1440) % 1440;
     if (minutes > 240) {
-      showInfo(context, 'A meeting point is up to 4 hours after leaving.');
+      showInfo(context, context.t.drvCityPostPointLimit);
       return;
     }
     setState(() {
@@ -199,22 +201,22 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
 
   String? get _problem {
     final terms = _terms;
-    if (_from == null || _to == null) return 'Pick where the trip starts and ends.';
-    if (terms == null) return _loading ? null : 'Pick the places again.';
+    if (_from == null || _to == null) return context.t.drvCityPostPickEnds;
+    if (terms == null) return _loading ? null : context.t.drvCityPostPickAgain;
     final block = terms.block;
     if (block != null) return block;
     final leave = _leaveAt;
-    if (leave == null) return 'Pick the day you leave.';
-    if (leave.isBefore(_now.add(c2cMinLead))) return 'Leave at least 1 hour from now.';
+    if (leave == null) return context.t.drvCityPostPickDay;
+    if (leave.isBefore(_now.add(c2cMinLead))) return context.t.drvCityPostLeadTime;
     if (leave.isAfter(_now.add(Duration(days: terms.terms.postAheadDays)))) {
-      return 'Post up to ${terms.terms.postAheadDays} days ahead.';
+      return context.t.drvCityPostAheadDays('${terms.terms.postAheadDays}');
     }
-    if (_points.isEmpty) return 'Add a meeting point.';
+    if (_points.isEmpty) return context.t.drvCityPostAddPointProblem;
     final price = _price;
-    if (price == null) return 'Price a seat.';
+    if (price == null) return context.t.drvCityPostPriceSeatProblem;
     final why = terms.limits.problem(price);
     if (why != null) return why;
-    if (_repeat != C2cRepeat.none && parseIsoDate(_until.text) == null) return 'Pick the last day to repeat.';
+    if (_repeat != C2cRepeat.none && parseIsoDate(_until.text) == null) return context.t.drvCityPostRepeatUntilProblem;
     return null;
   }
 
@@ -252,8 +254,9 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
       showInfo(
         context,
         out.posted > 1
-            ? 'Posted ${out.posted} trips.${out.skipped > 0 ? ' ${out.skipped} skipped: you had another trip then.' : ''}'
-            : 'Trip posted. Riders can book your seats now.',
+            ? '${context.t.drvCityPostPostedMany('${out.posted}')}'
+                '${out.skipped > 0 ? ' ${context.t.drvCityPostSkipped('${out.skipped}')}' : ''}'
+            : context.t.drvCityPostPosted,
       );
       if (mounted) Navigator.of(context).maybePop();
     } catch (e) {
@@ -287,7 +290,7 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
           onPressed: onTap,
-          child: Text(value ?? 'Pick', overflow: TextOverflow.ellipsis),
+          child: Text(value ?? context.t.drvCityPostPick, overflow: TextOverflow.ellipsis),
         ),
       ]),
     );
@@ -301,7 +304,7 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
       onChanged: on == null ? null : (v) => on(v ?? false),
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('Post a trip')),
+      appBar: AppBar(title: Text(context.t.drvCityPostATrip)),
       body: SafeArea(
         child: Column(children: [
           Expanded(
@@ -310,9 +313,9 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
               children: [
                 Row(children: [
-                  field('From city', _from?.line, () => _pick(from: true), const ValueKey('c2c-post-from')),
+                  field(context.t.drvCityPostFromCity, _from?.line, () => _pick(from: true), const ValueKey('c2c-post-from')),
                   const SizedBox(width: 10),
-                  field('To city', _to?.line, () => _pick(from: false), const ValueKey('c2c-post-to')),
+                  field(context.t.drvCityPostToCity, _to?.line, () => _pick(from: false), const ValueKey('c2c-post-to')),
                 ]),
                 if (_loading) const Padding(padding: EdgeInsets.only(top: 8), child: LinearProgressIndicator()),
                 if (terms?.block != null) ...[
@@ -320,18 +323,18 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                   C2cBanner(
                     key: const ValueKey('c2c-post-block'),
                     icon: Icons.block,
-                    title: "Can't post this trip",
+                    title: context.t.drvCityPostCantPost,
                     line: terms!.block!,
                     fill: look.box,
                     ink: look.onBox,
                   ),
                 ],
                 const SizedBox(height: 12),
-                Text('Leaving', style: t.textTheme.labelLarge),
+                Text(context.t.drvCityPostLeaving, style: t.textTheme.labelLarge),
                 const SizedBox(height: 4),
                 DateBoxesField(
                   key: const ValueKey('c2c-post-date'),
-                  label: 'Date',
+                  label: context.t.drvCityPostDate,
                   controller: _date,
                   firstDate: today,
                   lastDate: today.add(Duration(days: rule?.postAheadDays ?? 30)),
@@ -353,7 +356,7 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                     ),
                 ]),
                 const SizedBox(height: 12),
-                Text('Meeting points', style: t.textTheme.labelLarge),
+                Text(context.t.drvCityPostMeetingPoints, style: t.textTheme.labelLarge),
                 const SizedBox(height: 4),
                 for (final (i, p) in _points.indexed)
                   Padding(
@@ -368,12 +371,12 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            leave == null ? '+${p.minutes} min  ${p.name}' : '${c2cClock(p.at(leave))} ${p.name}',
+                            leave == null ? context.t.drvCityPostPointAfter('${p.minutes}', p.name) : '${c2cClock(p.at(leave))} ${p.name}',
                             style: t.textTheme.bodyMedium,
                           ),
                         ),
                         IconButton(
-                          tooltip: 'Remove ${p.name}',
+                          tooltip: context.t.drvCityPostRemovePlace(p.name),
                           icon: const Icon(Icons.close),
                           onPressed: () => setState(() => _points.removeAt(i)),
                         ),
@@ -387,16 +390,16 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                       key: const ValueKey('c2c-post-add-point'),
                       onPressed: _addPoint,
                       icon: const Icon(Icons.add_location_alt_outlined),
-                      label: const Text('Add a meeting point'),
+                      label: Text(context.t.drvCityPostAddPoint),
                     ),
                   ),
                 if (rule != null) ...[
                   if (rule.doorOn)
                     tick('door', c2cDoorLine(rule.doorMaxKm, rule.doorPerKm, cur), _door, (v) => setState(() => _door = v)),
                   if (rule.womenOn && terms!.verifiedWoman)
-                    tick('women', 'Women only', _women, (v) => setState(() => _women = v)),
+                    tick('women', context.t.drvCityPostWomenOnly, _women, (v) => setState(() => _women = v)),
                   if (rule.repeatOn) ...[
-                    tick('repeat', leave == null ? 'Repeat this trip' : c2cRepeatLine(
+                    tick('repeat', leave == null ? context.t.drvCityPostRepeat : c2cRepeatLine(
                         _repeat == C2cRepeat.none ? C2cRepeat.weekly : _repeat, leave),
                         _repeat != C2cRepeat.none,
                         (v) => setState(() => _repeat = v ? C2cRepeat.weekly : C2cRepeat.none)),
@@ -413,21 +416,21 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                       const SizedBox(height: 8),
                       DateBoxesField(
                         key: const ValueKey('c2c-post-until'),
-                        label: 'Last day',
+                        label: context.t.drvCityPostLastDay,
                         controller: _until,
                         firstDate: leave ?? today,
                         lastDate: (leave ?? today).add(Duration(days: rule.repeatMaxWeeks * 7)),
-                        helperText: 'Up to ${rule.repeatMaxWeeks} weeks; $_repeatCount trips',
+                        helperText: context.t.drvCityPostRepeatHelper('${rule.repeatMaxWeeks}', '$_repeatCount'),
                       ),
                     ],
                   ],
                   if (rule.parcelsOn) ...[
-                    tick('parcels', 'Take parcels in the boot', _parcels > 0,
+                    tick('parcels', context.t.drvCityPostTakeParcels, _parcels > 0,
                         (v) => setState(() => _parcels = v ? 1 : 0)),
                     if (_parcels > 0) ...[
                       _StepRow(
-                        label: 'Parcel slots',
-                        hint: 'Up to ${rule.parcelMaxSlots}',
+                        label: context.t.drvCityPostParcelSlots,
+                        hint: context.t.drvCityPostUpTo('${rule.parcelMaxSlots}'),
                         value: '$_parcels',
                         keyName: 'parcels',
                         onDown: _parcels > 1 ? () => setState(() => _parcels--) : null,
@@ -444,8 +447,8 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                         onSelectionChanged: (v) => setState(() => _parcelSize = v.first),
                       ),
                       _StepRow(
-                        label: 'Price a parcel',
-                        hint: '${c2cMoney(rule.parcelMinPrice, cur)} to ${c2cMoney(rule.parcelMaxPrice, cur)}',
+                        label: context.t.drvCityPostPriceParcel,
+                        hint: context.t.drvCityPostMoneyRange(c2cMoney(rule.parcelMinPrice, cur), c2cMoney(rule.parcelMaxPrice, cur)),
                         value: c2cMoney(_parcelPrice, cur),
                         keyName: 'parcel-price',
                         onDown: _parcelPrice - 1 >= rule.parcelMinPrice ? () => setState(() => _parcelPrice -= 1) : null,
@@ -457,9 +460,9 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                   if (rule.joinMode == C2cJoinMode.driverPicks)
                     SegmentedButton<C2cJoinMode>(
                       key: const ValueKey('c2c-post-join'),
-                      segments: const [
-                        ButtonSegment(value: C2cJoinMode.instant, label: Text('Instant booking')),
-                        ButtonSegment(value: C2cJoinMode.approve, label: Text('I approve riders')),
+                      segments: [
+                        ButtonSegment(value: C2cJoinMode.instant, label: Text(context.t.drvCityPostInstant)),
+                        ButtonSegment(value: C2cJoinMode.approve, label: Text(context.t.drvCityPostIApprove)),
                       ],
                       selected: {_join},
                       onSelectionChanged: (v) => setState(() => _join = v.first),
@@ -467,21 +470,21 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                   else
                     Text(
                       rule.joinMode == C2cJoinMode.instant
-                          ? 'Riders book at once here.'
-                          : 'You approve each rider here.',
+                          ? context.t.drvCityPostInstantFixed
+                          : context.t.drvCityPostApproveFixed,
                       key: const ValueKey('c2c-post-join-fixed'),
                       style: t.textTheme.bodySmall?.copyWith(color: look.muted),
                     ),
                   _StepRow(
-                    label: 'Free seats',
-                    hint: 'Up to the seats in your car',
+                    label: context.t.drvCityPostFreeSeats,
+                    hint: context.t.drvCityPostSeatsHint,
                     value: '$_seats',
                     keyName: 'seats',
                     onDown: _seats > 1 ? () => setState(() => _seats--) : null,
                     onUp: _seats < rule.maxSeats ? () => setState(() => _seats++) : null,
                   ),
                   _StepRow(
-                    label: 'Price a seat',
+                    label: context.t.drvCityPostPriceSeat,
                     hint: limits!.hint,
                     value: c2cMoney(price, cur),
                     keyName: 'price',
@@ -493,13 +496,13 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                         : () => setState(() => _price = price + 5),
                   ),
                   const SizedBox(height: 6),
-                  Text('Luggage room', style: t.textTheme.labelLarge),
+                  Text(context.t.drvCityPostLuggage, style: t.textTheme.labelLarge),
                   const SizedBox(height: 4),
                   SegmentedButton<bool>(
                     key: const ValueKey('c2c-post-luggage'),
-                    segments: const [
-                      ButtonSegment(value: false, label: Text('Small bags only')),
-                      ButtonSegment(value: true, label: Text('1 suitcase each')),
+                    segments: [
+                      ButtonSegment(value: false, label: Text(context.t.drvCityPostSmallBags)),
+                      ButtonSegment(value: true, label: Text(context.t.drvCityPostSuitcase)),
                     ],
                     selected: {_suitcase},
                     onSelectionChanged: (v) => setState(() => _suitcase = v.first),
@@ -508,7 +511,7 @@ class _C2cPostTripScreenState extends ConsumerState<C2cPostTripScreen> {
                   C2cBox(
                     key: const ValueKey('c2c-post-earn-box'),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('If every seat is booked', style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
+                      Text(context.t.drvCityPostIfFull, style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
                       Text(c2cEarnLine(_seats, price, cur),
                           key: const ValueKey('c2c-post-earn'),
                           style: t.textTheme.titleMedium?.copyWith(color: look.onBox, fontWeight: FontWeight.w600)),
@@ -566,7 +569,7 @@ class _StepRow extends StatelessWidget {
             Text(hint, style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
           ]),
         ),
-        C2cRoundButton(key: ValueKey('c2c-post-$keyName-down'), icon: Icons.remove, tooltip: 'Less', onPressed: onDown),
+        C2cRoundButton(key: ValueKey('c2c-post-$keyName-down'), icon: Icons.remove, tooltip: context.t.drvCityLess, onPressed: onDown),
         SizedBox(
           width: 72,
           child: Text(value,
@@ -574,7 +577,7 @@ class _StepRow extends StatelessWidget {
               textAlign: TextAlign.center,
               style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
         ),
-        C2cRoundButton(key: ValueKey('c2c-post-$keyName-up'), icon: Icons.add, tooltip: 'More', onPressed: onUp),
+        C2cRoundButton(key: ValueKey('c2c-post-$keyName-up'), icon: Icons.add, tooltip: context.t.drvCityMore, onPressed: onUp),
       ]),
     );
   }
@@ -600,16 +603,16 @@ class C2cPostedTripsTab extends ConsumerWidget {
             key: const ValueKey('c2c-post-intro'),
             padding: const EdgeInsets.all(16),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Post a trip and sell seats', style: t.textTheme.titleMedium?.copyWith(color: look.onBox)),
+              Text(context.t.drvCityPostSellTitle, style: t.textTheme.titleMedium?.copyWith(color: look.onBox)),
               const SizedBox(height: 4),
-              Text('Going to another city anyway? Post the trip; riders book seats and pay per seat.',
+              Text(context.t.drvCityPostSellBody,
                   style: t.textTheme.bodyMedium?.copyWith(color: look.mutedOnBox, height: 1.4)),
               const SizedBox(height: 10),
               FilledButton.icon(
                 key: const ValueKey('c2c-post-open'),
                 onPressed: () => openC2cPostTrip(context),
                 icon: const Icon(Icons.add_road),
-                label: const Text('Post a trip'),
+                label: Text(context.t.drvCityPostATrip),
               ),
             ]),
           ),
@@ -618,13 +621,13 @@ class C2cPostedTripsTab extends ConsumerWidget {
             value: trips,
             onRetry: () => ref.invalidate(c2cDriverSeatTripsProvider),
             data: (list) => list.isEmpty
-                ? const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16),
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                     child: EmptyState(
-                      key: ValueKey('c2c-posted-none'),
+                      key: const ValueKey('c2c-posted-none'),
                       icon: Icons.event_seat_outlined,
-                      title: 'No posted trips yet',
-                      message: 'Your posted trips and their riders show here.',
+                      title: context.t.drvCityNoPostedTitle,
+                      message: context.t.drvCityNoPostedBody,
                     ),
                   )
                 : Column(children: [for (final trip in list) _PostedTripRow(trip: trip)]),
@@ -663,15 +666,14 @@ class _PostedTripRow extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(color: look.chosen, borderRadius: BorderRadius.circular(10)),
-                    child: Text('$waiting ${waiting == 1 ? 'request' : 'requests'}',
+                    child: Text(waiting == 1 ? context.t.drvCityRequestCountOne('$waiting') : context.t.drvCityRequestCountMany('$waiting'),
                         style: t.textTheme.labelSmall?.copyWith(color: look.onChosen, fontWeight: FontWeight.w600)),
                   )
                 else
                   Text(x.status.label, style: t.textTheme.labelSmall?.copyWith(color: look.mutedOnBox)),
               ]),
               const SizedBox(height: 4),
-              Text('${c2cDayTime(x.leaveAt)} · ${x.seatsBooked} of ${x.seatsTotal} seats booked · '
-                  '${c2cMoney(x.seatPrice, x.currency)} a seat',
+              Text(context.t.drvCityPostedRowLine(c2cDayTime(x.leaveAt), '${x.seatsBooked}', '${x.seatsTotal}', c2cMoney(x.seatPrice, x.currency)),
                   style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
             ]),
           ),
@@ -694,14 +696,14 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
         id: 'city-to-city.seat-decline',
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('Decline this request?'),
-          content: Text('${b.riderName} is told, and any fare held goes back to them.'),
+          title: Text(c.t.drvCitySeatDeclineTitle),
+          content: Text(c.t.drvCitySeatDeclineBody(b.riderName)),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.drvCityKeep)),
             FilledButton(
               key: const ValueKey('c2c-seat-decline-confirm'),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Decline'),
+              child: Text(c.t.drvCityDecline),
             ),
           ],
         ),
@@ -722,7 +724,7 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
       await ref.read(cityToCityRepositoryProvider).tripProgress(x.id, to);
       ref.invalidate(c2cDriverSeatTripsProvider);
       if (context.mounted && to == C2cTripStatus.completed) {
-        showInfo(context, 'Trip finished. In-app fares are paid to you less commission.');
+        showInfo(context, context.t.drvCitySeatTripFinished);
       }
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -737,24 +739,25 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, set) => AlertDialog(
-          title: const Text('Cancel this trip?'),
+          title: Text(c.t.drvCityCancelTitle),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(booked == 0
-                ? 'No rider is booked yet. Requests waiting are declined.'
-                : '$booked ${booked == 1 ? 'booking is' : 'bookings are'} cancelled and the riders told. The give-up fee '
-                      'of each rider\'s region may apply to you, once for each.'),
+                ? c.t.drvCityCancelNoRider
+                : booked == 1
+                ? c.t.drvCityCancelBookingsOne('$booked')
+                : c.t.drvCityCancelBookingsMany('$booked')),
             if (x.seriesId != null)
               CheckboxListTile(
                 key: const ValueKey('c2c-trip-cancel-series'),
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
-                title: const Text('Also cancel the later trips of this repeat'),
+                title: Text(c.t.drvCityCancelSeries),
                 value: series,
                 onChanged: (v) => set(() => series = v ?? false),
               ),
           ]),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep trip')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.drvCityKeepTrip)),
             FilledButton(
               key: const ValueKey('c2c-trip-cancel-confirm'),
               style: FilledButton.styleFrom(
@@ -762,7 +765,7 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
                 foregroundColor: Theme.of(c).colorScheme.onError,
               ),
               onPressed: () => Navigator.pop(c, true),
-              child: const Text('Cancel trip'),
+              child: Text(c.t.drvCityCancelTrip),
             ),
           ],
         ),
@@ -776,8 +779,8 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
       showInfo(
         context,
         r.fees > 0
-            ? 'Trip cancelled. Give-up fees of ${c2cMoney(r.fees, x.currency)} were charged.'
-            : 'Trip cancelled. The riders were told.',
+            ? context.t.drvCityCancelledFees(c2cMoney(r.fees, x.currency))
+            : context.t.drvCityCancelledTold,
       );
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -789,7 +792,7 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
       final c = await ref.read(cityToCityRepositoryProvider).contact(b.id);
       if (!context.mounted) return;
       final phone = c?.phone;
-      if (phone == null) return showInfo(context, "The rider's phone number isn't available.");
+      if (phone == null) return showInfo(context, context.t.drvCityNoPhone);
       await ref.read(c2cLauncherProvider)(Uri(scheme: 'tel', path: phone));
     } catch (e) {
       if (context.mounted) showError(context, e);
@@ -803,14 +806,14 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
     final async = ref.watch(c2cDriverSeatTripsProvider);
     final now = ref.watch(c2cClockProvider)();
     return Scaffold(
-      appBar: AppBar(title: const Text('Your posted trip')),
+      appBar: AppBar(title: Text(context.t.drvCityYourPostedTrip)),
       body: SafeArea(
         child: AsyncView<List<C2cTrip>>(
           value: async,
           onRetry: () => ref.invalidate(c2cDriverSeatTripsProvider),
           data: (list) {
             final x = list.where((e) => e.id == tripId).firstOrNull;
-            if (x == null) return const EmptyState(icon: Icons.route, title: 'Trip not found');
+            if (x == null) return EmptyState(icon: Icons.route, title: context.t.drvCityTripNotFound);
             final riding = x.riding;
             return Column(children: [
               Expanded(
@@ -822,8 +825,8 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('${c2cDayTime(x.leaveAt)} · ${x.route}',
                             style: t.textTheme.titleMedium?.copyWith(color: look.onBox, fontWeight: FontWeight.w600)),
-                        Text('${x.seatsBooked} of ${x.seatsTotal} seats booked · ${c2cMoney(x.seatPrice, x.currency)} a seat · '
-                            '${x.instant ? 'instant' : 'you approve'}',
+                        Text(context.t.drvCitySeatTripLine('${x.seatsBooked}', '${x.seatsTotal}', c2cMoney(x.seatPrice, x.currency),
+                                x.instant ? context.t.drvCityModeInstant : context.t.drvCityModeApprove),
                             style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
                         for (final p in x.meetingPoints)
                           C2cIconLine(icon: Icons.pin_drop_outlined, text: '${c2cClock(p.at(x.leaveAt))} ${p.name}'),
@@ -831,7 +834,7 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
                     ),
                     if (x.requests.isNotEmpty && x.status == C2cTripStatus.scheduled) ...[
                       const SizedBox(height: 12),
-                      Text('Requests', style: t.textTheme.titleSmall),
+                      Text(context.t.drvCityRequests, style: t.textTheme.titleSmall),
                       const SizedBox(height: 6),
                     ],
                     // The request cards come and go with the locked offer motion.
@@ -851,7 +854,7 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    Text(riding.isEmpty ? 'No passengers yet' : 'Passengers', style: t.textTheme.titleSmall),
+                    Text(riding.isEmpty ? context.t.drvCityNoPassengers : context.t.drvCityPassengers, style: t.textTheme.titleSmall),
                     for (final b in riding)
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
@@ -865,7 +868,7 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
                               Text(b.names.join(', '), style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
                             Text(b.pickupLine, style: t.textTheme.bodySmall),
                             if (b.parcel && b.recipient != null)
-                              Text('To: ${b.recipient}', style: t.textTheme.bodySmall),
+                              Text(context.t.drvCityParcelTo('${b.recipient}'), style: t.textTheme.bodySmall),
                             Text(b.payLine, style: t.textTheme.bodySmall?.copyWith(color: look.muted)),
                             if (b.status.withDriver)
                               Row(children: [
@@ -873,13 +876,13 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
                                   key: ValueKey('c2c-seat-chat-${b.id}'),
                                   onPressed: () => openC2cChat(context, b.id, driver: true),
                                   icon: const Icon(Icons.chat),
-                                  label: const Text('Chat'),
+                                  label: Text(context.t.drvCityChat),
                                 ),
                                 TextButton.icon(
                                   key: ValueKey('c2c-seat-call-${b.id}'),
                                   onPressed: () => _call(context, ref, b),
                                   icon: const Icon(Icons.call),
-                                  label: const Text('Call'),
+                                  label: Text(context.t.drvCityCall),
                                 ),
                               ]),
                           ]),
@@ -900,7 +903,7 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
                             key: const ValueKey('c2c-trip-cancel'),
                             style: OutlinedButton.styleFrom(foregroundColor: look.drop, side: BorderSide(color: look.drop)),
                             onPressed: () => _cancel(context, ref, x),
-                            child: const Text('Cancel trip'),
+                            child: Text(context.t.drvCityCancelTrip),
                           ),
                         ),
                       ),
@@ -913,7 +916,7 @@ class C2cDriverSeatTripScreen extends ConsumerWidget {
                           key: const ValueKey('c2c-trip-step'),
                           onPressed: () => _progress(context, ref, x,
                               x.status == C2cTripStatus.scheduled ? C2cTripStatus.onTrip : C2cTripStatus.completed),
-                          child: Text(x.status == C2cTripStatus.scheduled ? 'Start trip' : 'Finish trip'),
+                          child: Text(x.status == C2cTripStatus.scheduled ? context.t.drvCityStartTrip : context.t.drvCityFinishTrip),
                         ),
                       ),
                     ),
@@ -953,16 +956,16 @@ class _RequestCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(b.who, style: t.textTheme.titleSmall?.copyWith(color: look.onBox)),
         Text(b.pickupLine, style: t.textTheme.bodySmall?.copyWith(color: look.onBox)),
-        Text([b.payLine, if (left != null && !left.isNegative) 'answer within ${c2cTimeLeft(left)}'].join(' · '),
+        Text([b.payLine, if (left != null && !left.isNegative) context.t.drvCityAnswerWithin(c2cTimeLeft(left))].join(' · '),
             style: t.textTheme.bodySmall?.copyWith(color: look.mutedOnBox)),
         const SizedBox(height: 6),
         Row(children: [
-          IconButton(tooltip: 'Chat', onPressed: onChat, icon: const Icon(Icons.chat_outlined)),
+          IconButton(tooltip: context.t.drvCityChat, onPressed: onChat, icon: const Icon(Icons.chat_outlined)),
           Expanded(
             child: OutlinedButton(
               key: ValueKey('c2c-seat-decline-${b.id}'),
               onPressed: onDecline,
-              child: const Text('Decline'),
+              child: Text(context.t.drvCityDecline),
             ),
           ),
           const SizedBox(width: 8),
@@ -970,7 +973,7 @@ class _RequestCard extends StatelessWidget {
             child: FilledButton(
               key: ValueKey('c2c-seat-approve-${b.id}'),
               onPressed: onApprove,
-              child: const Text('Approve'),
+              child: Text(context.t.drvCityApprove),
             ),
           ),
         ]),

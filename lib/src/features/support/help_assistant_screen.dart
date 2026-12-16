@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -107,7 +108,7 @@ class _HelpAssistantScreenState extends ConsumerState<HelpAssistantScreen> {
   Widget build(BuildContext context) {
     final starters = ref.watch(helpStarterViewerProvider);
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Help assistant')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(context.t.supportHelpAssistant)),
       body: ResponsiveCenter(
         maxWidth: 760,
         padding: EdgeInsets.zero,
@@ -119,12 +120,9 @@ class _HelpAssistantScreenState extends ConsumerState<HelpAssistantScreen> {
                 controller: _scroll,
                 padding: const EdgeInsets.all(12),
                 children: [
-                  const _Bubble(
+                  _Bubble(
                     mine: false,
-                    child: Text(
-                      "Hi! Ask me anything about GET.ride: booking, payments, your account or driving. "
-                      'I answer from our help articles.',
-                    ),
+                    child: Text(context.t.supportHelpGreeting),
                   ),
                   if (_turns.isEmpty)
                     _Chips(
@@ -172,14 +170,14 @@ class _HelpAssistantScreenState extends ConsumerState<HelpAssistantScreen> {
                         maxLength: 500,
                         buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
                         textInputAction: TextInputAction.send,
-                        decoration: const InputDecoration(hintText: 'Ask a question'),
+                        decoration: InputDecoration(hintText: context.t.supportAskQuestion),
                         onSubmitted: _ask,
                       ),
                     ),
                     const SizedBox(width: 8),
                     IconButton.filled(
                       key: const ValueKey('help-send'),
-                      tooltip: 'Ask',
+                      tooltip: context.t.supportAsk,
                       onPressed: () => _ask(_text.text),
                       icon: const Icon(Icons.send),
                     ),
@@ -227,7 +225,7 @@ class _ReplyView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (r.tentative) Text(helpTentativeIntro, style: muted),
+              if (r.tentative) Text(context.t.supportHelpTentative, style: muted),
               if (article != null && r.kind == HelpReplyKind.answer)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
@@ -237,7 +235,7 @@ class _ReplyView extends StatelessWidget {
               if (r.offersSupport && turn.questionId != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text(helpNotedText, style: muted),
+                  child: Text(context.t.supportHelpNoted, style: muted),
                 ),
               if (article?.actionRoute != null)
                 Padding(
@@ -246,7 +244,7 @@ class _ReplyView extends StatelessWidget {
                     key: ValueKey('help-action-${article!.id}'),
                     style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                     icon: const Icon(Icons.arrow_forward),
-                    label: Text(article.actionLabel ?? 'Open'),
+                    label: Text(article.actionLabel ?? context.t.supportOpen),
                     onPressed: () => onOpen(article.actionRoute!),
                   ),
                 ),
@@ -257,7 +255,7 @@ class _ReplyView extends StatelessWidget {
                     key: const ValueKey('help-chat-support'),
                     style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                     icon: const Icon(Icons.support_agent),
-                    label: const Text('Chat with support'),
+                    label: Text(context.t.supportChatWithSupport),
                     onPressed: () => onOpen(helpSupportRoute),
                   ),
                 ),
@@ -268,7 +266,7 @@ class _ReplyView extends StatelessWidget {
           if (r.kind == HelpReplyKind.answer)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 6, 4, 0),
-              child: Text('Related questions', style: muted),
+              child: Text(context.t.supportRelated, style: muted),
             ),
           _Chips(labels: [for (final a in r.suggestions) a.title], onTap: (i) => onPick(r.suggestions[i])),
         ],
@@ -278,7 +276,7 @@ class _ReplyView extends StatelessWidget {
             child: turn.helpful == true
                 ? Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text('Thanks for your feedback.', key: const ValueKey('help-thanks'), style: muted),
+                    child: Text(context.t.supportThanks, key: const ValueKey('help-thanks'), style: muted),
                   )
                 // Not helpful: a way on, not only thanks.
                 : turn.helpful == false
@@ -287,21 +285,21 @@ class _ReplyView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Sorry that didn’t help. What next?', key: const ValueKey('help-thanks'), style: muted),
+                        Text(context.t.supportSorry, key: const ValueKey('help-thanks'), style: muted),
                         const SizedBox(height: 6),
                         Wrap(spacing: 8, runSpacing: 6, children: [
                           FilledButton.tonalIcon(
                             key: const ValueKey('help-not-helpful-support'),
                             style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                             icon: const Icon(Icons.support_agent),
-                            label: const Text('Chat with support'),
+                            label: Text(context.t.supportChatWithSupport),
                             onPressed: () => onOpen(helpSupportRoute),
                           ),
                           OutlinedButton.icon(
                             key: const ValueKey('help-not-helpful-rephrase'),
                             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 40)),
                             icon: const Icon(Icons.edit_outlined),
-                            label: const Text('Try asking differently'),
+                            label: Text(context.t.supportTryDifferently),
                             onPressed: onAskAgain,
                           ),
                         ]),
@@ -310,16 +308,16 @@ class _ReplyView extends StatelessWidget {
                   )
                 : Row(
                     children: [
-                      Flexible(child: Text('Was this helpful?', style: muted)),
+                      Flexible(child: Text(context.t.supportWasHelpful, style: muted)),
                       IconButton(
                         key: const ValueKey('help-helpful-yes'),
-                        tooltip: 'Helpful',
+                        tooltip: context.t.supportHelpful,
                         icon: const Icon(Icons.thumb_up_outlined, size: 20),
                         onPressed: () => onFeedback(true),
                       ),
                       IconButton(
                         key: const ValueKey('help-helpful-no'),
-                        tooltip: 'Not helpful',
+                        tooltip: context.t.supportNotHelpful,
                         icon: const Icon(Icons.thumb_down_outlined, size: 20),
                         onPressed: () => onFeedback(false),
                       ),

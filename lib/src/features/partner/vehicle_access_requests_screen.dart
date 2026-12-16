@@ -8,6 +8,7 @@ import '../../widgets/app_notice.dart';
 import '../../widgets/common.dart';
 import '../../widgets/net_image.dart';
 import '../../widgets/offline_strip.dart';
+import '../../l10n/l10n.dart';
 
 /// "Driver requests": a vehicle owner approves or declines a driver another
 /// approver added to their car (migrations 0377 + 0391). Reached from the
@@ -19,16 +20,15 @@ class VehicleAccessRequestsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final value = ref.watch(ownerDriverRequestsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Driver requests')),
+      appBar: AppBar(title: Text(context.t.drvVehDriverRequestsTitle)),
       body: OfflineStrip.over(AsyncView<List<OwnerDriverRequest>>(
         value: value,
         onRetry: () => ref.invalidate(ownerDriverRequestsProvider),
         data: (items) => items.isEmpty
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.verified_user_outlined,
-                title: 'No driver requests',
-                message: 'When someone is added as a driver of your vehicle, '
-                    'their request appears here for you to approve or decline.',
+                title: context.t.drvVehNoDriverRequests,
+                message: context.t.drvVehNoDriverRequestsBody,
               )
             : RefreshIndicator(
                 onRefresh: () async => ref.invalidate(ownerDriverRequestsProvider),
@@ -67,8 +67,10 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
       unawaited(showAppNotice(
         id: 'notice.vehicle-access', context: context,
         message: approve
-            ? '${item.driverName} can now drive ${item.plate ?? 'your vehicle'}.'
-            : 'Declined ${item.driverName}.',
+            ? (item.plate == null
+                ? context.t.drvVehCanNowDriveYours(item.driverName)
+                : context.t.drvVehCanNowDrivePlate(item.driverName, item.plate!))
+            : context.t.drvVehDeclinedDriver(item.driverName),
         kind: approve ? NoticeKind.success : NoticeKind.info));
     } catch (e) {
       if (!mounted) return;
@@ -76,8 +78,8 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
       unawaited(showAppNotice(
         id: 'notice.vehicle-access', context: context,
         message: m.contains('not_allowed')
-            ? "That vehicle isn't registered to you."
-            : "Couldn't save. Try again.",
+            ? context.t.drvVehNotYourVehicle
+            : context.t.drvVehCouldntSave,
         kind: NoticeKind.error));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -109,7 +111,7 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(item.driverName, style: t.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      Text('Wants to drive ${car.isEmpty ? 'your vehicle' : car}',
+                      Text(car.isEmpty ? context.t.drvVehWantsToDriveYours : context.t.drvVehWantsToDrive(car),
                           style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                           maxLines: 2, overflow: TextOverflow.ellipsis),
                     ],
@@ -125,7 +127,7 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
                     key: ValueKey('driver-request-decline-${item.assignmentId}'),
                     style: OutlinedButton.styleFrom(foregroundColor: cs.error, side: BorderSide(color: cs.error)),
                     onPressed: _busy ? null : () => _respond(false),
-                    child: const Text('Decline'),
+                    child: Text(context.t.drvVehDecline),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -135,7 +137,7 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
                     onPressed: _busy ? null : () => _respond(true),
                     child: _busy
                         ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Text('Approve'),
+                        : Text(context.t.drvVehApprove),
                   ),
                 ),
               ],

@@ -10,6 +10,7 @@ import '../../core/document_text.dart';
 import '../../core/partner_registration.dart';
 import '../../core/partner_type_rules.dart';
 import '../../data/geo_service.dart' show currentPosition;
+import '../../l10n/l10n.dart';
 import '../../providers.dart' show geoServiceProvider;
 import '../../widgets/page_style_host.dart';
 import '../../widgets/search_select.dart';
@@ -185,24 +186,24 @@ class CitizensNotice extends StatelessWidget {
     final open = openToEveryoneTypes(offered, entries, area);
     final where = area.states.isNotEmpty
         ? area.states.map(areaLabel).join(', ')
-        : (area.countries.isEmpty ? 'your area' : area.countries.join(', '));
+        : (area.countries.isEmpty ? context.t.drvRegYourArea : area.countries.join(', '));
     final t = Theme.of(context).textTheme;
     return RegNotice(
       key: const ValueKey('citizens-notice'),
       icon: Icons.info_outline,
       tone: NoticeTone.warn,
       children: [
-        Text('Some services are for citizens only', style: t.titleSmall),
+        Text(context.t.drvRegSomeCitizensOnly, style: t.titleSmall),
         Text.rich(TextSpan(children: [
-          TextSpan(text: 'Citizens only in $where: ', style: const TextStyle(fontWeight: FontWeight.w600)),
+          TextSpan(text: context.t.drvRegCitizensOnlyIn(where), style: const TextStyle(fontWeight: FontWeight.w600)),
           TextSpan(text: '${only.join(', ')}.'),
         ])),
         if (open.isNotEmpty)
           Text.rich(TextSpan(children: [
-            const TextSpan(text: 'Open to everyone: ', style: TextStyle(fontWeight: FontWeight.w600)),
+            TextSpan(text: context.t.drvRegOpenToEveryone, style: const TextStyle(fontWeight: FontWeight.w600)),
             TextSpan(text: '${open.join(', ')}.'),
           ])),
-        Text('Your nationality is checked against your ID in the next steps.', style: t.bodySmall),
+        Text(context.t.drvRegNationalityChecked, style: t.bodySmall),
       ],
     );
   }
@@ -253,7 +254,7 @@ class ServiceTypeCards extends StatelessWidget {
     final permit = driverPermitFor([type], entries, area).firstOrNull;
     final permitName = permit == null
         ? null
-        : '${permit.name.isEmpty ? 'Driver permit' : permit.name}${permit.issuer.isEmpty ? '' : ' (${permit.issuer})'}';
+        : '${permit.name.isEmpty ? context.t.drvRegDriverPermit : permit.name}${permit.issuer.isEmpty ? '' : ' (${permit.issuer})'}';
     final text = serviceCardText(type: type, entries: entries, area: area, documents: docsFor(type), driverPermit: permitName);
     return Card(
       key: ValueKey('service-card-$type'),
@@ -269,7 +270,7 @@ class ServiceTypeCards extends StatelessWidget {
       child: MergeSemantics(
         child: Semantics(
         checked: selected,
-        hint: r.vehicleRequired ? 'Vehicle service' : 'No vehicle',
+        hint: r.vehicleRequired ? context.t.drvRegVehicleService : context.t.drvRegNoVehicle,
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: enabled ? () => onChanged(selected ? value.where((v) => v != type).toList() : [...value, type]) : null,
@@ -286,13 +287,13 @@ class ServiceTypeCards extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(r.name.isEmpty ? type : r.name, style: t.textTheme.titleMedium),
                   const SizedBox(height: 2),
-                  Text(only ? '$text · Citizens only' : text, style: t.textTheme.bodySmall),
+                  Text(only ? context.t.drvRegCardCitizensOnly(text) : text, style: t.textTheme.bodySmall),
                 ]),
               ),
               const SizedBox(width: 8),
               ExcludeSemantics(
                 child: Chip(
-                  label: Text(r.vehicleRequired ? 'Vehicle service' : 'No vehicle'),
+                  label: Text(r.vehicleRequired ? context.t.drvRegVehicleService : context.t.drvRegNoVehicle),
                   visualDensity: VisualDensity.compact,
                   labelStyle: t.textTheme.labelSmall,
                 ),
@@ -308,12 +309,12 @@ class ServiceTypeCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (options.isEmpty) {
-      return const Text('No Partner Service type is offered in this area yet. Change the service area, or contact support.');
+      return Text(context.t.drvRegNoServiceTypes);
     }
     if (options.length < 8) return Column(children: [for (final o in options) _card(context, o)]);
     return ListSearchFilter(
       count: options.length,
-      hint: 'Search Partner Service types',
+      hint: context.t.drvRegSearchServiceTypes,
       builder: (context, q) => Column(children: [
         for (final o in options)
           if (q.isEmpty || searchSelectMatches(o, q) || value.contains(o)) _card(context, o),
@@ -333,31 +334,31 @@ Future<bool> showEligibilityModal(BuildContext context, EligibilityNotice n, IdD
       return AlertDialog(
         key: const ValueKey('eligibility-modal'),
         icon: Icon(Icons.warning_amber, color: Theme.of(c).colorScheme.tertiary),
-        title: const Text('You may not be eligible to join some services'),
+        title: Text(c.t.drvRegMayNotBeEligible),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, spacing: 8, children: [
-            Text('${eligibilityLead(idType)} These services are for citizens only in your area:'),
+            Text(c.t.drvRegEligibilityLead(eligibilityLead(idType))),
             Wrap(spacing: 6, runSpacing: 6, children: [
               for (final s in n.citizensOnly) Chip(label: Text(s), visualDensity: VisualDensity.compact),
             ]),
             if (n.picked.isNotEmpty)
               Text.rich(TextSpan(children: [
-                const TextSpan(text: 'You picked: ', style: TextStyle(fontWeight: FontWeight.w600)),
-                TextSpan(text: '${n.picked.join(', ')}. You can carry on; the admin decides when reviewing your application.'),
+                TextSpan(text: c.t.drvRegYouPicked, style: const TextStyle(fontWeight: FontWeight.w600)),
+                TextSpan(text: c.t.drvRegYouPickedCarryOn(n.picked.join(', '))),
               ])),
-            if (n.open.isNotEmpty) Text('Open to you: ${n.open.join(', ')}.', style: t.bodyMedium),
+            if (n.open.isNotEmpty) Text(c.t.drvRegOpenToYou(n.open.join(', ')), style: t.bodyMedium),
           ]),
         ),
         actions: [
           TextButton(
             key: const ValueKey('eligibility-change'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Change my services'),
+            child: Text(c.t.drvRegChangeMyServices),
           ),
           FilledButton(
             key: const ValueKey('eligibility-continue'),
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Continue'),
+            child: Text(c.t.drvRegContinue),
           ),
         ],
       );
@@ -374,7 +375,7 @@ Future<bool> askRegistration(
   required String title,
   required String message,
   required String yes,
-  String no = 'Cancel',
+  String? no,
 }) async =>
     await showAppDialog<bool>(
       id: 'partner-registration.confirm',
@@ -383,7 +384,7 @@ Future<bool> askRegistration(
         title: Text(title),
         content: Text(message),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(no)),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(no ?? c.t.drvRegCancel)),
           FilledButton(key: ValueKey('$id-yes'), onPressed: () => Navigator.pop(c, true), child: Text(yes)),
         ],
       ),

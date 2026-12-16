@@ -101,3 +101,9 @@ Deno.test("only a token APNs says is gone is pruned; a bad token tries the other
   assertEquals(apnsOutcome(403, "InvalidProviderToken"), "failed");
   assertEquals(apnsOutcome(429, "TooManyRequests"), "failed");
 });
+
+Deno.test("the call label can be in the person's language (0541)", () => {
+  assertEquals(voipPayload({ call_id: "c3" }, "Ahmad is calling", "Panggilan perjalanan").handle, "Panggilan perjalanan");
+  assertEquals(voipPayload({ call_id: "c3" }, "Ahmad is calling").handle, "Ride call");
+  assertEquals(voipPayload({ call_id: "c3" }, "Ahmad is calling", " ").handle, "Ride call");
+});

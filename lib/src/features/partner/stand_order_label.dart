@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/dispatch.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 
 /// The request's stand order details for driver [me], or null.
 StandOrderInfo? standOrderOf(RideRequest r, String? me) => StandOrderInfo.of(r.raw, me: me);
@@ -57,7 +58,7 @@ class StandOrderLabel extends StatelessWidget {
                   style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.primary, fontWeight: FontWeight.w700),
                 ),
                 Text(
-                  '${info.details} · ${info.fareMode == FareMode.meter ? 'Meter' : info.fareMode.label}',
+                  '${info.details} · ${info.fareMode == FareMode.meter ? context.t.drvHomeMeter : info.fareMode.label}',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),

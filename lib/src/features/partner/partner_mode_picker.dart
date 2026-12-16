@@ -15,6 +15,7 @@ import '../../providers.dart';
 import 'partner_screen.dart' show partnerCanDrive;
 import '../../widgets/net_image.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// What a partner with no assigned type is offered (Expo's defaults).
 const defaultPartnerModeOptions = [
@@ -75,6 +76,7 @@ Future<PartnerModeOption?> showPartnerModePicker(BuildContext context, List<Part
     builder: (c) {
       final t = Theme.of(c);
       final muted = t.colorScheme.onSurfaceVariant;
+      final l = c.t;
       return Dialog(
         key: const ValueKey('partner-mode-picker'),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -90,13 +92,13 @@ Future<PartnerModeOption?> showPartnerModePicker(BuildContext context, List<Part
                   children: [
                     Expanded(
                       child: Text(
-                        'Select your service mode',
+                        l.drvHomeSelectServiceMode,
                         style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                       ),
                     ),
                     IconButton(
                       key: const ValueKey('partner-mode-close'),
-                      tooltip: 'Close',
+                      tooltip: l.drvHomeClose,
                       icon: Icon(Icons.close, color: muted),
                       onPressed: () => Navigator.pop(c),
                     ),
@@ -106,8 +108,8 @@ Future<PartnerModeOption?> showPartnerModePicker(BuildContext context, List<Part
                   padding: const EdgeInsets.only(right: 8, bottom: 12),
                   child: Text(
                     assigned.isEmpty
-                        ? 'Choose how do you want to earn today'
-                        : 'Choose from the services assigned to you',
+                        ? l.drvHomeChooseHowEarn
+                        : l.drvHomeChooseAssigned,
                     style: t.textTheme.bodyMedium?.copyWith(color: muted),
                   ),
                 ),
@@ -152,6 +154,12 @@ class _ModeTile extends StatelessWidget {
     final t = Theme.of(context);
     final accent = t.colorScheme.primary;
     final url = option.iconUrl;
+    // The defaults' descriptions in the language on screen.
+    final description = identical(option, defaultPartnerModeOptions[0])
+        ? context.t.drvHomeModeTaxiDesc
+        : identical(option, defaultPartnerModeOptions[1])
+        ? context.t.drvHomeModeEhailingDesc
+        : option.description;
     return Material(
       color: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -194,9 +202,9 @@ class _ModeTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                     ),
-                    if (option.description != null)
+                    if (description != null)
                       Text(
-                        option.description!,
+                        description,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),

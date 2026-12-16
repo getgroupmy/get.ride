@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/partner_review.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../data/partner_review_repository.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
@@ -47,14 +48,14 @@ class ChangesNeededPanel extends ConsumerWidget {
       id: 'partner-changes.resend',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Send for review again?'),
-        content: const Text('Your changes go to the admin. Drive stays locked until your application is approved.'),
+        title: Text(c.t.drvRegResendQ),
+        content: Text(c.t.drvRegResendBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not yet')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.drvRegNotYet)),
           FilledButton(
             key: const ValueKey('changes-resend-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Send'),
+            child: Text(c.t.drvRegSend),
           ),
         ],
       ),
@@ -63,7 +64,7 @@ class ChangesNeededPanel extends ConsumerWidget {
     try {
       await ref.read(partnerReviewRepositoryProvider).resubmit();
       if (context.mounted) {
-        await showNotice(context, title: 'Sent for review', message: 'An admin will check your changes. We will notify you when it is done.');
+        await showNotice(context, title: context.t.drvRegSentForReview, message: context.t.drvRegSentForReviewBody);
       }
     } catch (e) {
       if (context.mounted) await showErrorNotice(context, e);
@@ -92,8 +93,8 @@ class ChangesNeededPanel extends ConsumerWidget {
                   children: [
                     _StateCard(
                       icon: Icons.edit_note,
-                      title: 'Changes needed',
-                      message: 'An admin checked your application. Tap a line marked below to see why and fix it.',
+                      title: context.t.drvRegChangesNeeded,
+                      message: context.t.drvRegChangesNeededBody,
                     ),
                     const SizedBox(height: 16),
                     for (final (group, lines) in reviewGroups(list, (i) => i.group)) ...[
@@ -127,13 +128,13 @@ class ChangesNeededPanel extends ConsumerWidget {
                         key: const ValueKey('changes-resend'),
                         icon: const Icon(Icons.send),
                         onPressed: left == 0 ? () => _resend(context, ref) : null,
-                        child: const Text('Send for review again'),
+                        child: Text(context.t.drvRegSendForReviewAgain),
                       ),
                       const SizedBox(height: 6),
                       Text(
                         left == 0
-                            ? 'Everything rejected is fixed. Admin edits can be kept as they are or changed.'
-                            : '$left rejected item(s) left to fix. Admin edits can be kept as they are or changed.',
+                            ? context.t.drvRegAllFixed
+                            : context.t.drvRegItemsLeftToFix('$left'),
                         key: const ValueKey('changes-left'),
                         textAlign: TextAlign.center,
                         style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
@@ -142,7 +143,7 @@ class ChangesNeededPanel extends ConsumerWidget {
                         key: const ValueKey('partner-status-support'),
                         onPressed: () => context.push('/account/support'),
                         icon: const Icon(Icons.support_agent),
-                        label: const Text('Contact support'),
+                        label: Text(context.t.drvRegContactSupport),
                       ),
                     ]),
                   ),
@@ -267,9 +268,9 @@ class _ChangeItemSheetState extends ConsumerState<ChangeItemSheet> {
     final route = reviewFixRoute(i.key);
     final rejected = i.state == ReviewState.rejected;
     final tag = switch (i.state) {
-      ReviewState.approved => 'Approved',
-      ReviewState.rejected => 'Rejected',
-      ReviewState.edited => 'Changed by admin',
+      ReviewState.approved => context.t.drvRegApproved,
+      ReviewState.rejected => context.t.drvRegRejected,
+      ReviewState.edited => context.t.drvRegChangedByAdmin,
     };
     final hasBefore = i.state == ReviewState.edited && i.oldValue != null;
     return SafeArea(
@@ -300,7 +301,7 @@ class _ChangeItemSheetState extends ConsumerState<ChangeItemSheet> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 2, children: [
-                  Text("Admin's note",
+                  Text(context.t.drvRegAdminsNote,
                       style: t.textTheme.labelMedium?.copyWith(color: rejected ? c.onErrorContainer : c.onSurface)),
                   Text(i.note!, style: TextStyle(color: rejected ? c.onErrorContainer : c.onSurface)),
                 ]),
@@ -308,23 +309,23 @@ class _ChangeItemSheetState extends ConsumerState<ChangeItemSheet> {
             if (hasBefore) ...[
               _ValueBox(
                 key: const ValueKey('change-before'),
-                label: 'You entered',
+                label: context.t.drvRegYouEntered,
                 value: reviewValueText(i.key, i.oldValue),
                 struck: true,
               ),
               _ValueBox(
                 key: const ValueKey('change-after'),
-                label: 'Now',
+                label: context.t.drvRegNow,
                 value: reviewValueText(i.key, i.newValue),
                 highlight: true,
               ),
             ] else if (i.newValue != null)
-              _ValueBox(label: 'Value', value: reviewValueText(i.key, i.newValue)),
+              _ValueBox(label: context.t.drvRegValue, value: reviewValueText(i.key, i.newValue)),
             if (i.fixed)
               Row(key: const ValueKey('change-fixed'), children: [
                 Icon(Icons.check_circle, color: c.primary),
                 const SizedBox(width: 8),
-                Expanded(child: Text(fix.photo || fix.label == 'Upload again' ? 'New file added' : 'Changed')),
+                Expanded(child: Text(fix.photo || fix.label == 'Upload again' ? context.t.drvRegNewFileAdded : context.t.drvRegChanged)),
               ]),
             if (route != null && (rejected || i.state == ReviewState.edited))
               _fixButton(
@@ -337,7 +338,7 @@ class _ChangeItemSheetState extends ConsumerState<ChangeItemSheet> {
               key: const ValueKey('change-close'),
               style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
               onPressed: _close,
-              child: Text(i.state == ReviewState.edited && !i.fixed ? 'Keep and close' : 'Done'),
+              child: Text(i.state == ReviewState.edited && !i.fixed ? context.t.drvRegKeepAndClose : context.t.drvRegDone),
             ),
           ],
         ),

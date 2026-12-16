@@ -9,6 +9,7 @@ import '../../core/dispatch.dart';
 import '../../data/dispatch_repository.dart';
 import '../../widgets/common.dart';
 import '../../widgets/search_select.dart';
+import '../../l10n/l10n.dart';
 
 final joinableGroupsProvider = FutureProvider.autoDispose<List<({DispatchGroup group, JoinState state})>>(
   (ref) => ref.watch(dispatchRepositoryProvider).joinable(),
@@ -23,7 +24,7 @@ class StandGroupsScreen extends ConsumerWidget {
       ref.invalidate(joinableGroupsProvider);
       if (context.mounted) showInfo(context, done);
     } catch (e) {
-      if (context.mounted) showError(context, "Couldn't do that. Try again.");
+      if (context.mounted) showError(context, context.t.drvVehCouldntDoThat);
     }
   }
 
@@ -35,7 +36,7 @@ class StandGroupsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.canPop() ? context.pop() : context.go('/drive')),
-        title: const Text('Stand groups'),
+        title: Text(context.t.drvVehStandGroups),
       ),
       body: AsyncView(
         value: ref.watch(joinableGroupsProvider),
@@ -49,15 +50,14 @@ class StandGroupsScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Taxi stands, hotels, malls and terminals send their customers to the drivers of a group. Ask to '
-                    'join the ones where you work; you get their orders once approved.',
+                    context.t.drvVehStandGroupsIntro,
                     style: muted,
                   ),
                   const SizedBox(height: 12),
-                  if (list.isEmpty) const EmptyState(icon: Icons.groups_outlined, title: 'No groups to join yet'),
+                  if (list.isEmpty) EmptyState(icon: Icons.groups_outlined, title: context.t.drvVehNoGroups),
                   ListSearchFilter(
                     count: list.length,
-                    hint: 'Search groups',
+                    hint: context.t.drvVehSearchGroups,
                     fieldKey: const ValueKey('join-search'),
                     builder: (_, q) => Column(
                       mainAxisSize: MainAxisSize.min,
@@ -70,7 +70,7 @@ class StandGroupsScreen extends ConsumerWidget {
                                 title: Text(e.group.name),
                                 subtitle: Text(
                                   '${e.group.kind.label} · ${e.group.howItWorks}'
-                                  '${e.state == JoinState.pending ? '\nWaiting for ${approverOf(e.group.kind)}.' : ''}',
+                                  '${e.state == JoinState.pending ? '\n${context.t.drvVehWaitingFor(approverOf(e.group.kind))}' : ''}',
                                 ),
                                 isThreeLine: e.state == JoinState.pending,
                                 trailing: switch (e.state) {
@@ -78,17 +78,17 @@ class StandGroupsScreen extends ConsumerWidget {
                                     key: ValueKey('join-ask-${e.group.id}'),
                                     style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                                     onPressed: () =>
-                                        _run(context, ref, () => repo.askToJoin(e.group.id), 'Asked to join'),
-                                    child: const Text('Ask to join'),
+                                        _run(context, ref, () => repo.askToJoin(e.group.id), context.t.drvVehAskedToJoin),
+                                    child: Text(context.t.drvVehAskToJoin),
                                   ),
                                   JoinState.pending => TextButton(
                                     onPressed: () =>
-                                        _run(context, ref, () => repo.leave(e.group.id), 'Request withdrawn'),
-                                    child: const Text('Withdraw'),
+                                        _run(context, ref, () => repo.leave(e.group.id), context.t.drvVehRequestWithdrawn),
+                                    child: Text(context.t.drvVehWithdraw),
                                   ),
                                   JoinState.approved => TextButton(
-                                    onPressed: () => _run(context, ref, () => repo.leave(e.group.id), 'Left the group'),
-                                    child: const Text('Leave'),
+                                    onPressed: () => _run(context, ref, () => repo.leave(e.group.id), context.t.drvVehLeftGroup),
+                                    child: Text(context.t.drvVehLeave),
                                   ),
                                   JoinState.rejected => Text(e.state.label, style: muted),
                                 },

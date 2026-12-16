@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/app_notice.dart';
 import 'confirm_parts.dart' show accentFill, confirmAccent;
@@ -31,6 +32,7 @@ class LocationShareButton extends ConsumerWidget {
       (r.status == RideStatus.accepted || r.status == RideStatus.arrived) && !r.id.startsWith('demo');
 
   Future<void> _tap(BuildContext context, WidgetRef ref, bool on) async {
+    final l = context.t;
     void say(String text) {
       if (context.mounted) unawaited(showAppNotice(id: 'notice.location-share', context: context, message: text));
     }
@@ -41,7 +43,7 @@ class LocationShareButton extends ConsumerWidget {
       if (on) return;
       if (!ref.read(showLocationToDriverProvider)) await ref.read(showLocationToDriverProvider.notifier).set(true);
       await ref.read(rideLocationOffProvider.notifier).turnOn(ride.id);
-      say('Your driver can see your location now.');
+      say(l.trackLocShareNowOn);
       return;
     }
     if (!on) return;
@@ -49,10 +51,10 @@ class LocationShareButton extends ConsumerWidget {
     if (scope == null || !context.mounted) return;
     if (scope == LocationOffScope.thisRide) {
       await ref.read(rideLocationOffProvider.notifier).turnOff(ride.id);
-      say('Your driver can no longer see your location on this ride.');
+      say(l.trackLocShareOffThisRide);
     } else {
       await ref.read(showLocationToDriverProvider.notifier).set(false);
-      say('Drivers can no longer see your location on any ride. Turn it back on here or in Settings.');
+      say(l.trackLocShareOffAllRides);
     }
   }
 
@@ -66,7 +68,7 @@ class LocationShareButton extends ConsumerWidget {
       child: Semantics(
         button: true,
         toggled: on,
-        label: on ? 'Location shared with your driver' : 'Location not shared with your driver',
+        label: on ? context.t.trackLocSharedSemantics : context.t.trackLocNotSharedSemantics,
         child: Container(
           key: ValueKey(on ? 'location-share-on' : 'location-share-off'),
           // The ring round it while the driver can see the passenger.
@@ -124,12 +126,12 @@ Future<LocationShareChoice?> showLocationShareSheet(BuildContext context, {requi
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Smoother pickups with location sharing',
+                  c.t.trackLocShareSheetTitle,
                   style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Your driver can see where you are waiting until the ride starts, while GET.ride is open.',
+                  c.t.trackLocShareSheetBody,
                   style: t.textTheme.bodyLarge?.copyWith(color: t.colorScheme.onSurfaceVariant),
                 ),
                 Align(
@@ -147,20 +149,20 @@ Future<LocationShareChoice?> showLocationShareSheet(BuildContext context, {requi
                       Navigator.pop(c);
                       GoRouter.maybeOf(context)?.push('/account/settings/show-location');
                     },
-                    child: const Text('Learn more'),
+                    child: Text(c.t.trackLearnMore),
                   ),
                 ),
                 const SizedBox(height: 12),
                 _SheetButton(
                   key: const ValueKey('location-share-keep'),
-                  label: on ? 'Keep sharing' : 'Share my location',
+                  label: on ? c.t.trackKeepSharing : c.t.trackShareMyLocation,
                   primary: true,
                   onPressed: () => Navigator.pop(c, LocationShareChoice.keep),
                 ),
                 const SizedBox(height: 10),
                 _SheetButton(
                   key: const ValueKey('location-share-turn-off'),
-                  label: on ? 'Turn off' : 'Not now',
+                  label: on ? c.t.trackTurnOff : c.t.trackNotNow,
                   onPressed: () => Navigator.pop(c, on ? LocationShareChoice.turnOff : null),
                 ),
               ],
@@ -184,20 +186,20 @@ Future<LocationOffScope?> showLocationOffScopeSheet(BuildContext context) => sho
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Turn off location sharing for this ride only?',
+            c.t.trackLocOffScopeTitle,
             style: Theme.of(c).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 20),
           _SheetButton(
             key: const ValueKey('location-off-this-ride'),
-            label: 'Only this ride',
+            label: c.t.trackOnlyThisRide,
             primary: true,
             onPressed: () => Navigator.pop(c, LocationOffScope.thisRide),
           ),
           const SizedBox(height: 10),
           _SheetButton(
             key: const ValueKey('location-off-all-rides'),
-            label: 'All rides',
+            label: c.t.trackAllRides,
             onPressed: () => Navigator.pop(c, LocationOffScope.allRides),
           ),
         ],

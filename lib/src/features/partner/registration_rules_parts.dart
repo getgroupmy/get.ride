@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/document_text.dart' show IdDocType;
 import '../../core/partner_onboarding.dart' show OnboardingStep;
 import '../../core/registration_rules.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/rule_chip.dart';
 
@@ -49,7 +50,7 @@ class SubmitRefusedDialog extends StatelessWidget {
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, spacing: 12, children: [
           Text(r.body, key: const ValueKey('submit-refused-body')),
-          const RuleChip(label: 'Not submitted', tone: RuleTone.bad, icon: Icons.block),
+          RuleChip(label: context.t.drvRegNotSubmitted, tone: RuleTone.bad, icon: Icons.block),
           Text(r.note, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
         ]),
       ),
@@ -64,7 +65,7 @@ class SubmitRefusedDialog extends StatelessWidget {
           key: const ValueKey('submit-refused-ok'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
           onPressed: () => Navigator.pop(context),
-          child: const Text('OK'),
+          child: Text(context.t.drvRegOk),
         ),
       ],
     );
@@ -113,7 +114,7 @@ class SubmitChecklist extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('Before you submit', style: t.textTheme.titleMedium),
+            Text(context.t.drvRegBeforeYouSubmit, style: t.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(lead, style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
             const SizedBox(height: 6),
@@ -129,9 +130,8 @@ class SubmitChecklist extends StatelessWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(Icons.info_outline, size: 18, color: t.colorScheme.primary),
               const SizedBox(width: 8),
-              const Expanded(
-                child: Text('"Needed" items stop the submission. "Later" items only pause that service until you '
-                    'add them.'),
+              Expanded(
+                child: Text(context.t.drvRegNeededLaterNote),
               ),
             ]),
           ]),
@@ -150,7 +150,7 @@ class SubmitChecklist extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                '${needed.length} needed before you can submit',
+                context.t.drvRegNeededBeforeSubmit('${needed.length}'),
                 style: t.textTheme.titleSmall?.copyWith(color: badFg),
               ),
             ),
@@ -161,18 +161,18 @@ class SubmitChecklist extends StatelessWidget {
           key: const ValueKey('checklist-fix'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
           onPressed: !enabled || needed.first.step == null ? null : () => onFix(needed.first.step!),
-          child: const Text('Fix the first one'),
+          child: Text(context.t.drvRegFixFirstOne),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
           key: const ValueKey('checklist-submit-anyway'),
           style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
           onPressed: enabled ? onSubmitAnyway : null,
-          child: const Text('Submit anyway'),
+          child: Text(context.t.drvRegSubmitAnyway),
         ),
         const SizedBox(height: 6),
         Text(
-          'Submit anyway sends it; the server answers with the reason.',
+          context.t.drvRegSubmitAnywayNote,
           textAlign: TextAlign.center,
           style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),

@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/ride_chat.dart' show rideVoiceNoteMax;
 import '../../core/ride_safety.dart';
+import '../../l10n/l10n.dart';
 import '../../data/ride_safety_repository.dart';
 import '../../data/voice_recorder.dart';
 import '../../providers.dart';
@@ -61,7 +62,7 @@ class TripSafetySection extends ConsumerWidget {
         unawaited(showAppNotice(
           id: 'notice.trip-report',
           context: context,
-          message: '${info.trip.driverLabel} is blocked.',
+          message: context.t.tripSafetyBlocked(info.trip.driverLabel),
           kind: NoticeKind.success,
         ));
       }
@@ -77,7 +78,7 @@ class TripSafetySection extends ConsumerWidget {
       await ref.read(rideSafetyRepositoryProvider).unblock(id);
       ref.invalidate(tripSafetyInfoProvider(requestId));
       ref.invalidate(blockedDriversProvider);
-      if (context.mounted) showInfo(context, '${info.trip.driverLabel} is unblocked.');
+      if (context.mounted) showInfo(context, context.t.tripSafetyUnblocked(info.trip.driverLabel));
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -99,7 +100,7 @@ class TripSafetySection extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
             child: Text(
-              'Something wrong?',
+              context.t.tripSafetySomethingWrong,
               style: t.textTheme.titleSmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
           ),
@@ -108,8 +109,13 @@ class TripSafetySection extends ConsumerWidget {
               key: const ValueKey('receipt-reported'),
               icon: Icons.flag,
               iconColor: t.colorScheme.primary,
-              label: 'Reported${report.number == null ? '' : ': ticket #${report.number}'}'
-                  '${report.category == null ? '' : ' (${report.category})'}',
+              label: () {
+                final reported = report.number == null
+                    ? context.t.tripSafetyReported
+                    : context.t.tripSafetyReportedTicket('${report.number}');
+                final category = report.category;
+                return category == null ? reported : context.t.tripSafetyReportedCategory(reported, category);
+              }(),
               onTap: () async => context.push('/account/support/${report.ticketId}'),
             )
           else if (info.canReport)
@@ -117,14 +123,14 @@ class TripSafetySection extends ConsumerWidget {
               key: const ValueKey('receipt-report'),
               icon: Icons.flag_outlined,
               iconColor: t.colorScheme.primary,
-              label: 'Report a problem with this trip',
+              label: context.t.tripSafetyReportProblem,
               onTap: () => _openReport(context, ref, info),
             ),
           _ActionRow(
             key: const ValueKey('receipt-block'),
             icon: Icons.block,
             iconColor: t.colorScheme.error,
-            label: info.blocked ? 'Unblock ${info.trip.driverLabel}' : 'Block this driver',
+            label: info.blocked ? context.t.tripSafetyUnblock(info.trip.driverLabel) : context.t.tripSafetyBlockDriver,
             onTap: () => info.blocked ? _unblock(context, ref, info) : _openBlock(context, ref, info),
           ),
         ],
@@ -192,14 +198,14 @@ class _CoverCardState extends State<CoverCard> {
                 key: const ValueKey('receipt-cover-claim'),
                 style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 40)),
                 onPressed: () => setState(() => _open = !_open),
-                child: Text(_open ? 'Hide claim details' : 'How to claim'),
+                child: Text(_open ? context.t.tripSafetyHideClaim : context.t.tripSafetyHowToClaim),
               ),
             ),
             if (_open) ...[
               Text(cover.claimLine, key: const ValueKey('receipt-cover-claim-text'), style: t.textTheme.bodyMedium),
               if (cover.termsUrl != null) ...[
                 const SizedBox(height: 4),
-                SelectableText('Terms: ${cover.termsUrl}', style: t.textTheme.bodySmall),
+                SelectableText(context.t.tripSafetyTerms('${cover.termsUrl}'), style: t.textTheme.bodySmall),
               ],
               const SizedBox(height: 4),
             ],
@@ -303,10 +309,10 @@ class _TripReportSheetState extends ConsumerState<TripReportSheet> with VoiceNot
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-        Text('What happened?', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+        Text(context.t.tripSafetyWhatHappened, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
         Text(
-          'The trip, route, fare and driver go with your report.',
+          context.t.tripSafetyReportIncludes,
           style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 12),
@@ -339,22 +345,22 @@ class _TripReportSheetState extends ConsumerState<TripReportSheet> with VoiceNot
           maxLength: 1000,
           minLines: 2,
           maxLines: 4,
-          decoration: const InputDecoration(hintText: 'Tell us more (optional)', border: OutlineInputBorder()),
+          decoration: InputDecoration(hintText: context.t.tripSafetyTellUsMore, border: const OutlineInputBorder()),
         ),
         Wrap(spacing: 8, runSpacing: 8, children: [
           OutlinedButton.icon(
             key: const ValueKey('report-photo'),
             onPressed: _sending ? null : _pickPhoto,
             icon: Icon(_photo == null ? Icons.add_a_photo_outlined : Icons.check_circle),
-            label: Text(_photo == null ? 'Photo' : 'Photo added'),
+            label: Text(_photo == null ? context.t.tripSafetyPhoto : context.t.tripSafetyPhotoAdded),
           ),
           OutlinedButton.icon(
             key: const ValueKey('report-voice'),
             onPressed: _sending ? null : (recording ? finishVoiceNote : startVoiceNote),
             icon: Icon(recording ? Icons.stop : (_voice == null ? Icons.mic_none : Icons.check_circle)),
             label: Text(recording
-                ? 'Stop ${recordElapsed.inSeconds} s of ${rideVoiceNoteMax.inSeconds} s'
-                : (_voice == null ? 'Voice note' : 'Voice note added')),
+                ? context.t.tripSafetyStopRecording('${recordElapsed.inSeconds}', '${rideVoiceNoteMax.inSeconds}')
+                : (_voice == null ? context.t.tripSafetyVoiceNote : context.t.tripSafetyVoiceNoteAdded)),
           ),
         ]),
         if (info.trip.driverId != null && !info.blocked)
@@ -362,7 +368,7 @@ class _TripReportSheetState extends ConsumerState<TripReportSheet> with VoiceNot
             key: const ValueKey('report-also-block'),
             contentPadding: EdgeInsets.zero,
             controlAffinity: ListTileControlAffinity.leading,
-            title: Text('Also block $driver'),
+            title: Text(context.t.tripSafetyAlsoBlock(driver)),
             value: _alsoBlock,
             onChanged: (v) => setState(() => _alsoBlock = v ?? false),
           ),
@@ -373,7 +379,7 @@ class _TripReportSheetState extends ConsumerState<TripReportSheet> with VoiceNot
           onPressed: picked == null || _sending ? null : _send,
           child: _sending
               ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Text('Send report'),
+              : Text(context.t.tripSafetySendReport),
         ),
       ]),
     );
@@ -391,7 +397,7 @@ class BlockDriverSheet extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-        Text('Block $driver?', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+        Text(context.t.tripSafetyBlockTitle(driver), style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         Text(blockSheetText(driver), style: t.textTheme.bodyMedium),
         const SizedBox(height: 16),
@@ -403,14 +409,14 @@ class BlockDriverSheet extends StatelessWidget {
             foregroundColor: t.colorScheme.onError,
           ),
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text('Block'),
+          child: Text(context.t.tripSafetyBlock),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
           key: const ValueKey('block-cancel'),
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(context.t.tripSafetyCancel),
         ),
       ]),
     );
@@ -437,7 +443,7 @@ class PassengerCoverCard extends ConsumerWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                cover == null ? 'Licensed drivers' : 'You are covered on your trips',
+                cover == null ? context.t.tripSafetyLicensedDrivers : context.t.tripSafetyCoveredTrips,
                 style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
               ),
             ),
@@ -451,7 +457,7 @@ class PassengerCoverCard extends ConsumerWidget {
           if (mine.showPermit) ...[
             if (cover != null) const SizedBox(height: 6),
             Text(
-              'Your driver\'s permit and its expiry are on each trip\'s receipt.',
+              context.t.tripSafetyPermitOnReceipt,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
           ],

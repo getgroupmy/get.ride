@@ -15,6 +15,7 @@ import '../../admin/screens/people/people_data.dart' show docPhotoPickerProvider
 import '../../core/document_text.dart'
     show IdDocType, IdRead, genderFromMrz, genderFromMyKad, nationalityCode, readIdText;
 import '../../core/rider_id_gate.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart' show showInfo, showError, showNotice;
 import '../../widgets/live_selfie.dart' show LiveSelfie, takeLiveSelfie;
@@ -63,7 +64,7 @@ Future<bool> ensureRiderIdVerified(BuildContext context, WidgetRef ref) async {
     if (!context.mounted) return false;
     final held = await offerHeldMykadReread(context, ref);
     if (held != null) return held;
-    if (context.mounted) await showIdUnderReview(context, 'book');
+    if (context.mounted) await showIdUnderReview(context, 'book', message: context.t.placesIdUnderReviewBook);
     return false;
   }
   if (!context.mounted) return false;
@@ -78,12 +79,14 @@ Future<bool> idCheckPending(WidgetRef ref) async {
 }
 
 /// The one thing to say while an ID waits for the team: wait, don't start
-/// the check again. [what] is what opens once it's approved ('book', 'drive').
-Future<void> showIdUnderReview(BuildContext context, String what) => showNotice(
+/// the check again. [what] is what opens once it's approved ('book', 'drive');
+/// [message], when given, is the whole message in the app's language instead.
+Future<void> showIdUnderReview(BuildContext context, String what, {String? message}) => showNotice(
       context,
-      title: 'Your ID is being reviewed',
-      message: "Our team is checking your ID. We'll let you know as soon as it's approved, "
-          'and then you can $what.',
+      title: context.t.placesIdUnderReviewTitle,
+      message: message ??
+          "Our team is checking your ID. We'll let you know as soon as it's approved, "
+              'and then you can $what.',
     );
 
 Future<bool> _runVerify(BuildContext context, WidgetRef ref, RiderIdGateRule rule) async {
@@ -98,8 +101,8 @@ Future<bool> _runVerify(BuildContext context, WidgetRef ref, RiderIdGateRule rul
     context,
     ref,
     rule,
-    verifiedMessage: 'Identity verified. You can book now.',
-    pendingMessage: 'Thanks — your ID is being reviewed. You can book once it is approved, usually shortly.',
+    verifiedMessage: context.t.placesIdVerifiedBook,
+    pendingMessage: context.t.placesIdPendingBook,
   );
   return result.verified;
 }
@@ -118,10 +121,12 @@ Future<({bool verified, bool submitted})> runIdVerification(
   WidgetRef ref,
   RiderIdGateRule rule, {
   String purpose = 'rider_gate',
-  String verifiedMessage = 'Identity verified. You can continue.',
-  String pendingMessage =
-      'Thanks — your ID is being reviewed. You can continue once it is approved, usually shortly.',
+  String? verifiedMessage,
+  String? pendingMessage,
 }) async {
+  // "Identity verified. You can continue." and its pending twin by default.
+  verifiedMessage ??= context.t.placesIdVerifiedContinue;
+  pendingMessage ??= context.t.placesIdPendingContinue;
   const none = (verified: false, submitted: false);
   // GET.eKYC is the primary ID validator wherever it is configured and on
   // (0439): its page takes the ID, the selfie and the head turns inside the
@@ -200,7 +205,7 @@ Future<({bool verified, bool submitted})> runIdVerification(
   if (!context.mounted) return none;
 
   if (result == null) {
-    showError(context, "We couldn't verify your ID. Please try again.");
+    showError(context, context.t.placesIdCouldNotVerify);
     return none;
   }
   if (result.verified) {
@@ -222,13 +227,13 @@ Future<({bool verified, bool pending})?> _withWorking(
     id: 'ride.id-verify-working',
     context: context,
     barrierDismissible: false,
-    builder: (_) => const PopScope(
+    builder: (c) => PopScope(
       canPop: false,
       child: AlertDialog(
         content: Row(children: [
-          SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)),
-          SizedBox(width: 16),
-          Expanded(child: Text('Checking your ID…')),
+          const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)),
+          const SizedBox(width: 16),
+          Expanded(child: Text(c.t.placesCheckingId)),
         ]),
       ),
     ),
@@ -253,39 +258,40 @@ class _IdVerifyIntro extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    final idWord = switch (rule.idType) {
-      'national' => 'National ID',
-      'passport' => 'Passport',
-      'licence' => 'driving licence',
-      _ => 'National ID, passport or driving licence',
+    final l = context.t;
+    final scanId = switch (rule.idType) {
+      'national' => l.placesScanNationalId,
+      'passport' => l.placesScanPassport,
+      'licence' => l.placesScanLicence,
+      _ => l.placesScanAnyId,
     };
     return AlertDialog(
       key: const ValueKey('rider-id-verify-intro'),
       icon: Icon(Icons.verified_user_outlined, color: t.colorScheme.primary),
-      title: const Text('Verify your ID to book'),
+      title: Text(l.placesVerifyIdToBook),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('We need to confirm who you are before this booking. It takes a minute, once.',
+          Text(l.placesVerifyIdWhy,
               textAlign: TextAlign.center, style: t.textTheme.bodyMedium),
           const SizedBox(height: 12),
-          _line(context, Icons.badge_outlined, 'Scan your $idWord'),
-          _line(context, Icons.face_retouching_natural_outlined, 'Take a quick selfie, matched to your ID'),
+          _line(context, Icons.badge_outlined, scanId),
+          _line(context, Icons.face_retouching_natural_outlined, l.placesTakeSelfie),
           if (!rule.allowPhoto)
             Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: Text('Capture both live with the camera.',
+              child: Text(l.placesCaptureLive,
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
             ),
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Not now')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.placesNotNow)),
         FilledButton(
           key: const ValueKey('rider-id-verify-start'),
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Verify'),
+          child: Text(l.placesVerify),
         ),
       ],
     );

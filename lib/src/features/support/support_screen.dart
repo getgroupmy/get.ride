@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -47,8 +48,8 @@ class HelpAssistantCard extends StatelessWidget {
           child: ListTile(
             key: const ValueKey('support-help-assistant'),
             leading: const Icon(Icons.live_help_outlined),
-            title: const Text('Help assistant'),
-            subtitle: const Text('Get an answer straight away'),
+            title: Text(context.t.supportHelpAssistant),
+            subtitle: Text(context.t.supportHelpAssistantSub),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/account/help'),
           ),
@@ -77,7 +78,7 @@ class SupportScreen extends ConsumerWidget {
   Future<void> _open(BuildContext context, WidgetRef ref) async {
     // The store review account (0333): a demo agent answers on the phone.
     if (ref.read(storeReviewProvider)) {
-      return openDemoChat(context, peer: DemoPeer.support, name: 'GET.ride support');
+      return openDemoChat(context, peer: DemoPeer.support, name: context.t.supportGetRideSupport);
     }
     try {
       final ticket = await ref.read(accountRepositoryProvider).currentTicket();
@@ -90,11 +91,11 @@ class SupportScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Help & support')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(context.t.supportTitle)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _open(context, ref),
         icon: const Icon(Icons.chat_bubble_outline),
-        label: const Text('Chat with us'),
+        label: Text(context.t.supportChatWithUs),
       ),
       body: Column(children: [
         const HelpAssistantCard(),
@@ -106,10 +107,10 @@ class SupportScreen extends ConsumerWidget {
               final now = ref.read(supportClockProvider)();
               final tickets = all.where((t) => supportTicketListed(t, now)).toList();
               return tickets.isEmpty
-                ? const EmptyState(
+                ? EmptyState(
                     icon: Icons.support_agent,
-                    title: 'How can we help?',
-                    message: 'Start a chat and our support team will reply here.',
+                    title: context.t.supportEmptyTitle,
+                    message: context.t.supportEmptyBody,
                   )
                 : ListView(children: [
                     ResponsiveCenter(
@@ -124,7 +125,7 @@ class SupportScreen extends ConsumerWidget {
                                 child: const Icon(Icons.forum_outlined),
                               ),
                               title: Text(supportTicketTitle(tk)),
-                              subtitle: Text(tk.lastMessage ?? 'No messages yet',
+                              subtitle: Text(tk.lastMessage ?? context.t.supportNoMessages,
                                   maxLines: 1, overflow: TextOverflow.ellipsis),
                               trailing: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,

@@ -111,6 +111,7 @@ import 'request_filters_sheet.dart';
 import '../../core/ride_safety.dart' show applyRequestFilters, requestQueueOrder;
 import '../../data/ride_safety_repository.dart' show effectiveRequestFiltersProvider;
 import 'airport_queue_card.dart';
+import '../../l10n/l10n.dart';
 
 final openRequestsProvider = StreamProvider.autoDispose<List<RideRequest>>(
   (ref) => ref.watch(rideRepositoryProvider).watchOpen(),
@@ -612,7 +613,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     // one that could not be answered, instead of a switch that spins on.
     if (v && await ref.read(deviceBlockedProvider.future).timeout(goOnlineCheckTimeout, onTimeout: () => false)) {
       const why = '$serviceNotAvailable. This device cannot go online.';
-      if (mounted) showInfo(context, why);
+      if (mounted) showInfo(context, context.t.drvHomeDeviceCannotGoOnline);
       return why;
     }
     if (v) {
@@ -710,18 +711,19 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('docs-blocked'),
-        title: const Text('Update required documents'),
+        title: Text(ctx.t.drvHomeUpdateRequiredDocuments),
         content: Text(
-          'Before you can ${teksi ? 'start the meter' : 'go online'}, please update the following:\n\n'
-          '${summarizeDocIssues(blocking)}',
+          teksi
+              ? ctx.t.drvHomeDocsBeforeMeter(summarizeDocIssues(blocking))
+              : ctx.t.drvHomeDocsBeforeOnline(summarizeDocIssues(blocking)),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Not now')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ctx.t.drvHomeNotNow)),
           FilledButton(
             key: const ValueKey('docs-update'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Update documents'),
+            child: Text(ctx.t.drvHomeUpdateDocuments),
           ),
         ],
       ),
@@ -760,24 +762,21 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('vehicle-docs-expired'),
-        title: const Text('Update expired document'),
-        content: Text(
-          'This vehicle is not approved while a document is expired, so it can\'t go online. '
-          'Upload the renewed document and it is approved again once checked.\n\n$list',
-        ),
+        title: Text(ctx.t.drvHomeUpdateExpiredDocument),
+        content: Text(ctx.t.drvHomeExpiredDocBody(list)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Not now')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ctx.t.drvHomeNotNow)),
           if (another)
             TextButton(
               key: const ValueKey('vehicle-docs-expired-other'),
               onPressed: () => Navigator.pop(ctx, 'other'),
-              child: const Text('Use another vehicle'),
+              child: Text(ctx.t.drvHomeUseAnotherVehicle),
             ),
           FilledButton(
             key: const ValueKey('vehicle-docs-expired-update'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(ctx, 'update'),
-            child: const Text('Update document'),
+            child: Text(ctx.t.drvHomeUpdateDocument),
           ),
         ],
       ),
@@ -808,13 +807,13 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('type-rules-blocked'),
-        title: Text(teksi ? 'Street hail not available here' : 'Not available here'),
-        content: Text(why ?? 'Your Partner Service type is not offered here.'),
+        title: Text(teksi ? ctx.t.drvHomeStreetHailNotHere : ctx.t.drvHomeNotAvailableHere),
+        content: Text(why ?? ctx.t.drvHomeTypeNotOfferedHere),
         actions: [
           FilledButton(
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('OK'),
+            child: Text(ctx.t.drvHomeOk),
           ),
         ],
       ),
@@ -842,14 +841,14 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('vehicle-permit-blocked'),
-        title: const Text("You can't go online yet"),
+        title: Text(ctx.t.drvHomeCantGoOnlineYet),
         content: Text(why),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('OK')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ctx.t.drvHomeOk)),
           FilledButton(
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('My permit'),
+            child: Text(ctx.t.drvHomeMyPermit),
           ),
         ],
       ),
@@ -878,27 +877,26 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     if (waiting.isEmpty || !mounted) return true;
     _docsAskedFor.add(car.id);
     final lines = [
-      for (final e in waiting.entries) '${e.value.join(' and ')} needs ${e.key} for this vehicle.',
+      for (final e in waiting.entries) context.t.drvHomeServiceNeedsDoc(e.value.join(context.t.drvHomeListAnd), e.key),
     ];
     final upload = await showAppDialog<bool>(
       id: 'partner.service-document-needed',
       context: context,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('service-document-needed'),
-        title: const Text('A document is needed'),
-        content: Text('${lines.join('\n')}\n\nUntil it is uploaded and approved, that service stays off. '
-            'You can go online now for your other services.'),
+        title: Text(ctx.t.drvHomeADocumentIsNeeded),
+        content: Text(ctx.t.drvHomeServiceDocBody(lines.join('\n'))),
         actions: [
           TextButton(
             key: const ValueKey('service-document-later'),
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Go online without it'),
+            child: Text(ctx.t.drvHomeGoOnlineWithoutIt),
           ),
           FilledButton(
             key: const ValueKey('service-document-upload'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Upload now'),
+            child: Text(ctx.t.drvHomeUploadNow),
           ),
         ],
       ),
@@ -977,7 +975,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     if (mine != null) return [mine.title, mine.plate];
     final entries = ref.watch(partnerTypeEntriesProvider).value;
     final needed = entries == null || modesNeedVehicle(parseStringList(p.raw['partner_types']), entries);
-    return [needed ? 'No vehicle chosen' : 'No vehicle needed'];
+    return [needed ? context.t.drvHomeNoVehicleChosen : context.t.drvHomeNoVehicleNeeded];
   }
 
   /// Street hail (the meter) is not offered for the driver's types where
@@ -1044,7 +1042,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
           return false;
         }
         ref.invalidate(assignableVehiclesProvider);
-        if (mounted) showInfo(context, 'Driving ${only.plate.isEmpty ? only.title : only.plate}');
+        if (mounted) showInfo(context, context.t.drvHomeDrivingVehicle(only.plate.isEmpty ? only.title : only.plate));
         return true;
       case VehicleGateKind.choose:
       case VehicleGateKind.finish:
@@ -1053,30 +1051,30 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
         break;
     }
     final unfinished = gate.kind == VehicleGateKind.finish ? gate.vehicle : null;
-    final start = action ?? (teksi ? 'start the meter' : 'go online');
+    if (!mounted) return false;
+    final l = context.t;
+    final start = action ?? (teksi ? l.drvHomeActionStartMeter : l.drvHomeActionGoOnline);
     final String title;
     final String message;
     final String button;
     switch (gate.kind) {
       case VehicleGateKind.finish:
-        final name = unfinished!.plate.isEmpty ? 'Your vehicle' : unfinished.plate;
-        title = 'Finish your vehicle';
-        message = "$name isn't set up yet: ${firstVehicleStep(unfinished.vehicle).label} is still missing. "
-            'Finish it before you can $start.';
-        button = 'Finish vehicle';
+        final name = unfinished!.plate.isEmpty ? l.drvHomeYourVehicle : unfinished.plate;
+        title = l.drvHomeFinishYourVehicle;
+        message = l.drvHomeFinishVehicleBody(name, firstVehicleStep(unfinished.vehicle).label, start);
+        button = l.drvHomeFinishVehicle;
       case VehicleGateKind.waiting:
-        title = 'No vehicle ready to drive';
-        message = 'You need a vehicle before you can $start, and none of yours can be driven yet.\n\n'
-            '${vehicleGateWaitingLines(vehicles)}';
-        button = 'My vehicles';
+        title = l.drvHomeNoVehicleReady;
+        message = l.drvHomeNoVehicleReadyBody(start, vehicleGateWaitingLines(vehicles));
+        button = l.drvHomeMyVehicles;
       case VehicleGateKind.add:
-        title = 'Choose a vehicle';
-        message = 'You need a vehicle before you can $start. Add the vehicle you drive.';
-        button = 'Add a vehicle';
+        title = l.drvHomeChooseAVehicle;
+        message = l.drvHomeNeedVehicleAdd(start);
+        button = l.drvHomeAddAVehicle;
       default:
-        title = 'Choose a vehicle';
-        message = 'You need a vehicle before you can $start. Pick the one you are driving.';
-        button = 'Choose vehicle';
+        title = l.drvHomeChooseAVehicle;
+        message = l.drvHomeNeedVehiclePick(start);
+        button = l.drvHomeChooseVehicle;
     }
     if (!mounted) return false;
     final choose = await showAppDialog<bool>(id: 'partner.vehicle-ready',
@@ -1086,7 +1084,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
         title: Text(title),
         content: Text(message),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not now')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.drvHomeNotNow)),
           FilledButton(
             key: const ValueKey('vehicle-required-go'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
@@ -1145,7 +1143,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     ref.invalidate(assignableVehiclesProvider);
     final needed = await _vehicleNeeded(partner, teksi: false);
     if (needed == null || !mounted) return mounted;
-    return _askForVehicle(needed, teksi: false, action: accepting ? 'accept a request' : 'send an offer');
+    return _askForVehicle(needed, teksi: false, action: accepting ? context.t.drvHomeActionAcceptRequest : context.t.drvHomeActionSendOffer);
   }
 
   /// The server refused an offer for want of a vehicle (0300): say why,
@@ -1156,15 +1154,15 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       builder: (c) => AlertDialog(
         key: const ValueKey('vehicle-first'),
         icon: const Icon(Icons.directions_car_outlined),
-        title: const Text('Choose a vehicle first'),
+        title: Text(c.t.drvHomeChooseVehicleFirst),
         content: Text(reason),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('OK')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.drvHomeOk)),
           FilledButton(
             key: const ValueKey('vehicle-first-choose'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Choose vehicle'),
+            child: Text(c.t.drvHomeChooseVehicle),
           ),
         ],
       ),
@@ -1179,7 +1177,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       return;
     }
     if (!mounted) return;
-    await _askForVehicle(vehicles, teksi: false, action: 'send an offer');
+    await _askForVehicle(vehicles, teksi: false, action: context.t.drvHomeActionSendOffer);
   }
 
   /// Accept: an offer at the rider's own fare. The rider still says yes,
@@ -1236,7 +1234,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
           unawaited(showAppNotice(
             id: 'notice.premium',
             context: context,
-            title: 'Premium needs more',
+            title: context.t.drvHomePremiumNeedsMore,
             message: premium,
             key: const ValueKey('premium-refused'),
           ));
@@ -1254,7 +1252,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     if (!mounted) return;
     final me = ref.read(currentUserIdProvider);
     if (sent == null) {
-      showInfo(context, accepting ? 'Another driver already took this request.' : 'This request is no longer open.');
+      showInfo(context, accepting ? context.t.drvHomeAnotherDriverTookRequest : context.t.drvHomeRequestNoLongerOpen);
       return;
     }
     if (me == null) return;
@@ -1305,7 +1303,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
   }
 
   Future<void> _addDestination() async {
-    final pick = await showPlaceSearch(context, title: 'Your destination', near: _me);
+    final pick = await showPlaceSearch(context, title: context.t.drvHomeYourDestination, near: _me);
     final place = pick?.place;
     if (place != null) await ref.read(destinationModeProvider.notifier).setPlace(place);
   }
@@ -1329,9 +1327,9 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const ListTile(
-                  title: Text('Your destinations'),
-                  subtitle: Text("Save up to $maxSavedDestinations. Requests heading to the one you pick come first."),
+                ListTile(
+                  title: Text(context.t.drvHomeYourDestinations),
+                  subtitle: Text(context.t.drvHomeSaveUpTo('$maxSavedDestinations')),
                 ),
                 for (final (i, p) in d.saved.indexed)
                   ListTile(
@@ -1344,7 +1342,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                     onTap: () => notifier.select(p),
                     trailing: BusyIconButton(
                       key: ValueKey('destination-remove-$i'),
-                      tooltip: 'Remove',
+                      tooltip: context.t.drvHomeRemove,
                       icon: const Icon(Icons.delete_outline),
                       onPressed: () => notifier.remove(p),
                     ),
@@ -1355,7 +1353,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                     child: OutlinedButton.icon(
                       key: const ValueKey('destination-add'),
                       icon: const Icon(Icons.add_location_alt_outlined),
-                      label: const Text('Add destination'),
+                      label: Text(context.t.drvHomeAddDestination),
                       onPressed: () => Navigator.pop(sheet, true),
                     ),
                   ),
@@ -1371,17 +1369,18 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
   Widget _destinationTile() {
     final d = ref.watch(destinationModeProvider);
     final place = d.place;
+    final l = context.t;
     return BusyListTile(
       key: const ValueKey('queue-destination'),
       leading: const Icon(Icons.flag_outlined),
-      title: Text(place == null ? 'Destination mode' : 'Heading to ${place.name}'),
+      title: Text(place == null ? l.drvHomeDestinationMode : l.drvHomeHeadingToDestination(place.name)),
       subtitle: Text(place == null
           ? (d.saved.isEmpty
-              ? 'Set where you are heading to see trips that way first'
-              : '${d.saved.length} saved. Tap to pick where you are heading')
+              ? l.drvHomeSetWhereHeading
+              : l.drvHomeSavedTapToPick('${d.saved.length}'))
           : d.on
-              ? 'Trips toward it come first; auto-accept takes only those'
-              : 'Off. Tap to change the destination'),
+              ? l.drvHomeTripsTowardFirst
+              : l.drvHomeOffTapToChange),
       onTap: _chooseDestination,
       trailing: BusySwitch(
         key: const ValueKey('queue-destination-switch'),
@@ -1438,10 +1437,9 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                 if (p == null) {
                   return EmptyState(
                     icon: Icons.badge_outlined,
-                    title: 'Become a GET.ride partner',
-                    message: 'Earn by driving with GET.ride. Add your details and documents, and you can take jobs '
-                        'here once an admin approves your account.',
-                    action: FilledButton(onPressed: getStarted, child: const Text('Get started')),
+                    title: context.t.drvHomeBecomePartner,
+                    message: context.t.drvHomeBecomePartnerBody,
+                    action: FilledButton(onPressed: getStarted, child: Text(context.t.drvHomeGetStarted)),
                   );
                 }
                 if (!partnerCanDrive(p)) {
@@ -1472,8 +1470,8 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                 final notHereCard = EmptyState(
                   key: const ValueKey('partner-type-not-here'),
                   icon: Icons.location_off_outlined,
-                  title: 'No jobs for your Partner Service type here',
-                  message: here?.reason ?? 'Your Partner Service type is not offered in this area.',
+                  title: context.t.drvHomeNoJobsForType,
+                  message: here?.reason ?? context.t.drvHomeTypeNotOfferedArea,
                 );
                 final pins = showRequests ? _pinned(ref.watch(openRequestsProvider).value ?? const []) : const <RideRequest>[];
                 final map = ListenableBuilder(
@@ -1497,7 +1495,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                         value: _online,
                         onChanged: _toggle,
                         secondary: Icon(_online ? Icons.wifi_tethering : Icons.wifi_tethering_off),
-                        title: Text(_online ? (_backOnline ? "You're back online" : 'You are online') : 'You are offline'),
+                        title: Text(_online ? (_backOnline ? context.t.drvHomeBackOnline : context.t.drvHomeYouAreOnline) : context.t.drvHomeYouAreOffline),
                         // One line: on a phone on its side the card must fit
                         // the sheet's lowest height.
                         subtitle: Text(
@@ -1552,20 +1550,20 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                             value: _autoAccept,
                             onChanged: _setAutoAccept,
                             secondary: const Icon(Icons.flash_auto),
-                            title: const Text('Auto-accept'),
+                            title: Text(context.t.drvHomeAutoAccept),
                             subtitle: Text(_autoAccept
-                                ? 'Accepting new requests automatically, nearest first'
-                                : 'Manually review each request'),
+                                ? context.t.drvHomeAutoAcceptOn
+                                : context.t.drvHomeAutoAcceptOff),
                           ),
                           SwitchListTile(
                             key: const ValueKey('queue-allow-offer'),
                             value: _allowOfferMe,
                             onChanged: (v) => setState(() => _allowOfferMe = v),
                             secondary: const Icon(Icons.gavel),
-                            title: const Text('Allow OfferMe requests'),
+                            title: Text(context.t.drvHomeAllowOfferMe),
                             subtitle: Text(_allowOfferMe
-                                ? 'You can offer your own price where the rider allows it'
-                                : 'Take requests at the rider\'s price only'),
+                                ? context.t.drvHomeOfferMeOn
+                                : context.t.drvHomeOfferMeOff),
                           ),
                           _destinationTile(),
                           RequestFiltersTile(
@@ -1581,7 +1579,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                     // with the real ones ([_floatingRequests]).
                     if (wide && _demoOn) DemoJobFeed(key: const ValueKey('demo-job-feed'), onShowing: _onDemo),
                   ];
-                const offline = EmptyState(icon: Icons.local_taxi_outlined, title: 'Go online to receive ride requests');
+                final offline = EmptyState(icon: Icons.local_taxi_outlined, title: context.t.drvHomeGoOnlineToReceive);
                 if (wide) {
                   // Tall enough, the settings stand over the queue, which
                   // takes the rest; short (a phone on its side, 915 × 412),
@@ -1665,7 +1663,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                   ..._shortcutButtons(),
                   _floatingButton(
                     key: const ValueKey('partner-menu-button'),
-                    tooltip: 'Menu',
+                    tooltip: context.t.drvHomeMenu,
                     icon: Icons.menu,
                     onPressed: () => showPartnerMenu(context),
                   ),
@@ -1687,7 +1685,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                 child: FloatingActionButton.small(
                   key: const ValueKey('partner-menu-button'),
                   heroTag: 'partner-menu',
-                  tooltip: 'Menu',
+                  tooltip: context.t.drvHomeMenu,
                   onPressed: () {
                     // The side menu on phones; a sheet where there is none.
                     final menu = SideMenuHost.of(context);
@@ -1794,7 +1792,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
   /// A myGiG shortcut greyed out while the driver has no active vehicle; a
   /// tap then asks for one ([ensureMygigVehicle]) before [then] runs.
   Widget _mygigShortcut(bool locked, Widget button) => locked
-      ? Opacity(opacity: 0.4, child: Semantics(hint: 'Needs an active vehicle', child: button))
+      ? Opacity(opacity: 0.4, child: Semantics(hint: context.t.drvHomeNeedsActiveVehicle, child: button))
       : button;
 
   BusyAction _afterVehicle(BusyAction then) => () async {
@@ -1819,7 +1817,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     return [
       if (partner.value != null && hasTeksiPartnerType(partner.value!.raw['partner_types']))
         _floatingButton(
-          tooltip: 'Driver permit',
+          tooltip: context.t.drvHomeDriverPermit,
           icon: Icons.badge_outlined,
           onPressed: wrap(() => context.push('/drive/permit')),
         ),
@@ -1841,7 +1839,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       if (canDrive && gig != null && mygigButtonShows(gig) && mygigHotspotsOn(gig.settings.raw))
         _mygigShortcut(noVehicle, _floatingButton(
           key: const ValueKey('partner-mygig-hotspots'),
-          tooltip: 'myGiG hotspots',
+          tooltip: context.t.drvHomeMygigHotspots,
           icon: Icons.local_fire_department,
           onPressed: wrap(_afterVehicle(() => context.push(mygigHotspotsPath))),
         )),
@@ -1849,7 +1847,9 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       if (canDrive && gig != null && (mygigButtonShows(gig) || gig.scheduledCount > 0))
         _mygigShortcut(noVehicle, BusyFab(
           key: const ValueKey('partner-mygig-scheduled'),
-          tooltip: gig.scheduledCount == 0 ? 'Scheduled myGiG' : 'Scheduled myGiG: ${gig.scheduledCount}',
+          tooltip: gig.scheduledCount == 0
+              ? context.t.drvHomeScheduledMygig
+              : context.t.drvHomeScheduledMygigCount('${gig.scheduledCount}'),
           onPressed: wrap(_afterVehicle(() => context.push(mygigScheduledPath))),
           child: Badge(
             isLabelVisible: gig.scheduledCount > 0,
@@ -1859,13 +1859,13 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
         )),
       if (canDrive && (ref.watch(scheduledRidesConfigProvider).value?.enabled ?? false))
         _floatingButton(
-          tooltip: 'Scheduled rides',
+          tooltip: context.t.drvHomeScheduledRides,
           icon: Icons.event_outlined,
           onPressed: wrap(() => context.push('/drive/scheduled')),
         ),
       if (canDrive)
         _floatingButton(
-          tooltip: 'My vehicles',
+          tooltip: context.t.drvHomeMyVehicles,
           icon: Icons.directions_car_outlined,
           onPressed: wrap(() => context.push('/drive/vehicles')),
         ),
@@ -2035,17 +2035,17 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                   elevation: 4,
                   borderRadius: BorderRadius.circular(24),
                   color: t.colorScheme.surface,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.radar, size: 18),
-                      SizedBox(width: 8),
+                      const Icon(Icons.radar, size: 18),
+                      const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          'Waiting for requests…',
+                          context.t.drvHomeWaitingForRequests,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontWeight: FontWeight.w600),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
                     ]),
@@ -2072,8 +2072,12 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
           if (demoShown || list.any((r) => r.id == _alertId)) return const SizedBox.shrink();
           return Column(children: [
             HiddenExtrasLine(feed: [for (final r in list) r.id].join(',')),
-            const Expanded(
-              child: EmptyState(icon: Icons.radar, title: 'Waiting for requests…', message: 'New requests appear here instantly.'),
+            Expanded(
+              child: EmptyState(
+                icon: Icons.radar,
+                title: context.t.drvHomeWaitingForRequests,
+                message: context.t.drvHomeNewRequestsAppear,
+              ),
             ),
           ]);
         }
@@ -2097,6 +2101,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
     final t = Theme.of(context);
     final destinationOn = _destinationOn;
     final focused = r.id == _focusId;
+    final l = context.t;
     return Card(
       key: ValueKey('queue-${r.id}'),
       clipBehavior: Clip.antiAlias,
@@ -2119,12 +2124,12 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
               MyRideStar(key: ValueKey('my-ride-star-${r.id}')),
               const SizedBox(width: 6),
             ],
-            Expanded(child: Text(r.service ?? 'Ride', style: t.textTheme.titleMedium)),
+            Expanded(child: Text(r.service ?? l.drvHomeRide, style: t.textTheme.titleMedium)),
             // A GET.Plus member's request (0316): shown first; the full fare
             // is still the driver's.
             if (r.plusPriority) ...[
               Tooltip(
-                message: 'GET.Plus member: you\'re paid the full fare',
+                message: l.drvHomePlusMemberFullFare,
                 child: Icon(Icons.workspace_premium, key: ValueKey('plus-request-${r.id}'), size: 20,
                     color: t.colorScheme.tertiary),
               ),
@@ -2151,7 +2156,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
               child: Row(children: [
                 Icon(Icons.flag, size: 16, color: t.colorScheme.primary),
                 const SizedBox(width: 6),
-                Text('Toward your destination',
+                Text(l.drvHomeTowardDestination,
                     key: ValueKey('toward-${r.id}'),
                     style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.primary)),
               ]),
@@ -2163,10 +2168,10 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
             builder: (_, _, _) {
               final away = _distanceTo(r);
               return Text([
-                if (away != null) '${formatDistance(away)} away',
-                '${formatDistance(r.distanceKm)} trip',
+                if (away != null) l.drvHomeDistanceAway(formatDistance(away)),
+                l.drvHomeDistanceTrip(formatDistance(r.distanceKm)),
                 r.paymentMode,
-                '${r.passengers} pax',
+                l.drvHomePax('${r.passengers}'),
                 // Checked against the card it is on, not the page.
               ].join(' · '), style: t.textTheme.bodySmall?.copyWith(
                 color: mutedTextColor(t, background: t.cardTheme.color ?? t.colorScheme.surfaceContainerLow),
@@ -2191,7 +2196,9 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '${r.stops.length} stop${r.stops.length == 1 ? '' : 's'} on the way',
+                  r.stops.length == 1
+                      ? l.drvHomeStopOnTheWay('${r.stops.length}')
+                      : l.drvHomeStopsOnTheWay('${r.stops.length}'),
                   style: t.textTheme.bodySmall,
                 ),
               ),
@@ -2219,7 +2226,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
           if (r.offeredFare != null && r.partnerId != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('A driver has offered ${r.fareText(r.offeredFare)}',
+              child: Text(l.drvHomeDriverHasOffered(r.fareText(r.offeredFare)),
                   style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.primary)),
             ),
           const SizedBox(height: 8),
@@ -2229,7 +2236,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                 child: BusyButton.outlined(
                   key: ValueKey('offer-${r.id}'),
                   onPressed: _accepting != null ? null : () => _offer(r, partner),
-                  child: const Text('Offer price'),
+                  child: Text(l.drvHomeOfferPrice),
                 ),
               ),
               const SizedBox(width: 8),
@@ -2254,6 +2261,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
   Widget _alertCard(RideRequest r, Partner partner) {
     final t = Theme.of(context);
     Duration shown() => _alertNow.difference(_alertAt ?? _alertNow);
+    final l = context.t;
     return Card(
       key: const ValueKey('request-alert'),
       color: t.colorScheme.primaryContainer,
@@ -2270,14 +2278,14 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
             ],
             Expanded(
               child: Text(
-                _raisedFrom.containsKey(r.id) ? 'Fare raised' : 'New request',
+                _raisedFrom.containsKey(r.id) ? l.drvHomeFareRaised : l.drvHomeNewRequest,
                 key: const ValueKey('request-alert-title'),
                 style: t.textTheme.titleMedium,
               ),
             ),
             ValueListenableBuilder(
               valueListenable: _alertClock,
-              builder: (_, _, _) => Text('${requestAlertSecondsLeft(shown())} s', style: t.textTheme.labelLarge),
+              builder: (_, _, _) => Text(l.drvHomeSecondsSpaced('${requestAlertSecondsLeft(shown())}'), style: t.textTheme.labelLarge),
             ),
           ]),
           const SizedBox(height: 6),
@@ -2295,8 +2303,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                'The passenger raised the fare from ${r.fareText(was)} '
-                'to ${r.fareText(r.effectiveFare)}.',
+                l.drvHomePassengerRaisedFare(r.fareText(was), r.fareText(r.effectiveFare)),
                 key: const ValueKey('request-alert-raised'),
                 style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
@@ -2307,7 +2314,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
               child: Row(children: [
                 Icon(Icons.flag, size: 16, color: t.colorScheme.primary),
                 const SizedBox(width: 6),
-                Text('Toward your destination',
+                Text(l.drvHomeTowardDestination,
                     key: ValueKey('toward-${r.id}'),
                     style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.primary)),
               ]),
@@ -2327,7 +2334,7 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                       Padding(
                         padding: const EdgeInsets.only(left: 4),
                         child: Tooltip(
-                          message: 'Booked for someone else',
+                          message: l.drvHomeBookedForSomeoneElse,
                           child: Icon(Icons.group_outlined, key: ValueKey('for-others-${r.id}'), size: 16),
                         ),
                       ),
@@ -2343,9 +2350,9 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
                             RiderRatingSettings.standard))
                           '★ ${r.riderRating!.toStringAsFixed(1)}',
                         // The rider's trips (0269).
-                        if (r.riderTrips case final n?) '$n ${n == 1 ? 'trip' : 'trips'}',
-                        if (away != null) '${formatDistance(away)} away',
-                        if (away != null) '~${pickupMinutes(away)} min',
+                        if (r.riderTrips case final n?) n == 1 ? l.drvHomeRiderTripCount('$n') : l.drvHomeRiderTripsCount('$n'),
+                        if (away != null) l.drvHomeDistanceAway(formatDistance(away)),
+                        if (away != null) l.drvHomeAboutMinutes('${pickupMinutes(away)}'),
                       ].join(' · '),
                       style: t.textTheme.bodySmall,
                     );
@@ -2384,8 +2391,8 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
             title: Text(r.dropLabel, maxLines: 2, overflow: TextOverflow.ellipsis),
             subtitle: Text(
               [
-                '${formatDistance(r.distanceKm)} trip',
-                if (r.durationMin != null) '${r.durationMin} min',
+                l.drvHomeDistanceTrip(formatDistance(r.distanceKm)),
+                if (r.durationMin != null) l.drvHomeMinutesShort('${r.durationMin}'),
               ].join(' · '),
             ),
           ),
@@ -2398,9 +2405,11 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
           // as an unchecked checkbox on the web).
           Wrap(spacing: 6, runSpacing: 6, children: [
             _InfoPill(r.paymentMode),
-            _InfoPill('${r.passengers} pax'),
-            if ((r.luggage ?? 0) > 0) _InfoPill('${r.luggage} ${r.luggage == 1 ? 'bag' : 'bags'}'),
-            if (r.stops.isNotEmpty) _InfoPill('${r.stops.length} stop${r.stops.length == 1 ? '' : 's'}'),
+            _InfoPill(l.drvHomePax('${r.passengers}')),
+            if ((r.luggage ?? 0) > 0)
+              _InfoPill(r.luggage == 1 ? l.drvHomeBagOne('${r.luggage}') : l.drvHomeBags('${r.luggage}')),
+            if (r.stops.isNotEmpty)
+              _InfoPill(r.stops.length == 1 ? l.drvHomeStopOne('${r.stops.length}') : l.drvHomeStops('${r.stops.length}')),
           ]),
           if (r.note != null) Padding(
             padding: const EdgeInsets.only(top: 6),
@@ -2447,10 +2456,11 @@ class _InfoPill extends StatelessWidget {
 
 /// The Accept button's words: the fare when the ride has one, else how it is
 /// charged (a counter or call-centre order on the meter has no fare yet).
+/// In the language on screen ([appText]).
 String acceptLabel(RideRequest r) {
   final f = r.effectiveFare;
-  if (f != null) return 'Accept ${r.fareText(f)}';
-  return '${r.raw['fare_mode']}' == 'meter' ? 'Accept · by meter' : 'Accept';
+  if (f != null) return appText.drvHomeAcceptFare(r.fareText(f));
+  return '${r.raw['fare_mode']}' == 'meter' ? appText.drvHomeAcceptByMeter : appText.drvHomeAccept;
 }
 
 /// The Drive screen's own buttons, for support's requests (0286): the switch

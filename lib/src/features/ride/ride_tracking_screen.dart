@@ -28,6 +28,7 @@ import '../../core/airport_queue.dart' show airportNoDriverMessage, airportNoDri
 import '../../core/fare_coins.dart';
 import '../../core/fare_offer.dart' show fareOfferStep;
 import '../../core/format.dart';
+import '../../l10n/l10n.dart';
 import '../../core/auth_utils.dart' show capitaliseName;
 import '../../core/payment_types.dart' show paymentModeLabel;
 import '../../core/ride_bidding.dart';
@@ -211,13 +212,13 @@ class RideTrackingScreen extends ConsumerWidget {
     final ride = ref.watch(rideStreamProvider(requestId).select(SteadyRide.new)).value;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Your ride'),
+        title: Text(context.t.trackYourRide),
         leading: BackButton(onPressed: () => context.canPop() ? context.pop() : context.go('/')),
         actions: [
           if ((ride.value?.status.isOngoing ?? false) && !isDemoRideId(requestId))
             BusyIconButton(
               key: const ValueKey('share-ride'),
-              tooltip: 'Share ride',
+              tooltip: context.t.trackShareRide,
               icon: const Icon(Icons.share_outlined),
               onPressed: () => shareRide(context, ref, ride.value!),
             ),
@@ -450,7 +451,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
     _cancelPrompt.update(
       context,
       askedAt: asking ? r.cancelRequestedAt : null,
-      message: 'Your driver asked to cancel this ride.',
+      message: context.t.trackDriverAskedCancel,
       onDecline: () => _run(() => repo.declineCancellation(r.id)),
       onApprove: () => _run(() => repo.approveCancellation(r.id)),
     );
@@ -466,9 +467,9 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
     if (_lastDropOutcomeAt == key) return;
     _lastDropOutcomeAt = key;
     if (r.dropChangeOutcome == 'accepted') {
-      showInfo(context, 'Your driver accepted the new drop-off — ${r.fareText(r.effectiveFare)}.');
+      showInfo(context, context.t.trackDriverAcceptedNewDrop(r.fareText(r.effectiveFare)));
     } else if (r.dropChangeOutcome == 'declined') {
-      showInfo(context, 'Your driver kept the original drop-off.');
+      showInfo(context, context.t.trackDriverKeptDrop);
     }
   }
 
@@ -581,7 +582,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
             shownFare: newFare,
           );
       if (mounted && res.applied) {
-        showInfo(context, 'Drop-off updated — ${r.fareText(res.fare ?? newFare)}.');
+        showInfo(context, context.t.trackDropUpdated(r.fareText(res.fare ?? newFare)));
       }
     });
   }
@@ -596,7 +597,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
     return TextButton.icon(
       key: const ValueKey('ride-change-drop'),
       icon: const Icon(Icons.edit_location_alt_outlined, size: 18),
-      label: const Text('Change'),
+      label: Text(context.t.trackChange),
       onPressed: _busy ? null : () => _changeDrop(r),
     );
   }
@@ -621,7 +622,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
     }
     if (riderCancelDeclined(old.ride, widget.ride)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) showInfo(context, 'Your driver declined the cancellation. The ride continues.');
+        if (mounted) showInfo(context, context.t.trackDriverDeclinedCancel);
       });
     }
   }
@@ -762,14 +763,14 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
     await _run(() async {
       final updated = await _raiseFare(r.id, next);
       raised = updated != null;
-      if (updated == null && mounted) showInfo(context, 'This request is no longer open.');
+      if (updated == null && mounted) showInfo(context, context.t.trackRequestNoLongerOpen);
     });
     if (!raised || !mounted) return;
     setState(() {
       _nudgeFrom = _now;
       _fareTarget = null;
     });
-    showInfo(context, 'You raised the fare to ${r.fareText(next)}. Searching again.');
+    showInfo(context, context.t.trackYouRaisedFareTo(r.fareText(next)));
   }
 
   /// A raise: on the server, or on the phone for a demo request.
@@ -819,16 +820,16 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
     await showAppDialog<void>(id: 'ride-tracking.show-expired',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Request expired'),
+        title: Text(c.t.trackRequestExpired),
         content: Text(
           // An airport that declines a pickup nobody in its queue can take (0249).
           widget.ride.cancelReason == airportNoDriverReason
               ? airportNoDriverMessage
               : widget.ride.offerMe
-              ? "We couldn't find a driver in time. Try again, perhaps with a higher fare."
-              : "We couldn't find a driver in time. Please try again.",
+              ? c.t.trackNoDriverHigherFare
+              : c.t.trackNoDriverTryAgain,
         ),
-        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: Text(c.t.trackOk))],
       ),
     );
     if (mounted) context.go('/');
@@ -915,7 +916,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
     await _run(() async {
       final updated = await _raiseFare(r.id, next);
       raised = updated != null;
-      if (updated == null && mounted) showInfo(context, 'This request is no longer open.');
+      if (updated == null && mounted) showInfo(context, context.t.trackRequestNoLongerOpen);
     });
     if (!raised || !mounted) return;
     setState(() {
@@ -926,7 +927,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
       id: 'notice.ride-tracking',
       key: const ValueKey('fare-raised'),
       context: context,
-      message: 'You raised the fare',
+      message: context.t.trackYouRaisedFare,
       kind: NoticeKind.success,
     ));
   }
@@ -937,7 +938,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
       final won = await ref
           .read(rideRepositoryProvider)
           .acceptOffer(widget.ride.id, partnerId: o.partnerId, amount: o.amount);
-      if (won == null && mounted) showInfo(context, 'That offer changed before you accepted it.');
+      if (won == null && mounted) showInfo(context, context.t.trackOfferChanged);
       if (won != null) _readRideNow();
     });
   }
@@ -1065,7 +1066,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
       id: 'notice.ride-tracking',
       key: const ValueKey('request-cancelled'),
       context: context,
-      message: 'Request cancelled',
+      message: context.t.trackRequestCancelled,
     ));
     GoRouter.maybeOf(context)?.go('/');
   }
@@ -1280,7 +1281,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
           onLower: () => _stepFare(-fareOfferStep),
           onRaise: () => _stepFare(fareOfferStep),
           onConfirm: _busy || target <= current ? null : _confirmRaise,
-          confirmLabel: target > current ? 'Confirm ${money(target)}' : 'Confirm',
+          confirmLabel: target > current ? context.t.trackConfirmAmount(money(target)) : context.t.trackConfirm,
         ),
         SearchBlock(
           padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
@@ -1289,13 +1290,13 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
             const SizedBox(width: 14),
             Expanded(
               child: Text(
-                'Auto-accept an offer of ${money(limit ?? current)}',
+                context.t.trackAutoAccept(money(limit ?? current)),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             ConfirmSwitch(
               key: const ValueKey('search-auto-accept'),
-              semanticLabel: 'Auto-accept an offer of ${money(limit ?? current)}',
+              semanticLabel: context.t.trackAutoAccept(money(limit ?? current)),
               value: limit != null,
               onChanged: (on) {
                 final n = ref.read(autoAcceptProvider.notifier);
@@ -1331,7 +1332,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
     if (r.status == RideStatus.open) {
       return SearchGreyButton(
         key: const ValueKey('cancel-request'),
-        label: 'Cancel request',
+        label: context.t.trackCancelRequest,
         onPressed: _busy ? null : _cancelSearch,
       );
     }
@@ -1373,7 +1374,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
             !cancelledByDriver(r) &&
             (r.cancelReason ?? '').trim().isNotEmpty) ...[
           Text(
-            'Reason: ${cancelReasonLabel(r.cancelReason) ?? r.cancelReason!.trim()}',
+            context.t.trackCancelReason(cancelReasonLabel(r.cancelReason) ?? r.cancelReason!.trim()),
             key: const ValueKey('ride-cancel-reason'),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: mutedTextColor(Theme.of(context))),
@@ -1386,14 +1387,14 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
           FilledButton(
             key: const ValueKey('ride-find-another'),
             onPressed: () => _bookAgain(rideRebookOf(r)!),
-            child: const Text('Find another driver'),
+            child: Text(context.t.trackFindAnotherDriver),
           ),
           const SizedBox(height: 8),
           // The same route, the vehicle and fare chosen afresh.
           OutlinedButton(
             key: const ValueKey('ride-book-again'),
             onPressed: () => _bookAgain(rideRebookOf(r)!.routeOnly),
-            child: const Text('Book another ride'),
+            child: Text(context.t.trackBookAnotherRide),
           ),
         ]
         // Cancelled: straight on to booking again, the route kept, rather
@@ -1402,14 +1403,14 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
           FilledButton(
             key: const ValueKey('ride-book-again'),
             onPressed: () => _bookAgain(rideRebookOf(r)?.routeOnly),
-            child: const Text('Book another ride'),
+            child: Text(context.t.trackBookAnotherRide),
           )
         else if (r.status.isFinished)
           FilledButton(
             key: const ValueKey('ride-done'),
             // A finished trip ends on its summary (owner, 27 Oct).
             onPressed: r.status == RideStatus.completed && !_isDemo ? () => _summary(r) : _close,
-            child: const Text('Done'),
+            child: Text(context.t.trackDone),
           ),
       ];
 
@@ -1463,7 +1464,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Booked for ${r.passengerName} · ${r.bookedForPhone}',
+                    context.t.trackBookedFor(r.passengerName, '${r.bookedForPhone}'),
                     key: const ValueKey('booked-for'),
                     style: t.textTheme.bodyMedium,
                   ),
@@ -1523,8 +1524,8 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
                     ListTile(
                       key: const ValueKey('trip-code'),
                       leading: const Icon(Icons.pin_outlined),
-                      title: const Text('Trip code'),
-                      subtitle: const Text('Share with your driver at pickup'),
+                      title: Text(context.t.trackTripCode),
+                      subtitle: Text(context.t.trackShareCodeAtPickup),
                       trailing: Text(tripCode, style: t.textTheme.headlineSmall?.copyWith(letterSpacing: 4)),
                     ),
                   // The phones find each other at the kerb (Phase D).
@@ -1544,14 +1545,14 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
                       children: [
                         // An in-app call (migration 0131); a long press offers
                         // the phone call when the number is known.
-                        RideCallButton(ride: r, peerName: r.partnerName ?? 'your driver', phone: r.partnerPhone),
+                        RideCallButton(ride: r, peerName: r.partnerName ?? context.t.trackYourDriverPeer, phone: r.partnerPhone),
                         // The in-app chat (migration 0129), not the phone's SMS app.
                         if (rideContactAllowed(r))
                           TextButton.icon(
                             key: const ValueKey('ride-message'),
                             icon: RideChatBadge(requestId: r.id, child: const Icon(Icons.chat_bubble_outline)),
                             onPressed: () => context.push('/ride/${r.id}/chat'),
-                            label: const Text('Message'),
+                            label: Text(context.t.trackMessage),
                           ),
                       ],
                       ),
@@ -1566,7 +1567,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
               child: ListTile(
                 leading: const Icon(Icons.cancel_outlined),
                 title: Text(driverCancelNotice(r)),
-                subtitle: const Text('You can book another ride from the map.'),
+                subtitle: Text(context.t.trackBookFromMap),
               ),
             ),
           if ((riderCancelAsk || r.cancelRequestOutcome == 'expired') && r.status.isOngoing)
@@ -1602,14 +1603,14 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
                 const Divider(height: 1),
                 ListTile(
                   // In the booking sheet's words, not the stored values.
-                  title: Text(capitaliseName(r.service ?? 'Ride')),
+                  title: Text(capitaliseName(r.service ?? context.t.trackServiceRide)),
                   subtitle: Text(
                     '${formatDistance(r.distanceKm)} · ${formatDuration(r.durationMin)} · ${paymentModeLabel(r.paymentMode)}',
                   ),
                   // A cancelled ride was never charged: not its quote as a price.
                   trailing: r.status == RideStatus.cancelled || r.status == RideStatus.expired
                       ? Text(
-                          'Not charged',
+                          context.t.trackNotCharged,
                           key: const ValueKey('ride-not-charged'),
                           style: t.textTheme.titleSmall?.copyWith(color: mutedTextColor(t)),
                         )
@@ -1635,7 +1636,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
             BusyButton.outlined(
               icon: const Icon(Icons.close),
               onPressed: _busy ? null : _cancel,
-              child: Text(r.status == RideStatus.onTrip ? 'Request cancellation' : 'Cancel ride'),
+              child: Text(r.status == RideStatus.onTrip ? context.t.trackRequestCancellation : context.t.trackCancelRide),
             ),
           // The promo on the way (0242): what the rider should pay after it.
           if (r.status.isOngoing && ridePromoLine(r) != null)
@@ -1652,7 +1653,7 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
             Card(
               key: const ValueKey('ride-charges'),
               child: Column(children: [
-                ListTile(dense: true, title: const Text('Trip fare'),
+                ListTile(dense: true, title: Text(context.t.trackTripFare),
                     trailing: Text(r.fareText(r.effectiveFare))),
                 for (final (i, l) in r.chargeLines.indexed)
                   ListTile(
@@ -1662,23 +1663,23 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
                     trailing: Text(formatMoney(l.amount, r.currency)),
                   ),
                 if ((r.tollCharges ?? 0) > 0)
-                  ListTile(dense: true, title: const Text('Tolls'),
+                  ListTile(dense: true, title: Text(context.t.trackTolls),
                       trailing: Text(formatMoney(r.tollCharges, r.currency))),
                 if ((r.otherCharges ?? 0) > 0)
                   ListTile(
                     dense: true,
-                    title: const Text('Other charges'),
+                    title: Text(context.t.trackOtherCharges),
                     subtitle: r.otherChargesNote == null ? null : Text(r.otherChargesNote!),
                     trailing: Text(formatMoney(r.otherCharges, r.currency)),
                   ),
                 if (r.fareCoinsValue > 0)
-                  ListTile(dense: true, title: const Text('Paid with GET.coin'),
+                  ListTile(dense: true, title: Text(context.t.trackPaidWithCoin),
                       trailing: Text('−${formatMoney(r.fareCoinsValue, r.currency)}')),
                 if (r.promoDiscount > 0)
                   ListTile(
                     key: const ValueKey('ride-promo'),
                     dense: true,
-                    title: Text('Promo ${r.promo?.code ?? ''}'.trim()),
+                    title: Text(context.t.trackPromo(r.promo?.code ?? '').trim()),
                     trailing: Text('−${formatMoney(r.promoDiscount, r.currency)}'),
                   ),
                 // GET.Plus (0316): the member's discount; the driver has it from get.ride.
@@ -1686,12 +1687,12 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
                   ListTile(
                     key: const ValueKey('ride-plus'),
                     dense: true,
-                    title: const Text('GET.Plus member discount'),
+                    title: Text(context.t.trackPlusDiscount),
                     trailing: Text('−${formatMoney(r.plusDiscount, r.currency)}'),
                   ),
                 const Divider(height: 1),
                 ListTile(
-                  title: Text(r.fareCoinsValue > 0 || r.promoDiscount > 0 || r.plusDiscount > 0 ? 'Left to pay' : 'Total to pay',
+                  title: Text(r.fareCoinsValue > 0 || r.promoDiscount > 0 || r.plusDiscount > 0 ? context.t.trackLeftToPay : context.t.trackTotalToPay,
                       style: const TextStyle(fontWeight: FontWeight.w700)),
                   trailing: Text(formatMoney(r.cashDue, r.currency),
                       style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
@@ -1699,11 +1700,11 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
               ]),
             ),
           if (_coinsChosen && r.status.isOngoing)
-            const ListTile(
-              key: ValueKey('coins-pending'),
+            ListTile(
+              key: const ValueKey('coins-pending'),
               dense: true,
-              leading: Icon(Icons.toll_outlined, color: Color(0xFFB8860B)),
-              title: Text('GET.coin will be applied at drop-off'),
+              leading: const Icon(Icons.toll_outlined, color: Color(0xFFB8860B)),
+              title: Text(context.t.trackCoinAtDropoff),
             ),
           if (_redeemed != null)
             Card(
@@ -1711,8 +1712,8 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
               color: const Color(0xFFF5B301).withValues(alpha: 0.18),
               child: ListTile(
                 leading: const Icon(Icons.toll_outlined, color: Color(0xFFB8860B)),
-                title: Text('${formatMoney(_redeemed!.coinValue, r.currency)} paid with GET.coin'),
-                subtitle: Text('${formatCoins(_redeemed!.coinsUsed)} used · pay the rest as usual'),
+                title: Text(context.t.trackPaidWithCoinAmount(formatMoney(_redeemed!.coinValue, r.currency))),
+                subtitle: Text(context.t.trackCoinsUsed(formatCoins(_redeemed!.coinsUsed))),
               ),
             ),
           if (_reward != null && _reward! > 0)
@@ -1721,8 +1722,8 @@ class _RidePanelState extends ConsumerState<_RidePanel> {
               color: const Color(0xFFF5B301).withValues(alpha: 0.18),
               child: ListTile(
                 leading: const Icon(Icons.toll_outlined, color: Color(0xFFB8860B)),
-                title: Text('You earned ${formatCoins(_reward!)}'),
-                subtitle: const Text('Ride reward, added to your GET.coin'),
+                title: Text(context.t.trackYouEarned(formatCoins(_reward!))),
+                subtitle: Text(context.t.trackRideReward),
               ),
             ),
           // On a phone these sit in the footer, above the home indicator.
@@ -1892,7 +1893,7 @@ class _CancelReasonDialogState extends State<_CancelReasonDialog> {
     final status = widget.status;
     final value = cancelReasonValue(_picked, _other.text);
     return AlertDialog(
-      title: Text(status == RideStatus.open ? 'Cancel request?' : 'Request cancellation?'),
+      title: Text(status == RideStatus.open ? context.t.trackCancelRequestQ : context.t.trackRequestCancellationQ),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1901,8 +1902,8 @@ class _CancelReasonDialogState extends State<_CancelReasonDialog> {
             if (status != RideStatus.open)
               Text(
                 status == RideStatus.onTrip
-                    ? "You're on your trip. Your driver will be asked to approve the cancellation."
-                    : 'Your driver has accepted. They will be asked to approve the cancellation.',
+                    ? context.t.trackCancelOnTripBody
+                    : context.t.trackCancelAcceptedBody,
               ),
             if (widget.feeNote case final note?) ...[
               const SizedBox(height: 8),
@@ -1913,7 +1914,7 @@ class _CancelReasonDialogState extends State<_CancelReasonDialog> {
               ),
             ],
             const SizedBox(height: 8),
-            Text('Why are you cancelling?', style: Theme.of(context).textTheme.titleSmall),
+            Text(context.t.trackWhyCancelling, style: Theme.of(context).textTheme.titleSmall),
             RadioGroup<String>(
               groupValue: _picked,
               onChanged: (v) => setState(() => _picked = v),
@@ -1936,17 +1937,17 @@ class _CancelReasonDialogState extends State<_CancelReasonDialog> {
                 controller: _other,
                 autofocus: true,
                 maxLength: 200,
-                decoration: const InputDecoration(labelText: 'Tell us more'),
+                decoration: InputDecoration(labelText: context.t.trackTellUsMore),
                 onChanged: (_) => setState(() {}),
               ),
           ],
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Keep ride')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.trackKeepRide)),
         FilledButton(
           onPressed: value == null ? null : () => Navigator.pop(context, value),
-          child: Text(status == RideStatus.onTrip ? 'Request cancellation' : 'Cancel ride'),
+          child: Text(status == RideStatus.onTrip ? context.t.trackRequestCancellation : context.t.trackCancelRide),
         ),
       ],
     );
@@ -2007,7 +2008,7 @@ class _DropChangeWaitCardState extends ConsumerState<_DropChangeWaitCard> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Waiting for your driver',
+              context.t.trackWaitingForDriver,
               style: t.textTheme.titleMedium?.copyWith(
                 color: t.colorScheme.onTertiaryContainer,
                 fontWeight: FontWeight.w700,
@@ -2015,8 +2016,11 @@ class _DropChangeWaitCardState extends ConsumerState<_DropChangeWaitCard> {
             ),
             const SizedBox(height: 4),
             Text(
-              'New drop-off: ${r.dropChangeAddress ?? r.dropChangeLabel} · ${r.fareText(r.dropChangeFare)}'
-              '${secs > 0 ? ' · ${secs}s' : ''}. You are still heading to the original drop until the driver accepts.',
+              context.t.trackNewDropWait(
+                r.dropChangeAddress ?? r.dropChangeLabel,
+                r.fareText(r.dropChangeFare),
+                secs > 0 ? ' · ${context.t.trackSecondsShort('$secs')}' : '',
+              ),
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onTertiaryContainer),
             ),
             const SizedBox(height: 8),
@@ -2025,7 +2029,7 @@ class _DropChangeWaitCardState extends ConsumerState<_DropChangeWaitCard> {
               child: BusyButton.outlined(
                 key: const ValueKey('drop-change-cancel'),
                 onPressed: widget.onCancel,
-                child: const Text('Cancel the change'),
+                child: Text(context.t.trackCancelTheChange),
               ),
             ),
           ],
@@ -2084,8 +2088,8 @@ class _CancelWaitCardState extends ConsumerState<_CancelWaitCard> {
         key: const ValueKey('cancel-waiting'),
         child: ListTile(
           leading: const Icon(Icons.hourglass_top),
-          title: const Text('Cancellation requested'),
-          subtitle: Text('Waiting for the driver to confirm · ${cancelWaitText(left)}'),
+          title: Text(context.t.trackCancellationRequested),
+          subtitle: Text(context.t.trackWaitingDriverConfirm(cancelWaitText(left))),
         ),
       );
     }
@@ -2102,7 +2106,7 @@ class _CancelWaitCardState extends ConsumerState<_CancelWaitCard> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              "Your driver didn't respond",
+              context.t.trackDriverDidntRespond,
               style: t.textTheme.titleMedium?.copyWith(
                 color: t.colorScheme.onTertiaryContainer,
                 fontWeight: FontWeight.w700,
@@ -2110,7 +2114,7 @@ class _CancelWaitCardState extends ConsumerState<_CancelWaitCard> {
             ),
             const SizedBox(height: 4),
             Text(
-              'The ride carries on. You can ask again, contact support, or use SOS if you feel unsafe.',
+              context.t.trackRideCarriesOn,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onTertiaryContainer),
             ),
             const SizedBox(height: 8),
@@ -2121,25 +2125,25 @@ class _CancelWaitCardState extends ConsumerState<_CancelWaitCard> {
                 BusyButton.filled(
                   key: const ValueKey('cancel-ask-again'),
                   onPressed: widget.onAskAgain,
-                  child: const Text('Ask again'),
+                  child: Text(context.t.trackAskAgain),
                 ),
                 OutlinedButton.icon(
                   key: const ValueKey('cancel-support'),
                   icon: const Icon(Icons.support_agent),
-                  label: const Text('Support'),
+                  label: Text(context.t.trackSupport),
                   onPressed: widget.onSupport,
                 ),
                 OutlinedButton.icon(
                   key: const ValueKey('cancel-sos'),
                   style: OutlinedButton.styleFrom(foregroundColor: t.colorScheme.error),
                   icon: const Icon(Icons.sos),
-                  label: const Text('SOS'),
+                  label: Text(context.t.trackSos),
                   onPressed: widget.onSos,
                 ),
                 TextButton(
                   key: const ValueKey('cancel-keep-riding'),
                   onPressed: () => setState(() => _dismissedAt = DateTime.now()),
-                  child: const Text('Keep riding'),
+                  child: Text(context.t.trackKeepRiding),
                 ),
               ],
             ),

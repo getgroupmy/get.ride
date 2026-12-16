@@ -8,6 +8,7 @@ import '../../data/live_tables.dart';
 import '../../data/models.dart';
 import '../../providers.dart';
 import '../wallet/wallet_screen.dart' show walletBalancesProvider;
+import '../../l10n/l10n.dart';
 
 /// The two balances a driver works from (Expo `partner-ehailing` wallet
 /// pills): GET.credit, which pays commission and may run negative, and
@@ -101,15 +102,15 @@ class DriverWalletPills extends ConsumerWidget {
             leading: Icon(Icons.block, color: t.colorScheme.onErrorContainer),
             title: Text(
               floor == 0
-                  ? 'GET.credit is below zero'
-                  : 'GET.credit is below ${formatMoney(floor!, w.currency)}',
+                  ? context.t.drvHomeCreditBelowZero
+                  : context.t.drvHomeCreditBelow(formatMoney(floor!, w.currency)),
               style: TextStyle(color: t.colorScheme.onErrorContainer, fontWeight: FontWeight.w600),
             ),
             subtitle: Text(
-              'Top up GET.credit to go online and take trips again.',
+              context.t.drvHomeTopUpCreditBody,
               style: TextStyle(color: t.colorScheme.onErrorContainer),
             ),
-            trailing: TextButton(onPressed: () => context.go('/wallet'), child: const Text('Top up')),
+            trailing: TextButton(onPressed: () => context.go('/wallet'), child: Text(context.t.drvHomeTopUp)),
           ),
         ),
       ],

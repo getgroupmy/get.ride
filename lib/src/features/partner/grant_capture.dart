@@ -7,6 +7,7 @@ import '../../admin/screens/meterapp/pick_image.dart' show PhotoSource, offersCa
 import '../../admin/screens/people/doc_pdf.dart';
 import '../../admin/screens/people/people_data.dart';
 import '../../core/document_text.dart';
+import '../../l10n/l10n.dart';
 import '../../data/document_text_reader.dart';
 import '../../data/partner_onboarding_repository.dart';
 import '../../widgets/common.dart';
@@ -100,34 +101,34 @@ Future<_GrantSource?> _chooseGrantSource(BuildContext context, {required bool pd
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-          child: Text(pdf ? 'Add your vehicle grant' : 'Add page 2', style: Theme.of(ctx).textTheme.titleMedium),
+          child: Text(pdf ? ctx.t.drvRegAddVehicleGrant : ctx.t.drvRegAddPage2, style: Theme.of(ctx).textTheme.titleMedium),
         ),
         if (phone) ...[
           ListTile(
             key: const ValueKey('grant-source-camera'),
             leading: const Icon(Icons.photo_camera_outlined),
-            title: const Text('Take a photo'),
+            title: Text(ctx.t.drvRegTakePhoto),
             onTap: () => Navigator.pop(ctx, _GrantSource.camera),
           ),
           ListTile(
             key: const ValueKey('grant-source-gallery'),
             leading: const Icon(Icons.photo_library_outlined),
-            title: const Text('Choose from gallery'),
+            title: Text(ctx.t.drvRegChooseFromGallery),
             onTap: () => Navigator.pop(ctx, _GrantSource.gallery),
           ),
         ] else
           ListTile(
             key: const ValueKey('grant-source-file'),
             leading: const Icon(Icons.image_outlined),
-            title: const Text('Choose a photo'),
+            title: Text(ctx.t.drvRegChoosePhoto),
             onTap: () => Navigator.pop(ctx, _GrantSource.file),
           ),
         if (pdf)
           ListTile(
             key: const ValueKey('grant-source-pdf'),
             leading: const Icon(Icons.picture_as_pdf_outlined),
-            title: const Text('Upload a PDF'),
-            subtitle: const Text('e.g. MyJPJ e-VOC'),
+            title: Text(ctx.t.drvRegUploadPdf),
+            subtitle: Text(ctx.t.drvRegUploadPdfExample),
             onTap: () => Navigator.pop(ctx, _GrantSource.pdf),
           ),
         const SizedBox(height: 8),
@@ -142,7 +143,7 @@ Future<_GrantSource?> _chooseGrantSource(BuildContext context, {required bool pd
 Future<PickedPeopleFile?> _pickGrantPhoto(BuildContext context, WidgetRef ref, _GrantSource source, {int page = 1}) =>
     switch (source) {
       _GrantSource.camera =>
-        ref.read(docCameraProvider)(context, 'Vehicle grant · page $page', expect: 'vehicle_registration'),
+        ref.read(docCameraProvider)(context, context.t.drvRegGrantPageTitle('$page'), expect: 'vehicle_registration'),
       _GrantSource.gallery => ref.read(docPhotoFromSourceProvider)(PhotoSource.gallery),
       _ => ref.read(docPhotoPickerProvider)(context),
     };
@@ -160,7 +161,7 @@ Future<List<Uint8List>> _pickGrantPdf(BuildContext context, WidgetRef ref) async
     }
     final pages = await tools.pagesPng(file.bytes, max: 2);
     if (pages.isEmpty && context.mounted) {
-      await showNotice(context, message: "That PDF couldn't be opened. Take a photo of it instead.");
+      await showNotice(context, message: context.t.drvRegPdfNotOpened);
     }
     return pages;
   } catch (e) {
@@ -175,18 +176,18 @@ Future<bool> _askSecondPage(BuildContext context) async =>
       id: 'partner.second-page',
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add page 2?'),
-        content: const Text('If your grant has a back or a second page, add it too so every detail can be read.'),
+        title: Text(ctx.t.drvRegAddPage2Q),
+        content: Text(ctx.t.drvRegAddPage2Body),
         actions: [
           TextButton(
             key: const ValueKey('grant-page2-skip'),
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('No, read it'),
+            child: Text(ctx.t.drvRegNoReadIt),
           ),
           FilledButton(
             key: const ValueKey('grant-page2-add'),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Add page 2'),
+            child: Text(ctx.t.drvRegAddPage2),
           ),
         ],
       ),

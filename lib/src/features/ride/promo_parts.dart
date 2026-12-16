@@ -2,6 +2,7 @@
 // the confirm step's promo bar and sheet, the driver's "Promo applied" mark,
 // and the promo lines on the driver's trip, receipts and history.
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/format.dart' show formatDateTime, formatMoney;
@@ -66,7 +67,7 @@ class PromoZoneBar extends StatelessWidget {
     final c = _promoColours(t);
     return Semantics(
       container: true,
-      label: 'You are within promo zone',
+      label: context.t.confirmPromoZone,
       child: Material(
         key: const ValueKey('promo-zone-bar'),
         color: c.bg,
@@ -84,7 +85,7 @@ class PromoZoneBar extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'You are within promo zone',
+                      context.t.confirmPromoZone,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: t.textTheme.bodyMedium?.copyWith(color: c.fg, fontWeight: FontWeight.w600),
@@ -141,11 +142,13 @@ class ConfirmPromoBar extends StatelessWidget {
     final p = applied;
     final pay = p == null ? null : fare - p.estimatedDiscount;
     final title = p == null
-        ? (offers.length == 1 ? 'Promo ${offers.first.code} available' : '${offers.length} promos available')
-        : '${p.code}${auto ? ' applied automatically' : ' applied'}';
+        ? (offers.length == 1
+            ? context.t.confirmPromoAvailable(offers.first.code)
+            : context.t.confirmPromosAvailable('${offers.length}'))
+        : (auto ? context.t.confirmPromoAppliedAuto(p.code) : context.t.confirmPromoApplied(p.code));
     final sub = p == null
-        ? 'Tap to apply'
-        : 'You pay about ${formatMoney(pay! < 0 ? 0 : pay, currency)} after promo';
+        ? context.t.confirmPromoTapToApply
+        : context.t.confirmPromoPayAfter(formatMoney(pay! < 0 ? 0 : pay, currency));
     return Material(
       key: const ValueKey('confirm-promo-bar'),
       color: fillFor(t, applied: p != null),
@@ -183,7 +186,7 @@ class ConfirmPromoBar extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(p == null ? 'Apply' : 'Change',
+              Text(p == null ? context.t.confirmPromoApply : context.t.confirmPromoChange,
                   style: t.textTheme.labelLarge?.copyWith(color: p == null ? t.colorScheme.primary : c.fg)),
               Icon(Icons.chevron_right, color: p == null ? muted : c.fg),
             ]),
@@ -265,11 +268,12 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
       _checking = true;
       _error = null;
     });
+    final checkFailed = context.t.confirmPromoCheckFailed;
     PromoCheckResult r;
     try {
       r = await widget.onCheck(code);
     } catch (_) {
-      r = const PromoCheckResult.refused('error', "Couldn't check the code. Please try again.");
+      r = PromoCheckResult.refused('error', checkFailed);
     }
     if (!mounted) return;
     if (r.ok) {
@@ -296,20 +300,20 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(widget.laterAt == null ? 'Promo code' : 'Promo for your scheduled ride',
+            Text(widget.laterAt == null ? context.t.confirmPromoCode : context.t.confirmPromoScheduled,
                 style: t.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
-              "From a GET.ride campaign or a friend's invite",
+              context.t.confirmPromoHelp,
               key: const ValueKey('promo-help'),
               style: t.textTheme.bodyMedium?.copyWith(color: muted),
             ),
             if (widget.laterAt != null)
-              Text('Pickup ${formatDateTime(widget.laterAt)}',
+              Text(context.t.confirmPromoPickupAt(formatDateTime(widget.laterAt)),
                   key: const ValueKey('promo-later-at'), style: t.textTheme.bodySmall?.copyWith(color: muted)),
             if (widget.offers.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text('For this trip', style: t.textTheme.labelLarge?.copyWith(color: muted)),
+              Text(context.t.confirmPromoForThisTrip, style: t.textTheme.labelLarge?.copyWith(color: muted)),
               for (final o in widget.offers)
                 ListTile(
                   key: ValueKey('promo-offer-${o.code}'),
@@ -322,8 +326,8 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
                   subtitle: Text(
                     [
                       if (o.description.trim().isNotEmpty) o.description.trim(),
-                      'You pay about ${formatMoney((widget.fare - o.estimatedDiscount).clamp(0, double.infinity), widget.currency)}',
-                      if (o.autoApply) 'Applies by itself',
+                      context.t.confirmPromoYouPayAbout(formatMoney((widget.fare - o.estimatedDiscount).clamp(0, double.infinity), widget.currency)),
+                      if (o.autoApply) context.t.confirmPromoAppliesByItself,
                     ].join('\n'),
                   ),
                   selected: o.codeId == widget.applied?.codeId,
@@ -337,7 +341,7 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
                   key: const ValueKey('promo-remove'),
                   onPressed: () => Navigator.pop(context, const PromoChoice.none()),
                   icon: const Icon(Icons.close),
-                  label: Text('Remove ${widget.applied!.code}'),
+                  label: Text(context.t.confirmPromoRemove(widget.applied!.code)),
                 ),
               ),
             const SizedBox(height: 12),
@@ -349,7 +353,7 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _apply(),
               decoration: InputDecoration(
-                hintText: widget.offers.isEmpty ? 'Enter promo code' : 'Or enter another code',
+                hintText: widget.offers.isEmpty ? context.t.confirmPromoEnterCode : context.t.confirmPromoEnterAnother,
                 errorText: _error,
                 errorMaxLines: 3,
               ),
@@ -366,7 +370,7 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
                 onPressed: _checking || _code.text.trim().isEmpty ? null : _apply,
                 child: _checking
                     ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Apply'),
+                    : Text(context.t.confirmPromoApply),
               ),
             ),
             if (widget.laterAt != null) ...[
@@ -375,7 +379,7 @@ class _PromoCodeSheetState extends State<PromoCodeSheet> {
                 key: const ValueKey('promo-continue'),
                 style: OutlinedButton.styleFrom(padding: const EdgeInsets.all(14)),
                 onPressed: () => Navigator.pop(context, PromoChoice(widget.applied)),
-                child: Text(widget.applied == null ? 'Book without a promo' : 'Book with ${widget.applied!.code}'),
+                child: Text(widget.applied == null ? context.t.confirmPromoBookWithout : context.t.confirmPromoBookWith(widget.applied!.code)),
               ),
             ],
           ],
@@ -396,9 +400,9 @@ class PromoAppliedIcon extends StatelessWidget {
     final t = Theme.of(context);
     final c = _promoColours(t);
     return Tooltip(
-      message: 'Promo applied',
+      message: context.t.confirmPromoAppliedMark,
       child: Semantics(
-        label: 'Promo applied',
+        label: context.t.confirmPromoAppliedMark,
         child: Container(
           padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(color: c.bg, shape: BoxShape.circle),
@@ -430,20 +434,24 @@ class DriverPromoLine extends StatelessWidget {
     final String title;
     final String sub;
     if (p.settled && !p.applied) {
-      title = 'Promo ${p.code} not applied';
+      title = context.t.confirmPromoNotApplied(p.code);
       sub = p.error == 'ended_early'
-          ? 'The trip ended early. Collect the full amount.'
-          : 'Collect the full amount.';
+          ? context.t.confirmPromoEndedEarly
+          : context.t.confirmPromoCollectFull;
     } else if (p.settled) {
-      title = 'Promo ${p.code}: ${formatMoney(p.discount, ride.currency)} to your GET.wallet';
-      sub = cash ? 'Collect ${formatMoney(ride.cashDue, ride.currency)} in cash' : 'The passenger pays the rest in the app';
+      title = context.t.confirmPromoToWallet(p.code, formatMoney(p.discount, ride.currency));
+      sub = cash
+          ? context.t.confirmPromoCollectCash(formatMoney(ride.cashDue, ride.currency))
+          : context.t.confirmPromoPassengerPaysRest;
     } else {
       final left = fare - (p.estimate ?? 0);
-      title = 'Promo ${p.code} applied';
+      title = context.t.confirmPromoCodeApplied(p.code);
       sub = cash
-          ? 'Collect about ${formatMoney(left < 0 ? 0 : left, ride.currency)} in cash. '
-              'The promo amount (about ${formatMoney(p.estimate, ride.currency)}) goes to your GET.wallet.'
-          : 'The promo amount (about ${formatMoney(p.estimate, ride.currency)}) goes to your GET.wallet.';
+          ? context.t.confirmPromoCollectAboutCash(
+              formatMoney(left < 0 ? 0 : left, ride.currency),
+              formatMoney(p.estimate, ride.currency),
+            )
+          : context.t.confirmPromoAmountToWallet(formatMoney(p.estimate, ride.currency));
     }
     return Card(
       key: const ValueKey('trip-promo'),

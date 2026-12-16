@@ -5,6 +5,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/city_ride_extras.dart' show LuggageRules;
+import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart' show showAppSheet;
 
 /// The Luggage chip's picker: a bag stepper (0 … [LuggageRules.maxBags]) with
@@ -45,7 +46,7 @@ class _LuggageSheetState extends State<_LuggageSheet> {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('Luggage', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(context.t.homeLuggageTitle, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
           Text(widget.luggage.note(_bags, widget.money),
               key: const ValueKey('luggage-sheet-note'), style: t.textTheme.bodyMedium?.copyWith(color: muted)),
@@ -53,10 +54,10 @@ class _LuggageSheetState extends State<_LuggageSheet> {
           Row(children: [
             Icon(Icons.luggage_outlined, color: muted),
             const SizedBox(width: 12),
-            Expanded(child: Text('Bags', style: t.textTheme.titleMedium)),
+            Expanded(child: Text(context.t.homeLuggageBags, style: t.textTheme.titleMedium)),
             IconButton.outlined(
               key: const ValueKey('luggage-sheet-down'),
-              tooltip: 'Fewer bags',
+              tooltip: context.t.homeLuggageFewerBags,
               onPressed: _bags > 0 ? () => setState(() => _bags -= 1) : null,
               icon: const Icon(Icons.remove, size: 20),
             ),
@@ -67,7 +68,7 @@ class _LuggageSheetState extends State<_LuggageSheet> {
             ),
             IconButton.outlined(
               key: const ValueKey('luggage-sheet-up'),
-              tooltip: 'More bags',
+              tooltip: context.t.homeLuggageMoreBags,
               onPressed: _bags < widget.luggage.maxBags ? () => setState(() => _bags += 1) : null,
               icon: const Icon(Icons.add, size: 20),
             ),
@@ -76,7 +77,7 @@ class _LuggageSheetState extends State<_LuggageSheet> {
           FilledButton(
             key: const ValueKey('luggage-sheet-done'),
             onPressed: () => Navigator.of(context).pop(_bags),
-            child: const Text('Done'),
+            child: Text(context.t.homeDone),
           ),
         ]),
       ),
@@ -137,13 +138,13 @@ class _PassengersSheetState extends State<_PassengersSheet> {
                     TextSpan(
                       style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onErrorContainer),
                       children: [
-                        const TextSpan(text: "We can't fit more than this in a car! Book 2 cars instead. "),
+                        TextSpan(text: context.t.homePassengersCapNote),
                         WidgetSpan(
                           alignment: PlaceholderAlignment.middle,
                           child: InkWell(
                             key: const ValueKey('passengers-cap-learn-more'),
                             onTap: () => showGroupGuidelinesSheet(context, maxSeats: _max),
-                            child: Text('Learn more',
+                            child: Text(context.t.homeLearnMore,
                                 style: t.textTheme.bodySmall?.copyWith(
                                   color: t.colorScheme.onErrorContainer,
                                   fontWeight: FontWeight.w700,
@@ -157,14 +158,14 @@ class _PassengersSheetState extends State<_PassengersSheet> {
                 ),
               ]),
             ),
-          Text("What's your group size?", style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(context.t.homeGroupSizeTitle, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
           Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-            Text("Let's find you a ride that fits. ", style: t.textTheme.bodyMedium?.copyWith(color: muted)),
+            Text(context.t.homeGroupSizeSubtitle, style: t.textTheme.bodyMedium?.copyWith(color: muted)),
             InkWell(
               key: const ValueKey('passengers-guidelines'),
               onTap: () => showGroupGuidelinesSheet(context, maxSeats: _max),
-              child: Text('See guidelines',
+              child: Text(context.t.homeSeeGuidelines,
                   style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.primary, fontWeight: FontWeight.w600)),
             ),
           ]),
@@ -172,10 +173,10 @@ class _PassengersSheetState extends State<_PassengersSheet> {
           Row(children: [
             Icon(Icons.person_outline, color: muted),
             const SizedBox(width: 12),
-            Expanded(child: Text('Passengers', style: t.textTheme.titleMedium)),
+            Expanded(child: Text(context.t.homePassengers, style: t.textTheme.titleMedium)),
             IconButton.outlined(
               key: const ValueKey('passengers-down'),
-              tooltip: 'Fewer',
+              tooltip: context.t.homeFewer,
               onPressed: _n > 1 ? () => setState(() => _n -= 1) : null,
               icon: const Icon(Icons.remove, size: 20),
             ),
@@ -186,7 +187,7 @@ class _PassengersSheetState extends State<_PassengersSheet> {
             ),
             IconButton.outlined(
               key: const ValueKey('passengers-up'),
-              tooltip: 'More',
+              tooltip: context.t.homeMore,
               onPressed: _n < _max ? () => setState(() => _n += 1) : null,
               icon: const Icon(Icons.add, size: 20),
             ),
@@ -197,7 +198,7 @@ class _PassengersSheetState extends State<_PassengersSheet> {
               child: OutlinedButton(
                 key: const ValueKey('passengers-reset'),
                 onPressed: () => setState(() => _n = 1),
-                child: const Text('Reset'),
+                child: Text(context.t.homeReset),
               ),
             ),
             const SizedBox(width: 12),
@@ -205,7 +206,7 @@ class _PassengersSheetState extends State<_PassengersSheet> {
               child: FilledButton(
                 key: const ValueKey('passengers-confirm'),
                 onPressed: () => Navigator.of(context).pop(_n),
-                child: const Text('Confirm'),
+                child: Text(context.t.homeConfirm),
               ),
             ),
           ]),
@@ -246,21 +247,20 @@ class _GroupGuidelinesSheet extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('Group size guidelines', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(context.t.homeGroupGuidelinesTitle, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('Pick a ride that fits everyone in your group — safely and comfortably.',
+          Text(context.t.homeGroupGuidelinesIntro,
               style: t.textTheme.bodyMedium?.copyWith(color: muted)),
           const SizedBox(height: 10),
-          point('Count everyone riding — adults, children and infants each take a seat.'),
-          point('Every passenger must wear a seatbelt; a car can only carry as many people as it has seats '
-              '(up to $maxSeats here).'),
-          point('Large luggage takes up space — a bigger car may be more comfortable.'),
-          point('Bigger group? Book two cars so everyone rides safely.'),
+          point(context.t.homeGroupGuidelineCount),
+          point(context.t.homeGroupGuidelineSeatbelt('$maxSeats')),
+          point(context.t.homeGroupGuidelineLuggage),
+          point(context.t.homeGroupGuidelineBigger),
           const SizedBox(height: 16),
           FilledButton(
             key: const ValueKey('group-guidelines-done'),
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Got it'),
+            child: Text(context.t.homeGotIt),
           ),
         ]),
       ),
