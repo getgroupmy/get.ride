@@ -35805,6 +35805,1284 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check code'**
   String get familyCheckCode;
+
+  /// Passkey sign-in failed because the website/app link is not configured; PIN is the 4-6 digit sign-in code.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is not set up for passkeys on this system yet. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.'**
+  String get authPasskeyFailureDomainNotAssociated;
+
+  /// No description provided for @authPasskeyFailureSiteMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser refused the passkey: this site\'s passkey setting doesn\'t match its address. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.'**
+  String get authPasskeyFailureSiteMismatch;
+
+  /// No description provided for @authPasskeyFailureAlreadySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'A passkey for this account is already saved on this device.'**
+  String get authPasskeyFailureAlreadySaved;
+
+  /// No description provided for @authPasskeyFailureBrowserCantSave.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser can\'t save a passkey. Try another browser, or sign in with your PIN.'**
+  String get authPasskeyFailureBrowserCantSave;
+
+  /// No description provided for @authPasskeyFailureBrowserCantUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser can\'t use a passkey. Try another browser, or sign in with your PIN.'**
+  String get authPasskeyFailureBrowserCantUse;
+
+  /// No description provided for @authPasskeyFailureNoScreenLockSave.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can\'t save a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.'**
+  String get authPasskeyFailureNoScreenLockSave;
+
+  /// No description provided for @authPasskeyFailureNoScreenLockUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This device can\'t use a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.'**
+  String get authPasskeyFailureNoScreenLockUse;
+
+  /// {name} is a technical browser error name such as UnknownError; keep it as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser refused the passkey ({name}). Try again, or sign in with your PIN.'**
+  String authPasskeyFailureBrowserRefusedCreating(String name);
+
+  /// {name} is a technical browser error name such as UnknownError; keep it as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser refused the passkey ({name}). Sign in with your PIN instead.'**
+  String authPasskeyFailureBrowserRefusedSignIn(String name);
+
+  /// No description provided for @authPasskeyNotSwitchedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkeys are not switched on for this system yet.'**
+  String get authPasskeyNotSwitchedOn;
+
+  /// No description provided for @authPasskeyNativeNoneSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no passkey saved on this device for this account. Sign in with your PIN, then save one from Settings. After that this button will work here.'**
+  String get authPasskeyNativeNoneSaved;
+
+  /// No description provided for @authPasskeyNativeNoGoogleAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Android saves passkeys to your Google account, and there is none signed in on this device. Add one in Settings, or sign in with your PIN.'**
+  String get authPasskeyNativeNoGoogleAccount;
+
+  /// No description provided for @authPasskeyNativeSyncUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Android cannot reach the account it saves passkeys to. Check that Google Password Manager is switched on for this device, or sign in with your PIN.'**
+  String get authPasskeyNativeSyncUnavailable;
+
+  /// No description provided for @authPasskeyNativeUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot use passkeys. Sign in with your PIN.'**
+  String get authPasskeyNativeUnsupported;
+
+  /// No description provided for @authPasskeyNativeTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'The passkey prompt timed out. Try again, or sign in with your PIN.'**
+  String get authPasskeyNativeTimedOut;
+
+  /// No description provided for @authPasskeyNativeAlreadyHasOne.
+  ///
+  /// In en, this message translates to:
+  /// **'This device already has a passkey for this account. Use it to sign in, or save one somewhere else, such as another phone or a security key.'**
+  String get authPasskeyNativeAlreadyHasOne;
+
+  /// A clause, lower case with no full stop, placed inside the brackets of authPasskeyNativeUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'the sign-in challenge was not in the expected format'**
+  String get authPasskeyNativeDetailChallenge;
+
+  /// A clause, lower case with no full stop, placed inside the brackets of authPasskeyNativeUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'a saved passkey was named in a format this app could not read'**
+  String get authPasskeyNativeDetailCredentialId;
+
+  /// A clause, lower case with no full stop, placed inside the brackets of authPasskeyNativeUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'the account identifier was not in the expected format'**
+  String get authPasskeyNativeDetailUserId;
+
+  /// A clause, lower case with no full stop, placed inside the brackets of authPasskeyNativeUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'the sign-in options could not be read'**
+  String get authPasskeyNativeDetailOptions;
+
+  /// No description provided for @authPasskeyNativeCouldNotUse.
+  ///
+  /// In en, this message translates to:
+  /// **'The passkey could not be used on this device. Sign in with your PIN instead.'**
+  String get authPasskeyNativeCouldNotUse;
+
+  /// {detail} is a short lower-case clause naming what could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The security check could not be set up, because this system sent something this app could not read ({detail}). It is a fault on the site rather than anything you have done: please tell GET.ride support, and sign in with your PIN for now.'**
+  String authPasskeyNativeUnreadable(String detail);
+
+  /// Settings card title: the map shown on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get setMapSettingsCardTitle;
+
+  /// No description provided for @setMapSettingsCardShowCars.
+  ///
+  /// In en, this message translates to:
+  /// **'Show cars near me on the map'**
+  String get setMapSettingsCardShowCars;
+
+  /// No description provided for @setMapSettingsCardShowCarsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your region shows free cars around you. Turn off to hide them.'**
+  String get setMapSettingsCardShowCarsHint;
+
+  /// No description provided for @setMapSettingsCardRememberOverlays.
+  ///
+  /// In en, this message translates to:
+  /// **'Map overlays remember my last choice'**
+  String get setMapSettingsCardRememberOverlays;
+
+  /// "Busy areas", "My people" and "Team" are names of map layers.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy areas, My people and Team stay on as you left them.'**
+  String get setMapSettingsCardRememberOverlaysHint;
+
+  /// No description provided for @setRulesTermsCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules & terms'**
+  String get setRulesTermsCardTitle;
+
+  /// No description provided for @setRulesTermsCardTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and conditions'**
+  String get setRulesTermsCardTerms;
+
+  /// No description provided for @setRulesTermsCardPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get setRulesTermsCardPrivacy;
+
+  /// Open-source software licences of the packages used by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get setRulesTermsCardLicenses;
+
+  /// No description provided for @setNewsOffersCardTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'News and offers turned on.'**
+  String get setNewsOffersCardTurnedOn;
+
+  /// No description provided for @setNewsOffersCardTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'News and offers turned off.'**
+  String get setNewsOffersCardTurnedOff;
+
+  /// No description provided for @setNewsOffersCardNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get setNewsOffersCardNotifications;
+
+  /// No description provided for @setNewsOffersCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'News and offers'**
+  String get setNewsOffersCardTitle;
+
+  /// Keep the word STOP in English: it is the keyword the SMS system reads.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements and promotions from GET.ride, by notification and by SMS. Off unless you turn it on. Reply STOP to a promotion SMS to turn it off. Trip, safety, payment and account messages always come.'**
+  String get setNewsOffersCardText;
+
+  /// No description provided for @setNavigationAppCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation app'**
+  String get setNavigationAppCardTitle;
+
+  /// "Navigate" is the name of the button on the driver's trip screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened by Navigate on a trip.'**
+  String get setNavigationAppCardSubtitle;
+
+  /// Under Waze: the Waze app is not on this phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not installed'**
+  String get setNavigationAppCardWazeNotInstalled;
+
+  /// No description provided for @setNavigationAppCardWazeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Waze if installed, otherwise the Waze website.'**
+  String get setNavigationAppCardWazeHint;
+
+  /// A phrase placed inside other sentences ("Your driver can see where you are waiting …", "Shared …."); lower case, no full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'from when a driver accepts until pickup, while GET.ride is open'**
+  String get setShowLocationScreenWhen;
+
+  /// {when} is setShowLocationScreenWhen ("from when a driver accepts until pickup, …").
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver can see where you are waiting {when}. It helps them find you and pick you up sooner.'**
+  String setShowLocationScreenExplanation(String when);
+
+  /// No description provided for @setShowLocationScreenWhoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees it'**
+  String get setShowLocationScreenWhoTitle;
+
+  /// No description provided for @setShowLocationScreenWhoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the driver who accepted your ride, on their map on the way to you. Other drivers and passengers never see it.'**
+  String get setShowLocationScreenWhoBody;
+
+  /// No description provided for @setShowLocationScreenWhenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When it starts and stops'**
+  String get setShowLocationScreenWhenTitle;
+
+  /// No description provided for @setShowLocationScreenWhenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It starts when a driver accepts and stops at pickup. It is sent only while GET.ride is open; a position more than a minute old is not shown.'**
+  String get setShowLocationScreenWhenBody;
+
+  /// No description provided for @setShowLocationScreenTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'During the trip'**
+  String get setShowLocationScreenTripTitle;
+
+  /// No description provided for @setShowLocationScreenTripBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is still used for safety checks (noticing if you and the car are apart), but the driver does not see it.'**
+  String get setShowLocationScreenTripBody;
+
+  /// No description provided for @setShowLocationScreenKeptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is kept'**
+  String get setShowLocationScreenKeptTitle;
+
+  /// No description provided for @setShowLocationScreenKeptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The last position sent stays with the ride, as its pickup and drop-off do. Turning this off before pickup removes it from the ride straight away.'**
+  String get setShowLocationScreenKeptBody;
+
+  /// How the rider's live location is shared with the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'How it\'s shared'**
+  String get setShowLocationScreenHowItsShared;
+
+  /// No description provided for @setShowLocationScreenGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get setShowLocationScreenGotIt;
+
+  /// No description provided for @setShowLocationScreenTileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show location to your driver'**
+  String get setShowLocationScreenTileTitle;
+
+  /// A setting that is switched on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get setShowLocationScreenOn;
+
+  /// A setting that is switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get setShowLocationScreenOff;
+
+  /// Page title: showing the rider's location to the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Show location'**
+  String get setShowLocationScreenTitle;
+
+  /// {when} is setShowLocationScreenWhen ("from when a driver accepts until pickup, …").
+  ///
+  /// In en, this message translates to:
+  /// **'Shared {when}.'**
+  String setShowLocationScreenShared(String when);
+
+  /// No description provided for @setShowLocationScreenOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver goes to the pickup point only. During the trip your location is still used for safety checks, not shown to the driver.'**
+  String get setShowLocationScreenOffNote;
+
+  /// No description provided for @setBlockedDriversScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked drivers'**
+  String get setBlockedDriversScreenTitle;
+
+  /// No description provided for @setBlockedDriversScreenTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'They don\'t see your requests'**
+  String get setBlockedDriversScreenTileSubtitle;
+
+  /// {name} is the driver's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is unblocked.'**
+  String setBlockedDriversScreenUnblocked(String name);
+
+  /// {count} is a number of drivers.
+  ///
+  /// In en, this message translates to:
+  /// **'A driver you block won\'t see your requests and can\'t send you offers. They aren\'t told. You can block up to {count} drivers, from a trip\'s receipt.'**
+  String setBlockedDriversScreenIntro(String count);
+
+  /// No description provided for @setBlockedDriversScreenEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked drivers'**
+  String get setBlockedDriversScreenEmptyTitle;
+
+  /// No description provided for @setBlockedDriversScreenEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Block a driver from the receipt of a trip with them.'**
+  String get setBlockedDriversScreenEmptyMessage;
+
+  /// No description provided for @setBlockedDriversScreenSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search blocked drivers'**
+  String get setBlockedDriversScreenSearch;
+
+  /// Button: stop blocking this driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get setBlockedDriversScreenUnblock;
+
+  /// Lower case, after the car: "Myvi · blocked 12/03/2026". {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'blocked {date}'**
+  String setBlockedDriversScreenBlockedOn(String date);
+
+  /// Dialog title: letting the app read the location even when it is closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Location all the time'**
+  String get setLocationCheckinsCardDisclosureTitle;
+
+  /// No description provided for @setLocationCheckinsCardNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get setLocationCheckinsCardNotNow;
+
+  /// No description provided for @setLocationCheckinsCardContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get setLocationCheckinsCardContinue;
+
+  /// No description provided for @setLocationCheckinsCardTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last location will be shared with GET.ride safety.'**
+  String get setLocationCheckinsCardTurnedOn;
+
+  /// No description provided for @setLocationCheckinsCardTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Nothing is shared when the app is closed.'**
+  String get setLocationCheckinsCardTurnedOff;
+
+  /// No description provided for @setLocationCheckinsCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my last location with GET.ride safety when the app is closed'**
+  String get setLocationCheckinsCardTitle;
+
+  /// No description provided for @setLocationCheckinsCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Off unless you turn it on. Your approximate location about every 15 minutes, so our safety team can see where you last were if you need help. Turn it off any time.'**
+  String get setLocationCheckinsCardSubtitle;
+
+  /// Phone permissions (location, camera, notifications…).
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get setPermissionsCardTitle;
+
+  /// No description provided for @setPermissionsCardIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What GET.ride needs to work fully. Tap one to change it.'**
+  String get setPermissionsCardIntro;
+
+  /// No description provided for @setPermissionsCardWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'What each one is for, in full'**
+  String get setPermissionsCardWhy;
+
+  /// No description provided for @setPermissionsCardReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the permissions'**
+  String get setPermissionsCardReadFailed;
+
+  /// No description provided for @setPermissionsCardTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get setPermissionsCardTryAgain;
+
+  /// Opens the phone's own Settings app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get setPermissionsCardOpenSettings;
+
+  /// Button: opens the phone's Location settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Location settings'**
+  String get permPermissionActionsOpenLocationSettings;
+
+  /// No description provided for @permPermissionActionsAllowLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get permPermissionActionsAllowLocation;
+
+  /// No description provided for @permPermissionActionsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get permPermissionActionsContinue;
+
+  /// Button: opens the phone's settings for this app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get permPermissionActionsOpenSettings;
+
+  /// No description provided for @permPermissionActionsAllowPrecise.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow precise location'**
+  String get permPermissionActionsAllowPrecise;
+
+  /// No description provided for @permPermissionActionsAllowNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get permPermissionActionsAllowNotifications;
+
+  /// Button in a web browser: shows how to allow the permission in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'How to allow'**
+  String get permPermissionActionsHowToAllow;
+
+  /// No description provided for @permPermissionActionsOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get permPermissionActionsOk;
+
+  /// No description provided for @permPermissionActionsNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get permPermissionActionsNotNow;
+
+  /// The icon of the app on the phone's home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get setAppIconScreenTitle;
+
+  /// App icon choice: the icon changes by itself with festivals and sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get setAppIconScreenAutomatic;
+
+  /// No description provided for @setAppIconScreenLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride chooses the app icon for now.'**
+  String get setAppIconScreenLocked;
+
+  /// {icon} is the name of the current icon, ending with a full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes with festivals, seasons and sales. Now: {icon}'**
+  String setAppIconScreenAutomaticNow(String icon);
+
+  /// {icon} is the name of the icon, ending with a full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'The icon GET.ride chooses: {icon}'**
+  String setAppIconScreenChosenByUs(String icon);
+
+  /// No description provided for @setAppIconScreenFestivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Festivals and seasons'**
+  String get setAppIconScreenFestivals;
+
+  /// No description provided for @setAppIconScreenSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales and payday'**
+  String get setAppIconScreenSales;
+
+  /// No description provided for @setAppIconScreenIosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your iPhone says so when the icon changes. In dark mode the icon turns dark too.'**
+  String get setAppIconScreenIosNote;
+
+  /// No description provided for @setAppIconScreenAndroidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The new icon shows on your home screen once you leave the app. In dark mode the icon turns dark too.'**
+  String get setAppIconScreenAndroidNote;
+
+  /// Used inside a sentence when the masked phone number is unknown: "Support is moving your account to the new number."
+  ///
+  /// In en, this message translates to:
+  /// **'the new number'**
+  String get setConfirmNumberScreenTheNewNumber;
+
+  /// No description provided for @setConfirmNumberScreenWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your new number'**
+  String get setConfirmNumberScreenWaitingTitle;
+
+  /// {phone} is a masked phone number (or "the new number").
+  ///
+  /// In en, this message translates to:
+  /// **'Support is moving your get.ride account to {phone}. Once you confirm, you sign in with it, and the old number no longer works. Your PIN stays the same.'**
+  String setConfirmNumberScreenWaitingBody(String phone);
+
+  /// No description provided for @setConfirmNumberScreenConfirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number confirmed'**
+  String get setConfirmNumberScreenConfirmedTitle;
+
+  /// {phone} is a masked phone number (or "the new number").
+  ///
+  /// In en, this message translates to:
+  /// **'Your get.ride account now signs in with {phone}.'**
+  String setConfirmNumberScreenConfirmedBody(String phone);
+
+  /// No description provided for @setConfirmNumberScreenExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This link has expired'**
+  String get setConfirmNumberScreenExpiredTitle;
+
+  /// No description provided for @setConfirmNumberScreenExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask support to send a new one.'**
+  String get setConfirmNumberScreenExpiredBody;
+
+  /// No description provided for @setConfirmNumberScreenInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This link is not valid'**
+  String get setConfirmNumberScreenInvalidTitle;
+
+  /// No description provided for @setConfirmNumberScreenInvalidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the text you got, or ask support to send a new one.'**
+  String get setConfirmNumberScreenInvalidBody;
+
+  /// No description provided for @setConfirmNumberScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New phone number'**
+  String get setConfirmNumberScreenTitle;
+
+  /// No description provided for @setConfirmNumberScreenConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new number'**
+  String get setConfirmNumberScreenConfirm;
+
+  /// No description provided for @setConfirmNumberScreenOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open get.ride'**
+  String get setConfirmNumberScreenOpenApp;
+
+  /// {phone} is a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is now {phone}.'**
+  String setChangePhoneScreenChanged(String phone);
+
+  /// No description provided for @setChangePhoneScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change phone number'**
+  String get setChangePhoneScreenTitle;
+
+  /// {phone} is a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Current number: {phone}'**
+  String setChangePhoneScreenCurrent(String phone);
+
+  /// No description provided for @setChangePhoneScreenEnterNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new number. We will text a code to it to confirm.'**
+  String get setChangePhoneScreenEnterNew;
+
+  /// No description provided for @setChangePhoneScreenNewNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'New phone number'**
+  String get setChangePhoneScreenNewNumber;
+
+  /// {phone} is a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {phone}.'**
+  String setChangePhoneScreenEnterCode(String phone);
+
+  /// Field label: the code received by SMS.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get setChangePhoneScreenCode;
+
+  /// No description provided for @setChangePhoneScreenDifferentNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different number'**
+  String get setChangePhoneScreenDifferentNumber;
+
+  /// No description provided for @setChangePhoneScreenSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get setChangePhoneScreenSendCode;
+
+  /// No description provided for @setChangePhoneScreenConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new number'**
+  String get setChangePhoneScreenConfirm;
+
+  /// No description provided for @setChangePhoneScreenPinSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in PIN stays the same.'**
+  String get setChangePhoneScreenPinSame;
+
+  /// No description provided for @setChangePinScreenSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to reset your PIN.'**
+  String get setChangePinScreenSignInAgain;
+
+  /// No description provided for @setChangePinScreenCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent'**
+  String get setChangePinScreenCodeSent;
+
+  /// No description provided for @setChangePinScreenUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN Has Been Updated'**
+  String get setChangePinScreenUpdated;
+
+  /// No description provided for @setChangePinScreenSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN Has Been Set'**
+  String get setChangePinScreenSet;
+
+  /// No description provided for @setChangePinScreenUseNextTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it the next time you sign in.'**
+  String get setChangePinScreenUseNextTime;
+
+  /// No description provided for @setChangePinScreenUseNextTimeMayText.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it the next time you sign in. We may text you a code once to confirm it\'s you.'**
+  String get setChangePinScreenUseNextTimeMayText;
+
+  /// No description provided for @setChangePinScreenClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get setChangePinScreenClose;
+
+  /// No description provided for @setChangePinScreenChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get setChangePinScreenChangeTitle;
+
+  /// No description provided for @setChangePinScreenSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set PIN'**
+  String get setChangePinScreenSetTitle;
+
+  /// No description provided for @setChangePinScreenForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN? Verify by SMS'**
+  String get setChangePinScreenForgot;
+
+  /// No description provided for @setChangePinScreenResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get setChangePinScreenResend;
+
+  /// No description provided for @setPasskeysScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkeys'**
+  String get setPasskeysScreenTitle;
+
+  /// No description provided for @setPasskeysScreenTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your face or fingerprint'**
+  String get setPasskeysScreenTileSubtitle;
+
+  /// No description provided for @setPasskeysScreenSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey saved. Next time, sign in with it.'**
+  String get setPasskeysScreenSaved;
+
+  /// No description provided for @setPasskeysScreenCouldNotSave.
+  ///
+  /// In en, this message translates to:
+  /// **'The passkey could not be saved on this device.'**
+  String get setPasskeysScreenCouldNotSave;
+
+  /// No description provided for @setPasskeysScreenRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this passkey?'**
+  String get setPasskeysScreenRemoveTitle;
+
+  /// No description provided for @setPasskeysScreenRemoveBodyThis.
+  ///
+  /// In en, this message translates to:
+  /// **'This passkey will no longer sign in to your account. You can still sign in with your number and PIN.'**
+  String get setPasskeysScreenRemoveBodyThis;
+
+  /// {name} is the passkey's name, such as "iPhone".
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will no longer sign in to your account. You can still sign in with your number and PIN.'**
+  String setPasskeysScreenRemoveBody(String name);
+
+  /// No description provided for @setPasskeysScreenCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get setPasskeysScreenCancel;
+
+  /// No description provided for @setPasskeysScreenRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get setPasskeysScreenRemove;
+
+  /// No description provided for @setPasskeysScreenIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A passkey lets you sign in with your face, fingerprint or screen lock instead of your number and PIN. It stays on your device (or your Apple or Google account) and only works for GET.ride.'**
+  String get setPasskeysScreenIntro;
+
+  /// Button: open the website address {host} (such as www.getride.my).
+  ///
+  /// In en, this message translates to:
+  /// **'Open {host}'**
+  String setPasskeysScreenOpenHost(String host);
+
+  /// No description provided for @setPasskeysScreenSaveOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a passkey on this device'**
+  String get setPasskeysScreenSaveOnDevice;
+
+  /// No description provided for @setPasskeysScreenSavedList.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved passkeys'**
+  String get setPasskeysScreenSavedList;
+
+  /// No description provided for @setPasskeysScreenNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet.'**
+  String get setPasskeysScreenNoneYet;
+
+  /// No description provided for @setPasskeysScreenPasskey.
+  ///
+  /// In en, this message translates to:
+  /// **'Passkey'**
+  String get setPasskeysScreenPasskey;
+
+  /// {date} is the date the passkey was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {date}'**
+  String setPasskeysScreenSavedOn(String date);
+
+  /// {saved} and {used} are dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {saved} · last used {used}'**
+  String setPasskeysScreenSavedOnLastUsed(String saved, String used);
+
+  /// No description provided for @setPasskeysScreenOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster sign-in next time?'**
+  String get setPasskeysScreenOfferTitle;
+
+  /// No description provided for @setPasskeysScreenOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a passkey and sign in with your face or fingerprint, without your number, PIN or SMS.'**
+  String get setPasskeysScreenOfferBody;
+
+  /// No description provided for @setPasskeysScreenOfferSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a passkey'**
+  String get setPasskeysScreenOfferSave;
+
+  /// No description provided for @setPasskeysScreenNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get setPasskeysScreenNotNow;
+
+  /// No description provided for @setDeleteAccountScreenSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to delete your account.'**
+  String get setDeleteAccountScreenSignInAgain;
+
+  /// No description provided for @setDeleteAccountScreenDeletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted'**
+  String get setDeleteAccountScreenDeletedTitle;
+
+  /// No description provided for @setDeleteAccountScreenDeletedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for riding with GET.ride. You can sign up again with your number at any time.'**
+  String get setDeleteAccountScreenDeletedBody;
+
+  /// No description provided for @setDeleteAccountScreenClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get setDeleteAccountScreenClose;
+
+  /// No description provided for @setDeleteAccountScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get setDeleteAccountScreenTitle;
+
+  /// No description provided for @setDeleteAccountScreenTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get setDeleteAccountScreenTryAgain;
+
+  /// No description provided for @setDeleteAccountScreenQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your GET.ride account?'**
+  String get setDeleteAccountScreenQuestion;
+
+  /// No description provided for @setDeleteAccountScreenReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you leaving? (optional)'**
+  String get setDeleteAccountScreenReason;
+
+  /// No description provided for @setDeleteAccountScreenActiveRide.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a ride under way. You can delete your account once it ends.'**
+  String get setDeleteAccountScreenActiveRide;
+
+  /// No description provided for @setDeleteAccountScreenDeleteMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get setDeleteAccountScreenDeleteMine;
+
+  /// No description provided for @setDeleteAccountScreenKeepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get setDeleteAccountScreenKeepMine;
+
+  /// No description provided for @setDeleteAccountScreenEnterPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN'**
+  String get setDeleteAccountScreenEnterPin;
+
+  /// No description provided for @setDeleteAccountScreenEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent'**
+  String get setDeleteAccountScreenEnterCode;
+
+  /// No description provided for @setDeleteAccountScreenPinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you to delete your account. This can\'t be undone.'**
+  String get setDeleteAccountScreenPinBody;
+
+  /// No description provided for @setDeleteAccountScreenCodeBodyYourNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'We texted a 6-digit code to your number. Enter it to delete your account.'**
+  String get setDeleteAccountScreenCodeBodyYourNumber;
+
+  /// {phone} is a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'We texted a 6-digit code to {phone}. Enter it to delete your account.'**
+  String setDeleteAccountScreenCodeBody(String phone);
+
+  /// No description provided for @setDeleteAccountScreenUseSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Use an SMS code instead'**
+  String get setDeleteAccountScreenUseSms;
+
+  /// No description provided for @setDeleteAccountScreenResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get setDeleteAccountScreenResend;
+
+  /// Keep the example number +60123456789 as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the full number with its country code, e.g. +60123456789.'**
+  String get setAuthDiagnosticsScreenFullNumber;
+
+  /// No description provided for @setAuthDiagnosticsScreenSendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a real SMS?'**
+  String get setAuthDiagnosticsScreenSendTitle;
+
+  /// {phone} is a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'A sign-in code will be texted to {phone}.'**
+  String setAuthDiagnosticsScreenSendBody(String phone);
+
+  /// No description provided for @setAuthDiagnosticsScreenCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get setAuthDiagnosticsScreenCancel;
+
+  /// No description provided for @setAuthDiagnosticsScreenSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get setAuthDiagnosticsScreenSend;
+
+  /// No description provided for @setAuthDiagnosticsScreenCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Report copied'**
+  String get setAuthDiagnosticsScreenCopied;
+
+  /// No description provided for @setAuthDiagnosticsScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection diagnostics'**
+  String get setAuthDiagnosticsScreenTitle;
+
+  /// No description provided for @setAuthDiagnosticsScreenCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy report'**
+  String get setAuthDiagnosticsScreenCopy;
+
+  /// No description provided for @setAuthDiagnosticsScreenIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks each step between this device and the GET.ride server. Copy the report and send it to support if something fails.'**
+  String get setAuthDiagnosticsScreenIntro;
+
+  /// No description provided for @setAuthDiagnosticsScreenRunAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Run again'**
+  String get setAuthDiagnosticsScreenRunAgain;
+
+  /// No description provided for @setAuthDiagnosticsScreenCodeNotArriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in code not arriving?'**
+  String get setAuthDiagnosticsScreenCodeNotArriving;
+
+  /// No description provided for @setAuthDiagnosticsScreenSendsOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends one real SMS to the number you enter.'**
+  String get setAuthDiagnosticsScreenSendsOne;
+
+  /// No description provided for @setAuthDiagnosticsScreenPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number with country code'**
+  String get setAuthDiagnosticsScreenPhoneLabel;
+
+  /// No description provided for @setAuthDiagnosticsScreenSendTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test code'**
+  String get setAuthDiagnosticsScreenSendTest;
+
+  /// No description provided for @setDeleteAccountWebScreenEnterNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your mobile number.'**
+  String get setDeleteAccountWebScreenEnterNumber;
+
+  /// No description provided for @setDeleteAccountWebScreenKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is kept. You have been signed out of this page.'**
+  String get setDeleteAccountWebScreenKept;
+
+  /// No description provided for @setDeleteAccountWebScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account'**
+  String get setDeleteAccountWebScreenTitle;
+
+  /// No description provided for @setDeleteAccountWebScreenHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your GET.ride account'**
+  String get setDeleteAccountWebScreenHeading;
+
+  /// {developer} is the company's legal name; do not translate it.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride is a ride-hailing app made by {developer}. On this page you can ask us to delete your GET.ride account and the data that goes with it, without the app.'**
+  String setDeleteAccountWebScreenDeveloper(String developer);
+
+  /// Heading over two ways to delete the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how'**
+  String get setDeleteAccountWebScreenChooseHow;
+
+  /// No description provided for @setDeleteAccountWebScreenInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Already signed in to GET.ride here? Delete it in your account settings'**
+  String get setDeleteAccountWebScreenInApp;
+
+  /// No description provided for @setDeleteAccountWebScreenQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get setDeleteAccountWebScreenQuestions;
+
+  /// {contact} is the support email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to {contact}. If you can\'t receive texts on your number any more, write to us from the email on your account, or tell us the number and when you last used GET.ride.'**
+  String setDeleteAccountWebScreenWriteTo(String contact);
+
+  /// No description provided for @setDeleteAccountWebScreenRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How long we keep your data, and why'**
+  String get setDeleteAccountWebScreenRetentionTitle;
+
+  /// No description provided for @setDeleteAccountWebScreenSignInWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in and delete'**
+  String get setDeleteAccountWebScreenSignInWay;
+
+  /// No description provided for @setDeleteAccountWebScreenSignInWayText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your number and a texted code. Your account is deleted straight away.'**
+  String get setDeleteAccountWebScreenSignInWayText;
+
+  /// No description provided for @setDeleteAccountWebScreenPhoneWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Request by phone'**
+  String get setDeleteAccountWebScreenPhoneWay;
+
+  /// No description provided for @setDeleteAccountWebScreenPhoneWayText.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t sign in? Confirm your number with a texted code and we delete the account for you.'**
+  String get setDeleteAccountWebScreenPhoneWayText;
+
+  /// Heading over a numbered list of steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get setDeleteAccountWebScreenSteps;
+
+  /// No description provided for @setDeleteAccountWebScreenMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get setDeleteAccountWebScreenMobileNumber;
+
+  /// No description provided for @setDeleteAccountWebScreenTextMeCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Text me a code'**
+  String get setDeleteAccountWebScreenTextMeCode;
+
+  /// No description provided for @setDeleteAccountWebScreenReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you leaving? (optional)'**
+  String get setDeleteAccountWebScreenReason;
+
+  /// No description provided for @setDeleteAccountWebScreenNewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get setDeleteAccountWebScreenNewCode;
+
+  /// No description provided for @setDeleteAccountWebScreenChangeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get setDeleteAccountWebScreenChangeNumber;
+
+  /// {phone} is a phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in as {phone}.'**
+  String setDeleteAccountWebScreenSignedInAs(String phone);
+
+  /// No description provided for @setDeleteAccountWebScreenActiveRide.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a ride under way. You can delete your account once it ends.'**
+  String get setDeleteAccountWebScreenActiveRide;
+
+  /// No description provided for @setDeleteAccountWebScreenDeleteMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get setDeleteAccountWebScreenDeleteMine;
+
+  /// No description provided for @setDeleteAccountWebScreenKeepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get setDeleteAccountWebScreenKeepMine;
+
+  /// No description provided for @setDeleteAccountWebScreenReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Request received'**
+  String get setDeleteAccountWebScreenReceived;
+
+  /// No description provided for @setDeleteAccountWebScreenDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted'**
+  String get setDeleteAccountWebScreenDeleted;
+
+  /// {date} is a date such as "9 Nov 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'Your GET.ride account will be deleted on {date}. We have signed it out on every device. Changed your mind? Sign in to GET.ride again before then and the request is cancelled.'**
+  String setDeleteAccountWebScreenDeletedOn(String date);
+
+  /// {days} is a number of days already written out, such as "30 days".
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for riding with GET.ride. Your personal details are wiped after {days}, as set out below.'**
+  String setDeleteAccountWebScreenThankYou(String days);
 }
 
 class _AppLocalizationsDelegate

@@ -11,6 +11,7 @@ import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../core/installed_app.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// Hidden screen for "I can't sign in" (Expo `/auth-diagnostics`), reached
 /// from the "Not Connected to server" popup. Works signed out.
@@ -63,15 +64,15 @@ class _AuthDiagnosticsScreenState extends State<AuthDiagnosticsScreen> {
 
   Future<void> _send() async {
     final digits = _phone.text.replaceAll(RegExp(r'\D'), '');
-    if (digits.length < 8) return showInfo(context, 'Enter the full number with its country code, e.g. +60123456789.');
+    if (digits.length < 8) return showInfo(context, context.t.setAuthDiagnosticsScreenFullNumber);
     final ok = await showAppDialog<bool>(id: 'auth-diagnostics.send',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Send a real SMS?'),
-        content: Text('A sign-in code will be texted to ${normalizeE164(digits)}.'),
+        title: Text(c.t.setAuthDiagnosticsScreenSendTitle),
+        content: Text(c.t.setAuthDiagnosticsScreenSendBody(normalizeE164(digits))),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Send')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.setAuthDiagnosticsScreenCancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(c.t.setAuthDiagnosticsScreenSend)),
         ],
       ),
     );
@@ -93,7 +94,7 @@ class _AuthDiagnosticsScreenState extends State<AuthDiagnosticsScreen> {
       platform: kIsWeb ? 'web' : defaultTargetPlatform.name,
     );
     await Clipboard.setData(ClipboardData(text: report));
-    if (mounted) showInfo(context, 'Report copied');
+    if (mounted) showInfo(context, context.t.setAuthDiagnosticsScreenCopied);
   }
 
   @override
@@ -104,10 +105,10 @@ class _AuthDiagnosticsScreenState extends State<AuthDiagnosticsScreen> {
         // Opened by its address (a reload) there is nothing below: back goes
         // home, which is sign-in when signed out.
         leading: const BackOrGoButton(fallback: '/'),
-        title: const Text('Connection diagnostics'),
+        title: Text(context.t.setAuthDiagnosticsScreenTitle),
         actions: [
           IconButton(
-            tooltip: 'Copy report',
+            tooltip: context.t.setAuthDiagnosticsScreenCopy,
             onPressed: _running || _steps.isEmpty ? null : _copy,
             icon: const Icon(Icons.copy_all_outlined),
           ),
@@ -122,8 +123,7 @@ class _AuthDiagnosticsScreenState extends State<AuthDiagnosticsScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Checks each step between this device and the GET.ride server. '
-                  'Copy the report and send it to support if something fails.',
+                  context.t.setAuthDiagnosticsScreenIntro,
                   style: t.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 12),
@@ -133,12 +133,12 @@ class _AuthDiagnosticsScreenState extends State<AuthDiagnosticsScreen> {
                 BusyButton.outlined(
                   onPressed: _running ? null : _run,
                   icon: const Icon(Icons.refresh),
-                  child: const Text('Run again'),
+                  child: Text(context.t.setAuthDiagnosticsScreenRunAgain),
                 ),
                 const SizedBox(height: 24),
-                Text('Sign-in code not arriving?', style: t.textTheme.titleSmall),
+                Text(context.t.setAuthDiagnosticsScreenCodeNotArriving, style: t.textTheme.titleSmall),
                 const SizedBox(height: 4),
-                Text('Sends one real SMS to the number you enter.', style: t.textTheme.bodySmall),
+                Text(context.t.setAuthDiagnosticsScreenSendsOne, style: t.textTheme.bodySmall),
                 const SizedBox(height: 8),
                 // Its own node for screen readers: unwrapped, the field took
                 // in every line of the page above it.
@@ -147,14 +147,14 @@ class _AuthDiagnosticsScreenState extends State<AuthDiagnosticsScreen> {
                   child: TextField(
                     controller: _phone,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(labelText: 'Phone number with country code'),
+                    decoration: InputDecoration(labelText: context.t.setAuthDiagnosticsScreenPhoneLabel),
                   ),
                 ),
                 const SizedBox(height: 8),
                 BusyButton.tonal(
                   onPressed: _sending ? null : _send,
                   icon: const Icon(Icons.sms_outlined),
-                  child: const Text('Send test code'),
+                  child: Text(context.t.setAuthDiagnosticsScreenSendTest),
                 ),
               ],
             ),

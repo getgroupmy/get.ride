@@ -11,6 +11,7 @@ import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/dial_country_picker.dart';
+import '../../l10n/l10n.dart';
 
 /// Whether [local] (after [dialCode]) is a number Send code can go with:
 /// at least 9 characters composed, as the sign-in page checks.
@@ -115,7 +116,7 @@ class _ChangePhoneScreenState extends ConsumerState<ChangePhoneScreen> {
         ref.invalidate(myPhoneProposalProvider);
       }
       if (!mounted) return;
-      showInfo(context, 'Your phone number is now $phone.');
+      showInfo(context, context.t.setChangePhoneScreenChanged(phone));
       await Navigator.of(context).maybePop();
     } catch (e) {
       if (mounted) setState(() => _error = errorText(e));
@@ -130,7 +131,7 @@ class _ChangePhoneScreenState extends ConsumerState<ChangePhoneScreen> {
     final current = ref.watch(profileProvider).value?.phone;
     final sent = _sentTo;
     return Scaffold(
-      appBar: AppBar(title: const Text('Change phone number')),
+      appBar: AppBar(title: Text(context.t.setChangePhoneScreenTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -140,10 +141,10 @@ class _ChangePhoneScreenState extends ConsumerState<ChangePhoneScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (current != null && current.isNotEmpty)
-                  Text('Current number: ${normalizeE164(current)}', style: t.textTheme.bodyMedium),
+                  Text(context.t.setChangePhoneScreenCurrent(normalizeE164(current)), style: t.textTheme.bodyMedium),
                 const SizedBox(height: 16),
                 if (sent == null) ...[
-                  Text('Enter your new number. We will text a code to it to confirm.', style: t.textTheme.bodyMedium),
+                  Text(context.t.setChangePhoneScreenEnterNew, style: t.textTheme.bodyMedium),
                   const SizedBox(height: 12),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,7 +169,7 @@ class _ChangePhoneScreenState extends ConsumerState<ChangePhoneScreen> {
                           enabled: !_busy,
                           keyboardType: TextInputType.phone,
                           inputFormatters: [FilteringTextInputFormatter.digitsOnly, const NoTrunkZeroFormatter()],
-                          decoration: const InputDecoration(labelText: 'New phone number'),
+                          decoration: InputDecoration(labelText: context.t.setChangePhoneScreenNewNumber),
                           onChanged: (_) => setState(() {}),
                           onSubmitted: (_) => _send(),
                         ),
@@ -176,7 +177,7 @@ class _ChangePhoneScreenState extends ConsumerState<ChangePhoneScreen> {
                     ],
                   ),
                 ] else ...[
-                  Text('Enter the 6-digit code sent to $sent.', style: t.textTheme.bodyMedium),
+                  Text(context.t.setChangePhoneScreenEnterCode(sent), style: t.textTheme.bodyMedium),
                   const SizedBox(height: 12),
                   TextField(
                     key: const ValueKey('change-code'),
@@ -188,7 +189,7 @@ class _ChangePhoneScreenState extends ConsumerState<ChangePhoneScreen> {
                     autofillHints: const [AutofillHints.oneTimeCode],
                     maxLength: 6,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: const InputDecoration(labelText: 'Code'),
+                    decoration: InputDecoration(labelText: context.t.setChangePhoneScreenCode),
                     onChanged: (_) => setState(() {}),
                     onSubmitted: (_) => _confirm(),
                   ),
@@ -199,7 +200,7 @@ class _ChangePhoneScreenState extends ConsumerState<ChangePhoneScreen> {
                             _sentTo = null;
                             _code.clear();
                           }),
-                    child: const Text('Use a different number'),
+                    child: Text(context.t.setChangePhoneScreenDifferentNumber),
                   ),
                 ],
                 if (_error != null) ...[
@@ -214,10 +215,10 @@ class _ChangePhoneScreenState extends ConsumerState<ChangePhoneScreen> {
                       : (sent == null ? _send : _confirm),
                   child: _busy
                       ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                      : Text(sent == null ? 'Send code' : 'Confirm new number'),
+                      : Text(sent == null ? context.t.setChangePhoneScreenSendCode : context.t.setChangePhoneScreenConfirm),
                 ),
                 const SizedBox(height: 12),
-                Text('Your sign-in PIN stays the same.', style: t.textTheme.bodySmall),
+                Text(context.t.setChangePhoneScreenPinSame, style: t.textTheme.bodySmall),
               ],
             ),
           ),

@@ -13,6 +13,7 @@ import '../../providers.dart' show profileProvider, supabaseProvider;
 import '../../widgets/permissions_notice.dart';
 import '../../data/permission_probe.dart';
 import '../permissions/permission_actions.dart';
+import '../../l10n/l10n.dart';
 
 final permissionStatusesProvider = FutureProvider.autoDispose<Map<AppPermission, PermState>>(
   (ref) => ref.watch(permissionProbeProvider).statuses(),
@@ -91,12 +92,12 @@ class _PermissionsCardState extends ConsumerState<PermissionsCard> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: Text('Permissions', style: t.textTheme.titleMedium),
+              child: Text(context.t.setPermissionsCardTitle, style: t.textTheme.titleMedium),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
               child: Text(
-                'What GET.ride needs to work fully. Tap one to change it.',
+                context.t.setPermissionsCardIntro,
                 style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
             ),
@@ -108,7 +109,7 @@ class _PermissionsCardState extends ConsumerState<PermissionsCard> {
                 child: TextButton.icon(
                   key: const ValueKey('permissions-why'),
                   icon: const Icon(Icons.info_outline),
-                  label: const Text('What each one is for, in full'),
+                  label: Text(context.t.setPermissionsCardWhy),
                   onPressed: () => unawaited(_why()),
                 ),
               ),
@@ -146,10 +147,10 @@ class _PermissionsCardState extends ConsumerState<PermissionsCard> {
                 },
               ),
               AsyncError() => ListTile(
-                title: const Text("Couldn't read the permissions"),
+                title: Text(context.t.setPermissionsCardReadFailed),
                 trailing: TextButton(
                   onPressed: () => ref.invalidate(permissionStatusesProvider),
-                  child: const Text('Try again'),
+                  child: Text(context.t.setPermissionsCardTryAgain),
                 ),
               ),
               _ => const Padding(
@@ -167,7 +168,7 @@ class _PermissionsCardState extends ConsumerState<PermissionsCard> {
                   key: const ValueKey('permissions-open-settings'),
                   onPressed: () => unawaited(ref.read(permissionProbeProvider).openAppSettings()),
                   icon: const Icon(Icons.settings_outlined),
-                  label: const Text('Open Settings'),
+                  label: Text(context.t.setPermissionsCardOpenSettings),
                 ),
               ),
           ],

@@ -21338,4 +21338,767 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'कोड जाँचें';
+
+  @override
+  String get authPasskeyFailureDomainNotAssociated =>
+      'This app is not set up for passkeys on this system yet. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.';
+
+  @override
+  String get authPasskeyFailureSiteMismatch =>
+      'Your browser refused the passkey: this site\'s passkey setting doesn\'t match its address. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.';
+
+  @override
+  String get authPasskeyFailureAlreadySaved =>
+      'A passkey for this account is already saved on this device.';
+
+  @override
+  String get authPasskeyFailureBrowserCantSave =>
+      'This browser can\'t save a passkey. Try another browser, or sign in with your PIN.';
+
+  @override
+  String get authPasskeyFailureBrowserCantUse =>
+      'This browser can\'t use a passkey. Try another browser, or sign in with your PIN.';
+
+  @override
+  String get authPasskeyFailureNoScreenLockSave =>
+      'This device can\'t save a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.';
+
+  @override
+  String get authPasskeyFailureNoScreenLockUse =>
+      'This device can\'t use a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.';
+
+  @override
+  String authPasskeyFailureBrowserRefusedCreating(String name) {
+    return 'Your browser refused the passkey ($name). Try again, or sign in with your PIN.';
+  }
+
+  @override
+  String authPasskeyFailureBrowserRefusedSignIn(String name) {
+    return 'Your browser refused the passkey ($name). Sign in with your PIN instead.';
+  }
+
+  @override
+  String get authPasskeyNotSwitchedOn =>
+      'Passkeys are not switched on for this system yet.';
+
+  @override
+  String get authPasskeyNativeNoneSaved =>
+      'There is no passkey saved on this device for this account. Sign in with your PIN, then save one from Settings. After that this button will work here.';
+
+  @override
+  String get authPasskeyNativeNoGoogleAccount =>
+      'Android saves passkeys to your Google account, and there is none signed in on this device. Add one in Settings, or sign in with your PIN.';
+
+  @override
+  String get authPasskeyNativeSyncUnavailable =>
+      'Android cannot reach the account it saves passkeys to. Check that Google Password Manager is switched on for this device, or sign in with your PIN.';
+
+  @override
+  String get authPasskeyNativeUnsupported =>
+      'This device cannot use passkeys. Sign in with your PIN.';
+
+  @override
+  String get authPasskeyNativeTimedOut =>
+      'The passkey prompt timed out. Try again, or sign in with your PIN.';
+
+  @override
+  String get authPasskeyNativeAlreadyHasOne =>
+      'This device already has a passkey for this account. Use it to sign in, or save one somewhere else, such as another phone or a security key.';
+
+  @override
+  String get authPasskeyNativeDetailChallenge =>
+      'the sign-in challenge was not in the expected format';
+
+  @override
+  String get authPasskeyNativeDetailCredentialId =>
+      'a saved passkey was named in a format this app could not read';
+
+  @override
+  String get authPasskeyNativeDetailUserId =>
+      'the account identifier was not in the expected format';
+
+  @override
+  String get authPasskeyNativeDetailOptions =>
+      'the sign-in options could not be read';
+
+  @override
+  String get authPasskeyNativeCouldNotUse =>
+      'The passkey could not be used on this device. Sign in with your PIN instead.';
+
+  @override
+  String authPasskeyNativeUnreadable(String detail) {
+    return 'The security check could not be set up, because this system sent something this app could not read ($detail). It is a fault on the site rather than anything you have done: please tell GET.ride support, and sign in with your PIN for now.';
+  }
+
+  @override
+  String get setMapSettingsCardTitle => 'Map';
+
+  @override
+  String get setMapSettingsCardShowCars => 'Show cars near me on the map';
+
+  @override
+  String get setMapSettingsCardShowCarsHint =>
+      'Your region shows free cars around you. Turn off to hide them.';
+
+  @override
+  String get setMapSettingsCardRememberOverlays =>
+      'Map overlays remember my last choice';
+
+  @override
+  String get setMapSettingsCardRememberOverlaysHint =>
+      'Busy areas, My people and Team stay on as you left them.';
+
+  @override
+  String get setRulesTermsCardTitle => 'Rules & terms';
+
+  @override
+  String get setRulesTermsCardTerms => 'Terms and conditions';
+
+  @override
+  String get setRulesTermsCardPrivacy => 'Privacy Policy';
+
+  @override
+  String get setRulesTermsCardLicenses => 'Licenses';
+
+  @override
+  String get setNewsOffersCardTurnedOn => 'News and offers turned on.';
+
+  @override
+  String get setNewsOffersCardTurnedOff => 'News and offers turned off.';
+
+  @override
+  String get setNewsOffersCardNotifications => 'Notifications';
+
+  @override
+  String get setNewsOffersCardTitle => 'News and offers';
+
+  @override
+  String get setNewsOffersCardText =>
+      'Announcements and promotions from GET.ride, by notification and by SMS. Off unless you turn it on. Reply STOP to a promotion SMS to turn it off. Trip, safety, payment and account messages always come.';
+
+  @override
+  String get setNavigationAppCardTitle => 'Navigation app';
+
+  @override
+  String get setNavigationAppCardSubtitle => 'Opened by Navigate on a trip.';
+
+  @override
+  String get setNavigationAppCardWazeNotInstalled => 'Not installed';
+
+  @override
+  String get setNavigationAppCardWazeHint =>
+      'Opens Waze if installed, otherwise the Waze website.';
+
+  @override
+  String get setShowLocationScreenWhen =>
+      'from when a driver accepts until pickup, while GET.ride is open';
+
+  @override
+  String setShowLocationScreenExplanation(String when) {
+    return 'Your driver can see where you are waiting $when. It helps them find you and pick you up sooner.';
+  }
+
+  @override
+  String get setShowLocationScreenWhoTitle => 'Who sees it';
+
+  @override
+  String get setShowLocationScreenWhoBody =>
+      'Only the driver who accepted your ride, on their map on the way to you. Other drivers and passengers never see it.';
+
+  @override
+  String get setShowLocationScreenWhenTitle => 'When it starts and stops';
+
+  @override
+  String get setShowLocationScreenWhenBody =>
+      'It starts when a driver accepts and stops at pickup. It is sent only while GET.ride is open; a position more than a minute old is not shown.';
+
+  @override
+  String get setShowLocationScreenTripTitle => 'During the trip';
+
+  @override
+  String get setShowLocationScreenTripBody =>
+      'Your location is still used for safety checks (noticing if you and the car are apart), but the driver does not see it.';
+
+  @override
+  String get setShowLocationScreenKeptTitle => 'What is kept';
+
+  @override
+  String get setShowLocationScreenKeptBody =>
+      'The last position sent stays with the ride, as its pickup and drop-off do. Turning this off before pickup removes it from the ride straight away.';
+
+  @override
+  String get setShowLocationScreenHowItsShared => 'How it\'s shared';
+
+  @override
+  String get setShowLocationScreenGotIt => 'Got it';
+
+  @override
+  String get setShowLocationScreenTileTitle => 'Show location to your driver';
+
+  @override
+  String get setShowLocationScreenOn => 'On';
+
+  @override
+  String get setShowLocationScreenOff => 'Off';
+
+  @override
+  String get setShowLocationScreenTitle => 'Show location';
+
+  @override
+  String setShowLocationScreenShared(String when) {
+    return 'Shared $when.';
+  }
+
+  @override
+  String get setShowLocationScreenOffNote =>
+      'Your driver goes to the pickup point only. During the trip your location is still used for safety checks, not shown to the driver.';
+
+  @override
+  String get setBlockedDriversScreenTitle => 'Blocked drivers';
+
+  @override
+  String get setBlockedDriversScreenTileSubtitle =>
+      'They don\'t see your requests';
+
+  @override
+  String setBlockedDriversScreenUnblocked(String name) {
+    return '$name is unblocked.';
+  }
+
+  @override
+  String setBlockedDriversScreenIntro(String count) {
+    return 'A driver you block won\'t see your requests and can\'t send you offers. They aren\'t told. You can block up to $count drivers, from a trip\'s receipt.';
+  }
+
+  @override
+  String get setBlockedDriversScreenEmptyTitle => 'No blocked drivers';
+
+  @override
+  String get setBlockedDriversScreenEmptyMessage =>
+      'Block a driver from the receipt of a trip with them.';
+
+  @override
+  String get setBlockedDriversScreenSearch => 'Search blocked drivers';
+
+  @override
+  String get setBlockedDriversScreenUnblock => 'Unblock';
+
+  @override
+  String setBlockedDriversScreenBlockedOn(String date) {
+    return 'blocked $date';
+  }
+
+  @override
+  String get setLocationCheckinsCardDisclosureTitle => 'Location all the time';
+
+  @override
+  String get setLocationCheckinsCardNotNow => 'Not now';
+
+  @override
+  String get setLocationCheckinsCardContinue => 'Continue';
+
+  @override
+  String get setLocationCheckinsCardTurnedOn =>
+      'Your last location will be shared with GET.ride safety.';
+
+  @override
+  String get setLocationCheckinsCardTurnedOff =>
+      'Stopped. Nothing is shared when the app is closed.';
+
+  @override
+  String get setLocationCheckinsCardTitle =>
+      'Share my last location with GET.ride safety when the app is closed';
+
+  @override
+  String get setLocationCheckinsCardSubtitle =>
+      'Off unless you turn it on. Your approximate location about every 15 minutes, so our safety team can see where you last were if you need help. Turn it off any time.';
+
+  @override
+  String get setPermissionsCardTitle => 'Permissions';
+
+  @override
+  String get setPermissionsCardIntro =>
+      'What GET.ride needs to work fully. Tap one to change it.';
+
+  @override
+  String get setPermissionsCardWhy => 'What each one is for, in full';
+
+  @override
+  String get setPermissionsCardReadFailed => 'Couldn\'t read the permissions';
+
+  @override
+  String get setPermissionsCardTryAgain => 'Try again';
+
+  @override
+  String get setPermissionsCardOpenSettings => 'Open Settings';
+
+  @override
+  String get permPermissionActionsOpenLocationSettings =>
+      'Open Location settings';
+
+  @override
+  String get permPermissionActionsAllowLocation => 'Allow location';
+
+  @override
+  String get permPermissionActionsContinue => 'Continue';
+
+  @override
+  String get permPermissionActionsOpenSettings => 'Open settings';
+
+  @override
+  String get permPermissionActionsAllowPrecise => 'Allow precise location';
+
+  @override
+  String get permPermissionActionsAllowNotifications => 'Allow notifications';
+
+  @override
+  String get permPermissionActionsHowToAllow => 'How to allow';
+
+  @override
+  String get permPermissionActionsOk => 'OK';
+
+  @override
+  String get permPermissionActionsNotNow => 'Not now';
+
+  @override
+  String get setAppIconScreenTitle => 'App icon';
+
+  @override
+  String get setAppIconScreenAutomatic => 'Automatic';
+
+  @override
+  String get setAppIconScreenLocked => 'GET.ride chooses the app icon for now.';
+
+  @override
+  String setAppIconScreenAutomaticNow(String icon) {
+    return 'Changes with festivals, seasons and sales. Now: $icon';
+  }
+
+  @override
+  String setAppIconScreenChosenByUs(String icon) {
+    return 'The icon GET.ride chooses: $icon';
+  }
+
+  @override
+  String get setAppIconScreenFestivals => 'Festivals and seasons';
+
+  @override
+  String get setAppIconScreenSales => 'Sales and payday';
+
+  @override
+  String get setAppIconScreenIosNote =>
+      'Your iPhone says so when the icon changes. In dark mode the icon turns dark too.';
+
+  @override
+  String get setAppIconScreenAndroidNote =>
+      'The new icon shows on your home screen once you leave the app. In dark mode the icon turns dark too.';
+
+  @override
+  String get setConfirmNumberScreenTheNewNumber => 'the new number';
+
+  @override
+  String get setConfirmNumberScreenWaitingTitle => 'Confirm your new number';
+
+  @override
+  String setConfirmNumberScreenWaitingBody(String phone) {
+    return 'Support is moving your get.ride account to $phone. Once you confirm, you sign in with it, and the old number no longer works. Your PIN stays the same.';
+  }
+
+  @override
+  String get setConfirmNumberScreenConfirmedTitle => 'Number confirmed';
+
+  @override
+  String setConfirmNumberScreenConfirmedBody(String phone) {
+    return 'Your get.ride account now signs in with $phone.';
+  }
+
+  @override
+  String get setConfirmNumberScreenExpiredTitle => 'This link has expired';
+
+  @override
+  String get setConfirmNumberScreenExpiredBody =>
+      'Ask support to send a new one.';
+
+  @override
+  String get setConfirmNumberScreenInvalidTitle => 'This link is not valid';
+
+  @override
+  String get setConfirmNumberScreenInvalidBody =>
+      'Check the text you got, or ask support to send a new one.';
+
+  @override
+  String get setConfirmNumberScreenTitle => 'New phone number';
+
+  @override
+  String get setConfirmNumberScreenConfirm => 'Confirm new number';
+
+  @override
+  String get setConfirmNumberScreenOpenApp => 'Open get.ride';
+
+  @override
+  String setChangePhoneScreenChanged(String phone) {
+    return 'Your phone number is now $phone.';
+  }
+
+  @override
+  String get setChangePhoneScreenTitle => 'Change phone number';
+
+  @override
+  String setChangePhoneScreenCurrent(String phone) {
+    return 'Current number: $phone';
+  }
+
+  @override
+  String get setChangePhoneScreenEnterNew =>
+      'Enter your new number. We will text a code to it to confirm.';
+
+  @override
+  String get setChangePhoneScreenNewNumber => 'New phone number';
+
+  @override
+  String setChangePhoneScreenEnterCode(String phone) {
+    return 'Enter the 6-digit code sent to $phone.';
+  }
+
+  @override
+  String get setChangePhoneScreenCode => 'Code';
+
+  @override
+  String get setChangePhoneScreenDifferentNumber => 'Use a different number';
+
+  @override
+  String get setChangePhoneScreenSendCode => 'Send code';
+
+  @override
+  String get setChangePhoneScreenConfirm => 'Confirm new number';
+
+  @override
+  String get setChangePhoneScreenPinSame => 'Your sign-in PIN stays the same.';
+
+  @override
+  String get setChangePinScreenSignInAgain =>
+      'Sign in again to reset your PIN.';
+
+  @override
+  String get setChangePinScreenCodeSent => 'Code sent';
+
+  @override
+  String get setChangePinScreenUpdated => 'New PIN Has Been Updated';
+
+  @override
+  String get setChangePinScreenSet => 'Your PIN Has Been Set';
+
+  @override
+  String get setChangePinScreenUseNextTime =>
+      'Use it the next time you sign in.';
+
+  @override
+  String get setChangePinScreenUseNextTimeMayText =>
+      'Use it the next time you sign in. We may text you a code once to confirm it\'s you.';
+
+  @override
+  String get setChangePinScreenClose => 'Close';
+
+  @override
+  String get setChangePinScreenChangeTitle => 'Change PIN';
+
+  @override
+  String get setChangePinScreenSetTitle => 'Set PIN';
+
+  @override
+  String get setChangePinScreenForgot => 'Forgot PIN? Verify by SMS';
+
+  @override
+  String get setChangePinScreenResend => 'Resend code';
+
+  @override
+  String get setPasskeysScreenTitle => 'Passkeys';
+
+  @override
+  String get setPasskeysScreenTileSubtitle =>
+      'Sign in with your face or fingerprint';
+
+  @override
+  String get setPasskeysScreenSaved =>
+      'Passkey saved. Next time, sign in with it.';
+
+  @override
+  String get setPasskeysScreenCouldNotSave =>
+      'The passkey could not be saved on this device.';
+
+  @override
+  String get setPasskeysScreenRemoveTitle => 'Remove this passkey?';
+
+  @override
+  String get setPasskeysScreenRemoveBodyThis =>
+      'This passkey will no longer sign in to your account. You can still sign in with your number and PIN.';
+
+  @override
+  String setPasskeysScreenRemoveBody(String name) {
+    return '$name will no longer sign in to your account. You can still sign in with your number and PIN.';
+  }
+
+  @override
+  String get setPasskeysScreenCancel => 'Cancel';
+
+  @override
+  String get setPasskeysScreenRemove => 'Remove';
+
+  @override
+  String get setPasskeysScreenIntro =>
+      'A passkey lets you sign in with your face, fingerprint or screen lock instead of your number and PIN. It stays on your device (or your Apple or Google account) and only works for GET.ride.';
+
+  @override
+  String setPasskeysScreenOpenHost(String host) {
+    return 'Open $host';
+  }
+
+  @override
+  String get setPasskeysScreenSaveOnDevice => 'Save a passkey on this device';
+
+  @override
+  String get setPasskeysScreenSavedList => 'Saved passkeys';
+
+  @override
+  String get setPasskeysScreenNoneYet => 'None yet.';
+
+  @override
+  String get setPasskeysScreenPasskey => 'Passkey';
+
+  @override
+  String setPasskeysScreenSavedOn(String date) {
+    return 'Saved $date';
+  }
+
+  @override
+  String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
+    return 'Saved $saved · last used $used';
+  }
+
+  @override
+  String get setPasskeysScreenOfferTitle => 'Faster sign-in next time?';
+
+  @override
+  String get setPasskeysScreenOfferBody =>
+      'Save a passkey and sign in with your face or fingerprint, without your number, PIN or SMS.';
+
+  @override
+  String get setPasskeysScreenOfferSave => 'Save a passkey';
+
+  @override
+  String get setPasskeysScreenNotNow => 'Not now';
+
+  @override
+  String get setDeleteAccountScreenSignInAgain =>
+      'Sign in again to delete your account.';
+
+  @override
+  String get setDeleteAccountScreenDeletedTitle =>
+      'Your account has been deleted';
+
+  @override
+  String get setDeleteAccountScreenDeletedBody =>
+      'Thank you for riding with GET.ride. You can sign up again with your number at any time.';
+
+  @override
+  String get setDeleteAccountScreenClose => 'Close';
+
+  @override
+  String get setDeleteAccountScreenTitle => 'Delete account';
+
+  @override
+  String get setDeleteAccountScreenTryAgain => 'Try again';
+
+  @override
+  String get setDeleteAccountScreenQuestion => 'Delete your GET.ride account?';
+
+  @override
+  String get setDeleteAccountScreenReason => 'Why are you leaving? (optional)';
+
+  @override
+  String get setDeleteAccountScreenActiveRide =>
+      'You have a ride under way. You can delete your account once it ends.';
+
+  @override
+  String get setDeleteAccountScreenDeleteMine => 'Delete my account';
+
+  @override
+  String get setDeleteAccountScreenKeepMine => 'Keep my account';
+
+  @override
+  String get setDeleteAccountScreenEnterPin => 'Enter your PIN';
+
+  @override
+  String get setDeleteAccountScreenEnterCode => 'Enter the code we sent';
+
+  @override
+  String get setDeleteAccountScreenPinBody =>
+      'Confirm it\'s you to delete your account. This can\'t be undone.';
+
+  @override
+  String get setDeleteAccountScreenCodeBodyYourNumber =>
+      'We texted a 6-digit code to your number. Enter it to delete your account.';
+
+  @override
+  String setDeleteAccountScreenCodeBody(String phone) {
+    return 'We texted a 6-digit code to $phone. Enter it to delete your account.';
+  }
+
+  @override
+  String get setDeleteAccountScreenUseSms => 'Use an SMS code instead';
+
+  @override
+  String get setDeleteAccountScreenResend => 'Resend code';
+
+  @override
+  String get setAuthDiagnosticsScreenFullNumber =>
+      'Enter the full number with its country code, e.g. +60123456789.';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTitle => 'Send a real SMS?';
+
+  @override
+  String setAuthDiagnosticsScreenSendBody(String phone) {
+    return 'A sign-in code will be texted to $phone.';
+  }
+
+  @override
+  String get setAuthDiagnosticsScreenCancel => 'Cancel';
+
+  @override
+  String get setAuthDiagnosticsScreenSend => 'Send';
+
+  @override
+  String get setAuthDiagnosticsScreenCopied => 'Report copied';
+
+  @override
+  String get setAuthDiagnosticsScreenTitle => 'Connection diagnostics';
+
+  @override
+  String get setAuthDiagnosticsScreenCopy => 'Copy report';
+
+  @override
+  String get setAuthDiagnosticsScreenIntro =>
+      'Checks each step between this device and the GET.ride server. Copy the report and send it to support if something fails.';
+
+  @override
+  String get setAuthDiagnosticsScreenRunAgain => 'Run again';
+
+  @override
+  String get setAuthDiagnosticsScreenCodeNotArriving =>
+      'Sign-in code not arriving?';
+
+  @override
+  String get setAuthDiagnosticsScreenSendsOne =>
+      'Sends one real SMS to the number you enter.';
+
+  @override
+  String get setAuthDiagnosticsScreenPhoneLabel =>
+      'Phone number with country code';
+
+  @override
+  String get setAuthDiagnosticsScreenSendTest => 'Send test code';
+
+  @override
+  String get setDeleteAccountWebScreenEnterNumber =>
+      'Enter your mobile number.';
+
+  @override
+  String get setDeleteAccountWebScreenKept =>
+      'Your account is kept. You have been signed out of this page.';
+
+  @override
+  String get setDeleteAccountWebScreenTitle => 'Delete your account';
+
+  @override
+  String get setDeleteAccountWebScreenHeading => 'Delete your GET.ride account';
+
+  @override
+  String setDeleteAccountWebScreenDeveloper(String developer) {
+    return 'GET.ride is a ride-hailing app made by $developer. On this page you can ask us to delete your GET.ride account and the data that goes with it, without the app.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenChooseHow => 'Choose how';
+
+  @override
+  String get setDeleteAccountWebScreenInApp =>
+      'Already signed in to GET.ride here? Delete it in your account settings';
+
+  @override
+  String get setDeleteAccountWebScreenQuestions => 'Questions';
+
+  @override
+  String setDeleteAccountWebScreenWriteTo(String contact) {
+    return 'Write to $contact. If you can\'t receive texts on your number any more, write to us from the email on your account, or tell us the number and when you last used GET.ride.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenRetentionTitle =>
+      'How long we keep your data, and why';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWay => 'Sign in and delete';
+
+  @override
+  String get setDeleteAccountWebScreenSignInWayText =>
+      'Sign in with your number and a texted code. Your account is deleted straight away.';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWay => 'Request by phone';
+
+  @override
+  String get setDeleteAccountWebScreenPhoneWayText =>
+      'Can\'t sign in? Confirm your number with a texted code and we delete the account for you.';
+
+  @override
+  String get setDeleteAccountWebScreenSteps => 'Steps';
+
+  @override
+  String get setDeleteAccountWebScreenMobileNumber => 'Mobile number';
+
+  @override
+  String get setDeleteAccountWebScreenTextMeCode => 'Text me a code';
+
+  @override
+  String get setDeleteAccountWebScreenReason =>
+      'Why are you leaving? (optional)';
+
+  @override
+  String get setDeleteAccountWebScreenNewCode => 'Send a new code';
+
+  @override
+  String get setDeleteAccountWebScreenChangeNumber => 'Change number';
+
+  @override
+  String setDeleteAccountWebScreenSignedInAs(String phone) {
+    return 'You are signed in as $phone.';
+  }
+
+  @override
+  String get setDeleteAccountWebScreenActiveRide =>
+      'You have a ride under way. You can delete your account once it ends.';
+
+  @override
+  String get setDeleteAccountWebScreenDeleteMine => 'Delete my account';
+
+  @override
+  String get setDeleteAccountWebScreenKeepMine => 'Keep my account';
+
+  @override
+  String get setDeleteAccountWebScreenReceived => 'Request received';
+
+  @override
+  String get setDeleteAccountWebScreenDeleted =>
+      'Your account has been deleted';
+
+  @override
+  String setDeleteAccountWebScreenDeletedOn(String date) {
+    return 'Your GET.ride account will be deleted on $date. We have signed it out on every device. Changed your mind? Sign in to GET.ride again before then and the request is cancelled.';
+  }
+
+  @override
+  String setDeleteAccountWebScreenThankYou(String days) {
+    return 'Thank you for riding with GET.ride. Your personal details are wiped after $days, as set out below.';
+  }
 }

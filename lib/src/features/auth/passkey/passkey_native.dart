@@ -53,6 +53,7 @@ import 'package:passkeys/exceptions.dart';
 import 'package:passkeys_platform_interface/passkeys_platform_interface.dart';
 import 'package:passkeys_platform_interface/types/types.dart';
 
+import '../../../l10n/l10n.dart';
 import 'passkey_failure.dart';
 import 'passkey_options.dart';
 
@@ -221,43 +222,34 @@ String _sentenceFor(Object error) => switch (error) {
   // drawn for everybody, and somebody who has never enrolled cannot
   // tell an empty keychain from a broken app.
   NoCredentialsAvailableException() =>
-    'There is no passkey saved on this device for this account. Sign '
-        'in with your PIN, then save one from Settings. After '
-        'that this button will work here.',
+    appText.authPasskeyNativeNoneSaved,
 
   // Android without a Google account signed in, or with passkey sync
   // switched off. Both are fixable by the person holding the phone,
   // which makes them the only two worth giving instructions for.
   MissingGoogleSignInException() =>
-    'Android saves passkeys to your Google account, and there is none '
-        'signed in on this device. Add one in Settings, or sign in '
-        'with your PIN.',
+    appText.authPasskeyNativeNoGoogleAccount,
   SyncAccountNotAvailableException() =>
-    'Android cannot reach the account it saves passkeys to. Check that '
-        'Google Password Manager is switched on for this device, or '
-        'sign in with your PIN.',
+    appText.authPasskeyNativeSyncUnavailable,
 
   // The device or the OS cannot do this at all. `passkeysUsable()` is
   // supposed to have caught this and drawn no button; if it did not,
   // saying so beats a refusal with no explanation.
   DeviceNotSupportedException() ||
-  PasskeyUnsupportedException() => 'This device cannot use passkeys. Sign in with your PIN.',
+  PasskeyUnsupportedException() => appText.authPasskeyNativeUnsupported,
 
   // The sheet was up and nothing happened. Worth its own sentence
   // because the next thing to do is simply to press it again, which
   // is not obvious from a generic failure.
   TimeoutException() =>
-    'The passkey prompt timed out. Try again, or sign in with your '
-        'PIN.',
+    appText.authPasskeyNativeTimedOut,
 
   // Pressing "save another passkey" on a device that already holds
   // one for this account. Not a fault at all, and the answer is not
   // "try again": there is nothing to fix and nothing to retry, which
   // is why it needs its own sentence rather than the generic one.
   ExcludeCredentialsCanNotBeRegisteredException() =>
-    'This device already has a passkey for this account. Use it to '
-        'sign in, or save one somewhere else, such as another phone or a '
-        'security key.',
+    appText.authPasskeyNativeAlreadyHasOne,
 
   // The three ways the plugin refuses a field before it calls the
   // platform at all. They were ONE sentence here, and that was the
@@ -267,19 +259,15 @@ String _sentenceFor(Object error) => switch (error) {
   // and what reaches these lines is what it could not repair — so each
   // one says which field, because the next person reading it has only
   // this sentence to go on.
-  MalformedBase64UrlChallenge() => _unreadable('the sign-in challenge was not in the expected format'),
-  MalformedBase64UrlCredentialID() => _unreadable(
-    'a saved passkey was named in a format this app could '
-    'not read',
-  ),
-  MalformedBase64UrlUserID() => _unreadable('the account identifier was not in the expected format'),
+  MalformedBase64UrlChallenge() => _unreadable(appText.authPasskeyNativeDetailChallenge),
+  MalformedBase64UrlCredentialID() => _unreadable(appText.authPasskeyNativeDetailCredentialId),
+  MalformedBase64UrlUserID() => _unreadable(appText.authPasskeyNativeDetailUserId),
 
   // Everything else the platform can raise, including the plugin's
   // `UnhandledAuthenticatorException`. Not silent, and not a stack
   // trace either.
   _ =>
-    'The passkey could not be used on this device. Sign in with your '
-        'PIN instead.',
+    appText.authPasskeyNativeCouldNotUse,
 };
 
 /// "The server sent something this app cannot use", with the WHICH.
@@ -294,11 +282,7 @@ String _sentenceFor(Object error) => switch (error) {
 ///
 /// [detail] is a clause, lower case and no full stop: it is spliced
 /// into the middle.
-String _unreadable(String detail) =>
-    'The security check could not be set up, because this system sent '
-    'something this app could not read ($detail). It is a fault on the '
-    'site rather than anything you have done: please tell GET.ride '
-    'support, and sign in with your PIN for now.';
+String _unreadable(String detail) => appText.authPasskeyNativeUnreadable(detail);
 
 /// Options that would not parse at all.
 ///
@@ -308,4 +292,4 @@ String _unreadable(String detail) =>
 /// `transports`, which `passkey_options.dart` now supplies — so
 /// reaching this line again means something else, and saying so is the
 /// point.
-final _unreadableOptions = _unreadable('the sign-in options could not be read');
+String get _unreadableOptions => _unreadable(appText.authPasskeyNativeDetailOptions);

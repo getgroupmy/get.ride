@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../providers.dart';
 import '../../widgets/common.dart';
+import '../../l10n/l10n.dart';
 
 /// What the switch covers (0335): push notifications and SMS alike.
 const newsOffersCardText =
@@ -39,7 +40,7 @@ class _NewsOffersCardState extends ConsumerState<NewsOffersCard> {
     try {
       await (widget.save ?? (v) => ref.read(supabaseProvider).rpc('set_news_offers', params: {'p_on': v}))(on);
       ref.invalidate(profileProvider);
-      if (mounted) showInfo(context, on ? 'News and offers turned on.' : 'News and offers turned off.');
+      if (mounted) showInfo(context, on ? context.t.setNewsOffersCardTurnedOn : context.t.setNewsOffersCardTurnedOff);
     } catch (e) {
       if (mounted) {
         setState(() => _on = before);
@@ -62,15 +63,15 @@ class _NewsOffersCardState extends ConsumerState<NewsOffersCard> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-            child: Text('Notifications', style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            child: Text(context.t.setNewsOffersCardNotifications, style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
           ),
           SwitchListTile(
             key: const ValueKey('news-offers-switch'),
             value: on,
             onChanged: _saving ? null : _set,
             secondary: const Icon(Icons.campaign_outlined),
-            title: const Text('News and offers'),
-            subtitle: const Text(newsOffersCardText),
+            title: Text(context.t.setNewsOffersCardTitle),
+            subtitle: Text(context.t.setNewsOffersCardText),
           ),
         ],
       ),

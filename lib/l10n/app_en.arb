@@ -21682,5 +21682,519 @@
   },
   "familyChildPassenger": "Child passenger",
   "familyWrongCodeLockedWait": "Wrong code too many times: the parent gets a call and the ride waits for a new code.",
-  "familyCheckCode": "Check code"
+  "familyCheckCode": "Check code",
+  "authPasskeyFailureDomainNotAssociated": "This app is not set up for passkeys on this system yet. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.",
+  "@authPasskeyFailureDomainNotAssociated": {
+    "description": "Passkey sign-in failed because the website/app link is not configured; PIN is the 4-6 digit sign-in code."
+  },
+  "authPasskeyFailureSiteMismatch": "Your browser refused the passkey: this site's passkey setting doesn't match its address. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.",
+  "authPasskeyFailureAlreadySaved": "A passkey for this account is already saved on this device.",
+  "authPasskeyFailureBrowserCantSave": "This browser can't save a passkey. Try another browser, or sign in with your PIN.",
+  "authPasskeyFailureBrowserCantUse": "This browser can't use a passkey. Try another browser, or sign in with your PIN.",
+  "authPasskeyFailureNoScreenLockSave": "This device can't save a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.",
+  "authPasskeyFailureNoScreenLockUse": "This device can't use a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.",
+  "authPasskeyFailureBrowserRefusedCreating": "Your browser refused the passkey ({name}). Try again, or sign in with your PIN.",
+  "@authPasskeyFailureBrowserRefusedCreating": {
+    "description": "{name} is a technical browser error name such as UnknownError; keep it as is.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authPasskeyFailureBrowserRefusedSignIn": "Your browser refused the passkey ({name}). Sign in with your PIN instead.",
+  "@authPasskeyFailureBrowserRefusedSignIn": {
+    "description": "{name} is a technical browser error name such as UnknownError; keep it as is.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authPasskeyNotSwitchedOn": "Passkeys are not switched on for this system yet.",
+  "authPasskeyNativeNoneSaved": "There is no passkey saved on this device for this account. Sign in with your PIN, then save one from Settings. After that this button will work here.",
+  "authPasskeyNativeNoGoogleAccount": "Android saves passkeys to your Google account, and there is none signed in on this device. Add one in Settings, or sign in with your PIN.",
+  "authPasskeyNativeSyncUnavailable": "Android cannot reach the account it saves passkeys to. Check that Google Password Manager is switched on for this device, or sign in with your PIN.",
+  "authPasskeyNativeUnsupported": "This device cannot use passkeys. Sign in with your PIN.",
+  "authPasskeyNativeTimedOut": "The passkey prompt timed out. Try again, or sign in with your PIN.",
+  "authPasskeyNativeAlreadyHasOne": "This device already has a passkey for this account. Use it to sign in, or save one somewhere else, such as another phone or a security key.",
+  "authPasskeyNativeDetailChallenge": "the sign-in challenge was not in the expected format",
+  "@authPasskeyNativeDetailChallenge": {
+    "description": "A clause, lower case with no full stop, placed inside the brackets of authPasskeyNativeUnreadable."
+  },
+  "authPasskeyNativeDetailCredentialId": "a saved passkey was named in a format this app could not read",
+  "@authPasskeyNativeDetailCredentialId": {
+    "description": "A clause, lower case with no full stop, placed inside the brackets of authPasskeyNativeUnreadable."
+  },
+  "authPasskeyNativeDetailUserId": "the account identifier was not in the expected format",
+  "@authPasskeyNativeDetailUserId": {
+    "description": "A clause, lower case with no full stop, placed inside the brackets of authPasskeyNativeUnreadable."
+  },
+  "authPasskeyNativeDetailOptions": "the sign-in options could not be read",
+  "@authPasskeyNativeDetailOptions": {
+    "description": "A clause, lower case with no full stop, placed inside the brackets of authPasskeyNativeUnreadable."
+  },
+  "authPasskeyNativeCouldNotUse": "The passkey could not be used on this device. Sign in with your PIN instead.",
+  "authPasskeyNativeUnreadable": "The security check could not be set up, because this system sent something this app could not read ({detail}). It is a fault on the site rather than anything you have done: please tell GET.ride support, and sign in with your PIN for now.",
+  "@authPasskeyNativeUnreadable": {
+    "description": "{detail} is a short lower-case clause naming what could not be read.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "setMapSettingsCardTitle": "Map",
+  "@setMapSettingsCardTitle": {
+    "description": "Settings card title: the map shown on the home screen."
+  },
+  "setMapSettingsCardShowCars": "Show cars near me on the map",
+  "setMapSettingsCardShowCarsHint": "Your region shows free cars around you. Turn off to hide them.",
+  "setMapSettingsCardRememberOverlays": "Map overlays remember my last choice",
+  "setMapSettingsCardRememberOverlaysHint": "Busy areas, My people and Team stay on as you left them.",
+  "@setMapSettingsCardRememberOverlaysHint": {
+    "description": "\"Busy areas\", \"My people\" and \"Team\" are names of map layers."
+  },
+  "setRulesTermsCardTitle": "Rules & terms",
+  "setRulesTermsCardTerms": "Terms and conditions",
+  "setRulesTermsCardPrivacy": "Privacy Policy",
+  "setRulesTermsCardLicenses": "Licenses",
+  "@setRulesTermsCardLicenses": {
+    "description": "Open-source software licences of the packages used by the app."
+  },
+  "setNewsOffersCardTurnedOn": "News and offers turned on.",
+  "setNewsOffersCardTurnedOff": "News and offers turned off.",
+  "setNewsOffersCardNotifications": "Notifications",
+  "setNewsOffersCardTitle": "News and offers",
+  "setNewsOffersCardText": "Announcements and promotions from GET.ride, by notification and by SMS. Off unless you turn it on. Reply STOP to a promotion SMS to turn it off. Trip, safety, payment and account messages always come.",
+  "@setNewsOffersCardText": {
+    "description": "Keep the word STOP in English: it is the keyword the SMS system reads."
+  },
+  "setNavigationAppCardTitle": "Navigation app",
+  "setNavigationAppCardSubtitle": "Opened by Navigate on a trip.",
+  "@setNavigationAppCardSubtitle": {
+    "description": "\"Navigate\" is the name of the button on the driver's trip screen."
+  },
+  "setNavigationAppCardWazeNotInstalled": "Not installed",
+  "@setNavigationAppCardWazeNotInstalled": {
+    "description": "Under Waze: the Waze app is not on this phone."
+  },
+  "setNavigationAppCardWazeHint": "Opens Waze if installed, otherwise the Waze website.",
+  "setShowLocationScreenWhen": "from when a driver accepts until pickup, while GET.ride is open",
+  "@setShowLocationScreenWhen": {
+    "description": "A phrase placed inside other sentences (\"Your driver can see where you are waiting …\", \"Shared ….\"); lower case, no full stop."
+  },
+  "setShowLocationScreenExplanation": "Your driver can see where you are waiting {when}. It helps them find you and pick you up sooner.",
+  "@setShowLocationScreenExplanation": {
+    "description": "{when} is setShowLocationScreenWhen (\"from when a driver accepts until pickup, …\").",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "setShowLocationScreenWhoTitle": "Who sees it",
+  "setShowLocationScreenWhoBody": "Only the driver who accepted your ride, on their map on the way to you. Other drivers and passengers never see it.",
+  "setShowLocationScreenWhenTitle": "When it starts and stops",
+  "setShowLocationScreenWhenBody": "It starts when a driver accepts and stops at pickup. It is sent only while GET.ride is open; a position more than a minute old is not shown.",
+  "setShowLocationScreenTripTitle": "During the trip",
+  "setShowLocationScreenTripBody": "Your location is still used for safety checks (noticing if you and the car are apart), but the driver does not see it.",
+  "setShowLocationScreenKeptTitle": "What is kept",
+  "setShowLocationScreenKeptBody": "The last position sent stays with the ride, as its pickup and drop-off do. Turning this off before pickup removes it from the ride straight away.",
+  "setShowLocationScreenHowItsShared": "How it's shared",
+  "@setShowLocationScreenHowItsShared": {
+    "description": "How the rider's live location is shared with the driver."
+  },
+  "setShowLocationScreenGotIt": "Got it",
+  "setShowLocationScreenTileTitle": "Show location to your driver",
+  "setShowLocationScreenOn": "On",
+  "@setShowLocationScreenOn": {
+    "description": "A setting that is switched on."
+  },
+  "setShowLocationScreenOff": "Off",
+  "@setShowLocationScreenOff": {
+    "description": "A setting that is switched off."
+  },
+  "setShowLocationScreenTitle": "Show location",
+  "@setShowLocationScreenTitle": {
+    "description": "Page title: showing the rider's location to the driver."
+  },
+  "setShowLocationScreenShared": "Shared {when}.",
+  "@setShowLocationScreenShared": {
+    "description": "{when} is setShowLocationScreenWhen (\"from when a driver accepts until pickup, …\").",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "setShowLocationScreenOffNote": "Your driver goes to the pickup point only. During the trip your location is still used for safety checks, not shown to the driver.",
+  "setBlockedDriversScreenTitle": "Blocked drivers",
+  "setBlockedDriversScreenTileSubtitle": "They don't see your requests",
+  "setBlockedDriversScreenUnblocked": "{name} is unblocked.",
+  "@setBlockedDriversScreenUnblocked": {
+    "description": "{name} is the driver's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setBlockedDriversScreenIntro": "A driver you block won't see your requests and can't send you offers. They aren't told. You can block up to {count} drivers, from a trip's receipt.",
+  "@setBlockedDriversScreenIntro": {
+    "description": "{count} is a number of drivers.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setBlockedDriversScreenEmptyTitle": "No blocked drivers",
+  "setBlockedDriversScreenEmptyMessage": "Block a driver from the receipt of a trip with them.",
+  "setBlockedDriversScreenSearch": "Search blocked drivers",
+  "setBlockedDriversScreenUnblock": "Unblock",
+  "@setBlockedDriversScreenUnblock": {
+    "description": "Button: stop blocking this driver."
+  },
+  "setBlockedDriversScreenBlockedOn": "blocked {date}",
+  "@setBlockedDriversScreenBlockedOn": {
+    "description": "Lower case, after the car: \"Myvi · blocked 12/03/2026\". {date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setLocationCheckinsCardDisclosureTitle": "Location all the time",
+  "@setLocationCheckinsCardDisclosureTitle": {
+    "description": "Dialog title: letting the app read the location even when it is closed."
+  },
+  "setLocationCheckinsCardNotNow": "Not now",
+  "setLocationCheckinsCardContinue": "Continue",
+  "setLocationCheckinsCardTurnedOn": "Your last location will be shared with GET.ride safety.",
+  "setLocationCheckinsCardTurnedOff": "Stopped. Nothing is shared when the app is closed.",
+  "setLocationCheckinsCardTitle": "Share my last location with GET.ride safety when the app is closed",
+  "setLocationCheckinsCardSubtitle": "Off unless you turn it on. Your approximate location about every 15 minutes, so our safety team can see where you last were if you need help. Turn it off any time.",
+  "setPermissionsCardTitle": "Permissions",
+  "@setPermissionsCardTitle": {
+    "description": "Phone permissions (location, camera, notifications…)."
+  },
+  "setPermissionsCardIntro": "What GET.ride needs to work fully. Tap one to change it.",
+  "setPermissionsCardWhy": "What each one is for, in full",
+  "setPermissionsCardReadFailed": "Couldn't read the permissions",
+  "setPermissionsCardTryAgain": "Try again",
+  "setPermissionsCardOpenSettings": "Open Settings",
+  "@setPermissionsCardOpenSettings": {
+    "description": "Opens the phone's own Settings app."
+  },
+  "permPermissionActionsOpenLocationSettings": "Open Location settings",
+  "@permPermissionActionsOpenLocationSettings": {
+    "description": "Button: opens the phone's Location settings page."
+  },
+  "permPermissionActionsAllowLocation": "Allow location",
+  "permPermissionActionsContinue": "Continue",
+  "permPermissionActionsOpenSettings": "Open settings",
+  "@permPermissionActionsOpenSettings": {
+    "description": "Button: opens the phone's settings for this app."
+  },
+  "permPermissionActionsAllowPrecise": "Allow precise location",
+  "permPermissionActionsAllowNotifications": "Allow notifications",
+  "permPermissionActionsHowToAllow": "How to allow",
+  "@permPermissionActionsHowToAllow": {
+    "description": "Button in a web browser: shows how to allow the permission in the browser."
+  },
+  "permPermissionActionsOk": "OK",
+  "permPermissionActionsNotNow": "Not now",
+  "setAppIconScreenTitle": "App icon",
+  "@setAppIconScreenTitle": {
+    "description": "The icon of the app on the phone's home screen."
+  },
+  "setAppIconScreenAutomatic": "Automatic",
+  "@setAppIconScreenAutomatic": {
+    "description": "App icon choice: the icon changes by itself with festivals and sales."
+  },
+  "setAppIconScreenLocked": "GET.ride chooses the app icon for now.",
+  "setAppIconScreenAutomaticNow": "Changes with festivals, seasons and sales. Now: {icon}",
+  "@setAppIconScreenAutomaticNow": {
+    "description": "{icon} is the name of the current icon, ending with a full stop.",
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      }
+    }
+  },
+  "setAppIconScreenChosenByUs": "The icon GET.ride chooses: {icon}",
+  "@setAppIconScreenChosenByUs": {
+    "description": "{icon} is the name of the icon, ending with a full stop.",
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      }
+    }
+  },
+  "setAppIconScreenFestivals": "Festivals and seasons",
+  "setAppIconScreenSales": "Sales and payday",
+  "setAppIconScreenIosNote": "Your iPhone says so when the icon changes. In dark mode the icon turns dark too.",
+  "setAppIconScreenAndroidNote": "The new icon shows on your home screen once you leave the app. In dark mode the icon turns dark too.",
+  "setConfirmNumberScreenTheNewNumber": "the new number",
+  "@setConfirmNumberScreenTheNewNumber": {
+    "description": "Used inside a sentence when the masked phone number is unknown: \"Support is moving your account to the new number.\""
+  },
+  "setConfirmNumberScreenWaitingTitle": "Confirm your new number",
+  "setConfirmNumberScreenWaitingBody": "Support is moving your get.ride account to {phone}. Once you confirm, you sign in with it, and the old number no longer works. Your PIN stays the same.",
+  "@setConfirmNumberScreenWaitingBody": {
+    "description": "{phone} is a masked phone number (or \"the new number\").",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "setConfirmNumberScreenConfirmedTitle": "Number confirmed",
+  "setConfirmNumberScreenConfirmedBody": "Your get.ride account now signs in with {phone}.",
+  "@setConfirmNumberScreenConfirmedBody": {
+    "description": "{phone} is a masked phone number (or \"the new number\").",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "setConfirmNumberScreenExpiredTitle": "This link has expired",
+  "setConfirmNumberScreenExpiredBody": "Ask support to send a new one.",
+  "setConfirmNumberScreenInvalidTitle": "This link is not valid",
+  "setConfirmNumberScreenInvalidBody": "Check the text you got, or ask support to send a new one.",
+  "setConfirmNumberScreenTitle": "New phone number",
+  "setConfirmNumberScreenConfirm": "Confirm new number",
+  "setConfirmNumberScreenOpenApp": "Open get.ride",
+  "setChangePhoneScreenChanged": "Your phone number is now {phone}.",
+  "@setChangePhoneScreenChanged": {
+    "description": "{phone} is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "setChangePhoneScreenTitle": "Change phone number",
+  "setChangePhoneScreenCurrent": "Current number: {phone}",
+  "@setChangePhoneScreenCurrent": {
+    "description": "{phone} is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "setChangePhoneScreenEnterNew": "Enter your new number. We will text a code to it to confirm.",
+  "setChangePhoneScreenNewNumber": "New phone number",
+  "setChangePhoneScreenEnterCode": "Enter the 6-digit code sent to {phone}.",
+  "@setChangePhoneScreenEnterCode": {
+    "description": "{phone} is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "setChangePhoneScreenCode": "Code",
+  "@setChangePhoneScreenCode": {
+    "description": "Field label: the code received by SMS."
+  },
+  "setChangePhoneScreenDifferentNumber": "Use a different number",
+  "setChangePhoneScreenSendCode": "Send code",
+  "setChangePhoneScreenConfirm": "Confirm new number",
+  "setChangePhoneScreenPinSame": "Your sign-in PIN stays the same.",
+  "setChangePinScreenSignInAgain": "Sign in again to reset your PIN.",
+  "setChangePinScreenCodeSent": "Code sent",
+  "setChangePinScreenUpdated": "New PIN Has Been Updated",
+  "setChangePinScreenSet": "Your PIN Has Been Set",
+  "setChangePinScreenUseNextTime": "Use it the next time you sign in.",
+  "setChangePinScreenUseNextTimeMayText": "Use it the next time you sign in. We may text you a code once to confirm it's you.",
+  "setChangePinScreenClose": "Close",
+  "setChangePinScreenChangeTitle": "Change PIN",
+  "setChangePinScreenSetTitle": "Set PIN",
+  "setChangePinScreenForgot": "Forgot PIN? Verify by SMS",
+  "setChangePinScreenResend": "Resend code",
+  "setPasskeysScreenTitle": "Passkeys",
+  "setPasskeysScreenTileSubtitle": "Sign in with your face or fingerprint",
+  "setPasskeysScreenSaved": "Passkey saved. Next time, sign in with it.",
+  "setPasskeysScreenCouldNotSave": "The passkey could not be saved on this device.",
+  "setPasskeysScreenRemoveTitle": "Remove this passkey?",
+  "setPasskeysScreenRemoveBodyThis": "This passkey will no longer sign in to your account. You can still sign in with your number and PIN.",
+  "setPasskeysScreenRemoveBody": "{name} will no longer sign in to your account. You can still sign in with your number and PIN.",
+  "@setPasskeysScreenRemoveBody": {
+    "description": "{name} is the passkey's name, such as \"iPhone\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setPasskeysScreenCancel": "Cancel",
+  "setPasskeysScreenRemove": "Remove",
+  "setPasskeysScreenIntro": "A passkey lets you sign in with your face, fingerprint or screen lock instead of your number and PIN. It stays on your device (or your Apple or Google account) and only works for GET.ride.",
+  "setPasskeysScreenOpenHost": "Open {host}",
+  "@setPasskeysScreenOpenHost": {
+    "description": "Button: open the website address {host} (such as www.getride.my).",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "setPasskeysScreenSaveOnDevice": "Save a passkey on this device",
+  "setPasskeysScreenSavedList": "Saved passkeys",
+  "setPasskeysScreenNoneYet": "None yet.",
+  "setPasskeysScreenPasskey": "Passkey",
+  "setPasskeysScreenSavedOn": "Saved {date}",
+  "@setPasskeysScreenSavedOn": {
+    "description": "{date} is the date the passkey was saved.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setPasskeysScreenSavedOnLastUsed": "Saved {saved} · last used {used}",
+  "@setPasskeysScreenSavedOnLastUsed": {
+    "description": "{saved} and {used} are dates.",
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "setPasskeysScreenOfferTitle": "Faster sign-in next time?",
+  "setPasskeysScreenOfferBody": "Save a passkey and sign in with your face or fingerprint, without your number, PIN or SMS.",
+  "setPasskeysScreenOfferSave": "Save a passkey",
+  "setPasskeysScreenNotNow": "Not now",
+  "setDeleteAccountScreenSignInAgain": "Sign in again to delete your account.",
+  "setDeleteAccountScreenDeletedTitle": "Your account has been deleted",
+  "setDeleteAccountScreenDeletedBody": "Thank you for riding with GET.ride. You can sign up again with your number at any time.",
+  "setDeleteAccountScreenClose": "Close",
+  "setDeleteAccountScreenTitle": "Delete account",
+  "setDeleteAccountScreenTryAgain": "Try again",
+  "setDeleteAccountScreenQuestion": "Delete your GET.ride account?",
+  "setDeleteAccountScreenReason": "Why are you leaving? (optional)",
+  "setDeleteAccountScreenActiveRide": "You have a ride under way. You can delete your account once it ends.",
+  "setDeleteAccountScreenDeleteMine": "Delete my account",
+  "setDeleteAccountScreenKeepMine": "Keep my account",
+  "setDeleteAccountScreenEnterPin": "Enter your PIN",
+  "setDeleteAccountScreenEnterCode": "Enter the code we sent",
+  "setDeleteAccountScreenPinBody": "Confirm it's you to delete your account. This can't be undone.",
+  "setDeleteAccountScreenCodeBodyYourNumber": "We texted a 6-digit code to your number. Enter it to delete your account.",
+  "setDeleteAccountScreenCodeBody": "We texted a 6-digit code to {phone}. Enter it to delete your account.",
+  "@setDeleteAccountScreenCodeBody": {
+    "description": "{phone} is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "setDeleteAccountScreenUseSms": "Use an SMS code instead",
+  "setDeleteAccountScreenResend": "Resend code",
+  "setAuthDiagnosticsScreenFullNumber": "Enter the full number with its country code, e.g. +60123456789.",
+  "@setAuthDiagnosticsScreenFullNumber": {
+    "description": "Keep the example number +60123456789 as is."
+  },
+  "setAuthDiagnosticsScreenSendTitle": "Send a real SMS?",
+  "setAuthDiagnosticsScreenSendBody": "A sign-in code will be texted to {phone}.",
+  "@setAuthDiagnosticsScreenSendBody": {
+    "description": "{phone} is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "setAuthDiagnosticsScreenCancel": "Cancel",
+  "setAuthDiagnosticsScreenSend": "Send",
+  "setAuthDiagnosticsScreenCopied": "Report copied",
+  "setAuthDiagnosticsScreenTitle": "Connection diagnostics",
+  "setAuthDiagnosticsScreenCopy": "Copy report",
+  "setAuthDiagnosticsScreenIntro": "Checks each step between this device and the GET.ride server. Copy the report and send it to support if something fails.",
+  "setAuthDiagnosticsScreenRunAgain": "Run again",
+  "setAuthDiagnosticsScreenCodeNotArriving": "Sign-in code not arriving?",
+  "setAuthDiagnosticsScreenSendsOne": "Sends one real SMS to the number you enter.",
+  "setAuthDiagnosticsScreenPhoneLabel": "Phone number with country code",
+  "setAuthDiagnosticsScreenSendTest": "Send test code",
+  "setDeleteAccountWebScreenEnterNumber": "Enter your mobile number.",
+  "setDeleteAccountWebScreenKept": "Your account is kept. You have been signed out of this page.",
+  "setDeleteAccountWebScreenTitle": "Delete your account",
+  "setDeleteAccountWebScreenHeading": "Delete your GET.ride account",
+  "setDeleteAccountWebScreenDeveloper": "GET.ride is a ride-hailing app made by {developer}. On this page you can ask us to delete your GET.ride account and the data that goes with it, without the app.",
+  "@setDeleteAccountWebScreenDeveloper": {
+    "description": "{developer} is the company's legal name; do not translate it.",
+    "placeholders": {
+      "developer": {
+        "type": "String"
+      }
+    }
+  },
+  "setDeleteAccountWebScreenChooseHow": "Choose how",
+  "@setDeleteAccountWebScreenChooseHow": {
+    "description": "Heading over two ways to delete the account."
+  },
+  "setDeleteAccountWebScreenInApp": "Already signed in to GET.ride here? Delete it in your account settings",
+  "setDeleteAccountWebScreenQuestions": "Questions",
+  "setDeleteAccountWebScreenWriteTo": "Write to {contact}. If you can't receive texts on your number any more, write to us from the email on your account, or tell us the number and when you last used GET.ride.",
+  "@setDeleteAccountWebScreenWriteTo": {
+    "description": "{contact} is the support email address.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "setDeleteAccountWebScreenRetentionTitle": "How long we keep your data, and why",
+  "setDeleteAccountWebScreenSignInWay": "Sign in and delete",
+  "setDeleteAccountWebScreenSignInWayText": "Sign in with your number and a texted code. Your account is deleted straight away.",
+  "setDeleteAccountWebScreenPhoneWay": "Request by phone",
+  "setDeleteAccountWebScreenPhoneWayText": "Can't sign in? Confirm your number with a texted code and we delete the account for you.",
+  "setDeleteAccountWebScreenSteps": "Steps",
+  "@setDeleteAccountWebScreenSteps": {
+    "description": "Heading over a numbered list of steps."
+  },
+  "setDeleteAccountWebScreenMobileNumber": "Mobile number",
+  "setDeleteAccountWebScreenTextMeCode": "Text me a code",
+  "setDeleteAccountWebScreenReason": "Why are you leaving? (optional)",
+  "setDeleteAccountWebScreenNewCode": "Send a new code",
+  "setDeleteAccountWebScreenChangeNumber": "Change number",
+  "setDeleteAccountWebScreenSignedInAs": "You are signed in as {phone}.",
+  "@setDeleteAccountWebScreenSignedInAs": {
+    "description": "{phone} is a phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "setDeleteAccountWebScreenActiveRide": "You have a ride under way. You can delete your account once it ends.",
+  "setDeleteAccountWebScreenDeleteMine": "Delete my account",
+  "setDeleteAccountWebScreenKeepMine": "Keep my account",
+  "setDeleteAccountWebScreenReceived": "Request received",
+  "setDeleteAccountWebScreenDeleted": "Your account has been deleted",
+  "setDeleteAccountWebScreenDeletedOn": "Your GET.ride account will be deleted on {date}. We have signed it out on every device. Changed your mind? Sign in to GET.ride again before then and the request is cancelled.",
+  "@setDeleteAccountWebScreenDeletedOn": {
+    "description": "{date} is a date such as \"9 Nov 2026\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setDeleteAccountWebScreenThankYou": "Thank you for riding with GET.ride. Your personal details are wiped after {days}, as set out below.",
+  "@setDeleteAccountWebScreenThankYou": {
+    "description": "{days} is a number of days already written out, such as \"30 days\".",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  }
 }

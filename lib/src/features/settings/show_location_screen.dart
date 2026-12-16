@@ -7,39 +7,25 @@ import 'package:go_router/go_router.dart';
 
 import '../../providers.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// When the position is shared, said the same way on the banner and the
 /// switch: from the driver accepting until pickup (shareRiderLocation),
 /// sent only while the ride is open in GET.ride.
-const showLocationWhen = 'from when a driver accepts until pickup, while GET.ride is open';
+String get showLocationWhen => appText.setShowLocationScreenWhen;
 
-const showLocationExplanation =
-    'Your driver can see where you are waiting $showLocationWhen. '
-    'It helps them find you and pick you up sooner.';
+String get showLocationExplanation => appText.setShowLocationScreenExplanation(showLocationWhen);
 
 /// "How it's shared", point by point, as the code does it: who sees it,
 /// when it starts and stops, and what is kept.
-const showLocationHowItsShared = <({String title, String body})>[
-  (
-    title: 'Who sees it',
-    body: 'Only the driver who accepted your ride, on their map on the way to you. '
-        'Other drivers and passengers never see it.',
-  ),
-  (
-    title: 'When it starts and stops',
-    body: 'It starts when a driver accepts and stops at pickup. It is sent only while GET.ride is open; '
-        'a position more than a minute old is not shown.',
-  ),
-  (
-    title: 'During the trip',
-    body: 'Your location is still used for safety checks (noticing if you and the car are apart), '
-        'but the driver does not see it.',
-  ),
-  (
-    title: 'What is kept',
-    body: 'The last position sent stays with the ride, as its pickup and drop-off do. '
-        'Turning this off before pickup removes it from the ride straight away.',
-  ),
+List<({String title, String body})> get showLocationHowItsShared => showLocationHowItsSharedIn(appText);
+
+/// [showLocationHowItsShared] in the language [l].
+List<({String title, String body})> showLocationHowItsSharedIn(AppLocalizations l) => [
+  (title: l.setShowLocationScreenWhoTitle, body: l.setShowLocationScreenWhoBody),
+  (title: l.setShowLocationScreenWhenTitle, body: l.setShowLocationScreenWhenBody),
+  (title: l.setShowLocationScreenTripTitle, body: l.setShowLocationScreenTripBody),
+  (title: l.setShowLocationScreenKeptTitle, body: l.setShowLocationScreenKeptBody),
 ];
 
 /// The "How it's shared" explainer.
@@ -57,8 +43,8 @@ Future<void> showHowLocationIsShared(BuildContext context) => showAppSheet<void>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("How it's shared", style: t.textTheme.titleLarge),
-          for (final p in showLocationHowItsShared) ...[
+          Text(c.t.setShowLocationScreenHowItsShared, style: t.textTheme.titleLarge),
+          for (final p in showLocationHowItsSharedIn(c.t)) ...[
             const SizedBox(height: 16),
             Text(p.title, style: t.textTheme.titleSmall),
             const SizedBox(height: 4),
@@ -67,7 +53,7 @@ Future<void> showHowLocationIsShared(BuildContext context) => showAppSheet<void>
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
-            child: FilledButton(onPressed: () => Navigator.pop(c), child: const Text('Got it')),
+            child: FilledButton(onPressed: () => Navigator.pop(c), child: Text(c.t.setShowLocationScreenGotIt)),
           ),
         ],
       ),
@@ -86,8 +72,8 @@ class ShowLocationTile extends ConsumerWidget {
       child: ListTile(
         key: const ValueKey('settings-show-location'),
         leading: const Icon(Icons.share_location_outlined),
-        title: const Text('Show location to your driver'),
-        subtitle: Text(on ? 'On' : 'Off'),
+        title: Text(context.t.setShowLocationScreenTileTitle),
+        subtitle: Text(on ? context.t.setShowLocationScreenOn : context.t.setShowLocationScreenOff),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/account/settings/show-location'),
       ),
@@ -103,7 +89,7 @@ class ShowLocationScreen extends ConsumerWidget {
     final t = Theme.of(context);
     final on = ref.watch(showLocationToDriverProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Show location')),
+      appBar: AppBar(title: Text(context.t.setShowLocationScreenTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -114,14 +100,14 @@ class ShowLocationScreen extends ConsumerWidget {
               color: t.colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Text(showLocationExplanation, style: t.textTheme.bodyLarge),
+            child: Text(context.t.setShowLocationScreenExplanation(context.t.setShowLocationScreenWhen), style: t.textTheme.bodyLarge),
           ),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               key: const ValueKey('show-location-how'),
               icon: const Icon(Icons.info_outline),
-              label: const Text("How it's shared"),
+              label: Text(context.t.setShowLocationScreenHowItsShared),
               onPressed: () => showHowLocationIsShared(context),
             ),
           ),
@@ -129,12 +115,11 @@ class ShowLocationScreen extends ConsumerWidget {
             key: const ValueKey('show-location-switch'),
             contentPadding: const EdgeInsets.symmetric(horizontal: 4),
             secondary: const Icon(Icons.share_location_outlined),
-            title: const Text('Show location to your driver'),
+            title: Text(context.t.setShowLocationScreenTileTitle),
             subtitle: Text(
               on
-                  ? 'Shared $showLocationWhen.'
-                  : 'Your driver goes to the pickup point only. '
-                        'During the trip your location is still used for safety checks, not shown to the driver.',
+                  ? context.t.setShowLocationScreenShared(context.t.setShowLocationScreenWhen)
+                  : context.t.setShowLocationScreenOffNote,
             ),
             value: on,
             onChanged: (v) => ref.read(showLocationToDriverProvider.notifier).set(v),
