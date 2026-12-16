@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import 'vehicle_colour_pick.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_ride/src/admin/screens/people/people_data.dart';
@@ -255,7 +257,7 @@ void main() {
         await _pumpVehicle(tester, repo, b);
         expect(find.text('Year and colour'), findsOneWidget);
         await tester.enterText(find.widgetWithText(TextField, 'Year'), '${DateTime.now().year - 12}');
-        await tester.enterText(find.widgetWithText(TextField, 'Colour'), 'White');
+        await pickVehicleColour(tester, 'White');
         await tester.tap(find.text('Save and continue'));
         for (var i = 0; i < 4; i++) {
           await tester.pump();
