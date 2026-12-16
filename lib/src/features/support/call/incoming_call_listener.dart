@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../../l10n/l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -123,7 +124,7 @@ class _IncomingCallListenerState extends ConsumerState<IncomingCallListener> {
       unawaited(showAppNotice(
         id: 'notice.support-call',
         context: ref.read(routerProvider).routerDelegate.navigatorKey.currentContext ?? context,
-        message: c.fromUser ? 'Another agent answered this call.' : 'This call has ended.',
+        message: c.fromUser ? 'Another agent answered this call.' : context.t.supportCallEnded,
       ));
     }
   }
@@ -193,7 +194,7 @@ class _IncomingCard extends StatelessWidget {
     final t = Theme.of(context);
     final title = call.fromUser
         ? '${call.callerName ?? 'A customer'} is calling support'
-        : '${call.callerName ?? 'Support'} is calling';
+        : context.t.supportCallIsCalling(call.callerName ?? context.t.supportSupportName);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 520),
       child: Material(
@@ -215,7 +216,7 @@ class _IncomingCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(title, style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-                    Text('Voice call', style: t.textTheme.bodySmall),
+                    Text(context.t.supportVoiceCall, style: t.textTheme.bodySmall),
                   ],
                 ),
               ),
@@ -225,7 +226,7 @@ class _IncomingCard extends StatelessWidget {
                 key: const ValueKey('incoming-decline'),
                 style: IconButton.styleFrom(backgroundColor: Colors.red),
                 onPressed: busy ? null : onDecline,
-                icon: Icon(Icons.call_end, color: Colors.white, semanticLabel: call.fromUser ? 'Dismiss' : 'Decline'),
+                icon: Icon(Icons.call_end, color: Colors.white, semanticLabel: call.fromUser ? 'Dismiss' : context.t.supportDecline),
               ),
               const SizedBox(width: 8),
               IconButton.filled(
@@ -237,7 +238,7 @@ class _IncomingCard extends StatelessWidget {
                         dimension: 18,
                         child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                       )
-                    : const Icon(Icons.call, color: Colors.white, semanticLabel: 'Answer'),
+                    : Icon(Icons.call, color: Colors.white, semanticLabel: context.t.supportAnswer),
               ),
             ],
           ),

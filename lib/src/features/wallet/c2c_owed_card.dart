@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/city_to_city.dart';
 import '../../data/city_to_city_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart' show showError, showInfo;
 
@@ -29,17 +30,19 @@ class C2cOwedCard extends ConsumerWidget {
             Icon(Icons.receipt_long, color: cs.onErrorContainer),
             const SizedBox(width: 8),
             Expanded(
-              child: Text('City to City: you owe ${c2cMoney(owed.total)}',
+              child: Text(context.t.walletC2cYouOwe(c2cMoney(owed.total)),
                   style: t.textTheme.titleMedium?.copyWith(color: cs.onErrorContainer, fontWeight: FontWeight.w600)),
             ),
           ]),
           const SizedBox(height: 6),
           for (final d in owed.rider)
-            Text('${c2cMoney(d.fee, d.currency)} cancel fee, ${d.ref}${d.route == null ? '' : ' (${d.route})'}: '
-                'cancelled late when your GET wallet was short.',
+            Text(
+                d.route == null
+                    ? context.t.walletC2cRiderFee(c2cMoney(d.fee, d.currency), d.ref)
+                    : context.t.walletC2cRiderFeeRoute(c2cMoney(d.fee, d.currency), d.ref, d.route!),
                 style: t.textTheme.bodyMedium?.copyWith(color: cs.onErrorContainer)),
           for (final d in owed.driver)
-            Text('${c2cMoney(d.owed)} left of the ${c2cMoney(d.fee)} fee for giving up ${d.ref}.',
+            Text(context.t.walletC2cDriverLeft(c2cMoney(d.owed), c2cMoney(d.fee), d.ref),
                 style: t.textTheme.bodyMedium?.copyWith(color: cs.onErrorContainer)),
           if (owed.howLine != null && owed.howLine!.isNotEmpty) ...[
             const SizedBox(height: 4),
@@ -47,7 +50,7 @@ class C2cOwedCard extends ConsumerWidget {
           ],
           if (owed.driver.isNotEmpty) ...[
             const SizedBox(height: 4),
-            Text('A give-up fee comes from your next earnings first.',
+            Text(context.t.walletC2cGiveUpNote,
                 style: t.textTheme.bodySmall?.copyWith(color: cs.onErrorContainer)),
           ],
           const SizedBox(height: 10),
@@ -59,12 +62,12 @@ class C2cOwedCard extends ConsumerWidget {
                 try {
                   final paid = await ref.read(cityToCityRepositoryProvider).payOwed();
                   ref.invalidate(c2cMyOwedProvider);
-                  if (context.mounted) showInfo(context, 'Paid ${c2cMoney(paid)} from your GET wallet.');
+                  if (context.mounted) showInfo(context, context.t.walletC2cPaid(c2cMoney(paid)));
                 } catch (e) {
                   if (context.mounted) showError(context, e);
                 }
               },
-              child: const Text('Pay now'),
+              child: Text(context.t.walletPayNow),
             ),
           ),
         ]),

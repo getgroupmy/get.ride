@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/user_guide.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/side_menu_host.dart';
 
@@ -27,7 +28,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
     final query = _query.text.trim();
     final sections = searchGuide(query);
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('User guide')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(context.t.accountUserGuide)),
       body: ListView(
         children: [
           ResponsiveCenter(
@@ -40,7 +41,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
                   child: TextField(
                     key: const ValueKey('guide-search'),
                     controller: _query,
-                    decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Search the guide'),
+                    decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: context.t.accountSearchGuide),
                     onChanged: (_) => setState(() {}),
                   ),
                 ),
@@ -49,7 +50,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
                   Padding(
                     padding: const EdgeInsets.all(24),
                     child: Text(
-                      'Nothing matches "$query".',
+                      context.t.accountGuideNoMatch(query),
                       textAlign: TextAlign.center,
                       style: t.textTheme.bodyMedium,
                     ),

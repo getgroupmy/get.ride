@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/app_display.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 
 /// `/login/closed`: what closed sign-up means, kept for links to it. The
@@ -69,7 +70,7 @@ class RegistrationClosedScreen extends StatelessWidget {
                 const SizedBox(height: 32),
                 FilledButton(
                   onPressed: () => _back(context),
-                  child: Text(phone.isEmpty ? 'Sign in with your number' : 'Use a different number'),
+                  child: Text(phone.isEmpty ? context.t.accountSignInWithYourNumber : context.t.accountUseDifferentNumber),
                 ),
               ],
             ),

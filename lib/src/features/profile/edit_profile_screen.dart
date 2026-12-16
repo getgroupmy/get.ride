@@ -11,6 +11,7 @@ import '../../core/rider_id_gate.dart' show RiderIdGateRule;
 import '../../data/ekyc_repository.dart' show ekycConfigProvider;
 import '../../data/identity_repository.dart' show recordProfileSelfie;
 import '../../data/rider_id_gate_repository.dart' show riderIdGateConfigProvider;
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../ride/rider_id_gate_flow.dart' show runIdVerification;
 import '../../widgets/busy.dart';
@@ -123,7 +124,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
           .uploadAvatar(photo.bytes, ext: photo.ext, contentType: photo.contentType);
       await recordProfileSelfie(ref, url, selfie);
       ref.invalidate(profileProvider);
-      if (mounted) showInfo(context, 'Profile photo updated');
+      if (mounted) showInfo(context, context.t.accountProfilePhotoUpdated);
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -149,8 +150,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
           context,
           ref,
           rule,
-          verifiedMessage: 'Identity verified.',
-          pendingMessage: 'Thanks — your ID is being reviewed. We will let you know shortly.',
+          verifiedMessage: context.t.accountIdentityVerified,
+          pendingMessage: context.t.accountIdBeingReviewed,
         );
         if (mounted) ref.invalidate(profileProvider);
       } finally {
@@ -177,7 +178,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       ref.invalidate(profileProvider);
       if (mounted) {
         setState(() => _checkingId = true);
-        showInfo(context, 'ID photo saved');
+        showInfo(context, context.t.accountIdPhotoSaved);
       }
     } catch (e) {
       if (mounted) showError(context, e);
@@ -233,8 +234,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     final t = Theme.of(context);
     final idImage = p?.idImage;
     final locked = ref.watch(partnerProvider).value?.approved ?? false;
+    final l = context.t;
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Edit profile')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(l.accountEditProfile)),
       body: ListView(children: [
         ResponsiveCenter(
           padding: const EdgeInsets.all(16),
@@ -263,7 +265,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   key: const ValueKey('profile-photo-change'),
                   onPressed: _uploading || _busy || locked ? null : _changePhoto,
                   icon: const Icon(Icons.photo_camera_outlined),
-                  child: Text(p?.avatarUrl == null ? 'Add photo' : 'Change photo'),
+                  child: Text(p?.avatarUrl == null ? l.accountAddPhoto : l.accountChangePhoto),
                 ),
               ),
             const SizedBox(height: 8),
@@ -272,10 +274,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 key: const ValueKey('profile-identity-locked'),
                 margin: EdgeInsets.zero,
                 color: t.colorScheme.surfaceContainerHighest,
-                child: const ListTile(
-                  leading: Icon(Icons.lock_outline),
-                  title: Text('Name, ID number and photo are locked'),
-                  subtitle: Text('You are an approved partner. Contact support to change them.'),
+                child: ListTile(
+                  leading: const Icon(Icons.lock_outline),
+                  title: Text(l.accountIdentityLocked),
+                  subtitle: Text(l.accountIdentityLockedBody),
                 ),
               ),
               const SizedBox(height: 16),
@@ -286,7 +288,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               textInputAction: TextInputAction.next,
               controller: _name,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Full name'),
+              decoration: InputDecoration(labelText: l.accountFullName),
             ),
             const SizedBox(height: 16),
             TextField(
@@ -295,7 +297,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               controller: _email,
               keyboardType: TextInputType.emailAddress,
               autocorrect: false,
-              decoration: InputDecoration(labelText: 'Email (optional)', errorText: _emailError),
+              decoration: InputDecoration(labelText: l.accountEmailOptional, errorText: _emailError),
               onChanged: (_) {
                 if (_emailError != null) setState(() => _emailError = null);
               },
@@ -305,7 +307,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               enabled: false,
               key: const ValueKey('profile-phone'),
               controller: TextEditingController(text: formatPhoneDisplay(p?.phone)),
-              decoration: const InputDecoration(labelText: 'Mobile number'),
+              decoration: InputDecoration(labelText: l.accountMobileNumber),
             ),
             // The number is changed with an SMS check, on its own page.
             Align(
@@ -313,11 +315,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               child: TextButton(
                 key: const ValueKey('profile-change-phone'),
                 onPressed: () => context.push('/account/settings/phone'),
-                child: const Text('Change phone number'),
+                child: Text(l.accountChangePhoneNumber),
               ),
             ),
             const SizedBox(height: 16),
-            Text('Identity', style: t.textTheme.titleMedium),
+            Text(l.accountSectionIdentity, style: t.textTheme.titleMedium),
             const SizedBox(height: 8),
             // A picker field like the fields around it: its label, the
             // country (or what to do), and the chevron that opens the list.
@@ -330,8 +332,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 child: InputDecorator(
                   isEmpty: _country.isEmpty,
                   decoration: InputDecoration(
-                    labelText: 'Country',
-                    hintText: 'Select country',
+                    labelText: l.accountCountry,
+                    hintText: l.accountSelectCountry,
                     prefixIcon: const Icon(Icons.public),
                     suffixIcon: const Icon(Icons.expand_more),
                     enabled: !_busy,
@@ -370,7 +372,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               key: const ValueKey('profile-id-photo'),
               onPressed: _uploadingId || _busy ? null : _changeIdPhoto,
               icon: const Icon(Icons.document_scanner_outlined),
-              child: Text(idImage == null ? 'Photograph passport or ID' : 'Retake ID photo'),
+              child: Text(idImage == null ? l.accountPhotographId : l.accountRetakeIdPhoto),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -381,8 +383,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               textCapitalization: TextCapitalization.characters,
               autocorrect: false,
               decoration: InputDecoration(
-                labelText: 'Passport / ID number',
-                hintText: 'As printed on your ID',
+                labelText: l.accountPassportIdNumber,
+                hintText: l.accountAsPrintedOnId,
                 errorText: _idError,
                 errorMaxLines: 2,
               ),
@@ -399,9 +401,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               minLines: 2,
               maxLines: 4,
               decoration: InputDecoration(
-                labelText: 'Address',
-                hintText: 'As printed on your ID',
-                helperText: _addressFromId ? 'From your ID. If you live somewhere else, add it below.' : null,
+                labelText: l.accountAddress,
+                hintText: l.accountAsPrintedOnId,
+                helperText: _addressFromId ? l.accountAddressFromIdHelper : null,
               ),
             ),
             const SizedBox(height: 16),
@@ -412,13 +414,13 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               minLines: 2,
               maxLines: 4,
               maxLength: 300,
-              decoration: const InputDecoration(
-                labelText: 'Current address (optional)',
-                hintText: 'Where you live now, if not the address on your ID',
+              decoration: InputDecoration(
+                labelText: l.accountCurrentAddressOptional,
+                hintText: l.accountCurrentAddressHint,
               ),
             ),
             const SizedBox(height: 24),
-            BusyButton.filled(onPressed: _busy ? null : _save, child: const Text('Save')),
+            BusyButton.filled(onPressed: _busy ? null : _save, child: Text(l.accountSave)),
           ]),
         ),
       ]),
@@ -447,13 +449,13 @@ class _CountryPickerState extends State<_CountryPicker> {
         child: TextField(
           key: const ValueKey('country-search'),
           autofocus: true,
-          decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Search country'),
+          decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: context.t.accountSearchCountry),
           onChanged: (v) => setState(() => _query = v),
         ),
       ),
       Expanded(
         child: countries.isEmpty
-            ? Center(child: Text('No countries match "$_query".'))
+            ? Center(child: Text(context.t.accountNoCountriesMatch(_query)))
             : ListView.builder(
                 itemCount: countries.length,
                 itemBuilder: (_, i) => ListTile(

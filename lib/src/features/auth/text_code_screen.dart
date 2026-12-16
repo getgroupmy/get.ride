@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/auth_utils.dart';
 import '../../core/sms_code.dart';
 import '../../data/auth_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -33,6 +34,7 @@ class SmsCodeOffer extends ConsumerWidget {
     final st = ref.watch(smsCodeStatusProvider).value;
     if (st == null || !st.offered) return const SizedBox.shrink();
     final t = Theme.of(context);
+    final l = context.t;
     return Card(
       key: const ValueKey('sms-code-offer'),
       margin: const EdgeInsets.only(top: 16),
@@ -41,14 +43,14 @@ class SmsCodeOffer extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('No SMS arriving?', style: t.textTheme.titleSmall),
+            Text(l.accountNoSmsArriving, style: t.textTheme.titleSmall),
             const SizedBox(height: 6),
             Text.rich(TextSpan(children: [
-              const TextSpan(text: 'Text '),
+              TextSpan(text: l.accountSmsOfferText),
               TextSpan(text: st.keyword, style: const TextStyle(fontWeight: FontWeight.w700)),
-              const TextSpan(text: ' to '),
+              TextSpan(text: l.accountSmsOfferTo),
               TextSpan(text: smsCodeNumberText(st.number!), style: const TextStyle(fontWeight: FontWeight.w700)),
-              const TextSpan(text: " and we'll text you back a sign-in code."),
+              TextSpan(text: l.accountSmsOfferEnd),
             ])),
             const SizedBox(height: 12),
             FilledButton(
@@ -56,7 +58,7 @@ class SmsCodeOffer extends ConsumerWidget {
               onPressed: () => context.push(
                 signInStepPath('/login/text-code', phone, {'next': next, if (createUser) 'new': '1'}),
               ),
-              child: const Text('Text us for a code'),
+              child: Text(l.accountTextUsForCode),
             ),
           ],
         ),
@@ -97,7 +99,7 @@ class _TextCodeScreenState extends ConsumerState<TextCodeScreen> {
     final ios = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
     final ok = await launchUrl(smsCodeComposeUri(st.number!, st.keyword!, ios: ios)).catchError((_) => false);
     if (!ok && mounted) {
-      showInfo(context, 'Open your messages app and text ${st.keyword} to ${smsCodeNumberText(st.number!)}.');
+      showInfo(context, context.t.accountOpenMessagesText('${st.keyword}', smsCodeNumberText(st.number!)));
     }
   }
 
@@ -148,6 +150,7 @@ class _TextCodeScreenState extends ConsumerState<TextCodeScreen> {
     final t = Theme.of(context);
     final status = ref.watch(smsCodeStatusProvider);
     final st = status.value;
+    final l = context.t;
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
@@ -161,19 +164,18 @@ class _TextCodeScreenState extends ConsumerState<TextCodeScreen> {
                   key: const ValueKey('sms-code-off'),
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Text us for a code', style: t.textTheme.headlineSmall),
+                    Text(l.accountTextUsForCode, style: t.textTheme.headlineSmall),
                     const SizedBox(height: 8),
-                    const Text("This isn't available right now. Go back and use the code we text you."),
+                    Text(l.accountTextCodeOff),
                   ],
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Text us for a code', style: t.textTheme.headlineSmall),
+                    Text(l.accountTextUsForCode, style: t.textTheme.headlineSmall),
                     const SizedBox(height: 4),
                     Text(
-                      'From the phone with ${widget.phone}, send this text. '
-                      "We'll reply with a ${st.codeLength}-digit code.",
+                      l.accountTextCodeIntro(widget.phone, '${st.codeLength}'),
                     ),
                     const SizedBox(height: 20),
                     Card(
@@ -183,10 +185,10 @@ class _TextCodeScreenState extends ConsumerState<TextCodeScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            _CopyRow(label: 'Send', value: st.keyword!, onCopy: () => _copy(st.keyword!)),
+                            _CopyRow(label: l.accountSmsSendLabel, value: st.keyword!, onCopy: () => _copy(st.keyword!)),
                             const Divider(height: 24),
                             _CopyRow(
-                              label: 'To',
+                              label: l.accountSmsToLabel,
                               value: smsCodeNumberText(st.number!),
                               onCopy: () => _copy(st.number!),
                             ),
@@ -195,7 +197,7 @@ class _TextCodeScreenState extends ConsumerState<TextCodeScreen> {
                               key: const ValueKey('sms-code-compose'),
                               onPressed: () => _openMessages(st),
                               icon: const Icon(Icons.sms_outlined),
-                              label: const Text('Open Messages'),
+                              label: Text(l.accountOpenMessages),
                             ),
                           ],
                         ),
@@ -207,7 +209,7 @@ class _TextCodeScreenState extends ConsumerState<TextCodeScreen> {
                       controller: _code,
                       length: st.codeLength,
                       autofocus: false,
-                      label: 'Code we texted you',
+                      label: l.accountCodeWeTexted,
                       errorText: _error,
                       onCompleted: (_) => _verify(st.codeLength),
                     ),
@@ -221,12 +223,12 @@ class _TextCodeScreenState extends ConsumerState<TextCodeScreen> {
                             : () => _verify(st.codeLength),
                         child: _busy
                             ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                            : const Text('Sign in'),
+                            : Text(l.accountSignIn),
                       ),
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'The code only works for ${widget.phone}. Standard SMS rates apply.',
+                      l.accountTextCodeOnlyFor(widget.phone),
                       textAlign: TextAlign.center,
                       style: t.textTheme.bodySmall,
                     ),
@@ -258,7 +260,7 @@ class _CopyRow extends StatelessWidget {
             ],
           ),
         ),
-        IconButton(tooltip: 'Copy $value', onPressed: onCopy, icon: const Icon(Icons.copy_outlined)),
+        IconButton(tooltip: context.t.accountCopyValue(value), onPressed: onCopy, icon: const Icon(Icons.copy_outlined)),
       ],
     );
   }

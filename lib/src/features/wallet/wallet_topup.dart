@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/format.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart' show storeReviewProvider;
 import '../store_review/demo_wallet.dart' show demoWalletProvider, showDemoTopUp;
 import '../../data/payments_repository.dart';
@@ -20,7 +21,7 @@ import '../../widgets/page_style_host.dart';
 typedef PaymentPageOpener = Future<void> Function(BuildContext context, PaymentCheckout checkout);
 
 Future<void> _openCheckout(BuildContext context, PaymentCheckout c) =>
-    openPaymentPage(context, url: c.url, form: c.form, closeOn: c.closeOn, title: 'Top up GET.wallet');
+    openPaymentPage(context, url: c.url, form: c.form, closeOn: c.closeOn, title: context.t.walletTopUpTitle);
 
 /// The amounts offered with one tap (RM).
 const walletTopUpPresets = <double>[20, 50, 100, 200];
@@ -118,8 +119,8 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
   Future<void> _pay(PaymentPurposeInfo info) async {
     final v = _value;
     if (v == null || v < info.min || v > info.max || (v * 100).roundToDouble() != v * 100) {
-      setState(() => _error = 'Enter an amount from ${formatMoney(info.min, info.currency)} to '
-          '${formatMoney(info.max, info.currency)}.');
+      setState(() => _error = context.t.walletTopUpRange(
+          formatMoney(info.min, info.currency), formatMoney(info.max, info.currency)));
       return;
     }
     setState(() {
@@ -171,13 +172,13 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Top up GET.wallet', style: t.textTheme.titleLarge),
+          Text(context.t.walletTopUpTitle, style: t.textTheme.titleLarge),
           const SizedBox(height: 12),
           info.when(
             loading: () => const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator())),
-            error: (_, _) => const _Note(
+            error: (_, _) => _Note(
               icon: Icons.cloud_off,
-              text: 'Top-up couldn\'t be loaded. Check your connection and try again.',
+              text: context.t.walletTopUpLoadFailed,
             ),
             data: (i) => _intent == null ? _choose(i) : _waiting(i),
           ),
@@ -189,10 +190,10 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
   Widget _choose(PaymentPurposeInfo info) {
     final t = Theme.of(context);
     if (!info.available) {
-      return const _Note(
-        key: ValueKey('topup-unavailable'),
+      return _Note(
+        key: const ValueKey('topup-unavailable'),
         icon: Icons.info_outline,
-        text: 'Top-up isn\'t available yet: no payment provider is set up. Contact support if you need funds added.',
+        text: context.t.walletTopUpUnavailable,
       );
     }
     return Column(
@@ -219,9 +220,9 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
           decoration: InputDecoration(
-            labelText: 'Amount',
+            labelText: context.t.walletAmount,
             prefixText: '${info.currency} ',
-            helperText: 'From ${formatMoney(info.min, info.currency)} to ${formatMoney(info.max, info.currency)}',
+            helperText: context.t.walletTopUpFromTo(formatMoney(info.min, info.currency), formatMoney(info.max, info.currency)),
             errorText: _error,
             errorMaxLines: 3,
           ),
@@ -229,10 +230,10 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
         ),
         if (info.testMode) ...[
           const SizedBox(height: 8),
-          const _Note(
-            key: ValueKey('topup-test-mode'),
+          _Note(
+            key: const ValueKey('topup-test-mode'),
             icon: Icons.science_outlined,
-            text: 'Test mode: the provider takes test payments only, and nothing is added to your wallet.',
+            text: context.t.walletTopUpTestMode,
           ),
         ],
         const SizedBox(height: 16),
@@ -242,11 +243,11 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
           icon: _starting
               ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
               : const Icon(Icons.lock_outline),
-          label: Text(info.providerName == null ? 'Continue to payment' : 'Pay with ${info.providerName}'),
+          label: Text(info.providerName == null ? context.t.walletContinueToPayment : context.t.walletPayWith('${info.providerName}')),
         ),
         const SizedBox(height: 8),
         Text(
-          'You pay on the provider\'s secure page. GET.wallet is topped up once they confirm the payment.',
+          context.t.walletTopUpSecureNote,
           style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           textAlign: TextAlign.center,
         ),
@@ -262,30 +263,30 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
       'paid' when s.applied == 'test_mode' || s.testMode => _Note(
           key: const ValueKey('topup-paid-test'),
           icon: Icons.science_outlined,
-          text: 'Test payment of $amount received. Nothing was added to your wallet (test mode).',
+          text: context.t.walletTopUpPaidTest(amount),
         ),
       'paid' => _Note(
           key: const ValueKey('topup-paid'),
           icon: Icons.check_circle,
           color: t.colorScheme.primary,
-          text: '$amount added to GET.wallet.',
+          text: context.t.walletTopUpPaid(amount),
         ),
       'pending' => Column(
           key: const ValueKey('topup-waiting'),
           mainAxisSize: MainAxisSize.min,
           children: [
             const Padding(padding: EdgeInsets.all(12), child: CircularProgressIndicator()),
-            Text('Waiting for the provider to confirm $amount…', textAlign: TextAlign.center),
+            Text(context.t.walletTopUpWaiting(amount), textAlign: TextAlign.center),
             const SizedBox(height: 4),
-            Text('Reference ${s.reference}', style: t.textTheme.bodySmall),
+            Text(context.t.walletReference(s.reference), style: t.textTheme.bodySmall),
           ],
         ),
-      'cancelled' => _Note(key: const ValueKey('topup-cancelled'), icon: Icons.cancel_outlined, text: 'The payment was cancelled. Nothing was charged.'),
+      'cancelled' => _Note(key: const ValueKey('topup-cancelled'), icon: Icons.cancel_outlined, text: context.t.walletTopUpCancelled),
       _ => _Note(
           key: const ValueKey('topup-failed'),
           icon: Icons.error_outline,
           color: t.colorScheme.error,
-          text: 'The payment did not go through. Nothing was added to your wallet.',
+          text: context.t.walletTopUpFailed,
         ),
     };
     return Column(
@@ -302,15 +303,15 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
               await _refresh();
             },
             icon: const Icon(Icons.open_in_new),
-            label: const Text('Open the payment page again'),
+            label: Text(context.t.walletOpenPaymentAgain),
           ),
         if (!s.pending && s.status != 'paid')
-          OutlinedButton(key: const ValueKey('topup-again'), onPressed: _again, child: const Text('Try again')),
+          OutlinedButton(key: const ValueKey('topup-again'), onPressed: _again, child: Text(context.t.walletTryAgain)),
         if (!s.pending)
           FilledButton(
             key: const ValueKey('topup-done'),
             onPressed: () => Navigator.of(context).pop(s.status == 'paid' && s.applied == 'wallet_credited'),
-            child: const Text('Done'),
+            child: Text(context.t.walletDone),
           ),
       ],
     );

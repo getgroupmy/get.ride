@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/trip_handover.dart';
+import '../../l10n/l10n.dart';
 import '../../data/models.dart';
 import '../../data/trip_handover_repository.dart';
 import '../../widgets/busy.dart';
@@ -42,13 +43,12 @@ class RiderHandoverCard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Your driver asks to hand over your trip',
+                context.t.trackHandoverAskTitle,
                 style: t.textTheme.titleSmall?.copyWith(color: on, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 4),
               Text(
-                '${_capital(h.whoTakesOver)} would meet you where the car is and take you the rest of the way. '
-                'Your fare stays the same.',
+                context.t.trackHandoverAskBody(_capital(h.whoTakesOver)),
                 style: t.textTheme.bodyMedium?.copyWith(color: on),
               ),
               if (h.note != null)
@@ -64,12 +64,12 @@ class RiderHandoverCard extends ConsumerWidget {
                   BusyButton.text(
                     key: ValueKey('rider-handover-decline-${h.id}'),
                     onPressed: () => answer(false),
-                    child: const Text('Decline'),
+                    child: Text(context.t.trackDecline),
                   ),
                   BusyButton.filled(
                     key: ValueKey('rider-handover-approve-${h.id}'),
                     onPressed: () => answer(true),
-                    child: const Text('Approve'),
+                    child: Text(context.t.trackApprove),
                   ),
                 ],
               ),
@@ -80,8 +80,8 @@ class RiderHandoverCard extends ConsumerWidget {
     }
     final String? line = switch (h?.status) {
       _ when ride.handoverMeeting =>
-        '${ride.partnerName ?? 'Your new driver'} is on the way to take you the rest of the way. Stay with the car.',
-      TripHandoverStatus.offered => 'Finding a driver to take over. Your driver carries on until then.',
+        context.t.trackHandoverNewDriverOnWay(ride.partnerName ?? context.t.trackHandoverYourNewDriver),
+      TripHandoverStatus.offered => context.t.trackHandoverFinding,
       _ => null,
     };
     if (line == null) return const SizedBox.shrink();
@@ -206,14 +206,13 @@ class _HandoverAskDialog extends ConsumerWidget {
     return AlertDialog(
       key: ValueKey('rider-handover-dialog-${h.id}'),
       icon: const Icon(Icons.swap_horiz),
-      title: const Text('Your driver asks to hand over your trip'),
+      title: Text(context.t.trackHandoverAskTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${_capital(h.whoTakesOver)} would meet you where the car is and take you the rest of the way. '
-            'Your fare stays the same.',
+            context.t.trackHandoverAskBody(_capital(h.whoTakesOver)),
           ),
           if (h.note != null) ...[
             const SizedBox(height: 8),
@@ -225,12 +224,12 @@ class _HandoverAskDialog extends ConsumerWidget {
         BusyButton.text(
           key: ValueKey('rider-handover-dialog-decline-${h.id}'),
           onPressed: () => answer(false),
-          child: const Text('Decline'),
+          child: Text(context.t.trackDecline),
         ),
         BusyButton.filled(
           key: ValueKey('rider-handover-dialog-approve-${h.id}'),
           onPressed: () => answer(true),
-          child: const Text('Approve'),
+          child: Text(context.t.trackApprove),
         ),
       ],
     );

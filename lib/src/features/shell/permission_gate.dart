@@ -13,6 +13,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/app_permissions.dart';
@@ -223,7 +224,7 @@ class PermissionsRequiredPage extends StatelessWidget {
               children: [
                 Icon(Icons.verified_user_outlined, size: 48, color: t.colorScheme.primary),
                 const SizedBox(height: 16),
-                Text(partner ? 'Turn on location to continue' : 'Before you start',
+                Text(partner ? 'Turn on location to continue' : context.t.miscBeforeYouStart,
                     style: t.textTheme.headlineSmall, textAlign: TextAlign.center),
                 const SizedBox(height: 8),
                 Text(
@@ -231,8 +232,7 @@ class PermissionsRequiredPage extends StatelessWidget {
                       ? 'You are signed in as a GET.ride partner. Partners must allow location all the time — in '
                           'driver mode and while riding as a passenger — so trips, safety and ride requests keep '
                           'working even when the app is in the background. Turn it on to use GET.ride.'
-                      : 'GET.ride needs these to find your pickup, match you with drivers and keep you updated about '
-                          'your ride.',
+                      : context.t.miscPermissionsRiderBody,
                   style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
                   textAlign: TextAlign.center,
                 ),
@@ -285,12 +285,12 @@ class PermissionsRequiredPage extends StatelessWidget {
                   key: const ValueKey('permissions-check-again'),
                   onPressed: onCheckAgain,
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Check again'),
+                  label: Text(context.t.miscCheckAgain),
                 ),
                 TextButton(
                   key: const ValueKey('permissions-sign-out'),
                   onPressed: onSignOut,
-                  child: const Text('Sign out'),
+                  child: Text(context.t.miscSignOut),
                 ),
               ],
             ),

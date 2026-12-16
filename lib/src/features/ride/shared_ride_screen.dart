@@ -15,6 +15,7 @@ import '../../core/ride_share.dart';
 import '../../core/sos.dart';
 import '../../data/geo_service.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/call_number.dart';
 import '../../widgets/common.dart';
@@ -112,7 +113,7 @@ class _SharedRideScreenState extends ConsumerState<SharedRideScreen> {
   Widget build(BuildContext context) {
     final r = _ride;
     return Scaffold(
-      appBar: AppBar(title: const Text('Shared ride'), automaticallyImplyLeading: false),
+      appBar: AppBar(title: Text(context.t.trackSharedRideTitle), automaticallyImplyLeading: false),
       body: r != null
           ? _SharedRideView(ride: r, url: rideShareUrl(widget.token))
           : Center(
@@ -132,8 +133,8 @@ class _SharedRideScreenState extends ConsumerState<SharedRideScreen> {
                           const SizedBox(height: 12),
                           Text(
                             _failed && !_loaded
-                                ? "Couldn't load this ride. Check your connection."
-                                : 'This link has expired or is not valid.',
+                                ? context.t.trackSharedLoadFailed
+                                : context.t.trackSharedLinkInvalid,
                             key: const ValueKey('shared-ride-missing'),
                             textAlign: TextAlign.center,
                           ),
@@ -145,7 +146,7 @@ class _SharedRideScreenState extends ConsumerState<SharedRideScreen> {
                               child: FilledButton(
                                 key: const ValueKey('shared-ride-open-app'),
                                 onPressed: () => GoRouter.maybeOf(context)?.go('/'),
-                                child: const Text('Open GET.ride'),
+                                child: Text(context.t.trackOpenGetRide),
                               ),
                             ),
                           ),
@@ -172,15 +173,15 @@ class _SharedRideView extends ConsumerWidget {
           ListTile(
             key: const ValueKey('shared-sos-call'),
             leading: const Icon(Icons.call),
-            title: const Text('Call $emergencyNumber'),
-            subtitle: const Text('Police, ambulance and fire'),
+            title: Text(c.t.trackSosCall(emergencyNumber)),
+            subtitle: Text(c.t.trackSosCallSubtitle),
             onTap: () => Navigator.pop(c, 'call'),
           ),
           ListTile(
             key: const ValueKey('shared-sos-send'),
             leading: const Icon(Icons.sms_outlined),
-            title: const Text('Send an emergency alert'),
-            subtitle: const Text('The car\'s location, driver, plate and car'),
+            title: Text(c.t.trackSosSendAlert),
+            subtitle: Text(c.t.trackSosSendSubtitle),
             onTap: () => Navigator.pop(c, 'send'),
           ),
         ]),
@@ -218,7 +219,7 @@ class _SharedRideView extends ConsumerWidget {
                   child: FloatingActionButton(
                     key: const ValueKey('shared-sos'),
                     heroTag: null,
-                    tooltip: 'SOS · Emergency',
+                    tooltip: context.t.trackSosTooltip,
                     backgroundColor: const Color(0xFFE53935),
                     foregroundColor: Colors.white,
                     onPressed: () => _sos(context, ref),
@@ -240,8 +241,8 @@ class _SharedRideView extends ConsumerWidget {
             color: t.colorScheme.primaryContainer,
             child: ListTile(
               leading: const Icon(Icons.pin_outlined),
-              title: const Text('Trip code'),
-              subtitle: const Text('Tell the driver this code at pickup.'),
+              title: Text(context.t.trackTripCode),
+              subtitle: Text(context.t.trackSharedTripCodeHint),
               trailing: Text(
                 r.tripCode!,
                 key: const ValueKey('shared-trip-code'),
@@ -294,7 +295,7 @@ class _SharedRideView extends ConsumerWidget {
                                         border: Border.all(color: t.colorScheme.outline),
                                       ),
                                     ),
-                                    Text('Colour: ${r.vehicleColor}', style: t.textTheme.bodySmall),
+                                    Text(context.t.trackColour('${r.vehicleColor}'), style: t.textTheme.bodySmall),
                                   ]),
                               ],
                             ),
@@ -337,11 +338,11 @@ class _SharedRideView extends ConsumerWidget {
         ),
         if (r.driverSeenAt != null && r.driver != null) ...[
           const SizedBox(height: 8),
-          Text('Driver location updated ${formatTime(r.driverSeenAt!)}', style: t.textTheme.bodySmall),
+          Text(context.t.trackDriverLocationUpdated(formatTime(r.driverSeenAt!)), style: t.textTheme.bodySmall),
         ],
         const SizedBox(height: 16),
         Text(
-          'A read-only view shared by ${r.sharedBy ?? 'a GET.ride rider'}. It updates by itself.',
+          context.t.trackSharedBy(r.sharedBy ?? context.t.trackSharedByFallback),
           key: const ValueKey('shared-by'),
           style: t.textTheme.bodySmall,
         ),

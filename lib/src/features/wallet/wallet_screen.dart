@@ -8,6 +8,7 @@ import '../../core/wallet_history.dart';
 import '../../data/live_tables.dart';
 import '../../data/models.dart';
 import '../../data/wallet_pay_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -64,7 +65,7 @@ class WalletScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Wallet')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(context.t.walletTitle)),
       body: OfflineStrip.over(RefreshIndicator(
         onRefresh: refresh,
         child: ListView(
@@ -79,11 +80,11 @@ class WalletScreen extends ConsumerWidget {
                     onRetry: refresh,
                     data: (balances) {
                       if (balances.isEmpty) {
-                        return const Card(
+                        return Card(
                           child: ListTile(
-                            leading: Icon(Icons.account_balance_wallet_outlined),
-                            title: Text('No wallet yet'),
-                            subtitle: Text('Your wallet is created with your first top-up or reward.'),
+                            leading: const Icon(Icons.account_balance_wallet_outlined),
+                            title: Text(context.t.walletNoWalletYet),
+                            subtitle: Text(context.t.walletNoWalletYetBody),
                           ),
                         );
                       }
@@ -125,7 +126,7 @@ class WalletScreen extends ConsumerWidget {
                                             alignment: Alignment.centerLeft,
                                             child: Text(
                                               b.walletType == 'get_coin'
-                                                  ? '${b.balance.toStringAsFixed(2)} coins'
+                                                  ? context.t.walletCoinsAmount(b.balance.toStringAsFixed(2))
                                                   : formatMoney(b.balance, b.currency),
                                               maxLines: 1,
                                               style: t.textTheme.headlineSmall?.copyWith(
@@ -157,7 +158,7 @@ class WalletScreen extends ConsumerWidget {
                         child: _QuickAction(
                           key: const ValueKey('wallet-scan'),
                           icon: Icons.qr_code_scanner,
-                          label: 'Scan & Pay',
+                          label: context.t.walletScanPay,
                           onTap: () => context.push('/wallet/scan'),
                         ),
                       ),
@@ -166,7 +167,7 @@ class WalletScreen extends ConsumerWidget {
                         child: _QuickAction(
                           key: const ValueKey('wallet-receive'),
                           icon: Icons.qr_code_2,
-                          label: 'Receive',
+                          label: context.t.walletReceive,
                           onTap: () => context.push('/wallet/receive'),
                         ),
                       ),
@@ -175,7 +176,7 @@ class WalletScreen extends ConsumerWidget {
                         child: _QuickAction(
                           key: const ValueKey('wallet-coin-qr'),
                           icon: Icons.toll_outlined,
-                          label: 'GET.coin QR',
+                          label: context.t.walletCoinQr,
                           onTap: () => context.push('/wallet/receive?coin=1'),
                         ),
                       ),
@@ -187,8 +188,8 @@ class WalletScreen extends ConsumerWidget {
                     child: ListTile(
                       key: const ValueKey('wallet-topup-open'),
                       leading: const Icon(Icons.add_card),
-                      title: const Text('Top up GET.wallet'),
-                      subtitle: const Text('Pay by card, online banking or e-wallet'),
+                      title: Text(context.t.walletTopUpTitle),
+                      subtitle: Text(context.t.walletTopUpSubtitle),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () async {
                         if (await showWalletTopUp(context) == true) {
@@ -201,8 +202,8 @@ class WalletScreen extends ConsumerWidget {
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.swap_horiz),
-                      title: const Text('GET.coin: buy, sell, send'),
-                      subtitle: const Text('Trade with GET.wallet or send coins to another account'),
+                      title: Text(context.t.walletCoinTradeTitle),
+                      subtitle: Text(context.t.walletCoinTradeSubtitle),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => context.push('/wallet/trade'),
                     ),
@@ -211,8 +212,8 @@ class WalletScreen extends ConsumerWidget {
                     child: ListTile(
                       key: const ValueKey('wallet-plus-open'),
                       leading: const Icon(Icons.workspace_premium_outlined),
-                      title: const Text('GET.Plus membership'),
-                      subtitle: const Text('Ride discounts, priority matching and free cancels, paid monthly'),
+                      title: Text(context.t.walletPlusTitle),
+                      subtitle: Text(context.t.walletPlusSubtitle),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => context.push('/wallet/plus'),
                     ),
@@ -222,8 +223,8 @@ class WalletScreen extends ConsumerWidget {
                       child: BusyListTile(
                         key: const ValueKey('wallet-recharge-open'),
                         leading: const Icon(Icons.battery_charging_full),
-                        title: const Text('Recharge GET.credit'),
-                        subtitle: const Text('Pays for in-app services and commissions. Recharge from GET.wallet.'),
+                        title: Text(context.t.walletRechargeCredit),
+                        subtitle: Text(context.t.walletRechargeSubtitle),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => _openRecharge(context, ref),
                       ),
@@ -231,11 +232,11 @@ class WalletScreen extends ConsumerWidget {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      Expanded(child: Text('Recent transactions', style: t.textTheme.titleMedium)),
+                      Expanded(child: Text(context.t.walletRecentTransactions, style: t.textTheme.titleMedium)),
                       TextButton(
                         key: const ValueKey('wallet-history'),
                         onPressed: () => context.push('/wallet/history'),
-                        child: const Text('See all'),
+                        child: Text(context.t.walletSeeAll),
                       ),
                     ],
                   ),
@@ -244,7 +245,7 @@ class WalletScreen extends ConsumerWidget {
                     value: ref.watch(walletTxProvider),
                     onRetry: refresh,
                     data: (txs) => txs.isEmpty
-                        ? const EmptyState(icon: Icons.history, title: 'No transactions yet')
+                        ? EmptyState(icon: Icons.history, title: context.t.walletNoTransactionsYet)
                         : Card(
                             child: Column(
                               children: [
@@ -295,7 +296,7 @@ Future<void> _openRecharge(BuildContext context, WidgetRef ref) async {
   if (done == null || !context.mounted) return;
   ref.invalidate(walletBalancesProvider);
   ref.invalidate(walletTxProvider);
-  showInfo(context, 'GET.credit recharged with ${formatMoney(done, 'MYR')}.');
+  showInfo(context, context.t.walletCreditRecharged(formatMoney(done, 'MYR')));
 }
 
 /// Amount entry for a GET.credit recharge; owns its controller so it is
@@ -347,12 +348,12 @@ class _RechargeDialogState extends State<_RechargeDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Recharge GET.credit'),
+      title: Text(context.t.walletRechargeCredit),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('GET.wallet balance: ${formatMoney(widget.walletBalance, 'MYR')}'),
+          Text(context.t.walletBalanceLine(formatMoney(widget.walletBalance, 'MYR'))),
           const SizedBox(height: 12),
           TextField(
             key: const ValueKey('recharge-amount'),
@@ -361,20 +362,20 @@ class _RechargeDialogState extends State<_RechargeDialog> {
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             // Let the error wrap instead of truncating ("Not enough balance in GET.wal…").
-            decoration: InputDecoration(labelText: 'Amount (RM)', errorText: _error, errorMaxLines: 3),
+            decoration: InputDecoration(labelText: context.t.walletAmountRm, errorText: _error, errorMaxLines: 3),
             onSubmitted: (_) => _submit(),
           ),
         ],
       ),
       actions: [
-        TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: Text(context.t.walletCancel)),
         BusyButton.filled(
           key: const ValueKey('recharge-confirm'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
           onPressed: _busy ? null : _submit,
           child: _busy
               ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Text('Recharge'),
+              : Text(context.t.walletRecharge),
         ),
       ],
     );

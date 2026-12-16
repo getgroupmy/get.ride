@@ -2,6 +2,7 @@ import '../../widgets/busy.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show HttpMethod;
@@ -254,7 +255,7 @@ class _AfterTripNotice extends StatelessWidget {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            'A new version of GET.ride is out. Update when this trip ends.',
+                            context.t.miscUpdateAfterTrip,
                             style: TextStyle(color: cs.onTertiaryContainer),
                           ),
                         ),
@@ -295,25 +296,25 @@ class _UpdateCard extends StatelessWidget {
               children: [
                 Icon(Icons.system_update, color: cs.primary),
                 const SizedBox(width: 10),
-                Expanded(child: Text('Update available', style: Theme.of(context).textTheme.titleMedium)),
+                Expanded(child: Text(context.t.miscUpdateAvailable, style: Theme.of(context).textTheme.titleMedium)),
               ],
             ),
             const SizedBox(height: 6),
             Text(
               onUpdate == null
-                  ? 'Version ${verdict.latest} is out. Update from your app store.'
-                  : 'Version ${verdict.latest} is out (you have ${InstalledApp.version}).',
+                  ? context.t.miscUpdateFromStore('${verdict.latest}')
+                  : context.t.miscUpdateVersionOut('${verdict.latest}', InstalledApp.version),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TextButton(onPressed: onLater, child: const Text('Later')),
+                TextButton(onPressed: onLater, child: Text(context.t.miscLater)),
                 // The theme's filled buttons are full width; this one sits in a row.
                 if (onUpdate != null)
                   BusyButton.filled(
                     style: FilledButton.styleFrom(minimumSize: const Size(96, 40)),
                     onPressed: onUpdate,
-                    child: const Text('Update'),
+                    child: Text(context.t.miscUpdate),
                   ),
               ],
             ),
@@ -351,13 +352,12 @@ class UpdateRequiredView extends StatelessWidget {
                 children: [
                   Icon(Icons.system_update, size: 72, color: cs.primary),
                   const SizedBox(height: 20),
-                  Text('Update required', style: text.headlineSmall, textAlign: TextAlign.center),
+                  Text(context.t.miscUpdateRequired, style: text.headlineSmall, textAlign: TextAlign.center),
                   const SizedBox(height: 12),
                   Text(
                     verdict.fromStore
-                        ? 'A new version of GET.ride is out. Update to keep using the app.'
-                        : 'This version of GET.ride (${InstalledApp.version}) is no longer supported. '
-                              'Please update to version ${verdict.latest} to keep using the app.',
+                        ? context.t.miscUpdateNew
+                        : context.t.miscUpdateUnsupported(InstalledApp.version, '${verdict.latest}'),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),
@@ -365,18 +365,18 @@ class UpdateRequiredView extends StatelessWidget {
                     BusyButton.filled(
                       onPressed: onUpdate,
                       icon: const Icon(Icons.open_in_new),
-                      child: const Text('Update now'),
+                      child: Text(context.t.miscUpdateNow),
                     )
                   else
                     Text(
-                      'Open the App Store and update GET.ride.',
+                      context.t.miscUpdateOpenAppStore,
                       textAlign: TextAlign.center,
                       style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                     ),
                   if (failed) ...[
                     const SizedBox(height: 12),
                     Text(
-                      "The store couldn't be opened. Update GET.ride from your app store.",
+                      context.t.miscUpdateStoreFailed,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: cs.error),
                     ),

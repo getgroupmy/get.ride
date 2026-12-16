@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/fare_offer.dart';
@@ -26,7 +27,7 @@ void stepFareOffer(
     unawaited(showAppNotice(
       id: 'notice.fare-offer',
       context: context,
-      message: step < 0 ? 'Minimum fare is ${money(range.min)}' : "That's the most you can add here",
+      message: step < 0 ? context.t.confirmMinimumFare(money(range.min)) : context.t.confirmMostYouCanAdd,
     ));
     return;
   }
@@ -84,7 +85,7 @@ class FareOfferRow extends StatelessWidget {
           children: [
             IconButton(
               key: const ValueKey('fare-lower'),
-              tooltip: 'Lower fare by ${money(fareOfferStep)}',
+              tooltip: context.t.confirmLowerFareBy(money(fareOfferStep)),
               icon: const Icon(Icons.remove_circle_outline),
               onPressed: () => _step(context, -fareOfferStep),
             ),
@@ -99,8 +100,8 @@ class FareOfferRow extends StatelessWidget {
                       Text(money(fare), style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
                       Text(
                         adjust == 0
-                            ? 'Recommended fare · tap to offer your own'
-                            : 'Recommended fare: ${money(recommended)}',
+                            ? context.t.confirmRecommendedFareTapToOffer
+                            : context.t.confirmRecommendedFareAmount(money(recommended)),
                         style: t.textTheme.bodySmall,
                         textAlign: TextAlign.center,
                       ),
@@ -111,7 +112,7 @@ class FareOfferRow extends StatelessWidget {
             ),
             IconButton(
               key: const ValueKey('fare-raise'),
-              tooltip: 'Raise fare by ${money(fareOfferStep)}',
+              tooltip: context.t.confirmRaiseFareBy(money(fareOfferStep)),
               icon: const Icon(Icons.add_circle_outline),
               onPressed: () => _step(context, fareOfferStep),
             ),
@@ -155,9 +156,9 @@ class _FareOfferSheetState extends State<FareOfferSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Offer your fare', style: t.textTheme.titleLarge),
+          Text(context.t.confirmOfferYourFare, style: t.textTheme.titleLarge),
           const SizedBox(height: 4),
-          Text('Recommended fare: ${widget.money(widget.recommended)}', style: t.textTheme.bodyMedium),
+          Text(context.t.confirmRecommendedFareAmount(widget.money(widget.recommended)), style: t.textTheme.bodyMedium),
           const SizedBox(height: 16),
           TextField(
             key: const ValueKey('fare-offer-field'),
@@ -169,18 +170,18 @@ class _FareOfferSheetState extends State<FareOfferSheet> {
             textAlign: TextAlign.center,
             decoration: InputDecoration(
               errorText: _c.text.isEmpty ? null : problem,
-              helperText: problem == null ? 'Drivers see this fare and can accept or counter it.' : null,
+              helperText: problem == null ? context.t.confirmDriversSeeFare : null,
             ),
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: problem == null ? () => Navigator.pop(context, typed) : null,
-            child: const Text('Set fare'),
+            child: Text(context.t.confirmSetFare),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, widget.recommended),
-            child: const Text('Use recommended fare'),
+            child: Text(context.t.confirmUseRecommendedFare),
           ),
         ],
       ),

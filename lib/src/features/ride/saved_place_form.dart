@@ -15,6 +15,7 @@ import '../../widgets/map_credit.dart';
 import '../../widgets/map_tiles.dart';
 import 'place_search.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// Opens the form for [place] (a new one when it has no id). True when it
 /// was saved or deleted. A saved place is edited in a sheet like the route
@@ -39,17 +40,21 @@ Future<bool> showSavedPlaceForm(BuildContext context, SavedPlace place, {LatLng?
 }
 
 /// The address search's title for [kind]: the slot it fills ("Home
-/// address"), or "Enter address" for another place.
-String savedPlaceSearchTitle(SavedPlaceKind kind) => switch (kind) {
-      SavedPlaceKind.home => 'Home address',
-      SavedPlaceKind.work => 'Work address',
-      SavedPlaceKind.other => 'Enter address',
-    };
+/// address"), or "Enter address" for another place; in the app's language
+/// when given a [context], else English.
+String savedPlaceSearchTitle(SavedPlaceKind kind, [BuildContext? context]) {
+  final l = context?.t;
+  return switch (kind) {
+    SavedPlaceKind.home => l?.placesHomeAddress ?? 'Home address',
+    SavedPlaceKind.work => l?.placesWorkAddress ?? 'Work address',
+    SavedPlaceKind.other => l?.placesEnterAddress ?? 'Enter address',
+  };
+}
 
 /// Adds Home, Work or another place: the address first ("Home address"),
 /// then the form. True when one was saved.
 Future<bool> addSavedPlace(BuildContext context, SavedPlaceKind kind, {LatLng? near}) async {
-  final pick = await showPlaceSearch(context, title: savedPlaceSearchTitle(kind), near: near, mode: PlaceSearchMode.address);
+  final pick = await showPlaceSearch(context, title: savedPlaceSearchTitle(kind, context), near: near, mode: PlaceSearchMode.address);
   final p = pick?.place;
   if (p == null || !context.mounted) return false;
   return showSavedPlaceForm(
@@ -92,13 +97,13 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
 
   String get _title {
     final what = _other ? (_editing ? _place.name : 'place') : _place.title;
-    return _editing ? 'Editing $what' : (_other ? 'Save place' : 'Add $what');
+    return _editing ? context.t.placesEditingPlace(what) : (_other ? context.t.placesSavePlace : context.t.placesAddPlace(what));
   }
 
   Future<void> _changeAddress() async {
     final pick = await showPlaceSearch(
       context,
-      title: savedPlaceSearchTitle(_place.kind),
+      title: savedPlaceSearchTitle(_place.kind, context),
       near: widget.near,
       mode: PlaceSearchMode.address,
     );
@@ -119,7 +124,7 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
       ref.invalidate(savedPlacesProvider);
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
-      if (mounted) showInfo(context, 'Could not save the place. ${errorText(e)}');
+      if (mounted) showInfo(context, context.t.placesCouldNotSave(errorText(e)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -129,13 +134,13 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
     final ok = await showAppDialog<bool>(id: 'saved-place-form.delete',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Delete ${_place.title}?'),
+        title: Text(c.t.placesDeleteConfirm(_place.title)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.placesCancel)),
           TextButton(
             key: const ValueKey('saved-place-delete-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: Text('Delete', style: TextStyle(color: Theme.of(c).colorScheme.error)),
+            child: Text(c.t.placesDelete, style: TextStyle(color: Theme.of(c).colorScheme.error)),
           ),
         ],
       ),
@@ -147,7 +152,7 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
       ref.invalidate(savedPlacesProvider);
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
-      if (mounted) showInfo(context, 'Could not delete the place. ${errorText(e)}');
+      if (mounted) showInfo(context, context.t.placesCouldNotDelete(errorText(e)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -186,12 +191,12 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
             maxLength: 80,
             buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
             onChanged: (_) => setState(() {}),
-            decoration: deco('Name').copyWith(
+            decoration: deco(context.t.placesName).copyWith(
               suffixIcon: _name.text.isEmpty
                   ? null
                   : IconButton(
                       key: const ValueKey('saved-place-name-clear'),
-                      tooltip: 'Clear',
+                      tooltip: context.t.placesClear,
                       icon: Icon(Icons.cancel, size: 22, color: muted.withValues(alpha: 0.8)),
                       onPressed: () => setState(_name.clear),
                     ),
@@ -204,7 +209,7 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
           borderRadius: BorderRadius.circular(14),
           onTap: _busy ? null : _changeAddress,
           child: InputDecorator(
-            decoration: deco('Address', enabled: !_editing),
+            decoration: deco(context.t.placesAddress, enabled: !_editing),
             child: Text(
               _place.address,
               maxLines: 2,
@@ -222,7 +227,7 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
           controller: _entrance,
           maxLength: 80,
           buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
-          decoration: deco('Entrance'),
+          decoration: deco(context.t.placesEntrance),
         ),
         if (_editing) ...[
           const SizedBox(height: 12),
@@ -237,7 +242,7 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
                 textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
               ),
               onPressed: _busy ? null : _delete,
-              child: const Text('Delete place'),
+              child: Text(context.t.placesDeletePlace),
             ),
           ),
         ],
@@ -248,7 +253,7 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
       onPressed: problem == null && !_busy ? _save : null,
       child: _busy
           ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-          : const Text('Save', style: TextStyle(fontSize: 18)),
+          : Text(context.t.placesSave, style: const TextStyle(fontSize: 18)),
     );
     final header = Padding(
       padding: const EdgeInsets.fromLTRB(56, 12, 16, 16),
@@ -266,7 +271,7 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
           const SizedBox(width: 4),
           IconButton.filledTonal(
             key: const ValueKey('saved-place-close'),
-            tooltip: 'Close',
+            tooltip: context.t.placesClose,
             style: routeSheetRoundButton(t),
             icon: const Icon(Icons.close, size: 22),
             onPressed: () => Navigator.pop(context),
@@ -313,7 +318,7 @@ class _SavedPlaceFormState extends ConsumerState<SavedPlaceForm> {
                       shape: const CircleBorder(),
                       elevation: 3,
                       child: IconButton(
-                        tooltip: 'Back',
+                        tooltip: context.t.placesBack,
                         icon: const Icon(Icons.arrow_back),
                         onPressed: () => Navigator.pop(context),
                       ),

@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../core/fare.dart';
+import '../../l10n/l10n.dart';
 import '../../core/home_layout.dart' show HomeSection, HomeSectionType, homeSearchDefaultText;
 import '../../core/home_tiles.dart';
 import '../../core/home_sections.dart';
@@ -197,7 +198,7 @@ class _VehicleTypeBarState extends State<VehicleTypeBar> {
             Text(s.name, style: Theme.of(c).textTheme.titleLarge),
             if (s.description.isNotEmpty) ...[const SizedBox(height: 8), Text(s.description)],
             const SizedBox(height: 16),
-            FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK')),
+            FilledButton(onPressed: () => Navigator.pop(c), child: Text(c.t.homeOk)),
           ],
         ),
       ),
@@ -306,13 +307,13 @@ class _VehicleTypeBarState extends State<VehicleTypeBar> {
                   width: 44,
                   height: 44,
                   child: Tooltip(
-                    message: 'Fare details',
+                    message: context.t.homeFareDetails,
                     excludeFromSemantics: true,
                     child: Semantics(
                       // Its own node: not merged into the box's button.
                       container: true,
                       button: true,
-                      label: 'Fare details for ${s.name}',
+                      label: context.t.homeFareDetailsFor(s.name),
                       excludeSemantics: true,
                       child: InkResponse(
                         key: ValueKey('vehicle-info-${s.name}'),
@@ -939,13 +940,13 @@ class PickupPill extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Pickup point',
+                        context.t.homePickupPoint,
                         style: TextStyle(fontSize: 13, height: 1.25, color: dark ? Colors.white60 : const Color(0xFF7A7A7A)),
                       ),
                       Text(
                         // Large text: the short words, so the pill isn't cut off.
                         place?.name ??
-                            (MediaQuery.textScalerOf(context).scale(1) > 1.15 ? 'Set pickup' : 'Set pickup location'),
+                            (MediaQuery.textScalerOf(context).scale(1) > 1.15 ? context.t.homeSetPickupShort : context.t.homeSetPickupLocation),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(fontSize: 17, height: 1.3, fontWeight: FontWeight.w600, color: ink),

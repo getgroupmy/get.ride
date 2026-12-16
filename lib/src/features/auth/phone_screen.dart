@@ -14,6 +14,7 @@ import '../../core/phone_rules.dart';
 import '../../data/app_display_repository.dart';
 import '../../data/device_access.dart';
 import '../../data/session_guard.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
@@ -66,7 +67,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     }
     final phone = composePhone(_country.dialCode, _number.text);
     if (phone.length < 9) {
-      setState(() => _numberError = 'Enter a valid phone number.');
+      setState(() => _numberError = context.t.accountEnterValidPhone);
       return;
     }
     setState(() => _busy = true);
@@ -75,7 +76,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
       final lookup = await auth.lookupPhone(phone);
       if (!mounted) return;
       if (lookup.isDeleted) {
-        showInfo(context, 'This account has been deleted. Contact support to restore it.');
+        showInfo(context, context.t.accountDeleted);
         return;
       }
       // The store review number while the admin has it on (0333): the
@@ -172,7 +173,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
           FilledButton(
             key: const ValueKey('no-account-try-another'),
             onPressed: () => Navigator.pop(c),
-            child: const Text('Try another number'),
+            child: Text(c.t.accountTryAnotherNumber),
           ),
         ],
       ),
@@ -188,6 +189,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
       showDragHandle: true,
       builder: (c) {
         final t = Theme.of(c);
+        final l = c.t;
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -198,10 +200,10 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                 child: Icon(Icons.person_add_alt_1_outlined, color: t.colorScheme.onSurface),
               ),
               const SizedBox(height: 16),
-              Text('Create a new account?', textAlign: TextAlign.center, style: t.textTheme.titleLarge),
+              Text(l.accountCreateNewAccount, textAlign: TextAlign.center, style: t.textTheme.titleLarge),
               const SizedBox(height: 8),
               Text(
-                "We don't recognise this number. We'll text a 6-digit code to:",
+                l.accountNumberNotRecognised,
                 textAlign: TextAlign.center,
                 style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
@@ -211,10 +213,10 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
               FilledButton(
                 key: const ValueKey('signup-send-code'),
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('Sign up & send code'),
+                child: Text(l.accountSignUpSendCode),
               ),
               const SizedBox(height: 8),
-              TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Use a different number')),
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.accountUseDifferentNumber)),
             ]),
           ),
         );
@@ -235,8 +237,9 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
     final showDiagnostics = ref.watch(appDisplayProvider).value?.showSignInDiagnostics ?? false;
     final muted = t.colorScheme.onSurfaceVariant;
     final short = otpShortScreen(MediaQuery.of(context));
+    final l = context.t;
     Widget title(TextStyle? style) => Text(
-      'Join us via phone number',
+      l.accountJoinViaPhone,
       key: const ValueKey('phone-title'),
       style: style?.copyWith(fontWeight: FontWeight.w800),
     );
@@ -260,7 +263,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                     if (Navigator.of(context).canPop())
                       IconButton.outlined(
                         key: const ValueKey('sign-in-back'),
-                        tooltip: 'Back',
+                        tooltip: l.accountBack,
                         style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
                         icon: const Icon(Icons.arrow_back),
                         onPressed: () => Navigator.of(context).maybePop(),
@@ -273,7 +276,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                     if (showDiagnostics)
                       IconButton(
                         key: const ValueKey('phone-diagnostics'),
-                        tooltip: 'Connection diagnostics',
+                        tooltip: l.accountConnectionDiagnostics,
                         icon: Icon(Icons.network_check, color: muted),
                         onPressed: () => context.push('/diagnostics'),
                       ),
@@ -286,7 +289,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                     const SizedBox(height: 12),
                     title(t.textTheme.headlineSmall),
                     const SizedBox(height: 8),
-                    Text('Sign in or create your account with your mobile number', style: t.textTheme.bodyLarge),
+                    Text(l.accountSignInOrCreate, style: t.textTheme.bodyLarge),
                     const SizedBox(height: 28),
                   ],
                   const SignedOutElsewhereNote(),
@@ -325,7 +328,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                     onPressed: _busy || blocked ? null : _continue,
                     child: _busy
                         ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Text('Next'),
+                        : Text(l.accountNext),
                   ),
                 ]),
               ),
@@ -428,7 +431,7 @@ class _PhoneFieldState extends State<_PhoneField> {
         if (widget.controller.text.isNotEmpty)
           IconButton(
             key: const ValueKey('phone-clear'),
-            tooltip: 'Clear',
+            tooltip: context.t.accountClear,
             icon: Icon(Icons.cancel, color: t.colorScheme.onSurfaceVariant),
             onPressed: widget.controller.clear,
           ),

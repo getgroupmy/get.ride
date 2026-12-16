@@ -3,11 +3,13 @@
 // it, and can change it whenever they move.
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart';
 
 /// The button's words: add one, or change the one there.
-String currentAddressAction(String? current) =>
-    (current ?? '').trim().isEmpty ? 'Add current address' : 'Change current address';
+String currentAddressAction(BuildContext context, String? current) => (current ?? '').trim().isEmpty
+    ? context.t.accountAddCurrentAddress
+    : context.t.accountChangeCurrentAddress;
 
 /// Asks where the person lives now. Returns the text (blank to remove it),
 /// or null on Cancel.
@@ -37,9 +39,9 @@ class _CurrentAddressDialogState extends State<_CurrentAddressDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Current address'),
+        title: Text(context.t.accountCurrentAddress),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Text('Where you live now, if it is not the address on your ID. Your ID address stays as it is.'),
+          Text(context.t.accountCurrentAddressBody),
           const SizedBox(height: 12),
           TextField(
             key: const ValueKey('current-address-field'),
@@ -49,15 +51,15 @@ class _CurrentAddressDialogState extends State<_CurrentAddressDialog> {
             maxLines: 4,
             maxLength: 300,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: 'Current address'),
+            decoration: InputDecoration(labelText: context.t.accountCurrentAddress),
           ),
         ]),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.accountCancel)),
           FilledButton(
             key: const ValueKey('current-address-save'),
             onPressed: () => Navigator.pop(context, _c.text.trim()),
-            child: const Text('Save'),
+            child: Text(context.t.accountSave),
           ),
         ],
       );
