@@ -21,6 +21,7 @@ import {
   parseFingerprintList,
   plan,
   teamIdFromProfile,
+  webauthnRelatedOrigins,
 } from "./app_links.ts";
 
 const HEX = "ab".repeat(32);
@@ -130,7 +131,7 @@ Deno.test("assetlinks.json is the handle_all_urls statement for the app", () => 
 
 Deno.test("everything there: both files, the passkey origins, and no notice about the Play key", () => {
   const p = plan({ profilePlist: PROFILE, keytoolOutput: KEYTOOL, sha256Var: `${FP2},${HEX}` });
-  assertEquals(Object.keys(p.files).sort(), ["apple-app-site-association", "assetlinks.json"]);
+  assertEquals(Object.keys(p.files).sort(), ["apple-app-site-association", "assetlinks.json", "webauthn"]);
   assertEquals(
     JSON.parse(p.files["assetlinks.json"])[0].target.sha256_cert_fingerprints,
     [FP, FP2],
@@ -151,9 +152,9 @@ Deno.test("the profile wins over the variable; the variable stands in for it", (
   assertStringIncludes(bad.warnings.join(), "APPLE_TEAM_ID");
 });
 
-Deno.test("nothing to go on: no files, a notice for each", () => {
+Deno.test("nothing to go on: only the passkey origins file, a notice for each of the others", () => {
   const p = plan({});
-  assertEquals(p.files, {});
+  assertEquals(Object.keys(p.files), ["webauthn"]);
   assertEquals(p.notices.length, 2);
   assertStringIncludes(p.notices[0], "apple-app-site-association not written");
   assertStringIncludes(p.notices[1], "assetlinks.json not written");
@@ -180,4 +181,10 @@ Deno.test("the Play key alone is enough", () => {
   const p = plan({ sha256Var: HEX });
   assertEquals(JSON.parse(p.files["assetlinks.json"])[0].target.sha256_cert_fingerprints, [FP]);
   assert(!p.notices.join(" ").includes("upload key only"));
+});
+
+Deno.test("/.well-known/webauthn lets app.getride.my use www.getride.my's passkeys", () => {
+  assertEquals(JSON.parse(plan({}).files["webauthn"]), { origins: ["https://app.getride.my"] });
+  assertThrows(() => webauthnRelatedOrigins(["http://app.getride.my"]));
+  assertThrows(() => webauthnRelatedOrigins(["https://app.getride.my/"]));
 });

@@ -1,5 +1,6 @@
 /**
- * Write the two files that let a link on qr.getride.my open the app.
+ * Write the files that let a link on qr.getride.my open the app, and the
+ * one that lets the web app at app.getride.my use passkeys.
  *
  *     deno run --allow-read --allow-write --allow-env \
  *       scripts/ci/app_links.ts <output dir>
@@ -172,6 +173,27 @@ export function apkKeyHashOrigin(fingerprint: string): string {
   return "android:apk-key-hash:" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+/**
+ * The other sites whose pages may use passkeys saved for the relying party
+ * www.getride.my (WebAuthn Related Origin Requests). Passkeys are bound to
+ * www.getride.my (docs/passkeys.md), and a browser on app.getride.my -- the
+ * web app since www became the landing page -- may only use them when
+ * https://www.getride.my/.well-known/webauthn lists it. Supabase checks the
+ * origin as well: each one is also under Authentication -> Passkeys ->
+ * Relying Party Origins.
+ */
+export const PASSKEY_RELATED_ORIGINS = ["https://app.getride.my"] as const;
+
+/** /.well-known/webauthn for [origins]. */
+export function webauthnRelatedOrigins(
+  origins: readonly string[] = PASSKEY_RELATED_ORIGINS,
+): { origins: string[] } {
+  for (const o of origins) {
+    if (!/^https:\/\/[a-z0-9.-]+$/.test(o)) throw new Error(`not an https origin: ${o}`);
+  }
+  return { origins: [...origins] };
+}
+
 /** What to write, and what to say about what was not. */
 export interface Plan {
   files: Record<string, string>;
@@ -188,7 +210,8 @@ export interface Inputs {
 
 /** Decides both files from what the workflow had. Pure. */
 export function plan(inputs: Inputs): Plan {
-  const files: Record<string, string> = {};
+  // Needs nothing from the workflow, so it is always written.
+  const files: Record<string, string> = { webauthn: JSON.stringify(webauthnRelatedOrigins()) };
   const notices: string[] = [];
   const warnings: string[] = [];
 
