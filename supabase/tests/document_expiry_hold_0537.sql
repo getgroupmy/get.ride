@@ -15,9 +15,9 @@ insert into public.profiles (id, name, phone) values
   ('00000000-0000-0000-0000-0000000537d1', 'Driver 537', '+60100005371'),
   ('00000000-0000-0000-0000-0000000537d2', 'Driver 537 B', '+60100005372')
 on conflict (id) do update set name = excluded.name;
-insert into public.partners (id, auth_user_id, status) values
-  ('00000000-0000-0000-0000-0000005373a1', '00000000-0000-0000-0000-0000000537d1', 'approved'),
-  ('00000000-0000-0000-0000-0000005373a2', '00000000-0000-0000-0000-0000000537d2', 'approved');
+insert into public.partners (id, auth_user_id, name, phone, status) values
+  ('00000000-0000-0000-0000-0000005373a1', '00000000-0000-0000-0000-0000000537d1', 'Driver 537', '+60100005371', 'approved'),
+  ('00000000-0000-0000-0000-0000005373a2', '00000000-0000-0000-0000-0000000537d2', 'Driver 537 B', '+60100005372', 'approved');
 -- v1: its road tax expires; v2: only its permit expires.
 insert into public.vehicle (id, auth_user_id, plate, status) values
   ('00000000-0000-0000-0000-0000005372f1', '00000000-0000-0000-0000-0000000537d1', 'TST5371', 'approved'),
