@@ -462,7 +462,20 @@ async function dispatch(payload: SendBody, caller: SendCaller = "admin"): Promis
       tickets.push({ status: "error", service: "apns", message: String(e instanceof Error ? e.message : e) });
     }
     if (jwt) {
-      const voip = voipPayload(payload.data ?? {}, title);
+      // "Ride call" in the person's language (0541); English when the lookup fails.
+      let handle = "Ride call";
+      if (targets.length === 1) {
+        try {
+          const { data: words } = await supabase.rpc("server_localize_for", {
+            p_profile: targets[0],
+            p_texts: [handle],
+          });
+          if (Array.isArray(words) && typeof words[0] === "string" && words[0].trim() !== "") handle = words[0];
+        } catch {
+          // English
+        }
+      }
+      const voip = voipPayload(payload.data ?? {}, title, handle);
       const post = async (host: string, token: string) => {
         const { url, init } = apnsRequest(host, apnsKey, jwt!, token, voip);
         const res = await fetch(url, init);
