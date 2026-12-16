@@ -37366,5 +37366,447 @@
   "mCityExtrasPartsCashTip": "Got a cash tip (for your earnings only)",
   "mCityExtrasPartsHowMuch": "How much (optional)",
   "mCityExtrasPartsOnlyYou": "Only you see this",
-  "mCityExtrasPartsSave": "Save"
+  "mCityExtrasPartsSave": "Save",
+  "wPdfActionsShare": "Share",
+  "@wPdfActionsShare": {
+    "description": "Button: share a PDF through another app."
+  },
+  "wPdfActionsShareSubtitle": "Send it by WhatsApp, email or another app",
+  "wPdfActionsDownload": "Download",
+  "@wPdfActionsDownload": {
+    "description": "Button: save a PDF to the device."
+  },
+  "wPdfActionsDownloadSubtitle": "Save it to this device",
+  "wPdfActionsSaved": "Saved {filename}",
+  "@wPdfActionsSaved": {
+    "description": "After saving a PDF; {filename} is the file name.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "wChatPhotoTakePhoto": "Take a photo",
+  "wChatPhotoChooseFromGallery": "Choose from gallery",
+  "wChatPhotoAddCaption": "Add a caption",
+  "@wChatPhotoAddCaption": {
+    "description": "Hint in the caption box under a photo about to be sent in a chat."
+  },
+  "wChatPhotoSendPhoto": "Send photo",
+  "wChatPhotoTitle": "Photo",
+  "@wChatPhotoTitle": {
+    "description": "Title of the full-screen view of a photo sent in a chat."
+  },
+  "wTollBoothsTitle": "Toll Booths on Route",
+  "wTollBoothsBadge": "TOLL",
+  "@wTollBoothsBadge": {
+    "description": "Short badge beside a toll booth in a list (road toll)."
+  },
+  "wTollBoothsPlaza": "Toll Plaza {number}",
+  "@wTollBoothsPlaza": {
+    "description": "A toll booth with no name; {number} is its position on the route (1, 2, …).",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "wTollBoothsEst": "Est. {amount}",
+  "@wTollBoothsEst": {
+    "description": "Estimated toll charge; {amount} is a money amount like RM 2.50.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wTollBoothsTotal": "Total Estimated Toll",
+  "wPermissionsNoticeTitle": "What GET.ride asks your phone for",
+  "wPermissionsNoticeIntro": "Your phone asks you about each of these when the app first needs it. You can change them any time in your phone's Settings. Tap one to read what it is for, who sees it and when it runs.",
+  "wPermissionsNoticeDriverMode": "Driver mode",
+  "@wPermissionsNoticeDriverMode": {
+    "description": "Small tag: this phone permission is only asked for in driver mode."
+  },
+  "wPermissionsNoticeNewsOffers": "Send me news and offers",
+  "@wPermissionsNoticeNewsOffers": {
+    "description": "Tick box: agree to get promotions."
+  },
+  "wPermissionsNoticeNewsOffersSubtitle": "Occasional announcements and promotions, by notification and by SMS. Change it any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS.",
+  "@wPermissionsNoticeNewsOffersSubtitle": {
+    "description": "\"STOP\" is the word the user replies by SMS; keep it as STOP."
+  },
+  "wPermissionsNoticeOk": "OK",
+  "wLiveSelfieGateTitle": "Take a live selfie first",
+  "wLiveSelfieGateBody": "This document has your photo on it, so we match it with a live selfie. Hold the phone at eye level; the photo is taken after two moves, when you look straight at the camera.",
+  "wLiveSelfieGateCancel": "Cancel",
+  "wLiveSelfieGateTake": "Take selfie",
+  "wMapRecenterMyLocation": "My location",
+  "@wMapRecenterMyLocation": {
+    "description": "Map button: move the map back to where you are."
+  },
+  "wMapRecenterPointNorth": "Point north",
+  "@wMapRecenterPointNorth": {
+    "description": "Map compass button: turn the map so north is up."
+  },
+  "wMapRecenterShowWholeRoute": "Show whole route",
+  "@wMapRecenterShowWholeRoute": {
+    "description": "Map button: zoom out to show the whole route."
+  },
+  "wMapTrafficHide": "Hide traffic",
+  "@wMapTrafficHide": {
+    "description": "Map button: hide road traffic colours."
+  },
+  "wMapTrafficShow": "Show traffic",
+  "@wMapTrafficShow": {
+    "description": "Map button: show road traffic colours."
+  },
+  "wMapCreditOpen": "Map credits",
+  "@wMapCreditOpen": {
+    "description": "Button that shows who made the map (copyright)."
+  },
+  "wMapCreditClose": "Close map credits",
+  "wIdAutoCheckPanelChecking": "Checking your ID",
+  "wIdAutoCheckPanelFilledFromId": "Your name, birth date, gender and address were filled in from your ID.",
+  "wIdAutoCheckPanelPassed": "Passed",
+  "@wIdAutoCheckPanelPassed": {
+    "description": "Screen-reader label: this ID check passed."
+  },
+  "wIdAutoCheckPanelNotPassed": "Not passed",
+  "@wIdAutoCheckPanelNotPassed": {
+    "description": "Screen-reader label: this ID check did not pass."
+  },
+  "wDialCountryPickerSemantics": "Country code {dialCode}, {country}",
+  "@wDialCountryPickerSemantics": {
+    "description": "Screen-reader label of the phone country button; {dialCode} is like +60, {country} the country name.",
+    "placeholders": {
+      "dialCode": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "wDialCountryPickerSearch": "Search country or code",
+  "@wDialCountryPickerSearch": {
+    "description": "Hint in the search box of the phone country list; \"code\" is the dialling code like +60."
+  },
+  "wDialCountryPickerNoneFound": "No country found",
+  "wCancelRequestPromptTitle": "Cancel this ride?",
+  "@wCancelRequestPromptTitle": {
+    "description": "The other side of the ride asks to cancel it."
+  },
+  "wCancelRequestPromptDecline": "Decline",
+  "@wCancelRequestPromptDecline": {
+    "description": "Button: refuse the request to cancel the ride."
+  },
+  "wCancelRequestPromptApprove": "Approve",
+  "@wCancelRequestPromptApprove": {
+    "description": "Button: agree to cancel the ride."
+  },
+  "wAppNoticeClose": "Close",
+  "@wAppNoticeClose": {
+    "description": "Button/tooltip: close the message."
+  },
+  "wAppNoticeOk": "OK",
+  "wAppNoticeClosesByItself": "Closes by itself",
+  "@wAppNoticeClosesByItself": {
+    "description": "Screen-reader label of the bar showing time left before the message closes on its own."
+  },
+  "wAppIconChangedTitle": "App icon updated",
+  "wAppIconChangedBody": "The app icon has been refreshed by the team. Enjoy the new look!",
+  "wAppIconChangedContinue": "Continue",
+  "wPermitViewsViewPermit": "View permit",
+  "@wPermitViewsViewPermit": {
+    "description": "Button: open the vehicle or driver permit document."
+  },
+  "wPermitViewsClose": "Close",
+  "wPlateChipSemantics": "Number plate {plate}",
+  "@wPlateChipSemantics": {
+    "description": "Screen-reader label; {plate} is the car registration number.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "wPlateChipRatedStars": "Rated {rating} stars",
+  "@wPlateChipRatedStars": {
+    "description": "Screen-reader label of a driver rating; {rating} is like 4.8.",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "wNotificationsOffBannerTitle": "Notifications are off",
+  "wNotificationsOffBannerText": "Notifications are off. You won't hear calls or new rides while GET.ride is closed.",
+  "wNotificationsOffBannerOpenSettings": "Open Settings",
+  "@wNotificationsOffBannerOpenSettings": {
+    "description": "Button: open the phone settings to turn notifications on."
+  },
+  "wSideMenuHostCloseMenu": "Close menu",
+  "wSideMenuHostMenu": "Menu",
+  "@wSideMenuHostMenu": {
+    "description": "Tooltip of the button that opens the side menu."
+  },
+  "wSideMenuTilesComingSoonTitle": "Coming Soon",
+  "wSideMenuTilesComingSoonBody": "This feature isn't available yet.",
+  "wSideMenuTilesOk": "OK",
+  "wSideMenuTilesNeedsVehicle": "Needs an active vehicle",
+  "@wSideMenuTilesNeedsVehicle": {
+    "description": "Screen-reader hint on a locked menu row."
+  },
+  "wSideMenuTilesSoon": "Soon",
+  "@wSideMenuTilesSoon": {
+    "description": "Short tag on a menu row: the feature is coming soon."
+  },
+  "wSideMenuTilesNew": "NEW",
+  "@wSideMenuTilesNew": {
+    "description": "Short tag beside the count of documents waiting for approval."
+  },
+  "wSideMenuTeksiEv": "Book TEKSI EV",
+  "@wSideMenuTeksiEv": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuCity": "City",
+  "@wSideMenuCity": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuRequestHistory": "Request history",
+  "@wSideMenuRequestHistory": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuScheduledRides": "Ride Later",
+  "@wSideMenuScheduledRides": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMyRide": "My Ride",
+  "@wSideMenuMyRide": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMyQr": "My QR",
+  "@wSideMenuMyQr": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuFamily": "Family",
+  "@wSideMenuFamily": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuFreight": "Freight",
+  "@wSideMenuFreight": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuCourier": "Courier",
+  "@wSideMenuCourier": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuBuySell": "Buy & Sell",
+  "@wSideMenuBuySell": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuGrocery": "Groceries",
+  "@wSideMenuGrocery": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuCityToCity": "City to City",
+  "@wSideMenuCityToCity": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuFood": "Food",
+  "@wSideMenuFood": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuPharmacy": "Pharmacy",
+  "@wSideMenuPharmacy": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuShopping": "Shopping",
+  "@wSideMenuShopping": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMall": "Mall",
+  "@wSideMenuMall": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuFinance": "Finance",
+  "@wSideMenuFinance": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuBillsPrepaid": "Bills & Prepaid",
+  "@wSideMenuBillsPrepaid": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuDineOut": "Dine Out",
+  "@wSideMenuDineOut": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMart": "Mart",
+  "@wSideMenuMart": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuExpress": "Express",
+  "@wSideMenuExpress": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuHotel": "Hotel",
+  "@wSideMenuHotel": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuGift": "Gift",
+  "@wSideMenuGift": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuLoan": "Loan",
+  "@wSideMenuLoan": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuPayLater": "Pay Later",
+  "@wSideMenuPayLater": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuInsurance": "Insurance",
+  "@wSideMenuInsurance": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuWallet": "Wallet",
+  "@wSideMenuWallet": {
+    "description": "Side rail tab on a tablet: Wallet."
+  },
+  "wSideMenuApprover": "Approvals",
+  "@wSideMenuApprover": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMyTeam": "My Team",
+  "@wSideMenuMyTeam": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuTeamLocation": "Team Location",
+  "@wSideMenuTeamLocation": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuNotifications": "Notifications",
+  "@wSideMenuNotifications": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuSafety": "Safety",
+  "@wSideMenuSafety": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuSettings": "Settings",
+  "@wSideMenuSettings": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuUserGuide": "User Guide",
+  "@wSideMenuUserGuide": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuHelpAssistant": "Help assistant",
+  "@wSideMenuHelpAssistant": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuSupport": "Support",
+  "@wSideMenuSupport": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuEmergencyContacts": "Emergency contacts",
+  "@wSideMenuEmergencyContacts": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuInviteFriends": "Invite friends",
+  "@wSideMenuInviteFriends": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuLogout": "Logout",
+  "@wSideMenuLogout": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuDashboard": "Dashboard",
+  "@wSideMenuDashboard": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMygig": "myGiG",
+  "@wSideMenuMygig": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMygigScheduled": "Scheduled myGiG",
+  "@wSideMenuMygigScheduled": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMygigHotspots": "myGiG hotspots",
+  "@wSideMenuMygigHotspots": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMyRideCode": "My Ride code",
+  "@wSideMenuMyRideCode": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuEarnings": "Earnings",
+  "@wSideMenuEarnings": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuTelematics": "Telematics",
+  "@wSideMenuTelematics": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuTripHistory": "Trip history",
+  "@wSideMenuTripHistory": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuScheduledRidesPartner": "Scheduled rides",
+  "@wSideMenuScheduledRidesPartner": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuVehicle": "Vehicle",
+  "@wSideMenuVehicle": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuServices": "Services",
+  "@wSideMenuServices": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuMyPermit": "My permit",
+  "@wSideMenuMyPermit": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuStandGroups": "Stand groups",
+  "@wSideMenuStandGroups": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuVehicleInformation": "Vehicle information",
+  "@wSideMenuVehicleInformation": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuDocuments": "Documents",
+  "@wSideMenuDocuments": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuSignOut": "Sign out",
+  "@wSideMenuSignOut": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuRide": "Ride",
+  "@wSideMenuRide": {
+    "description": "Side rail tab on a tablet: Ride."
+  },
+  "wSideMenuTrips": "Trips",
+  "@wSideMenuTrips": {
+    "description": "Side rail tab on a tablet: Trips."
+  },
+  "wSideMenuDrive": "Drive",
+  "@wSideMenuDrive": {
+    "description": "Side rail tab on a tablet: Drive."
+  },
+  "wSideMenuAccount": "Account",
+  "@wSideMenuAccount": {
+    "description": "Side rail tab on a tablet: Account."
+  },
+  "wSideMenuPartnerModeButton": "Partner Mode",
+  "@wSideMenuPartnerModeButton": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  },
+  "wSideMenuPassengerModeButton": "Passenger Mode",
+  "@wSideMenuPassengerModeButton": {
+    "description": "Side menu item (rider and driver app menu, or the side rail on a tablet)."
+  }
 }

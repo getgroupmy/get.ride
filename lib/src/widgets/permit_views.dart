@@ -9,6 +9,7 @@ import '../config.dart';
 import '../core/permits.dart';
 import 'in_app_page.dart';
 import 'plate_chip.dart';
+import '../l10n/l10n.dart';
 
 /// The stored link of a permit's file, as openStoredFile takes it.
 String? permitFileLink(PermitItem p) {
@@ -165,7 +166,7 @@ class PermitBox extends StatelessWidget {
                 key: ValueKey('permit-view-${permit.typeId}'),
                 onPressed: onView ?? () => openStoredFile(context, link, title: permit.name),
                 icon: const Icon(Icons.description_outlined, size: 18),
-                label: const Text('View permit'),
+                label: Text(context.t.wPermitViewsViewPermit),
               ),
             ),
           ],
@@ -217,7 +218,7 @@ class PermitSheetBody extends StatelessWidget {
               children: [
                 Expanded(child: Text(permitSheetTitle(permits), style: t.textTheme.titleMedium)),
                 if (onClose != null)
-                  TextButton(key: const ValueKey('permit-sheet-close'), onPressed: onClose, child: const Text('Close')),
+                  TextButton(key: const ValueKey('permit-sheet-close'), onPressed: onClose, child: Text(context.t.wPermitViewsClose)),
               ],
             ),
             const SizedBox(height: 8),

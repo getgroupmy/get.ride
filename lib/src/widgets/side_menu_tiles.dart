@@ -11,6 +11,7 @@ import 'common.dart' show mutedTextColor;
 import 'media_image.dart';
 import 'side_menu_style.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 const _builtInIcons = <String, IconData>{
   'teksi-ev': Icons.electric_car_outlined,
@@ -111,9 +112,9 @@ Future<void> showComingSoon(BuildContext context) => showAppDialog<void>(id: 'si
   context: context,
   builder: (c) => AlertDialog(
     key: const ValueKey('menu-coming-soon'),
-    title: Text(comingSoonTitle),
-    content: Text(comingSoonBody),
-    actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+    title: Text(c.t.wSideMenuTilesComingSoonTitle),
+    content: Text(c.t.wSideMenuTilesComingSoonBody),
+    actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(c.t.wSideMenuTilesOk))],
   ),
 );
 
@@ -179,7 +180,7 @@ class SideMenuTile extends StatelessWidget {
     if (onLocked != null) {
       final muted = plain ? SideMenuColors.of(context).muted : Theme.of(context).disabledColor;
       return Semantics(
-        hint: 'Needs an active vehicle',
+        hint: context.t.wSideMenuTilesNeedsVehicle,
         child: plain
             ? SideMenuRow(
                 key: ValueKey('menu-${entry.id}'),
@@ -208,7 +209,7 @@ class SideMenuTile extends StatelessWidget {
         label: entry.label,
         color: color,
         trailing: entry.comingSoon
-            ? Text('Soon', style: TextStyle(fontSize: 12, color: SideMenuColors.of(context).muted))
+            ? Text(context.t.wSideMenuTilesSoon, style: TextStyle(fontSize: 12, color: SideMenuColors.of(context).muted))
             : _counts
             ? const UnreadNotificationsBadge()
             : _countsApprovals
@@ -226,7 +227,7 @@ class SideMenuTile extends StatelessWidget {
           ? Chip(
               backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
               label: Text(
-                'Soon',
+                context.t.wSideMenuTilesSoon,
                 style: TextStyle(
                   color: mutedTextColor(
                     Theme.of(context),
@@ -295,7 +296,7 @@ class ApprovalsPendingBadge extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
           decoration: BoxDecoration(color: cs.tertiary, borderRadius: BorderRadius.circular(9)),
           child: Text(
-            'NEW',
+            context.t.wSideMenuTilesNew,
             style: TextStyle(color: cs.onTertiary, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.5),
           ),
         ),

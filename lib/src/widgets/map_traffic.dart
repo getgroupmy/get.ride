@@ -33,6 +33,7 @@ import 'apple_native_layer.dart' show appleNativeSupported;
 import 'google_js_map.dart' show googleJsSupported;
 import 'google_native_layer.dart' show googleNativeSupported;
 import 'map_tiles.dart' show appTileProvider, retryingTileClient;
+import '../l10n/l10n.dart';
 
 const _configuredTraffic = String.fromEnvironment('MAP_TILE_URL_TRAFFIC');
 const _configuredTrafficFallback = String.fromEnvironment('MAP_TILE_URL_TRAFFIC_FALLBACK');
@@ -181,7 +182,7 @@ class TrafficButton extends ConsumerWidget {
         child: FloatingActionButton.small(
           key: const ValueKey('map-traffic'),
           heroTag: null,
-          tooltip: on ? 'Hide traffic' : 'Show traffic',
+          tooltip: on ? context.t.wMapTrafficHide : context.t.wMapTrafficShow,
           backgroundColor: on ? scheme.primary : null,
           foregroundColor: on ? scheme.onPrimary : null,
           onPressed: ref.read(mapTrafficProvider.notifier).toggle,

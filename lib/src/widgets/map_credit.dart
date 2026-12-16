@@ -14,6 +14,7 @@ import 'google_js_layer.dart';
 import 'maplibre_layer.dart';
 import 'map_tiles.dart';
 import 'focus_order.dart';
+import '../l10n/l10n.dart';
 
 /// Asks Google for the copyright of a viewport; null when it can't say.
 /// Overridden in tests.
@@ -80,7 +81,7 @@ class MapCreditLayer extends StatelessWidget {
       // ⓘ and its close button: 44 × 44 targets with names, at any density.
       openButton: (context, open) => IconButton(
         key: const ValueKey('map-credit-open'),
-        tooltip: 'Map credits',
+        tooltip: context.t.wMapCreditOpen,
         onPressed: open,
         constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
         // On a light disc of its own: bare black on dark or satellite tiles
@@ -91,7 +92,7 @@ class MapCreditLayer extends StatelessWidget {
         ),
       ),
       closeButton: (context, close) => IconButton(
-        tooltip: 'Close map credits',
+        tooltip: context.t.wMapCreditClose,
         onPressed: close,
         constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
         icon: Icon(Icons.cancel_outlined, color: Theme.of(context).textTheme.titleSmall?.color ?? Colors.black, size: 24),

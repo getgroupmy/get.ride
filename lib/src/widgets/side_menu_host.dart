@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/overlay_back.dart';
 import 'side_menu_style.dart';
 import 'web_overlay_back.dart';
+import '../l10n/l10n.dart';
 
 /// The rider side menu as the Expo app draws it (`MenuSideSheet` inline):
 /// a panel on the left that pushes the whole page right to make room, with
@@ -151,7 +152,7 @@ class SideMenuHostState extends State<SideMenuHost> with SingleTickerProviderSta
                     width: v > 0 ? c.maxWidth : SideMenuHost.edge,
                     child: Semantics(
                       button: v > 0,
-                      label: v > 0 ? 'Close menu' : null,
+                      label: v > 0 ? context.t.wSideMenuHostCloseMenu : null,
                       onTap: v > 0 ? close : null,
                       excludeSemantics: true,
                       child: GestureDetector(
@@ -202,7 +203,7 @@ Widget? sideMenuLeading(BuildContext context) {
   }
   return IconButton(
     key: const ValueKey('side-menu-button'),
-    tooltip: 'Menu',
+    tooltip: context.t.wSideMenuHostMenu,
     icon: const Icon(Icons.menu),
     onPressed: host.open,
   );

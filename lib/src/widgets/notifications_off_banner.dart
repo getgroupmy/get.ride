@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import 'app_notice.dart';
 
 /// What the popup says when notifications are off for the app.
@@ -16,9 +17,9 @@ Future<void> showNotificationsOffNotice({required BuildContext context, required
       id: 'notice.notifications-off',
       context: context,
       key: const ValueKey('notifications-off'),
-      title: notificationsOffTitle,
-      message: notificationsOffText,
+      title: context.t.wNotificationsOffBannerTitle,
+      message: context.t.wNotificationsOffBannerText,
       kind: NoticeKind.error,
-      actionLabel: 'Open Settings',
+      actionLabel: context.t.wNotificationsOffBannerOpenSettings,
       onAction: onSettings,
     );
