@@ -18,6 +18,8 @@
 --     so the page reads the same.
 --   * send_sms_hook: the sign-in code SMS in the account's language, or for
 --     a new sign-up in the language the app shows (sent with the request).
+--   * server_localize_for(person, texts): several wordings at once, for the
+--     Android trip card the trip-card-push function builds.
 --   * sms_outbox: an SMS to a phone that has an account goes in that
 --     account's language (marketing, typed by an admin, as it is); a phone
 --     with no account (a parcel recipient) gets the English.
@@ -159,6 +161,27 @@ end;
 $$;
 revoke execute on function public.server_localize_text(text, text, int) from public, anon, authenticated;
 grant execute on function public.server_localize_text(text, text, int) to service_role;
+
+-- Several wordings in one person's language at once: the Android trip card
+-- (trip-card-push) sends its words through here.
+create or replace function public.server_localize_for(p_profile uuid, p_texts text[])
+returns text[]
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_lang text := public.profile_language(p_profile);
+begin
+  if p_texts is null or public.server_language_key(v_lang) = 'en' then
+    return p_texts;
+  end if;
+  return array(select public.server_localize_text(t, v_lang) from unnest(p_texts) with ordinality as x(t, i) order by i);
+end;
+$$;
+revoke execute on function public.server_localize_for(uuid, text[]) from public, anon, authenticated;
+grant execute on function public.server_localize_for(uuid, text[]) to service_role;
 
 -- ---- Pushes go out in the person's language ----------------------------------------------------
 create or replace function public.send_push_webhook(p_body jsonb)
