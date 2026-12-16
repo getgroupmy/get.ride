@@ -1462,7 +1462,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String drvHomePlaceToPlace(String pickup, String drop) {
-    return '$pickup → $drop';
+    return '$pickup – $drop';
   }
 
   @override
@@ -2031,7 +2031,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String drvTripRateRoute(String pickup, String drop, String fare) {
-    return '$pickup → $drop · $fare';
+    return '$pickup – $drop · $fare';
   }
 
   @override
