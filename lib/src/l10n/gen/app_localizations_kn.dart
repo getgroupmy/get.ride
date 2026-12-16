@@ -47,4 +47,2671 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get backend => 'ಸರ್ವರ್';
+
+  @override
+  String get courierCodeConfirmed =>
+      'ಕೊರಿಯರ್ ಕೋಡ್ ಅನ್ನು ದೃಢಪಡಿಸಿದ್ದಾರೆ. ತಲುಪಿಸಲಾಗಿದೆ.';
+
+  @override
+  String get courierConfirmationCode => 'ದೃಢೀಕರಣ ಕೋಡ್';
+
+  @override
+  String get courierFewer => 'ಕಡಿಮೆ';
+
+  @override
+  String get courierMore => 'ಹೆಚ್ಚು';
+
+  @override
+  String get courierAddonRoundTrip => 'ಹೋಗಿ ಬರುವ ಪ್ರಯಾಣ';
+
+  @override
+  String get courierAddonStairsPickup => 'ಪಿಕಪ್‌ನಲ್ಲಿ ಮೆಟ್ಟಿಲುಗಳು';
+
+  @override
+  String courierAddonFloorsPrice(String price) {
+    return 'ಲಿಫ್ಟ್ ಇಲ್ಲದ ಮಹಡಿಗಳು, ಪ್ರತಿ ಮಹಡಿಗೆ $price';
+  }
+
+  @override
+  String get courierAddonFewerFloors => 'ಕಡಿಮೆ ಮಹಡಿಗಳು';
+
+  @override
+  String get courierAddonMoreFloors => 'ಹೆಚ್ಚು ಮಹಡಿಗಳು';
+
+  @override
+  String get courierAddonStairsDrop => 'ಡ್ರಾಪ್‌ನಲ್ಲಿ ಮೆಟ್ಟಿಲುಗಳು';
+
+  @override
+  String get courierAddonFloorsNoLift => 'ಲಿಫ್ಟ್ ಇಲ್ಲದ ಮಹಡಿಗಳು';
+
+  @override
+  String courierAddonHelperFrom(String floors) {
+    return 'ಯಾವುದೇ ತುದಿಯಲ್ಲಿ $floors ಮಹಡಿಗಳಿಂದ ಮೇಲೆ, ಒಬ್ಬ ಸಹಾಯಕರನ್ನು ಸೇರಿಸಿ.';
+  }
+
+  @override
+  String get courierAddonColdTruck => 'ಶೀತಲ ಟ್ರಕ್';
+
+  @override
+  String get courierAddonOr => ' ಅಥವಾ ';
+
+  @override
+  String courierAddonColdNote(String levels) {
+    return '$levels; ಶೀತಲ ವಾಹನಗಳಿಗೆ ಮಾತ್ರ ಇದು ಕಾಣುತ್ತದೆ';
+  }
+
+  @override
+  String get courierAddonParcelCover => 'ಪಾರ್ಸೆಲ್ ಕವರ್';
+
+  @override
+  String get courierAddonDeclaredValue => 'ಘೋಷಿತ ಮೌಲ್ಯ';
+
+  @override
+  String get courierAddonLower => 'ಇಳಿಸಿ';
+
+  @override
+  String get courierAddonRaise => 'ಏರಿಸಿ';
+
+  @override
+  String courierAddonNotCovered(String items, String days) {
+    return 'ಕವರ್ ಆಗದವು: $items. $days ದಿನಗಳೊಳಗೆ ಕ್ಲೇಮ್ ಮಾಡಿ.';
+  }
+
+  @override
+  String get courierAddonCod => 'ವಸ್ತುವಿಗೆ ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ';
+
+  @override
+  String get courierAddonCollect => 'ಸ್ವೀಕರಿಸುವವರಿಂದ ಸಂಗ್ರಹಿಸಿ';
+
+  @override
+  String get courierYouPay => 'ನೀವು ಪಾವತಿಸುವುದು';
+
+  @override
+  String courierClaimStatus(String amount, String status) {
+    return '$amount ಗಾಗಿ ಪಾರ್ಸೆಲ್ ಕವರ್ ಕ್ಲೇಮ್: $status';
+  }
+
+  @override
+  String courierClaimPaid(String amount) {
+    return ', $amount ನಿಮ್ಮ GET.wallet ಗೆ ಪಾವತಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String get courierClaimReport => 'ಪಾರ್ಸೆಲ್‌ನ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ';
+
+  @override
+  String get courierClaimSent =>
+      'ಕ್ಲೇಮ್ ಕಳುಹಿಸಲಾಗಿದೆ. ನಿರ್ಧಾರವನ್ನು ನಾವು ನಿಮಗೆ ತಿಳಿಸುತ್ತೇವೆ.';
+
+  @override
+  String courierClaimCoveredUpTo(String amount) {
+    return 'ನಿಮ್ಮ ಪಾರ್ಸೆಲ್ $amount ವರೆಗೆ ಕವರ್ ಆಗಿತ್ತು. ಪಿಕಪ್ ಮತ್ತು ಹಸ್ತಾಂತರದ ಫೋಟೋಗಳನ್ನು ಟ್ರಿಪ್ ಜೊತೆ ಇರಿಸಲಾಗಿದೆ.';
+  }
+
+  @override
+  String get courierClaimAmount => 'ಕ್ಲೇಮ್ ಮಾಡುವ ಮೊತ್ತ';
+
+  @override
+  String courierClaimUpTo(String amount) {
+    return '$amount ವರೆಗೆ';
+  }
+
+  @override
+  String get courierClaimWhatHappened => 'ಏನಾಯಿತು';
+
+  @override
+  String get courierClaimSending => 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...';
+
+  @override
+  String get courierClaimSend => 'ಕ್ಲೇಮ್ ಕಳುಹಿಸಿ';
+
+  @override
+  String get courierWhereToPickUp => 'ಎಲ್ಲಿಂದ ಪಿಕಪ್ ಮಾಡಬೇಕು';
+
+  @override
+  String get courierWhereToDeliver => 'ಎಲ್ಲಿಗೆ ತಲುಪಿಸಬೇಕು';
+
+  @override
+  String get courierRecipientCallNote =>
+      'ಡ್ರಾಪ್‌ನಲ್ಲಿ ಕೊರಿಯರ್ ಈ ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡುತ್ತಾರೆ.';
+
+  @override
+  String get courierRecipientSendNote =>
+      'ಕೊರಿಯರ್ ಪಿಕಪ್ ಮಾಡಿದಾಗ ನಾವು ಅವರಿಗೆ ಟ್ರ್ಯಾಕಿಂಗ್ ಲಿಂಕ್ ಮತ್ತು ದೃಢೀಕರಣ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.';
+
+  @override
+  String get courierOfferYourPrice => 'ನಿಮ್ಮ ಬೆಲೆಯನ್ನು ನೀಡಿ';
+
+  @override
+  String courierOfferYourPriceFrom(String amount) {
+    return 'ನಿಮ್ಮ ಬೆಲೆಯನ್ನು ನೀಡಿ, $amount ರಿಂದ';
+  }
+
+  @override
+  String get courierValueOfItems => 'ನಿಮ್ಮ ವಸ್ತುಗಳ ಮೌಲ್ಯ';
+
+  @override
+  String courierDeclaredHint(String amount) {
+    return '$amount ವರೆಗೆ. ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಮೌಲ್ಯದ ವಸ್ತುಗಳನ್ನು ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಕಳುಹಿಸಬೇಕು.';
+  }
+
+  @override
+  String get courierDeviceBlocked => 'ಈ ಸಾಧನದಿಂದ ವಿನಂತಿ ಮಾಡಲು ಅನುಮತಿ ಇಲ್ಲ.';
+
+  @override
+  String get courierYourCompany => 'ನಿಮ್ಮ ಕಂಪನಿ';
+
+  @override
+  String get courierRequestSent =>
+      'ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. ಕೊರಿಯರ್‌ಗಳು ನಿಮಗೆ ತಮ್ಮ ಆಫರ್‌ಗಳನ್ನು ಕಳುಹಿಸುತ್ತಾರೆ.';
+
+  @override
+  String get courierMyDeliveries => 'ನನ್ನ ಡೆಲಿವರಿಗಳು';
+
+  @override
+  String get courierTitle => 'ಕೊರಿಯರ್';
+
+  @override
+  String get courierTabSend => 'ಪಾರ್ಸೆಲ್ ಕಳುಹಿಸಿ';
+
+  @override
+  String get courierAddressDetails => 'ವಿಳಾಸದ ವಿವರಗಳು (ಮಹಡಿ, ಯೂನಿಟ್)';
+
+  @override
+  String get courierStreetBuilding => 'ಬೀದಿ, ಕಟ್ಟಡ';
+
+  @override
+  String get courierPickup => 'ಪಿಕಪ್';
+
+  @override
+  String get courierDropOff => 'ಡ್ರಾಪ್';
+
+  @override
+  String get courierRecipient => 'ಸ್ವೀಕರಿಸುವವರು';
+
+  @override
+  String get courierRecipientPhone => 'ಸ್ವೀಕರಿಸುವವರ ಫೋನ್ ಸಂಖ್ಯೆ';
+
+  @override
+  String get courierWhatToDeliver => 'ಏನನ್ನು ತಲುಪಿಸಬೇಕು';
+
+  @override
+  String get courierOptional => 'ಐಚ್ಛಿಕ';
+
+  @override
+  String get courierNoteHint => 'ಒಳಗೆ ಏನಿದೆ, ಹೇಗೆ ನಿರ್ವಹಿಸಬೇಕು';
+
+  @override
+  String get courierVehicle => 'ವಾಹನ';
+
+  @override
+  String courierNoVehicle(String size) {
+    return '$size ಗಾತ್ರದ ಪಾರ್ಸೆಲ್ ತೆಗೆದುಕೊಳ್ಳುವ ವಾಹನ ಇನ್ನೂ ಇಲ್ಲ.';
+  }
+
+  @override
+  String get courierSearchVehicles => 'ವಾಹನಗಳನ್ನು ಹುಡುಕಿ';
+
+  @override
+  String get courierBiggerSeeOffer =>
+      'ಈ ವಾಹನದ ಅಥವಾ ಇದಕ್ಕಿಂತ ದೊಡ್ಡ ವಾಹನದ ಕೊರಿಯರ್‌ಗಳು ನಿಮ್ಮ ಆಫರ್ ನೋಡುತ್ತಾರೆ.';
+
+  @override
+  String get courierAddons => 'ಆಡ್-ಆನ್‌ಗಳು';
+
+  @override
+  String get courierProhibitedAck =>
+      'ನನ್ನ ಪಾರ್ಸೆಲ್‌ನಲ್ಲಿ ನಿಷೇಧಿತ ವಸ್ತುಗಳು ಯಾವುದೂ ಇಲ್ಲ';
+
+  @override
+  String get courierSeeProhibited => 'ನಿಷೇಧಿತ ವಸ್ತುಗಳನ್ನು ನೋಡಿ';
+
+  @override
+  String get courierWhoPays => 'ಯಾರು ಪಾವತಿಸುತ್ತಾರೆ';
+
+  @override
+  String get courierRecipientPaysNote =>
+      'ಪಾರ್ಸೆಲ್ ತಲುಪಿದಾಗ ಕೊರಿಯರ್‌ಗೆ ನಗದು. ನೀವು ಈಗ ಏನನ್ನೂ ಪಾವತಿಸುವುದಿಲ್ಲ.';
+
+  @override
+  String get courierYourPrice => 'ನಿಮ್ಮ ಬೆಲೆ';
+
+  @override
+  String courierDeliveryProtection(String help) {
+    return 'ಡೆಲಿವರಿ ರಕ್ಷಣೆ: ದೃಢೀಕರಣ ಕೋಡ್. $help';
+  }
+
+  @override
+  String get courierFindCourier => 'ಕೊರಿಯರ್ ಹುಡುಕಿ';
+
+  @override
+  String courierUpToKg(String kg) {
+    return '$kg ಕೆಜಿ ವರೆಗೆ';
+  }
+
+  @override
+  String get freightClose => 'ಮುಚ್ಚಿ';
+
+  @override
+  String get freightNotYet => 'ಇನ್ನೂ ಇಲ್ಲ';
+
+  @override
+  String get freightAdded => 'ಸೇರಿಸಲಾಗಿದೆ';
+
+  @override
+  String get freightProofOfDelivery => 'ಡೆಲಿವರಿಯ ಪುರಾವೆ';
+
+  @override
+  String get freightAtPickup => 'ಪಿಕಪ್‌ನಲ್ಲಿ';
+
+  @override
+  String get freightAtDropOff => 'ಡ್ರಾಪ್‌ನಲ್ಲಿ';
+
+  @override
+  String get freightSignature => 'ಸಹಿ';
+
+  @override
+  String get freightSignForDelivery => 'ಡೆಲಿವರಿಗೆ ಸಹಿ ಮಾಡಿ';
+
+  @override
+  String get freightSignNote =>
+      'ಐಚ್ಛಿಕ. ಸರಕು ತಲುಪಿದೆ ಎಂದು ದೃಢಪಡಿಸಲು ಬೆರಳಿನಿಂದ ಸಹಿ ಮಾಡಿ.';
+
+  @override
+  String get freightClear => 'ಅಳಿಸಿ';
+
+  @override
+  String get freightSave => 'ಉಳಿಸಿ';
+
+  @override
+  String get freightSignatureSaved => 'ಧನ್ಯವಾದಗಳು, ನಿಮ್ಮ ಸಹಿ ಉಳಿಸಲಾಗಿದೆ.';
+
+  @override
+  String freightCourierWaited(String minutes, String amount) {
+    return 'ಕೊರಿಯರ್ $minutes ನಿಮಿಷ ಕಾಯ್ದರು: ದರಕ್ಕೆ + $amount';
+  }
+
+  @override
+  String freightDriverWaited(String minutes, String amount) {
+    return 'ಚಾಲಕರು $minutes ನಿಮಿಷ ಕಾಯ್ದರು: ದರಕ್ಕೆ + $amount';
+  }
+
+  @override
+  String get freightNoColdVehicle => 'ಇನ್ನೂ ಯಾವುದೇ ಶೀತಲ ವಾಹನ ಲಭ್ಯವಿಲ್ಲ.';
+
+  @override
+  String freightChangedToCold(String vehicle) {
+    return '$vehicle ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ, ಇದು ಶೀತಲ ವಾಹನ.';
+  }
+
+  @override
+  String get freightScheduledUnavailable => 'ನಿಗದಿತ ರೈಡ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ.';
+
+  @override
+  String freightSchedulingFee(String amount) {
+    return '+ $amount ನಿಗದಿ ಶುಲ್ಕ';
+  }
+
+  @override
+  String get freightNoClosedVehicle =>
+      'ಇನ್ನೂ ಯಾವುದೇ ಮುಚ್ಚಿದ ಬಾಡಿ ವಾಹನ ಲಭ್ಯವಿಲ್ಲ.';
+
+  @override
+  String freightChangedToClosed(String vehicle) {
+    return '$vehicle ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ, ಇದು ಮುಚ್ಚಿದ ಬಾಡಿ ವಾಹನ.';
+  }
+
+  @override
+  String get freightCameraBlocked =>
+      'ಕ್ಯಾಮೆರಾ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ GET.ride ಅದನ್ನು ಬಳಸಬಹುದೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.';
+
+  @override
+  String get freightPhotosBlocked =>
+      'ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನು ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ GET.ride ಅವುಗಳನ್ನು ಬಳಸಬಹುದೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.';
+
+  @override
+  String get freightValueOfItems => 'ನಿಮ್ಮ ವಸ್ತುಗಳ ಮೌಲ್ಯ';
+
+  @override
+  String freightDeclaredHint(String amount) {
+    return '$amount ವರೆಗೆ. ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಮೌಲ್ಯದ ವಸ್ತುಗಳನ್ನು ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಕಳುಹಿಸಬೇಕು.';
+  }
+
+  @override
+  String get freightDeviceBlocked => 'ಈ ಸಾಧನದಿಂದ ವಿನಂತಿ ಮಾಡಲು ಅನುಮತಿ ಇಲ್ಲ.';
+
+  @override
+  String get freightChooseTime => 'ಪಿಕಪ್ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String get freightYourCompany => 'ನಿಮ್ಮ ಕಂಪನಿ';
+
+  @override
+  String get freightScheduledTitle => 'ಫ್ರೈಟ್ ನಿಗದಿಯಾಗಿದೆ';
+
+  @override
+  String freightScheduledMessage(String time) {
+    return 'ಪಿಕಪ್ $time. ಅದಕ್ಕೂ ಮೊದಲು ನಿಮ್ಮ ಚಾಲಕರನ್ನು ಹುಡುಕಿ ನಿಮಗೆ ತಿಳಿಸುತ್ತೇವೆ.';
+  }
+
+  @override
+  String get freightRequestSent =>
+      'ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. ಚಾಲಕರು ನಿಮಗೆ ತಮ್ಮ ಆಫರ್‌ಗಳನ್ನು ಕಳುಹಿಸುತ್ತಾರೆ.';
+
+  @override
+  String get freightMyRequestsTitle => 'ನನ್ನ ಫ್ರೈಟ್ ವಿನಂತಿಗಳು';
+
+  @override
+  String get freightTitle => 'ಫ್ರೈಟ್';
+
+  @override
+  String get freightTabCreate => 'ವಿನಂತಿ ರಚಿಸಿ';
+
+  @override
+  String get freightTabMine => 'ನನ್ನ ವಿನಂತಿಗಳು';
+
+  @override
+  String get freightPickupLocation => 'ಪಿಕಪ್ ಸ್ಥಳ';
+
+  @override
+  String get freightPickup => 'ಪಿಕಪ್';
+
+  @override
+  String get freightDestination => 'ಗಮ್ಯಸ್ಥಾನ';
+
+  @override
+  String get freightPickupTime => 'ಪಿಕಪ್ ಸಮಯ';
+
+  @override
+  String get freightCargoDescription => 'ಸರಕಿನ ವಿವರಣೆ';
+
+  @override
+  String get freightVehicleSize => 'ವಾಹನದ ಗಾತ್ರ';
+
+  @override
+  String get freightNoVehicleSizes => 'ಇನ್ನೂ ವಾಹನದ ಗಾತ್ರಗಳಿಲ್ಲ';
+
+  @override
+  String get freightOptions => 'ಆಯ್ಕೆಗಳು';
+
+  @override
+  String get freightWhatOptionsMean => 'ಆಯ್ಕೆಗಳ ಅರ್ಥ';
+
+  @override
+  String get freightAddons => 'ಆಡ್-ಆನ್‌ಗಳು';
+
+  @override
+  String get freightProhibitedAck =>
+      'ನನ್ನ ಸರಕಿನಲ್ಲಿ ನಿಷೇಧಿತ ವಸ್ತುಗಳು ಯಾವುದೂ ಇಲ್ಲ';
+
+  @override
+  String get freightSeeProhibited => 'ನಿಷೇಧಿತ ವಸ್ತುಗಳನ್ನು ನೋಡಿ';
+
+  @override
+  String get freightRecipientOptional => 'ಸ್ವೀಕರಿಸುವವರು (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get freightPayment => 'ಪಾವತಿ';
+
+  @override
+  String get freightCargoPicture => 'ನಿಮ್ಮ ಸರಕಿನ ಚಿತ್ರ';
+
+  @override
+  String get freightPhotoNote =>
+      'ಐಚ್ಛಿಕ. ಚಾಲಕರು ಒಪ್ಪಿಕೊಂಡ ನಂತರ ಇದನ್ನು ನೋಡುತ್ತಾರೆ.';
+
+  @override
+  String get freightUploading => 'ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ...';
+
+  @override
+  String get freightRemovePhoto => 'ಫೋಟೋ ತೆಗೆದುಹಾಕಿ';
+
+  @override
+  String get freightYourOffer => 'ನಿಮ್ಮ ಆಫರ್';
+
+  @override
+  String get freightOfferYourFare => 'ನಿಮ್ಮ ದರವನ್ನು ನೀಡಿ';
+
+  @override
+  String freightTotal(String amount) {
+    return 'ಒಟ್ಟು $amount';
+  }
+
+  @override
+  String get freightCreateRequest => 'ವಿನಂತಿ ರಚಿಸಿ';
+
+  @override
+  String get freightPickupAddress => 'ಪಿಕಪ್ ವಿಳಾಸ';
+
+  @override
+  String get freightDropAddress => 'ಡ್ರಾಪ್ ವಿಳಾಸ';
+
+  @override
+  String get freightLoadingPoint => 'ಸರಕು ಲೋಡ್ ಮಾಡುವ ಸ್ಥಳ';
+
+  @override
+  String get freightDropPoint => 'ಸರಕು ಡ್ರಾಪ್ ಸ್ಥಳ';
+
+  @override
+  String get freightAddress => 'ವಿಳಾಸ';
+
+  @override
+  String get freightSearchAddress => 'ವಿಳಾಸವನ್ನು ಹುಡುಕಿ';
+
+  @override
+  String get freightPinOnMap => 'ನಕ್ಷೆಯಲ್ಲಿ ಪಿನ್ ಮಾಡಿ';
+
+  @override
+  String get freightHouseStreet => 'ಮನೆ ಸಂಖ್ಯೆ ಮತ್ತು ಬೀದಿ';
+
+  @override
+  String get freightHouseStreetHint => 'ನಂ. 12, Jalan Ampang, ಮಹಡಿ 3';
+
+  @override
+  String get freightNext => 'ಮುಂದೆ';
+
+  @override
+  String get freightDescriptionHint =>
+      'ಸಿಂಗಲ್-ಡೋರ್ ಫ್ರಿಜ್ ಮತ್ತು 6 ಪೆಟ್ಟಿಗೆಗಳು, 2ನೇ ಮಹಡಿ, ಲಿಫ್ಟ್ ಇಲ್ಲ';
+
+  @override
+  String get freightDone => 'ಮುಗಿದಿದೆ';
+
+  @override
+  String get freightWhichVehicle => 'ನಿಮ್ಮ ಸರಕಿಗೆ ಯಾವ ವಾಹನ ಸೂಕ್ತ?';
+
+  @override
+  String get freightSearchVehicles => 'ವಾಹನಗಳನ್ನು ಹುಡುಕಿ';
+
+  @override
+  String get freightClosedBody => 'ಮುಚ್ಚಿದ ಬಾಡಿ';
+
+  @override
+  String get freightNotClosedBody => 'ಮುಚ್ಚಿದ ಬಾಡಿ ಅಲ್ಲ';
+
+  @override
+  String get freightOptionsAdded =>
+      'ಸಹಾಯಕರು ಮತ್ತು ಆಯ್ಕೆಗಳನ್ನು ನಿಮ್ಮ ಆಫರ್‌ಗೆ ಸೇರಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get freightProhibitedItems => 'ನಿಷೇಧಿತ ವಸ್ತುಗಳು';
+
+  @override
+  String get freightSearchItems => 'ವಸ್ತುಗಳನ್ನು ಹುಡುಕಿ';
+
+  @override
+  String get freightRecipientNote =>
+      'ಟ್ರಿಪ್ ಆರಂಭವಾದಾಗ ನಾವು ಅವರಿಗೆ ಟ್ರ್ಯಾಕಿಂಗ್ ಲಿಂಕ್ ಕಳುಹಿಸುತ್ತೇವೆ.';
+
+  @override
+  String get freightEnterRecipientPhone =>
+      'ಸ್ವೀಕರಿಸುವವರ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.';
+
+  @override
+  String get freightEnterPhone =>
+      '+60 12 345 6789 ರಂತಹ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.';
+
+  @override
+  String get freightWhoReceives => 'ಯಾರು ಸ್ವೀಕರಿಸುತ್ತಾರೆ?';
+
+  @override
+  String get freightRecipientName => 'ಸ್ವೀಕರಿಸುವವರ ಹೆಸರು';
+
+  @override
+  String get freightRecipientPhone => 'ಸ್ವೀಕರಿಸುವವರ ಫೋನ್';
+
+  @override
+  String get freightLoadDeliveriesFailed =>
+      'ನಿಮ್ಮ ಡೆಲಿವರಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ.';
+
+  @override
+  String get freightLoadRequestsFailed =>
+      'ನಿಮ್ಮ ಫ್ರೈಟ್ ವಿನಂತಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ.';
+
+  @override
+  String get freightTryAgain => 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ';
+
+  @override
+  String get freightNoDeliveries =>
+      'ಇನ್ನೂ ಡೆಲಿವರಿಗಳಿಲ್ಲ. ಪಾರ್ಸೆಲ್ ಕಳುಹಿಸಿ, ಕೊರಿಯರ್‌ಗಳು ನಿಮಗೆ ಆಫರ್‌ಗಳನ್ನು ಕಳುಹಿಸುತ್ತಾರೆ.';
+
+  @override
+  String get freightNoRequests =>
+      'ಇನ್ನೂ ಫ್ರೈಟ್ ವಿನಂತಿಗಳಿಲ್ಲ. ಒಂದನ್ನು ರಚಿಸಿ, ಚಾಲಕರು ನಿಮಗೆ ಆಫರ್‌ಗಳನ್ನು ಕಳುಹಿಸುತ್ತಾರೆ.';
+
+  @override
+  String get freightCancelTitle => 'ಈ ವಿನಂತಿಯನ್ನು ರದ್ದುಮಾಡಬೇಕೇ?';
+
+  @override
+  String get freightCancelCouriers =>
+      'ಕೊರಿಯರ್‌ಗಳು ಇನ್ನು ಇದನ್ನು ನೋಡುವುದಿಲ್ಲ ಅಥವಾ ಆಫರ್ ಕಳುಹಿಸುವುದಿಲ್ಲ.';
+
+  @override
+  String get freightCancelDrivers =>
+      'ಚಾಲಕರು ಇನ್ನು ಇದನ್ನು ನೋಡುವುದಿಲ್ಲ ಅಥವಾ ಆಫರ್ ಕಳುಹಿಸುವುದಿಲ್ಲ.';
+
+  @override
+  String get freightKeepIt => 'ಇರಿಸಿಕೊಳ್ಳಿ';
+
+  @override
+  String get freightCancelRequest => 'ವಿನಂತಿ ರದ್ದುಮಾಡಿ';
+
+  @override
+  String freightYourOfferAmount(String amount) {
+    return 'ನಿಮ್ಮ ಆಫರ್ $amount';
+  }
+
+  @override
+  String get freightWaitingCourierOffers =>
+      'ಕೊರಿಯರ್ ಆಫರ್‌ಗಳಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ';
+
+  @override
+  String get freightWaitingDriverOffers => 'ಚಾಲಕರ ಆಫರ್‌ಗಳಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ';
+
+  @override
+  String get freightOfferGone => 'ಆ ಆಫರ್ ಈಗ ಇಲ್ಲ.';
+
+  @override
+  String get cityToCity => 'ನಗರದಿಂದ ನಗರಕ್ಕೆ';
+
+  @override
+  String get cityHeroTitle =>
+      'ದೂರ ಹೋಗುತ್ತಿದ್ದೀರಾ? ಬೇರೆ ನಗರಕ್ಕೆ ಇಡೀ ಕಾರನ್ನು ಬುಕ್ ಮಾಡಿ, ಮನೆ ಬಾಗಿಲಿನಿಂದ ಬಾಗಿಲಿಗೆ.';
+
+  @override
+  String get cityHeroBody =>
+      'ಹೆಚ್ಚಿನ ಚಾಲಕರು ಒಪ್ಪುವ ದರವನ್ನು GET.ride ತೋರಿಸುತ್ತದೆ. ನೀವು ಆಯ್ಕೆಮಾಡಿ, ಚಾಲಕರು ಆಫರ್ ನೀಡುತ್ತಾರೆ.';
+
+  @override
+  String get cityPlanATrip => 'ಟ್ರಿಪ್ ಯೋಜಿಸಿ';
+
+  @override
+  String get cityBookSeatOnPosted => 'ಪೋಸ್ಟ್ ಮಾಡಿದ ಟ್ರಿಪ್‌ನಲ್ಲಿ ಸೀಟ್ ಬುಕ್ ಮಾಡಿ';
+
+  @override
+  String get cityYourTrips => 'ನಿಮ್ಮ ಟ್ರಿಪ್‌ಗಳು';
+
+  @override
+  String get cityNoTrips =>
+      'ಇನ್ನೂ ನಗರದಿಂದ ನಗರಕ್ಕೆ ಟ್ರಿಪ್‌ಗಳಿಲ್ಲ. ಮೇಲೆ ಒಂದನ್ನು ಯೋಜಿಸಿ.';
+
+  @override
+  String get cityOffersFromDrivers => 'ಚಾಲಕರಿಂದ ಆಫರ್‌ಗಳು';
+
+  @override
+  String get citySeatRequest => 'ಸೀಟ್ ವಿನಂತಿ';
+
+  @override
+  String get cityTripDone => 'ಟ್ರಿಪ್ ಮುಗಿದಿದೆ';
+
+  @override
+  String get cityYourTrip => 'ನಿಮ್ಮ ಟ್ರಿಪ್';
+
+  @override
+  String get cityTripNotFound => 'ಟ್ರಿಪ್ ಸಿಗಲಿಲ್ಲ';
+
+  @override
+  String get cityCancelRequestQ => 'ಈ ವಿನಂತಿಯನ್ನು ರದ್ದುಮಾಡಬೇಕೇ?';
+
+  @override
+  String get cityCancelRequestFreeHeld =>
+      'ಇದು ಉಚಿತ. ಹಿಡಿದಿಟ್ಟ ದರ ನಿಮಗೆ ಹಿಂತಿರುಗುತ್ತದೆ.';
+
+  @override
+  String get cityCancelRequestFreeTold => 'ಇದು ಉಚಿತ. ಚಾಲಕರಿಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get cityKeepRequest => 'ವಿನಂತಿ ಇರಿಸಿಕೊಳ್ಳಿ';
+
+  @override
+  String get cityCancelRequest => 'ವಿನಂತಿ ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get cityRequestCancelled => 'ವಿನಂತಿ ರದ್ದಾಗಿದೆ.';
+
+  @override
+  String get cityFlexibleMark => '(± 30 ನಿಮಿಷ)';
+
+  @override
+  String cityTripLineYourFare(String trip) {
+    return '$trip · ನಿಮ್ಮ ದರ';
+  }
+
+  @override
+  String get cityNoDriverYetFree =>
+      'ಇನ್ನೂ ಯಾವುದೇ ಚಾಲಕರು ಬುಕ್ ಆಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದು ಉಚಿತ. ಚಾಲಕರಿಗೆ ಇದು ಇನ್ನು ಕಾಣುವುದಿಲ್ಲ.';
+
+  @override
+  String get cityKeepIt => 'ಇರಿಸಿಕೊಳ್ಳಿ';
+
+  @override
+  String get cityDriverHadToCancel => 'ನಿಮ್ಮ ಚಾಲಕರು ರದ್ದುಮಾಡಬೇಕಾಯಿತು';
+
+  @override
+  String get cityChangeFare => 'ದರ ಬದಲಿಸಿ';
+
+  @override
+  String cityCanLeave(String time) {
+    return '$time ಕ್ಕೆ ಹೊರಡಬಹುದು';
+  }
+
+  @override
+  String get cityDecline => 'ನಿರಾಕರಿಸಿ';
+
+  @override
+  String get cityAccept => 'ಒಪ್ಪಿಕೊಳ್ಳಿ';
+
+  @override
+  String get cityChangeYourFare => 'ನಿಮ್ಮ ದರವನ್ನು ಬದಲಿಸಿ';
+
+  @override
+  String cityFareBetween(String low, String high) {
+    return 'ಈ ಮಾರ್ಗದಲ್ಲಿ $low ಮತ್ತು $high ನಡುವೆ.';
+  }
+
+  @override
+  String cityLowerFareBy(String amount) {
+    return 'ದರವನ್ನು $amount ಇಳಿಸಿ';
+  }
+
+  @override
+  String cityRaiseFareBy(String amount) {
+    return 'ದರವನ್ನು $amount ಏರಿಸಿ';
+  }
+
+  @override
+  String get cityKeep => 'ಹಾಗೆಯೇ ಇರಿಸಿ';
+
+  @override
+  String get citySaveFare => 'ದರ ಉಳಿಸಿ';
+
+  @override
+  String get cityDriverPhoneNotYet => 'ಚಾಲಕರ ಫೋನ್ ಸಂಖ್ಯೆ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.';
+
+  @override
+  String get cityCancelBookingQ => 'ಈ ಬುಕಿಂಗ್ ರದ್ದುಮಾಡಬೇಕೇ?';
+
+  @override
+  String cityCancelFeeHeld(String hours, String fee) {
+    return 'ನೀವು ಹೊರಡಲು $hours ಗಂಟೆಗಳಿಗಿಂತ ಕಡಿಮೆ ಸಮಯವಿದೆ, ಆದ್ದರಿಂದ $fee ರದ್ದತಿ ಶುಲ್ಕ ಅನ್ವಯಿಸುತ್ತದೆ. ಅದನ್ನು ಹಿಡಿದಿಟ್ಟ ದರದಿಂದ ಕಡಿತಗೊಳಿಸಲಾಗುತ್ತದೆ; ಉಳಿದದ್ದು ನಿಮಗೆ ಹಿಂತಿರುಗುತ್ತದೆ.';
+  }
+
+  @override
+  String cityCancelFeeWallet(String hours, String fee) {
+    return 'ನೀವು ಹೊರಡಲು $hours ಗಂಟೆಗಳಿಗಿಂತ ಕಡಿಮೆ ಸಮಯವಿದೆ, ಆದ್ದರಿಂದ $fee ರದ್ದತಿ ಶುಲ್ಕ ಅನ್ವಯಿಸುತ್ತದೆ. ಅದು ನಿಮ್ಮ GET wallet ನಿಂದ ಚಾಲಕರಿಗೆ ಹೋಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get cityCancelFreeHeld =>
+      'ಈಗ ರದ್ದುಮಾಡುವುದು ಉಚಿತ. ಹಿಡಿದಿಟ್ಟ ದರ ನಿಮಗೆ ಹಿಂತಿರುಗುತ್ತದೆ, ಮತ್ತು ಚಾಲಕರಿಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get cityCancelFreeTold =>
+      'ಈಗ ರದ್ದುಮಾಡುವುದು ಉಚಿತ. ಚಾಲಕರಿಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get cityKeepBooking => 'ಬುಕಿಂಗ್ ಇರಿಸಿಕೊಳ್ಳಿ';
+
+  @override
+  String cityCancelAndPay(String amount) {
+    return 'ರದ್ದುಮಾಡಿ ಮತ್ತು $amount ಪಾವತಿಸಿ';
+  }
+
+  @override
+  String get cityCancelBooking => 'ಬುಕಿಂಗ್ ರದ್ದುಮಾಡಿ';
+
+  @override
+  String cityCancelledHeldLessFee(String fee) {
+    return 'ಬುಕಿಂಗ್ ರದ್ದಾಗಿದೆ. $fee ರದ್ದತಿ ಶುಲ್ಕ ಕಳೆದು, ಹಿಡಿದಿಟ್ಟ ದರ ನಿಮಗೆ ಹಿಂತಿರುಗಿದೆ.';
+  }
+
+  @override
+  String cityCancelledWalletFee(String fee) {
+    return 'ಬುಕಿಂಗ್ ರದ್ದಾಗಿದೆ. ನಿಮ್ಮ GET wallet ನಿಂದ $fee ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ.';
+  }
+
+  @override
+  String get cityCancelledHeldBack =>
+      'ಬುಕಿಂಗ್ ರದ್ದಾಗಿದೆ. ಹಿಡಿದಿಟ್ಟ ದರ ನಿಮ್ಮ ವಾಲೆಟ್‌ಗೆ ಹಿಂತಿರುಗಿದೆ.';
+
+  @override
+  String cityCancelledFeeOwed(String fee) {
+    return 'ಬುಕಿಂಗ್ ರದ್ದಾಗಿದೆ. ನಿಮ್ಮ GET wallet ನಲ್ಲಿ ಹಣ ಕಡಿಮೆ ಇತ್ತು, ಆದ್ದರಿಂದ $fee ಶುಲ್ಕ ಬಾಕಿ ಇದೆ.';
+  }
+
+  @override
+  String get cityBookingCancelled => 'ಬುಕಿಂಗ್ ರದ್ದಾಗಿದೆ.';
+
+  @override
+  String get cityChat => 'ಚಾಟ್';
+
+  @override
+  String get cityCall => 'ಕರೆ';
+
+  @override
+  String get cityDriverOnTheWay => 'ನಿಮ್ಮ ಚಾಲಕರು ಬರುತ್ತಿದ್ದಾರೆ';
+
+  @override
+  String get cityOnTheTrip => 'ಟ್ರಿಪ್‌ನಲ್ಲಿ';
+
+  @override
+  String get cityBooked => 'ಬುಕ್ ಆಗಿದೆ';
+
+  @override
+  String cityBookingLine(String ref, String kind, String price) {
+    return 'ಬುಕಿಂಗ್ $ref · $kind · $price';
+  }
+
+  @override
+  String get cityPickupAtAddress => 'ವಿಳಾಸದಲ್ಲಿ ಪಿಕಪ್';
+
+  @override
+  String get cityDoorPickup => 'ಬಾಗಿಲಿನಿಂದ ಪಿಕಪ್';
+
+  @override
+  String cityDoorPickupExtra(String amount) {
+    return 'ಬಾಗಿಲಿನಿಂದ ಪಿಕಪ್, + $amount';
+  }
+
+  @override
+  String get cityMeetingPoint => 'ಭೇಟಿಯ ಸ್ಥಳ';
+
+  @override
+  String get cityTrip => 'ಟ್ರಿಪ್';
+
+  @override
+  String cityKindAtPrice(String kind, String price) {
+    return '$price ದರದಲ್ಲಿ $kind';
+  }
+
+  @override
+  String get cityPayment => 'ಪಾವತಿ';
+
+  @override
+  String get cityYourDriver => 'ನಿಮ್ಮ ಚಾಲಕರು';
+
+  @override
+  String get cityIfPlansChange => 'ಯೋಜನೆ ಬದಲಾದರೆ';
+
+  @override
+  String get cityRatingThanks =>
+      'ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ರೇಟಿಂಗ್ ಇತರ ಪ್ರಯಾಣಿಕರಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.';
+
+  @override
+  String get cityYouHaveArrived => 'ನೀವು ತಲುಪಿದ್ದೀರಿ';
+
+  @override
+  String cityDoneInCash(String ref, String price) {
+    return 'ಬುಕಿಂಗ್ $ref · $price ನಗದಿನಲ್ಲಿ';
+  }
+
+  @override
+  String cityDoneToPayInApp(String ref, String price) {
+    return 'ಬುಕಿಂಗ್ $ref · $price ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿಸಬೇಕು';
+  }
+
+  @override
+  String cityDoneInApp(String ref, String price) {
+    return 'ಬುಕಿಂಗ್ $ref · $price ಆ್ಯಪ್‌ನಲ್ಲಿ';
+  }
+
+  @override
+  String get cityPayForYourTrip => 'ನಿಮ್ಮ ಟ್ರಿಪ್‌ಗೆ ಪಾವತಿಸಿ';
+
+  @override
+  String cityPayAfterNote(String amount) {
+    return 'ಈ ಪ್ರದೇಶದಲ್ಲಿ ಟ್ರಿಪ್ ನಂತರ ದರವನ್ನು ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿಸಲಾಗುತ್ತದೆ: $amount.';
+  }
+
+  @override
+  String cityPayAmount(String amount) {
+    return '$amount ಪಾವತಿಸಿ';
+  }
+
+  @override
+  String cityHowWasName(String name) {
+    return '$name ಹೇಗಿದ್ದರು?';
+  }
+
+  @override
+  String get cityHowWasYourDriver => 'ನಿಮ್ಮ ಚಾಲಕರು ಹೇಗಿದ್ದರು?';
+
+  @override
+  String get cityYouRatedTrip => 'ನೀವು ಈ ಟ್ರಿಪ್‌ಗೆ ರೇಟಿಂಗ್ ನೀಡಿದ್ದೀರಿ';
+
+  @override
+  String cityOneStar(String count) {
+    return '$count ಸ್ಟಾರ್';
+  }
+
+  @override
+  String cityStars(String count) {
+    return '$count ಸ್ಟಾರ್‌ಗಳು';
+  }
+
+  @override
+  String get cityAnythingToAdd => 'ಸೇರಿಸಲು ಏನಾದರೂ ಇದೆಯೇ? (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get citySendRating => 'ರೇಟಿಂಗ್ ಕಳುಹಿಸಿ';
+
+  @override
+  String get cityPlanAnotherTrip => 'ಇನ್ನೊಂದು ಟ್ರಿಪ್ ಯೋಜಿಸಿ';
+
+  @override
+  String get cityEndedExpired =>
+      'ಹೊರಡುವ ಸಮಯಕ್ಕೆ ಮೊದಲು ಯಾವುದೇ ಚಾಲಕರು ಈ ಟ್ರಿಪ್ ತೆಗೆದುಕೊಳ್ಳಲಿಲ್ಲ.';
+
+  @override
+  String get cityEndedRefunded =>
+      'ರದ್ದಾಗಿದೆ. ಆ್ಯಪ್‌ನಲ್ಲಿ ಹಿಡಿದಿಟ್ಟ ದರವನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗಿದೆ.';
+
+  @override
+  String cityEndedRefundedLessFee(String fee) {
+    return 'ರದ್ದಾಗಿದೆ. $fee ರದ್ದತಿ ಶುಲ್ಕ ಕಳೆದು, ಹಿಡಿದಿಟ್ಟ ದರವನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗಿದೆ.';
+  }
+
+  @override
+  String cityEndedFeeOwed(String fee) {
+    return '$fee ರದ್ದತಿ ಶುಲ್ಕ ಬಾಕಿ ಇದೆ. ಅದನ್ನು ವಾಲೆಟ್‌ನಲ್ಲಿ ಪಾವತಿಸಿ.';
+  }
+
+  @override
+  String cityEndedFeePaid(String fee) {
+    return '$fee ರದ್ದತಿ ಶುಲ್ಕವನ್ನು ನಿಮ್ಮ GET wallet ನಿಂದ ಪಾವತಿಸಲಾಗಿದೆ.';
+  }
+
+  @override
+  String get cityEndedByGetRide => 'GET.ride ರದ್ದುಮಾಡಿದೆ. ಶುಲ್ಕವಿಲ್ಲ.';
+
+  @override
+  String get cityEndedNoFee => 'ರದ್ದಾಗಿದೆ. ಶುಲ್ಕವಿಲ್ಲ.';
+
+  @override
+  String get cityFindAnotherTrip => 'ಇನ್ನೊಂದು ಟ್ರಿಪ್ ಹುಡುಕಿ';
+
+  @override
+  String get cityPlanTripAgain => 'ಟ್ರಿಪ್ ಅನ್ನು ಮತ್ತೆ ಯೋಜಿಸಿ';
+
+  @override
+  String get cityFromCity => 'ಹೊರಡುವ ನಗರ';
+
+  @override
+  String get cityToCityLabel => 'ತಲುಪುವ ನಗರ';
+
+  @override
+  String cityRouteFromTo(String from, String to) {
+    return '$from ನಿಂದ $to';
+  }
+
+  @override
+  String get cityPick => 'ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String get cityBookASeat => 'ಸೀಟ್ ಬುಕ್ ಮಾಡಿ';
+
+  @override
+  String get cityWholeCar => 'ಇಡೀ ಕಾರು';
+
+  @override
+  String get cityDayAnyNext14 =>
+      'ದಿನ (ಖಾಲಿ ಬಿಟ್ಟರೆ ಮುಂದಿನ 14 ದಿನಗಳಲ್ಲಿ ಯಾವುದಾದರೂ)';
+
+  @override
+  String get citySeats => 'ಸೀಟುಗಳು';
+
+  @override
+  String get cityFewerSeats => 'ಕಡಿಮೆ ಸೀಟುಗಳು';
+
+  @override
+  String get cityMoreSeats => 'ಹೆಚ್ಚು ಸೀಟುಗಳು';
+
+  @override
+  String get cityFindTrips => 'ಟ್ರಿಪ್‌ಗಳನ್ನು ಹುಡುಕಿ';
+
+  @override
+  String citySeatCountOne(String count) {
+    return '$count ಸೀಟ್';
+  }
+
+  @override
+  String citySeatCountMany(String count) {
+    return '$count ಸೀಟುಗಳು';
+  }
+
+  @override
+  String get cityNoTripsFound => 'ಯಾವುದೇ ಟ್ರಿಪ್ ಸಿಗಲಿಲ್ಲ';
+
+  @override
+  String get cityTryAnotherDay =>
+      'ಬೇರೆ ದಿನ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಇಡೀ ಕಾರನ್ನು ಬುಕ್ ಮಾಡಿ.';
+
+  @override
+  String get cityWomenOnlyVerify =>
+      'ಮಹಿಳೆಯರಿಗೆ ಮಾತ್ರ: ಬುಕ್ ಮಾಡಲು ನಿಮ್ಮ ID ಅನ್ನು ಮಹಿಳೆ ಎಂದು ದೃಢೀಕರಿಸಿ.';
+
+  @override
+  String get cityYourPickupAddress => 'ನಿಮ್ಮ ಪಿಕಪ್ ವಿಳಾಸ';
+
+  @override
+  String get cityProblemWomenOnly => 'ಈ ಟ್ರಿಪ್ ಮಹಿಳೆಯರಿಗೆ ಮಾತ್ರ.';
+
+  @override
+  String get cityProblemRecipient =>
+      'ಸ್ವೀಕರಿಸುವವರ ಹೆಸರು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆ ನೀಡಿ.';
+
+  @override
+  String get cityProblemSeats => 'ಸಾಕಷ್ಟು ಸೀಟುಗಳು ಉಳಿದಿಲ್ಲ.';
+
+  @override
+  String get cityProblemPickAddress => 'ನಿಮ್ಮ ಪಿಕಪ್ ವಿಳಾಸವನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String get cityProblemTooFar =>
+      'ನಿಮ್ಮ ವಿಳಾಸ ಮಾರ್ಗದಿಂದ ತುಂಬಾ ದೂರವಿದೆ. ಭೇಟಿಯ ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String get cityProblemPickPay => 'ಹೇಗೆ ಪಾವತಿಸಬೇಕು ಎಂದು ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String get cityProblemPickWay => 'ಪಾವತಿ ವಿಧಾನವನ್ನು ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String citySeatBooked(String driver) {
+    return 'ಬುಕ್ ಆಗಿದೆ. $driver ನಿಮ್ಮನ್ನು ಟ್ರಿಪ್‌ನಲ್ಲಿ ನೋಡುತ್ತಾರೆ; ಜ್ಞಾಪನೆಗಳು ನಿಮ್ಮ ಸೆಟ್ಟಿಂಗ್‌ಗಳಂತೆ ಬರುತ್ತವೆ.';
+  }
+
+  @override
+  String citySeatRequestSent(String driver) {
+    return 'ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. $driver ಶೀಘ್ರದಲ್ಲೇ ಉತ್ತರಿಸುತ್ತಾರೆ; ಅಲ್ಲಿಯವರೆಗೆ ನೀವು ಚಾಟ್ ಮಾಡಬಹುದು.';
+  }
+
+  @override
+  String get cityFamilyHost => 'ಕುಟುಂಬದ ಹೋಸ್ಟ್';
+
+  @override
+  String cityOwnerGetWallet(String owner) {
+    return '$owner GET wallet';
+  }
+
+  @override
+  String get cityYourCoins => 'ನಿಮ್ಮ ಕಾಯಿನ್‌ಗಳು';
+
+  @override
+  String get cityYourGetWallet => 'ನಿಮ್ಮ GET wallet';
+
+  @override
+  String get citySendAParcel => 'ಪಾರ್ಸೆಲ್ ಕಳುಹಿಸಿ';
+
+  @override
+  String citySeatsLeftOf(String left, String total) {
+    return '$total ರಲ್ಲಿ $left ಸೀಟುಗಳು ಉಳಿದಿವೆ';
+  }
+
+  @override
+  String get citySuitcaseEach => 'ಪ್ರತಿಯೊಬ್ಬರಿಗೆ 1 ಸೂಟ್‌ಕೇಸ್';
+
+  @override
+  String get citySmallBagsOnly => 'ಚಿಕ್ಕ ಬ್ಯಾಗ್‌ಗಳು ಮಾತ್ರ';
+
+  @override
+  String get cityWomenOnly => 'ಮಹಿಳೆಯರಿಗೆ ಮಾತ್ರ';
+
+  @override
+  String get cityASeat => 'ಒಂದು ಸೀಟ್';
+
+  @override
+  String get cityAParcel => 'ಒಂದು ಪಾರ್ಸೆಲ್';
+
+  @override
+  String cityParcelUpTo(String size, String price) {
+    return '$size ಗಾತ್ರದವರೆಗಿನ ಪಾರ್ಸೆಲ್, $price';
+  }
+
+  @override
+  String get citySizeSmall => 'ಸಣ್ಣ';
+
+  @override
+  String get cityWhoCollects => 'ಯಾರು ಪಡೆಯುತ್ತಾರೆ';
+
+  @override
+  String get cityTheirPhone => 'ಅವರ ಫೋನ್ ಸಂಖ್ಯೆ';
+
+  @override
+  String get cityWhatsInIt => 'ಒಳಗೆ ಏನಿದೆ (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get cityWhoRides => 'ಯಾರು ಪ್ರಯಾಣಿಸುತ್ತಾರೆ';
+
+  @override
+  String get cityMe => 'ನಾನು';
+
+  @override
+  String get cityYou => 'ನೀವು';
+
+  @override
+  String cityPassengerN(String n) {
+    return 'ಪ್ರಯಾಣಿಕ $n';
+  }
+
+  @override
+  String get cityWhereToHandOver => 'ಎಲ್ಲಿ ಹಸ್ತಾಂತರಿಸಬೇಕು';
+
+  @override
+  String get cityWhereToMeet => 'ಎಲ್ಲಿ ಭೇಟಿಯಾಗಬೇಕು';
+
+  @override
+  String cityMeetingPointAt(String time) {
+    return 'ಭೇಟಿಯ ಸ್ಥಳ · $time';
+  }
+
+  @override
+  String get cityMyAddress => 'ನನ್ನ ವಿಳಾಸ';
+
+  @override
+  String cityMyAddressName(String name) {
+    return 'ನನ್ನ ವಿಳಾಸ: $name';
+  }
+
+  @override
+  String cityDoorPickupWithin(String km, String price) {
+    return 'ಮಾರ್ಗದಿಂದ $km ಕಿಮೀ ಒಳಗೆ ಬಾಗಿಲಿನಿಂದ ಪಿಕಪ್, ಪ್ರತಿ ಕಿಮೀಗೆ + $price';
+  }
+
+  @override
+  String cityTooFar(String km, String max) {
+    return 'ತುಂಬಾ ದೂರ: ಮಾರ್ಗದಿಂದ $km ಕಿಮೀ ($max ಕಿಮೀ ವರೆಗೆ ಮಾತ್ರ)';
+  }
+
+  @override
+  String get citySeeCoriders =>
+      'ಬುಕ್ ಆದ ನಂತರ ಇನ್ನೂ ಯಾರು ಪ್ರಯಾಣಿಸುತ್ತಾರೆ ಎಂದು ನೀವು ನೋಡುತ್ತೀರಿ.';
+
+  @override
+  String cityPaidNowFrom(String from) {
+    return 'ಈಗ $from ನಿಂದ ಪಾವತಿಸಲಾಗಿದೆ.';
+  }
+
+  @override
+  String cityPaidNowFromOwed(String from, String owed) {
+    return 'ಈಗ $from ನಿಂದ ಪಾವತಿಸಲಾಗಿದೆ, $owed ಬಾಕಿಯೊಂದಿಗೆ.';
+  }
+
+  @override
+  String cityPaidNowFromBack(String from) {
+    return 'ಈಗ $from ನಿಂದ ಪಾವತಿಸಲಾಗಿದೆ; ಚಾಲಕರು ನಿರಾಕರಿಸಿದರೆ ಪೂರ್ತಿ ಹಿಂತಿರುಗುತ್ತದೆ.';
+  }
+
+  @override
+  String cityPaidNowFromOwedBack(String from, String owed) {
+    return 'ಈಗ $from ನಿಂದ ಪಾವತಿಸಲಾಗಿದೆ, $owed ಬಾಕಿಯೊಂದಿಗೆ; ಚಾಲಕರು ನಿರಾಕರಿಸಿದರೆ ಪೂರ್ತಿ ಹಿಂತಿರುಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get cityPaidAfterTrip => 'ಟ್ರಿಪ್ ನಂತರ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get cityTotal => 'ಒಟ್ಟು';
+
+  @override
+  String cityRiding(String names) {
+    return 'ಪ್ರಯಾಣಿಸುವವರು: $names';
+  }
+
+  @override
+  String get cityRidingWithYou => 'ನಿಮ್ಮೊಂದಿಗೆ ಪ್ರಯಾಣಿಸುವವರು';
+
+  @override
+  String get cityWaitingForDriver => 'ಚಾಲಕರಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ';
+
+  @override
+  String get cityDriverApproves =>
+      'ಚಾಲಕರು ಪ್ರತಿ ಪ್ರಯಾಣಿಕರನ್ನು ಅನುಮೋದಿಸುತ್ತಾರೆ.';
+
+  @override
+  String cityDriverAnswersBy(String time) {
+    return 'ಚಾಲಕರು $time ರೊಳಗೆ ಉತ್ತರಿಸುತ್ತಾರೆ; ಇಲ್ಲದಿದ್ದರೆ ವಿನಂತಿ ರದ್ದಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String cityDriverAnswersByHeld(String time) {
+    return 'ಚಾಲಕರು $time ರೊಳಗೆ ಉತ್ತರಿಸುತ್ತಾರೆ; ಇಲ್ಲದಿದ್ದರೆ ವಿನಂತಿ ರದ್ದಾಗಿ ಹಿಡಿದಿಟ್ಟ ದರ ಹಿಂತಿರುಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get cityHeadWhere => 'ನೀವು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತಿದ್ದೀರಿ?';
+
+  @override
+  String get cityHeadWhen => 'ನೀವು ಯಾವಾಗ ಹೊರಡುತ್ತೀರಿ?';
+
+  @override
+  String get cityHeadCar => 'ಯಾವ ಕಾರು?';
+
+  @override
+  String get cityHeadFare => 'ನಿಮ್ಮ ದರ';
+
+  @override
+  String get cityHeadCheck => 'ನಿಮ್ಮ ಟ್ರಿಪ್ ಪರಿಶೀಲಿಸಿ';
+
+  @override
+  String get cityPickupAddress => 'ಪಿಕಪ್ ವಿಳಾಸ';
+
+  @override
+  String get cityDropAddress => 'ಡ್ರಾಪ್ ವಿಳಾಸ';
+
+  @override
+  String get cityTimeToLeave => 'ಹೊರಡುವ ಸಮಯ';
+
+  @override
+  String get cityClose => 'ಮುಚ್ಚಿ';
+
+  @override
+  String cityStepOf5(String step) {
+    return '5 ರಲ್ಲಿ $stepನೇ ಹಂತ';
+  }
+
+  @override
+  String get cityBack => 'ಹಿಂದೆ';
+
+  @override
+  String get cityNext => 'ಮುಂದೆ';
+
+  @override
+  String get cityFindADriver => 'ಚಾಲಕರನ್ನು ಹುಡುಕಿ';
+
+  @override
+  String get citySwap => 'ಅದಲುಬದಲು';
+
+  @override
+  String get cityNoRoad =>
+      'ಈ ವಿಳಾಸಗಳ ನಡುವಿನ ರಸ್ತೆಯನ್ನು ಕಂಡುಹಿಡಿಯಲು ಆಗಲಿಲ್ಲ. ಅವುಗಳನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String get cityPickADay => 'ದಿನವನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String get cityAndATime => 'ಮತ್ತು ಹೊರಡುವ ಸಮಯ';
+
+  @override
+  String get cityDate => 'ದಿನಾಂಕ';
+
+  @override
+  String get cityTime => 'ಸಮಯ';
+
+  @override
+  String get cityFlexible30 => 'ಹೊಂದಿಕೊಳ್ಳುವ ± 30 ನಿಮಿಷ';
+
+  @override
+  String get cityMoreDrivers => 'ಹೆಚ್ಚು ಚಾಲಕರು ಇದನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದು';
+
+  @override
+  String cityBookAheadDay(String days) {
+    return 'ಈ ಮಾರ್ಗದಲ್ಲಿ $days ದಿನ ಮುಂಚಿತವಾಗಿ ಬುಕ್ ಮಾಡಬಹುದು.';
+  }
+
+  @override
+  String cityBookAheadDays(String days) {
+    return 'ಈ ಮಾರ್ಗದಲ್ಲಿ $days ದಿನಗಳವರೆಗೆ ಮುಂಚಿತವಾಗಿ ಬುಕ್ ಮಾಡಬಹುದು.';
+  }
+
+  @override
+  String get cityOnlyYourGroup => 'ನಿಮ್ಮ ಗುಂಪು ಮಾತ್ರ, ನೇರವಾಗಿ ವಿಳಾಸಕ್ಕೆ';
+
+  @override
+  String get cityShareSeat => 'ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಪ್ರತಿ ಸೀಟಿಗೆ ಪಾವತಿಸಿ';
+
+  @override
+  String get citySeatOnPosted =>
+      'ಚಾಲಕರು ಪೋಸ್ಟ್ ಮಾಡಿದ ಟ್ರಿಪ್‌ನಲ್ಲಿ ಸೀಟ್ ಬುಕ್ ಮಾಡಿ';
+
+  @override
+  String get cityPassengers => 'ಪ್ರಯಾಣಿಕರು';
+
+  @override
+  String get cityFewerPassengers => 'ಕಡಿಮೆ ಪ್ರಯಾಣಿಕರು';
+
+  @override
+  String get cityMorePassengers => 'ಹೆಚ್ಚು ಪ್ರಯಾಣಿಕರು';
+
+  @override
+  String get cityLuggage => 'ಲಗೇಜ್';
+
+  @override
+  String get cityFareWholeCar => 'ನಿಮ್ಮ ದರ, ಇಡೀ ಕಾರು';
+
+  @override
+  String get cityFewDriversLow =>
+      'ವ್ಯಾಪ್ತಿಯ ಕನಿಷ್ಠ ದರದಲ್ಲಿ ಕೆಲವೇ ಚಾಲಕರು ಈ ಮಾರ್ಗ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ. ನೀವು ಹೆಚ್ಚು ಕಾಯಬೇಕಾಗಬಹುದು.';
+
+  @override
+  String get cityFixedFare =>
+      'ಈ ಮಾರ್ಗದ ಪ್ರತಿಯೊಬ್ಬ ಚಾಲಕರೂ ನಿಗದಿತ ದರವನ್ನು ಒಪ್ಪುತ್ತಾರೆ.';
+
+  @override
+  String cityRoundedTo(String amount) {
+    return 'ಆರಂಭಕ್ಕೆ $amount ಗೆ ಪೂರ್ಣಾಂಕಗೊಳಿಸಲಾಗಿದೆ. ಚಾಲಕರು ಬೇರೆ ಬೆಲೆ ನೀಡಬಹುದು; ನೀವು ಆಯ್ಕೆಮಾಡಿ.';
+  }
+
+  @override
+  String get cityYourFare => 'ನಿಮ್ಮ ದರ';
+
+  @override
+  String citySuggested(String suggested, String card, String addOn) {
+    return 'ಸೂಚಿತ $suggested: ದರ ಕಾರ್ಡ್ $card + ನಗರದಿಂದ ನಗರಕ್ಕೆ $addOn';
+  }
+
+  @override
+  String get cityPay => 'ಪಾವತಿ';
+
+  @override
+  String get cityHere => 'ಇಲ್ಲಿ';
+
+  @override
+  String cityNotAvailableFrom(String place) {
+    return 'ನಗರದಿಂದ ನಗರಕ್ಕೆ ಸೇವೆ $place ನಿಂದ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.';
+  }
+
+  @override
+  String get cityWhereFrom => 'ಎಲ್ಲಿಂದ? ನಿಖರ ವಿಳಾಸವನ್ನು ಟೈಪ್ ಮಾಡಿ';
+
+  @override
+  String get cityWhereTo => 'ಎಲ್ಲಿಗೆ? ನಿಖರ ವಿಳಾಸವನ್ನು ಟೈಪ್ ಮಾಡಿ';
+
+  @override
+  String get cityPickOnMap => 'ನಕ್ಷೆಯಲ್ಲಿ ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String get cityChooseAnotherPickup => 'ಬೇರೆ ಪಿಕಪ್ ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String get cityPaidThanks => 'ಪಾವತಿಸಲಾಗಿದೆ. ಧನ್ಯವಾದಗಳು.';
+
+  @override
+  String cityBookedHeldCoins(String amount) {
+    return 'ಬುಕ್ ಆಗಿದೆ. ಟ್ರಿಪ್ ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೆ ಕಾಯಿನ್‌ಗಳಲ್ಲಿ $amount ಹಿಡಿದಿಡಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String cityBookedHeldWallet(String amount) {
+    return 'ಬುಕ್ ಆಗಿದೆ. ಟ್ರಿಪ್ ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೆ ನಿಮ್ಮ GET wallet ನಿಂದ $amount ಹಿಡಿದಿಡಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get cityYourDriverLower => 'ನಿಮ್ಮ ಚಾಲಕರು';
+
+  @override
+  String citySwitchedToCash(String who, String amount) {
+    return 'ನಗದಿಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ: ಕಾರಿನಲ್ಲಿ $who ಅವರಿಗೆ $amount ಪಾವತಿಸಿ.';
+  }
+
+  @override
+  String citySwitchedToCashOwed(String who, String amount, String owed) {
+    return 'ನಗದಿಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ: ಕಾರಿನಲ್ಲಿ $who ಅವರಿಗೆ $amount ಪಾವತಿಸಿ. $owed ಬಾಕಿ ನಿಮ್ಮ ವಾಲೆಟ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.';
+  }
+
+  @override
+  String cityAcceptNamesOffer(String name) {
+    return '$name ಅವರ ಆಫರ್ ಒಪ್ಪಿಕೊಳ್ಳಿ';
+  }
+
+  @override
+  String get cityAcceptThisOffer => 'ಈ ಆಫರ್ ಒಪ್ಪಿಕೊಳ್ಳಿ';
+
+  @override
+  String cityPayAfterSub(String route) {
+    return 'ಟ್ರಿಪ್ ಪೂರ್ಣಗೊಂಡಿದೆ: $route. ಈ ಪ್ರದೇಶದಲ್ಲಿ ಟ್ರಿಪ್ ನಂತರ ದರ ಪಾವತಿಸಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String cityHeldSubName(String name) {
+    return 'ದರವನ್ನು ಈಗ ನಿಮ್ಮ ವಾಲೆಟ್‌ನಿಂದ ಹಿಡಿದಿಡಲಾಗಿದೆ. ಟ್ರಿಪ್ ಪೂರ್ಣಗೊಂಡಾಗ $name ಅದನ್ನು ಪಡೆಯುತ್ತಾರೆ; ರದ್ದಾದರೆ ಅದು ನಿಮಗೆ ಹಿಂತಿರುಗುತ್ತದೆ (ರದ್ದತಿ ನಿಯಮ ಅನ್ವಯಿಸುತ್ತದೆ).';
+  }
+
+  @override
+  String get cityHeldSubDriver =>
+      'ದರವನ್ನು ಈಗ ನಿಮ್ಮ ವಾಲೆಟ್‌ನಿಂದ ಹಿಡಿದಿಡಲಾಗಿದೆ. ಟ್ರಿಪ್ ಪೂರ್ಣಗೊಂಡಾಗ ಚಾಲಕರು ಅದನ್ನು ಪಡೆಯುತ್ತಾರೆ; ರದ್ದಾದರೆ ಅದು ನಿಮಗೆ ಹಿಂತಿರುಗುತ್ತದೆ (ರದ್ದತಿ ನಿಯಮ ಅನ್ವಯಿಸುತ್ತದೆ).';
+
+  @override
+  String get cityCouldntLoadBalances =>
+      'ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ.';
+
+  @override
+  String get cityTryAgain => 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ';
+
+  @override
+  String get cityCancelFeeOwed => 'ರದ್ದತಿ ಶುಲ್ಕ ಬಾಕಿ';
+
+  @override
+  String get cityPayInAppUnavailable =>
+      'ಈ ಟ್ರಿಪ್‌ಗೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿ ಲಭ್ಯವಿಲ್ಲ.';
+
+  @override
+  String get citySwitchToCash => 'ಈ ಟ್ರಿಪ್ ಅನ್ನು ನಗದಿಗೆ ಬದಲಾಯಿಸಿ';
+
+  @override
+  String get cityWalletNotEnough =>
+      'ಈ ಟ್ರಿಪ್‌ಗೆ ನಿಮ್ಮ ವಾಲೆಟ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಹಣವಿಲ್ಲ.';
+
+  @override
+  String get cityFewerBags => 'ಕಡಿಮೆ ಬ್ಯಾಗ್‌ಗಳು';
+
+  @override
+  String get cityMoreBags => 'ಹೆಚ್ಚು ಬ್ಯಾಗ್‌ಗಳು';
+
+  @override
+  String citySameClock(String note) {
+    return '$note ನೀವಿಬ್ಬರೂ ಒಂದೇ ಗಡಿಯಾರವನ್ನು ನೋಡುತ್ತೀರಿ.';
+  }
+
+  @override
+  String cityTipTypeAmount(String min, String max) {
+    return '$min ರಿಂದ $max ವರೆಗೆ ಯಾವುದೇ ಮೊತ್ತವನ್ನು ಟೈಪ್ ಮಾಡಿ.';
+  }
+
+  @override
+  String cityTipThanksSent(String amount, String name) {
+    return 'ಧನ್ಯವಾದಗಳು! $name ಅವರಿಗೆ $amount ಕಳುಹಿಸಲಾಗಿದೆ.';
+  }
+
+  @override
+  String cityTipYouTipped(String amount, String method) {
+    return 'ನೀವು $method ಮೂಲಕ $amount ಟಿಪ್ ನೀಡಿದ್ದೀರಿ. ಧನ್ಯವಾದಗಳು!';
+  }
+
+  @override
+  String cityTipLater(String date) {
+    return '$date ವರೆಗೆ ರಸೀದಿಯಿಂದ ಟಿಪ್ ನೀಡಬಹುದು.';
+  }
+
+  @override
+  String cityTipName(String name) {
+    return '$name ಅವರಿಗೆ ಟಿಪ್?';
+  }
+
+  @override
+  String get cityTipOther => 'ಇತರ';
+
+  @override
+  String get cityTipAmount => 'ಮೊತ್ತ';
+
+  @override
+  String cityTipFromTo(String min, String max) {
+    return '$min ರಿಂದ $max ವರೆಗೆ';
+  }
+
+  @override
+  String cityTipFromFamily(String payer) {
+    return 'ಟ್ರಿಪ್‌ನಂತೆಯೇ, $payer ನಿಂದ.';
+  }
+
+  @override
+  String get cityTipEnterAmount => 'ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ';
+
+  @override
+  String cityTipAmountButton(String amount) {
+    return '$amount ಟಿಪ್ ನೀಡಿ';
+  }
+
+  @override
+  String get cityTipNotNow => 'ಈಗ ಬೇಡ';
+
+  @override
+  String get hireHowManyHours => 'ಎಷ್ಟು ಗಂಟೆಗಳು?';
+
+  @override
+  String get hireHowLong => 'ಎಷ್ಟು ಸಮಯ?';
+
+  @override
+  String get hireFewerHours => 'ಕಡಿಮೆ ಗಂಟೆಗಳು';
+
+  @override
+  String get hireMoreHours => 'ಹೆಚ್ಚು ಗಂಟೆಗಳು';
+
+  @override
+  String hireHourlyHireLine(String hours) {
+    return 'ಗಂಟೆಯ ಬಾಡಿಗೆ $hours';
+  }
+
+  @override
+  String get hireTotal => 'ಒಟ್ಟು';
+
+  @override
+  String hireBookPrice(String price) {
+    return 'ಬಾಡಿಗೆಗೆ ಪಡೆಯಿರಿ · $price';
+  }
+
+  @override
+  String hireLaterPrice(String price) {
+    return 'ನಂತರ ಬಾಡಿಗೆಗೆ · $price';
+  }
+
+  @override
+  String get hireSetPickup => 'ಪಿಕಪ್ ಹೊಂದಿಸಿ';
+
+  @override
+  String get hireWhereToOptional => 'ಎಲ್ಲಿಗೆ? (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get hireDriverStaysAddStop =>
+      'ಚಾಲಕರು ನಿಮ್ಮೊಂದಿಗೇ ಇರುತ್ತಾರೆ; ಯಾವಾಗ ಬೇಕಾದರೂ ನಿಲುಗಡೆ ಸೇರಿಸಿ';
+
+  @override
+  String get hireNoDropOff => 'ಡ್ರಾಪ್ ಇಲ್ಲ';
+
+  @override
+  String get hireSetPickupForPrices => 'ಬೆಲೆಗಳನ್ನು ನೋಡಲು ಪಿಕಪ್ ಹೊಂದಿಸಿ.';
+
+  @override
+  String get hireNoVehicleHourly =>
+      'ಇಲ್ಲಿ ಇನ್ನೂ ಗಂಟೆಯ ಆಧಾರದಲ್ಲಿ ಬಾಡಿಗೆಗೆ ಯಾವುದೇ ವಾಹನವಿಲ್ಲ.';
+
+  @override
+  String hirePaymentMethodChange(String method) {
+    return 'ಪಾವತಿ ವಿಧಾನ: $method. ಬದಲಿಸಿ';
+  }
+
+  @override
+  String get hireCashNote =>
+      'ಗಂಟೆಯ ಬಾಡಿಗೆಯನ್ನು ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿಸಲಾಗುತ್ತದೆ. GET.wallet ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String hireHoldNote(String amount) {
+    return 'ಬಾಡಿಗೆ ಮುಗಿಯುವವರೆಗೆ ನಿಮ್ಮ GET.wallet ನಲ್ಲಿ $amount ಹಿಡಿದಿಡಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String hireOvertimeRate(String rate, String minutes) {
+    return 'ಹೆಚ್ಚುವರಿ ಸಮಯ ಗಂಟೆಗೆ $rate, ಪ್ರತಿ $minutes ನಿಮಿಷಕ್ಕೆ ವಿಧಿಸಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String hireDurationMore(String duration) {
+    return 'ಇನ್ನೂ $duration';
+  }
+
+  @override
+  String get hireDriverAsksMoreTime => 'ನಿಮ್ಮ ಚಾಲಕರು ಹೆಚ್ಚು ಸಮಯ ಕೇಳುತ್ತಿದ್ದಾರೆ';
+
+  @override
+  String hireExtensionFor(String duration, String amount) {
+    return '$amount ಗೆ ಇನ್ನೂ $duration. ಬಾಡಿಗೆ ಮುಗಿದಾಗ ಇದನ್ನು ಬೆಲೆಗೆ ಸೇರಿಸಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get hireDecline => 'ನಿರಾಕರಿಸಿ';
+
+  @override
+  String get hireApprove => 'ಅನುಮೋದಿಸಿ';
+
+  @override
+  String get hireExtendTheHire => 'ಬಾಡಿಗೆ ವಿಸ್ತರಿಸಿ';
+
+  @override
+  String get hireExtendTheHireQuestion => 'ಬಾಡಿಗೆ ವಿಸ್ತರಿಸಬೇಕೇ?';
+
+  @override
+  String get hireCancel => 'ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get hireExtend => 'ವಿಸ್ತರಿಸಿ';
+
+  @override
+  String hireLonger(String duration) {
+    return 'ಬಾಡಿಗೆ $duration ಹೆಚ್ಚಾಗಿದೆ.';
+  }
+
+  @override
+  String get hireEndNowQuestion => 'ಬಾಡಿಗೆಯನ್ನು ಈಗ ಕೊನೆಗೊಳಿಸಬೇಕೇ?';
+
+  @override
+  String get hireEndingEarlyPaysDay =>
+      'ಬೇಗ ಕೊನೆಗೊಳಿಸಿದರೂ ಆ ದಿನದ ಪಾವತಿ ಇರುತ್ತದೆ.';
+
+  @override
+  String hireEndBody(String earlyEnd, String km) {
+    return '$earlyEnd ನೀವು ಅನುಮೋದಿಸಿದ ಹೆಚ್ಚುವರಿ ಸಮಯ ಮತ್ತು ಸೇರಿರುವ $km ಕಿಮೀ ಮೀರಿದ ಕಿಮೀಗಳನ್ನು ಸೇರಿಸಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get hireKeepGoing => 'ಮುಂದುವರಿಸಿ';
+
+  @override
+  String get hireEndHire => 'ಬಾಡಿಗೆ ಕೊನೆಗೊಳಿಸಿ';
+
+  @override
+  String hireTimeUsed(String time) {
+    return 'ಬಳಸಿದ ಸಮಯ: $time';
+  }
+
+  @override
+  String hireEndsAt(String time) {
+    return '$time ಕ್ಕೆ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ';
+  }
+
+  @override
+  String hireClockStarts(String duration) {
+    return 'ನಿಮ್ಮ ಟ್ರಿಪ್ ಆರಂಭವಾದಾಗ ಸಮಯ ಎಣಿಕೆ ಆರಂಭವಾಗುತ್ತದೆ. $duration ಬುಕ್ ಮಾಡಲಾಗಿದೆ.';
+  }
+
+  @override
+  String hireKmOfIncluded(String used, String included) {
+    return 'ಸೇರಿರುವ $included ಕಿಮೀ ನಲ್ಲಿ $used ಕಿಮೀ';
+  }
+
+  @override
+  String hireDriverAskedMore(String duration) {
+    return 'ನಿಮ್ಮ ಚಾಲಕರು ಇನ್ನೂ $duration ಕೇಳಿದ್ದಾರೆ.';
+  }
+
+  @override
+  String hireWaitingAnswer(String duration) {
+    return 'ಇನ್ನೂ $duration ಕುರಿತು ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ.';
+  }
+
+  @override
+  String get hireAnswerDriver => 'ನಿಮ್ಮ ಚಾಲಕರಿಗೆ ಉತ್ತರಿಸಿ';
+
+  @override
+  String get hireEachDayStarts => 'ಪ್ರತಿ ದಿನ ಈ ಸಮಯಕ್ಕೆ ಆರಂಭವಾಗುತ್ತದೆ.';
+
+  @override
+  String get hireHowManyHoursADay => 'ದಿನಕ್ಕೆ ಎಷ್ಟು ಗಂಟೆಗಳು?';
+
+  @override
+  String get hireLess => 'ಕಡಿಮೆ';
+
+  @override
+  String get hireMore => 'ಹೆಚ್ಚು';
+
+  @override
+  String get hireRemoveStop => 'ಈ ನಿಲುಗಡೆ ತೆಗೆದುಹಾಕಿ';
+
+  @override
+  String get hireDriverStaysAllDay => 'ಚಾಲಕರು ದಿನವಿಡೀ ನಿಮ್ಮೊಂದಿಗೇ ಇರುತ್ತಾರೆ';
+
+  @override
+  String get hireAddStopToPlan => 'ಯೋಜನೆಗೆ ನಿಲುಗಡೆ ಸೇರಿಸಿ';
+
+  @override
+  String get hireFirstDay => 'ಮೊದಲ ದಿನ';
+
+  @override
+  String hireBookLeadHours(String hours) {
+    return 'ಕನಿಷ್ಠ $hours ಗಂಟೆಗಳ ಮುಂಚಿತವಾಗಿ ಬುಕ್ ಮಾಡಿ.';
+  }
+
+  @override
+  String hireBookAheadDays(String days) {
+    return '$days ದಿನಗಳವರೆಗೆ ಮುಂಚಿತವಾಗಿ ಬುಕ್ ಮಾಡಬಹುದು.';
+  }
+
+  @override
+  String hireStartsAtEachDay(String time) {
+    return 'ಪ್ರತಿ ದಿನ $time ಕ್ಕೆ ಆರಂಭ';
+  }
+
+  @override
+  String get hireStartTime => 'ಆರಂಭದ ಸಮಯ';
+
+  @override
+  String hireHowManyPeriods(String period) {
+    return 'ಎಷ್ಟು $period?';
+  }
+
+  @override
+  String get hireWorkingDays => 'ಕೆಲಸದ ದಿನಗಳು';
+
+  @override
+  String get hireHowManyDays => 'ಎಷ್ಟು ದಿನಗಳು?';
+
+  @override
+  String get hireOneDay => '1 ದಿನ';
+
+  @override
+  String hireNDays(String count) {
+    return '$count ದಿನಗಳು';
+  }
+
+  @override
+  String get hireHoursADay => 'ದಿನಕ್ಕೆ ಗಂಟೆಗಳು';
+
+  @override
+  String get hireSameDriverEveryDay => 'ಪ್ರತಿದಿನ ಅದೇ ಚಾಲಕರು';
+
+  @override
+  String get hireSameDriverFallback =>
+      'ಒಬ್ಬರೇ ಚಾಲಕರು ಎಲ್ಲಾ ದಿನಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಾಗದಿದ್ದರೆ, ಪ್ರತಿ ದಿನಕ್ಕೂ ಒಬ್ಬ ಚಾಲಕರನ್ನು ಹುಡುಕುತ್ತೇವೆ.';
+
+  @override
+  String get hireDriverEachDay =>
+      'ಪ್ರತಿ ದಿನಕ್ಕೂ ಒಬ್ಬ ಚಾಲಕರನ್ನು ಹುಡುಕಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get hireOvernightTrip => 'ರಾತ್ರಿ ತಂಗುವ ಟ್ರಿಪ್';
+
+  @override
+  String get hireOvernightAway => 'ದಿನಗಳ ನಡುವೆ ಚಾಲಕರು ಮನೆಯಿಂದ ದೂರ ತಂಗುತ್ತಾರೆ.';
+
+  @override
+  String hireOvernightAwayRate(String amount) {
+    return 'ಚಾಲಕರು ಮನೆಯಿಂದ ದೂರ ತಂಗುತ್ತಾರೆ: ಪ್ರತಿ ರಾತ್ರಿಗೆ $amount.';
+  }
+
+  @override
+  String get hireNoVehicleDaily =>
+      'ಇಲ್ಲಿ ಇನ್ನೂ ದಿನದ ಆಧಾರದಲ್ಲಿ ಬಾಡಿಗೆಗೆ ಯಾವುದೇ ವಾಹನವಿಲ್ಲ.';
+
+  @override
+  String hirePeriodSummary(String days, String km, String period) {
+    return '$days ಕೆಲಸದ ದಿನಗಳು · ಪ್ರತಿ $periodಗೆ $km ಕಿಮೀ ಸೇರಿದೆ';
+  }
+
+  @override
+  String hireHolidaysOff(String count) {
+    return '$count ಸಾರ್ವಜನಿಕ ರಜೆ ಹೊರತು';
+  }
+
+  @override
+  String hireChargedToBusiness(String account) {
+    return 'ಪ್ರತಿ ದಿನ ಮುಗಿದಂತೆ $account ಗೆ, ಅದರ ಮಾಸಿಕ ಇನ್‌ವಾಯ್ಸ್‌ನಲ್ಲಿ ವಿಧಿಸಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get hireNoBusiness =>
+      'ಈ ಬಾಡಿಗೆಯನ್ನು ವ್ಯಾಪಾರ ಖಾತೆಗೆ ವಿಧಿಸಲಾಗುವುದಿಲ್ಲ. GET.wallet ಆಯ್ಕೆಮಾಡಿ.';
+
+  @override
+  String get hireReview => 'ಪರಿಶೀಲಿಸಿ';
+
+  @override
+  String hireReviewPrice(String price) {
+    return 'ಪರಿಶೀಲಿಸಿ · $price';
+  }
+
+  @override
+  String hirePerDayLine(String price, String km) {
+    return 'ದಿನಕ್ಕೆ $price · ದಿನಕ್ಕೆ $km ಕಿಮೀ';
+  }
+
+  @override
+  String hirePerWeekLine(String price, String km) {
+    return 'ವಾರಕ್ಕೆ $price · $km ಕಿಮೀ ಸೇರಿದೆ';
+  }
+
+  @override
+  String hirePerMonthLine(String price, String km) {
+    return 'ತಿಂಗಳಿಗೆ $price · $km ಕಿಮೀ ಸೇರಿದೆ';
+  }
+
+  @override
+  String hireReviewYour(String title) {
+    return 'ನಿಮ್ಮ $title ಪರಿಶೀಲಿಸಿ';
+  }
+
+  @override
+  String hireFirstLastDay(String first, String last) {
+    return 'ಮೊದಲ ದಿನ $first, ಕೊನೆಯ ದಿನ $last';
+  }
+
+  @override
+  String get hireSameDriverEveryDayNote => 'ಪ್ರತಿದಿನ ಅದೇ ಚಾಲಕರು.';
+
+  @override
+  String hireReviewPeriodsBase(String periods, String days) {
+    return '$periods, $days ಕೆಲಸದ ದಿನಗಳು';
+  }
+
+  @override
+  String hireDaysTimes(String days, String price) {
+    return '$days × $price';
+  }
+
+  @override
+  String hireMealAllowance(String days) {
+    return 'ಚಾಲಕರ ಊಟದ ಭತ್ಯೆ × $days';
+  }
+
+  @override
+  String hireOvernightAllowance(String nights) {
+    return 'ರಾತ್ರಿ ತಂಗುವ ಭತ್ಯೆ × $nights';
+  }
+
+  @override
+  String get hirePaidNow => 'ಈಗ ಪಾವತಿಸಿದ್ದು';
+
+  @override
+  String hireDepositNow(String percent) {
+    return 'ಈಗ ಮುಂಗಡ ($percent%)';
+  }
+
+  @override
+  String get hireOnDay1 => '1ನೇ ದಿನದಂದು';
+
+  @override
+  String get hireChargedBusinessEachDay =>
+      'ಪ್ರತಿ ದಿನ ಮುಗಿದಂತೆ ವ್ಯಾಪಾರ ಖಾತೆಗೆ ವಿಧಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String hireFreeCancelUntil(String date, String time, String lateCancel) {
+    return '$date, $time ವರೆಗೆ ಉಚಿತ ರದ್ದತಿ. $lateCancel';
+  }
+
+  @override
+  String hireNoticeDays(String days) {
+    return 'ಆರಂಭವಾದ ನಂತರ ರದ್ದುಮಾಡಿದರೆ, ಮುಂದಿನ $days ದಿನಗಳು ಉಳಿಯುತ್ತವೆ.';
+  }
+
+  @override
+  String hireKmADay(String km) {
+    return 'ದಿನಕ್ಕೆ $km ಕಿಮೀ';
+  }
+
+  @override
+  String hireKmAPeriod(String km, String period) {
+    return 'ಪ್ರತಿ $periodಗೆ $km ಕಿಮೀ';
+  }
+
+  @override
+  String hireRatesLine(String km, String overtime, String extraKm) {
+    return '$km ಸೇರಿದೆ. ಹೆಚ್ಚುವರಿ ಸಮಯ $overtime / ಗಂಟೆ, ಹೆಚ್ಚುವರಿ ಕಿಮೀ $extraKm / ಕಿಮೀ, ಇಂಧನ ಸೇರಿದೆ. ಟೋಲ್ ಮತ್ತು ಪಾರ್ಕಿಂಗ್ ಘೋಷಿಸಿದಂತೆ ಸೇರಿಸಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String hireRatesLineSettled(
+    String km,
+    String period,
+    String overtime,
+    String extraKm,
+  ) {
+    return '$km ಸೇರಿದೆ, ಹೆಚ್ಚುವರಿ ಕಿಮೀ ಪ್ರತಿ $period ಕೊನೆಯಲ್ಲಿ ಇತ್ಯರ್ಥ. ಹೆಚ್ಚುವರಿ ಸಮಯ $overtime / ಗಂಟೆ, ಹೆಚ್ಚುವರಿ ಕಿಮೀ $extraKm / ಕಿಮೀ, ಇಂಧನ ಸೇರಿದೆ. ಟೋಲ್ ಮತ್ತು ಪಾರ್ಕಿಂಗ್ ಘೋಷಿಸಿದಂತೆ ಸೇರಿಸಲಾಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get hirePayDeposit => 'ಮುಂಗಡ ಪಾವತಿಸಿ';
+
+  @override
+  String get hirePayAllNow => 'ಎಲ್ಲವನ್ನೂ ಈಗ ಪಾವತಿಸಿ';
+
+  @override
+  String get hireBook => 'ಬುಕ್ ಮಾಡಿ';
+
+  @override
+  String hireBookPayNow(String amount) {
+    return 'ಬುಕ್ ಮಾಡಿ · ಈಗ $amount ಪಾವತಿಸಿ';
+  }
+
+  @override
+  String hireCancelYourQuestion(String title) {
+    return 'ನಿಮ್ಮ $title ರದ್ದುಮಾಡಬೇಕೇ?';
+  }
+
+  @override
+  String hireCancelStarted(String refund) {
+    return 'ಮುಂದೆ ಬರುವ ದಿನಗಳು ರದ್ದಾಗುತ್ತವೆ. $refund ನಿಮ್ಮ GET.wallet ಗೆ ಹಿಂತಿರುಗುತ್ತದೆ.';
+  }
+
+  @override
+  String hireCancelFree(String refund) {
+    return 'ಈಗ ರದ್ದುಮಾಡುವುದು ಉಚಿತ. $refund ನಿಮ್ಮ GET.wallet ಗೆ ಹಿಂತಿರುಗುತ್ತದೆ.';
+  }
+
+  @override
+  String hireCancelLate(String fee, String refund) {
+    return 'ತಡವಾಗಿ ರದ್ದುಮಾಡಿದ್ದಕ್ಕೆ $fee ಇರಿಸಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. $refund ನಿಮ್ಮ GET.wallet ಗೆ ಹಿಂತಿರುಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get hireKeepIt => 'ಇರಿಸಿಕೊಳ್ಳಿ';
+
+  @override
+  String get hireCancelTheHire => 'ಬಾಡಿಗೆ ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get hireCancelled => 'ನಿಮ್ಮ ಬಾಡಿಗೆ ರದ್ದಾಗಿದೆ.';
+
+  @override
+  String hireFrom(String address) {
+    return '$address ನಿಂದ';
+  }
+
+  @override
+  String hireAndMoreDays(String count, String date) {
+    return 'ಮತ್ತು ಇನ್ನೂ $count ದಿನಗಳು, $date ವರೆಗೆ';
+  }
+
+  @override
+  String get myRideUnavailable => 'ಲಭ್ಯವಿಲ್ಲ';
+
+  @override
+  String get myRideOnline => 'ಆನ್‌ಲೈನ್';
+
+  @override
+  String myRideAway(String distance) {
+    return '$distance ದೂರ';
+  }
+
+  @override
+  String get myRideOfferToYourDrivers => 'ನಿಮ್ಮ ಚಾಲಕರಿಗೆ ನೀಡಿ';
+
+  @override
+  String get myRideDone => 'ಮುಗಿದಿದೆ';
+
+  @override
+  String get myRidePickerIntro =>
+      'ಅವರು ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಮೊದಲು ನೋಡುತ್ತಾರೆ. ಅವರಲ್ಲಿ ಯಾರೂ ತೆಗೆದುಕೊಳ್ಳದಿದ್ದರೆ, ಹತ್ತಿರದ ಎಲ್ಲಾ ಚಾಲಕರಿಗೆ ತೆರೆಯುತ್ತದೆ.';
+
+  @override
+  String get myRideSelectAll => 'ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String get myRidePickADriver => 'ಚಾಲಕರನ್ನು ಆಯ್ಕೆಮಾಡಿ';
+
+  @override
+  String myRideFartherThanLimit(String limit) {
+    return 'ನಿಮ್ಮ $limit ಮಿತಿಗಿಂತ ದೂರ';
+  }
+
+  @override
+  String myRideToNamesFirst(String names) {
+    return 'ಮೊದಲು $names ಅವರಿಗೆ · ಬದಲಿಸಿ';
+  }
+
+  @override
+  String get myRideOfferFavouritesFirst => 'ಮೊದಲು ನಿಮ್ಮ ನೆಚ್ಚಿನ ಚಾಲಕರಿಗೆ ನೀಡಿ';
+
+  @override
+  String get myRideNoLongerOpen => 'ಈ ವಿನಂತಿ ಇನ್ನು ತೆರೆದಿಲ್ಲ.';
+
+  @override
+  String get myRideNotAvailableYet =>
+      'My Ride ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪರಿಶೀಲಿಸಿ.';
+
+  @override
+  String get myRideAllHaveIt =>
+      'ನಿಮ್ಮ ಲಭ್ಯವಿರುವ ಎಲ್ಲಾ ಚಾಲಕರಿಗೂ ಈ ವಿನಂತಿ ಈಗಾಗಲೇ ಇದೆ.';
+
+  @override
+  String get myRideAddADriver => 'ಚಾಲಕರನ್ನು ಸೇರಿಸಿ';
+
+  @override
+  String get myRideAdd => 'ಸೇರಿಸಿ';
+
+  @override
+  String get myRideCantOffer => 'ಆ ಚಾಲಕರಿಗೆ ಈಗ ಈ ರೈಡ್ ನೀಡಲು ಆಗುವುದಿಲ್ಲ.';
+
+  @override
+  String myRideOfferedToToo(String names) {
+    return '$names ಅವರಿಗೂ ನೀಡಲಾಗಿದೆ.';
+  }
+
+  @override
+  String get myRideYourDriver => 'ನಿಮ್ಮ ಚಾಲಕರು';
+
+  @override
+  String get myRideNowOfferedAll => 'ಈಗ ಹತ್ತಿರದ ಎಲ್ಲಾ ಚಾಲಕರಿಗೆ ನೀಡಲಾಗಿದೆ';
+
+  @override
+  String myRideBookedDirectly(String name) {
+    return '$name ಅವರೊಂದಿಗೆ ನೇರವಾಗಿ ಬುಕ್ ಮಾಡಲಾಗಿದೆ';
+  }
+
+  @override
+  String myRideOnlyNameGets(String name) {
+    return '$name ಅವರಿಗೆ ಮಾತ್ರ ಈ ವಿನಂತಿ ಹೋಗುತ್ತದೆ. ಅವರು ತೆಗೆದುಕೊಳ್ಳಲಾಗದಿದ್ದರೆ, ಹತ್ತಿರದ ಎಲ್ಲಾ ಚಾಲಕರಿಗೆ ನೀಡಿ.';
+  }
+
+  @override
+  String get myRideOfferAllNearby => 'ಹತ್ತಿರದ ಎಲ್ಲರಿಗೂ ನೀಡಿ';
+
+  @override
+  String myRideOfferedToYourDrivers(String names) {
+    return 'ನಿಮ್ಮ ಚಾಲಕರಿಗೆ ನೀಡಲಾಗಿದೆ: $names';
+  }
+
+  @override
+  String myRideOpensIn(String seconds) {
+    return '$secondsಸೆ ನಲ್ಲಿ ಹತ್ತಿರದ ಎಲ್ಲಾ ಚಾಲಕರಿಗೆ ತೆರೆಯುತ್ತದೆ';
+  }
+
+  @override
+  String get myRideSettings => 'My Ride ಸೆಟ್ಟಿಂಗ್‌ಗಳು';
+
+  @override
+  String get myRideAddDriver => 'ಚಾಲಕರನ್ನು ಸೇರಿಸಿ';
+
+  @override
+  String get myRideNotAvailableTitle => 'My Ride ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ';
+
+  @override
+  String get myRideComingSoon =>
+      'ನೆಚ್ಚಿನ ಚಾಲಕರು ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದ್ದಾರೆ. ದಯವಿಟ್ಟು ನಂತರ ಪರಿಶೀಲಿಸಿ.';
+
+  @override
+  String myRideRemoveName(String name) {
+    return '$name ಅವರನ್ನು ತೆಗೆದುಹಾಕಿ';
+  }
+
+  @override
+  String myRideRemoveNameQuestion(String name) {
+    return '$name ಅವರನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?';
+  }
+
+  @override
+  String get myRideRemoveBody =>
+      'ಅವರಿಗೆ ಇನ್ನು ನಿಮ್ಮ My Ride ವಿನಂತಿಗಳು ಬರುವುದಿಲ್ಲ. ಅವರ ಕೋಡ್‌ನಿಂದ ಮತ್ತೆ ಸೇರಿಸಬಹುದು.';
+
+  @override
+  String get myRideCancel => 'ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get myRideRemove => 'ತೆಗೆದುಹಾಕಿ';
+
+  @override
+  String myRideRemoved(String name) {
+    return '$name ಅವರನ್ನು My Ride ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.';
+  }
+
+  @override
+  String myRideCountOfMax(String count, String max) {
+    return '$max ರಲ್ಲಿ $count ನೆಚ್ಚಿನ ಚಾಲಕರು';
+  }
+
+  @override
+  String get myRideIntro =>
+      'My Ride ಆನ್ ಮಾಡಿ ಬುಕ್ ಮಾಡಿದರೆ ನಿಮ್ಮ ವಿನಂತಿ ಮೊದಲು ಈ ಚಾಲಕರಿಗೆ ಹೋಗುತ್ತದೆ. ಸಮಯದೊಳಗೆ ಅವರಲ್ಲಿ ಯಾರೂ ತೆಗೆದುಕೊಳ್ಳದಿದ್ದರೆ, ಹತ್ತಿರದ ಎಲ್ಲಾ ಚಾಲಕರಿಗೆ ತೆರೆಯುತ್ತದೆ.';
+
+  @override
+  String get myRideKeepDrivers => 'ನಿಮಗೆ ಇಷ್ಟವಾದ ಚಾಲಕರನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ';
+
+  @override
+  String get myRideStepAsk => 'ನಿಮ್ಮ ಚಾಲಕರಿಂದ ಅವರ My Ride ಕೋಡ್ ಅಥವಾ QR ಕೇಳಿ.';
+
+  @override
+  String get myRideStepTap =>
+      'ಚಾಲಕರನ್ನು ಸೇರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಕೋಡ್ ನಮೂದಿಸಿ, ಅಥವಾ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.';
+
+  @override
+  String get myRideStepBook =>
+      'ಬುಕ್ ಮಾಡುವಾಗ My Ride ಆನ್ ಮಾಡಿ: ನಿಮ್ಮ ಚಾಲಕರು ವಿನಂತಿಯನ್ನು ಮೊದಲು ನೋಡುತ್ತಾರೆ, ನಂತರ ಹತ್ತಿರದ ಎಲ್ಲರಿಗೂ ತೆರೆಯುತ್ತದೆ.';
+
+  @override
+  String get myRideDriverAdded => 'ಚಾಲಕರನ್ನು My Ride ಗೆ ಸೇರಿಸಲಾಗಿದೆ';
+
+  @override
+  String myRideNameAdded(String name) {
+    return '$name ಅವರನ್ನು My Ride ಗೆ ಸೇರಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String get myRideAddAnother => 'ಇನ್ನೊಬ್ಬರನ್ನು ಸೇರಿಸಿ';
+
+  @override
+  String get myRideCodeLabel => 'My Ride ಕೋಡ್';
+
+  @override
+  String get myRideCodeHelp =>
+      'ನಿಮ್ಮ ಚಾಲಕರಿಂದ ಅವರ My Ride ಕೋಡ್ ಕೇಳಿ: 8 ಅಕ್ಷರಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳು.';
+
+  @override
+  String get myRideScanQr => 'QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ';
+
+  @override
+  String get myRideCameraOff =>
+      'ಕ್ಯಾಮೆರಾ ಪ್ರವೇಶ ಆಫ್ ಆಗಿದೆ. ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ, ಅಥವಾ ಕೆಳಗೆ ಕೋಡ್ ಪೇಸ್ಟ್ ಮಾಡಿ.';
+
+  @override
+  String get myRideCameraUnavailable =>
+      'ಇಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಲಭ್ಯವಿಲ್ಲ. ಬದಲಿಗೆ ಕೆಳಗೆ ಕೋಡ್ ಪೇಸ್ಟ್ ಮಾಡಿ.';
+
+  @override
+  String get myRideNotGetCode => 'ಅದು GET.ride ಕೋಡ್ ಅಲ್ಲ.';
+
+  @override
+  String get myRideNotMyRideQr =>
+      'ಅದು My Ride QR ಅಲ್ಲ. ನಿಮ್ಮ ಚಾಲಕರಿಗೆ ಅವರ My Ride ಕೋಡ್ ತೋರಿಸಲು ಕೇಳಿ.';
+
+  @override
+  String get myRideNoFlashlightNow => 'ಫ್ಲ್ಯಾಶ್‌ಲೈಟ್ ಈಗ ಲಭ್ಯವಿಲ್ಲ.';
+
+  @override
+  String get myRideNoQrInImage =>
+      'ಆ ಚಿತ್ರದಲ್ಲಿ QR ಕೋಡ್ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಚಿತ್ರ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಕೆಳಗೆ ಕೋಡ್ ಪೇಸ್ಟ್ ಮಾಡಿ.';
+
+  @override
+  String get myRideScanGetCode => 'GET ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ';
+
+  @override
+  String get myRideScanMyRideQr => 'My Ride QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ';
+
+  @override
+  String get myRideNoFlashlight => 'ಈ ಸಾಧನದಲ್ಲಿ ಫ್ಲ್ಯಾಶ್‌ಲೈಟ್ ಇಲ್ಲ';
+
+  @override
+  String get myRideFlashlightOff => 'ಫ್ಲ್ಯಾಶ್‌ಲೈಟ್ ಆಫ್ ಮಾಡಿ';
+
+  @override
+  String get myRideFlashlightOn => 'ಫ್ಲ್ಯಾಶ್‌ಲೈಟ್ ಆನ್ ಮಾಡಿ';
+
+  @override
+  String get myRidePointUniversal =>
+      'ಕ್ಯಾಮೆರಾವನ್ನು GET.ride QR ಕೋಡ್ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ: GET.me, GET.now ಅಥವಾ ರೆಫರಲ್ ಕೋಡ್, My Ride ಕೋಡ್ ಅಥವಾ ವಾಲೆಟ್ ಕೋಡ್.';
+
+  @override
+  String get myRidePointDriver =>
+      'ಕ್ಯಾಮೆರಾವನ್ನು ನಿಮ್ಮ ಚಾಲಕರ My Ride QR ಕಡೆಗೆ ಹಿಡಿಯಿರಿ.';
+
+  @override
+  String get myRidePhotoLibrary => 'ಫೋಟೋ ಲೈಬ್ರರಿ';
+
+  @override
+  String get myRideFiles => 'ಫೈಲ್‌ಗಳು';
+
+  @override
+  String get myRideOrPasteCode => 'ಅಥವಾ ಕೋಡ್ ಪೇಸ್ಟ್ ಮಾಡಿ';
+
+  @override
+  String get myRidePaste => 'ಪೇಸ್ಟ್';
+
+  @override
+  String get myRideContinue => 'ಮುಂದುವರಿಸಿ';
+
+  @override
+  String get myRideDefaultOn =>
+      'ಬುಕ್ ಮಾಡುವಾಗ My Ride ಅನ್ನು ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆನ್ ಮಾಡಿ';
+
+  @override
+  String get myRideDefaultOnHelp =>
+      'ನಿಮ್ಮ ಲಭ್ಯವಿರುವ ಚಾಲಕರನ್ನು ಆಯ್ಕೆಮಾಡಿದಂತೆ ಬುಕಿಂಗ್‌ಗಳು ಆರಂಭವಾಗುತ್ತವೆ.';
+
+  @override
+  String get myRideMaxDistance => 'ಗರಿಷ್ಠ ದೂರ';
+
+  @override
+  String get myRideMaxDistanceHelp =>
+      'ನಿಮ್ಮ ಪಿಕಪ್‌ಗೆ ಇಷ್ಟು ಹತ್ತಿರವಿರುವ ಚಾಲಕರಿಗೆ ಮಾತ್ರ ನಿಮ್ಮ ವಿನಂತಿ ಮೊದಲು ಹೋಗುತ್ತದೆ. ಸ್ಥಳ ತಿಳಿಯದ ಚಾಲಕರಿಗೂ ಅದು ಹೋಗುತ್ತದೆ.';
+
+  @override
+  String get myRideNoLimit => 'ಮಿತಿ ಇಲ್ಲ';
+
+  @override
+  String myRideKm(String km) {
+    return '$km ಕಿಮೀ';
+  }
+
+  @override
+  String get familyInviteWithPhone => 'ಫೋನ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಆಹ್ವಾನಿಸಿ';
+
+  @override
+  String get familyInviteWithPhoneSub =>
+      'ಸೇರುವುದರ ಅರ್ಥವನ್ನು ಅವರು ಓದಿ ಸೇರಿ ಟ್ಯಾಪ್ ಮಾಡುತ್ತಾರೆ. ಅದಕ್ಕೂ ಮೊದಲು ಏನನ್ನೂ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get familyAddChildNoPhone => 'ಫೋನ್ ಇಲ್ಲದ ಮಗುವನ್ನು ಸೇರಿಸಿ';
+
+  @override
+  String get familyAddChildNoPhoneSub =>
+      'ನಿಮ್ಮ ಅಡಿಯಲ್ಲಿ ಒಂದು ಪ್ರೊಫೈಲ್. ಅವರ ರೈಡ್‌ಗಳನ್ನು ನೀವು ಬುಕ್ ಮಾಡುತ್ತೀರಿ; ಚಾಲಕರು ಪಿಕಪ್ ಕೋಡ್ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.';
+
+  @override
+  String get familyAskMoreTitle => 'ಹೆಚ್ಚು ಸದಸ್ಯರನ್ನು ಕೇಳಿ';
+
+  @override
+  String familyAskCount(String count, String cap) {
+    return 'ನಿಮ್ಮ ಕುಟುಂಬದಲ್ಲಿ $cap ರಲ್ಲಿ $count ಸದಸ್ಯರಿದ್ದಾರೆ. ಆಡ್ಮಿನ್ ನಿರ್ಧರಿಸುತ್ತಾರೆ.';
+  }
+
+  @override
+  String get familyAskMembers => 'ಸದಸ್ಯರು';
+
+  @override
+  String get familyFewer => 'ಕಡಿಮೆ';
+
+  @override
+  String get familyMore => 'ಹೆಚ್ಚು';
+
+  @override
+  String get familyAskWhy => 'ಕಾರಣ (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get familyCancel => 'ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get familySend => 'ಕಳುಹಿಸಿ';
+
+  @override
+  String get familyAskSent =>
+      'ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ. ಆಡ್ಮಿನ್ ನಿರ್ಧರಿಸಿದಾಗ ನಿಮಗೆ ಸಂದೇಶ ಬರುತ್ತದೆ.';
+
+  @override
+  String get familyServicesTitle => 'ಅವರು ಬಳಸಬಹುದಾದ ಸೇವೆಗಳು';
+
+  @override
+  String get familyServicesAll => 'ಕುಟುಂಬ ಭರಿಸುವ ಎಲ್ಲವೂ';
+
+  @override
+  String get familyLocationTitle => 'ನೀವು ನೋಡಬಹುದಾದ ಅವರ ಸ್ಥಳ';
+
+  @override
+  String get familyLocationAlways => 'ಯಾವಾಗಲೂ, ಅನುಮತಿಸಿದರೆ';
+
+  @override
+  String get familyLocationNote =>
+      'ಸೇರುವ ಮೊದಲು ಅವರಿಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಅದು ಆನ್ ಇರುವಾಗಲೆಲ್ಲಾ \"ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ\" ಎಂದು ಅವರಿಗೆ ಕಾಣುತ್ತದೆ. ಅವರು ಒಪ್ಪಿದ್ದಕ್ಕಿಂತ ಹೆಚ್ಚಿನದು ಅವರು ಒಪ್ಪುವವರೆಗೆ ಕಾಯುತ್ತದೆ.';
+
+  @override
+  String get familyMonthlyLimit => 'ಮಾಸಿಕ ಮಿತಿ';
+
+  @override
+  String familyMonthlyHelper(String amount) {
+    return 'ಖಾಲಿ: $amount ವರೆಗೆ, ನಿಮ್ಮ ಪ್ರದೇಶ ಅನುಮತಿಸುವ ಗರಿಷ್ಠ';
+  }
+
+  @override
+  String get familyPerTripLimit => 'ಪ್ರತಿ ಟ್ರಿಪ್ ಮಿತಿ';
+
+  @override
+  String get familyPerTripNone => 'ಇಲ್ಲ';
+
+  @override
+  String get familyEnterAmount => 'ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.';
+
+  @override
+  String familyUpToAMonth(String amount) {
+    return 'ತಿಂಗಳಿಗೆ $amount ವರೆಗೆ.';
+  }
+
+  @override
+  String get familyEnterName => 'ಅವರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.';
+
+  @override
+  String get familyEnterPhone => 'ಅವರ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.';
+
+  @override
+  String familySavedNotice(String name) {
+    return 'ಉಳಿಸಲಾಗಿದೆ. $name ಅವರಿಗೆ ಬದಲಾವಣೆಯ ಸೂಚನೆ ಹೋಗುತ್ತದೆ.';
+  }
+
+  @override
+  String get familyInvited =>
+      'ಆಹ್ವಾನಿಸಲಾಗಿದೆ. ಆ ಸಂಖ್ಯೆಯೊಂದಿಗೆ GET.ride ತೆರೆದಾಗ ಅವರಿಗೆ ಆಹ್ವಾನ ಕಾಣುತ್ತದೆ.';
+
+  @override
+  String get familyInviteTitle => 'ಕುಟುಂಬದ ಸದಸ್ಯರನ್ನು ಆಹ್ವಾನಿಸಿ';
+
+  @override
+  String get familyName => 'ಹೆಸರು';
+
+  @override
+  String get familyPhone => 'ಫೋನ್ ಸಂಖ್ಯೆ';
+
+  @override
+  String get familyRelationOptional => 'ಸಂಬಂಧ (ಐಚ್ಛಿಕ)';
+
+  @override
+  String get familyRelationHintAdult => 'ಮಗಳು, ಗಂಡ, ತಾಯಿ';
+
+  @override
+  String get familyRelationHintChild => 'ಮಗ, ಮಗಳು';
+
+  @override
+  String get familySave => 'ಉಳಿಸಿ';
+
+  @override
+  String get familySendInvite => 'ಆಹ್ವಾನ ಕಳುಹಿಸಿ';
+
+  @override
+  String get familyEnterChildName => 'ಮಗುವಿನ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.';
+
+  @override
+  String get familyEnterBirth => 'ಹುಟ್ಟಿದ ದಿನಾಂಕವನ್ನು ನಮೂದಿಸಿ.';
+
+  @override
+  String get familySaved => 'ಉಳಿಸಲಾಗಿದೆ.';
+
+  @override
+  String get familyChildAdded =>
+      'ಸೇರಿಸಲಾಗಿದೆ. ಯಾವುದೇ ಬುಕಿಂಗ್ ಪರದೆಯಿಂದ ಅವರ ರೈಡ್‌ಗಳನ್ನು ಬುಕ್ ಮಾಡಿ.';
+
+  @override
+  String get familyAddChildTitle => 'ಮಗುವನ್ನು ಸೇರಿಸಿ';
+
+  @override
+  String familyChildUnder(String age) {
+    return '$age ವರ್ಷದೊಳಗಿನ ಮಕ್ಕಳು ವಯಸ್ಕರೊಂದಿಗೆ ಪ್ರಯಾಣಿಸುತ್ತಾರೆ. ';
+  }
+
+  @override
+  String get familyChildWomenDrivers =>
+      'ಮಕ್ಕಳ ರೈಡ್‌ಗಳನ್ನು ಮಹಿಳಾ ಚಾಲಕರು ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ. ';
+
+  @override
+  String get familyChildCodeNote =>
+      'ಪ್ರತಿ ಪಿಕಪ್‌ನಲ್ಲಿ ಚಾಲಕರು ಹೊಸ 4-ಅಂಕಿಯ ಕೋಡ್ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.';
+
+  @override
+  String get familyDateOfBirth => 'ಹುಟ್ಟಿದ ದಿನಾಂಕ';
+
+  @override
+  String familyChildAgeLine(String age, String date) {
+    return 'ವಯಸ್ಸು $age · ಜನನ $date';
+  }
+
+  @override
+  String get familyPhotoHelps =>
+      'ಫೋಟೋ ಇದ್ದರೆ ಚಾಲಕರಿಗೆ ಅವರನ್ನು ಗುರುತಿಸಲು ಸಹಾಯವಾಗುತ್ತದೆ';
+
+  @override
+  String get familyUploading => 'ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ';
+
+  @override
+  String get familyAddPhoto => 'ಫೋಟೋ ಸೇರಿಸಿ';
+
+  @override
+  String get familyChangePhoto => 'ಫೋಟೋ ಬದಲಿಸಿ';
+
+  @override
+  String get familyAddChild => 'ಮಗುವನ್ನು ಸೇರಿಸಿ';
+
+  @override
+  String get familyCancelInviteQ => 'ಆಹ್ವಾನವನ್ನು ರದ್ದುಮಾಡಬೇಕೇ?';
+
+  @override
+  String familyRemoveQ(String name) {
+    return '$name ಅವರನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?';
+  }
+
+  @override
+  String get familyInviteStops => 'ಆಹ್ವಾನ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.';
+
+  @override
+  String get familyRemoveBody =>
+      'ತಕ್ಷಣವೇ ಏನನ್ನೂ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ ಮತ್ತು ಕುಟುಂಬ ಅವರಿಗಾಗಿ ಪಾವತಿಸುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.';
+
+  @override
+  String get familyKeep => 'ಇರಿಸಿಕೊಳ್ಳಿ';
+
+  @override
+  String get familyCancelInvite => 'ಆಹ್ವಾನ ರದ್ದುಮಾಡಿ';
+
+  @override
+  String get familyRemove => 'ತೆಗೆದುಹಾಕಿ';
+
+  @override
+  String get familyTitle => 'ಕುಟುಂಬ';
+
+  @override
+  String get familyNotAvailable => 'ನಿಮ್ಮ ಪ್ರದೇಶದಲ್ಲಿ ಕುಟುಂಬ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ';
+
+  @override
+  String get familyRideAsFamily => 'ಕುಟುಂಬವಾಗಿ ಪ್ರಯಾಣಿಸಿ';
+
+  @override
+  String familyIntro(String max) {
+    return 'ಫೋನ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ $max ಜನರವರೆಗೆ ಆಹ್ವಾನಿಸಿ, ಅಥವಾ ಫೋನ್ ಇಲ್ಲದ ಮಗುವನ್ನು ಸೇರಿಸಿ. ನೀವು ಹೊಂದಿಸುವ ಮಿತಿಗಳೊಳಗೆ ಅವರು ನಿಮ್ಮ GET.wallet ನಿಂದ ಪಾವತಿಸುತ್ತಾರೆ. ತಿಳಿಯದೆ ಯಾರನ್ನೂ ಎಂದಿಗೂ ಗಮನಿಸಲಾಗುವುದಿಲ್ಲ: ಏನು ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ ಮತ್ತು ಯಾರು ಅವರನ್ನು ನೋಡಬಹುದು ಎಂದು ಸದಸ್ಯರು ನೋಡುತ್ತಾರೆ, ಮತ್ತು ಯಾವಾಗ ಬೇಕಾದರೂ ಹೊರಹೋಗಬಹುದು.';
+  }
+
+  @override
+  String get familyAddMember => 'ಸದಸ್ಯರನ್ನು ಸೇರಿಸಿ';
+
+  @override
+  String familySummary(String count, String cap, String spent) {
+    return '$cap ರಲ್ಲಿ $count ಸದಸ್ಯರು · ಈ ತಿಂಗಳ ಖರ್ಚು $spent';
+  }
+
+  @override
+  String familySummaryWithLimit(
+    String count,
+    String cap,
+    String spent,
+    String limits,
+  ) {
+    return '$cap ರಲ್ಲಿ $count ಸದಸ್ಯರು · ಈ ತಿಂಗಳ ಖರ್ಚು $limits ರಲ್ಲಿ $spent';
+  }
+
+  @override
+  String get familySharedWithYouNow => 'ಈಗ ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ';
+
+  @override
+  String familyCapPending(String count) {
+    return 'ನೀವು $count ಸದಸ್ಯರನ್ನು ಕೇಳಿದ್ದೀರಿ. ಆಡ್ಮಿನ್ ನಿರ್ಧರಿಸುತ್ತಾರೆ.';
+  }
+
+  @override
+  String get familyAskMoreButton => 'ಹೆಚ್ಚು ಸದಸ್ಯರನ್ನು ಕೇಳಿ';
+
+  @override
+  String get familyPillLive => 'ಲೈವ್';
+
+  @override
+  String get familyPillChild => 'ಮಗು';
+
+  @override
+  String get familyPillInvited => 'ಆಹ್ವಾನಿತ';
+
+  @override
+  String get familyPillMember => 'ಸದಸ್ಯ';
+
+  @override
+  String get familyNoPhone => '· ಫೋನ್ ಇಲ್ಲ';
+
+  @override
+  String get familyServicesNoneInArea => 'ನಿಮ್ಮ ಪ್ರದೇಶದಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೂ ಇಲ್ಲ';
+
+  @override
+  String get familyServicesNone => 'ಯಾವುದೂ ಇಲ್ಲ';
+
+  @override
+  String get familyRowPaysWith => 'ಪಾವತಿ ವಿಧಾನ';
+
+  @override
+  String get familyRowWalletOnly => 'ನನ್ನ GET.wallet ಮಾತ್ರ';
+
+  @override
+  String get familyRowServices => 'ಸೇವೆಗಳು';
+
+  @override
+  String get familyPickupCode => 'ಪಿಕಪ್ ಕೋಡ್';
+
+  @override
+  String get familyRowNewDigits => 'ಪ್ರತಿ ರೈಡ್‌ಗೆ ಹೊಸ 4 ಅಂಕಿಗಳು';
+
+  @override
+  String get familyRowDriver => 'ಚಾಲಕರು';
+
+  @override
+  String get familyRowWomenDrivers => 'ಮಹಿಳಾ ಚಾಲಕರು (ಆಡ್ಮಿನ್ ನಿಯಮ)';
+
+  @override
+  String get familyRowRidesAlone => 'ಒಬ್ಬರೇ ಪ್ರಯಾಣಿಸುತ್ತಾರೆ';
+
+  @override
+  String familyRowAloneFrom(String age) {
+    return '$age ವರ್ಷದಿಂದ; ಅದಕ್ಕಿಂತ ಚಿಕ್ಕವರು ವಯಸ್ಕರೊಂದಿಗೆ';
+  }
+
+  @override
+  String get familyRowWillPay => 'ನನ್ನ GET.wallet ನಿಂದ ಪಾವತಿಸುತ್ತಾರೆ';
+
+  @override
+  String get familyRowPays => 'ನನ್ನ GET.wallet ನಿಂದ ಪಾವತಿಸುತ್ತಾರೆ';
+
+  @override
+  String familyLimitUpTo(String amount) {
+    return 'ತಿಂಗಳಿಗೆ $amount ವರೆಗೆ';
+  }
+
+  @override
+  String familyLimitUpToLeft(String amount, String left) {
+    return 'ತಿಂಗಳಿಗೆ $amount ವರೆಗೆ · $left ಉಳಿದಿದೆ';
+  }
+
+  @override
+  String familyLimitMonth(String amount) {
+    return 'ತಿಂಗಳಿಗೆ $amount';
+  }
+
+  @override
+  String familyLimitMonthLeft(String amount, String left) {
+    return 'ತಿಂಗಳಿಗೆ $amount · $left ಉಳಿದಿದೆ';
+  }
+
+  @override
+  String get familyRowPerTrip => 'ಪ್ರತಿ ಟ್ರಿಪ್';
+
+  @override
+  String familyUpTo(String amount) {
+    return '$amount ವರೆಗೆ';
+  }
+
+  @override
+  String familyRowServicesOf(String name) {
+    return '$name ಬಳಸಬಹುದಾದ ಸೇವೆಗಳು';
+  }
+
+  @override
+  String get familyRowLocation => 'ನಾನು ನೋಡಬಹುದಾದ ಸ್ಥಳ';
+
+  @override
+  String get familyLocationNever => 'ಎಂದಿಗೂ ಇಲ್ಲ';
+
+  @override
+  String get familyLocationOnceJoined => 'ಅವರು ಸೇರಿದ ನಂತರ ಮಾತ್ರ';
+
+  @override
+  String familyLocationAsked(String rule) {
+    return ' (ಕೇಳಿದ್ದು: $rule)';
+  }
+
+  @override
+  String familyRowWhoCanSee(String name) {
+    return '$name ಅವರನ್ನು ಯಾರು ನೋಡಬಹುದು';
+  }
+
+  @override
+  String get familyRowMe => 'ನಾನು (ಅವರು ಈ ಪಟ್ಟಿಯನ್ನು ನೋಡುತ್ತಾರೆ)';
+
+  @override
+  String familyNoteChild(String age) {
+    return '$age ವರ್ಷದಿಂದ ಒಬ್ಬರೇ ಪ್ರಯಾಣಿಸುತ್ತಾರೆ (ಆಡ್ಮಿನ್ ನಿಯಮ); ಅದಕ್ಕಿಂತ ಚಿಕ್ಕವರು ವಯಸ್ಕರೊಂದಿಗೆ ಪ್ರಯಾಣಿಸುತ್ತಾರೆ.';
+  }
+
+  @override
+  String familyNoteInvited(String name) {
+    return 'ಒಪ್ಪುವ ಮೊದಲು $name ಇದೆಲ್ಲವನ್ನೂ ಓದುತ್ತಾರೆ.';
+  }
+
+  @override
+  String familyNoteMember(String name) {
+    return 'ಸೇರುವಾಗ $name ಈ ನಿಯಮಗಳನ್ನು ನೋಡಿದ್ದಾರೆ ಮತ್ತು ಅವು ಬದಲಾದಾಗ ಸೂಚನೆ ಪಡೆಯುತ್ತಾರೆ. ಅವರು ಯಾವಾಗ ಬೇಕಾದರೂ ಹೊರಹೋಗಬಹುದು.';
+  }
+
+  @override
+  String get familyChange => 'ಬದಲಿಸಿ';
+
+  @override
+  String get familyYourHost => 'ನಿಮ್ಮ ಹೋಸ್ಟ್';
+
+  @override
+  String familyYoureIn(String host) {
+    return 'ನೀವು $host ಕುಟುಂಬದಲ್ಲಿದ್ದೀರಿ';
+  }
+
+  @override
+  String get familyWhatCovers => 'ಕುಟುಂಬ ಏನನ್ನು ಭರಿಸುತ್ತದೆ';
+
+  @override
+  String familyCoversLine(String payer, String left, String limit) {
+    return '$payer: ಈ ತಿಂಗಳು $limit ರಲ್ಲಿ $left ಉಳಿದಿದೆ.';
+  }
+
+  @override
+  String familyCoversLinePerTrip(
+    String payer,
+    String left,
+    String limit,
+    String perTrip,
+  ) {
+    return '$payer: ಈ ತಿಂಗಳು $limit ರಲ್ಲಿ $left ಉಳಿದಿದೆ, ಪ್ರತಿ ಟ್ರಿಪ್‌ಗೆ $perTrip ವರೆಗೆ.';
+  }
+
+  @override
+  String familyServicesLine(String services) {
+    return 'ಸೇವೆಗಳು: $services.';
+  }
+
+  @override
+  String familyCoversFees(String name) {
+    return 'ಕುಟುಂಬದ ಟ್ರಿಪ್‌ನಲ್ಲಿ ಟಿಪ್, ಕಾಯುವಿಕೆ, ಲಗೇಜ್, ಆಡ್-ಆನ್‌ಗಳು, ರದ್ದತಿ ಶುಲ್ಕ ಮತ್ತು ಬಾಕಿ ಶುಲ್ಕಗಳು ಸಹ ನಿಮ್ಮ ಮಿತಿಯೊಳಗೆ $name ಅವರಿಗೆ ಹೋಗುತ್ತವೆ.';
+  }
+
+  @override
+  String get familyWhoCanSeeYou => 'ನಿಮ್ಮನ್ನು ಯಾರು ನೋಡಬಹುದು';
+
+  @override
+  String familyWhoNever(String name) {
+    return '$name (ಕುಟುಂಬದ ಹೋಸ್ಟ್): ನಿಮ್ಮ ಸ್ಥಳವಲ್ಲ. ಕುಟುಂಬ ಪಾವತಿಸುವ ಟ್ರಿಪ್‌ಗಳನ್ನು $name ನೋಡುತ್ತಾರೆ.';
+  }
+
+  @override
+  String familyWhoRide(String name) {
+    return '$name (ಕುಟುಂಬದ ಹೋಸ್ಟ್): ಕುಟುಂಬ ಭರಿಸುವ ರೈಡ್‌ನಲ್ಲಿ ನೀವು ಇರುವಾಗ ನಿಮ್ಮ ಸ್ಥಳ.';
+  }
+
+  @override
+  String familyWhoAlways(String name) {
+    return '$name (ಕುಟುಂಬದ ಹೋಸ್ಟ್): ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ ಆನ್ ಇರುವವರೆಗೆ ನಿಮ್ಮ ಸ್ಥಳ.';
+  }
+
+  @override
+  String get familySafetyTeam =>
+      'GET.ride ಸುರಕ್ಷತಾ ತಂಡ: ವರದಿ ಅಥವಾ SOS ಗಾಗಿ ತೆರೆದಾಗ ಮಾತ್ರ; ಪ್ರತಿ ನೋಟವನ್ನೂ ದಾಖಲಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get familyShareWithFamily => 'ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ';
+
+  @override
+  String familyShareSub(String name) {
+    return 'ನೀವು ರೈಡ್‌ನಲ್ಲಿ ಇಲ್ಲದಿರುವಾಗಲೂ ನೀವು ಎಲ್ಲಿದ್ದೀರಿ ಎಂದು $name ಅವರಿಗೆ ನೋಡಲು ಬಿಡಿ.';
+  }
+
+  @override
+  String familyAsksMore(String name) {
+    return '$name ಹೆಚ್ಚು ನೋಡಲು ಕೇಳುತ್ತಿದ್ದಾರೆ';
+  }
+
+  @override
+  String get familyKeepAsIs => 'ಹಾಗೆಯೇ ಇರಿಸಿ';
+
+  @override
+  String get familyAccept => 'ಒಪ್ಪಿಕೊಳ್ಳಿ';
+
+  @override
+  String get familyLeaveQ => 'ಕುಟುಂಬದಿಂದ ಹೊರಹೋಗಬೇಕೇ?';
+
+  @override
+  String familyLeaveBody(String name) {
+    return 'ಹಂಚಿಕೆ ತಕ್ಷಣ ನಿಲ್ಲುತ್ತದೆ ಮತ್ತು $name ಇನ್ನು ನಿಮ್ಮ ಟ್ರಿಪ್‌ಗಳಿಗೆ ಪಾವತಿಸುವುದಿಲ್ಲ.';
+  }
+
+  @override
+  String get familyStay => 'ಉಳಿಯಿರಿ';
+
+  @override
+  String get familyLeave => 'ಹೊರಹೋಗಿ';
+
+  @override
+  String get familyLeft =>
+      'ನೀವು ಕುಟುಂಬದಿಂದ ಹೊರಹೋಗಿದ್ದೀರಿ. ಇನ್ನು ಏನನ್ನೂ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get familyLeaveFamily => 'ಕುಟುಂಬದಿಂದ ಹೊರಹೋಗಿ';
+
+  @override
+  String get familyAdminLooks => 'ನನ್ನ ಕುಟುಂಬವನ್ನು ಆಡ್ಮಿನ್ ನೋಡಿದ್ದು';
+
+  @override
+  String get familyAdminLooksNote =>
+      'ಆಡ್ಮಿನ್ ಕಾರಣವಿದ್ದಾಗ ಮಾತ್ರ ಕುಟುಂಬವನ್ನು ತೆರೆಯುತ್ತಾರೆ. ಪ್ರತಿ ನೋಟವನ್ನೂ ಇಲ್ಲಿ ದಾಖಲಿಸಲಾಗುತ್ತದೆ.';
+
+  @override
+  String get familyNoLooks => 'ಇಲ್ಲಿಯವರೆಗೆ ಯಾವುದೇ ನೋಟವಿಲ್ಲ.';
+
+  @override
+  String get familyGetRideAdmin => 'GET.ride ಆಡ್ಮಿನ್';
+
+  @override
+  String familyAddedYou(String name) {
+    return '$name ನಿಮ್ಮನ್ನು ತಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಸೇರಿಸಿದ್ದಾರೆ';
+  }
+
+  @override
+  String get familyReadWhatJoining =>
+      'ಸೇರುವುದರ ಅರ್ಥವನ್ನು ಓದಿ. ನೀವು ಕುಟುಂಬಕ್ಕೆ ಸೇರಿ ಟ್ಯಾಪ್ ಮಾಡುವವರೆಗೆ ಏನನ್ನೂ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ.';
+
+  @override
+  String familyJoined(String host) {
+    return 'ನೀವು $host ಕುಟುಂಬಕ್ಕೆ ಸೇರಿದ್ದೀರಿ. ಯಾವಾಗ ಬೇಕಾದರೂ ಹೊರಹೋಗಬಹುದು.';
+  }
+
+  @override
+  String get familyInviteAppBar => 'ಕುಟುಂಬದ ಆಹ್ವಾನ';
+
+  @override
+  String get familyNotNow => 'ಈಗ ಬೇಡ';
+
+  @override
+  String get familyJoinFamily => 'ಕುಟುಂಬಕ್ಕೆ ಸೇರಿ';
+
+  @override
+  String get familySharedWithFamily => 'ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ';
+
+  @override
+  String get familyWhoCanSeeRide => 'ಈ ರೈಡ್ ಅನ್ನು ಯಾರು ನೋಡಬಹುದು';
+
+  @override
+  String get familyStopSharing => 'ಈ ಟ್ರಿಪ್ ಹಂಚಿಕೆ ನಿಲ್ಲಿಸಿ';
+
+  @override
+  String familyPaidWith(String payer) {
+    return '$payer ಮೂಲಕ ಪಾವತಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String familyPaidWithLeft(String payer, String left) {
+    return '$payer ಮೂಲಕ ಪಾವತಿಸಲಾಗಿದೆ (ಈ ತಿಂಗಳು $left ಉಳಿದಿದೆ)';
+  }
+
+  @override
+  String get familyYourChild => 'ನಿಮ್ಮ ಮಗು';
+
+  @override
+  String familyChildsCode(String name) {
+    return '$name ಅವರ ಪಿಕಪ್ ಕೋಡ್';
+  }
+
+  @override
+  String get familyCodeChecked =>
+      'ಕೋಡ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಪಿಕಪ್ ಮತ್ತು ಡ್ರಾಪ್‌ನಲ್ಲಿ ನಿಮಗೆ ಸಂದೇಶ ಬರುತ್ತದೆ.';
+
+  @override
+  String get familyCodeLocked =>
+      'ಕೋಡ್ ಹಲವು ಬಾರಿ ತಪ್ಪಾಗಿದೆ. ಚಾಲಕರಿಗೆ ಕರೆ ಮಾಡಿ, ನಂತರ ಹೊಸ ಕೋಡ್ ನೀಡಿ.';
+
+  @override
+  String get familyCodeNeeded =>
+      'ಕೋಡ್ ಇಲ್ಲದೆ ರೈಡ್ ಆರಂಭವಾಗುವುದಿಲ್ಲ. ಪಿಕಪ್ ಮತ್ತು ಡ್ರಾಪ್‌ನಲ್ಲಿ ನಿಮಗೆ ಸಂದೇಶ ಬರುತ್ತದೆ.';
+
+  @override
+  String get familyNewCode => 'ಹೊಸ ಕೋಡ್';
+
+  @override
+  String get familyEnter4Digits => '4 ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ.';
+
+  @override
+  String get familyCodeCorrect =>
+      'ಕೋಡ್ ಸರಿಯಾಗಿದೆ. ಪೋಷಕರು ಈ ರೈಡ್ ಅನ್ನು ಗಮನಿಸುತ್ತಿದ್ದಾರೆ.';
+
+  @override
+  String get familyWrongCodeLocked =>
+      'ಹಲವು ಬಾರಿ ತಪ್ಪು ಕೋಡ್: ಪೋಷಕರಿಗೆ ಕರೆ ಹೋಗುತ್ತದೆ ಮತ್ತು ರೈಡ್ ಕಾಯುತ್ತದೆ.';
+
+  @override
+  String familyWrongCodeTry(String count) {
+    return 'ತಪ್ಪು ಕೋಡ್. $count ಪ್ರಯತ್ನ ಉಳಿದಿದೆ.';
+  }
+
+  @override
+  String familyWrongCodeTries(String count) {
+    return 'ತಪ್ಪು ಕೋಡ್. $count ಪ್ರಯತ್ನಗಳು ಉಳಿದಿವೆ.';
+  }
+
+  @override
+  String get familyChildPassenger => 'ಮಗು ಪ್ರಯಾಣಿಕ';
+
+  @override
+  String get familyWrongCodeLockedWait =>
+      'ಹಲವು ಬಾರಿ ತಪ್ಪು ಕೋಡ್: ಪೋಷಕರಿಗೆ ಕರೆ ಹೋಗುತ್ತದೆ ಮತ್ತು ರೈಡ್ ಹೊಸ ಕೋಡ್‌ಗಾಗಿ ಕಾಯುತ್ತದೆ.';
+
+  @override
+  String get familyCheckCode => 'ಕೋಡ್ ಪರಿಶೀಲಿಸಿ';
 }

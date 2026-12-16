@@ -14,6 +14,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../core/my_qr.dart';
 import '../../core/my_ride.dart';
 import '../../data/my_ride_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/side_menu_host.dart';
 import '../my_qr/qr_result_sheet.dart' show showQrResultSheet;
@@ -37,7 +38,7 @@ class MyRideScreen extends ConsumerWidget {
           if (available)
             IconButton(
               key: const ValueKey('my-ride-settings'),
-              tooltip: 'My Ride settings',
+              tooltip: context.t.myRideSettings,
               icon: const Icon(Icons.tune),
               onPressed: () => context.push('/account/my-ride/settings'),
             ),
@@ -48,7 +49,7 @@ class MyRideScreen extends ConsumerWidget {
               key: const ValueKey('my-ride-add'),
               onPressed: () => showAddFavouriteSheet(context),
               icon: const Icon(Icons.person_add_alt_1),
-              label: const Text('Add driver'),
+              label: Text(context.t.myRideAddDriver),
             )
           : null,
       body: AsyncView(
@@ -56,11 +57,11 @@ class MyRideScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(myFavouriteDriversProvider),
         data: (drivers) {
           if (drivers == null) {
-            return const EmptyState(
-              key: ValueKey('my-ride-unavailable'),
+            return EmptyState(
+              key: const ValueKey('my-ride-unavailable'),
               icon: Icons.favorite_border,
-              title: "My Ride isn't available yet",
-              message: 'Favourite drivers are coming soon. Please check back later.',
+              title: context.t.myRideNotAvailableTitle,
+              message: context.t.myRideComingSoon,
             );
           }
           if (drivers.isEmpty) return const _Empty();
@@ -88,7 +89,7 @@ class MyRideScreen extends ConsumerWidget {
                                 driver: d,
                                 trailing: IconButton(
                                   key: ValueKey('favourite-remove-${d.driverId}'),
-                                  tooltip: 'Remove ${d.name}',
+                                  tooltip: context.t.myRideRemoveName(d.name),
                                   icon: const Icon(Icons.delete_outline),
                                   onPressed: () => _remove(context, ref, d),
                                 ),
@@ -100,7 +101,7 @@ class MyRideScreen extends ConsumerWidget {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
-                          '${drivers.length} of $myRideMaxFavourites favourite drivers',
+                          context.t.myRideCountOfMax('${drivers.length}', '$myRideMaxFavourites'),
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
@@ -119,18 +120,18 @@ class MyRideScreen extends ConsumerWidget {
     final ok = await showAppDialog<bool>(id: 'my-ride.remove',
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Remove ${d.name}?'),
-        content: const Text("They won't get your My Ride requests any more. You can add them again with their code."),
+        title: Text(c.t.myRideRemoveNameQuestion(d.name)),
+        content: Text(c.t.myRideRemoveBody),
         actions: [
           TextButton(
             key: const ValueKey('favourite-remove-cancel'),
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: Text(c.t.myRideCancel),
           ),
           FilledButton(
             key: const ValueKey('favourite-remove-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Remove'),
+            child: Text(c.t.myRideRemove),
           ),
         ],
       ),
@@ -139,7 +140,7 @@ class MyRideScreen extends ConsumerWidget {
     try {
       await ref.read(myRideRepositoryProvider).remove(d.driverId);
       ref.invalidate(myFavouriteDriversProvider);
-      if (context.mounted) showInfo(context, '${d.name} removed from My Ride.');
+      if (context.mounted) showInfo(context, context.t.myRideRemoved(d.name));
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -153,8 +154,7 @@ class _Intro extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     return Text(
-      'Book with My Ride on and your request goes to these drivers first. '
-      "If none of them takes it in time, it opens to every driver nearby.",
+      context.t.myRideIntro,
       style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
     );
   }
@@ -188,15 +188,11 @@ class _Empty extends StatelessWidget {
             children: [
               Icon(Icons.favorite_border, size: 56, color: t.colorScheme.outline),
               const SizedBox(height: 12),
-              Text('Keep the drivers you like', style: t.textTheme.titleLarge, textAlign: TextAlign.center),
+              Text(context.t.myRideKeepDrivers, style: t.textTheme.titleLarge, textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              step(Icons.qr_code_2, 'Ask your driver for their My Ride code or QR.'),
-              step(Icons.person_add_alt_1_outlined, 'Tap Add driver and enter the code, or scan the QR.'),
-              step(
-                Icons.favorite_outline,
-                'When you book, turn on My Ride: your drivers see the request first, '
-                'then it opens to everybody nearby.',
-              ),
+              step(Icons.qr_code_2, context.t.myRideStepAsk),
+              step(Icons.person_add_alt_1_outlined, context.t.myRideStepTap),
+              step(Icons.favorite_outline, context.t.myRideStepBook),
             ],
           ),
         ),
@@ -323,7 +319,7 @@ class _AddFavouriteSheetState extends ConsumerState<AddFavouriteSheet> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      added == null ? 'Driver added to My Ride' : '${added.name} added to My Ride',
+                      added == null ? context.t.myRideDriverAdded : context.t.myRideNameAdded(added.name),
                       style: t.textTheme.titleMedium,
                     ),
                   ),
@@ -340,9 +336,9 @@ class _AddFavouriteSheetState extends ConsumerState<AddFavouriteSheet> {
               FilledButton(
                 key: const ValueKey('favourite-added-done'),
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Done'),
+                child: Text(context.t.myRideDone),
               ),
-              TextButton(onPressed: _again, child: const Text('Add another')),
+              TextButton(onPressed: _again, child: Text(context.t.myRideAddAnother)),
             ],
           ),
         ),
@@ -363,7 +359,7 @@ class _AddFavouriteSheetState extends ConsumerState<AddFavouriteSheet> {
       maxLength: 40,
       style: t.textTheme.titleMedium?.copyWith(letterSpacing: 2),
       decoration: InputDecoration(
-        labelText: 'My Ride code',
+        labelText: context.t.myRideCodeLabel,
         hintText: 'ABCD EFGH',
         counterText: '',
         prefixIcon: const Icon(Icons.keyboard_outlined),
@@ -382,7 +378,7 @@ class _AddFavouriteSheetState extends ConsumerState<AddFavouriteSheet> {
       onPressed: _busy ? null : () => _submit(),
       child: _busy
           ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-          : Text(size == null ? 'Add driver' : 'Add'),
+          : Text(size == null ? context.t.myRideAddDriver : context.t.myRideAdd),
     );
     return ResponsiveCenter(
       maxWidth: 520,
@@ -392,10 +388,10 @@ class _AddFavouriteSheetState extends ConsumerState<AddFavouriteSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Add a driver', style: t.textTheme.titleLarge),
+            Text(context.t.myRideAddADriver, style: t.textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(
-              'Ask your driver for their My Ride code: 8 letters and numbers.',
+              context.t.myRideCodeHelp,
               style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 16),
@@ -421,7 +417,7 @@ class _AddFavouriteSheetState extends ConsumerState<AddFavouriteSheet> {
               key: const ValueKey('favourite-scan'),
               onPressed: _busy ? null : _scan,
               icon: const Icon(Icons.qr_code_scanner),
-              label: const Text('Scan QR'),
+              label: Text(context.t.myRideScanQr),
             ),
           ],
         ),
@@ -448,15 +444,15 @@ final myRideScanViewProvider =
                 }
               }
             },
-            errorBuilder: (_, e) => ColoredBox(
+            errorBuilder: (context, e) => ColoredBox(
               color: Colors.black,
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
                     e.errorCode == MobileScannerErrorCode.permissionDenied
-                        ? 'Camera access is off. Allow it in your settings to scan, or paste the code below.'
-                        : 'The camera is not available here. Paste the code below instead.',
+                        ? context.t.myRideCameraOff
+                        : context.t.myRideCameraUnavailable,
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.white),
                   ),
@@ -535,8 +531,8 @@ class _MyRideScanScreenState extends ConsumerState<MyRideScanScreen> {
     if (out == null) {
       setState(
         () => _error = widget.universal
-            ? "That isn't a GET.ride code."
-            : "That isn't a My Ride QR. Ask your driver to show their My Ride code.",
+            ? context.t.myRideNotGetCode
+            : context.t.myRideNotMyRideQr,
       );
       return;
     }
@@ -549,7 +545,7 @@ class _MyRideScanScreenState extends ConsumerState<MyRideScanScreen> {
     try {
       await ref.read(scannerTorchProvider)(_scanner);
     } catch (_) {
-      if (mounted) showInfo(context, "The flashlight isn't available right now.");
+      if (mounted) showInfo(context, context.t.myRideNoFlashlightNow);
     }
   }
 
@@ -563,7 +559,7 @@ class _MyRideScanScreenState extends ConsumerState<MyRideScanScreen> {
     }
     if (!mounted || raw == null) return;
     if (raw.isEmpty) {
-      setState(() => _error = 'No QR code found in that image. Try another, or paste the code below.');
+      setState(() => _error = context.t.myRideNoQrInImage);
       return;
     }
     _seen(raw);
@@ -582,7 +578,7 @@ class _MyRideScanScreenState extends ConsumerState<MyRideScanScreen> {
     final t = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.universal ? 'Scan a GET code' : 'Scan My Ride QR'),
+        title: Text(widget.universal ? context.t.myRideScanGetCode : context.t.myRideScanMyRideQr),
         actions: [
           ValueListenableBuilder<MobileScannerState>(
             valueListenable: _scanner,
@@ -592,10 +588,10 @@ class _MyRideScanScreenState extends ConsumerState<MyRideScanScreen> {
               return IconButton(
                 key: const ValueKey('my-ride-scan-torch'),
                 tooltip: !available
-                    ? 'No flashlight on this device'
+                    ? context.t.myRideNoFlashlight
                     : on
-                    ? 'Turn flashlight off'
-                    : 'Turn flashlight on',
+                    ? context.t.myRideFlashlightOff
+                    : context.t.myRideFlashlightOn,
                 isSelected: on,
                 icon: const Icon(Icons.flashlight_off_outlined),
                 selectedIcon: const Icon(Icons.flashlight_on),
@@ -623,9 +619,8 @@ class _MyRideScanScreenState extends ConsumerState<MyRideScanScreen> {
                 const SizedBox(height: 12),
                 Text(
                   widget.universal
-                      ? 'Point the camera at a GET.ride QR code: a GET.me, GET.now or referral code, '
-                            'a My Ride code or a wallet code.'
-                      : "Point the camera at your driver's My Ride QR.",
+                      ? context.t.myRidePointUniversal
+                      : context.t.myRidePointDriver,
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodyMedium,
                 ),
@@ -640,13 +635,13 @@ class _MyRideScanScreenState extends ConsumerState<MyRideScanScreen> {
                       OutlinedButton.icon(
                         key: const ValueKey('my-ride-scan-photos'),
                         icon: const Icon(Icons.photo_library_outlined),
-                        label: const Text('Photo library'),
+                        label: Text(context.t.myRidePhotoLibrary),
                         onPressed: () => _fromImage(QrImageSource.photos),
                       ),
                       OutlinedButton.icon(
                         key: const ValueKey('my-ride-scan-files'),
                         icon: const Icon(Icons.folder_open_outlined),
-                        label: const Text('Files'),
+                        label: Text(context.t.myRideFiles),
                         onPressed: () => _fromImage(QrImageSource.files),
                       ),
                     ],
@@ -668,16 +663,16 @@ class _MyRideScanScreenState extends ConsumerState<MyRideScanScreen> {
                   textCapitalization: TextCapitalization.characters,
                   autocorrect: false,
                   decoration: InputDecoration(
-                    labelText: 'Or paste the code',
+                    labelText: context.t.myRideOrPasteCode,
                     prefixIcon: IconButton(
                       key: const ValueKey('my-ride-scan-paste'),
-                      tooltip: 'Paste',
+                      tooltip: context.t.myRidePaste,
                       icon: const Icon(Icons.content_paste),
                       onPressed: _paste,
                     ),
                     suffixIcon: IconButton(
                       key: const ValueKey('my-ride-scan-go'),
-                      tooltip: 'Continue',
+                      tooltip: context.t.myRideContinue,
                       icon: const Icon(Icons.arrow_forward),
                       onPressed: () => _seen(_manual.text),
                     ),
@@ -703,7 +698,7 @@ class MyRideSettingsScreen extends ConsumerWidget {
     final t = Theme.of(context);
     final settings = ref.watch(myRideSettingsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('My Ride settings')),
+      appBar: AppBar(title: Text(context.t.myRideSettings)),
       body: AsyncView(
         value: settings,
         onRetry: () => ref.invalidate(myRideSettingsProvider),
@@ -723,21 +718,20 @@ class MyRideSettingsScreen extends ConsumerWidget {
                   children: [
                     SwitchListTile(
                       key: const ValueKey('my-ride-default-on'),
-                      title: const Text('Turn on My Ride by default when booking'),
-                      subtitle: const Text('Bookings start with your available drivers picked.'),
+                      title: Text(context.t.myRideDefaultOn),
+                      subtitle: Text(context.t.myRideDefaultOnHelp),
                       value: s.onByDefault,
                       onChanged: (v) => set((c) => c.copyWith(onByDefault: v)),
                     ),
                     const Divider(),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                      child: Text('Maximum distance', style: t.textTheme.titleMedium),
+                      child: Text(context.t.myRideMaxDistance, style: t.textTheme.titleMedium),
                     ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                       child: Text(
-                        'Only drivers this close to your pickup get your request first. '
-                        'Drivers whose location is unknown still get it.',
+                        context.t.myRideMaxDistanceHelp,
                         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
                       ),
                     ),
@@ -750,7 +744,7 @@ class MyRideSettingsScreen extends ConsumerWidget {
                             RadioListTile<double?>(
                               key: ValueKey('my-ride-max-${km?.round() ?? 0}'),
                               value: km,
-                              title: Text(myRideMaxKmLabel(km)),
+                              title: Text(myRideMaxKmLabel(km, context.t)),
                             ),
                         ],
                       ),

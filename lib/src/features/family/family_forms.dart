@@ -8,6 +8,7 @@ import '../../core/family.dart';
 import '../../core/format.dart' show formatMoney;
 import '../../data/family_repository.dart';
 import '../../data/photo_picker.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/date_boxes.dart';
@@ -29,16 +30,16 @@ Future<bool> openAddFamilyMember(BuildContext context, FamilyView view) async {
         ListTile(
           key: const ValueKey('family-add-invite'),
           leading: const Icon(Icons.phone_iphone),
-          title: const Text('Invite with a phone number'),
-          subtitle: const Text('They read what joining means and tap Join. Nothing is shared before.'),
+          title: Text(context.t.familyInviteWithPhone),
+          subtitle: Text(context.t.familyInviteWithPhoneSub),
           onTap: () => Navigator.pop(c, 'invite'),
         ),
         if (view.settings.children)
           ListTile(
             key: const ValueKey('family-add-child'),
             leading: const Icon(Icons.child_care),
-            title: const Text('Add a child without a phone'),
-            subtitle: const Text('A profile under you. You book their rides; the driver checks a pickup code.'),
+            title: Text(context.t.familyAddChildNoPhone),
+            subtitle: Text(context.t.familyAddChildNoPhoneSub),
             onTap: () => Navigator.pop(c, 'child'),
           ),
       ]),
@@ -64,21 +65,21 @@ Future<bool> openAskForMore(BuildContext context, FamilyView view) async {
     context: context,
     builder: (c) => StatefulBuilder(
       builder: (c, set) => AlertDialog(
-        title: const Text('Ask for more members'),
+        title: Text(context.t.familyAskMoreTitle),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Your family has ${view.count} of ${view.cap}. An admin decides.'),
+          Text(context.t.familyAskCount('${view.count}', '${view.cap}')),
           const SizedBox(height: 12),
           Row(children: [
-            const Expanded(child: Text('Members')),
+            Expanded(child: Text(context.t.familyAskMembers)),
             IconButton(
-              tooltip: 'Fewer',
+              tooltip: context.t.familyFewer,
               onPressed: wanted > view.cap + 1 ? () => set(() => wanted--) : null,
               icon: const Icon(Icons.remove),
             ),
             Text('$wanted', key: const ValueKey('family-ask-wanted')),
             IconButton(
               key: const ValueKey('family-ask-more-plus'),
-              tooltip: 'More',
+              tooltip: context.t.familyMore,
               onPressed: wanted < 200 ? () => set(() => wanted++) : null,
               icon: const Icon(Icons.add),
             ),
@@ -87,12 +88,12 @@ Future<bool> openAskForMore(BuildContext context, FamilyView view) async {
             key: const ValueKey('family-ask-reason'),
             controller: reason,
             maxLength: 300,
-            decoration: const InputDecoration(labelText: 'Why (optional)'),
+            decoration: InputDecoration(labelText: context.t.familyAskWhy),
           ),
         ]),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(key: const ValueKey('family-ask-send'), onPressed: () => Navigator.pop(c, true), child: const Text('Send')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.familyCancel)),
+          FilledButton(key: const ValueKey('family-ask-send'), onPressed: () => Navigator.pop(c, true), child: Text(context.t.familySend)),
         ],
       ),
     ),
@@ -101,7 +102,7 @@ Future<bool> openAskForMore(BuildContext context, FamilyView view) async {
   final container = ProviderScope.containerOf(context, listen: false);
   try {
     await container.read(familyRepositoryProvider).requestCap(wanted, reason: reason.text.trim());
-    if (context.mounted) showInfo(context, 'Request sent. You get a message when an admin decides.');
+    if (context.mounted) showInfo(context, context.t.familyAskSent);
     return true;
   } catch (e) {
     if (context.mounted) showError(context, e);
@@ -120,11 +121,11 @@ class _ServicePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final all = picked == null;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Services they can use', style: Theme.of(context).textTheme.titleSmall),
+      Text(context.t.familyServicesTitle, style: Theme.of(context).textTheme.titleSmall),
       Wrap(spacing: 6, runSpacing: 6, children: [
         FilterChip(
           key: const ValueKey('family-services-all'),
-          label: const Text('All the family covers'),
+          label: Text(context.t.familyServicesAll),
           selected: all,
           onSelected: (v) => onChanged(v ? null : {for (final m in modules) m.key}),
         ),
@@ -153,22 +154,21 @@ class _LocationPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Text('Their location you can see', style: Theme.of(context).textTheme.titleSmall),
+    Text(context.t.familyLocationTitle, style: Theme.of(context).textTheme.titleSmall),
     const SizedBox(height: 6),
     SegmentedButton<FamilyLocationRule>(
       key: const ValueKey('family-location'),
       segments: [
         for (final r in FamilyLocationRule.values)
           if (r.index <= max.index)
-            ButtonSegment(value: r, label: Text(r == FamilyLocationRule.always ? 'Always, if allowed' : r.label)),
+            ButtonSegment(value: r, label: Text(r == FamilyLocationRule.always ? context.t.familyLocationAlways : r.label)),
       ],
       selected: {value.atMost(max)},
       onSelectionChanged: (s) => onChanged(s.first),
     ),
     const SizedBox(height: 4),
     Text(
-      'They are told before joining and see "Shared with family" whenever it is on. More than they agreed to '
-      'waits for them to accept.',
+      context.t.familyLocationNote,
       style: Theme.of(context).textTheme.bodySmall,
     ),
   ]);
@@ -196,17 +196,17 @@ class _Limits extends StatelessWidget {
       controller: monthly,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       decoration: InputDecoration(
-        labelText: 'Monthly limit',
-        helperText: 'Empty: up to ${_m(settings.monthCap)}, the most your area allows',
+        labelText: context.t.familyMonthlyLimit,
+        helperText: context.t.familyMonthlyHelper(_m(settings.monthCap)),
       ),
       onChanged: (_) => onChanged(),
     ),
     const SizedBox(height: 10),
-    Text('Per-trip limit', style: Theme.of(context).textTheme.titleSmall),
+    Text(context.t.familyPerTripLimit, style: Theme.of(context).textTheme.titleSmall),
     Wrap(spacing: 6, children: [
       ChoiceChip(
         key: const ValueKey('family-per-ride-none'),
-        label: const Text('None'),
+        label: Text(context.t.familyPerTripNone),
         selected: perRide == null,
         onSelected: (_) => onPerRide(null),
       ),
@@ -222,12 +222,12 @@ class _Limits extends StatelessWidget {
 }
 
 /// Why the monthly field can't be used, or null.
-String? _monthlyProblem(String raw, double cap) {
+String? _monthlyProblem(AppLocalizations l, String raw, double cap) {
   final s = raw.trim();
   if (s.isEmpty) return null;
   final v = double.tryParse(s);
-  if (v == null || v < 0) return 'Enter an amount.';
-  if (v > cap) return 'Up to ${_m(cap)} a month.';
+  if (v == null || v < 0) return l.familyEnterAmount;
+  if (v > cap) return l.familyUpToAMonth(_m(cap));
   return null;
 }
 
@@ -263,11 +263,11 @@ class _FamilyMemberFormState extends ConsumerState<FamilyMemberForm> {
 
   String? get _problem {
     if (!_editing) {
-      if (_name.text.trim().isEmpty) return 'Enter their name.';
+      if (_name.text.trim().isEmpty) return context.t.familyEnterName;
       final digits = _phone.text.replaceAll(RegExp(r'\D'), '');
-      if (digits.length < 6 || digits.length > 15) return 'Enter their phone number.';
+      if (digits.length < 6 || digits.length > 15) return context.t.familyEnterPhone;
     }
-    return _monthlyProblem(_monthly.text, widget.view.settings.monthCap);
+    return _monthlyProblem(context.t, _monthly.text, widget.view.settings.monthCap);
   }
 
   Future<void> _save() async {
@@ -298,8 +298,8 @@ class _FamilyMemberFormState extends ConsumerState<FamilyMemberForm> {
       showInfo(
         context,
         _editing
-            ? 'Saved. ${widget.member!.name.split(' ').first} gets a notice of the change.'
-            : 'Invited. They see the invite when they open GET.ride with that number.',
+            ? context.t.familySavedNotice(widget.member!.name.split(' ').first)
+            : context.t.familyInvited,
       );
     } catch (e) {
       if (mounted) showError(context, e);
@@ -315,7 +315,7 @@ class _FamilyMemberFormState extends ConsumerState<FamilyMemberForm> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(_editing ? widget.member!.name : 'Invite a family member',
+          Text(_editing ? widget.member!.name : context.t.familyInviteTitle,
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           if (!_editing) ...[
@@ -323,21 +323,21 @@ class _FamilyMemberFormState extends ConsumerState<FamilyMemberForm> {
               key: const ValueKey('family-invite-name'),
               controller: _name,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: 'Name'),
+              decoration: InputDecoration(labelText: context.t.familyName),
               onChanged: (_) => setState(() {}),
             ),
             TextField(
               key: const ValueKey('family-invite-phone'),
               controller: _phone,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(labelText: 'Phone number', hintText: '+60 12 345 6789'),
+              decoration: InputDecoration(labelText: context.t.familyPhone, hintText: '+60 12 345 6789'),
               onChanged: (_) => setState(() {}),
             ),
           ],
           TextField(
             key: const ValueKey('family-invite-relation'),
             controller: _relation,
-            decoration: const InputDecoration(labelText: 'Relation (optional)', hintText: 'Daughter, husband, mother'),
+            decoration: InputDecoration(labelText: context.t.familyRelationOptional, hintText: context.t.familyRelationHintAdult),
           ),
           const SizedBox(height: 12),
           _Limits(
@@ -364,7 +364,7 @@ class _FamilyMemberFormState extends ConsumerState<FamilyMemberForm> {
           BusyButton.filled(
             key: const ValueKey('family-invite-save'),
             onPressed: problem == null ? _save : null,
-            child: Text(_editing ? 'Save' : 'Send invite'),
+            child: Text(_editing ? context.t.familySave : context.t.familySendInvite),
           ),
         ]),
       ),
@@ -403,8 +403,8 @@ class _FamilyChildFormState extends ConsumerState<FamilyChildForm> {
   }
 
   String? get _problem {
-    if (_name.text.trim().isEmpty) return 'Enter the child\'s name.';
-    if (parseIsoDate(_birth.text) == null) return 'Enter the date of birth.';
+    if (_name.text.trim().isEmpty) return context.t.familyEnterChildName;
+    if (parseIsoDate(_birth.text) == null) return context.t.familyEnterBirth;
     return null;
   }
 
@@ -444,7 +444,7 @@ class _FamilyChildFormState extends ConsumerState<FamilyChildForm> {
       }
       if (!mounted) return;
       Navigator.pop(context, true);
-      showInfo(context, _editing ? 'Saved.' : 'Added. Book their rides from any booking screen.');
+      showInfo(context, _editing ? context.t.familySaved : context.t.familyChildAdded);
     } catch (e) {
       if (mounted) showError(context, e);
     }
@@ -461,25 +461,25 @@ class _FamilyChildFormState extends ConsumerState<FamilyChildForm> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(_editing ? widget.member!.name : 'Add a child', style: Theme.of(context).textTheme.titleLarge),
+          Text(_editing ? widget.member!.name : context.t.familyAddChildTitle, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 4),
           Text(
-            'Children under ${v.settings.aloneAge} ride with an adult. '
-            '${v.settings.womenDriversForChildren ? 'Women drivers take children\'s rides. ' : ''}'
-            'The driver checks a new 4-digit code at every pickup.',
+            context.t.familyChildUnder('${v.settings.aloneAge}') +
+                (v.settings.womenDriversForChildren ? context.t.familyChildWomenDrivers : '') +
+                context.t.familyChildCodeNote,
             style: Theme.of(context).textTheme.bodySmall,
           ),
           TextField(
             key: const ValueKey('family-child-name'),
             controller: _name,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: 'Name'),
+            decoration: InputDecoration(labelText: context.t.familyName),
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 8),
           DateBoxesField(
             key: const ValueKey('family-child-birth'),
-            label: 'Date of birth',
+            label: context.t.familyDateOfBirth,
             controller: _birth,
             firstDate: DateTime(now.year - 18, now.month, now.day + 1),
             lastDate: now,
@@ -487,21 +487,21 @@ class _FamilyChildFormState extends ConsumerState<FamilyChildForm> {
             onChanged: (_) => setState(() {}),
           ),
           if (parseIsoDate(_birth.text) case final b?)
-            Text('Age ${childAge(b, now)} · born ${formatStoredDateForUser(_birth.text)}',
+            Text(context.t.familyChildAgeLine('${childAge(b, now)}', formatStoredDateForUser(_birth.text)),
                 style: Theme.of(context).textTheme.bodySmall),
           TextField(
             key: const ValueKey('family-child-relation'),
             controller: _relation,
-            decoration: const InputDecoration(labelText: 'Relation (optional)', hintText: 'Son, daughter'),
+            decoration: InputDecoration(labelText: context.t.familyRelationOptional, hintText: context.t.familyRelationHintChild),
           ),
           const SizedBox(height: 8),
           Row(children: [
-            const Expanded(child: Text('A photo helps the driver know them')),
+            Expanded(child: Text(context.t.familyPhotoHelps)),
             TextButton.icon(
               key: const ValueKey('family-child-photo'),
               onPressed: _uploading ? null : _pickPhoto,
               icon: Icon(_photo == null ? Icons.add_a_photo_outlined : Icons.check_circle_outline),
-              label: Text(_uploading ? 'Uploading' : (_photo == null ? 'Add photo' : 'Change photo')),
+              label: Text(_uploading ? context.t.familyUploading : (_photo == null ? context.t.familyAddPhoto : context.t.familyChangePhoto)),
             ),
           ]),
           const SizedBox(height: 8),
@@ -515,7 +515,7 @@ class _FamilyChildFormState extends ConsumerState<FamilyChildForm> {
           BusyButton.filled(
             key: const ValueKey('family-child-save'),
             onPressed: problem == null && !_uploading ? _save : null,
-            child: Text(_editing ? 'Save' : 'Add child'),
+            child: Text(_editing ? context.t.familySave : context.t.familyAddChild),
           ),
         ]),
       ),
@@ -541,14 +541,14 @@ Future<bool> confirmRemoveFamilyMember(BuildContext context, FamilyMember m) asy
     id: 'family.remove',
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(m.isInvited ? 'Cancel the invite?' : 'Remove ${m.name.split(' ').first}?'),
+      title: Text(m.isInvited ? context.t.familyCancelInviteQ : context.t.familyRemoveQ(m.name.split(' ').first)),
       content: Text(m.isInvited
-          ? 'The invite stops working.'
-          : 'Nothing is shared any more and the family stops paying for them, at once.'),
+          ? context.t.familyInviteStops
+          : context.t.familyRemoveBody),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.familyKeep)),
         FilledButton(key: const ValueKey('family-remove-confirm'), onPressed: () => Navigator.pop(c, true),
-            child: Text(m.isInvited ? 'Cancel invite' : 'Remove')),
+            child: Text(m.isInvited ? context.t.familyCancelInvite : context.t.familyRemove)),
       ],
     ),
   );
