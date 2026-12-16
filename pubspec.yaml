@@ -30,6 +30,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_web_plugins:
     sdk: flutter
 
@@ -142,6 +144,8 @@ dependency_overrides:
     path: packages/passkeys_web
 
 flutter:
+  # App text in English and Malay (l10n.yaml, lib/l10n).
+  generate: true
   assets:
     - assets/branding/icon.png
     - assets/app_icons/

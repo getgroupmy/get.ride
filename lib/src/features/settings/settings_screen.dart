@@ -25,6 +25,7 @@ import 'permissions_card.dart';
 import 'rules_terms_card.dart';
 import 'show_location_screen.dart';
 import '../../widgets/side_menu_host.dart';
+import '../../l10n/l10n.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -32,8 +33,10 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mode = ref.watch(themeModeProvider);
+    final t = context.t;
+    final language = ref.watch(appLanguageProvider);
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Settings')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(t.settingsTitle)),
       body: ListView(children: [
         ResponsiveCenter(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -42,7 +45,7 @@ class SettingsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(16),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(
-                    'Appearance',
+                    t.appearance,
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(color: mutedTextColor(Theme.of(context))),
                   ),
                   const SizedBox(height: 8),
@@ -51,13 +54,39 @@ class SettingsScreen extends ConsumerWidget {
                   SegmentedButton<ThemeMode>(
                     expandedInsets: EdgeInsets.zero,
                     showSelectedIcon: false,
-                    segments: const [
-                      ButtonSegment(value: ThemeMode.system, label: _OneLine('System')),
-                      ButtonSegment(value: ThemeMode.light, label: _OneLine('Light')),
-                      ButtonSegment(value: ThemeMode.dark, label: _OneLine('Dark')),
+                    segments: [
+                      ButtonSegment(value: ThemeMode.system, label: _OneLine(t.themeSystem)),
+                      ButtonSegment(value: ThemeMode.light, label: _OneLine(t.themeLight)),
+                      ButtonSegment(value: ThemeMode.dark, label: _OneLine(t.themeDark)),
                     ],
                     selected: {mode},
                     onSelectionChanged: (v) => ref.read(themeModeProvider.notifier).set(v.first),
+                  ),
+                ]),
+              ),
+            ),
+            // English or Bahasa Melayu; the phone's language until one is picked.
+            Card(
+              key: const ValueKey('settings-language'),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(
+                    t.language,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(color: mutedTextColor(Theme.of(context))),
+                  ),
+                  const SizedBox(height: 8),
+                  SegmentedButton<String>(
+                    expandedInsets: EdgeInsets.zero,
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(value: '', label: _OneLine(t.languagePhone)),
+                      ButtonSegment(value: 'en', label: _OneLine(t.languageEnglish)),
+                      ButtonSegment(value: 'ms', label: _OneLine(t.languageMalay)),
+                    ],
+                    selected: {language ?? ''},
+                    onSelectionChanged: (v) =>
+                        ref.read(appLanguageProvider.notifier).set(v.first.isEmpty ? null : v.first),
                   ),
                 ]),
               ),
@@ -80,7 +109,7 @@ class SettingsScreen extends ConsumerWidget {
               child: ListTile(
                 key: const ValueKey('change-phone'),
                 leading: const Icon(Icons.phone_iphone),
-                title: const Text('Change phone number'),
+                title: Text(t.changePhoneNumber),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/account/settings/phone'),
               ),
@@ -90,7 +119,7 @@ class SettingsScreen extends ConsumerWidget {
                 key: const ValueKey('change-pin'),
                 leading: const Icon(Icons.password),
                 // Expo: "Set PIN" for an account that has none yet.
-                title: Text(ref.watch(pinSetProvider).value == false ? 'Set sign-in PIN' : 'Change sign-in PIN'),
+                title: Text(ref.watch(pinSetProvider).value == false ? t.setSignInPin : t.changeSignInPin),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/account/settings/pin'),
               ),
@@ -105,7 +134,7 @@ class SettingsScreen extends ConsumerWidget {
               child: ListTile(
                 key: const ValueKey('delete-account'),
                 leading: Icon(Icons.person_remove_outlined, color: Theme.of(context).colorScheme.error),
-                title: Text('Delete account', style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                title: Text(t.deleteAccount, style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/account/settings/delete'),
               ),
@@ -131,7 +160,7 @@ class BackendSettingsTile extends ConsumerWidget {
       child: ListTile(
         key: const ValueKey('settings-backend'),
         leading: const Icon(Icons.storage_outlined),
-        title: const Text('Backend'),
+        title: Text(context.t.backend),
         // The second address when this network cannot look up the
         // project's own (core/backend_route.dart).
         subtitle: Text(backendRouteText(AppConfig.supabaseUrl)),

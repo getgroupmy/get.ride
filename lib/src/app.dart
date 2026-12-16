@@ -1,3 +1,4 @@
+import 'l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -1407,9 +1408,18 @@ class _GetRideAppState extends ConsumerState<GetRideApp> {
   /// change live as the admin saves them, and App Page Settings' [styles]
   /// for every page, sheet and modal, with every map light or dark as
   /// [maps] says.
+  /// The language the user picked in Settings; null follows the phone.
+  String? get _language => ref.watch(appLanguageProvider);
+
   Widget _app(AppBranding? branding, ThemeMode mode, GoRouter router, PageStyles styles, MapAppearance maps) {
     return MaterialApp.router(
       title: 'GET.ride',
+      // English or Bahasa Melayu (lib/src/l10n/l10n.dart): the user's choice,
+      // else the phone's language.
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: appLocalizationsDelegates,
+      localeListResolutionCallback: (phone, _) => resolveAppLocale(_language, phone ?? const []),
+      locale: _language == null ? null : Locale(_language!),
       scaffoldMessengerKey: _messenger,
       debugShowCheckedModeBanner: false,
       theme: appTheme(Brightness.light, colors: branding?.lightColors ?? const {}),
