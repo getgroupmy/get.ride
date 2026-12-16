@@ -4148,7 +4148,7 @@ abstract class AppLocalizations {
   /// **'{fee} cancel fee, {ref}: cancelled late when your GET wallet was short.'**
   String walletC2cRiderFee(String fee, String ref);
 
-  /// As walletC2cRiderFee, with {route} the trip route (e.g. KL → Penang).
+  /// As walletC2cRiderFee, with {route} the trip route (e.g. KL – Penang).
   ///
   /// In en, this message translates to:
   /// **'{fee} cancel fee, {ref} ({route}): cancelled late when your GET wallet was short.'**

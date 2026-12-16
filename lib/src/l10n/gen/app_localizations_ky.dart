@@ -493,7 +493,7 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String homeFromTo(String from, String to) {
-    return '$from → $to';
+    return '$from – $to';
   }
 
   @override
@@ -2302,7 +2302,7 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String placesDemoRoute(String pickup, String drop) {
-    return '$pickup → $drop';
+    return '$pickup – $drop';
   }
 
   @override

@@ -2871,7 +2871,7 @@
   },
   "walletC2cRiderFeeRoute": "{fee} cancel fee, {ref} ({route}): cancelled late when your GET wallet was short.",
   "@walletC2cRiderFeeRoute": {
-    "description": "As walletC2cRiderFee, with {route} the trip route (e.g. KL → Penang).",
+    "description": "As walletC2cRiderFee, with {route} the trip route (e.g. KL – Penang).",
     "placeholders": {
       "fee": {
         "type": "String"
