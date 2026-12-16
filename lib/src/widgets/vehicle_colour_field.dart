@@ -10,7 +10,7 @@ import 'search_select.dart';
 /// the built-in list when the server's can't be read.
 final vehicleColoursProvider = FutureProvider<List<VehicleColour>>((ref) async {
   try {
-    final rows = await ref.watch(supabaseProvider).from('vehicle_colours').select().order('position');
+    final rows = await ref.watch(supabaseProvider).from('vehicle_colours').select().order('position', ascending: true);
     final list = [for (final r in rows) ?VehicleColour.fromRow(r)];
     return list.isEmpty ? kVehicleColours : list;
   } catch (_) {
