@@ -12,6 +12,7 @@ import 'package:latlong2/latlong.dart';
 import '../data/geo_service.dart';
 import 'ride_rebook.dart';
 import 'ride_stops.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// How long a booking left unfinished is offered again.
 const rideDraftKeep = Duration(minutes: 30);
@@ -92,10 +93,9 @@ RideDraft? freshRideDraft(RideDraft? d, DateTime now) {
 /// "You were booking a ride 6 min ago."
 String rideDraftLine(RideDraft d, DateTime now) {
   final mins = now.difference(d.savedAt).inMinutes;
-  final when = mins < 1 ? 'just now' : '$mins min ago';
+  final when = mins < 1 ? appText.kRideDraftJustNow : appText.kRideDraftMinAgo('$mins');
   final t = d.trip;
-  final what = t.forName != null ? 'booking a ride for ${t.forName}' : 'booking a ride';
-  return 'You were $what $when.';
+  return t.forName != null ? appText.kRideDraftLineFor(t.forName!, when) : appText.kRideDraftLine(when);
 }
 
 /// The booking on the confirm step now, as it would be saved, or null when

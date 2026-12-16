@@ -11,6 +11,7 @@ import 'package:latlong2/latlong.dart';
 import '../data/geo_service.dart';
 import 'ride_draft.dart';
 import 'ride_stops.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// What a saved draft is of.
 enum SavedDraftKind {
@@ -59,7 +60,7 @@ class SavedDraft {
 /// "6 min ago", "just now".
 String draftAgo(DateTime savedAt, DateTime now) {
   final mins = now.difference(savedAt).inMinutes;
-  return mins < 1 ? 'just now' : '$mins min ago';
+  return mins < 1 ? appText.kSavedDraftsJustNow : appText.kSavedDraftsMinAgo('$mins');
 }
 
 // ---- Places ----------------------------------------------------------------
@@ -98,34 +99,34 @@ DraftSummary draftSummary(SavedDraft d, DateTime now) {
     case SavedDraftKind.freight:
       final parts = [
         ?draftText(m['vehicle_name']),
-        if (place('pickup').isNotEmpty && place('drop').isNotEmpty) '${place('pickup')} to ${place('drop')}',
+        if (place('pickup').isNotEmpty && place('drop').isNotEmpty) appText.kSavedDraftsFromTo(place('pickup'), place('drop')),
       ];
       return (
-        line: 'You were booking a Freight move $ago.',
+        line: appText.kSavedDraftsFreightLine(ago),
         detail: parts.join(' · '),
-        go: 'Continue booking',
-        other: 'Start over',
+        go: appText.kSavedDraftsContinueBooking,
+        other: appText.kSavedDraftsStartOver,
       );
     case SavedDraftKind.courier:
       final size = draftText(m['size']);
       final parts = [
-        if (size != null) 'Size ${size.toUpperCase()}',
-        if (place('drop').isNotEmpty) 'to ${place('drop')}',
+        if (size != null) appText.kSavedDraftsSize(size.toUpperCase()),
+        if (place('drop').isNotEmpty) appText.kSavedDraftsTo(place('drop')),
       ];
       return (
-        line: 'You were sending a parcel $ago.',
+        line: appText.kSavedDraftsCourierLine(ago),
         detail: parts.join(' · '),
-        go: 'Continue sending',
-        other: 'Start over',
+        go: appText.kSavedDraftsContinueSending,
+        other: appText.kSavedDraftsStartOver,
       );
     case SavedDraftKind.vehicle:
-      final parts = [?draftText(m['plate']), if (draftText(m['next']) case final n?) '$n next'];
+      final parts = [?draftText(m['plate']), if (draftText(m['next']) case final n?) appText.kSavedDraftsNext(n)];
       return (
-        line: 'You were adding a vehicle $ago.',
+        line: appText.kSavedDraftsVehicleLine(ago),
         detail: parts.join(' · '),
-        go: 'Continue adding',
+        go: appText.kSavedDraftsContinueAdding,
         // The vehicle stays in My vehicles: nothing is thrown away.
-        other: 'Not now',
+        other: appText.kSavedDraftsNotNow,
       );
   }
 }

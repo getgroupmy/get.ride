@@ -4,6 +4,7 @@
 library;
 
 import 'package:latlong2/latlong.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum SavedPlaceKind { home, work, other }
 
@@ -103,8 +104,8 @@ String savedPlaceLine(SavedPlace p) {
 
 /// Why a place can't be saved yet; null when it can.
 String? savedPlaceProblem({required SavedPlaceKind kind, required String name, required String address}) {
-  if (address.trim().isEmpty) return 'Choose the address first';
-  if (kind == SavedPlaceKind.other && name.trim().isEmpty) return 'Give the place a name';
-  if (name.trim().length > 80) return 'The name is too long';
+  if (address.trim().isEmpty) return appText.kSavedPlacesChooseAddress;
+  if (kind == SavedPlaceKind.other && name.trim().isEmpty) return appText.kSavedPlacesGiveName;
+  if (name.trim().length > 80) return appText.kSavedPlacesNameTooLong;
   return null;
 }

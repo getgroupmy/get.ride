@@ -12,17 +12,30 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// What the location is for: what the Android notification says.
 enum ActiveLocationUse {
-  driverOnline('You are online', 'Sharing your location so riders nearby can find you.'),
-  driverTrip('Trip in progress', 'Sharing your location with your passenger.'),
-  riderTrip('Your driver is on the way', 'Sharing your location with your driver.'),
-  meter('Meter Digital is running', 'Measuring the trip for the fare.');
+  driverOnline,
+  driverTrip,
+  riderTrip,
+  meter;
 
-  const ActiveLocationUse(this.title, this.text);
-  final String title;
-  final String text;
+  /// The notification's title, in the app's language.
+  String get title => switch (this) {
+    driverOnline => appText.kActiveLocationOnline,
+    driverTrip => appText.kActiveLocationTrip,
+    riderTrip => appText.kActiveLocationRider,
+    meter => appText.kActiveLocationMeter,
+  };
+
+  /// The notification's text.
+  String get text => switch (this) {
+    driverOnline => appText.kActiveLocationOnlineText,
+    driverTrip => appText.kActiveLocationTripText,
+    riderTrip => appText.kActiveLocationRiderText,
+    meter => appText.kActiveLocationMeterText,
+  };
 }
 
 /// How often Android is asked for a fix while someone is driving: as often as
@@ -53,7 +66,7 @@ LocationSettings activeLocationSettings(
         foregroundNotificationConfig: ForegroundNotificationConfig(
           notificationTitle: use.title,
           notificationText: use.text,
-          notificationChannelName: 'Live location',
+          notificationChannelName: appText.kActiveLocationChannel,
           enableWakeLock: true,
           setOngoing: true,
         ),

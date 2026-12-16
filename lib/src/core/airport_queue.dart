@@ -8,6 +8,7 @@
 library;
 
 import 'dart:math' as math;
+import '../l10n/l10n.dart' show appText;
 
 // ---------------------------------------------------------------------------
 // Doors (the airport's gates in `multi_gate`)
@@ -176,7 +177,7 @@ List<AirportDoor> doorsFor(
 String? guideLinkLabel(AirportDoor d) {
   final n = d.guide.length;
   if (n == 0) return null;
-  return 'How to get there · $n step${n == 1 ? '' : 's'} ›';
+  return n == 1 ? appText.kAirportQueueGuideStep('$n') : appText.kAirportQueueGuideSteps('$n');
 }
 
 /// [steps] with step [i] moved one place ([dir] -1 up, +1 down); the same
@@ -1070,8 +1071,7 @@ EmptyOutcome emptyOutcome(EmptyAction a, int nearbyAfterMin) => switch (a) {
 /// Why an airport request closed (`ride_requests.cancel_reason`).
 const airportNoDriverReason = 'AIRPORT_NO_DRIVER';
 
-const airportNoDriverMessage =
-    'No airport driver is free right now. Please try again in a few minutes.';
+String get airportNoDriverMessage => appText.kAirportQueueNoDriver;
 
 // ---------------------------------------------------------------------------
 // The driver's state (airport_driver_state)
@@ -1099,7 +1099,6 @@ class DriverAirportState {
 
   /// The queue is a place's (0258), not an airport's: "place" in the words.
   final bool place;
-  String get _noun => place ? 'place' : 'airport';
 
   final DriverAirportStage stage;
 
@@ -1152,40 +1151,39 @@ class DriverAirportState {
 
   /// The airport's code, else its name.
   String get where =>
-      code.isNotEmpty ? code : (airport.isNotEmpty ? airport : 'the $_noun');
+      code.isNotEmpty ? code : (airport.isNotEmpty ? airport : (place ? appText.kAirportQueueThePlace : appText.kAirportQueueTheAirport));
 
-  String get _queueName => service.isEmpty ? '$_noun queue' : '$service queue';
+  String get _queueName => service.isNotEmpty
+      ? appText.kAirportQueueServiceQueue(service)
+      : (place ? appText.kAirportQueuePlaceQueue : appText.kAirportQueueAirportQueue);
 
   /// The pill on the card.
   String get title => switch (stage) {
-    DriverAirportStage.outside => 'Outside the $_noun',
-    DriverAirportStage.around => 'At $where',
-    DriverAirportStage.dropped => 'Dropped off at $where',
-    DriverAirportStage.queued => 'In the $_queueName',
-    DriverAirportStage.offer => place ? 'Queue order' : 'Airport order',
-    DriverAirportStage.refused => "Can't join the queue",
+    DriverAirportStage.outside => place ? appText.kAirportQueueOutsidePlace : appText.kAirportQueueOutsideAirport,
+    DriverAirportStage.around => appText.kAirportQueueAt(where),
+    DriverAirportStage.dropped => appText.kAirportQueueDroppedAt(where),
+    DriverAirportStage.queued => appText.kAirportQueueInQueue(_queueName),
+    DriverAirportStage.offer => place ? appText.kAirportQueueQueueOrder : appText.kAirportQueueAirportOrder,
+    DriverAirportStage.refused => appText.kAirportQueueCantJoin,
   };
 
   /// The card's message.
   String get message => switch (stage) {
-    DriverAirportStage.outside => 'Normal orders.',
+    DriverAirportStage.outside => appText.kAirportQueueNormalOrders,
     DriverAirportStage.around =>
-      'Go to the waiting zone to receive $_noun orders.',
+      place ? appText.kAirportQueueGoToZonePlace : appText.kAirportQueueGoToZoneAirport,
     DriverAirportStage.dropped =>
-      'Go to the waiting zone within ${minutesLeft ?? 0} min to join the $_queueName.',
+      appText.kAirportQueueGoWithin('${minutesLeft ?? 0}', _queueName),
     DriverAirportStage.queued =>
       outside
-          ? 'You left the waiting zone. Go back within ${graceMin ?? 0} min to keep your place.'
-          : 'of ${total ?? 0} waiting · stay in the zone to keep your place',
-    DriverAirportStage.offer => door ?? 'Pickup at the $_noun',
+          ? appText.kAirportQueueLeftZone('${graceMin ?? 0}')
+          : appText.kAirportQueueOfWaiting('${total ?? 0}'),
+    DriverAirportStage.offer => door ?? (place ? appText.kAirportQueuePickupAtPlace : appText.kAirportQueuePickupAtAirport),
     DriverAirportStage.refused =>
       reason == 'no_service'
-          ? "Your vehicle has no approved service type yet, so it can't join $_article $_noun queue. "
-                'Choose one on your vehicle, or ask support to approve it.'
-          : 'Only drivers who dropped off at $where can wait for $_noun orders.',
+          ? (place ? appText.kAirportQueueNoServicePlace : appText.kAirportQueueNoServiceAirport)
+          : (place ? appText.kAirportQueueDropFirstPlace(where) : appText.kAirportQueueDropFirstAirport(where)),
   };
-
-  String get _article => place ? 'a' : 'an';
 
   bool get showCard => stage != DriverAirportStage.outside;
 }

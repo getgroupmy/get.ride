@@ -8,13 +8,34 @@
 // the admin allows choosing; else the admin's fixed icon; else the admin's
 // schedule (the first window in the list that covers today wins).
 
+import '../l10n/l10n.dart' show appText;
+
 /// One icon. [id] names its iOS icon set (`AppIcon-<id>`), its Android
 /// alias (`AppIcon_<id>`) and its previews (`assets/app_icons/<id>.webp`).
 class AppIconDef {
-  const AppIconDef(this.id, this.name, this.group);
+  const AppIconDef(this.id, this._name, this.group);
 
   final String id;
-  final String name;
+  final String _name;
+
+  /// The icon's name in the app's language (the brand marks and sale dates
+  /// as they are).
+  String get name => switch (id) {
+    standardAppIcon => appText.kAppIconsStandard,
+    'chinese_new_year' => appText.kAppIconsChineseNewYear,
+    'thaipusam' => appText.kAppIconsThaipusam,
+    'ramadan' => appText.kAppIconsRamadan,
+    'hari_raya' => appText.kAppIconsHariRaya,
+    'harvest' => appText.kAppIconsHarvest,
+    'merdeka' => appText.kAppIconsMerdeka,
+    'mid_autumn' => appText.kAppIconsMidAutumn,
+    'deepavali' => appText.kAppIconsDeepavali,
+    'christmas' => appText.kAppIconsChristmas,
+    'new_year' => appText.kAppIconsNewYear,
+    'monsoon' => appText.kAppIconsMonsoon,
+    'payday' => appText.kAppIconsPayday,
+    _ => _name,
+  };
   final AppIconGroup group;
 
   String preview({required bool dark}) => 'assets/app_icons/$id${dark ? '_dark' : ''}.webp';

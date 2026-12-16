@@ -4,6 +4,7 @@
 import 'package:intl/intl.dart';
 
 import '../data/models.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Which side of the ride a message comes from (`ride_messages.sender_role`).
 enum RideChatRole {
@@ -50,9 +51,9 @@ enum RideMessageStatus {
   };
 
   String get label => switch (this) {
-    sent => 'Sent',
-    delivered => 'Delivered',
-    read => 'Read',
+    sent => appText.kRideChatSent,
+    delivered => appText.kRideChatDelivered,
+    read => appText.kRideChatRead,
   };
 }
 
@@ -203,9 +204,9 @@ class RideMessage {
 
   /// One line for a preview or a notification (as `ride_message_push_body`).
   String get summary => switch (type) {
-    RideMessageType.location => 'Shared a location',
-    RideMessageType.audio => 'Sent a voice note',
-    RideMessageType.image => caption == null ? 'Sent a photo' : 'Photo: $caption',
+    RideMessageType.location => appText.kRideChatSharedLocation,
+    RideMessageType.audio => appText.kRideChatSentVoiceNote,
+    RideMessageType.image => caption == null ? appText.kRideChatSentPhoto : appText.kRideChatPhotoCaption(caption!),
     _ => (body ?? '').trim(),
   };
 }
@@ -257,8 +258,8 @@ String rideChatContentType(RideMessageType kind, String ext) {
 
 /// Why a picked photo can't be sent, or null.
 String? ridePhotoProblem(int bytes) {
-  if (bytes <= 0) return "That photo couldn't be read.";
-  if (bytes > rideChatMediaMaxBytes) return 'Choose a photo under 15 MB.';
+  if (bytes <= 0) return appText.kRideChatPhotoUnreadable;
+  if (bytes > rideChatMediaMaxBytes) return appText.kRideChatPhotoTooBig;
   return null;
 }
 
@@ -285,8 +286,8 @@ RideChatRole? rideChatRoleFor(RideRequest ride, String? userId) {
 
 /// The lines each side can send with one tap.
 List<String> rideQuickReplies(RideChatRole role) => switch (role) {
-  RideChatRole.rider => const ["I'm at the pickup point", 'Running 2 minutes late', 'Please call me', 'OK'],
-  RideChatRole.partner => const ["I've arrived", "I'm on my way", 'Stuck in traffic, 5 minutes', 'OK'],
+  RideChatRole.rider => [appText.kRideChatRiderAtPickup, appText.kRideChatRiderLate, appText.kRideChatRiderCallMe, appText.kRideChatOk],
+  RideChatRole.partner => [appText.kRideChatDriverArrived, appText.kRideChatDriverOnWay, appText.kRideChatDriverTraffic, appText.kRideChatOk],
 };
 
 /// Whether the chat takes new messages: only while a driver is on the job
@@ -340,8 +341,8 @@ String rideChatDayLabel(DateTime day, DateTime now) {
   final d = DateTime(day.year, day.month, day.day);
   final today = DateTime(now.year, now.month, now.day);
   final diff = today.difference(d).inDays;
-  if (diff == 0) return 'Today';
-  if (diff == 1) return 'Yesterday';
+  if (diff == 0) return appText.kRideChatToday;
+  if (diff == 1) return appText.kRideChatYesterday;
   if (diff > 1 && diff < 7) return DateFormat('EEEE').format(d);
   return DateFormat(d.year == now.year ? 'd MMM' : 'd MMM yyyy').format(d);
 }
