@@ -9,6 +9,7 @@ import '../../data/account_deletion_repository.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 final accountDeletionCheckProvider = FutureProvider.autoDispose<AccountDeletionCheck>(
   (ref) => ref.watch(accountDeletionRepositoryProvider).check(),
@@ -79,7 +80,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   Future<void> _sendCode() => _run(() async {
     final auth = ref.read(authRepositoryProvider);
     final phone = auth.currentPhone;
-    if (phone == null) throw StateError('Sign in again to delete your account.');
+    if (phone == null) throw StateError(context.t.setDeleteAccountScreenSignInAgain);
     await auth.sendOtp(phone, createUser: false);
     if (mounted) _go(_Step.code);
   });
@@ -106,9 +107,9 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       barrierDismissible: false,
       builder: (c) => AlertDialog(
         key: const ValueKey('account-deleted'),
-        title: const Text('Your account has been deleted'),
-        content: const Text('Thank you for riding with GET.ride. You can sign up again with your number at any time.'),
-        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('Close'))],
+        title: Text(c.t.setDeleteAccountScreenDeletedTitle),
+        content: Text(c.t.setDeleteAccountScreenDeletedBody),
+        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: Text(c.t.setDeleteAccountScreenClose))],
       ),
     );
     await repo.signOutHere();
@@ -125,7 +126,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Delete account'),
+          title: Text(context.t.setDeleteAccountScreenTitle),
           leading: BackButton(
             onPressed: _busy ? null : () => _step == _Step.review ? context.pop() : _go(_Step.review),
           ),
@@ -155,7 +156,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
         children: [
           Text(errorText(e), textAlign: TextAlign.center),
           const SizedBox(height: 12),
-          OutlinedButton(onPressed: () => ref.invalidate(accountDeletionCheckProvider), child: const Text('Try again')),
+          OutlinedButton(onPressed: () => ref.invalidate(accountDeletionCheckProvider), child: Text(context.t.setDeleteAccountScreenTryAgain)),
         ],
       ),
       data: (c) => Column(
@@ -163,7 +164,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
         children: [
           Icon(Icons.person_remove_outlined, size: 48, color: t.colorScheme.error),
           const SizedBox(height: 12),
-          Text('Delete your GET.ride account?', textAlign: TextAlign.center, style: t.textTheme.headlineSmall),
+          Text(context.t.setDeleteAccountScreenQuestion, textAlign: TextAlign.center, style: t.textTheme.headlineSmall),
           const SizedBox(height: 16),
           for (final line in accountDeletionEffects(c))
             Padding(
@@ -191,7 +192,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             // line and counter too, not just the caret.
             scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 96),
             decoration: InputDecoration(
-              labelText: 'Why are you leaving? (optional)',
+              labelText: context.t.setDeleteAccountScreenReason,
               isDense: deleteAccountLandscape(context),
             ),
           ),
@@ -203,7 +204,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
-                  'You have a ride under way. You can delete your account once it ends.',
+                  context.t.setDeleteAccountScreenActiveRide,
                   style: TextStyle(color: t.colorScheme.onErrorContainer),
                 ),
               ),
@@ -239,12 +240,12 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                     foregroundColor: t.colorScheme.onError,
                   ),
                   onPressed: c.activeRide || _busy ? null : _start,
-                  child: const Text('Delete my account', maxLines: 1, overflow: TextOverflow.ellipsis),
+                  child: Text(context.t.setDeleteAccountScreenDeleteMine, maxLines: 1, overflow: TextOverflow.ellipsis),
                 );
                 final keep = TextButton(
                   key: const ValueKey('delete-keep'),
                   onPressed: _busy ? null : () => context.pop(),
-                  child: const Text('Keep my account', maxLines: 1, overflow: TextOverflow.ellipsis),
+                  child: Text(context.t.setDeleteAccountScreenKeepMine, maxLines: 1, overflow: TextOverflow.ellipsis),
                 );
                 // A phone on its side: Keep beside Delete on one row, so the
                 // bar leaves the page most of the height.
@@ -271,7 +272,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          pin ? 'Enter your PIN' : 'Enter the code we sent',
+          pin ? context.t.setDeleteAccountScreenEnterPin : context.t.setDeleteAccountScreenEnterCode,
           key: const ValueKey('delete-step-title'),
           textAlign: TextAlign.center,
           style: t.textTheme.headlineSmall,
@@ -279,8 +280,10 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
         const SizedBox(height: 8),
         Text(
           pin
-              ? 'Confirm it\'s you to delete your account. This can\'t be undone.'
-              : 'We texted a 6-digit code to ${phone ?? 'your number'}. Enter it to delete your account.',
+              ? context.t.setDeleteAccountScreenPinBody
+              : phone == null
+              ? context.t.setDeleteAccountScreenCodeBodyYourNumber
+              : context.t.setDeleteAccountScreenCodeBody(phone),
           textAlign: TextAlign.center,
           style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
@@ -308,7 +311,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
             key: const ValueKey('delete-use-sms'),
             onPressed: _busy ? null : _sendCode,
             icon: Icon(pin ? Icons.sms_outlined : Icons.refresh),
-            label: Text(pin ? 'Use an SMS code instead' : 'Resend code'),
+            label: Text(pin ? context.t.setDeleteAccountScreenUseSms : context.t.setDeleteAccountScreenResend),
           ),
         ),
       ],

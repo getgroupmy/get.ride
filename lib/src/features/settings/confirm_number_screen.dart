@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
+import '../../l10n/l10n.dart';
 
 /// The link in a number change's text (migration 0282): what it would do,
 /// and the confirm.
@@ -78,28 +79,28 @@ class _ConfirmNumberScreenState extends ConsumerState<ConfirmNumberScreen> {
     final t = Theme.of(context);
     final link = _link;
     final status = link?['status'] as String?;
-    final phone = (link?['phone_masked'] as String?) ?? 'the new number';
+    final l = context.t;
+    final phone = (link?['phone_masked'] as String?) ?? l.setConfirmNumberScreenTheNewNumber;
     final (IconData icon, String title, String body) = switch (status) {
       'waiting' => (
         Icons.phone_iphone,
-        'Confirm your new number',
-        'Support is moving your get.ride account to $phone. Once you confirm, you sign in with it, '
-            'and the old number no longer works. Your PIN stays the same.',
+        l.setConfirmNumberScreenWaitingTitle,
+        l.setConfirmNumberScreenWaitingBody(phone),
       ),
       'confirmed' => (
         Icons.check_circle_outline,
-        'Number confirmed',
-        'Your get.ride account now signs in with $phone.',
+        l.setConfirmNumberScreenConfirmedTitle,
+        l.setConfirmNumberScreenConfirmedBody(phone),
       ),
       'expired' || 'cancelled' => (
         Icons.timer_off_outlined,
-        'This link has expired',
-        'Ask support to send a new one.',
+        l.setConfirmNumberScreenExpiredTitle,
+        l.setConfirmNumberScreenExpiredBody,
       ),
-      _ => (Icons.link_off, 'This link is not valid', 'Check the text you got, or ask support to send a new one.'),
+      _ => (Icons.link_off, l.setConfirmNumberScreenInvalidTitle, l.setConfirmNumberScreenInvalidBody),
     };
     return Scaffold(
-      appBar: AppBar(title: const Text('New phone number')),
+      appBar: AppBar(title: Text(l.setConfirmNumberScreenTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -126,10 +127,10 @@ class _ConfirmNumberScreenState extends ConsumerState<ConfirmNumberScreen> {
                         onPressed: _busy ? null : _confirm,
                         child: _busy
                             ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                            : const Text('Confirm new number'),
+                            : Text(l.setConfirmNumberScreenConfirm),
                       )
                     else
-                      OutlinedButton(onPressed: () => context.go('/'), child: const Text('Open get.ride')),
+                      OutlinedButton(onPressed: () => context.go('/'), child: Text(l.setConfirmNumberScreenOpenApp)),
                   ]),
           ),
         ],

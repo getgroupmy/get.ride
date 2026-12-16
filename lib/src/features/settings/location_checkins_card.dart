@@ -17,6 +17,7 @@ import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/page_style_host.dart';
 import '../permissions/permission_actions.dart';
+import '../../l10n/l10n.dart';
 
 /// The admin's switch: passengers may opt in to closed-app check-ins.
 final locationCheckinsConfigProvider = FutureProvider<bool>((ref) async {
@@ -45,19 +46,19 @@ class LocationCheckinsDisclosure extends StatelessWidget {
     key: const ValueKey('location-checkins-disclosure'),
     scrollable: true,
     icon: const Icon(Icons.share_location_outlined),
-    title: const Text('Location all the time'),
+    title: Text(context.t.setLocationCheckinsCardDisclosureTitle),
     content: const Text(backgroundLocationDisclosure),
     actions: [
       TextButton(
         key: const ValueKey('location-checkins-not-now'),
         onPressed: () => Navigator.pop(context, false),
-        child: const Text('Not now'),
+        child: Text(context.t.setLocationCheckinsCardNotNow),
       ),
       FilledButton(
         key: const ValueKey('location-checkins-continue'),
         style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
         onPressed: () => Navigator.pop(context, true),
-        child: const Text('Continue'),
+        child: Text(context.t.setLocationCheckinsCardContinue),
       ),
     ],
   );
@@ -101,7 +102,7 @@ class _LocationCheckinsCardState extends ConsumerState<LocationCheckinsCard> {
       setState(() => _on = on);
       ref.invalidate(profileProvider);
       if (mounted) {
-        showInfo(context, on ? 'Your last location will be shared with GET.ride safety.' : 'Stopped. Nothing is shared when the app is closed.');
+        showInfo(context, on ? context.t.setLocationCheckinsCardTurnedOn : context.t.setLocationCheckinsCardTurnedOff);
       }
     } catch (e) {
       if (mounted) showError(context, e);
@@ -124,9 +125,8 @@ class _LocationCheckinsCardState extends ConsumerState<LocationCheckinsCard> {
         value: on,
         onChanged: _busy ? null : (v) => unawaited(_set(v)),
         secondary: const Icon(Icons.share_location_outlined),
-        title: const Text('Share my last location with GET.ride safety when the app is closed'),
-        subtitle: const Text('Off unless you turn it on. Your approximate location about every 15 minutes, so our '
-            'safety team can see where you last were if you need help. Turn it off any time.'),
+        title: Text(context.t.setLocationCheckinsCardTitle),
+        subtitle: Text(context.t.setLocationCheckinsCardSubtitle),
       ),
     );
   }

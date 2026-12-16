@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/app_icons.dart';
 import '../../data/app_icon_service.dart';
+import '../../l10n/l10n.dart';
 
 /// The Settings row: what is chosen, opening the page.
 class AppIconTile extends ConsumerWidget {
@@ -25,8 +26,8 @@ class AppIconTile extends ConsumerWidget {
       child: ListTile(
         key: const ValueKey('settings-app-icon'),
         leading: const Icon(Icons.apps),
-        title: const Text('App icon'),
-        subtitle: Text(mine?.name ?? 'Automatic'),
+        title: Text(context.t.setAppIconScreenTitle),
+        subtitle: Text(mine?.name ?? context.t.setAppIconScreenAutomatic),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/account/settings/app-icon'),
       ),
@@ -69,7 +70,7 @@ class AppIconScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('App icon')),
+      appBar: AppBar(title: Text(context.t.setAppIconScreenTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -82,7 +83,7 @@ class AppIconScreen extends ConsumerWidget {
                 color: t.colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Text('GET.ride chooses the app icon for now.', style: t.textTheme.bodyLarge),
+              child: Text(context.t.setAppIconScreenLocked, style: t.textTheme.bodyLarge),
             ),
           Card(
             margin: EdgeInsets.zero,
@@ -90,11 +91,11 @@ class AppIconScreen extends ConsumerWidget {
               key: const ValueKey('app-icon-automatic'),
               contentPadding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
               leading: _Preview(icon: appIconById(automatic)!, size: 48),
-              title: const Text('Automatic'),
+              title: Text(context.t.setAppIconScreenAutomatic),
               subtitle: Text(
                 config.automatic
-                    ? 'Changes with festivals, seasons and sales. Now: ${endSentence(appIconById(automatic)!.name)}'
-                    : 'The icon GET.ride chooses: ${endSentence(appIconById(automatic)!.name)}',
+                    ? context.t.setAppIconScreenAutomaticNow(endSentence(appIconById(automatic)!.name))
+                    : context.t.setAppIconScreenChosenByUs(endSentence(appIconById(automatic)!.name)),
               ),
               trailing: selected == automaticAppIcon
                   ? Icon(Icons.check_circle, color: t.colorScheme.primary)
@@ -103,14 +104,13 @@ class AppIconScreen extends ConsumerWidget {
             ),
           ),
           section('GET.ride', AppIconGroup.brand),
-          section('Festivals and seasons', AppIconGroup.festival),
-          section('Sales and payday', AppIconGroup.sale),
+          section(context.t.setAppIconScreenFestivals, AppIconGroup.festival),
+          section(context.t.setAppIconScreenSales, AppIconGroup.sale),
           const SizedBox(height: 20),
           Text(
             Theme.of(context).platform == TargetPlatform.iOS
-                ? 'Your iPhone says so when the icon changes. In dark mode the icon turns dark too.'
-                : 'The new icon shows on your home screen once you leave the app. In dark mode the icon turns '
-                      'dark too.',
+                ? context.t.setAppIconScreenIosNote
+                : context.t.setAppIconScreenAndroidNote,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
         ],

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/navigation_app.dart';
 import '../../providers.dart';
+import '../../l10n/l10n.dart';
 
 /// Whether Waze is on this phone: the app's own `waze://` link can be
 /// opened (Android and iOS declare the scheme for this). Null where it
@@ -49,11 +50,11 @@ class NavigationAppCard extends ConsumerWidget {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Text('Navigation app', style: t.textTheme.titleSmall),
+            child: Text(context.t.setNavigationAppCardTitle, style: t.textTheme.titleSmall),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-            child: Text('Opened by Navigate on a trip.', style: t.textTheme.bodySmall),
+            child: Text(context.t.setNavigationAppCardSubtitle, style: t.textTheme.bodySmall),
           ),
           for (final app in apps)
             () {
@@ -67,7 +68,7 @@ class NavigationAppCard extends ConsumerWidget {
                 subtitle: app != NavigationApp.waze
                     ? null
                     : Text(
-                        missing ? '$wazeNotInstalled. $wazeHint' : wazeHint,
+                        missing ? '${context.t.setNavigationAppCardWazeNotInstalled}. ${context.t.setNavigationAppCardWazeHint}' : context.t.setNavigationAppCardWazeHint,
                         key: const ValueKey('nav-app-waze-hint'),
                       ),
                 trailing: app == selected ? Icon(Icons.check, color: t.colorScheme.primary) : null,

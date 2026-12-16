@@ -8,19 +8,23 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_permissions.dart';
 import '../../core/permission_ask.dart';
 import '../../data/permission_probe.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart';
 
 /// The button that fixes [block].
 String permissionBlockAction(PermissionBlock block) => switch (block) {
-  PermissionBlock.serviceOff => 'Open Location settings',
-  PermissionBlock.locationNotAsked => 'Allow location',
+  PermissionBlock.serviceOff => appText.permPermissionActionsOpenLocationSettings,
+  PermissionBlock.locationNotAsked => appText.permPermissionActionsAllowLocation,
   // After the background-location disclosure: Continue, not "Allow" (Apple).
-  PermissionBlock.notAlways || PermissionBlock.notAllTheTime => 'Continue',
+  PermissionBlock.notAlways || PermissionBlock.notAllTheTime => appText.permPermissionActionsContinue,
   // Android asks in a question of its own; an iPhone changes it in Settings.
   PermissionBlock.notPrecise =>
-    defaultTargetPlatform == TargetPlatform.iOS ? 'Open settings' : 'Allow precise location',
-  PermissionBlock.notificationsNotAsked => 'Allow notifications',
-  PermissionBlock.locationOff || PermissionBlock.notificationsOff => kIsWeb ? 'How to allow' : 'Open settings',
+    defaultTargetPlatform == TargetPlatform.iOS
+        ? appText.permPermissionActionsOpenSettings
+        : appText.permPermissionActionsAllowPrecise,
+  PermissionBlock.notificationsNotAsked => appText.permPermissionActionsAllowNotifications,
+  PermissionBlock.locationOff || PermissionBlock.notificationsOff =>
+    kIsWeb ? appText.permPermissionActionsHowToAllow : appText.permPermissionActionsOpenSettings,
 };
 
 /// The one-line hint under the button, where only Settings can help.
@@ -125,18 +129,22 @@ class PermissionSettingsDialog extends StatelessWidget {
           FilledButton(
             key: const ValueKey('permission-settings-ok'),
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('OK'),
+            child: Text(context.t.permPermissionActionsOk),
           )
         else ...[
           TextButton(
             key: const ValueKey('permission-settings-cancel'),
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not now'),
+            child: Text(context.t.permPermissionActionsNotNow),
           ),
           FilledButton(
             key: const ValueKey('permission-settings-open'),
             onPressed: () => Navigator.pop(context, true),
-            child: Text(serviceOff ? 'Open Location settings' : 'Open settings'),
+            child: Text(
+              serviceOff
+                  ? context.t.permPermissionActionsOpenLocationSettings
+                  : context.t.permPermissionActionsOpenSettings,
+            ),
           ),
         ],
       ],

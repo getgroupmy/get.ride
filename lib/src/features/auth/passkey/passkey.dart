@@ -73,6 +73,7 @@ library;
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../l10n/l10n.dart';
 import 'passkey_failure.dart';
 import 'passkey_stub.dart' if (dart.library.js_interop) 'passkey_web.dart' if (dart.library.io) 'passkey_native.dart';
 
@@ -120,7 +121,7 @@ Future<PasskeyResult> enrolPasskey(GoTrueClient auth) async {
   } on AuthException catch (e) {
     return (
       outcome: PasskeyOutcome.failed,
-      message: e.code == 'passkey_disabled' ? 'Passkeys are not switched on for this system yet.' : e.message,
+      message: e.code == 'passkey_disabled' ? appText.authPasskeyNotSwitchedOn : e.message,
     );
   }
 
@@ -171,7 +172,7 @@ Future<PasskeyResult> signInWithPasskey(GoTrueClient auth, {String? captchaToken
     // person pressing the button cannot fix it.
     return (
       outcome: PasskeyOutcome.failed,
-      message: e.code == 'passkey_disabled' ? 'Passkeys are not switched on for this system yet.' : e.message,
+      message: e.code == 'passkey_disabled' ? appText.authPasskeyNotSwitchedOn : e.message,
     );
   }
 

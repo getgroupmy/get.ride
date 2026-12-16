@@ -21,6 +21,8 @@
 /// the web implementation throws this with it.
 library;
 
+import '../../../l10n/l10n.dart';
+
 /// Thrown by a platform implementation when the ceremony failed for a
 /// stated reason.
 class PasskeyFailure implements Exception {
@@ -43,19 +45,12 @@ class PasskeyFailure implements Exception {
 /// classifier that matched on a re-typed copy of the words would drift
 /// the first time somebody improved the wording, and drift silently --
 /// the box would simply go back to being red.
-const passkeyDomainNotAssociated =
-    'This app is not set up for passkeys on this system yet. It is a '
-    'setting on the site rather than anything you have done. '
-    'Please tell GET.ride support, and sign in with your PIN '
-    'for now.';
+String get passkeyDomainNotAssociated => appText.authPasskeyFailureDomainNotAssociated;
 
 /// The sentence for a browser that refused because the site's passkey
 /// setting (Supabase → Authentication → Passkeys, Relying Party ID) does
 /// not match the page's address: a `SecurityError`.
-const passkeySiteMismatch =
-    "Your browser refused the passkey: this site's passkey setting doesn't match "
-    'its address. It is a setting on the site rather than anything you have done. '
-    'Please tell GET.ride support, and sign in with your PIN for now.';
+String get passkeySiteMismatch => appText.authPasskeyFailureSiteMismatch;
 
 /// What to say when a browser's WebAuthn call failed with the
 /// `DOMException` [name]; null for a dismissal or a timeout, which say
@@ -63,15 +58,15 @@ const passkeySiteMismatch =
 String? webPasskeyRefusal(String name, {required bool creating}) => switch (name) {
   'NotAllowedError' || 'AbortError' || '' => null,
   'SecurityError' => passkeySiteMismatch,
-  'InvalidStateError' when creating => 'A passkey for this account is already saved on this device.',
+  'InvalidStateError' when creating => appText.authPasskeyFailureAlreadySaved,
   'NotSupportedError' =>
-    "This browser can't ${creating ? 'save' : 'use'} a passkey. Try another browser, or sign in with your PIN.",
+    creating ? appText.authPasskeyFailureBrowserCantSave : appText.authPasskeyFailureBrowserCantUse,
   'ConstraintError' =>
-    "This device can't ${creating ? 'save' : 'use'} a passkey without a screen lock. "
-        'Turn on a screen lock or fingerprint, then try again.',
+    creating ? appText.authPasskeyFailureNoScreenLockSave : appText.authPasskeyFailureNoScreenLockUse,
   _ =>
-    'Your browser refused the passkey ($name). '
-        '${creating ? 'Try again, or sign in with your PIN.' : 'Sign in with your PIN instead.'}',
+    creating
+        ? appText.authPasskeyFailureBrowserRefusedCreating(name)
+        : appText.authPasskeyFailureBrowserRefusedSignIn(name),
 };
 
 /// Whether a failure is the SITE not being configured.
