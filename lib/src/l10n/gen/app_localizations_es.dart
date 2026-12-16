@@ -1553,17 +1553,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get gigSetHire => 'Contratación por tiempo';
+  String get gigSetHire => 'Alquiler por tiempo';
 
   @override
   String get gigSetHireIntro =>
       'Lo que ofreces y tus tarifas. Los pasajeros te contratan por hora, día, semana o mes.';
 
   @override
-  String get gigSetHireGetride => 'Tarifas de contratación de get.ride';
+  String get gigSetHireGetride => 'Tarifas de alquiler de get.ride';
 
   @override
-  String get gigSetHireOwn => 'Mis propias tarifas de contratación';
+  String get gigSetHireOwn => 'Mis propias tarifas de alquiler';
 
   @override
   String get gigSetHireOwnSub => 'Defínelas abajo';
@@ -1641,7 +1641,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Busca o toca en el mapa adonde va el pasajero.';
 
   @override
-  String get gigSetOrHire => 'O contratar por tiempo';
+  String get gigSetOrHire => 'O alquiler por tiempo';
 
   @override
   String get gigSetFindingYou => 'Buscando dónde estás…';
@@ -1710,7 +1710,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gigSetLongRoundSub =>
-      'Quizá convenga más la contratación por hora: el pasajero te tiene por horas.';
+      'Quizá convenga más el alquiler por hora: el pasajero te tiene por horas.';
 
   @override
   String get gigSetSwitch => 'Cambiar';
@@ -2031,7 +2031,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'myGiG no está disponible para tu tipo de servicio de socio aquí.';
+      'myGiG no está disponible para tu tipo de Partner Service aquí.';
 
   @override
   String get gigSetSheetIntro =>
@@ -3079,11 +3079,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gigTripNoBookingsHint =>
-      'En los detalles del viaje, elige Más tarde o contratación por tiempo para reservar un pasajero con anticipación.';
+      'En los detalles del viaje, elige Más tarde o alquiler por tiempo para reservar un pasajero con anticipación.';
 
   @override
   String get gigTripScheduledNote =>
-      'Viajes para más tarde y contrataciones por tiempo que reservaste con myGiG. Cada día de una contratación diaria, semanal o mensual empieza aquí.';
+      'Viajes para más tarde y alquileres por tiempo que reservaste con myGiG. Cada día de un alquiler diario, semanal o mensual empieza aquí.';
 
   @override
   String gigTripReceivedCashQ(String amount) {
@@ -3200,7 +3200,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get gigTripEndHire => 'Terminar contratación';
+  String get gigTripEndHire => 'Terminar alquiler';
 
   @override
   String get gigTripNoShowQ => '¿El pasajero no llegó?';
@@ -4357,10 +4357,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo actualizar la disponibilidad. Inténtalo de nuevo.';
 
   @override
-  String get apprCourierEnabled => 'Courier activado.';
+  String get apprCourierEnabled => 'Mensajería activada.';
 
   @override
-  String get apprCourierRemoved => 'Courier quitado.';
+  String get apprCourierRemoved => 'Mensajería quitada.';
 
   @override
   String get apprCantChangeServices =>
@@ -4411,10 +4411,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get apprServices => 'Servicios';
 
   @override
-  String get apprCourierEnabledRemove => 'Courier activado · quitar';
+  String get apprCourierEnabledRemove => 'Mensajería activada · quitar';
 
   @override
-  String get apprEnableCourier => 'Activar Courier';
+  String get apprEnableCourier => 'Activar Mensajería';
 
   @override
   String get apprDriverNo => 'N.º de conductor';
@@ -8519,7 +8519,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Tu empresa paga los viajes que reserva su gente: viajes en la ciudad, viajes programados, Freight y Courier. Reserva como siempre y elige \"Business: (tu empresa)\" como pago.';
+      'Tu empresa paga los viajes que reserva su gente: viajes en la ciudad, viajes programados, Carga y Mensajería. Reserva como siempre y elige \"Business: (tu empresa)\" como pago.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8694,7 +8694,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bizRuleFreight =>
-      'Quienes reservan pueden reservar Freight y Courier';
+      'Quienes reservan pueden reservar Carga y Mensajería';
 
   @override
   String get bizSaveRules => 'Guardar reglas';
@@ -9836,7 +9836,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tu nacionalidad se compara con tu identificación en los siguientes pasos.';
 
   @override
-  String get drvRegDriverPermit => 'Permiso de conducir';
+  String get drvRegDriverPermit => 'Permiso de conductor';
 
   @override
   String get drvRegVehicleService => 'Servicio con vehículo';
@@ -14627,7 +14627,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeTapMapDestination => 'Toca el mapa para fijar el destino';
 
   @override
-  String get homeTapMapDropOff => 'Toca el mapa para fijar el punto de llegada';
+  String get homeTapMapDropOff => 'Toca el mapa para fijar el destino';
 
   @override
   String get homeScheduledNotAvailableNow =>
@@ -14860,7 +14860,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get confirmPickup => 'Recogida';
 
   @override
-  String get confirmDropOff => 'Llegada';
+  String get confirmDropOff => 'Destino';
 
   @override
   String confirmFromPlace(String place) {
@@ -15319,7 +15319,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'Anfitrión familiar';
+  String get confirmFamilyHost => 'Anfitrión de Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15516,16 +15516,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String trackDriverAcceptedNewDrop(String fare) {
-    return 'Tu conductor aceptó el nuevo punto de llegada — $fare.';
+    return 'Tu conductor aceptó el nuevo destino — $fare.';
   }
 
   @override
-  String get trackDriverKeptDrop =>
-      'Tu conductor mantuvo el punto de llegada original.';
+  String get trackDriverKeptDrop => 'Tu conductor mantuvo el destino original.';
 
   @override
   String trackDropUpdated(String fare) {
-    return 'Punto de llegada actualizado — $fare.';
+    return 'Destino actualizado — $fare.';
   }
 
   @override
@@ -15702,7 +15701,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String trackNewDropWait(String place, String fare, String countdown) {
-    return 'Nuevo punto de llegada: $place · $fare$countdown. Sigues yendo al punto original hasta que el conductor acepte.';
+    return 'Nuevo destino: $place · $fare$countdown. Sigues yendo al destino original hasta que el conductor acepte.';
   }
 
   @override
@@ -15878,10 +15877,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo el pasajero y el conductor de este viaje pueden chatear aquí.';
 
   @override
-  String get tripChatYourDriverC2c => 'Tu conductor · Ciudad a ciudad';
+  String get tripChatYourDriverC2c => 'Tu conductor · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Tu pasajero · Ciudad a ciudad';
+  String get tripChatYourPassengerC2c => 'Tu pasajero · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16069,7 +16068,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String tripReceiptDroppedOff(String time) {
-    return 'Llegada a las $time';
+    return 'Llegó al destino a las $time';
   }
 
   @override
@@ -16274,7 +16273,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tripScheduledPickup => 'Recogida';
 
   @override
-  String get tripScheduledNoDropOff => 'Sin punto de llegada';
+  String get tripScheduledNoDropOff => 'Sin destino definido';
 
   @override
   String get tripScheduledDestination => 'Destino';
@@ -16493,7 +16492,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String placesAirportNameDropOff(String airport) {
-    return '$airport · llegada';
+    return '$airport · destino';
   }
 
   @override
@@ -16506,7 +16505,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get placesConfirmPickup => 'Confirmar recogida';
 
   @override
-  String get placesConfirmDropOff => 'Confirmar llegada';
+  String get placesConfirmDropOff => 'Confirmar destino';
 
   @override
   String get placesNoStepsYet => 'Aún no hay pasos.';
@@ -17083,7 +17082,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get walletNotPaid => 'No pagado';
 
   @override
-  String get walletFamilyPlan => 'Plan familiar';
+  String get walletFamilyPlan => 'Plan Family';
 
   @override
   String walletPlusFamilyLine(String line) {
@@ -19364,7 +19363,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get freightOfferGone => 'Esa oferta ya no está disponible.';
 
   @override
-  String get cityToCity => 'Ciudad a Ciudad';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19386,7 +19385,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Aún no tienes viajes Ciudad a Ciudad. Planea uno arriba.';
+      'Aún no tienes viajes City to City. Planea uno arriba.';
 
   @override
   String get cityOffersFromDrivers => 'Ofertas de conductores';
@@ -19781,7 +19780,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'Anfitrión de la familia';
+  String get cityFamilyHost => 'Anfitrión de Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -20050,7 +20049,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Sugerido $suggested: tarifa base $card + Ciudad a Ciudad $addOn';
+    return 'Sugerido $suggested: tarifa base $card + City to City $addOn';
   }
 
   @override
@@ -20061,7 +20060,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Ciudad a Ciudad aún no está disponible desde $place.';
+    return 'City to City aún no está disponible desde $place.';
   }
 
   @override
@@ -21091,10 +21090,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get familyRemove => 'Quitar';
 
   @override
-  String get familyTitle => 'Familia';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'Familia aún no está disponible en tu zona';
+  String get familyNotAvailable => 'Family aún no está disponible en tu zona';
 
   @override
   String get familyRideAsFamily => 'Viaja en familia';
@@ -21387,7 +21386,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get familyInviteAppBar => 'Invitación familiar';
+  String get familyInviteAppBar => 'Invitación a Family';
 
   @override
   String get familyNotNow => 'Ahora no';
@@ -21424,7 +21423,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get familyCodeChecked =>
-      'Código verificado. Recibes un mensaje en la recogida y en la llegada.';
+      'Código verificado. Recibes un mensaje en la recogida y en el destino.';
 
   @override
   String get familyCodeLocked =>
@@ -21432,7 +21431,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get familyCodeNeeded =>
-      'El viaje no puede empezar sin el código. Recibes un mensaje en la recogida y en la llegada.';
+      'El viaje no puede empezar sin el código. Recibes un mensaje en la recogida y en el destino.';
 
   @override
   String get familyNewCode => 'Código nuevo';

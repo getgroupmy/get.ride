@@ -345,7 +345,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gigDelAnotherPlace => '其他地点';
 
   @override
-  String get gigDelPickupLocation => '取件位置';
+  String get gigDelPickupLocation => '取件地点';
 
   @override
   String get gigDelChange => '更改';
@@ -1961,7 +1961,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gigSetNotOfferedTitle => '此处不提供 myGiG';
 
   @override
-  String get gigSetNotOfferedBody => '此处不为您的伙伴服务类型提供 myGiG。';
+  String get gigSetNotOfferedBody => '此处不为您的 Partner Service 类型提供 myGiG。';
 
   @override
   String get gigSetSheetIntro => '有乘客拦下了您。对方手机上有 get.ride 应用吗？';
@@ -3570,7 +3570,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprTabPendingUpload => '待上传';
 
   @override
-  String get apprTabPermits => '许可证';
+  String get apprTabPermits => '准证';
 
   @override
   String get apprNoLiveSelfies => '没有待验证的实时自拍';
@@ -4827,7 +4827,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprOwnerPhone => '车主电话';
 
   @override
-  String get apprSectionServicesPermits => '服务与许可证';
+  String get apprSectionServicesPermits => '服务与准证';
 
   @override
   String apprWhoCanDrive(String count) {
@@ -4982,22 +4982,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprBypassOff => '电召车豁免已关闭。';
 
   @override
-  String get apprPermitRevoked => '许可证已撤销。';
+  String get apprPermitRevoked => '准证已撤销。';
 
   @override
-  String get apprCantManagePermits => '您无法管理此车辆的许可证。';
+  String get apprCantManagePermits => '您无法管理此车辆的准证。';
 
   @override
-  String get apprPermitNotOnFile => '该许可证已不在记录中。';
+  String get apprPermitNotOnFile => '该准证已不在记录中。';
 
   @override
-  String get apprCouldNotUpdatePermit => '无法更新许可证。请重试。';
+  String get apprCouldNotUpdatePermit => '无法更新准证。请重试。';
 
   @override
-  String get apprPermitDetailsUnavailable => '此处无法查看许可证详情。';
+  String get apprPermitDetailsUnavailable => '此处无法查看准证详情。';
 
   @override
-  String get apprNoPermitsConfigured => '此车辆未配置许可证。';
+  String get apprNoPermitsConfigured => '此车辆未配置准证。';
 
   @override
   String get apprVehicleAge => '车龄';
@@ -5038,10 +5038,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get apprBypassHelp => '允许此车辆在没有有效许可证的情况下接电召车订单。';
+  String get apprBypassHelp => '允许此车辆在没有有效准证的情况下接电召车订单。';
 
   @override
-  String get apprBypassTitle => '电召车许可证豁免';
+  String get apprBypassTitle => '电召车准证豁免';
 
   @override
   String get apprPermitOnFile => '已存档';
@@ -5058,13 +5058,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get apprPermit => '许可证';
+  String get apprPermit => '准证';
 
   @override
   String get apprReplace => '替换';
 
   @override
-  String get apprNoPermitApplies => '此车辆不在您的范围内，或不适用任何许可证。';
+  String get apprNoPermitApplies => '此车辆不在您的范围内，或不适用任何准证。';
 
   @override
   String get apprPdfUnreadable => '无法读取该 PDF。请改用照片。';
@@ -5077,17 +5077,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String apprPermitPlateMismatch(String permitPlate, String vehiclePlate) {
-    return '此许可证显示车牌为 $permitPlate——不是 $vehiclePlate。请确认是否为正确的许可证。';
+    return '此准证显示车牌为 $permitPlate——不是 $vehiclePlate。请确认是否为正确的准证。';
   }
 
   @override
-  String get apprReadFromPermit => '已从许可证读取。保存前请检查资料。';
+  String get apprReadFromPermit => '已从准证读取。保存前请检查资料。';
 
   @override
-  String get apprCantScanPermits => '您无法扫描许可证。';
+  String get apprCantScanPermits => '您无法扫描准证。';
 
   @override
-  String get apprCouldNotReadPermit => '无法读取许可证。请改为手动输入资料。';
+  String get apprCouldNotReadPermit => '无法读取准证。请改为手动输入资料。';
 
   @override
   String apprNameSaved(String name) {
@@ -5095,10 +5095,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get apprCouldNotSavePermit => '无法保存许可证。请重试。';
+  String get apprCouldNotSavePermit => '无法保存准证。请重试。';
 
   @override
-  String get apprPutPermitOnFile => '为此车辆存档许可证。';
+  String get apprPutPermitOnFile => '为此车辆存档准证。';
 
   @override
   String get apprScanAPhoto => '扫描照片';
@@ -5110,27 +5110,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprChooseAPdf => '选择 PDF';
 
   @override
-  String get apprPermitNumber => '许可证号码';
+  String get apprPermitNumber => '准证号码';
 
   @override
-  String get apprSavePermit => '保存许可证';
+  String get apprSavePermit => '保存准证';
 
   @override
   String get apprPutOnFile => '存档';
 
   @override
   String apprPermitReadsFor(String plate) {
-    return '许可证显示车牌为 $plate。';
+    return '准证显示车牌为 $plate。';
   }
 
   @override
   String apprPermitMatches(String plate) {
-    return '许可证与 $plate 相符。';
+    return '准证与 $plate 相符。';
   }
 
   @override
   String apprPermitReadsForNot(String permitPlate, String vehiclePlate) {
-    return '许可证显示车牌为 $permitPlate——不是 $vehiclePlate。';
+    return '准证显示车牌为 $permitPlate——不是 $vehiclePlate。';
   }
 
   @override
@@ -5271,13 +5271,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprStatusUnapprovedDocs => '未批准 · 文件';
 
   @override
-  String get apprStatusPermitPending => '许可证待处理';
+  String get apprStatusPermitPending => '准证待处理';
 
   @override
-  String get apprStatusPermitNotVerified => '许可证未验证';
+  String get apprStatusPermitNotVerified => '准证未验证';
 
   @override
-  String get apprStatusPermitVerified => '许可证已验证';
+  String get apprStatusPermitVerified => '准证已验证';
 
   @override
   String get apprStatusChangesNeeded => '需要修改';
@@ -8161,7 +8161,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      '由公司支付其员工预订的行程：市内行程、预约行程、Freight 和 Courier。照常预订，并选择 \"Business: (您的公司)\" 作为付款方式。';
+      '由公司支付其员工预订的行程：市内行程、预约行程、货运和快递。照常预订，并选择 \"Business: (您的公司)\" 作为付款方式。';
 
   @override
   String bizInvitedAs(String role) {
@@ -8331,7 +8331,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bizCap => '上限';
 
   @override
-  String get bizRuleFreight => '预订人可预订 Freight 和 Courier';
+  String get bizRuleFreight => '预订人可预订货运和快递';
 
   @override
   String get bizSaveRules => '保存规则';
@@ -8920,7 +8920,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reviewImOutside => '我在外面';
 
   @override
-  String get reviewWhereAreYou => '你在哪里？';
+  String get reviewWhereAreYou => '您在哪里？';
 
   @override
   String get reviewWait2Min => '请等 2 分钟';
@@ -8970,7 +8970,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String reviewDemoVoice(String name) {
-    return '“你好，我是 $name。我听得到你。”（演示语音）';
+    return '“您好，我是 $name。我听得到您。”（演示语音）';
   }
 
   @override
@@ -9433,10 +9433,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvRegNoServiceTypes => '此地区暂未提供任何伙伴服务类型。请更改服务地区，或联系客服。';
+  String get drvRegNoServiceTypes =>
+      '此地区暂未提供任何 Partner Service 类型。请更改服务地区，或联系客服。';
 
   @override
-  String get drvRegSearchServiceTypes => '搜索伙伴服务类型';
+  String get drvRegSearchServiceTypes => '搜索 Partner Service 类型';
 
   @override
   String get drvRegMayNotBeEligible => '您可能不符合加入部分服务的资格';
@@ -10020,7 +10021,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvRegSelectArea => '请至少选择一个您将提供服务的国家、州属和城市。';
 
   @override
-  String get drvRegSelectServiceType => '请至少选择一种伙伴服务类型。';
+  String get drvRegSelectServiceType => '请至少选择一种 Partner Service 类型。';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10088,7 +10089,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvRegAreaFromLocation => '已根据您当前的位置填写。如果您将在其他地方工作，请更改。';
 
   @override
-  String get drvRegChooseServiceType => '选择您的伙伴服务类型';
+  String get drvRegChooseServiceType => '选择您的 Partner Service 类型';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -10449,7 +10450,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeFilterRequests => '筛选请求';
 
   @override
-  String get drvHomeMinimumFare => '最低车资';
+  String get drvHomeMinimumFare => '最低车费';
 
   @override
   String drvHomeAdminAllowsUpTo(String amount) {
@@ -10515,7 +10516,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeAnotherDriverGotRide => '另一位司机已接下这趟行程。';
 
   @override
-  String get drvHomeRiderRaisedFare => '乘客提高了车资。您可以接受或重新出价。';
+  String get drvHomeRiderRaisedFare => '乘客提高了车费。您可以接受或重新出价。';
 
   @override
   String get drvHomeRiderDeclinedOffer => '乘客拒绝了您的出价。';
@@ -10525,7 +10526,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return '乘客将车资提高到 $fare。您可以接受或重新出价。';
+    return '乘客将车费提高到 $fare。您可以接受或重新出价。';
   }
 
   @override
@@ -10564,7 +10565,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeOk => '好的';
 
   @override
-  String get drvHomeOfferYourFare => '提出您的车资';
+  String get drvHomeOfferYourFare => '出价';
 
   @override
   String drvHomeDemoAskedNothingSent(String name, String fare) {
@@ -10598,7 +10599,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAFare => '提出车资';
+  String get drvHomeOfferAFare => '出价';
 
   @override
   String get drvHomeDecline => '拒绝';
@@ -10734,7 +10735,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvHomePassengerRaisedFare(String from, String to) {
-    return '乘客将车资从 $from 提高到 $to。';
+    return '乘客将车费从 $from 提高到 $to。';
   }
 
   @override
@@ -10784,7 +10785,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAnotherFare => '提出其他车资';
+  String get drvHomeOfferAnotherFare => '重新出价';
 
   @override
   String get drvHomeSkip => '跳过';
@@ -10826,7 +10827,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeNotAvailableHere => '此处不可用';
 
   @override
-  String get drvHomeTypeNotOfferedHere => '此处不提供您的伙伴服务类型。';
+  String get drvHomeTypeNotOfferedHere => '此处不提供您的 Partner Service 类型。';
 
   @override
   String get drvHomeCantGoOnlineYet => '您暂时无法上线';
@@ -10985,10 +10986,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeGetStarted => '开始';
 
   @override
-  String get drvHomeNoJobsForType => '此处没有适合您伙伴服务类型的订单';
+  String get drvHomeNoJobsForType => '此处没有适合您 Partner Service 类型的订单';
 
   @override
-  String get drvHomeTypeNotOfferedArea => '此地区不提供您的伙伴服务类型。';
+  String get drvHomeTypeNotOfferedArea => '此地区不提供您的 Partner Service 类型。';
 
   @override
   String get drvHomeBackOnline => '您已重新上线';
@@ -11053,7 +11054,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeRide => '行程';
 
   @override
-  String get drvHomePlusMemberFullFare => 'GET.Plus 会员：您可获得全额车资';
+  String get drvHomePlusMemberFullFare => 'GET.Plus 会员：您可获得全额车费';
 
   @override
   String drvHomeDistanceAway(String distance) {
@@ -11084,7 +11085,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvHomeOfferPrice => '出价';
 
   @override
-  String get drvHomeFareRaised => '车资已提高';
+  String get drvHomeFareRaised => '车费已提高';
 
   @override
   String get drvHomeNewRequest => '新请求';
@@ -11344,7 +11345,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvTripWaitAdded(String amount) {
-    return '在下车地点的等候时间使车资增加了 $amount。';
+    return '在下车地点的等候时间使车费增加了 $amount。';
   }
 
   @override
@@ -11461,7 +11462,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get drvTripHandoverExplain =>
-      '需先经乘客同意。接手的伙伴会在车辆所在处与您会面，收取车资并支付佣金，行程结束时将净收入的一部分以 GET credit 转给您。';
+      '需先经乘客同意。接手的伙伴会在车辆所在处与您会面，收取车费并支付佣金，行程结束时将净收入的一部分以 GET credit 转给您。';
 
   @override
   String get drvTripReasonOptional => '原因（可选）';
@@ -11502,12 +11503,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvTripMeetShareSome(String name) {
-    return '您收取车资并支付佣金。行程结束时，净收入的一部分将以 GET credit 转给 $name。';
+    return '您收取车费并支付佣金。行程结束时，净收入的一部分将以 GET credit 转给 $name。';
   }
 
   @override
   String drvTripMeetSharePct(String percent, String name) {
-    return '您收取车资并支付佣金。行程结束时，净收入的 $percent% 将以 GET credit 转给 $name。';
+    return '您收取车费并支付佣金。行程结束时，净收入的 $percent% 将以 GET credit 转给 $name。';
   }
 
   @override
@@ -11569,7 +11570,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripSelectTariff => '选择收费标准';
 
   @override
-  String get drvTripTariffHint => '为此次接客选择车资结构。';
+  String get drvTripTariffHint => '为此次接客选择车费结构。';
 
   @override
   String get drvTripServices => '服务';
@@ -11601,7 +11602,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripStartDriving => '开始驾驶';
 
   @override
-  String get drvTripEstimatedFare => '预计车资';
+  String get drvTripEstimatedFare => '预计车费';
 
   @override
   String get drvTripReadyToRoll => '准备出发';
@@ -11616,7 +11617,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripDropoffCaps => '下车地点';
 
   @override
-  String get drvTripDriveSafely => '请安全驾驶。车资仅为估算；计价表按实际路线和交通收费。';
+  String get drvTripDriveSafely => '请安全驾驶。车费仅为估算；计价表按实际路线和交通收费。';
 
   @override
   String get drvTripStart => '开始';
@@ -11845,12 +11846,12 @@ class AppLocalizationsZh extends AppLocalizations {
     String fare,
     String agreed,
   ) {
-    return '车资按已预订 $planned 公里中实际行驶的 $driven 公里重新计算：$fare，而非 $agreed。';
+    return '车费按已预订 $planned 公里中实际行驶的 $driven 公里重新计算：$fare，而非 $agreed。';
   }
 
   @override
   String drvTripEarlyNoDistance(String fare) {
-    return '无法测量行驶距离，因此维持预订车资 $fare。';
+    return '无法测量行驶距离，因此维持预订车费 $fare。';
   }
 
   @override
@@ -11972,7 +11973,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripCompleteTrip => '完成行程';
 
   @override
-  String get drvTripAddCharges => '添加乘客在车资之外需支付的过路费或其他费用。';
+  String get drvTripAddCharges => '添加乘客在车费之外需支付的过路费或其他费用。';
 
   @override
   String get drvTripTolls => '过路费';
@@ -11995,7 +11996,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvTripComplete => '完成';
 
   @override
-  String get drvTripTripFare => '行程车资';
+  String get drvTripTripFare => '行程车费';
 
   @override
   String drvTripOtherChargesNote(String note) {
@@ -12597,7 +12598,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvVehViewPermit => '查看已上传的准证';
 
   @override
-  String get drvVehMeterDigital => '数码计价表';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => '身份证号码不一致';
@@ -12736,7 +12737,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvVehCouldntDoThat => '操作失败。请重试。';
 
   @override
-  String get drvVehStandGroups => '站点群组';
+  String get drvVehStandGroups => '德士站群组';
 
   @override
   String get drvVehStandGroupsIntro =>
@@ -12979,7 +12980,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvCitySeatDeclineBody(String rider) {
-    return '会通知 $rider，已冻结的车资将退还给对方。';
+    return '会通知 $rider，已冻结的车费将退还给对方。';
   }
 
   @override
@@ -12989,7 +12990,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvCityDecline => '拒绝';
 
   @override
-  String get drvCitySeatTripFinished => '行程已完成。应用内车资扣除佣金后支付给您。';
+  String get drvCitySeatTripFinished => '行程已完成。应用内车费扣除佣金后支付给您。';
 
   @override
   String get drvCityCancelTitle => '取消此行程？';
@@ -13105,7 +13106,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String drvCityFixedFareLine(String amount) {
-    return '此路线固定车资 $amount。';
+    return '此路线固定车费 $amount。';
   }
 
   @override
@@ -13114,7 +13115,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvCityRidersFare => '乘客车资';
+  String get drvCityRidersFare => '乘客车费';
 
   @override
   String get drvCityUploadPermit => '上传准证';
@@ -13160,7 +13161,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get drvCityFixedFareRoute => '此路线为固定车资。';
+  String get drvCityFixedFareRoute => '此路线为固定车费。';
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
@@ -13311,16 +13312,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvCityRiderRated => '乘客为您评分了';
 
   @override
-  String get drvCityTitle => '城际';
+  String get drvCityTitle => 'City to City';
 
   @override
-  String get drvCityBlockedTitle => '您暂时无法接城际行程';
+  String get drvCityBlockedTitle => '您暂时无法接 City to City 行程';
 
   @override
   String get drvCitySkipNoPenalty => '可跳过任何请求：无罚款';
 
   @override
-  String get drvCityNoRequestsTitle => '目前没有城际请求';
+  String get drvCityNoRequestsTitle => '目前没有 City to City 请求';
 
   @override
   String get drvCityNoRequestsBody => '乘客发出请求后，来自您服务地区的请求会显示在这里。';
@@ -13353,7 +13354,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvCityDrivingSinceCard => '大多数路线需要数年驾龄。请添加您驾照的首次签发日期。';
 
   @override
-  String get drvCityNoTripsTitle => '还没有城际行程';
+  String get drvCityNoTripsTitle => '还没有 City to City 行程';
 
   @override
   String get drvCityNoTripsBody => '对请求出价。乘客选择您后，行程会显示在这里。';
@@ -13481,7 +13482,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drvMoneyMeterTrips => '其中计价表 / TEKSI';
 
   @override
-  String get drvMoneyFares => '车资';
+  String get drvMoneyFares => '车费';
 
   @override
   String get drvMoneySurcharges => '附加费';
@@ -14154,7 +14155,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String homeAutoAcceptOffer(String amount) {
-    return '自动接受 $amount 的报价';
+    return '自动接受 $amount 的出价';
   }
 
   @override
@@ -14667,7 +14668,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => '家庭主账户';
+  String get confirmFamilyHost => 'Family 户主';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -14894,7 +14895,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trackYouRaisedFare => '您已提高车费';
 
   @override
-  String get trackOfferChanged => '该报价在您接受前已变更。';
+  String get trackOfferChanged => '该出价在您接受前已变更。';
 
   @override
   String get trackRequestCancelled => '请求已取消';
@@ -14909,7 +14910,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String trackAutoAccept(String amount) {
-    return '自动接受 $amount 的报价';
+    return '自动接受 $amount 的出价';
   }
 
   @override
@@ -15072,18 +15073,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trackAllDriversVerified => '所有司机均已验证';
 
   @override
-  String get trackOneOffer => '1 个报价——选择司机';
+  String get trackOneOffer => '1 个出价——选择司机';
 
   @override
   String trackNOffers(String n) {
-    return '$n 个报价——选择司机';
+    return '$n 个出价——选择司机';
   }
 
   @override
-  String get trackAcceptOneThatSuits => '接受适合您的报价';
+  String get trackAcceptOneThatSuits => '接受适合您的出价';
 
   @override
-  String get trackNoOffersYet => '暂无报价';
+  String get trackNoOffersYet => '暂无出价';
 
   @override
   String get trackRaiseAndSearch => '提高车费并重新搜索';
@@ -15201,10 +15202,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tripChatNotYourRideBody => '只有此行程的乘客和司机可以在这里聊天。';
 
   @override
-  String get tripChatYourDriverC2c => '您的司机 · 城际';
+  String get tripChatYourDriverC2c => '您的司机 · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => '您的乘客 · 城际';
+  String get tripChatYourPassengerC2c => '您的乘客 · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -15392,7 +15393,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tripReceiptPlatformFees => '平台费';
 
   @override
-  String get tripReceiptStandFee => '的士站费';
+  String get tripReceiptStandFee => '德士站费用';
 
   @override
   String get tripReceiptYouEarn => '您的收入';
@@ -16010,7 +16011,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return '城际：您欠 $amount';
+    return 'City to City：您欠 $amount';
   }
 
   @override
@@ -17117,7 +17118,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountIdentityLocked => '姓名、证件号码和照片已锁定';
 
   @override
-  String get accountIdentityLockedBody => '您是已获批准的合作伙伴。如需更改，请联系客服。';
+  String get accountIdentityLockedBody => '您是已获批准的伙伴。如需更改，请联系客服。';
 
   @override
   String get accountFullName => '全名';
@@ -17228,7 +17229,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountDismiss => '关闭';
 
   @override
-  String get accountDriverSignupNote => '拍照之后，您将设置合作伙伴账户：证件、您提供的服务和您的文件。';
+  String get accountDriverSignupNote => '拍照之后，您将设置伙伴账户：证件、您提供的服务和您的文件。';
 
   @override
   String get accountPinMustBe6 => 'PIN 必须是 6 位数字';
@@ -17451,7 +17452,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '已保存到您的个人资料。您的证件、出生日期和性别只能由我们的团队更改。';
 
   @override
-  String get accountContinuePartnerRegistration => '继续合作伙伴注册';
+  String get accountContinuePartnerRegistration => '继续伙伴注册';
 
   @override
   String get accountStartBooking => '开始预订';
@@ -18137,7 +18138,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get courierYourCompany => '您的公司';
 
   @override
-  String get courierRequestSent => '请求已发出。快递员会向您报价。';
+  String get courierRequestSent => '请求已发出。快递员会向您出价。';
 
   @override
   String get courierMyDeliveries => '我的快递';
@@ -18187,7 +18188,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get courierSearchVehicles => '搜索车辆';
 
   @override
-  String get courierBiggerSeeOffer => '使用此车型或更大车型的快递员会看到您的报价。';
+  String get courierBiggerSeeOffer => '使用此车型或更大车型的快递员会看到您的出价。';
 
   @override
   String get courierAddons => '附加服务';
@@ -18322,7 +18323,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get freightRequestSent => '请求已发出。司机会向您报价。';
+  String get freightRequestSent => '请求已发出。司机会向您出价。';
 
   @override
   String get freightMyRequestsTitle => '我的货运请求';
@@ -18391,10 +18392,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freightRemovePhoto => '删除照片';
 
   @override
-  String get freightYourOffer => '您的报价';
+  String get freightYourOffer => '您的出价';
 
   @override
-  String get freightOfferYourFare => '出您的价';
+  String get freightOfferYourFare => '出价';
 
   @override
   String freightTotal(String amount) {
@@ -18453,7 +18454,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freightNotClosedBody => '非封闭厢式';
 
   @override
-  String get freightOptionsAdded => '帮手和选项已加入您的报价。';
+  String get freightOptionsAdded => '帮手和选项已加入您的出价。';
 
   @override
   String get freightProhibitedItems => '违禁物品';
@@ -18489,19 +18490,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freightTryAgain => '重试';
 
   @override
-  String get freightNoDeliveries => '还没有快递。寄个包裹，快递员会向您报价。';
+  String get freightNoDeliveries => '还没有快递。寄个包裹，快递员会向您出价。';
 
   @override
-  String get freightNoRequests => '还没有货运请求。创建一个，司机会向您报价。';
+  String get freightNoRequests => '还没有货运请求。创建一个，司机会向您出价。';
 
   @override
   String get freightCancelTitle => '取消此请求？';
 
   @override
-  String get freightCancelCouriers => '快递员将不再看到它或报价。';
+  String get freightCancelCouriers => '快递员将不再看到它或出价。';
 
   @override
-  String get freightCancelDrivers => '司机将不再看到它或报价。';
+  String get freightCancelDrivers => '司机将不再看到它或出价。';
 
   @override
   String get freightKeepIt => '保留';
@@ -18511,26 +18512,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String freightYourOfferAmount(String amount) {
-    return '您的报价 $amount';
+    return '您的出价 $amount';
   }
 
   @override
-  String get freightWaitingCourierOffers => '等待快递员报价';
+  String get freightWaitingCourierOffers => '等待快递员出价';
 
   @override
-  String get freightWaitingDriverOffers => '等待司机报价';
+  String get freightWaitingDriverOffers => '等待司机出价';
 
   @override
-  String get freightOfferGone => '该报价已不存在。';
+  String get freightOfferGone => '该出价已不存在。';
 
   @override
-  String get cityToCity => '城际';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle => '要去更远？包一辆车去另一个城市，门到门。';
 
   @override
-  String get cityHeroBody => 'GET.ride 显示大多数司机接受的车费。您来选择，司机报价。';
+  String get cityHeroBody => 'GET.ride 显示大多数司机接受的车费。您来选择，司机出价。';
 
   @override
   String get cityPlanATrip => '规划行程';
@@ -18542,10 +18543,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cityYourTrips => '您的行程';
 
   @override
-  String get cityNoTrips => '还没有城际行程。在上方规划一个吧。';
+  String get cityNoTrips => '还没有 City to City 行程。在上方规划一个吧。';
 
   @override
-  String get cityOffersFromDrivers => '司机的报价';
+  String get cityOffersFromDrivers => '司机的出价';
 
   @override
   String get citySeatRequest => '座位请求';
@@ -18923,7 +18924,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => '家庭主账户';
+  String get cityFamilyHost => 'Family 户主';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19187,7 +19188,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return '建议 $suggested：车费标准 $card + 城际 $addOn';
+    return '建议 $suggested：车费标准 $card + City to City $addOn';
   }
 
   @override
@@ -19198,7 +19199,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return '$place暂未提供城际服务。';
+    return '$place暂未提供 City to City 服务。';
   }
 
   @override
@@ -19241,11 +19242,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String cityAcceptNamesOffer(String name) {
-    return '接受 $name 的报价';
+    return '接受 $name 的出价';
   }
 
   @override
-  String get cityAcceptThisOffer => '接受此报价';
+  String get cityAcceptThisOffer => '接受此出价';
 
   @override
   String cityPayAfterSub(String route) {
@@ -20190,10 +20191,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get familyRemove => '移除';
 
   @override
-  String get familyTitle => '家庭';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => '您所在地区暂未开放家庭功能';
+  String get familyNotAvailable => '您所在地区暂未开放 Family 功能';
 
   @override
   String get familyRideAsFamily => '全家一起出行';

@@ -158,7 +158,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelReturns => 'Pengembalian';
 
   @override
-  String get gigDelReturnPct => 'Biaya pengembalian (% dari ongkos kembali)';
+  String get gigDelReturnPct => 'Biaya pengembalian (% dari tarif kembali)';
 
   @override
   String gigDelReturnNote(String max) {
@@ -459,12 +459,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelCodNote(String sender, String pct) {
-    return 'Untuk barangnya, di luar ongkos kirim. Masuk ke GET.wallet $sender setelah terkirim, dikurangi biaya COD $pct%.';
+    return 'Untuk barangnya, di luar tarif pengiriman. Masuk ke GET.wallet $sender setelah terkirim, dikurangi biaya COD $pct%.';
   }
 
   @override
   String gigDelCodNoteFee(String sender, String pct, String fee) {
-    return 'Untuk barangnya, di luar ongkos kirim. Masuk ke GET.wallet $sender setelah terkirim, dikurangi biaya COD $pct% ($fee).';
+    return 'Untuk barangnya, di luar tarif pengiriman. Masuk ke GET.wallet $sender setelah terkirim, dikurangi biaya COD $pct% ($fee).';
   }
 
   @override
@@ -478,12 +478,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelFailTermsShort(String pct) {
-    return 'Pengirim membayar $pct% dari ongkos kembali.';
+    return 'Pengirim membayar $pct% dari tarif kembali.';
   }
 
   @override
   String gigDelFailTerms(String pct, String max, String more) {
-    return 'Pengirim membayar $pct% dari ongkos kembali, hingga $max. $more';
+    return 'Pengirim membayar $pct% dari tarif kembali, hingga $max. $more';
   }
 
   @override
@@ -495,11 +495,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelRecipientAsks => 'Penerima minta dikembalikan';
 
   @override
-  String get gigDelFullReturn => 'Ongkos kembali penuh dibayar oleh:';
+  String get gigDelFullReturn => 'Tarif kembali penuh dibayar oleh:';
 
   @override
   String gigDelFullReturnUpTo(String max) {
-    return 'Ongkos kembali penuh (hingga $max) dibayar oleh:';
+    return 'Tarif kembali penuh (hingga $max) dibayar oleh:';
   }
 
   @override
@@ -529,7 +529,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelRequestEnded =>
-      'Permintaan ini sudah berakhir. Minta pengemudi mengirimnya lagi.';
+      'Permintaan ini sudah berakhir. Minta driver mengirimnya lagi.';
 
   @override
   String get gigDelReadChoose => 'Baca lalu pilih.';
@@ -540,10 +540,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourDriverLower => 'pengemudi Anda';
+  String get gigDelYourDriverLower => 'driver Anda';
 
   @override
-  String get gigDelYourDriver => 'Pengemudi Anda';
+  String get gigDelYourDriver => 'Driver Anda';
 
   @override
   String gigDelToRecipient(String name) {
@@ -587,7 +587,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelCoveredBody(String value) {
-    return 'Jika barang hilang atau rusak saat dibawa pengemudi. Nilai yang dinyatakan $value.';
+    return 'Jika barang hilang atau rusak saat dibawa driver. Nilai yang dinyatakan $value.';
   }
 
   @override
@@ -615,7 +615,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelShownOnDriverPhone =>
-      'Ditunjukkan ke pengirim di ponsel pengemudi';
+      'Ditunjukkan ke pengirim di ponsel driver';
 
   @override
   String get gigDelDeclined => 'Ditolak';
@@ -634,7 +634,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelDeliveryDone => 'Pengiriman selesai';
 
   @override
-  String get gigDelDriverDidntTake => 'Pengemudi tidak mengambil barangnya';
+  String get gigDelDriverDidntTake => 'Driver tidak mengambil barangnya';
 
   @override
   String get gigDelCancelled => 'Pengiriman dibatalkan';
@@ -682,7 +682,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelYourCode =>
-      'Kode pengiriman Anda. Berikan ke pengemudi hanya saat paket sudah Anda terima.';
+      'Kode pengiriman Anda. Berikan ke driver hanya saat paket sudah Anda terima.';
 
   @override
   String gigDelPayOnDelivery(String amount) {
@@ -706,7 +706,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelPayDoorBody(String parts) {
-    return '$parts. Tunai ke pengemudi, atau bayar di sini saat pengemudi di depan pintu Anda.';
+    return '$parts. Tunai ke driver, atau bayar di sini saat driver di depan pintu Anda.';
   }
 
   @override
@@ -718,7 +718,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelPhotoSavedTail => '. Foto disimpan bersama pengiriman.';
 
   @override
-  String get gigDelAtDoor => 'Pengemudi ada di depan pintu';
+  String get gigDelAtDoor => 'Driver ada di depan pintu';
 
   @override
   String get gigDelComingBack => 'Kembali ke pengirim';
@@ -755,7 +755,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigDelPayReturnFirst(String amount) {
-    return 'Bayar dulu ongkos kembali, $amount.';
+    return 'Bayar dulu tarif kembali, $amount.';
   }
 
   @override
@@ -764,14 +764,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigDelDriverConfirmedToo => 'Pengemudi juga sudah mengonfirmasi.';
+  String get gigDelDriverConfirmedToo => 'Driver juga sudah mengonfirmasi.';
 
   @override
-  String get gigDelWaitingDriverConfirm => 'Menunggu pengemudi mengonfirmasi.';
+  String get gigDelWaitingDriverConfirm => 'Menunggu driver mengonfirmasi.';
 
   @override
   String gigDelIPaidCash(String amount) {
-    return 'Saya membayar $amount tunai ke pengemudi';
+    return 'Saya membayar $amount tunai ke driver';
   }
 
   @override
@@ -812,7 +812,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelYourReturnCode =>
-      'Kode pengembalian Anda. Berikan ke pengemudi hanya saat paket sudah kembali ke Anda.';
+      'Kode pengembalian Anda. Berikan ke driver hanya saat paket sudah kembali ke Anda.';
 
   @override
   String gigDelIllBeAt(String place) {
@@ -821,7 +821,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigDelIllBeAtSub =>
-      'Pengemudi langsung membawanya kembali. Saya akan mencocokkannya dengan foto penjemputan.';
+      'Driver langsung membawanya kembali. Saya akan mencocokkannya dengan foto penjemputan.';
 
   @override
   String gigDelAckPay(String amount) {
@@ -839,7 +839,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelAcknowledged => 'Disetujui';
 
   @override
-  String get gigDelDriverBringsBack => 'Pengemudi membawanya kembali ke Anda.';
+  String get gigDelDriverBringsBack => 'Driver membawanya kembali ke Anda.';
 
   @override
   String get gigDelCouldntLoad => 'Gagal memuat pengiriman';
@@ -1046,7 +1046,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigDelFare => 'Ongkos kirim';
+  String get gigDelFare => 'Tarif pengiriman';
 
   @override
   String get gigDelWaiting => 'Biaya tunggu';
@@ -1215,11 +1215,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelPayNowLink => 'Bayar sekarang lewat tautan';
 
   @override
-  String get gigDelCashToDriver => 'Tunai ke pengemudi';
+  String get gigDelCashToDriver => 'Tunai ke driver';
 
   @override
   String get gigDelCashNote =>
-      'Serahkan uang tunai ke pengemudi. Pengemudi mengonfirmasi di aplikasi dan Anda mengonfirmasi di tautan Anda, jadi ada catatan di kedua pihak.';
+      'Serahkan uang tunai ke driver. Driver mengonfirmasi di aplikasi dan Anda mengonfirmasi di tautan Anda, jadi ada catatan di kedua pihak.';
 
   @override
   String gigDelImSendingBack(String sender) {
@@ -1617,7 +1617,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigSetAddAStop => 'Tambah titik singgah';
 
   @override
-  String get gigSetAsDirected => 'Tanpa tujuan · sesuai arahan';
+  String get gigSetAsDirected => 'Tanpa titik turun · sesuai arahan';
 
   @override
   String get gigSetDemoPassenger => 'Penumpang myGiG';
@@ -1655,7 +1655,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigSetNoDropsAt(String place) {
-    return 'Tidak ada pengantaran myGiG di $place';
+    return 'Tidak ada titik antar myGiG di $place';
   }
 
   @override
@@ -1677,10 +1677,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigSetDirectedSub => 'Penumpang memberi tahu tujuan Anda';
 
   @override
-  String get gigSetDropOff => 'Tujuan';
+  String get gigSetDropOff => 'Titik turun';
 
   @override
-  String get gigSetChangeDrop => 'Ubah tujuan';
+  String get gigSetChangeDrop => 'Ubah titik turun';
 
   @override
   String get gigSetAddStop => 'Tambah singgah';
@@ -2005,7 +2005,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigSetTermsStart(String amount) {
-    return '$amount ditagih saat pengemudi Anda mulai.';
+    return '$amount ditagih saat driver Anda mulai.';
   }
 
   @override
@@ -2236,7 +2236,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigSetNotNow => 'Jangan sekarang';
 
   @override
-  String get gigTripYourDriver => 'Pengemudi Anda';
+  String get gigTripYourDriver => 'Driver Anda';
 
   @override
   String gigTripFrom(String place) {
@@ -2293,7 +2293,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripKeptForDriver(String amount) {
-    return '$amount yang Anda bayar diberikan ke pengemudi; sisanya dikembalikan.';
+    return '$amount yang Anda bayar diberikan ke driver; sisanya dikembalikan.';
   }
 
   @override
@@ -2302,27 +2302,27 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripRequestEndedAskAgain =>
-      'Permintaan ini sudah berakhir. Minta pengemudi mengirimnya lagi.';
+      'Permintaan ini sudah berakhir. Minta driver mengirimnya lagi.';
 
   @override
   String get gigTripYourTrip => 'Perjalanan Anda';
 
   @override
-  String get gigTripDriverChanged => 'Pengemudi diganti';
+  String get gigTripDriverChanged => 'Driver diganti';
 
   @override
-  String get gigTripDriverKept => 'Pengemudi tetap';
+  String get gigTripDriverKept => 'Driver tetap';
 
   @override
   String get gigTripRideCancelled => 'Perjalanan dibatalkan';
 
   @override
   String get gigTripNewDriverOnWay =>
-      'Pengemudi baru Anda dalam perjalanan. Periksa pelat nomornya sebelum naik.';
+      'Driver baru Anda dalam perjalanan. Periksa pelat nomornya sebelum naik.';
 
   @override
   String get gigTripFirstDriverKeeps =>
-      'Pengemudi pertama Anda tetap membawa perjalanan Anda. Tidak ada yang berubah.';
+      'Driver pertama Anda tetap membawa perjalanan Anda. Tidak ada yang berubah.';
 
   @override
   String get gigTripCancelledNoCharge =>
@@ -2395,7 +2395,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripDriverCarriesOn =>
-      'Pengemudi Anda melanjutkan rute yang Anda terima.';
+      'Driver Anda melanjutkan rute yang Anda terima.';
 
   @override
   String get gigTripRideNotBooked =>
@@ -2419,7 +2419,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripPriceHigherDecline =>
-      'Harga pengemudi ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi.';
+      'Harga driver ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi.';
 
   @override
   String gigTripModuleFamily(String module) {
@@ -2462,7 +2462,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripCancelFeeCharged(String min, String amount, String pay) {
-    return 'Anda menerima lebih dari $min mnt lalu dan pengemudi sudah dalam perjalanan, jadi biaya pembatalan $amount ditagihkan ke $pay.';
+    return 'Anda menerima lebih dari $min mnt lalu dan driver sudah dalam perjalanan, jadi biaya pembatalan $amount ditagihkan ke $pay.';
   }
 
   @override
@@ -2499,7 +2499,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripUsualPriceLink(String amount) {
-    return 'Harga biasa di aplikasi sekitar $amount. Harga pengemudi ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi get.ride.';
+    return 'Harga biasa di aplikasi sekitar $amount. Harga driver ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi get.ride.';
   }
 
   @override
@@ -2518,7 +2518,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripDriverCancelledRequest =>
-      'Pengemudi membatalkan permintaan ini.';
+      'Driver membatalkan permintaan ini.';
 
   @override
   String get gigTripSeeTrip => 'Lihat perjalanan';
@@ -2528,7 +2528,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'Pengemudi akan mengirim tautan untuk membayar $amount sebelum perjalanan. Atau bayar tunai.';
+    return 'Driver akan mengirim tautan untuk membayar $amount sebelum perjalanan. Atau bayar tunai.';
   }
 
   @override
@@ -2562,7 +2562,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLink(String amount) {
-    return 'Pengemudi akan mengirim tautan untuk membayar $amount.';
+    return 'Driver akan mengirim tautan untuk membayar $amount.';
   }
 
   @override
@@ -2577,17 +2577,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripReassignIntro =>
-      'Harga, perjalanan, dan pembayaran tetap sama. Pengemudi baru menerima dulu, lalu penumpang harus mengonfirmasi pengemudi baru sebelum ada yang berubah.';
+      'Harga, perjalanan, dan pembayaran tetap sama. Driver baru menerima dulu, lalu penumpang harus mengonfirmasi driver baru sebelum ada yang berubah.';
 
   @override
   String get gigTripWhy => 'Alasan';
 
   @override
-  String get gigTripNearbyDrivers => 'Pengemudi myGiG terdekat';
+  String get gigTripNearbyDrivers => 'Driver myGiG terdekat';
 
   @override
   String gigTripNoDriversNear(String km) {
-    return 'Tidak ada pengemudi myGiG dalam $km km saat ini. Masukkan kode pengemudi di bawah.';
+    return 'Tidak ada driver myGiG dalam $km km saat ini. Masukkan kode driver di bawah.';
   }
 
   @override
@@ -2596,14 +2596,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigTripEnterDriverCode => 'Atau masukkan kode pengemudi';
+  String get gigTripEnterDriverCode => 'Atau masukkan kode driver';
 
   @override
   String get gigTripCodeHint => 'Kode My Ride atau QR GET.me';
 
   @override
   String get gigTripNoPhoneConfirmHere =>
-      'Penumpang ini tidak memberi nomor ponsel, jadi mereka mengonfirmasi pengemudi baru di ponsel Anda.';
+      'Penumpang ini tidak memberi nomor ponsel, jadi mereka mengonfirmasi driver baru di ponsel Anda.';
 
   @override
   String gigTripAnswerWithin(String min, String outcome) {
@@ -2623,7 +2623,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gigTripSendToNewDriver => 'Kirim ke pengemudi baru';
+  String get gigTripSendToNewDriver => 'Kirim ke driver baru';
 
   @override
   String get gigTripPassengerTextedLink =>
@@ -2746,7 +2746,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigTripAcceptRide => 'Terima perjalanan';
 
   @override
-  String get gigTripDriverChanging => 'Pengemudi Anda diganti';
+  String get gigTripDriverChanging => 'Driver Anda diganti';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
@@ -2771,7 +2771,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripUnderstandDriver(String name) {
-    return 'Saya paham pengemudi saya sekarang $name';
+    return 'Saya paham driver saya sekarang $name';
   }
 
   @override
@@ -2794,7 +2794,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripConfirmAsDriver(String name) {
-    return 'Konfirmasi $name sebagai pengemudi saya';
+    return 'Konfirmasi $name sebagai driver saya';
   }
 
   @override
@@ -2811,7 +2811,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripDriverIsNow(String name) {
-    return 'Pengemudi Anda sekarang $name.';
+    return 'Driver Anda sekarang $name.';
   }
 
   @override
@@ -2820,16 +2820,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gigTripDriverKeepsRide =>
-      'Pengemudi Anda tetap membawa perjalanan Anda. Tidak ada yang berubah.';
+      'Driver Anda tetap membawa perjalanan Anda. Tidak ada yang berubah.';
 
   @override
   String gigTripDriverChangingTo(String name) {
-    return 'Pengemudi Anda diganti menjadi $name';
+    return 'Driver Anda diganti menjadi $name';
   }
 
   @override
   String gigTripConfirmKeepOrCancel(String name) {
-    return 'Konfirmasi pengemudi baru, tetap dengan $name, atau batalkan gratis.';
+    return 'Konfirmasi driver baru, tetap dengan $name, atau batalkan gratis.';
   }
 
   @override
@@ -2864,7 +2864,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripInFavourites(String name) {
-    return '$name ada di pengemudi favorit Anda. Pesan lagi dari My Ride.';
+    return '$name ada di driver favorit Anda. Pesan lagi dari My Ride.';
   }
 
   @override
@@ -3154,7 +3154,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripPastFreeCancel(String amount) {
-    return 'Sudah lewat waktu batal gratis, jadi biaya pembatalan $amount ditagihkan ke GET.wallet Anda untuk pengemudi.';
+    return 'Sudah lewat waktu batal gratis, jadi biaya pembatalan $amount ditagihkan ke GET.wallet Anda untuk driver.';
   }
 
   @override
@@ -3424,7 +3424,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigTripPickup => 'Titik jemput';
 
   @override
-  String get gigTripDropOff => 'Tujuan';
+  String get gigTripDropOff => 'Titik turun';
 
   @override
   String get gigTripNotAcceptedInTime =>
@@ -3457,7 +3457,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gigTripUsualPriceHere(String amount) {
-    return 'Harga biasa di aplikasi sekitar $amount. Harga pengemudi ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi.';
+    return 'Harga biasa di aplikasi sekitar $amount. Harga driver ini lebih tinggi. Anda bisa menolak dan memesan di aplikasi.';
   }
 
   @override
@@ -3784,7 +3784,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Tidak ada mitra yang punya dokumen menunggu unggahan.';
 
   @override
-  String get apprPuPartnersHeader => 'Penyedia · Mitra · Pengemudi';
+  String get apprPuPartnersHeader => 'Penyedia · Mitra · Driver';
 
   @override
   String get apprPuUsersHeader => 'Pengguna';
@@ -4412,7 +4412,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprEnableCourier => 'Aktifkan Kurir';
 
   @override
-  String get apprDriverNo => 'No. pengemudi';
+  String get apprDriverNo => 'No. driver';
 
   @override
   String get apprMobile => 'Ponsel';
@@ -4522,7 +4522,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprAllTime => 'Sepanjang waktu';
 
   @override
-  String get apprDriverStatistics => 'Statistik pengemudi';
+  String get apprDriverStatistics => 'Statistik driver';
 
   @override
   String apprCouldNotLoadStats(String error) {
@@ -4555,7 +4555,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprStatTotalKm => 'Total KM pekerjaan';
 
   @override
-  String get apprStatCancelledByDriver => 'Dibatalkan oleh pengemudi';
+  String get apprStatCancelledByDriver => 'Dibatalkan oleh driver';
 
   @override
   String get apprStatCancelledByUser => 'Dibatalkan oleh pengguna';
@@ -4632,7 +4632,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get apprDocsTabFootnote =>
-      'Setujui / Tolak meninjau dokumen; Pindai ulang membaca lagi gambar tersimpan dan menampilkan hasil bacanya, tanpa mengubah dokumen; Unggah menambah gambar baru atas nama pengemudi sebagai pengganti tertunda, dan gambar lama yang sudah disetujui tetap berlaku sampai yang baru disetujui. Setiap tindakan memeriksa ulang cakupan dan izin akses Anda di server sebelum ada perubahan.';
+      'Setujui / Tolak meninjau dokumen; Pindai ulang membaca lagi gambar tersimpan dan menampilkan hasil bacanya, tanpa mengubah dokumen; Unggah menambah gambar baru atas nama driver sebagai pengganti tertunda, dan gambar lama yang sudah disetujui tetap berlaku sampai yang baru disetujui. Setiap tindakan memeriksa ulang cakupan dan izin akses Anda di server sebelum ada perubahan.';
 
   @override
   String get apprCantAddDocs =>
@@ -4671,7 +4671,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String apprTopUpBody(String name) {
-    return 'Isi ulang GET.wallet $name dari GET.wallet Anda sendiri.';
+    return 'Isi saldo GET.wallet $name dari GET.wallet Anda sendiri.';
   }
 
   @override
@@ -5045,7 +5045,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get apprNoDriversAssigned => 'Tidak ada pengemudi yang ditugaskan.';
+  String get apprNoDriversAssigned => 'Tidak ada driver yang ditugaskan.';
 
   @override
   String get apprNoDocumentsOnFile => 'Tidak ada dokumen tercatat.';
@@ -5054,7 +5054,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprEditVehicle => 'Ubah kendaraan';
 
   @override
-  String get apprAssignDriver => 'Tugaskan pengemudi';
+  String get apprAssignDriver => 'Tugaskan driver';
 
   @override
   String apprRevokeNameAccess(String name) {
@@ -5106,25 +5106,25 @@ class AppLocalizationsId extends AppLocalizations {
       'Belum ada orang di tim Anda untuk ditugaskan.';
 
   @override
-  String get apprAssignADriver => 'Tugaskan pengemudi';
+  String get apprAssignADriver => 'Tugaskan driver';
 
   @override
   String get apprDriverRequestSent =>
       'Permintaan terkirim — pemilik kendaraan sudah diberi tahu dan harus menyetujuinya.';
 
   @override
-  String get apprDriverAssigned => 'Pengemudi ditugaskan.';
+  String get apprDriverAssigned => 'Driver ditugaskan.';
 
   @override
   String get apprCantManageDrivers =>
-      'Anda tidak bisa mengelola pengemudi kendaraan ini.';
+      'Anda tidak bisa mengelola driver kendaraan ini.';
 
   @override
   String get apprPersonNotInTeam => 'Orang itu tidak ada di tim Anda.';
 
   @override
   String get apprCouldNotAssignDriver =>
-      'Tidak bisa menugaskan pengemudi. Coba lagi.';
+      'Tidak bisa menugaskan driver. Coba lagi.';
 
   @override
   String get apprVehicleUpdated => 'Kendaraan diperbarui.';
@@ -5775,7 +5775,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get meterTurnOnBody =>
-      'Dengan argo menyala, aplikasi terbuka di konsol argo untuk sesi masuk ini. Nanti saja membawa Anda ke aplikasi seperti biasa, dan Anda bisa menyalakan argo nanti dari menu pengemudi.';
+      'Dengan argo menyala, aplikasi terbuka di konsol argo untuk sesi masuk ini. Nanti saja membawa Anda ke aplikasi seperti biasa, dan Anda bisa menyalakan argo nanti dari menu driver.';
 
   @override
   String get meterNotNow => 'Nanti saja';
@@ -6168,7 +6168,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String meterReceiptDriver(String name) {
-    return 'Pengemudi $name';
+    return 'Driver $name';
   }
 
   @override
@@ -6354,7 +6354,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get meterBlePrinterHint =>
-      'Printer mini di samping pengemudi; ditemukan dengan pemindaian';
+      'Printer mini di samping driver; ditemukan dengan pemindaian';
 
   @override
   String get meterClassicPrinter => 'Bluetooth (classic / dipasangkan)';
@@ -6711,22 +6711,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get teleCustom => 'Kustom';
 
   @override
-  String get teleGroupDriver => 'Pengemudi';
+  String get teleGroupDriver => 'Driver';
 
   @override
   String get teleGroupVehicle => 'Kendaraan';
 
   @override
-  String get teleGroupPair => 'Pengemudi + kendaraan';
+  String get teleGroupPair => 'Driver + kendaraan';
 
   @override
-  String get teleGroupDrivers => 'pengemudi';
+  String get teleGroupDrivers => 'driver';
 
   @override
   String get teleGroupVehicles => 'kendaraan';
 
   @override
-  String get teleGroupPairs => 'pasangan pengemudi + kendaraan';
+  String get teleGroupPairs => 'pasangan driver + kendaraan';
 
   @override
   String get teleFrom => 'Dari';
@@ -6860,7 +6860,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get teleStandNote =>
-      'Hanya pesanan pangkalan Anda: perjalanan pengemudi di antara pesanan tidak ditampilkan.';
+      'Hanya pesanan pangkalan Anda: perjalanan driver di antara pesanan tidak ditampilkan.';
 
   @override
   String teleListEmpty(String group) {
@@ -6923,13 +6923,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get telePickDriver => 'Pilih pengemudi';
+  String get telePickDriver => 'Pilih driver';
 
   @override
   String get telePickVehicle => 'Pilih kendaraan';
 
   @override
-  String get telePickPair => 'Pilih pengemudi + kendaraan';
+  String get telePickPair => 'Pilih driver + kendaraan';
 
   @override
   String teleDownloaded(String file) {
@@ -7003,7 +7003,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dispTime => 'Waktu';
 
   @override
-  String get dispSendToDrivers => 'Kirim ke pengemudi';
+  String get dispSendToDrivers => 'Kirim ke driver';
 
   @override
   String dispMinBefore(String minutes) {
@@ -7012,7 +7012,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispScheduledHelp =>
-      'Seperti perjalanan terjadwal di aplikasi: pengemudi yang ditugaskan diminta konfirmasi sekarang dan diingatkan sebelum penjemputan; siaran dikirim pada waktu yang dipilih di atas.';
+      'Seperti perjalanan terjadwal di aplikasi: driver yang ditugaskan diminta konfirmasi sekarang dan diingatkan sebelum penjemputan; siaran dikirim pada waktu yang dipilih di atas.';
 
   @override
   String get dispWhereTo => 'Mau ke mana?';
@@ -7047,7 +7047,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispNoAccount =>
-      'Tidak ada akun GET.ride untuk nomor ini. Perjalanan dipesan sebagai tamu; mereka akan menerima detail pengemudi dan tautan pelacakan lewat SMS.';
+      'Tidak ada akun GET.ride untuk nomor ini. Perjalanan dipesan sebagai tamu; mereka akan menerima detail driver dan tautan pelacakan lewat SMS.';
 
   @override
   String get dispService => 'Layanan';
@@ -7081,7 +7081,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispCreditOrdersStillGo(String topUp) {
-    return '$topUp. Pesanan tunai ke pengemudi tetap dikirim.';
+    return '$topUp. Pesanan tunai ke driver tetap dikirim.';
   }
 
   @override
@@ -7093,16 +7093,16 @@ class AppLocalizationsId extends AppLocalizations {
       'Belum ada gateway pembayaran: kartu / dompet digital dibayar di loket.';
 
   @override
-  String get dispNoteForDriver => 'Catatan untuk pengemudi';
+  String get dispNoteForDriver => 'Catatan untuk driver';
 
   @override
   String get dispBroadcast => 'Siarkan';
 
   @override
-  String get dispAssignDriver => 'Tugaskan pengemudi';
+  String get dispAssignDriver => 'Tugaskan driver';
 
   @override
-  String get dispAccessAssignOnly => 'Akses Anda: hanya menugaskan pengemudi';
+  String get dispAccessAssignOnly => 'Akses Anda: hanya menugaskan driver';
 
   @override
   String get dispAccessBroadcastOnly => 'Akses Anda: hanya siaran';
@@ -7131,40 +7131,40 @@ class AppLocalizationsId extends AppLocalizations {
   String get dispSearchGroups => 'Cari grup';
 
   @override
-  String get dispNearbyDriversNormal => 'Pengemudi terdekat · pemesanan biasa';
+  String get dispNearbyDriversNormal => 'Driver terdekat · pemesanan biasa';
 
   @override
   String get dispNearbyHelp =>
-      'Dikirim ke pengemudi terdekat persis seperti pemesanan di aplikasi (tarif sama, aturan pengiriman sama).';
+      'Dikirim ke driver terdekat persis seperti pemesanan di aplikasi (tarif sama, aturan pengiriman sama).';
 
   @override
   String dispGroupOneDriver(String howItWorks) {
-    return '$howItWorks 1 pengemudi di dalamnya.';
+    return '$howItWorks 1 driver di dalamnya.';
   }
 
   @override
   String dispGroupDrivers(String howItWorks, String count) {
-    return '$howItWorks $count pengemudi di dalamnya.';
+    return '$howItWorks $count driver di dalamnya.';
   }
 
   @override
-  String get dispDriverNearestFirst => 'Pengemudi (terdekat dulu)';
+  String get dispDriverNearestFirst => 'Driver (terdekat dulu)';
 
   @override
   String get dispRefresh => 'Muat ulang';
 
   @override
-  String get dispCouldNotLoadDrivers => 'Tidak dapat memuat pengemudi.';
+  String get dispCouldNotLoadDrivers => 'Tidak dapat memuat driver.';
 
   @override
-  String get dispNoDriverNearby => 'Tidak ada pengemudi online di sekitar.';
+  String get dispNoDriverNearby => 'Tidak ada driver online di sekitar.';
 
   @override
-  String get dispSearchDrivers => 'Cari pengemudi';
+  String get dispSearchDrivers => 'Cari driver';
 
   @override
   String dispAssignHelp(String seconds) {
-    return 'Pengemudi langsung menerima pesanan dan harus menerimanya. Jika menolak atau tidak menjawab dalam $seconds dtk, pesanan kembali ke Anda.';
+    return 'Driver langsung menerima pesanan dan harus menerimanya. Jika menolak atau tidak menjawab dalam $seconds dtk, pesanan kembali ke Anda.';
   }
 
   @override
@@ -7185,7 +7185,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispBoardHelp =>
-      'Pesanan yang menunggu menunjukkan dikirim ke siapa dan sudah berapa lama. Kirim ulang memperluas siaran atau memilih pengemudi lain. Setiap tindakan dicatat dengan nama orangnya.';
+      'Pesanan yang menunggu menunjukkan dikirim ke siapa dan sudah berapa lama. Kirim ulang memperluas siaran atau memilih driver lain. Setiap tindakan dicatat dengan nama orangnya.';
 
   @override
   String dispReportToday(
@@ -7217,11 +7217,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get dispTheDriver => 'Pengemudi';
+  String get dispTheDriver => 'Driver';
 
   @override
-  String get dispDriversStopSeeing =>
-      'Para pengemudi tidak akan melihatnya lagi.';
+  String get dispDriversStopSeeing => 'Para driver tidak akan melihatnya lagi.';
 
   @override
   String get dispKeepIt => 'Biarkan';
@@ -7290,14 +7289,14 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get dispAnyNearbyDriver => 'Pengemudi terdekat mana saja';
+  String get dispAnyNearbyDriver => 'Driver terdekat mana saja';
 
   @override
   String get dispWidenBeyondGroup =>
       'Perluas di luar grup, seperti pemesanan biasa';
 
   @override
-  String get dispPickADriver => 'Pilih pengemudi';
+  String get dispPickADriver => 'Pilih driver';
 
   @override
   String get dispNearestFirst => 'Terdekat dulu';
@@ -7339,11 +7338,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispFleetDrivers(String fleet) {
-    return '$fleet · pengemudi';
+    return '$fleet · driver';
   }
 
   @override
-  String get dispNoDriversYet => 'Belum ada pengemudi.';
+  String get dispNoDriversYet => 'Belum ada driver.';
 
   @override
   String get dispRemoved => 'Dihapus';
@@ -7353,13 +7352,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispAddDriverByPhonePlate =>
-      'Tambah pengemudi lewat nomor telepon atau pelat';
+      'Tambah driver lewat nomor telepon atau pelat';
 
   @override
   String get dispPlateExample => 'mis. WRR 1180';
 
   @override
-  String get dispDriverAdded => 'Pengemudi ditambahkan';
+  String get dispDriverAdded => 'Driver ditambahkan';
 
   @override
   String get dispAdd => 'Tambah';
@@ -7375,7 +7374,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispFleetVehicleHelp =>
-      'Tambahkan pelat, merek, dan model, lalu unggah dokumen kendaraan — langkah yang sama seperti pengemudi menambahkan kendaraan. Kendaraan baru dan setiap penugasan pengemudi–kendaraan melalui persetujuan admin seperti biasa. Sebelum disetujui, kendaraan tidak dapat dikendarai.';
+      'Tambahkan pelat, merek, dan model, lalu unggah dokumen kendaraan — langkah yang sama seperti driver menambahkan kendaraan. Kendaraan baru dan setiap penugasan driver–kendaraan melalui persetujuan admin seperti biasa. Sebelum disetujui, kendaraan tidak dapat dikendarai.';
 
   @override
   String get dispAskingToJoin => 'Meminta bergabung';
@@ -7384,10 +7383,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get dispNobodyWaiting => 'Tidak ada yang menunggu.';
 
   @override
-  String get dispDriver => 'Pengemudi';
+  String get dispDriver => 'Driver';
 
   @override
-  String get dispAskedFromDriverApp => 'Diminta dari aplikasi pengemudi';
+  String get dispAskedFromDriverApp => 'Diminta dari aplikasi driver';
 
   @override
   String get dispApprove => 'Setujui';
@@ -7461,7 +7460,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispTripCodeLine(String code) {
-    return 'Kode perjalanan: $code (berikan kepada pengemudi)';
+    return 'Kode perjalanan: $code (berikan kepada driver)';
   }
 
   @override
@@ -7469,7 +7468,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispFindingDriver =>
-      'Mencari pengemudi Anda… Silakan tunggu di pangkalan.';
+      'Mencari driver Anda… Silakan tunggu di pangkalan.';
 
   @override
   String dispTrack(String url) {
@@ -7702,7 +7701,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get dispCustomerAddedToFare => 'Pelanggan (ditambahkan ke tarif)';
 
   @override
-  String get dispDriverFromEarnings => 'Pengemudi (dipotong dari pendapatan)';
+  String get dispDriverFromEarnings => 'Driver (dipotong dari pendapatan)';
 
   @override
   String get dispPlatformFeeFromStand => 'Biaya platform dari pangkalan';
@@ -7728,7 +7727,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispCustomerPays(String customer, String driver) {
-    return 'Pelanggan membayar $customer · pengemudi mendapat $driver';
+    return 'Pelanggan membayar $customer · driver mendapat $driver';
   }
 
   @override
@@ -7738,14 +7737,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dispEarningsHelp =>
-      'Pendapatan pangkalan dan biaya platform tampil di laporan pangkalan; komisi pengemudi tetap berlaku seperti biasa.';
+      'Pendapatan pangkalan dan biaya platform tampil di laporan pangkalan; komisi driver tetap berlaku seperti biasa.';
 
   @override
   String get dispCreditLimit => 'Batas kredit';
 
   @override
   String get dispCreditLimitHelp =>
-      'Seberapa jauh di bawah nol GET.credit pangkalan boleh turun untuk pesanan yang dibayar di loket. Jika melewatinya, konsol hanya mengirim pesanan Tunai ke pengemudi sampai pangkalan mengisi saldo.';
+      'Seberapa jauh di bawah nol GET.credit pangkalan boleh turun untuk pesanan yang dibayar di loket. Jika melewatinya, konsol hanya mengirim pesanan Tunai ke driver sampai pangkalan mengisi saldo.';
 
   @override
   String get dispLimit => 'Batas';
@@ -8504,7 +8503,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Perusahaan Anda membayar perjalanan yang dipesan karyawannya: perjalanan dalam kota, perjalanan terjadwal, Freight, dan Courier. Pesan seperti biasa dan pilih \"Business: (perusahaan Anda)\" sebagai pembayaran.';
+      'Perusahaan Anda membayar perjalanan yang dipesan karyawannya: perjalanan dalam kota, perjalanan terjadwal, Kargo, dan Kurir. Pesan seperti biasa dan pilih \"Business: (perusahaan Anda)\" sebagai pembayaran.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8678,7 +8677,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get bizCap => 'Batas';
 
   @override
-  String get bizRuleFreight => 'Pemesan boleh memesan Freight dan Courier';
+  String get bizRuleFreight => 'Pemesan boleh memesan Kargo dan Kurir';
 
   @override
   String get bizSaveRules => 'Simpan aturan';
@@ -8701,7 +8700,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get myQrThisDriver => 'pengemudi ini';
+  String get myQrThisDriver => 'driver ini';
 
   @override
   String myQrBookingDirectly(String driver) {
@@ -8710,10 +8709,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myQrOnlyThisDriver =>
-      'Hanya pengemudi ini yang menerima permintaan Anda';
+      'Hanya driver ini yang menerima permintaan Anda';
 
   @override
-  String get myQrBookAnyDriver => 'Pesan pengemudi mana saja';
+  String get myQrBookAnyDriver => 'Pesan driver mana saja';
 
   @override
   String get myQrUnavailable => 'My QR belum tersedia. Silakan cek lagi nanti.';
@@ -8966,7 +8965,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get myQrThisDriverCap => 'Pengemudi ini';
+  String get myQrThisDriverCap => 'Driver ini';
 
   @override
   String myQrOwnKind(String kind) {
@@ -8989,16 +8988,16 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get myQrBookDirectly => 'Pesan pengemudi ini secara langsung';
+  String get myQrBookDirectly => 'Pesan driver ini secara langsung';
 
   @override
-  String get myQrAddToMyRideDriver => 'Tambahkan pengemudi ini ke My Ride';
+  String get myQrAddToMyRideDriver => 'Tambahkan driver ini ke My Ride';
 
   @override
-  String get myQrGetrideDriver => 'Pengemudi GET.ride';
+  String get myQrGetrideDriver => 'Driver GET.ride';
 
   @override
-  String get myQrBookThisDriver => 'Pesan pengemudi ini';
+  String get myQrBookThisDriver => 'Pesan driver ini';
 
   @override
   String myQrAddedToMyRide(String name) {
@@ -9297,7 +9296,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get reviewCall => 'Telepon';
 
   @override
-  String get reviewRoleDriver => 'Pengemudi';
+  String get reviewRoleDriver => 'Driver';
 
   @override
   String get reviewRolePassenger => 'Penumpang';
@@ -9383,7 +9382,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reviewAlertContactsSub =>
-      'SMS berisi lokasi, pengemudi, dan mobil Anda';
+      'SMS berisi lokasi, driver, dan mobil Anda';
 
   @override
   String get reviewRealCalls999 =>
@@ -9446,7 +9445,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get reviewAsPassenger => 'Sebagai penumpang';
 
   @override
-  String get reviewAsDriver => 'Sebagai pengemudi';
+  String get reviewAsDriver => 'Sebagai driver';
 
   @override
   String get reviewTopUp => 'Isi saldo GET.wallet';
@@ -9496,7 +9495,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String reviewDriverRated(String driver, String stars) {
-    return 'Pengemudi: $driver · dinilai $stars dari 5';
+    return 'Driver: $driver · dinilai $stars dari 5';
   }
 
   @override
@@ -9512,20 +9511,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reviewDemoIntro =>
-      'Ini akun demo untuk peninjauan toko aplikasi. Semua berfungsi seperti untuk pengguna sungguhan, dengan penumpang, pengemudi, perjalanan, dan uang yang disimulasikan: tidak ada yang sampai ke orang atau pembayaran sungguhan. Anda bisa beralih kapan saja dari menu, di Cara kerjanya.';
+      'Ini akun demo untuk peninjauan toko aplikasi. Semua berfungsi seperti untuk pengguna sungguhan, dengan penumpang, driver, perjalanan, dan uang yang disimulasikan: tidak ada yang sampai ke orang atau pembayaran sungguhan. Anda bisa beralih kapan saja dari menu, di Cara kerjanya.';
 
   @override
   String get reviewUsePassenger => 'Pakai sebagai penumpang';
 
   @override
-  String get reviewUseDriver => 'Pakai sebagai pengemudi';
+  String get reviewUseDriver => 'Pakai sebagai driver';
 
   @override
   String get reviewShowAroundQ => 'Mau ditunjukkan cara pakainya?';
 
   @override
   String get reviewTourDriverHelp =>
-      'Beberapa kartu langkah singkat menunjukkan cara kerja sisi pengemudi saat Anda memakainya. Lewati kapan saja; mulai ulang dari menu, di Cara kerjanya.';
+      'Beberapa kartu langkah singkat menunjukkan cara kerja sisi driver saat Anda memakainya. Lewati kapan saja; mulai ulang dari menu, di Cara kerjanya.';
 
   @override
   String get reviewTourPassengerHelp =>
@@ -9552,10 +9551,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get reviewPassengerTour => 'Tur penumpang';
 
   @override
-  String get reviewDriverTour => 'Tur pengemudi';
+  String get reviewDriverTour => 'Tur driver';
 
   @override
-  String get reviewSwitchMode => 'Beralih penumpang / pengemudi';
+  String get reviewSwitchMode => 'Beralih penumpang / driver';
 
   @override
   String get reviewPermissions => 'Apa yang diminta aplikasi dari ponsel Anda';
@@ -9599,7 +9598,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String dispCashStillWorks(String topUp) {
-    return '$topUp. Tunai ke pengemudi tetap berfungsi.';
+    return '$topUp. Tunai ke driver tetap berfungsi.';
   }
 
   @override
@@ -9818,7 +9817,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Kewarganegaraan Anda akan dicocokkan dengan ID Anda di langkah berikutnya.';
 
   @override
-  String get drvRegDriverPermit => 'Izin pengemudi';
+  String get drvRegDriverPermit => 'Izin driver';
 
   @override
   String get drvRegVehicleService => 'Layanan kendaraan';
@@ -10144,18 +10143,18 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get drvRegUploadPermit => 'Unggah izin pengemudi Anda';
+  String get drvRegUploadPermit => 'Unggah izin driver Anda';
 
   @override
   String get drvRegUploadPermitSub =>
-      'Kami membaca izin itu dan menambahkan detailnya ke profil pengemudi Anda.';
+      'Kami membaca izin itu dan menambahkan detailnya ke profil driver Anda.';
 
   @override
   String get drvRegYourService => 'Layanan Anda';
 
   @override
   String drvRegNeedsPermit(String service, String permit, String issuer) {
-    return '$service memerlukan izin pengemudi di wilayah Anda: $permit$issuer.';
+    return '$service memerlukan izin driver di wilayah Anda: $permit$issuer.';
   }
 
   @override
@@ -10180,7 +10179,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvRegReadFromPermit(String permit) {
-    return 'Dibaca dari $permit Anda. Ini masuk ke profil pengemudi Anda.';
+    return 'Dibaca dari $permit Anda. Ini masuk ke profil driver Anda.';
   }
 
   @override
@@ -10208,7 +10207,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvRegIssuedByLabel => 'Diterbitkan oleh';
 
   @override
-  String get drvRegSectionDriver => 'Pengemudi';
+  String get drvRegSectionDriver => 'Driver';
 
   @override
   String get drvRegName => 'Nama';
@@ -10232,7 +10231,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvRegVehicleRegNumber => 'Nomor polisi kendaraan';
 
   @override
-  String get drvRegDriverForVehicle => 'Pengemudi untuk kendaraan ini';
+  String get drvRegDriverForVehicle => 'Driver untuk kendaraan ini';
 
   @override
   String get drvRegSectionChecks => 'Pemeriksaan';
@@ -10973,7 +10972,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvHomeAnotherDriverGotRide =>
-      'Pengemudi lain mendapatkan perjalanan ini.';
+      'Driver lain mendapatkan perjalanan ini.';
 
   @override
   String get drvHomeRiderRaisedFare =>
@@ -11208,7 +11207,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get drvHomeNoDropOffSet => 'Tujuan belum diatur';
+  String get drvHomeNoDropOffSet => 'Titik turun belum diatur';
 
   @override
   String drvHomeDropOffDoor(String door) {
@@ -11401,7 +11400,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvHomeAnotherDriverTookRequest =>
-      'Pengemudi lain sudah mengambil permintaan ini.';
+      'Driver lain sudah mengambil permintaan ini.';
 
   @override
   String get drvHomeRequestNoLongerOpen =>
@@ -11507,7 +11506,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvHomeNeedsActiveVehicle => 'Perlu kendaraan aktif';
 
   @override
-  String get drvHomeDriverPermit => 'Izin pengemudi';
+  String get drvHomeDriverPermit => 'Izin driver';
 
   @override
   String get drvHomeMygigHotspots => 'Hotspot myGiG';
@@ -11559,7 +11558,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvHomeDriverHasOffered(String fare) {
-    return 'Seorang pengemudi menawarkan $fare';
+    return 'Seorang driver menawarkan $fare';
   }
 
   @override
@@ -11631,11 +11630,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvTripMyRideExplainer =>
-      'Penumpang memindai ini atau mengetik kode di My Ride untuk menambahkan Anda sebagai pengemudi mereka.';
+      'Penumpang memindai ini atau mengetik kode di My Ride untuk menambahkan Anda sebagai driver mereka.';
 
   @override
   String drvTripMyRideShare(String code) {
-    return 'Tambahkan saya sebagai pengemudi Anda di GET.ride: buka My Ride dan masukkan kode saya $code.';
+    return 'Tambahkan saya sebagai driver Anda di GET.ride: buka My Ride dan masukkan kode saya $code.';
   }
 
   @override
@@ -11989,7 +11988,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvTripWithdraw => 'Tarik';
 
   @override
-  String get drvTripTheDriver => 'pengemudi';
+  String get drvTripTheDriver => 'driver';
 
   @override
   String drvTripMeetAt(String driver, String passenger) {
@@ -12112,7 +12111,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvTripPickupCaps => 'JEMPUT';
 
   @override
-  String get drvTripDropoffCaps => 'TURUN';
+  String get drvTripDropoffCaps => 'TITIK TURUN';
 
   @override
   String get drvTripDriveSafely =>
@@ -12132,7 +12131,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvTripUpcomingNow(String now) {
-    return 'Semua pesanan yang belum ada pengemudinya, mulai sekarang ($now).';
+    return 'Semua pemesanan yang belum ada drivernya, mulai sekarang ($now).';
   }
 
   @override
@@ -12142,17 +12141,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvTripUpcomingInterest(String notice) {
-    return 'Tandai yang Anda inginkan. $notice sebelum penjemputan Anda akan diberi tahu bahwa Anda bisa menerimanya: pengemudi pertama yang menerima yang mendapatkannya.';
+    return 'Tandai yang Anda inginkan. $notice sebelum penjemputan Anda akan diberi tahu bahwa Anda bisa menerimanya: driver pertama yang menerima yang mendapatkannya.';
   }
 
   @override
   String drvTripUpcomingRelease(String minutes) {
-    return 'Setiap pesanan dikirim ke pengemudi di sekitar sebagai permintaan $minutes menit sebelum penjemputan.';
+    return 'Setiap pesanan dikirim ke driver di sekitar sebagai permintaan $minutes menit sebelum penjemputan.';
   }
 
   @override
   String get drvTripNoBookingsWaiting =>
-      'Tidak ada pesanan yang menunggu pengemudi';
+      'Tidak ada pemesanan yang menunggu driver';
 
   @override
   String get drvTripOneHour => '1 jam';
@@ -12210,7 +12209,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvTripNoScheduledInterest =>
-      'Tandai pesanan di Mendatang yang Anda inginkan, dan terima salah satunya saat diberi tahu. Pengemudi lain dan penumpang juga bisa mengirimi Anda perjalanan di sini.';
+      'Tandai pemesanan di Mendatang yang Anda inginkan, dan terima salah satunya saat diberi tahu. Driver lain dan penumpang juga bisa mengirimi Anda perjalanan di sini.';
 
   @override
   String get drvTripYourScheduled => 'Perjalanan terjadwal Anda';
@@ -12228,7 +12227,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvTripHandOverRideBody =>
-      'Masukkan kode My Ride pengemudi lain atau pindai QR GET.me-nya. Perjalanan tetap milik Anda sampai mereka menerimanya; penumpang diberi tahu saat itu.';
+      'Masukkan kode My Ride driver lain atau pindai QR GET.me-nya. Perjalanan tetap milik Anda sampai mereka menerimanya; penumpang diberi tahu saat itu.';
 
   @override
   String get drvTripSend => 'Kirim';
@@ -12242,7 +12241,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvTripCantMakeItBody =>
-      'Perjalanan kembali ke pengemudi lain dan penumpang diberi tahu bahwa kami sedang mencarikan pengemudi lain.';
+      'Perjalanan kembali ke driver lain dan penumpang diberi tahu bahwa kami sedang mencarikan driver lain.';
 
   @override
   String get drvTripKeepRide => 'Tetap ambil';
@@ -12280,7 +12279,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvTripPickupLower => 'titik jemput';
 
   @override
-  String get drvTripNoDropoffSet => 'tujuan belum diatur';
+  String get drvTripNoDropoffSet => 'titik turun belum diatur';
 
   @override
   String get drvTripDestinationLower => 'tujuan';
@@ -12631,16 +12630,16 @@ class AppLocalizationsId extends AppLocalizations {
       'Tambahkan kendaraan yang akan Anda kemudikan. Admin meninjaunya sebelum Anda bisa menggunakannya.';
 
   @override
-  String get drvVehDriverRequestOne => '1 permintaan pengemudi';
+  String get drvVehDriverRequestOne => '1 permintaan driver';
 
   @override
   String drvVehDriverRequests(String count) {
-    return '$count permintaan pengemudi';
+    return '$count permintaan driver';
   }
 
   @override
   String get drvVehDriverRequestsBody =>
-      'Setujui atau tolak pengemudi yang ditambahkan ke kendaraan Anda.';
+      'Setujui atau tolak driver yang ditambahkan ke kendaraan Anda.';
 
   @override
   String drvVehStatus(String status) {
@@ -12913,7 +12912,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvVehHandBackBody =>
-      'Anda berhenti mengemudikan kendaraan ini, agar pengemudi lain yang ditugaskan bisa mengambilnya.';
+      'Anda berhenti mengemudikan kendaraan ini, agar driver lain yang ditugaskan bisa mengambilnya.';
 
   @override
   String get drvVehHandBack => 'Serahkan kembali';
@@ -12954,7 +12953,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvVehOneDriverAtATime =>
-      'Satu kendaraan hanya bisa digunakan oleh satu pengemudi dalam satu waktu.';
+      'Satu kendaraan hanya bisa digunakan oleh satu driver dalam satu waktu.';
 
   @override
   String get drvVehSearchPlateModel => 'Cari nomor polisi atau model';
@@ -12999,14 +12998,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Anda tidak perlu mengunggah ini; kami akan memberi tahu saat masing-masing siap.';
 
   @override
-  String get drvVehDriverRequestsTitle => 'Permintaan pengemudi';
+  String get drvVehDriverRequestsTitle => 'Permintaan driver';
 
   @override
-  String get drvVehNoDriverRequests => 'Tidak ada permintaan pengemudi';
+  String get drvVehNoDriverRequests => 'Tidak ada permintaan driver';
 
   @override
   String get drvVehNoDriverRequestsBody =>
-      'Saat seseorang ditambahkan sebagai pengemudi kendaraan Anda, permintaannya muncul di sini untuk Anda setujui atau tolak.';
+      'Saat seseorang ditambahkan sebagai driver kendaraan Anda, permintaannya muncul di sini untuk Anda setujui atau tolak.';
 
   @override
   String drvVehCanNowDriveYours(String name) {
@@ -13045,13 +13044,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvVehApprove => 'Setujui';
 
   @override
-  String get drvVehDriverPermit => 'Izin pengemudi';
+  String get drvVehDriverPermit => 'Izin driver';
 
   @override
   String get drvVehPermitWaiting => 'Izin Anda sedang menunggu persetujuan';
 
   @override
-  String get drvVehNoPermit => 'Belum ada izin pengemudi taksi yang diunggah';
+  String get drvVehNoPermit => 'Belum ada izin driver taksi yang diunggah';
 
   @override
   String get drvVehPermitShowsOnceApproved =>
@@ -13295,7 +13294,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvVehStandGroupsIntro =>
-      'Pangkalan taksi, hotel, mal, dan terminal mengirim pelanggan mereka ke pengemudi dalam satu grup. Minta bergabung dengan grup tempat Anda bekerja; Anda mendapat pesanan mereka setelah disetujui.';
+      'Pangkalan taksi, hotel, mal, dan terminal mengirim pelanggan mereka ke driver dalam satu grup. Minta bergabung dengan grup tempat Anda bekerja; Anda mendapat pesanan mereka setelah disetujui.';
 
   @override
   String get drvVehNoGroups => 'Belum ada grup untuk diikuti';
@@ -13564,12 +13563,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityCancelBookingsOne(String count) {
-    return '$count pesanan dibatalkan dan penumpang diberi tahu. Biaya pembatalan dari wilayah masing-masing penumpang mungkin dikenakan kepada Anda, sekali untuk setiap penumpang.';
+    return '$count pemesanan dibatalkan dan penumpang diberi tahu. Biaya pembatalan dari wilayah masing-masing penumpang mungkin dikenakan kepada Anda, sekali untuk setiap penumpang.';
   }
 
   @override
   String drvCityCancelBookingsMany(String count) {
-    return '$count pesanan dibatalkan dan penumpang diberi tahu. Biaya pembatalan dari wilayah masing-masing penumpang mungkin dikenakan kepada Anda, sekali untuk setiap penumpang.';
+    return '$count pemesanan dibatalkan dan penumpang diberi tahu. Biaya pembatalan dari wilayah masing-masing penumpang mungkin dikenakan kepada Anda, sekali untuk setiap penumpang.';
   }
 
   @override
@@ -13664,7 +13663,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvCityGoneBody =>
-      'Pengemudi lain dipilih, atau penumpang membatalkannya.';
+      'Driver lain dipilih, atau penumpang membatalkannya.';
 
   @override
   String drvCityNote(String note) {
@@ -13809,7 +13808,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvCityGivenUp =>
-      'Perjalanan dilepaskan. Penumpang bisa memilih pengemudi lain.';
+      'Perjalanan dilepaskan. Penumpang bisa memilih driver lain.';
 
   @override
   String get drvCityOnWay => 'Dalam perjalanan ke titik jemput';
@@ -13822,7 +13821,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityBannerLine(String ref, String keep) {
-    return 'Pesanan $ref · satu mobil · $keep';
+    return 'Pemesanan $ref · satu mobil · $keep';
   }
 
   @override
@@ -13842,7 +13841,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvCityGiveUpHint =>
-      'Lepaskan perjalanan sebelum waktu berangkat. Perjalanan kembali ke pengemudi di area tersebut.';
+      'Lepaskan perjalanan sebelum waktu berangkat. Perjalanan kembali ke driver di area tersebut.';
 
   @override
   String get drvCityGiveUpTrip => 'Lepaskan perjalanan';
@@ -13852,7 +13851,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityGiveUpBody(String fee) {
-    return 'Permintaan kembali ke pengemudi di area tersebut agar penumpang bisa memilih yang lain, dan penumpang diberi tahu. $fee';
+    return 'Permintaan kembali ke driver di area tersebut agar penumpang bisa memilih yang lain, dan penumpang diberi tahu. $fee';
   }
 
   @override
@@ -13863,12 +13862,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityDoneCash(String ref, String amount) {
-    return 'Pesanan $ref · $amount tunai';
+    return 'Pemesanan $ref · $amount tunai';
   }
 
   @override
   String drvCityDoneApp(String ref, String amount) {
-    return 'Pesanan $ref · $amount di aplikasi';
+    return 'Pemesanan $ref · $amount di aplikasi';
   }
 
   @override
@@ -13878,7 +13877,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityBookingRef(String ref) {
-    return 'Pesanan $ref';
+    return 'Pemesanan $ref';
   }
 
   @override
@@ -13909,7 +13908,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String drvCityDropArea(String place) {
-    return 'Turun: $place';
+    return 'Titik turun: $place';
   }
 
   @override
@@ -14197,7 +14196,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvMoneyStatementsNotApproved =>
-      'Laporan dimulai dari minggu pertama Anda sebagai pengemudi yang disetujui.';
+      'Laporan dimulai dari minggu pertama Anda sebagai driver yang disetujui.';
 
   @override
   String get drvMoneyStatementsLoadError => 'Tidak dapat memuat laporan Anda';
@@ -14207,7 +14206,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvMoneyStatementsEmpty =>
-      'Laporan dimulai dari minggu Anda bergabung sebagai pengemudi.';
+      'Laporan dimulai dari minggu Anda bergabung sebagai driver.';
 
   @override
   String get drvMoneyShowEarlier => 'Tampilkan sebelumnya';
@@ -14268,7 +14267,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get drvMoneyVerifyNotOursMessage =>
-      'Kode ini tidak cocok dengan laporan apa pun yang diterbitkan GET.ride. Periksa tautannya atau minta yang asli kepada pengemudi.';
+      'Kode ini tidak cocok dengan laporan apa pun yang diterbitkan GET.ride. Periksa tautannya atau minta yang asli kepada driver.';
 
   @override
   String get drvMoneyVerifyIssuedBy => 'Diterbitkan oleh GET.ride';
@@ -14277,7 +14276,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvMoneyStatementNo => 'No. laporan';
 
   @override
-  String get drvMoneyDriver => 'Pengemudi';
+  String get drvMoneyDriver => 'Driver';
 
   @override
   String get drvMoneyPeriod => 'Periode';
@@ -14768,7 +14767,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String homeAutoAcceptOffer(String amount) {
-    return 'Terima otomatis tawaran $amount';
+    return 'Terima otomatis penawaran $amount';
   }
 
   @override
@@ -14834,7 +14833,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get confirmPickup => 'Jemput';
 
   @override
-  String get confirmDropOff => 'Turun';
+  String get confirmDropOff => 'Titik turun';
 
   @override
   String confirmFromPlace(String place) {
@@ -15294,7 +15293,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'Kepala keluarga';
+  String get confirmFamilyHost => 'Host Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15302,7 +15301,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get confirmWithinFamilyLimit => 'Dalam batas keluarga Anda';
+  String get confirmWithinFamilyLimit => 'Dalam batas Family Anda';
 
   @override
   String get confirmProcessingPayment => 'Memproses pembayaran…';
@@ -15539,7 +15538,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get trackOfferChanged =>
-      'Tawaran itu berubah sebelum Anda menerimanya.';
+      'Penawaran itu berubah sebelum Anda menerimanya.';
 
   @override
   String get trackRequestCancelled => 'Permintaan dibatalkan';
@@ -15554,7 +15553,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String trackAutoAccept(String amount) {
-    return 'Terima otomatis tawaran $amount';
+    return 'Terima otomatis penawaran $amount';
   }
 
   @override
@@ -15723,18 +15722,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get trackAllDriversVerified => 'Semua driver terverifikasi';
 
   @override
-  String get trackOneOffer => '1 tawaran — pilih driver';
+  String get trackOneOffer => '1 penawaran — pilih driver';
 
   @override
   String trackNOffers(String n) {
-    return '$n tawaran — pilih driver';
+    return '$n penawaran — pilih driver';
   }
 
   @override
   String get trackAcceptOneThatSuits => 'Terima yang paling cocok untuk Anda';
 
   @override
-  String get trackNoOffersYet => 'Belum ada tawaran';
+  String get trackNoOffersYet => 'Belum ada penawaran';
 
   @override
   String get trackRaiseAndSearch => 'Naikkan tarif dan cari lagi';
@@ -15857,10 +15856,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Hanya penumpang dan driver perjalanan ini yang dapat chat di sini.';
 
   @override
-  String get tripChatYourDriverC2c => 'Driver Anda · Antarkota';
+  String get tripChatYourDriverC2c => 'Driver Anda · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Penumpang Anda · Antarkota';
+  String get tripChatYourPassengerC2c => 'Penumpang Anda · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16699,7 +16698,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'Antarkota: Anda berutang $amount';
+    return 'City to City: Anda berutang $amount';
   }
 
   @override
@@ -18800,7 +18799,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get courierAddonMoreFloors => 'Tambah lantai';
 
   @override
-  String get courierAddonStairsDrop => 'Tangga di lokasi tujuan';
+  String get courierAddonStairsDrop => 'Tangga di titik antar';
 
   @override
   String get courierAddonFloorsNoLift => 'Lantai tanpa lift';
@@ -18894,7 +18893,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get courierRecipientCallNote =>
-      'Kurir menelepon nomor ini saat pengantaran.';
+      'Kurir menelepon nomor ini di titik antar.';
 
   @override
   String get courierRecipientSendNote =>
@@ -18946,7 +18945,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get courierPickup => 'Penjemputan';
 
   @override
-  String get courierDropOff => 'Tujuan';
+  String get courierDropOff => 'Titik antar';
 
   @override
   String get courierRecipient => 'Penerima';
@@ -19026,7 +19025,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get freightAtPickup => 'Saat penjemputan';
 
   @override
-  String get freightAtDropOff => 'Saat tiba di tujuan';
+  String get freightAtDropOff => 'Di titik antar';
 
   @override
   String get freightSignature => 'Tanda tangan';
@@ -19209,13 +19208,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get freightPickupAddress => 'Alamat penjemputan';
 
   @override
-  String get freightDropAddress => 'Alamat tujuan';
+  String get freightDropAddress => 'Alamat titik antar';
 
   @override
   String get freightLoadingPoint => 'Titik muat barang';
 
   @override
-  String get freightDropPoint => 'Titik bongkar barang';
+  String get freightDropPoint => 'Titik antar muatan';
 
   @override
   String get freightAddress => 'Alamat';
@@ -19336,7 +19335,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get freightOfferGone => 'Penawaran itu sudah tidak ada.';
 
   @override
-  String get cityToCity => 'Antarkota';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19358,7 +19357,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Belum ada perjalanan Antarkota. Rencanakan satu di atas.';
+      'Belum ada perjalanan City to City. Rencanakan satu di atas.';
 
   @override
   String get cityOffersFromDrivers => 'Penawaran dari driver';
@@ -19454,7 +19453,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get cityDriverPhoneNotYet => 'Nomor telepon driver belum tersedia.';
 
   @override
-  String get cityCancelBookingQ => 'Batalkan pesanan ini?';
+  String get cityCancelBookingQ => 'Batalkan pemesanan ini?';
 
   @override
   String cityCancelFeeHeld(String hours, String fee) {
@@ -19475,7 +19474,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Pembatalan gratis sekarang. Driver akan diberi tahu.';
 
   @override
-  String get cityKeepBooking => 'Pertahankan pesanan';
+  String get cityKeepBooking => 'Pertahankan pemesanan';
 
   @override
   String cityCancelAndPay(String amount) {
@@ -19483,29 +19482,29 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get cityCancelBooking => 'Batalkan pesanan';
+  String get cityCancelBooking => 'Batalkan pemesanan';
 
   @override
   String cityCancelledHeldLessFee(String fee) {
-    return 'Pesanan dibatalkan. Tarif yang ditahan sudah dikembalikan, dipotong biaya pembatalan $fee.';
+    return 'Pemesanan dibatalkan. Tarif yang ditahan sudah dikembalikan, dipotong biaya pembatalan $fee.';
   }
 
   @override
   String cityCancelledWalletFee(String fee) {
-    return 'Pesanan dibatalkan. $fee diambil dari GET wallet Anda.';
+    return 'Pemesanan dibatalkan. $fee diambil dari GET wallet Anda.';
   }
 
   @override
   String get cityCancelledHeldBack =>
-      'Pesanan dibatalkan. Tarif yang ditahan sudah kembali ke wallet Anda.';
+      'Pemesanan dibatalkan. Tarif yang ditahan sudah kembali ke dompet Anda.';
 
   @override
   String cityCancelledFeeOwed(String fee) {
-    return 'Pesanan dibatalkan. Saldo GET wallet Anda kurang, jadi biaya $fee menjadi utang.';
+    return 'Pemesanan dibatalkan. Saldo GET wallet Anda kurang, jadi biaya $fee menjadi utang.';
   }
 
   @override
-  String get cityBookingCancelled => 'Pesanan dibatalkan.';
+  String get cityBookingCancelled => 'Pemesanan dibatalkan.';
 
   @override
   String get cityChat => 'Chat';
@@ -19524,7 +19523,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityBookingLine(String ref, String kind, String price) {
-    return 'Pesanan $ref · $kind · $price';
+    return 'Pemesanan $ref · $kind · $price';
   }
 
   @override
@@ -19567,17 +19566,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityDoneInCash(String ref, String price) {
-    return 'Pesanan $ref · $price tunai';
+    return 'Pemesanan $ref · $price tunai';
   }
 
   @override
   String cityDoneToPayInApp(String ref, String price) {
-    return 'Pesanan $ref · $price dibayar di aplikasi';
+    return 'Pemesanan $ref · $price dibayar di aplikasi';
   }
 
   @override
   String cityDoneInApp(String ref, String price) {
-    return 'Pesanan $ref · $price di aplikasi';
+    return 'Pemesanan $ref · $price di aplikasi';
   }
 
   @override
@@ -19638,7 +19637,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityEndedFeeOwed(String fee) {
-    return 'Ada biaya pembatalan $fee yang terutang. Bayar di Wallet.';
+    return 'Ada biaya pembatalan $fee yang terutang. Bayar di Dompet.';
   }
 
   @override
@@ -19751,7 +19750,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'Kepala keluarga';
+  String get cityFamilyHost => 'Host Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19920,7 +19919,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get cityPickupAddress => 'Alamat penjemputan';
 
   @override
-  String get cityDropAddress => 'Alamat tujuan';
+  String get cityDropAddress => 'Alamat titik turun';
 
   @override
   String get cityTimeToLeave => 'Waktu berangkat';
@@ -20019,7 +20018,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Saran $suggested: tarif dasar $card + Antarkota $addOn';
+    return 'Saran $suggested: tarif dasar $card + City to City $addOn';
   }
 
   @override
@@ -20030,7 +20029,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Antarkota belum tersedia dari $place.';
+    return 'City to City belum tersedia dari $place.';
   }
 
   @override
@@ -20068,7 +20067,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String citySwitchedToCashOwed(String who, String amount, String owed) {
-    return 'Beralih ke tunai: bayar $who $amount di mobil. Utang $owed tetap di wallet Anda.';
+    return 'Beralih ke tunai: bayar $who $amount di mobil. Utang $owed tetap di dompet Anda.';
   }
 
   @override
@@ -20086,12 +20085,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityHeldSubName(String name) {
-    return 'Tarif ditahan dari wallet Anda sekarang. $name menerimanya saat perjalanan selesai; jika dibatalkan, tarif kembali kepada Anda (aturan pembatalan berlaku).';
+    return 'Tarif ditahan dari dompet Anda sekarang. $name menerimanya saat perjalanan selesai; jika dibatalkan, tarif kembali kepada Anda (aturan pembatalan berlaku).';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'Tarif ditahan dari wallet Anda sekarang. Driver menerimanya saat perjalanan selesai; jika dibatalkan, tarif kembali kepada Anda (aturan pembatalan berlaku).';
+      'Tarif ditahan dari dompet Anda sekarang. Driver menerimanya saat perjalanan selesai; jika dibatalkan, tarif kembali kepada Anda (aturan pembatalan berlaku).';
 
   @override
   String get cityCouldntLoadBalances => 'Tidak dapat memuat saldo Anda.';
@@ -20111,7 +20110,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cityWalletNotEnough =>
-      'Saldo wallet Anda tidak cukup untuk perjalanan ini.';
+      'Saldo dompet Anda tidak cukup untuk perjalanan ini.';
 
   @override
   String get cityFewerBags => 'Kurangi tas';
@@ -20217,7 +20216,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Driver tetap bersama Anda; tambahkan pemberhentian kapan saja';
 
   @override
-  String get hireNoDropOff => 'Tanpa tujuan';
+  String get hireNoDropOff => 'Tanpa titik turun';
 
   @override
   String get hireSetPickupForPrices =>
@@ -20819,7 +20818,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myRidePointUniversal =>
-      'Arahkan kamera ke kode QR GET.ride: kode GET.me, GET.now atau referral, kode My Ride, atau kode wallet.';
+      'Arahkan kamera ke kode QR GET.ride: kode GET.me, GET.now atau referral, kode My Ride, atau kode dompet.';
 
   @override
   String get myRidePointDriver => 'Arahkan kamera ke QR My Ride driver Anda.';
@@ -20844,7 +20843,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get myRideDefaultOnHelp =>
-      'Pesanan dimulai dengan driver Anda yang tersedia sudah dipilih.';
+      'Pemesanan dimulai dengan driver Anda yang tersedia sudah dipilih.';
 
   @override
   String get myRideMaxDistance => 'Jarak maksimum';
@@ -21059,10 +21058,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get familyRemove => 'Hapus';
 
   @override
-  String get familyTitle => 'Keluarga';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'Keluarga belum tersedia di wilayah Anda';
+  String get familyNotAvailable => 'Family belum tersedia di wilayah Anda';
 
   @override
   String get familyRideAsFamily => 'Bepergian sebagai keluarga';
@@ -21271,17 +21270,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String familyWhoNever(String name) {
-    return '$name (kepala keluarga): bukan lokasi Anda. $name melihat perjalanan yang dibayar keluarga.';
+    return '$name (host Family): bukan lokasi Anda. $name melihat perjalanan yang dibayar keluarga.';
   }
 
   @override
   String familyWhoRide(String name) {
-    return '$name (kepala keluarga): lokasi Anda selama Anda dalam perjalanan yang ditanggung keluarga.';
+    return '$name (host Family): lokasi Anda selama Anda dalam perjalanan yang ditanggung keluarga.';
   }
 
   @override
   String familyWhoAlways(String name) {
-    return '$name (kepala keluarga): lokasi Anda, selama Bagikan dengan keluarga aktif.';
+    return '$name (host Family): lokasi Anda, selama Bagikan dengan keluarga aktif.';
   }
 
   @override
@@ -21393,7 +21392,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get familyCodeChecked =>
-      'Kode sudah diperiksa. Anda akan mendapat pesan saat penjemputan dan tiba di tujuan.';
+      'Kode sudah diperiksa. Anda akan mendapat pesan saat penjemputan dan di titik turun.';
 
   @override
   String get familyCodeLocked =>
@@ -21401,7 +21400,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get familyCodeNeeded =>
-      'Perjalanan tidak bisa dimulai tanpa kode. Anda akan mendapat pesan saat penjemputan dan tiba di tujuan.';
+      'Perjalanan tidak bisa dimulai tanpa kode. Anda akan mendapat pesan saat penjemputan dan di titik turun.';
 
   @override
   String get familyNewCode => 'Kode baru';

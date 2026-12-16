@@ -158,7 +158,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigDelReturns => 'Returns';
 
   @override
-  String get gigDelReturnPct => 'Return charge (% ng return fare)';
+  String get gigDelReturnPct => 'Return charge (% ng pamasahe pabalik)';
 
   @override
   String gigDelReturnNote(String max) {
@@ -427,7 +427,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigDelSenderAccountReturn =>
-      'Account ng sender para sa return trip';
+      'Account ng sender para sa return ride';
 
   @override
   String get gigDelSenderPaysBy => 'Magbabayad ang sender gamit ang';
@@ -458,12 +458,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigDelCodNote(String sender, String pct) {
-    return 'Para sa item, dagdag sa anumang delivery fare. Mapupunta ito sa GET.wallet ni $sender pagkatapos ng delivery, bawas ang $pct% COD fee.';
+    return 'Para sa item, dagdag sa anumang pamasahe sa delivery. Mapupunta ito sa GET.wallet ni $sender pagkatapos ng delivery, bawas ang $pct% COD fee.';
   }
 
   @override
   String gigDelCodNoteFee(String sender, String pct, String fee) {
-    return 'Para sa item, dagdag sa anumang delivery fare. Mapupunta ito sa GET.wallet ni $sender pagkatapos ng delivery, bawas ang $pct% COD fee ($fee).';
+    return 'Para sa item, dagdag sa anumang pamasahe sa delivery. Mapupunta ito sa GET.wallet ni $sender pagkatapos ng delivery, bawas ang $pct% COD fee ($fee).';
   }
 
   @override
@@ -477,12 +477,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigDelFailTermsShort(String pct) {
-    return 'Babayaran ng sender ang $pct% ng return fare.';
+    return 'Babayaran ng sender ang $pct% ng pamasahe pabalik.';
   }
 
   @override
   String gigDelFailTerms(String pct, String max, String more) {
-    return 'Babayaran ng sender ang $pct% ng return fare, hanggang $max. $more';
+    return 'Babayaran ng sender ang $pct% ng pamasahe pabalik, hanggang $max. $more';
   }
 
   @override
@@ -494,11 +494,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigDelRecipientAsks => 'Hiniling ng recipient na ibalik ito';
 
   @override
-  String get gigDelFullReturn => 'Ang buong return fare ay babayaran ng:';
+  String get gigDelFullReturn => 'Ang buong pamasahe pabalik ay babayaran ng:';
 
   @override
   String gigDelFullReturnUpTo(String max) {
-    return 'Ang buong return fare (hanggang $max) ay babayaran ng:';
+    return 'Ang buong pamasahe pabalik (hanggang $max) ay babayaran ng:';
   }
 
   @override
@@ -755,7 +755,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigDelPayReturnFirst(String amount) {
-    return 'Bayaran muna ang return fare, $amount.';
+    return 'Bayaran muna ang pamasahe pabalik, $amount.';
   }
 
   @override
@@ -1045,7 +1045,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigDelFare => 'Delivery fare';
+  String get gigDelFare => 'Pamasahe sa delivery';
 
   @override
   String get gigDelWaiting => 'Paghihintay';
@@ -1271,7 +1271,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigSetFare => 'Pamasahe';
 
   @override
-  String get gigSetFareGetride => 'myGiG fare ng get.ride';
+  String get gigSetFareGetride => 'myGiG na pamasahe ng get.ride';
 
   @override
   String get gigSetFareOwn => 'Sarili kong pamasahe';
@@ -1280,7 +1280,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigSetFareOwnSub => 'I-set ang sarili mong presyo sa ibaba';
 
   @override
-  String get gigSetBaseFare => 'Base fare (RM)';
+  String get gigSetBaseFare => 'Base na pamasahe (RM)';
 
   @override
   String get gigSetPerKmRm => 'Kada km (RM)';
@@ -1477,7 +1477,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigSetCancelNote(String min, String amount) {
-    return 'Kapag nag-cancel ang pasahero nang lampas $min min matapos tumanggap. Hanggang $amount (itinakda ng get.ride).';
+    return 'Kapag nagkansela ang pasahero nang lampas $min min matapos tumanggap. Hanggang $amount (itinakda ng get.ride).';
   }
 
   @override
@@ -1519,7 +1519,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigSetRoundUpOff => 'Off: ang RM16.37 ay lalabas na RM16.37';
 
   @override
-  String get gigSetExample => 'Halimbawa: 6.6 km na biyahe, mga 16 min';
+  String get gigSetExample => 'Halimbawa: 6.6 km na ride, mga 16 min';
 
   @override
   String get gigSetServiceTax => 'Service tax';
@@ -1544,11 +1544,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigSetHire => 'Upa ayon sa oras';
+  String get gigSetHire => 'Hire ayon sa oras';
 
   @override
   String get gigSetHireIntro =>
-      'Ano ang inaalok mo, at ang rates mo. Inuupahan ka ng pasahero kada oras, araw, linggo o buwan.';
+      'Ano ang inaalok mo, at ang rates mo. Hina-hire ka ng pasahero kada oras, araw, linggo o buwan.';
 
   @override
   String get gigSetHireGetride => 'Hire rates ng get.ride';
@@ -1626,7 +1626,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigSetDemoBody(String name, String amount) {
-    return 'Tinanggap ni $name ang $amount. Sa demo, walang ipinapadala o tine-text; ngayon ay tatakbo ang biyahe sa phone na ito.';
+    return 'Tinanggap ni $name ang $amount. Sa demo, walang ipinapadala o tine-text; ngayon ay tatakbo ang ride sa phone na ito.';
   }
 
   @override
@@ -1634,7 +1634,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Maghanap, o i-tap sa mapa kung saan pupunta ang pasahero.';
 
   @override
-  String get gigSetOrHire => 'O upa ayon sa oras';
+  String get gigSetOrHire => 'O hire ayon sa oras';
 
   @override
   String get gigSetFindingYou => 'Hinahanap kung nasaan ka…';
@@ -1736,7 +1736,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigSetGuardBody(String amount) {
-    return 'Ang parehong biyahe ay mga $amount sa get.ride app. Nakikita rin ng pasahero ang presyong iyon.';
+    return 'Ang parehong ride ay mga $amount sa get.ride app. Nakikita rin ng pasahero ang presyong iyon.';
   }
 
   @override
@@ -1822,7 +1822,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigSetLinkNote =>
-      'Magbabayad ang pasahero sa phone niya gamit ang card, FPX o DuitNow pagkatapos ng biyahe. Kung hindi, tumanggap ng cash.';
+      'Magbabayad ang pasahero sa phone niya gamit ang card, FPX o DuitNow pagkatapos ng ride. Kung hindi, tumanggap ng cash.';
 
   @override
   String get gigSetNotOffered => 'Hindi iniaalok';
@@ -1832,10 +1832,10 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigSetNoPhoneNote =>
-      'Kung walang phone, sa phone lang na ito maipapakita ang pamasahe, at walang resibo o trip link na ipapadala.';
+      'Kung walang phone, sa phone lang na ito maipapakita ang pamasahe, at walang resibo o ride link na ipapadala.';
 
   @override
-  String get gigSetQuickTrips => 'Quick trips';
+  String get gigSetQuickTrips => 'Quick rides';
 
   @override
   String get gigSetChecking => 'Iche-check kapag kumpleto na ang numero…';
@@ -1924,7 +1924,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigSetMonths => 'Buwan';
 
   @override
-  String get gigSetOvernight => 'Overnight na biyahe';
+  String get gigSetOvernight => 'Overnight na ride';
 
   @override
   String gigSetOvernightSub(String amount) {
@@ -2017,7 +2017,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigSetTermsFreeCancel(String when) {
-    return 'Libreng i-cancel hanggang $when; pagkatapos noon, hindi na ibabalik ang binayaran mo ngayon.';
+    return 'Libreng kanselahin hanggang $when; pagkatapos noon, hindi na ibabalik ang binayaran mo ngayon.';
   }
 
   @override
@@ -2038,11 +2038,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigSetSheetQrSub => 'I-scan nila ito at ibu-book ka sa app nila';
 
   @override
-  String get gigSetSheetEnter => 'Hindi, ilalagay ko ang biyahe';
+  String get gigSetSheetEnter => 'Hindi, ilalagay ko ang ride';
 
   @override
   String get gigSetSheetEnterSub =>
-      'I-set ang biyahe at ipadala sa kanila ang pamasahe';
+      'I-set ang ride at ipadala sa kanila ang pamasahe';
 
   @override
   String get gigSetSheetDelivery => 'Isang delivery';
@@ -2271,25 +2271,25 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigTripCancelRide => 'I-cancel ang ride';
+  String get gigTripCancelRide => 'Kanselahin ang ride';
 
   @override
   String get gigTripKeepRide => 'Ituloy ang ride';
 
   @override
-  String get gigTripCancelRideQ => 'I-cancel ang ride na ito?';
+  String get gigTripCancelRideQ => 'Kanselahin ang ride na ito?';
 
   @override
-  String get gigTripNoChargeToCancel => 'Walang bayad ang pag-cancel.';
+  String get gigTripNoChargeToCancel => 'Walang bayad ang pagkansela.';
 
   @override
-  String get gigTripCancelBookingQ => 'I-cancel ang booking na ito?';
+  String get gigTripCancelBookingQ => 'Kanselahin ang booking na ito?';
 
   @override
   String get gigTripKeepBooking => 'Ituloy ang booking';
 
   @override
-  String get gigTripCancelBooking => 'I-cancel ang booking';
+  String get gigTripCancelBooking => 'Kanselahin ang booking';
 
   @override
   String gigTripKeptForDriver(String amount) {
@@ -2298,14 +2298,14 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigTripFreeToCancel =>
-      'Libre nang mag-cancel ngayon. Ire-refund ang binayaran mo.';
+      'Libre nang magkansela ngayon. Ire-refund ang binayaran mo.';
 
   @override
   String get gigTripRequestEndedAskAgain =>
       'Tapos na ang request na ito. Hilingin sa driver na ipadala ulit.';
 
   @override
-  String get gigTripYourTrip => 'Ang biyahe mo';
+  String get gigTripYourTrip => 'Ang ride mo';
 
   @override
   String get gigTripDriverChanged => 'Napalitan ang driver';
@@ -2388,7 +2388,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigTripBookedBody =>
-      'Nasa Scheduled rides ang myGiG booking mo, kasama ang binayaran mo at hanggang kailan libre ang pag-cancel. Makakatanggap ka ng paalala bago ito magsimula.';
+      'Nasa mga naka-schedule na ride ang myGiG booking mo, kasama ang binayaran mo at hanggang kailan libre ang pagkansela. Makakatanggap ka ng paalala bago ito magsimula.';
 
   @override
   String get gigTripDeclined => 'Tinanggihan';
@@ -2435,7 +2435,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigTripCancelTerms(String min, String cancelFee, String noShowFee) {
-    return 'Kung mag-cancel ka pagkatapos tumanggap (lampas $min min) o hindi ka dumating: $cancelFee, $noShowFee.';
+    return 'Kung magkansela ka pagkatapos tumanggap (lampas $min min) o hindi ka dumating: $cancelFee, $noShowFee.';
   }
 
   @override
@@ -2456,7 +2456,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigTripCancelRideFee(String amount) {
-    return 'I-cancel ang ride · $amount na fee';
+    return 'Kanselahin ang ride · $amount na fee';
   }
 
   @override
@@ -2470,7 +2470,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigTripDone => 'Tapos na ang biyahe mo';
+  String get gigTripDone => 'Tapos na ang ride mo';
 
   @override
   String get gigTripRideWasCancelled => 'Kinansela ang ride na ito';
@@ -2489,11 +2489,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigTripHereIsYourTrip => 'Narito ang biyahe mo';
+  String get gigTripHereIsYourTrip => 'Narito ang ride mo';
 
   @override
   String gigTripHiHereIsYourTrip(String name) {
-    return 'Hi $name, narito ang biyahe mo';
+    return 'Hi $name, narito ang ride mo';
   }
 
   @override
@@ -2513,21 +2513,21 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigTripYouDeclinedTrip =>
-      'Tinanggihan mo ang biyaheng ito. Walang na-book.';
+      'Tinanggihan mo ang ride na ito. Walang na-book.';
 
   @override
   String get gigTripDriverCancelledRequest =>
       'Kinansela ng driver ang request na ito.';
 
   @override
-  String get gigTripSeeTrip => 'Tingnan ang biyahe';
+  String get gigTripSeeTrip => 'Tingnan ang ride';
 
   @override
   String get gigTripFollowLive => 'Sundan nang live ang ride';
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'Padadalhan ka ng driver ng link para magbayad ng $amount bago ang biyahe. O bayaran sila ng cash.';
+    return 'Padadalhan ka ng driver ng link para magbayad ng $amount bago ang ride. O bayaran sila ng cash.';
   }
 
   @override
@@ -2576,7 +2576,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigTripReassignIntro =>
-      'Pareho pa rin ang presyo, biyahe at bayad. Tatanggap muna ang bagong driver, tapos kailangang kumpirmahin ng pasahero ang bagong driver bago may magbago.';
+      'Pareho pa rin ang presyo, ride at bayad. Tatanggap muna ang bagong driver, tapos kailangang kumpirmahin ng pasahero ang bagong driver bago may magbago.';
 
   @override
   String get gigTripWhy => 'Bakit';
@@ -2679,7 +2679,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigTripRegistered => 'registered';
 
   @override
-  String get gigTripNotRegistered => 'hindi registered (trip link)';
+  String get gigTripNotRegistered => 'hindi registered (ride link)';
 
   @override
   String get gigTripTakeOverQ => 'Akuin ang ride na ito?';
@@ -2739,7 +2739,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigTripOpenRide => 'Buksan ang ride';
 
   @override
-  String get gigTripOpenScheduled => 'Buksan ang Scheduled myGiG';
+  String get gigTripOpenScheduled => 'Buksan ang Naka-schedule na myGiG';
 
   @override
   String get gigTripAcceptRide => 'Tanggapin ang ride';
@@ -2803,7 +2803,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigTripCancelMyRideFree => 'I-cancel ang ride ko (walang bayad)';
+  String get gigTripCancelMyRideFree => 'Kanselahin ang ride ko (walang bayad)';
 
   @override
   String get gigTripForPassenger => 'Para sa pasahero';
@@ -2828,7 +2828,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigTripConfirmKeepOrCancel(String name) {
-    return 'Kumpirmahin ang bagong driver, manatili kay $name, o mag-cancel nang libre.';
+    return 'Kumpirmahin ang bagong driver, manatili kay $name, o magkansela nang libre.';
   }
 
   @override
@@ -3070,18 +3070,18 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hindi na kailangan ang hating ito: bayad na ang pamasahe.';
 
   @override
-  String get gigTripScheduledMygig => 'Scheduled myGiG';
+  String get gigTripScheduledMygig => 'Naka-schedule na myGiG';
 
   @override
   String get gigTripNoBookings => 'Wala pang myGiG bookings';
 
   @override
   String get gigTripNoBookingsHint =>
-      'Sa trip details, piliin ang Mamaya, o upa ayon sa oras, para mag-book ng pasahero nang maaga.';
+      'Sa ride details, piliin ang Mamaya, o hire ayon sa oras, para mag-book ng pasahero nang maaga.';
 
   @override
   String get gigTripScheduledNote =>
-      'Mga ride na Mamaya at upa ayon sa oras na na-book mo gamit ang myGiG. Dito nagsisimula ang bawat araw ng daily, weekly o monthly hire.';
+      'Mga ride na Mamaya at hire ayon sa oras na na-book mo gamit ang myGiG. Dito nagsisimula ang bawat araw ng daily, weekly o monthly hire.';
 
   @override
   String gigTripReceivedCashQ(String amount) {
@@ -3116,7 +3116,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigTripTagHourly => 'Hourly';
 
   @override
-  String get gigTripOpenTodaysTrip => 'Buksan ang biyahe ngayon';
+  String get gigTripOpenTodaysTrip => 'Buksan ang ride ngayon';
 
   @override
   String gigTripStartDay(String day) {
@@ -3148,12 +3148,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigTripScheduledMygigCount(String count) {
-    return 'Scheduled myGiG: $count';
+    return 'Naka-schedule na myGiG: $count';
   }
 
   @override
   String gigTripPastFreeCancel(String amount) {
-    return 'Lampas na sa oras ng libreng pag-cancel, kaya sisingilin sa GET.wallet mo ang $amount na cancellation fee para sa driver.';
+    return 'Lampas na sa oras ng libreng pagkansela, kaya sisingilin sa GET.wallet mo ang $amount na cancellation fee para sa driver.';
   }
 
   @override
@@ -3171,7 +3171,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigTripClockStarts =>
-      'Magsisimula ang oras kapag sinimulan mo ang biyahe.';
+      'Magsisimula ang oras kapag sinimulan mo ang ride.';
 
   @override
   String gigTripTimeUsed(String used, String hours) {
@@ -3320,7 +3320,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Binayaran mula sa GET.wallet ng Family host';
 
   @override
-  String get gigTripFamilyPays => 'Family ang magbabayad ng biyaheng ito';
+  String get gigTripFamilyPays => 'Family ang magbabayad ng ride na ito';
 
   @override
   String get gigTripFamilyNothing => 'Family · walang kokolektahin';
@@ -3350,7 +3350,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigTripReceiptApp => 'Naipadala ang resibo sa app nila';
 
   @override
-  String get gigTripReceiptLink => 'Nasa trip link nila ang resibo';
+  String get gigTripReceiptLink => 'Nasa ride link nila ang resibo';
 
   @override
   String get gigTripBlockNumber => 'I-block ang numerong ito';
@@ -3362,7 +3362,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String gigTripPaxPaysBefore(String amount) {
-    return 'Magbabayad ang pasahero ng $amount gamit ang link bago magsimula ang biyahe';
+    return 'Magbabayad ang pasahero ng $amount gamit ang link bago magsimula ang ride';
   }
 
   @override
@@ -3375,7 +3375,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get gigTripTripNotStarted => 'Hindi pa nagsisimula ang biyahe';
+  String get gigTripTripNotStarted => 'Hindi pa nagsisimula ang ride';
 
   @override
   String get gigTripPaxDidntAcceptNew =>
@@ -3417,7 +3417,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigTripTheyOpenLink =>
-      'Bubuksan nila ang link, titingnan ang biyahe at tatanggapin ang pamasahe.';
+      'Bubuksan nila ang link, titingnan ang ride at tatanggapin ang pamasahe.';
 
   @override
   String get gigTripPickup => 'Pickup';
@@ -3427,7 +3427,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gigTripNotAcceptedInTime =>
-      'Hindi natanggap sa oras: natapos na ito, walang na-save. Ipadala ulit o i-cancel.';
+      'Hindi natanggap sa oras: natapos na ito, walang na-save. Ipadala ulit o kanselahin.';
 
   @override
   String gigTripEndsIn(String time) {
@@ -3444,7 +3444,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigTripKeepRoute => 'Panatilihin ang tinanggap na ruta';
 
   @override
-  String get gigTripCancelMygig => 'I-cancel ang myGiG';
+  String get gigTripCancelMygig => 'Kanselahin ang myGiG';
 
   @override
   String get gigTripNewPrice => 'Bagong presyo';
@@ -3471,7 +3471,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get gigTripAgreeBook => 'Pumapayag ako, i-book na';
 
   @override
-  String get gigTripAgreeStart => 'Pumapayag ako, simulan ang biyahe';
+  String get gigTripAgreeStart => 'Pumapayag ako, simulan ang ride';
 
   @override
   String get gigTripNotNow => 'Hindi muna';
@@ -5004,7 +5004,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get apprCantChangeVehicleAccess =>
-      'Hindi mo mababago ang vehicle access.';
+      'Hindi mo mababago ang access sa sasakyan.';
 
   @override
   String get apprCouldNotLoadVehicle => 'Hindi ma-load ang sasakyang ito.';
@@ -5986,7 +5986,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get meterTabMeter => 'Metro';
 
   @override
-  String get meterTabTrips => 'Trip log';
+  String get meterTabTrips => 'Ride log';
 
   @override
   String get meterTabSettings => 'Settings';
@@ -6091,10 +6091,10 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get meterClearTripLog => 'I-clear ang trip log';
+  String get meterClearTripLog => 'I-clear ang ride log';
 
   @override
-  String get meterClearTripLogQuestion => 'I-clear ang trip log?';
+  String get meterClearTripLogQuestion => 'I-clear ang ride log?';
 
   @override
   String get meterClearTripLogBody =>
@@ -6155,7 +6155,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get meterNoPrinterBody =>
-      'Magdagdag ng Bluetooth o Wi-Fi na receipt printer para mag-print ng resibo, o gamitin ang print service ng phone. Mananatili ang resibong ito sa trip log alinman ang piliin.';
+      'Magdagdag ng Bluetooth o Wi-Fi na receipt printer para mag-print ng resibo, o gamitin ang print service ng phone. Mananatili ang resibong ito sa ride log alinman ang piliin.';
 
   @override
   String get meterUseSystemPrint => 'Gamitin ang system print';
@@ -6756,16 +6756,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get teleKmDrivenOnline => 'km na minaneho (online)';
 
   @override
-  String get teleTripCompleted => 'biyaheng natapos';
+  String get teleTripCompleted => 'ride na natapos';
 
   @override
-  String get teleTripsCompleted => 'biyaheng natapos';
+  String get teleTripsCompleted => 'ride na natapos';
 
   @override
-  String get teleKmOnTrips => 'km sa mga biyahe';
+  String get teleKmOnTrips => 'km sa mga ride';
 
   @override
-  String get teleShareOfKm => 'ng km ay sa mga biyahe';
+  String get teleShareOfKm => 'ng km ay sa mga ride';
 
   @override
   String get teleToPickup => 'Papunta sa pickup';
@@ -6798,15 +6798,15 @@ class AppLocalizationsFil extends AppLocalizations {
   String get teleOther => 'Iba pa';
 
   @override
-  String get teleOneTrip => '1 biyahe';
+  String get teleOneTrip => '1 ride';
 
   @override
   String teleTrips(String count) {
-    return '$count biyahe';
+    return '$count ride';
   }
 
   @override
-  String get teleCompletedTripsKm => 'Mga natapos na biyahe, km';
+  String get teleCompletedTripsKm => 'Mga natapos na ride, km';
 
   @override
   String get teleEstimated => 'Tantiya';
@@ -6825,39 +6825,39 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get teleKmNote =>
-      'Tantiya: ang ruta ng app papunta sa pickup noong tinanggap ang biyahe, at ang layo sa booking. Aktwal: ang GPS track ng phone, o ang odometer ng sasakyan kapag may nakakonektang reader.';
+      'Tantiya: ang ruta ng app papunta sa pickup noong tinanggap ang ride, at ang layo sa booking. Aktwal: ang GPS track ng phone, o ang odometer ng sasakyan kapag may nakakonektang reader.';
 
   @override
   String get teleNoActualKm =>
-      'Walang aktwal na km na naitala sa panahong ito (tantiya lang ang mga biyahe bago ang telematics).';
+      'Walang aktwal na km na naitala sa panahong ito (tantiya lang ang mga ride bago ang telematics).';
 
   @override
   String get teleDiffOneTrip =>
-      'Ikinukumpara ng Diperensya ang biyaheng may parehong value.';
+      'Ikinukumpara ng Diperensya ang ride na may parehong value.';
 
   @override
   String teleDiffTrips(String count) {
-    return 'Ikinukumpara ng Diperensya ang $count biyaheng may parehong value.';
+    return 'Ikinukumpara ng Diperensya ang $count ride na may parehong value.';
   }
 
   @override
   String teleDiffOneTripObd(String obd) {
-    return 'Ikinukumpara ng Diperensya ang biyaheng may parehong value; $obd ang binasa mula sa sasakyan.';
+    return 'Ikinukumpara ng Diperensya ang ride na may parehong value; $obd ang binasa mula sa sasakyan.';
   }
 
   @override
   String teleDiffTripsObd(String count, String obd) {
-    return 'Ikinukumpara ng Diperensya ang $count biyaheng may parehong value; $obd ang binasa mula sa sasakyan.';
+    return 'Ikinukumpara ng Diperensya ang $count ride na may parehong value; $obd ang binasa mula sa sasakyan.';
   }
 
   @override
-  String get teleNoCompletedTrips => 'Walang natapos na biyahe sa panahong ito';
+  String get teleNoCompletedTrips => 'Walang natapos na ride sa panahong ito';
 
   @override
   String get teleKilometres => 'Kilometro';
 
   @override
-  String get teleTripsByType => 'Mga biyahe ayon sa uri';
+  String get teleTripsByType => 'Mga ride ayon sa uri';
 
   @override
   String get teleKmPerHour => 'Kilometro bawat oras';
@@ -6877,7 +6877,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String teleListEmpty(String group) {
-    return 'Walang $group na may biyahe o online km sa panahong ito';
+    return 'Walang $group na may ride o online km sa panahong ito';
   }
 
   @override
@@ -6892,13 +6892,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get teleColKmDriven => 'km na minaneho';
 
   @override
-  String get teleColTrips => 'Mga biyahe';
+  String get teleColTrips => 'Mga ride';
 
   @override
-  String get teleColTripKmEst => 'Tantiyang km ng biyahe';
+  String get teleColTripKmEst => 'Tantiyang km ng ride';
 
   @override
-  String get teleColTripKmActual => 'Aktwal na km ng biyahe';
+  String get teleColTripKmActual => 'Aktwal na km ng ride';
 
   @override
   String teleAllOfFleet(String group) {
@@ -6932,7 +6932,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String telePickSubtitle(String km, String trips) {
-    return '$km km online · $trips biyahe';
+    return '$km km online · $trips ride';
   }
 
   @override
@@ -7024,7 +7024,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get dispScheduledHelp =>
-      'Gaya ng scheduled ride sa app: hinihilingang magkumpirma ngayon ang naka-assign na driver at pinapaalalahanan bago ang pickup; lumalabas ang broadcast sa oras na pinili sa itaas.';
+      'Gaya ng naka-schedule na ride sa app: hinihilingang magkumpirma ngayon ang naka-assign na driver at pinapaalalahanan bago ang pickup; lumalabas ang broadcast sa oras na pinili sa itaas.';
 
   @override
   String get dispWhereTo => 'Saan papunta?';
@@ -7473,11 +7473,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String dispTripCodeLine(String code) {
-    return 'Trip code: $code (ibigay ito sa driver)';
+    return 'Ride code: $code (ibigay ito sa driver)';
   }
 
   @override
-  String get dispTripCode => 'Trip code';
+  String get dispTripCode => 'Ride code';
 
   @override
   String get dispFindingDriver =>
@@ -8432,11 +8432,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get bizSendApplication => 'Ipadala ang application';
 
   @override
-  String get bizTripNote => 'Tala sa biyahe';
+  String get bizTripNote => 'Tala sa ride';
 
   @override
   String bizAsksForNote(String company) {
-    return 'Hinihingi ng $company ang proyekto o dahilan ng bawat biyahe.';
+    return 'Hinihingi ng $company ang proyekto o dahilan ng bawat ride.';
   }
 
   @override
@@ -8453,7 +8453,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String bizAskApproval(String message, String fare) {
-    return '$message Hilingin sa mga Admin ng iyong kumpanya na aprubahan ang biyaheng ito na $fare? Sasabihan ka kapag sumagot sila.';
+    return '$message Hilingin sa mga Admin ng iyong kumpanya na aprubahan ang ride na ito na $fare? Sasabihan ka kapag sumagot sila.';
   }
 
   @override
@@ -8474,7 +8474,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String bizCantBook(String company) {
-    return 'Hindi maaaring i-book ang biyaheng ito sa account ng $company.';
+    return 'Hindi maaaring i-book ang ride na ito sa account ng $company.';
   }
 
   @override
@@ -8518,7 +8518,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Binabayaran ng iyong kumpanya ang mga biyaheng bina-book ng mga tauhan nito: city ride, scheduled ride, Freight at Courier. Mag-book gaya ng dati at piliin ang \"Business: (iyong kumpanya)\" bilang bayad.';
+      'Binabayaran ng iyong kumpanya ang mga ride na bina-book ng mga tauhan nito: city ride, naka-schedule na ride, Freight at Courier. Mag-book gaya ng dati at piliin ang \"Business: (iyong kumpanya)\" bilang bayad.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8595,7 +8595,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get bizNoMonthlyLimit => 'Walang buwanang limit';
 
   @override
-  String get bizTripsWaiting => 'Mga biyaheng naghihintay ng approval';
+  String get bizTripsWaiting => 'Mga ride na naghihintay ng approval';
 
   @override
   String bizFromTo(String from, String to) {
@@ -8666,7 +8666,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get bizRulesSaved => 'Na-save ang mga panuntunan.';
 
   @override
-  String get bizRuleHours => 'Business trip sa itinakdang oras lang';
+  String get bizRuleHours => 'Business ride sa itinakdang oras lang';
 
   @override
   String get bizFrom => 'Mula';
@@ -8675,11 +8675,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get bizUntil => 'Hanggang';
 
   @override
-  String get bizRuleNote => 'Kailangan ng tala sa biyahe (proyekto o dahilan)';
+  String get bizRuleNote => 'Kailangan ng tala sa ride (proyekto o dahilan)';
 
   @override
   String get bizRuleApproval =>
-      'Kailangan ng approval ng Admin ang mga biyaheng lampas sa isang halaga';
+      'Kailangan ng approval ng Admin ang mga ride na lampas sa isang halaga';
 
   @override
   String get bizAbove => 'Lampas sa';
@@ -8701,16 +8701,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get bizNoInvoices => 'Wala pang invoice';
 
   @override
-  String get bizFirstInvoice => 'Magsisimula ang una sa unang biyahe.';
+  String get bizFirstInvoice => 'Magsisimula ang una sa unang ride.';
 
   @override
   String bizInvoiceLineOne(String invoice, String status) {
-    return '$invoice · $status · 1 biyahe';
+    return '$invoice · $status · 1 ride';
   }
 
   @override
   String bizInvoiceLine(String invoice, String status, String count) {
-    return '$invoice · $status · $count biyahe';
+    return '$invoice · $status · $count ride';
   }
 
   @override
@@ -9384,7 +9384,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get reviewAlertSafetySub =>
-      'Makikita nila ang iyong biyahe at lokasyon, at kokontakin ka';
+      'Makikita nila ang iyong ride at lokasyon, at kokontakin ka';
 
   @override
   String get reviewCall999 => 'Tumawag sa 999';
@@ -9448,7 +9448,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Kulang ang laman ng demo GET.wallet. Mag-top up muna sa Wallet.';
 
   @override
-  String get reviewQuickTrip => 'Mabilis na demo trip';
+  String get reviewQuickTrip => 'Mabilis na demo ride';
 
   @override
   String get reviewOpen => 'Buksan';
@@ -9526,7 +9526,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get reviewDemoIntro =>
-      'Ito ang demo account para sa store review. Gumagana ang lahat gaya ng sa totoong user, gamit ang simulated na pasahero, driver, biyahe at pera: walang umaabot sa totoong tao o totoong bayad. Maaari kang lumipat anumang oras mula sa menu, sa ilalim ng Paano ito gumagana.';
+      'Ito ang demo account para sa store review. Gumagana ang lahat gaya ng sa totoong user, gamit ang simulated na pasahero, driver, ride at pera: walang umaabot sa totoong tao o totoong bayad. Maaari kang lumipat anumang oras mula sa menu, sa ilalim ng Paano ito gumagana.';
 
   @override
   String get reviewUsePassenger => 'Gamitin bilang pasahero';
@@ -10608,11 +10608,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvRegLiveSelfieNeeded =>
-      'Kailangan ng mga partner ng live selfie: kukunan ang litrato pagkatapos ng dalawang galaw, kapag diretso kang nakatingin sa camera. Makikita ito ng rider bago ang pickup.';
+      'Kailangan ng mga partner ng live selfie: kukunan ang litrato pagkatapos ng dalawang galaw, kapag diretso kang nakatingin sa camera. Makikita ito ng pasahero bago ang pickup.';
 
   @override
   String get drvRegClearPhotoNeeded =>
-      'Kailangan ng mga partner ng malinaw na litrato ng mukha nila. Makikita ito ng rider bago ang pickup.';
+      'Kailangan ng mga partner ng malinaw na litrato ng mukha nila. Makikita ito ng pasahero bago ang pickup.';
 
   @override
   String get drvRegTakeSelfie => 'Mag-selfie';
@@ -10698,7 +10698,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvRegVehicleOverAge(String years) {
-    return 'Lampas na ang sasakyan mo sa $years-taong limit. Magdagdag ng mas bagong sasakyan anumang oras mula sa My vehicles para i-on ito.';
+    return 'Lampas na ang sasakyan mo sa $years-taong limit. Magdagdag ng mas bagong sasakyan anumang oras mula sa Mga sasakyan ko para i-on ito.';
   }
 
   @override
@@ -10913,7 +10913,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvHomeTopUpCreditBody =>
-      'Mag-top up ng GET.credit para makapag-online at makatanggap ulit ng trip.';
+      'Mag-top up ng GET.credit para makapag-online at makatanggap ulit ng ride.';
 
   @override
   String get drvHomeTopUp => 'Mag-top up';
@@ -10976,7 +10976,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvHomeRiderAsksFor(String fare, String pickup, String drop) {
-    return 'Humihingi ang rider ng $fare mula $pickup papuntang $drop.';
+    return 'Humihingi ang pasahero ng $fare mula $pickup papuntang $drop.';
   }
 
   @override
@@ -10989,7 +10989,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvHomeOfferTimedOut =>
-      'Hindi sumagot ang rider sa oras. Binawi ang alok mo.';
+      'Hindi sumagot ang pasahero sa oras. Binawi ang alok mo.';
 
   @override
   String get drvHomeAnotherDriverGotRide =>
@@ -10997,18 +10997,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvHomeRiderRaisedFare =>
-      'Tinaasan ng rider ang pamasahe. Puwede mo itong tanggapin o mag-alok ulit.';
+      'Tinaasan ng pasahero ang pamasahe. Puwede mo itong tanggapin o mag-alok ulit.';
 
   @override
-  String get drvHomeRiderDeclinedOffer => 'Tinanggihan ng rider ang alok mo.';
+  String get drvHomeRiderDeclinedOffer =>
+      'Tinanggihan ng pasahero ang alok mo.';
 
   @override
   String get drvHomeRiderCancelledRequest =>
-      'Kinansela ng rider ang request na ito.';
+      'Kinansela ng pasahero ang request na ito.';
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return 'Tinaasan ng rider ang pamasahe sa $fare. Puwede mo itong tanggapin o mag-alok ulit.';
+    return 'Tinaasan ng pasahero ang pamasahe sa $fare. Puwede mo itong tanggapin o mag-alok ulit.';
   }
 
   @override
@@ -11027,7 +11028,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvHomeYouOfferedWaiting(String fare) {
-    return 'Nag-alok ka ng $fare. Hinihintay ang rider…';
+    return 'Nag-alok ka ng $fare. Hinihintay ang pasahero…';
   }
 
   @override
@@ -11103,7 +11104,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get drvHomeStartTrip => 'Simulan ang trip';
+  String get drvHomeStartTrip => 'Simulan ang ride';
 
   @override
   String drvHomeDrivingTo(String place) {
@@ -11119,10 +11120,10 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get drvHomeCompleteTrip => 'Tapusin ang trip';
+  String get drvHomeCompleteTrip => 'Tapusin ang ride';
 
   @override
-  String get drvHomeTripComplete => 'Tapos na ang trip';
+  String get drvHomeTripComplete => 'Tapos na ang ride';
 
   @override
   String get drvHomeDemoJob => 'Demo na job';
@@ -11153,11 +11154,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvHomeMeter => 'Metro';
 
   @override
-  String get drvHomeYourRegularRider => 'Ang regular rider mo';
+  String get drvHomeYourRegularRider => 'Ang regular na pasahero mo';
 
   @override
   String get drvHomeRegularRiderForYouFirst =>
-      'Ang regular rider mo · sa iyo muna';
+      'Ang regular na pasahero mo · sa iyo muna';
 
   @override
   String drvHomeMinutesShort(String minutes) {
@@ -11171,7 +11172,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvHomeTripChip(String details) {
-    return 'Trip\n$details';
+    return 'Ride\n$details';
   }
 
   @override
@@ -11201,12 +11202,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvHomeRiderTripOne(String count) {
-    return '$count trip';
+    return '$count ride';
   }
 
   @override
   String drvHomeRiderTrips(String count) {
-    return '$count trip';
+    return '$count ride';
   }
 
   @override
@@ -11391,7 +11392,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get drvHomeMyVehicles => 'My vehicles';
+  String get drvHomeMyVehicles => 'Mga sasakyan ko';
 
   @override
   String get drvHomeChooseAVehicle => 'Pumili ng sasakyan';
@@ -11452,7 +11453,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvHomeSetWhereHeading =>
-      'I-set kung saan ka papunta para mauna mong makita ang mga trip papunta roon';
+      'I-set kung saan ka papunta para mauna mong makita ang mga ride papunta roon';
 
   @override
   String drvHomeSavedTapToPick(String count) {
@@ -11461,7 +11462,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvHomeTripsTowardFirst =>
-      'Mauuna ang mga trip papunta roon; iyon lang ang kukunin ng auto-accept';
+      'Mauuna ang mga ride papunta roon; iyon lang ang kukunin ng auto-accept';
 
   @override
   String get drvHomeOffTapToChange =>
@@ -11509,11 +11510,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvHomeOfferMeOn =>
-      'Puwede kang mag-alok ng sarili mong presyo kapag pinayagan ng rider';
+      'Puwede kang mag-alok ng sarili mong presyo kapag pinayagan ng pasahero';
 
   @override
   String get drvHomeOfferMeOff =>
-      'Tumanggap lang ng request sa presyo ng rider';
+      'Tumanggap lang ng request sa presyo ng pasahero';
 
   @override
   String get drvHomeGoOnlineToReceive =>
@@ -11563,7 +11564,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvHomeDistanceTrip(String distance) {
-    return '$distance na trip';
+    return '$distance na ride';
   }
 
   @override
@@ -11597,12 +11598,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvHomeRiderTripCount(String count) {
-    return '$count trip';
+    return '$count ride';
   }
 
   @override
   String drvHomeRiderTripsCount(String count) {
-    return '$count trip';
+    return '$count ride';
   }
 
   @override
@@ -11619,7 +11620,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvHomeAcceptByMeter => 'Tanggapin · sa metro';
 
   @override
-  String get drvTripHistoryTitle => 'Trip history';
+  String get drvTripHistoryTitle => 'Ride history';
 
   @override
   String drvTripRateName(String name) {
@@ -11845,7 +11846,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvTripCodRefuseBody =>
-      'Magiging pagbabalik sa sender ang trip sa return rate, at sasabihan ang sender. Ingatan ang parcel hanggang doon.';
+      'Magiging pagbabalik sa sender ang ride sa return rate, at sasabihan ang sender. Ingatan ang parcel hanggang doon.';
 
   @override
   String get drvTripBack => 'Bumalik';
@@ -11872,7 +11873,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvTripCodRefusedBody =>
-      'Magiging pagbabalik sa sender ang trip sa return rate; sasabihan ang sender. Ingatan ang parcel hanggang doon.';
+      'Magiging pagbabalik sa sender ang ride sa return rate; sasabihan ang sender. Ingatan ang parcel hanggang doon.';
 
   @override
   String drvTripCodHaveCash(String amount) {
@@ -11897,7 +11898,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvTripCoverPhotos =>
-      'Kumuha ng litrato sa pickup at sa hand-over; itatago ang mga ito kasama ng trip para sa anumang claim.';
+      'Kumuha ng litrato sa pickup at sa hand-over; itatago ang mga ito kasama ng ride para sa anumang claim.';
 
   @override
   String get drvTripPickupPhoto => 'Litrato sa pickup';
@@ -11955,10 +11956,10 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvTripReturnPendingProblem =>
-      'Simulan ang pagbalik sa drop-off; sa pickup magtatapos ang trip.';
+      'Simulan ang pagbalik sa drop-off; sa pickup magtatapos ang ride.';
 
   @override
-  String get drvTripHandover => 'Ipasa ang trip';
+  String get drvTripHandover => 'Ipasa ang ride';
 
   @override
   String get drvTripHandoverToPartner => 'Ipasa sa isang partner';
@@ -11974,11 +11975,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvTripAskedPassenger => 'Hiniling sa pasahero na pumayag.';
 
   @override
-  String get drvTripHandoverThis => 'Ipasa ang trip na ito';
+  String get drvTripHandoverThis => 'Ipasa ang ride na ito';
 
   @override
   String get drvTripHandoverExplain =>
-      'Papayag muna ang pasahero. Ang partner na sasalo ay makikipagkita sa iyo kung nasaan ang kotse, kokolektahin ang pamasahe at magbabayad ng commission, at bibigyan ka ng bahagi ng net na kita bilang GET credit pagkatapos ng trip.';
+      'Papayag muna ang pasahero. Ang partner na sasalo ay makikipagkita sa iyo kung nasaan ang kotse, kokolektahin ang pamasahe at magbabayad ng commission, at bibigyan ka ng bahagi ng net na kita bilang GET credit pagkatapos ng ride.';
 
   @override
   String get drvTripReasonOptional => 'Dahilan (opsyonal)';
@@ -12020,19 +12021,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvTripMeetShareSome(String name) {
-    return 'Ikaw ang kokolekta ng pamasahe at magbabayad ng commission. Mapupunta kay $name ang bahagi ng net bilang GET credit pagkatapos ng trip.';
+    return 'Ikaw ang kokolekta ng pamasahe at magbabayad ng commission. Mapupunta kay $name ang bahagi ng net bilang GET credit pagkatapos ng ride.';
   }
 
   @override
   String drvTripMeetSharePct(String percent, String name) {
-    return 'Ikaw ang kokolekta ng pamasahe at magbabayad ng commission. Mapupunta kay $name ang $percent% ng net bilang GET credit pagkatapos ng trip.';
+    return 'Ikaw ang kokolekta ng pamasahe at magbabayad ng commission. Mapupunta kay $name ang $percent% ng net bilang GET credit pagkatapos ng ride.';
   }
 
   @override
   String get drvTripPassengerWithMe => 'Kasama ko ang pasahero';
 
   @override
-  String get drvTripHandedOver => 'Naipasa na ang trip';
+  String get drvTripHandedOver => 'Naipasa na ang ride';
 
   @override
   String get drvTripAnotherPartner => 'Ibang partner';
@@ -12088,7 +12089,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvTripTariffHint =>
-      'Piliin ang fare structure para sa pickup na ito.';
+      'Piliin ang istruktura ng pamasahe para sa pickup na ito.';
 
   @override
   String get drvTripServices => 'Mga serbisyo';
@@ -12100,7 +12101,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvTripCurrentLocation => 'Kasalukuyang lokasyon';
 
   @override
-  String get drvTripSummary => 'Buod ng trip';
+  String get drvTripSummary => 'Buod ng ride';
 
   @override
   String drvTripHeadingTo(String place) {
@@ -12126,7 +12127,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvTripReadyToRoll => 'HANDA NANG UMALIS';
 
   @override
-  String get drvTripConfirmTrip => 'Kumpirmahin ang trip mo';
+  String get drvTripConfirmTrip => 'Kumpirmahin ang ride mo';
 
   @override
   String get drvTripPickupCaps => 'PICKUP';
@@ -12271,7 +12272,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvTripGiveUpRide => 'Bitawan ang ride';
 
   @override
-  String get drvTripOpenTrip => 'Buksan ang trip';
+  String get drvTripOpenTrip => 'Buksan ang ride';
 
   @override
   String get drvTripHandoverWithdrawn => 'Binawi ang handover.';
@@ -12355,7 +12356,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvTripCollectMoreTrip(String amount) {
-    return 'Kolektahin muna ang $amount pa: padalhan ang pasahero ng payment link, o tanggapin ito nang cash. Matatapos ang trip kapag bayad na.';
+    return 'Kolektahin muna ang $amount pa: padalhan ang pasahero ng payment link, o tanggapin ito nang cash. Matatapos ang ride kapag bayad na.';
   }
 
   @override
@@ -12392,7 +12393,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvTripFinishToLeave =>
-      'Tapusin ang trip para makaalis sa screen na ito.';
+      'Tapusin ang ride para makaalis sa screen na ito.';
 
   @override
   String get drvTripStopReadAloud =>
@@ -12410,17 +12411,17 @@ class AppLocalizationsFil extends AppLocalizations {
       'Babasahin nang malakas ang mga mensahe ng pasahero.';
 
   @override
-  String get drvTripCurrentTrip => 'Kasalukuyang trip';
+  String get drvTripCurrentTrip => 'Kasalukuyang ride';
 
   @override
   String get drvTripArrived => 'Nandito na ako';
 
   @override
-  String get drvTripStartTrip => 'Simulan ang trip';
+  String get drvTripStartTrip => 'Simulan ang ride';
 
   @override
   String drvTripCompleteCollect(String fare) {
-    return 'Tapusin ang trip · kolektahin ang $fare';
+    return 'Tapusin ang ride · kolektahin ang $fare';
   }
 
   @override
@@ -12444,7 +12445,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get drvTripAnotherRider => 'ibang rider';
+  String get drvTripAnotherRider => 'ibang pasahero';
 
   @override
   String drvTripBookedBy(String name) {
@@ -12499,14 +12500,14 @@ class AppLocalizationsFil extends AppLocalizations {
       'Nagre-record ang VoiceProtection. Nakikita ng pasahero mo na naka-on ito.';
 
   @override
-  String get drvTripEnterCode => 'Ilagay ang trip code';
+  String get drvTripEnterCode => 'Ilagay ang ride code';
 
   @override
   String get drvTripAskCode =>
       'Hingin sa pasahero ang 4-digit na code na nasa app nila.';
 
   @override
-  String get drvTripCompleteTrip => 'Tapusin ang trip';
+  String get drvTripCompleteTrip => 'Tapusin ang ride';
 
   @override
   String get drvTripAddCharges =>
@@ -12533,7 +12534,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvTripComplete => 'Tapusin';
 
   @override
-  String get drvTripTripFare => 'Pamasahe ng trip';
+  String get drvTripTripFare => 'Pamasahe ng ride';
 
   @override
   String drvTripOtherChargesNote(String note) {
@@ -12640,7 +12641,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvVehAddVehicle => 'Magdagdag ng sasakyan';
 
   @override
-  String get drvVehMyVehicles => 'My vehicles';
+  String get drvVehMyVehicles => 'Mga sasakyan ko';
 
   @override
   String get drvVehLoadVehiclesError => 'Hindi ma-load ang mga sasakyan mo';
@@ -13280,7 +13281,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvVehPremiumMeetsRules(String service) {
-    return 'Pasado ang kotse, rating at mga trip mo sa mga patakaran ng $service dito.';
+    return 'Pasado ang kotse, rating at mga ride mo sa mga patakaran ng $service dito.';
   }
 
   @override
@@ -13351,10 +13352,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvVehLeave => 'Umalis';
 
   @override
-  String get drvCityPostWhereStarts => 'Saan magsisimula ang trip';
+  String get drvCityPostWhereStarts => 'Saan magsisimula ang ride';
 
   @override
-  String get drvCityPostWhereEnds => 'Saan matatapos ang trip';
+  String get drvCityPostWhereEnds => 'Saan matatapos ang ride';
 
   @override
   String get drvCityPostNoRoad =>
@@ -13377,7 +13378,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvCityPostPickEnds =>
-      'Piliin kung saan magsisimula at matatapos ang trip.';
+      'Piliin kung saan magsisimula at matatapos ang ride.';
 
   @override
   String get drvCityPostPickAgain => 'Piliin ulit ang mga lugar.';
@@ -13406,23 +13407,23 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvCityPostPostedMany(String count) {
-    return 'Na-post ang $count trip.';
+    return 'Na-post ang $count ride.';
   }
 
   @override
   String drvCityPostSkipped(String count) {
-    return '$count ang nilaktawan: may iba kang trip noon.';
+    return '$count ang nilaktawan: may iba kang ride noon.';
   }
 
   @override
   String get drvCityPostPosted =>
-      'Na-post ang trip. Puwede nang i-book ng mga rider ang mga upuan mo.';
+      'Na-post ang ride. Puwede nang i-book ng mga pasahero ang mga upuan mo.';
 
   @override
   String get drvCityPostPick => 'Pumili';
 
   @override
-  String get drvCityPostATrip => 'Mag-post ng trip';
+  String get drvCityPostATrip => 'Mag-post ng ride';
 
   @override
   String get drvCityPostFromCity => 'Mula sa lungsod';
@@ -13431,7 +13432,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvCityPostToCity => 'Papunta sa lungsod';
 
   @override
-  String get drvCityPostCantPost => 'Hindi mai-post ang trip na ito';
+  String get drvCityPostCantPost => 'Hindi mai-post ang ride na ito';
 
   @override
   String get drvCityPostLeaving => 'Aalis';
@@ -13459,14 +13460,14 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvCityPostWomenOnly => 'Babae lang';
 
   @override
-  String get drvCityPostRepeat => 'Ulitin ang trip na ito';
+  String get drvCityPostRepeat => 'Ulitin ang ride na ito';
 
   @override
   String get drvCityPostLastDay => 'Huling araw';
 
   @override
   String drvCityPostRepeatHelper(String weeks, String trips) {
-    return 'Hanggang $weeks linggo; $trips trip';
+    return 'Hanggang $weeks linggo; $trips ride';
   }
 
   @override
@@ -13492,15 +13493,15 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvCityPostInstant => 'Instant booking';
 
   @override
-  String get drvCityPostIApprove => 'Ako ang mag-aapruba ng rider';
+  String get drvCityPostIApprove => 'Ako ang mag-aapruba ng pasahero';
 
   @override
   String get drvCityPostInstantFixed =>
-      'Agad na nagbu-book ang mga rider dito.';
+      'Agad na nagbu-book ang mga pasahero dito.';
 
   @override
   String get drvCityPostApproveFixed =>
-      'Ikaw ang mag-aapruba sa bawat rider dito.';
+      'Ikaw ang mag-aapruba sa bawat pasahero dito.';
 
   @override
   String get drvCityPostFreeSeats => 'Bakanteng upuan';
@@ -13530,18 +13531,18 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvCityMore => 'Dagdagan';
 
   @override
-  String get drvCityPostSellTitle => 'Mag-post ng trip at magbenta ng upuan';
+  String get drvCityPostSellTitle => 'Mag-post ng ride at magbenta ng upuan';
 
   @override
   String get drvCityPostSellBody =>
-      'Pupunta ka rin naman sa ibang lungsod? I-post ang trip; magbu-book ng upuan ang mga rider at magbabayad kada upuan.';
+      'Pupunta ka rin naman sa ibang lungsod? I-post ang ride; magbu-book ng upuan ang mga pasahero at magbabayad kada upuan.';
 
   @override
-  String get drvCityNoPostedTitle => 'Wala pang na-post na trip';
+  String get drvCityNoPostedTitle => 'Wala pang na-post na ride';
 
   @override
   String get drvCityNoPostedBody =>
-      'Lalabas dito ang mga na-post mong trip at ang mga rider nila.';
+      'Lalabas dito ang mga na-post mong ride at ang mga pasahero nila.';
 
   @override
   String drvCityRequestCountOne(String count) {
@@ -13579,52 +13580,52 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvCitySeatTripFinished =>
-      'Tapos na ang trip. Ibabayad sa iyo ang mga in-app na pamasahe, bawas ang commission.';
+      'Tapos na ang ride. Ibabayad sa iyo ang mga in-app na pamasahe, bawas ang commission.';
 
   @override
-  String get drvCityCancelTitle => 'Kanselahin ang trip na ito?';
+  String get drvCityCancelTitle => 'Kanselahin ang ride na ito?';
 
   @override
   String get drvCityCancelNoRider =>
-      'Wala pang rider na naka-book. Tatanggihan ang mga naghihintay na request.';
+      'Wala pang pasahero na naka-book. Tatanggihan ang mga naghihintay na request.';
 
   @override
   String drvCityCancelBookingsOne(String count) {
-    return '$count booking ang makakansela at sasabihan ang mga rider. Maaaring singilin sa iyo ang give-up fee ng rehiyon ng bawat rider, isang beses bawat isa.';
+    return '$count booking ang makakansela at sasabihan ang mga pasahero. Maaaring singilin sa iyo ang give-up fee ng rehiyon ng bawat pasahero, isang beses bawat isa.';
   }
 
   @override
   String drvCityCancelBookingsMany(String count) {
-    return '$count booking ang makakansela at sasabihan ang mga rider. Maaaring singilin sa iyo ang give-up fee ng rehiyon ng bawat rider, isang beses bawat isa.';
+    return '$count booking ang makakansela at sasabihan ang mga pasahero. Maaaring singilin sa iyo ang give-up fee ng rehiyon ng bawat pasahero, isang beses bawat isa.';
   }
 
   @override
   String get drvCityCancelSeries =>
-      'Kanselahin din ang mga susunod na trip ng pag-uulit na ito';
+      'Kanselahin din ang mga susunod na ride ng pag-uulit na ito';
 
   @override
-  String get drvCityKeepTrip => 'Panatilihin ang trip';
+  String get drvCityKeepTrip => 'Panatilihin ang ride';
 
   @override
-  String get drvCityCancelTrip => 'Kanselahin ang trip';
+  String get drvCityCancelTrip => 'Kanselahin ang ride';
 
   @override
   String drvCityCancelledFees(String amount) {
-    return 'Kinansela ang trip. Siningil ang give-up fee na $amount.';
+    return 'Kinansela ang ride. Siningil ang give-up fee na $amount.';
   }
 
   @override
   String get drvCityCancelledTold =>
-      'Kinansela ang trip. Sinabihan na ang mga rider.';
+      'Kinansela ang ride. Sinabihan na ang mga pasahero.';
 
   @override
-  String get drvCityNoPhone => 'Hindi available ang phone number ng rider.';
+  String get drvCityNoPhone => 'Hindi available ang phone number ng pasahero.';
 
   @override
-  String get drvCityYourPostedTrip => 'Ang na-post mong trip';
+  String get drvCityYourPostedTrip => 'Ang na-post mong ride';
 
   @override
-  String get drvCityTripNotFound => 'Hindi nakita ang trip';
+  String get drvCityTripNotFound => 'Hindi nakita ang ride';
 
   @override
   String drvCitySeatTripLine(
@@ -13663,10 +13664,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvCityCall => 'Tawagan';
 
   @override
-  String get drvCityStartTrip => 'Simulan ang trip';
+  String get drvCityStartTrip => 'Simulan ang ride';
 
   @override
-  String get drvCityFinishTrip => 'Tapusin ang trip';
+  String get drvCityFinishTrip => 'Tapusin ang ride';
 
   @override
   String drvCityAnswerWithin(String time) {
@@ -13677,20 +13678,20 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvCityApprove => 'Aprubahan';
 
   @override
-  String get drvCityTripRequest => 'Trip request';
+  String get drvCityTripRequest => 'Ride request';
 
   @override
-  String get drvCityTripDone => 'Tapos na ang trip';
+  String get drvCityTripDone => 'Tapos na ang ride';
 
   @override
-  String get drvCityYourTrip => 'Ang trip mo';
+  String get drvCityYourTrip => 'Ang ride mo';
 
   @override
   String get drvCityGoneTitle => 'Hindi na bukas ang request na ito';
 
   @override
   String get drvCityGoneBody =>
-      'Ibang driver ang napili, o kinansela ito ng rider.';
+      'Ibang driver ang napili, o kinansela ito ng pasahero.';
 
   @override
   String drvCityNote(String note) {
@@ -13708,7 +13709,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get drvCityRidersFare => 'Pamasahe ng rider';
+  String get drvCityRidersFare => 'Pamasahe ng pasahero';
 
   @override
   String get drvCityUploadPermit => 'I-upload ang permit';
@@ -13758,7 +13759,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
-    return '$diff sa $fare ng rider';
+    return '$diff sa $fare ng pasahero';
   }
 
   @override
@@ -13766,11 +13767,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvCityFlexible =>
-      'Ayos lang sa rider ang 30 minutong aga o huli.';
+      'Ayos lang sa pasahero ang 30 minutong aga o huli.';
 
   @override
   String get drvCityExactTime =>
-      'Kailangan ng rider ang eksaktong oras na ito.';
+      'Kailangan ng pasahero ang eksaktong oras na ito.';
 
   @override
   String drvCitySendOffer(String amount) {
@@ -13801,21 +13802,21 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvCitySave => 'I-save';
 
   @override
-  String get drvCityCompleteTitle => 'Tapusin ang trip na ito?';
+  String get drvCityCompleteTitle => 'Tapusin ang ride na ito?';
 
   @override
   String drvCityCollectCash(String amount) {
-    return 'Kolektahin muna ang $amount na cash mula sa rider.';
+    return 'Kolektahin muna ang $amount na cash mula sa pasahero.';
   }
 
   @override
-  String get drvCityAtDropOff => 'Nasa drop-off na ang rider.';
+  String get drvCityAtDropOff => 'Nasa drop-off na ang pasahero.';
 
   @override
   String get drvCityNotYet => 'Hindi pa';
 
   @override
-  String get drvCityCompleteTrip => 'Tapusin ang trip';
+  String get drvCityCompleteTrip => 'Tapusin ang ride';
 
   @override
   String drvCityMarkedCollected(String amount) {
@@ -13824,7 +13825,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvCityNothingToCollect =>
-      'Wala nang kokolektahin: bayad na ito ng rider.';
+      'Wala nang kokolektahin: bayad na ito ng pasahero.';
 
   @override
   String drvCityGiveUpFee(String amount) {
@@ -13836,13 +13837,13 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvCityGivenUp =>
-      'Binitawan ang trip. Puwedeng pumili ang rider ng ibang driver.';
+      'Binitawan ang ride. Puwedeng pumili ang pasahero ng ibang driver.';
 
   @override
   String get drvCityOnWay => 'Papunta ka na sa pickup';
 
   @override
-  String get drvCityRiderOnBoard => 'Nakasakay na ang rider';
+  String get drvCityRiderOnBoard => 'Nakasakay na ang pasahero';
 
   @override
   String get drvCityBookedStatus => 'Naka-book';
@@ -13869,24 +13870,24 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvCityGiveUpHint =>
-      'Bitawan ang trip bago ang oras ng alis. Babalik ito sa mga driver sa lugar.';
+      'Bitawan ang ride bago ang oras ng alis. Babalik ito sa mga driver sa lugar.';
 
   @override
-  String get drvCityGiveUpTrip => 'Bitawan ang trip';
+  String get drvCityGiveUpTrip => 'Bitawan ang ride';
 
   @override
-  String get drvCityGiveUpTitle => 'Bitawan ang trip na ito?';
+  String get drvCityGiveUpTitle => 'Bitawan ang ride na ito?';
 
   @override
   String drvCityGiveUpBody(String fee) {
-    return 'Babalik ang request sa mga driver sa lugar para makapili ng iba ang rider, at sasabihan ang rider. $fee';
+    return 'Babalik ang request sa mga driver sa lugar para makapili ng iba ang pasahero, at sasabihan ang pasahero. $fee';
   }
 
   @override
   String get drvCityWhyOptional => 'Bakit? (opsyonal)';
 
   @override
-  String get drvCityTripCompleted => 'Natapos ang trip';
+  String get drvCityTripCompleted => 'Natapos ang ride';
 
   @override
   String drvCityDoneCash(String ref, String amount) {
@@ -13909,14 +13910,14 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get drvCityRiderRated => 'Ni-rate ka ng rider';
+  String get drvCityRiderRated => 'Ni-rate ka ng pasahero';
 
   @override
   String get drvCityTitle => 'City to City';
 
   @override
   String get drvCityBlockedTitle =>
-      'Hindi ka pa puwedeng kumuha ng City to City na trip';
+      'Hindi ka pa puwedeng kumuha ng City to City na ride';
 
   @override
   String get drvCitySkipNoPenalty =>
@@ -13928,7 +13929,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvCityNoRequestsBody =>
-      'Lalabas dito ang mga request mula sa service area mo kapag ipinadala ng mga rider.';
+      'Lalabas dito ang mga request mula sa service area mo kapag ipinadala ng mga pasahero.';
 
   @override
   String drvCityPickupArea(String place) {
@@ -13959,11 +13960,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Karamihan ng ruta ay nangangailangan ng ilang taon ng pagmamaneho. Idagdag kung kailan unang inisyu ang lisensya mo.';
 
   @override
-  String get drvCityNoTripsTitle => 'Wala pang City to City na trip';
+  String get drvCityNoTripsTitle => 'Wala pang City to City na ride';
 
   @override
   String get drvCityNoTripsBody =>
-      'Mag-alok sa isang request. Kapag pinili ka ng rider, lalabas dito ang trip.';
+      'Mag-alok sa isang request. Kapag pinili ka ng pasahero, lalabas dito ang ride.';
 
   @override
   String get drvCityToday => 'Ngayong araw';
@@ -13982,10 +13983,10 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvCityCarPlateNote =>
-      'Makikita ng mga rider ang kotse at plate mo kapag naka-book na.';
+      'Makikita ng mga pasahero ang kotse at plate mo kapag naka-book na.';
 
   @override
-  String get drvCityCardSub => 'Buong-kotseng trip papunta sa ibang lungsod';
+  String get drvCityCardSub => 'Buong-kotseng ride papunta sa ibang lungsod';
 
   @override
   String drvCityNextTrip(String route, String when) {
@@ -14026,21 +14027,21 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvMoneyPeriodMonthShort => 'Buwan';
 
   @override
-  String get drvMoneyNoCompletedTrips => 'Walang natapos na trip';
+  String get drvMoneyNoCompletedTrips => 'Walang natapos na ride';
 
   @override
   String get drvMoneyNoCompletedTripsMessage =>
-      'Lalabas dito ang mga trip na natapos mo sa panahong ito.';
+      'Lalabas dito ang mga ride na natapos mo sa panahong ito.';
 
   @override
   String get drvMoneyByDay => 'Kada araw';
 
   @override
-  String get drvMoneyOneTrip => '1 trip';
+  String get drvMoneyOneTrip => '1 ride';
 
   @override
   String drvMoneyTrips(String count) {
-    return '$count trip';
+    return '$count ride';
   }
 
   @override
@@ -14054,19 +14055,19 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get drvMoneyTripHistory => 'Trip history at mga resibo';
+  String get drvMoneyTripHistory => 'Ride history at mga resibo';
 
   @override
   String get drvMoneyNoTripsToExportToday =>
-      'Walang natapos na trip ngayong araw na mai-export.';
+      'Walang natapos na ride ngayong araw na mai-export.';
 
   @override
   String get drvMoneyNoTripsToExportWeek =>
-      'Walang natapos na trip ngayong linggo na mai-export.';
+      'Walang natapos na ride ngayong linggo na mai-export.';
 
   @override
   String get drvMoneyNoTripsToExportMonth =>
-      'Walang natapos na trip ngayong buwan na mai-export.';
+      'Walang natapos na ride ngayong buwan na mai-export.';
 
   @override
   String get drvMoneyDownloaded => 'Na-download.';
@@ -14088,7 +14089,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get drvMoneyYouEarned => 'Kinita mo';
 
   @override
-  String get drvMoneyCompletedTrips => 'Mga natapos na trip';
+  String get drvMoneyCompletedTrips => 'Mga natapos na ride';
 
   @override
   String get drvMoneyMeterTrips => 'Kung saan metro / TEKSI';
@@ -14125,12 +14126,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvMoneyCashTipsOne(String count) {
-    return 'Mga cash tip na minarkahan mo ($count trip)';
+    return 'Mga cash tip na minarkahan mo ($count ride)';
   }
 
   @override
   String drvMoneyCashTipsMany(String count) {
-    return 'Mga cash tip na minarkahan mo ($count trip)';
+    return 'Mga cash tip na minarkahan mo ($count ride)';
   }
 
   @override
@@ -14180,7 +14181,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvMoneyWeekSemantics(String date, String amount, String count) {
-    return 'Linggo ng $date: $amount, $count trip';
+    return 'Linggo ng $date: $amount, $count ride';
   }
 
   @override
@@ -14336,16 +14337,16 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String drvMoneyRatedFromOne(String count, String days) {
-    return 'Mula sa $count na-rate na trip · huling $days araw';
+    return 'Mula sa $count na-rate na ride · huling $days araw';
   }
 
   @override
   String drvMoneyRatedFromMany(String count, String days) {
-    return 'Mula sa $count na-rate na trip · huling $days araw';
+    return 'Mula sa $count na-rate na ride · huling $days araw';
   }
 
   @override
-  String get drvMoneyRidersLiked => 'Ang nagustuhan ng mga rider';
+  String get drvMoneyRidersLiked => 'Ang nagustuhan ng mga pasahero';
 
   @override
   String get drvMoneyNoTagsYet => 'Wala pang tag.';
@@ -14358,7 +14359,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get drvMoneyTotalsOnly =>
-      'Mga kabuuan lang. Hindi kailanman ipinapakita ang mga rider at trip sa likod nito.';
+      'Mga kabuuan lang. Hindi kailanman ipinapakita ang mga pasahero at ride sa likod nito.';
 
   @override
   String get drvMoneyTelematics => 'Telematics';
@@ -14510,7 +14511,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get homeDroppedOff => 'Naibaba na';
 
   @override
-  String get homeDropOffAbout => 'Baba bandang';
+  String get homeDropOffAbout => 'Drop-off bandang';
 
   @override
   String get homeCall => 'Tawagan';
@@ -14525,7 +14526,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String homeCompanyTripTitle(String name) {
-    return '$name · Biyahe ng kompanya';
+    return '$name · Ride ng kompanya';
   }
 
   @override
@@ -14547,11 +14548,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String homeShownBecauseCompanyPays(String company) {
-    return 'Ipinapakita dahil ang $company ang nagbabayad ng biyaheng ito.';
+    return 'Ipinapakita dahil ang $company ang nagbabayad ng ride na ito.';
   }
 
   @override
-  String get homeCompanyTrip => 'Biyahe ng kompanya';
+  String get homeCompanyTrip => 'Ride ng kompanya';
 
   @override
   String homeLookedLately(String names) {
@@ -14560,7 +14561,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get homePersonalTripsNeverShow =>
-      'Hindi kailanman ipinapakita ang mga personal mong biyahe.';
+      'Hindi kailanman ipinapakita ang mga personal mong ride.';
 
   @override
   String get homeOk => 'OK';
@@ -15030,7 +15031,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get confirmAddStopWorking =>
-      'Kinukuwenta ang idinadagdag ng stop sa biyahe…';
+      'Kinukuwenta ang idinadagdag ng stop sa ride…';
 
   @override
   String get confirmAddThisStop => 'Idagdag ang stop na ito?';
@@ -15202,7 +15203,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get confirmPromoForThisTrip => 'Para sa biyaheng ito';
+  String get confirmPromoForThisTrip => 'Para sa ride na ito';
 
   @override
   String confirmPromoYouPayAbout(String amount) {
@@ -15241,7 +15242,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get confirmPromoEndedEarly =>
-      'Maagang natapos ang biyahe. Singilin ang buong halaga.';
+      'Maagang natapos ang ride. Singilin ang buong halaga.';
 
   @override
   String get confirmPromoCollectFull => 'Singilin ang buong halaga.';
@@ -15282,14 +15283,14 @@ class AppLocalizationsFil extends AppLocalizations {
   String get confirmPaidInCash => 'Binayaran nang cash';
 
   @override
-  String get confirmTripComplete => 'Tapos na ang biyahe';
+  String get confirmTripComplete => 'Tapos na ang ride';
 
   @override
   String get confirmDriverAddedCharges =>
       'Nagdagdag ang driver mo ng toll o ibang singil.';
 
   @override
-  String get confirmTripFare => 'Pamasahe ng biyahe';
+  String get confirmTripFare => 'Pamasahe ng ride';
 
   @override
   String get confirmTolls => 'Toll';
@@ -15324,7 +15325,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'Host ng pamilya';
+  String get confirmFamilyHost => 'Host ng Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15332,7 +15333,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get confirmWithinFamilyLimit => 'Pasok sa limit ng pamilya mo';
+  String get confirmWithinFamilyLimit => 'Pasok sa Family limit mo';
 
   @override
   String get confirmProcessingPayment => 'Pinoproseso ang bayad…';
@@ -15378,7 +15379,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get trackHandoverAskTitle =>
-      'Hinihiling ng driver mo na ipasa ang biyahe mo';
+      'Hinihiling ng driver mo na ipasa ang ride mo';
 
   @override
   String trackHandoverAskBody(String who) {
@@ -15487,7 +15488,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get trackSosTooltip => 'SOS · Emergency';
 
   @override
-  String get trackTripCode => 'Trip code';
+  String get trackTripCode => 'Ride code';
 
   @override
   String get trackSharedTripCodeHint =>
@@ -15509,7 +15510,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get trackSharedByFallback => 'isang rider ng GET.ride';
+  String get trackSharedByFallback => 'isang pasahero ng GET.ride';
 
   @override
   String get trackYourRide => 'Ang ride mo';
@@ -15635,7 +15636,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get trackCancelRide => 'Kanselahin ang ride';
 
   @override
-  String get trackTripFare => 'Pamasahe ng biyahe';
+  String get trackTripFare => 'Pamasahe ng ride';
 
   @override
   String get trackTolls => 'Toll';
@@ -15689,7 +15690,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get trackCancelOnTripBody =>
-      'Nasa biyahe ka na. Hihilingin sa driver mo na aprubahan ang pagkansela.';
+      'Nasa ride ka na. Hihilingin sa driver mo na aprubahan ang pagkansela.';
 
   @override
   String get trackCancelAcceptedBody =>
@@ -15896,19 +15897,19 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get tripChatNotYourTrip => 'Hindi mo biyahe ito';
+  String get tripChatNotYourTrip => 'Hindi mo ride ito';
 
   @override
   String get tripChatNotYourTripBody =>
-      'Ang rider at driver lang ng biyaheng ito ang puwedeng mag-chat dito.';
+      'Ang pasahero at driver lang ng ride na ito ang puwedeng mag-chat dito.';
 
   @override
   String get tripChatC2cEnded =>
-      'Natapos na ang biyaheng ito. Pambasa na lang ang chat.';
+      'Natapos na ang ride na ito. Pambasa na lang ang chat.';
 
   @override
   String get tripChatC2cCancelled =>
-      'Kinansela ang biyaheng ito. Pambasa na lang ang chat.';
+      'Kinansela ang ride na ito. Pambasa na lang ang chat.';
 
   @override
   String get tripChatC2cOpensOnBooking =>
@@ -16041,10 +16042,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get tripCallDriver => 'Driver';
 
   @override
-  String get tripReceiptTitle => 'Resibo ng biyahe';
+  String get tripReceiptTitle => 'Resibo ng ride';
 
   @override
-  String get tripReceiptNotFound => 'Hindi nahanap ang biyahe';
+  String get tripReceiptNotFound => 'Hindi nahanap ang ride';
 
   @override
   String get tripSummaryPaused =>
@@ -16056,7 +16057,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get tripSummaryTitle => 'Buod ng biyahe';
+  String get tripSummaryTitle => 'Buod ng ride';
 
   @override
   String get tripReceiptIdCopied => 'Nakopya ang booking ID';
@@ -16127,8 +16128,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get tripSafetyReportProblem =>
-      'Mag-report ng problema sa biyaheng ito';
+  String get tripSafetyReportProblem => 'Mag-report ng problema sa ride na ito';
 
   @override
   String tripSafetyUnblock(String driver) {
@@ -16154,7 +16154,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get tripSafetyReportIncludes =>
-      'Kasama sa report mo ang biyahe, ruta, pamasahe at driver.';
+      'Kasama sa report mo ang ride, ruta, pamasahe at driver.';
 
   @override
   String get tripSafetyTellUsMore => 'Magkuwento pa (opsyonal)';
@@ -16199,11 +16199,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get tripSafetyLicensedDrivers => 'Mga lisensyadong driver';
 
   @override
-  String get tripSafetyCoveredTrips => 'Protektado ka sa mga biyahe mo';
+  String get tripSafetyCoveredTrips => 'Protektado ka sa mga ride mo';
 
   @override
   String get tripSafetyPermitOnReceipt =>
-      'Nasa resibo ng bawat biyahe ang permit ng driver mo at ang expiry nito.';
+      'Nasa resibo ng bawat ride ang permit ng driver mo at ang expiry nito.';
 
   @override
   String tripScheduledUpcomingRide(String when) {
@@ -16632,7 +16632,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get placesDemoTripNote =>
-      'Demo trip ito: walang darating na driver at walang sisingilin.';
+      'Demo ride ito: walang darating na driver at walang sisingilin.';
 
   @override
   String placesDemoRoute(String pickup, String drop) {
@@ -16660,11 +16660,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ang driver lang na kukuha ng ride mo ang makakakita nito.';
 
   @override
-  String get placesAssistFlag => 'Kailangan ng tulong ng rider';
+  String get placesAssistFlag => 'Kailangan ng tulong ng pasahero';
 
   @override
   String get placesAssistNoteAfterAccept =>
-      'Lalabas ang anumang note mula sa rider kapag tinanggap mo na.';
+      'Lalabas ang anumang note mula sa pasahero kapag tinanggap mo na.';
 
   @override
   String placesFareIncludes(String charges) {
@@ -17791,7 +17791,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String accountDeleteContactBody(String name) {
-    return 'Hindi na sasabihan si $name tungkol sa mga biyahe mo sa oras ng emergency.';
+    return 'Hindi na sasabihan si $name tungkol sa mga ride mo sa oras ng emergency.';
   }
 
   @override
@@ -17805,7 +17805,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get accountNoEmergencyContactsBody =>
-      'Magdagdag ng mga taong mapagbabahagian namin ng biyahe mo sa oras ng emergency.';
+      'Magdagdag ng mga taong mapagbabahagian namin ng ride mo sa oras ng emergency.';
 
   @override
   String accountCallName(String name) {
@@ -17823,7 +17823,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get accountShareTripsBody =>
-      'Kapag nagsimula ang biyahe, makukuha ng mga contact mo ang live link nito sa SMS o WhatsApp.';
+      'Kapag nagsimula ang ride, makukuha ng mga contact mo ang live link nito sa SMS o WhatsApp.';
 
   @override
   String get accountNewPicture => 'Bagong picture';
@@ -18307,7 +18307,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get accountPhotoBody =>
-      'Nakikita ito ng mga driver at pasahero sa mga biyahe mo. Maliwanag na ilaw, walang sombrero o sunglasses, at punuin ng mukha mo ang frame.';
+      'Nakikita ito ng mga driver at pasahero sa mga ride mo. Maliwanag na ilaw, walang sombrero o sunglasses, at punuin ng mukha mo ang frame.';
 
   @override
   String get accountTakeSelfie => 'Mag-selfie';
@@ -18341,7 +18341,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get safetySosAlertTeamSub =>
-      'Makikita nila ang biyahe at lokasyon mo, at kokontakin ka nila';
+      'Makikita nila ang ride at lokasyon mo, at kokontakin ka nila';
 
   @override
   String safetySosCall(String number) {
@@ -18440,15 +18440,15 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get safetyVoiceCompactSub =>
-      'Nire-record ang audio ng biyahe, itinatago sa phone mo nang 24 oras';
+      'Nire-record ang audio ng ride, itinatago sa phone mo nang 24 oras';
 
   @override
   String get safetyVoiceSub =>
-      'I-record ang audio ng biyahe habang nagda-drive ka';
+      'I-record ang audio ng ride habang nagda-drive ka';
 
   @override
   String get safetyVoiceBody =>
-      'Kapag naka-on, nire-record ang audio ng biyahe gamit ang mikropono ng phone mo kapag nagsimula ang ride. Pribadong nananatili sa phone mo ang mga recording nang 24 oras at hindi mo kailanman maa-access. Ipinapadala lang ang mga ito sa team namin kung na-report sa support ang ride at hiningi ito ng isang agent. Habang nagre-record, makikita ng pasahero mo ang \"Nagre-record ng audio ang driver mo para sa kaligtasan\" sa trip screen niya.';
+      'Kapag naka-on, nire-record ang audio ng ride gamit ang mikropono ng phone mo kapag nagsimula ang ride. Pribadong nananatili sa phone mo ang mga recording nang 24 oras at hindi mo kailanman maa-access. Ipinapadala lang ang mga ito sa team namin kung na-report sa support ang ride at hiningi ito ng isang agent. Habang nagre-record, makikita ng pasahero mo ang \"Nagre-record ng audio ang driver mo para sa kaligtasan\" sa ride screen niya.';
 
   @override
   String get safetyVoiceConsent =>
@@ -18471,11 +18471,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get safetyAudioProtection => 'Audio protection';
 
   @override
-  String get safetyRiderAudioSub => 'I-record ang biyahe kapag sumasakay ka';
+  String get safetyRiderAudioSub => 'I-record ang ride kapag sumasakay ka';
 
   @override
   String get safetyRiderAudioBody =>
-      'Kapag naka-on, nire-record ang biyahe gamit ang mikropono ng phone mo kapag sinimulan ito ng driver mo. Naka-encrypt ang mga recording, nananatili sa phone mo nang ilang oras na itinakda kung saan ka sumasakay (karaniwang 24), at hindi kailanman mapapakinggan sa app. Ipinapadala lang ang mga ito sa team namin kung na-report sa support ang ride at hiningi ito ng isang agent. Nakikita ng driver mo na naka-on ang audio protection.';
+      'Kapag naka-on, nire-record ang ride gamit ang mikropono ng phone mo kapag sinimulan ito ng driver mo. Naka-encrypt ang mga recording, nananatili sa phone mo nang ilang oras na itinakda kung saan ka sumasakay (karaniwang 24), at hindi kailanman mapapakinggan sa app. Ipinapadala lang ang mga ito sa team namin kung na-report sa support ang ride at hiningi ito ng isang agent. Nakikita ng driver mo na naka-on ang audio protection.';
 
   @override
   String get safetyRiderAudioRecording => 'Nagre-record ang audio protection';
@@ -18750,7 +18750,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get miscUpdateAfterTrip =>
-      'May bagong bersyon ng GET.ride. Mag-update kapag natapos ang biyaheng ito.';
+      'May bagong bersyon ng GET.ride. Mag-update kapag natapos ang ride na ito.';
 
   @override
   String get miscUpdateAvailable => 'May available na update';
@@ -18904,7 +18904,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String courierClaimCoveredUpTo(String amount) {
-    return 'Protektado ang parcel mo hanggang $amount. Nakatabi kasama ng biyahe ang mga litrato sa pickup at sa pag-abot.';
+    return 'Protektado ang parcel mo hanggang $amount. Nakatabi kasama ng ride ang mga litrato sa pickup at sa pag-abot.';
   }
 
   @override
@@ -18939,11 +18939,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ipapadala namin sa kanila ang tracking link at ang confirmation code kapag nakuha na ng courier ang parcel.';
 
   @override
-  String get courierOfferYourPrice => 'I-offer ang presyo mo';
+  String get courierOfferYourPrice => 'Ialok ang presyo mo';
 
   @override
   String courierOfferYourPriceFrom(String amount) {
-    return 'I-offer ang presyo mo, mula $amount';
+    return 'Ialok ang presyo mo, mula $amount';
   }
 
   @override
@@ -18963,7 +18963,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get courierRequestSent =>
-      'Naipadala ang request. Magpapadala ang mga courier ng kanilang mga offer.';
+      'Naipadala ang request. Magpapadala ang mga courier ng kanilang mga alok.';
 
   @override
   String get courierMyDeliveries => 'Aking mga delivery';
@@ -19014,7 +19014,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get courierBiggerSeeOffer =>
-      'Makikita ng mga courier na may ganitong sasakyan, o mas malaki, ang offer mo.';
+      'Makikita ng mga courier na may ganitong sasakyan, o mas malaki, ang alok mo.';
 
   @override
   String get courierAddons => 'Mga add-on';
@@ -19107,7 +19107,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get freightScheduledUnavailable =>
-      'Hindi available ang mga naka-schedule na biyahe.';
+      'Hindi available ang mga naka-schedule na ride.';
 
   @override
   String freightSchedulingFee(String amount) {
@@ -19159,7 +19159,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get freightRequestSent =>
-      'Naipadala ang request. Magpapadala ang mga driver ng kanilang mga offer.';
+      'Naipadala ang request. Magpapadala ang mga driver ng kanilang mga alok.';
 
   @override
   String get freightMyRequestsTitle => 'Aking mga freight request';
@@ -19230,10 +19230,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get freightRemovePhoto => 'Alisin ang litrato';
 
   @override
-  String get freightYourOffer => 'Offer mo';
+  String get freightYourOffer => 'Alok mo';
 
   @override
-  String get freightOfferYourFare => 'I-offer ang pamasahe mo';
+  String get freightOfferYourFare => 'Ialok ang pamasahe mo';
 
   @override
   String freightTotal(String amount) {
@@ -19253,7 +19253,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get freightLoadingPoint => 'Lugar ng pagkarga';
 
   @override
-  String get freightDropPoint => 'Lugar ng pagbaba ng kargamento';
+  String get freightDropPoint => 'Drop-off point ng kargamento';
 
   @override
   String get freightAddress => 'Address';
@@ -19295,7 +19295,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get freightOptionsAdded =>
-      'Idinadagdag sa offer mo ang mga helper at opsyon.';
+      'Idinadagdag sa alok mo ang mga helper at opsyon.';
 
   @override
   String get freightProhibitedItems => 'Mga ipinagbabawal na item';
@@ -19305,7 +19305,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get freightRecipientNote =>
-      'Ipapadala namin sa kanila ang tracking link kapag nagsimula na ang biyahe.';
+      'Ipapadala namin sa kanila ang tracking link kapag nagsimula na ang ride.';
 
   @override
   String get freightEnterRecipientPhone =>
@@ -19337,42 +19337,42 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get freightNoDeliveries =>
-      'Wala pang delivery. Magpadala ng parcel at magpapadala ang mga courier ng kanilang mga offer.';
+      'Wala pang delivery. Magpadala ng parcel at magpapadala ang mga courier ng kanilang mga alok.';
 
   @override
   String get freightNoRequests =>
-      'Wala pang freight request. Gumawa ng isa at magpapadala ang mga driver ng kanilang mga offer.';
+      'Wala pang freight request. Gumawa ng isa at magpapadala ang mga driver ng kanilang mga alok.';
 
   @override
-  String get freightCancelTitle => 'I-cancel ang request na ito?';
+  String get freightCancelTitle => 'Kanselahin ang request na ito?';
 
   @override
   String get freightCancelCouriers =>
-      'Hindi na ito makikita ng mga courier o makakapagpadala ng offer.';
+      'Hindi na ito makikita ng mga courier o makakapagpadala ng alok.';
 
   @override
   String get freightCancelDrivers =>
-      'Hindi na ito makikita ng mga driver o makakapagpadala ng offer.';
+      'Hindi na ito makikita ng mga driver o makakapagpadala ng alok.';
 
   @override
   String get freightKeepIt => 'Huwag i-cancel';
 
   @override
-  String get freightCancelRequest => 'I-cancel ang request';
+  String get freightCancelRequest => 'Kanselahin ang request';
 
   @override
   String freightYourOfferAmount(String amount) {
-    return 'offer mo $amount';
+    return 'alok mo $amount';
   }
 
   @override
-  String get freightWaitingCourierOffers => 'Naghihintay ng offer ng courier';
+  String get freightWaitingCourierOffers => 'Naghihintay ng alok ng courier';
 
   @override
-  String get freightWaitingDriverOffers => 'Naghihintay ng offer ng driver';
+  String get freightWaitingDriverOffers => 'Naghihintay ng alok ng driver';
 
   @override
-  String get freightOfferGone => 'Wala na ang offer na iyon.';
+  String get freightOfferGone => 'Wala na ang alok na iyon.';
 
   @override
   String get cityToCity => 'City to City';
@@ -19383,38 +19383,38 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get cityHeroBody =>
-      'Ipinapakita ng GET.ride ang pamasaheng tinatanggap ng karamihan ng driver. Ikaw ang pipili, ang mga driver ang mag-o-offer.';
+      'Ipinapakita ng GET.ride ang pamasaheng tinatanggap ng karamihan ng driver. Ikaw ang pipili, ang mga driver ang mag-o-alok.';
 
   @override
-  String get cityPlanATrip => 'Magplano ng biyahe';
+  String get cityPlanATrip => 'Magplano ng ride';
 
   @override
-  String get cityBookSeatOnPosted => 'Mag-book ng upuan sa naka-post na biyahe';
+  String get cityBookSeatOnPosted => 'Mag-book ng upuan sa naka-post na ride';
 
   @override
-  String get cityYourTrips => 'Mga biyahe mo';
+  String get cityYourTrips => 'Mga ride mo';
 
   @override
   String get cityNoTrips =>
-      'Wala pang City to City na biyahe. Magplano ng isa sa itaas.';
+      'Wala pang City to City na ride. Magplano ng isa sa itaas.';
 
   @override
-  String get cityOffersFromDrivers => 'Mga offer mula sa mga driver';
+  String get cityOffersFromDrivers => 'Mga alok mula sa mga driver';
 
   @override
   String get citySeatRequest => 'Request ng upuan';
 
   @override
-  String get cityTripDone => 'Tapos na ang biyahe';
+  String get cityTripDone => 'Tapos na ang ride';
 
   @override
-  String get cityYourTrip => 'Biyahe mo';
+  String get cityYourTrip => 'Ride mo';
 
   @override
-  String get cityTripNotFound => 'Hindi nahanap ang biyahe';
+  String get cityTripNotFound => 'Hindi nahanap ang ride';
 
   @override
-  String get cityCancelRequestQ => 'I-cancel ang request na ito?';
+  String get cityCancelRequestQ => 'Kanselahin ang request na ito?';
 
   @override
   String get cityCancelRequestFreeHeld =>
@@ -19427,10 +19427,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cityKeepRequest => 'Huwag i-cancel ang request';
 
   @override
-  String get cityCancelRequest => 'I-cancel ang request';
+  String get cityCancelRequest => 'Kanselahin ang request';
 
   @override
-  String get cityRequestCancelled => 'Na-cancel ang request.';
+  String get cityRequestCancelled => 'Nakansela ang request.';
 
   @override
   String get cityFlexibleMark => '(± 30 min)';
@@ -19448,7 +19448,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cityKeepIt => 'Huwag i-cancel';
 
   @override
-  String get cityDriverHadToCancel => 'Kinailangang mag-cancel ng driver mo';
+  String get cityDriverHadToCancel => 'Kinailangang magkansela ng driver mo';
 
   @override
   String get cityChangeFare => 'Baguhin ang pamasahe';
@@ -19493,7 +19493,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hindi pa available ang numero ng telepono ng driver.';
 
   @override
-  String get cityCancelBookingQ => 'I-cancel ang booking na ito?';
+  String get cityCancelBookingQ => 'Kanselahin ang booking na ito?';
 
   @override
   String cityCancelFeeHeld(String hours, String fee) {
@@ -19507,44 +19507,44 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get cityCancelFreeHeld =>
-      'Libre ang pag-cancel ngayon. Ibabalik sa iyo ang pamasaheng naka-hold, at sasabihan ang driver.';
+      'Libre ang pagkansela ngayon. Ibabalik sa iyo ang pamasaheng naka-hold, at sasabihan ang driver.';
 
   @override
   String get cityCancelFreeTold =>
-      'Libre ang pag-cancel ngayon. Sasabihan ang driver.';
+      'Libre ang pagkansela ngayon. Sasabihan ang driver.';
 
   @override
   String get cityKeepBooking => 'Huwag i-cancel ang booking';
 
   @override
   String cityCancelAndPay(String amount) {
-    return 'I-cancel at magbayad ng $amount';
+    return 'Kanselahin at magbayad ng $amount';
   }
 
   @override
-  String get cityCancelBooking => 'I-cancel ang booking';
+  String get cityCancelBooking => 'Kanselahin ang booking';
 
   @override
   String cityCancelledHeldLessFee(String fee) {
-    return 'Na-cancel ang booking. Naibalik sa iyo ang pamasaheng naka-hold, bawas ang $fee na cancel fee.';
+    return 'Nakansela ang booking. Naibalik sa iyo ang pamasaheng naka-hold, bawas ang $fee na cancel fee.';
   }
 
   @override
   String cityCancelledWalletFee(String fee) {
-    return 'Na-cancel ang booking. Kinuha ang $fee sa iyong GET wallet.';
+    return 'Nakansela ang booking. Kinuha ang $fee sa iyong GET wallet.';
   }
 
   @override
   String get cityCancelledHeldBack =>
-      'Na-cancel ang booking. Naibalik sa wallet mo ang pamasaheng naka-hold.';
+      'Nakansela ang booking. Naibalik sa wallet mo ang pamasaheng naka-hold.';
 
   @override
   String cityCancelledFeeOwed(String fee) {
-    return 'Na-cancel ang booking. Kulang ang laman ng GET wallet mo, kaya utang mo ang fee na $fee.';
+    return 'Nakansela ang booking. Kulang ang laman ng GET wallet mo, kaya utang mo ang fee na $fee.';
   }
 
   @override
-  String get cityBookingCancelled => 'Na-cancel ang booking.';
+  String get cityBookingCancelled => 'Nakansela ang booking.';
 
   @override
   String get cityChat => 'Chat';
@@ -19556,7 +19556,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cityDriverOnTheWay => 'Papunta na ang driver mo';
 
   @override
-  String get cityOnTheTrip => 'Nasa biyahe';
+  String get cityOnTheTrip => 'Nasa ride';
 
   @override
   String get cityBooked => 'Naka-book';
@@ -19581,7 +19581,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cityMeetingPoint => 'Meeting point';
 
   @override
-  String get cityTrip => 'Biyahe';
+  String get cityTrip => 'Ride';
 
   @override
   String cityKindAtPrice(String kind, String price) {
@@ -19620,11 +19620,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get cityPayForYourTrip => 'Bayaran ang biyahe mo';
+  String get cityPayForYourTrip => 'Bayaran ang ride mo';
 
   @override
   String cityPayAfterNote(String amount) {
-    return 'Sa rehiyong ito, binabayaran sa app ang pamasahe pagkatapos ng biyahe: $amount.';
+    return 'Sa rehiyong ito, binabayaran sa app ang pamasahe pagkatapos ng ride: $amount.';
   }
 
   @override
@@ -19641,7 +19641,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cityHowWasYourDriver => 'Kumusta ang driver mo?';
 
   @override
-  String get cityYouRatedTrip => 'Na-rate mo na ang biyaheng ito';
+  String get cityYouRatedTrip => 'Na-rate mo na ang ride na ito';
 
   @override
   String cityOneStar(String count) {
@@ -19660,19 +19660,19 @@ class AppLocalizationsFil extends AppLocalizations {
   String get citySendRating => 'Ipadala ang rating';
 
   @override
-  String get cityPlanAnotherTrip => 'Magplano ng ibang biyahe';
+  String get cityPlanAnotherTrip => 'Magplano ng ibang ride';
 
   @override
   String get cityEndedExpired =>
-      'Walang driver na kumuha ng biyaheng ito bago ang oras ng alis.';
+      'Walang driver na kumuha ng ride na ito bago ang oras ng alis.';
 
   @override
   String get cityEndedRefunded =>
-      'Na-cancel. Naibalik ang pamasaheng naka-hold sa app.';
+      'Nakansela. Naibalik ang pamasaheng naka-hold sa app.';
 
   @override
   String cityEndedRefundedLessFee(String fee) {
-    return 'Na-cancel. Naibalik ang pamasaheng naka-hold, bawas ang $fee na cancel fee.';
+    return 'Nakansela. Naibalik ang pamasaheng naka-hold, bawas ang $fee na cancel fee.';
   }
 
   @override
@@ -19686,16 +19686,16 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get cityEndedByGetRide => 'Na-cancel ng GET.ride. Walang fee.';
+  String get cityEndedByGetRide => 'Nakansela ng GET.ride. Walang fee.';
 
   @override
-  String get cityEndedNoFee => 'Na-cancel. Walang fee.';
+  String get cityEndedNoFee => 'Nakansela. Walang fee.';
 
   @override
-  String get cityFindAnotherTrip => 'Maghanap ng ibang biyahe';
+  String get cityFindAnotherTrip => 'Maghanap ng ibang ride';
 
   @override
-  String get cityPlanTripAgain => 'Planuhin ulit ang biyahe';
+  String get cityPlanTripAgain => 'Planuhin ulit ang ride';
 
   @override
   String get cityFromCity => 'Mula sa lungsod';
@@ -19731,7 +19731,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cityMoreSeats => 'Dagdagan ang upuan';
 
   @override
-  String get cityFindTrips => 'Maghanap ng biyahe';
+  String get cityFindTrips => 'Maghanap ng ride';
 
   @override
   String citySeatCountOne(String count) {
@@ -19744,7 +19744,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get cityNoTripsFound => 'Walang nahanap na biyahe';
+  String get cityNoTripsFound => 'Walang nahanap na ride';
 
   @override
   String get cityTryAnotherDay =>
@@ -19758,7 +19758,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cityYourPickupAddress => 'Address ng pickup mo';
 
   @override
-  String get cityProblemWomenOnly => 'Pambabae lang ang biyaheng ito.';
+  String get cityProblemWomenOnly => 'Pambabae lang ang ride na ito.';
 
   @override
   String get cityProblemRecipient =>
@@ -19782,7 +19782,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String citySeatBooked(String driver) {
-    return 'Naka-book na. Makikita ka ni $driver sa biyahe; susunod ang mga paalala sa settings mo.';
+    return 'Naka-book na. Makikita ka ni $driver sa ride; susunod ang mga paalala sa settings mo.';
   }
 
   @override
@@ -19912,7 +19912,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get cityPaidAfterTrip => 'Babayaran sa app pagkatapos ng biyahe.';
+  String get cityPaidAfterTrip => 'Babayaran sa app pagkatapos ng ride.';
 
   @override
   String get cityTotal => 'Kabuuan';
@@ -19954,7 +19954,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cityHeadFare => 'Pamasahe mo';
 
   @override
-  String get cityHeadCheck => 'Suriin ang biyahe mo';
+  String get cityHeadCheck => 'Suriin ang ride mo';
 
   @override
   String get cityPickupAddress => 'Address ng pickup';
@@ -20025,7 +20025,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get citySeatOnPosted =>
-      'Mag-book ng upuan sa biyaheng in-post ng driver';
+      'Mag-book ng upuan sa ride na in-post ng driver';
 
   @override
   String get cityPassengers => 'Mga pasahero';
@@ -20052,7 +20052,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String cityRoundedTo(String amount) {
-    return 'Ni-round sa $amount bilang simula. Puwedeng mag-offer ang mga driver ng ibang presyo; ikaw ang pipili.';
+    return 'Ni-round sa $amount bilang simula. Puwedeng mag-alok ang mga driver ng ibang presyo; ikaw ang pipili.';
   }
 
   @override
@@ -20091,12 +20091,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String cityBookedHeldCoins(String amount) {
-    return 'Naka-book na. Naka-hold ang $amount na coins hanggang matapos ang biyahe.';
+    return 'Naka-book na. Naka-hold ang $amount na coins hanggang matapos ang ride.';
   }
 
   @override
   String cityBookedHeldWallet(String amount) {
-    return 'Naka-book na. Naka-hold ang $amount mula sa iyong GET wallet hanggang matapos ang biyahe.';
+    return 'Naka-book na. Naka-hold ang $amount mula sa iyong GET wallet hanggang matapos ang ride.';
   }
 
   @override
@@ -20114,25 +20114,25 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String cityAcceptNamesOffer(String name) {
-    return 'Tanggapin ang offer ni $name';
+    return 'Tanggapin ang alok ni $name';
   }
 
   @override
-  String get cityAcceptThisOffer => 'Tanggapin ang offer na ito';
+  String get cityAcceptThisOffer => 'Tanggapin ang alok na ito';
 
   @override
   String cityPayAfterSub(String route) {
-    return 'Tapos na ang biyahe: $route. Sa rehiyong ito, binabayaran ang pamasahe pagkatapos ng biyahe.';
+    return 'Tapos na ang ride: $route. Sa rehiyong ito, binabayaran ang pamasahe pagkatapos ng ride.';
   }
 
   @override
   String cityHeldSubName(String name) {
-    return 'Naka-hold na ngayon ang pamasahe mula sa wallet mo. Matatanggap ito ni $name kapag natapos ang biyahe; kung ma-cancel, babalik ito sa iyo (may cancel rule).';
+    return 'Naka-hold na ngayon ang pamasahe mula sa wallet mo. Matatanggap ito ni $name kapag natapos ang ride; kung makansela, babalik ito sa iyo (may cancel rule).';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'Naka-hold na ngayon ang pamasahe mula sa wallet mo. Matatanggap ito ng driver kapag natapos ang biyahe; kung ma-cancel, babalik ito sa iyo (may cancel rule).';
+      'Naka-hold na ngayon ang pamasahe mula sa wallet mo. Matatanggap ito ng driver kapag natapos ang ride; kung makansela, babalik ito sa iyo (may cancel rule).';
 
   @override
   String get cityCouldntLoadBalances => 'Hindi ma-load ang mga balance mo.';
@@ -20145,14 +20145,14 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get cityPayInAppUnavailable =>
-      'Hindi available ang pagbabayad sa app para sa biyaheng ito.';
+      'Hindi available ang pagbabayad sa app para sa ride na ito.';
 
   @override
-  String get citySwitchToCash => 'Gawing cash ang biyaheng ito';
+  String get citySwitchToCash => 'Gawing cash ang ride na ito';
 
   @override
   String get cityWalletNotEnough =>
-      'Kulang ang laman ng wallet mo para sa biyaheng ito.';
+      'Kulang ang laman ng wallet mo para sa ride na ito.';
 
   @override
   String get cityFewerBags => 'Bawasan ang bag';
@@ -20203,7 +20203,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String cityTipFromFamily(String payer) {
-    return 'Mula sa $payer, gaya ng biyahe.';
+    return 'Mula sa $payer, gaya ng ride.';
   }
 
   @override
@@ -20354,7 +20354,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String hireClockStarts(String duration) {
-    return 'Magsisimula ang oras pagsimula ng biyahe mo. $duration ang naka-book.';
+    return 'Magsisimula ang oras pagsimula ng ride mo. $duration ang naka-book.';
   }
 
   @override
@@ -20450,7 +20450,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get hireDriverEachDay => 'May driver na hahanapin para sa bawat araw.';
 
   @override
-  String get hireOvernightTrip => 'Overnight na biyahe';
+  String get hireOvernightTrip => 'Overnight na ride';
 
   @override
   String get hireOvernightAway =>
@@ -20557,12 +20557,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String hireFreeCancelUntil(String date, String time, String lateCancel) {
-    return 'Libreng pag-cancel hanggang $date, $time. $lateCancel';
+    return 'Libreng pagkansela hanggang $date, $time. $lateCancel';
   }
 
   @override
   String hireNoticeDays(String days) {
-    return 'Kapag nagsimula na, sisingilin pa rin ang susunod na $days araw kapag nag-cancel.';
+    return 'Kapag nagsimula na, sisingilin pa rin ang susunod na $days araw kapag nagkansela.';
   }
 
   @override
@@ -20606,32 +20606,32 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String hireCancelYourQuestion(String title) {
-    return 'I-cancel ang iyong $title?';
+    return 'Kanselahin ang iyong $title?';
   }
 
   @override
   String hireCancelStarted(String refund) {
-    return 'Kina-cancel ang mga natitirang araw. Babalik ang $refund sa iyong GET.wallet.';
+    return 'Kinakansela ang mga natitirang araw. Babalik ang $refund sa iyong GET.wallet.';
   }
 
   @override
   String hireCancelFree(String refund) {
-    return 'Libre ang pag-cancel ngayon. Babalik ang $refund sa iyong GET.wallet.';
+    return 'Libre ang pagkansela ngayon. Babalik ang $refund sa iyong GET.wallet.';
   }
 
   @override
   String hireCancelLate(String fee, String refund) {
-    return 'Itatabi ang $fee dahil late ang pag-cancel. Babalik ang $refund sa iyong GET.wallet.';
+    return 'Itatabi ang $fee dahil late ang pagkansela. Babalik ang $refund sa iyong GET.wallet.';
   }
 
   @override
   String get hireKeepIt => 'Huwag i-cancel';
 
   @override
-  String get hireCancelTheHire => 'I-cancel ang hire';
+  String get hireCancelTheHire => 'Kanselahin ang hire';
 
   @override
-  String get hireCancelled => 'Na-cancel na ang hire mo.';
+  String get hireCancelled => 'Nakansela na ang hire mo.';
 
   @override
   String hireFrom(String address) {
@@ -20655,7 +20655,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get myRideOfferToYourDrivers => 'I-offer sa mga driver mo';
+  String get myRideOfferToYourDrivers => 'Ialok sa mga driver mo';
 
   @override
   String get myRideDone => 'Tapos na';
@@ -20682,7 +20682,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get myRideOfferFavouritesFirst =>
-      'I-offer muna sa mga paborito mong driver';
+      'Ialok muna sa mga paborito mong driver';
 
   @override
   String get myRideNoLongerOpen => 'Hindi na bukas ang request na ito.';
@@ -20703,7 +20703,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get myRideCantOffer =>
-      'Hindi puwedeng i-offer sa mga driver na iyon ang biyaheng ito ngayon.';
+      'Hindi puwedeng i-offer sa mga driver na iyon ang ride na ito ngayon.';
 
   @override
   String myRideOfferedToToo(String names) {
@@ -20724,11 +20724,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String myRideOnlyNameGets(String name) {
-    return 'Si $name lang ang makakatanggap ng request na ito. Kung hindi niya makuha, i-offer ito sa lahat ng driver sa malapit.';
+    return 'Si $name lang ang makakatanggap ng request na ito. Kung hindi niya makuha, ialok ito sa lahat ng driver sa malapit.';
   }
 
   @override
-  String get myRideOfferAllNearby => 'I-offer sa lahat sa malapit';
+  String get myRideOfferAllNearby => 'Ialok sa lahat sa malapit';
 
   @override
   String myRideOfferedToYourDrivers(String names) {
@@ -20918,7 +20918,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get familyAddChildNoPhoneSub =>
-      'Isang profile sa ilalim mo. Ikaw ang magbu-book ng mga biyahe nila; titingnan ng driver ang pickup code.';
+      'Isang profile sa ilalim mo. Ikaw ang magbu-book ng mga ride nila; titingnan ng driver ang pickup code.';
 
   @override
   String get familyAskMoreTitle => 'Humingi ng dagdag na miyembro';
@@ -20975,7 +20975,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get familyPerTripLimit => 'Limit bawat biyahe';
+  String get familyPerTripLimit => 'Limit bawat ride';
 
   @override
   String get familyPerTripNone => 'Wala';
@@ -21038,7 +21038,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get familyChildAdded =>
-      'Naidagdag na. I-book ang mga biyahe nila mula sa kahit anong booking screen.';
+      'Naidagdag na. I-book ang mga ride nila mula sa kahit anong booking screen.';
 
   @override
   String get familyAddChildTitle => 'Magdagdag ng bata';
@@ -21081,7 +21081,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get familyAddChild => 'Idagdag ang bata';
 
   @override
-  String get familyCancelInviteQ => 'I-cancel ang imbitasyon?';
+  String get familyCancelInviteQ => 'Kanselahin ang imbitasyon?';
 
   @override
   String familyRemoveQ(String name) {
@@ -21099,7 +21099,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get familyKeep => 'Panatilihin';
 
   @override
-  String get familyCancelInvite => 'I-cancel ang imbitasyon';
+  String get familyCancelInvite => 'Kanselahin ang imbitasyon';
 
   @override
   String get familyRemove => 'Alisin';
@@ -21181,7 +21181,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get familyPickupCode => 'Pickup code';
 
   @override
-  String get familyRowNewDigits => 'Bagong 4 na digit bawat biyahe';
+  String get familyRowNewDigits => 'Bagong 4 na digit bawat ride';
 
   @override
   String get familyRowDriver => 'Driver';
@@ -21224,7 +21224,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get familyRowPerTrip => 'Bawat biyahe';
+  String get familyRowPerTrip => 'Bawat ride';
 
   @override
   String familyUpTo(String amount) {
@@ -21299,7 +21299,7 @@ class AppLocalizationsFil extends AppLocalizations {
     String limit,
     String perTrip,
   ) {
-    return '$payer: $left na lang sa $limit ngayong buwan, hanggang $perTrip bawat biyahe.';
+    return '$payer: $left na lang sa $limit ngayong buwan, hanggang $perTrip bawat ride.';
   }
 
   @override
@@ -21309,7 +21309,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String familyCoversFees(String name) {
-    return 'Sa family na biyahe, kay $name din mapupunta ang tips, waiting, bagahe, add-on, cancel fee at utang na fee, sa loob ng limit mo.';
+    return 'Sa ride ng pamilya, kay $name din mapupunta ang tips, waiting, bagahe, add-on, cancel fee at utang na fee, sa loob ng limit mo.';
   }
 
   @override
@@ -21317,17 +21317,17 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String familyWhoNever(String name) {
-    return '$name (family host): hindi ang lokasyon mo. Nakikita ni $name ang mga biyaheng binabayaran ng pamilya.';
+    return '$name (host ng Family): hindi ang lokasyon mo. Nakikita ni $name ang mga ride na binabayaran ng pamilya.';
   }
 
   @override
   String familyWhoRide(String name) {
-    return '$name (family host): ang lokasyon mo habang nasa biyaheng sakop ng pamilya.';
+    return '$name (host ng Family): ang lokasyon mo habang nasa ride na sakop ng pamilya.';
   }
 
   @override
   String familyWhoAlways(String name) {
-    return '$name (family host): ang lokasyon mo, habang naka-on ang Ibahagi sa pamilya.';
+    return '$name (host ng Family): ang lokasyon mo, habang naka-on ang Ibahagi sa pamilya.';
   }
 
   @override
@@ -21339,7 +21339,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String familyShareSub(String name) {
-    return 'Hayaang makita ni $name kung nasaan ka, kahit wala ka sa biyahe.';
+    return 'Hayaang makita ni $name kung nasaan ka, kahit wala ka sa ride.';
   }
 
   @override
@@ -21358,7 +21358,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String familyLeaveBody(String name) {
-    return 'Titigil agad ang pagbabahagi at hindi na babayaran ni $name ang mga biyahe mo.';
+    return 'Titigil agad ang pagbabahagi at hindi na babayaran ni $name ang mga ride mo.';
   }
 
   @override
@@ -21413,10 +21413,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get familySharedWithFamily => 'Nakabahagi sa pamilya';
 
   @override
-  String get familyWhoCanSeeRide => 'Sino ang nakakakita ng biyaheng ito';
+  String get familyWhoCanSeeRide => 'Sino ang nakakakita ng ride na ito';
 
   @override
-  String get familyStopSharing => 'Itigil ang pagbabahagi ng biyaheng ito';
+  String get familyStopSharing => 'Itigil ang pagbabahagi ng ride na ito';
 
   @override
   String familyPaidWith(String payer) {
@@ -21446,7 +21446,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get familyCodeNeeded =>
-      'Hindi makakapagsimula ang biyahe nang walang code. Makakatanggap ka ng mensahe sa pickup at drop-off.';
+      'Hindi makakapagsimula ang ride nang walang code. Makakatanggap ka ng mensahe sa pickup at drop-off.';
 
   @override
   String get familyNewCode => 'Bagong code';
@@ -21456,11 +21456,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get familyCodeCorrect =>
-      'Tama ang code. Sinusubaybayan ng magulang ang biyaheng ito.';
+      'Tama ang code. Sinusubaybayan ng magulang ang ride na ito.';
 
   @override
   String get familyWrongCodeLocked =>
-      'Masyadong maraming beses na mali ang code: tatawagan ang magulang at maghihintay ang biyahe.';
+      'Masyadong maraming beses na mali ang code: tatawagan ang magulang at maghihintay ang ride.';
 
   @override
   String familyWrongCodeTry(String count) {
@@ -21477,7 +21477,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get familyWrongCodeLockedWait =>
-      'Masyadong maraming beses na mali ang code: tatawagan ang magulang at maghihintay ang biyahe ng bagong code.';
+      'Masyadong maraming beses na mali ang code: tatawagan ang magulang at maghihintay ang ride ng bagong code.';
 
   @override
   String get familyCheckCode => 'Tingnan ang code';

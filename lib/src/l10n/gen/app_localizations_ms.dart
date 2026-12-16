@@ -2029,7 +2029,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'myGiG tidak ditawarkan untuk jenis Perkhidmatan Rakan Kongsi anda di sini.';
+      'myGiG tidak ditawarkan untuk jenis Partner Service anda di sini.';
 
   @override
   String get gigSetSheetIntro =>
@@ -8515,7 +8515,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Syarikat anda membayar perjalanan yang ditempah oleh kakitangannya: perjalanan bandar, perjalanan berjadual, Freight dan Courier. Tempah seperti biasa dan pilih \"Business: (syarikat anda)\" sebagai pembayaran.';
+      'Syarikat anda membayar perjalanan yang ditempah oleh kakitangannya: perjalanan bandar, perjalanan berjadual, Kargo dan Kurier. Tempah seperti biasa dan pilih \"Business: (syarikat anda)\" sebagai pembayaran.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8689,7 +8689,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get bizCap => 'Had';
 
   @override
-  String get bizRuleFreight => 'Penempah boleh menempah Freight dan Courier';
+  String get bizRuleFreight => 'Penempah boleh menempah Kargo dan Kurier';
 
   @override
   String get bizSaveRules => 'Simpan peraturan';
@@ -9846,10 +9846,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'Belum ada jenis Perkhidmatan Rakan Kongsi ditawarkan di kawasan ini. Tukar kawasan perkhidmatan, atau hubungi sokongan.';
+      'Belum ada jenis Partner Service ditawarkan di kawasan ini. Tukar kawasan perkhidmatan, atau hubungi sokongan.';
 
   @override
-  String get drvRegSearchServiceTypes => 'Cari jenis Perkhidmatan Rakan Kongsi';
+  String get drvRegSearchServiceTypes => 'Cari jenis Partner Service';
 
   @override
   String get drvRegMayNotBeEligible =>
@@ -10466,7 +10466,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'Sila pilih sekurang-kurangnya satu jenis Perkhidmatan Rakan Kongsi.';
+      'Sila pilih sekurang-kurangnya satu jenis Partner Service.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10540,8 +10540,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Diisi daripada lokasi semasa anda. Tukar jika anda akan bekerja di tempat lain.';
 
   @override
-  String get drvRegChooseServiceType =>
-      'Pilih jenis Perkhidmatan Rakan Kongsi anda';
+  String get drvRegChooseServiceType => 'Pilih jenis Partner Service anda';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -11221,7 +11220,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get drvHomeNoDropOffSet => 'Tiada lokasi turun ditetapkan';
+  String get drvHomeNoDropOffSet => 'Tiada tempat turun ditetapkan';
 
   @override
   String drvHomeDropOffDoor(String door) {
@@ -11309,7 +11308,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'Jenis Perkhidmatan Rakan Kongsi anda tidak ditawarkan di sini.';
+      'Jenis Partner Service anda tidak ditawarkan di sini.';
 
   @override
   String get drvHomeCantGoOnlineYet => 'Anda belum boleh dalam talian';
@@ -11472,11 +11471,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'Tiada kerja untuk jenis Perkhidmatan Rakan Kongsi anda di sini';
+      'Tiada kerja untuk jenis Partner Service anda di sini';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'Jenis Perkhidmatan Rakan Kongsi anda tidak ditawarkan di kawasan ini.';
+      'Jenis Partner Service anda tidak ditawarkan di kawasan ini.';
 
   @override
   String get drvHomeBackOnline => 'Anda kembali dalam talian';
@@ -12307,7 +12306,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get drvTripPickup => 'Lokasi ambil';
+  String get drvTripPickup => 'Tempat ambil';
 
   @override
   String get drvTripPassengerAskedCancel =>
@@ -13904,11 +13903,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get drvCityRiderRated => 'Penumpang menilai anda';
 
   @override
-  String get drvCityTitle => 'Bandar ke Bandar';
+  String get drvCityTitle => 'City to City';
 
   @override
   String get drvCityBlockedTitle =>
-      'Anda belum boleh mengambil perjalanan Bandar ke Bandar';
+      'Anda belum boleh mengambil perjalanan City to City';
 
   @override
   String get drvCitySkipNoPenalty =>
@@ -13916,7 +13915,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get drvCityNoRequestsTitle =>
-      'Tiada permintaan Bandar ke Bandar buat masa ini';
+      'Tiada permintaan City to City buat masa ini';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -13951,7 +13950,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Kebanyakan laluan memerlukan beberapa tahun pengalaman memandu. Tambah tarikh lesen anda mula-mula dikeluarkan.';
 
   @override
-  String get drvCityNoTripsTitle => 'Belum ada perjalanan Bandar ke Bandar';
+  String get drvCityNoTripsTitle => 'Belum ada perjalanan City to City';
 
   @override
   String get drvCityNoTripsBody =>
@@ -15315,7 +15314,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'Hos keluarga';
+  String get confirmFamilyHost => 'Hos Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15501,7 +15500,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get trackSharedByFallback => 'seorang penunggang GET.ride';
+  String get trackSharedByFallback => 'seorang penumpang GET.ride';
 
   @override
   String get trackYourRide => 'Perjalanan anda';
@@ -15879,10 +15878,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Hanya penumpang dan pemandu perjalanan ini boleh bersembang di sini.';
 
   @override
-  String get tripChatYourDriverC2c => 'Pemandu anda · Bandar ke Bandar';
+  String get tripChatYourDriverC2c => 'Pemandu anda · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Penumpang anda · Bandar ke Bandar';
+  String get tripChatYourPassengerC2c => 'Penumpang anda · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16727,7 +16726,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'Bandar ke Bandar: anda berhutang $amount';
+    return 'City to City: anda berhutang $amount';
   }
 
   @override
@@ -19371,7 +19370,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get freightOfferGone => 'Tawaran itu sudah tiada.';
 
   @override
-  String get cityToCity => 'Antara Bandar';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19393,7 +19392,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Belum ada perjalanan Antara Bandar. Rancang satu di atas.';
+      'Belum ada perjalanan City to City. Rancang satu di atas.';
 
   @override
   String get cityOffersFromDrivers => 'Tawaran daripada pemandu';
@@ -19532,7 +19531,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get cityCancelledHeldBack =>
-      'Tempahan dibatalkan. Tambang yang ditahan telah dikembalikan ke wallet anda.';
+      'Tempahan dibatalkan. Tambang yang ditahan telah dikembalikan ke dompet anda.';
 
   @override
   String cityCancelledFeeOwed(String fee) {
@@ -19673,7 +19672,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String cityEndedFeeOwed(String fee) {
-    return 'Caj pembatalan $fee perlu dibayar. Bayar di Wallet.';
+    return 'Caj pembatalan $fee perlu dibayar. Bayar di Dompet.';
   }
 
   @override
@@ -19786,7 +19785,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'Hos keluarga';
+  String get cityFamilyHost => 'Hos Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -20055,7 +20054,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Cadangan $suggested: kad tambang $card + Antara Bandar $addOn';
+    return 'Cadangan $suggested: kad tambang $card + City to City $addOn';
   }
 
   @override
@@ -20066,7 +20065,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Antara Bandar belum tersedia dari $place.';
+    return 'City to City belum tersedia dari $place.';
   }
 
   @override
@@ -20104,7 +20103,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String citySwitchedToCashOwed(String who, String amount, String owed) {
-    return 'Ditukar kepada tunai: bayar $who $amount dalam kereta. Tunggakan $owed kekal dalam wallet anda.';
+    return 'Ditukar kepada tunai: bayar $who $amount dalam kereta. Tunggakan $owed kekal dalam dompet anda.';
   }
 
   @override
@@ -20122,12 +20121,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String cityHeldSubName(String name) {
-    return 'Tambang ditahan daripada wallet anda sekarang. $name menerimanya apabila perjalanan selesai; jika dibatalkan ia dikembalikan kepada anda (peraturan pembatalan terpakai).';
+    return 'Tambang ditahan daripada dompet anda sekarang. $name menerimanya apabila perjalanan selesai; jika dibatalkan ia dikembalikan kepada anda (peraturan pembatalan terpakai).';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'Tambang ditahan daripada wallet anda sekarang. Pemandu menerimanya apabila perjalanan selesai; jika dibatalkan ia dikembalikan kepada anda (peraturan pembatalan terpakai).';
+      'Tambang ditahan daripada dompet anda sekarang. Pemandu menerimanya apabila perjalanan selesai; jika dibatalkan ia dikembalikan kepada anda (peraturan pembatalan terpakai).';
 
   @override
   String get cityCouldntLoadBalances => 'Tidak dapat memuatkan baki anda.';
@@ -20147,7 +20146,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get cityWalletNotEnough =>
-      'Baki wallet anda tidak mencukupi untuk perjalanan ini.';
+      'Baki dompet anda tidak mencukupi untuk perjalanan ini.';
 
   @override
   String get cityFewerBags => 'Kurangkan beg';
@@ -20857,7 +20856,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get myRidePointUniversal =>
-      'Halakan kamera ke kod QR GET.ride: kod GET.me, GET.now atau rujukan, kod My Ride atau kod wallet.';
+      'Halakan kamera ke kod QR GET.ride: kod GET.me, GET.now atau rujukan, kod My Ride atau kod dompet.';
 
   @override
   String get myRidePointDriver => 'Halakan kamera ke QR My Ride pemandu anda.';
@@ -21097,10 +21096,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get familyRemove => 'Buang';
 
   @override
-  String get familyTitle => 'Keluarga';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'Keluarga belum tersedia di kawasan anda';
+  String get familyNotAvailable => 'Family belum tersedia di kawasan anda';
 
   @override
   String get familyRideAsFamily => 'Menumpang sebagai keluarga';

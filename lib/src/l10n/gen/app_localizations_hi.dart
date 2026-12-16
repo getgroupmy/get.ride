@@ -427,7 +427,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gigDelSenderAccountReturn =>
-      'वापसी यात्रा के लिए भेजने वाले का खाता';
+      'वापसी ट्रिप के लिए भेजने वाले का खाता';
 
   @override
   String get gigDelSenderPaysBy => 'भेजने वाला भुगतान करेगा';
@@ -1516,7 +1516,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gigSetRoundUpOff => 'बंद: RM16.37, RM16.37 के रूप में दिखता है';
 
   @override
-  String get gigSetExample => 'उदाहरण: 6.6 km की यात्रा, लगभग 16 मिनट';
+  String get gigSetExample => 'उदाहरण: 6.6 km की ट्रिप, लगभग 16 मिनट';
 
   @override
   String get gigSetServiceTax => 'सर्विस टैक्स';
@@ -1621,7 +1621,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String gigSetDemoBody(String name, String amount) {
-    return '$name ने $amount स्वीकार किया। डेमो में कुछ भेजा या मैसेज नहीं किया जाता; यात्रा अब इसी फ़ोन पर चलेगी।';
+    return '$name ने $amount स्वीकार किया। डेमो में कुछ भेजा या मैसेज नहीं किया जाता; ट्रिप अब इसी फ़ोन पर चलेगी।';
   }
 
   @override
@@ -1731,7 +1731,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String gigSetGuardBody(String amount) {
-    return 'यही यात्रा get.ride ऐप में लगभग $amount की है। यात्री भी वह कीमत देखता है।';
+    return 'यही ट्रिप get.ride ऐप में लगभग $amount की है। यात्री भी वह कीमत देखता है।';
   }
 
   @override
@@ -1817,7 +1817,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gigSetLinkNote =>
-      'यात्रा खत्म होने पर यात्री अपने फ़ोन पर कार्ड, FPX या DuitNow से भुगतान करता है। अगर न करें, तो कैश लें।';
+      'ट्रिप खत्म होने पर यात्री अपने फ़ोन पर कार्ड, FPX या DuitNow से भुगतान करता है। अगर न करें, तो कैश लें।';
 
   @override
   String get gigSetNotOffered => 'उपलब्ध नहीं';
@@ -1827,10 +1827,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gigSetNoPhoneNote =>
-      'फ़ोन न होने पर, किराया सिर्फ़ इसी फ़ोन पर दिखाया जा सकता है, और कोई रसीद या यात्रा लिंक नहीं भेजा जाता।';
+      'फ़ोन न होने पर, किराया सिर्फ़ इसी फ़ोन पर दिखाया जा सकता है, और कोई रसीद या ट्रिप लिंक नहीं भेजा जाता।';
 
   @override
-  String get gigSetQuickTrips => 'झटपट यात्राएँ';
+  String get gigSetQuickTrips => 'झटपट ट्रिप';
 
   @override
   String get gigSetChecking => 'नंबर पूरा होने पर जाँच रहे हैं…';
@@ -1919,7 +1919,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gigSetMonths => 'महीने';
 
   @override
-  String get gigSetOvernight => 'रात भर की यात्रा';
+  String get gigSetOvernight => 'रात भर की ट्रिप';
 
   @override
   String gigSetOvernightSub(String amount) {
@@ -2032,10 +2032,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'वे इसे स्कैन करके अपने ऐप में आपको बुक करते हैं';
 
   @override
-  String get gigSetSheetEnter => 'नहीं, मैं यात्रा दर्ज करूँगा';
+  String get gigSetSheetEnter => 'नहीं, मैं ट्रिप दर्ज करूँगा';
 
   @override
-  String get gigSetSheetEnterSub => 'यात्रा सेट करें और उन्हें किराया भेजें';
+  String get gigSetSheetEnterSub => 'ट्रिप सेट करें और उन्हें किराया भेजें';
 
   @override
   String get gigSetSheetDelivery => 'एक डिलीवरी';
@@ -2295,7 +2295,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह अनुरोध खत्म हो गया है। ड्राइवर से इसे फिर भेजने को कहें।';
 
   @override
-  String get gigTripYourTrip => 'आपकी यात्रा';
+  String get gigTripYourTrip => 'आपकी ट्रिप';
 
   @override
   String get gigTripDriverChanged => 'ड्राइवर बदल गया';
@@ -2461,7 +2461,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get gigTripDone => 'आपकी यात्रा पूरी हुई';
+  String get gigTripDone => 'आपकी ट्रिप पूरी हुई';
 
   @override
   String get gigTripRideWasCancelled => 'यह राइड रद्द कर दी गई';
@@ -2480,11 +2480,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get gigTripHereIsYourTrip => 'यह रही आपकी यात्रा';
+  String get gigTripHereIsYourTrip => 'यह रही आपकी ट्रिप';
 
   @override
   String gigTripHiHereIsYourTrip(String name) {
-    return 'नमस्ते $name, यह रही आपकी यात्रा';
+    return 'नमस्ते $name, यह रही आपकी ट्रिप';
   }
 
   @override
@@ -2504,21 +2504,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gigTripYouDeclinedTrip =>
-      'आपने यह यात्रा अस्वीकार की। कुछ बुक नहीं हुआ।';
+      'आपने यह ट्रिप अस्वीकार की। कुछ बुक नहीं हुआ।';
 
   @override
   String get gigTripDriverCancelledRequest =>
       'ड्राइवर ने यह अनुरोध रद्द कर दिया।';
 
   @override
-  String get gigTripSeeTrip => 'यात्रा देखें';
+  String get gigTripSeeTrip => 'ट्रिप देखें';
 
   @override
   String get gigTripFollowLive => 'राइड लाइव फ़ॉलो करें';
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'आपका ड्राइवर यात्रा से पहले $amount चुकाने का लिंक भेजेगा। या उन्हें कैश में चुकाएँ।';
+    return 'आपका ड्राइवर ट्रिप से पहले $amount चुकाने का लिंक भेजेगा। या उन्हें कैश में चुकाएँ।';
   }
 
   @override
@@ -2567,7 +2567,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gigTripReassignIntro =>
-      'कीमत, यात्रा और भुगतान वही रहते हैं। पहले नया ड्राइवर स्वीकार करता है, फिर कुछ भी बदलने से पहले यात्री को नए ड्राइवर की पुष्टि करनी होगी।';
+      'कीमत, ट्रिप और भुगतान वही रहते हैं। पहले नया ड्राइवर स्वीकार करता है, फिर कुछ भी बदलने से पहले यात्री को नए ड्राइवर की पुष्टि करनी होगी।';
 
   @override
   String get gigTripWhy => 'क्यों';
@@ -2669,7 +2669,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gigTripRegistered => 'रजिस्टर्ड';
 
   @override
-  String get gigTripNotRegistered => 'रजिस्टर्ड नहीं (यात्रा लिंक)';
+  String get gigTripNotRegistered => 'रजिस्टर्ड नहीं (ट्रिप लिंक)';
 
   @override
   String get gigTripTakeOverQ => 'यह राइड अपने हाथ में लें?';
@@ -3064,7 +3064,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gigTripNoBookingsHint =>
-      'यात्रा विवरण में बाद में चुनें, या समय के हिसाब से हायर करें, ताकि यात्री को पहले से बुक कर सकें।';
+      'ट्रिप विवरण में बाद में चुनें, या समय के हिसाब से हायर करें, ताकि यात्री को पहले से बुक कर सकें।';
 
   @override
   String get gigTripScheduledNote =>
@@ -3103,7 +3103,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gigTripTagHourly => 'घंटे के हिसाब से';
 
   @override
-  String get gigTripOpenTodaysTrip => 'आज की यात्रा खोलें';
+  String get gigTripOpenTodaysTrip => 'आज की ट्रिप खोलें';
 
   @override
   String gigTripStartDay(String day) {
@@ -3158,7 +3158,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gigTripClockStarts =>
-      'घड़ी तब शुरू होती है जब आप यात्रा शुरू करते हैं।';
+      'घड़ी तब शुरू होती है जब आप ट्रिप शुरू करते हैं।';
 
   @override
   String gigTripTimeUsed(String used, String hours) {
@@ -3307,7 +3307,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'Family होस्ट के GET.wallet से भुगतान हुआ';
 
   @override
-  String get gigTripFamilyPays => 'इस यात्रा का भुगतान Family करेगा';
+  String get gigTripFamilyPays => 'इस ट्रिप का भुगतान Family करेगा';
 
   @override
   String get gigTripFamilyNothing => 'Family · कुछ लेना नहीं है';
@@ -3337,7 +3337,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gigTripReceiptApp => 'रसीद उनके ऐप पर भेजी गई';
 
   @override
-  String get gigTripReceiptLink => 'रसीद उनके यात्रा लिंक पर है';
+  String get gigTripReceiptLink => 'रसीद उनके ट्रिप लिंक पर है';
 
   @override
   String get gigTripBlockNumber => 'यह नंबर ब्लॉक करें';
@@ -3349,7 +3349,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String gigTripPaxPaysBefore(String amount) {
-    return 'यात्री यात्रा शुरू होने से पहले लिंक से $amount चुकाता है';
+    return 'यात्री ट्रिप शुरू होने से पहले लिंक से $amount चुकाता है';
   }
 
   @override
@@ -3362,7 +3362,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get gigTripTripNotStarted => 'यात्रा शुरू नहीं हुई';
+  String get gigTripTripNotStarted => 'ट्रिप शुरू नहीं हुई';
 
   @override
   String get gigTripPaxDidntAcceptNew =>
@@ -3404,7 +3404,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gigTripTheyOpenLink =>
-      'वे लिंक खोलते हैं, यात्रा देखते हैं और किराया स्वीकार करते हैं।';
+      'वे लिंक खोलते हैं, ट्रिप देखते हैं और किराया स्वीकार करते हैं।';
 
   @override
   String get gigTripPickup => 'पिकअप';
@@ -3458,7 +3458,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gigTripAgreeBook => 'मैं सहमत हूँ, बुक करें';
 
   @override
-  String get gigTripAgreeStart => 'मैं सहमत हूँ, यात्रा शुरू करें';
+  String get gigTripAgreeStart => 'मैं सहमत हूँ, ट्रिप शुरू करें';
 
   @override
   String get gigTripNotNow => 'अभी नहीं';
@@ -8465,7 +8465,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'आपकी कंपनी उन ट्रिप का भुगतान करती है जो उसके लोग बुक करते हैं: शहर की राइड, शेड्यूल्ड राइड, Freight और Courier। हमेशा की तरह बुक करें और भुगतान में \"Business: (आपकी कंपनी)\" चुनें।';
+      'आपकी कंपनी उन ट्रिप का भुगतान करती है जो उसके लोग बुक करते हैं: शहर की राइड, शेड्यूल्ड राइड, फ्रेट और कूरियर। हमेशा की तरह बुक करें और भुगतान में \"Business: (आपकी कंपनी)\" चुनें।';
 
   @override
   String bizInvitedAs(String role) {
@@ -8638,8 +8638,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bizCap => 'सीमा';
 
   @override
-  String get bizRuleFreight =>
-      'बुक करने वाले Freight और Courier बुक कर सकते हैं';
+  String get bizRuleFreight => 'बुक करने वाले फ्रेट और कूरियर बुक कर सकते हैं';
 
   @override
   String get bizSaveRules => 'नियम सेव करें';
@@ -15207,7 +15206,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'परिवार होस्ट';
+  String get confirmFamilyHost => 'Family होस्ट';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15390,7 +15389,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get trackSharedByFallback => 'एक GET.ride यात्री';
+  String get trackSharedByFallback => 'एक GET.ride राइडर';
 
   @override
   String get trackYourRide => 'आपकी राइड';
@@ -15778,7 +15777,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tripChatNotYourTripBody =>
-      'यहाँ सिर्फ़ इस ट्रिप के यात्री और ड्राइवर चैट कर सकते हैं।';
+      'यहाँ सिर्फ़ इस ट्रिप के राइडर और ड्राइवर चैट कर सकते हैं।';
 
   @override
   String get tripChatC2cEnded =>
@@ -16537,11 +16536,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'इसे सिर्फ़ वही ड्राइवर देखता है जो आपकी राइड लेता है।';
 
   @override
-  String get placesAssistFlag => 'यात्री को सहायता चाहिए';
+  String get placesAssistFlag => 'राइडर को सहायता चाहिए';
 
   @override
   String get placesAssistNoteAfterAccept =>
-      'यात्री का कोई भी नोट आपके स्वीकार करने के बाद दिखता है।';
+      'राइडर का कोई भी नोट आपके स्वीकार करने के बाद दिखता है।';
 
   @override
   String placesFareIncludes(String charges) {
@@ -19239,7 +19238,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get freightOfferGone => 'वह ऑफ़र अब उपलब्ध नहीं है।';
 
   @override
-  String get cityToCity => 'शहर से शहर';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19259,7 +19258,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cityYourTrips => 'आपकी ट्रिप';
 
   @override
-  String get cityNoTrips => 'अभी कोई शहर से शहर ट्रिप नहीं। ऊपर एक प्लान करें।';
+  String get cityNoTrips =>
+      'अभी कोई City to City ट्रिप नहीं। ऊपर एक प्लान करें।';
 
   @override
   String get cityOffersFromDrivers => 'ड्राइवरों के ऑफ़र';
@@ -19653,7 +19653,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'फ़ैमिली होस्ट';
+  String get cityFamilyHost => 'Family होस्ट';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19791,7 +19791,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cityWaitingForDriver => 'ड्राइवर का इंतज़ार';
 
   @override
-  String get cityDriverApproves => 'ड्राइवर हर यात्री को मंज़ूरी देता है।';
+  String get cityDriverApproves => 'ड्राइवर हर राइडर को मंज़ूरी देता है।';
 
   @override
   String cityDriverAnswersBy(String time) {
@@ -19921,7 +19921,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'सुझाया गया $suggested: किराया कार्ड $card + शहर से शहर $addOn';
+    return 'सुझाया गया $suggested: किराया कार्ड $card + City to City $addOn';
   }
 
   @override
@@ -19932,7 +19932,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'शहर से शहर अभी $place से उपलब्ध नहीं है।';
+    return 'City to City अभी $place से उपलब्ध नहीं है।';
   }
 
   @override
@@ -20962,10 +20962,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get familyRemove => 'हटाएँ';
 
   @override
-  String get familyTitle => 'परिवार';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'परिवार अभी आपके क्षेत्र में उपलब्ध नहीं है';
+  String get familyNotAvailable => 'Family अभी आपके क्षेत्र में उपलब्ध नहीं है';
 
   @override
   String get familyRideAsFamily => 'परिवार के रूप में सफ़र करें';
@@ -21174,17 +21174,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String familyWhoNever(String name) {
-    return '$name (फ़ैमिली होस्ट): आपकी लोकेशन नहीं। $name वे ट्रिप देखते हैं जिनका भुगतान परिवार करता है।';
+    return '$name (Family होस्ट): आपकी लोकेशन नहीं। $name वे ट्रिप देखते हैं जिनका भुगतान परिवार करता है।';
   }
 
   @override
   String familyWhoRide(String name) {
-    return '$name (फ़ैमिली होस्ट): परिवार द्वारा कवर की गई राइड के दौरान आपकी लोकेशन।';
+    return '$name (Family होस्ट): परिवार द्वारा कवर की गई राइड के दौरान आपकी लोकेशन।';
   }
 
   @override
   String familyWhoAlways(String name) {
-    return '$name (फ़ैमिली होस्ट): आपकी लोकेशन, जब तक परिवार के साथ साझा करें चालू है।';
+    return '$name (Family होस्ट): आपकी लोकेशन, जब तक परिवार के साथ साझा करें चालू है।';
   }
 
   @override
@@ -21258,7 +21258,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get familyInviteAppBar => 'परिवार आमंत्रण';
+  String get familyInviteAppBar => 'Family आमंत्रण';
 
   @override
   String get familyNotNow => 'अभी नहीं';

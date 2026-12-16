@@ -427,7 +427,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigDelSenderAccountReturn =>
-      'ফেরত যাত্রার জন্য প্রেরকের অ্যাকাউন্ট';
+      'ফেরত ট্রিপের জন্য প্রেরকের অ্যাকাউন্ট';
 
   @override
   String get gigDelSenderPaysBy => 'প্রেরক যেভাবে পরিশোধ করবেন';
@@ -527,7 +527,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigDelRequestEnded =>
-      'এই অনুরোধ শেষ হয়েছে। চালককে আবার পাঠাতে বলুন।';
+      'এই অনুরোধ শেষ হয়েছে। ড্রাইভারকে আবার পাঠাতে বলুন।';
 
   @override
   String get gigDelReadChoose => 'পড়ে বেছে নিন।';
@@ -538,10 +538,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourDriverLower => 'আপনার চালক';
+  String get gigDelYourDriverLower => 'আপনার ড্রাইভার';
 
   @override
-  String get gigDelYourDriver => 'আপনার চালক';
+  String get gigDelYourDriver => 'আপনার ড্রাইভার';
 
   @override
   String gigDelToRecipient(String name) {
@@ -585,7 +585,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigDelCoveredBody(String value) {
-    return 'চালকের দায়িত্বে থাকাকালীন আইটেম হারালে বা নষ্ট হলে। ঘোষিত মূল্য $value।';
+    return 'ড্রাইভারের দায়িত্বে থাকাকালীন আইটেম হারালে বা নষ্ট হলে। ঘোষিত মূল্য $value।';
   }
 
   @override
@@ -611,7 +611,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigDelYourDelivery => 'আপনার ডেলিভারি';
 
   @override
-  String get gigDelShownOnDriverPhone => 'চালকের ফোনে প্রেরককে দেখানো হয়েছে';
+  String get gigDelShownOnDriverPhone =>
+      'ড্রাইভারের ফোনে প্রেরককে দেখানো হয়েছে';
 
   @override
   String get gigDelDeclined => 'প্রত্যাখ্যাত';
@@ -629,7 +630,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigDelDeliveryDone => 'ডেলিভারি সম্পন্ন';
 
   @override
-  String get gigDelDriverDidntTake => 'চালক আইটেমটি নেননি';
+  String get gigDelDriverDidntTake => 'ড্রাইভার আইটেমটি নেননি';
 
   @override
   String get gigDelCancelled => 'ডেলিভারি বাতিল হয়েছে';
@@ -677,7 +678,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigDelYourCode =>
-      'আপনার ডেলিভারি কোড। পার্সেল হাতে পাওয়ার পরই শুধু চালককে দিন।';
+      'আপনার ডেলিভারি কোড। পার্সেল হাতে পাওয়ার পরই শুধু ড্রাইভারকে দিন।';
 
   @override
   String gigDelPayOnDelivery(String amount) {
@@ -701,7 +702,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigDelPayDoorBody(String parts) {
-    return '$parts। চালককে নগদ দিন, বা তিনি আপনার দরজায় এলে এখানে পরিশোধ করুন।';
+    return '$parts। ড্রাইভারকে নগদ দিন, বা তিনি আপনার দরজায় এলে এখানে পরিশোধ করুন।';
   }
 
   @override
@@ -713,7 +714,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigDelPhotoSavedTail => '। ডেলিভারির সাথে একটি ছবি সেভ করা আছে।';
 
   @override
-  String get gigDelAtDoor => 'চালক দরজায় আছেন';
+  String get gigDelAtDoor => 'ড্রাইভার দরজায় আছেন';
 
   @override
   String get gigDelComingBack => 'প্রেরকের কাছে ফেরত যাচ্ছে';
@@ -759,14 +760,14 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigDelDriverConfirmedToo => 'চালকও নিশ্চিত করেছেন।';
+  String get gigDelDriverConfirmedToo => 'ড্রাইভারও নিশ্চিত করেছেন।';
 
   @override
-  String get gigDelWaitingDriverConfirm => 'চালকের নিশ্চিতকরণের অপেক্ষায়।';
+  String get gigDelWaitingDriverConfirm => 'ড্রাইভারের নিশ্চিতকরণের অপেক্ষায়।';
 
   @override
   String gigDelIPaidCash(String amount) {
-    return 'আমি চালককে নগদে $amount দিয়েছি';
+    return 'আমি ড্রাইভারকে নগদে $amount দিয়েছি';
   }
 
   @override
@@ -807,7 +808,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigDelYourReturnCode =>
-      'আপনার ফেরত কোড। পার্সেল ফেরত পাওয়ার পরই শুধু চালককে দিন।';
+      'আপনার ফেরত কোড। পার্সেল ফেরত পাওয়ার পরই শুধু ড্রাইভারকে দিন।';
 
   @override
   String gigDelIllBeAt(String place) {
@@ -816,7 +817,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigDelIllBeAtSub =>
-      'চালক সরাসরি এটি ফেরত আনবেন। আমি পিকআপের ছবির সাথে মিলিয়ে দেখব।';
+      'ড্রাইভার সরাসরি এটি ফেরত আনবেন। আমি পিকআপের ছবির সাথে মিলিয়ে দেখব।';
 
   @override
   String gigDelAckPay(String amount) {
@@ -834,7 +835,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigDelAcknowledged => 'স্বীকৃত';
 
   @override
-  String get gigDelDriverBringsBack => 'চালক এটি আপনার কাছে ফেরত আনবেন।';
+  String get gigDelDriverBringsBack => 'ড্রাইভার এটি আপনার কাছে ফেরত আনবেন।';
 
   @override
   String get gigDelCouldntLoad => 'ডেলিভারি লোড করা যায়নি';
@@ -1206,11 +1207,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigDelPayNowLink => 'এখনই লিংকে পরিশোধ করুন';
 
   @override
-  String get gigDelCashToDriver => 'চালককে নগদ';
+  String get gigDelCashToDriver => 'ড্রাইভারকে নগদ';
 
   @override
   String get gigDelCashNote =>
-      'চালককে নগদ দিন। চালক অ্যাপে এবং আপনি আপনার লিংকে নিশ্চিত করবেন, তাই দুই পক্ষেই রেকর্ড থাকবে।';
+      'ড্রাইভারকে নগদ দিন। ড্রাইভার অ্যাপে এবং আপনি আপনার লিংকে নিশ্চিত করবেন, তাই দুই পক্ষেই রেকর্ড থাকবে।';
 
   @override
   String gigDelImSendingBack(String sender) {
@@ -1240,7 +1241,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigSetSavedBody =>
-      'আপনার myGiG সেটিংস সেভ হয়েছে এবং পরের myGiG রাইড থেকে ব্যবহার হবে।';
+      'আপনার myGiG সেটিংস সেভ হয়েছে এবং পরের myGiG ট্রিপ থেকে ব্যবহার হবে।';
 
   @override
   String get gigSetTitle => 'myGiG সেটিংস';
@@ -1250,7 +1251,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigSetIntro =>
-      'myGiG রাইডের জন্য আপনার নিজের দাম ও প্রদর্শন। আপনার প্রতিটি myGiG রাইডে প্রযোজ্য, এবং যাত্রীরা গ্রহণের আগে এগুলো দেখেন।';
+      'myGiG ট্রিপের জন্য আপনার নিজের দাম ও প্রদর্শন। আপনার প্রতিটি myGiG ট্রিপে প্রযোজ্য, এবং যাত্রীরা গ্রহণের আগে এগুলো দেখেন।';
 
   @override
   String gigSetPlan(String plan) {
@@ -1393,7 +1394,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigSetApproachMax(String amount) {
-    return 'প্রতি রাইডে সর্বোচ্চ $amount (get.ride নির্ধারিত)। পাঠানোর আগে যেকোনো রাইডে এটি বন্ধ করতে পারেন।';
+    return 'প্রতি ট্রিপে সর্বোচ্চ $amount (get.ride নির্ধারিত)। পাঠানোর আগে যেকোনো ট্রিপে এটি বন্ধ করতে পারেন।';
   }
 
   @override
@@ -1486,7 +1487,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigSetBlockedNone => 'কোনো ব্লক করা নম্বর নেই।';
 
   @override
-  String get gigSetBlockedSub => 'এই নম্বর থেকে কোনো myGiG রাইড নয়';
+  String get gigSetBlockedSub => 'এই নম্বর থেকে কোনো myGiG ট্রিপ নয়';
 
   @override
   String get gigSetUnblock => 'আনব্লক';
@@ -1511,7 +1512,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigSetRoundUpOff => 'বন্ধ: RM16.37 দেখাবে RM16.37';
 
   @override
-  String get gigSetExample => 'উদাহরণ: 6.6 কিমি যাত্রা, প্রায় ১৬ মিনিট';
+  String get gigSetExample => 'উদাহরণ: 6.6 কিমি ট্রিপ, প্রায় ১৬ মিনিট';
 
   @override
   String get gigSetServiceTax => 'সার্ভিস ট্যাক্স';
@@ -1614,7 +1615,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigSetDemoBody(String name, String amount) {
-    return '$name $amount গ্রহণ করেছেন। ডেমোতে কিছু পাঠানো বা SMS করা হয় না; যাত্রাটি এখন এই ফোনে চলবে।';
+    return '$name $amount গ্রহণ করেছেন। ডেমোতে কিছু পাঠানো বা SMS করা হয় না; ট্রিপটি এখন এই ফোনে চলবে।';
   }
 
   @override
@@ -1724,7 +1725,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigSetGuardBody(String amount) {
-    return 'get.ride অ্যাপে একই যাত্রা প্রায় $amount। যাত্রীও সেই দাম দেখেন।';
+    return 'get.ride অ্যাপে একই ট্রিপ প্রায় $amount। যাত্রীও সেই দাম দেখেন।';
   }
 
   @override
@@ -1810,7 +1811,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigSetLinkNote =>
-      'যাত্রা শেষে যাত্রী তাঁর ফোনে কার্ড, FPX বা DuitNow দিয়ে পরিশোধ করবেন। না করলে নগদ নিন।';
+      'ট্রিপ শেষে যাত্রী তাঁর ফোনে কার্ড, FPX বা DuitNow দিয়ে পরিশোধ করবেন। না করলে নগদ নিন।';
 
   @override
   String get gigSetNotOffered => 'প্রস্তাবিত নয়';
@@ -1823,7 +1824,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'ফোন না থাকলে ভাড়া শুধু এই ফোনেই দেখানো যাবে, এবং কোনো রসিদ বা ট্রিপ লিংক পাঠানো হবে না।';
 
   @override
-  String get gigSetQuickTrips => 'দ্রুত যাত্রা';
+  String get gigSetQuickTrips => 'দ্রুত ট্রিপ';
 
   @override
   String get gigSetChecking => 'নম্বর সম্পূর্ণ হলে যাচাই করা হবে…';
@@ -1839,7 +1840,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigSetRepeat(String n) {
-    return 'এই সপ্তাহে এই নম্বর থেকে $nটি myGiG রাইড';
+    return 'এই সপ্তাহে এই নম্বর থেকে $nটি myGiG ট্রিপ';
   }
 
   @override
@@ -1912,7 +1913,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigSetMonths => 'মাস';
 
   @override
-  String get gigSetOvernight => 'রাত্রিযাপনের যাত্রা';
+  String get gigSetOvernight => 'রাত্রিযাপনের ট্রিপ';
 
   @override
   String gigSetOvernightSub(String amount) {
@@ -1993,14 +1994,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigSetTermsStart(String amount) {
-    return 'আপনার চালক শুরু করলে $amount চার্জ হবে।';
+    return 'আপনার ড্রাইভার শুরু করলে $amount চার্জ হবে।';
   }
 
   @override
   String get gigSetTermsBusiness => 'আপনার বিজনেস অ্যাকাউন্টের মাসিক ইনভয়েসে।';
 
   @override
-  String get gigSetTermsMygig => 'myGiG রাইড হিসেবে পরিশোধিত।';
+  String get gigSetTermsMygig => 'myGiG ট্রিপ হিসেবে পরিশোধিত।';
 
   @override
   String gigSetTermsFreeCancel(String when) {
@@ -2026,10 +2027,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'তাঁরা এটি স্ক্যান করে তাঁদের অ্যাপে আপনাকে বুক করবেন';
 
   @override
-  String get gigSetSheetEnter => 'না, আমি যাত্রার তথ্য দেব';
+  String get gigSetSheetEnter => 'না, আমি ট্রিপের তথ্য দেব';
 
   @override
-  String get gigSetSheetEnterSub => 'যাত্রা সেট করে তাঁদের ভাড়া পাঠান';
+  String get gigSetSheetEnterSub => 'ট্রিপ সেট করে তাঁদের ভাড়া পাঠান';
 
   @override
   String get gigSetSheetDelivery => 'একটি ডেলিভারি';
@@ -2065,7 +2066,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigSetPassPaid(String amount, String until, String time) {
-    return '$amount পরিশোধিত। $until$time পর্যন্ত myGiG রাইড নিন।';
+    return '$amount পরিশোধিত। $until$time পর্যন্ত myGiG ট্রিপ নিন।';
   }
 
   @override
@@ -2078,7 +2079,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigSetPassTitle => 'myGiG পাস';
 
   @override
-  String get gigSetPassNeed => 'myGiG রাইড নিতে আপনার একটি পাস লাগবে।';
+  String get gigSetPassNeed => 'myGiG ট্রিপ নিতে আপনার একটি পাস লাগবে।';
 
   @override
   String gigSetPassFor(String length) {
@@ -2087,7 +2088,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigSetPassBody =>
-      'শেষ না হওয়া পর্যন্ত যত খুশি myGiG রাইড। দৈনিক সীমা ও অন্যান্য নিয়ম তবুও প্রযোজ্য।';
+      'শেষ না হওয়া পর্যন্ত যত খুশি myGiG ট্রিপ। দৈনিক সীমা ও অন্যান্য নিয়ম তবুও প্রযোজ্য।';
 
   @override
   String get gigSetPassOwnRate => ' এটি get.ride আপনার জন্য নির্ধারিত রেট।';
@@ -2119,16 +2120,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigSetNoAreas =>
-      'এলাকা দেখানোর মতো যথেষ্ট myGiG রাইড আপনার আশেপাশে এখনো হয়নি।';
+      'এলাকা দেখানোর মতো যথেষ্ট myGiG ট্রিপ আপনার আশেপাশে এখনো হয়নি।';
 
   @override
   String gigSetAreaRideOne(String weeks) {
-    return 'গত $weeks সপ্তাহে ১টি myGiG রাইড';
+    return 'গত $weeks সপ্তাহে ১টি myGiG ট্রিপ';
   }
 
   @override
   String gigSetAreaRides(String n, String weeks) {
-    return 'গত $weeks সপ্তাহে $nটি myGiG রাইড';
+    return 'গত $weeks সপ্তাহে $nটি myGiG ট্রিপ';
   }
 
   @override
@@ -2150,16 +2151,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigSetBestHours => 'আজকের সেরা সময়';
 
   @override
-  String get gigSetNoHours => 'এই দিনে এখানে এখনো যথেষ্ট myGiG রাইড হয়নি।';
+  String get gigSetNoHours => 'এই দিনে এখানে এখনো যথেষ্ট myGiG ট্রিপ হয়নি।';
 
   @override
   String gigSetHotspotsFoot(String weeks) {
-    return 'গত $weeks সপ্তাহে আপনার আশেপাশের myGiG রাইড থেকে। শুধু সংখ্যা, যাত্রীর কোনো তথ্য নয়।';
+    return 'গত $weeks সপ্তাহে আপনার আশেপাশের myGiG ট্রিপ থেকে। শুধু সংখ্যা, যাত্রীর কোনো তথ্য নয়।';
   }
 
   @override
   String gigSetHourBarsLabel(String best) {
-    return 'আজ ঘণ্টাভিত্তিক myGiG রাইড। $best';
+    return 'আজ ঘণ্টাভিত্তিক myGiG ট্রিপ। $best';
   }
 
   @override
@@ -2220,7 +2221,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigSetNotNow => 'এখন নয়';
 
   @override
-  String get gigTripYourDriver => 'আপনার চালক';
+  String get gigTripYourDriver => 'আপনার ড্রাইভার';
 
   @override
   String gigTripFrom(String place) {
@@ -2255,13 +2256,13 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigTripCancelRide => 'রাইড বাতিল করুন';
+  String get gigTripCancelRide => 'ট্রিপ বাতিল করুন';
 
   @override
-  String get gigTripKeepRide => 'রাইড রাখুন';
+  String get gigTripKeepRide => 'ট্রিপ রাখুন';
 
   @override
-  String get gigTripCancelRideQ => 'এই রাইড বাতিল করবেন?';
+  String get gigTripCancelRideQ => 'এই ট্রিপ বাতিল করবেন?';
 
   @override
   String get gigTripNoChargeToCancel => 'বাতিল করতে কোনো চার্জ নেই।';
@@ -2277,7 +2278,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripKeptForDriver(String amount) {
-    return 'আপনার দেওয়া $amount চালকের জন্য রাখা হবে; বাকিটা ফেরত দেওয়া হবে।';
+    return 'আপনার দেওয়া $amount ড্রাইভারের জন্য রাখা হবে; বাকিটা ফেরত দেওয়া হবে।';
   }
 
   @override
@@ -2286,31 +2287,31 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigTripRequestEndedAskAgain =>
-      'এই অনুরোধ শেষ হয়েছে। চালককে আবার পাঠাতে বলুন।';
+      'এই অনুরোধ শেষ হয়েছে। ড্রাইভারকে আবার পাঠাতে বলুন।';
 
   @override
-  String get gigTripYourTrip => 'আপনার যাত্রা';
+  String get gigTripYourTrip => 'আপনার ট্রিপ';
 
   @override
-  String get gigTripDriverChanged => 'চালক পরিবর্তন হয়েছে';
+  String get gigTripDriverChanged => 'ড্রাইভার পরিবর্তন হয়েছে';
 
   @override
-  String get gigTripDriverKept => 'চালক রাখা হয়েছে';
+  String get gigTripDriverKept => 'ড্রাইভার রাখা হয়েছে';
 
   @override
-  String get gigTripRideCancelled => 'রাইড বাতিল হয়েছে';
+  String get gigTripRideCancelled => 'ট্রিপ বাতিল হয়েছে';
 
   @override
   String get gigTripNewDriverOnWay =>
-      'আপনার নতুন চালক আসছেন। ওঠার আগে নম্বর প্লেট মিলিয়ে নিন।';
+      'আপনার নতুন ড্রাইভার আসছেন। ওঠার আগে নম্বর প্লেট মিলিয়ে নিন।';
 
   @override
   String get gigTripFirstDriverKeeps =>
-      'আপনার প্রথম চালকই রাইডটি রাখছেন। কিছুই বদলায়নি।';
+      'আপনার প্রথম ড্রাইভারই ট্রিপটি রাখছেন। কিছুই বদলায়নি।';
 
   @override
   String get gigTripCancelledNoCharge =>
-      'আপনার রাইড বিনা চার্জে বাতিল হয়েছে। আপনি যা দিয়েছেন তা ফেরত দেওয়া হবে।';
+      'আপনার ট্রিপ বিনা চার্জে বাতিল হয়েছে। আপনি যা দিয়েছেন তা ফেরত দেওয়া হবে।';
 
   @override
   String get gigTripTotal => 'মোট';
@@ -2372,36 +2373,37 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigTripBookedBody =>
-      'আপনার myGiG বুকিং নির্ধারিত রাইডে আছে, আপনি কত দিয়েছেন এবং কখন পর্যন্ত ফ্রিতে বাতিল করা যায় তা সহ। শুরুর আগে একটি রিমাইন্ডার পাবেন।';
+      'আপনার myGiG বুকিং নির্ধারিত ট্রিপে আছে, আপনি কত দিয়েছেন এবং কখন পর্যন্ত ফ্রিতে বাতিল করা যায় তা সহ। শুরুর আগে একটি রিমাইন্ডার পাবেন।';
 
   @override
   String get gigTripDeclined => 'প্রত্যাখ্যাত';
 
   @override
-  String get gigTripDriverCarriesOn => 'আপনার চালক আপনার গৃহীত রুটেই চলবেন।';
+  String get gigTripDriverCarriesOn =>
+      'আপনার ড্রাইভার আপনার গৃহীত রুটেই চলবেন।';
 
   @override
-  String get gigTripRideNotBooked => 'রাইড বুক হয়নি। কোনো চার্জ হয়নি।';
+  String get gigTripRideNotBooked => 'ট্রিপ বুক হয়নি। কোনো চার্জ হয়নি।';
 
   @override
   String get gigTripDeliveryNotBooked =>
       'ডেলিভারি বুক হয়নি। কোনো চার্জ হয়নি।';
 
   @override
-  String get gigTripAcceptYourRide => 'আপনার রাইড গ্রহণ করবেন?';
+  String get gigTripAcceptYourRide => 'আপনার ট্রিপ গ্রহণ করবেন?';
 
   @override
-  String get gigTripYouAcceptedRide => 'আপনি এই রাইড গ্রহণ করেছেন।';
+  String get gigTripYouAcceptedRide => 'আপনি এই ট্রিপ গ্রহণ করেছেন।';
 
   @override
-  String get gigTripYouDeclinedRide => 'আপনি এই রাইড প্রত্যাখ্যান করেছেন।';
+  String get gigTripYouDeclinedRide => 'আপনি এই ট্রিপ প্রত্যাখ্যান করেছেন।';
 
   @override
   String get gigTripNewFixedPrice => 'নতুন নির্দিষ্ট দাম';
 
   @override
   String get gigTripPriceHigherDecline =>
-      'এই চালকের দাম বেশি। আপনি প্রত্যাখ্যান করে অ্যাপে বুক করতে পারেন।';
+      'এই ড্রাইভারের দাম বেশি। আপনি প্রত্যাখ্যান করে অ্যাপে বুক করতে পারেন।';
 
   @override
   String gigTripModuleFamily(String module) {
@@ -2439,12 +2441,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripCancelRideFee(String amount) {
-    return 'রাইড বাতিল · $amount ফি';
+    return 'ট্রিপ বাতিল · $amount ফি';
   }
 
   @override
   String gigTripCancelFeeCharged(String min, String amount, String pay) {
-    return 'আপনি $min মিনিটের বেশি আগে গ্রহণ করেছেন এবং চালক আসছেন, তাই $pay-এ $amount বাতিলকরণ ফি চার্জ হবে।';
+    return 'আপনি $min মিনিটের বেশি আগে গ্রহণ করেছেন এবং ড্রাইভার আসছেন, তাই $pay-এ $amount বাতিলকরণ ফি চার্জ হবে।';
   }
 
   @override
@@ -2453,10 +2455,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigTripDone => 'আপনার যাত্রা শেষ';
+  String get gigTripDone => 'আপনার ট্রিপ শেষ';
 
   @override
-  String get gigTripRideWasCancelled => 'এই রাইড বাতিল করা হয়েছে';
+  String get gigTripRideWasCancelled => 'এই ট্রিপ বাতিল করা হয়েছে';
 
   @override
   String get gigTripOnTheWay => 'চলছে';
@@ -2472,16 +2474,16 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigTripHereIsYourTrip => 'এই আপনার যাত্রা';
+  String get gigTripHereIsYourTrip => 'এই আপনার ট্রিপ';
 
   @override
   String gigTripHiHereIsYourTrip(String name) {
-    return 'হাই $name, এই আপনার যাত্রা';
+    return 'হাই $name, এই আপনার ট্রিপ';
   }
 
   @override
   String gigTripUsualPriceLink(String amount) {
-    return 'অ্যাপে সাধারণ দাম প্রায় $amount। এই চালকের দাম বেশি। আপনি প্রত্যাখ্যান করে get.ride অ্যাপে বুক করতে পারেন।';
+    return 'অ্যাপে সাধারণ দাম প্রায় $amount। এই ড্রাইভারের দাম বেশি। আপনি প্রত্যাখ্যান করে get.ride অ্যাপে বুক করতে পারেন।';
   }
 
   @override
@@ -2496,25 +2498,26 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigTripYouDeclinedTrip =>
-      'আপনি এই যাত্রা প্রত্যাখ্যান করেছেন। কিছু বুক হয়নি।';
+      'আপনি এই ট্রিপ প্রত্যাখ্যান করেছেন। কিছু বুক হয়নি।';
 
   @override
-  String get gigTripDriverCancelledRequest => 'চালক এই অনুরোধ বাতিল করেছেন।';
+  String get gigTripDriverCancelledRequest =>
+      'ড্রাইভার এই অনুরোধ বাতিল করেছেন।';
 
   @override
-  String get gigTripSeeTrip => 'যাত্রা দেখুন';
+  String get gigTripSeeTrip => 'ট্রিপ দেখুন';
 
   @override
-  String get gigTripFollowLive => 'রাইড লাইভ দেখুন';
+  String get gigTripFollowLive => 'ট্রিপ লাইভ দেখুন';
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'যাত্রার আগে $amount পরিশোধের জন্য চালক আপনাকে একটি লিংক পাঠাবেন। অথবা নগদে দিন।';
+    return 'ট্রিপের আগে $amount পরিশোধের জন্য ড্রাইভার আপনাকে একটি লিংক পাঠাবেন। অথবা নগদে দিন।';
   }
 
   @override
   String get gigTripLinkShowsRide =>
-      'এই লিংক রাইড শেষ না হওয়া পর্যন্ত লাইভ দেখায়, তারপর রসিদ।';
+      'এই লিংক ট্রিপ শেষ না হওয়া পর্যন্ত লাইভ দেখায়, তারপর রসিদ।';
 
   @override
   String gigTripAcceptFare(String amount) {
@@ -2543,7 +2546,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLink(String amount) {
-    return '$amount পরিশোধের জন্য চালক আপনাকে একটি লিংক পাঠাবেন।';
+    return '$amount পরিশোধের জন্য ড্রাইভার আপনাকে একটি লিংক পাঠাবেন।';
   }
 
   @override
@@ -2551,24 +2554,24 @@ class AppLocalizationsBn extends AppLocalizations {
       'এই লিংক শেষ না হওয়া পর্যন্ত আপনার বুকিং দেখায়।';
 
   @override
-  String get gigTripHandOverRide => 'রাইড হস্তান্তর করুন';
+  String get gigTripHandOverRide => 'ট্রিপ হস্তান্তর করুন';
 
   @override
-  String get gigTripReassignRide => 'রাইড অন্যকে দিন';
+  String get gigTripReassignRide => 'ট্রিপ অন্যকে দিন';
 
   @override
   String get gigTripReassignIntro =>
-      'দাম, যাত্রা ও পেমেন্ট একই থাকবে। নতুন চালক আগে গ্রহণ করবেন, তারপর কিছু বদলানোর আগে যাত্রীকে নতুন চালক নিশ্চিত করতে হবে।';
+      'দাম, ট্রিপ ও পেমেন্ট একই থাকবে। নতুন ড্রাইভার আগে গ্রহণ করবেন, তারপর কিছু বদলানোর আগে যাত্রীকে নতুন ড্রাইভার নিশ্চিত করতে হবে।';
 
   @override
   String get gigTripWhy => 'কারণ';
 
   @override
-  String get gigTripNearbyDrivers => 'কাছের myGiG চালক';
+  String get gigTripNearbyDrivers => 'কাছের myGiG ড্রাইভার';
 
   @override
   String gigTripNoDriversNear(String km) {
-    return 'এখন $km কিমির মধ্যে কোনো myGiG চালক নেই। নিচে চালকের কোড লিখুন।';
+    return 'এখন $km কিমির মধ্যে কোনো myGiG ড্রাইভার নেই। নিচে ড্রাইভারের কোড লিখুন।';
   }
 
   @override
@@ -2577,14 +2580,14 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigTripEnterDriverCode => 'অথবা চালকের কোড লিখুন';
+  String get gigTripEnterDriverCode => 'অথবা ড্রাইভারের কোড লিখুন';
 
   @override
   String get gigTripCodeHint => 'My Ride কোড বা GET.me QR';
 
   @override
   String get gigTripNoPhoneConfirmHere =>
-      'এই যাত্রী ফোন নম্বর দেননি, তাই তিনি আপনার ফোনে নতুন চালক নিশ্চিত করবেন।';
+      'এই যাত্রী ফোন নম্বর দেননি, তাই তিনি আপনার ফোনে নতুন ড্রাইভার নিশ্চিত করবেন।';
 
   @override
   String gigTripAnswerWithin(String min, String outcome) {
@@ -2592,7 +2595,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigTripYouKeepRide => 'রাইড আপনার কাছেই থাকবে';
+  String get gigTripYouKeepRide => 'ট্রিপ আপনার কাছেই থাকবে';
 
   @override
   String get gigTripSameOrBigger =>
@@ -2604,7 +2607,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigTripSendToNewDriver => 'নতুন চালককে পাঠান';
+  String get gigTripSendToNewDriver => 'নতুন ড্রাইভারকে পাঠান';
 
   @override
   String get gigTripPassengerTextedLink =>
@@ -2619,15 +2622,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigTripHandedOver => 'হস্তান্তর হয়েছে';
 
   @override
-  String get gigTripRideStillYours => 'রাইড এখনো আপনার';
+  String get gigTripRideStillYours => 'ট্রিপ এখনো আপনার';
 
   @override
   String gigTripNoAnswerBy(String time, String outcome) {
-    return '$time-এর মধ্যে উত্তর নেই: $outcome। ততক্ষণ রাইড আপনার।';
+    return '$time-এর মধ্যে উত্তর নেই: $outcome। ততক্ষণ ট্রিপ আপনার।';
   }
 
   @override
-  String get gigTripRideStaysWithYou => 'রাইড আপনার কাছেই থাকবে';
+  String get gigTripRideStaysWithYou => 'ট্রিপ আপনার কাছেই থাকবে';
 
   @override
   String gigTripHasUntil(String name, String time) {
@@ -2664,7 +2667,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigTripNotRegistered => 'নিবন্ধিত নয় (ট্রিপ লিংক)';
 
   @override
-  String get gigTripTakeOverQ => 'এই রাইড নেবেন?';
+  String get gigTripTakeOverQ => 'এই ট্রিপ নেবেন?';
 
   @override
   String gigTripFromReason(String name, String reason) {
@@ -2687,10 +2690,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigTripPlanApplies =>
-      'আপনার অন্য যেকোনো রাইডের মতো এই রাইডেও এটি প্রযোজ্য।';
+      'আপনার অন্য যেকোনো ট্রিপের মতো এই ট্রিপেও এটি প্রযোজ্য।';
 
   @override
-  String get gigTripIAcceptAgreed => 'আমি সম্মত দামে এই রাইড গ্রহণ করছি';
+  String get gigTripIAcceptAgreed => 'আমি সম্মত দামে এই ট্রিপ গ্রহণ করছি';
 
   @override
   String gigTripIllPickUp(
@@ -2699,7 +2702,7 @@ class AppLocalizationsBn extends AppLocalizations {
     String when,
     String vehicle,
   ) {
-    return 'আমি আমার $vehicle-এ $pickup থেকে $passenger-কে তুলব$when। রাইড আমার হওয়ার আগে যাত্রী আমাকে নিশ্চিত করবেন।';
+    return 'আমি আমার $vehicle-এ $pickup থেকে $passenger-কে তুলব$when। ট্রিপ আমার হওয়ার আগে যাত্রী আমাকে নিশ্চিত করবেন।';
   }
 
   @override
@@ -2708,7 +2711,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigTripPaxConfirmedYou =>
-      'যাত্রী আপনাকে নিশ্চিত করেছেন। রাইডটি আপনার।';
+      'যাত্রী আপনাকে নিশ্চিত করেছেন। ট্রিপটি আপনার।';
 
   @override
   String get gigTripYouDeclined => 'আপনি প্রত্যাখ্যান করেছেন।';
@@ -2717,20 +2720,20 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigTripRequestEnded => 'এই অনুরোধ শেষ হয়েছে।';
 
   @override
-  String get gigTripOpenRide => 'রাইড খুলুন';
+  String get gigTripOpenRide => 'ট্রিপ খুলুন';
 
   @override
   String get gigTripOpenScheduled => 'নির্ধারিত myGiG খুলুন';
 
   @override
-  String get gigTripAcceptRide => 'রাইড গ্রহণ করুন';
+  String get gigTripAcceptRide => 'ট্রিপ গ্রহণ করুন';
 
   @override
-  String get gigTripDriverChanging => 'আপনার চালক পরিবর্তন হচ্ছে';
+  String get gigTripDriverChanging => 'আপনার ড্রাইভার পরিবর্তন হচ্ছে';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
-    return '$from আপনার রাইড নিতে পারছেন না: $reason। $to একই দামে এটি গ্রহণ করেছেন।';
+    return '$from আপনার ট্রিপ নিতে পারছেন না: $reason। $to একই দামে এটি গ্রহণ করেছেন।';
   }
 
   @override
@@ -2751,7 +2754,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripUnderstandDriver(String name) {
-    return 'আমি বুঝেছি আমার চালক এখন $name';
+    return 'আমি বুঝেছি আমার ড্রাইভার এখন $name';
   }
 
   @override
@@ -2769,12 +2772,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripKeepsYourRide(String name) {
-    return '$name আপনার রাইড রাখবেন';
+    return '$name আপনার ট্রিপ রাখবেন';
   }
 
   @override
   String gigTripConfirmAsDriver(String name) {
-    return '$name-কে আমার চালক হিসেবে নিশ্চিত করুন';
+    return '$name-কে আমার ড্রাইভার হিসেবে নিশ্চিত করুন';
   }
 
   @override
@@ -2790,25 +2793,25 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripDriverIsNow(String name) {
-    return 'আপনার চালক এখন $name।';
+    return 'আপনার ড্রাইভার এখন $name।';
   }
 
   @override
   String get gigTripRideCancelledNoCharge =>
-      'আপনার রাইড বিনা চার্জে বাতিল হয়েছে।';
+      'আপনার ট্রিপ বিনা চার্জে বাতিল হয়েছে।';
 
   @override
   String get gigTripDriverKeepsRide =>
-      'আপনার চালকই রাইডটি রাখছেন। কিছুই বদলায়নি।';
+      'আপনার ড্রাইভারই ট্রিপটি রাখছেন। কিছুই বদলায়নি।';
 
   @override
   String gigTripDriverChangingTo(String name) {
-    return 'আপনার চালক বদলে $name হচ্ছেন';
+    return 'আপনার ড্রাইভার বদলে $name হচ্ছেন';
   }
 
   @override
   String gigTripConfirmKeepOrCancel(String name) {
-    return 'নতুন চালক নিশ্চিত করুন, $name-কে রাখুন, বা ফ্রিতে বাতিল করুন।';
+    return 'নতুন ড্রাইভার নিশ্চিত করুন, $name-কে রাখুন, বা ফ্রিতে বাতিল করুন।';
   }
 
   @override
@@ -2843,7 +2846,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripInFavourites(String name) {
-    return '$name আপনার প্রিয় চালকদের তালিকায় আছেন। My Ride থেকে আবার বুক করুন।';
+    return '$name আপনার প্রিয় ড্রাইভারদের তালিকায় আছেন। My Ride থেকে আবার বুক করুন।';
   }
 
   @override
@@ -3039,7 +3042,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripShareWith(String name) {
-    return '$name-এর সাথে রাইডে আপনার ভাগ';
+    return '$name-এর সাথে ট্রিপে আপনার ভাগ';
   }
 
   @override
@@ -3057,11 +3060,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigTripNoBookingsHint =>
-      'আগে থেকে যাত্রী বুক করতে যাত্রার বিবরণে পরে, বা সময় ধরে ভাড়া বেছে নিন।';
+      'আগে থেকে যাত্রী বুক করতে ট্রিপের বিবরণে পরে, বা সময় ধরে ভাড়া বেছে নিন।';
 
   @override
   String get gigTripScheduledNote =>
-      'myGiG দিয়ে বুক করা পরের রাইড ও সময় ধরে ভাড়া। দৈনিক, সাপ্তাহিক বা মাসিক ভাড়ার প্রতিটি দিন এখান থেকে শুরু হয়।';
+      'myGiG দিয়ে বুক করা পরের ট্রিপ ও সময় ধরে ভাড়া। দৈনিক, সাপ্তাহিক বা মাসিক ভাড়ার প্রতিটি দিন এখান থেকে শুরু হয়।';
 
   @override
   String gigTripReceivedCashQ(String amount) {
@@ -3090,13 +3093,13 @@ class AppLocalizationsBn extends AppLocalizations {
       'যাত্রীকে জানানো হয়েছে। তাঁর দেওয়া টাকা ফেরত দেওয়া হবে।';
 
   @override
-  String get gigTripTagRide => 'রাইড';
+  String get gigTripTagRide => 'ট্রিপ';
 
   @override
   String get gigTripTagHourly => 'ঘণ্টাভিত্তিক';
 
   @override
-  String get gigTripOpenTodaysTrip => 'আজকের যাত্রা খুলুন';
+  String get gigTripOpenTodaysTrip => 'আজকের ট্রিপ খুলুন';
 
   @override
   String gigTripStartDay(String day) {
@@ -3133,11 +3136,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripPastFreeCancel(String amount) {
-    return 'ফ্রি বাতিলের সময় পেরিয়ে গেছে, তাই চালকের জন্য আপনার GET.wallet-এ $amount বাতিলকরণ ফি চার্জ হবে।';
+    return 'ফ্রি বাতিলের সময় পেরিয়ে গেছে, তাই ড্রাইভারের জন্য আপনার GET.wallet-এ $amount বাতিলকরণ ফি চার্জ হবে।';
   }
 
   @override
-  String get gigTripFollowRide => 'রাইড দেখুন';
+  String get gigTripFollowRide => 'ট্রিপ দেখুন';
 
   @override
   String gigTripPayAmount(String amount) {
@@ -3150,7 +3153,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigTripClockStarts => 'আপনি যাত্রা শুরু করলে সময় গণনা শুরু হবে।';
+  String get gigTripClockStarts => 'আপনি ট্রিপ শুরু করলে সময় গণনা শুরু হবে।';
 
   @override
   String gigTripTimeUsed(String used, String hours) {
@@ -3195,7 +3198,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripEndsNoFee(String reason) {
-    return 'রাইড বিনা ফি-তে শেষ হবে: $reason, তাই পরে কিছু চার্জ করা যাবে না।';
+    return 'ট্রিপ বিনা ফি-তে শেষ হবে: $reason, তাই পরে কিছু চার্জ করা যাবে না।';
   }
 
   @override
@@ -3211,10 +3214,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigTripKeepWaiting => 'অপেক্ষা চালিয়ে যান';
 
   @override
-  String get gigTripEndRide => 'রাইড শেষ করুন';
+  String get gigTripEndRide => 'ট্রিপ শেষ করুন';
 
   @override
-  String get gigTripRideEndedNoShow => 'রাইড শেষ: যাত্রী আসেননি';
+  String get gigTripRideEndedNoShow => 'ট্রিপ শেষ: যাত্রী আসেননি';
 
   @override
   String gigTripNoShowCharged(String amount) {
@@ -3232,7 +3235,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigTripChangeDestination => 'গন্তব্য পরিবর্তন করুন';
 
   @override
-  String get gigTripWaitingFree => 'এই রাইডে অপেক্ষা ফ্রি।';
+  String get gigTripWaitingFree => 'এই ট্রিপে অপেক্ষা ফ্রি।';
 
   @override
   String get gigTripNoShowButton => 'যাত্রী আসেননি';
@@ -3281,7 +3284,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigTripNumberBlockedBody =>
-      'এই নম্বর থেকে আর myGiG রাইড নয়। যেকোনো সময় myGiG সেটিংসে আনব্লক করুন।';
+      'এই নম্বর থেকে আর myGiG ট্রিপ নয়। যেকোনো সময় myGiG সেটিংসে আনব্লক করুন।';
 
   @override
   String gigTripYourFee(String fee) {
@@ -3299,7 +3302,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'Family হোস্টের GET.wallet থেকে পরিশোধিত';
 
   @override
-  String get gigTripFamilyPays => 'এই যাত্রার টাকা Family দেবে';
+  String get gigTripFamilyPays => 'এই ট্রিপের টাকা Family দেবে';
 
   @override
   String get gigTripFamilyNothing => 'Family · নেওয়ার কিছু নেই';
@@ -3341,7 +3344,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripPaxPaysBefore(String amount) {
-    return 'যাত্রা শুরুর আগে যাত্রী লিংকে $amount দেবেন';
+    return 'ট্রিপ শুরুর আগে যাত্রী লিংকে $amount দেবেন';
   }
 
   @override
@@ -3354,7 +3357,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get gigTripTripNotStarted => 'যাত্রা শুরু হয়নি';
+  String get gigTripTripNotStarted => 'ট্রিপ শুরু হয়নি';
 
   @override
   String get gigTripPaxDidntAcceptNew =>
@@ -3396,7 +3399,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gigTripTheyOpenLink =>
-      'তাঁরা লিংক খুলে যাত্রা দেখবেন এবং ভাড়া গ্রহণ করবেন।';
+      'তাঁরা লিংক খুলে ট্রিপ দেখবেন এবং ভাড়া গ্রহণ করবেন।';
 
   @override
   String get gigTripPickup => 'পিকআপ';
@@ -3435,7 +3438,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String gigTripUsualPriceHere(String amount) {
-    return 'অ্যাপে সাধারণ দাম প্রায় $amount। এই চালকের দাম বেশি। আপনি প্রত্যাখ্যান করে অ্যাপে বুক করতে পারেন।';
+    return 'অ্যাপে সাধারণ দাম প্রায় $amount। এই ড্রাইভারের দাম বেশি। আপনি প্রত্যাখ্যান করে অ্যাপে বুক করতে পারেন।';
   }
 
   @override
@@ -3450,7 +3453,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gigTripAgreeBook => 'আমি রাজি, বুক করুন';
 
   @override
-  String get gigTripAgreeStart => 'আমি রাজি, যাত্রা শুরু করুন';
+  String get gigTripAgreeStart => 'আমি রাজি, ট্রিপ শুরু করুন';
 
   @override
   String get gigTripNotNow => 'এখন নয়';
@@ -3762,7 +3765,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'কোনো পার্টনারের ডকুমেন্ট আপলোড বাকি নেই।';
 
   @override
-  String get apprPuPartnersHeader => 'প্রোভাইডার · পার্টনার · চালক';
+  String get apprPuPartnersHeader => 'প্রোভাইডার · পার্টনার · ড্রাইভার';
 
   @override
   String get apprPuUsersHeader => 'ইউজার';
@@ -4386,7 +4389,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get apprEnableCourier => 'কুরিয়ার চালু করুন';
 
   @override
-  String get apprDriverNo => 'চালক নং';
+  String get apprDriverNo => 'ড্রাইভার নং';
 
   @override
   String get apprMobile => 'মোবাইল';
@@ -4494,7 +4497,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get apprAllTime => 'সব সময়';
 
   @override
-  String get apprDriverStatistics => 'চালকের পরিসংখ্যান';
+  String get apprDriverStatistics => 'ড্রাইভারের পরিসংখ্যান';
 
   @override
   String apprCouldNotLoadStats(String error) {
@@ -4526,7 +4529,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get apprStatTotalKm => 'মোট কাজের কিমি';
 
   @override
-  String get apprStatCancelledByDriver => 'চালক বাতিল করেছেন';
+  String get apprStatCancelledByDriver => 'ড্রাইভার বাতিল করেছেন';
 
   @override
   String get apprStatCancelledByUser => 'ইউজার বাতিল করেছেন';
@@ -4596,14 +4599,14 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার পরিসরে এই ব্যক্তির কোনো ডকুমেন্ট নথিভুক্ত নেই।';
 
   @override
-  String get apprDriverDocumentsHeader => 'চালকের ডকুমেন্ট';
+  String get apprDriverDocumentsHeader => 'ড্রাইভারের ডকুমেন্ট';
 
   @override
   String get apprVehicleDocumentsHeader => 'গাড়ির ডকুমেন্ট';
 
   @override
   String get apprDocsTabFootnote =>
-      'অনুমোদন / প্রত্যাখ্যান ডকুমেন্ট পর্যালোচনা করে; আবার স্ক্যান সংরক্ষিত ছবি আবার পড়ে এবং ডকুমেন্ট না বদলে যা পড়েছে তা দেখায়; আপলোড চালকের পক্ষে নতুন ছবি অপেক্ষমাণ প্রতিস্থাপন হিসেবে যোগ করে, এবং সেটি অনুমোদিত না হওয়া পর্যন্ত আগের অনুমোদিত ছবি চালু থাকে। প্রতিটি কাজ কোনো পরিবর্তনের আগে সার্ভারে আপনার অনুমতির পরিসর ও অনুমতি আবার যাচাই করে।';
+      'অনুমোদন / প্রত্যাখ্যান ডকুমেন্ট পর্যালোচনা করে; আবার স্ক্যান সংরক্ষিত ছবি আবার পড়ে এবং ডকুমেন্ট না বদলে যা পড়েছে তা দেখায়; আপলোড ড্রাইভারের পক্ষে নতুন ছবি অপেক্ষমাণ প্রতিস্থাপন হিসেবে যোগ করে, এবং সেটি অনুমোদিত না হওয়া পর্যন্ত আগের অনুমোদিত ছবি চালু থাকে। প্রতিটি কাজ কোনো পরিবর্তনের আগে সার্ভারে আপনার অনুমতির পরিসর ও অনুমতি আবার যাচাই করে।';
 
   @override
   String get apprCantAddDocs =>
@@ -5010,7 +5013,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get apprNoDriversAssigned => 'কোনো চালক নির্ধারিত নেই।';
+  String get apprNoDriversAssigned => 'কোনো ড্রাইভার নির্ধারিত নেই।';
 
   @override
   String get apprNoDocumentsOnFile => 'কোনো ডকুমেন্ট নথিভুক্ত নেই।';
@@ -5019,7 +5022,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get apprEditVehicle => 'গাড়ি সম্পাদনা করুন';
 
   @override
-  String get apprAssignDriver => 'চালক নির্ধারণ করুন';
+  String get apprAssignDriver => 'ড্রাইভার নির্ধারণ করুন';
 
   @override
   String apprRevokeNameAccess(String name) {
@@ -5071,25 +5074,25 @@ class AppLocalizationsBn extends AppLocalizations {
   String get apprNoOneToAssign => 'আপনার টিমে নির্ধারণ করার মতো এখনো কেউ নেই।';
 
   @override
-  String get apprAssignADriver => 'একজন চালক নির্ধারণ করুন';
+  String get apprAssignADriver => 'একজন ড্রাইভার নির্ধারণ করুন';
 
   @override
   String get apprDriverRequestSent =>
       'অনুরোধ পাঠানো হয়েছে — গাড়ির মালিককে জানানো হয়েছে এবং তাঁকে এটি অনুমোদন করতে হবে।';
 
   @override
-  String get apprDriverAssigned => 'চালক নির্ধারিত হয়েছে।';
+  String get apprDriverAssigned => 'ড্রাইভার নির্ধারিত হয়েছে।';
 
   @override
   String get apprCantManageDrivers =>
-      'আপনি এই গাড়ির চালকদের পরিচালনা করতে পারবেন না।';
+      'আপনি এই গাড়ির ড্রাইভারদের পরিচালনা করতে পারবেন না।';
 
   @override
   String get apprPersonNotInTeam => 'ওই ব্যক্তি আপনার টিমে নেই।';
 
   @override
   String get apprCouldNotAssignDriver =>
-      'চালক নির্ধারণ করা যায়নি। আবার চেষ্টা করুন।';
+      'ড্রাইভার নির্ধারণ করা যায়নি। আবার চেষ্টা করুন।';
 
   @override
   String get apprVehicleUpdated => 'গাড়ি আপডেট হয়েছে।';
@@ -6971,7 +6974,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get dispScheduledHelp =>
-      'অ্যাপের শিডিউল করা রাইডের মতো: নির্ধারিত ড্রাইভারকে এখনই নিশ্চিত করতে বলা হয় এবং পিকআপের আগে মনে করিয়ে দেওয়া হয়; ব্রডকাস্ট উপরে বাছাই করা সময়ে যায়।';
+      'অ্যাপের নির্ধারিত ট্রিপের মতো: নির্ধারিত ড্রাইভারকে এখনই নিশ্চিত করতে বলা হয় এবং পিকআপের আগে মনে করিয়ে দেওয়া হয়; ব্রডকাস্ট উপরে বাছাই করা সময়ে যায়।';
 
   @override
   String get dispWhereTo => 'কোথায় যাবেন?';
@@ -6998,7 +7001,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String dispFoundAccount(String name) {
-    return 'একটি GET.ride অ্যাকাউন্ট পাওয়া গেছে: $name। রাইডটি তাদের অ্যাকাউন্টে বুক হয়, তাই এটি লাইভ ট্র্যাকিংসহ তাদের অ্যাপে দেখায়।';
+    return 'একটি GET.ride অ্যাকাউন্ট পাওয়া গেছে: $name। ট্রিপটি তাদের অ্যাকাউন্টে বুক হয়, তাই এটি লাইভ ট্র্যাকিংসহ তাদের অ্যাপে দেখায়।';
   }
 
   @override
@@ -7006,7 +7009,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get dispNoAccount =>
-      'এই নম্বরে কোনো GET.ride অ্যাকাউন্ট নেই। রাইডটি অতিথি হিসেবে বুক হয়; তারা SMS-এ ড্রাইভারের তথ্য ও ট্র্যাকিং লিংক পাবেন।';
+      'এই নম্বরে কোনো GET.ride অ্যাকাউন্ট নেই। ট্রিপটি অতিথি হিসেবে বুক হয়; তারা SMS-এ ড্রাইভারের তথ্য ও ট্র্যাকিং লিংক পাবেন।';
 
   @override
   String get dispService => 'সার্ভিস';
@@ -8453,7 +8456,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'আপনার কোম্পানি তার লোকদের বুক করা ট্রিপের খরচ দেয়: শহরের রাইড, শিডিউল করা রাইড, Freight ও Courier। যথারীতি বুক করুন এবং পেমেন্ট হিসেবে \"Business: (আপনার কোম্পানি)\" বাছুন।';
+      'আপনার কোম্পানি তার লোকদের বুক করা ট্রিপের খরচ দেয়: শহরের ট্রিপ, নির্ধারিত ট্রিপ, মালামাল পরিবহন ও কুরিয়ার। যথারীতি বুক করুন এবং পেমেন্ট হিসেবে \"Business: (আপনার কোম্পানি)\" বাছুন।';
 
   @override
   String bizInvitedAs(String role) {
@@ -8626,7 +8629,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get bizCap => 'সর্বোচ্চ সীমা';
 
   @override
-  String get bizRuleFreight => 'বুকাররা Freight ও Courier বুক করতে পারবেন';
+  String get bizRuleFreight =>
+      'বুকাররা মালামাল পরিবহন ও কুরিয়ার বুক করতে পারবেন';
 
   @override
   String get bizSaveRules => 'নিয়ম সেভ করুন';
@@ -8920,7 +8924,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String myQrCantTakeRides(String name) {
-    return '$name এখন রাইড নিতে পারবেন না।';
+    return '$name এখন ট্রিপ নিতে পারবেন না।';
   }
 
   @override
@@ -9374,7 +9378,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reviewNotEnough =>
-      'ডেমো GET.wallet-এ যথেষ্ট টাকা নেই। আগে Wallet-এ টপ আপ করুন।';
+      'ডেমো GET.wallet-এ যথেষ্ট টাকা নেই। আগে ওয়ালেটে টপ আপ করুন।';
 
   @override
   String get reviewQuickTrip => 'দ্রুত ডেমো ট্রিপ';
@@ -9400,7 +9404,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reviewNotEnoughCash =>
-      'ডেমো GET.wallet-এ যথেষ্ট টাকা নেই। Wallet-এ টপ আপ করুন, বা নগদে পরিশোধ করুন।';
+      'ডেমো GET.wallet-এ যথেষ্ট টাকা নেই। ওয়ালেটে টপ আপ করুন, বা নগদে পরিশোধ করুন।';
 
   @override
   String get reviewCash => 'নগদ';
@@ -10785,7 +10789,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvHomeModeTaxiDesc => 'প্রচলিত ট্যাক্সি সেবা';
 
   @override
-  String get drvHomeModeEhailingDesc => 'চাহিবামাত্র রাইডের অনুরোধ';
+  String get drvHomeModeEhailingDesc => 'চাহিবামাত্র ট্রিপের অনুরোধ';
 
   @override
   String get drvHomeSelectServiceMode => 'আপনার সেবার মোড বেছে নিন';
@@ -10904,7 +10908,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get drvHomeAnotherDriverGotRide =>
-      'অন্য একজন ড্রাইভার এই রাইডটি পেয়েছেন।';
+      'অন্য একজন ড্রাইভার এই ট্রিপটি পেয়েছেন।';
 
   @override
   String get drvHomeRiderRaisedFare =>
@@ -11086,7 +11090,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get drvHomeRideRequest => 'রাইডের অনুরোধ';
+  String get drvHomeRideRequest => 'ট্রিপের অনুরোধ';
 
   @override
   String get drvHomeZoomIn => 'জুম ইন';
@@ -11426,7 +11430,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvHomeOfferMeOff => 'শুধু যাত্রীর দামে অনুরোধ নিন';
 
   @override
-  String get drvHomeGoOnlineToReceive => 'রাইডের অনুরোধ পেতে অনলাইনে যান';
+  String get drvHomeGoOnlineToReceive => 'ট্রিপের অনুরোধ পেতে অনলাইনে যান';
 
   @override
   String get drvHomeMenu => 'মেনু';
@@ -11449,7 +11453,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get drvHomeScheduledRides => 'নির্ধারিত রাইড';
+  String get drvHomeScheduledRides => 'নির্ধারিত ট্রিপ';
 
   @override
   String get drvHomeWaitingForRequests => 'অনুরোধের অপেক্ষায়…';
@@ -11459,7 +11463,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'নতুন অনুরোধ সঙ্গে সঙ্গে এখানে দেখা যাবে।';
 
   @override
-  String get drvHomeRide => 'রাইড';
+  String get drvHomeRide => 'ট্রিপ';
 
   @override
   String get drvHomePlusMemberFullFare =>
@@ -11573,14 +11577,14 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get drvTripNoRidesTogether => 'এখনো একসাথে কোনো রাইড নেই';
+  String get drvTripNoRidesTogether => 'এখনো একসাথে কোনো ট্রিপ নেই';
 
   @override
-  String get drvTripOneRideTogether => 'একসাথে ১টি রাইড';
+  String get drvTripOneRideTogether => 'একসাথে ১টি ট্রিপ';
 
   @override
   String drvTripRidesTogether(String count) {
-    return 'একসাথে $countটি রাইড';
+    return 'একসাথে $countটি ট্রিপ';
   }
 
   @override
@@ -11700,7 +11704,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get drvTripExtrasTitle => 'যেসব রাইড এক্সট্রা আমি নিই';
+  String get drvTripExtrasTitle => 'যেসব ট্রিপ এক্সট্রা আমি নিই';
 
   @override
   String get drvTripExtrasAll => 'সবগুলো';
@@ -11731,15 +11735,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get drvTripExtrasOnlyAccept =>
-      'এগুলো নিতে পারলে তবেই গ্রহণ করুন। এমন রাইড চান না? বন্ধ করে দিন, আর দেখা যাবে না।';
+      'এগুলো নিতে পারলে তবেই গ্রহণ করুন। এমন ট্রিপ চান না? বন্ধ করে দিন, আর দেখা যাবে না।';
 
   @override
   String get drvTripExtrasOnlyOffer =>
-      'এগুলো নিতে পারলে তবেই অফার দিন। এমন রাইড চান না? বন্ধ করে দিন, আর দেখা যাবে না।';
+      'এগুলো নিতে পারলে তবেই অফার দিন। এমন ট্রিপ চান না? বন্ধ করে দিন, আর দেখা যাবে না।';
 
   @override
   String drvTripExtrasStop(String extra) {
-    return '$extra রাইড আর দেখাবেন না';
+    return '$extra ট্রিপ আর দেখাবেন না';
   }
 
   @override
@@ -11755,7 +11759,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get drvTripCodRefuseBody =>
-      'ট্রিপটি রিটার্ন রেটে প্রেরকের কাছে ফেরত যাত্রায় পরিণত হবে, এবং প্রেরককে জানানো হবে। ততক্ষণ পার্সেলটি নিরাপদে রাখুন।';
+      'ট্রিপটি রিটার্ন রেটে প্রেরকের কাছে ফেরত ট্রিপে পরিণত হবে, এবং প্রেরককে জানানো হবে। ততক্ষণ পার্সেলটি নিরাপদে রাখুন।';
 
   @override
   String get drvTripBack => 'ফিরে যান';
@@ -11782,7 +11786,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get drvTripCodRefusedBody =>
-      'ট্রিপটি রিটার্ন রেটে প্রেরকের কাছে ফেরত যাত্রায় পরিণত হবে; প্রেরককে জানানো হবে। ততক্ষণ পার্সেলটি নিরাপদে রাখুন।';
+      'ট্রিপটি রিটার্ন রেটে প্রেরকের কাছে ফেরত ট্রিপে পরিণত হবে; প্রেরককে জানানো হবে। ততক্ষণ পার্সেলটি নিরাপদে রাখুন।';
 
   @override
   String drvTripCodHaveCash(String amount) {
@@ -11865,7 +11869,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get drvTripReturnPendingProblem =>
-      'ড্রপ-অফ থেকে ফেরার যাত্রা শুরু করুন; ট্রিপ পিকআপে ফিরে শেষ হবে।';
+      'ড্রপ-অফ থেকে ফেরার ট্রিপ শুরু করুন; ট্রিপ পিকআপে ফিরে শেষ হবে।';
 
   @override
   String get drvTripHandover => 'ট্রিপ হস্তান্তর করুন';
@@ -12051,7 +12055,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvTripStart => 'শুরু';
 
   @override
-  String get drvTripScheduledTitle => 'নির্ধারিত রাইড';
+  String get drvTripScheduledTitle => 'নির্ধারিত ট্রিপ';
 
   @override
   String get drvTripUpcoming => 'আসন্ন';
@@ -12105,11 +12109,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String drvTripRideBooked(String time) {
-    return '$time-এর জন্য রাইড বুক হয়েছে। যাত্রীকে জানানো হয়েছে।';
+    return '$time-এর জন্য ট্রিপ বুক হয়েছে। যাত্রীকে জানানো হয়েছে।';
   }
 
   @override
-  String get drvTripBookThisRide => 'এই রাইড বুক করুন';
+  String get drvTripBookThisRide => 'এই ট্রিপ বুক করুন';
 
   @override
   String get drvTripInterested => 'আগ্রহী';
@@ -12128,7 +12132,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvTripRequestsForYou => 'আপনার জন্য অনুরোধ';
 
   @override
-  String get drvTripNoScheduled => 'এখনো কোনো নির্ধারিত রাইড নেই';
+  String get drvTripNoScheduled => 'এখনো কোনো নির্ধারিত ট্রিপ নেই';
 
   @override
   String drvTripNoScheduledAdvance(String minutes) {
@@ -12137,10 +12141,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get drvTripNoScheduledInterest =>
-      'আসন্ন-এ যেসব বুকিং চান চিহ্নিত করুন, জানানো হলে একটি গ্রহণ করুন। অন্য ড্রাইভার ও যাত্রীরাও এখানে আপনাকে রাইড পাঠাতে পারেন।';
+      'আসন্ন-এ যেসব বুকিং চান চিহ্নিত করুন, জানানো হলে একটি গ্রহণ করুন। অন্য ড্রাইভার ও যাত্রীরাও এখানে আপনাকে ট্রিপ পাঠাতে পারেন।';
 
   @override
-  String get drvTripYourScheduled => 'আপনার নির্ধারিত রাইড';
+  String get drvTripYourScheduled => 'আপনার নির্ধারিত ট্রিপ';
 
   @override
   String drvTripAnswerBy(String time) {
@@ -12151,31 +12155,31 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvTripDeclined => 'প্রত্যাখ্যাত।';
 
   @override
-  String get drvTripHandOverRide => 'এই রাইড হস্তান্তর করুন';
+  String get drvTripHandOverRide => 'এই ট্রিপ হস্তান্তর করুন';
 
   @override
   String get drvTripHandOverRideBody =>
-      'অন্য ড্রাইভারের My Ride কোড লিখুন বা তার GET.me QR স্ক্যান করুন। তিনি গ্রহণ না করা পর্যন্ত রাইডটি আপনার থাকবে; গ্রহণ করলে যাত্রীকে জানানো হবে।';
+      'অন্য ড্রাইভারের My Ride কোড লিখুন বা তার GET.me QR স্ক্যান করুন। তিনি গ্রহণ না করা পর্যন্ত ট্রিপটি আপনার থাকবে; গ্রহণ করলে যাত্রীকে জানানো হবে।';
 
   @override
   String get drvTripSend => 'পাঠান';
 
   @override
   String get drvTripHandOverSent =>
-      'পাঠানো হয়েছে। তিনি গ্রহণ না করা পর্যন্ত রাইডটি আপনার।';
+      'পাঠানো হয়েছে। তিনি গ্রহণ না করা পর্যন্ত ট্রিপটি আপনার।';
 
   @override
   String get drvTripCantMakeItTitle => 'আসতে পারবেন না?';
 
   @override
   String get drvTripCantMakeItBody =>
-      'রাইডটি অন্য ড্রাইভারদের কাছে ফিরে যাবে এবং যাত্রীকে জানানো হবে যে আমরা অন্য ড্রাইভার খুঁজছি।';
+      'ট্রিপটি অন্য ড্রাইভারদের কাছে ফিরে যাবে এবং যাত্রীকে জানানো হবে যে আমরা অন্য ড্রাইভার খুঁজছি।';
 
   @override
-  String get drvTripKeepRide => 'রাইড রাখুন';
+  String get drvTripKeepRide => 'ট্রিপ রাখুন';
 
   @override
-  String get drvTripGiveUpRide => 'রাইড ছেড়ে দিন';
+  String get drvTripGiveUpRide => 'ট্রিপ ছেড়ে দিন';
 
   @override
   String get drvTripOpenTrip => 'ট্রিপ খুলুন';
@@ -12193,7 +12197,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvTripCantMakeIt => 'আসতে পারব না';
 
   @override
-  String get drvTripRide => 'রাইড';
+  String get drvTripRide => 'ট্রিপ';
 
   @override
   String get drvTripPassedOn => ' (হস্তান্তরিত)';
@@ -12213,7 +12217,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvTripDestinationLower => 'গন্তব্য';
 
   @override
-  String get drvTripScheduledRide => 'নির্ধারিত রাইড';
+  String get drvTripScheduledRide => 'নির্ধারিত ট্রিপ';
 
   @override
   String drvTripPlusMore(String count) {
@@ -12232,7 +12236,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get drvTripRideCancelled => 'রাইড বাতিল হয়েছে';
+  String get drvTripRideCancelled => 'ট্রিপ বাতিল হয়েছে';
 
   @override
   String get drvTripPhotoParcelPickup => 'আগে পিকআপে পার্সেলের ছবি তুলুন।';
@@ -12253,7 +12257,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get drvTripCantCancelNow =>
-      'এই রাইড এখন বাতিল করা যাবে না: যাত্রী গাড়িতে উঠেছেন বা রাইড শেষ হয়েছে।';
+      'এই ট্রিপ এখন বাতিল করা যাবে না: যাত্রী গাড়িতে উঠেছেন বা ট্রিপ শেষ হয়েছে।';
 
   @override
   String drvTripCollectMoreTrip(String amount) {
@@ -12266,7 +12270,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get drvTripEndEarlyTitle => 'রাইড আগেই শেষ করবেন?';
+  String get drvTripEndEarlyTitle => 'ট্রিপ আগেই শেষ করবেন?';
 
   @override
   String get drvTripNotAtDropoff => 'আপনি এখনো ড্রপ-অফে পৌঁছাননি।';
@@ -12290,7 +12294,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvTripKeepDrivingBtn => 'চালাতে থাকুন';
 
   @override
-  String get drvTripEndRideHere => 'এখানেই রাইড শেষ করুন';
+  String get drvTripEndRideHere => 'এখানেই ট্রিপ শেষ করুন';
 
   @override
   String get drvTripFinishToLeave => 'এই স্ক্রিন ছাড়তে ট্রিপ শেষ করুন।';
@@ -12382,7 +12386,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvTripNavigate => 'নেভিগেট করুন';
 
   @override
-  String get drvTripCancelRide => 'রাইড বাতিল করুন';
+  String get drvTripCancelRide => 'ট্রিপ বাতিল করুন';
 
   @override
   String get drvTripViewReceipt => 'রসিদ দেখুন';
@@ -12488,7 +12492,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get drvTripConfirmCash => 'নগদ প্রাপ্তি নিশ্চিত করুন';
 
   @override
-  String get drvTripCancelThisRide => 'এই রাইড বাতিল করবেন?';
+  String get drvTripCancelThisRide => 'এই ট্রিপ বাতিল করবেন?';
 
   @override
   String get drvTripCancelBody =>
@@ -13155,7 +13159,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'এই গাড়ির জন্য কোনো ডেলিভারি সেবা নেই।';
 
   @override
-  String get drvVehNoRideServices => 'এই গাড়ির জন্য কোনো রাইড সেবা নেই।';
+  String get drvVehNoRideServices => 'এই গাড়ির জন্য কোনো ট্রিপ সেবা নেই।';
 
   @override
   String drvVehPremiumCanTake(String service) {
@@ -14284,7 +14288,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeGroupSizeSubtitle =>
-      'চলুন আপনার জন্য মানানসই একটি রাইড খুঁজি। ';
+      'চলুন আপনার জন্য মানানসই একটি ট্রিপ খুঁজি। ';
 
   @override
   String get homeSeeGuidelines => 'নির্দেশিকা দেখুন';
@@ -14309,7 +14313,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeGroupGuidelinesIntro =>
-      'এমন রাইড বেছে নিন যাতে আপনার দলের সবাই ধরে — নিরাপদে ও আরামে।';
+      'এমন ট্রিপ বেছে নিন যাতে আপনার দলের সবাই ধরে — নিরাপদে ও আরামে।';
 
   @override
   String get homeGroupGuidelineCount =>
@@ -14378,7 +14382,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeSetPickupHere => 'এখানে পিকআপ সেট করুন';
 
   @override
-  String get homeSharedWithFamily => 'পরিবারের সাথে শেয়ার করা';
+  String get homeSharedWithFamily => 'ফ্যামিলির সাথে শেয়ার করা';
 
   @override
   String get homeCar => 'গাড়ি';
@@ -14392,14 +14396,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeDroppedOff => 'নামিয়ে দেওয়া হয়েছে';
 
   @override
-  String get homeDropOffAbout => 'আনুমানিক নামার সময়';
+  String get homeDropOffAbout => 'আনুমানিক ড্রপ-অফের সময়';
 
   @override
   String get homeCall => 'কল করুন';
 
   @override
   String homeFamilySharedNote(String name) {
-    return '$name দেখতে পান যে এটি পরিবারের সাথে শেয়ার করা আছে এবং যেকোনো সময় শেয়ার করা বন্ধ করতে পারেন।';
+    return '$name দেখতে পান যে এটি ফ্যামিলির সাথে শেয়ার করা আছে এবং যেকোনো সময় শেয়ার করা বন্ধ করতে পারেন।';
   }
 
   @override
@@ -14512,7 +14516,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeScheduledNotAvailableNow =>
-      'নির্ধারিত রাইড এখন পাওয়া যাচ্ছে না।';
+      'নির্ধারিত ট্রিপ এখন পাওয়া যাচ্ছে না।';
 
   @override
   String get homeNow => 'এখন';
@@ -14566,7 +14570,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'সেবা পাওয়া যাচ্ছে না। এই ডিভাইস থেকে অনুরোধ করার অনুমতি নেই।';
 
   @override
-  String get homeScheduledNotAvailable => 'নির্ধারিত রাইড পাওয়া যাচ্ছে না।';
+  String get homeScheduledNotAvailable => 'নির্ধারিত ট্রিপ পাওয়া যাচ্ছে না।';
 
   @override
   String homeServiceNotAvailableHere(String service) {
@@ -14582,7 +14586,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeRideScheduled => 'রাইড নির্ধারিত হয়েছে';
+  String get homeRideScheduled => 'ট্রিপ নির্ধারিত হয়েছে';
 
   @override
   String homeScheduledMessage(String when) {
@@ -14603,14 +14607,14 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeRideInProgress => 'রাইড চলছে';
+  String get homeRideInProgress => 'ট্রিপ চলছে';
 
   @override
   String get homeRideInProgressMessage =>
-      'আপনার একটি রাইড ইতিমধ্যে চলছে। আরেকটি বুক করার আগে সেটি শেষ বা বাতিল করুন।';
+      'আপনার একটি ট্রিপ ইতিমধ্যে চলছে। আরেকটি বুক করার আগে সেটি শেষ বা বাতিল করুন।';
 
   @override
-  String get homeViewRide => 'রাইড দেখুন';
+  String get homeViewRide => 'ট্রিপ দেখুন';
 
   @override
   String get homeHourly => 'ঘণ্টা হিসেবে';
@@ -14630,7 +14634,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeWhereToOptional => 'কোথায় যাবেন? (ঐচ্ছিক)';
 
   @override
-  String get homeHireBooked => 'হায়ার বুক হয়েছে';
+  String get homeHireBooked => 'ভাড়া বুক হয়েছে';
 
   @override
   String homeHireScheduledMessage(String when, String hire) {
@@ -14692,7 +14696,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homeFindDriver => 'ড্রাইভার খুঁজুন';
 
   @override
-  String get homeChooseYourRide => 'আপনার রাইড বেছে নিন';
+  String get homeChooseYourRide => 'আপনার ট্রিপ বেছে নিন';
 
   @override
   String homeFromTo(String from, String to) {
@@ -14953,7 +14957,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'প্রস্তাবিত ভাড়া · নিজের ভাড়া দিতে ট্যাপ করুন';
 
   @override
-  String get confirmOfferYourFare => 'আপনার ভাড়া প্রস্তাব করুন';
+  String get confirmOfferYourFare => 'আপনার ভাড়া অফার করুন';
 
   @override
   String get confirmDriversSeeFare =>
@@ -15064,7 +15068,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get confirmPromoCode => 'প্রোমো কোড';
 
   @override
-  String get confirmPromoScheduled => 'আপনার নির্ধারিত রাইডের প্রোমো';
+  String get confirmPromoScheduled => 'আপনার নির্ধারিত ট্রিপের প্রোমো';
 
   @override
   String get confirmPromoHelp => 'GET.ride ক্যাম্পেইন বা বন্ধুর আমন্ত্রণ থেকে';
@@ -15196,7 +15200,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'পরিবারের হোস্ট';
+  String get confirmFamilyHost => 'Family হোস্ট';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15204,7 +15208,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get confirmWithinFamilyLimit => 'আপনার পারিবারিক সীমার মধ্যে';
+  String get confirmWithinFamilyLimit => 'আপনার Family সীমার মধ্যে';
 
   @override
   String get confirmProcessingPayment => 'পেমেন্ট প্রক্রিয়া করা হচ্ছে…';
@@ -15281,11 +15285,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trackLocShareOffThisRide =>
-      'এই রাইডে আপনার ড্রাইভার আর আপনার অবস্থান দেখতে পারবেন না।';
+      'এই ট্রিপে আপনার ড্রাইভার আর আপনার অবস্থান দেখতে পারবেন না।';
 
   @override
   String get trackLocShareOffAllRides =>
-      'কোনো রাইডেই ড্রাইভাররা আর আপনার অবস্থান দেখতে পারবেন না। এখানে বা সেটিংসে আবার চালু করুন।';
+      'কোনো ট্রিপেই ড্রাইভাররা আর আপনার অবস্থান দেখতে পারবেন না। এখানে বা সেটিংসে আবার চালু করুন।';
 
   @override
   String get trackLocSharedSemantics =>
@@ -15300,7 +15304,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trackLocShareSheetBody =>
-      'রাইড শুরু না হওয়া পর্যন্ত, GET.ride খোলা থাকলে, আপনি কোথায় অপেক্ষা করছেন তা আপনার ড্রাইভার দেখতে পারেন।';
+      'ট্রিপ শুরু না হওয়া পর্যন্ত, GET.ride খোলা থাকলে, আপনি কোথায় অপেক্ষা করছেন তা আপনার ড্রাইভার দেখতে পারেন।';
 
   @override
   String get trackLearnMore => 'আরও জানুন';
@@ -15319,20 +15323,20 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trackLocOffScopeTitle =>
-      'শুধু এই রাইডের জন্য অবস্থান শেয়ার বন্ধ করবেন?';
+      'শুধু এই ট্রিপের জন্য অবস্থান শেয়ার বন্ধ করবেন?';
 
   @override
-  String get trackOnlyThisRide => 'শুধু এই রাইড';
+  String get trackOnlyThisRide => 'শুধু এই ট্রিপ';
 
   @override
-  String get trackAllRides => 'সব রাইড';
+  String get trackAllRides => 'সব ট্রিপ';
 
   @override
-  String get trackSharedRideTitle => 'শেয়ার করা রাইড';
+  String get trackSharedRideTitle => 'শেয়ার করা ট্রিপ';
 
   @override
   String get trackSharedLoadFailed =>
-      'এই রাইডটি লোড করা যায়নি। আপনার সংযোগ পরীক্ষা করুন।';
+      'এই ট্রিপটি লোড করা যায়নি। আপনার সংযোগ পরীক্ষা করুন।';
 
   @override
   String get trackSharedLinkInvalid => 'এই লিঙ্কের মেয়াদ শেষ বা এটি বৈধ নয়।';
@@ -15384,14 +15388,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get trackSharedByFallback => 'একজন GET.ride যাত্রী';
 
   @override
-  String get trackYourRide => 'আপনার রাইড';
+  String get trackYourRide => 'আপনার ট্রিপ';
 
   @override
-  String get trackShareRide => 'রাইড শেয়ার করুন';
+  String get trackShareRide => 'ট্রিপ শেয়ার করুন';
 
   @override
   String get trackDriverAskedCancel =>
-      'আপনার ড্রাইভার এই রাইড বাতিল করতে চেয়েছেন।';
+      'আপনার ড্রাইভার এই ট্রিপ বাতিল করতে চেয়েছেন।';
 
   @override
   String trackDriverAcceptedNewDrop(String fare) {
@@ -15411,7 +15415,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trackDriverDeclinedCancel =>
-      'আপনার ড্রাইভার বাতিলের অনুরোধ প্রত্যাখ্যান করেছেন। রাইড চলবে।';
+      'আপনার ড্রাইভার বাতিলের অনুরোধ প্রত্যাখ্যান করেছেন। ট্রিপ চলবে।';
 
   @override
   String get trackRequestNoLongerOpen => 'এই অনুরোধটি আর খোলা নেই।';
@@ -15469,7 +15473,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get trackFindAnotherDriver => 'অন্য ড্রাইভার খুঁজুন';
 
   @override
-  String get trackBookAnotherRide => 'আরেকটি রাইড বুক করুন';
+  String get trackBookAnotherRide => 'আরেকটি ট্রিপ বুক করুন';
 
   @override
   String get trackDone => 'সম্পন্ন';
@@ -15489,10 +15493,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get trackMessage => 'মেসেজ';
 
   @override
-  String get trackBookFromMap => 'ম্যাপ থেকে আরেকটি রাইড বুক করতে পারেন।';
+  String get trackBookFromMap => 'ম্যাপ থেকে আরেকটি ট্রিপ বুক করতে পারেন।';
 
   @override
-  String get trackServiceRide => 'রাইড';
+  String get trackServiceRide => 'ট্রিপ';
 
   @override
   String get trackNotCharged => 'চার্জ করা হয়নি';
@@ -15501,7 +15505,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get trackRequestCancellation => 'বাতিলের অনুরোধ করুন';
 
   @override
-  String get trackCancelRide => 'রাইড বাতিল করুন';
+  String get trackCancelRide => 'ট্রিপ বাতিল করুন';
 
   @override
   String get trackTripFare => 'ট্রিপের ভাড়া';
@@ -15548,7 +15552,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get trackRideReward => 'রাইড পুরস্কার, আপনার GET.coin-এ যোগ হয়েছে';
+  String get trackRideReward => 'ট্রিপ পুরস্কার, আপনার GET.coin-এ যোগ হয়েছে';
 
   @override
   String get trackCancelRequestQ => 'অনুরোধ বাতিল করবেন?';
@@ -15571,7 +15575,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get trackTellUsMore => 'আরও বলুন';
 
   @override
-  String get trackKeepRide => 'রাইড রাখুন';
+  String get trackKeepRide => 'ট্রিপ রাখুন';
 
   @override
   String get trackWaitingForDriver => 'আপনার ড্রাইভারের অপেক্ষায়';
@@ -15602,7 +15606,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trackRideCarriesOn =>
-      'রাইড চলবে। আবার অনুরোধ করতে পারেন, সাপোর্টে যোগাযোগ করতে পারেন, বা অনিরাপদ মনে হলে SOS ব্যবহার করুন।';
+      'ট্রিপ চলবে। আবার অনুরোধ করতে পারেন, সাপোর্টে যোগাযোগ করতে পারেন, বা অনিরাপদ মনে হলে SOS ব্যবহার করুন।';
 
   @override
   String get trackAskAgain => 'আবার অনুরোধ করুন';
@@ -15747,17 +15751,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tripChatTitle => 'চ্যাট';
 
   @override
-  String get tripChatNotYourRide => 'আপনার রাইড নয়';
+  String get tripChatNotYourRide => 'আপনার ট্রিপ নয়';
 
   @override
   String get tripChatNotYourRideBody =>
-      'শুধু এই রাইডের যাত্রী ও ড্রাইভার এখানে চ্যাট করতে পারেন।';
+      'শুধু এই ট্রিপের যাত্রী ও ড্রাইভার এখানে চ্যাট করতে পারেন।';
 
   @override
-  String get tripChatYourDriverC2c => 'আপনার ড্রাইভার · সিটি টু সিটি';
+  String get tripChatYourDriverC2c => 'আপনার ড্রাইভার · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'আপনার যাত্রী · সিটি টু সিটি';
+  String get tripChatYourPassengerC2c => 'আপনার যাত্রী · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -15809,17 +15813,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tripChatRecordVoice => 'ভয়েস নোট রেকর্ড করুন';
 
   @override
-  String get tripChatOpensOnAccept => 'ড্রাইভার রাইড গ্রহণ করলে চ্যাট খুলবে।';
+  String get tripChatOpensOnAccept => 'ড্রাইভার ট্রিপ গ্রহণ করলে চ্যাট খুলবে।';
 
   @override
-  String get tripChatRideEnded => 'এই রাইড শেষ হয়েছে। চ্যাট শুধু পড়া যাবে।';
+  String get tripChatRideEnded => 'এই ট্রিপ শেষ হয়েছে। চ্যাট শুধু পড়া যাবে।';
 
   @override
   String get tripChatRideCancelled =>
-      'এই রাইড বাতিল হয়েছে। চ্যাট শুধু পড়া যাবে।';
+      'এই ট্রিপ বাতিল হয়েছে। চ্যাট শুধু পড়া যাবে।';
 
   @override
-  String get tripChatRideOver => 'এই রাইড শেষ। চ্যাট শুধু পড়া যাবে।';
+  String get tripChatRideOver => 'এই ট্রিপ শেষ। চ্যাট শুধু পড়া যাবে।';
 
   @override
   String get tripChatMyLocation => 'আমার অবস্থান';
@@ -16069,7 +16073,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String tripScheduledUpcomingRide(String when) {
-    return 'আসন্ন রাইড · $when';
+    return 'আসন্ন ট্রিপ · $when';
   }
 
   @override
@@ -16078,14 +16082,14 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get tripScheduledTitle => 'নির্ধারিত রাইড';
+  String get tripScheduledTitle => 'নির্ধারিত ট্রিপ';
 
   @override
-  String get tripScheduledEmpty => 'কোনো নির্ধারিত রাইড নেই';
+  String get tripScheduledEmpty => 'কোনো নির্ধারিত ট্রিপ নেই';
 
   @override
   String get tripScheduledEmptyBody =>
-      'বুকিং স্ক্রিনে, আগে থেকে রাইড বুক করতে পরে-তে ট্যাপ করুন।';
+      'বুকিং স্ক্রিনে, আগে থেকে ট্রিপ বুক করতে পরে-তে ট্যাপ করুন।';
 
   @override
   String get tripScheduledUpcoming => 'আসন্ন';
@@ -16094,18 +16098,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tripScheduledPast => 'অতীত';
 
   @override
-  String get tripScheduledCancelTitle => 'এই রাইড বাতিল করবেন?';
+  String get tripScheduledCancelTitle => 'এই ট্রিপ বাতিল করবেন?';
 
   @override
   String tripScheduledLateFee(String minutes, String fee) {
-    return 'পিকআপের আর $minutes মিনিটের কম বাকি, তাই $fee দেরিতে বাতিলের ফি প্রযোজ্য। এটি আপনার GET wallet থেকে কাটা হবে, অথবা আপনার পরের রাইডে যোগ হবে।';
+    return 'পিকআপের আর $minutes মিনিটের কম বাকি, তাই $fee দেরিতে বাতিলের ফি প্রযোজ্য। এটি আপনার GET wallet থেকে কাটা হবে, অথবা আপনার পরের ট্রিপে যোগ হবে।';
   }
 
   @override
   String get tripScheduledCancelFree => 'আপনি বিনা খরচে বাতিল করতে পারেন।';
 
   @override
-  String get tripScheduledKeepRide => 'রাইড রাখুন';
+  String get tripScheduledKeepRide => 'ট্রিপ রাখুন';
 
   @override
   String tripScheduledCancelAndPay(String fee) {
@@ -16113,26 +16117,26 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get tripScheduledCancelRide => 'রাইড বাতিল করুন';
+  String get tripScheduledCancelRide => 'ট্রিপ বাতিল করুন';
 
   @override
   String tripScheduledCancelledCharged(String fee) {
-    return 'রাইড বাতিল হয়েছে। আপনার GET wallet থেকে $fee কাটা হয়েছে।';
+    return 'ট্রিপ বাতিল হয়েছে। আপনার GET wallet থেকে $fee কাটা হয়েছে।';
   }
 
   @override
   String get tripScheduledCancelledDue =>
-      'রাইড বাতিল হয়েছে। দেরির ফি আপনার পরের রাইডে যোগ হবে।';
+      'ট্রিপ বাতিল হয়েছে। দেরির ফি আপনার পরের ট্রিপে যোগ হবে।';
 
   @override
-  String get tripScheduledCancelled => 'রাইড বাতিল হয়েছে।';
+  String get tripScheduledCancelled => 'ট্রিপ বাতিল হয়েছে।';
 
   @override
   String get tripScheduledChooseDriver => 'একজন ড্রাইভার বেছে নিন';
 
   @override
   String get tripScheduledChooseDriverBody =>
-      'আপনার ড্রাইভারের My Ride কোড দিন বা তাঁর GET.me QR স্ক্যান করুন। তাঁকে গ্রহণ করতে বলা হবে; ততক্ষণ যেকোনো ড্রাইভার আপনার রাইড নিতে পারেন।';
+      'আপনার ড্রাইভারের My Ride কোড দিন বা তাঁর GET.me QR স্ক্যান করুন। তাঁকে গ্রহণ করতে বলা হবে; ততক্ষণ যেকোনো ড্রাইভার আপনার ট্রিপ নিতে পারেন।';
 
   @override
   String get tripScheduledAskDriver => 'ড্রাইভারকে জিজ্ঞেস করুন';
@@ -16177,7 +16181,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tripScheduledRunDemo => 'এখনই চালান (ডেমো)';
 
   @override
-  String get tripScheduledTrack => 'রাইড ট্র্যাক করুন';
+  String get tripScheduledTrack => 'ট্রিপ ট্র্যাক করুন';
 
   @override
   String get tripScheduledCancel => 'বাতিল';
@@ -16517,7 +16521,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get placesAssistNoteHelper =>
-      'শুধু যে ড্রাইভার আপনার রাইড নেবেন তিনিই এটি দেখবেন।';
+      'শুধু যে ড্রাইভার আপনার ট্রিপ নেবেন তিনিই এটি দেখবেন।';
 
   @override
   String get placesAssistFlag => 'যাত্রীর সাহায্য দরকার';
@@ -16588,7 +16592,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'সিটি টু সিটি: আপনার দেনা $amount';
+    return 'City to City: আপনার দেনা $amount';
   }
 
   @override
@@ -16684,7 +16688,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get walletPlusSubtitle =>
-      'রাইডে ছাড়, অগ্রাধিকার ম্যাচিং ও বিনামূল্যে বাতিল, মাসিক পরিশোধ';
+      'ট্রিপে ছাড়, অগ্রাধিকার ম্যাচিং ও বিনামূল্যে বাতিল, মাসিক পরিশোধ';
 
   @override
   String get walletRechargeCredit => 'GET.credit রিচার্জ করুন';
@@ -16869,12 +16873,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String walletPlusDiscount(String percent) {
-    return 'আপনার রাইডে $percent% ছাড়';
+    return 'আপনার ট্রিপে $percent% ছাড়';
   }
 
   @override
   String walletPlusUpTo(String amount) {
-    return 'প্রতি রাইডে সর্বোচ্চ $amount ছাড়। আপনার ড্রাইভার তবুও পুরো ভাড়া পান।';
+    return 'প্রতি ট্রিপে সর্বোচ্চ $amount ছাড়। আপনার ড্রাইভার তবুও পুরো ভাড়া পান।';
   }
 
   @override
@@ -16953,21 +16957,21 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String walletPlusFamilyLine(String line) {
-    return '$line। পরিবারে থাকা অবস্থায় আপনাকে GET.Plus-এর জন্য পরিশোধ করতে হবে না।';
+    return '$line। ফ্যামিলিতে থাকা অবস্থায় আপনাকে GET.Plus-এর জন্য পরিশোধ করতে হবে না।';
   }
 
   @override
   String get walletPlusFamilyNoCancels =>
-      'এ মাসে পরিবারের জন্য আর কোনো বিনামূল্যে বাতিল বাকি নেই।';
+      'এ মাসে ফ্যামিলির জন্য আর কোনো বিনামূল্যে বাতিল বাকি নেই।';
 
   @override
   String walletPlusFamilyCancelsLeftOne(String count) {
-    return 'এ মাসে পরিবারের জন্য $countটি বিনামূল্যে বাতিল বাকি।';
+    return 'এ মাসে ফ্যামিলির জন্য $countটি বিনামূল্যে বাতিল বাকি।';
   }
 
   @override
   String walletPlusFamilyCancelsLeft(String count) {
-    return 'এ মাসে পরিবারের জন্য $countটি বিনামূল্যে বাতিল বাকি।';
+    return 'এ মাসে ফ্যামিলির জন্য $countটি বিনামূল্যে বাতিল বাকি।';
   }
 
   @override
@@ -17443,7 +17447,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accountPosterBody =>
-      'এই কোড দিয়ে সাইন আপ করুন, আমরা দুজনেই রাইডে খরচ করার জন্য বোনাস GET.coin পাব।';
+      'এই কোড দিয়ে সাইন আপ করুন, আমরা দুজনেই ট্রিপে খরচ করার জন্য বোনাস GET.coin পাব।';
 
   @override
   String get accountPosterForYou => 'আপনার জন্য';
@@ -17495,11 +17499,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get accountOneRide => '১টি রাইড';
+  String get accountOneRide => '১টি ট্রিপ';
 
   @override
   String accountRideCount(String count) {
-    return '$countটি রাইড';
+    return '$countটি ট্রিপ';
   }
 
   @override
@@ -17995,10 +17999,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get accountClear => 'মুছুন';
 
   @override
-  String get accountSlideFairTitle => 'ন্যায্য রাইডের জন্য আপনার অ্যাপ';
+  String get accountSlideFairTitle => 'ন্যায্য ট্রিপের জন্য আপনার অ্যাপ';
 
   @override
-  String get accountSlideFairBody => 'আপনার পছন্দমতো রাইড ও দাম বেছে নিন';
+  String get accountSlideFairBody => 'আপনার পছন্দমতো ট্রিপ ও দাম বেছে নিন';
 
   @override
   String get accountSlideSafetyTitle => 'আপনার নিরাপত্তাই সবার আগে';
@@ -18029,7 +18033,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get accountTermsAnd => ' ও ';
 
   @override
-  String get accountYourRideYourWay => 'আপনার রাইড, আপনার মতো।';
+  String get accountYourRideYourWay => 'আপনার ট্রিপ, আপনার মতো।';
 
   @override
   String get accountYoureVerifiedDot => 'আপনি যাচাইকৃত।';
@@ -18140,7 +18144,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accountVerifyLaterBody =>
-      'আপনি অ্যাপটি ঘুরে দেখতে পারেন, তবে আপনার আইডি যাচাই না হওয়া পর্যন্ত রাইড বুক করা ও ড্রাইভ করা বন্ধ থাকবে। Book বা Drive থেকে যেকোনো সময় যাচাই করতে পারেন।';
+      'আপনি অ্যাপটি ঘুরে দেখতে পারেন, তবে আপনার আইডি যাচাই না হওয়া পর্যন্ত ট্রিপ বুক করা ও ড্রাইভ করা বন্ধ থাকবে। Book বা Drive থেকে যেকোনো সময় যাচাই করতে পারেন।';
 
   @override
   String get accountLater => 'পরে';
@@ -18300,7 +18304,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get safetyVoiceBody =>
-      'চালু থাকলে, রাইড শুরু হওয়ার পর আপনার ফোনের মাইক্রোফোন দিয়ে ট্রিপের অডিও রেকর্ড হয়। রেকর্ডিং ২৪ ঘণ্টা আপনার ফোনে গোপনে থাকে এবং আপনি কখনো এগুলো অ্যাক্সেস করতে পারবেন না। কোনো রাইড সাপোর্টে রিপোর্ট করা হলে এবং একজন এজেন্ট চাইলে কেবল তখনই এগুলো আমাদের টিমের কাছে পাঠানো হয়। রেকর্ড চলার সময় আপনার যাত্রী তাদের ট্রিপ স্ক্রিনে \"নিরাপত্তার জন্য আপনার ড্রাইভার অডিও রেকর্ড করছেন\" দেখেন।';
+      'চালু থাকলে, ট্রিপ শুরু হওয়ার পর আপনার ফোনের মাইক্রোফোন দিয়ে ট্রিপের অডিও রেকর্ড হয়। রেকর্ডিং ২৪ ঘণ্টা আপনার ফোনে গোপনে থাকে এবং আপনি কখনো এগুলো অ্যাক্সেস করতে পারবেন না। কোনো ট্রিপ সাপোর্টে রিপোর্ট করা হলে এবং একজন এজেন্ট চাইলে কেবল তখনই এগুলো আমাদের টিমের কাছে পাঠানো হয়। রেকর্ড চলার সময় আপনার যাত্রী তাদের ট্রিপ স্ক্রিনে \"নিরাপত্তার জন্য আপনার ড্রাইভার অডিও রেকর্ড করছেন\" দেখেন।';
 
   @override
   String get safetyVoiceConsent =>
@@ -18317,17 +18321,17 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get safetyRiderAudioStaysOn =>
-      'নিরাপত্তা পেজে বন্ধ না করা পর্যন্ত আপনার পরের রাইডগুলোতে চালু থাকবে।';
+      'নিরাপত্তা পেজে বন্ধ না করা পর্যন্ত আপনার পরের ট্রিপগুলোতে চালু থাকবে।';
 
   @override
   String get safetyAudioProtection => 'অডিও সুরক্ষা';
 
   @override
-  String get safetyRiderAudioSub => 'রাইড করার সময় ট্রিপ রেকর্ড করুন';
+  String get safetyRiderAudioSub => 'ট্রিপ করার সময় ট্রিপ রেকর্ড করুন';
 
   @override
   String get safetyRiderAudioBody =>
-      'চালু থাকলে, আপনার ড্রাইভার ট্রিপ শুরু করার পর আপনার ফোনের মাইক্রোফোন দিয়ে তা রেকর্ড হয়। রেকর্ডিং এনক্রিপ্ট করা থাকে, আপনি যেখানে রাইড করেন সেখানে নির্ধারিত ঘণ্টা পর্যন্ত (সাধারণত ২৪) আপনার ফোনে থাকে, এবং অ্যাপে কখনো চালানো যায় না। কোনো রাইড সাপোর্টে রিপোর্ট করা হলে এবং একজন এজেন্ট চাইলে কেবল তখনই এগুলো আমাদের টিমের কাছে পাঠানো হয়। আপনার ড্রাইভার দেখতে পান যে অডিও সুরক্ষা চালু আছে।';
+      'চালু থাকলে, আপনার ড্রাইভার ট্রিপ শুরু করার পর আপনার ফোনের মাইক্রোফোন দিয়ে তা রেকর্ড হয়। রেকর্ডিং এনক্রিপ্ট করা থাকে, আপনি যেখানে ট্রিপ করেন সেখানে নির্ধারিত ঘণ্টা পর্যন্ত (সাধারণত ২৪) আপনার ফোনে থাকে, এবং অ্যাপে কখনো চালানো যায় না। কোনো ট্রিপ সাপোর্টে রিপোর্ট করা হলে এবং একজন এজেন্ট চাইলে কেবল তখনই এগুলো আমাদের টিমের কাছে পাঠানো হয়। আপনার ড্রাইভার দেখতে পান যে অডিও সুরক্ষা চালু আছে।';
 
   @override
   String get safetyRiderAudioRecording => 'অডিও সুরক্ষা রেকর্ড করছে';
@@ -18568,7 +18572,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get miscNotificationsEmptyBody =>
-      'রাইডের আপডেট, অনুমোদন, GET.coin ট্রান্সফার ও GET.ride-এর খবর এখানে দেখা যাবে।';
+      'ট্রিপের আপডেট, অনুমোদন, GET.coin ট্রান্সফার ও GET.ride-এর খবর এখানে দেখা যাবে।';
 
   @override
   String miscTimesCount(String count) {
@@ -18651,7 +18655,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get miscPermissionsRiderBody =>
-      'আপনার পিকআপ খুঁজে পেতে, ড্রাইভারের সাথে মেলাতে এবং আপনার রাইডের আপডেট জানাতে GET.ride-এর এগুলো দরকার।';
+      'আপনার পিকআপ খুঁজে পেতে, ড্রাইভারের সাথে মেলাতে এবং আপনার ট্রিপের আপডেট জানাতে GET.ride-এর এগুলো দরকার।';
 
   @override
   String get miscCheckAgain => 'আবার পরীক্ষা করুন';
@@ -18956,7 +18960,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get freightScheduledUnavailable => 'নির্ধারিত রাইড পাওয়া যাচ্ছে না।';
+  String get freightScheduledUnavailable => 'নির্ধারিত ট্রিপ পাওয়া যাচ্ছে না।';
 
   @override
   String freightSchedulingFee(String amount) {
@@ -19100,7 +19104,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get freightLoadingPoint => 'মালামাল তোলার স্থান';
 
   @override
-  String get freightDropPoint => 'মালামাল নামানোর স্থান';
+  String get freightDropPoint => 'মালামালের ড্রপ-অফ স্থান';
 
   @override
   String get freightAddress => 'ঠিকানা';
@@ -19219,7 +19223,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get freightOfferGone => 'ওই অফারটি আর নেই।';
 
   @override
-  String get cityToCity => 'সিটি টু সিটি';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19240,7 +19244,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'এখনও কোনো সিটি টু সিটি ট্রিপ নেই। উপরে একটি পরিকল্পনা করুন।';
+      'এখনও কোনো City to City ট্রিপ নেই। উপরে একটি পরিকল্পনা করুন।';
 
   @override
   String get cityOffersFromDrivers => 'ড্রাইভারদের অফার';
@@ -19381,7 +19385,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cityCancelledHeldBack =>
-      'বুকিং বাতিল হয়েছে। আটকে রাখা ভাড়া আপনার wallet-এ ফেরত এসেছে।';
+      'বুকিং বাতিল হয়েছে। আটকে রাখা ভাড়া আপনার ওয়ালেটে ফেরত এসেছে।';
 
   @override
   String cityCancelledFeeOwed(String fee) {
@@ -19522,7 +19526,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String cityEndedFeeOwed(String fee) {
-    return '$fee বাতিল ফি বকেয়া আছে। Wallet-এ এটি পরিশোধ করুন।';
+    return '$fee বাতিল ফি বকেয়া আছে। ওয়ালেটে এটি পরিশোধ করুন।';
   }
 
   @override
@@ -19634,7 +19638,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'ফ্যামিলি হোস্ট';
+  String get cityFamilyHost => 'Family হোস্ট';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19901,7 +19905,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'প্রস্তাবিত $suggested: ভাড়া কার্ড $card + সিটি টু সিটি $addOn';
+    return 'প্রস্তাবিত $suggested: ভাড়া কার্ড $card + City to City $addOn';
   }
 
   @override
@@ -19912,7 +19916,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return '$place থেকে সিটি টু সিটি এখনও পাওয়া যাচ্ছে না।';
+    return '$place থেকে City to City এখনও পাওয়া যাচ্ছে না।';
   }
 
   @override
@@ -19950,7 +19954,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String citySwitchedToCashOwed(String who, String amount, String owed) {
-    return 'নগদে বদলানো হয়েছে: গাড়িতে $who-কে $amount দিন। $owed বকেয়া আপনার wallet-এ থাকবে।';
+    return 'নগদে বদলানো হয়েছে: গাড়িতে $who-কে $amount দিন। $owed বকেয়া আপনার ওয়ালেটে থাকবে।';
   }
 
   @override
@@ -19968,12 +19972,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String cityHeldSubName(String name) {
-    return 'ভাড়া এখন আপনার wallet থেকে আটকে রাখা হয়েছে। ট্রিপ শেষ হলে $name এটি পাবেন; বাতিল হলে এটি আপনাকে ফেরত দেওয়া হবে (বাতিলের নিয়ম প্রযোজ্য)।';
+    return 'ভাড়া এখন আপনার ওয়ালেট থেকে আটকে রাখা হয়েছে। ট্রিপ শেষ হলে $name এটি পাবেন; বাতিল হলে এটি আপনাকে ফেরত দেওয়া হবে (বাতিলের নিয়ম প্রযোজ্য)।';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'ভাড়া এখন আপনার wallet থেকে আটকে রাখা হয়েছে। ট্রিপ শেষ হলে ড্রাইভার এটি পাবেন; বাতিল হলে এটি আপনাকে ফেরত দেওয়া হবে (বাতিলের নিয়ম প্রযোজ্য)।';
+      'ভাড়া এখন আপনার ওয়ালেট থেকে আটকে রাখা হয়েছে। ট্রিপ শেষ হলে ড্রাইভার এটি পাবেন; বাতিল হলে এটি আপনাকে ফেরত দেওয়া হবে (বাতিলের নিয়ম প্রযোজ্য)।';
 
   @override
   String get cityCouldntLoadBalances => 'আপনার ব্যালেন্স লোড করা যায়নি।';
@@ -19992,7 +19996,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cityWalletNotEnough =>
-      'এই ট্রিপের জন্য আপনার wallet-এ যথেষ্ট টাকা নেই।';
+      'এই ট্রিপের জন্য আপনার ওয়ালেটে যথেষ্ট টাকা নেই।';
 
   @override
   String get cityFewerBags => 'ব্যাগ কমান';
@@ -20539,7 +20543,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get myRideAdd => 'যোগ করুন';
 
   @override
-  String get myRideCantOffer => 'ওই ড্রাইভারদের এখন এই রাইড অফার করা যাবে না।';
+  String get myRideCantOffer => 'ওই ড্রাইভারদের এখন এই ট্রিপ অফার করা যাবে না।';
 
   @override
   String myRideOfferedToToo(String names) {
@@ -20698,7 +20702,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get myRidePointUniversal =>
-      'ক্যামেরা একটি GET.ride QR কোডের দিকে ধরুন: GET.me, GET.now বা রেফারেল কোড, My Ride কোড বা wallet কোড।';
+      'ক্যামেরা একটি GET.ride QR কোডের দিকে ধরুন: GET.me, GET.now বা রেফারেল কোড, My Ride কোড বা ওয়ালেট কোড।';
 
   @override
   String get myRidePointDriver =>
@@ -20753,7 +20757,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get familyAddChildNoPhoneSub =>
-      'আপনার অধীনে একটি প্রোফাইল। আপনি তাদের রাইড বুক করেন; ড্রাইভার একটি পিকআপ কোড যাচাই করেন।';
+      'আপনার অধীনে একটি প্রোফাইল। আপনি তাদের ট্রিপ বুক করেন; ড্রাইভার একটি পিকআপ কোড যাচাই করেন।';
 
   @override
   String get familyAskMoreTitle => 'আরও সদস্য চান';
@@ -20873,7 +20877,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get familyChildAdded =>
-      'যোগ হয়েছে। যেকোনো বুকিং স্ক্রিন থেকে তাদের রাইড বুক করুন।';
+      'যোগ হয়েছে। যেকোনো বুকিং স্ক্রিন থেকে তাদের ট্রিপ বুক করুন।';
 
   @override
   String get familyAddChildTitle => 'একটি শিশু যোগ করুন';
@@ -20884,7 +20888,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get familyChildWomenDrivers => 'শিশুদের রাইড নারী ড্রাইভাররা নেন। ';
+  String get familyChildWomenDrivers => 'শিশুদের ট্রিপ নারী ড্রাইভাররা নেন। ';
 
   @override
   String get familyChildCodeNote =>
@@ -20938,11 +20942,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get familyRemove => 'সরান';
 
   @override
-  String get familyTitle => 'ফ্যামিলি';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable =>
-      'আপনার এলাকায় ফ্যামিলি এখনও পাওয়া যাচ্ছে না';
+  String get familyNotAvailable => 'আপনার এলাকায় Family এখনও পাওয়া যাচ্ছে না';
 
   @override
   String get familyRideAsFamily => 'ফ্যামিলি হিসেবে যাতায়াত করুন';
@@ -21015,7 +21018,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get familyPickupCode => 'পিকআপ কোড';
 
   @override
-  String get familyRowNewDigits => 'প্রতি রাইডে নতুন 4টি সংখ্যা';
+  String get familyRowNewDigits => 'প্রতি ট্রিপে নতুন 4টি সংখ্যা';
 
   @override
   String get familyRowDriver => 'ড্রাইভার';
@@ -21151,17 +21154,17 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String familyWhoNever(String name) {
-    return '$name (ফ্যামিলি হোস্ট): আপনার অবস্থান নয়। ফ্যামিলি যে ট্রিপের টাকা দেয় $name সেগুলো দেখেন।';
+    return '$name (Family হোস্ট): আপনার অবস্থান নয়। ফ্যামিলি যে ট্রিপের টাকা দেয় $name সেগুলো দেখেন।';
   }
 
   @override
   String familyWhoRide(String name) {
-    return '$name (ফ্যামিলি হোস্ট): ফ্যামিলির কভার করা রাইডে থাকাকালীন আপনার অবস্থান।';
+    return '$name (Family হোস্ট): ফ্যামিলির কভার করা ট্রিপে থাকাকালীন আপনার অবস্থান।';
   }
 
   @override
   String familyWhoAlways(String name) {
-    return '$name (ফ্যামিলি হোস্ট): ফ্যামিলির সাথে শেয়ার করুন চালু থাকাকালীন আপনার অবস্থান।';
+    return '$name (Family হোস্ট): ফ্যামিলির সাথে শেয়ার করুন চালু থাকাকালীন আপনার অবস্থান।';
   }
 
   @override
@@ -21173,7 +21176,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String familyShareSub(String name) {
-    return '$name-কে দেখতে দিন আপনি কোথায় আছেন, রাইডে না থাকলেও।';
+    return '$name-কে দেখতে দিন আপনি কোথায় আছেন, ট্রিপে না থাকলেও।';
   }
 
   @override
@@ -21248,7 +21251,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get familySharedWithFamily => 'ফ্যামিলির সাথে শেয়ার করা';
 
   @override
-  String get familyWhoCanSeeRide => 'কে এই রাইড দেখতে পারে';
+  String get familyWhoCanSeeRide => 'কে এই ট্রিপ দেখতে পারে';
 
   @override
   String get familyStopSharing => 'এই ট্রিপ শেয়ার করা বন্ধ করুন';
@@ -21281,7 +21284,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get familyCodeNeeded =>
-      'কোড ছাড়া রাইড শুরু হতে পারবে না। পিকআপ ও ড্রপ-অফে আপনি একটি বার্তা পাবেন।';
+      'কোড ছাড়া ট্রিপ শুরু হতে পারবে না। পিকআপ ও ড্রপ-অফে আপনি একটি বার্তা পাবেন।';
 
   @override
   String get familyNewCode => 'নতুন কোড';
@@ -21290,11 +21293,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get familyEnter4Digits => '4টি সংখ্যা লিখুন।';
 
   @override
-  String get familyCodeCorrect => 'কোড সঠিক। অভিভাবক এই রাইড অনুসরণ করছেন।';
+  String get familyCodeCorrect => 'কোড সঠিক। অভিভাবক এই ট্রিপ অনুসরণ করছেন।';
 
   @override
   String get familyWrongCodeLocked =>
-      'অনেকবার ভুল কোড: অভিভাবককে কল করা হবে এবং রাইড অপেক্ষা করবে।';
+      'অনেকবার ভুল কোড: অভিভাবককে কল করা হবে এবং ট্রিপ অপেক্ষা করবে।';
 
   @override
   String familyWrongCodeTry(String count) {
@@ -21311,7 +21314,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get familyWrongCodeLockedWait =>
-      'অনেকবার ভুল কোড: অভিভাবককে কল করা হবে এবং রাইড নতুন কোডের অপেক্ষায় থাকবে।';
+      'অনেকবার ভুল কোড: অভিভাবককে কল করা হবে এবং ট্রিপ নতুন কোডের অপেক্ষায় থাকবে।';
 
   @override
   String get familyCheckCode => 'কোড যাচাই করুন';

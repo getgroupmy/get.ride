@@ -1564,7 +1564,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gigSetLinkNeedsPhoneBooking =>
-      'Для оплаты по ссылке нужен телефон пассажира: он платит до подтверждения бронирования.';
+      'Для оплаты по ссылке нужен телефон пассажира: он платит до подтверждения заказа.';
 
   @override
   String get gigSetBlockedNumberDot => 'Вы заблокировали этот номер.';
@@ -1653,7 +1653,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigSetPlaceProblem(String reason) {
-    return '$reason Измените место или попросите пассажира забронировать в приложении.';
+    return '$reason Измените место или попросите пассажира заказать в приложении.';
   }
 
   @override
@@ -1849,7 +1849,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gigSetRepeatBody =>
-      'get.ride показывает это администратору. Постоянный пассажир может забронировать вас в приложении по вашему QR.';
+      'get.ride показывает это администратору. Постоянный пассажир может заказать вас в приложении по вашему QR.';
 
   @override
   String get gigSetFewer => 'Меньше';
@@ -1862,7 +1862,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigSetSendBooking(String when) {
-    return 'Отправить бронирование на $when';
+    return 'Отправить заказ на $when';
   }
 
   @override
@@ -1939,7 +1939,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get gigSetEveryDay => ' Вы водите каждый день бронирования.';
+  String get gigSetEveryDay => ' Вы водите каждый день заказа.';
 
   @override
   String get gigSetNow => 'Сейчас';
@@ -1962,7 +1962,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigSetAheadDays(String n) {
-    return 'Бронировать можно до $n дн. вперёд.';
+    return 'Заказы можно делать до $n дн. вперёд.';
   }
 
   @override
@@ -1993,7 +1993,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigSetTermsLinkFirst(String amount) {
-    return '$amount по ссылке сейчас: бронирование подтверждается после оплаты.';
+    return '$amount по ссылке сейчас: заказ подтверждается после оплаты.';
   }
 
   @override
@@ -2018,18 +2018,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'myGiG здесь недоступен для вашего типа партнёрской услуги.';
+      'myGiG здесь недоступен для вашего типа Partner Service.';
 
   @override
   String get gigSetSheetIntro =>
       'Вас остановил пассажир. У него есть приложение get.ride?';
 
   @override
-  String get gigSetSheetQr => 'Да, показать мой QR для бронирования';
+  String get gigSetSheetQr => 'Да, показать мой QR для заказа';
 
   @override
   String get gigSetSheetQrSub =>
-      'Он сканирует его и бронирует вас в своём приложении';
+      'Он сканирует его и заказывает вас в своём приложении';
 
   @override
   String get gigSetSheetEnter => 'Нет, я введу поездку';
@@ -2275,13 +2275,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gigTripNoChargeToCancel => 'Отмена бесплатна.';
 
   @override
-  String get gigTripCancelBookingQ => 'Отменить это бронирование?';
+  String get gigTripCancelBookingQ => 'Отменить этот заказ?';
 
   @override
-  String get gigTripKeepBooking => 'Оставить бронирование';
+  String get gigTripKeepBooking => 'Оставить заказ';
 
   @override
-  String get gigTripCancelBooking => 'Отменить бронирование';
+  String get gigTripCancelBooking => 'Отменить заказ';
 
   @override
   String gigTripKeptForDriver(String amount) {
@@ -2376,11 +2376,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gigTripSendPaymentLink => 'Отправить ссылку на оплату';
 
   @override
-  String get gigTripBooked => 'Забронировано';
+  String get gigTripBooked => 'Заказано';
 
   @override
   String get gigTripBookedBody =>
-      'Ваше бронирование myGiG — в «Запланированных поездках», с оплаченной суммой и сроком бесплатной отмены. Перед началом придёт напоминание.';
+      'Ваш заказ myGiG — в «Запланированных поездках», с оплаченной суммой и сроком бесплатной отмены. Перед началом придёт напоминание.';
 
   @override
   String get gigTripDeclined => 'Отклонено';
@@ -2390,8 +2390,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Водитель продолжает по маршруту, который вы приняли.';
 
   @override
-  String get gigTripRideNotBooked =>
-      'Поездка не забронирована. Ничего не списано.';
+  String get gigTripRideNotBooked => 'Поездка не заказана. Ничего не списано.';
 
   @override
   String get gigTripDeliveryNotBooked =>
@@ -2411,7 +2410,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gigTripPriceHigherDecline =>
-      'Цена этого водителя выше. Можно отклонить и забронировать в приложении.';
+      'Цена этого водителя выше. Можно отклонить и заказать в приложении.';
 
   @override
   String gigTripModuleFamily(String module) {
@@ -2491,7 +2490,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigTripUsualPriceLink(String amount) {
-    return 'Обычная цена в приложении около $amount. Цена этого водителя выше. Можно отклонить и забронировать в приложении get.ride.';
+    return 'Обычная цена в приложении около $amount. Цена этого водителя выше. Можно отклонить и заказать в приложении get.ride.';
   }
 
   @override
@@ -2506,7 +2505,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gigTripYouDeclinedTrip =>
-      'Вы отклонили эту поездку. Ничего не забронировано.';
+      'Вы отклонили эту поездку. Ничего не заказано.';
 
   @override
   String get gigTripDriverCancelledRequest => 'Водитель отменил этот запрос.';
@@ -2543,7 +2542,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigTripAcceptBooking(String amount) {
-    return 'Принять бронирование $amount';
+    return 'Принять заказ $amount';
   }
 
   @override
@@ -2558,7 +2557,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gigTripLinkShowsBooking =>
-      'По этой ссылке видно ваше бронирование до его окончания.';
+      'По этой ссылке виден ваш заказ до его окончания.';
 
   @override
   String get gigTripHandOverRide => 'Передать поездку';
@@ -2852,17 +2851,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigTripInFavourites(String name) {
-    return '$name в ваших избранных водителях. Бронируйте снова в My Ride.';
+    return '$name в ваших избранных водителях. Заказывайте снова в My Ride.';
   }
 
   @override
   String gigTripBookInApp(String name) {
-    return 'Забронировать $name в приложении';
+    return 'Заказать $name в приложении';
   }
 
   @override
   String gigTripGetAppToBook(String name) {
-    return 'Установите приложение get.ride, чтобы снова забронировать $name.';
+    return 'Установите приложение get.ride, чтобы снова заказать $name.';
   }
 
   @override
@@ -3018,7 +3017,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigTripBookAgain(String name) {
-    return 'Снова забронировать $name';
+    return 'Снова заказать $name';
   }
 
   @override
@@ -3062,15 +3061,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gigTripScheduledMygig => 'Запланированные myGiG';
 
   @override
-  String get gigTripNoBookings => 'Бронирований myGiG пока нет';
+  String get gigTripNoBookings => 'Заказов myGiG пока нет';
 
   @override
   String get gigTripNoBookingsHint =>
-      'В деталях поездки выберите «Позже» или аренду по времени, чтобы забронировать пассажира заранее.';
+      'В деталях поездки выберите «Позже» или аренду по времени, чтобы оформить заказ пассажира заранее.';
 
   @override
   String get gigTripScheduledNote =>
-      'Поездки на потом и аренда по времени, забронированные через myGiG. Каждый день дневной, недельной или месячной аренды начинается здесь.';
+      'Поездки на потом и аренда по времени, заказанные через myGiG. Каждый день дневной, недельной или месячной аренды начинается здесь.';
 
   @override
   String gigTripReceivedCashQ(String amount) {
@@ -3079,7 +3078,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gigTripConfirmOncePaid =>
-      'Подтверждайте, только когда пассажир заплатил. Это записывается в бронирование.';
+      'Подтверждайте, только когда пассажир заплатил. Это записывается в заказ.';
 
   @override
   String get gigTripNotYet => 'Ещё нет';
@@ -3092,7 +3091,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пассажир уведомлён, всё оплаченное возвращается.';
 
   @override
-  String get gigTripBookingCancelled => 'Бронирование отменено';
+  String get gigTripBookingCancelled => 'Заказ отменён';
 
   @override
   String get gigTripPaxWasToldRefund =>
@@ -3122,7 +3121,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gigTripNotConfirmedUntilPaid =>
-      'Не подтверждено, пока пассажир не заплатит. Если не заплатит вовремя, бронирование закончится.';
+      'Не подтверждено, пока пассажир не заплатит. Если не заплатит вовремя, заказ закончится.';
 
   @override
   String get gigTripSendPayLink => 'Отправить ссылку на оплату';
@@ -3376,7 +3375,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пассажир не принял стоимость. Ничего не сохранено и не списано.';
 
   @override
-  String get gigTripMygigBooked => 'myGiG забронирован';
+  String get gigTripMygigBooked => 'myGiG заказан';
 
   @override
   String get gigTripThePassengerCap => 'Пассажир';
@@ -3446,7 +3445,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String gigTripUsualPriceHere(String amount) {
-    return 'Обычная цена в приложении около $amount. Цена этого водителя выше. Можно отклонить и забронировать в приложении.';
+    return 'Обычная цена в приложении около $amount. Цена этого водителя выше. Можно отклонить и заказать в приложении.';
   }
 
   @override
@@ -3458,7 +3457,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gigTripAgreeNewPrice => 'Я согласен(на) с новой ценой';
 
   @override
-  String get gigTripAgreeBook => 'Согласен(на), бронировать';
+  String get gigTripAgreeBook => 'Согласен(на), заказать';
 
   @override
   String get gigTripAgreeStart => 'Согласен(на), начать поездку';
@@ -4345,10 +4344,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось обновить доступность. Попробуйте ещё раз.';
 
   @override
-  String get apprCourierEnabled => 'Courier включён.';
+  String get apprCourierEnabled => 'Курьер включён.';
 
   @override
-  String get apprCourierRemoved => 'Courier убран.';
+  String get apprCourierRemoved => 'Курьер убран.';
 
   @override
   String get apprCantChangeServices =>
@@ -4400,10 +4399,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get apprServices => 'Услуги';
 
   @override
-  String get apprCourierEnabledRemove => 'Courier включён · убрать';
+  String get apprCourierEnabledRemove => 'Курьер включён · убрать';
 
   @override
-  String get apprEnableCourier => 'Включить Courier';
+  String get apprEnableCourier => 'Включить Курьер';
 
   @override
   String get apprDriverNo => '№ водителя';
@@ -4460,7 +4459,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get apprRequestSelfieBody =>
-      'Текущее фото профиля удаляется, и нужно сделать новое живое селфи. Пока оно не сделано и не проверено, нельзя бронировать и проводить операции.';
+      'Текущее фото профиля удаляется, и нужно сделать новое живое селфи. Пока оно не сделано и не проверено, нельзя заказывать и проводить операции.';
 
   @override
   String get apprRequest => 'Запросить';
@@ -8500,7 +8499,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Ваша компания оплачивает поездки, которые заказывают её сотрудники: поездки по городу, запланированные поездки, Freight и Courier. Заказывайте как обычно и выбирайте оплату \"Business: (ваша компания)\".';
+      'Ваша компания оплачивает поездки, которые заказывают её сотрудники: поездки по городу, запланированные поездки, грузоперевозки и курьерскую доставку. Заказывайте как обычно и выбирайте оплату \"Business: (ваша компания)\".';
 
   @override
   String bizInvitedAs(String role) {
@@ -8674,7 +8673,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bizCap => 'Лимит';
 
   @override
-  String get bizRuleFreight => 'Сотрудники могут заказывать Freight и Courier';
+  String get bizRuleFreight =>
+      'Сотрудники могут заказывать грузоперевозки и курьерскую доставку';
 
   @override
   String get bizSaveRules => 'Сохранить правила';
@@ -9608,7 +9608,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось связаться с сервером. Попробуйте снова.';
 
   @override
-  String get drvRegAddVehicleGrant => 'Добавьте техпаспорт автомобиля';
+  String get drvRegAddVehicleGrant => 'Добавьте техпаспорт';
 
   @override
   String get drvRegAddPage2 => 'Добавить стр. 2';
@@ -9814,10 +9814,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvRegDriverPermit => 'Разрешение водителя';
 
   @override
-  String get drvRegVehicleService => 'Услуга с ТС';
+  String get drvRegVehicleService => 'Услуга с транспортом';
 
   @override
-  String get drvRegNoVehicle => 'Без ТС';
+  String get drvRegNoVehicle => 'Без транспорта';
 
   @override
   String drvRegCardCitizensOnly(String details) {
@@ -9826,10 +9826,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'В этом регионе пока нет типов «Услуг партнёра». Измените регион работы или обратитесь в поддержку.';
+      'В этом регионе пока нет типов Partner Service. Измените регион работы или обратитесь в поддержку.';
 
   @override
-  String get drvRegSearchServiceTypes => 'Поиск типов «Услуг партнёра»';
+  String get drvRegSearchServiceTypes => 'Поиск типов Partner Service';
 
   @override
   String get drvRegMayNotBeEligible =>
@@ -10224,10 +10224,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvRegSectionVehicle => 'Транспортное средство';
 
   @override
-  String get drvRegVehicleRegNumber => 'Госномер ТС';
+  String get drvRegVehicleRegNumber => 'Госномер транспортного средства';
 
   @override
-  String get drvRegDriverForVehicle => 'Водитель этого ТС';
+  String get drvRegDriverForVehicle => 'Водитель этого транспорта';
 
   @override
   String get drvRegSectionChecks => 'Проверки';
@@ -10246,7 +10246,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvRegEnterPlateMakeModel => 'Введите госномер, марку и модель.';
 
   @override
-  String get drvRegEnterRegisteredDate => 'Введите дату регистрации ТС.';
+  String get drvRegEnterRegisteredDate =>
+      'Введите дату регистрации транспортного средства.';
 
   @override
   String get drvRegEnterOwnerName =>
@@ -10257,7 +10258,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvRegShowPlateBody(String plate) {
-    return 'Ни на одном из четырёх фото не виден госномер $plate. Переснимите фото спереди или сзади, чтобы номер был чётким и прямо в кадре — тогда ТС одобрят автоматически.';
+    return 'Ни на одном из четырёх фото не виден госномер $plate. Переснимите фото спереди или сзади, чтобы номер был чётким и прямо в кадре — тогда транспорт одобрят автоматически.';
   }
 
   @override
@@ -10267,18 +10268,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvRegContinueAnyway => 'Всё равно продолжить';
 
   @override
-  String get drvRegAddAllFourPhotos => 'Добавьте все четыре фото ТС.';
+  String get drvRegAddAllFourPhotos => 'Добавьте все четыре фото транспорта.';
 
   @override
   String get drvRegAddAuthorisationLetter =>
       'Добавьте доверенность от владельца.';
 
   @override
-  String get drvRegRegisterVehicle => 'Зарегистрируйте ТС';
+  String get drvRegRegisterVehicle => 'Зарегистрируйте транспортное средство';
 
   @override
   String get drvRegRegisterVehicleSub =>
-      'Начните с техпаспорта. Мы сохраним его в записи ТС и заполним по нему данные ТС.';
+      'Начните с техпаспорта. Мы сохраним его в записи транспортного средства и заполним по нему его данные.';
 
   @override
   String get drvRegGrantVoc => 'Техпаспорт (geran kenderaan) / VOC';
@@ -10301,7 +10302,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сфотографируйте всю страницу при хорошем освещении, чтобы читалась каждая строка.';
 
   @override
-  String get drvRegCheckVehicleDetails => 'Проверьте данные ТС';
+  String get drvRegCheckVehicleDetails =>
+      'Проверьте данные транспортного средства';
 
   @override
   String get drvRegGrantUnread =>
@@ -10315,7 +10317,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvRegVehicleGrant => 'Техпаспорт (geran kenderaan)';
 
   @override
-  String get drvRegSavedToVehicleRecord => 'Сохранено в записи этого ТС';
+  String get drvRegSavedToVehicleRecord =>
+      'Сохранено в записи этого транспортного средства';
 
   @override
   String get drvRegPlateNumber => 'Госномер';
@@ -10358,7 +10361,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Владелец совпадает с вашей компанией. Больше ничего не нужно.';
 
   @override
-  String get drvRegSaveVehicle => 'Сохранить ТС';
+  String get drvRegSaveVehicle => 'Сохранить транспорт';
 
   @override
   String get drvRegOneDetailMissing => 'Одной детали нет в техпаспорте';
@@ -10368,13 +10371,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvRegKeyInMissing =>
-      'Введите недостающее, как указано на вашем ТС, затем сохраните.';
+      'Введите недостающее, как указано на вашем транспорте, затем сохраните.';
 
   @override
   String get drvRegBackToDetails => 'Назад к данным';
 
   @override
-  String get drvRegYourVehicle => 'Ваше ТС';
+  String get drvRegYourVehicle => 'Ваш транспорт';
 
   @override
   String get drvRegAllPhotosAdded =>
@@ -10410,7 +10413,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvRegOptional => 'Необязательно';
 
   @override
-  String get drvRegPhotosOfVehicle => 'Фото ТС';
+  String get drvRegPhotosOfVehicle => 'Фото транспорта';
 
   @override
   String get drvRegPhotoFront => 'Спереди';
@@ -10446,7 +10449,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'Выберите хотя бы один тип «Услуги партнёра».';
+      'Выберите хотя бы один тип Partner Service.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10455,7 +10458,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvRegUploadVehicleDocsFirst =>
-      'Сначала загрузите все обязательные документы на ТС.';
+      'Сначала загрузите все обязательные документы на транспортное средство.';
 
   @override
   String get drvRegUploadDocsBeforeSubmit =>
@@ -10518,11 +10521,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Заполнено по вашему текущему местоположению. Измените, если будете работать в другом месте.';
 
   @override
-  String get drvRegChooseServiceType => 'Выберите тип «Услуги партнёра»';
+  String get drvRegChooseServiceType => 'Выберите тип Partner Service';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
-    return 'Доступно в $area. Выберите все услуги, которые будете оказывать. Услуги с меткой «Услуга с ТС» добавляют шаги для ТС.';
+    return 'Доступно в $area. Выберите все услуги, которые будете оказывать. Услуги с меткой «Услуга с транспортом» добавляют шаги для транспорта.';
   }
 
   @override
@@ -10545,7 +10548,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvRegProvidedPermitsNote =>
-      'Вы их не загружаете — GET.ride загружает их для вашего ТС. Они показаны здесь, чтобы вы видели, чего ждёт каждая услуга.';
+      'Вы их не загружаете — GET.ride загружает их для вашего транспортного средства. Они показаны здесь, чтобы вы видели, чего ждёт каждая услуга.';
 
   @override
   String drvRegPermitForService(String permit, String service) {
@@ -10554,7 +10557,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvRegProvidedPermitWaiting(String service) {
-    return 'GET.ride загрузит его для вашего ТС после одобрения. $service включится, как только оно появится.';
+    return 'GET.ride загрузит его для вашего транспортного средства после одобрения. $service включится, как только оно появится.';
   }
 
   @override
@@ -10596,13 +10599,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvRegKeepThisPhoto => 'Оставить это фото';
 
   @override
-  String get drvRegUploadVehicleDocs => 'Загрузите документы на ТС';
+  String get drvRegUploadVehicleDocs =>
+      'Загрузите документы на транспортное средство';
 
   @override
-  String get drvRegRegisterVehicleFirst => 'Сначала зарегистрируйте ТС.';
+  String get drvRegRegisterVehicleFirst =>
+      'Сначала зарегистрируйте транспортное средство.';
 
   @override
-  String get drvRegRegisterVehicleButton => 'Зарегистрировать ТС';
+  String get drvRegRegisterVehicleButton =>
+      'Зарегистрировать транспортное средство';
 
   @override
   String drvRegForVehicleTapEach(String vehicle) {
@@ -10610,10 +10616,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get drvRegYourVehicleLower => 'вашего ТС';
+  String get drvRegYourVehicleLower => 'вашего транспорта';
 
   @override
-  String get drvRegVehicleDocuments => 'Документы на ТС';
+  String get drvRegVehicleDocuments => 'Документы на транспортное средство';
 
   @override
   String get drvRegUploadEveryCompulsory =>
@@ -10650,7 +10656,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvRegAdminCheckingWithVehicle =>
-      'Администратор проверяет ваш документ, документы и ТС. Мы сообщим, когда всё будет готово.';
+      'Администратор проверяет ваш документ, документы и транспорт. Мы сообщим, когда всё будет готово.';
 
   @override
   String get drvRegAdminAskedChanges =>
@@ -10668,16 +10674,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvRegVehicleOverAge(String years) {
-    return 'Ваше ТС старше допустимых $years лет. Добавьте более новое ТС в любой момент в «Мои ТС», чтобы включить услугу.';
+    return 'Ваш транспорт старше допустимых $years лет. Добавьте более новый транспорт в любой момент в «Мой транспорт», чтобы включить услугу.';
   }
 
   @override
   String get drvRegDriveLockedWithVehicle =>
-      '«Вождение» заблокировано до одобрения. Партнёр и ТС проверяются вместе.';
+      '«Вождение» заблокировано до одобрения. Партнёр и транспорт проверяются вместе.';
 
   @override
   String get drvRegDriveLockedNoVehicle =>
-      '«Вождение» заблокировано до одобрения. Для этих услуг ТС не нужно.';
+      '«Вождение» заблокировано до одобрения. Для этих услуг транспорт не нужен.';
 
   @override
   String get drvRegYourDocuments => 'Ваши документы';
@@ -10688,7 +10694,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get drvRegAddManageVehicles => 'Добавить или управлять ТС';
+  String get drvRegAddManageVehicles => 'Добавить транспорт или управлять им';
 
   @override
   String get drvRegBackToDrive => 'Назад во «Вождение»';
@@ -11262,11 +11268,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvHomeExpiredDocBody(String documents) {
-    return 'Пока документ просрочен, это ТС не одобрено и не может выйти на линию. Загрузите продлённый документ — после проверки ТС снова одобрят.\n\n$documents';
+    return 'Пока документ просрочен, этот транспорт не одобрен и не может выйти на линию. Загрузите продлённый документ — после проверки транспорт снова одобрят.\n\n$documents';
   }
 
   @override
-  String get drvHomeUseAnotherVehicle => 'Выбрать другое ТС';
+  String get drvHomeUseAnotherVehicle => 'Выбрать другой транспорт';
 
   @override
   String get drvHomeUpdateDocument => 'Обновить документ';
@@ -11279,7 +11285,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'Ваш тип «Услуги партнёра» здесь недоступен.';
+      'Ваш тип Partner Service здесь недоступен.';
 
   @override
   String get drvHomeCantGoOnlineYet => 'Пока нельзя выйти на линию';
@@ -11289,7 +11295,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvHomeServiceNeedsDoc(String services, String document) {
-    return 'Для $services нужен документ «$document» для этого ТС.';
+    return 'Для $services нужен документ «$document» для этого транспорта.';
   }
 
   @override
@@ -11310,10 +11316,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvHomeUploadNow => 'Загрузить сейчас';
 
   @override
-  String get drvHomeNoVehicleChosen => 'ТС не выбрано';
+  String get drvHomeNoVehicleChosen => 'Транспорт не выбран';
 
   @override
-  String get drvHomeNoVehicleNeeded => 'ТС не требуется';
+  String get drvHomeNoVehicleNeeded => 'Транспорт не требуется';
 
   @override
   String drvHomeDrivingVehicle(String vehicle) {
@@ -11333,10 +11339,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvHomeActionSendOffer => 'отправить предложение';
 
   @override
-  String get drvHomeYourVehicle => 'Ваше ТС';
+  String get drvHomeYourVehicle => 'Ваш транспорт';
 
   @override
-  String get drvHomeFinishYourVehicle => 'Завершите настройку ТС';
+  String get drvHomeFinishYourVehicle => 'Завершите настройку транспорта';
 
   @override
   String drvHomeFinishVehicleBody(String vehicle, String step, String action) {
@@ -11344,40 +11350,40 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get drvHomeFinishVehicle => 'Завершить настройку ТС';
+  String get drvHomeFinishVehicle => 'Завершить настройку транспорта';
 
   @override
-  String get drvHomeNoVehicleReady => 'Нет ТС, готового к работе';
+  String get drvHomeNoVehicleReady => 'Нет транспорта, готового к работе';
 
   @override
   String drvHomeNoVehicleReadyBody(String action, String reasons) {
-    return 'Нужно ТС, прежде чем $action, а ни одно из ваших пока нельзя использовать.\n\n$reasons';
+    return 'Нужен транспорт, прежде чем $action, а ничего из вашего пока нельзя использовать.\n\n$reasons';
   }
 
   @override
-  String get drvHomeMyVehicles => 'Мои ТС';
+  String get drvHomeMyVehicles => 'Мой транспорт';
 
   @override
-  String get drvHomeChooseAVehicle => 'Выберите ТС';
+  String get drvHomeChooseAVehicle => 'Выберите транспорт';
 
   @override
   String drvHomeNeedVehicleAdd(String action) {
-    return 'Нужно ТС, прежде чем $action. Добавьте ТС, на котором ездите.';
+    return 'Нужен транспорт, прежде чем $action. Добавьте транспорт, на котором ездите.';
   }
 
   @override
-  String get drvHomeAddAVehicle => 'Добавить ТС';
+  String get drvHomeAddAVehicle => 'Добавить транспорт';
 
   @override
   String drvHomeNeedVehiclePick(String action) {
-    return 'Нужно ТС, прежде чем $action. Выберите то, на котором ездите.';
+    return 'Нужен транспорт, прежде чем $action. Выберите тот, на котором ездите.';
   }
 
   @override
-  String get drvHomeChooseVehicle => 'Выбрать ТС';
+  String get drvHomeChooseVehicle => 'Выбрать транспорт';
 
   @override
-  String get drvHomeChooseVehicleFirst => 'Сначала выберите ТС';
+  String get drvHomeChooseVehicleFirst => 'Сначала выберите транспорт';
 
   @override
   String get drvHomePremiumNeedsMore => 'Для Premium нужно больше';
@@ -11443,11 +11449,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'Здесь нет заказов для вашего типа «Услуги партнёра»';
+      'Здесь нет заказов для вашего типа Partner Service';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'Ваш тип «Услуги партнёра» недоступен в этом регионе.';
+      'Ваш тип Partner Service недоступен в этом регионе.';
 
   @override
   String get drvHomeBackOnline => 'Вы снова на линии';
@@ -11486,7 +11492,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvHomeMenu => 'Меню';
 
   @override
-  String get drvHomeNeedsActiveVehicle => 'Нужно активное ТС';
+  String get drvHomeNeedsActiveVehicle => 'Нужен активный транспорт';
 
   @override
   String get drvHomeDriverPermit => 'Разрешение водителя';
@@ -11860,10 +11866,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvTripCoverPhotos =>
-      'Сфотографируйте при получении и при передаче; фото хранятся с поездкой на случай претензии.';
+      'Сфотографируйте при заборе и при передаче; фото хранятся с поездкой на случай претензии.';
 
   @override
-  String get drvTripPickupPhoto => 'Фото при получении';
+  String get drvTripPickupPhoto => 'Фото при заборе';
 
   @override
   String get drvTripHandoverPhoto => 'Фото при передаче';
@@ -12028,23 +12034,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvTripStillNoMatch => 'Всё ещё не совпадает';
 
   @override
-  String get drvTripVehicleMismatch => 'ТС не совпадает';
+  String get drvTripVehicleMismatch => 'Транспорт не совпадает';
 
   @override
   String drvTripPickedNotPermit(String picked, String permit) {
-    return 'Выбранное ТС ($picked) не то, что указано в разрешении ($permit).';
+    return 'Выбранное транспортное средство ($picked) не то, что указано в разрешении ($permit).';
   }
 
   @override
   String drvTripMismatchBody(String permit, String selected) {
-    return 'Выбранное ТС не совпадает с разрешением.\n\nТС в разрешении: $permit\nВыбранное ТС: $selected\n\nВыберите ТС, указанное в разрешении.';
+    return 'Выбранное транспортное средство не совпадает с разрешением.\n\nТранспортное средство в разрешении: $permit\nВыбранное: $selected\n\nВыберите транспортное средство, указанное в разрешении.';
   }
 
   @override
   String get drvTripChooseAnother => 'Выбрать другое';
 
   @override
-  String get drvTripSelectVehicle => 'Выбрать ТС';
+  String get drvTripSelectVehicle => 'Выбрать транспорт';
 
   @override
   String get drvTripSelectTariff => 'Выбрать тариф';
@@ -12119,7 +12125,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvTripUpcomingAdvance(String minutes) {
-    return 'Забронируйте заказ, чтобы он стал вашим. Он придёт вам за $minutes мин до посадки.';
+    return 'Возьмите заказ, чтобы он стал вашим. Он придёт вам за $minutes мин до посадки.';
   }
 
   @override
@@ -12159,11 +12165,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvTripRideBooked(String time) {
-    return 'Поездка забронирована на $time. Пассажир уведомлён.';
+    return 'Поездка заказана на $time. Пассажир уведомлён.';
   }
 
   @override
-  String get drvTripBookThisRide => 'Забронировать поездку';
+  String get drvTripBookThisRide => 'Взять поездку';
 
   @override
   String get drvTripInterested => 'Интересует';
@@ -12186,7 +12192,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvTripNoScheduledAdvance(String minutes) {
-    return 'Забронируйте поездку во вкладке «Предстоящие». Она придёт вам за $minutes мин до посадки.';
+    return 'Возьмите поездку во вкладке «Предстоящие». Она придёт вам за $minutes мин до посадки.';
   }
 
   @override
@@ -12290,11 +12296,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvTripPhotoParcelPickup =>
-      'Сначала сфотографируйте посылку при получении.';
+      'Сначала сфотографируйте посылку при заборе.';
 
   @override
   String get drvTripPhotoCargoPickup =>
-      'Сначала сфотографируйте груз при получении.';
+      'Сначала сфотографируйте груз при погрузке.';
 
   @override
   String get drvTripPhotoParcelDrop =>
@@ -12560,7 +12566,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvTripTellUsMore => 'Расскажите подробнее';
 
   @override
-  String get drvVehNewVehicle => 'Новое ТС';
+  String get drvVehNewVehicle => 'Новый транспорт';
 
   @override
   String get drvVehRemoveDraftQ => 'Удалить этот черновик?';
@@ -12572,7 +12578,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehRemoveDraftBody =>
-      'Этот черновик ТС и введённые данные будут удалены. Можно добавить его снова позже.';
+      'Этот черновик транспорта и введённые данные будут удалены. Можно добавить его снова позже.';
 
   @override
   String get drvVehKeep => 'Оставить';
@@ -12590,26 +12596,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehCantRemove =>
-      'Это ТС больше нельзя удалить: оно отправлено на проверку или используется. Обратитесь в поддержку, если его нужно убрать.';
+      'Этот транспорт больше нельзя удалить: он отправлен на проверку или используется. Обратитесь в поддержку, если его нужно убрать.';
 
   @override
-  String get drvVehAddVehicle => 'Добавить ТС';
+  String get drvVehAddVehicle => 'Добавить транспорт';
 
   @override
-  String get drvVehMyVehicles => 'Мои ТС';
+  String get drvVehMyVehicles => 'Мой транспорт';
 
   @override
-  String get drvVehLoadVehiclesError => 'Не удалось загрузить ваши ТС';
+  String get drvVehLoadVehiclesError => 'Не удалось загрузить ваш транспорт';
 
   @override
   String get drvVehTryAgain => 'Попробовать снова';
 
   @override
-  String get drvVehNoVehicles => 'ТС пока нет';
+  String get drvVehNoVehicles => 'Транспорта пока нет';
 
   @override
   String get drvVehNoVehiclesBody =>
-      'Добавьте ТС, на котором будете ездить. Администратор проверит его, прежде чем вы сможете его использовать.';
+      'Добавьте транспорт, на котором будете ездить. Администратор проверит его, прежде чем вы сможете его использовать.';
 
   @override
   String get drvVehDriverRequestOne => '1 запрос водителя';
@@ -12621,7 +12627,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehDriverRequestsBody =>
-      'Одобряйте или отклоняйте водителей, добавленных к вашим ТС.';
+      'Одобряйте или отклоняйте водителей, добавленных к вашему транспорту.';
 
   @override
   String drvVehStatus(String status) {
@@ -12659,11 +12665,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehKeepOneService =>
-      'Оставьте для этого ТС хотя бы одну услугу.';
+      'Оставьте для этого транспорта хотя бы одну услугу.';
 
   @override
   String drvVehRemoveServiceQ(String service) {
-    return 'Не использовать это ТС для $service?';
+    return 'Не использовать этот транспорт для $service?';
   }
 
   @override
@@ -12680,7 +12686,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get drvVehServicesTitle => 'Услуги для этого ТС';
+  String get drvVehServicesTitle => 'Услуги для этого транспорта';
 
   @override
   String get drvVehServicesBody =>
@@ -12688,21 +12694,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvVehDocOnlyFor(String document, String services) {
-    return '«$document» нужен только для $services. Можно отправить без него: $services останется выключенным для этого ТС, пока документ не загружен и не одобрен, и его попросят, когда вы выйдете на линию.';
+    return '«$document» нужен только для $services. Можно отправить без него: $services останется выключенным для этого транспорта, пока документ не загружен и не одобрен, и его попросят, когда вы выйдете на линию.';
   }
 
   @override
   String get drvVehAndJoin => ' и ';
 
   @override
-  String get drvVehRemovedTitle => 'Это ТС удалено';
+  String get drvVehRemovedTitle => 'Этот транспорт удалён';
 
   @override
   String get drvVehRemovedBody =>
-      'Его больше нет в вашем аккаунте. Добавьте ТС снова или выберите другое.';
+      'Его больше нет в вашем аккаунте. Добавьте транспорт снова или выберите другой.';
 
   @override
-  String get drvVehLoadVehicleError => 'Не удалось загрузить ТС';
+  String get drvVehLoadVehicleError => 'Не удалось загрузить транспорт';
 
   @override
   String get drvVehAllStepsComplete => 'Все шаги выполнены';
@@ -12738,7 +12744,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehAddGrantBody =>
-      'Техпаспорт (geran kenderaan) или MyJPJ e-VOC. Мы прочитаем из него госномер, марку и модель, год и владельца. Если вы уже начинали регистрировать это ТС, продолжите с того места, где остановились.';
+      'Техпаспорт (geran kenderaan) или MyJPJ e-VOC. Мы прочитаем из него госномер, марку и модель, год и владельца. Если вы уже начинали регистрировать это транспортное средство, продолжите с того места, где остановились.';
 
   @override
   String get drvVehGrantPhotoHint =>
@@ -12781,7 +12787,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvVehAsOnGrant => 'Как в техпаспорте.';
 
   @override
-  String get drvVehAsRegistered => 'Как зарегистрировано для этого ТС.';
+  String get drvVehAsRegistered =>
+      'Как зарегистрировано для этого транспортного средства.';
 
   @override
   String get drvVehCouldntReadMakeModel =>
@@ -12797,7 +12804,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvVehModel => 'Модель';
 
   @override
-  String get drvVehPhotosTitle => 'Фото ТС';
+  String get drvVehPhotosTitle => 'Фото транспорта';
 
   @override
   String get drvVehPhotosBody =>
@@ -12819,20 +12826,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvVehAddAllPhotos => 'Добавьте все четыре фото';
 
   @override
-  String get drvVehOwnerTitle => 'Кто владелец ТС?';
+  String get drvVehOwnerTitle => 'Кто владелец транспортного средства?';
 
   @override
   String get drvVehOwnerBody =>
       'Зарегистрированный владелец, как в регистрационной карте.';
 
   @override
-  String get drvVehOwnQ => 'Это ваше собственное ТС?';
+  String get drvVehOwnQ => 'Это ваш собственный транспорт?';
 
   @override
-  String get drvVehOwnYes => 'Это моё ТС';
+  String get drvVehOwnYes => 'Это мой транспорт';
 
   @override
-  String get drvVehOwnNo => 'Это чужое ТС';
+  String get drvVehOwnNo => 'Это чужой транспорт';
 
   @override
   String get drvVehOwnerName => 'Имя владельца';
@@ -12847,14 +12854,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvVehSelectOption => 'Выберите вариант, чтобы продолжить';
 
   @override
-  String get drvVehDocsTitle => 'Документы на ТС';
+  String get drvVehDocsTitle => 'Документы на транспортное средство';
 
   @override
   String get drvVehDocsBody =>
       'Нажмите на документ, чтобы загрузить его. Перед отправкой нужны все обязательные.';
 
   @override
-  String get drvVehVehicleAge => 'Возраст ТС';
+  String get drvVehVehicleAge => 'Возраст транспорта';
 
   @override
   String drvVehMadeYear(String year) {
@@ -12862,7 +12869,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get drvVehRequiredDocs => 'Обязательные документы на ТС';
+  String get drvVehRequiredDocs =>
+      'Обязательные документы на транспортное средство';
 
   @override
   String get drvVehSubmitForReview => 'Отправить на проверку';
@@ -12875,7 +12883,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehPermitBody =>
-      'Разрешения на это ТС — показывайте по требованию';
+      'Разрешения на это транспортное средство — показывайте по требованию';
 
   @override
   String get drvVehReuploadHint =>
@@ -12891,13 +12899,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehHandBackBody =>
-      'Вы перестанете ездить на этом ТС, и его сможет взять другой назначенный водитель.';
+      'Вы перестанете ездить на этом транспорте, и его сможет взять другой назначенный водитель.';
 
   @override
   String get drvVehHandBack => 'Вернуть';
 
   @override
-  String get drvVehCouldntLoadVehicles => 'Не удалось загрузить ваши ТС';
+  String get drvVehCouldntLoadVehicles => 'Не удалось загрузить ваш транспорт';
 
   @override
   String get drvVehLoading => 'Загрузка…';
@@ -12907,7 +12915,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehPickerNoVehicles =>
-      'ТС пока нет. Добавьте своё или попросите администратора назначить вас на ТС.';
+      'Транспорта пока нет. Добавьте свой или попросите администратора назначить вам транспорт.';
 
   @override
   String get drvVehServices => 'Услуги';
@@ -12916,7 +12924,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvVehChange => 'Сменить';
 
   @override
-  String get drvVehNoVehicleSelected => 'ТС не выбрано';
+  String get drvVehNoVehicleSelected => 'Транспорт не выбран';
 
   @override
   String get drvVehSelect => 'Выбрать';
@@ -12925,30 +12933,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvVehDriving => 'За рулём';
 
   @override
-  String get drvVehVehicle => 'ТС';
+  String get drvVehVehicle => 'Транспорт';
 
   @override
-  String get drvVehChooseVehicle => 'Выберите ТС';
+  String get drvVehChooseVehicle => 'Выберите транспорт';
 
   @override
   String get drvVehOneDriverAtATime =>
-      'Одно ТС одновременно может использовать только один водитель.';
+      'Один транспорт одновременно может использовать только один водитель.';
 
   @override
   String get drvVehSearchPlateModel => 'Поиск по госномеру или модели';
 
   @override
-  String get drvVehAddOrFinish => 'Добавьте ТС или завершите его настройку';
+  String get drvVehAddOrFinish =>
+      'Добавьте транспорт или завершите его настройку';
 
   @override
   String get drvVehSetByGetRide => 'Задано GET.ride';
 
   @override
-  String get drvVehServiceLabel => 'Услуга ТС *';
+  String get drvVehServiceLabel => 'Услуга транспорта *';
 
   @override
   String get drvVehServiceHelper =>
-      'Заказы, которые берёт это ТС. GET.ride проверяет это при рассмотрении. Если для марки и модели GET.ride задал услугу, она заполняется за вас.';
+      'Заказы, которые берёт этот транспорт. GET.ride проверяет это при рассмотрении. Если для марки и модели GET.ride задал услугу, она заполняется за вас.';
 
   @override
   String drvVehServiceFromMakeModel(String service) {
@@ -12962,14 +12971,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehAgePausedBody =>
-      'Можно продолжить. Другие услуги работают с этим ТС; приостановленная включится, когда позже добавите более новое ТС.';
+      'Можно продолжить. Другие услуги работают с этим транспортом; приостановленная включится, когда позже добавите более новый транспорт.';
 
   @override
   String get drvVehAgeRemindBody =>
       'Мы напомним за год до достижения ограничения.';
 
   @override
-  String get drvVehPermitsTitle => 'Разрешения на ТС';
+  String get drvVehPermitsTitle => 'Разрешения на транспортное средство';
 
   @override
   String get drvVehPermitsBody =>
@@ -12983,11 +12992,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehNoDriverRequestsBody =>
-      'Когда кого-то добавят водителем вашего ТС, запрос появится здесь, чтобы вы одобрили или отклонили его.';
+      'Когда кого-то добавят водителем вашего транспорта, запрос появится здесь, чтобы вы одобрили или отклонили его.';
 
   @override
   String drvVehCanNowDriveYours(String name) {
-    return '$name теперь может ездить на вашем ТС.';
+    return '$name теперь может ездить на вашем транспорте.';
   }
 
   @override
@@ -13001,13 +13010,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get drvVehNotYourVehicle => 'Это ТС зарегистрировано не на вас.';
+  String get drvVehNotYourVehicle =>
+      'Это транспортное средство зарегистрировано не на вас.';
 
   @override
   String get drvVehCouldntSave => 'Не удалось сохранить. Попробуйте снова.';
 
   @override
-  String get drvVehWantsToDriveYours => 'Хочет ездить на вашем ТС';
+  String get drvVehWantsToDriveYours => 'Хочет ездить на вашем транспорте';
 
   @override
   String drvVehWantsToDrive(String vehicle) {
@@ -13078,7 +13088,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehScanBody =>
-      'Органы власти могут отсканировать это, чтобы проверить номер разрешения, IC, ТС и срок действия.';
+      'Органы власти могут отсканировать это, чтобы проверить номер разрешения, IC, транспортное средство и срок действия.';
 
   @override
   String drvVehReviewStatus(String status) {
@@ -13108,7 +13118,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvVehReadyToDrive => 'Готово к поездке';
 
   @override
-  String get drvVehNoVehicleYet => 'ТС ещё не выбрано';
+  String get drvVehNoVehicleYet => 'Транспорт ещё не выбран';
 
   @override
   String drvVehDrivingPlate(String plate) {
@@ -13131,13 +13141,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvVehPermitExpired => 'Разрешение просрочено';
 
   @override
-  String get drvVehVehicleMismatch => 'ТС не совпадает';
+  String get drvVehVehicleMismatch => 'Транспорт не совпадает';
 
   @override
   String get drvVehClose => 'Закрыть';
 
   @override
-  String get drvVehChooseVehicleBtn => 'Выбрать ТС';
+  String get drvVehChooseVehicleBtn => 'Выбрать транспорт';
 
   @override
   String get drvVehMyPermit => 'Моё разрешение';
@@ -13150,7 +13160,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvVehNoPermitsBody =>
-      'Для вашего ТС в месте его регистрации разрешение не требуется.';
+      'Для вашего транспортного средства в месте его регистрации разрешение не требуется.';
 
   @override
   String get drvVehOwnPermits => 'Ваши личные разрешения';
@@ -13438,7 +13448,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get drvCityPostInstant => 'Мгновенное бронирование';
+  String get drvCityPostInstant => 'Мгновенный заказ';
 
   @override
   String get drvCityPostIApprove => 'Я одобряю пассажиров';
@@ -13537,12 +13547,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvCityCancelBookingsOne(String count) {
-    return '$count бронирование отменяется, пассажирам сообщат. С вас может взиматься штраф за отказ региона каждого пассажира, по разу за каждого.';
+    return '$count заказ отменяется, пассажирам сообщат. С вас может взиматься штраф за отказ региона каждого пассажира, по разу за каждого.';
   }
 
   @override
   String drvCityCancelBookingsMany(String count) {
-    return 'Отменяется бронирований: $count, пассажирам сообщат. С вас может взиматься штраф за отказ региона каждого пассажира, по разу за каждого.';
+    return 'Отменяется заказов: $count, пассажирам сообщат. С вас может взиматься штраф за отказ региона каждого пассажира, по разу за каждого.';
   }
 
   @override
@@ -13794,7 +13804,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvCityBannerLine(String ref, String keep) {
-    return 'Бронирование $ref · вся машина · $keep';
+    return 'Заказ $ref · вся машина · $keep';
   }
 
   @override
@@ -13835,12 +13845,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvCityDoneCash(String ref, String amount) {
-    return 'Бронирование $ref · $amount наличными';
+    return 'Заказ $ref · $amount наличными';
   }
 
   @override
   String drvCityDoneApp(String ref, String amount) {
-    return 'Бронирование $ref · $amount в приложении';
+    return 'Заказ $ref · $amount в приложении';
   }
 
   @override
@@ -13850,24 +13860,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String drvCityBookingRef(String ref) {
-    return 'Бронирование $ref';
+    return 'Заказ $ref';
   }
 
   @override
   String get drvCityRiderRated => 'Пассажир оценил вас';
 
   @override
-  String get drvCityTitle => 'Межгород';
+  String get drvCityTitle => 'City to City';
 
   @override
   String get drvCityBlockedTitle =>
-      'Вы пока не можете брать междугородние поездки';
+      'Вы пока не можете брать поездки City to City';
 
   @override
   String get drvCitySkipNoPenalty => 'Пропускайте любой запрос: без штрафа';
 
   @override
-  String get drvCityNoRequestsTitle => 'Сейчас нет междугородних запросов';
+  String get drvCityNoRequestsTitle => 'Сейчас нет запросов City to City';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -13902,7 +13912,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Для большинства маршрутов нужно несколько лет стажа. Укажите, когда впервые получили права.';
 
   @override
-  String get drvCityNoTripsTitle => 'Междугородних поездок пока нет';
+  String get drvCityNoTripsTitle => 'Поездок City to City пока нет';
 
   @override
   String get drvCityNoTripsBody =>
@@ -14305,10 +14315,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get drvMoneyTelematics => 'Телематика';
 
   @override
-  String get drvMoneyVehicle => 'ТС';
+  String get drvMoneyVehicle => 'Транспорт';
 
   @override
-  String get drvMoneyAllMyVehicles => 'Все мои ТС';
+  String get drvMoneyAllMyVehicles => 'Весь мой транспорт';
 
   @override
   String get drvMoneyTelematicsLoadError => 'Не удалось загрузить телематику';
@@ -14429,13 +14439,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeFaresHereNow => 'Тарифы здесь сейчас';
 
   @override
-  String get homePickupWait => 'Ожидание подачи';
+  String get homePickupWait => 'Ожидание при посадке';
 
   @override
   String get homeNextHour => 'Ближайший час';
 
   @override
-  String get homeSetPickupHere => 'Подача сюда';
+  String get homeSetPickupHere => 'Посадка здесь';
 
   @override
   String get homeSharedWithFamily => 'Видно семье';
@@ -14516,13 +14526,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homePickupPoint => 'Место подачи';
+  String get homePickupPoint => 'Место посадки';
 
   @override
-  String get homeSetPickupShort => 'Указать подачу';
+  String get homeSetPickupShort => 'Указать посадку';
 
   @override
-  String get homeSetPickupLocation => 'Указать место подачи';
+  String get homeSetPickupLocation => 'Указать место посадки';
 
   @override
   String get homeFindingAddress => 'Ищем адрес…';
@@ -14564,7 +14574,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeEnterYourRoute => 'Укажите маршрут';
 
   @override
-  String get homeTapMapPickup => 'Нажмите на карту, чтобы указать место подачи';
+  String get homeTapMapPickup =>
+      'Нажмите на карту, чтобы указать место посадки';
 
   @override
   String get homeTapMapDestination =>
@@ -14604,7 +14615,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get homeNoPlaceFeeAtThatTime =>
-      'В это время подачи сбор за место не взимается.';
+      'В это время посадки сбор за место не взимается.';
 
   @override
   String get homeCancel => 'Отмена';
@@ -14613,7 +14624,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeBook => 'Заказать';
 
   @override
-  String get homePickup => 'Место подачи';
+  String get homePickup => 'Место посадки';
 
   @override
   String get homeDestination => 'Пункт назначения';
@@ -14651,12 +14662,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String homeScheduledMessage(String when) {
-    return 'Подача $when. Мы найдём водителя заранее и сообщим вам.';
+    return 'Посадка $when. Мы найдём водителя заранее и сообщим вам.';
   }
 
   @override
   String homeScheduledForMessage(String when, String name) {
-    return 'Подача $when для $name. Мы найдём водителя заранее и сообщим вам.';
+    return 'Посадка $when для $name. Мы найдём водителя заранее и сообщим вам.';
   }
 
   @override
@@ -14700,12 +14711,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String homeHireScheduledMessage(String when, String hire) {
-    return 'Подача $when · $hire. Мы найдём водителя заранее и сообщим вам.';
+    return 'Посадка $when · $hire. Мы найдём водителя заранее и сообщим вам.';
   }
 
   @override
   String homeHireScheduledForMessage(String when, String hire, String name) {
-    return 'Подача $when · $hire для $name. Мы найдём водителя заранее и сообщим вам.';
+    return 'Посадка $when · $hire для $name. Мы найдём водителя заранее и сообщим вам.';
   }
 
   @override
@@ -14800,7 +14811,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeEditPassengerDetails => 'Изменить данные пассажира';
 
   @override
-  String get confirmPickup => 'Подача';
+  String get confirmPickup => 'Посадка';
 
   @override
   String get confirmDropOff => 'Высадка';
@@ -14811,7 +14822,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get confirmSetPickup => 'Указать подачу';
+  String get confirmSetPickup => 'Указать посадку';
 
   @override
   String get confirmSetEntrance => 'Указать вход';
@@ -15057,7 +15068,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String confirmDriverThereAt(String pickup) {
-    return 'Водитель приедет в $pickup. Отменить можно до подачи.';
+    return 'Водитель приедет в $pickup. Отменить можно до посадки.';
   }
 
   @override
@@ -15065,7 +15076,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String confirmBookPickupRange(String from, String days) {
-    return 'Закажите подачу не раньше чем через $from и не позже чем через $days.';
+    return 'Время посадки — не раньше чем через $from и не позже чем через $days.';
   }
 
   @override
@@ -15135,7 +15146,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String confirmPromoPickupAt(String time) {
-    return 'Подача $time';
+    return 'Посадка $time';
   }
 
   @override
@@ -15261,7 +15272,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'Глава семьи';
+  String get confirmFamilyHost => 'Организатор Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15358,7 +15369,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get trackLocShareSheetTitle =>
-      'Подача проще, если делиться местоположением';
+      'Посадка проще, если делиться местоположением';
 
   @override
   String get trackLocShareSheetBody =>
@@ -15816,10 +15827,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Общаться здесь могут только пассажир и водитель этой поездки.';
 
   @override
-  String get tripChatYourDriverC2c => 'Ваш водитель · Междугородняя';
+  String get tripChatYourDriverC2c => 'Ваш водитель · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Ваш пассажир · Междугородняя';
+  String get tripChatYourPassengerC2c => 'Ваш пассажир · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16079,7 +16090,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tripSafetyReportIncludes =>
-      'К жалобе прилагаются поездка, маршрут, цена и данные водителя.';
+      'К жалобе прилагаются поездка, маршрут, стоимость и данные водителя.';
 
   @override
   String get tripSafetyTellUsMore => 'Расскажите подробнее (необязательно)';
@@ -16161,7 +16172,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String tripScheduledLateFee(String minutes, String fee) {
-    return 'До подачи меньше $minutes мин, поэтому взимается сбор за позднюю отмену $fee. Он спишется с вашего GET wallet или добавится к следующей поездке.';
+    return 'До посадки меньше $minutes мин, поэтому взимается сбор за позднюю отмену $fee. Он спишется с вашего GET wallet или добавится к следующей поездке.';
   }
 
   @override
@@ -16205,7 +16216,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Отправлено. Сообщим, когда водитель ответит.';
 
   @override
-  String get tripScheduledPickup => 'Место подачи';
+  String get tripScheduledPickup => 'Место посадки';
 
   @override
   String get tripScheduledNoDropOff => 'Место высадки не указано';
@@ -16652,7 +16663,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'Междугородняя: вы должны $amount';
+    return 'City to City: вы должны $amount';
   }
 
   @override
@@ -17488,7 +17499,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get accountShareInvite => 'Поделиться приглашением';
 
   @override
-  String get accountJoinMeSubject => 'Присоединяйся ко мне в GET.ride';
+  String get accountJoinMeSubject => 'Присоединяйтесь ко мне в GET.ride';
 
   @override
   String get accountReferred => 'По приглашению';
@@ -17505,13 +17516,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get accountPosterBody =>
-      'Зарегистрируйся с этим кодом — и мы оба получим бонусные GET.coin на поездки.';
+      'Зарегистрируйтесь с этим кодом — и мы оба получим бонусные GET.coin на поездки.';
 
   @override
-  String get accountPosterForYou => 'тебе';
+  String get accountPosterForYou => 'вам';
 
   @override
-  String get accountPosterForYourFriend => 'твоему другу';
+  String get accountPosterForYourFriend => 'вашему другу';
 
   @override
   String accountPosterForName(String name) {
@@ -17523,7 +17534,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get accountPosterScan =>
-      'Отсканируй, чтобы скачать GET.ride и присоединиться';
+      'Отсканируйте, чтобы скачать GET.ride и присоединиться';
 
   @override
   String get accountYourInviteCard => 'Ваша карточка-приглашение';
@@ -18738,7 +18749,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get courierAddonRoundTrip => 'Туда и обратно';
 
   @override
-  String get courierAddonStairsPickup => 'Лестница в месте отправки';
+  String get courierAddonStairsPickup => 'Лестница в месте забора';
 
   @override
   String courierAddonFloorsPrice(String price) {
@@ -18817,7 +18828,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String courierClaimCoveredUpTo(String amount) {
-    return 'Ваша посылка была застрахована на сумму до $amount. Фото при получении и при передаче хранятся вместе с поездкой.';
+    return 'Ваша посылка была застрахована на сумму до $amount. Фото при заборе и при передаче хранятся вместе с поездкой.';
   }
 
   @override
@@ -18894,7 +18905,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get courierStreetBuilding => 'Улица, дом';
 
   @override
-  String get courierPickup => 'Место отправки';
+  String get courierPickup => 'Место забора';
 
   @override
   String get courierDropOff => 'Место доставки';
@@ -19017,7 +19028,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get freightScheduledUnavailable => 'Поездки по расписанию недоступны.';
+  String get freightScheduledUnavailable =>
+      'Запланированные поездки недоступны.';
 
   @override
   String freightSchedulingFee(String amount) {
@@ -19283,7 +19295,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get freightOfferGone => 'Это предложение больше недоступно.';
 
   @override
-  String get cityToCity => 'Межгород';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19305,7 +19317,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Междугородних поездок пока нет. Спланируйте поездку выше.';
+      'Поездок City to City пока нет. Спланируйте поездку выше.';
 
   @override
   String get cityOffersFromDrivers => 'Предложения водителей';
@@ -19403,7 +19415,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cityDriverPhoneNotYet => 'Телефон водителя пока недоступен.';
 
   @override
-  String get cityCancelBookingQ => 'Отменить это бронирование?';
+  String get cityCancelBookingQ => 'Отменить этот заказ?';
 
   @override
   String cityCancelFeeHeld(String hours, String fee) {
@@ -19424,7 +19436,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сейчас отмена бесплатна. Водитель получит уведомление.';
 
   @override
-  String get cityKeepBooking => 'Оставить бронирование';
+  String get cityKeepBooking => 'Оставить заказ';
 
   @override
   String cityCancelAndPay(String amount) {
@@ -19432,29 +19444,29 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get cityCancelBooking => 'Отменить бронирование';
+  String get cityCancelBooking => 'Отменить заказ';
 
   @override
   String cityCancelledHeldLessFee(String fee) {
-    return 'Бронирование отменено. Удержанная сумма возвращена вам за вычетом платы за отмену $fee.';
+    return 'Заказ отменён. Удержанная сумма возвращена вам за вычетом платы за отмену $fee.';
   }
 
   @override
   String cityCancelledWalletFee(String fee) {
-    return 'Бронирование отменено. С вашего GET wallet списано $fee.';
+    return 'Заказ отменён. С вашего GET wallet списано $fee.';
   }
 
   @override
   String get cityCancelledHeldBack =>
-      'Бронирование отменено. Удержанная сумма возвращена в ваш кошелёк.';
+      'Заказ отменён. Удержанная сумма возвращена в ваш кошелёк.';
 
   @override
   String cityCancelledFeeOwed(String fee) {
-    return 'Бронирование отменено. На вашем GET wallet не хватило средств, поэтому плата $fee числится как долг.';
+    return 'Заказ отменён. На вашем GET wallet не хватило средств, поэтому плата $fee числится как долг.';
   }
 
   @override
-  String get cityBookingCancelled => 'Бронирование отменено.';
+  String get cityBookingCancelled => 'Заказ отменён.';
 
   @override
   String get cityChat => 'Чат';
@@ -19473,7 +19485,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String cityBookingLine(String ref, String kind, String price) {
-    return 'Бронирование $ref · $kind · $price';
+    return 'Заказ $ref · $kind · $price';
   }
 
   @override
@@ -19516,17 +19528,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String cityDoneInCash(String ref, String price) {
-    return 'Бронирование $ref · $price наличными';
+    return 'Заказ $ref · $price наличными';
   }
 
   @override
   String cityDoneToPayInApp(String ref, String price) {
-    return 'Бронирование $ref · $price к оплате в приложении';
+    return 'Заказ $ref · $price к оплате в приложении';
   }
 
   @override
   String cityDoneInApp(String ref, String price) {
-    return 'Бронирование $ref · $price в приложении';
+    return 'Заказ $ref · $price в приложении';
   }
 
   @override
@@ -19700,7 +19712,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'Глава семьи';
+  String get cityFamilyHost => 'Организатор Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19955,7 +19967,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cityFixedFare =>
-      'Все водители на этом маршруте работают по фиксированной цене.';
+      'Все водители на этом маршруте работают по фиксированной стоимости.';
 
   @override
   String cityRoundedTo(String amount) {
@@ -19967,7 +19979,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Рекомендуется $suggested: тариф $card + Межгород $addOn';
+    return 'Рекомендуется $suggested: тариф $card + City to City $addOn';
   }
 
   @override
@@ -19978,7 +19990,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Межгород пока недоступен: $place.';
+    return 'City to City пока недоступен: $place.';
   }
 
   @override
@@ -20260,7 +20272,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String hireClockStarts(String duration) {
-    return 'Отсчёт начнётся, когда начнётся поездка. Забронировано: $duration.';
+    return 'Отсчёт начнётся, когда начнётся поездка. Заказано: $duration.';
   }
 
   @override
@@ -20307,12 +20319,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String hireBookLeadHours(String hours) {
-    return 'Бронируйте минимум за $hours ч.';
+    return 'Заказывайте минимум за $hours ч.';
   }
 
   @override
   String hireBookAheadDays(String days) {
-    return 'Бронируйте не более чем за $days дн.';
+    return 'Заказывайте не более чем за $days дн.';
   }
 
   @override
@@ -20503,11 +20515,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hirePayAllNow => 'Оплатить всё сейчас';
 
   @override
-  String get hireBook => 'Забронировать';
+  String get hireBook => 'Заказать';
 
   @override
   String hireBookPayNow(String amount) {
-    return 'Забронировать · оплатить $amount сейчас';
+    return 'Заказать · оплатить $amount сейчас';
   }
 
   @override
@@ -20625,7 +20637,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String myRideBookedDirectly(String name) {
-    return 'Прямое бронирование: $name';
+    return 'Прямой заказ: $name';
   }
 
   @override
@@ -20691,7 +20703,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get myRideIntro =>
-      'Бронируйте с включённым My Ride, и ваш запрос сначала получат эти водители. Если никто не возьмёт вовремя, он откроется всем водителям поблизости.';
+      'Заказывайте с включённым My Ride, и ваш запрос сначала получат эти водители. Если никто не возьмёт вовремя, он откроется всем водителям поблизости.';
 
   @override
   String get myRideKeepDrivers => 'Сохраняйте водителей, которые вам нравятся';
@@ -20705,7 +20717,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get myRideStepBook =>
-      'При бронировании включите My Ride: ваши водители увидят запрос первыми, затем он откроется всем поблизости.';
+      'При заказе включите My Ride: ваши водители увидят запрос первыми, затем он откроется всем поблизости.';
 
   @override
   String get myRideDriverAdded => 'Водитель добавлен в My Ride';
@@ -20789,12 +20801,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get myRideContinue => 'Продолжить';
 
   @override
-  String get myRideDefaultOn =>
-      'Включать My Ride по умолчанию при бронировании';
+  String get myRideDefaultOn => 'Включать My Ride по умолчанию при заказе';
 
   @override
   String get myRideDefaultOnHelp =>
-      'Бронирования начинаются с уже выбранными доступными водителями.';
+      'Заказы начинаются с уже выбранными доступными водителями.';
 
   @override
   String get myRideMaxDistance => 'Максимальное расстояние';
@@ -20943,7 +20954,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get familyChildAdded =>
-      'Добавлено. Заказывайте поездки ребёнку с любого экрана бронирования.';
+      'Добавлено. Заказывайте поездки ребёнку с любого экрана заказа.';
 
   @override
   String get familyAddChildTitle => 'Добавить ребёнка';
@@ -21009,10 +21020,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get familyRemove => 'Удалить';
 
   @override
-  String get familyTitle => 'Семья';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'Семья пока недоступна в вашем регионе';
+  String get familyNotAvailable => 'Family пока недоступен в вашем регионе';
 
   @override
   String get familyRideAsFamily => 'Ездите всей семьёй';
@@ -21306,7 +21317,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get familyInviteAppBar => 'Приглашение в семью';
+  String get familyInviteAppBar => 'Приглашение в Family';
 
   @override
   String get familyNotNow => 'Не сейчас';

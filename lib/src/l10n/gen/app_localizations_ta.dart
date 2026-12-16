@@ -118,7 +118,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String gigDelRatesLocked(String line) {
-    return '$line. உங்கள் பங்குதாரர் வகை get.ride கட்டணங்களைப் பயன்படுத்துகிறது.';
+    return '$line. உங்கள் கூட்டாளர் வகை get.ride கட்டணங்களைப் பயன்படுத்துகிறது.';
   }
 
   @override
@@ -354,7 +354,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get gigDelAnotherPlace => 'வேறு இடம்';
 
   @override
-  String get gigDelPickupLocation => 'எடுக்கும் இருப்பிடம்';
+  String get gigDelPickupLocation => 'எடுக்கும் இடம்';
 
   @override
   String get gigDelChange => 'மாற்று';
@@ -1365,7 +1365,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String gigSetFareFixed(String fare) {
-    return 'உங்கள் பங்குதாரர் வகை get.ride நிர்ணயித்த கட்டணத்தைப் பயன்படுத்துகிறது: $fare.';
+    return 'உங்கள் கூட்டாளர் வகை get.ride நிர்ணயித்த கட்டணத்தைப் பயன்படுத்துகிறது: $fare.';
   }
 
   @override
@@ -2034,7 +2034,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'இங்கே உங்கள் பங்குதாரர் சேவை வகைக்கு myGiG வழங்கப்படவில்லை.';
+      'இங்கே உங்கள் Partner Service வகைக்கு myGiG வழங்கப்படவில்லை.';
 
   @override
   String get gigSetSheetIntro =>
@@ -3703,7 +3703,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get apprUseReading => 'வாசிப்பைப் பயன்படுத்து';
 
   @override
-  String get apprSourcePartner => 'பங்குதாரர் பதிவு';
+  String get apprSourcePartner => 'கூட்டாளர் பதிவு';
 
   @override
   String get apprSourceVehicle => 'வாகன ஆவணம்';
@@ -3771,7 +3771,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get apprKindUser => 'பயனர்';
 
   @override
-  String get apprKindPartner => 'பங்குதாரர்';
+  String get apprKindPartner => 'கூட்டாளர்';
 
   @override
   String get apprKindVehicle => 'வாகனம்';
@@ -3795,7 +3795,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get apprEveryone => 'அனைவரும்';
 
   @override
-  String get apprPartners => 'பங்குதாரர்கள்';
+  String get apprPartners => 'கூட்டாளர்கள்';
 
   @override
   String get apprUsers => 'பயனர்கள்';
@@ -3806,11 +3806,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get apprNoPartnersPendingUpload =>
-      'எந்தப் பங்குதாரருக்கும் பதிவேற்ற நிலுவையில் ஆவணம் இல்லை.';
+      'எந்தக் கூட்டாளருக்கும் பதிவேற்ற நிலுவையில் ஆவணம் இல்லை.';
 
   @override
   String get apprPuPartnersHeader =>
-      'வழங்குநர்கள் · பங்குதாரர்கள் · ஓட்டுநர்கள்';
+      'வழங்குநர்கள் · கூட்டாளர்கள் · ஓட்டுநர்கள்';
 
   @override
   String get apprPuUsersHeader => 'பயனர்கள்';
@@ -4124,7 +4124,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'பெயர், தொலைபேசி, பிளேட் அல்லது அடையாள எண்ணைத் தேடு';
 
   @override
-  String get apprAllPartners => 'அனைத்துப் பங்குதாரர்கள்';
+  String get apprAllPartners => 'அனைத்துக் கூட்டாளர்கள்';
 
   @override
   String get apprAllVehicles => 'அனைத்து வாகனங்கள்';
@@ -4311,7 +4311,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String apprApproveNameAsPartnerQ(String name) {
-    return '$name-ஐப் பங்குதாரராக ஒப்புதல் அளிக்கவா?';
+    return '$name-ஐக் கூட்டாளராக ஒப்புதல் அளிக்கவா?';
   }
 
   @override
@@ -4319,7 +4319,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get apprApprovePartnerBody =>
-      'அனைத்துக் கட்டாய ஆவணங்களும் ஒப்புதல் பெற்றன. இந்தப் பங்குதாரருக்கு ஒப்புதல் அளிக்கவா? அவரது பயனர் கணக்கும் ஒப்புதல் பெறும்.';
+      'அனைத்துக் கட்டாய ஆவணங்களும் ஒப்புதல் பெற்றன. இந்தக் கூட்டாளருக்கு ஒப்புதல் அளிக்கவா? அவரது பயனர் கணக்கும் ஒப்புதல் பெறும்.';
 
   @override
   String get apprApproveMemberBody =>
@@ -4327,7 +4327,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get apprUnapprovePartnerBody =>
-      'இந்தப் பங்குதாரர் ஒப்புதல் பெறாதவர் எனக் குறிக்கப்படுவார். அவரது பயனர் கணக்கு அப்படியே இருக்கும்.';
+      'இந்தக் கூட்டாளர் ஒப்புதல் பெறாதவர் எனக் குறிக்கப்படுவார். அவரது பயனர் கணக்கு அப்படியே இருக்கும்.';
 
   @override
   String get apprUnapproveMemberBody =>
@@ -4465,7 +4465,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get apprPayout => 'பணம் வழங்கல்';
 
   @override
-  String get apprBankEwallet => 'வங்கி / மின்-பணப்பை';
+  String get apprBankEwallet => 'வங்கி / இ-வாலட்';
 
   @override
   String get apprNationality => 'தேசியம்';
@@ -4673,7 +4673,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get apprNoPartnerRecord =>
-      'ஆவணத்தை இணைக்க இந்த உறுப்பினருக்குப் பங்குதாரர் பதிவு இல்லை.';
+      'ஆவணத்தை இணைக்க இந்த உறுப்பினருக்குக் கூட்டாளர் பதிவு இல்லை.';
 
   @override
   String get apprDocAlreadyExists => 'அந்த ஆவணம் ஏற்கனவே உள்ளது.';
@@ -4714,7 +4714,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String apprToWalletFrom(String name, String balance) {
-    return '$name-இன் பணப்பைக்கு · உங்கள் GET.wallet-இலிருந்து (RM $balance)';
+    return '$name-இன் வாலட்டுக்கு · உங்கள் GET.wallet-இலிருந்து (RM $balance)';
   }
 
   @override
@@ -4943,7 +4943,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get apprServicesHelp =>
-      'இந்த உறுப்பினர் ஓட்டும் பங்குதாரர் சேவை வகைகள்.';
+      'இந்த உறுப்பினர் ஓட்டும் கூட்டாளர் சேவை வகைகள்.';
 
   @override
   String get apprIdAlreadyVerified => 'அடையாளம் ஏற்கனவே சரிபார்க்கப்பட்டது';
@@ -4985,7 +4985,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get apprBank => 'வங்கி';
 
   @override
-  String get apprEwallet => 'மின்-பணப்பை';
+  String get apprEwallet => 'இ-வாலட்';
 
   @override
   String get apprAccountNumber => 'கணக்கு எண்';
@@ -8571,7 +8571,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'உங்கள் நிறுவனம் அதன் ஊழியர்கள் முன்பதிவு செய்யும் பயணங்களுக்குச் செலுத்தும்: நகரப் பயணங்கள், திட்டமிட்ட பயணங்கள், Freight மற்றும் Courier. வழக்கம்போல் முன்பதிவு செய்து, கட்டண முறையாக \"Business: (உங்கள் நிறுவனம்)\"-ஐத் தேர்ந்தெடுக்கவும்.';
+      'உங்கள் நிறுவனம் அதன் ஊழியர்கள் முன்பதிவு செய்யும் பயணங்களுக்குச் செலுத்தும்: நகரப் பயணங்கள், திட்டமிட்ட பயணங்கள், சரக்கு மற்றும் கூரியர். வழக்கம்போல் முன்பதிவு செய்து, கட்டண முறையாக \"Business: (உங்கள் நிறுவனம்)\"-ஐத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8746,7 +8746,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get bizRuleFreight =>
-      'முன்பதிவு செய்பவர்கள் Freight மற்றும் Courier முன்பதிவு செய்யலாம்';
+      'முன்பதிவு செய்பவர்கள் சரக்கு மற்றும் கூரியர் முன்பதிவு செய்யலாம்';
 
   @override
   String get bizSaveRules => 'விதிகளைச் சேமி';
@@ -9908,10 +9908,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'இந்தப் பகுதியில் இன்னும் எந்தக் கூட்டாளர் சேவை வகையும் வழங்கப்படவில்லை. சேவைப் பகுதியை மாற்றவும் அல்லது ஆதரவைத் தொடர்புகொள்ளவும்.';
+      'இந்தப் பகுதியில் இன்னும் எந்த Partner Service வகையும் வழங்கப்படவில்லை. சேவைப் பகுதியை மாற்றவும் அல்லது ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get drvRegSearchServiceTypes => 'கூட்டாளர் சேவை வகைகளைத் தேடவும்';
+  String get drvRegSearchServiceTypes => 'Partner Service வகைகளைத் தேடவும்';
 
   @override
   String get drvRegMayNotBeEligible =>
@@ -10543,7 +10543,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'குறைந்தது ஒரு கூட்டாளர் சேவை வகையைத் தேர்ந்தெடுக்கவும்.';
+      'குறைந்தது ஒரு Partner Service வகையைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10618,7 +10618,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvRegChooseServiceType =>
-      'உங்கள் கூட்டாளர் சேவை வகையைத் தேர்ந்தெடுக்கவும்';
+      'உங்கள் Partner Service வகையைத் தேர்ந்தெடுக்கவும்';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -10681,11 +10681,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvRegLiveSelfieNeeded =>
-      'கூட்டாளர்களுக்கு நேரடி செல்ஃபி தேவை: இரண்டு அசைவுகளுக்குப் பிறகு, நீங்கள் கேமராவை நேராகப் பார்க்கும்போது புகைப்படம் எடுக்கப்படும். பிக்அப்புக்கு முன் பயணிகள் அதைப் பார்ப்பார்கள்.';
+      'கூட்டாளர்களுக்கு நேரடி செல்ஃபி தேவை: இரண்டு அசைவுகளுக்குப் பிறகு, நீங்கள் கேமராவை நேராகப் பார்க்கும்போது புகைப்படம் எடுக்கப்படும். ஏறுவதற்கு முன் பயணிகள் அதைப் பார்ப்பார்கள்.';
 
   @override
   String get drvRegClearPhotoNeeded =>
-      'கூட்டாளர்களுக்கு முகத்தின் தெளிவான புகைப்படம் தேவை. பிக்அப்புக்கு முன் பயணிகள் அதைப் பார்ப்பார்கள்.';
+      'கூட்டாளர்களுக்கு முகத்தின் தெளிவான புகைப்படம் தேவை. ஏறுவதற்கு முன் பயணிகள் அதைப் பார்ப்பார்கள்.';
 
   @override
   String get drvRegTakeSelfie => 'செல்ஃபி எடு';
@@ -11021,7 +11021,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get drvHomeRaise => 'உயர்த்து';
 
   @override
-  String get drvHomeMaxPickupDistance => 'அதிகபட்சப் பிக்அப் தூரம்';
+  String get drvHomeMaxPickupDistance => 'ஏற்றும் இடத்துக்கான அதிகபட்சத் தூரம்';
 
   @override
   String drvHomeAdminAllowsRange(String min, String max) {
@@ -11171,7 +11171,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get drvHomeArrivedAtPickup => 'பிக்அப் இடத்தை அடைந்தது';
+  String get drvHomeArrivedAtPickup => 'ஏற்றும் இடத்தை அடைந்தது';
 
   @override
   String drvHomeWaitingFor(String name) {
@@ -11242,7 +11242,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String drvHomeToPickupChip(String time, String distance) {
-    return 'பிக்அப்புக்கு\n$time · $distance';
+    return 'ஏற்றும் இடத்துக்கு\n$time · $distance';
   }
 
   @override
@@ -11301,7 +11301,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String drvHomePickupDoor(String door) {
-    return 'பிக்அப் வாசல்: $door';
+    return 'ஏற்றும் வாசல்: $door';
   }
 
   @override
@@ -11390,7 +11390,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'உங்கள் கூட்டாளர் சேவை வகை இங்கே வழங்கப்படவில்லை.';
+      'உங்கள் Partner Service வகை இங்கே வழங்கப்படவில்லை.';
 
   @override
   String get drvHomeCantGoOnlineYet =>
@@ -11557,11 +11557,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'உங்கள் கூட்டாளர் சேவை வகைக்கு இங்கே வேலைகள் இல்லை';
+      'உங்கள் Partner Service வகைக்கு இங்கே வேலைகள் இல்லை';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'உங்கள் கூட்டாளர் சேவை வகை இந்தப் பகுதியில் வழங்கப்படவில்லை.';
+      'உங்கள் Partner Service வகை இந்தப் பகுதியில் வழங்கப்படவில்லை.';
 
   @override
   String get drvHomeBackOnline => 'நீங்கள் மீண்டும் ஆன்லைனில் உள்ளீர்கள்';
@@ -11977,17 +11977,17 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvTripCoverPhotos =>
-      'பிக்அப்பின்போதும் ஒப்படைக்கும்போதும் புகைப்படம் எடுக்கவும்; ஏதேனும் கோரிக்கைக்காக அவை பயணத்துடன் வைக்கப்படும்.';
+      'எடுக்கும்போதும் ஒப்படைக்கும்போதும் புகைப்படம் எடுக்கவும்; ஏதேனும் கோரிக்கைக்காக அவை பயணத்துடன் வைக்கப்படும்.';
 
   @override
-  String get drvTripPickupPhoto => 'பிக்அப் புகைப்படம்';
+  String get drvTripPickupPhoto => 'எடுக்கும்போது புகைப்படம்';
 
   @override
   String get drvTripHandoverPhoto => 'ஒப்படைப்புப் புகைப்படம்';
 
   @override
   String drvTripReturnOutward(String waitLabel, String waitRule) {
-    return 'இறங்கும் இடத்துக்குப் பிறகு, பிக்அப் இடத்துக்குத் திரும்பவும். $waitLabel, $waitRule.';
+    return 'இறங்கும் இடத்துக்குப் பிறகு, ஏற்றும் இடத்துக்குத் திரும்பவும். $waitLabel, $waitRule.';
   }
 
   @override
@@ -12001,15 +12001,15 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvTripReturnHeading =>
-      'திரும்பும் பயணம்: பிக்அப் இடத்துக்குத் திரும்புகிறது.';
+      'திரும்பும் பயணம்: ஏற்றும் இடத்துக்குத் திரும்புகிறது.';
 
   @override
   String drvTripReturnHeadingWait(String fee) {
-    return 'திரும்பும் பயணம்: பிக்அப் இடத்துக்குத் திரும்புகிறது. காத்திருப்பு $fee சேர்த்தது.';
+    return 'திரும்பும் பயணம்: ஏற்றும் இடத்துக்குத் திரும்புகிறது. காத்திருப்பு $fee சேர்த்தது.';
   }
 
   @override
-  String get drvTripRoundTrip => 'சுற்றுப் பயணம்';
+  String get drvTripRoundTrip => 'இருவழிப் பயணம்';
 
   @override
   String get drvTripReturnToSender => 'அனுப்புநருக்குத் திருப்பு';
@@ -12022,7 +12022,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String drvTripStairs(String pickup, String drop) {
-    return 'லிஃப்ட் இல்லாத படிக்கட்டுகள்: பிக்அப்பில் $pickup, இறங்குமிடத்தில் $drop';
+    return 'லிஃப்ட் இல்லாத படிக்கட்டுகள்: ஏற்றும் இடத்தில் $pickup, இறங்குமிடத்தில் $drop';
   }
 
   @override
@@ -12036,7 +12036,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvTripReturnPendingProblem =>
-      'இறங்கும் இடத்தில் திரும்பும் பயணத்தைத் தொடங்கவும்; பயணம் பிக்அப் இடத்தில் முடியும்.';
+      'இறங்கும் இடத்தில் திரும்பும் பயணத்தைத் தொடங்கவும்; பயணம் ஏற்றும் இடத்தில் முடியும்.';
 
   @override
   String get drvTripHandover => 'பயணத்தை ஒப்படை';
@@ -12170,7 +12170,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvTripTariffHint =>
-      'இந்தப் பிக்அப்புக்கான கட்டண அமைப்பைத் தேர்ந்தெடுக்கவும்.';
+      'இந்த ஏற்றுதலுக்கான கட்டண அமைப்பைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get drvTripServices => 'சேவைகள்';
@@ -12211,7 +12211,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get drvTripConfirmTrip => 'உங்கள் பயணத்தை உறுதிசெய்யவும்';
 
   @override
-  String get drvTripPickupCaps => 'பிக்அப்';
+  String get drvTripPickupCaps => 'ஏற்றும் இடம்';
 
   @override
   String get drvTripDropoffCaps => 'இறங்குமிடம்';
@@ -12239,17 +12239,17 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String drvTripUpcomingAdvance(String minutes) {
-    return 'ஒன்றை முன்பதிவு செய்து உங்களுடையதாக்குங்கள். பிக்அப்புக்கு $minutes நிமிடங்களுக்கு முன் அது உங்களுக்கு அனுப்பப்படும்.';
+    return 'ஒன்றை முன்பதிவு செய்து உங்களுடையதாக்குங்கள். ஏற்றுவதற்கு $minutes நிமிடங்களுக்கு முன் அது உங்களுக்கு அனுப்பப்படும்.';
   }
 
   @override
   String drvTripUpcomingInterest(String notice) {
-    return 'நீங்கள் விரும்புவதைக் குறிக்கவும். பிக்அப்புக்கு $notice முன் அவற்றை ஏற்கலாம் என்று உங்களுக்குச் சொல்லப்படும்: முதலில் ஏற்கும் ஓட்டுநர் அதைப் பெறுவார்.';
+    return 'நீங்கள் விரும்புவதைக் குறிக்கவும். ஏற்றுவதற்கு $notice முன் அவற்றை ஏற்கலாம் என்று உங்களுக்குச் சொல்லப்படும்: முதலில் ஏற்கும் ஓட்டுநர் அதைப் பெறுவார்.';
   }
 
   @override
   String drvTripUpcomingRelease(String minutes) {
-    return 'ஒவ்வொன்றும் பிக்அப்புக்கு $minutes நிமிடங்களுக்கு முன் அருகிலுள்ள ஓட்டுநர்களுக்குக் கோரிக்கையாக வரும்.';
+    return 'ஒவ்வொன்றும் ஏற்றுவதற்கு $minutes நிமிடங்களுக்கு முன் அருகிலுள்ள ஓட்டுநர்களுக்குக் கோரிக்கையாக வரும்.';
   }
 
   @override
@@ -12307,7 +12307,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String drvTripNoScheduledAdvance(String minutes) {
-    return 'வரவிருப்பவை பகுதியில் ஒன்றை முன்பதிவு செய்யவும். பிக்அப்புக்கு $minutes நிமிடங்களுக்கு முன் அது உங்களுக்கு அனுப்பப்படும்.';
+    return 'வரவிருப்பவை பகுதியில் ஒன்றை முன்பதிவு செய்யவும். ஏற்றுவதற்கு $minutes நிமிடங்களுக்கு முன் அது உங்களுக்கு அனுப்பப்படும்.';
   }
 
   @override
@@ -12379,7 +12379,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get drvTripPickupLower => 'பிக்அப் இடம்';
+  String get drvTripPickupLower => 'ஏற்றும் இடம்';
 
   @override
   String get drvTripNoDropoffSet => 'இறங்கும் இடம் அமைக்கப்படவில்லை';
@@ -12396,7 +12396,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get drvTripPickup => 'பிக்அப்';
+  String get drvTripPickup => 'ஏற்றும் இடம்';
 
   @override
   String get drvTripPassengerAskedCancel => 'பயணி ரத்துசெய்யக் கேட்டார்.';
@@ -12411,11 +12411,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvTripPhotoParcelPickup =>
-      'முதலில் பிக்அப்பில் பார்சலின் புகைப்படத்தை எடுக்கவும்.';
+      'முதலில் எடுக்கும் இடத்தில் பார்சலின் புகைப்படத்தை எடுக்கவும்.';
 
   @override
   String get drvTripPhotoCargoPickup =>
-      'முதலில் பிக்அப்பில் சரக்கின் புகைப்படத்தை எடுக்கவும்.';
+      'முதலில் எடுக்கும் இடத்தில் சரக்கின் புகைப்படத்தை எடுக்கவும்.';
 
   @override
   String get drvTripPhotoParcelDrop =>
@@ -12427,7 +12427,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String drvTripCheckChild(String name) {
-    return 'முதலில் $name-இன் புகைப்படத்தைச் சரிபார்த்து பிக்அப் குறியீட்டை உள்ளிடவும்.';
+    return 'முதலில் $name-இன் புகைப்படத்தைச் சரிபார்த்து ஏற்றும் குறியீட்டை உள்ளிடவும்.';
   }
 
   @override
@@ -12505,7 +12505,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get drvTripMeetTheCar => 'காரைச் சந்திக்கவும்';
 
   @override
-  String get drvTripHeadToPickup => 'பிக்அப்புக்குச் செல்லவும்';
+  String get drvTripHeadToPickup => 'ஏற்றும் இடத்துக்குச் செல்லவும்';
 
   @override
   String get drvTripWaitingPassenger => 'பயணிக்காகக் காத்திருக்கிறது';
@@ -12536,7 +12536,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String drvTripPickupDoor(String door) {
-    return 'பிக்அப் வாசல்: $door';
+    return 'ஏற்றும் வாசல்: $door';
   }
 
   @override
@@ -13158,7 +13158,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvVehPermitShowsOnceApproved =>
-      'நிர்வாகி உங்கள் கூட்டாளர் கணக்கை அங்கீகரித்ததும், பிக்அப்பைத் தொடங்கு உடன் உங்கள் அனுமதி இங்கே தோன்றும்.';
+      'நிர்வாகி உங்கள் கூட்டாளர் கணக்கை அங்கீகரித்ததும், ஏற்றுதலைத் தொடங்கு உடன் உங்கள் அனுமதி இங்கே தோன்றும்.';
 
   @override
   String get drvVehUpdateDocuments => 'ஆவணங்களைப் புதுப்பி';
@@ -13168,7 +13168,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get drvVehPermitIntro =>
-      'கீழே உங்கள் செயலில் உள்ள அனுமதி விவரங்களை மதிப்பாய்வு செய்து, ஓட்டத் தயாரானதும் பிக்அப்பைத் தொடங்கவும்.';
+      'கீழே உங்கள் செயலில் உள்ள அனுமதி விவரங்களை மதிப்பாய்வு செய்து, ஓட்டத் தயாரானதும் ஏற்றுதலைத் தொடங்கவும்.';
 
   @override
   String get drvVehUploadPermitHint =>
@@ -13243,13 +13243,13 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get drvVehStartPickup => 'பிக்அப்பைத் தொடங்கு';
+  String get drvVehStartPickup => 'ஏற்றுதலைத் தொடங்கு';
 
   @override
   String get drvVehViewPermit => 'பதிவேற்றிய அனுமதியைப் பார்';
 
   @override
-  String get drvVehMeterDigital => 'டிஜிட்டல் மீட்டர்';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => 'அடையாள அட்டை எண் பொருந்தவில்லை';
@@ -13394,7 +13394,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'அதைச் செய்ய முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
-  String get drvVehStandGroups => 'நிறுத்தக் குழுக்கள்';
+  String get drvVehStandGroups => 'டாக்ஸி நிறுத்தக் குழுக்கள்';
 
   @override
   String get drvVehStandGroupsIntro =>
@@ -13920,7 +13920,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'பயணம் கைவிடப்பட்டது. பயணி வேறு ஓட்டுநரைத் தேர்ந்தெடுக்கலாம்.';
 
   @override
-  String get drvCityOnWay => 'பிக்அப்புக்குச் செல்லும் வழியில்';
+  String get drvCityOnWay => 'ஏற்றும் இடத்துக்குச் செல்லும் வழியில்';
 
   @override
   String get drvCityRiderOnBoard => 'பயணி வாகனத்தில் உள்ளார்';
@@ -13934,7 +13934,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get drvCityPickupAtAddress => 'முகவரியில் பிக்அப்';
+  String get drvCityPickupAtAddress => 'முகவரியில் ஏற்றுதல்';
 
   @override
   String get drvCityCollected => 'வசூலிக்கப்பட்டது';
@@ -13943,7 +13943,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get drvCityNavigateDrop => 'இறங்குமிடத்துக்கு வழிசெலுத்து';
 
   @override
-  String get drvCityNavigatePickup => 'பிக்அப்புக்கு வழிசெலுத்து';
+  String get drvCityNavigatePickup => 'ஏற்றும் இடத்துக்கு வழிசெலுத்து';
 
   @override
   String get drvCityCantMakeIt => 'வர முடியவில்லையா?';
@@ -13993,19 +13993,18 @@ class AppLocalizationsTa extends AppLocalizations {
   String get drvCityRiderRated => 'பயணி உங்களை மதிப்பிட்டார்';
 
   @override
-  String get drvCityTitle => 'நகரத்திலிருந்து நகரம்';
+  String get drvCityTitle => 'City to City';
 
   @override
   String get drvCityBlockedTitle =>
-      'நீங்கள் இன்னும் நகரத்திலிருந்து நகரம் பயணங்களை ஏற்க முடியாது';
+      'நீங்கள் இன்னும் City to City பயணங்களை ஏற்க முடியாது';
 
   @override
   String get drvCitySkipNoPenalty =>
       'எந்தக் கோரிக்கையையும் தவிர்க்கலாம்: அபராதம் இல்லை';
 
   @override
-  String get drvCityNoRequestsTitle =>
-      'இப்போது நகரத்திலிருந்து நகரம் கோரிக்கைகள் இல்லை';
+  String get drvCityNoRequestsTitle => 'இப்போது City to City கோரிக்கைகள் இல்லை';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -14013,7 +14012,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String drvCityPickupArea(String place) {
-    return 'பிக்அப்: $place';
+    return 'ஏற்றும் இடம்: $place';
   }
 
   @override
@@ -14040,8 +14039,7 @@ class AppLocalizationsTa extends AppLocalizations {
       'பெரும்பாலான வழித்தடங்களுக்குச் சில ஆண்டுகள் ஓட்டும் அனுபவம் தேவை. உங்கள் உரிமம் முதலில் வழங்கப்பட்ட தேதியைச் சேர்க்கவும்.';
 
   @override
-  String get drvCityNoTripsTitle =>
-      'இன்னும் நகரத்திலிருந்து நகரம் பயணங்கள் இல்லை';
+  String get drvCityNoTripsTitle => 'இன்னும் City to City பயணங்கள் இல்லை';
 
   @override
   String get drvCityNoTripsBody =>
@@ -15410,7 +15408,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'குடும்பத் தலைவர்';
+  String get confirmFamilyHost => 'Family ஹோஸ்ட்';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15978,10 +15976,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'இந்தப் பயணத்தின் பயணியும் ஓட்டுநரும் மட்டுமே இங்கே அரட்டையடிக்க முடியும்.';
 
   @override
-  String get tripChatYourDriverC2c => 'உங்கள் ஓட்டுநர் · நகரிலிருந்து நகருக்கு';
+  String get tripChatYourDriverC2c => 'உங்கள் ஓட்டுநர் · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'உங்கள் பயணி · நகரிலிருந்து நகருக்கு';
+  String get tripChatYourPassengerC2c => 'உங்கள் பயணி · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16831,7 +16829,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'நகரிலிருந்து நகருக்கு: நீங்கள் $amount செலுத்த வேண்டும்';
+    return 'City to City: நீங்கள் $amount செலுத்த வேண்டும்';
   }
 
   @override
@@ -18932,7 +18930,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get courierMore => 'அதிகம்';
 
   @override
-  String get courierAddonRoundTrip => 'போய் வரும் பயணம்';
+  String get courierAddonRoundTrip => 'இருவழிப் பயணம்';
 
   @override
   String get courierAddonStairsPickup => 'எடுக்கும் இடத்தில் படிக்கட்டு';
@@ -19050,11 +19048,11 @@ class AppLocalizationsTa extends AppLocalizations {
       'கூரியர் பார்சலை எடுத்ததும் கண்காணிப்பு இணைப்பையும் உறுதிப்படுத்தல் குறியீட்டையும் அவர்களுக்கு அனுப்புவோம்.';
 
   @override
-  String get courierOfferYourPrice => 'உங்கள் விலையைச் சொல்லுங்கள்';
+  String get courierOfferYourPrice => 'உங்கள் விலையை வழங்குங்கள்';
 
   @override
   String courierOfferYourPriceFrom(String amount) {
-    return 'உங்கள் விலையைச் சொல்லுங்கள், $amount முதல்';
+    return 'உங்கள் விலையை வழங்குங்கள், $amount முதல்';
   }
 
   @override
@@ -19345,7 +19343,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get freightYourOffer => 'உங்கள் சலுகை';
 
   @override
-  String get freightOfferYourFare => 'உங்கள் கட்டணத்தைச் சொல்லுங்கள்';
+  String get freightOfferYourFare => 'உங்கள் கட்டணத்தை வழங்குங்கள்';
 
   @override
   String freightTotal(String amount) {
@@ -19488,7 +19486,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get freightOfferGone => 'அந்தச் சலுகை இப்போது இல்லை.';
 
   @override
-  String get cityToCity => 'நகரம் விட்டு நகரம்';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19510,7 +19508,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'இன்னும் நகரம் விட்டு நகரம் பயணங்கள் இல்லை. மேலே ஒன்றைத் திட்டமிடுங்கள்.';
+      'இன்னும் City to City பயணங்கள் இல்லை. மேலே ஒன்றைத் திட்டமிடுங்கள்.';
 
   @override
   String get cityOffersFromDrivers => 'ஓட்டுநர்களின் சலுகைகள்';
@@ -19652,7 +19650,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get cityCancelledHeldBack =>
-      'முன்பதிவு ரத்து செய்யப்பட்டது. நிறுத்திவைக்கப்பட்ட கட்டணம் உங்கள் wallet-க்குத் திரும்பியது.';
+      'முன்பதிவு ரத்து செய்யப்பட்டது. நிறுத்திவைக்கப்பட்ட கட்டணம் உங்கள் வாலட்டுக்குத் திரும்பியது.';
 
   @override
   String cityCancelledFeeOwed(String fee) {
@@ -19793,7 +19791,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String cityEndedFeeOwed(String fee) {
-    return '$fee ரத்துக் கட்டணம் நிலுவையில் உள்ளது. Wallet-இல் செலுத்தவும்.';
+    return '$fee ரத்துக் கட்டணம் நிலுவையில் உள்ளது. வாலட்டில் செலுத்தவும்.';
   }
 
   @override
@@ -19908,7 +19906,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'குடும்ப ஹோஸ்ட்';
+  String get cityFamilyHost => 'Family ஹோஸ்ட்';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -20179,7 +20177,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'பரிந்துரை $suggested: கட்டண அட்டை $card + நகரம் விட்டு நகரம் $addOn';
+    return 'பரிந்துரை $suggested: கட்டண அட்டை $card + City to City $addOn';
   }
 
   @override
@@ -20190,7 +20188,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return '$place இலிருந்து நகரம் விட்டு நகரம் இன்னும் கிடைக்கவில்லை.';
+    return '$place இலிருந்து City to City இன்னும் கிடைக்கவில்லை.';
   }
 
   @override
@@ -20229,7 +20227,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String citySwitchedToCashOwed(String who, String amount, String owed) {
-    return 'ரொக்கத்துக்கு மாற்றப்பட்டது: காரில் $who க்கு $amount செலுத்தவும். நிலுவையில் உள்ள $owed உங்கள் wallet-இல் இருக்கும்.';
+    return 'ரொக்கத்துக்கு மாற்றப்பட்டது: காரில் $who க்கு $amount செலுத்தவும். நிலுவையில் உள்ள $owed உங்கள் வாலட்டில் இருக்கும்.';
   }
 
   @override
@@ -20247,12 +20245,12 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String cityHeldSubName(String name) {
-    return 'கட்டணம் இப்போது உங்கள் wallet-இலிருந்து நிறுத்திவைக்கப்படுகிறது. பயணம் முடிந்ததும் $name அதைப் பெறுவார்; ரத்து செய்யப்பட்டால் அது உங்களுக்குத் திரும்பும் (ரத்து விதி பொருந்தும்).';
+    return 'கட்டணம் இப்போது உங்கள் வாலட்டிலிருந்து நிறுத்திவைக்கப்படுகிறது. பயணம் முடிந்ததும் $name அதைப் பெறுவார்; ரத்து செய்யப்பட்டால் அது உங்களுக்குத் திரும்பும் (ரத்து விதி பொருந்தும்).';
   }
 
   @override
   String get cityHeldSubDriver =>
-      'கட்டணம் இப்போது உங்கள் wallet-இலிருந்து நிறுத்திவைக்கப்படுகிறது. பயணம் முடிந்ததும் ஓட்டுநர் அதைப் பெறுவார்; ரத்து செய்யப்பட்டால் அது உங்களுக்குத் திரும்பும் (ரத்து விதி பொருந்தும்).';
+      'கட்டணம் இப்போது உங்கள் வாலட்டிலிருந்து நிறுத்திவைக்கப்படுகிறது. பயணம் முடிந்ததும் ஓட்டுநர் அதைப் பெறுவார்; ரத்து செய்யப்பட்டால் அது உங்களுக்குத் திரும்பும் (ரத்து விதி பொருந்தும்).';
 
   @override
   String get cityCouldntLoadBalances => 'உங்கள் இருப்புகளை ஏற்ற முடியவில்லை.';
@@ -20272,7 +20270,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get cityWalletNotEnough =>
-      'இந்தப் பயணத்துக்கு உங்கள் wallet-இல் போதிய இருப்பு இல்லை.';
+      'இந்தப் பயணத்துக்கு உங்கள் வாலட்டில் போதிய இருப்பு இல்லை.';
 
   @override
   String get cityFewerBags => 'பைகளைக் குறைக்கவும்';
@@ -20984,7 +20982,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get myRidePointUniversal =>
-      'கேமராவை GET.ride QR குறியீட்டை நோக்கிக் காட்டவும்: GET.me, GET.now அல்லது பரிந்துரைக் குறியீடு, My Ride குறியீடு அல்லது wallet குறியீடு.';
+      'கேமராவை GET.ride QR குறியீட்டை நோக்கிக் காட்டவும்: GET.me, GET.now அல்லது பரிந்துரைக் குறியீடு, My Ride குறியீடு அல்லது வாலட் குறியீடு.';
 
   @override
   String get myRidePointDriver =>
@@ -21228,11 +21226,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get familyRemove => 'நீக்கு';
 
   @override
-  String get familyTitle => 'குடும்பம்';
+  String get familyTitle => 'Family';
 
   @override
   String get familyNotAvailable =>
-      'உங்கள் பகுதியில் குடும்பம் இன்னும் கிடைக்கவில்லை';
+      'உங்கள் பகுதியில் Family இன்னும் கிடைக்கவில்லை';
 
   @override
   String get familyRideAsFamily => 'குடும்பமாகப் பயணியுங்கள்';

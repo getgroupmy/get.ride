@@ -1235,7 +1235,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigSetSavedBody =>
-      'บันทึกการตั้งค่า myGiG ของคุณแล้ว และจะใช้ตั้งแต่เที่ยว myGiG ครั้งถัดไป';
+      'บันทึกการตั้งค่า myGiG ของคุณแล้ว และจะใช้ตั้งแต่การเดินทาง myGiG ครั้งถัดไป';
 
   @override
   String get gigSetTitle => 'การตั้งค่า myGiG';
@@ -1245,7 +1245,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigSetIntro =>
-      'ราคาและการแสดงผลของคุณเองสำหรับเที่ยว myGiG ใช้กับทุกเที่ยว myGiG ที่คุณรับ และผู้โดยสารจะเห็นก่อนตกลง';
+      'ราคาและการแสดงผลของคุณเองสำหรับการเดินทาง myGiG ใช้กับทุกการเดินทาง myGiG ที่คุณรับ และผู้โดยสารจะเห็นก่อนตกลง';
 
   @override
   String gigSetPlan(String plan) {
@@ -1388,7 +1388,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigSetApproachMax(String amount) {
-    return 'สูงสุดเที่ยวละ $amount (กำหนดโดย get.ride) คุณปิดได้สำหรับเที่ยวใดก็ได้ก่อนส่ง';
+    return 'สูงสุดเที่ยวละ $amount (กำหนดโดย get.ride) คุณปิดได้สำหรับการเดินทางใดก็ได้ก่อนส่ง';
   }
 
   @override
@@ -1481,7 +1481,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigSetBlockedNone => 'ไม่มีหมายเลขที่บล็อก';
 
   @override
-  String get gigSetBlockedSub => 'ไม่รับเที่ยว myGiG จากหมายเลขนี้';
+  String get gigSetBlockedSub => 'ไม่รับการเดินทาง myGiG จากหมายเลขนี้';
 
   @override
   String get gigSetUnblock => 'ปลดบล็อก';
@@ -1506,7 +1506,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigSetRoundUpOff => 'ปิด: RM16.37 แสดงเป็น RM16.37';
 
   @override
-  String get gigSetExample => 'ตัวอย่าง: เที่ยว 6.6 กม. ประมาณ 16 นาที';
+  String get gigSetExample => 'ตัวอย่าง: การเดินทาง 6.6 กม. ประมาณ 16 นาที';
 
   @override
   String get gigSetServiceTax => 'ภาษีบริการ';
@@ -1609,7 +1609,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigSetDemoBody(String name, String amount) {
-    return '$name ตกลง $amount แล้ว ในโหมดตัวอย่างจะไม่มีการส่งข้อความใดๆ เที่ยวนี้จะจำลองบนโทรศัพท์เครื่องนี้';
+    return '$name ตกลง $amount แล้ว ในโหมดตัวอย่างจะไม่มีการส่งข้อความใดๆ การเดินทางนี้จะจำลองบนโทรศัพท์เครื่องนี้';
   }
 
   @override
@@ -1804,7 +1804,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigSetLinkNote =>
-      'ผู้โดยสารจ่ายบนโทรศัพท์ด้วยบัตร FPX หรือ DuitNow เมื่อจบเที่ยว หากไม่จ่าย ให้เก็บเงินสด';
+      'ผู้โดยสารจ่ายบนโทรศัพท์ด้วยบัตร FPX หรือ DuitNow เมื่อจบการเดินทาง หากไม่จ่าย ให้เก็บเงินสด';
 
   @override
   String get gigSetNotOffered => 'ไม่มีให้บริการ';
@@ -1814,10 +1814,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigSetNoPhoneNote =>
-      'หากไม่มีเบอร์โทร ค่าโดยสารจะแสดงได้บนโทรศัพท์เครื่องนี้เท่านั้น และจะไม่มีการส่งใบเสร็จหรือลิงก์เที่ยว';
+      'หากไม่มีเบอร์โทร ค่าโดยสารจะแสดงได้บนโทรศัพท์เครื่องนี้เท่านั้น และจะไม่มีการส่งใบเสร็จหรือลิงก์การเดินทาง';
 
   @override
-  String get gigSetQuickTrips => 'เที่ยวด่วน';
+  String get gigSetQuickTrips => 'การเดินทางด่วน';
 
   @override
   String get gigSetChecking => 'กำลังตรวจสอบเมื่อใส่เบอร์ครบ…';
@@ -1833,7 +1833,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigSetRepeat(String n) {
-    return 'เที่ยว myGiG $n เที่ยวจากหมายเลขนี้ในสัปดาห์นี้';
+    return 'การเดินทาง myGiG $n เที่ยวจากหมายเลขนี้ในสัปดาห์นี้';
   }
 
   @override
@@ -1993,7 +1993,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigSetTermsBusiness => 'ในใบแจ้งหนี้รายเดือนของบัญชีธุรกิจของคุณ';
 
   @override
-  String get gigSetTermsMygig => 'จ่ายแบบเที่ยว myGiG';
+  String get gigSetTermsMygig => 'จ่ายแบบการเดินทาง myGiG';
 
   @override
   String gigSetTermsFreeCancel(String when) {
@@ -2005,7 +2005,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'ไม่มีบริการ myGiG สำหรับประเภทบริการพาร์ทเนอร์ของคุณที่นี่';
+      'ไม่มีบริการ myGiG สำหรับประเภท Partner Service ของคุณที่นี่';
 
   @override
   String get gigSetSheetIntro =>
@@ -2018,10 +2018,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigSetSheetQrSub => 'ผู้โดยสารสแกนแล้วจองคุณในแอปของเขา';
 
   @override
-  String get gigSetSheetEnter => 'ไม่มี ฉันจะใส่ข้อมูลเที่ยวเอง';
+  String get gigSetSheetEnter => 'ไม่มี ฉันจะใส่ข้อมูลการเดินทางเอง';
 
   @override
-  String get gigSetSheetEnterSub => 'ตั้งค่าเที่ยวและส่งค่าโดยสารให้ผู้โดยสาร';
+  String get gigSetSheetEnterSub =>
+      'ตั้งค่าการเดินทางและส่งค่าโดยสารให้ผู้โดยสาร';
 
   @override
   String get gigSetSheetDelivery => 'ส่งของ';
@@ -2056,7 +2057,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigSetPassPaid(String amount, String until, String time) {
-    return 'จ่าย $amount แล้ว รับเที่ยว myGiG ได้ถึง $until$time';
+    return 'จ่าย $amount แล้ว รับการเดินทาง myGiG ได้ถึง $until$time';
   }
 
   @override
@@ -2069,7 +2070,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigSetPassTitle => 'บัตรผ่าน myGiG';
 
   @override
-  String get gigSetPassNeed => 'คุณต้องมีบัตรผ่านเพื่อรับเที่ยว myGiG';
+  String get gigSetPassNeed => 'คุณต้องมีบัตรผ่านเพื่อรับการเดินทาง myGiG';
 
   @override
   String gigSetPassFor(String length) {
@@ -2078,7 +2079,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigSetPassBody =>
-      'รับเที่ยว myGiG ได้ไม่จำกัดจนกว่าจะหมดอายุ ขีดจำกัดรายวันและกฎอื่นๆ ยังคงใช้อยู่';
+      'รับการเดินทาง myGiG ได้ไม่จำกัดจนกว่าจะหมดอายุ ขีดจำกัดรายวันและกฎอื่นๆ ยังคงใช้อยู่';
 
   @override
   String get gigSetPassOwnRate => ' นี่คืออัตราที่ get.ride กำหนดให้คุณ';
@@ -2110,7 +2111,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigSetNoAreas =>
-      'ยังมีเที่ยว myGiG รอบตัวคุณไม่มากพอที่จะแสดงพื้นที่';
+      'ยังมีการเดินทาง myGiG รอบตัวคุณไม่มากพอที่จะแสดงพื้นที่';
 
   @override
   String gigSetAreaRideOne(String weeks) {
@@ -2141,16 +2142,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigSetBestHours => 'ช่วงเวลาที่ดีที่สุดวันนี้';
 
   @override
-  String get gigSetNoHours => 'ยังมีเที่ยว myGiG ที่นี่ในวันนี้ไม่มากพอ';
+  String get gigSetNoHours => 'ยังมีการเดินทาง myGiG ที่นี่ในวันนี้ไม่มากพอ';
 
   @override
   String gigSetHotspotsFoot(String weeks) {
-    return 'จากเที่ยว myGiG รอบตัวคุณใน $weeks สัปดาห์ที่ผ่านมา นับจำนวนเท่านั้น ไม่มีข้อมูลผู้โดยสาร';
+    return 'จากการเดินทาง myGiG รอบตัวคุณใน $weeks สัปดาห์ที่ผ่านมา นับจำนวนเท่านั้น ไม่มีข้อมูลผู้โดยสาร';
   }
 
   @override
   String gigSetHourBarsLabel(String best) {
-    return 'เที่ยว myGiG รายชั่วโมงวันนี้ $best';
+    return 'การเดินทาง myGiG รายชั่วโมงวันนี้ $best';
   }
 
   @override
@@ -2246,13 +2247,13 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripCancelRide => 'ยกเลิกเที่ยว';
+  String get gigTripCancelRide => 'ยกเลิกการเดินทาง';
 
   @override
   String get gigTripKeepRide => 'ไม่ยกเลิก';
 
   @override
-  String get gigTripCancelRideQ => 'ยกเลิกเที่ยวนี้?';
+  String get gigTripCancelRideQ => 'ยกเลิกการเดินทางนี้?';
 
   @override
   String get gigTripNoChargeToCancel => 'ยกเลิกได้โดยไม่มีค่าใช้จ่าย';
@@ -2280,7 +2281,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'คำขอนี้สิ้นสุดแล้ว ขอให้คนขับส่งมาใหม่';
 
   @override
-  String get gigTripYourTrip => 'เที่ยวของคุณ';
+  String get gigTripYourTrip => 'การเดินทางของคุณ';
 
   @override
   String get gigTripDriverChanged => 'เปลี่ยนคนขับแล้ว';
@@ -2289,7 +2290,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripDriverKept => 'ใช้คนขับเดิม';
 
   @override
-  String get gigTripRideCancelled => 'ยกเลิกเที่ยวแล้ว';
+  String get gigTripRideCancelled => 'ยกเลิกการเดินทางแล้ว';
 
   @override
   String get gigTripNewDriverOnWay =>
@@ -2297,11 +2298,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigTripFirstDriverKeeps =>
-      'คนขับคนแรกยังรับเที่ยวของคุณ ไม่มีอะไรเปลี่ยนแปลง';
+      'คนขับคนแรกยังรับการเดินทางของคุณ ไม่มีอะไรเปลี่ยนแปลง';
 
   @override
   String get gigTripCancelledNoCharge =>
-      'ยกเลิกเที่ยวของคุณแล้วโดยไม่มีค่าใช้จ่าย เงินที่จ่ายไปจะได้รับคืน';
+      'ยกเลิกการเดินทางของคุณแล้วโดยไม่มีค่าใช้จ่าย เงินที่จ่ายไปจะได้รับคืน';
 
   @override
   String get gigTripTotal => 'รวม';
@@ -2363,7 +2364,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigTripBookedBody =>
-      'การจอง myGiG ของคุณอยู่ในเที่ยวที่นัดไว้ พร้อมยอดที่คุณจ่ายและเวลาที่ยกเลิกได้ฟรี คุณจะได้รับการแจ้งเตือนก่อนเริ่ม';
+      'การจอง myGiG ของคุณอยู่ในการเดินทางที่จองล่วงหน้า พร้อมยอดที่คุณจ่ายและเวลาที่ยกเลิกได้ฟรี คุณจะได้รับการแจ้งเตือนก่อนเริ่ม';
 
   @override
   String get gigTripDeclined => 'ปฏิเสธแล้ว';
@@ -2373,20 +2374,21 @@ class AppLocalizationsTh extends AppLocalizations {
       'คนขับของคุณเดินทางต่อตามเส้นทางที่คุณตกลงไว้';
 
   @override
-  String get gigTripRideNotBooked => 'ไม่ได้จองเที่ยวนี้ ไม่มีการเรียกเก็บเงิน';
+  String get gigTripRideNotBooked =>
+      'ไม่ได้จองการเดินทางนี้ ไม่มีการเรียกเก็บเงิน';
 
   @override
   String get gigTripDeliveryNotBooked =>
       'ไม่ได้จองการส่งนี้ ไม่มีการเรียกเก็บเงิน';
 
   @override
-  String get gigTripAcceptYourRide => 'ตกลงรับเที่ยวของคุณ?';
+  String get gigTripAcceptYourRide => 'ตกลงรับการเดินทางของคุณ?';
 
   @override
-  String get gigTripYouAcceptedRide => 'คุณตกลงรับเที่ยวนี้แล้ว';
+  String get gigTripYouAcceptedRide => 'คุณตกลงรับการเดินทางนี้แล้ว';
 
   @override
-  String get gigTripYouDeclinedRide => 'คุณปฏิเสธเที่ยวนี้แล้ว';
+  String get gigTripYouDeclinedRide => 'คุณปฏิเสธการเดินทางนี้แล้ว';
 
   @override
   String get gigTripNewFixedPrice => 'ราคาคงที่ใหม่';
@@ -2431,7 +2433,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigTripCancelRideFee(String amount) {
-    return 'ยกเลิกเที่ยว · ค่าธรรมเนียม $amount';
+    return 'ยกเลิกการเดินทาง · ค่าธรรมเนียม $amount';
   }
 
   @override
@@ -2445,10 +2447,10 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripDone => 'เที่ยวของคุณเสร็จสิ้นแล้ว';
+  String get gigTripDone => 'การเดินทางของคุณเสร็จสิ้นแล้ว';
 
   @override
-  String get gigTripRideWasCancelled => 'เที่ยวนี้ถูกยกเลิกแล้ว';
+  String get gigTripRideWasCancelled => 'การเดินทางนี้ถูกยกเลิกแล้ว';
 
   @override
   String get gigTripOnTheWay => 'กำลังเดินทาง';
@@ -2464,11 +2466,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripHereIsYourTrip => 'นี่คือเที่ยวของคุณ';
+  String get gigTripHereIsYourTrip => 'นี่คือการเดินทางของคุณ';
 
   @override
   String gigTripHiHereIsYourTrip(String name) {
-    return 'สวัสดี $name นี่คือเที่ยวของคุณ';
+    return 'สวัสดี $name นี่คือการเดินทางของคุณ';
   }
 
   @override
@@ -2487,25 +2489,25 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripYouDeclinedTrip => 'คุณปฏิเสธเที่ยวนี้แล้ว ไม่มีการจอง';
+  String get gigTripYouDeclinedTrip => 'คุณปฏิเสธการเดินทางนี้แล้ว ไม่มีการจอง';
 
   @override
   String get gigTripDriverCancelledRequest => 'คนขับยกเลิกคำขอนี้แล้ว';
 
   @override
-  String get gigTripSeeTrip => 'ดูเที่ยว';
+  String get gigTripSeeTrip => 'ดูการเดินทาง';
 
   @override
-  String get gigTripFollowLive => 'ติดตามเที่ยวแบบสด';
+  String get gigTripFollowLive => 'ติดตามการเดินทางแบบสด';
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'คนขับจะส่งลิงก์ให้คุณจ่าย $amount ก่อนเที่ยว หรือจ่ายเงินสดให้คนขับ';
+    return 'คนขับจะส่งลิงก์ให้คุณจ่าย $amount ก่อนการเดินทาง หรือจ่ายเงินสดให้คนขับ';
   }
 
   @override
   String get gigTripLinkShowsRide =>
-      'ลิงก์นี้แสดงเที่ยวแบบสดจนจบ แล้วแสดงใบเสร็จ';
+      'ลิงก์นี้แสดงการเดินทางแบบสดจนจบ แล้วแสดงใบเสร็จ';
 
   @override
   String gigTripAcceptFare(String amount) {
@@ -2541,14 +2543,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripLinkShowsBooking => 'ลิงก์นี้แสดงการจองของคุณจนสิ้นสุด';
 
   @override
-  String get gigTripHandOverRide => 'ส่งต่อเที่ยว';
+  String get gigTripHandOverRide => 'ส่งต่อการเดินทาง';
 
   @override
-  String get gigTripReassignRide => 'มอบหมายเที่ยวใหม่';
+  String get gigTripReassignRide => 'มอบหมายการเดินทางใหม่';
 
   @override
   String get gigTripReassignIntro =>
-      'ราคา เที่ยว และการชำระเงินยังคงเดิม คนขับใหม่ตกลงก่อน จากนั้นผู้โดยสารต้องยืนยันคนขับใหม่ก่อนจะมีการเปลี่ยนแปลง';
+      'ราคา การเดินทาง และการชำระเงินยังคงเดิม คนขับใหม่ตกลงก่อน จากนั้นผู้โดยสารต้องยืนยันคนขับใหม่ก่อนจะมีการเปลี่ยนแปลง';
 
   @override
   String get gigTripWhy => 'เหตุผล';
@@ -2582,7 +2584,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripYouKeepRide => 'คุณยังรับเที่ยวนี้ต่อ';
+  String get gigTripYouKeepRide => 'คุณยังรับการเดินทางนี้ต่อ';
 
   @override
   String get gigTripSameOrBigger =>
@@ -2609,15 +2611,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripHandedOver => 'ส่งต่อแล้ว';
 
   @override
-  String get gigTripRideStillYours => 'เที่ยวนี้ยังเป็นของคุณ';
+  String get gigTripRideStillYours => 'การเดินทางนี้ยังเป็นของคุณ';
 
   @override
   String gigTripNoAnswerBy(String time, String outcome) {
-    return 'ไม่มีการตอบภายใน $time: $outcome จนถึงตอนนั้นเที่ยวนี้ยังเป็นของคุณ';
+    return 'ไม่มีการตอบภายใน $time: $outcome จนถึงตอนนั้นการเดินทางนี้ยังเป็นของคุณ';
   }
 
   @override
-  String get gigTripRideStaysWithYou => 'เที่ยวยังอยู่กับคุณ';
+  String get gigTripRideStaysWithYou => 'การเดินทางยังอยู่กับคุณ';
 
   @override
   String gigTripHasUntil(String name, String time) {
@@ -2651,10 +2653,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripRegistered => 'ลงทะเบียนแล้ว';
 
   @override
-  String get gigTripNotRegistered => 'ยังไม่ได้ลงทะเบียน (ลิงก์เที่ยว)';
+  String get gigTripNotRegistered => 'ยังไม่ได้ลงทะเบียน (ลิงก์การเดินทาง)';
 
   @override
-  String get gigTripTakeOverQ => 'รับเที่ยวนี้ต่อไหม?';
+  String get gigTripTakeOverQ => 'รับการเดินทางนี้ต่อไหม?';
 
   @override
   String gigTripFromReason(String name, String reason) {
@@ -2676,10 +2678,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripPlanApplies => 'ใช้กับเที่ยวนี้เหมือนเที่ยวอื่นของคุณ';
+  String get gigTripPlanApplies =>
+      'ใช้กับการเดินทางนี้เหมือนการเดินทางอื่นของคุณ';
 
   @override
-  String get gigTripIAcceptAgreed => 'ฉันรับเที่ยวนี้ในราคาที่ตกลงไว้';
+  String get gigTripIAcceptAgreed => 'ฉันรับการเดินทางนี้ในราคาที่ตกลงไว้';
 
   @override
   String gigTripIllPickUp(
@@ -2688,7 +2691,7 @@ class AppLocalizationsTh extends AppLocalizations {
     String when,
     String vehicle,
   ) {
-    return 'ฉันจะไปรับ $passenger ที่ $pickup$when ด้วย $vehicle ของฉัน ผู้โดยสารต้องยืนยันฉันก่อนเที่ยวนี้จะเป็นของฉัน';
+    return 'ฉันจะไปรับ $passenger ที่ $pickup$when ด้วย $vehicle ของฉัน ผู้โดยสารต้องยืนยันฉันก่อนการเดินทางนี้จะเป็นของฉัน';
   }
 
   @override
@@ -2697,7 +2700,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigTripPaxConfirmedYou =>
-      'ผู้โดยสารยืนยันคุณแล้ว เที่ยวนี้เป็นของคุณ';
+      'ผู้โดยสารยืนยันคุณแล้ว การเดินทางนี้เป็นของคุณ';
 
   @override
   String get gigTripYouDeclined => 'คุณปฏิเสธแล้ว';
@@ -2706,20 +2709,20 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripRequestEnded => 'คำขอนี้สิ้นสุดแล้ว';
 
   @override
-  String get gigTripOpenRide => 'เปิดเที่ยว';
+  String get gigTripOpenRide => 'เปิดการเดินทาง';
 
   @override
-  String get gigTripOpenScheduled => 'เปิด myGiG ที่นัดไว้';
+  String get gigTripOpenScheduled => 'เปิด myGiG ที่จองล่วงหน้า';
 
   @override
-  String get gigTripAcceptRide => 'รับเที่ยว';
+  String get gigTripAcceptRide => 'รับการเดินทาง';
 
   @override
   String get gigTripDriverChanging => 'คนขับของคุณกำลังเปลี่ยน';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
-    return '$from รับเที่ยวของคุณไม่ได้: $reason $to ตกลงรับในราคาเดิมแล้ว';
+    return '$from รับการเดินทางของคุณไม่ได้: $reason $to ตกลงรับในราคาเดิมแล้ว';
   }
 
   @override
@@ -2758,7 +2761,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigTripKeepsYourRide(String name) {
-    return '$name ยังรับเที่ยวของคุณ';
+    return '$name ยังรับการเดินทางของคุณ';
   }
 
   @override
@@ -2772,7 +2775,8 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripCancelMyRideFree => 'ยกเลิกเที่ยวของฉัน (ไม่มีค่าใช้จ่าย)';
+  String get gigTripCancelMyRideFree =>
+      'ยกเลิกการเดินทางของฉัน (ไม่มีค่าใช้จ่าย)';
 
   @override
   String get gigTripForPassenger => 'สำหรับผู้โดยสาร';
@@ -2784,11 +2788,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigTripRideCancelledNoCharge =>
-      'ยกเลิกเที่ยวของคุณแล้วโดยไม่มีค่าใช้จ่าย';
+      'ยกเลิกการเดินทางของคุณแล้วโดยไม่มีค่าใช้จ่าย';
 
   @override
   String get gigTripDriverKeepsRide =>
-      'คนขับของคุณยังรับเที่ยวของคุณ ไม่มีอะไรเปลี่ยนแปลง';
+      'คนขับของคุณยังรับการเดินทางของคุณ ไม่มีอะไรเปลี่ยนแปลง';
 
   @override
   String gigTripDriverChangingTo(String name) {
@@ -3027,7 +3031,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigTripShareWith(String name) {
-    return 'ส่วนของคุณในเที่ยวกับ $name';
+    return 'ส่วนของคุณในการเดินทางกับ $name';
   }
 
   @override
@@ -3038,18 +3042,18 @@ class AppLocalizationsTh extends AppLocalizations {
       'ไม่ต้องจ่ายส่วนนี้แล้ว: ค่าโดยสารจ่ายครบแล้ว';
 
   @override
-  String get gigTripScheduledMygig => 'myGiG ที่นัดไว้';
+  String get gigTripScheduledMygig => 'myGiG ที่จองล่วงหน้า';
 
   @override
   String get gigTripNoBookings => 'ยังไม่มีการจอง myGiG';
 
   @override
   String get gigTripNoBookingsHint =>
-      'ในรายละเอียดเที่ยว เลือกภายหลัง หรือเหมาตามเวลา เพื่อจองผู้โดยสารล่วงหน้า';
+      'ในรายละเอียดการเดินทาง เลือกภายหลัง หรือเหมาตามเวลา เพื่อจองผู้โดยสารล่วงหน้า';
 
   @override
   String get gigTripScheduledNote =>
-      'เที่ยวภายหลังและการเหมาตามเวลาที่คุณจองด้วย myGiG แต่ละวันของการเหมารายวัน รายสัปดาห์ หรือรายเดือนเริ่มที่นี่';
+      'การเดินทางภายหลังและการเหมาตามเวลาที่คุณจองด้วย myGiG แต่ละวันของการเหมารายวัน รายสัปดาห์ หรือรายเดือนเริ่มที่นี่';
 
   @override
   String gigTripReceivedCashQ(String amount) {
@@ -3078,13 +3082,13 @@ class AppLocalizationsTh extends AppLocalizations {
       'แจ้งผู้โดยสารแล้ว เงินที่จ่ายจะได้รับคืน';
 
   @override
-  String get gigTripTagRide => 'เที่ยว';
+  String get gigTripTagRide => 'การเดินทาง';
 
   @override
   String get gigTripTagHourly => 'รายชั่วโมง';
 
   @override
-  String get gigTripOpenTodaysTrip => 'เปิดเที่ยววันนี้';
+  String get gigTripOpenTodaysTrip => 'เปิดการเดินทางวันนี้';
 
   @override
   String gigTripStartDay(String day) {
@@ -3116,7 +3120,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigTripScheduledMygigCount(String count) {
-    return 'myGiG ที่นัดไว้: $count';
+    return 'myGiG ที่จองล่วงหน้า: $count';
   }
 
   @override
@@ -3125,7 +3129,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripFollowRide => 'ติดตามเที่ยว';
+  String get gigTripFollowRide => 'ติดตามการเดินทาง';
 
   @override
   String gigTripPayAmount(String amount) {
@@ -3138,7 +3142,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripClockStarts => 'เริ่มจับเวลาเมื่อคุณเริ่มเที่ยว';
+  String get gigTripClockStarts => 'เริ่มจับเวลาเมื่อคุณเริ่มการเดินทาง';
 
   @override
   String gigTripTimeUsed(String used, String hours) {
@@ -3183,7 +3187,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigTripEndsNoFee(String reason) {
-    return 'เที่ยวสิ้นสุดโดยไม่มีค่าธรรมเนียม: $reason จึงเรียกเก็บย้อนหลังไม่ได้';
+    return 'การเดินทางสิ้นสุดโดยไม่มีค่าธรรมเนียม: $reason จึงเรียกเก็บย้อนหลังไม่ได้';
   }
 
   @override
@@ -3199,10 +3203,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripKeepWaiting => 'รอต่อ';
 
   @override
-  String get gigTripEndRide => 'จบเที่ยว';
+  String get gigTripEndRide => 'จบการเดินทาง';
 
   @override
-  String get gigTripRideEndedNoShow => 'จบเที่ยว: ผู้โดยสารไม่มา';
+  String get gigTripRideEndedNoShow => 'จบการเดินทาง: ผู้โดยสารไม่มา';
 
   @override
   String gigTripNoShowCharged(String amount) {
@@ -3220,7 +3224,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripChangeDestination => 'เปลี่ยนจุดหมาย';
 
   @override
-  String get gigTripWaitingFree => 'เที่ยวนี้รอฟรี';
+  String get gigTripWaitingFree => 'การเดินทางนี้รอฟรี';
 
   @override
   String get gigTripNoShowButton => 'ผู้โดยสารไม่มา';
@@ -3269,7 +3273,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigTripNumberBlockedBody =>
-      'ไม่รับเที่ยว myGiG จากหมายเลขนี้อีก ปลดบล็อกได้ทุกเมื่อในการตั้งค่า myGiG';
+      'ไม่รับการเดินทาง myGiG จากหมายเลขนี้อีก ปลดบล็อกได้ทุกเมื่อในการตั้งค่า myGiG';
 
   @override
   String gigTripYourFee(String fee) {
@@ -3277,17 +3281,17 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripPaidLinkBefore => 'จ่ายผ่านลิงก์ก่อนจบเที่ยว';
+  String get gigTripPaidLinkBefore => 'จ่ายผ่านลิงก์ก่อนจบการเดินทาง';
 
   @override
-  String get gigTripPaidCashBefore => 'จ่ายเงินสดก่อนจบเที่ยว';
+  String get gigTripPaidCashBefore => 'จ่ายเงินสดก่อนจบการเดินทาง';
 
   @override
   String get gigTripPaidByFamilyWallet =>
       'จ่ายด้วย GET.wallet ของเจ้าของ Family';
 
   @override
-  String get gigTripFamilyPays => 'Family จ่ายเที่ยวนี้';
+  String get gigTripFamilyPays => 'Family จ่ายการเดินทางนี้';
 
   @override
   String get gigTripFamilyNothing => 'Family · ไม่ต้องเก็บเงิน';
@@ -3317,7 +3321,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripReceiptApp => 'ส่งใบเสร็จไปยังแอปของผู้โดยสารแล้ว';
 
   @override
-  String get gigTripReceiptLink => 'ใบเสร็จอยู่ในลิงก์เที่ยวของผู้โดยสาร';
+  String get gigTripReceiptLink => 'ใบเสร็จอยู่ในลิงก์การเดินทางของผู้โดยสาร';
 
   @override
   String get gigTripBlockNumber => 'บล็อกหมายเลขนี้';
@@ -3329,7 +3333,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String gigTripPaxPaysBefore(String amount) {
-    return 'ผู้โดยสารจ่าย $amount ผ่านลิงก์ก่อนเริ่มเที่ยว';
+    return 'ผู้โดยสารจ่าย $amount ผ่านลิงก์ก่อนเริ่มการเดินทาง';
   }
 
   @override
@@ -3342,7 +3346,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get gigTripTripNotStarted => 'ยังไม่เริ่มเที่ยว';
+  String get gigTripTripNotStarted => 'ยังไม่เริ่มการเดินทาง';
 
   @override
   String get gigTripPaxDidntAcceptNew =>
@@ -3384,7 +3388,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gigTripTheyOpenLink =>
-      'ผู้โดยสารเปิดลิงก์ ดูเที่ยว และตกลงค่าโดยสาร';
+      'ผู้โดยสารเปิดลิงก์ ดูการเดินทาง และตกลงค่าโดยสาร';
 
   @override
   String get gigTripPickup => 'จุดรับ';
@@ -3438,7 +3442,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get gigTripAgreeBook => 'ฉันตกลง จองเลย';
 
   @override
-  String get gigTripAgreeStart => 'ฉันตกลง เริ่มเที่ยว';
+  String get gigTripAgreeStart => 'ฉันตกลง เริ่มการเดินทาง';
 
   @override
   String get gigTripNotNow => 'ไม่ใช่ตอนนี้';
@@ -4301,10 +4305,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'อัปเดตสถานะความพร้อมไม่ได้ ลองอีกครั้ง';
 
   @override
-  String get apprCourierEnabled => 'เปิดใช้ Courier แล้ว';
+  String get apprCourierEnabled => 'เปิดใช้ส่งพัสดุแล้ว';
 
   @override
-  String get apprCourierRemoved => 'นำ Courier ออกแล้ว';
+  String get apprCourierRemoved => 'นำบริการส่งพัสดุออกแล้ว';
 
   @override
   String get apprCantChangeServices => 'คุณเปลี่ยนบริการของสมาชิกคนนี้ไม่ได้';
@@ -4354,10 +4358,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get apprServices => 'บริการ';
 
   @override
-  String get apprCourierEnabledRemove => 'เปิดใช้ Courier แล้ว · นำออก';
+  String get apprCourierEnabledRemove => 'เปิดใช้ส่งพัสดุแล้ว · นำออก';
 
   @override
-  String get apprEnableCourier => 'เปิดใช้ Courier';
+  String get apprEnableCourier => 'เปิดใช้ส่งพัสดุ';
 
   @override
   String get apprDriverNo => 'หมายเลขคนขับ';
@@ -6651,16 +6655,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get teleKmDrivenOnline => 'กม. ที่ขับ (ออนไลน์)';
 
   @override
-  String get teleTripCompleted => 'เที่ยวที่เสร็จสิ้น';
+  String get teleTripCompleted => 'การเดินทางที่เสร็จสิ้น';
 
   @override
-  String get teleTripsCompleted => 'เที่ยวที่เสร็จสิ้น';
+  String get teleTripsCompleted => 'การเดินทางที่เสร็จสิ้น';
 
   @override
-  String get teleKmOnTrips => 'กม. ในเที่ยว';
+  String get teleKmOnTrips => 'กม. ในการเดินทาง';
 
   @override
-  String get teleShareOfKm => 'ของ กม. ในเที่ยว';
+  String get teleShareOfKm => 'ของ กม. ในการเดินทาง';
 
   @override
   String get teleToPickup => 'ไปจุดรับ';
@@ -6701,7 +6705,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get teleCompletedTripsKm => 'เที่ยวที่เสร็จสิ้น, กม.';
+  String get teleCompletedTripsKm => 'การเดินทางที่เสร็จสิ้น, กม.';
 
   @override
   String get teleEstimated => 'ประมาณ';
@@ -6724,10 +6728,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get teleNoActualKm =>
-      'ไม่มี กม. จริงที่บันทึกในช่วงนี้ (เที่ยวก่อนมีระบบเทเลเมติกส์มีแค่ค่าประมาณ)';
+      'ไม่มี กม. จริงที่บันทึกในช่วงนี้ (การเดินทางก่อนมีระบบเทเลเมติกส์มีแค่ค่าประมาณ)';
 
   @override
-  String get teleDiffOneTrip => 'ส่วนต่างเปรียบเทียบเที่ยวที่มีทั้งสองค่า';
+  String get teleDiffOneTrip => 'ส่วนต่างเปรียบเทียบการเดินทางที่มีทั้งสองค่า';
 
   @override
   String teleDiffTrips(String count) {
@@ -6736,7 +6740,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String teleDiffOneTripObd(String obd) {
-    return 'ส่วนต่างเปรียบเทียบเที่ยวที่มีทั้งสองค่า อ่านจากรถ $obd';
+    return 'ส่วนต่างเปรียบเทียบการเดินทางที่มีทั้งสองค่า อ่านจากรถ $obd';
   }
 
   @override
@@ -6745,13 +6749,13 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get teleNoCompletedTrips => 'ไม่มีเที่ยวที่เสร็จสิ้นในช่วงนี้';
+  String get teleNoCompletedTrips => 'ไม่มีการเดินทางที่เสร็จสิ้นในช่วงนี้';
 
   @override
   String get teleKilometres => 'กิโลเมตร';
 
   @override
-  String get teleTripsByType => 'เที่ยวตามประเภท';
+  String get teleTripsByType => 'การเดินทางตามประเภท';
 
   @override
   String get teleKmPerHour => 'กิโลเมตรต่อชั่วโมง';
@@ -6771,7 +6775,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String teleListEmpty(String group) {
-    return 'ไม่มี$groupที่มีเที่ยวหรือ กม. ออนไลน์ในช่วงนี้';
+    return 'ไม่มี$groupที่มีการเดินทางหรือ กม. ออนไลน์ในช่วงนี้';
   }
 
   @override
@@ -6786,13 +6790,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get teleColKmDriven => 'กม. ที่ขับ';
 
   @override
-  String get teleColTrips => 'เที่ยว';
+  String get teleColTrips => 'การเดินทาง';
 
   @override
-  String get teleColTripKmEst => 'กม. เที่ยว (ประมาณ)';
+  String get teleColTripKmEst => 'กม. การเดินทาง (ประมาณ)';
 
   @override
-  String get teleColTripKmActual => 'กม. เที่ยว (จริง)';
+  String get teleColTripKmActual => 'กม. การเดินทาง (จริง)';
 
   @override
   String teleAllOfFleet(String group) {
@@ -8392,7 +8396,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'บริษัทของคุณจ่ายค่าเดินทางที่พนักงานจอง: รถในเมือง การจองล่วงหน้า Freight และ Courier จองตามปกติและเลือก \"Business: (บริษัทของคุณ)\" เป็นวิธีชำระเงิน';
+      'บริษัทของคุณจ่ายค่าเดินทางที่พนักงานจอง: รถในเมือง การจองล่วงหน้า ขนส่งสินค้าและส่งพัสดุ จองตามปกติและเลือก \"Business: (บริษัทของคุณ)\" เป็นวิธีชำระเงิน';
 
   @override
   String bizInvitedAs(String role) {
@@ -8565,7 +8569,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get bizCap => 'เพดาน';
 
   @override
-  String get bizRuleFreight => 'ผู้จองสามารถจอง Freight และ Courier ได้';
+  String get bizRuleFreight => 'ผู้จองสามารถจองขนส่งสินค้าและส่งพัสดุได้';
 
   @override
   String get bizSaveRules => 'บันทึกกฎ';
@@ -9187,7 +9191,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get reviewRolePassenger => 'ผู้โดยสาร';
 
   @override
-  String get reviewRoleCourier => 'ผู้ส่งของ';
+  String get reviewRoleCourier => 'พนักงานส่งของ';
 
   @override
   String get reviewRoleSupport => 'ฝ่ายสนับสนุน';
@@ -9710,10 +9714,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'ยังไม่มีประเภทบริการพาร์ทเนอร์ในพื้นที่นี้ เปลี่ยนพื้นที่ให้บริการ หรือติดต่อฝ่ายสนับสนุน';
+      'ยังไม่มีประเภท Partner Service ในพื้นที่นี้ เปลี่ยนพื้นที่ให้บริการ หรือติดต่อฝ่ายสนับสนุน';
 
   @override
-  String get drvRegSearchServiceTypes => 'ค้นหาประเภทบริการพาร์ทเนอร์';
+  String get drvRegSearchServiceTypes => 'ค้นหาประเภท Partner Service';
 
   @override
   String get drvRegMayNotBeEligible => 'คุณอาจไม่มีสิทธิ์เข้าร่วมบางบริการ';
@@ -10323,7 +10327,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'กรุณาเลือกประเภทบริการพาร์ทเนอร์อย่างน้อยหนึ่งประเภท';
+      'กรุณาเลือกประเภท Partner Service อย่างน้อยหนึ่งประเภท';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10395,7 +10399,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'กรอกจากตำแหน่งปัจจุบันของคุณ เปลี่ยนได้หากคุณจะทำงานที่อื่น';
 
   @override
-  String get drvRegChooseServiceType => 'เลือกประเภทบริการพาร์ทเนอร์ของคุณ';
+  String get drvRegChooseServiceType => 'เลือกประเภท Partner Service ของคุณ';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -11041,12 +11045,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String drvHomeRiderTripOne(String count) {
-    return '$count เที่ยว';
+    return '$count การเดินทาง';
   }
 
   @override
   String drvHomeRiderTrips(String count) {
-    return '$count เที่ยว';
+    return '$count การเดินทาง';
   }
 
   @override
@@ -11153,7 +11157,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'ประเภทบริการพาร์ทเนอร์ของคุณไม่มีให้บริการที่นี่';
+      'ประเภท Partner Service ของคุณไม่มีให้บริการที่นี่';
 
   @override
   String get drvHomeCantGoOnlineYet => 'คุณยังออนไลน์ไม่ได้';
@@ -11315,11 +11319,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'ไม่มีงานสำหรับประเภทบริการพาร์ทเนอร์ของคุณที่นี่';
+      'ไม่มีงานสำหรับประเภท Partner Service ของคุณที่นี่';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'ประเภทบริการพาร์ทเนอร์ของคุณไม่มีให้บริการในพื้นที่นี้';
+      'ประเภท Partner Service ของคุณไม่มีให้บริการในพื้นที่นี้';
 
   @override
   String get drvHomeBackOnline => 'คุณกลับมาออนไลน์แล้ว';
@@ -12976,7 +12980,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get drvVehViewPermit => 'ดูใบอนุญาตที่อัปโหลด';
 
   @override
-  String get drvVehMeterDigital => 'มิเตอร์ดิจิทัล';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => 'หมายเลข IC ไม่ตรงกัน';
@@ -13083,7 +13087,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String drvVehPremiumMeetsRules(String service) {
-    return 'รถ คะแนน และจำนวนเที่ยวของคุณผ่านเกณฑ์ $service ที่นี่';
+    return 'รถ คะแนน และจำนวนการเดินทางของคุณผ่านเกณฑ์ $service ที่นี่';
   }
 
   @override
@@ -14312,7 +14316,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String homeCompanyTripTitle(String name) {
-    return '$name · ทริปบริษัท';
+    return '$name · การเดินทางบริษัท';
   }
 
   @override
@@ -14334,11 +14338,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String homeShownBecauseCompanyPays(String company) {
-    return 'แสดงเพราะ $company เป็นผู้จ่ายค่าทริปนี้';
+    return 'แสดงเพราะ $company เป็นผู้จ่ายค่าการเดินทางนี้';
   }
 
   @override
-  String get homeCompanyTrip => 'ทริปบริษัท';
+  String get homeCompanyTrip => 'การเดินทางบริษัท';
 
   @override
   String homeLookedLately(String names) {
@@ -14346,7 +14350,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homePersonalTripsNeverShow => 'ทริปส่วนตัวของคุณจะไม่แสดง';
+  String get homePersonalTripsNeverShow => 'การเดินทางส่วนตัวของคุณจะไม่แสดง';
 
   @override
   String get homeOk => 'ตกลง';
@@ -14506,14 +14510,14 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeRideInProgress => 'มีทริปที่กำลังดำเนินอยู่';
+  String get homeRideInProgress => 'มีการเดินทางที่กำลังดำเนินอยู่';
 
   @override
   String get homeRideInProgressMessage =>
-      'คุณมีทริปที่กำลังดำเนินอยู่แล้ว จบหรือยกเลิกทริปนั้นก่อนจองใหม่';
+      'คุณมีการเดินทางที่กำลังดำเนินอยู่แล้ว จบหรือยกเลิกการเดินทางนั้นก่อนจองใหม่';
 
   @override
-  String get homeViewRide => 'ดูทริป';
+  String get homeViewRide => 'ดูการเดินทาง';
 
   @override
   String get homeHourly => 'รายชั่วโมง';
@@ -14533,7 +14537,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get homeWhereToOptional => 'ไปที่ไหน? (ไม่บังคับ)';
 
   @override
-  String get homeHireBooked => 'จองเช่ารถแล้ว';
+  String get homeHireBooked => 'จองการเหมาแล้ว';
 
   @override
   String homeHireScheduledMessage(String when, String hire) {
@@ -14807,7 +14811,8 @@ class AppLocalizationsTh extends AppLocalizations {
   String get confirmCalculatingFare => 'กำลังคำนวณค่าโดยสาร';
 
   @override
-  String get confirmAddStopWorking => 'กำลังคำนวณว่าจุดแวะเพิ่มอะไรให้กับทริป…';
+  String get confirmAddStopWorking =>
+      'กำลังคำนวณว่าจุดแวะเพิ่มอะไรให้กับการเดินทาง…';
 
   @override
   String get confirmAddThisStop => 'เพิ่มจุดแวะนี้ไหม?';
@@ -14963,7 +14968,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get confirmPromoCode => 'โค้ดโปรโมชัน';
 
   @override
-  String get confirmPromoScheduled => 'โปรโมชันสำหรับทริปที่จองล่วงหน้า';
+  String get confirmPromoScheduled => 'โปรโมชันสำหรับการเดินทางที่จองล่วงหน้า';
 
   @override
   String get confirmPromoHelp => 'จากแคมเปญ GET.ride หรือคำเชิญจากเพื่อน';
@@ -14974,7 +14979,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get confirmPromoForThisTrip => 'สำหรับทริปนี้';
+  String get confirmPromoForThisTrip => 'สำหรับการเดินทางนี้';
 
   @override
   String confirmPromoYouPayAbout(String amount) {
@@ -15012,7 +15017,8 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get confirmPromoEndedEarly => 'ทริปจบก่อนกำหนด เก็บเงินเต็มจำนวน';
+  String get confirmPromoEndedEarly =>
+      'การเดินทางจบก่อนกำหนด เก็บเงินเต็มจำนวน';
 
   @override
   String get confirmPromoCollectFull => 'เก็บเงินเต็มจำนวน';
@@ -15052,7 +15058,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get confirmPaidInCash => 'จ่ายเงินสดแล้ว';
 
   @override
-  String get confirmTripComplete => 'ทริปเสร็จสิ้น';
+  String get confirmTripComplete => 'การเดินทางเสร็จสิ้น';
 
   @override
   String get confirmDriverAddedCharges =>
@@ -15094,7 +15100,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'เจ้าของครอบครัว';
+  String get confirmFamilyHost => 'เจ้าของ Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15147,7 +15153,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get confirmTopUpToUse => 'เติมเงินเพื่อใช้';
 
   @override
-  String get trackHandoverAskTitle => 'คนขับขอส่งต่อทริปของคุณ';
+  String get trackHandoverAskTitle => 'คนขับขอส่งต่อการเดินทางของคุณ';
 
   @override
   String trackHandoverAskBody(String who) {
@@ -15177,11 +15183,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trackLocShareOffThisRide =>
-      'คนขับไม่เห็นตำแหน่งของคุณในทริปนี้อีกต่อไป';
+      'คนขับไม่เห็นตำแหน่งของคุณในการเดินทางนี้อีกต่อไป';
 
   @override
   String get trackLocShareOffAllRides =>
-      'คนขับจะไม่เห็นตำแหน่งของคุณในทุกทริปอีกต่อไป เปิดอีกครั้งได้ที่นี่หรือในการตั้งค่า';
+      'คนขับจะไม่เห็นตำแหน่งของคุณในทุกการเดินทางอีกต่อไป เปิดอีกครั้งได้ที่นี่หรือในการตั้งค่า';
 
   @override
   String get trackLocSharedSemantics => 'แชร์ตำแหน่งกับคนขับแล้ว';
@@ -15194,7 +15200,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trackLocShareSheetBody =>
-      'คนขับจะเห็นตำแหน่งที่คุณรออยู่จนกว่าทริปจะเริ่ม ขณะที่ GET.ride เปิดอยู่';
+      'คนขับจะเห็นตำแหน่งที่คุณรออยู่จนกว่าการเดินทางจะเริ่ม ขณะที่ GET.ride เปิดอยู่';
 
   @override
   String get trackLearnMore => 'ดูเพิ่มเติม';
@@ -15212,20 +15218,20 @@ class AppLocalizationsTh extends AppLocalizations {
   String get trackNotNow => 'ไม่ใช่ตอนนี้';
 
   @override
-  String get trackLocOffScopeTitle => 'ปิดการแชร์ตำแหน่งเฉพาะทริปนี้ไหม?';
+  String get trackLocOffScopeTitle => 'ปิดการแชร์ตำแหน่งเฉพาะการเดินทางนี้ไหม?';
 
   @override
-  String get trackOnlyThisRide => 'เฉพาะทริปนี้';
+  String get trackOnlyThisRide => 'เฉพาะการเดินทางนี้';
 
   @override
-  String get trackAllRides => 'ทุกทริป';
+  String get trackAllRides => 'ทุกการเดินทาง';
 
   @override
-  String get trackSharedRideTitle => 'ทริปที่แชร์';
+  String get trackSharedRideTitle => 'การเดินทางที่แชร์';
 
   @override
   String get trackSharedLoadFailed =>
-      'โหลดทริปนี้ไม่ได้ ตรวจสอบการเชื่อมต่อของคุณ';
+      'โหลดการเดินทางนี้ไม่ได้ ตรวจสอบการเชื่อมต่อของคุณ';
 
   @override
   String get trackSharedLinkInvalid => 'ลิงก์นี้หมดอายุหรือไม่ถูกต้อง';
@@ -15251,7 +15257,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get trackSosTooltip => 'SOS · ฉุกเฉิน';
 
   @override
-  String get trackTripCode => 'รหัสทริป';
+  String get trackTripCode => 'รหัสการเดินทาง';
 
   @override
   String get trackSharedTripCodeHint => 'บอกรหัสนี้กับคนขับตอนรับ';
@@ -15275,13 +15281,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get trackSharedByFallback => 'ผู้โดยสาร GET.ride';
 
   @override
-  String get trackYourRide => 'ทริปของคุณ';
+  String get trackYourRide => 'การเดินทางของคุณ';
 
   @override
-  String get trackShareRide => 'แชร์ทริป';
+  String get trackShareRide => 'แชร์การเดินทาง';
 
   @override
-  String get trackDriverAskedCancel => 'คนขับขอยกเลิกทริปนี้';
+  String get trackDriverAskedCancel => 'คนขับขอยกเลิกการเดินทางนี้';
 
   @override
   String trackDriverAcceptedNewDrop(String fare) {
@@ -15301,7 +15307,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trackDriverDeclinedCancel =>
-      'คนขับปฏิเสธการยกเลิก ทริปดำเนินต่อไป';
+      'คนขับปฏิเสธการยกเลิก การเดินทางดำเนินต่อไป';
 
   @override
   String get trackRequestNoLongerOpen => 'คำขอนี้ปิดไปแล้ว';
@@ -15358,7 +15364,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get trackFindAnotherDriver => 'หาคนขับคนอื่น';
 
   @override
-  String get trackBookAnotherRide => 'จองทริปใหม่';
+  String get trackBookAnotherRide => 'จองการเดินทางใหม่';
 
   @override
   String get trackDone => 'เสร็จสิ้น';
@@ -15378,10 +15384,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get trackMessage => 'ข้อความ';
 
   @override
-  String get trackBookFromMap => 'คุณจองทริปใหม่ได้จากแผนที่';
+  String get trackBookFromMap => 'คุณจองการเดินทางใหม่ได้จากแผนที่';
 
   @override
-  String get trackServiceRide => 'ทริป';
+  String get trackServiceRide => 'การเดินทาง';
 
   @override
   String get trackNotCharged => 'ไม่มีการเรียกเก็บเงิน';
@@ -15390,7 +15396,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get trackRequestCancellation => 'ขอยกเลิก';
 
   @override
-  String get trackCancelRide => 'ยกเลิกทริป';
+  String get trackCancelRide => 'ยกเลิกการเดินทาง';
 
   @override
   String get trackTripFare => 'ค่าโดยสาร';
@@ -15437,7 +15443,8 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get trackRideReward => 'รางวัลจากทริป เพิ่มเข้า GET.coin ของคุณแล้ว';
+  String get trackRideReward =>
+      'รางวัลจากการเดินทาง เพิ่มเข้า GET.coin ของคุณแล้ว';
 
   @override
   String get trackCancelRequestQ => 'ยกเลิกคำขอไหม?';
@@ -15447,7 +15454,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trackCancelOnTripBody =>
-      'คุณกำลังอยู่ในทริป คนขับจะได้รับคำขอให้อนุมัติการยกเลิก';
+      'คุณกำลังอยู่ในการเดินทาง คนขับจะได้รับคำขอให้อนุมัติการยกเลิก';
 
   @override
   String get trackCancelAcceptedBody =>
@@ -15491,7 +15498,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trackRideCarriesOn =>
-      'ทริปดำเนินต่อไป คุณขออีกครั้ง ติดต่อฝ่ายช่วยเหลือ หรือใช้ SOS หากรู้สึกไม่ปลอดภัย';
+      'การเดินทางดำเนินต่อไป คุณขออีกครั้ง ติดต่อฝ่ายช่วยเหลือ หรือใช้ SOS หากรู้สึกไม่ปลอดภัย';
 
   @override
   String get trackAskAgain => 'ขออีกครั้ง';
@@ -15636,17 +15643,17 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tripChatTitle => 'แชท';
 
   @override
-  String get tripChatNotYourRide => 'ไม่ใช่ทริปของคุณ';
+  String get tripChatNotYourRide => 'ไม่ใช่การเดินทางของคุณ';
 
   @override
   String get tripChatNotYourRideBody =>
-      'เฉพาะผู้โดยสารและคนขับของทริปนี้เท่านั้นที่แชทที่นี่ได้';
+      'เฉพาะผู้โดยสารและคนขับของการเดินทางนี้เท่านั้นที่แชทที่นี่ได้';
 
   @override
-  String get tripChatYourDriverC2c => 'คนขับของคุณ · ข้ามเมือง';
+  String get tripChatYourDriverC2c => 'คนขับของคุณ · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'ผู้โดยสารของคุณ · ข้ามเมือง';
+  String get tripChatYourPassengerC2c => 'ผู้โดยสารของคุณ · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -15654,18 +15661,19 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get tripChatNotYourTrip => 'ไม่ใช่ทริปของคุณ';
+  String get tripChatNotYourTrip => 'ไม่ใช่การเดินทางของคุณ';
 
   @override
   String get tripChatNotYourTripBody =>
-      'เฉพาะผู้โดยสารและคนขับของทริปนี้เท่านั้นที่แชทที่นี่ได้';
+      'เฉพาะผู้โดยสารและคนขับของการเดินทางนี้เท่านั้นที่แชทที่นี่ได้';
 
   @override
-  String get tripChatC2cEnded => 'ทริปนี้สิ้นสุดแล้ว แชทเป็นแบบอ่านอย่างเดียว';
+  String get tripChatC2cEnded =>
+      'การเดินทางนี้สิ้นสุดแล้ว แชทเป็นแบบอ่านอย่างเดียว';
 
   @override
   String get tripChatC2cCancelled =>
-      'ทริปนี้ถูกยกเลิกแล้ว แชทเป็นแบบอ่านอย่างเดียว';
+      'การเดินทางนี้ถูกยกเลิกแล้ว แชทเป็นแบบอ่านอย่างเดียว';
 
   @override
   String get tripChatC2cOpensOnBooking => 'แชทจะเปิดเมื่อจองคนขับแล้ว';
@@ -15698,17 +15706,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tripChatRecordVoice => 'บันทึกข้อความเสียง';
 
   @override
-  String get tripChatOpensOnAccept => 'แชทจะเปิดเมื่อคนขับรับทริป';
+  String get tripChatOpensOnAccept => 'แชทจะเปิดเมื่อคนขับรับการเดินทาง';
 
   @override
-  String get tripChatRideEnded => 'ทริปนี้สิ้นสุดแล้ว แชทเป็นแบบอ่านอย่างเดียว';
+  String get tripChatRideEnded =>
+      'การเดินทางนี้สิ้นสุดแล้ว แชทเป็นแบบอ่านอย่างเดียว';
 
   @override
   String get tripChatRideCancelled =>
-      'ทริปนี้ถูกยกเลิกแล้ว แชทเป็นแบบอ่านอย่างเดียว';
+      'การเดินทางนี้ถูกยกเลิกแล้ว แชทเป็นแบบอ่านอย่างเดียว';
 
   @override
-  String get tripChatRideOver => 'ทริปนี้จบแล้ว แชทเป็นแบบอ่านอย่างเดียว';
+  String get tripChatRideOver => 'การเดินทางนี้จบแล้ว แชทเป็นแบบอ่านอย่างเดียว';
 
   @override
   String get tripChatMyLocation => 'ตำแหน่งของฉัน';
@@ -15792,10 +15801,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tripCallDriver => 'คนขับ';
 
   @override
-  String get tripReceiptTitle => 'ใบเสร็จทริป';
+  String get tripReceiptTitle => 'ใบเสร็จการเดินทาง';
 
   @override
-  String get tripReceiptNotFound => 'ไม่พบทริป';
+  String get tripReceiptNotFound => 'ไม่พบการเดินทาง';
 
   @override
   String get tripSummaryPaused => 'หยุดชั่วคราวขณะคุณอ่าน แตะปิดเมื่ออ่านเสร็จ';
@@ -15806,7 +15815,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get tripSummaryTitle => 'สรุปทริป';
+  String get tripSummaryTitle => 'สรุปการเดินทาง';
 
   @override
   String get tripReceiptIdCopied => 'คัดลอกหมายเลขการจองแล้ว';
@@ -15877,7 +15886,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get tripSafetyReportProblem => 'รายงานปัญหาเกี่ยวกับทริปนี้';
+  String get tripSafetyReportProblem => 'รายงานปัญหาเกี่ยวกับการเดินทางนี้';
 
   @override
   String tripSafetyUnblock(String driver) {
@@ -15903,7 +15912,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tripSafetyReportIncludes =>
-      'ข้อมูลทริป เส้นทาง ค่าโดยสาร และคนขับจะแนบไปกับรายงานของคุณ';
+      'ข้อมูลการเดินทาง เส้นทาง ค่าโดยสาร และคนขับจะแนบไปกับรายงานของคุณ';
 
   @override
   String get tripSafetyTellUsMore => 'บอกเราเพิ่มเติม (ไม่บังคับ)';
@@ -15948,15 +15957,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tripSafetyLicensedDrivers => 'คนขับที่มีใบอนุญาต';
 
   @override
-  String get tripSafetyCoveredTrips => 'คุณได้รับความคุ้มครองในทุกทริป';
+  String get tripSafetyCoveredTrips => 'คุณได้รับความคุ้มครองในทุกการเดินทาง';
 
   @override
   String get tripSafetyPermitOnReceipt =>
-      'ใบอนุญาตของคนขับและวันหมดอายุอยู่ในใบเสร็จของแต่ละทริป';
+      'ใบอนุญาตของคนขับและวันหมดอายุอยู่ในใบเสร็จของแต่ละการเดินทาง';
 
   @override
   String tripScheduledUpcomingRide(String when) {
-    return 'ทริปที่จะถึง · $when';
+    return 'การเดินทางที่จะถึง · $when';
   }
 
   @override
@@ -15965,14 +15974,14 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get tripScheduledTitle => 'ทริปที่จองล่วงหน้า';
+  String get tripScheduledTitle => 'การเดินทางที่จองล่วงหน้า';
 
   @override
-  String get tripScheduledEmpty => 'ไม่มีทริปที่จองล่วงหน้า';
+  String get tripScheduledEmpty => 'ไม่มีการเดินทางที่จองล่วงหน้า';
 
   @override
   String get tripScheduledEmptyBody =>
-      'ในหน้าจอง แตะ \"ภายหลัง\" เพื่อจองทริปล่วงหน้า';
+      'ในหน้าจอง แตะ \"ภายหลัง\" เพื่อจองการเดินทางล่วงหน้า';
 
   @override
   String get tripScheduledUpcoming => 'ที่จะถึง';
@@ -15981,11 +15990,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tripScheduledPast => 'ที่ผ่านมา';
 
   @override
-  String get tripScheduledCancelTitle => 'ยกเลิกทริปนี้ไหม?';
+  String get tripScheduledCancelTitle => 'ยกเลิกการเดินทางนี้ไหม?';
 
   @override
   String tripScheduledLateFee(String minutes, String fee) {
-    return 'เหลือเวลาไม่ถึง $minutes นาทีก่อนรับ จึงมีค่าธรรมเนียมยกเลิกล่าช้า $fee โดยจะหักจาก GET wallet ของคุณ หรือเพิ่มในทริปถัดไป';
+    return 'เหลือเวลาไม่ถึง $minutes นาทีก่อนรับ จึงมีค่าธรรมเนียมยกเลิกล่าช้า $fee โดยจะหักจาก GET wallet ของคุณ หรือเพิ่มในการเดินทางถัดไป';
   }
 
   @override
@@ -16000,26 +16009,26 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get tripScheduledCancelRide => 'ยกเลิกทริป';
+  String get tripScheduledCancelRide => 'ยกเลิกการเดินทาง';
 
   @override
   String tripScheduledCancelledCharged(String fee) {
-    return 'ยกเลิกทริปแล้ว หัก $fee จาก GET wallet ของคุณแล้ว';
+    return 'ยกเลิกการเดินทางแล้ว หัก $fee จาก GET wallet ของคุณแล้ว';
   }
 
   @override
   String get tripScheduledCancelledDue =>
-      'ยกเลิกทริปแล้ว ค่าธรรมเนียมยกเลิกล่าช้าจะเพิ่มในทริปถัดไปของคุณ';
+      'ยกเลิกการเดินทางแล้ว ค่าธรรมเนียมยกเลิกล่าช้าจะเพิ่มในการเดินทางถัดไปของคุณ';
 
   @override
-  String get tripScheduledCancelled => 'ยกเลิกทริปแล้ว';
+  String get tripScheduledCancelled => 'ยกเลิกการเดินทางแล้ว';
 
   @override
   String get tripScheduledChooseDriver => 'เลือกคนขับ';
 
   @override
   String get tripScheduledChooseDriverBody =>
-      'ใส่รหัส My Ride ของคนขับหรือสแกน QR ของ GET.me คนขับจะได้รับคำขอให้ยอมรับ ระหว่างนี้คนขับคนใดก็ยังรับทริปของคุณได้';
+      'ใส่รหัส My Ride ของคนขับหรือสแกน QR ของ GET.me คนขับจะได้รับคำขอให้ยอมรับ ระหว่างนี้คนขับคนใดก็ยังรับการเดินทางของคุณได้';
 
   @override
   String get tripScheduledAskDriver => 'ส่งคำขอถึงคนขับ';
@@ -16064,7 +16073,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tripScheduledRunDemo => 'เริ่มเลย (เดโม)';
 
   @override
-  String get tripScheduledTrack => 'ติดตามทริป';
+  String get tripScheduledTrack => 'ติดตามการเดินทาง';
 
   @override
   String get tripScheduledCancel => 'ยกเลิก';
@@ -16377,7 +16386,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get placesDemoTripNote =>
-      'นี่คือทริปเดโม: ไม่มีคนขับมา และไม่มีการเรียกเก็บเงิน';
+      'นี่คือการเดินทางเดโม: ไม่มีคนขับมา และไม่มีการเรียกเก็บเงิน';
 
   @override
   String placesDemoRoute(String pickup, String drop) {
@@ -16402,7 +16411,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get placesAssistNoteHelper =>
-      'เฉพาะคนขับที่รับทริปของคุณเท่านั้นที่เห็นข้อความนี้';
+      'เฉพาะคนขับที่รับการเดินทางของคุณเท่านั้นที่เห็นข้อความนี้';
 
   @override
   String get placesAssistFlag => 'ผู้โดยสารต้องการความช่วยเหลือ';
@@ -16473,7 +16482,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'ข้ามเมือง: คุณค้างชำระ $amount';
+    return 'City to City: คุณค้างชำระ $amount';
   }
 
   @override
@@ -16759,7 +16768,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String walletPlusUpTo(String amount) {
-    return 'ลดสูงสุด $amount ต่อทริป คนขับยังได้รับค่าโดยสารเต็มจำนวน';
+    return 'ลดสูงสุด $amount ต่อการเดินทาง คนขับยังได้รับค่าโดยสารเต็มจำนวน';
   }
 
   @override
@@ -17372,11 +17381,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get accountOneRide => '1 ทริป';
+  String get accountOneRide => '1 การเดินทาง';
 
   @override
   String accountRideCount(String count) {
-    return '$count ทริป';
+    return '$count การเดินทาง';
   }
 
   @override
@@ -17523,7 +17532,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String accountDeleteContactBody(String name) {
-    return '$name จะไม่ได้รับแจ้งเกี่ยวกับทริปของคุณในกรณีฉุกเฉินอีกต่อไป';
+    return '$name จะไม่ได้รับแจ้งเกี่ยวกับการเดินทางของคุณในกรณีฉุกเฉินอีกต่อไป';
   }
 
   @override
@@ -17537,7 +17546,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get accountNoEmergencyContactsBody =>
-      'เพิ่มคนที่เราแชร์ทริปของคุณให้ได้ในกรณีฉุกเฉิน';
+      'เพิ่มคนที่เราแชร์การเดินทางของคุณให้ได้ในกรณีฉุกเฉิน';
 
   @override
   String accountCallName(String name) {
@@ -17550,11 +17559,12 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get accountShareTripsAutomatically => 'แชร์ทริปของฉันโดยอัตโนมัติ';
+  String get accountShareTripsAutomatically =>
+      'แชร์การเดินทางของฉันโดยอัตโนมัติ';
 
   @override
   String get accountShareTripsBody =>
-      'เมื่อทริปเริ่ม ผู้ติดต่อของคุณจะได้รับลิงก์ติดตามสดทาง SMS หรือ WhatsApp';
+      'เมื่อการเดินทางเริ่ม ผู้ติดต่อของคุณจะได้รับลิงก์ติดตามสดทาง SMS หรือ WhatsApp';
 
   @override
   String get accountNewPicture => 'รูปใหม่';
@@ -18031,7 +18041,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get accountPhotoBody =>
-      'คนขับและผู้โดยสารจะเห็นรูปนี้ในทริปของคุณ แสงสว่างดี ไม่สวมหมวกหรือแว่นกันแดด และให้ใบหน้าเต็มกรอบ';
+      'คนขับและผู้โดยสารจะเห็นรูปนี้ในการเดินทางของคุณ แสงสว่างดี ไม่สวมหมวกหรือแว่นกันแดด และให้ใบหน้าเต็มกรอบ';
 
   @override
   String get accountTakeSelfie => 'ถ่ายเซลฟี';
@@ -18065,7 +18075,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get safetySosAlertTeamSub =>
-      'ทีมงานจะเห็นทริปและตำแหน่งของคุณ และติดต่อคุณ';
+      'ทีมงานจะเห็นการเดินทางและตำแหน่งของคุณ และติดต่อคุณ';
 
   @override
   String safetySosCall(String number) {
@@ -18163,14 +18173,14 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get safetyVoiceCompactSub =>
-      'บันทึกเสียงระหว่างทริป เก็บไว้ในโทรศัพท์ของคุณ 24 ชั่วโมง';
+      'บันทึกเสียงระหว่างการเดินทาง เก็บไว้ในโทรศัพท์ของคุณ 24 ชั่วโมง';
 
   @override
-  String get safetyVoiceSub => 'บันทึกเสียงระหว่างทริปขณะคุณขับ';
+  String get safetyVoiceSub => 'บันทึกเสียงระหว่างการเดินทางขณะคุณขับ';
 
   @override
   String get safetyVoiceBody =>
-      'เมื่อเปิดใช้ เสียงระหว่างทริปจะถูกบันทึกด้วยไมโครโฟนของโทรศัพท์เมื่อทริปเริ่ม ไฟล์บันทึกจะเก็บไว้เป็นส่วนตัวในโทรศัพท์ของคุณ 24 ชั่วโมง และคุณจะเข้าถึงไม่ได้ ไฟล์จะส่งให้ทีมงานเฉพาะเมื่อมีการรายงานทริปต่อฝ่ายช่วยเหลือและเจ้าหน้าที่ร้องขอเท่านั้น ระหว่างบันทึก ผู้โดยสารจะเห็น \"คนขับกำลังบันทึกเสียงเพื่อความปลอดภัย\" บนหน้าจอทริป';
+      'เมื่อเปิดใช้ เสียงระหว่างการเดินทางจะถูกบันทึกด้วยไมโครโฟนของโทรศัพท์เมื่อการเดินทางเริ่ม ไฟล์บันทึกจะเก็บไว้เป็นส่วนตัวในโทรศัพท์ของคุณ 24 ชั่วโมง และคุณจะเข้าถึงไม่ได้ ไฟล์จะส่งให้ทีมงานเฉพาะเมื่อมีการรายงานการเดินทางต่อฝ่ายช่วยเหลือและเจ้าหน้าที่ร้องขอเท่านั้น ระหว่างบันทึก ผู้โดยสารจะเห็น \"คนขับกำลังบันทึกเสียงเพื่อความปลอดภัย\" บนหน้าจอการเดินทาง';
 
   @override
   String get safetyVoiceConsent =>
@@ -18187,17 +18197,17 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get safetyRiderAudioStaysOn =>
-      'จะเปิดไว้สำหรับทริปถัดๆ ไปจนกว่าคุณจะปิดในหน้าความปลอดภัย';
+      'จะเปิดไว้สำหรับการเดินทางถัดๆ ไปจนกว่าคุณจะปิดในหน้าความปลอดภัย';
 
   @override
   String get safetyAudioProtection => 'การป้องกันด้วยเสียง';
 
   @override
-  String get safetyRiderAudioSub => 'บันทึกเสียงทริปเมื่อคุณโดยสาร';
+  String get safetyRiderAudioSub => 'บันทึกเสียงการเดินทางเมื่อคุณโดยสาร';
 
   @override
   String get safetyRiderAudioBody =>
-      'เมื่อเปิดใช้ ทริปจะถูกบันทึกด้วยไมโครโฟนของโทรศัพท์เมื่อคนขับเริ่มทริป ไฟล์บันทึกจะถูกเข้ารหัส เก็บไว้ในโทรศัพท์ของคุณตามจำนวนชั่วโมงที่กำหนดในพื้นที่ที่คุณเดินทาง (ปกติ 24 ชั่วโมง) และเล่นในแอปไม่ได้ ไฟล์จะส่งให้ทีมงานเฉพาะเมื่อมีการรายงานทริปต่อฝ่ายช่วยเหลือและเจ้าหน้าที่ร้องขอเท่านั้น คนขับจะเห็นว่าเปิดการป้องกันด้วยเสียงอยู่';
+      'เมื่อเปิดใช้ การเดินทางจะถูกบันทึกด้วยไมโครโฟนของโทรศัพท์เมื่อคนขับเริ่มการเดินทาง ไฟล์บันทึกจะถูกเข้ารหัส เก็บไว้ในโทรศัพท์ของคุณตามจำนวนชั่วโมงที่กำหนดในพื้นที่ที่คุณเดินทาง (ปกติ 24 ชั่วโมง) และเล่นในแอปไม่ได้ ไฟล์จะส่งให้ทีมงานเฉพาะเมื่อมีการรายงานการเดินทางต่อฝ่ายช่วยเหลือและเจ้าหน้าที่ร้องขอเท่านั้น คนขับจะเห็นว่าเปิดการป้องกันด้วยเสียงอยู่';
 
   @override
   String get safetyRiderAudioRecording => 'กำลังบันทึกเสียงเพื่อการป้องกัน';
@@ -18435,7 +18445,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get miscNotificationsEmptyBody =>
-      'อัปเดตทริป การอนุมัติ การโอน GET.coin และข่าวสารจาก GET.ride จะแสดงที่นี่';
+      'อัปเดตการเดินทาง การอนุมัติ การโอน GET.coin และข่าวสารจาก GET.ride จะแสดงที่นี่';
 
   @override
   String miscTimesCount(String count) {
@@ -18469,7 +18479,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get miscUpdateAfterTrip =>
-      'GET.ride มีเวอร์ชันใหม่แล้ว อัปเดตเมื่อทริปนี้จบ';
+      'GET.ride มีเวอร์ชันใหม่แล้ว อัปเดตเมื่อการเดินทางนี้จบ';
 
   @override
   String get miscUpdateAvailable => 'มีอัปเดต';
@@ -18517,7 +18527,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get miscPermissionsRiderBody =>
-      'GET.ride ต้องใช้สิทธิ์เหล่านี้เพื่อหาจุดรับของคุณ จับคู่คุณกับคนขับ และแจ้งข้อมูลทริปให้คุณทราบ';
+      'GET.ride ต้องใช้สิทธิ์เหล่านี้เพื่อหาจุดรับของคุณ จับคู่คุณกับคนขับ และแจ้งข้อมูลการเดินทางให้คุณทราบ';
 
   @override
   String get miscCheckAgain => 'ตรวจสอบอีกครั้ง';
@@ -18861,7 +18871,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get freightYourCompany => 'บริษัทของคุณ';
 
   @override
-  String get freightScheduledTitle => 'นัดขนส่งสินค้าแล้ว';
+  String get freightScheduledTitle => 'จองขนส่งสินค้าล่วงหน้าแล้ว';
 
   @override
   String freightScheduledMessage(String time) {
@@ -18961,7 +18971,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get freightLoadingPoint => 'จุดขึ้นสินค้า';
 
   @override
-  String get freightDropPoint => 'จุดลงสินค้า';
+  String get freightDropPoint => 'จุดส่งสินค้า';
 
   @override
   String get freightAddress => 'ที่อยู่';
@@ -19076,7 +19086,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get freightOfferGone => 'ข้อเสนอนั้นไม่มีแล้ว';
 
   @override
-  String get cityToCity => 'ข้ามเมือง';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19090,13 +19100,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get cityPlanATrip => 'วางแผนการเดินทาง';
 
   @override
-  String get cityBookSeatOnPosted => 'จองที่นั่งในเที่ยวที่ประกาศไว้';
+  String get cityBookSeatOnPosted => 'จองที่นั่งในการเดินทางที่ประกาศไว้';
 
   @override
   String get cityYourTrips => 'การเดินทางของคุณ';
 
   @override
-  String get cityNoTrips => 'ยังไม่มีการเดินทางข้ามเมือง วางแผนได้ด้านบน';
+  String get cityNoTrips => 'ยังไม่มีการเดินทาง City to City วางแผนได้ด้านบน';
 
   @override
   String get cityOffersFromDrivers => 'ข้อเสนอจากคนขับ';
@@ -19483,7 +19493,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'เจ้าของครอบครัว';
+  String get cityFamilyHost => 'เจ้าของ Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19715,7 +19725,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get cityShareSeat => 'แชร์และจ่ายตามที่นั่ง';
 
   @override
-  String get citySeatOnPosted => 'จองที่นั่งในเที่ยวที่คนขับประกาศไว้';
+  String get citySeatOnPosted => 'จองที่นั่งในการเดินทางที่คนขับประกาศไว้';
 
   @override
   String get cityPassengers => 'ผู้โดยสาร';
@@ -19749,7 +19759,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'แนะนำ $suggested: ตามอัตราค่าโดยสาร $card + ข้ามเมือง $addOn';
+    return 'แนะนำ $suggested: ตามอัตราค่าโดยสาร $card + City to City $addOn';
   }
 
   @override
@@ -19760,7 +19770,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'บริการข้ามเมืองยังไม่เปิดให้บริการจาก$place';
+    return 'City to City ยังไม่เปิดให้บริการจาก$place';
   }
 
   @override
@@ -20776,11 +20786,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get familyRemove => 'ลบ';
 
   @override
-  String get familyTitle => 'ครอบครัว';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable =>
-      'ฟีเจอร์ครอบครัวยังไม่เปิดให้บริการในพื้นที่ของคุณ';
+  String get familyNotAvailable => 'Family ยังไม่เปิดให้บริการในพื้นที่ของคุณ';
 
   @override
   String get familyRideAsFamily => 'เดินทางแบบครอบครัว';
@@ -21073,7 +21082,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get familyInviteAppBar => 'คำเชิญครอบครัว';
+  String get familyInviteAppBar => 'คำเชิญ Family';
 
   @override
   String get familyNotNow => 'ไว้ทีหลัง';

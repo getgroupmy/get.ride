@@ -2017,7 +2017,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'myGiG không có ở đây cho loại Dịch vụ Đối tác của bạn.';
+      'myGiG không có ở đây cho loại Partner Service của bạn.';
 
   @override
   String get gigSetSheetIntro =>
@@ -2375,7 +2375,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get gigTripBookedBody =>
-      'Đặt chuyến myGiG của bạn có trong Chuyến đã lên lịch, cùng số tiền đã trả và thời hạn hủy miễn phí. Bạn sẽ được nhắc trước khi bắt đầu.';
+      'Đặt chuyến myGiG của bạn có trong Chuyến đặt trước, cùng số tiền đã trả và thời hạn hủy miễn phí. Bạn sẽ được nhắc trước khi bắt đầu.';
 
   @override
   String get gigTripDeclined => 'Đã từ chối';
@@ -2726,7 +2726,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gigTripOpenRide => 'Mở chuyến đi';
 
   @override
-  String get gigTripOpenScheduled => 'Mở myGiG đã lên lịch';
+  String get gigTripOpenScheduled => 'Mở myGiG đặt trước';
 
   @override
   String get gigTripAcceptRide => 'Nhận chuyến';
@@ -3055,7 +3055,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Phần này không cần nữa: cước phí đã được trả.';
 
   @override
-  String get gigTripScheduledMygig => 'myGiG đã lên lịch';
+  String get gigTripScheduledMygig => 'myGiG đặt trước';
 
   @override
   String get gigTripNoBookings => 'Chưa có đặt chuyến myGiG nào';
@@ -3133,7 +3133,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String gigTripScheduledMygigCount(String count) {
-    return 'myGiG đã lên lịch: $count';
+    return 'myGiG đặt trước: $count';
   }
 
   @override
@@ -4330,10 +4330,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không cập nhật được trạng thái sẵn sàng. Hãy thử lại.';
 
   @override
-  String get apprCourierEnabled => 'Đã bật Courier.';
+  String get apprCourierEnabled => 'Đã bật Giao hàng.';
 
   @override
-  String get apprCourierRemoved => 'Đã gỡ Courier.';
+  String get apprCourierRemoved => 'Đã gỡ Giao hàng.';
 
   @override
   String get apprCantChangeServices =>
@@ -4384,10 +4384,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get apprServices => 'Dịch vụ';
 
   @override
-  String get apprCourierEnabledRemove => 'Đã bật Courier · gỡ';
+  String get apprCourierEnabledRemove => 'Đã bật Giao hàng · gỡ';
 
   @override
-  String get apprEnableCourier => 'Bật Courier';
+  String get apprEnableCourier => 'Bật Giao hàng';
 
   @override
   String get apprDriverNo => 'Số tài xế';
@@ -8464,7 +8464,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Công ty của bạn trả tiền cho các chuyến đi nhân viên đặt: xe trong thành phố, chuyến đặt trước, Freight và Courier. Đặt như bình thường và chọn \"Business: (công ty của bạn)\" làm phương thức thanh toán.';
+      'Công ty của bạn trả tiền cho các chuyến đi nhân viên đặt: xe trong thành phố, chuyến đặt trước, Chở hàng và Giao hàng. Đặt như bình thường và chọn \"Business: (công ty của bạn)\" làm phương thức thanh toán.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8637,7 +8637,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bizCap => 'Hạn mức';
 
   @override
-  String get bizRuleFreight => 'Người đặt được đặt Freight và Courier';
+  String get bizRuleFreight => 'Người đặt được đặt Chở hàng và Giao hàng';
 
   @override
   String get bizSaveRules => 'Lưu quy định';
@@ -9787,10 +9787,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'Chưa có loại Dịch vụ Đối tác nào ở khu vực này. Hãy đổi khu vực hoạt động hoặc liên hệ hỗ trợ.';
+      'Chưa có loại Partner Service nào ở khu vực này. Hãy đổi khu vực hoạt động hoặc liên hệ hỗ trợ.';
 
   @override
-  String get drvRegSearchServiceTypes => 'Tìm loại Dịch vụ Đối tác';
+  String get drvRegSearchServiceTypes => 'Tìm loại Partner Service';
 
   @override
   String get drvRegMayNotBeEligible =>
@@ -10404,7 +10404,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'Vui lòng chọn ít nhất một loại Dịch vụ Đối tác.';
+      'Vui lòng chọn ít nhất một loại Partner Service.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10476,7 +10476,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Được điền từ vị trí hiện tại. Hãy đổi nếu bạn sẽ làm việc ở nơi khác.';
 
   @override
-  String get drvRegChooseServiceType => 'Chọn loại Dịch vụ Đối tác';
+  String get drvRegChooseServiceType => 'Chọn loại Partner Service';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -10908,40 +10908,40 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvHomeOfferAmount(String fare) {
-    return 'Đề xuất $fare';
+    return 'Đề nghị $fare';
   }
 
   @override
   String get drvHomeOfferTimedOut =>
-      'Hành khách không trả lời kịp. Đề xuất của bạn đã được rút lại.';
+      'Hành khách không trả lời kịp. Đề nghị của bạn đã được rút lại.';
 
   @override
   String get drvHomeAnotherDriverGotRide => 'Tài xế khác đã nhận chuyến này.';
 
   @override
   String get drvHomeRiderRaisedFare =>
-      'Hành khách đã tăng giá cước. Bạn có thể chấp nhận hoặc đề xuất lại.';
+      'Hành khách đã tăng giá cước. Bạn có thể chấp nhận hoặc đề nghị lại.';
 
   @override
   String get drvHomeRiderDeclinedOffer =>
-      'Hành khách đã từ chối đề xuất của bạn.';
+      'Hành khách đã từ chối đề nghị của bạn.';
 
   @override
   String get drvHomeRiderCancelledRequest => 'Hành khách đã hủy yêu cầu này.';
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return 'Hành khách đã tăng giá cước lên $fare. Bạn có thể chấp nhận hoặc đề xuất lại.';
+    return 'Hành khách đã tăng giá cước lên $fare. Bạn có thể chấp nhận hoặc đề nghị lại.';
   }
 
   @override
   String get drvHomeSentToPassenger => 'Đã gửi đến hành khách';
 
   @override
-  String get drvHomeOfferSent => 'Đã gửi đề xuất';
+  String get drvHomeOfferSent => 'Đã gửi đề nghị';
 
   @override
-  String get drvHomeOfferClosed => 'Đề xuất đã đóng';
+  String get drvHomeOfferClosed => 'Đề nghị đã đóng';
 
   @override
   String drvHomeYouAcceptedWaiting(String fare) {
@@ -10950,7 +10950,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvHomeYouOfferedWaiting(String fare) {
-    return 'Bạn đã đề xuất $fare. Đang chờ hành khách…';
+    return 'Bạn đã đề nghị $fare. Đang chờ hành khách…';
   }
 
   @override
@@ -10964,13 +10964,13 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvHomeWithdrawOffer => 'Rút đề xuất';
+  String get drvHomeWithdrawOffer => 'Rút đề nghị';
 
   @override
   String get drvHomeOk => 'OK';
 
   @override
-  String get drvHomeOfferYourFare => 'Đề xuất giá cước';
+  String get drvHomeOfferYourFare => 'Đề nghị giá cước';
 
   @override
   String drvHomeDemoAskedNothingSent(String name, String fare) {
@@ -11000,11 +11000,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvHomeDemoOfferedWaiting(String fare, String name) {
-    return 'Bạn đã đề xuất $fare. Đang chờ $name…';
+    return 'Bạn đã đề nghị $fare. Đang chờ $name…';
   }
 
   @override
-  String get drvHomeOfferAFare => 'Đề xuất giá cước';
+  String get drvHomeOfferAFare => 'Đề nghị giá cước';
 
   @override
   String get drvHomeDecline => 'Từ chối';
@@ -11192,7 +11192,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAnotherFare => 'Đề xuất giá khác';
+  String get drvHomeOfferAnotherFare => 'Đề nghị giá khác';
 
   @override
   String get drvHomeSkip => 'Bỏ qua';
@@ -11237,7 +11237,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'Loại Dịch vụ Đối tác của bạn không có ở đây.';
+      'Loại Partner Service của bạn không có ở đây.';
 
   @override
   String get drvHomeCantGoOnlineYet => 'Bạn chưa thể trực tuyến';
@@ -11288,7 +11288,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get drvHomeActionAcceptRequest => 'nhận yêu cầu';
 
   @override
-  String get drvHomeActionSendOffer => 'gửi đề xuất';
+  String get drvHomeActionSendOffer => 'gửi đề nghị';
 
   @override
   String get drvHomeYourVehicle => 'Xe của bạn';
@@ -11400,11 +11400,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'Không có chuyến cho loại Dịch vụ Đối tác của bạn ở đây';
+      'Không có chuyến cho loại Partner Service của bạn ở đây';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'Loại Dịch vụ Đối tác của bạn không có ở khu vực này.';
+      'Loại Partner Service của bạn không có ở khu vực này.';
 
   @override
   String get drvHomeBackOnline => 'Bạn đã trực tuyến trở lại';
@@ -11496,11 +11496,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvHomeDriverHasOffered(String fare) {
-    return 'Một tài xế đã đề xuất $fare';
+    return 'Một tài xế đã đề nghị $fare';
   }
 
   @override
-  String get drvHomeOfferPrice => 'Đề xuất giá';
+  String get drvHomeOfferPrice => 'Đề nghị giá';
 
   @override
   String get drvHomeFareRaised => 'Đã tăng giá cước';
@@ -11732,7 +11732,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get drvTripAccept => 'Nhận';
 
   @override
-  String get drvTripOfferFare => 'Đề xuất giá';
+  String get drvTripOfferFare => 'Đề nghị giá';
 
   @override
   String get drvTripExtrasDialogTitle => 'Hành khách đã thêm tiện ích';
@@ -11743,7 +11743,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvTripExtrasOnlyOffer =>
-      'Chỉ đề xuất nếu bạn đáp ứng được những điều này. Không muốn chuyến như vậy? Hãy tắt chúng để không hiện lại.';
+      'Chỉ đề nghị nếu bạn đáp ứng được những điều này. Không muốn chuyến như vậy? Hãy tắt chúng để không hiện lại.';
 
   @override
   String drvTripExtrasStop(String extra) {
@@ -11763,7 +11763,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvTripCodRefuseBody =>
-      'Chuyến đi trở thành chuyến hoàn trả người gửi theo giá hoàn trả, và người gửi sẽ được thông báo. Hãy giữ gói hàng an toàn cho đến lúc đó.';
+      'Chuyến đi trở thành chuyến hoàn trả người gửi theo giá hoàn trả, và người gửi sẽ được thông báo. Hãy giữ bưu kiện an toàn cho đến lúc đó.';
 
   @override
   String get drvTripBack => 'Quay lại';
@@ -11783,14 +11783,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvTripCodHandOver =>
-      'Chỉ giao gói hàng sau khi bạn đã nhận tiền mặt. Phí giao hàng của bạn được trả như thường lệ.';
+      'Chỉ giao bưu kiện sau khi bạn đã nhận tiền mặt. Phí giao hàng của bạn được trả như thường lệ.';
 
   @override
-  String get drvTripBringParcelBack => 'Mang gói hàng trả lại';
+  String get drvTripBringParcelBack => 'Mang bưu kiện trả lại';
 
   @override
   String get drvTripCodRefusedBody =>
-      'Chuyến đi trở thành chuyến hoàn trả người gửi theo giá hoàn trả; người gửi sẽ được thông báo. Hãy giữ gói hàng an toàn cho đến lúc đó.';
+      'Chuyến đi trở thành chuyến hoàn trả người gửi theo giá hoàn trả; người gửi sẽ được thông báo. Hãy giữ bưu kiện an toàn cho đến lúc đó.';
 
   @override
   String drvTripCodHaveCash(String amount) {
@@ -11806,11 +11806,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvTripCoveredParcel => 'Gói hàng được bảo hiểm';
+  String get drvTripCoveredParcel => 'Bưu kiện được bảo hiểm';
 
   @override
   String drvTripCoveredParcelDeclared(String amount) {
-    return 'Gói hàng được bảo hiểm · khai giá $amount';
+    return 'Bưu kiện được bảo hiểm · khai giá $amount';
   }
 
   @override
@@ -11835,7 +11835,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvTripReturnBringing =>
-      'Chiều về: mang gói hàng trả lại người gửi.';
+      'Chiều về: mang bưu kiện trả lại người gửi.';
 
   @override
   String get drvTripReturnHeading => 'Chiều về: đang quay lại điểm đón.';
@@ -12246,7 +12246,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvTripPhotoParcelPickup =>
-      'Hãy chụp ảnh gói hàng tại điểm đón trước.';
+      'Hãy chụp ảnh bưu kiện tại điểm đón trước.';
 
   @override
   String get drvTripPhotoCargoPickup =>
@@ -12254,7 +12254,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvTripPhotoParcelDrop =>
-      'Hãy chụp ảnh gói hàng tại điểm trả trước.';
+      'Hãy chụp ảnh bưu kiện tại điểm trả trước.';
 
   @override
   String get drvTripPhotoCargoDrop =>
@@ -12379,7 +12379,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvTripParcel => 'Gói hàng';
+  String get drvTripParcel => 'Bưu kiện';
 
   @override
   String get drvTripCargo => 'Hàng hóa';
@@ -13077,7 +13077,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get drvVehViewPermit => 'Xem giấy phép đã tải lên';
 
   @override
-  String get drvVehMeterDigital => 'Đồng hồ kỹ thuật số';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => 'Số IC không khớp';
@@ -13373,10 +13373,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvCityPostTakeParcels => 'Nhận gói hàng trong cốp xe';
+  String get drvCityPostTakeParcels => 'Nhận bưu kiện trong cốp xe';
 
   @override
-  String get drvCityPostParcelSlots => 'Chỗ cho gói hàng';
+  String get drvCityPostParcelSlots => 'Chỗ cho bưu kiện';
 
   @override
   String drvCityPostUpTo(String count) {
@@ -13384,7 +13384,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvCityPostPriceParcel => 'Giá một gói hàng';
+  String get drvCityPostPriceParcel => 'Giá một bưu kiện';
 
   @override
   String drvCityPostMoneyRange(String low, String high) {
@@ -13598,16 +13598,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvCityFixedFareLine(String amount) {
-    return 'Giá cố định $amount trên tuyến này.';
+    return 'Cước cố định $amount trên tuyến này.';
   }
 
   @override
   String drvCityOfferBetween(String low, String high) {
-    return 'Đề xuất trong khoảng $low đến $high.';
+    return 'Đề nghị trong khoảng $low đến $high.';
   }
 
   @override
-  String get drvCityRidersFare => 'Giá của hành khách';
+  String get drvCityRidersFare => 'Cước của hành khách';
 
   @override
   String get drvCityUploadPermit => 'Tải lên giấy phép';
@@ -13626,13 +13626,13 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvCityWithdrawOffer => 'Rút đề xuất';
+  String get drvCityWithdrawOffer => 'Rút đề nghị';
 
   @override
-  String get drvCityChangeOffer => 'Đổi đề xuất';
+  String get drvCityChangeOffer => 'Đổi đề nghị';
 
   @override
-  String get drvCityMakeOffer => 'Đưa ra đề xuất';
+  String get drvCityMakeOffer => 'Đưa ra đề nghị';
 
   @override
   String drvCityAccept(String amount) {
@@ -13640,7 +13640,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvCityYourOffer => 'Đề xuất của bạn';
+  String get drvCityYourOffer => 'Đề nghị của bạn';
 
   @override
   String drvCityLowerBy(String amount) {
@@ -13653,7 +13653,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get drvCityFixedFareRoute => 'Tuyến này có giá cố định.';
+  String get drvCityFixedFareRoute => 'Tuyến này có cước cố định.';
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
@@ -13671,7 +13671,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvCitySendOffer(String amount) {
-    return 'Gửi đề xuất $amount';
+    return 'Gửi đề nghị $amount';
   }
 
   @override
@@ -13746,7 +13746,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvCityBannerLine(String ref, String keep) {
-    return 'Lượt đặt $ref · bao trọn xe · $keep';
+    return 'Đặt chuyến $ref · bao trọn xe · $keep';
   }
 
   @override
@@ -13787,12 +13787,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvCityDoneCash(String ref, String amount) {
-    return 'Lượt đặt $ref · $amount tiền mặt';
+    return 'Đặt chuyến $ref · $amount tiền mặt';
   }
 
   @override
   String drvCityDoneApp(String ref, String amount) {
-    return 'Lượt đặt $ref · $amount trong ứng dụng';
+    return 'Đặt chuyến $ref · $amount trong ứng dụng';
   }
 
   @override
@@ -13802,7 +13802,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvCityBookingRef(String ref) {
-    return 'Lượt đặt $ref';
+    return 'Đặt chuyến $ref';
   }
 
   @override
@@ -13842,7 +13842,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String drvCityOfferAmount(String amount) {
-    return 'Đề xuất $amount';
+    return 'Đề nghị $amount';
   }
 
   @override
@@ -13857,7 +13857,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get drvCityNoTripsBody =>
-      'Gửi đề xuất cho một yêu cầu. Khi hành khách chọn bạn, chuyến sẽ hiện ở đây.';
+      'Gửi đề nghị cho một yêu cầu. Khi hành khách chọn bạn, chuyến sẽ hiện ở đây.';
 
   @override
   String get drvCityToday => 'Hôm nay';
@@ -14483,7 +14483,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get homeRequestExpiredOffer =>
-      'Chúng tôi không tìm được tài xế kịp thời. Hãy thử lại, có thể với giá cao hơn.';
+      'Chúng tôi không tìm được tài xế kịp thời. Hãy thử lại, có thể với cước cao hơn.';
 
   @override
   String get homeRequestExpiredRetry =>
@@ -14538,7 +14538,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String homeAirportFareAmount(String amount) {
-    return 'Giá sân bay: $amount';
+    return 'Cước sân bay: $amount';
   }
 
   @override
@@ -15209,7 +15209,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'Chủ gia đình';
+  String get confirmFamilyHost => 'Chủ Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15434,7 +15434,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get trackNoDriverHigherFare =>
-      'Chúng tôi không tìm được tài xế kịp thời. Hãy thử lại, có thể với giá cao hơn.';
+      'Chúng tôi không tìm được tài xế kịp thời. Hãy thử lại, có thể với cước cao hơn.';
 
   @override
   String get trackNoDriverTryAgain =>
@@ -15653,7 +15653,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String trackNoAnswerAtFare(String fare) {
-    return 'Chưa có tài xế nào trả lời với giá $fare. Giá cao hơn thường có tài xế sớm hơn.';
+    return 'Chưa có tài xế nào trả lời với cước $fare. Cước cao hơn thường có tài xế sớm hơn.';
   }
 
   @override
@@ -15697,7 +15697,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get trackYourFare => 'Giá của bạn';
+  String get trackYourFare => 'Cước của bạn';
 
   @override
   String get trackADriver => 'Một tài xế';
@@ -15764,10 +15764,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chỉ hành khách và tài xế của chuyến này mới có thể trò chuyện ở đây.';
 
   @override
-  String get tripChatYourDriverC2c => 'Tài xế của bạn · Liên tỉnh';
+  String get tripChatYourDriverC2c => 'Tài xế của bạn · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Hành khách của bạn · Liên tỉnh';
+  String get tripChatYourPassengerC2c => 'Hành khách của bạn · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -15936,13 +15936,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tripSummaryTitle => 'Tóm tắt chuyến đi';
 
   @override
-  String get tripReceiptIdCopied => 'Đã sao chép mã đặt chỗ';
+  String get tripReceiptIdCopied => 'Đã sao chép mã đặt chuyến';
 
   @override
-  String get tripReceiptBookingId => 'Mã đặt chỗ';
+  String get tripReceiptBookingId => 'Mã đặt chuyến';
 
   @override
-  String get tripReceiptCopyId => 'Sao chép mã đặt chỗ';
+  String get tripReceiptCopyId => 'Sao chép mã đặt chuyến';
 
   @override
   String get tripReceiptNoCharge => 'Miễn phí';
@@ -16605,7 +16605,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'Liên tỉnh: bạn nợ $amount';
+    return 'City to City: bạn nợ $amount';
   }
 
   @override
@@ -19008,7 +19008,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get freightYourCompany => 'công ty của bạn';
 
   @override
-  String get freightScheduledTitle => 'Đã đặt lịch chở hàng';
+  String get freightScheduledTitle => 'Đã đặt trước chuyến chở hàng';
 
   @override
   String freightScheduledMessage(String time) {
@@ -19090,7 +19090,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get freightYourOffer => 'Đề nghị của bạn';
 
   @override
-  String get freightOfferYourFare => 'Đưa ra cước của bạn';
+  String get freightOfferYourFare => 'Đề nghị cước của bạn';
 
   @override
   String freightTotal(String amount) {
@@ -19230,7 +19230,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get freightOfferGone => 'Đề nghị đó không còn nữa.';
 
   @override
-  String get cityToCity => 'Liên tỉnh';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19251,7 +19251,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Chưa có chuyến đi liên tỉnh nào. Hãy lên kế hoạch ở trên.';
+      'Chưa có chuyến đi City to City nào. Hãy lên kế hoạch ở trên.';
 
   @override
   String get cityOffersFromDrivers => 'Đề nghị từ tài xế';
@@ -19645,7 +19645,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'Chủ gia đình';
+  String get cityFamilyHost => 'Chủ Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19912,7 +19912,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Đề xuất $suggested: bảng giá $card + Liên tỉnh $addOn';
+    return 'Đề xuất $suggested: bảng giá $card + City to City $addOn';
   }
 
   @override
@@ -19923,7 +19923,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Dịch vụ Liên tỉnh chưa có từ $place.';
+    return 'City to City chưa có từ $place.';
   }
 
   @override
@@ -20942,11 +20942,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get familyRemove => 'Xóa';
 
   @override
-  String get familyTitle => 'Gia đình';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable =>
-      'Tính năng Gia đình chưa có ở khu vực của bạn';
+  String get familyNotAvailable => 'Family chưa có ở khu vực của bạn';
 
   @override
   String get familyRideAsFamily => 'Đi xe cùng gia đình';
@@ -21239,7 +21238,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get familyInviteAppBar => 'Lời mời gia đình';
+  String get familyInviteAppBar => 'Lời mời Family';
 
   @override
   String get familyNotNow => 'Để sau';

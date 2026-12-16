@@ -557,11 +557,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String gigDelFamilyLabel(String module) {
-    return '$module · العائلة';
+    return '$module · Family';
   }
 
   @override
-  String get gigDelPaidByFamilyHost => 'مدفوع من مضيف عائلتك';
+  String get gigDelPaidByFamilyHost => 'مدفوع من مضيف Family الخاص بك';
 
   @override
   String gigDelCodTitle(String amount) {
@@ -961,7 +961,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gigDelChargedBusiness => 'يُخصم من حساب الشركة';
 
   @override
-  String get gigDelPaidByFamily => 'مدفوع من العائلة';
+  String get gigDelPaidByFamily => 'مدفوع من Family';
 
   @override
   String get gigDelPaidWallet => 'مدفوع بـ GET.wallet';
@@ -1469,7 +1469,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gigSetFeesWhoBody =>
-      'فقط الركاب المسجّلون الذين يدفعون في التطبيق (GET.wallet أو العائلة أو حساب الشركة). الركاب بدون التطبيق، أو الذين يدفعون نقدًا أو عبر الرابط، لا يمكن تحصيل رسوم منهم لاحقًا، لذا لا تُفرض عليهم رسوم إلغاء أو عدم حضور.';
+      'فقط الركاب المسجّلون الذين يدفعون في التطبيق (GET.wallet أو Family أو حساب الشركة). الركاب بدون التطبيق، أو الذين يدفعون نقدًا أو عبر الرابط، لا يمكن تحصيل رسوم منهم لاحقًا، لذا لا تُفرض عليهم رسوم إلغاء أو عدم حضور.';
 
   @override
   String get gigSetBlocked => 'الأرقام المحظورة';
@@ -1784,7 +1784,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String gigSetFamilyBody(String name, String left) {
-    return 'من GET.wallet الخاصة بـ $name، ضمن حد العائلة للراكب$left. يقبلون في التطبيق.';
+    return 'من GET.wallet الخاصة بـ $name، ضمن حد Family للراكب$left. يقبلون في التطبيق.';
   }
 
   @override
@@ -2001,7 +2001,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'myGiG غير متاح لنوع خدمة الشريك الخاص بك هنا.';
+      'myGiG غير متاح لنوع Partner Service الخاص بك هنا.';
 
   @override
   String get gigSetSheetIntro => 'أوقفك راكب. هل معه تطبيق get.ride؟';
@@ -2148,7 +2148,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get gigSetGoOnline => 'اتصل بالإنترنت لـ myGiG';
+  String get gigSetGoOnline => 'ابدأ العمل لـ myGiG';
 
   @override
   String get gigSetGoOnlineBody =>
@@ -2388,11 +2388,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String gigTripModuleFamily(String module) {
-    return '$module · العائلة';
+    return '$module · Family';
   }
 
   @override
-  String get gigTripPaidByFamilyHost => 'مدفوع من مضيف عائلتك';
+  String get gigTripPaidByFamilyHost => 'مدفوع من مضيف Family الخاص بك';
 
   @override
   String gigTripOfferTerms(String passengers, String bags, String pay) {
@@ -2854,7 +2854,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get gigTripPaidFamily => 'مدفوع من GET.wallet الخاصة بعائلتك.';
+  String get gigTripPaidFamily => 'مدفوع من GET.wallet الخاصة بـ Family لديك.';
 
   @override
   String get gigTripChargedBusinessDot => 'يُخصم من حساب الشركة.';
@@ -3268,17 +3268,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gigTripPaidByFamilyWallet =>
-      'مدفوع من GET.wallet الخاصة بمضيف العائلة';
+      'مدفوع من GET.wallet الخاصة بمضيف Family';
 
   @override
-  String get gigTripFamilyPays => 'العائلة تدفع هذه الرحلة';
+  String get gigTripFamilyPays => 'Family تدفع هذه الرحلة';
 
   @override
-  String get gigTripFamilyNothing => 'العائلة · لا شيء للتحصيل';
+  String get gigTripFamilyNothing => 'Family · لا شيء للتحصيل';
 
   @override
   String get gigTripFamilyCantCover =>
-      'إذا لم تستطع العائلة تغطيتها، يدفع الراكب في تطبيقه.';
+      'إذا لم تستطع Family تغطيتها، يدفع الراكب في تطبيقه.';
 
   @override
   String get gigTripChargedBusiness => 'يُخصم من حساب الشركة';
@@ -5784,7 +5784,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get meterChangeVehicle => 'تغيير المركبة';
 
   @override
-  String get meterPickup => 'نقطة الركوب';
+  String get meterPickup => 'نقطة الاستلام';
 
   @override
   String meterOdoKm(String km) {
@@ -6637,7 +6637,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get teleShareOfKm => 'من الكيلومترات في الرحلات';
 
   @override
-  String get teleToPickup => 'إلى نقطة الركوب';
+  String get teleToPickup => 'إلى نقطة الاستلام';
 
   @override
   String get teleWithPassenger => 'مع الراكب';
@@ -6655,7 +6655,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String passenger,
     String other,
   ) {
-    return '$period: إلى نقطة الركوب $pickup كم، مع الراكب $passenger كم، أخرى $other كم';
+    return '$period: إلى نقطة الاستلام $pickup كم، مع الراكب $passenger كم، أخرى $other كم';
   }
 
   @override
@@ -6687,14 +6687,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get teleDiff => 'الفرق';
 
   @override
-  String get telePickupToDrop => 'من الركوب إلى النزول';
+  String get telePickupToDrop => 'من الاستلام إلى النزول';
 
   @override
   String get teleTotal => 'الإجمالي';
 
   @override
   String get teleKmNote =>
-      'التقديري: مسار التطبيق إلى نقطة الركوب عند قبول الرحلة، ومسافة الحجز. الفعلي: مسار GPS للهاتف، أو عدّاد المسافات في السيارة عند توصيل قارئ.';
+      'التقديري: مسار التطبيق إلى نقطة الاستلام عند قبول الرحلة، ومسافة الحجز. الفعلي: مسار GPS للهاتف، أو عدّاد المسافات في السيارة عند توصيل قارئ.';
 
   @override
   String get teleNoActualKm =>
@@ -6838,23 +6838,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get teleListLoadFailed => 'تعذّر تحميل القائمة';
 
   @override
-  String get dispPickup => 'نقطة الركوب';
+  String get dispPickup => 'نقطة الاستلام';
 
   @override
-  String get dispPickupAddress => 'عنوان الركوب';
+  String get dispPickupAddress => 'عنوان الاستلام';
 
   @override
   String get dispDestination => 'الوجهة';
 
   @override
-  String get dispEnterPickupDateTime => 'أدخل تاريخ ووقت الركوب.';
+  String get dispEnterPickupDateTime => 'أدخل تاريخ ووقت الاستلام.';
 
   @override
   String get dispNewOrder => 'طلب جديد';
 
   @override
   String dispPickupAt(String place) {
-    return 'الركوب: $place';
+    return 'الاستلام: $place';
   }
 
   @override
@@ -6864,7 +6864,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dispSearchAddressOrPin => 'ابحث عن العنوان، أو ضع دبوسًا';
 
   @override
-  String get dispFindPickup => 'إيجاد نقطة الركوب';
+  String get dispFindPickup => 'إيجاد نقطة الاستلام';
 
   @override
   String get dispWhen => 'متى';
@@ -6876,7 +6876,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dispSchedule => 'جدولة';
 
   @override
-  String get dispPickupDate => 'تاريخ الركوب';
+  String get dispPickupDate => 'تاريخ الاستلام';
 
   @override
   String get dispTime => 'الوقت';
@@ -6891,7 +6891,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dispScheduledHelp =>
-      'مثل الرحلات المجدولة في التطبيق: يُطلب من السائق المعيَّن التأكيد الآن ويُذكَّر قبل الركوب؛ ويُرسل البث في الوقت المحدد أعلاه.';
+      'مثل الرحلات المجدولة في التطبيق: يُطلب من السائق المعيَّن التأكيد الآن ويُذكَّر قبل الاستلام؛ ويُرسل البث في الوقت المحدد أعلاه.';
 
   @override
   String get dispWhereTo => 'إلى أين؟';
@@ -7192,7 +7192,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dispEnterTheFare => 'أدخل الأجرة';
 
   @override
-  String get dispEditPickupTime => 'تعديل وقت الركوب';
+  String get dispEditPickupTime => 'تعديل وقت الاستلام';
 
   @override
   String dispPickTimeAhead(String minutes) {
@@ -8365,7 +8365,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'تدفع شركتك ثمن الرحلات التي يحجزها موظفوها: رحلات المدينة والرحلات المجدولة وFreight وCourier. احجز كالمعتاد واختر \"Business: (شركتك)\" كطريقة دفع.';
+      'تدفع شركتك ثمن الرحلات التي يحجزها موظفوها: رحلات المدينة والرحلات المجدولة والشحن والتوصيل. احجز كالمعتاد واختر \"Business: (شركتك)\" كطريقة دفع.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8538,7 +8538,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bizCap => 'السقف';
 
   @override
-  String get bizRuleFreight => 'يمكن للحاجزين حجز Freight وCourier';
+  String get bizRuleFreight => 'يمكن للحاجزين حجز الشحن والتوصيل';
 
   @override
   String get bizSaveRules => 'حفظ القواعد';
@@ -8820,7 +8820,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String myQrChoosePickup(String driver) {
-    return 'اختر نقطة الركوب والوجهة لحجز $driver.';
+    return 'اختر نقطة الاستلام والوجهة لحجز $driver.';
   }
 
   @override
@@ -10426,11 +10426,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get drvRegLiveSelfieNeeded =>
-      'يحتاج الشركاء إلى سيلفي مباشر: تُلتقط الصورة بعد حركتين، عندما تنظر مباشرة إلى الكاميرا. يراها الركاب قبل الالتقاء.';
+      'يحتاج الشركاء إلى سيلفي مباشر: تُلتقط الصورة بعد حركتين، عندما تنظر مباشرة إلى الكاميرا. يراها الركاب قبل الاستلام.';
 
   @override
   String get drvRegClearPhotoNeeded =>
-      'يحتاج الشركاء إلى صورة واضحة لوجوههم. يراها الركاب قبل الالتقاء.';
+      'يحتاج الشركاء إلى صورة واضحة لوجوههم. يراها الركاب قبل الاستلام.';
 
   @override
   String get drvRegTakeSelfie => 'التقط سيلفي';
@@ -10902,7 +10902,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get drvHomeArrivedAtPickup => 'وصلت إلى نقطة الالتقاء';
+  String get drvHomeArrivedAtPickup => 'وصلت إلى نقطة الاستلام';
 
   @override
   String drvHomeWaitingFor(String name) {
@@ -10971,7 +10971,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvHomeToPickupChip(String time, String distance) {
-    return 'إلى نقطة الالتقاء\n$time · $distance';
+    return 'إلى نقطة الاستلام\n$time · $distance';
   }
 
   @override
@@ -11029,7 +11029,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvHomePickupDoor(String door) {
-    return 'باب الالتقاء: $door';
+    return 'باب الاستلام: $door';
   }
 
   @override
@@ -11702,7 +11702,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvTripReturnOutward(String waitLabel, String waitRule) {
-    return 'بعد نقطة النزول، عُد إلى نقطة الالتقاء. $waitLabel، $waitRule.';
+    return 'بعد نقطة النزول، عُد إلى نقطة الاستلام. $waitLabel، $waitRule.';
   }
 
   @override
@@ -11714,11 +11714,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drvTripReturnBringing => 'رحلة العودة: إعادة الطرد إلى المرسل.';
 
   @override
-  String get drvTripReturnHeading => 'رحلة العودة: العودة إلى نقطة الالتقاء.';
+  String get drvTripReturnHeading => 'رحلة العودة: العودة إلى نقطة الاستلام.';
 
   @override
   String drvTripReturnHeadingWait(String fee) {
-    return 'رحلة العودة: العودة إلى نقطة الالتقاء. أضاف الانتظار $fee.';
+    return 'رحلة العودة: العودة إلى نقطة الاستلام. أضاف الانتظار $fee.';
   }
 
   @override
@@ -11735,7 +11735,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvTripStairs(String pickup, String drop) {
-    return 'درج بدون مصعد: $pickup عند الالتقاء، $drop عند النزول';
+    return 'درج بدون مصعد: $pickup عند الاستلام، $drop عند النزول';
   }
 
   @override
@@ -11749,7 +11749,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get drvTripReturnPendingProblem =>
-      'ابدأ رحلة العودة عند نقطة النزول؛ تنتهي الرحلة عند العودة إلى نقطة الالتقاء.';
+      'ابدأ رحلة العودة عند نقطة النزول؛ تنتهي الرحلة عند العودة إلى نقطة الاستلام.';
 
   @override
   String get drvTripHandover => 'تسليم الرحلة';
@@ -11880,7 +11880,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drvTripSelectTariff => 'اختر التعرفة';
 
   @override
-  String get drvTripTariffHint => 'اختر هيكل الأجرة لهذا الالتقاء.';
+  String get drvTripTariffHint => 'اختر هيكل الأجرة لهذا الاستلام.';
 
   @override
   String get drvTripServices => 'الخدمات';
@@ -11921,7 +11921,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drvTripConfirmTrip => 'أكّد رحلتك';
 
   @override
-  String get drvTripPickupCaps => 'نقطة الالتقاء';
+  String get drvTripPickupCaps => 'نقطة الاستلام';
 
   @override
   String get drvTripDropoffCaps => 'نقطة النزول';
@@ -11949,17 +11949,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvTripUpcomingAdvance(String minutes) {
-    return 'احجز واحدة لتصبح لك. تُرسل إليك قبل الالتقاء بـ $minutes دقيقة.';
+    return 'احجز واحدة لتصبح لك. تُرسل إليك قبل الاستلام بـ $minutes دقيقة.';
   }
 
   @override
   String drvTripUpcomingInterest(String notice) {
-    return 'حدّد ما يعجبك. قبل الالتقاء بـ $notice نُعلمك بأنه يمكنك قبولها: أول سائق يقبل يحصل عليها.';
+    return 'حدّد ما يعجبك. قبل الاستلام بـ $notice نُعلمك بأنه يمكنك قبولها: أول سائق يقبل يحصل عليها.';
   }
 
   @override
   String drvTripUpcomingRelease(String minutes) {
-    return 'تصل كل واحدة إلى السائقين القريبين كطلب قبل الالتقاء بـ $minutes دقيقة.';
+    return 'تصل كل واحدة إلى السائقين القريبين كطلب قبل الاستلام بـ $minutes دقيقة.';
   }
 
   @override
@@ -12014,7 +12014,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvTripNoScheduledAdvance(String minutes) {
-    return 'احجز واحدة من \"القادمة\". تُرسل إليك قبل الالتقاء بـ $minutes دقيقة.';
+    return 'احجز واحدة من \"القادمة\". تُرسل إليك قبل الاستلام بـ $minutes دقيقة.';
   }
 
   @override
@@ -12085,7 +12085,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get drvTripPickupLower => 'نقطة الالتقاء';
+  String get drvTripPickupLower => 'نقطة الاستلام';
 
   @override
   String get drvTripNoDropoffSet => 'لم تُحدَّد نقطة نزول';
@@ -12102,7 +12102,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get drvTripPickup => 'نقطة الالتقاء';
+  String get drvTripPickup => 'نقطة الاستلام';
 
   @override
   String get drvTripPassengerAskedCancel => 'طلب الراكب الإلغاء.';
@@ -12130,7 +12130,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvTripCheckChild(String name) {
-    return 'تحقق من صورة $name وأدخل كود الالتقاء أولاً.';
+    return 'تحقق من صورة $name وأدخل كود الاستلام أولاً.';
   }
 
   @override
@@ -12207,7 +12207,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drvTripMeetTheCar => 'التقِ بالسيارة';
 
   @override
-  String get drvTripHeadToPickup => 'توجّه إلى نقطة الالتقاء';
+  String get drvTripHeadToPickup => 'توجّه إلى نقطة الاستلام';
 
   @override
   String get drvTripWaitingPassenger => 'بانتظار الراكب';
@@ -12238,7 +12238,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvTripPickupDoor(String door) {
-    return 'باب الالتقاء: $door';
+    return 'باب الاستلام: $door';
   }
 
   @override
@@ -12851,7 +12851,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get drvVehPermitShowsOnceApproved =>
-      'يظهر تصريحك هنا، مع زر بدء الالتقاء، بعد أن يوافق مسؤول على حسابك كشريك.';
+      'يظهر تصريحك هنا، مع زر بدء الاستلام، بعد أن يوافق مسؤول على حسابك كشريك.';
 
   @override
   String get drvVehUpdateDocuments => 'تحديث المستندات';
@@ -12861,7 +12861,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get drvVehPermitIntro =>
-      'راجع بيانات تصريحك الساري أدناه، ثم ابدأ الالتقاء عندما تكون جاهزاً للقيادة.';
+      'راجع بيانات تصريحك الساري أدناه، ثم ابدأ الاستلام عندما تكون جاهزاً للقيادة.';
 
   @override
   String get drvVehUploadPermitHint =>
@@ -12936,13 +12936,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get drvVehStartPickup => 'ابدأ الالتقاء';
+  String get drvVehStartPickup => 'ابدأ الاستلام';
 
   @override
   String get drvVehViewPermit => 'عرض التصريح المرفوع';
 
   @override
-  String get drvVehMeterDigital => 'العدّاد الرقمي';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => 'عدم تطابق رقم الهوية';
@@ -13595,7 +13595,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تم التخلي عن الرحلة. يمكن للراكب اختيار سائق آخر.';
 
   @override
-  String get drvCityOnWay => 'في طريقك إلى نقطة الالتقاء';
+  String get drvCityOnWay => 'في طريقك إلى نقطة الاستلام';
 
   @override
   String get drvCityRiderOnBoard => 'الراكب على متن السيارة';
@@ -13609,7 +13609,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get drvCityPickupAtAddress => 'الالتقاء عند العنوان';
+  String get drvCityPickupAtAddress => 'الاستلام عند العنوان';
 
   @override
   String get drvCityCollected => 'تم التحصيل';
@@ -13618,7 +13618,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drvCityNavigateDrop => 'التنقل إلى نقطة النزول';
 
   @override
-  String get drvCityNavigatePickup => 'التنقل إلى نقطة الالتقاء';
+  String get drvCityNavigatePickup => 'التنقل إلى نقطة الاستلام';
 
   @override
   String get drvCityCantMakeIt => 'لا تستطيع الحضور؟';
@@ -13668,18 +13668,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drvCityRiderRated => 'قيّمك الراكب';
 
   @override
-  String get drvCityTitle => 'من مدينة إلى مدينة';
+  String get drvCityTitle => 'City to City';
 
   @override
-  String get drvCityBlockedTitle =>
-      'لا يمكنك قبول رحلات من مدينة إلى مدينة بعد';
+  String get drvCityBlockedTitle => 'لا يمكنك قبول رحلات City to City بعد';
 
   @override
   String get drvCitySkipNoPenalty => 'تخطَّ أي طلب: بلا عقوبة';
 
   @override
-  String get drvCityNoRequestsTitle =>
-      'لا توجد طلبات من مدينة إلى مدينة حالياً';
+  String get drvCityNoRequestsTitle => 'لا توجد طلبات City to City حالياً';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -13687,7 +13685,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String drvCityPickupArea(String place) {
-    return 'الالتقاء: $place';
+    return 'الاستلام: $place';
   }
 
   @override
@@ -13714,7 +13712,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تتطلب معظم المسارات بضع سنوات من القيادة. أضف تاريخ أول إصدار لرخصتك.';
 
   @override
-  String get drvCityNoTripsTitle => 'لا رحلات من مدينة إلى مدينة بعد';
+  String get drvCityNoTripsTitle => 'لا رحلات City to City بعد';
 
   @override
   String get drvCityNoTripsBody =>
@@ -14261,7 +14259,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeDroppedOff => 'تم الإنزال';
 
   @override
-  String get homeDropOffAbout => 'الإنزال حوالي';
+  String get homeDropOffAbout => 'النزول حوالي';
 
   @override
   String get homeCall => 'اتصال';
@@ -14376,7 +14374,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeTapMapDestination => 'انقر على الخريطة لتحديد الوجهة';
 
   @override
-  String get homeTapMapDropOff => 'انقر على الخريطة لتحديد نقطة الإنزال';
+  String get homeTapMapDropOff => 'انقر على الخريطة لتحديد نقطة النزول';
 
   @override
   String get homeScheduledNotAvailableNow =>
@@ -14606,7 +14604,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get confirmPickup => 'نقطة الاستلام';
 
   @override
-  String get confirmDropOff => 'نقطة الإنزال';
+  String get confirmDropOff => 'نقطة النزول';
 
   @override
   String confirmFromPlace(String place) {
@@ -15061,7 +15059,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'مضيف العائلة';
+  String get confirmFamilyHost => 'مضيف Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15252,15 +15250,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String trackDriverAcceptedNewDrop(String fare) {
-    return 'قبل سائقك نقطة الإنزال الجديدة — $fare.';
+    return 'قبل سائقك نقطة النزول الجديدة — $fare.';
   }
 
   @override
-  String get trackDriverKeptDrop => 'أبقى سائقك على نقطة الإنزال الأصلية.';
+  String get trackDriverKeptDrop => 'أبقى سائقك على نقطة النزول الأصلية.';
 
   @override
   String trackDropUpdated(String fare) {
-    return 'تم تحديث نقطة الإنزال — $fare.';
+    return 'تم تحديث نقطة النزول — $fare.';
   }
 
   @override
@@ -15386,7 +15384,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trackTotalToPay => 'الإجمالي المستحق';
 
   @override
-  String get trackCoinAtDropoff => 'سيُطبَّق GET.coin عند الإنزال';
+  String get trackCoinAtDropoff => 'سيُطبَّق GET.coin عند النزول';
 
   @override
   String trackPaidWithCoinAmount(String amount) {
@@ -15434,7 +15432,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String trackNewDropWait(String place, String fare, String countdown) {
-    return 'نقطة الإنزال الجديدة: $place · $fare$countdown. ما زلت متجهًا إلى نقطة الإنزال الأصلية حتى يقبل السائق.';
+    return 'نقطة النزول الجديدة: $place · $fare$countdown. ما زلت متجهًا إلى نقطة النزول الأصلية حتى يقبل السائق.';
   }
 
   @override
@@ -15610,10 +15608,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمكن للراكب والسائق في هذه الرحلة فقط الدردشة هنا.';
 
   @override
-  String get tripChatYourDriverC2c => 'سائقك · من مدينة إلى مدينة';
+  String get tripChatYourDriverC2c => 'سائقك · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'راكبك · من مدينة إلى مدينة';
+  String get tripChatYourPassengerC2c => 'راكبك · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -15998,7 +15996,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tripScheduledPickup => 'نقطة الاستلام';
 
   @override
-  String get tripScheduledNoDropOff => 'لم تُحدَّد نقطة إنزال';
+  String get tripScheduledNoDropOff => 'لم تُحدَّد نقطة نزول';
 
   @override
   String get tripScheduledDestination => 'الوجهة';
@@ -16216,7 +16214,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String placesAirportNameDropOff(String airport) {
-    return '$airport · الإنزال';
+    return '$airport · النزول';
   }
 
   @override
@@ -16229,7 +16227,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get placesConfirmPickup => 'تأكيد الاستلام';
 
   @override
-  String get placesConfirmDropOff => 'تأكيد الإنزال';
+  String get placesConfirmDropOff => 'تأكيد النزول';
 
   @override
   String get placesNoStepsYet => 'لا توجد خطوات بعد.';
@@ -16437,7 +16435,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'من مدينة إلى مدينة: عليك $amount';
+    return 'City to City: عليك $amount';
   }
 
   @override
@@ -19030,7 +19028,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get freightOfferGone => 'هذا العرض لم يعد متاحًا.';
 
   @override
-  String get cityToCity => 'من مدينة إلى مدينة';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19051,7 +19049,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'لا توجد رحلات من مدينة إلى مدينة بعد. خطّط لواحدة أعلاه.';
+      'لا توجد رحلات City to City بعد. خطّط لواحدة أعلاه.';
 
   @override
   String get cityOffersFromDrivers => 'عروض من السائقين';
@@ -19220,14 +19218,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get cityPickupAtAddress => 'الركوب من العنوان';
+  String get cityPickupAtAddress => 'الاستلام من العنوان';
 
   @override
-  String get cityDoorPickup => 'الركوب من الباب';
+  String get cityDoorPickup => 'الاستلام من الباب';
 
   @override
   String cityDoorPickupExtra(String amount) {
-    return 'الركوب من الباب، + $amount';
+    return 'الاستلام من الباب، + $amount';
   }
 
   @override
@@ -19403,7 +19401,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cityWomenOnlyVerify => 'للنساء فقط: وثّقي هويتك كامرأة للحجز.';
 
   @override
-  String get cityYourPickupAddress => 'عنوان ركوبك';
+  String get cityYourPickupAddress => 'عنوان الاستلام الخاص بك';
 
   @override
   String get cityProblemWomenOnly => 'هذه الرحلة للنساء فقط.';
@@ -19415,7 +19413,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cityProblemSeats => 'لا توجد مقاعد كافية متبقية.';
 
   @override
-  String get cityProblemPickAddress => 'اختر عنوان ركوبك.';
+  String get cityProblemPickAddress => 'اختر عنوان الاستلام الخاص بك.';
 
   @override
   String get cityProblemTooFar =>
@@ -19438,7 +19436,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'مضيف العائلة';
+  String get cityFamilyHost => 'مضيف Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19526,7 +19524,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cityDoorPickupWithin(String km, String price) {
-    return 'الركوب من الباب ضمن $km كم من المسار، + $price لكل كم';
+    return 'الاستلام من الباب ضمن $km كم من المسار، + $price لكل كم';
   }
 
   @override
@@ -19603,7 +19601,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cityHeadCheck => 'راجع رحلتك';
 
   @override
-  String get cityPickupAddress => 'عنوان الركوب';
+  String get cityPickupAddress => 'عنوان الاستلام';
 
   @override
   String get cityDropAddress => 'عنوان النزول';
@@ -19705,7 +19703,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'المقترح $suggested: بطاقة الأجرة $card + من مدينة إلى مدينة $addOn';
+    return 'المقترح $suggested: بطاقة الأجرة $card + City to City $addOn';
   }
 
   @override
@@ -19716,7 +19714,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'خدمة من مدينة إلى مدينة غير متاحة من $place بعد.';
+    return 'خدمة City to City غير متاحة من $place بعد.';
   }
 
   @override
@@ -19729,7 +19727,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cityPickOnMap => 'اختر على الخريطة';
 
   @override
-  String get cityChooseAnotherPickup => 'اختر مكان ركوب آخر';
+  String get cityChooseAnotherPickup => 'اختر نقطة استلام أخرى';
 
   @override
   String get cityPaidThanks => 'تم الدفع. شكرًا لك.';
@@ -19892,7 +19890,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get hireSetPickup => 'حدّد مكان الركوب';
+  String get hireSetPickup => 'حدّد نقطة الاستلام';
 
   @override
   String get hireWhereToOptional => 'إلى أين؟ (اختياري)';
@@ -19904,7 +19902,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hireNoDropOff => 'بلا مكان نزول';
 
   @override
-  String get hireSetPickupForPrices => 'حدّد مكان الركوب لرؤية الأسعار.';
+  String get hireSetPickupForPrices => 'حدّد نقطة الاستلام لرؤية الأسعار.';
 
   @override
   String get hireNoVehicleHourly =>
@@ -20529,7 +20527,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myRideMaxDistanceHelp =>
-      'فقط السائقون القريبون إلى هذا الحد من مكان ركوبك يتلقون طلبك أولًا. السائقون غير المعروف موقعهم يتلقونه أيضًا.';
+      'فقط السائقون القريبون إلى هذا الحد من نقطة استلامك يتلقون طلبك أولًا. السائقون غير المعروف موقعهم يتلقونه أيضًا.';
 
   @override
   String get myRideNoLimit => 'بلا حد';
@@ -20551,7 +20549,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get familyAddChildNoPhoneSub =>
-      'ملف شخصي تحت حسابك. أنت تحجز رحلاته؛ ويتحقق السائق من رمز الركوب.';
+      'ملف شخصي تحت حسابك. أنت تحجز رحلاته؛ ويتحقق السائق من رمز الاستلام.';
 
   @override
   String get familyAskMoreTitle => 'طلب أعضاء إضافيين';
@@ -20684,7 +20682,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get familyChildCodeNote =>
-      'يتحقق السائق من رمز جديد من 4 أرقام عند كل ركوب.';
+      'يتحقق السائق من رمز جديد من 4 أرقام عند كل استلام.';
 
   @override
   String get familyDateOfBirth => 'تاريخ الميلاد';
@@ -20734,10 +20732,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get familyRemove => 'إزالة';
 
   @override
-  String get familyTitle => 'العائلة';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'خدمة العائلة غير متاحة في منطقتك بعد';
+  String get familyNotAvailable => 'خدمة Family غير متاحة في منطقتك بعد';
 
   @override
   String get familyRideAsFamily => 'تنقّلوا كعائلة';
@@ -20807,7 +20805,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get familyRowServices => 'الخدمات';
 
   @override
-  String get familyPickupCode => 'رمز الركوب';
+  String get familyPickupCode => 'رمز الاستلام';
 
   @override
   String get familyRowNewDigits => '4 أرقام جديدة في كل رحلة';
@@ -21062,12 +21060,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String familyChildsCode(String name) {
-    return 'رمز ركوب $name';
+    return 'رمز استلام $name';
   }
 
   @override
   String get familyCodeChecked =>
-      'تم التحقق من الرمز. ستصلك رسالة عند الركوب والنزول.';
+      'تم التحقق من الرمز. ستصلك رسالة عند الاستلام والنزول.';
 
   @override
   String get familyCodeLocked =>
@@ -21075,7 +21073,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get familyCodeNeeded =>
-      'لا يمكن بدء الرحلة دون الرمز. ستصلك رسالة عند الركوب والنزول.';
+      'لا يمكن بدء الرحلة دون الرمز. ستصلك رسالة عند الاستلام والنزول.';
 
   @override
   String get familyNewCode => 'رمز جديد';

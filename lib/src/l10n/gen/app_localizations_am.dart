@@ -122,7 +122,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelWaitingSec => 'በመነሻ ወይም በማውረጃ ቦታ መጠበቅ';
+  String get gigDelWaitingSec => 'በመቀበያ ወይም በማውረጃ ቦታ መጠበቅ';
 
   @override
   String get gigDelOwnWait => 'የራሴ የመጠበቂያ ክፍያ';
@@ -341,7 +341,7 @@ class AppLocalizationsAm extends AppLocalizations {
       'ስሙን ያስገቡ። በWhatsApp ወይም በSMS ሊንክ ይደርሰዋል።';
 
   @override
-  String get gigDelPickup => 'መነሻ';
+  String get gigDelPickup => 'መቀበያ';
 
   @override
   String get gigDelWhereNow => 'አሁን ያሉበት';
@@ -350,7 +350,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelAnotherPlace => 'ሌላ ቦታ';
 
   @override
-  String get gigDelPickupLocation => 'የመነሻ ቦታ';
+  String get gigDelPickupLocation => 'የመቀበያ ቦታ';
 
   @override
   String get gigDelChange => 'ቀይር';
@@ -413,7 +413,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelWaitNote(String free, String perMin) {
-    return 'በመነሻ ወይም በማውረጃ ከ$free ደቂቃ በላይ መጠበቅ በደቂቃ $perMin ነው።';
+    return 'በመቀበያ ወይም በማውረጃ ከ$free ደቂቃ በላይ መጠበቅ በደቂቃ $perMin ነው።';
   }
 
   @override
@@ -442,7 +442,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelSenderDeposit => 'የላኪው ተቀማጭ';
 
   @override
-  String get gigDelCollectCash => 'ከመሄድዎ በፊት በመነሻ ጥሬ ገንዘቡን ይሰብስቡ።';
+  String get gigDelCollectCash => 'ከመሄድዎ በፊት በመቀበያ ጥሬ ገንዘቡን ይሰብስቡ።';
 
   @override
   String get gigDelLinkNote => 'ከመውሰድዎ በፊት ላኪው በካርድ፣ FPX ወይም DuitNow ይከፍላል።';
@@ -520,7 +520,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelYouDeclined => 'ይህን ማድረስ ውድቅ አድርገዋል። ምንም አልተከፈለም።';
 
   @override
-  String get gigDelRequestEnded => 'ይህ ጥያቄ አብቅቷል። አሽከርካሪው እንደገና እንዲልከው ይጠይቁ።';
+  String get gigDelRequestEnded => 'ይህ ጥያቄ አብቅቷል። ሹፌሩ እንደገና እንዲልከው ይጠይቁ።';
 
   @override
   String get gigDelReadChoose => 'ያንብቡት እና ይምረጡ።';
@@ -531,10 +531,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourDriverLower => 'አሽከርካሪዎ';
+  String get gigDelYourDriverLower => 'ሹፌርዎ';
 
   @override
-  String get gigDelYourDriver => 'አሽከርካሪዎ';
+  String get gigDelYourDriver => 'ሹፌርዎ';
 
   @override
   String gigDelToRecipient(String name) {
@@ -555,11 +555,11 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelFamilyLabel(String module) {
-    return '$module · ቤተሰብ';
+    return '$module · Family';
   }
 
   @override
-  String get gigDelPaidByFamilyHost => 'በቤተሰብ አስተናጋጅዎ የተከፈለ';
+  String get gigDelPaidByFamilyHost => 'በFamily አስተናጋጅዎ የተከፈለ';
 
   @override
   String gigDelCodTitle(String amount) {
@@ -578,7 +578,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelCoveredBody(String value) {
-    return 'እቃው በአሽከርካሪው እጅ እያለ ከጠፋ ወይም ከተበላሸ። የተገለጸ ዋጋ $value።';
+    return 'እቃው በሹፌሩ እጅ እያለ ከጠፋ ወይም ከተበላሸ። የተገለጸ ዋጋ $value።';
   }
 
   @override
@@ -604,7 +604,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelYourDelivery => 'የእርስዎ ማድረስ';
 
   @override
-  String get gigDelShownOnDriverPhone => 'በአሽከርካሪው ስልክ ላይ ለላኪው የታየ';
+  String get gigDelShownOnDriverPhone => 'በሹፌሩ ስልክ ላይ ለላኪው የታየ';
 
   @override
   String get gigDelDeclined => 'ውድቅ ተደርጓል';
@@ -622,7 +622,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelDeliveryDone => 'ማድረስ ተጠናቋል';
 
   @override
-  String get gigDelDriverDidntTake => 'አሽከርካሪው እቃውን አልወሰደም';
+  String get gigDelDriverDidntTake => 'ሹፌሩ እቃውን አልወሰደም';
 
   @override
   String get gigDelCancelled => 'ማድረስ ተሰርዟል';
@@ -631,7 +631,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelBeingPickedUp => 'ጥቅልዎ እየተወሰደ ነው';
 
   @override
-  String get gigDelWaitingPickup => 'መነሻውን በመጠበቅ ላይ';
+  String get gigDelWaitingPickup => 'መቀበያውን በመጠበቅ ላይ';
 
   @override
   String get gigDelOnTheWay => 'ጥቅልዎ በመንገድ ላይ ነው';
@@ -656,7 +656,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelPayBeforePickup(String amount) {
-    return 'ከመነሻው በፊት $amount ይክፈሉ';
+    return 'ከመቀበያው በፊት $amount ይክፈሉ';
   }
 
   @override
@@ -669,7 +669,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourCode => 'የማድረሻ ኮድዎ። ጥቅሉ እጅዎ ሲገባ ብቻ ለአሽከርካሪው ይስጡት።';
+  String get gigDelYourCode => 'የማድረሻ ኮድዎ። ጥቅሉ እጅዎ ሲገባ ብቻ ለሹፌሩ ይስጡት።';
 
   @override
   String gigDelPayOnDelivery(String amount) {
@@ -693,7 +693,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigDelPayDoorBody(String parts) {
-    return '$parts። ለአሽከርካሪው በጥሬ ገንዘብ፣ ወይም በርዎ ላይ ሲደርሱ እዚህ ይክፈሉ።';
+    return '$parts። ለሹፌሩ በጥሬ ገንዘብ፣ ወይም በርዎ ላይ ሲደርሱ እዚህ ይክፈሉ።';
   }
 
   @override
@@ -705,7 +705,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelPhotoSavedTail => '። ፎቶ ከማድረሱ ጋር ተቀምጧል።';
 
   @override
-  String get gigDelAtDoor => 'አሽከርካሪው በበሩ ላይ ነው';
+  String get gigDelAtDoor => 'ሹፌሩ በበሩ ላይ ነው';
 
   @override
   String get gigDelComingBack => 'ወደ ላኪው በመመለስ ላይ';
@@ -750,14 +750,14 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelDriverConfirmedToo => 'አሽከርካሪውም አረጋግጧል።';
+  String get gigDelDriverConfirmedToo => 'ሹፌሩም አረጋግጧል።';
 
   @override
-  String get gigDelWaitingDriverConfirm => 'አሽከርካሪው እንዲያረጋግጥ በመጠበቅ ላይ።';
+  String get gigDelWaitingDriverConfirm => 'ሹፌሩ እንዲያረጋግጥ በመጠበቅ ላይ።';
 
   @override
   String gigDelIPaidCash(String amount) {
-    return 'ለአሽከርካሪው $amount በጥሬ ገንዘብ ከፍያለሁ';
+    return 'ለሹፌሩ $amount በጥሬ ገንዘብ ከፍያለሁ';
   }
 
   @override
@@ -797,8 +797,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelYourReturnCode =>
-      'የመመለሻ ኮድዎ። ጥቅሉ ወደ እጅዎ ሲመለስ ብቻ ለአሽከርካሪው ይስጡት።';
+  String get gigDelYourReturnCode => 'የመመለሻ ኮድዎ። ጥቅሉ ወደ እጅዎ ሲመለስ ብቻ ለሹፌሩ ይስጡት።';
 
   @override
   String gigDelIllBeAt(String place) {
@@ -806,7 +805,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigDelIllBeAtSub => 'አሽከርካሪው በቀጥታ ይመልሰዋል። ከመነሻ ፎቶዎቹ ጋር አመሳክረዋለሁ።';
+  String get gigDelIllBeAtSub => 'ሹፌሩ በቀጥታ ይመልሰዋል። ከመቀበያ ፎቶዎቹ ጋር አመሳክረዋለሁ።';
 
   @override
   String gigDelAckPay(String amount) {
@@ -823,7 +822,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelAcknowledged => 'ተረጋግጧል';
 
   @override
-  String get gigDelDriverBringsBack => 'አሽከርካሪው ወደ እርስዎ ይመልሰዋል።';
+  String get gigDelDriverBringsBack => 'ሹፌሩ ወደ እርስዎ ይመልሰዋል።';
 
   @override
   String get gigDelCouldntLoad => 'ማድረሱን መጫን አልተቻለም';
@@ -910,11 +909,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelPickUpParcel => 'ጥቅሉን ይውሰዱ';
 
   @override
-  String get gigDelArrivedPickup => 'መነሻው ደርሻለሁ';
+  String get gigDelArrivedPickup => 'መቀበያው ደርሻለሁ';
 
   @override
   String gigDelPickupPhotos(String n, String need) {
-    return 'በመነሻ ፎቶዎች · $n ከ$need';
+    return 'በመቀበያ ፎቶዎች · $n ከ$need';
   }
 
   @override
@@ -954,7 +953,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelChargedBusiness => 'ወደ የንግድ መለያው ተከፍሏል';
 
   @override
-  String get gigDelPaidByFamily => 'በቤተሰብ ተከፍሏል';
+  String get gigDelPaidByFamily => 'በFamily ተከፍሏል';
 
   @override
   String get gigDelPaidWallet => 'በGET.wallet ተከፍሏል';
@@ -1191,11 +1190,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigDelPayNowLink => 'አሁን በሊንክ ይክፈሉ';
 
   @override
-  String get gigDelCashToDriver => 'ለአሽከርካሪው በጥሬ ገንዘብ';
+  String get gigDelCashToDriver => 'ለሹፌሩ በጥሬ ገንዘብ';
 
   @override
   String get gigDelCashNote =>
-      'ጥሬ ገንዘቡን ለአሽከርካሪው ይስጡ። አሽከርካሪው በመተግበሪያው ያረጋግጣል፣ እርስዎም በሊንክዎ ያረጋግጣሉ፤ በዚህም በሁለቱም በኩል መዝገብ ይኖራል።';
+      'ጥሬ ገንዘቡን ለሹፌሩ ይስጡ። ሹፌሩ በመተግበሪያው ያረጋግጣል፣ እርስዎም በሊንክዎ ያረጋግጣሉ፤ በዚህም በሁለቱም በኩል መዝገብ ይኖራል።';
 
   @override
   String gigDelImSendingBack(String sender) {
@@ -1297,7 +1296,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetBusyWeekend => 'ቅዳሜና እሁድ (%)';
 
   @override
-  String get gigSetWaitFree => 'በመነሻ ነፃ (ደቂቃ)';
+  String get gigSetWaitFree => 'በመሳፈሪያ ነፃ (ደቂቃ)';
 
   @override
   String get gigSetWaitPerMin => 'ከዚያ በደቂቃ (RM)';
@@ -1348,26 +1347,26 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigSetApproach => 'ወደ መነሻው መምጣት';
+  String get gigSetApproach => 'ወደ መሳፈሪያው መምጣት';
 
   @override
-  String get gigSetApproachOff => 'get.ride እዚህ ወደ መነሻው ለመምጣት ክፍያ አይፈቅድም።';
+  String get gigSetApproachOff => 'get.ride እዚህ ወደ መሳፈሪያው ለመምጣት ክፍያ አይፈቅድም።';
 
   @override
   String get gigSetApproachIntro =>
-      'መነሻው እርስዎ ባሉበት ካልሆነ ወደዚያ ለመንዳት ማስከፈል ይችላሉ።';
+      'መሳፈሪያው እርስዎ ባሉበት ካልሆነ ወደዚያ ለመንዳት ማስከፈል ይችላሉ።';
 
   @override
   String get gigSetApproachNone => 'ክፍያ የለም';
 
   @override
-  String get gigSetApproachNoneSub => 'ወደ መነሻው በነፃ ይንዱ';
+  String get gigSetApproachNoneSub => 'ወደ መሳፈሪያው በነፃ ይንዱ';
 
   @override
   String get gigSetApproachPerKm => 'በኪሜ';
 
   @override
-  String get gigSetApproachPerKmSub => 'ወደ መነሻው ለሚነዱት እያንዳንዱ ኪሜ ዋጋ';
+  String get gigSetApproachPerKmSub => 'ወደ መሳፈሪያው ለሚነዱት እያንዳንዱ ኪሜ ዋጋ';
 
   @override
   String get gigSetApproachFixed => 'ቋሚ መጠን';
@@ -1459,7 +1458,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get gigSetFeesWhoBody =>
-      'በመተግበሪያው የሚከፍሉ የተመዘገቡ ተሳፋሪዎች ብቻ (GET.wallet፣ ቤተሰብ ወይም ንግድ)። መተግበሪያው የሌላቸው ወይም በጥሬ ገንዘብ ወይም በሊንክ የሚከፍሉ ተሳፋሪዎች ከኋላ ሊከፍሉ አይችሉም፤ ስለዚህ የስረዛ ወይም ያለመገኘት ክፍያ አይጣልባቸውም።';
+      'በመተግበሪያው የሚከፍሉ የተመዘገቡ ተሳፋሪዎች ብቻ (GET.wallet፣ Family ወይም ንግድ)። መተግበሪያው የሌላቸው ወይም በጥሬ ገንዘብ ወይም በሊንክ የሚከፍሉ ተሳፋሪዎች ከኋላ ሊከፍሉ አይችሉም፤ ስለዚህ የስረዛ ወይም ያለመገኘት ክፍያ አይጣልባቸውም።';
 
   @override
   String get gigSetBlocked => 'የታገዱ ቁጥሮች';
@@ -1576,7 +1575,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetSearchPlaceSub => 'ለምሳሌ፣ ተሳፋሪውን በገበያ አዳራሽ መግቢያ ላይ መገናኘት';
 
   @override
-  String get gigSetPickupLocation => 'የመነሻ ቦታ';
+  String get gigSetPickupLocation => 'የመሳፈሪያ ቦታ';
 
   @override
   String get gigSetWhereTo => 'ወዴት?';
@@ -1585,7 +1584,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetAddAStop => 'ማቆሚያ አክል';
 
   @override
-  String get gigSetAsDirected => 'ማውረጃ የለም · እንደታዘዘው';
+  String get gigSetAsDirected => 'መውረጃ የለም · እንደታዘዘው';
 
   @override
   String get gigSetDemoPassenger => 'የmyGiG ተሳፋሪ';
@@ -1608,22 +1607,22 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetFindingYou => 'ያሉበትን በመፈለግ ላይ…';
 
   @override
-  String get gigSetPickupHere => 'መነሻ · የአሁኑ አካባቢዎ';
+  String get gigSetPickupHere => 'መሳፈሪያ · የአሁኑ አካባቢዎ';
 
   @override
-  String get gigSetPickup => 'መነሻ';
+  String get gigSetPickup => 'መሳፈሪያ';
 
   @override
-  String get gigSetChangePickup => 'መነሻውን ቀይር';
+  String get gigSetChangePickup => 'መሳፈሪያውን ቀይር';
 
   @override
   String gigSetNoPickupsAt(String place) {
-    return 'በ$place የmyGiG መነሻዎች የሉም';
+    return 'በ$place የmyGiG መሳፈሪያዎች የሉም';
   }
 
   @override
   String gigSetNoDropsAt(String place) {
-    return 'በ$place የmyGiG ማውረጃዎች የሉም';
+    return 'በ$place የmyGiG መውረጃዎች የሉም';
   }
 
   @override
@@ -1645,10 +1644,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetDirectedSub => 'ተሳፋሪው የት እንደሚሄዱ ይነግርዎታል';
 
   @override
-  String get gigSetDropOff => 'ማውረጃ';
+  String get gigSetDropOff => 'መውረጃ';
 
   @override
-  String get gigSetChangeDrop => 'ማውረጃውን ቀይር';
+  String get gigSetChangeDrop => 'መውረጃውን ቀይር';
 
   @override
   String get gigSetAddStop => 'ማቆሚያ አክል';
@@ -1662,7 +1661,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetRoundTrip => 'ደርሶ መልስ';
 
   @override
-  String get gigSetRoundTripSub => 'መጨረሻ ላይ ወደ መነሻው ይመለሱ';
+  String get gigSetRoundTripSub => 'መጨረሻ ላይ ወደ መሳፈሪያው ይመለሱ';
 
   @override
   String gigSetLongRound(String min) {
@@ -1708,7 +1707,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigSetChargeApproach => 'ወደ መነሻው ለመምጣት ያስከፍሉ';
+  String get gigSetChargeApproach => 'ወደ መሳፈሪያው ለመምጣት ያስከፍሉ';
 
   @override
   String gigSetApproachLine(String km, String amount) {
@@ -1773,7 +1772,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigSetFamilyBody(String name, String left) {
-    return 'ከ$name GET.wallet፣ በተሳፋሪው የቤተሰብ ገደብ ውስጥ$left። በመተግበሪያው ይቀበላሉ።';
+    return 'ከ$name GET.wallet፣ በተሳፋሪው የFamily ገደብ ውስጥ$left። በመተግበሪያው ይቀበላሉ።';
   }
 
   @override
@@ -1970,7 +1969,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigSetTermsStart(String amount) {
-    return 'አሽከርካሪዎ ሲጀምር $amount ይከፈላል።';
+    return 'ሹፌርዎ ሲጀምር $amount ይከፈላል።';
   }
 
   @override
@@ -1988,7 +1987,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetNotOfferedTitle => 'myGiG እዚህ አይቀርብም';
 
   @override
-  String get gigSetNotOfferedBody => 'myGiG እዚህ ለአጋር አገልግሎት አይነትዎ አይቀርብም።';
+  String get gigSetNotOfferedBody => 'myGiG እዚህ ለPartner Service አይነትዎ አይቀርብም።';
 
   @override
   String get gigSetSheetIntro => 'ተሳፋሪ አስቁሞዎታል። የget.ride መተግበሪያ ይዘዋል?';
@@ -2190,7 +2189,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigSetNotNow => 'አሁን አይደለም';
 
   @override
-  String get gigTripYourDriver => 'አሽከርካሪዎ';
+  String get gigTripYourDriver => 'ሹፌርዎ';
 
   @override
   String gigTripFrom(String place) {
@@ -2208,10 +2207,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigTripThePickup => 'መነሻው';
+  String get gigTripThePickup => 'መሳፈሪያው';
 
   @override
-  String get gigTripTheDropOff => 'ማውረጃው';
+  String get gigTripTheDropOff => 'መውረጃው';
 
   @override
   String get gigTripDecline => 'ውድቅ አድርግ';
@@ -2247,7 +2246,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripKeptForDriver(String amount) {
-    return 'የከፈሉት $amount ለአሽከርካሪው ይያዛል፤ ቀሪው ይመለሳል።';
+    return 'የከፈሉት $amount ለሹፌሩ ይያዛል፤ ቀሪው ይመለሳል።';
   }
 
   @override
@@ -2255,27 +2254,26 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get gigTripRequestEndedAskAgain =>
-      'ይህ ጥያቄ አብቅቷል። አሽከርካሪው እንደገና እንዲልከው ይጠይቁ።';
+      'ይህ ጥያቄ አብቅቷል። ሹፌሩ እንደገና እንዲልከው ይጠይቁ።';
 
   @override
   String get gigTripYourTrip => 'ጉዞዎ';
 
   @override
-  String get gigTripDriverChanged => 'አሽከርካሪ ተቀይሯል';
+  String get gigTripDriverChanged => 'ሹፌር ተቀይሯል';
 
   @override
-  String get gigTripDriverKept => 'አሽከርካሪው ቀርቷል';
+  String get gigTripDriverKept => 'ሹፌሩ ቀርቷል';
 
   @override
   String get gigTripRideCancelled => 'ጉዞ ተሰርዟል';
 
   @override
   String get gigTripNewDriverOnWay =>
-      'አዲሱ አሽከርካሪዎ በመንገድ ላይ ነው። ከመግባትዎ በፊት ሰሌዳውን ያረጋግጡ።';
+      'አዲሱ ሹፌርዎ በመንገድ ላይ ነው። ከመግባትዎ በፊት ሰሌዳውን ያረጋግጡ።';
 
   @override
-  String get gigTripFirstDriverKeeps =>
-      'የመጀመሪያው አሽከርካሪዎ ጉዞዎን ይቀጥላል። ምንም አልተቀየረም።';
+  String get gigTripFirstDriverKeeps => 'የመጀመሪያው ሹፌርዎ ጉዞዎን ይቀጥላል። ምንም አልተቀየረም።';
 
   @override
   String get gigTripCancelledNoCharge =>
@@ -2347,7 +2345,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripDeclined => 'ውድቅ ተደርጓል';
 
   @override
-  String get gigTripDriverCarriesOn => 'አሽከርካሪዎ በተቀበሉት መንገድ ይቀጥላል።';
+  String get gigTripDriverCarriesOn => 'ሹፌርዎ በተቀበሉት መንገድ ይቀጥላል።';
 
   @override
   String get gigTripRideNotBooked => 'ጉዞው አልተያዘም። ምንም አልተከፈለም።';
@@ -2369,15 +2367,15 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get gigTripPriceHigherDecline =>
-      'የዚህ አሽከርካሪ ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በመተግበሪያው መያዝ ይችላሉ።';
+      'የዚህ ሹፌር ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በመተግበሪያው መያዝ ይችላሉ።';
 
   @override
   String gigTripModuleFamily(String module) {
-    return '$module · ቤተሰብ';
+    return '$module · Family';
   }
 
   @override
-  String get gigTripPaidByFamilyHost => 'በቤተሰብ አስተናጋጅዎ የተከፈለ';
+  String get gigTripPaidByFamilyHost => 'በFamily አስተናጋጅዎ የተከፈለ';
 
   @override
   String gigTripOfferTerms(String passengers, String bags, String pay) {
@@ -2412,7 +2410,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripCancelFeeCharged(String min, String amount, String pay) {
-    return 'ከ$min ደቂቃ በፊት ተቀብለዋል፣ አሽከርካሪዎም በመንገድ ላይ ነው፤ ስለዚህ $amount የስረዛ ክፍያ ከ$pay ይከፈላል።';
+    return 'ከ$min ደቂቃ በፊት ተቀብለዋል፣ ሹፌርዎም በመንገድ ላይ ነው፤ ስለዚህ $amount የስረዛ ክፍያ ከ$pay ይከፈላል።';
   }
 
   @override
@@ -2436,7 +2434,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripDriverComing(String name) {
-    return '$name ወደ መነሻው እየመጣ ነው';
+    return '$name ወደ መሳፈሪያው እየመጣ ነው';
   }
 
   @override
@@ -2449,7 +2447,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripUsualPriceLink(String amount) {
-    return 'የተለመደው የመተግበሪያ ዋጋ ወደ $amount ገደማ። የዚህ አሽከርካሪ ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በget.ride መተግበሪያ መያዝ ይችላሉ።';
+    return 'የተለመደው የመተግበሪያ ዋጋ ወደ $amount ገደማ። የዚህ ሹፌር ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በget.ride መተግበሪያ መያዝ ይችላሉ።';
   }
 
   @override
@@ -2466,7 +2464,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripYouDeclinedTrip => 'ይህን ጉዞ ውድቅ አድርገዋል። ምንም አልተያዘም።';
 
   @override
-  String get gigTripDriverCancelledRequest => 'አሽከርካሪው ይህን ጥያቄ ሰርዟል።';
+  String get gigTripDriverCancelledRequest => 'ሹፌሩ ይህን ጥያቄ ሰርዟል።';
 
   @override
   String get gigTripSeeTrip => 'ጉዞውን ይመልከቱ';
@@ -2476,7 +2474,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'አሽከርካሪዎ ከጉዞው በፊት $amount ለመክፈል ሊንክ ይልክልዎታል። ወይም በጥሬ ገንዘብ ይክፈሏቸው።';
+    return 'ሹፌርዎ ከጉዞው በፊት $amount ለመክፈል ሊንክ ይልክልዎታል። ወይም በጥሬ ገንዘብ ይክፈሏቸው።';
   }
 
   @override
@@ -2510,7 +2508,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripDriverSendsLink(String amount) {
-    return 'አሽከርካሪዎ $amount ለመክፈል ሊንክ ይልክልዎታል።';
+    return 'ሹፌርዎ $amount ለመክፈል ሊንክ ይልክልዎታል።';
   }
 
   @override
@@ -2524,17 +2522,17 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get gigTripReassignIntro =>
-      'ዋጋው፣ ጉዞው እና ክፍያው እንዳሉ ይቆያሉ። አዲሱ አሽከርካሪ መጀመሪያ ይቀበላል፣ ከዚያ ምንም ከመቀየሩ በፊት ተሳፋሪው አዲሱን አሽከርካሪ ማረጋገጥ አለበት።';
+      'ዋጋው፣ ጉዞው እና ክፍያው እንዳሉ ይቆያሉ። አዲሱ ሹፌር መጀመሪያ ይቀበላል፣ ከዚያ ምንም ከመቀየሩ በፊት ተሳፋሪው አዲሱን ሹፌር ማረጋገጥ አለበት።';
 
   @override
   String get gigTripWhy => 'ምክንያት';
 
   @override
-  String get gigTripNearbyDrivers => 'በአቅራቢያ myGiG ያላቸው አሽከርካሪዎች';
+  String get gigTripNearbyDrivers => 'በአቅራቢያ myGiG ያላቸው ሹፌሮች';
 
   @override
   String gigTripNoDriversNear(String km) {
-    return 'አሁን በ$km ኪሜ ውስጥ የmyGiG አሽከርካሪዎች የሉም። ከታች የአሽከርካሪ ኮድ ያስገቡ።';
+    return 'አሁን በ$km ኪሜ ውስጥ የmyGiG ሹፌሮች የሉም። ከታች የሹፌር ኮድ ያስገቡ።';
   }
 
   @override
@@ -2543,14 +2541,14 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigTripEnterDriverCode => 'ወይም የአሽከርካሪ ኮድ ያስገቡ';
+  String get gigTripEnterDriverCode => 'ወይም የሹፌር ኮድ ያስገቡ';
 
   @override
   String get gigTripCodeHint => 'የMy Ride ኮድ ወይም GET.me QR';
 
   @override
   String get gigTripNoPhoneConfirmHere =>
-      'ይህ ተሳፋሪ ስልክ አልሰጠም፤ ስለዚህ አዲሱን አሽከርካሪ በእርስዎ ስልክ ያረጋግጣሉ።';
+      'ይህ ተሳፋሪ ስልክ አልሰጠም፤ ስለዚህ አዲሱን ሹፌር በእርስዎ ስልክ ያረጋግጣሉ።';
 
   @override
   String gigTripAnswerWithin(String min, String outcome) {
@@ -2570,7 +2568,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigTripSendToNewDriver => 'ወደ አዲሱ አሽከርካሪ ላክ';
+  String get gigTripSendToNewDriver => 'ወደ አዲሱ ሹፌር ላክ';
 
   @override
   String get gigTripPassengerTextedLink => 'ለተሳፋሪው አዲስ ሊንክ በጽሑፍ መልእክት ተልኳል።';
@@ -2688,7 +2686,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripAcceptRide => 'ጉዞውን ተቀበል';
 
   @override
-  String get gigTripDriverChanging => 'አሽከርካሪዎ እየተቀየረ ነው';
+  String get gigTripDriverChanging => 'ሹፌርዎ እየተቀየረ ነው';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
@@ -2699,7 +2697,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripMeetsToSwap => 'መኪና ለመቀየር በመንገድ ላይ ያገኝዎታል';
 
   @override
-  String get gigTripComingToPickup => 'ወደ መነሻዎ እየመጣ ነው';
+  String get gigTripComingToPickup => 'ወደ መሳፈሪያዎ እየመጣ ነው';
 
   @override
   String gigTripPicksYouUp(String when) {
@@ -2713,7 +2711,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripUnderstandDriver(String name) {
-    return 'አሽከርካሪዬ አሁን $name መሆኑን ተረድቻለሁ';
+    return 'ሹፌሬ አሁን $name መሆኑን ተረድቻለሁ';
   }
 
   @override
@@ -2736,7 +2734,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripConfirmAsDriver(String name) {
-    return '$nameን አሽከርካሪዬ አድርጌ አረጋግጣለሁ';
+    return '$nameን ሹፌሬ አድርጌ አረጋግጣለሁ';
   }
 
   @override
@@ -2752,23 +2750,23 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripDriverIsNow(String name) {
-    return 'አሽከርካሪዎ አሁን $name ነው።';
+    return 'ሹፌርዎ አሁን $name ነው።';
   }
 
   @override
   String get gigTripRideCancelledNoCharge => 'ጉዞዎ ያለክፍያ ተሰርዟል።';
 
   @override
-  String get gigTripDriverKeepsRide => 'አሽከርካሪዎ ጉዞዎን ይቀጥላል። ምንም አልተቀየረም።';
+  String get gigTripDriverKeepsRide => 'ሹፌርዎ ጉዞዎን ይቀጥላል። ምንም አልተቀየረም።';
 
   @override
   String gigTripDriverChangingTo(String name) {
-    return 'አሽከርካሪዎ ወደ $name እየተቀየረ ነው';
+    return 'ሹፌርዎ ወደ $name እየተቀየረ ነው';
   }
 
   @override
   String gigTripConfirmKeepOrCancel(String name) {
-    return 'አዲሱን አሽከርካሪ ያረጋግጡ፣ $nameን ያቆዩ፣ ወይም በነፃ ይሰርዙ።';
+    return 'አዲሱን ሹፌር ያረጋግጡ፣ $nameን ያቆዩ፣ ወይም በነፃ ይሰርዙ።';
   }
 
   @override
@@ -2802,7 +2800,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripInFavourites(String name) {
-    return '$name በተወዳጅ አሽከርካሪዎችዎ ውስጥ አለ። ከMy Ride እንደገና ይያዙት።';
+    return '$name በተወዳጅ ሹፌሮችዎ ውስጥ አለ። ከMy Ride እንደገና ይያዙት።';
   }
 
   @override
@@ -2838,7 +2836,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get gigTripPaidFamily => 'ከቤተሰብዎ GET.wallet ተከፍሏል።';
+  String get gigTripPaidFamily => 'ከFamilyዎ GET.wallet ተከፍሏል።';
 
   @override
   String get gigTripChargedBusinessDot => 'ወደ የንግድ መለያው ተከፍሏል።';
@@ -3089,7 +3087,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripPastFreeCancel(String amount) {
-    return 'የነፃ ስረዛ ጊዜው አልፏል፤ ስለዚህ ለአሽከርካሪው $amount የስረዛ ክፍያ ከGET.walletዎ ይከፈላል።';
+    return 'የነፃ ስረዛ ጊዜው አልፏል፤ ስለዚህ ለሹፌሩ $amount የስረዛ ክፍያ ከGET.walletዎ ይከፈላል።';
   }
 
   @override
@@ -3250,16 +3248,17 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripPaidCashBefore => 'ከመጨረሻው በፊት በጥሬ ገንዘብ ተከፍሏል';
 
   @override
-  String get gigTripPaidByFamilyWallet => 'በቤተሰብ አስተናጋጁ GET.wallet ተከፍሏል';
+  String get gigTripPaidByFamilyWallet => 'በFamily አስተናጋጁ GET.wallet ተከፍሏል';
 
   @override
-  String get gigTripFamilyPays => 'ቤተሰብ ይህን ጉዞ ይከፍላል';
+  String get gigTripFamilyPays => 'Family ይህን ጉዞ ይከፍላል';
 
   @override
-  String get gigTripFamilyNothing => 'ቤተሰብ · የሚሰበሰብ የለም';
+  String get gigTripFamilyNothing => 'Family · የሚሰበሰብ የለም';
 
   @override
-  String get gigTripFamilyCantCover => 'ቤተሰብ መሸፈን ካልቻለ ተሳፋሪው በመተግበሪያቸው ይከፍላሉ።';
+  String get gigTripFamilyCantCover =>
+      'Family መሸፈን ካልቻለ ተሳፋሪው በመተግበሪያቸው ይከፍላሉ።';
 
   @override
   String get gigTripChargedBusiness => 'ወደ የንግድ መለያው ተከፍሏል';
@@ -3302,7 +3301,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripReceivedApproach(String amount) {
-    return 'ወደ መነሻው ለመምጣት $amount ተቀብያለሁ';
+    return 'ወደ መሳፈሪያው ለመምጣት $amount ተቀብያለሁ';
   }
 
   @override
@@ -3349,10 +3348,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get gigTripTheyOpenLink => 'ሊንኩን ይከፍታሉ፣ ጉዞውን ያያሉ፣ ዋጋውንም ይቀበላሉ።';
 
   @override
-  String get gigTripPickup => 'መነሻ';
+  String get gigTripPickup => 'መሳፈሪያ';
 
   @override
-  String get gigTripDropOff => 'ማውረጃ';
+  String get gigTripDropOff => 'መውረጃ';
 
   @override
   String get gigTripNotAcceptedInTime =>
@@ -3385,7 +3384,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String gigTripUsualPriceHere(String amount) {
-    return 'የተለመደው የመተግበሪያ ዋጋ ወደ $amount ገደማ። የዚህ አሽከርካሪ ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በመተግበሪያው መያዝ ይችላሉ።';
+    return 'የተለመደው የመተግበሪያ ዋጋ ወደ $amount ገደማ። የዚህ ሹፌር ዋጋ ከፍ ያለ ነው። ውድቅ አድርገው በመተግበሪያው መያዝ ይችላሉ።';
   }
 
   @override
@@ -3702,7 +3701,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprNoPartnersPendingUpload => 'መጫን የሚጠበቅበት ሰነድ ያለው አጋር የለም።';
 
   @override
-  String get apprPuPartnersHeader => 'አቅራቢዎች · አጋሮች · አሽከርካሪዎች';
+  String get apprPuPartnersHeader => 'አቅራቢዎች · አጋሮች · ሹፌሮች';
 
   @override
   String get apprPuUsersHeader => 'ተጠቃሚዎች';
@@ -4305,7 +4304,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprEnableCourier => 'ኩሪየርን አንቃ';
 
   @override
-  String get apprDriverNo => 'የአሽከርካሪ ቁ.';
+  String get apprDriverNo => 'የሹፌር ቁ.';
 
   @override
   String get apprMobile => 'ሞባይል';
@@ -4411,7 +4410,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprAllTime => 'ሁሉም ጊዜ';
 
   @override
-  String get apprDriverStatistics => 'የአሽከርካሪ ስታቲስቲክስ';
+  String get apprDriverStatistics => 'የሹፌር ስታቲስቲክስ';
 
   @override
   String apprCouldNotLoadStats(String error) {
@@ -4443,7 +4442,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprStatTotalKm => 'ጠቅላላ በሥራ የተሠሩ ኪሜ';
 
   @override
-  String get apprStatCancelledByDriver => 'በአሽከርካሪው የተሰረዙ';
+  String get apprStatCancelledByDriver => 'በሹፌሩ የተሰረዙ';
 
   @override
   String get apprStatCancelledByUser => 'በተጠቃሚው የተሰረዙ';
@@ -4511,14 +4510,14 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprNoDocumentsBody => 'ይህ ሰው በወሰንዎ ውስጥ በመዝገብ ያለ ሰነድ የለውም።';
 
   @override
-  String get apprDriverDocumentsHeader => 'የአሽከርካሪ ሰነዶች';
+  String get apprDriverDocumentsHeader => 'የሹፌር ሰነዶች';
 
   @override
   String get apprVehicleDocumentsHeader => 'የተሽከርካሪ ሰነዶች';
 
   @override
   String get apprDocsTabFootnote =>
-      'አጽድቅ / ውድቅ አድርግ ሰነዱን ይገመግማሉ፤ እንደገና ቃኝ የተቀመጠውን ምስል እንደገና አንብቦ ያነበበውን ያሳያል፣ ሰነዱን ሳይቀይር፤ ጫን በአሽከርካሪው ስም አዲስ ምስል በመጠባበቅ ላይ ያለ ምትክ አድርጎ ያክላል፣ ቀድሞ የጸደቀው ምስልም አዲሱ እስኪጸድቅ ድረስ በሥራ ላይ ይቆያል። እያንዳንዱ ተግባር ከማንኛውም ለውጥ በፊት የፈቃድዎን ወሰን እና ፍቃድ በአገልጋዩ ላይ እንደገና ያረጋግጣል።';
+      'አጽድቅ / ውድቅ አድርግ ሰነዱን ይገመግማሉ፤ እንደገና ቃኝ የተቀመጠውን ምስል እንደገና አንብቦ ያነበበውን ያሳያል፣ ሰነዱን ሳይቀይር፤ ጫን በሹፌሩ ስም አዲስ ምስል በመጠባበቅ ላይ ያለ ምትክ አድርጎ ያክላል፣ ቀድሞ የጸደቀው ምስልም አዲሱ እስኪጸድቅ ድረስ በሥራ ላይ ይቆያል። እያንዳንዱ ተግባር ከማንኛውም ለውጥ በፊት የፈቃድዎን ወሰን እና ፍቃድ በአገልጋዩ ላይ እንደገና ያረጋግጣል።';
 
   @override
   String get apprCantAddDocs => 'ለዚህ አባል ሰነዶችን ማከል አይችሉም።';
@@ -4912,7 +4911,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get apprNoDriversAssigned => 'የተመደቡ አሽከርካሪዎች የሉም።';
+  String get apprNoDriversAssigned => 'የተመደቡ ሹፌሮች የሉም።';
 
   @override
   String get apprNoDocumentsOnFile => 'በመዝገብ ያሉ ሰነዶች የሉም።';
@@ -4921,7 +4920,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprEditVehicle => 'ተሽከርካሪ አርትዕ';
 
   @override
-  String get apprAssignDriver => 'አሽከርካሪ መድብ';
+  String get apprAssignDriver => 'ሹፌር መድብ';
 
   @override
   String apprRevokeNameAccess(String name) {
@@ -4969,23 +4968,23 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprNoOneToAssign => 'በቡድንዎ ውስጥ የሚመደብ ገና ማንም የለም።';
 
   @override
-  String get apprAssignADriver => 'አሽከርካሪ ይመድቡ';
+  String get apprAssignADriver => 'ሹፌር ይመድቡ';
 
   @override
   String get apprDriverRequestSent =>
       'ጥያቄ ተልኳል — ለተሽከርካሪው ባለቤት ተነግሯል፣ ማጽደቅም አለባቸው።';
 
   @override
-  String get apprDriverAssigned => 'አሽከርካሪ ተመድቧል።';
+  String get apprDriverAssigned => 'ሹፌር ተመድቧል።';
 
   @override
-  String get apprCantManageDrivers => 'የዚህን ተሽከርካሪ አሽከርካሪዎች ማስተዳደር አይችሉም።';
+  String get apprCantManageDrivers => 'የዚህን ተሽከርካሪ ሹፌሮች ማስተዳደር አይችሉም።';
 
   @override
   String get apprPersonNotInTeam => 'ያ ሰው በቡድንዎ ውስጥ አይደለም።';
 
   @override
-  String get apprCouldNotAssignDriver => 'አሽከርካሪውን መመደብ አልተቻለም። እንደገና ይሞክሩ።';
+  String get apprCouldNotAssignDriver => 'ሹፌሩን መመደብ አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
   String get apprVehicleUpdated => 'ተሽከርካሪ ተዘምኗል።';
@@ -5617,7 +5616,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get meterTurnOnBody =>
-      'ሜትሩ ሲበራ፣ መተግበሪያው ለዚህ መግቢያ በሜትር ኮንሶሉ ላይ ይከፈታል። «አሁን አይደለም» እንደተለመደው ወደ መተግበሪያው ይወስድዎታል፣ ሜትሩንም በኋላ ከአሽከርካሪ ምናሌው ማብራት ይችላሉ።';
+      'ሜትሩ ሲበራ፣ መተግበሪያው ለዚህ መግቢያ በሜትር ኮንሶሉ ላይ ይከፈታል። «አሁን አይደለም» እንደተለመደው ወደ መተግበሪያው ይወስድዎታል፣ ሜትሩንም በኋላ ከሹፌር ምናሌው ማብራት ይችላሉ።';
 
   @override
   String get meterNotNow => 'አሁን አይደለም';
@@ -6004,7 +6003,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String meterReceiptDriver(String name) {
-    return 'አሽከርካሪ $name';
+    return 'ሹፌር $name';
   }
 
   @override
@@ -6186,7 +6185,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get meterBlePrinter => 'Bluetooth LE አታሚ';
 
   @override
-  String get meterBlePrinterHint => 'ከአሽከርካሪው አጠገብ ያለ ትንሽ አታሚ፤ በፍለጋ ይገኛል';
+  String get meterBlePrinterHint => 'ከሹፌሩ አጠገብ ያለ ትንሽ አታሚ፤ በፍለጋ ይገኛል';
 
   @override
   String get meterClassicPrinter => 'ብሉቱዝ (ክላሲክ / የተጣመረ)';
@@ -6542,22 +6541,22 @@ class AppLocalizationsAm extends AppLocalizations {
   String get teleCustom => 'ብጁ';
 
   @override
-  String get teleGroupDriver => 'አሽከርካሪ';
+  String get teleGroupDriver => 'ሹፌር';
 
   @override
   String get teleGroupVehicle => 'ተሽከርካሪ';
 
   @override
-  String get teleGroupPair => 'አሽከርካሪ + ተሽከርካሪ';
+  String get teleGroupPair => 'ሹፌር + ተሽከርካሪ';
 
   @override
-  String get teleGroupDrivers => 'አሽከርካሪዎች';
+  String get teleGroupDrivers => 'ሹፌሮች';
 
   @override
   String get teleGroupVehicles => 'ተሽከርካሪዎች';
 
   @override
-  String get teleGroupPairs => 'የአሽከርካሪ + ተሽከርካሪ ጥንዶች';
+  String get teleGroupPairs => 'የሹፌር + ተሽከርካሪ ጥንዶች';
 
   @override
   String get teleFrom => 'ከ';
@@ -6687,8 +6686,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get teleKmPerMonth => 'ኪሎሜትሮች በወር';
 
   @override
-  String get teleStandNote =>
-      'የእርስዎ መቆሚያ ትዕዛዞች ብቻ፦ አሽከርካሪዎች በመካከላቸው የሚነዱት አይታይም።';
+  String get teleStandNote => 'የእርስዎ መቆሚያ ትዕዛዞች ብቻ፦ ሹፌሮች በመካከላቸው የሚነዱት አይታይም።';
 
   @override
   String teleListEmpty(String group) {
@@ -6751,13 +6749,13 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get telePickDriver => 'አሽከርካሪ ይምረጡ';
+  String get telePickDriver => 'ሹፌር ይምረጡ';
 
   @override
   String get telePickVehicle => 'ተሽከርካሪ ይምረጡ';
 
   @override
-  String get telePickPair => 'አሽከርካሪ + ተሽከርካሪ ይምረጡ';
+  String get telePickPair => 'ሹፌር + ተሽከርካሪ ይምረጡ';
 
   @override
   String teleDownloaded(String file) {
@@ -6829,7 +6827,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispTime => 'ሰዓት';
 
   @override
-  String get dispSendToDrivers => 'ወደ አሽከርካሪዎች ላክ';
+  String get dispSendToDrivers => 'ወደ ሹፌሮች ላክ';
 
   @override
   String dispMinBefore(String minutes) {
@@ -6838,7 +6836,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispScheduledHelp =>
-      'በመተግበሪያው ውስጥ እንዳሉ የቀጠሮ ጉዞዎች፦ የተመደበ አሽከርካሪ አሁን እንዲያረጋግጥ ይጠየቃል እና ከመሳፈሪያው በፊት ይታወሳል፤ ስርጭት ከላይ በተመረጠው ሰዓት ይላካል።';
+      'በመተግበሪያው ውስጥ እንዳሉ የታቀዱ ጉዞዎች፦ የተመደበ ሹፌር አሁን እንዲያረጋግጥ ይጠየቃል እና ከመሳፈሪያው በፊት ይታወሳል፤ ስርጭት ከላይ በተመረጠው ሰዓት ይላካል።';
 
   @override
   String get dispWhereTo => 'ወዴት?';
@@ -6873,7 +6871,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispNoAccount =>
-      'ለዚህ ቁጥር የGET.ride መለያ የለም። ጉዞው እንደ እንግዳ ይያዛል፤ የአሽከርካሪውን ዝርዝር እና የክትትል ማስፈንጠሪያ በSMS ያገኛሉ።';
+      'ለዚህ ቁጥር የGET.ride መለያ የለም። ጉዞው እንደ እንግዳ ይያዛል፤ የሹፌሩን ዝርዝር እና የክትትል ማስፈንጠሪያ በSMS ያገኛሉ።';
 
   @override
   String get dispService => 'አገልግሎት';
@@ -6906,7 +6904,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispCreditOrdersStillGo(String topUp) {
-    return '$topUp። በጥሬ ገንዘብ ለአሽከርካሪ የሚከፈሉ ትዕዛዞች አሁንም ይላካሉ።';
+    return '$topUp። በጥሬ ገንዘብ ለሹፌር የሚከፈሉ ትዕዛዞች አሁንም ይላካሉ።';
   }
 
   @override
@@ -6917,16 +6915,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispNoGateway => 'የክፍያ መግቢያ አልተዘጋጀም፦ ካርድ / ኢ-ዋሌት በቆጣሪው ላይ ይወሰዳል።';
 
   @override
-  String get dispNoteForDriver => 'ለአሽከርካሪው ማስታወሻ';
+  String get dispNoteForDriver => 'ለሹፌሩ ማስታወሻ';
 
   @override
   String get dispBroadcast => 'ስርጭት';
 
   @override
-  String get dispAssignDriver => 'አሽከርካሪ መድብ';
+  String get dispAssignDriver => 'ሹፌር መድብ';
 
   @override
-  String get dispAccessAssignOnly => 'የእርስዎ ፈቃድ፦ አሽከርካሪ መመደብ ብቻ';
+  String get dispAccessAssignOnly => 'የእርስዎ ፈቃድ፦ ሹፌር መመደብ ብቻ';
 
   @override
   String get dispAccessBroadcastOnly => 'የእርስዎ ፈቃድ፦ ስርጭት ብቻ';
@@ -6954,40 +6952,40 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispSearchGroups => 'ቡድኖችን ፈልግ';
 
   @override
-  String get dispNearbyDriversNormal => 'በአቅራቢያ ያሉ አሽከርካሪዎች · መደበኛ ቦታ ማስያዝ';
+  String get dispNearbyDriversNormal => 'በአቅራቢያ ያሉ ሹፌሮች · መደበኛ ቦታ ማስያዝ';
 
   @override
   String get dispNearbyHelp =>
-      'በመተግበሪያው እንደተደረገ ቦታ ማስያዝ በትክክል ወደ አቅራቢያ አሽከርካሪዎች ይሄዳል (ተመሳሳይ ዋጋ፣ ተመሳሳይ የስምሪት ደንቦች)።';
+      'በመተግበሪያው እንደተደረገ ቦታ ማስያዝ በትክክል ወደ አቅራቢያ ሹፌሮች ይሄዳል (ተመሳሳይ ዋጋ፣ ተመሳሳይ የስምሪት ደንቦች)።';
 
   @override
   String dispGroupOneDriver(String howItWorks) {
-    return '$howItWorks በውስጡ 1 አሽከርካሪ አለ።';
+    return '$howItWorks በውስጡ 1 ሹፌር አለ።';
   }
 
   @override
   String dispGroupDrivers(String howItWorks, String count) {
-    return '$howItWorks በውስጡ $count አሽከርካሪዎች አሉ።';
+    return '$howItWorks በውስጡ $count ሹፌሮች አሉ።';
   }
 
   @override
-  String get dispDriverNearestFirst => 'አሽከርካሪ (ቅርብ ያለው መጀመሪያ)';
+  String get dispDriverNearestFirst => 'ሹፌር (ቅርብ ያለው መጀመሪያ)';
 
   @override
   String get dispRefresh => 'አድስ';
 
   @override
-  String get dispCouldNotLoadDrivers => 'አሽከርካሪዎችን መጫን አልተቻለም።';
+  String get dispCouldNotLoadDrivers => 'ሹፌሮችን መጫን አልተቻለም።';
 
   @override
-  String get dispNoDriverNearby => 'በአቅራቢያ በመስመር ላይ ያለ አሽከርካሪ የለም።';
+  String get dispNoDriverNearby => 'በአቅራቢያ በመስመር ላይ ያለ ሹፌር የለም።';
 
   @override
-  String get dispSearchDrivers => 'አሽከርካሪዎችን ፈልግ';
+  String get dispSearchDrivers => 'ሹፌሮችን ፈልግ';
 
   @override
   String dispAssignHelp(String seconds) {
-    return 'አሽከርካሪው ትዕዛዙን ወዲያውኑ ያገኛል እና መቀበል አለበት። ካልተቀበለ ወይም በ$seconds ሰከንድ ውስጥ ምላሽ ካልሰጠ፣ ወደ እርስዎ ይመለሳል።';
+    return 'ሹፌሩ ትዕዛዙን ወዲያውኑ ያገኛል እና መቀበል አለበት። ካልተቀበለ ወይም በ$seconds ሰከንድ ውስጥ ምላሽ ካልሰጠ፣ ወደ እርስዎ ይመለሳል።';
   }
 
   @override
@@ -7008,7 +7006,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispBoardHelp =>
-      'በመጠባበቅ ላይ ያሉ ትዕዛዞች ለማን እንደተላኩና ለምን ያህል ጊዜ እንደቆዩ ያሳያሉ። «እንደገና ላክ» ስርጭቱን ያሰፋል ወይም ሌላ አሽከርካሪ ይመርጣል። እያንዳንዱ ተግባር በሰውየው ስም ይመዘገባል።';
+      'በመጠባበቅ ላይ ያሉ ትዕዛዞች ለማን እንደተላኩና ለምን ያህል ጊዜ እንደቆዩ ያሳያሉ። «እንደገና ላክ» ስርጭቱን ያሰፋል ወይም ሌላ ሹፌር ይመርጣል። እያንዳንዱ ተግባር በሰውየው ስም ይመዘገባል።';
 
   @override
   String dispReportToday(
@@ -7040,10 +7038,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get dispTheDriver => 'አሽከርካሪው';
+  String get dispTheDriver => 'ሹፌሩ';
 
   @override
-  String get dispDriversStopSeeing => 'አሽከርካሪዎቹ ከዚህ በኋላ አያዩትም።';
+  String get dispDriversStopSeeing => 'ሹፌሮቹ ከዚህ በኋላ አያዩትም።';
 
   @override
   String get dispKeepIt => 'ይቆይ';
@@ -7112,13 +7110,13 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get dispAnyNearbyDriver => 'በአቅራቢያ ያለ ማንኛውም አሽከርካሪ';
+  String get dispAnyNearbyDriver => 'በአቅራቢያ ያለ ማንኛውም ሹፌር';
 
   @override
   String get dispWidenBeyondGroup => 'እንደ መደበኛ ቦታ ማስያዝ ከቡድኑ ባሻገር አስፋው';
 
   @override
-  String get dispPickADriver => 'አሽከርካሪ ይምረጡ';
+  String get dispPickADriver => 'ሹፌር ይምረጡ';
 
   @override
   String get dispNearestFirst => 'ቅርብ ያለው መጀመሪያ';
@@ -7160,11 +7158,11 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispFleetDrivers(String fleet) {
-    return '$fleet · አሽከርካሪዎች';
+    return '$fleet · ሹፌሮች';
   }
 
   @override
-  String get dispNoDriversYet => 'እስካሁን አሽከርካሪዎች የሉም።';
+  String get dispNoDriversYet => 'እስካሁን ሹፌሮች የሉም።';
 
   @override
   String get dispRemoved => 'ተወግዷል';
@@ -7173,13 +7171,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispRemove => 'አስወግድ';
 
   @override
-  String get dispAddDriverByPhonePlate => 'አሽከርካሪን በስልክ ወይም በሰሌዳ ጨምር';
+  String get dispAddDriverByPhonePlate => 'ሹፌርን በስልክ ወይም በሰሌዳ ጨምር';
 
   @override
   String get dispPlateExample => 'ለምሳሌ WRR 1180';
 
   @override
-  String get dispDriverAdded => 'አሽከርካሪ ተጨምሯል';
+  String get dispDriverAdded => 'ሹፌር ተጨምሯል';
 
   @override
   String get dispAdd => 'ጨምር';
@@ -7195,7 +7193,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispFleetVehicleHelp =>
-      'ሰሌዳውን፣ አምራቹንና ሞዴሉን ያክሉ፣ ከዚያ የተሽከርካሪውን ሰነዶች ይስቀሉ — አሽከርካሪ ተሽከርካሪ ሲጨምር ያሉት ተመሳሳይ ደረጃዎች። አዳዲስ ተሽከርካሪዎችና እያንዳንዱ የአሽከርካሪ–ተሽከርካሪ ምደባ ወደ አስተዳዳሪው የተለመደ ማጽደቅ ይሄዳሉ። እስኪጸድቅ ድረስ ተሽከርካሪው ሊነዳ አይችልም።';
+      'ሰሌዳውን፣ አምራቹንና ሞዴሉን ያክሉ፣ ከዚያ የተሽከርካሪውን ሰነዶች ይስቀሉ — ሹፌር ተሽከርካሪ ሲጨምር ያሉት ተመሳሳይ ደረጃዎች። አዳዲስ ተሽከርካሪዎችና እያንዳንዱ የሹፌር–ተሽከርካሪ ምደባ ወደ አስተዳዳሪው የተለመደ ማጽደቅ ይሄዳሉ። እስኪጸድቅ ድረስ ተሽከርካሪው ሊነዳ አይችልም።';
 
   @override
   String get dispAskingToJoin => 'ለመቀላቀል የሚጠይቁ';
@@ -7204,10 +7202,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispNobodyWaiting => 'የሚጠብቅ የለም።';
 
   @override
-  String get dispDriver => 'አሽከርካሪ';
+  String get dispDriver => 'ሹፌር';
 
   @override
-  String get dispAskedFromDriverApp => 'ከአሽከርካሪ መተግበሪያው የተጠየቀ';
+  String get dispAskedFromDriverApp => 'ከሹፌር መተግበሪያው የተጠየቀ';
 
   @override
   String get dispApprove => 'አጽድቅ';
@@ -7281,14 +7279,14 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispTripCodeLine(String code) {
-    return 'የጉዞ ኮድ፦ $code (ለአሽከርካሪው ይስጡት)';
+    return 'የጉዞ ኮድ፦ $code (ለሹፌሩ ይስጡት)';
   }
 
   @override
   String get dispTripCode => 'የጉዞ ኮድ';
 
   @override
-  String get dispFindingDriver => 'አሽከርካሪዎን በመፈለግ ላይ… እባክዎ በመቆሚያው ላይ ይጠብቁ።';
+  String get dispFindingDriver => 'ሹፌርዎን በመፈለግ ላይ… እባክዎ በመቆሚያው ላይ ይጠብቁ።';
 
   @override
   String dispTrack(String url) {
@@ -7516,7 +7514,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get dispCustomerAddedToFare => 'ደንበኛ (በዋጋው ላይ ይጨመራል)';
 
   @override
-  String get dispDriverFromEarnings => 'አሽከርካሪ (ከገቢው ይቀነሳል)';
+  String get dispDriverFromEarnings => 'ሹፌር (ከገቢው ይቀነሳል)';
 
   @override
   String get dispPlatformFeeFromStand => 'ከመቆሚያው የሚወሰድ የመድረክ ክፍያ';
@@ -7542,7 +7540,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispCustomerPays(String customer, String driver) {
-    return 'ደንበኛ $customer ይከፍላል · አሽከርካሪ $driver ያገኛል';
+    return 'ደንበኛ $customer ይከፍላል · ሹፌር $driver ያገኛል';
   }
 
   @override
@@ -7552,14 +7550,14 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get dispEarningsHelp =>
-      'የመቆሚያ ገቢና የመድረክ ክፍያዎች በመቆሚያው መግለጫ ላይ ይታያሉ፤ የአሽከርካሪው ኮሚሽን እንደተለመደው ተግባራዊ ይሆናል።';
+      'የመቆሚያ ገቢና የመድረክ ክፍያዎች በመቆሚያው መግለጫ ላይ ይታያሉ፤ የሹፌሩ ኮሚሽን እንደተለመደው ተግባራዊ ይሆናል።';
 
   @override
   String get dispCreditLimit => 'የብድር ገደብ';
 
   @override
   String get dispCreditLimitHelp =>
-      'በቆጣሪው በተከፈሉ ትዕዛዞች የመቆሚያው GET.credit ከዜሮ በታች ምን ያህል መውረድ እንደሚችል። ካለፈ፣ መቆሚያው እስኪሞላ ድረስ ኮንሶሉ በጥሬ ገንዘብ ለአሽከርካሪ የሚከፈሉ ትዕዛዞችን ብቻ ይልካል።';
+      'በቆጣሪው በተከፈሉ ትዕዛዞች የመቆሚያው GET.credit ከዜሮ በታች ምን ያህል መውረድ እንደሚችል። ካለፈ፣ መቆሚያው እስኪሞላ ድረስ ኮንሶሉ በጥሬ ገንዘብ ለሹፌር የሚከፈሉ ትዕዛዞችን ብቻ ይልካል።';
 
   @override
   String get dispLimit => 'ገደብ';
@@ -8297,7 +8295,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'ድርጅትዎ ሰዎቹ ለሚያስይዟቸው ጉዞዎች ይከፍላል፦ የከተማ ጉዞዎች፣ የቀጠሮ ጉዞዎች፣ Freight እና Courier። እንደተለመደው ያስይዙና \"Business: (ድርጅትዎ)\"ን እንደ ክፍያ ይምረጡ።';
+      'ድርጅትዎ ሰዎቹ ለሚያስይዟቸው ጉዞዎች ይከፍላል፦ የከተማ ጉዞዎች፣ የታቀዱ ጉዞዎች፣ ጭነት እና ኩሪየር። እንደተለመደው ያስይዙና \"Business: (ድርጅትዎ)\"ን እንደ ክፍያ ይምረጡ።';
 
   @override
   String bizInvitedAs(String role) {
@@ -8469,7 +8467,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get bizCap => 'ጣሪያ';
 
   @override
-  String get bizRuleFreight => 'አስያዦች Freight እና Courier ማስያዝ ይችላሉ';
+  String get bizRuleFreight => 'አስያዦች ጭነት እና ኩሪየር ማስያዝ ይችላሉ';
 
   @override
   String get bizSaveRules => 'ደንቦችን አስቀምጥ';
@@ -8491,7 +8489,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get myQrThisDriver => 'ይህ አሽከርካሪ';
+  String get myQrThisDriver => 'ይህ ሹፌር';
 
   @override
   String myQrBookingDirectly(String driver) {
@@ -8499,10 +8497,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get myQrOnlyThisDriver => 'ጥያቄዎን የሚያገኘው ይህ አሽከርካሪ ብቻ ነው';
+  String get myQrOnlyThisDriver => 'ጥያቄዎን የሚያገኘው ይህ ሹፌር ብቻ ነው';
 
   @override
-  String get myQrBookAnyDriver => 'በምትኩ ማንኛውንም አሽከርካሪ ያስይዙ';
+  String get myQrBookAnyDriver => 'በምትኩ ማንኛውንም ሹፌር ያስይዙ';
 
   @override
   String get myQrUnavailable => 'My QR እስካሁን አይገኝም። እባክዎ ቆይተው ይመልከቱ።';
@@ -8753,7 +8751,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get myQrThisDriverCap => 'ይህ አሽከርካሪ';
+  String get myQrThisDriverCap => 'ይህ ሹፌር';
 
   @override
   String myQrOwnKind(String kind) {
@@ -8776,16 +8774,16 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get myQrBookDirectly => 'ይህን አሽከርካሪ በቀጥታ ያስይዙ';
+  String get myQrBookDirectly => 'ይህን ሹፌር በቀጥታ ያስይዙ';
 
   @override
-  String get myQrAddToMyRideDriver => 'ይህን አሽከርካሪ ወደ My Ride ጨምር';
+  String get myQrAddToMyRideDriver => 'ይህን ሹፌር ወደ My Ride ጨምር';
 
   @override
-  String get myQrGetrideDriver => 'የGET.ride አሽከርካሪ';
+  String get myQrGetrideDriver => 'የGET.ride ሹፌር';
 
   @override
-  String get myQrBookThisDriver => 'ይህን አሽከርካሪ ያስይዙ';
+  String get myQrBookThisDriver => 'ይህን ሹፌር ያስይዙ';
 
   @override
   String myQrAddedToMyRide(String name) {
@@ -9079,7 +9077,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewCall => 'ጥሪ';
 
   @override
-  String get reviewRoleDriver => 'አሽከርካሪ';
+  String get reviewRoleDriver => 'ሹፌር';
 
   @override
   String get reviewRolePassenger => 'ተሳፋሪ';
@@ -9163,7 +9161,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewAlertContacts => 'የአደጋ ጊዜ እውቂያዎቼን አሳውቅ';
 
   @override
-  String get reviewAlertContactsSub => 'አካባቢዎን፣ አሽከርካሪውንና መኪናውን የያዘ SMS';
+  String get reviewAlertContactsSub => 'አካባቢዎን፣ ሹፌሩንና መኪናውን የያዘ SMS';
 
   @override
   String get reviewRealCalls999 => 'በእውነተኛ አደጋ ጊዜ ይህ ከስልክዎ ወደ 999 ይደውላል።';
@@ -9224,7 +9222,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewAsPassenger => 'እንደ ተሳፋሪ';
 
   @override
-  String get reviewAsDriver => 'እንደ አሽከርካሪ';
+  String get reviewAsDriver => 'እንደ ሹፌር';
 
   @override
   String get reviewTopUp => 'GET.wallet ሙላ';
@@ -9274,7 +9272,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String reviewDriverRated(String driver, String stars) {
-    return 'አሽከርካሪ፦ $driver · ከ5 $stars ደረጃ ተሰጥቷል';
+    return 'ሹፌር፦ $driver · ከ5 $stars ደረጃ ተሰጥቷል';
   }
 
   @override
@@ -9290,20 +9288,20 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get reviewDemoIntro =>
-      'ይህ የመደብር ግምገማ ማሳያ መለያ ነው። ሁሉም ነገር ለእውነተኛ ተጠቃሚ እንደሚሠራው ይሠራል፣ በተመሰሉ ተሳፋሪዎች፣ አሽከርካሪዎች፣ ጉዞዎችና ገንዘብ ላይ፦ ምንም ነገር እውነተኛ ሰዎችን ወይም እውነተኛ ክፍያዎችን አይደርስም። በማንኛውም ጊዜ ከምናሌው፣ በ«እንዴት ይሠራል» ስር መቀየር ይችላሉ።';
+      'ይህ የመደብር ግምገማ ማሳያ መለያ ነው። ሁሉም ነገር ለእውነተኛ ተጠቃሚ እንደሚሠራው ይሠራል፣ በተመሰሉ ተሳፋሪዎች፣ ሹፌሮች፣ ጉዞዎችና ገንዘብ ላይ፦ ምንም ነገር እውነተኛ ሰዎችን ወይም እውነተኛ ክፍያዎችን አይደርስም። በማንኛውም ጊዜ ከምናሌው፣ በ«እንዴት ይሠራል» ስር መቀየር ይችላሉ።';
 
   @override
   String get reviewUsePassenger => 'እንደ ተሳፋሪ ተጠቀም';
 
   @override
-  String get reviewUseDriver => 'እንደ አሽከርካሪ ተጠቀም';
+  String get reviewUseDriver => 'እንደ ሹፌር ተጠቀም';
 
   @override
   String get reviewShowAroundQ => 'ላስጎብኝዎት?';
 
   @override
   String get reviewTourDriverHelp =>
-      'ጥቂት አጫጭር የደረጃ ካርዶች ሲጠቀሙበት የአሽከርካሪው ወገን እንዴት እንደሚሠራ ያሳያሉ። በማንኛውም ጊዜ ይዝለሏቸው፤ ከምናሌው፣ በ«እንዴት ይሠራል» ስር እንደገና ያስጀምሯቸው።';
+      'ጥቂት አጫጭር የደረጃ ካርዶች ሲጠቀሙበት የሹፌሩ ወገን እንዴት እንደሚሠራ ያሳያሉ። በማንኛውም ጊዜ ይዝለሏቸው፤ ከምናሌው፣ በ«እንዴት ይሠራል» ስር እንደገና ያስጀምሯቸው።';
 
   @override
   String get reviewTourPassengerHelp =>
@@ -9328,10 +9326,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get reviewPassengerTour => 'የተሳፋሪ ጉብኝት';
 
   @override
-  String get reviewDriverTour => 'የአሽከርካሪ ጉብኝት';
+  String get reviewDriverTour => 'የሹፌር ጉብኝት';
 
   @override
-  String get reviewSwitchMode => 'ተሳፋሪ / አሽከርካሪ ቀይር';
+  String get reviewSwitchMode => 'ተሳፋሪ / ሹፌር ቀይር';
 
   @override
   String get reviewPermissions => 'መተግበሪያው ከስልክዎ የሚጠይቀው';
@@ -9375,7 +9373,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String dispCashStillWorks(String topUp) {
-    return '$topUp። በጥሬ ገንዘብ ለአሽከርካሪ መክፈል አሁንም ይሠራል።';
+    return '$topUp። በጥሬ ገንዘብ ለሹፌር መክፈል አሁንም ይሠራል።';
   }
 
   @override
@@ -10645,7 +10643,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvHomeFilterRequests => 'ጥያቄዎችን አጣራ';
 
   @override
-  String get drvHomeMinimumFare => 'ዝቅተኛ ታሪፍ';
+  String get drvHomeMinimumFare => 'ዝቅተኛ ዋጋ';
 
   @override
   String drvHomeAdminAllowsUpTo(String amount) {
@@ -10712,7 +10710,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvHomeRiderRaisedFare =>
-      'ተሳፋሪው ታሪፉን ጨምሯል። መቀበል ወይም እንደገና ዋጋ ማቅረብ ይችላሉ።';
+      'ተሳፋሪው ዋጋውን ጨምሯል። መቀበል ወይም እንደገና ዋጋ ማቅረብ ይችላሉ።';
 
   @override
   String get drvHomeRiderDeclinedOffer => 'ተሳፋሪው ያቀረቡትን ዋጋ አልተቀበለም።';
@@ -10722,7 +10720,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvHomeRiderRaisedFareTo(String fare) {
-    return 'ተሳፋሪው ታሪፉን ወደ $fare ጨምሯል። መቀበል ወይም እንደገና ዋጋ ማቅረብ ይችላሉ።';
+    return 'ተሳፋሪው ዋጋውን ወደ $fare ጨምሯል። መቀበል ወይም እንደገና ዋጋ ማቅረብ ይችላሉ።';
   }
 
   @override
@@ -10732,7 +10730,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvHomeOfferSent => 'ዋጋው ቀርቧል';
 
   @override
-  String get drvHomeOfferClosed => 'ቅናሹ ተዘግቷል';
+  String get drvHomeOfferClosed => 'አቅርቦቱ ተዘግቷል';
 
   @override
   String drvHomeYouAcceptedWaiting(String fare) {
@@ -10755,13 +10753,13 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvHomeWithdrawOffer => 'ቅናሹን አንሳ';
+  String get drvHomeWithdrawOffer => 'አቅርቦቱን አንሳ';
 
   @override
   String get drvHomeOk => 'እሺ';
 
   @override
-  String get drvHomeOfferYourFare => 'ታሪፍዎን ያቅርቡ';
+  String get drvHomeOfferYourFare => 'ዋጋዎን ያቅርቡ';
 
   @override
   String drvHomeDemoAskedNothingSent(String name, String fare) {
@@ -10795,7 +10793,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAFare => 'ታሪፍ አቅርብ';
+  String get drvHomeOfferAFare => 'ዋጋ አቅርብ';
 
   @override
   String get drvHomeDecline => 'አትቀበል';
@@ -10931,7 +10929,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvHomePassengerRaisedFare(String from, String to) {
-    return 'ተሳፋሪው ታሪፉን ከ$from ወደ $to ጨምሯል።';
+    return 'ተሳፋሪው ዋጋውን ከ$from ወደ $to ጨምሯል።';
   }
 
   @override
@@ -10981,7 +10979,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvHomeOfferAnotherFare => 'ሌላ ታሪፍ አቅርብ';
+  String get drvHomeOfferAnotherFare => 'ሌላ ዋጋ አቅርብ';
 
   @override
   String get drvHomeSkip => 'ዝለል';
@@ -11254,7 +11252,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvHomeRide => 'ጉዞ';
 
   @override
-  String get drvHomePlusMemberFullFare => 'የGET.Plus አባል: ሙሉ ታሪፉ ይከፈልዎታል';
+  String get drvHomePlusMemberFullFare => 'የGET.Plus አባል: ሙሉ ዋጋው ይከፈልዎታል';
 
   @override
   String drvHomeDistanceAway(String distance) {
@@ -11285,7 +11283,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvHomeOfferPrice => 'ዋጋ አቅርብ';
 
   @override
-  String get drvHomeFareRaised => 'ታሪፉ ጨምሯል';
+  String get drvHomeFareRaised => 'ዋጋው ጨምሯል';
 
   @override
   String get drvHomeNewRequest => 'አዲስ ጥያቄ';
@@ -11512,7 +11510,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripAccept => 'ተቀበል';
 
   @override
-  String get drvTripOfferFare => 'ታሪፍ አቅርብ';
+  String get drvTripOfferFare => 'ዋጋ አቅርብ';
 
   @override
   String get drvTripExtrasDialogTitle => 'ተሳፋሪው ያከላቸው ተጨማሪዎች';
@@ -11535,7 +11533,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvTripCodSettledBody(String amount, String fee) {
-    return '$amount ከGET.wallet ዎ ወደ ላኪው ተላልፏል፣ የ$fee COD ክፍያ ተቀንሶ። ጥሬ ገንዘቡን ያቆዩ፤ ከቦርሳዎ የወጣውን ይተካል።';
+    return '$amount ከGET.wallet ዎ ወደ ላኪው ተላልፏል፣ የ$fee COD ክፍያ ተቀንሶ። ጥሬ ገንዘቡን ያቆዩ፤ ከዋሌትዎ የወጣውን ይተካል።';
   }
 
   @override
@@ -11553,7 +11551,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvTripWaitAdded(String amount) {
-    return 'በመውረጃው ላይ የነበረው ቆይታ ታሪፉ ላይ $amount ጨምሯል።';
+    return 'በመውረጃው ላይ የነበረው ቆይታ ዋጋው ላይ $amount ጨምሯል።';
   }
 
   @override
@@ -11595,10 +11593,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvTripCoverPhotos =>
-      'በመሳፈሪያና በርክክብ ጊዜ ፎቶ ያንሱ፤ ለማንኛውም የካሳ ጥያቄ ከጉዞው ጋር ይቀመጣሉ።';
+      'በመቀበያና በርክክብ ጊዜ ፎቶ ያንሱ፤ ለማንኛውም የካሳ ጥያቄ ከጉዞው ጋር ይቀመጣሉ።';
 
   @override
-  String get drvTripPickupPhoto => 'የመሳፈሪያ ፎቶ';
+  String get drvTripPickupPhoto => 'የመቀበያ ፎቶ';
 
   @override
   String get drvTripHandoverPhoto => 'የርክክብ ፎቶ';
@@ -11675,7 +11673,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvTripHandoverExplain =>
-      'ተሳፋሪው መጀመሪያ ያጸድቃል። ጉዞውን የሚረከበው አጋር መኪናው ባለበት ያገኝዎታል፣ ታሪፉን ይቀበላል፣ ኮሚሽኑን ይከፍላል፣ ጉዞው ሲያበቃም ከተጣራ ገቢው ድርሻ እንደ GET credit ያስተላልፍልዎታል።';
+      'ተሳፋሪው መጀመሪያ ያጸድቃል። ጉዞውን የሚረከበው አጋር መኪናው ባለበት ያገኝዎታል፣ ዋጋውን ይቀበላል፣ ኮሚሽኑን ይከፍላል፣ ጉዞው ሲያበቃም ከተጣራ ገቢው ድርሻ እንደ GET credit ያስተላልፍልዎታል።';
 
   @override
   String get drvTripReasonOptional => 'ምክንያት (አማራጭ)';
@@ -11716,12 +11714,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvTripMeetShareSome(String name) {
-    return 'ታሪፉን ይቀበላሉ፣ ኮሚሽኑንም ይከፍላሉ። ጉዞው ሲያበቃ ከተጣራው ድርሻ ለ$name እንደ GET credit ይሄዳል።';
+    return 'ዋጋውን ይቀበላሉ፣ ኮሚሽኑንም ይከፍላሉ። ጉዞው ሲያበቃ ከተጣራው ድርሻ ለ$name እንደ GET credit ይሄዳል።';
   }
 
   @override
   String drvTripMeetSharePct(String percent, String name) {
-    return 'ታሪፉን ይቀበላሉ፣ ኮሚሽኑንም ይከፍላሉ። ጉዞው ሲያበቃ ከተጣራው $percent% ለ$name እንደ GET credit ይሄዳል።';
+    return 'ዋጋውን ይቀበላሉ፣ ኮሚሽኑንም ይከፍላሉ። ጉዞው ሲያበቃ ከተጣራው $percent% ለ$name እንደ GET credit ይሄዳል።';
   }
 
   @override
@@ -11783,7 +11781,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripSelectTariff => 'ታሪፍ ምረጥ';
 
   @override
-  String get drvTripTariffHint => 'ለዚህ መሳፈሪያ የታሪፍ አወቃቀሩን ይምረጡ።';
+  String get drvTripTariffHint => 'ለዚህ መሳፈሪያ የዋጋ አወቃቀሩን ይምረጡ።';
 
   @override
   String get drvTripServices => 'አገልግሎቶች';
@@ -11815,7 +11813,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripStartDriving => 'ማሽከርከር ጀምር';
 
   @override
-  String get drvTripEstimatedFare => 'የሚገመት ታሪፍ';
+  String get drvTripEstimatedFare => 'የሚገመት ዋጋ';
 
   @override
   String get drvTripReadyToRoll => 'ለመነሳት ዝግጁ';
@@ -11831,7 +11829,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvTripDriveSafely =>
-      'በጥንቃቄ ያሽከርክሩ። ታሪፉ ግምት ነው፤ ሜትሩ ትክክለኛውን መንገድና ትራፊክ ያስከፍላል።';
+      'በጥንቃቄ ያሽከርክሩ። ዋጋው ግምት ነው፤ ሜትሩ ትክክለኛውን መንገድና ትራፊክ ያስከፍላል።';
 
   @override
   String get drvTripStart => 'ጀምር';
@@ -12019,16 +12017,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripRideCancelled => 'ጉዞው ተሰርዟል';
 
   @override
-  String get drvTripPhotoParcelPickup => 'መጀመሪያ በመሳፈሪያው የጥቅሉን ፎቶ ያንሱ።';
+  String get drvTripPhotoParcelPickup => 'መጀመሪያ በመቀበያው የጥቅሉን ፎቶ ያንሱ።';
 
   @override
-  String get drvTripPhotoCargoPickup => 'መጀመሪያ በመሳፈሪያው የጭነቱን ፎቶ ያንሱ።';
+  String get drvTripPhotoCargoPickup => 'መጀመሪያ በመቀበያው የጭነቱን ፎቶ ያንሱ።';
 
   @override
-  String get drvTripPhotoParcelDrop => 'መጀመሪያ በመውረጃው የጥቅሉን ፎቶ ያንሱ።';
+  String get drvTripPhotoParcelDrop => 'መጀመሪያ በማውረጃው የጥቅሉን ፎቶ ያንሱ።';
 
   @override
-  String get drvTripPhotoCargoDrop => 'መጀመሪያ በመውረጃው የጭነቱን ፎቶ ያንሱ።';
+  String get drvTripPhotoCargoDrop => 'መጀመሪያ በማውረጃው የጭነቱን ፎቶ ያንሱ።';
 
   @override
   String drvTripCheckChild(String name) {
@@ -12062,12 +12060,12 @@ class AppLocalizationsAm extends AppLocalizations {
     String fare,
     String agreed,
   ) {
-    return 'ታሪፉ ከተያዘው $planned ኪ.ሜ ውስጥ ለተነዳው $driven ኪ.ሜ እንደገና ይሰላል: በ$agreed ፋንታ $fare።';
+    return 'ዋጋው ከተያዘው $planned ኪ.ሜ ውስጥ ለተነዳው $driven ኪ.ሜ እንደገና ይሰላል: በ$agreed ፋንታ $fare።';
   }
 
   @override
   String drvTripEarlyNoDistance(String fare) {
-    return 'የተነዳው ርቀት ሊለካ አይችልም፣ ስለዚህ የተያዘው $fare ታሪፍ ይጸናል።';
+    return 'የተነዳው ርቀት ሊለካ አይችልም፣ ስለዚህ የተያዘው $fare ዋጋ ይጸናል።';
   }
 
   @override
@@ -12191,7 +12189,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvTripAddCharges =>
-      'ተሳፋሪው ከታሪፉ በተጨማሪ ያለበትን የመንገድ ክፍያ ወይም ሌሎች ክፍያዎች ያክሉ።';
+      'ተሳፋሪው ከዋጋው በተጨማሪ ያለበትን የመንገድ ክፍያ ወይም ሌሎች ክፍያዎች ያክሉ።';
 
   @override
   String get drvTripTolls => 'የመንገድ ክፍያዎች';
@@ -12214,7 +12212,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvTripComplete => 'አጠናቅ';
 
   @override
-  String get drvTripTripFare => 'የጉዞ ታሪፍ';
+  String get drvTripTripFare => 'የጉዞ ዋጋ';
 
   @override
   String drvTripOtherChargesNote(String note) {
@@ -12835,7 +12833,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvVehViewPermit => 'የተሰቀለውን ፈቃድ ይመልከቱ';
 
   @override
-  String get drvVehMeterDigital => 'ዲጂታል ሜትር';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => 'የመታወቂያ ቁጥር አይዛመድም';
@@ -13219,7 +13217,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvCitySeatDeclineBody(String rider) {
-    return 'ለ$rider ይነገረዋል፣ የተያዘ ማንኛውም ታሪፍም ይመለስለታል።';
+    return 'ለ$rider ይነገረዋል፣ የተያዘ ማንኛውም ዋጋም ይመለስለታል።';
   }
 
   @override
@@ -13230,7 +13228,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get drvCitySeatTripFinished =>
-      'ጉዞው አብቅቷል። በመተግበሪያ የተከፈሉ ታሪፎች ኮሚሽን ተቀንሶ ይከፈሉዎታል።';
+      'ጉዞው አብቅቷል። በመተግበሪያ የተከፈሉ ዋጋዎች ኮሚሽን ተቀንሶ ይከፈሉዎታል።';
 
   @override
   String get drvCityCancelTitle => 'ይህን ጉዞ ይሰርዙ?';
@@ -13347,7 +13345,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvCityFixedFareLine(String amount) {
-    return 'በዚህ መንገድ ላይ ቋሚ ታሪፍ $amount።';
+    return 'በዚህ መንገድ ላይ ቋሚ ዋጋ $amount።';
   }
 
   @override
@@ -13356,7 +13354,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvCityRidersFare => 'የተሳፋሪው ታሪፍ';
+  String get drvCityRidersFare => 'የተሳፋሪው ዋጋ';
 
   @override
   String get drvCityUploadPermit => 'ፈቃድ ስቀል';
@@ -13375,10 +13373,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvCityWithdrawOffer => 'ቅናሹን አንሳ';
+  String get drvCityWithdrawOffer => 'አቅርቦቱን አንሳ';
 
   @override
-  String get drvCityChangeOffer => 'ቅናሹን ቀይር';
+  String get drvCityChangeOffer => 'አቅርቦቱን ቀይር';
 
   @override
   String get drvCityMakeOffer => 'ዋጋ አቅርብ';
@@ -13389,7 +13387,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvCityYourOffer => 'የእርስዎ ቅናሽ';
+  String get drvCityYourOffer => 'የእርስዎ አቅርቦት';
 
   @override
   String drvCityLowerBy(String amount) {
@@ -13402,7 +13400,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get drvCityFixedFareRoute => 'ይህ መንገድ ቋሚ ታሪፍ አለው።';
+  String get drvCityFixedFareRoute => 'ይህ መንገድ ቋሚ ዋጋ አለው።';
 
   @override
   String drvCityDiffOnRiders(String diff, String fare) {
@@ -13420,7 +13418,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvCitySendOffer(String amount) {
-    return 'ቅናሽ ላክ $amount';
+    return 'አቅርቦት ላክ $amount';
   }
 
   @override
@@ -13473,7 +13471,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String drvCityGiveUpFee(String amount) {
-    return 'አሁን ስለተውት ከGET ቦርሳዎ $amount ይከፍላሉ።';
+    return 'አሁን ስለተውት ከGET walletዎ $amount ይከፍላሉ።';
   }
 
   @override
@@ -13556,16 +13554,16 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvCityRiderRated => 'ተሳፋሪው ደረጃ ሰጥቶዎታል';
 
   @override
-  String get drvCityTitle => 'ከከተማ ወደ ከተማ';
+  String get drvCityTitle => 'City to City';
 
   @override
-  String get drvCityBlockedTitle => 'ገና የከተማ ወደ ከተማ ጉዞዎችን መውሰድ አይችሉም';
+  String get drvCityBlockedTitle => 'ገና የCity to City ጉዞዎችን መውሰድ አይችሉም';
 
   @override
   String get drvCitySkipNoPenalty => 'ማንኛውንም ጥያቄ ይዝለሉ: ቅጣት የለም';
 
   @override
-  String get drvCityNoRequestsTitle => 'አሁን የከተማ ወደ ከተማ ጥያቄዎች የሉም';
+  String get drvCityNoRequestsTitle => 'አሁን የCity to City ጥያቄዎች የሉም';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -13600,7 +13598,7 @@ class AppLocalizationsAm extends AppLocalizations {
       'አብዛኞቹ መንገዶች ጥቂት ዓመታት የማሽከርከር ልምድ ይፈልጋሉ። ፈቃድዎ መጀመሪያ የተሰጠበትን ያክሉ።';
 
   @override
-  String get drvCityNoTripsTitle => 'እስካሁን የከተማ ወደ ከተማ ጉዞዎች የሉም';
+  String get drvCityNoTripsTitle => 'እስካሁን የCity to City ጉዞዎች የሉም';
 
   @override
   String get drvCityNoTripsBody =>
@@ -13730,7 +13728,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvMoneyMeterTrips => 'ከእነሱ በሜትር / TEKSI';
 
   @override
-  String get drvMoneyFares => 'ታሪፎች';
+  String get drvMoneyFares => 'ዋጋዎች';
 
   @override
   String get drvMoneySurcharges => 'ተጨማሪ ክፍያዎች';
@@ -13902,7 +13900,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get drvMoneyBank => 'ባንክ';
 
   @override
-  String get drvMoneyEwallet => 'ኢ-ቦርሳ';
+  String get drvMoneyEwallet => 'ኢ-ዋሌት';
 
   @override
   String get drvMoneyAccountNumber => 'የመለያ ቁጥር';
@@ -14420,7 +14418,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String homeAutoAcceptOffer(String amount) {
-    return 'የ$amount ቅናሽን በራስ-ሰር ተቀበል';
+    return 'የ$amount አቅርቦትን በራስ-ሰር ተቀበል';
   }
 
   @override
@@ -14936,7 +14934,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'የቤተሰብ አስተናጋጅ';
+  String get confirmFamilyHost => 'የFamily አስተናጋጅ';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15166,7 +15164,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get trackYouRaisedFare => 'ዋጋውን ከፍ አድርገዋል';
 
   @override
-  String get trackOfferChanged => 'ከመቀበልዎ በፊት ያ ቅናሽ ተቀይሯል።';
+  String get trackOfferChanged => 'ከመቀበልዎ በፊት ያ አቅርቦት ተቀይሯል።';
 
   @override
   String get trackRequestCancelled => 'ጥያቄው ተሰርዟል';
@@ -15181,7 +15179,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String trackAutoAccept(String amount) {
-    return 'የ$amount ቅናሽን በራስ-ሰር ተቀበል';
+    return 'የ$amount አቅርቦትን በራስ-ሰር ተቀበል';
   }
 
   @override
@@ -15345,18 +15343,18 @@ class AppLocalizationsAm extends AppLocalizations {
   String get trackAllDriversVerified => 'ሁሉም ሹፌሮች የተረጋገጡ ናቸው';
 
   @override
-  String get trackOneOffer => '1 ቅናሽ — ሹፌር ይምረጡ';
+  String get trackOneOffer => '1 አቅርቦት — ሹፌር ይምረጡ';
 
   @override
   String trackNOffers(String n) {
-    return '$n ቅናሾች — ሹፌር ይምረጡ';
+    return '$n አቅርቦቶች — ሹፌር ይምረጡ';
   }
 
   @override
   String get trackAcceptOneThatSuits => 'የሚስማማዎትን ይቀበሉ';
 
   @override
-  String get trackNoOffersYet => 'እስካሁን ቅናሽ የለም';
+  String get trackNoOffersYet => 'እስካሁን አቅርቦት የለም';
 
   @override
   String get trackRaiseAndSearch => 'ዋጋዎን ከፍ አድርገው እንደገና ይፈልጉ';
@@ -15477,10 +15475,10 @@ class AppLocalizationsAm extends AppLocalizations {
       'እዚህ መወያየት የሚችሉት የዚህ ጉዞ ተሳፋሪና ሹፌር ብቻ ናቸው።';
 
   @override
-  String get tripChatYourDriverC2c => 'ሹፌርዎ · ከከተማ ወደ ከተማ';
+  String get tripChatYourDriverC2c => 'ሹፌርዎ · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'ተሳፋሪዎ · ከከተማ ወደ ከተማ';
+  String get tripChatYourPassengerC2c => 'ተሳፋሪዎ · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16194,7 +16192,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get placesChat => 'ውይይት';
 
   @override
-  String get placesCourier => 'መልዕክተኛ';
+  String get placesCourier => 'ኩሪየር';
 
   @override
   String get placesDriver => 'ሹፌር';
@@ -16298,7 +16296,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'ከከተማ ወደ ከተማ: $amount ዕዳ አለብዎት';
+    return 'City to City: $amount ዕዳ አለብዎት';
   }
 
   @override
@@ -18344,7 +18342,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierAddonMoreFloors => 'ተጨማሪ ፎቆች';
 
   @override
-  String get courierAddonStairsDrop => 'በማድረሻው ደረጃዎች';
+  String get courierAddonStairsDrop => 'በማውረጃው ደረጃዎች';
 
   @override
   String get courierAddonFloorsNoLift => 'ሊፍት የሌላቸው ፎቆች';
@@ -18366,7 +18364,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get courierAddonParcelCover => 'የእሽግ ሽፋን';
+  String get courierAddonParcelCover => 'የጥቅል ሽፋን';
 
   @override
   String get courierAddonDeclaredValue => 'የተገለጸ ዋጋ';
@@ -18393,7 +18391,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String courierClaimStatus(String amount, String status) {
-    return 'የእሽግ ሽፋን ጥያቄ ለ$amount፦ $status';
+    return 'የጥቅል ሽፋን ጥያቄ ለ$amount፦ $status';
   }
 
   @override
@@ -18402,14 +18400,14 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get courierClaimReport => 'በእሽጉ ላይ ያለ ችግር ሪፖርት ያድርጉ';
+  String get courierClaimReport => 'በጥቅሉ ላይ ያለ ችግር ሪፖርት ያድርጉ';
 
   @override
   String get courierClaimSent => 'ጥያቄው ተልኳል። ውሳኔውን እናሳውቅዎታለን።';
 
   @override
   String courierClaimCoveredUpTo(String amount) {
-    return 'እሽግዎ እስከ $amount ድረስ ሽፋን ነበረው። በመቀበያና በርክክብ ጊዜ የተነሱት ፎቶዎች ከጉዞው ጋር ተቀምጠዋል።';
+    return 'ጥቅልዎ እስከ $amount ድረስ ሽፋን ነበረው። በመቀበያና በርክክብ ጊዜ የተነሱት ፎቶዎች ከጉዞው ጋር ተቀምጠዋል።';
   }
 
   @override
@@ -18436,11 +18434,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierWhereToDeliver => 'የት ይድረስ';
 
   @override
-  String get courierRecipientCallNote => 'መልእክተኛው በማድረሻው ላይ ወደዚህ ቁጥር ይደውላል።';
+  String get courierRecipientCallNote => 'መልእክተኛው በማውረጃው ላይ ወደዚህ ቁጥር ይደውላል።';
 
   @override
   String get courierRecipientSendNote =>
-      'መልእክተኛው እሽጉን ሲወስድ የመከታተያ ሊንኩንና የማረጋገጫ ኮዱን እንልክላቸዋለን።';
+      'መልእክተኛው ጥቅሉን ሲወስድ የመከታተያ ሊንኩንና የማረጋገጫ ኮዱን እንልክላቸዋለን።';
 
   @override
   String get courierOfferYourPrice => 'ዋጋዎን ያቅርቡ';
@@ -18471,10 +18469,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierMyDeliveries => 'የእኔ ማድረሻዎች';
 
   @override
-  String get courierTitle => 'መልእክተኛ';
+  String get courierTitle => 'ኩሪየር';
 
   @override
-  String get courierTabSend => 'እሽግ ይላኩ';
+  String get courierTabSend => 'ጥቅል ይላኩ';
 
   @override
   String get courierAddressDetails => 'የአድራሻ ዝርዝር (ፎቅ፣ ክፍል)';
@@ -18486,7 +18484,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierPickup => 'መቀበያ';
 
   @override
-  String get courierDropOff => 'ማድረሻ';
+  String get courierDropOff => 'ማውረጃ';
 
   @override
   String get courierRecipient => 'ተቀባይ';
@@ -18508,7 +18506,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String courierNoVehicle(String size) {
-    return 'የ$size መጠን እሽግ የሚወስድ ተሽከርካሪ እስካሁን የለም።';
+    return 'የ$size መጠን ጥቅል የሚወስድ ተሽከርካሪ እስካሁን የለም።';
   }
 
   @override
@@ -18522,7 +18520,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get courierAddons => 'ተጨማሪዎች';
 
   @override
-  String get courierProhibitedAck => 'እሽጌ ከተከለከሉ ዕቃዎች አንዱንም አልያዘም';
+  String get courierProhibitedAck => 'ጥቅሌ ከተከለከሉ ዕቃዎች አንዱንም አልያዘም';
 
   @override
   String get courierSeeProhibited => 'የተከለከሉ ዕቃዎችን ይመልከቱ';
@@ -18532,7 +18530,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get courierRecipientPaysNote =>
-      'እሽጉ ሲደርስ ለመልእክተኛው በጥሬ ገንዘብ። አሁን ምንም አይከፍሉም።';
+      'ጥቅሉ ሲደርስ ለመልእክተኛው በጥሬ ገንዘብ። አሁን ምንም አይከፍሉም።';
 
   @override
   String get courierYourPrice => 'የእርስዎ ዋጋ';
@@ -18566,7 +18564,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get freightAtPickup => 'በመቀበያው';
 
   @override
-  String get freightAtDropOff => 'በማድረሻው';
+  String get freightAtDropOff => 'በማውረጃው';
 
   @override
   String get freightSignature => 'ፊርማ';
@@ -18740,13 +18738,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get freightPickupAddress => 'የመቀበያ አድራሻ';
 
   @override
-  String get freightDropAddress => 'የማድረሻ አድራሻ';
+  String get freightDropAddress => 'የማውረጃ አድራሻ';
 
   @override
   String get freightLoadingPoint => 'ጭነት የሚጫንበት ቦታ';
 
   @override
-  String get freightDropPoint => 'ጭነት የሚራገፍበት ቦታ';
+  String get freightDropPoint => 'የጭነት ማውረጃ ቦታ';
 
   @override
   String get freightAddress => 'አድራሻ';
@@ -18822,7 +18820,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get freightNoDeliveries =>
-      'እስካሁን ማድረሻዎች የሉም። እሽግ ይላኩ፣ መልእክተኞችም አቅርቦታቸውን ይልኩልዎታል።';
+      'እስካሁን ማድረሻዎች የሉም። ጥቅል ይላኩ፣ መልእክተኞችም አቅርቦታቸውን ይልኩልዎታል።';
 
   @override
   String get freightNoRequests =>
@@ -18858,7 +18856,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get freightOfferGone => 'ያ አቅርቦት ከአሁን በኋላ የለም።';
 
   @override
-  String get cityToCity => 'ከከተማ ወደ ከተማ';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle => 'ራቅ ብለው ይሄዳሉ? ወደ ሌላ ከተማ ሙሉ መኪና ይያዙ፣ ከበር እስከ በር።';
@@ -18877,7 +18875,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cityYourTrips => 'ጉዞዎችዎ';
 
   @override
-  String get cityNoTrips => 'እስካሁን የከተማ ወደ ከተማ ጉዞዎች የሉም። ከላይ አንዱን ያቅዱ።';
+  String get cityNoTrips => 'እስካሁን የCity to City ጉዞዎች የሉም። ከላይ አንዱን ያቅዱ።';
 
   @override
   String get cityOffersFromDrivers => 'ከሹፌሮች የቀረቡ አቅርቦቶች';
@@ -19260,7 +19258,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'የቤተሰብ አስተናጋጅ';
+  String get cityFamilyHost => 'የFamily አስተናጋጅ';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19274,7 +19272,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cityYourGetWallet => 'GET wallet ዎ';
 
   @override
-  String get citySendAParcel => 'እሽግ ይላኩ';
+  String get citySendAParcel => 'ጥቅል ይላኩ';
 
   @override
   String citySeatsLeftOf(String left, String total) {
@@ -19294,11 +19292,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cityASeat => 'አንድ መቀመጫ';
 
   @override
-  String get cityAParcel => 'አንድ እሽግ';
+  String get cityAParcel => 'አንድ ጥቅል';
 
   @override
   String cityParcelUpTo(String size, String price) {
-    return 'እስከ $size መጠን ያለ እሽግ፣ $price';
+    return 'እስከ $size መጠን ያለ ጥቅል፣ $price';
   }
 
   @override
@@ -19526,7 +19524,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'የተጠቆመ $suggested፦ የዋጋ ሰንጠረዥ $card + ከከተማ ወደ ከተማ $addOn';
+    return 'የተጠቆመ $suggested፦ የዋጋ ሰንጠረዥ $card + City to City $addOn';
   }
 
   @override
@@ -19537,7 +19535,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'ከከተማ ወደ ከተማ ከ$place እስካሁን አይገኝም።';
+    return 'City to City ከ$place እስካሁን አይገኝም።';
   }
 
   @override
@@ -20540,10 +20538,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get familyRemove => 'አስወግድ';
 
   @override
-  String get familyTitle => 'ቤተሰብ';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'ቤተሰብ በአካባቢዎ እስካሁን አይገኝም';
+  String get familyNotAvailable => 'Family በአካባቢዎ እስካሁን አይገኝም';
 
   @override
   String get familyRideAsFamily => 'እንደ ቤተሰብ ይጓዙ';

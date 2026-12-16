@@ -118,7 +118,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigDelRatesLocked(String line) {
-    return '$line. ປະເພດພາດເນີຂອງທ່ານໃຊ້ອັດຕາຂອງ get.ride.';
+    return '$line. ປະເພດຄູ່ຮ່ວມງານຂອງທ່ານໃຊ້ອັດຕາຂອງ get.ride.';
   }
 
   @override
@@ -1238,7 +1238,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigSetSavedBody =>
-      'ບັນທຶກການຕັ້ງຄ່າ myGiG ຂອງທ່ານແລ້ວ ແລະ ຈະໃຊ້ຕັ້ງແຕ່ຖ້ຽວ myGiG ຄັ້ງຕໍ່ໄປ.';
+      'ບັນທຶກການຕັ້ງຄ່າ myGiG ຂອງທ່ານແລ້ວ ແລະ ຈະໃຊ້ຕັ້ງແຕ່ການເດີນທາງ myGiG ຄັ້ງຕໍ່ໄປ.';
 
   @override
   String get gigSetTitle => 'ການຕັ້ງຄ່າ myGiG';
@@ -1248,7 +1248,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigSetIntro =>
-      'ລາຄາ ແລະ ການສະແດງຜົນຂອງທ່ານເອງສຳລັບຖ້ຽວ myGiG. ໃຊ້ກັບທຸກຖ້ຽວ myGiG ທີ່ທ່ານຮັບ, ແລະ ຜູ້ໂດຍສານຈະເຫັນກ່ອນຕົກລົງ.';
+      'ລາຄາ ແລະ ການສະແດງຜົນຂອງທ່ານເອງສຳລັບການເດີນທາງ myGiG. ໃຊ້ກັບທຸກການເດີນທາງ myGiG ທີ່ທ່ານຮັບ, ແລະ ຜູ້ໂດຍສານຈະເຫັນກ່ອນຕົກລົງ.';
 
   @override
   String gigSetPlan(String plan) {
@@ -1349,7 +1349,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigSetFareFixed(String fare) {
-    return 'ປະເພດພາດເນີຂອງທ່ານໃຊ້ຄ່າໂດຍສານທີ່ get.ride ກຳນົດ: $fare.';
+    return 'ປະເພດຄູ່ຮ່ວມງານຂອງທ່ານໃຊ້ຄ່າໂດຍສານທີ່ get.ride ກຳນົດ: $fare.';
   }
 
   @override
@@ -1391,7 +1391,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigSetApproachMax(String amount) {
-    return 'ສູງສຸດຖ້ຽວລະ $amount (ກຳນົດໂດຍ get.ride). ທ່ານປິດໄດ້ສຳລັບຖ້ຽວໃດກໍໄດ້ກ່ອນສົ່ງ.';
+    return 'ສູງສຸດຖ້ຽວລະ $amount (ກຳນົດໂດຍ get.ride). ທ່ານປິດໄດ້ສຳລັບການເດີນທາງໃດກໍໄດ້ກ່ອນສົ່ງ.';
   }
 
   @override
@@ -1483,7 +1483,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigSetBlockedNone => 'ບໍ່ມີເບີທີ່ບລັອກ.';
 
   @override
-  String get gigSetBlockedSub => 'ບໍ່ຮັບຖ້ຽວ myGiG ຈາກເບີນີ້';
+  String get gigSetBlockedSub => 'ບໍ່ຮັບການເດີນທາງ myGiG ຈາກເບີນີ້';
 
   @override
   String get gigSetUnblock => 'ປົດບລັອກ';
@@ -1508,7 +1508,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigSetRoundUpOff => 'ປິດ: RM16.37 ສະແດງເປັນ RM16.37';
 
   @override
-  String get gigSetExample => 'ຕົວຢ່າງ: ຖ້ຽວ 6.6 ກມ., ປະມານ 16 ນາທີ';
+  String get gigSetExample => 'ຕົວຢ່າງ: ການເດີນທາງ 6.6 ກມ., ປະມານ 16 ນາທີ';
 
   @override
   String get gigSetServiceTax => 'ອາກອນບໍລິການ';
@@ -1611,7 +1611,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigSetDemoBody(String name, String amount) {
-    return '$name ຕົກລົງ $amount ແລ້ວ. ໃນໂໝດຕົວຢ່າງບໍ່ມີການສົ່ງຂໍ້ຄວາມໃດໆ; ຖ້ຽວນີ້ຈະຈຳລອງໃນໂທລະສັບເຄື່ອງນີ້.';
+    return '$name ຕົກລົງ $amount ແລ້ວ. ໃນໂໝດຕົວຢ່າງບໍ່ມີການສົ່ງຂໍ້ຄວາມໃດໆ; ການເດີນທາງນີ້ຈະຈຳລອງໃນໂທລະສັບເຄື່ອງນີ້.';
   }
 
   @override
@@ -1806,7 +1806,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigSetLinkNote =>
-      'ຜູ້ໂດຍສານຈ່າຍໃນໂທລະສັບດ້ວຍບັດ, FPX ຫຼື DuitNow ເມື່ອຈົບຖ້ຽວ. ຖ້າບໍ່ຈ່າຍ, ໃຫ້ເກັບເງິນສົດ.';
+      'ຜູ້ໂດຍສານຈ່າຍໃນໂທລະສັບດ້ວຍບັດ, FPX ຫຼື DuitNow ເມື່ອຈົບການເດີນທາງ. ຖ້າບໍ່ຈ່າຍ, ໃຫ້ເກັບເງິນສົດ.';
 
   @override
   String get gigSetNotOffered => 'ບໍ່ມີໃຫ້ບໍລິການ';
@@ -1816,10 +1816,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigSetNoPhoneNote =>
-      'ຖ້າບໍ່ມີເບີໂທ, ຄ່າໂດຍສານຈະສະແດງໄດ້ໃນໂທລະສັບເຄື່ອງນີ້ເທົ່ານັ້ນ, ແລະ ຈະບໍ່ມີການສົ່ງໃບບິນ ຫຼື ລິ້ງຖ້ຽວ.';
+      'ຖ້າບໍ່ມີເບີໂທ, ຄ່າໂດຍສານຈະສະແດງໄດ້ໃນໂທລະສັບເຄື່ອງນີ້ເທົ່ານັ້ນ, ແລະ ຈະບໍ່ມີການສົ່ງໃບບິນ ຫຼື ລິ້ງການເດີນທາງ.';
 
   @override
-  String get gigSetQuickTrips => 'ຖ້ຽວດ່ວນ';
+  String get gigSetQuickTrips => 'ການເດີນທາງດ່ວນ';
 
   @override
   String get gigSetChecking => 'ກຳລັງກວດສອບເມື່ອໃສ່ເບີຄົບ…';
@@ -1996,7 +1996,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ໃນໃບແຈ້ງໜີ້ລາຍເດືອນຂອງບັນຊີທຸລະກິດຂອງທ່ານ.';
 
   @override
-  String get gigSetTermsMygig => 'ຈ່າຍແບບຖ້ຽວ myGiG.';
+  String get gigSetTermsMygig => 'ຈ່າຍແບບການເດີນທາງ myGiG.';
 
   @override
   String gigSetTermsFreeCancel(String when) {
@@ -2008,7 +2008,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigSetNotOfferedBody =>
-      'ບໍ່ມີບໍລິການ myGiG ສຳລັບປະເພດບໍລິການພາດເນີຂອງທ່ານຢູ່ນີ້.';
+      'ບໍ່ມີບໍລິການ myGiG ສຳລັບປະເພດ Partner Service ຂອງທ່ານຢູ່ນີ້.';
 
   @override
   String get gigSetSheetIntro =>
@@ -2021,10 +2021,11 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigSetSheetQrSub => 'ເຂົາເຈົ້າສະແກນ ແລະ ຈອງທ່ານໃນແອັບຂອງເຂົາເຈົ້າ';
 
   @override
-  String get gigSetSheetEnter => 'ບໍ່ມີ, ຂ້ອຍຈະໃສ່ຂໍ້ມູນຖ້ຽວເອງ';
+  String get gigSetSheetEnter => 'ບໍ່ມີ, ຂ້ອຍຈະໃສ່ຂໍ້ມູນການເດີນທາງເອງ';
 
   @override
-  String get gigSetSheetEnterSub => 'ຕັ້ງຄ່າຖ້ຽວ ແລະ ສົ່ງຄ່າໂດຍສານໃຫ້ເຂົາເຈົ້າ';
+  String get gigSetSheetEnterSub =>
+      'ຕັ້ງຄ່າການເດີນທາງ ແລະ ສົ່ງຄ່າໂດຍສານໃຫ້ເຂົາເຈົ້າ';
 
   @override
   String get gigSetSheetDelivery => 'ສົ່ງເຄື່ອງ';
@@ -2059,7 +2060,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigSetPassPaid(String amount, String until, String time) {
-    return 'ຈ່າຍ $amount ແລ້ວ. ຮັບຖ້ຽວ myGiG ໄດ້ຮອດ $until$time.';
+    return 'ຈ່າຍ $amount ແລ້ວ. ຮັບການເດີນທາງ myGiG ໄດ້ຮອດ $until$time.';
   }
 
   @override
@@ -2072,7 +2073,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigSetPassTitle => 'ບັດຜ່ານ myGiG';
 
   @override
-  String get gigSetPassNeed => 'ທ່ານຕ້ອງມີບັດຜ່ານເພື່ອຮັບຖ້ຽວ myGiG.';
+  String get gigSetPassNeed => 'ທ່ານຕ້ອງມີບັດຜ່ານເພື່ອຮັບການເດີນທາງ myGiG.';
 
   @override
   String gigSetPassFor(String length) {
@@ -2081,7 +2082,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigSetPassBody =>
-      'ຮັບຖ້ຽວ myGiG ໄດ້ບໍ່ຈຳກັດຈົນກວ່າຈະໝົດອາຍຸ. ຂີດຈຳກັດລາຍວັນ ແລະ ກົດອື່ນໆຍັງໃຊ້ຢູ່.';
+      'ຮັບການເດີນທາງ myGiG ໄດ້ບໍ່ຈຳກັດຈົນກວ່າຈະໝົດອາຍຸ. ຂີດຈຳກັດລາຍວັນ ແລະ ກົດອື່ນໆຍັງໃຊ້ຢູ່.';
 
   @override
   String get gigSetPassOwnRate => ' ນີ້ແມ່ນອັດຕາທີ່ get.ride ກຳນົດໃຫ້ທ່ານ.';
@@ -2112,7 +2113,8 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigSetBusiestAreas => 'ເຂດທີ່ຄຶກຄັກທີ່ສຸດ';
 
   @override
-  String get gigSetNoAreas => 'ຍັງມີຖ້ຽວ myGiG ອ້ອມທ່ານບໍ່ພຽງພໍທີ່ຈະສະແດງເຂດ.';
+  String get gigSetNoAreas =>
+      'ຍັງມີການເດີນທາງ myGiG ອ້ອມທ່ານບໍ່ພຽງພໍທີ່ຈະສະແດງເຂດ.';
 
   @override
   String gigSetAreaRideOne(String weeks) {
@@ -2143,16 +2145,16 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigSetBestHours => 'ຊ່ວງເວລາທີ່ດີທີ່ສຸດມື້ນີ້';
 
   @override
-  String get gigSetNoHours => 'ຍັງມີຖ້ຽວ myGiG ຢູ່ນີ້ໃນມື້ນີ້ບໍ່ພຽງພໍ.';
+  String get gigSetNoHours => 'ຍັງມີການເດີນທາງ myGiG ຢູ່ນີ້ໃນມື້ນີ້ບໍ່ພຽງພໍ.';
 
   @override
   String gigSetHotspotsFoot(String weeks) {
-    return 'ຈາກຖ້ຽວ myGiG ອ້ອມທ່ານໃນ $weeks ອາທິດທີ່ຜ່ານມາ. ນັບຈຳນວນເທົ່ານັ້ນ, ບໍ່ມີຂໍ້ມູນຜູ້ໂດຍສານ.';
+    return 'ຈາກການເດີນທາງ myGiG ອ້ອມທ່ານໃນ $weeks ອາທິດທີ່ຜ່ານມາ. ນັບຈຳນວນເທົ່ານັ້ນ, ບໍ່ມີຂໍ້ມູນຜູ້ໂດຍສານ.';
   }
 
   @override
   String gigSetHourBarsLabel(String best) {
-    return 'ຖ້ຽວ myGiG ລາຍຊົ່ວໂມງມື້ນີ້. $best';
+    return 'ການເດີນທາງ myGiG ລາຍຊົ່ວໂມງມື້ນີ້. $best';
   }
 
   @override
@@ -2248,13 +2250,13 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripCancelRide => 'ຍົກເລີກຖ້ຽວ';
+  String get gigTripCancelRide => 'ຍົກເລີກການເດີນທາງ';
 
   @override
   String get gigTripKeepRide => 'ບໍ່ຍົກເລີກ';
 
   @override
-  String get gigTripCancelRideQ => 'ຍົກເລີກຖ້ຽວນີ້ບໍ?';
+  String get gigTripCancelRideQ => 'ຍົກເລີກການເດີນທາງນີ້ບໍ?';
 
   @override
   String get gigTripNoChargeToCancel => 'ຍົກເລີກໄດ້ໂດຍບໍ່ມີຄ່າໃຊ້ຈ່າຍ.';
@@ -2282,7 +2284,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຄຳຂໍນີ້ສິ້ນສຸດແລ້ວ. ຂໍໃຫ້ຄົນຂັບສົ່ງມາໃໝ່.';
 
   @override
-  String get gigTripYourTrip => 'ຖ້ຽວຂອງທ່ານ';
+  String get gigTripYourTrip => 'ການເດີນທາງຂອງທ່ານ';
 
   @override
   String get gigTripDriverChanged => 'ປ່ຽນຄົນຂັບແລ້ວ';
@@ -2291,7 +2293,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripDriverKept => 'ໃຊ້ຄົນຂັບເດີມ';
 
   @override
-  String get gigTripRideCancelled => 'ຍົກເລີກຖ້ຽວແລ້ວ';
+  String get gigTripRideCancelled => 'ຍົກເລີກການເດີນທາງແລ້ວ';
 
   @override
   String get gigTripNewDriverOnWay =>
@@ -2299,11 +2301,11 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigTripFirstDriverKeeps =>
-      'ຄົນຂັບຄົນທຳອິດຍັງຮັບຖ້ຽວຂອງທ່ານ. ບໍ່ມີຫຍັງປ່ຽນແປງ.';
+      'ຄົນຂັບຄົນທຳອິດຍັງຮັບການເດີນທາງຂອງທ່ານ. ບໍ່ມີຫຍັງປ່ຽນແປງ.';
 
   @override
   String get gigTripCancelledNoCharge =>
-      'ຍົກເລີກຖ້ຽວຂອງທ່ານແລ້ວໂດຍບໍ່ມີຄ່າໃຊ້ຈ່າຍ. ເງິນທີ່ຈ່າຍໄປຈະໄດ້ຮັບຄືນ.';
+      'ຍົກເລີກການເດີນທາງຂອງທ່ານແລ້ວໂດຍບໍ່ມີຄ່າໃຊ້ຈ່າຍ. ເງິນທີ່ຈ່າຍໄປຈະໄດ້ຮັບຄືນ.';
 
   @override
   String get gigTripTotal => 'ລວມ';
@@ -2365,7 +2367,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigTripBookedBody =>
-      'ການຈອງ myGiG ຂອງທ່ານຢູ່ໃນຖ້ຽວທີ່ນັດໄວ້, ພ້ອມຍອດທີ່ທ່ານຈ່າຍ ແລະ ເວລາທີ່ຍົກເລີກໄດ້ຟຣີ. ທ່ານຈະໄດ້ຮັບການແຈ້ງເຕືອນກ່ອນເລີ່ມ.';
+      'ການຈອງ myGiG ຂອງທ່ານຢູ່ໃນການເດີນທາງທີ່ຈອງລ່ວງໜ້າ, ພ້ອມຍອດທີ່ທ່ານຈ່າຍ ແລະ ເວລາທີ່ຍົກເລີກໄດ້ຟຣີ. ທ່ານຈະໄດ້ຮັບການແຈ້ງເຕືອນກ່ອນເລີ່ມ.';
 
   @override
   String get gigTripDeclined => 'ປະຕິເສດແລ້ວ';
@@ -2375,20 +2377,21 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຄົນຂັບຂອງທ່ານເດີນທາງຕໍ່ຕາມເສັ້ນທາງທີ່ທ່ານຕົກລົງ.';
 
   @override
-  String get gigTripRideNotBooked => 'ບໍ່ໄດ້ຈອງຖ້ຽວນີ້. ບໍ່ມີການເກັບເງິນ.';
+  String get gigTripRideNotBooked =>
+      'ບໍ່ໄດ້ຈອງການເດີນທາງນີ້. ບໍ່ມີການເກັບເງິນ.';
 
   @override
   String get gigTripDeliveryNotBooked =>
       'ບໍ່ໄດ້ຈອງການສົ່ງນີ້. ບໍ່ມີການເກັບເງິນ.';
 
   @override
-  String get gigTripAcceptYourRide => 'ຕົກລົງຮັບຖ້ຽວຂອງທ່ານບໍ?';
+  String get gigTripAcceptYourRide => 'ຕົກລົງຮັບການເດີນທາງຂອງທ່ານບໍ?';
 
   @override
-  String get gigTripYouAcceptedRide => 'ທ່ານໄດ້ຕົກລົງຮັບຖ້ຽວນີ້ແລ້ວ.';
+  String get gigTripYouAcceptedRide => 'ທ່ານໄດ້ຕົກລົງຮັບການເດີນທາງນີ້ແລ້ວ.';
 
   @override
-  String get gigTripYouDeclinedRide => 'ທ່ານໄດ້ປະຕິເສດຖ້ຽວນີ້ແລ້ວ.';
+  String get gigTripYouDeclinedRide => 'ທ່ານໄດ້ປະຕິເສດການເດີນທາງນີ້ແລ້ວ.';
 
   @override
   String get gigTripNewFixedPrice => 'ລາຄາຄົງທີ່ໃໝ່';
@@ -2433,7 +2436,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigTripCancelRideFee(String amount) {
-    return 'ຍົກເລີກຖ້ຽວ · ຄ່າທຳນຽມ $amount';
+    return 'ຍົກເລີກການເດີນທາງ · ຄ່າທຳນຽມ $amount';
   }
 
   @override
@@ -2447,10 +2450,10 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripDone => 'ຖ້ຽວຂອງທ່ານສຳເລັດແລ້ວ';
+  String get gigTripDone => 'ການເດີນທາງຂອງທ່ານສຳເລັດແລ້ວ';
 
   @override
-  String get gigTripRideWasCancelled => 'ຖ້ຽວນີ້ຖືກຍົກເລີກແລ້ວ';
+  String get gigTripRideWasCancelled => 'ການເດີນທາງນີ້ຖືກຍົກເລີກແລ້ວ';
 
   @override
   String get gigTripOnTheWay => 'ກຳລັງເດີນທາງ';
@@ -2466,11 +2469,11 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripHereIsYourTrip => 'ນີ້ແມ່ນຖ້ຽວຂອງທ່ານ';
+  String get gigTripHereIsYourTrip => 'ນີ້ແມ່ນການເດີນທາງຂອງທ່ານ';
 
   @override
   String gigTripHiHereIsYourTrip(String name) {
-    return 'ສະບາຍດີ $name, ນີ້ແມ່ນຖ້ຽວຂອງທ່ານ';
+    return 'ສະບາຍດີ $name, ນີ້ແມ່ນການເດີນທາງຂອງທ່ານ';
   }
 
   @override
@@ -2490,25 +2493,25 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigTripYouDeclinedTrip =>
-      'ທ່ານໄດ້ປະຕິເສດຖ້ຽວນີ້ແລ້ວ. ບໍ່ມີການຈອງ.';
+      'ທ່ານໄດ້ປະຕິເສດການເດີນທາງນີ້ແລ້ວ. ບໍ່ມີການຈອງ.';
 
   @override
   String get gigTripDriverCancelledRequest => 'ຄົນຂັບໄດ້ຍົກເລີກຄຳຂໍນີ້ແລ້ວ.';
 
   @override
-  String get gigTripSeeTrip => 'ເບິ່ງຖ້ຽວ';
+  String get gigTripSeeTrip => 'ເບິ່ງການເດີນທາງ';
 
   @override
-  String get gigTripFollowLive => 'ຕິດຕາມຖ້ຽວແບບສົດ';
+  String get gigTripFollowLive => 'ຕິດຕາມການເດີນທາງແບບສົດ';
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'ຄົນຂັບຈະສົ່ງລິ້ງໃຫ້ທ່ານຈ່າຍ $amount ກ່ອນຖ້ຽວ. ຫຼື ຈ່າຍເງິນສົດໃຫ້ຄົນຂັບ.';
+    return 'ຄົນຂັບຈະສົ່ງລິ້ງໃຫ້ທ່ານຈ່າຍ $amount ກ່ອນການເດີນທາງ. ຫຼື ຈ່າຍເງິນສົດໃຫ້ຄົນຂັບ.';
   }
 
   @override
   String get gigTripLinkShowsRide =>
-      'ລິ້ງນີ້ສະແດງຖ້ຽວແບບສົດຈົນຈົບ, ແລ້ວສະແດງໃບບິນ.';
+      'ລິ້ງນີ້ສະແດງການເດີນທາງແບບສົດຈົນຈົບ, ແລ້ວສະແດງໃບບິນ.';
 
   @override
   String gigTripAcceptFare(String amount) {
@@ -2544,14 +2547,14 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripLinkShowsBooking => 'ລິ້ງນີ້ສະແດງການຈອງຂອງທ່ານຈົນສິ້ນສຸດ.';
 
   @override
-  String get gigTripHandOverRide => 'ສົ່ງຕໍ່ຖ້ຽວ';
+  String get gigTripHandOverRide => 'ສົ່ງຕໍ່ການເດີນທາງ';
 
   @override
-  String get gigTripReassignRide => 'ມອບໝາຍຖ້ຽວໃໝ່';
+  String get gigTripReassignRide => 'ມອບໝາຍການເດີນທາງໃໝ່';
 
   @override
   String get gigTripReassignIntro =>
-      'ລາຄາ, ຖ້ຽວ ແລະ ການຈ່າຍເງິນຍັງຄົງເດີມ. ຄົນຂັບໃໝ່ຕົກລົງກ່ອນ, ຈາກນັ້ນຜູ້ໂດຍສານຕ້ອງຢືນຢັນຄົນຂັບໃໝ່ກ່ອນຈະມີການປ່ຽນແປງ.';
+      'ລາຄາ, ການເດີນທາງ ແລະ ການຈ່າຍເງິນຍັງຄົງເດີມ. ຄົນຂັບໃໝ່ຕົກລົງກ່ອນ, ຈາກນັ້ນຜູ້ໂດຍສານຕ້ອງຢືນຢັນຄົນຂັບໃໝ່ກ່ອນຈະມີການປ່ຽນແປງ.';
 
   @override
   String get gigTripWhy => 'ເຫດຜົນ';
@@ -2585,7 +2588,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripYouKeepRide => 'ທ່ານຍັງຮັບຖ້ຽວນີ້ຕໍ່';
+  String get gigTripYouKeepRide => 'ທ່ານຍັງຮັບການເດີນທາງນີ້ຕໍ່';
 
   @override
   String get gigTripSameOrBigger =>
@@ -2612,15 +2615,15 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripHandedOver => 'ສົ່ງຕໍ່ແລ້ວ';
 
   @override
-  String get gigTripRideStillYours => 'ຖ້ຽວນີ້ຍັງເປັນຂອງທ່ານ';
+  String get gigTripRideStillYours => 'ການເດີນທາງນີ້ຍັງເປັນຂອງທ່ານ';
 
   @override
   String gigTripNoAnswerBy(String time, String outcome) {
-    return 'ບໍ່ມີການຕອບພາຍໃນ $time: $outcome. ຈົນຮອດຕອນນັ້ນຖ້ຽວນີ້ຍັງເປັນຂອງທ່ານ.';
+    return 'ບໍ່ມີການຕອບພາຍໃນ $time: $outcome. ຈົນຮອດຕອນນັ້ນການເດີນທາງນີ້ຍັງເປັນຂອງທ່ານ.';
   }
 
   @override
-  String get gigTripRideStaysWithYou => 'ຖ້ຽວຍັງຢູ່ກັບທ່ານ';
+  String get gigTripRideStaysWithYou => 'ການເດີນທາງຍັງຢູ່ກັບທ່ານ';
 
   @override
   String gigTripHasUntil(String name, String time) {
@@ -2654,10 +2657,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripRegistered => 'ລົງທະບຽນແລ້ວ';
 
   @override
-  String get gigTripNotRegistered => 'ຍັງບໍ່ໄດ້ລົງທະບຽນ (ລິ້ງຖ້ຽວ)';
+  String get gigTripNotRegistered => 'ຍັງບໍ່ໄດ້ລົງທະບຽນ (ລິ້ງການເດີນທາງ)';
 
   @override
-  String get gigTripTakeOverQ => 'ຮັບຖ້ຽວນີ້ຕໍ່ບໍ?';
+  String get gigTripTakeOverQ => 'ຮັບການເດີນທາງນີ້ຕໍ່ບໍ?';
 
   @override
   String gigTripFromReason(String name, String reason) {
@@ -2679,10 +2682,11 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripPlanApplies => 'ໃຊ້ກັບຖ້ຽວນີ້ຄືກັບຖ້ຽວອື່ນຂອງທ່ານ.';
+  String get gigTripPlanApplies =>
+      'ໃຊ້ກັບການເດີນທາງນີ້ຄືກັບການເດີນທາງອື່ນຂອງທ່ານ.';
 
   @override
-  String get gigTripIAcceptAgreed => 'ຂ້ອຍຮັບຖ້ຽວນີ້ໃນລາຄາທີ່ຕົກລົງ';
+  String get gigTripIAcceptAgreed => 'ຂ້ອຍຮັບການເດີນທາງນີ້ໃນລາຄາທີ່ຕົກລົງ';
 
   @override
   String gigTripIllPickUp(
@@ -2691,7 +2695,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String when,
     String vehicle,
   ) {
-    return 'ຂ້ອຍຈະໄປຮັບ $passenger ທີ່ $pickup$when ດ້ວຍ $vehicle ຂອງຂ້ອຍ. ຜູ້ໂດຍສານຕ້ອງຢືນຢັນຂ້ອຍກ່ອນຖ້ຽວນີ້ຈະເປັນຂອງຂ້ອຍ.';
+    return 'ຂ້ອຍຈະໄປຮັບ $passenger ທີ່ $pickup$when ດ້ວຍ $vehicle ຂອງຂ້ອຍ. ຜູ້ໂດຍສານຕ້ອງຢືນຢັນຂ້ອຍກ່ອນການເດີນທາງນີ້ຈະເປັນຂອງຂ້ອຍ.';
   }
 
   @override
@@ -2700,7 +2704,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigTripPaxConfirmedYou =>
-      'ຜູ້ໂດຍສານຢືນຢັນທ່ານແລ້ວ. ຖ້ຽວນີ້ເປັນຂອງທ່ານ.';
+      'ຜູ້ໂດຍສານຢືນຢັນທ່ານແລ້ວ. ການເດີນທາງນີ້ເປັນຂອງທ່ານ.';
 
   @override
   String get gigTripYouDeclined => 'ທ່ານໄດ້ປະຕິເສດແລ້ວ.';
@@ -2709,20 +2713,20 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripRequestEnded => 'ຄຳຂໍນີ້ສິ້ນສຸດແລ້ວ.';
 
   @override
-  String get gigTripOpenRide => 'ເປີດຖ້ຽວ';
+  String get gigTripOpenRide => 'ເປີດການເດີນທາງ';
 
   @override
-  String get gigTripOpenScheduled => 'ເປີດ myGiG ທີ່ນັດໄວ້';
+  String get gigTripOpenScheduled => 'ເປີດ myGiG ທີ່ຈອງລ່ວງໜ້າ';
 
   @override
-  String get gigTripAcceptRide => 'ຮັບຖ້ຽວ';
+  String get gigTripAcceptRide => 'ຮັບການເດີນທາງ';
 
   @override
   String get gigTripDriverChanging => 'ຄົນຂັບຂອງທ່ານກຳລັງປ່ຽນ';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
-    return '$from ຮັບຖ້ຽວຂອງທ່ານບໍ່ໄດ້: $reason. $to ຕົກລົງຮັບໃນລາຄາເດີມແລ້ວ.';
+    return '$from ຮັບການເດີນທາງຂອງທ່ານບໍ່ໄດ້: $reason. $to ຕົກລົງຮັບໃນລາຄາເດີມແລ້ວ.';
   }
 
   @override
@@ -2761,7 +2765,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigTripKeepsYourRide(String name) {
-    return '$name ຍັງຮັບຖ້ຽວຂອງທ່ານ';
+    return '$name ຍັງຮັບການເດີນທາງຂອງທ່ານ';
   }
 
   @override
@@ -2775,7 +2779,8 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripCancelMyRideFree => 'ຍົກເລີກຖ້ຽວຂອງຂ້ອຍ (ບໍ່ມີຄ່າໃຊ້ຈ່າຍ)';
+  String get gigTripCancelMyRideFree =>
+      'ຍົກເລີກການເດີນທາງຂອງຂ້ອຍ (ບໍ່ມີຄ່າໃຊ້ຈ່າຍ)';
 
   @override
   String get gigTripForPassenger => 'ສຳລັບຜູ້ໂດຍສານ';
@@ -2787,11 +2792,11 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigTripRideCancelledNoCharge =>
-      'ຍົກເລີກຖ້ຽວຂອງທ່ານແລ້ວໂດຍບໍ່ມີຄ່າໃຊ້ຈ່າຍ.';
+      'ຍົກເລີກການເດີນທາງຂອງທ່ານແລ້ວໂດຍບໍ່ມີຄ່າໃຊ້ຈ່າຍ.';
 
   @override
   String get gigTripDriverKeepsRide =>
-      'ຄົນຂັບຂອງທ່ານຍັງຮັບຖ້ຽວຂອງທ່ານ. ບໍ່ມີຫຍັງປ່ຽນແປງ.';
+      'ຄົນຂັບຂອງທ່ານຍັງຮັບການເດີນທາງຂອງທ່ານ. ບໍ່ມີຫຍັງປ່ຽນແປງ.';
 
   @override
   String gigTripDriverChangingTo(String name) {
@@ -3030,7 +3035,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigTripShareWith(String name) {
-    return 'ສ່ວນຂອງທ່ານໃນຖ້ຽວກັບ $name';
+    return 'ສ່ວນຂອງທ່ານໃນການເດີນທາງກັບ $name';
   }
 
   @override
@@ -3041,18 +3046,18 @@ class AppLocalizationsLo extends AppLocalizations {
       'ບໍ່ຕ້ອງຈ່າຍສ່ວນນີ້ແລ້ວ: ຄ່າໂດຍສານຈ່າຍຄົບແລ້ວ.';
 
   @override
-  String get gigTripScheduledMygig => 'myGiG ທີ່ນັດໄວ້';
+  String get gigTripScheduledMygig => 'myGiG ທີ່ຈອງລ່ວງໜ້າ';
 
   @override
   String get gigTripNoBookings => 'ຍັງບໍ່ມີການຈອງ myGiG';
 
   @override
   String get gigTripNoBookingsHint =>
-      'ໃນລາຍລະອຽດຖ້ຽວ, ເລືອກ ພາຍຫຼັງ ຫຼື ເໝົາຕາມເວລາ ເພື່ອຈອງຜູ້ໂດຍສານລ່ວງໜ້າ.';
+      'ໃນລາຍລະອຽດການເດີນທາງ, ເລືອກ ພາຍຫຼັງ ຫຼື ເໝົາຕາມເວລາ ເພື່ອຈອງຜູ້ໂດຍສານລ່ວງໜ້າ.';
 
   @override
   String get gigTripScheduledNote =>
-      'ຖ້ຽວພາຍຫຼັງ ແລະ ການເໝົາຕາມເວລາທີ່ທ່ານຈອງດ້ວຍ myGiG. ແຕ່ລະມື້ຂອງການເໝົາລາຍວັນ, ລາຍອາທິດ ຫຼື ລາຍເດືອນເລີ່ມຢູ່ນີ້.';
+      'ການເດີນທາງພາຍຫຼັງ ແລະ ການເໝົາຕາມເວລາທີ່ທ່ານຈອງດ້ວຍ myGiG. ແຕ່ລະມື້ຂອງການເໝົາລາຍວັນ, ລາຍອາທິດ ຫຼື ລາຍເດືອນເລີ່ມຢູ່ນີ້.';
 
   @override
   String gigTripReceivedCashQ(String amount) {
@@ -3081,13 +3086,13 @@ class AppLocalizationsLo extends AppLocalizations {
       'ແຈ້ງຜູ້ໂດຍສານແລ້ວ. ເງິນທີ່ຈ່າຍຈະໄດ້ຮັບຄືນ.';
 
   @override
-  String get gigTripTagRide => 'ຖ້ຽວ';
+  String get gigTripTagRide => 'ການເດີນທາງ';
 
   @override
   String get gigTripTagHourly => 'ລາຍຊົ່ວໂມງ';
 
   @override
-  String get gigTripOpenTodaysTrip => 'ເປີດຖ້ຽວມື້ນີ້';
+  String get gigTripOpenTodaysTrip => 'ເປີດການເດີນທາງມື້ນີ້';
 
   @override
   String gigTripStartDay(String day) {
@@ -3119,7 +3124,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigTripScheduledMygigCount(String count) {
-    return 'myGiG ທີ່ນັດໄວ້: $count';
+    return 'myGiG ທີ່ຈອງລ່ວງໜ້າ: $count';
   }
 
   @override
@@ -3128,7 +3133,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripFollowRide => 'ຕິດຕາມຖ້ຽວ';
+  String get gigTripFollowRide => 'ຕິດຕາມການເດີນທາງ';
 
   @override
   String gigTripPayAmount(String amount) {
@@ -3141,7 +3146,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripClockStarts => 'ເລີ່ມຈັບເວລາເມື່ອທ່ານເລີ່ມຖ້ຽວ.';
+  String get gigTripClockStarts => 'ເລີ່ມຈັບເວລາເມື່ອທ່ານເລີ່ມການເດີນທາງ.';
 
   @override
   String gigTripTimeUsed(String used, String hours) {
@@ -3186,7 +3191,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigTripEndsNoFee(String reason) {
-    return 'ຖ້ຽວສິ້ນສຸດໂດຍບໍ່ມີຄ່າທຳນຽມ: $reason, ສະນັ້ນເກັບຍ້ອນຫຼັງບໍ່ໄດ້.';
+    return 'ການເດີນທາງສິ້ນສຸດໂດຍບໍ່ມີຄ່າທຳນຽມ: $reason, ສະນັ້ນເກັບຍ້ອນຫຼັງບໍ່ໄດ້.';
   }
 
   @override
@@ -3202,10 +3207,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripKeepWaiting => 'ລໍຖ້າຕໍ່';
 
   @override
-  String get gigTripEndRide => 'ຈົບຖ້ຽວ';
+  String get gigTripEndRide => 'ຈົບການເດີນທາງ';
 
   @override
-  String get gigTripRideEndedNoShow => 'ຈົບຖ້ຽວ: ຜູ້ໂດຍສານບໍ່ມາ';
+  String get gigTripRideEndedNoShow => 'ຈົບການເດີນທາງ: ຜູ້ໂດຍສານບໍ່ມາ';
 
   @override
   String gigTripNoShowCharged(String amount) {
@@ -3223,7 +3228,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripChangeDestination => 'ປ່ຽນຈຸດໝາຍ';
 
   @override
-  String get gigTripWaitingFree => 'ຖ້ຽວນີ້ລໍຖ້າຟຣີ.';
+  String get gigTripWaitingFree => 'ການເດີນທາງນີ້ລໍຖ້າຟຣີ.';
 
   @override
   String get gigTripNoShowButton => 'ຜູ້ໂດຍສານບໍ່ມາ';
@@ -3272,7 +3277,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigTripNumberBlockedBody =>
-      'ບໍ່ຮັບຖ້ຽວ myGiG ຈາກເບີນີ້ອີກ. ປົດບລັອກໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ myGiG.';
+      'ບໍ່ຮັບການເດີນທາງ myGiG ຈາກເບີນີ້ອີກ. ປົດບລັອກໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ myGiG.';
 
   @override
   String gigTripYourFee(String fee) {
@@ -3280,17 +3285,17 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripPaidLinkBefore => 'ຈ່າຍຜ່ານລິ້ງກ່ອນຈົບຖ້ຽວ';
+  String get gigTripPaidLinkBefore => 'ຈ່າຍຜ່ານລິ້ງກ່ອນຈົບການເດີນທາງ';
 
   @override
-  String get gigTripPaidCashBefore => 'ຈ່າຍເງິນສົດກ່ອນຈົບຖ້ຽວ';
+  String get gigTripPaidCashBefore => 'ຈ່າຍເງິນສົດກ່ອນຈົບການເດີນທາງ';
 
   @override
   String get gigTripPaidByFamilyWallet =>
       'ຈ່າຍດ້ວຍ GET.wallet ຂອງເຈົ້າຂອງ Family';
 
   @override
-  String get gigTripFamilyPays => 'Family ຈ່າຍຖ້ຽວນີ້';
+  String get gigTripFamilyPays => 'Family ຈ່າຍການເດີນທາງນີ້';
 
   @override
   String get gigTripFamilyNothing => 'Family · ບໍ່ຕ້ອງເກັບເງິນ';
@@ -3320,7 +3325,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripReceiptApp => 'ສົ່ງໃບບິນໄປແອັບຂອງເຂົາເຈົ້າແລ້ວ';
 
   @override
-  String get gigTripReceiptLink => 'ໃບບິນຢູ່ໃນລິ້ງຖ້ຽວຂອງເຂົາເຈົ້າ';
+  String get gigTripReceiptLink => 'ໃບບິນຢູ່ໃນລິ້ງການເດີນທາງຂອງເຂົາເຈົ້າ';
 
   @override
   String get gigTripBlockNumber => 'ບລັອກເບີນີ້';
@@ -3332,7 +3337,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String gigTripPaxPaysBefore(String amount) {
-    return 'ຜູ້ໂດຍສານຈ່າຍ $amount ຜ່ານລິ້ງກ່ອນເລີ່ມຖ້ຽວ';
+    return 'ຜູ້ໂດຍສານຈ່າຍ $amount ຜ່ານລິ້ງກ່ອນເລີ່ມການເດີນທາງ';
   }
 
   @override
@@ -3345,7 +3350,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get gigTripTripNotStarted => 'ຍັງບໍ່ເລີ່ມຖ້ຽວ';
+  String get gigTripTripNotStarted => 'ຍັງບໍ່ເລີ່ມການເດີນທາງ';
 
   @override
   String get gigTripPaxDidntAcceptNew =>
@@ -3387,7 +3392,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get gigTripTheyOpenLink =>
-      'ເຂົາເຈົ້າເປີດລິ້ງ, ເບິ່ງຖ້ຽວ ແລະ ຕົກລົງຄ່າໂດຍສານ.';
+      'ເຂົາເຈົ້າເປີດລິ້ງ, ເບິ່ງການເດີນທາງ ແລະ ຕົກລົງຄ່າໂດຍສານ.';
 
   @override
   String get gigTripPickup => 'ຈຸດຮັບ';
@@ -3441,7 +3446,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get gigTripAgreeBook => 'ຂ້ອຍຕົກລົງ, ຈອງເລີຍ';
 
   @override
-  String get gigTripAgreeStart => 'ຂ້ອຍຕົກລົງ, ເລີ່ມຖ້ຽວ';
+  String get gigTripAgreeStart => 'ຂ້ອຍຕົກລົງ, ເລີ່ມການເດີນທາງ';
 
   @override
   String get gigTripNotNow => 'ບໍ່ແມ່ນຕອນນີ້';
@@ -3643,7 +3648,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprUseReading => 'ໃຊ້ຄ່າທີ່ອ່ານໄດ້';
 
   @override
-  String get apprSourcePartner => 'ການລົງທະບຽນພາດເນີ';
+  String get apprSourcePartner => 'ການລົງທະບຽນຄູ່ຮ່ວມງານ';
 
   @override
   String get apprSourceVehicle => 'ເອກະສານພາຫະນະ';
@@ -3710,7 +3715,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprKindUser => 'ຜູ້ໃຊ້';
 
   @override
-  String get apprKindPartner => 'ພາດເນີ';
+  String get apprKindPartner => 'ຄູ່ຮ່ວມງານ';
 
   @override
   String get apprKindVehicle => 'ພາຫະນະ';
@@ -3734,7 +3739,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprEveryone => 'ທຸກຄົນ';
 
   @override
-  String get apprPartners => 'ພາດເນີ';
+  String get apprPartners => 'ຄູ່ຮ່ວມງານ';
 
   @override
   String get apprUsers => 'ຜູ້ໃຊ້';
@@ -3745,10 +3750,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get apprNoPartnersPendingUpload =>
-      'ບໍ່ມີພາດເນີທີ່ມີເອກະສານລໍຖ້າການອັບໂຫຼດ.';
+      'ບໍ່ມີຄູ່ຮ່ວມງານທີ່ມີເອກະສານລໍຖ້າການອັບໂຫຼດ.';
 
   @override
-  String get apprPuPartnersHeader => 'ຜູ້ໃຫ້ບໍລິການ · ພາດເນີ · ຄົນຂັບ';
+  String get apprPuPartnersHeader => 'ຜູ້ໃຫ້ບໍລິການ · ຄູ່ຮ່ວມງານ · ຄົນຂັບ';
 
   @override
   String get apprPuUsersHeader => 'ຜູ້ໃຊ້';
@@ -4048,7 +4053,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprSearchPeopleHint => 'ຊອກຫາຊື່, ເບີໂທ, ທະບຽນ ຫຼື ບັດປະຈຳຕົວ';
 
   @override
-  String get apprAllPartners => 'ພາດເນີທັງໝົດ';
+  String get apprAllPartners => 'ຄູ່ຮ່ວມງານທັງໝົດ';
 
   @override
   String get apprAllVehicles => 'ພາຫະນະທັງໝົດ';
@@ -4231,7 +4236,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String apprApproveNameAsPartnerQ(String name) {
-    return 'ອະນຸມັດ $name ເປັນພາດເນີບໍ?';
+    return 'ອະນຸມັດ $name ເປັນຄູ່ຮ່ວມງານບໍ?';
   }
 
   @override
@@ -4239,7 +4244,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get apprApprovePartnerBody =>
-      'ເອກະສານທີ່ຈຳເປັນທັງໝົດໄດ້ຮັບອະນຸມັດແລ້ວ. ອະນຸມັດພາດເນີຄົນນີ້ບໍ? ບັນຊີຜູ້ໃຊ້ຂອງເຂົາເຈົ້າຈະໄດ້ຮັບອະນຸມັດນຳ.';
+      'ເອກະສານທີ່ຈຳເປັນທັງໝົດໄດ້ຮັບອະນຸມັດແລ້ວ. ອະນຸມັດຄູ່ຮ່ວມງານຄົນນີ້ບໍ? ບັນຊີຜູ້ໃຊ້ຂອງເຂົາເຈົ້າຈະໄດ້ຮັບອະນຸມັດນຳ.';
 
   @override
   String get apprApproveMemberBody =>
@@ -4247,7 +4252,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get apprUnapprovePartnerBody =>
-      'ພາດເນີຄົນນີ້ຈະຖືກໝາຍວ່າຍັງບໍ່ອະນຸມັດ. ບັນຊີຜູ້ໃຊ້ຂອງເຂົາເຈົ້າຍັງຄົງເດີມ.';
+      'ຄູ່ຮ່ວມງານຄົນນີ້ຈະຖືກໝາຍວ່າຍັງບໍ່ອະນຸມັດ. ບັນຊີຜູ້ໃຊ້ຂອງເຂົາເຈົ້າຍັງຄົງເດີມ.';
 
   @override
   String get apprUnapproveMemberBody =>
@@ -4302,10 +4307,10 @@ class AppLocalizationsLo extends AppLocalizations {
       'ອັບເດດສະຖານະຄວາມພ້ອມບໍ່ໄດ້. ລອງອີກຄັ້ງ.';
 
   @override
-  String get apprCourierEnabled => 'ເປີດໃຊ້ Courier ແລ້ວ.';
+  String get apprCourierEnabled => 'ເປີດໃຊ້ສົ່ງພັດສະດຸແລ້ວ.';
 
   @override
-  String get apprCourierRemoved => 'ນຳ Courier ອອກແລ້ວ.';
+  String get apprCourierRemoved => 'ນຳບໍລິການສົ່ງພັດສະດຸອອກແລ້ວ.';
 
   @override
   String get apprCantChangeServices => 'ທ່ານປ່ຽນບໍລິການຂອງສະມາຊິກຄົນນີ້ບໍ່ໄດ້.';
@@ -4355,10 +4360,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprServices => 'ບໍລິການ';
 
   @override
-  String get apprCourierEnabledRemove => 'ເປີດໃຊ້ Courier ແລ້ວ · ນຳອອກ';
+  String get apprCourierEnabledRemove => 'ເປີດໃຊ້ສົ່ງພັດສະດຸແລ້ວ · ນຳອອກ';
 
   @override
-  String get apprEnableCourier => 'ເປີດໃຊ້ Courier';
+  String get apprEnableCourier => 'ເປີດໃຊ້ສົ່ງພັດສະດຸ';
 
   @override
   String get apprDriverNo => 'ເລກຄົນຂັບ';
@@ -4582,7 +4587,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get apprNoPartnerRecord =>
-      'ສະມາຊິກຄົນນີ້ບໍ່ມີຂໍ້ມູນພາດເນີເພື່ອແນບເອກະສານ.';
+      'ສະມາຊິກຄົນນີ້ບໍ່ມີຂໍ້ມູນຄູ່ຮ່ວມງານເພື່ອແນບເອກະສານ.';
 
   @override
   String get apprDocAlreadyExists => 'ມີເອກະສານນັ້ນຢູ່ແລ້ວ.';
@@ -4836,7 +4841,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprAccountStatus => 'ສະຖານະບັນຊີ';
 
   @override
-  String get apprServicesHelp => 'ປະເພດບໍລິການພາດເນີທີ່ສະມາຊິກຄົນນີ້ຂັບ.';
+  String get apprServicesHelp => 'ປະເພດບໍລິການຄູ່ຮ່ວມງານທີ່ສະມາຊິກຄົນນີ້ຂັບ.';
 
   @override
   String get apprIdAlreadyVerified => 'ຢືນຢັນບັດປະຈຳຕົວແລ້ວ';
@@ -5766,13 +5771,13 @@ class AppLocalizationsLo extends AppLocalizations {
   String get meterOn => 'ມິເຕີເປີດຢູ່';
 
   @override
-  String get meterEndHireBeforeOff => 'ຈົບຖ້ຽວກ່ອນປິດມິເຕີ.';
+  String get meterEndHireBeforeOff => 'ຈົບການເດີນທາງກ່ອນປິດມິເຕີ.';
 
   @override
   String get meterOk => 'ຕົກລົງ';
 
   @override
-  String get meterEndHireBeforeLeaving => 'ຈົບຖ້ຽວກ່ອນອອກຈາກມິເຕີ.';
+  String get meterEndHireBeforeLeaving => 'ຈົບການເດີນທາງກ່ອນອອກຈາກມິເຕີ.';
 
   @override
   String get meterBack => 'ກັບຄືນ';
@@ -5870,7 +5875,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get meterOperatorCardNote =>
-      'ຕັ້ງໂດຍຜູ້ປະກອບການຂອງທ່ານ. ໃຊ້ແທນປຸ່ມ OLD / NEW, ແລະ ແຕ່ລະຖ້ຽວຈະໃຊ້ອັດຕາທີ່ເປີດໄວ້ຕອນເລີ່ມ.';
+      'ຕັ້ງໂດຍຜູ້ປະກອບການຂອງທ່ານ. ໃຊ້ແທນປຸ່ມ OLD / NEW, ແລະ ແຕ່ລະການເດີນທາງຈະໃຊ້ອັດຕາທີ່ເປີດໄວ້ຕອນເລີ່ມ.';
 
   @override
   String get meterSensors => 'ເຊັນເຊີ';
@@ -5887,7 +5892,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get meterTabMeter => 'ມິເຕີ';
 
   @override
-  String get meterTabTrips => 'ບັນທຶກຖ້ຽວ';
+  String get meterTabTrips => 'ບັນທຶກການເດີນທາງ';
 
   @override
   String get meterTabSettings => 'ການຕັ້ງຄ່າ';
@@ -5971,7 +5976,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get meterEnd => 'ຈົບ';
 
   @override
-  String get meterNoHires => 'ຍັງບໍ່ມີຖ້ຽວໃນອຸປະກອນນີ້.';
+  String get meterNoHires => 'ຍັງບໍ່ມີການເດີນທາງໃນອຸປະກອນນີ້.';
 
   @override
   String get meterOneHire => '1 ຖ້ຽວ';
@@ -5992,21 +5997,21 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get meterClearTripLog => 'ລຶບບັນທຶກຖ້ຽວ';
+  String get meterClearTripLog => 'ລຶບບັນທຶກການເດີນທາງ';
 
   @override
-  String get meterClearTripLogQuestion => 'ລຶບບັນທຶກຖ້ຽວບໍ?';
+  String get meterClearTripLogQuestion => 'ລຶບບັນທຶກການເດີນທາງບໍ?';
 
   @override
   String get meterClearTripLogBody =>
-      'ທຸກຖ້ຽວທີ່ບັນທຶກໃນອຸປະກອນນີ້ຈະຖືກລຶບ. ບໍ່ສາມາດຍົກເລີກຄືນໄດ້.';
+      'ທຸກການເດີນທາງທີ່ບັນທຶກໃນອຸປະກອນນີ້ຈະຖືກລຶບ. ບໍ່ສາມາດຍົກເລີກຄືນໄດ້.';
 
   @override
   String get meterClear => 'ລຶບ';
 
   @override
   String meterHireEnded(String fare) {
-    return 'ຈົບຖ້ຽວແລ້ວ · ຄ່າໂດຍສານ $fare';
+    return 'ຈົບການເດີນທາງແລ້ວ · ຄ່າໂດຍສານ $fare';
   }
 
   @override
@@ -6041,7 +6046,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get meterConfirmRecord => 'ຢືນຢັນ ແລະ ບັນທຶກ';
 
   @override
-  String get meterResumeHire => 'ສືບຕໍ່ຖ້ຽວ';
+  String get meterResumeHire => 'ສືບຕໍ່ການເດີນທາງ';
 
   @override
   String get meterReceiptSentToService => 'ສົ່ງໃບບິນໄປບໍລິການພິມແລ້ວ.';
@@ -6055,7 +6060,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get meterNoPrinterBody =>
-      'ເພີ່ມເຄື່ອງພິມໃບບິນ Bluetooth ຫຼື Wi-Fi ເພື່ອພິມໃບບິນ, ຫຼື ໃຊ້ບໍລິການພິມຂອງໂທລະສັບ. ໃບບິນນີ້ຍັງຢູ່ໃນບັນທຶກຖ້ຽວບໍ່ວ່າແບບໃດ.';
+      'ເພີ່ມເຄື່ອງພິມໃບບິນ Bluetooth ຫຼື Wi-Fi ເພື່ອພິມໃບບິນ, ຫຼື ໃຊ້ບໍລິການພິມຂອງໂທລະສັບ. ໃບບິນນີ້ຍັງຢູ່ໃນບັນທຶກການເດີນທາງບໍ່ວ່າແບບໃດ.';
 
   @override
   String get meterUseSystemPrint => 'ໃຊ້ການພິມຂອງລະບົບ';
@@ -6650,16 +6655,16 @@ class AppLocalizationsLo extends AppLocalizations {
   String get teleKmDrivenOnline => 'ກມ ທີ່ຂັບ (ອອນລາຍ)';
 
   @override
-  String get teleTripCompleted => 'ຖ້ຽວທີ່ສຳເລັດ';
+  String get teleTripCompleted => 'ການເດີນທາງທີ່ສຳເລັດ';
 
   @override
-  String get teleTripsCompleted => 'ຖ້ຽວທີ່ສຳເລັດ';
+  String get teleTripsCompleted => 'ການເດີນທາງທີ່ສຳເລັດ';
 
   @override
-  String get teleKmOnTrips => 'ກມ ໃນຖ້ຽວ';
+  String get teleKmOnTrips => 'ກມ ໃນການເດີນທາງ';
 
   @override
-  String get teleShareOfKm => 'ຂອງ ກມ ໃນຖ້ຽວ';
+  String get teleShareOfKm => 'ຂອງ ກມ ໃນການເດີນທາງ';
 
   @override
   String get teleToPickup => 'ໄປຈຸດຮັບ';
@@ -6700,7 +6705,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get teleCompletedTripsKm => 'ຖ້ຽວທີ່ສຳເລັດ, ກມ';
+  String get teleCompletedTripsKm => 'ການເດີນທາງທີ່ສຳເລັດ, ກມ';
 
   @override
   String get teleEstimated => 'ປະມານ';
@@ -6719,14 +6724,14 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get teleKmNote =>
-      'ປະມານ: ເສັ້ນທາງຂອງແອັບໄປຈຸດຮັບຕອນຮັບຖ້ຽວ, ແລະ ໄລຍະທາງຂອງການຈອງ. ຕົວຈິງ: ເສັ້ນທາງ GPS ຂອງໂທລະສັບ, ຫຼື ເລກໄມລ໌ຂອງລົດເມື່ອເຊື່ອມຕໍ່ເຄື່ອງອ່ານ.';
+      'ປະມານ: ເສັ້ນທາງຂອງແອັບໄປຈຸດຮັບຕອນຮັບການເດີນທາງ, ແລະ ໄລຍະທາງຂອງການຈອງ. ຕົວຈິງ: ເສັ້ນທາງ GPS ຂອງໂທລະສັບ, ຫຼື ເລກໄມລ໌ຂອງລົດເມື່ອເຊື່ອມຕໍ່ເຄື່ອງອ່ານ.';
 
   @override
   String get teleNoActualKm =>
-      'ບໍ່ມີ ກມ ຕົວຈິງທີ່ບັນທຶກໃນຊ່ວງນີ້ (ຖ້ຽວກ່ອນມີລະບົບເທເລແມຕິກມີແຕ່ຄ່າປະມານ).';
+      'ບໍ່ມີ ກມ ຕົວຈິງທີ່ບັນທຶກໃນຊ່ວງນີ້ (ການເດີນທາງກ່ອນມີລະບົບເທເລແມຕິກມີແຕ່ຄ່າປະມານ).';
 
   @override
-  String get teleDiffOneTrip => 'ສ່ວນຕ່າງປຽບທຽບຖ້ຽວທີ່ມີທັງສອງຄ່າ.';
+  String get teleDiffOneTrip => 'ສ່ວນຕ່າງປຽບທຽບການເດີນທາງທີ່ມີທັງສອງຄ່າ.';
 
   @override
   String teleDiffTrips(String count) {
@@ -6735,7 +6740,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String teleDiffOneTripObd(String obd) {
-    return 'ສ່ວນຕ່າງປຽບທຽບຖ້ຽວທີ່ມີທັງສອງຄ່າ; ອ່ານຈາກລົດ $obd.';
+    return 'ສ່ວນຕ່າງປຽບທຽບການເດີນທາງທີ່ມີທັງສອງຄ່າ; ອ່ານຈາກລົດ $obd.';
   }
 
   @override
@@ -6744,13 +6749,13 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get teleNoCompletedTrips => 'ບໍ່ມີຖ້ຽວທີ່ສຳເລັດໃນຊ່ວງນີ້';
+  String get teleNoCompletedTrips => 'ບໍ່ມີການເດີນທາງທີ່ສຳເລັດໃນຊ່ວງນີ້';
 
   @override
   String get teleKilometres => 'ກິໂລແມັດ';
 
   @override
-  String get teleTripsByType => 'ຖ້ຽວຕາມປະເພດ';
+  String get teleTripsByType => 'ການເດີນທາງຕາມປະເພດ';
 
   @override
   String get teleKmPerHour => 'ກິໂລແມັດຕໍ່ຊົ່ວໂມງ';
@@ -6770,7 +6775,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String teleListEmpty(String group) {
-    return 'ບໍ່ມີ$groupທີ່ມີຖ້ຽວ ຫຼື ກມ ອອນລາຍໃນຊ່ວງນີ້';
+    return 'ບໍ່ມີ$groupທີ່ມີການເດີນທາງ ຫຼື ກມ ອອນລາຍໃນຊ່ວງນີ້';
   }
 
   @override
@@ -6785,13 +6790,13 @@ class AppLocalizationsLo extends AppLocalizations {
   String get teleColKmDriven => 'ກມ ທີ່ຂັບ';
 
   @override
-  String get teleColTrips => 'ຖ້ຽວ';
+  String get teleColTrips => 'ການເດີນທາງ';
 
   @override
-  String get teleColTripKmEst => 'ກມ ຖ້ຽວ (ປະມານ)';
+  String get teleColTripKmEst => 'ກມ ການເດີນທາງ (ປະມານ)';
 
   @override
-  String get teleColTripKmActual => 'ກມ ຖ້ຽວ (ຕົວຈິງ)';
+  String get teleColTripKmActual => 'ກມ ການເດີນທາງ (ຕົວຈິງ)';
 
   @override
   String teleAllOfFleet(String group) {
@@ -8396,7 +8401,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'ບໍລິສັດຂອງທ່ານຈ່າຍຄ່າເດີນທາງທີ່ພະນັກງານຈອງ: ລົດໃນເມືອງ, ການຈອງລ່ວງໜ້າ, Freight ແລະ Courier. ຈອງຕາມປົກກະຕິ ແລະ ເລືອກ \"Business: (ບໍລິສັດຂອງທ່ານ)\" ເປັນວິທີຈ່າຍເງິນ.';
+      'ບໍລິສັດຂອງທ່ານຈ່າຍຄ່າເດີນທາງທີ່ພະນັກງານຈອງ: ລົດໃນເມືອງ, ການຈອງລ່ວງໜ້າ, ຂົນສົ່ງສິນຄ້າ ແລະ ສົ່ງພັດສະດຸ. ຈອງຕາມປົກກະຕິ ແລະ ເລືອກ \"Business: (ບໍລິສັດຂອງທ່ານ)\" ເປັນວິທີຈ່າຍເງິນ.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8569,7 +8574,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get bizCap => 'ເພດານ';
 
   @override
-  String get bizRuleFreight => 'ຜູ້ຈອງສາມາດຈອງ Freight ແລະ Courier ໄດ້';
+  String get bizRuleFreight => 'ຜູ້ຈອງສາມາດຈອງຂົນສົ່ງສິນຄ້າ ແລະ ສົ່ງພັດສະດຸໄດ້';
 
   @override
   String get bizSaveRules => 'ບັນທຶກກົດລະບຽບ';
@@ -8865,7 +8870,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String myQrCantTakeRides(String name) {
-    return '$name ຮັບຖ້ຽວບໍ່ໄດ້ໃນຕອນນີ້.';
+    return '$name ຮັບການເດີນທາງບໍ່ໄດ້ໃນຕອນນີ້.';
   }
 
   @override
@@ -9191,7 +9196,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get reviewRolePassenger => 'ຜູ້ໂດຍສານ';
 
   @override
-  String get reviewRoleCourier => 'ຜູ້ສົ່ງເຄື່ອງ';
+  String get reviewRoleCourier => 'ພະນັກງານສົ່ງເຄື່ອງ';
 
   @override
   String get reviewRoleSupport => 'ຝ່າຍຊ່ວຍເຫຼືອ';
@@ -9716,10 +9721,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'ຍັງບໍ່ມີປະເພດບໍລິການຄູ່ຮ່ວມງານໃນພື້ນທີ່ນີ້. ປ່ຽນພື້ນທີ່ບໍລິການ ຫຼື ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ.';
+      'ຍັງບໍ່ມີປະເພດ Partner Service ໃນພື້ນທີ່ນີ້. ປ່ຽນພື້ນທີ່ບໍລິການ ຫຼື ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ.';
 
   @override
-  String get drvRegSearchServiceTypes => 'ຊອກຫາປະເພດບໍລິການຄູ່ຮ່ວມງານ';
+  String get drvRegSearchServiceTypes => 'ຊອກຫາປະເພດ Partner Service';
 
   @override
   String get drvRegMayNotBeEligible => 'ທ່ານອາດບໍ່ມີສິດເຂົ້າຮ່ວມບາງບໍລິການ';
@@ -10326,7 +10331,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'ກະລຸນາເລືອກຢ່າງໜ້ອຍໜຶ່ງປະເພດບໍລິການຄູ່ຮ່ວມງານ.';
+      'ກະລຸນາເລືອກຢ່າງໜ້ອຍໜຶ່ງປະເພດ Partner Service.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10398,7 +10403,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຕື່ມຈາກຕຳແໜ່ງປັດຈຸບັນຂອງທ່ານ. ປ່ຽນໄດ້ຖ້າທ່ານຈະເຮັດວຽກບ່ອນອື່ນ.';
 
   @override
-  String get drvRegChooseServiceType => 'ເລືອກປະເພດບໍລິການຄູ່ຮ່ວມງານຂອງທ່ານ';
+  String get drvRegChooseServiceType => 'ເລືອກປະເພດ Partner Service ຂອງທ່ານ';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -10658,7 +10663,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get drvHomeSelfieTimeUpBody =>
-      'ທ່ານບໍ່ໄດ້ຖ່າຍເຊວຟີທັນເວລາ, ຈຶ່ງຍັງອອບໄລນ໌ຢູ່. ແຕະ ອອນໄລນ໌ ເພື່ອລອງໃໝ່.';
+      'ທ່ານບໍ່ໄດ້ຖ່າຍເຊວຟີທັນເວລາ, ຈຶ່ງຍັງອອບລາຍຢູ່. ແຕະ ອອນລາຍ ເພື່ອລອງໃໝ່.';
 
   @override
   String get drvHomeSelfieNotSentTryAgain => 'ສົ່ງເຊວຟີບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
@@ -10675,11 +10680,11 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvHomeSelfieTimeLeft(String time) {
-    return 'ເຫຼືອເວລາຕອບ $time, ຫຼັງຈາກນັ້ນທ່ານຈະຍັງອອບໄລນ໌';
+    return 'ເຫຼືອເວລາຕອບ $time, ຫຼັງຈາກນັ້ນທ່ານຈະຍັງອອບລາຍ';
   }
 
   @override
-  String get drvHomeNotNowStayOffline => 'ໄວ້ທີຫຼັງ (ອອບໄລນ໌ຕໍ່)';
+  String get drvHomeNotNowStayOffline => 'ໄວ້ທີຫຼັງ (ອອບລາຍຕໍ່)';
 
   @override
   String get drvHomeTakeSelfie => 'ຖ່າຍເຊວຟີ';
@@ -10706,12 +10711,12 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvHomeToGoOnline(String reason) {
-    return 'ເພື່ອອອນໄລນ໌: $reason';
+    return 'ເພື່ອອອນລາຍ: $reason';
   }
 
   @override
   String get drvHomeStayOfflineUntilDone =>
-      'ທ່ານຈະຍັງອອບໄລນ໌ຈົນກວ່າຈະເຮັດສິ່ງນີ້ສຳເລັດ.';
+      'ທ່ານຈະຍັງອອບລາຍຈົນກວ່າຈະເຮັດສິ່ງນີ້ສຳເລັດ.';
 
   @override
   String get drvHomeNotNow => 'ໄວ້ທີຫຼັງ';
@@ -10759,7 +10764,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get drvHomeTopUpCreditBody =>
-      'ເຕີມເງິນ GET.credit ເພື່ອອອນໄລນ໌ ແລະ ຮັບວຽກອີກຄັ້ງ.';
+      'ເຕີມເງິນ GET.credit ເພື່ອອອນລາຍ ແລະ ຮັບວຽກອີກຄັ້ງ.';
 
   @override
   String get drvHomeTopUp => 'ເຕີມເງິນ';
@@ -11046,12 +11051,12 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvHomeRiderTripOne(String count) {
-    return '$count ຖ້ຽວ';
+    return '$count ການເດີນທາງ';
   }
 
   @override
   String drvHomeRiderTrips(String count) {
-    return '$count ຖ້ຽວ';
+    return '$count ການເດີນທາງ';
   }
 
   @override
@@ -11121,7 +11126,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get drvHomeDeviceCannotGoOnline =>
-      'ບໍ່ມີບໍລິການ. ອຸປະກອນນີ້ບໍ່ສາມາດອອນໄລນ໌ໄດ້.';
+      'ບໍ່ມີບໍລິການ. ອຸປະກອນນີ້ບໍ່ສາມາດອອນລາຍໄດ້.';
 
   @override
   String get drvHomeUpdateRequiredDocuments => 'ອັບເດດເອກະສານທີ່ຈຳເປັນ';
@@ -11133,7 +11138,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvHomeDocsBeforeOnline(String issues) {
-    return 'ກ່ອນອອນໄລນ໌, ກະລຸນາອັບເດດລາຍການຕໍ່ໄປນີ້:\n\n$issues';
+    return 'ກ່ອນອອນລາຍ, ກະລຸນາອັບເດດລາຍການຕໍ່ໄປນີ້:\n\n$issues';
   }
 
   @override
@@ -11141,7 +11146,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvHomeExpiredDocBody(String documents) {
-    return 'ລົດຄັນນີ້ບໍ່ໄດ້ຮັບອະນຸມັດໃນຂະນະທີ່ມີເອກະສານໝົດອາຍຸ, ຈຶ່ງອອນໄລນ໌ບໍ່ໄດ້. ອັບໂຫຼດເອກະສານທີ່ຕໍ່ອາຍຸແລ້ວ ແລະ ລົດຈະຖືກອະນຸມັດອີກຄັ້ງຫຼັງກວດ.\n\n$documents';
+    return 'ລົດຄັນນີ້ບໍ່ໄດ້ຮັບອະນຸມັດໃນຂະນະທີ່ມີເອກະສານໝົດອາຍຸ, ຈຶ່ງອອນລາຍບໍ່ໄດ້. ອັບໂຫຼດເອກະສານທີ່ຕໍ່ອາຍຸແລ້ວ ແລະ ລົດຈະຖືກອະນຸມັດອີກຄັ້ງຫຼັງກວດ.\n\n$documents';
   }
 
   @override
@@ -11158,10 +11163,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'ປະເພດບໍລິການຄູ່ຮ່ວມງານຂອງທ່ານບໍ່ມີຢູ່ນີ້.';
+      'ປະເພດ Partner Service ຂອງທ່ານບໍ່ມີຢູ່ນີ້.';
 
   @override
-  String get drvHomeCantGoOnlineYet => 'ທ່ານຍັງອອນໄລນ໌ບໍ່ໄດ້';
+  String get drvHomeCantGoOnlineYet => 'ທ່ານຍັງອອນລາຍບໍ່ໄດ້';
 
   @override
   String get drvHomeMyPermit => 'ໃບອະນຸຍາດຂອງຂ້ອຍ';
@@ -11179,11 +11184,11 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvHomeServiceDocBody(String lines) {
-    return '$lines\n\nຈົນກວ່າຈະອັບໂຫຼດ ແລະ ໄດ້ຮັບອະນຸມັດ, ບໍລິການນັ້ນຈະຍັງປິດຢູ່. ທ່ານອອນໄລນ໌ສຳລັບບໍລິການອື່ນໄດ້ດຽວນີ້.';
+    return '$lines\n\nຈົນກວ່າຈະອັບໂຫຼດ ແລະ ໄດ້ຮັບອະນຸມັດ, ບໍລິການນັ້ນຈະຍັງປິດຢູ່. ທ່ານອອນລາຍສຳລັບບໍລິການອື່ນໄດ້ດຽວນີ້.';
   }
 
   @override
-  String get drvHomeGoOnlineWithoutIt => 'ອອນໄລນ໌ໂດຍບໍ່ມີເອກະສານນີ້';
+  String get drvHomeGoOnlineWithoutIt => 'ອອນລາຍໂດຍບໍ່ມີເອກະສານນີ້';
 
   @override
   String get drvHomeUploadNow => 'ອັບໂຫຼດດຽວນີ້';
@@ -11203,7 +11208,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get drvHomeActionStartMeter => 'ເລີ່ມມິເຕີ';
 
   @override
-  String get drvHomeActionGoOnline => 'ອອນໄລນ໌';
+  String get drvHomeActionGoOnline => 'ອອນລາຍ';
 
   @override
   String get drvHomeActionAcceptRequest => 'ຮັບຄຳຂໍ';
@@ -11320,20 +11325,20 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'ບໍ່ມີວຽກສຳລັບປະເພດບໍລິການຄູ່ຮ່ວມງານຂອງທ່ານຢູ່ນີ້';
+      'ບໍ່ມີວຽກສຳລັບປະເພດ Partner Service ຂອງທ່ານຢູ່ນີ້';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'ປະເພດບໍລິການຄູ່ຮ່ວມງານຂອງທ່ານບໍ່ມີໃນພື້ນທີ່ນີ້.';
+      'ປະເພດ Partner Service ຂອງທ່ານບໍ່ມີໃນພື້ນທີ່ນີ້.';
 
   @override
-  String get drvHomeBackOnline => 'ທ່ານກັບມາອອນໄລນ໌ແລ້ວ';
+  String get drvHomeBackOnline => 'ທ່ານກັບມາອອນລາຍແລ້ວ';
 
   @override
-  String get drvHomeYouAreOnline => 'ທ່ານກຳລັງອອນໄລນ໌';
+  String get drvHomeYouAreOnline => 'ທ່ານກຳລັງອອນລາຍ';
 
   @override
-  String get drvHomeYouAreOffline => 'ທ່ານກຳລັງອອບໄລນ໌';
+  String get drvHomeYouAreOffline => 'ທ່ານກຳລັງອອບລາຍ';
 
   @override
   String get drvHomeAutoAccept => 'ຮັບອັດຕະໂນມັດ';
@@ -11355,7 +11360,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get drvHomeOfferMeOff => 'ຮັບຄຳຂໍໃນລາຄາຂອງຜູ້ໂດຍສານເທົ່ານັ້ນ';
 
   @override
-  String get drvHomeGoOnlineToReceive => 'ອອນໄລນ໌ເພື່ອຮັບຄຳຂໍເອີ້ນລົດ';
+  String get drvHomeGoOnlineToReceive => 'ອອນລາຍເພື່ອຮັບຄຳຂໍເອີ້ນລົດ';
 
   @override
   String get drvHomeMenu => 'ເມນູ';
@@ -11833,7 +11838,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvTripNearbyWithin(String km) {
-    return 'ອອນໄລນ໌ພາຍໃນ $km ກມ · ຄົນທຳອິດທີ່ຮັບຈະໄດ້ວຽກ';
+    return 'ອອນລາຍພາຍໃນ $km ກມ · ຄົນທຳອິດທີ່ຮັບຈະໄດ້ວຽກ';
   }
 
   @override
@@ -12551,7 +12556,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvVehDocOnlyFor(String document, String services) {
-    return '$document ຈຳເປັນສຳລັບ $services ເທົ່ານັ້ນ. ທ່ານສົ່ງໄດ້ໂດຍບໍ່ມີມັນ: $services ຈະປິດຢູ່ສຳລັບລົດຄັນນີ້ຈົນກວ່າຈະອັບໂຫຼດ ແລະ ໄດ້ຮັບອະນຸມັດ, ແລະ ທ່ານຈະຖືກຂໍມັນເມື່ອອອນໄລນ໌.';
+    return '$document ຈຳເປັນສຳລັບ $services ເທົ່ານັ້ນ. ທ່ານສົ່ງໄດ້ໂດຍບໍ່ມີມັນ: $services ຈະປິດຢູ່ສຳລັບລົດຄັນນີ້ຈົນກວ່າຈະອັບໂຫຼດ ແລະ ໄດ້ຮັບອະນຸມັດ, ແລະ ທ່ານຈະຖືກຂໍມັນເມື່ອອອນລາຍ.';
   }
 
   @override
@@ -12982,7 +12987,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get drvVehViewPermit => 'ເບິ່ງໃບອະນຸຍາດທີ່ອັບໂຫຼດ';
 
   @override
-  String get drvVehMeterDigital => 'ມິເຕີດິຈິຕອນ';
+  String get drvVehMeterDigital => 'Meter Digital';
 
   @override
   String get drvVehIcMismatch => 'ເລກ IC ບໍ່ຕົງກັນ';
@@ -13091,7 +13096,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String drvVehPremiumMeetsRules(String service) {
-    return 'ລົດ, ຄະແນນ ແລະ ຈຳນວນຖ້ຽວຂອງທ່ານຜ່ານເກນ $service ຢູ່ນີ້.';
+    return 'ລົດ, ຄະແນນ ແລະ ຈຳນວນການເດີນທາງຂອງທ່ານຜ່ານເກນ $service ຢູ່ນີ້.';
   }
 
   @override
@@ -13126,11 +13131,11 @@ class AppLocalizationsLo extends AppLocalizations {
   String get drvVehCouldntDoThat => 'ເຮັດບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get drvVehStandGroups => 'ກຸ່ມຈຸດຈອດ';
+  String get drvVehStandGroups => 'ກຸ່ມບ່ອນຈອດ';
 
   @override
   String get drvVehStandGroupsIntro =>
-      'ຈຸດຈອດແທັກຊີ, ໂຮງແຮມ, ສູນການຄ້າ ແລະ ສະຖານີ ສົ່ງລູກຄ້າໃຫ້ຄົນຂັບໃນກຸ່ມ. ຂໍເຂົ້າຮ່ວມກຸ່ມບ່ອນທີ່ທ່ານເຮັດວຽກ; ທ່ານຈະໄດ້ຮັບວຽກຂອງເຂົາເຈົ້າເມື່ອໄດ້ຮັບອະນຸມັດ.';
+      'ບ່ອນຈອດແທັກຊີ, ໂຮງແຮມ, ສູນການຄ້າ ແລະ ສະຖານີ ສົ່ງລູກຄ້າໃຫ້ຄົນຂັບໃນກຸ່ມ. ຂໍເຂົ້າຮ່ວມກຸ່ມບ່ອນທີ່ທ່ານເຮັດວຽກ; ທ່ານຈະໄດ້ຮັບວຽກຂອງເຂົາເຈົ້າເມື່ອໄດ້ຮັບອະນຸມັດ.';
 
   @override
   String get drvVehNoGroups => 'ຍັງບໍ່ມີກຸ່ມໃຫ້ເຂົ້າຮ່ວມ';
@@ -13959,7 +13964,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get drvMoneyOtherSurcharges => 'ຄ່າທຳນຽມເພີ່ມເຕີມອື່ນ';
 
   @override
-  String get drvMoneyHoursOnline => 'ຊົ່ວໂມງອອນໄລນ໌';
+  String get drvMoneyHoursOnline => 'ຊົ່ວໂມງອອນລາຍ';
 
   @override
   String get drvMoneyDistance => 'ໄລຍະທາງ';
@@ -14172,7 +14177,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get drvMoneyTelematicsKmNote =>
-      'ໄລຍະທາງຈະຖືກນັບໃນຂະນະທີ່ທ່ານອອນໄລນ໌ໃນແອັບ, ຈາກຕຳແໜ່ງຂອງໂທລະສັບ (ຫຼື ໄມລ໌ຂອງລົດເມື່ອເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II).';
+      'ໄລຍະທາງຈະຖືກນັບໃນຂະນະທີ່ທ່ານອອນລາຍໃນແອັບ, ຈາກຕຳແໜ່ງຂອງໂທລະສັບ (ຫຼື ໄມລ໌ຂອງລົດເມື່ອເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II).';
 
   @override
   String get homeLuggageTitle => 'ກະເປົາເດີນທາງ';
@@ -14544,7 +14549,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get homeWhereToOptional => 'ໄປໃສ? (ບໍ່ບັງຄັບ)';
 
   @override
-  String get homeHireBooked => 'ຈອງເຊົ່າລົດແລ້ວ';
+  String get homeHireBooked => 'ຈອງການເໝົາແລ້ວ';
 
   @override
   String homeHireScheduledMessage(String when, String hire) {
@@ -15108,7 +15113,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get confirmFamilyHost => 'ເຈົ້າຂອງຄອບຄົວ';
+  String get confirmFamilyHost => 'ເຈົ້າຂອງ Family';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
@@ -15660,10 +15665,10 @@ class AppLocalizationsLo extends AppLocalizations {
       'ສະເພາະຜູ້ໂດຍສານ ແລະ ຄົນຂັບຂອງການເດີນທາງນີ້ເທົ່ານັ້ນທີ່ແຊັດຢູ່ນີ້ໄດ້.';
 
   @override
-  String get tripChatYourDriverC2c => 'ຄົນຂັບຂອງທ່ານ · ຂ້າມເມືອງ';
+  String get tripChatYourDriverC2c => 'ຄົນຂັບຂອງທ່ານ · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'ຜູ້ໂດຍສານຂອງທ່ານ · ຂ້າມເມືອງ';
+  String get tripChatYourPassengerC2c => 'ຜູ້ໂດຍສານຂອງທ່ານ · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -15858,7 +15863,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get tripReceiptPlatformFees => 'ຄ່າທຳນຽມແພລັດຟອມ';
 
   @override
-  String get tripReceiptStandFee => 'ຄ່າທຳນຽມຈຸດຈອດ';
+  String get tripReceiptStandFee => 'ຄ່າທຳນຽມບ່ອນຈອດ';
 
   @override
   String get tripReceiptYouEarn => 'ລາຍຮັບຂອງທ່ານ';
@@ -16494,7 +16499,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'ຂ້າມເມືອງ: ທ່ານຄ້າງຈ່າຍ $amount';
+    return 'City to City: ທ່ານຄ້າງຈ່າຍ $amount';
   }
 
   @override
@@ -17633,7 +17638,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get accountIdentityLockedBody =>
-      'ທ່ານເປັນພາດເນີທີ່ໄດ້ຮັບອະນຸມັດແລ້ວ. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອປ່ຽນແປງ.';
+      'ທ່ານເປັນຄູ່ຮ່ວມງານທີ່ໄດ້ຮັບອະນຸມັດແລ້ວ. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອປ່ຽນແປງ.';
 
   @override
   String get accountFullName => 'ຊື່ ແລະ ນາມສະກຸນ';
@@ -17748,7 +17753,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get accountDriverSignupNote =>
-      'ຫຼັງຖ່າຍຮູບແລ້ວ ທ່ານຈະຕັ້ງບັນຊີພາດເນີ: ບັດປະຈຳຕົວ, ບໍລິການທີ່ທ່ານໃຫ້ ແລະ ເອກະສານຂອງທ່ານ.';
+      'ຫຼັງຖ່າຍຮູບແລ້ວ ທ່ານຈະຕັ້ງບັນຊີຄູ່ຮ່ວມງານ: ບັດປະຈຳຕົວ, ບໍລິການທີ່ທ່ານໃຫ້ ແລະ ເອກະສານຂອງທ່ານ.';
 
   @override
   String get accountPinMustBe6 => 'PIN ຕ້ອງມີ 6 ຕົວເລກ';
@@ -17983,7 +17988,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ບັນທຶກໃນໂປຣໄຟລ໌ແລ້ວ. ບັດປະຈຳຕົວ, ວັນເກີດ ແລະ ເພດຂອງທ່ານປ່ຽນໄດ້ໂດຍທີມງານເທົ່ານັ້ນ.';
 
   @override
-  String get accountContinuePartnerRegistration => 'ໄປທີ່ການລົງທະບຽນພາດເນີ';
+  String get accountContinuePartnerRegistration => 'ໄປທີ່ການລົງທະບຽນຄູ່ຮ່ວມງານ';
 
   @override
   String get accountStartBooking => 'ເລີ່ມຈອງ';
@@ -18883,7 +18888,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get freightYourCompany => 'ບໍລິສັດຂອງທ່ານ';
 
   @override
-  String get freightScheduledTitle => 'ນັດຂົນສົ່ງສິນຄ້າແລ້ວ';
+  String get freightScheduledTitle => 'ຈອງຂົນສົ່ງສິນຄ້າລ່ວງໜ້າແລ້ວ';
 
   @override
   String freightScheduledMessage(String time) {
@@ -18984,7 +18989,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get freightLoadingPoint => 'ຈຸດຂຶ້ນສິນຄ້າ';
 
   @override
-  String get freightDropPoint => 'ຈຸດລົງສິນຄ້າ';
+  String get freightDropPoint => 'ຈຸດສົ່ງສິນຄ້າ';
 
   @override
   String get freightAddress => 'ທີ່ຢູ່';
@@ -19103,7 +19108,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get freightOfferGone => 'ຂໍ້ສະເໜີນັ້ນບໍ່ມີແລ້ວ.';
 
   @override
-  String get cityToCity => 'ຂ້າມເມືອງ';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19117,14 +19122,14 @@ class AppLocalizationsLo extends AppLocalizations {
   String get cityPlanATrip => 'ວາງແຜນການເດີນທາງ';
 
   @override
-  String get cityBookSeatOnPosted => 'ຈອງບ່ອນນັ່ງໃນຖ້ຽວທີ່ປະກາດໄວ້';
+  String get cityBookSeatOnPosted => 'ຈອງບ່ອນນັ່ງໃນການເດີນທາງທີ່ປະກາດໄວ້';
 
   @override
   String get cityYourTrips => 'ການເດີນທາງຂອງທ່ານ';
 
   @override
   String get cityNoTrips =>
-      'ຍັງບໍ່ມີການເດີນທາງຂ້າມເມືອງ. ວາງແຜນໄດ້ຢູ່ຂ້າງເທິງ.';
+      'ຍັງບໍ່ມີການເດີນທາງ City to City. ວາງແຜນໄດ້ຢູ່ຂ້າງເທິງ.';
 
   @override
   String get cityOffersFromDrivers => 'ຂໍ້ສະເໜີຈາກຄົນຂັບ';
@@ -19513,7 +19518,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get cityFamilyHost => 'ເຈົ້າຂອງຄອບຄົວ';
+  String get cityFamilyHost => 'ເຈົ້າຂອງ Family';
 
   @override
   String cityOwnerGetWallet(String owner) {
@@ -19745,7 +19750,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get cityShareSeat => 'ແບ່ງປັນ ແລະ ຈ່າຍຕາມບ່ອນນັ່ງ';
 
   @override
-  String get citySeatOnPosted => 'ຈອງບ່ອນນັ່ງໃນຖ້ຽວທີ່ຄົນຂັບປະກາດໄວ້';
+  String get citySeatOnPosted => 'ຈອງບ່ອນນັ່ງໃນການເດີນທາງທີ່ຄົນຂັບປະກາດໄວ້';
 
   @override
   String get cityPassengers => 'ຜູ້ໂດຍສານ';
@@ -19779,7 +19784,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'ແນະນຳ $suggested: ຕາມອັດຕາຄ່າໂດຍສານ $card + ຂ້າມເມືອງ $addOn';
+    return 'ແນະນຳ $suggested: ຕາມອັດຕາຄ່າໂດຍສານ $card + City to City $addOn';
   }
 
   @override
@@ -19790,7 +19795,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'ບໍລິການຂ້າມເມືອງຍັງບໍ່ມີຈາກ $place.';
+    return 'City to City ຍັງບໍ່ມີຈາກ $place.';
   }
 
   @override
@@ -20808,10 +20813,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get familyRemove => 'ລຶບ';
 
   @override
-  String get familyTitle => 'ຄອບຄົວ';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'ຄອບຄົວຍັງບໍ່ທັນເປີດໃຫ້ບໍລິການໃນເຂດຂອງທ່ານ';
+  String get familyNotAvailable => 'Family ຍັງບໍ່ທັນເປີດໃຫ້ບໍລິການໃນເຂດຂອງທ່ານ';
 
   @override
   String get familyRideAsFamily => 'ເດີນທາງແບບຄອບຄົວ';
@@ -21104,7 +21109,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get familyInviteAppBar => 'ຄຳເຊີນຄອບຄົວ';
+  String get familyInviteAppBar => 'ຄຳເຊີນ Family';
 
   @override
   String get familyNotNow => 'ໄວ້ເທື່ອໜ້າ';

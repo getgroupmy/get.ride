@@ -118,7 +118,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String gigDelRatesLocked(String line) {
-    return '$line. Ortak türünüz get.ride ücretlerini kullanır.';
+    return '$line. İş ortağı türünüz get.ride ücretlerini kullanır.';
   }
 
   @override
@@ -1357,7 +1357,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String gigSetFareFixed(String fare) {
-    return 'Ortak türünüz get.ride\'ın belirlediği ücreti kullanır: $fare.';
+    return 'İş ortağı türünüz get.ride\'ın belirlediği ücreti kullanır: $fare.';
   }
 
   @override
@@ -3672,7 +3672,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprUseReading => 'Okunanı kullan';
 
   @override
-  String get apprSourcePartner => 'Ortak kaydı';
+  String get apprSourcePartner => 'İş ortağı kaydı';
 
   @override
   String get apprSourceVehicle => 'Araç belgesi';
@@ -3739,7 +3739,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprKindUser => 'Kullanıcı';
 
   @override
-  String get apprKindPartner => 'Ortak';
+  String get apprKindPartner => 'İş ortağı';
 
   @override
   String get apprKindVehicle => 'Araç';
@@ -3763,7 +3763,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprEveryone => 'Herkes';
 
   @override
-  String get apprPartners => 'Ortaklar';
+  String get apprPartners => 'İş ortakları';
 
   @override
   String get apprUsers => 'Kullanıcılar';
@@ -3774,10 +3774,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprNoPartnersPendingUpload =>
-      'Yükleme bekleyen belgesi olan ortak yok.';
+      'Yükleme bekleyen belgesi olan iş ortağı yok.';
 
   @override
-  String get apprPuPartnersHeader => 'Sağlayıcılar · Ortaklar · Sürücüler';
+  String get apprPuPartnersHeader => 'Sağlayıcılar · İş ortakları · Sürücüler';
 
   @override
   String get apprPuUsersHeader => 'Kullanıcılar';
@@ -4082,7 +4082,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprSearchPeopleHint => 'Ad, telefon, plaka veya kimlik ara';
 
   @override
-  String get apprAllPartners => 'Tüm Ortaklar';
+  String get apprAllPartners => 'Tüm İş Ortakları';
 
   @override
   String get apprAllVehicles => 'Tüm Araçlar';
@@ -4269,7 +4269,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String apprApproveNameAsPartnerQ(String name) {
-    return '$name ortak olarak onaylansın mı?';
+    return '$name iş ortağı olarak onaylansın mı?';
   }
 
   @override
@@ -4277,7 +4277,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprApprovePartnerBody =>
-      'Tüm zorunlu belgeler onaylandı. Bu ortak onaylansın mı? Kullanıcı hesabı da onaylanır.';
+      'Tüm zorunlu belgeler onaylandı. Bu iş ortağı onaylansın mı? Kullanıcı hesabı da onaylanır.';
 
   @override
   String get apprApproveMemberBody =>
@@ -4285,7 +4285,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprUnapprovePartnerBody =>
-      'Bu ortak Onaysız olarak işaretlenecek. Kullanıcı hesabı olduğu gibi kalır.';
+      'Bu iş ortağı Onaysız olarak işaretlenecek. Kullanıcı hesabı olduğu gibi kalır.';
 
   @override
   String get apprUnapproveMemberBody => 'Bu üye Onaysız olarak işaretlenecek.';
@@ -4621,7 +4621,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprNoPartnerRecord =>
-      'Bu üyenin belgenin ekleneceği bir ortak kaydı yok.';
+      'Bu üyenin belgenin ekleneceği bir iş ortağı kaydı yok.';
 
   @override
   String get apprDocAlreadyExists => 'Bu belge zaten var.';
@@ -4879,7 +4879,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get apprServicesHelp =>
-      'Bu üyenin sürücülük yaptığı ortak hizmet türleri.';
+      'Bu üyenin sürücülük yaptığı Partner Service türleri.';
 
   @override
   String get apprIdAlreadyVerified => 'Kimlik zaten doğrulandı';
@@ -8456,7 +8456,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Şirketiniz, çalışanlarının yaptığı yolculukların ödemesini yapar: şehir içi yolculuklar, planlı yolculuklar, Freight ve Courier. Her zamanki gibi rezervasyon yapın ve ödeme olarak \"Business: (şirketiniz)\" seçin.';
+      'Şirketiniz, çalışanlarının yaptığı yolculukların ödemesini yapar: şehir içi yolculuklar, planlı yolculuklar, Yük Taşıma ve Kurye. Her zamanki gibi rezervasyon yapın ve ödeme olarak \"Business: (şirketiniz)\" seçin.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8630,7 +8630,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bizRuleFreight =>
-      'Rezervasyon yapanlar Freight ve Courier rezervasyonu yapabilir';
+      'Rezervasyon yapanlar Yük Taşıma ve Kurye rezervasyonu yapabilir';
 
   @override
   String get bizSaveRules => 'Kuralları kaydet';
@@ -9784,10 +9784,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'Bu bölgede henüz İş Ortağı Hizmeti türü sunulmuyor. Hizmet bölgesini değiştirin veya destekle iletişime geçin.';
+      'Bu bölgede henüz Partner Service türü sunulmuyor. Hizmet bölgesini değiştirin veya destekle iletişime geçin.';
 
   @override
-  String get drvRegSearchServiceTypes => 'İş Ortağı Hizmeti türlerinde ara';
+  String get drvRegSearchServiceTypes => 'Partner Service türlerinde ara';
 
   @override
   String get drvRegMayNotBeEligible =>
@@ -10401,7 +10401,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'Lütfen en az bir İş Ortağı Hizmeti türü seçin.';
+      'Lütfen en az bir Partner Service türü seçin.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10473,7 +10473,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Mevcut konumunuzdan dolduruldu. Başka bir yerde çalışacaksanız değiştirin.';
 
   @override
-  String get drvRegChooseServiceType => 'İş Ortağı Hizmeti türünüzü seçin';
+  String get drvRegChooseServiceType => 'Partner Service türünüzü seçin';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -10838,7 +10838,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Tekrar çevrimiçi olup yolculuk almak için GET.credit yükleyin.';
 
   @override
-  String get drvHomeTopUp => 'Yükle';
+  String get drvHomeTopUp => 'Bakiye yükle';
 
   @override
   String get drvHomeFiltersOn => 'Filtreler açık';
@@ -11233,7 +11233,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'İş Ortağı Hizmeti türünüz burada sunulmuyor.';
+      'Partner Service türünüz burada sunulmuyor.';
 
   @override
   String get drvHomeCantGoOnlineYet => 'Henüz çevrimiçi olamazsınız';
@@ -11396,11 +11396,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'Burada İş Ortağı Hizmeti türünüz için iş yok';
+      'Burada Partner Service türünüz için iş yok';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'İş Ortağı Hizmeti türünüz bu bölgede sunulmuyor.';
+      'Partner Service türünüz bu bölgede sunulmuyor.';
 
   @override
   String get drvHomeBackOnline => 'Tekrar çevrimiçisiniz';
@@ -13806,16 +13806,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get drvCityRiderRated => 'Yolcu sizi puanladı';
 
   @override
-  String get drvCityTitle => 'Şehirler Arası';
+  String get drvCityTitle => 'City to City';
 
   @override
-  String get drvCityBlockedTitle => 'Henüz Şehirler Arası yolculuk alamazsınız';
+  String get drvCityBlockedTitle => 'Henüz City to City yolculuk alamazsınız';
 
   @override
   String get drvCitySkipNoPenalty => 'Herhangi bir talebi geçin: ceza yok';
 
   @override
-  String get drvCityNoRequestsTitle => 'Şu anda Şehirler Arası talep yok';
+  String get drvCityNoRequestsTitle => 'Şu anda City to City talep yok';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -13850,7 +13850,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çoğu güzergâh birkaç yıllık sürüş deneyimi gerektirir. Ehliyetinizin ilk verildiği tarihi ekleyin.';
 
   @override
-  String get drvCityNoTripsTitle => 'Henüz Şehirler Arası yolculuk yok';
+  String get drvCityNoTripsTitle => 'Henüz City to City yolculuk yok';
 
   @override
   String get drvCityNoTripsBody =>
@@ -14618,7 +14618,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeRideInProgressMessage =>
-      'Zaten devam eden bir yolculuğunuz var. Yenisini ayırtmadan önce onu bitirin veya iptal edin.';
+      'Zaten devam eden bir yolculuğunuz var. Yenisini rezerve etmeden önce onu bitirin veya iptal edin.';
 
   @override
   String get homeViewRide => 'Yolculuğu gör';
@@ -15764,10 +15764,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Burada yalnızca bu yolculuğun yolcusu ve sürücüsü sohbet edebilir.';
 
   @override
-  String get tripChatYourDriverC2c => 'Sürücünüz · Şehirler Arası';
+  String get tripChatYourDriverC2c => 'Sürücünüz · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Yolcunuz · Şehirler Arası';
+  String get tripChatYourPassengerC2c => 'Yolcunuz · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -17460,13 +17460,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get accountPosterBody =>
-      'Bu kodla kaydol, ikimiz de yolculuklarda harcayabileceğimiz bonus GET.coin kazanalım.';
+      'Bu kodla kaydolun, ikimiz de yolculuklarda harcayabileceğimiz bonus GET.coin kazanalım.';
 
   @override
-  String get accountPosterForYou => 'senin için';
+  String get accountPosterForYou => 'sizin için';
 
   @override
-  String get accountPosterForYourFriend => 'arkadaşın için';
+  String get accountPosterForYourFriend => 'arkadaşınız için';
 
   @override
   String accountPosterForName(String name) {
@@ -17474,10 +17474,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get accountPosterYourReferralCode => 'DAVET KODUN';
+  String get accountPosterYourReferralCode => 'DAVET KODUNUZ';
 
   @override
-  String get accountPosterScan => 'GET.ride\'ı indirip katılmak için tara';
+  String get accountPosterScan => 'GET.ride\'ı indirip katılmak için tarayın';
 
   @override
   String get accountYourInviteCard => 'Davet kartınız';
@@ -18156,7 +18156,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get accountVerifyLaterBody =>
-      'Uygulamayı gezebilirsiniz, ancak kimliğiniz doğrulanana kadar yolculuk ayırtma ve sürücülük kilitli kalır. İstediğiniz zaman Book veya Drive üzerinden doğrulayabilirsiniz.';
+      'Uygulamayı gezebilirsiniz, ancak kimliğiniz doğrulanana kadar yolculuk rezervasyonu ve sürücülük kilitli kalır. İstediğiniz zaman Book veya Drive üzerinden doğrulayabilirsiniz.';
 
   @override
   String get accountLater => 'Sonra';
@@ -18704,7 +18704,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get courierAddonMoreFloors => 'Daha fazla kat';
 
   @override
-  String get courierAddonStairsDrop => 'Teslim noktasında merdiven';
+  String get courierAddonStairsDrop => 'Teslimat noktasında merdiven';
 
   @override
   String get courierAddonFloorsNoLift => 'Asansörsüz katlar';
@@ -18848,7 +18848,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get courierPickup => 'Alış noktası';
 
   @override
-  String get courierDropOff => 'Teslim noktası';
+  String get courierDropOff => 'Teslimat noktası';
 
   @override
   String get courierRecipient => 'Alıcı';
@@ -19232,7 +19232,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get freightOfferGone => 'Bu teklif artık geçerli değil.';
 
   @override
-  String get cityToCity => 'Şehirler Arası';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19253,7 +19253,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Henüz Şehirler Arası yolculuk yok. Yukarıdan bir tane planlayın.';
+      'Henüz City to City yolculuk yok. Yukarıdan bir tane planlayın.';
 
   @override
   String get cityOffersFromDrivers => 'Sürücülerden teklifler';
@@ -19919,7 +19919,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Önerilen $suggested: tarife $card + Şehirler Arası $addOn';
+    return 'Önerilen $suggested: tarife $card + City to City $addOn';
   }
 
   @override
@@ -19930,7 +19930,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Şehirler Arası henüz $place için kullanılamıyor.';
+    return 'City to City henüz $place için kullanılamıyor.';
   }
 
   @override
@@ -20962,10 +20962,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get familyRemove => 'Çıkar';
 
   @override
-  String get familyTitle => 'Aile';
+  String get familyTitle => 'Family';
 
   @override
-  String get familyNotAvailable => 'Aile henüz bölgenizde kullanılamıyor';
+  String get familyNotAvailable => 'Family henüz bölgenizde kullanılamıyor';
 
   @override
   String get familyRideAsFamily => 'Aile olarak yolculuk edin';

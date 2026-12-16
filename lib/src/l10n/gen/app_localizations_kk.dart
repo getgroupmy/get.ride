@@ -737,7 +737,7 @@ class AppLocalizationsKk extends AppLocalizations {
       'Болдырылмады. Ештеңе алынған жоқ; сілтеме арқылы төленгені қайтарылады.';
 
   @override
-  String get gigDelCancelDelivery => 'Жеткізуді болдырмау';
+  String get gigDelCancelDelivery => 'Жеткізуден бас тарту';
 
   @override
   String gigDelDepositRefund(String amount) {
@@ -2343,7 +2343,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get gigTripThePassenger => 'жолаушы';
 
   @override
-  String get gigTripCancel => 'Болдырмау';
+  String get gigTripCancel => 'Бас тарту';
 
   @override
   String gigTripPlaceToPlace(String from, String to) {
@@ -3416,7 +3416,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get gigTripNotAcceptedInTime =>
-      'Уақытында қабылданбады: аяқталды, ештеңе сақталмады. Қайта жіберіңіз немесе болдырмаңыз.';
+      'Уақытында қабылданбады: аяқталды, ештеңе сақталмады. Қайта жіберіңіз немесе бас тартыңыз.';
 
   @override
   String gigTripEndsIn(String time) {
@@ -3433,7 +3433,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get gigTripKeepRoute => 'Қабылданған маршрутты сақтау';
 
   @override
-  String get gigTripCancelMygig => 'myGiG болдырмау';
+  String get gigTripCancelMygig => 'myGiG-тен бас тарту';
 
   @override
   String get gigTripNewPrice => 'Жаңа баға';
@@ -4243,7 +4243,7 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get apprCancel => 'Болдырмау';
+  String get apprCancel => 'Бас тарту';
 
   @override
   String get apprCantChangeVehicleStatus =>
@@ -5974,7 +5974,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get meterStatusForHire => 'БОС';
 
   @override
-  String get meterFare => 'ТӨЛЕМ';
+  String get meterFare => 'БАҒА';
 
   @override
   String meterInclExtras(String amount) {
@@ -6078,7 +6078,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String meterHireEnded(String fare) {
-    return 'Сапар аяқталды · төлем $fare';
+    return 'Сапар аяқталды · баға $fare';
   }
 
   @override
@@ -6797,7 +6797,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get teleKmNote =>
-      'Болжамды: сапар алынған кездегі қолданбаның отырғызу орнына дейінгі маршруты және тапсырыстың қашықтығы. Нақты: телефонның GPS ізі немесе оқу құрылғысы қосылған кезде көліктің одометрі.';
+      'Болжамды: сапар алынған кездегі қолданбаның отырғызу орнына дейінгі маршруты және бронның қашықтығы. Нақты: телефонның GPS ізі немесе оқу құрылғысы қосылған кезде көліктің одометрі.';
 
   @override
   String get teleNoActualKm =>
@@ -7042,7 +7042,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dispPassengers => 'Жолаушылар';
 
   @override
-  String get dispFare => 'Төлем';
+  String get dispFare => 'Баға';
 
   @override
   String get dispFixedFare => 'Тұрақты баға';
@@ -7052,7 +7052,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get dispEstimateHelp =>
-      'Әдеттегі тапсырыс сияқты есептеледі; орынды картадан таңдаңыз.';
+      'Әдеттегі брон сияқты есептеледі; орынды картадан таңдаңыз.';
 
   @override
   String dispStandFeeIs(String fee) {
@@ -7116,12 +7116,11 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dispSearchGroups => 'Топтарды іздеу';
 
   @override
-  String get dispNearbyDriversNormal =>
-      'Жақын жүргізушілер · әдеттегі тапсырыс';
+  String get dispNearbyDriversNormal => 'Жақын жүргізушілер · әдеттегі брон';
 
   @override
   String get dispNearbyHelp =>
-      'Қолданбада жасалған тапсырыс сияқты жақын жүргізушілерге жіберіледі (баға да, тарату ережелері де бірдей).';
+      'Қолданбада жасалған брон сияқты жақын жүргізушілерге жіберіледі (баға да, тарату ережелері де бірдей).';
 
   @override
   String dispGroupOneDriver(String howItWorks) {
@@ -7278,8 +7277,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get dispAnyNearbyDriver => 'Кез келген жақын жүргізуші';
 
   @override
-  String get dispWidenBeyondGroup =>
-      'Әдеттегі тапсырыс сияқты топтан тыс кеңейту';
+  String get dispWidenBeyondGroup => 'Әдеттегі брон сияқты топтан тыс кеңейту';
 
   @override
   String get dispPickADriver => 'Жүргізушіні таңдаңыз';
@@ -8487,7 +8485,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get bizIntro =>
-      'Компанияңыз оның қызметкерлері тапсырыс берген сапарлар үшін төлейді: қала ішіндегі сапарлар, жоспарланған сапарлар, Freight және Courier. Әдеттегідей тапсырыс беріп, төлем ретінде \"Business: (компанияңыз)\" таңдаңыз.';
+      'Компанияңыз оның қызметкерлері брондаған сапарлар үшін төлейді: қала ішіндегі сапарлар, жоспарланған сапарлар, Жүк тасымалы және Курьер. Әдеттегідей брондап, төлем ретінде \"Business: (компанияңыз)\" таңдаңыз.';
 
   @override
   String bizInvitedAs(String role) {
@@ -8524,14 +8522,14 @@ class AppLocalizationsKk extends AppLocalizations {
       'get.ride компания құжаттарын тексереді. Мақұлданғаннан кейін тапсырыс бере аласыз.';
 
   @override
-  String get bizPausedNote => 'Бұл аккаунттағы тапсырыстар тоқтатылды.';
+  String get bizPausedNote => 'Бұл аккаунттағы брондар тоқтатылды.';
 
   @override
-  String get bizBookingsPaused => 'Тапсырыстар тоқтатылды';
+  String get bizBookingsPaused => 'Брондар тоқтатылды';
 
   @override
   String bizInvoiceOverdue(String invoice) {
-    return '$invoice шот-фактурасының мерзімі өтті. Ол төленгеннен кейін тапсырыстар жалғасады.';
+    return '$invoice шот-фактурасының мерзімі өтті. Ол төленгеннен кейін брондар жалғасады.';
   }
 
   @override
@@ -8661,7 +8659,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get bizRuleFreight =>
-      'Тапсырыс берушілер Freight және Courier тапсырыс бере алады';
+      'Брондаушылар Жүк тасымалы мен Курьерді брондай алады';
 
   @override
   String get bizSaveRules => 'Ережелерді сақтау';
@@ -8687,7 +8685,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String myQrBookingDirectly(String driver) {
-    return '$driver жүргізушісіне тікелей тапсырыс';
+    return '$driver жүргізушісін тікелей брондау';
   }
 
   @override
@@ -9167,7 +9165,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get identStillChecked =>
-      'ID-іңізді әлі біздің топ тексеріп жатыр. Мақұлданғаннан кейін тапсырыс беру және жүргізу ашылады, біз сізге хабарлаймыз.';
+      'ID-іңізді әлі біздің топ тексеріп жатыр. Мақұлданғаннан кейін брондау және жүргізу ашылады, біз сізге хабарлаймыз.';
 
   @override
   String get identYesSave => 'Иә, сақтап жалғастыру';
@@ -9434,11 +9432,11 @@ class AppLocalizationsKk extends AppLocalizations {
   String get reviewAsDriver => 'Жүргізуші ретінде';
 
   @override
-  String get reviewTopUp => 'GET.wallet толтыру';
+  String get reviewTopUp => 'GET.wallet толықтыру';
 
   @override
   String get reviewTopUpHelp =>
-      'Демо аккаунт: толтыру бірден сәтті өтеді және нақты ақша қозғалмайды.';
+      'Демо аккаунт: толықтыру бірден сәтті өтеді және нақты ақша қозғалмайды.';
 
   @override
   String get reviewNotEnoughCash =>
@@ -9819,10 +9817,10 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get drvRegNoServiceTypes =>
-      'Бұл аймақта әзірге Серіктес қызметі түрі жоқ. Қызмет аймағын өзгертіңіз немесе қолдау қызметіне хабарласыңыз.';
+      'Бұл аймақта әзірге Partner Service түрі жоқ. Қызмет аймағын өзгертіңіз немесе қолдау қызметіне хабарласыңыз.';
 
   @override
-  String get drvRegSearchServiceTypes => 'Серіктес қызметі түрлерін іздеу';
+  String get drvRegSearchServiceTypes => 'Partner Service түрлерін іздеу';
 
   @override
   String get drvRegMayNotBeEligible =>
@@ -10440,7 +10438,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get drvRegSelectServiceType =>
-      'Кемінде бір Серіктес қызметі түрін таңдаңыз.';
+      'Кемінде бір Partner Service түрін таңдаңыз.';
 
   @override
   String drvRegNotOfferedInArea(String services) {
@@ -10512,7 +10510,7 @@ class AppLocalizationsKk extends AppLocalizations {
       'Қазіргі орналасқан жеріңізден толтырылды. Басқа жерде жұмыс істесеңіз, өзгертіңіз.';
 
   @override
-  String get drvRegChooseServiceType => 'Серіктес қызметі түрін таңдаңыз';
+  String get drvRegChooseServiceType => 'Partner Service түрін таңдаңыз';
 
   @override
   String drvRegChooseServiceTypeSub(String area) {
@@ -10875,10 +10873,10 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get drvHomeTopUpCreditBody =>
-      'Қайта желіге шығып, сапар алу үшін GET.credit толтырыңыз.';
+      'Қайта желіге шығып, сапар алу үшін GET.credit толықтырыңыз.';
 
   @override
-  String get drvHomeTopUp => 'Толтыру';
+  String get drvHomeTopUp => 'Толықтыру';
 
   @override
   String get drvHomeFiltersOn => 'Сүзгілер қосулы';
@@ -11274,7 +11272,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get drvHomeTypeNotOfferedHere =>
-      'Сіздің Серіктес қызметі түріңіз мұнда ұсынылмайды.';
+      'Сіздің Partner Service түріңіз мұнда ұсынылмайды.';
 
   @override
   String get drvHomeCantGoOnlineYet => 'Әзірге желіге шыға алмайсыз';
@@ -11437,11 +11435,11 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get drvHomeNoJobsForType =>
-      'Мұнда Серіктес қызметі түріңізге тапсырыс жоқ';
+      'Мұнда Partner Service түріңізге тапсырыс жоқ';
 
   @override
   String get drvHomeTypeNotOfferedArea =>
-      'Сіздің Серіктес қызметі түріңіз бұл аймақта ұсынылмайды.';
+      'Сіздің Partner Service түріңіз бұл аймақта ұсынылмайды.';
 
   @override
   String get drvHomeBackOnline => 'Сіз қайта желідесіз';
@@ -11864,7 +11862,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String drvTripReturnOutward(String waitLabel, String waitRule) {
-    return 'Түсіргеннен кейін алу орнына оралыңыз. $waitLabel, $waitRule.';
+    return 'Түсіргеннен кейін отырғызу орнына оралыңыз. $waitLabel, $waitRule.';
   }
 
   @override
@@ -11877,15 +11875,15 @@ class AppLocalizationsKk extends AppLocalizations {
       'Қайту жолы: сәлемдеме жіберушіге қайтарылуда.';
 
   @override
-  String get drvTripReturnHeading => 'Қайту жолы: алу орнына оралудасыз.';
+  String get drvTripReturnHeading => 'Қайту жолы: отырғызу орнына оралудасыз.';
 
   @override
   String drvTripReturnHeadingWait(String fee) {
-    return 'Қайту жолы: алу орнына оралудасыз. Күту $fee қосты.';
+    return 'Қайту жолы: отырғызу орнына оралудасыз. Күту $fee қосты.';
   }
 
   @override
-  String get drvTripRoundTrip => 'Барып-қайту';
+  String get drvTripRoundTrip => 'Бару-қайту';
 
   @override
   String get drvTripReturnToSender => 'Жіберушіге қайтару';
@@ -11912,7 +11910,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get drvTripReturnPendingProblem =>
-      'Қайту жолын түсіру орнында бастаңыз; сапар алу орнында аяқталады.';
+      'Қайту жолын түсіру орнында бастаңыз; сапар отырғызу орнында аяқталады.';
 
   @override
   String get drvTripHandover => 'Сапарды тапсыру';
@@ -13853,18 +13851,18 @@ class AppLocalizationsKk extends AppLocalizations {
   String get drvCityRiderRated => 'Жолаушы сізді бағалады';
 
   @override
-  String get drvCityTitle => 'Қаладан қалаға';
+  String get drvCityTitle => 'City to City';
 
   @override
   String get drvCityBlockedTitle =>
-      'Әзірге Қаладан қалаға сапарларын ала алмайсыз';
+      'Әзірге City to City сапарларын ала алмайсыз';
 
   @override
   String get drvCitySkipNoPenalty =>
       'Кез келген сұрауды өткізіп жіберіңіз: айыппұл жоқ';
 
   @override
-  String get drvCityNoRequestsTitle => 'Қазір Қаладан қалаға сұраулары жоқ';
+  String get drvCityNoRequestsTitle => 'Қазір City to City сұраулары жоқ';
 
   @override
   String get drvCityNoRequestsBody =>
@@ -13899,7 +13897,7 @@ class AppLocalizationsKk extends AppLocalizations {
       'Көп бағыттарға бірнеше жыл жүргізу өтілі қажет. Куәлігіңіз алғаш берілген күнді қосыңыз.';
 
   @override
-  String get drvCityNoTripsTitle => 'Әзірге Қаладан қалаға сапарлары жоқ';
+  String get drvCityNoTripsTitle => 'Әзірге City to City сапарлары жоқ';
 
   @override
   String get drvCityNoTripsBody =>
@@ -14424,7 +14422,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get homeBusyLevel => 'Сұраныс деңгейі';
 
   @override
-  String get homeFaresHereNow => 'Мұндағы қазіргі жол ақысы';
+  String get homeFaresHereNow => 'Мұндағы қазіргі бағалар';
 
   @override
   String get homePickupWait => 'Күту уақыты';
@@ -14506,11 +14504,11 @@ class AppLocalizationsKk extends AppLocalizations {
   String get homeOk => 'ОК';
 
   @override
-  String get homeFareDetails => 'Жол ақысы туралы';
+  String get homeFareDetails => 'Баға туралы';
 
   @override
   String homeFareDetailsFor(String service) {
-    return '$service жол ақысы туралы';
+    return '$service бағасы туралы';
   }
 
   @override
@@ -14530,7 +14528,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get homeRequestExpiredOffer =>
-      'Уақытында жүргізуші табылмады. Жол ақысын көтеріп, қайта көріңіз.';
+      'Уақытында жүргізуші табылмады. Бағаны көтеріп, қайта көріңіз.';
 
   @override
   String get homeRequestExpiredRetry =>
@@ -14588,7 +14586,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String homeAirportFareAmount(String amount) {
-    return 'Әуежай ақысы: $amount';
+    return 'Әуежай бағасы: $amount';
   }
 
   @override
@@ -14893,7 +14891,7 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get confirmFareDetails => 'Жол ақысы туралы';
+  String get confirmFareDetails => 'Баға туралы';
 
   @override
   String confirmSeatsEta(String seats, String minutes) {
@@ -14901,14 +14899,14 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get confirmEditFare => 'Жол ақысын өзгерту';
+  String get confirmEditFare => 'Бағаны өзгерту';
 
   @override
-  String get confirmRecommendedFare => 'Ұсынылатын жол ақысы';
+  String get confirmRecommendedFare => 'Ұсынылатын баға';
 
   @override
   String confirmRecommendedFareAmount(String amount) {
-    return 'Ұсынылатын жол ақысы: $amount';
+    return 'Ұсынылатын баға: $amount';
   }
 
   @override
@@ -14923,17 +14921,17 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String confirmLowerFareBy(String amount) {
-    return 'Жол ақысын $amount азайту';
+    return 'Бағаны $amount азайту';
   }
 
   @override
   String confirmRaiseFareBy(String amount) {
-    return 'Жол ақысын $amount көбейту';
+    return 'Бағаны $amount көбейту';
   }
 
   @override
   String get confirmFareExcludes =>
-      'Жол ақысына штатқа кіру салығы, ақылы жол мен тұрақ ақысы кірмейді';
+      'Бағаға штатқа кіру салығы, ақылы жол мен тұрақ ақысы кірмейді';
 
   @override
   String get confirmPaymentMethod => 'Төлем әдісі';
@@ -14965,7 +14963,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get confirmSave => 'Сақтау';
 
   @override
-  String get confirmCalculatingFare => 'Жол ақысы есептелуде';
+  String get confirmCalculatingFare => 'Баға есептелуде';
 
   @override
   String get confirmAddStopWorking => 'Аялдаманың сапарға қосатыны есептелуде…';
@@ -14990,7 +14988,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String confirmDemandFareDetails(String headline) {
-    return '$headline. Жол ақысы туралы';
+    return '$headline. Баға туралы';
   }
 
   @override
@@ -15004,7 +15002,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String confirmMinimumFare(String amount) {
-    return 'Ең төменгі жол ақысы $amount';
+    return 'Ең төменгі баға $amount';
   }
 
   @override
@@ -15012,27 +15010,27 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get confirmRecommendedFareTapToOffer =>
-      'Ұсынылатын жол ақысы · өз бағаңызды ұсыну үшін түртіңіз';
+      'Ұсынылатын баға · өз бағаңызды ұсыну үшін түртіңіз';
 
   @override
-  String get confirmOfferYourFare => 'Жол ақысын ұсыну';
+  String get confirmOfferYourFare => 'Бағаңызды ұсыну';
 
   @override
   String get confirmDriversSeeFare =>
-      'Жүргізушілер бұл ақыны көріп, қабылдай немесе қарсы баға ұсына алады.';
+      'Жүргізушілер бұл бағаны көріп, қабылдай немесе қарсы баға ұсына алады.';
 
   @override
-  String get confirmSetFare => 'Ақыны белгілеу';
+  String get confirmSetFare => 'Бағаны белгілеу';
 
   @override
-  String get confirmUseRecommendedFare => 'Ұсынылатын ақыны пайдалану';
+  String get confirmUseRecommendedFare => 'Ұсынылатын бағаны пайдалану';
 
   @override
-  String get confirmYouCanChangeFare => 'Ұсынылатын ақыны өзгертуге болады';
+  String get confirmYouCanChangeFare => 'Ұсынылатын бағаны өзгертуге болады';
 
   @override
   String get confirmFareDoesntInclude =>
-      'Жол ақысына штатқа кіру салығы, ақылы жол мен тұрақ ақысы кірмейді';
+      'Бағаға штатқа кіру салығы, ақылы жол мен тұрақ ақысы кірмейді';
 
   @override
   String confirmAutoAcceptNearest(String amount) {
@@ -15224,7 +15222,7 @@ class AppLocalizationsKk extends AppLocalizations {
       'Жүргізуші ақылы жол немесе басқа ақыларды қосты.';
 
   @override
-  String get confirmTripFare => 'Сапар ақысы';
+  String get confirmTripFare => 'Сапар бағасы';
 
   @override
   String get confirmTolls => 'Ақылы жол';
@@ -15317,7 +15315,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String trackHandoverAskBody(String who) {
-    return '$who сізді көлік тұрған жерде қарсы алып, қалған жолға апарады. Жол ақысы өзгермейді.';
+    return '$who сізді көлік тұрған жерде қарсы алып, қалған жолға апарады. Баға өзгермейді.';
   }
 
   @override
@@ -15479,7 +15477,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String trackYouRaisedFareTo(String fare) {
-    return 'Жол ақысын $fare дейін көтердіңіз. Қайта іздеуде.';
+    return 'Бағаны $fare дейін көтердіңіз. Қайта іздеуде.';
   }
 
   @override
@@ -15487,7 +15485,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get trackNoDriverHigherFare =>
-      'Уақытында жүргізуші табылмады. Жол ақысын көтеріп, қайта көріңіз.';
+      'Уақытында жүргізуші табылмады. Бағаны көтеріп, қайта көріңіз.';
 
   @override
   String get trackNoDriverTryAgain =>
@@ -15497,7 +15495,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get trackOk => 'ОК';
 
   @override
-  String get trackYouRaisedFare => 'Жол ақысын көтердіңіз';
+  String get trackYouRaisedFare => 'Бағаны көтердіңіз';
 
   @override
   String get trackOfferChanged => 'Бұл ұсыныс сіз қабылдағанға дейін өзгерді.';
@@ -15566,7 +15564,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get trackCancelRide => 'Сапардан бас тарту';
 
   @override
-  String get trackTripFare => 'Сапар ақысы';
+  String get trackTripFare => 'Сапар бағасы';
 
   @override
   String get trackTolls => 'Ақылы жол';
@@ -15696,11 +15694,11 @@ class AppLocalizationsKk extends AppLocalizations {
   String get trackNoOffersYet => 'Әзірге ұсыныс жоқ';
 
   @override
-  String get trackRaiseAndSearch => 'Жол ақысын көтеріп, қайта іздеңіз';
+  String get trackRaiseAndSearch => 'Бағаны көтеріп, қайта іздеңіз';
 
   @override
   String trackFareMaxed(String fare) {
-    return '$fare жол ақыңыз ең жоғары деңгейде. Жақын жүргізушілер оны әлі де қабылдай алады.';
+    return '$fare бағаңыз ең жоғары деңгейде. Жақын жүргізушілер оны әлі де қабылдай алады.';
   }
 
   @override
@@ -15816,10 +15814,10 @@ class AppLocalizationsKk extends AppLocalizations {
       'Мұнда тек осы сапардың жолаушысы мен жүргізушісі сөйлесе алады.';
 
   @override
-  String get tripChatYourDriverC2c => 'Жүргізушіңіз · Қалааралық';
+  String get tripChatYourDriverC2c => 'Жүргізушіңіз · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Жолаушыңыз · Қалааралық';
+  String get tripChatYourPassengerC2c => 'Жолаушыңыз · City to City';
 
   @override
   String tripCallPeer(String name) {
@@ -16080,7 +16078,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get tripSafetyReportIncludes =>
-      'Сапар, бағыт, жол ақысы және жүргізуші хабарламаңызға қосылады.';
+      'Сапар, бағыт, баға және жүргізуші хабарламаңызға қосылады.';
 
   @override
   String get tripSafetyTellUsMore => 'Толығырақ айтыңыз (міндетті емес)';
@@ -16231,7 +16229,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String tripScheduledPromo(String code, String amount) {
-    return 'Промо $code · жол ақысынан шамамен −$amount жеңілдік';
+    return 'Промо $code · бағадан шамамен −$amount жеңілдік';
   }
 
   @override
@@ -16435,7 +16433,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get placesAirportFee => 'Әуежай ақысы';
 
   @override
-  String get placesAddedToFare => 'Жол ақысына қосылады';
+  String get placesAddedToFare => 'Бағаға қосылады';
 
   @override
   String get placesConfirmPickup => 'Отырғызуды растау';
@@ -16594,7 +16592,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String placesFareIncludes(String charges) {
-    return 'Жол ақысына $charges кіреді';
+    return 'Бағаға $charges кіреді';
   }
 
   @override
@@ -16941,11 +16939,11 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String walletPlusUpTo(String amount) {
-    return 'Бір сапарға $amount дейін жеңілдік. Жүргізуші бәрібір толық ақы алады.';
+    return 'Бір сапарға $amount дейін жеңілдік. Жүргізуші бәрібір толық баға алады.';
   }
 
   @override
-  String get walletPlusDriverFullFare => 'Жүргізуші бәрібір толық ақы алады.';
+  String get walletPlusDriverFullFare => 'Жүргізуші бәрібір толық баға алады.';
 
   @override
   String get walletPlusPriority => 'Басым іздеу';
@@ -17506,13 +17504,13 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get accountPosterBody =>
-      'Осы кодпен тіркел, екеуміз де сапарларға жұмсауға болатын бонус GET.coin аламыз.';
+      'Осы кодпен тіркеліңіз, екеуміз де сапарларға жұмсауға болатын бонус GET.coin аламыз.';
 
   @override
-  String get accountPosterForYou => 'саған';
+  String get accountPosterForYou => 'сізге';
 
   @override
-  String get accountPosterForYourFriend => 'досыңа';
+  String get accountPosterForYourFriend => 'досыңызға';
 
   @override
   String accountPosterForName(String name) {
@@ -17520,10 +17518,10 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get accountPosterYourReferralCode => 'СЕНІҢ ШАҚЫРУ КОДЫҢ';
+  String get accountPosterYourReferralCode => 'СІЗДІҢ ШАҚЫРУ КОДЫҢЫЗ';
 
   @override
-  String get accountPosterScan => 'GET.ride жүктеп, қосылу үшін сканерле';
+  String get accountPosterScan => 'GET.ride жүктеп, қосылу үшін сканерлеңіз';
 
   @override
   String get accountYourInviteCard => 'Шақыру картаңыз';
@@ -19285,7 +19283,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get freightOfferGone => 'Бұл ұсыныс енді жоқ.';
 
   @override
-  String get cityToCity => 'Қалааралық';
+  String get cityToCity => 'City to City';
 
   @override
   String get cityHeroTitle =>
@@ -19306,7 +19304,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get cityNoTrips =>
-      'Әзірге Қалааралық сапарлар жоқ. Жоғарыда біреуін жоспарлаңыз.';
+      'Әзірге City to City сапарлары жоқ. Жоғарыда біреуін жоспарлаңыз.';
 
   @override
   String get cityOffersFromDrivers => 'Жүргізушілердің ұсыныстары';
@@ -19477,14 +19475,14 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get cityPickupAtAddress => 'Мекенжайдан алу';
+  String get cityPickupAtAddress => 'Мекенжайдан отырғызу';
 
   @override
-  String get cityDoorPickup => 'Есіктен алу';
+  String get cityDoorPickup => 'Есіктен отырғызу';
 
   @override
   String cityDoorPickupExtra(String amount) {
-    return 'Есіктен алу, + $amount';
+    return 'Есіктен отырғызу, + $amount';
   }
 
   @override
@@ -19789,7 +19787,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String cityDoorPickupWithin(String km, String price) {
-    return 'Бағыттан $km км шегінде есіктен алу, әр км-ге + $price';
+    return 'Бағыттан $km км шегінде есіктен отырғызу, әр км-ге + $price';
   }
 
   @override
@@ -19867,10 +19865,10 @@ class AppLocalizationsKk extends AppLocalizations {
   String get cityHeadCheck => 'Сапарыңызды тексеріңіз';
 
   @override
-  String get cityPickupAddress => 'Алу мекенжайы';
+  String get cityPickupAddress => 'Отырғызу мекенжайы';
 
   @override
-  String get cityDropAddress => 'Түсу мекенжайы';
+  String get cityDropAddress => 'Түсіру мекенжайы';
 
   @override
   String get cityTimeToLeave => 'Жолға шығу уақыты';
@@ -19969,7 +19967,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String citySuggested(String suggested, String card, String addOn) {
-    return 'Ұсынылған $suggested: тариф $card + Қалааралық $addOn';
+    return 'Ұсынылған $suggested: тариф $card + City to City $addOn';
   }
 
   @override
@@ -19980,7 +19978,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String cityNotAvailableFrom(String place) {
-    return 'Қалааралық әзірге $place үшін қолжетімді емес.';
+    return 'City to City әзірге $place үшін қолжетімді емес.';
   }
 
   @override
@@ -19993,7 +19991,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get cityPickOnMap => 'Картадан таңдау';
 
   @override
-  String get cityChooseAnotherPickup => 'Басқа алу орнын таңдау';
+  String get cityChooseAnotherPickup => 'Басқа отырғызу орнын таңдау';
 
   @override
   String get cityPaidThanks => 'Төленді. Рахмет.';
@@ -20157,7 +20155,7 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get hireSetPickup => 'Алу орнын көрсету';
+  String get hireSetPickup => 'Отырғызу орнын көрсету';
 
   @override
   String get hireWhereToOptional => 'Қайда? (міндетті емес)';
@@ -20167,11 +20165,11 @@ class AppLocalizationsKk extends AppLocalizations {
       'Жүргізуші сізбен бірге болады; кез келген уақытта аялдама қосыңыз';
 
   @override
-  String get hireNoDropOff => 'Түсу орны жоқ';
+  String get hireNoDropOff => 'Түсіру орны жоқ';
 
   @override
   String get hireSetPickupForPrices =>
-      'Бағаларды көру үшін алу орнын көрсетіңіз.';
+      'Бағаларды көру үшін отырғызу орнын көрсетіңіз.';
 
   @override
   String get hireNoVehicleHourly =>
@@ -20222,7 +20220,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get hireExtendTheHireQuestion => 'Жалдауды ұзартасыз ба?';
 
   @override
-  String get hireCancel => 'Болдырмау';
+  String get hireCancel => 'Бас тарту';
 
   @override
   String get hireExtend => 'Ұзарту';
@@ -20674,7 +20672,7 @@ class AppLocalizationsKk extends AppLocalizations {
       'Ол енді сіздің My Ride сұраныстарыңызды алмайды. Оны кодымен қайта қоса аласыз.';
 
   @override
-  String get myRideCancel => 'Болдырмау';
+  String get myRideCancel => 'Бас тарту';
 
   @override
   String get myRideRemove => 'Өшіру';
@@ -20802,7 +20800,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get myRideMaxDistanceHelp =>
-      'Сұранысыңызды алдымен тек алу орныңызға осыншалық жақын жүргізушілер алады. Орны белгісіз жүргізушілер де алады.';
+      'Сұранысыңызды алдымен тек отырғызу орныңызға осыншалық жақын жүргізушілер алады. Орны белгісіз жүргізушілер де алады.';
 
   @override
   String get myRideNoLimit => 'Шексіз';
@@ -20824,7 +20822,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get familyAddChildNoPhoneSub =>
-      'Сізге бағынышты профиль. Сапарларын сіз брондайсыз; жүргізуші алу кодын тексереді.';
+      'Сізге бағынышты профиль. Сапарларын сіз брондайсыз; жүргізуші отырғызу кодын тексереді.';
 
   @override
   String get familyAskMoreTitle => 'Көбірек мүше сұрау';
@@ -20847,7 +20845,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get familyAskWhy => 'Себебі (міндетті емес)';
 
   @override
-  String get familyCancel => 'Болдырмау';
+  String get familyCancel => 'Бас тарту';
 
   @override
   String get familySend => 'Жіберу';
@@ -20960,7 +20958,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get familyChildCodeNote =>
-      'Жүргізуші әр алу кезінде жаңа 4 таңбалы кодты тексереді.';
+      'Жүргізуші әр отырғызу кезінде жаңа 4 таңбалы кодты тексереді.';
 
   @override
   String get familyDateOfBirth => 'Туған күні';
@@ -21010,11 +21008,11 @@ class AppLocalizationsKk extends AppLocalizations {
   String get familyRemove => 'Шығару';
 
   @override
-  String get familyTitle => 'Отбасы';
+  String get familyTitle => 'Family';
 
   @override
   String get familyNotAvailable =>
-      'Отбасы әзірге сіздің өңіріңізде қолжетімді емес';
+      'Family әзірге сіздің өңіріңізде қолжетімді емес';
 
   @override
   String get familyRideAsFamily => 'Отбасымен бірге жүріңіз';
@@ -21084,7 +21082,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get familyRowServices => 'Қызметтер';
 
   @override
-  String get familyPickupCode => 'Алу коды';
+  String get familyPickupCode => 'Отырғызу коды';
 
   @override
   String get familyRowNewDigits => 'Әр сапарда жаңа 4 таңба';
@@ -21339,12 +21337,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String familyChildsCode(String name) {
-    return '$name: алу коды';
+    return '$name: отырғызу коды';
   }
 
   @override
   String get familyCodeChecked =>
-      'Код тексерілді. Алу және түсіру кезінде хабарлама аласыз.';
+      'Код тексерілді. Отырғызу және түсіру кезінде хабарлама аласыз.';
 
   @override
   String get familyCodeLocked =>
@@ -21352,7 +21350,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get familyCodeNeeded =>
-      'Сапар кодсыз басталмайды. Алу және түсіру кезінде хабарлама аласыз.';
+      'Сапар кодсыз басталмайды. Отырғызу және түсіру кезінде хабарлама аласыз.';
 
   @override
   String get familyNewCode => 'Жаңа код';
