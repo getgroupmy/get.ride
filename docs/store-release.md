@@ -422,8 +422,10 @@ Five plugins (`firebase_core`, `flutter_callkit_incoming`,
 `flutter_native_contact_picker`, `flutter_tts`, `flutter_webrtc`) still apply
 the Kotlin Gradle Plugin, which Flutter warns a future release will refuse to
 build; all five were on their latest versions when this was written. To move
-Flutter on: change all seven `flutter-version` lines in one PR, and merge it
-only when the Flutter workflow (Android build included) is green. Upgrade the
+Flutter on: change all seven `flutter-version` lines, and `FLUTTER_VERSION`
+in `deploy/web/Dockerfile` (the web image GET.host builds), in one PR, and
+merge it only when the Flutter workflow (Android build included) and the Web
+image workflow are green. Upgrade the
 plugins first once their authors ship versions without the old plugin.
 
 ## When something goes wrong
