@@ -62,6 +62,12 @@ reset role;
 select set_config('request.jwt.claims', '', true);
 insert into public.sms_outbox (channel, to_phone, body)
 values ('otp', '+60100005411', 'Test 541 SMS: Test 541: all done. Code 4321.');
+do $$ begin raise notice 'diag 0541: sent=% | outbox=% | lang=% | phone=% | direct=%',
+  pg_temp.sent('+60100005411', 'otp'),
+  (select string_agg(body, ' || ') from public.sms_outbox where to_phone = '+60100005411'),
+  (select coalesce(language, device_language) from public.profiles where id = '00000000-0000-0000-0000-0000000541d1'),
+  (select phone from public.profiles where id = '00000000-0000-0000-0000-0000000541d1'),
+  public.server_localize_text('Test 541 SMS: Test 541: all done. Code 4321.', 'zh_MY'); end $$;
 select pg_temp.check(pg_temp.sent('+60100005411', 'otp')
   = '测试 541 短信：测试 541：完成。 代码 4321。', 'an SMS in the account''s language, the notice inside translated');
 insert into public.sms_outbox (channel, to_phone, body)
