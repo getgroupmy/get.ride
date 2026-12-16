@@ -24,6 +24,7 @@
 import 'my_ride.dart';
 import 'referral.dart';
 import 'wallet_qr.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The host a QR's link is on: an app link on Android and iOS, and the web
 /// app everywhere else.
@@ -68,9 +69,9 @@ enum QrKind {
 
   /// What scanning it does, for the My QR page.
   String get description => switch (this) {
-    QrKind.referral => 'Friends who scan it sign up with your referral code.',
-    QrKind.me => 'Passengers who scan it add you to their My Ride drivers.',
-    QrKind.now => 'Passengers who scan it book you directly. The request comes to you only.',
+    QrKind.referral => appText.kMyQrReferralDescription,
+    QrKind.me => appText.kMyQrMeDescription,
+    QrKind.now => appText.kMyQrNowDescription,
   };
 
   /// From the database value or a payload segment; null for anything else.
@@ -108,24 +109,30 @@ enum QrStatus {
   };
 
   String get label => switch (this) {
-    QrStatus.active => 'Active',
-    QrStatus.expired => 'Expired',
-    QrStatus.revoked => 'Turned off',
+    QrStatus.active => appText.kMyQrActive,
+    QrStatus.expired => appText.kMyQrExpired,
+    QrStatus.revoked => appText.kMyQrTurnedOff,
   };
 }
 
 /// The auto-expiry choices offered when a code is made or brought back.
 enum QrTtl {
-  hour(3600, '1 hour'),
-  day(86400, '24 hours'),
-  week(604800, '7 days'),
-  never(null, 'Never');
+  hour(3600),
+  day(86400),
+  week(604800),
+  never(null);
 
-  const QrTtl(this.seconds, this.label);
+  const QrTtl(this.seconds);
 
   /// What the server takes (`p_ttl_seconds`); null = never.
   final int? seconds;
-  final String label;
+
+  String get label => switch (this) {
+    hour => appText.kMyQrTtlHour,
+    day => appText.kMyQrTtlDay,
+    week => appText.kMyQrTtlWeek,
+    never => appText.kMyQrTtlNever,
+  };
 }
 
 DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v) : null;
@@ -210,19 +217,19 @@ List<PersonalQr> qrHistory(Iterable<PersonalQr> codes, QrKind kind, DateTime now
 /// "Never expires" / "Expires in 45 min" / "Expires in 3 h" / "Expires in
 /// 2 days" / "Expired".
 String qrExpiryText(DateTime? expiresAt, DateTime now) {
-  if (expiresAt == null) return 'Never expires';
+  if (expiresAt == null) return appText.kMyQrNeverExpires;
   final left = expiresAt.difference(now);
-  if (left <= Duration.zero) return 'Expired';
+  if (left <= Duration.zero) return appText.kMyQrExpired;
   if (left < const Duration(hours: 1)) {
     final m = (left.inSeconds / 60).ceil();
-    return 'Expires in $m min';
+    return appText.kMyQrExpiresInMin('$m');
   }
   if (left < const Duration(hours: 48)) {
     final h = (left.inMinutes / 60).ceil();
-    return 'Expires in $h h';
+    return appText.kMyQrExpiresInHours('$h');
   }
   final d = (left.inHours / 24).ceil();
-  return 'Expires in $d days';
+  return appText.kMyQrExpiresInDays('$d');
 }
 
 /// The status line under a code: "Active · Expires in 3 h", "Expired",
@@ -461,11 +468,11 @@ class QrNotAvailable extends QrResolution {
 String qrResolutionMessage(QrResolution r) => switch (r) {
   QrActive() => '',
   QrSignInRequired(:final kind) =>
-    kind == QrKind.now ? 'Sign in to book this driver.' : 'Sign in to add this driver to My Ride.',
-  QrExpired() => 'This code has expired. Ask for a new one.',
-  QrUnknown() => "This code isn't a GET.ride code.",
-  QrRateLimited() => 'Too many codes tried. Please wait a while and try again.',
-  QrNotAvailable() => "This code can't be read yet. Please try again later.",
+    kind == QrKind.now ? appText.kMyQrSignInToBook : appText.kMyQrSignInToAdd,
+  QrExpired() => appText.kMyQrCodeExpired,
+  QrUnknown() => appText.kMyQrNotGetRideCode,
+  QrRateLimited() => appText.kMyQrTooManyTried,
+  QrNotAvailable() => appText.kMyQrCantReadYet,
 };
 
 // ---- Making, expiring and reviving codes -----------------------------------------------
@@ -495,14 +502,14 @@ enum MyQrError {
   };
 
   String get message => switch (this) {
-    MyQrError.invalidKind || MyQrError.unknown => "Couldn't update the code. Please try again.",
-    MyQrError.invalidTtl => 'Pick when the code should expire.',
-    MyQrError.notADriver => 'GET.me and GET.now codes are for drivers.',
-    MyQrError.driverUnavailable => "Your driver account can't use this code right now.",
-    MyQrError.noProfile => 'Finish setting up your account first.',
-    MyQrError.notFound => 'That code was not found.',
-    MyQrError.notReactivatable => 'Only your last 10 codes can be used again. Make a new one instead.',
-    MyQrError.rateLimited => 'Too many changes. Please wait a while and try again.',
+    MyQrError.invalidKind || MyQrError.unknown => appText.kMyQrCouldntUpdate,
+    MyQrError.invalidTtl => appText.kMyQrPickExpiry,
+    MyQrError.notADriver => appText.kMyQrForDrivers,
+    MyQrError.driverUnavailable => appText.kMyQrDriverCantUse,
+    MyQrError.noProfile => appText.kMyQrFinishSetup,
+    MyQrError.notFound => appText.kMyQrNotFound,
+    MyQrError.notReactivatable => appText.kMyQrOnlyLast10,
+    MyQrError.rateLimited => appText.kMyQrTooManyChanges,
   };
 }
 
@@ -577,12 +584,11 @@ class QrBookingError implements Exception {
 
   @override
   String toString() => switch (reason) {
-    QrBookingFailure.expired => 'This GET.now code has expired. Ask the driver for their current code.',
-    QrBookingFailure.selfBooking => "You can't book yourself with your own GET.now code.",
-    QrBookingFailure.driverUnavailable => "This driver can't take rides right now.",
-    QrBookingFailure.notAvailable => "Booking a driver by QR isn't available yet. Please try again later.",
-    QrBookingFailure.serviceTooLow =>
-      "This driver's vehicle can't take this service. Choose another service, or book without the code.",
+    QrBookingFailure.expired => appText.kMyQrNowExpired,
+    QrBookingFailure.selfBooking => appText.kMyQrSelfBooking,
+    QrBookingFailure.driverUnavailable => appText.kMyQrDriverUnavailable,
+    QrBookingFailure.notAvailable => appText.kMyQrBookingNotAvailable,
+    QrBookingFailure.serviceTooLow => appText.kMyQrServiceTooLow,
   };
 }
 
@@ -598,10 +604,10 @@ List<({String id, String label, String value})> myQrCodeRows(
   final rows = <({String id, String label, String value})>[];
   final ref = referralCode?.trim() ?? '';
   final ride = myRideCode?.trim() ?? '';
-  if (qr.kind == QrKind.referral && ref.isNotEmpty) rows.add((id: 'referral', label: 'Referral code', value: ref));
+  if (qr.kind == QrKind.referral && ref.isNotEmpty) rows.add((id: 'referral', label: appText.kMyQrReferralCode, value: ref));
   if (qr.kind == QrKind.me && ride.isNotEmpty) {
-    rows.add((id: 'my-ride', label: 'My Ride code', value: formatMyRideCode(ride)));
+    rows.add((id: 'my-ride', label: appText.kMyQrMyRideCode, value: formatMyRideCode(ride)));
   }
-  rows.add((id: 'qr', label: '${qr.kind.label} code', value: qr.token));
+  rows.add((id: 'qr', label: appText.kMyQrKindCode(qr.kind.label), value: qr.token));
   return rows;
 }

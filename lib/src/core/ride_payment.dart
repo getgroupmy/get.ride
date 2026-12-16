@@ -6,6 +6,7 @@ library;
 import 'dart:async';
 
 import 'payment_types.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// `ride_requests.payment_status`. Null: a ride from before 0142, or one
 /// that is not completed yet; nothing is asked of either side then.
@@ -117,19 +118,19 @@ List<RidePayOption> ridePayOptions({
       id: 'get_wallet',
       label: 'GET.wallet',
       method: RidePayMethod.getWallet,
-      detail: 'Balance ${money(wallet)}',
+      detail: appText.kRidePaymentBalance(money(wallet)),
       available: walletOk,
-      note: walletOk ? null : 'Not enough balance',
+      note: walletOk ? null : appText.kRidePaymentNotEnoughBalance,
     ),
   );
   final rate = coinsPerCurrency;
   if (rate == null || rate <= 0) {
     out.add(
-      const RidePayOption(
+      RidePayOption(
         id: 'get_coin',
         label: 'GET.coin',
         method: RidePayMethod.getCoin,
-        note: 'Not available right now',
+        note: appText.kRidePaymentNotAvailableNow,
       ),
     );
   } else {
@@ -141,9 +142,9 @@ List<RidePayOption> ridePayOptions({
         id: 'get_coin',
         label: 'GET.coin',
         method: RidePayMethod.getCoin,
-        detail: '${coins(need)} needed · balance ${coins(have)}',
+        detail: appText.kRidePaymentCoinsNeeded(coins(need), coins(have)),
         available: coinOk,
-        note: coinOk ? null : 'Not enough GET.coin',
+        note: coinOk ? null : appText.kRidePaymentNotEnoughCoin,
       ),
     );
   }
@@ -151,7 +152,7 @@ List<RidePayOption> ridePayOptions({
   for (final c in others) {
     if (c.kind == PaymentKind.cash || c.kind == PaymentKind.wallet || c.kind == PaymentKind.business) continue;
     if (!seen.add(c.label.toLowerCase())) continue;
-    out.add(RidePayOption(id: 'other:${c.value}', label: c.label, note: 'Not available yet'));
+    out.add(RidePayOption(id: 'other:${c.value}', label: c.label, note: appText.kRidePaymentNotAvailableYet));
   }
   return out;
 }
@@ -164,22 +165,22 @@ bool bookedWithCash(String paymentMode) => paymentKindOf(paymentMode) == Payment
 /// server raised.
 String ridePaymentFailure(Object error) {
   // ride_pay pays a ride once, so after a timeout trying again is safe.
-  if (error is TimeoutException) return "The payment wasn't confirmed in time. Trying again won't charge you twice.";
+  if (error is TimeoutException) return appText.kRidePaymentTimeout;
   final s = '$error';
-  if (s.contains('insufficient_balance')) return 'Not enough balance to pay this ride.';
-  if (s.contains('amount_changed')) return 'The amount to pay has changed. Check it and pay again.';
-  if (s.contains('coins_unavailable')) return 'GET.coin can\'t be used right now.';
-  if (s.contains('ride_not_completed')) return 'The trip isn\'t complete yet.';
-  if (s.contains('not_authorized')) return 'Sign in again to pay for this ride.';
-  if (s.contains('no_driver')) return 'This ride has no driver to pay.';
-  return 'The payment didn\'t go through. Please try again.';
+  if (s.contains('insufficient_balance')) return appText.kRidePaymentInsufficient;
+  if (s.contains('amount_changed')) return appText.kRidePaymentAmountChanged;
+  if (s.contains('coins_unavailable')) return appText.kRidePaymentCoinUnavailable;
+  if (s.contains('ride_not_completed')) return appText.kRidePaymentNotComplete;
+  if (s.contains('not_authorized')) return appText.kRidePaymentSignIn;
+  if (s.contains('no_driver')) return appText.kRidePaymentNoDriver;
+  return appText.kRidePaymentFailed;
 }
 
 /// What the passenger's Done page says was paid.
 String ridePaidSummary(RidePayMethod? method, String amount) => switch (method) {
-  RidePayMethod.cash => '$amount paid in cash',
-  RidePayMethod.getWallet => '$amount paid with GET.wallet',
-  RidePayMethod.getCoin => '$amount paid with GET.coin',
-  RidePayMethod.business => '$amount charged to the business account',
-  null => '$amount paid',
+  RidePayMethod.cash => appText.kRidePaymentPaidCash(amount),
+  RidePayMethod.getWallet => appText.kRidePaymentPaidWallet(amount),
+  RidePayMethod.getCoin => appText.kRidePaymentPaidCoin(amount),
+  RidePayMethod.business => appText.kRidePaymentChargedBusiness(amount),
+  null => appText.kRidePaymentPaid(amount),
 };

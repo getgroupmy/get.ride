@@ -3,6 +3,7 @@
 // (Expo `meterVehicleLaunch`, `meterDriverIdentity`, `evaluateMeterStart`).
 // Pure, so the console only gathers the inputs.
 import 'vehicle_assignment.dart';
+import '../l10n/l10n.dart' show appText;
 
 // ---- Which car --------------------------------------------------------------
 
@@ -69,7 +70,7 @@ class MeterDriverIdentity {
   final String? permitPlate;
 }
 
-const unknownDriverName = 'DRIVER';
+String get unknownDriverName => appText.kMeterConsoleUnknownDriver;
 
 /// Each field in priority order: the taxi driver permit, then the account
 /// (Expo `resolveMeterDriver`). The permit is read with its placeholders and
@@ -144,37 +145,37 @@ MeterStartGate evaluateMeterStart({
   final gpsReady = locationProblem == null && hasFix;
   MeterStartGate gps() {
     if (gpsReady) {
-      return const MeterStartGate(
+      return MeterStartGate(
         canStart: true,
         opensOn: MeterStartSource.gps,
-        title: 'GPS ready',
-        message: "The meter measures the hire on the phone's own position.",
+        title: appText.kMeterConsoleGpsReady,
+        message: appText.kMeterConsoleGpsReadyMessage,
       );
     }
     if (locationProblem != null) {
       return MeterStartGate(
         canStart: false,
         opensOn: MeterStartSource.gps,
-        title: 'Location is off',
-        message: '$locationProblem Allow location access for this app, then start the hire.',
+        title: appText.kMeterConsoleLocationOff,
+        message: appText.kMeterConsoleLocationOffMessage(locationProblem),
       );
     }
-    return const MeterStartGate(
+    return MeterStartGate(
       canStart: false,
       waiting: true,
       opensOn: MeterStartSource.gps,
-      title: 'Acquiring GPS…',
-      message: 'No position has arrived yet. The hire starts by itself as soon as the phone has a fix.',
+      title: appText.kMeterConsoleAcquiringGps,
+      message: appText.kMeterConsoleAcquiringGpsMessage,
     );
   }
 
   if (!obdAllowed) return gps();
   if (obdLinked) {
-    return const MeterStartGate(
+    return MeterStartGate(
       canStart: true,
       opensOn: MeterStartSource.vehicle,
-      title: 'Vehicle linked',
-      message: "The OBD-II reader is answering. The meter measures the hire on the vehicle's own speed.",
+      title: appText.kMeterConsoleVehicleLinked,
+      message: appText.kMeterConsoleVehicleLinkedMessage,
     );
   }
   // A card that also bills on GPS, on a phone with no reader: GPS is what
@@ -188,24 +189,25 @@ MeterStartGate evaluateMeterStart({
       waiting: true,
       gpsFallback: fallback,
       opensOn: MeterStartSource.vehicle,
-      title: 'Connecting to the vehicle…',
-      message: 'Linking the OBD-II reader. The hire starts by itself as soon as the vehicle answers.',
+      title: appText.kMeterConsoleConnecting,
+      message: appText.kMeterConsoleConnectingMessage,
     );
   }
   final err = obdError?.trim() ?? '';
   final reason = !readerSaved
-      ? 'No OBD-II reader is saved on this phone'
+      ? appText.kMeterConsoleNoReaderSaved
       : err.isNotEmpty
-      ? 'The reader could not be reached: $err'
-      : 'No OBD-II reader is connected';
+      ? appText.kMeterConsoleReaderUnreachable(err)
+      : appText.kMeterConsoleNoReaderConnected;
   return MeterStartGate(
     canStart: false,
     gpsFallback: fallback,
     opensOn: MeterStartSource.vehicle,
-    title: 'No vehicle link',
+    title: appText.kMeterConsoleNoVehicleLink,
     message: gpsAllowed
-        ? '$reason. Retry the reader, or start this hire on GPS.'
-        : "$reason. This rate card bills on the vehicle's OBD-II reader only: "
-              '${readerSaved ? 'retry the reader, or check it in the reader settings' : 'add one in the reader settings'}.',
+        ? appText.kMeterConsoleNoLinkUseGps(reason)
+        : readerSaved
+        ? appText.kMeterConsoleNoLinkObdRetry(reason)
+        : appText.kMeterConsoleNoLinkObdAdd(reason),
   );
 }

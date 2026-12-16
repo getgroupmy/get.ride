@@ -13,18 +13,26 @@
 library;
 
 import 'dart:math';
+import '../l10n/l10n.dart' show appText;
 
 /// One move the person is asked to make.
 enum LiveMove {
-  left('Turn your head to your left', 'left'),
-  right('Turn your head to your right', 'right'),
-  up('Look up', 'up'),
-  down('Look down', 'down'),
-  blink('Blink slowly', 'blink');
+  left('left'),
+  right('right'),
+  up('up'),
+  down('down'),
+  blink('blink');
 
-  const LiveMove(this.prompt, this.detail);
+  const LiveMove(this.detail);
 
-  final String prompt;
+  /// What the person is asked to do.
+  String get prompt => switch (this) {
+    left => appText.kLivenessTurnLeft,
+    right => appText.kLivenessTurnRight,
+    up => appText.kLivenessLookUp,
+    down => appText.kLivenessLookDown,
+    blink => appText.kLivenessBlink,
+  };
 
   /// What the server keeps (identity_checks.liveness_detail, joined by '+').
   final String detail;
@@ -194,15 +202,15 @@ class LivenessTracker {
 
   /// The words under the camera.
   String get text => switch (_hint) {
-    LiveHint.noFace => 'Put your face in the frame',
-    LiveHint.manyFaces => 'Only you in the picture, please',
-    LiveHint.closer => 'Come a little closer',
-    LiveHint.lookStraight => 'Look straight at the camera',
-    LiveHint.doIt => move?.prompt ?? 'Look straight at the camera',
-    LiveHint.centre => 'Turn your head back to the middle',
-    LiveHint.chinUp => 'Lift your chin a little',
-    LiveHint.chinDown => 'Lower your chin a little',
-    LiveHint.openEyes => 'Open your eyes',
-    LiveHint.hold || LiveHint.done => 'Hold still',
+    LiveHint.noFace => appText.kLivenessFaceInFrame,
+    LiveHint.manyFaces => appText.kLivenessOnlyYou,
+    LiveHint.closer => appText.kLivenessCloser,
+    LiveHint.lookStraight => appText.kLivenessLookStraight,
+    LiveHint.doIt => move?.prompt ?? appText.kLivenessLookStraight,
+    LiveHint.centre => appText.kLivenessBackToMiddle,
+    LiveHint.chinUp => appText.kLivenessChinUp,
+    LiveHint.chinDown => appText.kLivenessChinDown,
+    LiveHint.openEyes => appText.kLivenessOpenEyes,
+    LiveHint.hold || LiveHint.done => appText.kLivenessHoldStill,
   };
 }
