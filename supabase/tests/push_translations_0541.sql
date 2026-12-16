@@ -1,0 +1,51 @@
+-- ============================================================================
+-- Regression test for migration 0541: a push to one person reads in their
+-- language (their choice, else the phone's), with the changing parts kept.
+-- Made-up people and wordings only.
+-- ============================================================================
+begin;
+
+create or replace function pg_temp.check(p_ok boolean, p_what text) returns void language plpgsql as $$
+begin if not coalesce(p_ok, false) then raise exception 'FAILED: %', p_what; end if; end $$;
+
+insert into public.push_texts (en, note) values
+  ('Test 541: open {plate} and pick {thing}.', 'test'),
+  ('Test 541: all done.', 'test')
+on conflict (en) do nothing;
+insert into public.push_text_translations (en, lang, text) values
+  ('Test 541: open {plate} and pick {thing}.', 'ms', 'Ujian 541: buka {plate} dan pilih {thing}.'),
+  ('Test 541: open {plate} and pick {thing}.', 'zh', '测试 541：打开 {plate}，选择 {thing}。'),
+  ('Test 541: all done.', 'ms', 'Ujian 541: selesai.')
+on conflict do nothing;
+
+select pg_temp.check((select names from public.push_texts where en = 'Test 541: open {plate} and pick {thing}.') = array['plate', 'thing'],
+  'placeholders read in order');
+select pg_temp.check(public.push_localize_text('Test 541: open WXY 1234 and pick its colour.', 'ms')
+  = 'Ujian 541: buka WXY 1234 dan pilih its colour.', 'Malay, the changing parts kept');
+select pg_temp.check(public.push_localize_text('Test 541: open WXY 1234 and pick its colour.', 'zh_MY')
+  = '测试 541：打开 WXY 1234，选择 its colour。', 'Malaysian Chinese reads the zh wording');
+select pg_temp.check(public.push_localize_text('Test 541: all done.', 'ms') = 'Ujian 541: selesai.', 'a wording with no placeholder');
+select pg_temp.check(public.push_localize_text('Test 541: all done.', 'fr') = 'Test 541: all done.', 'no translation: English');
+select pg_temp.check(public.push_localize_text('Test 541: all done.', 'en_US') = 'Test 541: all done.', 'English (US) is English');
+select pg_temp.check(public.push_localize_text('Something an admin typed (a.b*c)', 'ms') = 'Something an admin typed (a.b*c)',
+  'a wording not listed goes out as it is');
+
+-- The language: the user's choice, else the phone's, else English.
+insert into auth.users (id) values ('00000000-0000-0000-0000-0000000541d1') on conflict do nothing;
+insert into public.profiles (id, name, phone) values ('00000000-0000-0000-0000-0000000541d1', 'User 541', '+60100005411')
+on conflict (id) do update set name = excluded.name, language = null, device_language = null;
+select pg_temp.check(public.profile_language('00000000-0000-0000-0000-0000000541d1') = 'en', 'English by default');
+
+select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-0000000541d1', 'role', 'authenticated')::text, true);
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000541d1', true);
+select public.set_my_device_language('ms');
+select pg_temp.check(public.profile_language('00000000-0000-0000-0000-0000000541d1') = 'ms', 'the phone''s language');
+select public.set_my_device_language('de');
+select pg_temp.check((select device_language is null from public.profiles where id = '00000000-0000-0000-0000-0000000541d1'),
+  'a language the app does not offer is kept as none');
+select public.set_my_device_language('ms');
+select public.set_my_language('zh_MY');
+select pg_temp.check(public.profile_language('00000000-0000-0000-0000-0000000541d1') = 'zh_MY', 'the user''s choice first');
+
+do $$ begin raise notice 'push_translations_0541: all checks passed'; end $$;
+rollback;

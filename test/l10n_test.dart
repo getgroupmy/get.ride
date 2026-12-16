@@ -140,4 +140,12 @@ void main() {
     await tester.pumpAndSettle();
     expect((await SharedPreferences.getInstance()).getString('app_language'), 'zh_MY');
   });
+
+  test('the phone\'s language as the server keeps it (0541)', () {
+    expect(phoneAppLanguage(const [Locale('ms', 'MY')]), 'ms');
+    expect(phoneAppLanguage(const [Locale('zh', 'CN')]), 'zh_MY');
+    expect(phoneAppLanguage(const [Locale('en', 'US')]), 'en_US');
+    expect(phoneAppLanguage(const [Locale('en', 'MY')]), 'en');
+    expect(phoneAppLanguage(const [Locale('de')]), 'en');
+  });
 }
