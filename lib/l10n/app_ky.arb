@@ -1,0 +1,16 @@
+{
+  "@@locale": "ky",
+  "settingsTitle": "Жөндөөлөр",
+  "appearance": "Көрүнүшү",
+  "themeSystem": "Тутум",
+  "themeLight": "Жарык",
+  "themeDark": "Караңгы",
+  "language": "Тил",
+  "languagePhone": "Телефондун тили",
+  "languageSearch": "Тил издөө",
+  "changePhoneNumber": "Телефон номерин өзгөртүү",
+  "setSignInPin": "Кирүү PIN кодун коюу",
+  "changeSignInPin": "Кирүү PIN кодун өзгөртүү",
+  "deleteAccount": "Аккаунтту өчүрүү",
+  "backend": "Сервер"
+}

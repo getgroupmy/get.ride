@@ -1,0 +1,16 @@
+{
+  "@@locale": "lo",
+  "settingsTitle": "ການຕັ້ງຄ່າ",
+  "appearance": "ລັກສະນະ",
+  "themeSystem": "ລະບົບ",
+  "themeLight": "ແຈ້ງ",
+  "themeDark": "ມືດ",
+  "language": "ພາສາ",
+  "languagePhone": "ພາສາຂອງໂທລະສັບ",
+  "languageSearch": "ຊອກຫາພາສາ",
+  "changePhoneNumber": "ປ່ຽນເບີໂທລະສັບ",
+  "setSignInPin": "ຕັ້ງ PIN ເຂົ້າສູ່ລະບົບ",
+  "changeSignInPin": "ປ່ຽນ PIN ເຂົ້າສູ່ລະບົບ",
+  "deleteAccount": "ລຶບບັນຊີ",
+  "backend": "ເຊີບເວີ"
+}

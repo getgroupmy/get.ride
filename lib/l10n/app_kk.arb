@@ -1,0 +1,16 @@
+{
+  "@@locale": "kk",
+  "settingsTitle": "Параметрлер",
+  "appearance": "Сыртқы түрі",
+  "themeSystem": "Жүйелік",
+  "themeLight": "Ашық",
+  "themeDark": "Қараңғы",
+  "language": "Тіл",
+  "languagePhone": "Телефон тілі",
+  "languageSearch": "Тілді іздеу",
+  "changePhoneNumber": "Телефон нөмірін өзгерту",
+  "setSignInPin": "Кіру PIN кодын орнату",
+  "changeSignInPin": "Кіру PIN кодын өзгерту",
+  "deleteAccount": "Аккаунтты жою",
+  "backend": "Сервер"
+}

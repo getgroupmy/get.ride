@@ -5,8 +5,32 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_am.dart';
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fil.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_kk.dart';
+import 'app_localizations_km.dart';
+import 'app_localizations_kn.dart';
+import 'app_localizations_ky.dart';
+import 'app_localizations_lo.dart';
 import 'app_localizations_ms.dart';
+import 'app_localizations_ne.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ro.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_ta.dart';
+import 'app_localizations_th.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_uk.dart';
+import 'app_localizations_ur.dart';
+import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -94,8 +118,32 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('am'),
+    Locale('ar'),
+    Locale('bn'),
     Locale('en'),
+    Locale('es'),
+    Locale('fil'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('id'),
+    Locale('kk'),
+    Locale('km'),
+    Locale('kn'),
+    Locale('ky'),
+    Locale('lo'),
     Locale('ms'),
+    Locale('ne'),
+    Locale('pt'),
+    Locale('ro'),
+    Locale('ru'),
+    Locale('ta'),
+    Locale('th'),
+    Locale('tr'),
+    Locale('uk'),
+    Locale('ur'),
+    Locale('vi'),
+    Locale('zh'),
   ];
 
   /// Settings screen title.
@@ -134,23 +182,17 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
-  /// Language: follow the phone's language. One short word.
+  /// Language list, first row: follow the phone's language.
   ///
   /// In en, this message translates to:
-  /// **'Phone'**
+  /// **'Phone\'s language'**
   String get languagePhone;
 
-  /// No description provided for @languageEnglish.
+  /// Language list: the search box hint.
   ///
   /// In en, this message translates to:
-  /// **'English'**
-  String get languageEnglish;
-
-  /// No description provided for @languageMalay.
-  ///
-  /// In en, this message translates to:
-  /// **'Bahasa Melayu'**
-  String get languageMalay;
+  /// **'Search languages'**
+  String get languageSearch;
 
   /// No description provided for @changePhoneNumber.
   ///
@@ -193,8 +235,34 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ms'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'am',
+    'ar',
+    'bn',
+    'en',
+    'es',
+    'fil',
+    'fr',
+    'hi',
+    'id',
+    'kk',
+    'km',
+    'kn',
+    'ky',
+    'lo',
+    'ms',
+    'ne',
+    'pt',
+    'ro',
+    'ru',
+    'ta',
+    'th',
+    'tr',
+    'uk',
+    'ur',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -203,10 +271,58 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'am':
+      return AppLocalizationsAm();
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fil':
+      return AppLocalizationsFil();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'kk':
+      return AppLocalizationsKk();
+    case 'km':
+      return AppLocalizationsKm();
+    case 'kn':
+      return AppLocalizationsKn();
+    case 'ky':
+      return AppLocalizationsKy();
+    case 'lo':
+      return AppLocalizationsLo();
     case 'ms':
       return AppLocalizationsMs();
+    case 'ne':
+      return AppLocalizationsNe();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ro':
+      return AppLocalizationsRo();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'ta':
+      return AppLocalizationsTa();
+    case 'th':
+      return AppLocalizationsTh();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

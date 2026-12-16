@@ -1,0 +1,16 @@
+{
+  "@@locale": "vi",
+  "settingsTitle": "Cài đặt",
+  "appearance": "Giao diện",
+  "themeSystem": "Hệ thống",
+  "themeLight": "Sáng",
+  "themeDark": "Tối",
+  "language": "Ngôn ngữ",
+  "languagePhone": "Ngôn ngữ của điện thoại",
+  "languageSearch": "Tìm ngôn ngữ",
+  "changePhoneNumber": "Đổi số điện thoại",
+  "setSignInPin": "Đặt mã PIN đăng nhập",
+  "changeSignInPin": "Đổi mã PIN đăng nhập",
+  "deleteAccount": "Xóa tài khoản",
+  "backend": "Máy chủ"
+}

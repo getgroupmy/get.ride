@@ -1,0 +1,16 @@
+{
+  "@@locale": "fil",
+  "settingsTitle": "Mga Setting",
+  "appearance": "Hitsura",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Wika",
+  "languagePhone": "Wika ng telepono",
+  "languageSearch": "Maghanap ng wika",
+  "changePhoneNumber": "Palitan ang numero ng telepono",
+  "setSignInPin": "Magtakda ng PIN sa pag-sign in",
+  "changeSignInPin": "Palitan ang PIN sa pag-sign in",
+  "deleteAccount": "I-delete ang account",
+  "backend": "Server"
+}

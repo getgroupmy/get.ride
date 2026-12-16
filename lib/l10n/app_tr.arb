@@ -1,0 +1,16 @@
+{
+  "@@locale": "tr",
+  "settingsTitle": "Ayarlar",
+  "appearance": "Görünüm",
+  "themeSystem": "Sistem",
+  "themeLight": "Açık",
+  "themeDark": "Koyu",
+  "language": "Dil",
+  "languagePhone": "Telefonun dili",
+  "languageSearch": "Dil ara",
+  "changePhoneNumber": "Telefon numarasını değiştir",
+  "setSignInPin": "Giriş PIN'i belirle",
+  "changeSignInPin": "Giriş PIN'ini değiştir",
+  "deleteAccount": "Hesabı sil",
+  "backend": "Sunucu"
+}

@@ -1,0 +1,16 @@
+{
+  "@@locale": "km",
+  "settingsTitle": "ការកំណត់",
+  "appearance": "រូបរាង",
+  "themeSystem": "ប្រព័ន្ធ",
+  "themeLight": "ភ្លឺ",
+  "themeDark": "ងងឹត",
+  "language": "ភាសា",
+  "languagePhone": "ភាសារបស់ទូរសព្ទ",
+  "languageSearch": "ស្វែងរកភាសា",
+  "changePhoneNumber": "ប្ដូរលេខទូរសព្ទ",
+  "setSignInPin": "កំណត់ PIN ចូលគណនី",
+  "changeSignInPin": "ប្ដូរ PIN ចូលគណនី",
+  "deleteAccount": "លុបគណនី",
+  "backend": "ម៉ាស៊ីនមេ"
+}

@@ -1,0 +1,16 @@
+{
+  "@@locale": "ar",
+  "settingsTitle": "الإعدادات",
+  "appearance": "المظهر",
+  "themeSystem": "النظام",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "language": "اللغة",
+  "languagePhone": "لغة الهاتف",
+  "languageSearch": "البحث عن لغة",
+  "changePhoneNumber": "تغيير رقم الهاتف",
+  "setSignInPin": "تعيين رمز PIN لتسجيل الدخول",
+  "changeSignInPin": "تغيير رمز PIN لتسجيل الدخول",
+  "deleteAccount": "حذف الحساب",
+  "backend": "الخادم"
+}

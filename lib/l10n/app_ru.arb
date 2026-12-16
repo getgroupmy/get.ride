@@ -1,0 +1,16 @@
+{
+  "@@locale": "ru",
+  "settingsTitle": "Настройки",
+  "appearance": "Оформление",
+  "themeSystem": "Системная",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "language": "Язык",
+  "languagePhone": "Язык телефона",
+  "languageSearch": "Поиск языка",
+  "changePhoneNumber": "Изменить номер телефона",
+  "setSignInPin": "Задать PIN для входа",
+  "changeSignInPin": "Изменить PIN для входа",
+  "deleteAccount": "Удалить аккаунт",
+  "backend": "Сервер"
+}

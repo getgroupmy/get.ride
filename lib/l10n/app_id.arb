@@ -1,0 +1,16 @@
+{
+  "@@locale": "id",
+  "settingsTitle": "Setelan",
+  "appearance": "Tampilan",
+  "themeSystem": "Sistem",
+  "themeLight": "Terang",
+  "themeDark": "Gelap",
+  "language": "Bahasa",
+  "languagePhone": "Bahasa ponsel",
+  "languageSearch": "Cari bahasa",
+  "changePhoneNumber": "Ubah nomor telepon",
+  "setSignInPin": "Atur PIN masuk",
+  "changeSignInPin": "Ubah PIN masuk",
+  "deleteAccount": "Hapus akun",
+  "backend": "Server"
+}

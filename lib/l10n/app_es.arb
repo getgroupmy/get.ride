@@ -1,0 +1,16 @@
+{
+  "@@locale": "es",
+  "settingsTitle": "Ajustes",
+  "appearance": "Apariencia",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "language": "Idioma",
+  "languagePhone": "Idioma del teléfono",
+  "languageSearch": "Buscar idiomas",
+  "changePhoneNumber": "Cambiar número de teléfono",
+  "setSignInPin": "Configurar PIN de inicio de sesión",
+  "changeSignInPin": "Cambiar PIN de inicio de sesión",
+  "deleteAccount": "Eliminar cuenta",
+  "backend": "Servidor"
+}

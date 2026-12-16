@@ -115,19 +115,25 @@ the owner parks one.
 
 Every message to the user is a modal with an OK, never a bar at the bottom: use `showInfo` / `showError` or `showAppNotice(id: 'notice.<area>', ...)` (`lib/src/widgets/app_notice.dart`), never `SnackBar` / `showSnackBar` — `test/app_notice_test.dart` fails otherwise.
 
-## Text is in English and Bahasa Melayu
+## Text is in every language the app offers
 
-The app is being translated into Malaysian Malay (`lib/src/l10n/l10n.dart`), screen by
-screen: Settings first, then the rider and driver screens. Admin screens stay in English.
+The app is being translated screen by screen (`lib/src/l10n/l10n.dart`): Settings first,
+then the rider and driver screens. Admin screens stay in English. The languages are
+`appLanguages`: Bahasa Melayu, English, English (US), Malaysian Chinese (中文, Simplified),
+Tamil and the rest of the list (27 in all); Arabic and Urdu read right to left.
 
 - Text lives in `lib/l10n/app_en.arb` (the template, with a description for anything
-  unclear) and `lib/l10n/app_ms.arb`. A screen reads it with `context.t.<name>`; run
-  `flutter gen-l10n` (or `flutter pub get`) after changing them.
-- On a screen already translated, add new text to both files, never as an English
+  unclear) and one `app_<code>.arb` per language (`app_pt.arb` is Brazilian, `app_zh.arb`
+  Malaysian Chinese). A screen reads it with `context.t.<name>`; run `flutter gen-l10n`
+  (or `flutter pub get`) after changing them.
+- On a screen already translated, add new text to every file, never as an English
   string in the code. Malaysian Malay, not Indonesian; keep product names (GET.wallet,
   GET.ride) and official terms (JPJ, LKM, MyKad, eVP) as they are.
-- The user's choice is `appLanguageProvider` (null follows the phone) and is kept on
-  `profiles.language` (0539); the server writes to them in `profile_language(user)`.
+- A new language goes in `appLanguages`, gets its `.arb` file, and is added to
+  `app_language_codes()` in a migration.
+- The user's choice is `appLanguageProvider` (null follows the phone), picked on
+  Settings › Language, and kept on `profiles.language` (0539, 0540); the server writes
+  to them in `profile_language(user)`.
 
-`test/l10n_test.dart` fails when a text is in one file and not the other, or their
-`{placeholders}` differ.
+`test/l10n_test.dart` fails when a text is missing from a language's file, their
+`{placeholders}` differ, or the app's and the server's language lists differ.

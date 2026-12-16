@@ -1,0 +1,16 @@
+{
+  "@@locale": "ro",
+  "settingsTitle": "Setări",
+  "appearance": "Aspect",
+  "themeSystem": "Sistem",
+  "themeLight": "Luminos",
+  "themeDark": "Întunecat",
+  "language": "Limbă",
+  "languagePhone": "Limba telefonului",
+  "languageSearch": "Caută limbi",
+  "changePhoneNumber": "Schimbă numărul de telefon",
+  "setSignInPin": "Setează PIN-ul de conectare",
+  "changeSignInPin": "Schimbă PIN-ul de conectare",
+  "deleteAccount": "Șterge contul",
+  "backend": "Server"
+}

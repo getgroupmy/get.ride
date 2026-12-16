@@ -65,30 +65,15 @@ class SettingsScreen extends ConsumerWidget {
                 ]),
               ),
             ),
-            // English or Bahasa Melayu; the phone's language until one is picked.
+            // The app's language: the phone's until one is picked (Language page).
             Card(
               key: const ValueKey('settings-language'),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(
-                    t.language,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(color: mutedTextColor(Theme.of(context))),
-                  ),
-                  const SizedBox(height: 8),
-                  SegmentedButton<String>(
-                    expandedInsets: EdgeInsets.zero,
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(value: '', label: _OneLine(t.languagePhone)),
-                      ButtonSegment(value: 'en', label: _OneLine(t.languageEnglish)),
-                      ButtonSegment(value: 'ms', label: _OneLine(t.languageMalay)),
-                    ],
-                    selected: {language ?? ''},
-                    onSelectionChanged: (v) =>
-                        ref.read(appLanguageProvider.notifier).set(v.first.isEmpty ? null : v.first),
-                  ),
-                ]),
+              child: ListTile(
+                leading: const Icon(Icons.translate),
+                title: Text(t.language),
+                subtitle: Text(appLanguageFor(language)?.native ?? t.languagePhone),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/account/settings/language'),
               ),
             ),
             // The home map: cars near me and the overlays (0322).

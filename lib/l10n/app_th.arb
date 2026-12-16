@@ -1,0 +1,16 @@
+{
+  "@@locale": "th",
+  "settingsTitle": "การตั้งค่า",
+  "appearance": "ลักษณะที่ปรากฏ",
+  "themeSystem": "ระบบ",
+  "themeLight": "สว่าง",
+  "themeDark": "มืด",
+  "language": "ภาษา",
+  "languagePhone": "ภาษาของโทรศัพท์",
+  "languageSearch": "ค้นหาภาษา",
+  "changePhoneNumber": "เปลี่ยนหมายเลขโทรศัพท์",
+  "setSignInPin": "ตั้ง PIN สำหรับเข้าสู่ระบบ",
+  "changeSignInPin": "เปลี่ยน PIN สำหรับเข้าสู่ระบบ",
+  "deleteAccount": "ลบบัญชี",
+  "backend": "เซิร์ฟเวอร์"
+}
