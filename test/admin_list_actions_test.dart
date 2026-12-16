@@ -68,8 +68,14 @@ class _Admin extends AdminRepository {
       'owner_phone': '+60199',
       'documents_ok': true,
     },
-    {'id': 'v2', 'plate': 'ABC 2', 'status': 'approved'},
+    {'id': 'v2', 'plate': 'ABC 2', 'status': 'approved', 'partner_types': ['Teksi']},
   ];
+
+  @override
+  Future<Map<String, Map<String, dynamic>>> vehiclePermitShields() async => {
+    'v1': {'state': 'nil', 'permit': 'eVP'},
+    'v2': {'state': 'temp', 'permit': 'eVP', 'exempt_until': '2027-01-31T00:00:00Z'},
+  };
 
   @override
   Future<void> updateVehicle(String id, Map<String, dynamic> patch) async => vehiclePatches.add(patch);
@@ -287,6 +293,13 @@ void main() {
           reason: 'the owner\'s phone',
         );
         expect(find.byKey(const ValueKey('call-v2')), findsNothing);
+
+        // The eVP shield before the status, and the taxi icon on a taxi.
+        expect(find.byKey(const ValueKey('permit-shield-v1')), findsOneWidget);
+        expect(find.byTooltip('eVP: none'), findsOneWidget);
+        expect(find.byKey(const ValueKey('permit-shield-v2')), findsOneWidget);
+        expect(find.byKey(const ValueKey('taxi-v2')), findsOneWidget);
+        expect(find.byKey(const ValueKey('taxi-v1')), findsNothing);
 
         await tester.tap(find.byKey(const ValueKey('quick-approved-v1')));
         await tester.pumpAndSettle();
