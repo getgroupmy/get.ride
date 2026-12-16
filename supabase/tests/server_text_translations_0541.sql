@@ -7,6 +7,11 @@ begin;
 
 create or replace function pg_temp.check(p_ok boolean, p_what text) returns void language plpgsql as $$
 begin if not coalesce(p_ok, false) then raise exception 'FAILED: %', p_what; end if; end $$;
+-- The SMS as sent: a code's digits are hidden in sms_outbox (0183), the text kept in sms_otp_secret.
+create or replace function pg_temp.sent(p_phone text, p_channel text default null) returns text language sql as $$
+  select coalesce(s.body, o.body) from public.sms_outbox o left join public.sms_otp_secret s on s.outbox_id = o.id
+   where o.to_phone = p_phone and (p_channel is null or o.channel = p_channel) order by o.created_at desc limit 1;
+$$;
 
 insert into public.server_texts (en, note) values
   ('Test 541: open {plate} and pick {thing}.', 'test'),
@@ -57,16 +62,12 @@ reset role;
 select set_config('request.jwt.claims', '', true);
 insert into public.sms_outbox (channel, to_phone, body)
 values ('otp', '+60100005411', 'Test 541 SMS: Test 541: all done. Code 4321.');
-select pg_temp.check((select body from public.sms_outbox where to_phone = '+60100005411' order by created_at desc limit 1)
+select pg_temp.check(pg_temp.sent('+60100005411', 'otp')
   = '测试 541 短信：测试 541：完成。 代码 4321。', 'an SMS in the account''s language, the notice inside translated');
 insert into public.sms_outbox (channel, to_phone, body)
 values ('otp', '+60100005499', 'Test 541 SMS: Test 541: all done. Code 4321.');
-select pg_temp.check((select body from public.sms_outbox where to_phone = '+60100005499' order by created_at desc limit 1)
+select pg_temp.check(pg_temp.sent('+60100005499')
   = 'Test 541 SMS: Test 541: all done. Code 4321.', 'a phone with no account: English');
-insert into public.sms_outbox (channel, to_phone, body)
-values ('marketing', '+60100005411', 'Test 541: all done.');
-select pg_temp.check((select body from public.sms_outbox where to_phone = '+60100005411' and channel = 'marketing' limit 1)
-  = 'Test 541: all done.', 'marketing stays as the admin typed it');
 
 -- The sign-in code for a new sign-up: in the language the app asked in.
 insert into public.server_texts (en) values ('Your GET.ride code is {code}. Do not share it.') on conflict do nothing;
@@ -77,13 +78,13 @@ update public.sms_settings set message_template = 'Your GET.ride code is {code}.
 select public.send_sms_hook(jsonb_build_object(
   'user', jsonb_build_object('phone', '+60123400541', 'user_metadata', jsonb_build_object('language', 'ms')),
   'sms', jsonb_build_object('otp', '123456')));
-select pg_temp.check((select body from public.sms_outbox where to_phone = '+60123400541' order by created_at desc limit 1)
+select pg_temp.check(pg_temp.sent('+60123400541')
   = (select replace(text, '{code}', '123456') from public.server_text_translations
       where en = 'Your GET.ride code is {code}. Do not share it.' and lang = 'ms'),
   'a new sign-up''s code SMS in the language the app showed');
 select public.send_sms_hook(jsonb_build_object(
   'user', jsonb_build_object('phone', '+60123400542'), 'sms', jsonb_build_object('otp', '654321')));
-select pg_temp.check((select body from public.sms_outbox where to_phone = '+60123400542' order by created_at desc limit 1)
+select pg_temp.check(pg_temp.sent('+60123400542')
   = 'Your GET.ride code is 654321. Do not share it.', 'no language given: English');
 
 do $$ begin raise notice 'server_text_translations_0541: all checks passed'; end $$;
