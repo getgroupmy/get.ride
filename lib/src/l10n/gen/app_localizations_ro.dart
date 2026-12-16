@@ -21446,913 +21446,916 @@ class AppLocalizationsRo extends AppLocalizations {
   String get familyCheckCode => 'Verifică codul';
 
   @override
-  String get kHelpKb1Title => 'How do I sign up?';
+  String get kHelpKb1Title => 'Cum mă înscriu?';
 
   @override
   String get kHelpKb1Answer =>
-      'Enter your mobile number on the first screen and tap Sign up & send code. We text you a 6-digit code; type it in, then choose a 6-digit sign-in PIN. You can add a friend\'s referral code on the same step.\n\nIf the operator has paused new sign-ups, a number with no account is told so and cannot register yet; existing accounts can still sign in.';
+      'Introdu numărul de mobil pe primul ecran și apasă Înscrie-te și trimite codul. Îți trimitem prin SMS un cod din 6 cifre; introdu-l, apoi alege un PIN de conectare din 6 cifre. La același pas poți adăuga codul de recomandare al unui prieten.\n\nDacă operatorul a suspendat înscrierile noi, un număr fără cont este anunțat și nu se poate înscrie încă; conturile existente se pot conecta în continuare.';
 
   @override
-  String get kHelpKb2Title => 'How do I sign in?';
+  String get kHelpKb2Title => 'Cum mă conectez?';
 
   @override
   String get kHelpKb2Answer =>
-      'Enter your mobile number. If you already have an account, type your 6-digit PIN; no SMS is needed, and the same PIN works on any device. After 5 wrong PINs, sign-in is locked for 15 minutes.';
+      'Introdu numărul de mobil. Dacă ai deja cont, introdu PIN-ul din 6 cifre; nu e nevoie de SMS, iar același PIN funcționează pe orice dispozitiv. După 5 PIN-uri greșite, conectarea se blochează pentru 15 minute.';
 
   @override
-  String get kHelpKb3Title => 'I forgot my PIN';
+  String get kHelpKb3Title => 'Am uitat PIN-ul';
 
   @override
   String get kHelpKb3Answer =>
-      'On the PIN screen tap Forgot PIN? Verify by SMS. We text a code to your number; enter it and choose a new PIN.\n\nAlready signed in? Go to Settings > Change sign-in PIN and choose Forgot PIN? there: the code goes to your account\'s own number.';
+      'Pe ecranul PIN apasă Ai uitat PIN-ul? Verifică prin SMS. Îți trimitem un cod pe număr; introdu-l și alege un PIN nou.\n\nEști deja conectat? Mergi la Setări > Schimbă PIN-ul de conectare și alege acolo Ai uitat PIN-ul?: codul ajunge pe numărul contului tău.';
 
   @override
-  String get kHelpKb3Action => 'Change sign-in PIN';
+  String get kHelpKb3Action => 'Schimbă PIN-ul de conectare';
 
   @override
-  String get kHelpKb4Title => 'How do I change my PIN?';
+  String get kHelpKb4Title => 'Cum îmi schimb PIN-ul?';
 
   @override
   String get kHelpKb4Answer =>
-      'Go to Settings > Change sign-in PIN. Enter your current PIN, choose a new 6-digit PIN and type it again. The new PIN works straight away in both GET.ride apps.';
+      'Mergi la Setări > Schimbă PIN-ul de conectare. Introdu PIN-ul actual, alege un PIN nou din 6 cifre și introdu-l din nou. Noul PIN funcționează imediat în ambele aplicații GET.ride.';
 
   @override
-  String get kHelpKb4Action => 'Change sign-in PIN';
+  String get kHelpKb4Action => 'Schimbă PIN-ul de conectare';
 
   @override
-  String get kHelpKb5Title => 'I\'m not getting the SMS code';
+  String get kHelpKb5Title => 'Nu primesc codul prin SMS';
 
   @override
   String get kHelpKb5Answer =>
-      'Check the number and country code are right, wait a minute, then tap Resend code. Make sure your phone has signal and is not blocking messages from unknown senders. If it still does not arrive, the Connection diagnostics button on the phone-number screen checks the connection and can send a test code.';
+      'Verifică dacă numărul și prefixul țării sunt corecte, așteaptă un minut, apoi apasă Retrimite codul. Asigură-te că telefonul are semnal și nu blochează mesajele de la expeditori necunoscuți. Dacă tot nu ajunge, butonul Diagnosticare conexiune de pe ecranul numărului de telefon verifică conexiunea și poate trimite un cod de test.';
 
   @override
-  String get kHelpKb6Title => 'How do I change my phone number?';
+  String get kHelpKb6Title => 'Cum îmi schimb numărul de telefon?';
 
   @override
   String get kHelpKb6Answer =>
-      'Go to Settings > Change phone number and enter the new number. We text a code to it; the change takes effect once you enter the code. Your sign-in PIN stays the same. A number that already belongs to another account cannot be used.';
+      'Mergi la Setări > Schimbă numărul de telefon și introdu numărul nou. Îi trimitem un cod; schimbarea intră în vigoare după ce introduci codul. PIN-ul de conectare rămâne același. Un număr care aparține deja altui cont nu poate fi folosit.';
 
   @override
-  String get kHelpKb6Action => 'Change phone number';
+  String get kHelpKb6Action => 'Schimbă numărul de telefon';
 
   @override
-  String get kHelpKb7Title => 'How do I change my name or profile photo?';
+  String get kHelpKb7Title => 'Cum îmi schimb numele sau poza de profil?';
 
   @override
   String get kHelpKb7Answer =>
-      'Open Account > Edit profile (or tap your name at the top of the menu). You can change your name and email and take or choose a profile photo. Drivers see your photo when they pick you up.';
+      'Deschide Cont > Editează profilul (sau apasă pe numele tău din partea de sus a meniului). Îți poți schimba numele și e-mailul și poți face sau alege o poză de profil. Șoferii îți văd poza când vin să te preia.';
 
   @override
-  String get kHelpKb7Action => 'Edit profile';
+  String get kHelpKb7Action => 'Editează profilul';
 
   @override
-  String get kHelpKb8Title => 'How do I switch to dark mode?';
+  String get kHelpKb8Title => 'Cum trec la modul întunecat?';
 
   @override
   String get kHelpKb8Answer =>
-      'Go to Settings > Appearance and choose Light, Dark or System. System follows your phone\'s setting.';
+      'Mergi la Setări > Aspect și alege Luminos, Întunecat sau Sistem. Sistem urmează setarea telefonului tău.';
 
   @override
-  String get kHelpKb8Action => 'Open Settings';
+  String get kHelpKb8Action => 'Deschide Setările';
 
   @override
-  String get kHelpKb9Title => 'What do the tabs do?';
+  String get kHelpKb9Title => 'La ce folosesc filele?';
 
   @override
   String get kHelpKb9Answer =>
-      'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings. The menu button opens the side menu with the same pages. Account > User guide explains every part of the app.';
+      'Cursă rezervă o călătorie, Curse îți arată istoricul, Portofel îți păstrează soldurile, Condu este pentru parteneri, iar Cont are profilul, siguranța și setările tale. Butonul de meniu deschide meniul lateral cu aceleași pagini. Cont > Ghid de utilizare explică fiecare parte a aplicației.';
 
   @override
-  String get kHelpKb9Action => 'Open the user guide';
+  String get kHelpKb9Action => 'Deschide ghidul de utilizare';
 
   @override
-  String get kHelpKb10Title => 'How do I book a ride?';
+  String get kHelpKb10Title => 'Cum rezerv o cursă?';
 
   @override
   String get kHelpKb10Answer =>
-      'On Ride, the pickup is your current location. Tap Where to?, search for your destination, pick a recent or saved place, or choose on the map. Pick a service, pay by cash or GET.wallet, add a note for the driver if you like, and tap Find a driver. Nearby drivers are asked straight away; a request nobody accepts expires after 7 minutes.';
+      'În Cursă, locul de preluare este locația ta actuală. Apasă Unde mergi?, caută destinația, alege un loc recent sau salvat ori alege pe hartă. Alege un serviciu, plătește cash sau cu GET.wallet, adaugă o notă pentru șofer dacă vrei și apasă Găsește un șofer. Șoferii din apropiere sunt anunțați imediat; o cerere pe care nu o acceptă nimeni expiră după 7 minute.';
 
   @override
-  String get kHelpKb10Action => 'Book a ride';
+  String get kHelpKb10Action => 'Rezervă o cursă';
 
   @override
-  String get kHelpKb11Title => 'How is the fare calculated?';
+  String get kHelpKb11Title => 'Cum se calculează tariful?';
 
   @override
   String get kHelpKb11Answer =>
-      'The fare is estimated from the route\'s distance and time, using live traffic where it is available, and priced on the service you pick. Estimated tolls are shown separately and are not included in the fare. Where offers are allowed you can set your own fare before booking (from 70% to 400% of the recommended fare).';
+      'Tariful este estimat după distanța și durata traseului, folosind traficul în timp real acolo unde este disponibil, și calculat după serviciul ales. Taxele de drum estimate sunt afișate separat și nu sunt incluse în tarif. Acolo unde ofertele sunt permise, îți poți stabili propriul tarif înainte de rezervare (între 70% și 400% din tariful recomandat).';
 
   @override
-  String get kHelpKb12Title => 'Can I offer my own fare?';
+  String get kHelpKb12Title => 'Pot oferi propriul tarif?';
 
   @override
   String get kHelpKb12Answer =>
-      'Where offers are allowed in your area, the booking sheet shows the recommended fare with − and + buttons, and you can type your own amount from 70% to 400% of it. Drivers may also send you a counter-offer while you wait; accept it, decline it, or raise your fare. Only one driver\'s offer stands at a time.';
+      'Acolo unde ofertele sunt permise în zona ta, foaia de rezervare arată tariful recomandat cu butoane − și +, iar tu poți introduce propria sumă, între 70% și 400% din el. Șoferii îți pot trimite și o contraofertă cât aștepți; o poți accepta, refuza sau îți poți mări tariful. Este valabilă o singură ofertă de șofer odată.';
 
   @override
-  String get kHelpKb12Action => 'Book a ride';
+  String get kHelpKb12Action => 'Rezervă o cursă';
 
   @override
-  String get kHelpKb13Title => 'How do I raise my fare while waiting?';
+  String get kHelpKb13Title => 'Cum îmi măresc tariful cât aștept?';
 
   @override
   String get kHelpKb13Answer =>
-      'While your request is still looking for a driver, use the raise buttons (+RM1, +RM5 or +RM10) on the ride screen. A raise can take the fare up to 4 times the first quote; it clears any standing driver offer and alerts drivers again. If nobody has accepted after a while the app offers to raise the fare for you.';
+      'Cât timp cererea ta încă caută un șofer, folosește butoanele de mărire (+RM1, +RM5 sau +RM10) de pe ecranul cursei. O mărire poate duce tariful până la de 4 ori prima estimare; anulează orice ofertă de șofer în curs și anunță din nou șoferii. Dacă nimeni nu a acceptat după un timp, aplicația îți propune să mărești tariful.';
 
   @override
-  String get kHelpKb14Title => 'A driver offered a different price';
+  String get kHelpKb14Title => 'Un șofer a oferit alt preț';
 
   @override
   String get kHelpKb14Answer =>
-      'A driver\'s counter-offer appears as a card on the ride screen with their car and rating. Accept to book that driver at their price, or Decline to keep waiting at your fare. An offer stands for 45 seconds; if a newer offer replaces it, only the one shown can be accepted.';
+      'Contraoferta unui șofer apare ca un card pe ecranul cursei, cu mașina și ratingul lui. Acceptă ca să rezervi acel șofer la prețul lui sau Refuză ca să aștepți în continuare la tariful tău. O ofertă este valabilă 45 de secunde; dacă o ofertă mai nouă o înlocuiește, poate fi acceptată doar cea afișată.';
 
   @override
-  String get kHelpKb15Title => 'Can I add stops on the way?';
+  String get kHelpKb15Title => 'Pot adăuga opriri pe drum?';
 
   @override
   String get kHelpKb15Answer =>
-      'Yes. On the booking sheet tap Add another stop. You can add up to 4 stops between the pickup and the destination; they are visited in order, and the route and the fare go through them. The driver sees every stop.';
+      'Da. Pe foaia de rezervare apasă Adaugă încă o oprire. Poți adăuga până la 4 opriri între preluare și destinație; sunt parcurse în ordine, iar traseul și tariful trec prin ele. Șoferul vede fiecare oprire.';
 
   @override
-  String get kHelpKb15Action => 'Book a ride';
+  String get kHelpKb15Action => 'Rezervă o cursă';
 
   @override
-  String get kHelpKb16Title => 'How do I book a ride for someone else?';
+  String get kHelpKb16Title => 'Cum rezerv o cursă pentru altcineva?';
 
   @override
   String get kHelpKb16Answer =>
-      'On the booking sheet choose Book for someone else and enter the passenger\'s name and phone number, or Choose from contacts. You can book any number of rides for other people, one per passenger, as well as your own. Share the ride link with them so they can follow the car and see the trip code.';
+      'Pe foaia de rezervare alege Rezervă pentru altcineva și introdu numele și numărul de telefon al pasagerului sau Alege din contacte. Poți rezerva oricâte curse pentru alte persoane, câte una pe pasager, pe lângă a ta. Trimite-le linkul cursei ca să urmărească mașina și să vadă codul cursei.';
 
   @override
-  String get kHelpKb16Action => 'Book a ride';
+  String get kHelpKb16Action => 'Rezervă o cursă';
 
   @override
-  String get kHelpKb17Title => 'How do I save Home and Work?';
+  String get kHelpKb17Title => 'Cum salvez Acasă și Serviciu?';
 
   @override
   String get kHelpKb17Answer =>
-      'On Where to?, open the Saved tab. Set Home and Work, and add any other places you go to often, each with an entrance to wait at. Saved places are kept on your account and only you can see them. You need to be signed in.';
+      'În Unde mergi?, deschide fila Salvat. Setează Acasă și Serviciu și adaugă alte locuri în care mergi des, fiecare cu o intrare la care să aștepți. Locurile salvate rămân în contul tău și doar tu le poți vedea. Trebuie să fii conectat.';
 
   @override
-  String get kHelpKb17Action => 'Book a ride';
+  String get kHelpKb17Action => 'Rezervă o cursă';
 
   @override
-  String get kHelpKb18Title => 'Can I pay by cash or wallet?';
+  String get kHelpKb18Title => 'Pot plăti cash sau cu portofelul?';
 
   @override
   String get kHelpKb18Answer =>
-      'Choose cash or GET.wallet on the booking sheet before you book. If you have GET.coin, you can also switch on GET.coin to take part of the fare off at drop-off; you pay the rest as usual.';
+      'Alege cash sau GET.wallet pe foaia de rezervare înainte să rezervi. Dacă ai GET.coin, poți activa și GET.coin ca să scazi o parte din tarif la destinație; restul îl plătești ca de obicei.';
 
   @override
-  String get kHelpKb19Title => 'Do promo codes work?';
+  String get kHelpKb19Title => 'Funcționează codurile promoționale?';
 
   @override
   String get kHelpKb19Answer =>
-      'The booking sheet has a promo code box, but no promotions are running at the moment, so codes are not accepted. Ride rewards in GET.coin and referral bonuses are the current ways to save.';
+      'Foaia de rezervare are un câmp pentru cod promoțional, dar momentan nu rulează nicio promoție, deci codurile nu sunt acceptate. Recompensele pentru curse în GET.coin și bonusurile de recomandare sunt acum modalitățile de a economisi.';
 
   @override
-  String get kHelpKb20Title => 'GET.ride is unavailable here';
+  String get kHelpKb20Title => 'GET.ride nu este disponibil aici';
 
   @override
   String get kHelpKb20Answer =>
-      'GET.ride only runs inside the regions the operator has set up, and a region can be paused. If your pickup, a stop or the destination is outside them, the app says so and offers to change that point. Try a nearby main road or remove the stop. If you see Service Not Available at sign-in, your network has been blocked; try another connection or contact support.';
+      'GET.ride funcționează doar în regiunile configurate de operator, iar o regiune poate fi suspendată. Dacă locul de preluare, o oprire sau destinația sunt în afara lor, aplicația îți spune și îți propune să schimbi acel punct. Încearcă un drum principal din apropiere sau elimină oprirea. Dacă vezi Serviciu indisponibil la conectare, rețeaua ta a fost blocată; încearcă altă conexiune sau contactează asistența.';
 
   @override
-  String get kHelpKb21Title => 'Can I request a child seat or bring a pet?';
+  String get kHelpKb21Title =>
+      'Pot cere un scaun pentru copii sau pot lua un animal de companie?';
 
   @override
   String get kHelpKb21Answer =>
-      'Open Options on the booking sheet to ask for a child safety seat, say you are travelling with a pet, or that you are more passengers than a standard car seats. Add anything else in the note for your driver.';
+      'Deschide Opțiuni pe foaia de rezervare ca să ceri un scaun de siguranță pentru copii, să spui că ai un animal de companie cu tine sau că sunteți mai mulți pasageri decât încap într-o mașină obișnuită. Adaugă orice altceva în nota pentru șofer.';
 
   @override
-  String get kHelpKb22Title => 'How do I track my driver?';
+  String get kHelpKb22Title => 'Cum îmi urmăresc șoferul?';
 
   @override
   String get kHelpKb22Answer =>
-      'Once a driver accepts, the ride screen shows their name, photo, car, plate and rating, and moves their car on the map as they drive to you. It updates live; if you close the app, opening it again returns you to the ride.';
+      'După ce un șofer acceptă, ecranul cursei îi arată numele, poza, mașina, numărul de înmatriculare și ratingul și îi mută mașina pe hartă cât vine spre tine. Se actualizează în timp real; dacă închizi aplicația, la redeschidere revii la cursă.';
 
   @override
-  String get kHelpKb23Title => 'What is the trip code?';
+  String get kHelpKb23Title => 'Ce este codul cursei?';
 
   @override
   String get kHelpKb23Answer =>
-      'The trip code is shown on your ride screen until the trip starts. Tell it to the driver when they arrive: they enter it to confirm they have the right passenger before starting the trip. Never share it before the car arrives.';
+      'Codul cursei apare pe ecranul cursei până începe călătoria. Spune-l șoferului când ajunge: îl introduce ca să confirme că are pasagerul potrivit înainte să înceapă călătoria. Nu-l spune niciodată înainte să ajungă mașina.';
 
   @override
-  String get kHelpKb24Title => 'How do I contact my driver?';
+  String get kHelpKb24Title => 'Cum îmi contactez șoferul?';
 
   @override
   String get kHelpKb24Answer =>
-      'Use Call or Message on the ride screen once a driver has accepted. Call rings your driver in the app over mobile data or Wi-Fi, without showing either phone number; press and hold Call for an ordinary phone call when their number is available. Message opens the in-app chat for this ride.';
+      'Folosește Apel sau Mesaj pe ecranul cursei după ce un șofer a acceptat. Apel îl sună pe șofer în aplicație prin date mobile sau Wi-Fi, fără să arate vreun număr de telefon; ține apăsat Apel pentru un apel telefonic obișnuit când numărul lui este disponibil. Mesaj deschide chatul din aplicație pentru această cursă.';
 
   @override
-  String get kHelpKb25Title => 'How do I cancel a ride?';
+  String get kHelpKb25Title => 'Cum anulez o cursă?';
 
   @override
   String get kHelpKb25Answer =>
-      'Before the trip starts, tap Cancel ride on the ride screen and pick a reason; it is cancelled straight away. Once you are on the trip, the button becomes Request cancellation: the driver is asked to confirm, and the screen shows Cancellation requested until they do.';
+      'Înainte să înceapă călătoria, apasă Anulează cursa pe ecranul cursei și alege un motiv; se anulează imediat. După ce ești în cursă, butonul devine Solicită anularea: șoferul trebuie să confirme, iar ecranul arată Anulare solicitată până confirmă.';
 
   @override
-  String get kHelpKb26Title => 'My driver cancelled';
+  String get kHelpKb26Title => 'Șoferul meu a anulat';
 
   @override
   String get kHelpKb26Answer =>
-      'A driver can only cancel before you are on board, and gives a reason, which the ride screen shows. You are not charged for a cancelled ride. You can book another ride from the map straight away.';
+      'Un șofer poate anula doar înainte să urci și dă un motiv, afișat pe ecranul cursei. Nu plătești nimic pentru o cursă anulată. Poți rezerva imediat altă cursă de pe hartă.';
 
   @override
-  String get kHelpKb26Action => 'Book a ride';
+  String get kHelpKb26Action => 'Rezervă o cursă';
 
   @override
-  String get kHelpKb27Title => 'How do I share my ride with family?';
+  String get kHelpKb27Title => 'Cum îmi partajez cursa cu familia?';
 
   @override
   String get kHelpKb27Answer =>
-      'Tap the share button on the ride screen. It sends a getride.my link that anyone can open, with or without an account, to follow the car on a map. The link shows the driver, the car and the route, but never phone numbers.';
+      'Apasă butonul de partajare de pe ecranul cursei. Trimite un link getride.my pe care oricine îl poate deschide, cu sau fără cont, ca să urmărească mașina pe hartă. Linkul arată șoferul, mașina și traseul, dar niciodată numere de telefon.';
 
   @override
-  String get kHelpKb28Title => 'What does SOS do?';
+  String get kHelpKb28Title => 'Ce face SOS?';
 
   @override
   String get kHelpKb28Answer =>
-      'During a ride, tap SOS · Emergency. You can call 999 (police, ambulance and fire) or alert your emergency contacts by SMS with your location, the driver and the car. Outside a ride, Account > Safety > Emergency SOS messages your contacts with a map link to where you are.';
+      'În timpul unei curse, apasă SOS · Urgență. Poți suna la 999 (poliție, ambulanță și pompieri) sau îți poți alerta contactele de urgență prin SMS cu locația ta, șoferul și mașina. În afara unei curse, Cont > Siguranță > SOS de urgență le trimite contactelor tale un link de hartă cu locul în care ești.';
 
   @override
-  String get kHelpKb28Action => 'Open Safety';
+  String get kHelpKb28Action => 'Deschide Siguranță';
 
   @override
-  String get kHelpKb29Title => 'How do I add emergency contacts?';
+  String get kHelpKb29Title => 'Cum adaug contacte de urgență?';
 
   @override
   String get kHelpKb29Answer =>
-      'Go to Account > Emergency contacts and add up to 5 people, typed in or picked from your contacts. They are who Emergency SOS messages. Add at least one before you need SOS.';
+      'Mergi la Cont > Contacte de urgență și adaugă până la 5 persoane, introduse de mână sau alese din contacte. Pe ele le anunță SOS de urgență. Adaugă cel puțin una înainte să ai nevoie de SOS.';
 
   @override
-  String get kHelpKb29Action => 'Emergency contacts';
+  String get kHelpKb29Action => 'Contacte de urgență';
 
   @override
-  String get kHelpKb30Title => 'What is VoiceProtection?';
+  String get kHelpKb30Title => 'Ce este VoiceProtection?';
 
   @override
   String get kHelpKb30Answer =>
-      'VoiceProtection is a switch in Settings and Safety. With it on, the driver\'s phone records trip audio from Start trip to the end of the ride. The recording stays on that phone, is never played back in the app and is deleted after 24 hours. It only reaches our team if a ride is reported and a support agent asks for it. While it records, the passenger sees \"Your driver is recording audio for safety\" on their trip screen. Phones only.';
+      'VoiceProtection este un comutator în Setări și Siguranță. Când este activat, telefonul șoferului înregistrează sunetul din Începe cursa până la finalul cursei. Înregistrarea rămâne pe acel telefon, nu este redată niciodată în aplicație și se șterge după 24 de ore. Ajunge la echipa noastră doar dacă o cursă este raportată și un agent de asistență o cere. Cât înregistrează, pasagerul vede „Șoferul tău înregistrează audio pentru siguranță” pe ecranul cursei. Doar pe telefoane.';
 
   @override
-  String get kHelpKb30Action => 'Open Safety';
+  String get kHelpKb30Action => 'Deschide Siguranță';
 
   @override
-  String get kHelpKb31Title => 'Where are my past trips and receipts?';
+  String get kHelpKb31Title => 'Unde sunt cursele anterioare și chitanțele?';
 
   @override
   String get kHelpKb31Answer =>
-      'Open Trips for the rides you booked; as a driver, open Trip history in the driver menu for the trips you drove. Tap a finished one for its receipt, with the booking number, route, times, driver and car, payment mode, the fare and any tolls or other charges. Print it, or tap PDF to share or download it. Tap the booking ID at the top to copy it.';
+      'Deschide Curse pentru cursele pe care le-ai rezervat; ca șofer, deschide Istoricul curselor din meniul de șofer pentru cursele pe care le-ai condus. Apasă pe una încheiată ca să-i vezi chitanța, cu numărul rezervării, traseul, orele, șoferul și mașina, modul de plată, tariful și eventualele taxe de drum sau alte costuri. Tipărește-o sau apasă PDF ca s-o partajezi ori s-o descarci. Apasă ID-ul rezervării de sus ca să-l copiezi.';
 
   @override
-  String get kHelpKb31Action => 'Open Trips';
+  String get kHelpKb31Action => 'Deschide Curse';
 
   @override
-  String get kHelpKb32Title => 'Why was I charged tolls?';
+  String get kHelpKb32Title => 'De ce mi s-au taxat taxe de drum?';
 
   @override
   String get kHelpKb32Answer =>
-      'Tolls and other charges are declared by the driver when the trip ends and are listed on their own lines of your receipt, separate from the trip fare. If something looks wrong, open the trip and contact support with the booking number.';
+      'Taxele de drum și alte costuri sunt declarate de șofer la finalul călătoriei și apar pe rânduri separate în chitanță, separat de tariful cursei. Dacă ceva pare greșit, deschide cursa și contactează asistența cu numărul rezervării.';
 
   @override
-  String get kHelpKb32Action => 'Open Trips';
+  String get kHelpKb32Action => 'Deschide Curse';
 
   @override
-  String get kHelpKb33Title => 'How do I earn GET.coin from rides?';
+  String get kHelpKb33Title => 'Cum câștig GET.coin din curse?';
 
   @override
   String get kHelpKb33Answer =>
-      'A completed trip can earn GET.coin, priced on the ride\'s fare. The reward is claimed on the ride screen when the trip finishes, or from the receipt if the trip finished while the app was closed. Each ride pays its reward once.';
+      'O cursă încheiată poate aduce GET.coin, calculat după tariful cursei. Recompensa se revendică pe ecranul cursei la final sau din chitanță, dacă cursa s-a încheiat cu aplicația închisă. Fiecare cursă își plătește recompensa o singură dată.';
 
   @override
-  String get kHelpKb33Action => 'Open Trips';
+  String get kHelpKb33Action => 'Deschide Curse';
 
   @override
-  String get kHelpKb34Title => 'What are GET.wallet, GET.credit and GET.coin?';
+  String get kHelpKb34Title => 'Ce sunt GET.wallet, GET.credit și GET.coin?';
 
   @override
   String get kHelpKb34Answer =>
-      'GET.wallet is your main balance, used as a rider and as a driver. GET.credit is for partners: it pays ride commission and in-app services and is recharged from GET.wallet; it can go below zero when commission is owed. GET.coin is a reward coin you can use on fares and QR payments, trade against GET.wallet or send to others.';
+      'GET.wallet este soldul tău principal, folosit ca pasager și ca șofer. GET.credit este pentru parteneri: plătește comisionul curselor și serviciile din aplicație și se reîncarcă din GET.wallet; poate scădea sub zero când se datorează comision. GET.coin este o monedă de recompensă pe care o poți folosi la tarife și plăți QR, o poți schimba pe GET.wallet sau trimite altora.';
 
   @override
-  String get kHelpKb34Action => 'Open Wallet';
+  String get kHelpKb34Action => 'Deschide Portofelul';
 
   @override
-  String get kHelpKb35Title => 'How do I top up my wallet?';
+  String get kHelpKb35Title => 'Cum îmi reîncarc portofelul?';
 
   @override
   String get kHelpKb35Answer =>
-      'In-app top-up is not available yet: no payment gateway is connected, so GET.wallet cannot be reloaded from the app. Contact support if you need funds added. GET.coin can be earned from rides and referrals in the meantime.';
+      'Reîncărcarea în aplicație nu este încă disponibilă: nu este conectat niciun procesator de plăți, deci GET.wallet nu poate fi reîncărcat din aplicație. Contactează asistența dacă ai nevoie să adaugi fonduri. Între timp poți câștiga GET.coin din curse și recomandări.';
 
   @override
-  String get kHelpKb35Action => 'Chat with support';
+  String get kHelpKb35Action => 'Scrie asistenței';
 
   @override
-  String get kHelpKb36Title => 'How do I send GET.coin to someone?';
+  String get kHelpKb36Title => 'Cum trimit GET.coin cuiva?';
 
   @override
   String get kHelpKb36Answer =>
-      'Open Wallet > GET.coin: buy, sell, send, choose Send and enter the other person\'s phone number or wallet ID and the amount. They get a request to accept; nothing moves until they do, and the request expires after 15 minutes. You can withdraw it while you wait. For privacy you only see a short form of their name.';
+      'Deschide Portofel > GET.coin: cumpără, vinde, trimite, alege Trimite și introdu numărul de telefon sau ID-ul de portofel al celeilalte persoane și suma. Ea primește o cerere de acceptat; nu se mută nimic până nu acceptă, iar cererea expiră după 15 minute. O poți retrage cât aștepți. Pentru confidențialitate, vezi doar o formă scurtă a numelui ei.';
 
   @override
-  String get kHelpKb36Action => 'Send GET.coin';
+  String get kHelpKb36Action => 'Trimite GET.coin';
 
   @override
-  String get kHelpKb37Title => 'Someone sent me GET.coin';
+  String get kHelpKb37Title => 'Cineva mi-a trimis GET.coin';
 
   @override
   String get kHelpKb37Answer =>
-      'An approval card appears over whatever screen you are on, naming the sender and the amount. Accept to receive the coins, or decline. A request you leave expires after 15 minutes.';
+      'Un card de aprobare apare peste orice ecran pe care ești, cu numele expeditorului și suma. Acceptă ca să primești monedele sau refuză. O cerere lăsată fără răspuns expiră după 15 minute.';
 
   @override
-  String get kHelpKb37Action => 'Open Wallet';
+  String get kHelpKb37Action => 'Deschide Portofelul';
 
   @override
-  String get kHelpKb38Title => 'How do I buy or sell GET.coin?';
+  String get kHelpKb38Title => 'Cum cumpăr sau vând GET.coin?';
 
   @override
   String get kHelpKb38Answer =>
-      'Open Wallet > GET.coin: buy, sell, send. Buying takes RM from GET.wallet and selling puts it back. The buy and sell prices are shown before you confirm and are set by the operator; the trade settles at the server\'s price.';
+      'Deschide Portofel > GET.coin: cumpără, vinde, trimite. Cumpărarea ia RM din GET.wallet, iar vânzarea îi pune înapoi. Prețurile de cumpărare și vânzare sunt afișate înainte să confirmi și sunt stabilite de operator; tranzacția se decontează la prețul serverului.';
 
   @override
-  String get kHelpKb38Action => 'Trade GET.coin';
+  String get kHelpKb38Action => 'Tranzacționează GET.coin';
 
   @override
-  String get kHelpKb39Title => 'How do I pay with a QR code?';
+  String get kHelpKb39Title => 'Cum plătesc cu un cod QR?';
 
   @override
   String get kHelpKb39Answer =>
-      'Open Wallet > Scan & Pay and point the camera at the code (or paste it). A merchant\'s code is paid from GET.wallet, optionally part-paid with GET.coin. A GET.ride account\'s code opens Send, addressed to that account.';
+      'Deschide Portofel > Scanează și plătește și îndreaptă camera spre cod (sau lipește-l). Codul unui comerciant se plătește din GET.wallet, opțional parțial cu GET.coin. Codul unui cont GET.ride deschide Trimite, adresat acelui cont.';
 
   @override
-  String get kHelpKb39Action => 'Scan & Pay';
+  String get kHelpKb39Action => 'Scanează și plătește';
 
   @override
-  String get kHelpKb40Title => 'How do I receive money with my QR?';
+  String get kHelpKb40Title => 'Cum primesc bani cu QR-ul meu?';
 
   @override
   String get kHelpKb40Answer =>
-      'Open Wallet > Receive to show your code, optionally with a fixed amount (valid for 60 seconds). GET.coin QR shows the same code with your wallet ID.';
+      'Deschide Portofel > Primește ca să-ți afișezi codul, opțional cu o sumă fixă (valabilă 60 de secunde). QR GET.coin arată același cod cu ID-ul portofelului tău.';
 
   @override
-  String get kHelpKb40Action => 'Show my QR';
+  String get kHelpKb40Action => 'Arată QR-ul meu';
 
   @override
-  String get kHelpKb41Title => 'Where is my wallet history?';
+  String get kHelpKb41Title => 'Unde este istoricul portofelului?';
 
   @override
   String get kHelpKb41Answer =>
-      'Open Wallet > See all. History pages through your transactions a month at a time, with tabs per wallet (GET.credit for partners), category chips such as Ride, Reward, Referral and Transfer, and details for each row.';
+      'Deschide Portofel > Vezi tot. Istoricul îți parcurge tranzacțiile lună cu lună, cu file pentru fiecare portofel (GET.credit pentru parteneri), filtre de categorie precum Cursă, Recompensă, Recomandare și Transfer și detalii pentru fiecare rând.';
 
   @override
-  String get kHelpKb41Action => 'Wallet history';
+  String get kHelpKb41Action => 'Istoricul portofelului';
 
   @override
-  String get kHelpKb42Title => 'How do referrals work?';
+  String get kHelpKb42Title => 'Cum funcționează recomandările?';
 
   @override
   String get kHelpKb42Answer =>
-      'Open Account > Invite friends for your code and invite link. A friend who signs up as a new account and enters your code on the set-PIN step earns bonus GET.coin for both of you. A code is only accepted by an account created in the last 7 days.';
+      'Deschide Cont > Invită prieteni pentru codul și linkul tău de invitație. Un prieten care își face cont nou și introduce codul tău la pasul de setare a PIN-ului vă aduce amândurora GET.coin bonus. Un cod este acceptat doar de un cont creat în ultimele 7 zile.';
 
   @override
-  String get kHelpKb42Action => 'Invite friends';
+  String get kHelpKb42Action => 'Invită prieteni';
 
   @override
-  String get kHelpKb43Title => 'How do I become a driver?';
+  String get kHelpKb43Title => 'Cum devin șofer?';
 
   @override
   String get kHelpKb43Answer =>
-      'Open the Drive tab and tap Get started. The application goes in order: a live selfie if you have no profile photo yet, your service area, the Partner Service types you will offer, your national ID (MyKad, MyPR or passport) and the details read from it, then, where your services need them, your company, your driver permit and your vehicle with its documents, and last the service documents. It resumes where you left off. Once submitted, an admin reviews it; you can take jobs once your account is approved.';
+      'Deschide fila Condu și apasă Începe. Cererea merge în ordine: un selfie live dacă nu ai încă poză de profil, zona ta de serviciu, tipurile de Partner Service pe care le vei oferi, actul tău național de identitate (MyKad, MyPR sau pașaport) și datele citite din el, apoi, dacă serviciile tale le cer, firma ta, permisul de șofer și vehiculul cu documentele lui, iar la final documentele serviciului. Se reia de unde ai rămas. După trimitere, un administrator o verifică; poți lua curse după ce contul îți este aprobat.';
 
   @override
-  String get kHelpKb43Action => 'Start your application';
+  String get kHelpKb43Action => 'Începe cererea';
 
   @override
-  String get kHelpKb44Title => 'My partner application was rejected';
+  String get kHelpKb44Title => 'Cererea mea de partener a fost respinsă';
 
   @override
   String get kHelpKb44Answer =>
-      'The Drive tab shows Application not approved with the admin\'s reason. Fix what they pointed out (usually a document), then tap Send for review again. You can also contact support from that screen.';
+      'Fila Condu arată Cerere neaprobată cu motivul administratorului. Corectează ce ți s-a semnalat (de obicei un document), apoi apasă din nou Trimite spre verificare. Poți contacta asistența și din acel ecran.';
 
   @override
-  String get kHelpKb44Action => 'Open Drive';
+  String get kHelpKb44Action => 'Deschide Condu';
 
   @override
-  String get kHelpKb45Title => 'How long does approval take?';
+  String get kHelpKb45Title => 'Cât durează aprobarea?';
 
   @override
   String get kHelpKb45Answer =>
-      'Your application is with an admin for review; the Drive tab shows Waiting for approval until they decide, and you are notified when they do. If it says Documents needed, an admin wants some documents updated: upload any that are rejected or expired.';
+      'Cererea ta este la un administrator pentru verificare; fila Condu arată În așteptarea aprobării până decide, iar tu ești anunțat când o face. Dacă scrie Documente necesare, un administrator vrea unele documente actualizate: încarcă-le pe cele respinse sau expirate.';
 
   @override
-  String get kHelpKb45Action => 'Open Drive';
+  String get kHelpKb45Action => 'Deschide Condu';
 
   @override
-  String get kHelpKb46Title => 'How do I upload or renew my documents?';
+  String get kHelpKb46Title => 'Cum încarc sau reînnoiesc documentele?';
 
   @override
   String get kHelpKb46Answer =>
-      'Open Drive (or the driver menu > Documents). Each required document shows its status; upload a new photo of any that is rejected or expired. Photos are checked automatically where possible and then reviewed by an admin.';
+      'Deschide Condu (sau meniul de șofer > Documente). Fiecare document necesar își arată starea; încarcă o poză nouă pentru oricare este respins sau expirat. Pozele sunt verificate automat unde se poate, apoi revizuite de un administrator.';
 
   @override
-  String get kHelpKb46Action => 'Update documents';
+  String get kHelpKb46Action => 'Actualizează documentele';
 
   @override
-  String get kHelpKb47Title => 'How do I register my vehicle?';
+  String get kHelpKb47Title => 'Cum îmi înregistrez vehiculul?';
 
   @override
   String get kHelpKb47Answer =>
-      'Go to Drive > My vehicles > Add vehicle. Enter the plate, make and model, year and colour, add four photos and the owner (or choose my own vehicle), then upload the vehicle\'s documents. It is reviewed by an admin. A plate already registered to another account cannot be added.';
+      'Mergi la Condu > Vehiculele mele > Adaugă vehicul. Introdu numărul de înmatriculare, marca și modelul, anul și culoarea, adaugă patru poze și proprietarul (sau alege propriul meu vehicul), apoi încarcă documentele vehiculului. Este verificat de un administrator. Un număr de înmatriculare deja înregistrat pe alt cont nu poate fi adăugat.';
 
   @override
-  String get kHelpKb47Action => 'Add a vehicle';
+  String get kHelpKb47Action => 'Adaugă un vehicul';
 
   @override
-  String get kHelpKb48Title => 'How do I go online and take requests?';
+  String get kHelpKb48Title => 'Cum intru online și preiau cereri?';
 
   @override
   String get kHelpKb48Answer =>
-      'On the Drive tab, switch yourself online. Open requests are listed nearest first; accept one to take it. Auto-accept takes new requests for you, and Allow OfferMe requests lets you send your own price where the rider allows it. Your documents are checked before you go online.';
+      'În fila Condu, intră online. Cererile deschise sunt listate de la cea mai apropiată; acceptă una ca s-o preiei. Acceptare automată preia cereri noi pentru tine, iar Permite cererile OfferMe îți permite să trimiți propriul preț când pasagerul acceptă asta. Documentele îți sunt verificate înainte să intri online.';
 
   @override
-  String get kHelpKb48Action => 'Open Drive';
+  String get kHelpKb48Action => 'Deschide Condu';
 
   @override
-  String get kHelpKb49Title => 'How do I offer a price to a rider?';
+  String get kHelpKb49Title => 'Cum ofer un preț unui pasager?';
 
   @override
   String get kHelpKb49Answer =>
-      'On a request open to offers, tap Offer price and pick a preset (+20%, +30% or +50%). The rider has up to 45 seconds to answer; you see whether you won, were outbid, declined, or the rider raised the fare. Turn off Allow OfferMe requests to take riders\' prices only.';
+      'La o cerere deschisă la oferte, apasă Oferă un preț și alege o variantă (+20%, +30% sau +50%). Pasagerul are până la 45 de secunde să răspundă; vezi dacă ai câștigat, ai fost depășit, ai fost refuzat sau dacă pasagerul a mărit tariful. Dezactivează Permite cererile OfferMe ca să preiei doar prețurile pasagerilor.';
 
   @override
-  String get kHelpKb50Title => 'How do I complete a trip?';
+  String get kHelpKb50Title => 'Cum închei o cursă?';
 
   @override
   String get kHelpKb50Answer =>
-      'On the trip screen: Navigate opens your navigation app, then mark Arrived, enter the rider\'s trip code, Start the trip and Complete it at the drop-off, declaring any tolls or other charges. Commission is taken from GET.credit when the trip completes.';
+      'Pe ecranul cursei: Navighează deschide aplicația ta de navigare, apoi marchează Am ajuns, introdu codul cursei pasagerului, Începe cursa și Finalizeaz-o la destinație, declarând eventualele taxe de drum sau alte costuri. Comisionul se ia din GET.credit când cursa se încheie.';
 
   @override
-  String get kHelpKb51Title => 'Why was commission taken from GET.credit?';
+  String get kHelpKb51Title => 'De ce s-a luat comision din GET.credit?';
 
   @override
   String get kHelpKb51Answer =>
-      'The platform\'s commission is charged to GET.credit once per completed trip, at the rate the operator set for your area. GET.credit may go below zero when commission is owed. Recharge it from GET.wallet on the Wallet screen.';
+      'Comisionul platformei se ia din GET.credit o dată pentru fiecare cursă încheiată, la rata stabilită de operator pentru zona ta. GET.credit poate scădea sub zero când se datorează comision. Reîncarcă-l din GET.wallet pe ecranul Portofel.';
 
   @override
-  String get kHelpKb51Action => 'Open Wallet';
+  String get kHelpKb51Action => 'Deschide Portofelul';
 
   @override
-  String get kHelpKb52Title => 'What is destination mode?';
+  String get kHelpKb52Title => 'Ce este modul destinație?';
 
   @override
   String get kHelpKb52Answer =>
-      'While online on the Drive tab, set where you are heading and switch destination mode on. Requests that bring you at least 2 km closer are listed first and marked Toward your destination; auto-accept takes only those.';
+      'Când ești online în fila Condu, setează încotro mergi și activează modul destinație. Cererile care te apropie cu cel puțin 2 km sunt listate primele și marcate Spre destinația ta; acceptarea automată le preia doar pe acestea.';
 
   @override
-  String get kHelpKb52Action => 'Open Drive';
+  String get kHelpKb52Action => 'Deschide Condu';
 
   @override
-  String get kHelpKb53Title => 'How do shared vehicles work?';
+  String get kHelpKb53Title => 'Cum funcționează vehiculele partajate?';
 
   @override
   String get kHelpKb53Answer =>
-      'A car can be driven by its owner and by drivers an admin adds. Choose the car on the Drive tab\'s Vehicle card; only one driver can use it at a time. Tap Hand back when you finish so the next driver can take it.';
+      'O mașină poate fi condusă de proprietar și de șoferii adăugați de un administrator. Alege mașina pe cardul Vehicul din fila Condu; doar un șofer o poate folosi odată. Apasă Predă înapoi când termini, ca următorul șofer s-o poată lua.';
 
   @override
-  String get kHelpKb53Action => 'Open Drive';
+  String get kHelpKb53Action => 'Deschide Condu';
 
   @override
-  String get kHelpKb54Title => 'Which navigation app opens?';
+  String get kHelpKb54Title => 'Ce aplicație de navigare se deschide?';
 
   @override
   String get kHelpKb54Answer =>
-      'Settings > Navigation app lets you choose Google Maps, Waze or (on Apple devices) Apple Maps. The Navigate button on a trip opens the one you chose.';
+      'Setări > Aplicație de navigare îți permite să alegi Google Maps, Waze sau (pe dispozitive Apple) Apple Maps. Butonul Navighează al unei curse o deschide pe cea aleasă.';
 
   @override
-  String get kHelpKb54Action => 'Open Settings';
+  String get kHelpKb54Action => 'Deschide Setările';
 
   @override
-  String get kHelpKb55Title => 'What is TEKSI mode?';
+  String get kHelpKb55Title => 'Ce este modul TEKSI?';
 
   @override
   String get kHelpKb55Answer =>
-      'TEKSI is the metered taxi service; e-hailing takes ride requests from the app. A partner with both types picks one from Partner Mode in the menu. TEKSI opens your taxi driver permit, where the Meter Digital button starts the meter; your documents, vehicle and permit are checked first.';
+      'TEKSI este serviciul de taxi cu aparat de taxat; ride-hailingul primește cereri de cursă din aplicație. Un partener cu ambele tipuri alege unul din Modul partener din meniu. TEKSI îți deschide permisul de șofer de taxi, unde butonul Meter Digital pornește aparatul de taxat; mai întâi îți sunt verificate documentele, vehiculul și permisul.';
 
   @override
-  String get kHelpKb55Action => 'Driver permit';
+  String get kHelpKb55Action => 'Permis de șofer';
 
   @override
-  String get kHelpKb56Title => 'How does Meter Digital work?';
+  String get kHelpKb56Title => 'Cum funcționează Meter Digital?';
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital bills street hires on the operator\'s rate card. It measures the trip with the car\'s OBD-II reader when one is linked, and falls back to GPS where the rate card allows. Press START when the passenger is in, PAUSE / RESUME as needed, and END at the destination. DAY / NIGHT and EXTRA keys apply the night rate and extra charges. A running hire cannot be left until it is ended.';
+      'Meter Digital taxează cursele luate din stradă după grila de tarife a operatorului. Măsoară călătoria cu cititorul OBD-II al mașinii când e conectat unul și trece pe GPS acolo unde grila de tarife permite. Apasă START când pasagerul a urcat, PAUSE / RESUME când e nevoie și END la destinație. Tastele DAY / NIGHT și EXTRA aplică tariful de noapte și costurile suplimentare. O cursă în desfășurare nu poate fi părăsită până nu este încheiată.';
 
   @override
-  String get kHelpKb56Action => 'Open the meter';
+  String get kHelpKb56Action => 'Deschide aparatul de taxat';
 
   @override
-  String get kHelpKb57Title => 'What happens when I end a hire?';
+  String get kHelpKb57Title => 'Ce se întâmplă când închei o cursă?';
 
   @override
   String get kHelpKb57Answer =>
-      'END stops the fare at once. Then declare the passengers, luggage, tolls and other charges, and whether an airport was involved (which adds its surcharge). RESUME HIRE puts the passenger back and restarts from now. The hire is saved to the trip log with a receipt you can print or copy.';
+      'END oprește tariful imediat. Apoi declară pasagerii, bagajele, taxele de drum și alte costuri și dacă a fost implicat un aeroport (care adaugă suprataxa lui). RESUME HIRE îl readuce pe pasager și repornește de acum. Cursa se salvează în jurnalul curselor cu o chitanță pe care o poți tipări sau copia.';
 
   @override
-  String get kHelpKb57Action => 'Open the meter';
+  String get kHelpKb57Action => 'Deschide aparatul de taxat';
 
   @override
-  String get kHelpKb58Title => 'Why can\'t I open the meter?';
+  String get kHelpKb58Title => 'De ce nu pot deschide aparatul de taxat?';
 
   @override
   String get kHelpKb58Answer =>
-      'Before the meter opens, the app checks that your TEKSI documents are in order, that you have a vehicle, and that your taxi driver permit matches your IC, has not expired and belongs to the vehicle you are driving. The message says which check failed; update the document or choose the right vehicle.';
+      'Înainte să se deschidă aparatul de taxat, aplicația verifică dacă documentele tale TEKSI sunt în regulă, dacă ai un vehicul și dacă permisul tău de șofer de taxi corespunde buletinului, nu a expirat și aparține vehiculului pe care îl conduci. Mesajul spune ce verificare a eșuat; actualizează documentul sau alege vehiculul potrivit.';
 
   @override
-  String get kHelpKb58Action => 'Driver permit';
+  String get kHelpKb58Action => 'Permis de șofer';
 
   @override
-  String get kHelpKb59Title => 'How do I connect an OBD-II reader?';
+  String get kHelpKb59Title => 'Cum conectez un cititor OBD-II?';
 
   @override
   String get kHelpKb59Answer =>
-      'From the meter\'s reader button, open the OBD-II reader screen. Add a Wi-Fi reader by its address or scan for a Bluetooth LE reader (it will not appear in your phone\'s own Bluetooth list), select it and connect. The link reconnects by itself. A browser cannot connect to a reader.';
+      'Din butonul cititorului de pe aparatul de taxat, deschide ecranul Cititor OBD-II. Adaugă un cititor Wi-Fi după adresă sau caută un cititor Bluetooth LE (nu apare în lista Bluetooth a telefonului), selectează-l și conectează-l. Legătura se reconectează singură. Un browser nu se poate conecta la un cititor.';
 
   @override
-  String get kHelpKb59Action => 'OBD-II reader';
+  String get kHelpKb59Action => 'Cititor OBD-II';
 
   @override
-  String get kHelpKb60Title => 'What does Vehicle information show?';
+  String get kHelpKb60Title => 'Ce arată Informații despre vehicul?';
 
   @override
   String get kHelpKb60Answer =>
-      'With an OBD-II reader linked, Vehicle information shows the odometer, fuel level and an estimated range, the VIN and ECU identity, stored and pending trouble codes, readiness monitors and every parameter the car reports.';
+      'Cu un cititor OBD-II conectat, Informații despre vehicul arată kilometrajul, nivelul de combustibil și o autonomie estimată, VIN-ul și identitatea ECU, codurile de eroare stocate și în așteptare, monitoarele de pregătire și fiecare parametru raportat de mașină.';
 
   @override
-  String get kHelpKb60Action => 'Vehicle information';
+  String get kHelpKb60Action => 'Informații despre vehicul';
 
   @override
-  String get kHelpKb61Title => 'How do I set up a receipt printer?';
+  String get kHelpKb61Title => 'Cum configurez o imprimantă de chitanțe?';
 
   @override
   String get kHelpKb61Answer =>
-      'From the meter\'s printer button, add a Bluetooth LE printer found with the in-app scan, or a Wi-Fi printer by IP address (port 9100), choose the paper width (58 or 80 mm), select it and run a test print. Receipts then print straight to it.';
+      'Din butonul imprimantei de pe aparatul de taxat, adaugă o imprimantă Bluetooth LE găsită cu căutarea din aplicație sau o imprimantă Wi-Fi după adresa IP (portul 9100), alege lățimea hârtiei (58 sau 80 mm), selecteaz-o și fă o tipărire de test. Apoi chitanțele se tipăresc direct pe ea.';
 
   @override
-  String get kHelpKb61Action => 'Receipt printer';
+  String get kHelpKb61Action => 'Imprimantă de chitanțe';
 
   @override
-  String get kHelpKb62Title => 'Where is my taxi driver permit?';
+  String get kHelpKb62Title => 'Unde este permisul meu de șofer de taxi?';
 
   @override
   String get kHelpKb62Answer =>
-      'TEKSI partners see their permit from Drive > the permit badge: the uploaded taxi driver permit, its review status and expiry (with a warning within 30 days). Upload a new one from your documents when it is renewed.';
+      'Partenerii TEKSI își văd permisul din Condu > insigna permisului: permisul de șofer de taxi încărcat, starea verificării și data expirării (cu avertisment cu 30 de zile înainte). Încarcă unul nou din documentele tale când îl reînnoiești.';
 
   @override
-  String get kHelpKb62Action => 'Driver permit';
+  String get kHelpKb62Action => 'Permis de șofer';
 
   @override
-  String get kHelpKb63Title => 'How do I contact support?';
+  String get kHelpKb63Title => 'Cum contactez asistența?';
 
   @override
   String get kHelpKb63Answer =>
-      'Open Help & support and tap Chat with us. Our team replies in the chat, and you can send photos or videos. Use Call support in the chat for an in-app voice call.';
+      'Deschide Ajutor și asistență și apasă Scrie-ne. Echipa noastră răspunde în chat și poți trimite poze sau videoclipuri. Folosește Sună asistența din chat pentru un apel vocal în aplicație.';
 
   @override
-  String get kHelpKb63Action => 'Chat with support';
+  String get kHelpKb63Action => 'Scrie asistenței';
 
   @override
-  String get kHelpKb64Title => 'How do I report a problem with a ride?';
+  String get kHelpKb64Title => 'Cum raportez o problemă cu o cursă?';
 
   @override
   String get kHelpKb64Answer =>
-      'Open the trip from Trips to find its booking number, then start a chat in Help & support and tell us what happened. For a lost item, include what it is and where you sat. In an emergency, use SOS first.';
+      'Deschide cursa din Curse ca să-i găsești numărul rezervării, apoi începe un chat în Ajutor și asistență și spune-ne ce s-a întâmplat. Pentru un obiect pierdut, spune ce este și unde ai stat. În caz de urgență, folosește mai întâi SOS.';
 
   @override
-  String get kHelpKb64Action => 'Chat with support';
+  String get kHelpKb64Action => 'Scrie asistenței';
 
   @override
-  String get kHelpKb65Title => 'Will I get notifications?';
+  String get kHelpKb65Title => 'Voi primi notificări?';
 
   @override
   String get kHelpKb65Answer =>
-      'On Android and iPhone the app sends push notifications for ride requests (partners), GET.coin transfers and updates from the operator. Allow notifications for GET.ride in your phone\'s settings. Tapping one opens the right screen.';
+      'Pe Android și iPhone aplicația trimite notificări push pentru cereri de cursă (parteneri), transferuri GET.coin și noutăți de la operator. Permite notificările pentru GET.ride în setările telefonului. Când apeși pe una, se deschide ecranul potrivit.';
 
   @override
-  String get kHelpKb66Title => 'Can I order a TEKSI EV?';
+  String get kHelpKb66Title => 'Pot comanda un TEKSI EV?';
 
   @override
   String get kHelpKb66Answer =>
-      'Account > Book TEKSI EV walks you through choosing a model and specification, the order fee, owner, plate, financing, delivery advisor and delivery date. Nothing is charged in the app; payments are recorded by the back office. You can leave and resume the order later.';
+      'Cont > Rezervă TEKSI EV te ghidează să alegi un model și o versiune, taxa de comandă, proprietarul, numărul de înmatriculare, finanțarea, consilierul de livrare și data livrării. Nu se plătește nimic în aplicație; plățile sunt înregistrate de back office. Poți ieși și relua comanda mai târziu.';
 
   @override
-  String get kHelpKb66Action => 'Book TEKSI EV';
+  String get kHelpKb66Action => 'Rezervă TEKSI EV';
 
   @override
-  String get kHelpKb67Title => 'How do I add help articles?';
+  String get kHelpKb67Title => 'Cum adaug articole de ajutor?';
 
   @override
   String get kHelpKb67Answer =>
-      'Admin > Settings > Help articles lists every article. Create, edit, switch off or delete them, and set the audience and an optional in-app action. The Unanswered questions tab shows what people asked that nothing matched, or that they marked unhelpful; Create article from this starts a new article from the question.';
+      'Admin > Setări > Articole de ajutor listează toate articolele. Creează-le, editează-le, dezactivează-le sau șterge-le și setează publicul și o acțiune opțională în aplicație. Fila Întrebări fără răspuns arată ce au întrebat oamenii fără să se potrivească nimic sau ce au marcat ca neutil; Creează articol din asta pornește un articol nou din întrebare.';
 
   @override
-  String get kHelpKb67Action => 'Help articles';
+  String get kHelpKb67Action => 'Articole de ajutor';
 
   @override
-  String get kHelpKb68Title => 'How do I review partner documents?';
+  String get kHelpKb68Title => 'Cum verific documentele partenerilor?';
 
   @override
   String get kHelpKb68Answer =>
-      'Admin > Documents is the review queue: open a document\'s files and its automatic check, then approve or reject with a note. Admin > Partners sets a partner\'s status; a rejection or block carries a reason the partner sees.';
+      'Admin > Documente este coada de verificare: deschide fișierele unui document și verificarea lui automată, apoi aprobă sau respinge cu o notă. Admin > Parteneri setează starea unui partener; o respingere sau blocare are un motiv pe care partenerul îl vede.';
 
   @override
-  String get kHelpKb68Action => 'Documents';
+  String get kHelpKb68Action => 'Documente';
 
   @override
-  String get kHelpKb69Title => 'How do I send a push notification to everyone?';
+  String get kHelpKb69Title => 'Cum trimit o notificare push tuturor?';
 
   @override
   String get kHelpKb69Answer =>
-      'Admin > Push notifications sends a message to everyone, passengers or partners, and keeps a history of what was sent.';
+      'Admin > Notificări push trimite un mesaj tuturor, pasagerilor sau partenerilor și păstrează un istoric al celor trimise.';
 
   @override
-  String get kHelpKb69Action => 'Push notifications';
+  String get kHelpKb69Action => 'Notificări push';
 
   @override
-  String get kHelpKb70Title => 'How do I delete my account?';
+  String get kHelpKb70Title => 'Cum îmi șterg contul?';
 
   @override
   String get kHelpKb70Answer =>
-      'Settings > Delete account. Confirm with your PIN or an SMS code. You can\'t delete during a ride; upcoming scheduled rides are cancelled free. Your rides, receipts and any balance are kept on record and frozen, and your number is free to sign up again as a new account. If you come back, ask support to link your old history to the new account.';
+      'Setări > Șterge contul. Confirmă cu PIN-ul sau cu un cod prin SMS. Nu poți șterge contul în timpul unei curse; cursele programate viitoare se anulează gratuit. Cursele, chitanțele și orice sold rămân în evidență și înghețate, iar numărul tău poate fi folosit din nou pentru un cont nou. Dacă revii, cere asistenței să lege istoricul vechi de contul nou.';
 
   @override
-  String get kHelpKb70Action => 'Delete account';
+  String get kHelpKb70Action => 'Șterge contul';
 
   @override
   String get kBookForDuplicateForOthers =>
-      'You already have a ride on the go for this passenger.';
+      'Ai deja o cursă în desfășurare pentru acest pasager.';
 
   @override
   String get kBookForDuplicateOwn =>
-      'You already have a ride request on the go. Only one can be sent at a time.';
+      'Ai deja o cerere de cursă în desfășurare. Se poate trimite doar una odată.';
 
   @override
-  String get kBookForEnterName => 'Enter the passenger\'s name.';
+  String get kBookForEnterName => 'Introdu numele pasagerului.';
 
   @override
-  String get kBookForNameTooLong => 'The name is too long.';
+  String get kBookForNameTooLong => 'Numele este prea lung.';
 
   @override
-  String get kBookForEnterPhone => 'Enter the passenger\'s phone number.';
+  String get kBookForEnterPhone => 'Introdu numărul de telefon al pasagerului.';
 
   @override
-  String get kFareTeksiDescription => 'Metered taxi';
+  String get kFareTeksiDescription => 'Taxi cu aparat de taxat';
 
   @override
-  String get kFareRideDescription => 'Everyday rides';
+  String get kFareRideDescription => 'Curse de zi cu zi';
 
   @override
-  String get kFareComfortDescription => 'Newer, roomier cars';
+  String get kFareComfortDescription => 'Mașini mai noi și mai spațioase';
 
   @override
-  String get kFareSixSeaterDescription => 'Up to 6 seats';
+  String get kFareSixSeaterDescription => 'Până la 6 locuri';
 
   @override
-  String get kFarePremiumDescription => 'Executive cars';
+  String get kFarePremiumDescription => 'Mașini executive';
 
   @override
-  String get kRideReadAloudYourPassenger => 'Your passenger';
+  String get kRideReadAloudYourPassenger => 'Pasagerul tău';
 
   @override
   String kRideReadAloudSharedLocation(String who) {
-    return '$who shared a location.';
+    return '$who a trimis o locație.';
   }
 
   @override
   String kRideReadAloudSentPhoto(String who) {
-    return '$who sent a photo.';
+    return '$who a trimis o poză.';
   }
 
   @override
   String kRideReadAloudSentVoiceNote(String who) {
-    return '$who sent a voice note.';
+    return '$who a trimis un mesaj vocal.';
   }
 
   @override
   String kRideReadAloudSentMessage(String who) {
-    return '$who sent a message.';
+    return '$who a trimis un mesaj.';
   }
 
   @override
   String kRideReadAloudSays(String who, String body) {
-    return '$who says: $body';
+    return '$who spune: $body';
   }
 
   @override
-  String get kSideMenuComingSoonTitle => 'Coming Soon';
+  String get kSideMenuComingSoonTitle => 'În curând';
 
   @override
-  String get kSideMenuComingSoonBody => 'This feature isn\'t available yet.';
+  String get kSideMenuComingSoonBody =>
+      'Această funcție nu este încă disponibilă.';
 
   @override
   String kSignInSecurityPasskeyWrongAddress(String host) {
-    return 'Passkeys work on $host and in the GET.ride phone app, not on this page. Open $host to save one or sign in with it.';
+    return 'Cheile de acces funcționează pe $host și în aplicația GET.ride de pe telefon, nu pe această pagină. Deschide $host ca să salvezi una sau să te conectezi cu ea.';
   }
 
   @override
   String get kSignInSecuritySignedOutElsewhere =>
-      'You signed in on another device, so you\'ve been signed out here. If that wasn\'t you, sign in again and change your PIN.';
+      'Te-ai conectat pe alt dispozitiv, așa că ai fost deconectat aici. Dacă nu ai fost tu, conectează-te din nou și schimbă-ți PIN-ul.';
 
   @override
   String kSignInSecuritySignedOutAllowedDevices(String allowed) {
-    return 'This account is signed in on its allowed number of devices ($allowed), so this one, signed in longest ago, was signed out. If that wasn\'t you, sign in again and change your PIN.';
+    return 'Acest cont este conectat pe numărul permis de dispozitive ($allowed), așa că acesta, conectat de cel mai mult timp, a fost deconectat. Dacă nu ai fost tu, conectează-te din nou și schimbă-ți PIN-ul.';
   }
 
   @override
-  String get kSupportMediaSendPhotoOrVideo => 'Send a photo or a video.';
+  String get kSupportMediaSendPhotoOrVideo =>
+      'Trimite o poză sau un videoclip.';
 
   @override
-  String get kSupportMediaFileUnreadable => 'That file couldn\'t be read.';
+  String get kSupportMediaFileUnreadable => 'Fișierul nu a putut fi citit.';
 
   @override
-  String get kSupportMediaFileTooBig => 'Choose a file under 50 MB.';
+  String get kSupportMediaFileTooBig => 'Alege un fișier sub 50 MB.';
 
   @override
-  String get kCallRingerHandle => 'Ride call';
+  String get kCallRingerHandle => 'Apel pentru cursă';
 
   @override
-  String get kCallRingerMissedSubtitle => 'Missed call about your ride';
+  String get kCallRingerMissedSubtitle => 'Apel pierdut despre cursa ta';
 
   @override
-  String get kCallRingerChannel => 'Ride calls';
+  String get kCallRingerChannel => 'Apeluri pentru curse';
 
   @override
-  String get kCallRingerMissedChannel => 'Missed ride calls';
+  String get kCallRingerMissedChannel => 'Apeluri pierdute pentru curse';
 
   @override
-  String get kCallRingerAccept => 'Accept';
+  String get kCallRingerAccept => 'Acceptă';
 
   @override
-  String get kCallRingerDecline => 'Decline';
+  String get kCallRingerDecline => 'Refuză';
 
   @override
-  String get kRideRepositorySignInToBook => 'Sign in to book a ride.';
+  String get kRideRepositorySignInToBook =>
+      'Conectează-te ca să rezervi o cursă.';
 
   @override
-  String get kRideRepositoryChooseDestination => 'Choose where you are going.';
+  String get kRideRepositoryChooseDestination => 'Alege unde mergi.';
 
   @override
   String get kRideRepositoryBookForUnavailable =>
-      'Booking for someone else isn\'t available yet. Please try again later.';
+      'Rezervarea pentru altcineva nu este încă disponibilă. Încearcă din nou mai târziu.';
 
   @override
-  String get kRideRepositoryCannotShare => 'This ride can\'t be shared.';
+  String get kRideRepositoryCannotShare =>
+      'Această cursă nu poate fi partajată.';
 
   @override
   String get kAccountDeletionBookingOne =>
-      'Your upcoming scheduled ride is cancelled, with no fee.';
+      'Cursa ta programată viitoare se anulează, fără taxă.';
 
   @override
   String kAccountDeletionBookingMany(String count) {
-    return 'Your $count upcoming scheduled rides are cancelled, with no fee.';
+    return 'Cele $count curse programate viitoare se anulează, fără taxă.';
   }
 
   @override
   String get kAccountDeletionSignedOut =>
-      'You are signed out on every device and can\'t sign in to this account again.';
+      'Ești deconectat de pe toate dispozitivele și nu te mai poți conecta la acest cont.';
 
   @override
   String get kAccountDeletionBalancesFrozen =>
-      'Your GET.wallet, GET.credit and GET.coin balances are frozen. Use or settle them first.';
+      'Soldurile tale GET.wallet, GET.credit și GET.coin sunt înghețate. Folosește-le sau achită-le mai întâi.';
 
   @override
   String get kAccountDeletionRecordsKept =>
-      'Your rides and receipts are kept on record, as the law requires.';
+      'Cursele și chitanțele tale rămân în evidență, așa cum cere legea.';
 
   @override
   String get kAccountDeletionPhoneFree =>
-      'Your phone number is free: signing up with it again makes a new account. Support can move your old history to it if you ask.';
+      'Numărul tău de telefon devine liber: dacă te înscrii din nou cu el, se creează un cont nou. Asistența poate muta istoricul vechi în el dacă ceri.';
 
   @override
   String kAccountDeletionWiped(String days) {
-    return 'After $days days your personal details are wiped from your account. Copies in support records and backups are kept securely and are not used for anything else.';
+    return 'După $days zile, datele tale personale sunt șterse din cont. Copiile din evidențele asistenței și din backupuri sunt păstrate în siguranță și nu sunt folosite în alt scop.';
   }
 
   @override
-  String get kAccountDeletionWrongPin => 'Incorrect PIN. Please try again.';
+  String get kAccountDeletionWrongPin => 'PIN incorect. Încearcă din nou.';
 
   @override
   String get kAccountDeletionConfirmNeeded =>
-      'Confirm it\'s you with your PIN or an SMS code first.';
+      'Confirmă mai întâi că ești tu cu PIN-ul sau un cod prin SMS.';
 
   @override
   String get kAccountDeletionActiveRide =>
-      'Finish your ride first. You can delete your account once it ends.';
+      'Termină mai întâi cursa. Îți poți șterge contul după ce se încheie.';
 
   @override
-  String get kAccountDeletionAlreadyDeleted =>
-      'This account has already been deleted.';
+  String get kAccountDeletionAlreadyDeleted => 'Acest cont a fost deja șters.';
 
   @override
   String get kAccountDeletionFailed =>
-      'Couldn\'t delete your account. Please try again.';
+      'Contul nu a putut fi șters. Încearcă din nou.';
 
   @override
   String get kAppDisplayServiceComingSoon =>
-      'This service isn\'t available yet. Please check back later.';
+      'Acest serviciu nu este încă disponibil. Revino mai târziu.';
 
   @override
   String get kAppDisplayRegistrationClosedTitle =>
-      'New registrations are closed';
+      'Înscrierile noi sunt închise';
 
   @override
   String get kAppDisplayRegistrationClosedMessage =>
-      'This number has no account. For new registration please contact Administrator.';
+      'Acest număr nu are cont. Pentru o înscriere nouă, contactează administratorul.';
 
   @override
   String get kAppDisplayRegistrationClosedNoNumber =>
-      'New accounts can\'t be made right now. If you already have an account, sign in with its number. For a new account, please contact Administrator.';
+      'Momentan nu se pot crea conturi noi. Dacă ai deja un cont, conectează-te cu numărul lui. Pentru un cont nou, contactează administratorul.';
 
   @override
-  String get kAppDisplayNoAccountTitle => 'No account found';
+  String get kAppDisplayNoAccountTitle => 'Niciun cont găsit';
 
   @override
   String get kAppDisplayNoAccountMessage =>
-      'There is no account for this number, and new sign-ups are closed right now.';
+      'Nu există niciun cont pentru acest număr, iar înscrierile noi sunt închise momentan.';
 
   @override
   String get kAppDisplayPassengerSignUpPaused =>
-      'New passenger accounts are paused. You can sign up as a driver.';
+      'Conturile noi de pasager sunt suspendate. Te poți înscrie ca șofer.';
 
   @override
   String get kAppDisplayDriverSignUpPaused =>
-      'New driver accounts are paused. You can sign up as a passenger.';
+      'Conturile noi de șofer sunt suspendate. Te poți înscrie ca pasager.';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedTitle =>
-      'New partner registration is paused';
+      'Înscrierea partenerilor noi este suspendată';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedMessage =>
-      'We aren\'t taking new partner applications right now. Please check back later.';
+      'Momentan nu primim cereri noi de parteneri. Revino mai târziu.';
 
   @override
   String get kAppDisplayPinDriverPaused =>
-      'New driver accounts are paused right now. Please try again later.';
+      'Conturile noi de șofer sunt suspendate momentan. Încearcă din nou mai târziu.';
 
   @override
   String get kAppDisplayPinPassengerPaused =>
-      'New passenger accounts are paused right now. Please try again later.';
+      'Conturile noi de pasager sunt suspendate momentan. Încearcă din nou mai târziu.';
 
   @override
   String get kAppDisplayPinPaused =>
-      'New accounts are paused right now. Please try again later.';
+      'Conturile noi sunt suspendate momentan. Încearcă din nou mai târziu.';
 
   @override
   String get kBleHandshakeBluetoothOff =>
-      'Bluetooth is off — use the trip code';
+      'Bluetooth oprit — folosește codul cursei';
 
   @override
-  String get kBleHandshakeSearchingDriver =>
-      'Looking for the passenger\'s phone…';
+  String get kBleHandshakeSearchingDriver => 'Se caută telefonul pasagerului…';
 
   @override
-  String get kBleHandshakeSearchingRider => 'Looking for your driver\'s phone…';
+  String get kBleHandshakeSearchingRider => 'Se caută telefonul șoferului tău…';
 
   @override
-  String get kBleHandshakeNearbyDriver => 'Passenger\'s phone nearby…';
+  String get kBleHandshakeNearbyDriver => 'Telefonul pasagerului e aproape…';
 
   @override
-  String get kBleHandshakeNearbyRider => 'Your driver\'s phone is nearby…';
+  String get kBleHandshakeNearbyRider => 'Telefonul șoferului tău e aproape…';
 
   @override
   String get kBleHandshakeDetectedDriver =>
-      'The passenger is detected around you';
+      'Pasagerul a fost detectat lângă tine';
 
   @override
   String get kBleHandshakeDetectedRider =>
-      'The provider is detected around you';
+      'Prestatorul a fost detectat lângă tine';
 
   @override
-  String get kBleHandshakeCountdown => 'Passenger found — starting the trip';
+  String get kBleHandshakeCountdown => 'Pasager găsit — începe cursa';
 
   @override
-  String get kBleHandshakeMatchedDriver => '✓ Right passenger';
+  String get kBleHandshakeMatchedDriver => '✓ Pasagerul corect';
 
   @override
-  String get kBleHandshakeMatchedRider => '✓ Correct car';
+  String get kBleHandshakeMatchedRider => '✓ Mașina corectă';
 
   @override
-  String get kBleHandshakeStarted => 'Trip started by Bluetooth';
+  String get kBleHandshakeStarted => 'Cursă începută prin Bluetooth';
 
   @override
-  String get kBleHandshakeUseCode => 'Use the trip code';
+  String get kBleHandshakeUseCode => 'Folosește codul cursei';
 
   @override
-  String get kBleHandshakeNextToYou => 'right next to you';
+  String get kBleHandshakeNextToYou => 'chiar lângă tine';
 
   @override
   String kBleHandshakeAboutMetres(String metres) {
@@ -22360,48 +22363,48 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get kBleHandshakeOver30m => '30+ m away';
+  String get kBleHandshakeOver30m => 'la peste 30 m';
 
   @override
-  String get kBookingChipsNow => 'Now';
+  String get kBookingChipsNow => 'Acum';
 
   @override
-  String get kBookingChipsLater => 'Later';
+  String get kBookingChipsLater => 'Mai târziu';
 
   @override
   String kCityCancelFreeFor(String time) {
-    return 'Free to cancel for $time';
+    return 'Anulare gratuită încă $time';
   }
 
   @override
-  String get kCityCancelFree => 'Free to cancel';
+  String get kCityCancelFree => 'Anulare gratuită';
 
   @override
   String kCityCancelDriverHereCosts(String amount) {
-    return 'Your driver is here: cancelling now costs $amount';
+    return 'Șoferul tău a ajuns: dacă anulezi acum, costă $amount';
   }
 
   @override
   String kCityCancelCourierHereCosts(String amount) {
-    return 'Your courier is here: cancelling now costs $amount';
+    return 'Curierul tău a ajuns: dacă anulezi acum, costă $amount';
   }
 
   @override
   String kCityCancelCostsNow(String amount) {
-    return 'Cancelling now costs $amount. Safety reasons are always free.';
+    return 'Anularea acum costă $amount. Motivele de siguranță sunt mereu gratuite.';
   }
 
   @override
   String kCityCancelOwed(String amount) {
-    return '+ $amount owed from an earlier ride';
+    return '+ $amount datorat dintr-o cursă anterioară';
   }
 
   @override
-  String get kCityCancelButton => 'Cancel ride';
+  String get kCityCancelButton => 'Anulează cursa';
 
   @override
   String kCityCancelButtonFee(String amount) {
-    return 'Cancel ride ($amount)';
+    return 'Anulează cursa ($amount)';
   }
 
   @override
@@ -22412,7 +22415,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'Your cancel rate this week: $percent% ($cancels of $rides). Above $limit% you can\'t send offers for $minutes min.';
+    return 'Rata ta de anulare săptămâna aceasta: $percent% ($cancels din $rides). Peste $limit% nu poți trimite oferte timp de $minutes min.';
   }
 
   @override
@@ -22424,645 +22427,658 @@ class AppLocalizationsRo extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'Your cancel rate in the last $days days: $percent% ($cancels of $rides). Above $limit% you can\'t send offers for $minutes min.';
+    return 'Rata ta de anulare în ultimele $days zile: $percent% ($cancels din $rides). Peste $limit% nu poți trimite oferte timp de $minutes min.';
   }
 
   @override
-  String get kCourierPayerMe => 'Me';
+  String get kCourierPayerMe => 'Eu';
 
   @override
-  String get kCourierPayerRecipient => 'Recipient';
+  String get kCourierPayerRecipient => 'Destinatar';
 
   @override
   String kCourierParcelSizeUpTo(String size, String kg) {
-    return '$size · up to $kg kg';
+    return '$size · până la $kg kg';
   }
 
   @override
-  String get kCourierAddPickup => 'Add where to pick up.';
+  String get kCourierAddPickup => 'Adaugă locul de preluare.';
 
   @override
-  String get kCourierAddDrop => 'Add where to deliver.';
+  String get kCourierAddDrop => 'Adaugă locul de livrare.';
 
   @override
-  String get kCourierAddRecipientPhone => 'Add the recipient\'s phone number.';
+  String get kCourierAddRecipientPhone =>
+      'Adaugă numărul de telefon al destinatarului.';
 
   @override
   String get kCourierPhoneExample =>
-      'Enter a phone number, such as +60 12 345 6789.';
+      'Introdu un număr de telefon, de exemplu +60 12 345 6789.';
 
   @override
-  String get kCourierChooseSize => 'Choose the parcel size.';
+  String get kCourierChooseSize => 'Alege mărimea coletului.';
 
   @override
-  String get kCourierChooseVehicle => 'Choose a vehicle.';
+  String get kCourierChooseVehicle => 'Alege un vehicul.';
 
   @override
   String kCourierTooHeavy(String vehicle) {
-    return 'This parcel is too heavy for a $vehicle.';
+    return 'Acest colet este prea greu pentru $vehicle.';
   }
 
   @override
-  String get kCourierEnterValue => 'Enter the value of your items.';
+  String get kCourierEnterValue => 'Introdu valoarea obiectelor tale.';
 
   @override
   String get kCourierValueOverLimit =>
-      'The value of your items is over the limit here.';
+      'Valoarea obiectelor tale depășește limita de aici.';
 
   @override
   String get kCourierConfirmProhibited =>
-      'Confirm that your parcel has none of the prohibited items.';
+      'Confirmă că coletul tău nu conține obiecte interzise.';
 
   @override
-  String get kCourierOfferPrice => 'Offer your price.';
+  String get kCourierOfferPrice => 'Oferă-ți prețul.';
 
   @override
-  String get kCourierStatusOpen => 'Looking for couriers';
+  String get kCourierStatusOpen => 'Se caută curieri';
 
   @override
-  String get kCourierStatusAccepted => 'Courier on the way';
+  String get kCourierStatusAccepted => 'Curierul e pe drum';
 
   @override
-  String get kCourierStatusArrived => 'Courier at the pickup';
+  String get kCourierStatusArrived => 'Curierul e la locul de preluare';
 
   @override
-  String get kCourierStatusOnTrip => 'On the way to the recipient';
+  String get kCourierStatusOnTrip => 'Pe drum spre destinatar';
 
   @override
-  String get kCourierStatusCompleted => 'Delivered';
+  String get kCourierStatusCompleted => 'Livrat';
 
   @override
-  String get kCourierStatusCancelled => 'Cancelled';
+  String get kCourierStatusCancelled => 'Anulată';
 
   @override
-  String get kCourierStatusExpired => 'No courier found';
+  String get kCourierStatusExpired => 'Niciun curier găsit';
 
   @override
   String get kCourierCodeWrong =>
-      'That code isn\'t right. Ask the recipient again.';
+      'Codul nu este corect. Întreabă-l din nou pe destinatar.';
 
   @override
   String kCourierCodeTooManyTries(String minutes) {
-    return 'Too many tries. Try again in $minutes min.';
+    return 'Prea multe încercări. Încearcă din nou peste $minutes min.';
   }
 
   @override
-  String get kCourierCodeCheckFailed => 'Couldn\'t check the code. Try again.';
+  String get kCourierCodeCheckFailed =>
+      'Codul nu a putut fi verificat. Încearcă din nou.';
 
   @override
   String get kCourierCodeGive =>
-      'Give this code to the recipient. The courier enters it to finish the delivery.';
+      'Dă acest cod destinatarului. Curierul îl introduce ca să încheie livrarea.';
 
   @override
   String kCourierCodeAlsoSent(String channels) {
-    return 'We also send it to the recipient by $channels. The courier enters it to finish the delivery.';
+    return 'Îl trimitem și destinatarului prin $channels. Curierul îl introduce ca să încheie livrarea.';
   }
 
   @override
   String kCourierCodeSent(String channels) {
-    return 'We send it to the recipient by $channels. The courier enters it to finish the delivery.';
+    return 'Îl trimitem destinatarului prin $channels. Curierul îl introduce ca să încheie livrarea.';
   }
 
   @override
-  String get kCourierSmsAndWhatsApp => 'SMS and WhatsApp';
+  String get kCourierSmsAndWhatsApp => 'SMS și WhatsApp';
 
   @override
   String kCourierRecipientPays(String amount) {
-    return 'Recipient pays $amount in cash on delivery.';
+    return 'Destinatarul plătește $amount cash la livrare.';
   }
 
   @override
   String kCourierCollectFromRecipient(String amount) {
-    return 'Collect $amount in cash from the recipient.';
+    return 'Încasează $amount cash de la destinatar.';
   }
 
   @override
   String get kDocKindsColourDiffers =>
-      'Not the colour keyed in (the grant prints it in Malay).';
+      'Nu este culoarea introdusă (certificatul o scrie în malaeză).';
 
   @override
   String get kDocKindsOwnerNotOnFile =>
-      'Not the person on file: an owner authorisation letter is needed.';
+      'Nu este persoana din evidență: este nevoie de o scrisoare de autorizare de la proprietar.';
 
   @override
-  String get kDocKindsExpired => 'Expired.';
+  String get kDocKindsExpired => 'Expirat.';
 
   @override
   String kDocKindsEndsInDays(String days) {
-    return 'Ends in $days days.';
+    return 'Expiră în $days zile.';
   }
 
   @override
-  String get kDocKindsWithinYear => 'Must be within the last 12 months.';
+  String get kDocKindsWithinYear => 'Trebuie să fie din ultimele 12 luni.';
 
   @override
-  String get kDocKindsOverAge => 'Over 15 years old: past the e-hailing limit.';
+  String get kDocKindsOverAge =>
+      'Peste 15 ani: depășește limita pentru ride-hailing.';
 
   @override
-  String get kDocKindsYearNotOnFile => 'Not the year on file.';
+  String get kDocKindsYearNotOnFile => 'Nu este anul din evidență.';
 
   @override
-  String get kIdCheckReadPassportNumber => 'Passport number';
+  String get kIdCheckReadPassportNumber => 'Numărul pașaportului';
 
   @override
-  String get kIdCheckReadIcNumber => 'IC number';
+  String get kIdCheckReadIcNumber => 'Număr IC';
 
   @override
-  String get kIdCheckReadIdNumber => 'ID number';
+  String get kIdCheckReadIdNumber => 'Număr de identitate';
 
   @override
-  String get kIdCheckReadTryOnceMore => 'You can try once more.';
+  String get kIdCheckReadTryOnceMore => 'Mai poți încerca o dată.';
 
   @override
   String kIdCheckReadTryMoreTimes(String count) {
-    return 'You can try $count more times.';
+    return 'Mai poți încerca de $count ori.';
   }
 
   @override
   String get kIdCheckReadLimit =>
-      'You\'ve tried 3 times. Our team will check your ID and add your name and address.';
+      'Ai încercat de 3 ori. Echipa noastră îți va verifica actul de identitate și îți va adăuga numele și adresa.';
 
   @override
   String get kIdCheckReadClosed =>
-      'This ID check is no longer waiting, so there is nothing to read again.';
+      'Această verificare a identității nu mai este în așteptare, deci nu e nimic de citit din nou.';
 
   @override
   String get kIdCheckReadBusy =>
-      'Our card reader is busy. Please try again in a minute.';
+      'Cititorul nostru de carduri este ocupat. Încearcă din nou peste un minut.';
 
   @override
-  String get kIdCheckReadBadPhoto =>
-      'We couldn\'t use that photo. Please take it again.';
+  String get kIdCheckReadBadPhoto => 'Nu am putut folosi poza. Fă-o din nou.';
 
   @override
   String get kIdCheckReadFailed =>
-      'We couldn\'t read your card just now. Please try again.';
+      'Nu ți-am putut citi cardul acum. Încearcă din nou.';
 
   @override
   String get kIdCheckReadOtherCard =>
-      'That is a different card. Please use the same MyKad you used for the check.';
+      'Acesta este alt card. Folosește același MyKad pe care l-ai folosit la verificare.';
 
   @override
   String get kIdCheckReadThanks =>
-      'Thanks, we read your name and address. Our team checks your ID and we\'ll let you know.';
+      'Mulțumim, ți-am citit numele și adresa. Echipa noastră îți verifică actul de identitate și te anunțăm.';
 
   @override
   String get kIdCheckReadStillAddress =>
-      'We still couldn\'t read your address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'Tot nu ți-am putut citi adresa. Fă o poză nouă cu fața MyKad-ului: întins pe o masă, în lumină bună, fără reflexii.';
 
   @override
   String get kIdCheckReadStillName =>
-      'We still couldn\'t read your name. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'Tot nu ți-am putut citi numele. Fă o poză nouă cu fața MyKad-ului: întins pe o masă, în lumină bună, fără reflexii.';
 
   @override
   String get kIdCheckReadStillBoth =>
-      'We still couldn\'t read your name and address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'Tot nu ți-am putut citi numele și adresa. Fă o poză nouă cu fața MyKad-ului: întins pe o masă, în lumină bună, fără reflexii.';
 
   @override
-  String get kIdCheckReadMale => 'Male';
+  String get kIdCheckReadMale => 'Masculin';
 
   @override
-  String get kIdCheckReadFemale => 'Female';
+  String get kIdCheckReadFemale => 'Feminin';
 
   @override
-  String get kIdCheckReadOther => 'Other';
+  String get kIdCheckReadOther => 'Altul';
 
   @override
-  String get kIdCheckReadMalaysian => 'Malaysian';
+  String get kIdCheckReadMalaysian => 'Malaeziană';
 
   @override
-  String get kIdCheckReadSingaporean => 'Singaporean';
+  String get kIdCheckReadSingaporean => 'Singaporeză';
 
   @override
-  String get kIdCheckReadIndonesian => 'Indonesian';
+  String get kIdCheckReadIndonesian => 'Indoneziană';
 
   @override
-  String get kIdCheckReadThai => 'Thai';
+  String get kIdCheckReadThai => 'Thailandeză';
 
   @override
-  String get kIdCheckReadFilipino => 'Filipino';
+  String get kIdCheckReadFilipino => 'Filipineză';
 
   @override
-  String get kIdCheckReadBruneian => 'Bruneian';
+  String get kIdCheckReadBruneian => 'Bruneiană';
 
   @override
-  String get kIdCheckReadIndian => 'Indian';
+  String get kIdCheckReadIndian => 'Indiană';
 
   @override
-  String get kIdCheckReadChinese => 'Chinese';
+  String get kIdCheckReadChinese => 'Chineză';
 
   @override
-  String get kIdCheckReadBangladeshi => 'Bangladeshi';
+  String get kIdCheckReadBangladeshi => 'Bangladeșiană';
 
   @override
-  String get kIdCheckReadNepali => 'Nepali';
+  String get kIdCheckReadNepali => 'Nepaleză';
 
   @override
-  String get kIdCheckReadPakistani => 'Pakistani';
+  String get kIdCheckReadPakistani => 'Pakistaneză';
 
   @override
-  String get kIdCheckReadMyanmar => 'Myanmar';
+  String get kIdCheckReadMyanmar => 'Birmaneză';
 
   @override
-  String get kIdCheckReadVietnamese => 'Vietnamese';
+  String get kIdCheckReadVietnamese => 'Vietnameză';
 
   @override
-  String get kIdCheckReadBritish => 'British';
+  String get kIdCheckReadBritish => 'Britanică';
 
   @override
-  String get kIdCheckReadAmerican => 'American';
+  String get kIdCheckReadAmerican => 'Americană';
 
   @override
-  String get kInboxJustNow => 'Just now';
+  String get kInboxJustNow => 'Chiar acum';
 
   @override
   String kInboxMinutesAgo(String minutes) {
-    return '$minutes min ago';
+    return 'acum $minutes min';
   }
 
   @override
   String kInboxHoursAgo(String hours) {
-    return '$hours h ago';
+    return 'acum $hours h';
   }
 
   @override
-  String get kInboxYesterday => 'Yesterday';
+  String get kInboxYesterday => 'Ieri';
 
   @override
   String kInboxDaysAgo(String days) {
-    return '$days days ago';
+    return 'acum $days zile';
   }
 
   @override
-  String get kInboxMonthJan => 'Jan';
+  String get kInboxMonthJan => 'ian.';
 
   @override
-  String get kInboxMonthFeb => 'Feb';
+  String get kInboxMonthFeb => 'feb.';
 
   @override
-  String get kInboxMonthMar => 'Mar';
+  String get kInboxMonthMar => 'mar.';
 
   @override
-  String get kInboxMonthApr => 'Apr';
+  String get kInboxMonthApr => 'apr.';
 
   @override
-  String get kInboxMonthMay => 'May';
+  String get kInboxMonthMay => 'mai';
 
   @override
-  String get kInboxMonthJun => 'Jun';
+  String get kInboxMonthJun => 'iun.';
 
   @override
-  String get kInboxMonthJul => 'Jul';
+  String get kInboxMonthJul => 'iul.';
 
   @override
-  String get kInboxMonthAug => 'Aug';
+  String get kInboxMonthAug => 'aug.';
 
   @override
-  String get kInboxMonthSep => 'Sep';
+  String get kInboxMonthSep => 'sept.';
 
   @override
-  String get kInboxMonthOct => 'Oct';
+  String get kInboxMonthOct => 'oct.';
 
   @override
-  String get kInboxMonthNov => 'Nov';
+  String get kInboxMonthNov => 'nov.';
 
   @override
-  String get kInboxMonthDec => 'Dec';
+  String get kInboxMonthDec => 'dec.';
 
   @override
   String get kObdAdaptersRetryBluetooth =>
-      'Retrying every few seconds. Check the ignition is on, the reader is plugged in and close by, and no other app or phone is connected to it.';
+      'Se reîncearcă la câteva secunde. Verifică dacă contactul este pus, cititorul este conectat și aproape și nicio altă aplicație sau telefon nu e conectat la el.';
 
   @override
   String get kObdAdaptersRetryMfi =>
-      'Retrying every few seconds. Check the ignition is on and the reader is paired in Settings > Bluetooth and not in use by another app.';
+      'Se reîncearcă la câteva secunde. Verifică dacă contactul este pus și cititorul este asociat în Setări > Bluetooth și nu e folosit de altă aplicație.';
 
   @override
   String get kObdAdaptersRetryUsb =>
-      'Retrying every few seconds. Check the ignition is on and the cable is plugged in.';
+      'Se reîncearcă la câteva secunde. Verifică dacă contactul este pus și cablul este conectat.';
 
   @override
   String get kObdAdaptersRetryWifi =>
-      'Retrying every few seconds. Check the ignition is on and the phone is on the reader\'s Wi-Fi.';
+      'Se reîncearcă la câteva secunde. Verifică dacă contactul este pus și telefonul este pe Wi-Fi-ul cititorului.';
 
   @override
-  String get kObdAdaptersNameTooLong => 'Name must be 60 characters or fewer.';
+  String get kObdAdaptersNameTooLong =>
+      'Numele trebuie să aibă cel mult 60 de caractere.';
 
   @override
-  String get kObdAdaptersInvalidHost => 'Enter a valid IP address or hostname.';
+  String get kObdAdaptersInvalidHost =>
+      'Introdu o adresă IP sau un nume de gazdă valid.';
 
   @override
   String get kObdAdaptersInvalidPort =>
-      'Port must be a whole number between 1 and 65535.';
+      'Portul trebuie să fie un număr întreg între 1 și 65535.';
 
   @override
-  String get kObdAdaptersPickFromScan => 'Pick the reader from the scan.';
+  String get kObdAdaptersPickFromScan => 'Alege cititorul din scanare.';
 
   @override
   String get kObdAdaptersPickFromPaired =>
-      'Pick the reader from the paired accessories.';
+      'Alege cititorul din accesoriile asociate.';
 
   @override
   String kPremiumPlusCarsYearOne(String years) {
-    return 'Cars $years year or newer';
+    return 'Mașini de $years an sau mai noi';
   }
 
   @override
   String kPremiumPlusCarsYearsMany(String years) {
-    return 'Cars $years years or newer';
+    return 'Mașini de $years ani sau mai noi';
   }
 
   @override
-  String get kPremiumPlusListedModels => 'listed models';
+  String get kPremiumPlusListedModels => 'modele din listă';
 
   @override
-  String get kPremiumPlusListedCarModels => 'Listed car models';
+  String get kPremiumPlusListedCarModels => 'Modele de mașini din listă';
 
   @override
   String kPremiumPlusRatedAtLeast(String rating) {
-    return 'rated $rating+';
+    return 'cu rating $rating+';
   }
 
   @override
   String kPremiumPlusWithTrips(String trips) {
-    return 'with $trips+ trips';
+    return 'cu $trips+ curse';
   }
 
   @override
   String kPremiumPlusDriversFirst(String rule) {
-    return 'Drivers $rule';
+    return 'Șoferi $rule';
   }
 
   @override
   String kPremiumPlusDriversAfter(String rule) {
-    return 'drivers $rule';
+    return 'șoferi $rule';
   }
 
   @override
   String kPremiumPlusOff(String percent) {
-    return '$percent% off';
+    return '$percent% reducere';
   }
 
   @override
   String kPremiumPlusOffUpTo(String percent, String amount) {
-    return '$percent% off (up to $amount)';
+    return '$percent% reducere (până la $amount)';
   }
 
   @override
-  String get kPremiumPlusPriorityMatching => 'priority matching';
+  String get kPremiumPlusPriorityMatching => 'potrivire prioritară';
 
   @override
-  String get kPremiumPlusNoFreeCancelsLeft => 'no free cancels left this month';
+  String get kPremiumPlusNoFreeCancelsLeft =>
+      'nicio anulare gratuită rămasă luna aceasta';
 
   @override
   String kPremiumPlusFreeCancelLeftOne(String count) {
-    return '$count free cancel left this month';
+    return '$count anulare gratuită rămasă luna aceasta';
   }
 
   @override
   String kPremiumPlusFreeCancelsLeftMany(String count) {
-    return '$count free cancels left this month';
+    return '$count anulări gratuite rămase luna aceasta';
   }
 
   @override
-  String get kPremiumPlusMember => 'GET.Plus member';
+  String get kPremiumPlusMember => 'Membru GET.Plus';
 
   @override
-  String get kPremiumPlusCoveredByYourFamily => 'Covered by your family plan';
+  String get kPremiumPlusCoveredByYourFamily => 'Acoperit de planul tău Family';
 
   @override
-  String kPremiumPlusCoveredByHost(String hostPossessive) {
-    return 'Covered by $hostPossessive family plan';
+  String kPremiumPlusCoveredByHost(String host) {
+    return 'Acoperit de planul Family ($host)';
   }
 
   @override
-  String get kPremiumPlusStatusActive => 'Active';
+  String kPremiumPlusCoveredByHostS(String host) {
+    return 'Acoperit de planul Family ($host)';
+  }
 
   @override
-  String get kPremiumPlusStatusPaymentDue => 'Payment due';
+  String get kPremiumPlusStatusActive => 'Activ';
 
   @override
-  String get kPremiumPlusStatusEnded => 'Ended';
+  String get kPremiumPlusStatusPaymentDue => 'Plată scadentă';
 
   @override
-  String get kPremiumPlusStatusExpired => 'Expired';
+  String get kPremiumPlusStatusEnded => 'Încheiat';
+
+  @override
+  String get kPremiumPlusStatusExpired => 'Expirat';
 
   @override
   String get kPremiumPlusCantTakePremium =>
-      'You can\'t take Premium requests yet. See Services for what Premium needs.';
+      'Încă nu poți prelua cereri Premium. Vezi în Servicii ce cere Premium.';
 
   @override
-  String get kPremiumPlusTopUpToJoin => 'Top up GET.wallet to join GET.Plus.';
+  String get kPremiumPlusTopUpToJoin =>
+      'Reîncarcă GET.wallet ca să intri în GET.Plus.';
 
   @override
   String kPremiumPlusTopUpPrice(String price) {
-    return 'Top up GET.wallet: GET.Plus is $price a month.';
+    return 'Reîncarcă GET.wallet: GET.Plus costă $price pe lună.';
   }
 
   @override
   String get kPremiumPlusPriceChanged =>
-      'The price of GET.Plus just changed. Check it and try again.';
+      'Prețul GET.Plus tocmai s-a schimbat. Verifică-l și încearcă din nou.';
 
   @override
-  String get kPremiumPlusNotOffered => 'GET.Plus isn\'t offered here yet.';
+  String get kPremiumPlusNotOffered => 'GET.Plus nu este încă oferit aici.';
 
   @override
-  String get kPremiumPlusNotMember => 'You aren\'t a GET.Plus member.';
+  String get kPremiumPlusNotMember => 'Nu ești membru GET.Plus.';
 
   @override
   String get kPremiumPlusFailed =>
-      'Couldn\'t do that. Check your connection and try again.';
+      'Nu s-a putut face asta. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
   String kRideExtrasHiddenOne(String count) {
-    return '$count request not shown: it includes an extra you turned off.';
+    return '$count cerere neafișată: include un extra pe care l-ai dezactivat.';
   }
 
   @override
   String kRideExtrasHiddenMany(String count) {
-    return '$count requests not shown: they include an extra you turned off.';
+    return '$count cereri neafișate: includ un extra pe care l-ai dezactivat.';
   }
 
   @override
-  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / minute';
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / minut';
 
   @override
-  String get kTeksiTariffOldLineA => 'a) RM4.00 per KM or part';
+  String get kTeksiTariffOldLineA => 'a) RM4.00 pe KM sau fracțiune';
 
   @override
-  String get kTeksiTariffOldLineB => 'b) RM0.35 per 200 meters or';
+  String get kTeksiTariffOldLineB => 'b) RM0.35 la fiecare 200 de metri sau';
 
   @override
-  String get kTeksiTariffOldLineC => 'c) RM0.35 per 36 seconds';
+  String get kTeksiTariffOldLineC => 'c) RM0.35 la fiecare 36 de secunde';
 
   @override
-  String get kTeksiTariffBaseFare => 'RM4.00 base fare';
+  String get kTeksiTariffBaseFare => 'Tarif de pornire RM4.00';
 
   @override
-  String get kTeksiTariffPerKm => '+ RM1.00 per KM';
+  String get kTeksiTariffPerKm => '+ RM1.00 pe KM';
 
   @override
-  String get kTeksiTariffPerMinute => '+ RM0.30 per minute';
+  String get kTeksiTariffPerMinute => '+ RM0.30 pe minut';
 
   @override
   String get kTeksiTariffNewBlurb =>
-      'Flat per-km and per-minute pricing. Simpler and predictable.';
+      'Preț fix pe km și pe minut. Mai simplu și previzibil.';
 
   @override
   String get kTeksiTariffOldBlurb =>
-      'Standard regulated meter — increments by distance or time.';
+      'Aparat de taxat reglementat standard — crește după distanță sau timp.';
 
   @override
-  String get kTeksiTariffNewRates => 'NEW RATES';
+  String get kTeksiTariffNewRates => 'TARIFE NOI';
 
   @override
-  String get kTeksiTariffOldRates => 'OLD RATES';
+  String get kTeksiTariffOldRates => 'TARIFE VECHI';
 
   @override
   String kTeksiTariffRateCard(String name) {
-    return 'Rate card: $name';
+    return 'Grilă de tarife: $name';
   }
 
   @override
   String get kWalletQrDamaged =>
-      'This GET code can\'t be read. Ask for a new one.';
+      'Acest cod GET nu poate fi citit. Cere unul nou.';
 
   @override
   String get kWalletQrNotGetCode =>
-      'This isn\'t a GET payment code. Scan a GET.wallet QR to pay.';
+      'Acesta nu este un cod de plată GET. Scanează un QR GET.wallet ca să plătești.';
 
   @override
-  String get kWalletQrAmountOverZero => 'Enter an amount greater than 0.';
+  String get kWalletQrAmountOverZero => 'Introdu o sumă mai mare de 0.';
 
   @override
   String get kWalletQrMaxPayment =>
-      'The most a single payment can be is RM100,000.';
+      'O singură plată poate fi de cel mult RM100,000.';
 
   @override
-  String get kWalletQrNotEnoughBalance => 'Not enough balance in GET.wallet.';
+  String get kWalletQrNotEnoughBalance => 'Sold insuficient în GET.wallet.';
 
   @override
   String get kWalletQrAmountRange =>
-      'Enter an amount between RM0.01 and RM100,000.';
+      'Introdu o sumă între RM0.01 și RM100,000.';
 
   @override
   String get kWalletQrSessionNoAccess =>
-      'Your session can\'t access the shared wallet. Please sign in again.';
+      'Sesiunea ta nu poate accesa portofelul partajat. Conectează-te din nou.';
 
   @override
-  String get kWalletQrPaymentFailed => 'Payment failed. Please try again.';
+  String get kWalletQrPaymentFailed => 'Plata a eșuat. Încearcă din nou.';
 
   @override
   String kWalletQrAccountNo(String number) {
-    return 'Account no. $number';
+    return 'Cont nr. $number';
   }
 
   @override
   String get kWalletQrShareCoin =>
-      'Scan this code in GET.ride to send GET.coin.';
+      'Scanează acest cod în GET.ride ca să trimiți GET.coin.';
 
   @override
   String kWalletQrShareCoinTo(String name) {
-    return 'Scan this code in GET.ride to send GET.coin to $name.';
+    return 'Scanează acest cod în GET.ride ca să-i trimiți GET.coin lui $name.';
   }
 
   @override
-  String get kWalletQrSharePayMe => 'Scan this code in GET.ride to pay me.';
+  String get kWalletQrSharePayMe =>
+      'Scanează acest cod în GET.ride ca să mă plătești.';
 
   @override
   String kWalletQrSharePayTo(String name) {
-    return 'Scan this code in GET.ride to pay $name.';
+    return 'Scanează acest cod în GET.ride ca să-l plătești pe $name.';
   }
 
   @override
   String kWalletQrShareAmount(String amount, String seconds) {
-    return 'Amount: $amount (the code expires after $seconds seconds).';
+    return 'Sumă: $amount (codul expiră după $seconds secunde).';
   }
 
   @override
   String get kWalletQrHowToPoint =>
-      'Point the camera at the other person\'s GET.ride QR code, with the whole code inside the frame.';
+      'Îndreaptă camera spre codul QR GET.ride al celeilalte persoane, cu tot codul în cadru.';
 
   @override
   String get kWalletQrHowToDark =>
-      'Too dark to read? Turn on the flashlight with the torch button.';
+      'Prea întuneric ca să citească? Aprinde lanterna cu butonul lanternei.';
 
   @override
   String get kWalletQrHowToPaste =>
-      'No camera, or the code won\'t read? Paste the code\'s text into the box under the camera.';
+      'Nu ai cameră sau codul nu se citește? Lipește textul codului în câmpul de sub cameră.';
 
   @override
   String get kWalletQrHowToOpens =>
-      'Their code opens Send GET.coin to that person. Codes from outside GET.ride are not paid.';
+      'Codul ei deschide Trimite GET.coin către acea persoană. Codurile din afara GET.ride nu se plătesc.';
 
   @override
   String get kWalletQrHowToConfirm =>
-      'Enter the amount and check the confirmation before you send.';
+      'Introdu suma și verifică confirmarea înainte să trimiți.';
 
   @override
-  String get kTeamRepositoryNewTeam => 'the new team';
+  String get kTeamRepositoryNewTeam => 'echipa nouă';
 
   @override
-  String get kTeamRepositoryUser => 'User';
+  String get kTeamRepositoryUser => 'Utilizator';
 
   @override
   String get kTeamRepositoryCodeTooShort =>
-      'That referral code looks too short. Check it and try again.';
+      'Codul de recomandare pare prea scurt. Verifică-l și încearcă din nou.';
 
   @override
   String get kTeamRepositoryCodeNotFound =>
-      'We couldn\'t find anyone with that referral code.';
+      'Nu am găsit pe nimeni cu acest cod de recomandare.';
 
   @override
   String get kTeamRepositoryOwnCode =>
-      'That\'s your own code — enter a team-mate\'s code.';
+      'Acesta este propriul tău cod — introdu codul unui coechipier.';
 
   @override
   String get kTeamRepositoryAlreadyOnTeam =>
-      'You\'re already on a team. Use \"Change team\" to move.';
+      'Ești deja într-o echipă. Folosește „Schimbă echipa” ca să te muți.';
 
   @override
   String get kTeamRepositoryJoinFirst =>
-      'Join a team first before asking to change.';
+      'Intră mai întâi într-o echipă înainte să ceri schimbarea.';
 
   @override
-  String get kTeamRepositorySameTeam => 'You\'re already on that team.';
+  String get kTeamRepositorySameTeam => 'Ești deja în acea echipă.';
 
   @override
   String get kTeamRepositoryRequestPending =>
-      'You already have a change request waiting for review.';
+      'Ai deja o cerere de schimbare în așteptarea verificării.';
 
   @override
   String get kTeamRepositoryReasonRequired =>
-      'Please give a reason for the change.';
+      'Te rugăm să dai un motiv pentru schimbare.';
 
   @override
-  String get kTeamRepositorySignIn => 'Please sign in to manage your team.';
+  String get kTeamRepositorySignIn =>
+      'Conectează-te ca să-ți gestionezi echipa.';
 
   @override
-  String get kCreditRechargeEnterAmount => 'Enter an amount greater than 0.';
+  String get kCreditRechargeEnterAmount => 'Introdu o sumă mai mare de 0.';
 
   @override
-  String get kCreditRechargeNotEnough => 'Not enough balance in GET.wallet.';
+  String get kCreditRechargeNotEnough => 'Sold insuficient în GET.wallet.';
 
   @override
   String get kCreditRechargeNoAccess =>
-      'Your session can\'t access the shared wallet. Please sign in again.';
+      'Sesiunea ta nu poate accesa portofelul partajat. Conectează-te din nou.';
 
   @override
-  String get kCreditRechargeFailed => 'Recharge failed. Please try again.';
+  String get kCreditRechargeFailed => 'Reîncărcarea a eșuat. Încearcă din nou.';
 
   @override
-  String get kIcInfoMale => 'Male';
+  String get kIcInfoMale => 'Masculin';
 
   @override
-  String get kIcInfoFemale => 'Female';
+  String get kIcInfoFemale => 'Feminin';
 
   @override
   String get kVehicleExpiryDocument => 'Document';
 
   @override
-  String get kVehicleExpiryVehicle => 'Vehicle';
+  String get kVehicleExpiryVehicle => 'Vehicul';
 
   @override
   String kVehicleExpiryLine(String vehicle, String document) {
@@ -23075,845 +23091,854 @@ class AppLocalizationsRo extends AppLocalizations {
     String document,
     String date,
   ) {
-    return '$vehicle: $document (expired $date)';
+    return '$vehicle: $document (expirat la $date)';
   }
 
   @override
-  String get kSavedPlacesChooseAddress => 'Choose the address first';
+  String get kSavedPlacesChooseAddress => 'Alege mai întâi adresa';
 
   @override
-  String get kSavedPlacesGiveName => 'Give the place a name';
+  String get kSavedPlacesGiveName => 'Dă-i un nume locului';
 
   @override
-  String get kSavedPlacesNameTooLong => 'The name is too long';
+  String get kSavedPlacesNameTooLong => 'Numele este prea lung';
 
   @override
-  String get kSavedDraftsJustNow => 'just now';
+  String get kSavedDraftsJustNow => 'chiar acum';
 
   @override
   String kSavedDraftsMinAgo(String mins) {
-    return '$mins min ago';
+    return 'acum $mins min';
   }
 
   @override
   String kSavedDraftsFreightLine(String ago) {
-    return 'You were booking a Freight move $ago.';
+    return 'Rezervai un transport marfă $ago.';
   }
 
   @override
   String kSavedDraftsFromTo(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup – $drop';
   }
 
   @override
-  String get kSavedDraftsContinueBooking => 'Continue booking';
+  String get kSavedDraftsContinueBooking => 'Continuă rezervarea';
 
   @override
-  String get kSavedDraftsStartOver => 'Start over';
+  String get kSavedDraftsStartOver => 'Ia-o de la capăt';
 
   @override
   String kSavedDraftsSize(String size) {
-    return 'Size $size';
+    return 'Mărimea $size';
   }
 
   @override
   String kSavedDraftsTo(String place) {
-    return 'to $place';
+    return 'către $place';
   }
 
   @override
   String kSavedDraftsCourierLine(String ago) {
-    return 'You were sending a parcel $ago.';
+    return 'Trimiteai un colet $ago.';
   }
 
   @override
-  String get kSavedDraftsContinueSending => 'Continue sending';
+  String get kSavedDraftsContinueSending => 'Continuă trimiterea';
 
   @override
   String kSavedDraftsNext(String step) {
-    return '$step next';
+    return 'Urmează: $step';
   }
 
   @override
   String kSavedDraftsVehicleLine(String ago) {
-    return 'You were adding a vehicle $ago.';
+    return 'Adăugai un vehicul $ago.';
   }
 
   @override
-  String get kSavedDraftsContinueAdding => 'Continue adding';
+  String get kSavedDraftsContinueAdding => 'Continuă adăugarea';
 
   @override
-  String get kSavedDraftsNotNow => 'Not now';
+  String get kSavedDraftsNotNow => 'Nu acum';
 
   @override
-  String get kRideDraftJustNow => 'just now';
+  String get kRideDraftJustNow => 'chiar acum';
 
   @override
   String kRideDraftMinAgo(String mins) {
-    return '$mins min ago';
+    return 'acum $mins min';
   }
 
   @override
   String kRideDraftLine(String when) {
-    return 'You were booking a ride $when.';
+    return 'Rezervai o cursă $when.';
   }
 
   @override
   String kRideDraftLineFor(String name, String when) {
-    return 'You were booking a ride for $name $when.';
+    return 'Rezervai o cursă pentru $name $when.';
   }
 
   @override
-  String get kRoadInfoMotorway => 'Motorway';
+  String get kRoadInfoMotorway => 'Autostradă';
 
   @override
-  String get kRoadInfoTrunk => 'Trunk road';
+  String get kRoadInfoTrunk => 'Drum național';
 
   @override
-  String get kRoadInfoPrimary => 'Primary road';
+  String get kRoadInfoPrimary => 'Drum principal';
 
   @override
-  String get kRoadInfoSecondary => 'Secondary road';
+  String get kRoadInfoSecondary => 'Drum secundar';
 
   @override
-  String get kRoadInfoTertiary => 'Tertiary road';
+  String get kRoadInfoTertiary => 'Drum terțiar';
 
   @override
-  String get kRoadInfoMinor => 'Minor road';
+  String get kRoadInfoMinor => 'Drum minor';
 
   @override
-  String get kRoadInfoResidential => 'Residential road';
+  String get kRoadInfoResidential => 'Stradă rezidențială';
 
   @override
-  String get kRoadInfoService => 'Service road';
+  String get kRoadInfoService => 'Drum de serviciu';
 
   @override
-  String get kRoadInfoLivingStreet => 'Living street';
+  String get kRoadInfoLivingStreet => 'Zonă rezidențială';
 
   @override
   String get kCoinTransferEnterRecipient =>
-      'Enter a phone number or wallet ID.';
+      'Introdu un număr de telefon sau un ID de portofel.';
 
   @override
-  String get kCoinTransferNotSelf => 'You can\'t send coins to yourself.';
+  String get kCoinTransferNotSelf => 'Nu-ți poți trimite monede ție însuți.';
 
   @override
-  String get kCoinTransferEnterAmount => 'Enter an amount greater than 0.';
+  String get kCoinTransferEnterAmount => 'Introdu o sumă mai mare de 0.';
 
   @override
-  String get kCoinTransferNotEnough => 'Not enough GET.coin to send.';
+  String get kCoinTransferNotEnough => 'Nu ai destui GET.coin de trimis.';
 
   @override
   String get kCoinTransferRecipientNotFound =>
-      'Recipient not found. Check the number and try again.';
+      'Destinatarul nu a fost găsit. Verifică numărul și încearcă din nou.';
 
   @override
-  String get kCoinTransferSignInToSend => 'Sign in again to send GET.coin.';
+  String get kCoinTransferSignInToSend =>
+      'Conectează-te din nou ca să trimiți GET.coin.';
 
   @override
   String get kCoinTransferNotSetUp =>
-      'Sending GET.coin is not set up on this server yet.';
+      'Trimiterea de GET.coin nu este încă configurată pe acest server.';
 
   @override
   String get kCoinTransferRequestFailed =>
-      'Transfer request failed. Please try again.';
+      'Cererea de transfer a eșuat. Încearcă din nou.';
 
   @override
   String get kCoinTransferAlreadyHandled =>
-      'This transfer request was already handled.';
+      'Această cerere de transfer a fost deja procesată.';
 
   @override
-  String get kCoinTransferNotFound => 'Transfer request not found.';
+  String get kCoinTransferNotFound => 'Cererea de transfer nu a fost găsită.';
 
   @override
   String get kCoinTransferNotYours =>
-      'This transfer request isn\'t addressed to you.';
+      'Această cerere de transfer nu îți este adresată.';
 
   @override
-  String get kCoinTransferSignInToRespond => 'Sign in again to respond.';
+  String get kCoinTransferSignInToRespond =>
+      'Conectează-te din nou ca să răspunzi.';
 
   @override
   String get kCoinTransferSomethingWrong =>
-      'Something went wrong. Please try again.';
+      'Ceva n-a mers bine. Încearcă din nou.';
 
   @override
-  String get kCoinTransferTheRecipient => 'The recipient';
+  String get kCoinTransferTheRecipient => 'Destinatarul';
 
   @override
   String kCoinTransferAccepted(String who, String coins) {
-    return '$who accepted. $coins sent.';
+    return '$who a acceptat. S-au trimis $coins.';
   }
 
   @override
   String kCoinTransferDeclined(String who) {
-    return '$who declined. No coins were sent.';
+    return '$who a refuzat. Nu s-a trimis nicio monedă.';
   }
 
   @override
-  String get kCoinTransferCancelled => 'Request cancelled. No coins were sent.';
+  String get kCoinTransferCancelled =>
+      'Cerere anulată. Nu s-a trimis nicio monedă.';
 
   @override
   String kCoinTransferNoAnswer(String who) {
-    return '$who did not answer in time. No coins were sent.';
+    return '$who nu a răspuns la timp. Nu s-a trimis nicio monedă.';
   }
 
   @override
   String get kCoinTransferFailedLow =>
-      'The transfer failed: not enough GET.coin when it was accepted.';
+      'Transferul a eșuat: nu erau destui GET.coin când a fost acceptat.';
 
   @override
-  String get kCoinTransferTheSender => 'the sender';
+  String get kCoinTransferTheSender => 'expeditor';
 
   @override
   String kCoinTransferReceived(String coins, String name) {
-    return 'You received $coins from $name.';
+    return 'Ai primit $coins de la $name.';
   }
 
   @override
-  String get kCoinTransferExpired => 'This transfer request has expired.';
+  String get kCoinTransferExpired => 'Această cerere de transfer a expirat.';
 
   @override
   String get kCoinTransferSenderShort =>
-      'The sender no longer has enough GET.coin for this transfer.';
+      'Expeditorul nu mai are destui GET.coin pentru acest transfer.';
 
   @override
   String get kRideBiddingUnavailableHere =>
-      'GET.ride is currently unavailable here.';
+      'GET.ride nu este disponibil aici momentan.';
 
   @override
   String kRideBiddingOfferMore(String fare) {
-    return 'Offer more than the rider\'s $fare.';
+    return 'Oferă mai mult decât cei $fare ai pasagerului.';
   }
 
   @override
   String kRideBiddingTooHigh(String times) {
-    return 'That is more than $times× the fare.';
+    return 'Asta înseamnă mai mult de $times× tariful.';
   }
 
   @override
-  String get kRideBiddingNewDriver => 'New driver';
+  String get kRideBiddingNewDriver => 'Șofer nou';
 
   @override
   String kRideBiddingTrip(String count) {
-    return '$count trip';
+    return '$count cursă';
   }
 
   @override
   String kRideBiddingTrips(String count) {
-    return '$count trips';
+    return '$count curse';
   }
 
   @override
-  String get kRideOffersCheapest => 'Cheapest';
+  String get kRideOffersCheapest => 'Cel mai ieftin';
 
   @override
-  String get kRideOffersNearest => 'Nearest';
+  String get kRideOffersNearest => 'Cel mai aproape';
 
   @override
-  String get kRideOffersTopRated => 'Top rated';
+  String get kRideOffersTopRated => 'Cele mai bune ratinguri';
 
   @override
   String kRideOffersMoreWaiting(String count) {
-    return '+$count more waiting';
+    return 'Încă $count în așteptare';
   }
 
   @override
   String get kRideOffersNeedVehicle =>
-      'This job needs a vehicle. Pick the vehicle you\'re driving in Partner, then you can offer on it.';
+      'Această cursă are nevoie de un vehicul. Alege vehiculul pe care îl conduci în Partener, apoi poți face o ofertă.';
 
   @override
   String get kRideOffersPaused =>
-      'You cancelled too many rides this week, so offers are paused for a while.';
+      'Ai anulat prea multe curse săptămâna aceasta, așa că ofertele sunt suspendate o vreme.';
 
   @override
   String kRideOffersPausedUntil(String time) {
-    return 'You cancelled too many rides this week. You can send offers again at $time.';
+    return 'Ai anulat prea multe curse săptămâna aceasta. Poți trimite din nou oferte la $time.';
   }
 
   @override
-  String get kRideOffersDeclined => 'The rider declined your offer.';
+  String get kRideOffersDeclined => 'Pasagerul ți-a refuzat oferta.';
 
   @override
   String get kRideOffersAmount =>
-      'Offer the rider\'s fare or more, up to 4 times it.';
+      'Oferă tariful pasagerului sau mai mult, de până la 4 ori.';
 
   @override
-  String get kRideOffersClosed => 'This request is no longer open.';
+  String get kRideOffersClosed => 'Această cerere nu mai este deschisă.';
 
   @override
-  String get kRideOffersGone => 'That offer is no longer available.';
+  String get kRideOffersGone => 'Oferta nu mai este disponibilă.';
 
   @override
-  String get kRideOffersTooMany => 'Too many offers on this request.';
+  String get kRideOffersTooMany => 'Prea multe oferte la această cerere.';
 
   @override
   String get kRideOffersCouldNotSend =>
-      'Couldn\'t send that. Check your connection and try again.';
+      'Nu s-a putut trimite. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
-  String get kRideChatSent => 'Sent';
+  String get kRideChatSent => 'Trimis';
 
   @override
-  String get kRideChatDelivered => 'Delivered';
+  String get kRideChatDelivered => 'Livrat';
 
   @override
-  String get kRideChatRead => 'Read';
+  String get kRideChatRead => 'Citit';
 
   @override
-  String get kRideChatSharedLocation => 'Shared a location';
+  String get kRideChatSharedLocation => 'A trimis o locație';
 
   @override
-  String get kRideChatSentVoiceNote => 'Sent a voice note';
+  String get kRideChatSentVoiceNote => 'A trimis un mesaj vocal';
 
   @override
-  String get kRideChatSentPhoto => 'Sent a photo';
+  String get kRideChatSentPhoto => 'A trimis o poză';
 
   @override
   String kRideChatPhotoCaption(String caption) {
-    return 'Photo: $caption';
+    return 'Poză: $caption';
   }
 
   @override
-  String get kRideChatPhotoUnreadable => 'That photo couldn\'t be read.';
+  String get kRideChatPhotoUnreadable => 'Poza nu a putut fi citită.';
 
   @override
-  String get kRideChatPhotoTooBig => 'Choose a photo under 15 MB.';
+  String get kRideChatPhotoTooBig => 'Alege o poză sub 15 MB.';
 
   @override
-  String get kRideChatRiderAtPickup => 'I\'m at the pickup point';
+  String get kRideChatRiderAtPickup => 'Sunt la locul de preluare';
 
   @override
-  String get kRideChatRiderLate => 'Running 2 minutes late';
+  String get kRideChatRiderLate => 'Întârzii 2 minute';
 
   @override
-  String get kRideChatRiderCallMe => 'Please call me';
+  String get kRideChatRiderCallMe => 'Te rog să mă suni';
 
   @override
   String get kRideChatOk => 'OK';
 
   @override
-  String get kRideChatDriverArrived => 'I\'ve arrived';
+  String get kRideChatDriverArrived => 'Am ajuns';
 
   @override
-  String get kRideChatDriverOnWay => 'I\'m on my way';
+  String get kRideChatDriverOnWay => 'Sunt pe drum';
 
   @override
-  String get kRideChatDriverTraffic => 'Stuck in traffic, 5 minutes';
+  String get kRideChatDriverTraffic => 'Blocat în trafic, 5 minute';
 
   @override
-  String get kRideChatToday => 'Today';
+  String get kRideChatToday => 'Azi';
 
   @override
-  String get kRideChatYesterday => 'Yesterday';
+  String get kRideChatYesterday => 'Ieri';
 
   @override
   String kScheduledRidesDay(String count) {
-    return '$count day';
+    return '$count zi';
   }
 
   @override
   String kScheduledRidesDays(String count) {
-    return '$count days';
+    return '$count zile';
   }
 
   @override
   String kScheduledRidesHours(String count) {
-    return '$count hours';
+    return '$count ore';
   }
 
   @override
   String kScheduledRidesMinutes(String count) {
-    return '$count minutes';
+    return '$count minute';
   }
 
   @override
   String kScheduledRidesTooSoon(String lead) {
-    return 'Pick a time at least $lead from now.';
+    return 'Alege o oră la cel puțin $lead de acum.';
   }
 
   @override
   String kScheduledRidesTooFarDay(String count) {
-    return 'Rides can be booked up to $count day ahead.';
+    return 'Cursele pot fi rezervate cu cel mult $count zi înainte.';
   }
 
   @override
   String kScheduledRidesTooFarDays(String count) {
-    return 'Rides can be booked up to $count days ahead.';
+    return 'Cursele pot fi rezervate cu cel mult $count zile înainte.';
   }
 
   @override
-  String get kScheduledRidesHire => 'Hire';
+  String get kScheduledRidesHire => 'Închiriere';
 
   @override
   String kScheduledRidesHireDay(String title, String day) {
-    return '$title · day $day';
+    return '$title · ziua $day';
   }
 
   @override
   String kScheduledRidesHireDayOf(String title, String day, String days) {
-    return '$title · day $day of $days';
+    return '$title · ziua $day din $days';
   }
 
   @override
   String get kScheduledRidesStatusScheduled =>
-      'Booked · finding a driver nearer the time';
+      'Rezervată · căutăm un șofer mai aproape de oră';
 
   @override
-  String get kScheduledRidesStatusAssigned => 'Driver confirmed';
+  String get kScheduledRidesStatusAssigned => 'Șofer confirmat';
 
   @override
-  String get kScheduledRidesStatusDriverComing => 'Your driver is on the way';
+  String get kScheduledRidesStatusDriverComing => 'Șoferul tău e pe drum';
 
   @override
-  String get kScheduledRidesStatusFinding => 'Finding your driver now';
+  String get kScheduledRidesStatusFinding => 'Îți căutăm șoferul acum';
 
   @override
-  String get kScheduledRidesStatusCompleted => 'Completed';
+  String get kScheduledRidesStatusCompleted => 'Încheiată';
 
   @override
-  String get kScheduledRidesStatusLateCharged => 'Cancelled · late fee charged';
+  String get kScheduledRidesStatusLateCharged =>
+      'Anulată · taxa de anulare târzie încasată';
 
   @override
   String get kScheduledRidesStatusLateDue =>
-      'Cancelled · late fee added to your next ride';
+      'Anulată · taxa de anulare târzie adăugată la următoarea cursă';
 
   @override
-  String get kScheduledRidesStatusLatePaid => 'Cancelled · late fee paid';
+  String get kScheduledRidesStatusLatePaid =>
+      'Anulată · taxa de anulare târzie plătită';
 
   @override
-  String get kScheduledRidesStatusCancelled => 'Cancelled';
+  String get kScheduledRidesStatusCancelled => 'Anulată';
 
   @override
   String get kScheduledRidesStatusExpired =>
-      'No driver was found · not charged';
+      'Nu s-a găsit niciun șofer · fără taxă';
 
   @override
-  String get kScheduledRidesErrOff => 'Scheduled rides are not available.';
+  String get kScheduledRidesErrOff => 'Cursele programate nu sunt disponibile.';
 
   @override
-  String get kScheduledRidesErrTime => 'Pick another pickup time.';
+  String get kScheduledRidesErrTime => 'Alege altă oră de preluare.';
 
   @override
-  String get kScheduledRidesErrLimit => 'You already have 5 upcoming rides.';
+  String get kScheduledRidesErrLimit => 'Ai deja 5 curse viitoare.';
 
   @override
-  String get kScheduledRidesErrTaken => 'Another driver has taken this ride.';
+  String get kScheduledRidesErrTaken => 'Alt șofer a preluat această cursă.';
 
   @override
   String get kScheduledRidesErrClash =>
-      'You already have a ride within an hour of this one.';
+      'Ai deja o cursă la mai puțin de o oră de aceasta.';
 
   @override
-  String get kScheduledRidesErrOnTrip => 'The trip has already started.';
+  String get kScheduledRidesErrOnTrip => 'Cursa a început deja.';
 
   @override
   String get kScheduledRidesErrClosed =>
-      'This booking can no longer be cancelled.';
+      'Această rezervare nu mai poate fi anulată.';
 
   @override
   String get kScheduledRidesErrNotAdvance =>
-      'Mark it as interested: you\'ll be told when you can accept it.';
+      'Marchează-o ca interesat: vei fi anunțat când o poți accepta.';
 
   @override
-  String get kScheduledRidesErrTooLate => 'It is too close to pickup for that.';
+  String get kScheduledRidesErrTooLate =>
+      'E prea aproape de ora preluării pentru asta.';
 
   @override
-  String get kScheduledRidesErrOfferGone => 'This request is no longer open.';
+  String get kScheduledRidesErrOfferGone =>
+      'Această cerere nu mai este deschisă.';
 
   @override
-  String get kScheduledRidesErrCodeSelf => 'That is your own code.';
+  String get kScheduledRidesErrCodeSelf => 'Acesta este propriul tău cod.';
 
   @override
   String get kScheduledRidesErrCodeWait =>
-      'Too many codes that didn\'t match. Try again later.';
+      'Prea multe coduri care nu s-au potrivit. Încearcă mai târziu.';
 
   @override
   String get kScheduledRidesErrCode =>
-      'Check the driver\'s My Ride code, or scan their GET.me QR.';
+      'Verifică codul My Ride al șoferului sau scanează-i QR-ul GET.me.';
 
   @override
   String get kScheduledRidesErrFare =>
-      'The fare could not be worked out. Please try again.';
+      'Tariful nu a putut fi calculat. Încearcă din nou.';
 
   @override
   String kScheduledRidesHandTo(String name) {
-    return '$name wants to hand this ride to you';
+    return '$name vrea să-ți predea această cursă';
   }
 
   @override
   String get kScheduledRidesHandToSomeone =>
-      'A driver wants to hand this ride to you';
+      'Un șofer vrea să-ți predea această cursă';
 
   @override
-  String get kScheduledRidesChosen => 'A passenger chose you for this ride';
+  String get kScheduledRidesChosen =>
+      'Un pasager te-a ales pentru această cursă';
 
   @override
   String kScheduledRidesWaitingFor(String name) {
-    return 'Waiting for $name to accept';
+    return 'Se așteaptă ca $name să accepte';
   }
 
   @override
   String get kScheduledRidesWaitingForDriver =>
-      'Waiting for the driver to accept';
+      'Se așteaptă ca șoferul să accepte';
 
   @override
-  String get kScheduledRidesToday => 'Today';
+  String get kScheduledRidesToday => 'Azi';
 
   @override
-  String get kScheduledRidesTomorrow => 'Tomorrow';
+  String get kScheduledRidesTomorrow => 'Mâine';
 
   @override
-  String get kVehicleAssignmentOwner => 'Owner';
+  String get kVehicleAssignmentOwner => 'Proprietar';
 
   @override
-  String get kVehicleAssignmentDriver => 'Driver';
+  String get kVehicleAssignmentDriver => 'Șofer';
 
   @override
-  String get kVehicleAssignmentCoDriver => 'Co-driver';
+  String get kVehicleAssignmentCoDriver => 'Coșofer';
 
   @override
-  String get kVehicleAssignmentDrivingNow => 'Driving now';
+  String get kVehicleAssignmentDrivingNow => 'Condus acum';
 
   @override
-  String get kVehicleAssignmentAvailable => 'Available';
+  String get kVehicleAssignmentAvailable => 'Disponibil';
 
   @override
-  String get kVehicleAssignmentPendingReview => 'Pending review';
+  String get kVehicleAssignmentPendingReview => 'În așteptarea verificării';
 
   @override
-  String get kVehicleAssignmentSetupNotFinished => 'Setup not finished';
+  String get kVehicleAssignmentSetupNotFinished => 'Configurare neterminată';
 
   @override
-  String get kVehicleAssignmentContactAdmin => 'Contact admin';
+  String get kVehicleAssignmentContactAdmin => 'Contactează administratorul';
 
   @override
-  String get kVehicleAssignmentVehicle => 'Vehicle';
+  String get kVehicleAssignmentVehicle => 'Vehicul';
 
   @override
   String get kVehicleAssignmentLocked =>
-      'This vehicle is locked. Contact an admin.';
+      'Acest vehicul este blocat. Contactează un administrator.';
 
   @override
   String get kVehicleAssignmentReviewing =>
-      'An admin is still reviewing this vehicle.';
+      'Un administrator încă verifică acest vehicul.';
 
   @override
-  String get kVehicleAssignmentFinishSetup => 'Finish setting it up first.';
+  String get kVehicleAssignmentFinishSetup =>
+      'Termină mai întâi configurarea lui.';
 
   @override
   String get kVehicleAssignmentOwnerUnfinished =>
-      'The owner hasn\'t finished setting it up.';
+      'Proprietarul nu a terminat configurarea lui.';
 
   @override
-  String get kVehicleAssignmentSignInToUse => 'Sign in again to use a vehicle.';
+  String get kVehicleAssignmentSignInToUse =>
+      'Conectează-te din nou ca să folosești un vehicul.';
 
   @override
   String get kVehicleAssignmentInUse =>
-      'Another driver is using this vehicle. Ask them to hand it back first.';
+      'Alt șofer folosește acest vehicul. Cere-i mai întâi să-l predea înapoi.';
 
   @override
   String get kVehicleAssignmentBusy =>
-      'You\'re already driving another vehicle. Hand that one back first.';
+      'Conduci deja alt vehicul. Predă-l mai întâi înapoi.';
 
   @override
   String get kVehicleAssignmentNotAssigned =>
-      'You\'re not assigned to this vehicle any more.';
+      'Nu mai ești asignat acestui vehicul.';
 
   @override
   String get kVehicleAssignmentNotApproved =>
-      'This vehicle isn\'t approved to drive yet.';
+      'Acest vehicul nu este încă aprobat pentru condus.';
 
   @override
   String get kVehicleAssignmentTooOld =>
-      'This vehicle is too old for your Partner Service type here.';
+      'Acest vehicul este prea vechi pentru tipul tău de Partner Service de aici.';
 
   @override
   String get kVehicleAssignmentCouldNotSelect =>
-      'Couldn\'t select this vehicle. Please try again.';
+      'Vehiculul nu a putut fi selectat. Încearcă din nou.';
 
   @override
   String get kVehicleAssignmentSignInToRelease =>
-      'Sign in again to hand the vehicle back.';
+      'Conectează-te din nou ca să predai vehiculul înapoi.';
 
   @override
   String get kVehicleAssignmentCouldNotRelease =>
-      'Couldn\'t hand the vehicle back. Try again.';
+      'Vehiculul nu a putut fi predat înapoi. Încearcă din nou.';
 
   @override
   String kAirportQueueGuideStep(String count) {
-    return 'How to get there · $count step ›';
+    return 'Cum ajungi · $count pas ›';
   }
 
   @override
   String kAirportQueueGuideSteps(String count) {
-    return 'How to get there · $count steps ›';
+    return 'Cum ajungi · $count pași ›';
   }
 
   @override
   String get kAirportQueueNoDriver =>
-      'No airport driver is free right now. Please try again in a few minutes.';
+      'Niciun șofer de aeroport nu este liber acum. Încearcă din nou peste câteva minute.';
 
   @override
-  String get kAirportQueueTheAirport => 'the airport';
+  String get kAirportQueueTheAirport => 'aeroport';
 
   @override
-  String get kAirportQueueThePlace => 'the place';
+  String get kAirportQueueThePlace => 'locul';
 
   @override
-  String get kAirportQueueAirportQueue => 'airport queue';
+  String get kAirportQueueAirportQueue => 'coada aeroportului';
 
   @override
-  String get kAirportQueuePlaceQueue => 'place queue';
+  String get kAirportQueuePlaceQueue => 'coada locului';
 
   @override
   String kAirportQueueServiceQueue(String service) {
-    return '$service queue';
+    return 'coada $service';
   }
 
   @override
-  String get kAirportQueueOutsideAirport => 'Outside the airport';
+  String get kAirportQueueOutsideAirport => 'În afara aeroportului';
 
   @override
-  String get kAirportQueueOutsidePlace => 'Outside the place';
+  String get kAirportQueueOutsidePlace => 'În afara locului';
 
   @override
   String kAirportQueueAt(String where) {
-    return 'At $where';
+    return 'La $where';
   }
 
   @override
   String kAirportQueueDroppedAt(String where) {
-    return 'Dropped off at $where';
+    return 'Ai lăsat pasager la $where';
   }
 
   @override
   String kAirportQueueInQueue(String queue) {
-    return 'In the $queue';
+    return 'În $queue';
   }
 
   @override
-  String get kAirportQueueQueueOrder => 'Queue order';
+  String get kAirportQueueQueueOrder => 'Comandă din coadă';
 
   @override
-  String get kAirportQueueAirportOrder => 'Airport order';
+  String get kAirportQueueAirportOrder => 'Comandă de aeroport';
 
   @override
-  String get kAirportQueueCantJoin => 'Can\'t join the queue';
+  String get kAirportQueueCantJoin => 'Nu poți intra în coadă';
 
   @override
-  String get kAirportQueueNormalOrders => 'Normal orders.';
+  String get kAirportQueueNormalOrders => 'Comenzi obișnuite.';
 
   @override
   String get kAirportQueueGoToZoneAirport =>
-      'Go to the waiting zone to receive airport orders.';
+      'Mergi în zona de așteptare ca să primești comenzi de aeroport.';
 
   @override
   String get kAirportQueueGoToZonePlace =>
-      'Go to the waiting zone to receive place orders.';
+      'Mergi în zona de așteptare ca să primești comenzi pentru loc.';
 
   @override
   String kAirportQueueGoWithin(String min, String queue) {
-    return 'Go to the waiting zone within $min min to join the $queue.';
+    return 'Mergi în zona de așteptare în $min min ca să intri în $queue.';
   }
 
   @override
   String kAirportQueueLeftZone(String min) {
-    return 'You left the waiting zone. Go back within $min min to keep your place.';
+    return 'Ai ieșit din zona de așteptare. Revino în $min min ca să-ți păstrezi locul.';
   }
 
   @override
   String kAirportQueueOfWaiting(String total) {
-    return 'of $total waiting · stay in the zone to keep your place';
+    return 'din $total în așteptare · rămâi în zonă ca să-ți păstrezi locul';
   }
 
   @override
-  String get kAirportQueuePickupAtAirport => 'Pickup at the airport';
+  String get kAirportQueuePickupAtAirport => 'Preluare la aeroport';
 
   @override
-  String get kAirportQueuePickupAtPlace => 'Pickup at the place';
+  String get kAirportQueuePickupAtPlace => 'Preluare la loc';
 
   @override
   String get kAirportQueueNoServiceAirport =>
-      'Your vehicle has no approved service type yet, so it can\'t join an airport queue. Choose one on your vehicle, or ask support to approve it.';
+      'Vehiculul tău nu are încă un tip de serviciu aprobat, deci nu poate intra într-o coadă de aeroport. Alege unul la vehicul sau cere asistenței să-l aprobe.';
 
   @override
   String get kAirportQueueNoServicePlace =>
-      'Your vehicle has no approved service type yet, so it can\'t join a place queue. Choose one on your vehicle, or ask support to approve it.';
+      'Vehiculul tău nu are încă un tip de serviciu aprobat, deci nu poate intra într-o coadă de loc. Alege unul la vehicul sau cere asistenței să-l aprobe.';
 
   @override
   String kAirportQueueDropFirstAirport(String where) {
-    return 'Only drivers who dropped off at $where can wait for airport orders.';
+    return 'Doar șoferii care au lăsat pasageri la $where pot aștepta comenzi de aeroport.';
   }
 
   @override
   String kAirportQueueDropFirstPlace(String where) {
-    return 'Only drivers who dropped off at $where can wait for place orders.';
+    return 'Doar șoferii care au lăsat pasageri la $where pot aștepta comenzi pentru loc.';
   }
 
   @override
-  String get kMygigNoCharge => 'No charge';
+  String get kMygigNoCharge => 'Gratuit';
 
   @override
   String kMygigPctOfFare(String pct) {
-    return '$pct% of each fare';
+    return '$pct% din fiecare tarif';
   }
 
   @override
   String kMygigPerTrip(String amount) {
-    return '$amount a trip';
+    return '$amount pe cursă';
   }
 
   @override
   String kMygigPerDay(String amount) {
-    return '$amount a day';
+    return '$amount pe zi';
   }
 
   @override
   String kMygigPerWeek(String amount) {
-    return '$amount a week';
+    return '$amount pe săptămână';
   }
 
   @override
   String kMygigPerMonth(String amount) {
-    return '$amount a month';
+    return '$amount pe lună';
   }
 
   @override
   String kMygigPerHalf(String amount) {
-    return '$amount every 6 months';
+    return '$amount la fiecare 6 luni';
   }
 
   @override
   String kMygigPerYear(String amount) {
-    return '$amount a year';
+    return '$amount pe an';
   }
 
   @override
-  String get kMygigADay => 'a day';
+  String get kMygigADay => 'pe zi';
 
   @override
-  String get kMygigAWeek => 'a week';
+  String get kMygigAWeek => 'pe săptămână';
 
   @override
-  String get kMygigAMonth => 'a month';
+  String get kMygigAMonth => 'pe lună';
 
   @override
-  String get kMygigEveryHalf => 'every 6 months';
+  String get kMygigEveryHalf => 'la fiecare 6 luni';
 
   @override
-  String get kMygigAYear => 'a year';
+  String get kMygigAYear => 'pe an';
 
   @override
-  String get kMygigLenToday => 'today';
+  String get kMygigLenToday => 'azi';
 
   @override
-  String get kMygigLenWeek => '1 week';
+  String get kMygigLenWeek => '1 săptămână';
 
   @override
-  String get kMygigLenMonth => '1 month';
+  String get kMygigLenMonth => '1 lună';
 
   @override
-  String get kMygigLenHalf => '6 months';
+  String get kMygigLenHalf => '6 luni';
 
   @override
-  String get kMygigLenYear => '1 year';
+  String get kMygigLenYear => '1 an';
 
   @override
-  String get kMygigPlanNone => 'No myGiG charge for you.';
+  String get kMygigPlanNone => 'Nicio taxă myGiG pentru tine.';
 
   @override
   String kMygigPlanTrip(String fee) {
-    return 'myGiG fee: $fee, from your GET.credit when each ride ends.';
+    return 'Taxă myGiG: $fee, din GET.credit la finalul fiecărei curse.';
   }
 
   @override
   String kMygigPlanPassUntil(String date) {
-    return 'myGiG pass active until $date.';
+    return 'Abonament myGiG activ până la $date.';
   }
 
   @override
   String kMygigPlanPassNeeded(String fee) {
-    return 'myGiG pass needed: $fee.';
+    return 'Este nevoie de abonament myGiG: $fee.';
   }
 
   @override
   String kMygigToday(String today) {
-    return 'myGiG today: $today';
+    return 'myGiG azi: $today';
   }
 
   @override
   String kMygigTodayOf(String today, String limit) {
-    return 'myGiG today: $today of $limit';
+    return 'myGiG azi: $today din $limit';
   }
 
   @override
   String kMygigNoteLatest(String version) {
-    return 'Registered · get.ride $version (latest). No name needed. You can send the fare to their app.';
+    return 'Înregistrat · get.ride $version (cea mai nouă). Nu e nevoie de nume. Poți trimite tariful în aplicația lui.';
   }
 
   @override
   String kMygigNoteOld(String version) {
-    return 'Registered · get.ride $version, not the latest. No name needed. Send the trip link by WhatsApp or SMS.';
+    return 'Înregistrat · get.ride $version, nu cea mai nouă. Nu e nevoie de nume. Trimite linkul cursei pe WhatsApp sau prin SMS.';
   }
 
   @override
   String kMygigNoteOldLatest(String version, String latest) {
-    return 'Registered · get.ride $version, not the latest ($latest). No name needed. Send the trip link by WhatsApp or SMS.';
+    return 'Înregistrat · get.ride $version, nu cea mai nouă ($latest). Nu e nevoie de nume. Trimite linkul cursei pe WhatsApp sau prin SMS.';
   }
 
   @override
-  String get kMygigOlderVersion => 'an older version';
+  String get kMygigOlderVersion => 'o versiune mai veche';
 
   @override
   String get kMygigNoteNone =>
-      'Enter their name. Send the trip link by WhatsApp or SMS.';
+      'Introdu-i numele. Trimite linkul cursei pe WhatsApp sau prin SMS.';
 
   @override
   String get kMygigNoteBlocked =>
-      'Unblock it in myGiG settings to take rides from it again.';
+      'Deblochează-l în setările myGiG ca să preiei din nou curse de la el.';
 
   @override
-  String get kMygigNoteShort => 'Checking when the number is complete…';
+  String get kMygigNoteShort => 'Se verifică când numărul este complet…';
 
   @override
-  String get kMygigWayApp => 'Send to their app';
+  String get kMygigWayApp => 'Trimite în aplicația lui';
 
   @override
-  String get kMygigWayWhatsapp => 'Send a WhatsApp link';
+  String get kMygigWayWhatsapp => 'Trimite un link pe WhatsApp';
 
   @override
-  String get kMygigWaySms => 'Send an SMS link';
+  String get kMygigWaySms => 'Trimite un link prin SMS';
 
   @override
-  String get kMygigWayHere => 'Show on this phone';
+  String get kMygigWayHere => 'Arată pe acest telefon';
 
   @override
-  String get kMygigWayAppSub =>
-      'They accept in get.ride and follow the ride there';
+  String get kMygigWayAppSub => 'Acceptă în get.ride și urmărește cursa acolo';
 
   @override
   String get kMygigWayLinkSub =>
-      'Trip link to accept the fare and follow the ride';
+      'Linkul cursei pentru a accepta tariful și a urmări cursa';
 
   @override
-  String get kMygigWayHereSub => 'Turn your phone to the passenger';
+  String get kMygigWayHereSub => 'Întoarce telefonul spre pasager';
 
   @override
   String get kMygigPayCash => 'Cash';
 
   @override
-  String get kMygigPayLink => 'Pay by link';
+  String get kMygigPayLink => 'Plată prin link';
 
   @override
-  String get kMygigHost => 'host';
+  String get kMygigHost => 'gazdă';
 
   @override
   String kMygigPayFamily(String host) {
-    return 'Family · $host’s GET.wallet';
+    return 'Family · GET.wallet al lui $host';
   }
 
   @override
-  String get kMygigAccount => 'account';
+  String get kMygigAccount => 'cont';
 
   @override
   String kMygigPayBusiness(String name) {
@@ -23922,16 +23947,16 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kMygigFeeNoteNotRegistered =>
-      'Not registered: cash or pay by link. No cancellation or no-show fee for this ride: there is no account to charge after the fact.';
+      'Neînregistrat: cash sau plată prin link. Fără taxă de anulare sau de neprezentare pentru această cursă: nu există cont de taxat ulterior.';
 
   @override
   String kMygigFeeNoteCash(String more) {
-    return 'Paying by cash: no cancellation or no-show fee. Choose GET.wallet$more to cover them.';
+    return 'Plată cash: fără taxă de anulare sau de neprezentare. Alege GET.wallet$more ca să le acoperi.';
   }
 
   @override
   String kMygigFeeNoteLink(String more) {
-    return 'Paying by link: no cancellation or no-show fee. Choose GET.wallet$more to cover them.';
+    return 'Plată prin link: fără taxă de anulare sau de neprezentare. Alege GET.wallet$more ca să le acoperi.';
   }
 
   @override
@@ -23942,178 +23967,180 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kMygigCancelFee(String amount) {
-    return '$amount cancellation fee';
+    return 'taxă de anulare de $amount';
   }
 
   @override
-  String get kMygigNoCancelFee => 'no cancellation fee';
+  String get kMygigNoCancelFee => 'fără taxă de anulare';
 
   @override
   String kMygigNoShowFee(String amount) {
-    return '$amount no-show fee';
+    return 'taxă de neprezentare de $amount';
   }
 
   @override
-  String get kMygigNoNoShowFee => 'no no-show fee';
+  String get kMygigNoNoShowFee => 'fără taxă de neprezentare';
 
   @override
   String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
-    return 'If they cancel after accepting (after $min min) or don’t come: $cancel, $noShow.';
+    return 'Dacă anulează după ce a acceptat (după $min min) sau nu vine: $cancel, $noShow.';
   }
 
   @override
   String kMygigLineFare(String what, String km) {
-    return 'Fare · $what · $km km';
+    return 'Tarif · $what · $km km';
   }
 
   @override
   String kMygigLineBusy(String label) {
-    return 'Busy time · $label';
+    return 'Oră de vârf · $label';
   }
 
   @override
   String kMygigLineLuggage(String bags) {
-    return 'Luggage · $bags';
+    return 'Bagaje · $bags';
   }
 
   @override
   String kMygigLineApproach(String km) {
-    return 'Coming to the pickup · $km km';
+    return 'Drumul până la preluare · $km km';
   }
 
   @override
   String kMygigLineApproachWaived(String km) {
-    return 'Coming to the pickup · $km km (waived)';
+    return 'Drumul până la preluare · $km km (scutit)';
   }
 
   @override
-  String get kMygigPlaceFee => 'Place fee';
+  String get kMygigPlaceFee => 'Taxă de loc';
 
   @override
   String kMygigLinePickupFee(String name) {
-    return '$name · pickup';
+    return '$name · preluare';
   }
 
   @override
   String kMygigLineDropFee(String name) {
-    return '$name · drop-off';
+    return '$name · destinație';
   }
 
   @override
-  String get kMygigServiceTax => 'Service tax';
+  String get kMygigServiceTax => 'Taxă pe servicii';
 
   @override
-  String get kMygigRoundedUp => 'Rounded up';
+  String get kMygigRoundedUp => 'Rotunjire';
 
   @override
-  String get kMygigTaxIncluded => 'Price includes service tax';
+  String get kMygigTaxIncluded => 'Prețul include taxa pe servicii';
 
   @override
   String kMygigBagsSmall(String count) {
-    return '$count small';
+    return '$count mic(i)';
   }
 
   @override
   String kMygigBagsMedium(String count) {
-    return '$count medium';
+    return '$count mediu/medii';
   }
 
   @override
   String kMygigBagsLarge(String count) {
-    return '$count large';
+    return '$count mare/mari';
   }
 
   @override
   String kMygigBagsOne(String list) {
-    return '$list bag';
+    return 'Bagaj: $list';
   }
 
   @override
   String kMygigBagsMany(String list) {
-    return '$list bags';
+    return 'Bagaje: $list';
   }
 
   @override
-  String get kMygigNoLuggage => 'No luggage';
+  String get kMygigNoLuggage => 'Fără bagaje';
 
   @override
-  String get kMygigSizeSmall => 'Small';
+  String get kMygigSizeSmall => 'Mic';
 
   @override
-  String get kMygigSizeSmallHint => 'Backpack, handbag';
+  String get kMygigSizeSmallHint => 'Rucsac, geantă de mână';
 
   @override
-  String get kMygigSizeMedium => 'Medium';
+  String get kMygigSizeMedium => 'Mediu';
 
   @override
-  String get kMygigSizeMediumHint => 'Cabin bag up to 56 cm';
+  String get kMygigSizeMediumHint => 'Bagaj de cabină până la 56 cm';
 
   @override
-  String get kMygigSizeLarge => 'Large';
+  String get kMygigSizeLarge => 'Mare';
 
   @override
-  String get kMygigSizeLargeHint => 'Check-in suitcase, box';
+  String get kMygigSizeLargeHint => 'Valiză de cală, cutie';
 
   @override
-  String get kMygigFollowingApp => 'Following in their app';
+  String get kMygigFollowingApp => 'Urmărește în aplicația lui';
 
   @override
-  String get kMygigNotShared => 'Not shared';
+  String get kMygigNotShared => 'Netrimis';
 
   @override
-  String get kMygigTripLinkSent => 'Trip link sent';
+  String get kMygigTripLinkSent => 'Linkul cursei trimis';
 
   @override
-  String get kMygigFollowingLink => 'Following on the trip link';
+  String get kMygigFollowingLink => 'Urmărește prin linkul cursei';
 
   @override
   String get kMygigRefNobody =>
-      'get.ride has switched myGiG off for now. You can still take ride requests as usual.';
+      'get.ride a oprit myGiG deocamdată. Poți prelua în continuare cereri de cursă ca de obicei.';
 
   @override
   String get kMygigRefNotSelected =>
-      'myGiG is open to selected drivers only. Contact get.ride support to ask for it.';
+      'myGiG este deschis doar șoferilor selectați. Contactează asistența get.ride ca să-l ceri.';
 
   @override
   String get kMygigRefBlocked =>
-      'get.ride has turned off myGiG for your account. Contact support to find out why.';
+      'get.ride a oprit myGiG pentru contul tău. Contactează asistența ca să afli de ce.';
 
   @override
-  String get kMygigRefLimit => 'You reached today’s myGiG limit.';
+  String get kMygigRefLimit => 'Ai atins limita myGiG de azi.';
 
   @override
-  String get kMygigRefPassNeeded => 'Get a myGiG pass to take myGiG rides.';
+  String get kMygigRefPassNeeded =>
+      'Ia un abonament myGiG ca să preiei curse myGiG.';
 
   @override
-  String get kMygigRefOffline => 'Go online to take a myGiG ride.';
+  String get kMygigRefOffline => 'Intră online ca să preiei o cursă myGiG.';
 
   @override
   String get kMygigRefNoVehicle =>
-      'myGiG needs an active vehicle. Choose the vehicle you are driving first.';
+      'myGiG are nevoie de un vehicul activ. Alege mai întâi vehiculul pe care îl conduci.';
 
   @override
-  String get kMygigRefEnded => 'This request has ended. Send it again.';
+  String get kMygigRefEnded =>
+      'Această cerere s-a încheiat. Trimite-o din nou.';
 
   @override
-  String get kMygigRefUnavailable => 'myGiG isn’t available right now.';
+  String get kMygigRefUnavailable => 'myGiG nu este disponibil acum.';
 
   @override
-  String get kMygigOffForYou => 'myGiG is off for you';
+  String get kMygigOffForYou => 'myGiG este oprit pentru tine';
 
   @override
-  String get kMygigLimitReached => 'Daily myGiG limit reached';
+  String get kMygigLimitReached => 'Limita zilnică myGiG atinsă';
 
   @override
-  String get kMygigOnARide => 'You are on a ride';
+  String get kMygigOnARide => 'Ești într-o cursă';
 
   @override
-  String get kMygigFinishRideFirst => 'Finish the ride you are on first.';
+  String get kMygigFinishRideFirst => 'Termină mai întâi cursa în care ești.';
 
   @override
   String get kAppIconsStandard => 'Standard';
 
   @override
-  String get kAppIconsChineseNewYear => 'Chinese New Year';
+  String get kAppIconsChineseNewYear => 'Anul Nou Chinezesc';
 
   @override
   String get kAppIconsThaipusam => 'Thaipusam';
@@ -24128,526 +24155,532 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kAppIconsHarvest => 'Gawai & Kaamatan';
 
   @override
-  String get kAppIconsMerdeka => 'Merdeka & Malaysia Day';
+  String get kAppIconsMerdeka => 'Merdeka și Ziua Malaeziei';
 
   @override
-  String get kAppIconsMidAutumn => 'Mid-Autumn';
+  String get kAppIconsMidAutumn => 'Festivalul de mijloc al toamnei';
 
   @override
   String get kAppIconsDeepavali => 'Deepavali';
 
   @override
-  String get kAppIconsChristmas => 'Christmas';
+  String get kAppIconsChristmas => 'Crăciun';
 
   @override
-  String get kAppIconsNewYear => 'New Year';
+  String get kAppIconsNewYear => 'Anul Nou';
 
   @override
-  String get kAppIconsMonsoon => 'Monsoon';
+  String get kAppIconsMonsoon => 'Muson';
 
   @override
-  String get kAppIconsPayday => 'Payday';
+  String get kAppIconsPayday => 'Ziua de salariu';
 
   @override
-  String get kActiveLocationOnline => 'You are online';
+  String get kActiveLocationOnline => 'Ești online';
 
   @override
   String get kActiveLocationOnlineText =>
-      'Sharing your location so riders nearby can find you.';
+      'Îți partajăm locația ca pasagerii din apropiere să te găsească.';
 
   @override
-  String get kActiveLocationTrip => 'Trip in progress';
+  String get kActiveLocationTrip => 'Cursă în desfășurare';
 
   @override
-  String get kActiveLocationTripText =>
-      'Sharing your location with your passenger.';
+  String get kActiveLocationTripText => 'Îți partajăm locația cu pasagerul.';
 
   @override
-  String get kActiveLocationRider => 'Your driver is on the way';
+  String get kActiveLocationRider => 'Șoferul tău e pe drum';
 
   @override
-  String get kActiveLocationRiderText =>
-      'Sharing your location with your driver.';
+  String get kActiveLocationRiderText => 'Îți partajăm locația cu șoferul.';
 
   @override
-  String get kActiveLocationMeter => 'Meter Digital is running';
+  String get kActiveLocationMeter => 'Meter Digital funcționează';
 
   @override
-  String get kActiveLocationMeterText => 'Measuring the trip for the fare.';
+  String get kActiveLocationMeterText => 'Se măsoară cursa pentru tarif.';
 
   @override
-  String get kActiveLocationChannel => 'Live location';
+  String get kActiveLocationChannel => 'Locație în timp real';
 
   @override
   String get kAuthRepositoryLookupFailed =>
-      'Could not verify number. Please try again.';
+      'Numărul nu a putut fi verificat. Încearcă din nou.';
 
   @override
   String get kAuthRepositoryNoSession =>
-      'Verification failed — no session returned.';
+      'Verificarea a eșuat — nu s-a primit nicio sesiune.';
 
   @override
   String get kAuthRepositoryPinUnavailable =>
-      'Couldn\'t reach sign-in. Check your connection, or sign in with an SMS code.';
+      'Conectarea nu a putut fi accesată. Verifică-ți conexiunea sau conectează-te cu un cod prin SMS.';
 
   @override
   String get kAuthRepositorySignInToChangePin =>
-      'Sign in again to change your PIN.';
+      'Conectează-te din nou ca să-ți schimbi PIN-ul.';
 
   @override
-  String get kAuthRepositoryIncorrectPin => 'Incorrect PIN. Please try again.';
+  String get kAuthRepositoryIncorrectPin => 'PIN incorect. Încearcă din nou.';
 
   @override
   String get kAuthRepositoryCouldNotCheckPin =>
-      'Couldn\'t check your PIN. Please try again.';
+      'PIN-ul nu a putut fi verificat. Încearcă din nou.';
 
   @override
   String get kAuthRepositoryProofRequired =>
-      'Confirm it\'s you first: enter your current PIN, or use \"Forgot PIN?\".';
+      'Confirmă mai întâi că ești tu: introdu PIN-ul actual sau folosește „Ai uitat PIN-ul?”.';
 
   @override
   String get kAuthRepositoryIncorrectCurrentPin =>
-      'Incorrect current PIN. Please try again.';
+      'PIN-ul actual este incorect. Încearcă din nou.';
 
   @override
-  String get kAvatarUnreadable => 'That photo couldn\'t be read.';
+  String get kAvatarUnreadable => 'Poza nu a putut fi citită.';
 
   @override
-  String get kAvatarTooBig => 'Choose a photo under 5 MB.';
+  String get kAvatarTooBig => 'Alege o poză sub 5 MB.';
 
   @override
-  String get kPhoneRulesNotAvailable => 'Not available';
+  String get kPhoneRulesNotAvailable => 'Indisponibil';
 
   @override
-  String get kPhoneRulesNewAccountsClosed => 'New accounts closed';
+  String get kPhoneRulesNewAccountsClosed => 'Conturi noi închise';
 
   @override
-  String get kPhoneRulesTooManySignUps => 'Too many sign-ups right now';
+  String get kPhoneRulesTooManySignUps => 'Prea multe înscrieri acum';
 
   @override
-  String get kPhoneRulesCheckNumber => 'Check your number';
+  String get kPhoneRulesCheckNumber => 'Verifică-ți numărul';
 
   @override
-  String get kPhoneRulesCantSignIn => 'This number can\'t be used to sign in.';
+  String get kPhoneRulesCantSignIn =>
+      'Acest număr nu poate fi folosit pentru conectare.';
 
   @override
-  String get kPinChangeVerifyTitle => 'Enter your current PIN';
+  String get kPinChangeVerifyTitle => 'Introdu PIN-ul actual';
 
   @override
   String get kPinChangeVerifySubtitle =>
-      'Verify your identity to change your PIN';
+      'Confirmă-ți identitatea ca să schimbi PIN-ul';
 
   @override
-  String get kPinChangeCodeTitle => 'Enter the code';
+  String get kPinChangeCodeTitle => 'Introdu codul';
 
   @override
   String kPinChangeCodeSubtitle(String phone) {
-    return 'We sent a 6-digit code to $phone';
+    return 'Am trimis un cod din 6 cifre la $phone';
   }
 
   @override
-  String get kPinChangeYourPhone => 'your phone';
+  String get kPinChangeYourPhone => 'telefonul tău';
 
   @override
-  String get kPinChangeCreateNewTitle => 'Create your new PIN';
+  String get kPinChangeCreateNewTitle => 'Creează noul PIN';
 
   @override
-  String get kPinChangeCreateTitle => 'Create your PIN';
+  String get kPinChangeCreateTitle => 'Creează-ți PIN-ul';
 
   @override
-  String get kPinChangeCreateSubtitle => 'Choose a 6-digit PIN to sign in with';
+  String get kPinChangeCreateSubtitle =>
+      'Alege un PIN din 6 cifre pentru conectare';
 
   @override
-  String get kPinChangeConfirmTitle => 'Confirm your new PIN';
+  String get kPinChangeConfirmTitle => 'Confirmă noul PIN';
 
   @override
-  String get kPinChangeConfirmSubtitle => 'Almost done! Enter it once more';
+  String get kPinChangeConfirmSubtitle => 'Aproape gata! Introdu-l încă o dată';
 
   @override
-  String get kPinChangeMustBe6 => 'PIN must be 6 digits.';
+  String get kPinChangeMustBe6 => 'PIN-ul trebuie să aibă 6 cifre.';
 
   @override
-  String get kPinChangeMismatch => 'PINs do not match. Please try again.';
+  String get kPinChangeMismatch =>
+      'PIN-urile nu se potrivesc. Încearcă din nou.';
 
   @override
   String get kPinChangeSameAsCurrent =>
-      'New PIN must be different from current PIN.';
+      'Noul PIN trebuie să fie diferit de cel actual.';
 
   @override
-  String get kAuthUtilsEnterName => 'Please enter your name.';
+  String get kAuthUtilsEnterName => 'Introdu-ți numele.';
 
   @override
   String kAuthUtilsNameTooLong(String max) {
-    return 'Your name can be at most $max characters.';
+    return 'Numele poate avea cel mult $max caractere.';
   }
 
   @override
   String get kAuthUtilsStoreReviewOff =>
-      'The store review sign-in is switched off. Sign in with your own number.';
+      'Conectarea pentru verificarea magazinului este dezactivată. Conectează-te cu numărul tău.';
 
   @override
   String get kAuthUtilsCantReachSignIn =>
-      'Couldn\'t reach sign-in. Check your connection and try again.';
+      'Conectarea nu a putut fi accesată. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
-  String get kAuthUtilsIncorrectPin => 'Incorrect PIN. Please try again.';
+  String get kAuthUtilsIncorrectPin => 'PIN incorect. Încearcă din nou.';
 
   @override
   String get kAuthUtilsPinLockedUseSms =>
-      'Too many wrong PINs. Your PIN is locked for now, so sign in with an SMS code.';
+      'Prea multe PIN-uri greșite. PIN-ul tău este blocat deocamdată, așa că conectează-te cu un cod prin SMS.';
 
   @override
   String kAuthUtilsWrongPinTriesOne(String count) {
-    return 'Wrong PIN. $count try left.';
+    return 'PIN greșit. Mai ai $count încercare.';
   }
 
   @override
   String kAuthUtilsWrongPinTriesMany(String count) {
-    return 'Wrong PIN. $count tries left.';
+    return 'PIN greșit. Mai ai $count încercări.';
   }
 
   @override
   String kAuthUtilsSignInLockOne(String minutes) {
-    return 'PIN locked for $minutes minute, or sign in with an SMS code.';
+    return 'PIN blocat timp de $minutes minut sau conectează-te cu un cod prin SMS.';
   }
 
   @override
   String kAuthUtilsSignInLockMany(String minutes) {
-    return 'PIN locked for $minutes minutes, or sign in with an SMS code.';
+    return 'PIN blocat timp de $minutes minute sau conectează-te cu un cod prin SMS.';
   }
 
   @override
   String kAuthUtilsPinLockOne(String minutes) {
-    return 'Too many incorrect attempts. Try again in $minutes minute.';
+    return 'Prea multe încercări greșite. Încearcă din nou peste $minutes minut.';
   }
 
   @override
   String kAuthUtilsPinLockMany(String minutes) {
-    return 'Too many incorrect attempts. Try again in $minutes minutes.';
+    return 'Prea multe încercări greșite. Încearcă din nou peste $minutes minute.';
   }
 
   @override
   String kAuthUtilsRateLimitOne(String minutes) {
-    return 'Too many tries from this network. Try again in $minutes minute.';
+    return 'Prea multe încercări din această rețea. Încearcă din nou peste $minutes minut.';
   }
 
   @override
   String kAuthUtilsRateLimitMany(String minutes) {
-    return 'Too many tries from this network. Try again in $minutes minutes.';
+    return 'Prea multe încercări din această rețea. Încearcă din nou peste $minutes minute.';
   }
 
   @override
   String get kAuthUtilsDeviceEmulator =>
-      'This device isn\'t supported for creating an account. Please sign up on a physical phone, or contact support if you think this is a mistake.';
+      'Acest dispozitiv nu este acceptat pentru crearea unui cont. Înscrie-te de pe un telefon fizic sau contactează asistența dacă crezi că e o greșeală.';
 
   @override
   String get kAuthUtilsDeviceLimit =>
-      'This device is already linked to several accounts, so a new account can\'t be created here. Please sign in to your existing account, or contact support if you think this is a mistake.';
+      'Acest dispozitiv este deja legat de mai multe conturi, așa că nu se poate crea un cont nou aici. Conectează-te la contul existent sau contactează asistența dacă crezi că e o greșeală.';
 
   @override
-  String get kAuthUtilsInvalidPhone => 'Enter a valid phone number.';
+  String get kAuthUtilsInvalidPhone => 'Introdu un număr de telefon valid.';
 
   @override
-  String get kAuthUtilsSameNumber => 'That is already your number.';
+  String get kAuthUtilsSameNumber => 'Acesta este deja numărul tău.';
 
   @override
   String get kAuthUtilsNumberTaken =>
-      'This number is already linked to another account.';
+      'Acest număr este deja legat de alt cont.';
 
   @override
   String get kDocAutoCheckNotRead =>
-      'We couldn\'t read it. Take a sharp photo in good light, with all four corners in view.';
+      'Nu l-am putut citi. Fă o poză clară, în lumină bună, cu toate cele patru colțuri vizibile.';
 
   @override
   String get kDocAutoCheckNotAPhoto =>
-      'We couldn\'t read this file. Upload a photo of the document.';
+      'Nu am putut citi acest fișier. Încarcă o poză a documentului.';
 
   @override
   String get kDocAutoCheckTooBig =>
-      'The file is too large. Upload a smaller photo.';
+      'Fișierul este prea mare. Încarcă o poză mai mică.';
 
   @override
   String get kDocAutoCheckNoFile =>
-      'We couldn\'t open the file. Upload it again.';
+      'Nu am putut deschide fișierul. Încarcă-l din nou.';
 
   @override
-  String get kDocAutoCheckNotADocument => 'This doesn\'t look like a document.';
+  String get kDocAutoCheckNotADocument => 'Asta nu pare un document.';
 
   @override
-  String get kDocAutoCheckWrongDocument =>
-      'This looks like a different document, not the one asked for.';
+  String get kDocAutoCheckWrongDocument => 'Pare alt document, nu cel cerut.';
 
   @override
   String get kDocAutoCheckExpired =>
-      'This document has expired. Upload the renewed one.';
+      'Acest document a expirat. Încarcă-l pe cel reînnoit.';
 
   @override
-  String get kDocAutoCheckNoExpiryRead => 'We couldn\'t read the expiry date.';
+  String get kDocAutoCheckNoExpiryRead => 'Nu am putut citi data expirării.';
 
   @override
   String get kDocAutoCheckExpiryDiffers =>
-      'We couldn\'t read the expiry date clearly.';
+      'Nu am putut citi clar data expirării.';
 
   @override
-  String get kDocAutoCheckNoPlateRead => 'We couldn\'t read the plate number.';
+  String get kDocAutoCheckNoPlateRead =>
+      'Nu am putut citi numărul de înmatriculare.';
 
   @override
   String get kDocAutoCheckPlateDiffers =>
-      'The plate number on it isn\'t this vehicle\'s.';
+      'Numărul de înmatriculare de pe el nu este al acestui vehicul.';
 
   @override
   String get kDocAutoCheckNoOwnerRead =>
-      'We couldn\'t read the owner\'s name or ID number.';
+      'Nu am putut citi numele sau numărul de identitate al proprietarului.';
 
   @override
-  String get kDocAutoCheckIdDiffers => 'The ID number on it isn\'t yours.';
+  String get kDocAutoCheckIdDiffers =>
+      'Numărul de identitate de pe el nu este al tău.';
 
   @override
-  String get kDocAutoCheckNoIdRead => 'We couldn\'t read the ID number on it.';
+  String get kDocAutoCheckNoIdRead =>
+      'Nu am putut citi numărul de identitate de pe el.';
 
   @override
-  String get kDocAutoCheckNameDiffers => 'The name on it isn\'t yours.';
+  String get kDocAutoCheckNameDiffers => 'Numele de pe el nu este al tău.';
 
   @override
-  String get kDocAutoCheckNoNameRead => 'We couldn\'t read the name on it.';
+  String get kDocAutoCheckNoNameRead => 'Nu am putut citi numele de pe el.';
 
   @override
   String get kDocAutoCheckFaceSelfie =>
-      'The photo on it doesn\'t match your selfie.';
+      'Poza de pe el nu se potrivește cu selfie-ul tău.';
 
   @override
   String get kDocAutoCheckFaceId =>
-      'The photo on it doesn\'t match your ID photo.';
+      'Poza de pe el nu se potrivește cu poza din actul tău de identitate.';
 
   @override
   String get kDocAutoCheckNoPlatePhoto =>
-      'None of your vehicle photos shows the plate clearly.';
+      'Niciuna dintre pozele vehiculului nu arată clar numărul de înmatriculare.';
 
   @override
   String get kDocAutoCheckPlateNotYours =>
-      'The vehicle number on it isn\'t one of your vehicles. Add the taxi first, or ask its owner to give you access.';
+      'Numărul vehiculului de pe el nu este al niciunuia dintre vehiculele tale. Adaugă mai întâi taxiul sau cere-i proprietarului să-ți dea acces.';
 
   @override
   String get kDocAutoCheckOwnerDiffers =>
-      'The owner on it doesn\'t match the vehicle\'s grant.';
+      'Proprietarul de pe el nu se potrivește cu certificatul vehiculului.';
 
   @override
-  String get kDocAutoCheckFieldDocumentNumber => 'Document number';
+  String get kDocAutoCheckFieldDocumentNumber => 'Numărul documentului';
 
   @override
-  String get kDocAutoCheckFieldStartDate => 'Start date';
+  String get kDocAutoCheckFieldStartDate => 'Data de început';
 
   @override
-  String get kDocAutoCheckFieldExpiryDate => 'Expiry date';
+  String get kDocAutoCheckFieldExpiryDate => 'Data expirării';
 
   @override
-  String get kDocAutoCheckFieldInsurer => 'Insurer';
+  String get kDocAutoCheckFieldInsurer => 'Asigurător';
 
   @override
-  String get kDocAutoCheckFieldVehiclePlate => 'Vehicle plate';
+  String get kDocAutoCheckFieldVehiclePlate => 'Număr de înmatriculare';
 
   @override
-  String get kDocAutoCheckFieldName => 'Name';
+  String get kDocAutoCheckFieldName => 'Nume';
 
   @override
-  String get kDocAutoCheckFieldIdNumber => 'ID number';
+  String get kDocAutoCheckFieldIdNumber => 'Număr de identitate';
 
   @override
-  String get kDriverServicesCar => 'Car';
+  String get kDriverServicesCar => 'Mașină';
 
   @override
   String kDriverServicesPausedAge(String service, String years) {
-    return '$service paused: vehicle over the $years-year limit';
+    return '$service suspendat: vehiculul depășește limita de $years ani';
   }
 
   @override
   String kDriverServicesWaitingFor(String service, String document) {
-    return '$service waiting for $document';
+    return '$service așteaptă $document';
   }
 
   @override
-  String get kDriverServicesADocument => 'a document';
+  String get kDriverServicesADocument => 'un document';
 
   @override
   String kDriverServicesWaitingPermit(String service) {
-    return '$service waiting for the vehicle permit';
+    return '$service așteaptă permisul vehiculului';
   }
 
   @override
   String get kDriverServicesTabTransport => 'Transport';
 
   @override
-  String get kDriverServicesTabDeliveries => 'Deliveries';
+  String get kDriverServicesTabDeliveries => 'Livrări';
 
   @override
-  String get kDriverServicesNotInType => 'Not in your Partner Service type';
+  String get kDriverServicesNotInType =>
+      'Nu face parte din tipul tău de Partner Service';
 
   @override
   String get kDriverServicesCarNotApproved =>
-      'Your car\'s service isn\'t approved yet';
+      'Serviciul mașinii tale nu este încă aprobat';
 
   @override
   String kDriverServicesCarSeats(String seats) {
-    return 'This car has $seats seats';
+    return 'Această mașină are $seats locuri';
   }
 
   @override
   String kDriverServicesNeedsCar(String service) {
-    return 'Needs a $service car';
+    return 'Necesită o mașină $service';
   }
 
   @override
-  String get kDriverServicesPermitMissing => 'Permit missing';
+  String get kDriverServicesPermitMissing => 'Permis lipsă';
 
   @override
-  String get kDriverServicesNotInArea => 'Not offered in your area';
+  String get kDriverServicesNotInArea => 'Nu este oferit în zona ta';
 
   @override
-  String get kDriverServicesMainServices => 'Main services';
+  String get kDriverServicesMainServices => 'Servicii principale';
 
   @override
-  String get kDriverServicesStreetHail => 'Street hail';
+  String get kDriverServicesStreetHail => 'Clienți din stradă';
 
   @override
   String get kDriverServicesStreetHailHint =>
-      'Passengers who stop you on the road';
+      'Pasageri care te opresc pe stradă';
 
   @override
-  String get kDriverServicesMeterHail => 'Meter (street hail)';
+  String get kDriverServicesMeterHail => 'Aparat de taxat (clienți din stradă)';
 
   @override
   String get kDriverServicesMeterHailHint =>
-      'Start the meter for a walk-up passenger';
+      'Pornește aparatul de taxat pentru un pasager fără rezervare';
 
   @override
-  String get kDriverServicesHailDestination => 'Street hail with destination';
+  String get kDriverServicesHailDestination =>
+      'Clienți din stradă cu destinație';
 
   @override
   String get kDriverServicesHailDestinationHint =>
-      'Set where they are going and quote the fare first';
+      'Setează unde merge și spune mai întâi tariful';
 
   @override
-  String get kDriverServicesAddOns => 'Add-ons';
+  String get kDriverServicesAddOns => 'Extra';
 
   @override
-  String get kDriverServicesAddOnsHint => 'Requests that ask for these';
+  String get kDriverServicesAddOnsHint => 'Cereri care le solicită';
 
   @override
   String kDriverServicesToggleOn(String service) {
-    return '$service on. You\'ll get these requests.';
+    return '$service activat. Vei primi aceste cereri.';
   }
 
   @override
   String kDriverServicesToggleOff(String service) {
-    return '$service off. You won\'t get these requests.';
+    return '$service dezactivat. Nu vei primi aceste cereri.';
   }
 
   @override
-  String get kDriverServicesKeptOn => 'Kept on by get.ride';
+  String get kDriverServicesKeptOn => 'Menținut activ de get.ride';
 
   @override
-  String get kDriverServicesKeptOff => 'Kept off by get.ride';
+  String get kDriverServicesKeptOff => 'Menținut dezactivat de get.ride';
 
   @override
   String get kDriverServicesLocked =>
-      'Set by get.ride. Contact support to change it.';
+      'Setat de get.ride. Contactează asistența ca să-l schimbi.';
 
   @override
   String get kDriverServicesFooter =>
-      'You only get requests for services that are on. Services greyed out don\'t fit this car, your Partner Service type or your permits. Changes apply straight away.';
+      'Primești cereri doar pentru serviciile activate. Serviciile gri nu se potrivesc acestei mașini, tipului tău de Partner Service sau permiselor tale. Schimbările se aplică imediat.';
 
   @override
   String get kDriverServicesWhatStartMeter =>
-      'start the meter for a walk-up passenger';
+      'porni aparatul de taxat pentru un pasager fără rezervare';
 
   @override
   String get kDriverServicesWhatSetDestination =>
-      'set a destination for a street hail';
+      'seta o destinație pentru un client din stradă';
 
   @override
   String kDriverServicesIsOff(String service) {
-    return '$service is off';
+    return '$service este dezactivat';
   }
 
   @override
   String kDriverServicesKeptOffBody(String service, String action) {
-    return 'get.ride keeps $service off for you, so you can\'t $action. Contact support to change it.';
+    return 'get.ride ține $service dezactivat pentru tine, așa că nu poți $action. Contactează asistența ca să schimbi asta.';
   }
 
   @override
   String kDriverServicesTurnedOffBody(String service, String action) {
-    return 'You turned $service off in Services, so you can\'t $action. Turn it on in Services first.';
+    return 'Ai dezactivat $service în Servicii, așa că nu poți $action. Activează-l mai întâi în Servicii.';
   }
 
   @override
   String kFuelRangeTankCapacity(String min, String max) {
-    return 'Tank capacity must be between $min and $max litres.';
+    return 'Capacitatea rezervorului trebuie să fie între $min și $max litri.';
   }
 
   @override
   String kFuelRangeConsumption(String min, String max) {
-    return 'Average consumption must be between $min and $max L/100 km.';
+    return 'Consumul mediu trebuie să fie între $min și $max L/100 km.';
   }
 
   @override
   String get kFuelRangeSourceMeasured =>
-      'measured from this vehicle\'s own fuel use';
+      'măsurat din consumul real al acestui vehicul';
 
   @override
-  String get kFuelRangeSourceFuelRate => 'from the engine\'s live fuel rate';
+  String get kFuelRangeSourceFuelRate =>
+      'din debitul de combustibil al motorului în timp real';
 
   @override
-  String get kFuelRangeSourceMaf => 'estimated from live air flow';
+  String get kFuelRangeSourceMaf => 'estimat din debitul de aer în timp real';
 
   @override
   String get kFuelRangeSourceConfigured =>
-      'your entered average — no live measurement yet';
+      'media introdusă de tine — încă fără măsurare în timp real';
 
   @override
   String kGodViewLiveSharedWithSupport(String left) {
-    return 'Shared live with support · $left left';
+    return 'Partajat live cu asistența · au mai rămas $left';
   }
 
   @override
   String kHomeSectionsComingSoon(String service) {
-    return '$service isn\'t available yet. Please check back later.';
+    return '$service nu este încă disponibil. Revino mai târziu.';
   }
 
   @override
-  String get kServiceBoxesSoon => 'SOON';
+  String get kServiceBoxesSoon => 'ÎN CURÂND';
 
   @override
-  String get kServiceBoxesNew => 'NEW';
+  String get kServiceBoxesNew => 'NOU';
 
   @override
-  String get kMygigHireKindTrip => 'myGiG ride';
+  String get kMygigHireKindTrip => 'Cursă myGiG';
 
   @override
-  String get kMygigHireKindHourly => 'Hourly hire';
+  String get kMygigHireKindHourly => 'Închiriere pe oră';
 
   @override
-  String get kMygigHireKindDaily => 'Daily hire';
+  String get kMygigHireKindDaily => 'Închiriere pe zi';
 
   @override
-  String get kMygigHireKindWeekly => 'Weekly hire';
+  String get kMygigHireKindWeekly => 'Închiriere pe săptămână';
 
   @override
-  String get kMygigHireKindMonthly => 'Monthly hire';
+  String get kMygigHireKindMonthly => 'Închiriere pe lună';
 
   @override
-  String get kMygigHireChipTrip => 'Trip';
+  String get kMygigHireChipTrip => 'Cursă';
 
   @override
-  String get kMygigHireChipHourly => 'Hourly';
+  String get kMygigHireChipHourly => 'Pe oră';
 
   @override
-  String get kMygigHireChipDaily => 'Daily';
+  String get kMygigHireChipDaily => 'Pe zi';
 
   @override
-  String get kMygigHireChipWeekly => 'Weekly';
+  String get kMygigHireChipWeekly => 'Pe săptămână';
 
   @override
-  String get kMygigHireChipMonthly => 'Monthly';
+  String get kMygigHireChipMonthly => 'Pe lună';
 
   @override
   String kMygigHireRatesText(
@@ -24656,7 +24689,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String week,
     String month,
   ) {
-    return '$hour an hour, $day a day, $week a week, $month a month';
+    return '$hour pe oră, $day pe zi, $week pe săptămână, $month pe lună';
   }
 
   @override
@@ -24665,98 +24698,98 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get kMygigHireLeadOneHour => '1 hour';
+  String get kMygigHireLeadOneHour => '1 oră';
 
   @override
   String kMygigHireLeadHours(String hours) {
-    return '$hours hours';
+    return '$hours ore';
   }
 
   @override
-  String get kMygigHireLeadOneDay => '1 day';
+  String get kMygigHireLeadOneDay => '1 zi';
 
   @override
   String kMygigHireLeadDays(String days) {
-    return '$days days';
+    return '$days zile';
   }
 
   @override
-  String get kMygigHireDayMon => 'Mon';
+  String get kMygigHireDayMon => 'Lun';
 
   @override
-  String get kMygigHireDayTue => 'Tue';
+  String get kMygigHireDayTue => 'Mar';
 
   @override
-  String get kMygigHireDayWed => 'Wed';
+  String get kMygigHireDayWed => 'Mie';
 
   @override
-  String get kMygigHireDayThu => 'Thu';
+  String get kMygigHireDayThu => 'Joi';
 
   @override
-  String get kMygigHireDayFri => 'Fri';
+  String get kMygigHireDayFri => 'Vin';
 
   @override
-  String get kMygigHireDaySat => 'Sat';
+  String get kMygigHireDaySat => 'Sâm';
 
   @override
-  String get kMygigHireDaySun => 'Sun';
+  String get kMygigHireDaySun => 'Dum';
 
   @override
-  String get kMygigHireMonthJan => 'Jan';
+  String get kMygigHireMonthJan => 'ian.';
 
   @override
-  String get kMygigHireMonthFeb => 'Feb';
+  String get kMygigHireMonthFeb => 'feb.';
 
   @override
-  String get kMygigHireMonthMar => 'Mar';
+  String get kMygigHireMonthMar => 'mar.';
 
   @override
-  String get kMygigHireMonthApr => 'Apr';
+  String get kMygigHireMonthApr => 'apr.';
 
   @override
-  String get kMygigHireMonthMay => 'May';
+  String get kMygigHireMonthMay => 'mai';
 
   @override
-  String get kMygigHireMonthJun => 'Jun';
+  String get kMygigHireMonthJun => 'iun.';
 
   @override
-  String get kMygigHireMonthJul => 'Jul';
+  String get kMygigHireMonthJul => 'iul.';
 
   @override
-  String get kMygigHireMonthAug => 'Aug';
+  String get kMygigHireMonthAug => 'aug.';
 
   @override
-  String get kMygigHireMonthSep => 'Sep';
+  String get kMygigHireMonthSep => 'sept.';
 
   @override
-  String get kMygigHireMonthOct => 'Oct';
+  String get kMygigHireMonthOct => 'oct.';
 
   @override
-  String get kMygigHireMonthNov => 'Nov';
+  String get kMygigHireMonthNov => 'nov.';
 
   @override
-  String get kMygigHireMonthDec => 'Dec';
+  String get kMygigHireMonthDec => 'dec.';
 
   @override
   String kMygigHireDayRange(String from, String to) {
-    return '$from to $to';
+    return '$from–$to';
   }
 
   @override
   String kMygigHireClockAm(String time) {
-    return '$time am';
+    return '$time AM';
   }
 
   @override
   String kMygigHireClockPm(String time) {
-    return '$time pm';
+    return '$time PM';
   }
 
   @override
-  String get kMygigHireToday => 'Today';
+  String get kMygigHireToday => 'Azi';
 
   @override
-  String get kMygigHireTomorrow => 'Tomorrow';
+  String get kMygigHireTomorrow => 'Mâine';
 
   @override
   String kMygigHireDayDate(String weekday, String day, String month) {
@@ -24770,32 +24803,32 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kMygigHireWhatHourly(String hours) {
-    return 'Hourly hire · $hours hours';
+    return 'Închiriere pe oră · $hours ore';
   }
 
   @override
   String kMygigHireWhatHourlyDirected(String hours) {
-    return 'Hourly hire · $hours hours, as directed';
+    return 'Închiriere pe oră · $hours ore, după indicații';
   }
 
   @override
   String kMygigHireWhatDailyOne(String days, String hours) {
-    return 'Daily hire · $days day, $hours h a day';
+    return 'Închiriere pe zi · $days zi, $hours h pe zi';
   }
 
   @override
   String kMygigHireWhatDailyMany(String days, String hours) {
-    return 'Daily hire · $days days, $hours h a day';
+    return 'Închiriere pe zi · $days zile, $hours h pe zi';
   }
 
   @override
   String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
-    return 'Weekly hire · $weeks week, $weekdays, $hours h a day';
+    return 'Închiriere pe săptămână · $weeks săptămână, $weekdays, $hours h pe zi';
   }
 
   @override
   String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
-    return 'Weekly hire · $weeks weeks, $weekdays, $hours h a day';
+    return 'Închiriere pe săptămână · $weeks săptămâni, $weekdays, $hours h pe zi';
   }
 
   @override
@@ -24804,7 +24837,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return 'Monthly hire · $months month, $weekdays, $hours h a day';
+    return 'Închiriere pe lună · $months lună, $weekdays, $hours h pe zi';
   }
 
   @override
@@ -24813,104 +24846,104 @@ class AppLocalizationsRo extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return 'Monthly hire · $months months, $weekdays, $hours h a day';
+    return 'Închiriere pe lună · $months luni, $weekdays, $hours h pe zi';
   }
 
   @override
-  String get kMygigHireLaterOff => 'Bookings for later aren’t offered here.';
+  String get kMygigHireLaterOff =>
+      'Rezervările pentru mai târziu nu sunt oferite aici.';
 
   @override
-  String get kMygigHireChooseStart => 'Choose the start date and time.';
+  String get kMygigHireChooseStart => 'Alege data și ora de început.';
 
   @override
-  String get kMygigHireTimePassed =>
-      'That time has passed. Choose a later time.';
+  String get kMygigHireTimePassed => 'Ora a trecut. Alege o oră mai târzie.';
 
   @override
-  String get kMygigHireALaterRide => 'A later ride';
+  String get kMygigHireALaterRide => 'O cursă pentru mai târziu';
 
   @override
   String kMygigHireMustStartLead(String booking, String lead) {
-    return '$booking must start at least $lead from now.';
+    return '$booking trebuie să înceapă la cel puțin $lead de acum.';
   }
 
   @override
   String kMygigHireAheadDays(String days) {
-    return 'Bookings go up to $days days ahead.';
+    return 'Rezervările se pot face cu până la $days zile înainte.';
   }
 
   @override
-  String get kMygigHireLaterRides => 'Later rides';
+  String get kMygigHireLaterRides => 'Cursele pentru mai târziu';
 
   @override
   String kMygigHireLeadNote(String booking, String lead) {
-    return '$booking must be booked at least $lead ahead (set by get.ride). Saved in your Scheduled myGiG. You both get a reminder before.';
+    return '$booking trebuie rezervate cu cel puțin $lead înainte (setat de get.ride). Salvat în myGiG programate. Amândoi primiți un memento înainte.';
   }
 
   @override
   String kMygigHireNeedsRegistered(String hire) {
-    return '$hire needs a registered passenger paying in the app (set by get.ride).';
+    return '$hire necesită un pasager înregistrat care plătește în aplicație (setat de get.ride).';
   }
 
   @override
-  String get kMygigHireCashOrLink => 'cash or by link';
+  String get kMygigHireCashOrLink => 'cash sau prin link';
 
   @override
   String kMygigHireCancelDeposit(String hours) {
-    return 'Free to cancel until $hours h before the start; after that the deposit is kept.';
+    return 'Anulare gratuită până cu $hours h înainte de început; după aceea, avansul se reține.';
   }
 
   @override
   String kMygigHireCancelPayment(String hours) {
-    return 'Free to cancel until $hours h before the start; after that the payment is kept.';
+    return 'Anulare gratuită până cu $hours h înainte de început; după aceea, plata se reține.';
   }
 
   @override
-  String get kMygigHirePaidAsRideTitle => 'Paid as a myGiG ride';
+  String get kMygigHirePaidAsRideTitle => 'Plătit ca o cursă myGiG';
 
   @override
   String get kMygigHirePlanNowBody =>
-      'Overtime and extra km are added at the end, with tolls and parking. Nothing can be charged after the fact to a passenger without in-app payment, so they pay before the trip ends.';
+      'Orele suplimentare și km în plus se adaugă la final, cu taxele de drum și parcarea. Unui pasager fără plată în aplicație nu i se poate taxa nimic ulterior, așa că plătește înainte să se încheie cursa.';
 
   @override
   String kMygigHirePlanBusinessTitle(String business) {
-    return 'On $business’s monthly invoice';
+    return 'Pe factura lunară a $business';
   }
 
   @override
-  String get kMygigHireTheBusinessAccount => 'the business account';
+  String get kMygigHireTheBusinessAccount => 'contul business';
 
   @override
   String kMygigHirePlanBusinessBody(String cancel) {
-    return 'Nothing to pay now. $cancel';
+    return 'Nimic de plătit acum. $cancel';
   }
 
   @override
-  String get kMygigHirePlanStartTitle => 'Charged when you start';
+  String get kMygigHirePlanStartTitle => 'Se taxează la pornire';
 
   @override
   String kMygigHirePlanStartBodyRide(String payment, String cancel) {
-    return 'From $payment, when you start the ride. $cancel';
+    return 'Din $payment, când începi cursa. $cancel';
   }
 
   @override
   String kMygigHirePlanStartBodyHire(String payment, String cancel) {
-    return 'From $payment, when you start the hire. $cancel';
+    return 'Din $payment, când începi închirierea. $cancel';
   }
 
   @override
   String kMygigHirePlanLinkTitle(String amount) {
-    return '$amount by link to confirm';
+    return '$amount prin link pentru confirmare';
   }
 
   @override
   String kMygigHirePlanLinkBody(String cancel) {
-    return 'Nothing can be charged later without in-app payment, so the booking is confirmed once this is paid (card, FPX or DuitNow). $cancel';
+    return 'Nu se poate taxa nimic ulterior fără plată în aplicație, așa că rezervarea se confirmă după ce se plătește aceasta (card, FPX sau DuitNow). $cancel';
   }
 
   @override
   String kMygigHirePlanDepositLinkTitle(String amount) {
-    return 'Deposit $amount by link to confirm';
+    return 'Avans de $amount prin link pentru confirmare';
   }
 
   @override
@@ -24919,12 +24952,12 @@ class AppLocalizationsRo extends AppLocalizations {
     String how,
     String cancel,
   ) {
-    return 'Nothing can be charged later, so the booking is confirmed once the deposit is paid (card, FPX or DuitNow). The balance $balance is paid before day 1 starts, $how. $cancel';
+    return 'Nu se poate taxa nimic ulterior, așa că rezervarea se confirmă după plata avansului (card, FPX sau DuitNow). Restul de $balance se plătește înainte de începutul zilei 1, $how. $cancel';
   }
 
   @override
   String kMygigHirePlanDepositAppTitle(String amount, String percent) {
-    return 'Deposit $amount ($percent%) when they accept';
+    return 'Avans de $amount ($percent%) la acceptare';
   }
 
   @override
@@ -24933,109 +24966,109 @@ class AppLocalizationsRo extends AppLocalizations {
     String balance,
     String cancel,
   ) {
-    return 'From $payment. The balance $balance is charged before day 1 starts. $cancel';
+    return 'Din $payment. Restul de $balance se taxează înainte de începutul zilei 1. $cancel';
   }
 
   @override
   String kMygigHirePlanFullLinkTitle(String amount) {
-    return '$amount in full by link to confirm';
+    return '$amount integral prin link pentru confirmare';
   }
 
   @override
   String kMygigHirePlanFullLinkBody(String cancel) {
-    return 'Nothing can be charged later, so the booking is confirmed once this is paid (card, FPX or DuitNow). $cancel';
+    return 'Nu se poate taxa nimic ulterior, așa că rezervarea se confirmă după ce se plătește aceasta (card, FPX sau DuitNow). $cancel';
   }
 
   @override
   String kMygigHirePlanFullAppTitle(String amount) {
-    return '$amount in full when they accept';
+    return '$amount integral la acceptare';
   }
 
   @override
   String kMygigHirePlanFromBody(String payment, String cancel) {
-    return 'From $payment. $cancel';
+    return 'Din $payment. $cancel';
   }
 
   @override
-  String get kMygigHireThePickup => 'the pickup';
+  String get kMygigHireThePickup => 'locul de preluare';
 
   @override
-  String get kMygigHireTheDropOff => 'the drop-off';
+  String get kMygigHireTheDropOff => 'destinația';
 
   @override
-  String get kMygigHirePassenger => 'myGiG passenger';
+  String get kMygigHirePassenger => 'Pasager myGiG';
 
   @override
   String kMygigHireTo(String place) {
-    return 'To $place';
+    return 'Spre $place';
   }
 
   @override
   String kMygigHireWhatPeriodic(String hire, String weekdays, String hours) {
-    return '$hire · $weekdays, $hours h a day';
+    return '$hire · $weekdays, $hours h pe zi';
   }
 
   @override
-  String get kMygigHirePayInvoice => 'Monthly invoice';
+  String get kMygigHirePayInvoice => 'Factură lunară';
 
   @override
   String kMygigHirePayWaitingLink(String amount) {
-    return 'Waiting for $amount by link';
+    return 'Se așteaptă $amount prin link';
   }
 
   @override
   String kMygigHirePayPaid(String amount) {
-    return '$amount paid';
+    return '$amount plătit';
   }
 
   @override
   String kMygigHirePayPaidDue(String paid, String due) {
-    return '$paid paid, $due before day 1';
+    return '$paid plătit, $due înainte de ziua 1';
   }
 
   @override
-  String get kMygigHirePayAtStart => 'Charged when the ride starts';
+  String get kMygigHirePayAtStart => 'Se taxează la începutul cursei';
 
   @override
   String kMygigHirePayBeforeStart(String amount) {
-    return 'Pays $amount before it starts';
+    return 'Plătește $amount înainte de început';
   }
 
   @override
   String kMygigHireFreeCancelUntil(String when) {
-    return 'Free to cancel until $when';
+    return 'Anulare gratuită până la $when';
   }
 
   @override
   String kMygigHireCancelKeeps(String amount) {
-    return 'Cancelling now keeps $amount for the driver';
+    return 'Dacă anulezi acum, șoferul păstrează $amount';
   }
 
   @override
   String kMygigHireCancelFee(String amount) {
-    return 'Cancelling now costs a $amount cancellation fee';
+    return 'Anularea acum costă o taxă de anulare de $amount';
   }
 
   @override
-  String get kMygigHireCancelFree => 'Cancelling now is free';
+  String get kMygigHireCancelFree => 'Anularea acum este gratuită';
 
   @override
-  String get kMygigHireStatusAwaitingPayment => 'Waiting for payment';
+  String get kMygigHireStatusAwaitingPayment => 'Se așteaptă plata';
 
   @override
-  String get kMygigHireStatusBooked => 'Booked';
+  String get kMygigHireStatusBooked => 'Rezervat';
 
   @override
-  String get kMygigHireStatusInProgress => 'Going';
+  String get kMygigHireStatusInProgress => 'În desfășurare';
 
   @override
-  String get kMygigHireStatusCompleted => 'Done';
+  String get kMygigHireStatusCompleted => 'Încheiat';
 
   @override
-  String get kMygigHireStatusCancelled => 'Cancelled';
+  String get kMygigHireStatusCancelled => 'Anulat';
 
   @override
-  String get kMygigHireStatusExpired => 'Ended';
+  String get kMygigHireStatusExpired => 'Expirat';
 
   @override
   String kMygigHireUsedHours(String hours) {
@@ -25049,28 +25082,29 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kMygigHireBookedPaidLink(String amount) {
-    return 'It is confirmed once they pay $amount by link (sent to their phone).';
+    return 'Se confirmă după ce plătește $amount prin link (trimis pe telefonul lui).';
   }
 
   @override
   String kMygigHireBookedPaidDeposit(String amount) {
-    return '$amount paid now as the deposit.';
+    return '$amount plătit acum ca avans.';
   }
 
   @override
   String kMygigHireBookedPaidFull(String amount) {
-    return '$amount paid now.';
+    return '$amount plătit acum.';
   }
 
   @override
   String get kMygigHireBookedPaidBusiness =>
-      'On the business account’s monthly invoice.';
+      'Pe factura lunară a contului business.';
 
   @override
-  String get kMygigHireBookedPaidStart => 'Charged in the app when you start.';
+  String get kMygigHireBookedPaidStart =>
+      'Se taxează în aplicație când pornești.';
 
   @override
-  String get kMygigHireBookedPaidRide => 'Paid as a myGiG ride.';
+  String get kMygigHireBookedPaidRide => 'Plătit ca o cursă myGiG.';
 
   @override
   String kMygigHireBookedText(
@@ -25079,7 +25113,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String total,
     String paid,
   ) {
-    return '$name · $booking, $total. $paid It is in your Scheduled myGiG, and you both get a reminder before.';
+    return '$name · $booking, $total. $paid Este în myGiG programate, iar amândoi primiți un memento înainte.';
   }
 
   @override
@@ -25090,190 +25124,191 @@ class AppLocalizationsRo extends AppLocalizations {
     String total,
     String paid,
   ) {
-    return '$name · $booking from $when, $total. $paid It is in your Scheduled myGiG, and you both get a reminder before.';
+    return '$name · $booking de la $when, $total. $paid Este în myGiG programate, iar amândoi primiți un memento înainte.';
   }
 
   @override
-  String get kPartnerRegistrationVehicleService => 'Vehicle service';
+  String get kPartnerRegistrationVehicleService => 'Serviciu cu vehicul';
 
   @override
   String kPartnerRegistrationVehicleAge(String years) {
-    return 'Vehicle up to $years years old';
+    return 'Vehicul de cel mult $years ani';
   }
 
   @override
-  String get kPartnerRegistrationNoDocs => 'No service documents set up yet';
+  String get kPartnerRegistrationNoDocs =>
+      'Niciun document de serviciu configurat încă';
 
   @override
   String kPartnerRegistrationNeeds(String documents) {
-    return 'Needs: $documents';
+    return 'Necesită: $documents';
   }
 
   @override
-  String get kPartnerRegistrationLeadPassport =>
-      'You are registering with a passport.';
+  String get kPartnerRegistrationLeadPassport => 'Te înscrii cu pașaportul.';
 
   @override
-  String get kPartnerRegistrationLeadPr =>
-      'You are registering as a permanent resident.';
+  String get kPartnerRegistrationLeadPr => 'Te înscrii ca rezident permanent.';
 
   @override
   String get kPartnerRegistrationLeadNotCitizen =>
-      'Your ID shows you are not a citizen.';
+      'Actul tău de identitate arată că nu ești cetățean.';
 
   @override
-  String get kPartnerRegistrationEnterIdNumber => 'Enter your ID number.';
+  String get kPartnerRegistrationEnterIdNumber =>
+      'Introdu numărul actului de identitate.';
 
   @override
   String get kPartnerRegistrationEnterName =>
-      'Enter your full name as it is on your ID.';
+      'Introdu numele complet așa cum apare în actul de identitate.';
 
   @override
-  String get kPartnerRegistrationEnterDob => 'Enter your date of birth.';
+  String get kPartnerRegistrationEnterDob => 'Introdu data nașterii.';
 
   @override
   String get kPartnerRegistrationEnterAddress =>
-      'Enter your address as it is on your ID.';
+      'Introdu adresa așa cum apare în actul de identitate.';
 
   @override
   String kPartnerRegistrationDobMismatch(String idType) {
-    return 'For a $idType, the date of birth must match the first six digits of the number.';
+    return 'Pentru un $idType, data nașterii trebuie să corespundă primelor șase cifre ale numărului.';
   }
 
   @override
-  String get kPartnerRegistrationYouOrCompany => 'you or your company';
+  String get kPartnerRegistrationYouOrCompany => 'cu tine sau firma ta';
 
   @override
-  String get kPartnerRegistrationYourId => 'your ID';
+  String get kPartnerRegistrationYourId => 'cu actul tău de identitate';
 
   @override
   String kPartnerRegistrationOwnerNameIdDiffer(String you) {
-    return 'The owner\'s name and ID number on the grant don\'t match $you';
+    return 'Numele și numărul de identitate ale proprietarului din certificat nu se potrivesc $you';
   }
 
   @override
   String kPartnerRegistrationOwnerIdDiffers(String you) {
-    return 'The owner\'s ID number on the grant doesn\'t match $you';
+    return 'Numărul de identitate al proprietarului din certificat nu se potrivește $you';
   }
 
   @override
   String kPartnerRegistrationOwnerDiffers(String you) {
-    return 'The owner on the grant doesn\'t match $you';
+    return 'Proprietarul din certificat nu se potrivește $you';
   }
 
   @override
   String kPartnerRegistrationOwnerConsent(String problem) {
-    return '$problem. After saving, add the owner\'s consent (authorisation) letter to drive this vehicle.';
+    return '$problem. După salvare, adaugă scrisoarea de consimțământ (autorizare) a proprietarului pentru a conduce acest vehicul.';
   }
 
   @override
   String get kPartnerRegistrationNameIdMatch =>
-      'Name and ID number match your ID';
+      'Numele și numărul de identitate se potrivesc cu actul tău de identitate';
 
   @override
   String get kPartnerRegistrationNameIdDiffer =>
-      'The name and ID number on the permit don\'t match your ID';
+      'Numele și numărul de identitate de pe permis nu se potrivesc cu actul tău de identitate';
 
   @override
   String get kPartnerRegistrationNameDiffers =>
-      'The name on the permit doesn\'t match your ID';
+      'Numele de pe permis nu se potrivește cu actul tău de identitate';
 
   @override
   String get kPartnerRegistrationIdDiffers =>
-      'The ID number on the permit doesn\'t match your ID';
+      'Numărul de identitate de pe permis nu se potrivește cu actul tău de identitate';
 
   @override
   String get kPartnerRegistrationOperatorMatches =>
-      'Operator matches your company';
+      'Operatorul se potrivește cu firma ta';
 
   @override
   String kPartnerRegistrationOperatorMatchesSsm(String ssm) {
-    return 'Operator matches your company (SSM $ssm)';
+    return 'Operatorul se potrivește cu firma ta (SSM $ssm)';
   }
 
   @override
   String get kPartnerRegistrationOperatorNotYours =>
-      'The operator on the permit isn\'t your company';
+      'Operatorul de pe permis nu este firma ta';
 
   @override
   String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
-    return 'The operator on the permit isn\'t your company (SSM $ssm)';
+    return 'Operatorul de pe permis nu este firma ta (SSM $ssm)';
   }
 
   @override
   String kPartnerRegistrationPlateLater(String plate) {
-    return 'Plate $plate is checked against the vehicle you register next';
+    return 'Numărul $plate se verifică cu vehiculul pe care îl înregistrezi în continuare';
   }
 
   @override
-  String get kPartnerRegistrationPlateMatches => 'Plate matches your vehicle';
+  String get kPartnerRegistrationPlateMatches =>
+      'Numărul se potrivește cu vehiculul tău';
 
   @override
   String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
-    return 'The plate on the permit ($plate) isn\'t your vehicle\'s ($vehicle)';
+    return 'Numărul de pe permis ($plate) nu este al vehiculului tău ($vehicle)';
   }
 
   @override
   String kPartnerRegistrationFirstDriver(String plate) {
-    return 'You are the 1st driver for $plate.';
+    return 'Ești primul șofer pentru $plate.';
   }
 
   @override
   String kPartnerRegistrationNthDriver(String position, String plate) {
-    return 'You are the $position for $plate. The taxi is shared, not handed over.';
+    return 'Ești $position pentru $plate. Taxiul este partajat, nu predat.';
   }
 
   @override
   String get kPartnerRegistrationEnterValidUntil =>
-      'Enter the date the permit is valid until.';
+      'Introdu data până la care este valabil permisul.';
 
   @override
   String get kPartnerRegistrationPermitExpired =>
-      'This permit has expired. Renew it, then upload the new one: an expired permit can\'t be submitted.';
+      'Acest permis a expirat. Reînnoiește-l, apoi încarcă-l pe cel nou: un permis expirat nu poate fi trimis.';
 
   @override
   String kPartnerRegistrationValidDaysSoonOne(String days) {
-    return 'Valid for $days more day. Renew it soon: we remind you before it ends.';
+    return 'Valabil încă $days zi. Reînnoiește-l curând: îți amintim înainte să expire.';
   }
 
   @override
   String kPartnerRegistrationValidDaysSoonMany(String days) {
-    return 'Valid for $days more days. Renew it soon: we remind you before it ends.';
+    return 'Valabil încă $days zile. Reînnoiește-l curând: îți amintim înainte să expire.';
   }
 
   @override
   String kPartnerRegistrationValidMonthsOne(String months, String remind) {
-    return 'Valid for $months more month. We remind you $remind days before it ends.';
+    return 'Valabil încă $months lună. Îți amintim cu $remind zile înainte să expire.';
   }
 
   @override
   String kPartnerRegistrationValidMonthsMany(String months, String remind) {
-    return 'Valid for $months more months. We remind you $remind days before it ends.';
+    return 'Valabil încă $months luni. Îți amintim cu $remind zile înainte să expire.';
   }
 
   @override
   String kPartnerRegistrationValidDays(String days, String remind) {
-    return 'Valid for $days more days. We remind you $remind days before it ends.';
+    return 'Valabil încă $days zile. Îți amintim cu $remind zile înainte să expire.';
   }
 
   @override
   String kPartnerRegistrationNoAgeLimit(String service) {
-    return '$service: no age limit.';
+    return '$service: fără limită de vechime.';
   }
 
   @override
   String kPartnerRegistrationLimitYears(String years) {
-    return 'limit $years years';
+    return 'limită de $years ani';
   }
 
   @override
   String kPartnerRegistrationLimitCovered(String type, String years) {
-    return 'this vehicle is registered for $type, so its limit of $years years applies';
+    return 'acest vehicul este înregistrat pentru $type, deci se aplică limita lui de $years ani';
   }
 
   @override
   String kPartnerRegistrationAgePaused(String service, String limit) {
-    return '$service: $limit. Not active until you add a newer vehicle.';
+    return '$service: $limit. Inactiv până adaugi un vehicul mai nou.';
   }
 
   @override
@@ -25287,20 +25322,20 @@ class AppLocalizationsRo extends AppLocalizations {
     String limit,
     String month,
   ) {
-    return '$service: $limit. Active until $month.';
+    return '$service: $limit. Activ până în $month.';
   }
 
   @override
   String kPartnerRegistrationNoPermit(String service) {
-    return '$service: no vehicle permit needed here.';
+    return '$service: aici nu este nevoie de permis pentru vehicul.';
   }
 
   @override
-  String get kPartnerRegistrationAVehiclePermit => 'a vehicle permit';
+  String get kPartnerRegistrationAVehiclePermit => 'un permis pentru vehicul';
 
   @override
   String kPartnerRegistrationNeedsPermit(String service, String permit) {
-    return '$service: needs $permit. GET.ride applies and uploads it for this vehicle after approval. $service turns on once it is uploaded.';
+    return '$service: necesită $permit. GET.ride îl solicită și îl încarcă pentru acest vehicul după aprobare. $service se activează după ce este încărcat.';
   }
 
   @override
@@ -25309,44 +25344,44 @@ class AppLocalizationsRo extends AppLocalizations {
     String permit,
     String issuer,
   ) {
-    return '$service: needs $permit ($issuer). GET.ride applies and uploads it for this vehicle after approval. $service turns on once it is uploaded.';
+    return '$service: necesită $permit ($issuer). GET.ride îl solicită și îl încarcă pentru acest vehicul după aprobare. $service se activează după ce este încărcat.';
   }
 
   @override
-  String get kPartnerStatementMonthJan => 'Jan';
+  String get kPartnerStatementMonthJan => 'ian.';
 
   @override
-  String get kPartnerStatementMonthFeb => 'Feb';
+  String get kPartnerStatementMonthFeb => 'feb.';
 
   @override
-  String get kPartnerStatementMonthMar => 'Mar';
+  String get kPartnerStatementMonthMar => 'mar.';
 
   @override
-  String get kPartnerStatementMonthApr => 'Apr';
+  String get kPartnerStatementMonthApr => 'apr.';
 
   @override
-  String get kPartnerStatementMonthMay => 'May';
+  String get kPartnerStatementMonthMay => 'mai';
 
   @override
-  String get kPartnerStatementMonthJun => 'Jun';
+  String get kPartnerStatementMonthJun => 'iun.';
 
   @override
-  String get kPartnerStatementMonthJul => 'Jul';
+  String get kPartnerStatementMonthJul => 'iul.';
 
   @override
-  String get kPartnerStatementMonthAug => 'Aug';
+  String get kPartnerStatementMonthAug => 'aug.';
 
   @override
-  String get kPartnerStatementMonthSep => 'Sep';
+  String get kPartnerStatementMonthSep => 'sept.';
 
   @override
-  String get kPartnerStatementMonthOct => 'Oct';
+  String get kPartnerStatementMonthOct => 'oct.';
 
   @override
-  String get kPartnerStatementMonthNov => 'Nov';
+  String get kPartnerStatementMonthNov => 'nov.';
 
   @override
-  String get kPartnerStatementMonthDec => 'Dec';
+  String get kPartnerStatementMonthDec => 'dec.';
 
   @override
   String kPartnerStatementMonthYear(String month, String year) {
@@ -25376,19 +25411,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kPartnerStatementTooMany =>
-      'You\'ve downloaded a lot of statements this hour. Try again later.';
+      'Ai descărcat multe extrase în această oră. Încearcă mai târziu.';
 
   @override
   String get kPartnerStatementApprovedOnly =>
-      'Statements are for approved drivers.';
+      'Extrasele sunt pentru șoferii aprobați.';
 
   @override
   String get kPartnerStatementCantGet =>
-      'Couldn\'t get the statement. Check your connection and try again.';
+      'Extrasul nu a putut fi obținut. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
   String get kPartnerStatementAccountNumber =>
-      'Enter the 6 to 20 digit account number.';
+      'Introdu numărul de cont din 6–20 de cifre.';
 
   @override
   String kRideConfirmDurationMin(String minutes) {
@@ -25397,93 +25432,93 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kRideConfirmDurationHour(String hours) {
-    return '~$hours hr';
+    return '~$hours h';
   }
 
   @override
   String kRideConfirmDurationHours(String hours) {
-    return '~$hours hrs';
+    return '~$hours h';
   }
 
   @override
   String kRideConfirmDurationHourMin(String hours, String minutes) {
-    return '~$hours hr, $minutes min';
+    return '~$hours h $minutes min';
   }
 
   @override
   String kRideConfirmDurationHoursMin(String hours, String minutes) {
-    return '~$hours hrs, $minutes min';
+    return '~$hours h $minutes min';
   }
 
   @override
-  String get kRidePetsPickOne => 'Pick at least one pet type.';
+  String get kRidePetsPickOne => 'Alege cel puțin un tip de animal.';
 
   @override
   String kRidePetsSizeOne(String count) {
-    return '$count size';
+    return '$count mărime';
   }
 
   @override
   String kRidePetsSizeMany(String count) {
-    return '$count sizes';
+    return '$count mărimi';
   }
 
   @override
   String kRidePetsPhotoOne(String count) {
-    return '$count photo';
+    return '$count poză';
   }
 
   @override
   String kRidePetsPhotoMany(String count) {
-    return '$count photos';
+    return '$count poze';
   }
 
   @override
   String kRidePetsAnd(String first, String second) {
-    return '$first and $second';
+    return '$first și $second';
   }
 
   @override
   String kRidePetsStillNeeded(String items) {
-    return 'Still needed: $items.';
+    return 'Mai e nevoie de: $items.';
   }
 
   @override
-  String get kRiderLiveMapBusyTitle => 'Busy areas';
+  String get kRiderLiveMapBusyTitle => 'Zone aglomerate';
 
   @override
-  String get kRiderLiveMapBusyHint => 'Where bookings are high now';
+  String get kRiderLiveMapBusyHint => 'Unde sunt multe rezervări acum';
 
   @override
-  String get kRiderLiveMapPeopleTitle => 'My people';
+  String get kRiderLiveMapPeopleTitle => 'Oamenii mei';
 
   @override
-  String get kRiderLiveMapPeopleHint => 'Family members on a trip';
+  String get kRiderLiveMapPeopleHint => 'Membri Family într-o cursă';
 
   @override
-  String get kRiderLiveMapTeamTitle => 'Team';
+  String get kRiderLiveMapTeamTitle => 'Echipă';
 
   @override
-  String get kRiderLiveMapTeamHint => 'Staff on company trips';
+  String get kRiderLiveMapTeamHint => 'Angajați în curse de firmă';
 
   @override
-  String get kRiderLiveMapLevelALittle => 'A little busy';
+  String get kRiderLiveMapLevelALittle => 'Puțin aglomerat';
 
   @override
-  String get kRiderLiveMapLevelBusy => 'Busy';
+  String get kRiderLiveMapLevelBusy => 'Aglomerat';
 
   @override
-  String get kRiderLiveMapLevelQuite => 'Quite busy';
+  String get kRiderLiveMapLevelQuite => 'Destul de aglomerat';
 
   @override
-  String get kRiderLiveMapLevelVery => 'Very busy';
+  String get kRiderLiveMapLevelVery => 'Foarte aglomerat';
 
   @override
-  String get kRiderLiveMapLevelExtremely => 'Extremely busy';
+  String get kRiderLiveMapLevelExtremely => 'Extrem de aglomerat';
 
   @override
   String kRiderLiveMapQuieter(String distance, String direction) {
-    return 'Quieter $distance $direction';
+    return 'Mai liniștit $distance $direction';
   }
 
   @override
@@ -25492,1055 +25527,1062 @@ class AppLocalizationsRo extends AppLocalizations {
     String direction,
     String factor,
   ) {
-    return 'Quieter $distance $direction: about $factor';
+    return 'Mai liniștit $distance $direction: cam $factor';
   }
 
   @override
-  String get kRiderLiveMapThisArea => 'This area';
+  String get kRiderLiveMapThisArea => 'Această zonă';
 
   @override
   String kRiderLiveMapAreaName(String area) {
-    return '$area area';
+    return 'Zona $area';
   }
 
   @override
-  String get kRiderLiveMapUsualFares => 'Usual fares';
+  String get kRiderLiveMapUsualFares => 'Tarife obișnuite';
 
   @override
   String kRiderLiveMapFareTimes(String factor) {
-    return 'about $factor usual';
+    return 'cam $factor față de obișnuit';
   }
 
   @override
   String kRiderLiveMapAboutMin(String minutes) {
-    return 'about $minutes min';
+    return 'cam $minutes min';
   }
 
   @override
-  String get kRiderLiveMapGettingBusier => 'Getting busier';
+  String get kRiderLiveMapGettingBusier => 'Devine mai aglomerat';
 
   @override
-  String get kRiderLiveMapGettingQuieter => 'Getting quieter';
+  String get kRiderLiveMapGettingQuieter => 'Devine mai liniștit';
 
   @override
-  String get kRiderLiveMapAboutSame => 'About the same';
+  String get kRiderLiveMapAboutSame => 'Cam la fel';
 
   @override
-  String get kRiderLiveMapUpdatedNow => 'updated just now';
+  String get kRiderLiveMapUpdatedNow => 'actualizat chiar acum';
 
   @override
   String kRiderLiveMapUpdatedSeconds(String seconds) {
-    return 'updated $seconds s ago';
+    return 'actualizat acum $seconds s';
   }
 
   @override
   String kRiderLiveMapUpdatedMinutes(String minutes) {
-    return 'updated $minutes min ago';
+    return 'actualizat acum $minutes min';
   }
 
   @override
   String kRiderLiveMapOnARide(String name) {
-    return '$name · on a ride';
+    return '$name · într-o cursă';
   }
 
   @override
   String kRiderLiveMapOnATrip(String name) {
-    return '$name · on a trip';
+    return '$name · în călătorie';
   }
 
   @override
   String kRiderLiveMapToPlace(String name, String place) {
-    return '$name · to $place';
+    return '$name · spre $place';
   }
 
   @override
   String kRiderLiveMapDriverComing(String name) {
-    return '$name · driver coming';
+    return '$name · șoferul vine';
   }
 
   @override
   String kRiderLiveMapWaiting(String name) {
-    return '$name · waiting';
+    return '$name · așteaptă';
   }
 
   @override
   String kRiderLiveMapArrived(String name) {
-    return '$name · arrived';
+    return '$name · a ajuns';
   }
 
   @override
-  String get kRiderLiveMapTripOnARide => 'On a ride';
+  String get kRiderLiveMapTripOnARide => 'Într-o cursă';
 
   @override
   String kRiderLiveMapTripRideTo(String place) {
-    return 'Ride to $place';
+    return 'Cursă spre $place';
   }
 
   @override
-  String get kRiderLiveMapTripDriverOnWay => 'Driver on the way';
+  String get kRiderLiveMapTripDriverOnWay => 'Șoferul e pe drum';
 
   @override
-  String get kRiderLiveMapTripLooking => 'Looking for a driver';
+  String get kRiderLiveMapTripLooking => 'Se caută un șofer';
 
   @override
-  String get kRiderLiveMapTripArrived => 'Arrived';
+  String get kRiderLiveMapTripArrived => 'A ajuns';
 
   @override
   String kRiderLiveMapTripArrivedAt(String place) {
-    return 'Arrived at $place';
+    return 'A ajuns la $place';
   }
 
   @override
-  String get kRiderLiveMapTripLastSeen => 'Last seen here';
+  String get kRiderLiveMapTripLastSeen => 'Văzut ultima dată aici';
 
   @override
-  String get kRiderLiveMapTripOnMap => 'On the map';
+  String get kRiderLiveMapTripOnMap => 'Pe hartă';
 
   @override
   String kRiderLiveMapPickupIn(String minutes) {
-    return 'Pickup in $minutes min';
+    return 'Preluare în $minutes min';
   }
 
   @override
   String kRiderLiveMapEta(String minutes) {
-    return 'ETA $minutes min';
+    return 'Sosire în $minutes min';
   }
 
   @override
-  String get kRiderLiveMapYourCompany => 'your company';
+  String get kRiderLiveMapYourCompany => 'firma ta';
 
   @override
   String kRiderLiveMapPaidByHidden(String company) {
-    return 'Paid by $company. Nobody at $company sees it on a map.';
+    return 'Plătit de $company. Nimeni de la $company nu o vede pe hartă.';
   }
 
   @override
   String kRiderLiveMapEveryoneSees(String company) {
-    return 'Everyone at $company can see this trip on their map until drop-off.';
+    return 'Toată lumea de la $company poate vedea această cursă pe hartă până la destinație.';
   }
 
   @override
   String kRiderLiveMapAdminsSee(String company) {
-    return 'Travel admins at $company can see this trip on their map until drop-off.';
+    return 'Administratorii de călătorii de la $company pot vedea această cursă pe hartă până la destinație.';
   }
 
   @override
   String get kStoreReviewRefusal =>
-      'This is the store review demo account. It runs on simulated riders, drivers and trips only, so this real action is switched off.';
+      'Acesta este contul demo pentru verificarea magazinului. Funcționează doar cu pasageri, șoferi și curse simulate, așa că această acțiune reală este dezactivată.';
 
   @override
-  String get kStoreReviewNewsOffers => 'Send me news and offers';
+  String get kStoreReviewNewsOffers => 'Trimite-mi noutăți și oferte';
 
   @override
-  String get kStoreReviewPermLocationTitle => 'Location while using the app';
+  String get kStoreReviewPermLocationTitle => 'Locația cât folosești aplicația';
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'GET.ride uses your location while the app is open on your screen.\n\nWhat it is used for:\n• Setting your pickup point for you, so you do not have to type it.\n• Showing the cars near you and how long they will take to reach you.\n• Showing the prices and services where you are (some places, such as airports, have their own fees and pickup points).\n• Showing your driver where to pick you up, and where you are during the trip.\n• Sharing your trip with family or friends when you choose to.\n• Safety: SOS alerts our safety team with your exact position, and you can choose to text it to your emergency contacts.\n• While the app is open, a check-in every few minutes, so our support team can see you on its live map and announcements for your area reach you if you turned on News and offers.\n\nWho can see it: your driver or passenger, only during your trip; people you share your trip with; Family members you share with; and the GET.ride support and safety team. It is never sold.\n\nWhen it stops: when GET.ride is no longer on your screen, unless a trip is under way, you are online as a driver or Meter Digital is running (see Location all the time).\n\nYour choice: if you say no, you can still book by typing your pickup address.';
+      'GET.ride îți folosește locația cât aplicația este deschisă pe ecran.\n\nLa ce folosește:\n• Îți setează locul de preluare, ca să nu trebuiască să-l scrii.\n• Arată mașinile din apropiere și cât le ia să ajungă la tine.\n• Arată prețurile și serviciile de unde ești (unele locuri, precum aeroporturile, au propriile taxe și locuri de preluare).\n• Îi arată șoferului unde să te preia și unde ești în timpul cursei.\n• Îți partajează cursa cu familia sau prietenii când alegi tu.\n• Siguranță: SOS alertează echipa noastră de siguranță cu poziția ta exactă, iar tu poți alege s-o trimiți prin SMS contactelor de urgență.\n• Cât aplicația este deschisă, o verificare la câteva minute, ca echipa noastră de asistență să te vadă pe harta live și să primești anunțurile pentru zona ta dacă ai activat Noutăți și oferte.\n\nCine o poate vedea: șoferul sau pasagerul tău, doar în timpul cursei; persoanele cu care îți partajezi cursa; membrii Family cu care o partajezi; și echipa de asistență și siguranță GET.ride. Nu este vândută niciodată.\n\nCând se oprește: când GET.ride nu mai este pe ecran, în afară de cazul în care o cursă e în desfășurare, ești online ca șofer sau Meter Digital funcționează (vezi Locația tot timpul).\n\nAlegerea ta: dacă refuzi, poți rezerva în continuare scriind adresa de preluare.';
 
   @override
-  String get kStoreReviewPermLocationBackgroundTitle => 'Location all the time';
+  String get kStoreReviewPermLocationBackgroundTitle => 'Locația tot timpul';
 
   @override
-  String get kStoreReviewPermCameraTitle => 'Camera';
+  String get kStoreReviewPermCameraTitle => 'Cameră';
 
   @override
   String get kStoreReviewPermCameraWhy =>
-      'The camera opens only when you tap a camera or scan button.\n\nWhat it is used for:\n• Photos of your documents, such as your ID, driving licence, vehicle grant and permits (drivers).\n• The live selfie check that confirms it is really you.\n• Photos of a parcel at pickup and delivery, a pet, or something left in a car.\n• Photos you send in chat.\n• Scanning QR codes, such as wallet payments, a driver\'s code and referral codes.\n\nWho can see the photos: documents and selfies: the GET.ride review team only, in private storage. Chat photos: the person you are chatting with, and our support team if you report a problem. Parcel photos: the people on that delivery and our support team.\n\nYour choice: if you say no, you can choose an existing photo instead, and use the rest of the app.';
+      'Camera se deschide doar când apeși un buton de cameră sau de scanare.\n\nLa ce folosește:\n• Poze cu documentele tale, precum actul de identitate, permisul de conducere, certificatul vehiculului și permisele (șoferi).\n• Verificarea prin selfie live care confirmă că ești chiar tu.\n• Poze cu un colet la preluare și la livrare, cu un animal de companie sau cu ceva uitat într-o mașină.\n• Pozele pe care le trimiți în chat.\n• Scanarea codurilor QR, precum plățile din portofel, codul unui șofer și codurile de recomandare.\n\nCine poate vedea pozele: documente și selfie-uri: doar echipa de verificare GET.ride, în stocare privată. Pozele din chat: persoana cu care vorbești și echipa noastră de asistență dacă raportezi o problemă. Pozele coletelor: persoanele implicate în acea livrare și echipa noastră de asistență.\n\nAlegerea ta: dacă refuzi, poți alege în schimb o poză existentă și poți folosi restul aplicației.';
 
   @override
-  String get kStoreReviewPermMicrophoneTitle => 'Microphone';
+  String get kStoreReviewPermMicrophoneTitle => 'Microfon';
 
   @override
   String get kStoreReviewPermMicrophoneWhy =>
-      'The microphone is used only for the features below, and only when you start them or switch them on.\n\nIn-app calls: talk to your driver or passenger about the pickup, or to our support team, without sharing your phone number. The microphone is on only during the call. Calls are not recorded.\n\nVoice notes in chat: hold the microphone button to record a short message, then send it. Only the person you send it to, and our support team if you report a problem, can play it.\n\nAudio protection (optional, off until you turn it on): for your safety, a passenger (Audio protection) or a driver (VoiceProtection) can choose to record the sound in the car during a trip, from Start trip to the end. The recording stays encrypted on that phone; it cannot be played on the phone and is not uploaded. It is deleted automatically after 24 hours (for passengers, the time set for your area, up to 7 days, as the app shows). If a problem with that trip is reported, our support team can ask the phone to send it, and only authorised support staff can listen to it. When a passenger records, the driver is told. While a driver\'s phone records, the driver\'s trip screen shows it and the passenger sees \"Your driver is recording audio for safety\" on their trip screen, with a link to our Privacy Policy.\n\nWhen it stops: when the call ends, when you send or cancel the voice note, or when the trip ends.\n\nYour choice: if you say no, you can still chat by text and use the app, but you cannot make in-app calls, send voice notes or use audio protection.';
+      'Microfonul este folosit doar pentru funcțiile de mai jos și doar când le pornești sau le activezi.\n\nApeluri în aplicație: vorbește cu șoferul sau pasagerul despre preluare ori cu echipa noastră de asistență, fără să-ți dai numărul de telefon. Microfonul e pornit doar în timpul apelului. Apelurile nu sunt înregistrate.\n\nMesaje vocale în chat: ține apăsat butonul microfonului ca să înregistrezi un mesaj scurt, apoi trimite-l. Doar persoana căreia i-l trimiți și echipa noastră de asistență, dacă raportezi o problemă, îl pot asculta.\n\nProtecție audio (opțională, oprită până o activezi): pentru siguranța ta, un pasager (Protecție audio) sau un șofer (VoiceProtection) poate alege să înregistreze sunetul din mașină în timpul unei curse, de la Începe cursa până la final. Înregistrarea rămâne criptată pe acel telefon; nu poate fi redată pe telefon și nu este încărcată. Se șterge automat după 24 de ore (pentru pasageri, durata setată pentru zona ta, până la 7 zile, cum arată aplicația). Dacă se raportează o problemă cu acea cursă, echipa noastră de asistență poate cere telefonului s-o trimită și doar personalul de asistență autorizat o poate asculta. Când un pasager înregistrează, șoferul este anunțat. Cât telefonul unui șofer înregistrează, ecranul cursei lui arată asta, iar pasagerul vede „Șoferul tău înregistrează audio pentru siguranță” pe ecranul cursei, cu un link către Politica noastră de confidențialitate.\n\nCând se oprește: când se termină apelul, când trimiți sau anulezi mesajul vocal ori când se încheie cursa.\n\nAlegerea ta: dacă refuzi, poți în continuare să scrii în chat și să folosești aplicația, dar nu poți face apeluri în aplicație, trimite mesaje vocale sau folosi protecția audio.';
 
   @override
-  String get kStoreReviewPermNotificationsTitle => 'Notifications';
+  String get kStoreReviewPermNotificationsTitle => 'Notificări';
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'Notifications tell you what is happening when GET.ride is not open on your screen. You get the ones for the mode you are using: passenger or driver.\n\nYour trips (passengers): driver offers, and your driver accepting; your driver arriving, starting the trip and finishing it; reminders for rides you booked for later, hire bookings and City to City trips; updates on trips your Family books or pays for.\n\nYour work (drivers): new ride, delivery and hire requests near you, with a sound so you do not miss them; a passenger cancelling; reminders for bookings you accepted for later; your account: approvals, documents about to expire, GET.credit and statements.\n\nMessages and calls: chat messages and in-app calls from your driver, passenger or our support team. A call from your driver or passenger can ring over the lock screen like a normal call.\n\nMoney: payments, tips, wallet transfers, receipts and statements.\n\nSafety: trip safety checks and updates from our safety team.\n\nNews and offers from GET.ride: occasional announcements and promotions, sometimes for your area only, as notifications and as SMS to your number. Off unless you choose \"Send me news and offers\" below; turn them on or off any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS. Trip, safety, payment and account messages always come.\n\nYour choice: you can turn notifications off in your phone settings at any time. If you do, you may miss driver offers, your driver arriving, and new requests as a driver.';
+      'Notificările îți spun ce se întâmplă când GET.ride nu este deschis pe ecran. Le primești pe cele pentru modul pe care îl folosești: pasager sau șofer.\n\nCursele tale (pasageri): ofertele șoferilor și acceptarea șoferului tău; sosirea șoferului, începutul și finalul cursei; mementouri pentru cursele rezervate pentru mai târziu, închirieri și călătorii City to City; noutăți despre cursele pe care Family le rezervă sau le plătește.\n\nMunca ta (șoferi): cereri noi de cursă, livrare și închiriere în apropiere, cu un sunet ca să nu le ratezi; anularea unui pasager; mementouri pentru rezervările acceptate pentru mai târziu; contul tău: aprobări, documente care expiră curând, GET.credit și extrase.\n\nMesaje și apeluri: mesaje din chat și apeluri în aplicație de la șofer, pasager sau echipa noastră de asistență. Un apel de la șofer sau pasager poate suna peste ecranul de blocare ca un apel obișnuit.\n\nBani: plăți, bacșișuri, transferuri din portofel, chitanțe și extrase.\n\nSiguranță: verificări de siguranță pentru cursă și noutăți de la echipa noastră de siguranță.\n\nNoutăți și oferte de la GET.ride: anunțuri și promoții ocazionale, uneori doar pentru zona ta, ca notificări și ca SMS pe numărul tău. Oprite dacă nu alegi „Trimite-mi noutăți și oferte” mai jos; le poți porni sau opri oricând din Setări > Notificări > Noutăți și oferte sau răspunzând STOP la un SMS promoțional. Mesajele despre curse, siguranță, plăți și cont vin mereu.\n\nAlegerea ta: poți opri notificările oricând din setările telefonului. Dacă faci asta, poți rata ofertele șoferilor, sosirea șoferului și, ca șofer, cererile noi.';
 
   @override
-  String get kStoreReviewPermBluetoothTitle => 'Nearby devices (Bluetooth)';
+  String get kStoreReviewPermBluetoothTitle =>
+      'Dispozitive din apropiere (Bluetooth)';
 
   @override
   String get kStoreReviewPermBluetoothWhy =>
-      'Bluetooth connects your phone to devices close by. It is never used to find where you are.\n\nPickup and trip check (passengers and drivers, where GET.ride has turned it on): your phone and your driver\'s phone check that they are next to each other, to confirm you are getting into the right car, that you are still together during the trip, and in some places to start the trip without typing the code. Each phone sends a short code that changes every trip and never contains your name or phone number. If the network drops, chat messages with your driver or passenger can go phone to phone.\n\nDriver equipment (drivers): an OBD-II reader for the car\'s speed and distance (Meter Digital), and a receipt printer.\n\nWhen it runs: only around your trip, or while a device is connected.\n\nYour choice: if you say no, you type the trip code instead, and drivers can use the app without a reader or printer.';
+      'Bluetooth îți conectează telefonul la dispozitivele din apropiere. Nu este folosit niciodată ca să afle unde ești.\n\nVerificarea la preluare și în cursă (pasageri și șoferi, acolo unde GET.ride a activat-o): telefonul tău și cel al șoferului verifică dacă sunt unul lângă altul, ca să confirme că urci în mașina potrivită, că sunteți încă împreună în timpul cursei și, în unele locuri, ca să înceapă cursa fără să scrii codul. Fiecare telefon trimite un cod scurt care se schimbă la fiecare cursă și nu conține niciodată numele sau numărul tău de telefon. Dacă pică rețeaua, mesajele din chat cu șoferul sau pasagerul pot merge direct de la telefon la telefon.\n\nEchipamentul șoferului (șoferi): un cititor OBD-II pentru viteza și distanța mașinii (Meter Digital) și o imprimantă de chitanțe.\n\nCând funcționează: doar în jurul cursei tale sau cât e conectat un dispozitiv.\n\nAlegerea ta: dacă refuzi, introduci în schimb codul cursei, iar șoferii pot folosi aplicația fără cititor sau imprimantă.';
 
   @override
-  String get kStoreReviewPermCallsTitle => 'Calls running in the background';
+  String get kStoreReviewPermCallsTitle => 'Apeluri în fundal';
 
   @override
   String get kStoreReviewPermCallsWhy =>
-      'GET.ride has its own in-app calls, so your phone number stays private. You can call your driver or passenger about the pickup, and our support team.\n\nWhat it is used for:\n• Keeping a call connected when you switch to another app, such as maps or messages, or when the screen turns off.\n• Ringing you for a call from your driver or passenger, like a normal phone call, even when GET.ride is in the background.\n• Keeping the microphone and speaker working for that call only.\n\nWhat you will see: your phone shows that a GET.ride call is on for as long as it lasts.\n\nWhen it stops: as soon as the call ends. Nothing runs for calls when there is no call.\n\nWho can hear it: only you and the person on the call. Calls are not recorded (Audio protection, if you or your driver turned it on, records the sound in the car during a trip: see Microphone).';
+      'GET.ride are propriile apeluri în aplicație, ca numărul tău de telefon să rămână privat. Poți suna șoferul sau pasagerul despre preluare, precum și echipa noastră de asistență.\n\nLa ce folosește:\n• Menține apelul conectat când treci în altă aplicație, precum hărți sau mesaje, ori când se stinge ecranul.\n• Te sună pentru un apel de la șofer sau pasager, ca un apel obișnuit, chiar dacă GET.ride este în fundal.\n• Menține microfonul și difuzorul funcționale doar pentru acel apel.\n\nCe vei vedea: telefonul arată că un apel GET.ride este în desfășurare cât durează.\n\nCând se oprește: imediat ce se termină apelul. Nimic nu rulează pentru apeluri când nu există niciun apel.\n\nCine îl poate auzi: doar tu și persoana din apel. Apelurile nu sunt înregistrate (Protecția audio, dacă tu sau șoferul ați activat-o, înregistrează sunetul din mașină în timpul unei curse: vezi Microfon).';
 
   @override
-  String get kStoreReviewPermPhotosTitle => 'Photos and files';
+  String get kStoreReviewPermPhotosTitle => 'Poze și fișiere';
 
   @override
   String get kStoreReviewPermPhotosWhy =>
-      'GET.ride opens your photos or files only when you tap a button to attach, upload or save something. You can give access to selected photos only. It sees only what you pick, never the rest of your gallery or folders.\n\nChoosing a photo or file you already have:\n• Your profile photo.\n• Photos of your documents and vehicle for your driver account.\n• A photo or file in chat with your driver, passenger or our support team.\n• A photo of a parcel, a pet or a lost item.\n• A driver\'s QR code saved as a picture.\n• Business accounts: invoices and company documents.\n\nSaving to your phone: receipts, meter receipts, invoices and driver statements you choose to download, as PDF.\n\nWho can see them: documents: the GET.ride review team only, in private storage. Chat photos and files: the person you send them to, and our support team if you report a problem. Your profile photo: your driver or passenger during a trip.\n\nYour choice: if you say no, you can still take a new photo with the camera instead, and use the rest of the app.';
+      'GET.ride îți deschide pozele sau fișierele doar când apeși un buton ca să atașezi, să încarci sau să salvezi ceva. Poți da acces doar la pozele selectate. Vede doar ce alegi, niciodată restul galeriei sau al folderelor.\n\nAlegerea unei poze sau a unui fișier pe care îl ai deja:\n• Poza de profil.\n• Poze cu documentele și vehiculul tău pentru contul de șofer.\n• O poză sau un fișier în chat cu șoferul, pasagerul sau echipa noastră de asistență.\n• O poză cu un colet, un animal de companie sau un obiect pierdut.\n• Codul QR al unui șofer salvat ca imagine.\n• Conturi business: facturi și documente ale firmei.\n\nSalvarea pe telefon: chitanțe, chitanțe de la aparatul de taxat, facturi și extrase de șofer pe care alegi să le descarci, în PDF.\n\nCine le poate vedea: documente: doar echipa de verificare GET.ride, în stocare privată. Pozele și fișierele din chat: persoana căreia i le trimiți și echipa noastră de asistență dacă raportezi o problemă. Poza de profil: șoferul sau pasagerul tău în timpul unei curse.\n\nAlegerea ta: dacă refuzi, poți face în schimb o poză nouă cu camera și poți folosi restul aplicației.';
 
   @override
-  String get kStoreReviewPermLocalNetworkTitle => 'Local network';
+  String get kStoreReviewPermLocalNetworkTitle => 'Rețea locală';
 
   @override
   String get kStoreReviewPermLocalNetworkWhy =>
-      'iPhone only, for drivers: to reach a Wi-Fi OBD-II reader or a Wi-Fi receipt printer in the vehicle, for Meter Digital.\n\nWhen it runs: only while you connect to or use such a device. Nothing else on your network is read.\n\nYour choice: if you say no, use a Bluetooth reader or printer, or none.';
+      'Doar iPhone, pentru șoferi: pentru a accesa un cititor OBD-II Wi-Fi sau o imprimantă de chitanțe Wi-Fi din vehicul, pentru Meter Digital.\n\nCând funcționează: doar cât te conectezi la un astfel de dispozitiv sau îl folosești. Nu se citește nimic altceva din rețeaua ta.\n\nAlegerea ta: dacă refuzi, folosește un cititor sau o imprimantă Bluetooth ori niciunul.';
 
   @override
-  String get kStoreReviewTourRiderHomeTitle => 'Home';
+  String get kStoreReviewTourRiderHomeTitle => 'Acasă';
 
   @override
   String get kStoreReviewTourRiderHomeBody =>
-      'This is a passenger\'s home: the map around you, and the booking panel. Everything in this account is simulated: no real driver, rider or payment is involved.';
+      'Acesta este ecranul principal al unui pasager: harta din jurul tău și panoul de rezervare. Totul în acest cont este simulat: nu sunt implicați șoferi, pasageri sau plăți reale.';
 
   @override
-  String get kStoreReviewTourRiderPickADestinationTitle => 'Pick a destination';
+  String get kStoreReviewTourRiderPickADestinationTitle => 'Alege o destinație';
 
   @override
   String get kStoreReviewTourRiderPickADestinationBody =>
-      'Tap \"Where to?\" and choose a place. The pickup is where you are; you can move it.';
+      'Apasă „Unde mergi?” și alege un loc. Locul de preluare este unde ești; îl poți muta.';
 
   @override
-  String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Fare and vehicles';
+  String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Tarif și vehicule';
 
   @override
   String get kStoreReviewTourRiderFareAndVehiclesBody =>
-      'Each vehicle type shows its fare for the trip. Pick one, and how you pay.';
+      'Fiecare tip de vehicul își arată tariful pentru cursă. Alege unul și cum plătești.';
 
   @override
-  String get kStoreReviewTourRiderRequestARideTitle => 'Request a ride';
+  String get kStoreReviewTourRiderRequestARideTitle => 'Cere o cursă';
 
   @override
   String get kStoreReviewTourRiderRequestARideBody =>
-      'Tap \"Find driver\". In this demo the request stays on this phone; no real driver gets it.';
+      'Apasă „Găsește un șofer”. În acest demo cererea rămâne pe acest telefon; niciun șofer real nu o primește.';
 
   @override
-  String get kStoreReviewTourRiderDriverOffersTitle => 'Driver offers';
+  String get kStoreReviewTourRiderDriverOffersTitle => 'Ofertele șoferilor';
 
   @override
   String get kStoreReviewTourRiderDriverOffersBody =>
-      'Simulated drivers answer: each offer slides in with the driver, the car, the time to you and the price. Accept one. Offers you leave slide away.';
+      'Răspund șoferi simulați: fiecare ofertă apare cu șoferul, mașina, timpul până la tine și prețul. Acceptă una. Ofertele pe care le lași dispar.';
 
   @override
-  String get kStoreReviewTourRiderDriverOnTheWayTitle => 'Driver on the way';
+  String get kStoreReviewTourRiderDriverOnTheWayTitle => 'Șoferul e pe drum';
 
   @override
   String get kStoreReviewTourRiderDriverOnTheWayBody =>
-      'The trip screen shows the car driving to your pickup and when it will arrive.';
+      'Ecranul cursei arată mașina care vine la locul de preluare și când va ajunge.';
 
   @override
   String get kStoreReviewTourRiderTripInProgressAndArrivalTitle =>
-      'Trip in progress and arrival';
+      'Cursa în desfășurare și sosirea';
 
   @override
   String get kStoreReviewTourRiderTripInProgressAndArrivalBody =>
-      'Once picked up, the car follows the route to your destination, and you are told when you arrive.';
+      'După preluare, mașina urmează traseul până la destinație și ești anunțat când ajungi.';
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptTitle =>
-      'Pay, rate and receipt';
+      'Plată, rating și chitanță';
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptBody =>
-      'At the end you pay (simulated here), rate the driver, and the receipt is kept under Trips.';
+      'La final plătești (simulat aici), îi dai un rating șoferului, iar chitanța se păstrează în Curse.';
 
   @override
-  String get kStoreReviewTourRiderScheduledRidesTitle => 'Scheduled rides';
+  String get kStoreReviewTourRiderScheduledRidesTitle => 'Curse programate';
 
   @override
   String get kStoreReviewTourRiderScheduledRidesBody =>
-      'Book a ride for later: pick the date and time on the booking panel. Your bookings are listed here.';
+      'Rezervă o cursă pentru mai târziu: alege data și ora pe panoul de rezervare. Rezervările tale sunt listate aici.';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
-      'Hire by time and City to City';
+      'Închiriere pe timp și City to City';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
-      'On the booking panel, \"Hire by time\" books a driver and car by the hour, day, week or month, and City to City books a long trip between cities. Demo drivers answer both.';
+      'Pe panoul de rezervare, „Închiriere pe timp” rezervă un șofer și o mașină pe oră, zi, săptămână sau lună, iar City to City rezervă o călătorie lungă între orașe. Șoferi demo răspund la ambele.';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightTitle =>
-      'Courier and Freight';
+      'Curier și transport marfă';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'On the home page, Courier sends a parcel and Freight moves goods by van or lorry. Demo couriers and drivers send offers and deliver.';
+      'Pe ecranul principal, Curier trimite un colet, iar Transport marfă mută bunuri cu duba sau camionul. Curieri și șoferi demo trimit oferte și livrează.';
 
   @override
-  String get kStoreReviewTourRiderChatAndCallTitle => 'Chat and call';
+  String get kStoreReviewTourRiderChatAndCallTitle => 'Chat și apel';
 
   @override
   String get kStoreReviewTourRiderChatAndCallBody =>
-      'On a demo trip, Chat and Call reach the demo driver: the chat answers and the call connects, with no real message or call.';
+      'Într-o cursă demo, Chat și Apel ajung la șoferul demo: chatul răspunde și apelul se conectează, fără mesaje sau apeluri reale.';
 
   @override
   String get kStoreReviewTourRiderFamilyTitle => 'Family';
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family lets a host book and pay rides for family members, with limits, a pickup code for children and trip sharing that every member can see. Here you host a demo family with two members.';
+      'Family permite unei gazde să rezerve și să plătească curse pentru membrii familiei, cu limite, un cod de preluare pentru copii și partajarea cursei pe care o vede fiecare membru. Aici ești gazda unei familii demo cu doi membri.';
 
   @override
-  String get kStoreReviewTourRiderWalletTitle => 'Wallet';
+  String get kStoreReviewTourRiderWalletTitle => 'Portofel';
 
   @override
   String get kStoreReviewTourRiderWalletBody =>
-      'GET.wallet pays for rides and tips. Top up and pay from the demo balance, and pay a shop by QR from How it works > Try every feature. No real money moves.';
+      'GET.wallet plătește cursele și bacșișurile. Reîncarcă și plătește din soldul demo și plătește la un magazin prin QR din Cum funcționează > Încearcă toate funcțiile. Nu se mută bani reali.';
 
   @override
-  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'Safety and SOS';
+  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'Siguranță și SOS';
 
   @override
   String get kStoreReviewTourRiderSafetyAndSOSBody =>
-      'Emergency contacts, trip sharing and the SOS button live here. In a real trip SOS alerts our safety team. Tap Emergency SOS to see every step: in this demo nothing is sent to anyone.';
+      'Contactele de urgență, partajarea cursei și butonul SOS sunt aici. Într-o cursă reală, SOS alertează echipa noastră de siguranță. Apasă SOS de urgență ca să vezi fiecare pas: în acest demo nu se trimite nimic nimănui.';
 
   @override
-  String get kStoreReviewTourRiderHelpAndSupportTitle => 'Help and support';
+  String get kStoreReviewTourRiderHelpAndSupportTitle => 'Ajutor și asistență';
 
   @override
   String get kStoreReviewTourRiderHelpAndSupportBody =>
-      'Chat with us opens a demo support chat that answers. Nothing is sent to our team.';
+      'Scrie-ne deschide un chat de asistență demo care răspunde. Nu se trimite nimic echipei noastre.';
 
   @override
-  String get kStoreReviewTourRiderTryEveryFeatureTitle => 'Try every feature';
+  String get kStoreReviewTourRiderTryEveryFeatureTitle =>
+      'Încearcă toate funcțiile';
 
   @override
   String get kStoreReviewTourRiderTryEveryFeatureBody =>
-      'Menu > How it works > Try every feature lists every feature with how to try it and a button to open it.';
+      'Meniu > Cum funcționează > Încearcă toate funcțiile listează fiecare funcție, cum o încerci și un buton s-o deschizi.';
 
   @override
-  String get kStoreReviewTourDriverGoOnlineTitle => 'Go online';
+  String get kStoreReviewTourDriverGoOnlineTitle => 'Intră online';
 
   @override
   String get kStoreReviewTourDriverGoOnlineBody =>
-      'This is driver mode. Turn on the switch to go online. The app first explains why it needs your location all the time, then asks. This demo driver never reaches real riders.';
+      'Acesta este modul șofer. Activează comutatorul ca să intri online. Aplicația explică mai întâi de ce are nevoie de locația ta tot timpul, apoi o cere. Acest șofer demo nu ajunge niciodată la pasageri reali.';
 
   @override
-  String get kStoreReviewTourDriverARequestArrivesTitle => 'A request arrives';
+  String get kStoreReviewTourDriverARequestArrivesTitle => 'Sosește o cerere';
 
   @override
   String get kStoreReviewTourDriverARequestArrivesBody =>
-      'While online, simulated ride requests come in with the pickup, drop-off, distance and fare. Accept one.';
+      'Cât ești online, sosesc cereri de cursă simulate cu locul de preluare, destinația, distanța și tariful. Acceptă una.';
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
-      'Offer your own fare';
+      'Oferă propriul tarif';
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareBody =>
-      'On a request, Offer a fare sends your own price. The demo passenger takes it (up to 30% more) or says no.';
+      'La o cerere, Oferă un tarif îți trimite propriul preț. Pasagerul demo îl acceptă (cu până la 30% mai mult) sau refuză.';
 
   @override
   String get kStoreReviewTourDriverNavigateToThePickupTitle =>
-      'Navigate to the pickup';
+      'Navighează la locul de preluare';
 
   @override
   String get kStoreReviewTourDriverNavigateToThePickupBody =>
-      'The trip screen drives you to the passenger (simulated) and opens your navigation app if you want.';
+      'Ecranul cursei te duce la pasager (simulat) și îți deschide aplicația de navigare dacă vrei.';
 
   @override
-  String get kStoreReviewTourDriverStartTheTripTitle => 'Start the trip';
+  String get kStoreReviewTourDriverStartTheTripTitle => 'Începe cursa';
 
   @override
   String get kStoreReviewTourDriverStartTheTripBody =>
-      'At the pickup, tap Start trip once the passenger is in.';
+      'La locul de preluare, apasă Începe cursa după ce pasagerul a urcat.';
 
   @override
-  String get kStoreReviewTourDriverCompleteTheTripTitle => 'Complete the trip';
+  String get kStoreReviewTourDriverCompleteTheTripTitle => 'Încheie cursa';
 
   @override
   String get kStoreReviewTourDriverCompleteTheTripBody =>
-      'At the drop-off, complete the trip and collect the fare.';
+      'La destinație, încheie cursa și încasează tariful.';
 
   @override
-  String get kStoreReviewTourDriverEarningsTitle => 'Earnings';
+  String get kStoreReviewTourDriverEarningsTitle => 'Câștiguri';
 
   @override
   String get kStoreReviewTourDriverEarningsBody =>
-      'Earnings shows what you made by day and week (empty for this demo account: demo fares go to the demo GET.credit in Wallet).';
+      'Câștiguri arată cât ai câștigat pe zi și pe săptămână (gol pentru acest cont demo: tarifele demo merg în GET.credit demo din Portofel).';
 
   @override
-  String get kStoreReviewTourDriverStatementsTitle => 'Statements';
+  String get kStoreReviewTourDriverStatementsTitle => 'Extrase';
 
   @override
   String get kStoreReviewTourDriverStatementsBody =>
-      'Monthly statements list every trip, fee and payout.';
+      'Extrasele lunare listează fiecare cursă, taxă și plată.';
 
   @override
   String get kStoreReviewTourDriverGETCreditTitle => 'GET.credit';
 
   @override
   String get kStoreReviewTourDriverGETCreditBody =>
-      'GET.credit is the driver\'s balance that commission and fees come from. Move demo GET.wallet money into it with Recharge; demo fares arrive here too.';
+      'GET.credit este soldul șoferului din care se iau comisionul și taxele. Mută bani demo din GET.wallet în el cu Reîncarcă; tarifele demo ajung tot aici.';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
-      'Documents and permits';
+      'Documente și permise';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
-      'A driver\'s licence, vehicle documents and permits, with their expiry dates, are kept here.';
+      'Permisul de conducere, documentele vehiculului și permisele șoferului, cu datele lor de expirare, sunt păstrate aici.';
 
   @override
   String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
 
   @override
   String get kStoreReviewTourDriverMyGiGBody =>
-      'myGiG lets a driver take a passenger who stops them on the street, priced by the app. Enter where they are going and send: the demo passenger accepts and the trip starts.';
+      'myGiG îi permite unui șofer să ia un pasager care îl oprește pe stradă, la prețul din aplicație. Introdu unde merge și trimite: pasagerul demo acceptă și cursa începe.';
 
   @override
-  String get kStoreReviewTourDriverScheduledJobsTitle => 'Scheduled jobs';
+  String get kStoreReviewTourDriverScheduledJobsTitle => 'Curse programate';
 
   @override
   String get kStoreReviewTourDriverScheduledJobsBody =>
-      'Bookings for later that a driver can take: accept a demo booking, or give it back.';
+      'Rezervări pentru mai târziu pe care le poate lua un șofer: acceptă o rezervare demo sau renunță la ea.';
 
   @override
-  String get kStoreReviewTourDriverPreferencesTitle => 'Preferences';
+  String get kStoreReviewTourDriverPreferencesTitle => 'Preferințe';
 
   @override
   String get kStoreReviewTourDriverPreferencesBody =>
-      'Choose the services you take, and your request preferences.';
+      'Alege serviciile pe care le preiei și preferințele pentru cereri.';
 
   @override
   String kStoreReviewStep(String step, String count) {
-    return 'Step $step of $count';
+    return 'Pasul $step din $count';
   }
 
   @override
-  String get kVehicleOnboardingStepPlate => 'Grant';
+  String get kVehicleOnboardingStepPlate => 'Certificat';
 
   @override
-  String get kVehicleOnboardingStepMakeModel => 'Make & model';
+  String get kVehicleOnboardingStepMakeModel => 'Marcă și model';
 
   @override
-  String get kVehicleOnboardingStepYearColor => 'Year & colour';
+  String get kVehicleOnboardingStepYearColor => 'An și culoare';
 
   @override
-  String get kVehicleOnboardingStepPhotos => 'Photos';
+  String get kVehicleOnboardingStepPhotos => 'Poze';
 
   @override
-  String get kVehicleOnboardingStepOwner => 'Owner';
+  String get kVehicleOnboardingStepOwner => 'Proprietar';
 
   @override
-  String get kVehicleOnboardingStepDocuments => 'Documents';
+  String get kVehicleOnboardingStepDocuments => 'Documente';
 
   @override
-  String get kVehicleOnboardingStepDone => 'Submitted';
+  String get kVehicleOnboardingStepDone => 'Trimis';
 
   @override
   String get kVehicleOnboardingYearColor =>
-      'Please enter both the year and the colour.';
+      'Introdu atât anul, cât și culoarea.';
 
   @override
   String kVehicleOnboardingYearDigits(String min, String max) {
-    return 'Enter the year as 4 digits, from $min to $max.';
+    return 'Introdu anul din 4 cifre, între $min și $max.';
   }
 
   @override
   String get kVehicleOnboardingOwnVehicle =>
-      'Please tell us whether this is your own vehicle.';
+      'Spune-ne dacă acesta este propriul tău vehicul.';
 
   @override
   String get kVehicleOnboardingOwnerFields =>
-      'Please enter the owner\'s name, phone and ID number.';
+      'Introdu numele, telefonul și numărul de identitate al proprietarului.';
 
   @override
-  String get kVehicleOnboardingBlocked => 'Blocked';
+  String get kVehicleOnboardingBlocked => 'Blocat';
 
   @override
   String get kVehicleOnboardingBlockedBody =>
-      'This vehicle has been blocked. Please contact support.';
+      'Acest vehicul a fost blocat. Contactează asistența.';
 
   @override
-  String get kVehicleOnboardingRejected => 'Rejected';
+  String get kVehicleOnboardingRejected => 'Respins';
 
   @override
   String get kVehicleOnboardingRejectedBody =>
-      'This vehicle was rejected. Check the documents below and upload any rejected ones again.';
+      'Acest vehicul a fost respins. Verifică documentele de mai jos și încarcă din nou pe cele respinse.';
 
   @override
-  String get kVehicleOnboardingApproved => 'Approved';
+  String get kVehicleOnboardingApproved => 'Aprobat';
 
   @override
   String get kVehicleOnboardingApprovedBody =>
-      'This vehicle is approved and ready to use.';
+      'Acest vehicul este aprobat și gata de folosit.';
 
   @override
-  String get kVehicleOnboardingPending => 'Pending review';
+  String get kVehicleOnboardingPending => 'În așteptarea verificării';
 
   @override
   String get kVehicleOnboardingPendingBody =>
-      'An admin is reviewing the vehicle details and documents.';
+      'Un administrator verifică detaliile și documentele vehiculului.';
 
   @override
-  String get kVehicleOnboardingServiceMissing => 'Choose the vehicle service.';
+  String get kVehicleOnboardingServiceMissing => 'Alege serviciul vehiculului.';
 
   @override
   String kVehicleOnboardingNeededFor(String services) {
-    return 'Needed for $services: you can add it later';
+    return 'Necesar pentru $services: îl poți adăuga mai târziu';
   }
 
   @override
   String kVehicleOnboardingAnd(String first, String second) {
-    return '$first and $second';
+    return '$first și $second';
   }
 
   @override
-  String get kAppPermissionsNotificationsTitle => 'Notifications';
+  String get kAppPermissionsNotificationsTitle => 'Notificări';
 
   @override
   String get kAppPermissionsNotificationsWhy =>
-      'Ride requests, calls and trip updates while GET.ride is closed.';
+      'Cereri de cursă, apeluri și noutăți despre cursă când GET.ride este închis.';
 
   @override
-  String get kAppPermissionsLocationTitle => 'Location';
+  String get kAppPermissionsLocationTitle => 'Locație';
 
   @override
   String get kAppPermissionsLocationWhy =>
-      'Finding pickups, and sharing where you are while online or on a trip.';
+      'Găsirea locurilor de preluare și partajarea locației când ești online sau într-o cursă.';
 
   @override
-  String get kAppPermissionsMicrophoneTitle => 'Microphone';
+  String get kAppPermissionsMicrophoneTitle => 'Microfon';
 
   @override
   String get kAppPermissionsMicrophoneWhy =>
-      'Calls with your driver, passenger or support, voice notes, and trip audio recording if you turn it on.';
+      'Apeluri cu șoferul, pasagerul sau asistența, mesaje vocale și înregistrarea audio a călătoriei, dacă o activezi.';
 
   @override
-  String get kAppPermissionsCameraTitle => 'Camera';
+  String get kAppPermissionsCameraTitle => 'Cameră';
 
   @override
   String get kAppPermissionsCameraWhy =>
-      'Scanning QR codes and photographing your documents.';
+      'Scanarea codurilor QR și fotografierea documentelor tale.';
 
   @override
   String get kAppPermissionsBluetoothTitle => 'Bluetooth';
 
   @override
   String get kAppPermissionsBluetoothWhy =>
-      'OBD-II readers and receipt printers for Meter Digital.';
+      'Cititoare OBD-II și imprimante de chitanțe pentru Meter Digital.';
 
   @override
-  String get kAppPermissionsFullScreenCallsTitle => 'Full-screen calls';
+  String get kAppPermissionsFullScreenCallsTitle => 'Apeluri pe tot ecranul';
 
   @override
   String get kAppPermissionsFullScreenCallsWhy =>
-      'Ringing calls over the lock screen.';
+      'Afișarea apelurilor primite peste ecranul de blocare.';
 
   @override
-  String get kAppPermissionsStateAlways => 'Always';
+  String get kAppPermissionsStateAlways => 'Întotdeauna';
 
   @override
-  String get kAppPermissionsStateAllowed => 'Allowed';
+  String get kAppPermissionsStateAllowed => 'Permis';
 
   @override
-  String get kAppPermissionsStateWhileUsing => 'While using the app';
+  String get kAppPermissionsStateWhileUsing => 'Când folosești aplicația';
 
   @override
-  String get kAppPermissionsStateOff => 'Off';
+  String get kAppPermissionsStateOff => 'Dezactivat';
 
   @override
-  String get kAppPermissionsStateNotAsked => 'Not asked yet';
+  String get kAppPermissionsStateNotAsked => 'Încă nesolicitat';
 
   @override
-  String get kAppPermissionsStateUnknown => 'Unknown';
+  String get kAppPermissionsStateUnknown => 'Necunoscut';
 
   @override
   String get kAppPermissionsBackgroundDisclosure =>
-      'GET.ride collects location data to enable trip tracking, safety and ride requests, even when the app is closed or not in use.\n\nWhen it is collected in the background:\n• During a trip, for passengers and drivers: so your driver or passenger, and our safety team, can see where the car is, and SOS can share your exact position.\n• While you are online as a driver: to send you ride requests near you, match you with the closest passenger, and record the trip route and distance for the fare, the receipt and your statements.\n• While Meter Digital is running (taxi drivers): to measure the trip for the meter fare.\n• Drivers who choose \"Allow all the time\" (Always on iPhone): approximate location about every 15 minutes, or when you move about 200 m, even when the app is closed, so our safety and support team can see where you last were if you need help.\n• Passengers: only during your own trip, from pickup to drop-off. Where GET.ride offers it, you can also turn on \"Share my last location with GET.ride safety when the app is closed\" in Settings: then the same check-ins run for you too, until you turn it off. Off unless you turn it on.\n\nWho can see it: your driver or passenger, only during your trip, and the GET.ride safety and support team (on its live map). It is never sold.\n\nYour choice: you can change it any time in your phone settings. With \"While using the app\", the 15-minute check-ins never run, and location is collected only while GET.ride is open or shows that you are online, on a trip or running the meter. Drivers may need \"Always\" to go online on some phones.';
+      'GET.ride colectează date de localizare pentru urmărirea călătoriilor, siguranță și cererile de cursă, chiar și când aplicația este închisă sau nu este folosită.\n\nCând sunt colectate în fundal:\n• În timpul unei călătorii, pentru pasageri și șoferi: ca șoferul sau pasagerul tău și echipa noastră de siguranță să vadă unde este mașina, iar SOS să poată trimite poziția ta exactă.\n• Cât timp ești online ca șofer: ca să-ți trimitem cereri de cursă din apropiere, să te potrivim cu cel mai apropiat pasager și să înregistrăm traseul și distanța călătoriei pentru tarif, chitanță și extrasele tale.\n• Cât timp Meter Digital funcționează (șoferi de taxi): pentru a măsura călătoria pentru tariful aparatului de taxat.\n• Șoferii care aleg „Permite oricând” („Întotdeauna” pe iPhone): locația aproximativă cam la fiecare 15 minute sau când te deplasezi cu aproximativ 200 m, chiar și când aplicația este închisă, ca echipa noastră de siguranță și asistență să vadă unde ai fost ultima dată dacă ai nevoie de ajutor.\n• Pasageri: doar în timpul propriei călătorii, de la preluare până la destinație. Acolo unde GET.ride oferă această opțiune, poți activa și „Trimite ultima mea locație echipei de siguranță GET.ride când aplicația este închisă” în Setări: atunci aceleași verificări se fac și pentru tine, până o dezactivezi. Dezactivat dacă nu o activezi.\n\nCine o poate vedea: șoferul sau pasagerul tău, doar în timpul călătoriei, și echipa de siguranță și asistență GET.ride (pe harta live). Nu este vândută niciodată.\n\nAlegerea ta: o poți schimba oricând din setările telefonului. Cu „Când folosești aplicația”, verificările la 15 minute nu se fac niciodată, iar locația este colectată doar cât GET.ride este deschisă sau arată că ești online, într-o călătorie sau cu aparatul de taxat pornit. Pe unele telefoane, șoferii pot avea nevoie de „Întotdeauna” pentru a intra online.';
 
   @override
-  String get kAppPermissionsBlockServiceOffTitle => 'Turn on Location';
+  String get kAppPermissionsBlockServiceOffTitle => 'Activează locația';
 
   @override
   String get kAppPermissionsBlockServiceOffMessage =>
-      'Location is switched off on this phone.';
+      'Locația este dezactivată pe acest telefon.';
 
   @override
-  String get kAppPermissionsBlockLocationNotAskedTitle => 'Allow location';
+  String get kAppPermissionsBlockLocationNotAskedTitle => 'Permite locația';
 
   @override
   String get kAppPermissionsBlockLocationNotAskedMessage =>
-      'GET.ride needs your location to find your pickup and the drivers near you.';
+      'GET.ride are nevoie de locația ta pentru a găsi punctul de preluare și șoferii din apropiere.';
 
   @override
   String get kAppPermissionsBlockLocationOffTitle =>
-      'Allow location in Settings';
+      'Permite locația în Setări';
 
   @override
   String get kAppPermissionsBlockLocationOffMessage =>
-      'Location is off for GET.ride. Turn it on in Settings.';
+      'Locația este dezactivată pentru GET.ride. Activeaz-o în Setări.';
 
   @override
-  String get kAppPermissionsBlockAllTheTimeTitle => 'Location all the time';
+  String get kAppPermissionsBlockAllTheTimeTitle => 'Locația oricând';
 
   @override
-  String get kAppPermissionsBlockNotPreciseTitle => 'Precise location';
+  String get kAppPermissionsBlockNotPreciseTitle => 'Locație precisă';
 
   @override
   String get kAppPermissionsBlockNotPreciseMessage =>
-      'GET.ride is only allowed your approximate location, which can be a few kilometres from where you are. That is too rough to find your pickup, show the cars near you or follow a trip. Allow your precise location.';
+      'GET.ride are acces doar la locația ta aproximativă, care poate fi la câțiva kilometri de unde ești. Este prea imprecisă pentru a găsi punctul de preluare, a arăta mașinile din apropiere sau a urmări o călătorie. Permite locația precisă.';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitle =>
-      'Allow notifications';
+      'Permite notificările';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedMessage =>
-      'So you hear ride requests, calls and trip updates when GET.ride is not on screen.';
+      'Ca să auzi cererile de cursă, apelurile și noutățile călătoriei când GET.ride nu este pe ecran.';
 
   @override
   String get kAppPermissionsBlockNotificationsOffTitle =>
-      'Turn on notifications';
+      'Activează notificările';
 
   @override
   String get kAppPermissionsBlockNotificationsOffMessage =>
-      'Notifications are off for GET.ride, so you wouldn\'t hear ride requests, calls or trip updates. Turn them on in Settings.';
+      'Notificările sunt dezactivate pentru GET.ride, așa că nu ai auzi cererile de cursă, apelurile sau noutățile călătoriei. Activează-le în Setări.';
 
   @override
   String get kAppPermissionsPathIosAlways =>
-      'Settings > GET.ride > Location > Always';
+      'Configurări > GET.ride > Localizare > Întotdeauna';
 
   @override
   String get kAppPermissionsPathAndroidAllTheTime =>
-      'Settings > Apps > GET.ride > Permissions > Location > Allow all the time';
+      'Setări > Aplicații > GET.ride > Permisiuni > Locație > Permite oricând';
 
   @override
   String get kAppPermissionsPathIosPrecise =>
-      'Settings > GET.ride > Location > Precise Location';
+      'Configurări > GET.ride > Localizare > Localizare precisă';
 
   @override
   String get kAppPermissionsPathAndroidPrecise =>
-      'Settings > Apps > GET.ride > Permissions > Location > Use precise location';
+      'Setări > Aplicații > GET.ride > Permisiuni > Locație > Folosește locația exactă';
 
   @override
   String get kAppPermissionsPathIosNotifications =>
-      'Settings > GET.ride > Notifications > Allow';
+      'Configurări > GET.ride > Notificări > Permite notificările';
 
   @override
-  String get kCoinTradeEnterAmount => 'Enter an amount greater than 0.';
+  String get kCoinTradeEnterAmount => 'Introdu o sumă mai mare de 0.';
 
   @override
-  String get kCoinTradeRateUnavailable => 'Coin rate unavailable. Try again.';
+  String get kCoinTradeRateUnavailable =>
+      'Cursul monedei nu este disponibil. Încearcă din nou.';
 
   @override
-  String get kCoinTradeTooSmall => 'Amount is too small to trade.';
+  String get kCoinTradeTooSmall => 'Suma este prea mică pentru tranzacționare.';
 
   @override
   String get kCoinTradeSupplyCapReached =>
-      'Supply cap reached — no more GC can be minted.';
+      'Plafonul de emisie a fost atins — nu se mai pot crea GC.';
 
   @override
   String kCoinTradeOnlyLeft(String coins) {
-    return 'Only $coins left before the supply cap.';
+    return 'Au mai rămas doar $coins până la plafonul de emisie.';
   }
 
   @override
-  String get kCoinTradeNotEnoughWallet => 'Not enough balance in GET.wallet.';
+  String get kCoinTradeNotEnoughWallet => 'Sold insuficient în GET.wallet.';
 
   @override
-  String get kCoinTradeNotEnoughCoin => 'Not enough GET.coin to sell.';
+  String get kCoinTradeNotEnoughCoin => 'Nu ai destui GET.coin de vândut.';
 
   @override
-  String get kCoinTradeSignInAgain => 'Sign in again to trade GET.coin.';
+  String get kCoinTradeSignInAgain =>
+      'Conectează-te din nou pentru a tranzacționa GET.coin.';
 
   @override
   String get kCoinTradeNotSetUp =>
-      'Coin trading is not set up on this server yet.';
+      'Tranzacționarea monedelor nu este încă configurată pe acest server.';
 
   @override
-  String get kCoinTradeFailed => 'Trade failed. Please try again.';
+  String get kCoinTradeFailed => 'Tranzacția a eșuat. Încearcă din nou.';
 
   @override
   String get kEkycStartOff =>
-      'Identity checks are not available right now. Please try again later.';
+      'Verificările de identitate nu sunt disponibile acum. Încearcă din nou mai târziu.';
 
   @override
-  String get kEkycSignInAgain => 'Please sign in again.';
+  String get kEkycSignInAgain => 'Conectează-te din nou.';
 
   @override
   String get kEkycStartFailed =>
-      'We couldn\'t start the identity check. Check your connection and try again.';
+      'Nu am putut porni verificarea identității. Verifică conexiunea și încearcă din nou.';
 
   @override
-  String get kEkycVerified => 'Identity verified.';
+  String get kEkycVerified => 'Identitate verificată.';
 
   @override
   String get kEkycBeingReviewed =>
-      'Thanks. Your ID is being reviewed; we will let you know shortly.';
+      'Mulțumim. Actul tău de identitate este în verificare; te anunțăm în curând.';
 
   @override
   String get kEkycTimedOut =>
-      'The identity check timed out. Please start again.';
+      'Verificarea identității a expirat. Începe din nou.';
 
   @override
   String get kEkycNotFinished =>
-      'The identity check didn\'t finish. Please try again.';
+      'Verificarea identității nu s-a încheiat. Încearcă din nou.';
 
   @override
-  String get kRideCancelDriverTooLong => 'Driver taking too long';
+  String get kRideCancelDriverTooLong => 'Șoferul întârzie prea mult';
 
   @override
-  String get kRideCancelDriverNotMoving => 'Driver isn\'t moving';
+  String get kRideCancelDriverNotMoving => 'Șoferul nu se mișcă';
 
   @override
-  String get kRideCancelWrongCar => 'Car doesn\'t match';
+  String get kRideCancelWrongCar => 'Mașina nu corespunde';
 
   @override
-  String get kRideCancelChangedPlans => 'Changed my plans';
+  String get kRideCancelChangedPlans => 'Mi-am schimbat planurile';
 
   @override
-  String get kRideCancelBookedByMistake => 'Booked by mistake';
+  String get kRideCancelBookedByMistake => 'Rezervat din greșeală';
 
   @override
-  String get kRideCancelDriverAskedCancel => 'Driver asked me to cancel';
+  String get kRideCancelDriverAskedCancel => 'Șoferul mi-a cerut să anulez';
 
   @override
-  String get kRideCancelOther => 'Other';
+  String get kRideCancelOther => 'Altul';
 
   @override
-  String get kRideCancelDriversTooFar => 'Drivers are too far away';
+  String get kRideCancelDriversTooFar => 'Șoferii sunt prea departe';
 
   @override
-  String get kRideCancelHighFares => 'High fares';
+  String get kRideCancelHighFares => 'Tarife prea mari';
 
   @override
-  String get kRideCancelAccidentalRequest => 'Accidental request';
+  String get kRideCancelAccidentalRequest => 'Cerere din greșeală';
 
   @override
-  String get kRideCancelWrongPoints => 'Wrong pickup or destination point';
+  String get kRideCancelWrongPoints =>
+      'Punct de preluare sau destinație greșită';
 
   @override
-  String get kRideCancelNoOffers => 'No offers from drivers';
+  String get kRideCancelNoOffers => 'Nicio ofertă de la șoferi';
 
   @override
-  String get kRideCancelBetterAlternative => 'Better alternative found';
+  String get kRideCancelBetterAlternative => 'Am găsit o alternativă mai bună';
 
   @override
-  String get kRideCancelPassengerNoShow => 'Passenger no-show';
+  String get kRideCancelPassengerNoShow => 'Pasagerul nu s-a prezentat';
 
   @override
-  String get kRideCancelWrongAddress => 'Wrong pickup address';
+  String get kRideCancelWrongAddress => 'Adresă de preluare greșită';
 
   @override
-  String get kRideCancelPassengerCancelled => 'Passenger asked to cancel';
+  String get kRideCancelPassengerCancelled => 'Pasagerul a cerut anularea';
 
   @override
-  String get kRideCancelTrafficTooFar => 'Too far / heavy traffic';
+  String get kRideCancelTrafficTooFar => 'Prea departe / trafic intens';
 
   @override
-  String get kRideCancelVehicleIssue => 'Vehicle issue';
+  String get kRideCancelVehicleIssue => 'Problemă cu vehiculul';
 
   @override
-  String get kRideCancelDriverCancelled => 'Your driver cancelled this ride.';
+  String get kRideCancelDriverCancelled =>
+      'Șoferul tău a anulat această cursă.';
 
   @override
   String kRideCancelDriverCancelledWhy(String reason) {
-    return 'Your driver cancelled this ride: $reason';
+    return 'Șoferul tău a anulat această cursă: $reason';
   }
 
   @override
-  String get kRideCancelByYou => 'Cancelled by you';
+  String get kRideCancelByYou => 'Anulată de tine';
 
   @override
-  String get kRideCancelByPassenger => 'Cancelled by passenger';
+  String get kRideCancelByPassenger => 'Anulată de pasager';
 
   @override
-  String get kRideCancelByDriver => 'Cancelled by driver';
+  String get kRideCancelByDriver => 'Anulată de șofer';
 
   @override
-  String get kRideCancelCancelled => 'Cancelled';
+  String get kRideCancelCancelled => 'Anulată';
 
   @override
-  String get kRegionServiceSwitchesThisService => 'This service';
+  String get kRegionServiceSwitchesThisService => 'Acest serviciu';
 
   @override
   String kRegionServiceSwitchesNotOfferedTitle(String service) {
-    return '$service isn\'t offered here';
+    return '$service nu este oferit aici';
   }
 
   @override
   String kRegionServiceSwitchesNotOfferedMessage(String service) {
-    return '$service isn\'t offered for pickups here. Choose another service for this trip.';
+    return '$service nu este oferit pentru preluări aici. Alege alt serviciu pentru această călătorie.';
   }
 
   @override
-  String get kSupportCallSupport => 'Support';
+  String get kSupportCallSupport => 'Asistență';
 
   @override
-  String get kSupportCallCalling => 'Calling…';
+  String get kSupportCallCalling => 'Se apelează…';
 
   @override
-  String get kSupportCallIncoming => 'Incoming call';
+  String get kSupportCallIncoming => 'Apel primit';
 
   @override
-  String get kSupportCallConnecting => 'Connecting…';
+  String get kSupportCallConnecting => 'Se conectează…';
 
   @override
-  String get kSupportCallDeclined => 'Call declined';
+  String get kSupportCallDeclined => 'Apel respins';
 
   @override
-  String get kSupportCallEnded => 'Call ended';
+  String get kSupportCallEnded => 'Apel încheiat';
 
   @override
-  String get kSupportCallNoAnswer => 'No answer';
+  String get kSupportCallNoAnswer => 'Niciun răspuns';
 
   @override
-  String get kSupportCallMissed => 'Missed call';
+  String get kSupportCallMissed => 'Apel pierdut';
 
   @override
-  String get kSupportCallCancelled => 'Call cancelled';
+  String get kSupportCallCancelled => 'Apel anulat';
 
   @override
-  String get kWalletHistoryCatRide => 'Ride';
+  String get kWalletHistoryCatRide => 'Cursă';
 
   @override
-  String get kWalletHistoryCatReward => 'Reward';
+  String get kWalletHistoryCatReward => 'Recompensă';
 
   @override
-  String get kWalletHistoryCatReferral => 'Referral';
+  String get kWalletHistoryCatReferral => 'Recomandare';
 
   @override
   String get kWalletHistoryCatTransfer => 'Transfer';
 
   @override
-  String get kWalletHistoryCatReload => 'Reload';
+  String get kWalletHistoryCatReload => 'Reîncărcare';
 
   @override
-  String get kWalletHistoryCatRefund => 'Refund';
+  String get kWalletHistoryCatRefund => 'Rambursare';
 
   @override
-  String get kWalletHistoryCatOther => 'Other';
+  String get kWalletHistoryCatOther => 'Altele';
 
   @override
-  String get kWalletHistoryTopup => 'Wallet Reload';
+  String get kWalletHistoryTopup => 'Reîncărcare portofel';
 
   @override
-  String get kWalletHistoryRechargeIn => 'Recharge received';
+  String get kWalletHistoryRechargeIn => 'Reîncărcare primită';
 
   @override
-  String get kWalletHistoryRechargeOut => 'Recharge to GET.credit';
+  String get kWalletHistoryRechargeOut => 'Reîncărcare în GET.credit';
 
   @override
-  String get kWalletHistoryPayment => 'Payment';
+  String get kWalletHistoryPayment => 'Plată';
 
   @override
-  String get kWalletHistoryCommission => 'Commission';
+  String get kWalletHistoryCommission => 'Comision';
 
   @override
-  String get kWalletHistoryRefund => 'Refund';
+  String get kWalletHistoryRefund => 'Rambursare';
 
   @override
-  String get kWalletHistoryReward => 'Ride Reward';
+  String get kWalletHistoryReward => 'Recompensă pentru cursă';
 
   @override
-  String get kWalletHistoryRedeem => 'Paid with GET.coin';
+  String get kWalletHistoryRedeem => 'Plătit cu GET.coin';
 
   @override
-  String get kWalletHistoryTransferOut => 'Transfer Sent';
+  String get kWalletHistoryTransferOut => 'Transfer trimis';
 
   @override
-  String get kWalletHistoryTransferIn => 'Transfer Received';
+  String get kWalletHistoryTransferIn => 'Transfer primit';
 
   @override
-  String get kWalletHistoryReferral => 'Referral Bonus';
+  String get kWalletHistoryReferral => 'Bonus de recomandare';
 
   @override
-  String get kWalletHistoryAdjustment => 'Adjustment';
+  String get kWalletHistoryAdjustment => 'Ajustare';
 
   @override
-  String get kWalletHistoryMethodWallet => 'Wallet Balance';
+  String get kWalletHistoryMethodWallet => 'Sold portofel';
 
   @override
-  String get kWalletHistoryMethodQr => 'QR payment';
+  String get kWalletHistoryMethodQr => 'Plată QR';
 
   @override
-  String get kWalletHistoryMethodCoinTrade => 'GET.coin trade';
+  String get kWalletHistoryMethodCoinTrade => 'Tranzacție GET.coin';
 
   @override
-  String get kWalletHistoryMethodRideFare => 'Ride fare';
+  String get kWalletHistoryMethodRideFare => 'Tariful cursei';
 
   @override
-  String get kWalletHistoryThisMonth => 'This Month';
+  String get kWalletHistoryThisMonth => 'Luna aceasta';
 
   @override
-  String get kWalletHistoryLastMonth => 'Last Month';
+  String get kWalletHistoryLastMonth => 'Luna trecută';
 
   @override
   String get kDeliveryAddonsCoverNotOffered =>
-      'Parcel cover isn\'t offered here.';
+      'Asigurarea coletului nu este oferită aici.';
 
   @override
   String get kDeliveryAddonsCoverEnterValue =>
-      'Enter the value of your items to cover them.';
+      'Introdu valoarea obiectelor tale pentru a le asigura.';
 
   @override
   String kDeliveryAddonsCoverMax(String amount) {
-    return 'Parcel cover goes up to $amount here.';
+    return 'Asigurarea coletului este de până la $amount aici.';
   }
 
   @override
   String get kDeliveryAddonsRoundTripNotOffered =>
-      'Round trip isn\'t offered here.';
+      'Dus-întors nu este oferit aici.';
 
   @override
-  String get kDeliveryAddonsStairsFreightOnly => 'Stairs are for Freight only.';
+  String get kDeliveryAddonsStairsFreightOnly =>
+      'Scările sunt doar pentru Transport marfă.';
 
   @override
-  String get kDeliveryAddonsStairsNotOffered => 'Stairs aren\'t offered here.';
+  String get kDeliveryAddonsStairsNotOffered => 'Scările nu sunt oferite aici.';
 
   @override
   String kDeliveryAddonsStairsMaxFloors(String floors) {
-    return 'At most $floors floors without a lift at each end here.';
+    return 'Cel mult $floors etaje fără lift la fiecare capăt aici.';
   }
 
   @override
   String kDeliveryAddonsStairsNeedHelper(String floors) {
-    return 'From $floors floors without a lift, add a helper.';
+    return 'De la $floors etaje fără lift, adaugă un ajutor.';
   }
 
   @override
   String get kDeliveryAddonsColdFreightOnly =>
-      'The cold truck is for Freight only.';
+      'Camionul frigorific este doar pentru Transport marfă.';
 
   @override
   String get kDeliveryAddonsColdNotOffered =>
-      'The cold truck isn\'t offered here.';
+      'Camionul frigorific nu este oferit aici.';
 
   @override
   String get kDeliveryAddonsColdLevelNotOffered =>
-      'That temperature isn\'t offered here.';
+      'Această temperatură nu este oferită aici.';
 
   @override
   String get kDeliveryAddonsColdNeedsVehicle =>
-      'Choose a refrigerated vehicle for the cold truck.';
+      'Alege un vehicul frigorific pentru camionul frigorific.';
 
   @override
   String get kDeliveryAddonsCodCourierOnly =>
-      'Cash on delivery for the item is for Courier only.';
+      'Plata la livrare pentru obiect este doar pentru Curier.';
 
   @override
   String get kDeliveryAddonsCodNotOffered =>
-      'Cash on delivery isn\'t offered here.';
+      'Plata la livrare nu este oferită aici.';
 
   @override
   String get kDeliveryAddonsCodEnterCash =>
-      'Enter the cash the courier collects for the item.';
+      'Introdu suma în numerar pe care curierul o încasează pentru obiect.';
 
   @override
   String kDeliveryAddonsCodMax(String amount) {
-    return 'Cash on delivery goes up to $amount a parcel here.';
+    return 'Plata la livrare este de până la $amount pe colet aici.';
   }
 
   @override
   String kDeliveryAddonsCoverNote(String pct, String min, String max) {
-    return '$pct% of the declared value, min $min, up to $max';
+    return '$pct% din valoarea declarată, min. $min, până la $max';
   }
 
   @override
   String kDeliveryAddonsCodNote(String pct, String min) {
-    return 'The recipient pays the driver; it reaches your GET.wallet less $pct% (min $min)';
+    return 'Destinatarul plătește șoferul; suma ajunge în GET.wallet minus $pct% (min. $min)';
   }
 
   @override
   String kDeliveryAddonsRoundTripOff(String pct) {
-    return '$pct% off the way there';
+    return 'cu $pct% mai puțin decât dusul';
   }
 
   @override
-  String get kDeliveryAddonsRoundTripFullFare => 'at the fare of the way there';
+  String get kDeliveryAddonsRoundTripFullFare => 'la tariful dusului';
 
   @override
   String kDeliveryAddonsRoundTripNote(String price) {
-    return 'Back to the pickup after the drop-off, $price. For example, return the empty crates or the signed papers';
+    return 'Întoarcere la punctul de preluare după predare, $price. De exemplu, returnarea lăzilor goale sau a actelor semnate';
   }
 
   @override
   String kDeliveryAddonsReturnWait(String minutes) {
-    return 'Wait at drop-off, first $minutes min free';
+    return 'Așteptare la predare, primele $minutes min gratuite';
   }
 
   @override
   String kDeliveryAddonsReturnWaitRule(String amount, String minutes) {
-    return 'then $amount a minute, up to $minutes min';
+    return 'apoi $amount pe minut, până la $minutes min';
   }
 
   @override
-  String get kDeliveryAddonsReturnWaitFree => 'no charge after';
+  String get kDeliveryAddonsReturnWaitFree => 'fără cost după';
 
   @override
   String kDeliveryAddonsReturnLegOff(String pct) {
-    return 'Return leg ($pct% off)';
+    return 'Drumul de întoarcere ($pct% reducere)';
   }
 
   @override
-  String get kDeliveryAddonsReturnLeg => 'Return leg';
+  String get kDeliveryAddonsReturnLeg => 'Drumul de întoarcere';
 
   @override
   String kDeliveryAddonsCodPays(String amount) {
-    return 'COD: recipient pays $amount';
+    return 'Plată la livrare: destinatarul plătește $amount';
   }
 
   @override
   String kDeliveryAddonsCodToYou(String amount) {
-    return 'to you, less $amount';
+    return 'pentru tine, minus $amount';
   }
 
   @override
-  String get kDeliveryAddonsClaimEnterAmount => 'Enter the amount to claim.';
+  String get kDeliveryAddonsClaimEnterAmount => 'Introdu suma solicitată.';
 
   @override
   String kDeliveryAddonsClaimUpTo(String amount) {
-    return 'Claim up to the declared value, $amount.';
+    return 'Poți solicita până la valoarea declarată, $amount.';
   }
 
   @override
-  String get kDeliveryAddonsClaimSayWhat => 'Say what happened.';
+  String get kDeliveryAddonsClaimSayWhat => 'Spune ce s-a întâmplat.';
 
   @override
-  String get kDeliveryAddonsClaimApproved => 'Approved';
+  String get kDeliveryAddonsClaimApproved => 'Aprobată';
 
   @override
-  String get kDeliveryAddonsClaimRejected => 'Not approved';
+  String get kDeliveryAddonsClaimRejected => 'Neaprobată';
 
   @override
-  String get kDeliveryAddonsClaimWaiting => 'Waiting for a decision';
+  String get kDeliveryAddonsClaimWaiting => 'Se așteaptă decizia';
 
   @override
-  String get kTripCardActionCall => 'Call';
+  String get kTripCardActionCall => 'Sună';
 
   @override
   String get kTripCardActionChat => 'Chat';
 
   @override
-  String get kTripCardActionShare => 'Share trip';
+  String get kTripCardActionShare => 'Trimite călătoria';
 
   @override
   String get kTripCardActionSos => 'SOS';
 
   @override
-  String get kTripCardActionCancel => 'Cancel';
+  String get kTripCardActionCancel => 'Anulează';
 
   @override
-  String get kTripCardActionRate => 'Rate';
+  String get kTripCardActionRate => 'Evaluează';
 
   @override
-  String get kTripCardParcel => 'Parcel';
+  String get kTripCardParcel => 'Colet';
 
   @override
-  String get kTripCardParcelSmall => 'Small parcel';
+  String get kTripCardParcelSmall => 'Colet mic';
 
   @override
-  String get kTripCardParcelMedium => 'Medium parcel';
+  String get kTripCardParcelMedium => 'Colet mediu';
 
   @override
-  String get kTripCardParcelLarge => 'Large parcel';
+  String get kTripCardParcelLarge => 'Colet mare';
 
   @override
   String kTripCardMinutes(String minutes) {
@@ -26549,265 +26591,265 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kTripCardKmLeft(String distance) {
-    return '$distance left';
+    return 'Mai sunt $distance';
   }
 
   @override
-  String get kTripCardYourDriver => 'Your driver';
+  String get kTripCardYourDriver => 'Șoferul tău';
 
   @override
-  String get kTripCardPassenger => 'Passenger';
+  String get kTripCardPassenger => 'Pasager';
 
   @override
   String kTripCardRoute(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup – $drop';
   }
 
   @override
-  String get kTripCardOnTheWay => 'On the way';
+  String get kTripCardOnTheWay => 'Pe drum';
 
   @override
   String kTripCardDrvPickUp(String rider) {
-    return 'Pick up $rider';
+    return 'Preia-l pe $rider';
   }
 
   @override
   String kTripCardDrvPickUpIn(String rider, String minutes) {
-    return 'Pick up $rider in $minutes min';
+    return 'Preia-l pe $rider în $minutes min';
   }
 
   @override
-  String get kTripCardDrvCollectParcel => 'Collect the parcel';
+  String get kTripCardDrvCollectParcel => 'Ridică coletul';
 
   @override
   String kTripCardDrvCollectParcelIn(String minutes) {
-    return 'Collect the parcel in $minutes min';
+    return 'Ridică coletul în $minutes min';
   }
 
   @override
-  String get kTripCardDrvGoToLoading => 'Go to the loading point';
+  String get kTripCardDrvGoToLoading => 'Mergi la punctul de încărcare';
 
   @override
   String kTripCardDrvLoadingIn(String minutes) {
-    return 'Loading point in $minutes min';
+    return 'Punctul de încărcare în $minutes min';
   }
 
   @override
-  String get kTripCardWaiting => 'Waiting';
+  String get kTripCardWaiting => 'Așteptare';
 
   @override
   String kTripCardDrvWaitingFor(String rider) {
-    return 'Waiting for $rider';
+    return 'Îl aștepți pe $rider';
   }
 
   @override
   String kTripCardDrvCollectFrom(String rider) {
-    return 'Collect the parcel from $rider';
+    return 'Ridică coletul de la $rider';
   }
 
   @override
-  String get kTripCardDrvLoadingCargo => 'Loading the cargo';
+  String get kTripCardDrvLoadingCargo => 'Se încarcă marfa';
 
   @override
   String kTripCardDrvAt(String place) {
-    return 'At $place';
+    return 'La $place';
   }
 
   @override
-  String get kTripCardOnTrip => 'On trip';
+  String get kTripCardOnTrip => 'În cursă';
 
   @override
-  String get kTripCardDrvToDropOff => 'On the way to the drop-off';
+  String get kTripCardDrvToDropOff => 'Pe drum spre destinație';
 
   @override
-  String get kTripCardDrvToDeliver => 'On the way to deliver';
+  String get kTripCardDrvToDeliver => 'Pe drum spre livrare';
 
   @override
   String kTripCardDrvDropOffAt(String time) {
-    return 'Drop-off at $time';
+    return 'Sosire la $time';
   }
 
   @override
   String kTripCardDrvDeliveryAt(String time) {
-    return 'Delivery at $time';
+    return 'Livrare la $time';
   }
 
   @override
-  String get kTripCardDone => 'Done';
+  String get kTripCardDone => 'Gata';
 
   @override
-  String get kTripCardDrvTripComplete => 'Trip complete';
+  String get kTripCardDrvTripComplete => 'Călătorie încheiată';
 
   @override
-  String get kTripCardParcelDelivered => 'Parcel delivered';
+  String get kTripCardParcelDelivered => 'Colet livrat';
 
   @override
-  String get kTripCardCargoDelivered => 'Cargo delivered';
+  String get kTripCardCargoDelivered => 'Marfă livrată';
 
   @override
-  String get kTripCardFinding => 'Finding';
+  String get kTripCardFinding => 'Căutare';
 
   @override
-  String get kTripCardLookingDriver => 'Looking for a driver';
+  String get kTripCardLookingDriver => 'Căutăm un șofer';
 
   @override
-  String get kTripCardLookingCourier => 'Looking for a courier';
+  String get kTripCardLookingCourier => 'Căutăm un curier';
 
   @override
-  String get kTripCardLookingVan => 'Looking for a van or lorry';
+  String get kTripCardLookingVan => 'Căutăm o dubă sau un camion';
 
   @override
-  String get kTripCardFreight => 'Freight';
+  String get kTripCardFreight => 'Transport marfă';
 
   @override
-  String get kTripCardRide => 'Ride';
+  String get kTripCardRide => 'Cursă';
 
   @override
-  String get kTripCardOffersHere => 'Offers will show here';
+  String get kTripCardOffersHere => 'Ofertele vor apărea aici';
 
   @override
   String kTripCardDriverOnTheWay(String driver) {
-    return '$driver is on the way';
+    return '$driver este pe drum';
   }
 
   @override
   String kTripCardDriverMinAway(String driver, String minutes) {
-    return '$driver is $minutes min away';
+    return '$driver este la $minutes min';
   }
 
   @override
   String kTripCardDriverComingParcel(String driver) {
-    return '$driver is coming for the parcel';
+    return '$driver vine după colet';
   }
 
   @override
   String kTripCardDriverPicksUpIn(String driver, String minutes) {
-    return '$driver picks up in $minutes min';
+    return '$driver ajunge în $minutes min';
   }
 
   @override
   String kTripCardDriverComingLoad(String driver) {
-    return '$driver is coming to load';
+    return '$driver vine să încarce';
   }
 
   @override
   String kTripCardDriverLoadsIn(String driver, String minutes) {
-    return '$driver loads in $minutes min';
+    return '$driver încarcă în $minutes min';
   }
 
   @override
-  String get kTripCardArrived => 'Arrived';
+  String get kTripCardArrived => 'A sosit';
 
   @override
-  String get kTripCardHere => 'Here';
+  String get kTripCardHere => 'Aici';
 
   @override
   String kTripCardDriverArrived(String driver) {
-    return '$driver has arrived';
+    return '$driver a sosit';
   }
 
   @override
-  String get kTripCardArrivedEmphasis => 'arrived';
+  String get kTripCardArrivedEmphasis => 'a sosit';
 
   @override
   String kTripCardMeetAt(String place) {
-    return 'Meet at $place';
+    return 'Întâlnire la $place';
   }
 
   @override
   String kTripCardDriverAtPickup(String driver) {
-    return '$driver is at the pickup';
+    return '$driver este la punctul de preluare';
   }
 
   @override
-  String get kTripCardAtPickupEmphasis => 'at the pickup';
+  String get kTripCardAtPickupEmphasis => 'la punctul de preluare';
 
   @override
-  String get kTripCardHandOver => 'Hand over the parcel';
+  String get kTripCardHandOver => 'Predă coletul';
 
   @override
-  String get kTripCardLoading => 'Loading';
+  String get kTripCardLoading => 'Încărcare';
 
   @override
-  String get kTripCardLoad => 'Load';
+  String get kTripCardLoad => 'Încărc.';
 
   @override
-  String get kTripCardLoadingYourCargo => 'Loading your cargo';
+  String get kTripCardLoadingYourCargo => 'Se încarcă marfa ta';
 
   @override
   String kTripCardDriverAtLoading(String driver) {
-    return '$driver is at the loading point';
+    return '$driver este la punctul de încărcare';
   }
 
   @override
-  String get kTripCardYouOnYourWay => 'You are on your way';
+  String get kTripCardYouOnYourWay => 'Ești pe drum';
 
   @override
   String kTripCardYouArriveAt(String time) {
-    return 'You will arrive at $time';
+    return 'Vei ajunge la $time';
   }
 
   @override
-  String get kTripCardShareTrip => 'Share your trip';
+  String get kTripCardShareTrip => 'Trimite călătoria ta';
 
   @override
-  String get kTripCardFamilyFollow => 'Family can follow you live';
+  String get kTripCardFamilyFollow => 'Family te poate urmări live';
 
   @override
-  String get kTripCardOnWay => 'On way';
+  String get kTripCardOnWay => 'Pe drum';
 
   @override
-  String get kTripCardParcelOnTheWay => 'Parcel on the way';
+  String get kTripCardParcelOnTheWay => 'Colet pe drum';
 
   @override
   String kTripCardDeliversAt(String time) {
-    return 'Delivers at $time';
+    return 'Livrare la $time';
   }
 
   @override
-  String get kTripCardParcelPickedUp => 'Parcel picked up';
+  String get kTripCardParcelPickedUp => 'Colet ridicat';
 
   @override
   String kTripCardParcelPickedUpAt(String time) {
-    return 'Parcel picked up at $time';
+    return 'Colet ridicat la $time';
   }
 
   @override
-  String get kTripCardCargoOnTheWay => 'Cargo on the way';
+  String get kTripCardCargoOnTheWay => 'Marfă pe drum';
 
   @override
   String kTripCardArrivesAt(String time) {
-    return 'Arrives at $time';
+    return 'Sosește la $time';
   }
 
   @override
-  String get kTripCardYouArrived => 'You have arrived';
+  String get kTripCardYouArrived => 'Ai ajuns';
 
   @override
-  String get kTripCardHowWasRide => 'How was your ride?';
+  String get kTripCardHowWasRide => 'Cum a fost cursa?';
 
   @override
   String kTripCardTapToRate(String driver) {
-    return 'Tap to rate $driver';
+    return 'Atinge pentru a-l evalua pe $driver';
   }
 
   @override
-  String get kTripCardDelivered => 'Delivered';
+  String get kTripCardDelivered => 'Livrat';
 
   @override
   String kTripCardReceivedBy(String name) {
-    return 'Received by $name';
+    return 'Primit de $name';
   }
 
   @override
-  String get kTripCardHowWasDelivery => 'How was the delivery?';
+  String get kTripCardHowWasDelivery => 'Cum a fost livrarea?';
 
   @override
-  String get kTripCardHowWasMove => 'How was the move?';
+  String get kTripCardHowWasMove => 'Cum a fost mutarea?';
 
   @override
   String kLiveEtaArrivingNarrow(String minutes, String distance) {
-    return 'Arriving in $minutes min · $distance';
+    return 'Sosește în $minutes min · $distance';
   }
 
   @override
@@ -26817,149 +26859,149 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kLiveEtaArriving(String minutes, String time, String distance) {
-    return 'Arriving in $minutes min · $time · $distance';
+    return 'Sosește în $minutes min · $time · $distance';
   }
 
   @override
   String kLiveEtaTrip(String time, String minutes, String distance) {
-    return 'Arrive at $time · $minutes min · $distance';
+    return 'Sosire la $time · $minutes min · $distance';
   }
 
   @override
-  String get kSigninChecksRoleStandAdmin => 'stand admin';
+  String get kSigninChecksRoleStandAdmin => 'administrator de stație';
 
   @override
-  String get kSigninChecksRoleFleetOwner => 'fleet owner';
+  String get kSigninChecksRoleFleetOwner => 'proprietar de flotă';
 
   @override
-  String get kSigninChecksRoleStandStaff => 'stand staff';
+  String get kSigninChecksRoleStandStaff => 'personal de stație';
 
   @override
-  String get kSigninChecksRoleDispatch => 'dispatch';
+  String get kSigninChecksRoleDispatch => 'dispecerat';
 
   @override
-  String get kSigninChecksLineId => 'ID';
+  String get kSigninChecksLineId => 'Act de identitate';
 
   @override
-  String get kSigninChecksLinePhoto => 'Photo';
+  String get kSigninChecksLinePhoto => 'Fotografie';
 
   @override
-  String get kSigninChecksStateApproved => 'Approved';
+  String get kSigninChecksStateApproved => 'Aprobat';
 
   @override
-  String get kSigninChecksStateWaiting => 'Waiting for review';
+  String get kSigninChecksStateWaiting => 'Se așteaptă verificarea';
 
   @override
-  String get kSigninChecksStateNotSent => 'Not sent';
+  String get kSigninChecksStateNotSent => 'Netrimis';
 
   @override
-  String get kSigninChecksStateReceived => 'Received';
+  String get kSigninChecksStateReceived => 'Primit';
 
   @override
-  String get kSigninChecksStateNotAccepted => 'Not accepted';
+  String get kSigninChecksStateNotAccepted => 'Neacceptat';
 
   @override
-  String get kSigninChecksRejectBlurry => 'Photo blurry';
+  String get kSigninChecksRejectBlurry => 'Fotografie neclară';
 
   @override
-  String get kSigninChecksRejectFaceUnclear => 'Face not clear';
+  String get kSigninChecksRejectFaceUnclear => 'Față neclară';
 
   @override
-  String get kSigninChecksRejectNameMismatch => 'Name doesn\'t match';
+  String get kSigninChecksRejectNameMismatch => 'Numele nu corespunde';
 
   @override
-  String get kSigninChecksRejectExpired => 'Expired';
+  String get kSigninChecksRejectExpired => 'Expirat';
 
   @override
-  String get kSigninChecksRejectWrongDocument => 'Wrong document';
+  String get kSigninChecksRejectWrongDocument => 'Document greșit';
 
   @override
-  String get kSigninChecksRejectOther => 'Other';
+  String get kSigninChecksRejectOther => 'Altul';
 
   @override
-  String get kSigninChecksRejectDuplicateId => 'ID on another account';
+  String get kSigninChecksRejectDuplicateId => 'Act de identitate pe alt cont';
 
   @override
-  String get kSigninChecksRejectDuplicateFace => 'Face on another account';
+  String get kSigninChecksRejectDuplicateFace => 'Față pe alt cont';
 
   @override
-  String get kObdPidRpm => 'Engine RPM';
+  String get kObdPidRpm => 'Turația motorului';
 
   @override
-  String get kObdPidSpeed => 'Vehicle speed';
+  String get kObdPidSpeed => 'Viteza vehiculului';
 
   @override
-  String get kObdPidCoolantTemp => 'Coolant temp';
+  String get kObdPidCoolantTemp => 'Temp. lichid de răcire';
 
   @override
-  String get kObdPidEngineLoad => 'Engine load';
+  String get kObdPidEngineLoad => 'Sarcina motorului';
 
   @override
-  String get kObdPidThrottle => 'Throttle';
+  String get kObdPidThrottle => 'Clapetă de accelerație';
 
   @override
-  String get kObdPidFuelLevel => 'Fuel level';
+  String get kObdPidFuelLevel => 'Nivel combustibil';
 
   @override
-  String get kObdPidModuleVoltage => 'Battery / ECU voltage';
+  String get kObdPidModuleVoltage => 'Tensiune baterie / ECU';
 
   @override
-  String get kObdPidIntakeTemp => 'Intake air temp';
+  String get kObdPidIntakeTemp => 'Temp. aer admisie';
 
   @override
-  String get kObdPidOdometer => 'Odometer';
+  String get kObdPidOdometer => 'Odometru';
 
   @override
   String get kObdVehicleSilent =>
-      'The reader is connected, but the vehicle isn\'t answering standard OBD-II. Most electric cars don\'t: they keep battery, range and odometer in their own maker-specific data. On a car with an engine, switch the ignition on (or the car to Ready) and it will start answering.';
+      'Cititorul este conectat, dar vehiculul nu răspunde la OBD-II standard. Majoritatea mașinilor electrice nu răspund: păstrează bateria, autonomia și kilometrajul în date proprii producătorului. La o mașină cu motor termic, pune contactul (sau mașina în Ready) și va începe să răspundă.';
 
   @override
-  String get kEvProfileSignalSoc => 'Battery';
+  String get kEvProfileSignalSoc => 'Baterie';
 
   @override
-  String get kEvProfileSignalRange => 'Range';
+  String get kEvProfileSignalRange => 'Autonomie';
 
   @override
-  String get kEvProfileSignalOdometer => 'Odometer';
+  String get kEvProfileSignalOdometer => 'Odometru';
 
   @override
-  String get kEvProfileSignalSoh => 'Battery health';
+  String get kEvProfileSignalSoh => 'Starea bateriei';
 
   @override
-  String get kEvProfileSignalAuxVoltage => '12 V battery';
+  String get kEvProfileSignalAuxVoltage => 'Baterie 12 V';
 
   @override
-  String get kEvProfileSignalCharging => 'Charging';
+  String get kEvProfileSignalCharging => 'Se încarcă';
 
   @override
-  String get kEvProfileSignalSpeed => 'Speed';
+  String get kEvProfileSignalSpeed => 'Viteză';
 
   @override
-  String get kEvProfileSignalBatteryTemp => 'Battery temperature';
+  String get kEvProfileSignalBatteryTemp => 'Temperatura bateriei';
 
   @override
-  String get kEvProfileSignalHvVoltage => 'High-voltage battery';
+  String get kEvProfileSignalHvVoltage => 'Baterie de înaltă tensiune';
 
   @override
-  String get kEvProfileSignalHvCurrent => 'Battery current';
+  String get kEvProfileSignalHvCurrent => 'Curentul bateriei';
 
   @override
-  String get kEvProfileYes => 'Yes';
+  String get kEvProfileYes => 'Da';
 
   @override
-  String get kEvProfileNo => 'No';
+  String get kEvProfileNo => 'Nu';
 
   @override
   String get kVehicleInfoIdVin => 'VIN';
 
   @override
-  String get kVehicleInfoIdCalibrationId => 'Calibration ID';
+  String get kVehicleInfoIdCalibrationId => 'ID de calibrare';
 
   @override
-  String get kVehicleInfoIdCvn => 'Calibration verification number';
+  String get kVehicleInfoIdCvn => 'Număr de verificare a calibrării';
 
   @override
-  String get kVehicleInfoIdEcuName => 'ECU name';
+  String get kVehicleInfoIdEcuName => 'Nume ECU';
 
   @override
   String get kVehicleInfoCountryChina => 'China';
@@ -26995,326 +27037,330 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kVehicleInfoCountryUnitedStates => 'United States';
 
   @override
-  String get kVehicleInfoDtcStored => 'Stored codes';
+  String get kVehicleInfoDtcStored => 'Coduri memorate';
 
   @override
   String get kVehicleInfoDtcStoredHint =>
-      'Confirmed faults — these are what turn the check-engine light on.';
+      'Defecte confirmate — acestea aprind martorul de motor.';
 
   @override
-  String get kVehicleInfoDtcPending => 'Pending codes';
+  String get kVehicleInfoDtcPending => 'Coduri în așteptare';
 
   @override
   String get kVehicleInfoDtcPendingHint =>
-      'Seen once and not yet confirmed. They clear themselves if the fault does not repeat.';
+      'Văzute o dată și încă neconfirmate. Se șterg singure dacă defectul nu se repetă.';
 
   @override
-  String get kVehicleInfoDtcPermanent => 'Permanent codes';
+  String get kVehicleInfoDtcPermanent => 'Coduri permanente';
 
   @override
   String get kVehicleInfoDtcPermanentHint =>
-      'Cannot be cleared by a scan tool — the vehicle erases them itself once the repair is verified.';
+      'Nu pot fi șterse cu un tester — vehiculul le șterge singur după ce reparația este verificată.';
 
   @override
-  String get kVehicleInfoSystemPowertrain => 'Powertrain';
+  String get kVehicleInfoSystemPowertrain => 'Grup motopropulsor';
 
   @override
-  String get kVehicleInfoSystemChassis => 'Chassis';
+  String get kVehicleInfoSystemChassis => 'Șasiu';
 
   @override
-  String get kVehicleInfoSystemBody => 'Body';
+  String get kVehicleInfoSystemBody => 'Caroserie';
 
   @override
-  String get kVehicleInfoSystemNetwork => 'Network';
+  String get kVehicleInfoSystemNetwork => 'Rețea';
 
   @override
-  String get kVehicleInfoSystemUnknown => 'Unknown system';
+  String get kVehicleInfoSystemUnknown => 'Sistem necunoscut';
 
   @override
   String get kVehicleInfoAreaFuelAirAux =>
-      'Fuel and air metering, auxiliary emission controls';
+      'Dozare aer-combustibil, controale auxiliare de emisii';
 
   @override
-  String get kVehicleInfoAreaFuelAir => 'Fuel and air metering';
+  String get kVehicleInfoAreaFuelAir => 'Dozare aer-combustibil';
 
   @override
   String get kVehicleInfoAreaFuelAirInjector =>
-      'Fuel and air metering — injector circuit';
+      'Dozare aer-combustibil — circuitul injectoarelor';
 
   @override
-  String get kVehicleInfoAreaIgnition => 'Ignition system or misfire';
+  String get kVehicleInfoAreaIgnition => 'Sistem de aprindere sau rateuri';
 
   @override
-  String get kVehicleInfoAreaAuxEmission => 'Auxiliary emission controls';
+  String get kVehicleInfoAreaAuxEmission => 'Controale auxiliare de emisii';
 
   @override
   String get kVehicleInfoAreaSpeedIdle =>
-      'Vehicle speed, idle control, auxiliary inputs';
+      'Viteza vehiculului, controlul ralantiului, intrări auxiliare';
 
   @override
-  String get kVehicleInfoAreaComputerOutput => 'Computer output circuit';
+  String get kVehicleInfoAreaComputerOutput =>
+      'Circuitul de ieșire al calculatorului';
 
   @override
-  String get kVehicleInfoAreaTransmission => 'Transmission';
+  String get kVehicleInfoAreaTransmission => 'Transmisie';
 
   @override
   String get kVehicleInfoAreaTransmissionModule =>
-      'Transmission / control module';
+      'Transmisie / modul de comandă';
 
   @override
   String get kVehicleInfoScopeGeneric => 'generic (SAE)';
 
   @override
-  String get kVehicleInfoScopeMaker => 'manufacturer-specific';
+  String get kVehicleInfoScopeMaker => 'specific producătorului';
 
   @override
-  String get kVehicleInfoMonitorMisfire => 'Misfire';
+  String get kVehicleInfoMonitorMisfire => 'Rateuri';
 
   @override
-  String get kVehicleInfoMonitorFuelSystem => 'Fuel system';
+  String get kVehicleInfoMonitorFuelSystem => 'Sistem de alimentare';
 
   @override
-  String get kVehicleInfoMonitorComponents => 'Components';
+  String get kVehicleInfoMonitorComponents => 'Componente';
 
   @override
-  String get kVehicleInfoMonitorCatalyst => 'Catalyst';
+  String get kVehicleInfoMonitorCatalyst => 'Catalizator';
 
   @override
-  String get kVehicleInfoMonitorHeatedCatalyst => 'Heated catalyst';
+  String get kVehicleInfoMonitorHeatedCatalyst => 'Catalizator încălzit';
 
   @override
-  String get kVehicleInfoMonitorEvap => 'Evaporative system';
+  String get kVehicleInfoMonitorEvap => 'Sistem de evaporare';
 
   @override
-  String get kVehicleInfoMonitorSecondaryAir => 'Secondary air system';
+  String get kVehicleInfoMonitorSecondaryAir => 'Sistem de aer secundar';
 
   @override
-  String get kVehicleInfoMonitorAcRefrigerant => 'A/C refrigerant';
+  String get kVehicleInfoMonitorAcRefrigerant => 'Agent frigorific A/C';
 
   @override
-  String get kVehicleInfoMonitorOxygenSensor => 'Oxygen sensor';
+  String get kVehicleInfoMonitorOxygenSensor => 'Senzor de oxigen';
 
   @override
-  String get kVehicleInfoMonitorOxygenSensorHeater => 'Oxygen sensor heater';
+  String get kVehicleInfoMonitorOxygenSensorHeater =>
+      'Încălzitor senzor de oxigen';
 
   @override
-  String get kVehicleInfoMonitorEgr => 'EGR system';
+  String get kVehicleInfoMonitorEgr => 'Sistem EGR';
 
   @override
-  String get kVehicleInfoMonitorNmhcCatalyst => 'NMHC catalyst';
+  String get kVehicleInfoMonitorNmhcCatalyst => 'Catalizator NMHC';
 
   @override
-  String get kVehicleInfoMonitorNoxAftertreatment => 'NOx / SCR aftertreatment';
+  String get kVehicleInfoMonitorNoxAftertreatment => 'Post-tratare NOx / SCR';
 
   @override
-  String get kVehicleInfoMonitorBoostPressure => 'Boost pressure';
+  String get kVehicleInfoMonitorBoostPressure => 'Presiune de supraalimentare';
 
   @override
-  String get kVehicleInfoMonitorExhaustGasSensor => 'Exhaust gas sensor';
+  String get kVehicleInfoMonitorExhaustGasSensor => 'Senzor gaze de evacuare';
 
   @override
-  String get kVehicleInfoMonitorPmFilter => 'Particulate filter';
+  String get kVehicleInfoMonitorPmFilter => 'Filtru de particule';
 
   @override
-  String get kVehicleInfoMonitorEgrVvt => 'EGR and VVT';
+  String get kVehicleInfoMonitorEgrVvt => 'EGR și VVT';
 
   @override
-  String get kVehicleInfoProbeFirmware => 'Adapter firmware';
+  String get kVehicleInfoProbeFirmware => 'Firmware adaptor';
 
   @override
-  String get kVehicleInfoProbeDeviceDescription => 'Device description';
+  String get kVehicleInfoProbeDeviceDescription => 'Descrierea dispozitivului';
 
   @override
-  String get kVehicleInfoProbeBatteryVoltage => 'Battery voltage (adapter)';
+  String get kVehicleInfoProbeBatteryVoltage => 'Tensiunea bateriei (adaptor)';
 
   @override
   String get kVehicleInfoProbeProtocol => 'Protocol';
 
   @override
-  String get kVehicleInfoWriteClearDtcLabel => 'Clear trouble codes';
+  String get kVehicleInfoWriteClearDtcLabel => 'Șterge codurile de eroare';
 
   @override
   String get kVehicleInfoWriteClearDtcDescription =>
-      'Mode 04 — erases stored and pending fault codes, switches the check-engine light off and resets the readiness monitors.';
+      'Modul 04 — șterge codurile de eroare memorate și în așteptare, stinge martorul de motor și resetează monitoarele de disponibilitate.';
 
   @override
   String get kVehicleInfoWriteClearDtcWarningTitle =>
-      'Clear diagnostic trouble codes?';
+      'Ștergi codurile de eroare de diagnosticare?';
 
   @override
   String get kVehicleInfoWriteClearDtcWarningBody =>
-      'This writes to your vehicle\'s ECU. It erases stored and pending fault codes, turns off the check-engine light and resets every readiness monitor to \"not ready\".\n\nThe underlying fault is not repaired — if it is still present the code comes back. Clearing also wipes the emissions readiness data, so the vehicle may fail an inspection until it has completed a full drive cycle.\n\nOnly do this with the engine off and the vehicle stationary.';
+      'Această acțiune scrie în ECU-ul vehiculului tău. Șterge codurile de eroare memorate și în așteptare, stinge martorul de motor și resetează fiecare monitor de disponibilitate la „nepregătit”.\n\nDefectul în sine nu este reparat — dacă persistă, codul revine. Ștergerea elimină și datele de disponibilitate a emisiilor, așa că vehiculul poate pica o inspecție până finalizează un ciclu complet de conducere.\n\nFă asta doar cu motorul oprit și vehiculul staționat.';
 
   @override
-  String get kVehicleInfoWriteClearDtcConfirmLabel => 'Clear codes';
+  String get kVehicleInfoWriteClearDtcConfirmLabel => 'Șterge codurile';
 
   @override
-  String get kVehicleInfoWriteSetProtocolLabel => 'Set CAN protocol';
+  String get kVehicleInfoWriteSetProtocolLabel => 'Setează protocolul CAN';
 
   @override
   String get kVehicleInfoWriteSetProtocolDescription =>
-      'Pins the adapter to a specific OBD-II protocol instead of auto-detecting it. Useful when a vehicle negotiates the wrong one.';
+      'Fixează adaptorul pe un anumit protocol OBD-II în loc să-l detecteze automat. Util când un vehicul negociază unul greșit.';
 
   @override
   String get kVehicleInfoWriteSetProtocolWarningTitle =>
-      'Change the adapter protocol?';
+      'Schimbi protocolul adaptorului?';
 
   @override
   String get kVehicleInfoWriteSetProtocolWarningBody =>
-      'This reconfigures the reader, not the vehicle. The live link drops while it re-negotiates, and picking a protocol your vehicle does not speak means no data at all until you set it back to automatic.';
+      'Aceasta reconfigurează cititorul, nu vehiculul. Legătura live se întrerupe cât se renegociază, iar dacă alegi un protocol pe care vehiculul nu îl folosește, nu vei avea date până nu revii la automat.';
 
   @override
-  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'Set protocol';
+  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'Setează protocolul';
 
   @override
-  String get kVehicleInfoWriteResetAdapterLabel => 'Reset reader';
+  String get kVehicleInfoWriteResetAdapterLabel => 'Resetează cititorul';
 
   @override
   String get kVehicleInfoWriteResetAdapterDescription =>
-      'Sends ATZ — a full adapter reset, as if it had been unplugged and plugged back in. Does not touch the vehicle.';
+      'Trimite ATZ — o resetare completă a adaptorului, ca și cum ar fi fost scos și pus la loc. Nu afectează vehiculul.';
 
   @override
-  String get kVehicleInfoWriteResetAdapterWarningTitle => 'Reset the reader?';
+  String get kVehicleInfoWriteResetAdapterWarningTitle => 'Resetezi cititorul?';
 
   @override
   String get kVehicleInfoWriteResetAdapterWarningBody =>
-      'The adapter restarts and the link drops. Nothing is written to the vehicle. The app reconnects afterwards, which takes a few seconds.';
+      'Adaptorul repornește și legătura se întrerupe. Nu se scrie nimic în vehicul. Aplicația se reconectează apoi, în câteva secunde.';
 
   @override
-  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'Reset reader';
+  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'Resetează cititorul';
 
   @override
-  String get kVehicleInfoWriteRawCommandLabel => 'Send raw command';
+  String get kVehicleInfoWriteRawCommandLabel => 'Trimite o comandă brută';
 
   @override
   String get kVehicleInfoWriteRawCommandDescription =>
-      'Sends a command through the reader: AT commands go to the reader itself, OBD-II service commands on to the car\'s ECUs. For diagnosing an uncooperative reader, or for vehicle-specific commands you already know.';
+      'Trimite o comandă prin cititor: comenzile AT merg la cititor, iar comenzile de serviciu OBD-II merg mai departe la ECU-urile mașinii. Pentru diagnosticarea unui cititor care nu cooperează sau pentru comenzi specifice vehiculului pe care le cunoști deja.';
 
   @override
-  String get kVehicleInfoWriteRawCommandWarningTitle => 'Send a raw command?';
+  String get kVehicleInfoWriteRawCommandWarningTitle =>
+      'Trimiți o comandă brută?';
 
   @override
   String get kVehicleInfoWriteRawCommandWarningBody =>
-      'Raw commands are passed to the adapter, and OBD-II service commands are passed on to your vehicle\'s ECUs, unchecked.\n\nA mistyped command is usually harmless — the adapter answers \"?\" — but the writing services (04, 08, 2F, 31, 3E and the manufacturer-specific ranges) can change how the vehicle runs, clear data you cannot restore, or leave a module in a diagnostic state until it is power-cycled.\n\nOnly send commands you understand, with the vehicle stationary.';
+      'Comenzile brute sunt transmise adaptorului, iar comenzile de serviciu OBD-II merg mai departe la ECU-urile vehiculului, fără verificare.\n\nO comandă tastată greșit este de obicei inofensivă — adaptorul răspunde „?” — dar serviciile de scriere (04, 08, 2F, 31, 3E și intervalele specifice producătorului) pot schimba felul în care merge vehiculul, pot șterge date pe care nu le poți recupera sau pot lăsa un modul în stare de diagnosticare până la o repornire.\n\nTrimite doar comenzi pe care le înțelegi, cu vehiculul staționat.';
 
   @override
-  String get kVehicleInfoWriteRawCommandConfirmLabel => 'Send command';
+  String get kVehicleInfoWriteRawCommandConfirmLabel => 'Trimite comanda';
 
   @override
-  String get kVehicleInfoWriteNeedReader => 'Connect the OBD-II reader first.';
+  String get kVehicleInfoWriteNeedReader =>
+      'Conectează mai întâi cititorul OBD-II.';
 
   @override
   String get kVehicleInfoWriteDemo =>
-      'Demo Mode is virtual data — nothing can be written to a vehicle.';
+      'Modul Demo folosește date virtuale — nu se poate scrie nimic într-un vehicul.';
 
   @override
   String get kVehicleInfoWriteStopFirst =>
-      'Stop the vehicle before writing to it.';
+      'Oprește vehiculul înainte de a scrie în el.';
 
   @override
   String get kVehicleInfoWriteNoMode04 =>
-      'This vehicle did not report mode 04 (clear codes) as supported.';
+      'Acest vehicul nu a raportat că acceptă modul 04 (ștergerea codurilor).';
 
   @override
-  String get kVehicleInfoRawEnter => 'Enter a command.';
+  String get kVehicleInfoRawEnter => 'Introdu o comandă.';
 
   @override
-  String get kVehicleInfoRawTooLong => 'Commands are at most 24 characters.';
+  String get kVehicleInfoRawTooLong => 'Comenzile au cel mult 24 de caractere.';
 
   @override
   String get kVehicleInfoRawChars =>
-      'Only letters, digits and @ are valid in an ELM327 command.';
+      'Doar literele, cifrele și @ sunt valide într-o comandă ELM327.';
 
   @override
   String get kVehicleInfoRawWholeBytes =>
-      'An OBD-II request is whole bytes — use an even number of hex digits.';
+      'O cerere OBD-II are octeți întregi — folosește un număr par de cifre hexazecimale.';
 
   @override
   String get kVehicleInfoRawHex =>
-      'An OBD-II request is hexadecimal. Adapter commands start with AT.';
+      'O cerere OBD-II este hexazecimală. Comenzile adaptorului încep cu AT.';
 
   @override
   String get kAiPortraitFaceMessage =>
-      'Your face stays as it is in your verified photo. Ask about the clothes, background or framing instead.';
+      'Fața ta rămâne așa cum este în fotografia verificată. Cere în schimb modificări la haine, fundal sau încadrare.';
 
   @override
   String kAiPortraitCommentTooLong(String max) {
-    return 'Keep your comment under $max characters.';
+    return 'Comentariul trebuie să aibă sub $max caractere.';
   }
 
   @override
   String get kAiPortraitBeingMadeHere =>
-      'Your new picture is being made. It shows here when it is ready.';
+      'Noua ta fotografie este în lucru. Apare aici când este gata.';
 
   @override
   String get kAiPortraitFaceChanged =>
-      'The new picture didn\'t keep your face as it is, so your picture stays the same.';
+      'Noua fotografie nu ți-a păstrat fața așa cum este, așa că fotografia ta rămâne aceeași.';
 
   @override
   String get kAiPortraitFailed =>
-      'The new picture couldn\'t be made. Try again later.';
+      'Noua fotografie nu a putut fi creată. Încearcă din nou mai târziu.';
 
   @override
   String kAiPortraitAskAgainWhen(String when) {
-    return 'You can ask for a new picture again $when.';
+    return 'Poți cere din nou o fotografie nouă $when.';
   }
 
   @override
   String kAiPortraitInHour(String count) {
-    return 'in $count hour';
+    return 'peste $count oră';
   }
 
   @override
   String kAiPortraitInHours(String count) {
-    return 'in $count hours';
+    return 'peste $count ore';
   }
 
   @override
-  String get kAiPortraitInAMinute => 'in a minute';
+  String get kAiPortraitInAMinute => 'peste un minut';
 
   @override
   String kAiPortraitInMinutes(String count) {
-    return 'in $count minutes';
+    return 'peste $count minute';
   }
 
   @override
   String get kAiPortraitOncePerDay =>
-      'You can ask for a new picture once every 24 hours.';
+      'Poți cere o fotografie nouă o dată la 24 de ore.';
 
   @override
   String kAiPortraitWaitTryAgain(String when) {
-    return 'You can ask for a new picture once every 24 hours. Try again $when.';
+    return 'Poți cere o fotografie nouă o dată la 24 de ore. Încearcă din nou $when.';
   }
 
   @override
   String get kAiPortraitBusy =>
-      'Your new picture is being made. It shows on your profile when it is ready.';
+      'Noua ta fotografie este în lucru. Apare în profilul tău când este gata.';
 
   @override
   String get kAiPortraitNotReady =>
-      'Your picture is made once your identity check is approved.';
+      'Fotografia ta este creată după ce verificarea identității este aprobată.';
 
   @override
-  String get kAiPortraitOff => 'New pictures are not available right now.';
+  String get kAiPortraitOff => 'Fotografiile noi nu sunt disponibile acum.';
 
   @override
-  String get kCityToCitySeatsParcelSmall => 'Small';
+  String get kCityToCitySeatsParcelSmall => 'Mic';
 
   @override
-  String get kCityToCitySeatsParcelMedium => 'Medium';
+  String get kCityToCitySeatsParcelMedium => 'Mediu';
 
   @override
-  String get kCityToCitySeatsParcelLarge => 'Large';
+  String get kCityToCitySeatsParcelLarge => 'Mare';
 
   @override
   String get kCityToCitySeatsParcelSmallHint =>
-      'Fits on a lap: an envelope or a shoebox';
+      'Încape în poală: un plic sau o cutie de pantofi';
 
   @override
-  String get kCityToCitySeatsParcelMediumHint => 'A cabin bag';
+  String get kCityToCitySeatsParcelMediumHint => 'Un bagaj de cabină';
 
   @override
-  String get kCityToCitySeatsParcelLargeHint => 'A suitcase';
+  String get kCityToCitySeatsParcelLargeHint => 'O valiză';
 
   @override
   String kCityToCitySeatsMinutes(String minutes) {
@@ -27332,73 +27378,75 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get kCityToCitySeatsFixedPrice => 'This route has a fixed seat price.';
+  String get kCityToCitySeatsFixedPrice =>
+      'Această rută are un preț fix pe loc.';
 
   @override
   String kCityToCitySeatsAtLeast(String amount) {
-    return 'A seat is at least $amount.';
+    return 'Un loc costă cel puțin $amount.';
   }
 
   @override
   String kCityToCitySeatsAtMost(String amount) {
-    return 'A seat is at most $amount.';
+    return 'Un loc costă cel mult $amount.';
   }
 
   @override
-  String get kCityToCitySeatsHintFixed => 'Fixed by GET.ride for this route';
+  String get kCityToCitySeatsHintFixed =>
+      'Stabilit de GET.ride pentru această rută';
 
   @override
   String get kCityToCitySeatsHintFree =>
-      'Any price; riders see it before booking';
+      'Orice preț; pasagerii îl văd înainte de rezervare';
 
   @override
   String kCityToCitySeatsHintRange(String low, String high) {
-    return 'Allowed $low to $high a seat (admin\'s range)';
+    return 'Permis între $low și $high pe loc (intervalul administratorului)';
   }
 
   @override
   String kCityToCitySeatsDoorLine(String km, String perKm) {
-    return 'Door pickup within $km km (+ $perKm a km)';
+    return 'Preluare de la ușă pe o rază de $km km (+ $perKm pe km)';
   }
 
   @override
-  String get kCityToCitySeatsOnce => 'Once';
+  String get kCityToCitySeatsOnce => 'O dată';
 
   @override
-  String get kCityToCitySeatsEveryDay => 'Every day';
+  String get kCityToCitySeatsEveryDay => 'În fiecare zi';
 
   @override
-  String get kCityToCitySeatsWeekdays => 'Weekdays';
+  String get kCityToCitySeatsWeekdays => 'Zile lucrătoare';
 
   @override
-  String get kCityToCitySeatsEveryWeek => 'Every week';
+  String get kCityToCitySeatsEveryWeek => 'În fiecare săptămână';
 
   @override
-  String get kCityToCitySeatsRepeatEveryDay => 'Repeat every day';
+  String get kCityToCitySeatsRepeatEveryDay => 'Repetă în fiecare zi';
 
   @override
-  String get kCityToCitySeatsRepeatWeekdays => 'Repeat on weekdays';
+  String get kCityToCitySeatsRepeatWeekdays => 'Repetă în zilele lucrătoare';
 
   @override
   String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
-    return 'Repeat every $weekday';
+    return 'Repetă în fiecare $weekday';
   }
 
   @override
   String kCityToCitySeatsEveryWeekday(String weekday) {
-    return 'Every $weekday';
+    return 'În fiecare $weekday';
   }
 
   @override
   String get kCityToCitySeatsOnlyApproved =>
-      'Only approved drivers can post a trip.';
+      'Doar șoferii aprobați pot publica o cursă.';
 
   @override
   String get kCityToCitySeatsNotOffered =>
-      'Per-seat trips aren\'t offered from here yet.';
+      'Cursele pe loc nu sunt încă oferite de aici.';
 
   @override
-  String get kCityToCitySeatsCantTakeRoute => 'You can\'t take this route yet.';
+  String get kCityToCitySeatsCantTakeRoute => 'Încă nu poți face această rută.';
 
   @override
   String kCityToCitySeatsEarnLine(String seats, String price, String total) {
@@ -27407,397 +27455,402 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kCityToCitySeatsCommissionOff =>
-      'City to City commission comes off what riders pay.';
+      'Comisionul City to City se scade din ce plătesc pasagerii.';
 
   @override
   String kCityToCitySeatsYouKeep(String amount, String pct) {
-    return 'You keep $amount after the $pct% City to City commission.';
+    return 'Îți rămân $amount după comisionul City to City de $pct%.';
   }
 
   @override
   String kCityToCitySeatsPostOne(String seats) {
-    return 'Post trip with $seats seat';
+    return 'Publică cursa cu $seats loc';
   }
 
   @override
   String kCityToCitySeatsPostMany(String seats) {
-    return 'Post trip with $seats seats';
+    return 'Publică cursa cu $seats locuri';
   }
 
   @override
   String kCityToCitySeatsPostTrips(String button, String trips) {
-    return '$button ($trips trips)';
+    return '$button ($trips curse)';
   }
 
   @override
-  String get kCityToCitySeatsStatusPosted => 'Posted';
+  String get kCityToCitySeatsStatusPosted => 'Publicată';
 
   @override
-  String get kCityToCitySeatsStatusOnTrip => 'On the trip';
+  String get kCityToCitySeatsStatusOnTrip => 'În cursă';
 
   @override
-  String get kCityToCitySeatsStatusDone => 'Done';
+  String get kCityToCitySeatsStatusDone => 'Încheiată';
 
   @override
-  String get kCityToCitySeatsStatusCancelled => 'Cancelled';
+  String get kCityToCitySeatsStatusCancelled => 'Anulată';
 
   @override
   String kCityToCitySeatsRoute(String from, String to) {
-    return '$from to $to';
+    return '$from – $to';
   }
 
   @override
   String kCityToCitySeatsSizeParcel(String size) {
-    return '$size parcel';
+    return 'colet $size';
   }
 
   @override
   String kCityToCitySeatsSeatsOne(String count) {
-    return '$count seat';
+    return '$count loc';
   }
 
   @override
   String kCityToCitySeatsSeatsMany(String count) {
-    return '$count seats';
+    return '$count locuri';
   }
 
   @override
   String kCityToCitySeatsDoorPickup(String clock, String place) {
-    return '${clock}Door: $place';
+    return '${clock}La ușă: $place';
   }
 
   @override
   String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
-    return '${clock}Door: $place, $km km off';
+    return '${clock}La ușă: $place, la $km km';
   }
 
   @override
   String kCityToCitySeatsPayCash(String amount) {
-    return '$amount, cash';
+    return '$amount, numerar';
   }
 
   @override
   String kCityToCitySeatsPayPaidInApp(String amount) {
-    return '$amount, paid in app';
+    return '$amount, plătit în aplicație';
   }
 
   @override
   String kCityToCitySeatsPayRefunded(String amount) {
-    return '$amount, refunded';
+    return '$amount, rambursat';
   }
 
   @override
   String kCityToCitySeatsPayAfterTrip(String amount) {
-    return '$amount, in app after the trip';
+    return '$amount, în aplicație după cursă';
   }
 
   @override
-  String get kCityToCitySeatsNameEach => 'Name each passenger, one a seat.';
+  String get kCityToCitySeatsNameEach =>
+      'Scrie numele fiecărui pasager, unul pe loc.';
 
   @override
-  String get kCityToCitySeatsTagWomenOnly => 'Women only';
+  String get kCityToCitySeatsTagWomenOnly => 'Doar femei';
 
   @override
   String get kCityToCitySeatsTagInstant => 'Instant';
 
   @override
-  String get kCityToCitySeatsTagDriverApproves => 'Driver approves';
+  String get kCityToCitySeatsTagDriverApproves => 'Șoferul aprobă';
 
   @override
-  String get kCityToCitySeatsTagDoorPickup => 'Door pickup';
+  String get kCityToCitySeatsTagDoorPickup => 'Preluare de la ușă';
 
   @override
-  String get kCityToCitySeatsTagTakesParcels => 'Takes parcels';
+  String get kCityToCitySeatsTagTakesParcels => 'Ia colete';
 
   @override
-  String get kCityToCitySeatsFull => 'full';
+  String get kCityToCitySeatsFull => 'plin';
 
   @override
   String kCityToCitySeatsLeftOne(String count) {
-    return '$count seat left';
+    return 'A mai rămas $count loc';
   }
 
   @override
   String kCityToCitySeatsLeftMany(String count) {
-    return '$count seats left';
+    return 'Au mai rămas $count locuri';
   }
 
   @override
-  String get kCityToCitySeatsJoinInstant => 'Instant: booked when you tap';
+  String get kCityToCitySeatsJoinInstant => 'Instant: rezervat când atingi';
 
   @override
   String kCityToCitySeatsJoinApproveOne(String hours) {
-    return 'The driver approves: you hear back within $hours hour';
+    return 'Șoferul aprobă: primești răspuns în $hours oră';
   }
 
   @override
   String kCityToCitySeatsJoinApproveMany(String hours) {
-    return 'The driver approves: you hear back within $hours hours';
+    return 'Șoferul aprobă: primești răspuns în $hours ore';
   }
 
   @override
   String kCityToCitySeatsSendParcel(String total) {
-    return 'Send parcel · $total';
+    return 'Trimite coletul · $total';
   }
 
   @override
   String kCityToCitySeatsRequestParcel(String total) {
-    return 'Request parcel space · $total';
+    return 'Cere loc pentru colet · $total';
   }
 
   @override
   String kCityToCitySeatsBookOne(String seats, String total) {
-    return 'Book $seats seat · $total';
+    return 'Rezervă $seats loc · $total';
   }
 
   @override
   String kCityToCitySeatsBookMany(String seats, String total) {
-    return 'Book $seats seats · $total';
+    return 'Rezervă $seats locuri · $total';
   }
 
   @override
   String kCityToCitySeatsRequestOne(String seats, String total) {
-    return 'Request $seats seat · $total';
+    return 'Cere $seats loc · $total';
   }
 
   @override
   String kCityToCitySeatsRequestMany(String seats, String total) {
-    return 'Request $seats seats · $total';
+    return 'Cere $seats locuri · $total';
   }
 
   @override
-  String get kCityToCitySeatsWholeCar => 'whole car';
+  String get kCityToCitySeatsWholeCar => 'mașina întreagă';
 
   @override
-  String get kCityToCitySeatsParcel => 'parcel';
+  String get kCityToCitySeatsParcel => 'colet';
 
   @override
-  String get kCityToCitySeatsFareBack => 'The fare held came back to you.';
+  String get kCityToCitySeatsFareBack => 'Tariful reținut ți-a fost returnat.';
 
   @override
-  String get kCityToCitySeatsDeclined => 'The driver declined this request.';
+  String get kCityToCitySeatsDeclined => 'Șoferul a refuzat această cerere.';
 
   @override
-  String get kCityToCitySeatsExpired => 'The driver didn\'t answer in time.';
+  String get kCityToCitySeatsExpired => 'Șoferul nu a răspuns la timp.';
 
   @override
   String get kCityToCitySeatsDriverCancelled =>
-      'The driver cancelled this trip.';
+      'Șoferul a anulat această cursă.';
 
   @override
   String kCityToCitySeatsDoorNote(String km, String extra) {
-    return 'Door pickup · $km km off route · + $extra';
+    return 'Preluare de la ușă · la $km km de traseu · + $extra';
   }
 
   @override
-  String get kDocAuthenticityIdDocument => 'ID document';
+  String get kDocAuthenticityIdDocument => 'Act de identitate';
 
   @override
-  String get kDocAuthenticityDriverPermit => 'Driver permit';
+  String get kDocAuthenticityDriverPermit => 'Permis de șofer';
 
   @override
   String get kDocAuthenticityCompanyRegistration =>
-      'Company registration (SSM)';
+      'Înregistrarea firmei (SSM)';
 
   @override
-  String get kDocAuthenticityVehicleGrant => 'Vehicle grant (VOC)';
+  String get kDocAuthenticityVehicleGrant =>
+      'Certificat de înmatriculare (VOC)';
 
   @override
-  String get kDocAuthenticityAuthorisationLetter => 'Authorisation letter';
+  String get kDocAuthenticityAuthorisationLetter => 'Scrisoare de autorizare';
 
   @override
-  String get kDocAuthenticityHireAgreement => 'Hire agreement';
+  String get kDocAuthenticityHireAgreement => 'Contract de închiriere';
 
   @override
-  String get kDocAuthenticityVehiclePhoto => 'Vehicle photo';
+  String get kDocAuthenticityVehiclePhoto => 'Fotografia vehiculului';
 
   @override
   String get kDocAuthenticityDocument => 'Document';
 
   @override
-  String get kDocDetectPointCamera => 'Point the camera at the whole page';
+  String get kDocDetectPointCamera => 'Îndreaptă camera spre toată pagina';
 
   @override
-  String get kDocDetectMoveCloser => 'Move closer';
+  String get kDocDetectMoveCloser => 'Apropie-te';
 
   @override
   String get kDocDetectMoveBack =>
-      'Move back so the whole page fits in the frame';
+      'Depărtează-te ca toată pagina să încapă în cadru';
 
   @override
-  String get kDocDetectKeepMiddle => 'Keep the page in the middle of the frame';
+  String get kDocDetectKeepMiddle => 'Ține pagina în mijlocul cadrului';
 
   @override
-  String get kDocDetectHoldSteady => 'Hold steady';
+  String get kDocDetectHoldSteady => 'Ține nemișcat';
 
   @override
-  String get kDocDetectPageFound => 'Page found. Take the photo';
+  String get kDocDetectPageFound => 'Pagină găsită. Fă fotografia';
 
   @override
-  String get kDocumentTextPassport => 'Passport';
+  String get kDocumentTextPassport => 'Pașaport';
 
   @override
-  String get kDocumentTextLicence => 'Licence';
+  String get kDocumentTextLicence => 'Permis';
 
   @override
-  String get kDocumentTextMykadHint => 'Malaysian citizens.';
+  String get kDocumentTextMykadHint => 'Cetățeni malaezieni.';
 
   @override
-  String get kDocumentTextMyprHint => 'Permanent residents (red card).';
+  String get kDocumentTextMyprHint => 'Rezidenți permanenți (card roșu).';
 
   @override
-  String get kDocumentTextPassportHint => 'Everyone else.';
+  String get kDocumentTextPassportHint => 'Toți ceilalți.';
 
   @override
-  String get kDocumentTextLicenceHint => 'A driving licence with your photo.';
+  String get kDocumentTextLicenceHint =>
+      'Un permis de conducere cu fotografia ta.';
 
   @override
-  String get kDocumentTextPhotoPage => 'Photo page';
+  String get kDocumentTextPhotoPage => 'Pagina cu fotografia';
 
   @override
-  String get kDocumentTextVisaPass => 'Visa / work pass';
+  String get kDocumentTextVisaPass => 'Viză / permis de muncă';
 
   @override
-  String get kDocumentTextFront => 'Front';
+  String get kDocumentTextFront => 'Față';
 
   @override
-  String get kDocumentTextBack => 'Back';
+  String get kDocumentTextBack => 'Verso';
 
   @override
   String kDocumentTextDriverSt(String n) {
-    return '${n}st driver';
+    return 'Șoferul $n';
   }
 
   @override
   String kDocumentTextDriverNd(String n) {
-    return '${n}nd driver';
+    return 'Șoferul $n';
   }
 
   @override
   String kDocumentTextDriverRd(String n) {
-    return '${n}rd driver';
+    return 'Șoferul $n';
   }
 
   @override
   String kDocumentTextDriverTh(String n) {
-    return '${n}th driver';
+    return 'Șoferul $n';
   }
 
   @override
-  String get kImageShareSavedDownloads => 'Image saved to your downloads';
+  String get kImageShareSavedDownloads => 'Imagine salvată în descărcări';
 
   @override
-  String get kImageShareSaved => 'Image saved';
+  String get kImageShareSaved => 'Imagine salvată';
 
   @override
   String kImageShareSavedTo(String path) {
-    return 'Image saved to $path';
+    return 'Imagine salvată în $path';
   }
 
   @override
   String get kImageShareFailed =>
-      'Couldn\'t save the image. Try Share instead.';
+      'Imaginea nu a putut fi salvată. Încearcă Trimite.';
 
   @override
   String get kMyRideOnline => 'Online';
 
   @override
-  String get kMyRideSeenLastHour => 'Seen in the last hour';
+  String get kMyRideSeenLastHour => 'Văzut în ultima oră';
 
   @override
-  String get kMyRideSeenToday => 'Seen today';
+  String get kMyRideSeenToday => 'Văzut azi';
 
   @override
-  String get kMyRideAway => 'Away';
+  String get kMyRideAway => 'Absent';
 
   @override
   String get kMyRideInvalidCode =>
-      'That doesn\'t look like a My Ride code. Codes are 8 letters and numbers.';
+      'Nu pare un cod My Ride. Codurile au 8 litere și cifre.';
 
   @override
   String get kMyRideNotFound =>
-      'No driver has that code. Check it with your driver.';
+      'Niciun șofer nu are acest cod. Verifică-l cu șoferul tău.';
 
   @override
-  String get kMyRideOwnCode => 'That\'s your own code.';
+  String get kMyRideOwnCode => 'Acesta este propriul tău cod.';
 
   @override
-  String get kMyRideUnavailable => 'This driver can\'t be added right now.';
+  String get kMyRideUnavailable => 'Acest șofer nu poate fi adăugat acum.';
 
   @override
   String get kMyRideRateLimited =>
-      'Too many codes tried. Please wait a while and try again.';
+      'Prea multe coduri încercate. Așteaptă puțin și încearcă din nou.';
 
   @override
-  String get kMyRideNoProfile => 'Finish setting up your account first.';
+  String get kMyRideNoProfile => 'Termină mai întâi configurarea contului.';
 
   @override
   String get kMyRideExpiredCode =>
-      'This GET.me code has expired. Ask the driver for their current code.';
+      'Acest cod GET.me a expirat. Cere-i șoferului codul actual.';
 
   @override
-  String get kMyRideWrongCode => 'That isn\'t a driver\'s GET.me code.';
+  String get kMyRideWrongCode => 'Acesta nu este codul GET.me al unui șofer.';
 
   @override
-  String get kMyRideAddFailed => 'Couldn\'t add the driver. Please try again.';
+  String get kMyRideAddFailed =>
+      'Șoferul nu a putut fi adăugat. Încearcă din nou.';
 
   @override
   String kMyRideLimitReached(String max) {
-    return 'You have $max favourite drivers already. Remove one to add another.';
+    return 'Ai deja $max șoferi favoriți. Elimină unul ca să adaugi altul.';
   }
 
   @override
-  String get kMygigDeliverySmall => 'Small';
+  String get kMygigDeliverySmall => 'Mic';
 
   @override
-  String get kMygigDeliveryMedium => 'Medium';
+  String get kMygigDeliveryMedium => 'Mediu';
 
   @override
-  String get kMygigDeliveryLarge => 'Large';
+  String get kMygigDeliveryLarge => 'Mare';
 
   @override
-  String get kMygigDeliveryBulky => 'Bulky';
+  String get kMygigDeliveryBulky => 'Voluminos';
 
   @override
-  String get kMygigDeliverySmallHint => 'Envelope or small box, up to 5 kg';
+  String get kMygigDeliverySmallHint => 'Plic sau cutie mică, până la 5 kg';
 
   @override
-  String get kMygigDeliveryMediumHint => 'Shoebox, up to 10 kg';
+  String get kMygigDeliveryMediumHint => 'Cutie de pantofi, până la 10 kg';
 
   @override
-  String get kMygigDeliveryLargeHint => 'Carton, up to 30 kg';
+  String get kMygigDeliveryLargeHint => 'Cutie de carton, până la 30 kg';
 
   @override
-  String get kMygigDeliveryBulkyHint => 'Furniture, appliances, up to 300 kg';
+  String get kMygigDeliveryBulkyHint =>
+      'Mobilă, electrocasnice, până la 300 kg';
 
   @override
-  String get kMygigDeliveryMotorbike => 'Motorbike';
+  String get kMygigDeliveryMotorbike => 'Motocicletă';
 
   @override
-  String get kMygigDeliveryCar => 'Car';
+  String get kMygigDeliveryCar => 'Mașină';
 
   @override
-  String get kMygigDeliveryVan => 'Van';
+  String get kMygigDeliveryVan => 'Dubă';
 
   @override
-  String get kMygigDeliveryNotOffered => 'not offered';
+  String get kMygigDeliveryNotOffered => 'indisponibil';
 
   @override
   String kMygigDeliveryNeedsA(String vehicle) {
-    return 'needs a $vehicle';
+    return 'necesită $vehicle';
   }
 
   @override
   String kMygigDeliveryNeedsAOr(String vehicles, String last) {
-    return 'needs a $vehicles or $last';
+    return 'necesită $vehicles sau $last';
   }
 
   @override
-  String get kMygigDeliveryOr => ' or ';
+  String get kMygigDeliveryOr => ' sau ';
 
   @override
   String kMygigDeliveryLineDelivery(String vehicle, String km) {
-    return 'Delivery · $vehicle · $km km';
+    return 'Livrare · $vehicle · $km km';
   }
 
   @override
@@ -27806,163 +27859,163 @@ class AppLocalizationsRo extends AppLocalizations {
     String km,
     String drops,
   ) {
-    return 'Delivery · $vehicle · $km km · $drops drop-offs';
+    return 'Livrare · $vehicle · $km km · $drops puncte de predare';
   }
 
   @override
   String kMygigDeliveryLineSize(String size) {
-    return 'Size · $size';
+    return 'Mărime · $size';
   }
 
   @override
   String kMygigDeliveryLineWeight(String freeKg, String kg) {
-    return 'Weight over $freeKg kg · $kg kg';
+    return 'Greutate peste $freeKg kg · $kg kg';
   }
 
   @override
-  String get kMygigDeliveryLineFragile => 'Fragile handling';
+  String get kMygigDeliveryLineFragile => 'Manipulare fragilă';
 
   @override
   String kMygigDeliveryLineExtraDrops(String count) {
-    return 'Extra drop-offs · $count';
+    return 'Puncte de predare suplimentare · $count';
   }
 
   @override
-  String get kMygigDeliveryLineCover => 'Cover';
+  String get kMygigDeliveryLineCover => 'Asigurare';
 
   @override
   String kMygigDeliveryLineCoverAbove(String pct, String amount) {
-    return 'Cover · $pct% above $amount';
+    return 'Asigurare · $pct% peste $amount';
   }
 
   @override
-  String get kMygigDeliveryLineRounded => 'Rounded up';
+  String get kMygigDeliveryLineRounded => 'Rotunjire';
 
   @override
-  String get kMygigDeliveryChooseWhat => 'Choose what is being sent.';
+  String get kMygigDeliveryChooseWhat => 'Alege ce se trimite.';
 
   @override
-  String get kMygigDeliveryTakePhoto => 'Take a photo of the item.';
+  String get kMygigDeliveryTakePhoto => 'Fă o fotografie a obiectului.';
 
   @override
   String get kMygigDeliveryNoProhibited =>
-      'The sender must confirm there are no prohibited items.';
+      'Expeditorul trebuie să confirme că nu există obiecte interzise.';
 
   @override
-  String get kMygigDeliverySenderPhone => 'Enter the sender’s phone.';
+  String get kMygigDeliverySenderPhone => 'Introdu telefonul expeditorului.';
 
   @override
   String get kMygigDeliveryFinishSenderPhone =>
-      'Finish the sender’s phone number, or clear it.';
+      'Completează numărul expeditorului sau șterge-l.';
 
   @override
-  String get kMygigDeliveryBlockedNumber => 'You blocked this number.';
+  String get kMygigDeliveryBlockedNumber => 'Ai blocat acest număr.';
 
   @override
   String get kMygigDeliveryNoRecipientPays =>
-      'You don’t take recipient pays (Delivery settings).';
+      'Nu accepți plata de către destinatar (Setări livrare).';
 
   @override
   String get kMygigDeliveryRecipientPaysOff =>
-      'get.ride has switched off recipient pays.';
+      'get.ride a dezactivat plata de către destinatar.';
 
   @override
   String get kMygigDeliveryBusinessPays =>
-      'A business account pays the delivery itself.';
+      'Un cont de firmă plătește singur livrarea.';
 
   @override
   String get kMygigDeliveryNoCod =>
-      'You don’t take cash on delivery (Delivery settings).';
+      'Nu accepți plata la livrare (Setări livrare).';
 
   @override
   String get kMygigDeliveryCodOff =>
-      'get.ride has switched off cash on delivery here.';
+      'get.ride a dezactivat plata la livrare aici.';
 
   @override
-  String get kMygigDeliveryWorkingOut => 'Working out the price…';
+  String get kMygigDeliveryWorkingOut => 'Se calculează prețul…';
 
   @override
   String get kMygigDeliveryCodAmount =>
-      'Enter the amount to collect, or switch cash on delivery off.';
+      'Introdu suma de încasat sau dezactivează plata la livrare.';
 
   @override
   String get kMygigDeliveryDepositPhone =>
-      'A sender without in-app payment pays a refundable deposit by link: enter their phone.';
+      'Un expeditor fără plată în aplicație plătește o garanție returnabilă prin link: introdu-i telefonul.';
 
   @override
-  String get kMygigDeliveryChooseWay => 'Choose how the sender accepts.';
+  String get kMygigDeliveryChooseWay => 'Alege cum acceptă expeditorul.';
 
   @override
   String get kMygigDeliveryCheckSeal =>
-      'Check the item matches and write the seal code on it first.';
+      'Verifică dacă obiectul corespunde și scrie mai întâi codul sigiliului pe el.';
 
   @override
-  String get kMygigDeliveryCollectFirst => 'Collect the payment first.';
+  String get kMygigDeliveryCollectFirst => 'Încasează mai întâi plata.';
 
   @override
-  String get kMygigDeliveryHandoverPhoto => 'Take the hand-over photo.';
+  String get kMygigDeliveryHandoverPhoto => 'Fă fotografia de predare.';
 
   @override
   String get kMygigDeliveryCodeOrPhoto =>
-      'Enter the delivery code, or hand it to someone else with a photo.';
+      'Introdu codul de livrare sau predă-l altcuiva cu o fotografie.';
 
   @override
-  String get kMygigDeliveryEnterCode => 'Enter the delivery code.';
+  String get kMygigDeliveryEnterCode => 'Introdu codul de livrare.';
 
   @override
   String kMygigDeliveryNoType(String type) {
-    return 'You don’t take $type (Delivery settings).';
+    return 'Nu accepți $type (Setări livrare).';
   }
 
   @override
   String kMygigDeliveryCantCarry(String vehicle) {
-    return 'Your $vehicle can’t carry this size.';
+    return 'Vehiculul tău ($vehicle) nu poate duce această mărime.';
   }
 
   @override
   String kMygigDeliveryTooHeavy(String vehicle, String kg) {
-    return 'Too heavy for your $vehicle (up to $kg kg).';
+    return 'Prea greu pentru vehiculul tău ($vehicle) (până la $kg kg).';
   }
 
   @override
   String kMygigDeliveryValueOver(String amount) {
-    return 'The declared value is over the $amount limit.';
+    return 'Valoarea declarată depășește limita de $amount.';
   }
 
   @override
   String get kMygigDeliverySenderNameNotRegistered =>
-      'Enter the sender’s name: this number isn’t registered.';
+      'Introdu numele expeditorului: acest număr nu este înregistrat.';
 
   @override
-  String get kMygigDeliverySenderName => 'Enter the sender’s name.';
+  String get kMygigDeliverySenderName => 'Introdu numele expeditorului.';
 
   @override
   String kMygigDeliveryChooseDrop(String n) {
-    return 'Choose drop-off$n.';
+    return 'Alege punctul de predare$n.';
   }
 
   @override
   String kMygigDeliveryRecipientPhone(String n) {
-    return 'Enter the recipient’s phone for drop-off$n.';
+    return 'Introdu telefonul destinatarului pentru punctul de predare$n.';
   }
 
   @override
   String kMygigDeliveryBlockedDrop(String n) {
-    return 'You blocked the number for drop-off$n.';
+    return 'Ai blocat numărul pentru punctul de predare$n.';
   }
 
   @override
   String kMygigDeliveryRecipientName(String n) {
-    return 'Enter the recipient’s name for drop-off$n.';
+    return 'Introdu numele destinatarului pentru punctul de predare$n.';
   }
 
   @override
   String get kMygigDeliveryCodRegistered =>
-      'Cash on delivery needs a registered sender: the money goes to their GET.wallet. Nothing can be paid out to someone without the app.';
+      'Plata la livrare necesită un expeditor înregistrat: banii ajung în GET.wallet-ul lui. Nu se poate plăti nimic cuiva fără aplicație.';
 
   @override
   String kMygigDeliveryCodMax(String amount) {
-    return 'Cash on delivery is up to $amount.';
+    return 'Plata la livrare este de până la $amount.';
   }
 
   @override
@@ -27973,7 +28026,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String wait,
     String fee,
   ) {
-    return 'No app account to charge later, so a refundable deposit of $total is paid by link when the sender accepts: return up to $ret, waiting up to $waitMin min $wait, and a $fee guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+    return 'Nu există cont în aplicație de taxat mai târziu, așa că o garanție returnabilă de $total se plătește prin link când expeditorul acceptă: returnare până la $ret, așteptare până la $waitMin min $wait și o taxă de garanție de $fee care nu se returnează. Restul se returnează când nu mai este necesar.';
   }
 
   @override
@@ -27985,439 +28038,449 @@ class AppLocalizationsRo extends AppLocalizations {
     String fare,
     String fee,
   ) {
-    return 'No app account to charge later, so a refundable deposit of $total is paid by link when the sender accepts: return up to $ret, waiting up to $waitMin min $wait, the delivery fare $fare in case the recipient doesn’t pay, and a $fee guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+    return 'Nu există cont în aplicație de taxat mai târziu, așa că o garanție returnabilă de $total se plătește prin link când expeditorul acceptă: returnare până la $ret, așteptare până la $waitMin min $wait, tariful livrării $fare în cazul în care destinatarul nu plătește și o taxă de garanție de $fee care nu se returnează. Restul se returnează când nu mai este necesar.';
   }
 
   @override
   String kMygigDeliveryFailed(String most) {
-    return 'Nobody there or refused: you pay $most at most.';
+    return 'Nimeni acolo sau refuzat: plătești cel mult $most.';
   }
 
   @override
   String kMygigDeliveryFailedDeposit(String most, String deposit) {
-    return 'Nobody there or refused: you pay $most at most, from the $deposit deposit paid now and refunded when it’s delivered.';
+    return 'Nimeni acolo sau refuzat: plătești cel mult $most, din garanția de $deposit plătită acum și returnată la livrare.';
   }
 
   @override
   String kMygigDeliveryFailedInApp(String most, String payName) {
-    return 'Nobody there or refused: you pay $most at most, from $payName only if it happens.';
+    return 'Nimeni acolo sau refuzat: plătești cel mult $most, din $payName, doar dacă se întâmplă.';
   }
 
   @override
   String get kMygigDeliveryAskedRecipientThey =>
-      'If the recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.';
+      'Dacă destinatarul cere returnarea: plătește el mai întâi tariful de retur. Ți se va cere să confirmi orice retur.';
 
   @override
   String get kMygigDeliveryAskedRecipientYou =>
-      'If the recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.';
+      'Dacă destinatarul cere returnarea: plătești tu mai întâi tariful de retur. Ți se va cere să confirmi orice retur.';
 
   @override
   String get kMygigDeliveryAskedARecipientThey =>
-      'If a recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.';
+      'Dacă un destinatar cere returnarea: plătește el mai întâi tariful de retur. Ți se va cere să confirmi orice retur.';
 
   @override
   String get kMygigDeliveryAskedARecipientYou =>
-      'If a recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.';
+      'Dacă un destinatar cere returnarea: plătești tu mai întâi tariful de retur. Ți se va cere să confirmi orice retur.';
 
   @override
   String kMygigDeliveryAcceptPay(String amount) {
-    return 'Accept and pay $amount';
+    return 'Acceptă și plătește $amount';
   }
 
   @override
   String kMygigDeliveryAccept(String amount) {
-    return 'Accept · $amount';
+    return 'Acceptă · $amount';
   }
 
   @override
-  String get kMygigDeliveryCodeGiven => 'Delivery code given';
+  String get kMygigDeliveryCodeGiven => 'Cod de livrare dat';
 
   @override
   String get kMygigDeliveryHandedRecipient =>
-      'Handed to the recipient, with a photo';
+      'Predat destinatarului, cu fotografie';
 
   @override
   String kMygigDeliveryHandedTo(String name) {
-    return 'Handed to $name, with a photo';
+    return 'Predat lui $name, cu fotografie';
   }
 
   @override
   String kMygigDeliveryReturnFee(String amount) {
-    return 'Return fee $amount';
+    return 'Taxă de retur $amount';
   }
 
   @override
   String kMygigDeliveryChargedTo(String payName) {
-    return 'Charged to $payName when it’s back';
+    return 'Se taxează din $payName la întoarcere';
   }
 
   @override
   String get kMygigDeliveryFromReturnDeposit =>
-      'From the sender’s return deposit';
+      'Din garanția de retur a expeditorului';
 
   @override
   String kMygigDeliveryPays(String name, String amount) {
-    return '$name pays $amount';
+    return '$name plătește $amount';
   }
 
   @override
-  String get kMygigDeliveryPaidAcknowledged => 'Paid and acknowledged';
+  String get kMygigDeliveryPaidAcknowledged => 'Plătit și confirmat';
 
   @override
   String get kMygigDeliveryWaitingAcceptPay =>
-      'Waiting for them to accept and pay';
+      'Se așteaptă acceptarea și plata';
 
   @override
   String kMygigDeliveryPaysByLink(String name, String amount) {
-    return '$name pays $amount by link';
+    return '$name plătește $amount prin link';
   }
 
   @override
-  String get kMygigDeliveryPaidOnLink => 'Paid on the link';
+  String get kMygigDeliveryPaidOnLink => 'Plătit prin link';
 
   @override
-  String get kMygigDeliveryWaitingPayment => 'Waiting for the payment';
+  String get kMygigDeliveryWaitingPayment => 'Se așteaptă plata';
 
   @override
   String kMygigDeliveryPaysInCash(String name, String amount) {
-    return '$name pays $amount in cash';
+    return '$name plătește $amount numerar';
   }
 
   @override
-  String get kMygigDeliveryYouConfirmed => 'You confirmed it';
+  String get kMygigDeliveryYouConfirmed => 'Ai confirmat';
 
   @override
-  String get kMygigDeliveryConfirmWhenHave => 'Confirm when you have it';
+  String get kMygigDeliveryConfirmWhenHave => 'Confirmă când îl ai';
 
   @override
   String kMygigDeliveryConfirmedOnLink(String name) {
-    return '$name confirmed it on the link';
+    return '$name a confirmat prin link';
   }
 
   @override
   String kMygigDeliveryWaitingConfirmLink(String name) {
-    return 'waiting for $name to confirm on the link';
+    return 'se așteaptă confirmarea lui $name prin link';
   }
 
   @override
-  String get kMygigDeliveryPhotoNow => 'Photo of the item now';
+  String get kMygigDeliveryPhotoNow => 'Fotografia obiectului acum';
 
   @override
-  String get kMygigDeliverySavedWithReturn => 'Saved with the return';
+  String get kMygigDeliverySavedWithReturn => 'Salvată cu returul';
 
   @override
-  String get kMygigDeliveryShowsCondition =>
-      'Shows its condition before it goes back';
+  String get kMygigDeliveryShowsCondition => 'Arată starea înainte de retur';
 
   @override
   String kMygigDeliveryAcknowledges(String name) {
-    return '$name acknowledges';
+    return '$name confirmă';
   }
 
   @override
-  String get kMygigDeliveryKnowsComing =>
-      'They know it’s coming and have the return code';
+  String get kMygigDeliveryKnowsComing => 'Știe că vine și are codul de retur';
 
   @override
-  String get kMygigDeliveryAskedInApp => 'Asked in their app';
+  String get kMygigDeliveryAskedInApp => 'Cerut în aplicația lui';
 
   @override
-  String get kMygigDeliveryAskedOnLink => 'Asked on a WhatsApp / SMS link';
+  String get kMygigDeliveryAskedOnLink => 'Cerut printr-un link WhatsApp / SMS';
 
   @override
-  String get kMygigDeliveryTakePhotoFirst => 'Take a photo of the item first.';
+  String get kMygigDeliveryTakePhotoFirst =>
+      'Fă mai întâi o fotografie a obiectului.';
 
   @override
   String kMygigDeliveryTakePhotosFirst(String count) {
-    return 'Take $count photos of the item first.';
+    return 'Fă mai întâi $count fotografii ale obiectului.';
   }
 
   @override
   String kMygigDeliverySenderPaysLinkFirst(String amount) {
-    return 'The sender pays $amount by link first.';
+    return 'Expeditorul plătește mai întâi $amount prin link.';
   }
 
   @override
   String kMygigDeliveryCollectCashFirst(String amount) {
-    return 'Collect $amount in cash from the sender first.';
+    return 'Încasează mai întâi $amount numerar de la expeditor.';
   }
 
   @override
   String kMygigDeliveryWaitRecipient(String min, String name) {
-    return 'Waiting after $min min: added to what $name pays.';
+    return 'Așteptarea după $min min: se adaugă la ce plătește $name.';
   }
 
   @override
   String kMygigDeliveryWaitInApp(String min, String payName) {
-    return 'Waiting after $min min: charged to $payName.';
+    return 'Așteptarea după $min min: se taxează din $payName.';
   }
 
   @override
   String kMygigDeliveryWaitDeposit(String min) {
-    return 'Waiting after $min min: paid from the sender’s deposit. When that is used up, start a return: you’re never left waiting unpaid.';
+    return 'Așteptarea după $min min: plătită din garanția expeditorului. Când se termină, începe un retur: nu aștepți niciodată neplătit.';
   }
 
   @override
   String kMygigDeliveryWaitDepositLeft(String min, String left) {
-    return 'Waiting after $min min: paid from the sender’s deposit ($left left). When that is used up, start a return: you’re never left waiting unpaid.';
+    return 'Așteptarea după $min min: plătită din garanția expeditorului (au rămas $left). Când se termină, începe un retur: nu aștepți niciodată neplătit.';
   }
 
   @override
-  String get kPartnerRemoteActionGoOnline => 'Support asked you to go online';
+  String get kPartnerRemoteActionGoOnline =>
+      'Asistența ți-a cerut să intri online';
 
   @override
-  String get kPartnerRemoteActionGoOffline => 'Support asked you to go offline';
+  String get kPartnerRemoteActionGoOffline =>
+      'Asistența ți-a cerut să ieși offline';
 
   @override
   String get kPartnerRemoteActionUseVehicle =>
-      'Support asked you to use a vehicle';
+      'Asistența ți-a cerut să folosești un vehicul';
 
   @override
   String get kPartnerRemoteActionHandBack =>
-      'Support asked you to hand back your vehicle';
+      'Asistența ți-a cerut să predai vehiculul';
 
   @override
-  String get kPartnerStatusActive => 'Active';
+  String get kPartnerStatusActive => 'Activ';
 
   @override
-  String get kPartnerStatusBlockedTitle => 'Account blocked';
+  String get kPartnerStatusBlockedTitle => 'Cont blocat';
 
   @override
   String get kPartnerStatusBlockedMessage =>
-      'Your partner account has been blocked, so you cannot take jobs. Contact support if you think this is a mistake.';
+      'Contul tău de partener a fost blocat, așa că nu poți prelua lucrări. Contactează asistența dacă crezi că e o greșeală.';
 
   @override
-  String get kPartnerStatusRejectedTitle => 'Application not approved';
+  String get kPartnerStatusRejectedTitle => 'Cerere neaprobată';
 
   @override
   String get kPartnerStatusRejectedMessage =>
-      'An admin could not approve your application. Fix what they pointed out, then send it back for review.';
+      'Un administrator nu ți-a putut aproba cererea. Corectează ce a semnalat, apoi trimite-o din nou spre verificare.';
 
   @override
-  String get kPartnerStatusChangesTitle => 'Changes needed';
+  String get kPartnerStatusChangesTitle => 'Sunt necesare modificări';
 
   @override
   String get kPartnerStatusChangesMessage =>
-      'An admin checked your application. Tap a line marked below to see why and fix it.';
+      'Un administrator ți-a verificat cererea. Atinge un rând marcat mai jos ca să vezi de ce și să-l corectezi.';
 
   @override
-  String get kPartnerStatusIncompleteTitle => 'Finish your partner application';
+  String get kPartnerStatusIncompleteTitle => 'Termină cererea de partener';
 
   @override
   String get kPartnerStatusIncompleteMessage =>
-      'A few steps are still missing before an admin can review your account.';
+      'Mai lipsesc câțiva pași până când un administrator îți poate verifica contul.';
 
   @override
-  String get kPartnerStatusDocsTitle => 'Documents needed';
+  String get kPartnerStatusDocsTitle => 'Documente necesare';
 
   @override
   String get kPartnerStatusDocsMessage =>
-      'An admin needs some of your documents updated before approving your account. Check your documents and upload any that are rejected or expired.';
+      'Un administrator are nevoie ca unele documente să fie actualizate înainte de a-ți aproba contul. Verifică-ți documentele și încarcă-le pe cele respinse sau expirate.';
 
   @override
-  String get kPartnerStatusWaitingTitle => 'Waiting for approval';
+  String get kPartnerStatusWaitingTitle => 'Se așteaptă aprobarea';
 
   @override
   String get kPartnerStatusWaitingMessage =>
-      'Your application is with an admin for review. You can take jobs here once your account is approved.';
+      'Cererea ta este în verificare la un administrator. Poți prelua lucrări aici după ce contul îți este aprobat.';
 
   @override
   String get kPartnerStatusResubmittedMessage =>
-      'You sent your application back for review. You can take jobs here once an admin approves it.';
+      'Ai retrimis cererea spre verificare. Poți prelua lucrări aici după ce un administrator o aprobă.';
 
   @override
-  String get kPermissionAskLocationOffPhone => 'Location is off on this phone';
+  String get kPermissionAskLocationOffPhone =>
+      'Locația este dezactivată pe acest telefon';
 
   @override
   String get kPermissionAskLocationOffTitle =>
-      'Location is turned off for GET.ride';
+      'Locația este dezactivată pentru GET.ride';
 
   @override
   String get kPermissionAskNotificationsOffTitle =>
-      'Notifications are turned off for GET.ride';
+      'Notificările sunt dezactivate pentru GET.ride';
 
   @override
   String get kPermissionAskServiceOff =>
-      'Your phone\'s Location is switched off, so GET.ride can\'t find your pickup. Open Location settings and turn it on.';
+      'Locația telefonului este dezactivată, așa că GET.ride nu poate găsi punctul de preluare. Deschide setările de locație și activeaz-o.';
 
   @override
   String get kPermissionAskWebLocation =>
-      'Your browser is blocking location for this site. Tap the lock icon next to the address, set Location to Allow, then reload the page.';
+      'Browserul blochează locația pentru acest site. Atinge pictograma lacăt de lângă adresă, setează Locație la Permite, apoi reîncarcă pagina.';
 
   @override
   String get kPermissionAskWebNotifications =>
-      'Your browser is blocking notifications for this site. Tap the lock icon next to the address, set Notifications to Allow, then reload the page.';
+      'Browserul blochează notificările pentru acest site. Atinge pictograma lacăt de lângă adresă, setează Notificări la Permite, apoi reîncarcă pagina.';
 
   @override
   String get kPermissionAskLocationIos =>
-      'Location is turned off for GET.ride. Open Settings > Location and choose While Using the App.';
+      'Locația este dezactivată pentru GET.ride. Deschide Configurări > Localizare și alege „Când folosesc aplicația”.';
 
   @override
   String get kPermissionAskLocationAndroid =>
-      'Location is turned off for GET.ride. Open Settings > Permissions > Location and choose Allow while using the app.';
+      'Locația este dezactivată pentru GET.ride. Deschide Setări > Permisiuni > Locație și alege „Permite numai în timpul folosirii aplicației”.';
 
   @override
   String get kPermissionAskNotificationsIos =>
-      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on Allow Notifications.';
+      'Notificările sunt dezactivate pentru GET.ride. Deschide Configurări > Notificări și activează „Permite notificările”.';
 
   @override
   String get kPermissionAskNotificationsAndroid =>
-      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on All GET.ride notifications.';
+      'Notificările sunt dezactivate pentru GET.ride. Deschide Setări > Notificări și activează „Toate notificările GET.ride”.';
 
   @override
   String get kPermissionAskHintWeb =>
-      'Blocked by your browser: use the lock icon next to the address.';
+      'Blocat de browser: folosește pictograma lacăt de lângă adresă.';
 
   @override
   String get kPermissionAskHintLocation =>
-      'Refused before, so your phone won\'t ask again. Allow it in Settings.';
+      'Refuzată anterior, așa că telefonul nu va mai întreba. Permite-o din Setări.';
 
   @override
   String get kPermissionAskHintNotifications =>
-      'Refused before, so your phone won\'t ask again. Turn them on in Settings.';
+      'Refuzate anterior, așa că telefonul nu va mai întreba. Activează-le din Setări.';
 
   @override
-  String get kPickupSlotsToday => 'Today';
+  String get kPickupSlotsToday => 'Azi';
 
   @override
-  String get kPrintersNameTooLong => 'Name must be 60 characters or fewer.';
+  String get kPrintersNameTooLong =>
+      'Numele trebuie să aibă cel mult 60 de caractere.';
 
   @override
-  String get kPrintersEnterIp => 'Enter the printer\'s IP address.';
+  String get kPrintersEnterIp => 'Introdu adresa IP a imprimantei.';
 
   @override
-  String get kPrintersValidHost => 'Enter a valid IP address or hostname.';
+  String get kPrintersValidHost =>
+      'Introdu o adresă IP sau un nume de gazdă valid.';
 
   @override
   String get kPrintersPort =>
-      'Port must be a whole number between 1 and 65535.';
+      'Portul trebuie să fie un număr întreg între 1 și 65535.';
 
   @override
-  String get kPrintersPickScan => 'Pick the printer from the scan.';
+  String get kPrintersPickScan => 'Alege imprimanta din scanare.';
 
   @override
-  String get kPrintersPickPaired => 'Pick the printer from the paired devices.';
+  String get kPrintersPickPaired =>
+      'Alege imprimanta din dispozitivele asociate.';
 
   @override
   String get kPrintersIsReader =>
-      'That device is your OBD-II reader, not a printer. Pick the printer instead.';
+      'Acel dispozitiv este cititorul OBD-II, nu o imprimantă. Alege imprimanta.';
 
   @override
   String get kPrintersBrowser =>
-      'A browser cannot print to a receipt printer. Use the phone app.';
+      'Un browser nu poate tipări pe o imprimantă de chitanțe. Folosește aplicația de pe telefon.';
 
   @override
   String get kPrintersIphoneClassic =>
-      'An iPhone only talks to classic Bluetooth printers that are Apple MFi certified. Use a Bluetooth LE or Wi-Fi printer.';
+      'Un iPhone comunică doar cu imprimante Bluetooth clasice certificate Apple MFi. Folosește o imprimantă Bluetooth LE sau Wi-Fi.';
 
   @override
   String get kPrintersClassicAndroidOnly =>
-      'Classic Bluetooth printers work from the Android phone app. Use a Bluetooth LE or Wi-Fi printer here.';
+      'Imprimantele Bluetooth clasice funcționează din aplicația de pe telefonul Android. Aici folosește o imprimantă Bluetooth LE sau Wi-Fi.';
 
   @override
   String kPrintersNotSupported(String label) {
-    return '$label printers are not supported.';
+    return 'Imprimantele $label nu sunt acceptate.';
   }
 
   @override
   String get kPrintersNotBonded =>
-      'Pair the printer in Android Bluetooth settings first, then pick it again here.';
+      'Asociază mai întâi imprimanta din setările Bluetooth Android, apoi alege-o din nou aici.';
 
   @override
-  String get kPrintersBluetoothOff => 'Bluetooth is off. Turn it on to print.';
+  String get kPrintersBluetoothOff =>
+      'Bluetooth este oprit. Pornește-l pentru a tipări.';
 
   @override
   String get kPrintersPermission =>
-      'GET.ride is not allowed to use Bluetooth. Allow \"Nearby devices\" in the phone\'s settings for this app.';
+      'GET.ride nu are voie să folosească Bluetooth. Permite „Dispozitive din apropiere” în setările telefonului pentru această aplicație.';
 
   @override
-  String get kPrintersNoBluetooth => 'This phone has no Bluetooth.';
+  String get kPrintersNoBluetooth => 'Acest telefon nu are Bluetooth.';
 
   @override
   String kPrintersOutOfRange(String name) {
-    return '$name is off or out of range. Switch it on, keep it close to this phone and make sure no other phone is connected to it.';
+    return '$name este oprită sau în afara razei. Pornește-o, ține-o aproape de acest telefon și asigură-te că niciun alt telefon nu este conectat la ea.';
   }
 
   @override
   String kPrintersDropped(String name) {
-    return 'The connection to $name dropped while printing. Check the printer and try again.';
+    return 'Conexiunea cu $name s-a întrerupt în timpul tipăririi. Verifică imprimanta și încearcă din nou.';
   }
 
   @override
   String kPrintersCouldNotPrint(String name) {
-    return 'Could not print to $name.';
+    return 'Nu s-a putut tipări la $name.';
   }
 
   @override
   String kPrintersCouldNotPrintWhy(String name, String message) {
-    return 'Could not print to $name: $message.';
+    return 'Nu s-a putut tipări la $name: $message.';
   }
 
   @override
   String get kServerTimeoutMessage =>
-      'The server is taking too long to answer. Please try again.';
+      'Serverul răspunde prea greu. Încearcă din nou.';
 
   @override
   String get kServerTimeoutUnconfirmed =>
-      'The server didn\'t confirm this in time. It may still have gone through, so check your wallet history before trying again.';
+      'Serverul nu a confirmat la timp. Este posibil să se fi efectuat, așa că verifică istoricul portofelului înainte de a încerca din nou.';
 
   @override
-  String get kRideShareLooking => 'Looking for a driver';
+  String get kRideShareLooking => 'Căutăm un șofer';
 
   @override
-  String get kRideShareDriverOnWay => 'The driver is on the way to the pickup';
+  String get kRideShareDriverOnWay =>
+      'Șoferul este pe drum spre punctul de preluare';
 
   @override
   String kRideShareNamedDriverOnWay(String driver) {
-    return '$driver is on the way to the pickup';
+    return '$driver este pe drum spre punctul de preluare';
   }
 
   @override
-  String get kRideShareDriverArrived => 'The driver has arrived at the pickup';
+  String get kRideShareDriverArrived =>
+      'Șoferul a ajuns la punctul de preluare';
 
   @override
   String kRideShareNamedDriverArrived(String driver) {
-    return '$driver has arrived at the pickup';
+    return '$driver a ajuns la punctul de preluare';
   }
 
   @override
   String kRideShareOnTrip(String passenger, String drop) {
-    return '$passenger is on the way to $drop';
+    return '$passenger este pe drum spre $drop';
   }
 
   @override
   String kRideShareArrived(String passenger, String drop) {
-    return '$passenger arrived at $drop';
+    return '$passenger a ajuns la $drop';
   }
 
   @override
-  String get kRideShareCancelled => 'This ride was cancelled';
+  String get kRideShareCancelled => 'Această cursă a fost anulată';
 
   @override
-  String get kRideShareExpired => 'No driver was found for this ride';
+  String get kRideShareExpired =>
+      'Nu s-a găsit niciun șofer pentru această cursă';
 
   @override
-  String get kAccountRepositoryNotSignedIn => 'Not signed in';
+  String get kAccountRepositoryNotSignedIn => 'Nu ești conectat';
 
   @override
-  String get kAccountRepositorySendPhotoVideo => 'Send a photo or a video.';
+  String get kAccountRepositorySendPhotoVideo =>
+      'Trimite o fotografie sau un videoclip.';
 
   @override
-  String get kAccountRepositoryNothingRecorded => 'Nothing was recorded.';
+  String get kAccountRepositoryNothingRecorded => 'Nu s-a înregistrat nimic.';
 
   @override
   String kVehicleScanSupported(String base) {
-    return 'Supported parameters $base';
+    return 'Parametri acceptați $base';
   }
 
   @override
-  String get kVehicleScanReading => 'Reading parameters';
+  String get kVehicleScanReading => 'Se citesc parametrii';
 
   @override
-  String get kVehicleScanMonitors => 'Readiness monitors';
+  String get kVehicleScanMonitors => 'Monitoare de disponibilitate';
 
   @override
-  String get kVehicleScanIdentity => 'Vehicle identity';
+  String get kVehicleScanIdentity => 'Identitatea vehiculului';
 
   @override
   String kAppBuildsBuild(String build) {
@@ -28425,158 +28488,159 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get kAppBuildsLatestBuild => 'Latest build';
+  String get kAppBuildsLatestBuild => 'Cel mai nou build';
 
   @override
   String kAppBuildsShareText(String build, String platform, String url) {
-    return 'Install GET.ride $build for $platform: $url';
+    return 'Instalează GET.ride $build pentru $platform: $url';
   }
 
   @override
   String kAppBuildsNoBuild(String platform) {
-    return 'No build has been published for $platform yet.';
+    return 'Încă nu a fost publicat niciun build pentru $platform.';
   }
 
   @override
   String get kAppBuildsIosStoreSigned =>
-      'This iPhone build is App Store signed: it can be downloaded (for Transporter), but not installed directly. Use TestFlight, or add an Ad Hoc profile to the release workflow.';
+      'Acest build de iPhone este semnat pentru App Store: poate fi descărcat (pentru Transporter), dar nu instalat direct. Folosește TestFlight sau adaugă un profil Ad Hoc în fluxul de publicare.';
 
   @override
   String get kAppBuildsIosHint =>
-      'Open this page in Safari on the iPhone and tap Install. It only installs on iPhones registered in the Ad Hoc profile.';
+      'Deschide această pagină în Safari pe iPhone și atinge Instalează. Se instalează doar pe iPhone-urile înregistrate în profilul Ad Hoc.';
 
   @override
   String get kAppBuildsAndroidHint =>
-      'Open this page on the Android phone and tap Install, then allow installs from your browser when asked. If GET.ride from Google Play is installed, remove it first: this build is signed differently.';
+      'Deschide această pagină pe telefonul Android și atinge Instalează, apoi permite instalările din browser când ți se cere. Dacă ai instalat GET.ride din Google Play, dezinstaleaz-o mai întâi: acest build este semnat diferit.';
 
   @override
-  String get kBusinessAccountsRoleAdmin => 'Admin';
+  String get kBusinessAccountsRoleAdmin => 'Administrator';
 
   @override
-  String get kBusinessAccountsRoleBooker => 'Booker';
+  String get kBusinessAccountsRoleBooker => 'Rezervant';
 
   @override
-  String get kBusinessAccountsRoleRider => 'Rider';
+  String get kBusinessAccountsRoleRider => 'Pasager';
 
   @override
   String get kBusinessAccountsRoleAdminHelp =>
-      'Manages members, rules and invoices; books anything allowed';
+      'Gestionează membrii, regulile și facturile; rezervă orice este permis';
 
   @override
   String get kBusinessAccountsRoleBookerHelp =>
-      'Books for themselves and for others';
+      'Rezervă pentru sine și pentru alții';
 
   @override
-  String get kBusinessAccountsRoleRiderHelp => 'Books rides for themselves';
+  String get kBusinessAccountsRoleRiderHelp => 'Rezervă curse pentru sine';
 
   @override
   String get kBusinessAccountsPickDifferentHours =>
-      'Pick different hours for from and until.';
+      'Alege ore diferite pentru de la și până la.';
 
   @override
-  String get kBusinessAccountsNoLimit => 'No limit';
+  String get kBusinessAccountsNoLimit => 'Fără limită';
 
   @override
   String kBusinessAccountsPerMonth(String amount) {
-    return '$amount / month';
+    return '$amount / lună';
   }
 
   @override
   String kBusinessAccountsDefaultLimit(String limit) {
-    return 'Default ($limit)';
+    return 'Implicit ($limit)';
   }
 
   @override
   String kBusinessAccountsAmountSoFar(String amount) {
-    return '$amount (so far)';
+    return '$amount (până acum)';
   }
 
   @override
   String kBusinessAccountsTripsOne(String count) {
-    return '$count trip';
+    return '$count cursă';
   }
 
   @override
   String kBusinessAccountsTripsMany(String count) {
-    return '$count trips';
+    return '$count curse';
   }
 
   @override
   String kBusinessAccountsDeliveriesOne(String count) {
-    return '$count delivery';
+    return '$count livrare';
   }
 
   @override
   String kBusinessAccountsDeliveriesMany(String count) {
-    return '$count deliveries';
+    return '$count livrări';
   }
 
   @override
   String kBusinessAccountsPrepaidWallet(String balance) {
-    return 'Prepaid wallet $balance';
+    return 'Portofel preplătit $balance';
   }
 
   @override
   String kBusinessAccountsDueInDays(String days) {
-    return 'Due in $days days';
+    return 'Scadentă în $days zile';
   }
 
   @override
-  String get kCityRideExtrasYourDriver => 'your driver';
+  String get kCityRideExtrasYourDriver => 'șoferul tău';
 
   @override
-  String get kCityRideExtrasAllToYourDriver => 'All of it goes to your driver.';
+  String get kCityRideExtrasAllToYourDriver => 'Totul merge la șoferul tău.';
 
   @override
   String kCityRideExtrasAllToName(String name) {
-    return 'All of it goes to $name.';
+    return 'Totul merge la $name.';
   }
 
   @override
   String kCityRideExtrasYourDriverGetsPct(String percent) {
-    return 'Your driver gets $percent% of it.';
+    return 'Șoferul tău primește $percent% din el.';
   }
 
   @override
   String kCityRideExtrasNameGetsPct(String name, String percent) {
-    return '$name gets $percent% of it.';
+    return '$name primește $percent% din el.';
   }
 
   @override
   String kCityRideExtrasTipLaterOne(String days) {
-    return 'You can also tip from the receipt for $days day.';
+    return 'Poți da bacșiș și din chitanță timp de $days zi.';
   }
 
   @override
   String kCityRideExtrasTipLaterMany(String days) {
-    return 'You can also tip from the receipt for $days days.';
+    return 'Poți da bacșiș și din chitanță timp de $days zile.';
   }
 
   @override
   String get kCityRideExtrasTipNoBalance =>
-      'Not enough balance for this tip. Top up, or pick the other balance.';
+      'Sold insuficient pentru acest bacșiș. Reîncarcă sau alege celălalt sold.';
 
   @override
   String get kCityRideExtrasTipExpired =>
-      'The time to tip this trip has passed.';
+      'Timpul pentru bacșiș la această cursă a trecut.';
 
   @override
   String get kCityRideExtrasTipAmount =>
-      'That amount can\'t be given as a tip here.';
+      'Această sumă nu poate fi dată ca bacșiș aici.';
 
   @override
-  String get kCityRideExtrasTipOff => 'Tips aren\'t taken here.';
+  String get kCityRideExtrasTipOff => 'Bacșișurile nu sunt acceptate aici.';
 
   @override
-  String get kCityRideExtrasTipOwnTrip => 'You can\'t tip your own trip.';
+  String get kCityRideExtrasTipOwnTrip =>
+      'Nu poți da bacșiș pentru propria cursă.';
 
   @override
   String get kCityRideExtrasCoinUnavailable =>
-      'GET.coin can\'t be used right now.';
+      'GET.coin nu poate fi folosit acum.';
 
   @override
   String get kCityRideExtrasTipFailed =>
-      'The tip didn\'t go through. Please try again.';
+      'Bacșișul nu a fost trimis. Încearcă din nou.';
 
   @override
   String kCityRideExtrasWaitingRuleOne(
@@ -28584,7 +28648,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waiting: the first $free minute after your driver arrives are free, then $perMinute a minute (up to $cap). Scheduled rides count from the booked time.';
+    return 'Așteptare: primul $free minut după sosirea șoferului este gratuit, apoi $perMinute pe minut (până la $cap). Cursele programate se socotesc de la ora rezervată.';
   }
 
   @override
@@ -28593,25 +28657,25 @@ class AppLocalizationsRo extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waiting: the first $free minutes after your driver arrives are free, then $perMinute a minute (up to $cap). Scheduled rides count from the booked time.';
+    return 'Așteptare: primele $free minute după sosirea șoferului sunt gratuite, apoi $perMinute pe minut (până la $cap). Cursele programate se socotesc de la ora rezervată.';
   }
 
   @override
   String get kCityRideExtrasWaitingStartsAtBooked =>
-      'Waiting starts at the booked time';
+      'Așteptarea începe la ora rezervată';
 
   @override
-  String get kCityRideExtrasWaitingCapped => 'Waiting charge (at its most)';
+  String get kCityRideExtrasWaitingCapped => 'Taxă de așteptare (la maximum)';
 
   @override
-  String get kCityRideExtrasWaitingRunning => 'Waiting charge running';
+  String get kCityRideExtrasWaitingRunning => 'Taxa de așteptare curge';
 
   @override
-  String get kCityRideExtrasFreeWaiting => 'Free waiting';
+  String get kCityRideExtrasFreeWaiting => 'Așteptare gratuită';
 
   @override
   String kCityRideExtrasFreeLeft(String time) {
-    return '$time free left';
+    return 'Mai ai $time gratuit';
   }
 
   @override
@@ -28621,897 +28685,904 @@ class AppLocalizationsRo extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waited $minutes min. Free $free min, then $perMinute a minute, up to $cap.';
+    return 'Așteptare de $minutes min. $free min gratuite, apoi $perMinute pe minut, până la $cap.';
   }
 
   @override
   String get kCityRideExtrasTooFarToArrive =>
-      'You\'re too far from the pickup to tap Arrived. Get closer first.';
+      'Ești prea departe de punctul de preluare ca să atingi Am ajuns. Apropie-te mai întâi.';
 
   @override
-  String get kCityRideExtrasLuggageFree => 'Free';
+  String get kCityRideExtrasLuggageFree => 'Gratuit';
 
   @override
   String kCityRideExtrasLuggageFreeThen(String free, String price) {
-    return '$free free, then $price a bag';
+    return '$free gratuite, apoi $price pe bagaj';
   }
 
   @override
   String kCityRideExtrasLuggagePerBag(String price) {
-    return '$price a bag';
+    return '$price pe bagaj';
   }
 
   @override
   String kCityRideExtrasBagsOne(String count) {
-    return '$count bag';
+    return '$count bagaj';
   }
 
   @override
   String kCityRideExtrasBagsMany(String count) {
-    return '$count bags';
+    return '$count bagaje';
   }
 
   @override
-  String get kDateOrderBoxDay => 'DD';
+  String get kDateOrderBoxDay => 'ZZ';
 
   @override
-  String get kDateOrderBoxMonth => 'MM';
+  String get kDateOrderBoxMonth => 'LL';
 
   @override
-  String get kDateOrderBoxYear => 'YYYY';
+  String get kDateOrderBoxYear => 'AAAA';
 
   @override
-  String get kDateOrderPartDay => 'day';
+  String get kDateOrderPartDay => 'zi';
 
   @override
-  String get kDateOrderPartMonth => 'month';
+  String get kDateOrderPartMonth => 'lună';
 
   @override
-  String get kDateOrderPartYear => 'year';
+  String get kDateOrderPartYear => 'an';
 
   @override
-  String get kDateOrderJan => 'Jan';
+  String get kDateOrderJan => 'ian.';
 
   @override
-  String get kDateOrderFeb => 'Feb';
+  String get kDateOrderFeb => 'feb.';
 
   @override
-  String get kDateOrderMar => 'Mar';
+  String get kDateOrderMar => 'mar.';
 
   @override
-  String get kDateOrderApr => 'Apr';
+  String get kDateOrderApr => 'apr.';
 
   @override
-  String get kDateOrderMayShort => 'May';
+  String get kDateOrderMayShort => 'mai';
 
   @override
-  String get kDateOrderJun => 'Jun';
+  String get kDateOrderJun => 'iun.';
 
   @override
-  String get kDateOrderJul => 'Jul';
+  String get kDateOrderJul => 'iul.';
 
   @override
-  String get kDateOrderAug => 'Aug';
+  String get kDateOrderAug => 'aug.';
 
   @override
-  String get kDateOrderSep => 'Sep';
+  String get kDateOrderSep => 'sept.';
 
   @override
-  String get kDateOrderOct => 'Oct';
+  String get kDateOrderOct => 'oct.';
 
   @override
-  String get kDateOrderNov => 'Nov';
+  String get kDateOrderNov => 'nov.';
 
   @override
-  String get kDateOrderDec => 'Dec';
+  String get kDateOrderDec => 'dec.';
 
   @override
-  String get kDateOrderJanuary => 'January';
+  String get kDateOrderJanuary => 'ianuarie';
 
   @override
-  String get kDateOrderFebruary => 'February';
+  String get kDateOrderFebruary => 'februarie';
 
   @override
-  String get kDateOrderMarch => 'March';
+  String get kDateOrderMarch => 'martie';
 
   @override
-  String get kDateOrderApril => 'April';
+  String get kDateOrderApril => 'aprilie';
 
   @override
-  String get kDateOrderMay => 'May';
+  String get kDateOrderMay => 'mai';
 
   @override
-  String get kDateOrderJune => 'June';
+  String get kDateOrderJune => 'iunie';
 
   @override
-  String get kDateOrderJuly => 'July';
+  String get kDateOrderJuly => 'iulie';
 
   @override
-  String get kDateOrderAugust => 'August';
+  String get kDateOrderAugust => 'august';
 
   @override
-  String get kDateOrderSeptember => 'September';
+  String get kDateOrderSeptember => 'septembrie';
 
   @override
-  String get kDateOrderOctober => 'October';
+  String get kDateOrderOctober => 'octombrie';
 
   @override
-  String get kDateOrderNovember => 'November';
+  String get kDateOrderNovember => 'noiembrie';
 
   @override
-  String get kDateOrderDecember => 'December';
+  String get kDateOrderDecember => 'decembrie';
 
   @override
-  String get kDateOrderMon => 'Mon';
+  String get kDateOrderMon => 'lun.';
 
   @override
-  String get kDateOrderTue => 'Tue';
+  String get kDateOrderTue => 'mar.';
 
   @override
-  String get kDateOrderWed => 'Wed';
+  String get kDateOrderWed => 'mie.';
 
   @override
-  String get kDateOrderThu => 'Thu';
+  String get kDateOrderThu => 'joi';
 
   @override
-  String get kDateOrderFri => 'Fri';
+  String get kDateOrderFri => 'vin.';
 
   @override
-  String get kDateOrderSat => 'Sat';
+  String get kDateOrderSat => 'sâm.';
 
   @override
-  String get kDateOrderSun => 'Sun';
+  String get kDateOrderSun => 'dum.';
 
   @override
-  String get kDateOrderEnterDate => 'Enter the date';
+  String get kDateOrderEnterDate => 'Introdu data';
 
   @override
-  String get kDateOrderEnterDayMonthYear => 'Enter the day, month and year';
+  String get kDateOrderEnterDayMonthYear => 'Introdu ziua, luna și anul';
 
   @override
-  String get kDateOrderEnterDayMonth => 'Enter the day and month';
+  String get kDateOrderEnterDayMonth => 'Introdu ziua și luna';
 
   @override
-  String get kDateOrderEnterDayYear => 'Enter the day and year';
+  String get kDateOrderEnterDayYear => 'Introdu ziua și anul';
 
   @override
-  String get kDateOrderEnterMonthYear => 'Enter the month and year';
+  String get kDateOrderEnterMonthYear => 'Introdu luna și anul';
 
   @override
-  String get kDateOrderEnterDay => 'Enter the day';
+  String get kDateOrderEnterDay => 'Introdu ziua';
 
   @override
-  String get kDateOrderEnterMonth => 'Enter the month';
+  String get kDateOrderEnterMonth => 'Introdu luna';
 
   @override
-  String get kDateOrderEnterYear => 'Enter the year';
+  String get kDateOrderEnterYear => 'Introdu anul';
 
   @override
   String get kDateOrderYearFourDigits =>
-      'Enter the year as 4 digits, e.g. 2027';
+      'Introdu anul din 4 cifre, de ex. 2027';
 
   @override
-  String get kDateOrderMonthRange => 'The month must be 01 to 12';
+  String get kDateOrderMonthRange => 'Luna trebuie să fie între 01 și 12';
 
   @override
-  String get kDateOrderDayRange => 'The day must be 01 to 31';
+  String get kDateOrderDayRange => 'Ziua trebuie să fie între 01 și 31';
 
   @override
   String kDateOrderNotRealDate(String day, String month, String year) {
-    return '$day $month $year is not a real date';
+    return '$day $month $year nu este o dată reală';
   }
 
   @override
   String kDateOrderNotRealDateLeap(String day, String month, String year) {
-    return '$day $month $year is not a real date ($year is not a leap year)';
+    return '$day $month $year nu este o dată reală ($year nu este an bisect)';
   }
 
   @override
-  String get kDateOrderNotInPast => 'The date can\'t be in the past';
+  String get kDateOrderNotInPast => 'Data nu poate fi în trecut';
 
   @override
   String kDateOrderNotBefore(String date) {
-    return 'The date can\'t be before $date';
+    return 'Data nu poate fi înainte de $date';
   }
 
   @override
-  String get kDateOrderNotInFuture => 'The date can\'t be in the future';
+  String get kDateOrderNotInFuture => 'Data nu poate fi în viitor';
 
   @override
   String kDateOrderNotAfter(String date) {
-    return 'The date can\'t be after $date';
+    return 'Data nu poate fi după $date';
   }
 
   @override
   String kFareInfoPerKm(String amount) {
-    return 'Fare per km: $amount';
+    return 'Tarif pe km: $amount';
   }
 
   @override
   String kFareInfoPerMinute(String amount) {
-    return 'Fare per minute: $amount';
+    return 'Tarif pe minut: $amount';
   }
 
   @override
   String kFareInfoMinimumFare(String amount) {
-    return 'Minimum fare: $amount';
+    return 'Tarif minim: $amount';
   }
 
   @override
   String kFareInfoBaseFare(String amount) {
-    return 'Base fare: $amount';
+    return 'Tarif de bază: $amount';
   }
 
   @override
   String kFareInfoBookingFee(String amount) {
-    return 'Booking fee: $amount';
+    return 'Taxă de rezervare: $amount';
   }
 
   @override
   String kFareInfoFlagFall(String amount) {
-    return 'Flag fall (first km): $amount';
+    return 'Pornire (primul km): $amount';
   }
 
   @override
   String kFareInfoTaxiThen(String amount) {
-    return 'Then: $amount per 200 m or 36 s';
+    return 'Apoi: $amount la fiecare 200 m sau 36 s';
   }
 
   @override
   String get kFareInfoMeteredNote =>
-      'The fare in the app is an estimate. The final fare is based on the taximeter. The fare on the taximeter may be higher due to traffic and other factors.';
+      'Tariful din aplicație este o estimare. Tariful final se bazează pe aparatul de taxat. Tariful de pe aparat poate fi mai mare din cauza traficului și a altor factori.';
 
   @override
-  String get kFareInfoNotesTitle => 'Fares in the app:';
+  String get kFareInfoNotesTitle => 'Tarifele din aplicație:';
 
   @override
-  String get kFareInfoNoteTraffic => 'take traffic into account';
+  String get kFareInfoNoteTraffic => 'țin cont de trafic';
 
   @override
   String get kFareInfoNoteBeforeRide =>
-      'are calculated before your ride starts';
+      'sunt calculate înainte de începerea cursei';
 
   @override
-  String get kFareInfoNoteNoTolls => 'do not include tolls or waiting fees';
+  String get kFareInfoNoteNoTolls =>
+      'nu includ taxele de drum sau de așteptare';
 
   @override
-  String get kFareInfoHighDemand => 'High demand — fare is higher';
+  String get kFareInfoHighDemand => 'Cerere mare — tarif mai mare';
 
   @override
-  String get kFareInfoLowDemand => 'Low demand — fare is lower';
+  String get kFareInfoLowDemand => 'Cerere mică — tarif mai mic';
 
   @override
   String get kFareInfoHighDemandDetail =>
-      'High demand — fare is temporarily higher';
+      'Cerere mare — tarif temporar mai mare';
 
   @override
-  String get kFareInfoLowDemandDetail =>
-      'Low demand — fare is temporarily lower';
+  String get kFareInfoLowDemandDetail => 'Cerere mică — tarif temporar mai mic';
 
   @override
   String kFareInfoIncludesHighDemand(String amount) {
-    return 'Includes high demand +$amount';
+    return 'Include cerere mare +$amount';
   }
 
   @override
   String kFareInfoHigherByPct(String percent) {
-    return 'Fares are $percent% higher right now because of demand and traffic on this route. They come back down as it eases.';
+    return 'Tarifele sunt acum cu $percent% mai mari din cauza cererii și a traficului pe această rută. Scad din nou când situația se calmează.';
   }
 
   @override
   String get kFareInfoHigher =>
-      'Fares are higher right now because of demand and traffic on this route. They come back down as it eases.';
+      'Tarifele sunt acum mai mari din cauza cererii și a traficului pe această rută. Scad din nou când situația se calmează.';
 
   @override
-  String get kFareOfferEnterFare => 'Enter your fare';
+  String get kFareOfferEnterFare => 'Introdu tariful tău';
 
   @override
   String kFareOfferMinimum(String amount) {
-    return 'Minimum fare is $amount';
+    return 'Tariful minim este $amount';
   }
 
   @override
   String kFareOfferMaximum(String amount) {
-    return 'Maximum fare is $amount';
+    return 'Tariful maxim este $amount';
   }
 
   @override
-  String get kLivenessTurnLeft => 'Turn your head to your left';
+  String get kLivenessTurnLeft => 'Întoarce capul spre stânga';
 
   @override
-  String get kLivenessTurnRight => 'Turn your head to your right';
+  String get kLivenessTurnRight => 'Întoarce capul spre dreapta';
 
   @override
-  String get kLivenessLookUp => 'Look up';
+  String get kLivenessLookUp => 'Privește în sus';
 
   @override
-  String get kLivenessLookDown => 'Look down';
+  String get kLivenessLookDown => 'Privește în jos';
 
   @override
-  String get kLivenessBlink => 'Blink slowly';
+  String get kLivenessBlink => 'Clipește încet';
 
   @override
-  String get kLivenessFaceInFrame => 'Put your face in the frame';
+  String get kLivenessFaceInFrame => 'Pune-ți fața în cadru';
 
   @override
-  String get kLivenessOnlyYou => 'Only you in the picture, please';
+  String get kLivenessOnlyYou => 'Doar tu în imagine, te rog';
 
   @override
-  String get kLivenessCloser => 'Come a little closer';
+  String get kLivenessCloser => 'Apropie-te puțin';
 
   @override
-  String get kLivenessLookStraight => 'Look straight at the camera';
+  String get kLivenessLookStraight => 'Privește drept în cameră';
 
   @override
-  String get kLivenessBackToMiddle => 'Turn your head back to the middle';
+  String get kLivenessBackToMiddle => 'Readu capul la mijloc';
 
   @override
-  String get kLivenessChinUp => 'Lift your chin a little';
+  String get kLivenessChinUp => 'Ridică puțin bărbia';
 
   @override
-  String get kLivenessChinDown => 'Lower your chin a little';
+  String get kLivenessChinDown => 'Coboară puțin bărbia';
 
   @override
-  String get kLivenessOpenEyes => 'Open your eyes';
+  String get kLivenessOpenEyes => 'Deschide ochii';
 
   @override
-  String get kLivenessHoldStill => 'Hold still';
+  String get kLivenessHoldStill => 'Stai nemișcat';
 
   @override
-  String get kMeterConsoleUnknownDriver => 'DRIVER';
+  String get kMeterConsoleUnknownDriver => 'ȘOFER';
 
   @override
-  String get kMeterConsoleGpsReady => 'GPS ready';
+  String get kMeterConsoleGpsReady => 'GPS pregătit';
 
   @override
   String get kMeterConsoleGpsReadyMessage =>
-      'The meter measures the hire on the phone\'s own position.';
+      'Aparatul de taxat măsoară cursa după poziția telefonului.';
 
   @override
-  String get kMeterConsoleLocationOff => 'Location is off';
+  String get kMeterConsoleLocationOff => 'Locația este dezactivată';
 
   @override
   String kMeterConsoleLocationOffMessage(String problem) {
-    return '$problem Allow location access for this app, then start the hire.';
+    return '$problem Permite accesul la locație pentru această aplicație, apoi pornește cursa.';
   }
 
   @override
-  String get kMeterConsoleAcquiringGps => 'Acquiring GPS…';
+  String get kMeterConsoleAcquiringGps => 'Se obține semnalul GPS…';
 
   @override
   String get kMeterConsoleAcquiringGpsMessage =>
-      'No position has arrived yet. The hire starts by itself as soon as the phone has a fix.';
+      'Încă nu a sosit nicio poziție. Cursa pornește singură imediat ce telefonul are semnal.';
 
   @override
-  String get kMeterConsoleVehicleLinked => 'Vehicle linked';
+  String get kMeterConsoleVehicleLinked => 'Vehicul conectat';
 
   @override
   String get kMeterConsoleVehicleLinkedMessage =>
-      'The OBD-II reader is answering. The meter measures the hire on the vehicle\'s own speed.';
+      'Cititorul OBD-II răspunde. Aparatul de taxat măsoară cursa după viteza vehiculului.';
 
   @override
-  String get kMeterConsoleConnecting => 'Connecting to the vehicle…';
+  String get kMeterConsoleConnecting => 'Se conectează la vehicul…';
 
   @override
   String get kMeterConsoleConnectingMessage =>
-      'Linking the OBD-II reader. The hire starts by itself as soon as the vehicle answers.';
+      'Se conectează cititorul OBD-II. Cursa pornește singură imediat ce vehiculul răspunde.';
 
   @override
   String get kMeterConsoleNoReaderSaved =>
-      'No OBD-II reader is saved on this phone';
+      'Niciun cititor OBD-II nu este salvat pe acest telefon';
 
   @override
   String kMeterConsoleReaderUnreachable(String error) {
-    return 'The reader could not be reached: $error';
+    return 'Cititorul nu a putut fi contactat: $error';
   }
 
   @override
-  String get kMeterConsoleNoReaderConnected => 'No OBD-II reader is connected';
+  String get kMeterConsoleNoReaderConnected =>
+      'Niciun cititor OBD-II nu este conectat';
 
   @override
-  String get kMeterConsoleNoVehicleLink => 'No vehicle link';
+  String get kMeterConsoleNoVehicleLink => 'Nicio legătură cu vehiculul';
 
   @override
   String kMeterConsoleNoLinkUseGps(String reason) {
-    return '$reason. Retry the reader, or start this hire on GPS.';
+    return '$reason. Reîncearcă cititorul sau pornește această cursă pe GPS.';
   }
 
   @override
   String kMeterConsoleNoLinkObdRetry(String reason) {
-    return '$reason. This rate card bills on the vehicle\'s OBD-II reader only: retry the reader, or check it in the reader settings.';
+    return '$reason. Acest tarif se calculează doar prin cititorul OBD-II al vehiculului: reîncearcă cititorul sau verifică-l în setările cititorului.';
   }
 
   @override
   String kMeterConsoleNoLinkObdAdd(String reason) {
-    return '$reason. This rate card bills on the vehicle\'s OBD-II reader only: add one in the reader settings.';
+    return '$reason. Acest tarif se calculează doar prin cititorul OBD-II al vehiculului: adaugă unul în setările cititorului.';
   }
 
   @override
   String get kMyQrReferralDescription =>
-      'Friends who scan it sign up with your referral code.';
+      'Prietenii care îl scanează se înscriu cu codul tău de recomandare.';
 
   @override
   String get kMyQrMeDescription =>
-      'Passengers who scan it add you to their My Ride drivers.';
+      'Pasagerii care îl scanează te adaugă la șoferii lor My Ride.';
 
   @override
   String get kMyQrNowDescription =>
-      'Passengers who scan it book you directly. The request comes to you only.';
+      'Pasagerii care îl scanează te rezervă direct. Cererea vine doar la tine.';
 
   @override
-  String get kMyQrActive => 'Active';
+  String get kMyQrActive => 'Activ';
 
   @override
-  String get kMyQrExpired => 'Expired';
+  String get kMyQrExpired => 'Expirat';
 
   @override
-  String get kMyQrTurnedOff => 'Turned off';
+  String get kMyQrTurnedOff => 'Dezactivat';
 
   @override
-  String get kMyQrTtlHour => '1 hour';
+  String get kMyQrTtlHour => '1 oră';
 
   @override
-  String get kMyQrTtlDay => '24 hours';
+  String get kMyQrTtlDay => '24 de ore';
 
   @override
-  String get kMyQrTtlWeek => '7 days';
+  String get kMyQrTtlWeek => '7 zile';
 
   @override
-  String get kMyQrTtlNever => 'Never';
+  String get kMyQrTtlNever => 'Niciodată';
 
   @override
-  String get kMyQrNeverExpires => 'Never expires';
+  String get kMyQrNeverExpires => 'Nu expiră niciodată';
 
   @override
   String kMyQrExpiresInMin(String minutes) {
-    return 'Expires in $minutes min';
+    return 'Expiră în $minutes min';
   }
 
   @override
   String kMyQrExpiresInHours(String hours) {
-    return 'Expires in $hours h';
+    return 'Expiră în $hours h';
   }
 
   @override
   String kMyQrExpiresInDays(String days) {
-    return 'Expires in $days days';
+    return 'Expiră în $days zile';
   }
 
   @override
-  String get kMyQrSignInToBook => 'Sign in to book this driver.';
+  String get kMyQrSignInToBook => 'Conectează-te pentru a rezerva acest șofer.';
 
   @override
-  String get kMyQrSignInToAdd => 'Sign in to add this driver to My Ride.';
+  String get kMyQrSignInToAdd =>
+      'Conectează-te pentru a adăuga acest șofer în My Ride.';
 
   @override
-  String get kMyQrCodeExpired => 'This code has expired. Ask for a new one.';
+  String get kMyQrCodeExpired => 'Acest cod a expirat. Cere unul nou.';
 
   @override
-  String get kMyQrNotGetRideCode => 'This code isn\'t a GET.ride code.';
+  String get kMyQrNotGetRideCode => 'Acest cod nu este un cod GET.ride.';
 
   @override
   String get kMyQrTooManyTried =>
-      'Too many codes tried. Please wait a while and try again.';
+      'Prea multe coduri încercate. Așteaptă puțin și încearcă din nou.';
 
   @override
   String get kMyQrCantReadYet =>
-      'This code can\'t be read yet. Please try again later.';
+      'Acest cod nu poate fi citit încă. Încearcă din nou mai târziu.';
 
   @override
   String get kMyQrCouldntUpdate =>
-      'Couldn\'t update the code. Please try again.';
+      'Codul nu a putut fi actualizat. Încearcă din nou.';
 
   @override
-  String get kMyQrPickExpiry => 'Pick when the code should expire.';
+  String get kMyQrPickExpiry => 'Alege când să expire codul.';
 
   @override
-  String get kMyQrForDrivers => 'GET.me and GET.now codes are for drivers.';
+  String get kMyQrForDrivers =>
+      'Codurile GET.me și GET.now sunt pentru șoferi.';
 
   @override
   String get kMyQrDriverCantUse =>
-      'Your driver account can\'t use this code right now.';
+      'Contul tău de șofer nu poate folosi acest cod acum.';
 
   @override
-  String get kMyQrFinishSetup => 'Finish setting up your account first.';
+  String get kMyQrFinishSetup => 'Termină mai întâi configurarea contului.';
 
   @override
-  String get kMyQrNotFound => 'That code was not found.';
+  String get kMyQrNotFound => 'Codul nu a fost găsit.';
 
   @override
   String get kMyQrOnlyLast10 =>
-      'Only your last 10 codes can be used again. Make a new one instead.';
+      'Doar ultimele tale 10 coduri pot fi refolosite. Creează unul nou.';
 
   @override
   String get kMyQrTooManyChanges =>
-      'Too many changes. Please wait a while and try again.';
+      'Prea multe modificări. Așteaptă puțin și încearcă din nou.';
 
   @override
   String get kMyQrNowExpired =>
-      'This GET.now code has expired. Ask the driver for their current code.';
+      'Acest cod GET.now a expirat. Cere-i șoferului codul actual.';
 
   @override
   String get kMyQrSelfBooking =>
-      'You can\'t book yourself with your own GET.now code.';
+      'Nu te poți rezerva pe tine cu propriul cod GET.now.';
 
   @override
   String get kMyQrDriverUnavailable =>
-      'This driver can\'t take rides right now.';
+      'Acest șofer nu poate prelua curse acum.';
 
   @override
   String get kMyQrBookingNotAvailable =>
-      'Booking a driver by QR isn\'t available yet. Please try again later.';
+      'Rezervarea unui șofer prin QR nu este încă disponibilă. Încearcă din nou mai târziu.';
 
   @override
   String get kMyQrServiceTooLow =>
-      'This driver\'s vehicle can\'t take this service. Choose another service, or book without the code.';
+      'Vehiculul acestui șofer nu poate face acest serviciu. Alege alt serviciu sau rezervă fără cod.';
 
   @override
-  String get kMyQrReferralCode => 'Referral code';
+  String get kMyQrReferralCode => 'Cod de recomandare';
 
   @override
-  String get kMyQrMyRideCode => 'My Ride code';
+  String get kMyQrMyRideCode => 'Cod My Ride';
 
   @override
   String kMyQrKindCode(String kind) {
-    return '$kind code';
+    return 'Cod $kind';
   }
 
   @override
   String get kOnlineSelfieNewPhone =>
-      'You are using a new phone. Take a quick selfie so we know it is you.';
+      'Folosești un telefon nou. Fă un selfie rapid ca să știm că ești tu.';
 
   @override
   String get kOnlineSelfieRandomCheck =>
-      'Random safety check. Take a quick selfie before you go online.';
+      'Verificare de siguranță aleatorie. Fă un selfie rapid înainte să intri online.';
 
   @override
-  String get kOnlineSelfieMatch => 'Thanks, it is you. You are online.';
+  String get kOnlineSelfieMatch => 'Mulțumim, ești tu. Ești online.';
 
   @override
   String get kOnlineSelfieLow =>
-      'Saved for the admin to check. You are online.';
+      'Salvat pentru verificare de către administrator. Ești online.';
 
   @override
   String get kOnlineSelfieNotChecked =>
-      'Saved for the admin to compare. You are online.';
+      'Salvat pentru comparare de către administrator. Ești online.';
 
   @override
-  String get kPermitsStatusWith => 'With permit';
+  String get kPermitsStatusWith => 'Cu permis';
 
   @override
-  String get kPermitsStatusWithout => 'Without';
+  String get kPermitsStatusWithout => 'Fără';
 
   @override
-  String get kPermitsStatusBypass => 'Bypass';
+  String get kPermitsStatusBypass => 'Derogare';
 
   @override
-  String get kPermitsStatusExpired => 'Expired';
+  String get kPermitsStatusExpired => 'Expirat';
 
   @override
-  String get kPermitsStatusNone => 'Not required';
+  String get kPermitsStatusNone => 'Nu este necesar';
 
   @override
-  String get kPermitsPermits => 'Permits';
+  String get kPermitsPermits => 'Permise';
 
   @override
-  String get kPermitsExpiresToday => 'Expires today';
+  String get kPermitsExpiresToday => 'Expiră azi';
 
   @override
   String kPermitsExpiresInDayOne(String days) {
-    return 'Expires in $days day';
+    return 'Expiră în $days zi';
   }
 
   @override
   String kPermitsExpiresInDaysMany(String days) {
-    return 'Expires in $days days';
+    return 'Expiră în $days zile';
   }
 
   @override
-  String get kPermitsPermitValid => 'Permit valid';
+  String get kPermitsPermitValid => 'Permis valabil';
 
   @override
   String kPermitsBypassUntil(String date) {
-    return 'Bypass until $date';
+    return 'Derogare până la $date';
   }
 
   @override
-  String get kPermitsPermitExpired => 'Permit expired';
+  String get kPermitsPermitExpired => 'Permis expirat';
 
   @override
-  String get kPermitsWaitingForReview => 'Waiting for review';
+  String get kPermitsWaitingForReview => 'Se așteaptă verificarea';
 
   @override
-  String get kPermitsNoPermitYet => 'No permit yet';
+  String get kPermitsNoPermitYet => 'Încă nu ai permis';
 
   @override
   String kPermitsYourPermitExpiresOn(String permit, String date) {
-    return 'Your $permit expires on $date.';
+    return '$permit expiră pe $date.';
   }
 
   @override
-  String get kPermitsNewWillAppear => 'The new permit will appear here.';
+  String get kPermitsNewWillAppear => 'Noul permis va apărea aici.';
 
   @override
-  String get kPermitsUploadRenewed => 'Upload the renewed permit in Documents.';
+  String get kPermitsUploadRenewed => 'Încarcă permisul reînnoit în Documente.';
 
   @override
   String kPermitsExpiredCantGoOnline(String permit) {
-    return '$permit expired: you can\'t go online for rides.';
+    return '$permit a expirat: nu poți intra online pentru curse.';
   }
 
   @override
   String kPermitsExpiredCantGoOnlineWith(String permit, String plate) {
-    return '$permit expired: you can\'t go online for rides with $plate.';
+    return '$permit a expirat: nu poți intra online pentru curse cu $plate.';
   }
 
   @override
   String kPermitsMissingCantGoOnline(String permit) {
-    return 'No $permit: you can\'t go online for rides.';
+    return 'Fără $permit: nu poți intra online pentru curse.';
   }
 
   @override
   String kPermitsMissingCantGoOnlineWith(String permit, String plate) {
-    return 'No $permit: you can\'t go online for rides with $plate.';
+    return 'Fără $permit: nu poți intra online pentru curse cu $plate.';
   }
 
   @override
   String get kPermitsNotifiedWhenUploaded =>
-      'You\'ll be notified when it\'s uploaded.';
+      'Vei fi anunțat când este încărcat.';
 
   @override
-  String get kPermitsUploadInDocuments => 'Upload it in Documents.';
+  String get kPermitsUploadInDocuments => 'Încarcă-l în Documente.';
 
   @override
-  String get kRaiseNudgeFewDrivers => 'Few drivers nearby';
+  String get kRaiseNudgeFewDrivers => 'Puțini șoferi în apropiere';
 
   @override
   String kRaiseNudgeNearestDriver(String minutes) {
-    return 'Nearest driver about $minutes min away';
+    return 'Cel mai apropiat șofer la aproximativ $minutes min';
   }
 
   @override
-  String get kRouteEstimateToll => 'Toll';
+  String get kRouteEstimateToll => 'Taxă de drum';
 
   @override
-  String get kRouteEstimateTollRoad => 'Toll road';
+  String get kRouteEstimateTollRoad => 'Drum cu taxă';
 
   @override
-  String get kRouteEstimateAi => 'AI';
+  String get kRouteEstimateAi => 'IA';
 
   @override
-  String get kRouteEstimateRoad => 'Road';
+  String get kRouteEstimateRoad => 'Drum';
 
   @override
   String get kRouteEstimateWazeExplainer =>
-      'Distance, travel time and tolls from Waze live traffic';
+      'Distanța, durata și taxele de drum din traficul live Waze';
 
   @override
   String get kRouteEstimateGmapExplainer =>
-      'Distance and travel time from Google Maps live traffic';
+      'Distanța și durata din traficul live Google Maps';
 
   @override
   String get kRouteEstimateAppleExplainer =>
-      'Distance and travel time from Apple Maps';
+      'Distanța și durata din Apple Maps';
 
   @override
   String get kRouteEstimateAiExplainer =>
-      'Fare and travel time worked out by AI from current traffic and demand';
+      'Tariful și durata calculate de IA după traficul și cererea actuale';
 
   @override
   String get kRouteEstimateRoadExplainer =>
-      'Road distance and usual travel time. Live traffic was not available for this trip';
+      'Distanța pe drum și durata obișnuită. Traficul live nu a fost disponibil pentru această călătorie';
 
   @override
-  String get kRouteEstimateWazeSpoken => 'Waze live traffic estimate';
+  String get kRouteEstimateWazeSpoken => 'Estimare după traficul live Waze';
 
   @override
-  String get kRouteEstimateGmapSpoken => 'Google Maps live traffic estimate';
+  String get kRouteEstimateGmapSpoken =>
+      'Estimare după traficul live Google Maps';
 
   @override
-  String get kRouteEstimateAppleSpoken => 'Apple Maps estimate';
+  String get kRouteEstimateAppleSpoken => 'Estimare Apple Maps';
 
   @override
-  String get kRouteEstimateAiSpoken => 'AI estimate';
+  String get kRouteEstimateAiSpoken => 'Estimare IA';
 
   @override
-  String get kRouteEstimateRoadSpoken => 'Road estimate without live traffic';
+  String get kRouteEstimateRoadSpoken => 'Estimare pe drum fără trafic live';
 
   @override
   String kRouteEstimateHeavyTraffic(String minutes) {
-    return 'Heavy traffic now: the drive takes about $minutes min longer than on clear roads.';
+    return 'Trafic intens acum: drumul durează cu aproximativ $minutes min mai mult decât pe drumuri libere.';
   }
 
   @override
   String kRouteEstimateLightTraffic(String minutes) {
-    return 'Light traffic now: the drive takes about $minutes min less than usual.';
+    return 'Trafic lejer acum: drumul durează cu aproximativ $minutes min mai puțin decât de obicei.';
   }
 
   @override
   String get kRouteEstimateHeavierThanUsual =>
-      'Heavier traffic than usual on this route right now.';
+      'Trafic mai intens decât de obicei pe această rută acum.';
 
   @override
   String get kRouteEstimateLighterThanUsual =>
-      'Lighter traffic than usual on this route right now.';
+      'Trafic mai lejer decât de obicei pe această rută acum.';
 
   @override
   String get kRouteEstimateTrafficUnavailableTitle =>
-      'Unable to fetch current traffic conditions';
+      'Nu se pot obține condițiile actuale de trafic';
 
   @override
   String get kRouteEstimateTrafficUnavailableMessage =>
-      'Actual travel time and distance may vary';
+      'Durata și distanța reale pot varia';
 
   @override
-  String get kTaxiMeterNoSignal => 'No signal';
+  String get kTaxiMeterNoSignal => 'Fără semnal';
 
   @override
   String get kTaxiMeterObdOnly =>
-      'This rate card bills on the vehicle\'s OBD-II reader only. Connect the reader (OBD-II reader, top right) before starting.';
+      'Acest tarif se calculează doar prin cititorul OBD-II al vehiculului. Conectează cititorul (cititor OBD-II, dreapta sus) înainte de a începe.';
 
   @override
-  String get kTaxiMeterNoSignalCaps => 'NO SIGNAL';
+  String get kTaxiMeterNoSignalCaps => 'FĂRĂ SEMNAL';
 
   @override
   String get kBleOffTurnOn =>
-      'Bluetooth is off. Turn it on to use a Bluetooth device.';
+      'Bluetooth este oprit. Pornește-l ca să folosești un dispozitiv Bluetooth.';
 
   @override
   String get kBleNotAllowed =>
-      'GET.ride is not allowed to use Bluetooth. Allow it in the phone\'s settings for this app.';
+      'GET.ride nu are voie să folosească Bluetooth. Permite-i din setările telefonului pentru această aplicație.';
 
   @override
-  String get kBleNoLe => 'This device has no Bluetooth LE.';
+  String get kBleNoLe => 'Acest dispozitiv nu are Bluetooth LE.';
 
   @override
   String get kBleNotReadyYet =>
-      'Bluetooth is not ready yet. Try again in a moment.';
+      'Bluetooth nu este încă pregătit. Încearcă din nou imediat.';
 
   @override
   String get kBleBrowser =>
-      'A browser cannot connect to Bluetooth devices. Use the phone app.';
+      'Un browser nu se poate conecta la dispozitive Bluetooth. Folosește aplicația de pe telefon.';
 
   @override
-  String get kBleOff => 'Bluetooth is off';
+  String get kBleOff => 'Bluetooth este oprit';
 
   @override
-  String get kBleCantBeFound => 'This phone can\'t be found over Bluetooth';
+  String get kBleCantBeFound =>
+      'Acest telefon nu poate fi găsit prin Bluetooth';
 
   @override
-  String get kBleNotReady => 'Bluetooth isn\'t ready';
+  String get kBleNotReady => 'Bluetooth nu este pregătit';
 
   @override
   String get kPaymentsRepositoryInvalidAmount =>
-      'That amount can\'t be paid. Check the minimum and maximum.';
+      'Această sumă nu poate fi plătită. Verifică minimul și maximul.';
 
   @override
   String get kPaymentsRepositoryTooMany =>
-      'Too many payments in the last hour. Try again later.';
+      'Prea multe plăți în ultima oră. Încearcă mai târziu.';
 
   @override
   String get kPaymentsRepositoryTopUpUnavailable =>
-      'Top-up isn\'t available right now.';
+      'Reîncărcarea nu este disponibilă acum.';
 
   @override
-  String get kPaymentsRepositorySignIn => 'Sign in again to pay.';
+  String get kPaymentsRepositorySignIn =>
+      'Conectează-te din nou pentru a plăti.';
 
   @override
   String get kPaymentsRepositoryProviderFailed =>
-      'The payment provider couldn\'t start the payment. Try again later.';
+      'Furnizorul de plăți nu a putut porni plata. Încearcă mai târziu.';
 
   @override
   String get kPaymentsRepositoryNotStarted =>
-      'The payment couldn\'t be started. Check your connection and try again.';
+      'Plata nu a putut fi pornită. Verifică conexiunea și încearcă din nou.';
 
   @override
   String kRidePaymentBalance(String amount) {
-    return 'Balance $amount';
+    return 'Sold $amount';
   }
 
   @override
-  String get kRidePaymentNotEnoughBalance => 'Not enough balance';
+  String get kRidePaymentNotEnoughBalance => 'Sold insuficient';
 
   @override
-  String get kRidePaymentNotAvailableNow => 'Not available right now';
+  String get kRidePaymentNotAvailableNow => 'Indisponibil acum';
 
   @override
   String kRidePaymentCoinsNeeded(String needed, String balance) {
-    return '$needed needed · balance $balance';
+    return '$needed necesari · sold $balance';
   }
 
   @override
-  String get kRidePaymentNotEnoughCoin => 'Not enough GET.coin';
+  String get kRidePaymentNotEnoughCoin => 'GET.coin insuficienți';
 
   @override
-  String get kRidePaymentNotAvailableYet => 'Not available yet';
+  String get kRidePaymentNotAvailableYet => 'Încă indisponibil';
 
   @override
   String get kRidePaymentTimeout =>
-      'The payment wasn\'t confirmed in time. Trying again won\'t charge you twice.';
+      'Plata nu a fost confirmată la timp. Dacă încerci din nou, nu vei fi taxat de două ori.';
 
   @override
-  String get kRidePaymentInsufficient => 'Not enough balance to pay this ride.';
+  String get kRidePaymentInsufficient =>
+      'Sold insuficient pentru a plăti această cursă.';
 
   @override
   String get kRidePaymentAmountChanged =>
-      'The amount to pay has changed. Check it and pay again.';
+      'Suma de plată s-a schimbat. Verific-o și plătește din nou.';
 
   @override
   String get kRidePaymentCoinUnavailable =>
-      'GET.coin can\'t be used right now.';
+      'GET.coin nu poate fi folosit acum.';
 
   @override
-  String get kRidePaymentNotComplete => 'The trip isn\'t complete yet.';
+  String get kRidePaymentNotComplete => 'Cursa nu s-a încheiat încă.';
 
   @override
-  String get kRidePaymentSignIn => 'Sign in again to pay for this ride.';
+  String get kRidePaymentSignIn =>
+      'Conectează-te din nou pentru a plăti această cursă.';
 
   @override
-  String get kRidePaymentNoDriver => 'This ride has no driver to pay.';
+  String get kRidePaymentNoDriver => 'Această cursă nu are șofer de plătit.';
 
   @override
-  String get kRidePaymentFailed =>
-      'The payment didn\'t go through. Please try again.';
+  String get kRidePaymentFailed => 'Plata nu a reușit. Încearcă din nou.';
 
   @override
   String kRidePaymentPaidCash(String amount) {
-    return '$amount paid in cash';
+    return '$amount plătit numerar';
   }
 
   @override
   String kRidePaymentPaidWallet(String amount) {
-    return '$amount paid with GET.wallet';
+    return '$amount plătit cu GET.wallet';
   }
 
   @override
   String kRidePaymentPaidCoin(String amount) {
-    return '$amount paid with GET.coin';
+    return '$amount plătit cu GET.coin';
   }
 
   @override
   String kRidePaymentChargedBusiness(String amount) {
-    return '$amount charged to the business account';
+    return '$amount taxat din contul de firmă';
   }
 
   @override
   String kRidePaymentPaid(String amount) {
-    return '$amount paid';
+    return '$amount plătit';
   }
 
   @override
-  String get kDemoAccountWrongCode => 'That isn\'t the demo code.';
+  String get kDemoAccountWrongCode => 'Acesta nu este codul demo.';
 
   @override
   String get kDemoAccountOff =>
-      'The demo account is switched off right now. Go back and sign in with your own number.';
+      'Contul demo este dezactivat acum. Întoarce-te și conectează-te cu propriul număr.';
 
   @override
   String get kDemoAccountTooManyTriesMinute =>
-      'Too many tries. Try again in a minute.';
+      'Prea multe încercări. Încearcă din nou peste un minut.';
 
   @override
   String kDemoAccountTooManyTriesMinutes(String minutes) {
-    return 'Too many tries. Try again in $minutes minutes.';
+    return 'Prea multe încercări. Încearcă din nou peste $minutes minute.';
   }
 
   @override
-  String get kDemoAccountEnterCode => 'Enter the 6-digit demo code.';
+  String get kDemoAccountEnterCode => 'Introdu codul demo din 6 cifre.';
 
   @override
   String get kDemoAccountUnreachable =>
-      'Couldn\'t reach sign-in. Check your connection and try again.';
+      'Conectarea nu a putut fi accesată. Verifică conexiunea și încearcă din nou.';
 
   @override
   String get kDemoAccountGone =>
-      'This account was reset or removed, so you\'ve been signed out. Sign in again to carry on.';
+      'Acest cont a fost resetat sau șters, așa că ai fost deconectat. Conectează-te din nou pentru a continua.';
 
   @override
   String kRideStopsStopN(String number) {
-    return 'Stop $number';
+    return 'Oprirea $number';
   }
 
   @override
-  String get kStreetHailNoRoute => 'No route found';
+  String get kStreetHailNoRoute => 'Niciun traseu găsit';
 
   @override
   String kStreetHailRoute(String km, String minutes) {
@@ -29520,162 +29591,164 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kTripChargesTollsNotAmount =>
-      'Enter the tolls as an amount, e.g. 5.50.';
+      'Introdu taxele de drum ca sumă, de ex. 5.50.';
 
   @override
   String get kTripChargesOtherNotAmount =>
-      'Enter the other charges as an amount, e.g. 3.00.';
+      'Introdu celelalte costuri ca sumă, de ex. 3.00.';
 
   @override
   String kTripChargesTooBig(String max) {
-    return 'A charge can be at most $max.';
+    return 'Un cost poate fi de cel mult $max.';
   }
 
   @override
-  String get kTripChargesSayWhatFor => 'Say what the other charges are for.';
+  String get kTripChargesSayWhatFor =>
+      'Spune pentru ce sunt celelalte costuri.';
 
   @override
   String kTripChargesNoteTooLong(String max) {
-    return 'Keep the note under $max characters.';
+    return 'Nota trebuie să aibă sub $max caractere.';
   }
 
   @override
   String get kTripProgressPassengerAgreedCancel =>
-      'The passenger agreed to cancel this ride.';
+      'Pasagerul a acceptat să anuleze această cursă.';
 
   @override
-  String get kTripProgressRideCancelled => 'This ride was cancelled.';
+  String get kTripProgressRideCancelled => 'Această cursă a fost anulată.';
 
   @override
   String kTripProgressPassengerCancelledWhy(String reason) {
-    return 'The passenger cancelled this ride: $reason';
+    return 'Pasagerul a anulat această cursă: $reason';
   }
 
   @override
-  String get kPaymentTypesCash => 'Cash';
+  String get kPaymentTypesCash => 'Numerar';
 
   @override
-  String get kProvidedPermitsWaiting => 'Waiting for GET.ride to upload it';
+  String get kProvidedPermitsWaiting =>
+      'Se așteaptă încărcarea de către GET.ride';
 
   @override
-  String get kProvidedPermitsUploaded => 'Uploaded by GET.ride';
+  String get kProvidedPermitsUploaded => 'Încărcat de GET.ride';
 
   @override
-  String get kProvidedPermitsVehiclePermit => 'Vehicle permit';
+  String get kProvidedPermitsVehiclePermit => 'Permisul vehiculului';
 
   @override
   String kDriverPermitIcMismatch(String permitIc, String profileIc) {
-    return 'The IC number on your taxi driver permit ($permitIc) does not match your profile ($profileIc). Update your documents so they match.';
+    return 'Numărul IC de pe permisul tău de șofer de taxi ($permitIc) nu corespunde cu profilul tău ($profileIc). Actualizează-ți documentele ca să corespundă.';
   }
 
   @override
   String get kDriverPermitExpired =>
-      'Your taxi driver permit has expired. Renew it and upload the new permit.';
+      'Permisul tău de șofer de taxi a expirat. Reînnoiește-l și încarcă noul permis.';
 
   @override
   String kDriverPermitPlateMismatch(String plate, String permitPlate) {
-    return 'The vehicle you are driving ($plate) is not the one on your permit ($permitPlate). Choose the matching vehicle.';
+    return 'Vehiculul pe care îl conduci ($plate) nu este cel de pe permis ($permitPlate). Alege vehiculul corespunzător.';
   }
 
   @override
   String get kDocumentAiDocumentNumberMultiple =>
-      'Document number (multiple found)';
+      'Numărul documentului (s-au găsit mai multe)';
 
   @override
-  String get kDocumentAiDocumentNumber => 'Document number';
+  String get kDocumentAiDocumentNumber => 'Numărul documentului';
 
   @override
-  String get kDocumentAiStartDate => 'Start date';
+  String get kDocumentAiStartDate => 'Data de început';
 
   @override
-  String get kDocumentAiExpiryDate => 'Expiry date';
+  String get kDocumentAiExpiryDate => 'Data expirării';
 
   @override
-  String get kDocumentAiInsuranceProvider => 'Insurance provider';
+  String get kDocumentAiInsuranceProvider => 'Asigurător';
 
   @override
-  String get kDocumentAiPwdFlag => 'PWD flag';
+  String get kDocumentAiPwdFlag => 'Indicator persoană cu dizabilități';
 
   @override
   String get kDocumentAiNotSetUp =>
-      'AI checks are not set up. An admin will review it.';
+      'Verificările IA nu sunt configurate. Un administrator îl va verifica.';
 
   @override
-  String get kDocumentAiOff => 'An admin will review it.';
+  String get kDocumentAiOff => 'Un administrator îl va verifica.';
 
   @override
   String get kDocumentAiTooLarge =>
-      'The photo is too large to check automatically. An admin will review it.';
+      'Fotografia este prea mare pentru verificarea automată. Un administrator o va verifica.';
 
   @override
   String get kDocumentAiNotDeployed =>
-      'AI checks are not available yet. An admin will review it.';
+      'Verificările IA nu sunt încă disponibile. Un administrator îl va verifica.';
 
   @override
   String get kDocumentAiSignedOut =>
-      'Sign in again to check documents automatically. An admin will review it.';
+      'Conectează-te din nou pentru verificarea automată a documentelor. Un administrator îl va verifica.';
 
   @override
   String get kDocumentAiFailed =>
-      'Couldn\'t check it automatically. An admin will review it.';
+      'Nu a putut fi verificat automat. Un administrator îl va verifica.';
 
   @override
-  String get kHomeLayoutSearchDefault => 'Where to & for how much?';
+  String get kHomeLayoutSearchDefault => 'Unde și pe cât?';
 
   @override
   String get kRideSafetySosReminder =>
-      'Safety reports go to the safety team first, any time of day. In danger now? Use SOS.';
+      'Raportările de siguranță ajung mai întâi la echipa de siguranță, la orice oră. Ești în pericol acum? Folosește SOS.';
 
   @override
   String kRideSafetyCoverLine(String insurer, String policy, String amount) {
-    return 'Passenger personal accident cover by $insurer, policy $policy, up to $amount.';
+    return 'Asigurare de accidente pentru pasageri de la $insurer, polița $policy, până la $amount.';
   }
 
   @override
   String get kRideSafetyClaim =>
-      'To claim: report the trip below. Cover details are set by the admin per region.';
+      'Pentru despăgubire: raportează călătoria mai jos. Detaliile asigurării sunt stabilite de administrator pe regiune.';
 
   @override
   String kRideSafetyClaimCall(String hotline) {
-    return 'To claim: report the trip below or call $hotline. Cover details are set by the admin per region.';
+    return 'Pentru despăgubire: raportează călătoria mai jos sau sună la $hotline. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
   String kRideSafetyClaimWithinOne(String days) {
-    return 'To claim: report the trip below within $days day. Cover details are set by the admin per region.';
+    return 'Pentru despăgubire: raportează călătoria mai jos în $days zi. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
   String kRideSafetyClaimWithinMany(String days) {
-    return 'To claim: report the trip below within $days days. Cover details are set by the admin per region.';
+    return 'Pentru despăgubire: raportează călătoria mai jos în $days zile. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
   String kRideSafetyClaimCallWithinOne(String hotline, String days) {
-    return 'To claim: report the trip below or call $hotline within $days day. Cover details are set by the admin per region.';
+    return 'Pentru despăgubire: raportează călătoria mai jos sau sună la $hotline în $days zi. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
   String kRideSafetyClaimCallWithinMany(String hotline, String days) {
-    return 'To claim: report the trip below or call $hotline within $days days. Cover details are set by the admin per region.';
+    return 'Pentru despăgubire: raportează călătoria mai jos sau sună la $hotline în $days zile. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
-  String get kRideSafetyPermit => 'Permit';
+  String get kRideSafetyPermit => 'Permis';
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return 'Driver licensed: $permit.';
+    return 'Șofer autorizat: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return 'Driver licensed by $issuer: $permit.';
+    return 'Șofer autorizat de $issuer: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return 'Driver licensed: $permit valid to $date.';
+    return 'Șofer autorizat: $permit valabil până la $date.';
   }
 
   @override
@@ -29684,278 +29757,278 @@ class AppLocalizationsRo extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return 'Driver licensed by $issuer: $permit valid to $date.';
+    return 'Șofer autorizat de $issuer: $permit valabil până la $date.';
   }
 
   @override
-  String get kRideSafetyThisDriver => 'this driver';
+  String get kRideSafetyThisDriver => 'acest șofer';
 
   @override
-  String get kRideSafetyCoveredTitle => 'You were covered on this trip';
+  String get kRideSafetyCoveredTitle => 'Ai fost asigurat în această călătorie';
 
   @override
-  String get kRideSafetyPermitTitle => 'Your driver\'s permit';
+  String get kRideSafetyPermitTitle => 'Permisul șoferului tău';
 
   @override
   String get kRideSafetyReportSent =>
-      'Report sent: ticket. Support replies in Help › My tickets.';
+      'Raport trimis: tichet. Asistența răspunde în Ajutor › Tichetele mele.';
 
   @override
   String kRideSafetyReportSentNumber(String number) {
-    return 'Report sent: ticket #$number. Support replies in Help › My tickets.';
+    return 'Raport trimis: tichetul #$number. Asistența răspunde în Ajutor › Tichetele mele.';
   }
 
   @override
   String kRideSafetyReportSentCategory(String category) {
-    return 'Report sent: ticket ($category). Support replies in Help › My tickets.';
+    return 'Raport trimis: tichet ($category). Asistența răspunde în Ajutor › Tichetele mele.';
   }
 
   @override
   String kRideSafetyReportSentNumberCategory(String number, String category) {
-    return 'Report sent: ticket #$number ($category). Support replies in Help › My tickets.';
+    return 'Raport trimis: tichetul #$number ($category). Asistența răspunde în Ajutor › Tichetele mele.';
   }
 
   @override
   String kRideSafetyDriverBlocked(String driver) {
-    return '$driver is blocked.';
+    return '$driver este blocat.';
   }
 
   @override
   String kRideSafetyCouldNotBlock(String driver, String error) {
-    return 'We couldn\'t block $driver: $error';
+    return 'Nu l-am putut bloca pe $driver: $error';
   }
 
   @override
   String kRideSafetyBlockSheet(String driver) {
-    return 'You won\'t be matched with $driver again: they won\'t see your requests and you won\'t get their offers. They aren\'t told. You can unblock them in Settings › Blocked drivers.';
+    return 'Nu vei mai fi potrivit cu $driver: nu îți va vedea cererile și nu vei primi ofertele lui. Nu este anunțat. Îl poți debloca în Setări › Șoferi blocați.';
   }
 
   @override
-  String get kRideSafetyDriver => 'Driver';
+  String get kRideSafetyDriver => 'Șofer';
 
   @override
   String kRideSafetyBlockedOn(String date) {
-    return 'blocked $date';
+    return 'blocat la $date';
   }
 
   @override
-  String get kRideSafetySortNewest => 'Newest';
+  String get kRideSafetySortNewest => 'Cele mai noi';
 
   @override
-  String get kRideSafetySortPrice => 'Price';
+  String get kRideSafetySortPrice => 'Preț';
 
   @override
-  String get kRideSafetySortDistance => 'Distance';
+  String get kRideSafetySortDistance => 'Distanță';
 
   @override
-  String get kRideSafetyAllRequests => 'All requests near you, nearest first';
+  String get kRideSafetyAllRequests =>
+      'Toate cererile din apropiere, cele mai apropiate primele';
 
   @override
   String kRideSafetyFromFare(String fare) {
-    return 'From $fare';
+    return 'De la $fare';
   }
 
   @override
   String kRideSafetyWithinKm(String km) {
-    return 'within $km km';
+    return 'pe o rază de $km km';
   }
 
   @override
-  String get kRideSafetyNewestFirst => 'newest first';
+  String get kRideSafetyNewestFirst => 'cele mai noi primele';
 
   @override
-  String get kRideSafetyHighestFareFirst => 'highest fare first';
+  String get kRideSafetyHighestFareFirst => 'tariful cel mai mare primul';
 
   @override
-  String get kRideSafetyNearestFirst => 'nearest first';
+  String get kRideSafetyNearestFirst => 'cele mai apropiate primele';
 
   @override
   String kRideSafetyHiddenOne(String count) {
-    return '$count request hidden by your filters';
+    return '$count cerere ascunsă de filtrele tale';
   }
 
   @override
   String kRideSafetyHiddenMany(String count) {
-    return '$count requests hidden by your filters';
+    return '$count cereri ascunse de filtrele tale';
   }
 
   @override
-  String get kTelematicsMon => 'Mon';
+  String get kTelematicsMon => 'lun.';
 
   @override
-  String get kTelematicsTue => 'Tue';
+  String get kTelematicsTue => 'mar.';
 
   @override
-  String get kTelematicsWed => 'Wed';
+  String get kTelematicsWed => 'mie.';
 
   @override
-  String get kTelematicsThu => 'Thu';
+  String get kTelematicsThu => 'joi';
 
   @override
-  String get kTelematicsFri => 'Fri';
+  String get kTelematicsFri => 'vin.';
 
   @override
-  String get kTelematicsSat => 'Sat';
+  String get kTelematicsSat => 'sâm.';
 
   @override
-  String get kTelematicsSun => 'Sun';
+  String get kTelematicsSun => 'dum.';
 
   @override
-  String get kTelematicsJan => 'Jan';
+  String get kTelematicsJan => 'ian.';
 
   @override
-  String get kTelematicsFeb => 'Feb';
+  String get kTelematicsFeb => 'feb.';
 
   @override
-  String get kTelematicsMar => 'Mar';
+  String get kTelematicsMar => 'mar.';
 
   @override
-  String get kTelematicsApr => 'Apr';
+  String get kTelematicsApr => 'apr.';
 
   @override
-  String get kTelematicsMay => 'May';
+  String get kTelematicsMay => 'mai';
 
   @override
-  String get kTelematicsJun => 'Jun';
+  String get kTelematicsJun => 'iun.';
 
   @override
-  String get kTelematicsJul => 'Jul';
+  String get kTelematicsJul => 'iul.';
 
   @override
-  String get kTelematicsAug => 'Aug';
+  String get kTelematicsAug => 'aug.';
 
   @override
-  String get kTelematicsSep => 'Sep';
+  String get kTelematicsSep => 'sept.';
 
   @override
-  String get kTelematicsOct => 'Oct';
+  String get kTelematicsOct => 'oct.';
 
   @override
-  String get kTelematicsNov => 'Nov';
+  String get kTelematicsNov => 'nov.';
 
   @override
-  String get kTelematicsDec => 'Dec';
+  String get kTelematicsDec => 'dec.';
 
   @override
   String kTelematicsWeekOf(String date) {
-    return 'Week of $date';
+    return 'Săptămâna din $date';
   }
 
   @override
-  String get kTelematicsRide => 'Ride';
+  String get kTelematicsRide => 'Cursă';
 
   @override
-  String get kTelematicsTaxiMeter => 'Taxi (meter)';
+  String get kTelematicsTaxiMeter => 'Taxi (aparat de taxat)';
 
   @override
-  String get kTelematicsStandOrder => 'Stand order';
+  String get kTelematicsStandOrder => 'Comandă de la stație';
 
   @override
-  String get kTelematicsAirportQueue => 'Airport queue';
+  String get kTelematicsAirportQueue => 'Coada de la aeroport';
 
   @override
-  String get kTelematicsScheduled => 'Scheduled';
+  String get kTelematicsScheduled => 'Programată';
 
   @override
-  String get kTelematicsCallCentre => 'Call centre';
+  String get kTelematicsCallCentre => 'Call center';
 
   @override
-  String get kTelematicsDriver => 'Driver';
+  String get kTelematicsDriver => 'Șofer';
 
   @override
-  String get kTelematicsDriverNotRecorded => 'Driver not recorded';
+  String get kTelematicsDriverNotRecorded => 'Șofer neînregistrat';
 
   @override
-  String get kTelematicsVehicleNotRecorded => 'Vehicle not recorded';
+  String get kTelematicsVehicleNotRecorded => 'Vehicul neînregistrat';
 
   @override
-  String get kTelematicsNoPlate => 'No plate';
+  String get kTelematicsNoPlate => 'Fără număr';
 
   @override
-  String get kMygigExtrasHandOver => 'Hand over to another driver';
+  String get kMygigExtrasHandOver => 'Predă altui șofer';
 
   @override
-  String get kMygigExtrasReassign => 'Reassign to another driver';
+  String get kMygigExtrasReassign => 'Reatribuie altui șofer';
 
   @override
-  String get kMygigExtrasFirstDriverKeeps => 'the first driver keeps the ride';
+  String get kMygigExtrasFirstDriverKeeps => 'primul șofer păstrează cursa';
 
   @override
-  String get kMygigExtrasCancelledNoCharge =>
-      'the ride is cancelled with no charge';
+  String get kMygigExtrasCancelledNoCharge => 'cursa este anulată fără cost';
 
   @override
-  String get kMygigExtrasDriver => 'Driver';
+  String get kMygigExtrasDriver => 'Șofer';
 
   @override
-  String get kMygigExtrasNewRating => 'New';
+  String get kMygigExtrasNewRating => 'Nou';
 
   @override
-  String get kMygigExtrasOther => 'Other';
+  String get kMygigExtrasOther => 'Altul';
 
   @override
-  String get kMygigExtrasRide => 'myGiG ride';
+  String get kMygigExtrasRide => 'Cursă myGiG';
 
   @override
-  String get kMygigExtrasThePickup => 'the pickup';
+  String get kMygigExtrasThePickup => 'punctul de preluare';
 
   @override
-  String get kMygigExtrasAsDirected => 'As directed';
+  String get kMygigExtrasAsDirected => 'După indicații';
 
   @override
-  String get kMygigExtrasTheDropOff => 'the drop-off';
+  String get kMygigExtrasTheDropOff => 'destinația';
 
   @override
-  String get kMygigExtrasStop => 'Stop';
+  String get kMygigExtrasStop => 'Oprire';
 
   @override
-  String get kMygigExtrasNow => 'Now';
+  String get kMygigExtrasNow => 'Acum';
 
   @override
   String kMygigExtrasNowMeet(String driver) {
-    return 'Now: meet $driver on the way to swap cars';
+    return 'Acum: întâlnește-te cu $driver pe drum pentru a schimba mașina';
   }
 
   @override
   String kMygigExtrasPassengerOne(String count) {
-    return '$count passenger';
+    return '$count pasager';
   }
 
   @override
   String kMygigExtrasPassengerMany(String count) {
-    return '$count passengers';
+    return '$count pasageri';
   }
 
   @override
-  String get kMygigExtrasNoLuggage => 'no luggage';
+  String get kMygigExtrasNoLuggage => 'fără bagaje';
 
   @override
   String kMygigExtrasBagOne(String count) {
-    return '$count bag';
+    return '$count bagaj';
   }
 
   @override
   String kMygigExtrasBagMany(String count) {
-    return '$count bags';
+    return '$count bagaje';
   }
 
   @override
-  String get kMygigExtrasBusinessAccount => 'Business account';
+  String get kMygigExtrasBusinessAccount => 'Cont de firmă';
 
   @override
-  String get kMygigExtrasPayByLink => 'Pay by link';
+  String get kMygigExtrasPayByLink => 'Plată prin link';
 
   @override
-  String get kMygigExtrasCash => 'Cash';
+  String get kMygigExtrasCash => 'Numerar';
 
   @override
   String kMygigExtrasMoneyLineMoves(String pay, String amount) {
-    return 'Payment: $pay; $amount already paid moves to you.';
+    return 'Plată: $pay; cei $amount deja plătiți trec la tine.';
   }
 
   @override
   String kMygigExtrasMoneyLine(String pay) {
-    return 'Payment: $pay.';
+    return 'Plată: $pay.';
   }
 
   @override
@@ -29964,172 +30037,173 @@ class AppLocalizationsRo extends AppLocalizations {
     String amount,
     String driver,
   ) {
-    return '$pay. The $amount you paid moves to $driver. Nothing else changes.';
+    return '$pay. Cei $amount pe care i-ai plătit trec la $driver. Nimic altceva nu se schimbă.';
   }
 
   @override
   String kMygigExtrasPassengerMoney(String pay) {
-    return '$pay. Nothing else changes.';
+    return '$pay. Nimic altceva nu se schimbă.';
   }
 
   @override
   String kMygigExtrasStatusDriver(String driver, String amount) {
-    return 'Sent to $driver. They see the trip and the same price, $amount, and must tick that they accept it at the agreed price.';
+    return 'Trimis lui $driver. Vede cursa și același preț, $amount, și trebuie să bifeze că o acceptă la prețul convenit.';
   }
 
   @override
   String kMygigExtrasStatusPassenger(String driver, String where) {
-    return '$driver accepted. Waiting for the passenger: $where. They confirm $driver, keep you, or cancel free.';
+    return '$driver a acceptat. Se așteaptă pasagerul: $where. Îl confirmă pe $driver, rămâne cu tine sau anulează gratuit.';
   }
 
   @override
   String kMygigExtrasStatusDone(String driver) {
-    return 'Handed over to $driver.';
+    return 'Predat lui $driver.';
   }
 
   @override
   String kMygigExtrasStatusDoneKept(String driver, String amount) {
-    return 'Handed over to $driver. You keep $amount for coming to the pickup.';
+    return 'Predat lui $driver. Îți păstrezi $amount pentru drumul la punctul de preluare.';
   }
 
   @override
   String kMygigExtrasStatusDeclined(String driver) {
-    return '$driver can’t take it. The ride is still yours.';
+    return '$driver nu o poate prelua. Cursa rămâne a ta.';
   }
 
   @override
   String get kMygigExtrasStatusKept =>
-      'The passenger keeps you. Nothing has changed.';
+      'Pasagerul rămâne cu tine. Nu s-a schimbat nimic.';
 
   @override
-  String get kMygigExtrasStatusCancelled =>
-      'Cancelled with no charge to the passenger.';
+  String get kMygigExtrasStatusCancelled => 'Anulată fără cost pentru pasager.';
 
   @override
   String get kMygigExtrasStatusExpired =>
-      'No answer in time. The ride is still yours.';
+      'Niciun răspuns la timp. Cursa rămâne a ta.';
 
   @override
   String get kMygigExtrasStatusStopped =>
-      'You stopped reassigning. The ride is still yours.';
+      'Ai oprit reatribuirea. Cursa rămâne a ta.';
 
   @override
-  String get kMygigExtrasReachApp => 'in their get.ride app';
+  String get kMygigExtrasReachApp => 'în aplicația lui get.ride';
 
   @override
-  String get kMygigExtrasReachSms => 'on the link sent by SMS';
+  String get kMygigExtrasReachSms => 'prin linkul trimis prin SMS';
 
   @override
-  String get kMygigExtrasReachWhatsapp => 'on the WhatsApp link you send';
+  String get kMygigExtrasReachWhatsapp =>
+      'prin linkul WhatsApp pe care îl trimiți';
 
   @override
-  String get kMygigExtrasReachHere => 'on your phone (show it to them)';
+  String get kMygigExtrasReachHere => 'pe telefonul tău (arată-i-l)';
 
   @override
-  String get kMygigExtrasAreaNearYou => 'Area near you';
+  String get kMygigExtrasAreaNearYou => 'Zonă din apropiere';
 
   @override
   String kMygigExtrasHourAm(String hour) {
-    return '$hour am';
+    return '$hour dimineața';
   }
 
   @override
   String kMygigExtrasHourPm(String hour) {
-    return '$hour pm';
+    return '$hour seara';
   }
 
   @override
   String get kMygigExtrasNotEnoughRides =>
-      'Not enough myGiG rides here on this day yet.';
+      'Încă nu sunt destule curse myGiG aici în această zi.';
 
   @override
   String kMygigExtrasBusiestAt(String hours) {
-    return 'Busiest at $hours.';
+    return 'Cel mai aglomerat la $hours.';
   }
 
   @override
   String kMygigExtrasListAnd(String items, String last) {
-    return '$items and $last';
+    return '$items și $last';
   }
 
   @override
-  String get kMygigExtrasYourDriver => 'your driver';
+  String get kMygigExtrasYourDriver => 'șoferul tău';
 
   @override
-  String get kMygigExtrasAppTitle => 'Get the get.ride app';
+  String get kMygigExtrasAppTitle => 'Descarcă aplicația get.ride';
 
   @override
   String kMygigExtrasAppBody(String driver) {
-    return 'Book $driver or any driver, follow your rides and keep your receipts.';
+    return 'Rezervă-l pe $driver sau orice șofer, urmărește-ți cursele și păstrează-ți chitanțele.';
   }
 
   @override
   String kMygigExtrasAppBodyCode(String driver, String code) {
-    return 'Sign up with $driver’s code $code. Book $driver or any driver, follow your rides and keep your receipts.';
+    return 'Înscrie-te cu codul lui $driver, $code. Rezervă-l pe $driver sau orice șofer, urmărește-ți cursele și păstrează-ți chitanțele.';
   }
 
   @override
   String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
-    return 'Sign up with $driver’s code $code and get $coins GET.coin. Book $driver or any driver, follow your rides and keep your receipts.';
+    return 'Înscrie-te cu codul lui $driver, $code, și primești $coins GET.coin. Rezervă-l pe $driver sau orice șofer, urmărește-ți cursele și păstrează-ți chitanțele.';
   }
 
   @override
-  String get kMygigExtrasEnterTip => 'Enter a tip.';
+  String get kMygigExtrasEnterTip => 'Introdu un bacșiș.';
 
   @override
   String kMygigExtrasTipMax(String amount) {
-    return 'The most tip is $amount.';
+    return 'Bacșișul maxim este $amount.';
   }
 
   @override
-  String get kMygigExtrasIdPassport => 'Passport';
+  String get kMygigExtrasIdPassport => 'Pașaport';
 
   @override
-  String get kMygigExtrasIdBrn => 'Business registration';
+  String get kMygigExtrasIdBrn => 'Înregistrarea firmei';
 
   @override
-  String get kMygigExtrasIdArmy => 'Army or police ID';
+  String get kMygigExtrasIdArmy => 'Legitimație militară sau de poliție';
 
   @override
-  String get kMygigExtrasEinvoiceName => 'Enter the name on the invoice.';
+  String get kMygigExtrasEinvoiceName => 'Introdu numele de pe factură.';
 
   @override
   String get kMygigExtrasEinvoiceEmail =>
-      'Enter an email address for the e-Invoice.';
+      'Introdu o adresă de e-mail pentru factura electronică.';
 
   @override
   String get kMygigExtrasEinvoiceTinOrId =>
-      'Enter your TIN, or your ID or passport number.';
+      'Introdu TIN-ul tău sau numărul actului de identitate ori al pașaportului.';
 
   @override
   String get kMygigExtrasEinvoiceTinShape =>
-      'A TIN is 6 to 20 letters and numbers.';
+      'Un TIN are între 6 și 20 de litere și cifre.';
 
   @override
-  String get kMygigExtrasEinvoiceWholeId => 'Enter the whole ID number.';
+  String get kMygigExtrasEinvoiceWholeId =>
+      'Introdu numărul complet al actului de identitate.';
 
   @override
   String get kMygigExtrasEinvoiceSaved =>
-      'Saved. get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.';
+      'Salvat. get.ride îl trimite la LHDN MyInvois și îți trimite factura electronică pe e-mail după validare.';
 
   @override
   String kMygigExtrasUsuallyGoesTo(String place) {
-    return 'Usually goes to $place';
+    return 'De obicei merge la $place';
   }
 
   @override
   String kMygigExtrasRidesWithYouOne(String count) {
-    return '$count myGiG ride with you';
+    return '$count cursă myGiG cu tine';
   }
 
   @override
   String kMygigExtrasRidesWithYouMany(String count) {
-    return '$count myGiG rides with you';
+    return '$count curse myGiG cu tine';
   }
 
   @override
   String kFreightUpToKg(String kg) {
-    return 'up to $kg kg';
+    return 'până la $kg kg';
   }
 
   @override
@@ -30139,251 +30213,250 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kFreightSizeM(String length, String width, String height) {
-    return 'len/wid/hgt $length/$width/$height m';
+    return 'lung./lăț./înălț. $length/$width/$height m';
   }
 
   @override
   String get kFreightHelperOne =>
-      'The driver loads and carries, up to 30 kg per item';
+      'Șoferul încarcă și cară, până la 30 kg pe obiect';
 
   @override
-  String get kFreightHelperTwo => 'The driver plus one helper, heavier items';
+  String get kFreightHelperTwo =>
+      'Șoferul plus un ajutor, pentru obiecte mai grele';
 
   @override
   String get kFreightClosedBody =>
-      'Only covered vans and lorries, for rain and dust';
+      'Doar dube și camioane acoperite, pentru ploaie și praf';
 
   @override
-  String get kFreightRideAlong => 'One seat for you to travel with the cargo';
+  String get kFreightRideAlong => 'Un loc ca să călătorești cu marfa';
 
   @override
-  String get kFreightFree => 'Free';
+  String get kFreightFree => 'Gratuit';
 
   @override
   String get kFreightPickupSoon => '10-20 min';
 
   @override
-  String get kFreightPickupWithinHour => 'Up to 1 hour';
+  String get kFreightPickupWithinHour => 'Până la 1 oră';
 
   @override
-  String get kFreightPickupSchedule => 'Schedule';
+  String get kFreightPickupSchedule => 'Programează';
 
   @override
   String kFreightSuggested(String low, String high) {
-    return 'Suggested $low to $high for this trip and vehicle.';
+    return 'Sugerat: $low – $high pentru această cursă și acest vehicul.';
   }
 
   @override
-  String get kFreightEnterFare => 'Enter your fare';
+  String get kFreightEnterFare => 'Introdu tariful tău';
 
   @override
-  String get kFreightAddPickup => 'Add the pickup location.';
+  String get kFreightAddPickup => 'Adaugă locul de preluare.';
 
   @override
-  String get kFreightAddDestination => 'Add the destination.';
+  String get kFreightAddDestination => 'Adaugă destinația.';
 
   @override
-  String get kFreightDescribeCargo => 'Describe your cargo.';
+  String get kFreightDescribeCargo => 'Descrie marfa ta.';
 
   @override
-  String get kFreightChooseSize => 'Choose a vehicle size.';
+  String get kFreightChooseSize => 'Alege o mărime de vehicul.';
 
   @override
-  String get kFreightEnterValue => 'Enter the value of your items.';
+  String get kFreightEnterValue => 'Introdu valoarea obiectelor tale.';
 
   @override
   String get kFreightValueOverLimit =>
-      'The value of your items is over the limit here.';
+      'Valoarea obiectelor tale depășește limita aici.';
 
   @override
   String get kFreightConfirmProhibited =>
-      'Confirm that your cargo has none of the prohibited items.';
+      'Confirmă că marfa ta nu conține obiecte interzise.';
 
   @override
-  String get kFreightOfferFare => 'Offer your fare.';
+  String get kFreightOfferFare => 'Propune tariful tău.';
 
   @override
-  String get kFreightWaitPhoto => 'Wait for the photo to finish uploading.';
+  String get kFreightWaitPhoto => 'Așteaptă să se încarce fotografia.';
 
   @override
-  String get kFreightStatusOpen => 'Looking for drivers';
+  String get kFreightStatusOpen => 'Căutăm șoferi';
 
   @override
-  String get kFreightStatusAccepted => 'Driver on the way';
+  String get kFreightStatusAccepted => 'Șofer pe drum';
 
   @override
-  String get kFreightStatusArrived => 'Driver has arrived';
+  String get kFreightStatusArrived => 'Șoferul a sosit';
 
   @override
-  String get kFreightStatusOnTrip => 'On the way to the destination';
+  String get kFreightStatusOnTrip => 'Pe drum spre destinație';
 
   @override
-  String get kFreightStatusCompleted => 'Delivered';
+  String get kFreightStatusCompleted => 'Livrat';
 
   @override
-  String get kFreightStatusCancelled => 'Cancelled';
+  String get kFreightStatusCancelled => 'Anulat';
 
   @override
-  String get kFreightStatusExpired => 'No driver found';
+  String get kFreightStatusExpired => 'Niciun șofer găsit';
 
   @override
   String kFreightMinFree(String minutes) {
-    return '$minutes min free';
+    return '$minutes min gratuite';
   }
 
   @override
   String kFreightMinFreeThen(String minutes, String amount) {
-    return '$minutes min free, then $amount a minute';
+    return '$minutes min gratuite, apoi $amount pe minut';
   }
 
   @override
   String kFreightValueAtMost(String amount) {
-    return 'The value of your items can be at most $amount here.';
+    return 'Valoarea obiectelor tale poate fi de cel mult $amount aici.';
   }
 
   @override
-  String get kPartnerReviewGroupDetails => 'Your details';
+  String get kPartnerReviewGroupDetails => 'Datele tale';
 
   @override
-  String get kPartnerReviewGroupNationalId => 'National ID';
+  String get kPartnerReviewGroupNationalId => 'Act de identitate național';
 
   @override
-  String get kPartnerReviewGroupCompany => 'Your company';
+  String get kPartnerReviewGroupCompany => 'Firma ta';
 
   @override
-  String get kPartnerReviewGroupDriverPermit => 'Driver permit';
+  String get kPartnerReviewGroupDriverPermit => 'Permis de șofer';
 
   @override
-  String get kPartnerReviewGroupServices => 'Partner Service type';
+  String get kPartnerReviewGroupServices => 'Tip de Partner Service';
 
   @override
-  String get kPartnerReviewGroupVehicle => 'Vehicle';
+  String get kPartnerReviewGroupVehicle => 'Vehicul';
 
   @override
-  String get kPartnerReviewGroupVehicleDocs => 'Vehicle documents';
+  String get kPartnerReviewGroupVehicleDocs => 'Documentele vehiculului';
 
   @override
-  String get kPartnerReviewGroupServiceDocs => 'Service documents';
+  String get kPartnerReviewGroupServiceDocs => 'Documentele serviciului';
 
   @override
-  String get kPartnerReviewGroupVehiclePermits => 'Vehicle permits';
+  String get kPartnerReviewGroupVehiclePermits => 'Permisele vehiculului';
 
   @override
   String kPartnerReviewFilesAdded(String added, String total) {
-    return '$added of $total added';
+    return '$added din $total adăugate';
   }
 
   @override
   String kPartnerReviewValidUntil(String date) {
-    return 'valid until $date';
+    return 'valabil până la $date';
   }
 
   @override
-  String get kPartnerReviewNotUploaded => 'Not uploaded';
+  String get kPartnerReviewNotUploaded => 'Neîncărcat';
 
   @override
-  String get kPartnerReviewUploaded => 'Uploaded';
+  String get kPartnerReviewUploaded => 'Încărcat';
 
   @override
-  String get kPartnerReviewFixed =>
-      'Fixed · will be sent with your application';
+  String get kPartnerReviewFixed => 'Corectat · va fi trimis cu cererea ta';
 
   @override
-  String get kPartnerReviewApproved => 'Approved';
+  String get kPartnerReviewApproved => 'Aprobat';
 
   @override
   String kPartnerReviewRejected(String note) {
-    return 'Rejected: $note';
+    return 'Respins: $note';
   }
 
   @override
   String kPartnerReviewChangedByAdmin(String note) {
-    return 'Changed by admin: $note';
+    return 'Modificat de administrator: $note';
   }
 
   @override
-  String get kPartnerReviewRetakePhoto => 'Retake photo';
+  String get kPartnerReviewRetakePhoto => 'Refă fotografia';
 
   @override
-  String get kPartnerReviewEdit => 'Edit';
+  String get kPartnerReviewEdit => 'Editează';
 
   @override
-  String get kPartnerReviewUploadAgain => 'Upload again';
+  String get kPartnerReviewUploadAgain => 'Încarcă din nou';
 
   @override
-  String get kPartnerReviewChangeServices => 'Change services';
+  String get kPartnerReviewChangeServices => 'Schimbă serviciile';
 
   @override
-  String get kPartnerReviewView => 'View';
+  String get kPartnerReviewView => 'Vezi';
 
   @override
   String kPartnerReviewFixAgain(String action) {
-    return '$action again';
+    return '$action (din nou)';
   }
 
   @override
-  String get kFamilyRuleNever => 'Never';
+  String get kFamilyRuleNever => 'Niciodată';
 
   @override
-  String get kFamilyRuleRide => 'While on a ride';
+  String get kFamilyRuleRide => 'În timpul unei curse';
 
   @override
-  String get kFamilyRuleAlways => 'Always, if the member allows';
+  String get kFamilyRuleAlways => 'Întotdeauna, dacă membrul permite';
 
   @override
-  String get kFamilyMemberLineNever =>
-      'Nobody in the family sees where you are.';
+  String get kFamilyMemberLineNever => 'Nimeni din familie nu vede unde ești.';
 
   @override
   String get kFamilyMemberLineRide =>
-      'Your host sees your location while you are on a ride. A \"Shared with family\" chip shows whenever this is on.';
+      'Gazda ta îți vede locația cât ești într-o cursă. Eticheta „Partajat cu familia” apare de fiecare dată când aceasta este activă.';
 
   @override
   String get kFamilyMemberLineAlways =>
-      'Your host may see your location at any time, but only after you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.';
+      'Gazda ta îți poate vedea locația oricând, dar doar după ce activezi „Partajează cu familia”. Eticheta „Partajat cu familia” apare de fiecare dată când aceasta este activă.';
 
   @override
   String kFamilyListAnd(String items, String last) {
-    return '$items and $last';
+    return '$items și $last';
   }
 
   @override
-  String get kFamilyMember => 'Member';
+  String get kFamilyMember => 'Membru';
 
   @override
-  String get kFamilySomeone => 'Someone';
+  String get kFamilySomeone => 'Cineva';
 
   @override
-  String get kFamilyNoServicesYet => 'no services yet';
+  String get kFamilyNoServicesYet => 'niciun serviciu deocamdată';
 
   @override
   String kFamilyPayWith(String host, String services) {
-    return 'You can pay with $host\'s GET.wallet, for $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host, pentru $services.';
   }
 
   @override
   String kFamilyPayWithS(String host, String services) {
-    return 'You can pay with $host\' GET.wallet, for $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host, pentru $services.';
   }
 
   @override
   String kFamilyPayWithMonth(String host, String month, String services) {
-    return 'You can pay with $host\'s GET.wallet, up to $month a month, for $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host, până la $month pe lună, pentru $services.';
   }
 
   @override
   String kFamilyPayWithMonthS(String host, String month, String services) {
-    return 'You can pay with $host\' GET.wallet, up to $month a month, for $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host, până la $month pe lună, pentru $services.';
   }
 
   @override
   String kFamilyPayWithTrip(String host, String trip, String services) {
-    return 'You can pay with $host\'s GET.wallet and $trip a trip, for $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host și $trip pe călătorie, pentru $services.';
   }
 
   @override
   String kFamilyPayWithTripS(String host, String trip, String services) {
-    return 'You can pay with $host\' GET.wallet and $trip a trip, for $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host și $trip pe călătorie, pentru $services.';
   }
 
   @override
@@ -30393,7 +30466,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'You can pay with $host\'s GET.wallet, up to $month a month and $trip a trip, for $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host, până la $month pe lună și $trip pe călătorie, pentru $services.';
   }
 
   @override
@@ -30403,71 +30476,71 @@ class AppLocalizationsRo extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'You can pay with $host\' GET.wallet, up to $month a month and $trip a trip, for $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host, până la $month pe lună și $trip pe călătorie, pentru $services.';
   }
 
   @override
   String kFamilyTermsNever(String host) {
-    return '$host doesn\'t see your location. $host sees the trips the family pays for.';
+    return '$host nu îți vede locația. $host vede călătoriile plătite de familie.';
   }
 
   @override
   String kFamilyTermsRide(String host) {
-    return '$host sees your location while you are on a ride the family covers, and those trips. A \"Shared with family\" chip shows whenever this is on.';
+    return '$host îți vede locația cât ești într-o cursă acoperită de familie, precum și acele călătorii. Eticheta „Partajat cu familia” apare de fiecare dată când aceasta este activă.';
   }
 
   @override
   String kFamilyTermsAlways(String host) {
-    return '$host sees your location while you are on a ride, and at other times only if you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.';
+    return '$host îți vede locația cât ești într-o cursă, iar în alte momente doar dacă activezi „Partajează cu familia”. Eticheta „Partajat cu familia” apare de fiecare dată când aceasta este activă.';
   }
 
   @override
   String kFamilyTermsPlus(String host) {
-    return '$host\'s GET.Plus covers you too while $host is a member: member prices, priority matching and the family\'s free cancels each month.';
+    return 'GET.Plus al lui $host te acoperă și pe tine cât timp $host este membru: prețuri de membru, potrivire prioritară și anulările gratuite ale familiei în fiecare lună.';
   }
 
   @override
   String kFamilyTermsPlusS(String host) {
-    return '$host\' GET.Plus covers you too while $host is a member: member prices, priority matching and the family\'s free cancels each month.';
+    return 'GET.Plus al lui $host te acoperă și pe tine cât timp $host este membru: prețuri de membru, potrivire prioritară și anulările gratuite ale familiei în fiecare lună.';
   }
 
   @override
   String get kFamilyTermsVisibility =>
-      'You can always see who can see you. Nobody can watch you without you knowing.';
+      'Poți vedea mereu cine te poate vedea. Nimeni nu te poate urmări fără să știi.';
 
   @override
   String get kFamilyTermsLeave =>
-      'You can leave at any time; sharing stops at once.';
+      'Poți ieși oricând; partajarea se oprește imediat.';
 
   @override
   String kFamilyPayLabel(String host) {
-    return 'Family · $host\'s GET.wallet';
+    return 'Family · GET.wallet-ul lui $host';
   }
 
   @override
   String kFamilyPayLabelS(String host) {
-    return 'Family · $host\' GET.wallet';
+    return 'Family · GET.wallet-ul lui $host';
   }
 
   @override
-  String get kFamilyHost => 'Family host';
+  String get kFamilyHost => 'Gazda Family';
 
   @override
   String kFamilyLeftThisMonth(String amount) {
-    return '$amount left this month for you';
+    return 'Ți-au mai rămas $amount luna aceasta';
   }
 
   @override
-  String get kFamilyNotAllowedService => 'Not allowed for this service';
+  String get kFamilyNotAllowedService => 'Nepermis pentru acest serviciu';
 
   @override
   String kFamilyChildChip(String name) {
-    return '$name (child)';
+    return '$name (copil)';
   }
 
   @override
   String kFamilyViewerHost(String name, String what) {
-    return '$name (family host): $what.';
+    return '$name (gazda Family): $what.';
   }
 
   @override
@@ -30476,803 +30549,810 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get kFamilyLiveLocation => 'live location';
+  String get kFamilyLiveLocation => 'locația live';
 
   @override
   String get kFamilySafetyTeamSees =>
-      'GET.ride safety team: only when they open it for a report or SOS; every look is logged and you can ask to see the log.';
+      'Echipa de siguranță GET.ride: doar când o deschide pentru un raport sau un SOS; fiecare accesare este înregistrată și poți cere să vezi jurnalul.';
 
   @override
-  String get kFamilyOnARide => 'On a ride';
+  String get kFamilyOnARide => 'Într-o cursă';
 
   @override
   String kFamilyOnARideRoute(String route) {
-    return 'On a ride · $route';
+    return 'Într-o cursă · $route';
   }
 
   @override
   String kFamilyFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from – $to';
   }
 
   @override
-  String get kFamilySharingLocation => 'Sharing location';
+  String get kFamilySharingLocation => 'Își partajează locația';
 
   @override
   String kFamilyNear(String area) {
-    return 'Near $area';
+    return 'Lângă $area';
   }
 
   @override
-  String get kFamilyParent => 'Parent';
+  String get kFamilyParent => 'Părinte';
 
   @override
-  String get kFamilyChild => 'Child';
+  String get kFamilyChild => 'Copil';
 
   @override
   String kFamilyChildIntro(String name, String bookedBy) {
-    return '$name, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in.';
+    return '$name, rezervat de $bookedBy. Verifică fotografia și cere codul din 4 cifre înainte să urce.';
   }
 
   @override
   String kFamilyChildIntroAge(String name, String age, String bookedBy) {
-    return '$name, $age, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in.';
+    return '$name, $age, rezervat de $bookedBy. Verifică fotografia și cere codul din 4 cifre înainte să urce.';
   }
 
   @override
   String kFamilyChildIntroAdult(String name, String bookedBy) {
-    return '$name, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in (an adult rides along).';
+    return '$name, rezervat de $bookedBy. Verifică fotografia și cere codul din 4 cifre înainte să urce (este însoțit de un adult).';
   }
 
   @override
   String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
-    return '$name, $age, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in (an adult rides along).';
+    return '$name, $age, rezervat de $bookedBy. Verifică fotografia și cere codul din 4 cifre înainte să urce (este însoțit de un adult).';
   }
 
   @override
-  String get kFamilySignInAgain => 'Sign in again to do this.';
+  String get kFamilySignInAgain => 'Conectează-te din nou pentru a face asta.';
 
   @override
-  String get kFamilyDidntWork => 'That didn\'t work. Please try again.';
+  String get kFamilyDidntWork => 'Nu a funcționat. Încearcă din nou.';
 
   @override
   String get kFamilyErrNotMember =>
-      'You are not in a family that pays for you.';
+      'Nu faci parte dintr-o familie care plătește pentru tine.';
 
   @override
-  String get kFamilyErrOff => 'Family isn\'t available in your area.';
+  String get kFamilyErrOff => 'Family nu este disponibil în zona ta.';
 
   @override
   String get kFamilyErrModuleOff =>
-      'Family payment isn\'t available for this service.';
+      'Plata Family nu este disponibilă pentru acest serviciu.';
 
   @override
-  String get kFamilyErrServiceNotAllowed =>
-      'Your family doesn\'t cover this service.';
+  String get kFamilyErrServiceNotAllowed => 'Family nu acoperă acest serviciu.';
 
   @override
-  String get kFamilyErrRideLimit =>
-      'This is over the family limit for one trip.';
+  String get kFamilyErrRideLimit => 'Depășește limita Family pentru o cursă.';
 
   @override
   String get kFamilyErrLimitReached =>
-      'The family limit for this month doesn\'t cover this.';
+      'Limita Family pe luna aceasta nu acoperă asta.';
 
   @override
   String get kFamilyErrNotHost =>
-      'Only the family host books for family members.';
+      'Doar gazda Family face rezervări pentru membrii familiei.';
 
   @override
   String get kFamilyErrBookForOff =>
-      'Booking for a family member isn\'t available for this service.';
+      'Rezervarea pentru un membru al familiei nu este disponibilă pentru acest serviciu.';
 
   @override
   String get kFamilyErrChildNotAllowed =>
-      'Children can\'t be booked on this service.';
+      'Copiii nu pot fi rezervați pentru acest serviciu.';
 
   @override
-  String get kFamilyErrChildTooYoung => 'This child rides with an adult.';
+  String get kFamilyErrChildTooYoung => 'Acest copil călătorește cu un adult.';
 
   @override
   String get kFamilyErrChildrenOff =>
-      'Rides for children aren\'t available in your area.';
+      'Cursele pentru copii nu sunt disponibile în zona ta.';
 
   @override
   String get kFamilyErrOnlyForMember =>
-      'Family payment is for a member\'s own trip.';
+      'Plata Family este pentru cursa proprie a unui membru.';
 
   @override
   String get kFamilyErrWomenDriversOnly =>
-      'This is a child\'s trip: only women drivers take it.';
+      'Este cursa unui copil: o preiau doar șoferițe.';
 
   @override
   String get kFamilyErrPickupCodeNeeded =>
-      'Enter the child\'s pickup code to start the trip.';
+      'Introdu codul de preluare al copilului pentru a începe cursa.';
 
   @override
-  String get kFamilyErrFull => 'Your family is full. Ask for more members.';
+  String get kFamilyErrFull => 'Family este completă. Cere mai mulți membri.';
 
   @override
-  String get kFamilyErrAlreadyInvited =>
-      'This number is already in your family.';
+  String get kFamilyErrAlreadyInvited => 'Acest număr este deja în Family ta.';
 
   @override
   String get kFamilyErrAlreadyMember =>
-      'You are already in a family. Leave it first.';
+      'Ești deja într-o Family. Părăsește-o mai întâi.';
 
   @override
-  String get kFamilyErrCantInvite => 'This number can\'t be invited.';
+  String get kFamilyErrCantInvite => 'Acest număr nu poate fi invitat.';
 
   @override
-  String get kFamilyErrInviteGone => 'This invitation has ended.';
+  String get kFamilyErrInviteGone => 'Această invitație s-a încheiat.';
 
   @override
   String get kFamilyErrMonthCap =>
-      'That monthly limit is higher than your area allows.';
+      'Limita lunară depășește ce permite zona ta.';
 
   @override
   String get kFamilyErrPerRideChoice =>
-      'Pick one of the per-trip limits offered.';
+      'Alege una dintre limitele pe cursă oferite.';
 
   @override
   String get kFamilyErrLocationNotAllowed =>
-      'Your area doesn\'t allow that much location sharing.';
+      'Zona ta nu permite atâta partajare a locației.';
 
   @override
-  String get kFamilyErrBadPhone => 'Enter their phone number.';
+  String get kFamilyErrBadPhone => 'Introdu numărul lui de telefon.';
 
   @override
-  String get kFamilyErrNameNeeded => 'Enter a name.';
+  String get kFamilyErrNameNeeded => 'Introdu un nume.';
 
   @override
   String get kFamilyErrChildAge =>
-      'A child is under 18. Invite an adult by phone.';
+      'Un copil are sub 18 ani. Invită un adult prin telefon.';
 
   @override
-  String get kFamilyErrCapWanted => 'Ask for more members than you have now.';
+  String get kFamilyErrCapWanted => 'Cere mai mulți membri decât ai acum.';
 
   @override
   String get kFamilyErrReasonNeeded =>
-      'Give the reason, in at least 10 characters.';
+      'Scrie motivul, din cel puțin 10 caractere.';
 
   @override
-  String get kFamilyErrCodeUsed => 'The child was already picked up.';
+  String get kFamilyErrCodeUsed => 'Copilul a fost deja preluat.';
 
   @override
-  String get kFamilyErrNotFamilyTrip =>
-      'The family doesn\'t pay for this trip.';
+  String get kFamilyErrNotFamilyTrip => 'Family nu plătește această cursă.';
 
   @override
-  String get kFamilyErrGone => 'This family no longer exists.';
+  String get kFamilyErrGone => 'Această Family nu mai există.';
 
   @override
-  String get kFamilyErrRequestGone => 'This request was already decided.';
+  String get kFamilyErrRequestGone => 'Această cerere a fost deja decisă.';
 
   @override
-  String get kFamilyErrUnknownService => 'Pick services from the list.';
+  String get kFamilyErrUnknownService => 'Alege servicii din listă.';
 
   @override
-  String get kFamilyErrFixed => 'Who the trip is for can\'t be changed.';
+  String get kFamilyErrFixed =>
+      'Persoana pentru care este cursa nu poate fi schimbată.';
 
   @override
   String get kFamilyErrBusiness =>
-      'A business trip is paid by the company, not the family.';
+      'O cursă de serviciu este plătită de companie, nu de Family.';
 
   @override
-  String get kFamilyInvited => 'Invited';
+  String get kFamilyInvited => 'Invitat';
 
   @override
-  String get kFamilyInviteExpired => 'Invite expired';
+  String get kFamilyInviteExpired => 'Invitație expirată';
 
   @override
-  String get kFamilyInvitedToday => 'Invited · expires today';
+  String get kFamilyInvitedToday => 'Invitat · expiră azi';
 
   @override
   String kFamilyInvitedDaysOne(String days) {
-    return 'Invited · expires in $days day';
+    return 'Invitat · expiră în $days zi';
   }
 
   @override
   String kFamilyInvitedDaysMany(String days) {
-    return 'Invited · expires in $days days';
+    return 'Invitat · expiră în $days zile';
   }
 
   @override
-  String get kFamilyOnARideNow => 'On a ride now';
+  String get kFamilyOnARideNow => 'Într-o cursă acum';
 
   @override
-  String get kFamilyChildProfile => 'Child profile · you book their rides';
+  String get kFamilyChildProfile => 'Profil de copil · tu îi rezervi cursele';
 
   @override
-  String get kFamilyOnARideShared => 'On a ride · shared with you';
+  String get kFamilyOnARideShared => 'Într-o cursă · partajat cu tine';
 
   @override
   String kFamilySpentOfLimit(String spent, String limit) {
-    return '$spent of $limit this month';
+    return '$spent din $limit luna aceasta';
   }
 
   @override
-  String get kFamilyReasonReport => 'A report';
+  String get kFamilyReasonReport => 'O raportare';
 
   @override
-  String get kFamilyReasonSos => 'An SOS';
+  String get kFamilyReasonSos => 'Un SOS';
 
   @override
-  String get kFamilyReasonLegal => 'A legal request';
+  String get kFamilyReasonLegal => 'O cerere legală';
 
   @override
-  String get kFamilyReasonSupport => 'Support';
+  String get kFamilyReasonSupport => 'Asistență';
 
   @override
   String kFamilyYoureIn(String host) {
-    return 'You\'re in $host\'s family';
+    return 'Ești în Family lui $host';
   }
 
   @override
   String kFamilyYoureInS(String host) {
-    return 'You\'re in $host\' family';
+    return 'Ești în Family lui $host';
   }
 
   @override
   String kFamilyJoined(String host) {
-    return 'You joined $host\'s family. You can leave at any time.';
+    return 'Te-ai alăturat Family lui $host. Poți ieși oricând.';
   }
 
   @override
   String kFamilyJoinedS(String host) {
-    return 'You joined $host\' family. You can leave at any time.';
+    return 'Te-ai alăturat Family lui $host. Poți ieși oricând.';
   }
 
   @override
   String kFamilyOwnerGetWallet(String owner) {
-    return '$owner\'s GET wallet';
+    return 'GET wallet al lui $owner';
   }
 
   @override
   String kFamilyOwnerGetWalletS(String owner) {
-    return '$owner\' GET wallet';
+    return 'GET wallet al lui $owner';
   }
 
   @override
-  String get kModelsStatusOpen => 'Finding a driver';
+  String get kModelsStatusOpen => 'Se caută un șofer';
 
   @override
-  String get kModelsStatusAccepted => 'Driver on the way';
+  String get kModelsStatusAccepted => 'Șoferul e pe drum';
 
   @override
-  String get kModelsStatusArrived => 'Driver has arrived';
+  String get kModelsStatusArrived => 'Șoferul a sosit';
 
   @override
-  String get kModelsStatusOnTrip => 'On trip';
+  String get kModelsStatusOnTrip => 'În cursă';
 
   @override
-  String get kModelsStatusCompleted => 'Completed';
+  String get kModelsStatusCompleted => 'Finalizată';
 
   @override
-  String get kModelsStatusCancelled => 'Cancelled';
+  String get kModelsStatusCancelled => 'Anulată';
 
   @override
-  String get kModelsStatusExpired => 'No driver found';
+  String get kModelsStatusExpired => 'Niciun șofer găsit';
 
   @override
-  String get kModelsPassenger => 'Passenger';
+  String get kModelsPassenger => 'Pasager';
 
   @override
-  String get kModelsNewDropOff => 'new drop-off';
+  String get kModelsNewDropOff => 'destinație nouă';
 
   @override
-  String get kModelsSupport => 'Support';
+  String get kModelsSupport => 'Asistență';
 
   @override
-  String get kDispatchRepositoryCantGiveRole => 'You can\'t give that role.';
+  String get kDispatchRepositoryCantGiveRole => 'Nu poți atribui acest rol.';
 
   @override
   String get kDispatchRepositoryAlreadyAdmin =>
-      'They are already the stand admin there.';
+      'Persoana este deja administratorul stației.';
 
   @override
-  String get kDispatchRepositorySelf => 'You can\'t add yourself as staff.';
+  String get kDispatchRepositorySelf => 'Nu te poți adăuga ca personal.';
 
   @override
   String get kDispatchRepositoryCheckNamePhone =>
-      'Check the name and phone number.';
+      'Verifică numele și numărul de telefon.';
 
   @override
   String kDispatchRepositoryCouldntCreateId(String code) {
-    return 'Couldn\'t create the ID ($code). Try again.';
+    return 'ID-ul nu a putut fi creat ($code). Încearcă din nou.';
   }
 
   @override
   String get kDispatchRepositoryNoGateway =>
-      'No payment gateway set for dispatch: take it at the counter.';
+      'Nu este setat niciun procesator de plăți pentru dispecerat: încasează la ghișeu.';
 
   @override
   String get kDispatchRepositoryFareUnknown =>
-      'The link is made once the fare is known.';
+      'Linkul se creează după ce tariful este cunoscut.';
 
   @override
-  String get kDispatchRepositoryAlreadyPaid => 'This order is already paid.';
+  String get kDispatchRepositoryAlreadyPaid =>
+      'Această comandă este deja plătită.';
 
   @override
-  String get kDispatchRepositoryOrderClosed => 'This order is closed.';
+  String get kDispatchRepositoryOrderClosed => 'Această comandă este închisă.';
 
   @override
   String get kDispatchRepositoryGatewayNeedsForm =>
-      'This payment gateway can\'t send a link. Pick another for dispatch payment links.';
+      'Acest procesator de plăți nu poate trimite linkuri. Alege altul pentru linkurile de plată ale dispeceratului.';
 
   @override
   String get kDispatchRepositoryNotAuthorized =>
-      'Only this stand\'s people can send its payment link.';
+      'Doar personalul acestei stații poate trimite linkul de plată.';
 
   @override
   String get kDispatchRepositoryLinkFailed =>
-      'The payment link couldn\'t be made. Try again.';
+      'Linkul de plată nu a putut fi creat. Încearcă din nou.';
 
   @override
-  String get kApproverInboxRepositoryRegistrationDate => 'Registration date';
+  String get kApproverInboxRepositoryRegistrationDate => 'Data înmatriculării';
 
   @override
-  String get kApproverInboxRepositoryStartDate => 'Start date';
+  String get kApproverInboxRepositoryStartDate => 'Data de început';
 
   @override
-  String get kApproverInboxRepositoryUser => 'User';
+  String get kApproverInboxRepositoryUser => 'Utilizator';
 
   @override
   String get kApproverInboxRepositoryDocument => 'Document';
 
   @override
-  String get kApproverInboxRepositoryFront => 'Front';
+  String get kApproverInboxRepositoryFront => 'Față';
 
   @override
-  String get kApproverInboxRepositoryBack => 'Back';
+  String get kApproverInboxRepositoryBack => 'Spate';
 
   @override
-  String get kApproverInboxRepositoryLeft => 'Left';
+  String get kApproverInboxRepositoryLeft => 'Stânga';
 
   @override
-  String get kApproverInboxRepositoryRight => 'Right';
+  String get kApproverInboxRepositoryRight => 'Dreapta';
 
   @override
   String get kConnectionCheckTooSlow =>
-      'GET.ride took too long to answer. Try again in a moment.';
+      'GET.ride a răspuns prea greu. Încearcă din nou peste câteva momente.';
 
   @override
   String get kConnectionCheckServerError =>
-      'GET.ride answered with an error. Try again in a moment.';
+      'GET.ride a răspuns cu o eroare. Încearcă din nou peste câteva momente.';
 
   @override
   String get kConnectionCheckUnreachable =>
-      'Couldn\'t reach GET.ride. Check your connection and try again.';
+      'GET.ride nu a putut fi contactat. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
-  String get kDocCapturedAtUpload => 'At upload';
+  String get kDocCapturedAtUpload => 'La încărcare';
 
   @override
-  String get kDocCapturedTypedByPartner => 'Typed by the partner';
+  String get kDocCapturedTypedByPartner => 'Introdus de partener';
 
   @override
-  String get kDocCapturedServerReading => 'Server reading';
+  String get kDocCapturedServerReading => 'Citire pe server';
 
   @override
-  String get kDocCapturedYourScan => 'Your scan';
+  String get kDocCapturedYourScan => 'Scanarea ta';
 
   @override
   String kDocCapturedSummary(String captured, String required) {
-    return '$captured of $required required fields captured';
+    return '$captured din $required câmpuri obligatorii completate';
   }
 
   @override
   String kDocCapturedMismatches(String count) {
-    return '$count doesn\'t match';
+    return '$count nu se potrivește';
   }
 
   @override
   String kDocCapturedToCheck(String count) {
-    return '$count to check';
+    return '$count de verificat';
   }
 
   @override
-  String get kDocCapturedNotReadYet => 'Not read on the server yet.';
+  String get kDocCapturedNotReadYet => 'Încă necitit pe server.';
 
   @override
   String kDocCapturedLastReadBy(String engine) {
-    return 'Last read on the server by $engine';
+    return 'Ultima citire pe server de $engine';
   }
 
   @override
-  String get kDocCapturedTheServer => 'the server';
+  String get kDocCapturedTheServer => 'serverul';
 
   @override
-  String get kProfileIdentityInvalidEmail => 'Enter a valid email address';
+  String get kProfileIdentityInvalidEmail =>
+      'Introdu o adresă de e-mail validă';
 
   @override
   String get kProfileIdentityIdLetters =>
-      'Use letters and numbers as printed on your ID';
+      'Folosește literele și cifrele exact ca pe actul de identitate';
 
   @override
   String get kProfileIdentityIdTooShort =>
-      'Too short for a passport or ID number';
+      'Prea scurt pentru un număr de pașaport sau act de identitate';
 
   @override
   String get kProfileIdentityIdTooLong =>
-      'Too long for a passport or ID number';
+      'Prea lung pentru un număr de pașaport sau act de identitate';
 
   @override
-  String get kOptionChargeNoCharge => 'No charge';
+  String get kOptionChargeNoCharge => 'Fără cost';
 
   @override
   String kOptionChargePercentOfFare(String percent) {
-    return '$percent% of the fare';
+    return '$percent% din tarif';
   }
 
   @override
-  String get kTripHistoryAll => 'All';
+  String get kTripHistoryAll => 'Toate';
 
   @override
-  String get kTripHistoryOngoing => 'Ongoing';
+  String get kTripHistoryOngoing => 'În desfășurare';
 
   @override
-  String get kTripHistoryCompleted => 'Completed';
+  String get kTripHistoryCompleted => 'Finalizate';
 
   @override
-  String get kTripHistoryCancelled => 'Cancelled';
+  String get kTripHistoryCancelled => 'Anulate';
 
   @override
-  String get kIdAutoCheckSelfieMatches => 'Your selfie matches your ID photo';
+  String get kIdAutoCheckSelfieMatches =>
+      'Selfie-ul tău se potrivește cu fotografia din actul de identitate';
 
   @override
   String get kIdAutoCheckComparing =>
-      'Comparing your selfie with your ID photo';
+      'Se compară selfie-ul tău cu fotografia din actul de identitate';
 
   @override
   String get kIdAutoCheckWeakMatch =>
-      'Your selfie wasn\'t a strong enough match with your ID photo';
+      'Selfie-ul tău nu s-a potrivit suficient cu fotografia din actul de identitate';
 
   @override
   String get kIdAutoCheckNoMatch =>
-      'Your selfie couldn\'t be matched with your ID photo';
+      'Selfie-ul tău nu a putut fi potrivit cu fotografia din actul de identitate';
 
   @override
-  String get kIdAutoCheckIdMatches => 'ID number matches your card';
+  String get kIdAutoCheckIdMatches =>
+      'Numărul actului se potrivește cu cardul tău';
 
   @override
-  String get kIdAutoCheckIdUnreadable => 'Your ID couldn\'t be read clearly';
+  String get kIdAutoCheckIdUnreadable =>
+      'Actul tău de identitate nu a putut fi citit clar';
 
   @override
   String get kIdAutoCheckIdMismatch =>
-      'The ID number you typed doesn\'t match your card';
+      'Numărul de act introdus nu se potrivește cu cardul tău';
 
   @override
-  String get kIdAutoCheckLivePassed => 'Live selfie (blink) passed';
+  String get kIdAutoCheckLivePassed => 'Selfie live (clipire) reușit';
 
   @override
   String get kIdAutoCheckTakeLiveSelfie =>
-      'Take a live selfie (blink) in your profile';
+      'Fă un selfie live (clipire) în profilul tău';
 
   @override
-  String get kIdAutoCheckVerified => 'You\'re verified';
+  String get kIdAutoCheckVerified => 'Ești verificat';
 
   @override
   String get kIdAutoCheckTeamWillCheck =>
-      'Thanks. Our team will check your ID shortly.';
+      'Mulțumim. Echipa noastră îți va verifica în curând actul de identitate.';
 
   @override
   String get kHelpAnswerUnknown =>
-      'Sorry, I don\'t know the answer to that yet. Our support team can help you in a chat.';
+      'Îmi pare rău, încă nu știu răspunsul. Echipa de asistență te poate ajuta prin chat.';
 
   @override
   String get kHelpAnswerNoted =>
-      'I\'ve passed your question on so we can add an answer.';
+      'Am transmis întrebarea ta ca să putem adăuga un răspuns.';
 
   @override
-  String get kHelpAnswerSuggestions => 'I found a few things that might help:';
+  String get kHelpAnswerSuggestions =>
+      'Am găsit câteva lucruri care te-ar putea ajuta:';
 
   @override
-  String get kHelpAnswerTentative => 'This might help:';
+  String get kHelpAnswerTentative => 'Asta te-ar putea ajuta:';
 
   @override
-  String get kRideRatingPoor => 'Poor';
+  String get kRideRatingPoor => 'Slab';
 
   @override
-  String get kRideRatingFair => 'Fair';
+  String get kRideRatingFair => 'Acceptabil';
 
   @override
-  String get kRideRatingGood => 'Good';
+  String get kRideRatingGood => 'Bun';
 
   @override
-  String get kRideRatingVeryGood => 'Very good';
+  String get kRideRatingVeryGood => 'Foarte bun';
 
   @override
-  String get kRideRatingExcellent => 'Excellent';
+  String get kRideRatingExcellent => 'Excelent';
 
   @override
-  String get kRideRatingTapStar => 'Tap a star to rate';
+  String get kRideRatingTapStar => 'Atinge o stea pentru a evalua';
 
   @override
-  String get kRideRatingWhatWentWrong => 'What went wrong?';
+  String get kRideRatingWhatWentWrong => 'Ce nu a mers bine?';
 
   @override
-  String get kRideRatingWhatWentWell => 'What went well?';
+  String get kRideRatingWhatWentWell => 'Ce a mers bine?';
 
   @override
-  String get kRideRatingNotRated => 'Not rated.';
+  String get kRideRatingNotRated => 'Neevaluat.';
 
   @override
-  String get kRideRatingRatedOne => 'You rated 1 star.';
+  String get kRideRatingRatedOne => 'Ai dat 1 stea.';
 
   @override
   String kRideRatingRatedMany(String stars) {
-    return 'You rated $stars stars.';
+    return 'Ai dat $stars stele.';
   }
 
   @override
-  String get kRideRatingTooLate => 'It\'s too late to rate this trip.';
+  String get kRideRatingTooLate =>
+      'Este prea târziu pentru a evalua această cursă.';
 
   @override
   String get kRideRatingNotFinished =>
-      'You can rate the trip once it has finished.';
+      'Poți evalua cursa după ce s-a încheiat.';
 
   @override
-  String get kRideRatingChooseStars => 'Choose 1 to 5 stars.';
+  String get kRideRatingChooseStars => 'Alege între 1 și 5 stele.';
 
   @override
   String get kRideRatingOnlyPassenger =>
-      'Only the passenger can rate this trip.';
+      'Doar pasagerul poate evalua această cursă.';
 
   @override
   String get kRideRatingSaveFailed =>
-      'Couldn\'t save your rating. Check your connection and try again.';
+      'Evaluarea nu a putut fi salvată. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
   String get kSmsCodeExpired =>
-      'That code has expired. Text the keyword again for a new one.';
+      'Codul a expirat. Trimite din nou cuvântul-cheie prin SMS pentru unul nou.';
 
   @override
   String get kSmsCodeAlreadyUsed =>
-      'That code was already used. Text the keyword again for a new one.';
+      'Codul a fost deja folosit. Trimite din nou cuvântul-cheie prin SMS pentru unul nou.';
 
   @override
   String get kSmsCodeTooManyWrong =>
-      'Too many wrong codes. Text the keyword again for a new one.';
+      'Prea multe coduri greșite. Trimite din nou cuvântul-cheie prin SMS pentru unul nou.';
 
   @override
   String get kSmsCodeNotFound =>
-      'No code was sent to this number. Text the keyword from this phone first.';
+      'Nu s-a trimis niciun cod la acest număr. Trimite mai întâi cuvântul-cheie prin SMS de pe acest telefon.';
 
   @override
-  String get kSmsCodeWrongOneLeft => 'That code isn\'t right. 1 try left.';
+  String get kSmsCodeWrongOneLeft =>
+      'Codul nu este corect. Mai ai 1 încercare.';
 
   @override
   String kSmsCodeWrongTriesLeft(String count) {
-    return 'That code isn\'t right. $count tries left.';
+    return 'Codul nu este corect. Mai ai $count încercări.';
   }
 
   @override
-  String get kSmsCodeWrong => 'That code isn\'t right.';
+  String get kSmsCodeWrong => 'Codul nu este corect.';
 
   @override
   String get kSmsCodeLockedMinute =>
-      'Too many tries. Try again in a minute, or use “Forgot PIN? Verify by SMS”.';
+      'Prea multe încercări. Încearcă din nou peste un minut sau folosește „Ai uitat PIN-ul? Verificare prin SMS”.';
 
   @override
   String kSmsCodeLockedMinutes(String minutes) {
-    return 'Too many tries. Try again in $minutes minutes, or use “Forgot PIN? Verify by SMS”.';
+    return 'Prea multe încercări. Încearcă din nou peste $minutes minute sau folosește „Ai uitat PIN-ul? Verificare prin SMS”.';
   }
 
   @override
   String get kSmsCodeOff =>
-      'Texting for a code is switched off right now. Use the SMS code instead.';
+      'Codul prin mesaj text este dezactivat momentan. Folosește în schimb codul SMS.';
 
   @override
   String get kSmsCodeNeedsOtp =>
-      'This account needs a code we text you. Use “Forgot PIN? Verify by SMS”.';
+      'Acest cont are nevoie de un cod trimis prin SMS. Folosește „Ai uitat PIN-ul? Verificare prin SMS”.';
 
   @override
-  String get kSmsCodeEnterCode => 'Enter the code from the SMS.';
+  String get kSmsCodeEnterCode => 'Introdu codul din SMS.';
 
   @override
   String get kSmsCodeCheckFailed =>
-      'Couldn\'t check the code right now. Try again, or use the SMS code we text you.';
+      'Codul nu a putut fi verificat acum. Încearcă din nou sau folosește codul SMS pe care ți-l trimitem.';
 
   @override
   String kMeterTripStillToDeclare(String items) {
-    return 'Still to declare: $items';
+    return 'Mai de declarat: $items';
   }
 
   @override
-  String get kMeterTripPassengers => 'passengers';
+  String get kMeterTripPassengers => 'pasageri';
 
   @override
-  String get kMeterTripLuggage => 'luggage';
+  String get kMeterTripLuggage => 'bagaje';
 
   @override
-  String get kMeterTripAirport => 'airport';
+  String get kMeterTripAirport => 'aeroport';
 
   @override
-  String get kPlaceFeesPickup => 'pickup';
+  String get kPlaceFeesPickup => 'preluare';
 
   @override
-  String get kPlaceFeesDropOff => 'drop-off';
+  String get kPlaceFeesDropOff => 'destinație';
 
   @override
-  String get kPlaceFeesStop => 'stop';
+  String get kPlaceFeesStop => 'oprire';
 
   @override
-  String get kEvWizardChooseModel => 'Choose model';
+  String get kEvWizardChooseModel => 'Alege modelul';
 
   @override
-  String get kEvWizardSpecification => 'Specification';
+  String get kEvWizardSpecification => 'Specificații';
 
   @override
-  String get kEvWizardOrderFee => 'Order fee';
+  String get kEvWizardOrderFee => 'Taxă de comandă';
 
   @override
-  String get kEvWizardOwnership => 'Ownership';
+  String get kEvWizardOwnership => 'Proprietate';
 
   @override
-  String get kEvWizardLicencePlate => 'Licence plate';
+  String get kEvWizardLicencePlate => 'Număr de înmatriculare';
 
   @override
-  String get kEvWizardFinancing => 'Financing';
+  String get kEvWizardFinancing => 'Finanțare';
 
   @override
-  String get kEvWizardDeliveryAdvisor => 'Delivery advisor';
+  String get kEvWizardDeliveryAdvisor => 'Consilier de livrare';
 
   @override
-  String get kEvWizardScheduleDelivery => 'Schedule delivery';
+  String get kEvWizardScheduleDelivery => 'Programează livrarea';
 
   @override
-  String get kEvWizardDeliveryChecklist => 'Delivery checklist';
+  String get kEvWizardDeliveryChecklist => 'Listă de verificare la livrare';
 
   @override
-  String get kEvWizardCash => 'Cash';
+  String get kEvWizardCash => 'Numerar';
 
   @override
-  String get kEvWizardHirePurchase => 'Hire Purchase';
+  String get kEvWizardHirePurchase => 'Cumpărare în rate';
 
   @override
   String get kEvWizardLeasing => 'Leasing';
 
   @override
-  String get kEvWizardRental => 'Rental';
+  String get kEvWizardRental => 'Închiriere';
 
   @override
-  String get kEvWizardFullBalance => 'Full balance';
+  String get kEvWizardFullBalance => 'Sold integral';
 
   @override
   String kEvWizardFillIn(String fields) {
-    return 'Please fill in the $fields.';
+    return 'Completează: $fields.';
   }
 
   @override
-  String get kEvWizardFullName => 'full name';
+  String get kEvWizardFullName => 'nume complet';
 
   @override
-  String get kEvWizardIdNumber => 'ID number';
+  String get kEvWizardIdNumber => 'număr act de identitate';
 
   @override
-  String get kEvWizardAddress => 'address';
+  String get kEvWizardAddress => 'adresă';
 
   @override
-  String get kEvWizardRelationship => 'relationship';
+  String get kEvWizardRelationship => 'relație';
 
   @override
-  String get kEvWizardCompanyName => 'company name';
+  String get kEvWizardCompanyName => 'numele companiei';
 
   @override
-  String get kEvWizardRegistrationNumber => 'registration number';
+  String get kEvWizardRegistrationNumber => 'număr de înregistrare';
 
   @override
-  String get kEvWizardCompanyAddress => 'company address';
+  String get kEvWizardCompanyAddress => 'adresa companiei';
 
   @override
-  String get kEvWizardCashBalance => 'Cash balance';
+  String get kEvWizardCashBalance => 'Sold numerar';
 
   @override
-  String get kEvWizardLeasingAddon => 'Leasing add-on';
+  String get kEvWizardLeasingAddon => 'Supliment leasing';
 
   @override
-  String get kPartnerOnboardingVerifyIdentity => 'Verify your identity';
+  String get kPartnerOnboardingVerifyIdentity => 'Verifică-ți identitatea';
 
   @override
-  String get kPartnerOnboardingProfilePhoto => 'Profile photo';
+  String get kPartnerOnboardingProfilePhoto => 'Fotografie de profil';
 
   @override
-  String get kPartnerOnboardingServiceArea => 'Service area';
+  String get kPartnerOnboardingServiceArea => 'Zonă de serviciu';
 
   @override
-  String get kPartnerOnboardingPartnerType => 'Partner Service type';
+  String get kPartnerOnboardingPartnerType => 'Tip de Partner Service';
 
   @override
-  String get kPartnerOnboardingNationalId => 'National ID';
+  String get kPartnerOnboardingNationalId => 'Act de identitate național';
 
   @override
-  String get kPartnerOnboardingCheckDetails => 'Check your details';
+  String get kPartnerOnboardingCheckDetails => 'Verifică-ți datele';
 
   @override
-  String get kPartnerOnboardingYourCompany => 'Your company';
+  String get kPartnerOnboardingYourCompany => 'Compania ta';
 
   @override
-  String get kPartnerOnboardingDriverPermit => 'Driver permit';
+  String get kPartnerOnboardingDriverPermit => 'Permis de șofer';
 
   @override
-  String get kPartnerOnboardingRegisterVehicle => 'Register vehicle';
+  String get kPartnerOnboardingRegisterVehicle => 'Înregistrează vehiculul';
 
   @override
-  String get kPartnerOnboardingVehicleDocuments => 'Vehicle documents';
+  String get kPartnerOnboardingVehicleDocuments => 'Documentele vehiculului';
 
   @override
-  String get kPartnerOnboardingServiceDocuments => 'Service documents';
+  String get kPartnerOnboardingServiceDocuments => 'Documentele serviciului';
 
   @override
-  String get kPartnerOnboardingPendingApproval => 'Pending admin approval';
+  String get kPartnerOnboardingPendingApproval =>
+      'În așteptarea aprobării administratorului';
 
   @override
   String get kPartnerOnboardingTypesLocked =>
-      'Your account is approved, so your Partner Service types can\'t be changed here. Contact support to add or change one: an admin reviews it first.';
+      'Contul tău este aprobat, deci tipurile tale de Partner Service nu pot fi schimbate aici. Contactează asistența pentru a adăuga sau schimba unul: un administrator îl verifică mai întâi.';
 
   @override
   String kPartnerOnboardingRequiredFor(String type) {
-    return 'Required for $type';
+    return 'Obligatoriu pentru $type';
   }
 
   @override
   String kPartnerOnboardingRequiredForIn(String type, String region) {
-    return 'Required for $type in $region';
+    return 'Obligatoriu pentru $type în $region';
   }
 
   @override
   String kRideAssistanceMore(String names, String count) {
-    return '$names +$count more';
+    return '$names +încă $count';
   }
 
   @override
-  String get kRideAssistancePickOne => 'Pick at least one.';
+  String get kRideAssistancePickOne => 'Alege cel puțin unul.';
 
   @override
   String kRideAssistanceChooseOption(String names) {
-    return 'Choose an option for $names.';
+    return 'Alege o opțiune pentru $names.';
   }
 
   @override
-  String get kRegistrationRulesThisService => 'This service';
+  String get kRegistrationRulesThisService => 'Acest serviciu';
 
   @override
-  String get kRegistrationRulesYourArea => 'your area';
+  String get kRegistrationRulesYourArea => 'zona ta';
 
   @override
-  String get kRegistrationRulesMalaysianCitizens => 'Malaysian citizens';
+  String get kRegistrationRulesMalaysianCitizens => 'cetățeni malaezieni';
 
   @override
   String kRegistrationRulesCitizensOf(String country) {
-    return 'citizens of $country';
+    return 'cetățeni din $country';
   }
 
   @override
   String kRegistrationRulesIdPassport(String number) {
-    return 'Your ID is a passport$number.';
+    return 'Actul tău este un pașaport$number.';
   }
 
   @override
   String kRegistrationRulesIdMypr(String number) {
-    return 'Your ID is a MyPR$number: permanent residents are not citizens.';
+    return 'Actul tău este un MyPR$number: rezidenții permanenți nu sunt cetățeni.';
   }
 
   @override
   String kRegistrationRulesIdLicence(String number) {
-    return 'Your ID is a driving licence$number: a licence does not show citizenship.';
+    return 'Actul tău este un permis de conducere$number: un permis nu arată cetățenia.';
   }
 
   @override
   String get kRegistrationRulesIdNotCitizen =>
-      'Your ID shows you are not a citizen.';
+      'Actul tău arată că nu ești cetățean.';
 
   @override
-  String get kRegistrationRulesAddIdFirst => 'Add your National ID first.';
+  String get kRegistrationRulesAddIdFirst =>
+      'Adaugă mai întâi actul de identitate național.';
 
   @override
   String kRegistrationRulesForCitizensTitle(String type, String citizens) {
-    return '$type is for $citizens';
+    return '$type este pentru $citizens';
   }
 
   @override
@@ -31281,7 +31361,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String place,
     String idSays,
   ) {
-    return '$type in $place takes partners with a MyKad only. $idSays Choose another Partner Service type, or sign up with a MyKad.';
+    return '$type în $place acceptă doar parteneri cu MyKad. $idSays Alege alt tip de Partner Service sau înscrie-te cu un MyKad.';
   }
 
   @override
@@ -31290,79 +31370,80 @@ class AppLocalizationsRo extends AppLocalizations {
     String place,
     String idSays,
   ) {
-    return '$type in $place takes citizens only. $idSays Choose another Partner Service type, or sign up with a citizen ID.';
+    return '$type în $place acceptă doar cetățeni. $idSays Alege alt tip de Partner Service sau înscrie-te cu un act de cetățean.';
   }
 
   @override
   String get kRegistrationRulesServerNote =>
-      'Sent back by the server, so it applies to every app version. Your answers are kept.';
+      'Trimis înapoi de server, deci se aplică tuturor versiunilor aplicației. Răspunsurile tale sunt păstrate.';
 
   @override
-  String get kRegistrationRulesChangeType => 'Change type';
+  String get kRegistrationRulesChangeType => 'Schimbă tipul';
 
   @override
-  String get kRegistrationRulesRetakeSelfieTitle => 'Retake your selfie';
+  String get kRegistrationRulesRetakeSelfieTitle => 'Refă-ți selfie-ul';
 
   @override
   String kRegistrationRulesLiveSelfieBody(String type, String place) {
-    return '$type in $place needs a selfie taken with the live check (two moves, then a straight photo). Retake your profile photo, then submit again.';
+    return '$type în $place are nevoie de un selfie făcut cu verificarea live (două mișcări, apoi o fotografie din față). Refă-ți fotografia de profil, apoi trimite din nou.';
   }
 
   @override
-  String get kRegistrationRulesRetakeSelfie => 'Retake selfie';
+  String get kRegistrationRulesRetakeSelfie => 'Refă selfie-ul';
 
   @override
-  String get kRegistrationRulesCompanyNumber => 'company number';
+  String get kRegistrationRulesCompanyNumber => 'număr de companie';
 
   @override
-  String get kRegistrationRulesRegistrationDocument => 'registration document';
+  String get kRegistrationRulesRegistrationDocument =>
+      'document de înregistrare';
 
   @override
   String get kRegistrationRulesAddCompanyTitle =>
-      'Add your company registration';
+      'Adaugă înregistrarea companiei';
 
   @override
   String kRegistrationRulesCompanyBodySsm(String type, String place) {
-    return '$type in $place needs a company number and the registration document (SSM). Add them, then submit again.';
+    return '$type în $place are nevoie de numărul companiei și documentul de înregistrare (SSM). Adaugă-le, apoi trimite din nou.';
   }
 
   @override
   String kRegistrationRulesCompanyBody(String type, String place) {
-    return '$type in $place needs a company number and the registration document. Add them, then submit again.';
+    return '$type în $place are nevoie de numărul companiei și documentul de înregistrare. Adaugă-le, apoi trimite din nou.';
   }
 
   @override
   String kRegistrationRulesMissing(String items) {
-    return 'Missing: $items.';
+    return 'Lipsă: $items.';
   }
 
   @override
-  String get kRegistrationRulesAddCompany => 'Add company';
+  String get kRegistrationRulesAddCompany => 'Adaugă compania';
 
   @override
-  String get kRegistrationRulesDriverPermitLower => 'driver permit';
+  String get kRegistrationRulesDriverPermitLower => 'permis de șofer';
 
   @override
-  String get kRegistrationRulesUploadPermitTitle => 'Upload your driver permit';
+  String get kRegistrationRulesUploadPermitTitle => 'Încarcă permisul de șofer';
 
   @override
   String kRegistrationRulesUploadPermitTitleNamed(String permit) {
-    return 'Upload your driver permit ($permit)';
+    return 'Încarcă permisul de șofer ($permit)';
   }
 
   @override
   String kRegistrationRulesPermitExpiredOn(String permit, String date) {
-    return 'Your $permit expired on $date: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.';
+    return 'Permisul tău $permit a expirat pe $date: un permis expirat contează ca lipsă. Încarcă-l pe cel nou, cu data expirării vizibilă, apoi trimite din nou.';
   }
 
   @override
   String kRegistrationRulesPermitExpired(String permit) {
-    return 'Your $permit expired: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.';
+    return 'Permisul tău $permit a expirat: un permis expirat contează ca lipsă. Încarcă-l pe cel nou, cu data expirării vizibilă, apoi trimite din nou.';
   }
 
   @override
   String kRegistrationRulesPermitNoExpiry(String permit) {
-    return 'Type the expiry date of your $permit as it is on the card, then submit again.';
+    return 'Scrie data expirării pentru $permit așa cum apare pe card, apoi trimite din nou.';
   }
 
   @override
@@ -31371,421 +31452,423 @@ class AppLocalizationsRo extends AppLocalizations {
     String place,
     String permit,
   ) {
-    return '$type in $place needs a $permit. Upload a photo of the front, with the expiry date showing, then submit again.';
+    return '$type în $place are nevoie de $permit. Încarcă o fotografie a feței, cu data expirării vizibilă, apoi trimite din nou.';
   }
 
   @override
   String get kRegistrationRulesSignUpSaved =>
-      'The rest of your sign-up is saved.';
+      'Restul înscrierii tale este salvat.';
 
   @override
-  String get kRegistrationRulesUpload => 'Upload';
+  String get kRegistrationRulesUpload => 'Încarcă';
 
   @override
-  String get kRegistrationRulesStateDone => 'Done';
+  String get kRegistrationRulesStateDone => 'Gata';
 
   @override
-  String get kRegistrationRulesStateNeeded => 'Needed';
+  String get kRegistrationRulesStateNeeded => 'Necesar';
 
   @override
-  String get kRegistrationRulesStateLater => 'Later';
+  String get kRegistrationRulesStateLater => 'Mai târziu';
 
   @override
-  String get kRegistrationRulesStateNotNeeded => 'Not needed';
+  String get kRegistrationRulesStateNotNeeded => 'Nu e necesar';
 
   @override
-  String get kRegistrationRulesCitizensOnly => 'Citizens only';
+  String get kRegistrationRulesCitizensOnly => 'Doar cetățeni';
 
   @override
   String get kRegistrationRulesNotNeededForTypes =>
-      'Not needed for these types';
+      'Nu e necesar pentru aceste tipuri';
 
   @override
-  String get kRegistrationRulesYourId => 'your ID';
+  String get kRegistrationRulesYourId => 'actul tău';
 
   @override
   String kRegistrationRulesNotCitizenId(String types, String id) {
-    return '$types: $id is not a citizen ID';
+    return '$types: $id nu este un act de cetățean';
   }
 
   @override
-  String get kRegistrationRulesId => 'ID';
+  String get kRegistrationRulesId => 'Act';
 
   @override
-  String get kRegistrationRulesLiveSelfie => 'Live selfie';
+  String get kRegistrationRulesLiveSelfie => 'Selfie live';
 
   @override
   String kRegistrationRulesSelfieTaken(String types) {
-    return '$types: taken with the live check';
+    return '$types: făcut cu verificarea live';
   }
 
   @override
   String kRegistrationRulesSelfieRetake(String types) {
-    return '$types: retake your selfie with the live check';
+    return '$types: refă selfie-ul cu verificarea live';
   }
 
   @override
-  String get kRegistrationRulesCompanyRegistration => 'Company registration';
+  String get kRegistrationRulesCompanyRegistration => 'Înregistrarea companiei';
 
   @override
   String kRegistrationRulesAddThe(String types, String items) {
-    return '$types: add the $items';
+    return '$types: adaugă $items';
   }
 
   @override
   String kRegistrationRulesAnd(String first, String second) {
-    return '$first and $second';
+    return '$first și $second';
   }
 
   @override
-  String get kRegistrationRulesDriverPermit => 'Driver permit';
+  String get kRegistrationRulesDriverPermit => 'Permis de șofer';
 
   @override
   String kRegistrationRulesDriverPermitNamed(String permit) {
-    return 'Driver permit ($permit)';
+    return 'Permis de șofer ($permit)';
   }
 
   @override
   String kRegistrationRulesUploadNamed(String type, String permit) {
-    return '$type: upload $permit';
+    return '$type: încarcă $permit';
   }
 
   @override
-  String get kRegistrationRulesPermitExpiry => 'Driver permit expiry';
+  String get kRegistrationRulesPermitExpiry => 'Expirarea permisului de șofer';
 
   @override
-  String get kRegistrationRulesTypeExpiry => 'Type the expiry date';
+  String get kRegistrationRulesTypeExpiry => 'Scrie data expirării';
 
   @override
   String kRegistrationRulesExpiredUploadNew(String date) {
-    return 'Expired $date: upload the new one';
+    return 'Expirat pe $date: încarcă-l pe cel nou';
   }
 
   @override
   String kRegistrationRulesValidUntil(String date) {
-    return 'Valid until $date';
+    return 'Valabil până la $date';
   }
 
   @override
-  String get kRegistrationRulesVehiclePermit => 'Vehicle permit';
+  String get kRegistrationRulesVehiclePermit => 'Permisul vehiculului';
 
   @override
   String kRegistrationRulesVehiclePermitNamed(String permit) {
-    return 'Vehicle permit ($permit)';
+    return 'Permisul vehiculului ($permit)';
   }
 
   @override
   String kRegistrationRulesAlso(String type, String others) {
-    return '$type, also $others';
+    return '$type, și $others';
   }
 
   @override
   String kRegistrationRulesPausedUntilUploaded(String types) {
-    return '$types: paused until uploaded';
+    return '$types: suspendat până la încărcare';
   }
 
   @override
-  String get kRegistrationRulesVehicleAge => 'Vehicle age';
+  String get kRegistrationRulesVehicleAge => 'Vechimea vehiculului';
 
   @override
-  String get kRegistrationRulesNoAgeLimit => 'No age limit for these types';
+  String get kRegistrationRulesNoAgeLimit =>
+      'Fără limită de vechime pentru aceste tipuri';
 
   @override
   String get kRegistrationRulesRegisterVehicleFirst =>
-      'Register your vehicle first';
+      'Înregistrează mai întâi vehiculul';
 
   @override
   String kRegistrationRulesYearsFor(String years, String service) {
-    return '$years years for $service';
+    return '$years ani pentru $service';
   }
 
   @override
   String kRegistrationRulesOverPaused(String vehicle, String limits) {
-    return '$vehicle: over $limits: paused';
+    return '$vehicle: peste $limits: suspendat';
   }
 
   @override
   String kRegistrationRulesCovers(String by, String service) {
-    return ' ($by covers $service)';
+    return ' ($by acoperă $service)';
   }
 
   @override
   String kRegistrationRulesWithin(String vehicle, String years, String covers) {
-    return '$vehicle: within $years years$covers';
+    return '$vehicle: în limita a $years ani$covers';
   }
 
   @override
   String kRegistrationRulesLead(String names) {
-    return 'You chose $names. These are the rules the server checks when you submit.';
+    return 'Ai ales $names. Acestea sunt regulile pe care serverul le verifică la trimitere.';
   }
 
   @override
   String kRegistrationRulesIn(String names, String countries) {
-    return '$names in $countries';
+    return '$names în $countries';
   }
 
   @override
-  String get kUserGuideSectionGettingStarted => 'Getting started';
+  String get kUserGuideSectionGettingStarted => 'Primii pași';
 
   @override
-  String get kUserGuideSigningInTitle => 'Signing in';
+  String get kUserGuideSigningInTitle => 'Conectare';
 
   @override
   String get kUserGuideSigningInBody =>
-      'Enter your mobile number. If you already have an account, sign in with your 6-digit PIN; otherwise we send a one-time code by SMS and you choose a PIN. After 5 wrong PINs, sign-in is locked for 15 minutes.';
+      'Introdu numărul de mobil. Dacă ai deja cont, conectează-te cu PIN-ul din 6 cifre; altfel îți trimitem un cod unic prin SMS și alegi un PIN. După 5 PIN-uri greșite, conectarea este blocată 15 minute.';
 
   @override
-  String get kUserGuideForgotYourPINTitle => 'Forgot your PIN';
+  String get kUserGuideForgotYourPINTitle => 'Ai uitat PIN-ul';
 
   @override
   String get kUserGuideForgotYourPINBody =>
-      'On the PIN screen, choose to verify by SMS instead, then set a new PIN.';
+      'Pe ecranul PIN, alege verificarea prin SMS, apoi setează un PIN nou.';
 
   @override
-  String get kUserGuideTheTabsTitle => 'The tabs';
+  String get kUserGuideTheTabsTitle => 'Filele';
 
   @override
   String get kUserGuideTheTabsBody =>
-      'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings.';
+      'Cursă rezervă o cursă, Curse îți arată istoricul, Portofel îți păstrează soldurile, Condu este pentru parteneri, iar Cont are profilul, siguranța și setările tale.';
 
   @override
-  String get kUserGuideSectionRiding => 'Riding';
+  String get kUserGuideSectionRiding => 'Călătorii';
 
   @override
-  String get kUserGuideBookingARideTitle => 'Booking a ride';
+  String get kUserGuideBookingARideTitle => 'Rezervarea unei curse';
 
   @override
   String get kUserGuideBookingARideBody =>
-      'On Ride, set the pickup (your current location by default) and where you are going. Search for a place, pick one of your recent destinations, or choose on the map. Pick a service, cash or wallet, add a note for the driver if you like, and book.';
+      'În Cursă, setează preluarea (locația ta curentă, implicit) și destinația. Caută un loc, alege una dintre destinațiile recente sau alege pe hartă. Alege un serviciu, numerar sau portofel, adaugă o notă pentru șofer dacă vrei și rezervă.';
 
   @override
-  String get kUserGuideFaresTitle => 'Fares';
+  String get kUserGuideFaresTitle => 'Tarife';
 
   @override
   String get kUserGuideFaresBody =>
-      'The fare is estimated from the route and, where available, live traffic. Estimated tolls are shown separately and are not included in the fare.';
+      'Tariful este estimat după traseu și, unde e disponibil, după traficul în timp real. Taxele de drum estimate sunt afișate separat și nu sunt incluse în tarif.';
 
   @override
-  String get kUserGuideOffersFromDriversTitle => 'Offers from drivers';
+  String get kUserGuideOffersFromDriversTitle => 'Oferte de la șoferi';
 
   @override
   String get kUserGuideOffersFromDriversBody =>
-      'Where offers are allowed, a driver may propose a different price. Accept it, decline it, or raise your own fare to attract a driver sooner.';
+      'Unde ofertele sunt permise, un șofer poate propune alt preț. Acceptă-l, refuză-l sau mărește-ți tariful pentru a atrage mai repede un șofer.';
 
   @override
-  String get kUserGuideDuringTheTripTitle => 'During the trip';
+  String get kUserGuideDuringTheTripTitle => 'În timpul cursei';
 
   @override
   String get kUserGuideDuringTheTripBody =>
-      'The ride screen shows your driver, their car and where they are on the map. Tell the driver your trip code when they arrive. Use SOS · Emergency to call 999 or alert your emergency contacts with your location.';
+      'Ecranul cursei îți arată șoferul, mașina lui și unde se află pe hartă. Spune-i șoferului codul cursei când ajunge. Folosește SOS · Urgență pentru a suna la 999 sau a-ți alerta contactele de urgență cu locația ta.';
 
   @override
-  String get kUserGuideCancellingTitle => 'Cancelling';
+  String get kUserGuideCancellingTitle => 'Anularea';
 
   @override
   String get kUserGuideCancellingBody =>
-      'Until a driver accepts, you can cancel straight away. After that, cancelling asks the driver to approve it.';
+      'Până acceptă un șofer, poți anula imediat. După aceea, anularea trebuie aprobată de șofer.';
 
   @override
-  String get kUserGuideRewardsTitle => 'Rewards';
+  String get kUserGuideRewardsTitle => 'Recompense';
 
   @override
   String get kUserGuideRewardsBody =>
-      'Completed trips can earn GET.coin. Claim it from the trip screen or the receipt.';
+      'Cursele finalizate pot aduce GET.coin. Revendică-le din ecranul cursei sau din chitanță.';
 
   @override
-  String get kUserGuideSectionTrips => 'Trips';
+  String get kUserGuideSectionTrips => 'Curse';
 
   @override
-  String get kUserGuideHistoryAndReceiptsTitle => 'History and receipts';
+  String get kUserGuideHistoryAndReceiptsTitle => 'Istoric și chitanțe';
 
   @override
   String get kUserGuideHistoryAndReceiptsBody =>
-      'Trips lists every ride you booked or drove. Open one for its receipt, which you can share or print.';
+      'Curse listează fiecare cursă pe care ai rezervat-o sau condus-o. Deschide una pentru chitanță, pe care o poți partaja sau tipări.';
 
   @override
-  String get kUserGuideSectionWallet => 'Wallet';
+  String get kUserGuideSectionWallet => 'Portofel';
 
   @override
-  String get kUserGuideYourBalancesTitle => 'Your balances';
+  String get kUserGuideYourBalancesTitle => 'Soldurile tale';
 
   @override
   String get kUserGuideYourBalancesBody =>
-      'GET.wallet is your main balance. GET.credit pays partner commissions and in-app services and is recharged from GET.wallet. GET.coin is a reward coin you can redeem, trade or send.';
+      'GET.wallet este soldul tău principal. GET.credit plătește comisioanele partenerilor și serviciile din aplicație și se reîncarcă din GET.wallet. GET.coin este o monedă de recompensă pe care o poți valorifica, schimba sau trimite.';
 
   @override
-  String get kUserGuidePayingAndReceivingTitle => 'Paying and receiving';
+  String get kUserGuidePayingAndReceivingTitle => 'Plăți și încasări';
 
   @override
   String get kUserGuidePayingAndReceivingBody =>
-      'Scan a merchant or friend\'s QR to pay from GET.wallet. Show your own QR to receive money or coins.';
+      'Scanează QR-ul unui comerciant sau al unui prieten pentru a plăti din GET.wallet. Arată propriul QR pentru a primi bani sau monede.';
 
   @override
-  String get kUserGuideSendingGETCoinTitle => 'Sending GET.coin';
+  String get kUserGuideSendingGETCoinTitle => 'Trimiterea GET.coin';
 
   @override
   String get kUserGuideSendingGETCoinBody =>
-      'Send coins by account id or phone number. The recipient has 15 minutes to accept; nothing moves until they do.';
+      'Trimite monede după ID-ul contului sau numărul de telefon. Destinatarul are 15 minute să accepte; nimic nu se mută până atunci.';
 
   @override
-  String get kUserGuideAddingFundsTitle => 'Adding funds';
+  String get kUserGuideAddingFundsTitle => 'Adăugarea de fonduri';
 
   @override
   String get kUserGuideAddingFundsBody =>
-      'In-app reload is not available yet. Contact support to add funds to GET.wallet.';
+      'Reîncărcarea în aplicație nu este încă disponibilă. Contactează asistența pentru a adăuga fonduri în GET.wallet.';
 
   @override
-  String get kUserGuideSectionDriving => 'Driving';
+  String get kUserGuideSectionDriving => 'Condus';
 
   @override
-  String get kUserGuideBecomingAPartnerTitle => 'Becoming a partner';
+  String get kUserGuideBecomingAPartnerTitle => 'Devino partener';
 
   @override
   String get kUserGuideBecomingAPartnerBody =>
-      'On Drive, tap Get started and add your details, documents and vehicle. You can take jobs once an admin approves your account.';
+      'În Condu, atinge Începe și adaugă-ți datele, documentele și vehiculul. Poți prelua curse după ce un administrator îți aprobă contul.';
 
   @override
-  String get kUserGuideTakingRequestsTitle => 'Taking requests';
+  String get kUserGuideTakingRequestsTitle => 'Preluarea cererilor';
 
   @override
   String get kUserGuideTakingRequestsBody =>
-      'Go online to see open requests, nearest first. Accept one, or offer your own price where the rider allows it. Auto-accept takes new requests for you.';
+      'Intră online pentru a vedea cererile deschise, cele mai apropiate primele. Acceptă una sau oferă propriul preț când pasagerul permite. Acceptarea automată preia cererile noi pentru tine.';
 
   @override
-  String get kUserGuideDestinationModeTitle => 'Destination mode';
+  String get kUserGuideDestinationModeTitle => 'Modul destinație';
 
   @override
   String get kUserGuideDestinationModeBody =>
-      'Set where you are heading and switch it on: trips that bring you at least 2 km closer are listed first, and auto-accept takes only those.';
+      'Setează unde te îndrepți și activează-l: cursele care te apropie cu cel puțin 2 km apar primele, iar acceptarea automată le preia doar pe acestea.';
 
   @override
-  String get kUserGuideOnATripTitle => 'On a trip';
+  String get kUserGuideOnATripTitle => 'În cursă';
 
   @override
   String get kUserGuideOnATripBody =>
-      'Navigate opens your chosen navigation app (Settings > Navigation app). Mark arrived, check the rider\'s trip code, start and complete the trip. Commission is charged to GET.credit when the trip completes.';
+      'Navighează deschide aplicația de navigație aleasă (Setări > Aplicație de navigație). Marchează sosirea, verifică codul cursei pasagerului, începe și finalizează cursa. Comisionul se ia din GET.credit la finalizarea cursei.';
 
   @override
-  String get kUserGuideSharedVehiclesTitle => 'Shared vehicles';
+  String get kUserGuideSharedVehiclesTitle => 'Vehicule partajate';
 
   @override
   String get kUserGuideSharedVehiclesBody =>
-      'If you drive a car shared with other drivers, choose it on Drive and hand it back when you finish so the next driver can use it.';
+      'Dacă conduci o mașină partajată cu alți șoferi, alege-o în Condu și predă-o când termini, ca următorul șofer să o poată folosi.';
 
   @override
-  String get kUserGuideSectionTEKSIMeter => 'TEKSI meter';
+  String get kUserGuideSectionTEKSIMeter => 'Taximetrul TEKSI';
 
   @override
   String get kUserGuideMeterDigitalTitle => 'Meter Digital';
 
   @override
   String get kUserGuideMeterDigitalBody =>
-      'TEKSI drivers bill street hires on the in-app meter. It uses the car\'s OBD-II reader when one is connected and falls back to GPS where the rate card allows it.';
+      'Șoferii TEKSI taxează cursele din stradă cu taximetrul din aplicație. Folosește cititorul OBD-II al mașinii când e conectat și trece pe GPS unde grila tarifară permite.';
 
   @override
-  String get kUserGuideEndingAHireTitle => 'Ending a hire';
+  String get kUserGuideEndingAHireTitle => 'Încheierea unei curse';
 
   @override
   String get kUserGuideEndingAHireBody =>
-      'END stops the meter. Then record passengers, luggage, tolls and whether an airport was involved, and print or share the receipt.';
+      'END oprește taximetrul. Apoi notează pasagerii, bagajele, taxele de drum și dacă a fost implicat un aeroport, și tipărește sau partajează chitanța.';
 
   @override
-  String get kUserGuideReadersAndPrintersTitle => 'Readers and printers';
+  String get kUserGuideReadersAndPrintersTitle => 'Cititoare și imprimante';
 
   @override
   String get kUserGuideReadersAndPrintersBody =>
-      'Add a Wi-Fi or Bluetooth OBD-II reader and a thermal receipt printer from the meter\'s buttons. Vehicle information shows what the reader can tell about the car.';
+      'Adaugă un cititor OBD-II prin Wi-Fi sau Bluetooth și o imprimantă termică de chitanțe din butoanele taximetrului. Informații vehicul arată ce poate spune cititorul despre mașină.';
 
   @override
-  String get kUserGuideSectionSafety => 'Safety';
+  String get kUserGuideSectionSafety => 'Siguranță';
 
   @override
   String get kUserGuideEmergencyContactsAndSOSTitle =>
-      'Emergency contacts and SOS';
+      'Contacte de urgență și SOS';
 
   @override
   String get kUserGuideEmergencyContactsAndSOSBody =>
-      'Add up to 5 trusted contacts. Emergency SOS opens a message to all of them with a map link to where you are.';
+      'Adaugă până la 5 contacte de încredere. SOS-ul de urgență deschide un mesaj către toate, cu un link de hartă spre locul unde te afli.';
 
   @override
   String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
 
   @override
   String get kUserGuideVoiceProtectionBody =>
-      'When switched on, trip audio is recorded on your phone once a ride starts and kept there for 24 hours. It is only sent to our team if a ride is reported and an agent asks for it. While it records, your passenger sees a notice on their trip screen.';
+      'Când este activat, sunetul cursei este înregistrat pe telefonul tău după ce cursa începe și păstrat acolo 24 de ore. Este trimis echipei noastre doar dacă o cursă este raportată și un agent îl cere. Cât timp înregistrează, pasagerul vede o notificare pe ecranul cursei.';
 
   @override
-  String get kUserGuideSectionAccountAndSettings => 'Account and settings';
+  String get kUserGuideSectionAccountAndSettings => 'Cont și setări';
 
   @override
-  String get kUserGuideProfileTitle => 'Profile';
+  String get kUserGuideProfileTitle => 'Profil';
 
   @override
   String get kUserGuideProfileBody =>
-      'Edit your name, photo and details from Account. Change your phone number or PIN from Settings.';
+      'Editează-ți numele, fotografia și datele din Cont. Schimbă numărul de telefon sau PIN-ul din Setări.';
 
   @override
-  String get kUserGuideInviteFriendsTitle => 'Invite friends';
+  String get kUserGuideInviteFriendsTitle => 'Invită prieteni';
 
   @override
   String get kUserGuideInviteFriendsBody =>
-      'Share your referral code. A friend who signs up with it, as a new account, earns GET.coin for both of you.';
+      'Partajează codul tău de recomandare. Un prieten care se înscrie cu el, cu un cont nou, vă aduce GET.coin amândurora.';
 
   @override
-  String get kUserGuideAppearanceTitle => 'Appearance';
+  String get kUserGuideAppearanceTitle => 'Aspect';
 
   @override
   String get kUserGuideAppearanceBody =>
-      'Choose light, dark or the system theme in Settings.';
+      'Alege tema deschisă, întunecată sau a sistemului în Setări.';
 
   @override
-  String get kUserGuideHelpTitle => 'Help';
+  String get kUserGuideHelpTitle => 'Ajutor';
 
   @override
   String get kUserGuideHelpBody =>
-      'Help assistant answers common questions straight away. Help & support opens a chat with our team. Terms, privacy and licences are under Settings > Rules & terms.';
+      'Asistentul de ajutor răspunde imediat la întrebările frecvente. Ajutor și asistență deschide un chat cu echipa noastră. Termenii, confidențialitatea și licențele sunt în Setări > Reguli și termeni.';
 
   @override
-  String get kDispatchNoFee => 'No fee';
+  String get kDispatchNoFee => 'Fără taxă';
 
   @override
   String kDispatchPerOrder(String amount) {
-    return 'RM $amount per order';
+    return 'RM $amount pe comandă';
   }
 
   @override
   String kDispatchPercentOfFare(String percent) {
-    return '$percent% of the fare';
+    return '$percent% din tarif';
   }
 
   @override
   String kDispatchPaidByCustomer(String amount) {
-    return '$amount, paid by the customer';
+    return '$amount, plătit de client';
   }
 
   @override
   String kDispatchPaidByDriver(String amount) {
-    return '$amount, paid by the driver';
+    return '$amount, plătit de șofer';
   }
 
   @override
-  String get kDispatchNoPlatformFee => 'No platform fee';
+  String get kDispatchNoPlatformFee => 'Fără taxă de platformă';
 
   @override
   String kDispatchPercentOfStandFee(String percent) {
-    return '$percent% of the stand fee';
+    return '$percent% din taxa stației';
   }
 
   @override
-  String get kDispatchEnterLimit => 'Enter the limit.';
+  String get kDispatchEnterLimit => 'Introdu limita.';
 
   @override
   String kDispatchLimitRange(String max) {
-    return 'The limit is RM 0 to RM $max.';
+    return 'Limita este între RM 0 și RM $max.';
   }
 
   @override
-  String get kDispatchCreditTopUp => 'Top up to send counter-paid orders';
+  String get kDispatchCreditTopUp =>
+      'Reîncarcă pentru a trimite comenzi plătite la ghișeu';
 
   @override
   String kDispatchCredit(String balance) {
@@ -31794,38 +31877,38 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kDispatchCreditOfLimit(String balance, String limit) {
-    return 'GET.credit: RM $balance of $limit limit';
+    return 'GET.credit: RM $balance din limita de $limit';
   }
 
   @override
-  String get kDispatchPhoneCall => 'Phone call';
+  String get kDispatchPhoneCall => 'Apel telefonic';
 
   @override
-  String get kDispatchPhoneCallLower => 'phone call';
+  String get kDispatchPhoneCallLower => 'apel telefonic';
 
   @override
-  String get kDispatchClosedGroup => 'Closed group';
+  String get kDispatchClosedGroup => 'Grup închis';
 
   @override
-  String get kDispatchClosedGroupHow => 'Only its members get the order.';
+  String get kDispatchClosedGroupHow => 'Doar membrii lui primesc comanda.';
 
   @override
-  String get kDispatchOpenGroup => 'Open group';
+  String get kDispatchOpenGroup => 'Grup deschis';
 
   @override
   String get kDispatchOpenGroupHow =>
-      'Its members get it first for a few seconds, then any nearby driver can take it.';
+      'Membrii o primesc primii câteva secunde, apoi o poate prelua orice șofer din apropiere.';
 
   @override
-  String get kDispatchFleet => 'Fleet';
+  String get kDispatchFleet => 'Flotă';
 
   @override
   String get kDispatchFleetHow =>
-      'Every driver of the fleet gets it, wherever they are.';
+      'Fiecare șofer al flotei o primește, oriunde s-ar afla.';
 
   @override
   String kDispatchMembersFirst(String description, String seconds) {
-    return '$description Members first for $seconds s.';
+    return '$description Membrii primii timp de $seconds s.';
   }
 
   @override
@@ -31835,2144 +31918,2161 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kDispatchHotel => 'Hotel';
 
   @override
-  String get kDispatchBusTerminal => 'Bus terminal';
+  String get kDispatchBusTerminal => 'Autogară';
 
   @override
-  String get kDispatchTrainStation => 'Train station';
+  String get kDispatchTrainStation => 'Gară';
 
   @override
-  String get kDispatchAirport => 'Airport';
+  String get kDispatchAirport => 'Aeroport';
 
   @override
-  String get kDispatchHospital => 'Hospital';
+  String get kDispatchHospital => 'Spital';
 
   @override
-  String get kDispatchEventVenue => 'Event venue';
+  String get kDispatchEventVenue => 'Loc de evenimente';
 
   @override
-  String get kDispatchOther => 'Other';
+  String get kDispatchOther => 'Altul';
 
   @override
-  String get kDispatchCallCentre => 'Call centre';
+  String get kDispatchCallCentre => 'Call center';
 
   @override
-  String get kDispatchAssign => 'Assign';
+  String get kDispatchAssign => 'Atribuie';
 
   @override
-  String get kDispatchBroadcast => 'Broadcast';
+  String get kDispatchBroadcast => 'Difuzează';
 
   @override
-  String get kDispatchFixedFare => 'Fixed fare';
+  String get kDispatchFixedFare => 'Tarif fix';
 
   @override
-  String get kDispatchCancel => 'Cancel';
+  String get kDispatchCancel => 'Anulează';
 
   @override
-  String get kDispatchReassign => 'Reassign';
+  String get kDispatchReassign => 'Reatribuie';
 
   @override
-  String get kDispatchSeeReports => 'See reports';
+  String get kDispatchSeeReports => 'Vezi rapoartele';
 
   @override
-  String get kDispatchGiveName => 'Give the stand a name.';
+  String get kDispatchGiveName => 'Dă un nume stației.';
 
   @override
-  String get kDispatchCodeRule => 'The short code is 2 to 6 letters or digits.';
+  String get kDispatchCodeRule =>
+      'Codul scurt are 2 până la 6 litere sau cifre.';
 
   @override
-  String get kDispatchPickOnMap => 'Pick the stand on the map.';
+  String get kDispatchPickOnMap => 'Alege stația pe hartă.';
 
   @override
-  String get kDispatchPercentRange => 'A percentage fee is 0 to 100.';
+  String get kDispatchPercentRange => 'Un procent este între 0 și 100.';
 
   @override
-  String get kDispatchMeter => 'Meter';
+  String get kDispatchMeter => 'Taximetru';
 
   @override
-  String get kDispatchAppFare => 'App fare';
+  String get kDispatchAppFare => 'Tariful aplicației';
 
   @override
-  String get kDispatchFixed => 'Fixed';
+  String get kDispatchFixed => 'Fix';
 
   @override
   String kDispatchMeterFare(String fare) {
-    return 'Meter RM $fare';
+    return 'Taximetru RM $fare';
   }
 
   @override
   String kDispatchAppFareAmount(String fare) {
-    return 'App fare RM $fare';
+    return 'Tarif aplicație RM $fare';
   }
 
   @override
   String kDispatchFixedFareAmount(String fare) {
-    return 'Fixed RM $fare';
+    return 'Fix RM $fare';
   }
 
   @override
-  String get kDispatchPaidAtCounter => 'Paid at counter';
+  String get kDispatchPaidAtCounter => 'Plătit la ghișeu';
 
   @override
-  String get kDispatchCashToDriver => 'Cash to driver';
+  String get kDispatchCashToDriver => 'Numerar la șofer';
 
   @override
-  String get kDispatchCardEwallet => 'Card / e-wallet';
+  String get kDispatchCardEwallet => 'Card / portofel electronic';
 
   @override
-  String get kDispatchScheduled => 'Scheduled';
+  String get kDispatchScheduled => 'Programat';
 
   @override
-  String get kDispatchWaitingForDriver => 'Waiting for a driver';
+  String get kDispatchWaitingForDriver => 'Se așteaptă un șofer';
 
   @override
-  String get kDispatchDriverComing => 'Driver coming';
+  String get kDispatchDriverComing => 'Șoferul vine';
 
   @override
-  String get kDispatchOnTheWay => 'On the way';
+  String get kDispatchOnTheWay => 'Pe drum';
 
   @override
-  String get kDispatchDone => 'Done';
+  String get kDispatchDone => 'Gata';
 
   @override
-  String get kDispatchSystem => 'System';
+  String get kDispatchSystem => 'Sistem';
 
   @override
   String kDispatchDriverLine(String name) {
-    return 'Driver: $name';
+    return 'Șofer: $name';
   }
 
   @override
-  String get kDispatchDriverOnTheWay => 'on the way';
+  String get kDispatchDriverOnTheWay => 'pe drum';
 
   @override
   String kDispatchCarLine(String car) {
-    return 'Car: $car';
+    return 'Mașină: $car';
   }
 
   @override
   String kDispatchPlateLine(String plate) {
-    return 'Plate: $plate';
+    return 'Număr: $plate';
   }
 
   @override
   String kDispatchRoute(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup – $drop';
   }
 
   @override
-  String get kDispatchDriverConfirmed => 'Driver confirmed';
+  String get kDispatchDriverConfirmed => 'Șofer confirmat';
 
   @override
   String kDispatchWaitingToConfirm(String driver) {
-    return 'Waiting for $driver to confirm';
+    return 'Se așteaptă confirmarea de la $driver';
   }
 
   @override
-  String get kDispatchTheDriver => 'the driver';
+  String get kDispatchTheDriver => 'șoferul';
 
   @override
   String kDispatchGoesOut(String minutes) {
-    return 'Goes out $minutes min before';
+    return 'Pleacă cu $minutes min înainte';
   }
 
   @override
-  String get kDispatchADriver => 'a driver';
+  String get kDispatchADriver => 'un șofer';
 
   @override
-  String get kDispatchNearbyDrivers => 'nearby drivers';
+  String get kDispatchNearbyDrivers => 'șoferi din apropiere';
 
   @override
-  String get kDispatchAnyNearbyDriver => 'any nearby driver';
+  String get kDispatchAnyNearbyDriver => 'orice șofer din apropiere';
 
   @override
-  String get kDispatchTheGroup => 'the group';
+  String get kDispatchTheGroup => 'grupul';
 
   @override
   String kDispatchThenAnyone(String group) {
-    return '$group, then anyone nearby';
+    return '$group, apoi oricine din apropiere';
   }
 
   @override
   String get kDispatchNoGateway =>
-      'No payment gateway set · take it at the counter';
+      'Niciun procesator de plăți setat · încasează la ghișeu';
 
   @override
-  String get kDispatchPayLinkPaid => 'Pay link · Paid';
+  String get kDispatchPayLinkPaid => 'Link de plată · Plătit';
 
   @override
-  String get kDispatchPayLinkTest => 'Pay link · Test payment (not paid out)';
+  String get kDispatchPayLinkTest =>
+      'Link de plată · Plată de test (nedecontată)';
 
   @override
-  String get kDispatchPayLinkPending => 'Pay link · Pending';
+  String get kDispatchPayLinkPending => 'Link de plată · În așteptare';
 
   @override
-  String get kDispatchPayLinkAfterMeter => 'Pay link · after the meter fare';
+  String get kDispatchPayLinkAfterMeter =>
+      'Link de plată · după tariful taximetrului';
 
   @override
-  String get kDispatchPayLinkNotSent => 'Pay link · not sent';
+  String get kDispatchPayLinkNotSent => 'Link de plată · netrimis';
 
   @override
-  String get kDispatchNoAnswer => 'No answer · back to you';
+  String get kDispatchNoAnswer => 'Niciun răspuns · revine la tine';
 
   @override
   String kDispatchSentAgo(String seconds) {
-    return 'Sent $seconds s ago';
+    return 'Trimis acum $seconds s';
   }
 
   @override
-  String get kDispatchComing => 'Coming';
+  String get kDispatchComing => 'Vine';
 
   @override
-  String get kDispatchAtStand => 'At the stand';
+  String get kDispatchAtStand => 'La stație';
 
   @override
-  String get kDispatchNobodyTookIt => 'Nobody took it';
+  String get kDispatchNobodyTookIt => 'Nu a preluat-o nimeni';
 
   @override
-  String get kDispatchCancelled => 'Cancelled';
+  String get kDispatchCancelled => 'Anulată';
 
   @override
-  String get kDispatchFree => 'Free';
+  String get kDispatchFree => 'Liber';
 
   @override
-  String get kDispatchOnATrip => 'On a trip';
+  String get kDispatchOnATrip => 'În cursă';
 
   @override
   String get kDispatchOffline => 'Offline';
 
   @override
-  String get kDispatchSayHowBooked => 'Say how the customer booked.';
+  String get kDispatchSayHowBooked => 'Spune cum a rezervat clientul.';
 
   @override
-  String get kDispatchFindPickup => 'Find the pickup address.';
+  String get kDispatchFindPickup => 'Găsește adresa de preluare.';
 
   @override
   String get kDispatchPhoneNeedsName =>
-      'A phone booking needs the customer\'s name and phone.';
+      'O rezervare telefonică are nevoie de numele și telefonul clientului.';
 
   @override
   String kDispatchPickTime(String minutes) {
-    return 'Pick a time at least $minutes minutes from now.';
+    return 'Alege o oră la cel puțin $minutes minute de acum.';
   }
 
   @override
-  String get kDispatchSayWhere => 'Say where the customer is going.';
+  String get kDispatchSayWhere => 'Spune unde merge clientul.';
 
   @override
-  String get kDispatchPassengersRange => 'Passengers are 1 to 20.';
+  String get kDispatchPassengersRange => 'Pasagerii sunt între 1 și 20.';
 
   @override
-  String get kDispatchPhoneWrong => 'The phone number doesn\'t look right.';
+  String get kDispatchPhoneWrong => 'Numărul de telefon nu pare corect.';
 
   @override
-  String get kDispatchNoFixedFare => 'You can\'t set a fixed fare here.';
+  String get kDispatchNoFixedFare => 'Nu poți seta un tarif fix aici.';
 
   @override
-  String get kDispatchEnterFare => 'Enter the fare.';
+  String get kDispatchEnterFare => 'Introdu tariful.';
 
   @override
-  String get kDispatchNoAssign => 'You can\'t assign drivers here.';
+  String get kDispatchNoAssign => 'Nu poți atribui șoferi aici.';
 
   @override
-  String get kDispatchPickDriver => 'Pick a driver.';
+  String get kDispatchPickDriver => 'Alege un șofer.';
 
   @override
-  String get kDispatchPickGroup => 'Pick a group.';
+  String get kDispatchPickGroup => 'Alege un grup.';
 
   @override
-  String get kDispatchNoBroadcast => 'You can\'t broadcast here.';
+  String get kDispatchNoBroadcast => 'Nu poți difuza aici.';
 
   @override
-  String get kDispatchAssignedToYou => 'Assigned to you';
+  String get kDispatchAssignedToYou => 'Atribuită ție';
 
   @override
   String kDispatchStandOrder(String group) {
-    return 'Stand order · $group';
+    return 'Comandă de la stație · $group';
   }
 
   @override
   String kDispatchTicket(String number) {
-    return 'Ticket $number';
+    return 'Bon $number';
   }
 
   @override
-  String get kDispatchAskToJoin => 'Ask to join';
+  String get kDispatchAskToJoin => 'Cere să te alături';
 
   @override
-  String get kDispatchWaitingApproval => 'Waiting for approval';
+  String get kDispatchWaitingApproval => 'Se așteaptă aprobarea';
 
   @override
-  String get kDispatchMember => 'Member';
+  String get kDispatchMember => 'Membru';
 
   @override
-  String get kDispatchNotApproved => 'Not approved';
+  String get kDispatchNotApproved => 'Neaprobat';
 
   @override
-  String get kDispatchFleetOwner => 'the fleet owner';
+  String get kDispatchFleetOwner => 'proprietarul flotei';
 
   @override
-  String get kDispatchAnAdmin => 'an admin';
+  String get kDispatchAnAdmin => 'un administrator';
 
   @override
-  String get wCommonCancel => 'Cancel';
+  String get wCommonCancel => 'Anulează';
 
   @override
-  String get wCommonTryAgain => 'Try again';
+  String get wCommonTryAgain => 'Încearcă din nou';
 
   @override
   String get wCommonOk => 'OK';
 
   @override
-  String get wCommonShowDetails => 'Show details';
+  String get wCommonShowDetails => 'Arată detaliile';
 
   @override
-  String get wCommonHideDetails => 'Hide details';
+  String get wCommonHideDetails => 'Ascunde detaliile';
 
   @override
-  String get wCommonSend => 'Send';
+  String get wCommonSend => 'Trimite';
 
   @override
   String wCommonCouldNotOpen(String url) {
-    return 'Could not open $url';
+    return 'Nu s-a putut deschide $url';
   }
 
   @override
-  String get wRouteTitleSignIn => 'Sign in';
+  String get wRouteTitleSignIn => 'Conectare';
 
   @override
-  String get wRouteTitleProfilePhoto => 'Profile photo';
+  String get wRouteTitleProfilePhoto => 'Fotografie de profil';
 
   @override
-  String get wRouteTitleTrips => 'Trips';
+  String get wRouteTitleTrips => 'Curse';
 
   @override
-  String get wRouteTitleTrip => 'Trip';
+  String get wRouteTitleTrip => 'Cursă';
 
   @override
-  String get wRouteTitleScheduledRides => 'Scheduled rides';
+  String get wRouteTitleScheduledRides => 'Curse programate';
 
   @override
-  String get wRouteTitleYourRide => 'Your ride';
+  String get wRouteTitleYourRide => 'Cursa ta';
 
   @override
-  String get wRouteTitleWallet => 'Wallet';
+  String get wRouteTitleWallet => 'Portofel';
 
   @override
-  String get wRouteTitleTransactionHistory => 'Transaction history';
+  String get wRouteTitleTransactionHistory => 'Istoric tranzacții';
 
   @override
-  String get wRouteTitleReceive => 'Receive';
+  String get wRouteTitleReceive => 'Primește';
 
   @override
-  String get wRouteTitleScanToPay => 'Scan to pay';
+  String get wRouteTitleScanToPay => 'Scanează pentru a plăti';
 
   @override
-  String get wRouteTitleAccount => 'Account';
+  String get wRouteTitleAccount => 'Cont';
 
   @override
-  String get wRouteTitleProfile => 'Profile';
+  String get wRouteTitleProfile => 'Profil';
 
   @override
-  String get wRouteTitleEditProfile => 'Edit profile';
+  String get wRouteTitleEditProfile => 'Editează profilul';
 
   @override
-  String get wRouteTitleSettings => 'Settings';
+  String get wRouteTitleSettings => 'Setări';
 
   @override
-  String get wRouteTitleNotifications => 'Notifications';
+  String get wRouteTitleNotifications => 'Notificări';
 
   @override
-  String get wRouteTitleSafety => 'Safety';
+  String get wRouteTitleSafety => 'Siguranță';
 
   @override
-  String get wRouteTitleEmergencyContacts => 'Emergency contacts';
+  String get wRouteTitleEmergencyContacts => 'Contacte de urgență';
 
   @override
-  String get wRouteTitleSupport => 'Support';
+  String get wRouteTitleSupport => 'Asistență';
 
   @override
-  String get wRouteTitleHelpAssistant => 'Help assistant';
+  String get wRouteTitleHelpAssistant => 'Asistent de ajutor';
 
   @override
-  String get wRouteTitleUserGuide => 'User guide';
+  String get wRouteTitleUserGuide => 'Ghid de utilizare';
 
   @override
-  String get wRouteTitleInviteFriends => 'Invite friends';
+  String get wRouteTitleInviteFriends => 'Invită prieteni';
 
   @override
   String get wRouteTitleMyQR => 'My QR';
 
   @override
-  String get wRouteTitleDrive => 'Drive';
+  String get wRouteTitleDrive => 'Condu';
 
   @override
-  String get wRouteTitleEarnings => 'Earnings';
+  String get wRouteTitleEarnings => 'Câștiguri';
 
   @override
-  String get wRouteTitleTripHistory => 'Trip history';
+  String get wRouteTitleTripHistory => 'Istoricul curselor';
 
   @override
-  String get wRouteTitleMyPermit => 'My permit';
+  String get wRouteTitleMyPermit => 'Permisul meu';
 
   @override
-  String get wRouteTitleServices => 'Services';
+  String get wRouteTitleServices => 'Servicii';
 
   @override
-  String get wRouteTitleMyRideCode => 'My Ride code';
+  String get wRouteTitleMyRideCode => 'Cod My Ride';
 
   @override
-  String get wRouteTitleMyGiGSettings => 'myGiG settings';
+  String get wRouteTitleMyGiGSettings => 'Setări myGiG';
 
   @override
-  String get wRouteTitleMyGiGPass => 'myGiG pass';
+  String get wRouteTitleMyGiGPass => 'Abonament myGiG';
 
   @override
-  String get wRouteTitleScheduledMyGiG => 'Scheduled myGiG';
+  String get wRouteTitleScheduledMyGiG => 'myGiG programate';
 
   @override
-  String get wRouteTitleReassignTheRide => 'Reassign the ride';
+  String get wRouteTitleReassignTheRide => 'Reatribuie cursa';
 
   @override
-  String get wRouteTitleTakeOverThisRide => 'Take over this ride?';
+  String get wRouteTitleTakeOverThisRide => 'Preiei această cursă?';
 
   @override
-  String get wRouteTitleMyGiGHotspots => 'myGiG hotspots';
+  String get wRouteTitleMyGiGHotspots => 'Zone aglomerate myGiG';
 
   @override
-  String get wRouteTitleMyGiGDelivery => 'myGiG delivery';
+  String get wRouteTitleMyGiGDelivery => 'Livrare myGiG';
 
   @override
-  String get wRouteTitleDeliverySettings => 'Delivery settings';
+  String get wRouteTitleDeliverySettings => 'Setări de livrare';
 
   @override
-  String get wRouteTitleYourDelivery => 'Your delivery';
+  String get wRouteTitleYourDelivery => 'Livrarea ta';
 
   @override
-  String get wRouteTitleYourDriverIsChanging => 'Your driver is changing';
+  String get wRouteTitleYourDriverIsChanging => 'Șoferul tău se schimbă';
 
   @override
-  String get wRouteTitleAcceptYourRide => 'Accept your ride';
+  String get wRouteTitleAcceptYourRide => 'Acceptă cursa ta';
 
   @override
-  String get wRouteTitleBecomeAPartner => 'Become a partner';
+  String get wRouteTitleBecomeAPartner => 'Devino partener';
 
   @override
-  String get wRouteTitleTaxiPermit => 'Taxi permit';
+  String get wRouteTitleTaxiPermit => 'Permis de taxi';
 
   @override
-  String get wRouteTitleStatements => 'Statements';
+  String get wRouteTitleStatements => 'Extrase';
 
   @override
-  String get wRouteTitleMyRatings => 'My ratings';
+  String get wRouteTitleMyRatings => 'Evaluările mele';
 
   @override
-  String get wRouteTitleCurrentTrip => 'Current trip';
+  String get wRouteTitleCurrentTrip => 'Cursa curentă';
 
   @override
-  String get wRouteTitleMyVehicles => 'My vehicles';
+  String get wRouteTitleMyVehicles => 'Vehiculele mele';
 
   @override
-  String get wRouteTitleAddVehicle => 'Add vehicle';
+  String get wRouteTitleAddVehicle => 'Adaugă vehicul';
 
   @override
-  String get wRouteTitleMeter => 'Meter';
+  String get wRouteTitleMeter => 'Taximetru';
 
   @override
-  String get wRouteTitlePrinter => 'Printer';
+  String get wRouteTitlePrinter => 'Imprimantă';
 
   @override
-  String get wRouteTitleOBDReader => 'OBD reader';
+  String get wRouteTitleOBDReader => 'Cititor OBD';
 
   @override
-  String get wRouteTitleVehicleInfo => 'Vehicle info';
+  String get wRouteTitleVehicleInfo => 'Informații vehicul';
 
   @override
-  String get wRouteTitleDestination => 'Destination';
+  String get wRouteTitleDestination => 'Destinație';
 
   @override
-  String get wRouteTitleSharedRide => 'Shared ride';
+  String get wRouteTitleSharedRide => 'Cursă partajată';
 
   @override
-  String get wRouteTitleYourTrip => 'Your trip';
+  String get wRouteTitleYourTrip => 'Cursa ta';
 
   @override
-  String get wRouteTitleVerifyStatement => 'Verify statement';
+  String get wRouteTitleVerifyStatement => 'Verifică extrasul';
 
   @override
-  String get wRouteTitleDiagnostics => 'Diagnostics';
+  String get wRouteTitleDiagnostics => 'Diagnosticare';
 
   @override
-  String get wRouteTitleDeleteYourAccount => 'Delete your account';
+  String get wRouteTitleDeleteYourAccount => 'Șterge-ți contul';
 
   @override
   String wCommonDigitCode(String count) {
-    return '$count-digit code';
+    return 'Cod din $count cifre';
   }
 
   @override
   String get wCommonNoConnection =>
-      'Couldn\'t reach GET.ride. Check your connection and try again.';
+      'GET.ride nu a putut fi contactat. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
   String get wCommonTimedOut =>
-      'GET.ride took too long to answer. Try again in a moment.';
+      'GET.ride a răspuns prea greu. Încearcă din nou peste câteva momente.';
 
   @override
-  String get wCommonGenericError => 'Something went wrong. Try again.';
+  String get wCommonGenericError => 'Ceva n-a mers bine. Încearcă din nou.';
 
   @override
   String get wCommonServerError =>
-      'GET.ride answered with an error. Try again in a moment.';
+      'GET.ride a răspuns cu o eroare. Încearcă din nou peste câteva momente.';
 
   @override
   String get wCommonIdNumberTakenTitle =>
-      'This ID number is already registered';
+      'Acest număr de act este deja înregistrat';
 
   @override
   String get wCommonIdNumberTakenMessage =>
-      'Another GET.ride account uses this ID number. Sign in to that account, or contact support if it isn\'t yours.\n\nID numbers are compared on letters and digits only: 900101-14-5678 and 900101145678 are the same.';
+      'Un alt cont GET.ride folosește acest număr de act. Conectează-te la acel cont sau contactează asistența dacă nu este al tău.\n\nNumerele de act se compară doar după litere și cifre: 900101-14-5678 și 900101145678 sunt la fel.';
 
   @override
-  String get wCommonContactSupport => 'Contact support';
+  String get wCommonContactSupport => 'Contactează asistența';
 
   @override
-  String get wCommonYoureOnline => 'You\'re online';
+  String get wCommonYoureOnline => 'Ești online';
 
   @override
-  String get wCommonGoOfflineToBook => 'Go offline to book a ride.';
+  String get wCommonGoOfflineToBook =>
+      'Treci offline pentru a rezerva o cursă.';
 
   @override
-  String get wCommonSomethingWentWrong => 'Something went wrong';
+  String get wCommonSomethingWentWrong => 'Ceva n-a mers bine';
 
   @override
-  String get wCommonRetry => 'Retry';
+  String get wCommonRetry => 'Reîncearcă';
 
   @override
-  String get wSideMenuStyleNew => 'New';
+  String get wSideMenuStyleNew => 'Nou';
 
   @override
   String wSideMenuStyleOn(String name) {
-    return 'GET.ride on $name';
+    return 'GET.ride pe $name';
   }
 
   @override
   String wSearchSelectSearchIn(String title) {
-    return 'Search $title';
+    return 'Caută $title';
   }
 
   @override
-  String get wSearchSelectSearch => 'Search';
+  String get wSearchSelectSearch => 'Caută';
 
   @override
-  String get wSearchSelectClear => 'Clear';
+  String get wSearchSelectClear => 'Șterge';
 
   @override
   String wSearchSelectChoices(String count) {
-    return '$count choices';
+    return '$count opțiuni';
   }
 
   @override
   String wSearchSelectOf(String shown, String total) {
-    return '$shown of $total';
+    return '$shown din $total';
   }
 
   @override
   String wSearchSelectNothingMatches(String query) {
-    return 'Nothing matches \"$query\".';
+    return 'Nimic nu se potrivește cu „$query”.';
   }
 
   @override
-  String get wImageShareCopiedForSharing => 'Copied — paste it anywhere';
+  String get wImageShareCopiedForSharing => 'Copiat — lipește-l oriunde';
 
   @override
   String get wImageShareNotReady =>
-      'Couldn\'t make the image. Please try again.';
+      'Imaginea nu a putut fi creată. Încearcă din nou.';
 
   @override
   String get wImageShareCopiedForPasting =>
-      'Copied. Paste it in WhatsApp or any app.';
+      'Copiat. Lipește-l în WhatsApp sau în orice aplicație.';
 
   @override
-  String get wImageShareCouldNotCopy => 'Couldn\'t copy it. Please try again.';
+  String get wImageShareCouldNotCopy => 'Nu s-a putut copia. Încearcă din nou.';
 
   @override
-  String get wImageShareSaved => 'Saved the image';
+  String get wImageShareSaved => 'Imagine salvată';
 
   @override
   String wImageShareSavedAnd(String copied) {
-    return 'Saved the image. $copied';
+    return 'Imagine salvată. $copied';
   }
 
   @override
   String get wImageShareCouldNotShare =>
-      'Couldn\'t share the image. Please try again.';
+      'Imaginea nu a putut fi partajată. Încearcă din nou.';
 
   @override
-  String get wImageShareShare => 'Share';
+  String get wImageShareShare => 'Partajează';
 
   @override
-  String get wImageShareDownload => 'Download';
+  String get wImageShareDownload => 'Descarcă';
 
   @override
-  String get wImageShareSaveImage => 'Save image';
+  String get wImageShareSaveImage => 'Salvează imaginea';
 
   @override
   String get wInAppPageNotStored =>
-      'This file is not stored by GET.ride, so it was not opened.';
+      'Acest fișier nu este stocat de GET.ride, așa că nu a fost deschis.';
 
   @override
-  String get wInAppPagePayment => 'Payment';
+  String get wInAppPagePayment => 'Plată';
 
   @override
   String get wInAppPagePhoneApp =>
-      'This payment method opens in the GET.ride phone app.';
+      'Această metodă de plată se deschide în aplicația GET.ride pentru telefon.';
 
   @override
-  String get wInAppPageOpeningPayment => 'Opening the payment page…';
+  String get wInAppPageOpeningPayment => 'Se deschide pagina de plată…';
 
   @override
-  String get wInAppPagePictureFailed => 'This picture could not be loaded.';
+  String get wInAppPagePictureFailed =>
+      'Această imagine nu a putut fi încărcată.';
 
   @override
-  String get wInAppPageDocumentFailed => 'This document could not be loaded.';
+  String get wInAppPageDocumentFailed =>
+      'Acest document nu a putut fi încărcat.';
 
   @override
-  String get wVoiceNoteCouldNotPlay => 'Couldn\'t play that voice note.';
+  String get wVoiceNoteCouldNotPlay => 'Mesajul vocal nu a putut fi redat.';
 
   @override
-  String get wVoiceNotePause => 'Pause';
+  String get wVoiceNotePause => 'Pauză';
 
   @override
-  String get wVoiceNotePlay => 'Play voice note';
+  String get wVoiceNotePlay => 'Redă mesajul vocal';
 
   @override
-  String get wVoiceNoteVoiceNote => 'Voice note';
+  String get wVoiceNoteVoiceNote => 'Mesaj vocal';
 
   @override
-  String get wVoiceNoteDelete => 'Delete recording';
+  String get wVoiceNoteDelete => 'Șterge înregistrarea';
 
   @override
   String wVoiceNoteRecordingUpTo(String duration) {
-    return 'Recording… up to $duration';
+    return 'Se înregistrează… până la $duration';
   }
 
   @override
-  String get wVoiceNoteSend => 'Send voice note';
+  String get wVoiceNoteSend => 'Trimite mesajul vocal';
 
   @override
-  String get wDocCameraOpening => 'Opening the camera';
+  String get wDocCameraOpening => 'Se deschide camera';
 
   @override
-  String get wDocCameraHoldStill => 'Hold still';
+  String get wDocCameraHoldStill => 'Nu te mișca';
 
   @override
-  String get wDocCameraFitPage =>
-      'Fit the whole page in the frame, then take the photo';
+  String get wDocCameraFitPage => 'Încadrează toată pagina, apoi fă fotografia';
 
   @override
   String get wDocCameraNoCamera =>
-      'This device has no camera we can use. Choose a photo from the gallery instead.';
+      'Acest dispozitiv nu are o cameră pe care o putem folosi. Alege în schimb o fotografie din galerie.';
 
   @override
-  String get wDocCameraTakeFailed => 'Couldn\'t take the photo. Try again.';
+  String get wDocCameraTakeFailed =>
+      'Fotografia nu a putut fi făcută. Încearcă din nou.';
 
   @override
   String get wDocCameraTip =>
-      'Lay the page flat in good light, with no glare, and hold the phone straight above it.';
+      'Așază pagina plat, în lumină bună, fără reflexii, și ține telefonul drept deasupra ei.';
 
   @override
-  String get wDocCameraTakePhoto => 'Take the photo';
+  String get wDocCameraTakePhoto => 'Fă fotografia';
 
   @override
   String get wDocCameraNoBrowserCheck =>
-      'The page check isn\'t available in a browser.';
+      'Verificarea paginii nu este disponibilă în browser.';
 
   @override
-  String get wConnectionStatusDialogConnected => 'Connected';
+  String get wConnectionStatusDialogConnected => 'Conectat';
 
   @override
-  String get wConnectionStatusDialogNotConnected => 'Not connected to server';
+  String get wConnectionStatusDialogNotConnected => 'Neconectat la server';
 
   @override
   String get wConnectionStatusDialogConnectedBody =>
-      'Successfully connected to the server.';
+      'Conectat cu succes la server.';
 
   @override
   String get wConnectionStatusDialogNotConnectedBody =>
-      'Some features may not work until it is back.';
+      'Unele funcții s-ar putea să nu meargă până revine.';
 
   @override
   String get wConnectionStatusDialogRebuild =>
-      'Rebuild required: the server address or key is missing from this build.';
+      'Este necesară recompilarea: adresa sau cheia serverului lipsește din această versiune.';
 
   @override
-  String get wConnectionStatusDialogWhatHappened => 'What happened';
+  String get wConnectionStatusDialogWhatHappened => 'Ce s-a întâmplat';
 
   @override
-  String get wConnectionStatusDialogDiagnose => 'Diagnose';
+  String get wConnectionStatusDialogDiagnose => 'Diagnostichează';
 
   @override
-  String get wConnectionStatusDialogContinue => 'Continue';
+  String get wConnectionStatusDialogContinue => 'Continuă';
 
   @override
-  String get wVehicleColourFieldBodyColour => 'Vehicle body colour';
+  String get wVehicleColourFieldBodyColour => 'Culoarea caroseriei';
 
   @override
   String get wVehicleColourFieldMoreThanOne =>
-      'Is the body of the vehicle more than one colour?';
+      'Caroseria vehiculului are mai multe culori?';
 
   @override
-  String get wVehicleColourFieldTwo => 'Yes, two colours';
+  String get wVehicleColourFieldTwo => 'Da, două culori';
 
   @override
-  String get wVehicleColourFieldOne => 'No, one colour';
+  String get wVehicleColourFieldOne => 'Nu, o culoare';
 
   @override
-  String get wVehicleColourFieldPickMain => 'Pick the main colour';
+  String get wVehicleColourFieldPickMain => 'Alege culoarea principală';
 
   @override
-  String get wVehicleColourFieldPickColour => 'Pick the colour';
+  String get wVehicleColourFieldPickColour => 'Alege culoarea';
 
   @override
-  String get wVehicleColourFieldPickSecond => 'Pick the second colour';
+  String get wVehicleColourFieldPickSecond => 'Alege a doua culoare';
 
   @override
-  String get wVehicleColourFieldColour => 'Colour';
+  String get wVehicleColourFieldColour => 'Culoare';
 
   @override
   String wVehicleColourFieldWas(String colour) {
-    return 'Was: $colour. Pick it from the list.';
+    return 'Înainte: $colour. Alege-o din listă.';
   }
 
   @override
   String wVehicleColourFieldNotOnList(String colour) {
-    return '\"$colour\" is not on the list. Pick it again.';
+    return '„$colour” nu este în listă. Alege-o din nou.';
   }
 
   @override
-  String get wVehicleColourFieldPickA => 'Pick a colour';
+  String get wVehicleColourFieldPickA => 'Alege o culoare';
 
   @override
-  String get wDropChangePromptChangeQ => 'Change drop-off?';
+  String get wDropChangePromptChangeQ => 'Schimbi destinația?';
 
   @override
   String get wDropChangePromptWantsTo =>
-      'The passenger wants to change the drop-off to:';
+      'Pasagerul vrea să schimbe destinația în:';
 
   @override
-  String get wDropChangePromptReject => 'Reject';
+  String get wDropChangePromptReject => 'Refuză';
 
   @override
-  String get wDropChangePromptAccept => 'Accept';
+  String get wDropChangePromptAccept => 'Acceptă';
 
   @override
-  String get wDropChangePromptChange => 'Change drop-off';
+  String get wDropChangePromptChange => 'Schimbă destinația';
 
   @override
   String wDropChangePromptWas(String place) {
-    return 'was $place';
+    return 'era $place';
   }
 
   @override
   String get wDropChangePromptSameFareNow =>
-      'The fare stays the same. This applies straight away.';
+      'Tariful rămâne același. Se aplică imediat.';
 
   @override
   String get wDropChangePromptSameFareWait =>
-      'The fare stays the same. Your driver needs to accept the new drop-off first.';
+      'Tariful rămâne același. Șoferul tău trebuie mai întâi să accepte noua destinație.';
 
   @override
-  String get wDropChangePromptNow => 'This applies straight away.';
+  String get wDropChangePromptNow => 'Se aplică imediat.';
 
   @override
   String get wDropChangePromptWait =>
-      'Your driver needs to accept the new drop-off and fare first.';
+      'Șoferul tău trebuie mai întâi să accepte noua destinație și tariful.';
 
   @override
-  String get wDropChangePromptKeep => 'Keep original';
+  String get wDropChangePromptKeep => 'Păstrează originalul';
 
   @override
-  String get wDropChangePromptRequest => 'Request change';
+  String get wDropChangePromptRequest => 'Cere schimbarea';
 
   @override
-  String get wLiveSelfieCheckFailedTitle => 'The face check couldn\'t start';
+  String get wLiveSelfieCheckFailedTitle =>
+      'Verificarea feței nu a putut porni';
 
   @override
   String get wLiveSelfieCheckFailedBody =>
-      'The selfie is taken once you follow the moves on the screen, checked on this phone. Close other apps using the camera, allow camera access for GET.ride, then try again.';
+      'Selfie-ul se face după ce urmezi mișcările de pe ecran, verificate pe acest telefon. Închide alte aplicații care folosesc camera, permite accesul la cameră pentru GET.ride, apoi încearcă din nou.';
 
   @override
-  String get wLiveSelfieLookAtCamera =>
-      'Look at the camera, then take the photo';
+  String get wLiveSelfieLookAtCamera => 'Privește camera, apoi fă fotografia';
 
   @override
   String get wLiveSelfieNoCamera =>
-      'This device has no camera we can use. Choose a clear photo of your face.';
+      'Acest dispozitiv nu are o cameră pe care o putem folosi. Alege o fotografie clară a feței tale.';
 
   @override
-  String get wLiveSelfieCheckFailedHint => 'The face check couldn\'t start.';
+  String get wLiveSelfieCheckFailedHint =>
+      'Verificarea feței nu a putut porni.';
 
   @override
-  String get wLiveSelfieTitle => 'Take a selfie';
+  String get wLiveSelfieTitle => 'Fă un selfie';
 
   @override
   String wLiveSelfieStepLine(String step) {
-    return '$step · Checked on this phone, to show it is really you.';
+    return '$step · Verificat pe acest telefon, ca să arate că ești chiar tu.';
   }
 
   @override
-  String get wLiveSelfieTakePhoto => 'Take photo';
+  String get wLiveSelfieTakePhoto => 'Fă fotografia';
 
   @override
   String get wLiveSelfieTip =>
-      'Face the light, hold the phone at eye level and keep your whole face in the frame.';
+      'Stai cu fața spre lumină, ține telefonul la nivelul ochilor și păstrează toată fața în cadru.';
 
   @override
-  String get wLiveSelfieChoosePhoto => 'Choose a photo';
+  String get wLiveSelfieChoosePhoto => 'Alege o fotografie';
 
   @override
   String get wLiveSelfieNoBrowserCheck =>
-      'The live check isn\'t available in a browser. The photo is marked as not checked.';
+      'Verificarea live nu este disponibilă în browser. Fotografia este marcată ca neverificată.';
 
   @override
-  String get wLiveSelfiePhoto => 'Photo';
+  String get wLiveSelfiePhoto => 'Fotografie';
 
   @override
   String wLiveSelfieMoveOf(String n, String total) {
-    return 'Move $n of $total';
+    return 'Mișcarea $n din $total';
   }
 
   @override
-  String get wRideRatingCardUnavailable => 'Ratings aren\'t available yet.';
+  String get wRideRatingCardUnavailable =>
+      'Evaluările nu sunt încă disponibile.';
 
   @override
-  String get wRideRatingCardRateDriver => 'Rate your driver';
+  String get wRideRatingCardRateDriver => 'Evaluează-ți șoferul';
 
   @override
   String wRideRatingCardRateName(String name) {
-    return 'Rate $name';
+    return 'Evaluează-l pe $name';
   }
 
   @override
-  String get wRideRatingCardYourRating => 'Your rating ';
+  String get wRideRatingCardYourRating => 'Evaluarea ta ';
 
   @override
-  String get wRideRatingCardEdit => 'Edit';
+  String get wRideRatingCardEdit => 'Editează';
 
   @override
-  String get wRideRatingCardHowWas => 'How was your trip?';
+  String get wRideRatingCardHowWas => 'Cum a fost cursa?';
 
   @override
-  String get wRideRatingCardOneStar => '1 star';
+  String get wRideRatingCardOneStar => '1 stea';
 
   @override
   String wRideRatingCardStars(String count) {
-    return '$count stars';
+    return '$count stele';
   }
 
   @override
-  String get wRideRatingCardTapStar => 'Tap a star. It saves straight away.';
+  String get wRideRatingCardTapStar => 'Atinge o stea. Se salvează imediat.';
 
   @override
-  String get wRideRatingCardSkip => 'Skip';
+  String get wRideRatingCardSkip => 'Omite';
 
   @override
   String get wRideRatingCardTagsNote =>
-      'Tags save a moment after you tap them. Your driver sees totals only, never who.';
+      'Etichetele se salvează la scurt timp după ce le atingi. Șoferul tău vede doar totalurile, niciodată cine.';
 
   @override
-  String get wRideRatingCardComment => 'Comment (optional)';
+  String get wRideRatingCardComment => 'Comentariu (opțional)';
 
   @override
-  String get wRideRatingCardCommentHint => 'Anything your driver should know?';
+  String get wRideRatingCardCommentHint => 'Ceva ce ar trebui să știe șoferul?';
 
   @override
-  String get wRideRatingCardSavedAsYouWrite => 'Saved as you write.';
+  String get wRideRatingCardSavedAsYouWrite =>
+      'Se salvează pe măsură ce scrii.';
 
   @override
-  String get wRideRatingCardSaving => 'Saving…';
+  String get wRideRatingCardSaving => 'Se salvează…';
 
   @override
-  String get wRideRatingCardSaved => 'Rating saved';
+  String get wRideRatingCardSaved => 'Evaluare salvată';
 
   @override
-  String get wTripSafetyGetHelp => 'Get help';
+  String get wTripSafetyGetHelp => 'Cere ajutor';
 
   @override
   String get wTripSafetyDriverTold =>
-      'Your driver has been told. You\'ll hear back here.';
+      'Șoferul tău a fost anunțat. Vei primi răspuns aici.';
 
   @override
-  String get wTripSafetyLeftSomething => 'Left something behind?';
+  String get wTripSafetyLeftSomething => 'Ai uitat ceva?';
 
   @override
   String get wTripSafetyTellDriver =>
-      'Tell your driver what you left in the car.';
+      'Spune-i șoferului ce ai lăsat în mașină.';
 
   @override
-  String get wTripSafetyReport => 'Report';
+  String get wTripSafetyReport => 'Raportează';
 
   @override
   String wTripSafetyDriverNote(String note) {
-    return 'Driver: $note';
+    return 'Șofer: $note';
   }
 
   @override
-  String get wTripSafetyWhatLeft => 'What did you leave behind?';
+  String get wTripSafetyWhatLeft => 'Ce ai uitat?';
 
   @override
-  String get wTripSafetyLostHint => 'e.g. black umbrella, back seat';
+  String get wTripSafetyLostHint => 'de ex. umbrelă neagră, bancheta din spate';
 
   @override
-  String get wTripSafetyOnePassengerLeft => 'A passenger left something behind';
+  String get wTripSafetyOnePassengerLeft => 'Un pasager a uitat ceva';
 
   @override
   String wTripSafetyPassengersLeft(String count) {
-    return '$count passengers left something behind';
+    return '$count pasageri au uitat ceva';
   }
 
   @override
-  String get wTripSafetyCheckCar => 'Check your car and answer.';
+  String get wTripSafetyCheckCar => 'Verifică-ți mașina și răspunde.';
 
   @override
-  String get wTripSafetyNotFound => 'Not found';
+  String get wTripSafetyNotFound => 'Negăsit';
 
   @override
-  String get wTripSafetyFoundIt => 'Found it';
+  String get wTripSafetyFoundIt => 'L-am găsit';
 
   @override
-  String get wTripSafetyReturned => 'Returned';
+  String get wTripSafetyReturned => 'Returnat';
 
   @override
   String get wTripSafetyHowGetBack =>
-      'How can the passenger get it back? (optional)';
+      'Cum își poate recupera pasagerul obiectul? (opțional)';
 
   @override
-  String get wTripSafetyHowReturned => 'How was it returned? (optional)';
+  String get wTripSafetyHowReturned => 'Cum a fost returnat? (opțional)';
 
   @override
-  String get wAppBuildWidgetsTagline => 'Your ride, your way.';
+  String get wAppBuildWidgetsTagline => 'Cursa ta, cum vrei tu.';
 
   @override
-  String get wAppBuildWidgetsForIphone => 'For iPhone';
+  String get wAppBuildWidgetsForIphone => 'Pentru iPhone';
 
   @override
-  String get wAppBuildWidgetsForAndroid => 'For Android';
+  String get wAppBuildWidgetsForAndroid => 'Pentru Android';
 
   @override
   String wAppBuildWidgetsInstall(String version) {
-    return 'Install $version';
+    return 'Instalează $version';
   }
 
   @override
   String get wAppBuildWidgetsOlderPhone =>
-      'Older phone, or it won\'t install? Download the 32-bit version';
+      'Telefon mai vechi sau nu se instalează? Descarcă versiunea pe 32 de biți';
 
   @override
   String get wAppBuildWidgetsNewerPhone =>
-      'Newer phone? Download the 64-bit version';
+      'Telefon mai nou? Descarcă versiunea pe 64 de biți';
 
   @override
   String wAppBuildWidgetsDownload(String file) {
-    return 'Download $file';
+    return 'Descarcă $file';
   }
 
   @override
-  String get wPermitBoardViewCouldNotLoad => 'Could not load permits';
+  String get wPermitBoardViewCouldNotLoad =>
+      'Permisele nu au putut fi încărcate';
 
   @override
-  String get wPermitBoardViewPending => 'Pending';
+  String get wPermitBoardViewPending => 'În așteptare';
 
   @override
-  String get wPermitBoardViewTemporary => 'Temporary';
+  String get wPermitBoardViewTemporary => 'Temporare';
 
   @override
-  String get wPermitBoardViewApproved => 'Approved';
+  String get wPermitBoardViewApproved => 'Aprobate';
 
   @override
-  String get wPermitBoardViewSearchHint => 'Search plate, driver or permit';
+  String get wPermitBoardViewSearchHint => 'Caută număr, șofer sau permis';
 
   @override
-  String get wPermitBoardViewNothingMatches => 'Nothing matches.';
+  String get wPermitBoardViewNothingMatches => 'Nimic nu se potrivește.';
 
   @override
-  String get wPermitBoardViewNoRequests => 'No permit requests';
+  String get wPermitBoardViewNoRequests => 'Nicio cerere de permis';
 
   @override
   String get wPermitBoardViewNoRequestsBody =>
-      'Drivers ask for a missing vehicle permit from My permit. Vehicles whose temporary exemption ended without a permit appear here too.';
+      'Șoferii cer un permis de vehicul lipsă din Permisul meu. Vehiculele a căror scutire temporară s-a încheiat fără permis apar tot aici.';
 
   @override
-  String get wPermitBoardViewNoTemporary => 'No temporary exemptions';
+  String get wPermitBoardViewNoTemporary => 'Nicio scutire temporară';
 
   @override
   String get wPermitBoardViewNoTemporaryBody =>
-      'Vehicles allowed online without their permit for a while appear here.';
+      'Vehiculele lăsate online o vreme fără permis apar aici.';
 
   @override
-  String get wPermitBoardViewNoApproved => 'No approved permits';
+  String get wPermitBoardViewNoApproved => 'Niciun permis aprobat';
 
   @override
   String get wPermitBoardViewNoApprovedBody =>
-      'Vehicle permits on file appear here.';
+      'Permisele de vehicul înregistrate apar aici.';
 
   @override
-  String get wPermitBoardViewTheVehicle => 'the vehicle';
+  String get wPermitBoardViewTheVehicle => 'vehiculul';
 
   @override
   String wPermitBoardViewSaved(String permit) {
-    return '$permit saved. The driver has been told.';
+    return '$permit salvat. Șoferul a fost anunțat.';
   }
 
   @override
-  String get wPermitBoardViewPermit => 'Permit';
+  String get wPermitBoardViewPermit => 'Permis';
 
   @override
   String wPermitBoardViewExemptGiven(String vehicle) {
-    return 'Temporary exemption given to $vehicle. The driver has been told.';
+    return 'Scutire temporară acordată pentru $vehicle. Șoferul a fost anunțat.';
   }
 
   @override
   String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
-    return 'Temporary exemption given to $vehicle until $date. The driver has been told.';
+    return 'Scutire temporară acordată pentru $vehicle până la $date. Șoferul a fost anunțat.';
   }
 
   @override
-  String get wPermitBoardViewEndQ => 'End the exemption?';
+  String get wPermitBoardViewEndQ => 'Închei scutirea?';
 
   @override
   String wPermitBoardViewEndBody(String vehicle) {
-    return '$vehicle will need its permit to go online again. The driver will be told.';
+    return '$vehicle va avea nevoie de permis pentru a intra din nou online. Șoferul va fi anunțat.';
   }
 
   @override
-  String get wPermitBoardViewTheVehicleCap => 'The vehicle';
+  String get wPermitBoardViewTheVehicleCap => 'Vehiculul';
 
   @override
-  String get wPermitBoardViewEndExemption => 'End exemption';
+  String get wPermitBoardViewEndExemption => 'Încheie scutirea';
 
   @override
   String get wPermitBoardViewEnded =>
-      'Exemption ended. The driver has been told.';
+      'Scutire încheiată. Șoferul a fost anunțat.';
 
   @override
-  String get wPermitBoardViewPermitLower => 'permit';
+  String get wPermitBoardViewPermitLower => 'permisul';
 
   @override
   String wPermitBoardViewRevokeQ(String permit) {
-    return 'Revoke the $permit?';
+    return 'Revoci $permit?';
   }
 
   @override
   String wPermitBoardViewRevokeBody(String vehicle) {
-    return 'It is removed from $vehicle. Where the permit is required, the driver can\'t go online until a new one is uploaded or an exemption is given. The driver will be told.';
+    return 'Este eliminat de pe $vehicle. Unde permisul este obligatoriu, șoferul nu poate intra online până nu se încarcă unul nou sau nu se acordă o scutire. Șoferul va fi anunțat.';
   }
 
   @override
-  String get wPermitBoardViewRevoke => 'Revoke';
+  String get wPermitBoardViewRevoke => 'Revocă';
 
   @override
   String wPermitBoardViewRevokedExempt(String date) {
-    return 'Permit revoked. Temporary exemption until $date. The driver has been told.';
+    return 'Permis revocat. Scutire temporară până la $date. Șoferul a fost anunțat.';
   }
 
   @override
   String get wPermitBoardViewRevoked =>
-      'Permit revoked. The driver has been told.';
+      'Permis revocat. Șoferul a fost anunțat.';
 
   @override
   String get wPermitBoardViewErrSettled =>
-      'This request has already been settled.';
+      'Această cerere a fost deja rezolvată.';
 
   @override
   String get wPermitBoardViewErrNotExempt =>
-      'This vehicle is no longer on an exemption.';
+      'Acest vehicul nu mai are scutire.';
 
   @override
-  String get wPermitBoardViewErrNotFound => 'That permit is no longer on file.';
+  String get wPermitBoardViewErrNotFound =>
+      'Acel permis nu mai este înregistrat.';
 
   @override
-  String get wPermitBoardViewErrBadDays => 'Choose between 1 and 365 days.';
+  String get wPermitBoardViewErrBadDays => 'Alege între 1 și 365 de zile.';
 
   @override
-  String get wPermitBoardViewErrScope => 'This vehicle isn\'t in your scope.';
+  String get wPermitBoardViewErrScope => 'Acest vehicul nu este în aria ta.';
 
   @override
   String get wPermitBoardViewErrNotAllowed =>
-      'You can\'t do this for this vehicle.';
+      'Nu poți face asta pentru acest vehicul.';
 
   @override
-  String get wPermitBoardViewErrOther => 'Couldn\'t do that. Try again.';
+  String get wPermitBoardViewErrOther =>
+      'Nu s-a putut face asta. Încearcă din nou.';
 
   @override
-  String get wPermitBoardViewAsked => 'asked';
+  String get wPermitBoardViewAsked => 'cerut';
 
   @override
   String wPermitBoardViewAskedBy(String name) {
-    return 'asked by $name';
+    return 'cerut de $name';
   }
 
   @override
   String wPermitBoardViewAskedOn(String date) {
-    return 'asked on $date';
+    return 'cerut pe $date';
   }
 
   @override
   String wPermitBoardViewAskedByOn(String name, String date) {
-    return 'asked by $name on $date';
+    return 'cerut de $name pe $date';
   }
 
   @override
   String wPermitBoardViewExemptionEnded(String name, String date) {
-    return '$name · exemption ended $date';
+    return '$name · scutire încheiată pe $date';
   }
 
   @override
-  String get wPermitBoardViewDriver => 'Driver';
+  String get wPermitBoardViewDriver => 'Șofer';
 
   @override
   String wPermitBoardViewExemptUntil(String name, String date) {
-    return '$name · exempt until $date';
+    return '$name · scutit până la $date';
   }
 
   @override
   String wPermitBoardViewBy(String name) {
-    return 'by $name';
+    return 'de $name';
   }
 
   @override
   String wPermitBoardViewNo(String number) {
-    return 'No. $number';
+    return 'Nr. $number';
   }
 
   @override
   String wPermitBoardViewExpired(String date) {
-    return 'expired $date';
+    return 'expirat pe $date';
   }
 
   @override
   String wPermitBoardViewValidUntil(String date) {
-    return 'valid until $date';
+    return 'valabil până la $date';
   }
 
   @override
-  String get wPermitBoardViewTemporaryExemption => 'Temporary exemption';
+  String get wPermitBoardViewTemporaryExemption => 'Scutire temporară';
 
   @override
-  String get wPermitBoardViewVehiclePermit => 'Vehicle permit';
+  String get wPermitBoardViewVehiclePermit => 'Permisul vehiculului';
 
   @override
-  String get wPermitBoardViewUpload => 'Upload permit (image or PDF)';
+  String get wPermitBoardViewUpload => 'Încarcă permisul (imagine sau PDF)';
 
   @override
-  String get wPermitBoardViewChangeDays => 'Change exemption days';
+  String get wPermitBoardViewChangeDays => 'Schimbă zilele de scutire';
 
   @override
-  String get wPermitBoardViewGiveTemporary => 'Give temporary exemption';
+  String get wPermitBoardViewGiveTemporary => 'Acordă scutire temporară';
 
   @override
   String get wPermitBoardViewCantExempt =>
-      'You can\'t give exemptions for this vehicle.';
+      'Nu poți acorda scutiri pentru acest vehicul.';
 
   @override
-  String get wPermitBoardViewViewPermit => 'View permit';
+  String get wPermitBoardViewViewPermit => 'Vezi permisul';
 
   @override
-  String get wPermitBoardViewRevokeAndExempt => 'Revoke and give exemption';
+  String get wPermitBoardViewRevokeAndExempt => 'Revocă și acordă scutire';
 
   @override
   String get wPermitBoardViewCantRevoke =>
-      'You can\'t revoke this vehicle\'s permits.';
+      'Nu poți revoca permisele acestui vehicul.';
 
   @override
   String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
-    return 'The $permit is removed and $vehicle can go online without it for:';
+    return '$permit este eliminat și $vehicle poate intra online fără el timp de:';
   }
 
   @override
   String wPermitBoardViewExemptDaysBody(String vehicle) {
-    return '$vehicle can go online without its permit for:';
+    return '$vehicle poate intra online fără permis timp de:';
   }
 
   @override
-  String get wPermitBoardViewCountryDays => 'The country\'s days';
+  String get wPermitBoardViewCountryDays => 'Zilele țării';
 
   @override
   String wPermitBoardViewCountryDay(String count) {
-    return 'The country\'s $count day';
+    return '$count zi conform țării';
   }
 
   @override
   String wPermitBoardViewCountryDaysN(String count) {
-    return 'The country\'s $count days';
+    return '$count zile conform țării';
   }
 
   @override
-  String get wPermitBoardViewCustom => 'Custom';
+  String get wPermitBoardViewCustom => 'Personalizat';
 
   @override
-  String get wPermitBoardViewDays => 'Days';
+  String get wPermitBoardViewDays => 'Zile';
 
   @override
-  String get wPermitBoardViewOneTo365 => '1 to 365';
+  String get wPermitBoardViewOneTo365 => '1 până la 365';
 
   @override
-  String get wPermitBoardViewBetween => 'Between 1 and 365';
+  String get wPermitBoardViewBetween => 'Între 1 și 365';
 
   @override
-  String get wPermitBoardViewRevokeAndExemptShort => 'Revoke and exempt';
+  String get wPermitBoardViewRevokeAndExemptShort => 'Revocă și scutește';
 
   @override
-  String get wPermitBoardViewGiveExemption => 'Give exemption';
+  String get wPermitBoardViewGiveExemption => 'Acordă scutire';
 
   @override
   String get authPasskeyFailureDomainNotAssociated =>
-      'This app is not set up for passkeys on this system yet. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.';
+      'Această aplicație nu este încă configurată pentru chei de acces pe acest sistem. Este o setare a site-ului, nu ceva ce ai făcut tu. Anunță asistența GET.ride și conectează-te cu PIN-ul deocamdată.';
 
   @override
   String get authPasskeyFailureSiteMismatch =>
-      'Your browser refused the passkey: this site\'s passkey setting doesn\'t match its address. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.';
+      'Browserul tău a refuzat cheia de acces: setarea cheilor de acces a acestui site nu se potrivește cu adresa lui. Este o setare a site-ului, nu ceva ce ai făcut tu. Anunță asistența GET.ride și conectează-te cu PIN-ul deocamdată.';
 
   @override
   String get authPasskeyFailureAlreadySaved =>
-      'A passkey for this account is already saved on this device.';
+      'O cheie de acces pentru acest cont este deja salvată pe acest dispozitiv.';
 
   @override
   String get authPasskeyFailureBrowserCantSave =>
-      'This browser can\'t save a passkey. Try another browser, or sign in with your PIN.';
+      'Acest browser nu poate salva o cheie de acces. Încearcă alt browser sau conectează-te cu PIN-ul.';
 
   @override
   String get authPasskeyFailureBrowserCantUse =>
-      'This browser can\'t use a passkey. Try another browser, or sign in with your PIN.';
+      'Acest browser nu poate folosi o cheie de acces. Încearcă alt browser sau conectează-te cu PIN-ul.';
 
   @override
   String get authPasskeyFailureNoScreenLockSave =>
-      'This device can\'t save a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.';
+      'Acest dispozitiv nu poate salva o cheie de acces fără blocarea ecranului. Activează blocarea ecranului sau amprenta, apoi încearcă din nou.';
 
   @override
   String get authPasskeyFailureNoScreenLockUse =>
-      'This device can\'t use a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.';
+      'Acest dispozitiv nu poate folosi o cheie de acces fără blocarea ecranului. Activează blocarea ecranului sau amprenta, apoi încearcă din nou.';
 
   @override
   String authPasskeyFailureBrowserRefusedCreating(String name) {
-    return 'Your browser refused the passkey ($name). Try again, or sign in with your PIN.';
+    return 'Browserul tău a refuzat cheia de acces ($name). Încearcă din nou sau conectează-te cu PIN-ul.';
   }
 
   @override
   String authPasskeyFailureBrowserRefusedSignIn(String name) {
-    return 'Your browser refused the passkey ($name). Sign in with your PIN instead.';
+    return 'Browserul tău a refuzat cheia de acces ($name). Conectează-te în schimb cu PIN-ul.';
   }
 
   @override
   String get authPasskeyNotSwitchedOn =>
-      'Passkeys are not switched on for this system yet.';
+      'Cheile de acces nu sunt încă activate pe acest sistem.';
 
   @override
   String get authPasskeyNativeNoneSaved =>
-      'There is no passkey saved on this device for this account. Sign in with your PIN, then save one from Settings. After that this button will work here.';
+      'Nu există nicio cheie de acces salvată pe acest dispozitiv pentru acest cont. Conectează-te cu PIN-ul, apoi salvează una din Setări. După aceea, acest buton va funcționa aici.';
 
   @override
   String get authPasskeyNativeNoGoogleAccount =>
-      'Android saves passkeys to your Google account, and there is none signed in on this device. Add one in Settings, or sign in with your PIN.';
+      'Android salvează cheile de acces în contul tău Google și nu este niciunul conectat pe acest dispozitiv. Adaugă unul în Setări sau conectează-te cu PIN-ul.';
 
   @override
   String get authPasskeyNativeSyncUnavailable =>
-      'Android cannot reach the account it saves passkeys to. Check that Google Password Manager is switched on for this device, or sign in with your PIN.';
+      'Android nu poate accesa contul în care salvează cheile de acces. Verifică dacă Managerul de parole Google este activat pe acest dispozitiv sau conectează-te cu PIN-ul.';
 
   @override
   String get authPasskeyNativeUnsupported =>
-      'This device cannot use passkeys. Sign in with your PIN.';
+      'Acest dispozitiv nu poate folosi chei de acces. Conectează-te cu PIN-ul.';
 
   @override
   String get authPasskeyNativeTimedOut =>
-      'The passkey prompt timed out. Try again, or sign in with your PIN.';
+      'Solicitarea cheii de acces a expirat. Încearcă din nou sau conectează-te cu PIN-ul.';
 
   @override
   String get authPasskeyNativeAlreadyHasOne =>
-      'This device already has a passkey for this account. Use it to sign in, or save one somewhere else, such as another phone or a security key.';
+      'Acest dispozitiv are deja o cheie de acces pentru acest cont. Folosește-o pentru conectare sau salvează una în altă parte, de exemplu pe alt telefon sau pe o cheie de securitate.';
 
   @override
   String get authPasskeyNativeDetailChallenge =>
-      'the sign-in challenge was not in the expected format';
+      'provocarea de conectare nu era în formatul așteptat';
 
   @override
   String get authPasskeyNativeDetailCredentialId =>
-      'a saved passkey was named in a format this app could not read';
+      'o cheie de acces salvată avea un nume într-un format pe care aplicația nu l-a putut citi';
 
   @override
   String get authPasskeyNativeDetailUserId =>
-      'the account identifier was not in the expected format';
+      'identificatorul contului nu era în formatul așteptat';
 
   @override
   String get authPasskeyNativeDetailOptions =>
-      'the sign-in options could not be read';
+      'opțiunile de conectare nu au putut fi citite';
 
   @override
   String get authPasskeyNativeCouldNotUse =>
-      'The passkey could not be used on this device. Sign in with your PIN instead.';
+      'Cheia de acces nu a putut fi folosită pe acest dispozitiv. Conectează-te în schimb cu PIN-ul.';
 
   @override
   String authPasskeyNativeUnreadable(String detail) {
-    return 'The security check could not be set up, because this system sent something this app could not read ($detail). It is a fault on the site rather than anything you have done: please tell GET.ride support, and sign in with your PIN for now.';
+    return 'Verificarea de securitate nu a putut fi pregătită, pentru că sistemul a trimis ceva ce aplicația nu a putut citi ($detail). Este o eroare a site-ului, nu ceva ce ai făcut tu: anunță asistența GET.ride și conectează-te cu PIN-ul deocamdată.';
   }
 
   @override
-  String get setMapSettingsCardTitle => 'Map';
+  String get setMapSettingsCardTitle => 'Hartă';
 
   @override
-  String get setMapSettingsCardShowCars => 'Show cars near me on the map';
+  String get setMapSettingsCardShowCars =>
+      'Arată mașinile din apropiere pe hartă';
 
   @override
   String get setMapSettingsCardShowCarsHint =>
-      'Your region shows free cars around you. Turn off to hide them.';
+      'Regiunea ta arată mașinile libre din jurul tău. Dezactivează pentru a le ascunde.';
 
   @override
   String get setMapSettingsCardRememberOverlays =>
-      'Map overlays remember my last choice';
+      'Straturile hărții rețin ultima mea alegere';
 
   @override
   String get setMapSettingsCardRememberOverlaysHint =>
-      'Busy areas, My people and Team stay on as you left them.';
+      'Zone aglomerate, Oamenii mei și Echipa rămân cum le-ai lăsat.';
 
   @override
-  String get setRulesTermsCardTitle => 'Rules & terms';
+  String get setRulesTermsCardTitle => 'Reguli și termeni';
 
   @override
-  String get setRulesTermsCardTerms => 'Terms and conditions';
+  String get setRulesTermsCardTerms => 'Termeni și condiții';
 
   @override
-  String get setRulesTermsCardPrivacy => 'Privacy Policy';
+  String get setRulesTermsCardPrivacy => 'Politica de confidențialitate';
 
   @override
-  String get setRulesTermsCardLicenses => 'Licenses';
+  String get setRulesTermsCardLicenses => 'Licențe';
 
   @override
-  String get setNewsOffersCardTurnedOn => 'News and offers turned on.';
+  String get setNewsOffersCardTurnedOn => 'Noutăți și oferte activate.';
 
   @override
-  String get setNewsOffersCardTurnedOff => 'News and offers turned off.';
+  String get setNewsOffersCardTurnedOff => 'Noutăți și oferte dezactivate.';
 
   @override
-  String get setNewsOffersCardNotifications => 'Notifications';
+  String get setNewsOffersCardNotifications => 'Notificări';
 
   @override
-  String get setNewsOffersCardTitle => 'News and offers';
+  String get setNewsOffersCardTitle => 'Noutăți și oferte';
 
   @override
   String get setNewsOffersCardText =>
-      'Announcements and promotions from GET.ride, by notification and by SMS. Off unless you turn it on. Reply STOP to a promotion SMS to turn it off. Trip, safety, payment and account messages always come.';
+      'Anunțuri și promoții de la GET.ride, prin notificare și prin SMS. Dezactivat dacă nu îl activezi. Răspunde STOP la un SMS promoțional pentru a-l dezactiva. Mesajele despre curse, siguranță, plăți și cont vin mereu.';
 
   @override
-  String get setNavigationAppCardTitle => 'Navigation app';
+  String get setNavigationAppCardTitle => 'Aplicație de navigație';
 
   @override
-  String get setNavigationAppCardSubtitle => 'Opened by Navigate on a trip.';
+  String get setNavigationAppCardSubtitle =>
+      'Deschisă de Navighează în timpul cursei.';
 
   @override
-  String get setNavigationAppCardWazeNotInstalled => 'Not installed';
+  String get setNavigationAppCardWazeNotInstalled => 'Neinstalat';
 
   @override
   String get setNavigationAppCardWazeHint =>
-      'Opens Waze if installed, otherwise the Waze website.';
+      'Deschide Waze dacă e instalat, altfel site-ul Waze.';
 
   @override
   String get setShowLocationScreenWhen =>
-      'from when a driver accepts until pickup, while GET.ride is open';
+      'de când un șofer acceptă până la preluare, cât timp GET.ride este deschis';
 
   @override
   String setShowLocationScreenExplanation(String when) {
-    return 'Your driver can see where you are waiting $when. It helps them find you and pick you up sooner.';
+    return 'Șoferul tău poate vedea unde aștepți $when. Îl ajută să te găsească și să te preia mai repede.';
   }
 
   @override
-  String get setShowLocationScreenWhoTitle => 'Who sees it';
+  String get setShowLocationScreenWhoTitle => 'Cine o vede';
 
   @override
   String get setShowLocationScreenWhoBody =>
-      'Only the driver who accepted your ride, on their map on the way to you. Other drivers and passengers never see it.';
+      'Doar șoferul care ți-a acceptat cursa, pe harta lui, în drum spre tine. Ceilalți șoferi și pasageri nu o văd niciodată.';
 
   @override
-  String get setShowLocationScreenWhenTitle => 'When it starts and stops';
+  String get setShowLocationScreenWhenTitle => 'Când începe și se oprește';
 
   @override
   String get setShowLocationScreenWhenBody =>
-      'It starts when a driver accepts and stops at pickup. It is sent only while GET.ride is open; a position more than a minute old is not shown.';
+      'Începe când un șofer acceptă și se oprește la preluare. Se trimite doar cât timp GET.ride este deschis; o poziție mai veche de un minut nu este afișată.';
 
   @override
-  String get setShowLocationScreenTripTitle => 'During the trip';
+  String get setShowLocationScreenTripTitle => 'În timpul cursei';
 
   @override
   String get setShowLocationScreenTripBody =>
-      'Your location is still used for safety checks (noticing if you and the car are apart), but the driver does not see it.';
+      'Locația ta este folosită în continuare pentru verificări de siguranță (să observăm dacă tu și mașina vă despărțiți), dar șoferul nu o vede.';
 
   @override
-  String get setShowLocationScreenKeptTitle => 'What is kept';
+  String get setShowLocationScreenKeptTitle => 'Ce se păstrează';
 
   @override
   String get setShowLocationScreenKeptBody =>
-      'The last position sent stays with the ride, as its pickup and drop-off do. Turning this off before pickup removes it from the ride straight away.';
+      'Ultima poziție trimisă rămâne la cursă, ca preluarea și destinația ei. Dacă dezactivezi asta înainte de preluare, poziția este eliminată imediat din cursă.';
 
   @override
-  String get setShowLocationScreenHowItsShared => 'How it\'s shared';
+  String get setShowLocationScreenHowItsShared => 'Cum este partajată';
 
   @override
-  String get setShowLocationScreenGotIt => 'Got it';
+  String get setShowLocationScreenGotIt => 'Am înțeles';
 
   @override
-  String get setShowLocationScreenTileTitle => 'Show location to your driver';
+  String get setShowLocationScreenTileTitle => 'Arată locația șoferului tău';
 
   @override
-  String get setShowLocationScreenOn => 'On';
+  String get setShowLocationScreenOn => 'Activat';
 
   @override
-  String get setShowLocationScreenOff => 'Off';
+  String get setShowLocationScreenOff => 'Dezactivat';
 
   @override
-  String get setShowLocationScreenTitle => 'Show location';
+  String get setShowLocationScreenTitle => 'Arată locația';
 
   @override
   String setShowLocationScreenShared(String when) {
-    return 'Shared $when.';
+    return 'Partajată $when.';
   }
 
   @override
   String get setShowLocationScreenOffNote =>
-      'Your driver goes to the pickup point only. During the trip your location is still used for safety checks, not shown to the driver.';
+      'Șoferul tău merge doar la punctul de preluare. În timpul cursei, locația ta este folosită în continuare pentru verificări de siguranță, fără a fi arătată șoferului.';
 
   @override
-  String get setBlockedDriversScreenTitle => 'Blocked drivers';
+  String get setBlockedDriversScreenTitle => 'Șoferi blocați';
 
   @override
-  String get setBlockedDriversScreenTileSubtitle =>
-      'They don\'t see your requests';
+  String get setBlockedDriversScreenTileSubtitle => 'Nu îți văd cererile';
 
   @override
   String setBlockedDriversScreenUnblocked(String name) {
-    return '$name is unblocked.';
+    return '$name a fost deblocat.';
   }
 
   @override
   String setBlockedDriversScreenIntro(String count) {
-    return 'A driver you block won\'t see your requests and can\'t send you offers. They aren\'t told. You can block up to $count drivers, from a trip\'s receipt.';
+    return 'Un șofer pe care îl blochezi nu îți va vedea cererile și nu îți poate trimite oferte. Nu este anunțat. Poți bloca până la $count șoferi, din chitanța unei curse.';
   }
 
   @override
-  String get setBlockedDriversScreenEmptyTitle => 'No blocked drivers';
+  String get setBlockedDriversScreenEmptyTitle => 'Niciun șofer blocat';
 
   @override
   String get setBlockedDriversScreenEmptyMessage =>
-      'Block a driver from the receipt of a trip with them.';
+      'Blochează un șofer din chitanța unei curse cu el.';
 
   @override
-  String get setBlockedDriversScreenSearch => 'Search blocked drivers';
+  String get setBlockedDriversScreenSearch => 'Caută șoferi blocați';
 
   @override
-  String get setBlockedDriversScreenUnblock => 'Unblock';
+  String get setBlockedDriversScreenUnblock => 'Deblochează';
 
   @override
   String setBlockedDriversScreenBlockedOn(String date) {
-    return 'blocked $date';
+    return 'blocat pe $date';
   }
 
   @override
-  String get setLocationCheckinsCardDisclosureTitle => 'Location all the time';
+  String get setLocationCheckinsCardDisclosureTitle => 'Locația tot timpul';
 
   @override
-  String get setLocationCheckinsCardNotNow => 'Not now';
+  String get setLocationCheckinsCardNotNow => 'Nu acum';
 
   @override
-  String get setLocationCheckinsCardContinue => 'Continue';
+  String get setLocationCheckinsCardContinue => 'Continuă';
 
   @override
   String get setLocationCheckinsCardTurnedOn =>
-      'Your last location will be shared with GET.ride safety.';
+      'Ultima ta locație va fi partajată cu echipa de siguranță GET.ride.';
 
   @override
   String get setLocationCheckinsCardTurnedOff =>
-      'Stopped. Nothing is shared when the app is closed.';
+      'Oprit. Nimic nu este partajat când aplicația este închisă.';
 
   @override
   String get setLocationCheckinsCardTitle =>
-      'Share my last location with GET.ride safety when the app is closed';
+      'Partajează ultima mea locație cu echipa de siguranță GET.ride când aplicația este închisă';
 
   @override
   String get setLocationCheckinsCardSubtitle =>
-      'Off unless you turn it on. Your approximate location about every 15 minutes, so our safety team can see where you last were if you need help. Turn it off any time.';
+      'Dezactivat dacă nu îl activezi. Locația ta aproximativă cam la fiecare 15 minute, ca echipa noastră de siguranță să vadă unde ai fost ultima dată dacă ai nevoie de ajutor. Dezactivează oricând.';
 
   @override
-  String get setPermissionsCardTitle => 'Permissions';
+  String get setPermissionsCardTitle => 'Permisiuni';
 
   @override
   String get setPermissionsCardIntro =>
-      'What GET.ride needs to work fully. Tap one to change it.';
+      'De ce are nevoie GET.ride pentru a funcționa complet. Atinge una pentru a o schimba.';
 
   @override
-  String get setPermissionsCardWhy => 'What each one is for, in full';
+  String get setPermissionsCardWhy => 'La ce folosește fiecare, pe larg';
 
   @override
-  String get setPermissionsCardReadFailed => 'Couldn\'t read the permissions';
+  String get setPermissionsCardReadFailed =>
+      'Permisiunile nu au putut fi citite';
 
   @override
-  String get setPermissionsCardTryAgain => 'Try again';
+  String get setPermissionsCardTryAgain => 'Încearcă din nou';
 
   @override
-  String get setPermissionsCardOpenSettings => 'Open Settings';
+  String get setPermissionsCardOpenSettings => 'Deschide Setările';
 
   @override
   String get permPermissionActionsOpenLocationSettings =>
-      'Open Location settings';
+      'Deschide setările de locație';
 
   @override
-  String get permPermissionActionsAllowLocation => 'Allow location';
+  String get permPermissionActionsAllowLocation => 'Permite locația';
 
   @override
-  String get permPermissionActionsContinue => 'Continue';
+  String get permPermissionActionsContinue => 'Continuă';
 
   @override
-  String get permPermissionActionsOpenSettings => 'Open settings';
+  String get permPermissionActionsOpenSettings => 'Deschide setările';
 
   @override
-  String get permPermissionActionsAllowPrecise => 'Allow precise location';
+  String get permPermissionActionsAllowPrecise => 'Permite locația exactă';
 
   @override
-  String get permPermissionActionsAllowNotifications => 'Allow notifications';
+  String get permPermissionActionsAllowNotifications => 'Permite notificările';
 
   @override
-  String get permPermissionActionsHowToAllow => 'How to allow';
+  String get permPermissionActionsHowToAllow => 'Cum să permiți';
 
   @override
   String get permPermissionActionsOk => 'OK';
 
   @override
-  String get permPermissionActionsNotNow => 'Not now';
+  String get permPermissionActionsNotNow => 'Nu acum';
 
   @override
-  String get setAppIconScreenTitle => 'App icon';
+  String get setAppIconScreenTitle => 'Pictograma aplicației';
 
   @override
-  String get setAppIconScreenAutomatic => 'Automatic';
+  String get setAppIconScreenAutomatic => 'Automată';
 
   @override
-  String get setAppIconScreenLocked => 'GET.ride chooses the app icon for now.';
+  String get setAppIconScreenLocked =>
+      'GET.ride alege deocamdată pictograma aplicației.';
 
   @override
   String setAppIconScreenAutomaticNow(String icon) {
-    return 'Changes with festivals, seasons and sales. Now: $icon';
+    return 'Se schimbă cu sărbătorile, anotimpurile și reducerile. Acum: $icon';
   }
 
   @override
   String setAppIconScreenChosenByUs(String icon) {
-    return 'The icon GET.ride chooses: $icon';
+    return 'Pictograma aleasă de GET.ride: $icon';
   }
 
   @override
-  String get setAppIconScreenFestivals => 'Festivals and seasons';
+  String get setAppIconScreenFestivals => 'Sărbători și anotimpuri';
 
   @override
-  String get setAppIconScreenSales => 'Sales and payday';
+  String get setAppIconScreenSales => 'Reduceri și ziua de salariu';
 
   @override
   String get setAppIconScreenIosNote =>
-      'Your iPhone says so when the icon changes. In dark mode the icon turns dark too.';
+      'iPhone-ul tău te anunță când se schimbă pictograma. În modul întunecat, pictograma devine și ea întunecată.';
 
   @override
   String get setAppIconScreenAndroidNote =>
-      'The new icon shows on your home screen once you leave the app. In dark mode the icon turns dark too.';
+      'Noua pictogramă apare pe ecranul de pornire după ce ieși din aplicație. În modul întunecat, pictograma devine și ea întunecată.';
 
   @override
-  String get setConfirmNumberScreenTheNewNumber => 'the new number';
+  String get setConfirmNumberScreenTheNewNumber => 'numărul nou';
 
   @override
-  String get setConfirmNumberScreenWaitingTitle => 'Confirm your new number';
+  String get setConfirmNumberScreenWaitingTitle => 'Confirmă numărul nou';
 
   @override
   String setConfirmNumberScreenWaitingBody(String phone) {
-    return 'Support is moving your get.ride account to $phone. Once you confirm, you sign in with it, and the old number no longer works. Your PIN stays the same.';
+    return 'Asistența îți mută contul get.ride pe $phone. După ce confirmi, te conectezi cu el, iar numărul vechi nu mai funcționează. PIN-ul rămâne același.';
   }
 
   @override
-  String get setConfirmNumberScreenConfirmedTitle => 'Number confirmed';
+  String get setConfirmNumberScreenConfirmedTitle => 'Număr confirmat';
 
   @override
   String setConfirmNumberScreenConfirmedBody(String phone) {
-    return 'Your get.ride account now signs in with $phone.';
+    return 'Contul tău get.ride se conectează acum cu $phone.';
   }
 
   @override
-  String get setConfirmNumberScreenExpiredTitle => 'This link has expired';
+  String get setConfirmNumberScreenExpiredTitle => 'Acest link a expirat';
 
   @override
   String get setConfirmNumberScreenExpiredBody =>
-      'Ask support to send a new one.';
+      'Cere asistenței să trimită unul nou.';
 
   @override
-  String get setConfirmNumberScreenInvalidTitle => 'This link is not valid';
+  String get setConfirmNumberScreenInvalidTitle => 'Acest link nu este valid';
 
   @override
   String get setConfirmNumberScreenInvalidBody =>
-      'Check the text you got, or ask support to send a new one.';
+      'Verifică mesajul primit sau cere asistenței să trimită unul nou.';
 
   @override
-  String get setConfirmNumberScreenTitle => 'New phone number';
+  String get setConfirmNumberScreenTitle => 'Număr de telefon nou';
 
   @override
-  String get setConfirmNumberScreenConfirm => 'Confirm new number';
+  String get setConfirmNumberScreenConfirm => 'Confirmă numărul nou';
 
   @override
-  String get setConfirmNumberScreenOpenApp => 'Open get.ride';
+  String get setConfirmNumberScreenOpenApp => 'Deschide get.ride';
 
   @override
   String setChangePhoneScreenChanged(String phone) {
-    return 'Your phone number is now $phone.';
+    return 'Numărul tău de telefon este acum $phone.';
   }
 
   @override
-  String get setChangePhoneScreenTitle => 'Change phone number';
+  String get setChangePhoneScreenTitle => 'Schimbă numărul de telefon';
 
   @override
   String setChangePhoneScreenCurrent(String phone) {
-    return 'Current number: $phone';
+    return 'Numărul actual: $phone';
   }
 
   @override
   String get setChangePhoneScreenEnterNew =>
-      'Enter your new number. We will text a code to it to confirm.';
+      'Introdu numărul nou. Îți vom trimite un cod prin SMS pentru confirmare.';
 
   @override
-  String get setChangePhoneScreenNewNumber => 'New phone number';
+  String get setChangePhoneScreenNewNumber => 'Număr de telefon nou';
 
   @override
   String setChangePhoneScreenEnterCode(String phone) {
-    return 'Enter the 6-digit code sent to $phone.';
+    return 'Introdu codul din 6 cifre trimis la $phone.';
   }
 
   @override
-  String get setChangePhoneScreenCode => 'Code';
+  String get setChangePhoneScreenCode => 'Cod';
 
   @override
-  String get setChangePhoneScreenDifferentNumber => 'Use a different number';
+  String get setChangePhoneScreenDifferentNumber => 'Folosește alt număr';
 
   @override
-  String get setChangePhoneScreenSendCode => 'Send code';
+  String get setChangePhoneScreenSendCode => 'Trimite codul';
 
   @override
-  String get setChangePhoneScreenConfirm => 'Confirm new number';
+  String get setChangePhoneScreenConfirm => 'Confirmă numărul nou';
 
   @override
-  String get setChangePhoneScreenPinSame => 'Your sign-in PIN stays the same.';
+  String get setChangePhoneScreenPinSame =>
+      'PIN-ul de conectare rămâne același.';
 
   @override
   String get setChangePinScreenSignInAgain =>
-      'Sign in again to reset your PIN.';
+      'Conectează-te din nou pentru a-ți reseta PIN-ul.';
 
   @override
-  String get setChangePinScreenCodeSent => 'Code sent';
+  String get setChangePinScreenCodeSent => 'Cod trimis';
 
   @override
-  String get setChangePinScreenUpdated => 'New PIN Has Been Updated';
+  String get setChangePinScreenUpdated => 'Noul PIN a fost actualizat';
 
   @override
-  String get setChangePinScreenSet => 'Your PIN Has Been Set';
+  String get setChangePinScreenSet => 'PIN-ul tău a fost setat';
 
   @override
   String get setChangePinScreenUseNextTime =>
-      'Use it the next time you sign in.';
+      'Folosește-l data viitoare când te conectezi.';
 
   @override
   String get setChangePinScreenUseNextTimeMayText =>
-      'Use it the next time you sign in. We may text you a code once to confirm it\'s you.';
+      'Folosește-l data viitoare când te conectezi. Este posibil să îți trimitem o dată un cod prin SMS pentru a confirma că ești tu.';
 
   @override
-  String get setChangePinScreenClose => 'Close';
+  String get setChangePinScreenClose => 'Închide';
 
   @override
-  String get setChangePinScreenChangeTitle => 'Change PIN';
+  String get setChangePinScreenChangeTitle => 'Schimbă PIN-ul';
 
   @override
-  String get setChangePinScreenSetTitle => 'Set PIN';
+  String get setChangePinScreenSetTitle => 'Setează PIN-ul';
 
   @override
-  String get setChangePinScreenForgot => 'Forgot PIN? Verify by SMS';
+  String get setChangePinScreenForgot => 'Ai uitat PIN-ul? Verificare prin SMS';
 
   @override
-  String get setChangePinScreenResend => 'Resend code';
+  String get setChangePinScreenResend => 'Retrimite codul';
 
   @override
-  String get setPasskeysScreenTitle => 'Passkeys';
+  String get setPasskeysScreenTitle => 'Chei de acces';
 
   @override
   String get setPasskeysScreenTileSubtitle =>
-      'Sign in with your face or fingerprint';
+      'Conectează-te cu fața sau amprenta';
 
   @override
   String get setPasskeysScreenSaved =>
-      'Passkey saved. Next time, sign in with it.';
+      'Cheie de acces salvată. Data viitoare, conectează-te cu ea.';
 
   @override
   String get setPasskeysScreenCouldNotSave =>
-      'The passkey could not be saved on this device.';
+      'Cheia de acces nu a putut fi salvată pe acest dispozitiv.';
 
   @override
-  String get setPasskeysScreenRemoveTitle => 'Remove this passkey?';
+  String get setPasskeysScreenRemoveTitle => 'Elimini această cheie de acces?';
 
   @override
   String get setPasskeysScreenRemoveBodyThis =>
-      'This passkey will no longer sign in to your account. You can still sign in with your number and PIN.';
+      'Această cheie de acces nu te va mai conecta la cont. Te poți conecta în continuare cu numărul și PIN-ul.';
 
   @override
   String setPasskeysScreenRemoveBody(String name) {
-    return '$name will no longer sign in to your account. You can still sign in with your number and PIN.';
+    return '$name nu te va mai conecta la cont. Te poți conecta în continuare cu numărul și PIN-ul.';
   }
 
   @override
-  String get setPasskeysScreenCancel => 'Cancel';
+  String get setPasskeysScreenCancel => 'Anulează';
 
   @override
-  String get setPasskeysScreenRemove => 'Remove';
+  String get setPasskeysScreenRemove => 'Elimină';
 
   @override
   String get setPasskeysScreenIntro =>
-      'A passkey lets you sign in with your face, fingerprint or screen lock instead of your number and PIN. It stays on your device (or your Apple or Google account) and only works for GET.ride.';
+      'O cheie de acces îți permite să te conectezi cu fața, amprenta sau blocarea ecranului în loc de număr și PIN. Rămâne pe dispozitivul tău (sau în contul tău Apple ori Google) și funcționează doar pentru GET.ride.';
 
   @override
   String setPasskeysScreenOpenHost(String host) {
-    return 'Open $host';
+    return 'Deschide $host';
   }
 
   @override
-  String get setPasskeysScreenSaveOnDevice => 'Save a passkey on this device';
+  String get setPasskeysScreenSaveOnDevice =>
+      'Salvează o cheie de acces pe acest dispozitiv';
 
   @override
-  String get setPasskeysScreenSavedList => 'Saved passkeys';
+  String get setPasskeysScreenSavedList => 'Chei de acces salvate';
 
   @override
-  String get setPasskeysScreenNoneYet => 'None yet.';
+  String get setPasskeysScreenNoneYet => 'Niciuna deocamdată.';
 
   @override
-  String get setPasskeysScreenPasskey => 'Passkey';
+  String get setPasskeysScreenPasskey => 'Cheie de acces';
 
   @override
   String setPasskeysScreenSavedOn(String date) {
-    return 'Saved $date';
+    return 'Salvată pe $date';
   }
 
   @override
   String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
-    return 'Saved $saved · last used $used';
+    return 'Salvată pe $saved · folosită ultima dată pe $used';
   }
 
   @override
-  String get setPasskeysScreenOfferTitle => 'Faster sign-in next time?';
+  String get setPasskeysScreenOfferTitle =>
+      'Conectare mai rapidă data viitoare?';
 
   @override
   String get setPasskeysScreenOfferBody =>
-      'Save a passkey and sign in with your face or fingerprint, without your number, PIN or SMS.';
+      'Salvează o cheie de acces și conectează-te cu fața sau amprenta, fără număr, PIN sau SMS.';
 
   @override
-  String get setPasskeysScreenOfferSave => 'Save a passkey';
+  String get setPasskeysScreenOfferSave => 'Salvează o cheie de acces';
 
   @override
-  String get setPasskeysScreenNotNow => 'Not now';
+  String get setPasskeysScreenNotNow => 'Nu acum';
 
   @override
   String get setDeleteAccountScreenSignInAgain =>
-      'Sign in again to delete your account.';
+      'Conectează-te din nou pentru a-ți șterge contul.';
 
   @override
-  String get setDeleteAccountScreenDeletedTitle =>
-      'Your account has been deleted';
+  String get setDeleteAccountScreenDeletedTitle => 'Contul tău a fost șters';
 
   @override
   String get setDeleteAccountScreenDeletedBody =>
-      'Thank you for riding with GET.ride. You can sign up again with your number at any time.';
+      'Îți mulțumim că ai călătorit cu GET.ride. Te poți înscrie din nou cu numărul tău oricând.';
 
   @override
-  String get setDeleteAccountScreenClose => 'Close';
+  String get setDeleteAccountScreenClose => 'Închide';
 
   @override
-  String get setDeleteAccountScreenTitle => 'Delete account';
+  String get setDeleteAccountScreenTitle => 'Șterge contul';
 
   @override
-  String get setDeleteAccountScreenTryAgain => 'Try again';
+  String get setDeleteAccountScreenTryAgain => 'Încearcă din nou';
 
   @override
-  String get setDeleteAccountScreenQuestion => 'Delete your GET.ride account?';
+  String get setDeleteAccountScreenQuestion => 'Ștergi contul GET.ride?';
 
   @override
-  String get setDeleteAccountScreenReason => 'Why are you leaving? (optional)';
+  String get setDeleteAccountScreenReason => 'De ce pleci? (opțional)';
 
   @override
   String get setDeleteAccountScreenActiveRide =>
-      'You have a ride under way. You can delete your account once it ends.';
+      'Ai o cursă în desfășurare. Îți poți șterge contul după ce se încheie.';
 
   @override
-  String get setDeleteAccountScreenDeleteMine => 'Delete my account';
+  String get setDeleteAccountScreenDeleteMine => 'Șterge-mi contul';
 
   @override
-  String get setDeleteAccountScreenKeepMine => 'Keep my account';
+  String get setDeleteAccountScreenKeepMine => 'Păstrează-mi contul';
 
   @override
-  String get setDeleteAccountScreenEnterPin => 'Enter your PIN';
+  String get setDeleteAccountScreenEnterPin => 'Introdu PIN-ul';
 
   @override
-  String get setDeleteAccountScreenEnterCode => 'Enter the code we sent';
+  String get setDeleteAccountScreenEnterCode => 'Introdu codul trimis';
 
   @override
   String get setDeleteAccountScreenPinBody =>
-      'Confirm it\'s you to delete your account. This can\'t be undone.';
+      'Confirmă că ești tu pentru a-ți șterge contul. Acțiunea nu poate fi anulată.';
 
   @override
   String get setDeleteAccountScreenCodeBodyYourNumber =>
-      'We texted a 6-digit code to your number. Enter it to delete your account.';
+      'Ți-am trimis un cod din 6 cifre prin SMS. Introdu-l pentru a-ți șterge contul.';
 
   @override
   String setDeleteAccountScreenCodeBody(String phone) {
-    return 'We texted a 6-digit code to $phone. Enter it to delete your account.';
+    return 'Am trimis un cod din 6 cifre prin SMS la $phone. Introdu-l pentru a-ți șterge contul.';
   }
 
   @override
-  String get setDeleteAccountScreenUseSms => 'Use an SMS code instead';
+  String get setDeleteAccountScreenUseSms => 'Folosește în schimb un cod SMS';
 
   @override
-  String get setDeleteAccountScreenResend => 'Resend code';
+  String get setDeleteAccountScreenResend => 'Retrimite codul';
 
   @override
   String get setAuthDiagnosticsScreenFullNumber =>
-      'Enter the full number with its country code, e.g. +60123456789.';
+      'Introdu numărul complet cu prefixul țării, de ex. +60123456789.';
 
   @override
-  String get setAuthDiagnosticsScreenSendTitle => 'Send a real SMS?';
+  String get setAuthDiagnosticsScreenSendTitle => 'Trimiți un SMS real?';
 
   @override
   String setAuthDiagnosticsScreenSendBody(String phone) {
-    return 'A sign-in code will be texted to $phone.';
+    return 'Un cod de conectare va fi trimis prin SMS la $phone.';
   }
 
   @override
-  String get setAuthDiagnosticsScreenCancel => 'Cancel';
+  String get setAuthDiagnosticsScreenCancel => 'Anulează';
 
   @override
-  String get setAuthDiagnosticsScreenSend => 'Send';
+  String get setAuthDiagnosticsScreenSend => 'Trimite';
 
   @override
-  String get setAuthDiagnosticsScreenCopied => 'Report copied';
+  String get setAuthDiagnosticsScreenCopied => 'Raport copiat';
 
   @override
-  String get setAuthDiagnosticsScreenTitle => 'Connection diagnostics';
+  String get setAuthDiagnosticsScreenTitle => 'Diagnosticarea conexiunii';
 
   @override
-  String get setAuthDiagnosticsScreenCopy => 'Copy report';
+  String get setAuthDiagnosticsScreenCopy => 'Copiază raportul';
 
   @override
   String get setAuthDiagnosticsScreenIntro =>
-      'Checks each step between this device and the GET.ride server. Copy the report and send it to support if something fails.';
+      'Verifică fiecare pas dintre acest dispozitiv și serverul GET.ride. Copiază raportul și trimite-l asistenței dacă ceva nu merge.';
 
   @override
-  String get setAuthDiagnosticsScreenRunAgain => 'Run again';
+  String get setAuthDiagnosticsScreenRunAgain => 'Rulează din nou';
 
   @override
   String get setAuthDiagnosticsScreenCodeNotArriving =>
-      'Sign-in code not arriving?';
+      'Nu primești codul de conectare?';
 
   @override
   String get setAuthDiagnosticsScreenSendsOne =>
-      'Sends one real SMS to the number you enter.';
+      'Trimite un SMS real la numărul introdus.';
 
   @override
   String get setAuthDiagnosticsScreenPhoneLabel =>
-      'Phone number with country code';
+      'Număr de telefon cu prefixul țării';
 
   @override
-  String get setAuthDiagnosticsScreenSendTest => 'Send test code';
+  String get setAuthDiagnosticsScreenSendTest => 'Trimite un cod de test';
 
   @override
   String get setDeleteAccountWebScreenEnterNumber =>
-      'Enter your mobile number.';
+      'Introdu numărul de mobil.';
 
   @override
   String get setDeleteAccountWebScreenKept =>
-      'Your account is kept. You have been signed out of this page.';
+      'Contul tău este păstrat. Ai fost deconectat de pe această pagină.';
 
   @override
-  String get setDeleteAccountWebScreenTitle => 'Delete your account';
+  String get setDeleteAccountWebScreenTitle => 'Șterge-ți contul';
 
   @override
-  String get setDeleteAccountWebScreenHeading => 'Delete your GET.ride account';
+  String get setDeleteAccountWebScreenHeading => 'Șterge-ți contul GET.ride';
 
   @override
   String setDeleteAccountWebScreenDeveloper(String developer) {
-    return 'GET.ride is a ride-hailing app made by $developer. On this page you can ask us to delete your GET.ride account and the data that goes with it, without the app.';
+    return 'GET.ride este o aplicație de ride-hailing creată de $developer. Pe această pagină ne poți cere să ștergem contul tău GET.ride și datele asociate, fără aplicație.';
   }
 
   @override
-  String get setDeleteAccountWebScreenChooseHow => 'Choose how';
+  String get setDeleteAccountWebScreenChooseHow => 'Alege cum';
 
   @override
   String get setDeleteAccountWebScreenInApp =>
-      'Already signed in to GET.ride here? Delete it in your account settings';
+      'Ești deja conectat la GET.ride aici? Șterge-l din setările contului';
 
   @override
-  String get setDeleteAccountWebScreenQuestions => 'Questions';
+  String get setDeleteAccountWebScreenQuestions => 'Întrebări';
 
   @override
   String setDeleteAccountWebScreenWriteTo(String contact) {
-    return 'Write to $contact. If you can\'t receive texts on your number any more, write to us from the email on your account, or tell us the number and when you last used GET.ride.';
+    return 'Scrie la $contact. Dacă nu mai poți primi SMS-uri pe numărul tău, scrie-ne de pe e-mailul contului sau spune-ne numărul și când ai folosit ultima dată GET.ride.';
   }
 
   @override
   String get setDeleteAccountWebScreenRetentionTitle =>
-      'How long we keep your data, and why';
+      'Cât timp îți păstrăm datele și de ce';
 
   @override
-  String get setDeleteAccountWebScreenSignInWay => 'Sign in and delete';
+  String get setDeleteAccountWebScreenSignInWay => 'Conectează-te și șterge';
 
   @override
   String get setDeleteAccountWebScreenSignInWayText =>
-      'Sign in with your number and a texted code. Your account is deleted straight away.';
+      'Conectează-te cu numărul și un cod primit prin SMS. Contul este șters imediat.';
 
   @override
-  String get setDeleteAccountWebScreenPhoneWay => 'Request by phone';
+  String get setDeleteAccountWebScreenPhoneWay => 'Cerere prin telefon';
 
   @override
   String get setDeleteAccountWebScreenPhoneWayText =>
-      'Can\'t sign in? Confirm your number with a texted code and we delete the account for you.';
+      'Nu te poți conecta? Confirmă-ți numărul cu un cod primit prin SMS și ștergem noi contul pentru tine.';
 
   @override
-  String get setDeleteAccountWebScreenSteps => 'Steps';
+  String get setDeleteAccountWebScreenSteps => 'Pași';
 
   @override
-  String get setDeleteAccountWebScreenMobileNumber => 'Mobile number';
+  String get setDeleteAccountWebScreenMobileNumber => 'Număr de mobil';
 
   @override
-  String get setDeleteAccountWebScreenTextMeCode => 'Text me a code';
+  String get setDeleteAccountWebScreenTextMeCode =>
+      'Trimite-mi un cod prin SMS';
 
   @override
-  String get setDeleteAccountWebScreenReason =>
-      'Why are you leaving? (optional)';
+  String get setDeleteAccountWebScreenReason => 'De ce pleci? (opțional)';
 
   @override
-  String get setDeleteAccountWebScreenNewCode => 'Send a new code';
+  String get setDeleteAccountWebScreenNewCode => 'Trimite un cod nou';
 
   @override
-  String get setDeleteAccountWebScreenChangeNumber => 'Change number';
+  String get setDeleteAccountWebScreenChangeNumber => 'Schimbă numărul';
 
   @override
   String setDeleteAccountWebScreenSignedInAs(String phone) {
-    return 'You are signed in as $phone.';
+    return 'Ești conectat ca $phone.';
   }
 
   @override
   String get setDeleteAccountWebScreenActiveRide =>
-      'You have a ride under way. You can delete your account once it ends.';
+      'Ai o cursă în desfășurare. Îți poți șterge contul după ce se încheie.';
 
   @override
-  String get setDeleteAccountWebScreenDeleteMine => 'Delete my account';
+  String get setDeleteAccountWebScreenDeleteMine => 'Șterge-mi contul';
 
   @override
-  String get setDeleteAccountWebScreenKeepMine => 'Keep my account';
+  String get setDeleteAccountWebScreenKeepMine => 'Păstrează-mi contul';
 
   @override
-  String get setDeleteAccountWebScreenReceived => 'Request received';
+  String get setDeleteAccountWebScreenReceived => 'Cerere primită';
 
   @override
-  String get setDeleteAccountWebScreenDeleted =>
-      'Your account has been deleted';
+  String get setDeleteAccountWebScreenDeleted => 'Contul tău a fost șters';
 
   @override
   String setDeleteAccountWebScreenDeletedOn(String date) {
-    return 'Your GET.ride account will be deleted on $date. We have signed it out on every device. Changed your mind? Sign in to GET.ride again before then and the request is cancelled.';
+    return 'Contul tău GET.ride va fi șters pe $date. L-am deconectat de pe toate dispozitivele. Te-ai răzgândit? Conectează-te din nou la GET.ride înainte de atunci și cererea se anulează.';
   }
 
   @override
   String setDeleteAccountWebScreenThankYou(String days) {
-    return 'Thank you for riding with GET.ride. Your personal details are wiped after $days, as set out below.';
+    return 'Îți mulțumim că ai călătorit cu GET.ride. Datele tale personale sunt șterse după $days, așa cum este explicat mai jos.';
   }
 
   @override
-  String get mTripsScreenTitle => 'Trips';
+  String get mTripsScreenTitle => 'Curse';
 
   @override
-  String get mTripsScreenScheduledTab => 'Scheduled';
+  String get mTripsScreenScheduledTab => 'Programate';
 
   @override
-  String get mCancelledCountdownClosing => 'Closing';
+  String get mCancelledCountdownClosing => 'Se închide';
 
   @override
   String mCancelledCountdownIn(String label, String seconds) {
-    return '$label in ${seconds}s';
+    return '$label în $seconds s';
   }
 
   @override
   String mPickupGuideCardTitle(String door) {
-    return 'How to find your driver at $door';
+    return 'Cum îți găsești șoferul la $door';
   }
 
   @override
   String mPickupGuideCardStep(String n) {
-    return '$n step with photos';
+    return '$n pas cu fotografii';
   }
 
   @override
   String mPickupGuideCardSteps(String n) {
-    return '$n steps with photos';
+    return '$n pași cu fotografii';
   }
 
   @override
-  String get mPickupGuideCardClose => 'Close';
+  String get mPickupGuideCardClose => 'Închide';
 
   @override
-  String get mPickupGuideCardDone => 'Done';
+  String get mPickupGuideCardDone => 'Gata';
 
   @override
-  String get mDriverCodeSheetLabel => 'Driver\'s code';
+  String get mDriverCodeSheetLabel => 'Codul șoferului';
 
   @override
   String get mDriverCodeSheetHelper =>
-      'Their My Ride code (8 characters), or their GET.me link';
+      'Codul lui My Ride (8 caractere) sau linkul lui GET.me';
 
   @override
-  String get mDriverCodeSheetScan => 'Scan their QR';
+  String get mDriverCodeSheetScan => 'Scanează QR-ul lui';
 
   @override
   String mCityCancelPartsFeeNoteCourier(String fee) {
-    return 'Your courier is at the pickup: cancelling now costs $fee, added to your next request.';
+    return 'Curierul tău este la preluare: dacă anulezi acum, costă $fee, adăugat la următoarea cerere.';
   }
 
   @override
   String mCityCancelPartsFeeNoteDriver(String fee) {
-    return 'Your driver is at the pickup: cancelling now costs $fee, added to your next request.';
+    return 'Șoferul tău este la preluare: dacă anulezi acum, costă $fee, adăugat la următoarea cerere.';
   }
 
   @override
   String mCityCancelPartsFeeNote(String fee) {
-    return 'Cancelling now costs $fee, paid to your driver from GET.wallet (or added to your next trip). \"Driver isn\'t moving\" and \"Car doesn\'t match\" are always free.';
+    return 'Dacă anulezi acum, costă $fee, plătit șoferului din GET.wallet (sau adăugat la următoarea cursă). „Șoferul nu se mișcă” și „Mașina nu corespunde” sunt mereu gratuite.';
   }
 
   @override
-  String get mCityCancelPartsNoShowTitle => 'Rider didn\'t come?';
+  String get mCityCancelPartsNoShowTitle => 'Pasagerul nu a venit?';
 
   @override
-  String get mCityCancelPartsNoShowBody => 'The ride ends as a no-show.';
+  String get mCityCancelPartsNoShowBody => 'Cursa se încheie ca neprezentare.';
 
   @override
   String mCityCancelPartsNoShowBodyFee(String fee) {
-    return 'The ride ends as a no-show. The rider pays a no-show fee of $fee, paid to you less commission.';
+    return 'Cursa se încheie ca neprezentare. Pasagerul plătește o taxă de neprezentare de $fee, plătită ție minus comisionul.';
   }
 
   @override
-  String get mCityCancelPartsKeepWaiting => 'Keep waiting';
+  String get mCityCancelPartsKeepWaiting => 'Mai aștept';
 
   @override
-  String get mCityCancelPartsEndNoShow => 'End as no-show';
+  String get mCityCancelPartsEndNoShow => 'Încheie ca neprezentare';
 
   @override
   String mCityCancelPartsWaitingFor(String name) {
-    return 'Waiting for $name';
+    return 'Se așteaptă $name';
   }
 
   @override
   String mCityCancelPartsUnlocksIn(String time) {
-    return '\"Rider didn\'t come\" unlocks in $time';
+    return '„Pasagerul nu a venit” se deblochează în $time';
   }
 
   @override
-  String get mCityCancelPartsCanEnd => 'You can end it as a no-show';
+  String get mCityCancelPartsCanEnd => 'O poți încheia ca neprezentare';
 
   @override
-  String get mCityCancelPartsRiderDidntCome => 'Rider didn\'t come';
+  String get mCityCancelPartsRiderDidntCome => 'Pasagerul nu a venit';
 
   @override
   String mCityCancelPartsPausedUntil(String rate, String time) {
-    return '$rate Offers are paused until $time.';
+    return '$rate Ofertele sunt suspendate până la $time.';
   }
 
   @override
   String mWelcomeBackSheetFor(String name) {
-    return 'for $name';
+    return 'pentru $name';
   }
 
   @override
-  String get mWelcomeBackSheetContinue => 'Continue booking';
+  String get mWelcomeBackSheetContinue => 'Continuă rezervarea';
 
   @override
-  String get mWelcomeBackSheetStartOver => 'Start over';
+  String get mWelcomeBackSheetStartOver => 'Începe din nou';
 
   @override
   String get mWelcomeBackSheetFareNote =>
-      'The fare is checked again when you continue.';
+      'Tariful se verifică din nou când continui.';
 
   @override
   String get mWelcomeBackSheetVehicleNote =>
-      'It stays in My vehicles either way.';
+      'Rămâne în Vehiculele mele oricum.';
 
   @override
   String get mWelcomeBackSheetPricesNote =>
-      'Prices are checked again when you continue.';
+      'Prețurile se verifică din nou când continui.';
 
   @override
-  String get mWelcomeBackSheetTitle => 'Welcome back';
+  String get mWelcomeBackSheetTitle => 'Bine ai revenit';
 
   @override
-  String get mWelcomeBackSheetPickup => 'Pickup';
+  String get mWelcomeBackSheetPickup => 'Preluare';
 
   @override
-  String get mWelcomeBackSheetOneStop => '1 stop on the way';
+  String get mWelcomeBackSheetOneStop => '1 oprire pe drum';
 
   @override
   String mWelcomeBackSheetStops(String n) {
-    return '$n stops on the way';
+    return '$n opriri pe drum';
   }
 
   @override
-  String get mWelcomeBackSheetDestination => 'Destination';
+  String get mWelcomeBackSheetDestination => 'Destinație';
 
   @override
   String mUnavailableSheetPickUpWhereIn(String region) {
-    return 'GET.ride doesn\'t pick up in $region right now.';
+    return 'GET.ride nu face preluări în $region momentan.';
   }
 
   @override
   String get mUnavailableSheetPickUpThere =>
-      'GET.ride doesn\'t pick up there right now.';
+      'GET.ride nu face preluări acolo momentan.';
 
   @override
   String mUnavailableSheetDropOffIn(String region) {
-    return 'GET.ride doesn\'t drop off in $region right now.';
+    return 'GET.ride nu lasă pasageri în $region momentan.';
   }
 
   @override
   String get mUnavailableSheetDropOffThere =>
-      'GET.ride doesn\'t drop off there right now.';
+      'GET.ride nu lasă pasageri acolo momentan.';
 
   @override
   String mUnavailableSheetPausedIn(String region) {
-    return 'GET.ride is paused in $region right now.';
+    return 'GET.ride este suspendat în $region momentan.';
   }
 
   @override
   String get mUnavailableSheetPausedThere =>
-      'GET.ride is paused there right now.';
+      'GET.ride este suspendat acolo momentan.';
 
   @override
   String mUnavailableSheetOutsideIn(String region) {
-    return 'GET.ride doesn\'t run in that part of $region yet.';
+    return 'GET.ride nu funcționează încă în acea parte din $region.';
   }
 
   @override
-  String get mUnavailableSheetNoPickupYet => 'We don\'t pick up there yet.';
+  String get mUnavailableSheetNoPickupYet => 'Nu facem încă preluări acolo.';
 
   @override
-  String get mUnavailableSheetNoGoYet => 'We don\'t go there yet.';
+  String get mUnavailableSheetNoGoYet => 'Nu mergem încă acolo.';
 
   @override
-  String get mUnavailableSheetTryStop => 'Try removing or changing the stop.';
+  String get mUnavailableSheetTryStop =>
+      'Încearcă să elimini sau să schimbi oprirea.';
 
   @override
-  String get mUnavailableSheetTryPickup => 'Try changing your pickup.';
+  String get mUnavailableSheetTryPickup => 'Încearcă să schimbi preluarea.';
 
   @override
   String get mUnavailableSheetTryDestination =>
-      'Try changing your destination.';
+      'Încearcă să schimbi destinația.';
 
   @override
   String mUnavailableSheetMessage(String why, String next) {
@@ -33980,55 +34080,57 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get mUnavailableSheetChangePickup => 'Change pickup';
+  String get mUnavailableSheetChangePickup => 'Schimbă preluarea';
 
   @override
-  String get mUnavailableSheetRemoveStop => 'Remove stop';
+  String get mUnavailableSheetRemoveStop => 'Elimină oprirea';
 
   @override
-  String get mUnavailableSheetChangeDestination => 'Change destination';
+  String get mUnavailableSheetChangeDestination => 'Schimbă destinația';
 
   @override
-  String get mUnavailableSheetClose => 'Close';
+  String get mUnavailableSheetClose => 'Închide';
 
   @override
   String get mUnavailableSheetTitle =>
-      'Unfortunately, GET.ride is currently unavailable';
+      'Din păcate, GET.ride nu este disponibil momentan';
 
   @override
-  String get mTripHistoryViewRateRider => 'Rate rider';
+  String get mTripHistoryViewRateRider => 'Evaluează pasagerul';
 
   @override
-  String get mTripHistoryViewLoadError => 'Couldn\'t load your trips';
+  String get mTripHistoryViewLoadError =>
+      'Cursele tale nu au putut fi încărcate';
 
   @override
-  String get mTripHistoryViewTryAgain => 'Try again';
+  String get mTripHistoryViewTryAgain => 'Încearcă din nou';
 
   @override
-  String get mTripHistoryViewNoTrips => 'No trips yet';
+  String get mTripHistoryViewNoTrips => 'Nicio cursă încă';
 
   @override
   String mTripHistoryViewNoFilteredTrips(String filter) {
-    return 'No $filter trips';
+    return 'Nicio cursă $filter';
   }
 
   @override
   String get mTripHistoryViewDriverEmpty =>
-      'Trips you drive will show up here.';
+      'Cursele pe care le conduci vor apărea aici.';
 
   @override
-  String get mTripHistoryViewRiderEmpty => 'Rides you book will show up here.';
+  String get mTripHistoryViewRiderEmpty =>
+      'Cursele pe care le rezervi vor apărea aici.';
 
   @override
-  String get mTripHistoryViewLoadMore => 'Load more';
+  String get mTripHistoryViewLoadMore => 'Încarcă mai multe';
 
   @override
   String mTripHistoryViewTo(String place) {
-    return 'to $place';
+    return 'spre $place';
   }
 
   @override
-  String get mTripHistoryViewNotCharged => 'Not charged';
+  String get mTripHistoryViewNotCharged => 'Netaxat';
 
   @override
   String mTripHistoryViewPromo(String code, String amount) {
@@ -34036,658 +34138,657 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get mBookForSheetTitle => 'Who\'s riding?';
+  String get mBookForSheetTitle => 'Cine călătorește?';
 
   @override
   String get mBookForSheetIntro =>
-      'The driver will meet and call them. You can follow the ride here.';
+      'Șoferul îl va întâmpina și îl va suna. Poți urmări cursa aici.';
 
   @override
-  String get mBookForSheetFamily => 'Your family';
+  String get mBookForSheetFamily => 'Familia ta';
 
   @override
-  String get mBookForSheetAdult => 'An adult rides with them';
+  String get mBookForSheetAdult => 'Călătorește cu un adult';
 
   @override
   String mBookForSheetTooYoung(String name) {
-    return '$name is too young to ride alone.';
+    return '$name este prea mic pentru a călători singur.';
   }
 
   @override
   String get mBookForSheetPickupCode =>
-      'The driver checks a 4-digit pickup code you get in the app.';
+      'Șoferul verifică un cod de preluare din 4 cifre pe care îl primești în aplicație.';
 
   @override
-  String get mBookForSheetContacts => 'Choose from contacts';
+  String get mBookForSheetContacts => 'Alege din contacte';
 
   @override
-  String get mBookForSheetNoPhone => 'That contact has no phone number.';
+  String get mBookForSheetNoPhone => 'Acel contact nu are număr de telefon.';
 
   @override
   String get mBookForSheetContactsError =>
-      'Couldn\'t open your contacts. Please try again.';
+      'Contactele tale nu au putut fi deschise. Încearcă din nou.';
 
   @override
-  String get mBookForSheetName => 'Passenger\'s name';
+  String get mBookForSheetName => 'Numele pasagerului';
 
   @override
-  String get mBookForSheetPhone => 'Passenger\'s phone';
+  String get mBookForSheetPhone => 'Telefonul pasagerului';
 
   @override
-  String get mBookForSheetDone => 'Done';
+  String get mBookForSheetDone => 'Gata';
 
   @override
   String get mRiderLivenessFlowPending =>
-      'Your live selfie is being reviewed. You can continue once it is approved.';
+      'Selfie-ul tău live este în verificare. Poți continua după ce este aprobat.';
 
   @override
-  String get mRiderLivenessFlowTitle => 'Take a live selfie';
+  String get mRiderLivenessFlowTitle => 'Fă un selfie live';
 
   @override
   String get mRiderLivenessFlowBody =>
-      'Your profile needs a fresh live selfie before you can continue. It takes a few seconds and goes to an approver to verify.';
+      'Profilul tău are nevoie de un selfie live nou înainte să continui. Durează câteva secunde și ajunge la un aprobator pentru verificare.';
 
   @override
-  String get mRiderLivenessFlowNotNow => 'Not now';
+  String get mRiderLivenessFlowNotNow => 'Nu acum';
 
   @override
-  String get mRiderLivenessFlowTake => 'Take selfie';
+  String get mRiderLivenessFlowTake => 'Fă selfie';
 
   @override
   String get mRiderLivenessFlowSendError =>
-      'We couldn\'t send your selfie. Please try again.';
+      'Nu am putut trimite selfie-ul. Încearcă din nou.';
 
   @override
   String get mRiderLivenessFlowThanks =>
-      'Thanks — your selfie is being reviewed. You can continue once it is approved.';
+      'Mulțumim — selfie-ul tău este în verificare. Poți continua după ce este aprobat.';
 
   @override
   String mDriverCardPlate(String plate) {
-    return 'Number plate $plate';
+    return 'Număr de înmatriculare $plate';
   }
 
   @override
-  String get mDriverCardYourDriver => 'Your driver';
+  String get mDriverCardYourDriver => 'Șoferul tău';
 
   @override
   String mDriverCardRated(String rating) {
-    return 'Rated $rating out of 5';
+    return 'Evaluat cu $rating din 5';
   }
 
   @override
   String get mRouteCheckAlerted =>
-      'We told your emergency contacts and GET.ride support.';
+      'Am anunțat contactele tale de urgență și asistența GET.ride.';
 
   @override
-  String get mRouteCheckOk => 'I\'m OK';
+  String get mRouteCheckOk => 'Sunt bine';
 
   @override
   String get mRouteCheckSos => 'SOS';
 
   @override
   String mRouteCheckNoAnswer(String seconds) {
-    return 'No answer in $seconds s: we tell your emergency contacts and support.';
+    return 'Fără răspuns în $seconds s: anunțăm contactele tale de urgență și asistența.';
   }
 
   @override
   String get mVoiceProtectionControllerMicOff =>
-      'Microphone access is off, so this trip is not being recorded.';
+      'Accesul la microfon este dezactivat, așa că această cursă nu este înregistrată.';
 
   @override
   String get mVoiceProtectionControllerStartFailed =>
-      'Trip recording could not start.';
+      'Înregistrarea cursei nu a putut porni.';
 
   @override
-  String get mWebBuildGateUpdated => 'GET.ride has been updated';
+  String get mWebBuildGateUpdated => 'GET.ride a fost actualizat';
 
   @override
   String get mWebBuildGateReloadHint =>
-      'Reload this page to get the latest version.';
+      'Reîncarcă pagina pentru a obține cea mai nouă versiune.';
 
   @override
-  String get mWebBuildGateLater => 'Later';
+  String get mWebBuildGateLater => 'Mai târziu';
 
   @override
-  String get mWebBuildGateReload => 'Reload';
+  String get mWebBuildGateReload => 'Reîncarcă';
 
   @override
-  String get mMapPlacePickerFinding => 'Finding address…';
+  String get mMapPlacePickerFinding => 'Se caută adresa…';
 
   @override
   String get mMapPlacePickerNoFix =>
-      'Can\'t find your location. Turn location on and try again.';
+      'Locația ta nu poate fi găsită. Activează locația și încearcă din nou.';
 
   @override
-  String get mMapPlacePickerBack => 'Back';
+  String get mMapPlacePickerBack => 'Înapoi';
 
   @override
-  String get mMapPlacePickerThisPlace => 'This place';
+  String get mMapPlacePickerThisPlace => 'Acest loc';
 
   @override
-  String get mMapPlacePickerChooseEntrance => 'Choose an entrance';
+  String get mMapPlacePickerChooseEntrance => 'Alege o intrare';
 
   @override
-  String get mMapPlacePickerDone => 'Done';
+  String get mMapPlacePickerDone => 'Gata';
 
   @override
-  String get mMapPlacePickerUseMyLocation => 'Use my location';
+  String get mMapPlacePickerUseMyLocation => 'Folosește locația mea';
 
   @override
-  String get mLiveRideMapRecenter => 'Recenter';
+  String get mLiveRideMapRecenter => 'Recentrează';
 
   @override
-  String get mLiveRideMapFollowCar => 'Follow the car';
+  String get mLiveRideMapFollowCar => 'Urmărește mașina';
 
   @override
-  String get mLiveRideMapPassengerHere => 'Passenger is here';
+  String get mLiveRideMapPassengerHere => 'Pasagerul este aici';
 
   @override
-  String get mLiveRideMapPassenger => 'Passenger';
+  String get mLiveRideMapPassenger => 'Pasager';
 
   @override
-  String get mHirePartsAskMoreTime => 'Ask the rider for more time';
+  String get mHirePartsAskMoreTime => 'Cere pasagerului mai mult timp';
 
   @override
   String mHirePartsLonger(String time) {
-    return 'The hire is $time longer.';
+    return 'Închirierea durează cu $time mai mult.';
   }
 
   @override
   String get mHirePartsAsked =>
-      'Asked. The rider is told and answers in the app.';
+      'Cerere trimisă. Pasagerul este anunțat și răspunde în aplicație.';
 
   @override
   String mHirePartsTimeUsed(String time) {
-    return 'Time used: $time';
+    return 'Timp folosit: $time';
   }
 
   @override
   String mHirePartsEndsAt(String time) {
-    return 'Ends at $time';
+    return 'Se încheie la $time';
   }
 
   @override
-  String get mHirePartsTimeUp => 'The booked time is up.';
+  String get mHirePartsTimeUp => 'Timpul rezervat s-a terminat.';
 
   @override
-  String get mHirePartsNearlyUp => 'Hire time nearly up.';
+  String get mHirePartsNearlyUp => 'Timpul de închiriere aproape s-a terminat.';
 
   @override
-  String get mHirePartsClockStarts =>
-      'The clock starts when you start the trip.';
+  String get mHirePartsClockStarts => 'Cronometrul pornește când începi cursa.';
 
   @override
   String mHirePartsKmIncluded(String km, String rate) {
-    return '$km km included, then $rate / km';
+    return '$km km incluși, apoi $rate / km';
   }
 
   @override
   String mHirePartsWaitingRider(String time) {
-    return 'Waiting for the rider on $time more.';
+    return 'Se așteaptă răspunsul pasagerului pentru încă $time.';
   }
 
   @override
   String mHirePartsRiderAsked(String time) {
-    return 'The rider asked for $time more.';
+    return 'Pasagerul a cerut încă $time.';
   }
 
   @override
-  String get mHirePartsAskExtend => 'Ask to extend';
+  String get mHirePartsAskExtend => 'Cere prelungire';
 
   @override
-  String get mHirePartsEndHire => 'End hire';
+  String get mHirePartsEndHire => 'Încheie închirierea';
 
   @override
-  String get mHirePartsEndTitle => 'End the hire';
+  String get mHirePartsEndTitle => 'Încheierea închirierii';
 
   @override
   String mHirePartsKmAreIncluded(String km) {
-    return '$km km are included. Km past that are added to the price.';
+    return '$km km sunt incluși. Kilometrii în plus se adaugă la preț.';
   }
 
   @override
-  String get mHirePartsKmDriven => 'Km driven on this hire';
+  String get mHirePartsKmDriven => 'Km parcurși în această închiriere';
 
   @override
-  String get mHirePartsMeasured => 'Measured by the app';
+  String get mHirePartsMeasured => 'Măsurat de aplicație';
 
   @override
   String get mHirePartsKm => 'km';
 
   @override
-  String get mHirePartsCancel => 'Cancel';
+  String get mHirePartsCancel => 'Anulează';
 
   @override
-  String get mHirePartsTakeHire => 'Take hourly hire';
+  String get mHirePartsTakeHire => 'Preia închiriere pe oră';
 
   @override
   String get mHirePartsTakeHireHint =>
-      'Riders hire you and your car by the hour, at a fixed price. You stay with them until the time is up.';
+      'Pasagerii te închiriază pe tine și mașina ta pe oră, la preț fix. Rămâi cu ei până expiră timpul.';
 
   @override
-  String get mMultiHirePartsOneDay => '1 day';
+  String get mMultiHirePartsOneDay => '1 zi';
 
   @override
   String mMultiHirePartsDays(String n) {
-    return '$n days';
+    return '$n zile';
   }
 
   @override
   String mMultiHirePartsOneWeekDays(String days) {
-    return '1 week, $days days';
+    return '1 săptămână, $days zile';
   }
 
   @override
   String mMultiHirePartsWeeksDays(String n, String days) {
-    return '$n weeks, $days days';
+    return '$n săptămâni, $days zile';
   }
 
   @override
   String mMultiHirePartsOneMonthDays(String days) {
-    return '1 month, $days days';
+    return '1 lună, $days zile';
   }
 
   @override
   String mMultiHirePartsMonthsDays(String n, String days) {
-    return '$n months, $days days';
+    return '$n luni, $days zile';
   }
 
   @override
   String mMultiHirePartsHoursADay(String hours) {
-    return '$hours a day';
+    return '$hours pe zi';
   }
 
   @override
   String mMultiHirePartsKmADay(String km) {
-    return '$km km a day';
+    return '$km km pe zi';
   }
 
   @override
-  String get mMultiHirePartsOvernight => 'overnight';
+  String get mMultiHirePartsOvernight => 'cu înnoptare';
 
   @override
   String mMultiHirePartsKmAWeek(String km) {
-    return '$km km a week';
+    return '$km km pe săptămână';
   }
 
   @override
   String mMultiHirePartsKmAMonth(String km) {
-    return '$km km a month';
+    return '$km km pe lună';
   }
 
   @override
   String mMultiHirePartsMoreDays(String n, String date) {
-    return 'and $n more days, to $date';
+    return 'și încă $n zile, până la $date';
   }
 
   @override
   String mMultiHirePartsFrom(String place) {
-    return 'From $place';
+    return 'De la $place';
   }
 
   @override
-  String get mMultiHirePartsFromPickup => 'From pickup';
+  String get mMultiHirePartsFromPickup => 'De la preluare';
 
   @override
   String mMultiHirePartsTo(String place) {
-    return 'To $place';
+    return 'Spre $place';
   }
 
   @override
   String mMultiHirePartsTaken(String date) {
-    return 'Every day is yours, from $date. The passenger is told.';
+    return 'Fiecare zi este a ta, de pe $date. Pasagerul este anunțat.';
   }
 
   @override
-  String get mMultiHirePartsTakeEveryDay => 'Take every day';
+  String get mMultiHirePartsTakeEveryDay => 'Preia toate zilele';
 
   @override
   String mCourierPartsParcel(String size) {
-    return 'Parcel $size';
+    return 'Colet $size';
   }
 
   @override
-  String get mCourierPartsEnterCode => 'Enter the confirmation code';
+  String get mCourierPartsEnterCode => 'Introdu codul de confirmare';
 
   @override
   String get mCourierPartsAskRecipient =>
-      'Ask the recipient for the 4-digit code. Hand over the parcel once it is right.';
+      'Cere destinatarului codul din 4 cifre. Predă coletul după ce codul e corect.';
 
   @override
-  String get mCourierPartsCancel => 'Cancel';
+  String get mCourierPartsCancel => 'Anulează';
 
   @override
-  String get mCourierPartsConfirm => 'Confirm';
+  String get mCourierPartsConfirm => 'Confirmă';
 
   @override
-  String get mFreightPartsClosedBody => 'closed body';
+  String get mFreightPartsClosedBody => 'caroserie închisă';
 
   @override
   String mFreightPartsDeclaredValue(String amount) {
-    return 'Declared value $amount';
+    return 'Valoare declarată $amount';
   }
 
   @override
-  String get mFreightPartsPhotoLocked => 'The photo shows once you accept.';
+  String get mFreightPartsPhotoLocked => 'Fotografia apare după ce accepți.';
 
   @override
-  String get mFreightPartsPhotoTap => 'Tap the photo to see it larger.';
+  String get mFreightPartsPhotoTap => 'Atinge fotografia pentru a o mări.';
 
   @override
   String mFreightPartsWaiting(String time) {
-    return 'Waiting $time';
+    return 'Așteptare $time';
   }
 
   @override
   String mFreightPartsSoFar(String rule, String fee) {
-    return '$rule · $fee so far';
+    return '$rule · $fee până acum';
   }
 
   @override
   String get mFreightPartsCameraError =>
-      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+      'Camera nu a putut fi deschisă. Verifică în Setări dacă GET.ride o poate folosi.';
 
   @override
-  String get mFreightPartsPhotoAdded => 'Photo added.';
+  String get mFreightPartsPhotoAdded => 'Fotografie adăugată.';
 
   @override
-  String get mFreightPartsAskCancelTitle => 'Ask the sender to cancel?';
+  String get mFreightPartsAskCancelTitle => 'Îi ceri expeditorului să anuleze?';
 
   @override
   String mFreightPartsAskCancelParcel(String minutes) {
-    return 'The parcel is on board, so the sender decides. If they don\'t answer in $minutes min, the request is cancelled.';
+    return 'Coletul este la bord, deci decide expeditorul. Dacă nu răspunde în $minutes min, cererea se anulează.';
   }
 
   @override
   String mFreightPartsAskCancelGoods(String minutes) {
-    return 'The goods are on board, so the sender decides. If they don\'t answer in $minutes min, the request is cancelled.';
+    return 'Marfa este la bord, deci decide expeditorul. Dacă nu răspunde în $minutes min, cererea se anulează.';
   }
 
   @override
-  String get mFreightPartsKeepTrip => 'Keep the trip';
+  String get mFreightPartsKeepTrip => 'Păstrează cursa';
 
   @override
-  String get mFreightPartsAskToCancel => 'Ask to cancel';
+  String get mFreightPartsAskToCancel => 'Cere anularea';
 
   @override
-  String get mFreightPartsSenderAsked => 'The sender has been asked.';
+  String get mFreightPartsSenderAsked => 'Expeditorul a fost întrebat.';
 
   @override
   String mFreightPartsAgain(String label) {
-    return '$label (again)';
+    return '$label (din nou)';
   }
 
   @override
   String mFreightPartsWaitingFee(String minutes, String fee) {
-    return 'Waiting $minutes min: + $fee on the fare';
+    return 'Așteptare $minutes min: + $fee la tarif';
   }
 
   @override
-  String get mFreightPartsPickupPhoto => 'Take the pickup photo';
+  String get mFreightPartsPickupPhoto => 'Fă fotografia la preluare';
 
   @override
-  String get mFreightPartsDropoffPhoto => 'Take the drop-off photo';
+  String get mFreightPartsDropoffPhoto => 'Fă fotografia la predare';
 
   @override
   String get mFreightPartsCancelAsked =>
-      'Waiting for the sender to answer your cancel request.';
+      'Se așteaptă răspunsul expeditorului la cererea ta de anulare.';
 
   @override
-  String get mFreightPartsAskSenderCancel => 'Ask the sender to cancel';
+  String get mFreightPartsAskSenderCancel => 'Cere expeditorului să anuleze';
 
   @override
   String mCityExtrasPartsTippedAll(String name, String amount) {
-    return '$name tipped $amount (all yours).';
+    return '$name a dat un bacșiș de $amount (tot al tău).';
   }
 
   @override
   String mCityExtrasPartsTippedNet(String name, String amount, String net) {
-    return '$name tipped $amount ($net after commission).';
+    return '$name a dat un bacșiș de $amount ($net după comision).';
   }
 
   @override
   String mCityExtrasPartsRiderTippedAll(String amount) {
-    return 'Your rider tipped $amount (all yours).';
+    return 'Pasagerul tău a dat un bacșiș de $amount (tot al tău).';
   }
 
   @override
   String mCityExtrasPartsRiderTippedNet(String amount, String net) {
-    return 'Your rider tipped $amount ($net after commission).';
+    return 'Pasagerul tău a dat un bacșiș de $amount ($net după comision).';
   }
 
   @override
   String get mCityExtrasPartsCashTip =>
-      'Got a cash tip (for your earnings only)';
+      'Am primit bacșiș în numerar (doar pentru câștigurile tale)';
 
   @override
-  String get mCityExtrasPartsHowMuch => 'How much (optional)';
+  String get mCityExtrasPartsHowMuch => 'Cât (opțional)';
 
   @override
-  String get mCityExtrasPartsOnlyYou => 'Only you see this';
+  String get mCityExtrasPartsOnlyYou => 'Doar tu vezi asta';
 
   @override
-  String get mCityExtrasPartsSave => 'Save';
+  String get mCityExtrasPartsSave => 'Salvează';
 
   @override
-  String get wPdfActionsShare => 'Share';
+  String get wPdfActionsShare => 'Partajează';
 
   @override
   String get wPdfActionsShareSubtitle =>
-      'Send it by WhatsApp, email or another app';
+      'Trimite-l prin WhatsApp, e-mail sau altă aplicație';
 
   @override
-  String get wPdfActionsDownload => 'Download';
+  String get wPdfActionsDownload => 'Descarcă';
 
   @override
-  String get wPdfActionsDownloadSubtitle => 'Save it to this device';
+  String get wPdfActionsDownloadSubtitle => 'Salvează-l pe acest dispozitiv';
 
   @override
   String wPdfActionsSaved(String filename) {
-    return 'Saved $filename';
+    return '$filename salvat';
   }
 
   @override
-  String get wChatPhotoTakePhoto => 'Take a photo';
+  String get wChatPhotoTakePhoto => 'Fă o fotografie';
 
   @override
-  String get wChatPhotoChooseFromGallery => 'Choose from gallery';
+  String get wChatPhotoChooseFromGallery => 'Alege din galerie';
 
   @override
-  String get wChatPhotoAddCaption => 'Add a caption';
+  String get wChatPhotoAddCaption => 'Adaugă o descriere';
 
   @override
-  String get wChatPhotoSendPhoto => 'Send photo';
+  String get wChatPhotoSendPhoto => 'Trimite fotografia';
 
   @override
-  String get wChatPhotoTitle => 'Photo';
+  String get wChatPhotoTitle => 'Fotografie';
 
   @override
-  String get wTollBoothsTitle => 'Toll Booths on Route';
+  String get wTollBoothsTitle => 'Puncte de taxare pe traseu';
 
   @override
-  String get wTollBoothsBadge => 'TOLL';
+  String get wTollBoothsBadge => 'TAXĂ';
 
   @override
   String wTollBoothsPlaza(String number) {
-    return 'Toll Plaza $number';
+    return 'Punct de taxare $number';
   }
 
   @override
   String wTollBoothsEst(String amount) {
-    return 'Est. $amount';
+    return 'Aprox. $amount';
   }
 
   @override
-  String get wTollBoothsTotal => 'Total Estimated Toll';
+  String get wTollBoothsTotal => 'Total estimat taxe de drum';
 
   @override
-  String get wPermissionsNoticeTitle => 'What GET.ride asks your phone for';
+  String get wPermissionsNoticeTitle => 'Ce îi cere GET.ride telefonului tău';
 
   @override
   String get wPermissionsNoticeIntro =>
-      'Your phone asks you about each of these when the app first needs it. You can change them any time in your phone\'s Settings. Tap one to read what it is for, who sees it and when it runs.';
+      'Telefonul te întreabă despre fiecare dintre acestea când aplicația are nevoie prima dată. Le poți schimba oricând din Setările telefonului. Atinge una pentru a citi la ce folosește, cine o vede și când rulează.';
 
   @override
-  String get wPermissionsNoticeDriverMode => 'Driver mode';
+  String get wPermissionsNoticeDriverMode => 'Mod șofer';
 
   @override
-  String get wPermissionsNoticeNewsOffers => 'Send me news and offers';
+  String get wPermissionsNoticeNewsOffers => 'Trimite-mi noutăți și oferte';
 
   @override
   String get wPermissionsNoticeNewsOffersSubtitle =>
-      'Occasional announcements and promotions, by notification and by SMS. Change it any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS.';
+      'Anunțuri și promoții ocazionale, prin notificare și prin SMS. Schimbă oricând din Setări > Notificări > Noutăți și oferte sau răspunde STOP la un SMS promoțional.';
 
   @override
   String get wPermissionsNoticeOk => 'OK';
 
   @override
-  String get wLiveSelfieGateTitle => 'Take a live selfie first';
+  String get wLiveSelfieGateTitle => 'Fă mai întâi un selfie live';
 
   @override
   String get wLiveSelfieGateBody =>
-      'This document has your photo on it, so we match it with a live selfie. Hold the phone at eye level; the photo is taken after two moves, when you look straight at the camera.';
+      'Acest document are fotografia ta, așa că o comparăm cu un selfie live. Ține telefonul la nivelul ochilor; fotografia se face după două mișcări, când privești drept spre cameră.';
 
   @override
-  String get wLiveSelfieGateCancel => 'Cancel';
+  String get wLiveSelfieGateCancel => 'Anulează';
 
   @override
-  String get wLiveSelfieGateTake => 'Take selfie';
+  String get wLiveSelfieGateTake => 'Fă selfie';
 
   @override
-  String get wMapRecenterMyLocation => 'My location';
+  String get wMapRecenterMyLocation => 'Locația mea';
 
   @override
-  String get wMapRecenterPointNorth => 'Point north';
+  String get wMapRecenterPointNorth => 'Orientează spre nord';
 
   @override
-  String get wMapRecenterShowWholeRoute => 'Show whole route';
+  String get wMapRecenterShowWholeRoute => 'Arată tot traseul';
 
   @override
-  String get wMapTrafficHide => 'Hide traffic';
+  String get wMapTrafficHide => 'Ascunde traficul';
 
   @override
-  String get wMapTrafficShow => 'Show traffic';
+  String get wMapTrafficShow => 'Arată traficul';
 
   @override
-  String get wMapCreditOpen => 'Map credits';
+  String get wMapCreditOpen => 'Credite hartă';
 
   @override
-  String get wMapCreditClose => 'Close map credits';
+  String get wMapCreditClose => 'Închide creditele hărții';
 
   @override
-  String get wIdAutoCheckPanelChecking => 'Checking your ID';
+  String get wIdAutoCheckPanelChecking => 'Se verifică actul tău';
 
   @override
   String get wIdAutoCheckPanelFilledFromId =>
-      'Your name, birth date, gender and address were filled in from your ID.';
+      'Numele, data nașterii, genul și adresa au fost completate din actul tău.';
 
   @override
-  String get wIdAutoCheckPanelPassed => 'Passed';
+  String get wIdAutoCheckPanelPassed => 'Reușit';
 
   @override
-  String get wIdAutoCheckPanelNotPassed => 'Not passed';
+  String get wIdAutoCheckPanelNotPassed => 'Nereușit';
 
   @override
   String wDialCountryPickerSemantics(String dialCode, String country) {
-    return 'Country code $dialCode, $country';
+    return 'Prefix $dialCode, $country';
   }
 
   @override
-  String get wDialCountryPickerSearch => 'Search country or code';
+  String get wDialCountryPickerSearch => 'Caută țara sau prefixul';
 
   @override
-  String get wDialCountryPickerNoneFound => 'No country found';
+  String get wDialCountryPickerNoneFound => 'Nicio țară găsită';
 
   @override
-  String get wCancelRequestPromptTitle => 'Cancel this ride?';
+  String get wCancelRequestPromptTitle => 'Anulezi această cursă?';
 
   @override
-  String get wCancelRequestPromptDecline => 'Decline';
+  String get wCancelRequestPromptDecline => 'Refuză';
 
   @override
-  String get wCancelRequestPromptApprove => 'Approve';
+  String get wCancelRequestPromptApprove => 'Aprobă';
 
   @override
-  String get wAppNoticeClose => 'Close';
+  String get wAppNoticeClose => 'Închide';
 
   @override
   String get wAppNoticeOk => 'OK';
 
   @override
-  String get wAppNoticeClosesByItself => 'Closes by itself';
+  String get wAppNoticeClosesByItself => 'Se închide singur';
 
   @override
-  String get wAppIconChangedTitle => 'App icon updated';
+  String get wAppIconChangedTitle => 'Pictograma aplicației a fost actualizată';
 
   @override
   String get wAppIconChangedBody =>
-      'The app icon has been refreshed by the team. Enjoy the new look!';
+      'Echipa a reîmprospătat pictograma aplicației. Bucură-te de noul aspect!';
 
   @override
-  String get wAppIconChangedContinue => 'Continue';
+  String get wAppIconChangedContinue => 'Continuă';
 
   @override
-  String get wPermitViewsViewPermit => 'View permit';
+  String get wPermitViewsViewPermit => 'Vezi permisul';
 
   @override
-  String get wPermitViewsClose => 'Close';
+  String get wPermitViewsClose => 'Închide';
 
   @override
   String wPlateChipSemantics(String plate) {
-    return 'Number plate $plate';
+    return 'Număr de înmatriculare $plate';
   }
 
   @override
   String wPlateChipRatedStars(String rating) {
-    return 'Rated $rating stars';
+    return 'Evaluat cu $rating stele';
   }
 
   @override
-  String get wNotificationsOffBannerTitle => 'Notifications are off';
+  String get wNotificationsOffBannerTitle => 'Notificările sunt dezactivate';
 
   @override
   String get wNotificationsOffBannerText =>
-      'Notifications are off. You won\'t hear calls or new rides while GET.ride is closed.';
+      'Notificările sunt dezactivate. Nu vei auzi apeluri sau curse noi cât timp GET.ride este închis.';
 
   @override
-  String get wNotificationsOffBannerOpenSettings => 'Open Settings';
+  String get wNotificationsOffBannerOpenSettings => 'Deschide Setările';
 
   @override
-  String get wSideMenuHostCloseMenu => 'Close menu';
+  String get wSideMenuHostCloseMenu => 'Închide meniul';
 
   @override
-  String get wSideMenuHostMenu => 'Menu';
+  String get wSideMenuHostMenu => 'Meniu';
 
   @override
-  String get wSideMenuTilesComingSoonTitle => 'Coming Soon';
+  String get wSideMenuTilesComingSoonTitle => 'În curând';
 
   @override
   String get wSideMenuTilesComingSoonBody =>
-      'This feature isn\'t available yet.';
+      'Această funcție nu este încă disponibilă.';
 
   @override
   String get wSideMenuTilesOk => 'OK';
 
   @override
-  String get wSideMenuTilesNeedsVehicle => 'Needs an active vehicle';
+  String get wSideMenuTilesNeedsVehicle => 'Necesită un vehicul activ';
 
   @override
-  String get wSideMenuTilesSoon => 'Soon';
+  String get wSideMenuTilesSoon => 'În curând';
 
   @override
-  String get wSideMenuTilesNew => 'NEW';
+  String get wSideMenuTilesNew => 'NOU';
 
   @override
-  String get wSideMenuTeksiEv => 'Book TEKSI EV';
+  String get wSideMenuTeksiEv => 'Rezervă TEKSI EV';
 
   @override
-  String get wSideMenuCity => 'City';
+  String get wSideMenuCity => 'Oraș';
 
   @override
-  String get wSideMenuRequestHistory => 'Request history';
+  String get wSideMenuRequestHistory => 'Istoricul cererilor';
 
   @override
-  String get wSideMenuScheduledRides => 'Ride Later';
+  String get wSideMenuScheduledRides => 'Cursă mai târziu';
 
   @override
   String get wSideMenuMyRide => 'My Ride';
@@ -34699,43 +34800,43 @@ class AppLocalizationsRo extends AppLocalizations {
   String get wSideMenuFamily => 'Family';
 
   @override
-  String get wSideMenuFreight => 'Freight';
+  String get wSideMenuFreight => 'Transport marfă';
 
   @override
-  String get wSideMenuCourier => 'Courier';
+  String get wSideMenuCourier => 'Curier';
 
   @override
-  String get wSideMenuBuySell => 'Buy & Sell';
+  String get wSideMenuBuySell => 'Cumpără și vinde';
 
   @override
-  String get wSideMenuGrocery => 'Groceries';
+  String get wSideMenuGrocery => 'Cumpărături alimentare';
 
   @override
   String get wSideMenuCityToCity => 'City to City';
 
   @override
-  String get wSideMenuFood => 'Food';
+  String get wSideMenuFood => 'Mâncare';
 
   @override
-  String get wSideMenuPharmacy => 'Pharmacy';
+  String get wSideMenuPharmacy => 'Farmacie';
 
   @override
-  String get wSideMenuShopping => 'Shopping';
+  String get wSideMenuShopping => 'Cumpărături';
 
   @override
   String get wSideMenuMall => 'Mall';
 
   @override
-  String get wSideMenuFinance => 'Finance';
+  String get wSideMenuFinance => 'Finanțe';
 
   @override
-  String get wSideMenuBillsPrepaid => 'Bills & Prepaid';
+  String get wSideMenuBillsPrepaid => 'Facturi și reîncărcări';
 
   @override
-  String get wSideMenuDineOut => 'Dine Out';
+  String get wSideMenuDineOut => 'Restaurante';
 
   @override
-  String get wSideMenuMart => 'Mart';
+  String get wSideMenuMart => 'Magazin';
 
   @override
   String get wSideMenuExpress => 'Express';
@@ -34744,302 +34845,306 @@ class AppLocalizationsRo extends AppLocalizations {
   String get wSideMenuHotel => 'Hotel';
 
   @override
-  String get wSideMenuGift => 'Gift';
+  String get wSideMenuGift => 'Cadouri';
 
   @override
-  String get wSideMenuLoan => 'Loan';
+  String get wSideMenuLoan => 'Împrumut';
 
   @override
-  String get wSideMenuPayLater => 'Pay Later';
+  String get wSideMenuPayLater => 'Plătește mai târziu';
 
   @override
-  String get wSideMenuInsurance => 'Insurance';
+  String get wSideMenuInsurance => 'Asigurări';
 
   @override
-  String get wSideMenuWallet => 'Wallet';
+  String get wSideMenuWallet => 'Portofel';
 
   @override
-  String get wSideMenuApprover => 'Approvals';
+  String get wSideMenuApprover => 'Aprobări';
 
   @override
-  String get wSideMenuMyTeam => 'My Team';
+  String get wSideMenuMyTeam => 'Echipa mea';
 
   @override
-  String get wSideMenuTeamLocation => 'Team Location';
+  String get wSideMenuTeamLocation => 'Locația echipei';
 
   @override
-  String get wSideMenuNotifications => 'Notifications';
+  String get wSideMenuNotifications => 'Notificări';
 
   @override
-  String get wSideMenuSafety => 'Safety';
+  String get wSideMenuSafety => 'Siguranță';
 
   @override
-  String get wSideMenuSettings => 'Settings';
+  String get wSideMenuSettings => 'Setări';
 
   @override
-  String get wSideMenuUserGuide => 'User Guide';
+  String get wSideMenuUserGuide => 'Ghid de utilizare';
 
   @override
-  String get wSideMenuHelpAssistant => 'Help assistant';
+  String get wSideMenuHelpAssistant => 'Asistent de ajutor';
 
   @override
-  String get wSideMenuSupport => 'Support';
+  String get wSideMenuSupport => 'Asistență';
 
   @override
-  String get wSideMenuEmergencyContacts => 'Emergency contacts';
+  String get wSideMenuEmergencyContacts => 'Contacte de urgență';
 
   @override
-  String get wSideMenuInviteFriends => 'Invite friends';
+  String get wSideMenuInviteFriends => 'Invită prieteni';
 
   @override
-  String get wSideMenuLogout => 'Logout';
+  String get wSideMenuLogout => 'Deconectare';
 
   @override
-  String get wSideMenuDashboard => 'Dashboard';
+  String get wSideMenuDashboard => 'Panou';
 
   @override
   String get wSideMenuMygig => 'myGiG';
 
   @override
-  String get wSideMenuMygigScheduled => 'Scheduled myGiG';
+  String get wSideMenuMygigScheduled => 'myGiG programate';
 
   @override
-  String get wSideMenuMygigHotspots => 'myGiG hotspots';
+  String get wSideMenuMygigHotspots => 'Zone aglomerate myGiG';
 
   @override
-  String get wSideMenuMyRideCode => 'My Ride code';
+  String get wSideMenuMyRideCode => 'Cod My Ride';
 
   @override
-  String get wSideMenuEarnings => 'Earnings';
+  String get wSideMenuEarnings => 'Câștiguri';
 
   @override
-  String get wSideMenuTelematics => 'Telematics';
+  String get wSideMenuTelematics => 'Telematică';
 
   @override
-  String get wSideMenuTripHistory => 'Trip history';
+  String get wSideMenuTripHistory => 'Istoricul curselor';
 
   @override
-  String get wSideMenuScheduledRidesPartner => 'Scheduled rides';
+  String get wSideMenuScheduledRidesPartner => 'Curse programate';
 
   @override
-  String get wSideMenuVehicle => 'Vehicle';
+  String get wSideMenuVehicle => 'Vehicul';
 
   @override
-  String get wSideMenuServices => 'Services';
+  String get wSideMenuServices => 'Servicii';
 
   @override
-  String get wSideMenuMyPermit => 'My permit';
+  String get wSideMenuMyPermit => 'Permisul meu';
 
   @override
-  String get wSideMenuStandGroups => 'Stand groups';
+  String get wSideMenuStandGroups => 'Grupuri de stații';
 
   @override
-  String get wSideMenuVehicleInformation => 'Vehicle information';
+  String get wSideMenuVehicleInformation => 'Informații vehicul';
 
   @override
-  String get wSideMenuDocuments => 'Documents';
+  String get wSideMenuDocuments => 'Documente';
 
   @override
-  String get wSideMenuSignOut => 'Sign out';
+  String get wSideMenuSignOut => 'Deconectează-te';
 
   @override
-  String get wSideMenuRide => 'Ride';
+  String get wSideMenuRide => 'Cursă';
 
   @override
-  String get wSideMenuTrips => 'Trips';
+  String get wSideMenuTrips => 'Curse';
 
   @override
-  String get wSideMenuDrive => 'Drive';
+  String get wSideMenuDrive => 'Condu';
 
   @override
-  String get wSideMenuAccount => 'Account';
+  String get wSideMenuAccount => 'Cont';
 
   @override
-  String get wSideMenuPartnerModeButton => 'Partner Mode';
+  String get wSideMenuPartnerModeButton => 'Mod partener';
 
   @override
-  String get wSideMenuPassengerModeButton => 'Passenger Mode';
+  String get wSideMenuPassengerModeButton => 'Mod pasager';
 
   @override
-  String get kGateSnapOther => 'Other';
+  String get kGateSnapOther => 'Altele';
 
   @override
-  String get kRideCallYourDriver => 'Your driver';
+  String get kRideCallYourDriver => 'Șoferul tău';
 
   @override
-  String get kRideCallYourPassenger => 'Your passenger';
+  String get kRideCallYourPassenger => 'Pasagerul tău';
 
   @override
   String kRideCallRideTo(String place) {
-    return 'Ride to $place';
+    return 'Cursă spre $place';
   }
 
   @override
-  String get kRideCallAlreadyOnCall => 'There is already a call on this ride.';
+  String get kRideCallAlreadyOnCall =>
+      'Există deja un apel pentru această cursă.';
 
   @override
   String get kRideCallOnlyDuringRide =>
-      'Calls are only available during the ride.';
+      'Apelurile sunt disponibile doar în timpul cursei.';
 
   @override
   String get kRideCallCouldNotPlace =>
-      'Couldn\'t place the call. Check your connection and try again.';
+      'Apelul nu a putut fi efectuat. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
-  String get kRiderRatingTripOne => '1 trip';
+  String get kRiderRatingTripOne => '1 cursă';
 
   @override
   String kRiderRatingTripsMany(String count) {
-    return '$count trips';
+    return '$count curse';
   }
 
   @override
-  String get kRiderRatingNoRatings => 'No ratings yet';
+  String get kRiderRatingNoRatings => 'Încă nicio evaluare';
 
   @override
   String kRiderRatingFromOne(String rating) {
-    return '$rating from 1 rating';
+    return '$rating din 1 evaluare';
   }
 
   @override
   String kRiderRatingFromMany(String rating, String count) {
-    return '$rating from $count ratings';
+    return '$rating din $count evaluări';
   }
 
   @override
-  String get kRiderRatingTooLate => 'It\'s too late to rate this trip.';
+  String get kRiderRatingTooLate =>
+      'E prea târziu pentru a evalua această cursă.';
 
   @override
   String get kRiderRatingNotFinished =>
-      'You can rate a rider once the trip is finished.';
+      'Poți evalua pasagerul după ce cursa se încheie.';
 
   @override
   String get kRiderRatingSendFailed =>
-      'Couldn\'t send the rating. Check your connection and try again.';
+      'Evaluarea nu a putut fi trimisă. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
-  String get kSearchStageSearchingTitle => 'Searching for drivers';
+  String get kSearchStageSearchingTitle => 'Căutăm șoferi';
 
   @override
-  String get kSearchStageSearchingSubtitle => 'All drivers verified';
+  String get kSearchStageSearchingSubtitle => 'Toți șoferii sunt verificați';
 
   @override
-  String get kSearchStageOfferingTitle => 'Offering your fare';
+  String get kSearchStageOfferingTitle => 'Îți oferim tariful';
 
   @override
   String get kSearchStageOfferingSubtitle =>
-      'Drivers nearby can see your price';
+      'Șoferii din apropiere îți văd prețul';
 
   @override
-  String get kSearchStageWaitingTitle => 'Waiting for responses';
+  String get kSearchStageWaitingTitle => 'Așteptăm răspunsuri';
 
   @override
-  String get kSearchStageWaitingSubtitle => 'You choose your driver';
+  String get kSearchStageWaitingSubtitle => 'Tu îți alegi șoferul';
 
   @override
-  String get kSearchStageFurtherTitle => 'Searching further';
+  String get kSearchStageFurtherTitle => 'Căutăm mai departe';
 
   @override
-  String get kSearchStageFurtherSubtitle => 'Expanding search area';
+  String get kSearchStageFurtherSubtitle => 'Extindem zona de căutare';
 
   @override
-  String get kSearchStageSendingTitle => 'Sending your request';
+  String get kSearchStageSendingTitle => 'Îți trimitem cererea';
 
   @override
-  String get kSearchStageSendingSubtitle => 'Drivers nearby can see your ride';
+  String get kSearchStageSendingSubtitle =>
+      'Șoferii din apropiere îți văd cursa';
 
   @override
   String get kTripStartWrongCode =>
-      'That code is not correct. Ask the passenger to check it in their app.';
+      'Codul nu este corect. Roagă pasagerul să-l verifice în aplicația lui.';
 
   @override
   String kTripStartTooManyTries(String minutes) {
-    return 'Too many wrong codes. Try again in $minutes min, or ask the passenger to contact support.';
+    return 'Prea multe coduri greșite. Încearcă din nou peste $minutes min sau roagă pasagerul să contacteze asistența.';
   }
 
   @override
-  String get kPartnerDocCheckNotUploaded => 'not uploaded';
+  String get kPartnerDocCheckNotUploaded => 'neîncărcat';
 
   @override
-  String get kPartnerDocCheckRejected => 'rejected';
+  String get kPartnerDocCheckRejected => 'respins';
 
   @override
-  String get kPartnerDocCheckExpired => 'expired';
+  String get kPartnerDocCheckExpired => 'expirat';
 
   @override
   String kPartnerDocCheckMore(String count) {
-    return '• +$count more';
+    return '• încă $count';
   }
 
   @override
   String kReferralMessage(String code, String link) {
-    return 'Join me on GET.ride!\n\nSign up with my referral code $code and we both earn bonus GET.coin to spend on rides.\n\n$link';
+    return 'Vino și tu pe GET.ride!\n\nÎnscrie-te cu codul meu de recomandare $code și primim amândoi GET.coin bonus pentru curse.\n\n$link';
   }
 
   @override
-  String get kReferralInvitedToRide => 'You\'re invited to ride';
+  String get kReferralInvitedToRide => 'Ești invitat să călătorești';
 
   @override
   String kReferralNameInviting(String name) {
-    return '$name is inviting you to ride';
+    return '$name te invită să călătorești';
   }
 
   @override
   String kReferralAppliedBonus(String coins) {
-    return 'Referral applied. Welcome bonus: $coins added to your GET.coin.';
+    return 'Recomandare aplicată. Bonus de bun venit: $coins adăugați la GET.coin.';
   }
 
   @override
-  String get kReferralApplied => 'Referral applied.';
+  String get kReferralApplied => 'Recomandare aplicată.';
 
   @override
-  String get kReferralNotFound => 'That referral code wasn\'t found.';
+  String get kReferralNotFound => 'Codul de recomandare nu a fost găsit.';
 
   @override
-  String get kReferralOwnCode => 'You can\'t use your own referral code.';
+  String get kReferralOwnCode => 'Nu poți folosi propriul cod de recomandare.';
 
   @override
   String get kReferralAlreadyApplied =>
-      'A referral code was already applied to this account.';
+      'Un cod de recomandare a fost deja aplicat acestui cont.';
 
   @override
-  String get kReferralOff => 'Referral rewards are switched off right now.';
+  String get kReferralOff =>
+      'Recompensele pentru recomandări sunt dezactivate momentan.';
 
   @override
   String get kReferralNewOnly =>
-      'Referral codes can only be used when an account is new.';
+      'Codurile de recomandare pot fi folosite doar pe un cont nou.';
 
   @override
   String get kReferralSignInAgain =>
-      'Sign in again to apply the referral code.';
+      'Conectează-te din nou pentru a aplica codul de recomandare.';
 
   @override
   String get kReferralCouldNotApply =>
-      'The referral code couldn\'t be applied.';
+      'Codul de recomandare nu a putut fi aplicat.';
 
   @override
   String kReferralBonusBoth(String friendCoins, String yourCoins) {
-    return 'Invite a friend: they get $friendCoins and you get $yourCoins when they sign up with your code.';
+    return 'Invită un prieten: el primește $friendCoins, iar tu primești $yourCoins când se înscrie cu codul tău.';
   }
 
   @override
   String kReferralBonusFriend(String coins) {
-    return 'Invite a friend: they get $coins when they sign up with your code.';
+    return 'Invită un prieten: primește $coins când se înscrie cu codul tău.';
   }
 
   @override
   String kReferralBonusYou(String coins) {
-    return 'Invite a friend: you get $coins when they sign up with your code.';
+    return 'Invită un prieten: tu primești $coins când se înscrie cu codul tău.';
   }
 
   @override
   String kReferralSignupHint(String coins) {
-    return 'Invited by a friend? You get $coins.';
+    return 'Te-a invitat un prieten? Primești $coins.';
   }
 
   @override
   String kHourlyHireHours(String hours) {
-    return '$hours hr';
+    return '$hours h';
   }
 
   @override
@@ -35049,228 +35154,233 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kHourlyHireHoursMinutes(String hours, String minutes) {
-    return '$hours hr $minutes min';
+    return '$hours h $minutes min';
   }
 
   @override
   String kHourlyHireTitle(String hours) {
-    return 'Hourly hire · $hours';
+    return 'Închiriere pe oră · $hours';
   }
 
   @override
   String kHourlyHireRateLine(String rate, String km) {
-    return '$rate / hr · $km km included';
+    return '$rate / h · $km km incluși';
   }
 
   @override
   String kHourlyHireTermsLine(String overtime, String extraKm) {
-    return 'Overtime $overtime / hr, extra km $extraKm / km, fuel included';
+    return 'Ore suplimentare $overtime / h, km suplimentar $extraKm / km, combustibil inclus';
   }
 
   @override
-  String get kHourlyHireHire => 'Hire';
+  String get kHourlyHireHire => 'Închiriere';
 
   @override
   String kHourlyHireDayHeading(String title, String day, String days) {
-    return '$title · day $day of $days';
+    return '$title · ziua $day din $days';
   }
 
   @override
   String kHourlyHireUsedOf(String used, String total) {
-    return '$used of $total';
+    return '$used din $total';
   }
 
   @override
   String kHourlyHireLine(String hours) {
-    return 'Hourly hire $hours';
+    return 'Închiriere pe oră $hours';
   }
 
   @override
   String kHourlyHireSpan(String title, String start, String end) {
-    return '$title, $start to $end';
+    return '$title, de la $start la $end';
   }
 
   @override
   String get kHourlyHireErrOff =>
-      'Hiring a driver by the hour is not available.';
+      'Închirierea unui șofer pe oră nu este disponibilă.';
 
   @override
   String get kHourlyHireErrServiceOff =>
-      'This vehicle can\'t be hired by the hour here. Choose another.';
+      'Acest vehicul nu poate fi închiriat pe oră aici. Alege altul.';
 
   @override
   String get kHourlyHireErrNoRate =>
-      'This vehicle has no hourly price here yet. Choose another.';
+      'Acest vehicul nu are încă un preț pe oră aici. Alege altul.';
 
   @override
   String get kHourlyHireErrHours =>
-      'Choose a number of hours within the range shown.';
+      'Alege un număr de ore din intervalul afișat.';
 
   @override
   String get kHourlyHireErrCash =>
-      'Hourly hire is paid in the app. Choose GET.wallet.';
+      'Închirierea pe oră se plătește în aplicație. Alege GET.wallet.';
 
   @override
   String get kHourlyHireErrNowOff =>
-      'Hourly hire can only be booked for later.';
+      'Închirierea pe oră poate fi rezervată doar pentru mai târziu.';
 
   @override
   String get kHourlyHireErrLaterOff =>
-      'Hourly hire can\'t be booked for later.';
+      'Închirierea pe oră nu poate fi rezervată pentru mai târziu.';
 
   @override
   String get kHourlyHireErrBusiness =>
-      'This hire can\'t be charged to a business account.';
+      'Această închiriere nu poate fi taxată într-un cont business.';
 
   @override
   String get kHourlyHireErrBalance =>
-      'Top up your GET.wallet: the hire price is held until the hire ends.';
+      'Reîncarcă GET.wallet: prețul închirierii este blocat până la finalul închirierii.';
 
   @override
   String get kHourlyHireErrExtendPending =>
-      'An extension is already waiting for an answer.';
+      'O prelungire așteaptă deja un răspuns.';
 
   @override
-  String get kHourlyHireErrExtendGone => 'This extension was already answered.';
+  String get kHourlyHireErrExtendGone =>
+      'Această prelungire a primit deja un răspuns.';
 
   @override
-  String get kHourlyHireErrExtendChoice => 'Choose one of the times offered.';
+  String get kHourlyHireErrExtendChoice => 'Alege una dintre duratele oferite.';
 
   @override
-  String get kHourlyHireErrNotOn => 'This hire is not on the go.';
+  String get kHourlyHireErrNotOn =>
+      'Această închiriere nu este în desfășurare.';
 
   @override
-  String get kHourlyHireErrKm => 'Enter the km driven (0 to 5000).';
+  String get kHourlyHireErrKm => 'Introdu km parcurși (0 până la 5000).';
 
   @override
   String get kHourlyHireErrDriverOff =>
-      'Turn on \"Take hourly hire\" in your preferences to take hourly hires.';
+      'Activează „Accept închiriere pe oră” în preferințe pentru a primi închirieri pe oră.';
 
   @override
-  String get kHourlyHireErrFixedFare => 'Hourly hire is at a fixed price.';
+  String get kHourlyHireErrFixedFare => 'Închirierea pe oră are preț fix.';
 
   @override
-  String get kHourlyHireErrEndUse => 'Use End hire to finish an hourly hire.';
+  String get kHourlyHireErrEndUse =>
+      'Folosește Încheie închirierea pentru a termina o închiriere pe oră.';
 
   @override
   String get kHourlyHireEarlyEndBooked =>
-      'Ending early still pays the hours booked.';
+      'Dacă închei mai devreme, plătești totuși orele rezervate.';
 
   @override
   String kHourlyHireEarlyEndMinimum(String hours) {
-    return 'Ending early pays the hours used, at least $hours.';
+    return 'Dacă închei mai devreme, plătești orele folosite, minimum $hours.';
   }
 
   @override
-  String get kHourlyHireEarlyEndUsed => 'Ending early pays the hours used.';
+  String get kHourlyHireEarlyEndUsed =>
+      'Dacă închei mai devreme, plătești orele folosite.';
 
   @override
-  String get kMultiDayHireMon => 'Mon';
+  String get kMultiDayHireMon => 'lun.';
 
   @override
-  String get kMultiDayHireTue => 'Tue';
+  String get kMultiDayHireTue => 'mar.';
 
   @override
-  String get kMultiDayHireWed => 'Wed';
+  String get kMultiDayHireWed => 'mie.';
 
   @override
-  String get kMultiDayHireThu => 'Thu';
+  String get kMultiDayHireThu => 'joi';
 
   @override
-  String get kMultiDayHireFri => 'Fri';
+  String get kMultiDayHireFri => 'vin.';
 
   @override
-  String get kMultiDayHireSat => 'Sat';
+  String get kMultiDayHireSat => 'sâm.';
 
   @override
-  String get kMultiDayHireSun => 'Sun';
+  String get kMultiDayHireSun => 'dum.';
 
   @override
-  String get kMultiDayHireDayOne => '1 day';
+  String get kMultiDayHireDayOne => '1 zi';
 
   @override
   String kMultiDayHireDaysMany(String count) {
-    return '$count days';
+    return '$count zile';
   }
 
   @override
-  String get kMultiDayHireWeekOne => '1 week';
+  String get kMultiDayHireWeekOne => '1 săptămână';
 
   @override
   String kMultiDayHireWeeksMany(String count) {
-    return '$count weeks';
+    return '$count săptămâni';
   }
 
   @override
-  String get kMultiDayHireMonthOne => '1 month';
+  String get kMultiDayHireMonthOne => '1 lună';
 
   @override
   String kMultiDayHireMonthsMany(String count) {
-    return '$count months';
+    return '$count luni';
   }
 
   @override
   String kMultiDayHireLeadHours(String hours) {
-    return 'Book at least $hours hours ahead.';
+    return 'Rezervă cu cel puțin $hours ore înainte.';
   }
 
   @override
   String kMultiDayHireAheadDays(String days) {
-    return 'Book up to $days days ahead.';
+    return 'Rezervă cu cel mult $days zile înainte.';
   }
 
   @override
-  String get kMultiDayHireMealAllowance => 'Meal allowance';
+  String get kMultiDayHireMealAllowance => 'Diurnă pentru masă';
 
   @override
-  String get kMultiDayHireOvernightAllowance => 'Overnight allowance';
+  String get kMultiDayHireOvernightAllowance => 'Diurnă pentru cazare';
 
   @override
-  String get kMultiDayHireStatusEachDay => 'Finding a driver for each day';
+  String get kMultiDayHireStatusEachDay => 'Căutăm un șofer pentru fiecare zi';
 
   @override
-  String get kMultiDayHireStatusEndingEarly => 'Ending early, with notice';
+  String get kMultiDayHireStatusEndingEarly =>
+      'Se încheie mai devreme, cu preaviz';
 
   @override
-  String get kMultiDayHireStatusEveryDay => 'Finding a driver for every day';
+  String get kMultiDayHireStatusEveryDay =>
+      'Căutăm un șofer pentru toate zilele';
 
   @override
-  String get kMultiDayHireStatusConfirmed => 'Driver confirmed';
+  String get kMultiDayHireStatusConfirmed => 'Șofer confirmat';
 
   @override
-  String get kMultiDayHireStatusOnTheGo => 'On the go';
+  String get kMultiDayHireStatusOnTheGo => 'În desfășurare';
 
   @override
-  String get kMultiDayHireStatusCompleted => 'Completed';
+  String get kMultiDayHireStatusCompleted => 'Finalizată';
 
   @override
-  String get kMultiDayHireStatusCancelled => 'Cancelled';
+  String get kMultiDayHireStatusCancelled => 'Anulată';
 
   @override
-  String get kMultiDayHireStatusNoDriver => 'No driver found';
+  String get kMultiDayHireStatusNoDriver => 'Niciun șofer găsit';
 
   @override
-  String get kMultiDayHirePayBusiness =>
-      'Charged to the business account, day by day';
+  String get kMultiDayHirePayBusiness => 'Taxat în contul business, zi de zi';
 
   @override
   String kMultiDayHirePaid(String amount) {
-    return 'Paid $amount';
+    return 'Plătit $amount';
   }
 
   @override
   String kMultiDayHireDepositPaidBalance(String deposit, String balance) {
-    return 'Deposit $deposit paid, $balance on day 1';
+    return 'Avans de $deposit plătit, $balance în ziua 1';
   }
 
   @override
   String kMultiDayHireDepositPaidDaily(String deposit) {
-    return 'Deposit $deposit paid; the rest is paid as each day ends';
+    return 'Avans de $deposit plătit; restul se plătește la finalul fiecărei zile';
   }
 
   @override
   String kMultiDayHireDayOf(String day, String days) {
-    return 'Day $day of $days';
+    return 'Ziua $day din $days';
   }
 
   @override
@@ -35280,7 +35390,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String time,
     String hours,
   ) {
-    return '$length from $date, $time · $hours a day';
+    return '$length de la $date, $time · $hours pe zi';
   }
 
   @override
@@ -35291,87 +35401,86 @@ class AppLocalizationsRo extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return '$length from $date, $time · $weekdays · $hours a day';
+    return '$length de la $date, $time · $weekdays · $hours pe zi';
   }
 
   @override
-  String get kMultiDayHireNoDay => 'No day';
+  String get kMultiDayHireNoDay => 'Nicio zi';
 
   @override
-  String get kMultiDayHireEveryDay => 'Every day';
+  String get kMultiDayHireEveryDay => 'În fiecare zi';
 
   @override
   String kMultiDayHireDayRange(String first, String last) {
-    return '$first to $last';
+    return '$first – $last';
   }
 
   @override
-  String get kMultiDayHireLateDeposit => 'After that the deposit is kept.';
+  String get kMultiDayHireLateDeposit => 'După aceea, avansul se reține.';
 
   @override
   String kMultiDayHireLatePercent(String percent) {
-    return 'After that $percent% of the price is kept.';
+    return 'După aceea, se reține $percent% din preț.';
   }
 
   @override
-  String get kMultiDayHireLateFirstDay =>
-      'After that the first day is charged.';
+  String get kMultiDayHireLateFirstDay => 'După aceea, se taxează prima zi.';
 
   @override
   String get kMultiDayHireErrDays =>
-      'Choose a number of days within the range shown.';
+      'Alege un număr de zile din intervalul afișat.';
 
   @override
   String get kMultiDayHireErrPeriods =>
-      'Choose a number of weeks or months within the range shown.';
+      'Alege un număr de săptămâni sau luni din intervalul afișat.';
 
   @override
   String get kMultiDayHireErrWeekdays =>
-      'Choose the days of the week with at least one working day.';
+      'Alege zilele săptămânii, cu cel puțin o zi lucrătoare.';
 
   @override
   String get kMultiDayHireErrDepositOff =>
-      'This hire is paid in full when you book it.';
+      'Această închiriere se plătește integral la rezervare.';
 
   @override
-  String get kMultiDayHireErrLead => 'Choose a later first day.';
+  String get kMultiDayHireErrLead => 'Alege o primă zi mai târzie.';
 
   @override
-  String get kMultiDayHireErrAhead => 'Choose a sooner first day.';
+  String get kMultiDayHireErrAhead => 'Alege o primă zi mai apropiată.';
 
   @override
   String get kMultiDayHireErrPay =>
-      'This hire is paid from GET.wallet, or charged to a business account.';
+      'Această închiriere se plătește din GET.wallet sau se taxează într-un cont business.';
 
   @override
   String get kMultiDayHireErrPrepayOff =>
-      'Paying the whole hire now is not offered. Pay the deposit.';
+      'Plata întregii închirieri acum nu este oferită. Plătește avansul.';
 
   @override
   String get kMultiDayHireErrBookingLimit =>
-      'You already have as many hires booked as allowed.';
+      'Ai deja numărul maxim de închirieri rezervate permise.';
 
   @override
   String get kMultiDayHireErrWholeBooking =>
-      'This hire is taken for all its days: accept it from the hire\'s card.';
+      'Această închiriere se preia pentru toate zilele ei: accept-o de pe cardul închirierii.';
 
   @override
   String get kMultiDayHireErrBookingCancel =>
-      'Cancel the hire from its booking: its days are cancelled together.';
+      'Anulează închirierea din rezervarea ei: zilele ei se anulează împreună.';
 
   @override
   String kPartnerTypeRulesEnterYear(String type, String years) {
-    return 'Enter the vehicle\'s year: vehicles for $type must be at most $years years old.';
+    return 'Introdu anul vehiculului: vehiculele pentru $type trebuie să aibă cel mult $years ani.';
   }
 
   @override
   String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
-    return 'Enter the vehicle\'s year: vehicles for $type in $place must be at most $years years old.';
+    return 'Introdu anul vehiculului: vehiculele pentru $type în $place trebuie să aibă cel mult $years ani.';
   }
 
   @override
   String kPartnerTypeRulesTooOld(String type, String years, String age) {
-    return 'Vehicles for $type must be at most $years years old (this one is $age).';
+    return 'Vehiculele pentru $type trebuie să aibă cel mult $years ani (acesta are $age).';
   }
 
   @override
@@ -35381,90 +35490,92 @@ class AppLocalizationsRo extends AppLocalizations {
     String years,
     String age,
   ) {
-    return 'Vehicles for $type in $place must be at most $years years old (this one is $age).';
+    return 'Vehiculele pentru $type în $place trebuie să aibă cel mult $years ani (acesta are $age).';
   }
 
   @override
   String get kPartnerTypeRulesHailNotOffered =>
-      'Street hail is not offered for your Partner Service type here. Use the app for e-hailing jobs instead.';
+      'Preluarea din stradă nu este oferită aici pentru tipul tău de Partner Service. Folosește aplicația pentru cursele e-hailing.';
 
   @override
   String kPromoCodesPercentOff(String percent) {
-    return '$percent% off';
+    return '$percent% reducere';
   }
 
   @override
   String kPromoCodesPercentOffUpTo(String percent, String max) {
-    return '$percent% off (up to $max)';
+    return '$percent% reducere (până la $max)';
   }
 
   @override
   String kPromoCodesAmountOff(String amount) {
-    return '$amount off';
+    return '$amount reducere';
   }
 
   @override
-  String get kPromoCodesNotValid => 'This code isn\'t valid.';
+  String get kPromoCodesNotValid => 'Acest cod nu este valid.';
 
   @override
-  String get kPromoCodesNotActiveYet => 'This code isn\'t active yet.';
+  String get kPromoCodesNotActiveYet => 'Acest cod nu este încă activ.';
 
   @override
-  String get kPromoCodesExpired => 'This code has expired.';
+  String get kPromoCodesExpired => 'Acest cod a expirat.';
 
   @override
   String get kPromoCodesRideType =>
-      'This code can\'t be used on this kind of ride.';
+      'Acest cod nu poate fi folosit pentru acest tip de cursă.';
 
   @override
   String get kPromoCodesNotForYou =>
-      'This code isn\'t available on your account.';
+      'Acest cod nu este disponibil pentru contul tău.';
 
   @override
   String get kPromoCodesFirstRideOnly =>
-      'This code is for your first ride only.';
+      'Acest cod este doar pentru prima ta cursă.';
 
   @override
-  String get kPromoCodesNotNow => 'This code can\'t be used at this time.';
+  String get kPromoCodesNotNow =>
+      'Acest cod nu poate fi folosit la această oră.';
 
   @override
   String get kPromoCodesOutsideArea =>
-      'This code doesn\'t apply to this pickup or drop-off.';
+      'Acest cod nu se aplică acestei preluări sau destinații.';
 
   @override
-  String get kPromoCodesService => 'This code doesn\'t apply to this service.';
+  String get kPromoCodesService => 'Acest cod nu se aplică acestui serviciu.';
 
   @override
-  String get kPromoCodesMinFare => 'The fare is under this code\'s minimum.';
+  String get kPromoCodesMinFare => 'Tariful este sub minimul acestui cod.';
 
   @override
-  String get kPromoCodesUsedUp => 'This code has been fully used.';
+  String get kPromoCodesUsedUp => 'Acest cod a fost folosit integral.';
 
   @override
-  String get kPromoCodesUsedByYou => 'You\'ve already used this code.';
+  String get kPromoCodesUsedByYou => 'Ai folosit deja acest cod.';
 
   @override
   String get kPromoCodesRateLimited =>
-      'Too many tries. Please wait a few minutes and try again.';
+      'Prea multe încercări. Așteaptă câteva minute și încearcă din nou.';
 
   @override
   String get kPromoCodesEndedEarly =>
-      'The trip ended early, so the promo was not applied.';
+      'Cursa s-a încheiat mai devreme, așa că promoția nu a fost aplicată.';
 
   @override
-  String get kPromoCodesCantUse => 'This code can\'t be used on this ride.';
+  String get kPromoCodesCantUse =>
+      'Acest cod nu poate fi folosit pentru această cursă.';
 
   @override
   String kPromoCodesPayAbout(String amount) {
-    return 'You pay about $amount after promo';
+    return 'Plătești aproximativ $amount după promoție';
   }
 
   @override
-  String get kRiderAudioDriverLine => 'Audio protection on (rider)';
+  String get kRiderAudioDriverLine => 'Protecție audio activată (pasager)';
 
   @override
   String kRiderAudioDays(String days) {
-    return '$days days';
+    return '$days zile';
   }
 
   @override
@@ -35474,493 +35585,494 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kRiderAudioSummary(String keep) {
-    return 'Records on your phone during the trip; kept $keep, never played in the app; support can ask for it if you report the trip';
+    return 'Înregistrează pe telefonul tău în timpul cursei; păstrată $keep, niciodată redată în aplicație; asistența o poate cere dacă raportezi cursa';
   }
 
   @override
-  String get kRiderAudioNotOffered => 'Not offered here';
+  String get kRiderAudioNotOffered => 'Nu este oferită aici';
 
   @override
   String kRiderAudioConsent(String keep) {
-    return 'When on, your trip is recorded with your phone\'s microphone from the moment your driver starts the trip until the ride ends. The recording is encrypted and stays on your phone for $keep, then it is deleted. You can\'t play it in the app. It is only sent to our team if a ride is reported to support and an agent asks for it. Your driver sees that audio protection is on.';
+    return 'Când este activată, cursa ta este înregistrată cu microfonul telefonului din momentul în care șoferul pornește cursa până la final. Înregistrarea este criptată și rămâne pe telefonul tău timp de $keep, apoi este ștearsă. Nu o poți reda în aplicație. Este trimisă echipei noastre doar dacă o cursă este raportată asistenței și un agent o cere. Șoferul tău vede că protecția audio este activată.';
   }
 
   @override
   String get kRiderAudioPrivacyLine =>
-      'By turning this on, you agree to the processing of personal data for audio protection, and you tell your driver the trip is recorded, in line with the Privacy Notice.';
+      'Activând-o, ești de acord cu prelucrarea datelor personale pentru protecția audio și îi spui șoferului că cursa este înregistrată, conform Notificării de confidențialitate.';
 
   @override
-  String get kTripHandoverAnotherDriverNearby => 'another driver nearby';
+  String get kTripHandoverAnotherDriverNearby => 'alt șofer din apropiere';
 
   @override
-  String get kTripHandoverAnotherDriver => 'another driver';
+  String get kTripHandoverAnotherDriver => 'alt șofer';
 
   @override
   String get kTripHandoverWaitingPassenger =>
-      'Waiting for the passenger to approve';
+      'Se așteaptă aprobarea pasagerului';
 
   @override
   String get kTripHandoverAskingNearby =>
-      'Asking partners nearby: the first to accept takes it';
+      'Întrebăm partenerii din apropiere: primul care acceptă o preia';
 
   @override
-  String get kTripHandoverWaitingPartner => 'Waiting for the partner to accept';
+  String get kTripHandoverWaitingPartner =>
+      'Se așteaptă ca partenerul să accepte';
 
   @override
   String kTripHandoverWaitingFor(String name) {
-    return 'Waiting for $name to accept';
+    return 'Se așteaptă ca $name să accepte';
   }
 
   @override
-  String get kTripHandoverAnotherTakingOver =>
-      'Another partner is taking over the trip';
+  String get kTripHandoverAnotherTakingOver => 'Alt partener preia cursa';
 
   @override
   String kTripHandoverNameTakingOver(String name) {
-    return '$name is taking over the trip';
+    return '$name preia cursa';
   }
 
   @override
   String get kTripHandoverDeclinedRider =>
-      'The passenger would rather you finish the trip';
+      'Pasagerul preferă să termini tu cursa';
 
   @override
   String get kTripHandoverDeclinedDriver =>
-      'No partner took it. Please carry on.';
+      'Niciun partener nu a preluat-o. Te rugăm să continui.';
 
   @override
-  String get kTripHandoverWithdrew => 'You withdrew it';
+  String get kTripHandoverWithdrew => 'Ai retras-o';
 
   @override
-  String get kTripHandoverExpired => 'No answer in time. Please carry on.';
+  String get kTripHandoverExpired =>
+      'Niciun răspuns la timp. Te rugăm să continui.';
 
   @override
   String kTripHandoverShareAdded(String amount) {
-    return '$amount added to your GET credit';
+    return '$amount adăugat la GET credit';
   }
 
   @override
   String get kTripHandoverShareSome =>
-      'You\'ll get a share of the trip\'s net earnings';
+      'Vei primi o parte din câștigul net al cursei';
 
   @override
   String kTripHandoverSharePercent(String percent) {
-    return 'You\'ll get $percent% of the trip\'s net earnings';
+    return 'Vei primi $percent% din câștigul net al cursei';
   }
 
   @override
-  String get kTripHandoverOfferTitle =>
-      'A driver needs you to take over a trip';
+  String get kTripHandoverOfferTitle => 'Un șofer are nevoie să preiei o cursă';
 
   @override
   String kTripHandoverOfferTitleName(String name) {
-    return '$name needs you to take over a trip';
+    return '$name are nevoie să preiei o cursă';
   }
 
   @override
   String kTripHandoverTerms(String fare, String percent) {
-    return '$fare fare · you collect it and pass $percent% of the net to them';
+    return 'Tarif $fare · îl încasezi tu și îi dai $percent% din net';
   }
 
   @override
   String kTripHandoverTermsName(String fare, String percent, String name) {
-    return '$fare fare · you collect it and pass $percent% of the net to $name';
+    return 'Tarif $fare · îl încasezi tu și îi dai $percent% din net lui $name';
   }
 
   @override
-  String get kTripSafetyInCarTitle => 'Are you in the car?';
+  String get kTripSafetyInCarTitle => 'Ești în mașină?';
 
   @override
   String get kTripSafetyInCarBody =>
-      'Your trip has started, but your phone didn\'t seem to be with your driver.';
+      'Cursa ta a început, dar telefonul tău nu părea să fie cu șoferul.';
 
   @override
-  String get kTripSafetyInCarOk => 'Yes, I\'m in the car';
+  String get kTripSafetyInCarOk => 'Da, sunt în mașină';
 
   @override
-  String get kTripSafetyApartTitle => 'Are you still on your trip?';
+  String get kTripSafetyApartTitle => 'Mai ești în cursă?';
 
   @override
   String get kTripSafetyApartBody =>
-      'Your phone and your driver\'s seem to be apart.';
+      'Telefonul tău și cel al șoferului par să fie departe unul de altul.';
 
   @override
-  String get kTripSafetyApartOk => 'I\'m OK';
+  String get kTripSafetyApartOk => 'Sunt bine';
 
   @override
-  String get kTripSafetyLostWaiting => 'Waiting for your driver';
+  String get kTripSafetyLostWaiting => 'Se așteaptă șoferul';
 
   @override
-  String get kTripSafetyLostFound => 'Found';
+  String get kTripSafetyLostFound => 'Găsit';
 
   @override
-  String get kTripSafetyLostNotFound => 'Not found';
+  String get kTripSafetyLostNotFound => 'Negăsit';
 
   @override
-  String get kTripSafetyLostReturned => 'Returned';
+  String get kTripSafetyLostReturned => 'Returnat';
 
   @override
   String get kTripSafetyLostTooLate =>
-      'It\'s too late to report this trip — contact support instead.';
+      'E prea târziu să raportezi această cursă — contactează asistența.';
 
   @override
   String get kTripSafetyLostTooMany =>
-      'You\'ve reported this trip several times today. Contact support for more help.';
+      'Ai raportat această cursă de mai multe ori azi. Contactează asistența pentru ajutor.';
 
   @override
   String get kTripSafetyLostOff =>
-      'Lost item reports aren\'t available right now.';
+      'Raportarea obiectelor pierdute nu este disponibilă acum.';
 
   @override
-  String get kTripSafetyLostDescribe => 'Say what you left behind.';
+  String get kTripSafetyLostDescribe => 'Spune ce ai uitat.';
 
   @override
   String get kTripSafetyLostSendFailed =>
-      'Couldn\'t send the report. Check your connection and try again.';
+      'Raportul nu a putut fi trimis. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
-  String get kTripSafetyOffRouteTitle => 'Your car has left the planned route';
+  String get kTripSafetyOffRouteTitle =>
+      'Mașina ta a ieșit de pe traseul planificat';
 
   @override
   String kTripSafetyOffRouteBodyOne(String metres) {
-    return 'It is $metres m off the route for 1 minute. Is everything OK?';
+    return 'Este la $metres m de traseu de 1 minut. E totul în regulă?';
   }
 
   @override
   String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
-    return 'It is $metres m off the route for $minutes minutes. Is everything OK?';
+    return 'Este la $metres m de traseu de $minutes minute. E totul în regulă?';
   }
 
   @override
-  String get kTripSafetyStoppedTitle => 'Your car has stopped';
+  String get kTripSafetyStoppedTitle => 'Mașina ta s-a oprit';
 
   @override
   String get kTripSafetyStoppedBodyOne =>
-      'It hasn\'t moved for 1 minute. Is everything OK?';
+      'Nu s-a mișcat de 1 minut. E totul în regulă?';
 
   @override
   String kTripSafetyStoppedBodyMany(String minutes) {
-    return 'It hasn\'t moved for $minutes minutes. Is everything OK?';
+    return 'Nu s-a mișcat de $minutes minute. E totul în regulă?';
   }
 
   @override
-  String get kTripSafetyShareAlways => 'Every trip';
+  String get kTripSafetyShareAlways => 'Fiecare cursă';
 
   @override
-  String get kTripSafetyShareNight => 'At night only (10 pm to 6 am)';
+  String get kTripSafetyShareNight => 'Doar noaptea (22:00 – 6:00)';
 
   @override
-  String get kTripSafetyShareNever => 'Never';
+  String get kTripSafetyShareNever => 'Niciodată';
 
   @override
-  String get kTripReceiptCommission => 'Commission';
+  String get kTripReceiptCommission => 'Comision';
 
   @override
   String kTripReceiptCommissionRate(String rate) {
-    return 'Commission ($rate%)';
+    return 'Comision ($rate%)';
   }
 
   @override
-  String get kTripReceiptBalancePaid => 'Balance paid';
+  String get kTripReceiptBalancePaid => 'Rest plătit';
 
   @override
   String get kTripReceiptTotal => 'Total';
 
   @override
-  String get kTripReceiptEndedEarly => 'Ended early';
+  String get kTripReceiptEndedEarly => 'Încheiată mai devreme';
 
   @override
-  String get kTripReceiptCompleted => 'Completed';
+  String get kTripReceiptCompleted => 'Finalizată';
 
   @override
-  String get kTripReceiptCancelled => 'Cancelled';
+  String get kTripReceiptCancelled => 'Anulată';
 
   @override
-  String get kTripReceiptExpired => 'Expired';
+  String get kTripReceiptExpired => 'Expirată';
 
   @override
-  String get kTripReceiptTolls => 'Tolls';
+  String get kTripReceiptTolls => 'Taxe de drum';
 
   @override
-  String get kTripReceiptOtherCharges => 'Other charges';
+  String get kTripReceiptOtherCharges => 'Alte taxe';
 
   @override
   String kTripReceiptOtherChargesNote(String note) {
-    return 'Other charges ($note)';
+    return 'Alte taxe ($note)';
   }
 
   @override
-  String get kTripReceiptPaidWithCoin => 'Paid with GET.coin';
+  String get kTripReceiptPaidWithCoin => 'Plătit cu GET.coin';
 
   @override
-  String get kTripReceiptPromo => 'Promo';
+  String get kTripReceiptPromo => 'Promoție';
 
   @override
   String kTripReceiptPromoCode(String code) {
-    return 'Promo $code';
+    return 'Promoție $code';
   }
 
   @override
-  String get kTripReceiptPromoToWallet => 'Promo (to your GET.wallet)';
+  String get kTripReceiptPromoToWallet => 'Promoție (în GET.wallet)';
 
   @override
   String kTripReceiptPromoCodeToWallet(String code) {
-    return 'Promo $code (to your GET.wallet)';
+    return 'Promoție $code (în GET.wallet)';
   }
 
   @override
-  String get kTripReceiptPlusDiscount => 'GET.Plus member discount';
+  String get kTripReceiptPlusDiscount => 'Reducere membru GET.Plus';
 
   @override
   String get kTripReceiptPlusDiscountToWallet =>
-      'GET.Plus member discount (to your GET.wallet)';
+      'Reducere membru GET.Plus (în GET.wallet)';
 
   @override
-  String get kTripReceiptPassenger => 'Passenger';
+  String get kTripReceiptPassenger => 'Pasager';
 
   @override
-  String get kTripReceiptDriver => 'Driver';
+  String get kTripReceiptDriver => 'Șofer';
 
   @override
-  String get kTripReceiptBookingNo => 'Booking no.';
+  String get kTripReceiptBookingNo => 'Nr. rezervare';
 
   @override
-  String get kTripReceiptStatus => 'Status';
+  String get kTripReceiptStatus => 'Stare';
 
   @override
-  String get kTripReceiptDate => 'Date';
+  String get kTripReceiptDate => 'Data';
 
   @override
-  String get kTripReceiptService => 'Service';
+  String get kTripReceiptService => 'Serviciu';
 
   @override
-  String get kTripReceiptPickedUp => 'Picked up';
+  String get kTripReceiptPickedUp => 'Preluat';
 
   @override
-  String get kTripReceiptDroppedOff => 'Dropped off';
+  String get kTripReceiptDroppedOff => 'Lăsat la destinație';
 
   @override
-  String get kTripReceiptTripTime => 'Trip time';
+  String get kTripReceiptTripTime => 'Durata cursei';
 
   @override
-  String get kTripReceiptDistance => 'Distance';
+  String get kTripReceiptDistance => 'Distanță';
 
   @override
-  String get kTripReceiptPlannedDistance => 'Planned distance';
+  String get kTripReceiptPlannedDistance => 'Distanță planificată';
 
   @override
-  String get kTripReceiptVehicle => 'Vehicle';
+  String get kTripReceiptVehicle => 'Vehicul';
 
   @override
-  String get kTripReceiptPayment => 'Payment';
+  String get kTripReceiptPayment => 'Plată';
 
   @override
-  String get kTripReceiptReason => 'Reason';
+  String get kTripReceiptReason => 'Motiv';
 
   @override
-  String get kTripReceiptTripFare => 'Trip fare';
+  String get kTripReceiptTripFare => 'Tariful cursei';
 
   @override
-  String get kTripReceiptWaitingCharge => 'Waiting charge';
+  String get kTripReceiptWaitingCharge => 'Taxă de așteptare';
 
   @override
   String kTripReceiptWaitingLine(String minutes, String free, String rate) {
-    return 'Waiting $minutes min ($free free), $rate a min';
+    return 'Așteptare $minutes min ($free gratuite), $rate pe min';
   }
 
   @override
-  String get kCityToCityStatusOpen => 'Waiting for offers';
+  String get kCityToCityStatusOpen => 'Se așteaptă oferte';
 
   @override
-  String get kCityToCityStatusOffered => 'Offers in';
+  String get kCityToCityStatusOffered => 'Oferte primite';
 
   @override
-  String get kCityToCityStatusRequested => 'Waiting for the driver';
+  String get kCityToCityStatusRequested => 'Se așteaptă șoferul';
 
   @override
-  String get kCityToCityStatusBooked => 'Booked';
+  String get kCityToCityStatusBooked => 'Rezervată';
 
   @override
-  String get kCityToCityStatusDriverArriving => 'Driver on the way';
+  String get kCityToCityStatusDriverArriving => 'Șoferul e pe drum';
 
   @override
-  String get kCityToCityStatusOnTrip => 'On the trip';
+  String get kCityToCityStatusOnTrip => 'În călătorie';
 
   @override
-  String get kCityToCityStatusCompleted => 'Completed';
+  String get kCityToCityStatusCompleted => 'Finalizată';
 
   @override
-  String get kCityToCityStatusCancelled => 'Cancelled';
+  String get kCityToCityStatusCancelled => 'Anulată';
 
   @override
-  String get kCityToCityStatusExpired => 'Expired';
+  String get kCityToCityStatusExpired => 'Expirată';
 
   @override
-  String get kCityToCityStatusDeclined => 'Declined';
+  String get kCityToCityStatusDeclined => 'Refuzată';
 
   @override
-  String get kCityToCityLuggageNone => 'No bags';
+  String get kCityToCityLuggageNone => 'Fără bagaje';
 
   @override
-  String get kCityToCityLuggageSmall => 'Small bags';
+  String get kCityToCityLuggageSmall => 'Genți mici';
 
   @override
-  String get kCityToCityLuggageSuitcases => '1 to 2 suitcases';
+  String get kCityToCityLuggageSuitcases => '1–2 valize';
 
   @override
-  String get kCityToCityLuggageMany => '3+ suitcases';
+  String get kCityToCityLuggageMany => '3+ valize';
 
   @override
-  String get kCityToCityPayInApp => 'In app';
+  String get kCityToCityPayInApp => 'În aplicație';
 
   @override
   String get kCityToCityPayCash => 'Cash';
 
   @override
-  String get kCityToCityPayWayMix => 'Coins first, then GET.wallet';
+  String get kCityToCityPayWayMix => 'Întâi coins, apoi GET.wallet';
 
   @override
   String kCityToCityCancelFreeOneHour(String fee) {
-    return 'Free to cancel until 1 hour before, then $fee.';
+    return 'Anulare gratuită până cu 1 oră înainte, apoi $fee.';
   }
 
   @override
   String kCityToCityCancelFreeHours(String hours, String fee) {
-    return 'Free to cancel until $hours hours before, then $fee.';
+    return 'Anulare gratuită până cu $hours ore înainte, apoi $fee.';
   }
 
   @override
-  String get kCityToCityCancelFreeAnyTime => 'Free to cancel any time.';
+  String get kCityToCityCancelFreeAnyTime => 'Anulare gratuită oricând.';
 
   @override
   String kCityToCityRoute(String from, String to) {
-    return '$from to $to';
+    return '$from – $to';
   }
 
   @override
-  String get kCityToCityDriver => 'Driver';
+  String get kCityToCityDriver => 'Șofer';
 
   @override
-  String get kCityToCityNewDriver => 'New driver';
+  String get kCityToCityNewDriver => 'Șofer nou';
 
   @override
-  String get kCityToCityTripOne => '1 trip';
+  String get kCityToCityTripOne => '1 călătorie';
 
   @override
   String kCityToCityTripsMany(String count) {
-    return '$count trips';
+    return '$count călătorii';
   }
 
   @override
   String kCityToCityRatingTripOne(String rating) {
-    return '$rating (1 trip)';
+    return '$rating (1 călătorie)';
   }
 
   @override
   String kCityToCityRatingTripsMany(String rating, String count) {
-    return '$rating ($count trips)';
+    return '$rating ($count călătorii)';
   }
 
   @override
-  String get kCityToCityYourFare => 'Your fare';
+  String get kCityToCityYourFare => 'Tariful tău';
 
   @override
   String kCityToCityCancelUntilOneHour(String time, String fee) {
-    return 'Free to cancel until 1 hour before ($time), then $fee. The fee goes to the driver.';
+    return 'Anulare gratuită până cu 1 oră înainte ($time), apoi $fee. Taxa merge la șofer.';
   }
 
   @override
   String kCityToCityCancelUntilHours(String hours, String time, String fee) {
-    return 'Free to cancel until $hours hours before ($time), then $fee. The fee goes to the driver.';
+    return 'Anulare gratuită până cu $hours ore înainte ($time), apoi $fee. Taxa merge la șofer.';
   }
 
   @override
   String kCityToCityFixedFareOf(String fare) {
-    return 'This route has a fixed fare of $fare.';
+    return 'Această rută are un tarif fix de $fare.';
   }
 
   @override
   String kCityToCityFareBetween(String low, String high) {
-    return 'Your fare must be between $low and $high.';
+    return 'Tariful tău trebuie să fie între $low și $high.';
   }
 
   @override
-  String get kCityToCityLeaveOneHour => 'Leave at least 1 hour from now.';
+  String get kCityToCityLeaveOneHour => 'Pleacă peste cel puțin 1 oră.';
 
   @override
   String get kCityToCityBookAheadOneDay =>
-      'Book up to 1 day ahead on this route.';
+      'Rezervă cu cel mult 1 zi înainte pe această rută.';
 
   @override
   String kCityToCityBookAheadDays(String days) {
-    return 'Book up to $days days ahead on this route.';
+    return 'Rezervă cu cel mult $days zile înainte pe această rută.';
   }
 
   @override
   String kCityToCityQuoteFixed(String fare) {
-    return 'Fixed fare $fare on this route';
+    return 'Tarif fix $fare pe această rută';
   }
 
   @override
   String kCityToCityQuoteCard(String fare) {
-    return 'Fare card $fare suggested';
+    return 'Grila de tarife: $fare sugerat';
   }
 
   @override
   String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
-    return 'Fare card $fare + City to City $addOn = $total suggested';
+    return 'Grila de tarife $fare + City to City $addOn = $total sugerat';
   }
 
   @override
   String kCityToCityDriversTake(String fare, String route) {
-    return 'Drivers take $fare for $route.';
+    return 'Șoferii acceptă $fare pentru $route.';
   }
 
   @override
   String kCityToCityMostDriversAccept(String low, String high, String route) {
-    return 'Most drivers accept $low to $high for $route.';
+    return 'Majoritatea șoferilor acceptă între $low și $high pentru $route.';
   }
 
   @override
   String kCityToCityLeaveAt(String date, String time) {
-    return 'Leave $date at $time';
+    return 'Plecare $date la $time';
   }
 
   @override
   String kCityToCityFlexible(String from, String to) {
-    return 'Flexible, $from to $to';
+    return 'Flexibil, $from – $to';
   }
 
   @override
-  String get kCityToCityExactTime => 'Exact time';
+  String get kCityToCityExactTime => 'Ora exactă';
 
   @override
-  String get kCityToCityCarLineOne => 'Whole car, 1 passenger';
+  String get kCityToCityCarLineOne => 'Mașină întreagă, 1 pasager';
 
   @override
   String kCityToCityCarLineMany(String count) {
-    return 'Whole car, $count passengers';
+    return 'Mașină întreagă, $count pasageri';
   }
 
   @override
   String get kCityToCityPassengerHintMpv =>
-      'Who is travelling. 5 or 6: an MPV is matched';
+      'Cine călătorește. 5 sau 6: se alocă un monovolum';
 
   @override
-  String get kCityToCityPassengerHint => 'Who is travelling, you included';
+  String get kCityToCityPassengerHint => 'Cine călătorește, inclusiv tu';
 
   @override
   String kCityToCityTripLineOne(String luggage) {
-    return 'Whole car · 1 passenger · $luggage';
+    return 'Mașină întreagă · 1 pasager · $luggage';
   }
 
   @override
   String kCityToCityTripLineMany(String count, String luggage) {
-    return 'Whole car · $count passengers · $luggage';
+    return 'Mașină întreagă · $count pasageri · $luggage';
   }
 
   @override
-  String get kCityToCityLessThanMinute => 'less than a minute';
+  String get kCityToCityLessThanMinute => 'mai puțin de un minut';
 
   @override
   String kCityToCityMinutes(String minutes) {
@@ -35974,39 +36086,39 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kCityToCityDaysHours(String days, String hours) {
-    return '$days d $hours h';
+    return '$days z $hours h';
   }
 
   @override
   String get kCityToCityNoOffers =>
-      'No offers yet. Drivers who can take the trip see it now.';
+      'Încă nicio ofertă. Șoferii care pot face călătoria o văd acum.';
 
   @override
   String kCityToCityNoOffersOpen(String left) {
-    return 'No offers yet. Drivers who can take the trip see it now. Request open for $left more.';
+    return 'Încă nicio ofertă. Șoferii care pot face călătoria o văd acum. Cererea rămâne deschisă încă $left.';
   }
 
   @override
-  String get kCityToCityOfferOne => '1 offer.';
+  String get kCityToCityOfferOne => '1 ofertă.';
 
   @override
   String kCityToCityOfferOneOpen(String left) {
-    return '1 offer. Request open for $left more.';
+    return '1 ofertă. Cererea rămâne deschisă încă $left.';
   }
 
   @override
   String kCityToCityOffersMany(String count) {
-    return '$count offers.';
+    return '$count oferte.';
   }
 
   @override
   String kCityToCityOffersManyOpen(String count, String left) {
-    return '$count offers. Request open for $left more.';
+    return '$count oferte. Cererea rămâne deschisă încă $left.';
   }
 
   @override
   String kCityToCityArriveAbout(String time) {
-    return 'Arrive about $time';
+    return 'Sosire în jur de $time';
   }
 
   @override
@@ -36016,214 +36128,223 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kCityToCityTripSize(String km, String time) {
-    return '$km km, about $time.';
+    return '$km km, aproximativ $time.';
   }
 
   @override
   String get kCityToCityErrNotAvailable =>
-      'City to City isn\'t available from this pickup yet.';
+      'City to City nu este încă disponibil din acest punct de preluare.';
 
   @override
   String get kCityToCityErrBadTrip =>
-      'The distance doesn\'t match the addresses. Pick them again.';
+      'Distanța nu corespunde adreselor. Alege-le din nou.';
 
   @override
-  String get kCityToCityErrTooSoon => 'Leave at least 1 hour from now.';
+  String get kCityToCityErrTooSoon => 'Pleacă peste cel puțin 1 oră.';
 
   @override
   String get kCityToCityErrTooFarAhead =>
-      'That\'s too far ahead for this route.';
+      'E prea mult în avans pentru această rută.';
 
   @override
   String get kCityToCityErrFareOutOfRange =>
-      'Your fare is outside the range for this route.';
+      'Tariful tău e în afara intervalului pentru această rută.';
 
   @override
   String get kCityToCityErrPaymentNotAllowed =>
-      'That payment method isn\'t offered for City to City.';
+      'Această metodă de plată nu este oferită pentru City to City.';
 
   @override
   String get kCityToCityErrTooMany =>
-      'You have 3 City to City trips under way. Finish or cancel one first.';
+      'Ai 3 călătorii City to City în desfășurare. Finalizează sau anulează una mai întâi.';
 
   @override
-  String get kCityToCityErrOfferGone => 'This offer is no longer available.';
+  String get kCityToCityErrOfferGone =>
+      'Această ofertă nu mai este disponibilă.';
 
   @override
   String get kCityToCityErrNotOpen =>
-      'This trip already has a driver, or it was cancelled.';
+      'Această călătorie are deja un șofer sau a fost anulată.';
 
   @override
   String get kCityToCityErrExpired =>
-      'This request has expired. Plan the trip again.';
+      'Această cerere a expirat. Planifică din nou călătoria.';
 
   @override
   String get kCityToCityErrDriverBusy =>
-      'This driver has just been booked for another trip at that time.';
+      'Acest șofer tocmai a fost rezervat pentru altă călătorie la acea oră.';
 
   @override
   String get kCityToCityErrOnTrip =>
-      'The trip has started. Talk to your driver, or contact support.';
+      'Călătoria a început. Vorbește cu șoferul sau contactează asistența.';
 
   @override
-  String get kCityToCityErrRated => 'You have already rated this trip.';
+  String get kCityToCityErrRated => 'Ai evaluat deja această călătorie.';
 
   @override
-  String get kCityToCityErrOwnTrip => 'You can\'t offer on your own trip.';
+  String get kCityToCityErrOwnTrip =>
+      'Nu poți face o ofertă pentru propria călătorie.';
 
   @override
   String get kCityToCityErrNotForYou =>
-      'This trip starts outside your service area.';
+      'Această călătorie începe în afara zonei tale de serviciu.';
 
   @override
   String get kCityToCityErrDriverNotEligible =>
-      'You can\'t take this route yet.';
+      'Nu poți prelua încă această rută.';
 
   @override
   String get kCityToCityErrLeaveOutOfWindow =>
-      'That time is outside the rider\'s window.';
+      'Ora este în afara intervalului pasagerului.';
 
   @override
-  String get kCityToCityErrBadStep => 'This trip can\'t move to that step now.';
+  String get kCityToCityErrBadStep =>
+      'Această călătorie nu poate trece acum la acel pas.';
 
   @override
   String get kCityToCityErrTooLate =>
-      'It is past the time to leave. Contact support to cancel this trip.';
+      'Ora de plecare a trecut. Contactează asistența pentru a anula această călătorie.';
 
   @override
   String get kCityToCityErrDrivingSinceSet =>
-      'Your driving start date is already on file. Ask support to change it.';
+      'Data la care ai început să conduci este deja înregistrată. Cere asistenței să o modifice.';
 
   @override
   String get kCityToCityErrBadDate =>
-      'Enter the date your driving licence was first issued.';
+      'Introdu data la care ți-a fost eliberat prima dată permisul de conducere.';
 
   @override
   String get kCityToCityErrWalletShort =>
-      'Your GET wallet doesn\'t hold enough. Top up, or switch this trip to cash.';
+      'GET wallet nu are destui bani. Reîncarcă sau trece această călătorie pe cash.';
 
   @override
   String get kCityToCityErrAmountChanged =>
-      'The amount changed. Check it and try again.';
+      'Suma s-a schimbat. Verific-o și încearcă din nou.';
 
   @override
   String get kCityToCityErrPayWay =>
-      'That way to pay isn\'t offered here. Pick another.';
+      'Această modalitate de plată nu este oferită aici. Alege alta.';
 
   @override
   String get kCityToCityErrFeesOwed =>
-      'Pay the cancel fee you owe first. Open Wallet to pay it.';
+      'Plătește mai întâi taxa de anulare datorată. Deschide Portofel pentru a o plăti.';
 
   @override
   String get kCityToCityErrNothingToPay =>
-      'There is nothing to pay in the app for this trip.';
+      'Nu ai nimic de plătit în aplicație pentru această călătorie.';
 
   @override
-  String get kCityToCityErrNotDone => 'Pay once the trip is complete.';
+  String get kCityToCityErrNotDone => 'Plătește după ce călătoria se încheie.';
 
   @override
-  String get kCityToCityErrDefaultRule => 'The default rule can\'t be removed.';
+  String get kCityToCityErrDefaultRule =>
+      'Regula implicită nu poate fi ștearsă.';
 
   @override
   String get kCityToCityErrSeatsOff =>
-      'Per-seat trips aren\'t offered here yet.';
+      'Călătoriile pe loc nu sunt încă oferite aici.';
 
   @override
   String get kCityToCityErrNotADriver =>
-      'Only approved drivers can post a trip.';
+      'Doar șoferii aprobați pot publica o călătorie.';
 
   @override
-  String get kCityToCityErrBookingClosed => 'Booking for this trip has closed.';
+  String get kCityToCityErrBookingClosed =>
+      'Rezervările pentru această călătorie s-au închis.';
 
   @override
-  String get kCityToCityErrNoSeats => 'Not enough seats are left on this trip.';
+  String get kCityToCityErrNoSeats =>
+      'Nu au mai rămas destule locuri în această călătorie.';
 
   @override
   String get kCityToCityErrTooManySeats =>
-      'That is more seats than one booking can take.';
+      'Sunt mai multe locuri decât poate cuprinde o rezervare.';
 
   @override
-  String get kCityToCityErrWomenOnly => 'This trip is for women only.';
+  String get kCityToCityErrWomenOnly =>
+      'Această călătorie este doar pentru femei.';
 
   @override
   String get kCityToCityErrDoorOff =>
-      'This trip has no door pickup. Pick a meeting point.';
+      'Această călătorie nu are preluare de la ușă. Alege un punct de întâlnire.';
 
   @override
   String get kCityToCityErrDoorTooFar =>
-      'Your address is too far off the route. Pick a meeting point.';
+      'Adresa ta este prea departe de traseu. Alege un punct de întâlnire.';
 
   @override
-  String get kCityToCityErrNoParcels => 'This trip can\'t take that parcel.';
+  String get kCityToCityErrNoParcels =>
+      'Această călătorie nu poate lua acel colet.';
 
   @override
-  String get kCityToCityErrNoRepeat => 'That repeat isn\'t offered here.';
+  String get kCityToCityErrNoRepeat => 'Această repetare nu este oferită aici.';
 
   @override
-  String get kCityToCityErrNames => 'Name each passenger, one a seat.';
+  String get kCityToCityErrNames =>
+      'Scrie numele fiecărui pasager, câte unul pe loc.';
 
   @override
   String get kCityToCityErrAlreadyBooked =>
-      'You already have seats on this trip.';
+      'Ai deja locuri în această călătorie.';
 
   @override
   String get kCityToCityErrSeatTrip =>
-      'Cancel the posted trip, or decline the request.';
+      'Anulează călătoria publicată sau refuză cererea.';
 
   @override
   String get kCityToCityErrDriverBlocked =>
-      'You blocked this driver. Unblock them in Settings › Blocked drivers to book them.';
+      'Ai blocat acest șofer. Deblochează-l în Setări › Șoferi blocați pentru a-l rezerva.';
 
   @override
-  String get kCityToCityYearDrivingOne => '1 year of driving';
+  String get kCityToCityYearDrivingOne => '1 an de condus';
 
   @override
   String kCityToCityYearsDriving(String years) {
-    return '$years years of driving';
+    return '$years ani de condus';
   }
 
   @override
-  String get kCityToCityCantTakeYet => 'You can\'t take this route yet';
+  String get kCityToCityCantTakeYet => 'Nu poți prelua încă această rută';
 
   @override
   String kCityToCityNeeds(String needs) {
-    return 'Needs: $needs';
+    return 'Necesită: $needs';
   }
 
   @override
   String get kCityToCityAddLicenceDate =>
-      'Add when your licence was first issued.';
+      'Adaugă data primei eliberări a permisului.';
 
   @override
-  String get kCityToCityYouHaveOneYear => 'You have 1 year of driving.';
+  String get kCityToCityYouHaveOneYear => 'Ai 1 an de condus.';
 
   @override
   String kCityToCityYouHaveYears(String years) {
-    return 'You have $years years of driving.';
+    return 'Ai $years ani de condus.';
   }
 
   @override
-  String get kCityToCityRider => 'Rider';
+  String get kCityToCityRider => 'Pasager';
 
   @override
   String get kCityToCityOpensWhenApproved =>
-      'City to City opens once your partner account is approved.';
+      'City to City se deschide după ce contul tău de partener este aprobat.';
 
   @override
   String get kCityToCityNoServiceArea =>
-      'Your service area isn\'t set. Ask support to add the states you drive in.';
+      'Zona ta de serviciu nu este setată. Cere asistenței să adauge statele în care conduci.';
 
   @override
-  String get kCityToCityPersonOne => '1 person';
+  String get kCityToCityPersonOne => '1 persoană';
 
   @override
   String kCityToCityPeopleMany(String count) {
-    return '$count people';
+    return '$count persoane';
   }
 
   @override
   String kCityToCityNewRider(String name) {
-    return '$name, new rider';
+    return '$name, pasager nou';
   }
 
   @override
@@ -36233,103 +36354,104 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kCityToCityBookedWhen(String time, String people) {
-    return '$time, whole car, $people';
+    return '$time, mașină întreagă, $people';
   }
 
   @override
   String kCityToCityCommission(String percent) {
-    return 'Commission $percent%';
+    return 'Comision $percent%';
   }
 
   @override
   String kCityToCityCommissionRange(String low, String high) {
-    return 'Commission $low% to $high%';
+    return 'Comision între $low% și $high%';
   }
 
   @override
   String kCityToCityKeepLine(String price, String keep, String percent) {
-    return '$price, you keep $keep after $percent%';
+    return '$price, îți rămân $keep după $percent%';
   }
 
   @override
   String kCityToCityOfferBetween(String low, String high) {
-    return 'Offer between $low and $high.';
+    return 'Oferă între $low și $high.';
   }
 
   @override
   String kCityToCityOfferSent(String price) {
-    return 'Offer of $price sent. Waiting for the rider.';
+    return 'Oferta de $price a fost trimisă. Se așteaptă pasagerul.';
   }
 
   @override
-  String get kCityToCityOnMyWay => 'On my way';
+  String get kCityToCityOnMyWay => 'Sunt pe drum';
 
   @override
-  String get kCityToCityRiderPickedUp => 'Rider picked up';
+  String get kCityToCityRiderPickedUp => 'Pasager preluat';
 
   @override
-  String get kCityToCityCompleteTrip => 'Complete trip';
+  String get kCityToCityCompleteTrip => 'Finalizează călătoria';
 
   @override
-  String get kCityToCityTagOffered => 'Offered';
+  String get kCityToCityTagOffered => 'Ofertată';
 
   @override
-  String get kCityToCityTagRequest => 'Request';
+  String get kCityToCityTagRequest => 'Cerere';
 
   @override
-  String get kCityToCityTagOnTheWay => 'On the way';
+  String get kCityToCityTagOnTheWay => 'Pe drum';
 
   @override
-  String get kCityToCityTagDone => 'Done';
+  String get kCityToCityTagDone => 'Gata';
 
   @override
-  String get kCityToCityMyTrips => 'My trips';
+  String get kCityToCityMyTrips => 'Călătoriile mele';
 
   @override
   String kCityToCityMyTripsCount(String count) {
-    return 'My trips ($count)';
+    return 'Călătoriile mele ($count)';
   }
 
   @override
   String get kCityToCityDriverDropped =>
-      'Your request is open to drivers again, and no fee applies.';
+      'Cererea ta este din nou deschisă șoferilor, fără nicio taxă.';
 
   @override
-  String get kCityToCityGiveUpFree => 'Giving up this trip is free.';
+  String get kCityToCityGiveUpFree =>
+      'Renunțarea la această călătorie este gratuită.';
 
   @override
   String kCityToCityGiveUpCosts(String fee) {
-    return 'Giving up this trip costs $fee.';
+    return 'Renunțarea la această călătorie costă $fee.';
   }
 
   @override
   String kCityToCityGiveUpFreeOneHour(String fee) {
-    return 'Free until 1 hour before leaving, then $fee.';
+    return 'Gratuit până cu 1 oră înainte de plecare, apoi $fee.';
   }
 
   @override
   String kCityToCityGiveUpFreeHours(String hours, String fee) {
-    return 'Free until $hours hours before leaving, then $fee.';
+    return 'Gratuit până cu $hours ore înainte de plecare, apoi $fee.';
   }
 
   @override
   String kCityToCityWayMix(String coins, String value, String wallet) {
-    return '$coins coins ($value) + $wallet from the wallet';
+    return '$coins coins ($value) + $wallet din portofel';
   }
 
   @override
   String kCityToCityWayNoCoins(String wallet) {
-    return 'No coins: $wallet from the wallet';
+    return 'Fără coins: $wallet din portofel';
   }
 
   @override
   String kCityToCityWayBalance(String balance) {
-    return 'Balance $balance';
+    return 'Sold $balance';
   }
 
   @override
   String kCityToCityWayCoinsShort(String coins, String value) {
-    return '$coins coins = $value: not enough';
+    return '$coins coins = $value: nu ajung';
   }
 
   @override
@@ -36338,109 +36460,112 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityPayTripFare => 'Trip fare';
+  String get kCityToCityPayTripFare => 'Tariful călătoriei';
 
   @override
-  String get kCityToCityPayCancelFeeOwed => 'Cancel fee owed';
+  String get kCityToCityPayCancelFeeOwed => 'Taxă de anulare datorată';
 
   @override
-  String get kCityToCityPayFromCoins => 'From coins';
+  String get kCityToCityPayFromCoins => 'Din coins';
 
   @override
-  String get kCityToCityPayShortBy => 'Short by';
+  String get kCityToCityPayShortBy => 'Lipsesc';
 
   @override
-  String get kCityToCityPayPaidInCoins => 'Paid in coins';
+  String get kCityToCityPayPaidInCoins => 'Plătit în coins';
 
   @override
-  String get kCityToCityPayHeldInCoins => 'Held in coins';
+  String get kCityToCityPayHeldInCoins => 'Blocat în coins';
 
   @override
-  String get kCityToCityPayYouPayNow => 'You pay now';
+  String get kCityToCityPayYouPayNow => 'Plătești acum';
 
   @override
-  String get kCityToCityPayHeldFromWallet => 'Held from GET.wallet';
+  String get kCityToCityPayHeldFromWallet => 'Blocat din GET.wallet';
 
   @override
   String kCityToCityTopUp(String amount) {
-    return 'Top up $amount';
+    return 'Reîncarcă $amount';
   }
 
   @override
   String kCityToCityPayAmount(String amount) {
-    return 'Pay $amount';
+    return 'Plătește $amount';
   }
 
   @override
   String kCityToCityAcceptAndHold(String amount) {
-    return 'Accept and hold $amount';
+    return 'Acceptă și blochează $amount';
   }
 
   @override
   String kCityToCityDuesOne(String amount, String trips) {
-    return 'Includes $amount cancel fee you owe from $trips.';
+    return 'Include taxa de anulare de $amount pe care o datorezi pentru $trips.';
   }
 
   @override
   String kCityToCityDuesMany(String amount, String trips) {
-    return 'Includes $amount cancel fees you owe from $trips.';
+    return 'Include taxele de anulare de $amount pe care le datorezi pentru $trips.';
   }
 
   @override
   String kCityToCityCollectInCash(String amount) {
-    return 'collect $amount in cash';
+    return 'încasează $amount cash';
   }
 
   @override
-  String get kCityToCityDriverPaidHeld => 'Paid in app, held';
+  String get kCityToCityDriverPaidHeld => 'Plătit în aplicație, blocat';
 
   @override
-  String get kCityToCityDriverPaid => 'Paid in app';
+  String get kCityToCityDriverPaid => 'Plătit în aplicație';
 
   @override
-  String get kCityToCityDriverPaidRefunded => 'Paid in app, given back';
+  String get kCityToCityDriverPaidRefunded => 'Plătit în aplicație, returnat';
 
   @override
-  String get kCityToCityDriverPaidAfter => 'In app, paid after the trip';
+  String get kCityToCityDriverPaidAfter =>
+      'În aplicație, plătit după călătorie';
 
   @override
-  String get kCityToCityDriverRiderPaysInApp => 'the rider pays in the app';
+  String get kCityToCityDriverRiderPaysInApp =>
+      'pasagerul plătește în aplicație';
 
   @override
-  String get kCityToCityRiderInAppHeld => 'In app, held';
+  String get kCityToCityRiderInAppHeld => 'În aplicație, blocat';
 
   @override
-  String get kCityToCityRiderInAppPaid => 'In app, paid';
+  String get kCityToCityRiderInAppPaid => 'În aplicație, plătit';
 
   @override
-  String get kCityToCityRiderInAppAfter => 'In app, after the trip';
+  String get kCityToCityRiderInAppAfter => 'În aplicație, după călătorie';
 
   @override
   String kCityToCityAlsoCollect(String amount) {
-    return 'Also collect $amount the rider owes for a cancelled trip.';
+    return 'Încasează și $amount pe care pasagerul îi datorează pentru o călătorie anulată.';
   }
 
   @override
-  String get kCityToCityOwedFromTopup => 'taken from your next top-up';
+  String get kCityToCityOwedFromTopup => 'luată din următoarea ta reîncărcare';
 
   @override
-  String get kCityToCityOwedNextInApp => 'added to your next in-app payment';
+  String get kCityToCityOwedNextInApp =>
+      'adăugată la următoarea ta plată în aplicație';
 
   @override
   String get kCityToCityOwedNextCash =>
-      'collected by the driver of your next cash trip';
+      'încasată de șoferul următoarei tale călătorii cu plata cash';
 
   @override
   String kCityToCityOwedOtherwise(String ways) {
-    return 'Otherwise it is $ways.';
+    return 'Altfel, este $ways.';
   }
 
   @override
   String kCityToCityOwedOr(String first, String second) {
-    return '$first, or $second';
+    return '$first sau $second';
   }
 
   @override
   String get kCityToCityOwedBlock =>
-      'New City to City trips can be booked once it is paid.';
+      'Poți rezerva noi călătorii City to City după ce este plătită.';
 }

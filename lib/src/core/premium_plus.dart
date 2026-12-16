@@ -7,7 +7,7 @@
 // supabase/tests/premium_getplus_0316.sql checks it on the same cases.
 import '../l10n/l10n.dart' show appText;
 import 'commission.dart' show Geo;
-import 'family.dart' show possessive;
+import 'family.dart' show familyHostSentence;
 import 'format.dart' show formatMoney;
 
 /// The admin page's key (grantable to sub-admins).
@@ -558,7 +558,7 @@ String plusBannerLine(PlusBenefits b) {
 /// "Covered by Karpal's family plan" (a family host's GET.Plus, 0323).
 String plusFamilyLine(String? hostName) {
   final host = hostName?.trim() ?? '';
-  return host.isEmpty ? appText.kPremiumPlusCoveredByYourFamily : appText.kPremiumPlusCoveredByHost(possessive(host));
+  return host.isEmpty ? appText.kPremiumPlusCoveredByYourFamily : familyHostSentence(host, appText.kPremiumPlusCoveredByHost, appText.kPremiumPlusCoveredByHostS);
 }
 
 /// premium_plus_terms: the rules at a place and the caller's membership.

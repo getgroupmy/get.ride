@@ -38159,11 +38159,17 @@ abstract class AppLocalizations {
   /// **'Covered by your family plan'**
   String get kPremiumPlusCoveredByYourFamily;
 
-  /// GET.Plus from a family host. {hostPossessive} is the host's name with an English possessive, e.g. "Karpal's".
+  /// GET.Plus from a family host. {host} is the host's first name ("Karpal").
   ///
   /// In en, this message translates to:
-  /// **'Covered by {hostPossessive} family plan'**
-  String kPremiumPlusCoveredByHost(String hostPossessive);
+  /// **'Covered by {host}\'s family plan'**
+  String kPremiumPlusCoveredByHost(String host);
+
+  /// Same as kPremiumPlusCoveredByHost for a first name ending in s ("James' family plan"); translate it the same way.
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by {host}\' family plan'**
+  String kPremiumPlusCoveredByHostS(String host);
 
   /// A GET.Plus membership's status.
   ///

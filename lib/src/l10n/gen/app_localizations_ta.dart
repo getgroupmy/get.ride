@@ -21606,962 +21606,978 @@ class AppLocalizationsTa extends AppLocalizations {
   String get familyCheckCode => 'குறியீட்டைச் சரிபார்';
 
   @override
-  String get kHelpKb1Title => 'How do I sign up?';
+  String get kHelpKb1Title => 'நான் எப்படிப் பதிவுசெய்வது?';
 
   @override
   String get kHelpKb1Answer =>
-      'Enter your mobile number on the first screen and tap Sign up & send code. We text you a 6-digit code; type it in, then choose a 6-digit sign-in PIN. You can add a friend\'s referral code on the same step.\n\nIf the operator has paused new sign-ups, a number with no account is told so and cannot register yet; existing accounts can still sign in.';
+      'முதல் திரையில் உங்கள் கைப்பேசி எண்ணை உள்ளிட்டு, பதிவுசெய்து குறியீட்டை அனுப்பு என்பதைத் தட்டவும். 6 இலக்கக் குறியீட்டை SMS மூலம் அனுப்புவோம்; அதை உள்ளிட்டு, 6 இலக்க உள்நுழைவு PIN-ஐத் தேர்ந்தெடுக்கவும். அதே படியில் நண்பரின் பரிந்துரைக் குறியீட்டையும் சேர்க்கலாம்.\n\nஇயக்குநர் புதிய பதிவுகளை இடைநிறுத்தியிருந்தால், கணக்கு இல்லாத எண்ணுக்கு அது தெரிவிக்கப்படும், இப்போதைக்குப் பதிவுசெய்ய முடியாது; ஏற்கனவே உள்ள கணக்குகள் உள்நுழையலாம்.';
 
   @override
-  String get kHelpKb2Title => 'How do I sign in?';
+  String get kHelpKb2Title => 'நான் எப்படி உள்நுழைவது?';
 
   @override
   String get kHelpKb2Answer =>
-      'Enter your mobile number. If you already have an account, type your 6-digit PIN; no SMS is needed, and the same PIN works on any device. After 5 wrong PINs, sign-in is locked for 15 minutes.';
+      'உங்கள் கைப்பேசி எண்ணை உள்ளிடவும். ஏற்கனவே கணக்கு இருந்தால், உங்கள் 6 இலக்க PIN-ஐ உள்ளிடவும்; SMS தேவையில்லை, அதே PIN எந்தச் சாதனத்திலும் வேலை செய்யும். 5 முறை தவறான PIN உள்ளிட்டால், உள்நுழைவு 15 நிமிடங்களுக்குப் பூட்டப்படும்.';
 
   @override
-  String get kHelpKb3Title => 'I forgot my PIN';
+  String get kHelpKb3Title => 'என் PIN மறந்துவிட்டது';
 
   @override
   String get kHelpKb3Answer =>
-      'On the PIN screen tap Forgot PIN? Verify by SMS. We text a code to your number; enter it and choose a new PIN.\n\nAlready signed in? Go to Settings > Change sign-in PIN and choose Forgot PIN? there: the code goes to your account\'s own number.';
+      'PIN திரையில் PIN மறந்துவிட்டதா? SMS மூலம் சரிபார் என்பதைத் தட்டவும். உங்கள் எண்ணுக்கு ஒரு குறியீட்டை அனுப்புவோம்; அதை உள்ளிட்டு புதிய PIN-ஐத் தேர்ந்தெடுக்கவும்.\n\nஏற்கனவே உள்நுழைந்துள்ளீர்களா? அமைப்புகள் > உள்நுழைவு PIN மாற்று என்பதற்குச் சென்று அங்கே PIN மறந்துவிட்டதா? என்பதைத் தேர்ந்தெடுக்கவும்: குறியீடு உங்கள் கணக்கின் சொந்த எண்ணுக்கு அனுப்பப்படும்.';
 
   @override
-  String get kHelpKb3Action => 'Change sign-in PIN';
+  String get kHelpKb3Action => 'உள்நுழைவு PIN மாற்று';
 
   @override
-  String get kHelpKb4Title => 'How do I change my PIN?';
+  String get kHelpKb4Title => 'என் PIN-ஐ எப்படி மாற்றுவது?';
 
   @override
   String get kHelpKb4Answer =>
-      'Go to Settings > Change sign-in PIN. Enter your current PIN, choose a new 6-digit PIN and type it again. The new PIN works straight away in both GET.ride apps.';
+      'அமைப்புகள் > உள்நுழைவு PIN மாற்று என்பதற்குச் செல்லவும். தற்போதைய PIN-ஐ உள்ளிட்டு, புதிய 6 இலக்க PIN-ஐத் தேர்ந்தெடுத்து மீண்டும் உள்ளிடவும். புதிய PIN இரண்டு GET.ride செயலிகளிலும் உடனே வேலை செய்யும்.';
 
   @override
-  String get kHelpKb4Action => 'Change sign-in PIN';
+  String get kHelpKb4Action => 'உள்நுழைவு PIN மாற்று';
 
   @override
-  String get kHelpKb5Title => 'I\'m not getting the SMS code';
+  String get kHelpKb5Title => 'எனக்கு SMS குறியீடு வரவில்லை';
 
   @override
   String get kHelpKb5Answer =>
-      'Check the number and country code are right, wait a minute, then tap Resend code. Make sure your phone has signal and is not blocking messages from unknown senders. If it still does not arrive, the Connection diagnostics button on the phone-number screen checks the connection and can send a test code.';
+      'எண்ணும் நாட்டுக் குறியீடும் சரியா எனச் சரிபார்த்து, ஒரு நிமிடம் காத்திருந்து, பிறகு குறியீட்டை மீண்டும் அனுப்பு என்பதைத் தட்டவும். உங்கள் தொலைபேசியில் சிக்னல் இருப்பதையும், தெரியாத அனுப்புநர்களின் செய்திகளைத் தடுக்காததையும் உறுதிசெய்யவும். இன்னும் வரவில்லை என்றால், தொலைபேசி எண் திரையிலுள்ள இணைப்புக் கண்டறிதல் பொத்தான் இணைப்பைச் சரிபார்த்து, சோதனைக் குறியீட்டை அனுப்பும்.';
 
   @override
-  String get kHelpKb6Title => 'How do I change my phone number?';
+  String get kHelpKb6Title => 'என் தொலைபேசி எண்ணை எப்படி மாற்றுவது?';
 
   @override
   String get kHelpKb6Answer =>
-      'Go to Settings > Change phone number and enter the new number. We text a code to it; the change takes effect once you enter the code. Your sign-in PIN stays the same. A number that already belongs to another account cannot be used.';
+      'அமைப்புகள் > தொலைபேசி எண்ணை மாற்று என்பதற்குச் சென்று புதிய எண்ணை உள்ளிடவும். அந்த எண்ணுக்கு ஒரு குறியீட்டை அனுப்புவோம்; குறியீட்டை உள்ளிட்டதும் மாற்றம் நடைமுறைக்கு வரும். உங்கள் உள்நுழைவு PIN மாறாது. வேறொரு கணக்குக்குச் சொந்தமான எண்ணைப் பயன்படுத்த முடியாது.';
 
   @override
-  String get kHelpKb6Action => 'Change phone number';
+  String get kHelpKb6Action => 'தொலைபேசி எண்ணை மாற்று';
 
   @override
-  String get kHelpKb7Title => 'How do I change my name or profile photo?';
+  String get kHelpKb7Title =>
+      'என் பெயர் அல்லது சுயவிவரப் படத்தை எப்படி மாற்றுவது?';
 
   @override
   String get kHelpKb7Answer =>
-      'Open Account > Edit profile (or tap your name at the top of the menu). You can change your name and email and take or choose a profile photo. Drivers see your photo when they pick you up.';
+      'கணக்கு > சுயவிவரத்தைத் திருத்து என்பதைத் திறக்கவும் (அல்லது மெனுவின் மேலே உள்ள உங்கள் பெயரைத் தட்டவும்). உங்கள் பெயர், மின்னஞ்சலை மாற்றலாம், சுயவிவரப் படத்தை எடுக்கலாம் அல்லது தேர்ந்தெடுக்கலாம். உங்களை ஏற்றும்போது ஓட்டுநர்கள் உங்கள் படத்தைப் பார்ப்பார்கள்.';
 
   @override
-  String get kHelpKb7Action => 'Edit profile';
+  String get kHelpKb7Action => 'சுயவிவரத்தைத் திருத்து';
 
   @override
-  String get kHelpKb8Title => 'How do I switch to dark mode?';
+  String get kHelpKb8Title => 'இருண்ட பயன்முறைக்கு எப்படி மாறுவது?';
 
   @override
   String get kHelpKb8Answer =>
-      'Go to Settings > Appearance and choose Light, Dark or System. System follows your phone\'s setting.';
+      'அமைப்புகள் > தோற்றம் என்பதற்குச் சென்று ஒளி, இருள் அல்லது சிஸ்டம் என்பதைத் தேர்ந்தெடுக்கவும். சிஸ்டம் உங்கள் தொலைபேசியின் அமைப்பைப் பின்பற்றும்.';
 
   @override
-  String get kHelpKb8Action => 'Open Settings';
+  String get kHelpKb8Action => 'அமைப்புகளைத் திற';
 
   @override
-  String get kHelpKb9Title => 'What do the tabs do?';
+  String get kHelpKb9Title => 'தாவல்கள் என்ன செய்கின்றன?';
 
   @override
   String get kHelpKb9Answer =>
-      'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings. The menu button opens the side menu with the same pages. Account > User guide explains every part of the app.';
+      'Ride பயணத்தை முன்பதிவு செய்கிறது, Trips உங்கள் வரலாற்றைப் பட்டியலிடுகிறது, வாலட் உங்கள் இருப்புகளை வைத்திருக்கிறது, Drive பங்குதாரர்களுக்கானது, கணக்கு தாவலில் உங்கள் சுயவிவரம், பாதுகாப்பு, அமைப்புகள் உள்ளன. மெனு பொத்தான் அதே பக்கங்களுடன் பக்க மெனுவைத் திறக்கும். கணக்கு > பயனர் வழிகாட்டி செயலியின் ஒவ்வொரு பகுதியையும் விளக்குகிறது.';
 
   @override
-  String get kHelpKb9Action => 'Open the user guide';
+  String get kHelpKb9Action => 'பயனர் வழிகாட்டியைத் திற';
 
   @override
-  String get kHelpKb10Title => 'How do I book a ride?';
+  String get kHelpKb10Title => 'பயணத்தை எப்படி முன்பதிவு செய்வது?';
 
   @override
   String get kHelpKb10Answer =>
-      'On Ride, the pickup is your current location. Tap Where to?, search for your destination, pick a recent or saved place, or choose on the map. Pick a service, pay by cash or GET.wallet, add a note for the driver if you like, and tap Find a driver. Nearby drivers are asked straight away; a request nobody accepts expires after 7 minutes.';
+      'Ride-இல், ஏற்றும் இடம் உங்கள் தற்போதைய இருப்பிடமாகும். எங்கே? என்பதைத் தட்டி, சேருமிடத்தைத் தேடுங்கள், சமீபத்திய அல்லது சேமித்த இடத்தைத் தேர்ந்தெடுங்கள், அல்லது வரைபடத்தில் தேர்ந்தெடுங்கள். ஒரு சேவையைத் தேர்ந்தெடுத்து, ரொக்கம் அல்லது GET.wallet மூலம் செலுத்தி, விரும்பினால் ஓட்டுநருக்குக் குறிப்பைச் சேர்த்து, ஓட்டுநரைத் தேடு என்பதைத் தட்டவும். அருகிலுள்ள ஓட்டுநர்களிடம் உடனே கேட்கப்படும்; யாரும் ஏற்காத கோரிக்கை 7 நிமிடங்களுக்குப் பிறகு காலாவதியாகும்.';
 
   @override
-  String get kHelpKb10Action => 'Book a ride';
+  String get kHelpKb10Action => 'பயணத்தை முன்பதிவு செய்';
 
   @override
-  String get kHelpKb11Title => 'How is the fare calculated?';
+  String get kHelpKb11Title => 'கட்டணம் எப்படிக் கணக்கிடப்படுகிறது?';
 
   @override
   String get kHelpKb11Answer =>
-      'The fare is estimated from the route\'s distance and time, using live traffic where it is available, and priced on the service you pick. Estimated tolls are shown separately and are not included in the fare. Where offers are allowed you can set your own fare before booking (from 70% to 400% of the recommended fare).';
+      'பாதையின் தூரம், நேரம் ஆகியவற்றைக் கொண்டு, கிடைக்கும் இடங்களில் நேரடிப் போக்குவரத்துத் தகவலைப் பயன்படுத்தி, நீங்கள் தேர்ந்தெடுக்கும் சேவையின்படி கட்டணம் மதிப்பிடப்படுகிறது. மதிப்பிடப்பட்ட சுங்கக் கட்டணம் தனியாகக் காட்டப்படும், அது கட்டணத்தில் சேர்க்கப்படாது. சலுகைகள் அனுமதிக்கப்படும் இடங்களில், முன்பதிவுக்கு முன் உங்கள் சொந்தக் கட்டணத்தை அமைக்கலாம் (பரிந்துரைக்கப்பட்ட கட்டணத்தின் 70% முதல் 400% வரை).';
 
   @override
-  String get kHelpKb12Title => 'Can I offer my own fare?';
+  String get kHelpKb12Title => 'நானே கட்டணத்தை வழங்கலாமா?';
 
   @override
   String get kHelpKb12Answer =>
-      'Where offers are allowed in your area, the booking sheet shows the recommended fare with − and + buttons, and you can type your own amount from 70% to 400% of it. Drivers may also send you a counter-offer while you wait; accept it, decline it, or raise your fare. Only one driver\'s offer stands at a time.';
+      'உங்கள் பகுதியில் சலுகைகள் அனுமதிக்கப்பட்டால், முன்பதிவுத் தாள் பரிந்துரைக்கப்பட்ட கட்டணத்தை − மற்றும் + பொத்தான்களுடன் காட்டும், அதன் 70% முதல் 400% வரை உங்கள் சொந்தத் தொகையை உள்ளிடலாம். நீங்கள் காத்திருக்கும்போது ஓட்டுநர்கள் எதிர்ச் சலுகையும் அனுப்பலாம்; அதை ஏற்கலாம், நிராகரிக்கலாம் அல்லது உங்கள் கட்டணத்தை உயர்த்தலாம். ஒரே நேரத்தில் ஒரு ஓட்டுநரின் சலுகை மட்டுமே நிற்கும்.';
 
   @override
-  String get kHelpKb12Action => 'Book a ride';
+  String get kHelpKb12Action => 'பயணத்தை முன்பதிவு செய்';
 
   @override
-  String get kHelpKb13Title => 'How do I raise my fare while waiting?';
+  String get kHelpKb13Title =>
+      'காத்திருக்கும்போது கட்டணத்தை எப்படி உயர்த்துவது?';
 
   @override
   String get kHelpKb13Answer =>
-      'While your request is still looking for a driver, use the raise buttons (+RM1, +RM5 or +RM10) on the ride screen. A raise can take the fare up to 4 times the first quote; it clears any standing driver offer and alerts drivers again. If nobody has accepted after a while the app offers to raise the fare for you.';
+      'உங்கள் கோரிக்கை இன்னும் ஓட்டுநரைத் தேடிக்கொண்டிருக்கும்போது, பயணத் திரையிலுள்ள உயர்த்தும் பொத்தான்களைப் (+RM1, +RM5 அல்லது +RM10) பயன்படுத்தவும். உயர்வு கட்டணத்தை முதல் மதிப்பீட்டின் 4 மடங்கு வரை கொண்டுசெல்லலாம்; இது நிலுவையிலுள்ள ஓட்டுநர் சலுகையை நீக்கி, ஓட்டுநர்களுக்கு மீண்டும் தெரிவிக்கும். சிறிது நேரத்துக்குப் பிறகும் யாரும் ஏற்கவில்லை என்றால், உங்களுக்காகக் கட்டணத்தை உயர்த்தச் செயலி பரிந்துரைக்கும்.';
 
   @override
-  String get kHelpKb14Title => 'A driver offered a different price';
+  String get kHelpKb14Title => 'ஓட்டுநர் வேறு விலையை வழங்கினார்';
 
   @override
   String get kHelpKb14Answer =>
-      'A driver\'s counter-offer appears as a card on the ride screen with their car and rating. Accept to book that driver at their price, or Decline to keep waiting at your fare. An offer stands for 45 seconds; if a newer offer replaces it, only the one shown can be accepted.';
+      'ஓட்டுநரின் எதிர்ச் சலுகை, அவரது கார், மதிப்பீட்டுடன் பயணத் திரையில் ஓர் அட்டையாகத் தோன்றும். அந்த ஓட்டுநரை அவரது விலையில் முன்பதிவு செய்ய ஏற்கவும் என்பதைத் தட்டவும், அல்லது உங்கள் கட்டணத்திலேயே காத்திருக்க நிராகரி என்பதைத் தட்டவும். சலுகை 45 வினாடிகள் நிற்கும்; புதிய சலுகை அதை மாற்றினால், காட்டப்படும் சலுகையை மட்டுமே ஏற்க முடியும்.';
 
   @override
-  String get kHelpKb15Title => 'Can I add stops on the way?';
+  String get kHelpKb15Title => 'வழியில் நிறுத்தங்களைச் சேர்க்கலாமா?';
 
   @override
   String get kHelpKb15Answer =>
-      'Yes. On the booking sheet tap Add another stop. You can add up to 4 stops between the pickup and the destination; they are visited in order, and the route and the fare go through them. The driver sees every stop.';
+      'ஆம். முன்பதிவுத் தாளில் மற்றொரு நிறுத்தத்தைச் சேர் என்பதைத் தட்டவும். ஏற்றும் இடத்துக்கும் சேருமிடத்துக்கும் இடையே 4 நிறுத்தங்கள் வரை சேர்க்கலாம்; அவை வரிசைப்படி செல்லப்படும், பாதையும் கட்டணமும் அவற்றின் வழியாகக் கணக்கிடப்படும். ஓட்டுநர் ஒவ்வொரு நிறுத்தத்தையும் பார்ப்பார்.';
 
   @override
-  String get kHelpKb15Action => 'Book a ride';
+  String get kHelpKb15Action => 'பயணத்தை முன்பதிவு செய்';
 
   @override
-  String get kHelpKb16Title => 'How do I book a ride for someone else?';
+  String get kHelpKb16Title =>
+      'வேறொருவருக்குப் பயணத்தை எப்படி முன்பதிவு செய்வது?';
 
   @override
   String get kHelpKb16Answer =>
-      'On the booking sheet choose Book for someone else and enter the passenger\'s name and phone number, or Choose from contacts. You can book any number of rides for other people, one per passenger, as well as your own. Share the ride link with them so they can follow the car and see the trip code.';
+      'முன்பதிவுத் தாளில் வேறொருவருக்கு முன்பதிவு செய் என்பதைத் தேர்ந்தெடுத்து, பயணியின் பெயரையும் தொலைபேசி எண்ணையும் உள்ளிடவும், அல்லது தொடர்புகளிலிருந்து தேர்ந்தெடுக்கவும். உங்கள் சொந்தப் பயணத்துடன், மற்றவர்களுக்கு எத்தனை பயணங்களை வேண்டுமானாலும் முன்பதிவு செய்யலாம், ஒரு பயணிக்கு ஒன்று. அவர்கள் காரைப் பின்தொடர்ந்து பயணக் குறியீட்டைப் பார்க்க, பயண இணைப்பை அவர்களுடன் பகிரவும்.';
 
   @override
-  String get kHelpKb16Action => 'Book a ride';
+  String get kHelpKb16Action => 'பயணத்தை முன்பதிவு செய்';
 
   @override
-  String get kHelpKb17Title => 'How do I save Home and Work?';
+  String get kHelpKb17Title => 'வீடு, பணியிடத்தை எப்படிச் சேமிப்பது?';
 
   @override
   String get kHelpKb17Answer =>
-      'On Where to?, open the Saved tab. Set Home and Work, and add any other places you go to often, each with an entrance to wait at. Saved places are kept on your account and only you can see them. You need to be signed in.';
+      'எங்கே? என்பதில் சேமித்தவை தாவலைத் திறக்கவும். வீடு, பணியிடத்தை அமைத்து, நீங்கள் அடிக்கடி செல்லும் பிற இடங்களையும் சேர்க்கவும், ஒவ்வொன்றுக்கும் காத்திருக்க ஒரு நுழைவாயிலுடன். சேமித்த இடங்கள் உங்கள் கணக்கில் வைக்கப்படும், அவற்றை நீங்கள் மட்டுமே பார்க்க முடியும். நீங்கள் உள்நுழைந்திருக்க வேண்டும்.';
 
   @override
-  String get kHelpKb17Action => 'Book a ride';
+  String get kHelpKb17Action => 'பயணத்தை முன்பதிவு செய்';
 
   @override
-  String get kHelpKb18Title => 'Can I pay by cash or wallet?';
+  String get kHelpKb18Title => 'ரொக்கம் அல்லது வாலட் மூலம் செலுத்தலாமா?';
 
   @override
   String get kHelpKb18Answer =>
-      'Choose cash or GET.wallet on the booking sheet before you book. If you have GET.coin, you can also switch on GET.coin to take part of the fare off at drop-off; you pay the rest as usual.';
+      'முன்பதிவு செய்வதற்கு முன், முன்பதிவுத் தாளில் ரொக்கம் அல்லது GET.wallet-ஐத் தேர்ந்தெடுக்கவும். உங்களிடம் GET.coin இருந்தால், இறங்கும்போது கட்டணத்தின் ஒரு பகுதியைக் கழிக்க GET.coin-ஐயும் இயக்கலாம்; மீதியை வழக்கம்போல் செலுத்துவீர்கள்.';
 
   @override
-  String get kHelpKb19Title => 'Do promo codes work?';
+  String get kHelpKb19Title => 'ப்ரோமோ குறியீடுகள் வேலை செய்யுமா?';
 
   @override
   String get kHelpKb19Answer =>
-      'The booking sheet has a promo code box, but no promotions are running at the moment, so codes are not accepted. Ride rewards in GET.coin and referral bonuses are the current ways to save.';
+      'முன்பதிவுத் தாளில் ப்ரோமோ குறியீட்டுப் பெட்டி உள்ளது, ஆனால் இப்போது எந்த விளம்பரச் சலுகையும் இயங்கவில்லை, எனவே குறியீடுகள் ஏற்கப்படாது. GET.coin பயண வெகுமதிகளும் பரிந்துரை போனஸ்களுமே தற்போது சேமிக்கும் வழிகள்.';
 
   @override
-  String get kHelpKb20Title => 'GET.ride is unavailable here';
+  String get kHelpKb20Title => 'GET.ride இங்கே கிடைக்கவில்லை';
 
   @override
   String get kHelpKb20Answer =>
-      'GET.ride only runs inside the regions the operator has set up, and a region can be paused. If your pickup, a stop or the destination is outside them, the app says so and offers to change that point. Try a nearby main road or remove the stop. If you see Service Not Available at sign-in, your network has been blocked; try another connection or contact support.';
+      'இயக்குநர் அமைத்த பகுதிகளுக்குள் மட்டுமே GET.ride இயங்கும், ஒரு பகுதி இடைநிறுத்தப்படலாம். உங்கள் ஏற்றும் இடம், நிறுத்தம் அல்லது சேருமிடம் அவற்றுக்கு வெளியே இருந்தால், செயலி அதைத் தெரிவித்து அந்த இடத்தை மாற்றப் பரிந்துரைக்கும். அருகிலுள்ள பிரதான சாலையை முயலுங்கள் அல்லது நிறுத்தத்தை நீக்குங்கள். உள்நுழையும்போது சேவை கிடைக்கவில்லை எனக் கண்டால், உங்கள் நெட்வொர்க் தடுக்கப்பட்டுள்ளது; வேறு இணைப்பை முயலுங்கள் அல்லது ஆதரவைத் தொடர்புகொள்ளுங்கள்.';
 
   @override
-  String get kHelpKb21Title => 'Can I request a child seat or bring a pet?';
+  String get kHelpKb21Title =>
+      'குழந்தை இருக்கையைக் கோரலாமா அல்லது செல்லப்பிராணியைக் கொண்டுவரலாமா?';
 
   @override
   String get kHelpKb21Answer =>
-      'Open Options on the booking sheet to ask for a child safety seat, say you are travelling with a pet, or that you are more passengers than a standard car seats. Add anything else in the note for your driver.';
+      'குழந்தைப் பாதுகாப்பு இருக்கையைக் கோர, செல்லப்பிராணியுடன் பயணிப்பதைத் தெரிவிக்க, அல்லது சாதாரண காரின் இருக்கைகளைவிட அதிகப் பயணிகள் இருப்பதைத் தெரிவிக்க, முன்பதிவுத் தாளில் விருப்பங்கள் என்பதைத் திறக்கவும். வேறு ஏதேனும் இருந்தால் ஓட்டுநருக்கான குறிப்பில் சேர்க்கவும்.';
 
   @override
-  String get kHelpKb22Title => 'How do I track my driver?';
+  String get kHelpKb22Title => 'என் ஓட்டுநரை எப்படிக் கண்காணிப்பது?';
 
   @override
   String get kHelpKb22Answer =>
-      'Once a driver accepts, the ride screen shows their name, photo, car, plate and rating, and moves their car on the map as they drive to you. It updates live; if you close the app, opening it again returns you to the ride.';
+      'ஓட்டுநர் ஏற்றுக்கொண்டதும், பயணத் திரை அவரது பெயர், படம், கார், பதிவு எண், மதிப்பீட்டைக் காட்டும், அவர் உங்களை நோக்கி ஓட்டும்போது வரைபடத்தில் அவரது கார் நகரும். இது நேரலையில் புதுப்பிக்கப்படும்; செயலியை மூடினாலும், மீண்டும் திறக்கும்போது பயணத்துக்கே திரும்புவீர்கள்.';
 
   @override
-  String get kHelpKb23Title => 'What is the trip code?';
+  String get kHelpKb23Title => 'பயணக் குறியீடு என்றால் என்ன?';
 
   @override
   String get kHelpKb23Answer =>
-      'The trip code is shown on your ride screen until the trip starts. Tell it to the driver when they arrive: they enter it to confirm they have the right passenger before starting the trip. Never share it before the car arrives.';
+      'பயணம் தொடங்கும் வரை பயணக் குறியீடு உங்கள் பயணத் திரையில் காட்டப்படும். ஓட்டுநர் வந்ததும் அதை அவரிடம் சொல்லுங்கள்: பயணத்தைத் தொடங்கும் முன் சரியான பயணியை ஏற்றுகிறாரா என உறுதிப்படுத்த அவர் அதை உள்ளிடுவார். கார் வருவதற்கு முன் அதை ஒருபோதும் பகிர வேண்டாம்.';
 
   @override
-  String get kHelpKb24Title => 'How do I contact my driver?';
+  String get kHelpKb24Title => 'என் ஓட்டுநரை எப்படித் தொடர்புகொள்வது?';
 
   @override
   String get kHelpKb24Answer =>
-      'Use Call or Message on the ride screen once a driver has accepted. Call rings your driver in the app over mobile data or Wi-Fi, without showing either phone number; press and hold Call for an ordinary phone call when their number is available. Message opens the in-app chat for this ride.';
+      'ஓட்டுநர் ஏற்றுக்கொண்டதும் பயணத் திரையிலுள்ள அழைப்பு அல்லது செய்தி என்பதைப் பயன்படுத்தவும். அழைப்பு, இருவரின் தொலைபேசி எண்ணையும் காட்டாமல், மொபைல் டேட்டா அல்லது Wi-Fi வழியாகச் செயலிக்குள் உங்கள் ஓட்டுநரை அழைக்கும்; அவரது எண் கிடைத்தால், சாதாரண தொலைபேசி அழைப்புக்கு அழைப்பு பொத்தானை அழுத்திப் பிடிக்கவும். செய்தி இந்தப் பயணத்துக்கான செயலி அரட்டையைத் திறக்கும்.';
 
   @override
-  String get kHelpKb25Title => 'How do I cancel a ride?';
+  String get kHelpKb25Title => 'பயணத்தை எப்படி ரத்துசெய்வது?';
 
   @override
   String get kHelpKb25Answer =>
-      'Before the trip starts, tap Cancel ride on the ride screen and pick a reason; it is cancelled straight away. Once you are on the trip, the button becomes Request cancellation: the driver is asked to confirm, and the screen shows Cancellation requested until they do.';
+      'பயணம் தொடங்கும் முன், பயணத் திரையில் பயணத்தை ரத்துசெய் என்பதைத் தட்டி ஒரு காரணத்தைத் தேர்ந்தெடுக்கவும்; உடனே ரத்துசெய்யப்படும். பயணத்தில் இருக்கும்போது, பொத்தான் ரத்துசெய்யக் கோரு என மாறும்: ஓட்டுநரிடம் உறுதிப்படுத்தக் கேட்கப்படும், அவர் உறுதிப்படுத்தும் வரை திரை ரத்து கோரப்பட்டது எனக் காட்டும்.';
 
   @override
-  String get kHelpKb26Title => 'My driver cancelled';
+  String get kHelpKb26Title => 'என் ஓட்டுநர் ரத்துசெய்தார்';
 
   @override
   String get kHelpKb26Answer =>
-      'A driver can only cancel before you are on board, and gives a reason, which the ride screen shows. You are not charged for a cancelled ride. You can book another ride from the map straight away.';
+      'நீங்கள் ஏறுவதற்கு முன்பு மட்டுமே ஓட்டுநர் ரத்துசெய்ய முடியும், அவர் ஒரு காரணம் தர வேண்டும், அதைப் பயணத் திரை காட்டும். ரத்துசெய்யப்பட்ட பயணத்துக்கு உங்களிடம் கட்டணம் வசூலிக்கப்படாது. வரைபடத்திலிருந்து உடனே வேறொரு பயணத்தை முன்பதிவு செய்யலாம்.';
 
   @override
-  String get kHelpKb26Action => 'Book a ride';
+  String get kHelpKb26Action => 'பயணத்தை முன்பதிவு செய்';
 
   @override
-  String get kHelpKb27Title => 'How do I share my ride with family?';
+  String get kHelpKb27Title => 'குடும்பத்துடன் என் பயணத்தை எப்படிப் பகிர்வது?';
 
   @override
   String get kHelpKb27Answer =>
-      'Tap the share button on the ride screen. It sends a getride.my link that anyone can open, with or without an account, to follow the car on a map. The link shows the driver, the car and the route, but never phone numbers.';
+      'பயணத் திரையிலுள்ள பகிர் பொத்தானைத் தட்டவும். கணக்கு இருந்தாலும் இல்லாவிட்டாலும் யாரும் திறந்து வரைபடத்தில் காரைப் பின்தொடரக்கூடிய getride.my இணைப்பை அது அனுப்பும். இணைப்பு ஓட்டுநர், கார், பாதையைக் காட்டும், ஆனால் தொலைபேசி எண்களை ஒருபோதும் காட்டாது.';
 
   @override
-  String get kHelpKb28Title => 'What does SOS do?';
+  String get kHelpKb28Title => 'SOS என்ன செய்கிறது?';
 
   @override
   String get kHelpKb28Answer =>
-      'During a ride, tap SOS · Emergency. You can call 999 (police, ambulance and fire) or alert your emergency contacts by SMS with your location, the driver and the car. Outside a ride, Account > Safety > Emergency SOS messages your contacts with a map link to where you are.';
+      'பயணத்தின்போது SOS · அவசரநிலை என்பதைத் தட்டவும். நீங்கள் 999-ஐ (காவல்துறை, ஆம்புலன்ஸ், தீயணைப்பு) அழைக்கலாம், அல்லது உங்கள் இருப்பிடம், ஓட்டுநர், கார் விவரங்களுடன் உங்கள் அவசரத் தொடர்புகளுக்கு SMS மூலம் எச்சரிக்கை அனுப்பலாம். பயணத்துக்கு வெளியே, கணக்கு > பாதுகாப்பு > அவசர SOS நீங்கள் இருக்கும் இடத்தின் வரைபட இணைப்புடன் உங்கள் தொடர்புகளுக்குச் செய்தி அனுப்பும்.';
 
   @override
-  String get kHelpKb28Action => 'Open Safety';
+  String get kHelpKb28Action => 'பாதுகாப்பைத் திற';
 
   @override
-  String get kHelpKb29Title => 'How do I add emergency contacts?';
+  String get kHelpKb29Title => 'அவசரத் தொடர்புகளை எப்படிச் சேர்ப்பது?';
 
   @override
   String get kHelpKb29Answer =>
-      'Go to Account > Emergency contacts and add up to 5 people, typed in or picked from your contacts. They are who Emergency SOS messages. Add at least one before you need SOS.';
+      'கணக்கு > அவசரத் தொடர்புகள் என்பதற்குச் சென்று, தட்டச்சு செய்து அல்லது உங்கள் தொடர்புகளிலிருந்து தேர்ந்தெடுத்து, 5 பேர் வரை சேர்க்கவும். அவசர SOS அவர்களுக்கே செய்தி அனுப்பும். SOS தேவைப்படுவதற்கு முன் குறைந்தது ஒருவரையாவது சேர்க்கவும்.';
 
   @override
-  String get kHelpKb29Action => 'Emergency contacts';
+  String get kHelpKb29Action => 'அவசரத் தொடர்புகள்';
 
   @override
-  String get kHelpKb30Title => 'What is VoiceProtection?';
+  String get kHelpKb30Title => 'VoiceProtection என்றால் என்ன?';
 
   @override
   String get kHelpKb30Answer =>
-      'VoiceProtection is a switch in Settings and Safety. With it on, the driver\'s phone records trip audio from Start trip to the end of the ride. The recording stays on that phone, is never played back in the app and is deleted after 24 hours. It only reaches our team if a ride is reported and a support agent asks for it. While it records, the passenger sees \"Your driver is recording audio for safety\" on their trip screen. Phones only.';
+      'VoiceProtection என்பது அமைப்புகள், பாதுகாப்பு ஆகியவற்றில் உள்ள ஒரு சுவிட்ச். இது இயக்கத்தில் இருந்தால், பயணத்தைத் தொடங்கு முதல் பயணம் முடியும் வரை ஓட்டுநரின் தொலைபேசி பயண ஒலியைப் பதிவுசெய்யும். பதிவு அந்தத் தொலைபேசியிலேயே இருக்கும், செயலியில் ஒருபோதும் இயக்கப்படாது, 24 மணி நேரத்துக்குப் பிறகு நீக்கப்படும். ஒரு பயணம் புகாரளிக்கப்பட்டு ஆதரவு முகவர் கேட்டால் மட்டுமே அது எங்கள் குழுவை அடையும். பதிவுசெய்யும்போது, பயணி தமது பயணத் திரையில் \"பாதுகாப்புக்காக உங்கள் ஓட்டுநர் ஒலியைப் பதிவுசெய்கிறார்\" என்பதைப் பார்ப்பார். தொலைபேசிகளில் மட்டும்.';
 
   @override
-  String get kHelpKb30Action => 'Open Safety';
+  String get kHelpKb30Action => 'பாதுகாப்பைத் திற';
 
   @override
-  String get kHelpKb31Title => 'Where are my past trips and receipts?';
+  String get kHelpKb31Title => 'என் முந்தைய பயணங்களும் ரசீதுகளும் எங்கே?';
 
   @override
   String get kHelpKb31Answer =>
-      'Open Trips for the rides you booked; as a driver, open Trip history in the driver menu for the trips you drove. Tap a finished one for its receipt, with the booking number, route, times, driver and car, payment mode, the fare and any tolls or other charges. Print it, or tap PDF to share or download it. Tap the booking ID at the top to copy it.';
+      'நீங்கள் முன்பதிவு செய்த பயணங்களுக்கு Trips-ஐத் திறக்கவும்; ஓட்டுநராக, நீங்கள் ஓட்டிய பயணங்களுக்கு ஓட்டுநர் மெனுவில் பயண வரலாறு என்பதைத் திறக்கவும். முடிந்த பயணத்தைத் தட்டினால் அதன் ரசீது தோன்றும்: முன்பதிவு எண், பாதை, நேரங்கள், ஓட்டுநர், கார், கட்டண முறை, கட்டணம், சுங்கக் கட்டணம் அல்லது பிற கட்டணங்கள். அதை அச்சிடலாம், அல்லது பகிர அல்லது பதிவிறக்க PDF என்பதைத் தட்டலாம். நகலெடுக்க மேலே உள்ள முன்பதிவு ID-ஐத் தட்டவும்.';
 
   @override
-  String get kHelpKb31Action => 'Open Trips';
+  String get kHelpKb31Action => 'Trips-ஐத் திற';
 
   @override
-  String get kHelpKb32Title => 'Why was I charged tolls?';
+  String get kHelpKb32Title => 'எனக்கு ஏன் சுங்கக் கட்டணம் விதிக்கப்பட்டது?';
 
   @override
   String get kHelpKb32Answer =>
-      'Tolls and other charges are declared by the driver when the trip ends and are listed on their own lines of your receipt, separate from the trip fare. If something looks wrong, open the trip and contact support with the booking number.';
+      'சுங்கக் கட்டணங்களும் பிற கட்டணங்களும் பயணம் முடியும்போது ஓட்டுநரால் அறிவிக்கப்பட்டு, பயணக் கட்டணத்திலிருந்து தனியாக, உங்கள் ரசீதில் தனி வரிகளில் பட்டியலிடப்படும். ஏதேனும் தவறாகத் தோன்றினால், பயணத்தைத் திறந்து முன்பதிவு எண்ணுடன் ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get kHelpKb32Action => 'Open Trips';
+  String get kHelpKb32Action => 'Trips-ஐத் திற';
 
   @override
-  String get kHelpKb33Title => 'How do I earn GET.coin from rides?';
+  String get kHelpKb33Title => 'பயணங்களிலிருந்து GET.coin எப்படிப் பெறுவது?';
 
   @override
   String get kHelpKb33Answer =>
-      'A completed trip can earn GET.coin, priced on the ride\'s fare. The reward is claimed on the ride screen when the trip finishes, or from the receipt if the trip finished while the app was closed. Each ride pays its reward once.';
+      'முடிந்த பயணம் GET.coin பெற்றுத்தரலாம், அது பயணக் கட்டணத்தின் அடிப்படையில் கணக்கிடப்படும். பயணம் முடியும்போது பயணத் திரையில் வெகுமதி பெறப்படும், அல்லது செயலி மூடியிருந்தபோது பயணம் முடிந்தால் ரசீதிலிருந்து பெறலாம். ஒவ்வொரு பயணமும் ஒருமுறை மட்டுமே வெகுமதி தரும்.';
 
   @override
-  String get kHelpKb33Action => 'Open Trips';
+  String get kHelpKb33Action => 'Trips-ஐத் திற';
 
   @override
-  String get kHelpKb34Title => 'What are GET.wallet, GET.credit and GET.coin?';
+  String get kHelpKb34Title => 'GET.wallet, GET.credit, GET.coin என்றால் என்ன?';
 
   @override
   String get kHelpKb34Answer =>
-      'GET.wallet is your main balance, used as a rider and as a driver. GET.credit is for partners: it pays ride commission and in-app services and is recharged from GET.wallet; it can go below zero when commission is owed. GET.coin is a reward coin you can use on fares and QR payments, trade against GET.wallet or send to others.';
+      'GET.wallet உங்கள் முதன்மை இருப்பு, பயணியாகவும் ஓட்டுநராகவும் பயன்படுத்தப்படுகிறது. GET.credit பங்குதாரர்களுக்கானது: இது பயணக் கமிஷனையும் செயலிச் சேவைகளையும் செலுத்துகிறது, GET.wallet-இலிருந்து மீண்டும் நிரப்பப்படுகிறது; கமிஷன் நிலுவையில் இருக்கும்போது பூஜ்ஜியத்துக்குக் கீழே போகலாம். GET.coin என்பது வெகுமதி நாணயம்; அதைக் கட்டணங்களுக்கும் QR பணம் செலுத்தல்களுக்கும் பயன்படுத்தலாம், GET.wallet-உடன் மாற்றலாம் அல்லது மற்றவர்களுக்கு அனுப்பலாம்.';
 
   @override
-  String get kHelpKb34Action => 'Open Wallet';
+  String get kHelpKb34Action => 'வாலட்டைத் திற';
 
   @override
-  String get kHelpKb35Title => 'How do I top up my wallet?';
+  String get kHelpKb35Title => 'என் வாலட்டை எப்படி டாப் அப் செய்வது?';
 
   @override
   String get kHelpKb35Answer =>
-      'In-app top-up is not available yet: no payment gateway is connected, so GET.wallet cannot be reloaded from the app. Contact support if you need funds added. GET.coin can be earned from rides and referrals in the meantime.';
+      'செயலிக்குள் டாப் அப் இன்னும் கிடைக்கவில்லை: எந்தக் கட்டண நுழைவாயிலும் இணைக்கப்படவில்லை, எனவே செயலியிலிருந்து GET.wallet-ஐ நிரப்ப முடியாது. நிதி சேர்க்க வேண்டுமெனில் ஆதரவைத் தொடர்புகொள்ளவும். இதற்கிடையில் பயணங்கள், பரிந்துரைகள் மூலம் GET.coin பெறலாம்.';
 
   @override
-  String get kHelpKb35Action => 'Chat with support';
+  String get kHelpKb35Action => 'உதவி மையத்துடன் அரட்டையடி';
 
   @override
-  String get kHelpKb36Title => 'How do I send GET.coin to someone?';
+  String get kHelpKb36Title => 'ஒருவருக்கு GET.coin எப்படி அனுப்புவது?';
 
   @override
   String get kHelpKb36Answer =>
-      'Open Wallet > GET.coin: buy, sell, send, choose Send and enter the other person\'s phone number or wallet ID and the amount. They get a request to accept; nothing moves until they do, and the request expires after 15 minutes. You can withdraw it while you wait. For privacy you only see a short form of their name.';
+      'வாலட் > GET.coin: வாங்கு, விற்பனை, அனுப்பு என்பதைத் திறந்து, அனுப்பு என்பதைத் தேர்ந்தெடுத்து, மற்றவரின் தொலைபேசி எண் அல்லது வாலட் ID-ஐயும் தொகையையும் உள்ளிடவும். அவருக்கு ஏற்க ஒரு கோரிக்கை செல்லும்; அவர் ஏற்கும் வரை எதுவும் நகராது, கோரிக்கை 15 நிமிடங்களுக்குப் பிறகு காலாவதியாகும். காத்திருக்கும்போது அதைத் திரும்பப் பெறலாம். தனியுரிமைக்காக அவரது பெயரின் சுருக்கத்தை மட்டுமே காண்பீர்கள்.';
 
   @override
-  String get kHelpKb36Action => 'Send GET.coin';
+  String get kHelpKb36Action => 'GET.coin அனுப்பு';
 
   @override
-  String get kHelpKb37Title => 'Someone sent me GET.coin';
+  String get kHelpKb37Title => 'ஒருவர் எனக்கு GET.coin அனுப்பினார்';
 
   @override
   String get kHelpKb37Answer =>
-      'An approval card appears over whatever screen you are on, naming the sender and the amount. Accept to receive the coins, or decline. A request you leave expires after 15 minutes.';
+      'நீங்கள் எந்தத் திரையில் இருந்தாலும் அதன் மேல், அனுப்புநரையும் தொகையையும் குறிப்பிடும் ஒப்புதல் அட்டை தோன்றும். நாணயங்களைப் பெற ஏற்கவும், அல்லது நிராகரிக்கவும். கவனிக்காமல் விட்ட கோரிக்கை 15 நிமிடங்களுக்குப் பிறகு காலாவதியாகும்.';
 
   @override
-  String get kHelpKb37Action => 'Open Wallet';
+  String get kHelpKb37Action => 'வாலட்டைத் திற';
 
   @override
-  String get kHelpKb38Title => 'How do I buy or sell GET.coin?';
+  String get kHelpKb38Title => 'GET.coin-ஐ எப்படி வாங்குவது அல்லது விற்பது?';
 
   @override
   String get kHelpKb38Answer =>
-      'Open Wallet > GET.coin: buy, sell, send. Buying takes RM from GET.wallet and selling puts it back. The buy and sell prices are shown before you confirm and are set by the operator; the trade settles at the server\'s price.';
+      'வாலட் > GET.coin: வாங்கு, விற்பனை, அனுப்பு என்பதைத் திறக்கவும். வாங்கும்போது GET.wallet-இலிருந்து RM எடுக்கப்படும், விற்கும்போது திரும்பச் சேர்க்கப்படும். வாங்கும், விற்கும் விலைகள் இயக்குநரால் அமைக்கப்பட்டு, நீங்கள் உறுதிப்படுத்தும் முன் காட்டப்படும்; வர்த்தகம் சர்வரின் விலையில் தீர்க்கப்படும்.';
 
   @override
-  String get kHelpKb38Action => 'Trade GET.coin';
+  String get kHelpKb38Action => 'GET.coin வர்த்தகம்';
 
   @override
-  String get kHelpKb39Title => 'How do I pay with a QR code?';
+  String get kHelpKb39Title => 'QR குறியீட்டின் மூலம் எப்படிச் செலுத்துவது?';
 
   @override
   String get kHelpKb39Answer =>
-      'Open Wallet > Scan & Pay and point the camera at the code (or paste it). A merchant\'s code is paid from GET.wallet, optionally part-paid with GET.coin. A GET.ride account\'s code opens Send, addressed to that account.';
+      'வாலட் > ஸ்கேன் செய்து செலுத்து என்பதைத் திறந்து, கேமராவைக் குறியீட்டை நோக்கிக் காட்டவும் (அல்லது ஒட்டவும்). வணிகரின் குறியீடு GET.wallet-இலிருந்து செலுத்தப்படும், விரும்பினால் ஒரு பகுதியை GET.coin மூலம் செலுத்தலாம். GET.ride கணக்கின் குறியீடு அந்தக் கணக்குக்கு அனுப்பு திரையைத் திறக்கும்.';
 
   @override
-  String get kHelpKb39Action => 'Scan & Pay';
+  String get kHelpKb39Action => 'ஸ்கேன் செய்து செலுத்து';
 
   @override
-  String get kHelpKb40Title => 'How do I receive money with my QR?';
+  String get kHelpKb40Title => 'என் QR மூலம் பணம் எப்படிப் பெறுவது?';
 
   @override
   String get kHelpKb40Answer =>
-      'Open Wallet > Receive to show your code, optionally with a fixed amount (valid for 60 seconds). GET.coin QR shows the same code with your wallet ID.';
+      'உங்கள் குறியீட்டைக் காட்ட வாலட் > பெறு என்பதைத் திறக்கவும், விரும்பினால் நிலையான தொகையுடன் (60 வினாடிகள் செல்லுபடியாகும்). GET.coin QR அதே குறியீட்டை உங்கள் வாலட் ID-உடன் காட்டும்.';
 
   @override
-  String get kHelpKb40Action => 'Show my QR';
+  String get kHelpKb40Action => 'என் QR-ஐக் காட்டு';
 
   @override
-  String get kHelpKb41Title => 'Where is my wallet history?';
+  String get kHelpKb41Title => 'என் வாலட் வரலாறு எங்கே?';
 
   @override
   String get kHelpKb41Answer =>
-      'Open Wallet > See all. History pages through your transactions a month at a time, with tabs per wallet (GET.credit for partners), category chips such as Ride, Reward, Referral and Transfer, and details for each row.';
+      'வாலட் > அனைத்தையும் பார் என்பதைத் திறக்கவும். வரலாறு உங்கள் பரிவர்த்தனைகளை மாதந்தோறும் காட்டும்; ஒவ்வொரு வாலட்டுக்கும் தாவல்கள் (பங்குதாரர்களுக்கு GET.credit), பயணம், வெகுமதி, பரிந்துரை, பரிமாற்றம் போன்ற வகைச் சில்லுகள், ஒவ்வொரு வரிக்கும் விவரங்கள் இருக்கும்.';
 
   @override
-  String get kHelpKb41Action => 'Wallet history';
+  String get kHelpKb41Action => 'வாலட் வரலாறு';
 
   @override
-  String get kHelpKb42Title => 'How do referrals work?';
+  String get kHelpKb42Title => 'பரிந்துரைகள் எப்படி வேலை செய்கின்றன?';
 
   @override
   String get kHelpKb42Answer =>
-      'Open Account > Invite friends for your code and invite link. A friend who signs up as a new account and enters your code on the set-PIN step earns bonus GET.coin for both of you. A code is only accepted by an account created in the last 7 days.';
+      'உங்கள் குறியீடு, அழைப்பு இணைப்புக்குக் கணக்கு > நண்பர்களை அழை என்பதைத் திறக்கவும். புதிய கணக்காகப் பதிவுசெய்து, PIN அமைக்கும் படியில் உங்கள் குறியீட்டை உள்ளிடும் நண்பர், உங்கள் இருவருக்கும் போனஸ் GET.coin பெற்றுத்தருவார். கடந்த 7 நாட்களுக்குள் உருவாக்கப்பட்ட கணக்கு மட்டுமே குறியீட்டை ஏற்க முடியும்.';
 
   @override
-  String get kHelpKb42Action => 'Invite friends';
+  String get kHelpKb42Action => 'நண்பர்களை அழை';
 
   @override
-  String get kHelpKb43Title => 'How do I become a driver?';
+  String get kHelpKb43Title => 'நான் எப்படி ஓட்டுநர் ஆவது?';
 
   @override
   String get kHelpKb43Answer =>
-      'Open the Drive tab and tap Get started. The application goes in order: a live selfie if you have no profile photo yet, your service area, the Partner Service types you will offer, your national ID (MyKad, MyPR or passport) and the details read from it, then, where your services need them, your company, your driver permit and your vehicle with its documents, and last the service documents. It resumes where you left off. Once submitted, an admin reviews it; you can take jobs once your account is approved.';
+      'Drive தாவலைத் திறந்து தொடங்குங்கள் என்பதைத் தட்டவும். விண்ணப்பம் வரிசையாகச் செல்லும்: சுயவிவரப் படம் இல்லையெனில் நேரடி செல்ஃபி, உங்கள் சேவைப் பகுதி, நீங்கள் வழங்கும் Partner Service வகைகள், உங்கள் தேசிய அடையாள அட்டை (MyKad, MyPR அல்லது கடவுச்சீட்டு), அதிலிருந்து படிக்கப்பட்ட விவரங்கள், பிறகு உங்கள் சேவைகளுக்குத் தேவைப்பட்டால் உங்கள் நிறுவனம், ஓட்டுநர் அனுமதி, வாகனமும் அதன் ஆவணங்களும், இறுதியாகச் சேவை ஆவணங்கள். நீங்கள் நிறுத்திய இடத்திலிருந்து தொடரும். சமர்ப்பித்ததும், நிர்வாகி மதிப்பாய்வு செய்வார்; உங்கள் கணக்கு ஒப்புதல் பெற்றதும் வேலைகளை ஏற்கலாம்.';
 
   @override
-  String get kHelpKb43Action => 'Start your application';
+  String get kHelpKb43Action => 'உங்கள் விண்ணப்பத்தைத் தொடங்கு';
 
   @override
-  String get kHelpKb44Title => 'My partner application was rejected';
+  String get kHelpKb44Title => 'என் பங்குதாரர் விண்ணப்பம் நிராகரிக்கப்பட்டது';
 
   @override
   String get kHelpKb44Answer =>
-      'The Drive tab shows Application not approved with the admin\'s reason. Fix what they pointed out (usually a document), then tap Send for review again. You can also contact support from that screen.';
+      'Drive தாவல், நிர்வாகியின் காரணத்துடன் விண்ணப்பம் ஒப்புதல் பெறவில்லை எனக் காட்டும். அவர் சுட்டிக்காட்டியதைச் சரிசெய்து (பொதுவாக ஓர் ஆவணம்), மீண்டும் மதிப்பாய்வுக்கு அனுப்பு என்பதைத் தட்டவும். அந்தத் திரையிலிருந்தே ஆதரவையும் தொடர்புகொள்ளலாம்.';
 
   @override
-  String get kHelpKb44Action => 'Open Drive';
+  String get kHelpKb44Action => 'Drive-ஐத் திற';
 
   @override
-  String get kHelpKb45Title => 'How long does approval take?';
+  String get kHelpKb45Title => 'ஒப்புதலுக்கு எவ்வளவு நேரம் ஆகும்?';
 
   @override
   String get kHelpKb45Answer =>
-      'Your application is with an admin for review; the Drive tab shows Waiting for approval until they decide, and you are notified when they do. If it says Documents needed, an admin wants some documents updated: upload any that are rejected or expired.';
+      'உங்கள் விண்ணப்பம் நிர்வாகியின் மதிப்பாய்வில் உள்ளது; அவர் முடிவெடுக்கும் வரை Drive தாவல் அங்கீகாரத்துக்குக் காத்திருக்கிறது எனக் காட்டும், முடிவெடுத்ததும் உங்களுக்குத் தெரிவிக்கப்படும். ஆவணங்கள் தேவை எனக் காட்டினால், நிர்வாகி சில ஆவணங்களைப் புதுப்பிக்கக் கேட்கிறார்: நிராகரிக்கப்பட்ட அல்லது காலாவதியானவற்றைப் பதிவேற்றவும்.';
 
   @override
-  String get kHelpKb45Action => 'Open Drive';
+  String get kHelpKb45Action => 'Drive-ஐத் திற';
 
   @override
-  String get kHelpKb46Title => 'How do I upload or renew my documents?';
+  String get kHelpKb46Title =>
+      'என் ஆவணங்களை எப்படிப் பதிவேற்றுவது அல்லது புதுப்பிப்பது?';
 
   @override
   String get kHelpKb46Answer =>
-      'Open Drive (or the driver menu > Documents). Each required document shows its status; upload a new photo of any that is rejected or expired. Photos are checked automatically where possible and then reviewed by an admin.';
+      'Drive-ஐத் திறக்கவும் (அல்லது ஓட்டுநர் மெனு > ஆவணங்கள்). தேவையான ஒவ்வொரு ஆவணமும் அதன் நிலையைக் காட்டும்; நிராகரிக்கப்பட்ட அல்லது காலாவதியான எதற்கும் புதிய படத்தைப் பதிவேற்றவும். படங்கள் இயன்றவரை தானாகச் சரிபார்க்கப்பட்டு, பிறகு நிர்வாகியால் மதிப்பாய்வு செய்யப்படும்.';
 
   @override
-  String get kHelpKb46Action => 'Update documents';
+  String get kHelpKb46Action => 'ஆவணங்களைப் புதுப்பி';
 
   @override
-  String get kHelpKb47Title => 'How do I register my vehicle?';
+  String get kHelpKb47Title => 'என் வாகனத்தை எப்படிப் பதிவுசெய்வது?';
 
   @override
   String get kHelpKb47Answer =>
-      'Go to Drive > My vehicles > Add vehicle. Enter the plate, make and model, year and colour, add four photos and the owner (or choose my own vehicle), then upload the vehicle\'s documents. It is reviewed by an admin. A plate already registered to another account cannot be added.';
+      'Drive > என் வாகனங்கள் > வாகனத்தைச் சேர் என்பதற்குச் செல்லவும். பதிவு எண், தயாரிப்பு, மாடல், ஆண்டு, நிறத்தை உள்ளிட்டு, நான்கு படங்களையும் உரிமையாளரையும் சேர்த்து (அல்லது என் சொந்த வாகனம் எனத் தேர்ந்தெடுத்து), பிறகு வாகனத்தின் ஆவணங்களைப் பதிவேற்றவும். அது நிர்வாகியால் மதிப்பாய்வு செய்யப்படும். வேறொரு கணக்கில் ஏற்கனவே பதிவுசெய்யப்பட்ட பதிவு எண்ணைச் சேர்க்க முடியாது.';
 
   @override
-  String get kHelpKb47Action => 'Add a vehicle';
+  String get kHelpKb47Action => 'வாகனத்தைச் சேர்';
 
   @override
-  String get kHelpKb48Title => 'How do I go online and take requests?';
+  String get kHelpKb48Title =>
+      'ஆன்லைனுக்குச் சென்று கோரிக்கைகளை எப்படி ஏற்பது?';
 
   @override
   String get kHelpKb48Answer =>
-      'On the Drive tab, switch yourself online. Open requests are listed nearest first; accept one to take it. Auto-accept takes new requests for you, and Allow OfferMe requests lets you send your own price where the rider allows it. Your documents are checked before you go online.';
+      'Drive தாவலில், உங்களை ஆன்லைனுக்கு மாற்றவும். திறந்த கோரிக்கைகள் அருகிலுள்ளவை முதலில் எனப் பட்டியலிடப்படும்; ஒன்றை எடுக்க ஏற்கவும். தானியங்கி ஏற்பு புதிய கோரிக்கைகளை உங்களுக்காக ஏற்கும், OfferMe கோரிக்கைகளை அனுமதி என்பது பயணி அனுமதிக்கும் இடங்களில் உங்கள் சொந்த விலையை அனுப்ப உதவும். ஆன்லைனுக்குச் செல்லும் முன் உங்கள் ஆவணங்கள் சரிபார்க்கப்படும்.';
 
   @override
-  String get kHelpKb48Action => 'Open Drive';
+  String get kHelpKb48Action => 'Drive-ஐத் திற';
 
   @override
-  String get kHelpKb49Title => 'How do I offer a price to a rider?';
+  String get kHelpKb49Title => 'பயணிக்கு எப்படி விலையை வழங்குவது?';
 
   @override
   String get kHelpKb49Answer =>
-      'On a request open to offers, tap Offer price and pick a preset (+20%, +30% or +50%). The rider has up to 45 seconds to answer; you see whether you won, were outbid, declined, or the rider raised the fare. Turn off Allow OfferMe requests to take riders\' prices only.';
+      'சலுகைகளுக்குத் திறந்த கோரிக்கையில், விலையை வழங்கு என்பதைத் தட்டி ஒரு முன்னமைவைத் (+20%, +30% அல்லது +50%) தேர்ந்தெடுக்கவும். பயணிக்குப் பதிலளிக்க 45 வினாடிகள் வரை உண்டு; நீங்கள் வென்றீர்களா, வேறொருவர் அதிகம் வழங்கினாரா, நிராகரிக்கப்பட்டீர்களா, அல்லது பயணி கட்டணத்தை உயர்த்தினாரா என்பதைப் பார்ப்பீர்கள். பயணிகளின் விலையை மட்டும் ஏற்க, OfferMe கோரிக்கைகளை அனுமதி என்பதை அணைக்கவும்.';
 
   @override
-  String get kHelpKb50Title => 'How do I complete a trip?';
+  String get kHelpKb50Title => 'பயணத்தை எப்படி முடிப்பது?';
 
   @override
   String get kHelpKb50Answer =>
-      'On the trip screen: Navigate opens your navigation app, then mark Arrived, enter the rider\'s trip code, Start the trip and Complete it at the drop-off, declaring any tolls or other charges. Commission is taken from GET.credit when the trip completes.';
+      'பயணத் திரையில்: வழிசெலுத்து உங்கள் வழிசெலுத்தல் செயலியைத் திறக்கும், பிறகு வந்துவிட்டேன் எனக் குறித்து, பயணியின் பயணக் குறியீட்டை உள்ளிட்டு, பயணத்தைத் தொடங்கி, இறக்கும் இடத்தில் முடிக்கவும், அப்போது சுங்கக் கட்டணம் அல்லது பிற கட்டணங்களை அறிவிக்கவும். பயணம் முடியும்போது GET.credit-இலிருந்து கமிஷன் எடுக்கப்படும்.';
 
   @override
-  String get kHelpKb51Title => 'Why was commission taken from GET.credit?';
+  String get kHelpKb51Title =>
+      'GET.credit-இலிருந்து ஏன் கமிஷன் எடுக்கப்பட்டது?';
 
   @override
   String get kHelpKb51Answer =>
-      'The platform\'s commission is charged to GET.credit once per completed trip, at the rate the operator set for your area. GET.credit may go below zero when commission is owed. Recharge it from GET.wallet on the Wallet screen.';
+      'இயக்குநர் உங்கள் பகுதிக்கு அமைத்த விகிதத்தில், முடிந்த ஒவ்வொரு பயணத்துக்கும் ஒருமுறை தளக் கமிஷன் GET.credit-இல் வசூலிக்கப்படும். கமிஷன் நிலுவையில் இருக்கும்போது GET.credit பூஜ்ஜியத்துக்குக் கீழே போகலாம். வாலட் திரையில் GET.wallet-இலிருந்து அதை நிரப்பவும்.';
 
   @override
-  String get kHelpKb51Action => 'Open Wallet';
+  String get kHelpKb51Action => 'வாலட்டைத் திற';
 
   @override
-  String get kHelpKb52Title => 'What is destination mode?';
+  String get kHelpKb52Title => 'சேருமிட முறை என்றால் என்ன?';
 
   @override
   String get kHelpKb52Answer =>
-      'While online on the Drive tab, set where you are heading and switch destination mode on. Requests that bring you at least 2 km closer are listed first and marked Toward your destination; auto-accept takes only those.';
+      'Drive தாவலில் ஆன்லைனில் இருக்கும்போது, நீங்கள் செல்லும் இடத்தை அமைத்து சேருமிட முறையை இயக்கவும். உங்களைக் குறைந்தது 2 km நெருக்கமாகக் கொண்டுசெல்லும் கோரிக்கைகள் முதலில் பட்டியலிடப்பட்டு உங்கள் சேருமிடத்தை நோக்கி எனக் குறிக்கப்படும்; தானியங்கி ஏற்பு அவற்றை மட்டுமே ஏற்கும்.';
 
   @override
-  String get kHelpKb52Action => 'Open Drive';
+  String get kHelpKb52Action => 'Drive-ஐத் திற';
 
   @override
-  String get kHelpKb53Title => 'How do shared vehicles work?';
+  String get kHelpKb53Title => 'பகிரப்பட்ட வாகனங்கள் எப்படி வேலை செய்கின்றன?';
 
   @override
   String get kHelpKb53Answer =>
-      'A car can be driven by its owner and by drivers an admin adds. Choose the car on the Drive tab\'s Vehicle card; only one driver can use it at a time. Tap Hand back when you finish so the next driver can take it.';
+      'ஒரு காரை அதன் உரிமையாளரும் நிர்வாகி சேர்க்கும் ஓட்டுநர்களும் ஓட்டலாம். Drive தாவலின் வாகன அட்டையில் காரைத் தேர்ந்தெடுக்கவும்; ஒரே நேரத்தில் ஒரு ஓட்டுநர் மட்டுமே பயன்படுத்த முடியும். அடுத்த ஓட்டுநர் எடுக்க, முடித்ததும் திருப்பிக் கொடு என்பதைத் தட்டவும்.';
 
   @override
-  String get kHelpKb53Action => 'Open Drive';
+  String get kHelpKb53Action => 'Drive-ஐத் திற';
 
   @override
-  String get kHelpKb54Title => 'Which navigation app opens?';
+  String get kHelpKb54Title => 'எந்த வழிசெலுத்தல் செயலி திறக்கும்?';
 
   @override
   String get kHelpKb54Answer =>
-      'Settings > Navigation app lets you choose Google Maps, Waze or (on Apple devices) Apple Maps. The Navigate button on a trip opens the one you chose.';
+      'அமைப்புகள் > வழிசெலுத்தல் செயலி என்பதில் Google Maps, Waze அல்லது (Apple சாதனங்களில்) Apple Maps-ஐத் தேர்ந்தெடுக்கலாம். பயணத்திலுள்ள வழிசெலுத்து பொத்தான் நீங்கள் தேர்ந்தெடுத்ததைத் திறக்கும்.';
 
   @override
-  String get kHelpKb54Action => 'Open Settings';
+  String get kHelpKb54Action => 'அமைப்புகளைத் திற';
 
   @override
-  String get kHelpKb55Title => 'What is TEKSI mode?';
+  String get kHelpKb55Title => 'TEKSI முறை என்றால் என்ன?';
 
   @override
   String get kHelpKb55Answer =>
-      'TEKSI is the metered taxi service; e-hailing takes ride requests from the app. A partner with both types picks one from Partner Mode in the menu. TEKSI opens your taxi driver permit, where the Meter Digital button starts the meter; your documents, vehicle and permit are checked first.';
+      'TEKSI என்பது மீட்டர் டாக்சி சேவை; இ-ஹெய்லிங் செயலியிலிருந்து பயணக் கோரிக்கைகளை ஏற்கிறது. இரண்டு வகைகளும் உள்ள பங்குதாரர் மெனுவிலுள்ள பங்குதாரர் முறையில் ஒன்றைத் தேர்ந்தெடுப்பார். TEKSI உங்கள் டாக்சி ஓட்டுநர் அனுமதியைத் திறக்கும், அங்கே Meter Digital பொத்தான் மீட்டரைத் தொடங்கும்; உங்கள் ஆவணங்கள், வாகனம், அனுமதி முதலில் சரிபார்க்கப்படும்.';
 
   @override
-  String get kHelpKb55Action => 'Driver permit';
+  String get kHelpKb55Action => 'ஓட்டுநர் அனுமதி';
 
   @override
-  String get kHelpKb56Title => 'How does Meter Digital work?';
+  String get kHelpKb56Title => 'Meter Digital எப்படி வேலை செய்கிறது?';
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital bills street hires on the operator\'s rate card. It measures the trip with the car\'s OBD-II reader when one is linked, and falls back to GPS where the rate card allows. Press START when the passenger is in, PAUSE / RESUME as needed, and END at the destination. DAY / NIGHT and EXTRA keys apply the night rate and extra charges. A running hire cannot be left until it is ended.';
+      'Meter Digital, இயக்குநரின் கட்டண அட்டையின்படி சாலையில் ஏற்றும் வாடகைப் பயணங்களுக்குக் கட்டணம் விதிக்கிறது. காரின் OBD-II ரீடர் இணைக்கப்பட்டிருந்தால் அதைக் கொண்டு பயணத்தை அளக்கும், கட்டண அட்டை அனுமதிக்கும் இடங்களில் GPS-க்கு மாறும். பயணி ஏறியதும் தொடங்கு, தேவைக்கேற்ப இடைநிறுத்து / தொடர், சேருமிடத்தில் முடி என்பதை அழுத்தவும். பகல் / இரவு, கூடுதல் விசைகள் இரவுக் கட்டணத்தையும் கூடுதல் கட்டணங்களையும் சேர்க்கும். இயங்கும் வாடகைப் பயணத்தை முடிக்கும் வரை விட்டுச் செல்ல முடியாது.';
 
   @override
-  String get kHelpKb56Action => 'Open the meter';
+  String get kHelpKb56Action => 'மீட்டரைத் திற';
 
   @override
-  String get kHelpKb57Title => 'What happens when I end a hire?';
+  String get kHelpKb57Title => 'வாடகைப் பயணத்தை முடித்தால் என்ன நடக்கும்?';
 
   @override
   String get kHelpKb57Answer =>
-      'END stops the fare at once. Then declare the passengers, luggage, tolls and other charges, and whether an airport was involved (which adds its surcharge). RESUME HIRE puts the passenger back and restarts from now. The hire is saved to the trip log with a receipt you can print or copy.';
+      'முடி உடனே கட்டணத்தை நிறுத்தும். பிறகு பயணிகள், சாமான்கள், சுங்கக் கட்டணம், பிற கட்டணங்கள், விமான நிலையம் சம்பந்தப்பட்டதா (அதன் கூடுதல் கட்டணம் சேரும்) என்பதை அறிவிக்கவும். வாடகைப் பயணத்தைத் தொடர் பயணியை மீண்டும் சேர்த்து இப்போதிலிருந்து மறுதொடக்கம் செய்யும். வாடகைப் பயணம், அச்சிடவோ நகலெடுக்கவோ கூடிய ரசீதுடன் பயணப் பதிவில் சேமிக்கப்படும்.';
 
   @override
-  String get kHelpKb57Action => 'Open the meter';
+  String get kHelpKb57Action => 'மீட்டரைத் திற';
 
   @override
-  String get kHelpKb58Title => 'Why can\'t I open the meter?';
+  String get kHelpKb58Title => 'என்னால் ஏன் மீட்டரைத் திறக்க முடியவில்லை?';
 
   @override
   String get kHelpKb58Answer =>
-      'Before the meter opens, the app checks that your TEKSI documents are in order, that you have a vehicle, and that your taxi driver permit matches your IC, has not expired and belongs to the vehicle you are driving. The message says which check failed; update the document or choose the right vehicle.';
+      'மீட்டர் திறப்பதற்கு முன், உங்கள் TEKSI ஆவணங்கள் சரியாக உள்ளனவா, உங்களிடம் வாகனம் உள்ளதா, உங்கள் டாக்சி ஓட்டுநர் அனுமதி உங்கள் அடையாள அட்டையுடன் பொருந்துகிறதா, காலாவதியாகவில்லையா, நீங்கள் ஓட்டும் வாகனத்துக்குரியதா எனச் செயலி சரிபார்க்கும். எந்தச் சரிபார்ப்பு தோல்வியடைந்தது எனச் செய்தி சொல்லும்; ஆவணத்தைப் புதுப்பிக்கவும் அல்லது சரியான வாகனத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kHelpKb58Action => 'Driver permit';
+  String get kHelpKb58Action => 'ஓட்டுநர் அனுமதி';
 
   @override
-  String get kHelpKb59Title => 'How do I connect an OBD-II reader?';
+  String get kHelpKb59Title => 'OBD-II ரீடரை எப்படி இணைப்பது?';
 
   @override
   String get kHelpKb59Answer =>
-      'From the meter\'s reader button, open the OBD-II reader screen. Add a Wi-Fi reader by its address or scan for a Bluetooth LE reader (it will not appear in your phone\'s own Bluetooth list), select it and connect. The link reconnects by itself. A browser cannot connect to a reader.';
+      'மீட்டரின் ரீடர் பொத்தானிலிருந்து OBD-II ரீடர் திரையைத் திறக்கவும். Wi-Fi ரீடரை அதன் முகவரி மூலம் சேர்க்கவும் அல்லது Bluetooth LE ரீடரைத் தேடவும் (அது உங்கள் தொலைபேசியின் சொந்த Bluetooth பட்டியலில் தோன்றாது), அதைத் தேர்ந்தெடுத்து இணைக்கவும். இணைப்பு தானாகவே மீண்டும் இணையும். உலாவியால் ரீடருடன் இணைய முடியாது.';
 
   @override
-  String get kHelpKb59Action => 'OBD-II reader';
+  String get kHelpKb59Action => 'OBD-II ரீடர்';
 
   @override
-  String get kHelpKb60Title => 'What does Vehicle information show?';
+  String get kHelpKb60Title => 'வாகனத் தகவல் எதைக் காட்டும்?';
 
   @override
   String get kHelpKb60Answer =>
-      'With an OBD-II reader linked, Vehicle information shows the odometer, fuel level and an estimated range, the VIN and ECU identity, stored and pending trouble codes, readiness monitors and every parameter the car reports.';
+      'OBD-II ரீடர் இணைக்கப்பட்டிருந்தால், வாகனத் தகவல் ஓடோமீட்டர், எரிபொருள் அளவு, மதிப்பிடப்பட்ட தூரம், VIN, ECU அடையாளம், சேமிக்கப்பட்ட மற்றும் நிலுவையிலுள்ள பிழைக் குறியீடுகள், தயார்நிலைக் கண்காணிப்புகள், கார் தெரிவிக்கும் ஒவ்வொரு அளவுருவையும் காட்டும்.';
 
   @override
-  String get kHelpKb60Action => 'Vehicle information';
+  String get kHelpKb60Action => 'வாகனத் தகவல்';
 
   @override
-  String get kHelpKb61Title => 'How do I set up a receipt printer?';
+  String get kHelpKb61Title => 'ரசீது அச்சுப்பொறியை எப்படி அமைப்பது?';
 
   @override
   String get kHelpKb61Answer =>
-      'From the meter\'s printer button, add a Bluetooth LE printer found with the in-app scan, or a Wi-Fi printer by IP address (port 9100), choose the paper width (58 or 80 mm), select it and run a test print. Receipts then print straight to it.';
+      'மீட்டரின் அச்சுப்பொறி பொத்தானிலிருந்து, செயலிக்குள் தேடலில் கண்டறிந்த Bluetooth LE அச்சுப்பொறியை, அல்லது IP முகவரி (port 9100) மூலம் Wi-Fi அச்சுப்பொறியைச் சேர்த்து, காகித அகலத்தை (58 அல்லது 80 mm) தேர்ந்தெடுத்து, அதைத் தேர்வுசெய்து சோதனை அச்சிடலை இயக்கவும். பிறகு ரசீதுகள் நேரடியாக அதில் அச்சிடப்படும்.';
 
   @override
-  String get kHelpKb61Action => 'Receipt printer';
+  String get kHelpKb61Action => 'ரசீது அச்சுப்பொறி';
 
   @override
-  String get kHelpKb62Title => 'Where is my taxi driver permit?';
+  String get kHelpKb62Title => 'என் டாக்சி ஓட்டுநர் அனுமதி எங்கே?';
 
   @override
   String get kHelpKb62Answer =>
-      'TEKSI partners see their permit from Drive > the permit badge: the uploaded taxi driver permit, its review status and expiry (with a warning within 30 days). Upload a new one from your documents when it is renewed.';
+      'TEKSI பங்குதாரர்கள் Drive > அனுமதி பேட்ஜ் என்பதிலிருந்து தங்கள் அனுமதியைப் பார்க்கலாம்: பதிவேற்றிய டாக்சி ஓட்டுநர் அனுமதி, அதன் மதிப்பாய்வு நிலை, காலாவதித் தேதி (30 நாட்களுக்குள் எச்சரிக்கையுடன்). புதுப்பிக்கப்பட்டதும் உங்கள் ஆவணங்களிலிருந்து புதியதைப் பதிவேற்றவும்.';
 
   @override
-  String get kHelpKb62Action => 'Driver permit';
+  String get kHelpKb62Action => 'ஓட்டுநர் அனுமதி';
 
   @override
-  String get kHelpKb63Title => 'How do I contact support?';
+  String get kHelpKb63Title => 'ஆதரவை எப்படித் தொடர்புகொள்வது?';
 
   @override
   String get kHelpKb63Answer =>
-      'Open Help & support and tap Chat with us. Our team replies in the chat, and you can send photos or videos. Use Call support in the chat for an in-app voice call.';
+      'உதவி & ஆதரவு என்பதைத் திறந்து எங்களுடன் அரட்டையடி என்பதைத் தட்டவும். எங்கள் குழு அரட்டையில் பதிலளிக்கும், நீங்கள் படங்கள் அல்லது வீடியோக்களை அனுப்பலாம். செயலிக்குள் குரல் அழைப்புக்கு அரட்டையில் ஆதரவை அழை என்பதைப் பயன்படுத்தவும்.';
 
   @override
-  String get kHelpKb63Action => 'Chat with support';
+  String get kHelpKb63Action => 'உதவி மையத்துடன் அரட்டையடி';
 
   @override
-  String get kHelpKb64Title => 'How do I report a problem with a ride?';
+  String get kHelpKb64Title =>
+      'பயணத்தில் ஏற்பட்ட பிரச்சினையை எப்படிப் புகாரளிப்பது?';
 
   @override
   String get kHelpKb64Answer =>
-      'Open the trip from Trips to find its booking number, then start a chat in Help & support and tell us what happened. For a lost item, include what it is and where you sat. In an emergency, use SOS first.';
+      'முன்பதிவு எண்ணைக் கண்டறிய Trips-இலிருந்து பயணத்தைத் திறந்து, பிறகு உதவி & ஆதரவில் அரட்டையைத் தொடங்கி என்ன நடந்தது என்று சொல்லுங்கள். தொலைந்த பொருளுக்கு, அது என்ன, நீங்கள் எங்கே அமர்ந்தீர்கள் என்பதைக் குறிப்பிடுங்கள். அவசரநிலையில், முதலில் SOS-ஐப் பயன்படுத்துங்கள்.';
 
   @override
-  String get kHelpKb64Action => 'Chat with support';
+  String get kHelpKb64Action => 'உதவி மையத்துடன் அரட்டையடி';
 
   @override
-  String get kHelpKb65Title => 'Will I get notifications?';
+  String get kHelpKb65Title => 'எனக்கு அறிவிப்புகள் வருமா?';
 
   @override
   String get kHelpKb65Answer =>
-      'On Android and iPhone the app sends push notifications for ride requests (partners), GET.coin transfers and updates from the operator. Allow notifications for GET.ride in your phone\'s settings. Tapping one opens the right screen.';
+      'Android, iPhone-இல் பயணக் கோரிக்கைகள் (பங்குதாரர்கள்), GET.coin பரிமாற்றங்கள், இயக்குநரின் புதுப்பிப்புகளுக்குச் செயலி புஷ் அறிவிப்புகளை அனுப்பும். உங்கள் தொலைபேசி அமைப்புகளில் GET.ride-க்கு அறிவிப்புகளை அனுமதிக்கவும். ஒன்றைத் தட்டினால் சரியான திரை திறக்கும்.';
 
   @override
-  String get kHelpKb66Title => 'Can I order a TEKSI EV?';
+  String get kHelpKb66Title => 'TEKSI EV-ஐ ஆர்டர் செய்யலாமா?';
 
   @override
   String get kHelpKb66Answer =>
-      'Account > Book TEKSI EV walks you through choosing a model and specification, the order fee, owner, plate, financing, delivery advisor and delivery date. Nothing is charged in the app; payments are recorded by the back office. You can leave and resume the order later.';
+      'கணக்கு > TEKSI EV முன்பதிவு என்பது மாடல், விவரக்குறிப்பு, ஆர்டர் கட்டணம், உரிமையாளர், பதிவு எண், நிதியுதவி, டெலிவரி ஆலோசகர், டெலிவரி தேதி ஆகியவற்றைத் தேர்ந்தெடுக்க உங்களுக்கு வழிகாட்டும். செயலியில் எந்தக் கட்டணமும் வசூலிக்கப்படாது; பணம் செலுத்தல்கள் பின் அலுவலகத்தால் பதிவுசெய்யப்படும். ஆர்டரை விட்டுச் சென்று பிறகு தொடரலாம்.';
 
   @override
-  String get kHelpKb66Action => 'Book TEKSI EV';
+  String get kHelpKb66Action => 'TEKSI EV முன்பதிவு';
 
   @override
-  String get kHelpKb67Title => 'How do I add help articles?';
+  String get kHelpKb67Title => 'உதவிக் கட்டுரைகளை எப்படிச் சேர்ப்பது?';
 
   @override
   String get kHelpKb67Answer =>
-      'Admin > Settings > Help articles lists every article. Create, edit, switch off or delete them, and set the audience and an optional in-app action. The Unanswered questions tab shows what people asked that nothing matched, or that they marked unhelpful; Create article from this starts a new article from the question.';
+      'நிர்வாகம் > அமைப்புகள் > உதவிக் கட்டுரைகள் ஒவ்வொரு கட்டுரையையும் பட்டியலிடும். அவற்றை உருவாக்கலாம், திருத்தலாம், அணைக்கலாம் அல்லது நீக்கலாம், பார்வையாளர்களையும் விருப்பத்தேர்வான செயலிச் செயலையும் அமைக்கலாம். பதிலளிக்கப்படாத கேள்விகள் தாவல், பொருத்தம் இல்லாத அல்லது உதவவில்லை எனக் குறிக்கப்பட்ட கேள்விகளைக் காட்டும்; இதிலிருந்து கட்டுரையை உருவாக்கு என்பது அந்தக் கேள்வியிலிருந்து புதிய கட்டுரையைத் தொடங்கும்.';
 
   @override
-  String get kHelpKb67Action => 'Help articles';
+  String get kHelpKb67Action => 'உதவிக் கட்டுரைகள்';
 
   @override
-  String get kHelpKb68Title => 'How do I review partner documents?';
+  String get kHelpKb68Title =>
+      'பங்குதாரர் ஆவணங்களை எப்படி மதிப்பாய்வு செய்வது?';
 
   @override
   String get kHelpKb68Answer =>
-      'Admin > Documents is the review queue: open a document\'s files and its automatic check, then approve or reject with a note. Admin > Partners sets a partner\'s status; a rejection or block carries a reason the partner sees.';
+      'நிர்வாகம் > ஆவணங்கள் என்பது மதிப்பாய்வு வரிசை: ஆவணத்தின் கோப்புகளையும் அதன் தானியங்கிச் சரிபார்ப்பையும் திறந்து, குறிப்புடன் ஒப்புதல் அளிக்கவும் அல்லது நிராகரிக்கவும். நிர்வாகம் > பங்குதாரர்கள் பங்குதாரரின் நிலையை அமைக்கும்; நிராகரிப்பு அல்லது தடையுடன் பங்குதாரர் பார்க்கும் காரணம் இருக்கும்.';
 
   @override
-  String get kHelpKb68Action => 'Documents';
+  String get kHelpKb68Action => 'ஆவணங்கள்';
 
   @override
-  String get kHelpKb69Title => 'How do I send a push notification to everyone?';
+  String get kHelpKb69Title => 'அனைவருக்கும் புஷ் அறிவிப்பை எப்படி அனுப்புவது?';
 
   @override
   String get kHelpKb69Answer =>
-      'Admin > Push notifications sends a message to everyone, passengers or partners, and keeps a history of what was sent.';
+      'நிர்வாகம் > புஷ் அறிவிப்புகள் அனைவருக்கும், பயணிகளுக்கு அல்லது பங்குதாரர்களுக்குச் செய்தி அனுப்பி, அனுப்பியவற்றின் வரலாற்றை வைத்திருக்கும்.';
 
   @override
-  String get kHelpKb69Action => 'Push notifications';
+  String get kHelpKb69Action => 'புஷ் அறிவிப்புகள்';
 
   @override
-  String get kHelpKb70Title => 'How do I delete my account?';
+  String get kHelpKb70Title => 'என் கணக்கை எப்படி நீக்குவது?';
 
   @override
   String get kHelpKb70Answer =>
-      'Settings > Delete account. Confirm with your PIN or an SMS code. You can\'t delete during a ride; upcoming scheduled rides are cancelled free. Your rides, receipts and any balance are kept on record and frozen, and your number is free to sign up again as a new account. If you come back, ask support to link your old history to the new account.';
+      'அமைப்புகள் > கணக்கை நீக்கு. உங்கள் PIN அல்லது SMS குறியீட்டின் மூலம் உறுதிப்படுத்தவும். பயணத்தின்போது நீக்க முடியாது; வரவிருக்கும் திட்டமிட்ட பயணங்கள் கட்டணமின்றி ரத்துசெய்யப்படும். உங்கள் பயணங்கள், ரசீதுகள், எந்த இருப்பும் பதிவில் வைக்கப்பட்டு முடக்கப்படும், உங்கள் எண்ணைப் புதிய கணக்காக மீண்டும் பதிவுசெய்யலாம். நீங்கள் திரும்பி வந்தால், உங்கள் பழைய வரலாற்றைப் புதிய கணக்குடன் இணைக்க ஆதரவிடம் கேளுங்கள்.';
 
   @override
-  String get kHelpKb70Action => 'Delete account';
+  String get kHelpKb70Action => 'கணக்கை நீக்கு';
 
   @override
   String get kBookForDuplicateForOthers =>
-      'You already have a ride on the go for this passenger.';
+      'இந்தப் பயணிக்கு ஏற்கனவே ஒரு பயணம் நடந்துகொண்டிருக்கிறது.';
 
   @override
   String get kBookForDuplicateOwn =>
-      'You already have a ride request on the go. Only one can be sent at a time.';
+      'உங்களிடம் ஏற்கனவே ஒரு பயணக் கோரிக்கை நடந்துகொண்டிருக்கிறது. ஒரே நேரத்தில் ஒன்றை மட்டுமே அனுப்ப முடியும்.';
 
   @override
-  String get kBookForEnterName => 'Enter the passenger\'s name.';
+  String get kBookForEnterName => 'பயணியின் பெயரை உள்ளிடவும்.';
 
   @override
-  String get kBookForNameTooLong => 'The name is too long.';
+  String get kBookForNameTooLong => 'பெயர் மிக நீளமாக உள்ளது.';
 
   @override
-  String get kBookForEnterPhone => 'Enter the passenger\'s phone number.';
+  String get kBookForEnterPhone => 'பயணியின் தொலைபேசி எண்ணை உள்ளிடவும்.';
 
   @override
-  String get kFareTeksiDescription => 'Metered taxi';
+  String get kFareTeksiDescription => 'மீட்டர் டாக்சி';
 
   @override
-  String get kFareRideDescription => 'Everyday rides';
+  String get kFareRideDescription => 'அன்றாடப் பயணங்கள்';
 
   @override
-  String get kFareComfortDescription => 'Newer, roomier cars';
+  String get kFareComfortDescription => 'புதிய, விசாலமான கார்கள்';
 
   @override
-  String get kFareSixSeaterDescription => 'Up to 6 seats';
+  String get kFareSixSeaterDescription => '6 இருக்கைகள் வரை';
 
   @override
-  String get kFarePremiumDescription => 'Executive cars';
+  String get kFarePremiumDescription => 'உயர்தரக் கார்கள்';
 
   @override
-  String get kRideReadAloudYourPassenger => 'Your passenger';
+  String get kRideReadAloudYourPassenger => 'உங்கள் பயணி';
 
   @override
   String kRideReadAloudSharedLocation(String who) {
-    return '$who shared a location.';
+    return '$who ஓர் இருப்பிடத்தைப் பகிர்ந்தார்.';
   }
 
   @override
   String kRideReadAloudSentPhoto(String who) {
-    return '$who sent a photo.';
+    return '$who ஒரு படத்தை அனுப்பினார்.';
   }
 
   @override
   String kRideReadAloudSentVoiceNote(String who) {
-    return '$who sent a voice note.';
+    return '$who ஒரு குரல் குறிப்பை அனுப்பினார்.';
   }
 
   @override
   String kRideReadAloudSentMessage(String who) {
-    return '$who sent a message.';
+    return '$who ஒரு செய்தியை அனுப்பினார்.';
   }
 
   @override
   String kRideReadAloudSays(String who, String body) {
-    return '$who says: $body';
+    return '$who சொல்கிறார்: $body';
   }
 
   @override
-  String get kSideMenuComingSoonTitle => 'Coming Soon';
+  String get kSideMenuComingSoonTitle => 'விரைவில் வருகிறது';
 
   @override
-  String get kSideMenuComingSoonBody => 'This feature isn\'t available yet.';
+  String get kSideMenuComingSoonBody => 'இந்த அம்சம் இன்னும் கிடைக்கவில்லை.';
 
   @override
   String kSignInSecurityPasskeyWrongAddress(String host) {
-    return 'Passkeys work on $host and in the GET.ride phone app, not on this page. Open $host to save one or sign in with it.';
+    return 'பாஸ்கீகள் $host-இலும் GET.ride தொலைபேசிச் செயலியிலும் வேலை செய்யும், இந்தப் பக்கத்தில் அல்ல. ஒன்றைச் சேமிக்க அல்லது அதன் மூலம் உள்நுழைய $host-ஐத் திறக்கவும்.';
   }
 
   @override
   String get kSignInSecuritySignedOutElsewhere =>
-      'You signed in on another device, so you\'ve been signed out here. If that wasn\'t you, sign in again and change your PIN.';
+      'நீங்கள் வேறொரு சாதனத்தில் உள்நுழைந்ததால், இங்கே வெளியேற்றப்பட்டீர்கள். அது நீங்கள் இல்லையெனில், மீண்டும் உள்நுழைந்து உங்கள் PIN-ஐ மாற்றவும்.';
 
   @override
   String kSignInSecuritySignedOutAllowedDevices(String allowed) {
-    return 'This account is signed in on its allowed number of devices ($allowed), so this one, signed in longest ago, was signed out. If that wasn\'t you, sign in again and change your PIN.';
+    return 'இந்தக் கணக்கு அனுமதிக்கப்பட்ட எண்ணிக்கையிலான சாதனங்களில் ($allowed) உள்நுழைந்துள்ளது, எனவே மிக முன்பு உள்நுழைந்த இந்தச் சாதனம் வெளியேற்றப்பட்டது. அது நீங்கள் இல்லையெனில், மீண்டும் உள்நுழைந்து உங்கள் PIN-ஐ மாற்றவும்.';
   }
 
   @override
-  String get kSupportMediaSendPhotoOrVideo => 'Send a photo or a video.';
+  String get kSupportMediaSendPhotoOrVideo =>
+      'படம் அல்லது வீடியோவை அனுப்பவும்.';
 
   @override
-  String get kSupportMediaFileUnreadable => 'That file couldn\'t be read.';
+  String get kSupportMediaFileUnreadable =>
+      'அந்தக் கோப்பைப் படிக்க முடியவில்லை.';
 
   @override
-  String get kSupportMediaFileTooBig => 'Choose a file under 50 MB.';
+  String get kSupportMediaFileTooBig =>
+      '50 MB-க்குக் குறைவான கோப்பைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kCallRingerHandle => 'Ride call';
+  String get kCallRingerHandle => 'பயண அழைப்பு';
 
   @override
-  String get kCallRingerMissedSubtitle => 'Missed call about your ride';
+  String get kCallRingerMissedSubtitle => 'உங்கள் பயணம் பற்றிய தவறிய அழைப்பு';
 
   @override
-  String get kCallRingerChannel => 'Ride calls';
+  String get kCallRingerChannel => 'பயண அழைப்புகள்';
 
   @override
-  String get kCallRingerMissedChannel => 'Missed ride calls';
+  String get kCallRingerMissedChannel => 'தவறிய பயண அழைப்புகள்';
 
   @override
-  String get kCallRingerAccept => 'Accept';
+  String get kCallRingerAccept => 'ஏற்கவும்';
 
   @override
-  String get kCallRingerDecline => 'Decline';
+  String get kCallRingerDecline => 'நிராகரி';
 
   @override
-  String get kRideRepositorySignInToBook => 'Sign in to book a ride.';
+  String get kRideRepositorySignInToBook =>
+      'பயணத்தை முன்பதிவு செய்ய உள்நுழையவும்.';
 
   @override
-  String get kRideRepositoryChooseDestination => 'Choose where you are going.';
+  String get kRideRepositoryChooseDestination =>
+      'நீங்கள் செல்லும் இடத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kRideRepositoryBookForUnavailable =>
-      'Booking for someone else isn\'t available yet. Please try again later.';
+      'வேறொருவருக்கு முன்பதிவு செய்வது இன்னும் கிடைக்கவில்லை. பிறகு மீண்டும் முயலவும்.';
 
   @override
-  String get kRideRepositoryCannotShare => 'This ride can\'t be shared.';
+  String get kRideRepositoryCannotShare => 'இந்தப் பயணத்தைப் பகிர முடியாது.';
 
   @override
   String get kAccountDeletionBookingOne =>
-      'Your upcoming scheduled ride is cancelled, with no fee.';
+      'உங்கள் வரவிருக்கும் திட்டமிட்ட பயணம் கட்டணமின்றி ரத்துசெய்யப்படும்.';
 
   @override
   String kAccountDeletionBookingMany(String count) {
-    return 'Your $count upcoming scheduled rides are cancelled, with no fee.';
+    return 'உங்கள் வரவிருக்கும் $count திட்டமிட்ட பயணங்கள் கட்டணமின்றி ரத்துசெய்யப்படும்.';
   }
 
   @override
   String get kAccountDeletionSignedOut =>
-      'You are signed out on every device and can\'t sign in to this account again.';
+      'ஒவ்வொரு சாதனத்திலும் நீங்கள் வெளியேற்றப்படுவீர்கள், இந்தக் கணக்கில் மீண்டும் உள்நுழைய முடியாது.';
 
   @override
   String get kAccountDeletionBalancesFrozen =>
-      'Your GET.wallet, GET.credit and GET.coin balances are frozen. Use or settle them first.';
+      'உங்கள் GET.wallet, GET.credit, GET.coin இருப்புகள் முடக்கப்படும். முதலில் அவற்றைப் பயன்படுத்துங்கள் அல்லது தீர்த்துவிடுங்கள்.';
 
   @override
   String get kAccountDeletionRecordsKept =>
-      'Your rides and receipts are kept on record, as the law requires.';
+      'சட்டம் கோருவதுபோல், உங்கள் பயணங்களும் ரசீதுகளும் பதிவில் வைக்கப்படும்.';
 
   @override
   String get kAccountDeletionPhoneFree =>
-      'Your phone number is free: signing up with it again makes a new account. Support can move your old history to it if you ask.';
+      'உங்கள் தொலைபேசி எண் விடுவிக்கப்படும்: அதைக் கொண்டு மீண்டும் பதிவுசெய்தால் புதிய கணக்கு உருவாகும். நீங்கள் கேட்டால் ஆதரவுக் குழு உங்கள் பழைய வரலாற்றை அதற்கு மாற்றலாம்.';
 
   @override
   String kAccountDeletionWiped(String days) {
-    return 'After $days days your personal details are wiped from your account. Copies in support records and backups are kept securely and are not used for anything else.';
+    return '$days நாட்களுக்குப் பிறகு உங்கள் தனிப்பட்ட விவரங்கள் உங்கள் கணக்கிலிருந்து அழிக்கப்படும். ஆதரவுப் பதிவுகள், காப்புப்பிரதிகளில் உள்ள நகல்கள் பாதுகாப்பாக வைக்கப்படும், வேறு எதற்கும் பயன்படுத்தப்படாது.';
   }
 
   @override
-  String get kAccountDeletionWrongPin => 'Incorrect PIN. Please try again.';
+  String get kAccountDeletionWrongPin => 'தவறான PIN. மீண்டும் முயலவும்.';
 
   @override
   String get kAccountDeletionConfirmNeeded =>
-      'Confirm it\'s you with your PIN or an SMS code first.';
+      'முதலில் உங்கள் PIN அல்லது SMS குறியீட்டின் மூலம் இது நீங்கள்தான் என உறுதிப்படுத்தவும்.';
 
   @override
   String get kAccountDeletionActiveRide =>
-      'Finish your ride first. You can delete your account once it ends.';
+      'முதலில் உங்கள் பயணத்தை முடிக்கவும். அது முடிந்ததும் உங்கள் கணக்கை நீக்கலாம்.';
 
   @override
   String get kAccountDeletionAlreadyDeleted =>
-      'This account has already been deleted.';
+      'இந்தக் கணக்கு ஏற்கனவே நீக்கப்பட்டது.';
 
   @override
   String get kAccountDeletionFailed =>
-      'Couldn\'t delete your account. Please try again.';
+      'உங்கள் கணக்கை நீக்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String get kAppDisplayServiceComingSoon =>
-      'This service isn\'t available yet. Please check back later.';
+      'இந்தச் சேவை இன்னும் கிடைக்கவில்லை. பிறகு மீண்டும் பாருங்கள்.';
 
   @override
   String get kAppDisplayRegistrationClosedTitle =>
-      'New registrations are closed';
+      'புதிய பதிவுகள் மூடப்பட்டுள்ளன';
 
   @override
   String get kAppDisplayRegistrationClosedMessage =>
-      'This number has no account. For new registration please contact Administrator.';
+      'இந்த எண்ணுக்குக் கணக்கு இல்லை. புதிய பதிவுக்கு நிர்வாகியைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get kAppDisplayRegistrationClosedNoNumber =>
-      'New accounts can\'t be made right now. If you already have an account, sign in with its number. For a new account, please contact Administrator.';
+      'இப்போது புதிய கணக்குகளை உருவாக்க முடியாது. உங்களிடம் ஏற்கனவே கணக்கு இருந்தால், அதன் எண்ணுடன் உள்நுழையவும். புதிய கணக்குக்கு நிர்வாகியைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get kAppDisplayNoAccountTitle => 'No account found';
+  String get kAppDisplayNoAccountTitle => 'கணக்கு எதுவும் இல்லை';
 
   @override
   String get kAppDisplayNoAccountMessage =>
-      'There is no account for this number, and new sign-ups are closed right now.';
+      'இந்த எண்ணுக்குக் கணக்கு இல்லை, புதிய பதிவுகளும் இப்போது மூடப்பட்டுள்ளன.';
 
   @override
   String get kAppDisplayPassengerSignUpPaused =>
-      'New passenger accounts are paused. You can sign up as a driver.';
+      'புதிய பயணிக் கணக்குகள் இடைநிறுத்தப்பட்டுள்ளன. நீங்கள் ஓட்டுநராகப் பதிவுசெய்யலாம்.';
 
   @override
   String get kAppDisplayDriverSignUpPaused =>
-      'New driver accounts are paused. You can sign up as a passenger.';
+      'புதிய ஓட்டுநர் கணக்குகள் இடைநிறுத்தப்பட்டுள்ளன. நீங்கள் பயணியாகப் பதிவுசெய்யலாம்.';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedTitle =>
-      'New partner registration is paused';
+      'புதிய பங்குதாரர் பதிவு இடைநிறுத்தப்பட்டுள்ளது';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedMessage =>
-      'We aren\'t taking new partner applications right now. Please check back later.';
+      'இப்போது புதிய பங்குதாரர் விண்ணப்பங்களை ஏற்கவில்லை. பிறகு மீண்டும் பாருங்கள்.';
 
   @override
   String get kAppDisplayPinDriverPaused =>
-      'New driver accounts are paused right now. Please try again later.';
+      'புதிய ஓட்டுநர் கணக்குகள் இப்போது இடைநிறுத்தப்பட்டுள்ளன. பிறகு மீண்டும் முயலவும்.';
 
   @override
   String get kAppDisplayPinPassengerPaused =>
-      'New passenger accounts are paused right now. Please try again later.';
+      'புதிய பயணிக் கணக்குகள் இப்போது இடைநிறுத்தப்பட்டுள்ளன. பிறகு மீண்டும் முயலவும்.';
 
   @override
   String get kAppDisplayPinPaused =>
-      'New accounts are paused right now. Please try again later.';
+      'புதிய கணக்குகள் இப்போது இடைநிறுத்தப்பட்டுள்ளன. பிறகு மீண்டும் முயலவும்.';
 
   @override
   String get kBleHandshakeBluetoothOff =>
-      'Bluetooth is off — use the trip code';
+      'Bluetooth அணைக்கப்பட்டுள்ளது — பயணக் குறியீட்டைப் பயன்படுத்தவும்';
 
   @override
-  String get kBleHandshakeSearchingDriver =>
-      'Looking for the passenger\'s phone…';
+  String get kBleHandshakeSearchingDriver => 'பயணியின் தொலைபேசியைத் தேடுகிறது…';
 
   @override
-  String get kBleHandshakeSearchingRider => 'Looking for your driver\'s phone…';
+  String get kBleHandshakeSearchingRider =>
+      'உங்கள் ஓட்டுநரின் தொலைபேசியைத் தேடுகிறது…';
 
   @override
-  String get kBleHandshakeNearbyDriver => 'Passenger\'s phone nearby…';
+  String get kBleHandshakeNearbyDriver => 'பயணியின் தொலைபேசி அருகில் உள்ளது…';
 
   @override
-  String get kBleHandshakeNearbyRider => 'Your driver\'s phone is nearby…';
+  String get kBleHandshakeNearbyRider =>
+      'உங்கள் ஓட்டுநரின் தொலைபேசி அருகில் உள்ளது…';
 
   @override
   String get kBleHandshakeDetectedDriver =>
-      'The passenger is detected around you';
+      'பயணி உங்கள் அருகில் கண்டறியப்பட்டார்';
 
   @override
   String get kBleHandshakeDetectedRider =>
-      'The provider is detected around you';
+      'ஓட்டுநர் உங்கள் அருகில் கண்டறியப்பட்டார்';
 
   @override
-  String get kBleHandshakeCountdown => 'Passenger found — starting the trip';
+  String get kBleHandshakeCountdown =>
+      'பயணி கண்டறியப்பட்டார் — பயணம் தொடங்குகிறது';
 
   @override
-  String get kBleHandshakeMatchedDriver => '✓ Right passenger';
+  String get kBleHandshakeMatchedDriver => '✓ சரியான பயணி';
 
   @override
-  String get kBleHandshakeMatchedRider => '✓ Correct car';
+  String get kBleHandshakeMatchedRider => '✓ சரியான கார்';
 
   @override
-  String get kBleHandshakeStarted => 'Trip started by Bluetooth';
+  String get kBleHandshakeStarted => 'Bluetooth மூலம் பயணம் தொடங்கியது';
 
   @override
-  String get kBleHandshakeUseCode => 'Use the trip code';
+  String get kBleHandshakeUseCode => 'பயணக் குறியீட்டைப் பயன்படுத்தவும்';
 
   @override
-  String get kBleHandshakeNextToYou => 'right next to you';
+  String get kBleHandshakeNextToYou => 'உங்கள் அருகிலேயே';
 
   @override
   String kBleHandshakeAboutMetres(String metres) {
-    return '~$metres m';
+    return '~$metres மீ';
   }
 
   @override
-  String get kBleHandshakeOver30m => '30+ m away';
+  String get kBleHandshakeOver30m => '30+ மீ தொலைவில்';
 
   @override
-  String get kBookingChipsNow => 'Now';
+  String get kBookingChipsNow => 'இப்போது';
 
   @override
-  String get kBookingChipsLater => 'Later';
+  String get kBookingChipsLater => 'பின்னர்';
 
   @override
   String kCityCancelFreeFor(String time) {
-    return 'Free to cancel for $time';
+    return '$time வரை இலவசமாக ரத்துசெய்யலாம்';
   }
 
   @override
-  String get kCityCancelFree => 'Free to cancel';
+  String get kCityCancelFree => 'இலவசமாக ரத்துசெய்யலாம்';
 
   @override
   String kCityCancelDriverHereCosts(String amount) {
-    return 'Your driver is here: cancelling now costs $amount';
+    return 'உங்கள் ஓட்டுநர் வந்துவிட்டார்: இப்போது ரத்துசெய்தால் $amount கட்டணம்';
   }
 
   @override
   String kCityCancelCourierHereCosts(String amount) {
-    return 'Your courier is here: cancelling now costs $amount';
+    return 'உங்கள் கூரியர் வந்துவிட்டார்: இப்போது ரத்துசெய்தால் $amount கட்டணம்';
   }
 
   @override
   String kCityCancelCostsNow(String amount) {
-    return 'Cancelling now costs $amount. Safety reasons are always free.';
+    return 'இப்போது ரத்துசெய்தால் $amount கட்டணம். பாதுகாப்புக் காரணங்களுக்கு எப்போதும் இலவசம்.';
   }
 
   @override
   String kCityCancelOwed(String amount) {
-    return '+ $amount owed from an earlier ride';
+    return '+ முந்தைய பயணத்திலிருந்து நிலுவை $amount';
   }
 
   @override
-  String get kCityCancelButton => 'Cancel ride';
+  String get kCityCancelButton => 'பயணத்தை ரத்துசெய்';
 
   @override
   String kCityCancelButtonFee(String amount) {
-    return 'Cancel ride ($amount)';
+    return 'பயணத்தை ரத்துசெய் ($amount)';
   }
 
   @override
@@ -22572,7 +22588,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'Your cancel rate this week: $percent% ($cancels of $rides). Above $limit% you can\'t send offers for $minutes min.';
+    return 'இந்த வாரம் உங்கள் ரத்து விகிதம்: $percent% ($rides-இல் $cancels). $limit%-க்கு மேல் சென்றால் $minutes நிமிடம் சலுகைகளை அனுப்ப முடியாது.';
   }
 
   @override
@@ -22584,645 +22600,668 @@ class AppLocalizationsTa extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'Your cancel rate in the last $days days: $percent% ($cancels of $rides). Above $limit% you can\'t send offers for $minutes min.';
+    return 'கடந்த $days நாட்களில் உங்கள் ரத்து விகிதம்: $percent% ($rides-இல் $cancels). $limit%-க்கு மேல் சென்றால் $minutes நிமிடம் சலுகைகளை அனுப்ப முடியாது.';
   }
 
   @override
-  String get kCourierPayerMe => 'Me';
+  String get kCourierPayerMe => 'நான்';
 
   @override
-  String get kCourierPayerRecipient => 'Recipient';
+  String get kCourierPayerRecipient => 'பெறுநர்';
 
   @override
   String kCourierParcelSizeUpTo(String size, String kg) {
-    return '$size · up to $kg kg';
+    return '$size · $kg kg வரை';
   }
 
   @override
-  String get kCourierAddPickup => 'Add where to pick up.';
+  String get kCourierAddPickup => 'எடுக்கும் இடத்தைச் சேர்க்கவும்.';
 
   @override
-  String get kCourierAddDrop => 'Add where to deliver.';
+  String get kCourierAddDrop => 'டெலிவரி செய்யும் இடத்தைச் சேர்க்கவும்.';
 
   @override
-  String get kCourierAddRecipientPhone => 'Add the recipient\'s phone number.';
+  String get kCourierAddRecipientPhone =>
+      'பெறுநரின் தொலைபேசி எண்ணைச் சேர்க்கவும்.';
 
   @override
   String get kCourierPhoneExample =>
-      'Enter a phone number, such as +60 12 345 6789.';
+      '+60 12 345 6789 போன்ற தொலைபேசி எண்ணை உள்ளிடவும்.';
 
   @override
-  String get kCourierChooseSize => 'Choose the parcel size.';
+  String get kCourierChooseSize => 'பார்சல் அளவைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kCourierChooseVehicle => 'Choose a vehicle.';
+  String get kCourierChooseVehicle => 'ஒரு வாகனத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String kCourierTooHeavy(String vehicle) {
-    return 'This parcel is too heavy for a $vehicle.';
+    return 'இந்தப் பார்சல் $vehicle-க்கு மிகவும் கனமானது.';
   }
 
   @override
-  String get kCourierEnterValue => 'Enter the value of your items.';
+  String get kCourierEnterValue => 'உங்கள் பொருட்களின் மதிப்பை உள்ளிடவும்.';
 
   @override
   String get kCourierValueOverLimit =>
-      'The value of your items is over the limit here.';
+      'உங்கள் பொருட்களின் மதிப்பு இங்குள்ள வரம்பை மீறுகிறது.';
 
   @override
   String get kCourierConfirmProhibited =>
-      'Confirm that your parcel has none of the prohibited items.';
+      'உங்கள் பார்சலில் தடைசெய்யப்பட்ட பொருட்கள் எதுவும் இல்லை என உறுதிப்படுத்தவும்.';
 
   @override
-  String get kCourierOfferPrice => 'Offer your price.';
+  String get kCourierOfferPrice => 'உங்கள் விலையை வழங்கவும்.';
 
   @override
-  String get kCourierStatusOpen => 'Looking for couriers';
+  String get kCourierStatusOpen => 'கூரியர்களைத் தேடுகிறது';
 
   @override
-  String get kCourierStatusAccepted => 'Courier on the way';
+  String get kCourierStatusAccepted => 'கூரியர் வந்துகொண்டிருக்கிறார்';
 
   @override
-  String get kCourierStatusArrived => 'Courier at the pickup';
+  String get kCourierStatusArrived => 'கூரியர் எடுக்கும் இடத்தில் உள்ளார்';
 
   @override
-  String get kCourierStatusOnTrip => 'On the way to the recipient';
+  String get kCourierStatusOnTrip => 'பெறுநரிடம் சென்றுகொண்டிருக்கிறது';
 
   @override
-  String get kCourierStatusCompleted => 'Delivered';
+  String get kCourierStatusCompleted => 'டெலிவரி செய்யப்பட்டது';
 
   @override
-  String get kCourierStatusCancelled => 'Cancelled';
+  String get kCourierStatusCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kCourierStatusExpired => 'No courier found';
+  String get kCourierStatusExpired => 'கூரியர் கிடைக்கவில்லை';
 
   @override
   String get kCourierCodeWrong =>
-      'That code isn\'t right. Ask the recipient again.';
+      'அந்தக் குறியீடு சரியில்லை. பெறுநரிடம் மீண்டும் கேளுங்கள்.';
 
   @override
   String kCourierCodeTooManyTries(String minutes) {
-    return 'Too many tries. Try again in $minutes min.';
+    return 'அதிக முயற்சிகள். $minutes நிமிடத்தில் மீண்டும் முயலவும்.';
   }
 
   @override
-  String get kCourierCodeCheckFailed => 'Couldn\'t check the code. Try again.';
+  String get kCourierCodeCheckFailed =>
+      'குறியீட்டைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String get kCourierCodeGive =>
-      'Give this code to the recipient. The courier enters it to finish the delivery.';
+      'இந்தக் குறியீட்டைப் பெறுநரிடம் கொடுங்கள். டெலிவரியை முடிக்கக் கூரியர் அதை உள்ளிடுவார்.';
 
   @override
   String kCourierCodeAlsoSent(String channels) {
-    return 'We also send it to the recipient by $channels. The courier enters it to finish the delivery.';
+    return '$channels மூலமும் அதைப் பெறுநருக்கு அனுப்புகிறோம். டெலிவரியை முடிக்கக் கூரியர் அதை உள்ளிடுவார்.';
   }
 
   @override
   String kCourierCodeSent(String channels) {
-    return 'We send it to the recipient by $channels. The courier enters it to finish the delivery.';
+    return '$channels மூலம் அதைப் பெறுநருக்கு அனுப்புகிறோம். டெலிவரியை முடிக்கக் கூரியர் அதை உள்ளிடுவார்.';
   }
 
   @override
-  String get kCourierSmsAndWhatsApp => 'SMS and WhatsApp';
+  String get kCourierSmsAndWhatsApp => 'SMS மற்றும் WhatsApp';
 
   @override
   String kCourierRecipientPays(String amount) {
-    return 'Recipient pays $amount in cash on delivery.';
+    return 'டெலிவரியின்போது பெறுநர் $amount ரொக்கமாகச் செலுத்துவார்.';
   }
 
   @override
   String kCourierCollectFromRecipient(String amount) {
-    return 'Collect $amount in cash from the recipient.';
+    return 'பெறுநரிடமிருந்து $amount ரொக்கமாக வசூலிக்கவும்.';
   }
 
   @override
   String get kDocKindsColourDiffers =>
-      'Not the colour keyed in (the grant prints it in Malay).';
+      'உள்ளிட்ட நிறம் அல்ல (கிராண்ட் அதை மலாய் மொழியில் அச்சிடுகிறது).';
 
   @override
   String get kDocKindsOwnerNotOnFile =>
-      'Not the person on file: an owner authorisation letter is needed.';
+      'பதிவிலுள்ள நபர் அல்ல: உரிமையாளர் அங்கீகாரக் கடிதம் தேவை.';
 
   @override
-  String get kDocKindsExpired => 'Expired.';
+  String get kDocKindsExpired => 'காலாவதியானது.';
 
   @override
   String kDocKindsEndsInDays(String days) {
-    return 'Ends in $days days.';
+    return '$days நாட்களில் முடிகிறது.';
   }
 
   @override
-  String get kDocKindsWithinYear => 'Must be within the last 12 months.';
+  String get kDocKindsWithinYear => 'கடந்த 12 மாதங்களுக்குள் இருக்க வேண்டும்.';
 
   @override
-  String get kDocKindsOverAge => 'Over 15 years old: past the e-hailing limit.';
+  String get kDocKindsOverAge =>
+      '15 ஆண்டுகளுக்கு மேல் பழையது: இ-ஹெய்லிங் வரம்பைத் தாண்டியது.';
 
   @override
-  String get kDocKindsYearNotOnFile => 'Not the year on file.';
+  String get kDocKindsYearNotOnFile => 'பதிவிலுள்ள ஆண்டு அல்ல.';
 
   @override
-  String get kIdCheckReadPassportNumber => 'Passport number';
+  String get kIdCheckReadPassportNumber => 'கடவுச்சீட்டு எண்';
 
   @override
-  String get kIdCheckReadIcNumber => 'IC number';
+  String get kIdCheckReadIcNumber => 'அடையாள அட்டை எண்';
 
   @override
-  String get kIdCheckReadIdNumber => 'ID number';
+  String get kIdCheckReadIdNumber => 'ID எண்';
 
   @override
-  String get kIdCheckReadTryOnceMore => 'You can try once more.';
+  String get kIdCheckReadTryOnceMore => 'இன்னும் ஒருமுறை முயலலாம்.';
 
   @override
   String kIdCheckReadTryMoreTimes(String count) {
-    return 'You can try $count more times.';
+    return 'இன்னும் $count முறை முயலலாம்.';
   }
 
   @override
   String get kIdCheckReadLimit =>
-      'You\'ve tried 3 times. Our team will check your ID and add your name and address.';
+      'நீங்கள் 3 முறை முயன்றுவிட்டீர்கள். எங்கள் குழு உங்கள் அடையாளத்தைச் சரிபார்த்து உங்கள் பெயரையும் முகவரியையும் சேர்க்கும்.';
 
   @override
   String get kIdCheckReadClosed =>
-      'This ID check is no longer waiting, so there is nothing to read again.';
+      'இந்த அடையாளச் சரிபார்ப்பு இனி காத்திருப்பில் இல்லை, எனவே மீண்டும் படிக்க எதுவும் இல்லை.';
 
   @override
   String get kIdCheckReadBusy =>
-      'Our card reader is busy. Please try again in a minute.';
+      'எங்கள் அட்டை ரீடர் பரபரப்பாக உள்ளது. ஒரு நிமிடத்தில் மீண்டும் முயலவும்.';
 
   @override
   String get kIdCheckReadBadPhoto =>
-      'We couldn\'t use that photo. Please take it again.';
+      'அந்தப் படத்தைப் பயன்படுத்த முடியவில்லை. மீண்டும் எடுக்கவும்.';
 
   @override
   String get kIdCheckReadFailed =>
-      'We couldn\'t read your card just now. Please try again.';
+      'இப்போது உங்கள் அட்டையைப் படிக்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String get kIdCheckReadOtherCard =>
-      'That is a different card. Please use the same MyKad you used for the check.';
+      'அது வேறொரு அட்டை. சரிபார்ப்புக்குப் பயன்படுத்திய அதே MyKad-ஐப் பயன்படுத்தவும்.';
 
   @override
   String get kIdCheckReadThanks =>
-      'Thanks, we read your name and address. Our team checks your ID and we\'ll let you know.';
+      'நன்றி, உங்கள் பெயரையும் முகவரியையும் படித்தோம். எங்கள் குழு உங்கள் அடையாளத்தைச் சரிபார்த்து உங்களுக்குத் தெரிவிக்கும்.';
 
   @override
   String get kIdCheckReadStillAddress =>
-      'We still couldn\'t read your address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'இன்னும் உங்கள் முகவரியைப் படிக்க முடியவில்லை. உங்கள் MyKad-இன் முன்பக்கத்தைப் புதிதாகப் படம் எடுக்கவும்: மேசையில் தட்டையாக, நல்ல வெளிச்சத்தில், பளபளப்பின்றி.';
 
   @override
   String get kIdCheckReadStillName =>
-      'We still couldn\'t read your name. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'இன்னும் உங்கள் பெயரைப் படிக்க முடியவில்லை. உங்கள் MyKad-இன் முன்பக்கத்தைப் புதிதாகப் படம் எடுக்கவும்: மேசையில் தட்டையாக, நல்ல வெளிச்சத்தில், பளபளப்பின்றி.';
 
   @override
   String get kIdCheckReadStillBoth =>
-      'We still couldn\'t read your name and address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'இன்னும் உங்கள் பெயரையும் முகவரியையும் படிக்க முடியவில்லை. உங்கள் MyKad-இன் முன்பக்கத்தைப் புதிதாகப் படம் எடுக்கவும்: மேசையில் தட்டையாக, நல்ல வெளிச்சத்தில், பளபளப்பின்றி.';
 
   @override
-  String get kIdCheckReadMale => 'Male';
+  String get kIdCheckReadMale => 'ஆண்';
 
   @override
-  String get kIdCheckReadFemale => 'Female';
+  String get kIdCheckReadFemale => 'பெண்';
 
   @override
-  String get kIdCheckReadOther => 'Other';
+  String get kIdCheckReadOther => 'மற்றவை';
 
   @override
-  String get kIdCheckReadMalaysian => 'Malaysian';
+  String get kIdCheckReadMalaysian => 'மலேசியர்';
 
   @override
-  String get kIdCheckReadSingaporean => 'Singaporean';
+  String get kIdCheckReadSingaporean => 'சிங்கப்பூரர்';
 
   @override
-  String get kIdCheckReadIndonesian => 'Indonesian';
+  String get kIdCheckReadIndonesian => 'இந்தோனேசியர்';
 
   @override
-  String get kIdCheckReadThai => 'Thai';
+  String get kIdCheckReadThai => 'தாய்லாந்தர்';
 
   @override
-  String get kIdCheckReadFilipino => 'Filipino';
+  String get kIdCheckReadFilipino => 'பிலிப்பைன்ஸ்';
 
   @override
-  String get kIdCheckReadBruneian => 'Bruneian';
+  String get kIdCheckReadBruneian => 'புருணையர்';
 
   @override
-  String get kIdCheckReadIndian => 'Indian';
+  String get kIdCheckReadIndian => 'இந்தியர்';
 
   @override
-  String get kIdCheckReadChinese => 'Chinese';
+  String get kIdCheckReadChinese => 'சீனர்';
 
   @override
-  String get kIdCheckReadBangladeshi => 'Bangladeshi';
+  String get kIdCheckReadBangladeshi => 'வங்காளதேசத்தவர்';
 
   @override
-  String get kIdCheckReadNepali => 'Nepali';
+  String get kIdCheckReadNepali => 'நேபாளி';
 
   @override
-  String get kIdCheckReadPakistani => 'Pakistani';
+  String get kIdCheckReadPakistani => 'பாகிஸ்தானியர்';
 
   @override
-  String get kIdCheckReadMyanmar => 'Myanmar';
+  String get kIdCheckReadMyanmar => 'மியான்மர்';
 
   @override
-  String get kIdCheckReadVietnamese => 'Vietnamese';
+  String get kIdCheckReadVietnamese => 'வியட்நாமியர்';
 
   @override
-  String get kIdCheckReadBritish => 'British';
+  String get kIdCheckReadBritish => 'பிரிட்டிஷ்';
 
   @override
-  String get kIdCheckReadAmerican => 'American';
+  String get kIdCheckReadAmerican => 'அமெரிக்கர்';
 
   @override
-  String get kInboxJustNow => 'Just now';
+  String get kInboxJustNow => 'இப்போதுதான்';
 
   @override
   String kInboxMinutesAgo(String minutes) {
-    return '$minutes min ago';
+    return '$minutes நிமி. முன்';
   }
 
   @override
   String kInboxHoursAgo(String hours) {
-    return '$hours h ago';
+    return '$hours மணி. முன்';
   }
 
   @override
-  String get kInboxYesterday => 'Yesterday';
+  String get kInboxYesterday => 'நேற்று';
 
   @override
   String kInboxDaysAgo(String days) {
-    return '$days days ago';
+    return '$days நாட்களுக்கு முன்';
   }
 
   @override
-  String get kInboxMonthJan => 'Jan';
+  String get kInboxMonthJan => 'ஜன';
 
   @override
-  String get kInboxMonthFeb => 'Feb';
+  String get kInboxMonthFeb => 'பிப்';
 
   @override
-  String get kInboxMonthMar => 'Mar';
+  String get kInboxMonthMar => 'மார்';
 
   @override
-  String get kInboxMonthApr => 'Apr';
+  String get kInboxMonthApr => 'ஏப்';
 
   @override
-  String get kInboxMonthMay => 'May';
+  String get kInboxMonthMay => 'மே';
 
   @override
-  String get kInboxMonthJun => 'Jun';
+  String get kInboxMonthJun => 'ஜூன்';
 
   @override
-  String get kInboxMonthJul => 'Jul';
+  String get kInboxMonthJul => 'ஜூலை';
 
   @override
-  String get kInboxMonthAug => 'Aug';
+  String get kInboxMonthAug => 'ஆக';
 
   @override
-  String get kInboxMonthSep => 'Sep';
+  String get kInboxMonthSep => 'செப்';
 
   @override
-  String get kInboxMonthOct => 'Oct';
+  String get kInboxMonthOct => 'அக்';
 
   @override
-  String get kInboxMonthNov => 'Nov';
+  String get kInboxMonthNov => 'நவ';
 
   @override
-  String get kInboxMonthDec => 'Dec';
+  String get kInboxMonthDec => 'டிச';
 
   @override
   String get kObdAdaptersRetryBluetooth =>
-      'Retrying every few seconds. Check the ignition is on, the reader is plugged in and close by, and no other app or phone is connected to it.';
+      'சில வினாடிகளுக்கு ஒருமுறை மீண்டும் முயல்கிறது. இக்னிஷன் இயக்கத்தில் உள்ளதா, ரீடர் செருகப்பட்டு அருகில் உள்ளதா, வேறு செயலியோ தொலைபேசியோ அதனுடன் இணைக்கப்படவில்லையா எனச் சரிபார்க்கவும்.';
 
   @override
   String get kObdAdaptersRetryMfi =>
-      'Retrying every few seconds. Check the ignition is on and the reader is paired in Settings > Bluetooth and not in use by another app.';
+      'சில வினாடிகளுக்கு ஒருமுறை மீண்டும் முயல்கிறது. இக்னிஷன் இயக்கத்தில் உள்ளதா, ரீடர் Settings > Bluetooth-இல் இணைக்கப்பட்டுள்ளதா, வேறு செயலி அதைப் பயன்படுத்தவில்லையா எனச் சரிபார்க்கவும்.';
 
   @override
   String get kObdAdaptersRetryUsb =>
-      'Retrying every few seconds. Check the ignition is on and the cable is plugged in.';
+      'சில வினாடிகளுக்கு ஒருமுறை மீண்டும் முயல்கிறது. இக்னிஷன் இயக்கத்தில் உள்ளதா, கேபிள் செருகப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.';
 
   @override
   String get kObdAdaptersRetryWifi =>
-      'Retrying every few seconds. Check the ignition is on and the phone is on the reader\'s Wi-Fi.';
+      'சில வினாடிகளுக்கு ஒருமுறை மீண்டும் முயல்கிறது. இக்னிஷன் இயக்கத்தில் உள்ளதா, தொலைபேசி ரீடரின் Wi-Fi-இல் உள்ளதா எனச் சரிபார்க்கவும்.';
 
   @override
-  String get kObdAdaptersNameTooLong => 'Name must be 60 characters or fewer.';
+  String get kObdAdaptersNameTooLong =>
+      'பெயர் 60 எழுத்துகள் அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.';
 
   @override
-  String get kObdAdaptersInvalidHost => 'Enter a valid IP address or hostname.';
+  String get kObdAdaptersInvalidHost =>
+      'சரியான IP முகவரி அல்லது ஹோஸ்ட் பெயரை உள்ளிடவும்.';
 
   @override
   String get kObdAdaptersInvalidPort =>
-      'Port must be a whole number between 1 and 65535.';
+      'Port 1 முதல் 65535 வரையிலான முழு எண்ணாக இருக்க வேண்டும்.';
 
   @override
-  String get kObdAdaptersPickFromScan => 'Pick the reader from the scan.';
+  String get kObdAdaptersPickFromScan =>
+      'தேடல் முடிவிலிருந்து ரீடரைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kObdAdaptersPickFromPaired =>
-      'Pick the reader from the paired accessories.';
+      'இணைக்கப்பட்ட துணைக்கருவிகளிலிருந்து ரீடரைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String kPremiumPlusCarsYearOne(String years) {
-    return 'Cars $years year or newer';
+    return '$years ஆண்டு அல்லது அதற்குப் புதிய கார்கள்';
   }
 
   @override
   String kPremiumPlusCarsYearsMany(String years) {
-    return 'Cars $years years or newer';
+    return '$years ஆண்டுகள் அல்லது அதற்குப் புதிய கார்கள்';
   }
 
   @override
-  String get kPremiumPlusListedModels => 'listed models';
+  String get kPremiumPlusListedModels => 'பட்டியலிடப்பட்ட மாடல்கள்';
 
   @override
-  String get kPremiumPlusListedCarModels => 'Listed car models';
+  String get kPremiumPlusListedCarModels => 'பட்டியலிடப்பட்ட கார் மாடல்கள்';
 
   @override
   String kPremiumPlusRatedAtLeast(String rating) {
-    return 'rated $rating+';
+    return '$rating+ மதிப்பீடு பெற்ற';
   }
 
   @override
   String kPremiumPlusWithTrips(String trips) {
-    return 'with $trips+ trips';
+    return '$trips+ பயணங்கள் முடித்த';
   }
 
   @override
   String kPremiumPlusDriversFirst(String rule) {
-    return 'Drivers $rule';
+    return '$rule ஓட்டுநர்கள்';
   }
 
   @override
   String kPremiumPlusDriversAfter(String rule) {
-    return 'drivers $rule';
+    return '$rule ஓட்டுநர்கள்';
   }
 
   @override
   String kPremiumPlusOff(String percent) {
-    return '$percent% off';
+    return '$percent% தள்ளுபடி';
   }
 
   @override
   String kPremiumPlusOffUpTo(String percent, String amount) {
-    return '$percent% off (up to $amount)';
+    return '$percent% தள்ளுபடி ($amount வரை)';
   }
 
   @override
-  String get kPremiumPlusPriorityMatching => 'priority matching';
+  String get kPremiumPlusPriorityMatching => 'முன்னுரிமைப் பொருத்தம்';
 
   @override
-  String get kPremiumPlusNoFreeCancelsLeft => 'no free cancels left this month';
+  String get kPremiumPlusNoFreeCancelsLeft =>
+      'இந்த மாதம் இலவச ரத்துகள் எதுவும் மீதமில்லை';
 
   @override
   String kPremiumPlusFreeCancelLeftOne(String count) {
-    return '$count free cancel left this month';
+    return 'இந்த மாதம் $count இலவச ரத்து மீதமுள்ளது';
   }
 
   @override
   String kPremiumPlusFreeCancelsLeftMany(String count) {
-    return '$count free cancels left this month';
+    return 'இந்த மாதம் $count இலவச ரத்துகள் மீதமுள்ளன';
   }
 
   @override
-  String get kPremiumPlusMember => 'GET.Plus member';
+  String get kPremiumPlusMember => 'GET.Plus உறுப்பினர்';
 
   @override
-  String get kPremiumPlusCoveredByYourFamily => 'Covered by your family plan';
+  String get kPremiumPlusCoveredByYourFamily =>
+      'உங்கள் Family திட்டத்தால் செலுத்தப்படுகிறது';
 
   @override
-  String kPremiumPlusCoveredByHost(String hostPossessive) {
-    return 'Covered by $hostPossessive family plan';
+  String kPremiumPlusCoveredByHost(String host) {
+    return '$host Family திட்டத்தால் செலுத்தப்படுகிறது';
   }
 
   @override
-  String get kPremiumPlusStatusActive => 'Active';
+  String kPremiumPlusCoveredByHostS(String host) {
+    return '$host Family திட்டத்தால் செலுத்தப்படுகிறது';
+  }
 
   @override
-  String get kPremiumPlusStatusPaymentDue => 'Payment due';
+  String get kPremiumPlusStatusActive => 'செயலில்';
 
   @override
-  String get kPremiumPlusStatusEnded => 'Ended';
+  String get kPremiumPlusStatusPaymentDue => 'செலுத்த வேண்டியுள்ளது';
 
   @override
-  String get kPremiumPlusStatusExpired => 'Expired';
+  String get kPremiumPlusStatusEnded => 'முடிந்தது';
+
+  @override
+  String get kPremiumPlusStatusExpired => 'காலாவதியானது';
 
   @override
   String get kPremiumPlusCantTakePremium =>
-      'You can\'t take Premium requests yet. See Services for what Premium needs.';
+      'நீங்கள் இன்னும் Premium கோரிக்கைகளை ஏற்க முடியாது. Premium-க்கு என்ன தேவை என்பதைச் சேவைகளில் பாருங்கள்.';
 
   @override
-  String get kPremiumPlusTopUpToJoin => 'Top up GET.wallet to join GET.Plus.';
+  String get kPremiumPlusTopUpToJoin =>
+      'GET.Plus-இல் சேர GET.wallet-ஐ டாப் அப் செய்யவும்.';
 
   @override
   String kPremiumPlusTopUpPrice(String price) {
-    return 'Top up GET.wallet: GET.Plus is $price a month.';
+    return 'GET.wallet-ஐ டாப் அப் செய்யவும்: GET.Plus மாதத்துக்கு $price.';
   }
 
   @override
   String get kPremiumPlusPriceChanged =>
-      'The price of GET.Plus just changed. Check it and try again.';
+      'GET.Plus விலை இப்போதுதான் மாறியது. அதைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
-  String get kPremiumPlusNotOffered => 'GET.Plus isn\'t offered here yet.';
+  String get kPremiumPlusNotOffered =>
+      'GET.Plus இங்கே இன்னும் வழங்கப்படவில்லை.';
 
   @override
-  String get kPremiumPlusNotMember => 'You aren\'t a GET.Plus member.';
+  String get kPremiumPlusNotMember => 'நீங்கள் GET.Plus உறுப்பினர் அல்ல.';
 
   @override
   String get kPremiumPlusFailed =>
-      'Couldn\'t do that. Check your connection and try again.';
+      'அதைச் செய்ய முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
   String kRideExtrasHiddenOne(String count) {
-    return '$count request not shown: it includes an extra you turned off.';
+    return '$count கோரிக்கை காட்டப்படவில்லை: நீங்கள் அணைத்த ஒரு கூடுதல் தேர்வு அதில் உள்ளது.';
   }
 
   @override
   String kRideExtrasHiddenMany(String count) {
-    return '$count requests not shown: they include an extra you turned off.';
+    return '$count கோரிக்கைகள் காட்டப்படவில்லை: நீங்கள் அணைத்த ஒரு கூடுதல் தேர்வு அவற்றில் உள்ளது.';
   }
 
   @override
-  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / minute';
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / நிமிடம்';
 
   @override
-  String get kTeksiTariffOldLineA => 'a) RM4.00 per KM or part';
+  String get kTeksiTariffOldLineA =>
+      'a) ஒவ்வொரு KM அல்லது அதன் பகுதிக்கும் RM4.00';
 
   @override
-  String get kTeksiTariffOldLineB => 'b) RM0.35 per 200 meters or';
+  String get kTeksiTariffOldLineB =>
+      'b) ஒவ்வொரு 200 மீட்டருக்கும் RM0.35 அல்லது';
 
   @override
-  String get kTeksiTariffOldLineC => 'c) RM0.35 per 36 seconds';
+  String get kTeksiTariffOldLineC => 'c) ஒவ்வொரு 36 வினாடிக்கும் RM0.35';
 
   @override
-  String get kTeksiTariffBaseFare => 'RM4.00 base fare';
+  String get kTeksiTariffBaseFare => 'அடிப்படைக் கட்டணம் RM4.00';
 
   @override
-  String get kTeksiTariffPerKm => '+ RM1.00 per KM';
+  String get kTeksiTariffPerKm => '+ ஒரு KM-க்கு RM1.00';
 
   @override
-  String get kTeksiTariffPerMinute => '+ RM0.30 per minute';
+  String get kTeksiTariffPerMinute => '+ ஒரு நிமிடத்துக்கு RM0.30';
 
   @override
   String get kTeksiTariffNewBlurb =>
-      'Flat per-km and per-minute pricing. Simpler and predictable.';
+      'ஒரு km-க்கும் ஒரு நிமிடத்துக்கும் நிலையான விலை. எளிமையானது, முன்கூட்டியே கணிக்கக்கூடியது.';
 
   @override
   String get kTeksiTariffOldBlurb =>
-      'Standard regulated meter — increments by distance or time.';
+      'நிலையான ஒழுங்குபடுத்தப்பட்ட மீட்டர் — தூரம் அல்லது நேரத்தின்படி அதிகரிக்கும்.';
 
   @override
-  String get kTeksiTariffNewRates => 'NEW RATES';
+  String get kTeksiTariffNewRates => 'புதிய கட்டணங்கள்';
 
   @override
-  String get kTeksiTariffOldRates => 'OLD RATES';
+  String get kTeksiTariffOldRates => 'பழைய கட்டணங்கள்';
 
   @override
   String kTeksiTariffRateCard(String name) {
-    return 'Rate card: $name';
+    return 'கட்டண அட்டை: $name';
   }
 
   @override
   String get kWalletQrDamaged =>
-      'This GET code can\'t be read. Ask for a new one.';
+      'இந்த GET குறியீட்டைப் படிக்க முடியவில்லை. புதியதைக் கேளுங்கள்.';
 
   @override
   String get kWalletQrNotGetCode =>
-      'This isn\'t a GET payment code. Scan a GET.wallet QR to pay.';
+      'இது GET பணம் செலுத்தும் குறியீடு அல்ல. செலுத்த GET.wallet QR-ஐ ஸ்கேன் செய்யவும்.';
 
   @override
-  String get kWalletQrAmountOverZero => 'Enter an amount greater than 0.';
+  String get kWalletQrAmountOverZero => '0-ஐ விட அதிகமான தொகையை உள்ளிடவும்.';
 
   @override
   String get kWalletQrMaxPayment =>
-      'The most a single payment can be is RM100,000.';
+      'ஒரு பணம் செலுத்தலின் அதிகபட்சத் தொகை RM100,000.';
 
   @override
-  String get kWalletQrNotEnoughBalance => 'Not enough balance in GET.wallet.';
+  String get kWalletQrNotEnoughBalance =>
+      'GET.wallet-இல் போதுமான இருப்பு இல்லை.';
 
   @override
   String get kWalletQrAmountRange =>
-      'Enter an amount between RM0.01 and RM100,000.';
+      'RM0.01 முதல் RM100,000 வரையிலான தொகையை உள்ளிடவும்.';
 
   @override
   String get kWalletQrSessionNoAccess =>
-      'Your session can\'t access the shared wallet. Please sign in again.';
+      'உங்கள் அமர்வால் பகிரப்பட்ட வாலட்டை அணுக முடியவில்லை. மீண்டும் உள்நுழையவும்.';
 
   @override
-  String get kWalletQrPaymentFailed => 'Payment failed. Please try again.';
+  String get kWalletQrPaymentFailed =>
+      'பணம் செலுத்தல் தோல்வியடைந்தது. மீண்டும் முயலவும்.';
 
   @override
   String kWalletQrAccountNo(String number) {
-    return 'Account no. $number';
+    return 'கணக்கு எண் $number';
   }
 
   @override
   String get kWalletQrShareCoin =>
-      'Scan this code in GET.ride to send GET.coin.';
+      'GET.coin அனுப்ப GET.ride-இல் இந்தக் குறியீட்டை ஸ்கேன் செய்யவும்.';
 
   @override
   String kWalletQrShareCoinTo(String name) {
-    return 'Scan this code in GET.ride to send GET.coin to $name.';
+    return '$name-க்கு GET.coin அனுப்ப GET.ride-இல் இந்தக் குறியீட்டை ஸ்கேன் செய்யவும்.';
   }
 
   @override
-  String get kWalletQrSharePayMe => 'Scan this code in GET.ride to pay me.';
+  String get kWalletQrSharePayMe =>
+      'எனக்குப் பணம் செலுத்த GET.ride-இல் இந்தக் குறியீட்டை ஸ்கேன் செய்யவும்.';
 
   @override
   String kWalletQrSharePayTo(String name) {
-    return 'Scan this code in GET.ride to pay $name.';
+    return '$name-க்குப் பணம் செலுத்த GET.ride-இல் இந்தக் குறியீட்டை ஸ்கேன் செய்யவும்.';
   }
 
   @override
   String kWalletQrShareAmount(String amount, String seconds) {
-    return 'Amount: $amount (the code expires after $seconds seconds).';
+    return 'தொகை: $amount (குறியீடு $seconds வினாடிகளுக்குப் பிறகு காலாவதியாகும்).';
   }
 
   @override
   String get kWalletQrHowToPoint =>
-      'Point the camera at the other person\'s GET.ride QR code, with the whole code inside the frame.';
+      'முழுக் குறியீடும் சட்டத்துக்குள் இருக்கும்படி, மற்றவரின் GET.ride QR குறியீட்டை நோக்கிக் கேமராவைக் காட்டவும்.';
 
   @override
   String get kWalletQrHowToDark =>
-      'Too dark to read? Turn on the flashlight with the torch button.';
+      'படிக்க முடியாத அளவு இருட்டா? டார்ச் பொத்தானின் மூலம் ஃபிளாஷ்லைட்டை இயக்கவும்.';
 
   @override
   String get kWalletQrHowToPaste =>
-      'No camera, or the code won\'t read? Paste the code\'s text into the box under the camera.';
+      'கேமரா இல்லையா, அல்லது குறியீடு படிக்கப்படவில்லையா? கேமராவுக்குக் கீழே உள்ள பெட்டியில் குறியீட்டின் உரையை ஒட்டவும்.';
 
   @override
   String get kWalletQrHowToOpens =>
-      'Their code opens Send GET.coin to that person. Codes from outside GET.ride are not paid.';
+      'அவரது குறியீடு அந்த நபருக்கு GET.coin அனுப்பு திரையைத் திறக்கும். GET.ride-க்கு வெளியிலிருந்து வரும் குறியீடுகளுக்குப் பணம் செலுத்தப்படாது.';
 
   @override
   String get kWalletQrHowToConfirm =>
-      'Enter the amount and check the confirmation before you send.';
+      'அனுப்புவதற்கு முன் தொகையை உள்ளிட்டு உறுதிப்படுத்தலைச் சரிபார்க்கவும்.';
 
   @override
-  String get kTeamRepositoryNewTeam => 'the new team';
+  String get kTeamRepositoryNewTeam => 'புதிய குழு';
 
   @override
-  String get kTeamRepositoryUser => 'User';
+  String get kTeamRepositoryUser => 'பயனர்';
 
   @override
   String get kTeamRepositoryCodeTooShort =>
-      'That referral code looks too short. Check it and try again.';
+      'அந்தப் பரிந்துரைக் குறியீடு மிகக் குறுகியதாகத் தெரிகிறது. சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
   String get kTeamRepositoryCodeNotFound =>
-      'We couldn\'t find anyone with that referral code.';
+      'அந்தப் பரிந்துரைக் குறியீட்டுடன் யாரையும் கண்டுபிடிக்க முடியவில்லை.';
 
   @override
   String get kTeamRepositoryOwnCode =>
-      'That\'s your own code — enter a team-mate\'s code.';
+      'அது உங்கள் சொந்தக் குறியீடு — குழு உறுப்பினரின் குறியீட்டை உள்ளிடவும்.';
 
   @override
   String get kTeamRepositoryAlreadyOnTeam =>
-      'You\'re already on a team. Use \"Change team\" to move.';
+      'நீங்கள் ஏற்கனவே ஒரு குழுவில் உள்ளீர்கள். மாற \"குழுவை மாற்று\" என்பதைப் பயன்படுத்தவும்.';
 
   @override
   String get kTeamRepositoryJoinFirst =>
-      'Join a team first before asking to change.';
+      'மாற்றம் கேட்பதற்கு முன் முதலில் ஒரு குழுவில் சேரவும்.';
 
   @override
-  String get kTeamRepositorySameTeam => 'You\'re already on that team.';
+  String get kTeamRepositorySameTeam =>
+      'நீங்கள் ஏற்கனவே அந்தக் குழுவில் உள்ளீர்கள்.';
 
   @override
   String get kTeamRepositoryRequestPending =>
-      'You already have a change request waiting for review.';
+      'மதிப்பாய்வுக்குக் காத்திருக்கும் மாற்றக் கோரிக்கை ஏற்கனவே உங்களிடம் உள்ளது.';
 
   @override
   String get kTeamRepositoryReasonRequired =>
-      'Please give a reason for the change.';
+      'மாற்றத்துக்கான காரணத்தைக் கூறவும்.';
 
   @override
-  String get kTeamRepositorySignIn => 'Please sign in to manage your team.';
+  String get kTeamRepositorySignIn => 'உங்கள் குழுவை நிர்வகிக்க உள்நுழையவும்.';
 
   @override
-  String get kCreditRechargeEnterAmount => 'Enter an amount greater than 0.';
+  String get kCreditRechargeEnterAmount => '0-ஐ விட அதிகமான தொகையை உள்ளிடவும்.';
 
   @override
-  String get kCreditRechargeNotEnough => 'Not enough balance in GET.wallet.';
+  String get kCreditRechargeNotEnough =>
+      'GET.wallet-இல் போதுமான இருப்பு இல்லை.';
 
   @override
   String get kCreditRechargeNoAccess =>
-      'Your session can\'t access the shared wallet. Please sign in again.';
+      'உங்கள் அமர்வால் பகிரப்பட்ட வாலட்டை அணுக முடியவில்லை. மீண்டும் உள்நுழையவும்.';
 
   @override
-  String get kCreditRechargeFailed => 'Recharge failed. Please try again.';
+  String get kCreditRechargeFailed =>
+      'நிரப்புதல் தோல்வியடைந்தது. மீண்டும் முயலவும்.';
 
   @override
-  String get kIcInfoMale => 'Male';
+  String get kIcInfoMale => 'ஆண்';
 
   @override
-  String get kIcInfoFemale => 'Female';
+  String get kIcInfoFemale => 'பெண்';
 
   @override
-  String get kVehicleExpiryDocument => 'Document';
+  String get kVehicleExpiryDocument => 'ஆவணம்';
 
   @override
-  String get kVehicleExpiryVehicle => 'Vehicle';
+  String get kVehicleExpiryVehicle => 'வாகனம்';
 
   @override
   String kVehicleExpiryLine(String vehicle, String document) {
@@ -23235,1579 +23274,1608 @@ class AppLocalizationsTa extends AppLocalizations {
     String document,
     String date,
   ) {
-    return '$vehicle: $document (expired $date)';
+    return '$vehicle: $document ($date அன்று காலாவதியானது)';
   }
 
   @override
-  String get kSavedPlacesChooseAddress => 'Choose the address first';
+  String get kSavedPlacesChooseAddress =>
+      'முதலில் முகவரியைத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get kSavedPlacesGiveName => 'Give the place a name';
+  String get kSavedPlacesGiveName => 'இடத்துக்கு ஒரு பெயர் கொடுக்கவும்';
 
   @override
-  String get kSavedPlacesNameTooLong => 'The name is too long';
+  String get kSavedPlacesNameTooLong => 'பெயர் மிக நீளமாக உள்ளது';
 
   @override
-  String get kSavedDraftsJustNow => 'just now';
+  String get kSavedDraftsJustNow => 'சற்று முன்';
 
   @override
   String kSavedDraftsMinAgo(String mins) {
-    return '$mins min ago';
+    return '$mins நிமி. முன்';
   }
 
   @override
   String kSavedDraftsFreightLine(String ago) {
-    return 'You were booking a Freight move $ago.';
+    return '$ago நீங்கள் ஒரு சரக்கு நகர்வை முன்பதிவு செய்துகொண்டிருந்தீர்கள்.';
   }
 
   @override
   String kSavedDraftsFromTo(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup முதல் $drop வரை';
   }
 
   @override
-  String get kSavedDraftsContinueBooking => 'Continue booking';
+  String get kSavedDraftsContinueBooking => 'முன்பதிவைத் தொடர்';
 
   @override
-  String get kSavedDraftsStartOver => 'Start over';
+  String get kSavedDraftsStartOver => 'மீண்டும் தொடங்கு';
 
   @override
   String kSavedDraftsSize(String size) {
-    return 'Size $size';
+    return 'அளவு $size';
   }
 
   @override
   String kSavedDraftsTo(String place) {
-    return 'to $place';
+    return '$place-க்கு';
   }
 
   @override
   String kSavedDraftsCourierLine(String ago) {
-    return 'You were sending a parcel $ago.';
+    return '$ago நீங்கள் ஒரு பார்சலை அனுப்பிக்கொண்டிருந்தீர்கள்.';
   }
 
   @override
-  String get kSavedDraftsContinueSending => 'Continue sending';
+  String get kSavedDraftsContinueSending => 'அனுப்புவதைத் தொடர்';
 
   @override
   String kSavedDraftsNext(String step) {
-    return '$step next';
+    return 'அடுத்து: $step';
   }
 
   @override
   String kSavedDraftsVehicleLine(String ago) {
-    return 'You were adding a vehicle $ago.';
+    return '$ago நீங்கள் ஒரு வாகனத்தைச் சேர்த்துக்கொண்டிருந்தீர்கள்.';
   }
 
   @override
-  String get kSavedDraftsContinueAdding => 'Continue adding';
+  String get kSavedDraftsContinueAdding => 'சேர்ப்பதைத் தொடர்';
 
   @override
-  String get kSavedDraftsNotNow => 'Not now';
+  String get kSavedDraftsNotNow => 'இப்போது வேண்டாம்';
 
   @override
-  String get kRideDraftJustNow => 'just now';
+  String get kRideDraftJustNow => 'சற்று முன்';
 
   @override
   String kRideDraftMinAgo(String mins) {
-    return '$mins min ago';
+    return '$mins நிமி. முன்';
   }
 
   @override
   String kRideDraftLine(String when) {
-    return 'You were booking a ride $when.';
+    return '$when நீங்கள் ஒரு பயணத்தை முன்பதிவு செய்துகொண்டிருந்தீர்கள்.';
   }
 
   @override
   String kRideDraftLineFor(String name, String when) {
-    return 'You were booking a ride for $name $when.';
+    return '$when நீங்கள் $name-க்கு ஒரு பயணத்தை முன்பதிவு செய்துகொண்டிருந்தீர்கள்.';
   }
 
   @override
-  String get kRoadInfoMotorway => 'Motorway';
+  String get kRoadInfoMotorway => 'விரைவுச்சாலை';
 
   @override
-  String get kRoadInfoTrunk => 'Trunk road';
+  String get kRoadInfoTrunk => 'முதன்மை நெடுஞ்சாலை';
 
   @override
-  String get kRoadInfoPrimary => 'Primary road';
+  String get kRoadInfoPrimary => 'முதன்மைச் சாலை';
 
   @override
-  String get kRoadInfoSecondary => 'Secondary road';
+  String get kRoadInfoSecondary => 'இரண்டாம் நிலைச் சாலை';
 
   @override
-  String get kRoadInfoTertiary => 'Tertiary road';
+  String get kRoadInfoTertiary => 'மூன்றாம் நிலைச் சாலை';
 
   @override
-  String get kRoadInfoMinor => 'Minor road';
+  String get kRoadInfoMinor => 'சிறிய சாலை';
 
   @override
-  String get kRoadInfoResidential => 'Residential road';
+  String get kRoadInfoResidential => 'குடியிருப்புச் சாலை';
 
   @override
-  String get kRoadInfoService => 'Service road';
+  String get kRoadInfoService => 'சேவைச் சாலை';
 
   @override
-  String get kRoadInfoLivingStreet => 'Living street';
+  String get kRoadInfoLivingStreet => 'குடியிருப்புத் தெரு';
 
   @override
   String get kCoinTransferEnterRecipient =>
-      'Enter a phone number or wallet ID.';
+      'தொலைபேசி எண் அல்லது வாலட் ID-ஐ உள்ளிடவும்.';
 
   @override
-  String get kCoinTransferNotSelf => 'You can\'t send coins to yourself.';
+  String get kCoinTransferNotSelf => 'உங்களுக்கே நாணயங்களை அனுப்ப முடியாது.';
 
   @override
-  String get kCoinTransferEnterAmount => 'Enter an amount greater than 0.';
+  String get kCoinTransferEnterAmount => '0-ஐ விட அதிகமான தொகையை உள்ளிடவும்.';
 
   @override
-  String get kCoinTransferNotEnough => 'Not enough GET.coin to send.';
+  String get kCoinTransferNotEnough => 'அனுப்பப் போதுமான GET.coin இல்லை.';
 
   @override
   String get kCoinTransferRecipientNotFound =>
-      'Recipient not found. Check the number and try again.';
+      'பெறுநர் கிடைக்கவில்லை. எண்ணைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
-  String get kCoinTransferSignInToSend => 'Sign in again to send GET.coin.';
+  String get kCoinTransferSignInToSend =>
+      'GET.coin அனுப்ப மீண்டும் உள்நுழையவும்.';
 
   @override
   String get kCoinTransferNotSetUp =>
-      'Sending GET.coin is not set up on this server yet.';
+      'இந்தச் சர்வரில் GET.coin அனுப்புவது இன்னும் அமைக்கப்படவில்லை.';
 
   @override
   String get kCoinTransferRequestFailed =>
-      'Transfer request failed. Please try again.';
+      'பரிமாற்றக் கோரிக்கை தோல்வியடைந்தது. மீண்டும் முயலவும்.';
 
   @override
   String get kCoinTransferAlreadyHandled =>
-      'This transfer request was already handled.';
+      'இந்தப் பரிமாற்றக் கோரிக்கை ஏற்கனவே கையாளப்பட்டது.';
 
   @override
-  String get kCoinTransferNotFound => 'Transfer request not found.';
+  String get kCoinTransferNotFound => 'பரிமாற்றக் கோரிக்கை கிடைக்கவில்லை.';
 
   @override
   String get kCoinTransferNotYours =>
-      'This transfer request isn\'t addressed to you.';
+      'இந்தப் பரிமாற்றக் கோரிக்கை உங்களுக்கு அனுப்பப்படவில்லை.';
 
   @override
-  String get kCoinTransferSignInToRespond => 'Sign in again to respond.';
+  String get kCoinTransferSignInToRespond => 'பதிலளிக்க மீண்டும் உள்நுழையவும்.';
 
   @override
   String get kCoinTransferSomethingWrong =>
-      'Something went wrong. Please try again.';
+      'ஏதோ தவறு நடந்தது. மீண்டும் முயலவும்.';
 
   @override
-  String get kCoinTransferTheRecipient => 'The recipient';
+  String get kCoinTransferTheRecipient => 'பெறுநர்';
 
   @override
   String kCoinTransferAccepted(String who, String coins) {
-    return '$who accepted. $coins sent.';
+    return '$who ஏற்றுக்கொண்டார். $coins அனுப்பப்பட்டது.';
   }
 
   @override
   String kCoinTransferDeclined(String who) {
-    return '$who declined. No coins were sent.';
+    return '$who நிராகரித்தார். நாணயங்கள் எதுவும் அனுப்பப்படவில்லை.';
   }
 
   @override
-  String get kCoinTransferCancelled => 'Request cancelled. No coins were sent.';
+  String get kCoinTransferCancelled =>
+      'கோரிக்கை ரத்துசெய்யப்பட்டது. நாணயங்கள் எதுவும் அனுப்பப்படவில்லை.';
 
   @override
   String kCoinTransferNoAnswer(String who) {
-    return '$who did not answer in time. No coins were sent.';
+    return '$who நேரத்துக்குள் பதிலளிக்கவில்லை. நாணயங்கள் எதுவும் அனுப்பப்படவில்லை.';
   }
 
   @override
   String get kCoinTransferFailedLow =>
-      'The transfer failed: not enough GET.coin when it was accepted.';
+      'பரிமாற்றம் தோல்வியடைந்தது: ஏற்கப்பட்டபோது போதுமான GET.coin இல்லை.';
 
   @override
-  String get kCoinTransferTheSender => 'the sender';
+  String get kCoinTransferTheSender => 'அனுப்புநர்';
 
   @override
   String kCoinTransferReceived(String coins, String name) {
-    return 'You received $coins from $name.';
+    return '$name-இடமிருந்து $coins பெற்றீர்கள்.';
   }
 
   @override
-  String get kCoinTransferExpired => 'This transfer request has expired.';
+  String get kCoinTransferExpired => 'இந்தப் பரிமாற்றக் கோரிக்கை காலாவதியானது.';
 
   @override
   String get kCoinTransferSenderShort =>
-      'The sender no longer has enough GET.coin for this transfer.';
+      'இந்தப் பரிமாற்றத்துக்கு அனுப்புநரிடம் இப்போது போதுமான GET.coin இல்லை.';
 
   @override
   String get kRideBiddingUnavailableHere =>
-      'GET.ride is currently unavailable here.';
+      'GET.ride இப்போது இங்கே கிடைக்கவில்லை.';
 
   @override
   String kRideBiddingOfferMore(String fare) {
-    return 'Offer more than the rider\'s $fare.';
+    return 'பயணியின் $fare-ஐ விட அதிகமாக வழங்கவும்.';
   }
 
   @override
   String kRideBiddingTooHigh(String times) {
-    return 'That is more than $times× the fare.';
+    return 'அது கட்டணத்தின் $times×-ஐ விட அதிகம்.';
   }
 
   @override
-  String get kRideBiddingNewDriver => 'New driver';
+  String get kRideBiddingNewDriver => 'புதிய ஓட்டுநர்';
 
   @override
   String kRideBiddingTrip(String count) {
-    return '$count trip';
+    return '$count பயணம்';
   }
 
   @override
   String kRideBiddingTrips(String count) {
-    return '$count trips';
+    return '$count பயணங்கள்';
   }
 
   @override
-  String get kRideOffersCheapest => 'Cheapest';
+  String get kRideOffersCheapest => 'மலிவானது';
 
   @override
-  String get kRideOffersNearest => 'Nearest';
+  String get kRideOffersNearest => 'அருகிலுள்ளது';
 
   @override
-  String get kRideOffersTopRated => 'Top rated';
+  String get kRideOffersTopRated => 'சிறந்த மதிப்பீடு';
 
   @override
   String kRideOffersMoreWaiting(String count) {
-    return '+$count more waiting';
+    return '+$count மேலும் காத்திருக்கின்றன';
   }
 
   @override
   String get kRideOffersNeedVehicle =>
-      'This job needs a vehicle. Pick the vehicle you\'re driving in Partner, then you can offer on it.';
+      'இந்த வேலைக்கு வாகனம் தேவை. பங்குதாரர் பகுதியில் நீங்கள் ஓட்டும் வாகனத்தைத் தேர்ந்தெடுத்த பிறகு சலுகை வழங்கலாம்.';
 
   @override
   String get kRideOffersPaused =>
-      'You cancelled too many rides this week, so offers are paused for a while.';
+      'இந்த வாரம் நீங்கள் பல பயணங்களை ரத்துசெய்ததால், சலுகைகள் சிறிது காலம் இடைநிறுத்தப்பட்டுள்ளன.';
 
   @override
   String kRideOffersPausedUntil(String time) {
-    return 'You cancelled too many rides this week. You can send offers again at $time.';
+    return 'இந்த வாரம் நீங்கள் பல பயணங்களை ரத்துசெய்தீர்கள். $time-க்கு மீண்டும் சலுகைகளை அனுப்பலாம்.';
   }
 
   @override
-  String get kRideOffersDeclined => 'The rider declined your offer.';
+  String get kRideOffersDeclined => 'பயணி உங்கள் சலுகையை நிராகரித்தார்.';
 
   @override
   String get kRideOffersAmount =>
-      'Offer the rider\'s fare or more, up to 4 times it.';
+      'பயணியின் கட்டணம் அல்லது அதற்கு மேல், அதன் 4 மடங்கு வரை வழங்கவும்.';
 
   @override
-  String get kRideOffersClosed => 'This request is no longer open.';
+  String get kRideOffersClosed => 'இந்தக் கோரிக்கை இனி திறந்திருக்கவில்லை.';
 
   @override
-  String get kRideOffersGone => 'That offer is no longer available.';
+  String get kRideOffersGone => 'அந்தச் சலுகை இனி கிடைக்கவில்லை.';
 
   @override
-  String get kRideOffersTooMany => 'Too many offers on this request.';
+  String get kRideOffersTooMany =>
+      'இந்தக் கோரிக்கையில் அதிகமான சலுகைகள் உள்ளன.';
 
   @override
   String get kRideOffersCouldNotSend =>
-      'Couldn\'t send that. Check your connection and try again.';
+      'அதை அனுப்ப முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
-  String get kRideChatSent => 'Sent';
+  String get kRideChatSent => 'அனுப்பப்பட்டது';
 
   @override
-  String get kRideChatDelivered => 'Delivered';
+  String get kRideChatDelivered => 'சேர்ந்தது';
 
   @override
-  String get kRideChatRead => 'Read';
+  String get kRideChatRead => 'படிக்கப்பட்டது';
 
   @override
-  String get kRideChatSharedLocation => 'Shared a location';
+  String get kRideChatSharedLocation => 'ஓர் இருப்பிடத்தைப் பகிர்ந்தார்';
 
   @override
-  String get kRideChatSentVoiceNote => 'Sent a voice note';
+  String get kRideChatSentVoiceNote => 'குரல் குறிப்பை அனுப்பினார்';
 
   @override
-  String get kRideChatSentPhoto => 'Sent a photo';
+  String get kRideChatSentPhoto => 'படத்தை அனுப்பினார்';
 
   @override
   String kRideChatPhotoCaption(String caption) {
-    return 'Photo: $caption';
+    return 'படம்: $caption';
   }
 
   @override
-  String get kRideChatPhotoUnreadable => 'That photo couldn\'t be read.';
+  String get kRideChatPhotoUnreadable => 'அந்தப் படத்தைப் படிக்க முடியவில்லை.';
 
   @override
-  String get kRideChatPhotoTooBig => 'Choose a photo under 15 MB.';
+  String get kRideChatPhotoTooBig =>
+      '15 MB-க்குக் குறைவான படத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kRideChatRiderAtPickup => 'I\'m at the pickup point';
+  String get kRideChatRiderAtPickup => 'நான் ஏற்றும் இடத்தில் இருக்கிறேன்';
 
   @override
-  String get kRideChatRiderLate => 'Running 2 minutes late';
+  String get kRideChatRiderLate => '2 நிமிடம் தாமதமாகும்';
 
   @override
-  String get kRideChatRiderCallMe => 'Please call me';
+  String get kRideChatRiderCallMe => 'என்னை அழையுங்கள்';
 
   @override
-  String get kRideChatOk => 'OK';
+  String get kRideChatOk => 'சரி';
 
   @override
-  String get kRideChatDriverArrived => 'I\'ve arrived';
+  String get kRideChatDriverArrived => 'நான் வந்துவிட்டேன்';
 
   @override
-  String get kRideChatDriverOnWay => 'I\'m on my way';
+  String get kRideChatDriverOnWay => 'நான் வந்துகொண்டிருக்கிறேன்';
 
   @override
-  String get kRideChatDriverTraffic => 'Stuck in traffic, 5 minutes';
+  String get kRideChatDriverTraffic =>
+      'போக்குவரத்து நெரிசலில் உள்ளேன், 5 நிமிடம்';
 
   @override
-  String get kRideChatToday => 'Today';
+  String get kRideChatToday => 'இன்று';
 
   @override
-  String get kRideChatYesterday => 'Yesterday';
+  String get kRideChatYesterday => 'நேற்று';
 
   @override
   String kScheduledRidesDay(String count) {
-    return '$count day';
+    return '$count நாள்';
   }
 
   @override
   String kScheduledRidesDays(String count) {
-    return '$count days';
+    return '$count நாட்கள்';
   }
 
   @override
   String kScheduledRidesHours(String count) {
-    return '$count hours';
+    return '$count மணிநேரம்';
   }
 
   @override
   String kScheduledRidesMinutes(String count) {
-    return '$count minutes';
+    return '$count நிமிடங்கள்';
   }
 
   @override
   String kScheduledRidesTooSoon(String lead) {
-    return 'Pick a time at least $lead from now.';
+    return 'இப்போதிலிருந்து குறைந்தது $lead கழித்து ஒரு நேரத்தைத் தேர்ந்தெடுக்கவும்.';
   }
 
   @override
   String kScheduledRidesTooFarDay(String count) {
-    return 'Rides can be booked up to $count day ahead.';
+    return 'பயணங்களை $count நாள் முன்பு வரை முன்பதிவு செய்யலாம்.';
   }
 
   @override
   String kScheduledRidesTooFarDays(String count) {
-    return 'Rides can be booked up to $count days ahead.';
+    return 'பயணங்களை $count நாட்கள் முன்பு வரை முன்பதிவு செய்யலாம்.';
   }
 
   @override
-  String get kScheduledRidesHire => 'Hire';
+  String get kScheduledRidesHire => 'வாடகை';
 
   @override
   String kScheduledRidesHireDay(String title, String day) {
-    return '$title · day $day';
+    return '$title · நாள் $day';
   }
 
   @override
   String kScheduledRidesHireDayOf(String title, String day, String days) {
-    return '$title · day $day of $days';
+    return '$title · $days-இல் நாள் $day';
   }
 
   @override
   String get kScheduledRidesStatusScheduled =>
-      'Booked · finding a driver nearer the time';
+      'முன்பதிவு செய்யப்பட்டது · நேரம் நெருங்கும்போது ஓட்டுநர் தேடப்படுவார்';
 
   @override
-  String get kScheduledRidesStatusAssigned => 'Driver confirmed';
+  String get kScheduledRidesStatusAssigned => 'ஓட்டுநர் உறுதிசெய்யப்பட்டார்';
 
   @override
-  String get kScheduledRidesStatusDriverComing => 'Your driver is on the way';
+  String get kScheduledRidesStatusDriverComing =>
+      'உங்கள் ஓட்டுநர் வந்துகொண்டிருக்கிறார்';
 
   @override
-  String get kScheduledRidesStatusFinding => 'Finding your driver now';
+  String get kScheduledRidesStatusFinding =>
+      'இப்போது உங்கள் ஓட்டுநரைத் தேடுகிறது';
 
   @override
-  String get kScheduledRidesStatusCompleted => 'Completed';
+  String get kScheduledRidesStatusCompleted => 'முடிந்தது';
 
   @override
-  String get kScheduledRidesStatusLateCharged => 'Cancelled · late fee charged';
+  String get kScheduledRidesStatusLateCharged =>
+      'ரத்துசெய்யப்பட்டது · தாமதக் கட்டணம் வசூலிக்கப்பட்டது';
 
   @override
   String get kScheduledRidesStatusLateDue =>
-      'Cancelled · late fee added to your next ride';
+      'ரத்துசெய்யப்பட்டது · தாமதக் கட்டணம் உங்கள் அடுத்த பயணத்தில் சேர்க்கப்பட்டது';
 
   @override
-  String get kScheduledRidesStatusLatePaid => 'Cancelled · late fee paid';
+  String get kScheduledRidesStatusLatePaid =>
+      'ரத்துசெய்யப்பட்டது · தாமதக் கட்டணம் செலுத்தப்பட்டது';
 
   @override
-  String get kScheduledRidesStatusCancelled => 'Cancelled';
+  String get kScheduledRidesStatusCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
   String get kScheduledRidesStatusExpired =>
-      'No driver was found · not charged';
+      'ஓட்டுநர் கிடைக்கவில்லை · கட்டணம் இல்லை';
 
   @override
-  String get kScheduledRidesErrOff => 'Scheduled rides are not available.';
+  String get kScheduledRidesErrOff => 'திட்டமிட்ட பயணங்கள் கிடைக்கவில்லை.';
 
   @override
-  String get kScheduledRidesErrTime => 'Pick another pickup time.';
+  String get kScheduledRidesErrTime =>
+      'வேறொரு ஏற்றும் நேரத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kScheduledRidesErrLimit => 'You already have 5 upcoming rides.';
+  String get kScheduledRidesErrLimit =>
+      'உங்களிடம் ஏற்கனவே 5 வரவிருக்கும் பயணங்கள் உள்ளன.';
 
   @override
-  String get kScheduledRidesErrTaken => 'Another driver has taken this ride.';
+  String get kScheduledRidesErrTaken =>
+      'வேறொரு ஓட்டுநர் இந்தப் பயணத்தை எடுத்துக்கொண்டார்.';
 
   @override
   String get kScheduledRidesErrClash =>
-      'You already have a ride within an hour of this one.';
+      'இதற்கு ஒரு மணிநேரத்துக்குள் உங்களுக்கு ஏற்கனவே ஒரு பயணம் உள்ளது.';
 
   @override
-  String get kScheduledRidesErrOnTrip => 'The trip has already started.';
+  String get kScheduledRidesErrOnTrip => 'பயணம் ஏற்கனவே தொடங்கிவிட்டது.';
 
   @override
   String get kScheduledRidesErrClosed =>
-      'This booking can no longer be cancelled.';
+      'இந்த முன்பதிவை இனி ரத்துசெய்ய முடியாது.';
 
   @override
   String get kScheduledRidesErrNotAdvance =>
-      'Mark it as interested: you\'ll be told when you can accept it.';
+      'ஆர்வம் உள்ளது எனக் குறிக்கவும்: அதை ஏற்கக்கூடிய நேரத்தில் உங்களுக்குத் தெரிவிக்கப்படும்.';
 
   @override
-  String get kScheduledRidesErrTooLate => 'It is too close to pickup for that.';
+  String get kScheduledRidesErrTooLate =>
+      'அதற்கு ஏற்றும் நேரம் மிக நெருக்கமாக உள்ளது.';
 
   @override
-  String get kScheduledRidesErrOfferGone => 'This request is no longer open.';
+  String get kScheduledRidesErrOfferGone =>
+      'இந்தக் கோரிக்கை இனி திறந்திருக்கவில்லை.';
 
   @override
-  String get kScheduledRidesErrCodeSelf => 'That is your own code.';
+  String get kScheduledRidesErrCodeSelf => 'அது உங்கள் சொந்தக் குறியீடு.';
 
   @override
   String get kScheduledRidesErrCodeWait =>
-      'Too many codes that didn\'t match. Try again later.';
+      'பொருந்தாத குறியீடுகள் அதிகம். பிறகு மீண்டும் முயலவும்.';
 
   @override
   String get kScheduledRidesErrCode =>
-      'Check the driver\'s My Ride code, or scan their GET.me QR.';
+      'ஓட்டுநரின் My Ride குறியீட்டைச் சரிபார்க்கவும், அல்லது அவரது GET.me QR-ஐ ஸ்கேன் செய்யவும்.';
 
   @override
   String get kScheduledRidesErrFare =>
-      'The fare could not be worked out. Please try again.';
+      'கட்டணத்தைக் கணக்கிட முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String kScheduledRidesHandTo(String name) {
-    return '$name wants to hand this ride to you';
+    return '$name இந்தப் பயணத்தை உங்களிடம் ஒப்படைக்க விரும்புகிறார்';
   }
 
   @override
   String get kScheduledRidesHandToSomeone =>
-      'A driver wants to hand this ride to you';
+      'ஓர் ஓட்டுநர் இந்தப் பயணத்தை உங்களிடம் ஒப்படைக்க விரும்புகிறார்';
 
   @override
-  String get kScheduledRidesChosen => 'A passenger chose you for this ride';
+  String get kScheduledRidesChosen =>
+      'ஒரு பயணி இந்தப் பயணத்துக்கு உங்களைத் தேர்ந்தெடுத்தார்';
 
   @override
   String kScheduledRidesWaitingFor(String name) {
-    return 'Waiting for $name to accept';
+    return '$name ஏற்கக் காத்திருக்கிறது';
   }
 
   @override
   String get kScheduledRidesWaitingForDriver =>
-      'Waiting for the driver to accept';
+      'ஓட்டுநர் ஏற்கக் காத்திருக்கிறது';
 
   @override
-  String get kScheduledRidesToday => 'Today';
+  String get kScheduledRidesToday => 'இன்று';
 
   @override
-  String get kScheduledRidesTomorrow => 'Tomorrow';
+  String get kScheduledRidesTomorrow => 'நாளை';
 
   @override
-  String get kVehicleAssignmentOwner => 'Owner';
+  String get kVehicleAssignmentOwner => 'உரிமையாளர்';
 
   @override
-  String get kVehicleAssignmentDriver => 'Driver';
+  String get kVehicleAssignmentDriver => 'ஓட்டுநர்';
 
   @override
-  String get kVehicleAssignmentCoDriver => 'Co-driver';
+  String get kVehicleAssignmentCoDriver => 'இணை ஓட்டுநர்';
 
   @override
-  String get kVehicleAssignmentDrivingNow => 'Driving now';
+  String get kVehicleAssignmentDrivingNow => 'இப்போது ஓட்டப்படுகிறது';
 
   @override
-  String get kVehicleAssignmentAvailable => 'Available';
+  String get kVehicleAssignmentAvailable => 'கிடைக்கிறது';
 
   @override
-  String get kVehicleAssignmentPendingReview => 'Pending review';
+  String get kVehicleAssignmentPendingReview => 'மதிப்பாய்வு நிலுவையில்';
 
   @override
-  String get kVehicleAssignmentSetupNotFinished => 'Setup not finished';
+  String get kVehicleAssignmentSetupNotFinished => 'அமைப்பு முடியவில்லை';
 
   @override
-  String get kVehicleAssignmentContactAdmin => 'Contact admin';
+  String get kVehicleAssignmentContactAdmin => 'நிர்வாகியைத் தொடர்புகொள்ளவும்';
 
   @override
-  String get kVehicleAssignmentVehicle => 'Vehicle';
+  String get kVehicleAssignmentVehicle => 'வாகனம்';
 
   @override
   String get kVehicleAssignmentLocked =>
-      'This vehicle is locked. Contact an admin.';
+      'இந்த வாகனம் பூட்டப்பட்டுள்ளது. நிர்வாகியைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get kVehicleAssignmentReviewing =>
-      'An admin is still reviewing this vehicle.';
+      'நிர்வாகி இன்னும் இந்த வாகனத்தை மதிப்பாய்வு செய்கிறார்.';
 
   @override
-  String get kVehicleAssignmentFinishSetup => 'Finish setting it up first.';
+  String get kVehicleAssignmentFinishSetup =>
+      'முதலில் அதன் அமைப்பை முடிக்கவும்.';
 
   @override
   String get kVehicleAssignmentOwnerUnfinished =>
-      'The owner hasn\'t finished setting it up.';
+      'உரிமையாளர் இன்னும் அதன் அமைப்பை முடிக்கவில்லை.';
 
   @override
-  String get kVehicleAssignmentSignInToUse => 'Sign in again to use a vehicle.';
+  String get kVehicleAssignmentSignInToUse =>
+      'வாகனத்தைப் பயன்படுத்த மீண்டும் உள்நுழையவும்.';
 
   @override
   String get kVehicleAssignmentInUse =>
-      'Another driver is using this vehicle. Ask them to hand it back first.';
+      'வேறொரு ஓட்டுநர் இந்த வாகனத்தைப் பயன்படுத்துகிறார். முதலில் அதைத் திருப்பிக் கொடுக்கச் சொல்லுங்கள்.';
 
   @override
   String get kVehicleAssignmentBusy =>
-      'You\'re already driving another vehicle. Hand that one back first.';
+      'நீங்கள் ஏற்கனவே வேறொரு வாகனத்தை ஓட்டுகிறீர்கள். முதலில் அதைத் திருப்பிக் கொடுங்கள்.';
 
   @override
   String get kVehicleAssignmentNotAssigned =>
-      'You\'re not assigned to this vehicle any more.';
+      'நீங்கள் இனி இந்த வாகனத்துக்கு ஒதுக்கப்படவில்லை.';
 
   @override
   String get kVehicleAssignmentNotApproved =>
-      'This vehicle isn\'t approved to drive yet.';
+      'இந்த வாகனம் ஓட்ட இன்னும் ஒப்புதல் பெறவில்லை.';
 
   @override
   String get kVehicleAssignmentTooOld =>
-      'This vehicle is too old for your Partner Service type here.';
+      'இங்குள்ள உங்கள் Partner Service வகைக்கு இந்த வாகனம் மிகவும் பழையது.';
 
   @override
   String get kVehicleAssignmentCouldNotSelect =>
-      'Couldn\'t select this vehicle. Please try again.';
+      'இந்த வாகனத்தைத் தேர்ந்தெடுக்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String get kVehicleAssignmentSignInToRelease =>
-      'Sign in again to hand the vehicle back.';
+      'வாகனத்தைத் திருப்பிக் கொடுக்க மீண்டும் உள்நுழையவும்.';
 
   @override
   String get kVehicleAssignmentCouldNotRelease =>
-      'Couldn\'t hand the vehicle back. Try again.';
+      'வாகனத்தைத் திருப்பிக் கொடுக்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String kAirportQueueGuideStep(String count) {
-    return 'How to get there · $count step ›';
+    return 'அங்கே செல்வது எப்படி · $count படி ›';
   }
 
   @override
   String kAirportQueueGuideSteps(String count) {
-    return 'How to get there · $count steps ›';
+    return 'அங்கே செல்வது எப்படி · $count படிகள் ›';
   }
 
   @override
   String get kAirportQueueNoDriver =>
-      'No airport driver is free right now. Please try again in a few minutes.';
+      'இப்போது விமான நிலைய ஓட்டுநர் யாரும் இல்லை. சில நிமிடங்களில் மீண்டும் முயலவும்.';
 
   @override
-  String get kAirportQueueTheAirport => 'the airport';
+  String get kAirportQueueTheAirport => 'விமான நிலையம்';
 
   @override
-  String get kAirportQueueThePlace => 'the place';
+  String get kAirportQueueThePlace => 'அந்த இடம்';
 
   @override
-  String get kAirportQueueAirportQueue => 'airport queue';
+  String get kAirportQueueAirportQueue => 'விமான நிலைய வரிசை';
 
   @override
-  String get kAirportQueuePlaceQueue => 'place queue';
+  String get kAirportQueuePlaceQueue => 'இட வரிசை';
 
   @override
   String kAirportQueueServiceQueue(String service) {
-    return '$service queue';
+    return '$service வரிசை';
   }
 
   @override
-  String get kAirportQueueOutsideAirport => 'Outside the airport';
+  String get kAirportQueueOutsideAirport => 'விமான நிலையத்துக்கு வெளியே';
 
   @override
-  String get kAirportQueueOutsidePlace => 'Outside the place';
+  String get kAirportQueueOutsidePlace => 'அந்த இடத்துக்கு வெளியே';
 
   @override
   String kAirportQueueAt(String where) {
-    return 'At $where';
+    return '$where-இல்';
   }
 
   @override
   String kAirportQueueDroppedAt(String where) {
-    return 'Dropped off at $where';
+    return '$where-இல் இறக்கிவிடப்பட்டது';
   }
 
   @override
   String kAirportQueueInQueue(String queue) {
-    return 'In the $queue';
+    return '$queue-இல்';
   }
 
   @override
-  String get kAirportQueueQueueOrder => 'Queue order';
+  String get kAirportQueueQueueOrder => 'வரிசை ஆர்டர்';
 
   @override
-  String get kAirportQueueAirportOrder => 'Airport order';
+  String get kAirportQueueAirportOrder => 'விமான நிலைய ஆர்டர்';
 
   @override
-  String get kAirportQueueCantJoin => 'Can\'t join the queue';
+  String get kAirportQueueCantJoin => 'வரிசையில் சேர முடியாது';
 
   @override
-  String get kAirportQueueNormalOrders => 'Normal orders.';
+  String get kAirportQueueNormalOrders => 'சாதாரண ஆர்டர்கள்.';
 
   @override
   String get kAirportQueueGoToZoneAirport =>
-      'Go to the waiting zone to receive airport orders.';
+      'விமான நிலைய ஆர்டர்களைப் பெறக் காத்திருப்பு மண்டலத்துக்குச் செல்லவும்.';
 
   @override
   String get kAirportQueueGoToZonePlace =>
-      'Go to the waiting zone to receive place orders.';
+      'இட ஆர்டர்களைப் பெறக் காத்திருப்பு மண்டலத்துக்குச் செல்லவும்.';
 
   @override
   String kAirportQueueGoWithin(String min, String queue) {
-    return 'Go to the waiting zone within $min min to join the $queue.';
+    return '$queue-இல் சேர $min நிமிடத்துக்குள் காத்திருப்பு மண்டலத்துக்குச் செல்லவும்.';
   }
 
   @override
   String kAirportQueueLeftZone(String min) {
-    return 'You left the waiting zone. Go back within $min min to keep your place.';
+    return 'நீங்கள் காத்திருப்பு மண்டலத்தை விட்டு வெளியேறினீர்கள். உங்கள் இடத்தைத் தக்கவைக்க $min நிமிடத்துக்குள் திரும்பவும்.';
   }
 
   @override
   String kAirportQueueOfWaiting(String total) {
-    return 'of $total waiting · stay in the zone to keep your place';
+    return '/ $total பேர் காத்திருக்கின்றனர் · உங்கள் இடத்தைத் தக்கவைக்க மண்டலத்துக்குள் இருங்கள்';
   }
 
   @override
-  String get kAirportQueuePickupAtAirport => 'Pickup at the airport';
+  String get kAirportQueuePickupAtAirport => 'விமான நிலையத்தில் ஏற்றுதல்';
 
   @override
-  String get kAirportQueuePickupAtPlace => 'Pickup at the place';
+  String get kAirportQueuePickupAtPlace => 'அந்த இடத்தில் ஏற்றுதல்';
 
   @override
   String get kAirportQueueNoServiceAirport =>
-      'Your vehicle has no approved service type yet, so it can\'t join an airport queue. Choose one on your vehicle, or ask support to approve it.';
+      'உங்கள் வாகனத்துக்கு இன்னும் ஒப்புதல் பெற்ற சேவை வகை இல்லை, எனவே அது விமான நிலைய வரிசையில் சேர முடியாது. உங்கள் வாகனத்தில் ஒன்றைத் தேர்ந்தெடுக்கவும், அல்லது ஒப்புதல் அளிக்க ஆதரவிடம் கேளுங்கள்.';
 
   @override
   String get kAirportQueueNoServicePlace =>
-      'Your vehicle has no approved service type yet, so it can\'t join a place queue. Choose one on your vehicle, or ask support to approve it.';
+      'உங்கள் வாகனத்துக்கு இன்னும் ஒப்புதல் பெற்ற சேவை வகை இல்லை, எனவே அது இட வரிசையில் சேர முடியாது. உங்கள் வாகனத்தில் ஒன்றைத் தேர்ந்தெடுக்கவும், அல்லது ஒப்புதல் அளிக்க ஆதரவிடம் கேளுங்கள்.';
 
   @override
   String kAirportQueueDropFirstAirport(String where) {
-    return 'Only drivers who dropped off at $where can wait for airport orders.';
+    return '$where-இல் பயணியை இறக்கிவிட்ட ஓட்டுநர்கள் மட்டுமே விமான நிலைய ஆர்டர்களுக்குக் காத்திருக்கலாம்.';
   }
 
   @override
   String kAirportQueueDropFirstPlace(String where) {
-    return 'Only drivers who dropped off at $where can wait for place orders.';
+    return '$where-இல் பயணியை இறக்கிவிட்ட ஓட்டுநர்கள் மட்டுமே இட ஆர்டர்களுக்குக் காத்திருக்கலாம்.';
   }
 
   @override
-  String get kMygigNoCharge => 'No charge';
+  String get kMygigNoCharge => 'கட்டணம் இல்லை';
 
   @override
   String kMygigPctOfFare(String pct) {
-    return '$pct% of each fare';
+    return 'ஒவ்வொரு கட்டணத்திலும் $pct%';
   }
 
   @override
   String kMygigPerTrip(String amount) {
-    return '$amount a trip';
+    return 'ஒரு பயணத்துக்கு $amount';
   }
 
   @override
   String kMygigPerDay(String amount) {
-    return '$amount a day';
+    return 'ஒரு நாளுக்கு $amount';
   }
 
   @override
   String kMygigPerWeek(String amount) {
-    return '$amount a week';
+    return 'ஒரு வாரத்துக்கு $amount';
   }
 
   @override
   String kMygigPerMonth(String amount) {
-    return '$amount a month';
+    return 'ஒரு மாதத்துக்கு $amount';
   }
 
   @override
   String kMygigPerHalf(String amount) {
-    return '$amount every 6 months';
+    return 'ஒவ்வொரு 6 மாதத்துக்கும் $amount';
   }
 
   @override
   String kMygigPerYear(String amount) {
-    return '$amount a year';
+    return 'ஓர் ஆண்டுக்கு $amount';
   }
 
   @override
-  String get kMygigADay => 'a day';
+  String get kMygigADay => 'ஒரு நாளுக்கு';
 
   @override
-  String get kMygigAWeek => 'a week';
+  String get kMygigAWeek => 'ஒரு வாரத்துக்கு';
 
   @override
-  String get kMygigAMonth => 'a month';
+  String get kMygigAMonth => 'ஒரு மாதத்துக்கு';
 
   @override
-  String get kMygigEveryHalf => 'every 6 months';
+  String get kMygigEveryHalf => 'ஒவ்வொரு 6 மாதத்துக்கும்';
 
   @override
-  String get kMygigAYear => 'a year';
+  String get kMygigAYear => 'ஓர் ஆண்டுக்கு';
 
   @override
-  String get kMygigLenToday => 'today';
+  String get kMygigLenToday => 'இன்று';
 
   @override
-  String get kMygigLenWeek => '1 week';
+  String get kMygigLenWeek => '1 வாரம்';
 
   @override
-  String get kMygigLenMonth => '1 month';
+  String get kMygigLenMonth => '1 மாதம்';
 
   @override
-  String get kMygigLenHalf => '6 months';
+  String get kMygigLenHalf => '6 மாதங்கள்';
 
   @override
-  String get kMygigLenYear => '1 year';
+  String get kMygigLenYear => '1 ஆண்டு';
 
   @override
-  String get kMygigPlanNone => 'No myGiG charge for you.';
+  String get kMygigPlanNone => 'உங்களுக்கு myGiG கட்டணம் இல்லை.';
 
   @override
   String kMygigPlanTrip(String fee) {
-    return 'myGiG fee: $fee, from your GET.credit when each ride ends.';
+    return 'myGiG கட்டணம்: $fee, ஒவ்வொரு பயணமும் முடியும்போது உங்கள் GET.credit-இலிருந்து.';
   }
 
   @override
   String kMygigPlanPassUntil(String date) {
-    return 'myGiG pass active until $date.';
+    return 'myGiG பாஸ் $date வரை செயலில் உள்ளது.';
   }
 
   @override
   String kMygigPlanPassNeeded(String fee) {
-    return 'myGiG pass needed: $fee.';
+    return 'myGiG பாஸ் தேவை: $fee.';
   }
 
   @override
   String kMygigToday(String today) {
-    return 'myGiG today: $today';
+    return 'இன்றைய myGiG: $today';
   }
 
   @override
   String kMygigTodayOf(String today, String limit) {
-    return 'myGiG today: $today of $limit';
+    return 'இன்றைய myGiG: $limit-இல் $today';
   }
 
   @override
   String kMygigNoteLatest(String version) {
-    return 'Registered · get.ride $version (latest). No name needed. You can send the fare to their app.';
+    return 'பதிவுசெய்தவர் · get.ride $version (சமீபத்தியது). பெயர் தேவையில்லை. கட்டணத்தை அவரது செயலிக்கு அனுப்பலாம்.';
   }
 
   @override
   String kMygigNoteOld(String version) {
-    return 'Registered · get.ride $version, not the latest. No name needed. Send the trip link by WhatsApp or SMS.';
+    return 'பதிவுசெய்தவர் · get.ride $version, சமீபத்தியது அல்ல. பெயர் தேவையில்லை. WhatsApp அல்லது SMS மூலம் பயண இணைப்பை அனுப்பவும்.';
   }
 
   @override
   String kMygigNoteOldLatest(String version, String latest) {
-    return 'Registered · get.ride $version, not the latest ($latest). No name needed. Send the trip link by WhatsApp or SMS.';
+    return 'பதிவுசெய்தவர் · get.ride $version, சமீபத்தியது அல்ல ($latest). பெயர் தேவையில்லை. WhatsApp அல்லது SMS மூலம் பயண இணைப்பை அனுப்பவும்.';
   }
 
   @override
-  String get kMygigOlderVersion => 'an older version';
+  String get kMygigOlderVersion => 'பழைய பதிப்பு';
 
   @override
   String get kMygigNoteNone =>
-      'Enter their name. Send the trip link by WhatsApp or SMS.';
+      'அவரது பெயரை உள்ளிடவும். WhatsApp அல்லது SMS மூலம் பயண இணைப்பை அனுப்பவும்.';
 
   @override
   String get kMygigNoteBlocked =>
-      'Unblock it in myGiG settings to take rides from it again.';
+      'அதிலிருந்து மீண்டும் பயணங்களை ஏற்க myGiG அமைப்புகளில் தடையை நீக்கவும்.';
 
   @override
-  String get kMygigNoteShort => 'Checking when the number is complete…';
+  String get kMygigNoteShort => 'எண் முழுமையானதும் சரிபார்க்கப்படும்…';
 
   @override
-  String get kMygigWayApp => 'Send to their app';
+  String get kMygigWayApp => 'அவரது செயலிக்கு அனுப்பு';
 
   @override
-  String get kMygigWayWhatsapp => 'Send a WhatsApp link';
+  String get kMygigWayWhatsapp => 'WhatsApp இணைப்பை அனுப்பு';
 
   @override
-  String get kMygigWaySms => 'Send an SMS link';
+  String get kMygigWaySms => 'SMS இணைப்பை அனுப்பு';
 
   @override
-  String get kMygigWayHere => 'Show on this phone';
+  String get kMygigWayHere => 'இந்தத் தொலைபேசியில் காட்டு';
 
   @override
   String get kMygigWayAppSub =>
-      'They accept in get.ride and follow the ride there';
+      'அவர் get.ride-இல் ஏற்று, அங்கேயே பயணத்தைப் பின்தொடர்வார்';
 
   @override
   String get kMygigWayLinkSub =>
-      'Trip link to accept the fare and follow the ride';
+      'கட்டணத்தை ஏற்கவும் பயணத்தைப் பின்தொடரவும் பயண இணைப்பு';
 
   @override
-  String get kMygigWayHereSub => 'Turn your phone to the passenger';
+  String get kMygigWayHereSub =>
+      'உங்கள் தொலைபேசியைப் பயணியின் பக்கம் திருப்புங்கள்';
 
   @override
-  String get kMygigPayCash => 'Cash';
+  String get kMygigPayCash => 'ரொக்கம்';
 
   @override
-  String get kMygigPayLink => 'Pay by link';
+  String get kMygigPayLink => 'இணைப்பு மூலம் செலுத்து';
 
   @override
-  String get kMygigHost => 'host';
+  String get kMygigHost => 'ஹோஸ்ட்';
 
   @override
   String kMygigPayFamily(String host) {
-    return 'Family · $host’s GET.wallet';
+    return 'Family · $host-இன் GET.wallet';
   }
 
   @override
-  String get kMygigAccount => 'account';
+  String get kMygigAccount => 'கணக்கு';
 
   @override
   String kMygigPayBusiness(String name) {
-    return 'Business · $name';
+    return 'வணிகம் · $name';
   }
 
   @override
   String get kMygigFeeNoteNotRegistered =>
-      'Not registered: cash or pay by link. No cancellation or no-show fee for this ride: there is no account to charge after the fact.';
+      'பதிவுசெய்யவில்லை: ரொக்கம் அல்லது இணைப்பு மூலம் செலுத்துதல். இந்தப் பயணத்துக்கு ரத்துக் கட்டணமோ வராமைக் கட்டணமோ இல்லை: பின்னர் வசூலிக்கக் கணக்கு இல்லை.';
 
   @override
   String kMygigFeeNoteCash(String more) {
-    return 'Paying by cash: no cancellation or no-show fee. Choose GET.wallet$more to cover them.';
+    return 'ரொக்கமாகச் செலுத்துதல்: ரத்துக் கட்டணமோ வராமைக் கட்டணமோ இல்லை. அவற்றை உள்ளடக்க GET.wallet$more-ஐத் தேர்ந்தெடுக்கவும்.';
   }
 
   @override
   String kMygigFeeNoteLink(String more) {
-    return 'Paying by link: no cancellation or no-show fee. Choose GET.wallet$more to cover them.';
+    return 'இணைப்பு மூலம் செலுத்துதல்: ரத்துக் கட்டணமோ வராமைக் கட்டணமோ இல்லை. அவற்றை உள்ளடக்க GET.wallet$more-ஐத் தேர்ந்தெடுக்கவும்.';
   }
 
   @override
   String get kMygigFeeNoteFamily => ', Family';
 
   @override
-  String get kMygigFeeNoteBusiness => ', business';
+  String get kMygigFeeNoteBusiness => ', வணிகம்';
 
   @override
   String kMygigCancelFee(String amount) {
-    return '$amount cancellation fee';
+    return '$amount ரத்துக் கட்டணம்';
   }
 
   @override
-  String get kMygigNoCancelFee => 'no cancellation fee';
+  String get kMygigNoCancelFee => 'ரத்துக் கட்டணம் இல்லை';
 
   @override
   String kMygigNoShowFee(String amount) {
-    return '$amount no-show fee';
+    return '$amount வராமைக் கட்டணம்';
   }
 
   @override
-  String get kMygigNoNoShowFee => 'no no-show fee';
+  String get kMygigNoNoShowFee => 'வராமைக் கட்டணம் இல்லை';
 
   @override
   String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
-    return 'If they cancel after accepting (after $min min) or don’t come: $cancel, $noShow.';
+    return 'ஏற்ற பிறகு ($min நிமிடத்துக்குப் பிறகு) அவர் ரத்துசெய்தால் அல்லது வராவிட்டால்: $cancel, $noShow.';
   }
 
   @override
   String kMygigLineFare(String what, String km) {
-    return 'Fare · $what · $km km';
+    return 'கட்டணம் · $what · $km km';
   }
 
   @override
   String kMygigLineBusy(String label) {
-    return 'Busy time · $label';
+    return 'நெரிசல் நேரம் · $label';
   }
 
   @override
   String kMygigLineLuggage(String bags) {
-    return 'Luggage · $bags';
+    return 'பயணப்பெட்டி · $bags';
   }
 
   @override
   String kMygigLineApproach(String km) {
-    return 'Coming to the pickup · $km km';
+    return 'ஏற்றும் இடத்துக்கு வருதல் · $km km';
   }
 
   @override
   String kMygigLineApproachWaived(String km) {
-    return 'Coming to the pickup · $km km (waived)';
+    return 'ஏற்றும் இடத்துக்கு வருதல் · $km km (தள்ளுபடி)';
   }
 
   @override
-  String get kMygigPlaceFee => 'Place fee';
+  String get kMygigPlaceFee => 'இடக் கட்டணம்';
 
   @override
   String kMygigLinePickupFee(String name) {
-    return '$name · pickup';
+    return '$name · ஏற்றும் இடம்';
   }
 
   @override
   String kMygigLineDropFee(String name) {
-    return '$name · drop-off';
+    return '$name · இறக்கும் இடம்';
   }
 
   @override
-  String get kMygigServiceTax => 'Service tax';
+  String get kMygigServiceTax => 'சேவை வரி';
 
   @override
-  String get kMygigRoundedUp => 'Rounded up';
+  String get kMygigRoundedUp => 'முழுமையாக்கப்பட்டது';
 
   @override
-  String get kMygigTaxIncluded => 'Price includes service tax';
+  String get kMygigTaxIncluded => 'விலையில் சேவை வரி அடங்கும்';
 
   @override
   String kMygigBagsSmall(String count) {
-    return '$count small';
+    return '$count சிறிய';
   }
 
   @override
   String kMygigBagsMedium(String count) {
-    return '$count medium';
+    return '$count நடுத்தர';
   }
 
   @override
   String kMygigBagsLarge(String count) {
-    return '$count large';
+    return '$count பெரிய';
   }
 
   @override
   String kMygigBagsOne(String list) {
-    return '$list bag';
+    return '$list பை';
   }
 
   @override
   String kMygigBagsMany(String list) {
-    return '$list bags';
+    return '$list பைகள்';
   }
 
   @override
-  String get kMygigNoLuggage => 'No luggage';
+  String get kMygigNoLuggage => 'பயணப்பெட்டி இல்லை';
 
   @override
-  String get kMygigSizeSmall => 'Small';
+  String get kMygigSizeSmall => 'சிறியது';
 
   @override
-  String get kMygigSizeSmallHint => 'Backpack, handbag';
+  String get kMygigSizeSmallHint => 'முதுகுப்பை, கைப்பை';
 
   @override
-  String get kMygigSizeMedium => 'Medium';
+  String get kMygigSizeMedium => 'நடுத்தரம்';
 
   @override
-  String get kMygigSizeMediumHint => 'Cabin bag up to 56 cm';
+  String get kMygigSizeMediumHint => '56 cm வரையிலான கேபின் பை';
 
   @override
-  String get kMygigSizeLarge => 'Large';
+  String get kMygigSizeLarge => 'பெரியது';
 
   @override
-  String get kMygigSizeLargeHint => 'Check-in suitcase, box';
+  String get kMygigSizeLargeHint => 'செக்-இன் பெட்டி, அட்டைப்பெட்டி';
 
   @override
-  String get kMygigFollowingApp => 'Following in their app';
+  String get kMygigFollowingApp => 'அவரது செயலியில் பின்தொடர்கிறார்';
 
   @override
-  String get kMygigNotShared => 'Not shared';
+  String get kMygigNotShared => 'பகிரப்படவில்லை';
 
   @override
-  String get kMygigTripLinkSent => 'Trip link sent';
+  String get kMygigTripLinkSent => 'பயண இணைப்பு அனுப்பப்பட்டது';
 
   @override
-  String get kMygigFollowingLink => 'Following on the trip link';
+  String get kMygigFollowingLink => 'பயண இணைப்பில் பின்தொடர்கிறார்';
 
   @override
   String get kMygigRefNobody =>
-      'get.ride has switched myGiG off for now. You can still take ride requests as usual.';
+      'get.ride இப்போதைக்கு myGiG-ஐ அணைத்துள்ளது. வழக்கம்போல் பயணக் கோரிக்கைகளை ஏற்கலாம்.';
 
   @override
   String get kMygigRefNotSelected =>
-      'myGiG is open to selected drivers only. Contact get.ride support to ask for it.';
+      'myGiG தேர்ந்தெடுக்கப்பட்ட ஓட்டுநர்களுக்கு மட்டுமே திறந்துள்ளது. அதைக் கோர get.ride ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get kMygigRefBlocked =>
-      'get.ride has turned off myGiG for your account. Contact support to find out why.';
+      'get.ride உங்கள் கணக்குக்கு myGiG-ஐ அணைத்துள்ளது. காரணத்தை அறிய ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get kMygigRefLimit => 'You reached today’s myGiG limit.';
+  String get kMygigRefLimit => 'இன்றைய myGiG வரம்பை அடைந்துவிட்டீர்கள்.';
 
   @override
-  String get kMygigRefPassNeeded => 'Get a myGiG pass to take myGiG rides.';
+  String get kMygigRefPassNeeded => 'myGiG பயணங்களை ஏற்க myGiG பாஸ் பெறுங்கள்.';
 
   @override
-  String get kMygigRefOffline => 'Go online to take a myGiG ride.';
+  String get kMygigRefOffline => 'myGiG பயணத்தை ஏற்க ஆன்லைனுக்குச் செல்லவும்.';
 
   @override
   String get kMygigRefNoVehicle =>
-      'myGiG needs an active vehicle. Choose the vehicle you are driving first.';
+      'myGiG-க்குச் செயலில் உள்ள வாகனம் தேவை. முதலில் நீங்கள் ஓட்டும் வாகனத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kMygigRefEnded => 'This request has ended. Send it again.';
+  String get kMygigRefEnded =>
+      'இந்தக் கோரிக்கை முடிந்தது. மீண்டும் அனுப்பவும்.';
 
   @override
-  String get kMygigRefUnavailable => 'myGiG isn’t available right now.';
+  String get kMygigRefUnavailable => 'myGiG இப்போது கிடைக்கவில்லை.';
 
   @override
-  String get kMygigOffForYou => 'myGiG is off for you';
+  String get kMygigOffForYou => 'உங்களுக்கு myGiG அணைக்கப்பட்டுள்ளது';
 
   @override
-  String get kMygigLimitReached => 'Daily myGiG limit reached';
+  String get kMygigLimitReached => 'தினசரி myGiG வரம்பை அடைந்தது';
 
   @override
-  String get kMygigOnARide => 'You are on a ride';
+  String get kMygigOnARide => 'நீங்கள் ஒரு பயணத்தில் உள்ளீர்கள்';
 
   @override
-  String get kMygigFinishRideFirst => 'Finish the ride you are on first.';
+  String get kMygigFinishRideFirst =>
+      'முதலில் நீங்கள் உள்ள பயணத்தை முடிக்கவும்.';
 
   @override
-  String get kAppIconsStandard => 'Standard';
+  String get kAppIconsStandard => 'நிலையானது';
 
   @override
-  String get kAppIconsChineseNewYear => 'Chinese New Year';
+  String get kAppIconsChineseNewYear => 'சீனப் புத்தாண்டு';
 
   @override
-  String get kAppIconsThaipusam => 'Thaipusam';
+  String get kAppIconsThaipusam => 'தைப்பூசம்';
 
   @override
-  String get kAppIconsRamadan => 'Ramadan';
+  String get kAppIconsRamadan => 'ரமலான்';
 
   @override
-  String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
+  String get kAppIconsHariRaya => 'ஹரி ராயா ஐடில்ஃபித்ரி';
 
   @override
-  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+  String get kAppIconsHarvest => 'கவாய் & கமாத்தான்';
 
   @override
-  String get kAppIconsMerdeka => 'Merdeka & Malaysia Day';
+  String get kAppIconsMerdeka => 'மெர்டேக்கா & மலேசியா தினம்';
 
   @override
-  String get kAppIconsMidAutumn => 'Mid-Autumn';
+  String get kAppIconsMidAutumn => 'இலையுதிர்கால நடுப்பண்டிகை';
 
   @override
-  String get kAppIconsDeepavali => 'Deepavali';
+  String get kAppIconsDeepavali => 'தீபாவளி';
 
   @override
-  String get kAppIconsChristmas => 'Christmas';
+  String get kAppIconsChristmas => 'கிறிஸ்துமஸ்';
 
   @override
-  String get kAppIconsNewYear => 'New Year';
+  String get kAppIconsNewYear => 'புத்தாண்டு';
 
   @override
-  String get kAppIconsMonsoon => 'Monsoon';
+  String get kAppIconsMonsoon => 'பருவமழை';
 
   @override
-  String get kAppIconsPayday => 'Payday';
+  String get kAppIconsPayday => 'சம்பள நாள்';
 
   @override
-  String get kActiveLocationOnline => 'You are online';
+  String get kActiveLocationOnline => 'நீங்கள் ஆன்லைனில் உள்ளீர்கள்';
 
   @override
   String get kActiveLocationOnlineText =>
-      'Sharing your location so riders nearby can find you.';
+      'அருகிலுள்ள பயணிகள் உங்களைக் கண்டறிய உங்கள் இருப்பிடம் பகிரப்படுகிறது.';
 
   @override
-  String get kActiveLocationTrip => 'Trip in progress';
+  String get kActiveLocationTrip => 'பயணம் நடந்துகொண்டிருக்கிறது';
 
   @override
   String get kActiveLocationTripText =>
-      'Sharing your location with your passenger.';
+      'உங்கள் பயணியுடன் உங்கள் இருப்பிடம் பகிரப்படுகிறது.';
 
   @override
-  String get kActiveLocationRider => 'Your driver is on the way';
+  String get kActiveLocationRider => 'உங்கள் ஓட்டுநர் வந்துகொண்டிருக்கிறார்';
 
   @override
   String get kActiveLocationRiderText =>
-      'Sharing your location with your driver.';
+      'உங்கள் ஓட்டுநருடன் உங்கள் இருப்பிடம் பகிரப்படுகிறது.';
 
   @override
-  String get kActiveLocationMeter => 'Meter Digital is running';
+  String get kActiveLocationMeter => 'Meter Digital இயங்குகிறது';
 
   @override
-  String get kActiveLocationMeterText => 'Measuring the trip for the fare.';
+  String get kActiveLocationMeterText =>
+      'கட்டணத்துக்காகப் பயணம் அளக்கப்படுகிறது.';
 
   @override
-  String get kActiveLocationChannel => 'Live location';
+  String get kActiveLocationChannel => 'நேரடி இருப்பிடம்';
 
   @override
   String get kAuthRepositoryLookupFailed =>
-      'Could not verify number. Please try again.';
+      'எண்ணைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String get kAuthRepositoryNoSession =>
-      'Verification failed — no session returned.';
+      'சரிபார்ப்பு தோல்வியடைந்தது — அமர்வு எதுவும் திரும்பவில்லை.';
 
   @override
   String get kAuthRepositoryPinUnavailable =>
-      'Couldn\'t reach sign-in. Check your connection, or sign in with an SMS code.';
+      'உள்நுழைவை அடைய முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்க்கவும், அல்லது SMS குறியீட்டுடன் உள்நுழையவும்.';
 
   @override
   String get kAuthRepositorySignInToChangePin =>
-      'Sign in again to change your PIN.';
+      'உங்கள் PIN-ஐ மாற்ற மீண்டும் உள்நுழையவும்.';
 
   @override
-  String get kAuthRepositoryIncorrectPin => 'Incorrect PIN. Please try again.';
+  String get kAuthRepositoryIncorrectPin => 'தவறான PIN. மீண்டும் முயலவும்.';
 
   @override
   String get kAuthRepositoryCouldNotCheckPin =>
-      'Couldn\'t check your PIN. Please try again.';
+      'உங்கள் PIN-ஐச் சரிபார்க்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String get kAuthRepositoryProofRequired =>
-      'Confirm it\'s you first: enter your current PIN, or use \"Forgot PIN?\".';
+      'முதலில் இது நீங்கள்தான் என உறுதிப்படுத்தவும்: உங்கள் தற்போதைய PIN-ஐ உள்ளிடவும், அல்லது \"PIN மறந்துவிட்டதா?\" என்பதைப் பயன்படுத்தவும்.';
 
   @override
   String get kAuthRepositoryIncorrectCurrentPin =>
-      'Incorrect current PIN. Please try again.';
+      'தற்போதைய PIN தவறானது. மீண்டும் முயலவும்.';
 
   @override
-  String get kAvatarUnreadable => 'That photo couldn\'t be read.';
+  String get kAvatarUnreadable => 'அந்தப் படத்தைப் படிக்க முடியவில்லை.';
 
   @override
-  String get kAvatarTooBig => 'Choose a photo under 5 MB.';
+  String get kAvatarTooBig => '5 MB-க்குக் குறைவான படத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kPhoneRulesNotAvailable => 'Not available';
+  String get kPhoneRulesNotAvailable => 'கிடைக்கவில்லை';
 
   @override
-  String get kPhoneRulesNewAccountsClosed => 'New accounts closed';
+  String get kPhoneRulesNewAccountsClosed => 'புதிய கணக்குகள் மூடப்பட்டுள்ளன';
 
   @override
-  String get kPhoneRulesTooManySignUps => 'Too many sign-ups right now';
+  String get kPhoneRulesTooManySignUps => 'இப்போது அதிகமான பதிவுகள்';
 
   @override
-  String get kPhoneRulesCheckNumber => 'Check your number';
+  String get kPhoneRulesCheckNumber => 'உங்கள் எண்ணைச் சரிபார்க்கவும்';
 
   @override
-  String get kPhoneRulesCantSignIn => 'This number can\'t be used to sign in.';
+  String get kPhoneRulesCantSignIn =>
+      'இந்த எண்ணை உள்நுழையப் பயன்படுத்த முடியாது.';
 
   @override
-  String get kPinChangeVerifyTitle => 'Enter your current PIN';
+  String get kPinChangeVerifyTitle => 'உங்கள் தற்போதைய PIN-ஐ உள்ளிடவும்';
 
   @override
   String get kPinChangeVerifySubtitle =>
-      'Verify your identity to change your PIN';
+      'உங்கள் PIN-ஐ மாற்ற உங்கள் அடையாளத்தைச் சரிபார்க்கவும்';
 
   @override
-  String get kPinChangeCodeTitle => 'Enter the code';
+  String get kPinChangeCodeTitle => 'குறியீட்டை உள்ளிடவும்';
 
   @override
   String kPinChangeCodeSubtitle(String phone) {
-    return 'We sent a 6-digit code to $phone';
+    return '$phone-க்கு 6 இலக்கக் குறியீட்டை அனுப்பியுள்ளோம்';
   }
 
   @override
-  String get kPinChangeYourPhone => 'your phone';
+  String get kPinChangeYourPhone => 'உங்கள் தொலைபேசி';
 
   @override
-  String get kPinChangeCreateNewTitle => 'Create your new PIN';
+  String get kPinChangeCreateNewTitle => 'உங்கள் புதிய PIN-ஐ உருவாக்கவும்';
 
   @override
-  String get kPinChangeCreateTitle => 'Create your PIN';
+  String get kPinChangeCreateTitle => 'உங்கள் PIN-ஐ உருவாக்கவும்';
 
   @override
-  String get kPinChangeCreateSubtitle => 'Choose a 6-digit PIN to sign in with';
+  String get kPinChangeCreateSubtitle =>
+      'உள்நுழைய 6 இலக்க PIN-ஐத் தேர்ந்தெடுக்கவும்';
 
   @override
-  String get kPinChangeConfirmTitle => 'Confirm your new PIN';
+  String get kPinChangeConfirmTitle => 'உங்கள் புதிய PIN-ஐ உறுதிப்படுத்தவும்';
 
   @override
-  String get kPinChangeConfirmSubtitle => 'Almost done! Enter it once more';
+  String get kPinChangeConfirmSubtitle =>
+      'கிட்டத்தட்ட முடிந்தது! இன்னும் ஒருமுறை உள்ளிடவும்';
 
   @override
-  String get kPinChangeMustBe6 => 'PIN must be 6 digits.';
+  String get kPinChangeMustBe6 => 'PIN 6 இலக்கங்களாக இருக்க வேண்டும்.';
 
   @override
-  String get kPinChangeMismatch => 'PINs do not match. Please try again.';
+  String get kPinChangeMismatch => 'PIN-கள் பொருந்தவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String get kPinChangeSameAsCurrent =>
-      'New PIN must be different from current PIN.';
+      'புதிய PIN தற்போதைய PIN-இலிருந்து வேறுபட்டதாக இருக்க வேண்டும்.';
 
   @override
-  String get kAuthUtilsEnterName => 'Please enter your name.';
+  String get kAuthUtilsEnterName => 'உங்கள் பெயரை உள்ளிடவும்.';
 
   @override
   String kAuthUtilsNameTooLong(String max) {
-    return 'Your name can be at most $max characters.';
+    return 'உங்கள் பெயர் அதிகபட்சம் $max எழுத்துகளாக இருக்கலாம்.';
   }
 
   @override
   String get kAuthUtilsStoreReviewOff =>
-      'The store review sign-in is switched off. Sign in with your own number.';
+      'ஸ்டோர் மதிப்பாய்வு உள்நுழைவு அணைக்கப்பட்டுள்ளது. உங்கள் சொந்த எண்ணுடன் உள்நுழையவும்.';
 
   @override
   String get kAuthUtilsCantReachSignIn =>
-      'Couldn\'t reach sign-in. Check your connection and try again.';
+      'உள்நுழைவை அடைய முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
-  String get kAuthUtilsIncorrectPin => 'Incorrect PIN. Please try again.';
+  String get kAuthUtilsIncorrectPin => 'தவறான PIN. மீண்டும் முயலவும்.';
 
   @override
   String get kAuthUtilsPinLockedUseSms =>
-      'Too many wrong PINs. Your PIN is locked for now, so sign in with an SMS code.';
+      'பல தவறான PIN-கள். உங்கள் PIN இப்போதைக்குப் பூட்டப்பட்டுள்ளது, எனவே SMS குறியீட்டுடன் உள்நுழையவும்.';
 
   @override
   String kAuthUtilsWrongPinTriesOne(String count) {
-    return 'Wrong PIN. $count try left.';
+    return 'தவறான PIN. இன்னும் $count முயற்சி உள்ளது.';
   }
 
   @override
   String kAuthUtilsWrongPinTriesMany(String count) {
-    return 'Wrong PIN. $count tries left.';
+    return 'தவறான PIN. இன்னும் $count முயற்சிகள் உள்ளன.';
   }
 
   @override
   String kAuthUtilsSignInLockOne(String minutes) {
-    return 'PIN locked for $minutes minute, or sign in with an SMS code.';
+    return 'PIN $minutes நிமிடம் பூட்டப்பட்டுள்ளது, அல்லது SMS குறியீட்டுடன் உள்நுழையவும்.';
   }
 
   @override
   String kAuthUtilsSignInLockMany(String minutes) {
-    return 'PIN locked for $minutes minutes, or sign in with an SMS code.';
+    return 'PIN $minutes நிமிடங்கள் பூட்டப்பட்டுள்ளது, அல்லது SMS குறியீட்டுடன் உள்நுழையவும்.';
   }
 
   @override
   String kAuthUtilsPinLockOne(String minutes) {
-    return 'Too many incorrect attempts. Try again in $minutes minute.';
+    return 'பல தவறான முயற்சிகள். $minutes நிமிடத்தில் மீண்டும் முயலவும்.';
   }
 
   @override
   String kAuthUtilsPinLockMany(String minutes) {
-    return 'Too many incorrect attempts. Try again in $minutes minutes.';
+    return 'பல தவறான முயற்சிகள். $minutes நிமிடங்களில் மீண்டும் முயலவும்.';
   }
 
   @override
   String kAuthUtilsRateLimitOne(String minutes) {
-    return 'Too many tries from this network. Try again in $minutes minute.';
+    return 'இந்த நெட்வொர்க்கிலிருந்து பல முயற்சிகள். $minutes நிமிடத்தில் மீண்டும் முயலவும்.';
   }
 
   @override
   String kAuthUtilsRateLimitMany(String minutes) {
-    return 'Too many tries from this network. Try again in $minutes minutes.';
+    return 'இந்த நெட்வொர்க்கிலிருந்து பல முயற்சிகள். $minutes நிமிடங்களில் மீண்டும் முயலவும்.';
   }
 
   @override
   String get kAuthUtilsDeviceEmulator =>
-      'This device isn\'t supported for creating an account. Please sign up on a physical phone, or contact support if you think this is a mistake.';
+      'கணக்கை உருவாக்க இந்தச் சாதனம் ஆதரிக்கப்படவில்லை. உண்மையான தொலைபேசியில் பதிவுசெய்யவும், அல்லது இது தவறு என நினைத்தால் ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get kAuthUtilsDeviceLimit =>
-      'This device is already linked to several accounts, so a new account can\'t be created here. Please sign in to your existing account, or contact support if you think this is a mistake.';
+      'இந்தச் சாதனம் ஏற்கனவே பல கணக்குகளுடன் இணைக்கப்பட்டுள்ளதால், இங்கே புதிய கணக்கை உருவாக்க முடியாது. உங்கள் ஏற்கனவே உள்ள கணக்கில் உள்நுழையவும், அல்லது இது தவறு என நினைத்தால் ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get kAuthUtilsInvalidPhone => 'Enter a valid phone number.';
+  String get kAuthUtilsInvalidPhone => 'சரியான தொலைபேசி எண்ணை உள்ளிடவும்.';
 
   @override
-  String get kAuthUtilsSameNumber => 'That is already your number.';
+  String get kAuthUtilsSameNumber => 'அது ஏற்கனவே உங்கள் எண்.';
 
   @override
   String get kAuthUtilsNumberTaken =>
-      'This number is already linked to another account.';
+      'இந்த எண் ஏற்கனவே வேறொரு கணக்குடன் இணைக்கப்பட்டுள்ளது.';
 
   @override
   String get kDocAutoCheckNotRead =>
-      'We couldn\'t read it. Take a sharp photo in good light, with all four corners in view.';
+      'அதைப் படிக்க முடியவில்லை. நான்கு மூலைகளும் தெரியும்படி, நல்ல வெளிச்சத்தில் தெளிவான படம் எடுக்கவும்.';
 
   @override
   String get kDocAutoCheckNotAPhoto =>
-      'We couldn\'t read this file. Upload a photo of the document.';
+      'இந்தக் கோப்பைப் படிக்க முடியவில்லை. ஆவணத்தின் படத்தைப் பதிவேற்றவும்.';
 
   @override
   String get kDocAutoCheckTooBig =>
-      'The file is too large. Upload a smaller photo.';
+      'கோப்பு மிகப் பெரியது. சிறிய படத்தைப் பதிவேற்றவும்.';
 
   @override
   String get kDocAutoCheckNoFile =>
-      'We couldn\'t open the file. Upload it again.';
+      'கோப்பைத் திறக்க முடியவில்லை. மீண்டும் பதிவேற்றவும்.';
 
   @override
-  String get kDocAutoCheckNotADocument => 'This doesn\'t look like a document.';
+  String get kDocAutoCheckNotADocument => 'இது ஓர் ஆவணம் போலத் தெரியவில்லை.';
 
   @override
   String get kDocAutoCheckWrongDocument =>
-      'This looks like a different document, not the one asked for.';
+      'இது கேட்கப்பட்ட ஆவணம் அல்ல, வேறொரு ஆவணம் போலத் தெரிகிறது.';
 
   @override
   String get kDocAutoCheckExpired =>
-      'This document has expired. Upload the renewed one.';
+      'இந்த ஆவணம் காலாவதியானது. புதுப்பிக்கப்பட்டதைப் பதிவேற்றவும்.';
 
   @override
-  String get kDocAutoCheckNoExpiryRead => 'We couldn\'t read the expiry date.';
+  String get kDocAutoCheckNoExpiryRead =>
+      'காலாவதித் தேதியைப் படிக்க முடியவில்லை.';
 
   @override
   String get kDocAutoCheckExpiryDiffers =>
-      'We couldn\'t read the expiry date clearly.';
+      'காலாவதித் தேதியைத் தெளிவாகப் படிக்க முடியவில்லை.';
 
   @override
-  String get kDocAutoCheckNoPlateRead => 'We couldn\'t read the plate number.';
+  String get kDocAutoCheckNoPlateRead => 'பதிவு எண்ணைப் படிக்க முடியவில்லை.';
 
   @override
   String get kDocAutoCheckPlateDiffers =>
-      'The plate number on it isn\'t this vehicle\'s.';
+      'அதிலுள்ள பதிவு எண் இந்த வாகனத்துடையது அல்ல.';
 
   @override
   String get kDocAutoCheckNoOwnerRead =>
-      'We couldn\'t read the owner\'s name or ID number.';
+      'உரிமையாளரின் பெயரையோ ID எண்ணையோ படிக்க முடியவில்லை.';
 
   @override
-  String get kDocAutoCheckIdDiffers => 'The ID number on it isn\'t yours.';
+  String get kDocAutoCheckIdDiffers => 'அதிலுள்ள ID எண் உங்களுடையது அல்ல.';
 
   @override
-  String get kDocAutoCheckNoIdRead => 'We couldn\'t read the ID number on it.';
+  String get kDocAutoCheckNoIdRead => 'அதிலுள்ள ID எண்ணைப் படிக்க முடியவில்லை.';
 
   @override
-  String get kDocAutoCheckNameDiffers => 'The name on it isn\'t yours.';
+  String get kDocAutoCheckNameDiffers => 'அதிலுள்ள பெயர் உங்களுடையது அல்ல.';
 
   @override
-  String get kDocAutoCheckNoNameRead => 'We couldn\'t read the name on it.';
+  String get kDocAutoCheckNoNameRead => 'அதிலுள்ள பெயரைப் படிக்க முடியவில்லை.';
 
   @override
   String get kDocAutoCheckFaceSelfie =>
-      'The photo on it doesn\'t match your selfie.';
+      'அதிலுள்ள படம் உங்கள் செல்ஃபியுடன் பொருந்தவில்லை.';
 
   @override
   String get kDocAutoCheckFaceId =>
-      'The photo on it doesn\'t match your ID photo.';
+      'அதிலுள்ள படம் உங்கள் அடையாளப் படத்துடன் பொருந்தவில்லை.';
 
   @override
   String get kDocAutoCheckNoPlatePhoto =>
-      'None of your vehicle photos shows the plate clearly.';
+      'உங்கள் வாகனப் படங்கள் எதிலும் பதிவு எண் தெளிவாகத் தெரியவில்லை.';
 
   @override
   String get kDocAutoCheckPlateNotYours =>
-      'The vehicle number on it isn\'t one of your vehicles. Add the taxi first, or ask its owner to give you access.';
+      'அதிலுள்ள வாகன எண் உங்கள் வாகனங்களில் ஒன்றல்ல. முதலில் டாக்சியைச் சேர்க்கவும், அல்லது அதன் உரிமையாளரிடம் அணுகல் தரக் கேளுங்கள்.';
 
   @override
   String get kDocAutoCheckOwnerDiffers =>
-      'The owner on it doesn\'t match the vehicle\'s grant.';
+      'அதிலுள்ள உரிமையாளர் வாகனத்தின் கிராண்டுடன் பொருந்தவில்லை.';
 
   @override
-  String get kDocAutoCheckFieldDocumentNumber => 'Document number';
+  String get kDocAutoCheckFieldDocumentNumber => 'ஆவண எண்';
 
   @override
-  String get kDocAutoCheckFieldStartDate => 'Start date';
+  String get kDocAutoCheckFieldStartDate => 'தொடக்கத் தேதி';
 
   @override
-  String get kDocAutoCheckFieldExpiryDate => 'Expiry date';
+  String get kDocAutoCheckFieldExpiryDate => 'காலாவதித் தேதி';
 
   @override
-  String get kDocAutoCheckFieldInsurer => 'Insurer';
+  String get kDocAutoCheckFieldInsurer => 'காப்பீட்டாளர்';
 
   @override
-  String get kDocAutoCheckFieldVehiclePlate => 'Vehicle plate';
+  String get kDocAutoCheckFieldVehiclePlate => 'வாகனப் பதிவு எண்';
 
   @override
-  String get kDocAutoCheckFieldName => 'Name';
+  String get kDocAutoCheckFieldName => 'பெயர்';
 
   @override
-  String get kDocAutoCheckFieldIdNumber => 'ID number';
+  String get kDocAutoCheckFieldIdNumber => 'ID எண்';
 
   @override
-  String get kDriverServicesCar => 'Car';
+  String get kDriverServicesCar => 'கார்';
 
   @override
   String kDriverServicesPausedAge(String service, String years) {
-    return '$service paused: vehicle over the $years-year limit';
+    return '$service இடைநிறுத்தப்பட்டது: வாகனம் $years ஆண்டு வரம்பைத் தாண்டியது';
   }
 
   @override
   String kDriverServicesWaitingFor(String service, String document) {
-    return '$service waiting for $document';
+    return '$service $document-க்குக் காத்திருக்கிறது';
   }
 
   @override
-  String get kDriverServicesADocument => 'a document';
+  String get kDriverServicesADocument => 'ஓர் ஆவணம்';
 
   @override
   String kDriverServicesWaitingPermit(String service) {
-    return '$service waiting for the vehicle permit';
+    return '$service வாகன அனுமதிக்குக் காத்திருக்கிறது';
   }
 
   @override
-  String get kDriverServicesTabTransport => 'Transport';
+  String get kDriverServicesTabTransport => 'போக்குவரத்து';
 
   @override
-  String get kDriverServicesTabDeliveries => 'Deliveries';
+  String get kDriverServicesTabDeliveries => 'டெலிவரிகள்';
 
   @override
-  String get kDriverServicesNotInType => 'Not in your Partner Service type';
+  String get kDriverServicesNotInType => 'உங்கள் Partner Service வகையில் இல்லை';
 
   @override
   String get kDriverServicesCarNotApproved =>
-      'Your car\'s service isn\'t approved yet';
+      'உங்கள் காரின் சேவை இன்னும் ஒப்புதல் பெறவில்லை';
 
   @override
   String kDriverServicesCarSeats(String seats) {
-    return 'This car has $seats seats';
+    return 'இந்தக் காரில் $seats இருக்கைகள் உள்ளன';
   }
 
   @override
   String kDriverServicesNeedsCar(String service) {
-    return 'Needs a $service car';
+    return '$service கார் தேவை';
   }
 
   @override
-  String get kDriverServicesPermitMissing => 'Permit missing';
+  String get kDriverServicesPermitMissing => 'அனுமதி இல்லை';
 
   @override
-  String get kDriverServicesNotInArea => 'Not offered in your area';
+  String get kDriverServicesNotInArea => 'உங்கள் பகுதியில் வழங்கப்படவில்லை';
 
   @override
-  String get kDriverServicesMainServices => 'Main services';
+  String get kDriverServicesMainServices => 'முதன்மைச் சேவைகள்';
 
   @override
-  String get kDriverServicesStreetHail => 'Street hail';
+  String get kDriverServicesStreetHail => 'சாலையில் அழைப்பு';
 
   @override
   String get kDriverServicesStreetHailHint =>
-      'Passengers who stop you on the road';
+      'சாலையில் உங்களை நிறுத்தும் பயணிகள்';
 
   @override
-  String get kDriverServicesMeterHail => 'Meter (street hail)';
+  String get kDriverServicesMeterHail => 'மீட்டர் (சாலையில் அழைப்பு)';
 
   @override
   String get kDriverServicesMeterHailHint =>
-      'Start the meter for a walk-up passenger';
+      'நேரடியாக வரும் பயணிக்கு மீட்டரைத் தொடங்கவும்';
 
   @override
-  String get kDriverServicesHailDestination => 'Street hail with destination';
+  String get kDriverServicesHailDestination =>
+      'சேருமிடத்துடன் சாலையில் அழைப்பு';
 
   @override
   String get kDriverServicesHailDestinationHint =>
-      'Set where they are going and quote the fare first';
+      'அவர்கள் செல்லும் இடத்தை அமைத்து முதலில் கட்டணத்தைக் கூறவும்';
 
   @override
-  String get kDriverServicesAddOns => 'Add-ons';
+  String get kDriverServicesAddOns => 'கூடுதல் சேவைகள்';
 
   @override
-  String get kDriverServicesAddOnsHint => 'Requests that ask for these';
+  String get kDriverServicesAddOnsHint => 'இவற்றைக் கேட்கும் கோரிக்கைகள்';
 
   @override
   String kDriverServicesToggleOn(String service) {
-    return '$service on. You\'ll get these requests.';
+    return '$service இயக்கப்பட்டது. இந்தக் கோரிக்கைகள் உங்களுக்கு வரும்.';
   }
 
   @override
   String kDriverServicesToggleOff(String service) {
-    return '$service off. You won\'t get these requests.';
+    return '$service அணைக்கப்பட்டது. இந்தக் கோரிக்கைகள் உங்களுக்கு வராது.';
   }
 
   @override
-  String get kDriverServicesKeptOn => 'Kept on by get.ride';
+  String get kDriverServicesKeptOn => 'get.ride இயக்கத்தில் வைத்துள்ளது';
 
   @override
-  String get kDriverServicesKeptOff => 'Kept off by get.ride';
+  String get kDriverServicesKeptOff => 'get.ride அணைத்து வைத்துள்ளது';
 
   @override
   String get kDriverServicesLocked =>
-      'Set by get.ride. Contact support to change it.';
+      'get.ride அமைத்தது. மாற்ற ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get kDriverServicesFooter =>
-      'You only get requests for services that are on. Services greyed out don\'t fit this car, your Partner Service type or your permits. Changes apply straight away.';
+      'இயக்கத்தில் உள்ள சேவைகளுக்கான கோரிக்கைகள் மட்டுமே உங்களுக்கு வரும். சாம்பல் நிறத்தில் உள்ள சேவைகள் இந்தக் கார், உங்கள் Partner Service வகை அல்லது உங்கள் அனுமதிகளுக்குப் பொருந்தாது. மாற்றங்கள் உடனே நடைமுறைக்கு வரும்.';
 
   @override
   String get kDriverServicesWhatStartMeter =>
-      'start the meter for a walk-up passenger';
+      'நேரடியாக வரும் பயணிக்கு மீட்டரைத் தொடங்க';
 
   @override
   String get kDriverServicesWhatSetDestination =>
-      'set a destination for a street hail';
+      'சாலையில் அழைப்புக்குச் சேருமிடத்தை அமைக்க';
 
   @override
   String kDriverServicesIsOff(String service) {
-    return '$service is off';
+    return '$service அணைக்கப்பட்டுள்ளது';
   }
 
   @override
   String kDriverServicesKeptOffBody(String service, String action) {
-    return 'get.ride keeps $service off for you, so you can\'t $action. Contact support to change it.';
+    return 'get.ride உங்களுக்கு $service-ஐ அணைத்து வைத்துள்ளது, எனவே உங்களால் $action முடியாது. மாற்ற ஆதரவைத் தொடர்புகொள்ளவும்.';
   }
 
   @override
   String kDriverServicesTurnedOffBody(String service, String action) {
-    return 'You turned $service off in Services, so you can\'t $action. Turn it on in Services first.';
+    return 'சேவைகளில் $service-ஐ நீங்கள் அணைத்தீர்கள், எனவே உங்களால் $action முடியாது. முதலில் சேவைகளில் அதை இயக்கவும்.';
   }
 
   @override
   String kFuelRangeTankCapacity(String min, String max) {
-    return 'Tank capacity must be between $min and $max litres.';
+    return 'தொட்டியின் கொள்ளளவு $min முதல் $max லிட்டர் வரை இருக்க வேண்டும்.';
   }
 
   @override
   String kFuelRangeConsumption(String min, String max) {
-    return 'Average consumption must be between $min and $max L/100 km.';
+    return 'சராசரி நுகர்வு $min முதல் $max L/100 km வரை இருக்க வேண்டும்.';
   }
 
   @override
   String get kFuelRangeSourceMeasured =>
-      'measured from this vehicle\'s own fuel use';
+      'இந்த வாகனத்தின் சொந்த எரிபொருள் பயன்பாட்டிலிருந்து அளக்கப்பட்டது';
 
   @override
-  String get kFuelRangeSourceFuelRate => 'from the engine\'s live fuel rate';
+  String get kFuelRangeSourceFuelRate =>
+      'இன்ஜினின் நேரடி எரிபொருள் விகிதத்திலிருந்து';
 
   @override
-  String get kFuelRangeSourceMaf => 'estimated from live air flow';
+  String get kFuelRangeSourceMaf =>
+      'நேரடிக் காற்றோட்டத்திலிருந்து மதிப்பிடப்பட்டது';
 
   @override
   String get kFuelRangeSourceConfigured =>
-      'your entered average — no live measurement yet';
+      'நீங்கள் உள்ளிட்ட சராசரி — இன்னும் நேரடி அளவீடு இல்லை';
 
   @override
   String kGodViewLiveSharedWithSupport(String left) {
-    return 'Shared live with support · $left left';
+    return 'ஆதரவுடன் நேரலையில் பகிரப்படுகிறது · $left மீதம்';
   }
 
   @override
   String kHomeSectionsComingSoon(String service) {
-    return '$service isn\'t available yet. Please check back later.';
+    return '$service இன்னும் கிடைக்கவில்லை. பிறகு மீண்டும் பாருங்கள்.';
   }
 
   @override
-  String get kServiceBoxesSoon => 'SOON';
+  String get kServiceBoxesSoon => 'விரைவில்';
 
   @override
-  String get kServiceBoxesNew => 'NEW';
+  String get kServiceBoxesNew => 'புதியது';
 
   @override
-  String get kMygigHireKindTrip => 'myGiG ride';
+  String get kMygigHireKindTrip => 'myGiG பயணம்';
 
   @override
-  String get kMygigHireKindHourly => 'Hourly hire';
+  String get kMygigHireKindHourly => 'மணிநேர வாடகை';
 
   @override
-  String get kMygigHireKindDaily => 'Daily hire';
+  String get kMygigHireKindDaily => 'தினசரி வாடகை';
 
   @override
-  String get kMygigHireKindWeekly => 'Weekly hire';
+  String get kMygigHireKindWeekly => 'வாராந்திர வாடகை';
 
   @override
-  String get kMygigHireKindMonthly => 'Monthly hire';
+  String get kMygigHireKindMonthly => 'மாதாந்திர வாடகை';
 
   @override
-  String get kMygigHireChipTrip => 'Trip';
+  String get kMygigHireChipTrip => 'பயணம்';
 
   @override
-  String get kMygigHireChipHourly => 'Hourly';
+  String get kMygigHireChipHourly => 'மணிநேரம்';
 
   @override
-  String get kMygigHireChipDaily => 'Daily';
+  String get kMygigHireChipDaily => 'தினசரி';
 
   @override
-  String get kMygigHireChipWeekly => 'Weekly';
+  String get kMygigHireChipWeekly => 'வாராந்திரம்';
 
   @override
-  String get kMygigHireChipMonthly => 'Monthly';
+  String get kMygigHireChipMonthly => 'மாதாந்திரம்';
 
   @override
   String kMygigHireRatesText(
@@ -24816,107 +24884,107 @@ class AppLocalizationsTa extends AppLocalizations {
     String week,
     String month,
   ) {
-    return '$hour an hour, $day a day, $week a week, $month a month';
+    return 'மணிக்கு $hour, நாளுக்கு $day, வாரத்துக்கு $week, மாதத்துக்கு $month';
   }
 
   @override
   String kMygigHireLeadMin(String minutes) {
-    return '$minutes min';
+    return '$minutes நிமி.';
   }
 
   @override
-  String get kMygigHireLeadOneHour => '1 hour';
+  String get kMygigHireLeadOneHour => '1 மணிநேரம்';
 
   @override
   String kMygigHireLeadHours(String hours) {
-    return '$hours hours';
+    return '$hours மணிநேரம்';
   }
 
   @override
-  String get kMygigHireLeadOneDay => '1 day';
+  String get kMygigHireLeadOneDay => '1 நாள்';
 
   @override
   String kMygigHireLeadDays(String days) {
-    return '$days days';
+    return '$days நாட்கள்';
   }
 
   @override
-  String get kMygigHireDayMon => 'Mon';
+  String get kMygigHireDayMon => 'திங்';
 
   @override
-  String get kMygigHireDayTue => 'Tue';
+  String get kMygigHireDayTue => 'செவ்';
 
   @override
-  String get kMygigHireDayWed => 'Wed';
+  String get kMygigHireDayWed => 'புத';
 
   @override
-  String get kMygigHireDayThu => 'Thu';
+  String get kMygigHireDayThu => 'வியா';
 
   @override
-  String get kMygigHireDayFri => 'Fri';
+  String get kMygigHireDayFri => 'வெள்';
 
   @override
-  String get kMygigHireDaySat => 'Sat';
+  String get kMygigHireDaySat => 'சனி';
 
   @override
-  String get kMygigHireDaySun => 'Sun';
+  String get kMygigHireDaySun => 'ஞாயி';
 
   @override
-  String get kMygigHireMonthJan => 'Jan';
+  String get kMygigHireMonthJan => 'ஜன';
 
   @override
-  String get kMygigHireMonthFeb => 'Feb';
+  String get kMygigHireMonthFeb => 'பிப்';
 
   @override
-  String get kMygigHireMonthMar => 'Mar';
+  String get kMygigHireMonthMar => 'மார்';
 
   @override
-  String get kMygigHireMonthApr => 'Apr';
+  String get kMygigHireMonthApr => 'ஏப்';
 
   @override
-  String get kMygigHireMonthMay => 'May';
+  String get kMygigHireMonthMay => 'மே';
 
   @override
-  String get kMygigHireMonthJun => 'Jun';
+  String get kMygigHireMonthJun => 'ஜூன்';
 
   @override
-  String get kMygigHireMonthJul => 'Jul';
+  String get kMygigHireMonthJul => 'ஜூலை';
 
   @override
-  String get kMygigHireMonthAug => 'Aug';
+  String get kMygigHireMonthAug => 'ஆக';
 
   @override
-  String get kMygigHireMonthSep => 'Sep';
+  String get kMygigHireMonthSep => 'செப்';
 
   @override
-  String get kMygigHireMonthOct => 'Oct';
+  String get kMygigHireMonthOct => 'அக்';
 
   @override
-  String get kMygigHireMonthNov => 'Nov';
+  String get kMygigHireMonthNov => 'நவ';
 
   @override
-  String get kMygigHireMonthDec => 'Dec';
+  String get kMygigHireMonthDec => 'டிச';
 
   @override
   String kMygigHireDayRange(String from, String to) {
-    return '$from to $to';
+    return '$from முதல் $to வரை';
   }
 
   @override
   String kMygigHireClockAm(String time) {
-    return '$time am';
+    return 'காலை $time';
   }
 
   @override
   String kMygigHireClockPm(String time) {
-    return '$time pm';
+    return 'மாலை $time';
   }
 
   @override
-  String get kMygigHireToday => 'Today';
+  String get kMygigHireToday => 'இன்று';
 
   @override
-  String get kMygigHireTomorrow => 'Tomorrow';
+  String get kMygigHireTomorrow => 'நாளை';
 
   @override
   String kMygigHireDayDate(String weekday, String day, String month) {
@@ -24930,32 +24998,32 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String kMygigHireWhatHourly(String hours) {
-    return 'Hourly hire · $hours hours';
+    return 'மணிநேர வாடகை · $hours மணிநேரம்';
   }
 
   @override
   String kMygigHireWhatHourlyDirected(String hours) {
-    return 'Hourly hire · $hours hours, as directed';
+    return 'மணிநேர வாடகை · $hours மணிநேரம், சொல்லும் இடங்களுக்கு';
   }
 
   @override
   String kMygigHireWhatDailyOne(String days, String hours) {
-    return 'Daily hire · $days day, $hours h a day';
+    return 'தினசரி வாடகை · $days நாள், நாளுக்கு $hours மணி';
   }
 
   @override
   String kMygigHireWhatDailyMany(String days, String hours) {
-    return 'Daily hire · $days days, $hours h a day';
+    return 'தினசரி வாடகை · $days நாட்கள், நாளுக்கு $hours மணி';
   }
 
   @override
   String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
-    return 'Weekly hire · $weeks week, $weekdays, $hours h a day';
+    return 'வாராந்திர வாடகை · $weeks வாரம், $weekdays, நாளுக்கு $hours மணி';
   }
 
   @override
   String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
-    return 'Weekly hire · $weeks weeks, $weekdays, $hours h a day';
+    return 'வாராந்திர வாடகை · $weeks வாரங்கள், $weekdays, நாளுக்கு $hours மணி';
   }
 
   @override
@@ -24964,7 +25032,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return 'Monthly hire · $months month, $weekdays, $hours h a day';
+    return 'மாதாந்திர வாடகை · $months மாதம், $weekdays, நாளுக்கு $hours மணி';
   }
 
   @override
@@ -24973,104 +25041,107 @@ class AppLocalizationsTa extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return 'Monthly hire · $months months, $weekdays, $hours h a day';
+    return 'மாதாந்திர வாடகை · $months மாதங்கள், $weekdays, நாளுக்கு $hours மணி';
   }
 
   @override
-  String get kMygigHireLaterOff => 'Bookings for later aren’t offered here.';
+  String get kMygigHireLaterOff =>
+      'பின்னர் செய்யும் முன்பதிவுகள் இங்கே வழங்கப்படவில்லை.';
 
   @override
-  String get kMygigHireChooseStart => 'Choose the start date and time.';
+  String get kMygigHireChooseStart =>
+      'தொடக்கத் தேதியையும் நேரத்தையும் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kMygigHireTimePassed =>
-      'That time has passed. Choose a later time.';
+      'அந்த நேரம் கடந்துவிட்டது. பிந்தைய நேரத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kMygigHireALaterRide => 'A later ride';
+  String get kMygigHireALaterRide => 'பின்னர் செல்லும் பயணம்';
 
   @override
   String kMygigHireMustStartLead(String booking, String lead) {
-    return '$booking must start at least $lead from now.';
+    return '$booking இப்போதிலிருந்து குறைந்தது $lead கழித்துத் தொடங்க வேண்டும்.';
   }
 
   @override
   String kMygigHireAheadDays(String days) {
-    return 'Bookings go up to $days days ahead.';
+    return '$days நாட்கள் முன்பு வரை முன்பதிவு செய்யலாம்.';
   }
 
   @override
-  String get kMygigHireLaterRides => 'Later rides';
+  String get kMygigHireLaterRides => 'பின்னர் செல்லும் பயணங்கள்';
 
   @override
   String kMygigHireLeadNote(String booking, String lead) {
-    return '$booking must be booked at least $lead ahead (set by get.ride). Saved in your Scheduled myGiG. You both get a reminder before.';
+    return '$booking குறைந்தது $lead முன்பே முன்பதிவு செய்யப்பட வேண்டும் (get.ride அமைத்தது). உங்கள் திட்டமிட்ட myGiG-இல் சேமிக்கப்படும். இருவருக்கும் முன்கூட்டியே நினைவூட்டல் வரும்.';
   }
 
   @override
   String kMygigHireNeedsRegistered(String hire) {
-    return '$hire needs a registered passenger paying in the app (set by get.ride).';
+    return '$hire-க்குச் செயலியில் பணம் செலுத்தும் பதிவுசெய்த பயணி தேவை (get.ride அமைத்தது).';
   }
 
   @override
-  String get kMygigHireCashOrLink => 'cash or by link';
+  String get kMygigHireCashOrLink => 'ரொக்கமாக அல்லது இணைப்பு மூலம்';
 
   @override
   String kMygigHireCancelDeposit(String hours) {
-    return 'Free to cancel until $hours h before the start; after that the deposit is kept.';
+    return 'தொடக்கத்துக்கு $hours மணிநேரம் முன்பு வரை இலவசமாக ரத்துசெய்யலாம்; அதன் பிறகு வைப்புத்தொகை திருப்பித் தரப்படாது.';
   }
 
   @override
   String kMygigHireCancelPayment(String hours) {
-    return 'Free to cancel until $hours h before the start; after that the payment is kept.';
+    return 'தொடக்கத்துக்கு $hours மணிநேரம் முன்பு வரை இலவசமாக ரத்துசெய்யலாம்; அதன் பிறகு செலுத்திய தொகை திருப்பித் தரப்படாது.';
   }
 
   @override
-  String get kMygigHirePaidAsRideTitle => 'Paid as a myGiG ride';
+  String get kMygigHirePaidAsRideTitle => 'myGiG பயணமாகச் செலுத்தப்படும்';
 
   @override
   String get kMygigHirePlanNowBody =>
-      'Overtime and extra km are added at the end, with tolls and parking. Nothing can be charged after the fact to a passenger without in-app payment, so they pay before the trip ends.';
+      'கூடுதல் நேரமும் கூடுதல் km-உம் சுங்கக் கட்டணம், வாகன நிறுத்தக் கட்டணத்துடன் இறுதியில் சேர்க்கப்படும். செயலியில் பணம் செலுத்தாத பயணியிடம் பின்னர் எதையும் வசூலிக்க முடியாது, எனவே பயணம் முடியும் முன் அவர் செலுத்துவார்.';
 
   @override
   String kMygigHirePlanBusinessTitle(String business) {
-    return 'On $business’s monthly invoice';
+    return '$business-இன் மாதாந்திர விலைப்பட்டியலில்';
   }
 
   @override
-  String get kMygigHireTheBusinessAccount => 'the business account';
+  String get kMygigHireTheBusinessAccount => 'வணிகக் கணக்கு';
 
   @override
   String kMygigHirePlanBusinessBody(String cancel) {
-    return 'Nothing to pay now. $cancel';
+    return 'இப்போது செலுத்த எதுவும் இல்லை. $cancel';
   }
 
   @override
-  String get kMygigHirePlanStartTitle => 'Charged when you start';
+  String get kMygigHirePlanStartTitle =>
+      'நீங்கள் தொடங்கும்போது வசூலிக்கப்படும்';
 
   @override
   String kMygigHirePlanStartBodyRide(String payment, String cancel) {
-    return 'From $payment, when you start the ride. $cancel';
+    return 'நீங்கள் பயணத்தைத் தொடங்கும்போது $payment-இலிருந்து. $cancel';
   }
 
   @override
   String kMygigHirePlanStartBodyHire(String payment, String cancel) {
-    return 'From $payment, when you start the hire. $cancel';
+    return 'நீங்கள் வாடகைப் பயணத்தைத் தொடங்கும்போது $payment-இலிருந்து. $cancel';
   }
 
   @override
   String kMygigHirePlanLinkTitle(String amount) {
-    return '$amount by link to confirm';
+    return 'உறுதிப்படுத்த இணைப்பு மூலம் $amount';
   }
 
   @override
   String kMygigHirePlanLinkBody(String cancel) {
-    return 'Nothing can be charged later without in-app payment, so the booking is confirmed once this is paid (card, FPX or DuitNow). $cancel';
+    return 'செயலியில் பணம் செலுத்தாமல் பின்னர் எதையும் வசூலிக்க முடியாது, எனவே இது செலுத்தப்பட்டதும் (அட்டை, FPX அல்லது DuitNow) முன்பதிவு உறுதிசெய்யப்படும். $cancel';
   }
 
   @override
   String kMygigHirePlanDepositLinkTitle(String amount) {
-    return 'Deposit $amount by link to confirm';
+    return 'உறுதிப்படுத்த இணைப்பு மூலம் வைப்புத்தொகை $amount';
   }
 
   @override
@@ -25079,12 +25150,12 @@ class AppLocalizationsTa extends AppLocalizations {
     String how,
     String cancel,
   ) {
-    return 'Nothing can be charged later, so the booking is confirmed once the deposit is paid (card, FPX or DuitNow). The balance $balance is paid before day 1 starts, $how. $cancel';
+    return 'பின்னர் எதையும் வசூலிக்க முடியாது, எனவே வைப்புத்தொகை செலுத்தப்பட்டதும் (அட்டை, FPX அல்லது DuitNow) முன்பதிவு உறுதிசெய்யப்படும். மீதி $balance நாள் 1 தொடங்கும் முன், $how செலுத்தப்படும். $cancel';
   }
 
   @override
   String kMygigHirePlanDepositAppTitle(String amount, String percent) {
-    return 'Deposit $amount ($percent%) when they accept';
+    return 'அவர் ஏற்கும்போது வைப்புத்தொகை $amount ($percent%)';
   }
 
   @override
@@ -25093,144 +25164,145 @@ class AppLocalizationsTa extends AppLocalizations {
     String balance,
     String cancel,
   ) {
-    return 'From $payment. The balance $balance is charged before day 1 starts. $cancel';
+    return '$payment-இலிருந்து. மீதி $balance நாள் 1 தொடங்கும் முன் வசூலிக்கப்படும். $cancel';
   }
 
   @override
   String kMygigHirePlanFullLinkTitle(String amount) {
-    return '$amount in full by link to confirm';
+    return 'உறுதிப்படுத்த இணைப்பு மூலம் முழுத் தொகை $amount';
   }
 
   @override
   String kMygigHirePlanFullLinkBody(String cancel) {
-    return 'Nothing can be charged later, so the booking is confirmed once this is paid (card, FPX or DuitNow). $cancel';
+    return 'பின்னர் எதையும் வசூலிக்க முடியாது, எனவே இது செலுத்தப்பட்டதும் (அட்டை, FPX அல்லது DuitNow) முன்பதிவு உறுதிசெய்யப்படும். $cancel';
   }
 
   @override
   String kMygigHirePlanFullAppTitle(String amount) {
-    return '$amount in full when they accept';
+    return 'அவர் ஏற்கும்போது முழுத் தொகை $amount';
   }
 
   @override
   String kMygigHirePlanFromBody(String payment, String cancel) {
-    return 'From $payment. $cancel';
+    return '$payment-இலிருந்து. $cancel';
   }
 
   @override
-  String get kMygigHireThePickup => 'the pickup';
+  String get kMygigHireThePickup => 'ஏற்றும் இடம்';
 
   @override
-  String get kMygigHireTheDropOff => 'the drop-off';
+  String get kMygigHireTheDropOff => 'இறக்கும் இடம்';
 
   @override
-  String get kMygigHirePassenger => 'myGiG passenger';
+  String get kMygigHirePassenger => 'myGiG பயணி';
 
   @override
   String kMygigHireTo(String place) {
-    return 'To $place';
+    return '$place-க்கு';
   }
 
   @override
   String kMygigHireWhatPeriodic(String hire, String weekdays, String hours) {
-    return '$hire · $weekdays, $hours h a day';
+    return '$hire · $weekdays, நாளுக்கு $hours மணி';
   }
 
   @override
-  String get kMygigHirePayInvoice => 'Monthly invoice';
+  String get kMygigHirePayInvoice => 'மாதாந்திர விலைப்பட்டியல்';
 
   @override
   String kMygigHirePayWaitingLink(String amount) {
-    return 'Waiting for $amount by link';
+    return 'இணைப்பு மூலம் $amount-க்குக் காத்திருக்கிறது';
   }
 
   @override
   String kMygigHirePayPaid(String amount) {
-    return '$amount paid';
+    return '$amount செலுத்தப்பட்டது';
   }
 
   @override
   String kMygigHirePayPaidDue(String paid, String due) {
-    return '$paid paid, $due before day 1';
+    return '$paid செலுத்தப்பட்டது, நாள் 1-க்கு முன் $due';
   }
 
   @override
-  String get kMygigHirePayAtStart => 'Charged when the ride starts';
+  String get kMygigHirePayAtStart => 'பயணம் தொடங்கும்போது வசூலிக்கப்படும்';
 
   @override
   String kMygigHirePayBeforeStart(String amount) {
-    return 'Pays $amount before it starts';
+    return 'தொடங்கும் முன் $amount செலுத்துவார்';
   }
 
   @override
   String kMygigHireFreeCancelUntil(String when) {
-    return 'Free to cancel until $when';
+    return '$when வரை இலவசமாக ரத்துசெய்யலாம்';
   }
 
   @override
   String kMygigHireCancelKeeps(String amount) {
-    return 'Cancelling now keeps $amount for the driver';
+    return 'இப்போது ரத்துசெய்தால் $amount ஓட்டுநருக்குச் செல்லும்';
   }
 
   @override
   String kMygigHireCancelFee(String amount) {
-    return 'Cancelling now costs a $amount cancellation fee';
+    return 'இப்போது ரத்துசெய்தால் $amount ரத்துக் கட்டணம்';
   }
 
   @override
-  String get kMygigHireCancelFree => 'Cancelling now is free';
+  String get kMygigHireCancelFree => 'இப்போது ரத்துசெய்வது இலவசம்';
 
   @override
-  String get kMygigHireStatusAwaitingPayment => 'Waiting for payment';
+  String get kMygigHireStatusAwaitingPayment => 'பணத்துக்காகக் காத்திருக்கிறது';
 
   @override
-  String get kMygigHireStatusBooked => 'Booked';
+  String get kMygigHireStatusBooked => 'முன்பதிவு செய்யப்பட்டது';
 
   @override
-  String get kMygigHireStatusInProgress => 'Going';
+  String get kMygigHireStatusInProgress => 'நடந்துகொண்டிருக்கிறது';
 
   @override
-  String get kMygigHireStatusCompleted => 'Done';
+  String get kMygigHireStatusCompleted => 'முடிந்தது';
 
   @override
-  String get kMygigHireStatusCancelled => 'Cancelled';
+  String get kMygigHireStatusCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kMygigHireStatusExpired => 'Ended';
+  String get kMygigHireStatusExpired => 'முடிவடைந்தது';
 
   @override
   String kMygigHireUsedHours(String hours) {
-    return '$hours h';
+    return '$hours மணி';
   }
 
   @override
   String kMygigHireUsedHoursMin(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours மணி $minutes நிமி.';
   }
 
   @override
   String kMygigHireBookedPaidLink(String amount) {
-    return 'It is confirmed once they pay $amount by link (sent to their phone).';
+    return 'அவர் இணைப்பு மூலம் (அவரது தொலைபேசிக்கு அனுப்பப்பட்டது) $amount செலுத்தியதும் உறுதிசெய்யப்படும்.';
   }
 
   @override
   String kMygigHireBookedPaidDeposit(String amount) {
-    return '$amount paid now as the deposit.';
+    return 'வைப்புத்தொகையாக இப்போது $amount செலுத்தப்பட்டது.';
   }
 
   @override
   String kMygigHireBookedPaidFull(String amount) {
-    return '$amount paid now.';
+    return 'இப்போது $amount செலுத்தப்பட்டது.';
   }
 
   @override
   String get kMygigHireBookedPaidBusiness =>
-      'On the business account’s monthly invoice.';
+      'வணிகக் கணக்கின் மாதாந்திர விலைப்பட்டியலில்.';
 
   @override
-  String get kMygigHireBookedPaidStart => 'Charged in the app when you start.';
+  String get kMygigHireBookedPaidStart =>
+      'நீங்கள் தொடங்கும்போது செயலியில் வசூலிக்கப்படும்.';
 
   @override
-  String get kMygigHireBookedPaidRide => 'Paid as a myGiG ride.';
+  String get kMygigHireBookedPaidRide => 'myGiG பயணமாகச் செலுத்தப்பட்டது.';
 
   @override
   String kMygigHireBookedText(
@@ -25239,7 +25311,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String total,
     String paid,
   ) {
-    return '$name · $booking, $total. $paid It is in your Scheduled myGiG, and you both get a reminder before.';
+    return '$name · $booking, $total. $paid இது உங்கள் திட்டமிட்ட myGiG-இல் உள்ளது, இருவருக்கும் முன்கூட்டியே நினைவூட்டல் வரும்.';
   }
 
   @override
@@ -25250,190 +25322,193 @@ class AppLocalizationsTa extends AppLocalizations {
     String total,
     String paid,
   ) {
-    return '$name · $booking from $when, $total. $paid It is in your Scheduled myGiG, and you both get a reminder before.';
+    return '$name · $when முதல் $booking, $total. $paid இது உங்கள் திட்டமிட்ட myGiG-இல் உள்ளது, இருவருக்கும் முன்கூட்டியே நினைவூட்டல் வரும்.';
   }
 
   @override
-  String get kPartnerRegistrationVehicleService => 'Vehicle service';
+  String get kPartnerRegistrationVehicleService => 'வாகனச் சேவை';
 
   @override
   String kPartnerRegistrationVehicleAge(String years) {
-    return 'Vehicle up to $years years old';
+    return '$years ஆண்டுகள் வரையிலான வாகனம்';
   }
 
   @override
-  String get kPartnerRegistrationNoDocs => 'No service documents set up yet';
+  String get kPartnerRegistrationNoDocs =>
+      'சேவை ஆவணங்கள் இன்னும் அமைக்கப்படவில்லை';
 
   @override
   String kPartnerRegistrationNeeds(String documents) {
-    return 'Needs: $documents';
+    return 'தேவை: $documents';
   }
 
   @override
   String get kPartnerRegistrationLeadPassport =>
-      'You are registering with a passport.';
+      'நீங்கள் கடவுச்சீட்டுடன் பதிவுசெய்கிறீர்கள்.';
 
   @override
   String get kPartnerRegistrationLeadPr =>
-      'You are registering as a permanent resident.';
+      'நீங்கள் நிரந்தரக் குடியிருப்பாளராகப் பதிவுசெய்கிறீர்கள்.';
 
   @override
   String get kPartnerRegistrationLeadNotCitizen =>
-      'Your ID shows you are not a citizen.';
+      'உங்கள் அடையாள அட்டை நீங்கள் குடிமகன் அல்ல எனக் காட்டுகிறது.';
 
   @override
-  String get kPartnerRegistrationEnterIdNumber => 'Enter your ID number.';
+  String get kPartnerRegistrationEnterIdNumber => 'உங்கள் ID எண்ணை உள்ளிடவும்.';
 
   @override
   String get kPartnerRegistrationEnterName =>
-      'Enter your full name as it is on your ID.';
+      'உங்கள் அடையாள அட்டையில் உள்ளபடி முழுப் பெயரை உள்ளிடவும்.';
 
   @override
-  String get kPartnerRegistrationEnterDob => 'Enter your date of birth.';
+  String get kPartnerRegistrationEnterDob => 'உங்கள் பிறந்த தேதியை உள்ளிடவும்.';
 
   @override
   String get kPartnerRegistrationEnterAddress =>
-      'Enter your address as it is on your ID.';
+      'உங்கள் அடையாள அட்டையில் உள்ளபடி முகவரியை உள்ளிடவும்.';
 
   @override
   String kPartnerRegistrationDobMismatch(String idType) {
-    return 'For a $idType, the date of birth must match the first six digits of the number.';
+    return '$idType-க்கு, பிறந்த தேதி எண்ணின் முதல் ஆறு இலக்கங்களுடன் பொருந்த வேண்டும்.';
   }
 
   @override
-  String get kPartnerRegistrationYouOrCompany => 'you or your company';
+  String get kPartnerRegistrationYouOrCompany =>
+      'உங்களுடன் அல்லது உங்கள் நிறுவனத்துடன்';
 
   @override
-  String get kPartnerRegistrationYourId => 'your ID';
+  String get kPartnerRegistrationYourId => 'உங்கள் அடையாள அட்டையுடன்';
 
   @override
   String kPartnerRegistrationOwnerNameIdDiffer(String you) {
-    return 'The owner\'s name and ID number on the grant don\'t match $you';
+    return 'கிராண்டிலுள்ள உரிமையாளரின் பெயரும் ID எண்ணும் $you பொருந்தவில்லை';
   }
 
   @override
   String kPartnerRegistrationOwnerIdDiffers(String you) {
-    return 'The owner\'s ID number on the grant doesn\'t match $you';
+    return 'கிராண்டிலுள்ள உரிமையாளரின் ID எண் $you பொருந்தவில்லை';
   }
 
   @override
   String kPartnerRegistrationOwnerDiffers(String you) {
-    return 'The owner on the grant doesn\'t match $you';
+    return 'கிராண்டிலுள்ள உரிமையாளர் $you பொருந்தவில்லை';
   }
 
   @override
   String kPartnerRegistrationOwnerConsent(String problem) {
-    return '$problem. After saving, add the owner\'s consent (authorisation) letter to drive this vehicle.';
+    return '$problem. சேமித்த பிறகு, இந்த வாகனத்தை ஓட்ட உரிமையாளரின் ஒப்புதல் (அங்கீகாரக்) கடிதத்தைச் சேர்க்கவும்.';
   }
 
   @override
   String get kPartnerRegistrationNameIdMatch =>
-      'Name and ID number match your ID';
+      'பெயரும் ID எண்ணும் உங்கள் அடையாள அட்டையுடன் பொருந்துகின்றன';
 
   @override
   String get kPartnerRegistrationNameIdDiffer =>
-      'The name and ID number on the permit don\'t match your ID';
+      'அனுமதியிலுள்ள பெயரும் ID எண்ணும் உங்கள் அடையாள அட்டையுடன் பொருந்தவில்லை';
 
   @override
   String get kPartnerRegistrationNameDiffers =>
-      'The name on the permit doesn\'t match your ID';
+      'அனுமதியிலுள்ள பெயர் உங்கள் அடையாள அட்டையுடன் பொருந்தவில்லை';
 
   @override
   String get kPartnerRegistrationIdDiffers =>
-      'The ID number on the permit doesn\'t match your ID';
+      'அனுமதியிலுள்ள ID எண் உங்கள் அடையாள அட்டையுடன் பொருந்தவில்லை';
 
   @override
   String get kPartnerRegistrationOperatorMatches =>
-      'Operator matches your company';
+      'இயக்குநர் உங்கள் நிறுவனத்துடன் பொருந்துகிறது';
 
   @override
   String kPartnerRegistrationOperatorMatchesSsm(String ssm) {
-    return 'Operator matches your company (SSM $ssm)';
+    return 'இயக்குநர் உங்கள் நிறுவனத்துடன் பொருந்துகிறது (SSM $ssm)';
   }
 
   @override
   String get kPartnerRegistrationOperatorNotYours =>
-      'The operator on the permit isn\'t your company';
+      'அனுமதியிலுள்ள இயக்குநர் உங்கள் நிறுவனம் அல்ல';
 
   @override
   String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
-    return 'The operator on the permit isn\'t your company (SSM $ssm)';
+    return 'அனுமதியிலுள்ள இயக்குநர் உங்கள் நிறுவனம் அல்ல (SSM $ssm)';
   }
 
   @override
   String kPartnerRegistrationPlateLater(String plate) {
-    return 'Plate $plate is checked against the vehicle you register next';
+    return 'பதிவு எண் $plate நீங்கள் அடுத்துப் பதிவுசெய்யும் வாகனத்துடன் சரிபார்க்கப்படும்';
   }
 
   @override
-  String get kPartnerRegistrationPlateMatches => 'Plate matches your vehicle';
+  String get kPartnerRegistrationPlateMatches =>
+      'பதிவு எண் உங்கள் வாகனத்துடன் பொருந்துகிறது';
 
   @override
   String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
-    return 'The plate on the permit ($plate) isn\'t your vehicle\'s ($vehicle)';
+    return 'அனுமதியிலுள்ள பதிவு எண் ($plate) உங்கள் வாகனத்துடையது ($vehicle) அல்ல';
   }
 
   @override
   String kPartnerRegistrationFirstDriver(String plate) {
-    return 'You are the 1st driver for $plate.';
+    return 'நீங்கள் $plate-இன் 1-வது ஓட்டுநர்.';
   }
 
   @override
   String kPartnerRegistrationNthDriver(String position, String plate) {
-    return 'You are the $position for $plate. The taxi is shared, not handed over.';
+    return 'நீங்கள் $plate-இன் $position. டாக்சி பகிரப்படுகிறது, ஒப்படைக்கப்படவில்லை.';
   }
 
   @override
   String get kPartnerRegistrationEnterValidUntil =>
-      'Enter the date the permit is valid until.';
+      'அனுமதி செல்லுபடியாகும் கடைசித் தேதியை உள்ளிடவும்.';
 
   @override
   String get kPartnerRegistrationPermitExpired =>
-      'This permit has expired. Renew it, then upload the new one: an expired permit can\'t be submitted.';
+      'இந்த அனுமதி காலாவதியானது. அதைப் புதுப்பித்து, புதியதைப் பதிவேற்றவும்: காலாவதியான அனுமதியைச் சமர்ப்பிக்க முடியாது.';
 
   @override
   String kPartnerRegistrationValidDaysSoonOne(String days) {
-    return 'Valid for $days more day. Renew it soon: we remind you before it ends.';
+    return 'இன்னும் $days நாள் செல்லுபடியாகும். விரைவில் புதுப்பிக்கவும்: முடிவதற்கு முன் நினைவூட்டுவோம்.';
   }
 
   @override
   String kPartnerRegistrationValidDaysSoonMany(String days) {
-    return 'Valid for $days more days. Renew it soon: we remind you before it ends.';
+    return 'இன்னும் $days நாட்கள் செல்லுபடியாகும். விரைவில் புதுப்பிக்கவும்: முடிவதற்கு முன் நினைவூட்டுவோம்.';
   }
 
   @override
   String kPartnerRegistrationValidMonthsOne(String months, String remind) {
-    return 'Valid for $months more month. We remind you $remind days before it ends.';
+    return 'இன்னும் $months மாதம் செல்லுபடியாகும். முடிவதற்கு $remind நாட்களுக்கு முன் நினைவூட்டுவோம்.';
   }
 
   @override
   String kPartnerRegistrationValidMonthsMany(String months, String remind) {
-    return 'Valid for $months more months. We remind you $remind days before it ends.';
+    return 'இன்னும் $months மாதங்கள் செல்லுபடியாகும். முடிவதற்கு $remind நாட்களுக்கு முன் நினைவூட்டுவோம்.';
   }
 
   @override
   String kPartnerRegistrationValidDays(String days, String remind) {
-    return 'Valid for $days more days. We remind you $remind days before it ends.';
+    return 'இன்னும் $days நாட்கள் செல்லுபடியாகும். முடிவதற்கு $remind நாட்களுக்கு முன் நினைவூட்டுவோம்.';
   }
 
   @override
   String kPartnerRegistrationNoAgeLimit(String service) {
-    return '$service: no age limit.';
+    return '$service: வயது வரம்பு இல்லை.';
   }
 
   @override
   String kPartnerRegistrationLimitYears(String years) {
-    return 'limit $years years';
+    return 'வரம்பு $years ஆண்டுகள்';
   }
 
   @override
   String kPartnerRegistrationLimitCovered(String type, String years) {
-    return 'this vehicle is registered for $type, so its limit of $years years applies';
+    return 'இந்த வாகனம் $type-க்குப் பதிவுசெய்யப்பட்டுள்ளதால், அதன் $years ஆண்டு வரம்பு பொருந்தும்';
   }
 
   @override
   String kPartnerRegistrationAgePaused(String service, String limit) {
-    return '$service: $limit. Not active until you add a newer vehicle.';
+    return '$service: $limit. புதிய வாகனத்தைச் சேர்க்கும் வரை செயலில் இருக்காது.';
   }
 
   @override
@@ -25447,20 +25522,20 @@ class AppLocalizationsTa extends AppLocalizations {
     String limit,
     String month,
   ) {
-    return '$service: $limit. Active until $month.';
+    return '$service: $limit. $month வரை செயலில் இருக்கும்.';
   }
 
   @override
   String kPartnerRegistrationNoPermit(String service) {
-    return '$service: no vehicle permit needed here.';
+    return '$service: இங்கே வாகன அனுமதி தேவையில்லை.';
   }
 
   @override
-  String get kPartnerRegistrationAVehiclePermit => 'a vehicle permit';
+  String get kPartnerRegistrationAVehiclePermit => 'வாகன அனுமதி';
 
   @override
   String kPartnerRegistrationNeedsPermit(String service, String permit) {
-    return '$service: needs $permit. GET.ride applies and uploads it for this vehicle after approval. $service turns on once it is uploaded.';
+    return '$service: $permit தேவை. ஒப்புதலுக்குப் பிறகு GET.ride இந்த வாகனத்துக்கு அதை விண்ணப்பித்துப் பதிவேற்றும். பதிவேற்றியதும் $service இயக்கப்படும்.';
   }
 
   @override
@@ -25469,44 +25544,44 @@ class AppLocalizationsTa extends AppLocalizations {
     String permit,
     String issuer,
   ) {
-    return '$service: needs $permit ($issuer). GET.ride applies and uploads it for this vehicle after approval. $service turns on once it is uploaded.';
+    return '$service: $permit ($issuer) தேவை. ஒப்புதலுக்குப் பிறகு GET.ride இந்த வாகனத்துக்கு அதை விண்ணப்பித்துப் பதிவேற்றும். பதிவேற்றியதும் $service இயக்கப்படும்.';
   }
 
   @override
-  String get kPartnerStatementMonthJan => 'Jan';
+  String get kPartnerStatementMonthJan => 'ஜன';
 
   @override
-  String get kPartnerStatementMonthFeb => 'Feb';
+  String get kPartnerStatementMonthFeb => 'பிப்';
 
   @override
-  String get kPartnerStatementMonthMar => 'Mar';
+  String get kPartnerStatementMonthMar => 'மார்';
 
   @override
-  String get kPartnerStatementMonthApr => 'Apr';
+  String get kPartnerStatementMonthApr => 'ஏப்';
 
   @override
-  String get kPartnerStatementMonthMay => 'May';
+  String get kPartnerStatementMonthMay => 'மே';
 
   @override
-  String get kPartnerStatementMonthJun => 'Jun';
+  String get kPartnerStatementMonthJun => 'ஜூன்';
 
   @override
-  String get kPartnerStatementMonthJul => 'Jul';
+  String get kPartnerStatementMonthJul => 'ஜூலை';
 
   @override
-  String get kPartnerStatementMonthAug => 'Aug';
+  String get kPartnerStatementMonthAug => 'ஆக';
 
   @override
-  String get kPartnerStatementMonthSep => 'Sep';
+  String get kPartnerStatementMonthSep => 'செப்';
 
   @override
-  String get kPartnerStatementMonthOct => 'Oct';
+  String get kPartnerStatementMonthOct => 'அக்';
 
   @override
-  String get kPartnerStatementMonthNov => 'Nov';
+  String get kPartnerStatementMonthNov => 'நவ';
 
   @override
-  String get kPartnerStatementMonthDec => 'Dec';
+  String get kPartnerStatementMonthDec => 'டிச';
 
   @override
   String kPartnerStatementMonthYear(String month, String year) {
@@ -25536,114 +25611,116 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get kPartnerStatementTooMany =>
-      'You\'ve downloaded a lot of statements this hour. Try again later.';
+      'இந்த மணிநேரத்தில் பல அறிக்கைகளைப் பதிவிறக்கியுள்ளீர்கள். பிறகு மீண்டும் முயலவும்.';
 
   @override
   String get kPartnerStatementApprovedOnly =>
-      'Statements are for approved drivers.';
+      'அறிக்கைகள் ஒப்புதல் பெற்ற ஓட்டுநர்களுக்கு மட்டுமே.';
 
   @override
   String get kPartnerStatementCantGet =>
-      'Couldn\'t get the statement. Check your connection and try again.';
+      'அறிக்கையைப் பெற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
   String get kPartnerStatementAccountNumber =>
-      'Enter the 6 to 20 digit account number.';
+      '6 முதல் 20 இலக்கக் கணக்கு எண்ணை உள்ளிடவும்.';
 
   @override
   String kRideConfirmDurationMin(String minutes) {
-    return '~$minutes min';
+    return '~$minutes நிமி.';
   }
 
   @override
   String kRideConfirmDurationHour(String hours) {
-    return '~$hours hr';
+    return '~$hours மணி';
   }
 
   @override
   String kRideConfirmDurationHours(String hours) {
-    return '~$hours hrs';
+    return '~$hours மணி';
   }
 
   @override
   String kRideConfirmDurationHourMin(String hours, String minutes) {
-    return '~$hours hr, $minutes min';
+    return '~$hours மணி, $minutes நிமி.';
   }
 
   @override
   String kRideConfirmDurationHoursMin(String hours, String minutes) {
-    return '~$hours hrs, $minutes min';
+    return '~$hours மணி, $minutes நிமி.';
   }
 
   @override
-  String get kRidePetsPickOne => 'Pick at least one pet type.';
+  String get kRidePetsPickOne =>
+      'குறைந்தது ஒரு செல்லப்பிராணி வகையைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String kRidePetsSizeOne(String count) {
-    return '$count size';
+    return '$count அளவு';
   }
 
   @override
   String kRidePetsSizeMany(String count) {
-    return '$count sizes';
+    return '$count அளவுகள்';
   }
 
   @override
   String kRidePetsPhotoOne(String count) {
-    return '$count photo';
+    return '$count படம்';
   }
 
   @override
   String kRidePetsPhotoMany(String count) {
-    return '$count photos';
+    return '$count படங்கள்';
   }
 
   @override
   String kRidePetsAnd(String first, String second) {
-    return '$first and $second';
+    return '$first, $second';
   }
 
   @override
   String kRidePetsStillNeeded(String items) {
-    return 'Still needed: $items.';
+    return 'இன்னும் தேவை: $items.';
   }
 
   @override
-  String get kRiderLiveMapBusyTitle => 'Busy areas';
+  String get kRiderLiveMapBusyTitle => 'பரபரப்பான பகுதிகள்';
 
   @override
-  String get kRiderLiveMapBusyHint => 'Where bookings are high now';
+  String get kRiderLiveMapBusyHint =>
+      'இப்போது முன்பதிவுகள் அதிகமாக உள்ள இடங்கள்';
 
   @override
-  String get kRiderLiveMapPeopleTitle => 'My people';
+  String get kRiderLiveMapPeopleTitle => 'என் உறவினர்கள்';
 
   @override
-  String get kRiderLiveMapPeopleHint => 'Family members on a trip';
+  String get kRiderLiveMapPeopleHint => 'பயணத்திலுள்ள Family உறுப்பினர்கள்';
 
   @override
-  String get kRiderLiveMapTeamTitle => 'Team';
+  String get kRiderLiveMapTeamTitle => 'குழு';
 
   @override
-  String get kRiderLiveMapTeamHint => 'Staff on company trips';
+  String get kRiderLiveMapTeamHint => 'நிறுவனப் பயணங்களிலுள்ள ஊழியர்கள்';
 
   @override
-  String get kRiderLiveMapLevelALittle => 'A little busy';
+  String get kRiderLiveMapLevelALittle => 'சற்றுப் பரபரப்பு';
 
   @override
-  String get kRiderLiveMapLevelBusy => 'Busy';
+  String get kRiderLiveMapLevelBusy => 'பரபரப்பு';
 
   @override
-  String get kRiderLiveMapLevelQuite => 'Quite busy';
+  String get kRiderLiveMapLevelQuite => 'ஓரளவு பரபரப்பு';
 
   @override
-  String get kRiderLiveMapLevelVery => 'Very busy';
+  String get kRiderLiveMapLevelVery => 'மிகவும் பரபரப்பு';
 
   @override
-  String get kRiderLiveMapLevelExtremely => 'Extremely busy';
+  String get kRiderLiveMapLevelExtremely => 'மிக அதிகப் பரபரப்பு';
 
   @override
   String kRiderLiveMapQuieter(String distance, String direction) {
-    return 'Quieter $distance $direction';
+    return '$direction $distance-இல் அமைதியானது';
   }
 
   @override
@@ -25652,1474 +25729,1493 @@ class AppLocalizationsTa extends AppLocalizations {
     String direction,
     String factor,
   ) {
-    return 'Quieter $distance $direction: about $factor';
+    return '$direction $distance-இல் அமைதியானது: சுமார் $factor';
   }
 
   @override
-  String get kRiderLiveMapThisArea => 'This area';
+  String get kRiderLiveMapThisArea => 'இந்தப் பகுதி';
 
   @override
   String kRiderLiveMapAreaName(String area) {
-    return '$area area';
+    return '$area பகுதி';
   }
 
   @override
-  String get kRiderLiveMapUsualFares => 'Usual fares';
+  String get kRiderLiveMapUsualFares => 'வழக்கமான கட்டணங்கள்';
 
   @override
   String kRiderLiveMapFareTimes(String factor) {
-    return 'about $factor usual';
+    return 'வழக்கத்தைவிட சுமார் $factor';
   }
 
   @override
   String kRiderLiveMapAboutMin(String minutes) {
-    return 'about $minutes min';
+    return 'சுமார் $minutes நிமி.';
   }
 
   @override
-  String get kRiderLiveMapGettingBusier => 'Getting busier';
+  String get kRiderLiveMapGettingBusier => 'பரபரப்பு அதிகரிக்கிறது';
 
   @override
-  String get kRiderLiveMapGettingQuieter => 'Getting quieter';
+  String get kRiderLiveMapGettingQuieter => 'பரபரப்பு குறைகிறது';
 
   @override
-  String get kRiderLiveMapAboutSame => 'About the same';
+  String get kRiderLiveMapAboutSame => 'கிட்டத்தட்ட அதே அளவு';
 
   @override
-  String get kRiderLiveMapUpdatedNow => 'updated just now';
+  String get kRiderLiveMapUpdatedNow => 'இப்போதுதான் புதுப்பிக்கப்பட்டது';
 
   @override
   String kRiderLiveMapUpdatedSeconds(String seconds) {
-    return 'updated $seconds s ago';
+    return '$seconds வினா. முன் புதுப்பிக்கப்பட்டது';
   }
 
   @override
   String kRiderLiveMapUpdatedMinutes(String minutes) {
-    return 'updated $minutes min ago';
+    return '$minutes நிமி. முன் புதுப்பிக்கப்பட்டது';
   }
 
   @override
   String kRiderLiveMapOnARide(String name) {
-    return '$name · on a ride';
+    return '$name · பயணத்தில்';
   }
 
   @override
   String kRiderLiveMapOnATrip(String name) {
-    return '$name · on a trip';
+    return '$name · பயணத்தில்';
   }
 
   @override
   String kRiderLiveMapToPlace(String name, String place) {
-    return '$name · to $place';
+    return '$name · $place-க்கு';
   }
 
   @override
   String kRiderLiveMapDriverComing(String name) {
-    return '$name · driver coming';
+    return '$name · ஓட்டுநர் வருகிறார்';
   }
 
   @override
   String kRiderLiveMapWaiting(String name) {
-    return '$name · waiting';
+    return '$name · காத்திருக்கிறார்';
   }
 
   @override
   String kRiderLiveMapArrived(String name) {
-    return '$name · arrived';
+    return '$name · வந்துவிட்டார்';
   }
 
   @override
-  String get kRiderLiveMapTripOnARide => 'On a ride';
+  String get kRiderLiveMapTripOnARide => 'பயணத்தில்';
 
   @override
   String kRiderLiveMapTripRideTo(String place) {
-    return 'Ride to $place';
+    return '$place-க்குப் பயணம்';
   }
 
   @override
-  String get kRiderLiveMapTripDriverOnWay => 'Driver on the way';
+  String get kRiderLiveMapTripDriverOnWay => 'ஓட்டுநர் வந்துகொண்டிருக்கிறார்';
 
   @override
-  String get kRiderLiveMapTripLooking => 'Looking for a driver';
+  String get kRiderLiveMapTripLooking => 'ஓட்டுநரைத் தேடுகிறது';
 
   @override
-  String get kRiderLiveMapTripArrived => 'Arrived';
+  String get kRiderLiveMapTripArrived => 'வந்துவிட்டார்';
 
   @override
   String kRiderLiveMapTripArrivedAt(String place) {
-    return 'Arrived at $place';
+    return '$place-ஐ அடைந்தார்';
   }
 
   @override
-  String get kRiderLiveMapTripLastSeen => 'Last seen here';
+  String get kRiderLiveMapTripLastSeen => 'கடைசியாக இங்கே காணப்பட்டார்';
 
   @override
-  String get kRiderLiveMapTripOnMap => 'On the map';
+  String get kRiderLiveMapTripOnMap => 'வரைபடத்தில்';
 
   @override
   String kRiderLiveMapPickupIn(String minutes) {
-    return 'Pickup in $minutes min';
+    return '$minutes நிமிடத்தில் ஏற்றுதல்';
   }
 
   @override
   String kRiderLiveMapEta(String minutes) {
-    return 'ETA $minutes min';
+    return '$minutes நிமிடத்தில் வருகை';
   }
 
   @override
-  String get kRiderLiveMapYourCompany => 'your company';
+  String get kRiderLiveMapYourCompany => 'உங்கள் நிறுவனம்';
 
   @override
   String kRiderLiveMapPaidByHidden(String company) {
-    return 'Paid by $company. Nobody at $company sees it on a map.';
+    return '$company செலுத்தியது. $company-இல் யாரும் இதை வரைபடத்தில் பார்க்க மாட்டார்கள்.';
   }
 
   @override
   String kRiderLiveMapEveryoneSees(String company) {
-    return 'Everyone at $company can see this trip on their map until drop-off.';
+    return 'இறங்கும் வரை $company-இல் உள்ள அனைவரும் தங்கள் வரைபடத்தில் இந்தப் பயணத்தைப் பார்க்கலாம்.';
   }
 
   @override
   String kRiderLiveMapAdminsSee(String company) {
-    return 'Travel admins at $company can see this trip on their map until drop-off.';
+    return 'இறங்கும் வரை $company-இன் பயண நிர்வாகிகள் தங்கள் வரைபடத்தில் இந்தப் பயணத்தைப் பார்க்கலாம்.';
   }
 
   @override
   String get kStoreReviewRefusal =>
-      'This is the store review demo account. It runs on simulated riders, drivers and trips only, so this real action is switched off.';
+      'இது ஸ்டோர் மதிப்பாய்வு டெமோ கணக்கு. இது உருவகப்படுத்தப்பட்ட பயணிகள், ஓட்டுநர்கள், பயணங்களில் மட்டுமே இயங்கும், எனவே இந்த உண்மையான செயல் அணைக்கப்பட்டுள்ளது.';
 
   @override
-  String get kStoreReviewNewsOffers => 'Send me news and offers';
+  String get kStoreReviewNewsOffers =>
+      'செய்திகளையும் சலுகைகளையும் எனக்கு அனுப்பு';
 
   @override
-  String get kStoreReviewPermLocationTitle => 'Location while using the app';
+  String get kStoreReviewPermLocationTitle =>
+      'செயலியைப் பயன்படுத்தும்போது இருப்பிடம்';
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'GET.ride uses your location while the app is open on your screen.\n\nWhat it is used for:\n• Setting your pickup point for you, so you do not have to type it.\n• Showing the cars near you and how long they will take to reach you.\n• Showing the prices and services where you are (some places, such as airports, have their own fees and pickup points).\n• Showing your driver where to pick you up, and where you are during the trip.\n• Sharing your trip with family or friends when you choose to.\n• Safety: SOS alerts our safety team with your exact position, and you can choose to text it to your emergency contacts.\n• While the app is open, a check-in every few minutes, so our support team can see you on its live map and announcements for your area reach you if you turned on News and offers.\n\nWho can see it: your driver or passenger, only during your trip; people you share your trip with; Family members you share with; and the GET.ride support and safety team. It is never sold.\n\nWhen it stops: when GET.ride is no longer on your screen, unless a trip is under way, you are online as a driver or Meter Digital is running (see Location all the time).\n\nYour choice: if you say no, you can still book by typing your pickup address.';
+      'செயலி உங்கள் திரையில் திறந்திருக்கும்போது GET.ride உங்கள் இருப்பிடத்தைப் பயன்படுத்துகிறது.\n\nஇது எதற்குப் பயன்படுகிறது:\n• நீங்கள் தட்டச்சு செய்யத் தேவையில்லாமல், உங்களுக்காக ஏற்றும் இடத்தை அமைக்க.\n• உங்கள் அருகிலுள்ள கார்களையும் அவை உங்களை அடைய எவ்வளவு நேரம் ஆகும் என்பதையும் காட்ட.\n• நீங்கள் இருக்கும் இடத்தின் விலைகளையும் சேவைகளையும் காட்ட (விமான நிலையங்கள் போன்ற சில இடங்களுக்குத் தனிக் கட்டணங்களும் ஏற்றும் இடங்களும் உண்டு).\n• உங்களை எங்கே ஏற்ற வேண்டும், பயணத்தின்போது நீங்கள் எங்கே இருக்கிறீர்கள் என்பதை ஓட்டுநருக்குக் காட்ட.\n• நீங்கள் விரும்பும்போது, குடும்பத்தினர் அல்லது நண்பர்களுடன் உங்கள் பயணத்தைப் பகிர.\n• பாதுகாப்பு: SOS உங்கள் துல்லியமான இருப்பிடத்துடன் எங்கள் பாதுகாப்புக் குழுவை எச்சரிக்கும், அதை உங்கள் அவசரத் தொடர்புகளுக்கு SMS மூலம் அனுப்பவும் தேர்ந்தெடுக்கலாம்.\n• செயலி திறந்திருக்கும்போது, சில நிமிடங்களுக்கு ஒருமுறை செக்-இன், இதனால் எங்கள் ஆதரவுக் குழு உங்களை நேரடி வரைபடத்தில் பார்க்க முடியும், நீங்கள் செய்திகளும் சலுகைகளும் என்பதை இயக்கியிருந்தால் உங்கள் பகுதிக்கான அறிவிப்புகள் உங்களை அடையும்.\n\nயார் பார்க்கலாம்: உங்கள் ஓட்டுநர் அல்லது பயணி, உங்கள் பயணத்தின்போது மட்டும்; நீங்கள் பயணத்தைப் பகிரும் நபர்கள்; நீங்கள் பகிரும் Family உறுப்பினர்கள்; GET.ride ஆதரவு மற்றும் பாதுகாப்புக் குழு. இது ஒருபோதும் விற்கப்படாது.\n\nஎப்போது நிற்கும்: GET.ride உங்கள் திரையில் இல்லாதபோது, பயணம் நடந்துகொண்டிருந்தால், நீங்கள் ஓட்டுநராக ஆன்லைனில் இருந்தால் அல்லது Meter Digital இயங்கினால் தவிர (எப்போதும் இருப்பிடம் என்பதைப் பார்க்கவும்).\n\nஉங்கள் தேர்வு: மறுத்தால், உங்கள் ஏற்றும் முகவரியைத் தட்டச்சு செய்து இன்னும் முன்பதிவு செய்யலாம்.';
 
   @override
-  String get kStoreReviewPermLocationBackgroundTitle => 'Location all the time';
+  String get kStoreReviewPermLocationBackgroundTitle => 'எப்போதும் இருப்பிடம்';
 
   @override
-  String get kStoreReviewPermCameraTitle => 'Camera';
+  String get kStoreReviewPermCameraTitle => 'கேமரா';
 
   @override
   String get kStoreReviewPermCameraWhy =>
-      'The camera opens only when you tap a camera or scan button.\n\nWhat it is used for:\n• Photos of your documents, such as your ID, driving licence, vehicle grant and permits (drivers).\n• The live selfie check that confirms it is really you.\n• Photos of a parcel at pickup and delivery, a pet, or something left in a car.\n• Photos you send in chat.\n• Scanning QR codes, such as wallet payments, a driver\'s code and referral codes.\n\nWho can see the photos: documents and selfies: the GET.ride review team only, in private storage. Chat photos: the person you are chatting with, and our support team if you report a problem. Parcel photos: the people on that delivery and our support team.\n\nYour choice: if you say no, you can choose an existing photo instead, and use the rest of the app.';
+      'நீங்கள் கேமரா அல்லது ஸ்கேன் பொத்தானைத் தட்டும்போது மட்டுமே கேமரா திறக்கும்.\n\nஇது எதற்குப் பயன்படுகிறது:\n• உங்கள் அடையாள அட்டை, ஓட்டுநர் உரிமம், வாகன கிராண்ட், அனுமதிகள் (ஓட்டுநர்கள்) போன்ற ஆவணங்களின் படங்கள்.\n• இது உண்மையிலேயே நீங்கள்தான் என உறுதிப்படுத்தும் நேரடி செல்ஃபி சரிபார்ப்பு.\n• எடுக்கும்போதும் டெலிவரியின்போதும் பார்சலின் படங்கள், செல்லப்பிராணி, அல்லது காரில் விட்டுச்சென்ற பொருள்.\n• அரட்டையில் நீங்கள் அனுப்பும் படங்கள்.\n• வாலட் பணம் செலுத்தல்கள், ஓட்டுநரின் குறியீடு, பரிந்துரைக் குறியீடுகள் போன்ற QR குறியீடுகளை ஸ்கேன் செய்ய.\n\nபடங்களை யார் பார்க்கலாம்: ஆவணங்களும் செல்ஃபிகளும்: GET.ride மதிப்பாய்வுக் குழு மட்டும், தனிப்பட்ட சேமிப்பகத்தில். அரட்டைப் படங்கள்: நீங்கள் அரட்டையடிக்கும் நபர், நீங்கள் பிரச்சினையைப் புகாரளித்தால் எங்கள் ஆதரவுக் குழு. பார்சல் படங்கள்: அந்த டெலிவரியில் உள்ளவர்களும் எங்கள் ஆதரவுக் குழுவும்.\n\nஉங்கள் தேர்வு: மறுத்தால், ஏற்கனவே உள்ள படத்தைத் தேர்ந்தெடுக்கலாம், செயலியின் மற்ற பகுதிகளைப் பயன்படுத்தலாம்.';
 
   @override
-  String get kStoreReviewPermMicrophoneTitle => 'Microphone';
+  String get kStoreReviewPermMicrophoneTitle => 'மைக்ரோஃபோன்';
 
   @override
   String get kStoreReviewPermMicrophoneWhy =>
-      'The microphone is used only for the features below, and only when you start them or switch them on.\n\nIn-app calls: talk to your driver or passenger about the pickup, or to our support team, without sharing your phone number. The microphone is on only during the call. Calls are not recorded.\n\nVoice notes in chat: hold the microphone button to record a short message, then send it. Only the person you send it to, and our support team if you report a problem, can play it.\n\nAudio protection (optional, off until you turn it on): for your safety, a passenger (Audio protection) or a driver (VoiceProtection) can choose to record the sound in the car during a trip, from Start trip to the end. The recording stays encrypted on that phone; it cannot be played on the phone and is not uploaded. It is deleted automatically after 24 hours (for passengers, the time set for your area, up to 7 days, as the app shows). If a problem with that trip is reported, our support team can ask the phone to send it, and only authorised support staff can listen to it. When a passenger records, the driver is told. While a driver\'s phone records, the driver\'s trip screen shows it and the passenger sees \"Your driver is recording audio for safety\" on their trip screen, with a link to our Privacy Policy.\n\nWhen it stops: when the call ends, when you send or cancel the voice note, or when the trip ends.\n\nYour choice: if you say no, you can still chat by text and use the app, but you cannot make in-app calls, send voice notes or use audio protection.';
+      'மைக்ரோஃபோன் கீழே உள்ள அம்சங்களுக்கு மட்டுமே, நீங்கள் அவற்றைத் தொடங்கும்போது அல்லது இயக்கும்போது மட்டுமே பயன்படுத்தப்படும்.\n\nசெயலி அழைப்புகள்: உங்கள் தொலைபேசி எண்ணைப் பகிராமல், ஏற்றுதல் பற்றி உங்கள் ஓட்டுநர் அல்லது பயணியிடம், அல்லது எங்கள் ஆதரவுக் குழுவிடம் பேச. அழைப்பின்போது மட்டுமே மைக்ரோஃபோன் இயங்கும். அழைப்புகள் பதிவுசெய்யப்படுவதில்லை.\n\nஅரட்டையில் குரல் குறிப்புகள்: சிறு செய்தியைப் பதிவுசெய்ய மைக்ரோஃபோன் பொத்தானை அழுத்திப் பிடித்து, பிறகு அனுப்பவும். நீங்கள் அனுப்பும் நபரும், நீங்கள் பிரச்சினையைப் புகாரளித்தால் எங்கள் ஆதரவுக் குழுவும் மட்டுமே அதை இயக்க முடியும்.\n\nஒலிப் பாதுகாப்பு (விருப்பத்தேர்வு, நீங்கள் இயக்கும் வரை அணைக்கப்பட்டிருக்கும்): உங்கள் பாதுகாப்புக்காக, பயணி (ஒலிப் பாதுகாப்பு) அல்லது ஓட்டுநர் (VoiceProtection) பயணத்தின்போது, பயணத்தைத் தொடங்கு முதல் முடிவு வரை காருக்குள் உள்ள ஒலியைப் பதிவுசெய்யத் தேர்ந்தெடுக்கலாம். பதிவு அந்தத் தொலைபேசியில் மறையாக்கம் செய்யப்பட்டு இருக்கும்; அதைத் தொலைபேசியில் இயக்க முடியாது, பதிவேற்றப்படாது. 24 மணிநேரத்துக்குப் பிறகு தானாக நீக்கப்படும் (பயணிகளுக்கு, உங்கள் பகுதிக்கு அமைக்கப்பட்ட நேரம், 7 நாட்கள் வரை, செயலி காட்டுவதுபோல்). அந்தப் பயணத்தில் பிரச்சினை புகாரளிக்கப்பட்டால், எங்கள் ஆதரவுக் குழு அதை அனுப்பத் தொலைபேசியிடம் கேட்கலாம், அங்கீகரிக்கப்பட்ட ஆதரவு ஊழியர்கள் மட்டுமே அதைக் கேட்க முடியும். பயணி பதிவுசெய்யும்போது, ஓட்டுநருக்குத் தெரிவிக்கப்படும். ஓட்டுநரின் தொலைபேசி பதிவுசெய்யும்போது, ஓட்டுநரின் பயணத் திரை அதைக் காட்டும், பயணி தமது பயணத் திரையில் எங்கள் தனியுரிமைக் கொள்கைக்கான இணைப்புடன் \"பாதுகாப்புக்காக உங்கள் ஓட்டுநர் ஒலியைப் பதிவுசெய்கிறார்\" என்பதைப் பார்ப்பார்.\n\nஎப்போது நிற்கும்: அழைப்பு முடியும்போது, குரல் குறிப்பை அனுப்பும்போது அல்லது ரத்துசெய்யும்போது, அல்லது பயணம் முடியும்போது.\n\nஉங்கள் தேர்வு: மறுத்தால், உரை மூலம் அரட்டையடிக்கலாம், செயலியைப் பயன்படுத்தலாம், ஆனால் செயலி அழைப்புகள் செய்யவோ, குரல் குறிப்புகளை அனுப்பவோ, ஒலிப் பாதுகாப்பைப் பயன்படுத்தவோ முடியாது.';
 
   @override
-  String get kStoreReviewPermNotificationsTitle => 'Notifications';
+  String get kStoreReviewPermNotificationsTitle => 'அறிவிப்புகள்';
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'Notifications tell you what is happening when GET.ride is not open on your screen. You get the ones for the mode you are using: passenger or driver.\n\nYour trips (passengers): driver offers, and your driver accepting; your driver arriving, starting the trip and finishing it; reminders for rides you booked for later, hire bookings and City to City trips; updates on trips your Family books or pays for.\n\nYour work (drivers): new ride, delivery and hire requests near you, with a sound so you do not miss them; a passenger cancelling; reminders for bookings you accepted for later; your account: approvals, documents about to expire, GET.credit and statements.\n\nMessages and calls: chat messages and in-app calls from your driver, passenger or our support team. A call from your driver or passenger can ring over the lock screen like a normal call.\n\nMoney: payments, tips, wallet transfers, receipts and statements.\n\nSafety: trip safety checks and updates from our safety team.\n\nNews and offers from GET.ride: occasional announcements and promotions, sometimes for your area only, as notifications and as SMS to your number. Off unless you choose \"Send me news and offers\" below; turn them on or off any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS. Trip, safety, payment and account messages always come.\n\nYour choice: you can turn notifications off in your phone settings at any time. If you do, you may miss driver offers, your driver arriving, and new requests as a driver.';
+      'GET.ride உங்கள் திரையில் திறந்திருக்காதபோது என்ன நடக்கிறது என்பதை அறிவிப்புகள் சொல்லும். நீங்கள் பயன்படுத்தும் முறைக்கான (பயணி அல்லது ஓட்டுநர்) அறிவிப்புகளைப் பெறுவீர்கள்.\n\nஉங்கள் பயணங்கள் (பயணிகள்): ஓட்டுநர் சலுகைகள், உங்கள் ஓட்டுநர் ஏற்பது; உங்கள் ஓட்டுநர் வருவது, பயணத்தைத் தொடங்குவது, முடிப்பது; பின்னருக்கு முன்பதிவு செய்த பயணங்கள், வாடகை முன்பதிவுகள், City to City பயணங்களுக்கான நினைவூட்டல்கள்; உங்கள் Family முன்பதிவு செய்யும் அல்லது செலுத்தும் பயணங்கள் பற்றிய புதுப்பிப்புகள்.\n\nஉங்கள் வேலை (ஓட்டுநர்கள்): உங்கள் அருகிலுள்ள புதிய பயண, டெலிவரி, வாடகைக் கோரிக்கைகள், தவறவிடாமல் இருக்க ஒலியுடன்; பயணி ரத்துசெய்வது; பின்னருக்கு நீங்கள் ஏற்ற முன்பதிவுகளுக்கான நினைவூட்டல்கள்; உங்கள் கணக்கு: ஒப்புதல்கள், காலாவதியாகவிருக்கும் ஆவணங்கள், GET.credit, அறிக்கைகள்.\n\nசெய்திகளும் அழைப்புகளும்: உங்கள் ஓட்டுநர், பயணி அல்லது எங்கள் ஆதரவுக் குழுவிடமிருந்து அரட்டைச் செய்திகளும் செயலி அழைப்புகளும். உங்கள் ஓட்டுநர் அல்லது பயணியின் அழைப்பு சாதாரண அழைப்புபோல் பூட்டுத் திரையில் ஒலிக்கலாம்.\n\nபணம்: பணம் செலுத்தல்கள், டிப்ஸ், வாலட் பரிமாற்றங்கள், ரசீதுகள், அறிக்கைகள்.\n\nபாதுகாப்பு: பயணப் பாதுகாப்புச் சரிபார்ப்புகளும் எங்கள் பாதுகாப்புக் குழுவின் புதுப்பிப்புகளும்.\n\nGET.ride-இன் செய்திகளும் சலுகைகளும்: அவ்வப்போது அறிவிப்புகளும் விளம்பரச் சலுகைகளும், சில நேரம் உங்கள் பகுதிக்கு மட்டும், அறிவிப்புகளாகவும் உங்கள் எண்ணுக்கு SMS ஆகவும். கீழே \"செய்திகளையும் சலுகைகளையும் எனக்கு அனுப்பு\" என்பதைத் தேர்ந்தெடுக்காவிட்டால் அணைக்கப்பட்டிருக்கும்; அமைப்புகள் > அறிவிப்புகள் > செய்திகளும் சலுகைகளும் என்பதில் எப்போது வேண்டுமானாலும் இயக்கலாம் அல்லது அணைக்கலாம், அல்லது விளம்பர SMS-க்கு STOP எனப் பதிலளிக்கலாம். பயண, பாதுகாப்பு, பணம் செலுத்தல், கணக்குச் செய்திகள் எப்போதும் வரும்.\n\nஉங்கள் தேர்வு: உங்கள் தொலைபேசி அமைப்புகளில் எப்போது வேண்டுமானாலும் அறிவிப்புகளை அணைக்கலாம். அப்படிச் செய்தால், ஓட்டுநர் சலுகைகள், உங்கள் ஓட்டுநரின் வருகை, ஓட்டுநராகப் புதிய கோரிக்கைகள் ஆகியவற்றைத் தவறவிடலாம்.';
 
   @override
-  String get kStoreReviewPermBluetoothTitle => 'Nearby devices (Bluetooth)';
+  String get kStoreReviewPermBluetoothTitle =>
+      'அருகிலுள்ள சாதனங்கள் (Bluetooth)';
 
   @override
   String get kStoreReviewPermBluetoothWhy =>
-      'Bluetooth connects your phone to devices close by. It is never used to find where you are.\n\nPickup and trip check (passengers and drivers, where GET.ride has turned it on): your phone and your driver\'s phone check that they are next to each other, to confirm you are getting into the right car, that you are still together during the trip, and in some places to start the trip without typing the code. Each phone sends a short code that changes every trip and never contains your name or phone number. If the network drops, chat messages with your driver or passenger can go phone to phone.\n\nDriver equipment (drivers): an OBD-II reader for the car\'s speed and distance (Meter Digital), and a receipt printer.\n\nWhen it runs: only around your trip, or while a device is connected.\n\nYour choice: if you say no, you type the trip code instead, and drivers can use the app without a reader or printer.';
+      'Bluetooth உங்கள் தொலைபேசியை அருகிலுள்ள சாதனங்களுடன் இணைக்கிறது. நீங்கள் எங்கே இருக்கிறீர்கள் என்பதைக் கண்டறிய இது ஒருபோதும் பயன்படுத்தப்படாது.\n\nஏற்றுதல் மற்றும் பயணச் சரிபார்ப்பு (பயணிகளும் ஓட்டுநர்களும், GET.ride இதை இயக்கியுள்ள இடங்களில்): நீங்கள் சரியான காரில் ஏறுகிறீர்கள், பயணத்தின்போது இன்னும் ஒன்றாக இருக்கிறீர்கள் என்பதை உறுதிப்படுத்த, சில இடங்களில் குறியீட்டைத் தட்டச்சு செய்யாமல் பயணத்தைத் தொடங்க, உங்கள் தொலைபேசியும் உங்கள் ஓட்டுநரின் தொலைபேசியும் அருகருகே உள்ளனவா எனச் சரிபார்க்கும். ஒவ்வொரு தொலைபேசியும் ஒவ்வொரு பயணத்துக்கும் மாறும், உங்கள் பெயரோ தொலைபேசி எண்ணோ இல்லாத சிறு குறியீட்டை அனுப்பும். நெட்வொர்க் துண்டிக்கப்பட்டால், உங்கள் ஓட்டுநர் அல்லது பயணியுடனான அரட்டைச் செய்திகள் தொலைபேசியிலிருந்து தொலைபேசிக்கு நேரடியாகச் செல்லலாம்.\n\nஓட்டுநர் உபகரணங்கள் (ஓட்டுநர்கள்): காரின் வேகம், தூரத்துக்கான OBD-II ரீடர் (Meter Digital), ரசீது அச்சுப்பொறி.\n\nஎப்போது இயங்கும்: உங்கள் பயணத்தின் போது மட்டும், அல்லது சாதனம் இணைக்கப்பட்டிருக்கும்போது.\n\nஉங்கள் தேர்வு: மறுத்தால், பயணக் குறியீட்டைத் தட்டச்சு செய்வீர்கள், ஓட்டுநர்கள் ரீடர் அல்லது அச்சுப்பொறி இல்லாமல் செயலியைப் பயன்படுத்தலாம்.';
 
   @override
-  String get kStoreReviewPermCallsTitle => 'Calls running in the background';
+  String get kStoreReviewPermCallsTitle => 'பின்னணியில் இயங்கும் அழைப்புகள்';
 
   @override
   String get kStoreReviewPermCallsWhy =>
-      'GET.ride has its own in-app calls, so your phone number stays private. You can call your driver or passenger about the pickup, and our support team.\n\nWhat it is used for:\n• Keeping a call connected when you switch to another app, such as maps or messages, or when the screen turns off.\n• Ringing you for a call from your driver or passenger, like a normal phone call, even when GET.ride is in the background.\n• Keeping the microphone and speaker working for that call only.\n\nWhat you will see: your phone shows that a GET.ride call is on for as long as it lasts.\n\nWhen it stops: as soon as the call ends. Nothing runs for calls when there is no call.\n\nWho can hear it: only you and the person on the call. Calls are not recorded (Audio protection, if you or your driver turned it on, records the sound in the car during a trip: see Microphone).';
+      'GET.ride-க்குச் சொந்தச் செயலி அழைப்புகள் உள்ளன, எனவே உங்கள் தொலைபேசி எண் தனிப்பட்டதாகவே இருக்கும். ஏற்றுதல் பற்றி உங்கள் ஓட்டுநர் அல்லது பயணியையும், எங்கள் ஆதரவுக் குழுவையும் அழைக்கலாம்.\n\nஇது எதற்குப் பயன்படுகிறது:\n• வரைபடம் அல்லது செய்திகள் போன்ற வேறொரு செயலிக்கு மாறும்போது, அல்லது திரை அணையும்போது அழைப்பை இணைப்பில் வைத்திருக்க.\n• GET.ride பின்னணியில் இருந்தாலும், சாதாரண தொலைபேசி அழைப்புபோல் உங்கள் ஓட்டுநர் அல்லது பயணியின் அழைப்புக்கு ஒலிக்க.\n• அந்த அழைப்புக்கு மட்டும் மைக்ரோஃபோனையும் ஸ்பீக்கரையும் இயக்கத்தில் வைத்திருக்க.\n\nநீங்கள் பார்ப்பது: அழைப்பு நீடிக்கும் வரை GET.ride அழைப்பு நடப்பதை உங்கள் தொலைபேசி காட்டும்.\n\nஎப்போது நிற்கும்: அழைப்பு முடிந்தவுடன். அழைப்பு இல்லாதபோது அழைப்புகளுக்காக எதுவும் இயங்காது.\n\nயார் கேட்கலாம்: நீங்களும் அழைப்பிலுள்ள நபரும் மட்டுமே. அழைப்புகள் பதிவுசெய்யப்படுவதில்லை (நீங்களோ உங்கள் ஓட்டுநரோ ஒலிப் பாதுகாப்பை இயக்கியிருந்தால், அது பயணத்தின்போது காருக்குள் உள்ள ஒலியைப் பதிவுசெய்யும்: மைக்ரோஃபோன் என்பதைப் பார்க்கவும்).';
 
   @override
-  String get kStoreReviewPermPhotosTitle => 'Photos and files';
+  String get kStoreReviewPermPhotosTitle => 'படங்களும் கோப்புகளும்';
 
   @override
   String get kStoreReviewPermPhotosWhy =>
-      'GET.ride opens your photos or files only when you tap a button to attach, upload or save something. You can give access to selected photos only. It sees only what you pick, never the rest of your gallery or folders.\n\nChoosing a photo or file you already have:\n• Your profile photo.\n• Photos of your documents and vehicle for your driver account.\n• A photo or file in chat with your driver, passenger or our support team.\n• A photo of a parcel, a pet or a lost item.\n• A driver\'s QR code saved as a picture.\n• Business accounts: invoices and company documents.\n\nSaving to your phone: receipts, meter receipts, invoices and driver statements you choose to download, as PDF.\n\nWho can see them: documents: the GET.ride review team only, in private storage. Chat photos and files: the person you send them to, and our support team if you report a problem. Your profile photo: your driver or passenger during a trip.\n\nYour choice: if you say no, you can still take a new photo with the camera instead, and use the rest of the app.';
+      'எதையாவது இணைக்க, பதிவேற்ற அல்லது சேமிக்கப் பொத்தானைத் தட்டும்போது மட்டுமே GET.ride உங்கள் படங்களையோ கோப்புகளையோ திறக்கும். தேர்ந்தெடுத்த படங்களுக்கு மட்டும் அணுகல் தரலாம். நீங்கள் தேர்ந்தெடுப்பதை மட்டுமே அது பார்க்கும், உங்கள் கேலரி அல்லது கோப்புறைகளின் மற்றவற்றை ஒருபோதும் பார்க்காது.\n\nஏற்கனவே உள்ள படம் அல்லது கோப்பைத் தேர்ந்தெடுத்தல்:\n• உங்கள் சுயவிவரப் படம்.\n• உங்கள் ஓட்டுநர் கணக்குக்கான ஆவணங்கள், வாகனத்தின் படங்கள்.\n• உங்கள் ஓட்டுநர், பயணி அல்லது எங்கள் ஆதரவுக் குழுவுடனான அரட்டையில் படம் அல்லது கோப்பு.\n• பார்சல், செல்லப்பிராணி அல்லது தொலைந்த பொருளின் படம்.\n• படமாகச் சேமிக்கப்பட்ட ஓட்டுநரின் QR குறியீடு.\n• வணிகக் கணக்குகள்: விலைப்பட்டியல்கள், நிறுவன ஆவணங்கள்.\n\nஉங்கள் தொலைபேசியில் சேமித்தல்: நீங்கள் பதிவிறக்கத் தேர்ந்தெடுக்கும் ரசீதுகள், மீட்டர் ரசீதுகள், விலைப்பட்டியல்கள், ஓட்டுநர் அறிக்கைகள், PDF ஆக.\n\nயார் பார்க்கலாம்: ஆவணங்கள்: GET.ride மதிப்பாய்வுக் குழு மட்டும், தனிப்பட்ட சேமிப்பகத்தில். அரட்டைப் படங்களும் கோப்புகளும்: நீங்கள் அனுப்பும் நபர், நீங்கள் பிரச்சினையைப் புகாரளித்தால் எங்கள் ஆதரவுக் குழு. உங்கள் சுயவிவரப் படம்: பயணத்தின்போது உங்கள் ஓட்டுநர் அல்லது பயணி.\n\nஉங்கள் தேர்வு: மறுத்தால், கேமராவில் புதிய படம் எடுக்கலாம், செயலியின் மற்ற பகுதிகளைப் பயன்படுத்தலாம்.';
 
   @override
-  String get kStoreReviewPermLocalNetworkTitle => 'Local network';
+  String get kStoreReviewPermLocalNetworkTitle => 'உள்ளூர் நெட்வொர்க்';
 
   @override
   String get kStoreReviewPermLocalNetworkWhy =>
-      'iPhone only, for drivers: to reach a Wi-Fi OBD-II reader or a Wi-Fi receipt printer in the vehicle, for Meter Digital.\n\nWhen it runs: only while you connect to or use such a device. Nothing else on your network is read.\n\nYour choice: if you say no, use a Bluetooth reader or printer, or none.';
+      'iPhone-இல் மட்டும், ஓட்டுநர்களுக்கு: Meter Digital-க்காக, வாகனத்திலுள்ள Wi-Fi OBD-II ரீடர் அல்லது Wi-Fi ரசீது அச்சுப்பொறியை அடைய.\n\nஎப்போது இயங்கும்: அத்தகைய சாதனத்துடன் இணைக்கும்போது அல்லது பயன்படுத்தும்போது மட்டும். உங்கள் நெட்வொர்க்கில் வேறு எதுவும் படிக்கப்படாது.\n\nஉங்கள் தேர்வு: மறுத்தால், Bluetooth ரீடர் அல்லது அச்சுப்பொறியைப் பயன்படுத்தவும், அல்லது எதையும் பயன்படுத்த வேண்டாம்.';
 
   @override
-  String get kStoreReviewTourRiderHomeTitle => 'Home';
+  String get kStoreReviewTourRiderHomeTitle => 'முகப்பு';
 
   @override
   String get kStoreReviewTourRiderHomeBody =>
-      'This is a passenger\'s home: the map around you, and the booking panel. Everything in this account is simulated: no real driver, rider or payment is involved.';
+      'இது பயணியின் முகப்பு: உங்களைச் சுற்றியுள்ள வரைபடமும் முன்பதிவுப் பலகமும். இந்தக் கணக்கிலுள்ள அனைத்தும் உருவகப்படுத்தப்பட்டவை: உண்மையான ஓட்டுநர், பயணி அல்லது பணம் செலுத்தல் எதுவும் இல்லை.';
 
   @override
-  String get kStoreReviewTourRiderPickADestinationTitle => 'Pick a destination';
+  String get kStoreReviewTourRiderPickADestinationTitle =>
+      'சேருமிடத்தைத் தேர்ந்தெடுக்கவும்';
 
   @override
   String get kStoreReviewTourRiderPickADestinationBody =>
-      'Tap \"Where to?\" and choose a place. The pickup is where you are; you can move it.';
+      '\"எங்கே?\" என்பதைத் தட்டி ஓர் இடத்தைத் தேர்ந்தெடுக்கவும். ஏற்றும் இடம் நீங்கள் இருக்கும் இடம்; அதை நகர்த்தலாம்.';
 
   @override
-  String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Fare and vehicles';
+  String get kStoreReviewTourRiderFareAndVehiclesTitle =>
+      'கட்டணமும் வாகனங்களும்';
 
   @override
   String get kStoreReviewTourRiderFareAndVehiclesBody =>
-      'Each vehicle type shows its fare for the trip. Pick one, and how you pay.';
+      'ஒவ்வொரு வாகன வகையும் பயணத்துக்கான அதன் கட்டணத்தைக் காட்டும். ஒன்றையும், நீங்கள் செலுத்தும் முறையையும் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kStoreReviewTourRiderRequestARideTitle => 'Request a ride';
+  String get kStoreReviewTourRiderRequestARideTitle => 'பயணத்தைக் கோருங்கள்';
 
   @override
   String get kStoreReviewTourRiderRequestARideBody =>
-      'Tap \"Find driver\". In this demo the request stays on this phone; no real driver gets it.';
+      '\"ஓட்டுநரைத் தேடு\" என்பதைத் தட்டவும். இந்த டெமோவில் கோரிக்கை இந்தத் தொலைபேசியிலேயே இருக்கும்; உண்மையான ஓட்டுநர் யாருக்கும் செல்லாது.';
 
   @override
-  String get kStoreReviewTourRiderDriverOffersTitle => 'Driver offers';
+  String get kStoreReviewTourRiderDriverOffersTitle => 'ஓட்டுநர் சலுகைகள்';
 
   @override
   String get kStoreReviewTourRiderDriverOffersBody =>
-      'Simulated drivers answer: each offer slides in with the driver, the car, the time to you and the price. Accept one. Offers you leave slide away.';
+      'உருவகப்படுத்தப்பட்ட ஓட்டுநர்கள் பதிலளிப்பார்கள்: ஒவ்வொரு சலுகையும் ஓட்டுநர், கார், உங்களை அடையும் நேரம், விலையுடன் சறுக்கி வரும். ஒன்றை ஏற்கவும். நீங்கள் விடும் சலுகைகள் சறுக்கி மறையும்.';
 
   @override
-  String get kStoreReviewTourRiderDriverOnTheWayTitle => 'Driver on the way';
+  String get kStoreReviewTourRiderDriverOnTheWayTitle =>
+      'ஓட்டுநர் வந்துகொண்டிருக்கிறார்';
 
   @override
   String get kStoreReviewTourRiderDriverOnTheWayBody =>
-      'The trip screen shows the car driving to your pickup and when it will arrive.';
+      'பயணத் திரை, கார் உங்கள் ஏற்றும் இடத்துக்கு வருவதையும் அது எப்போது வந்துசேரும் என்பதையும் காட்டும்.';
 
   @override
   String get kStoreReviewTourRiderTripInProgressAndArrivalTitle =>
-      'Trip in progress and arrival';
+      'பயணம் நடைபெறுதலும் வருகையும்';
 
   @override
   String get kStoreReviewTourRiderTripInProgressAndArrivalBody =>
-      'Once picked up, the car follows the route to your destination, and you are told when you arrive.';
+      'ஏற்றியதும், கார் உங்கள் சேருமிடத்துக்கான பாதையைப் பின்பற்றும், நீங்கள் வந்துசேரும்போது தெரிவிக்கப்படும்.';
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptTitle =>
-      'Pay, rate and receipt';
+      'செலுத்துதல், மதிப்பீடு, ரசீது';
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptBody =>
-      'At the end you pay (simulated here), rate the driver, and the receipt is kept under Trips.';
+      'இறுதியில் நீங்கள் செலுத்துவீர்கள் (இங்கே உருவகப்படுத்தப்பட்டது), ஓட்டுநரை மதிப்பிடுவீர்கள், ரசீது Trips-இல் வைக்கப்படும்.';
 
   @override
-  String get kStoreReviewTourRiderScheduledRidesTitle => 'Scheduled rides';
+  String get kStoreReviewTourRiderScheduledRidesTitle => 'திட்டமிட்ட பயணங்கள்';
 
   @override
   String get kStoreReviewTourRiderScheduledRidesBody =>
-      'Book a ride for later: pick the date and time on the booking panel. Your bookings are listed here.';
+      'பின்னருக்கு ஒரு பயணத்தை முன்பதிவு செய்யுங்கள்: முன்பதிவுப் பலகத்தில் தேதியையும் நேரத்தையும் தேர்ந்தெடுக்கவும். உங்கள் முன்பதிவுகள் இங்கே பட்டியலிடப்படும்.';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
-      'Hire by time and City to City';
+      'நேர அடிப்படையில் வாடகையும் City to City-உம்';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
-      'On the booking panel, \"Hire by time\" books a driver and car by the hour, day, week or month, and City to City books a long trip between cities. Demo drivers answer both.';
+      'முன்பதிவுப் பலகத்தில், \"நேர அடிப்படையில் வாடகை\" ஓட்டுநரையும் காரையும் மணி, நாள், வாரம் அல்லது மாத அடிப்படையில் முன்பதிவு செய்யும், City to City நகரங்களுக்கு இடையிலான நீண்ட பயணத்தை முன்பதிவு செய்யும். டெமோ ஓட்டுநர்கள் இரண்டுக்கும் பதிலளிப்பார்கள்.';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightTitle =>
-      'Courier and Freight';
+      'கூரியரும் சரக்கும்';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'On the home page, Courier sends a parcel and Freight moves goods by van or lorry. Demo couriers and drivers send offers and deliver.';
+      'முகப்புப் பக்கத்தில், கூரியர் பார்சலை அனுப்பும், சரக்கு வேன் அல்லது லாரி மூலம் பொருட்களை நகர்த்தும். டெமோ கூரியர்களும் ஓட்டுநர்களும் சலுகைகளை அனுப்பி டெலிவரி செய்வார்கள்.';
 
   @override
-  String get kStoreReviewTourRiderChatAndCallTitle => 'Chat and call';
+  String get kStoreReviewTourRiderChatAndCallTitle => 'அரட்டையும் அழைப்பும்';
 
   @override
   String get kStoreReviewTourRiderChatAndCallBody =>
-      'On a demo trip, Chat and Call reach the demo driver: the chat answers and the call connects, with no real message or call.';
+      'டெமோ பயணத்தில், அரட்டையும் அழைப்பும் டெமோ ஓட்டுநரை அடையும்: அரட்டை பதிலளிக்கும், அழைப்பு இணையும், உண்மையான செய்தியோ அழைப்போ இல்லாமல்.';
 
   @override
   String get kStoreReviewTourRiderFamilyTitle => 'Family';
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family lets a host book and pay rides for family members, with limits, a pickup code for children and trip sharing that every member can see. Here you host a demo family with two members.';
+      'Family, ஒரு ஹோஸ்ட் குடும்ப உறுப்பினர்களுக்குப் பயணங்களை முன்பதிவு செய்து செலுத்த உதவுகிறது; வரம்புகள், குழந்தைகளுக்கான ஏற்றும் குறியீடு, ஒவ்வொரு உறுப்பினரும் பார்க்கக்கூடிய பயணப் பகிர்வு ஆகியவற்றுடன். இங்கே நீங்கள் இரண்டு உறுப்பினர்களுடன் ஒரு டெமோ குடும்பத்தின் ஹோஸ்ட்.';
 
   @override
-  String get kStoreReviewTourRiderWalletTitle => 'Wallet';
+  String get kStoreReviewTourRiderWalletTitle => 'வாலட்';
 
   @override
   String get kStoreReviewTourRiderWalletBody =>
-      'GET.wallet pays for rides and tips. Top up and pay from the demo balance, and pay a shop by QR from How it works > Try every feature. No real money moves.';
+      'GET.wallet பயணங்களுக்கும் டிப்ஸுக்கும் செலுத்துகிறது. டெமோ இருப்பிலிருந்து டாப் அப் செய்து செலுத்துங்கள், இது எப்படிச் செயல்படுகிறது > ஒவ்வொரு அம்சத்தையும் முயற்சி செய் என்பதிலிருந்து QR மூலம் கடைக்குச் செலுத்துங்கள். உண்மையான பணம் எதுவும் நகராது.';
 
   @override
-  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'Safety and SOS';
+  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'பாதுகாப்பும் SOS-உம்';
 
   @override
   String get kStoreReviewTourRiderSafetyAndSOSBody =>
-      'Emergency contacts, trip sharing and the SOS button live here. In a real trip SOS alerts our safety team. Tap Emergency SOS to see every step: in this demo nothing is sent to anyone.';
+      'அவசரத் தொடர்புகள், பயணப் பகிர்வு, SOS பொத்தான் இங்கே உள்ளன. உண்மையான பயணத்தில் SOS எங்கள் பாதுகாப்புக் குழுவை எச்சரிக்கும். ஒவ்வொரு படியையும் பார்க்க அவசர SOS என்பதைத் தட்டவும்: இந்த டெமோவில் யாருக்கும் எதுவும் அனுப்பப்படாது.';
 
   @override
-  String get kStoreReviewTourRiderHelpAndSupportTitle => 'Help and support';
+  String get kStoreReviewTourRiderHelpAndSupportTitle => 'உதவியும் ஆதரவும்';
 
   @override
   String get kStoreReviewTourRiderHelpAndSupportBody =>
-      'Chat with us opens a demo support chat that answers. Nothing is sent to our team.';
+      'எங்களுடன் அரட்டையடி என்பது பதிலளிக்கும் டெமோ ஆதரவு அரட்டையைத் திறக்கும். எங்கள் குழுவுக்கு எதுவும் அனுப்பப்படாது.';
 
   @override
-  String get kStoreReviewTourRiderTryEveryFeatureTitle => 'Try every feature';
+  String get kStoreReviewTourRiderTryEveryFeatureTitle =>
+      'ஒவ்வொரு அம்சத்தையும் முயற்சி செய்';
 
   @override
   String get kStoreReviewTourRiderTryEveryFeatureBody =>
-      'Menu > How it works > Try every feature lists every feature with how to try it and a button to open it.';
+      'மெனு > இது எப்படிச் செயல்படுகிறது > ஒவ்வொரு அம்சத்தையும் முயற்சி செய் என்பது ஒவ்வொரு அம்சத்தையும், அதை முயற்சிக்கும் வழியுடனும் திறக்கும் பொத்தானுடனும் பட்டியலிடுகிறது.';
 
   @override
-  String get kStoreReviewTourDriverGoOnlineTitle => 'Go online';
+  String get kStoreReviewTourDriverGoOnlineTitle => 'ஆன்லைனுக்குச் செல்லுங்கள்';
 
   @override
   String get kStoreReviewTourDriverGoOnlineBody =>
-      'This is driver mode. Turn on the switch to go online. The app first explains why it needs your location all the time, then asks. This demo driver never reaches real riders.';
+      'இது ஓட்டுநர் முறை. ஆன்லைனுக்குச் செல்ல சுவிட்சை இயக்கவும். உங்கள் இருப்பிடம் எப்போதும் ஏன் தேவை என்பதைச் செயலி முதலில் விளக்கி, பிறகு அனுமதி கேட்கும். இந்த டெமோ ஓட்டுநர் உண்மையான பயணிகளை ஒருபோதும் அடைய மாட்டார்.';
 
   @override
-  String get kStoreReviewTourDriverARequestArrivesTitle => 'A request arrives';
+  String get kStoreReviewTourDriverARequestArrivesTitle =>
+      'ஒரு கோரிக்கை வருகிறது';
 
   @override
   String get kStoreReviewTourDriverARequestArrivesBody =>
-      'While online, simulated ride requests come in with the pickup, drop-off, distance and fare. Accept one.';
+      'ஆன்லைனில் இருக்கும்போது, ஏற்றும் இடம், இறக்கும் இடம், தூரம், கட்டணத்துடன் உருவகப்படுத்தப்பட்ட பயணக் கோரிக்கைகள் வரும். ஒன்றை ஏற்கவும்.';
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
-      'Offer your own fare';
+      'உங்கள் சொந்தக் கட்டணத்தை வழங்குங்கள்';
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareBody =>
-      'On a request, Offer a fare sends your own price. The demo passenger takes it (up to 30% more) or says no.';
+      'ஒரு கோரிக்கையில், கட்டணத்தை வழங்கு உங்கள் சொந்த விலையை அனுப்பும். டெமோ பயணி அதை ஏற்பார் (30% வரை அதிகம்) அல்லது மறுப்பார்.';
 
   @override
   String get kStoreReviewTourDriverNavigateToThePickupTitle =>
-      'Navigate to the pickup';
+      'ஏற்றும் இடத்துக்கு வழிசெலுத்துங்கள்';
 
   @override
   String get kStoreReviewTourDriverNavigateToThePickupBody =>
-      'The trip screen drives you to the passenger (simulated) and opens your navigation app if you want.';
+      'பயணத் திரை உங்களைப் பயணியிடம் அழைத்துச் செல்லும் (உருவகப்படுத்தப்பட்டது), விரும்பினால் உங்கள் வழிசெலுத்தல் செயலியைத் திறக்கும்.';
 
   @override
-  String get kStoreReviewTourDriverStartTheTripTitle => 'Start the trip';
+  String get kStoreReviewTourDriverStartTheTripTitle =>
+      'பயணத்தைத் தொடங்குங்கள்';
 
   @override
   String get kStoreReviewTourDriverStartTheTripBody =>
-      'At the pickup, tap Start trip once the passenger is in.';
+      'ஏற்றும் இடத்தில், பயணி ஏறியதும் பயணத்தைத் தொடங்கு என்பதைத் தட்டவும்.';
 
   @override
-  String get kStoreReviewTourDriverCompleteTheTripTitle => 'Complete the trip';
+  String get kStoreReviewTourDriverCompleteTheTripTitle =>
+      'பயணத்தை முடியுங்கள்';
 
   @override
   String get kStoreReviewTourDriverCompleteTheTripBody =>
-      'At the drop-off, complete the trip and collect the fare.';
+      'இறக்கும் இடத்தில், பயணத்தை முடித்துக் கட்டணத்தை வசூலிக்கவும்.';
 
   @override
-  String get kStoreReviewTourDriverEarningsTitle => 'Earnings';
+  String get kStoreReviewTourDriverEarningsTitle => 'வருமானம்';
 
   @override
   String get kStoreReviewTourDriverEarningsBody =>
-      'Earnings shows what you made by day and week (empty for this demo account: demo fares go to the demo GET.credit in Wallet).';
+      'வருமானம், நாள் மற்றும் வார வாரியாக நீங்கள் ஈட்டியதைக் காட்டும் (இந்த டெமோ கணக்குக்குக் காலியாக இருக்கும்: டெமோ கட்டணங்கள் வாலட்டிலுள்ள டெமோ GET.credit-க்குச் செல்லும்).';
 
   @override
-  String get kStoreReviewTourDriverStatementsTitle => 'Statements';
+  String get kStoreReviewTourDriverStatementsTitle => 'அறிக்கைகள்';
 
   @override
   String get kStoreReviewTourDriverStatementsBody =>
-      'Monthly statements list every trip, fee and payout.';
+      'மாதாந்திர அறிக்கைகள் ஒவ்வொரு பயணம், கட்டணம், பணப்பட்டுவாடாவைப் பட்டியலிடும்.';
 
   @override
   String get kStoreReviewTourDriverGETCreditTitle => 'GET.credit';
 
   @override
   String get kStoreReviewTourDriverGETCreditBody =>
-      'GET.credit is the driver\'s balance that commission and fees come from. Move demo GET.wallet money into it with Recharge; demo fares arrive here too.';
+      'GET.credit என்பது கமிஷனும் கட்டணங்களும் எடுக்கப்படும் ஓட்டுநரின் இருப்பு. ரீசார்ஜ் மூலம் டெமோ GET.wallet பணத்தை அதற்கு மாற்றவும்; டெமோ கட்டணங்களும் இங்கே வரும்.';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
-      'Documents and permits';
+      'ஆவணங்களும் அனுமதிகளும்';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
-      'A driver\'s licence, vehicle documents and permits, with their expiry dates, are kept here.';
+      'ஓட்டுநர் உரிமம், வாகன ஆவணங்கள், அனுமதிகள் அவற்றின் காலாவதித் தேதிகளுடன் இங்கே வைக்கப்படும்.';
 
   @override
   String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
 
   @override
   String get kStoreReviewTourDriverMyGiGBody =>
-      'myGiG lets a driver take a passenger who stops them on the street, priced by the app. Enter where they are going and send: the demo passenger accepts and the trip starts.';
+      'சாலையில் தம்மை நிறுத்தும் பயணியை, செயலி நிர்ணயிக்கும் விலையில் ஏற்ற myGiG ஓட்டுநருக்கு உதவுகிறது. அவர் செல்லும் இடத்தை உள்ளிட்டு அனுப்பவும்: டெமோ பயணி ஏற்பார், பயணம் தொடங்கும்.';
 
   @override
-  String get kStoreReviewTourDriverScheduledJobsTitle => 'Scheduled jobs';
+  String get kStoreReviewTourDriverScheduledJobsTitle => 'திட்டமிட்ட வேலைகள்';
 
   @override
   String get kStoreReviewTourDriverScheduledJobsBody =>
-      'Bookings for later that a driver can take: accept a demo booking, or give it back.';
+      'ஓட்டுநர் ஏற்கக்கூடிய பின்னருக்கான முன்பதிவுகள்: டெமோ முன்பதிவை ஏற்கவும், அல்லது திருப்பிக் கொடுக்கவும்.';
 
   @override
-  String get kStoreReviewTourDriverPreferencesTitle => 'Preferences';
+  String get kStoreReviewTourDriverPreferencesTitle => 'விருப்பங்கள்';
 
   @override
   String get kStoreReviewTourDriverPreferencesBody =>
-      'Choose the services you take, and your request preferences.';
+      'நீங்கள் ஏற்கும் சேவைகளையும் உங்கள் கோரிக்கை விருப்பங்களையும் தேர்ந்தெடுக்கவும்.';
 
   @override
   String kStoreReviewStep(String step, String count) {
-    return 'Step $step of $count';
+    return 'படி $step / $count';
   }
 
   @override
-  String get kVehicleOnboardingStepPlate => 'Grant';
+  String get kVehicleOnboardingStepPlate => 'கிராண்ட்';
 
   @override
-  String get kVehicleOnboardingStepMakeModel => 'Make & model';
+  String get kVehicleOnboardingStepMakeModel => 'தயாரிப்பு & மாடல்';
 
   @override
-  String get kVehicleOnboardingStepYearColor => 'Year & colour';
+  String get kVehicleOnboardingStepYearColor => 'ஆண்டு & நிறம்';
 
   @override
-  String get kVehicleOnboardingStepPhotos => 'Photos';
+  String get kVehicleOnboardingStepPhotos => 'படங்கள்';
 
   @override
-  String get kVehicleOnboardingStepOwner => 'Owner';
+  String get kVehicleOnboardingStepOwner => 'உரிமையாளர்';
 
   @override
-  String get kVehicleOnboardingStepDocuments => 'Documents';
+  String get kVehicleOnboardingStepDocuments => 'ஆவணங்கள்';
 
   @override
-  String get kVehicleOnboardingStepDone => 'Submitted';
+  String get kVehicleOnboardingStepDone => 'சமர்ப்பிக்கப்பட்டது';
 
   @override
   String get kVehicleOnboardingYearColor =>
-      'Please enter both the year and the colour.';
+      'ஆண்டு, நிறம் இரண்டையும் உள்ளிடவும்.';
 
   @override
   String kVehicleOnboardingYearDigits(String min, String max) {
-    return 'Enter the year as 4 digits, from $min to $max.';
+    return 'ஆண்டை 4 இலக்கங்களாக, $min முதல் $max வரை உள்ளிடவும்.';
   }
 
   @override
   String get kVehicleOnboardingOwnVehicle =>
-      'Please tell us whether this is your own vehicle.';
+      'இது உங்கள் சொந்த வாகனமா என்பதைத் தெரிவிக்கவும்.';
 
   @override
   String get kVehicleOnboardingOwnerFields =>
-      'Please enter the owner\'s name, phone and ID number.';
+      'உரிமையாளரின் பெயர், தொலைபேசி, ID எண்ணை உள்ளிடவும்.';
 
   @override
-  String get kVehicleOnboardingBlocked => 'Blocked';
+  String get kVehicleOnboardingBlocked => 'தடுக்கப்பட்டது';
 
   @override
   String get kVehicleOnboardingBlockedBody =>
-      'This vehicle has been blocked. Please contact support.';
+      'இந்த வாகனம் தடுக்கப்பட்டுள்ளது. ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get kVehicleOnboardingRejected => 'Rejected';
+  String get kVehicleOnboardingRejected => 'நிராகரிக்கப்பட்டது';
 
   @override
   String get kVehicleOnboardingRejectedBody =>
-      'This vehicle was rejected. Check the documents below and upload any rejected ones again.';
+      'இந்த வாகனம் நிராகரிக்கப்பட்டது. கீழே உள்ள ஆவணங்களைச் சரிபார்த்து, நிராகரிக்கப்பட்டவற்றை மீண்டும் பதிவேற்றவும்.';
 
   @override
-  String get kVehicleOnboardingApproved => 'Approved';
+  String get kVehicleOnboardingApproved => 'ஒப்புதல் பெற்றது';
 
   @override
   String get kVehicleOnboardingApprovedBody =>
-      'This vehicle is approved and ready to use.';
+      'இந்த வாகனம் ஒப்புதல் பெற்று பயன்படுத்தத் தயாராக உள்ளது.';
 
   @override
-  String get kVehicleOnboardingPending => 'Pending review';
+  String get kVehicleOnboardingPending => 'மதிப்பாய்வு நிலுவையில்';
 
   @override
   String get kVehicleOnboardingPendingBody =>
-      'An admin is reviewing the vehicle details and documents.';
+      'நிர்வாகி வாகன விவரங்களையும் ஆவணங்களையும் மதிப்பாய்வு செய்கிறார்.';
 
   @override
-  String get kVehicleOnboardingServiceMissing => 'Choose the vehicle service.';
+  String get kVehicleOnboardingServiceMissing =>
+      'வாகனச் சேவையைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String kVehicleOnboardingNeededFor(String services) {
-    return 'Needed for $services: you can add it later';
+    return '$services-க்குத் தேவை: பின்னர் சேர்க்கலாம்';
   }
 
   @override
   String kVehicleOnboardingAnd(String first, String second) {
-    return '$first and $second';
+    return '$first, $second';
   }
 
   @override
-  String get kAppPermissionsNotificationsTitle => 'Notifications';
+  String get kAppPermissionsNotificationsTitle => 'அறிவிப்புகள்';
 
   @override
   String get kAppPermissionsNotificationsWhy =>
-      'Ride requests, calls and trip updates while GET.ride is closed.';
+      'GET.ride மூடியிருக்கும்போது பயணக் கோரிக்கைகள், அழைப்புகள், பயணப் புதுப்பிப்புகள்.';
 
   @override
-  String get kAppPermissionsLocationTitle => 'Location';
+  String get kAppPermissionsLocationTitle => 'இருப்பிடம்';
 
   @override
   String get kAppPermissionsLocationWhy =>
-      'Finding pickups, and sharing where you are while online or on a trip.';
+      'ஏற்றும் இடங்களைக் கண்டறிய, ஆன்லைனில் அல்லது பயணத்தில் இருக்கும்போது நீங்கள் இருக்கும் இடத்தைப் பகிர.';
 
   @override
-  String get kAppPermissionsMicrophoneTitle => 'Microphone';
+  String get kAppPermissionsMicrophoneTitle => 'மைக்ரோஃபோன்';
 
   @override
   String get kAppPermissionsMicrophoneWhy =>
-      'Calls with your driver, passenger or support, voice notes, and trip audio recording if you turn it on.';
+      'உங்கள் ஓட்டுநர், பயணி அல்லது உதவிக் குழுவுடன் அழைப்புகள், குரல் குறிப்புகள், நீங்கள் இயக்கினால் பயண ஒலிப்பதிவு.';
 
   @override
-  String get kAppPermissionsCameraTitle => 'Camera';
+  String get kAppPermissionsCameraTitle => 'கேமரா';
 
   @override
   String get kAppPermissionsCameraWhy =>
-      'Scanning QR codes and photographing your documents.';
+      'QR குறியீடுகளை ஸ்கேன் செய்யவும் உங்கள் ஆவணங்களைப் படம் எடுக்கவும்.';
 
   @override
   String get kAppPermissionsBluetoothTitle => 'Bluetooth';
 
   @override
   String get kAppPermissionsBluetoothWhy =>
-      'OBD-II readers and receipt printers for Meter Digital.';
+      'Meter Digital-க்கான OBD-II ரீடர்கள் மற்றும் ரசீது பிரிண்டர்கள்.';
 
   @override
-  String get kAppPermissionsFullScreenCallsTitle => 'Full-screen calls';
+  String get kAppPermissionsFullScreenCallsTitle => 'முழுத்திரை அழைப்புகள்';
 
   @override
   String get kAppPermissionsFullScreenCallsWhy =>
-      'Ringing calls over the lock screen.';
+      'பூட்டுத் திரையின் மேல் ஒலிக்கும் அழைப்புகள்.';
 
   @override
-  String get kAppPermissionsStateAlways => 'Always';
+  String get kAppPermissionsStateAlways => 'எப்போதும்';
 
   @override
-  String get kAppPermissionsStateAllowed => 'Allowed';
+  String get kAppPermissionsStateAllowed => 'அனுமதிக்கப்பட்டது';
 
   @override
-  String get kAppPermissionsStateWhileUsing => 'While using the app';
+  String get kAppPermissionsStateWhileUsing => 'செயலியைப் பயன்படுத்தும்போது';
 
   @override
-  String get kAppPermissionsStateOff => 'Off';
+  String get kAppPermissionsStateOff => 'முடக்கம்';
 
   @override
-  String get kAppPermissionsStateNotAsked => 'Not asked yet';
+  String get kAppPermissionsStateNotAsked => 'இன்னும் கேட்கப்படவில்லை';
 
   @override
-  String get kAppPermissionsStateUnknown => 'Unknown';
+  String get kAppPermissionsStateUnknown => 'தெரியவில்லை';
 
   @override
   String get kAppPermissionsBackgroundDisclosure =>
-      'GET.ride collects location data to enable trip tracking, safety and ride requests, even when the app is closed or not in use.\n\nWhen it is collected in the background:\n• During a trip, for passengers and drivers: so your driver or passenger, and our safety team, can see where the car is, and SOS can share your exact position.\n• While you are online as a driver: to send you ride requests near you, match you with the closest passenger, and record the trip route and distance for the fare, the receipt and your statements.\n• While Meter Digital is running (taxi drivers): to measure the trip for the meter fare.\n• Drivers who choose \"Allow all the time\" (Always on iPhone): approximate location about every 15 minutes, or when you move about 200 m, even when the app is closed, so our safety and support team can see where you last were if you need help.\n• Passengers: only during your own trip, from pickup to drop-off. Where GET.ride offers it, you can also turn on \"Share my last location with GET.ride safety when the app is closed\" in Settings: then the same check-ins run for you too, until you turn it off. Off unless you turn it on.\n\nWho can see it: your driver or passenger, only during your trip, and the GET.ride safety and support team (on its live map). It is never sold.\n\nYour choice: you can change it any time in your phone settings. With \"While using the app\", the 15-minute check-ins never run, and location is collected only while GET.ride is open or shows that you are online, on a trip or running the meter. Drivers may need \"Always\" to go online on some phones.';
+      'செயலி மூடப்பட்டிருந்தாலும் பயன்பாட்டில் இல்லாவிட்டாலும், பயணக் கண்காணிப்பு, பாதுகாப்பு மற்றும் பயணக் கோரிக்கைகளுக்காக GET.ride இருப்பிடத் தரவைச் சேகரிக்கிறது.\n\nபின்னணியில் எப்போது சேகரிக்கப்படுகிறது:\n• பயணத்தின்போது, பயணிகளுக்கும் ஓட்டுநர்களுக்கும்: உங்கள் ஓட்டுநர் அல்லது பயணியும் எங்கள் பாதுகாப்புக் குழுவும் கார் எங்கே உள்ளது என்று பார்க்கவும், SOS உங்கள் சரியான இருப்பிடத்தைப் பகிரவும்.\n• நீங்கள் ஓட்டுநராக ஆன்லைனில் இருக்கும்போது: உங்கள் அருகிலுள்ள பயணக் கோரிக்கைகளை அனுப்பவும், அருகிலுள்ள பயணியுடன் இணைக்கவும், கட்டணம், ரசீது மற்றும் உங்கள் அறிக்கைகளுக்காகப் பயணப் பாதை மற்றும் தூரத்தைப் பதிவு செய்யவும்.\n• Meter Digital இயங்கும்போது (டாக்சி ஓட்டுநர்கள்): மீட்டர் கட்டணத்துக்காகப் பயணத்தை அளவிட.\n• \"எப்போதும் அனுமதி\" (iPhone-இல் எப்போதும்) தேர்வுசெய்யும் ஓட்டுநர்கள்: செயலி மூடப்பட்டிருந்தாலும், சுமார் 15 நிமிடங்களுக்கு ஒருமுறை அல்லது நீங்கள் சுமார் 200 மீ நகரும்போது தோராயமான இருப்பிடம், உங்களுக்கு உதவி தேவைப்பட்டால் எங்கள் பாதுகாப்பு மற்றும் உதவிக் குழு நீங்கள் கடைசியாக எங்கிருந்தீர்கள் என்று பார்க்க.\n• பயணிகள்: உங்கள் சொந்தப் பயணத்தின்போது மட்டும், ஏற்றும் இடம் முதல் இறக்கும் இடம் வரை. GET.ride வழங்கும் இடங்களில், அமைப்புகளில் \"செயலி மூடப்பட்டிருக்கும்போது எனது கடைசி இருப்பிடத்தை GET.ride பாதுகாப்புடன் பகிர்\" என்பதையும் இயக்கலாம்: அப்போது நீங்கள் அதை முடக்கும் வரை அதே சரிபார்ப்புகள் உங்களுக்கும் இயங்கும். நீங்கள் இயக்காவிட்டால் முடக்கத்தில் இருக்கும்.\n\nயார் பார்க்கலாம்: உங்கள் ஓட்டுநர் அல்லது பயணி, உங்கள் பயணத்தின்போது மட்டும், மற்றும் GET.ride பாதுகாப்பு மற்றும் உதவிக் குழு (அதன் நேரடி வரைபடத்தில்). இது ஒருபோதும் விற்கப்படாது.\n\nஉங்கள் தேர்வு: உங்கள் தொலைபேசி அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம். \"செயலியைப் பயன்படுத்தும்போது\" என்பதில், 15 நிமிடச் சரிபார்ப்புகள் ஒருபோதும் இயங்காது, GET.ride திறந்திருக்கும்போது அல்லது நீங்கள் ஆன்லைனில், பயணத்தில் அல்லது மீட்டரை இயக்கிக்கொண்டிருப்பதைக் காட்டும்போது மட்டுமே இருப்பிடம் சேகரிக்கப்படும். சில தொலைபேசிகளில் ஆன்லைனில் செல்ல ஓட்டுநர்களுக்கு \"எப்போதும்\" தேவைப்படலாம்.';
 
   @override
-  String get kAppPermissionsBlockServiceOffTitle => 'Turn on Location';
+  String get kAppPermissionsBlockServiceOffTitle => 'இருப்பிடத்தை இயக்கவும்';
 
   @override
   String get kAppPermissionsBlockServiceOffMessage =>
-      'Location is switched off on this phone.';
+      'இந்தத் தொலைபேசியில் இருப்பிடம் முடக்கப்பட்டுள்ளது.';
 
   @override
-  String get kAppPermissionsBlockLocationNotAskedTitle => 'Allow location';
+  String get kAppPermissionsBlockLocationNotAskedTitle =>
+      'இருப்பிடத்தை அனுமதிக்கவும்';
 
   @override
   String get kAppPermissionsBlockLocationNotAskedMessage =>
-      'GET.ride needs your location to find your pickup and the drivers near you.';
+      'உங்கள் ஏற்றும் இடத்தையும் அருகிலுள்ள ஓட்டுநர்களையும் கண்டறிய GET.ride-க்கு உங்கள் இருப்பிடம் தேவை.';
 
   @override
   String get kAppPermissionsBlockLocationOffTitle =>
-      'Allow location in Settings';
+      'அமைப்புகளில் இருப்பிடத்தை அனுமதிக்கவும்';
 
   @override
   String get kAppPermissionsBlockLocationOffMessage =>
-      'Location is off for GET.ride. Turn it on in Settings.';
+      'GET.ride-க்கு இருப்பிடம் முடக்கப்பட்டுள்ளது. அமைப்புகளில் அதை இயக்கவும்.';
 
   @override
-  String get kAppPermissionsBlockAllTheTimeTitle => 'Location all the time';
+  String get kAppPermissionsBlockAllTheTimeTitle => 'எப்போதும் இருப்பிடம்';
 
   @override
-  String get kAppPermissionsBlockNotPreciseTitle => 'Precise location';
+  String get kAppPermissionsBlockNotPreciseTitle => 'துல்லியமான இருப்பிடம்';
 
   @override
   String get kAppPermissionsBlockNotPreciseMessage =>
-      'GET.ride is only allowed your approximate location, which can be a few kilometres from where you are. That is too rough to find your pickup, show the cars near you or follow a trip. Allow your precise location.';
+      'GET.ride-க்கு உங்கள் தோராயமான இருப்பிடம் மட்டுமே அனுமதிக்கப்பட்டுள்ளது, அது நீங்கள் இருக்கும் இடத்திலிருந்து சில கிலோமீட்டர் தள்ளி இருக்கலாம். உங்கள் ஏற்றும் இடத்தைக் கண்டறியவோ, அருகிலுள்ள கார்களைக் காட்டவோ, பயணத்தைப் பின்தொடரவோ அது போதாது. உங்கள் துல்லியமான இருப்பிடத்தை அனுமதிக்கவும்.';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitle =>
-      'Allow notifications';
+      'அறிவிப்புகளை அனுமதிக்கவும்';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedMessage =>
-      'So you hear ride requests, calls and trip updates when GET.ride is not on screen.';
+      'GET.ride திரையில் இல்லாதபோதும் பயணக் கோரிக்கைகள், அழைப்புகள் மற்றும் பயணப் புதுப்பிப்புகளைக் கேட்க.';
 
   @override
   String get kAppPermissionsBlockNotificationsOffTitle =>
-      'Turn on notifications';
+      'அறிவிப்புகளை இயக்கவும்';
 
   @override
   String get kAppPermissionsBlockNotificationsOffMessage =>
-      'Notifications are off for GET.ride, so you wouldn\'t hear ride requests, calls or trip updates. Turn them on in Settings.';
+      'GET.ride-க்கு அறிவிப்புகள் முடக்கப்பட்டுள்ளன, எனவே பயணக் கோரிக்கைகள், அழைப்புகள் அல்லது பயணப் புதுப்பிப்புகள் உங்களுக்குக் கேட்காது. அமைப்புகளில் அவற்றை இயக்கவும்.';
 
   @override
   String get kAppPermissionsPathIosAlways =>
-      'Settings > GET.ride > Location > Always';
+      'அமைப்புகள் > GET.ride > இருப்பிடம் > எப்போதும்';
 
   @override
   String get kAppPermissionsPathAndroidAllTheTime =>
-      'Settings > Apps > GET.ride > Permissions > Location > Allow all the time';
+      'அமைப்புகள் > ஆப்ஸ் > GET.ride > அனுமதிகள் > இருப்பிடம் > எப்போதும் அனுமதி';
 
   @override
   String get kAppPermissionsPathIosPrecise =>
-      'Settings > GET.ride > Location > Precise Location';
+      'அமைப்புகள் > GET.ride > இருப்பிடம் > துல்லியமான இருப்பிடம்';
 
   @override
   String get kAppPermissionsPathAndroidPrecise =>
-      'Settings > Apps > GET.ride > Permissions > Location > Use precise location';
+      'அமைப்புகள் > ஆப்ஸ் > GET.ride > அனுமதிகள் > இருப்பிடம் > துல்லியமான இருப்பிடத்தைப் பயன்படுத்து';
 
   @override
   String get kAppPermissionsPathIosNotifications =>
-      'Settings > GET.ride > Notifications > Allow';
+      'அமைப்புகள் > GET.ride > அறிவிப்புகள் > அனுமதி';
 
   @override
-  String get kCoinTradeEnterAmount => 'Enter an amount greater than 0.';
+  String get kCoinTradeEnterAmount => '0-ஐ விட அதிகமான தொகையை உள்ளிடவும்.';
 
   @override
-  String get kCoinTradeRateUnavailable => 'Coin rate unavailable. Try again.';
+  String get kCoinTradeRateUnavailable =>
+      'நாணய விகிதம் கிடைக்கவில்லை. மீண்டும் முயலவும்.';
 
   @override
-  String get kCoinTradeTooSmall => 'Amount is too small to trade.';
+  String get kCoinTradeTooSmall => 'வர்த்தகம் செய்ய தொகை மிகக் குறைவு.';
 
   @override
   String get kCoinTradeSupplyCapReached =>
-      'Supply cap reached — no more GC can be minted.';
+      'விநியோக வரம்பு எட்டப்பட்டது — மேலும் GC உருவாக்க முடியாது.';
 
   @override
   String kCoinTradeOnlyLeft(String coins) {
-    return 'Only $coins left before the supply cap.';
+    return 'விநியோக வரம்புக்கு முன் $coins மட்டுமே மீதமுள்ளது.';
   }
 
   @override
-  String get kCoinTradeNotEnoughWallet => 'Not enough balance in GET.wallet.';
+  String get kCoinTradeNotEnoughWallet =>
+      'GET.wallet-இல் போதுமான இருப்பு இல்லை.';
 
   @override
-  String get kCoinTradeNotEnoughCoin => 'Not enough GET.coin to sell.';
+  String get kCoinTradeNotEnoughCoin => 'விற்க போதுமான GET.coin இல்லை.';
 
   @override
-  String get kCoinTradeSignInAgain => 'Sign in again to trade GET.coin.';
+  String get kCoinTradeSignInAgain =>
+      'GET.coin வர்த்தகம் செய்ய மீண்டும் உள்நுழையவும்.';
 
   @override
   String get kCoinTradeNotSetUp =>
-      'Coin trading is not set up on this server yet.';
+      'இந்தச் சர்வரில் நாணய வர்த்தகம் இன்னும் அமைக்கப்படவில்லை.';
 
   @override
-  String get kCoinTradeFailed => 'Trade failed. Please try again.';
+  String get kCoinTradeFailed => 'வர்த்தகம் தோல்வியடைந்தது. மீண்டும் முயலவும்.';
 
   @override
   String get kEkycStartOff =>
-      'Identity checks are not available right now. Please try again later.';
+      'அடையாளச் சரிபார்ப்பு இப்போது கிடைக்கவில்லை. பின்னர் மீண்டும் முயலவும்.';
 
   @override
-  String get kEkycSignInAgain => 'Please sign in again.';
+  String get kEkycSignInAgain => 'மீண்டும் உள்நுழையவும்.';
 
   @override
   String get kEkycStartFailed =>
-      'We couldn\'t start the identity check. Check your connection and try again.';
+      'அடையாளச் சரிபார்ப்பைத் தொடங்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
-  String get kEkycVerified => 'Identity verified.';
+  String get kEkycVerified => 'அடையாளம் சரிபார்க்கப்பட்டது.';
 
   @override
   String get kEkycBeingReviewed =>
-      'Thanks. Your ID is being reviewed; we will let you know shortly.';
+      'நன்றி. உங்கள் ID மதிப்பாய்வு செய்யப்படுகிறது; விரைவில் உங்களுக்குத் தெரிவிப்போம்.';
 
   @override
   String get kEkycTimedOut =>
-      'The identity check timed out. Please start again.';
+      'அடையாளச் சரிபார்ப்பு நேரம் முடிந்தது. மீண்டும் தொடங்கவும்.';
 
   @override
   String get kEkycNotFinished =>
-      'The identity check didn\'t finish. Please try again.';
+      'அடையாளச் சரிபார்ப்பு முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
-  String get kRideCancelDriverTooLong => 'Driver taking too long';
+  String get kRideCancelDriverTooLong => 'ஓட்டுநர் அதிக நேரம் எடுக்கிறார்';
 
   @override
-  String get kRideCancelDriverNotMoving => 'Driver isn\'t moving';
+  String get kRideCancelDriverNotMoving => 'ஓட்டுநர் நகரவில்லை';
 
   @override
-  String get kRideCancelWrongCar => 'Car doesn\'t match';
+  String get kRideCancelWrongCar => 'கார் பொருந்தவில்லை';
 
   @override
-  String get kRideCancelChangedPlans => 'Changed my plans';
+  String get kRideCancelChangedPlans => 'திட்டத்தை மாற்றினேன்';
 
   @override
-  String get kRideCancelBookedByMistake => 'Booked by mistake';
+  String get kRideCancelBookedByMistake => 'தவறுதலாக முன்பதிவு செய்தேன்';
 
   @override
-  String get kRideCancelDriverAskedCancel => 'Driver asked me to cancel';
+  String get kRideCancelDriverAskedCancel => 'ஓட்டுநர் ரத்துசெய்யச் சொன்னார்';
 
   @override
-  String get kRideCancelOther => 'Other';
+  String get kRideCancelOther => 'மற்றவை';
 
   @override
-  String get kRideCancelDriversTooFar => 'Drivers are too far away';
+  String get kRideCancelDriversTooFar => 'ஓட்டுநர்கள் மிகத் தொலைவில் உள்ளனர்';
 
   @override
-  String get kRideCancelHighFares => 'High fares';
+  String get kRideCancelHighFares => 'அதிகக் கட்டணம்';
 
   @override
-  String get kRideCancelAccidentalRequest => 'Accidental request';
+  String get kRideCancelAccidentalRequest => 'தவறுதலான கோரிக்கை';
 
   @override
-  String get kRideCancelWrongPoints => 'Wrong pickup or destination point';
+  String get kRideCancelWrongPoints => 'தவறான ஏற்றும் இடம் அல்லது சேருமிடம்';
 
   @override
-  String get kRideCancelNoOffers => 'No offers from drivers';
+  String get kRideCancelNoOffers => 'ஓட்டுநர்களிடமிருந்து சலுகைகள் இல்லை';
 
   @override
-  String get kRideCancelBetterAlternative => 'Better alternative found';
+  String get kRideCancelBetterAlternative => 'சிறந்த மாற்று கிடைத்தது';
 
   @override
-  String get kRideCancelPassengerNoShow => 'Passenger no-show';
+  String get kRideCancelPassengerNoShow => 'பயணி வரவில்லை';
 
   @override
-  String get kRideCancelWrongAddress => 'Wrong pickup address';
+  String get kRideCancelWrongAddress => 'தவறான ஏற்றும் முகவரி';
 
   @override
-  String get kRideCancelPassengerCancelled => 'Passenger asked to cancel';
+  String get kRideCancelPassengerCancelled => 'பயணி ரத்துசெய்யச் சொன்னார்';
 
   @override
-  String get kRideCancelTrafficTooFar => 'Too far / heavy traffic';
+  String get kRideCancelTrafficTooFar => 'மிகத் தொலைவு / கடும் போக்குவரத்து';
 
   @override
-  String get kRideCancelVehicleIssue => 'Vehicle issue';
+  String get kRideCancelVehicleIssue => 'வாகனச் சிக்கல்';
 
   @override
-  String get kRideCancelDriverCancelled => 'Your driver cancelled this ride.';
+  String get kRideCancelDriverCancelled =>
+      'உங்கள் ஓட்டுநர் இந்தப் பயணத்தை ரத்துசெய்தார்.';
 
   @override
   String kRideCancelDriverCancelledWhy(String reason) {
-    return 'Your driver cancelled this ride: $reason';
+    return 'உங்கள் ஓட்டுநர் இந்தப் பயணத்தை ரத்துசெய்தார்: $reason';
   }
 
   @override
-  String get kRideCancelByYou => 'Cancelled by you';
+  String get kRideCancelByYou => 'உங்களால் ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kRideCancelByPassenger => 'Cancelled by passenger';
+  String get kRideCancelByPassenger => 'பயணியால் ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kRideCancelByDriver => 'Cancelled by driver';
+  String get kRideCancelByDriver => 'ஓட்டுநரால் ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kRideCancelCancelled => 'Cancelled';
+  String get kRideCancelCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kRegionServiceSwitchesThisService => 'This service';
+  String get kRegionServiceSwitchesThisService => 'இந்தச் சேவை';
 
   @override
   String kRegionServiceSwitchesNotOfferedTitle(String service) {
-    return '$service isn\'t offered here';
+    return '$service இங்கே வழங்கப்படவில்லை';
   }
 
   @override
   String kRegionServiceSwitchesNotOfferedMessage(String service) {
-    return '$service isn\'t offered for pickups here. Choose another service for this trip.';
+    return 'இங்குள்ள ஏற்றும் இடங்களுக்கு $service வழங்கப்படவில்லை. இந்தப் பயணத்துக்கு வேறு சேவையைத் தேர்வுசெய்யவும்.';
   }
 
   @override
-  String get kSupportCallSupport => 'Support';
+  String get kSupportCallSupport => 'உதவி மையம்';
 
   @override
-  String get kSupportCallCalling => 'Calling…';
+  String get kSupportCallCalling => 'அழைக்கிறது…';
 
   @override
-  String get kSupportCallIncoming => 'Incoming call';
+  String get kSupportCallIncoming => 'உள்வரும் அழைப்பு';
 
   @override
-  String get kSupportCallConnecting => 'Connecting…';
+  String get kSupportCallConnecting => 'இணைக்கிறது…';
 
   @override
-  String get kSupportCallDeclined => 'Call declined';
+  String get kSupportCallDeclined => 'அழைப்பு நிராகரிக்கப்பட்டது';
 
   @override
-  String get kSupportCallEnded => 'Call ended';
+  String get kSupportCallEnded => 'அழைப்பு முடிந்தது';
 
   @override
-  String get kSupportCallNoAnswer => 'No answer';
+  String get kSupportCallNoAnswer => 'பதில் இல்லை';
 
   @override
-  String get kSupportCallMissed => 'Missed call';
+  String get kSupportCallMissed => 'தவறிய அழைப்பு';
 
   @override
-  String get kSupportCallCancelled => 'Call cancelled';
+  String get kSupportCallCancelled => 'அழைப்பு ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kWalletHistoryCatRide => 'Ride';
+  String get kWalletHistoryCatRide => 'பயணம்';
 
   @override
-  String get kWalletHistoryCatReward => 'Reward';
+  String get kWalletHistoryCatReward => 'வெகுமதி';
 
   @override
-  String get kWalletHistoryCatReferral => 'Referral';
+  String get kWalletHistoryCatReferral => 'பரிந்துரை';
 
   @override
-  String get kWalletHistoryCatTransfer => 'Transfer';
+  String get kWalletHistoryCatTransfer => 'பரிமாற்றம்';
 
   @override
-  String get kWalletHistoryCatReload => 'Reload';
+  String get kWalletHistoryCatReload => 'டாப் அப்';
 
   @override
-  String get kWalletHistoryCatRefund => 'Refund';
+  String get kWalletHistoryCatRefund => 'பணத்திருப்பம்';
 
   @override
-  String get kWalletHistoryCatOther => 'Other';
+  String get kWalletHistoryCatOther => 'மற்றவை';
 
   @override
-  String get kWalletHistoryTopup => 'Wallet Reload';
+  String get kWalletHistoryTopup => 'வாலட் டாப் அப்';
 
   @override
-  String get kWalletHistoryRechargeIn => 'Recharge received';
+  String get kWalletHistoryRechargeIn => 'டாப் அப் பெறப்பட்டது';
 
   @override
-  String get kWalletHistoryRechargeOut => 'Recharge to GET.credit';
+  String get kWalletHistoryRechargeOut => 'GET.credit-க்கு டாப் அப்';
 
   @override
-  String get kWalletHistoryPayment => 'Payment';
+  String get kWalletHistoryPayment => 'கட்டணம் செலுத்துதல்';
 
   @override
-  String get kWalletHistoryCommission => 'Commission';
+  String get kWalletHistoryCommission => 'கமிஷன்';
 
   @override
-  String get kWalletHistoryRefund => 'Refund';
+  String get kWalletHistoryRefund => 'பணத்திருப்பம்';
 
   @override
-  String get kWalletHistoryReward => 'Ride Reward';
+  String get kWalletHistoryReward => 'பயண வெகுமதி';
 
   @override
-  String get kWalletHistoryRedeem => 'Paid with GET.coin';
+  String get kWalletHistoryRedeem => 'GET.coin மூலம் செலுத்தப்பட்டது';
 
   @override
-  String get kWalletHistoryTransferOut => 'Transfer Sent';
+  String get kWalletHistoryTransferOut => 'பரிமாற்றம் அனுப்பப்பட்டது';
 
   @override
-  String get kWalletHistoryTransferIn => 'Transfer Received';
+  String get kWalletHistoryTransferIn => 'பரிமாற்றம் பெறப்பட்டது';
 
   @override
-  String get kWalletHistoryReferral => 'Referral Bonus';
+  String get kWalletHistoryReferral => 'பரிந்துரை போனஸ்';
 
   @override
-  String get kWalletHistoryAdjustment => 'Adjustment';
+  String get kWalletHistoryAdjustment => 'சரிசெய்தல்';
 
   @override
-  String get kWalletHistoryMethodWallet => 'Wallet Balance';
+  String get kWalletHistoryMethodWallet => 'வாலட் இருப்பு';
 
   @override
-  String get kWalletHistoryMethodQr => 'QR payment';
+  String get kWalletHistoryMethodQr => 'QR கட்டணம்';
 
   @override
-  String get kWalletHistoryMethodCoinTrade => 'GET.coin trade';
+  String get kWalletHistoryMethodCoinTrade => 'GET.coin வர்த்தகம்';
 
   @override
-  String get kWalletHistoryMethodRideFare => 'Ride fare';
+  String get kWalletHistoryMethodRideFare => 'பயணக் கட்டணம்';
 
   @override
-  String get kWalletHistoryThisMonth => 'This Month';
+  String get kWalletHistoryThisMonth => 'இந்த மாதம்';
 
   @override
-  String get kWalletHistoryLastMonth => 'Last Month';
+  String get kWalletHistoryLastMonth => 'கடந்த மாதம்';
 
   @override
   String get kDeliveryAddonsCoverNotOffered =>
-      'Parcel cover isn\'t offered here.';
+      'பார்சல் காப்பீடு இங்கே வழங்கப்படவில்லை.';
 
   @override
   String get kDeliveryAddonsCoverEnterValue =>
-      'Enter the value of your items to cover them.';
+      'உங்கள் பொருட்களுக்குக் காப்பீடு பெற அவற்றின் மதிப்பை உள்ளிடவும்.';
 
   @override
   String kDeliveryAddonsCoverMax(String amount) {
-    return 'Parcel cover goes up to $amount here.';
+    return 'இங்கே பார்சல் காப்பீடு $amount வரை.';
   }
 
   @override
   String get kDeliveryAddonsRoundTripNotOffered =>
-      'Round trip isn\'t offered here.';
+      'இரு வழிப் பயணம் இங்கே வழங்கப்படவில்லை.';
 
   @override
-  String get kDeliveryAddonsStairsFreightOnly => 'Stairs are for Freight only.';
+  String get kDeliveryAddonsStairsFreightOnly =>
+      'படிக்கட்டு சேவை சரக்குக்கு மட்டும்.';
 
   @override
-  String get kDeliveryAddonsStairsNotOffered => 'Stairs aren\'t offered here.';
+  String get kDeliveryAddonsStairsNotOffered =>
+      'படிக்கட்டு சேவை இங்கே வழங்கப்படவில்லை.';
 
   @override
   String kDeliveryAddonsStairsMaxFloors(String floors) {
-    return 'At most $floors floors without a lift at each end here.';
+    return 'இங்கே ஒவ்வொரு முனையிலும் லிஃப்ட் இல்லாமல் அதிகபட்சம் $floors மாடிகள்.';
   }
 
   @override
   String kDeliveryAddonsStairsNeedHelper(String floors) {
-    return 'From $floors floors without a lift, add a helper.';
+    return 'லிஃப்ட் இல்லாமல் $floors மாடிகளிலிருந்து, ஒரு உதவியாளரைச் சேர்க்கவும்.';
   }
 
   @override
   String get kDeliveryAddonsColdFreightOnly =>
-      'The cold truck is for Freight only.';
+      'குளிர் லாரி சரக்குக்கு மட்டும்.';
 
   @override
   String get kDeliveryAddonsColdNotOffered =>
-      'The cold truck isn\'t offered here.';
+      'குளிர் லாரி இங்கே வழங்கப்படவில்லை.';
 
   @override
   String get kDeliveryAddonsColdLevelNotOffered =>
-      'That temperature isn\'t offered here.';
+      'அந்த வெப்பநிலை இங்கே வழங்கப்படவில்லை.';
 
   @override
   String get kDeliveryAddonsColdNeedsVehicle =>
-      'Choose a refrigerated vehicle for the cold truck.';
+      'குளிர் லாரிக்கு குளிரூட்டப்பட்ட வாகனத்தைத் தேர்வுசெய்யவும்.';
 
   @override
   String get kDeliveryAddonsCodCourierOnly =>
-      'Cash on delivery for the item is for Courier only.';
+      'பொருளுக்கான டெலிவரியில் பணம் கூரியருக்கு மட்டும்.';
 
   @override
   String get kDeliveryAddonsCodNotOffered =>
-      'Cash on delivery isn\'t offered here.';
+      'டெலிவரியில் பணம் இங்கே வழங்கப்படவில்லை.';
 
   @override
   String get kDeliveryAddonsCodEnterCash =>
-      'Enter the cash the courier collects for the item.';
+      'பொருளுக்காகக் கூரியர் வசூலிக்கும் ரொக்கத்தை உள்ளிடவும்.';
 
   @override
   String kDeliveryAddonsCodMax(String amount) {
-    return 'Cash on delivery goes up to $amount a parcel here.';
+    return 'இங்கே டெலிவரியில் பணம் ஒரு பார்சலுக்கு $amount வரை.';
   }
 
   @override
   String kDeliveryAddonsCoverNote(String pct, String min, String max) {
-    return '$pct% of the declared value, min $min, up to $max';
+    return 'அறிவிக்கப்பட்ட மதிப்பில் $pct%, குறைந்தது $min, அதிகபட்சம் $max';
   }
 
   @override
   String kDeliveryAddonsCodNote(String pct, String min) {
-    return 'The recipient pays the driver; it reaches your GET.wallet less $pct% (min $min)';
+    return 'பெறுநர் ஓட்டுநரிடம் செலுத்துவார்; $pct% (குறைந்தது $min) கழித்து உங்கள் GET.wallet-க்கு வரும்';
   }
 
   @override
   String kDeliveryAddonsRoundTripOff(String pct) {
-    return '$pct% off the way there';
+    return 'போகும் பயணத்தில் $pct% தள்ளுபடி';
   }
 
   @override
-  String get kDeliveryAddonsRoundTripFullFare => 'at the fare of the way there';
+  String get kDeliveryAddonsRoundTripFullFare => 'போகும் பயணக் கட்டணத்தில்';
 
   @override
   String kDeliveryAddonsRoundTripNote(String price) {
-    return 'Back to the pickup after the drop-off, $price. For example, return the empty crates or the signed papers';
+    return 'இறக்கும் இடத்துக்குப் பிறகு ஏற்றும் இடத்துக்குத் திரும்புதல், $price. உதாரணமாக, காலிப் பெட்டிகள் அல்லது கையொப்பமிட்ட ஆவணங்களைத் திருப்பி அனுப்ப';
   }
 
   @override
   String kDeliveryAddonsReturnWait(String minutes) {
-    return 'Wait at drop-off, first $minutes min free';
+    return 'இறக்கும் இடத்தில் காத்திருப்பு, முதல் $minutes நிமிடம் இலவசம்';
   }
 
   @override
   String kDeliveryAddonsReturnWaitRule(String amount, String minutes) {
-    return 'then $amount a minute, up to $minutes min';
+    return 'பிறகு நிமிடத்துக்கு $amount, $minutes நிமிடம் வரை';
   }
 
   @override
-  String get kDeliveryAddonsReturnWaitFree => 'no charge after';
+  String get kDeliveryAddonsReturnWaitFree => 'அதன் பிறகு கட்டணம் இல்லை';
 
   @override
   String kDeliveryAddonsReturnLegOff(String pct) {
-    return 'Return leg ($pct% off)';
+    return 'திரும்பும் பயணம் ($pct% தள்ளுபடி)';
   }
 
   @override
-  String get kDeliveryAddonsReturnLeg => 'Return leg';
+  String get kDeliveryAddonsReturnLeg => 'திரும்பும் பயணம்';
 
   @override
   String kDeliveryAddonsCodPays(String amount) {
-    return 'COD: recipient pays $amount';
+    return 'COD: பெறுநர் $amount செலுத்துவார்';
   }
 
   @override
   String kDeliveryAddonsCodToYou(String amount) {
-    return 'to you, less $amount';
+    return 'உங்களுக்கு, $amount கழித்து';
   }
 
   @override
-  String get kDeliveryAddonsClaimEnterAmount => 'Enter the amount to claim.';
+  String get kDeliveryAddonsClaimEnterAmount =>
+      'கோர வேண்டிய தொகையை உள்ளிடவும்.';
 
   @override
   String kDeliveryAddonsClaimUpTo(String amount) {
-    return 'Claim up to the declared value, $amount.';
+    return 'அறிவிக்கப்பட்ட மதிப்பான $amount வரை கோரலாம்.';
   }
 
   @override
-  String get kDeliveryAddonsClaimSayWhat => 'Say what happened.';
+  String get kDeliveryAddonsClaimSayWhat => 'என்ன நடந்தது என்று கூறவும்.';
 
   @override
-  String get kDeliveryAddonsClaimApproved => 'Approved';
+  String get kDeliveryAddonsClaimApproved => 'அங்கீகரிக்கப்பட்டது';
 
   @override
-  String get kDeliveryAddonsClaimRejected => 'Not approved';
+  String get kDeliveryAddonsClaimRejected => 'அங்கீகரிக்கப்படவில்லை';
 
   @override
-  String get kDeliveryAddonsClaimWaiting => 'Waiting for a decision';
+  String get kDeliveryAddonsClaimWaiting => 'முடிவுக்காகக் காத்திருக்கிறது';
 
   @override
-  String get kTripCardActionCall => 'Call';
+  String get kTripCardActionCall => 'அழை';
 
   @override
-  String get kTripCardActionChat => 'Chat';
+  String get kTripCardActionChat => 'அரட்டை';
 
   @override
-  String get kTripCardActionShare => 'Share trip';
+  String get kTripCardActionShare => 'பயணத்தைப் பகிர்';
 
   @override
   String get kTripCardActionSos => 'SOS';
 
   @override
-  String get kTripCardActionCancel => 'Cancel';
+  String get kTripCardActionCancel => 'ரத்துசெய்';
 
   @override
-  String get kTripCardActionRate => 'Rate';
+  String get kTripCardActionRate => 'மதிப்பிடு';
 
   @override
-  String get kTripCardParcel => 'Parcel';
+  String get kTripCardParcel => 'பார்சல்';
 
   @override
-  String get kTripCardParcelSmall => 'Small parcel';
+  String get kTripCardParcelSmall => 'சிறிய பார்சல்';
 
   @override
-  String get kTripCardParcelMedium => 'Medium parcel';
+  String get kTripCardParcelMedium => 'நடுத்தர பார்சல்';
 
   @override
-  String get kTripCardParcelLarge => 'Large parcel';
+  String get kTripCardParcelLarge => 'பெரிய பார்சல்';
 
   @override
   String kTripCardMinutes(String minutes) {
-    return '$minutes min';
+    return '$minutes நிமி';
   }
 
   @override
   String kTripCardKmLeft(String distance) {
-    return '$distance left';
+    return 'இன்னும் $distance';
   }
 
   @override
-  String get kTripCardYourDriver => 'Your driver';
+  String get kTripCardYourDriver => 'உங்கள் ஓட்டுநர்';
 
   @override
-  String get kTripCardPassenger => 'Passenger';
+  String get kTripCardPassenger => 'பயணி';
 
   @override
   String kTripCardRoute(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup முதல் $drop வரை';
   }
 
   @override
-  String get kTripCardOnTheWay => 'On the way';
+  String get kTripCardOnTheWay => 'வழியில்';
 
   @override
   String kTripCardDrvPickUp(String rider) {
-    return 'Pick up $rider';
+    return '$rider-ஐ ஏற்றவும்';
   }
 
   @override
   String kTripCardDrvPickUpIn(String rider, String minutes) {
-    return 'Pick up $rider in $minutes min';
+    return '$minutes நிமிடத்தில் $rider-ஐ ஏற்றவும்';
   }
 
   @override
-  String get kTripCardDrvCollectParcel => 'Collect the parcel';
+  String get kTripCardDrvCollectParcel => 'பார்சலை எடுக்கவும்';
 
   @override
   String kTripCardDrvCollectParcelIn(String minutes) {
-    return 'Collect the parcel in $minutes min';
+    return '$minutes நிமிடத்தில் பார்சலை எடுக்கவும்';
   }
 
   @override
-  String get kTripCardDrvGoToLoading => 'Go to the loading point';
+  String get kTripCardDrvGoToLoading => 'ஏற்றும் இடத்துக்குச் செல்லவும்';
 
   @override
   String kTripCardDrvLoadingIn(String minutes) {
-    return 'Loading point in $minutes min';
+    return '$minutes நிமிடத்தில் ஏற்றும் இடம்';
   }
 
   @override
-  String get kTripCardWaiting => 'Waiting';
+  String get kTripCardWaiting => 'காத்திருக்கிறது';
 
   @override
   String kTripCardDrvWaitingFor(String rider) {
-    return 'Waiting for $rider';
+    return '$rider-க்காகக் காத்திருக்கிறது';
   }
 
   @override
   String kTripCardDrvCollectFrom(String rider) {
-    return 'Collect the parcel from $rider';
+    return '$rider-இடமிருந்து பார்சலை எடுக்கவும்';
   }
 
   @override
-  String get kTripCardDrvLoadingCargo => 'Loading the cargo';
+  String get kTripCardDrvLoadingCargo => 'சரக்கை ஏற்றுகிறது';
 
   @override
   String kTripCardDrvAt(String place) {
-    return 'At $place';
+    return '$place-இல்';
   }
 
   @override
-  String get kTripCardOnTrip => 'On trip';
+  String get kTripCardOnTrip => 'பயணத்தில்';
 
   @override
-  String get kTripCardDrvToDropOff => 'On the way to the drop-off';
+  String get kTripCardDrvToDropOff => 'இறக்கும் இடத்துக்குச் செல்கிறது';
 
   @override
-  String get kTripCardDrvToDeliver => 'On the way to deliver';
+  String get kTripCardDrvToDeliver => 'டெலிவரி செய்யச் செல்கிறது';
 
   @override
   String kTripCardDrvDropOffAt(String time) {
-    return 'Drop-off at $time';
+    return '$time-க்கு இறக்குதல்';
   }
 
   @override
   String kTripCardDrvDeliveryAt(String time) {
-    return 'Delivery at $time';
+    return '$time-க்கு டெலிவரி';
   }
 
   @override
-  String get kTripCardDone => 'Done';
+  String get kTripCardDone => 'முடிந்தது';
 
   @override
-  String get kTripCardDrvTripComplete => 'Trip complete';
+  String get kTripCardDrvTripComplete => 'பயணம் முடிந்தது';
 
   @override
-  String get kTripCardParcelDelivered => 'Parcel delivered';
+  String get kTripCardParcelDelivered => 'பார்சல் டெலிவரி செய்யப்பட்டது';
 
   @override
-  String get kTripCardCargoDelivered => 'Cargo delivered';
+  String get kTripCardCargoDelivered => 'சரக்கு டெலிவரி செய்யப்பட்டது';
 
   @override
-  String get kTripCardFinding => 'Finding';
+  String get kTripCardFinding => 'தேடுகிறது';
 
   @override
-  String get kTripCardLookingDriver => 'Looking for a driver';
+  String get kTripCardLookingDriver => 'ஓட்டுநரைத் தேடுகிறது';
 
   @override
-  String get kTripCardLookingCourier => 'Looking for a courier';
+  String get kTripCardLookingCourier => 'கூரியரைத் தேடுகிறது';
 
   @override
-  String get kTripCardLookingVan => 'Looking for a van or lorry';
+  String get kTripCardLookingVan => 'வேன் அல்லது லாரியைத் தேடுகிறது';
 
   @override
-  String get kTripCardFreight => 'Freight';
+  String get kTripCardFreight => 'சரக்கு';
 
   @override
-  String get kTripCardRide => 'Ride';
+  String get kTripCardRide => 'பயணம்';
 
   @override
-  String get kTripCardOffersHere => 'Offers will show here';
+  String get kTripCardOffersHere => 'சலுகைகள் இங்கே காட்டப்படும்';
 
   @override
   String kTripCardDriverOnTheWay(String driver) {
-    return '$driver is on the way';
+    return '$driver வந்துகொண்டிருக்கிறார்';
   }
 
   @override
   String kTripCardDriverMinAway(String driver, String minutes) {
-    return '$driver is $minutes min away';
+    return '$driver இன்னும் $minutes நிமிடத்தில்';
   }
 
   @override
   String kTripCardDriverComingParcel(String driver) {
-    return '$driver is coming for the parcel';
+    return '$driver பார்சலுக்காக வருகிறார்';
   }
 
   @override
   String kTripCardDriverPicksUpIn(String driver, String minutes) {
-    return '$driver picks up in $minutes min';
+    return '$driver $minutes நிமிடத்தில் ஏற்றுவார்';
   }
 
   @override
   String kTripCardDriverComingLoad(String driver) {
-    return '$driver is coming to load';
+    return '$driver ஏற்ற வருகிறார்';
   }
 
   @override
   String kTripCardDriverLoadsIn(String driver, String minutes) {
-    return '$driver loads in $minutes min';
+    return '$driver $minutes நிமிடத்தில் ஏற்றுவார்';
   }
 
   @override
-  String get kTripCardArrived => 'Arrived';
+  String get kTripCardArrived => 'வந்துவிட்டார்';
 
   @override
-  String get kTripCardHere => 'Here';
+  String get kTripCardHere => 'வந்தது';
 
   @override
   String kTripCardDriverArrived(String driver) {
-    return '$driver has arrived';
+    return '$driver வந்துவிட்டார்';
   }
 
   @override
-  String get kTripCardArrivedEmphasis => 'arrived';
+  String get kTripCardArrivedEmphasis => 'வந்துவிட்டார்';
 
   @override
   String kTripCardMeetAt(String place) {
-    return 'Meet at $place';
+    return '$place-இல் சந்திக்கவும்';
   }
 
   @override
   String kTripCardDriverAtPickup(String driver) {
-    return '$driver is at the pickup';
+    return '$driver ஏற்றும் இடத்தில் இருக்கிறார்';
   }
 
   @override
-  String get kTripCardAtPickupEmphasis => 'at the pickup';
+  String get kTripCardAtPickupEmphasis => 'ஏற்றும் இடத்தில்';
 
   @override
-  String get kTripCardHandOver => 'Hand over the parcel';
+  String get kTripCardHandOver => 'பார்சலை ஒப்படைக்கவும்';
 
   @override
-  String get kTripCardLoading => 'Loading';
+  String get kTripCardLoading => 'ஏற்றுகிறது';
 
   @override
-  String get kTripCardLoad => 'Load';
+  String get kTripCardLoad => 'ஏற்று';
 
   @override
-  String get kTripCardLoadingYourCargo => 'Loading your cargo';
+  String get kTripCardLoadingYourCargo => 'உங்கள் சரக்கை ஏற்றுகிறது';
 
   @override
   String kTripCardDriverAtLoading(String driver) {
-    return '$driver is at the loading point';
+    return '$driver ஏற்றும் இடத்தில் இருக்கிறார்';
   }
 
   @override
-  String get kTripCardYouOnYourWay => 'You are on your way';
+  String get kTripCardYouOnYourWay => 'நீங்கள் பயணத்தில் இருக்கிறீர்கள்';
 
   @override
   String kTripCardYouArriveAt(String time) {
-    return 'You will arrive at $time';
+    return 'நீங்கள் $time-க்கு வந்து சேர்வீர்கள்';
   }
 
   @override
-  String get kTripCardShareTrip => 'Share your trip';
+  String get kTripCardShareTrip => 'உங்கள் பயணத்தைப் பகிரவும்';
 
   @override
-  String get kTripCardFamilyFollow => 'Family can follow you live';
+  String get kTripCardFamilyFollow => 'Family உங்களை நேரலையில் பின்தொடரலாம்';
 
   @override
-  String get kTripCardOnWay => 'On way';
+  String get kTripCardOnWay => 'வழியில்';
 
   @override
-  String get kTripCardParcelOnTheWay => 'Parcel on the way';
+  String get kTripCardParcelOnTheWay => 'பார்சல் வழியில் உள்ளது';
 
   @override
   String kTripCardDeliversAt(String time) {
-    return 'Delivers at $time';
+    return '$time-க்கு டெலிவரி';
   }
 
   @override
-  String get kTripCardParcelPickedUp => 'Parcel picked up';
+  String get kTripCardParcelPickedUp => 'பார்சல் எடுக்கப்பட்டது';
 
   @override
   String kTripCardParcelPickedUpAt(String time) {
-    return 'Parcel picked up at $time';
+    return 'பார்சல் $time-க்கு எடுக்கப்பட்டது';
   }
 
   @override
-  String get kTripCardCargoOnTheWay => 'Cargo on the way';
+  String get kTripCardCargoOnTheWay => 'சரக்கு வழியில் உள்ளது';
 
   @override
   String kTripCardArrivesAt(String time) {
-    return 'Arrives at $time';
+    return '$time-க்கு வந்து சேரும்';
   }
 
   @override
-  String get kTripCardYouArrived => 'You have arrived';
+  String get kTripCardYouArrived => 'நீங்கள் வந்து சேர்ந்துவிட்டீர்கள்';
 
   @override
-  String get kTripCardHowWasRide => 'How was your ride?';
+  String get kTripCardHowWasRide => 'உங்கள் பயணம் எப்படி இருந்தது?';
 
   @override
   String kTripCardTapToRate(String driver) {
-    return 'Tap to rate $driver';
+    return '$driver-ஐ மதிப்பிடத் தட்டவும்';
   }
 
   @override
-  String get kTripCardDelivered => 'Delivered';
+  String get kTripCardDelivered => 'டெலிவரி செய்யப்பட்டது';
 
   @override
   String kTripCardReceivedBy(String name) {
-    return 'Received by $name';
+    return '$name பெற்றுக்கொண்டார்';
   }
 
   @override
-  String get kTripCardHowWasDelivery => 'How was the delivery?';
+  String get kTripCardHowWasDelivery => 'டெலிவரி எப்படி இருந்தது?';
 
   @override
-  String get kTripCardHowWasMove => 'How was the move?';
+  String get kTripCardHowWasMove => 'இடமாற்றம் எப்படி இருந்தது?';
 
   @override
   String kLiveEtaArrivingNarrow(String minutes, String distance) {
-    return 'Arriving in $minutes min · $distance';
+    return '$minutes நிமிடத்தில் வரும் · $distance';
   }
 
   @override
   String kLiveEtaTripNarrow(String minutes, String distance) {
-    return '$minutes min · $distance';
+    return '$minutes நிமி · $distance';
   }
 
   @override
   String kLiveEtaArriving(String minutes, String time, String distance) {
-    return 'Arriving in $minutes min · $time · $distance';
+    return '$minutes நிமிடத்தில் வரும் · $time · $distance';
   }
 
   @override
   String kLiveEtaTrip(String time, String minutes, String distance) {
-    return 'Arrive at $time · $minutes min · $distance';
+    return '$time-க்கு வந்து சேரும் · $minutes நிமி · $distance';
   }
 
   @override
-  String get kSigninChecksRoleStandAdmin => 'stand admin';
+  String get kSigninChecksRoleStandAdmin => 'நிறுத்த நிர்வாகி';
 
   @override
-  String get kSigninChecksRoleFleetOwner => 'fleet owner';
+  String get kSigninChecksRoleFleetOwner => 'வாகனக் குழு உரிமையாளர்';
 
   @override
-  String get kSigninChecksRoleStandStaff => 'stand staff';
+  String get kSigninChecksRoleStandStaff => 'நிறுத்த ஊழியர்';
 
   @override
-  String get kSigninChecksRoleDispatch => 'dispatch';
+  String get kSigninChecksRoleDispatch => 'அனுப்புநர்';
 
   @override
   String get kSigninChecksLineId => 'ID';
 
   @override
-  String get kSigninChecksLinePhoto => 'Photo';
+  String get kSigninChecksLinePhoto => 'புகைப்படம்';
 
   @override
-  String get kSigninChecksStateApproved => 'Approved';
+  String get kSigninChecksStateApproved => 'அங்கீகரிக்கப்பட்டது';
 
   @override
-  String get kSigninChecksStateWaiting => 'Waiting for review';
+  String get kSigninChecksStateWaiting => 'மதிப்பாய்வுக்குக் காத்திருக்கிறது';
 
   @override
-  String get kSigninChecksStateNotSent => 'Not sent';
+  String get kSigninChecksStateNotSent => 'அனுப்பப்படவில்லை';
 
   @override
-  String get kSigninChecksStateReceived => 'Received';
+  String get kSigninChecksStateReceived => 'பெறப்பட்டது';
 
   @override
-  String get kSigninChecksStateNotAccepted => 'Not accepted';
+  String get kSigninChecksStateNotAccepted => 'ஏற்கப்படவில்லை';
 
   @override
-  String get kSigninChecksRejectBlurry => 'Photo blurry';
+  String get kSigninChecksRejectBlurry => 'புகைப்படம் மங்கலாக உள்ளது';
 
   @override
-  String get kSigninChecksRejectFaceUnclear => 'Face not clear';
+  String get kSigninChecksRejectFaceUnclear => 'முகம் தெளிவாக இல்லை';
 
   @override
-  String get kSigninChecksRejectNameMismatch => 'Name doesn\'t match';
+  String get kSigninChecksRejectNameMismatch => 'பெயர் பொருந்தவில்லை';
 
   @override
-  String get kSigninChecksRejectExpired => 'Expired';
+  String get kSigninChecksRejectExpired => 'காலாவதியானது';
 
   @override
-  String get kSigninChecksRejectWrongDocument => 'Wrong document';
+  String get kSigninChecksRejectWrongDocument => 'தவறான ஆவணம்';
 
   @override
-  String get kSigninChecksRejectOther => 'Other';
+  String get kSigninChecksRejectOther => 'மற்றவை';
 
   @override
-  String get kSigninChecksRejectDuplicateId => 'ID on another account';
+  String get kSigninChecksRejectDuplicateId => 'வேறு கணக்கில் உள்ள ID';
 
   @override
-  String get kSigninChecksRejectDuplicateFace => 'Face on another account';
+  String get kSigninChecksRejectDuplicateFace => 'வேறு கணக்கில் உள்ள முகம்';
 
   @override
-  String get kObdPidRpm => 'Engine RPM';
+  String get kObdPidRpm => 'எஞ்சின் RPM';
 
   @override
-  String get kObdPidSpeed => 'Vehicle speed';
+  String get kObdPidSpeed => 'வாகன வேகம்';
 
   @override
-  String get kObdPidCoolantTemp => 'Coolant temp';
+  String get kObdPidCoolantTemp => 'குளிரூட்டி வெப்பநிலை';
 
   @override
-  String get kObdPidEngineLoad => 'Engine load';
+  String get kObdPidEngineLoad => 'எஞ்சின் சுமை';
 
   @override
-  String get kObdPidThrottle => 'Throttle';
+  String get kObdPidThrottle => 'த்ராட்டில்';
 
   @override
-  String get kObdPidFuelLevel => 'Fuel level';
+  String get kObdPidFuelLevel => 'எரிபொருள் அளவு';
 
   @override
-  String get kObdPidModuleVoltage => 'Battery / ECU voltage';
+  String get kObdPidModuleVoltage => 'பேட்டரி / ECU மின்னழுத்தம்';
 
   @override
-  String get kObdPidIntakeTemp => 'Intake air temp';
+  String get kObdPidIntakeTemp => 'உள்ளிழுக்கும் காற்று வெப்பநிலை';
 
   @override
-  String get kObdPidOdometer => 'Odometer';
+  String get kObdPidOdometer => 'ஓடோமீட்டர்';
 
   @override
   String get kObdVehicleSilent =>
-      'The reader is connected, but the vehicle isn\'t answering standard OBD-II. Most electric cars don\'t: they keep battery, range and odometer in their own maker-specific data. On a car with an engine, switch the ignition on (or the car to Ready) and it will start answering.';
+      'ரீடர் இணைக்கப்பட்டுள்ளது, ஆனால் வாகனம் நிலையான OBD-II-க்குப் பதிலளிக்கவில்லை. பெரும்பாலான மின்சாரக் கார்கள் பதிலளிப்பதில்லை: அவை பேட்டரி, தூரம் மற்றும் ஓடோமீட்டரைத் தயாரிப்பாளரின் சொந்தத் தரவில் வைத்திருக்கும். எஞ்சின் உள்ள காரில், இக்னிஷனை இயக்கினால் (அல்லது காரை Ready-க்கு மாற்றினால்) அது பதிலளிக்கத் தொடங்கும்.';
 
   @override
-  String get kEvProfileSignalSoc => 'Battery';
+  String get kEvProfileSignalSoc => 'பேட்டரி';
 
   @override
-  String get kEvProfileSignalRange => 'Range';
+  String get kEvProfileSignalRange => 'தூர வரம்பு';
 
   @override
-  String get kEvProfileSignalOdometer => 'Odometer';
+  String get kEvProfileSignalOdometer => 'ஓடோமீட்டர்';
 
   @override
-  String get kEvProfileSignalSoh => 'Battery health';
+  String get kEvProfileSignalSoh => 'பேட்டரி ஆரோக்கியம்';
 
   @override
-  String get kEvProfileSignalAuxVoltage => '12 V battery';
+  String get kEvProfileSignalAuxVoltage => '12 V பேட்டரி';
 
   @override
-  String get kEvProfileSignalCharging => 'Charging';
+  String get kEvProfileSignalCharging => 'சார்ஜ் ஆகிறது';
 
   @override
-  String get kEvProfileSignalSpeed => 'Speed';
+  String get kEvProfileSignalSpeed => 'வேகம்';
 
   @override
-  String get kEvProfileSignalBatteryTemp => 'Battery temperature';
+  String get kEvProfileSignalBatteryTemp => 'பேட்டரி வெப்பநிலை';
 
   @override
-  String get kEvProfileSignalHvVoltage => 'High-voltage battery';
+  String get kEvProfileSignalHvVoltage => 'உயர் மின்னழுத்த பேட்டரி';
 
   @override
-  String get kEvProfileSignalHvCurrent => 'Battery current';
+  String get kEvProfileSignalHvCurrent => 'பேட்டரி மின்னோட்டம்';
 
   @override
-  String get kEvProfileYes => 'Yes';
+  String get kEvProfileYes => 'ஆம்';
 
   @override
-  String get kEvProfileNo => 'No';
+  String get kEvProfileNo => 'இல்லை';
 
   @override
   String get kVehicleInfoIdVin => 'VIN';
 
   @override
-  String get kVehicleInfoIdCalibrationId => 'Calibration ID';
+  String get kVehicleInfoIdCalibrationId => 'அளவுத்திருத்த ID';
 
   @override
-  String get kVehicleInfoIdCvn => 'Calibration verification number';
+  String get kVehicleInfoIdCvn => 'அளவுத்திருத்தச் சரிபார்ப்பு எண்';
 
   @override
-  String get kVehicleInfoIdEcuName => 'ECU name';
+  String get kVehicleInfoIdEcuName => 'ECU பெயர்';
 
   @override
   String get kVehicleInfoCountryChina => 'China';
@@ -27155,410 +27251,416 @@ class AppLocalizationsTa extends AppLocalizations {
   String get kVehicleInfoCountryUnitedStates => 'United States';
 
   @override
-  String get kVehicleInfoDtcStored => 'Stored codes';
+  String get kVehicleInfoDtcStored => 'சேமிக்கப்பட்ட குறியீடுகள்';
 
   @override
   String get kVehicleInfoDtcStoredHint =>
-      'Confirmed faults — these are what turn the check-engine light on.';
+      'உறுதிசெய்யப்பட்ட கோளாறுகள் — இவையே check-engine விளக்கை எரிய வைக்கின்றன.';
 
   @override
-  String get kVehicleInfoDtcPending => 'Pending codes';
+  String get kVehicleInfoDtcPending => 'நிலுவைக் குறியீடுகள்';
 
   @override
   String get kVehicleInfoDtcPendingHint =>
-      'Seen once and not yet confirmed. They clear themselves if the fault does not repeat.';
+      'ஒருமுறை காணப்பட்டது, இன்னும் உறுதிசெய்யப்படவில்லை. கோளாறு மீண்டும் வராவிட்டால் தானாக அழியும்.';
 
   @override
-  String get kVehicleInfoDtcPermanent => 'Permanent codes';
+  String get kVehicleInfoDtcPermanent => 'நிரந்தரக் குறியீடுகள்';
 
   @override
   String get kVehicleInfoDtcPermanentHint =>
-      'Cannot be cleared by a scan tool — the vehicle erases them itself once the repair is verified.';
+      'ஸ்கேன் கருவியால் அழிக்க முடியாது — பழுதுபார்ப்பு உறுதிசெய்யப்பட்டதும் வாகனமே அவற்றை அழிக்கும்.';
 
   @override
-  String get kVehicleInfoSystemPowertrain => 'Powertrain';
+  String get kVehicleInfoSystemPowertrain => 'பவர்டிரெய்ன்';
 
   @override
-  String get kVehicleInfoSystemChassis => 'Chassis';
+  String get kVehicleInfoSystemChassis => 'சேஸிஸ்';
 
   @override
-  String get kVehicleInfoSystemBody => 'Body';
+  String get kVehicleInfoSystemBody => 'உடல்பகுதி';
 
   @override
-  String get kVehicleInfoSystemNetwork => 'Network';
+  String get kVehicleInfoSystemNetwork => 'நெட்வொர்க்';
 
   @override
-  String get kVehicleInfoSystemUnknown => 'Unknown system';
+  String get kVehicleInfoSystemUnknown => 'தெரியாத அமைப்பு';
 
   @override
   String get kVehicleInfoAreaFuelAirAux =>
-      'Fuel and air metering, auxiliary emission controls';
+      'எரிபொருள் மற்றும் காற்று அளவீடு, துணை உமிழ்வுக் கட்டுப்பாடுகள்';
 
   @override
-  String get kVehicleInfoAreaFuelAir => 'Fuel and air metering';
+  String get kVehicleInfoAreaFuelAir => 'எரிபொருள் மற்றும் காற்று அளவீடு';
 
   @override
   String get kVehicleInfoAreaFuelAirInjector =>
-      'Fuel and air metering — injector circuit';
+      'எரிபொருள் மற்றும் காற்று அளவீடு — இன்ஜெக்டர் சுற்று';
 
   @override
-  String get kVehicleInfoAreaIgnition => 'Ignition system or misfire';
+  String get kVehicleInfoAreaIgnition => 'இக்னிஷன் அமைப்பு அல்லது மிஸ்ஃபயர்';
 
   @override
-  String get kVehicleInfoAreaAuxEmission => 'Auxiliary emission controls';
+  String get kVehicleInfoAreaAuxEmission => 'துணை உமிழ்வுக் கட்டுப்பாடுகள்';
 
   @override
   String get kVehicleInfoAreaSpeedIdle =>
-      'Vehicle speed, idle control, auxiliary inputs';
+      'வாகன வேகம், ஐடில் கட்டுப்பாடு, துணை உள்ளீடுகள்';
 
   @override
-  String get kVehicleInfoAreaComputerOutput => 'Computer output circuit';
+  String get kVehicleInfoAreaComputerOutput => 'கணினி வெளியீட்டுச் சுற்று';
 
   @override
-  String get kVehicleInfoAreaTransmission => 'Transmission';
+  String get kVehicleInfoAreaTransmission => 'டிரான்ஸ்மிஷன்';
 
   @override
   String get kVehicleInfoAreaTransmissionModule =>
-      'Transmission / control module';
+      'டிரான்ஸ்மிஷன் / கட்டுப்பாட்டுத் தொகுதி';
 
   @override
-  String get kVehicleInfoScopeGeneric => 'generic (SAE)';
+  String get kVehicleInfoScopeGeneric => 'பொதுவானது (SAE)';
 
   @override
-  String get kVehicleInfoScopeMaker => 'manufacturer-specific';
+  String get kVehicleInfoScopeMaker => 'தயாரிப்பாளர் சார்ந்தது';
 
   @override
-  String get kVehicleInfoMonitorMisfire => 'Misfire';
+  String get kVehicleInfoMonitorMisfire => 'மிஸ்ஃபயர்';
 
   @override
-  String get kVehicleInfoMonitorFuelSystem => 'Fuel system';
+  String get kVehicleInfoMonitorFuelSystem => 'எரிபொருள் அமைப்பு';
 
   @override
-  String get kVehicleInfoMonitorComponents => 'Components';
+  String get kVehicleInfoMonitorComponents => 'பாகங்கள்';
 
   @override
-  String get kVehicleInfoMonitorCatalyst => 'Catalyst';
+  String get kVehicleInfoMonitorCatalyst => 'கேட்டலிஸ்ட்';
 
   @override
-  String get kVehicleInfoMonitorHeatedCatalyst => 'Heated catalyst';
+  String get kVehicleInfoMonitorHeatedCatalyst => 'சூடாக்கப்பட்ட கேட்டலிஸ்ட்';
 
   @override
-  String get kVehicleInfoMonitorEvap => 'Evaporative system';
+  String get kVehicleInfoMonitorEvap => 'ஆவியாதல் அமைப்பு';
 
   @override
-  String get kVehicleInfoMonitorSecondaryAir => 'Secondary air system';
+  String get kVehicleInfoMonitorSecondaryAir => 'இரண்டாம் நிலை காற்று அமைப்பு';
 
   @override
-  String get kVehicleInfoMonitorAcRefrigerant => 'A/C refrigerant';
+  String get kVehicleInfoMonitorAcRefrigerant => 'A/C குளிர்பதனம்';
 
   @override
-  String get kVehicleInfoMonitorOxygenSensor => 'Oxygen sensor';
+  String get kVehicleInfoMonitorOxygenSensor => 'ஆக்ஸிஜன் சென்சார்';
 
   @override
-  String get kVehicleInfoMonitorOxygenSensorHeater => 'Oxygen sensor heater';
+  String get kVehicleInfoMonitorOxygenSensorHeater =>
+      'ஆக்ஸிஜன் சென்சார் ஹீட்டர்';
 
   @override
-  String get kVehicleInfoMonitorEgr => 'EGR system';
+  String get kVehicleInfoMonitorEgr => 'EGR அமைப்பு';
 
   @override
-  String get kVehicleInfoMonitorNmhcCatalyst => 'NMHC catalyst';
+  String get kVehicleInfoMonitorNmhcCatalyst => 'NMHC கேட்டலிஸ்ட்';
 
   @override
-  String get kVehicleInfoMonitorNoxAftertreatment => 'NOx / SCR aftertreatment';
+  String get kVehicleInfoMonitorNoxAftertreatment => 'NOx / SCR பின்செயலாக்கம்';
 
   @override
-  String get kVehicleInfoMonitorBoostPressure => 'Boost pressure';
+  String get kVehicleInfoMonitorBoostPressure => 'பூஸ்ட் அழுத்தம்';
 
   @override
-  String get kVehicleInfoMonitorExhaustGasSensor => 'Exhaust gas sensor';
+  String get kVehicleInfoMonitorExhaustGasSensor => 'வெளியேற்ற வாயு சென்சார்';
 
   @override
-  String get kVehicleInfoMonitorPmFilter => 'Particulate filter';
+  String get kVehicleInfoMonitorPmFilter => 'துகள் வடிகட்டி';
 
   @override
-  String get kVehicleInfoMonitorEgrVvt => 'EGR and VVT';
+  String get kVehicleInfoMonitorEgrVvt => 'EGR மற்றும் VVT';
 
   @override
-  String get kVehicleInfoProbeFirmware => 'Adapter firmware';
+  String get kVehicleInfoProbeFirmware => 'அடாப்டர் ஃபர்ம்வேர்';
 
   @override
-  String get kVehicleInfoProbeDeviceDescription => 'Device description';
+  String get kVehicleInfoProbeDeviceDescription => 'சாதன விவரம்';
 
   @override
-  String get kVehicleInfoProbeBatteryVoltage => 'Battery voltage (adapter)';
+  String get kVehicleInfoProbeBatteryVoltage =>
+      'பேட்டரி மின்னழுத்தம் (அடாப்டர்)';
 
   @override
-  String get kVehicleInfoProbeProtocol => 'Protocol';
+  String get kVehicleInfoProbeProtocol => 'நெறிமுறை';
 
   @override
-  String get kVehicleInfoWriteClearDtcLabel => 'Clear trouble codes';
+  String get kVehicleInfoWriteClearDtcLabel => 'கோளாறுக் குறியீடுகளை அழி';
 
   @override
   String get kVehicleInfoWriteClearDtcDescription =>
-      'Mode 04 — erases stored and pending fault codes, switches the check-engine light off and resets the readiness monitors.';
+      'Mode 04 — சேமிக்கப்பட்ட மற்றும் நிலுவைக் கோளாறுக் குறியீடுகளை அழிக்கும், check-engine விளக்கை அணைக்கும், தயார்நிலைக் கண்காணிப்புகளை மீட்டமைக்கும்.';
 
   @override
   String get kVehicleInfoWriteClearDtcWarningTitle =>
-      'Clear diagnostic trouble codes?';
+      'கண்டறிதல் கோளாறுக் குறியீடுகளை அழிக்கவா?';
 
   @override
   String get kVehicleInfoWriteClearDtcWarningBody =>
-      'This writes to your vehicle\'s ECU. It erases stored and pending fault codes, turns off the check-engine light and resets every readiness monitor to \"not ready\".\n\nThe underlying fault is not repaired — if it is still present the code comes back. Clearing also wipes the emissions readiness data, so the vehicle may fail an inspection until it has completed a full drive cycle.\n\nOnly do this with the engine off and the vehicle stationary.';
+      'இது உங்கள் வாகனத்தின் ECU-வில் எழுதும். சேமிக்கப்பட்ட மற்றும் நிலுவைக் கோளாறுக் குறியீடுகளை அழிக்கும், check-engine விளக்கை அணைக்கும், ஒவ்வொரு தயார்நிலைக் கண்காணிப்பையும் \"தயாராக இல்லை\" என மீட்டமைக்கும்.\n\nஅடிப்படைக் கோளாறு சரிசெய்யப்படாது — அது இன்னும் இருந்தால் குறியீடு மீண்டும் வரும். அழிப்பது உமிழ்வுத் தயார்நிலைத் தரவையும் நீக்கும், எனவே முழு ஓட்டுதல் சுழற்சியை முடிக்கும் வரை வாகனம் ஆய்வில் தோல்வியடையலாம்.\n\nஎஞ்சின் அணைக்கப்பட்டு வாகனம் நிற்கும்போது மட்டுமே இதைச் செய்யவும்.';
 
   @override
-  String get kVehicleInfoWriteClearDtcConfirmLabel => 'Clear codes';
+  String get kVehicleInfoWriteClearDtcConfirmLabel => 'குறியீடுகளை அழி';
 
   @override
-  String get kVehicleInfoWriteSetProtocolLabel => 'Set CAN protocol';
+  String get kVehicleInfoWriteSetProtocolLabel => 'CAN நெறிமுறையை அமை';
 
   @override
   String get kVehicleInfoWriteSetProtocolDescription =>
-      'Pins the adapter to a specific OBD-II protocol instead of auto-detecting it. Useful when a vehicle negotiates the wrong one.';
+      'அடாப்டரைத் தானாகக் கண்டறிவதற்குப் பதிலாக ஒரு குறிப்பிட்ட OBD-II நெறிமுறையில் நிலைநிறுத்தும். வாகனம் தவறான நெறிமுறையைத் தேர்ந்தெடுக்கும்போது பயனுள்ளது.';
 
   @override
   String get kVehicleInfoWriteSetProtocolWarningTitle =>
-      'Change the adapter protocol?';
+      'அடாப்டர் நெறிமுறையை மாற்றவா?';
 
   @override
   String get kVehicleInfoWriteSetProtocolWarningBody =>
-      'This reconfigures the reader, not the vehicle. The live link drops while it re-negotiates, and picking a protocol your vehicle does not speak means no data at all until you set it back to automatic.';
+      'இது ரீடரை மறுகட்டமைக்கும், வாகனத்தை அல்ல. மீண்டும் இணையும்போது நேரடி இணைப்பு துண்டிக்கப்படும், உங்கள் வாகனம் பயன்படுத்தாத நெறிமுறையைத் தேர்ந்தெடுத்தால், தானியங்கிக்கு மீண்டும் அமைக்கும் வரை எந்தத் தரவும் கிடைக்காது.';
 
   @override
-  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'Set protocol';
+  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'நெறிமுறையை அமை';
 
   @override
-  String get kVehicleInfoWriteResetAdapterLabel => 'Reset reader';
+  String get kVehicleInfoWriteResetAdapterLabel => 'ரீடரை மீட்டமை';
 
   @override
   String get kVehicleInfoWriteResetAdapterDescription =>
-      'Sends ATZ — a full adapter reset, as if it had been unplugged and plugged back in. Does not touch the vehicle.';
+      'ATZ அனுப்பும் — அடாப்டரைக் கழற்றி மீண்டும் செருகியது போல முழு மீட்டமைப்பு. வாகனத்தைத் தொடாது.';
 
   @override
-  String get kVehicleInfoWriteResetAdapterWarningTitle => 'Reset the reader?';
+  String get kVehicleInfoWriteResetAdapterWarningTitle => 'ரீடரை மீட்டமைக்கவா?';
 
   @override
   String get kVehicleInfoWriteResetAdapterWarningBody =>
-      'The adapter restarts and the link drops. Nothing is written to the vehicle. The app reconnects afterwards, which takes a few seconds.';
+      'அடாப்டர் மறுதொடக்கம் ஆகும், இணைப்பு துண்டிக்கப்படும். வாகனத்தில் எதுவும் எழுதப்படாது. பிறகு செயலி மீண்டும் இணையும், அதற்குச் சில விநாடிகள் ஆகும்.';
 
   @override
-  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'Reset reader';
+  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'ரீடரை மீட்டமை';
 
   @override
-  String get kVehicleInfoWriteRawCommandLabel => 'Send raw command';
+  String get kVehicleInfoWriteRawCommandLabel => 'மூலக் கட்டளையை அனுப்பு';
 
   @override
   String get kVehicleInfoWriteRawCommandDescription =>
-      'Sends a command through the reader: AT commands go to the reader itself, OBD-II service commands on to the car\'s ECUs. For diagnosing an uncooperative reader, or for vehicle-specific commands you already know.';
+      'ரீடர் வழியாகக் கட்டளையை அனுப்பும்: AT கட்டளைகள் ரீடருக்கே செல்லும், OBD-II சேவைக் கட்டளைகள் காரின் ECU-களுக்குச் செல்லும். ஒத்துழைக்காத ரீடரைக் கண்டறிய, அல்லது உங்களுக்கு ஏற்கெனவே தெரிந்த வாகனம் சார்ந்த கட்டளைகளுக்கு.';
 
   @override
-  String get kVehicleInfoWriteRawCommandWarningTitle => 'Send a raw command?';
+  String get kVehicleInfoWriteRawCommandWarningTitle =>
+      'மூலக் கட்டளையை அனுப்பவா?';
 
   @override
   String get kVehicleInfoWriteRawCommandWarningBody =>
-      'Raw commands are passed to the adapter, and OBD-II service commands are passed on to your vehicle\'s ECUs, unchecked.\n\nA mistyped command is usually harmless — the adapter answers \"?\" — but the writing services (04, 08, 2F, 31, 3E and the manufacturer-specific ranges) can change how the vehicle runs, clear data you cannot restore, or leave a module in a diagnostic state until it is power-cycled.\n\nOnly send commands you understand, with the vehicle stationary.';
+      'மூலக் கட்டளைகள் அடாப்டருக்கு அனுப்பப்படும், OBD-II சேவைக் கட்டளைகள் சரிபார்க்கப்படாமல் உங்கள் வாகனத்தின் ECU-களுக்கு அனுப்பப்படும்.\n\nதவறாகத் தட்டச்சு செய்த கட்டளை பொதுவாகத் தீங்கற்றது — அடாப்டர் \"?\" எனப் பதிலளிக்கும் — ஆனால் எழுதும் சேவைகள் (04, 08, 2F, 31, 3E மற்றும் தயாரிப்பாளர் சார்ந்த வரம்புகள்) வாகனம் இயங்கும் விதத்தை மாற்றலாம், மீட்க முடியாத தரவை அழிக்கலாம், அல்லது மின்சாரம் அணைத்து இயக்கப்படும் வரை ஒரு தொகுதியைக் கண்டறிதல் நிலையில் விடலாம்.\n\nவாகனம் நிற்கும்போது, உங்களுக்குப் புரிந்த கட்டளைகளை மட்டுமே அனுப்பவும்.';
 
   @override
-  String get kVehicleInfoWriteRawCommandConfirmLabel => 'Send command';
+  String get kVehicleInfoWriteRawCommandConfirmLabel => 'கட்டளையை அனுப்பு';
 
   @override
-  String get kVehicleInfoWriteNeedReader => 'Connect the OBD-II reader first.';
+  String get kVehicleInfoWriteNeedReader => 'முதலில் OBD-II ரீடரை இணைக்கவும்.';
 
   @override
   String get kVehicleInfoWriteDemo =>
-      'Demo Mode is virtual data — nothing can be written to a vehicle.';
+      'டெமோ பயன்முறை மெய்நிகர் தரவு — வாகனத்தில் எதுவும் எழுத முடியாது.';
 
   @override
   String get kVehicleInfoWriteStopFirst =>
-      'Stop the vehicle before writing to it.';
+      'எழுதுவதற்கு முன் வாகனத்தை நிறுத்தவும்.';
 
   @override
   String get kVehicleInfoWriteNoMode04 =>
-      'This vehicle did not report mode 04 (clear codes) as supported.';
+      'இந்த வாகனம் mode 04 (குறியீடுகளை அழி) ஆதரிக்கப்படுவதாகத் தெரிவிக்கவில்லை.';
 
   @override
-  String get kVehicleInfoRawEnter => 'Enter a command.';
+  String get kVehicleInfoRawEnter => 'ஒரு கட்டளையை உள்ளிடவும்.';
 
   @override
-  String get kVehicleInfoRawTooLong => 'Commands are at most 24 characters.';
+  String get kVehicleInfoRawTooLong => 'கட்டளைகள் அதிகபட்சம் 24 எழுத்துகள்.';
 
   @override
   String get kVehicleInfoRawChars =>
-      'Only letters, digits and @ are valid in an ELM327 command.';
+      'ELM327 கட்டளையில் எழுத்துகள், இலக்கங்கள் மற்றும் @ மட்டுமே செல்லும்.';
 
   @override
   String get kVehicleInfoRawWholeBytes =>
-      'An OBD-II request is whole bytes — use an even number of hex digits.';
+      'OBD-II கோரிக்கை முழு பைட்டுகளாக இருக்க வேண்டும் — இரட்டைப்படை எண்ணிக்கையில் hex இலக்கங்களைப் பயன்படுத்தவும்.';
 
   @override
   String get kVehicleInfoRawHex =>
-      'An OBD-II request is hexadecimal. Adapter commands start with AT.';
+      'OBD-II கோரிக்கை பதினறும (hex) வடிவில் இருக்கும். அடாப்டர் கட்டளைகள் AT-இல் தொடங்கும்.';
 
   @override
   String get kAiPortraitFaceMessage =>
-      'Your face stays as it is in your verified photo. Ask about the clothes, background or framing instead.';
+      'உங்கள் முகம் சரிபார்க்கப்பட்ட புகைப்படத்தில் உள்ளபடியே இருக்கும். அதற்குப் பதில் உடை, பின்னணி அல்லது சட்டகம் பற்றிக் கேளுங்கள்.';
 
   @override
   String kAiPortraitCommentTooLong(String max) {
-    return 'Keep your comment under $max characters.';
+    return 'உங்கள் கருத்தை $max எழுத்துகளுக்குள் வைக்கவும்.';
   }
 
   @override
   String get kAiPortraitBeingMadeHere =>
-      'Your new picture is being made. It shows here when it is ready.';
+      'உங்கள் புதிய படம் உருவாக்கப்படுகிறது. தயாரானதும் இங்கே காட்டப்படும்.';
 
   @override
   String get kAiPortraitFaceChanged =>
-      'The new picture didn\'t keep your face as it is, so your picture stays the same.';
+      'புதிய படம் உங்கள் முகத்தை அப்படியே வைத்திருக்கவில்லை, எனவே உங்கள் படம் மாறாமல் இருக்கும்.';
 
   @override
   String get kAiPortraitFailed =>
-      'The new picture couldn\'t be made. Try again later.';
+      'புதிய படத்தை உருவாக்க முடியவில்லை. பின்னர் மீண்டும் முயலவும்.';
 
   @override
   String kAiPortraitAskAgainWhen(String when) {
-    return 'You can ask for a new picture again $when.';
+    return 'நீங்கள் $when மீண்டும் புதிய படத்தைக் கேட்கலாம்.';
   }
 
   @override
   String kAiPortraitInHour(String count) {
-    return 'in $count hour';
+    return '$count மணிநேரத்தில்';
   }
 
   @override
   String kAiPortraitInHours(String count) {
-    return 'in $count hours';
+    return '$count மணிநேரத்தில்';
   }
 
   @override
-  String get kAiPortraitInAMinute => 'in a minute';
+  String get kAiPortraitInAMinute => 'ஒரு நிமிடத்தில்';
 
   @override
   String kAiPortraitInMinutes(String count) {
-    return 'in $count minutes';
+    return '$count நிமிடங்களில்';
   }
 
   @override
   String get kAiPortraitOncePerDay =>
-      'You can ask for a new picture once every 24 hours.';
+      '24 மணிநேரத்துக்கு ஒருமுறை புதிய படத்தைக் கேட்கலாம்.';
 
   @override
   String kAiPortraitWaitTryAgain(String when) {
-    return 'You can ask for a new picture once every 24 hours. Try again $when.';
+    return '24 மணிநேரத்துக்கு ஒருமுறை புதிய படத்தைக் கேட்கலாம். $when மீண்டும் முயலவும்.';
   }
 
   @override
   String get kAiPortraitBusy =>
-      'Your new picture is being made. It shows on your profile when it is ready.';
+      'உங்கள் புதிய படம் உருவாக்கப்படுகிறது. தயாரானதும் உங்கள் சுயவிவரத்தில் காட்டப்படும்.';
 
   @override
   String get kAiPortraitNotReady =>
-      'Your picture is made once your identity check is approved.';
+      'உங்கள் அடையாளச் சரிபார்ப்பு அங்கீகரிக்கப்பட்டதும் உங்கள் படம் உருவாக்கப்படும்.';
 
   @override
-  String get kAiPortraitOff => 'New pictures are not available right now.';
+  String get kAiPortraitOff => 'புதிய படங்கள் இப்போது கிடைக்கவில்லை.';
 
   @override
-  String get kCityToCitySeatsParcelSmall => 'Small';
+  String get kCityToCitySeatsParcelSmall => 'சிறியது';
 
   @override
-  String get kCityToCitySeatsParcelMedium => 'Medium';
+  String get kCityToCitySeatsParcelMedium => 'நடுத்தரம்';
 
   @override
-  String get kCityToCitySeatsParcelLarge => 'Large';
+  String get kCityToCitySeatsParcelLarge => 'பெரியது';
 
   @override
   String get kCityToCitySeatsParcelSmallHint =>
-      'Fits on a lap: an envelope or a shoebox';
+      'மடியில் வைக்கலாம்: ஒரு உறை அல்லது காலணிப் பெட்டி';
 
   @override
-  String get kCityToCitySeatsParcelMediumHint => 'A cabin bag';
+  String get kCityToCitySeatsParcelMediumHint => 'ஒரு கேபின் பை';
 
   @override
-  String get kCityToCitySeatsParcelLargeHint => 'A suitcase';
+  String get kCityToCitySeatsParcelLargeHint => 'ஒரு சூட்கேஸ்';
 
   @override
   String kCityToCitySeatsMinutes(String minutes) {
-    return '$minutes min';
+    return '$minutes நிமி';
   }
 
   @override
   String kCityToCitySeatsHours(String hours) {
-    return '$hours h';
+    return '$hours மணி';
   }
 
   @override
   String kCityToCitySeatsHoursMinutes(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours மணி $minutes நிமி';
   }
 
   @override
-  String get kCityToCitySeatsFixedPrice => 'This route has a fixed seat price.';
+  String get kCityToCitySeatsFixedPrice =>
+      'இந்த வழித்தடத்துக்கு நிலையான இருக்கை விலை உள்ளது.';
 
   @override
   String kCityToCitySeatsAtLeast(String amount) {
-    return 'A seat is at least $amount.';
+    return 'ஒரு இருக்கை குறைந்தது $amount.';
   }
 
   @override
   String kCityToCitySeatsAtMost(String amount) {
-    return 'A seat is at most $amount.';
+    return 'ஒரு இருக்கை அதிகபட்சம் $amount.';
   }
 
   @override
-  String get kCityToCitySeatsHintFixed => 'Fixed by GET.ride for this route';
+  String get kCityToCitySeatsHintFixed =>
+      'இந்த வழித்தடத்துக்கு GET.ride நிர்ணயித்தது';
 
   @override
   String get kCityToCitySeatsHintFree =>
-      'Any price; riders see it before booking';
+      'எந்த விலையும்; முன்பதிவுக்கு முன் பயணிகள் பார்ப்பார்கள்';
 
   @override
   String kCityToCitySeatsHintRange(String low, String high) {
-    return 'Allowed $low to $high a seat (admin\'s range)';
+    return 'ஒரு இருக்கைக்கு $low முதல் $high வரை அனுமதி (நிர்வாகியின் வரம்பு)';
   }
 
   @override
   String kCityToCitySeatsDoorLine(String km, String perKm) {
-    return 'Door pickup within $km km (+ $perKm a km)';
+    return '$km கி.மீ.க்குள் வீட்டு வாசலில் ஏற்றுதல் (கி.மீ.க்கு + $perKm)';
   }
 
   @override
-  String get kCityToCitySeatsOnce => 'Once';
+  String get kCityToCitySeatsOnce => 'ஒருமுறை';
 
   @override
-  String get kCityToCitySeatsEveryDay => 'Every day';
+  String get kCityToCitySeatsEveryDay => 'ஒவ்வொரு நாளும்';
 
   @override
-  String get kCityToCitySeatsWeekdays => 'Weekdays';
+  String get kCityToCitySeatsWeekdays => 'வார நாட்கள்';
 
   @override
-  String get kCityToCitySeatsEveryWeek => 'Every week';
+  String get kCityToCitySeatsEveryWeek => 'ஒவ்வொரு வாரமும்';
 
   @override
-  String get kCityToCitySeatsRepeatEveryDay => 'Repeat every day';
+  String get kCityToCitySeatsRepeatEveryDay => 'ஒவ்வொரு நாளும் மீண்டும்';
 
   @override
-  String get kCityToCitySeatsRepeatWeekdays => 'Repeat on weekdays';
+  String get kCityToCitySeatsRepeatWeekdays => 'வார நாட்களில் மீண்டும்';
 
   @override
   String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
-    return 'Repeat every $weekday';
+    return 'ஒவ்வொரு $weekday மீண்டும்';
   }
 
   @override
   String kCityToCitySeatsEveryWeekday(String weekday) {
-    return 'Every $weekday';
+    return 'ஒவ்வொரு $weekday';
   }
 
   @override
   String get kCityToCitySeatsOnlyApproved =>
-      'Only approved drivers can post a trip.';
+      'அங்கீகரிக்கப்பட்ட ஓட்டுநர்கள் மட்டுமே பயணத்தை வெளியிடலாம்.';
 
   @override
   String get kCityToCitySeatsNotOffered =>
-      'Per-seat trips aren\'t offered from here yet.';
+      'இருக்கை அடிப்படையிலான பயணங்கள் இங்கிருந்து இன்னும் வழங்கப்படவில்லை.';
 
   @override
-  String get kCityToCitySeatsCantTakeRoute => 'You can\'t take this route yet.';
+  String get kCityToCitySeatsCantTakeRoute =>
+      'இந்த வழித்தடத்தை நீங்கள் இன்னும் எடுக்க முடியாது.';
 
   @override
   String kCityToCitySeatsEarnLine(String seats, String price, String total) {
@@ -27567,397 +27669,406 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get kCityToCitySeatsCommissionOff =>
-      'City to City commission comes off what riders pay.';
+      'பயணிகள் செலுத்துவதிலிருந்து City to City கமிஷன் கழிக்கப்படும்.';
 
   @override
   String kCityToCitySeatsYouKeep(String amount, String pct) {
-    return 'You keep $amount after the $pct% City to City commission.';
+    return '$pct% City to City கமிஷனுக்குப் பிறகு உங்களுக்கு $amount கிடைக்கும்.';
   }
 
   @override
   String kCityToCitySeatsPostOne(String seats) {
-    return 'Post trip with $seats seat';
+    return '$seats இருக்கையுடன் பயணத்தை வெளியிடு';
   }
 
   @override
   String kCityToCitySeatsPostMany(String seats) {
-    return 'Post trip with $seats seats';
+    return '$seats இருக்கைகளுடன் பயணத்தை வெளியிடு';
   }
 
   @override
   String kCityToCitySeatsPostTrips(String button, String trips) {
-    return '$button ($trips trips)';
+    return '$button ($trips பயணங்கள்)';
   }
 
   @override
-  String get kCityToCitySeatsStatusPosted => 'Posted';
+  String get kCityToCitySeatsStatusPosted => 'வெளியிடப்பட்டது';
 
   @override
-  String get kCityToCitySeatsStatusOnTrip => 'On the trip';
+  String get kCityToCitySeatsStatusOnTrip => 'பயணத்தில்';
 
   @override
-  String get kCityToCitySeatsStatusDone => 'Done';
+  String get kCityToCitySeatsStatusDone => 'முடிந்தது';
 
   @override
-  String get kCityToCitySeatsStatusCancelled => 'Cancelled';
+  String get kCityToCitySeatsStatusCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
   String kCityToCitySeatsRoute(String from, String to) {
-    return '$from to $to';
+    return '$from முதல் $to வரை';
   }
 
   @override
   String kCityToCitySeatsSizeParcel(String size) {
-    return '$size parcel';
+    return '$size பார்சல்';
   }
 
   @override
   String kCityToCitySeatsSeatsOne(String count) {
-    return '$count seat';
+    return '$count இருக்கை';
   }
 
   @override
   String kCityToCitySeatsSeatsMany(String count) {
-    return '$count seats';
+    return '$count இருக்கைகள்';
   }
 
   @override
   String kCityToCitySeatsDoorPickup(String clock, String place) {
-    return '${clock}Door: $place';
+    return '$clockவாசல்: $place';
   }
 
   @override
   String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
-    return '${clock}Door: $place, $km km off';
+    return '$clockவாசல்: $place, $km கி.மீ. விலகி';
   }
 
   @override
   String kCityToCitySeatsPayCash(String amount) {
-    return '$amount, cash';
+    return '$amount, ரொக்கம்';
   }
 
   @override
   String kCityToCitySeatsPayPaidInApp(String amount) {
-    return '$amount, paid in app';
+    return '$amount, செயலியில் செலுத்தப்பட்டது';
   }
 
   @override
   String kCityToCitySeatsPayRefunded(String amount) {
-    return '$amount, refunded';
+    return '$amount, திருப்பி அளிக்கப்பட்டது';
   }
 
   @override
   String kCityToCitySeatsPayAfterTrip(String amount) {
-    return '$amount, in app after the trip';
+    return '$amount, பயணத்துக்குப் பிறகு செயலியில்';
   }
 
   @override
-  String get kCityToCitySeatsNameEach => 'Name each passenger, one a seat.';
+  String get kCityToCitySeatsNameEach =>
+      'ஒவ்வொரு பயணியின் பெயரையும் இடவும், ஒருவருக்கு ஒரு இருக்கை.';
 
   @override
-  String get kCityToCitySeatsTagWomenOnly => 'Women only';
+  String get kCityToCitySeatsTagWomenOnly => 'பெண்கள் மட்டும்';
 
   @override
-  String get kCityToCitySeatsTagInstant => 'Instant';
+  String get kCityToCitySeatsTagInstant => 'உடனடி';
 
   @override
-  String get kCityToCitySeatsTagDriverApproves => 'Driver approves';
+  String get kCityToCitySeatsTagDriverApproves => 'ஓட்டுநர் அங்கீகரிப்பார்';
 
   @override
-  String get kCityToCitySeatsTagDoorPickup => 'Door pickup';
+  String get kCityToCitySeatsTagDoorPickup => 'வாசலில் ஏற்றுதல்';
 
   @override
-  String get kCityToCitySeatsTagTakesParcels => 'Takes parcels';
+  String get kCityToCitySeatsTagTakesParcels => 'பார்சல்கள் ஏற்கப்படும்';
 
   @override
-  String get kCityToCitySeatsFull => 'full';
+  String get kCityToCitySeatsFull => 'நிரம்பியது';
 
   @override
   String kCityToCitySeatsLeftOne(String count) {
-    return '$count seat left';
+    return '$count இருக்கை மீதம்';
   }
 
   @override
   String kCityToCitySeatsLeftMany(String count) {
-    return '$count seats left';
+    return '$count இருக்கைகள் மீதம்';
   }
 
   @override
-  String get kCityToCitySeatsJoinInstant => 'Instant: booked when you tap';
+  String get kCityToCitySeatsJoinInstant => 'உடனடி: தட்டியதும் முன்பதிவாகும்';
 
   @override
   String kCityToCitySeatsJoinApproveOne(String hours) {
-    return 'The driver approves: you hear back within $hours hour';
+    return 'ஓட்டுநர் அங்கீகரிப்பார்: $hours மணிநேரத்துக்குள் பதில் வரும்';
   }
 
   @override
   String kCityToCitySeatsJoinApproveMany(String hours) {
-    return 'The driver approves: you hear back within $hours hours';
+    return 'ஓட்டுநர் அங்கீகரிப்பார்: $hours மணிநேரத்துக்குள் பதில் வரும்';
   }
 
   @override
   String kCityToCitySeatsSendParcel(String total) {
-    return 'Send parcel · $total';
+    return 'பார்சல் அனுப்பு · $total';
   }
 
   @override
   String kCityToCitySeatsRequestParcel(String total) {
-    return 'Request parcel space · $total';
+    return 'பார்சல் இடம் கோரு · $total';
   }
 
   @override
   String kCityToCitySeatsBookOne(String seats, String total) {
-    return 'Book $seats seat · $total';
+    return '$seats இருக்கை முன்பதிவு · $total';
   }
 
   @override
   String kCityToCitySeatsBookMany(String seats, String total) {
-    return 'Book $seats seats · $total';
+    return '$seats இருக்கைகள் முன்பதிவு · $total';
   }
 
   @override
   String kCityToCitySeatsRequestOne(String seats, String total) {
-    return 'Request $seats seat · $total';
+    return '$seats இருக்கை கோரு · $total';
   }
 
   @override
   String kCityToCitySeatsRequestMany(String seats, String total) {
-    return 'Request $seats seats · $total';
+    return '$seats இருக்கைகள் கோரு · $total';
   }
 
   @override
-  String get kCityToCitySeatsWholeCar => 'whole car';
+  String get kCityToCitySeatsWholeCar => 'முழுக் கார்';
 
   @override
-  String get kCityToCitySeatsParcel => 'parcel';
+  String get kCityToCitySeatsParcel => 'பார்சல்';
 
   @override
-  String get kCityToCitySeatsFareBack => 'The fare held came back to you.';
+  String get kCityToCitySeatsFareBack =>
+      'நிறுத்தி வைக்கப்பட்ட கட்டணம் உங்களுக்குத் திரும்பியது.';
 
   @override
-  String get kCityToCitySeatsDeclined => 'The driver declined this request.';
+  String get kCityToCitySeatsDeclined =>
+      'ஓட்டுநர் இந்தக் கோரிக்கையை நிராகரித்தார்.';
 
   @override
-  String get kCityToCitySeatsExpired => 'The driver didn\'t answer in time.';
+  String get kCityToCitySeatsExpired =>
+      'ஓட்டுநர் சரியான நேரத்தில் பதிலளிக்கவில்லை.';
 
   @override
   String get kCityToCitySeatsDriverCancelled =>
-      'The driver cancelled this trip.';
+      'ஓட்டுநர் இந்தப் பயணத்தை ரத்துசெய்தார்.';
 
   @override
   String kCityToCitySeatsDoorNote(String km, String extra) {
-    return 'Door pickup · $km km off route · + $extra';
+    return 'வாசலில் ஏற்றுதல் · வழியிலிருந்து $km கி.மீ. · + $extra';
   }
 
   @override
-  String get kDocAuthenticityIdDocument => 'ID document';
+  String get kDocAuthenticityIdDocument => 'அடையாள ஆவணம்';
 
   @override
-  String get kDocAuthenticityDriverPermit => 'Driver permit';
+  String get kDocAuthenticityDriverPermit => 'ஓட்டுநர் அனுமதி';
 
   @override
-  String get kDocAuthenticityCompanyRegistration =>
-      'Company registration (SSM)';
+  String get kDocAuthenticityCompanyRegistration => 'நிறுவனப் பதிவு (SSM)';
 
   @override
-  String get kDocAuthenticityVehicleGrant => 'Vehicle grant (VOC)';
+  String get kDocAuthenticityVehicleGrant => 'வாகன உரிமைச் சான்று (VOC)';
 
   @override
-  String get kDocAuthenticityAuthorisationLetter => 'Authorisation letter';
+  String get kDocAuthenticityAuthorisationLetter => 'அங்கீகாரக் கடிதம்';
 
   @override
-  String get kDocAuthenticityHireAgreement => 'Hire agreement';
+  String get kDocAuthenticityHireAgreement => 'வாடகை ஒப்பந்தம்';
 
   @override
-  String get kDocAuthenticityVehiclePhoto => 'Vehicle photo';
+  String get kDocAuthenticityVehiclePhoto => 'வாகனப் புகைப்படம்';
 
   @override
-  String get kDocAuthenticityDocument => 'Document';
+  String get kDocAuthenticityDocument => 'ஆவணம்';
 
   @override
-  String get kDocDetectPointCamera => 'Point the camera at the whole page';
+  String get kDocDetectPointCamera =>
+      'கேமராவை முழுப் பக்கத்தை நோக்கிக் காட்டவும்';
 
   @override
-  String get kDocDetectMoveCloser => 'Move closer';
+  String get kDocDetectMoveCloser => 'அருகில் கொண்டு வாருங்கள்';
 
   @override
   String get kDocDetectMoveBack =>
-      'Move back so the whole page fits in the frame';
+      'முழுப் பக்கமும் சட்டகத்துக்குள் வரும்படி பின்னால் நகர்த்தவும்';
 
   @override
-  String get kDocDetectKeepMiddle => 'Keep the page in the middle of the frame';
+  String get kDocDetectKeepMiddle => 'பக்கத்தைச் சட்டகத்தின் நடுவில் வைக்கவும்';
 
   @override
-  String get kDocDetectHoldSteady => 'Hold steady';
+  String get kDocDetectHoldSteady => 'அசையாமல் பிடிக்கவும்';
 
   @override
-  String get kDocDetectPageFound => 'Page found. Take the photo';
+  String get kDocDetectPageFound =>
+      'பக்கம் கண்டறியப்பட்டது. புகைப்படம் எடுக்கவும்';
 
   @override
-  String get kDocumentTextPassport => 'Passport';
+  String get kDocumentTextPassport => 'கடவுச்சீட்டு';
 
   @override
-  String get kDocumentTextLicence => 'Licence';
+  String get kDocumentTextLicence => 'உரிமம்';
 
   @override
-  String get kDocumentTextMykadHint => 'Malaysian citizens.';
+  String get kDocumentTextMykadHint => 'மலேசியக் குடிமக்கள்.';
 
   @override
-  String get kDocumentTextMyprHint => 'Permanent residents (red card).';
+  String get kDocumentTextMyprHint =>
+      'நிரந்தரக் குடியிருப்பாளர்கள் (சிவப்பு அட்டை).';
 
   @override
-  String get kDocumentTextPassportHint => 'Everyone else.';
+  String get kDocumentTextPassportHint => 'மற்ற அனைவரும்.';
 
   @override
-  String get kDocumentTextLicenceHint => 'A driving licence with your photo.';
+  String get kDocumentTextLicenceHint =>
+      'உங்கள் புகைப்படத்துடன் கூடிய ஓட்டுநர் உரிமம்.';
 
   @override
-  String get kDocumentTextPhotoPage => 'Photo page';
+  String get kDocumentTextPhotoPage => 'புகைப்படப் பக்கம்';
 
   @override
-  String get kDocumentTextVisaPass => 'Visa / work pass';
+  String get kDocumentTextVisaPass => 'விசா / வேலை அனுமதி';
 
   @override
-  String get kDocumentTextFront => 'Front';
+  String get kDocumentTextFront => 'முன்பக்கம்';
 
   @override
-  String get kDocumentTextBack => 'Back';
+  String get kDocumentTextBack => 'பின்பக்கம்';
 
   @override
   String kDocumentTextDriverSt(String n) {
-    return '${n}st driver';
+    return '$n-வது ஓட்டுநர்';
   }
 
   @override
   String kDocumentTextDriverNd(String n) {
-    return '${n}nd driver';
+    return '$n-வது ஓட்டுநர்';
   }
 
   @override
   String kDocumentTextDriverRd(String n) {
-    return '${n}rd driver';
+    return '$n-வது ஓட்டுநர்';
   }
 
   @override
   String kDocumentTextDriverTh(String n) {
-    return '${n}th driver';
+    return '$n-வது ஓட்டுநர்';
   }
 
   @override
-  String get kImageShareSavedDownloads => 'Image saved to your downloads';
+  String get kImageShareSavedDownloads =>
+      'படம் உங்கள் பதிவிறக்கங்களில் சேமிக்கப்பட்டது';
 
   @override
-  String get kImageShareSaved => 'Image saved';
+  String get kImageShareSaved => 'படம் சேமிக்கப்பட்டது';
 
   @override
   String kImageShareSavedTo(String path) {
-    return 'Image saved to $path';
+    return 'படம் $path-இல் சேமிக்கப்பட்டது';
   }
 
   @override
   String get kImageShareFailed =>
-      'Couldn\'t save the image. Try Share instead.';
+      'படத்தைச் சேமிக்க முடியவில்லை. அதற்குப் பதில் பகிர் முயலவும்.';
 
   @override
-  String get kMyRideOnline => 'Online';
+  String get kMyRideOnline => 'ஆன்லைன்';
 
   @override
-  String get kMyRideSeenLastHour => 'Seen in the last hour';
+  String get kMyRideSeenLastHour => 'கடந்த ஒரு மணிநேரத்தில் காணப்பட்டார்';
 
   @override
-  String get kMyRideSeenToday => 'Seen today';
+  String get kMyRideSeenToday => 'இன்று காணப்பட்டார்';
 
   @override
-  String get kMyRideAway => 'Away';
+  String get kMyRideAway => 'இல்லை';
 
   @override
   String get kMyRideInvalidCode =>
-      'That doesn\'t look like a My Ride code. Codes are 8 letters and numbers.';
+      'அது My Ride குறியீடு போல் இல்லை. குறியீடுகள் 8 எழுத்துகளும் எண்களும் கொண்டவை.';
 
   @override
   String get kMyRideNotFound =>
-      'No driver has that code. Check it with your driver.';
+      'அந்தக் குறியீட்டுடன் எந்த ஓட்டுநரும் இல்லை. உங்கள் ஓட்டுநரிடம் சரிபார்க்கவும்.';
 
   @override
-  String get kMyRideOwnCode => 'That\'s your own code.';
+  String get kMyRideOwnCode => 'அது உங்கள் சொந்தக் குறியீடு.';
 
   @override
-  String get kMyRideUnavailable => 'This driver can\'t be added right now.';
+  String get kMyRideUnavailable => 'இந்த ஓட்டுநரை இப்போது சேர்க்க முடியாது.';
 
   @override
   String get kMyRideRateLimited =>
-      'Too many codes tried. Please wait a while and try again.';
+      'அதிகமான குறியீடுகள் முயலப்பட்டன. சிறிது நேரம் காத்திருந்து மீண்டும் முயலவும்.';
 
   @override
-  String get kMyRideNoProfile => 'Finish setting up your account first.';
+  String get kMyRideNoProfile => 'முதலில் உங்கள் கணக்கு அமைப்பை முடிக்கவும்.';
 
   @override
   String get kMyRideExpiredCode =>
-      'This GET.me code has expired. Ask the driver for their current code.';
+      'இந்த GET.me குறியீடு காலாவதியானது. ஓட்டுநரிடம் தற்போதைய குறியீட்டைக் கேளுங்கள்.';
 
   @override
-  String get kMyRideWrongCode => 'That isn\'t a driver\'s GET.me code.';
+  String get kMyRideWrongCode => 'அது ஓட்டுநரின் GET.me குறியீடு அல்ல.';
 
   @override
-  String get kMyRideAddFailed => 'Couldn\'t add the driver. Please try again.';
+  String get kMyRideAddFailed =>
+      'ஓட்டுநரைச் சேர்க்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String kMyRideLimitReached(String max) {
-    return 'You have $max favourite drivers already. Remove one to add another.';
+    return 'உங்களிடம் ஏற்கெனவே $max விருப்ப ஓட்டுநர்கள் உள்ளனர். வேறொருவரைச் சேர்க்க ஒருவரை நீக்கவும்.';
   }
 
   @override
-  String get kMygigDeliverySmall => 'Small';
+  String get kMygigDeliverySmall => 'சிறியது';
 
   @override
-  String get kMygigDeliveryMedium => 'Medium';
+  String get kMygigDeliveryMedium => 'நடுத்தரம்';
 
   @override
-  String get kMygigDeliveryLarge => 'Large';
+  String get kMygigDeliveryLarge => 'பெரியது';
 
   @override
-  String get kMygigDeliveryBulky => 'Bulky';
+  String get kMygigDeliveryBulky => 'பருமனானது';
 
   @override
-  String get kMygigDeliverySmallHint => 'Envelope or small box, up to 5 kg';
+  String get kMygigDeliverySmallHint => 'உறை அல்லது சிறிய பெட்டி, 5 கிலோ வரை';
 
   @override
-  String get kMygigDeliveryMediumHint => 'Shoebox, up to 10 kg';
+  String get kMygigDeliveryMediumHint => 'காலணிப் பெட்டி, 10 கிலோ வரை';
 
   @override
-  String get kMygigDeliveryLargeHint => 'Carton, up to 30 kg';
+  String get kMygigDeliveryLargeHint => 'அட்டைப் பெட்டி, 30 கிலோ வரை';
 
   @override
-  String get kMygigDeliveryBulkyHint => 'Furniture, appliances, up to 300 kg';
+  String get kMygigDeliveryBulkyHint => 'தளபாடங்கள், சாதனங்கள், 300 கிலோ வரை';
 
   @override
-  String get kMygigDeliveryMotorbike => 'Motorbike';
+  String get kMygigDeliveryMotorbike => 'மோட்டார் சைக்கிள்';
 
   @override
-  String get kMygigDeliveryCar => 'Car';
+  String get kMygigDeliveryCar => 'கார்';
 
   @override
-  String get kMygigDeliveryVan => 'Van';
+  String get kMygigDeliveryVan => 'வேன்';
 
   @override
-  String get kMygigDeliveryNotOffered => 'not offered';
+  String get kMygigDeliveryNotOffered => 'வழங்கப்படவில்லை';
 
   @override
   String kMygigDeliveryNeedsA(String vehicle) {
-    return 'needs a $vehicle';
+    return '$vehicle தேவை';
   }
 
   @override
   String kMygigDeliveryNeedsAOr(String vehicles, String last) {
-    return 'needs a $vehicles or $last';
+    return '$vehicles அல்லது $last தேவை';
   }
 
   @override
-  String get kMygigDeliveryOr => ' or ';
+  String get kMygigDeliveryOr => ' அல்லது ';
 
   @override
   String kMygigDeliveryLineDelivery(String vehicle, String km) {
-    return 'Delivery · $vehicle · $km km';
+    return 'டெலிவரி · $vehicle · $km கி.மீ.';
   }
 
   @override
@@ -27966,163 +28077,168 @@ class AppLocalizationsTa extends AppLocalizations {
     String km,
     String drops,
   ) {
-    return 'Delivery · $vehicle · $km km · $drops drop-offs';
+    return 'டெலிவரி · $vehicle · $km கி.மீ. · $drops இறக்கும் இடங்கள்';
   }
 
   @override
   String kMygigDeliveryLineSize(String size) {
-    return 'Size · $size';
+    return 'அளவு · $size';
   }
 
   @override
   String kMygigDeliveryLineWeight(String freeKg, String kg) {
-    return 'Weight over $freeKg kg · $kg kg';
+    return '$freeKg கிலோவுக்கு மேல் எடை · $kg கிலோ';
   }
 
   @override
-  String get kMygigDeliveryLineFragile => 'Fragile handling';
+  String get kMygigDeliveryLineFragile => 'உடையக்கூடிய பொருள் கையாளுதல்';
 
   @override
   String kMygigDeliveryLineExtraDrops(String count) {
-    return 'Extra drop-offs · $count';
+    return 'கூடுதல் இறக்கும் இடங்கள் · $count';
   }
 
   @override
-  String get kMygigDeliveryLineCover => 'Cover';
+  String get kMygigDeliveryLineCover => 'காப்பீடு';
 
   @override
   String kMygigDeliveryLineCoverAbove(String pct, String amount) {
-    return 'Cover · $pct% above $amount';
+    return 'காப்பீடு · $amount-க்கு மேல் $pct%';
   }
 
   @override
-  String get kMygigDeliveryLineRounded => 'Rounded up';
+  String get kMygigDeliveryLineRounded => 'முழுமையாக்கப்பட்டது';
 
   @override
-  String get kMygigDeliveryChooseWhat => 'Choose what is being sent.';
+  String get kMygigDeliveryChooseWhat =>
+      'என்ன அனுப்பப்படுகிறது என்பதைத் தேர்வுசெய்யவும்.';
 
   @override
-  String get kMygigDeliveryTakePhoto => 'Take a photo of the item.';
+  String get kMygigDeliveryTakePhoto => 'பொருளின் புகைப்படம் எடுக்கவும்.';
 
   @override
   String get kMygigDeliveryNoProhibited =>
-      'The sender must confirm there are no prohibited items.';
+      'தடைசெய்யப்பட்ட பொருட்கள் இல்லை என்று அனுப்புநர் உறுதிப்படுத்த வேண்டும்.';
 
   @override
-  String get kMygigDeliverySenderPhone => 'Enter the sender’s phone.';
+  String get kMygigDeliverySenderPhone =>
+      'அனுப்புநரின் தொலைபேசி எண்ணை உள்ளிடவும்.';
 
   @override
   String get kMygigDeliveryFinishSenderPhone =>
-      'Finish the sender’s phone number, or clear it.';
+      'அனுப்புநரின் தொலைபேசி எண்ணை முடிக்கவும், அல்லது அழிக்கவும்.';
 
   @override
-  String get kMygigDeliveryBlockedNumber => 'You blocked this number.';
+  String get kMygigDeliveryBlockedNumber =>
+      'இந்த எண்ணை நீங்கள் தடுத்துள்ளீர்கள்.';
 
   @override
   String get kMygigDeliveryNoRecipientPays =>
-      'You don’t take recipient pays (Delivery settings).';
+      'பெறுநர் செலுத்துவதை நீங்கள் ஏற்பதில்லை (டெலிவரி அமைப்புகள்).';
 
   @override
   String get kMygigDeliveryRecipientPaysOff =>
-      'get.ride has switched off recipient pays.';
+      'get.ride பெறுநர் செலுத்துவதை முடக்கியுள்ளது.';
 
   @override
   String get kMygigDeliveryBusinessPays =>
-      'A business account pays the delivery itself.';
+      'வணிகக் கணக்கு டெலிவரிக்குத் தானே செலுத்தும்.';
 
   @override
   String get kMygigDeliveryNoCod =>
-      'You don’t take cash on delivery (Delivery settings).';
+      'டெலிவரியில் பணம் பெறுவதை நீங்கள் ஏற்பதில்லை (டெலிவரி அமைப்புகள்).';
 
   @override
   String get kMygigDeliveryCodOff =>
-      'get.ride has switched off cash on delivery here.';
+      'get.ride இங்கே டெலிவரியில் பணத்தை முடக்கியுள்ளது.';
 
   @override
-  String get kMygigDeliveryWorkingOut => 'Working out the price…';
+  String get kMygigDeliveryWorkingOut => 'விலையைக் கணக்கிடுகிறது…';
 
   @override
   String get kMygigDeliveryCodAmount =>
-      'Enter the amount to collect, or switch cash on delivery off.';
+      'வசூலிக்க வேண்டிய தொகையை உள்ளிடவும், அல்லது டெலிவரியில் பணத்தை முடக்கவும்.';
 
   @override
   String get kMygigDeliveryDepositPhone =>
-      'A sender without in-app payment pays a refundable deposit by link: enter their phone.';
+      'செயலியில் கட்டணம் இல்லாத அனுப்புநர் இணைப்பு மூலம் திருப்பித் தரக்கூடிய வைப்புத்தொகையைச் செலுத்துவார்: அவரது தொலைபேசியை உள்ளிடவும்.';
 
   @override
-  String get kMygigDeliveryChooseWay => 'Choose how the sender accepts.';
+  String get kMygigDeliveryChooseWay =>
+      'அனுப்புநர் எவ்வாறு ஏற்பார் என்பதைத் தேர்வுசெய்யவும்.';
 
   @override
   String get kMygigDeliveryCheckSeal =>
-      'Check the item matches and write the seal code on it first.';
+      'முதலில் பொருள் பொருந்துகிறதா எனச் சரிபார்த்து, அதில் முத்திரைக் குறியீட்டை எழுதவும்.';
 
   @override
-  String get kMygigDeliveryCollectFirst => 'Collect the payment first.';
+  String get kMygigDeliveryCollectFirst => 'முதலில் கட்டணத்தை வசூலிக்கவும்.';
 
   @override
-  String get kMygigDeliveryHandoverPhoto => 'Take the hand-over photo.';
+  String get kMygigDeliveryHandoverPhoto =>
+      'ஒப்படைப்புப் புகைப்படம் எடுக்கவும்.';
 
   @override
   String get kMygigDeliveryCodeOrPhoto =>
-      'Enter the delivery code, or hand it to someone else with a photo.';
+      'டெலிவரிக் குறியீட்டை உள்ளிடவும், அல்லது புகைப்படத்துடன் வேறொருவரிடம் ஒப்படைக்கவும்.';
 
   @override
-  String get kMygigDeliveryEnterCode => 'Enter the delivery code.';
+  String get kMygigDeliveryEnterCode => 'டெலிவரிக் குறியீட்டை உள்ளிடவும்.';
 
   @override
   String kMygigDeliveryNoType(String type) {
-    return 'You don’t take $type (Delivery settings).';
+    return 'நீங்கள் $type ஏற்பதில்லை (டெலிவரி அமைப்புகள்).';
   }
 
   @override
   String kMygigDeliveryCantCarry(String vehicle) {
-    return 'Your $vehicle can’t carry this size.';
+    return 'உங்கள் $vehicle இந்த அளவைச் சுமக்க முடியாது.';
   }
 
   @override
   String kMygigDeliveryTooHeavy(String vehicle, String kg) {
-    return 'Too heavy for your $vehicle (up to $kg kg).';
+    return 'உங்கள் $vehicle-க்கு மிகவும் கனமானது ($kg கிலோ வரை).';
   }
 
   @override
   String kMygigDeliveryValueOver(String amount) {
-    return 'The declared value is over the $amount limit.';
+    return 'அறிவிக்கப்பட்ட மதிப்பு $amount வரம்பை மீறுகிறது.';
   }
 
   @override
   String get kMygigDeliverySenderNameNotRegistered =>
-      'Enter the sender’s name: this number isn’t registered.';
+      'அனுப்புநரின் பெயரை உள்ளிடவும்: இந்த எண் பதிவு செய்யப்படவில்லை.';
 
   @override
-  String get kMygigDeliverySenderName => 'Enter the sender’s name.';
+  String get kMygigDeliverySenderName => 'அனுப்புநரின் பெயரை உள்ளிடவும்.';
 
   @override
   String kMygigDeliveryChooseDrop(String n) {
-    return 'Choose drop-off$n.';
+    return 'இறக்கும் இடம்$n-ஐத் தேர்வுசெய்யவும்.';
   }
 
   @override
   String kMygigDeliveryRecipientPhone(String n) {
-    return 'Enter the recipient’s phone for drop-off$n.';
+    return 'இறக்கும் இடம்$n-க்கான பெறுநரின் தொலைபேசியை உள்ளிடவும்.';
   }
 
   @override
   String kMygigDeliveryBlockedDrop(String n) {
-    return 'You blocked the number for drop-off$n.';
+    return 'இறக்கும் இடம்$n-க்கான எண்ணை நீங்கள் தடுத்துள்ளீர்கள்.';
   }
 
   @override
   String kMygigDeliveryRecipientName(String n) {
-    return 'Enter the recipient’s name for drop-off$n.';
+    return 'இறக்கும் இடம்$n-க்கான பெறுநரின் பெயரை உள்ளிடவும்.';
   }
 
   @override
   String get kMygigDeliveryCodRegistered =>
-      'Cash on delivery needs a registered sender: the money goes to their GET.wallet. Nothing can be paid out to someone without the app.';
+      'டெலிவரியில் பணத்துக்குப் பதிவுசெய்த அனுப்புநர் தேவை: பணம் அவரது GET.wallet-க்குச் செல்லும். செயலி இல்லாதவருக்கு எதுவும் செலுத்த முடியாது.';
 
   @override
   String kMygigDeliveryCodMax(String amount) {
-    return 'Cash on delivery is up to $amount.';
+    return 'டெலிவரியில் பணம் $amount வரை.';
   }
 
   @override
@@ -28133,7 +28249,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String wait,
     String fee,
   ) {
-    return 'No app account to charge later, so a refundable deposit of $total is paid by link when the sender accepts: return up to $ret, waiting up to $waitMin min $wait, and a $fee guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+    return 'பின்னர் வசூலிக்கச் செயலிக் கணக்கு இல்லை, எனவே அனுப்புநர் ஏற்கும்போது $total திருப்பித் தரக்கூடிய வைப்புத்தொகை இணைப்பு மூலம் செலுத்தப்படும்: திருப்பி அனுப்ப $ret வரை, $waitMin நிமிடம் வரை காத்திருப்புக்கு $wait, திருப்பித் தரப்படாத $fee உத்தரவாதக் கட்டணம். தேவைப்படாதபோது மீதி திருப்பித் தரப்படும்.';
   }
 
   @override
@@ -28145,598 +28261,614 @@ class AppLocalizationsTa extends AppLocalizations {
     String fare,
     String fee,
   ) {
-    return 'No app account to charge later, so a refundable deposit of $total is paid by link when the sender accepts: return up to $ret, waiting up to $waitMin min $wait, the delivery fare $fare in case the recipient doesn’t pay, and a $fee guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+    return 'பின்னர் வசூலிக்கச் செயலிக் கணக்கு இல்லை, எனவே அனுப்புநர் ஏற்கும்போது $total திருப்பித் தரக்கூடிய வைப்புத்தொகை இணைப்பு மூலம் செலுத்தப்படும்: திருப்பி அனுப்ப $ret வரை, $waitMin நிமிடம் வரை காத்திருப்புக்கு $wait, பெறுநர் செலுத்தாவிட்டால் டெலிவரிக் கட்டணம் $fare, திருப்பித் தரப்படாத $fee உத்தரவாதக் கட்டணம். தேவைப்படாதபோது மீதி திருப்பித் தரப்படும்.';
   }
 
   @override
   String kMygigDeliveryFailed(String most) {
-    return 'Nobody there or refused: you pay $most at most.';
+    return 'யாரும் இல்லை அல்லது மறுக்கப்பட்டது: நீங்கள் அதிகபட்சம் $most செலுத்துவீர்கள்.';
   }
 
   @override
   String kMygigDeliveryFailedDeposit(String most, String deposit) {
-    return 'Nobody there or refused: you pay $most at most, from the $deposit deposit paid now and refunded when it’s delivered.';
+    return 'யாரும் இல்லை அல்லது மறுக்கப்பட்டது: நீங்கள் அதிகபட்சம் $most செலுத்துவீர்கள், இப்போது செலுத்தப்பட்டு டெலிவரியானதும் திருப்பித் தரப்படும் $deposit வைப்புத்தொகையிலிருந்து.';
   }
 
   @override
   String kMygigDeliveryFailedInApp(String most, String payName) {
-    return 'Nobody there or refused: you pay $most at most, from $payName only if it happens.';
+    return 'யாரும் இல்லை அல்லது மறுக்கப்பட்டது: நீங்கள் அதிகபட்சம் $most செலுத்துவீர்கள், அப்படி நடந்தால் மட்டும் $payName-இலிருந்து.';
   }
 
   @override
   String get kMygigDeliveryAskedRecipientThey =>
-      'If the recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.';
+      'பெறுநர் திருப்பி அனுப்பக் கேட்டால்: அவர்கள் முதலில் திருப்பும் கட்டணத்தைச் செலுத்துவார்கள். எந்தத் திருப்புதலையும் ஏற்கும்படி உங்களிடம் கேட்கப்படும்.';
 
   @override
   String get kMygigDeliveryAskedRecipientYou =>
-      'If the recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.';
+      'பெறுநர் திருப்பி அனுப்பக் கேட்டால்: நீங்கள் முதலில் திருப்பும் கட்டணத்தைச் செலுத்துவீர்கள். எந்தத் திருப்புதலையும் ஏற்கும்படி உங்களிடம் கேட்கப்படும்.';
 
   @override
   String get kMygigDeliveryAskedARecipientThey =>
-      'If a recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.';
+      'ஒரு பெறுநர் திருப்பி அனுப்பக் கேட்டால்: அவர்கள் முதலில் திருப்பும் கட்டணத்தைச் செலுத்துவார்கள். எந்தத் திருப்புதலையும் ஏற்கும்படி உங்களிடம் கேட்கப்படும்.';
 
   @override
   String get kMygigDeliveryAskedARecipientYou =>
-      'If a recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.';
+      'ஒரு பெறுநர் திருப்பி அனுப்பக் கேட்டால்: நீங்கள் முதலில் திருப்பும் கட்டணத்தைச் செலுத்துவீர்கள். எந்தத் திருப்புதலையும் ஏற்கும்படி உங்களிடம் கேட்கப்படும்.';
 
   @override
   String kMygigDeliveryAcceptPay(String amount) {
-    return 'Accept and pay $amount';
+    return 'ஏற்று $amount செலுத்து';
   }
 
   @override
   String kMygigDeliveryAccept(String amount) {
-    return 'Accept · $amount';
+    return 'ஏற்கவும் · $amount';
   }
 
   @override
-  String get kMygigDeliveryCodeGiven => 'Delivery code given';
+  String get kMygigDeliveryCodeGiven => 'டெலிவரிக் குறியீடு கொடுக்கப்பட்டது';
 
   @override
   String get kMygigDeliveryHandedRecipient =>
-      'Handed to the recipient, with a photo';
+      'புகைப்படத்துடன் பெறுநரிடம் ஒப்படைக்கப்பட்டது';
 
   @override
   String kMygigDeliveryHandedTo(String name) {
-    return 'Handed to $name, with a photo';
+    return 'புகைப்படத்துடன் $name-இடம் ஒப்படைக்கப்பட்டது';
   }
 
   @override
   String kMygigDeliveryReturnFee(String amount) {
-    return 'Return fee $amount';
+    return 'திருப்பும் கட்டணம் $amount';
   }
 
   @override
   String kMygigDeliveryChargedTo(String payName) {
-    return 'Charged to $payName when it’s back';
+    return 'திரும்பி வந்ததும் $payName-இல் வசூலிக்கப்படும்';
   }
 
   @override
   String get kMygigDeliveryFromReturnDeposit =>
-      'From the sender’s return deposit';
+      'அனுப்புநரின் திருப்பும் வைப்புத்தொகையிலிருந்து';
 
   @override
   String kMygigDeliveryPays(String name, String amount) {
-    return '$name pays $amount';
+    return '$name $amount செலுத்துவார்';
   }
 
   @override
-  String get kMygigDeliveryPaidAcknowledged => 'Paid and acknowledged';
+  String get kMygigDeliveryPaidAcknowledged => 'செலுத்தப்பட்டு ஏற்கப்பட்டது';
 
   @override
   String get kMygigDeliveryWaitingAcceptPay =>
-      'Waiting for them to accept and pay';
+      'அவர்கள் ஏற்று செலுத்தக் காத்திருக்கிறது';
 
   @override
   String kMygigDeliveryPaysByLink(String name, String amount) {
-    return '$name pays $amount by link';
+    return '$name இணைப்பு மூலம் $amount செலுத்துவார்';
   }
 
   @override
-  String get kMygigDeliveryPaidOnLink => 'Paid on the link';
+  String get kMygigDeliveryPaidOnLink => 'இணைப்பில் செலுத்தப்பட்டது';
 
   @override
-  String get kMygigDeliveryWaitingPayment => 'Waiting for the payment';
+  String get kMygigDeliveryWaitingPayment => 'கட்டணத்துக்காகக் காத்திருக்கிறது';
 
   @override
   String kMygigDeliveryPaysInCash(String name, String amount) {
-    return '$name pays $amount in cash';
+    return '$name $amount ரொக்கமாகச் செலுத்துவார்';
   }
 
   @override
-  String get kMygigDeliveryYouConfirmed => 'You confirmed it';
+  String get kMygigDeliveryYouConfirmed => 'நீங்கள் உறுதிப்படுத்தினீர்கள்';
 
   @override
-  String get kMygigDeliveryConfirmWhenHave => 'Confirm when you have it';
+  String get kMygigDeliveryConfirmWhenHave => 'கிடைத்ததும் உறுதிப்படுத்தவும்';
 
   @override
   String kMygigDeliveryConfirmedOnLink(String name) {
-    return '$name confirmed it on the link';
+    return '$name இணைப்பில் உறுதிப்படுத்தினார்';
   }
 
   @override
   String kMygigDeliveryWaitingConfirmLink(String name) {
-    return 'waiting for $name to confirm on the link';
+    return '$name இணைப்பில் உறுதிப்படுத்தக் காத்திருக்கிறது';
   }
 
   @override
-  String get kMygigDeliveryPhotoNow => 'Photo of the item now';
+  String get kMygigDeliveryPhotoNow => 'இப்போது பொருளின் புகைப்படம்';
 
   @override
-  String get kMygigDeliverySavedWithReturn => 'Saved with the return';
+  String get kMygigDeliverySavedWithReturn => 'திருப்புதலுடன் சேமிக்கப்பட்டது';
 
   @override
   String get kMygigDeliveryShowsCondition =>
-      'Shows its condition before it goes back';
+      'திரும்பிச் செல்லும் முன் அதன் நிலையைக் காட்டும்';
 
   @override
   String kMygigDeliveryAcknowledges(String name) {
-    return '$name acknowledges';
+    return '$name ஏற்கிறார்';
   }
 
   @override
   String get kMygigDeliveryKnowsComing =>
-      'They know it’s coming and have the return code';
+      'அது வருவது அவர்களுக்குத் தெரியும், திருப்பும் குறியீடும் உள்ளது';
 
   @override
-  String get kMygigDeliveryAskedInApp => 'Asked in their app';
+  String get kMygigDeliveryAskedInApp => 'அவர்களின் செயலியில் கேட்கப்பட்டது';
 
   @override
-  String get kMygigDeliveryAskedOnLink => 'Asked on a WhatsApp / SMS link';
+  String get kMygigDeliveryAskedOnLink =>
+      'WhatsApp / SMS இணைப்பில் கேட்கப்பட்டது';
 
   @override
-  String get kMygigDeliveryTakePhotoFirst => 'Take a photo of the item first.';
+  String get kMygigDeliveryTakePhotoFirst =>
+      'முதலில் பொருளின் புகைப்படம் எடுக்கவும்.';
 
   @override
   String kMygigDeliveryTakePhotosFirst(String count) {
-    return 'Take $count photos of the item first.';
+    return 'முதலில் பொருளின் $count புகைப்படங்கள் எடுக்கவும்.';
   }
 
   @override
   String kMygigDeliverySenderPaysLinkFirst(String amount) {
-    return 'The sender pays $amount by link first.';
+    return 'அனுப்புநர் முதலில் இணைப்பு மூலம் $amount செலுத்த வேண்டும்.';
   }
 
   @override
   String kMygigDeliveryCollectCashFirst(String amount) {
-    return 'Collect $amount in cash from the sender first.';
+    return 'முதலில் அனுப்புநரிடமிருந்து $amount ரொக்கமாக வசூலிக்கவும்.';
   }
 
   @override
   String kMygigDeliveryWaitRecipient(String min, String name) {
-    return 'Waiting after $min min: added to what $name pays.';
+    return '$min நிமிடத்துக்குப் பிறகு காத்திருப்பு: $name செலுத்துவதில் சேர்க்கப்படும்.';
   }
 
   @override
   String kMygigDeliveryWaitInApp(String min, String payName) {
-    return 'Waiting after $min min: charged to $payName.';
+    return '$min நிமிடத்துக்குப் பிறகு காத்திருப்பு: $payName-இல் வசூலிக்கப்படும்.';
   }
 
   @override
   String kMygigDeliveryWaitDeposit(String min) {
-    return 'Waiting after $min min: paid from the sender’s deposit. When that is used up, start a return: you’re never left waiting unpaid.';
+    return '$min நிமிடத்துக்குப் பிறகு காத்திருப்பு: அனுப்புநரின் வைப்புத்தொகையிலிருந்து செலுத்தப்படும். அது தீர்ந்ததும், திருப்புதலைத் தொடங்கவும்: நீங்கள் ஒருபோதும் கட்டணமின்றிக் காத்திருக்க வேண்டியதில்லை.';
   }
 
   @override
   String kMygigDeliveryWaitDepositLeft(String min, String left) {
-    return 'Waiting after $min min: paid from the sender’s deposit ($left left). When that is used up, start a return: you’re never left waiting unpaid.';
+    return '$min நிமிடத்துக்குப் பிறகு காத்திருப்பு: அனுப்புநரின் வைப்புத்தொகையிலிருந்து செலுத்தப்படும் ($left மீதம்). அது தீர்ந்ததும், திருப்புதலைத் தொடங்கவும்: நீங்கள் ஒருபோதும் கட்டணமின்றிக் காத்திருக்க வேண்டியதில்லை.';
   }
 
   @override
-  String get kPartnerRemoteActionGoOnline => 'Support asked you to go online';
+  String get kPartnerRemoteActionGoOnline =>
+      'ஆன்லைனில் செல்லும்படி உதவிக் குழு கேட்டது';
 
   @override
-  String get kPartnerRemoteActionGoOffline => 'Support asked you to go offline';
+  String get kPartnerRemoteActionGoOffline =>
+      'ஆஃப்லைனில் செல்லும்படி உதவிக் குழு கேட்டது';
 
   @override
   String get kPartnerRemoteActionUseVehicle =>
-      'Support asked you to use a vehicle';
+      'ஒரு வாகனத்தைப் பயன்படுத்தும்படி உதவிக் குழு கேட்டது';
 
   @override
   String get kPartnerRemoteActionHandBack =>
-      'Support asked you to hand back your vehicle';
+      'உங்கள் வாகனத்தைத் திருப்பி ஒப்படைக்கும்படி உதவிக் குழு கேட்டது';
 
   @override
-  String get kPartnerStatusActive => 'Active';
+  String get kPartnerStatusActive => 'செயலில்';
 
   @override
-  String get kPartnerStatusBlockedTitle => 'Account blocked';
+  String get kPartnerStatusBlockedTitle => 'கணக்கு தடுக்கப்பட்டது';
 
   @override
   String get kPartnerStatusBlockedMessage =>
-      'Your partner account has been blocked, so you cannot take jobs. Contact support if you think this is a mistake.';
+      'உங்கள் பங்குதாரர் கணக்கு தடுக்கப்பட்டுள்ளது, எனவே நீங்கள் பணிகளை ஏற்க முடியாது. இது தவறு என்று நினைத்தால் உதவி மையத்தைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get kPartnerStatusRejectedTitle => 'Application not approved';
+  String get kPartnerStatusRejectedTitle => 'விண்ணப்பம் அங்கீகரிக்கப்படவில்லை';
 
   @override
   String get kPartnerStatusRejectedMessage =>
-      'An admin could not approve your application. Fix what they pointed out, then send it back for review.';
+      'ஒரு நிர்வாகியால் உங்கள் விண்ணப்பத்தை அங்கீகரிக்க முடியவில்லை. அவர்கள் சுட்டிக்காட்டியதைச் சரிசெய்து, மதிப்பாய்வுக்கு மீண்டும் அனுப்பவும்.';
 
   @override
-  String get kPartnerStatusChangesTitle => 'Changes needed';
+  String get kPartnerStatusChangesTitle => 'மாற்றங்கள் தேவை';
 
   @override
   String get kPartnerStatusChangesMessage =>
-      'An admin checked your application. Tap a line marked below to see why and fix it.';
+      'ஒரு நிர்வாகி உங்கள் விண்ணப்பத்தைச் சரிபார்த்தார். காரணத்தைப் பார்த்துச் சரிசெய்ய கீழே குறிக்கப்பட்ட வரியைத் தட்டவும்.';
 
   @override
-  String get kPartnerStatusIncompleteTitle => 'Finish your partner application';
+  String get kPartnerStatusIncompleteTitle =>
+      'உங்கள் பங்குதாரர் விண்ணப்பத்தை முடிக்கவும்';
 
   @override
   String get kPartnerStatusIncompleteMessage =>
-      'A few steps are still missing before an admin can review your account.';
+      'ஒரு நிர்வாகி உங்கள் கணக்கை மதிப்பாய்வு செய்வதற்கு முன் சில படிகள் இன்னும் உள்ளன.';
 
   @override
-  String get kPartnerStatusDocsTitle => 'Documents needed';
+  String get kPartnerStatusDocsTitle => 'ஆவணங்கள் தேவை';
 
   @override
   String get kPartnerStatusDocsMessage =>
-      'An admin needs some of your documents updated before approving your account. Check your documents and upload any that are rejected or expired.';
+      'உங்கள் கணக்கை அங்கீகரிப்பதற்கு முன் உங்கள் சில ஆவணங்கள் புதுப்பிக்கப்பட வேண்டும் என நிர்வாகி கேட்கிறார். உங்கள் ஆவணங்களைச் சரிபார்த்து, நிராகரிக்கப்பட்ட அல்லது காலாவதியானவற்றைப் பதிவேற்றவும்.';
 
   @override
-  String get kPartnerStatusWaitingTitle => 'Waiting for approval';
+  String get kPartnerStatusWaitingTitle =>
+      'அங்கீகாரத்துக்காகக் காத்திருக்கிறது';
 
   @override
   String get kPartnerStatusWaitingMessage =>
-      'Your application is with an admin for review. You can take jobs here once your account is approved.';
+      'உங்கள் விண்ணப்பம் நிர்வாகியின் மதிப்பாய்வில் உள்ளது. உங்கள் கணக்கு அங்கீகரிக்கப்பட்டதும் இங்கே பணிகளை ஏற்கலாம்.';
 
   @override
   String get kPartnerStatusResubmittedMessage =>
-      'You sent your application back for review. You can take jobs here once an admin approves it.';
+      'உங்கள் விண்ணப்பத்தை மதிப்பாய்வுக்கு மீண்டும் அனுப்பினீர்கள். நிர்வாகி அங்கீகரித்ததும் இங்கே பணிகளை ஏற்கலாம்.';
 
   @override
-  String get kPermissionAskLocationOffPhone => 'Location is off on this phone';
+  String get kPermissionAskLocationOffPhone =>
+      'இந்தத் தொலைபேசியில் இருப்பிடம் முடக்கப்பட்டுள்ளது';
 
   @override
   String get kPermissionAskLocationOffTitle =>
-      'Location is turned off for GET.ride';
+      'GET.ride-க்கு இருப்பிடம் முடக்கப்பட்டுள்ளது';
 
   @override
   String get kPermissionAskNotificationsOffTitle =>
-      'Notifications are turned off for GET.ride';
+      'GET.ride-க்கு அறிவிப்புகள் முடக்கப்பட்டுள்ளன';
 
   @override
   String get kPermissionAskServiceOff =>
-      'Your phone\'s Location is switched off, so GET.ride can\'t find your pickup. Open Location settings and turn it on.';
+      'உங்கள் தொலைபேசியின் இருப்பிடம் முடக்கப்பட்டுள்ளது, எனவே GET.ride உங்கள் ஏற்றும் இடத்தைக் கண்டறிய முடியாது. இருப்பிட அமைப்புகளைத் திறந்து அதை இயக்கவும்.';
 
   @override
   String get kPermissionAskWebLocation =>
-      'Your browser is blocking location for this site. Tap the lock icon next to the address, set Location to Allow, then reload the page.';
+      'உங்கள் உலாவி இந்தத் தளத்துக்கு இருப்பிடத்தைத் தடுக்கிறது. முகவரிக்கு அருகிலுள்ள பூட்டு ஐகானைத் தட்டி, Location-ஐ Allow என அமைத்து, பக்கத்தை மீண்டும் ஏற்றவும்.';
 
   @override
   String get kPermissionAskWebNotifications =>
-      'Your browser is blocking notifications for this site. Tap the lock icon next to the address, set Notifications to Allow, then reload the page.';
+      'உங்கள் உலாவி இந்தத் தளத்துக்கு அறிவிப்புகளைத் தடுக்கிறது. முகவரிக்கு அருகிலுள்ள பூட்டு ஐகானைத் தட்டி, Notifications-ஐ Allow என அமைத்து, பக்கத்தை மீண்டும் ஏற்றவும்.';
 
   @override
   String get kPermissionAskLocationIos =>
-      'Location is turned off for GET.ride. Open Settings > Location and choose While Using the App.';
+      'GET.ride-க்கு இருப்பிடம் முடக்கப்பட்டுள்ளது. அமைப்புகள் > இருப்பிடம் திறந்து ஆப்ஸைப் பயன்படுத்தும்போது என்பதைத் தேர்வுசெய்யவும்.';
 
   @override
   String get kPermissionAskLocationAndroid =>
-      'Location is turned off for GET.ride. Open Settings > Permissions > Location and choose Allow while using the app.';
+      'GET.ride-க்கு இருப்பிடம் முடக்கப்பட்டுள்ளது. அமைப்புகள் > அனுமதிகள் > இருப்பிடம் திறந்து ஆப்ஸைப் பயன்படுத்தும்போது மட்டும் அனுமதி என்பதைத் தேர்வுசெய்யவும்.';
 
   @override
   String get kPermissionAskNotificationsIos =>
-      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on Allow Notifications.';
+      'GET.ride-க்கு அறிவிப்புகள் முடக்கப்பட்டுள்ளன. அமைப்புகள் > அறிவிப்புகள் திறந்து அறிவிப்புகளை அனுமதி என்பதை இயக்கவும்.';
 
   @override
   String get kPermissionAskNotificationsAndroid =>
-      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on All GET.ride notifications.';
+      'GET.ride-க்கு அறிவிப்புகள் முடக்கப்பட்டுள்ளன. அமைப்புகள் > அறிவிப்புகள் திறந்து எல்லா GET.ride அறிவிப்புகளும் என்பதை இயக்கவும்.';
 
   @override
   String get kPermissionAskHintWeb =>
-      'Blocked by your browser: use the lock icon next to the address.';
+      'உங்கள் உலாவியால் தடுக்கப்பட்டது: முகவரிக்கு அருகிலுள்ள பூட்டு ஐகானைப் பயன்படுத்தவும்.';
 
   @override
   String get kPermissionAskHintLocation =>
-      'Refused before, so your phone won\'t ask again. Allow it in Settings.';
+      'முன்பு மறுக்கப்பட்டது, எனவே உங்கள் தொலைபேசி மீண்டும் கேட்காது. அமைப்புகளில் அனுமதிக்கவும்.';
 
   @override
   String get kPermissionAskHintNotifications =>
-      'Refused before, so your phone won\'t ask again. Turn them on in Settings.';
+      'முன்பு மறுக்கப்பட்டது, எனவே உங்கள் தொலைபேசி மீண்டும் கேட்காது. அமைப்புகளில் அவற்றை இயக்கவும்.';
 
   @override
-  String get kPickupSlotsToday => 'Today';
+  String get kPickupSlotsToday => 'இன்று';
 
   @override
-  String get kPrintersNameTooLong => 'Name must be 60 characters or fewer.';
+  String get kPrintersNameTooLong =>
+      'பெயர் 60 எழுத்துகள் அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.';
 
   @override
-  String get kPrintersEnterIp => 'Enter the printer\'s IP address.';
+  String get kPrintersEnterIp => 'பிரிண்டரின் IP முகவரியை உள்ளிடவும்.';
 
   @override
-  String get kPrintersValidHost => 'Enter a valid IP address or hostname.';
+  String get kPrintersValidHost =>
+      'சரியான IP முகவரி அல்லது ஹோஸ்ட் பெயரை உள்ளிடவும்.';
 
   @override
   String get kPrintersPort =>
-      'Port must be a whole number between 1 and 65535.';
+      'போர்ட் 1 முதல் 65535 வரையிலான முழு எண்ணாக இருக்க வேண்டும்.';
 
   @override
-  String get kPrintersPickScan => 'Pick the printer from the scan.';
+  String get kPrintersPickScan => 'ஸ்கேனிலிருந்து பிரிண்டரைத் தேர்வுசெய்யவும்.';
 
   @override
-  String get kPrintersPickPaired => 'Pick the printer from the paired devices.';
+  String get kPrintersPickPaired =>
+      'இணைக்கப்பட்ட சாதனங்களிலிருந்து பிரிண்டரைத் தேர்வுசெய்யவும்.';
 
   @override
   String get kPrintersIsReader =>
-      'That device is your OBD-II reader, not a printer. Pick the printer instead.';
+      'அந்தச் சாதனம் உங்கள் OBD-II ரீடர், பிரிண்டர் அல்ல. அதற்குப் பதில் பிரிண்டரைத் தேர்வுசெய்யவும்.';
 
   @override
   String get kPrintersBrowser =>
-      'A browser cannot print to a receipt printer. Use the phone app.';
+      'உலாவியால் ரசீது பிரிண்டரில் அச்சிட முடியாது. தொலைபேசிச் செயலியைப் பயன்படுத்தவும்.';
 
   @override
   String get kPrintersIphoneClassic =>
-      'An iPhone only talks to classic Bluetooth printers that are Apple MFi certified. Use a Bluetooth LE or Wi-Fi printer.';
+      'Apple MFi சான்றிதழ் பெற்ற கிளாசிக் Bluetooth பிரிண்டர்களுடன் மட்டுமே iPhone இணையும். Bluetooth LE அல்லது Wi-Fi பிரிண்டரைப் பயன்படுத்தவும்.';
 
   @override
   String get kPrintersClassicAndroidOnly =>
-      'Classic Bluetooth printers work from the Android phone app. Use a Bluetooth LE or Wi-Fi printer here.';
+      'கிளாசிக் Bluetooth பிரிண்டர்கள் Android தொலைபேசிச் செயலியில் இயங்கும். இங்கே Bluetooth LE அல்லது Wi-Fi பிரிண்டரைப் பயன்படுத்தவும்.';
 
   @override
   String kPrintersNotSupported(String label) {
-    return '$label printers are not supported.';
+    return '$label பிரிண்டர்கள் ஆதரிக்கப்படவில்லை.';
   }
 
   @override
   String get kPrintersNotBonded =>
-      'Pair the printer in Android Bluetooth settings first, then pick it again here.';
+      'முதலில் Android Bluetooth அமைப்புகளில் பிரிண்டரை இணைத்து, பிறகு இங்கே மீண்டும் தேர்வுசெய்யவும்.';
 
   @override
-  String get kPrintersBluetoothOff => 'Bluetooth is off. Turn it on to print.';
+  String get kPrintersBluetoothOff =>
+      'Bluetooth முடக்கப்பட்டுள்ளது. அச்சிட அதை இயக்கவும்.';
 
   @override
   String get kPrintersPermission =>
-      'GET.ride is not allowed to use Bluetooth. Allow \"Nearby devices\" in the phone\'s settings for this app.';
+      'GET.ride-க்கு Bluetooth பயன்படுத்த அனுமதி இல்லை. தொலைபேசி அமைப்புகளில் இந்தச் செயலிக்கு \"அருகிலுள்ள சாதனங்கள்\" என்பதை அனுமதிக்கவும்.';
 
   @override
-  String get kPrintersNoBluetooth => 'This phone has no Bluetooth.';
+  String get kPrintersNoBluetooth => 'இந்தத் தொலைபேசியில் Bluetooth இல்லை.';
 
   @override
   String kPrintersOutOfRange(String name) {
-    return '$name is off or out of range. Switch it on, keep it close to this phone and make sure no other phone is connected to it.';
+    return '$name அணைக்கப்பட்டுள்ளது அல்லது வரம்புக்கு வெளியே உள்ளது. அதை இயக்கி, இந்தத் தொலைபேசிக்கு அருகில் வைத்து, வேறு எந்தத் தொலைபேசியும் அதனுடன் இணைக்கப்படவில்லை என்பதை உறுதிசெய்யவும்.';
   }
 
   @override
   String kPrintersDropped(String name) {
-    return 'The connection to $name dropped while printing. Check the printer and try again.';
+    return 'அச்சிடும்போது $name உடனான இணைப்பு துண்டிக்கப்பட்டது. பிரிண்டரைச் சரிபார்த்து மீண்டும் முயலவும்.';
   }
 
   @override
   String kPrintersCouldNotPrint(String name) {
-    return 'Could not print to $name.';
+    return '$name-இல் அச்சிட முடியவில்லை.';
   }
 
   @override
   String kPrintersCouldNotPrintWhy(String name, String message) {
-    return 'Could not print to $name: $message.';
+    return '$name-இல் அச்சிட முடியவில்லை: $message.';
   }
 
   @override
   String get kServerTimeoutMessage =>
-      'The server is taking too long to answer. Please try again.';
+      'சர்வர் பதிலளிக்க அதிக நேரம் எடுக்கிறது. மீண்டும் முயலவும்.';
 
   @override
   String get kServerTimeoutUnconfirmed =>
-      'The server didn\'t confirm this in time. It may still have gone through, so check your wallet history before trying again.';
+      'சர்வர் இதைச் சரியான நேரத்தில் உறுதிப்படுத்தவில்லை. இது ஏற்கெனவே நடந்திருக்கலாம், எனவே மீண்டும் முயலும் முன் உங்கள் வாலட் வரலாற்றைச் சரிபார்க்கவும்.';
 
   @override
-  String get kRideShareLooking => 'Looking for a driver';
+  String get kRideShareLooking => 'ஓட்டுநரைத் தேடுகிறது';
 
   @override
-  String get kRideShareDriverOnWay => 'The driver is on the way to the pickup';
+  String get kRideShareDriverOnWay =>
+      'ஓட்டுநர் ஏற்றும் இடத்துக்கு வந்துகொண்டிருக்கிறார்';
 
   @override
   String kRideShareNamedDriverOnWay(String driver) {
-    return '$driver is on the way to the pickup';
+    return '$driver ஏற்றும் இடத்துக்கு வந்துகொண்டிருக்கிறார்';
   }
 
   @override
-  String get kRideShareDriverArrived => 'The driver has arrived at the pickup';
+  String get kRideShareDriverArrived =>
+      'ஓட்டுநர் ஏற்றும் இடத்துக்கு வந்துவிட்டார்';
 
   @override
   String kRideShareNamedDriverArrived(String driver) {
-    return '$driver has arrived at the pickup';
+    return '$driver ஏற்றும் இடத்துக்கு வந்துவிட்டார்';
   }
 
   @override
   String kRideShareOnTrip(String passenger, String drop) {
-    return '$passenger is on the way to $drop';
+    return '$passenger $drop-க்குச் சென்றுகொண்டிருக்கிறார்';
   }
 
   @override
   String kRideShareArrived(String passenger, String drop) {
-    return '$passenger arrived at $drop';
+    return '$passenger $drop-ஐ அடைந்தார்';
   }
 
   @override
-  String get kRideShareCancelled => 'This ride was cancelled';
+  String get kRideShareCancelled => 'இந்தப் பயணம் ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kRideShareExpired => 'No driver was found for this ride';
+  String get kRideShareExpired => 'இந்தப் பயணத்துக்கு ஓட்டுநர் கிடைக்கவில்லை';
 
   @override
-  String get kAccountRepositoryNotSignedIn => 'Not signed in';
+  String get kAccountRepositoryNotSignedIn => 'உள்நுழையவில்லை';
 
   @override
-  String get kAccountRepositorySendPhotoVideo => 'Send a photo or a video.';
+  String get kAccountRepositorySendPhotoVideo =>
+      'புகைப்படம் அல்லது வீடியோவை அனுப்பவும்.';
 
   @override
-  String get kAccountRepositoryNothingRecorded => 'Nothing was recorded.';
+  String get kAccountRepositoryNothingRecorded => 'எதுவும் பதிவாகவில்லை.';
 
   @override
   String kVehicleScanSupported(String base) {
-    return 'Supported parameters $base';
+    return 'ஆதரிக்கப்படும் அளவுருக்கள் $base';
   }
 
   @override
-  String get kVehicleScanReading => 'Reading parameters';
+  String get kVehicleScanReading => 'அளவுருக்களைப் படிக்கிறது';
 
   @override
-  String get kVehicleScanMonitors => 'Readiness monitors';
+  String get kVehicleScanMonitors => 'தயார்நிலைக் கண்காணிப்புகள்';
 
   @override
-  String get kVehicleScanIdentity => 'Vehicle identity';
+  String get kVehicleScanIdentity => 'வாகன அடையாளம்';
 
   @override
   String kAppBuildsBuild(String build) {
-    return 'Build $build';
+    return 'பில்ட் $build';
   }
 
   @override
-  String get kAppBuildsLatestBuild => 'Latest build';
+  String get kAppBuildsLatestBuild => 'சமீபத்திய பில்ட்';
 
   @override
   String kAppBuildsShareText(String build, String platform, String url) {
-    return 'Install GET.ride $build for $platform: $url';
+    return '$platform-க்கு GET.ride $build நிறுவவும்: $url';
   }
 
   @override
   String kAppBuildsNoBuild(String platform) {
-    return 'No build has been published for $platform yet.';
+    return '$platform-க்கு இன்னும் எந்தப் பில்டும் வெளியிடப்படவில்லை.';
   }
 
   @override
   String get kAppBuildsIosStoreSigned =>
-      'This iPhone build is App Store signed: it can be downloaded (for Transporter), but not installed directly. Use TestFlight, or add an Ad Hoc profile to the release workflow.';
+      'இந்த iPhone பில்ட் App Store கையொப்பம் கொண்டது: பதிவிறக்கலாம் (Transporter-க்கு), ஆனால் நேரடியாக நிறுவ முடியாது. TestFlight பயன்படுத்தவும், அல்லது வெளியீட்டுப் பணிப்பாய்வில் Ad Hoc சுயவிவரத்தைச் சேர்க்கவும்.';
 
   @override
   String get kAppBuildsIosHint =>
-      'Open this page in Safari on the iPhone and tap Install. It only installs on iPhones registered in the Ad Hoc profile.';
+      'iPhone-இல் Safari-யில் இந்தப் பக்கத்தைத் திறந்து நிறுவு என்பதைத் தட்டவும். Ad Hoc சுயவிவரத்தில் பதிவுசெய்யப்பட்ட iPhone-களில் மட்டுமே நிறுவப்படும்.';
 
   @override
   String get kAppBuildsAndroidHint =>
-      'Open this page on the Android phone and tap Install, then allow installs from your browser when asked. If GET.ride from Google Play is installed, remove it first: this build is signed differently.';
+      'Android தொலைபேசியில் இந்தப் பக்கத்தைத் திறந்து நிறுவு என்பதைத் தட்டவும், கேட்கும்போது உங்கள் உலாவியிலிருந்து நிறுவ அனுமதிக்கவும். Google Play-இலிருந்து GET.ride நிறுவப்பட்டிருந்தால், முதலில் அதை நீக்கவும்: இந்தப் பில்ட் வேறுவிதமாகக் கையொப்பமிடப்பட்டுள்ளது.';
 
   @override
-  String get kBusinessAccountsRoleAdmin => 'Admin';
+  String get kBusinessAccountsRoleAdmin => 'நிர்வாகி';
 
   @override
-  String get kBusinessAccountsRoleBooker => 'Booker';
+  String get kBusinessAccountsRoleBooker => 'முன்பதிவாளர்';
 
   @override
-  String get kBusinessAccountsRoleRider => 'Rider';
+  String get kBusinessAccountsRoleRider => 'பயணி';
 
   @override
   String get kBusinessAccountsRoleAdminHelp =>
-      'Manages members, rules and invoices; books anything allowed';
+      'உறுப்பினர்கள், விதிகள், விலைப்பட்டியல்களை நிர்வகிப்பார்; அனுமதிக்கப்பட்ட எதையும் முன்பதிவு செய்வார்';
 
   @override
   String get kBusinessAccountsRoleBookerHelp =>
-      'Books for themselves and for others';
+      'தனக்கும் மற்றவர்களுக்கும் முன்பதிவு செய்வார்';
 
   @override
-  String get kBusinessAccountsRoleRiderHelp => 'Books rides for themselves';
+  String get kBusinessAccountsRoleRiderHelp =>
+      'தனக்கு மட்டும் பயணங்களை முன்பதிவு செய்வார்';
 
   @override
   String get kBusinessAccountsPickDifferentHours =>
-      'Pick different hours for from and until.';
+      'தொடக்கத்துக்கும் முடிவுக்கும் வெவ்வேறு நேரங்களைத் தேர்வுசெய்யவும்.';
 
   @override
-  String get kBusinessAccountsNoLimit => 'No limit';
+  String get kBusinessAccountsNoLimit => 'வரம்பு இல்லை';
 
   @override
   String kBusinessAccountsPerMonth(String amount) {
-    return '$amount / month';
+    return '$amount / மாதம்';
   }
 
   @override
   String kBusinessAccountsDefaultLimit(String limit) {
-    return 'Default ($limit)';
+    return 'இயல்புநிலை ($limit)';
   }
 
   @override
   String kBusinessAccountsAmountSoFar(String amount) {
-    return '$amount (so far)';
+    return '$amount (இதுவரை)';
   }
 
   @override
   String kBusinessAccountsTripsOne(String count) {
-    return '$count trip';
+    return '$count பயணம்';
   }
 
   @override
   String kBusinessAccountsTripsMany(String count) {
-    return '$count trips';
+    return '$count பயணங்கள்';
   }
 
   @override
   String kBusinessAccountsDeliveriesOne(String count) {
-    return '$count delivery';
+    return '$count டெலிவரி';
   }
 
   @override
   String kBusinessAccountsDeliveriesMany(String count) {
-    return '$count deliveries';
+    return '$count டெலிவரிகள்';
   }
 
   @override
   String kBusinessAccountsPrepaidWallet(String balance) {
-    return 'Prepaid wallet $balance';
+    return 'முன்கட்டண வாலட் $balance';
   }
 
   @override
   String kBusinessAccountsDueInDays(String days) {
-    return 'Due in $days days';
+    return '$days நாட்களில் செலுத்த வேண்டும்';
   }
 
   @override
-  String get kCityRideExtrasYourDriver => 'your driver';
+  String get kCityRideExtrasYourDriver => 'உங்கள் ஓட்டுநர்';
 
   @override
-  String get kCityRideExtrasAllToYourDriver => 'All of it goes to your driver.';
+  String get kCityRideExtrasAllToYourDriver =>
+      'அனைத்தும் உங்கள் ஓட்டுநருக்குச் செல்லும்.';
 
   @override
   String kCityRideExtrasAllToName(String name) {
-    return 'All of it goes to $name.';
+    return 'அனைத்தும் $name-க்குச் செல்லும்.';
   }
 
   @override
   String kCityRideExtrasYourDriverGetsPct(String percent) {
-    return 'Your driver gets $percent% of it.';
+    return 'அதில் $percent% உங்கள் ஓட்டுநருக்குக் கிடைக்கும்.';
   }
 
   @override
   String kCityRideExtrasNameGetsPct(String name, String percent) {
-    return '$name gets $percent% of it.';
+    return 'அதில் $percent% $name-க்குக் கிடைக்கும்.';
   }
 
   @override
   String kCityRideExtrasTipLaterOne(String days) {
-    return 'You can also tip from the receipt for $days day.';
+    return '$days நாள் வரை ரசீதிலிருந்தும் டிப் கொடுக்கலாம்.';
   }
 
   @override
   String kCityRideExtrasTipLaterMany(String days) {
-    return 'You can also tip from the receipt for $days days.';
+    return '$days நாட்கள் வரை ரசீதிலிருந்தும் டிப் கொடுக்கலாம்.';
   }
 
   @override
   String get kCityRideExtrasTipNoBalance =>
-      'Not enough balance for this tip. Top up, or pick the other balance.';
+      'இந்த டிப்புக்குப் போதுமான இருப்பு இல்லை. டாப் அப் செய்யவும், அல்லது மற்ற இருப்பைத் தேர்வுசெய்யவும்.';
 
   @override
   String get kCityRideExtrasTipExpired =>
-      'The time to tip this trip has passed.';
+      'இந்தப் பயணத்துக்கு டிப் கொடுக்கும் நேரம் முடிந்துவிட்டது.';
 
   @override
   String get kCityRideExtrasTipAmount =>
-      'That amount can\'t be given as a tip here.';
+      'அந்தத் தொகையை இங்கே டிப்பாகக் கொடுக்க முடியாது.';
 
   @override
-  String get kCityRideExtrasTipOff => 'Tips aren\'t taken here.';
+  String get kCityRideExtrasTipOff => 'இங்கே டிப் ஏற்கப்படுவதில்லை.';
 
   @override
-  String get kCityRideExtrasTipOwnTrip => 'You can\'t tip your own trip.';
+  String get kCityRideExtrasTipOwnTrip =>
+      'உங்கள் சொந்தப் பயணத்துக்கு டிப் கொடுக்க முடியாது.';
 
   @override
   String get kCityRideExtrasCoinUnavailable =>
-      'GET.coin can\'t be used right now.';
+      'GET.coin இப்போது பயன்படுத்த முடியாது.';
 
   @override
-  String get kCityRideExtrasTipFailed =>
-      'The tip didn\'t go through. Please try again.';
+  String get kCityRideExtrasTipFailed => 'டிப் செல்லவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String kCityRideExtrasWaitingRuleOne(
@@ -28744,7 +28876,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waiting: the first $free minute after your driver arrives are free, then $perMinute a minute (up to $cap). Scheduled rides count from the booked time.';
+    return 'காத்திருப்பு: உங்கள் ஓட்டுநர் வந்த பிறகு முதல் $free நிமிடம் இலவசம், பிறகு நிமிடத்துக்கு $perMinute ($cap வரை). திட்டமிட்ட பயணங்கள் முன்பதிவு செய்த நேரத்திலிருந்து கணக்கிடப்படும்.';
   }
 
   @override
@@ -28753,25 +28885,26 @@ class AppLocalizationsTa extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waiting: the first $free minutes after your driver arrives are free, then $perMinute a minute (up to $cap). Scheduled rides count from the booked time.';
+    return 'காத்திருப்பு: உங்கள் ஓட்டுநர் வந்த பிறகு முதல் $free நிமிடங்கள் இலவசம், பிறகு நிமிடத்துக்கு $perMinute ($cap வரை). திட்டமிட்ட பயணங்கள் முன்பதிவு செய்த நேரத்திலிருந்து கணக்கிடப்படும்.';
   }
 
   @override
   String get kCityRideExtrasWaitingStartsAtBooked =>
-      'Waiting starts at the booked time';
+      'காத்திருப்பு முன்பதிவு நேரத்தில் தொடங்கும்';
 
   @override
-  String get kCityRideExtrasWaitingCapped => 'Waiting charge (at its most)';
+  String get kCityRideExtrasWaitingCapped =>
+      'காத்திருப்புக் கட்டணம் (அதிகபட்சத்தில்)';
 
   @override
-  String get kCityRideExtrasWaitingRunning => 'Waiting charge running';
+  String get kCityRideExtrasWaitingRunning => 'காத்திருப்புக் கட்டணம் ஓடுகிறது';
 
   @override
-  String get kCityRideExtrasFreeWaiting => 'Free waiting';
+  String get kCityRideExtrasFreeWaiting => 'இலவசக் காத்திருப்பு';
 
   @override
   String kCityRideExtrasFreeLeft(String time) {
-    return '$time free left';
+    return 'இலவசம் $time மீதம்';
   }
 
   @override
@@ -28781,34 +28914,34 @@ class AppLocalizationsTa extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waited $minutes min. Free $free min, then $perMinute a minute, up to $cap.';
+    return '$minutes நிமிடம் காத்திருந்தது. $free நிமிடம் இலவசம், பிறகு நிமிடத்துக்கு $perMinute, $cap வரை.';
   }
 
   @override
   String get kCityRideExtrasTooFarToArrive =>
-      'You\'re too far from the pickup to tap Arrived. Get closer first.';
+      'வந்துவிட்டேன் என்று தட்ட நீங்கள் ஏற்றும் இடத்திலிருந்து மிகத் தொலைவில் உள்ளீர்கள். முதலில் அருகில் செல்லவும்.';
 
   @override
-  String get kCityRideExtrasLuggageFree => 'Free';
+  String get kCityRideExtrasLuggageFree => 'இலவசம்';
 
   @override
   String kCityRideExtrasLuggageFreeThen(String free, String price) {
-    return '$free free, then $price a bag';
+    return '$free இலவசம், பிறகு ஒரு பைக்கு $price';
   }
 
   @override
   String kCityRideExtrasLuggagePerBag(String price) {
-    return '$price a bag';
+    return 'ஒரு பைக்கு $price';
   }
 
   @override
   String kCityRideExtrasBagsOne(String count) {
-    return '$count bag';
+    return '$count பை';
   }
 
   @override
   String kCityRideExtrasBagsMany(String count) {
-    return '$count bags';
+    return '$count பைகள்';
   }
 
   @override
@@ -28821,1021 +28954,1036 @@ class AppLocalizationsTa extends AppLocalizations {
   String get kDateOrderBoxYear => 'YYYY';
 
   @override
-  String get kDateOrderPartDay => 'day';
+  String get kDateOrderPartDay => 'நாள்';
 
   @override
-  String get kDateOrderPartMonth => 'month';
+  String get kDateOrderPartMonth => 'மாதம்';
 
   @override
-  String get kDateOrderPartYear => 'year';
+  String get kDateOrderPartYear => 'ஆண்டு';
 
   @override
-  String get kDateOrderJan => 'Jan';
+  String get kDateOrderJan => 'ஜன';
 
   @override
-  String get kDateOrderFeb => 'Feb';
+  String get kDateOrderFeb => 'பிப்';
 
   @override
-  String get kDateOrderMar => 'Mar';
+  String get kDateOrderMar => 'மார்';
 
   @override
-  String get kDateOrderApr => 'Apr';
+  String get kDateOrderApr => 'ஏப்';
 
   @override
-  String get kDateOrderMayShort => 'May';
+  String get kDateOrderMayShort => 'மே';
 
   @override
-  String get kDateOrderJun => 'Jun';
+  String get kDateOrderJun => 'ஜூன்';
 
   @override
-  String get kDateOrderJul => 'Jul';
+  String get kDateOrderJul => 'ஜூலை';
 
   @override
-  String get kDateOrderAug => 'Aug';
+  String get kDateOrderAug => 'ஆக';
 
   @override
-  String get kDateOrderSep => 'Sep';
+  String get kDateOrderSep => 'செப்';
 
   @override
-  String get kDateOrderOct => 'Oct';
+  String get kDateOrderOct => 'அக்';
 
   @override
-  String get kDateOrderNov => 'Nov';
+  String get kDateOrderNov => 'நவ';
 
   @override
-  String get kDateOrderDec => 'Dec';
+  String get kDateOrderDec => 'டிச';
 
   @override
-  String get kDateOrderJanuary => 'January';
+  String get kDateOrderJanuary => 'ஜனவரி';
 
   @override
-  String get kDateOrderFebruary => 'February';
+  String get kDateOrderFebruary => 'பிப்ரவரி';
 
   @override
-  String get kDateOrderMarch => 'March';
+  String get kDateOrderMarch => 'மார்ச்';
 
   @override
-  String get kDateOrderApril => 'April';
+  String get kDateOrderApril => 'ஏப்ரல்';
 
   @override
-  String get kDateOrderMay => 'May';
+  String get kDateOrderMay => 'மே';
 
   @override
-  String get kDateOrderJune => 'June';
+  String get kDateOrderJune => 'ஜூன்';
 
   @override
-  String get kDateOrderJuly => 'July';
+  String get kDateOrderJuly => 'ஜூலை';
 
   @override
-  String get kDateOrderAugust => 'August';
+  String get kDateOrderAugust => 'ஆகஸ்ட்';
 
   @override
-  String get kDateOrderSeptember => 'September';
+  String get kDateOrderSeptember => 'செப்டம்பர்';
 
   @override
-  String get kDateOrderOctober => 'October';
+  String get kDateOrderOctober => 'அக்டோபர்';
 
   @override
-  String get kDateOrderNovember => 'November';
+  String get kDateOrderNovember => 'நவம்பர்';
 
   @override
-  String get kDateOrderDecember => 'December';
+  String get kDateOrderDecember => 'டிசம்பர்';
 
   @override
-  String get kDateOrderMon => 'Mon';
+  String get kDateOrderMon => 'திங்';
 
   @override
-  String get kDateOrderTue => 'Tue';
+  String get kDateOrderTue => 'செவ்';
 
   @override
-  String get kDateOrderWed => 'Wed';
+  String get kDateOrderWed => 'புத';
 
   @override
-  String get kDateOrderThu => 'Thu';
+  String get kDateOrderThu => 'வியா';
 
   @override
-  String get kDateOrderFri => 'Fri';
+  String get kDateOrderFri => 'வெள்';
 
   @override
-  String get kDateOrderSat => 'Sat';
+  String get kDateOrderSat => 'சனி';
 
   @override
-  String get kDateOrderSun => 'Sun';
+  String get kDateOrderSun => 'ஞாயி';
 
   @override
-  String get kDateOrderEnterDate => 'Enter the date';
+  String get kDateOrderEnterDate => 'தேதியை உள்ளிடவும்';
 
   @override
-  String get kDateOrderEnterDayMonthYear => 'Enter the day, month and year';
+  String get kDateOrderEnterDayMonthYear => 'நாள், மாதம், ஆண்டை உள்ளிடவும்';
 
   @override
-  String get kDateOrderEnterDayMonth => 'Enter the day and month';
+  String get kDateOrderEnterDayMonth => 'நாள், மாதத்தை உள்ளிடவும்';
 
   @override
-  String get kDateOrderEnterDayYear => 'Enter the day and year';
+  String get kDateOrderEnterDayYear => 'நாள், ஆண்டை உள்ளிடவும்';
 
   @override
-  String get kDateOrderEnterMonthYear => 'Enter the month and year';
+  String get kDateOrderEnterMonthYear => 'மாதம், ஆண்டை உள்ளிடவும்';
 
   @override
-  String get kDateOrderEnterDay => 'Enter the day';
+  String get kDateOrderEnterDay => 'நாளை உள்ளிடவும்';
 
   @override
-  String get kDateOrderEnterMonth => 'Enter the month';
+  String get kDateOrderEnterMonth => 'மாதத்தை உள்ளிடவும்';
 
   @override
-  String get kDateOrderEnterYear => 'Enter the year';
+  String get kDateOrderEnterYear => 'ஆண்டை உள்ளிடவும்';
 
   @override
   String get kDateOrderYearFourDigits =>
-      'Enter the year as 4 digits, e.g. 2027';
+      'ஆண்டை 4 இலக்கங்களில் உள்ளிடவும், எ.கா. 2027';
 
   @override
-  String get kDateOrderMonthRange => 'The month must be 01 to 12';
+  String get kDateOrderMonthRange => 'மாதம் 01 முதல் 12 வரை இருக்க வேண்டும்';
 
   @override
-  String get kDateOrderDayRange => 'The day must be 01 to 31';
+  String get kDateOrderDayRange => 'நாள் 01 முதல் 31 வரை இருக்க வேண்டும்';
 
   @override
   String kDateOrderNotRealDate(String day, String month, String year) {
-    return '$day $month $year is not a real date';
+    return '$day $month $year என்பது உண்மையான தேதி அல்ல';
   }
 
   @override
   String kDateOrderNotRealDateLeap(String day, String month, String year) {
-    return '$day $month $year is not a real date ($year is not a leap year)';
+    return '$day $month $year என்பது உண்மையான தேதி அல்ல ($year லீப் ஆண்டு அல்ல)';
   }
 
   @override
-  String get kDateOrderNotInPast => 'The date can\'t be in the past';
+  String get kDateOrderNotInPast => 'தேதி கடந்த காலத்தில் இருக்கக் கூடாது';
 
   @override
   String kDateOrderNotBefore(String date) {
-    return 'The date can\'t be before $date';
+    return 'தேதி $date-க்கு முன் இருக்கக் கூடாது';
   }
 
   @override
-  String get kDateOrderNotInFuture => 'The date can\'t be in the future';
+  String get kDateOrderNotInFuture => 'தேதி எதிர்காலத்தில் இருக்கக் கூடாது';
 
   @override
   String kDateOrderNotAfter(String date) {
-    return 'The date can\'t be after $date';
+    return 'தேதி $date-க்குப் பிறகு இருக்கக் கூடாது';
   }
 
   @override
   String kFareInfoPerKm(String amount) {
-    return 'Fare per km: $amount';
+    return 'கி.மீ.க்குக் கட்டணம்: $amount';
   }
 
   @override
   String kFareInfoPerMinute(String amount) {
-    return 'Fare per minute: $amount';
+    return 'நிமிடத்துக்குக் கட்டணம்: $amount';
   }
 
   @override
   String kFareInfoMinimumFare(String amount) {
-    return 'Minimum fare: $amount';
+    return 'குறைந்தபட்சக் கட்டணம்: $amount';
   }
 
   @override
   String kFareInfoBaseFare(String amount) {
-    return 'Base fare: $amount';
+    return 'அடிப்படைக் கட்டணம்: $amount';
   }
 
   @override
   String kFareInfoBookingFee(String amount) {
-    return 'Booking fee: $amount';
+    return 'முன்பதிவுக் கட்டணம்: $amount';
   }
 
   @override
   String kFareInfoFlagFall(String amount) {
-    return 'Flag fall (first km): $amount';
+    return 'தொடக்கக் கட்டணம் (முதல் கி.மீ.): $amount';
   }
 
   @override
   String kFareInfoTaxiThen(String amount) {
-    return 'Then: $amount per 200 m or 36 s';
+    return 'பிறகு: ஒவ்வொரு 200 மீ அல்லது 36 வி-க்கு $amount';
   }
 
   @override
   String get kFareInfoMeteredNote =>
-      'The fare in the app is an estimate. The final fare is based on the taximeter. The fare on the taximeter may be higher due to traffic and other factors.';
+      'செயலியில் உள்ள கட்டணம் ஒரு மதிப்பீடு. இறுதிக் கட்டணம் டாக்சி மீட்டரின் அடிப்படையில் இருக்கும். போக்குவரத்து மற்றும் பிற காரணங்களால் மீட்டர் கட்டணம் அதிகமாக இருக்கலாம்.';
 
   @override
-  String get kFareInfoNotesTitle => 'Fares in the app:';
+  String get kFareInfoNotesTitle => 'செயலியில் உள்ள கட்டணங்கள்:';
 
   @override
-  String get kFareInfoNoteTraffic => 'take traffic into account';
+  String get kFareInfoNoteTraffic => 'போக்குவரத்தைக் கணக்கில் கொள்ளும்';
 
   @override
   String get kFareInfoNoteBeforeRide =>
-      'are calculated before your ride starts';
+      'உங்கள் பயணம் தொடங்கும் முன் கணக்கிடப்படும்';
 
   @override
-  String get kFareInfoNoteNoTolls => 'do not include tolls or waiting fees';
+  String get kFareInfoNoteNoTolls =>
+      'சுங்கக் கட்டணம் அல்லது காத்திருப்புக் கட்டணம் சேர்க்கப்படாது';
 
   @override
-  String get kFareInfoHighDemand => 'High demand — fare is higher';
+  String get kFareInfoHighDemand => 'அதிகத் தேவை — கட்டணம் அதிகம்';
 
   @override
-  String get kFareInfoLowDemand => 'Low demand — fare is lower';
+  String get kFareInfoLowDemand => 'குறைந்த தேவை — கட்டணம் குறைவு';
 
   @override
   String get kFareInfoHighDemandDetail =>
-      'High demand — fare is temporarily higher';
+      'அதிகத் தேவை — கட்டணம் தற்காலிகமாக அதிகம்';
 
   @override
   String get kFareInfoLowDemandDetail =>
-      'Low demand — fare is temporarily lower';
+      'குறைந்த தேவை — கட்டணம் தற்காலிகமாகக் குறைவு';
 
   @override
   String kFareInfoIncludesHighDemand(String amount) {
-    return 'Includes high demand +$amount';
+    return 'அதிகத் தேவை +$amount உட்பட';
   }
 
   @override
   String kFareInfoHigherByPct(String percent) {
-    return 'Fares are $percent% higher right now because of demand and traffic on this route. They come back down as it eases.';
+    return 'இந்த வழித்தடத்தில் தேவை மற்றும் போக்குவரத்து காரணமாகக் கட்டணங்கள் இப்போது $percent% அதிகம். நிலைமை தணிந்ததும் குறையும்.';
   }
 
   @override
   String get kFareInfoHigher =>
-      'Fares are higher right now because of demand and traffic on this route. They come back down as it eases.';
+      'இந்த வழித்தடத்தில் தேவை மற்றும் போக்குவரத்து காரணமாகக் கட்டணங்கள் இப்போது அதிகம். நிலைமை தணிந்ததும் குறையும்.';
 
   @override
-  String get kFareOfferEnterFare => 'Enter your fare';
+  String get kFareOfferEnterFare => 'உங்கள் கட்டணத்தை உள்ளிடவும்';
 
   @override
   String kFareOfferMinimum(String amount) {
-    return 'Minimum fare is $amount';
+    return 'குறைந்தபட்சக் கட்டணம் $amount';
   }
 
   @override
   String kFareOfferMaximum(String amount) {
-    return 'Maximum fare is $amount';
+    return 'அதிகபட்சக் கட்டணம் $amount';
   }
 
   @override
-  String get kLivenessTurnLeft => 'Turn your head to your left';
+  String get kLivenessTurnLeft => 'உங்கள் தலையை இடப்பக்கம் திருப்பவும்';
 
   @override
-  String get kLivenessTurnRight => 'Turn your head to your right';
+  String get kLivenessTurnRight => 'உங்கள் தலையை வலப்பக்கம் திருப்பவும்';
 
   @override
-  String get kLivenessLookUp => 'Look up';
+  String get kLivenessLookUp => 'மேலே பாருங்கள்';
 
   @override
-  String get kLivenessLookDown => 'Look down';
+  String get kLivenessLookDown => 'கீழே பாருங்கள்';
 
   @override
-  String get kLivenessBlink => 'Blink slowly';
+  String get kLivenessBlink => 'மெதுவாகக் கண் சிமிட்டவும்';
 
   @override
-  String get kLivenessFaceInFrame => 'Put your face in the frame';
+  String get kLivenessFaceInFrame =>
+      'உங்கள் முகத்தைச் சட்டகத்துக்குள் வைக்கவும்';
 
   @override
-  String get kLivenessOnlyYou => 'Only you in the picture, please';
+  String get kLivenessOnlyYou => 'படத்தில் நீங்கள் மட்டும் இருக்கவும்';
 
   @override
-  String get kLivenessCloser => 'Come a little closer';
+  String get kLivenessCloser => 'சற்று அருகில் வாருங்கள்';
 
   @override
-  String get kLivenessLookStraight => 'Look straight at the camera';
+  String get kLivenessLookStraight => 'கேமராவை நேராகப் பாருங்கள்';
 
   @override
-  String get kLivenessBackToMiddle => 'Turn your head back to the middle';
+  String get kLivenessBackToMiddle =>
+      'உங்கள் தலையை மீண்டும் நடுவுக்குத் திருப்பவும்';
 
   @override
-  String get kLivenessChinUp => 'Lift your chin a little';
+  String get kLivenessChinUp => 'தாடையைச் சற்று உயர்த்தவும்';
 
   @override
-  String get kLivenessChinDown => 'Lower your chin a little';
+  String get kLivenessChinDown => 'தாடையைச் சற்றுக் குறைக்கவும்';
 
   @override
-  String get kLivenessOpenEyes => 'Open your eyes';
+  String get kLivenessOpenEyes => 'கண்களைத் திறக்கவும்';
 
   @override
-  String get kLivenessHoldStill => 'Hold still';
+  String get kLivenessHoldStill => 'அசையாமல் இருங்கள்';
 
   @override
-  String get kMeterConsoleUnknownDriver => 'DRIVER';
+  String get kMeterConsoleUnknownDriver => 'ஓட்டுநர்';
 
   @override
-  String get kMeterConsoleGpsReady => 'GPS ready';
+  String get kMeterConsoleGpsReady => 'GPS தயார்';
 
   @override
   String get kMeterConsoleGpsReadyMessage =>
-      'The meter measures the hire on the phone\'s own position.';
+      'மீட்டர் தொலைபேசியின் சொந்த இருப்பிடத்தைக் கொண்டு வாடகைப் பயணத்தை அளவிடும்.';
 
   @override
-  String get kMeterConsoleLocationOff => 'Location is off';
+  String get kMeterConsoleLocationOff => 'இருப்பிடம் முடக்கப்பட்டுள்ளது';
 
   @override
   String kMeterConsoleLocationOffMessage(String problem) {
-    return '$problem Allow location access for this app, then start the hire.';
+    return '$problem இந்தச் செயலிக்கு இருப்பிட அணுகலை அனுமதித்து, பிறகு வாடகைப் பயணத்தைத் தொடங்கவும்.';
   }
 
   @override
-  String get kMeterConsoleAcquiringGps => 'Acquiring GPS…';
+  String get kMeterConsoleAcquiringGps => 'GPS பெறுகிறது…';
 
   @override
   String get kMeterConsoleAcquiringGpsMessage =>
-      'No position has arrived yet. The hire starts by itself as soon as the phone has a fix.';
+      'இன்னும் இருப்பிடம் கிடைக்கவில்லை. தொலைபேசிக்கு இருப்பிடம் கிடைத்ததும் வாடகைப் பயணம் தானாகத் தொடங்கும்.';
 
   @override
-  String get kMeterConsoleVehicleLinked => 'Vehicle linked';
+  String get kMeterConsoleVehicleLinked => 'வாகனம் இணைக்கப்பட்டது';
 
   @override
   String get kMeterConsoleVehicleLinkedMessage =>
-      'The OBD-II reader is answering. The meter measures the hire on the vehicle\'s own speed.';
+      'OBD-II ரீடர் பதிலளிக்கிறது. மீட்டர் வாகனத்தின் சொந்த வேகத்தைக் கொண்டு வாடகைப் பயணத்தை அளவிடும்.';
 
   @override
-  String get kMeterConsoleConnecting => 'Connecting to the vehicle…';
+  String get kMeterConsoleConnecting => 'வாகனத்துடன் இணைக்கிறது…';
 
   @override
   String get kMeterConsoleConnectingMessage =>
-      'Linking the OBD-II reader. The hire starts by itself as soon as the vehicle answers.';
+      'OBD-II ரீடரை இணைக்கிறது. வாகனம் பதிலளித்ததும் வாடகைப் பயணம் தானாகத் தொடங்கும்.';
 
   @override
   String get kMeterConsoleNoReaderSaved =>
-      'No OBD-II reader is saved on this phone';
+      'இந்தத் தொலைபேசியில் OBD-II ரீடர் எதுவும் சேமிக்கப்படவில்லை';
 
   @override
   String kMeterConsoleReaderUnreachable(String error) {
-    return 'The reader could not be reached: $error';
+    return 'ரீடரை அணுக முடியவில்லை: $error';
   }
 
   @override
-  String get kMeterConsoleNoReaderConnected => 'No OBD-II reader is connected';
+  String get kMeterConsoleNoReaderConnected =>
+      'OBD-II ரீடர் எதுவும் இணைக்கப்படவில்லை';
 
   @override
-  String get kMeterConsoleNoVehicleLink => 'No vehicle link';
+  String get kMeterConsoleNoVehicleLink => 'வாகன இணைப்பு இல்லை';
 
   @override
   String kMeterConsoleNoLinkUseGps(String reason) {
-    return '$reason. Retry the reader, or start this hire on GPS.';
+    return '$reason. ரீடரை மீண்டும் முயலவும், அல்லது இந்த வாடகைப் பயணத்தை GPS-இல் தொடங்கவும்.';
   }
 
   @override
   String kMeterConsoleNoLinkObdRetry(String reason) {
-    return '$reason. This rate card bills on the vehicle\'s OBD-II reader only: retry the reader, or check it in the reader settings.';
+    return '$reason. இந்தக் கட்டண அட்டை வாகனத்தின் OBD-II ரீடர் மூலம் மட்டுமே கணக்கிடும்: ரீடரை மீண்டும் முயலவும், அல்லது ரீடர் அமைப்புகளில் சரிபார்க்கவும்.';
   }
 
   @override
   String kMeterConsoleNoLinkObdAdd(String reason) {
-    return '$reason. This rate card bills on the vehicle\'s OBD-II reader only: add one in the reader settings.';
+    return '$reason. இந்தக் கட்டண அட்டை வாகனத்தின் OBD-II ரீடர் மூலம் மட்டுமே கணக்கிடும்: ரீடர் அமைப்புகளில் ஒன்றைச் சேர்க்கவும்.';
   }
 
   @override
   String get kMyQrReferralDescription =>
-      'Friends who scan it sign up with your referral code.';
+      'இதை ஸ்கேன் செய்யும் நண்பர்கள் உங்கள் பரிந்துரைக் குறியீட்டுடன் பதிவுசெய்வார்கள்.';
 
   @override
   String get kMyQrMeDescription =>
-      'Passengers who scan it add you to their My Ride drivers.';
+      'இதை ஸ்கேன் செய்யும் பயணிகள் உங்களைத் தங்கள் My Ride ஓட்டுநர்களில் சேர்ப்பார்கள்.';
 
   @override
   String get kMyQrNowDescription =>
-      'Passengers who scan it book you directly. The request comes to you only.';
+      'இதை ஸ்கேன் செய்யும் பயணிகள் உங்களை நேரடியாக முன்பதிவு செய்வார்கள். கோரிக்கை உங்களுக்கு மட்டுமே வரும்.';
 
   @override
-  String get kMyQrActive => 'Active';
+  String get kMyQrActive => 'செயலில்';
 
   @override
-  String get kMyQrExpired => 'Expired';
+  String get kMyQrExpired => 'காலாவதியானது';
 
   @override
-  String get kMyQrTurnedOff => 'Turned off';
+  String get kMyQrTurnedOff => 'முடக்கப்பட்டது';
 
   @override
-  String get kMyQrTtlHour => '1 hour';
+  String get kMyQrTtlHour => '1 மணிநேரம்';
 
   @override
-  String get kMyQrTtlDay => '24 hours';
+  String get kMyQrTtlDay => '24 மணிநேரம்';
 
   @override
-  String get kMyQrTtlWeek => '7 days';
+  String get kMyQrTtlWeek => '7 நாட்கள்';
 
   @override
-  String get kMyQrTtlNever => 'Never';
+  String get kMyQrTtlNever => 'ஒருபோதும் இல்லை';
 
   @override
-  String get kMyQrNeverExpires => 'Never expires';
+  String get kMyQrNeverExpires => 'ஒருபோதும் காலாவதியாகாது';
 
   @override
   String kMyQrExpiresInMin(String minutes) {
-    return 'Expires in $minutes min';
+    return '$minutes நிமிடத்தில் காலாவதியாகும்';
   }
 
   @override
   String kMyQrExpiresInHours(String hours) {
-    return 'Expires in $hours h';
+    return '$hours மணிநேரத்தில் காலாவதியாகும்';
   }
 
   @override
   String kMyQrExpiresInDays(String days) {
-    return 'Expires in $days days';
+    return '$days நாட்களில் காலாவதியாகும்';
   }
 
   @override
-  String get kMyQrSignInToBook => 'Sign in to book this driver.';
+  String get kMyQrSignInToBook => 'இந்த ஓட்டுநரை முன்பதிவு செய்ய உள்நுழையவும்.';
 
   @override
-  String get kMyQrSignInToAdd => 'Sign in to add this driver to My Ride.';
+  String get kMyQrSignInToAdd =>
+      'இந்த ஓட்டுநரை My Ride-இல் சேர்க்க உள்நுழையவும்.';
 
   @override
-  String get kMyQrCodeExpired => 'This code has expired. Ask for a new one.';
+  String get kMyQrCodeExpired =>
+      'இந்தக் குறியீடு காலாவதியானது. புதியதைக் கேளுங்கள்.';
 
   @override
-  String get kMyQrNotGetRideCode => 'This code isn\'t a GET.ride code.';
+  String get kMyQrNotGetRideCode => 'இது GET.ride குறியீடு அல்ல.';
 
   @override
   String get kMyQrTooManyTried =>
-      'Too many codes tried. Please wait a while and try again.';
+      'அதிகமான குறியீடுகள் முயலப்பட்டன. சிறிது நேரம் காத்திருந்து மீண்டும் முயலவும்.';
 
   @override
   String get kMyQrCantReadYet =>
-      'This code can\'t be read yet. Please try again later.';
+      'இந்தக் குறியீட்டை இன்னும் படிக்க முடியாது. பின்னர் மீண்டும் முயலவும்.';
 
   @override
   String get kMyQrCouldntUpdate =>
-      'Couldn\'t update the code. Please try again.';
+      'குறியீட்டைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயலவும்.';
 
   @override
-  String get kMyQrPickExpiry => 'Pick when the code should expire.';
+  String get kMyQrPickExpiry =>
+      'குறியீடு எப்போது காலாவதியாக வேண்டும் என்பதைத் தேர்வுசெய்யவும்.';
 
   @override
-  String get kMyQrForDrivers => 'GET.me and GET.now codes are for drivers.';
+  String get kMyQrForDrivers =>
+      'GET.me மற்றும் GET.now குறியீடுகள் ஓட்டுநர்களுக்கானவை.';
 
   @override
   String get kMyQrDriverCantUse =>
-      'Your driver account can\'t use this code right now.';
+      'உங்கள் ஓட்டுநர் கணக்கு இப்போது இந்தக் குறியீட்டைப் பயன்படுத்த முடியாது.';
 
   @override
-  String get kMyQrFinishSetup => 'Finish setting up your account first.';
+  String get kMyQrFinishSetup => 'முதலில் உங்கள் கணக்கு அமைப்பை முடிக்கவும்.';
 
   @override
-  String get kMyQrNotFound => 'That code was not found.';
+  String get kMyQrNotFound => 'அந்தக் குறியீடு கிடைக்கவில்லை.';
 
   @override
   String get kMyQrOnlyLast10 =>
-      'Only your last 10 codes can be used again. Make a new one instead.';
+      'உங்கள் கடைசி 10 குறியீடுகளை மட்டுமே மீண்டும் பயன்படுத்தலாம். அதற்குப் பதில் புதியதை உருவாக்கவும்.';
 
   @override
   String get kMyQrTooManyChanges =>
-      'Too many changes. Please wait a while and try again.';
+      'அதிகமான மாற்றங்கள். சிறிது நேரம் காத்திருந்து மீண்டும் முயலவும்.';
 
   @override
   String get kMyQrNowExpired =>
-      'This GET.now code has expired. Ask the driver for their current code.';
+      'இந்த GET.now குறியீடு காலாவதியானது. ஓட்டுநரிடம் தற்போதைய குறியீட்டைக் கேளுங்கள்.';
 
   @override
   String get kMyQrSelfBooking =>
-      'You can\'t book yourself with your own GET.now code.';
+      'உங்கள் சொந்த GET.now குறியீட்டால் உங்களையே முன்பதிவு செய்ய முடியாது.';
 
   @override
   String get kMyQrDriverUnavailable =>
-      'This driver can\'t take rides right now.';
+      'இந்த ஓட்டுநர் இப்போது பயணங்களை ஏற்க முடியாது.';
 
   @override
   String get kMyQrBookingNotAvailable =>
-      'Booking a driver by QR isn\'t available yet. Please try again later.';
+      'QR மூலம் ஓட்டுநரை முன்பதிவு செய்வது இன்னும் கிடைக்கவில்லை. பின்னர் மீண்டும் முயலவும்.';
 
   @override
   String get kMyQrServiceTooLow =>
-      'This driver\'s vehicle can\'t take this service. Choose another service, or book without the code.';
+      'இந்த ஓட்டுநரின் வாகனம் இந்தச் சேவையை ஏற்க முடியாது. வேறு சேவையைத் தேர்வுசெய்யவும், அல்லது குறியீடு இல்லாமல் முன்பதிவு செய்யவும்.';
 
   @override
-  String get kMyQrReferralCode => 'Referral code';
+  String get kMyQrReferralCode => 'பரிந்துரைக் குறியீடு';
 
   @override
-  String get kMyQrMyRideCode => 'My Ride code';
+  String get kMyQrMyRideCode => 'My Ride குறியீடு';
 
   @override
   String kMyQrKindCode(String kind) {
-    return '$kind code';
+    return '$kind குறியீடு';
   }
 
   @override
   String get kOnlineSelfieNewPhone =>
-      'You are using a new phone. Take a quick selfie so we know it is you.';
+      'நீங்கள் புதிய தொலைபேசியைப் பயன்படுத்துகிறீர்கள். அது நீங்கள்தான் என்று தெரிந்துகொள்ள விரைவாக ஒரு செல்ஃபி எடுக்கவும்.';
 
   @override
   String get kOnlineSelfieRandomCheck =>
-      'Random safety check. Take a quick selfie before you go online.';
+      'சீரற்ற பாதுகாப்புச் சோதனை. ஆன்லைனில் செல்லும் முன் விரைவாக ஒரு செல்ஃபி எடுக்கவும்.';
 
   @override
-  String get kOnlineSelfieMatch => 'Thanks, it is you. You are online.';
+  String get kOnlineSelfieMatch =>
+      'நன்றி, அது நீங்கள்தான். நீங்கள் ஆன்லைனில் இருக்கிறீர்கள்.';
 
   @override
   String get kOnlineSelfieLow =>
-      'Saved for the admin to check. You are online.';
+      'நிர்வாகி சரிபார்க்கச் சேமிக்கப்பட்டது. நீங்கள் ஆன்லைனில் இருக்கிறீர்கள்.';
 
   @override
   String get kOnlineSelfieNotChecked =>
-      'Saved for the admin to compare. You are online.';
+      'நிர்வாகி ஒப்பிடச் சேமிக்கப்பட்டது. நீங்கள் ஆன்லைனில் இருக்கிறீர்கள்.';
 
   @override
-  String get kPermitsStatusWith => 'With permit';
+  String get kPermitsStatusWith => 'அனுமதியுடன்';
 
   @override
-  String get kPermitsStatusWithout => 'Without';
+  String get kPermitsStatusWithout => 'இல்லாமல்';
 
   @override
-  String get kPermitsStatusBypass => 'Bypass';
+  String get kPermitsStatusBypass => 'விலக்கு';
 
   @override
-  String get kPermitsStatusExpired => 'Expired';
+  String get kPermitsStatusExpired => 'காலாவதியானது';
 
   @override
-  String get kPermitsStatusNone => 'Not required';
+  String get kPermitsStatusNone => 'தேவையில்லை';
 
   @override
-  String get kPermitsPermits => 'Permits';
+  String get kPermitsPermits => 'அனுமதிகள்';
 
   @override
-  String get kPermitsExpiresToday => 'Expires today';
+  String get kPermitsExpiresToday => 'இன்று காலாவதியாகும்';
 
   @override
   String kPermitsExpiresInDayOne(String days) {
-    return 'Expires in $days day';
+    return '$days நாளில் காலாவதியாகும்';
   }
 
   @override
   String kPermitsExpiresInDaysMany(String days) {
-    return 'Expires in $days days';
+    return '$days நாட்களில் காலாவதியாகும்';
   }
 
   @override
-  String get kPermitsPermitValid => 'Permit valid';
+  String get kPermitsPermitValid => 'அனுமதி செல்லுபடியாகும்';
 
   @override
   String kPermitsBypassUntil(String date) {
-    return 'Bypass until $date';
+    return '$date வரை விலக்கு';
   }
 
   @override
-  String get kPermitsPermitExpired => 'Permit expired';
+  String get kPermitsPermitExpired => 'அனுமதி காலாவதியானது';
 
   @override
-  String get kPermitsWaitingForReview => 'Waiting for review';
+  String get kPermitsWaitingForReview => 'மதிப்பாய்வுக்குக் காத்திருக்கிறது';
 
   @override
-  String get kPermitsNoPermitYet => 'No permit yet';
+  String get kPermitsNoPermitYet => 'இன்னும் அனுமதி இல்லை';
 
   @override
   String kPermitsYourPermitExpiresOn(String permit, String date) {
-    return 'Your $permit expires on $date.';
+    return 'உங்கள் $permit $date அன்று காலாவதியாகும்.';
   }
 
   @override
-  String get kPermitsNewWillAppear => 'The new permit will appear here.';
+  String get kPermitsNewWillAppear => 'புதிய அனுமதி இங்கே தோன்றும்.';
 
   @override
-  String get kPermitsUploadRenewed => 'Upload the renewed permit in Documents.';
+  String get kPermitsUploadRenewed =>
+      'புதுப்பிக்கப்பட்ட அனுமதியை ஆவணங்களில் பதிவேற்றவும்.';
 
   @override
   String kPermitsExpiredCantGoOnline(String permit) {
-    return '$permit expired: you can\'t go online for rides.';
+    return '$permit காலாவதியானது: பயணங்களுக்கு நீங்கள் ஆன்லைனில் செல்ல முடியாது.';
   }
 
   @override
   String kPermitsExpiredCantGoOnlineWith(String permit, String plate) {
-    return '$permit expired: you can\'t go online for rides with $plate.';
+    return '$permit காலாவதியானது: $plate உடன் பயணங்களுக்கு நீங்கள் ஆன்லைனில் செல்ல முடியாது.';
   }
 
   @override
   String kPermitsMissingCantGoOnline(String permit) {
-    return 'No $permit: you can\'t go online for rides.';
+    return '$permit இல்லை: பயணங்களுக்கு நீங்கள் ஆன்லைனில் செல்ல முடியாது.';
   }
 
   @override
   String kPermitsMissingCantGoOnlineWith(String permit, String plate) {
-    return 'No $permit: you can\'t go online for rides with $plate.';
+    return '$permit இல்லை: $plate உடன் பயணங்களுக்கு நீங்கள் ஆன்லைனில் செல்ல முடியாது.';
   }
 
   @override
   String get kPermitsNotifiedWhenUploaded =>
-      'You\'ll be notified when it\'s uploaded.';
+      'பதிவேற்றப்பட்டதும் உங்களுக்கு அறிவிக்கப்படும்.';
 
   @override
-  String get kPermitsUploadInDocuments => 'Upload it in Documents.';
+  String get kPermitsUploadInDocuments => 'ஆவணங்களில் அதைப் பதிவேற்றவும்.';
 
   @override
-  String get kRaiseNudgeFewDrivers => 'Few drivers nearby';
+  String get kRaiseNudgeFewDrivers => 'அருகில் சில ஓட்டுநர்களே உள்ளனர்';
 
   @override
   String kRaiseNudgeNearestDriver(String minutes) {
-    return 'Nearest driver about $minutes min away';
+    return 'அருகிலுள்ள ஓட்டுநர் சுமார் $minutes நிமிடத் தொலைவில்';
   }
 
   @override
-  String get kRouteEstimateToll => 'Toll';
+  String get kRouteEstimateToll => 'சுங்கச்சாவடி';
 
   @override
-  String get kRouteEstimateTollRoad => 'Toll road';
+  String get kRouteEstimateTollRoad => 'சுங்கச் சாலை';
 
   @override
   String get kRouteEstimateAi => 'AI';
 
   @override
-  String get kRouteEstimateRoad => 'Road';
+  String get kRouteEstimateRoad => 'சாலை';
 
   @override
   String get kRouteEstimateWazeExplainer =>
-      'Distance, travel time and tolls from Waze live traffic';
+      'Waze நேரடிப் போக்குவரத்திலிருந்து தூரம், பயண நேரம் மற்றும் சுங்கக் கட்டணம்';
 
   @override
   String get kRouteEstimateGmapExplainer =>
-      'Distance and travel time from Google Maps live traffic';
+      'Google Maps நேரடிப் போக்குவரத்திலிருந்து தூரம் மற்றும் பயண நேரம்';
 
   @override
   String get kRouteEstimateAppleExplainer =>
-      'Distance and travel time from Apple Maps';
+      'Apple Maps-இலிருந்து தூரம் மற்றும் பயண நேரம்';
 
   @override
   String get kRouteEstimateAiExplainer =>
-      'Fare and travel time worked out by AI from current traffic and demand';
+      'தற்போதைய போக்குவரத்து மற்றும் தேவையைக் கொண்டு AI கணக்கிட்ட கட்டணம் மற்றும் பயண நேரம்';
 
   @override
   String get kRouteEstimateRoadExplainer =>
-      'Road distance and usual travel time. Live traffic was not available for this trip';
+      'சாலைத் தூரம் மற்றும் வழக்கமான பயண நேரம். இந்தப் பயணத்துக்கு நேரடிப் போக்குவரத்துத் தகவல் கிடைக்கவில்லை';
 
   @override
-  String get kRouteEstimateWazeSpoken => 'Waze live traffic estimate';
+  String get kRouteEstimateWazeSpoken => 'Waze நேரடிப் போக்குவரத்து மதிப்பீடு';
 
   @override
-  String get kRouteEstimateGmapSpoken => 'Google Maps live traffic estimate';
+  String get kRouteEstimateGmapSpoken =>
+      'Google Maps நேரடிப் போக்குவரத்து மதிப்பீடு';
 
   @override
-  String get kRouteEstimateAppleSpoken => 'Apple Maps estimate';
+  String get kRouteEstimateAppleSpoken => 'Apple Maps மதிப்பீடு';
 
   @override
-  String get kRouteEstimateAiSpoken => 'AI estimate';
+  String get kRouteEstimateAiSpoken => 'AI மதிப்பீடு';
 
   @override
-  String get kRouteEstimateRoadSpoken => 'Road estimate without live traffic';
+  String get kRouteEstimateRoadSpoken =>
+      'நேரடிப் போக்குவரத்து இல்லாத சாலை மதிப்பீடு';
 
   @override
   String kRouteEstimateHeavyTraffic(String minutes) {
-    return 'Heavy traffic now: the drive takes about $minutes min longer than on clear roads.';
+    return 'இப்போது கடும் போக்குவரத்து: தெளிவான சாலையை விட சுமார் $minutes நிமிடம் அதிகம் ஆகும்.';
   }
 
   @override
   String kRouteEstimateLightTraffic(String minutes) {
-    return 'Light traffic now: the drive takes about $minutes min less than usual.';
+    return 'இப்போது குறைந்த போக்குவரத்து: வழக்கத்தை விட சுமார் $minutes நிமிடம் குறைவு.';
   }
 
   @override
   String get kRouteEstimateHeavierThanUsual =>
-      'Heavier traffic than usual on this route right now.';
+      'இந்த வழித்தடத்தில் இப்போது வழக்கத்தை விட அதிகப் போக்குவரத்து.';
 
   @override
   String get kRouteEstimateLighterThanUsual =>
-      'Lighter traffic than usual on this route right now.';
+      'இந்த வழித்தடத்தில் இப்போது வழக்கத்தை விடக் குறைந்த போக்குவரத்து.';
 
   @override
   String get kRouteEstimateTrafficUnavailableTitle =>
-      'Unable to fetch current traffic conditions';
+      'தற்போதைய போக்குவரத்து நிலையைப் பெற முடியவில்லை';
 
   @override
   String get kRouteEstimateTrafficUnavailableMessage =>
-      'Actual travel time and distance may vary';
+      'உண்மையான பயண நேரமும் தூரமும் மாறுபடலாம்';
 
   @override
-  String get kTaxiMeterNoSignal => 'No signal';
+  String get kTaxiMeterNoSignal => 'சிக்னல் இல்லை';
 
   @override
   String get kTaxiMeterObdOnly =>
-      'This rate card bills on the vehicle\'s OBD-II reader only. Connect the reader (OBD-II reader, top right) before starting.';
+      'இந்தக் கட்டண அட்டை வாகனத்தின் OBD-II ரீடர் மூலம் மட்டுமே கணக்கிடும். தொடங்கும் முன் ரீடரை இணைக்கவும் (OBD-II ரீடர், மேல் வலது).';
 
   @override
-  String get kTaxiMeterNoSignalCaps => 'NO SIGNAL';
+  String get kTaxiMeterNoSignalCaps => 'சிக்னல் இல்லை';
 
   @override
   String get kBleOffTurnOn =>
-      'Bluetooth is off. Turn it on to use a Bluetooth device.';
+      'Bluetooth முடக்கப்பட்டுள்ளது. Bluetooth சாதனத்தைப் பயன்படுத்த அதை இயக்கவும்.';
 
   @override
   String get kBleNotAllowed =>
-      'GET.ride is not allowed to use Bluetooth. Allow it in the phone\'s settings for this app.';
+      'GET.ride-க்கு Bluetooth பயன்படுத்த அனுமதி இல்லை. தொலைபேசி அமைப்புகளில் இந்தச் செயலிக்கு அனுமதிக்கவும்.';
 
   @override
-  String get kBleNoLe => 'This device has no Bluetooth LE.';
+  String get kBleNoLe => 'இந்தச் சாதனத்தில் Bluetooth LE இல்லை.';
 
   @override
   String get kBleNotReadyYet =>
-      'Bluetooth is not ready yet. Try again in a moment.';
+      'Bluetooth இன்னும் தயாராகவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்.';
 
   @override
   String get kBleBrowser =>
-      'A browser cannot connect to Bluetooth devices. Use the phone app.';
+      'உலாவியால் Bluetooth சாதனங்களுடன் இணைக்க முடியாது. தொலைபேசிச் செயலியைப் பயன்படுத்தவும்.';
 
   @override
-  String get kBleOff => 'Bluetooth is off';
+  String get kBleOff => 'Bluetooth முடக்கப்பட்டுள்ளது';
 
   @override
-  String get kBleCantBeFound => 'This phone can\'t be found over Bluetooth';
+  String get kBleCantBeFound =>
+      'இந்தத் தொலைபேசியை Bluetooth மூலம் கண்டறிய முடியாது';
 
   @override
-  String get kBleNotReady => 'Bluetooth isn\'t ready';
+  String get kBleNotReady => 'Bluetooth தயாராக இல்லை';
 
   @override
   String get kPaymentsRepositoryInvalidAmount =>
-      'That amount can\'t be paid. Check the minimum and maximum.';
+      'அந்தத் தொகையைச் செலுத்த முடியாது. குறைந்தபட்சம் மற்றும் அதிகபட்சத்தைச் சரிபார்க்கவும்.';
 
   @override
   String get kPaymentsRepositoryTooMany =>
-      'Too many payments in the last hour. Try again later.';
+      'கடந்த ஒரு மணிநேரத்தில் அதிகமான கட்டணங்கள். பின்னர் மீண்டும் முயலவும்.';
 
   @override
   String get kPaymentsRepositoryTopUpUnavailable =>
-      'Top-up isn\'t available right now.';
+      'டாப் அப் இப்போது கிடைக்கவில்லை.';
 
   @override
-  String get kPaymentsRepositorySignIn => 'Sign in again to pay.';
+  String get kPaymentsRepositorySignIn => 'செலுத்த மீண்டும் உள்நுழையவும்.';
 
   @override
   String get kPaymentsRepositoryProviderFailed =>
-      'The payment provider couldn\'t start the payment. Try again later.';
+      'கட்டண வழங்குநரால் கட்டணத்தைத் தொடங்க முடியவில்லை. பின்னர் மீண்டும் முயலவும்.';
 
   @override
   String get kPaymentsRepositoryNotStarted =>
-      'The payment couldn\'t be started. Check your connection and try again.';
+      'கட்டணத்தைத் தொடங்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
   String kRidePaymentBalance(String amount) {
-    return 'Balance $amount';
+    return 'இருப்பு $amount';
   }
 
   @override
-  String get kRidePaymentNotEnoughBalance => 'Not enough balance';
+  String get kRidePaymentNotEnoughBalance => 'போதுமான இருப்பு இல்லை';
 
   @override
-  String get kRidePaymentNotAvailableNow => 'Not available right now';
+  String get kRidePaymentNotAvailableNow => 'இப்போது கிடைக்கவில்லை';
 
   @override
   String kRidePaymentCoinsNeeded(String needed, String balance) {
-    return '$needed needed · balance $balance';
+    return '$needed தேவை · இருப்பு $balance';
   }
 
   @override
-  String get kRidePaymentNotEnoughCoin => 'Not enough GET.coin';
+  String get kRidePaymentNotEnoughCoin => 'போதுமான GET.coin இல்லை';
 
   @override
-  String get kRidePaymentNotAvailableYet => 'Not available yet';
+  String get kRidePaymentNotAvailableYet => 'இன்னும் கிடைக்கவில்லை';
 
   @override
   String get kRidePaymentTimeout =>
-      'The payment wasn\'t confirmed in time. Trying again won\'t charge you twice.';
+      'கட்டணம் சரியான நேரத்தில் உறுதிப்படுத்தப்படவில்லை. மீண்டும் முயன்றால் இருமுறை வசூலிக்கப்படாது.';
 
   @override
-  String get kRidePaymentInsufficient => 'Not enough balance to pay this ride.';
+  String get kRidePaymentInsufficient =>
+      'இந்தப் பயணத்துக்குச் செலுத்தப் போதுமான இருப்பு இல்லை.';
 
   @override
   String get kRidePaymentAmountChanged =>
-      'The amount to pay has changed. Check it and pay again.';
+      'செலுத்த வேண்டிய தொகை மாறியுள்ளது. அதைச் சரிபார்த்து மீண்டும் செலுத்தவும்.';
 
   @override
   String get kRidePaymentCoinUnavailable =>
-      'GET.coin can\'t be used right now.';
+      'GET.coin இப்போது பயன்படுத்த முடியாது.';
 
   @override
-  String get kRidePaymentNotComplete => 'The trip isn\'t complete yet.';
+  String get kRidePaymentNotComplete => 'பயணம் இன்னும் முடியவில்லை.';
 
   @override
-  String get kRidePaymentSignIn => 'Sign in again to pay for this ride.';
+  String get kRidePaymentSignIn =>
+      'இந்தப் பயணத்துக்குச் செலுத்த மீண்டும் உள்நுழையவும்.';
 
   @override
-  String get kRidePaymentNoDriver => 'This ride has no driver to pay.';
+  String get kRidePaymentNoDriver =>
+      'இந்தப் பயணத்தில் செலுத்த வேண்டிய ஓட்டுநர் இல்லை.';
 
   @override
-  String get kRidePaymentFailed =>
-      'The payment didn\'t go through. Please try again.';
+  String get kRidePaymentFailed => 'கட்டணம் செல்லவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String kRidePaymentPaidCash(String amount) {
-    return '$amount paid in cash';
+    return '$amount ரொக்கமாகச் செலுத்தப்பட்டது';
   }
 
   @override
   String kRidePaymentPaidWallet(String amount) {
-    return '$amount paid with GET.wallet';
+    return '$amount GET.wallet மூலம் செலுத்தப்பட்டது';
   }
 
   @override
   String kRidePaymentPaidCoin(String amount) {
-    return '$amount paid with GET.coin';
+    return '$amount GET.coin மூலம் செலுத்தப்பட்டது';
   }
 
   @override
   String kRidePaymentChargedBusiness(String amount) {
-    return '$amount charged to the business account';
+    return '$amount வணிகக் கணக்கில் வசூலிக்கப்பட்டது';
   }
 
   @override
   String kRidePaymentPaid(String amount) {
-    return '$amount paid';
+    return '$amount செலுத்தப்பட்டது';
   }
 
   @override
-  String get kDemoAccountWrongCode => 'That isn\'t the demo code.';
+  String get kDemoAccountWrongCode => 'அது டெமோ குறியீடு அல்ல.';
 
   @override
   String get kDemoAccountOff =>
-      'The demo account is switched off right now. Go back and sign in with your own number.';
+      'டெமோ கணக்கு இப்போது முடக்கப்பட்டுள்ளது. பின்செல்லும் உங்கள் சொந்த எண்ணுடன் உள்நுழையவும்.';
 
   @override
   String get kDemoAccountTooManyTriesMinute =>
-      'Too many tries. Try again in a minute.';
+      'அதிகமான முயற்சிகள். ஒரு நிமிடத்தில் மீண்டும் முயலவும்.';
 
   @override
   String kDemoAccountTooManyTriesMinutes(String minutes) {
-    return 'Too many tries. Try again in $minutes minutes.';
+    return 'அதிகமான முயற்சிகள். $minutes நிமிடங்களில் மீண்டும் முயலவும்.';
   }
 
   @override
-  String get kDemoAccountEnterCode => 'Enter the 6-digit demo code.';
+  String get kDemoAccountEnterCode => '6 இலக்க டெமோ குறியீட்டை உள்ளிடவும்.';
 
   @override
   String get kDemoAccountUnreachable =>
-      'Couldn\'t reach sign-in. Check your connection and try again.';
+      'உள்நுழைவை அணுக முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
 
   @override
   String get kDemoAccountGone =>
-      'This account was reset or removed, so you\'ve been signed out. Sign in again to carry on.';
+      'இந்தக் கணக்கு மீட்டமைக்கப்பட்டது அல்லது நீக்கப்பட்டது, எனவே நீங்கள் வெளியேற்றப்பட்டீர்கள். தொடர மீண்டும் உள்நுழையவும்.';
 
   @override
   String kRideStopsStopN(String number) {
-    return 'Stop $number';
+    return 'நிறுத்தம் $number';
   }
 
   @override
-  String get kStreetHailNoRoute => 'No route found';
+  String get kStreetHailNoRoute => 'வழி எதுவும் கிடைக்கவில்லை';
 
   @override
   String kStreetHailRoute(String km, String minutes) {
-    return '$km km · ~$minutes min';
+    return '$km கி.மீ. · ~$minutes நிமி';
   }
 
   @override
   String get kTripChargesTollsNotAmount =>
-      'Enter the tolls as an amount, e.g. 5.50.';
+      'சுங்கக் கட்டணத்தைத் தொகையாக உள்ளிடவும், எ.கா. 5.50.';
 
   @override
   String get kTripChargesOtherNotAmount =>
-      'Enter the other charges as an amount, e.g. 3.00.';
+      'மற்ற கட்டணங்களைத் தொகையாக உள்ளிடவும், எ.கா. 3.00.';
 
   @override
   String kTripChargesTooBig(String max) {
-    return 'A charge can be at most $max.';
+    return 'ஒரு கட்டணம் அதிகபட்சம் $max.';
   }
 
   @override
-  String get kTripChargesSayWhatFor => 'Say what the other charges are for.';
+  String get kTripChargesSayWhatFor =>
+      'மற்ற கட்டணங்கள் எதற்கானவை என்று கூறவும்.';
 
   @override
   String kTripChargesNoteTooLong(String max) {
-    return 'Keep the note under $max characters.';
+    return 'குறிப்பை $max எழுத்துகளுக்குள் வைக்கவும்.';
   }
 
   @override
   String get kTripProgressPassengerAgreedCancel =>
-      'The passenger agreed to cancel this ride.';
+      'இந்தப் பயணத்தை ரத்துசெய்யப் பயணி ஒப்புக்கொண்டார்.';
 
   @override
-  String get kTripProgressRideCancelled => 'This ride was cancelled.';
+  String get kTripProgressRideCancelled => 'இந்தப் பயணம் ரத்துசெய்யப்பட்டது.';
 
   @override
   String kTripProgressPassengerCancelledWhy(String reason) {
-    return 'The passenger cancelled this ride: $reason';
+    return 'பயணி இந்தப் பயணத்தை ரத்துசெய்தார்: $reason';
   }
 
   @override
-  String get kPaymentTypesCash => 'Cash';
+  String get kPaymentTypesCash => 'ரொக்கம்';
 
   @override
-  String get kProvidedPermitsWaiting => 'Waiting for GET.ride to upload it';
+  String get kProvidedPermitsWaiting => 'GET.ride பதிவேற்றக் காத்திருக்கிறது';
 
   @override
-  String get kProvidedPermitsUploaded => 'Uploaded by GET.ride';
+  String get kProvidedPermitsUploaded => 'GET.ride பதிவேற்றியது';
 
   @override
-  String get kProvidedPermitsVehiclePermit => 'Vehicle permit';
+  String get kProvidedPermitsVehiclePermit => 'வாகன அனுமதி';
 
   @override
   String kDriverPermitIcMismatch(String permitIc, String profileIc) {
-    return 'The IC number on your taxi driver permit ($permitIc) does not match your profile ($profileIc). Update your documents so they match.';
+    return 'உங்கள் டாக்சி ஓட்டுநர் அனுமதியில் உள்ள IC எண் ($permitIc) உங்கள் சுயவிவரத்துடன் ($profileIc) பொருந்தவில்லை. பொருந்தும்படி உங்கள் ஆவணங்களைப் புதுப்பிக்கவும்.';
   }
 
   @override
   String get kDriverPermitExpired =>
-      'Your taxi driver permit has expired. Renew it and upload the new permit.';
+      'உங்கள் டாக்சி ஓட்டுநர் அனுமதி காலாவதியானது. அதைப் புதுப்பித்து புதிய அனுமதியைப் பதிவேற்றவும்.';
 
   @override
   String kDriverPermitPlateMismatch(String plate, String permitPlate) {
-    return 'The vehicle you are driving ($plate) is not the one on your permit ($permitPlate). Choose the matching vehicle.';
+    return 'நீங்கள் ஓட்டும் வாகனம் ($plate) உங்கள் அனுமதியில் உள்ளது ($permitPlate) அல்ல. பொருந்தும் வாகனத்தைத் தேர்வுசெய்யவும்.';
   }
 
   @override
-  String get kDocumentAiDocumentNumberMultiple =>
-      'Document number (multiple found)';
+  String get kDocumentAiDocumentNumberMultiple => 'ஆவண எண் (பல கண்டறியப்பட்டன)';
 
   @override
-  String get kDocumentAiDocumentNumber => 'Document number';
+  String get kDocumentAiDocumentNumber => 'ஆவண எண்';
 
   @override
-  String get kDocumentAiStartDate => 'Start date';
+  String get kDocumentAiStartDate => 'தொடக்கத் தேதி';
 
   @override
-  String get kDocumentAiExpiryDate => 'Expiry date';
+  String get kDocumentAiExpiryDate => 'காலாவதித் தேதி';
 
   @override
-  String get kDocumentAiInsuranceProvider => 'Insurance provider';
+  String get kDocumentAiInsuranceProvider => 'காப்பீட்டு நிறுவனம்';
 
   @override
-  String get kDocumentAiPwdFlag => 'PWD flag';
+  String get kDocumentAiPwdFlag => 'மாற்றுத்திறனாளி குறி';
 
   @override
   String get kDocumentAiNotSetUp =>
-      'AI checks are not set up. An admin will review it.';
+      'AI சரிபார்ப்புகள் அமைக்கப்படவில்லை. ஒரு நிர்வாகி மதிப்பாய்வு செய்வார்.';
 
   @override
-  String get kDocumentAiOff => 'An admin will review it.';
+  String get kDocumentAiOff => 'ஒரு நிர்வாகி மதிப்பாய்வு செய்வார்.';
 
   @override
   String get kDocumentAiTooLarge =>
-      'The photo is too large to check automatically. An admin will review it.';
+      'தானாகச் சரிபார்க்கப் புகைப்படம் மிகப் பெரியது. ஒரு நிர்வாகி மதிப்பாய்வு செய்வார்.';
 
   @override
   String get kDocumentAiNotDeployed =>
-      'AI checks are not available yet. An admin will review it.';
+      'AI சரிபார்ப்புகள் இன்னும் கிடைக்கவில்லை. ஒரு நிர்வாகி மதிப்பாய்வு செய்வார்.';
 
   @override
   String get kDocumentAiSignedOut =>
-      'Sign in again to check documents automatically. An admin will review it.';
+      'ஆவணங்களைத் தானாகச் சரிபார்க்க மீண்டும் உள்நுழையவும். ஒரு நிர்வாகி மதிப்பாய்வு செய்வார்.';
 
   @override
   String get kDocumentAiFailed =>
-      'Couldn\'t check it automatically. An admin will review it.';
+      'தானாகச் சரிபார்க்க முடியவில்லை. ஒரு நிர்வாகி மதிப்பாய்வு செய்வார்.';
 
   @override
-  String get kHomeLayoutSearchDefault => 'Where to & for how much?';
+  String get kHomeLayoutSearchDefault => 'எங்கே, எவ்வளவுக்கு?';
 
   @override
   String get kRideSafetySosReminder =>
-      'Safety reports go to the safety team first, any time of day. In danger now? Use SOS.';
+      'பாதுகாப்பு அறிக்கைகள் எந்த நேரத்திலும் முதலில் பாதுகாப்புக் குழுவுக்குச் செல்லும். இப்போது ஆபத்தில் உள்ளீர்களா? SOS பயன்படுத்தவும்.';
 
   @override
   String kRideSafetyCoverLine(String insurer, String policy, String amount) {
-    return 'Passenger personal accident cover by $insurer, policy $policy, up to $amount.';
+    return 'பயணி தனிநபர் விபத்துக் காப்பீடு $insurer மூலம், பாலிசி $policy, $amount வரை.';
   }
 
   @override
   String get kRideSafetyClaim =>
-      'To claim: report the trip below. Cover details are set by the admin per region.';
+      'கோர: கீழே பயணத்தைப் புகாரளிக்கவும். காப்பீட்டு விவரங்களை நிர்வாகி பிராந்திய வாரியாக அமைப்பார்.';
 
   @override
   String kRideSafetyClaimCall(String hotline) {
-    return 'To claim: report the trip below or call $hotline. Cover details are set by the admin per region.';
+    return 'கோர: கீழே பயணத்தைப் புகாரளிக்கவும் அல்லது $hotline அழைக்கவும். காப்பீட்டு விவரங்களை நிர்வாகி பிராந்திய வாரியாக அமைப்பார்.';
   }
 
   @override
   String kRideSafetyClaimWithinOne(String days) {
-    return 'To claim: report the trip below within $days day. Cover details are set by the admin per region.';
+    return 'கோர: $days நாளுக்குள் கீழே பயணத்தைப் புகாரளிக்கவும். காப்பீட்டு விவரங்களை நிர்வாகி பிராந்திய வாரியாக அமைப்பார்.';
   }
 
   @override
   String kRideSafetyClaimWithinMany(String days) {
-    return 'To claim: report the trip below within $days days. Cover details are set by the admin per region.';
+    return 'கோர: $days நாட்களுக்குள் கீழே பயணத்தைப் புகாரளிக்கவும். காப்பீட்டு விவரங்களை நிர்வாகி பிராந்திய வாரியாக அமைப்பார்.';
   }
 
   @override
   String kRideSafetyClaimCallWithinOne(String hotline, String days) {
-    return 'To claim: report the trip below or call $hotline within $days day. Cover details are set by the admin per region.';
+    return 'கோர: $days நாளுக்குள் கீழே பயணத்தைப் புகாரளிக்கவும் அல்லது $hotline அழைக்கவும். காப்பீட்டு விவரங்களை நிர்வாகி பிராந்திய வாரியாக அமைப்பார்.';
   }
 
   @override
   String kRideSafetyClaimCallWithinMany(String hotline, String days) {
-    return 'To claim: report the trip below or call $hotline within $days days. Cover details are set by the admin per region.';
+    return 'கோர: $days நாட்களுக்குள் கீழே பயணத்தைப் புகாரளிக்கவும் அல்லது $hotline அழைக்கவும். காப்பீட்டு விவரங்களை நிர்வாகி பிராந்திய வாரியாக அமைப்பார்.';
   }
 
   @override
-  String get kRideSafetyPermit => 'Permit';
+  String get kRideSafetyPermit => 'அனுமதி';
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return 'Driver licensed: $permit.';
+    return 'ஓட்டுநர் உரிமம் பெற்றவர்: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return 'Driver licensed by $issuer: $permit.';
+    return '$issuer உரிமம் வழங்கிய ஓட்டுநர்: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return 'Driver licensed: $permit valid to $date.';
+    return 'ஓட்டுநர் உரிமம் பெற்றவர்: $permit $date வரை செல்லுபடியாகும்.';
   }
 
   @override
@@ -29844,278 +29992,281 @@ class AppLocalizationsTa extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return 'Driver licensed by $issuer: $permit valid to $date.';
+    return '$issuer உரிமம் வழங்கிய ஓட்டுநர்: $permit $date வரை செல்லுபடியாகும்.';
   }
 
   @override
-  String get kRideSafetyThisDriver => 'this driver';
+  String get kRideSafetyThisDriver => 'இந்த ஓட்டுநர்';
 
   @override
-  String get kRideSafetyCoveredTitle => 'You were covered on this trip';
+  String get kRideSafetyCoveredTitle =>
+      'இந்தப் பயணத்தில் நீங்கள் காப்பீட்டில் இருந்தீர்கள்';
 
   @override
-  String get kRideSafetyPermitTitle => 'Your driver\'s permit';
+  String get kRideSafetyPermitTitle => 'உங்கள் ஓட்டுநரின் அனுமதி';
 
   @override
   String get kRideSafetyReportSent =>
-      'Report sent: ticket. Support replies in Help › My tickets.';
+      'புகார் அனுப்பப்பட்டது: டிக்கெட். உதவி மையம் உதவி › எனது டிக்கெட்டுகள் என்பதில் பதிலளிக்கும்.';
 
   @override
   String kRideSafetyReportSentNumber(String number) {
-    return 'Report sent: ticket #$number. Support replies in Help › My tickets.';
+    return 'புகார் அனுப்பப்பட்டது: டிக்கெட் #$number. உதவி மையம் உதவி › எனது டிக்கெட்டுகள் என்பதில் பதிலளிக்கும்.';
   }
 
   @override
   String kRideSafetyReportSentCategory(String category) {
-    return 'Report sent: ticket ($category). Support replies in Help › My tickets.';
+    return 'புகார் அனுப்பப்பட்டது: டிக்கெட் ($category). உதவி மையம் உதவி › எனது டிக்கெட்டுகள் என்பதில் பதிலளிக்கும்.';
   }
 
   @override
   String kRideSafetyReportSentNumberCategory(String number, String category) {
-    return 'Report sent: ticket #$number ($category). Support replies in Help › My tickets.';
+    return 'புகார் அனுப்பப்பட்டது: டிக்கெட் #$number ($category). உதவி மையம் உதவி › எனது டிக்கெட்டுகள் என்பதில் பதிலளிக்கும்.';
   }
 
   @override
   String kRideSafetyDriverBlocked(String driver) {
-    return '$driver is blocked.';
+    return '$driver தடுக்கப்பட்டார்.';
   }
 
   @override
   String kRideSafetyCouldNotBlock(String driver, String error) {
-    return 'We couldn\'t block $driver: $error';
+    return '$driver-ஐத் தடுக்க முடியவில்லை: $error';
   }
 
   @override
   String kRideSafetyBlockSheet(String driver) {
-    return 'You won\'t be matched with $driver again: they won\'t see your requests and you won\'t get their offers. They aren\'t told. You can unblock them in Settings › Blocked drivers.';
+    return 'நீங்கள் மீண்டும் $driver உடன் இணைக்கப்பட மாட்டீர்கள்: அவர்கள் உங்கள் கோரிக்கைகளைப் பார்க்க மாட்டார்கள், அவர்களின் சலுகைகள் உங்களுக்கு வராது. அவர்களுக்குத் தெரிவிக்கப்படாது. அமைப்புகள் › தடுக்கப்பட்ட ஓட்டுநர்கள் என்பதில் தடையை நீக்கலாம்.';
   }
 
   @override
-  String get kRideSafetyDriver => 'Driver';
+  String get kRideSafetyDriver => 'ஓட்டுநர்';
 
   @override
   String kRideSafetyBlockedOn(String date) {
-    return 'blocked $date';
+    return '$date அன்று தடுக்கப்பட்டது';
   }
 
   @override
-  String get kRideSafetySortNewest => 'Newest';
+  String get kRideSafetySortNewest => 'புதியவை';
 
   @override
-  String get kRideSafetySortPrice => 'Price';
+  String get kRideSafetySortPrice => 'விலை';
 
   @override
-  String get kRideSafetySortDistance => 'Distance';
+  String get kRideSafetySortDistance => 'தூரம்';
 
   @override
-  String get kRideSafetyAllRequests => 'All requests near you, nearest first';
+  String get kRideSafetyAllRequests =>
+      'உங்கள் அருகிலுள்ள எல்லாக் கோரிக்கைகளும், அருகிலுள்ளவை முதலில்';
 
   @override
   String kRideSafetyFromFare(String fare) {
-    return 'From $fare';
+    return '$fare முதல்';
   }
 
   @override
   String kRideSafetyWithinKm(String km) {
-    return 'within $km km';
+    return '$km கி.மீ.க்குள்';
   }
 
   @override
-  String get kRideSafetyNewestFirst => 'newest first';
+  String get kRideSafetyNewestFirst => 'புதியவை முதலில்';
 
   @override
-  String get kRideSafetyHighestFareFirst => 'highest fare first';
+  String get kRideSafetyHighestFareFirst => 'அதிகக் கட்டணம் முதலில்';
 
   @override
-  String get kRideSafetyNearestFirst => 'nearest first';
+  String get kRideSafetyNearestFirst => 'அருகிலுள்ளவை முதலில்';
 
   @override
   String kRideSafetyHiddenOne(String count) {
-    return '$count request hidden by your filters';
+    return '$count கோரிக்கை உங்கள் வடிகட்டிகளால் மறைக்கப்பட்டது';
   }
 
   @override
   String kRideSafetyHiddenMany(String count) {
-    return '$count requests hidden by your filters';
+    return '$count கோரிக்கைகள் உங்கள் வடிகட்டிகளால் மறைக்கப்பட்டன';
   }
 
   @override
-  String get kTelematicsMon => 'Mon';
+  String get kTelematicsMon => 'திங்';
 
   @override
-  String get kTelematicsTue => 'Tue';
+  String get kTelematicsTue => 'செவ்';
 
   @override
-  String get kTelematicsWed => 'Wed';
+  String get kTelematicsWed => 'புத';
 
   @override
-  String get kTelematicsThu => 'Thu';
+  String get kTelematicsThu => 'வியா';
 
   @override
-  String get kTelematicsFri => 'Fri';
+  String get kTelematicsFri => 'வெள்';
 
   @override
-  String get kTelematicsSat => 'Sat';
+  String get kTelematicsSat => 'சனி';
 
   @override
-  String get kTelematicsSun => 'Sun';
+  String get kTelematicsSun => 'ஞாயி';
 
   @override
-  String get kTelematicsJan => 'Jan';
+  String get kTelematicsJan => 'ஜன';
 
   @override
-  String get kTelematicsFeb => 'Feb';
+  String get kTelematicsFeb => 'பிப்';
 
   @override
-  String get kTelematicsMar => 'Mar';
+  String get kTelematicsMar => 'மார்';
 
   @override
-  String get kTelematicsApr => 'Apr';
+  String get kTelematicsApr => 'ஏப்';
 
   @override
-  String get kTelematicsMay => 'May';
+  String get kTelematicsMay => 'மே';
 
   @override
-  String get kTelematicsJun => 'Jun';
+  String get kTelematicsJun => 'ஜூன்';
 
   @override
-  String get kTelematicsJul => 'Jul';
+  String get kTelematicsJul => 'ஜூலை';
 
   @override
-  String get kTelematicsAug => 'Aug';
+  String get kTelematicsAug => 'ஆக';
 
   @override
-  String get kTelematicsSep => 'Sep';
+  String get kTelematicsSep => 'செப்';
 
   @override
-  String get kTelematicsOct => 'Oct';
+  String get kTelematicsOct => 'அக்';
 
   @override
-  String get kTelematicsNov => 'Nov';
+  String get kTelematicsNov => 'நவ';
 
   @override
-  String get kTelematicsDec => 'Dec';
+  String get kTelematicsDec => 'டிச';
 
   @override
   String kTelematicsWeekOf(String date) {
-    return 'Week of $date';
+    return '$date வாரம்';
   }
 
   @override
-  String get kTelematicsRide => 'Ride';
+  String get kTelematicsRide => 'பயணம்';
 
   @override
-  String get kTelematicsTaxiMeter => 'Taxi (meter)';
+  String get kTelematicsTaxiMeter => 'டாக்சி (மீட்டர்)';
 
   @override
-  String get kTelematicsStandOrder => 'Stand order';
+  String get kTelematicsStandOrder => 'நிறுத்த ஆர்டர்';
 
   @override
-  String get kTelematicsAirportQueue => 'Airport queue';
+  String get kTelematicsAirportQueue => 'விமான நிலைய வரிசை';
 
   @override
-  String get kTelematicsScheduled => 'Scheduled';
+  String get kTelematicsScheduled => 'திட்டமிட்டது';
 
   @override
-  String get kTelematicsCallCentre => 'Call centre';
+  String get kTelematicsCallCentre => 'அழைப்பு மையம்';
 
   @override
-  String get kTelematicsDriver => 'Driver';
+  String get kTelematicsDriver => 'ஓட்டுநர்';
 
   @override
-  String get kTelematicsDriverNotRecorded => 'Driver not recorded';
+  String get kTelematicsDriverNotRecorded => 'ஓட்டுநர் பதிவாகவில்லை';
 
   @override
-  String get kTelematicsVehicleNotRecorded => 'Vehicle not recorded';
+  String get kTelematicsVehicleNotRecorded => 'வாகனம் பதிவாகவில்லை';
 
   @override
-  String get kTelematicsNoPlate => 'No plate';
+  String get kTelematicsNoPlate => 'எண் பலகை இல்லை';
 
   @override
-  String get kMygigExtrasHandOver => 'Hand over to another driver';
+  String get kMygigExtrasHandOver => 'வேறு ஓட்டுநரிடம் ஒப்படை';
 
   @override
-  String get kMygigExtrasReassign => 'Reassign to another driver';
+  String get kMygigExtrasReassign => 'வேறு ஓட்டுநருக்கு மாற்று';
 
   @override
-  String get kMygigExtrasFirstDriverKeeps => 'the first driver keeps the ride';
+  String get kMygigExtrasFirstDriverKeeps =>
+      'முதல் ஓட்டுநரே பயணத்தை வைத்திருப்பார்';
 
   @override
   String get kMygigExtrasCancelledNoCharge =>
-      'the ride is cancelled with no charge';
+      'பயணம் கட்டணமின்றி ரத்துசெய்யப்படும்';
 
   @override
-  String get kMygigExtrasDriver => 'Driver';
+  String get kMygigExtrasDriver => 'ஓட்டுநர்';
 
   @override
-  String get kMygigExtrasNewRating => 'New';
+  String get kMygigExtrasNewRating => 'புதியவர்';
 
   @override
-  String get kMygigExtrasOther => 'Other';
+  String get kMygigExtrasOther => 'மற்றவை';
 
   @override
-  String get kMygigExtrasRide => 'myGiG ride';
+  String get kMygigExtrasRide => 'myGiG பயணம்';
 
   @override
-  String get kMygigExtrasThePickup => 'the pickup';
+  String get kMygigExtrasThePickup => 'ஏற்றும் இடம்';
 
   @override
-  String get kMygigExtrasAsDirected => 'As directed';
+  String get kMygigExtrasAsDirected => 'சொல்லும் இடத்தில்';
 
   @override
-  String get kMygigExtrasTheDropOff => 'the drop-off';
+  String get kMygigExtrasTheDropOff => 'இறக்கும் இடம்';
 
   @override
-  String get kMygigExtrasStop => 'Stop';
+  String get kMygigExtrasStop => 'நிறுத்தம்';
 
   @override
-  String get kMygigExtrasNow => 'Now';
+  String get kMygigExtrasNow => 'இப்போது';
 
   @override
   String kMygigExtrasNowMeet(String driver) {
-    return 'Now: meet $driver on the way to swap cars';
+    return 'இப்போது: கார் மாற வழியில் $driver-ஐச் சந்திக்கவும்';
   }
 
   @override
   String kMygigExtrasPassengerOne(String count) {
-    return '$count passenger';
+    return '$count பயணி';
   }
 
   @override
   String kMygigExtrasPassengerMany(String count) {
-    return '$count passengers';
+    return '$count பயணிகள்';
   }
 
   @override
-  String get kMygigExtrasNoLuggage => 'no luggage';
+  String get kMygigExtrasNoLuggage => 'சாமான் இல்லை';
 
   @override
   String kMygigExtrasBagOne(String count) {
-    return '$count bag';
+    return '$count பை';
   }
 
   @override
   String kMygigExtrasBagMany(String count) {
-    return '$count bags';
+    return '$count பைகள்';
   }
 
   @override
-  String get kMygigExtrasBusinessAccount => 'Business account';
+  String get kMygigExtrasBusinessAccount => 'வணிகக் கணக்கு';
 
   @override
-  String get kMygigExtrasPayByLink => 'Pay by link';
+  String get kMygigExtrasPayByLink => 'இணைப்பு மூலம் செலுத்து';
 
   @override
-  String get kMygigExtrasCash => 'Cash';
+  String get kMygigExtrasCash => 'ரொக்கம்';
 
   @override
   String kMygigExtrasMoneyLineMoves(String pay, String amount) {
-    return 'Payment: $pay; $amount already paid moves to you.';
+    return 'கட்டணம்: $pay; ஏற்கெனவே செலுத்திய $amount உங்களுக்கு மாற்றப்படும்.';
   }
 
   @override
   String kMygigExtrasMoneyLine(String pay) {
-    return 'Payment: $pay.';
+    return 'கட்டணம்: $pay.';
   }
 
   @override
@@ -30124,426 +30275,431 @@ class AppLocalizationsTa extends AppLocalizations {
     String amount,
     String driver,
   ) {
-    return '$pay. The $amount you paid moves to $driver. Nothing else changes.';
+    return '$pay. நீங்கள் செலுத்திய $amount $driver-க்கு மாற்றப்படும். வேறு எதுவும் மாறாது.';
   }
 
   @override
   String kMygigExtrasPassengerMoney(String pay) {
-    return '$pay. Nothing else changes.';
+    return '$pay. வேறு எதுவும் மாறாது.';
   }
 
   @override
   String kMygigExtrasStatusDriver(String driver, String amount) {
-    return 'Sent to $driver. They see the trip and the same price, $amount, and must tick that they accept it at the agreed price.';
+    return '$driver-க்கு அனுப்பப்பட்டது. அவர் பயணத்தையும் அதே விலையான $amount-ஐயும் பார்ப்பார், ஒப்புக்கொண்ட விலையில் ஏற்பதாகக் குறிக்க வேண்டும்.';
   }
 
   @override
   String kMygigExtrasStatusPassenger(String driver, String where) {
-    return '$driver accepted. Waiting for the passenger: $where. They confirm $driver, keep you, or cancel free.';
+    return '$driver ஏற்றுக்கொண்டார். பயணிக்காகக் காத்திருக்கிறது: $where. அவர் $driver-ஐ உறுதிப்படுத்துவார், உங்களையே வைத்திருப்பார், அல்லது இலவசமாக ரத்துசெய்வார்.';
   }
 
   @override
   String kMygigExtrasStatusDone(String driver) {
-    return 'Handed over to $driver.';
+    return '$driver-இடம் ஒப்படைக்கப்பட்டது.';
   }
 
   @override
   String kMygigExtrasStatusDoneKept(String driver, String amount) {
-    return 'Handed over to $driver. You keep $amount for coming to the pickup.';
+    return '$driver-இடம் ஒப்படைக்கப்பட்டது. ஏற்றும் இடத்துக்கு வந்ததற்காக $amount உங்களுக்கு.';
   }
 
   @override
   String kMygigExtrasStatusDeclined(String driver) {
-    return '$driver can’t take it. The ride is still yours.';
+    return '$driver அதை ஏற்க முடியாது. பயணம் இன்னும் உங்களுடையது.';
   }
 
   @override
   String get kMygigExtrasStatusKept =>
-      'The passenger keeps you. Nothing has changed.';
+      'பயணி உங்களையே வைத்திருக்கிறார். எதுவும் மாறவில்லை.';
 
   @override
   String get kMygigExtrasStatusCancelled =>
-      'Cancelled with no charge to the passenger.';
+      'பயணிக்குக் கட்டணமின்றி ரத்துசெய்யப்பட்டது.';
 
   @override
   String get kMygigExtrasStatusExpired =>
-      'No answer in time. The ride is still yours.';
+      'சரியான நேரத்தில் பதில் இல்லை. பயணம் இன்னும் உங்களுடையது.';
 
   @override
   String get kMygigExtrasStatusStopped =>
-      'You stopped reassigning. The ride is still yours.';
+      'மாற்றுவதை நிறுத்தினீர்கள். பயணம் இன்னும் உங்களுடையது.';
 
   @override
-  String get kMygigExtrasReachApp => 'in their get.ride app';
+  String get kMygigExtrasReachApp => 'அவர்களின் get.ride செயலியில்';
 
   @override
-  String get kMygigExtrasReachSms => 'on the link sent by SMS';
+  String get kMygigExtrasReachSms => 'SMS மூலம் அனுப்பிய இணைப்பில்';
 
   @override
-  String get kMygigExtrasReachWhatsapp => 'on the WhatsApp link you send';
+  String get kMygigExtrasReachWhatsapp =>
+      'நீங்கள் அனுப்பும் WhatsApp இணைப்பில்';
 
   @override
-  String get kMygigExtrasReachHere => 'on your phone (show it to them)';
+  String get kMygigExtrasReachHere =>
+      'உங்கள் தொலைபேசியில் (அவர்களிடம் காட்டவும்)';
 
   @override
-  String get kMygigExtrasAreaNearYou => 'Area near you';
+  String get kMygigExtrasAreaNearYou => 'உங்கள் அருகிலுள்ள பகுதி';
 
   @override
   String kMygigExtrasHourAm(String hour) {
-    return '$hour am';
+    return 'காலை $hour';
   }
 
   @override
   String kMygigExtrasHourPm(String hour) {
-    return '$hour pm';
+    return 'மாலை $hour';
   }
 
   @override
   String get kMygigExtrasNotEnoughRides =>
-      'Not enough myGiG rides here on this day yet.';
+      'இந்த நாளில் இங்கே இன்னும் போதுமான myGiG பயணங்கள் இல்லை.';
 
   @override
   String kMygigExtrasBusiestAt(String hours) {
-    return 'Busiest at $hours.';
+    return '$hours மிகவும் பரபரப்பான நேரம்.';
   }
 
   @override
   String kMygigExtrasListAnd(String items, String last) {
-    return '$items and $last';
+    return '$items மற்றும் $last';
   }
 
   @override
-  String get kMygigExtrasYourDriver => 'your driver';
+  String get kMygigExtrasYourDriver => 'உங்கள் ஓட்டுநர்';
 
   @override
-  String get kMygigExtrasAppTitle => 'Get the get.ride app';
+  String get kMygigExtrasAppTitle => 'get.ride செயலியைப் பெறுங்கள்';
 
   @override
   String kMygigExtrasAppBody(String driver) {
-    return 'Book $driver or any driver, follow your rides and keep your receipts.';
+    return '$driver அல்லது எந்த ஓட்டுநரையும் முன்பதிவு செய்யுங்கள், உங்கள் பயணங்களைப் பின்தொடருங்கள், ரசீதுகளை வைத்திருங்கள்.';
   }
 
   @override
   String kMygigExtrasAppBodyCode(String driver, String code) {
-    return 'Sign up with $driver’s code $code. Book $driver or any driver, follow your rides and keep your receipts.';
+    return '$driver-இன் குறியீடு $code உடன் பதிவுசெய்யுங்கள். $driver அல்லது எந்த ஓட்டுநரையும் முன்பதிவு செய்யுங்கள், உங்கள் பயணங்களைப் பின்தொடருங்கள், ரசீதுகளை வைத்திருங்கள்.';
   }
 
   @override
   String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
-    return 'Sign up with $driver’s code $code and get $coins GET.coin. Book $driver or any driver, follow your rides and keep your receipts.';
+    return '$driver-இன் குறியீடு $code உடன் பதிவுசெய்து $coins GET.coin பெறுங்கள். $driver அல்லது எந்த ஓட்டுநரையும் முன்பதிவு செய்யுங்கள், உங்கள் பயணங்களைப் பின்தொடருங்கள், ரசீதுகளை வைத்திருங்கள்.';
   }
 
   @override
-  String get kMygigExtrasEnterTip => 'Enter a tip.';
+  String get kMygigExtrasEnterTip => 'டிப்பை உள்ளிடவும்.';
 
   @override
   String kMygigExtrasTipMax(String amount) {
-    return 'The most tip is $amount.';
+    return 'அதிகபட்ச டிப் $amount.';
   }
 
   @override
-  String get kMygigExtrasIdPassport => 'Passport';
+  String get kMygigExtrasIdPassport => 'கடவுச்சீட்டு';
 
   @override
-  String get kMygigExtrasIdBrn => 'Business registration';
+  String get kMygigExtrasIdBrn => 'வணிகப் பதிவு';
 
   @override
-  String get kMygigExtrasIdArmy => 'Army or police ID';
+  String get kMygigExtrasIdArmy => 'இராணுவ அல்லது காவல்துறை ID';
 
   @override
-  String get kMygigExtrasEinvoiceName => 'Enter the name on the invoice.';
+  String get kMygigExtrasEinvoiceName =>
+      'விலைப்பட்டியலில் உள்ள பெயரை உள்ளிடவும்.';
 
   @override
   String get kMygigExtrasEinvoiceEmail =>
-      'Enter an email address for the e-Invoice.';
+      'e-Invoice-க்கான மின்னஞ்சல் முகவரியை உள்ளிடவும்.';
 
   @override
   String get kMygigExtrasEinvoiceTinOrId =>
-      'Enter your TIN, or your ID or passport number.';
+      'உங்கள் TIN அல்லது உங்கள் ID அல்லது கடவுச்சீட்டு எண்ணை உள்ளிடவும்.';
 
   @override
   String get kMygigExtrasEinvoiceTinShape =>
-      'A TIN is 6 to 20 letters and numbers.';
+      'TIN என்பது 6 முதல் 20 எழுத்துகளும் எண்களும் கொண்டது.';
 
   @override
-  String get kMygigExtrasEinvoiceWholeId => 'Enter the whole ID number.';
+  String get kMygigExtrasEinvoiceWholeId => 'முழு ID எண்ணை உள்ளிடவும்.';
 
   @override
   String get kMygigExtrasEinvoiceSaved =>
-      'Saved. get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.';
+      'சேமிக்கப்பட்டது. get.ride இதை LHDN MyInvois-க்கு அனுப்பி, சரிபார்க்கப்பட்டதும் e-Invoice-ஐ உங்களுக்கு மின்னஞ்சல் செய்யும்.';
 
   @override
   String kMygigExtrasUsuallyGoesTo(String place) {
-    return 'Usually goes to $place';
+    return 'வழக்கமாக $place-க்குச் செல்வார்';
   }
 
   @override
   String kMygigExtrasRidesWithYouOne(String count) {
-    return '$count myGiG ride with you';
+    return 'உங்களுடன் $count myGiG பயணம்';
   }
 
   @override
   String kMygigExtrasRidesWithYouMany(String count) {
-    return '$count myGiG rides with you';
+    return 'உங்களுடன் $count myGiG பயணங்கள்';
   }
 
   @override
   String kFreightUpToKg(String kg) {
-    return 'up to $kg kg';
+    return '$kg கிலோ வரை';
   }
 
   @override
   String kFreightSizeCm(String length, String width, String height) {
-    return '$length x $width x $height cm';
+    return '$length x $width x $height செ.மீ.';
   }
 
   @override
   String kFreightSizeM(String length, String width, String height) {
-    return 'len/wid/hgt $length/$width/$height m';
+    return 'நீ/அக/உய $length/$width/$height மீ';
   }
 
   @override
   String get kFreightHelperOne =>
-      'The driver loads and carries, up to 30 kg per item';
+      'ஓட்டுநர் ஏற்றிச் சுமப்பார், ஒரு பொருளுக்கு 30 கிலோ வரை';
 
   @override
-  String get kFreightHelperTwo => 'The driver plus one helper, heavier items';
+  String get kFreightHelperTwo =>
+      'ஓட்டுநருடன் ஒரு உதவியாளர், கனமான பொருட்களுக்கு';
 
   @override
   String get kFreightClosedBody =>
-      'Only covered vans and lorries, for rain and dust';
+      'மழை, தூசிக்கு மூடப்பட்ட வேன்கள் மற்றும் லாரிகள் மட்டும்';
 
   @override
-  String get kFreightRideAlong => 'One seat for you to travel with the cargo';
+  String get kFreightRideAlong => 'சரக்குடன் நீங்கள் பயணிக்க ஒரு இருக்கை';
 
   @override
-  String get kFreightFree => 'Free';
+  String get kFreightFree => 'இலவசம்';
 
   @override
-  String get kFreightPickupSoon => '10-20 min';
+  String get kFreightPickupSoon => '10-20 நிமி';
 
   @override
-  String get kFreightPickupWithinHour => 'Up to 1 hour';
+  String get kFreightPickupWithinHour => '1 மணிநேரம் வரை';
 
   @override
-  String get kFreightPickupSchedule => 'Schedule';
+  String get kFreightPickupSchedule => 'திட்டமிடு';
 
   @override
   String kFreightSuggested(String low, String high) {
-    return 'Suggested $low to $high for this trip and vehicle.';
+    return 'இந்தப் பயணத்துக்கும் வாகனத்துக்கும் பரிந்துரை $low முதல் $high வரை.';
   }
 
   @override
-  String get kFreightEnterFare => 'Enter your fare';
+  String get kFreightEnterFare => 'உங்கள் கட்டணத்தை உள்ளிடவும்';
 
   @override
-  String get kFreightAddPickup => 'Add the pickup location.';
+  String get kFreightAddPickup => 'ஏற்றும் இடத்தைச் சேர்க்கவும்.';
 
   @override
-  String get kFreightAddDestination => 'Add the destination.';
+  String get kFreightAddDestination => 'சேருமிடத்தைச் சேர்க்கவும்.';
 
   @override
-  String get kFreightDescribeCargo => 'Describe your cargo.';
+  String get kFreightDescribeCargo => 'உங்கள் சரக்கை விவரிக்கவும்.';
 
   @override
-  String get kFreightChooseSize => 'Choose a vehicle size.';
+  String get kFreightChooseSize => 'வாகன அளவைத் தேர்வுசெய்யவும்.';
 
   @override
-  String get kFreightEnterValue => 'Enter the value of your items.';
+  String get kFreightEnterValue => 'உங்கள் பொருட்களின் மதிப்பை உள்ளிடவும்.';
 
   @override
   String get kFreightValueOverLimit =>
-      'The value of your items is over the limit here.';
+      'உங்கள் பொருட்களின் மதிப்பு இங்குள்ள வரம்பை மீறுகிறது.';
 
   @override
   String get kFreightConfirmProhibited =>
-      'Confirm that your cargo has none of the prohibited items.';
+      'உங்கள் சரக்கில் தடைசெய்யப்பட்ட பொருட்கள் எதுவும் இல்லை என்று உறுதிப்படுத்தவும்.';
 
   @override
-  String get kFreightOfferFare => 'Offer your fare.';
+  String get kFreightOfferFare => 'உங்கள் கட்டணத்தை வழங்கவும்.';
 
   @override
-  String get kFreightWaitPhoto => 'Wait for the photo to finish uploading.';
+  String get kFreightWaitPhoto =>
+      'புகைப்படம் பதிவேற்றம் முடியும் வரை காத்திருக்கவும்.';
 
   @override
-  String get kFreightStatusOpen => 'Looking for drivers';
+  String get kFreightStatusOpen => 'ஓட்டுநர்களைத் தேடுகிறது';
 
   @override
-  String get kFreightStatusAccepted => 'Driver on the way';
+  String get kFreightStatusAccepted => 'ஓட்டுநர் வந்துகொண்டிருக்கிறார்';
 
   @override
-  String get kFreightStatusArrived => 'Driver has arrived';
+  String get kFreightStatusArrived => 'ஓட்டுநர் வந்துவிட்டார்';
 
   @override
-  String get kFreightStatusOnTrip => 'On the way to the destination';
+  String get kFreightStatusOnTrip => 'சேருமிடத்துக்குச் செல்கிறது';
 
   @override
-  String get kFreightStatusCompleted => 'Delivered';
+  String get kFreightStatusCompleted => 'டெலிவரி செய்யப்பட்டது';
 
   @override
-  String get kFreightStatusCancelled => 'Cancelled';
+  String get kFreightStatusCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kFreightStatusExpired => 'No driver found';
+  String get kFreightStatusExpired => 'ஓட்டுநர் கிடைக்கவில்லை';
 
   @override
   String kFreightMinFree(String minutes) {
-    return '$minutes min free';
+    return '$minutes நிமி இலவசம்';
   }
 
   @override
   String kFreightMinFreeThen(String minutes, String amount) {
-    return '$minutes min free, then $amount a minute';
+    return '$minutes நிமி இலவசம், பிறகு நிமிடத்துக்கு $amount';
   }
 
   @override
   String kFreightValueAtMost(String amount) {
-    return 'The value of your items can be at most $amount here.';
+    return 'இங்கே உங்கள் பொருட்களின் மதிப்பு அதிகபட்சம் $amount.';
   }
 
   @override
-  String get kPartnerReviewGroupDetails => 'Your details';
+  String get kPartnerReviewGroupDetails => 'உங்கள் விவரங்கள்';
 
   @override
-  String get kPartnerReviewGroupNationalId => 'National ID';
+  String get kPartnerReviewGroupNationalId => 'தேசிய அடையாள அட்டை';
 
   @override
-  String get kPartnerReviewGroupCompany => 'Your company';
+  String get kPartnerReviewGroupCompany => 'உங்கள் நிறுவனம்';
 
   @override
-  String get kPartnerReviewGroupDriverPermit => 'Driver permit';
+  String get kPartnerReviewGroupDriverPermit => 'ஓட்டுநர் அனுமதி';
 
   @override
-  String get kPartnerReviewGroupServices => 'Partner Service type';
+  String get kPartnerReviewGroupServices => 'Partner Service வகை';
 
   @override
-  String get kPartnerReviewGroupVehicle => 'Vehicle';
+  String get kPartnerReviewGroupVehicle => 'வாகனம்';
 
   @override
-  String get kPartnerReviewGroupVehicleDocs => 'Vehicle documents';
+  String get kPartnerReviewGroupVehicleDocs => 'வாகன ஆவணங்கள்';
 
   @override
-  String get kPartnerReviewGroupServiceDocs => 'Service documents';
+  String get kPartnerReviewGroupServiceDocs => 'சேவை ஆவணங்கள்';
 
   @override
-  String get kPartnerReviewGroupVehiclePermits => 'Vehicle permits';
+  String get kPartnerReviewGroupVehiclePermits => 'வாகன அனுமதிகள்';
 
   @override
   String kPartnerReviewFilesAdded(String added, String total) {
-    return '$added of $total added';
+    return '$total-இல் $added சேர்க்கப்பட்டது';
   }
 
   @override
   String kPartnerReviewValidUntil(String date) {
-    return 'valid until $date';
+    return '$date வரை செல்லுபடியாகும்';
   }
 
   @override
-  String get kPartnerReviewNotUploaded => 'Not uploaded';
+  String get kPartnerReviewNotUploaded => 'பதிவேற்றப்படவில்லை';
 
   @override
-  String get kPartnerReviewUploaded => 'Uploaded';
+  String get kPartnerReviewUploaded => 'பதிவேற்றப்பட்டது';
 
   @override
   String get kPartnerReviewFixed =>
-      'Fixed · will be sent with your application';
+      'சரிசெய்யப்பட்டது · உங்கள் விண்ணப்பத்துடன் அனுப்பப்படும்';
 
   @override
-  String get kPartnerReviewApproved => 'Approved';
+  String get kPartnerReviewApproved => 'அங்கீகரிக்கப்பட்டது';
 
   @override
   String kPartnerReviewRejected(String note) {
-    return 'Rejected: $note';
+    return 'நிராகரிக்கப்பட்டது: $note';
   }
 
   @override
   String kPartnerReviewChangedByAdmin(String note) {
-    return 'Changed by admin: $note';
+    return 'நிர்வாகி மாற்றினார்: $note';
   }
 
   @override
-  String get kPartnerReviewRetakePhoto => 'Retake photo';
+  String get kPartnerReviewRetakePhoto => 'மீண்டும் புகைப்படம் எடு';
 
   @override
-  String get kPartnerReviewEdit => 'Edit';
+  String get kPartnerReviewEdit => 'திருத்து';
 
   @override
-  String get kPartnerReviewUploadAgain => 'Upload again';
+  String get kPartnerReviewUploadAgain => 'மீண்டும் பதிவேற்று';
 
   @override
-  String get kPartnerReviewChangeServices => 'Change services';
+  String get kPartnerReviewChangeServices => 'சேவைகளை மாற்று';
 
   @override
-  String get kPartnerReviewView => 'View';
+  String get kPartnerReviewView => 'பார்';
 
   @override
   String kPartnerReviewFixAgain(String action) {
-    return '$action again';
+    return 'மீண்டும் $action';
   }
 
   @override
-  String get kFamilyRuleNever => 'Never';
+  String get kFamilyRuleNever => 'ஒருபோதும் இல்லை';
 
   @override
-  String get kFamilyRuleRide => 'While on a ride';
+  String get kFamilyRuleRide => 'பயணத்தில் இருக்கும்போது';
 
   @override
-  String get kFamilyRuleAlways => 'Always, if the member allows';
+  String get kFamilyRuleAlways => 'எப்போதும், உறுப்பினர் அனுமதித்தால்';
 
   @override
   String get kFamilyMemberLineNever =>
-      'Nobody in the family sees where you are.';
+      'குடும்பத்தில் யாரும் நீங்கள் எங்கே இருக்கிறீர்கள் என்று பார்க்க மாட்டார்கள்.';
 
   @override
   String get kFamilyMemberLineRide =>
-      'Your host sees your location while you are on a ride. A \"Shared with family\" chip shows whenever this is on.';
+      'நீங்கள் பயணத்தில் இருக்கும்போது உங்கள் ஹோஸ்ட் உங்கள் இருப்பிடத்தைப் பார்ப்பார். இது இயக்கத்தில் இருக்கும்போதெல்லாம் \"குடும்பத்துடன் பகிரப்பட்டது\" குறி காட்டப்படும்.';
 
   @override
   String get kFamilyMemberLineAlways =>
-      'Your host may see your location at any time, but only after you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.';
+      'உங்கள் ஹோஸ்ட் எந்த நேரத்திலும் உங்கள் இருப்பிடத்தைப் பார்க்கலாம், ஆனால் நீங்கள் குடும்பத்துடன் பகிர் என்பதை இயக்கிய பிறகே. இது இயக்கத்தில் இருக்கும்போதெல்லாம் \"குடும்பத்துடன் பகிரப்பட்டது\" குறி காட்டப்படும்.';
 
   @override
   String kFamilyListAnd(String items, String last) {
-    return '$items and $last';
+    return '$items மற்றும் $last';
   }
 
   @override
-  String get kFamilyMember => 'Member';
+  String get kFamilyMember => 'உறுப்பினர்';
 
   @override
-  String get kFamilySomeone => 'Someone';
+  String get kFamilySomeone => 'ஒருவர்';
 
   @override
-  String get kFamilyNoServicesYet => 'no services yet';
+  String get kFamilyNoServicesYet => 'இன்னும் சேவைகள் இல்லை';
 
   @override
   String kFamilyPayWith(String host, String services) {
-    return 'You can pay with $host\'s GET.wallet, for $services.';
+    return '$services-க்கு, $host-இன் GET.wallet மூலம் செலுத்தலாம்.';
   }
 
   @override
   String kFamilyPayWithS(String host, String services) {
-    return 'You can pay with $host\' GET.wallet, for $services.';
+    return '$services-க்கு, $host-இன் GET.wallet மூலம் செலுத்தலாம்.';
   }
 
   @override
   String kFamilyPayWithMonth(String host, String month, String services) {
-    return 'You can pay with $host\'s GET.wallet, up to $month a month, for $services.';
+    return '$services-க்கு, $host-இன் GET.wallet மூலம் செலுத்தலாம், மாதத்துக்கு $month வரை.';
   }
 
   @override
   String kFamilyPayWithMonthS(String host, String month, String services) {
-    return 'You can pay with $host\' GET.wallet, up to $month a month, for $services.';
+    return '$services-க்கு, $host-இன் GET.wallet மூலம் செலுத்தலாம், மாதத்துக்கு $month வரை.';
   }
 
   @override
   String kFamilyPayWithTrip(String host, String trip, String services) {
-    return 'You can pay with $host\'s GET.wallet and $trip a trip, for $services.';
+    return '$services-க்கு, $host-இன் GET.wallet மூலம் செலுத்தலாம், ஒரு பயணத்துக்கு $trip.';
   }
 
   @override
   String kFamilyPayWithTripS(String host, String trip, String services) {
-    return 'You can pay with $host\' GET.wallet and $trip a trip, for $services.';
+    return '$services-க்கு, $host-இன் GET.wallet மூலம் செலுத்தலாம், ஒரு பயணத்துக்கு $trip.';
   }
 
   @override
@@ -30553,7 +30709,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'You can pay with $host\'s GET.wallet, up to $month a month and $trip a trip, for $services.';
+    return '$services-க்கு, $host-இன் GET.wallet மூலம் செலுத்தலாம், மாதத்துக்கு $month வரை, ஒரு பயணத்துக்கு $trip.';
   }
 
   @override
@@ -30563,71 +30719,71 @@ class AppLocalizationsTa extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'You can pay with $host\' GET.wallet, up to $month a month and $trip a trip, for $services.';
+    return '$services-க்கு, $host-இன் GET.wallet மூலம் செலுத்தலாம், மாதத்துக்கு $month வரை, ஒரு பயணத்துக்கு $trip.';
   }
 
   @override
   String kFamilyTermsNever(String host) {
-    return '$host doesn\'t see your location. $host sees the trips the family pays for.';
+    return '$host உங்கள் இருப்பிடத்தைப் பார்க்க மாட்டார். குடும்பம் செலுத்தும் பயணங்களை $host பார்ப்பார்.';
   }
 
   @override
   String kFamilyTermsRide(String host) {
-    return '$host sees your location while you are on a ride the family covers, and those trips. A \"Shared with family\" chip shows whenever this is on.';
+    return 'குடும்பம் செலுத்தும் பயணத்தில் நீங்கள் இருக்கும்போது $host உங்கள் இருப்பிடத்தையும் அந்தப் பயணங்களையும் பார்ப்பார். இது இயக்கத்தில் இருக்கும்போதெல்லாம் \"குடும்பத்துடன் பகிரப்பட்டது\" குறி காட்டப்படும்.';
   }
 
   @override
   String kFamilyTermsAlways(String host) {
-    return '$host sees your location while you are on a ride, and at other times only if you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.';
+    return 'நீங்கள் பயணத்தில் இருக்கும்போது $host உங்கள் இருப்பிடத்தைப் பார்ப்பார், மற்ற நேரங்களில் நீங்கள் குடும்பத்துடன் பகிர் என்பதை இயக்கினால் மட்டும். இது இயக்கத்தில் இருக்கும்போதெல்லாம் \"குடும்பத்துடன் பகிரப்பட்டது\" குறி காட்டப்படும்.';
   }
 
   @override
   String kFamilyTermsPlus(String host) {
-    return '$host\'s GET.Plus covers you too while $host is a member: member prices, priority matching and the family\'s free cancels each month.';
+    return '$host உறுப்பினராக இருக்கும் வரை $host-இன் GET.Plus உங்களுக்கும் பொருந்தும்: உறுப்பினர் விலைகள், முன்னுரிமை இணைப்பு, குடும்பத்தின் மாதாந்திர இலவச ரத்துகள்.';
   }
 
   @override
   String kFamilyTermsPlusS(String host) {
-    return '$host\' GET.Plus covers you too while $host is a member: member prices, priority matching and the family\'s free cancels each month.';
+    return '$host உறுப்பினராக இருக்கும் வரை $host-இன் GET.Plus உங்களுக்கும் பொருந்தும்: உறுப்பினர் விலைகள், முன்னுரிமை இணைப்பு, குடும்பத்தின் மாதாந்திர இலவச ரத்துகள்.';
   }
 
   @override
   String get kFamilyTermsVisibility =>
-      'You can always see who can see you. Nobody can watch you without you knowing.';
+      'உங்களை யார் பார்க்க முடியும் என்பதை நீங்கள் எப்போதும் பார்க்கலாம். உங்களுக்குத் தெரியாமல் யாரும் உங்களைக் கண்காணிக்க முடியாது.';
 
   @override
   String get kFamilyTermsLeave =>
-      'You can leave at any time; sharing stops at once.';
+      'நீங்கள் எந்த நேரத்திலும் வெளியேறலாம்; பகிர்வு உடனே நிற்கும்.';
 
   @override
   String kFamilyPayLabel(String host) {
-    return 'Family · $host\'s GET.wallet';
+    return 'Family · $host-இன் GET.wallet';
   }
 
   @override
   String kFamilyPayLabelS(String host) {
-    return 'Family · $host\' GET.wallet';
+    return 'Family · $host-இன் GET.wallet';
   }
 
   @override
-  String get kFamilyHost => 'Family host';
+  String get kFamilyHost => 'குடும்ப ஹோஸ்ட்';
 
   @override
   String kFamilyLeftThisMonth(String amount) {
-    return '$amount left this month for you';
+    return 'இந்த மாதம் உங்களுக்கு $amount மீதம்';
   }
 
   @override
-  String get kFamilyNotAllowedService => 'Not allowed for this service';
+  String get kFamilyNotAllowedService => 'இந்தச் சேவைக்கு அனுமதி இல்லை';
 
   @override
   String kFamilyChildChip(String name) {
-    return '$name (child)';
+    return '$name (குழந்தை)';
   }
 
   @override
   String kFamilyViewerHost(String name, String what) {
-    return '$name (family host): $what.';
+    return '$name (குடும்ப ஹோஸ்ட்): $what.';
   }
 
   @override
@@ -30636,803 +30792,822 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get kFamilyLiveLocation => 'live location';
+  String get kFamilyLiveLocation => 'நேரடி இருப்பிடம்';
 
   @override
   String get kFamilySafetyTeamSees =>
-      'GET.ride safety team: only when they open it for a report or SOS; every look is logged and you can ask to see the log.';
+      'GET.ride பாதுகாப்புக் குழு: புகார் அல்லது SOS-க்காகத் திறக்கும்போது மட்டும்; ஒவ்வொரு பார்வையும் பதிவுசெய்யப்படும், அந்தப் பதிவைப் பார்க்க நீங்கள் கேட்கலாம்.';
 
   @override
-  String get kFamilyOnARide => 'On a ride';
+  String get kFamilyOnARide => 'பயணத்தில்';
 
   @override
   String kFamilyOnARideRoute(String route) {
-    return 'On a ride · $route';
+    return 'பயணத்தில் · $route';
   }
 
   @override
   String kFamilyFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from முதல் $to வரை';
   }
 
   @override
-  String get kFamilySharingLocation => 'Sharing location';
+  String get kFamilySharingLocation => 'இருப்பிடத்தைப் பகிர்கிறார்';
 
   @override
   String kFamilyNear(String area) {
-    return 'Near $area';
+    return '$area அருகில்';
   }
 
   @override
-  String get kFamilyParent => 'Parent';
+  String get kFamilyParent => 'பெற்றோர்';
 
   @override
-  String get kFamilyChild => 'Child';
+  String get kFamilyChild => 'குழந்தை';
 
   @override
   String kFamilyChildIntro(String name, String bookedBy) {
-    return '$name, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in.';
+    return '$name, $bookedBy முன்பதிவு செய்தார். ஏறுவதற்கு முன் புகைப்படத்தைச் சரிபார்த்து 4 இலக்கக் குறியீட்டைக் கேளுங்கள்.';
   }
 
   @override
   String kFamilyChildIntroAge(String name, String age, String bookedBy) {
-    return '$name, $age, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in.';
+    return '$name, $age, $bookedBy முன்பதிவு செய்தார். ஏறுவதற்கு முன் புகைப்படத்தைச் சரிபார்த்து 4 இலக்கக் குறியீட்டைக் கேளுங்கள்.';
   }
 
   @override
   String kFamilyChildIntroAdult(String name, String bookedBy) {
-    return '$name, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in (an adult rides along).';
+    return '$name, $bookedBy முன்பதிவு செய்தார். ஏறுவதற்கு முன் புகைப்படத்தைச் சரிபார்த்து 4 இலக்கக் குறியீட்டைக் கேளுங்கள் (ஒரு பெரியவர் உடன் பயணிக்கிறார்).';
   }
 
   @override
   String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
-    return '$name, $age, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in (an adult rides along).';
+    return '$name, $age, $bookedBy முன்பதிவு செய்தார். ஏறுவதற்கு முன் புகைப்படத்தைச் சரிபார்த்து 4 இலக்கக் குறியீட்டைக் கேளுங்கள் (ஒரு பெரியவர் உடன் பயணிக்கிறார்).';
   }
 
   @override
-  String get kFamilySignInAgain => 'Sign in again to do this.';
+  String get kFamilySignInAgain => 'இதைச் செய்ய மீண்டும் உள்நுழையவும்.';
 
   @override
-  String get kFamilyDidntWork => 'That didn\'t work. Please try again.';
+  String get kFamilyDidntWork => 'அது வேலை செய்யவில்லை. மீண்டும் முயலவும்.';
 
   @override
   String get kFamilyErrNotMember =>
-      'You are not in a family that pays for you.';
+      'உங்களுக்காகச் செலுத்தும் குடும்பத்தில் நீங்கள் இல்லை.';
 
   @override
-  String get kFamilyErrOff => 'Family isn\'t available in your area.';
+  String get kFamilyErrOff => 'உங்கள் பகுதியில் Family கிடைக்கவில்லை.';
 
   @override
   String get kFamilyErrModuleOff =>
-      'Family payment isn\'t available for this service.';
+      'இந்தச் சேவைக்கு Family கட்டணம் கிடைக்கவில்லை.';
 
   @override
   String get kFamilyErrServiceNotAllowed =>
-      'Your family doesn\'t cover this service.';
+      'உங்கள் Family இந்தச் சேவையை உள்ளடக்கவில்லை.';
 
   @override
   String get kFamilyErrRideLimit =>
-      'This is over the family limit for one trip.';
+      'இது ஒரு பயணத்துக்கான Family வரம்பை மீறுகிறது.';
 
   @override
   String get kFamilyErrLimitReached =>
-      'The family limit for this month doesn\'t cover this.';
+      'இந்த மாதத்துக்கான Family வரம்பு இதற்குப் போதாது.';
 
   @override
   String get kFamilyErrNotHost =>
-      'Only the family host books for family members.';
+      'Family ஹோஸ்ட் மட்டுமே Family உறுப்பினர்களுக்கு முன்பதிவு செய்ய முடியும்.';
 
   @override
   String get kFamilyErrBookForOff =>
-      'Booking for a family member isn\'t available for this service.';
+      'இந்தச் சேவைக்கு Family உறுப்பினருக்கான முன்பதிவு கிடைக்காது.';
 
   @override
   String get kFamilyErrChildNotAllowed =>
-      'Children can\'t be booked on this service.';
+      'இந்தச் சேவையில் குழந்தைகளுக்கு முன்பதிவு செய்ய முடியாது.';
 
   @override
-  String get kFamilyErrChildTooYoung => 'This child rides with an adult.';
+  String get kFamilyErrChildTooYoung =>
+      'இந்தக் குழந்தை ஒரு பெரியவருடன் பயணிக்க வேண்டும்.';
 
   @override
   String get kFamilyErrChildrenOff =>
-      'Rides for children aren\'t available in your area.';
+      'உங்கள் பகுதியில் குழந்தைகளுக்கான பயணங்கள் கிடைக்காது.';
 
   @override
   String get kFamilyErrOnlyForMember =>
-      'Family payment is for a member\'s own trip.';
+      'Family கட்டணம் உறுப்பினரின் சொந்தப் பயணத்துக்கு மட்டுமே.';
 
   @override
   String get kFamilyErrWomenDriversOnly =>
-      'This is a child\'s trip: only women drivers take it.';
+      'இது குழந்தையின் பயணம்: பெண் ஓட்டுநர்கள் மட்டுமே இதை ஏற்பார்கள்.';
 
   @override
   String get kFamilyErrPickupCodeNeeded =>
-      'Enter the child\'s pickup code to start the trip.';
+      'பயணத்தைத் தொடங்க குழந்தையின் ஏற்றும் குறியீட்டை உள்ளிடவும்.';
 
   @override
-  String get kFamilyErrFull => 'Your family is full. Ask for more members.';
+  String get kFamilyErrFull =>
+      'உங்கள் Family நிரம்பிவிட்டது. கூடுதல் உறுப்பினர்களைக் கேட்கவும்.';
 
   @override
   String get kFamilyErrAlreadyInvited =>
-      'This number is already in your family.';
+      'இந்த எண் ஏற்கனவே உங்கள் Family-இல் உள்ளது.';
 
   @override
   String get kFamilyErrAlreadyMember =>
-      'You are already in a family. Leave it first.';
+      'நீங்கள் ஏற்கனவே ஒரு Family-இல் உள்ளீர்கள். முதலில் அதிலிருந்து வெளியேறவும்.';
 
   @override
-  String get kFamilyErrCantInvite => 'This number can\'t be invited.';
+  String get kFamilyErrCantInvite => 'இந்த எண்ணை அழைக்க முடியாது.';
 
   @override
-  String get kFamilyErrInviteGone => 'This invitation has ended.';
+  String get kFamilyErrInviteGone => 'இந்த அழைப்பு முடிந்துவிட்டது.';
 
   @override
   String get kFamilyErrMonthCap =>
-      'That monthly limit is higher than your area allows.';
+      'அந்த மாதாந்திர வரம்பு உங்கள் பகுதி அனுமதிப்பதை விட அதிகம்.';
 
   @override
   String get kFamilyErrPerRideChoice =>
-      'Pick one of the per-trip limits offered.';
+      'வழங்கப்பட்ட ஒரு பயண வரம்புகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kFamilyErrLocationNotAllowed =>
-      'Your area doesn\'t allow that much location sharing.';
+      'உங்கள் பகுதி அவ்வளவு இருப்பிடப் பகிர்வை அனுமதிக்காது.';
 
   @override
-  String get kFamilyErrBadPhone => 'Enter their phone number.';
+  String get kFamilyErrBadPhone => 'அவர்களின் தொலைபேசி எண்ணை உள்ளிடவும்.';
 
   @override
-  String get kFamilyErrNameNeeded => 'Enter a name.';
+  String get kFamilyErrNameNeeded => 'ஒரு பெயரை உள்ளிடவும்.';
 
   @override
   String get kFamilyErrChildAge =>
-      'A child is under 18. Invite an adult by phone.';
+      'குழந்தை என்பது 18 வயதுக்குட்பட்டவர். பெரியவரைத் தொலைபேசி மூலம் அழைக்கவும்.';
 
   @override
-  String get kFamilyErrCapWanted => 'Ask for more members than you have now.';
+  String get kFamilyErrCapWanted =>
+      'இப்போது உள்ளதை விட அதிக உறுப்பினர்களைக் கேட்கவும்.';
 
   @override
   String get kFamilyErrReasonNeeded =>
-      'Give the reason, in at least 10 characters.';
+      'காரணத்தைக் குறைந்தது 10 எழுத்துகளில் கொடுக்கவும்.';
 
   @override
-  String get kFamilyErrCodeUsed => 'The child was already picked up.';
+  String get kFamilyErrCodeUsed => 'குழந்தை ஏற்கனவே ஏற்றப்பட்டுவிட்டது.';
 
   @override
-  String get kFamilyErrNotFamilyTrip =>
-      'The family doesn\'t pay for this trip.';
+  String get kFamilyErrNotFamilyTrip => 'இந்தப் பயணத்துக்கு Family செலுத்தாது.';
 
   @override
-  String get kFamilyErrGone => 'This family no longer exists.';
+  String get kFamilyErrGone => 'இந்த Family இனி இல்லை.';
 
   @override
-  String get kFamilyErrRequestGone => 'This request was already decided.';
+  String get kFamilyErrRequestGone =>
+      'இந்தக் கோரிக்கை ஏற்கனவே முடிவு செய்யப்பட்டது.';
 
   @override
-  String get kFamilyErrUnknownService => 'Pick services from the list.';
+  String get kFamilyErrUnknownService =>
+      'பட்டியலிலிருந்து சேவைகளைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kFamilyErrFixed => 'Who the trip is for can\'t be changed.';
+  String get kFamilyErrFixed => 'பயணம் யாருக்கானது என்பதை மாற்ற முடியாது.';
 
   @override
   String get kFamilyErrBusiness =>
-      'A business trip is paid by the company, not the family.';
+      'வணிகப் பயணத்தை நிறுவனம் செலுத்தும், Family அல்ல.';
 
   @override
-  String get kFamilyInvited => 'Invited';
+  String get kFamilyInvited => 'அழைக்கப்பட்டது';
 
   @override
-  String get kFamilyInviteExpired => 'Invite expired';
+  String get kFamilyInviteExpired => 'அழைப்பு காலாவதியானது';
 
   @override
-  String get kFamilyInvitedToday => 'Invited · expires today';
+  String get kFamilyInvitedToday => 'அழைக்கப்பட்டது · இன்று காலாவதியாகும்';
 
   @override
   String kFamilyInvitedDaysOne(String days) {
-    return 'Invited · expires in $days day';
+    return 'அழைக்கப்பட்டது · $days நாளில் காலாவதியாகும்';
   }
 
   @override
   String kFamilyInvitedDaysMany(String days) {
-    return 'Invited · expires in $days days';
+    return 'அழைக்கப்பட்டது · $days நாட்களில் காலாவதியாகும்';
   }
 
   @override
-  String get kFamilyOnARideNow => 'On a ride now';
+  String get kFamilyOnARideNow => 'இப்போது பயணத்தில்';
 
   @override
-  String get kFamilyChildProfile => 'Child profile · you book their rides';
+  String get kFamilyChildProfile =>
+      'குழந்தை சுயவிவரம் · அவர்களின் பயணங்களை நீங்கள் முன்பதிவு செய்கிறீர்கள்';
 
   @override
-  String get kFamilyOnARideShared => 'On a ride · shared with you';
+  String get kFamilyOnARideShared => 'பயணத்தில் · உங்களுடன் பகிரப்பட்டது';
 
   @override
   String kFamilySpentOfLimit(String spent, String limit) {
-    return '$spent of $limit this month';
+    return 'இந்த மாதம் $limit-இல் $spent';
   }
 
   @override
-  String get kFamilyReasonReport => 'A report';
+  String get kFamilyReasonReport => 'ஒரு புகார்';
 
   @override
-  String get kFamilyReasonSos => 'An SOS';
+  String get kFamilyReasonSos => 'ஒரு SOS';
 
   @override
-  String get kFamilyReasonLegal => 'A legal request';
+  String get kFamilyReasonLegal => 'ஒரு சட்டக் கோரிக்கை';
 
   @override
-  String get kFamilyReasonSupport => 'Support';
+  String get kFamilyReasonSupport => 'ஆதரவு';
 
   @override
   String kFamilyYoureIn(String host) {
-    return 'You\'re in $host\'s family';
+    return 'நீங்கள் $host-இன் Family-இல் உள்ளீர்கள்';
   }
 
   @override
   String kFamilyYoureInS(String host) {
-    return 'You\'re in $host\' family';
+    return 'நீங்கள் $host-இன் Family-இல் உள்ளீர்கள்';
   }
 
   @override
   String kFamilyJoined(String host) {
-    return 'You joined $host\'s family. You can leave at any time.';
+    return 'நீங்கள் $host-இன் Family-இல் சேர்ந்தீர்கள். எப்போது வேண்டுமானாலும் வெளியேறலாம்.';
   }
 
   @override
   String kFamilyJoinedS(String host) {
-    return 'You joined $host\' family. You can leave at any time.';
+    return 'நீங்கள் $host-இன் Family-இல் சேர்ந்தீர்கள். எப்போது வேண்டுமானாலும் வெளியேறலாம்.';
   }
 
   @override
   String kFamilyOwnerGetWallet(String owner) {
-    return '$owner\'s GET wallet';
+    return '$owner-இன் GET wallet';
   }
 
   @override
   String kFamilyOwnerGetWalletS(String owner) {
-    return '$owner\' GET wallet';
+    return '$owner-இன் GET wallet';
   }
 
   @override
-  String get kModelsStatusOpen => 'Finding a driver';
+  String get kModelsStatusOpen => 'ஓட்டுநரைத் தேடுகிறது';
 
   @override
-  String get kModelsStatusAccepted => 'Driver on the way';
+  String get kModelsStatusAccepted => 'ஓட்டுநர் வந்துகொண்டிருக்கிறார்';
 
   @override
-  String get kModelsStatusArrived => 'Driver has arrived';
+  String get kModelsStatusArrived => 'ஓட்டுநர் வந்துவிட்டார்';
 
   @override
-  String get kModelsStatusOnTrip => 'On trip';
+  String get kModelsStatusOnTrip => 'பயணத்தில்';
 
   @override
-  String get kModelsStatusCompleted => 'Completed';
+  String get kModelsStatusCompleted => 'நிறைவடைந்தது';
 
   @override
-  String get kModelsStatusCancelled => 'Cancelled';
+  String get kModelsStatusCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kModelsStatusExpired => 'No driver found';
+  String get kModelsStatusExpired => 'ஓட்டுநர் கிடைக்கவில்லை';
 
   @override
-  String get kModelsPassenger => 'Passenger';
+  String get kModelsPassenger => 'பயணி';
 
   @override
-  String get kModelsNewDropOff => 'new drop-off';
+  String get kModelsNewDropOff => 'புதிய இறக்கும் இடம்';
 
   @override
-  String get kModelsSupport => 'Support';
+  String get kModelsSupport => 'ஆதரவு';
 
   @override
-  String get kDispatchRepositoryCantGiveRole => 'You can\'t give that role.';
+  String get kDispatchRepositoryCantGiveRole =>
+      'அந்தப் பங்கை நீங்கள் வழங்க முடியாது.';
 
   @override
   String get kDispatchRepositoryAlreadyAdmin =>
-      'They are already the stand admin there.';
+      'அவர்கள் ஏற்கனவே அங்கு நிறுத்த நிர்வாகியாக உள்ளனர்.';
 
   @override
-  String get kDispatchRepositorySelf => 'You can\'t add yourself as staff.';
+  String get kDispatchRepositorySelf =>
+      'உங்களை நீங்களே பணியாளராகச் சேர்க்க முடியாது.';
 
   @override
   String get kDispatchRepositoryCheckNamePhone =>
-      'Check the name and phone number.';
+      'பெயரையும் தொலைபேசி எண்ணையும் சரிபார்க்கவும்.';
 
   @override
   String kDispatchRepositoryCouldntCreateId(String code) {
-    return 'Couldn\'t create the ID ($code). Try again.';
+    return 'ID-ஐ உருவாக்க முடியவில்லை ($code). மீண்டும் முயற்சி செய்யவும்.';
   }
 
   @override
   String get kDispatchRepositoryNoGateway =>
-      'No payment gateway set for dispatch: take it at the counter.';
+      'அனுப்புதலுக்குக் கட்டண நுழைவாயில் அமைக்கப்படவில்லை: கவுண்டரில் பெற்றுக்கொள்ளவும்.';
 
   @override
   String get kDispatchRepositoryFareUnknown =>
-      'The link is made once the fare is known.';
+      'கட்டணம் தெரிந்தவுடன் இணைப்பு உருவாக்கப்படும்.';
 
   @override
-  String get kDispatchRepositoryAlreadyPaid => 'This order is already paid.';
+  String get kDispatchRepositoryAlreadyPaid =>
+      'இந்த ஆர்டர் ஏற்கனவே செலுத்தப்பட்டது.';
 
   @override
-  String get kDispatchRepositoryOrderClosed => 'This order is closed.';
+  String get kDispatchRepositoryOrderClosed => 'இந்த ஆர்டர் மூடப்பட்டுவிட்டது.';
 
   @override
   String get kDispatchRepositoryGatewayNeedsForm =>
-      'This payment gateway can\'t send a link. Pick another for dispatch payment links.';
+      'இந்தக் கட்டண நுழைவாயில் இணைப்பை அனுப்ப முடியாது. அனுப்புதல் கட்டண இணைப்புகளுக்கு வேறொன்றைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kDispatchRepositoryNotAuthorized =>
-      'Only this stand\'s people can send its payment link.';
+      'இந்த நிறுத்தத்தின் நபர்கள் மட்டுமே அதன் கட்டண இணைப்பை அனுப்ப முடியும்.';
 
   @override
   String get kDispatchRepositoryLinkFailed =>
-      'The payment link couldn\'t be made. Try again.';
+      'கட்டண இணைப்பை உருவாக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
-  String get kApproverInboxRepositoryRegistrationDate => 'Registration date';
+  String get kApproverInboxRepositoryRegistrationDate => 'பதிவு தேதி';
 
   @override
-  String get kApproverInboxRepositoryStartDate => 'Start date';
+  String get kApproverInboxRepositoryStartDate => 'தொடக்கத் தேதி';
 
   @override
-  String get kApproverInboxRepositoryUser => 'User';
+  String get kApproverInboxRepositoryUser => 'பயனர்';
 
   @override
-  String get kApproverInboxRepositoryDocument => 'Document';
+  String get kApproverInboxRepositoryDocument => 'ஆவணம்';
 
   @override
-  String get kApproverInboxRepositoryFront => 'Front';
+  String get kApproverInboxRepositoryFront => 'முன்பக்கம்';
 
   @override
-  String get kApproverInboxRepositoryBack => 'Back';
+  String get kApproverInboxRepositoryBack => 'பின்பக்கம்';
 
   @override
-  String get kApproverInboxRepositoryLeft => 'Left';
+  String get kApproverInboxRepositoryLeft => 'இடது';
 
   @override
-  String get kApproverInboxRepositoryRight => 'Right';
+  String get kApproverInboxRepositoryRight => 'வலது';
 
   @override
   String get kConnectionCheckTooSlow =>
-      'GET.ride took too long to answer. Try again in a moment.';
+      'GET.ride பதிலளிக்க அதிக நேரம் எடுத்தது. சிறிது நேரத்தில் மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get kConnectionCheckServerError =>
-      'GET.ride answered with an error. Try again in a moment.';
+      'GET.ride பிழையுடன் பதிலளித்தது. சிறிது நேரத்தில் மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get kConnectionCheckUnreachable =>
-      'Couldn\'t reach GET.ride. Check your connection and try again.';
+      'GET.ride-ஐ அணுக முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யவும்.';
 
   @override
-  String get kDocCapturedAtUpload => 'At upload';
+  String get kDocCapturedAtUpload => 'பதிவேற்றத்தின்போது';
 
   @override
-  String get kDocCapturedTypedByPartner => 'Typed by the partner';
+  String get kDocCapturedTypedByPartner =>
+      'பங்குதாரரால் தட்டச்சு செய்யப்பட்டது';
 
   @override
-  String get kDocCapturedServerReading => 'Server reading';
+  String get kDocCapturedServerReading => 'சர்வர் வாசிப்பு';
 
   @override
-  String get kDocCapturedYourScan => 'Your scan';
+  String get kDocCapturedYourScan => 'உங்கள் ஸ்கேன்';
 
   @override
   String kDocCapturedSummary(String captured, String required) {
-    return '$captured of $required required fields captured';
+    return 'தேவையான $required புலங்களில் $captured பதிவுசெய்யப்பட்டன';
   }
 
   @override
   String kDocCapturedMismatches(String count) {
-    return '$count doesn\'t match';
+    return '$count பொருந்தவில்லை';
   }
 
   @override
   String kDocCapturedToCheck(String count) {
-    return '$count to check';
+    return '$count சரிபார்க்க வேண்டும்';
   }
 
   @override
-  String get kDocCapturedNotReadYet => 'Not read on the server yet.';
+  String get kDocCapturedNotReadYet => 'சர்வரில் இன்னும் படிக்கப்படவில்லை.';
 
   @override
   String kDocCapturedLastReadBy(String engine) {
-    return 'Last read on the server by $engine';
+    return 'கடைசியாக சர்வரில் $engine படித்தது';
   }
 
   @override
-  String get kDocCapturedTheServer => 'the server';
+  String get kDocCapturedTheServer => 'சர்வர்';
 
   @override
-  String get kProfileIdentityInvalidEmail => 'Enter a valid email address';
+  String get kProfileIdentityInvalidEmail =>
+      'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்';
 
   @override
   String get kProfileIdentityIdLetters =>
-      'Use letters and numbers as printed on your ID';
+      'உங்கள் ID-இல் அச்சிடப்பட்டுள்ளபடி எழுத்துகளையும் எண்களையும் பயன்படுத்தவும்';
 
   @override
   String get kProfileIdentityIdTooShort =>
-      'Too short for a passport or ID number';
+      'கடவுச்சீட்டு அல்லது ID எண்ணுக்கு மிகவும் குறுகியது';
 
   @override
   String get kProfileIdentityIdTooLong =>
-      'Too long for a passport or ID number';
+      'கடவுச்சீட்டு அல்லது ID எண்ணுக்கு மிக நீளமானது';
 
   @override
-  String get kOptionChargeNoCharge => 'No charge';
+  String get kOptionChargeNoCharge => 'கட்டணம் இல்லை';
 
   @override
   String kOptionChargePercentOfFare(String percent) {
-    return '$percent% of the fare';
+    return 'கட்டணத்தில் $percent%';
   }
 
   @override
-  String get kTripHistoryAll => 'All';
+  String get kTripHistoryAll => 'அனைத்தும்';
 
   @override
-  String get kTripHistoryOngoing => 'Ongoing';
+  String get kTripHistoryOngoing => 'நடப்பில்';
 
   @override
-  String get kTripHistoryCompleted => 'Completed';
+  String get kTripHistoryCompleted => 'நிறைவடைந்தது';
 
   @override
-  String get kTripHistoryCancelled => 'Cancelled';
+  String get kTripHistoryCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kIdAutoCheckSelfieMatches => 'Your selfie matches your ID photo';
+  String get kIdAutoCheckSelfieMatches =>
+      'உங்கள் செல்ஃபி உங்கள் ID புகைப்படத்துடன் பொருந்துகிறது';
 
   @override
   String get kIdAutoCheckComparing =>
-      'Comparing your selfie with your ID photo';
+      'உங்கள் செல்ஃபியை உங்கள் ID புகைப்படத்துடன் ஒப்பிடுகிறது';
 
   @override
   String get kIdAutoCheckWeakMatch =>
-      'Your selfie wasn\'t a strong enough match with your ID photo';
+      'உங்கள் செல்ஃபி உங்கள் ID புகைப்படத்துடன் போதுமான அளவு பொருந்தவில்லை';
 
   @override
   String get kIdAutoCheckNoMatch =>
-      'Your selfie couldn\'t be matched with your ID photo';
+      'உங்கள் செல்ஃபியை உங்கள் ID புகைப்படத்துடன் பொருத்த முடியவில்லை';
 
   @override
-  String get kIdAutoCheckIdMatches => 'ID number matches your card';
+  String get kIdAutoCheckIdMatches => 'ID எண் உங்கள் அட்டையுடன் பொருந்துகிறது';
 
   @override
-  String get kIdAutoCheckIdUnreadable => 'Your ID couldn\'t be read clearly';
+  String get kIdAutoCheckIdUnreadable =>
+      'உங்கள் ID-ஐத் தெளிவாகப் படிக்க முடியவில்லை';
 
   @override
   String get kIdAutoCheckIdMismatch =>
-      'The ID number you typed doesn\'t match your card';
+      'நீங்கள் தட்டச்சு செய்த ID எண் உங்கள் அட்டையுடன் பொருந்தவில்லை';
 
   @override
-  String get kIdAutoCheckLivePassed => 'Live selfie (blink) passed';
+  String get kIdAutoCheckLivePassed =>
+      'நேரடி செல்ஃபி (கண் சிமிட்டல்) தேர்ச்சி பெற்றது';
 
   @override
   String get kIdAutoCheckTakeLiveSelfie =>
-      'Take a live selfie (blink) in your profile';
+      'உங்கள் சுயவிவரத்தில் நேரடி செல்ஃபி (கண் சிமிட்டல்) எடுக்கவும்';
 
   @override
-  String get kIdAutoCheckVerified => 'You\'re verified';
+  String get kIdAutoCheckVerified => 'நீங்கள் சரிபார்க்கப்பட்டீர்கள்';
 
   @override
   String get kIdAutoCheckTeamWillCheck =>
-      'Thanks. Our team will check your ID shortly.';
+      'நன்றி. எங்கள் குழு விரைவில் உங்கள் ID-ஐச் சரிபார்க்கும்.';
 
   @override
   String get kHelpAnswerUnknown =>
-      'Sorry, I don\'t know the answer to that yet. Our support team can help you in a chat.';
+      'மன்னிக்கவும், அதற்கான பதில் எனக்கு இன்னும் தெரியாது. எங்கள் ஆதரவுக் குழு அரட்டையில் உங்களுக்கு உதவலாம்.';
 
   @override
   String get kHelpAnswerNoted =>
-      'I\'ve passed your question on so we can add an answer.';
+      'நாங்கள் பதிலைச் சேர்க்க உங்கள் கேள்வியை அனுப்பியுள்ளேன்.';
 
   @override
-  String get kHelpAnswerSuggestions => 'I found a few things that might help:';
+  String get kHelpAnswerSuggestions => 'உதவக்கூடிய சில விஷயங்களைக் கண்டேன்:';
 
   @override
-  String get kHelpAnswerTentative => 'This might help:';
+  String get kHelpAnswerTentative => 'இது உதவலாம்:';
 
   @override
-  String get kRideRatingPoor => 'Poor';
+  String get kRideRatingPoor => 'மோசம்';
 
   @override
-  String get kRideRatingFair => 'Fair';
+  String get kRideRatingFair => 'பரவாயில்லை';
 
   @override
-  String get kRideRatingGood => 'Good';
+  String get kRideRatingGood => 'நன்று';
 
   @override
-  String get kRideRatingVeryGood => 'Very good';
+  String get kRideRatingVeryGood => 'மிக நன்று';
 
   @override
-  String get kRideRatingExcellent => 'Excellent';
+  String get kRideRatingExcellent => 'சிறப்பு';
 
   @override
-  String get kRideRatingTapStar => 'Tap a star to rate';
+  String get kRideRatingTapStar => 'மதிப்பிட ஒரு நட்சத்திரத்தைத் தட்டவும்';
 
   @override
-  String get kRideRatingWhatWentWrong => 'What went wrong?';
+  String get kRideRatingWhatWentWrong => 'என்ன தவறு நடந்தது?';
 
   @override
-  String get kRideRatingWhatWentWell => 'What went well?';
+  String get kRideRatingWhatWentWell => 'எது நன்றாக இருந்தது?';
 
   @override
-  String get kRideRatingNotRated => 'Not rated.';
+  String get kRideRatingNotRated => 'மதிப்பிடப்படவில்லை.';
 
   @override
-  String get kRideRatingRatedOne => 'You rated 1 star.';
+  String get kRideRatingRatedOne => 'நீங்கள் 1 நட்சத்திரம் கொடுத்தீர்கள்.';
 
   @override
   String kRideRatingRatedMany(String stars) {
-    return 'You rated $stars stars.';
+    return 'நீங்கள் $stars நட்சத்திரங்கள் கொடுத்தீர்கள்.';
   }
 
   @override
-  String get kRideRatingTooLate => 'It\'s too late to rate this trip.';
+  String get kRideRatingTooLate =>
+      'இந்தப் பயணத்தை மதிப்பிட நேரம் கடந்துவிட்டது.';
 
   @override
-  String get kRideRatingNotFinished =>
-      'You can rate the trip once it has finished.';
+  String get kRideRatingNotFinished => 'பயணம் முடிந்ததும் அதை மதிப்பிடலாம்.';
 
   @override
-  String get kRideRatingChooseStars => 'Choose 1 to 5 stars.';
+  String get kRideRatingChooseStars =>
+      '1 முதல் 5 நட்சத்திரங்களைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kRideRatingOnlyPassenger =>
-      'Only the passenger can rate this trip.';
+      'பயணி மட்டுமே இந்தப் பயணத்தை மதிப்பிட முடியும்.';
 
   @override
   String get kRideRatingSaveFailed =>
-      'Couldn\'t save your rating. Check your connection and try again.';
+      'உங்கள் மதிப்பீட்டைச் சேமிக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get kSmsCodeExpired =>
-      'That code has expired. Text the keyword again for a new one.';
+      'அந்தக் குறியீடு காலாவதியாகிவிட்டது. புதிய குறியீட்டுக்கு முக்கியச் சொல்லை மீண்டும் SMS அனுப்பவும்.';
 
   @override
   String get kSmsCodeAlreadyUsed =>
-      'That code was already used. Text the keyword again for a new one.';
+      'அந்தக் குறியீடு ஏற்கனவே பயன்படுத்தப்பட்டது. புதிய குறியீட்டுக்கு முக்கியச் சொல்லை மீண்டும் SMS அனுப்பவும்.';
 
   @override
   String get kSmsCodeTooManyWrong =>
-      'Too many wrong codes. Text the keyword again for a new one.';
+      'தவறான குறியீடுகள் அதிகம். புதிய குறியீட்டுக்கு முக்கியச் சொல்லை மீண்டும் SMS அனுப்பவும்.';
 
   @override
   String get kSmsCodeNotFound =>
-      'No code was sent to this number. Text the keyword from this phone first.';
+      'இந்த எண்ணுக்குக் குறியீடு அனுப்பப்படவில்லை. முதலில் இந்தத் தொலைபேசியிலிருந்து முக்கியச் சொல்லை SMS அனுப்பவும்.';
 
   @override
-  String get kSmsCodeWrongOneLeft => 'That code isn\'t right. 1 try left.';
+  String get kSmsCodeWrongOneLeft =>
+      'அந்தக் குறியீடு சரியில்லை. 1 முயற்சி மீதம்.';
 
   @override
   String kSmsCodeWrongTriesLeft(String count) {
-    return 'That code isn\'t right. $count tries left.';
+    return 'அந்தக் குறியீடு சரியில்லை. $count முயற்சிகள் மீதம்.';
   }
 
   @override
-  String get kSmsCodeWrong => 'That code isn\'t right.';
+  String get kSmsCodeWrong => 'அந்தக் குறியீடு சரியில்லை.';
 
   @override
   String get kSmsCodeLockedMinute =>
-      'Too many tries. Try again in a minute, or use “Forgot PIN? Verify by SMS”.';
+      'அதிக முயற்சிகள். ஒரு நிமிடத்தில் மீண்டும் முயற்சி செய்யவும், அல்லது “PIN மறந்துவிட்டதா? SMS மூலம் சரிபார்” என்பதைப் பயன்படுத்தவும்.';
 
   @override
   String kSmsCodeLockedMinutes(String minutes) {
-    return 'Too many tries. Try again in $minutes minutes, or use “Forgot PIN? Verify by SMS”.';
+    return 'அதிக முயற்சிகள். $minutes நிமிடங்களில் மீண்டும் முயற்சி செய்யவும், அல்லது “PIN மறந்துவிட்டதா? SMS மூலம் சரிபார்” என்பதைப் பயன்படுத்தவும்.';
   }
 
   @override
   String get kSmsCodeOff =>
-      'Texting for a code is switched off right now. Use the SMS code instead.';
+      'குறியீட்டுக்கு SMS அனுப்புவது இப்போது முடக்கப்பட்டுள்ளது. அதற்குப் பதிலாக SMS குறியீட்டைப் பயன்படுத்தவும்.';
 
   @override
   String get kSmsCodeNeedsOtp =>
-      'This account needs a code we text you. Use “Forgot PIN? Verify by SMS”.';
+      'இந்தக் கணக்குக்கு நாங்கள் SMS அனுப்பும் குறியீடு தேவை. “PIN மறந்துவிட்டதா? SMS மூலம் சரிபார்” என்பதைப் பயன்படுத்தவும்.';
 
   @override
-  String get kSmsCodeEnterCode => 'Enter the code from the SMS.';
+  String get kSmsCodeEnterCode => 'SMS-இல் உள்ள குறியீட்டை உள்ளிடவும்.';
 
   @override
   String get kSmsCodeCheckFailed =>
-      'Couldn\'t check the code right now. Try again, or use the SMS code we text you.';
+      'இப்போது குறியீட்டைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும், அல்லது நாங்கள் அனுப்பும் SMS குறியீட்டைப் பயன்படுத்தவும்.';
 
   @override
   String kMeterTripStillToDeclare(String items) {
-    return 'Still to declare: $items';
+    return 'இன்னும் அறிவிக்க வேண்டியவை: $items';
   }
 
   @override
-  String get kMeterTripPassengers => 'passengers';
+  String get kMeterTripPassengers => 'பயணிகள்';
 
   @override
-  String get kMeterTripLuggage => 'luggage';
+  String get kMeterTripLuggage => 'பயணப் பொதிகள்';
 
   @override
-  String get kMeterTripAirport => 'airport';
+  String get kMeterTripAirport => 'விமான நிலையம்';
 
   @override
-  String get kPlaceFeesPickup => 'pickup';
+  String get kPlaceFeesPickup => 'ஏற்றும் இடம்';
 
   @override
-  String get kPlaceFeesDropOff => 'drop-off';
+  String get kPlaceFeesDropOff => 'இறக்கும் இடம்';
 
   @override
-  String get kPlaceFeesStop => 'stop';
+  String get kPlaceFeesStop => 'நிறுத்தம்';
 
   @override
-  String get kEvWizardChooseModel => 'Choose model';
+  String get kEvWizardChooseModel => 'மாடலைத் தேர்ந்தெடு';
 
   @override
-  String get kEvWizardSpecification => 'Specification';
+  String get kEvWizardSpecification => 'விவரக்குறிப்பு';
 
   @override
-  String get kEvWizardOrderFee => 'Order fee';
+  String get kEvWizardOrderFee => 'ஆர்டர் கட்டணம்';
 
   @override
-  String get kEvWizardOwnership => 'Ownership';
+  String get kEvWizardOwnership => 'உரிமை';
 
   @override
-  String get kEvWizardLicencePlate => 'Licence plate';
+  String get kEvWizardLicencePlate => 'வாகனப் பதிவுத் தகடு';
 
   @override
-  String get kEvWizardFinancing => 'Financing';
+  String get kEvWizardFinancing => 'நிதியுதவி';
 
   @override
-  String get kEvWizardDeliveryAdvisor => 'Delivery advisor';
+  String get kEvWizardDeliveryAdvisor => 'டெலிவரி ஆலோசகர்';
 
   @override
-  String get kEvWizardScheduleDelivery => 'Schedule delivery';
+  String get kEvWizardScheduleDelivery => 'டெலிவரியைத் திட்டமிடு';
 
   @override
-  String get kEvWizardDeliveryChecklist => 'Delivery checklist';
+  String get kEvWizardDeliveryChecklist => 'டெலிவரி சரிபார்ப்புப் பட்டியல்';
 
   @override
-  String get kEvWizardCash => 'Cash';
+  String get kEvWizardCash => 'ரொக்கம்';
 
   @override
-  String get kEvWizardHirePurchase => 'Hire Purchase';
+  String get kEvWizardHirePurchase => 'தவணை முறைக் கொள்முதல்';
 
   @override
-  String get kEvWizardLeasing => 'Leasing';
+  String get kEvWizardLeasing => 'குத்தகை';
 
   @override
-  String get kEvWizardRental => 'Rental';
+  String get kEvWizardRental => 'வாடகை';
 
   @override
-  String get kEvWizardFullBalance => 'Full balance';
+  String get kEvWizardFullBalance => 'முழு நிலுவை';
 
   @override
   String kEvWizardFillIn(String fields) {
-    return 'Please fill in the $fields.';
+    return '$fields ஐ நிரப்பவும்.';
   }
 
   @override
-  String get kEvWizardFullName => 'full name';
+  String get kEvWizardFullName => 'முழுப் பெயர்';
 
   @override
-  String get kEvWizardIdNumber => 'ID number';
+  String get kEvWizardIdNumber => 'ID எண்';
 
   @override
-  String get kEvWizardAddress => 'address';
+  String get kEvWizardAddress => 'முகவரி';
 
   @override
-  String get kEvWizardRelationship => 'relationship';
+  String get kEvWizardRelationship => 'உறவுமுறை';
 
   @override
-  String get kEvWizardCompanyName => 'company name';
+  String get kEvWizardCompanyName => 'நிறுவனத்தின் பெயர்';
 
   @override
-  String get kEvWizardRegistrationNumber => 'registration number';
+  String get kEvWizardRegistrationNumber => 'பதிவு எண்';
 
   @override
-  String get kEvWizardCompanyAddress => 'company address';
+  String get kEvWizardCompanyAddress => 'நிறுவன முகவரி';
 
   @override
-  String get kEvWizardCashBalance => 'Cash balance';
+  String get kEvWizardCashBalance => 'ரொக்க நிலுவை';
 
   @override
-  String get kEvWizardLeasingAddon => 'Leasing add-on';
+  String get kEvWizardLeasingAddon => 'குத்தகை கூடுதல்';
 
   @override
-  String get kPartnerOnboardingVerifyIdentity => 'Verify your identity';
+  String get kPartnerOnboardingVerifyIdentity =>
+      'உங்கள் அடையாளத்தைச் சரிபார்க்கவும்';
 
   @override
-  String get kPartnerOnboardingProfilePhoto => 'Profile photo';
+  String get kPartnerOnboardingProfilePhoto => 'சுயவிவரப் புகைப்படம்';
 
   @override
-  String get kPartnerOnboardingServiceArea => 'Service area';
+  String get kPartnerOnboardingServiceArea => 'சேவைப் பகுதி';
 
   @override
-  String get kPartnerOnboardingPartnerType => 'Partner Service type';
+  String get kPartnerOnboardingPartnerType => 'Partner Service வகை';
 
   @override
-  String get kPartnerOnboardingNationalId => 'National ID';
+  String get kPartnerOnboardingNationalId => 'தேசிய அடையாள அட்டை';
 
   @override
-  String get kPartnerOnboardingCheckDetails => 'Check your details';
+  String get kPartnerOnboardingCheckDetails =>
+      'உங்கள் விவரங்களைச் சரிபார்க்கவும்';
 
   @override
-  String get kPartnerOnboardingYourCompany => 'Your company';
+  String get kPartnerOnboardingYourCompany => 'உங்கள் நிறுவனம்';
 
   @override
-  String get kPartnerOnboardingDriverPermit => 'Driver permit';
+  String get kPartnerOnboardingDriverPermit => 'ஓட்டுநர் அனுமதி';
 
   @override
-  String get kPartnerOnboardingRegisterVehicle => 'Register vehicle';
+  String get kPartnerOnboardingRegisterVehicle => 'வாகனத்தைப் பதிவுசெய்';
 
   @override
-  String get kPartnerOnboardingVehicleDocuments => 'Vehicle documents';
+  String get kPartnerOnboardingVehicleDocuments => 'வாகன ஆவணங்கள்';
 
   @override
-  String get kPartnerOnboardingServiceDocuments => 'Service documents';
+  String get kPartnerOnboardingServiceDocuments => 'சேவை ஆவணங்கள்';
 
   @override
-  String get kPartnerOnboardingPendingApproval => 'Pending admin approval';
+  String get kPartnerOnboardingPendingApproval =>
+      'நிர்வாகி ஒப்புதலுக்குக் காத்திருக்கிறது';
 
   @override
   String get kPartnerOnboardingTypesLocked =>
-      'Your account is approved, so your Partner Service types can\'t be changed here. Contact support to add or change one: an admin reviews it first.';
+      'உங்கள் கணக்கு அங்கீகரிக்கப்பட்டதால், உங்கள் Partner Service வகைகளை இங்கே மாற்ற முடியாது. ஒன்றைச் சேர்க்க அல்லது மாற்ற ஆதரவைத் தொடர்புகொள்ளவும்: ஒரு நிர்வாகி முதலில் அதை மதிப்பாய்வு செய்வார்.';
 
   @override
   String kPartnerOnboardingRequiredFor(String type) {
-    return 'Required for $type';
+    return '$type-க்குத் தேவை';
   }
 
   @override
   String kPartnerOnboardingRequiredForIn(String type, String region) {
-    return 'Required for $type in $region';
+    return '$region-இல் $type-க்குத் தேவை';
   }
 
   @override
   String kRideAssistanceMore(String names, String count) {
-    return '$names +$count more';
+    return '$names +$count மேலும்';
   }
 
   @override
-  String get kRideAssistancePickOne => 'Pick at least one.';
+  String get kRideAssistancePickOne => 'குறைந்தது ஒன்றைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String kRideAssistanceChooseOption(String names) {
-    return 'Choose an option for $names.';
+    return '$names-க்கு ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்.';
   }
 
   @override
-  String get kRegistrationRulesThisService => 'This service';
+  String get kRegistrationRulesThisService => 'இந்தச் சேவை';
 
   @override
-  String get kRegistrationRulesYourArea => 'your area';
+  String get kRegistrationRulesYourArea => 'உங்கள் பகுதி';
 
   @override
-  String get kRegistrationRulesMalaysianCitizens => 'Malaysian citizens';
+  String get kRegistrationRulesMalaysianCitizens => 'மலேசியக் குடிமக்கள்';
 
   @override
   String kRegistrationRulesCitizensOf(String country) {
-    return 'citizens of $country';
+    return '$country குடிமக்கள்';
   }
 
   @override
   String kRegistrationRulesIdPassport(String number) {
-    return 'Your ID is a passport$number.';
+    return 'உங்கள் ID ஒரு கடவுச்சீட்டு$number.';
   }
 
   @override
   String kRegistrationRulesIdMypr(String number) {
-    return 'Your ID is a MyPR$number: permanent residents are not citizens.';
+    return 'உங்கள் ID ஒரு MyPR$number: நிரந்தரக் குடியிருப்பாளர்கள் குடிமக்கள் அல்லர்.';
   }
 
   @override
   String kRegistrationRulesIdLicence(String number) {
-    return 'Your ID is a driving licence$number: a licence does not show citizenship.';
+    return 'உங்கள் ID ஒரு ஓட்டுநர் உரிமம்$number: உரிமம் குடியுரிமையைக் காட்டாது.';
   }
 
   @override
   String get kRegistrationRulesIdNotCitizen =>
-      'Your ID shows you are not a citizen.';
+      'உங்கள் ID நீங்கள் குடிமகன் அல்ல என்று காட்டுகிறது.';
 
   @override
-  String get kRegistrationRulesAddIdFirst => 'Add your National ID first.';
+  String get kRegistrationRulesAddIdFirst =>
+      'முதலில் உங்கள் தேசிய அடையாள அட்டையைச் சேர்க்கவும்.';
 
   @override
   String kRegistrationRulesForCitizensTitle(String type, String citizens) {
-    return '$type is for $citizens';
+    return '$type $citizens-க்கானது';
   }
 
   @override
@@ -31441,7 +31616,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String place,
     String idSays,
   ) {
-    return '$type in $place takes partners with a MyKad only. $idSays Choose another Partner Service type, or sign up with a MyKad.';
+    return '$place-இல் $type MyKad உள்ள பங்குதாரர்களை மட்டுமே ஏற்கிறது. $idSays வேறொரு Partner Service வகையைத் தேர்ந்தெடுக்கவும், அல்லது MyKad மூலம் பதிவுசெய்யவும்.';
   }
 
   @override
@@ -31450,79 +31625,81 @@ class AppLocalizationsTa extends AppLocalizations {
     String place,
     String idSays,
   ) {
-    return '$type in $place takes citizens only. $idSays Choose another Partner Service type, or sign up with a citizen ID.';
+    return '$place-இல் $type குடிமக்களை மட்டுமே ஏற்கிறது. $idSays வேறொரு Partner Service வகையைத் தேர்ந்தெடுக்கவும், அல்லது குடிமக்கள் ID மூலம் பதிவுசெய்யவும்.';
   }
 
   @override
   String get kRegistrationRulesServerNote =>
-      'Sent back by the server, so it applies to every app version. Your answers are kept.';
+      'சர்வரால் திருப்பி அனுப்பப்பட்டது, எனவே இது ஒவ்வொரு ஆப் பதிப்புக்கும் பொருந்தும். உங்கள் பதில்கள் வைக்கப்பட்டுள்ளன.';
 
   @override
-  String get kRegistrationRulesChangeType => 'Change type';
+  String get kRegistrationRulesChangeType => 'வகையை மாற்று';
 
   @override
-  String get kRegistrationRulesRetakeSelfieTitle => 'Retake your selfie';
+  String get kRegistrationRulesRetakeSelfieTitle =>
+      'உங்கள் செல்ஃபியை மீண்டும் எடுக்கவும்';
 
   @override
   String kRegistrationRulesLiveSelfieBody(String type, String place) {
-    return '$type in $place needs a selfie taken with the live check (two moves, then a straight photo). Retake your profile photo, then submit again.';
+    return '$place-இல் $type-க்கு நேரடி சரிபார்ப்புடன் எடுத்த செல்ஃபி தேவை (இரண்டு அசைவுகள், பிறகு நேரான புகைப்படம்). உங்கள் சுயவிவரப் புகைப்படத்தை மீண்டும் எடுத்து, மீண்டும் சமர்ப்பிக்கவும்.';
   }
 
   @override
-  String get kRegistrationRulesRetakeSelfie => 'Retake selfie';
+  String get kRegistrationRulesRetakeSelfie => 'செல்ஃபியை மீண்டும் எடு';
 
   @override
-  String get kRegistrationRulesCompanyNumber => 'company number';
+  String get kRegistrationRulesCompanyNumber => 'நிறுவன எண்';
 
   @override
-  String get kRegistrationRulesRegistrationDocument => 'registration document';
+  String get kRegistrationRulesRegistrationDocument => 'பதிவு ஆவணம்';
 
   @override
   String get kRegistrationRulesAddCompanyTitle =>
-      'Add your company registration';
+      'உங்கள் நிறுவனப் பதிவைச் சேர்க்கவும்';
 
   @override
   String kRegistrationRulesCompanyBodySsm(String type, String place) {
-    return '$type in $place needs a company number and the registration document (SSM). Add them, then submit again.';
+    return '$place-இல் $type-க்கு நிறுவன எண்ணும் பதிவு ஆவணமும் (SSM) தேவை. அவற்றைச் சேர்த்து, மீண்டும் சமர்ப்பிக்கவும்.';
   }
 
   @override
   String kRegistrationRulesCompanyBody(String type, String place) {
-    return '$type in $place needs a company number and the registration document. Add them, then submit again.';
+    return '$place-இல் $type-க்கு நிறுவன எண்ணும் பதிவு ஆவணமும் தேவை. அவற்றைச் சேர்த்து, மீண்டும் சமர்ப்பிக்கவும்.';
   }
 
   @override
   String kRegistrationRulesMissing(String items) {
-    return 'Missing: $items.';
+    return 'இல்லாதவை: $items.';
   }
 
   @override
-  String get kRegistrationRulesAddCompany => 'Add company';
+  String get kRegistrationRulesAddCompany => 'நிறுவனத்தைச் சேர்';
 
   @override
-  String get kRegistrationRulesDriverPermitLower => 'driver permit';
+  String get kRegistrationRulesDriverPermitLower => 'ஓட்டுநர் அனுமதி';
 
   @override
-  String get kRegistrationRulesUploadPermitTitle => 'Upload your driver permit';
+  String get kRegistrationRulesUploadPermitTitle =>
+      'உங்கள் ஓட்டுநர் அனுமதியைப் பதிவேற்றவும்';
 
   @override
   String kRegistrationRulesUploadPermitTitleNamed(String permit) {
-    return 'Upload your driver permit ($permit)';
+    return 'உங்கள் ஓட்டுநர் அனுமதியைப் பதிவேற்றவும் ($permit)';
   }
 
   @override
   String kRegistrationRulesPermitExpiredOn(String permit, String date) {
-    return 'Your $permit expired on $date: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.';
+    return 'உங்கள் $permit $date அன்று காலாவதியானது: காலாவதியான அனுமதி இல்லாததாகக் கருதப்படும். காலாவதித் தேதி தெரியும்படி புதியதைப் பதிவேற்றி, மீண்டும் சமர்ப்பிக்கவும்.';
   }
 
   @override
   String kRegistrationRulesPermitExpired(String permit) {
-    return 'Your $permit expired: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.';
+    return 'உங்கள் $permit காலாவதியானது: காலாவதியான அனுமதி இல்லாததாகக் கருதப்படும். காலாவதித் தேதி தெரியும்படி புதியதைப் பதிவேற்றி, மீண்டும் சமர்ப்பிக்கவும்.';
   }
 
   @override
   String kRegistrationRulesPermitNoExpiry(String permit) {
-    return 'Type the expiry date of your $permit as it is on the card, then submit again.';
+    return 'அட்டையில் உள்ளபடி உங்கள் $permit-இன் காலாவதித் தேதியைத் தட்டச்சு செய்து, மீண்டும் சமர்ப்பிக்கவும்.';
   }
 
   @override
@@ -31531,421 +31708,424 @@ class AppLocalizationsTa extends AppLocalizations {
     String place,
     String permit,
   ) {
-    return '$type in $place needs a $permit. Upload a photo of the front, with the expiry date showing, then submit again.';
+    return '$place-இல் $type-க்கு $permit தேவை. காலாவதித் தேதி தெரியும்படி முன்பக்கப் புகைப்படத்தைப் பதிவேற்றி, மீண்டும் சமர்ப்பிக்கவும்.';
   }
 
   @override
   String get kRegistrationRulesSignUpSaved =>
-      'The rest of your sign-up is saved.';
+      'உங்கள் பதிவின் மீதி சேமிக்கப்பட்டுள்ளது.';
 
   @override
-  String get kRegistrationRulesUpload => 'Upload';
+  String get kRegistrationRulesUpload => 'பதிவேற்று';
 
   @override
-  String get kRegistrationRulesStateDone => 'Done';
+  String get kRegistrationRulesStateDone => 'முடிந்தது';
 
   @override
-  String get kRegistrationRulesStateNeeded => 'Needed';
+  String get kRegistrationRulesStateNeeded => 'தேவை';
 
   @override
-  String get kRegistrationRulesStateLater => 'Later';
+  String get kRegistrationRulesStateLater => 'பின்னர்';
 
   @override
-  String get kRegistrationRulesStateNotNeeded => 'Not needed';
+  String get kRegistrationRulesStateNotNeeded => 'தேவையில்லை';
 
   @override
-  String get kRegistrationRulesCitizensOnly => 'Citizens only';
+  String get kRegistrationRulesCitizensOnly => 'குடிமக்கள் மட்டும்';
 
   @override
   String get kRegistrationRulesNotNeededForTypes =>
-      'Not needed for these types';
+      'இந்த வகைகளுக்குத் தேவையில்லை';
 
   @override
-  String get kRegistrationRulesYourId => 'your ID';
+  String get kRegistrationRulesYourId => 'உங்கள் ID';
 
   @override
   String kRegistrationRulesNotCitizenId(String types, String id) {
-    return '$types: $id is not a citizen ID';
+    return '$types: $id குடிமக்கள் ID அல்ல';
   }
 
   @override
   String get kRegistrationRulesId => 'ID';
 
   @override
-  String get kRegistrationRulesLiveSelfie => 'Live selfie';
+  String get kRegistrationRulesLiveSelfie => 'நேரடி செல்ஃபி';
 
   @override
   String kRegistrationRulesSelfieTaken(String types) {
-    return '$types: taken with the live check';
+    return '$types: நேரடி சரிபார்ப்புடன் எடுக்கப்பட்டது';
   }
 
   @override
   String kRegistrationRulesSelfieRetake(String types) {
-    return '$types: retake your selfie with the live check';
+    return '$types: நேரடி சரிபார்ப்புடன் உங்கள் செல்ஃபியை மீண்டும் எடுக்கவும்';
   }
 
   @override
-  String get kRegistrationRulesCompanyRegistration => 'Company registration';
+  String get kRegistrationRulesCompanyRegistration => 'நிறுவனப் பதிவு';
 
   @override
   String kRegistrationRulesAddThe(String types, String items) {
-    return '$types: add the $items';
+    return '$types: $items ஐச் சேர்க்கவும்';
   }
 
   @override
   String kRegistrationRulesAnd(String first, String second) {
-    return '$first and $second';
+    return '$first மற்றும் $second';
   }
 
   @override
-  String get kRegistrationRulesDriverPermit => 'Driver permit';
+  String get kRegistrationRulesDriverPermit => 'ஓட்டுநர் அனுமதி';
 
   @override
   String kRegistrationRulesDriverPermitNamed(String permit) {
-    return 'Driver permit ($permit)';
+    return 'ஓட்டுநர் அனுமதி ($permit)';
   }
 
   @override
   String kRegistrationRulesUploadNamed(String type, String permit) {
-    return '$type: upload $permit';
+    return '$type: $permit ஐப் பதிவேற்றவும்';
   }
 
   @override
-  String get kRegistrationRulesPermitExpiry => 'Driver permit expiry';
+  String get kRegistrationRulesPermitExpiry => 'ஓட்டுநர் அனுமதி காலாவதி';
 
   @override
-  String get kRegistrationRulesTypeExpiry => 'Type the expiry date';
+  String get kRegistrationRulesTypeExpiry =>
+      'காலாவதித் தேதியைத் தட்டச்சு செய்யவும்';
 
   @override
   String kRegistrationRulesExpiredUploadNew(String date) {
-    return 'Expired $date: upload the new one';
+    return '$date அன்று காலாவதியானது: புதியதைப் பதிவேற்றவும்';
   }
 
   @override
   String kRegistrationRulesValidUntil(String date) {
-    return 'Valid until $date';
+    return '$date வரை செல்லுபடியாகும்';
   }
 
   @override
-  String get kRegistrationRulesVehiclePermit => 'Vehicle permit';
+  String get kRegistrationRulesVehiclePermit => 'வாகன அனுமதி';
 
   @override
   String kRegistrationRulesVehiclePermitNamed(String permit) {
-    return 'Vehicle permit ($permit)';
+    return 'வாகன அனுமதி ($permit)';
   }
 
   @override
   String kRegistrationRulesAlso(String type, String others) {
-    return '$type, also $others';
+    return '$type, மேலும் $others';
   }
 
   @override
   String kRegistrationRulesPausedUntilUploaded(String types) {
-    return '$types: paused until uploaded';
+    return '$types: பதிவேற்றும் வரை இடைநிறுத்தப்பட்டது';
   }
 
   @override
-  String get kRegistrationRulesVehicleAge => 'Vehicle age';
+  String get kRegistrationRulesVehicleAge => 'வாகனத்தின் வயது';
 
   @override
-  String get kRegistrationRulesNoAgeLimit => 'No age limit for these types';
+  String get kRegistrationRulesNoAgeLimit =>
+      'இந்த வகைகளுக்கு வயது வரம்பு இல்லை';
 
   @override
   String get kRegistrationRulesRegisterVehicleFirst =>
-      'Register your vehicle first';
+      'முதலில் உங்கள் வாகனத்தைப் பதிவுசெய்யவும்';
 
   @override
   String kRegistrationRulesYearsFor(String years, String service) {
-    return '$years years for $service';
+    return '$service-க்கு $years ஆண்டுகள்';
   }
 
   @override
   String kRegistrationRulesOverPaused(String vehicle, String limits) {
-    return '$vehicle: over $limits: paused';
+    return '$vehicle: $limits மீறியது: இடைநிறுத்தப்பட்டது';
   }
 
   @override
   String kRegistrationRulesCovers(String by, String service) {
-    return ' ($by covers $service)';
+    return ' ($by $service-ஐ உள்ளடக்குகிறது)';
   }
 
   @override
   String kRegistrationRulesWithin(String vehicle, String years, String covers) {
-    return '$vehicle: within $years years$covers';
+    return '$vehicle: $years ஆண்டுகளுக்குள்$covers';
   }
 
   @override
   String kRegistrationRulesLead(String names) {
-    return 'You chose $names. These are the rules the server checks when you submit.';
+    return 'நீங்கள் $names ஐத் தேர்ந்தெடுத்தீர்கள். நீங்கள் சமர்ப்பிக்கும்போது சர்வர் சரிபார்க்கும் விதிகள் இவை.';
   }
 
   @override
   String kRegistrationRulesIn(String names, String countries) {
-    return '$names in $countries';
+    return '$countries-இல் $names';
   }
 
   @override
-  String get kUserGuideSectionGettingStarted => 'Getting started';
+  String get kUserGuideSectionGettingStarted => 'தொடங்குதல்';
 
   @override
-  String get kUserGuideSigningInTitle => 'Signing in';
+  String get kUserGuideSigningInTitle => 'உள்நுழைதல்';
 
   @override
   String get kUserGuideSigningInBody =>
-      'Enter your mobile number. If you already have an account, sign in with your 6-digit PIN; otherwise we send a one-time code by SMS and you choose a PIN. After 5 wrong PINs, sign-in is locked for 15 minutes.';
+      'உங்கள் கைபேசி எண்ணை உள்ளிடவும். உங்களுக்கு ஏற்கனவே கணக்கு இருந்தால், உங்கள் 6 இலக்க PIN மூலம் உள்நுழையவும்; இல்லையெனில் SMS மூலம் ஒருமுறைக் குறியீட்டை அனுப்புவோம், நீங்கள் ஒரு PIN-ஐத் தேர்ந்தெடுப்பீர்கள். 5 தவறான PIN-களுக்குப் பிறகு, உள்நுழைவு 15 நிமிடங்களுக்குப் பூட்டப்படும்.';
 
   @override
-  String get kUserGuideForgotYourPINTitle => 'Forgot your PIN';
+  String get kUserGuideForgotYourPINTitle => 'உங்கள் PIN மறந்துவிட்டதா';
 
   @override
   String get kUserGuideForgotYourPINBody =>
-      'On the PIN screen, choose to verify by SMS instead, then set a new PIN.';
+      'PIN திரையில், அதற்குப் பதிலாக SMS மூலம் சரிபார்க்கத் தேர்ந்தெடுத்து, புதிய PIN-ஐ அமைக்கவும்.';
 
   @override
-  String get kUserGuideTheTabsTitle => 'The tabs';
+  String get kUserGuideTheTabsTitle => 'தாவல்கள்';
 
   @override
   String get kUserGuideTheTabsBody =>
-      'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings.';
+      'பயணம் ஒரு பயணத்தை முன்பதிவு செய்யும், பயணங்கள் உங்கள் வரலாற்றைப் பட்டியலிடும், வாலட் உங்கள் இருப்புகளை வைத்திருக்கும், ஓட்டு பங்குதாரர்களுக்கானது, கணக்கில் உங்கள் சுயவிவரம், பாதுகாப்பு மற்றும் அமைப்புகள் உள்ளன.';
 
   @override
-  String get kUserGuideSectionRiding => 'Riding';
+  String get kUserGuideSectionRiding => 'பயணித்தல்';
 
   @override
-  String get kUserGuideBookingARideTitle => 'Booking a ride';
+  String get kUserGuideBookingARideTitle => 'பயணத்தை முன்பதிவு செய்தல்';
 
   @override
   String get kUserGuideBookingARideBody =>
-      'On Ride, set the pickup (your current location by default) and where you are going. Search for a place, pick one of your recent destinations, or choose on the map. Pick a service, cash or wallet, add a note for the driver if you like, and book.';
+      'பயணம் பகுதியில், ஏற்றும் இடத்தையும் (இயல்பாக உங்கள் தற்போதைய இருப்பிடம்) நீங்கள் செல்லும் இடத்தையும் அமைக்கவும். ஓர் இடத்தைத் தேடவும், சமீபத்திய சேருமிடங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும், அல்லது வரைபடத்தில் தேர்வு செய்யவும். ஒரு சேவை, ரொக்கம் அல்லது வாலட்டைத் தேர்ந்தெடுத்து, விரும்பினால் ஓட்டுநருக்குக் குறிப்பைச் சேர்த்து, முன்பதிவு செய்யவும்.';
 
   @override
-  String get kUserGuideFaresTitle => 'Fares';
+  String get kUserGuideFaresTitle => 'கட்டணங்கள்';
 
   @override
   String get kUserGuideFaresBody =>
-      'The fare is estimated from the route and, where available, live traffic. Estimated tolls are shown separately and are not included in the fare.';
+      'கட்டணம் வழித்தடத்தையும், கிடைக்கும் இடங்களில் நேரடிப் போக்குவரத்தையும் கொண்டு மதிப்பிடப்படுகிறது. மதிப்பிடப்பட்ட டோல் தனியாகக் காட்டப்படும், அது கட்டணத்தில் சேர்க்கப்படவில்லை.';
 
   @override
-  String get kUserGuideOffersFromDriversTitle => 'Offers from drivers';
+  String get kUserGuideOffersFromDriversTitle => 'ஓட்டுநர்களின் சலுகைகள்';
 
   @override
   String get kUserGuideOffersFromDriversBody =>
-      'Where offers are allowed, a driver may propose a different price. Accept it, decline it, or raise your own fare to attract a driver sooner.';
+      'சலுகைகள் அனுமதிக்கப்படும் இடங்களில், ஓட்டுநர் வேறு விலையை முன்மொழியலாம். அதை ஏற்கவும், நிராகரிக்கவும், அல்லது ஓட்டுநரை விரைவில் ஈர்க்க உங்கள் கட்டணத்தை உயர்த்தவும்.';
 
   @override
-  String get kUserGuideDuringTheTripTitle => 'During the trip';
+  String get kUserGuideDuringTheTripTitle => 'பயணத்தின்போது';
 
   @override
   String get kUserGuideDuringTheTripBody =>
-      'The ride screen shows your driver, their car and where they are on the map. Tell the driver your trip code when they arrive. Use SOS · Emergency to call 999 or alert your emergency contacts with your location.';
+      'பயணத் திரை உங்கள் ஓட்டுநர், அவரது கார் மற்றும் வரைபடத்தில் அவர் இருக்கும் இடத்தைக் காட்டும். ஓட்டுநர் வந்ததும் உங்கள் பயணக் குறியீட்டைச் சொல்லவும். 999-ஐ அழைக்க அல்லது உங்கள் இருப்பிடத்துடன் அவசரத் தொடர்புகளுக்கு எச்சரிக்கை அனுப்ப SOS · அவசரநிலை பயன்படுத்தவும்.';
 
   @override
-  String get kUserGuideCancellingTitle => 'Cancelling';
+  String get kUserGuideCancellingTitle => 'ரத்துசெய்தல்';
 
   @override
   String get kUserGuideCancellingBody =>
-      'Until a driver accepts, you can cancel straight away. After that, cancelling asks the driver to approve it.';
+      'ஓட்டுநர் ஏற்கும் வரை, நீங்கள் உடனே ரத்துசெய்யலாம். அதன் பிறகு, ரத்துசெய்ய ஓட்டுநரின் ஒப்புதல் கேட்கப்படும்.';
 
   @override
-  String get kUserGuideRewardsTitle => 'Rewards';
+  String get kUserGuideRewardsTitle => 'வெகுமதிகள்';
 
   @override
   String get kUserGuideRewardsBody =>
-      'Completed trips can earn GET.coin. Claim it from the trip screen or the receipt.';
+      'நிறைவடைந்த பயணங்கள் GET.coin பெறலாம். பயணத் திரையிலிருந்து அல்லது ரசீதிலிருந்து அதைப் பெறவும்.';
 
   @override
-  String get kUserGuideSectionTrips => 'Trips';
+  String get kUserGuideSectionTrips => 'பயணங்கள்';
 
   @override
-  String get kUserGuideHistoryAndReceiptsTitle => 'History and receipts';
+  String get kUserGuideHistoryAndReceiptsTitle => 'வரலாறு மற்றும் ரசீதுகள்';
 
   @override
   String get kUserGuideHistoryAndReceiptsBody =>
-      'Trips lists every ride you booked or drove. Open one for its receipt, which you can share or print.';
+      'நீங்கள் முன்பதிவு செய்த அல்லது ஓட்டிய ஒவ்வொரு பயணத்தையும் பயணங்கள் பட்டியலிடும். அதன் ரசீதுக்கு ஒன்றைத் திறக்கவும், அதைப் பகிரலாம் அல்லது அச்சிடலாம்.';
 
   @override
-  String get kUserGuideSectionWallet => 'Wallet';
+  String get kUserGuideSectionWallet => 'வாலட்';
 
   @override
-  String get kUserGuideYourBalancesTitle => 'Your balances';
+  String get kUserGuideYourBalancesTitle => 'உங்கள் இருப்புகள்';
 
   @override
   String get kUserGuideYourBalancesBody =>
-      'GET.wallet is your main balance. GET.credit pays partner commissions and in-app services and is recharged from GET.wallet. GET.coin is a reward coin you can redeem, trade or send.';
+      'GET.wallet உங்கள் முதன்மை இருப்பு. GET.credit பங்குதாரர் கமிஷன்களையும் ஆப்பில் உள்ள சேவைகளையும் செலுத்துகிறது, அது GET.wallet-இலிருந்து டாப் அப் செய்யப்படுகிறது. GET.coin என்பது நீங்கள் மீட்க, வர்த்தகம் செய்ய அல்லது அனுப்பக்கூடிய வெகுமதி நாணயம்.';
 
   @override
-  String get kUserGuidePayingAndReceivingTitle => 'Paying and receiving';
+  String get kUserGuidePayingAndReceivingTitle => 'செலுத்துதல் மற்றும் பெறுதல்';
 
   @override
   String get kUserGuidePayingAndReceivingBody =>
-      'Scan a merchant or friend\'s QR to pay from GET.wallet. Show your own QR to receive money or coins.';
+      'GET.wallet-இலிருந்து செலுத்த ஒரு வணிகர் அல்லது நண்பரின் QR-ஐ ஸ்கேன் செய்யவும். பணம் அல்லது நாணயங்களைப் பெற உங்கள் சொந்த QR-ஐக் காட்டவும்.';
 
   @override
-  String get kUserGuideSendingGETCoinTitle => 'Sending GET.coin';
+  String get kUserGuideSendingGETCoinTitle => 'GET.coin அனுப்புதல்';
 
   @override
   String get kUserGuideSendingGETCoinBody =>
-      'Send coins by account id or phone number. The recipient has 15 minutes to accept; nothing moves until they do.';
+      'கணக்கு ID அல்லது தொலைபேசி எண் மூலம் நாணயங்களை அனுப்பவும். பெறுநர் ஏற்க 15 நிமிடங்கள் உள்ளன; அவர் ஏற்கும் வரை எதுவும் நகராது.';
 
   @override
-  String get kUserGuideAddingFundsTitle => 'Adding funds';
+  String get kUserGuideAddingFundsTitle => 'நிதி சேர்த்தல்';
 
   @override
   String get kUserGuideAddingFundsBody =>
-      'In-app reload is not available yet. Contact support to add funds to GET.wallet.';
+      'ஆப்பில் டாப் அப் இன்னும் கிடைக்கவில்லை. GET.wallet-இல் நிதி சேர்க்க ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get kUserGuideSectionDriving => 'Driving';
+  String get kUserGuideSectionDriving => 'ஓட்டுதல்';
 
   @override
-  String get kUserGuideBecomingAPartnerTitle => 'Becoming a partner';
+  String get kUserGuideBecomingAPartnerTitle => 'பங்குதாரர் ஆகுதல்';
 
   @override
   String get kUserGuideBecomingAPartnerBody =>
-      'On Drive, tap Get started and add your details, documents and vehicle. You can take jobs once an admin approves your account.';
+      'ஓட்டு பகுதியில், தொடங்குங்கள் என்பதைத் தட்டி உங்கள் விவரங்கள், ஆவணங்கள் மற்றும் வாகனத்தைச் சேர்க்கவும். ஒரு நிர்வாகி உங்கள் கணக்கை அங்கீகரித்ததும் வேலைகளை ஏற்கலாம்.';
 
   @override
-  String get kUserGuideTakingRequestsTitle => 'Taking requests';
+  String get kUserGuideTakingRequestsTitle => 'கோரிக்கைகளை ஏற்றல்';
 
   @override
   String get kUserGuideTakingRequestsBody =>
-      'Go online to see open requests, nearest first. Accept one, or offer your own price where the rider allows it. Auto-accept takes new requests for you.';
+      'திறந்த கோரிக்கைகளைப் பார்க்க ஆன்லைனில் செல்லவும், அருகிலுள்ளவை முதலில். ஒன்றை ஏற்கவும், அல்லது பயணி அனுமதித்தால் உங்கள் சொந்த விலையை வழங்கவும். தானியங்கி ஏற்பு புதிய கோரிக்கைகளை உங்களுக்காக ஏற்கும்.';
 
   @override
-  String get kUserGuideDestinationModeTitle => 'Destination mode';
+  String get kUserGuideDestinationModeTitle => 'சேருமிட முறை';
 
   @override
   String get kUserGuideDestinationModeBody =>
-      'Set where you are heading and switch it on: trips that bring you at least 2 km closer are listed first, and auto-accept takes only those.';
+      'நீங்கள் செல்லும் இடத்தை அமைத்து இயக்கவும்: உங்களைக் குறைந்தது 2 km நெருக்கமாகக் கொண்டுசெல்லும் பயணங்கள் முதலில் பட்டியலிடப்படும், தானியங்கி ஏற்பு அவற்றை மட்டுமே ஏற்கும்.';
 
   @override
-  String get kUserGuideOnATripTitle => 'On a trip';
+  String get kUserGuideOnATripTitle => 'பயணத்தில்';
 
   @override
   String get kUserGuideOnATripBody =>
-      'Navigate opens your chosen navigation app (Settings > Navigation app). Mark arrived, check the rider\'s trip code, start and complete the trip. Commission is charged to GET.credit when the trip completes.';
+      'வழிசெலுத்து நீங்கள் தேர்ந்தெடுத்த வழிசெலுத்தல் ஆப்பைத் திறக்கும் (அமைப்புகள் > வழிசெலுத்தல் ஆப்). வந்துவிட்டதாகக் குறிக்கவும், பயணியின் பயணக் குறியீட்டைச் சரிபார்க்கவும், பயணத்தைத் தொடங்கி நிறைவுசெய்யவும். பயணம் நிறைவடைந்ததும் கமிஷன் GET.credit-இல் வசூலிக்கப்படும்.';
 
   @override
-  String get kUserGuideSharedVehiclesTitle => 'Shared vehicles';
+  String get kUserGuideSharedVehiclesTitle => 'பகிரப்பட்ட வாகனங்கள்';
 
   @override
   String get kUserGuideSharedVehiclesBody =>
-      'If you drive a car shared with other drivers, choose it on Drive and hand it back when you finish so the next driver can use it.';
+      'மற்ற ஓட்டுநர்களுடன் பகிரப்பட்ட காரை நீங்கள் ஓட்டினால், அதை ஓட்டு பகுதியில் தேர்ந்தெடுத்து, முடித்ததும் அடுத்த ஓட்டுநர் பயன்படுத்தத் திருப்பி ஒப்படைக்கவும்.';
 
   @override
-  String get kUserGuideSectionTEKSIMeter => 'TEKSI meter';
+  String get kUserGuideSectionTEKSIMeter => 'TEKSI மீட்டர்';
 
   @override
   String get kUserGuideMeterDigitalTitle => 'Meter Digital';
 
   @override
   String get kUserGuideMeterDigitalBody =>
-      'TEKSI drivers bill street hires on the in-app meter. It uses the car\'s OBD-II reader when one is connected and falls back to GPS where the rate card allows it.';
+      'TEKSI ஓட்டுநர்கள் தெருவில் ஏற்றும் வாடகைகளுக்கு ஆப்பில் உள்ள மீட்டர் மூலம் கட்டணம் வசூலிக்கின்றனர். இணைக்கப்பட்டிருந்தால் காரின் OBD-II ரீடரைப் பயன்படுத்தும், கட்டண அட்டை அனுமதிக்கும் இடங்களில் GPS-க்கு மாறும்.';
 
   @override
-  String get kUserGuideEndingAHireTitle => 'Ending a hire';
+  String get kUserGuideEndingAHireTitle => 'வாடகையை முடித்தல்';
 
   @override
   String get kUserGuideEndingAHireBody =>
-      'END stops the meter. Then record passengers, luggage, tolls and whether an airport was involved, and print or share the receipt.';
+      'END மீட்டரை நிறுத்தும். பிறகு பயணிகள், பயணப் பொதிகள், டோல் மற்றும் விமான நிலையம் சம்பந்தப்பட்டதா என்பதைப் பதிவுசெய்து, ரசீதை அச்சிடவும் அல்லது பகிரவும்.';
 
   @override
-  String get kUserGuideReadersAndPrintersTitle => 'Readers and printers';
+  String get kUserGuideReadersAndPrintersTitle => 'ரீடர்களும் பிரிண்டர்களும்';
 
   @override
   String get kUserGuideReadersAndPrintersBody =>
-      'Add a Wi-Fi or Bluetooth OBD-II reader and a thermal receipt printer from the meter\'s buttons. Vehicle information shows what the reader can tell about the car.';
+      'மீட்டரின் பொத்தான்களிலிருந்து Wi-Fi அல்லது Bluetooth OBD-II ரீடரையும் வெப்ப ரசீது பிரிண்டரையும் சேர்க்கவும். வாகனத் தகவல், ரீடர் காரைப் பற்றி என்ன சொல்ல முடியும் என்பதைக் காட்டும்.';
 
   @override
-  String get kUserGuideSectionSafety => 'Safety';
+  String get kUserGuideSectionSafety => 'பாதுகாப்பு';
 
   @override
   String get kUserGuideEmergencyContactsAndSOSTitle =>
-      'Emergency contacts and SOS';
+      'அவசரத் தொடர்புகள் மற்றும் SOS';
 
   @override
   String get kUserGuideEmergencyContactsAndSOSBody =>
-      'Add up to 5 trusted contacts. Emergency SOS opens a message to all of them with a map link to where you are.';
+      'நம்பகமான 5 தொடர்புகள் வரை சேர்க்கவும். அவசர SOS, நீங்கள் இருக்கும் இடத்துக்கான வரைபட இணைப்புடன் அவர்கள் அனைவருக்கும் ஒரு செய்தியைத் திறக்கும்.';
 
   @override
   String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
 
   @override
   String get kUserGuideVoiceProtectionBody =>
-      'When switched on, trip audio is recorded on your phone once a ride starts and kept there for 24 hours. It is only sent to our team if a ride is reported and an agent asks for it. While it records, your passenger sees a notice on their trip screen.';
+      'இயக்கப்பட்டிருந்தால், பயணம் தொடங்கியதும் பயண ஒலி உங்கள் தொலைபேசியில் பதிவுசெய்யப்பட்டு 24 மணி நேரம் அங்கேயே வைக்கப்படும். ஒரு பயணம் புகாரளிக்கப்பட்டு ஒரு முகவர் கேட்டால் மட்டுமே அது எங்கள் குழுவுக்கு அனுப்பப்படும். பதிவாகும்போது, உங்கள் பயணி தமது பயணத் திரையில் ஓர் அறிவிப்பைப் பார்ப்பார்.';
 
   @override
-  String get kUserGuideSectionAccountAndSettings => 'Account and settings';
+  String get kUserGuideSectionAccountAndSettings => 'கணக்கு மற்றும் அமைப்புகள்';
 
   @override
-  String get kUserGuideProfileTitle => 'Profile';
+  String get kUserGuideProfileTitle => 'சுயவிவரம்';
 
   @override
   String get kUserGuideProfileBody =>
-      'Edit your name, photo and details from Account. Change your phone number or PIN from Settings.';
+      'உங்கள் பெயர், புகைப்படம் மற்றும் விவரங்களைக் கணக்கு பகுதியில் திருத்தவும். உங்கள் தொலைபேசி எண் அல்லது PIN-ஐ அமைப்புகளில் மாற்றவும்.';
 
   @override
-  String get kUserGuideInviteFriendsTitle => 'Invite friends';
+  String get kUserGuideInviteFriendsTitle => 'நண்பர்களை அழைக்கவும்';
 
   @override
   String get kUserGuideInviteFriendsBody =>
-      'Share your referral code. A friend who signs up with it, as a new account, earns GET.coin for both of you.';
+      'உங்கள் பரிந்துரைக் குறியீட்டைப் பகிரவும். அதைக் கொண்டு புதிய கணக்காகப் பதிவுசெய்யும் நண்பர் உங்கள் இருவருக்கும் GET.coin பெற்றுத் தருவார்.';
 
   @override
-  String get kUserGuideAppearanceTitle => 'Appearance';
+  String get kUserGuideAppearanceTitle => 'தோற்றம்';
 
   @override
   String get kUserGuideAppearanceBody =>
-      'Choose light, dark or the system theme in Settings.';
+      'அமைப்புகளில் ஒளி, இருள் அல்லது சிஸ்டம் தீமைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kUserGuideHelpTitle => 'Help';
+  String get kUserGuideHelpTitle => 'உதவி';
 
   @override
   String get kUserGuideHelpBody =>
-      'Help assistant answers common questions straight away. Help & support opens a chat with our team. Terms, privacy and licences are under Settings > Rules & terms.';
+      'உதவி உதவியாளர் பொதுவான கேள்விகளுக்கு உடனே பதிலளிக்கும். உதவி & ஆதரவு எங்கள் குழுவுடன் அரட்டையைத் திறக்கும். விதிமுறைகள், தனியுரிமை மற்றும் உரிமங்கள் அமைப்புகள் > விதிகள் & விதிமுறைகள் கீழ் உள்ளன.';
 
   @override
-  String get kDispatchNoFee => 'No fee';
+  String get kDispatchNoFee => 'கட்டணம் இல்லை';
 
   @override
   String kDispatchPerOrder(String amount) {
-    return 'RM $amount per order';
+    return 'ஒரு ஆர்டருக்கு RM $amount';
   }
 
   @override
   String kDispatchPercentOfFare(String percent) {
-    return '$percent% of the fare';
+    return 'கட்டணத்தில் $percent%';
   }
 
   @override
   String kDispatchPaidByCustomer(String amount) {
-    return '$amount, paid by the customer';
+    return '$amount, வாடிக்கையாளர் செலுத்துவார்';
   }
 
   @override
   String kDispatchPaidByDriver(String amount) {
-    return '$amount, paid by the driver';
+    return '$amount, ஓட்டுநர் செலுத்துவார்';
   }
 
   @override
-  String get kDispatchNoPlatformFee => 'No platform fee';
+  String get kDispatchNoPlatformFee => 'தளக் கட்டணம் இல்லை';
 
   @override
   String kDispatchPercentOfStandFee(String percent) {
-    return '$percent% of the stand fee';
+    return 'நிறுத்தக் கட்டணத்தில் $percent%';
   }
 
   @override
-  String get kDispatchEnterLimit => 'Enter the limit.';
+  String get kDispatchEnterLimit => 'வரம்பை உள்ளிடவும்.';
 
   @override
   String kDispatchLimitRange(String max) {
-    return 'The limit is RM 0 to RM $max.';
+    return 'வரம்பு RM 0 முதல் RM $max வரை.';
   }
 
   @override
-  String get kDispatchCreditTopUp => 'Top up to send counter-paid orders';
+  String get kDispatchCreditTopUp =>
+      'கவுண்டரில் செலுத்தும் ஆர்டர்களை அனுப்ப டாப் அப் செய்யவும்';
 
   @override
   String kDispatchCredit(String balance) {
@@ -31954,2185 +32134,2231 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String kDispatchCreditOfLimit(String balance, String limit) {
-    return 'GET.credit: RM $balance of $limit limit';
+    return 'GET.credit: $limit வரம்பில் RM $balance';
   }
 
   @override
-  String get kDispatchPhoneCall => 'Phone call';
+  String get kDispatchPhoneCall => 'தொலைபேசி அழைப்பு';
 
   @override
-  String get kDispatchPhoneCallLower => 'phone call';
+  String get kDispatchPhoneCallLower => 'தொலைபேசி அழைப்பு';
 
   @override
-  String get kDispatchClosedGroup => 'Closed group';
+  String get kDispatchClosedGroup => 'மூடிய குழு';
 
   @override
-  String get kDispatchClosedGroupHow => 'Only its members get the order.';
+  String get kDispatchClosedGroupHow =>
+      'அதன் உறுப்பினர்கள் மட்டுமே ஆர்டரைப் பெறுவார்கள்.';
 
   @override
-  String get kDispatchOpenGroup => 'Open group';
+  String get kDispatchOpenGroup => 'திறந்த குழு';
 
   @override
   String get kDispatchOpenGroupHow =>
-      'Its members get it first for a few seconds, then any nearby driver can take it.';
+      'அதன் உறுப்பினர்கள் சில வினாடிகள் முதலில் பெறுவார்கள், பிறகு அருகிலுள்ள எந்த ஓட்டுநரும் ஏற்கலாம்.';
 
   @override
-  String get kDispatchFleet => 'Fleet';
+  String get kDispatchFleet => 'வாகனக் குழு';
 
   @override
   String get kDispatchFleetHow =>
-      'Every driver of the fleet gets it, wherever they are.';
+      'வாகனக் குழுவின் ஒவ்வொரு ஓட்டுநரும், அவர் எங்கிருந்தாலும் பெறுவார்.';
 
   @override
   String kDispatchMembersFirst(String description, String seconds) {
-    return '$description Members first for $seconds s.';
+    return '$description $seconds வினாடிகள் உறுப்பினர்களுக்கு முதலில்.';
   }
 
   @override
-  String get kDispatchMall => 'Mall';
+  String get kDispatchMall => 'மால்';
 
   @override
-  String get kDispatchHotel => 'Hotel';
+  String get kDispatchHotel => 'ஹோட்டல்';
 
   @override
-  String get kDispatchBusTerminal => 'Bus terminal';
+  String get kDispatchBusTerminal => 'பேருந்து முனையம்';
 
   @override
-  String get kDispatchTrainStation => 'Train station';
+  String get kDispatchTrainStation => 'ரயில் நிலையம்';
 
   @override
-  String get kDispatchAirport => 'Airport';
+  String get kDispatchAirport => 'விமான நிலையம்';
 
   @override
-  String get kDispatchHospital => 'Hospital';
+  String get kDispatchHospital => 'மருத்துவமனை';
 
   @override
-  String get kDispatchEventVenue => 'Event venue';
+  String get kDispatchEventVenue => 'நிகழ்ச்சி இடம்';
 
   @override
-  String get kDispatchOther => 'Other';
+  String get kDispatchOther => 'மற்றவை';
 
   @override
-  String get kDispatchCallCentre => 'Call centre';
+  String get kDispatchCallCentre => 'அழைப்பு மையம்';
 
   @override
-  String get kDispatchAssign => 'Assign';
+  String get kDispatchAssign => 'ஒதுக்கு';
 
   @override
-  String get kDispatchBroadcast => 'Broadcast';
+  String get kDispatchBroadcast => 'ஒளிபரப்பு';
 
   @override
-  String get kDispatchFixedFare => 'Fixed fare';
+  String get kDispatchFixedFare => 'நிலையான கட்டணம்';
 
   @override
-  String get kDispatchCancel => 'Cancel';
+  String get kDispatchCancel => 'ரத்துசெய்';
 
   @override
-  String get kDispatchReassign => 'Reassign';
+  String get kDispatchReassign => 'மீண்டும் ஒதுக்கு';
 
   @override
-  String get kDispatchSeeReports => 'See reports';
+  String get kDispatchSeeReports => 'அறிக்கைகளைப் பார்';
 
   @override
-  String get kDispatchGiveName => 'Give the stand a name.';
+  String get kDispatchGiveName => 'நிறுத்தத்துக்கு ஒரு பெயர் கொடுக்கவும்.';
 
   @override
-  String get kDispatchCodeRule => 'The short code is 2 to 6 letters or digits.';
+  String get kDispatchCodeRule =>
+      'குறுங்குறியீடு 2 முதல் 6 எழுத்துகள் அல்லது இலக்கங்கள்.';
 
   @override
-  String get kDispatchPickOnMap => 'Pick the stand on the map.';
+  String get kDispatchPickOnMap =>
+      'வரைபடத்தில் நிறுத்தத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kDispatchPercentRange => 'A percentage fee is 0 to 100.';
+  String get kDispatchPercentRange => 'சதவீதக் கட்டணம் 0 முதல் 100 வரை.';
 
   @override
-  String get kDispatchMeter => 'Meter';
+  String get kDispatchMeter => 'மீட்டர்';
 
   @override
-  String get kDispatchAppFare => 'App fare';
+  String get kDispatchAppFare => 'ஆப் கட்டணம்';
 
   @override
-  String get kDispatchFixed => 'Fixed';
+  String get kDispatchFixed => 'நிலையானது';
 
   @override
   String kDispatchMeterFare(String fare) {
-    return 'Meter RM $fare';
+    return 'மீட்டர் RM $fare';
   }
 
   @override
   String kDispatchAppFareAmount(String fare) {
-    return 'App fare RM $fare';
+    return 'ஆப் கட்டணம் RM $fare';
   }
 
   @override
   String kDispatchFixedFareAmount(String fare) {
-    return 'Fixed RM $fare';
+    return 'நிலையானது RM $fare';
   }
 
   @override
-  String get kDispatchPaidAtCounter => 'Paid at counter';
+  String get kDispatchPaidAtCounter => 'கவுண்டரில் செலுத்தப்பட்டது';
 
   @override
-  String get kDispatchCashToDriver => 'Cash to driver';
+  String get kDispatchCashToDriver => 'ஓட்டுநருக்கு ரொக்கம்';
 
   @override
-  String get kDispatchCardEwallet => 'Card / e-wallet';
+  String get kDispatchCardEwallet => 'அட்டை / இ-வாலட்';
 
   @override
-  String get kDispatchScheduled => 'Scheduled';
+  String get kDispatchScheduled => 'திட்டமிட்டது';
 
   @override
-  String get kDispatchWaitingForDriver => 'Waiting for a driver';
+  String get kDispatchWaitingForDriver => 'ஓட்டுநருக்குக் காத்திருக்கிறது';
 
   @override
-  String get kDispatchDriverComing => 'Driver coming';
+  String get kDispatchDriverComing => 'ஓட்டுநர் வருகிறார்';
 
   @override
-  String get kDispatchOnTheWay => 'On the way';
+  String get kDispatchOnTheWay => 'வழியில்';
 
   @override
-  String get kDispatchDone => 'Done';
+  String get kDispatchDone => 'முடிந்தது';
 
   @override
-  String get kDispatchSystem => 'System';
+  String get kDispatchSystem => 'சிஸ்டம்';
 
   @override
   String kDispatchDriverLine(String name) {
-    return 'Driver: $name';
+    return 'ஓட்டுநர்: $name';
   }
 
   @override
-  String get kDispatchDriverOnTheWay => 'on the way';
+  String get kDispatchDriverOnTheWay => 'வழியில்';
 
   @override
   String kDispatchCarLine(String car) {
-    return 'Car: $car';
+    return 'கார்: $car';
   }
 
   @override
   String kDispatchPlateLine(String plate) {
-    return 'Plate: $plate';
+    return 'பதிவு எண்: $plate';
   }
 
   @override
   String kDispatchRoute(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup முதல் $drop வரை';
   }
 
   @override
-  String get kDispatchDriverConfirmed => 'Driver confirmed';
+  String get kDispatchDriverConfirmed => 'ஓட்டுநர் உறுதிப்படுத்தினார்';
 
   @override
   String kDispatchWaitingToConfirm(String driver) {
-    return 'Waiting for $driver to confirm';
+    return '$driver உறுதிப்படுத்தக் காத்திருக்கிறது';
   }
 
   @override
-  String get kDispatchTheDriver => 'the driver';
+  String get kDispatchTheDriver => 'ஓட்டுநர்';
 
   @override
   String kDispatchGoesOut(String minutes) {
-    return 'Goes out $minutes min before';
+    return '$minutes நிமிடம் முன்பு அனுப்பப்படும்';
   }
 
   @override
-  String get kDispatchADriver => 'a driver';
+  String get kDispatchADriver => 'ஒரு ஓட்டுநர்';
 
   @override
-  String get kDispatchNearbyDrivers => 'nearby drivers';
+  String get kDispatchNearbyDrivers => 'அருகிலுள்ள ஓட்டுநர்கள்';
 
   @override
-  String get kDispatchAnyNearbyDriver => 'any nearby driver';
+  String get kDispatchAnyNearbyDriver => 'அருகிலுள்ள எந்த ஓட்டுநரும்';
 
   @override
-  String get kDispatchTheGroup => 'the group';
+  String get kDispatchTheGroup => 'குழு';
 
   @override
   String kDispatchThenAnyone(String group) {
-    return '$group, then anyone nearby';
+    return '$group, பிறகு அருகிலுள்ள யாரும்';
   }
 
   @override
   String get kDispatchNoGateway =>
-      'No payment gateway set · take it at the counter';
+      'கட்டண நுழைவாயில் அமைக்கப்படவில்லை · கவுண்டரில் பெற்றுக்கொள்ளவும்';
 
   @override
-  String get kDispatchPayLinkPaid => 'Pay link · Paid';
+  String get kDispatchPayLinkPaid => 'கட்டண இணைப்பு · செலுத்தப்பட்டது';
 
   @override
-  String get kDispatchPayLinkTest => 'Pay link · Test payment (not paid out)';
+  String get kDispatchPayLinkTest =>
+      'கட்டண இணைப்பு · சோதனைக் கட்டணம் (வழங்கப்படவில்லை)';
 
   @override
-  String get kDispatchPayLinkPending => 'Pay link · Pending';
+  String get kDispatchPayLinkPending => 'கட்டண இணைப்பு · நிலுவையில்';
 
   @override
-  String get kDispatchPayLinkAfterMeter => 'Pay link · after the meter fare';
+  String get kDispatchPayLinkAfterMeter =>
+      'கட்டண இணைப்பு · மீட்டர் கட்டணத்துக்குப் பிறகு';
 
   @override
-  String get kDispatchPayLinkNotSent => 'Pay link · not sent';
+  String get kDispatchPayLinkNotSent => 'கட்டண இணைப்பு · அனுப்பப்படவில்லை';
 
   @override
-  String get kDispatchNoAnswer => 'No answer · back to you';
+  String get kDispatchNoAnswer => 'பதில் இல்லை · உங்களிடம் திரும்பியது';
 
   @override
   String kDispatchSentAgo(String seconds) {
-    return 'Sent $seconds s ago';
+    return '$seconds வினாடிகள் முன்பு அனுப்பப்பட்டது';
   }
 
   @override
-  String get kDispatchComing => 'Coming';
+  String get kDispatchComing => 'வருகிறார்';
 
   @override
-  String get kDispatchAtStand => 'At the stand';
+  String get kDispatchAtStand => 'நிறுத்தத்தில்';
 
   @override
-  String get kDispatchNobodyTookIt => 'Nobody took it';
+  String get kDispatchNobodyTookIt => 'யாரும் ஏற்கவில்லை';
 
   @override
-  String get kDispatchCancelled => 'Cancelled';
+  String get kDispatchCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kDispatchFree => 'Free';
+  String get kDispatchFree => 'காலியாக';
 
   @override
-  String get kDispatchOnATrip => 'On a trip';
+  String get kDispatchOnATrip => 'பயணத்தில்';
 
   @override
-  String get kDispatchOffline => 'Offline';
+  String get kDispatchOffline => 'ஆஃப்லைன்';
 
   @override
-  String get kDispatchSayHowBooked => 'Say how the customer booked.';
+  String get kDispatchSayHowBooked =>
+      'வாடிக்கையாளர் எப்படி முன்பதிவு செய்தார் என்று குறிப்பிடவும்.';
 
   @override
-  String get kDispatchFindPickup => 'Find the pickup address.';
+  String get kDispatchFindPickup => 'ஏற்றும் இட முகவரியைக் கண்டறியவும்.';
 
   @override
   String get kDispatchPhoneNeedsName =>
-      'A phone booking needs the customer\'s name and phone.';
+      'தொலைபேசி முன்பதிவுக்கு வாடிக்கையாளரின் பெயரும் தொலைபேசியும் தேவை.';
 
   @override
   String kDispatchPickTime(String minutes) {
-    return 'Pick a time at least $minutes minutes from now.';
+    return 'இப்போதிலிருந்து குறைந்தது $minutes நிமிடங்கள் கழித்த நேரத்தைத் தேர்ந்தெடுக்கவும்.';
   }
 
   @override
-  String get kDispatchSayWhere => 'Say where the customer is going.';
+  String get kDispatchSayWhere =>
+      'வாடிக்கையாளர் எங்கு செல்கிறார் என்று குறிப்பிடவும்.';
 
   @override
-  String get kDispatchPassengersRange => 'Passengers are 1 to 20.';
+  String get kDispatchPassengersRange => 'பயணிகள் 1 முதல் 20 வரை.';
 
   @override
-  String get kDispatchPhoneWrong => 'The phone number doesn\'t look right.';
+  String get kDispatchPhoneWrong => 'தொலைபேசி எண் சரியாகத் தெரியவில்லை.';
 
   @override
-  String get kDispatchNoFixedFare => 'You can\'t set a fixed fare here.';
+  String get kDispatchNoFixedFare => 'இங்கே நிலையான கட்டணத்தை அமைக்க முடியாது.';
 
   @override
-  String get kDispatchEnterFare => 'Enter the fare.';
+  String get kDispatchEnterFare => 'கட்டணத்தை உள்ளிடவும்.';
 
   @override
-  String get kDispatchNoAssign => 'You can\'t assign drivers here.';
+  String get kDispatchNoAssign => 'இங்கே ஓட்டுநர்களை ஒதுக்க முடியாது.';
 
   @override
-  String get kDispatchPickDriver => 'Pick a driver.';
+  String get kDispatchPickDriver => 'ஒரு ஓட்டுநரைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kDispatchPickGroup => 'Pick a group.';
+  String get kDispatchPickGroup => 'ஒரு குழுவைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kDispatchNoBroadcast => 'You can\'t broadcast here.';
+  String get kDispatchNoBroadcast => 'இங்கே ஒளிபரப்ப முடியாது.';
 
   @override
-  String get kDispatchAssignedToYou => 'Assigned to you';
+  String get kDispatchAssignedToYou => 'உங்களுக்கு ஒதுக்கப்பட்டது';
 
   @override
   String kDispatchStandOrder(String group) {
-    return 'Stand order · $group';
+    return 'நிறுத்த ஆர்டர் · $group';
   }
 
   @override
   String kDispatchTicket(String number) {
-    return 'Ticket $number';
+    return 'டிக்கெட் $number';
   }
 
   @override
-  String get kDispatchAskToJoin => 'Ask to join';
+  String get kDispatchAskToJoin => 'சேரக் கேள்';
 
   @override
-  String get kDispatchWaitingApproval => 'Waiting for approval';
+  String get kDispatchWaitingApproval => 'ஒப்புதலுக்குக் காத்திருக்கிறது';
 
   @override
-  String get kDispatchMember => 'Member';
+  String get kDispatchMember => 'உறுப்பினர்';
 
   @override
-  String get kDispatchNotApproved => 'Not approved';
+  String get kDispatchNotApproved => 'அங்கீகரிக்கப்படவில்லை';
 
   @override
-  String get kDispatchFleetOwner => 'the fleet owner';
+  String get kDispatchFleetOwner => 'வாகனக் குழு உரிமையாளர்';
 
   @override
-  String get kDispatchAnAdmin => 'an admin';
+  String get kDispatchAnAdmin => 'ஒரு நிர்வாகி';
 
   @override
-  String get wCommonCancel => 'Cancel';
+  String get wCommonCancel => 'ரத்துசெய்';
 
   @override
-  String get wCommonTryAgain => 'Try again';
+  String get wCommonTryAgain => 'மீண்டும் முயற்சி செய்';
 
   @override
-  String get wCommonOk => 'OK';
+  String get wCommonOk => 'சரி';
 
   @override
-  String get wCommonShowDetails => 'Show details';
+  String get wCommonShowDetails => 'விவரங்களைக் காட்டு';
 
   @override
-  String get wCommonHideDetails => 'Hide details';
+  String get wCommonHideDetails => 'விவரங்களை மறை';
 
   @override
-  String get wCommonSend => 'Send';
+  String get wCommonSend => 'அனுப்பு';
 
   @override
   String wCommonCouldNotOpen(String url) {
-    return 'Could not open $url';
+    return '$url ஐத் திறக்க முடியவில்லை';
   }
 
   @override
-  String get wRouteTitleSignIn => 'Sign in';
+  String get wRouteTitleSignIn => 'உள்நுழை';
 
   @override
-  String get wRouteTitleProfilePhoto => 'Profile photo';
+  String get wRouteTitleProfilePhoto => 'சுயவிவரப் புகைப்படம்';
 
   @override
-  String get wRouteTitleTrips => 'Trips';
+  String get wRouteTitleTrips => 'பயணங்கள்';
 
   @override
-  String get wRouteTitleTrip => 'Trip';
+  String get wRouteTitleTrip => 'பயணம்';
 
   @override
-  String get wRouteTitleScheduledRides => 'Scheduled rides';
+  String get wRouteTitleScheduledRides => 'திட்டமிட்ட பயணங்கள்';
 
   @override
-  String get wRouteTitleYourRide => 'Your ride';
+  String get wRouteTitleYourRide => 'உங்கள் பயணம்';
 
   @override
-  String get wRouteTitleWallet => 'Wallet';
+  String get wRouteTitleWallet => 'வாலட்';
 
   @override
-  String get wRouteTitleTransactionHistory => 'Transaction history';
+  String get wRouteTitleTransactionHistory => 'பரிவர்த்தனை வரலாறு';
 
   @override
-  String get wRouteTitleReceive => 'Receive';
+  String get wRouteTitleReceive => 'பெறு';
 
   @override
-  String get wRouteTitleScanToPay => 'Scan to pay';
+  String get wRouteTitleScanToPay => 'செலுத்த ஸ்கேன் செய்';
 
   @override
-  String get wRouteTitleAccount => 'Account';
+  String get wRouteTitleAccount => 'கணக்கு';
 
   @override
-  String get wRouteTitleProfile => 'Profile';
+  String get wRouteTitleProfile => 'சுயவிவரம்';
 
   @override
-  String get wRouteTitleEditProfile => 'Edit profile';
+  String get wRouteTitleEditProfile => 'சுயவிவரத்தைத் திருத்து';
 
   @override
-  String get wRouteTitleSettings => 'Settings';
+  String get wRouteTitleSettings => 'அமைப்புகள்';
 
   @override
-  String get wRouteTitleNotifications => 'Notifications';
+  String get wRouteTitleNotifications => 'அறிவிப்புகள்';
 
   @override
-  String get wRouteTitleSafety => 'Safety';
+  String get wRouteTitleSafety => 'பாதுகாப்பு';
 
   @override
-  String get wRouteTitleEmergencyContacts => 'Emergency contacts';
+  String get wRouteTitleEmergencyContacts => 'அவசரத் தொடர்புகள்';
 
   @override
-  String get wRouteTitleSupport => 'Support';
+  String get wRouteTitleSupport => 'ஆதரவு';
 
   @override
-  String get wRouteTitleHelpAssistant => 'Help assistant';
+  String get wRouteTitleHelpAssistant => 'உதவி உதவியாளர்';
 
   @override
-  String get wRouteTitleUserGuide => 'User guide';
+  String get wRouteTitleUserGuide => 'பயனர் வழிகாட்டி';
 
   @override
-  String get wRouteTitleInviteFriends => 'Invite friends';
+  String get wRouteTitleInviteFriends => 'நண்பர்களை அழைக்கவும்';
 
   @override
   String get wRouteTitleMyQR => 'My QR';
 
   @override
-  String get wRouteTitleDrive => 'Drive';
+  String get wRouteTitleDrive => 'ஓட்டு';
 
   @override
-  String get wRouteTitleEarnings => 'Earnings';
+  String get wRouteTitleEarnings => 'வருமானம்';
 
   @override
-  String get wRouteTitleTripHistory => 'Trip history';
+  String get wRouteTitleTripHistory => 'பயண வரலாறு';
 
   @override
-  String get wRouteTitleMyPermit => 'My permit';
+  String get wRouteTitleMyPermit => 'எனது அனுமதி';
 
   @override
-  String get wRouteTitleServices => 'Services';
+  String get wRouteTitleServices => 'சேவைகள்';
 
   @override
-  String get wRouteTitleMyRideCode => 'My Ride code';
+  String get wRouteTitleMyRideCode => 'My Ride குறியீடு';
 
   @override
-  String get wRouteTitleMyGiGSettings => 'myGiG settings';
+  String get wRouteTitleMyGiGSettings => 'myGiG அமைப்புகள்';
 
   @override
-  String get wRouteTitleMyGiGPass => 'myGiG pass';
+  String get wRouteTitleMyGiGPass => 'myGiG பாஸ்';
 
   @override
-  String get wRouteTitleScheduledMyGiG => 'Scheduled myGiG';
+  String get wRouteTitleScheduledMyGiG => 'திட்டமிட்ட myGiG';
 
   @override
-  String get wRouteTitleReassignTheRide => 'Reassign the ride';
+  String get wRouteTitleReassignTheRide => 'பயணத்தை மீண்டும் ஒதுக்கு';
 
   @override
-  String get wRouteTitleTakeOverThisRide => 'Take over this ride?';
+  String get wRouteTitleTakeOverThisRide => 'இந்தப் பயணத்தை எடுத்துக்கொள்ளவா?';
 
   @override
-  String get wRouteTitleMyGiGHotspots => 'myGiG hotspots';
+  String get wRouteTitleMyGiGHotspots => 'myGiG ஹாட்ஸ்பாட்கள்';
 
   @override
-  String get wRouteTitleMyGiGDelivery => 'myGiG delivery';
+  String get wRouteTitleMyGiGDelivery => 'myGiG டெலிவரி';
 
   @override
-  String get wRouteTitleDeliverySettings => 'Delivery settings';
+  String get wRouteTitleDeliverySettings => 'டெலிவரி அமைப்புகள்';
 
   @override
-  String get wRouteTitleYourDelivery => 'Your delivery';
+  String get wRouteTitleYourDelivery => 'உங்கள் டெலிவரி';
 
   @override
-  String get wRouteTitleYourDriverIsChanging => 'Your driver is changing';
+  String get wRouteTitleYourDriverIsChanging => 'உங்கள் ஓட்டுநர் மாறுகிறார்';
 
   @override
-  String get wRouteTitleAcceptYourRide => 'Accept your ride';
+  String get wRouteTitleAcceptYourRide => 'உங்கள் பயணத்தை ஏற்கவும்';
 
   @override
-  String get wRouteTitleBecomeAPartner => 'Become a partner';
+  String get wRouteTitleBecomeAPartner => 'பங்குதாரர் ஆகுங்கள்';
 
   @override
-  String get wRouteTitleTaxiPermit => 'Taxi permit';
+  String get wRouteTitleTaxiPermit => 'டாக்ஸி அனுமதி';
 
   @override
-  String get wRouteTitleStatements => 'Statements';
+  String get wRouteTitleStatements => 'அறிக்கைகள்';
 
   @override
-  String get wRouteTitleMyRatings => 'My ratings';
+  String get wRouteTitleMyRatings => 'எனது மதிப்பீடுகள்';
 
   @override
-  String get wRouteTitleCurrentTrip => 'Current trip';
+  String get wRouteTitleCurrentTrip => 'தற்போதைய பயணம்';
 
   @override
-  String get wRouteTitleMyVehicles => 'My vehicles';
+  String get wRouteTitleMyVehicles => 'எனது வாகனங்கள்';
 
   @override
-  String get wRouteTitleAddVehicle => 'Add vehicle';
+  String get wRouteTitleAddVehicle => 'வாகனத்தைச் சேர்';
 
   @override
-  String get wRouteTitleMeter => 'Meter';
+  String get wRouteTitleMeter => 'மீட்டர்';
 
   @override
-  String get wRouteTitlePrinter => 'Printer';
+  String get wRouteTitlePrinter => 'பிரிண்டர்';
 
   @override
-  String get wRouteTitleOBDReader => 'OBD reader';
+  String get wRouteTitleOBDReader => 'OBD ரீடர்';
 
   @override
-  String get wRouteTitleVehicleInfo => 'Vehicle info';
+  String get wRouteTitleVehicleInfo => 'வாகனத் தகவல்';
 
   @override
-  String get wRouteTitleDestination => 'Destination';
+  String get wRouteTitleDestination => 'சேருமிடம்';
 
   @override
-  String get wRouteTitleSharedRide => 'Shared ride';
+  String get wRouteTitleSharedRide => 'பகிர்ந்த பயணம்';
 
   @override
-  String get wRouteTitleYourTrip => 'Your trip';
+  String get wRouteTitleYourTrip => 'உங்கள் பயணம்';
 
   @override
-  String get wRouteTitleVerifyStatement => 'Verify statement';
+  String get wRouteTitleVerifyStatement => 'அறிக்கையைச் சரிபார்';
 
   @override
-  String get wRouteTitleDiagnostics => 'Diagnostics';
+  String get wRouteTitleDiagnostics => 'கண்டறிதல்';
 
   @override
-  String get wRouteTitleDeleteYourAccount => 'Delete your account';
+  String get wRouteTitleDeleteYourAccount => 'உங்கள் கணக்கை நீக்கு';
 
   @override
   String wCommonDigitCode(String count) {
-    return '$count-digit code';
+    return '$count இலக்கக் குறியீடு';
   }
 
   @override
   String get wCommonNoConnection =>
-      'Couldn\'t reach GET.ride. Check your connection and try again.';
+      'GET.ride-ஐ அணுக முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get wCommonTimedOut =>
-      'GET.ride took too long to answer. Try again in a moment.';
+      'GET.ride பதிலளிக்க அதிக நேரம் எடுத்தது. சிறிது நேரத்தில் மீண்டும் முயற்சி செய்யவும்.';
 
   @override
-  String get wCommonGenericError => 'Something went wrong. Try again.';
+  String get wCommonGenericError =>
+      'ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get wCommonServerError =>
-      'GET.ride answered with an error. Try again in a moment.';
+      'GET.ride பிழையுடன் பதிலளித்தது. சிறிது நேரத்தில் மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get wCommonIdNumberTakenTitle =>
-      'This ID number is already registered';
+      'இந்த ID எண் ஏற்கனவே பதிவுசெய்யப்பட்டுள்ளது';
 
   @override
   String get wCommonIdNumberTakenMessage =>
-      'Another GET.ride account uses this ID number. Sign in to that account, or contact support if it isn\'t yours.\n\nID numbers are compared on letters and digits only: 900101-14-5678 and 900101145678 are the same.';
+      'மற்றொரு GET.ride கணக்கு இந்த ID எண்ணைப் பயன்படுத்துகிறது. அந்தக் கணக்கில் உள்நுழையவும், அல்லது அது உங்களுடையது இல்லையெனில் ஆதரவைத் தொடர்புகொள்ளவும்.\n\nID எண்கள் எழுத்துகள் மற்றும் இலக்கங்களில் மட்டுமே ஒப்பிடப்படும்: 900101-14-5678 மற்றும் 900101145678 ஒன்றே.';
 
   @override
-  String get wCommonContactSupport => 'Contact support';
+  String get wCommonContactSupport => 'ஆதரவைத் தொடர்புகொள்';
 
   @override
-  String get wCommonYoureOnline => 'You\'re online';
+  String get wCommonYoureOnline => 'நீங்கள் ஆன்லைனில் உள்ளீர்கள்';
 
   @override
-  String get wCommonGoOfflineToBook => 'Go offline to book a ride.';
+  String get wCommonGoOfflineToBook =>
+      'பயணத்தை முன்பதிவு செய்ய ஆஃப்லைனுக்குச் செல்லவும்.';
 
   @override
-  String get wCommonSomethingWentWrong => 'Something went wrong';
+  String get wCommonSomethingWentWrong => 'ஏதோ தவறு நடந்தது';
 
   @override
-  String get wCommonRetry => 'Retry';
+  String get wCommonRetry => 'மீண்டும் முயல்';
 
   @override
-  String get wSideMenuStyleNew => 'New';
+  String get wSideMenuStyleNew => 'புதியவர்';
 
   @override
   String wSideMenuStyleOn(String name) {
-    return 'GET.ride on $name';
+    return '$name-இல் GET.ride';
   }
 
   @override
   String wSearchSelectSearchIn(String title) {
-    return 'Search $title';
+    return '$title தேடு';
   }
 
   @override
-  String get wSearchSelectSearch => 'Search';
+  String get wSearchSelectSearch => 'தேடு';
 
   @override
-  String get wSearchSelectClear => 'Clear';
+  String get wSearchSelectClear => 'அழி';
 
   @override
   String wSearchSelectChoices(String count) {
-    return '$count choices';
+    return '$count தேர்வுகள்';
   }
 
   @override
   String wSearchSelectOf(String shown, String total) {
-    return '$shown of $total';
+    return '$total-இல் $shown';
   }
 
   @override
   String wSearchSelectNothingMatches(String query) {
-    return 'Nothing matches \"$query\".';
+    return '\"$query\" உடன் எதுவும் பொருந்தவில்லை.';
   }
 
   @override
-  String get wImageShareCopiedForSharing => 'Copied — paste it anywhere';
+  String get wImageShareCopiedForSharing =>
+      'நகலெடுக்கப்பட்டது — எங்கும் ஒட்டலாம்';
 
   @override
   String get wImageShareNotReady =>
-      'Couldn\'t make the image. Please try again.';
+      'படத்தை உருவாக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get wImageShareCopiedForPasting =>
-      'Copied. Paste it in WhatsApp or any app.';
+      'நகலெடுக்கப்பட்டது. WhatsApp அல்லது எந்த ஆப்பிலும் ஒட்டவும்.';
 
   @override
-  String get wImageShareCouldNotCopy => 'Couldn\'t copy it. Please try again.';
+  String get wImageShareCouldNotCopy =>
+      'நகலெடுக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
-  String get wImageShareSaved => 'Saved the image';
+  String get wImageShareSaved => 'படம் சேமிக்கப்பட்டது';
 
   @override
   String wImageShareSavedAnd(String copied) {
-    return 'Saved the image. $copied';
+    return 'படம் சேமிக்கப்பட்டது. $copied';
   }
 
   @override
   String get wImageShareCouldNotShare =>
-      'Couldn\'t share the image. Please try again.';
+      'படத்தைப் பகிர முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
-  String get wImageShareShare => 'Share';
+  String get wImageShareShare => 'பகிர்';
 
   @override
-  String get wImageShareDownload => 'Download';
+  String get wImageShareDownload => 'பதிவிறக்கு';
 
   @override
-  String get wImageShareSaveImage => 'Save image';
+  String get wImageShareSaveImage => 'படத்தைச் சேமி';
 
   @override
   String get wInAppPageNotStored =>
-      'This file is not stored by GET.ride, so it was not opened.';
+      'இந்தக் கோப்பு GET.ride-ஆல் சேமிக்கப்படவில்லை, எனவே திறக்கப்படவில்லை.';
 
   @override
-  String get wInAppPagePayment => 'Payment';
+  String get wInAppPagePayment => 'கட்டணம் செலுத்துதல்';
 
   @override
   String get wInAppPagePhoneApp =>
-      'This payment method opens in the GET.ride phone app.';
+      'இந்தக் கட்டண முறை GET.ride தொலைபேசி ஆப்பில் திறக்கும்.';
 
   @override
-  String get wInAppPageOpeningPayment => 'Opening the payment page…';
+  String get wInAppPageOpeningPayment => 'கட்டணப் பக்கத்தைத் திறக்கிறது…';
 
   @override
-  String get wInAppPagePictureFailed => 'This picture could not be loaded.';
+  String get wInAppPagePictureFailed => 'இந்தப் படத்தை ஏற்ற முடியவில்லை.';
 
   @override
-  String get wInAppPageDocumentFailed => 'This document could not be loaded.';
+  String get wInAppPageDocumentFailed => 'இந்த ஆவணத்தை ஏற்ற முடியவில்லை.';
 
   @override
-  String get wVoiceNoteCouldNotPlay => 'Couldn\'t play that voice note.';
+  String get wVoiceNoteCouldNotPlay =>
+      'அந்தக் குரல் குறிப்பை இயக்க முடியவில்லை.';
 
   @override
-  String get wVoiceNotePause => 'Pause';
+  String get wVoiceNotePause => 'இடைநிறுத்து';
 
   @override
-  String get wVoiceNotePlay => 'Play voice note';
+  String get wVoiceNotePlay => 'குரல் குறிப்பை இயக்கு';
 
   @override
-  String get wVoiceNoteVoiceNote => 'Voice note';
+  String get wVoiceNoteVoiceNote => 'குரல் குறிப்பு';
 
   @override
-  String get wVoiceNoteDelete => 'Delete recording';
+  String get wVoiceNoteDelete => 'பதிவை நீக்கு';
 
   @override
   String wVoiceNoteRecordingUpTo(String duration) {
-    return 'Recording… up to $duration';
+    return 'பதிவுசெய்கிறது… $duration வரை';
   }
 
   @override
-  String get wVoiceNoteSend => 'Send voice note';
+  String get wVoiceNoteSend => 'குரல் குறிப்பை அனுப்பு';
 
   @override
-  String get wDocCameraOpening => 'Opening the camera';
+  String get wDocCameraOpening => 'கேமராவைத் திறக்கிறது';
 
   @override
-  String get wDocCameraHoldStill => 'Hold still';
+  String get wDocCameraHoldStill => 'அசையாமல் வைத்திருங்கள்';
 
   @override
   String get wDocCameraFitPage =>
-      'Fit the whole page in the frame, then take the photo';
+      'முழுப் பக்கத்தையும் சட்டகத்துக்குள் பொருத்தி, பிறகு புகைப்படம் எடுக்கவும்';
 
   @override
   String get wDocCameraNoCamera =>
-      'This device has no camera we can use. Choose a photo from the gallery instead.';
+      'இந்தச் சாதனத்தில் நாங்கள் பயன்படுத்தக்கூடிய கேமரா இல்லை. அதற்குப் பதிலாக கேலரியிலிருந்து ஒரு புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get wDocCameraTakeFailed => 'Couldn\'t take the photo. Try again.';
+  String get wDocCameraTakeFailed =>
+      'புகைப்படம் எடுக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get wDocCameraTip =>
-      'Lay the page flat in good light, with no glare, and hold the phone straight above it.';
+      'பக்கத்தை நல்ல வெளிச்சத்தில், கண்கூச்சம் இல்லாமல் தட்டையாக வைத்து, தொலைபேசியை அதற்கு நேராக மேலே பிடிக்கவும்.';
 
   @override
-  String get wDocCameraTakePhoto => 'Take the photo';
+  String get wDocCameraTakePhoto => 'புகைப்படம் எடு';
 
   @override
   String get wDocCameraNoBrowserCheck =>
-      'The page check isn\'t available in a browser.';
+      'உலாவியில் பக்கச் சரிபார்ப்பு கிடைக்காது.';
 
   @override
-  String get wConnectionStatusDialogConnected => 'Connected';
+  String get wConnectionStatusDialogConnected => 'இணைக்கப்பட்டது';
 
   @override
-  String get wConnectionStatusDialogNotConnected => 'Not connected to server';
+  String get wConnectionStatusDialogNotConnected =>
+      'சர்வருடன் இணைக்கப்படவில்லை';
 
   @override
   String get wConnectionStatusDialogConnectedBody =>
-      'Successfully connected to the server.';
+      'சர்வருடன் வெற்றிகரமாக இணைக்கப்பட்டது.';
 
   @override
   String get wConnectionStatusDialogNotConnectedBody =>
-      'Some features may not work until it is back.';
+      'அது திரும்பும் வரை சில அம்சங்கள் செயல்படாமல் போகலாம்.';
 
   @override
   String get wConnectionStatusDialogRebuild =>
-      'Rebuild required: the server address or key is missing from this build.';
+      'மீண்டும் உருவாக்க வேண்டும்: இந்த பில்டில் சர்வர் முகவரி அல்லது திறவுகோல் இல்லை.';
 
   @override
-  String get wConnectionStatusDialogWhatHappened => 'What happened';
+  String get wConnectionStatusDialogWhatHappened => 'என்ன நடந்தது';
 
   @override
-  String get wConnectionStatusDialogDiagnose => 'Diagnose';
+  String get wConnectionStatusDialogDiagnose => 'கண்டறி';
 
   @override
-  String get wConnectionStatusDialogContinue => 'Continue';
+  String get wConnectionStatusDialogContinue => 'தொடர்';
 
   @override
-  String get wVehicleColourFieldBodyColour => 'Vehicle body colour';
+  String get wVehicleColourFieldBodyColour => 'வாகன உடல் நிறம்';
 
   @override
   String get wVehicleColourFieldMoreThanOne =>
-      'Is the body of the vehicle more than one colour?';
+      'வாகனத்தின் உடல் ஒன்றுக்கு மேற்பட்ட நிறத்தில் உள்ளதா?';
 
   @override
-  String get wVehicleColourFieldTwo => 'Yes, two colours';
+  String get wVehicleColourFieldTwo => 'ஆம், இரண்டு நிறங்கள்';
 
   @override
-  String get wVehicleColourFieldOne => 'No, one colour';
+  String get wVehicleColourFieldOne => 'இல்லை, ஒரு நிறம்';
 
   @override
-  String get wVehicleColourFieldPickMain => 'Pick the main colour';
+  String get wVehicleColourFieldPickMain => 'முதன்மை நிறத்தைத் தேர்ந்தெடு';
 
   @override
-  String get wVehicleColourFieldPickColour => 'Pick the colour';
+  String get wVehicleColourFieldPickColour => 'நிறத்தைத் தேர்ந்தெடு';
 
   @override
-  String get wVehicleColourFieldPickSecond => 'Pick the second colour';
+  String get wVehicleColourFieldPickSecond => 'இரண்டாவது நிறத்தைத் தேர்ந்தெடு';
 
   @override
-  String get wVehicleColourFieldColour => 'Colour';
+  String get wVehicleColourFieldColour => 'நிறம்';
 
   @override
   String wVehicleColourFieldWas(String colour) {
-    return 'Was: $colour. Pick it from the list.';
+    return 'முன்பு: $colour. பட்டியலிலிருந்து தேர்ந்தெடுக்கவும்.';
   }
 
   @override
   String wVehicleColourFieldNotOnList(String colour) {
-    return '\"$colour\" is not on the list. Pick it again.';
+    return '\"$colour\" பட்டியலில் இல்லை. மீண்டும் தேர்ந்தெடுக்கவும்.';
   }
 
   @override
-  String get wVehicleColourFieldPickA => 'Pick a colour';
+  String get wVehicleColourFieldPickA => 'ஒரு நிறத்தைத் தேர்ந்தெடு';
 
   @override
-  String get wDropChangePromptChangeQ => 'Change drop-off?';
+  String get wDropChangePromptChangeQ => 'இறக்கும் இடத்தை மாற்றவா?';
 
   @override
   String get wDropChangePromptWantsTo =>
-      'The passenger wants to change the drop-off to:';
+      'பயணி இறக்கும் இடத்தை இதற்கு மாற்ற விரும்புகிறார்:';
 
   @override
-  String get wDropChangePromptReject => 'Reject';
+  String get wDropChangePromptReject => 'நிராகரி';
 
   @override
-  String get wDropChangePromptAccept => 'Accept';
+  String get wDropChangePromptAccept => 'ஏற்றுக்கொள்';
 
   @override
-  String get wDropChangePromptChange => 'Change drop-off';
+  String get wDropChangePromptChange => 'இறக்கும் இடத்தை மாற்று';
 
   @override
   String wDropChangePromptWas(String place) {
-    return 'was $place';
+    return 'முன்பு $place';
   }
 
   @override
   String get wDropChangePromptSameFareNow =>
-      'The fare stays the same. This applies straight away.';
+      'கட்டணம் மாறாது. இது உடனே நடைமுறைக்கு வரும்.';
 
   @override
   String get wDropChangePromptSameFareWait =>
-      'The fare stays the same. Your driver needs to accept the new drop-off first.';
+      'கட்டணம் மாறாது. உங்கள் ஓட்டுநர் முதலில் புதிய இறக்கும் இடத்தை ஏற்க வேண்டும்.';
 
   @override
-  String get wDropChangePromptNow => 'This applies straight away.';
+  String get wDropChangePromptNow => 'இது உடனே நடைமுறைக்கு வரும்.';
 
   @override
   String get wDropChangePromptWait =>
-      'Your driver needs to accept the new drop-off and fare first.';
+      'உங்கள் ஓட்டுநர் முதலில் புதிய இறக்கும் இடத்தையும் கட்டணத்தையும் ஏற்க வேண்டும்.';
 
   @override
-  String get wDropChangePromptKeep => 'Keep original';
+  String get wDropChangePromptKeep => 'அசலை வைத்திரு';
 
   @override
-  String get wDropChangePromptRequest => 'Request change';
+  String get wDropChangePromptRequest => 'மாற்றத்தைக் கோரு';
 
   @override
-  String get wLiveSelfieCheckFailedTitle => 'The face check couldn\'t start';
+  String get wLiveSelfieCheckFailedTitle =>
+      'முகச் சரிபார்ப்பைத் தொடங்க முடியவில்லை';
 
   @override
   String get wLiveSelfieCheckFailedBody =>
-      'The selfie is taken once you follow the moves on the screen, checked on this phone. Close other apps using the camera, allow camera access for GET.ride, then try again.';
+      'திரையில் உள்ள அசைவுகளைப் பின்பற்றியதும் செல்ஃபி எடுக்கப்பட்டு, இந்தத் தொலைபேசியில் சரிபார்க்கப்படும். கேமராவைப் பயன்படுத்தும் மற்ற ஆப்களை மூடி, GET.ride-க்கு கேமரா அணுகலை அனுமதித்து, மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get wLiveSelfieLookAtCamera =>
-      'Look at the camera, then take the photo';
+      'கேமராவைப் பார்த்து, பிறகு புகைப்படம் எடுக்கவும்';
 
   @override
   String get wLiveSelfieNoCamera =>
-      'This device has no camera we can use. Choose a clear photo of your face.';
+      'இந்தச் சாதனத்தில் நாங்கள் பயன்படுத்தக்கூடிய கேமரா இல்லை. உங்கள் முகத்தின் தெளிவான புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get wLiveSelfieCheckFailedHint => 'The face check couldn\'t start.';
+  String get wLiveSelfieCheckFailedHint =>
+      'முகச் சரிபார்ப்பைத் தொடங்க முடியவில்லை.';
 
   @override
-  String get wLiveSelfieTitle => 'Take a selfie';
+  String get wLiveSelfieTitle => 'செல்ஃபி எடுக்கவும்';
 
   @override
   String wLiveSelfieStepLine(String step) {
-    return '$step · Checked on this phone, to show it is really you.';
+    return '$step · இது உண்மையிலேயே நீங்கள்தான் என்று காட்ட, இந்தத் தொலைபேசியில் சரிபார்க்கப்படுகிறது.';
   }
 
   @override
-  String get wLiveSelfieTakePhoto => 'Take photo';
+  String get wLiveSelfieTakePhoto => 'புகைப்படம் எடு';
 
   @override
   String get wLiveSelfieTip =>
-      'Face the light, hold the phone at eye level and keep your whole face in the frame.';
+      'வெளிச்சத்தை நோக்கி, தொலைபேசியைக் கண் மட்டத்தில் பிடித்து, உங்கள் முழு முகத்தையும் சட்டகத்துக்குள் வைத்திருங்கள்.';
 
   @override
-  String get wLiveSelfieChoosePhoto => 'Choose a photo';
+  String get wLiveSelfieChoosePhoto => 'புகைப்படத்தைத் தேர்ந்தெடு';
 
   @override
   String get wLiveSelfieNoBrowserCheck =>
-      'The live check isn\'t available in a browser. The photo is marked as not checked.';
+      'உலாவியில் நேரடிச் சரிபார்ப்பு கிடைக்காது. புகைப்படம் சரிபார்க்கப்படாததாகக் குறிக்கப்படும்.';
 
   @override
-  String get wLiveSelfiePhoto => 'Photo';
+  String get wLiveSelfiePhoto => 'புகைப்படம்';
 
   @override
   String wLiveSelfieMoveOf(String n, String total) {
-    return 'Move $n of $total';
+    return 'அசைவு $n / $total';
   }
 
   @override
-  String get wRideRatingCardUnavailable => 'Ratings aren\'t available yet.';
+  String get wRideRatingCardUnavailable =>
+      'மதிப்பீடுகள் இன்னும் கிடைக்கவில்லை.';
 
   @override
-  String get wRideRatingCardRateDriver => 'Rate your driver';
+  String get wRideRatingCardRateDriver => 'உங்கள் ஓட்டுநரை மதிப்பிடுங்கள்';
 
   @override
   String wRideRatingCardRateName(String name) {
-    return 'Rate $name';
+    return '$name ஐ மதிப்பிடுங்கள்';
   }
 
   @override
-  String get wRideRatingCardYourRating => 'Your rating ';
+  String get wRideRatingCardYourRating => 'உங்கள் மதிப்பீடு ';
 
   @override
-  String get wRideRatingCardEdit => 'Edit';
+  String get wRideRatingCardEdit => 'திருத்து';
 
   @override
-  String get wRideRatingCardHowWas => 'How was your trip?';
+  String get wRideRatingCardHowWas => 'உங்கள் பயணம் எப்படி இருந்தது?';
 
   @override
-  String get wRideRatingCardOneStar => '1 star';
+  String get wRideRatingCardOneStar => '1 நட்சத்திரம்';
 
   @override
   String wRideRatingCardStars(String count) {
-    return '$count stars';
+    return '$count நட்சத்திரங்கள்';
   }
 
   @override
-  String get wRideRatingCardTapStar => 'Tap a star. It saves straight away.';
+  String get wRideRatingCardTapStar =>
+      'ஒரு நட்சத்திரத்தைத் தட்டவும். அது உடனே சேமிக்கப்படும்.';
 
   @override
-  String get wRideRatingCardSkip => 'Skip';
+  String get wRideRatingCardSkip => 'தவிர்';
 
   @override
   String get wRideRatingCardTagsNote =>
-      'Tags save a moment after you tap them. Your driver sees totals only, never who.';
+      'நீங்கள் தட்டிய சிறிது நேரத்தில் குறிச்சொற்கள் சேமிக்கப்படும். உங்கள் ஓட்டுநர் மொத்தங்களை மட்டுமே பார்ப்பார், யார் என்பதை ஒருபோதும் அல்ல.';
 
   @override
-  String get wRideRatingCardComment => 'Comment (optional)';
+  String get wRideRatingCardComment => 'கருத்து (விருப்பத்தேர்வு)';
 
   @override
-  String get wRideRatingCardCommentHint => 'Anything your driver should know?';
+  String get wRideRatingCardCommentHint =>
+      'உங்கள் ஓட்டுநர் தெரிந்துகொள்ள வேண்டியது ஏதேனும் உள்ளதா?';
 
   @override
-  String get wRideRatingCardSavedAsYouWrite => 'Saved as you write.';
+  String get wRideRatingCardSavedAsYouWrite =>
+      'நீங்கள் எழுதும்போதே சேமிக்கப்படும்.';
 
   @override
-  String get wRideRatingCardSaving => 'Saving…';
+  String get wRideRatingCardSaving => 'சேமிக்கிறது…';
 
   @override
-  String get wRideRatingCardSaved => 'Rating saved';
+  String get wRideRatingCardSaved => 'மதிப்பீடு சேமிக்கப்பட்டது';
 
   @override
-  String get wTripSafetyGetHelp => 'Get help';
+  String get wTripSafetyGetHelp => 'உதவி பெறு';
 
   @override
   String get wTripSafetyDriverTold =>
-      'Your driver has been told. You\'ll hear back here.';
+      'உங்கள் ஓட்டுநருக்குத் தெரிவிக்கப்பட்டது. பதிலை இங்கே பெறுவீர்கள்.';
 
   @override
-  String get wTripSafetyLeftSomething => 'Left something behind?';
+  String get wTripSafetyLeftSomething => 'ஏதாவது விட்டுவிட்டீர்களா?';
 
   @override
   String get wTripSafetyTellDriver =>
-      'Tell your driver what you left in the car.';
+      'காரில் நீங்கள் விட்டுச்சென்றதை உங்கள் ஓட்டுநரிடம் சொல்லவும்.';
 
   @override
-  String get wTripSafetyReport => 'Report';
+  String get wTripSafetyReport => 'புகாரளி';
 
   @override
   String wTripSafetyDriverNote(String note) {
-    return 'Driver: $note';
+    return 'ஓட்டுநர்: $note';
   }
 
   @override
-  String get wTripSafetyWhatLeft => 'What did you leave behind?';
+  String get wTripSafetyWhatLeft => 'நீங்கள் எதை விட்டுச்சென்றீர்கள்?';
 
   @override
-  String get wTripSafetyLostHint => 'e.g. black umbrella, back seat';
+  String get wTripSafetyLostHint => 'எ.கா. கருப்புக் குடை, பின் இருக்கை';
 
   @override
-  String get wTripSafetyOnePassengerLeft => 'A passenger left something behind';
+  String get wTripSafetyOnePassengerLeft =>
+      'ஒரு பயணி ஏதோ ஒன்றை விட்டுச்சென்றார்';
 
   @override
   String wTripSafetyPassengersLeft(String count) {
-    return '$count passengers left something behind';
+    return '$count பயணிகள் ஏதோ ஒன்றை விட்டுச்சென்றனர்';
   }
 
   @override
-  String get wTripSafetyCheckCar => 'Check your car and answer.';
+  String get wTripSafetyCheckCar => 'உங்கள் காரைச் சரிபார்த்து பதிலளிக்கவும்.';
 
   @override
-  String get wTripSafetyNotFound => 'Not found';
+  String get wTripSafetyNotFound => 'கிடைக்கவில்லை';
 
   @override
-  String get wTripSafetyFoundIt => 'Found it';
+  String get wTripSafetyFoundIt => 'கண்டுபிடிக்கப்பட்டது';
 
   @override
-  String get wTripSafetyReturned => 'Returned';
+  String get wTripSafetyReturned => 'திருப்பிக் கொடுக்கப்பட்டது';
 
   @override
   String get wTripSafetyHowGetBack =>
-      'How can the passenger get it back? (optional)';
+      'பயணி அதை எப்படித் திரும்பப் பெறலாம்? (விருப்பத்தேர்வு)';
 
   @override
-  String get wTripSafetyHowReturned => 'How was it returned? (optional)';
+  String get wTripSafetyHowReturned =>
+      'அது எப்படித் திருப்பிக் கொடுக்கப்பட்டது? (விருப்பத்தேர்வு)';
 
   @override
-  String get wAppBuildWidgetsTagline => 'Your ride, your way.';
+  String get wAppBuildWidgetsTagline => 'உங்கள் பயணம், உங்கள் விருப்பப்படி.';
 
   @override
-  String get wAppBuildWidgetsForIphone => 'For iPhone';
+  String get wAppBuildWidgetsForIphone => 'iPhone-க்கு';
 
   @override
-  String get wAppBuildWidgetsForAndroid => 'For Android';
+  String get wAppBuildWidgetsForAndroid => 'Android-க்கு';
 
   @override
   String wAppBuildWidgetsInstall(String version) {
-    return 'Install $version';
+    return '$version ஐ நிறுவு';
   }
 
   @override
   String get wAppBuildWidgetsOlderPhone =>
-      'Older phone, or it won\'t install? Download the 32-bit version';
+      'பழைய தொலைபேசியா, அல்லது நிறுவ முடியவில்லையா? 32-பிட் பதிப்பைப் பதிவிறக்கவும்';
 
   @override
   String get wAppBuildWidgetsNewerPhone =>
-      'Newer phone? Download the 64-bit version';
+      'புதிய தொலைபேசியா? 64-பிட் பதிப்பைப் பதிவிறக்கவும்';
 
   @override
   String wAppBuildWidgetsDownload(String file) {
-    return 'Download $file';
+    return '$file ஐப் பதிவிறக்கு';
   }
 
   @override
-  String get wPermitBoardViewCouldNotLoad => 'Could not load permits';
+  String get wPermitBoardViewCouldNotLoad => 'அனுமதிகளை ஏற்ற முடியவில்லை';
 
   @override
-  String get wPermitBoardViewPending => 'Pending';
+  String get wPermitBoardViewPending => 'நிலுவையில்';
 
   @override
-  String get wPermitBoardViewTemporary => 'Temporary';
+  String get wPermitBoardViewTemporary => 'தற்காலிகம்';
 
   @override
-  String get wPermitBoardViewApproved => 'Approved';
+  String get wPermitBoardViewApproved => 'அங்கீகரிக்கப்பட்டது';
 
   @override
-  String get wPermitBoardViewSearchHint => 'Search plate, driver or permit';
+  String get wPermitBoardViewSearchHint =>
+      'பதிவு எண், ஓட்டுநர் அல்லது அனுமதியைத் தேடு';
 
   @override
-  String get wPermitBoardViewNothingMatches => 'Nothing matches.';
+  String get wPermitBoardViewNothingMatches => 'எதுவும் பொருந்தவில்லை.';
 
   @override
-  String get wPermitBoardViewNoRequests => 'No permit requests';
+  String get wPermitBoardViewNoRequests => 'அனுமதிக் கோரிக்கைகள் இல்லை';
 
   @override
   String get wPermitBoardViewNoRequestsBody =>
-      'Drivers ask for a missing vehicle permit from My permit. Vehicles whose temporary exemption ended without a permit appear here too.';
+      'ஓட்டுநர்கள் இல்லாத வாகன அனுமதியை எனது அனுமதி பக்கத்திலிருந்து கேட்கின்றனர். அனுமதி இல்லாமல் தற்காலிக விலக்கு முடிந்த வாகனங்களும் இங்கே தோன்றும்.';
 
   @override
-  String get wPermitBoardViewNoTemporary => 'No temporary exemptions';
+  String get wPermitBoardViewNoTemporary => 'தற்காலிக விலக்குகள் இல்லை';
 
   @override
   String get wPermitBoardViewNoTemporaryBody =>
-      'Vehicles allowed online without their permit for a while appear here.';
+      'சிறிது காலம் அனுமதி இல்லாமல் ஆன்லைனில் இருக்க அனுமதிக்கப்பட்ட வாகனங்கள் இங்கே தோன்றும்.';
 
   @override
-  String get wPermitBoardViewNoApproved => 'No approved permits';
+  String get wPermitBoardViewNoApproved => 'அங்கீகரிக்கப்பட்ட அனுமதிகள் இல்லை';
 
   @override
   String get wPermitBoardViewNoApprovedBody =>
-      'Vehicle permits on file appear here.';
+      'பதிவில் உள்ள வாகன அனுமதிகள் இங்கே தோன்றும்.';
 
   @override
-  String get wPermitBoardViewTheVehicle => 'the vehicle';
+  String get wPermitBoardViewTheVehicle => 'அந்த வாகனம்';
 
   @override
   String wPermitBoardViewSaved(String permit) {
-    return '$permit saved. The driver has been told.';
+    return '$permit சேமிக்கப்பட்டது. ஓட்டுநருக்குத் தெரிவிக்கப்பட்டது.';
   }
 
   @override
-  String get wPermitBoardViewPermit => 'Permit';
+  String get wPermitBoardViewPermit => 'அனுமதி';
 
   @override
   String wPermitBoardViewExemptGiven(String vehicle) {
-    return 'Temporary exemption given to $vehicle. The driver has been told.';
+    return '$vehicle-க்குத் தற்காலிக விலக்கு வழங்கப்பட்டது. ஓட்டுநருக்குத் தெரிவிக்கப்பட்டது.';
   }
 
   @override
   String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
-    return 'Temporary exemption given to $vehicle until $date. The driver has been told.';
+    return '$vehicle-க்கு $date வரை தற்காலிக விலக்கு வழங்கப்பட்டது. ஓட்டுநருக்குத் தெரிவிக்கப்பட்டது.';
   }
 
   @override
-  String get wPermitBoardViewEndQ => 'End the exemption?';
+  String get wPermitBoardViewEndQ => 'விலக்கை முடிக்கவா?';
 
   @override
   String wPermitBoardViewEndBody(String vehicle) {
-    return '$vehicle will need its permit to go online again. The driver will be told.';
+    return '$vehicle மீண்டும் ஆன்லைனில் செல்ல அதன் அனுமதி தேவைப்படும். ஓட்டுநருக்குத் தெரிவிக்கப்படும்.';
   }
 
   @override
-  String get wPermitBoardViewTheVehicleCap => 'The vehicle';
+  String get wPermitBoardViewTheVehicleCap => 'அந்த வாகனம்';
 
   @override
-  String get wPermitBoardViewEndExemption => 'End exemption';
+  String get wPermitBoardViewEndExemption => 'விலக்கை முடி';
 
   @override
   String get wPermitBoardViewEnded =>
-      'Exemption ended. The driver has been told.';
+      'விலக்கு முடிந்தது. ஓட்டுநருக்குத் தெரிவிக்கப்பட்டது.';
 
   @override
-  String get wPermitBoardViewPermitLower => 'permit';
+  String get wPermitBoardViewPermitLower => 'அனுமதி';
 
   @override
   String wPermitBoardViewRevokeQ(String permit) {
-    return 'Revoke the $permit?';
+    return '$permit ஐத் திரும்பப் பெறவா?';
   }
 
   @override
   String wPermitBoardViewRevokeBody(String vehicle) {
-    return 'It is removed from $vehicle. Where the permit is required, the driver can\'t go online until a new one is uploaded or an exemption is given. The driver will be told.';
+    return 'இது $vehicle-இலிருந்து நீக்கப்படும். அனுமதி தேவைப்படும் இடங்களில், புதியது பதிவேற்றப்படும் வரை அல்லது விலக்கு வழங்கப்படும் வரை ஓட்டுநர் ஆன்லைனில் செல்ல முடியாது. ஓட்டுநருக்குத் தெரிவிக்கப்படும்.';
   }
 
   @override
-  String get wPermitBoardViewRevoke => 'Revoke';
+  String get wPermitBoardViewRevoke => 'திரும்பப் பெறு';
 
   @override
   String wPermitBoardViewRevokedExempt(String date) {
-    return 'Permit revoked. Temporary exemption until $date. The driver has been told.';
+    return 'அனுமதி திரும்பப் பெறப்பட்டது. $date வரை தற்காலிக விலக்கு. ஓட்டுநருக்குத் தெரிவிக்கப்பட்டது.';
   }
 
   @override
   String get wPermitBoardViewRevoked =>
-      'Permit revoked. The driver has been told.';
+      'அனுமதி திரும்பப் பெறப்பட்டது. ஓட்டுநருக்குத் தெரிவிக்கப்பட்டது.';
 
   @override
   String get wPermitBoardViewErrSettled =>
-      'This request has already been settled.';
+      'இந்தக் கோரிக்கை ஏற்கனவே தீர்க்கப்பட்டது.';
 
   @override
-  String get wPermitBoardViewErrNotExempt =>
-      'This vehicle is no longer on an exemption.';
+  String get wPermitBoardViewErrNotExempt => 'இந்த வாகனம் இனி விலக்கில் இல்லை.';
 
   @override
-  String get wPermitBoardViewErrNotFound => 'That permit is no longer on file.';
+  String get wPermitBoardViewErrNotFound => 'அந்த அனுமதி இனி பதிவில் இல்லை.';
 
   @override
-  String get wPermitBoardViewErrBadDays => 'Choose between 1 and 365 days.';
+  String get wPermitBoardViewErrBadDays =>
+      '1 முதல் 365 நாட்களுக்குள் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get wPermitBoardViewErrScope => 'This vehicle isn\'t in your scope.';
+  String get wPermitBoardViewErrScope => 'இந்த வாகனம் உங்கள் வரம்பில் இல்லை.';
 
   @override
   String get wPermitBoardViewErrNotAllowed =>
-      'You can\'t do this for this vehicle.';
+      'இந்த வாகனத்துக்கு இதைச் செய்ய முடியாது.';
 
   @override
-  String get wPermitBoardViewErrOther => 'Couldn\'t do that. Try again.';
+  String get wPermitBoardViewErrOther =>
+      'அதைச் செய்ய முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
-  String get wPermitBoardViewAsked => 'asked';
+  String get wPermitBoardViewAsked => 'கேட்கப்பட்டது';
 
   @override
   String wPermitBoardViewAskedBy(String name) {
-    return 'asked by $name';
+    return '$name கேட்டார்';
   }
 
   @override
   String wPermitBoardViewAskedOn(String date) {
-    return 'asked on $date';
+    return '$date அன்று கேட்கப்பட்டது';
   }
 
   @override
   String wPermitBoardViewAskedByOn(String name, String date) {
-    return 'asked by $name on $date';
+    return '$date அன்று $name கேட்டார்';
   }
 
   @override
   String wPermitBoardViewExemptionEnded(String name, String date) {
-    return '$name · exemption ended $date';
+    return '$name · விலக்கு $date அன்று முடிந்தது';
   }
 
   @override
-  String get wPermitBoardViewDriver => 'Driver';
+  String get wPermitBoardViewDriver => 'ஓட்டுநர்';
 
   @override
   String wPermitBoardViewExemptUntil(String name, String date) {
-    return '$name · exempt until $date';
+    return '$name · $date வரை விலக்கு';
   }
 
   @override
   String wPermitBoardViewBy(String name) {
-    return 'by $name';
+    return '$name மூலம்';
   }
 
   @override
   String wPermitBoardViewNo(String number) {
-    return 'No. $number';
+    return 'எண் $number';
   }
 
   @override
   String wPermitBoardViewExpired(String date) {
-    return 'expired $date';
+    return '$date அன்று காலாவதியானது';
   }
 
   @override
   String wPermitBoardViewValidUntil(String date) {
-    return 'valid until $date';
+    return '$date வரை செல்லுபடியாகும்';
   }
 
   @override
-  String get wPermitBoardViewTemporaryExemption => 'Temporary exemption';
+  String get wPermitBoardViewTemporaryExemption => 'தற்காலிக விலக்கு';
 
   @override
-  String get wPermitBoardViewVehiclePermit => 'Vehicle permit';
+  String get wPermitBoardViewVehiclePermit => 'வாகன அனுமதி';
 
   @override
-  String get wPermitBoardViewUpload => 'Upload permit (image or PDF)';
+  String get wPermitBoardViewUpload => 'அனுமதியைப் பதிவேற்று (படம் அல்லது PDF)';
 
   @override
-  String get wPermitBoardViewChangeDays => 'Change exemption days';
+  String get wPermitBoardViewChangeDays => 'விலக்கு நாட்களை மாற்று';
 
   @override
-  String get wPermitBoardViewGiveTemporary => 'Give temporary exemption';
+  String get wPermitBoardViewGiveTemporary => 'தற்காலிக விலக்கு வழங்கு';
 
   @override
   String get wPermitBoardViewCantExempt =>
-      'You can\'t give exemptions for this vehicle.';
+      'இந்த வாகனத்துக்கு விலக்குகள் வழங்க முடியாது.';
 
   @override
-  String get wPermitBoardViewViewPermit => 'View permit';
+  String get wPermitBoardViewViewPermit => 'அனுமதியைப் பார்';
 
   @override
-  String get wPermitBoardViewRevokeAndExempt => 'Revoke and give exemption';
+  String get wPermitBoardViewRevokeAndExempt =>
+      'திரும்பப் பெற்று விலக்கு வழங்கு';
 
   @override
   String get wPermitBoardViewCantRevoke =>
-      'You can\'t revoke this vehicle\'s permits.';
+      'இந்த வாகனத்தின் அனுமதிகளைத் திரும்பப் பெற முடியாது.';
 
   @override
   String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
-    return 'The $permit is removed and $vehicle can go online without it for:';
+    return '$permit நீக்கப்பட்டு, $vehicle அது இல்லாமல் ஆன்லைனில் இருக்கலாம்:';
   }
 
   @override
   String wPermitBoardViewExemptDaysBody(String vehicle) {
-    return '$vehicle can go online without its permit for:';
+    return '$vehicle அதன் அனுமதி இல்லாமல் ஆன்லைனில் இருக்கலாம்:';
   }
 
   @override
-  String get wPermitBoardViewCountryDays => 'The country\'s days';
+  String get wPermitBoardViewCountryDays => 'நாட்டின் நாட்கள்';
 
   @override
   String wPermitBoardViewCountryDay(String count) {
-    return 'The country\'s $count day';
+    return 'நாட்டின் $count நாள்';
   }
 
   @override
   String wPermitBoardViewCountryDaysN(String count) {
-    return 'The country\'s $count days';
+    return 'நாட்டின் $count நாட்கள்';
   }
 
   @override
-  String get wPermitBoardViewCustom => 'Custom';
+  String get wPermitBoardViewCustom => 'தனிப்பயன்';
 
   @override
-  String get wPermitBoardViewDays => 'Days';
+  String get wPermitBoardViewDays => 'நாட்கள்';
 
   @override
-  String get wPermitBoardViewOneTo365 => '1 to 365';
+  String get wPermitBoardViewOneTo365 => '1 முதல் 365';
 
   @override
-  String get wPermitBoardViewBetween => 'Between 1 and 365';
+  String get wPermitBoardViewBetween => '1 முதல் 365 வரை';
 
   @override
-  String get wPermitBoardViewRevokeAndExemptShort => 'Revoke and exempt';
+  String get wPermitBoardViewRevokeAndExemptShort =>
+      'திரும்பப் பெற்று விலக்களி';
 
   @override
-  String get wPermitBoardViewGiveExemption => 'Give exemption';
+  String get wPermitBoardViewGiveExemption => 'விலக்கு வழங்கு';
 
   @override
   String get authPasskeyFailureDomainNotAssociated =>
-      'This app is not set up for passkeys on this system yet. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.';
+      'இந்த அமைப்பில் இந்த ஆப் இன்னும் பாஸ்கீக்கு அமைக்கப்படவில்லை. இது நீங்கள் செய்த எதுவும் அல்ல, தளத்தின் அமைப்பு. GET.ride ஆதரவிடம் தெரிவித்து, இப்போதைக்கு உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String get authPasskeyFailureSiteMismatch =>
-      'Your browser refused the passkey: this site\'s passkey setting doesn\'t match its address. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.';
+      'உங்கள் உலாவி பாஸ்கீயை மறுத்தது: இந்தத் தளத்தின் பாஸ்கீ அமைப்பு அதன் முகவரியுடன் பொருந்தவில்லை. இது நீங்கள் செய்த எதுவும் அல்ல, தளத்தின் அமைப்பு. GET.ride ஆதரவிடம் தெரிவித்து, இப்போதைக்கு உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String get authPasskeyFailureAlreadySaved =>
-      'A passkey for this account is already saved on this device.';
+      'இந்தக் கணக்குக்கான பாஸ்கீ ஏற்கனவே இந்தச் சாதனத்தில் சேமிக்கப்பட்டுள்ளது.';
 
   @override
   String get authPasskeyFailureBrowserCantSave =>
-      'This browser can\'t save a passkey. Try another browser, or sign in with your PIN.';
+      'இந்த உலாவியால் பாஸ்கீயைச் சேமிக்க முடியாது. வேறு உலாவியை முயற்சிக்கவும், அல்லது உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String get authPasskeyFailureBrowserCantUse =>
-      'This browser can\'t use a passkey. Try another browser, or sign in with your PIN.';
+      'இந்த உலாவியால் பாஸ்கீயைப் பயன்படுத்த முடியாது. வேறு உலாவியை முயற்சிக்கவும், அல்லது உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String get authPasskeyFailureNoScreenLockSave =>
-      'This device can\'t save a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.';
+      'திரைப் பூட்டு இல்லாமல் இந்தச் சாதனத்தால் பாஸ்கீயைச் சேமிக்க முடியாது. திரைப் பூட்டு அல்லது கைரேகையை இயக்கி, மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get authPasskeyFailureNoScreenLockUse =>
-      'This device can\'t use a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.';
+      'திரைப் பூட்டு இல்லாமல் இந்தச் சாதனத்தால் பாஸ்கீயைப் பயன்படுத்த முடியாது. திரைப் பூட்டு அல்லது கைரேகையை இயக்கி, மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String authPasskeyFailureBrowserRefusedCreating(String name) {
-    return 'Your browser refused the passkey ($name). Try again, or sign in with your PIN.';
+    return 'உங்கள் உலாவி பாஸ்கீயை மறுத்தது ($name). மீண்டும் முயற்சி செய்யவும், அல்லது உங்கள் PIN மூலம் உள்நுழையவும்.';
   }
 
   @override
   String authPasskeyFailureBrowserRefusedSignIn(String name) {
-    return 'Your browser refused the passkey ($name). Sign in with your PIN instead.';
+    return 'உங்கள் உலாவி பாஸ்கீயை மறுத்தது ($name). அதற்குப் பதிலாக உங்கள் PIN மூலம் உள்நுழையவும்.';
   }
 
   @override
   String get authPasskeyNotSwitchedOn =>
-      'Passkeys are not switched on for this system yet.';
+      'இந்த அமைப்புக்கு பாஸ்கீகள் இன்னும் இயக்கப்படவில்லை.';
 
   @override
   String get authPasskeyNativeNoneSaved =>
-      'There is no passkey saved on this device for this account. Sign in with your PIN, then save one from Settings. After that this button will work here.';
+      'இந்தக் கணக்குக்கு இந்தச் சாதனத்தில் பாஸ்கீ எதுவும் சேமிக்கப்படவில்லை. உங்கள் PIN மூலம் உள்நுழைந்து, அமைப்புகளிலிருந்து ஒன்றைச் சேமிக்கவும். அதன் பிறகு இந்தப் பொத்தான் இங்கே செயல்படும்.';
 
   @override
   String get authPasskeyNativeNoGoogleAccount =>
-      'Android saves passkeys to your Google account, and there is none signed in on this device. Add one in Settings, or sign in with your PIN.';
+      'Android பாஸ்கீகளை உங்கள் Google கணக்கில் சேமிக்கிறது, ஆனால் இந்தச் சாதனத்தில் எந்தக் கணக்கும் உள்நுழையவில்லை. அமைப்புகளில் ஒன்றைச் சேர்க்கவும், அல்லது உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String get authPasskeyNativeSyncUnavailable =>
-      'Android cannot reach the account it saves passkeys to. Check that Google Password Manager is switched on for this device, or sign in with your PIN.';
+      'பாஸ்கீகளைச் சேமிக்கும் கணக்கை Android-ஆல் அணுக முடியவில்லை. இந்தச் சாதனத்தில் Google Password Manager இயக்கத்தில் உள்ளதா எனச் சரிபார்க்கவும், அல்லது உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String get authPasskeyNativeUnsupported =>
-      'This device cannot use passkeys. Sign in with your PIN.';
+      'இந்தச் சாதனத்தால் பாஸ்கீகளைப் பயன்படுத்த முடியாது. உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String get authPasskeyNativeTimedOut =>
-      'The passkey prompt timed out. Try again, or sign in with your PIN.';
+      'பாஸ்கீ கோரிக்கையின் நேரம் முடிந்தது. மீண்டும் முயற்சி செய்யவும், அல்லது உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String get authPasskeyNativeAlreadyHasOne =>
-      'This device already has a passkey for this account. Use it to sign in, or save one somewhere else, such as another phone or a security key.';
+      'இந்தச் சாதனத்தில் ஏற்கனவே இந்தக் கணக்குக்கு ஒரு பாஸ்கீ உள்ளது. உள்நுழைய அதைப் பயன்படுத்தவும், அல்லது வேறொரு தொலைபேசி அல்லது பாதுகாப்புத் திறவுகோல் போன்ற வேறு இடத்தில் ஒன்றைச் சேமிக்கவும்.';
 
   @override
   String get authPasskeyNativeDetailChallenge =>
-      'the sign-in challenge was not in the expected format';
+      'உள்நுழைவுச் சவால் எதிர்பார்த்த வடிவத்தில் இல்லை';
 
   @override
   String get authPasskeyNativeDetailCredentialId =>
-      'a saved passkey was named in a format this app could not read';
+      'சேமித்த பாஸ்கீயின் பெயர் இந்த ஆப்பால் படிக்க முடியாத வடிவத்தில் இருந்தது';
 
   @override
   String get authPasskeyNativeDetailUserId =>
-      'the account identifier was not in the expected format';
+      'கணக்கு அடையாளங்காட்டி எதிர்பார்த்த வடிவத்தில் இல்லை';
 
   @override
   String get authPasskeyNativeDetailOptions =>
-      'the sign-in options could not be read';
+      'உள்நுழைவு விருப்பங்களைப் படிக்க முடியவில்லை';
 
   @override
   String get authPasskeyNativeCouldNotUse =>
-      'The passkey could not be used on this device. Sign in with your PIN instead.';
+      'இந்தச் சாதனத்தில் பாஸ்கீயைப் பயன்படுத்த முடியவில்லை. அதற்குப் பதிலாக உங்கள் PIN மூலம் உள்நுழையவும்.';
 
   @override
   String authPasskeyNativeUnreadable(String detail) {
-    return 'The security check could not be set up, because this system sent something this app could not read ($detail). It is a fault on the site rather than anything you have done: please tell GET.ride support, and sign in with your PIN for now.';
+    return 'பாதுகாப்புச் சரிபார்ப்பை அமைக்க முடியவில்லை, ஏனெனில் இந்த அமைப்பு இந்த ஆப்பால் படிக்க முடியாத ஒன்றை அனுப்பியது ($detail). இது நீங்கள் செய்த எதுவும் அல்ல, தளத்தின் கோளாறு: GET.ride ஆதரவிடம் தெரிவித்து, இப்போதைக்கு உங்கள் PIN மூலம் உள்நுழையவும்.';
   }
 
   @override
-  String get setMapSettingsCardTitle => 'Map';
+  String get setMapSettingsCardTitle => 'வரைபடம்';
 
   @override
-  String get setMapSettingsCardShowCars => 'Show cars near me on the map';
+  String get setMapSettingsCardShowCars =>
+      'எனக்கு அருகிலுள்ள கார்களை வரைபடத்தில் காட்டு';
 
   @override
   String get setMapSettingsCardShowCarsHint =>
-      'Your region shows free cars around you. Turn off to hide them.';
+      'உங்கள் பகுதி உங்களைச் சுற்றியுள்ள காலியான கார்களைக் காட்டும். மறைக்க அணைக்கவும்.';
 
   @override
   String get setMapSettingsCardRememberOverlays =>
-      'Map overlays remember my last choice';
+      'வரைபட அடுக்குகள் எனது கடைசித் தேர்வை நினைவில் வைக்கும்';
 
   @override
   String get setMapSettingsCardRememberOverlaysHint =>
-      'Busy areas, My people and Team stay on as you left them.';
+      'பரபரப்பான பகுதிகள், எனது நபர்கள் மற்றும் குழு நீங்கள் விட்டபடியே இருக்கும்.';
 
   @override
-  String get setRulesTermsCardTitle => 'Rules & terms';
+  String get setRulesTermsCardTitle => 'விதிகள் & விதிமுறைகள்';
 
   @override
-  String get setRulesTermsCardTerms => 'Terms and conditions';
+  String get setRulesTermsCardTerms => 'விதிமுறைகள் மற்றும் நிபந்தனைகள்';
 
   @override
-  String get setRulesTermsCardPrivacy => 'Privacy Policy';
+  String get setRulesTermsCardPrivacy => 'தனியுரிமைக் கொள்கை';
 
   @override
-  String get setRulesTermsCardLicenses => 'Licenses';
+  String get setRulesTermsCardLicenses => 'உரிமங்கள்';
 
   @override
-  String get setNewsOffersCardTurnedOn => 'News and offers turned on.';
+  String get setNewsOffersCardTurnedOn =>
+      'செய்திகளும் சலுகைகளும் இயக்கப்பட்டன.';
 
   @override
-  String get setNewsOffersCardTurnedOff => 'News and offers turned off.';
+  String get setNewsOffersCardTurnedOff =>
+      'செய்திகளும் சலுகைகளும் அணைக்கப்பட்டன.';
 
   @override
-  String get setNewsOffersCardNotifications => 'Notifications';
+  String get setNewsOffersCardNotifications => 'அறிவிப்புகள்';
 
   @override
-  String get setNewsOffersCardTitle => 'News and offers';
+  String get setNewsOffersCardTitle => 'செய்திகளும் சலுகைகளும்';
 
   @override
   String get setNewsOffersCardText =>
-      'Announcements and promotions from GET.ride, by notification and by SMS. Off unless you turn it on. Reply STOP to a promotion SMS to turn it off. Trip, safety, payment and account messages always come.';
+      'அறிவிப்பு மற்றும் SMS மூலம் GET.ride-இன் அறிவிப்புகளும் விளம்பரங்களும். நீங்கள் இயக்காத வரை அணைந்திருக்கும். அணைக்க விளம்பர SMS-க்கு STOP என்று பதிலளிக்கவும். பயணம், பாதுகாப்பு, கட்டணம் மற்றும் கணக்குச் செய்திகள் எப்போதும் வரும்.';
 
   @override
-  String get setNavigationAppCardTitle => 'Navigation app';
+  String get setNavigationAppCardTitle => 'வழிசெலுத்தல் ஆப்';
 
   @override
-  String get setNavigationAppCardSubtitle => 'Opened by Navigate on a trip.';
+  String get setNavigationAppCardSubtitle =>
+      'பயணத்தில் வழிசெலுத்து மூலம் திறக்கப்படும்.';
 
   @override
-  String get setNavigationAppCardWazeNotInstalled => 'Not installed';
+  String get setNavigationAppCardWazeNotInstalled => 'நிறுவப்படவில்லை';
 
   @override
   String get setNavigationAppCardWazeHint =>
-      'Opens Waze if installed, otherwise the Waze website.';
+      'நிறுவப்பட்டிருந்தால் Waze-ஐத் திறக்கும், இல்லையெனில் Waze இணையதளத்தை.';
 
   @override
   String get setShowLocationScreenWhen =>
-      'from when a driver accepts until pickup, while GET.ride is open';
+      'ஓட்டுநர் ஏற்றதிலிருந்து ஏற்றப்படும் வரை, GET.ride திறந்திருக்கும்போது';
 
   @override
   String setShowLocationScreenExplanation(String when) {
-    return 'Your driver can see where you are waiting $when. It helps them find you and pick you up sooner.';
+    return '$when நீங்கள் காத்திருக்கும் இடத்தை உங்கள் ஓட்டுநர் பார்க்க முடியும். இது அவர் உங்களைக் கண்டுபிடித்து விரைவில் ஏற்ற உதவும்.';
   }
 
   @override
-  String get setShowLocationScreenWhoTitle => 'Who sees it';
+  String get setShowLocationScreenWhoTitle => 'யார் பார்ப்பார்கள்';
 
   @override
   String get setShowLocationScreenWhoBody =>
-      'Only the driver who accepted your ride, on their map on the way to you. Other drivers and passengers never see it.';
+      'உங்கள் பயணத்தை ஏற்ற ஓட்டுநர் மட்டுமே, உங்களிடம் வரும் வழியில் தமது வரைபடத்தில் பார்ப்பார். மற்ற ஓட்டுநர்களும் பயணிகளும் ஒருபோதும் பார்க்க மாட்டார்கள்.';
 
   @override
-  String get setShowLocationScreenWhenTitle => 'When it starts and stops';
+  String get setShowLocationScreenWhenTitle => 'எப்போது தொடங்கி நிற்கும்';
 
   @override
   String get setShowLocationScreenWhenBody =>
-      'It starts when a driver accepts and stops at pickup. It is sent only while GET.ride is open; a position more than a minute old is not shown.';
+      'ஓட்டுநர் ஏற்கும்போது தொடங்கி, ஏற்றப்படும்போது நிற்கும். GET.ride திறந்திருக்கும்போது மட்டுமே அனுப்பப்படும்; ஒரு நிமிடத்துக்கும் பழைய இருப்பிடம் காட்டப்படாது.';
 
   @override
-  String get setShowLocationScreenTripTitle => 'During the trip';
+  String get setShowLocationScreenTripTitle => 'பயணத்தின்போது';
 
   @override
   String get setShowLocationScreenTripBody =>
-      'Your location is still used for safety checks (noticing if you and the car are apart), but the driver does not see it.';
+      'உங்கள் இருப்பிடம் இன்னும் பாதுகாப்புச் சோதனைகளுக்குப் பயன்படுத்தப்படும் (நீங்களும் காரும் பிரிந்திருப்பதைக் கவனிக்க), ஆனால் ஓட்டுநர் அதைப் பார்க்க மாட்டார்.';
 
   @override
-  String get setShowLocationScreenKeptTitle => 'What is kept';
+  String get setShowLocationScreenKeptTitle => 'என்ன வைக்கப்படும்';
 
   @override
   String get setShowLocationScreenKeptBody =>
-      'The last position sent stays with the ride, as its pickup and drop-off do. Turning this off before pickup removes it from the ride straight away.';
+      'கடைசியாக அனுப்பிய இருப்பிடம், அதன் ஏற்றும் மற்றும் இறக்கும் இடங்களைப் போலவே பயணத்துடன் இருக்கும். ஏற்றப்படும் முன் இதை அணைத்தால் அது உடனே பயணத்திலிருந்து நீக்கப்படும்.';
 
   @override
-  String get setShowLocationScreenHowItsShared => 'How it\'s shared';
+  String get setShowLocationScreenHowItsShared => 'இது எப்படிப் பகிரப்படுகிறது';
 
   @override
-  String get setShowLocationScreenGotIt => 'Got it';
+  String get setShowLocationScreenGotIt => 'புரிந்தது';
 
   @override
-  String get setShowLocationScreenTileTitle => 'Show location to your driver';
+  String get setShowLocationScreenTileTitle =>
+      'உங்கள் ஓட்டுநருக்கு இருப்பிடத்தைக் காட்டு';
 
   @override
-  String get setShowLocationScreenOn => 'On';
+  String get setShowLocationScreenOn => 'இயக்கம்';
 
   @override
-  String get setShowLocationScreenOff => 'Off';
+  String get setShowLocationScreenOff => 'அணைப்பு';
 
   @override
-  String get setShowLocationScreenTitle => 'Show location';
+  String get setShowLocationScreenTitle => 'இருப்பிடத்தைக் காட்டு';
 
   @override
   String setShowLocationScreenShared(String when) {
-    return 'Shared $when.';
+    return '$when பகிரப்படும்.';
   }
 
   @override
   String get setShowLocationScreenOffNote =>
-      'Your driver goes to the pickup point only. During the trip your location is still used for safety checks, not shown to the driver.';
+      'உங்கள் ஓட்டுநர் ஏற்றும் இடத்துக்கு மட்டுமே செல்வார். பயணத்தின்போது உங்கள் இருப்பிடம் இன்னும் பாதுகாப்புச் சோதனைகளுக்குப் பயன்படுத்தப்படும், ஓட்டுநருக்குக் காட்டப்படாது.';
 
   @override
-  String get setBlockedDriversScreenTitle => 'Blocked drivers';
+  String get setBlockedDriversScreenTitle => 'தடுக்கப்பட்ட ஓட்டுநர்கள்';
 
   @override
   String get setBlockedDriversScreenTileSubtitle =>
-      'They don\'t see your requests';
+      'அவர்கள் உங்கள் கோரிக்கைகளைப் பார்க்க மாட்டார்கள்';
 
   @override
   String setBlockedDriversScreenUnblocked(String name) {
-    return '$name is unblocked.';
+    return '$name தடை நீக்கப்பட்டார்.';
   }
 
   @override
   String setBlockedDriversScreenIntro(String count) {
-    return 'A driver you block won\'t see your requests and can\'t send you offers. They aren\'t told. You can block up to $count drivers, from a trip\'s receipt.';
+    return 'நீங்கள் தடுக்கும் ஓட்டுநர் உங்கள் கோரிக்கைகளைப் பார்க்கவோ உங்களுக்குச் சலுகைகள் அனுப்பவோ முடியாது. அவருக்குத் தெரிவிக்கப்படாது. பயண ரசீதிலிருந்து $count ஓட்டுநர்கள் வரை தடுக்கலாம்.';
   }
 
   @override
-  String get setBlockedDriversScreenEmptyTitle => 'No blocked drivers';
+  String get setBlockedDriversScreenEmptyTitle =>
+      'தடுக்கப்பட்ட ஓட்டுநர்கள் இல்லை';
 
   @override
   String get setBlockedDriversScreenEmptyMessage =>
-      'Block a driver from the receipt of a trip with them.';
+      'ஓட்டுநருடனான பயணத்தின் ரசீதிலிருந்து அவரைத் தடுக்கவும்.';
 
   @override
-  String get setBlockedDriversScreenSearch => 'Search blocked drivers';
+  String get setBlockedDriversScreenSearch => 'தடுக்கப்பட்ட ஓட்டுநர்களைத் தேடு';
 
   @override
-  String get setBlockedDriversScreenUnblock => 'Unblock';
+  String get setBlockedDriversScreenUnblock => 'தடையை நீக்கு';
 
   @override
   String setBlockedDriversScreenBlockedOn(String date) {
-    return 'blocked $date';
+    return '$date தடுக்கப்பட்டது';
   }
 
   @override
-  String get setLocationCheckinsCardDisclosureTitle => 'Location all the time';
+  String get setLocationCheckinsCardDisclosureTitle => 'எப்போதும் இருப்பிடம்';
 
   @override
-  String get setLocationCheckinsCardNotNow => 'Not now';
+  String get setLocationCheckinsCardNotNow => 'இப்போது வேண்டாம்';
 
   @override
-  String get setLocationCheckinsCardContinue => 'Continue';
+  String get setLocationCheckinsCardContinue => 'தொடர்';
 
   @override
   String get setLocationCheckinsCardTurnedOn =>
-      'Your last location will be shared with GET.ride safety.';
+      'உங்கள் கடைசி இருப்பிடம் GET.ride பாதுகாப்புடன் பகிரப்படும்.';
 
   @override
   String get setLocationCheckinsCardTurnedOff =>
-      'Stopped. Nothing is shared when the app is closed.';
+      'நிறுத்தப்பட்டது. ஆப் மூடியிருக்கும்போது எதுவும் பகிரப்படாது.';
 
   @override
   String get setLocationCheckinsCardTitle =>
-      'Share my last location with GET.ride safety when the app is closed';
+      'ஆப் மூடியிருக்கும்போது எனது கடைசி இருப்பிடத்தை GET.ride பாதுகாப்புடன் பகிர்';
 
   @override
   String get setLocationCheckinsCardSubtitle =>
-      'Off unless you turn it on. Your approximate location about every 15 minutes, so our safety team can see where you last were if you need help. Turn it off any time.';
+      'நீங்கள் இயக்காத வரை அணைந்திருக்கும். உங்களுக்கு உதவி தேவைப்பட்டால் நீங்கள் கடைசியாக எங்கே இருந்தீர்கள் என்பதை எங்கள் பாதுகாப்புக் குழு பார்க்க, சுமார் 15 நிமிடங்களுக்கு ஒருமுறை உங்கள் தோராயமான இருப்பிடம். எப்போது வேண்டுமானாலும் அணைக்கலாம்.';
 
   @override
-  String get setPermissionsCardTitle => 'Permissions';
+  String get setPermissionsCardTitle => 'அனுமதிகள்';
 
   @override
   String get setPermissionsCardIntro =>
-      'What GET.ride needs to work fully. Tap one to change it.';
+      'GET.ride முழுமையாகச் செயல்படத் தேவையானவை. மாற்ற ஒன்றைத் தட்டவும்.';
 
   @override
-  String get setPermissionsCardWhy => 'What each one is for, in full';
+  String get setPermissionsCardWhy => 'ஒவ்வொன்றும் எதற்காக, முழுமையாக';
 
   @override
-  String get setPermissionsCardReadFailed => 'Couldn\'t read the permissions';
+  String get setPermissionsCardReadFailed => 'அனுமதிகளைப் படிக்க முடியவில்லை';
 
   @override
-  String get setPermissionsCardTryAgain => 'Try again';
+  String get setPermissionsCardTryAgain => 'மீண்டும் முயற்சி செய்';
 
   @override
-  String get setPermissionsCardOpenSettings => 'Open Settings';
+  String get setPermissionsCardOpenSettings => 'அமைப்புகளைத் திற';
 
   @override
   String get permPermissionActionsOpenLocationSettings =>
-      'Open Location settings';
+      'இருப்பிட அமைப்புகளைத் திற';
 
   @override
-  String get permPermissionActionsAllowLocation => 'Allow location';
+  String get permPermissionActionsAllowLocation => 'இருப்பிடத்தை அனுமதி';
 
   @override
-  String get permPermissionActionsContinue => 'Continue';
+  String get permPermissionActionsContinue => 'தொடர்';
 
   @override
-  String get permPermissionActionsOpenSettings => 'Open settings';
+  String get permPermissionActionsOpenSettings => 'அமைப்புகளைத் திற';
 
   @override
-  String get permPermissionActionsAllowPrecise => 'Allow precise location';
+  String get permPermissionActionsAllowPrecise =>
+      'துல்லியமான இருப்பிடத்தை அனுமதி';
 
   @override
-  String get permPermissionActionsAllowNotifications => 'Allow notifications';
+  String get permPermissionActionsAllowNotifications => 'அறிவிப்புகளை அனுமதி';
 
   @override
-  String get permPermissionActionsHowToAllow => 'How to allow';
+  String get permPermissionActionsHowToAllow => 'எப்படி அனுமதிப்பது';
 
   @override
-  String get permPermissionActionsOk => 'OK';
+  String get permPermissionActionsOk => 'சரி';
 
   @override
-  String get permPermissionActionsNotNow => 'Not now';
+  String get permPermissionActionsNotNow => 'இப்போது வேண்டாம்';
 
   @override
-  String get setAppIconScreenTitle => 'App icon';
+  String get setAppIconScreenTitle => 'ஆப் ஐகான்';
 
   @override
-  String get setAppIconScreenAutomatic => 'Automatic';
+  String get setAppIconScreenAutomatic => 'தானியங்கி';
 
   @override
-  String get setAppIconScreenLocked => 'GET.ride chooses the app icon for now.';
+  String get setAppIconScreenLocked =>
+      'இப்போதைக்கு GET.ride ஆப் ஐகானைத் தேர்ந்தெடுக்கிறது.';
 
   @override
   String setAppIconScreenAutomaticNow(String icon) {
-    return 'Changes with festivals, seasons and sales. Now: $icon';
+    return 'பண்டிகைகள், பருவங்கள் மற்றும் விற்பனைகளுடன் மாறும். இப்போது: $icon';
   }
 
   @override
   String setAppIconScreenChosenByUs(String icon) {
-    return 'The icon GET.ride chooses: $icon';
+    return 'GET.ride தேர்ந்தெடுக்கும் ஐகான்: $icon';
   }
 
   @override
-  String get setAppIconScreenFestivals => 'Festivals and seasons';
+  String get setAppIconScreenFestivals => 'பண்டிகைகளும் பருவங்களும்';
 
   @override
-  String get setAppIconScreenSales => 'Sales and payday';
+  String get setAppIconScreenSales => 'விற்பனைகளும் சம்பள நாளும்';
 
   @override
   String get setAppIconScreenIosNote =>
-      'Your iPhone says so when the icon changes. In dark mode the icon turns dark too.';
+      'ஐகான் மாறும்போது உங்கள் iPhone தெரிவிக்கும். இருள் பயன்முறையில் ஐகானும் இருளாகும்.';
 
   @override
   String get setAppIconScreenAndroidNote =>
-      'The new icon shows on your home screen once you leave the app. In dark mode the icon turns dark too.';
+      'நீங்கள் ஆப்பிலிருந்து வெளியேறியதும் புதிய ஐகான் உங்கள் முகப்புத் திரையில் தோன்றும். இருள் பயன்முறையில் ஐகானும் இருளாகும்.';
 
   @override
-  String get setConfirmNumberScreenTheNewNumber => 'the new number';
+  String get setConfirmNumberScreenTheNewNumber => 'புதிய எண்';
 
   @override
-  String get setConfirmNumberScreenWaitingTitle => 'Confirm your new number';
+  String get setConfirmNumberScreenWaitingTitle =>
+      'உங்கள் புதிய எண்ணை உறுதிப்படுத்தவும்';
 
   @override
   String setConfirmNumberScreenWaitingBody(String phone) {
-    return 'Support is moving your get.ride account to $phone. Once you confirm, you sign in with it, and the old number no longer works. Your PIN stays the same.';
+    return 'ஆதரவுக் குழு உங்கள் get.ride கணக்கை $phone-க்கு மாற்றுகிறது. நீங்கள் உறுதிப்படுத்தியதும், அதைக் கொண்டு உள்நுழைவீர்கள், பழைய எண் இனி செயல்படாது. உங்கள் PIN மாறாது.';
   }
 
   @override
-  String get setConfirmNumberScreenConfirmedTitle => 'Number confirmed';
+  String get setConfirmNumberScreenConfirmedTitle =>
+      'எண் உறுதிப்படுத்தப்பட்டது';
 
   @override
   String setConfirmNumberScreenConfirmedBody(String phone) {
-    return 'Your get.ride account now signs in with $phone.';
+    return 'உங்கள் get.ride கணக்கு இப்போது $phone மூலம் உள்நுழைகிறது.';
   }
 
   @override
-  String get setConfirmNumberScreenExpiredTitle => 'This link has expired';
+  String get setConfirmNumberScreenExpiredTitle => 'இந்த இணைப்பு காலாவதியானது';
 
   @override
   String get setConfirmNumberScreenExpiredBody =>
-      'Ask support to send a new one.';
+      'புதியதை அனுப்ப ஆதரவிடம் கேட்கவும்.';
 
   @override
-  String get setConfirmNumberScreenInvalidTitle => 'This link is not valid';
+  String get setConfirmNumberScreenInvalidTitle => 'இந்த இணைப்பு செல்லாது';
 
   @override
   String get setConfirmNumberScreenInvalidBody =>
-      'Check the text you got, or ask support to send a new one.';
+      'நீங்கள் பெற்ற SMS-ஐச் சரிபார்க்கவும், அல்லது புதியதை அனுப்ப ஆதரவிடம் கேட்கவும்.';
 
   @override
-  String get setConfirmNumberScreenTitle => 'New phone number';
+  String get setConfirmNumberScreenTitle => 'புதிய தொலைபேசி எண்';
 
   @override
-  String get setConfirmNumberScreenConfirm => 'Confirm new number';
+  String get setConfirmNumberScreenConfirm => 'புதிய எண்ணை உறுதிப்படுத்து';
 
   @override
-  String get setConfirmNumberScreenOpenApp => 'Open get.ride';
+  String get setConfirmNumberScreenOpenApp => 'get.ride-ஐத் திற';
 
   @override
   String setChangePhoneScreenChanged(String phone) {
-    return 'Your phone number is now $phone.';
+    return 'உங்கள் தொலைபேசி எண் இப்போது $phone.';
   }
 
   @override
-  String get setChangePhoneScreenTitle => 'Change phone number';
+  String get setChangePhoneScreenTitle => 'தொலைபேசி எண்ணை மாற்று';
 
   @override
   String setChangePhoneScreenCurrent(String phone) {
-    return 'Current number: $phone';
+    return 'தற்போதைய எண்: $phone';
   }
 
   @override
   String get setChangePhoneScreenEnterNew =>
-      'Enter your new number. We will text a code to it to confirm.';
+      'உங்கள் புதிய எண்ணை உள்ளிடவும். உறுதிப்படுத்த அதற்கு ஒரு குறியீட்டை SMS அனுப்புவோம்.';
 
   @override
-  String get setChangePhoneScreenNewNumber => 'New phone number';
+  String get setChangePhoneScreenNewNumber => 'புதிய தொலைபேசி எண்';
 
   @override
   String setChangePhoneScreenEnterCode(String phone) {
-    return 'Enter the 6-digit code sent to $phone.';
+    return '$phone-க்கு அனுப்பிய 6 இலக்கக் குறியீட்டை உள்ளிடவும்.';
   }
 
   @override
-  String get setChangePhoneScreenCode => 'Code';
+  String get setChangePhoneScreenCode => 'குறியீடு';
 
   @override
-  String get setChangePhoneScreenDifferentNumber => 'Use a different number';
+  String get setChangePhoneScreenDifferentNumber => 'வேறு எண்ணைப் பயன்படுத்து';
 
   @override
-  String get setChangePhoneScreenSendCode => 'Send code';
+  String get setChangePhoneScreenSendCode => 'குறியீட்டை அனுப்பு';
 
   @override
-  String get setChangePhoneScreenConfirm => 'Confirm new number';
+  String get setChangePhoneScreenConfirm => 'புதிய எண்ணை உறுதிப்படுத்து';
 
   @override
-  String get setChangePhoneScreenPinSame => 'Your sign-in PIN stays the same.';
+  String get setChangePhoneScreenPinSame => 'உங்கள் உள்நுழைவு PIN மாறாது.';
 
   @override
   String get setChangePinScreenSignInAgain =>
-      'Sign in again to reset your PIN.';
+      'உங்கள் PIN-ஐ மீட்டமைக்க மீண்டும் உள்நுழையவும்.';
 
   @override
-  String get setChangePinScreenCodeSent => 'Code sent';
+  String get setChangePinScreenCodeSent => 'குறியீடு அனுப்பப்பட்டது';
 
   @override
-  String get setChangePinScreenUpdated => 'New PIN Has Been Updated';
+  String get setChangePinScreenUpdated => 'புதிய PIN புதுப்பிக்கப்பட்டது';
 
   @override
-  String get setChangePinScreenSet => 'Your PIN Has Been Set';
+  String get setChangePinScreenSet => 'உங்கள் PIN அமைக்கப்பட்டது';
 
   @override
   String get setChangePinScreenUseNextTime =>
-      'Use it the next time you sign in.';
+      'அடுத்த முறை உள்நுழையும்போது இதைப் பயன்படுத்தவும்.';
 
   @override
   String get setChangePinScreenUseNextTimeMayText =>
-      'Use it the next time you sign in. We may text you a code once to confirm it\'s you.';
+      'அடுத்த முறை உள்நுழையும்போது இதைப் பயன்படுத்தவும். அது நீங்கள்தான் என்று உறுதிப்படுத்த ஒருமுறை குறியீட்டை SMS அனுப்பலாம்.';
 
   @override
-  String get setChangePinScreenClose => 'Close';
+  String get setChangePinScreenClose => 'மூடு';
 
   @override
-  String get setChangePinScreenChangeTitle => 'Change PIN';
+  String get setChangePinScreenChangeTitle => 'PIN-ஐ மாற்று';
 
   @override
-  String get setChangePinScreenSetTitle => 'Set PIN';
+  String get setChangePinScreenSetTitle => 'PIN-ஐ அமை';
 
   @override
-  String get setChangePinScreenForgot => 'Forgot PIN? Verify by SMS';
+  String get setChangePinScreenForgot => 'PIN மறந்துவிட்டதா? SMS மூலம் சரிபார்';
 
   @override
-  String get setChangePinScreenResend => 'Resend code';
+  String get setChangePinScreenResend => 'குறியீட்டை மீண்டும் அனுப்பு';
 
   @override
-  String get setPasskeysScreenTitle => 'Passkeys';
+  String get setPasskeysScreenTitle => 'பாஸ்கீகள்';
 
   @override
   String get setPasskeysScreenTileSubtitle =>
-      'Sign in with your face or fingerprint';
+      'உங்கள் முகம் அல்லது கைரேகை மூலம் உள்நுழையவும்';
 
   @override
   String get setPasskeysScreenSaved =>
-      'Passkey saved. Next time, sign in with it.';
+      'பாஸ்கீ சேமிக்கப்பட்டது. அடுத்த முறை அதைக் கொண்டு உள்நுழையவும்.';
 
   @override
   String get setPasskeysScreenCouldNotSave =>
-      'The passkey could not be saved on this device.';
+      'இந்தச் சாதனத்தில் பாஸ்கீயைச் சேமிக்க முடியவில்லை.';
 
   @override
-  String get setPasskeysScreenRemoveTitle => 'Remove this passkey?';
+  String get setPasskeysScreenRemoveTitle => 'இந்தப் பாஸ்கீயை அகற்றவா?';
 
   @override
   String get setPasskeysScreenRemoveBodyThis =>
-      'This passkey will no longer sign in to your account. You can still sign in with your number and PIN.';
+      'இந்தப் பாஸ்கீ இனி உங்கள் கணக்கில் உள்நுழையாது. உங்கள் எண் மற்றும் PIN மூலம் இன்னும் உள்நுழையலாம்.';
 
   @override
   String setPasskeysScreenRemoveBody(String name) {
-    return '$name will no longer sign in to your account. You can still sign in with your number and PIN.';
+    return '$name இனி உங்கள் கணக்கில் உள்நுழையாது. உங்கள் எண் மற்றும் PIN மூலம் இன்னும் உள்நுழையலாம்.';
   }
 
   @override
-  String get setPasskeysScreenCancel => 'Cancel';
+  String get setPasskeysScreenCancel => 'ரத்துசெய்';
 
   @override
-  String get setPasskeysScreenRemove => 'Remove';
+  String get setPasskeysScreenRemove => 'அகற்று';
 
   @override
   String get setPasskeysScreenIntro =>
-      'A passkey lets you sign in with your face, fingerprint or screen lock instead of your number and PIN. It stays on your device (or your Apple or Google account) and only works for GET.ride.';
+      'பாஸ்கீ உங்கள் எண் மற்றும் PIN-க்குப் பதிலாக உங்கள் முகம், கைரேகை அல்லது திரைப் பூட்டு மூலம் உள்நுழைய உதவுகிறது. அது உங்கள் சாதனத்தில் (அல்லது உங்கள் Apple அல்லது Google கணக்கில்) இருக்கும், GET.ride-க்கு மட்டுமே செயல்படும்.';
 
   @override
   String setPasskeysScreenOpenHost(String host) {
-    return 'Open $host';
+    return '$host ஐத் திற';
   }
 
   @override
-  String get setPasskeysScreenSaveOnDevice => 'Save a passkey on this device';
+  String get setPasskeysScreenSaveOnDevice =>
+      'இந்தச் சாதனத்தில் பாஸ்கீயைச் சேமி';
 
   @override
-  String get setPasskeysScreenSavedList => 'Saved passkeys';
+  String get setPasskeysScreenSavedList => 'சேமித்த பாஸ்கீகள்';
 
   @override
-  String get setPasskeysScreenNoneYet => 'None yet.';
+  String get setPasskeysScreenNoneYet => 'இன்னும் இல்லை.';
 
   @override
-  String get setPasskeysScreenPasskey => 'Passkey';
+  String get setPasskeysScreenPasskey => 'பாஸ்கீ';
 
   @override
   String setPasskeysScreenSavedOn(String date) {
-    return 'Saved $date';
+    return '$date சேமிக்கப்பட்டது';
   }
 
   @override
   String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
-    return 'Saved $saved · last used $used';
+    return '$saved சேமிக்கப்பட்டது · கடைசியாக $used பயன்படுத்தப்பட்டது';
   }
 
   @override
-  String get setPasskeysScreenOfferTitle => 'Faster sign-in next time?';
+  String get setPasskeysScreenOfferTitle =>
+      'அடுத்த முறை வேகமாக உள்நுழைய வேண்டுமா?';
 
   @override
   String get setPasskeysScreenOfferBody =>
-      'Save a passkey and sign in with your face or fingerprint, without your number, PIN or SMS.';
+      'பாஸ்கீயைச் சேமித்து, உங்கள் எண், PIN அல்லது SMS இல்லாமல் உங்கள் முகம் அல்லது கைரேகை மூலம் உள்நுழையவும்.';
 
   @override
-  String get setPasskeysScreenOfferSave => 'Save a passkey';
+  String get setPasskeysScreenOfferSave => 'பாஸ்கீயைச் சேமி';
 
   @override
-  String get setPasskeysScreenNotNow => 'Not now';
+  String get setPasskeysScreenNotNow => 'இப்போது வேண்டாம்';
 
   @override
   String get setDeleteAccountScreenSignInAgain =>
-      'Sign in again to delete your account.';
+      'உங்கள் கணக்கை நீக்க மீண்டும் உள்நுழையவும்.';
 
   @override
   String get setDeleteAccountScreenDeletedTitle =>
-      'Your account has been deleted';
+      'உங்கள் கணக்கு நீக்கப்பட்டது';
 
   @override
   String get setDeleteAccountScreenDeletedBody =>
-      'Thank you for riding with GET.ride. You can sign up again with your number at any time.';
+      'GET.ride உடன் பயணித்ததற்கு நன்றி. உங்கள் எண்ணைக் கொண்டு எப்போது வேண்டுமானாலும் மீண்டும் பதிவுசெய்யலாம்.';
 
   @override
-  String get setDeleteAccountScreenClose => 'Close';
+  String get setDeleteAccountScreenClose => 'மூடு';
 
   @override
-  String get setDeleteAccountScreenTitle => 'Delete account';
+  String get setDeleteAccountScreenTitle => 'கணக்கை நீக்கு';
 
   @override
-  String get setDeleteAccountScreenTryAgain => 'Try again';
+  String get setDeleteAccountScreenTryAgain => 'மீண்டும் முயற்சி செய்';
 
   @override
-  String get setDeleteAccountScreenQuestion => 'Delete your GET.ride account?';
+  String get setDeleteAccountScreenQuestion =>
+      'உங்கள் GET.ride கணக்கை நீக்கவா?';
 
   @override
-  String get setDeleteAccountScreenReason => 'Why are you leaving? (optional)';
+  String get setDeleteAccountScreenReason =>
+      'நீங்கள் ஏன் வெளியேறுகிறீர்கள்? (விருப்பத்தேர்வு)';
 
   @override
   String get setDeleteAccountScreenActiveRide =>
-      'You have a ride under way. You can delete your account once it ends.';
+      'உங்களுக்கு நடப்பில் ஒரு பயணம் உள்ளது. அது முடிந்ததும் உங்கள் கணக்கை நீக்கலாம்.';
 
   @override
-  String get setDeleteAccountScreenDeleteMine => 'Delete my account';
+  String get setDeleteAccountScreenDeleteMine => 'எனது கணக்கை நீக்கு';
 
   @override
-  String get setDeleteAccountScreenKeepMine => 'Keep my account';
+  String get setDeleteAccountScreenKeepMine => 'எனது கணக்கை வைத்திரு';
 
   @override
-  String get setDeleteAccountScreenEnterPin => 'Enter your PIN';
+  String get setDeleteAccountScreenEnterPin => 'உங்கள் PIN-ஐ உள்ளிடவும்';
 
   @override
-  String get setDeleteAccountScreenEnterCode => 'Enter the code we sent';
+  String get setDeleteAccountScreenEnterCode =>
+      'நாங்கள் அனுப்பிய குறியீட்டை உள்ளிடவும்';
 
   @override
   String get setDeleteAccountScreenPinBody =>
-      'Confirm it\'s you to delete your account. This can\'t be undone.';
+      'உங்கள் கணக்கை நீக்க அது நீங்கள்தான் என்று உறுதிப்படுத்தவும். இதைச் செயல்தவிர்க்க முடியாது.';
 
   @override
   String get setDeleteAccountScreenCodeBodyYourNumber =>
-      'We texted a 6-digit code to your number. Enter it to delete your account.';
+      'உங்கள் எண்ணுக்கு 6 இலக்கக் குறியீட்டை SMS அனுப்பினோம். உங்கள் கணக்கை நீக்க அதை உள்ளிடவும்.';
 
   @override
   String setDeleteAccountScreenCodeBody(String phone) {
-    return 'We texted a 6-digit code to $phone. Enter it to delete your account.';
+    return '$phone-க்கு 6 இலக்கக் குறியீட்டை SMS அனுப்பினோம். உங்கள் கணக்கை நீக்க அதை உள்ளிடவும்.';
   }
 
   @override
-  String get setDeleteAccountScreenUseSms => 'Use an SMS code instead';
+  String get setDeleteAccountScreenUseSms =>
+      'அதற்குப் பதிலாக SMS குறியீட்டைப் பயன்படுத்து';
 
   @override
-  String get setDeleteAccountScreenResend => 'Resend code';
+  String get setDeleteAccountScreenResend => 'குறியீட்டை மீண்டும் அனுப்பு';
 
   @override
   String get setAuthDiagnosticsScreenFullNumber =>
-      'Enter the full number with its country code, e.g. +60123456789.';
+      'நாட்டுக் குறியீட்டுடன் முழு எண்ணை உள்ளிடவும், எ.கா. +60123456789.';
 
   @override
-  String get setAuthDiagnosticsScreenSendTitle => 'Send a real SMS?';
+  String get setAuthDiagnosticsScreenSendTitle => 'உண்மையான SMS அனுப்பவா?';
 
   @override
   String setAuthDiagnosticsScreenSendBody(String phone) {
-    return 'A sign-in code will be texted to $phone.';
+    return 'உள்நுழைவுக் குறியீடு $phone-க்கு SMS அனுப்பப்படும்.';
   }
 
   @override
-  String get setAuthDiagnosticsScreenCancel => 'Cancel';
+  String get setAuthDiagnosticsScreenCancel => 'ரத்துசெய்';
 
   @override
-  String get setAuthDiagnosticsScreenSend => 'Send';
+  String get setAuthDiagnosticsScreenSend => 'அனுப்பு';
 
   @override
-  String get setAuthDiagnosticsScreenCopied => 'Report copied';
+  String get setAuthDiagnosticsScreenCopied => 'அறிக்கை நகலெடுக்கப்பட்டது';
 
   @override
-  String get setAuthDiagnosticsScreenTitle => 'Connection diagnostics';
+  String get setAuthDiagnosticsScreenTitle => 'இணைப்புக் கண்டறிதல்';
 
   @override
-  String get setAuthDiagnosticsScreenCopy => 'Copy report';
+  String get setAuthDiagnosticsScreenCopy => 'அறிக்கையை நகலெடு';
 
   @override
   String get setAuthDiagnosticsScreenIntro =>
-      'Checks each step between this device and the GET.ride server. Copy the report and send it to support if something fails.';
+      'இந்தச் சாதனத்துக்கும் GET.ride சர்வருக்கும் இடையிலான ஒவ்வொரு படியையும் சரிபார்க்கிறது. ஏதாவது தோல்வியடைந்தால் அறிக்கையை நகலெடுத்து ஆதரவுக்கு அனுப்பவும்.';
 
   @override
-  String get setAuthDiagnosticsScreenRunAgain => 'Run again';
+  String get setAuthDiagnosticsScreenRunAgain => 'மீண்டும் இயக்கு';
 
   @override
   String get setAuthDiagnosticsScreenCodeNotArriving =>
-      'Sign-in code not arriving?';
+      'உள்நுழைவுக் குறியீடு வரவில்லையா?';
 
   @override
   String get setAuthDiagnosticsScreenSendsOne =>
-      'Sends one real SMS to the number you enter.';
+      'நீங்கள் உள்ளிடும் எண்ணுக்கு ஒரு உண்மையான SMS அனுப்பும்.';
 
   @override
   String get setAuthDiagnosticsScreenPhoneLabel =>
-      'Phone number with country code';
+      'நாட்டுக் குறியீட்டுடன் தொலைபேசி எண்';
 
   @override
-  String get setAuthDiagnosticsScreenSendTest => 'Send test code';
+  String get setAuthDiagnosticsScreenSendTest => 'சோதனைக் குறியீட்டை அனுப்பு';
 
   @override
   String get setDeleteAccountWebScreenEnterNumber =>
-      'Enter your mobile number.';
+      'உங்கள் கைபேசி எண்ணை உள்ளிடவும்.';
 
   @override
   String get setDeleteAccountWebScreenKept =>
-      'Your account is kept. You have been signed out of this page.';
+      'உங்கள் கணக்கு வைக்கப்பட்டுள்ளது. இந்தப் பக்கத்திலிருந்து நீங்கள் வெளியேற்றப்பட்டீர்கள்.';
 
   @override
-  String get setDeleteAccountWebScreenTitle => 'Delete your account';
+  String get setDeleteAccountWebScreenTitle => 'உங்கள் கணக்கை நீக்கு';
 
   @override
-  String get setDeleteAccountWebScreenHeading => 'Delete your GET.ride account';
+  String get setDeleteAccountWebScreenHeading =>
+      'உங்கள் GET.ride கணக்கை நீக்கு';
 
   @override
   String setDeleteAccountWebScreenDeveloper(String developer) {
-    return 'GET.ride is a ride-hailing app made by $developer. On this page you can ask us to delete your GET.ride account and the data that goes with it, without the app.';
+    return 'GET.ride என்பது $developer உருவாக்கிய வாடகை வாகன ஆப். இந்தப் பக்கத்தில், ஆப் இல்லாமலேயே உங்கள் GET.ride கணக்கையும் அதனுடன் உள்ள தரவையும் நீக்குமாறு எங்களிடம் கேட்கலாம்.';
   }
 
   @override
-  String get setDeleteAccountWebScreenChooseHow => 'Choose how';
+  String get setDeleteAccountWebScreenChooseHow => 'வழியைத் தேர்ந்தெடுக்கவும்';
 
   @override
   String get setDeleteAccountWebScreenInApp =>
-      'Already signed in to GET.ride here? Delete it in your account settings';
+      'இங்கே ஏற்கனவே GET.ride-இல் உள்நுழைந்துள்ளீர்களா? உங்கள் கணக்கு அமைப்புகளில் அதை நீக்கவும்';
 
   @override
-  String get setDeleteAccountWebScreenQuestions => 'Questions';
+  String get setDeleteAccountWebScreenQuestions => 'கேள்விகள்';
 
   @override
   String setDeleteAccountWebScreenWriteTo(String contact) {
-    return 'Write to $contact. If you can\'t receive texts on your number any more, write to us from the email on your account, or tell us the number and when you last used GET.ride.';
+    return '$contact-க்கு எழுதவும். உங்கள் எண்ணில் இனி SMS பெற முடியாவிட்டால், உங்கள் கணக்கில் உள்ள மின்னஞ்சலிலிருந்து எங்களுக்கு எழுதவும், அல்லது அந்த எண்ணையும் நீங்கள் கடைசியாக GET.ride பயன்படுத்தியது எப்போது என்பதையும் சொல்லவும்.';
   }
 
   @override
   String get setDeleteAccountWebScreenRetentionTitle =>
-      'How long we keep your data, and why';
+      'உங்கள் தரவை எவ்வளவு காலம் வைத்திருக்கிறோம், ஏன்';
 
   @override
-  String get setDeleteAccountWebScreenSignInWay => 'Sign in and delete';
+  String get setDeleteAccountWebScreenSignInWay => 'உள்நுழைந்து நீக்கு';
 
   @override
   String get setDeleteAccountWebScreenSignInWayText =>
-      'Sign in with your number and a texted code. Your account is deleted straight away.';
+      'உங்கள் எண் மற்றும் SMS குறியீடு மூலம் உள்நுழையவும். உங்கள் கணக்கு உடனே நீக்கப்படும்.';
 
   @override
-  String get setDeleteAccountWebScreenPhoneWay => 'Request by phone';
+  String get setDeleteAccountWebScreenPhoneWay => 'தொலைபேசி மூலம் கோரு';
 
   @override
   String get setDeleteAccountWebScreenPhoneWayText =>
-      'Can\'t sign in? Confirm your number with a texted code and we delete the account for you.';
+      'உள்நுழைய முடியவில்லையா? SMS குறியீடு மூலம் உங்கள் எண்ணை உறுதிப்படுத்துங்கள், நாங்கள் உங்களுக்காகக் கணக்கை நீக்குவோம்.';
 
   @override
-  String get setDeleteAccountWebScreenSteps => 'Steps';
+  String get setDeleteAccountWebScreenSteps => 'படிகள்';
 
   @override
-  String get setDeleteAccountWebScreenMobileNumber => 'Mobile number';
+  String get setDeleteAccountWebScreenMobileNumber => 'கைபேசி எண்';
 
   @override
-  String get setDeleteAccountWebScreenTextMeCode => 'Text me a code';
+  String get setDeleteAccountWebScreenTextMeCode =>
+      'எனக்குக் குறியீட்டை SMS அனுப்பு';
 
   @override
   String get setDeleteAccountWebScreenReason =>
-      'Why are you leaving? (optional)';
+      'நீங்கள் ஏன் வெளியேறுகிறீர்கள்? (விருப்பத்தேர்வு)';
 
   @override
-  String get setDeleteAccountWebScreenNewCode => 'Send a new code';
+  String get setDeleteAccountWebScreenNewCode => 'புதிய குறியீட்டை அனுப்பு';
 
   @override
-  String get setDeleteAccountWebScreenChangeNumber => 'Change number';
+  String get setDeleteAccountWebScreenChangeNumber => 'எண்ணை மாற்று';
 
   @override
   String setDeleteAccountWebScreenSignedInAs(String phone) {
-    return 'You are signed in as $phone.';
+    return 'நீங்கள் $phone ஆக உள்நுழைந்துள்ளீர்கள்.';
   }
 
   @override
   String get setDeleteAccountWebScreenActiveRide =>
-      'You have a ride under way. You can delete your account once it ends.';
+      'உங்களுக்கு நடப்பில் ஒரு பயணம் உள்ளது. அது முடிந்ததும் உங்கள் கணக்கை நீக்கலாம்.';
 
   @override
-  String get setDeleteAccountWebScreenDeleteMine => 'Delete my account';
+  String get setDeleteAccountWebScreenDeleteMine => 'எனது கணக்கை நீக்கு';
 
   @override
-  String get setDeleteAccountWebScreenKeepMine => 'Keep my account';
+  String get setDeleteAccountWebScreenKeepMine => 'எனது கணக்கை வைத்திரு';
 
   @override
-  String get setDeleteAccountWebScreenReceived => 'Request received';
+  String get setDeleteAccountWebScreenReceived => 'கோரிக்கை பெறப்பட்டது';
 
   @override
-  String get setDeleteAccountWebScreenDeleted =>
-      'Your account has been deleted';
+  String get setDeleteAccountWebScreenDeleted => 'உங்கள் கணக்கு நீக்கப்பட்டது';
 
   @override
   String setDeleteAccountWebScreenDeletedOn(String date) {
-    return 'Your GET.ride account will be deleted on $date. We have signed it out on every device. Changed your mind? Sign in to GET.ride again before then and the request is cancelled.';
+    return 'உங்கள் GET.ride கணக்கு $date அன்று நீக்கப்படும். எல்லாச் சாதனங்களிலிருந்தும் அதை வெளியேற்றியுள்ளோம். மனம் மாறிவிட்டதா? அதற்கு முன் மீண்டும் GET.ride-இல் உள்நுழைந்தால் கோரிக்கை ரத்துசெய்யப்படும்.';
   }
 
   @override
   String setDeleteAccountWebScreenThankYou(String days) {
-    return 'Thank you for riding with GET.ride. Your personal details are wiped after $days, as set out below.';
+    return 'GET.ride உடன் பயணித்ததற்கு நன்றி. கீழே குறிப்பிட்டுள்ளபடி, உங்கள் தனிப்பட்ட விவரங்கள் $days கழித்து அழிக்கப்படும்.';
   }
 
   @override
-  String get mTripsScreenTitle => 'Trips';
+  String get mTripsScreenTitle => 'பயணங்கள்';
 
   @override
-  String get mTripsScreenScheduledTab => 'Scheduled';
+  String get mTripsScreenScheduledTab => 'திட்டமிட்டவை';
 
   @override
-  String get mCancelledCountdownClosing => 'Closing';
+  String get mCancelledCountdownClosing => 'மூடுகிறது';
 
   @override
   String mCancelledCountdownIn(String label, String seconds) {
-    return '$label in ${seconds}s';
+    return '$secondsவி-இல் $label';
   }
 
   @override
   String mPickupGuideCardTitle(String door) {
-    return 'How to find your driver at $door';
+    return '$door-இல் உங்கள் ஓட்டுநரை எப்படிக் கண்டுபிடிப்பது';
   }
 
   @override
   String mPickupGuideCardStep(String n) {
-    return '$n step with photos';
+    return 'புகைப்படங்களுடன் $n படி';
   }
 
   @override
   String mPickupGuideCardSteps(String n) {
-    return '$n steps with photos';
+    return 'புகைப்படங்களுடன் $n படிகள்';
   }
 
   @override
-  String get mPickupGuideCardClose => 'Close';
+  String get mPickupGuideCardClose => 'மூடு';
 
   @override
-  String get mPickupGuideCardDone => 'Done';
+  String get mPickupGuideCardDone => 'முடிந்தது';
 
   @override
-  String get mDriverCodeSheetLabel => 'Driver\'s code';
+  String get mDriverCodeSheetLabel => 'ஓட்டுநர் குறியீடு';
 
   @override
   String get mDriverCodeSheetHelper =>
-      'Their My Ride code (8 characters), or their GET.me link';
+      'அவரது My Ride குறியீடு (8 எழுத்துகள்), அல்லது அவரது GET.me இணைப்பு';
 
   @override
-  String get mDriverCodeSheetScan => 'Scan their QR';
+  String get mDriverCodeSheetScan => 'அவரது QR-ஐ ஸ்கேன் செய்';
 
   @override
   String mCityCancelPartsFeeNoteCourier(String fee) {
-    return 'Your courier is at the pickup: cancelling now costs $fee, added to your next request.';
+    return 'உங்கள் கூரியர் எடுக்கும் இடத்தில் உள்ளார்: இப்போது ரத்துசெய்தால் $fee கட்டணம், உங்கள் அடுத்த கோரிக்கையில் சேர்க்கப்படும்.';
   }
 
   @override
   String mCityCancelPartsFeeNoteDriver(String fee) {
-    return 'Your driver is at the pickup: cancelling now costs $fee, added to your next request.';
+    return 'உங்கள் ஓட்டுநர் ஏற்றும் இடத்தில் உள்ளார்: இப்போது ரத்துசெய்தால் $fee கட்டணம், உங்கள் அடுத்த கோரிக்கையில் சேர்க்கப்படும்.';
   }
 
   @override
   String mCityCancelPartsFeeNote(String fee) {
-    return 'Cancelling now costs $fee, paid to your driver from GET.wallet (or added to your next trip). \"Driver isn\'t moving\" and \"Car doesn\'t match\" are always free.';
+    return 'இப்போது ரத்துசெய்தால் $fee கட்டணம், GET.wallet-இலிருந்து உங்கள் ஓட்டுநருக்குச் செலுத்தப்படும் (அல்லது உங்கள் அடுத்த பயணத்தில் சேர்க்கப்படும்). \"ஓட்டுநர் நகரவில்லை\" மற்றும் \"கார் பொருந்தவில்லை\" எப்போதும் இலவசம்.';
   }
 
   @override
-  String get mCityCancelPartsNoShowTitle => 'Rider didn\'t come?';
+  String get mCityCancelPartsNoShowTitle => 'பயணி வரவில்லையா?';
 
   @override
-  String get mCityCancelPartsNoShowBody => 'The ride ends as a no-show.';
+  String get mCityCancelPartsNoShowBody => 'பயணம் வராமை என முடியும்.';
 
   @override
   String mCityCancelPartsNoShowBodyFee(String fee) {
-    return 'The ride ends as a no-show. The rider pays a no-show fee of $fee, paid to you less commission.';
+    return 'பயணம் வராமை என முடியும். பயணி $fee வராமைக் கட்டணம் செலுத்துவார், கமிஷன் கழித்து உங்களுக்குச் செலுத்தப்படும்.';
   }
 
   @override
-  String get mCityCancelPartsKeepWaiting => 'Keep waiting';
+  String get mCityCancelPartsKeepWaiting => 'தொடர்ந்து காத்திரு';
 
   @override
-  String get mCityCancelPartsEndNoShow => 'End as no-show';
+  String get mCityCancelPartsEndNoShow => 'வராமை என முடி';
 
   @override
   String mCityCancelPartsWaitingFor(String name) {
-    return 'Waiting for $name';
+    return '$name-க்காகக் காத்திருக்கிறது';
   }
 
   @override
   String mCityCancelPartsUnlocksIn(String time) {
-    return '\"Rider didn\'t come\" unlocks in $time';
+    return '\"பயணி வரவில்லை\" $time-இல் திறக்கும்';
   }
 
   @override
-  String get mCityCancelPartsCanEnd => 'You can end it as a no-show';
+  String get mCityCancelPartsCanEnd => 'அதை வராமை என முடிக்கலாம்';
 
   @override
-  String get mCityCancelPartsRiderDidntCome => 'Rider didn\'t come';
+  String get mCityCancelPartsRiderDidntCome => 'பயணி வரவில்லை';
 
   @override
   String mCityCancelPartsPausedUntil(String rate, String time) {
-    return '$rate Offers are paused until $time.';
+    return '$rate சலுகைகள் $time வரை இடைநிறுத்தப்பட்டுள்ளன.';
   }
 
   @override
   String mWelcomeBackSheetFor(String name) {
-    return 'for $name';
+    return '$name-க்கு';
   }
 
   @override
-  String get mWelcomeBackSheetContinue => 'Continue booking';
+  String get mWelcomeBackSheetContinue => 'முன்பதிவைத் தொடர்';
 
   @override
-  String get mWelcomeBackSheetStartOver => 'Start over';
+  String get mWelcomeBackSheetStartOver => 'மீண்டும் தொடங்கு';
 
   @override
   String get mWelcomeBackSheetFareNote =>
-      'The fare is checked again when you continue.';
+      'நீங்கள் தொடரும்போது கட்டணம் மீண்டும் சரிபார்க்கப்படும்.';
 
   @override
   String get mWelcomeBackSheetVehicleNote =>
-      'It stays in My vehicles either way.';
+      'எப்படியிருந்தாலும் அது எனது வாகனங்களில் இருக்கும்.';
 
   @override
   String get mWelcomeBackSheetPricesNote =>
-      'Prices are checked again when you continue.';
+      'நீங்கள் தொடரும்போது விலைகள் மீண்டும் சரிபார்க்கப்படும்.';
 
   @override
-  String get mWelcomeBackSheetTitle => 'Welcome back';
+  String get mWelcomeBackSheetTitle => 'மீண்டும் வருக';
 
   @override
-  String get mWelcomeBackSheetPickup => 'Pickup';
+  String get mWelcomeBackSheetPickup => 'ஏற்றும் இடம்';
 
   @override
-  String get mWelcomeBackSheetOneStop => '1 stop on the way';
+  String get mWelcomeBackSheetOneStop => 'வழியில் 1 நிறுத்தம்';
 
   @override
   String mWelcomeBackSheetStops(String n) {
-    return '$n stops on the way';
+    return 'வழியில் $n நிறுத்தங்கள்';
   }
 
   @override
-  String get mWelcomeBackSheetDestination => 'Destination';
+  String get mWelcomeBackSheetDestination => 'சேருமிடம்';
 
   @override
   String mUnavailableSheetPickUpWhereIn(String region) {
-    return 'GET.ride doesn\'t pick up in $region right now.';
+    return 'GET.ride இப்போது $region-இல் ஏற்றுவதில்லை.';
   }
 
   @override
   String get mUnavailableSheetPickUpThere =>
-      'GET.ride doesn\'t pick up there right now.';
+      'GET.ride இப்போது அங்கே ஏற்றுவதில்லை.';
 
   @override
   String mUnavailableSheetDropOffIn(String region) {
-    return 'GET.ride doesn\'t drop off in $region right now.';
+    return 'GET.ride இப்போது $region-இல் இறக்குவதில்லை.';
   }
 
   @override
   String get mUnavailableSheetDropOffThere =>
-      'GET.ride doesn\'t drop off there right now.';
+      'GET.ride இப்போது அங்கே இறக்குவதில்லை.';
 
   @override
   String mUnavailableSheetPausedIn(String region) {
-    return 'GET.ride is paused in $region right now.';
+    return 'GET.ride இப்போது $region-இல் இடைநிறுத்தப்பட்டுள்ளது.';
   }
 
   @override
   String get mUnavailableSheetPausedThere =>
-      'GET.ride is paused there right now.';
+      'GET.ride இப்போது அங்கே இடைநிறுத்தப்பட்டுள்ளது.';
 
   @override
   String mUnavailableSheetOutsideIn(String region) {
-    return 'GET.ride doesn\'t run in that part of $region yet.';
+    return 'GET.ride இன்னும் $region-இன் அந்தப் பகுதியில் இயங்கவில்லை.';
   }
 
   @override
-  String get mUnavailableSheetNoPickupYet => 'We don\'t pick up there yet.';
+  String get mUnavailableSheetNoPickupYet =>
+      'நாங்கள் இன்னும் அங்கே ஏற்றுவதில்லை.';
 
   @override
-  String get mUnavailableSheetNoGoYet => 'We don\'t go there yet.';
+  String get mUnavailableSheetNoGoYet => 'நாங்கள் இன்னும் அங்கே செல்வதில்லை.';
 
   @override
-  String get mUnavailableSheetTryStop => 'Try removing or changing the stop.';
+  String get mUnavailableSheetTryStop =>
+      'நிறுத்தத்தை நீக்கவோ மாற்றவோ முயற்சிக்கவும்.';
 
   @override
-  String get mUnavailableSheetTryPickup => 'Try changing your pickup.';
+  String get mUnavailableSheetTryPickup =>
+      'உங்கள் ஏற்றும் இடத்தை மாற்ற முயற்சிக்கவும்.';
 
   @override
   String get mUnavailableSheetTryDestination =>
-      'Try changing your destination.';
+      'உங்கள் சேருமிடத்தை மாற்ற முயற்சிக்கவும்.';
 
   @override
   String mUnavailableSheetMessage(String why, String next) {
@@ -34140,714 +34366,719 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get mUnavailableSheetChangePickup => 'Change pickup';
+  String get mUnavailableSheetChangePickup => 'ஏற்றும் இடத்தை மாற்று';
 
   @override
-  String get mUnavailableSheetRemoveStop => 'Remove stop';
+  String get mUnavailableSheetRemoveStop => 'நிறுத்தத்தை நீக்கு';
 
   @override
-  String get mUnavailableSheetChangeDestination => 'Change destination';
+  String get mUnavailableSheetChangeDestination => 'சேருமிடத்தை மாற்று';
 
   @override
-  String get mUnavailableSheetClose => 'Close';
+  String get mUnavailableSheetClose => 'மூடு';
 
   @override
   String get mUnavailableSheetTitle =>
-      'Unfortunately, GET.ride is currently unavailable';
+      'மன்னிக்கவும், GET.ride தற்போது கிடைக்கவில்லை';
 
   @override
-  String get mTripHistoryViewRateRider => 'Rate rider';
+  String get mTripHistoryViewRateRider => 'பயணியை மதிப்பிடு';
 
   @override
-  String get mTripHistoryViewLoadError => 'Couldn\'t load your trips';
+  String get mTripHistoryViewLoadError => 'உங்கள் பயணங்களை ஏற்ற முடியவில்லை';
 
   @override
-  String get mTripHistoryViewTryAgain => 'Try again';
+  String get mTripHistoryViewTryAgain => 'மீண்டும் முயற்சி செய்';
 
   @override
-  String get mTripHistoryViewNoTrips => 'No trips yet';
+  String get mTripHistoryViewNoTrips => 'இன்னும் பயணங்கள் இல்லை';
 
   @override
   String mTripHistoryViewNoFilteredTrips(String filter) {
-    return 'No $filter trips';
+    return '$filter பயணங்கள் இல்லை';
   }
 
   @override
   String get mTripHistoryViewDriverEmpty =>
-      'Trips you drive will show up here.';
+      'நீங்கள் ஓட்டும் பயணங்கள் இங்கே தோன்றும்.';
 
   @override
-  String get mTripHistoryViewRiderEmpty => 'Rides you book will show up here.';
+  String get mTripHistoryViewRiderEmpty =>
+      'நீங்கள் முன்பதிவு செய்யும் பயணங்கள் இங்கே தோன்றும்.';
 
   @override
-  String get mTripHistoryViewLoadMore => 'Load more';
+  String get mTripHistoryViewLoadMore => 'மேலும் ஏற்று';
 
   @override
   String mTripHistoryViewTo(String place) {
-    return 'to $place';
+    return '$place-க்கு';
   }
 
   @override
-  String get mTripHistoryViewNotCharged => 'Not charged';
+  String get mTripHistoryViewNotCharged => 'கட்டணம் வசூலிக்கப்படவில்லை';
 
   @override
   String mTripHistoryViewPromo(String code, String amount) {
-    return 'Promo $code −$amount';
+    return 'சலுகை $code −$amount';
   }
 
   @override
-  String get mBookForSheetTitle => 'Who\'s riding?';
+  String get mBookForSheetTitle => 'யார் பயணிக்கிறார்?';
 
   @override
   String get mBookForSheetIntro =>
-      'The driver will meet and call them. You can follow the ride here.';
+      'ஓட்டுநர் அவரைச் சந்தித்து அழைப்பார். பயணத்தை இங்கே பின்தொடரலாம்.';
 
   @override
-  String get mBookForSheetFamily => 'Your family';
+  String get mBookForSheetFamily => 'உங்கள் Family';
 
   @override
-  String get mBookForSheetAdult => 'An adult rides with them';
+  String get mBookForSheetAdult => 'ஒரு பெரியவர் அவருடன் பயணிக்கிறார்';
 
   @override
   String mBookForSheetTooYoung(String name) {
-    return '$name is too young to ride alone.';
+    return '$name தனியாகப் பயணிக்க மிகவும் சிறியவர்.';
   }
 
   @override
   String get mBookForSheetPickupCode =>
-      'The driver checks a 4-digit pickup code you get in the app.';
+      'ஆப்பில் நீங்கள் பெறும் 4 இலக்க ஏற்றும் குறியீட்டை ஓட்டுநர் சரிபார்ப்பார்.';
 
   @override
-  String get mBookForSheetContacts => 'Choose from contacts';
+  String get mBookForSheetContacts => 'தொடர்புகளிலிருந்து தேர்ந்தெடு';
 
   @override
-  String get mBookForSheetNoPhone => 'That contact has no phone number.';
+  String get mBookForSheetNoPhone => 'அந்தத் தொடர்புக்குத் தொலைபேசி எண் இல்லை.';
 
   @override
   String get mBookForSheetContactsError =>
-      'Couldn\'t open your contacts. Please try again.';
+      'உங்கள் தொடர்புகளைத் திறக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
-  String get mBookForSheetName => 'Passenger\'s name';
+  String get mBookForSheetName => 'பயணியின் பெயர்';
 
   @override
-  String get mBookForSheetPhone => 'Passenger\'s phone';
+  String get mBookForSheetPhone => 'பயணியின் தொலைபேசி';
 
   @override
-  String get mBookForSheetDone => 'Done';
+  String get mBookForSheetDone => 'முடிந்தது';
 
   @override
   String get mRiderLivenessFlowPending =>
-      'Your live selfie is being reviewed. You can continue once it is approved.';
+      'உங்கள் நேரடி செல்ஃபி மதிப்பாய்வு செய்யப்படுகிறது. அது அங்கீகரிக்கப்பட்டதும் தொடரலாம்.';
 
   @override
-  String get mRiderLivenessFlowTitle => 'Take a live selfie';
+  String get mRiderLivenessFlowTitle => 'நேரடி செல்ஃபி எடுக்கவும்';
 
   @override
   String get mRiderLivenessFlowBody =>
-      'Your profile needs a fresh live selfie before you can continue. It takes a few seconds and goes to an approver to verify.';
+      'தொடர உங்கள் சுயவிவரத்துக்குப் புதிய நேரடி செல்ஃபி தேவை. இது சில வினாடிகள் எடுக்கும், சரிபார்க்க ஒப்புதலாளருக்குச் செல்லும்.';
 
   @override
-  String get mRiderLivenessFlowNotNow => 'Not now';
+  String get mRiderLivenessFlowNotNow => 'இப்போது வேண்டாம்';
 
   @override
-  String get mRiderLivenessFlowTake => 'Take selfie';
+  String get mRiderLivenessFlowTake => 'செல்ஃபி எடு';
 
   @override
   String get mRiderLivenessFlowSendError =>
-      'We couldn\'t send your selfie. Please try again.';
+      'உங்கள் செல்ஃபியை அனுப்ப முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.';
 
   @override
   String get mRiderLivenessFlowThanks =>
-      'Thanks — your selfie is being reviewed. You can continue once it is approved.';
+      'நன்றி — உங்கள் செல்ஃபி மதிப்பாய்வு செய்யப்படுகிறது. அது அங்கீகரிக்கப்பட்டதும் தொடரலாம்.';
 
   @override
   String mDriverCardPlate(String plate) {
-    return 'Number plate $plate';
+    return 'பதிவு எண் $plate';
   }
 
   @override
-  String get mDriverCardYourDriver => 'Your driver';
+  String get mDriverCardYourDriver => 'உங்கள் ஓட்டுநர்';
 
   @override
   String mDriverCardRated(String rating) {
-    return 'Rated $rating out of 5';
+    return '5-க்கு $rating மதிப்பீடு';
   }
 
   @override
   String get mRouteCheckAlerted =>
-      'We told your emergency contacts and GET.ride support.';
+      'உங்கள் அவசரத் தொடர்புகளுக்கும் GET.ride ஆதரவுக்கும் தெரிவித்துள்ளோம்.';
 
   @override
-  String get mRouteCheckOk => 'I\'m OK';
+  String get mRouteCheckOk => 'நான் நலமாக இருக்கிறேன்';
 
   @override
   String get mRouteCheckSos => 'SOS';
 
   @override
   String mRouteCheckNoAnswer(String seconds) {
-    return 'No answer in $seconds s: we tell your emergency contacts and support.';
+    return '$seconds வினாடிகளில் பதில் இல்லையெனில்: உங்கள் அவசரத் தொடர்புகளுக்கும் ஆதரவுக்கும் தெரிவிப்போம்.';
   }
 
   @override
   String get mVoiceProtectionControllerMicOff =>
-      'Microphone access is off, so this trip is not being recorded.';
+      'மைக்ரோஃபோன் அணுகல் அணைக்கப்பட்டுள்ளது, எனவே இந்தப் பயணம் பதிவுசெய்யப்படவில்லை.';
 
   @override
   String get mVoiceProtectionControllerStartFailed =>
-      'Trip recording could not start.';
+      'பயணப் பதிவைத் தொடங்க முடியவில்லை.';
 
   @override
-  String get mWebBuildGateUpdated => 'GET.ride has been updated';
+  String get mWebBuildGateUpdated => 'GET.ride புதுப்பிக்கப்பட்டது';
 
   @override
   String get mWebBuildGateReloadHint =>
-      'Reload this page to get the latest version.';
+      'சமீபத்திய பதிப்பைப் பெற இந்தப் பக்கத்தை மீண்டும் ஏற்றவும்.';
 
   @override
-  String get mWebBuildGateLater => 'Later';
+  String get mWebBuildGateLater => 'பின்னர்';
 
   @override
-  String get mWebBuildGateReload => 'Reload';
+  String get mWebBuildGateReload => 'மீண்டும் ஏற்று';
 
   @override
-  String get mMapPlacePickerFinding => 'Finding address…';
+  String get mMapPlacePickerFinding => 'முகவரியைக் கண்டறிகிறது…';
 
   @override
   String get mMapPlacePickerNoFix =>
-      'Can\'t find your location. Turn location on and try again.';
+      'உங்கள் இருப்பிடத்தைக் கண்டறிய முடியவில்லை. இருப்பிடத்தை இயக்கி மீண்டும் முயற்சி செய்யவும்.';
 
   @override
-  String get mMapPlacePickerBack => 'Back';
+  String get mMapPlacePickerBack => 'பின்செல்';
 
   @override
-  String get mMapPlacePickerThisPlace => 'This place';
+  String get mMapPlacePickerThisPlace => 'இந்த இடம்';
 
   @override
-  String get mMapPlacePickerChooseEntrance => 'Choose an entrance';
+  String get mMapPlacePickerChooseEntrance => 'நுழைவாயிலைத் தேர்ந்தெடு';
 
   @override
-  String get mMapPlacePickerDone => 'Done';
+  String get mMapPlacePickerDone => 'முடிந்தது';
 
   @override
-  String get mMapPlacePickerUseMyLocation => 'Use my location';
+  String get mMapPlacePickerUseMyLocation => 'எனது இருப்பிடத்தைப் பயன்படுத்து';
 
   @override
-  String get mLiveRideMapRecenter => 'Recenter';
+  String get mLiveRideMapRecenter => 'மீண்டும் மையப்படுத்து';
 
   @override
-  String get mLiveRideMapFollowCar => 'Follow the car';
+  String get mLiveRideMapFollowCar => 'காரைப் பின்தொடர்';
 
   @override
-  String get mLiveRideMapPassengerHere => 'Passenger is here';
+  String get mLiveRideMapPassengerHere => 'பயணி இங்கே இருக்கிறார்';
 
   @override
-  String get mLiveRideMapPassenger => 'Passenger';
+  String get mLiveRideMapPassenger => 'பயணி';
 
   @override
-  String get mHirePartsAskMoreTime => 'Ask the rider for more time';
+  String get mHirePartsAskMoreTime => 'பயணியிடம் கூடுதல் நேரம் கேள்';
 
   @override
   String mHirePartsLonger(String time) {
-    return 'The hire is $time longer.';
+    return 'வாடகை $time நீட்டிக்கப்பட்டது.';
   }
 
   @override
   String get mHirePartsAsked =>
-      'Asked. The rider is told and answers in the app.';
+      'கேட்கப்பட்டது. பயணிக்குத் தெரிவிக்கப்பட்டது, அவர் ஆப்பில் பதிலளிப்பார்.';
 
   @override
   String mHirePartsTimeUsed(String time) {
-    return 'Time used: $time';
+    return 'பயன்படுத்திய நேரம்: $time';
   }
 
   @override
   String mHirePartsEndsAt(String time) {
-    return 'Ends at $time';
+    return '$time-க்கு முடியும்';
   }
 
   @override
-  String get mHirePartsTimeUp => 'The booked time is up.';
+  String get mHirePartsTimeUp => 'முன்பதிவு செய்த நேரம் முடிந்தது.';
 
   @override
-  String get mHirePartsNearlyUp => 'Hire time nearly up.';
+  String get mHirePartsNearlyUp => 'வாடகை நேரம் கிட்டத்தட்ட முடிந்தது.';
 
   @override
   String get mHirePartsClockStarts =>
-      'The clock starts when you start the trip.';
+      'நீங்கள் பயணத்தைத் தொடங்கும்போது நேரம் தொடங்கும்.';
 
   @override
   String mHirePartsKmIncluded(String km, String rate) {
-    return '$km km included, then $rate / km';
+    return '$km km உட்பட, பிறகு $rate / km';
   }
 
   @override
   String mHirePartsWaitingRider(String time) {
-    return 'Waiting for the rider on $time more.';
+    return 'மேலும் $time-க்கு பயணியின் பதிலுக்குக் காத்திருக்கிறது.';
   }
 
   @override
   String mHirePartsRiderAsked(String time) {
-    return 'The rider asked for $time more.';
+    return 'பயணி மேலும் $time கேட்டார்.';
   }
 
   @override
-  String get mHirePartsAskExtend => 'Ask to extend';
+  String get mHirePartsAskExtend => 'நீட்டிக்கக் கேள்';
 
   @override
-  String get mHirePartsEndHire => 'End hire';
+  String get mHirePartsEndHire => 'வாடகையை முடி';
 
   @override
-  String get mHirePartsEndTitle => 'End the hire';
+  String get mHirePartsEndTitle => 'வாடகையை முடிக்கவும்';
 
   @override
   String mHirePartsKmAreIncluded(String km) {
-    return '$km km are included. Km past that are added to the price.';
+    return '$km km உட்பட. அதற்கு மேலான km விலையில் சேர்க்கப்படும்.';
   }
 
   @override
-  String get mHirePartsKmDriven => 'Km driven on this hire';
+  String get mHirePartsKmDriven => 'இந்த வாடகையில் ஓட்டிய km';
 
   @override
-  String get mHirePartsMeasured => 'Measured by the app';
+  String get mHirePartsMeasured => 'ஆப்பால் அளவிடப்பட்டது';
 
   @override
   String get mHirePartsKm => 'km';
 
   @override
-  String get mHirePartsCancel => 'Cancel';
+  String get mHirePartsCancel => 'ரத்துசெய்';
 
   @override
-  String get mHirePartsTakeHire => 'Take hourly hire';
+  String get mHirePartsTakeHire => 'மணிநேர வாடகையை ஏற்கவும்';
 
   @override
   String get mHirePartsTakeHireHint =>
-      'Riders hire you and your car by the hour, at a fixed price. You stay with them until the time is up.';
+      'பயணிகள் உங்களையும் உங்கள் காரையும் நிலையான விலையில் மணிநேர அடிப்படையில் வாடகைக்கு எடுப்பார்கள். நேரம் முடியும் வரை நீங்கள் அவர்களுடன் இருப்பீர்கள்.';
 
   @override
-  String get mMultiHirePartsOneDay => '1 day';
+  String get mMultiHirePartsOneDay => '1 நாள்';
 
   @override
   String mMultiHirePartsDays(String n) {
-    return '$n days';
+    return '$n நாட்கள்';
   }
 
   @override
   String mMultiHirePartsOneWeekDays(String days) {
-    return '1 week, $days days';
+    return '1 வாரம், $days நாட்கள்';
   }
 
   @override
   String mMultiHirePartsWeeksDays(String n, String days) {
-    return '$n weeks, $days days';
+    return '$n வாரங்கள், $days நாட்கள்';
   }
 
   @override
   String mMultiHirePartsOneMonthDays(String days) {
-    return '1 month, $days days';
+    return '1 மாதம், $days நாட்கள்';
   }
 
   @override
   String mMultiHirePartsMonthsDays(String n, String days) {
-    return '$n months, $days days';
+    return '$n மாதங்கள், $days நாட்கள்';
   }
 
   @override
   String mMultiHirePartsHoursADay(String hours) {
-    return '$hours a day';
+    return 'நாளுக்கு $hours';
   }
 
   @override
   String mMultiHirePartsKmADay(String km) {
-    return '$km km a day';
+    return 'நாளுக்கு $km km';
   }
 
   @override
-  String get mMultiHirePartsOvernight => 'overnight';
+  String get mMultiHirePartsOvernight => 'இரவு தங்குதல்';
 
   @override
   String mMultiHirePartsKmAWeek(String km) {
-    return '$km km a week';
+    return 'வாரத்துக்கு $km km';
   }
 
   @override
   String mMultiHirePartsKmAMonth(String km) {
-    return '$km km a month';
+    return 'மாதத்துக்கு $km km';
   }
 
   @override
   String mMultiHirePartsMoreDays(String n, String date) {
-    return 'and $n more days, to $date';
+    return 'மேலும் $n நாட்கள், $date வரை';
   }
 
   @override
   String mMultiHirePartsFrom(String place) {
-    return 'From $place';
+    return '$place-இலிருந்து';
   }
 
   @override
-  String get mMultiHirePartsFromPickup => 'From pickup';
+  String get mMultiHirePartsFromPickup => 'ஏற்றும் இடத்திலிருந்து';
 
   @override
   String mMultiHirePartsTo(String place) {
-    return 'To $place';
+    return '$place-க்கு';
   }
 
   @override
   String mMultiHirePartsTaken(String date) {
-    return 'Every day is yours, from $date. The passenger is told.';
+    return '$date முதல் ஒவ்வொரு நாளும் உங்களுடையது. பயணிக்குத் தெரிவிக்கப்பட்டது.';
   }
 
   @override
-  String get mMultiHirePartsTakeEveryDay => 'Take every day';
+  String get mMultiHirePartsTakeEveryDay => 'ஒவ்வொரு நாளையும் ஏற்கவும்';
 
   @override
   String mCourierPartsParcel(String size) {
-    return 'Parcel $size';
+    return 'பார்சல் $size';
   }
 
   @override
-  String get mCourierPartsEnterCode => 'Enter the confirmation code';
+  String get mCourierPartsEnterCode => 'உறுதிப்படுத்தல் குறியீட்டை உள்ளிடவும்';
 
   @override
   String get mCourierPartsAskRecipient =>
-      'Ask the recipient for the 4-digit code. Hand over the parcel once it is right.';
+      'பெறுநரிடம் 4 இலக்கக் குறியீட்டைக் கேட்கவும். அது சரியானதும் பார்சலை ஒப்படைக்கவும்.';
 
   @override
-  String get mCourierPartsCancel => 'Cancel';
+  String get mCourierPartsCancel => 'ரத்துசெய்';
 
   @override
-  String get mCourierPartsConfirm => 'Confirm';
+  String get mCourierPartsConfirm => 'உறுதிப்படுத்து';
 
   @override
-  String get mFreightPartsClosedBody => 'closed body';
+  String get mFreightPartsClosedBody => 'மூடிய பெட்டி';
 
   @override
   String mFreightPartsDeclaredValue(String amount) {
-    return 'Declared value $amount';
+    return 'அறிவிக்கப்பட்ட மதிப்பு $amount';
   }
 
   @override
-  String get mFreightPartsPhotoLocked => 'The photo shows once you accept.';
+  String get mFreightPartsPhotoLocked =>
+      'நீங்கள் ஏற்றதும் புகைப்படம் தெரியும்.';
 
   @override
-  String get mFreightPartsPhotoTap => 'Tap the photo to see it larger.';
+  String get mFreightPartsPhotoTap =>
+      'பெரிதாகப் பார்க்க புகைப்படத்தைத் தட்டவும்.';
 
   @override
   String mFreightPartsWaiting(String time) {
-    return 'Waiting $time';
+    return '$time காத்திருப்பு';
   }
 
   @override
   String mFreightPartsSoFar(String rule, String fee) {
-    return '$rule · $fee so far';
+    return '$rule · இதுவரை $fee';
   }
 
   @override
   String get mFreightPartsCameraError =>
-      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+      'கேமராவைத் திறக்க முடியவில்லை. அமைப்புகளில் GET.ride அதைப் பயன்படுத்த அனுமதி உள்ளதா எனச் சரிபார்க்கவும்.';
 
   @override
-  String get mFreightPartsPhotoAdded => 'Photo added.';
+  String get mFreightPartsPhotoAdded => 'புகைப்படம் சேர்க்கப்பட்டது.';
 
   @override
-  String get mFreightPartsAskCancelTitle => 'Ask the sender to cancel?';
+  String get mFreightPartsAskCancelTitle =>
+      'அனுப்புநரிடம் ரத்துசெய்யக் கேட்கவா?';
 
   @override
   String mFreightPartsAskCancelParcel(String minutes) {
-    return 'The parcel is on board, so the sender decides. If they don\'t answer in $minutes min, the request is cancelled.';
+    return 'பார்சல் வாகனத்தில் உள்ளது, எனவே அனுப்புநர் முடிவு செய்வார். அவர் $minutes நிமிடத்தில் பதிலளிக்காவிட்டால், கோரிக்கை ரத்துசெய்யப்படும்.';
   }
 
   @override
   String mFreightPartsAskCancelGoods(String minutes) {
-    return 'The goods are on board, so the sender decides. If they don\'t answer in $minutes min, the request is cancelled.';
+    return 'சரக்குகள் வாகனத்தில் உள்ளன, எனவே அனுப்புநர் முடிவு செய்வார். அவர் $minutes நிமிடத்தில் பதிலளிக்காவிட்டால், கோரிக்கை ரத்துசெய்யப்படும்.';
   }
 
   @override
-  String get mFreightPartsKeepTrip => 'Keep the trip';
+  String get mFreightPartsKeepTrip => 'பயணத்தை வைத்திரு';
 
   @override
-  String get mFreightPartsAskToCancel => 'Ask to cancel';
+  String get mFreightPartsAskToCancel => 'ரத்துசெய்யக் கேள்';
 
   @override
-  String get mFreightPartsSenderAsked => 'The sender has been asked.';
+  String get mFreightPartsSenderAsked => 'அனுப்புநரிடம் கேட்கப்பட்டது.';
 
   @override
   String mFreightPartsAgain(String label) {
-    return '$label (again)';
+    return '$label (மீண்டும்)';
   }
 
   @override
   String mFreightPartsWaitingFee(String minutes, String fee) {
-    return 'Waiting $minutes min: + $fee on the fare';
+    return '$minutes நிமிடக் காத்திருப்பு: கட்டணத்தில் + $fee';
   }
 
   @override
-  String get mFreightPartsPickupPhoto => 'Take the pickup photo';
+  String get mFreightPartsPickupPhoto => 'எடுக்கும் இடப் புகைப்படம் எடு';
 
   @override
-  String get mFreightPartsDropoffPhoto => 'Take the drop-off photo';
+  String get mFreightPartsDropoffPhoto => 'இறக்கும் இடப் புகைப்படம் எடு';
 
   @override
   String get mFreightPartsCancelAsked =>
-      'Waiting for the sender to answer your cancel request.';
+      'உங்கள் ரத்துக் கோரிக்கைக்கு அனுப்புநரின் பதிலுக்குக் காத்திருக்கிறது.';
 
   @override
-  String get mFreightPartsAskSenderCancel => 'Ask the sender to cancel';
+  String get mFreightPartsAskSenderCancel => 'அனுப்புநரிடம் ரத்துசெய்யக் கேள்';
 
   @override
   String mCityExtrasPartsTippedAll(String name, String amount) {
-    return '$name tipped $amount (all yours).';
+    return '$name $amount டிப் கொடுத்தார் (முழுவதும் உங்களுக்கு).';
   }
 
   @override
   String mCityExtrasPartsTippedNet(String name, String amount, String net) {
-    return '$name tipped $amount ($net after commission).';
+    return '$name $amount டிப் கொடுத்தார் (கமிஷனுக்குப் பிறகு $net).';
   }
 
   @override
   String mCityExtrasPartsRiderTippedAll(String amount) {
-    return 'Your rider tipped $amount (all yours).';
+    return 'உங்கள் பயணி $amount டிப் கொடுத்தார் (முழுவதும் உங்களுக்கு).';
   }
 
   @override
   String mCityExtrasPartsRiderTippedNet(String amount, String net) {
-    return 'Your rider tipped $amount ($net after commission).';
+    return 'உங்கள் பயணி $amount டிப் கொடுத்தார் (கமிஷனுக்குப் பிறகு $net).';
   }
 
   @override
   String get mCityExtrasPartsCashTip =>
-      'Got a cash tip (for your earnings only)';
+      'ரொக்க டிப் கிடைத்தது (உங்கள் வருமானத்துக்கு மட்டும்)';
 
   @override
-  String get mCityExtrasPartsHowMuch => 'How much (optional)';
+  String get mCityExtrasPartsHowMuch => 'எவ்வளவு (விருப்பத்தேர்வு)';
 
   @override
-  String get mCityExtrasPartsOnlyYou => 'Only you see this';
+  String get mCityExtrasPartsOnlyYou => 'இதை நீங்கள் மட்டுமே பார்ப்பீர்கள்';
 
   @override
-  String get mCityExtrasPartsSave => 'Save';
+  String get mCityExtrasPartsSave => 'சேமி';
 
   @override
-  String get wPdfActionsShare => 'Share';
+  String get wPdfActionsShare => 'பகிர்';
 
   @override
   String get wPdfActionsShareSubtitle =>
-      'Send it by WhatsApp, email or another app';
+      'WhatsApp, மின்னஞ்சல் அல்லது வேறு ஆப் மூலம் அனுப்பு';
 
   @override
-  String get wPdfActionsDownload => 'Download';
+  String get wPdfActionsDownload => 'பதிவிறக்கு';
 
   @override
-  String get wPdfActionsDownloadSubtitle => 'Save it to this device';
+  String get wPdfActionsDownloadSubtitle => 'இந்தச் சாதனத்தில் சேமி';
 
   @override
   String wPdfActionsSaved(String filename) {
-    return 'Saved $filename';
+    return '$filename சேமிக்கப்பட்டது';
   }
 
   @override
-  String get wChatPhotoTakePhoto => 'Take a photo';
+  String get wChatPhotoTakePhoto => 'புகைப்படம் எடு';
 
   @override
-  String get wChatPhotoChooseFromGallery => 'Choose from gallery';
+  String get wChatPhotoChooseFromGallery => 'கேலரியிலிருந்து தேர்ந்தெடு';
 
   @override
-  String get wChatPhotoAddCaption => 'Add a caption';
+  String get wChatPhotoAddCaption => 'தலைப்புக் குறிப்பைச் சேர்';
 
   @override
-  String get wChatPhotoSendPhoto => 'Send photo';
+  String get wChatPhotoSendPhoto => 'புகைப்படத்தை அனுப்பு';
 
   @override
-  String get wChatPhotoTitle => 'Photo';
+  String get wChatPhotoTitle => 'புகைப்படம்';
 
   @override
-  String get wTollBoothsTitle => 'Toll Booths on Route';
+  String get wTollBoothsTitle => 'வழியில் உள்ள டோல் சாவடிகள்';
 
   @override
-  String get wTollBoothsBadge => 'TOLL';
+  String get wTollBoothsBadge => 'டோல்';
 
   @override
   String wTollBoothsPlaza(String number) {
-    return 'Toll Plaza $number';
+    return 'டோல் சாவடி $number';
   }
 
   @override
   String wTollBoothsEst(String amount) {
-    return 'Est. $amount';
+    return 'மதிப்பீடு $amount';
   }
 
   @override
-  String get wTollBoothsTotal => 'Total Estimated Toll';
+  String get wTollBoothsTotal => 'மொத்த மதிப்பிடப்பட்ட டோல்';
 
   @override
-  String get wPermissionsNoticeTitle => 'What GET.ride asks your phone for';
+  String get wPermissionsNoticeTitle => 'GET.ride உங்கள் தொலைபேசியிடம் கேட்பவை';
 
   @override
   String get wPermissionsNoticeIntro =>
-      'Your phone asks you about each of these when the app first needs it. You can change them any time in your phone\'s Settings. Tap one to read what it is for, who sees it and when it runs.';
+      'ஆப்புக்கு முதன்முறையாகத் தேவைப்படும்போது உங்கள் தொலைபேசி இவை ஒவ்வொன்றைப் பற்றியும் கேட்கும். உங்கள் தொலைபேசியின் அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம். அது எதற்காக, யார் பார்ப்பார்கள், எப்போது இயங்கும் என்பதைப் படிக்க ஒன்றைத் தட்டவும்.';
 
   @override
-  String get wPermissionsNoticeDriverMode => 'Driver mode';
+  String get wPermissionsNoticeDriverMode => 'ஓட்டுநர் பயன்முறை';
 
   @override
-  String get wPermissionsNoticeNewsOffers => 'Send me news and offers';
+  String get wPermissionsNoticeNewsOffers =>
+      'எனக்குச் செய்திகளையும் சலுகைகளையும் அனுப்பு';
 
   @override
   String get wPermissionsNoticeNewsOffersSubtitle =>
-      'Occasional announcements and promotions, by notification and by SMS. Change it any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS.';
+      'அவ்வப்போது அறிவிப்புகளும் விளம்பரங்களும், அறிவிப்பு மற்றும் SMS மூலம். அமைப்புகள் > அறிவிப்புகள் > செய்திகளும் சலுகைகளும் என்பதில் எப்போது வேண்டுமானாலும் மாற்றவும், அல்லது விளம்பர SMS-க்கு STOP என்று பதிலளிக்கவும்.';
 
   @override
-  String get wPermissionsNoticeOk => 'OK';
+  String get wPermissionsNoticeOk => 'சரி';
 
   @override
-  String get wLiveSelfieGateTitle => 'Take a live selfie first';
+  String get wLiveSelfieGateTitle => 'முதலில் நேரடி செல்ஃபி எடுக்கவும்';
 
   @override
   String get wLiveSelfieGateBody =>
-      'This document has your photo on it, so we match it with a live selfie. Hold the phone at eye level; the photo is taken after two moves, when you look straight at the camera.';
+      'இந்த ஆவணத்தில் உங்கள் புகைப்படம் உள்ளது, எனவே அதை நேரடி செல்ஃபியுடன் பொருத்துகிறோம். தொலைபேசியைக் கண் மட்டத்தில் பிடிக்கவும்; இரண்டு அசைவுகளுக்குப் பிறகு, நீங்கள் கேமராவை நேராகப் பார்க்கும்போது புகைப்படம் எடுக்கப்படும்.';
 
   @override
-  String get wLiveSelfieGateCancel => 'Cancel';
+  String get wLiveSelfieGateCancel => 'ரத்துசெய்';
 
   @override
-  String get wLiveSelfieGateTake => 'Take selfie';
+  String get wLiveSelfieGateTake => 'செல்ஃபி எடு';
 
   @override
-  String get wMapRecenterMyLocation => 'My location';
+  String get wMapRecenterMyLocation => 'எனது இருப்பிடம்';
 
   @override
-  String get wMapRecenterPointNorth => 'Point north';
+  String get wMapRecenterPointNorth => 'வடக்கு நோக்கி';
 
   @override
-  String get wMapRecenterShowWholeRoute => 'Show whole route';
+  String get wMapRecenterShowWholeRoute => 'முழு வழியையும் காட்டு';
 
   @override
-  String get wMapTrafficHide => 'Hide traffic';
+  String get wMapTrafficHide => 'போக்குவரத்தை மறை';
 
   @override
-  String get wMapTrafficShow => 'Show traffic';
+  String get wMapTrafficShow => 'போக்குவரத்தைக் காட்டு';
 
   @override
-  String get wMapCreditOpen => 'Map credits';
+  String get wMapCreditOpen => 'வரைபட உரிமைகள்';
 
   @override
-  String get wMapCreditClose => 'Close map credits';
+  String get wMapCreditClose => 'வரைபட உரிமைகளை மூடு';
 
   @override
-  String get wIdAutoCheckPanelChecking => 'Checking your ID';
+  String get wIdAutoCheckPanelChecking => 'உங்கள் ID-ஐச் சரிபார்க்கிறது';
 
   @override
   String get wIdAutoCheckPanelFilledFromId =>
-      'Your name, birth date, gender and address were filled in from your ID.';
+      'உங்கள் பெயர், பிறந்த தேதி, பாலினம் மற்றும் முகவரி உங்கள் ID-இலிருந்து நிரப்பப்பட்டன.';
 
   @override
-  String get wIdAutoCheckPanelPassed => 'Passed';
+  String get wIdAutoCheckPanelPassed => 'தேர்ச்சி';
 
   @override
-  String get wIdAutoCheckPanelNotPassed => 'Not passed';
+  String get wIdAutoCheckPanelNotPassed => 'தேர்ச்சி இல்லை';
 
   @override
   String wDialCountryPickerSemantics(String dialCode, String country) {
-    return 'Country code $dialCode, $country';
+    return 'நாட்டுக் குறியீடு $dialCode, $country';
   }
 
   @override
-  String get wDialCountryPickerSearch => 'Search country or code';
+  String get wDialCountryPickerSearch => 'நாடு அல்லது குறியீட்டைத் தேடு';
 
   @override
-  String get wDialCountryPickerNoneFound => 'No country found';
+  String get wDialCountryPickerNoneFound => 'நாடு எதுவும் கிடைக்கவில்லை';
 
   @override
-  String get wCancelRequestPromptTitle => 'Cancel this ride?';
+  String get wCancelRequestPromptTitle => 'இந்தப் பயணத்தை ரத்துசெய்யவா?';
 
   @override
-  String get wCancelRequestPromptDecline => 'Decline';
+  String get wCancelRequestPromptDecline => 'நிராகரி';
 
   @override
-  String get wCancelRequestPromptApprove => 'Approve';
+  String get wCancelRequestPromptApprove => 'அனுமதி';
 
   @override
-  String get wAppNoticeClose => 'Close';
+  String get wAppNoticeClose => 'மூடு';
 
   @override
-  String get wAppNoticeOk => 'OK';
+  String get wAppNoticeOk => 'சரி';
 
   @override
-  String get wAppNoticeClosesByItself => 'Closes by itself';
+  String get wAppNoticeClosesByItself => 'தானாக மூடும்';
 
   @override
-  String get wAppIconChangedTitle => 'App icon updated';
+  String get wAppIconChangedTitle => 'ஆப் ஐகான் புதுப்பிக்கப்பட்டது';
 
   @override
   String get wAppIconChangedBody =>
-      'The app icon has been refreshed by the team. Enjoy the new look!';
+      'குழு ஆப் ஐகானைப் புதுப்பித்துள்ளது. புதிய தோற்றத்தை அனுபவியுங்கள்!';
 
   @override
-  String get wAppIconChangedContinue => 'Continue';
+  String get wAppIconChangedContinue => 'தொடர்';
 
   @override
-  String get wPermitViewsViewPermit => 'View permit';
+  String get wPermitViewsViewPermit => 'அனுமதியைப் பார்';
 
   @override
-  String get wPermitViewsClose => 'Close';
+  String get wPermitViewsClose => 'மூடு';
 
   @override
   String wPlateChipSemantics(String plate) {
-    return 'Number plate $plate';
+    return 'பதிவு எண் $plate';
   }
 
   @override
   String wPlateChipRatedStars(String rating) {
-    return 'Rated $rating stars';
+    return '$rating நட்சத்திர மதிப்பீடு';
   }
 
   @override
-  String get wNotificationsOffBannerTitle => 'Notifications are off';
+  String get wNotificationsOffBannerTitle => 'அறிவிப்புகள் அணைக்கப்பட்டுள்ளன';
 
   @override
   String get wNotificationsOffBannerText =>
-      'Notifications are off. You won\'t hear calls or new rides while GET.ride is closed.';
+      'அறிவிப்புகள் அணைக்கப்பட்டுள்ளன. GET.ride மூடியிருக்கும்போது அழைப்புகளையோ புதிய பயணங்களையோ கேட்க மாட்டீர்கள்.';
 
   @override
-  String get wNotificationsOffBannerOpenSettings => 'Open Settings';
+  String get wNotificationsOffBannerOpenSettings => 'அமைப்புகளைத் திற';
 
   @override
-  String get wSideMenuHostCloseMenu => 'Close menu';
+  String get wSideMenuHostCloseMenu => 'மெனுவை மூடு';
 
   @override
-  String get wSideMenuHostMenu => 'Menu';
+  String get wSideMenuHostMenu => 'மெனு';
 
   @override
-  String get wSideMenuTilesComingSoonTitle => 'Coming Soon';
+  String get wSideMenuTilesComingSoonTitle => 'விரைவில் வருகிறது';
 
   @override
   String get wSideMenuTilesComingSoonBody =>
-      'This feature isn\'t available yet.';
+      'இந்த அம்சம் இன்னும் கிடைக்கவில்லை.';
 
   @override
-  String get wSideMenuTilesOk => 'OK';
+  String get wSideMenuTilesOk => 'சரி';
 
   @override
-  String get wSideMenuTilesNeedsVehicle => 'Needs an active vehicle';
+  String get wSideMenuTilesNeedsVehicle => 'செயலில் உள்ள வாகனம் தேவை';
 
   @override
-  String get wSideMenuTilesSoon => 'Soon';
+  String get wSideMenuTilesSoon => 'விரைவில்';
 
   @override
-  String get wSideMenuTilesNew => 'NEW';
+  String get wSideMenuTilesNew => 'புதிது';
 
   @override
-  String get wSideMenuTeksiEv => 'Book TEKSI EV';
+  String get wSideMenuTeksiEv => 'TEKSI EV முன்பதிவு';
 
   @override
-  String get wSideMenuCity => 'City';
+  String get wSideMenuCity => 'நகரம்';
 
   @override
-  String get wSideMenuRequestHistory => 'Request history';
+  String get wSideMenuRequestHistory => 'கோரிக்கை வரலாறு';
 
   @override
-  String get wSideMenuScheduledRides => 'Ride Later';
+  String get wSideMenuScheduledRides => 'பின்னர் பயணம்';
 
   @override
   String get wSideMenuMyRide => 'My Ride';
@@ -34859,578 +35090,592 @@ class AppLocalizationsTa extends AppLocalizations {
   String get wSideMenuFamily => 'Family';
 
   @override
-  String get wSideMenuFreight => 'Freight';
+  String get wSideMenuFreight => 'சரக்கு';
 
   @override
-  String get wSideMenuCourier => 'Courier';
+  String get wSideMenuCourier => 'கூரியர்';
 
   @override
-  String get wSideMenuBuySell => 'Buy & Sell';
+  String get wSideMenuBuySell => 'வாங்கு & விற்';
 
   @override
-  String get wSideMenuGrocery => 'Groceries';
+  String get wSideMenuGrocery => 'மளிகை';
 
   @override
   String get wSideMenuCityToCity => 'City to City';
 
   @override
-  String get wSideMenuFood => 'Food';
+  String get wSideMenuFood => 'உணவு';
 
   @override
-  String get wSideMenuPharmacy => 'Pharmacy';
+  String get wSideMenuPharmacy => 'மருந்தகம்';
 
   @override
-  String get wSideMenuShopping => 'Shopping';
+  String get wSideMenuShopping => 'ஷாப்பிங்';
 
   @override
-  String get wSideMenuMall => 'Mall';
+  String get wSideMenuMall => 'மால்';
 
   @override
-  String get wSideMenuFinance => 'Finance';
+  String get wSideMenuFinance => 'நிதி';
 
   @override
-  String get wSideMenuBillsPrepaid => 'Bills & Prepaid';
+  String get wSideMenuBillsPrepaid => 'பில்கள் & ப்ரீபெய்ட்';
 
   @override
-  String get wSideMenuDineOut => 'Dine Out';
+  String get wSideMenuDineOut => 'வெளியே உணவு';
 
   @override
-  String get wSideMenuMart => 'Mart';
+  String get wSideMenuMart => 'மார்ட்';
 
   @override
-  String get wSideMenuExpress => 'Express';
+  String get wSideMenuExpress => 'எக்ஸ்பிரஸ்';
 
   @override
-  String get wSideMenuHotel => 'Hotel';
+  String get wSideMenuHotel => 'ஹோட்டல்';
 
   @override
-  String get wSideMenuGift => 'Gift';
+  String get wSideMenuGift => 'பரிசு';
 
   @override
-  String get wSideMenuLoan => 'Loan';
+  String get wSideMenuLoan => 'கடன்';
 
   @override
-  String get wSideMenuPayLater => 'Pay Later';
+  String get wSideMenuPayLater => 'பின்னர் செலுத்து';
 
   @override
-  String get wSideMenuInsurance => 'Insurance';
+  String get wSideMenuInsurance => 'காப்பீடு';
 
   @override
-  String get wSideMenuWallet => 'Wallet';
+  String get wSideMenuWallet => 'வாலட்';
 
   @override
-  String get wSideMenuApprover => 'Approvals';
+  String get wSideMenuApprover => 'ஒப்புதல்கள்';
 
   @override
-  String get wSideMenuMyTeam => 'My Team';
+  String get wSideMenuMyTeam => 'என் குழு';
 
   @override
-  String get wSideMenuTeamLocation => 'Team Location';
+  String get wSideMenuTeamLocation => 'குழு இருப்பிடம்';
 
   @override
-  String get wSideMenuNotifications => 'Notifications';
+  String get wSideMenuNotifications => 'அறிவிப்புகள்';
 
   @override
-  String get wSideMenuSafety => 'Safety';
+  String get wSideMenuSafety => 'பாதுகாப்பு';
 
   @override
-  String get wSideMenuSettings => 'Settings';
+  String get wSideMenuSettings => 'அமைப்புகள்';
 
   @override
-  String get wSideMenuUserGuide => 'User Guide';
+  String get wSideMenuUserGuide => 'பயனர் வழிகாட்டி';
 
   @override
-  String get wSideMenuHelpAssistant => 'Help assistant';
+  String get wSideMenuHelpAssistant => 'உதவி உதவியாளர்';
 
   @override
-  String get wSideMenuSupport => 'Support';
+  String get wSideMenuSupport => 'ஆதரவு';
 
   @override
-  String get wSideMenuEmergencyContacts => 'Emergency contacts';
+  String get wSideMenuEmergencyContacts => 'அவசரத் தொடர்புகள்';
 
   @override
-  String get wSideMenuInviteFriends => 'Invite friends';
+  String get wSideMenuInviteFriends => 'நண்பர்களை அழைக்கவும்';
 
   @override
-  String get wSideMenuLogout => 'Logout';
+  String get wSideMenuLogout => 'வெளியேறு';
 
   @override
-  String get wSideMenuDashboard => 'Dashboard';
+  String get wSideMenuDashboard => 'டாஷ்போர்டு';
 
   @override
   String get wSideMenuMygig => 'myGiG';
 
   @override
-  String get wSideMenuMygigScheduled => 'Scheduled myGiG';
+  String get wSideMenuMygigScheduled => 'திட்டமிட்ட myGiG';
 
   @override
-  String get wSideMenuMygigHotspots => 'myGiG hotspots';
+  String get wSideMenuMygigHotspots => 'myGiG ஹாட்ஸ்பாட்கள்';
 
   @override
-  String get wSideMenuMyRideCode => 'My Ride code';
+  String get wSideMenuMyRideCode => 'My Ride குறியீடு';
 
   @override
-  String get wSideMenuEarnings => 'Earnings';
+  String get wSideMenuEarnings => 'வருமானம்';
 
   @override
-  String get wSideMenuTelematics => 'Telematics';
+  String get wSideMenuTelematics => 'டெலிமேட்டிக்ஸ்';
 
   @override
-  String get wSideMenuTripHistory => 'Trip history';
+  String get wSideMenuTripHistory => 'பயண வரலாறு';
 
   @override
-  String get wSideMenuScheduledRidesPartner => 'Scheduled rides';
+  String get wSideMenuScheduledRidesPartner => 'திட்டமிட்ட பயணங்கள்';
 
   @override
-  String get wSideMenuVehicle => 'Vehicle';
+  String get wSideMenuVehicle => 'வாகனம்';
 
   @override
-  String get wSideMenuServices => 'Services';
+  String get wSideMenuServices => 'சேவைகள்';
 
   @override
-  String get wSideMenuMyPermit => 'My permit';
+  String get wSideMenuMyPermit => 'எனது அனுமதி';
 
   @override
-  String get wSideMenuStandGroups => 'Stand groups';
+  String get wSideMenuStandGroups => 'நிறுத்தக் குழுக்கள்';
 
   @override
-  String get wSideMenuVehicleInformation => 'Vehicle information';
+  String get wSideMenuVehicleInformation => 'வாகனத் தகவல்';
 
   @override
-  String get wSideMenuDocuments => 'Documents';
+  String get wSideMenuDocuments => 'ஆவணங்கள்';
 
   @override
-  String get wSideMenuSignOut => 'Sign out';
+  String get wSideMenuSignOut => 'வெளியேறு';
 
   @override
-  String get wSideMenuRide => 'Ride';
+  String get wSideMenuRide => 'பயணம்';
 
   @override
-  String get wSideMenuTrips => 'Trips';
+  String get wSideMenuTrips => 'பயணங்கள்';
 
   @override
-  String get wSideMenuDrive => 'Drive';
+  String get wSideMenuDrive => 'ஓட்டு';
 
   @override
-  String get wSideMenuAccount => 'Account';
+  String get wSideMenuAccount => 'கணக்கு';
 
   @override
-  String get wSideMenuPartnerModeButton => 'Partner Mode';
+  String get wSideMenuPartnerModeButton => 'பங்குதாரர் பயன்முறை';
 
   @override
-  String get wSideMenuPassengerModeButton => 'Passenger Mode';
+  String get wSideMenuPassengerModeButton => 'பயணி பயன்முறை';
 
   @override
-  String get kGateSnapOther => 'Other';
+  String get kGateSnapOther => 'மற்றவை';
 
   @override
-  String get kRideCallYourDriver => 'Your driver';
+  String get kRideCallYourDriver => 'உங்கள் ஓட்டுநர்';
 
   @override
-  String get kRideCallYourPassenger => 'Your passenger';
+  String get kRideCallYourPassenger => 'உங்கள் பயணி';
 
   @override
   String kRideCallRideTo(String place) {
-    return 'Ride to $place';
+    return '$place க்குப் பயணம்';
   }
 
   @override
-  String get kRideCallAlreadyOnCall => 'There is already a call on this ride.';
+  String get kRideCallAlreadyOnCall =>
+      'இந்தப் பயணத்தில் ஏற்கனவே ஒரு அழைப்பு உள்ளது.';
 
   @override
   String get kRideCallOnlyDuringRide =>
-      'Calls are only available during the ride.';
+      'பயணத்தின்போது மட்டுமே அழைக்க முடியும்.';
 
   @override
   String get kRideCallCouldNotPlace =>
-      'Couldn\'t place the call. Check your connection and try again.';
+      'அழைப்பை மேற்கொள்ள முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
 
   @override
-  String get kRiderRatingTripOne => '1 trip';
+  String get kRiderRatingTripOne => '1 பயணம்';
 
   @override
   String kRiderRatingTripsMany(String count) {
-    return '$count trips';
+    return '$count பயணங்கள்';
   }
 
   @override
-  String get kRiderRatingNoRatings => 'No ratings yet';
+  String get kRiderRatingNoRatings => 'இன்னும் மதிப்பீடுகள் இல்லை';
 
   @override
   String kRiderRatingFromOne(String rating) {
-    return '$rating from 1 rating';
+    return '1 மதிப்பீட்டிலிருந்து $rating';
   }
 
   @override
   String kRiderRatingFromMany(String rating, String count) {
-    return '$rating from $count ratings';
+    return '$count மதிப்பீடுகளிலிருந்து $rating';
   }
 
   @override
-  String get kRiderRatingTooLate => 'It\'s too late to rate this trip.';
+  String get kRiderRatingTooLate =>
+      'இந்தப் பயணத்தை மதிப்பிட நேரம் கடந்துவிட்டது.';
 
   @override
   String get kRiderRatingNotFinished =>
-      'You can rate a rider once the trip is finished.';
+      'பயணம் முடிந்த பிறகே பயணியை மதிப்பிட முடியும்.';
 
   @override
   String get kRiderRatingSendFailed =>
-      'Couldn\'t send the rating. Check your connection and try again.';
+      'மதிப்பீட்டை அனுப்ப முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
 
   @override
-  String get kSearchStageSearchingTitle => 'Searching for drivers';
+  String get kSearchStageSearchingTitle => 'ஓட்டுநர்களைத் தேடுகிறது';
 
   @override
-  String get kSearchStageSearchingSubtitle => 'All drivers verified';
+  String get kSearchStageSearchingSubtitle =>
+      'அனைத்து ஓட்டுநர்களும் சரிபார்க்கப்பட்டவர்கள்';
 
   @override
-  String get kSearchStageOfferingTitle => 'Offering your fare';
+  String get kSearchStageOfferingTitle => 'உங்கள் கட்டணத்தை வழங்குகிறது';
 
   @override
   String get kSearchStageOfferingSubtitle =>
-      'Drivers nearby can see your price';
+      'அருகிலுள்ள ஓட்டுநர்கள் உங்கள் விலையைப் பார்க்கலாம்';
 
   @override
-  String get kSearchStageWaitingTitle => 'Waiting for responses';
+  String get kSearchStageWaitingTitle => 'பதில்களுக்காகக் காத்திருக்கிறது';
 
   @override
-  String get kSearchStageWaitingSubtitle => 'You choose your driver';
+  String get kSearchStageWaitingSubtitle =>
+      'உங்கள் ஓட்டுநரை நீங்களே தேர்வு செய்யுங்கள்';
 
   @override
-  String get kSearchStageFurtherTitle => 'Searching further';
+  String get kSearchStageFurtherTitle => 'மேலும் தொலைவில் தேடுகிறது';
 
   @override
-  String get kSearchStageFurtherSubtitle => 'Expanding search area';
+  String get kSearchStageFurtherSubtitle => 'தேடல் பகுதியை விரிவாக்குகிறது';
 
   @override
-  String get kSearchStageSendingTitle => 'Sending your request';
+  String get kSearchStageSendingTitle => 'உங்கள் கோரிக்கையை அனுப்புகிறது';
 
   @override
-  String get kSearchStageSendingSubtitle => 'Drivers nearby can see your ride';
+  String get kSearchStageSendingSubtitle =>
+      'அருகிலுள்ள ஓட்டுநர்கள் உங்கள் பயணத்தைப் பார்க்கலாம்';
 
   @override
   String get kTripStartWrongCode =>
-      'That code is not correct. Ask the passenger to check it in their app.';
+      'அந்தக் குறியீடு சரியில்லை. பயணியை அவரது செயலியில் சரிபார்க்கச் சொல்லுங்கள்.';
 
   @override
   String kTripStartTooManyTries(String minutes) {
-    return 'Too many wrong codes. Try again in $minutes min, or ask the passenger to contact support.';
+    return 'தவறான குறியீடுகள் அதிகம். $minutes நிமிடத்தில் மீண்டும் முயற்சிக்கவும், அல்லது உதவிக் குழுவைத் தொடர்புகொள்ளப் பயணியிடம் சொல்லுங்கள்.';
   }
 
   @override
-  String get kPartnerDocCheckNotUploaded => 'not uploaded';
+  String get kPartnerDocCheckNotUploaded => 'பதிவேற்றப்படவில்லை';
 
   @override
-  String get kPartnerDocCheckRejected => 'rejected';
+  String get kPartnerDocCheckRejected => 'நிராகரிக்கப்பட்டது';
 
   @override
-  String get kPartnerDocCheckExpired => 'expired';
+  String get kPartnerDocCheckExpired => 'காலாவதியானது';
 
   @override
   String kPartnerDocCheckMore(String count) {
-    return '• +$count more';
+    return '• மேலும் +$count';
   }
 
   @override
   String kReferralMessage(String code, String link) {
-    return 'Join me on GET.ride!\n\nSign up with my referral code $code and we both earn bonus GET.coin to spend on rides.\n\n$link';
+    return 'GET.ride-இல் என்னுடன் சேருங்கள்!\n\nஎனது பரிந்துரைக் குறியீடு $code மூலம் பதிவு செய்யுங்கள், பயணங்களுக்குச் செலவிட நாம் இருவரும் போனஸ் GET.coin பெறுவோம்.\n\n$link';
   }
 
   @override
-  String get kReferralInvitedToRide => 'You\'re invited to ride';
+  String get kReferralInvitedToRide => 'பயணம் செய்ய உங்களுக்கு அழைப்பு';
 
   @override
   String kReferralNameInviting(String name) {
-    return '$name is inviting you to ride';
+    return '$name உங்களைப் பயணம் செய்ய அழைக்கிறார்';
   }
 
   @override
   String kReferralAppliedBonus(String coins) {
-    return 'Referral applied. Welcome bonus: $coins added to your GET.coin.';
+    return 'பரிந்துரை பயன்படுத்தப்பட்டது. வரவேற்பு போனஸ்: $coins உங்கள் GET.coin-இல் சேர்க்கப்பட்டது.';
   }
 
   @override
-  String get kReferralApplied => 'Referral applied.';
+  String get kReferralApplied => 'பரிந்துரை பயன்படுத்தப்பட்டது.';
 
   @override
-  String get kReferralNotFound => 'That referral code wasn\'t found.';
+  String get kReferralNotFound => 'அந்தப் பரிந்துரைக் குறியீடு கிடைக்கவில்லை.';
 
   @override
-  String get kReferralOwnCode => 'You can\'t use your own referral code.';
+  String get kReferralOwnCode =>
+      'உங்கள் சொந்தப் பரிந்துரைக் குறியீட்டைப் பயன்படுத்த முடியாது.';
 
   @override
   String get kReferralAlreadyApplied =>
-      'A referral code was already applied to this account.';
+      'இந்தக் கணக்கில் ஏற்கனவே ஒரு பரிந்துரைக் குறியீடு பயன்படுத்தப்பட்டுள்ளது.';
 
   @override
-  String get kReferralOff => 'Referral rewards are switched off right now.';
+  String get kReferralOff => 'பரிந்துரை வெகுமதிகள் இப்போது முடக்கப்பட்டுள்ளன.';
 
   @override
   String get kReferralNewOnly =>
-      'Referral codes can only be used when an account is new.';
+      'கணக்கு புதியதாக இருக்கும்போது மட்டுமே பரிந்துரைக் குறியீடுகளைப் பயன்படுத்த முடியும்.';
 
   @override
   String get kReferralSignInAgain =>
-      'Sign in again to apply the referral code.';
+      'பரிந்துரைக் குறியீட்டைப் பயன்படுத்த மீண்டும் உள்நுழையவும்.';
 
   @override
   String get kReferralCouldNotApply =>
-      'The referral code couldn\'t be applied.';
+      'பரிந்துரைக் குறியீட்டைப் பயன்படுத்த முடியவில்லை.';
 
   @override
   String kReferralBonusBoth(String friendCoins, String yourCoins) {
-    return 'Invite a friend: they get $friendCoins and you get $yourCoins when they sign up with your code.';
+    return 'நண்பரை அழையுங்கள்: அவர் உங்கள் குறியீட்டுடன் பதிவு செய்யும்போது அவருக்கு $friendCoins, உங்களுக்கு $yourCoins கிடைக்கும்.';
   }
 
   @override
   String kReferralBonusFriend(String coins) {
-    return 'Invite a friend: they get $coins when they sign up with your code.';
+    return 'நண்பரை அழையுங்கள்: அவர் உங்கள் குறியீட்டுடன் பதிவு செய்யும்போது அவருக்கு $coins கிடைக்கும்.';
   }
 
   @override
   String kReferralBonusYou(String coins) {
-    return 'Invite a friend: you get $coins when they sign up with your code.';
+    return 'நண்பரை அழையுங்கள்: அவர் உங்கள் குறியீட்டுடன் பதிவு செய்யும்போது உங்களுக்கு $coins கிடைக்கும்.';
   }
 
   @override
   String kReferralSignupHint(String coins) {
-    return 'Invited by a friend? You get $coins.';
+    return 'நண்பர் அழைத்தாரா? உங்களுக்கு $coins கிடைக்கும்.';
   }
 
   @override
   String kHourlyHireHours(String hours) {
-    return '$hours hr';
+    return '$hours மணி';
   }
 
   @override
   String kHourlyHireMinutes(String minutes) {
-    return '$minutes min';
+    return '$minutes நிமி';
   }
 
   @override
   String kHourlyHireHoursMinutes(String hours, String minutes) {
-    return '$hours hr $minutes min';
+    return '$hours மணி $minutes நிமி';
   }
 
   @override
   String kHourlyHireTitle(String hours) {
-    return 'Hourly hire · $hours';
+    return 'மணிநேர வாடகை · $hours';
   }
 
   @override
   String kHourlyHireRateLine(String rate, String km) {
-    return '$rate / hr · $km km included';
+    return '$rate / மணி · $km கி.மீ. உட்பட';
   }
 
   @override
   String kHourlyHireTermsLine(String overtime, String extraKm) {
-    return 'Overtime $overtime / hr, extra km $extraKm / km, fuel included';
+    return 'கூடுதல் நேரம் $overtime / மணி, கூடுதல் கி.மீ. $extraKm / கி.மீ., எரிபொருள் உட்பட';
   }
 
   @override
-  String get kHourlyHireHire => 'Hire';
+  String get kHourlyHireHire => 'வாடகை';
 
   @override
   String kHourlyHireDayHeading(String title, String day, String days) {
-    return '$title · day $day of $days';
+    return '$title · $days நாட்களில் நாள் $day';
   }
 
   @override
   String kHourlyHireUsedOf(String used, String total) {
-    return '$used of $total';
+    return '$total இல் $used';
   }
 
   @override
   String kHourlyHireLine(String hours) {
-    return 'Hourly hire $hours';
+    return 'மணிநேர வாடகை $hours';
   }
 
   @override
   String kHourlyHireSpan(String title, String start, String end) {
-    return '$title, $start to $end';
+    return '$title, $start முதல் $end வரை';
   }
 
   @override
   String get kHourlyHireErrOff =>
-      'Hiring a driver by the hour is not available.';
+      'மணிநேர அடிப்படையில் ஓட்டுநரை வாடகைக்கு எடுக்கும் வசதி இல்லை.';
 
   @override
   String get kHourlyHireErrServiceOff =>
-      'This vehicle can\'t be hired by the hour here. Choose another.';
+      'இந்த வாகனத்தை இங்கே மணிநேர வாடகைக்கு எடுக்க முடியாது. வேறொன்றைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kHourlyHireErrNoRate =>
-      'This vehicle has no hourly price here yet. Choose another.';
+      'இந்த வாகனத்துக்கு இங்கே இன்னும் மணிநேர விலை இல்லை. வேறொன்றைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kHourlyHireErrHours =>
-      'Choose a number of hours within the range shown.';
+      'காட்டப்பட்ட வரம்புக்குள் மணிநேர எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kHourlyHireErrCash =>
-      'Hourly hire is paid in the app. Choose GET.wallet.';
+      'மணிநேர வாடகை செயலியில் செலுத்தப்படும். GET.wallet-ஐத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kHourlyHireErrNowOff =>
-      'Hourly hire can only be booked for later.';
+      'மணிநேர வாடகையைப் பிந்தைய நேரத்துக்கு மட்டுமே முன்பதிவு செய்ய முடியும்.';
 
   @override
   String get kHourlyHireErrLaterOff =>
-      'Hourly hire can\'t be booked for later.';
+      'மணிநேர வாடகையைப் பிந்தைய நேரத்துக்கு முன்பதிவு செய்ய முடியாது.';
 
   @override
   String get kHourlyHireErrBusiness =>
-      'This hire can\'t be charged to a business account.';
+      'இந்த வாடகையை வணிகக் கணக்கில் வசூலிக்க முடியாது.';
 
   @override
   String get kHourlyHireErrBalance =>
-      'Top up your GET.wallet: the hire price is held until the hire ends.';
+      'உங்கள் GET.wallet-ஐ டாப் அப் செய்யவும்: வாடகை முடியும் வரை வாடகை விலை நிறுத்தி வைக்கப்படும்.';
 
   @override
   String get kHourlyHireErrExtendPending =>
-      'An extension is already waiting for an answer.';
+      'ஒரு நீட்டிப்பு ஏற்கனவே பதிலுக்காகக் காத்திருக்கிறது.';
 
   @override
-  String get kHourlyHireErrExtendGone => 'This extension was already answered.';
+  String get kHourlyHireErrExtendGone =>
+      'இந்த நீட்டிப்புக்கு ஏற்கனவே பதிலளிக்கப்பட்டது.';
 
   @override
-  String get kHourlyHireErrExtendChoice => 'Choose one of the times offered.';
+  String get kHourlyHireErrExtendChoice =>
+      'வழங்கப்பட்ட நேரங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kHourlyHireErrNotOn => 'This hire is not on the go.';
+  String get kHourlyHireErrNotOn => 'இந்த வாடகை நடப்பில் இல்லை.';
 
   @override
-  String get kHourlyHireErrKm => 'Enter the km driven (0 to 5000).';
+  String get kHourlyHireErrKm =>
+      'ஓட்டிய கி.மீ.-ஐ உள்ளிடவும் (0 முதல் 5000 வரை).';
 
   @override
   String get kHourlyHireErrDriverOff =>
-      'Turn on \"Take hourly hire\" in your preferences to take hourly hires.';
+      'மணிநேர வாடகைகளை ஏற்க, உங்கள் விருப்பங்களில் \"மணிநேர வாடகையை ஏற்கவும்\" என்பதை இயக்கவும்.';
 
   @override
-  String get kHourlyHireErrFixedFare => 'Hourly hire is at a fixed price.';
+  String get kHourlyHireErrFixedFare => 'மணிநேர வாடகை நிலையான விலையில் உள்ளது.';
 
   @override
-  String get kHourlyHireErrEndUse => 'Use End hire to finish an hourly hire.';
+  String get kHourlyHireErrEndUse =>
+      'மணிநேர வாடகையை முடிக்க \"வாடகையை முடி\" என்பதைப் பயன்படுத்தவும்.';
 
   @override
   String get kHourlyHireEarlyEndBooked =>
-      'Ending early still pays the hours booked.';
+      'முன்கூட்டியே முடித்தாலும் முன்பதிவு செய்த மணிநேரங்களுக்குச் செலுத்த வேண்டும்.';
 
   @override
   String kHourlyHireEarlyEndMinimum(String hours) {
-    return 'Ending early pays the hours used, at least $hours.';
+    return 'முன்கூட்டியே முடித்தால் பயன்படுத்திய மணிநேரங்களுக்குச் செலுத்த வேண்டும், குறைந்தது $hours.';
   }
 
   @override
-  String get kHourlyHireEarlyEndUsed => 'Ending early pays the hours used.';
+  String get kHourlyHireEarlyEndUsed =>
+      'முன்கூட்டியே முடித்தால் பயன்படுத்திய மணிநேரங்களுக்குச் செலுத்த வேண்டும்.';
 
   @override
-  String get kMultiDayHireMon => 'Mon';
+  String get kMultiDayHireMon => 'திங்';
 
   @override
-  String get kMultiDayHireTue => 'Tue';
+  String get kMultiDayHireTue => 'செவ்';
 
   @override
-  String get kMultiDayHireWed => 'Wed';
+  String get kMultiDayHireWed => 'புத';
 
   @override
-  String get kMultiDayHireThu => 'Thu';
+  String get kMultiDayHireThu => 'வியா';
 
   @override
-  String get kMultiDayHireFri => 'Fri';
+  String get kMultiDayHireFri => 'வெள்';
 
   @override
-  String get kMultiDayHireSat => 'Sat';
+  String get kMultiDayHireSat => 'சனி';
 
   @override
-  String get kMultiDayHireSun => 'Sun';
+  String get kMultiDayHireSun => 'ஞாயி';
 
   @override
-  String get kMultiDayHireDayOne => '1 day';
+  String get kMultiDayHireDayOne => '1 நாள்';
 
   @override
   String kMultiDayHireDaysMany(String count) {
-    return '$count days';
+    return '$count நாட்கள்';
   }
 
   @override
-  String get kMultiDayHireWeekOne => '1 week';
+  String get kMultiDayHireWeekOne => '1 வாரம்';
 
   @override
   String kMultiDayHireWeeksMany(String count) {
-    return '$count weeks';
+    return '$count வாரங்கள்';
   }
 
   @override
-  String get kMultiDayHireMonthOne => '1 month';
+  String get kMultiDayHireMonthOne => '1 மாதம்';
 
   @override
   String kMultiDayHireMonthsMany(String count) {
-    return '$count months';
+    return '$count மாதங்கள்';
   }
 
   @override
   String kMultiDayHireLeadHours(String hours) {
-    return 'Book at least $hours hours ahead.';
+    return 'குறைந்தது $hours மணிநேரம் முன்னதாக முன்பதிவு செய்யவும்.';
   }
 
   @override
   String kMultiDayHireAheadDays(String days) {
-    return 'Book up to $days days ahead.';
+    return '$days நாட்கள் முன்னதாக வரை முன்பதிவு செய்யலாம்.';
   }
 
   @override
-  String get kMultiDayHireMealAllowance => 'Meal allowance';
+  String get kMultiDayHireMealAllowance => 'உணவுப் படி';
 
   @override
-  String get kMultiDayHireOvernightAllowance => 'Overnight allowance';
+  String get kMultiDayHireOvernightAllowance => 'இரவுத் தங்கல் படி';
 
   @override
-  String get kMultiDayHireStatusEachDay => 'Finding a driver for each day';
+  String get kMultiDayHireStatusEachDay =>
+      'ஒவ்வொரு நாளுக்கும் ஓட்டுநரைத் தேடுகிறது';
 
   @override
-  String get kMultiDayHireStatusEndingEarly => 'Ending early, with notice';
+  String get kMultiDayHireStatusEndingEarly =>
+      'அறிவிப்புடன் முன்கூட்டியே முடிகிறது';
 
   @override
-  String get kMultiDayHireStatusEveryDay => 'Finding a driver for every day';
+  String get kMultiDayHireStatusEveryDay =>
+      'எல்லா நாட்களுக்கும் ஓட்டுநரைத் தேடுகிறது';
 
   @override
-  String get kMultiDayHireStatusConfirmed => 'Driver confirmed';
+  String get kMultiDayHireStatusConfirmed => 'ஓட்டுநர் உறுதிசெய்யப்பட்டார்';
 
   @override
-  String get kMultiDayHireStatusOnTheGo => 'On the go';
+  String get kMultiDayHireStatusOnTheGo => 'நடப்பில் உள்ளது';
 
   @override
-  String get kMultiDayHireStatusCompleted => 'Completed';
+  String get kMultiDayHireStatusCompleted => 'நிறைவடைந்தது';
 
   @override
-  String get kMultiDayHireStatusCancelled => 'Cancelled';
+  String get kMultiDayHireStatusCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kMultiDayHireStatusNoDriver => 'No driver found';
+  String get kMultiDayHireStatusNoDriver => 'ஓட்டுநர் கிடைக்கவில்லை';
 
   @override
   String get kMultiDayHirePayBusiness =>
-      'Charged to the business account, day by day';
+      'வணிகக் கணக்கில், நாள்தோறும் வசூலிக்கப்படும்';
 
   @override
   String kMultiDayHirePaid(String amount) {
-    return 'Paid $amount';
+    return '$amount செலுத்தப்பட்டது';
   }
 
   @override
   String kMultiDayHireDepositPaidBalance(String deposit, String balance) {
-    return 'Deposit $deposit paid, $balance on day 1';
+    return 'முன்பணம் $deposit செலுத்தப்பட்டது, நாள் 1 அன்று $balance';
   }
 
   @override
   String kMultiDayHireDepositPaidDaily(String deposit) {
-    return 'Deposit $deposit paid; the rest is paid as each day ends';
+    return 'முன்பணம் $deposit செலுத்தப்பட்டது; மீதி ஒவ்வொரு நாள் முடிவிலும் செலுத்தப்படும்';
   }
 
   @override
   String kMultiDayHireDayOf(String day, String days) {
-    return 'Day $day of $days';
+    return '$days நாட்களில் நாள் $day';
   }
 
   @override
@@ -35440,7 +35685,7 @@ class AppLocalizationsTa extends AppLocalizations {
     String time,
     String hours,
   ) {
-    return '$length from $date, $time · $hours a day';
+    return '$date, $time முதல் $length · நாளுக்கு $hours';
   }
 
   @override
@@ -35451,87 +35696,88 @@ class AppLocalizationsTa extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return '$length from $date, $time · $weekdays · $hours a day';
+    return '$date, $time முதல் $length · $weekdays · நாளுக்கு $hours';
   }
 
   @override
-  String get kMultiDayHireNoDay => 'No day';
+  String get kMultiDayHireNoDay => 'நாள் இல்லை';
 
   @override
-  String get kMultiDayHireEveryDay => 'Every day';
+  String get kMultiDayHireEveryDay => 'ஒவ்வொரு நாளும்';
 
   @override
   String kMultiDayHireDayRange(String first, String last) {
-    return '$first to $last';
+    return '$first முதல் $last வரை';
   }
 
   @override
-  String get kMultiDayHireLateDeposit => 'After that the deposit is kept.';
+  String get kMultiDayHireLateDeposit =>
+      'அதன் பிறகு முன்பணம் திருப்பித் தரப்படாது.';
 
   @override
   String kMultiDayHireLatePercent(String percent) {
-    return 'After that $percent% of the price is kept.';
+    return 'அதன் பிறகு விலையில் $percent% திருப்பித் தரப்படாது.';
   }
 
   @override
   String get kMultiDayHireLateFirstDay =>
-      'After that the first day is charged.';
+      'அதன் பிறகு முதல் நாளுக்குக் கட்டணம் வசூலிக்கப்படும்.';
 
   @override
   String get kMultiDayHireErrDays =>
-      'Choose a number of days within the range shown.';
+      'காட்டப்பட்ட வரம்புக்குள் நாட்களின் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kMultiDayHireErrPeriods =>
-      'Choose a number of weeks or months within the range shown.';
+      'காட்டப்பட்ட வரம்புக்குள் வாரங்கள் அல்லது மாதங்களின் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kMultiDayHireErrWeekdays =>
-      'Choose the days of the week with at least one working day.';
+      'குறைந்தது ஒரு வேலை நாளுடன் வாரத்தின் நாட்களைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kMultiDayHireErrDepositOff =>
-      'This hire is paid in full when you book it.';
+      'இந்த வாடகைக்கு முன்பதிவு செய்யும்போதே முழுமையாகச் செலுத்த வேண்டும்.';
 
   @override
-  String get kMultiDayHireErrLead => 'Choose a later first day.';
+  String get kMultiDayHireErrLead => 'பிந்தைய முதல் நாளைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kMultiDayHireErrAhead => 'Choose a sooner first day.';
+  String get kMultiDayHireErrAhead => 'முந்தைய முதல் நாளைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kMultiDayHireErrPay =>
-      'This hire is paid from GET.wallet, or charged to a business account.';
+      'இந்த வாடகை GET.wallet-இலிருந்து செலுத்தப்படும், அல்லது வணிகக் கணக்கில் வசூலிக்கப்படும்.';
 
   @override
   String get kMultiDayHireErrPrepayOff =>
-      'Paying the whole hire now is not offered. Pay the deposit.';
+      'முழு வாடகையையும் இப்போது செலுத்தும் வசதி இல்லை. முன்பணம் செலுத்தவும்.';
 
   @override
   String get kMultiDayHireErrBookingLimit =>
-      'You already have as many hires booked as allowed.';
+      'அனுமதிக்கப்பட்ட அளவு வாடகைகளை ஏற்கனவே முன்பதிவு செய்துள்ளீர்கள்.';
 
   @override
   String get kMultiDayHireErrWholeBooking =>
-      'This hire is taken for all its days: accept it from the hire\'s card.';
+      'இந்த வாடகை அதன் எல்லா நாட்களுக்கும் சேர்த்து ஏற்கப்படும்: வாடகையின் அட்டையிலிருந்து ஏற்கவும்.';
 
   @override
   String get kMultiDayHireErrBookingCancel =>
-      'Cancel the hire from its booking: its days are cancelled together.';
+      'வாடகையை அதன் முன்பதிவிலிருந்து ரத்துசெய்யவும்: அதன் நாட்கள் அனைத்தும் சேர்ந்து ரத்தாகும்.';
 
   @override
   String kPartnerTypeRulesEnterYear(String type, String years) {
-    return 'Enter the vehicle\'s year: vehicles for $type must be at most $years years old.';
+    return 'வாகனத்தின் ஆண்டை உள்ளிடவும்: $type-க்கான வாகனங்கள் அதிகபட்சம் $years ஆண்டுகள் பழையதாக இருக்க வேண்டும்.';
   }
 
   @override
   String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
-    return 'Enter the vehicle\'s year: vehicles for $type in $place must be at most $years years old.';
+    return 'வாகனத்தின் ஆண்டை உள்ளிடவும்: $place-இல் $type-க்கான வாகனங்கள் அதிகபட்சம் $years ஆண்டுகள் பழையதாக இருக்க வேண்டும்.';
   }
 
   @override
   String kPartnerTypeRulesTooOld(String type, String years, String age) {
-    return 'Vehicles for $type must be at most $years years old (this one is $age).';
+    return '$type-க்கான வாகனங்கள் அதிகபட்சம் $years ஆண்டுகள் பழையதாக இருக்க வேண்டும் (இதன் வயது $age).';
   }
 
   @override
@@ -35541,1066 +35787,1101 @@ class AppLocalizationsTa extends AppLocalizations {
     String years,
     String age,
   ) {
-    return 'Vehicles for $type in $place must be at most $years years old (this one is $age).';
+    return '$place-இல் $type-க்கான வாகனங்கள் அதிகபட்சம் $years ஆண்டுகள் பழையதாக இருக்க வேண்டும் (இதன் வயது $age).';
   }
 
   @override
   String get kPartnerTypeRulesHailNotOffered =>
-      'Street hail is not offered for your Partner Service type here. Use the app for e-hailing jobs instead.';
+      'உங்கள் Partner Service வகைக்கு இங்கே சாலையில் அழைப்பு வழங்கப்படவில்லை. அதற்குப் பதிலாக இ-ஹெய்லிங் வேலைகளுக்குச் செயலியைப் பயன்படுத்தவும்.';
 
   @override
   String kPromoCodesPercentOff(String percent) {
-    return '$percent% off';
+    return '$percent% தள்ளுபடி';
   }
 
   @override
   String kPromoCodesPercentOffUpTo(String percent, String max) {
-    return '$percent% off (up to $max)';
+    return '$percent% தள்ளுபடி (அதிகபட்சம் $max)';
   }
 
   @override
   String kPromoCodesAmountOff(String amount) {
-    return '$amount off';
+    return '$amount தள்ளுபடி';
   }
 
   @override
-  String get kPromoCodesNotValid => 'This code isn\'t valid.';
+  String get kPromoCodesNotValid => 'இந்தக் குறியீடு செல்லாது.';
 
   @override
-  String get kPromoCodesNotActiveYet => 'This code isn\'t active yet.';
+  String get kPromoCodesNotActiveYet =>
+      'இந்தக் குறியீடு இன்னும் செயலில் இல்லை.';
 
   @override
-  String get kPromoCodesExpired => 'This code has expired.';
+  String get kPromoCodesExpired => 'இந்தக் குறியீடு காலாவதியாகிவிட்டது.';
 
   @override
   String get kPromoCodesRideType =>
-      'This code can\'t be used on this kind of ride.';
+      'இந்த வகைப் பயணத்தில் இந்தக் குறியீட்டைப் பயன்படுத்த முடியாது.';
 
   @override
   String get kPromoCodesNotForYou =>
-      'This code isn\'t available on your account.';
+      'இந்தக் குறியீடு உங்கள் கணக்கில் கிடைக்காது.';
 
   @override
   String get kPromoCodesFirstRideOnly =>
-      'This code is for your first ride only.';
+      'இந்தக் குறியீடு உங்கள் முதல் பயணத்துக்கு மட்டுமே.';
 
   @override
-  String get kPromoCodesNotNow => 'This code can\'t be used at this time.';
+  String get kPromoCodesNotNow =>
+      'இந்த நேரத்தில் இந்தக் குறியீட்டைப் பயன்படுத்த முடியாது.';
 
   @override
   String get kPromoCodesOutsideArea =>
-      'This code doesn\'t apply to this pickup or drop-off.';
+      'இந்த எடுக்கும் இடம் அல்லது இறக்கும் இடத்துக்கு இந்தக் குறியீடு பொருந்தாது.';
 
   @override
-  String get kPromoCodesService => 'This code doesn\'t apply to this service.';
+  String get kPromoCodesService =>
+      'இந்தச் சேவைக்கு இந்தக் குறியீடு பொருந்தாது.';
 
   @override
-  String get kPromoCodesMinFare => 'The fare is under this code\'s minimum.';
+  String get kPromoCodesMinFare =>
+      'கட்டணம் இந்தக் குறியீட்டின் குறைந்தபட்சத்துக்குக் கீழே உள்ளது.';
 
   @override
-  String get kPromoCodesUsedUp => 'This code has been fully used.';
+  String get kPromoCodesUsedUp =>
+      'இந்தக் குறியீடு முழுமையாகப் பயன்படுத்தப்பட்டுவிட்டது.';
 
   @override
-  String get kPromoCodesUsedByYou => 'You\'ve already used this code.';
+  String get kPromoCodesUsedByYou =>
+      'நீங்கள் ஏற்கனவே இந்தக் குறியீட்டைப் பயன்படுத்திவிட்டீர்கள்.';
 
   @override
   String get kPromoCodesRateLimited =>
-      'Too many tries. Please wait a few minutes and try again.';
+      'முயற்சிகள் அதிகம். சில நிமிடங்கள் காத்திருந்து மீண்டும் முயற்சிக்கவும்.';
 
   @override
   String get kPromoCodesEndedEarly =>
-      'The trip ended early, so the promo was not applied.';
+      'பயணம் முன்கூட்டியே முடிந்ததால், ப்ரோமோ பயன்படுத்தப்படவில்லை.';
 
   @override
-  String get kPromoCodesCantUse => 'This code can\'t be used on this ride.';
+  String get kPromoCodesCantUse =>
+      'இந்தப் பயணத்தில் இந்தக் குறியீட்டைப் பயன்படுத்த முடியாது.';
 
   @override
   String kPromoCodesPayAbout(String amount) {
-    return 'You pay about $amount after promo';
+    return 'ப்ரோமோவுக்குப் பிறகு சுமார் $amount செலுத்துவீர்கள்';
   }
 
   @override
-  String get kRiderAudioDriverLine => 'Audio protection on (rider)';
+  String get kRiderAudioDriverLine => 'ஒலிப் பாதுகாப்பு இயக்கத்தில் (பயணி)';
 
   @override
   String kRiderAudioDays(String days) {
-    return '$days days';
+    return '$days நாட்கள்';
   }
 
   @override
   String kRiderAudioHours(String hours) {
-    return '$hours h';
+    return '$hours மணி';
   }
 
   @override
   String kRiderAudioSummary(String keep) {
-    return 'Records on your phone during the trip; kept $keep, never played in the app; support can ask for it if you report the trip';
+    return 'பயணத்தின்போது உங்கள் தொலைபேசியில் பதிவுசெய்யும்; $keep வைக்கப்படும், செயலியில் ஒருபோதும் இயக்கப்படாது; நீங்கள் பயணத்தைப் புகாரளித்தால் உதவிக் குழு அதைக் கேட்கலாம்';
   }
 
   @override
-  String get kRiderAudioNotOffered => 'Not offered here';
+  String get kRiderAudioNotOffered => 'இங்கே வழங்கப்படவில்லை';
 
   @override
   String kRiderAudioConsent(String keep) {
-    return 'When on, your trip is recorded with your phone\'s microphone from the moment your driver starts the trip until the ride ends. The recording is encrypted and stays on your phone for $keep, then it is deleted. You can\'t play it in the app. It is only sent to our team if a ride is reported to support and an agent asks for it. Your driver sees that audio protection is on.';
+    return 'இயக்கத்தில் இருக்கும்போது, உங்கள் ஓட்டுநர் பயணத்தைத் தொடங்கியது முதல் பயணம் முடியும் வரை உங்கள் தொலைபேசியின் மைக்ரோஃபோன் மூலம் உங்கள் பயணம் பதிவுசெய்யப்படும். பதிவு மறையாக்கம் செய்யப்பட்டு $keep உங்கள் தொலைபேசியில் இருக்கும், பின்னர் நீக்கப்படும். அதைச் செயலியில் இயக்க முடியாது. ஒரு பயணம் உதவிக் குழுவிடம் புகாரளிக்கப்பட்டு, முகவர் கேட்டால் மட்டுமே அது எங்கள் குழுவுக்கு அனுப்பப்படும். ஒலிப் பாதுகாப்பு இயக்கத்தில் இருப்பதை உங்கள் ஓட்டுநர் காண்பார்.';
   }
 
   @override
   String get kRiderAudioPrivacyLine =>
-      'By turning this on, you agree to the processing of personal data for audio protection, and you tell your driver the trip is recorded, in line with the Privacy Notice.';
+      'இதை இயக்குவதன் மூலம், தனியுரிமை அறிவிப்பின்படி ஒலிப் பாதுகாப்புக்காகத் தனிப்பட்ட தரவைச் செயலாக்க ஒப்புக்கொள்கிறீர்கள், மேலும் பயணம் பதிவுசெய்யப்படுவதை உங்கள் ஓட்டுநருக்குத் தெரிவிக்கிறீர்கள்.';
 
   @override
-  String get kTripHandoverAnotherDriverNearby => 'another driver nearby';
+  String get kTripHandoverAnotherDriverNearby => 'அருகிலுள்ள வேறொரு ஓட்டுநர்';
 
   @override
-  String get kTripHandoverAnotherDriver => 'another driver';
+  String get kTripHandoverAnotherDriver => 'வேறொரு ஓட்டுநர்';
 
   @override
   String get kTripHandoverWaitingPassenger =>
-      'Waiting for the passenger to approve';
+      'பயணியின் அனுமதிக்காகக் காத்திருக்கிறது';
 
   @override
   String get kTripHandoverAskingNearby =>
-      'Asking partners nearby: the first to accept takes it';
+      'அருகிலுள்ள கூட்டாளர்களிடம் கேட்கிறது: முதலில் ஏற்பவர் அதை எடுப்பார்';
 
   @override
-  String get kTripHandoverWaitingPartner => 'Waiting for the partner to accept';
+  String get kTripHandoverWaitingPartner =>
+      'கூட்டாளர் ஏற்பதற்காகக் காத்திருக்கிறது';
 
   @override
   String kTripHandoverWaitingFor(String name) {
-    return 'Waiting for $name to accept';
+    return '$name ஏற்பதற்காகக் காத்திருக்கிறது';
   }
 
   @override
   String get kTripHandoverAnotherTakingOver =>
-      'Another partner is taking over the trip';
+      'வேறொரு கூட்டாளர் பயணத்தைப் பொறுப்பேற்கிறார்';
 
   @override
   String kTripHandoverNameTakingOver(String name) {
-    return '$name is taking over the trip';
+    return '$name பயணத்தைப் பொறுப்பேற்கிறார்';
   }
 
   @override
   String get kTripHandoverDeclinedRider =>
-      'The passenger would rather you finish the trip';
+      'நீங்களே பயணத்தை முடிக்க வேண்டும் என்று பயணி விரும்புகிறார்';
 
   @override
   String get kTripHandoverDeclinedDriver =>
-      'No partner took it. Please carry on.';
+      'எந்தக் கூட்டாளரும் ஏற்கவில்லை. தயவுசெய்து தொடருங்கள்.';
 
   @override
-  String get kTripHandoverWithdrew => 'You withdrew it';
+  String get kTripHandoverWithdrew => 'நீங்கள் அதைத் திரும்பப் பெற்றீர்கள்';
 
   @override
-  String get kTripHandoverExpired => 'No answer in time. Please carry on.';
+  String get kTripHandoverExpired =>
+      'நேரத்துக்குள் பதில் இல்லை. தயவுசெய்து தொடருங்கள்.';
 
   @override
   String kTripHandoverShareAdded(String amount) {
-    return '$amount added to your GET credit';
+    return '$amount உங்கள் GET credit-இல் சேர்க்கப்பட்டது';
   }
 
   @override
   String get kTripHandoverShareSome =>
-      'You\'ll get a share of the trip\'s net earnings';
+      'பயணத்தின் நிகர வருமானத்தில் ஒரு பங்கு உங்களுக்குக் கிடைக்கும்';
 
   @override
   String kTripHandoverSharePercent(String percent) {
-    return 'You\'ll get $percent% of the trip\'s net earnings';
+    return 'பயணத்தின் நிகர வருமானத்தில் $percent% உங்களுக்குக் கிடைக்கும்';
   }
 
   @override
   String get kTripHandoverOfferTitle =>
-      'A driver needs you to take over a trip';
+      'ஒரு பயணத்தைப் பொறுப்பேற்க ஓர் ஓட்டுநருக்கு நீங்கள் தேவை';
 
   @override
   String kTripHandoverOfferTitleName(String name) {
-    return '$name needs you to take over a trip';
+    return 'ஒரு பயணத்தைப் பொறுப்பேற்க $name-க்கு நீங்கள் தேவை';
   }
 
   @override
   String kTripHandoverTerms(String fare, String percent) {
-    return '$fare fare · you collect it and pass $percent% of the net to them';
+    return 'கட்டணம் $fare · நீங்கள் வசூலித்து நிகரத்தில் $percent% அவருக்குக் கொடுப்பீர்கள்';
   }
 
   @override
   String kTripHandoverTermsName(String fare, String percent, String name) {
-    return '$fare fare · you collect it and pass $percent% of the net to $name';
+    return 'கட்டணம் $fare · நீங்கள் வசூலித்து நிகரத்தில் $percent% $name-க்குக் கொடுப்பீர்கள்';
   }
 
   @override
-  String get kTripSafetyInCarTitle => 'Are you in the car?';
+  String get kTripSafetyInCarTitle => 'நீங்கள் காரில் இருக்கிறீர்களா?';
 
   @override
   String get kTripSafetyInCarBody =>
-      'Your trip has started, but your phone didn\'t seem to be with your driver.';
+      'உங்கள் பயணம் தொடங்கிவிட்டது, ஆனால் உங்கள் தொலைபேசி உங்கள் ஓட்டுநருடன் இருப்பதாகத் தெரியவில்லை.';
 
   @override
-  String get kTripSafetyInCarOk => 'Yes, I\'m in the car';
+  String get kTripSafetyInCarOk => 'ஆம், நான் காரில் இருக்கிறேன்';
 
   @override
-  String get kTripSafetyApartTitle => 'Are you still on your trip?';
+  String get kTripSafetyApartTitle =>
+      'நீங்கள் இன்னும் பயணத்தில் இருக்கிறீர்களா?';
 
   @override
   String get kTripSafetyApartBody =>
-      'Your phone and your driver\'s seem to be apart.';
+      'உங்கள் தொலைபேசியும் உங்கள் ஓட்டுநரின் தொலைபேசியும் விலகி இருப்பதாகத் தெரிகிறது.';
 
   @override
-  String get kTripSafetyApartOk => 'I\'m OK';
+  String get kTripSafetyApartOk => 'நான் நலமாக இருக்கிறேன்';
 
   @override
-  String get kTripSafetyLostWaiting => 'Waiting for your driver';
+  String get kTripSafetyLostWaiting => 'உங்கள் ஓட்டுநருக்காகக் காத்திருக்கிறது';
 
   @override
-  String get kTripSafetyLostFound => 'Found';
+  String get kTripSafetyLostFound => 'கண்டுபிடிக்கப்பட்டது';
 
   @override
-  String get kTripSafetyLostNotFound => 'Not found';
+  String get kTripSafetyLostNotFound => 'கண்டுபிடிக்கப்படவில்லை';
 
   @override
-  String get kTripSafetyLostReturned => 'Returned';
+  String get kTripSafetyLostReturned => 'திருப்பித் தரப்பட்டது';
 
   @override
   String get kTripSafetyLostTooLate =>
-      'It\'s too late to report this trip — contact support instead.';
+      'இந்தப் பயணத்தைப் புகாரளிக்க நேரம் கடந்துவிட்டது — அதற்குப் பதிலாக உதவிக் குழுவைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get kTripSafetyLostTooMany =>
-      'You\'ve reported this trip several times today. Contact support for more help.';
+      'இன்று இந்தப் பயணத்தைப் பலமுறை புகாரளித்துள்ளீர்கள். மேலும் உதவிக்கு உதவிக் குழுவைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get kTripSafetyLostOff =>
-      'Lost item reports aren\'t available right now.';
+      'தொலைந்த பொருள் புகார்கள் இப்போது கிடைக்கவில்லை.';
 
   @override
-  String get kTripSafetyLostDescribe => 'Say what you left behind.';
+  String get kTripSafetyLostDescribe =>
+      'நீங்கள் விட்டுச் சென்றதைச் சொல்லுங்கள்.';
 
   @override
   String get kTripSafetyLostSendFailed =>
-      'Couldn\'t send the report. Check your connection and try again.';
+      'புகாரை அனுப்ப முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
 
   @override
-  String get kTripSafetyOffRouteTitle => 'Your car has left the planned route';
+  String get kTripSafetyOffRouteTitle =>
+      'உங்கள் கார் திட்டமிட்ட வழியிலிருந்து விலகிவிட்டது';
 
   @override
   String kTripSafetyOffRouteBodyOne(String metres) {
-    return 'It is $metres m off the route for 1 minute. Is everything OK?';
+    return 'அது 1 நிமிடமாக வழியிலிருந்து $metres மீ. விலகி உள்ளது. எல்லாம் சரியா?';
   }
 
   @override
   String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
-    return 'It is $metres m off the route for $minutes minutes. Is everything OK?';
+    return 'அது $minutes நிமிடங்களாக வழியிலிருந்து $metres மீ. விலகி உள்ளது. எல்லாம் சரியா?';
   }
 
   @override
-  String get kTripSafetyStoppedTitle => 'Your car has stopped';
+  String get kTripSafetyStoppedTitle => 'உங்கள் கார் நின்றுவிட்டது';
 
   @override
   String get kTripSafetyStoppedBodyOne =>
-      'It hasn\'t moved for 1 minute. Is everything OK?';
+      'அது 1 நிமிடமாக நகரவில்லை. எல்லாம் சரியா?';
 
   @override
   String kTripSafetyStoppedBodyMany(String minutes) {
-    return 'It hasn\'t moved for $minutes minutes. Is everything OK?';
+    return 'அது $minutes நிமிடங்களாக நகரவில்லை. எல்லாம் சரியா?';
   }
 
   @override
-  String get kTripSafetyShareAlways => 'Every trip';
+  String get kTripSafetyShareAlways => 'ஒவ்வொரு பயணமும்';
 
   @override
-  String get kTripSafetyShareNight => 'At night only (10 pm to 6 am)';
+  String get kTripSafetyShareNight =>
+      'இரவில் மட்டும் (இரவு 10 முதல் காலை 6 வரை)';
 
   @override
-  String get kTripSafetyShareNever => 'Never';
+  String get kTripSafetyShareNever => 'ஒருபோதும் இல்லை';
 
   @override
-  String get kTripReceiptCommission => 'Commission';
+  String get kTripReceiptCommission => 'கமிஷன்';
 
   @override
   String kTripReceiptCommissionRate(String rate) {
-    return 'Commission ($rate%)';
+    return 'கமிஷன் ($rate%)';
   }
 
   @override
-  String get kTripReceiptBalancePaid => 'Balance paid';
+  String get kTripReceiptBalancePaid => 'செலுத்திய மீதி';
 
   @override
-  String get kTripReceiptTotal => 'Total';
+  String get kTripReceiptTotal => 'மொத்தம்';
 
   @override
-  String get kTripReceiptEndedEarly => 'Ended early';
+  String get kTripReceiptEndedEarly => 'முன்கூட்டியே முடிந்தது';
 
   @override
-  String get kTripReceiptCompleted => 'Completed';
+  String get kTripReceiptCompleted => 'நிறைவடைந்தது';
 
   @override
-  String get kTripReceiptCancelled => 'Cancelled';
+  String get kTripReceiptCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kTripReceiptExpired => 'Expired';
+  String get kTripReceiptExpired => 'காலாவதியானது';
 
   @override
-  String get kTripReceiptTolls => 'Tolls';
+  String get kTripReceiptTolls => 'டோல்';
 
   @override
-  String get kTripReceiptOtherCharges => 'Other charges';
+  String get kTripReceiptOtherCharges => 'பிற கட்டணங்கள்';
 
   @override
   String kTripReceiptOtherChargesNote(String note) {
-    return 'Other charges ($note)';
+    return 'பிற கட்டணங்கள் ($note)';
   }
 
   @override
-  String get kTripReceiptPaidWithCoin => 'Paid with GET.coin';
+  String get kTripReceiptPaidWithCoin => 'GET.coin மூலம் செலுத்தப்பட்டது';
 
   @override
-  String get kTripReceiptPromo => 'Promo';
+  String get kTripReceiptPromo => 'ப்ரோமோ';
 
   @override
   String kTripReceiptPromoCode(String code) {
-    return 'Promo $code';
+    return 'ப்ரோமோ $code';
   }
 
   @override
-  String get kTripReceiptPromoToWallet => 'Promo (to your GET.wallet)';
+  String get kTripReceiptPromoToWallet => 'ப்ரோமோ (உங்கள் GET.wallet-க்கு)';
 
   @override
   String kTripReceiptPromoCodeToWallet(String code) {
-    return 'Promo $code (to your GET.wallet)';
+    return 'ப்ரோமோ $code (உங்கள் GET.wallet-க்கு)';
   }
 
   @override
-  String get kTripReceiptPlusDiscount => 'GET.Plus member discount';
+  String get kTripReceiptPlusDiscount => 'GET.Plus உறுப்பினர் தள்ளுபடி';
 
   @override
   String get kTripReceiptPlusDiscountToWallet =>
-      'GET.Plus member discount (to your GET.wallet)';
+      'GET.Plus உறுப்பினர் தள்ளுபடி (உங்கள் GET.wallet-க்கு)';
 
   @override
-  String get kTripReceiptPassenger => 'Passenger';
+  String get kTripReceiptPassenger => 'பயணி';
 
   @override
-  String get kTripReceiptDriver => 'Driver';
+  String get kTripReceiptDriver => 'ஓட்டுநர்';
 
   @override
-  String get kTripReceiptBookingNo => 'Booking no.';
+  String get kTripReceiptBookingNo => 'முன்பதிவு எண்';
 
   @override
-  String get kTripReceiptStatus => 'Status';
+  String get kTripReceiptStatus => 'நிலை';
 
   @override
-  String get kTripReceiptDate => 'Date';
+  String get kTripReceiptDate => 'தேதி';
 
   @override
-  String get kTripReceiptService => 'Service';
+  String get kTripReceiptService => 'சேவை';
 
   @override
-  String get kTripReceiptPickedUp => 'Picked up';
+  String get kTripReceiptPickedUp => 'ஏற்றிய நேரம்';
 
   @override
-  String get kTripReceiptDroppedOff => 'Dropped off';
+  String get kTripReceiptDroppedOff => 'இறக்கிய நேரம்';
 
   @override
-  String get kTripReceiptTripTime => 'Trip time';
+  String get kTripReceiptTripTime => 'பயண நேரம்';
 
   @override
-  String get kTripReceiptDistance => 'Distance';
+  String get kTripReceiptDistance => 'தூரம்';
 
   @override
-  String get kTripReceiptPlannedDistance => 'Planned distance';
+  String get kTripReceiptPlannedDistance => 'திட்டமிட்ட தூரம்';
 
   @override
-  String get kTripReceiptVehicle => 'Vehicle';
+  String get kTripReceiptVehicle => 'வாகனம்';
 
   @override
-  String get kTripReceiptPayment => 'Payment';
+  String get kTripReceiptPayment => 'கட்டணம் செலுத்துதல்';
 
   @override
-  String get kTripReceiptReason => 'Reason';
+  String get kTripReceiptReason => 'காரணம்';
 
   @override
-  String get kTripReceiptTripFare => 'Trip fare';
+  String get kTripReceiptTripFare => 'பயணக் கட்டணம்';
 
   @override
-  String get kTripReceiptWaitingCharge => 'Waiting charge';
+  String get kTripReceiptWaitingCharge => 'காத்திருப்புக் கட்டணம்';
 
   @override
   String kTripReceiptWaitingLine(String minutes, String free, String rate) {
-    return 'Waiting $minutes min ($free free), $rate a min';
+    return 'காத்திருப்பு $minutes நிமி ($free இலவசம்), நிமிடத்துக்கு $rate';
   }
 
   @override
-  String get kCityToCityStatusOpen => 'Waiting for offers';
+  String get kCityToCityStatusOpen => 'சலுகைகளுக்காகக் காத்திருக்கிறது';
 
   @override
-  String get kCityToCityStatusOffered => 'Offers in';
+  String get kCityToCityStatusOffered => 'சலுகைகள் வந்துள்ளன';
 
   @override
-  String get kCityToCityStatusRequested => 'Waiting for the driver';
+  String get kCityToCityStatusRequested => 'ஓட்டுநருக்காகக் காத்திருக்கிறது';
 
   @override
-  String get kCityToCityStatusBooked => 'Booked';
+  String get kCityToCityStatusBooked => 'முன்பதிவு செய்யப்பட்டது';
 
   @override
-  String get kCityToCityStatusDriverArriving => 'Driver on the way';
+  String get kCityToCityStatusDriverArriving =>
+      'ஓட்டுநர் வந்துகொண்டிருக்கிறார்';
 
   @override
-  String get kCityToCityStatusOnTrip => 'On the trip';
+  String get kCityToCityStatusOnTrip => 'பயணத்தில்';
 
   @override
-  String get kCityToCityStatusCompleted => 'Completed';
+  String get kCityToCityStatusCompleted => 'நிறைவடைந்தது';
 
   @override
-  String get kCityToCityStatusCancelled => 'Cancelled';
+  String get kCityToCityStatusCancelled => 'ரத்துசெய்யப்பட்டது';
 
   @override
-  String get kCityToCityStatusExpired => 'Expired';
+  String get kCityToCityStatusExpired => 'காலாவதியானது';
 
   @override
-  String get kCityToCityStatusDeclined => 'Declined';
+  String get kCityToCityStatusDeclined => 'நிராகரிக்கப்பட்டது';
 
   @override
-  String get kCityToCityLuggageNone => 'No bags';
+  String get kCityToCityLuggageNone => 'பைகள் இல்லை';
 
   @override
-  String get kCityToCityLuggageSmall => 'Small bags';
+  String get kCityToCityLuggageSmall => 'சிறிய பைகள்';
 
   @override
-  String get kCityToCityLuggageSuitcases => '1 to 2 suitcases';
+  String get kCityToCityLuggageSuitcases => '1 முதல் 2 சூட்கேஸ்கள்';
 
   @override
-  String get kCityToCityLuggageMany => '3+ suitcases';
+  String get kCityToCityLuggageMany => '3+ சூட்கேஸ்கள்';
 
   @override
-  String get kCityToCityPayInApp => 'In app';
+  String get kCityToCityPayInApp => 'செயலியில்';
 
   @override
-  String get kCityToCityPayCash => 'Cash';
+  String get kCityToCityPayCash => 'ரொக்கம்';
 
   @override
-  String get kCityToCityPayWayMix => 'Coins first, then GET.wallet';
+  String get kCityToCityPayWayMix => 'முதலில் நாணயங்கள், பின்னர் GET.wallet';
 
   @override
   String kCityToCityCancelFreeOneHour(String fee) {
-    return 'Free to cancel until 1 hour before, then $fee.';
+    return '1 மணிநேரத்துக்கு முன்பு வரை இலவசமாக ரத்துசெய்யலாம், பின்னர் $fee.';
   }
 
   @override
   String kCityToCityCancelFreeHours(String hours, String fee) {
-    return 'Free to cancel until $hours hours before, then $fee.';
+    return '$hours மணிநேரத்துக்கு முன்பு வரை இலவசமாக ரத்துசெய்யலாம், பின்னர் $fee.';
   }
 
   @override
-  String get kCityToCityCancelFreeAnyTime => 'Free to cancel any time.';
+  String get kCityToCityCancelFreeAnyTime =>
+      'எப்போது வேண்டுமானாலும் இலவசமாக ரத்துசெய்யலாம்.';
 
   @override
   String kCityToCityRoute(String from, String to) {
-    return '$from to $to';
+    return '$from முதல் $to வரை';
   }
 
   @override
-  String get kCityToCityDriver => 'Driver';
+  String get kCityToCityDriver => 'ஓட்டுநர்';
 
   @override
-  String get kCityToCityNewDriver => 'New driver';
+  String get kCityToCityNewDriver => 'புதிய ஓட்டுநர்';
 
   @override
-  String get kCityToCityTripOne => '1 trip';
+  String get kCityToCityTripOne => '1 பயணம்';
 
   @override
   String kCityToCityTripsMany(String count) {
-    return '$count trips';
+    return '$count பயணங்கள்';
   }
 
   @override
   String kCityToCityRatingTripOne(String rating) {
-    return '$rating (1 trip)';
+    return '$rating (1 பயணம்)';
   }
 
   @override
   String kCityToCityRatingTripsMany(String rating, String count) {
-    return '$rating ($count trips)';
+    return '$rating ($count பயணங்கள்)';
   }
 
   @override
-  String get kCityToCityYourFare => 'Your fare';
+  String get kCityToCityYourFare => 'உங்கள் கட்டணம்';
 
   @override
   String kCityToCityCancelUntilOneHour(String time, String fee) {
-    return 'Free to cancel until 1 hour before ($time), then $fee. The fee goes to the driver.';
+    return '1 மணிநேரத்துக்கு முன்பு ($time) வரை இலவசமாக ரத்துசெய்யலாம், பின்னர் $fee. இந்தக் கட்டணம் ஓட்டுநருக்குச் செல்லும்.';
   }
 
   @override
   String kCityToCityCancelUntilHours(String hours, String time, String fee) {
-    return 'Free to cancel until $hours hours before ($time), then $fee. The fee goes to the driver.';
+    return '$hours மணிநேரத்துக்கு முன்பு ($time) வரை இலவசமாக ரத்துசெய்யலாம், பின்னர் $fee. இந்தக் கட்டணம் ஓட்டுநருக்குச் செல்லும்.';
   }
 
   @override
   String kCityToCityFixedFareOf(String fare) {
-    return 'This route has a fixed fare of $fare.';
+    return 'இந்த வழிக்கு $fare நிலையான கட்டணம் உள்ளது.';
   }
 
   @override
   String kCityToCityFareBetween(String low, String high) {
-    return 'Your fare must be between $low and $high.';
+    return 'உங்கள் கட்டணம் $low முதல் $high வரை இருக்க வேண்டும்.';
   }
 
   @override
-  String get kCityToCityLeaveOneHour => 'Leave at least 1 hour from now.';
+  String get kCityToCityLeaveOneHour =>
+      'இப்போதிலிருந்து குறைந்தது 1 மணிநேரம் கழித்துப் புறப்படவும்.';
 
   @override
   String get kCityToCityBookAheadOneDay =>
-      'Book up to 1 day ahead on this route.';
+      'இந்த வழியில் 1 நாள் முன்னதாக வரை முன்பதிவு செய்யலாம்.';
 
   @override
   String kCityToCityBookAheadDays(String days) {
-    return 'Book up to $days days ahead on this route.';
+    return 'இந்த வழியில் $days நாட்கள் முன்னதாக வரை முன்பதிவு செய்யலாம்.';
   }
 
   @override
   String kCityToCityQuoteFixed(String fare) {
-    return 'Fixed fare $fare on this route';
+    return 'இந்த வழியில் நிலையான கட்டணம் $fare';
   }
 
   @override
   String kCityToCityQuoteCard(String fare) {
-    return 'Fare card $fare suggested';
+    return 'கட்டண அட்டை $fare பரிந்துரைக்கிறது';
   }
 
   @override
   String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
-    return 'Fare card $fare + City to City $addOn = $total suggested';
+    return 'கட்டண அட்டை $fare + City to City $addOn = $total பரிந்துரைக்கப்படுகிறது';
   }
 
   @override
   String kCityToCityDriversTake(String fare, String route) {
-    return 'Drivers take $fare for $route.';
+    return '$route-க்கு ஓட்டுநர்கள் $fare ஏற்கிறார்கள்.';
   }
 
   @override
   String kCityToCityMostDriversAccept(String low, String high, String route) {
-    return 'Most drivers accept $low to $high for $route.';
+    return '$route-க்கு பெரும்பாலான ஓட்டுநர்கள் $low முதல் $high வரை ஏற்கிறார்கள்.';
   }
 
   @override
   String kCityToCityLeaveAt(String date, String time) {
-    return 'Leave $date at $time';
+    return '$date அன்று $time-க்குப் புறப்படுதல்';
   }
 
   @override
   String kCityToCityFlexible(String from, String to) {
-    return 'Flexible, $from to $to';
+    return 'நெகிழ்வான நேரம், $from முதல் $to வரை';
   }
 
   @override
-  String get kCityToCityExactTime => 'Exact time';
+  String get kCityToCityExactTime => 'சரியான நேரம்';
 
   @override
-  String get kCityToCityCarLineOne => 'Whole car, 1 passenger';
+  String get kCityToCityCarLineOne => 'முழு கார், 1 பயணி';
 
   @override
   String kCityToCityCarLineMany(String count) {
-    return 'Whole car, $count passengers';
+    return 'முழு கார், $count பயணிகள்';
   }
 
   @override
   String get kCityToCityPassengerHintMpv =>
-      'Who is travelling. 5 or 6: an MPV is matched';
+      'பயணம் செய்பவர்கள். 5 அல்லது 6: ஒரு MPV பொருத்தப்படும்';
 
   @override
-  String get kCityToCityPassengerHint => 'Who is travelling, you included';
+  String get kCityToCityPassengerHint =>
+      'பயணம் செய்பவர்கள், உங்களையும் சேர்த்து';
 
   @override
   String kCityToCityTripLineOne(String luggage) {
-    return 'Whole car · 1 passenger · $luggage';
+    return 'முழு கார் · 1 பயணி · $luggage';
   }
 
   @override
   String kCityToCityTripLineMany(String count, String luggage) {
-    return 'Whole car · $count passengers · $luggage';
+    return 'முழு கார் · $count பயணிகள் · $luggage';
   }
 
   @override
-  String get kCityToCityLessThanMinute => 'less than a minute';
+  String get kCityToCityLessThanMinute => 'ஒரு நிமிடத்துக்கும் குறைவாக';
 
   @override
   String kCityToCityMinutes(String minutes) {
-    return '$minutes min';
+    return '$minutes நிமி';
   }
 
   @override
   String kCityToCityHoursMinutes(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours மணி $minutes நிமி';
   }
 
   @override
   String kCityToCityDaysHours(String days, String hours) {
-    return '$days d $hours h';
+    return '$days நா $hours மணி';
   }
 
   @override
   String get kCityToCityNoOffers =>
-      'No offers yet. Drivers who can take the trip see it now.';
+      'இன்னும் சலுகைகள் இல்லை. இந்தப் பயணத்தை ஏற்கக்கூடிய ஓட்டுநர்கள் இப்போது இதைப் பார்க்கிறார்கள்.';
 
   @override
   String kCityToCityNoOffersOpen(String left) {
-    return 'No offers yet. Drivers who can take the trip see it now. Request open for $left more.';
+    return 'இன்னும் சலுகைகள் இல்லை. இந்தப் பயணத்தை ஏற்கக்கூடிய ஓட்டுநர்கள் இப்போது இதைப் பார்க்கிறார்கள். கோரிக்கை இன்னும் $left திறந்திருக்கும்.';
   }
 
   @override
-  String get kCityToCityOfferOne => '1 offer.';
+  String get kCityToCityOfferOne => '1 சலுகை.';
 
   @override
   String kCityToCityOfferOneOpen(String left) {
-    return '1 offer. Request open for $left more.';
+    return '1 சலுகை. கோரிக்கை இன்னும் $left திறந்திருக்கும்.';
   }
 
   @override
   String kCityToCityOffersMany(String count) {
-    return '$count offers.';
+    return '$count சலுகைகள்.';
   }
 
   @override
   String kCityToCityOffersManyOpen(String count, String left) {
-    return '$count offers. Request open for $left more.';
+    return '$count சலுகைகள். கோரிக்கை இன்னும் $left திறந்திருக்கும்.';
   }
 
   @override
   String kCityToCityArriveAbout(String time) {
-    return 'Arrive about $time';
+    return 'சுமார் $time-க்கு வந்தடைதல்';
   }
 
   @override
   String kCityToCityHours(String hours) {
-    return '$hours h';
+    return '$hours மணி';
   }
 
   @override
   String kCityToCityTripSize(String km, String time) {
-    return '$km km, about $time.';
+    return '$km கி.மீ., சுமார் $time.';
   }
 
   @override
   String get kCityToCityErrNotAvailable =>
-      'City to City isn\'t available from this pickup yet.';
+      'இந்த எடுக்கும் இடத்திலிருந்து City to City இன்னும் கிடைக்கவில்லை.';
 
   @override
   String get kCityToCityErrBadTrip =>
-      'The distance doesn\'t match the addresses. Pick them again.';
+      'தூரம் முகவரிகளுடன் பொருந்தவில்லை. அவற்றை மீண்டும் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kCityToCityErrTooSoon => 'Leave at least 1 hour from now.';
+  String get kCityToCityErrTooSoon =>
+      'இப்போதிலிருந்து குறைந்தது 1 மணிநேரம் கழித்துப் புறப்படவும்.';
 
   @override
   String get kCityToCityErrTooFarAhead =>
-      'That\'s too far ahead for this route.';
+      'இந்த வழிக்கு அது மிகவும் முன்னதாக உள்ளது.';
 
   @override
   String get kCityToCityErrFareOutOfRange =>
-      'Your fare is outside the range for this route.';
+      'உங்கள் கட்டணம் இந்த வழிக்கான வரம்புக்கு வெளியே உள்ளது.';
 
   @override
   String get kCityToCityErrPaymentNotAllowed =>
-      'That payment method isn\'t offered for City to City.';
+      'City to City-க்கு அந்தக் கட்டண முறை வழங்கப்படவில்லை.';
 
   @override
   String get kCityToCityErrTooMany =>
-      'You have 3 City to City trips under way. Finish or cancel one first.';
+      'உங்களுக்கு 3 City to City பயணங்கள் நடப்பில் உள்ளன. முதலில் ஒன்றை முடிக்கவும் அல்லது ரத்துசெய்யவும்.';
 
   @override
-  String get kCityToCityErrOfferGone => 'This offer is no longer available.';
+  String get kCityToCityErrOfferGone => 'இந்தச் சலுகை இனி கிடைக்காது.';
 
   @override
   String get kCityToCityErrNotOpen =>
-      'This trip already has a driver, or it was cancelled.';
+      'இந்தப் பயணத்துக்கு ஏற்கனவே ஓட்டுநர் உள்ளார், அல்லது அது ரத்துசெய்யப்பட்டது.';
 
   @override
   String get kCityToCityErrExpired =>
-      'This request has expired. Plan the trip again.';
+      'இந்தக் கோரிக்கை காலாவதியாகிவிட்டது. பயணத்தை மீண்டும் திட்டமிடவும்.';
 
   @override
   String get kCityToCityErrDriverBusy =>
-      'This driver has just been booked for another trip at that time.';
+      'இந்த ஓட்டுநர் அதே நேரத்தில் வேறொரு பயணத்துக்கு இப்போதுதான் முன்பதிவு செய்யப்பட்டார்.';
 
   @override
   String get kCityToCityErrOnTrip =>
-      'The trip has started. Talk to your driver, or contact support.';
+      'பயணம் தொடங்கிவிட்டது. உங்கள் ஓட்டுநரிடம் பேசுங்கள், அல்லது உதவிக் குழுவைத் தொடர்புகொள்ளவும்.';
 
   @override
-  String get kCityToCityErrRated => 'You have already rated this trip.';
+  String get kCityToCityErrRated =>
+      'இந்தப் பயணத்தை ஏற்கனவே மதிப்பிட்டுவிட்டீர்கள்.';
 
   @override
-  String get kCityToCityErrOwnTrip => 'You can\'t offer on your own trip.';
+  String get kCityToCityErrOwnTrip =>
+      'உங்கள் சொந்தப் பயணத்துக்குச் சலுகை கொடுக்க முடியாது.';
 
   @override
   String get kCityToCityErrNotForYou =>
-      'This trip starts outside your service area.';
+      'இந்தப் பயணம் உங்கள் சேவைப் பகுதிக்கு வெளியே தொடங்குகிறது.';
 
   @override
   String get kCityToCityErrDriverNotEligible =>
-      'You can\'t take this route yet.';
+      'இந்த வழியை இன்னும் உங்களால் ஏற்க முடியாது.';
 
   @override
   String get kCityToCityErrLeaveOutOfWindow =>
-      'That time is outside the rider\'s window.';
+      'அந்த நேரம் பயணியின் நேர வரம்புக்கு வெளியே உள்ளது.';
 
   @override
-  String get kCityToCityErrBadStep => 'This trip can\'t move to that step now.';
+  String get kCityToCityErrBadStep =>
+      'இந்தப் பயணம் இப்போது அந்தப் படிக்குச் செல்ல முடியாது.';
 
   @override
   String get kCityToCityErrTooLate =>
-      'It is past the time to leave. Contact support to cancel this trip.';
+      'புறப்படும் நேரம் கடந்துவிட்டது. இந்தப் பயணத்தை ரத்துசெய்ய உதவிக் குழுவைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get kCityToCityErrDrivingSinceSet =>
-      'Your driving start date is already on file. Ask support to change it.';
+      'நீங்கள் ஓட்டத் தொடங்கிய தேதி ஏற்கனவே பதிவில் உள்ளது. அதை மாற்ற உதவிக் குழுவிடம் கேளுங்கள்.';
 
   @override
   String get kCityToCityErrBadDate =>
-      'Enter the date your driving licence was first issued.';
+      'உங்கள் ஓட்டுநர் உரிமம் முதலில் வழங்கப்பட்ட தேதியை உள்ளிடவும்.';
 
   @override
   String get kCityToCityErrWalletShort =>
-      'Your GET wallet doesn\'t hold enough. Top up, or switch this trip to cash.';
+      'உங்கள் GET wallet-இல் போதுமான தொகை இல்லை. டாப் அப் செய்யவும், அல்லது இந்தப் பயணத்தை ரொக்கத்துக்கு மாற்றவும்.';
 
   @override
   String get kCityToCityErrAmountChanged =>
-      'The amount changed. Check it and try again.';
+      'தொகை மாறிவிட்டது. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
 
   @override
   String get kCityToCityErrPayWay =>
-      'That way to pay isn\'t offered here. Pick another.';
+      'அந்தச் செலுத்தும் முறை இங்கே வழங்கப்படவில்லை. வேறொன்றைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kCityToCityErrFeesOwed =>
-      'Pay the cancel fee you owe first. Open Wallet to pay it.';
+      'முதலில் நீங்கள் செலுத்த வேண்டிய ரத்துக் கட்டணத்தைச் செலுத்தவும். அதைச் செலுத்த வாலட்டைத் திறக்கவும்.';
 
   @override
   String get kCityToCityErrNothingToPay =>
-      'There is nothing to pay in the app for this trip.';
+      'இந்தப் பயணத்துக்குச் செயலியில் செலுத்த எதுவும் இல்லை.';
 
   @override
-  String get kCityToCityErrNotDone => 'Pay once the trip is complete.';
+  String get kCityToCityErrNotDone => 'பயணம் முடிந்த பிறகு செலுத்தவும்.';
 
   @override
-  String get kCityToCityErrDefaultRule => 'The default rule can\'t be removed.';
+  String get kCityToCityErrDefaultRule => 'இயல்புநிலை விதியை நீக்க முடியாது.';
 
   @override
   String get kCityToCityErrSeatsOff =>
-      'Per-seat trips aren\'t offered here yet.';
+      'இருக்கை அடிப்படையிலான பயணங்கள் இங்கே இன்னும் வழங்கப்படவில்லை.';
 
   @override
   String get kCityToCityErrNotADriver =>
-      'Only approved drivers can post a trip.';
+      'அங்கீகரிக்கப்பட்ட ஓட்டுநர்கள் மட்டுமே பயணத்தை இடுகையிட முடியும்.';
 
   @override
-  String get kCityToCityErrBookingClosed => 'Booking for this trip has closed.';
+  String get kCityToCityErrBookingClosed =>
+      'இந்தப் பயணத்துக்கான முன்பதிவு மூடப்பட்டுவிட்டது.';
 
   @override
-  String get kCityToCityErrNoSeats => 'Not enough seats are left on this trip.';
+  String get kCityToCityErrNoSeats =>
+      'இந்தப் பயணத்தில் போதுமான இருக்கைகள் மீதமில்லை.';
 
   @override
   String get kCityToCityErrTooManySeats =>
-      'That is more seats than one booking can take.';
+      'ஒரு முன்பதிவில் எடுக்கக்கூடியதை விட அதிக இருக்கைகள் அது.';
 
   @override
-  String get kCityToCityErrWomenOnly => 'This trip is for women only.';
+  String get kCityToCityErrWomenOnly => 'இந்தப் பயணம் பெண்களுக்கு மட்டுமே.';
 
   @override
   String get kCityToCityErrDoorOff =>
-      'This trip has no door pickup. Pick a meeting point.';
+      'இந்தப் பயணத்தில் வீட்டு வாசலில் ஏற்றும் வசதி இல்லை. சந்திப்பு இடத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
   String get kCityToCityErrDoorTooFar =>
-      'Your address is too far off the route. Pick a meeting point.';
+      'உங்கள் முகவரி வழியிலிருந்து மிகத் தொலைவில் உள்ளது. சந்திப்பு இடத்தைத் தேர்ந்தெடுக்கவும்.';
 
   @override
-  String get kCityToCityErrNoParcels => 'This trip can\'t take that parcel.';
+  String get kCityToCityErrNoParcels =>
+      'இந்தப் பயணத்தில் அந்தப் பார்சலை எடுத்துச் செல்ல முடியாது.';
 
   @override
-  String get kCityToCityErrNoRepeat => 'That repeat isn\'t offered here.';
+  String get kCityToCityErrNoRepeat =>
+      'அந்த மீள்நிகழ்வு இங்கே வழங்கப்படவில்லை.';
 
   @override
-  String get kCityToCityErrNames => 'Name each passenger, one a seat.';
+  String get kCityToCityErrNames =>
+      'ஒவ்வொரு பயணியின் பெயரையும் இடுங்கள், ஓர் இருக்கைக்கு ஒருவர்.';
 
   @override
   String get kCityToCityErrAlreadyBooked =>
-      'You already have seats on this trip.';
+      'இந்தப் பயணத்தில் உங்களுக்கு ஏற்கனவே இருக்கைகள் உள்ளன.';
 
   @override
   String get kCityToCityErrSeatTrip =>
-      'Cancel the posted trip, or decline the request.';
+      'இடுகையிட்ட பயணத்தை ரத்துசெய்யவும், அல்லது கோரிக்கையை நிராகரிக்கவும்.';
 
   @override
   String get kCityToCityErrDriverBlocked =>
-      'You blocked this driver. Unblock them in Settings › Blocked drivers to book them.';
+      'இந்த ஓட்டுநரை நீங்கள் தடுத்துள்ளீர்கள். அவரை முன்பதிவு செய்ய அமைப்புகள் › தடுக்கப்பட்ட ஓட்டுநர்கள் என்பதில் தடையை நீக்கவும்.';
 
   @override
-  String get kCityToCityYearDrivingOne => '1 year of driving';
+  String get kCityToCityYearDrivingOne => '1 ஆண்டு ஓட்டுநர் அனுபவம்';
 
   @override
   String kCityToCityYearsDriving(String years) {
-    return '$years years of driving';
+    return '$years ஆண்டு ஓட்டுநர் அனுபவம்';
   }
 
   @override
-  String get kCityToCityCantTakeYet => 'You can\'t take this route yet';
+  String get kCityToCityCantTakeYet =>
+      'இந்த வழியை இன்னும் உங்களால் ஏற்க முடியாது';
 
   @override
   String kCityToCityNeeds(String needs) {
-    return 'Needs: $needs';
+    return 'தேவை: $needs';
   }
 
   @override
   String get kCityToCityAddLicenceDate =>
-      'Add when your licence was first issued.';
+      'உங்கள் உரிமம் முதலில் வழங்கப்பட்ட தேதியைச் சேர்க்கவும்.';
 
   @override
-  String get kCityToCityYouHaveOneYear => 'You have 1 year of driving.';
+  String get kCityToCityYouHaveOneYear =>
+      'உங்களுக்கு 1 ஆண்டு ஓட்டுநர் அனுபவம் உள்ளது.';
 
   @override
   String kCityToCityYouHaveYears(String years) {
-    return 'You have $years years of driving.';
+    return 'உங்களுக்கு $years ஆண்டு ஓட்டுநர் அனுபவம் உள்ளது.';
   }
 
   @override
-  String get kCityToCityRider => 'Rider';
+  String get kCityToCityRider => 'பயணி';
 
   @override
   String get kCityToCityOpensWhenApproved =>
-      'City to City opens once your partner account is approved.';
+      'உங்கள் கூட்டாளர் கணக்கு அங்கீகரிக்கப்பட்டதும் City to City திறக்கும்.';
 
   @override
   String get kCityToCityNoServiceArea =>
-      'Your service area isn\'t set. Ask support to add the states you drive in.';
+      'உங்கள் சேவைப் பகுதி அமைக்கப்படவில்லை. நீங்கள் ஓட்டும் மாநிலங்களைச் சேர்க்க உதவிக் குழுவிடம் கேளுங்கள்.';
 
   @override
-  String get kCityToCityPersonOne => '1 person';
+  String get kCityToCityPersonOne => '1 நபர்';
 
   @override
   String kCityToCityPeopleMany(String count) {
-    return '$count people';
+    return '$count நபர்கள்';
   }
 
   @override
   String kCityToCityNewRider(String name) {
-    return '$name, new rider';
+    return '$name, புதிய பயணி';
   }
 
   @override
   String kCityToCityRequestWhenFlexible(String time, String people) {
-    return '$time (± 30 min), $people';
+    return '$time (± 30 நிமி), $people';
   }
 
   @override
   String kCityToCityBookedWhen(String time, String people) {
-    return '$time, whole car, $people';
+    return '$time, முழு கார், $people';
   }
 
   @override
   String kCityToCityCommission(String percent) {
-    return 'Commission $percent%';
+    return 'கமிஷன் $percent%';
   }
 
   @override
   String kCityToCityCommissionRange(String low, String high) {
-    return 'Commission $low% to $high%';
+    return 'கமிஷன் $low% முதல் $high% வரை';
   }
 
   @override
   String kCityToCityKeepLine(String price, String keep, String percent) {
-    return '$price, you keep $keep after $percent%';
+    return '$price, $percent% போக உங்களுக்கு $keep';
   }
 
   @override
   String kCityToCityOfferBetween(String low, String high) {
-    return 'Offer between $low and $high.';
+    return '$low முதல் $high வரை சலுகை கொடுக்கவும்.';
   }
 
   @override
   String kCityToCityOfferSent(String price) {
-    return 'Offer of $price sent. Waiting for the rider.';
+    return '$price சலுகை அனுப்பப்பட்டது. பயணிக்காகக் காத்திருக்கிறது.';
   }
 
   @override
-  String get kCityToCityOnMyWay => 'On my way';
+  String get kCityToCityOnMyWay => 'வந்துகொண்டிருக்கிறேன்';
 
   @override
-  String get kCityToCityRiderPickedUp => 'Rider picked up';
+  String get kCityToCityRiderPickedUp => 'பயணி ஏற்றப்பட்டார்';
 
   @override
-  String get kCityToCityCompleteTrip => 'Complete trip';
+  String get kCityToCityCompleteTrip => 'பயணத்தை முடி';
 
   @override
-  String get kCityToCityTagOffered => 'Offered';
+  String get kCityToCityTagOffered => 'சலுகை கொடுக்கப்பட்டது';
 
   @override
-  String get kCityToCityTagRequest => 'Request';
+  String get kCityToCityTagRequest => 'கோரிக்கை';
 
   @override
-  String get kCityToCityTagOnTheWay => 'On the way';
+  String get kCityToCityTagOnTheWay => 'வழியில்';
 
   @override
-  String get kCityToCityTagDone => 'Done';
+  String get kCityToCityTagDone => 'முடிந்தது';
 
   @override
-  String get kCityToCityMyTrips => 'My trips';
+  String get kCityToCityMyTrips => 'எனது பயணங்கள்';
 
   @override
   String kCityToCityMyTripsCount(String count) {
-    return 'My trips ($count)';
+    return 'எனது பயணங்கள் ($count)';
   }
 
   @override
   String get kCityToCityDriverDropped =>
-      'Your request is open to drivers again, and no fee applies.';
+      'உங்கள் கோரிக்கை மீண்டும் ஓட்டுநர்களுக்குத் திறக்கப்பட்டுள்ளது, எந்தக் கட்டணமும் இல்லை.';
 
   @override
-  String get kCityToCityGiveUpFree => 'Giving up this trip is free.';
+  String get kCityToCityGiveUpFree => 'இந்தப் பயணத்தைக் கைவிடுவது இலவசம்.';
 
   @override
   String kCityToCityGiveUpCosts(String fee) {
-    return 'Giving up this trip costs $fee.';
+    return 'இந்தப் பயணத்தைக் கைவிட $fee செலவாகும்.';
   }
 
   @override
   String kCityToCityGiveUpFreeOneHour(String fee) {
-    return 'Free until 1 hour before leaving, then $fee.';
+    return 'புறப்படுவதற்கு 1 மணிநேரம் முன்பு வரை இலவசம், பின்னர் $fee.';
   }
 
   @override
   String kCityToCityGiveUpFreeHours(String hours, String fee) {
-    return 'Free until $hours hours before leaving, then $fee.';
+    return 'புறப்படுவதற்கு $hours மணிநேரம் முன்பு வரை இலவசம், பின்னர் $fee.';
   }
 
   @override
   String kCityToCityWayMix(String coins, String value, String wallet) {
-    return '$coins coins ($value) + $wallet from the wallet';
+    return '$coins நாணயங்கள் ($value) + வாலட்டிலிருந்து $wallet';
   }
 
   @override
   String kCityToCityWayNoCoins(String wallet) {
-    return 'No coins: $wallet from the wallet';
+    return 'நாணயங்கள் இல்லை: வாலட்டிலிருந்து $wallet';
   }
 
   @override
   String kCityToCityWayBalance(String balance) {
-    return 'Balance $balance';
+    return 'இருப்பு $balance';
   }
 
   @override
   String kCityToCityWayCoinsShort(String coins, String value) {
-    return '$coins coins = $value: not enough';
+    return '$coins நாணயங்கள் = $value: போதாது';
   }
 
   @override
   String kCityToCityWayCoins(String coins) {
-    return '$coins coins';
+    return '$coins நாணயங்கள்';
   }
 
   @override
-  String get kCityToCityPayTripFare => 'Trip fare';
+  String get kCityToCityPayTripFare => 'பயணக் கட்டணம்';
 
   @override
-  String get kCityToCityPayCancelFeeOwed => 'Cancel fee owed';
+  String get kCityToCityPayCancelFeeOwed => 'செலுத்த வேண்டிய ரத்துக் கட்டணம்';
 
   @override
-  String get kCityToCityPayFromCoins => 'From coins';
+  String get kCityToCityPayFromCoins => 'நாணயங்களிலிருந்து';
 
   @override
-  String get kCityToCityPayShortBy => 'Short by';
+  String get kCityToCityPayShortBy => 'பற்றாக்குறை';
 
   @override
-  String get kCityToCityPayPaidInCoins => 'Paid in coins';
+  String get kCityToCityPayPaidInCoins => 'நாணயங்களில் செலுத்தப்பட்டது';
 
   @override
-  String get kCityToCityPayHeldInCoins => 'Held in coins';
+  String get kCityToCityPayHeldInCoins => 'நாணயங்களில் நிறுத்தி வைக்கப்பட்டது';
 
   @override
-  String get kCityToCityPayYouPayNow => 'You pay now';
+  String get kCityToCityPayYouPayNow => 'இப்போது நீங்கள் செலுத்துவது';
 
   @override
-  String get kCityToCityPayHeldFromWallet => 'Held from GET.wallet';
+  String get kCityToCityPayHeldFromWallet =>
+      'GET.wallet-இலிருந்து நிறுத்தி வைக்கப்பட்டது';
 
   @override
   String kCityToCityTopUp(String amount) {
-    return 'Top up $amount';
+    return '$amount டாப் அப்';
   }
 
   @override
   String kCityToCityPayAmount(String amount) {
-    return 'Pay $amount';
+    return '$amount செலுத்து';
   }
 
   @override
   String kCityToCityAcceptAndHold(String amount) {
-    return 'Accept and hold $amount';
+    return 'ஏற்று $amount நிறுத்தி வை';
   }
 
   @override
   String kCityToCityDuesOne(String amount, String trips) {
-    return 'Includes $amount cancel fee you owe from $trips.';
+    return '$trips இலிருந்து நீங்கள் செலுத்த வேண்டிய $amount ரத்துக் கட்டணமும் இதில் அடங்கும்.';
   }
 
   @override
   String kCityToCityDuesMany(String amount, String trips) {
-    return 'Includes $amount cancel fees you owe from $trips.';
+    return '$trips இலிருந்து நீங்கள் செலுத்த வேண்டிய $amount ரத்துக் கட்டணங்களும் இதில் அடங்கும்.';
   }
 
   @override
   String kCityToCityCollectInCash(String amount) {
-    return 'collect $amount in cash';
+    return '$amount ரொக்கமாக வசூலிக்கவும்';
   }
 
   @override
-  String get kCityToCityDriverPaidHeld => 'Paid in app, held';
+  String get kCityToCityDriverPaidHeld =>
+      'செயலியில் செலுத்தப்பட்டது, நிறுத்தி வைக்கப்பட்டுள்ளது';
 
   @override
-  String get kCityToCityDriverPaid => 'Paid in app';
+  String get kCityToCityDriverPaid => 'செயலியில் செலுத்தப்பட்டது';
 
   @override
-  String get kCityToCityDriverPaidRefunded => 'Paid in app, given back';
+  String get kCityToCityDriverPaidRefunded =>
+      'செயலியில் செலுத்தப்பட்டது, திருப்பித் தரப்பட்டது';
 
   @override
-  String get kCityToCityDriverPaidAfter => 'In app, paid after the trip';
+  String get kCityToCityDriverPaidAfter =>
+      'செயலியில், பயணத்துக்குப் பிறகு செலுத்தப்படும்';
 
   @override
-  String get kCityToCityDriverRiderPaysInApp => 'the rider pays in the app';
+  String get kCityToCityDriverRiderPaysInApp => 'பயணி செயலியில் செலுத்துவார்';
 
   @override
-  String get kCityToCityRiderInAppHeld => 'In app, held';
+  String get kCityToCityRiderInAppHeld =>
+      'செயலியில், நிறுத்தி வைக்கப்பட்டுள்ளது';
 
   @override
-  String get kCityToCityRiderInAppPaid => 'In app, paid';
+  String get kCityToCityRiderInAppPaid => 'செயலியில், செலுத்தப்பட்டது';
 
   @override
-  String get kCityToCityRiderInAppAfter => 'In app, after the trip';
+  String get kCityToCityRiderInAppAfter => 'செயலியில், பயணத்துக்குப் பிறகு';
 
   @override
   String kCityToCityAlsoCollect(String amount) {
-    return 'Also collect $amount the rider owes for a cancelled trip.';
+    return 'ரத்தான பயணத்துக்காகப் பயணி செலுத்த வேண்டிய $amount-ஐயும் வசூலிக்கவும்.';
   }
 
   @override
-  String get kCityToCityOwedFromTopup => 'taken from your next top-up';
+  String get kCityToCityOwedFromTopup =>
+      'உங்கள் அடுத்த டாப் அப்பிலிருந்து எடுக்கப்படும்';
 
   @override
-  String get kCityToCityOwedNextInApp => 'added to your next in-app payment';
+  String get kCityToCityOwedNextInApp =>
+      'உங்கள் அடுத்த செயலிக் கட்டணத்தில் சேர்க்கப்படும்';
 
   @override
   String get kCityToCityOwedNextCash =>
-      'collected by the driver of your next cash trip';
+      'உங்கள் அடுத்த ரொக்கப் பயணத்தின் ஓட்டுநரால் வசூலிக்கப்படும்';
 
   @override
   String kCityToCityOwedOtherwise(String ways) {
-    return 'Otherwise it is $ways.';
+    return 'இல்லையெனில் அது $ways.';
   }
 
   @override
   String kCityToCityOwedOr(String first, String second) {
-    return '$first, or $second';
+    return '$first, அல்லது $second';
   }
 
   @override
   String get kCityToCityOwedBlock =>
-      'New City to City trips can be booked once it is paid.';
+      'அது செலுத்தப்பட்டதும் புதிய City to City பயணங்களை முன்பதிவு செய்யலாம்.';
 }

@@ -22694,8 +22694,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kPremiumPlusCoveredByYourFamily => 'Covered by your family plan';
 
   @override
-  String kPremiumPlusCoveredByHost(String hostPossessive) {
-    return 'Covered by $hostPossessive family plan';
+  String kPremiumPlusCoveredByHost(String host) {
+    return 'Covered by $host\'s family plan';
+  }
+
+  @override
+  String kPremiumPlusCoveredByHostS(String host) {
+    return 'Covered by $host\' family plan';
   }
 
   @override

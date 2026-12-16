@@ -23224,11 +23224,20 @@
     "description": "Start of the GET.Plus member banner, before \": 10% off, …\"."
   },
   "kPremiumPlusCoveredByYourFamily": "Covered by your family plan",
-  "kPremiumPlusCoveredByHost": "Covered by {hostPossessive} family plan",
+  "kPremiumPlusCoveredByHost": "Covered by {host}'s family plan",
+  "kPremiumPlusCoveredByHostS": "Covered by {host}' family plan",
   "@kPremiumPlusCoveredByHost": {
-    "description": "GET.Plus from a family host. {hostPossessive} is the host's name with an English possessive, e.g. \"Karpal's\".",
+    "description": "GET.Plus from a family host. {host} is the host's first name (\"Karpal\").",
     "placeholders": {
-      "hostPossessive": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@kPremiumPlusCoveredByHostS": {
+    "description": "Same as kPremiumPlusCoveredByHost for a first name ending in s (\"James' family plan\"); translate it the same way.",
+    "placeholders": {
+      "host": {
         "type": "String"
       }
     }

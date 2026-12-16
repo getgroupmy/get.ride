@@ -21191,962 +21191,958 @@ class AppLocalizationsLo extends AppLocalizations {
   String get familyCheckCode => 'ກວດລະຫັດ';
 
   @override
-  String get kHelpKb1Title => 'How do I sign up?';
+  String get kHelpKb1Title => 'ຂ້ອຍຈະສະໝັກສະມາຊິກແນວໃດ?';
 
   @override
   String get kHelpKb1Answer =>
-      'Enter your mobile number on the first screen and tap Sign up & send code. We text you a 6-digit code; type it in, then choose a 6-digit sign-in PIN. You can add a friend\'s referral code on the same step.\n\nIf the operator has paused new sign-ups, a number with no account is told so and cannot register yet; existing accounts can still sign in.';
+      'ໃສ່ເບີໂທລະສັບມືຖືຂອງທ່ານໃນໜ້າທຳອິດ ແລ້ວແຕະ ສະໝັກ ແລະ ສົ່ງລະຫັດ. ພວກເຮົາຈະສົ່ງລະຫັດ 6 ຕົວເລກທາງ SMS ໃຫ້ທ່ານ; ພິມລະຫັດນັ້ນ ແລ້ວຕັ້ງ PIN ເຂົ້າລະບົບ 6 ຕົວເລກ. ທ່ານສາມາດໃສ່ລະຫັດແນະນຳຂອງໝູ່ໄດ້ໃນຂັ້ນຕອນດຽວກັນ.\n\nຖ້າຜູ້ໃຫ້ບໍລິການໂຈະການສະໝັກໃໝ່ໄວ້ຊົ່ວຄາວ, ເບີທີ່ຍັງບໍ່ມີບັນຊີຈະໄດ້ຮັບແຈ້ງ ແລະ ຍັງລົງທະບຽນບໍ່ໄດ້; ບັນຊີທີ່ມີຢູ່ແລ້ວຍັງເຂົ້າລະບົບໄດ້ຕາມປົກກະຕິ.';
 
   @override
-  String get kHelpKb2Title => 'How do I sign in?';
+  String get kHelpKb2Title => 'ຂ້ອຍຈະເຂົ້າລະບົບແນວໃດ?';
 
   @override
   String get kHelpKb2Answer =>
-      'Enter your mobile number. If you already have an account, type your 6-digit PIN; no SMS is needed, and the same PIN works on any device. After 5 wrong PINs, sign-in is locked for 15 minutes.';
+      'ໃສ່ເບີໂທລະສັບມືຖືຂອງທ່ານ. ຖ້າທ່ານມີບັນຊີແລ້ວ, ພິມ PIN 6 ຕົວເລກ; ບໍ່ຕ້ອງໃຊ້ SMS, ແລະ PIN ດຽວກັນໃຊ້ໄດ້ທຸກອຸປະກອນ. ຖ້າໃສ່ PIN ຜິດ 5 ເທື່ອ, ການເຂົ້າລະບົບຈະຖືກລັອກ 15 ນາທີ.';
 
   @override
-  String get kHelpKb3Title => 'I forgot my PIN';
+  String get kHelpKb3Title => 'ຂ້ອຍລືມ PIN';
 
   @override
   String get kHelpKb3Answer =>
-      'On the PIN screen tap Forgot PIN? Verify by SMS. We text a code to your number; enter it and choose a new PIN.\n\nAlready signed in? Go to Settings > Change sign-in PIN and choose Forgot PIN? there: the code goes to your account\'s own number.';
+      'ໃນໜ້າ PIN ແຕະ ລືມ PIN? ຢືນຢັນທາງ SMS. ພວກເຮົາຈະສົ່ງລະຫັດໄປຫາເບີຂອງທ່ານ; ໃສ່ລະຫັດນັ້ນ ແລ້ວຕັ້ງ PIN ໃໝ່.\n\nເຂົ້າລະບົບຢູ່ແລ້ວບໍ? ໄປທີ່ ການຕັ້ງຄ່າ > ປ່ຽນ PIN ເຂົ້າລະບົບ ແລ້ວເລືອກ ລືມ PIN? ຢູ່ບ່ອນນັ້ນ: ລະຫັດຈະສົ່ງໄປຫາເບີຂອງບັນຊີທ່ານເອງ.';
 
   @override
-  String get kHelpKb3Action => 'Change sign-in PIN';
+  String get kHelpKb3Action => 'ປ່ຽນ PIN ເຂົ້າລະບົບ';
 
   @override
-  String get kHelpKb4Title => 'How do I change my PIN?';
+  String get kHelpKb4Title => 'ຂ້ອຍຈະປ່ຽນ PIN ແນວໃດ?';
 
   @override
   String get kHelpKb4Answer =>
-      'Go to Settings > Change sign-in PIN. Enter your current PIN, choose a new 6-digit PIN and type it again. The new PIN works straight away in both GET.ride apps.';
+      'ໄປທີ່ ການຕັ້ງຄ່າ > ປ່ຽນ PIN ເຂົ້າລະບົບ. ໃສ່ PIN ປັດຈຸບັນ, ຕັ້ງ PIN ໃໝ່ 6 ຕົວເລກ ແລ້ວພິມອີກຄັ້ງ. PIN ໃໝ່ໃຊ້ໄດ້ທັນທີໃນແອັບ GET.ride ທັງສອງແອັບ.';
 
   @override
-  String get kHelpKb4Action => 'Change sign-in PIN';
+  String get kHelpKb4Action => 'ປ່ຽນ PIN ເຂົ້າລະບົບ';
 
   @override
-  String get kHelpKb5Title => 'I\'m not getting the SMS code';
+  String get kHelpKb5Title => 'ຂ້ອຍບໍ່ໄດ້ຮັບລະຫັດ SMS';
 
   @override
   String get kHelpKb5Answer =>
-      'Check the number and country code are right, wait a minute, then tap Resend code. Make sure your phone has signal and is not blocking messages from unknown senders. If it still does not arrive, the Connection diagnostics button on the phone-number screen checks the connection and can send a test code.';
+      'ກວດເບິ່ງວ່າເບີ ແລະ ລະຫັດປະເທດຖືກຕ້ອງ, ລໍຖ້າໜຶ່ງນາທີ, ແລ້ວແຕະ ສົ່ງລະຫັດອີກຄັ້ງ. ໃຫ້ແນ່ໃຈວ່າໂທລະສັບມີສັນຍານ ແລະ ບໍ່ໄດ້ບລັອກຂໍ້ຄວາມຈາກຜູ້ສົ່ງທີ່ບໍ່ຮູ້ຈັກ. ຖ້າຍັງບໍ່ໄດ້ຮັບ, ປຸ່ມ ກວດສອບການເຊື່ອມຕໍ່ ໃນໜ້າເບີໂທລະສັບຈະກວດການເຊື່ອມຕໍ່ ແລະ ສົ່ງລະຫັດທົດສອບໃຫ້ໄດ້.';
 
   @override
-  String get kHelpKb6Title => 'How do I change my phone number?';
+  String get kHelpKb6Title => 'ຂ້ອຍຈະປ່ຽນເບີໂທລະສັບແນວໃດ?';
 
   @override
   String get kHelpKb6Answer =>
-      'Go to Settings > Change phone number and enter the new number. We text a code to it; the change takes effect once you enter the code. Your sign-in PIN stays the same. A number that already belongs to another account cannot be used.';
+      'ໄປທີ່ ການຕັ້ງຄ່າ > ປ່ຽນເບີໂທລະສັບ ແລ້ວໃສ່ເບີໃໝ່. ພວກເຮົາຈະສົ່ງລະຫັດໄປຫາເບີນັ້ນ; ການປ່ຽນແປງຈະມີຜົນເມື່ອທ່ານໃສ່ລະຫັດ. PIN ເຂົ້າລະບົບຂອງທ່ານຍັງຄືເກົ່າ. ເບີທີ່ເປັນຂອງບັນຊີອື່ນແລ້ວບໍ່ສາມາດໃຊ້ໄດ້.';
 
   @override
-  String get kHelpKb6Action => 'Change phone number';
+  String get kHelpKb6Action => 'ປ່ຽນເບີໂທລະສັບ';
 
   @override
-  String get kHelpKb7Title => 'How do I change my name or profile photo?';
+  String get kHelpKb7Title => 'ຂ້ອຍຈະປ່ຽນຊື່ ຫຼື ຮູບໂປຣໄຟລ໌ແນວໃດ?';
 
   @override
   String get kHelpKb7Answer =>
-      'Open Account > Edit profile (or tap your name at the top of the menu). You can change your name and email and take or choose a profile photo. Drivers see your photo when they pick you up.';
+      'ເປີດ ບັນຊີ > ແກ້ໄຂໂປຣໄຟລ໌ (ຫຼື ແຕະຊື່ຂອງທ່ານຢູ່ເທິງສຸດຂອງເມນູ). ທ່ານສາມາດປ່ຽນຊື່ ແລະ ອີເມວ, ແລະ ຖ່າຍ ຫຼື ເລືອກຮູບໂປຣໄຟລ໌ໄດ້. ຄົນຂັບຈະເຫັນຮູບຂອງທ່ານເມື່ອມາຮັບ.';
 
   @override
-  String get kHelpKb7Action => 'Edit profile';
+  String get kHelpKb7Action => 'ແກ້ໄຂໂປຣໄຟລ໌';
 
   @override
-  String get kHelpKb8Title => 'How do I switch to dark mode?';
+  String get kHelpKb8Title => 'ຂ້ອຍຈະປ່ຽນເປັນໂໝດມືດແນວໃດ?';
 
   @override
   String get kHelpKb8Answer =>
-      'Go to Settings > Appearance and choose Light, Dark or System. System follows your phone\'s setting.';
+      'ໄປທີ່ ການຕັ້ງຄ່າ > ຮູບລັກສະນະ ແລ້ວເລືອກ ແຈ້ງ, ມືດ ຫຼື ຕາມລະບົບ. ຕາມລະບົບຈະໃຊ້ການຕັ້ງຄ່າຂອງໂທລະສັບທ່ານ.';
 
   @override
-  String get kHelpKb8Action => 'Open Settings';
+  String get kHelpKb8Action => 'ເປີດການຕັ້ງຄ່າ';
 
   @override
-  String get kHelpKb9Title => 'What do the tabs do?';
+  String get kHelpKb9Title => 'ແຕ່ລະແຖບມີໄວ້ເຮັດຫຍັງ?';
 
   @override
   String get kHelpKb9Answer =>
-      'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings. The menu button opens the side menu with the same pages. Account > User guide explains every part of the app.';
+      'ເດີນທາງ ໃຊ້ຈອງການເດີນທາງ, ປະຫວັດການເດີນທາງ ສະແດງປະຫວັດຂອງທ່ານ, ກະເປົາເງິນ ເກັບຍອດເງິນຂອງທ່ານ, ຂັບ ສຳລັບພາດເນີ, ແລະ ບັນຊີ ມີໂປຣໄຟລ໌, ຄວາມປອດໄພ ແລະ ການຕັ້ງຄ່າຂອງທ່ານ. ປຸ່ມເມນູຈະເປີດເມນູດ້ານຂ້າງທີ່ມີໜ້າດຽວກັນ. ບັນຊີ > ຄູ່ມືຜູ້ໃຊ້ ອະທິບາຍທຸກສ່ວນຂອງແອັບ.';
 
   @override
-  String get kHelpKb9Action => 'Open the user guide';
+  String get kHelpKb9Action => 'ເປີດຄູ່ມືຜູ້ໃຊ້';
 
   @override
-  String get kHelpKb10Title => 'How do I book a ride?';
+  String get kHelpKb10Title => 'ຂ້ອຍຈະຈອງການເດີນທາງແນວໃດ?';
 
   @override
   String get kHelpKb10Answer =>
-      'On Ride, the pickup is your current location. Tap Where to?, search for your destination, pick a recent or saved place, or choose on the map. Pick a service, pay by cash or GET.wallet, add a note for the driver if you like, and tap Find a driver. Nearby drivers are asked straight away; a request nobody accepts expires after 7 minutes.';
+      'ໃນໜ້າເດີນທາງ, ຈຸດຮັບແມ່ນຕຳແໜ່ງປັດຈຸບັນຂອງທ່ານ. ແຕະ ໄປໃສ?, ຄົ້ນຫາຈຸດໝາຍ, ເລືອກສະຖານທີ່ລ່າສຸດ ຫຼື ທີ່ບັນທຶກໄວ້, ຫຼື ເລືອກເທິງແຜນທີ່. ເລືອກບໍລິການ, ຈ່າຍດ້ວຍເງິນສົດ ຫຼື GET.wallet, ເພີ່ມຂໍ້ຄວາມເຖິງຄົນຂັບຖ້າຕ້ອງການ, ແລ້ວແຕະ ຊອກຫາຄົນຂັບ. ຄົນຂັບທີ່ຢູ່ໃກ້ຈະໄດ້ຮັບຄຳຂໍທັນທີ; ຄຳຂໍທີ່ບໍ່ມີໃຜຮັບຈະໝົດອາຍຸຫຼັງ 7 ນາທີ.';
 
   @override
-  String get kHelpKb10Action => 'Book a ride';
+  String get kHelpKb10Action => 'ຈອງການເດີນທາງ';
 
   @override
-  String get kHelpKb11Title => 'How is the fare calculated?';
+  String get kHelpKb11Title => 'ຄ່າໂດຍສານຄິດໄລ່ແນວໃດ?';
 
   @override
   String get kHelpKb11Answer =>
-      'The fare is estimated from the route\'s distance and time, using live traffic where it is available, and priced on the service you pick. Estimated tolls are shown separately and are not included in the fare. Where offers are allowed you can set your own fare before booking (from 70% to 400% of the recommended fare).';
+      'ຄ່າໂດຍສານປະເມີນຈາກໄລຍະທາງ ແລະ ເວລາຂອງເສັ້ນທາງ, ໂດຍໃຊ້ຂໍ້ມູນການຈະລາຈອນສົດເມື່ອມີ, ແລະ ຄິດລາຄາຕາມບໍລິການທີ່ທ່ານເລືອກ. ຄ່າທາງດ່ວນໂດຍປະມານຈະສະແດງແຍກຕ່າງຫາກ ແລະ ບໍ່ລວມໃນຄ່າໂດຍສານ. ໃນພື້ນທີ່ທີ່ອະນຸຍາດໃຫ້ສະເໜີລາຄາ, ທ່ານສາມາດຕັ້ງຄ່າໂດຍສານເອງກ່ອນຈອງ (ແຕ່ 70% ຫາ 400% ຂອງຄ່າໂດຍສານທີ່ແນະນຳ).';
 
   @override
-  String get kHelpKb12Title => 'Can I offer my own fare?';
+  String get kHelpKb12Title => 'ຂ້ອຍສະເໜີຄ່າໂດຍສານເອງໄດ້ບໍ?';
 
   @override
   String get kHelpKb12Answer =>
-      'Where offers are allowed in your area, the booking sheet shows the recommended fare with − and + buttons, and you can type your own amount from 70% to 400% of it. Drivers may also send you a counter-offer while you wait; accept it, decline it, or raise your fare. Only one driver\'s offer stands at a time.';
+      'ໃນພື້ນທີ່ທີ່ອະນຸຍາດໃຫ້ສະເໜີລາຄາ, ໜ້າຈອງຈະສະແດງຄ່າໂດຍສານທີ່ແນະນຳພ້ອມປຸ່ມ − ແລະ +, ແລະ ທ່ານພິມຈຳນວນເງິນເອງໄດ້ແຕ່ 70% ຫາ 400% ຂອງຄ່ານັ້ນ. ລະຫວ່າງລໍຖ້າ, ຄົນຂັບອາດສົ່ງຂໍ້ສະເໜີໂຕ້ກັບມາໃຫ້ທ່ານ; ທ່ານຈະຍອມຮັບ, ປະຕິເສດ ຫຼື ເພີ່ມຄ່າໂດຍສານກໍໄດ້. ຂໍ້ສະເໜີຂອງຄົນຂັບມີຜົນໄດ້ເທື່ອລະຄົນເທົ່ານັ້ນ.';
 
   @override
-  String get kHelpKb12Action => 'Book a ride';
+  String get kHelpKb12Action => 'ຈອງການເດີນທາງ';
 
   @override
-  String get kHelpKb13Title => 'How do I raise my fare while waiting?';
+  String get kHelpKb13Title => 'ຂ້ອຍຈະເພີ່ມຄ່າໂດຍສານລະຫວ່າງລໍຖ້າແນວໃດ?';
 
   @override
   String get kHelpKb13Answer =>
-      'While your request is still looking for a driver, use the raise buttons (+RM1, +RM5 or +RM10) on the ride screen. A raise can take the fare up to 4 times the first quote; it clears any standing driver offer and alerts drivers again. If nobody has accepted after a while the app offers to raise the fare for you.';
+      'ລະຫວ່າງທີ່ຄຳຂໍຍັງຊອກຫາຄົນຂັບຢູ່, ໃຊ້ປຸ່ມເພີ່ມລາຄາ (+RM1, +RM5 ຫຼື +RM10) ໃນໜ້າການເດີນທາງ. ການເພີ່ມລາຄາເຮັດໄດ້ສູງສຸດ 4 ເທົ່າຂອງລາຄາທຳອິດ; ມັນຈະລຶບຂໍ້ສະເໜີຂອງຄົນຂັບທີ່ຄ້າງຢູ່ ແລະ ແຈ້ງເຕືອນຄົນຂັບອີກຄັ້ງ. ຖ້າຍັງບໍ່ມີໃຜຮັບຫຼັງຈາກໄລຍະໜຶ່ງ, ແອັບຈະສະເໜີໃຫ້ເພີ່ມຄ່າໂດຍສານໃຫ້ທ່ານ.';
 
   @override
-  String get kHelpKb14Title => 'A driver offered a different price';
+  String get kHelpKb14Title => 'ຄົນຂັບສະເໜີລາຄາອື່ນ';
 
   @override
   String get kHelpKb14Answer =>
-      'A driver\'s counter-offer appears as a card on the ride screen with their car and rating. Accept to book that driver at their price, or Decline to keep waiting at your fare. An offer stands for 45 seconds; if a newer offer replaces it, only the one shown can be accepted.';
+      'ຂໍ້ສະເໜີໂຕ້ກັບຂອງຄົນຂັບຈະສະແດງເປັນບັດໃນໜ້າການເດີນທາງ ພ້ອມລົດ ແລະ ຄະແນນຂອງເຂົາເຈົ້າ. ແຕະ ຍອມຮັບ ເພື່ອຈອງຄົນຂັບຄົນນັ້ນໃນລາຄາທີ່ສະເໜີ, ຫຼື ປະຕິເສດ ເພື່ອລໍຖ້າຕໍ່ໃນລາຄາຂອງທ່ານ. ຂໍ້ສະເໜີມີຜົນ 45 ວິນາທີ; ຖ້າມີຂໍ້ສະເໜີໃໝ່ມາແທນ, ຈະຍອມຮັບໄດ້ສະເພາະຂໍ້ສະເໜີທີ່ສະແດງຢູ່ເທົ່ານັ້ນ.';
 
   @override
-  String get kHelpKb15Title => 'Can I add stops on the way?';
+  String get kHelpKb15Title => 'ຂ້ອຍເພີ່ມຈຸດແວະລະຫວ່າງທາງໄດ້ບໍ?';
 
   @override
   String get kHelpKb15Answer =>
-      'Yes. On the booking sheet tap Add another stop. You can add up to 4 stops between the pickup and the destination; they are visited in order, and the route and the fare go through them. The driver sees every stop.';
+      'ໄດ້. ໃນໜ້າຈອງແຕະ ເພີ່ມຈຸດແວະ. ທ່ານເພີ່ມຈຸດແວະໄດ້ສູງສຸດ 4 ຈຸດລະຫວ່າງຈຸດຮັບ ແລະ ຈຸດໝາຍ; ລະບົບຈະແວະຕາມລຳດັບ, ແລະ ເສັ້ນທາງກັບຄ່າໂດຍສານຈະຄິດຜ່ານຈຸດເຫຼົ່ານັ້ນ. ຄົນຂັບຈະເຫັນທຸກຈຸດແວະ.';
 
   @override
-  String get kHelpKb15Action => 'Book a ride';
+  String get kHelpKb15Action => 'ຈອງການເດີນທາງ';
 
   @override
-  String get kHelpKb16Title => 'How do I book a ride for someone else?';
+  String get kHelpKb16Title => 'ຂ້ອຍຈະຈອງການເດີນທາງໃຫ້ຄົນອື່ນແນວໃດ?';
 
   @override
   String get kHelpKb16Answer =>
-      'On the booking sheet choose Book for someone else and enter the passenger\'s name and phone number, or Choose from contacts. You can book any number of rides for other people, one per passenger, as well as your own. Share the ride link with them so they can follow the car and see the trip code.';
+      'ໃນໜ້າຈອງເລືອກ ຈອງໃຫ້ຄົນອື່ນ ແລ້ວໃສ່ຊື່ ແລະ ເບີໂທລະສັບຂອງຜູ້ໂດຍສານ, ຫຼື ເລືອກຈາກລາຍຊື່ຕິດຕໍ່. ທ່ານຈອງການເດີນທາງໃຫ້ຄົນອື່ນໄດ້ບໍ່ຈຳກັດ, ໜຶ່ງລາຍການຕໍ່ຜູ້ໂດຍສານໜຶ່ງຄົນ, ລວມທັງຂອງທ່ານເອງ. ແບ່ງປັນລິ້ງການເດີນທາງໃຫ້ເຂົາເຈົ້າ ເພື່ອໃຫ້ຕິດຕາມລົດ ແລະ ເຫັນລະຫັດການເດີນທາງໄດ້.';
 
   @override
-  String get kHelpKb16Action => 'Book a ride';
+  String get kHelpKb16Action => 'ຈອງການເດີນທາງ';
 
   @override
-  String get kHelpKb17Title => 'How do I save Home and Work?';
+  String get kHelpKb17Title => 'ຂ້ອຍຈະບັນທຶກເຮືອນ ແລະ ບ່ອນເຮັດວຽກແນວໃດ?';
 
   @override
   String get kHelpKb17Answer =>
-      'On Where to?, open the Saved tab. Set Home and Work, and add any other places you go to often, each with an entrance to wait at. Saved places are kept on your account and only you can see them. You need to be signed in.';
+      'ໃນໜ້າ ໄປໃສ?, ເປີດແຖບ ທີ່ບັນທຶກໄວ້. ຕັ້ງເຮືອນ ແລະ ບ່ອນເຮັດວຽກ, ແລະ ເພີ່ມສະຖານທີ່ອື່ນທີ່ທ່ານໄປເລື້ອຍໆ, ແຕ່ລະບ່ອນລະບຸທາງເຂົ້າທີ່ຈະລໍຖ້າໄດ້. ສະຖານທີ່ທີ່ບັນທຶກໄວ້ຈະເກັບໃນບັນຊີຂອງທ່ານ ແລະ ມີແຕ່ທ່ານທີ່ເຫັນ. ທ່ານຕ້ອງເຂົ້າລະບົບກ່ອນ.';
 
   @override
-  String get kHelpKb17Action => 'Book a ride';
+  String get kHelpKb17Action => 'ຈອງການເດີນທາງ';
 
   @override
-  String get kHelpKb18Title => 'Can I pay by cash or wallet?';
+  String get kHelpKb18Title => 'ຂ້ອຍຈ່າຍດ້ວຍເງິນສົດ ຫຼື ກະເປົາເງິນໄດ້ບໍ?';
 
   @override
   String get kHelpKb18Answer =>
-      'Choose cash or GET.wallet on the booking sheet before you book. If you have GET.coin, you can also switch on GET.coin to take part of the fare off at drop-off; you pay the rest as usual.';
+      'ເລືອກເງິນສົດ ຫຼື GET.wallet ໃນໜ້າຈອງກ່ອນຈອງ. ຖ້າທ່ານມີ GET.coin, ທ່ານຍັງເປີດໃຊ້ GET.coin ເພື່ອຫັກຄ່າໂດຍສານບາງສ່ວນຕອນຮອດຈຸດສົ່ງໄດ້; ສ່ວນທີ່ເຫຼືອຈ່າຍຕາມປົກກະຕິ.';
 
   @override
-  String get kHelpKb19Title => 'Do promo codes work?';
+  String get kHelpKb19Title => 'ໃຊ້ລະຫັດໂປຣໂມຊັນໄດ້ບໍ?';
 
   @override
   String get kHelpKb19Answer =>
-      'The booking sheet has a promo code box, but no promotions are running at the moment, so codes are not accepted. Ride rewards in GET.coin and referral bonuses are the current ways to save.';
+      'ໜ້າຈອງມີຊ່ອງລະຫັດໂປຣໂມຊັນ, ແຕ່ຕອນນີ້ບໍ່ມີໂປຣໂມຊັນ, ຈຶ່ງຍັງບໍ່ຮັບລະຫັດ. ລາງວັນ GET.coin ຈາກການເດີນທາງ ແລະ ໂບນັດການແນະນຳ ແມ່ນວິທີປະຢັດໃນຕອນນີ້.';
 
   @override
-  String get kHelpKb20Title => 'GET.ride is unavailable here';
+  String get kHelpKb20Title => 'GET.ride ບໍ່ມີບໍລິການຢູ່ນີ້';
 
   @override
   String get kHelpKb20Answer =>
-      'GET.ride only runs inside the regions the operator has set up, and a region can be paused. If your pickup, a stop or the destination is outside them, the app says so and offers to change that point. Try a nearby main road or remove the stop. If you see Service Not Available at sign-in, your network has been blocked; try another connection or contact support.';
+      'GET.ride ໃຫ້ບໍລິການສະເພາະໃນພື້ນທີ່ທີ່ຜູ້ໃຫ້ບໍລິການກຳນົດໄວ້, ແລະ ບາງພື້ນທີ່ອາດຖືກໂຈະຊົ່ວຄາວ. ຖ້າຈຸດຮັບ, ຈຸດແວະ ຫຼື ຈຸດໝາຍຢູ່ນອກພື້ນທີ່, ແອັບຈະແຈ້ງ ແລະ ສະເໜີໃຫ້ປ່ຽນຈຸດນັ້ນ. ລອງໃຊ້ຖະໜົນໃຫຍ່ໃກ້ຄຽງ ຫຼື ລຶບຈຸດແວະອອກ. ຖ້າທ່ານເຫັນ ບໍ່ມີບໍລິການ ຕອນເຂົ້າລະບົບ, ເຄືອຂ່າຍຂອງທ່ານຖືກບລັອກ; ລອງໃຊ້ການເຊື່ອມຕໍ່ອື່ນ ຫຼື ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ.';
 
   @override
-  String get kHelpKb21Title => 'Can I request a child seat or bring a pet?';
+  String get kHelpKb21Title => 'ຂ້ອຍຂໍບ່ອນນັ່ງເດັກ ຫຼື ພາສັດລ້ຽງໄປນຳໄດ້ບໍ?';
 
   @override
   String get kHelpKb21Answer =>
-      'Open Options on the booking sheet to ask for a child safety seat, say you are travelling with a pet, or that you are more passengers than a standard car seats. Add anything else in the note for your driver.';
+      'ເປີດ ຕົວເລືອກ ໃນໜ້າຈອງເພື່ອຂໍບ່ອນນັ່ງນິລະໄພສຳລັບເດັກ, ແຈ້ງວ່າທ່ານເດີນທາງພ້ອມສັດລ້ຽງ, ຫຼື ມີຜູ້ໂດຍສານຫຼາຍກວ່າທີ່ລົດທົ່ວໄປນັ່ງໄດ້. ເລື່ອງອື່ນໆ ໃຫ້ຂຽນໃນຂໍ້ຄວາມເຖິງຄົນຂັບ.';
 
   @override
-  String get kHelpKb22Title => 'How do I track my driver?';
+  String get kHelpKb22Title => 'ຂ້ອຍຈະຕິດຕາມຄົນຂັບແນວໃດ?';
 
   @override
   String get kHelpKb22Answer =>
-      'Once a driver accepts, the ride screen shows their name, photo, car, plate and rating, and moves their car on the map as they drive to you. It updates live; if you close the app, opening it again returns you to the ride.';
+      'ເມື່ອຄົນຂັບຮັບວຽກແລ້ວ, ໜ້າການເດີນທາງຈະສະແດງຊື່, ຮູບ, ລົດ, ປ້າຍທະບຽນ ແລະ ຄະແນນຂອງເຂົາເຈົ້າ, ແລະ ສະແດງລົດເຄື່ອນທີ່ເທິງແຜນທີ່ຂະນະຂັບມາຫາທ່ານ. ຂໍ້ມູນອັບເດດສົດ; ຖ້າທ່ານປິດແອັບ, ເມື່ອເປີດອີກຄັ້ງຈະກັບມາທີ່ການເດີນທາງນັ້ນ.';
 
   @override
-  String get kHelpKb23Title => 'What is the trip code?';
+  String get kHelpKb23Title => 'ລະຫັດການເດີນທາງແມ່ນຫຍັງ?';
 
   @override
   String get kHelpKb23Answer =>
-      'The trip code is shown on your ride screen until the trip starts. Tell it to the driver when they arrive: they enter it to confirm they have the right passenger before starting the trip. Never share it before the car arrives.';
+      'ລະຫັດການເດີນທາງສະແດງໃນໜ້າການເດີນທາງຈົນກວ່າການເດີນທາງຈະເລີ່ມ. ບອກລະຫັດນີ້ໃຫ້ຄົນຂັບເມື່ອມາຮອດ: ເຂົາເຈົ້າຈະໃສ່ລະຫັດເພື່ອຢືນຢັນວ່າຮັບຜູ້ໂດຍສານຖືກຄົນກ່ອນເລີ່ມການເດີນທາງ. ຢ່າບອກລະຫັດກ່ອນລົດມາຮອດ.';
 
   @override
-  String get kHelpKb24Title => 'How do I contact my driver?';
+  String get kHelpKb24Title => 'ຂ້ອຍຈະຕິດຕໍ່ຄົນຂັບແນວໃດ?';
 
   @override
   String get kHelpKb24Answer =>
-      'Use Call or Message on the ride screen once a driver has accepted. Call rings your driver in the app over mobile data or Wi-Fi, without showing either phone number; press and hold Call for an ordinary phone call when their number is available. Message opens the in-app chat for this ride.';
+      'ໃຊ້ ໂທ ຫຼື ຂໍ້ຄວາມ ໃນໜ້າການເດີນທາງເມື່ອຄົນຂັບຮັບວຽກແລ້ວ. ໂທ ຈະໂທຫາຄົນຂັບຜ່ານແອັບດ້ວຍອິນເຕີເນັດມືຖື ຫຼື Wi-Fi, ໂດຍບໍ່ສະແດງເບີໂທລະສັບຂອງທັງສອງຝ່າຍ; ກົດຄ້າງທີ່ ໂທ ເພື່ອໂທແບບທຳມະດາເມື່ອມີເບີຂອງເຂົາເຈົ້າ. ຂໍ້ຄວາມ ຈະເປີດແຊັດໃນແອັບສຳລັບການເດີນທາງນີ້.';
 
   @override
-  String get kHelpKb25Title => 'How do I cancel a ride?';
+  String get kHelpKb25Title => 'ຂ້ອຍຈະຍົກເລີກການເດີນທາງແນວໃດ?';
 
   @override
   String get kHelpKb25Answer =>
-      'Before the trip starts, tap Cancel ride on the ride screen and pick a reason; it is cancelled straight away. Once you are on the trip, the button becomes Request cancellation: the driver is asked to confirm, and the screen shows Cancellation requested until they do.';
+      'ກ່ອນການເດີນທາງເລີ່ມ, ແຕະ ຍົກເລີກການເດີນທາງ ໃນໜ້າການເດີນທາງ ແລ້ວເລືອກເຫດຜົນ; ການເດີນທາງຈະຖືກຍົກເລີກທັນທີ. ເມື່ອຢູ່ລະຫວ່າງການເດີນທາງແລ້ວ, ປຸ່ມຈະປ່ຽນເປັນ ຂໍຍົກເລີກ: ຄົນຂັບຈະຖືກຂໍໃຫ້ຢືນຢັນ, ແລະ ໜ້າຈໍຈະສະແດງ ຂໍຍົກເລີກແລ້ວ ຈົນກວ່າເຂົາເຈົ້າຈະຢືນຢັນ.';
 
   @override
-  String get kHelpKb26Title => 'My driver cancelled';
+  String get kHelpKb26Title => 'ຄົນຂັບຂອງຂ້ອຍຍົກເລີກ';
 
   @override
   String get kHelpKb26Answer =>
-      'A driver can only cancel before you are on board, and gives a reason, which the ride screen shows. You are not charged for a cancelled ride. You can book another ride from the map straight away.';
+      'ຄົນຂັບຍົກເລີກໄດ້ສະເພາະກ່ອນທ່ານຂຶ້ນລົດ, ແລະ ຕ້ອງບອກເຫດຜົນ, ເຊິ່ງຈະສະແດງໃນໜ້າການເດີນທາງ. ທ່ານຈະບໍ່ຖືກເກັບເງິນສຳລັບການເດີນທາງທີ່ຖືກຍົກເລີກ. ທ່ານຈອງການເດີນທາງໃໝ່ຈາກແຜນທີ່ໄດ້ທັນທີ.';
 
   @override
-  String get kHelpKb26Action => 'Book a ride';
+  String get kHelpKb26Action => 'ຈອງການເດີນທາງ';
 
   @override
-  String get kHelpKb27Title => 'How do I share my ride with family?';
+  String get kHelpKb27Title => 'ຂ້ອຍຈະແບ່ງປັນການເດີນທາງກັບຄອບຄົວແນວໃດ?';
 
   @override
   String get kHelpKb27Answer =>
-      'Tap the share button on the ride screen. It sends a getride.my link that anyone can open, with or without an account, to follow the car on a map. The link shows the driver, the car and the route, but never phone numbers.';
+      'ແຕະປຸ່ມແບ່ງປັນໃນໜ້າການເດີນທາງ. ມັນຈະສົ່ງລິ້ງ getride.my ທີ່ໃຜກໍເປີດໄດ້, ບໍ່ວ່າຈະມີບັນຊີ ຫຼື ບໍ່, ເພື່ອຕິດຕາມລົດເທິງແຜນທີ່. ລິ້ງຈະສະແດງຄົນຂັບ, ລົດ ແລະ ເສັ້ນທາງ, ແຕ່ບໍ່ສະແດງເບີໂທລະສັບ.';
 
   @override
-  String get kHelpKb28Title => 'What does SOS do?';
+  String get kHelpKb28Title => 'SOS ເຮັດຫຍັງໄດ້?';
 
   @override
   String get kHelpKb28Answer =>
-      'During a ride, tap SOS · Emergency. You can call 999 (police, ambulance and fire) or alert your emergency contacts by SMS with your location, the driver and the car. Outside a ride, Account > Safety > Emergency SOS messages your contacts with a map link to where you are.';
+      'ລະຫວ່າງການເດີນທາງ, ແຕະ SOS · ສຸກເສີນ. ທ່ານສາມາດໂທ 999 (ຕຳຫຼວດ, ລົດໂຮງໝໍ ແລະ ດັບເພີງ) ຫຼື ແຈ້ງເຕືອນຜູ້ຕິດຕໍ່ສຸກເສີນທາງ SMS ພ້ອມຕຳແໜ່ງຂອງທ່ານ, ຄົນຂັບ ແລະ ລົດ. ນອກການເດີນທາງ, ບັນຊີ > ຄວາມປອດໄພ > SOS ສຸກເສີນ ຈະສົ່ງຂໍ້ຄວາມຫາຜູ້ຕິດຕໍ່ຂອງທ່ານພ້ອມລິ້ງແຜນທີ່ໄປຫາບ່ອນທີ່ທ່ານຢູ່.';
 
   @override
-  String get kHelpKb28Action => 'Open Safety';
+  String get kHelpKb28Action => 'ເປີດຄວາມປອດໄພ';
 
   @override
-  String get kHelpKb29Title => 'How do I add emergency contacts?';
+  String get kHelpKb29Title => 'ຂ້ອຍຈະເພີ່ມຜູ້ຕິດຕໍ່ສຸກເສີນແນວໃດ?';
 
   @override
   String get kHelpKb29Answer =>
-      'Go to Account > Emergency contacts and add up to 5 people, typed in or picked from your contacts. They are who Emergency SOS messages. Add at least one before you need SOS.';
+      'ໄປທີ່ ບັນຊີ > ຜູ້ຕິດຕໍ່ສຸກເສີນ ແລ້ວເພີ່ມໄດ້ສູງສຸດ 5 ຄົນ, ພິມເອງ ຫຼື ເລືອກຈາກລາຍຊື່ຕິດຕໍ່. ເຂົາເຈົ້າແມ່ນຜູ້ທີ່ SOS ສຸກເສີນຈະສົ່ງຂໍ້ຄວາມຫາ. ເພີ່ມຢ່າງໜ້ອຍໜຶ່ງຄົນກ່ອນທີ່ທ່ານຈະຕ້ອງໃຊ້ SOS.';
 
   @override
-  String get kHelpKb29Action => 'Emergency contacts';
+  String get kHelpKb29Action => 'ຜູ້ຕິດຕໍ່ສຸກເສີນ';
 
   @override
-  String get kHelpKb30Title => 'What is VoiceProtection?';
+  String get kHelpKb30Title => 'VoiceProtection ແມ່ນຫຍັງ?';
 
   @override
   String get kHelpKb30Answer =>
-      'VoiceProtection is a switch in Settings and Safety. With it on, the driver\'s phone records trip audio from Start trip to the end of the ride. The recording stays on that phone, is never played back in the app and is deleted after 24 hours. It only reaches our team if a ride is reported and a support agent asks for it. While it records, the passenger sees \"Your driver is recording audio for safety\" on their trip screen. Phones only.';
+      'VoiceProtection ແມ່ນສະວິດໃນການຕັ້ງຄ່າ ແລະ ຄວາມປອດໄພ. ເມື່ອເປີດໄວ້, ໂທລະສັບຂອງຄົນຂັບຈະບັນທຶກສຽງການເດີນທາງຕັ້ງແຕ່ ເລີ່ມການເດີນທາງ ຈົນຈົບການເດີນທາງ. ໄຟລ໌ບັນທຶກຈະຢູ່ໃນໂທລະສັບເຄື່ອງນັ້ນ, ບໍ່ມີການເປີດຟັງໃນແອັບ ແລະ ຈະຖືກລຶບຫຼັງ 24 ຊົ່ວໂມງ. ທີມງານຂອງພວກເຮົາຈະໄດ້ຮັບໄຟລ໌ກໍຕໍ່ເມື່ອມີການລາຍງານການເດີນທາງ ແລະ ພະນັກງານຊ່ວຍເຫຼືອຂໍໄຟລ໌ນັ້ນ. ລະຫວ່າງບັນທຶກ, ຜູ້ໂດຍສານຈະເຫັນ \"ຄົນຂັບຂອງທ່ານກຳລັງບັນທຶກສຽງເພື່ອຄວາມປອດໄພ\" ໃນໜ້າການເດີນທາງ. ໃຊ້ໄດ້ສະເພາະໃນໂທລະສັບ.';
 
   @override
-  String get kHelpKb30Action => 'Open Safety';
+  String get kHelpKb30Action => 'ເປີດຄວາມປອດໄພ';
 
   @override
-  String get kHelpKb31Title => 'Where are my past trips and receipts?';
+  String get kHelpKb31Title => 'ການເດີນທາງ ແລະ ໃບບິນທີ່ຜ່ານມາຢູ່ໃສ?';
 
   @override
   String get kHelpKb31Answer =>
-      'Open Trips for the rides you booked; as a driver, open Trip history in the driver menu for the trips you drove. Tap a finished one for its receipt, with the booking number, route, times, driver and car, payment mode, the fare and any tolls or other charges. Print it, or tap PDF to share or download it. Tap the booking ID at the top to copy it.';
+      'ເປີດ ປະຫວັດການເດີນທາງ ສຳລັບການເດີນທາງທີ່ທ່ານຈອງ; ຖ້າທ່ານເປັນຄົນຂັບ, ເປີດ ປະຫວັດການເດີນທາງ ໃນເມນູຄົນຂັບ ສຳລັບການເດີນທາງທີ່ທ່ານຂັບ. ແຕະການເດີນທາງທີ່ສຳເລັດແລ້ວເພື່ອເບິ່ງໃບບິນ, ເຊິ່ງມີເລກການຈອງ, ເສັ້ນທາງ, ເວລາ, ຄົນຂັບ ແລະ ລົດ, ວິທີຈ່າຍເງິນ, ຄ່າໂດຍສານ ແລະ ຄ່າທາງດ່ວນ ຫຼື ຄ່າໃຊ້ຈ່າຍອື່ນໆ. ພິມໃບບິນ, ຫຼື ແຕະ PDF ເພື່ອແບ່ງປັນ ຫຼື ດາວໂຫຼດ. ແຕະລະຫັດການຈອງດ້ານເທິງເພື່ອສຳເນົາ.';
 
   @override
-  String get kHelpKb31Action => 'Open Trips';
+  String get kHelpKb31Action => 'ເປີດປະຫວັດການເດີນທາງ';
 
   @override
-  String get kHelpKb32Title => 'Why was I charged tolls?';
+  String get kHelpKb32Title => 'ເປັນຫຍັງຂ້ອຍຖືກເກັບຄ່າທາງດ່ວນ?';
 
   @override
   String get kHelpKb32Answer =>
-      'Tolls and other charges are declared by the driver when the trip ends and are listed on their own lines of your receipt, separate from the trip fare. If something looks wrong, open the trip and contact support with the booking number.';
+      'ຄ່າທາງດ່ວນ ແລະ ຄ່າໃຊ້ຈ່າຍອື່ນໆ ຄົນຂັບຈະແຈ້ງເມື່ອຈົບການເດີນທາງ ແລະ ສະແດງເປັນລາຍການແຍກໃນໃບບິນຂອງທ່ານ, ບໍ່ລວມກັບຄ່າໂດຍສານ. ຖ້າມີຫຍັງບໍ່ຖືກຕ້ອງ, ໃຫ້ເປີດການເດີນທາງນັ້ນ ແລ້ວຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອພ້ອມເລກການຈອງ.';
 
   @override
-  String get kHelpKb32Action => 'Open Trips';
+  String get kHelpKb32Action => 'ເປີດປະຫວັດການເດີນທາງ';
 
   @override
-  String get kHelpKb33Title => 'How do I earn GET.coin from rides?';
+  String get kHelpKb33Title => 'ຂ້ອຍຈະໄດ້ຮັບ GET.coin ຈາກການເດີນທາງແນວໃດ?';
 
   @override
   String get kHelpKb33Answer =>
-      'A completed trip can earn GET.coin, priced on the ride\'s fare. The reward is claimed on the ride screen when the trip finishes, or from the receipt if the trip finished while the app was closed. Each ride pays its reward once.';
+      'ການເດີນທາງທີ່ສຳເລັດອາດໄດ້ຮັບ GET.coin ຕາມຄ່າໂດຍສານຂອງການເດີນທາງນັ້ນ. ລາງວັນຈະຮັບໄດ້ໃນໜ້າການເດີນທາງເມື່ອຈົບການເດີນທາງ, ຫຼື ຈາກໃບບິນຖ້າການເດີນທາງຈົບຂະນະປິດແອັບຢູ່. ແຕ່ລະການເດີນທາງໃຫ້ລາງວັນພຽງຄັ້ງດຽວ.';
 
   @override
-  String get kHelpKb33Action => 'Open Trips';
+  String get kHelpKb33Action => 'ເປີດປະຫວັດການເດີນທາງ';
 
   @override
-  String get kHelpKb34Title => 'What are GET.wallet, GET.credit and GET.coin?';
+  String get kHelpKb34Title => 'GET.wallet, GET.credit ແລະ GET.coin ແມ່ນຫຍັງ?';
 
   @override
   String get kHelpKb34Answer =>
-      'GET.wallet is your main balance, used as a rider and as a driver. GET.credit is for partners: it pays ride commission and in-app services and is recharged from GET.wallet; it can go below zero when commission is owed. GET.coin is a reward coin you can use on fares and QR payments, trade against GET.wallet or send to others.';
+      'GET.wallet ແມ່ນຍອດເງິນຫຼັກຂອງທ່ານ, ໃຊ້ໄດ້ທັງໃນຖານະຜູ້ໂດຍສານ ແລະ ຄົນຂັບ. GET.credit ສຳລັບພາດເນີ: ໃຊ້ຈ່າຍຄ່າຄອມມິດຊັນການເດີນທາງ ແລະ ບໍລິການໃນແອັບ, ແລະ ເຕີມຈາກ GET.wallet; ອາດຕິດລົບໄດ້ເມື່ອມີຄ່າຄອມມິດຊັນຄ້າງຈ່າຍ. GET.coin ແມ່ນຫຼຽນລາງວັນທີ່ໃຊ້ຈ່າຍຄ່າໂດຍສານ ແລະ ຈ່າຍຜ່ານ QR, ແລກກັບ GET.wallet ຫຼື ສົ່ງໃຫ້ຄົນອື່ນໄດ້.';
 
   @override
-  String get kHelpKb34Action => 'Open Wallet';
+  String get kHelpKb34Action => 'ເປີດກະເປົາເງິນ';
 
   @override
-  String get kHelpKb35Title => 'How do I top up my wallet?';
+  String get kHelpKb35Title => 'ຂ້ອຍຈະເຕີມເງິນເຂົ້າກະເປົາເງິນແນວໃດ?';
 
   @override
   String get kHelpKb35Answer =>
-      'In-app top-up is not available yet: no payment gateway is connected, so GET.wallet cannot be reloaded from the app. Contact support if you need funds added. GET.coin can be earned from rides and referrals in the meantime.';
+      'ຍັງບໍ່ສາມາດເຕີມເງິນໃນແອັບໄດ້: ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່ຊ່ອງທາງຈ່າຍເງິນ, ຈຶ່ງເຕີມ GET.wallet ຈາກແອັບບໍ່ໄດ້. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຖ້າທ່ານຕ້ອງການເພີ່ມເງິນ. ລະຫວ່າງນີ້ທ່ານສາມາດຮັບ GET.coin ຈາກການເດີນທາງ ແລະ ການແນະນຳໝູ່ໄດ້.';
 
   @override
-  String get kHelpKb35Action => 'Chat with support';
+  String get kHelpKb35Action => 'ແຊັດກັບຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
-  String get kHelpKb36Title => 'How do I send GET.coin to someone?';
+  String get kHelpKb36Title => 'ຂ້ອຍຈະສົ່ງ GET.coin ໃຫ້ຄົນອື່ນແນວໃດ?';
 
   @override
   String get kHelpKb36Answer =>
-      'Open Wallet > GET.coin: buy, sell, send, choose Send and enter the other person\'s phone number or wallet ID and the amount. They get a request to accept; nothing moves until they do, and the request expires after 15 minutes. You can withdraw it while you wait. For privacy you only see a short form of their name.';
+      'ເປີດ ກະເປົາເງິນ > GET.coin: ຊື້, ຂາຍ, ສົ່ງ, ເລືອກ ສົ່ງ ແລ້ວໃສ່ເບີໂທລະສັບ ຫຼື ID ກະເປົາເງິນຂອງອີກຝ່າຍ ແລະ ຈຳນວນ. ອີກຝ່າຍຈະໄດ້ຮັບຄຳຂໍໃຫ້ຍອມຮັບ; ຈະບໍ່ມີການໂອນຈົນກວ່າເຂົາເຈົ້າຈະຍອມຮັບ, ແລະ ຄຳຂໍຈະໝົດອາຍຸຫຼັງ 15 ນາທີ. ທ່ານຖອນຄຳຂໍໄດ້ລະຫວ່າງລໍຖ້າ. ເພື່ອຄວາມເປັນສ່ວນຕົວ ທ່ານຈະເຫັນຊື່ຂອງເຂົາເຈົ້າແບບຫຍໍ້ເທົ່ານັ້ນ.';
 
   @override
-  String get kHelpKb36Action => 'Send GET.coin';
+  String get kHelpKb36Action => 'ສົ່ງ GET.coin';
 
   @override
-  String get kHelpKb37Title => 'Someone sent me GET.coin';
+  String get kHelpKb37Title => 'ມີຄົນສົ່ງ GET.coin ໃຫ້ຂ້ອຍ';
 
   @override
   String get kHelpKb37Answer =>
-      'An approval card appears over whatever screen you are on, naming the sender and the amount. Accept to receive the coins, or decline. A request you leave expires after 15 minutes.';
+      'ບັດອະນຸມັດຈະປາກົດເທິງໜ້າຈໍທີ່ທ່ານເປີດຢູ່, ລະບຸຜູ້ສົ່ງ ແລະ ຈຳນວນ. ແຕະ ຍອມຮັບ ເພື່ອຮັບຫຼຽນ, ຫຼື ປະຕິເສດ. ຄຳຂໍທີ່ບໍ່ໄດ້ຕອບຈະໝົດອາຍຸຫຼັງ 15 ນາທີ.';
 
   @override
-  String get kHelpKb37Action => 'Open Wallet';
+  String get kHelpKb37Action => 'ເປີດກະເປົາເງິນ';
 
   @override
-  String get kHelpKb38Title => 'How do I buy or sell GET.coin?';
+  String get kHelpKb38Title => 'ຂ້ອຍຈະຊື້ ຫຼື ຂາຍ GET.coin ແນວໃດ?';
 
   @override
   String get kHelpKb38Answer =>
-      'Open Wallet > GET.coin: buy, sell, send. Buying takes RM from GET.wallet and selling puts it back. The buy and sell prices are shown before you confirm and are set by the operator; the trade settles at the server\'s price.';
+      'ເປີດ ກະເປົາເງິນ > GET.coin: ຊື້, ຂາຍ, ສົ່ງ. ການຊື້ຈະຫັກ RM ຈາກ GET.wallet ແລະ ການຂາຍຈະຄືນເງິນເຂົ້າໄປ. ລາຄາຊື້ ແລະ ຂາຍຈະສະແດງກ່ອນຢືນຢັນ ແລະ ກຳນົດໂດຍຜູ້ໃຫ້ບໍລິການ; ການຊື້ຂາຍຈະຊຳລະຕາມລາຄາຂອງເຊີບເວີ.';
 
   @override
-  String get kHelpKb38Action => 'Trade GET.coin';
+  String get kHelpKb38Action => 'ຊື້ຂາຍ GET.coin';
 
   @override
-  String get kHelpKb39Title => 'How do I pay with a QR code?';
+  String get kHelpKb39Title => 'ຂ້ອຍຈະຈ່າຍດ້ວຍ QR ໂຄ້ດແນວໃດ?';
 
   @override
   String get kHelpKb39Answer =>
-      'Open Wallet > Scan & Pay and point the camera at the code (or paste it). A merchant\'s code is paid from GET.wallet, optionally part-paid with GET.coin. A GET.ride account\'s code opens Send, addressed to that account.';
+      'ເປີດ ກະເປົາເງິນ > ສະແກນ ແລະ ຈ່າຍ ແລ້ວຫັນກ້ອງໄປທີ່ໂຄ້ດ (ຫຼື ວາງໂຄ້ດ). ໂຄ້ດຂອງຮ້ານຄ້າຈະຈ່າຍຈາກ GET.wallet, ແລະ ຈ່າຍບາງສ່ວນດ້ວຍ GET.coin ໄດ້. ໂຄ້ດຂອງບັນຊີ GET.ride ຈະເປີດໜ້າ ສົ່ງ ໄປຫາບັນຊີນັ້ນ.';
 
   @override
-  String get kHelpKb39Action => 'Scan & Pay';
+  String get kHelpKb39Action => 'ສະແກນ ແລະ ຈ່າຍ';
 
   @override
-  String get kHelpKb40Title => 'How do I receive money with my QR?';
+  String get kHelpKb40Title => 'ຂ້ອຍຈະຮັບເງິນດ້ວຍ QR ຂອງຂ້ອຍແນວໃດ?';
 
   @override
   String get kHelpKb40Answer =>
-      'Open Wallet > Receive to show your code, optionally with a fixed amount (valid for 60 seconds). GET.coin QR shows the same code with your wallet ID.';
+      'ເປີດ ກະເປົາເງິນ > ຮັບເງິນ ເພື່ອສະແດງໂຄ້ດຂອງທ່ານ, ຈະລະບຸຈຳນວນເງິນຄົງທີ່ກໍໄດ້ (ໃຊ້ໄດ້ 60 ວິນາທີ). GET.coin QR ຈະສະແດງໂຄ້ດດຽວກັນພ້ອມ ID ກະເປົາເງິນຂອງທ່ານ.';
 
   @override
-  String get kHelpKb40Action => 'Show my QR';
+  String get kHelpKb40Action => 'ສະແດງ QR ຂອງຂ້ອຍ';
 
   @override
-  String get kHelpKb41Title => 'Where is my wallet history?';
+  String get kHelpKb41Title => 'ປະຫວັດກະເປົາເງິນຂອງຂ້ອຍຢູ່ໃສ?';
 
   @override
   String get kHelpKb41Answer =>
-      'Open Wallet > See all. History pages through your transactions a month at a time, with tabs per wallet (GET.credit for partners), category chips such as Ride, Reward, Referral and Transfer, and details for each row.';
+      'ເປີດ ກະເປົາເງິນ > ເບິ່ງທັງໝົດ. ປະຫວັດຈະສະແດງທຸລະກຳຂອງທ່ານເທື່ອລະເດືອນ, ມີແຖບແຍກຕາມກະເປົາເງິນ (GET.credit ສຳລັບພາດເນີ), ປ້າຍໝວດໝູ່ ເຊັ່ນ ການເດີນທາງ, ລາງວັນ, ການແນະນຳ ແລະ ການໂອນ, ແລະ ລາຍລະອຽດຂອງແຕ່ລະລາຍການ.';
 
   @override
-  String get kHelpKb41Action => 'Wallet history';
+  String get kHelpKb41Action => 'ປະຫວັດກະເປົາເງິນ';
 
   @override
-  String get kHelpKb42Title => 'How do referrals work?';
+  String get kHelpKb42Title => 'ການແນະນຳໝູ່ເຮັດວຽກແນວໃດ?';
 
   @override
   String get kHelpKb42Answer =>
-      'Open Account > Invite friends for your code and invite link. A friend who signs up as a new account and enters your code on the set-PIN step earns bonus GET.coin for both of you. A code is only accepted by an account created in the last 7 days.';
+      'ເປີດ ບັນຊີ > ເຊີນໝູ່ ເພື່ອເບິ່ງລະຫັດ ແລະ ລິ້ງເຊີນຂອງທ່ານ. ໝູ່ທີ່ສະໝັກບັນຊີໃໝ່ ແລະ ໃສ່ລະຫັດຂອງທ່ານໃນຂັ້ນຕອນຕັ້ງ PIN ຈະໄດ້ຮັບໂບນັດ GET.coin ທັງທ່ານ ແລະ ໝູ່. ລະຫັດໃຊ້ໄດ້ສະເພາະບັນຊີທີ່ສ້າງພາຍໃນ 7 ມື້ທີ່ຜ່ານມາ.';
 
   @override
-  String get kHelpKb42Action => 'Invite friends';
+  String get kHelpKb42Action => 'ເຊີນໝູ່';
 
   @override
-  String get kHelpKb43Title => 'How do I become a driver?';
+  String get kHelpKb43Title => 'ຂ້ອຍຈະເປັນຄົນຂັບແນວໃດ?';
 
   @override
   String get kHelpKb43Answer =>
-      'Open the Drive tab and tap Get started. The application goes in order: a live selfie if you have no profile photo yet, your service area, the Partner Service types you will offer, your national ID (MyKad, MyPR or passport) and the details read from it, then, where your services need them, your company, your driver permit and your vehicle with its documents, and last the service documents. It resumes where you left off. Once submitted, an admin reviews it; you can take jobs once your account is approved.';
+      'ເປີດແຖບ ຂັບ ແລ້ວແຕະ ເລີ່ມຕົ້ນ. ການສະໝັກຈະເຮັດຕາມລຳດັບ: ເຊວຟີສົດຖ້າທ່ານຍັງບໍ່ມີຮູບໂປຣໄຟລ໌, ພື້ນທີ່ໃຫ້ບໍລິການຂອງທ່ານ, ປະເພດ Partner Service ທີ່ທ່ານຈະໃຫ້ບໍລິການ, ບັດປະຈຳຕົວ (MyKad, MyPR ຫຼື ໜັງສືຜ່ານແດນ) ແລະ ຂໍ້ມູນທີ່ອ່ານໄດ້ຈາກບັດ, ຈາກນັ້ນຖ້າບໍລິການຂອງທ່ານຕ້ອງການ, ກໍຈະເປັນບໍລິສັດ, ໃບອະນຸຍາດຄົນຂັບ ແລະ ພາຫະນະພ້ອມເອກະສານ, ແລະ ສຸດທ້າຍແມ່ນເອກະສານບໍລິການ. ລະບົບຈະສືບຕໍ່ຈາກບ່ອນທີ່ທ່ານຄ້າງໄວ້. ເມື່ອສົ່ງແລ້ວ, ຜູ້ດູແລລະບົບຈະກວດສອບ; ທ່ານຈະຮັບວຽກໄດ້ເມື່ອບັນຊີໄດ້ຮັບອະນຸມັດ.';
 
   @override
-  String get kHelpKb43Action => 'Start your application';
+  String get kHelpKb43Action => 'ເລີ່ມການສະໝັກ';
 
   @override
-  String get kHelpKb44Title => 'My partner application was rejected';
+  String get kHelpKb44Title => 'ການສະໝັກພາດເນີຂອງຂ້ອຍຖືກປະຕິເສດ';
 
   @override
   String get kHelpKb44Answer =>
-      'The Drive tab shows Application not approved with the admin\'s reason. Fix what they pointed out (usually a document), then tap Send for review again. You can also contact support from that screen.';
+      'ແຖບ ຂັບ ຈະສະແດງ ການສະໝັກບໍ່ໄດ້ຮັບອະນຸມັດ ພ້ອມເຫດຜົນຈາກຜູ້ດູແລລະບົບ. ແກ້ໄຂສິ່ງທີ່ເຂົາເຈົ້າລະບຸ (ສ່ວນຫຼາຍແມ່ນເອກະສານ), ແລ້ວແຕະ ສົ່ງກວດສອບອີກຄັ້ງ. ທ່ານຍັງຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຈາກໜ້ານັ້ນໄດ້.';
 
   @override
-  String get kHelpKb44Action => 'Open Drive';
+  String get kHelpKb44Action => 'ເປີດຂັບ';
 
   @override
-  String get kHelpKb45Title => 'How long does approval take?';
+  String get kHelpKb45Title => 'ການອະນຸມັດໃຊ້ເວລາດົນປານໃດ?';
 
   @override
   String get kHelpKb45Answer =>
-      'Your application is with an admin for review; the Drive tab shows Waiting for approval until they decide, and you are notified when they do. If it says Documents needed, an admin wants some documents updated: upload any that are rejected or expired.';
+      'ໃບສະໝັກຂອງທ່ານຢູ່ລະຫວ່າງການກວດສອບໂດຍຜູ້ດູແລລະບົບ; ແຖບ ຂັບ ຈະສະແດງ ລໍຖ້າການອະນຸມັດ ຈົນກວ່າເຂົາເຈົ້າຈະຕັດສິນ, ແລະ ທ່ານຈະໄດ້ຮັບແຈ້ງເມື່ອມີຜົນ. ຖ້າສະແດງ ຕ້ອງການເອກະສານ, ຜູ້ດູແລລະບົບຕ້ອງການໃຫ້ອັບເດດເອກະສານບາງລາຍການ: ອັບໂຫຼດເອກະສານທີ່ຖືກປະຕິເສດ ຫຼື ໝົດອາຍຸ.';
 
   @override
-  String get kHelpKb45Action => 'Open Drive';
+  String get kHelpKb45Action => 'ເປີດຂັບ';
 
   @override
-  String get kHelpKb46Title => 'How do I upload or renew my documents?';
+  String get kHelpKb46Title => 'ຂ້ອຍຈະອັບໂຫຼດ ຫຼື ຕໍ່ອາຍຸເອກະສານແນວໃດ?';
 
   @override
   String get kHelpKb46Answer =>
-      'Open Drive (or the driver menu > Documents). Each required document shows its status; upload a new photo of any that is rejected or expired. Photos are checked automatically where possible and then reviewed by an admin.';
+      'ເປີດ ຂັບ (ຫຼື ເມນູຄົນຂັບ > ເອກະສານ). ເອກະສານທີ່ຕ້ອງໃຊ້ແຕ່ລະລາຍການຈະສະແດງສະຖານະ; ອັບໂຫຼດຮູບໃໝ່ຂອງເອກະສານທີ່ຖືກປະຕິເສດ ຫຼື ໝົດອາຍຸ. ຮູບຈະຖືກກວດອັດຕະໂນມັດເມື່ອເຮັດໄດ້ ແລ້ວຈຶ່ງໃຫ້ຜູ້ດູແລລະບົບກວດສອບ.';
 
   @override
-  String get kHelpKb46Action => 'Update documents';
+  String get kHelpKb46Action => 'ອັບເດດເອກະສານ';
 
   @override
-  String get kHelpKb47Title => 'How do I register my vehicle?';
+  String get kHelpKb47Title => 'ຂ້ອຍຈະລົງທະບຽນພາຫະນະແນວໃດ?';
 
   @override
   String get kHelpKb47Answer =>
-      'Go to Drive > My vehicles > Add vehicle. Enter the plate, make and model, year and colour, add four photos and the owner (or choose my own vehicle), then upload the vehicle\'s documents. It is reviewed by an admin. A plate already registered to another account cannot be added.';
+      'ໄປທີ່ ຂັບ > ພາຫະນະຂອງຂ້ອຍ > ເພີ່ມພາຫະນະ. ໃສ່ປ້າຍທະບຽນ, ຍີ່ຫໍ້ ແລະ ລຸ້ນ, ປີ ແລະ ສີ, ເພີ່ມຮູບສີ່ຮູບ ແລະ ເຈົ້າຂອງ (ຫຼື ເລືອກ ພາຫະນະຂອງຂ້ອຍເອງ), ແລ້ວອັບໂຫຼດເອກະສານຂອງພາຫະນະ. ຜູ້ດູແລລະບົບຈະກວດສອບ. ປ້າຍທະບຽນທີ່ລົງໄວ້ກັບບັນຊີອື່ນແລ້ວຈະເພີ່ມບໍ່ໄດ້.';
 
   @override
-  String get kHelpKb47Action => 'Add a vehicle';
+  String get kHelpKb47Action => 'ເພີ່ມພາຫະນະ';
 
   @override
-  String get kHelpKb48Title => 'How do I go online and take requests?';
+  String get kHelpKb48Title => 'ຂ້ອຍຈະອອນລາຍ ແລະ ຮັບຄຳຂໍແນວໃດ?';
 
   @override
   String get kHelpKb48Answer =>
-      'On the Drive tab, switch yourself online. Open requests are listed nearest first; accept one to take it. Auto-accept takes new requests for you, and Allow OfferMe requests lets you send your own price where the rider allows it. Your documents are checked before you go online.';
+      'ໃນແຖບ ຂັບ, ເປີດສະຖານະເປັນອອນລາຍ. ຄຳຂໍທີ່ເປີດຢູ່ຈະລຽງຈາກໃກ້ທີ່ສຸດກ່ອນ; ຍອມຮັບຄຳຂໍເພື່ອຮັບວຽກ. ຮັບອັດຕະໂນມັດ ຈະຮັບຄຳຂໍໃໝ່ໃຫ້ທ່ານ, ແລະ ອະນຸຍາດຄຳຂໍ OfferMe ໃຫ້ທ່ານສົ່ງລາຄາຂອງທ່ານເອງເມື່ອຜູ້ໂດຍສານອະນຸຍາດ. ເອກະສານຂອງທ່ານຈະຖືກກວດກ່ອນອອນລາຍ.';
 
   @override
-  String get kHelpKb48Action => 'Open Drive';
+  String get kHelpKb48Action => 'ເປີດຂັບ';
 
   @override
-  String get kHelpKb49Title => 'How do I offer a price to a rider?';
+  String get kHelpKb49Title => 'ຂ້ອຍຈະສະເໜີລາຄາໃຫ້ຜູ້ໂດຍສານແນວໃດ?';
 
   @override
   String get kHelpKb49Answer =>
-      'On a request open to offers, tap Offer price and pick a preset (+20%, +30% or +50%). The rider has up to 45 seconds to answer; you see whether you won, were outbid, declined, or the rider raised the fare. Turn off Allow OfferMe requests to take riders\' prices only.';
+      'ໃນຄຳຂໍທີ່ເປີດຮັບຂໍ້ສະເໜີ, ແຕະ ສະເໜີລາຄາ ແລ້ວເລືອກຄ່າທີ່ຕັ້ງໄວ້ (+20%, +30% ຫຼື +50%). ຜູ້ໂດຍສານມີເວລາຕອບສູງສຸດ 45 ວິນາທີ; ທ່ານຈະເຫັນວ່າທ່ານໄດ້ວຽກ, ຖືກສະເໜີສູງກວ່າ, ຖືກປະຕິເສດ, ຫຼື ຜູ້ໂດຍສານເພີ່ມຄ່າໂດຍສານ. ປິດ ອະນຸຍາດຄຳຂໍ OfferMe ເພື່ອຮັບສະເພາະລາຄາຂອງຜູ້ໂດຍສານ.';
 
   @override
-  String get kHelpKb50Title => 'How do I complete a trip?';
+  String get kHelpKb50Title => 'ຂ້ອຍຈະຈົບການເດີນທາງແນວໃດ?';
 
   @override
   String get kHelpKb50Answer =>
-      'On the trip screen: Navigate opens your navigation app, then mark Arrived, enter the rider\'s trip code, Start the trip and Complete it at the drop-off, declaring any tolls or other charges. Commission is taken from GET.credit when the trip completes.';
+      'ໃນໜ້າການເດີນທາງ: ນຳທາງ ຈະເປີດແອັບນຳທາງຂອງທ່ານ, ຈາກນັ້ນກົດ ມາຮອດແລ້ວ, ໃສ່ລະຫັດການເດີນທາງຂອງຜູ້ໂດຍສານ, ເລີ່ມ ການເດີນທາງ ແລະ ກົດ ສຳເລັດ ທີ່ຈຸດສົ່ງ, ພ້ອມແຈ້ງຄ່າທາງດ່ວນ ຫຼື ຄ່າໃຊ້ຈ່າຍອື່ນໆ. ຄ່າຄອມມິດຊັນຈະຫັກຈາກ GET.credit ເມື່ອການເດີນທາງສຳເລັດ.';
 
   @override
-  String get kHelpKb51Title => 'Why was commission taken from GET.credit?';
+  String get kHelpKb51Title => 'ເປັນຫຍັງຄ່າຄອມມິດຊັນຖືກຫັກຈາກ GET.credit?';
 
   @override
   String get kHelpKb51Answer =>
-      'The platform\'s commission is charged to GET.credit once per completed trip, at the rate the operator set for your area. GET.credit may go below zero when commission is owed. Recharge it from GET.wallet on the Wallet screen.';
+      'ຄ່າຄອມມິດຊັນຂອງແພລດຟອມຈະເກັບຈາກ GET.credit ໜຶ່ງຄັ້ງຕໍ່ການເດີນທາງທີ່ສຳເລັດ, ຕາມອັດຕາທີ່ຜູ້ໃຫ້ບໍລິການກຳນົດສຳລັບພື້ນທີ່ຂອງທ່ານ. GET.credit ອາດຕິດລົບໄດ້ເມື່ອມີຄ່າຄອມມິດຊັນຄ້າງຈ່າຍ. ເຕີມຈາກ GET.wallet ໄດ້ໃນໜ້າກະເປົາເງິນ.';
 
   @override
-  String get kHelpKb51Action => 'Open Wallet';
+  String get kHelpKb51Action => 'ເປີດກະເປົາເງິນ';
 
   @override
-  String get kHelpKb52Title => 'What is destination mode?';
+  String get kHelpKb52Title => 'ໂໝດຈຸດໝາຍແມ່ນຫຍັງ?';
 
   @override
   String get kHelpKb52Answer =>
-      'While online on the Drive tab, set where you are heading and switch destination mode on. Requests that bring you at least 2 km closer are listed first and marked Toward your destination; auto-accept takes only those.';
+      'ຂະນະອອນລາຍໃນແຖບ ຂັບ, ຕັ້ງບ່ອນທີ່ທ່ານກຳລັງຈະໄປ ແລະ ເປີດໂໝດຈຸດໝາຍ. ຄຳຂໍທີ່ພາທ່ານເຂົ້າໃກ້ຢ່າງໜ້ອຍ 2 ກມ. ຈະສະແດງກ່ອນ ແລະ ມີປ້າຍ ມຸ່ງໄປຫາຈຸດໝາຍຂອງທ່ານ; ຮັບອັດຕະໂນມັດຈະຮັບສະເພາະຄຳຂໍເຫຼົ່ານັ້ນ.';
 
   @override
-  String get kHelpKb52Action => 'Open Drive';
+  String get kHelpKb52Action => 'ເປີດຂັບ';
 
   @override
-  String get kHelpKb53Title => 'How do shared vehicles work?';
+  String get kHelpKb53Title => 'ພາຫະນະທີ່ໃຊ້ຮ່ວມກັນເຮັດວຽກແນວໃດ?';
 
   @override
   String get kHelpKb53Answer =>
-      'A car can be driven by its owner and by drivers an admin adds. Choose the car on the Drive tab\'s Vehicle card; only one driver can use it at a time. Tap Hand back when you finish so the next driver can take it.';
+      'ລົດໜຶ່ງຄັນຂັບໄດ້ໂດຍເຈົ້າຂອງ ແລະ ຄົນຂັບທີ່ຜູ້ດູແລລະບົບເພີ່ມໄວ້. ເລືອກລົດໃນບັດພາຫະນະຂອງແຖບ ຂັບ; ໃຊ້ໄດ້ເທື່ອລະຄົນຂັບດຽວເທົ່ານັ້ນ. ແຕະ ສົ່ງຄືນ ເມື່ອເລີກໃຊ້ ເພື່ອໃຫ້ຄົນຂັບຄົນຕໍ່ໄປໃຊ້ໄດ້.';
 
   @override
-  String get kHelpKb53Action => 'Open Drive';
+  String get kHelpKb53Action => 'ເປີດຂັບ';
 
   @override
-  String get kHelpKb54Title => 'Which navigation app opens?';
+  String get kHelpKb54Title => 'ແອັບນຳທາງໃດຈະຖືກເປີດ?';
 
   @override
   String get kHelpKb54Answer =>
-      'Settings > Navigation app lets you choose Google Maps, Waze or (on Apple devices) Apple Maps. The Navigate button on a trip opens the one you chose.';
+      'ການຕັ້ງຄ່າ > ແອັບນຳທາງ ໃຫ້ທ່ານເລືອກ Google Maps, Waze ຫຼື (ໃນອຸປະກອນ Apple) Apple Maps. ປຸ່ມ ນຳທາງ ໃນການເດີນທາງຈະເປີດແອັບທີ່ທ່ານເລືອກ.';
 
   @override
-  String get kHelpKb54Action => 'Open Settings';
+  String get kHelpKb54Action => 'ເປີດການຕັ້ງຄ່າ';
 
   @override
-  String get kHelpKb55Title => 'What is TEKSI mode?';
+  String get kHelpKb55Title => 'ໂໝດ TEKSI ແມ່ນຫຍັງ?';
 
   @override
   String get kHelpKb55Answer =>
-      'TEKSI is the metered taxi service; e-hailing takes ride requests from the app. A partner with both types picks one from Partner Mode in the menu. TEKSI opens your taxi driver permit, where the Meter Digital button starts the meter; your documents, vehicle and permit are checked first.';
+      'TEKSI ແມ່ນບໍລິການແທັກຊີມິເຕີ; e-hailing ຮັບຄຳຂໍການເດີນທາງຈາກແອັບ. ພາດເນີທີ່ມີທັງສອງປະເພດເລືອກໄດ້ຈາກ ໂໝດພາດເນີ ໃນເມນູ. TEKSI ຈະເປີດໃບອະນຸຍາດຄົນຂັບແທັກຊີຂອງທ່ານ, ເຊິ່ງປຸ່ມ Meter Digital ຈະເລີ່ມມິເຕີ; ເອກະສານ, ພາຫະນະ ແລະ ໃບອະນຸຍາດຂອງທ່ານຈະຖືກກວດກ່ອນ.';
 
   @override
-  String get kHelpKb55Action => 'Driver permit';
+  String get kHelpKb55Action => 'ໃບອະນຸຍາດຄົນຂັບ';
 
   @override
-  String get kHelpKb56Title => 'How does Meter Digital work?';
+  String get kHelpKb56Title => 'Meter Digital ເຮັດວຽກແນວໃດ?';
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital bills street hires on the operator\'s rate card. It measures the trip with the car\'s OBD-II reader when one is linked, and falls back to GPS where the rate card allows. Press START when the passenger is in, PAUSE / RESUME as needed, and END at the destination. DAY / NIGHT and EXTRA keys apply the night rate and extra charges. A running hire cannot be left until it is ended.';
+      'Meter Digital ຄິດຄ່າໂດຍສານການເໝົາຕາມທາງຕາມຕາຕະລາງອັດຕາຂອງຜູ້ໃຫ້ບໍລິການ. ມັນວັດການເດີນທາງດ້ວຍເຄື່ອງອ່ານ OBD-II ຂອງລົດເມື່ອເຊື່ອມຕໍ່ໄວ້, ແລະ ໃຊ້ GPS ແທນເມື່ອຕາຕະລາງອັດຕາອະນຸຍາດ. ກົດ START ເມື່ອຜູ້ໂດຍສານຂຶ້ນລົດ, PAUSE / RESUME ຕາມຕ້ອງການ, ແລະ END ທີ່ຈຸດໝາຍ. ປຸ່ມ DAY / NIGHT ແລະ EXTRA ໃຊ້ອັດຕາກາງຄືນ ແລະ ຄ່າໃຊ້ຈ່າຍເພີ່ມເຕີມ. ການເໝົາທີ່ກຳລັງແລ່ນຢູ່ຈະອອກບໍ່ໄດ້ຈົນກວ່າຈະຈົບ.';
 
   @override
-  String get kHelpKb56Action => 'Open the meter';
+  String get kHelpKb56Action => 'ເປີດມິເຕີ';
 
   @override
-  String get kHelpKb57Title => 'What happens when I end a hire?';
+  String get kHelpKb57Title => 'ຈະເກີດຫຍັງຂຶ້ນເມື່ອຂ້ອຍຈົບການເໝົາ?';
 
   @override
   String get kHelpKb57Answer =>
-      'END stops the fare at once. Then declare the passengers, luggage, tolls and other charges, and whether an airport was involved (which adds its surcharge). RESUME HIRE puts the passenger back and restarts from now. The hire is saved to the trip log with a receipt you can print or copy.';
+      'END ຈະຢຸດຄ່າໂດຍສານທັນທີ. ຈາກນັ້ນແຈ້ງຈຳນວນຜູ້ໂດຍສານ, ກະເປົາ, ຄ່າທາງດ່ວນ ແລະ ຄ່າໃຊ້ຈ່າຍອື່ນໆ, ແລະ ມີການໄປສະໜາມບິນຫຼືບໍ່ (ເຊິ່ງຈະເພີ່ມຄ່າທຳນຽມ). RESUME HIRE ຈະນຳຜູ້ໂດຍສານກັບມາ ແລະ ເລີ່ມໃໝ່ຈາກຕອນນີ້. ການເໝົາຈະບັນທຶກໃນບັນທຶກການເດີນທາງພ້ອມໃບບິນທີ່ພິມ ຫຼື ສຳເນົາໄດ້.';
 
   @override
-  String get kHelpKb57Action => 'Open the meter';
+  String get kHelpKb57Action => 'ເປີດມິເຕີ';
 
   @override
-  String get kHelpKb58Title => 'Why can\'t I open the meter?';
+  String get kHelpKb58Title => 'ເປັນຫຍັງຂ້ອຍເປີດມິເຕີບໍ່ໄດ້?';
 
   @override
   String get kHelpKb58Answer =>
-      'Before the meter opens, the app checks that your TEKSI documents are in order, that you have a vehicle, and that your taxi driver permit matches your IC, has not expired and belongs to the vehicle you are driving. The message says which check failed; update the document or choose the right vehicle.';
+      'ກ່ອນເປີດມິເຕີ, ແອັບຈະກວດວ່າເອກະສານ TEKSI ຂອງທ່ານຄົບຖ້ວນ, ທ່ານມີພາຫະນະ, ແລະ ໃບອະນຸຍາດຄົນຂັບແທັກຊີກົງກັບບັດປະຈຳຕົວຂອງທ່ານ, ຍັງບໍ່ໝົດອາຍຸ ແລະ ເປັນຂອງພາຫະນະທີ່ທ່ານຂັບຢູ່. ຂໍ້ຄວາມຈະບອກວ່າການກວດໃດບໍ່ຜ່ານ; ອັບເດດເອກະສານ ຫຼື ເລືອກພາຫະນະທີ່ຖືກຕ້ອງ.';
 
   @override
-  String get kHelpKb58Action => 'Driver permit';
+  String get kHelpKb58Action => 'ໃບອະນຸຍາດຄົນຂັບ';
 
   @override
-  String get kHelpKb59Title => 'How do I connect an OBD-II reader?';
+  String get kHelpKb59Title => 'ຂ້ອຍຈະເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II ແນວໃດ?';
 
   @override
   String get kHelpKb59Answer =>
-      'From the meter\'s reader button, open the OBD-II reader screen. Add a Wi-Fi reader by its address or scan for a Bluetooth LE reader (it will not appear in your phone\'s own Bluetooth list), select it and connect. The link reconnects by itself. A browser cannot connect to a reader.';
+      'ຈາກປຸ່ມເຄື່ອງອ່ານຂອງມິເຕີ, ເປີດໜ້າເຄື່ອງອ່ານ OBD-II. ເພີ່ມເຄື່ອງອ່ານ Wi-Fi ດ້ວຍທີ່ຢູ່ ຫຼື ສະແກນຫາເຄື່ອງອ່ານ Bluetooth LE (ຈະບໍ່ສະແດງໃນລາຍການ Bluetooth ຂອງໂທລະສັບ), ເລືອກແລ້ວເຊື່ອມຕໍ່. ການເຊື່ອມຕໍ່ຈະຕໍ່ໃໝ່ເອງ. ບຣາວເຊີເຊື່ອມຕໍ່ກັບເຄື່ອງອ່ານບໍ່ໄດ້.';
 
   @override
-  String get kHelpKb59Action => 'OBD-II reader';
+  String get kHelpKb59Action => 'ເຄື່ອງອ່ານ OBD-II';
 
   @override
-  String get kHelpKb60Title => 'What does Vehicle information show?';
+  String get kHelpKb60Title => 'ຂໍ້ມູນພາຫະນະສະແດງຫຍັງແດ່?';
 
   @override
   String get kHelpKb60Answer =>
-      'With an OBD-II reader linked, Vehicle information shows the odometer, fuel level and an estimated range, the VIN and ECU identity, stored and pending trouble codes, readiness monitors and every parameter the car reports.';
+      'ເມື່ອເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II ແລ້ວ, ຂໍ້ມູນພາຫະນະຈະສະແດງເລກໄມ, ລະດັບນ້ຳມັນ ແລະ ໄລຍະທາງໂດຍປະມານ, VIN ແລະ ຂໍ້ມູນ ECU, ລະຫັດຂໍ້ຜິດພາດທີ່ບັນທຶກ ແລະ ລໍຖ້າ, ຕົວກວດຄວາມພ້ອມ ແລະ ທຸກຄ່າທີ່ລົດລາຍງານ.';
 
   @override
-  String get kHelpKb60Action => 'Vehicle information';
+  String get kHelpKb60Action => 'ຂໍ້ມູນພາຫະນະ';
 
   @override
-  String get kHelpKb61Title => 'How do I set up a receipt printer?';
+  String get kHelpKb61Title => 'ຂ້ອຍຈະຕັ້ງຄ່າເຄື່ອງພິມໃບບິນແນວໃດ?';
 
   @override
   String get kHelpKb61Answer =>
-      'From the meter\'s printer button, add a Bluetooth LE printer found with the in-app scan, or a Wi-Fi printer by IP address (port 9100), choose the paper width (58 or 80 mm), select it and run a test print. Receipts then print straight to it.';
+      'ຈາກປຸ່ມເຄື່ອງພິມຂອງມິເຕີ, ເພີ່ມເຄື່ອງພິມ Bluetooth LE ທີ່ພົບຈາກການສະແກນໃນແອັບ, ຫຼື ເຄື່ອງພິມ Wi-Fi ດ້ວຍ IP address (ພອດ 9100), ເລືອກຄວາມກວ້າງເຈ້ຍ (58 ຫຼື 80 ມມ.), ເລືອກເຄື່ອງແລ້ວພິມທົດສອບ. ຈາກນັ້ນໃບບິນຈະພິມອອກເຄື່ອງນັ້ນໂດຍກົງ.';
 
   @override
-  String get kHelpKb61Action => 'Receipt printer';
+  String get kHelpKb61Action => 'ເຄື່ອງພິມໃບບິນ';
 
   @override
-  String get kHelpKb62Title => 'Where is my taxi driver permit?';
+  String get kHelpKb62Title => 'ໃບອະນຸຍາດຄົນຂັບແທັກຊີຂອງຂ້ອຍຢູ່ໃສ?';
 
   @override
   String get kHelpKb62Answer =>
-      'TEKSI partners see their permit from Drive > the permit badge: the uploaded taxi driver permit, its review status and expiry (with a warning within 30 days). Upload a new one from your documents when it is renewed.';
+      'ພາດເນີ TEKSI ເບິ່ງໃບອະນຸຍາດໄດ້ຈາກ ຂັບ > ປ້າຍໃບອະນຸຍາດ: ໃບອະນຸຍາດຄົນຂັບແທັກຊີທີ່ອັບໂຫຼດ, ສະຖານະການກວດສອບ ແລະ ວັນໝົດອາຍຸ (ມີຄຳເຕືອນພາຍໃນ 30 ມື້). ອັບໂຫຼດໃບໃໝ່ຈາກເອກະສານຂອງທ່ານເມື່ອຕໍ່ອາຍຸແລ້ວ.';
 
   @override
-  String get kHelpKb62Action => 'Driver permit';
+  String get kHelpKb62Action => 'ໃບອະນຸຍາດຄົນຂັບ';
 
   @override
-  String get kHelpKb63Title => 'How do I contact support?';
+  String get kHelpKb63Title => 'ຂ້ອຍຈະຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອແນວໃດ?';
 
   @override
   String get kHelpKb63Answer =>
-      'Open Help & support and tap Chat with us. Our team replies in the chat, and you can send photos or videos. Use Call support in the chat for an in-app voice call.';
+      'ເປີດ ຊ່ວຍເຫຼືອ ແລະ ສະໜັບສະໜູນ ແລ້ວແຕະ ແຊັດກັບພວກເຮົາ. ທີມງານຈະຕອບໃນແຊັດ, ແລະ ທ່ານສົ່ງຮູບ ຫຼື ວິດີໂອໄດ້. ໃຊ້ ໂທຫາຝ່າຍຊ່ວຍເຫຼືອ ໃນແຊັດເພື່ອໂທດ້ວຍສຽງຜ່ານແອັບ.';
 
   @override
-  String get kHelpKb63Action => 'Chat with support';
+  String get kHelpKb63Action => 'ແຊັດກັບຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
-  String get kHelpKb64Title => 'How do I report a problem with a ride?';
+  String get kHelpKb64Title => 'ຂ້ອຍຈະລາຍງານບັນຫາກ່ຽວກັບການເດີນທາງແນວໃດ?';
 
   @override
   String get kHelpKb64Answer =>
-      'Open the trip from Trips to find its booking number, then start a chat in Help & support and tell us what happened. For a lost item, include what it is and where you sat. In an emergency, use SOS first.';
+      'ເປີດການເດີນທາງຈາກ ປະຫວັດການເດີນທາງ ເພື່ອເບິ່ງເລກການຈອງ, ແລ້ວເລີ່ມແຊັດໃນ ຊ່ວຍເຫຼືອ ແລະ ສະໜັບສະໜູນ ແລະ ເລົ່າວ່າເກີດຫຍັງຂຶ້ນ. ສຳລັບເຄື່ອງເສຍ, ໃຫ້ບອກວ່າແມ່ນຫຍັງ ແລະ ທ່ານນັ່ງບ່ອນໃດ. ໃນກໍລະນີສຸກເສີນ, ໃຫ້ໃຊ້ SOS ກ່ອນ.';
 
   @override
-  String get kHelpKb64Action => 'Chat with support';
+  String get kHelpKb64Action => 'ແຊັດກັບຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
-  String get kHelpKb65Title => 'Will I get notifications?';
+  String get kHelpKb65Title => 'ຂ້ອຍຈະໄດ້ຮັບການແຈ້ງເຕືອນບໍ?';
 
   @override
   String get kHelpKb65Answer =>
-      'On Android and iPhone the app sends push notifications for ride requests (partners), GET.coin transfers and updates from the operator. Allow notifications for GET.ride in your phone\'s settings. Tapping one opens the right screen.';
+      'ໃນ Android ແລະ iPhone ແອັບຈະສົ່ງການແຈ້ງເຕືອນແບບພຸດສຳລັບຄຳຂໍການເດີນທາງ (ພາດເນີ), ການໂອນ GET.coin ແລະ ຂ່າວສານຈາກຜູ້ໃຫ້ບໍລິການ. ອະນຸຍາດການແຈ້ງເຕືອນຂອງ GET.ride ໃນການຕັ້ງຄ່າໂທລະສັບ. ແຕະການແຈ້ງເຕືອນເພື່ອເປີດໜ້າທີ່ກ່ຽວຂ້ອງ.';
 
   @override
-  String get kHelpKb66Title => 'Can I order a TEKSI EV?';
+  String get kHelpKb66Title => 'ຂ້ອຍສັ່ງຊື້ TEKSI EV ໄດ້ບໍ?';
 
   @override
   String get kHelpKb66Answer =>
-      'Account > Book TEKSI EV walks you through choosing a model and specification, the order fee, owner, plate, financing, delivery advisor and delivery date. Nothing is charged in the app; payments are recorded by the back office. You can leave and resume the order later.';
+      'ບັນຊີ > ຈອງ TEKSI EV ຈະພາທ່ານເລືອກລຸ້ນ ແລະ ສະເປັກ, ຄ່າທຳນຽມການສັ່ງຊື້, ເຈົ້າຂອງ, ປ້າຍທະບຽນ, ການຜ່ອນຊຳລະ, ທີ່ປຶກສາການສົ່ງມອບ ແລະ ວັນສົ່ງມອບ. ບໍ່ມີການເກັບເງິນໃນແອັບ; ການຈ່າຍເງິນຈະບັນທຶກໂດຍຝ່າຍຫຼັງບ້ານ. ທ່ານອອກ ແລະ ກັບມາເຮັດຄຳສັ່ງຊື້ຕໍ່ພາຍຫຼັງໄດ້.';
 
   @override
-  String get kHelpKb66Action => 'Book TEKSI EV';
+  String get kHelpKb66Action => 'ຈອງ TEKSI EV';
 
   @override
-  String get kHelpKb67Title => 'How do I add help articles?';
+  String get kHelpKb67Title => 'ຂ້ອຍຈະເພີ່ມບົດຄວາມຊ່ວຍເຫຼືອແນວໃດ?';
 
   @override
   String get kHelpKb67Answer =>
-      'Admin > Settings > Help articles lists every article. Create, edit, switch off or delete them, and set the audience and an optional in-app action. The Unanswered questions tab shows what people asked that nothing matched, or that they marked unhelpful; Create article from this starts a new article from the question.';
+      'ຜູ້ດູແລລະບົບ > ການຕັ້ງຄ່າ > ບົດຄວາມຊ່ວຍເຫຼືອ ສະແດງບົດຄວາມທັງໝົດ. ສ້າງ, ແກ້ໄຂ, ປິດ ຫຼື ລຶບບົດຄວາມ, ແລະ ຕັ້ງກຸ່ມຜູ້ອ່ານ ແລະ ການເຮັດວຽກໃນແອັບ (ບໍ່ບັງຄັບ). ແຖບ ຄຳຖາມທີ່ຍັງບໍ່ມີຄຳຕອບ ສະແດງສິ່ງທີ່ຜູ້ຄົນຖາມແຕ່ບໍ່ກົງກັບບົດຄວາມໃດ, ຫຼື ທີ່ເຂົາເຈົ້າລະບຸວ່າບໍ່ມີປະໂຫຍດ; ສ້າງບົດຄວາມຈາກຄຳຖາມນີ້ ຈະເລີ່ມບົດຄວາມໃໝ່ຈາກຄຳຖາມນັ້ນ.';
 
   @override
-  String get kHelpKb67Action => 'Help articles';
+  String get kHelpKb67Action => 'ບົດຄວາມຊ່ວຍເຫຼືອ';
 
   @override
-  String get kHelpKb68Title => 'How do I review partner documents?';
+  String get kHelpKb68Title => 'ຂ້ອຍຈະກວດສອບເອກະສານພາດເນີແນວໃດ?';
 
   @override
   String get kHelpKb68Answer =>
-      'Admin > Documents is the review queue: open a document\'s files and its automatic check, then approve or reject with a note. Admin > Partners sets a partner\'s status; a rejection or block carries a reason the partner sees.';
+      'ຜູ້ດູແລລະບົບ > ເອກະສານ ແມ່ນຄິວການກວດສອບ: ເປີດໄຟລ໌ຂອງເອກະສານ ແລະ ຜົນການກວດອັດຕະໂນມັດ, ແລ້ວອະນຸມັດ ຫຼື ປະຕິເສດພ້ອມໝາຍເຫດ. ຜູ້ດູແລລະບົບ > ພາດເນີ ໃຊ້ຕັ້ງສະຖານະຂອງພາດເນີ; ການປະຕິເສດ ຫຼື ການບລັອກຈະມີເຫດຜົນທີ່ພາດເນີເຫັນໄດ້.';
 
   @override
-  String get kHelpKb68Action => 'Documents';
+  String get kHelpKb68Action => 'ເອກະສານ';
 
   @override
-  String get kHelpKb69Title => 'How do I send a push notification to everyone?';
+  String get kHelpKb69Title => 'ຂ້ອຍຈະສົ່ງການແຈ້ງເຕືອນແບບພຸດຫາທຸກຄົນແນວໃດ?';
 
   @override
   String get kHelpKb69Answer =>
-      'Admin > Push notifications sends a message to everyone, passengers or partners, and keeps a history of what was sent.';
+      'ຜູ້ດູແລລະບົບ > ການແຈ້ງເຕືອນແບບພຸດ ໃຊ້ສົ່ງຂໍ້ຄວາມຫາທຸກຄົນ, ຜູ້ໂດຍສານ ຫຼື ພາດເນີ, ແລະ ເກັບປະຫວັດສິ່ງທີ່ສົ່ງໄປແລ້ວ.';
 
   @override
-  String get kHelpKb69Action => 'Push notifications';
+  String get kHelpKb69Action => 'ການແຈ້ງເຕືອນແບບພຸດ';
 
   @override
-  String get kHelpKb70Title => 'How do I delete my account?';
+  String get kHelpKb70Title => 'ຂ້ອຍຈະລຶບບັນຊີແນວໃດ?';
 
   @override
   String get kHelpKb70Answer =>
-      'Settings > Delete account. Confirm with your PIN or an SMS code. You can\'t delete during a ride; upcoming scheduled rides are cancelled free. Your rides, receipts and any balance are kept on record and frozen, and your number is free to sign up again as a new account. If you come back, ask support to link your old history to the new account.';
+      'ການຕັ້ງຄ່າ > ລຶບບັນຊີ. ຢືນຢັນດ້ວຍ PIN ຫຼື ລະຫັດ SMS. ທ່ານລຶບບັນຊີລະຫວ່າງການເດີນທາງບໍ່ໄດ້; ການເດີນທາງທີ່ຈອງລ່ວງໜ້າໄວ້ຈະຖືກຍົກເລີກຟຣີ. ການເດີນທາງ, ໃບບິນ ແລະ ຍອດເງິນຄົງເຫຼືອຂອງທ່ານຈະຖືກເກັບບັນທຶກ ແລະ ອາຍັດໄວ້, ແລະ ເບີຂອງທ່ານຈະໃຊ້ສະໝັກບັນຊີໃໝ່ໄດ້ອີກ. ຖ້າທ່ານກັບມາ, ໃຫ້ຂໍຝ່າຍຊ່ວຍເຫຼືອເຊື່ອມປະຫວັດເກົ່າກັບບັນຊີໃໝ່.';
 
   @override
-  String get kHelpKb70Action => 'Delete account';
+  String get kHelpKb70Action => 'ລຶບບັນຊີ';
 
   @override
   String get kBookForDuplicateForOthers =>
-      'You already have a ride on the go for this passenger.';
+      'ທ່ານມີການເດີນທາງທີ່ກຳລັງດຳເນີນຢູ່ສຳລັບຜູ້ໂດຍສານຄົນນີ້ແລ້ວ.';
 
   @override
   String get kBookForDuplicateOwn =>
-      'You already have a ride request on the go. Only one can be sent at a time.';
+      'ທ່ານມີຄຳຂໍການເດີນທາງທີ່ກຳລັງດຳເນີນຢູ່ແລ້ວ. ສົ່ງໄດ້ເທື່ອລະຄຳຂໍເທົ່ານັ້ນ.';
 
   @override
-  String get kBookForEnterName => 'Enter the passenger\'s name.';
+  String get kBookForEnterName => 'ໃສ່ຊື່ຜູ້ໂດຍສານ.';
 
   @override
-  String get kBookForNameTooLong => 'The name is too long.';
+  String get kBookForNameTooLong => 'ຊື່ຍາວເກີນໄປ.';
 
   @override
-  String get kBookForEnterPhone => 'Enter the passenger\'s phone number.';
+  String get kBookForEnterPhone => 'ໃສ່ເບີໂທລະສັບຂອງຜູ້ໂດຍສານ.';
 
   @override
-  String get kFareTeksiDescription => 'Metered taxi';
+  String get kFareTeksiDescription => 'ແທັກຊີມິເຕີ';
 
   @override
-  String get kFareRideDescription => 'Everyday rides';
+  String get kFareRideDescription => 'ການເດີນທາງທຸກມື້';
 
   @override
-  String get kFareComfortDescription => 'Newer, roomier cars';
+  String get kFareComfortDescription => 'ລົດໃໝ່ກວ່າ, ກວ້າງຂວາງກວ່າ';
 
   @override
-  String get kFareSixSeaterDescription => 'Up to 6 seats';
+  String get kFareSixSeaterDescription => 'ສູງສຸດ 6 ບ່ອນນັ່ງ';
 
   @override
-  String get kFarePremiumDescription => 'Executive cars';
+  String get kFarePremiumDescription => 'ລົດຜູ້ບໍລິຫານ';
 
   @override
-  String get kRideReadAloudYourPassenger => 'Your passenger';
+  String get kRideReadAloudYourPassenger => 'ຜູ້ໂດຍສານຂອງທ່ານ';
 
   @override
   String kRideReadAloudSharedLocation(String who) {
-    return '$who shared a location.';
+    return '$who ແບ່ງປັນຕຳແໜ່ງ.';
   }
 
   @override
   String kRideReadAloudSentPhoto(String who) {
-    return '$who sent a photo.';
+    return '$who ສົ່ງຮູບພາບ.';
   }
 
   @override
   String kRideReadAloudSentVoiceNote(String who) {
-    return '$who sent a voice note.';
+    return '$who ສົ່ງຂໍ້ຄວາມສຽງ.';
   }
 
   @override
   String kRideReadAloudSentMessage(String who) {
-    return '$who sent a message.';
+    return '$who ສົ່ງຂໍ້ຄວາມ.';
   }
 
   @override
   String kRideReadAloudSays(String who, String body) {
-    return '$who says: $body';
+    return '$who ເວົ້າວ່າ: $body';
   }
 
   @override
-  String get kSideMenuComingSoonTitle => 'Coming Soon';
+  String get kSideMenuComingSoonTitle => 'ໄວໆນີ້';
 
   @override
-  String get kSideMenuComingSoonBody => 'This feature isn\'t available yet.';
+  String get kSideMenuComingSoonBody => 'ຄຸນສົມບັດນີ້ຍັງບໍ່ພ້ອມໃຊ້ງານ.';
 
   @override
   String kSignInSecurityPasskeyWrongAddress(String host) {
-    return 'Passkeys work on $host and in the GET.ride phone app, not on this page. Open $host to save one or sign in with it.';
+    return 'ພາສຄີໃຊ້ໄດ້ໃນ $host ແລະ ໃນແອັບ GET.ride ເທິງໂທລະສັບ, ບໍ່ແມ່ນໃນໜ້ານີ້. ເປີດ $host ເພື່ອບັນທຶກ ຫຼື ເຂົ້າລະບົບດ້ວຍພາສຄີ.';
   }
 
   @override
   String get kSignInSecuritySignedOutElsewhere =>
-      'You signed in on another device, so you\'ve been signed out here. If that wasn\'t you, sign in again and change your PIN.';
+      'ທ່ານເຂົ້າລະບົບໃນອຸປະກອນອື່ນ, ຈຶ່ງຖືກອອກຈາກລະບົບຢູ່ນີ້. ຖ້າບໍ່ແມ່ນທ່ານ, ໃຫ້ເຂົ້າລະບົບອີກຄັ້ງ ແລະ ປ່ຽນ PIN.';
 
   @override
   String kSignInSecuritySignedOutAllowedDevices(String allowed) {
-    return 'This account is signed in on its allowed number of devices ($allowed), so this one, signed in longest ago, was signed out. If that wasn\'t you, sign in again and change your PIN.';
+    return 'ບັນຊີນີ້ເຂົ້າລະບົບຄົບຈຳນວນອຸປະກອນທີ່ອະນຸຍາດແລ້ວ ($allowed), ອຸປະກອນນີ້ເຊິ່ງເຂົ້າລະບົບດົນທີ່ສຸດຈຶ່ງຖືກອອກຈາກລະບົບ. ຖ້າບໍ່ແມ່ນທ່ານ, ໃຫ້ເຂົ້າລະບົບອີກຄັ້ງ ແລະ ປ່ຽນ PIN.';
   }
 
   @override
-  String get kSupportMediaSendPhotoOrVideo => 'Send a photo or a video.';
+  String get kSupportMediaSendPhotoOrVideo => 'ສົ່ງຮູບພາບ ຫຼື ວິດີໂອ.';
 
   @override
-  String get kSupportMediaFileUnreadable => 'That file couldn\'t be read.';
+  String get kSupportMediaFileUnreadable => 'ອ່ານໄຟລ໌ນັ້ນບໍ່ໄດ້.';
 
   @override
-  String get kSupportMediaFileTooBig => 'Choose a file under 50 MB.';
+  String get kSupportMediaFileTooBig => 'ເລືອກໄຟລ໌ທີ່ນ້ອຍກວ່າ 50 MB.';
 
   @override
-  String get kCallRingerHandle => 'Ride call';
+  String get kCallRingerHandle => 'ສາຍກ່ຽວກັບການເດີນທາງ';
 
   @override
-  String get kCallRingerMissedSubtitle => 'Missed call about your ride';
+  String get kCallRingerMissedSubtitle =>
+      'ສາຍທີ່ບໍ່ໄດ້ຮັບກ່ຽວກັບການເດີນທາງຂອງທ່ານ';
 
   @override
-  String get kCallRingerChannel => 'Ride calls';
+  String get kCallRingerChannel => 'ສາຍກ່ຽວກັບການເດີນທາງ';
 
   @override
-  String get kCallRingerMissedChannel => 'Missed ride calls';
+  String get kCallRingerMissedChannel => 'ສາຍທີ່ບໍ່ໄດ້ຮັບກ່ຽວກັບການເດີນທາງ';
 
   @override
-  String get kCallRingerAccept => 'Accept';
+  String get kCallRingerAccept => 'ຮັບສາຍ';
 
   @override
-  String get kCallRingerDecline => 'Decline';
+  String get kCallRingerDecline => 'ປະຕິເສດ';
 
   @override
-  String get kRideRepositorySignInToBook => 'Sign in to book a ride.';
+  String get kRideRepositorySignInToBook => 'ເຂົ້າລະບົບເພື່ອຈອງການເດີນທາງ.';
 
   @override
-  String get kRideRepositoryChooseDestination => 'Choose where you are going.';
+  String get kRideRepositoryChooseDestination => 'ເລືອກບ່ອນທີ່ທ່ານຈະໄປ.';
 
   @override
   String get kRideRepositoryBookForUnavailable =>
-      'Booking for someone else isn\'t available yet. Please try again later.';
+      'ການຈອງໃຫ້ຄົນອື່ນຍັງບໍ່ພ້ອມໃຊ້ງານ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
-  String get kRideRepositoryCannotShare => 'This ride can\'t be shared.';
+  String get kRideRepositoryCannotShare => 'ແບ່ງປັນການເດີນທາງນີ້ບໍ່ໄດ້.';
 
   @override
   String get kAccountDeletionBookingOne =>
-      'Your upcoming scheduled ride is cancelled, with no fee.';
+      'ການເດີນທາງທີ່ຈອງລ່ວງໜ້າໄວ້ຂອງທ່ານຖືກຍົກເລີກໂດຍບໍ່ມີຄ່າທຳນຽມ.';
 
   @override
   String kAccountDeletionBookingMany(String count) {
-    return 'Your $count upcoming scheduled rides are cancelled, with no fee.';
+    return 'ການເດີນທາງທີ່ຈອງລ່ວງໜ້າໄວ້ $count ລາຍການຂອງທ່ານຖືກຍົກເລີກໂດຍບໍ່ມີຄ່າທຳນຽມ.';
   }
 
   @override
   String get kAccountDeletionSignedOut =>
-      'You are signed out on every device and can\'t sign in to this account again.';
+      'ທ່ານຈະຖືກອອກຈາກລະບົບໃນທຸກອຸປະກອນ ແລະ ເຂົ້າລະບົບບັນຊີນີ້ອີກບໍ່ໄດ້.';
 
   @override
   String get kAccountDeletionBalancesFrozen =>
-      'Your GET.wallet, GET.credit and GET.coin balances are frozen. Use or settle them first.';
+      'ຍອດເງິນ GET.wallet, GET.credit ແລະ GET.coin ຂອງທ່ານຈະຖືກອາຍັດ. ກະລຸນາໃຊ້ ຫຼື ຊຳລະໃຫ້ຮຽບຮ້ອຍກ່ອນ.';
 
   @override
   String get kAccountDeletionRecordsKept =>
-      'Your rides and receipts are kept on record, as the law requires.';
+      'ການເດີນທາງ ແລະ ໃບບິນຂອງທ່ານຈະຖືກເກັບບັນທຶກໄວ້ຕາມທີ່ກົດໝາຍກຳນົດ.';
 
   @override
   String get kAccountDeletionPhoneFree =>
-      'Your phone number is free: signing up with it again makes a new account. Support can move your old history to it if you ask.';
+      'ເບີໂທລະສັບຂອງທ່ານຈະວ່າງ: ການສະໝັກດ້ວຍເບີນີ້ອີກຄັ້ງຈະສ້າງບັນຊີໃໝ່. ຝ່າຍຊ່ວຍເຫຼືອສາມາດຍ້າຍປະຫວັດເກົ່າໄປບັນຊີນັ້ນໄດ້ຖ້າທ່ານຂໍ.';
 
   @override
   String kAccountDeletionWiped(String days) {
-    return 'After $days days your personal details are wiped from your account. Copies in support records and backups are kept securely and are not used for anything else.';
+    return 'ຫຼັງຈາກ $days ມື້, ຂໍ້ມູນສ່ວນຕົວຂອງທ່ານຈະຖືກລຶບອອກຈາກບັນຊີ. ສຳເນົາໃນບັນທຶກຝ່າຍຊ່ວຍເຫຼືອ ແລະ ຂໍ້ມູນສຳຮອງຈະຖືກເກັບຢ່າງປອດໄພ ແລະ ບໍ່ຖືກນຳໄປໃຊ້ເລື່ອງອື່ນ.';
   }
 
   @override
-  String get kAccountDeletionWrongPin => 'Incorrect PIN. Please try again.';
+  String get kAccountDeletionWrongPin => 'PIN ບໍ່ຖືກຕ້ອງ. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kAccountDeletionConfirmNeeded =>
-      'Confirm it\'s you with your PIN or an SMS code first.';
+      'ຢືນຢັນຕົວຕົນດ້ວຍ PIN ຫຼື ລະຫັດ SMS ກ່ອນ.';
 
   @override
   String get kAccountDeletionActiveRide =>
-      'Finish your ride first. You can delete your account once it ends.';
+      'ຈົບການເດີນທາງກ່ອນ. ທ່ານຈະລຶບບັນຊີໄດ້ເມື່ອການເດີນທາງສິ້ນສຸດ.';
 
   @override
-  String get kAccountDeletionAlreadyDeleted =>
-      'This account has already been deleted.';
+  String get kAccountDeletionAlreadyDeleted => 'ບັນຊີນີ້ຖືກລຶບໄປແລ້ວ.';
 
   @override
-  String get kAccountDeletionFailed =>
-      'Couldn\'t delete your account. Please try again.';
+  String get kAccountDeletionFailed => 'ລຶບບັນຊີຂອງທ່ານບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kAppDisplayServiceComingSoon =>
-      'This service isn\'t available yet. Please check back later.';
+      'ບໍລິການນີ້ຍັງບໍ່ພ້ອມໃຊ້ງານ. ກະລຸນາກັບມາກວດເບິ່ງພາຍຫຼັງ.';
 
   @override
-  String get kAppDisplayRegistrationClosedTitle =>
-      'New registrations are closed';
+  String get kAppDisplayRegistrationClosedTitle => 'ປິດຮັບການລົງທະບຽນໃໝ່';
 
   @override
   String get kAppDisplayRegistrationClosedMessage =>
-      'This number has no account. For new registration please contact Administrator.';
+      'ເບີນີ້ບໍ່ມີບັນຊີ. ຖ້າຕ້ອງການລົງທະບຽນໃໝ່ ກະລຸນາຕິດຕໍ່ຜູ້ດູແລລະບົບ.';
 
   @override
   String get kAppDisplayRegistrationClosedNoNumber =>
-      'New accounts can\'t be made right now. If you already have an account, sign in with its number. For a new account, please contact Administrator.';
+      'ຕອນນີ້ສ້າງບັນຊີໃໝ່ບໍ່ໄດ້. ຖ້າທ່ານມີບັນຊີແລ້ວ, ໃຫ້ເຂົ້າລະບົບດ້ວຍເບີຂອງບັນຊີນັ້ນ. ຖ້າຕ້ອງການບັນຊີໃໝ່, ກະລຸນາຕິດຕໍ່ຜູ້ດູແລລະບົບ.';
 
   @override
-  String get kAppDisplayNoAccountTitle => 'No account found';
+  String get kAppDisplayNoAccountTitle => 'ບໍ່ພົບບັນຊີ';
 
   @override
   String get kAppDisplayNoAccountMessage =>
-      'There is no account for this number, and new sign-ups are closed right now.';
+      'ບໍ່ມີບັນຊີສຳລັບເບີນີ້, ແລະ ຕອນນີ້ປິດຮັບສະໝັກໃໝ່.';
 
   @override
   String get kAppDisplayPassengerSignUpPaused =>
-      'New passenger accounts are paused. You can sign up as a driver.';
+      'ໂຈະການສ້າງບັນຊີຜູ້ໂດຍສານໃໝ່ຊົ່ວຄາວ. ທ່ານສາມາດສະໝັກເປັນຄົນຂັບໄດ້.';
 
   @override
   String get kAppDisplayDriverSignUpPaused =>
-      'New driver accounts are paused. You can sign up as a passenger.';
+      'ໂຈະການສ້າງບັນຊີຄົນຂັບໃໝ່ຊົ່ວຄາວ. ທ່ານສາມາດສະໝັກເປັນຜູ້ໂດຍສານໄດ້.';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedTitle =>
-      'New partner registration is paused';
+      'ໂຈະການລົງທະບຽນພາດເນີໃໝ່ຊົ່ວຄາວ';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedMessage =>
-      'We aren\'t taking new partner applications right now. Please check back later.';
+      'ຕອນນີ້ພວກເຮົາຍັງບໍ່ຮັບໃບສະໝັກພາດເນີໃໝ່. ກະລຸນາກັບມາກວດເບິ່ງພາຍຫຼັງ.';
 
   @override
   String get kAppDisplayPinDriverPaused =>
-      'New driver accounts are paused right now. Please try again later.';
+      'ຕອນນີ້ໂຈະການສ້າງບັນຊີຄົນຂັບໃໝ່ຊົ່ວຄາວ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
   String get kAppDisplayPinPassengerPaused =>
-      'New passenger accounts are paused right now. Please try again later.';
+      'ຕອນນີ້ໂຈະການສ້າງບັນຊີຜູ້ໂດຍສານໃໝ່ຊົ່ວຄາວ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
   String get kAppDisplayPinPaused =>
-      'New accounts are paused right now. Please try again later.';
+      'ຕອນນີ້ໂຈະການສ້າງບັນຊີໃໝ່ຊົ່ວຄາວ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
   String get kBleHandshakeBluetoothOff =>
-      'Bluetooth is off — use the trip code';
+      'Bluetooth ປິດຢູ່ — ໃຊ້ລະຫັດການເດີນທາງ';
 
   @override
-  String get kBleHandshakeSearchingDriver =>
-      'Looking for the passenger\'s phone…';
+  String get kBleHandshakeSearchingDriver => 'ກຳລັງຊອກຫາໂທລະສັບຂອງຜູ້ໂດຍສານ…';
 
   @override
-  String get kBleHandshakeSearchingRider => 'Looking for your driver\'s phone…';
+  String get kBleHandshakeSearchingRider => 'ກຳລັງຊອກຫາໂທລະສັບຂອງຄົນຂັບ…';
 
   @override
-  String get kBleHandshakeNearbyDriver => 'Passenger\'s phone nearby…';
+  String get kBleHandshakeNearbyDriver => 'ໂທລະສັບຂອງຜູ້ໂດຍສານຢູ່ໃກ້…';
 
   @override
-  String get kBleHandshakeNearbyRider => 'Your driver\'s phone is nearby…';
+  String get kBleHandshakeNearbyRider => 'ໂທລະສັບຂອງຄົນຂັບຢູ່ໃກ້…';
 
   @override
-  String get kBleHandshakeDetectedDriver =>
-      'The passenger is detected around you';
+  String get kBleHandshakeDetectedDriver => 'ກວດພົບຜູ້ໂດຍສານຢູ່ໃກ້ທ່ານ';
 
   @override
-  String get kBleHandshakeDetectedRider =>
-      'The provider is detected around you';
+  String get kBleHandshakeDetectedRider => 'ກວດພົບຜູ້ໃຫ້ບໍລິການຢູ່ໃກ້ທ່ານ';
 
   @override
-  String get kBleHandshakeCountdown => 'Passenger found — starting the trip';
+  String get kBleHandshakeCountdown =>
+      'ພົບຜູ້ໂດຍສານແລ້ວ — ກຳລັງເລີ່ມການເດີນທາງ';
 
   @override
-  String get kBleHandshakeMatchedDriver => '✓ Right passenger';
+  String get kBleHandshakeMatchedDriver => '✓ ຜູ້ໂດຍສານຖືກຄົນ';
 
   @override
-  String get kBleHandshakeMatchedRider => '✓ Correct car';
+  String get kBleHandshakeMatchedRider => '✓ ລົດຖືກຄັນ';
 
   @override
-  String get kBleHandshakeStarted => 'Trip started by Bluetooth';
+  String get kBleHandshakeStarted => 'ເລີ່ມການເດີນທາງດ້ວຍ Bluetooth ແລ້ວ';
 
   @override
-  String get kBleHandshakeUseCode => 'Use the trip code';
+  String get kBleHandshakeUseCode => 'ໃຊ້ລະຫັດການເດີນທາງ';
 
   @override
-  String get kBleHandshakeNextToYou => 'right next to you';
+  String get kBleHandshakeNextToYou => 'ຢູ່ຂ້າງທ່ານ';
 
   @override
   String kBleHandshakeAboutMetres(String metres) {
-    return '~$metres m';
+    return '~$metres ມ.';
   }
 
   @override
-  String get kBleHandshakeOver30m => '30+ m away';
+  String get kBleHandshakeOver30m => 'ຫ່າງ 30+ ມ.';
 
   @override
-  String get kBookingChipsNow => 'Now';
+  String get kBookingChipsNow => 'ດຽວນີ້';
 
   @override
-  String get kBookingChipsLater => 'Later';
+  String get kBookingChipsLater => 'ພາຍຫຼັງ';
 
   @override
   String kCityCancelFreeFor(String time) {
-    return 'Free to cancel for $time';
+    return 'ຍົກເລີກຟຣີໄດ້ອີກ $time';
   }
 
   @override
-  String get kCityCancelFree => 'Free to cancel';
+  String get kCityCancelFree => 'ຍົກເລີກຟຣີ';
 
   @override
   String kCityCancelDriverHereCosts(String amount) {
-    return 'Your driver is here: cancelling now costs $amount';
+    return 'ຄົນຂັບມາຮອດແລ້ວ: ຍົກເລີກຕອນນີ້ມີຄ່າທຳນຽມ $amount';
   }
 
   @override
   String kCityCancelCourierHereCosts(String amount) {
-    return 'Your courier is here: cancelling now costs $amount';
+    return 'ຜູ້ສົ່ງເຄື່ອງມາຮອດແລ້ວ: ຍົກເລີກຕອນນີ້ມີຄ່າທຳນຽມ $amount';
   }
 
   @override
   String kCityCancelCostsNow(String amount) {
-    return 'Cancelling now costs $amount. Safety reasons are always free.';
+    return 'ຍົກເລີກຕອນນີ້ມີຄ່າທຳນຽມ $amount. ການຍົກເລີກດ້ວຍເຫດຜົນດ້ານຄວາມປອດໄພຟຣີສະເໝີ.';
   }
 
   @override
   String kCityCancelOwed(String amount) {
-    return '+ $amount owed from an earlier ride';
+    return '+ $amount ຄ້າງຈ່າຍຈາກການເດີນທາງກ່ອນໜ້າ';
   }
 
   @override
-  String get kCityCancelButton => 'Cancel ride';
+  String get kCityCancelButton => 'ຍົກເລີກການເດີນທາງ';
 
   @override
   String kCityCancelButtonFee(String amount) {
-    return 'Cancel ride ($amount)';
+    return 'ຍົກເລີກການເດີນທາງ ($amount)';
   }
 
   @override
@@ -22157,7 +22153,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'Your cancel rate this week: $percent% ($cancels of $rides). Above $limit% you can\'t send offers for $minutes min.';
+    return 'ອັດຕາການຍົກເລີກຂອງທ່ານອາທິດນີ້: $percent% ($cancels ຈາກ $rides). ຖ້າເກີນ $limit% ທ່ານຈະສົ່ງຂໍ້ສະເໜີບໍ່ໄດ້ $minutes ນາທີ.';
   }
 
   @override
@@ -22169,645 +22165,642 @@ class AppLocalizationsLo extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'Your cancel rate in the last $days days: $percent% ($cancels of $rides). Above $limit% you can\'t send offers for $minutes min.';
+    return 'ອັດຕາການຍົກເລີກຂອງທ່ານໃນ $days ມື້ທີ່ຜ່ານມາ: $percent% ($cancels ຈາກ $rides). ຖ້າເກີນ $limit% ທ່ານຈະສົ່ງຂໍ້ສະເໜີບໍ່ໄດ້ $minutes ນາທີ.';
   }
 
   @override
-  String get kCourierPayerMe => 'Me';
+  String get kCourierPayerMe => 'ຂ້ອຍ';
 
   @override
-  String get kCourierPayerRecipient => 'Recipient';
+  String get kCourierPayerRecipient => 'ຜູ້ຮັບ';
 
   @override
   String kCourierParcelSizeUpTo(String size, String kg) {
-    return '$size · up to $kg kg';
+    return '$size · ສູງສຸດ $kg ກິໂລ';
   }
 
   @override
-  String get kCourierAddPickup => 'Add where to pick up.';
+  String get kCourierAddPickup => 'ເພີ່ມບ່ອນຮັບເຄື່ອງ.';
 
   @override
-  String get kCourierAddDrop => 'Add where to deliver.';
+  String get kCourierAddDrop => 'ເພີ່ມບ່ອນສົ່ງເຄື່ອງ.';
 
   @override
-  String get kCourierAddRecipientPhone => 'Add the recipient\'s phone number.';
+  String get kCourierAddRecipientPhone => 'ເພີ່ມເບີໂທລະສັບຂອງຜູ້ຮັບ.';
 
   @override
-  String get kCourierPhoneExample =>
-      'Enter a phone number, such as +60 12 345 6789.';
+  String get kCourierPhoneExample => 'ໃສ່ເບີໂທລະສັບ ເຊັ່ນ +60 12 345 6789.';
 
   @override
-  String get kCourierChooseSize => 'Choose the parcel size.';
+  String get kCourierChooseSize => 'ເລືອກຂະໜາດພັດສະດຸ.';
 
   @override
-  String get kCourierChooseVehicle => 'Choose a vehicle.';
+  String get kCourierChooseVehicle => 'ເລືອກພາຫະນະ.';
 
   @override
   String kCourierTooHeavy(String vehicle) {
-    return 'This parcel is too heavy for a $vehicle.';
+    return 'ພັດສະດຸນີ້ໜັກເກີນໄປສຳລັບ $vehicle.';
   }
 
   @override
-  String get kCourierEnterValue => 'Enter the value of your items.';
+  String get kCourierEnterValue => 'ໃສ່ມູນຄ່າເຄື່ອງຂອງທ່ານ.';
 
   @override
-  String get kCourierValueOverLimit =>
-      'The value of your items is over the limit here.';
+  String get kCourierValueOverLimit => 'ມູນຄ່າເຄື່ອງຂອງທ່ານເກີນຂີດຈຳກັດຢູ່ນີ້.';
 
   @override
   String get kCourierConfirmProhibited =>
-      'Confirm that your parcel has none of the prohibited items.';
+      'ຢືນຢັນວ່າພັດສະດຸຂອງທ່ານບໍ່ມີສິ່ງຂອງຕ້ອງຫ້າມ.';
 
   @override
-  String get kCourierOfferPrice => 'Offer your price.';
+  String get kCourierOfferPrice => 'ສະເໜີລາຄາຂອງທ່ານ.';
 
   @override
-  String get kCourierStatusOpen => 'Looking for couriers';
+  String get kCourierStatusOpen => 'ກຳລັງຊອກຫາຜູ້ສົ່ງເຄື່ອງ';
 
   @override
-  String get kCourierStatusAccepted => 'Courier on the way';
+  String get kCourierStatusAccepted => 'ຜູ້ສົ່ງເຄື່ອງກຳລັງມາ';
 
   @override
-  String get kCourierStatusArrived => 'Courier at the pickup';
+  String get kCourierStatusArrived => 'ຜູ້ສົ່ງເຄື່ອງຮອດຈຸດຮັບແລ້ວ';
 
   @override
-  String get kCourierStatusOnTrip => 'On the way to the recipient';
+  String get kCourierStatusOnTrip => 'ກຳລັງໄປຫາຜູ້ຮັບ';
 
   @override
-  String get kCourierStatusCompleted => 'Delivered';
+  String get kCourierStatusCompleted => 'ສົ່ງແລ້ວ';
 
   @override
-  String get kCourierStatusCancelled => 'Cancelled';
+  String get kCourierStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kCourierStatusExpired => 'No courier found';
+  String get kCourierStatusExpired => 'ບໍ່ພົບຜູ້ສົ່ງເຄື່ອງ';
 
   @override
-  String get kCourierCodeWrong =>
-      'That code isn\'t right. Ask the recipient again.';
+  String get kCourierCodeWrong => 'ລະຫັດບໍ່ຖືກຕ້ອງ. ຖາມຜູ້ຮັບອີກຄັ້ງ.';
 
   @override
   String kCourierCodeTooManyTries(String minutes) {
-    return 'Too many tries. Try again in $minutes min.';
+    return 'ລອງຫຼາຍເທື່ອເກີນໄປ. ລອງໃໝ່ໃນ $minutes ນາທີ.';
   }
 
   @override
-  String get kCourierCodeCheckFailed => 'Couldn\'t check the code. Try again.';
+  String get kCourierCodeCheckFailed => 'ກວດລະຫັດບໍ່ໄດ້. ລອງໃໝ່.';
 
   @override
   String get kCourierCodeGive =>
-      'Give this code to the recipient. The courier enters it to finish the delivery.';
+      'ໃຫ້ລະຫັດນີ້ກັບຜູ້ຮັບ. ຜູ້ສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
 
   @override
   String kCourierCodeAlsoSent(String channels) {
-    return 'We also send it to the recipient by $channels. The courier enters it to finish the delivery.';
+    return 'ພວກເຮົາຍັງສົ່ງລະຫັດໃຫ້ຜູ້ຮັບທາງ $channels ນຳ. ຜູ້ສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
   }
 
   @override
   String kCourierCodeSent(String channels) {
-    return 'We send it to the recipient by $channels. The courier enters it to finish the delivery.';
+    return 'ພວກເຮົາສົ່ງລະຫັດໃຫ້ຜູ້ຮັບທາງ $channels. ຜູ້ສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
   }
 
   @override
-  String get kCourierSmsAndWhatsApp => 'SMS and WhatsApp';
+  String get kCourierSmsAndWhatsApp => 'SMS ແລະ WhatsApp';
 
   @override
   String kCourierRecipientPays(String amount) {
-    return 'Recipient pays $amount in cash on delivery.';
+    return 'ຜູ້ຮັບຈ່າຍ $amount ເປັນເງິນສົດເມື່ອໄດ້ຮັບເຄື່ອງ.';
   }
 
   @override
   String kCourierCollectFromRecipient(String amount) {
-    return 'Collect $amount in cash from the recipient.';
+    return 'ເກັບເງິນສົດ $amount ຈາກຜູ້ຮັບ.';
   }
 
   @override
   String get kDocKindsColourDiffers =>
-      'Not the colour keyed in (the grant prints it in Malay).';
+      'ບໍ່ກົງກັບສີທີ່ປ້ອນໄວ້ (ເອກະສານພິມເປັນພາສາມາເລ).';
 
   @override
   String get kDocKindsOwnerNotOnFile =>
-      'Not the person on file: an owner authorisation letter is needed.';
+      'ບໍ່ແມ່ນບຸກຄົນໃນບັນທຶກ: ຕ້ອງມີໜັງສືມອບສິດຈາກເຈົ້າຂອງ.';
 
   @override
-  String get kDocKindsExpired => 'Expired.';
+  String get kDocKindsExpired => 'ໝົດອາຍຸແລ້ວ.';
 
   @override
   String kDocKindsEndsInDays(String days) {
-    return 'Ends in $days days.';
+    return 'ສິ້ນສຸດໃນ $days ມື້.';
   }
 
   @override
-  String get kDocKindsWithinYear => 'Must be within the last 12 months.';
+  String get kDocKindsWithinYear => 'ຕ້ອງຢູ່ພາຍໃນ 12 ເດືອນທີ່ຜ່ານມາ.';
 
   @override
-  String get kDocKindsOverAge => 'Over 15 years old: past the e-hailing limit.';
+  String get kDocKindsOverAge => 'ອາຍຸເກີນ 15 ປີ: ເກີນຂີດຈຳກັດຂອງ e-hailing.';
 
   @override
-  String get kDocKindsYearNotOnFile => 'Not the year on file.';
+  String get kDocKindsYearNotOnFile => 'ບໍ່ກົງກັບປີໃນບັນທຶກ.';
 
   @override
-  String get kIdCheckReadPassportNumber => 'Passport number';
+  String get kIdCheckReadPassportNumber => 'ເລກໜັງສືຜ່ານແດນ';
 
   @override
-  String get kIdCheckReadIcNumber => 'IC number';
+  String get kIdCheckReadIcNumber => 'ເລກ IC';
 
   @override
-  String get kIdCheckReadIdNumber => 'ID number';
+  String get kIdCheckReadIdNumber => 'ເລກບັດປະຈຳຕົວ';
 
   @override
-  String get kIdCheckReadTryOnceMore => 'You can try once more.';
+  String get kIdCheckReadTryOnceMore => 'ທ່ານລອງໄດ້ອີກໜຶ່ງເທື່ອ.';
 
   @override
   String kIdCheckReadTryMoreTimes(String count) {
-    return 'You can try $count more times.';
+    return 'ທ່ານລອງໄດ້ອີກ $count ເທື່ອ.';
   }
 
   @override
   String get kIdCheckReadLimit =>
-      'You\'ve tried 3 times. Our team will check your ID and add your name and address.';
+      'ທ່ານລອງຄົບ 3 ເທື່ອແລ້ວ. ທີມງານຂອງພວກເຮົາຈະກວດບັດຂອງທ່ານ ແລະ ເພີ່ມຊື່ ແລະ ທີ່ຢູ່ໃຫ້.';
 
   @override
   String get kIdCheckReadClosed =>
-      'This ID check is no longer waiting, so there is nothing to read again.';
+      'ການກວດບັດນີ້ບໍ່ໄດ້ລໍຖ້າຢູ່ແລ້ວ, ຈຶ່ງບໍ່ມີຫຍັງໃຫ້ອ່ານອີກ.';
 
   @override
   String get kIdCheckReadBusy =>
-      'Our card reader is busy. Please try again in a minute.';
+      'ເຄື່ອງອ່ານບັດຂອງພວກເຮົາບໍ່ຫວ່າງ. ກະລຸນາລອງໃໝ່ໃນອີກໜຶ່ງນາທີ.';
 
   @override
-  String get kIdCheckReadBadPhoto =>
-      'We couldn\'t use that photo. Please take it again.';
+  String get kIdCheckReadBadPhoto => 'ພວກເຮົາໃຊ້ຮູບນັ້ນບໍ່ໄດ້. ກະລຸນາຖ່າຍໃໝ່.';
 
   @override
   String get kIdCheckReadFailed =>
-      'We couldn\'t read your card just now. Please try again.';
+      'ຕອນນີ້ພວກເຮົາອ່ານບັດຂອງທ່ານບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kIdCheckReadOtherCard =>
-      'That is a different card. Please use the same MyKad you used for the check.';
+      'ນັ້ນແມ່ນບັດໃບອື່ນ. ກະລຸນາໃຊ້ MyKad ໃບດຽວກັບທີ່ໃຊ້ກວດສອບ.';
 
   @override
   String get kIdCheckReadThanks =>
-      'Thanks, we read your name and address. Our team checks your ID and we\'ll let you know.';
+      'ຂອບໃຈ, ພວກເຮົາອ່ານຊື່ ແລະ ທີ່ຢູ່ຂອງທ່ານແລ້ວ. ທີມງານຈະກວດບັດຂອງທ່ານ ແລະ ແຈ້ງໃຫ້ຮູ້.';
 
   @override
   String get kIdCheckReadStillAddress =>
-      'We still couldn\'t read your address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'ພວກເຮົາຍັງອ່ານທີ່ຢູ່ຂອງທ່ານບໍ່ໄດ້. ຖ່າຍຮູບດ້ານໜ້າ MyKad ໃໝ່: ວາງພຽງເທິງໂຕະ, ໃນບ່ອນແສງດີ, ແລະ ບໍ່ມີແສງສະທ້ອນ.';
 
   @override
   String get kIdCheckReadStillName =>
-      'We still couldn\'t read your name. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'ພວກເຮົາຍັງອ່ານຊື່ຂອງທ່ານບໍ່ໄດ້. ຖ່າຍຮູບດ້ານໜ້າ MyKad ໃໝ່: ວາງພຽງເທິງໂຕະ, ໃນບ່ອນແສງດີ, ແລະ ບໍ່ມີແສງສະທ້ອນ.';
 
   @override
   String get kIdCheckReadStillBoth =>
-      'We still couldn\'t read your name and address. Take a new photo of the front of your MyKad: flat on a table, in good light, without glare.';
+      'ພວກເຮົາຍັງອ່ານຊື່ ແລະ ທີ່ຢູ່ຂອງທ່ານບໍ່ໄດ້. ຖ່າຍຮູບດ້ານໜ້າ MyKad ໃໝ່: ວາງພຽງເທິງໂຕະ, ໃນບ່ອນແສງດີ, ແລະ ບໍ່ມີແສງສະທ້ອນ.';
 
   @override
-  String get kIdCheckReadMale => 'Male';
+  String get kIdCheckReadMale => 'ຊາຍ';
 
   @override
-  String get kIdCheckReadFemale => 'Female';
+  String get kIdCheckReadFemale => 'ຍິງ';
 
   @override
-  String get kIdCheckReadOther => 'Other';
+  String get kIdCheckReadOther => 'ອື່ນໆ';
 
   @override
-  String get kIdCheckReadMalaysian => 'Malaysian';
+  String get kIdCheckReadMalaysian => 'ມາເລເຊຍ';
 
   @override
-  String get kIdCheckReadSingaporean => 'Singaporean';
+  String get kIdCheckReadSingaporean => 'ສິງກະໂປ';
 
   @override
-  String get kIdCheckReadIndonesian => 'Indonesian';
+  String get kIdCheckReadIndonesian => 'ອິນໂດເນເຊຍ';
 
   @override
-  String get kIdCheckReadThai => 'Thai';
+  String get kIdCheckReadThai => 'ໄທ';
 
   @override
-  String get kIdCheckReadFilipino => 'Filipino';
+  String get kIdCheckReadFilipino => 'ຟິລິບປິນ';
 
   @override
-  String get kIdCheckReadBruneian => 'Bruneian';
+  String get kIdCheckReadBruneian => 'ບຣູໄນ';
 
   @override
-  String get kIdCheckReadIndian => 'Indian';
+  String get kIdCheckReadIndian => 'ອິນເດຍ';
 
   @override
-  String get kIdCheckReadChinese => 'Chinese';
+  String get kIdCheckReadChinese => 'ຈີນ';
 
   @override
-  String get kIdCheckReadBangladeshi => 'Bangladeshi';
+  String get kIdCheckReadBangladeshi => 'ບັງກະລາເທດ';
 
   @override
-  String get kIdCheckReadNepali => 'Nepali';
+  String get kIdCheckReadNepali => 'ເນປານ';
 
   @override
-  String get kIdCheckReadPakistani => 'Pakistani';
+  String get kIdCheckReadPakistani => 'ປາກິສຖານ';
 
   @override
-  String get kIdCheckReadMyanmar => 'Myanmar';
+  String get kIdCheckReadMyanmar => 'ມຽນມາ';
 
   @override
-  String get kIdCheckReadVietnamese => 'Vietnamese';
+  String get kIdCheckReadVietnamese => 'ຫວຽດນາມ';
 
   @override
-  String get kIdCheckReadBritish => 'British';
+  String get kIdCheckReadBritish => 'ອັງກິດ';
 
   @override
-  String get kIdCheckReadAmerican => 'American';
+  String get kIdCheckReadAmerican => 'ອາເມລິກັນ';
 
   @override
-  String get kInboxJustNow => 'Just now';
+  String get kInboxJustNow => 'ເມື່ອກີ້ນີ້';
 
   @override
   String kInboxMinutesAgo(String minutes) {
-    return '$minutes min ago';
+    return '$minutes ນາທີກ່ອນ';
   }
 
   @override
   String kInboxHoursAgo(String hours) {
-    return '$hours h ago';
+    return '$hours ຊມ. ກ່ອນ';
   }
 
   @override
-  String get kInboxYesterday => 'Yesterday';
+  String get kInboxYesterday => 'ມື້ວານ';
 
   @override
   String kInboxDaysAgo(String days) {
-    return '$days days ago';
+    return '$days ມື້ກ່ອນ';
   }
 
   @override
-  String get kInboxMonthJan => 'Jan';
+  String get kInboxMonthJan => 'ມ.ກ.';
 
   @override
-  String get kInboxMonthFeb => 'Feb';
+  String get kInboxMonthFeb => 'ກ.ພ.';
 
   @override
-  String get kInboxMonthMar => 'Mar';
+  String get kInboxMonthMar => 'ມ.ນ.';
 
   @override
-  String get kInboxMonthApr => 'Apr';
+  String get kInboxMonthApr => 'ມ.ສ.';
 
   @override
-  String get kInboxMonthMay => 'May';
+  String get kInboxMonthMay => 'ພ.ພ.';
 
   @override
-  String get kInboxMonthJun => 'Jun';
+  String get kInboxMonthJun => 'ມິ.ຖ.';
 
   @override
-  String get kInboxMonthJul => 'Jul';
+  String get kInboxMonthJul => 'ກ.ລ.';
 
   @override
-  String get kInboxMonthAug => 'Aug';
+  String get kInboxMonthAug => 'ສ.ຫ.';
 
   @override
-  String get kInboxMonthSep => 'Sep';
+  String get kInboxMonthSep => 'ກ.ຍ.';
 
   @override
-  String get kInboxMonthOct => 'Oct';
+  String get kInboxMonthOct => 'ຕ.ລ.';
 
   @override
-  String get kInboxMonthNov => 'Nov';
+  String get kInboxMonthNov => 'ພ.ຈ.';
 
   @override
-  String get kInboxMonthDec => 'Dec';
+  String get kInboxMonthDec => 'ທ.ວ.';
 
   @override
   String get kObdAdaptersRetryBluetooth =>
-      'Retrying every few seconds. Check the ignition is on, the reader is plugged in and close by, and no other app or phone is connected to it.';
+      'ກຳລັງລອງໃໝ່ທຸກໆສອງສາມວິນາທີ. ກວດເບິ່ງວ່າເປີດສະວິດກະແຈລົດແລ້ວ, ເຄື່ອງອ່ານສຽບຢູ່ ແລະ ຢູ່ໃກ້, ແລະ ບໍ່ມີແອັບ ຫຼື ໂທລະສັບອື່ນເຊື່ອມຕໍ່ຢູ່.';
 
   @override
   String get kObdAdaptersRetryMfi =>
-      'Retrying every few seconds. Check the ignition is on and the reader is paired in Settings > Bluetooth and not in use by another app.';
+      'ກຳລັງລອງໃໝ່ທຸກໆສອງສາມວິນາທີ. ກວດເບິ່ງວ່າເປີດສະວິດກະແຈລົດແລ້ວ ແລະ ເຄື່ອງອ່ານຈັບຄູ່ໄວ້ໃນ ການຕັ້ງຄ່າ > Bluetooth ແລະ ບໍ່ໄດ້ຖືກໃຊ້ໂດຍແອັບອື່ນ.';
 
   @override
   String get kObdAdaptersRetryUsb =>
-      'Retrying every few seconds. Check the ignition is on and the cable is plugged in.';
+      'ກຳລັງລອງໃໝ່ທຸກໆສອງສາມວິນາທີ. ກວດເບິ່ງວ່າເປີດສະວິດກະແຈລົດແລ້ວ ແລະ ສຽບສາຍຢູ່.';
 
   @override
   String get kObdAdaptersRetryWifi =>
-      'Retrying every few seconds. Check the ignition is on and the phone is on the reader\'s Wi-Fi.';
+      'ກຳລັງລອງໃໝ່ທຸກໆສອງສາມວິນາທີ. ກວດເບິ່ງວ່າເປີດສະວິດກະແຈລົດແລ້ວ ແລະ ໂທລະສັບເຊື່ອມຕໍ່ Wi-Fi ຂອງເຄື່ອງອ່ານຢູ່.';
 
   @override
-  String get kObdAdaptersNameTooLong => 'Name must be 60 characters or fewer.';
+  String get kObdAdaptersNameTooLong => 'ຊື່ຕ້ອງບໍ່ເກີນ 60 ຕົວອັກສອນ.';
 
   @override
-  String get kObdAdaptersInvalidHost => 'Enter a valid IP address or hostname.';
+  String get kObdAdaptersInvalidHost => 'ໃສ່ IP address ຫຼື ຊື່ໂຮສທີ່ຖືກຕ້ອງ.';
 
   @override
   String get kObdAdaptersInvalidPort =>
-      'Port must be a whole number between 1 and 65535.';
+      'ພອດຕ້ອງເປັນຈຳນວນເຕັມລະຫວ່າງ 1 ຫາ 65535.';
 
   @override
-  String get kObdAdaptersPickFromScan => 'Pick the reader from the scan.';
+  String get kObdAdaptersPickFromScan => 'ເລືອກເຄື່ອງອ່ານຈາກຜົນການສະແກນ.';
 
   @override
   String get kObdAdaptersPickFromPaired =>
-      'Pick the reader from the paired accessories.';
+      'ເລືອກເຄື່ອງອ່ານຈາກອຸປະກອນທີ່ຈັບຄູ່ໄວ້.';
 
   @override
   String kPremiumPlusCarsYearOne(String years) {
-    return 'Cars $years year or newer';
+    return 'ລົດອາຍຸບໍ່ເກີນ $years ປີ';
   }
 
   @override
   String kPremiumPlusCarsYearsMany(String years) {
-    return 'Cars $years years or newer';
+    return 'ລົດອາຍຸບໍ່ເກີນ $years ປີ';
   }
 
   @override
-  String get kPremiumPlusListedModels => 'listed models';
+  String get kPremiumPlusListedModels => 'ລຸ້ນທີ່ກຳນົດ';
 
   @override
-  String get kPremiumPlusListedCarModels => 'Listed car models';
+  String get kPremiumPlusListedCarModels => 'ລຸ້ນລົດທີ່ກຳນົດ';
 
   @override
   String kPremiumPlusRatedAtLeast(String rating) {
-    return 'rated $rating+';
+    return 'ຄະແນນ $rating+';
   }
 
   @override
   String kPremiumPlusWithTrips(String trips) {
-    return 'with $trips+ trips';
+    return 'ເດີນທາງ $trips+ ຖ້ຽວ';
   }
 
   @override
   String kPremiumPlusDriversFirst(String rule) {
-    return 'Drivers $rule';
+    return 'ຄົນຂັບ$rule';
   }
 
   @override
   String kPremiumPlusDriversAfter(String rule) {
-    return 'drivers $rule';
+    return 'ຄົນຂັບ$rule';
   }
 
   @override
   String kPremiumPlusOff(String percent) {
-    return '$percent% off';
+    return 'ຫຼຸດ $percent%';
   }
 
   @override
   String kPremiumPlusOffUpTo(String percent, String amount) {
-    return '$percent% off (up to $amount)';
+    return 'ຫຼຸດ $percent% (ສູງສຸດ $amount)';
   }
 
   @override
-  String get kPremiumPlusPriorityMatching => 'priority matching';
+  String get kPremiumPlusPriorityMatching => 'ຈັບຄູ່ກ່ອນ';
 
   @override
-  String get kPremiumPlusNoFreeCancelsLeft => 'no free cancels left this month';
+  String get kPremiumPlusNoFreeCancelsLeft => 'ບໍ່ມີສິດຍົກເລີກຟຣີເຫຼືອເດືອນນີ້';
 
   @override
   String kPremiumPlusFreeCancelLeftOne(String count) {
-    return '$count free cancel left this month';
+    return 'ເຫຼືອສິດຍົກເລີກຟຣີ $count ເທື່ອໃນເດືອນນີ້';
   }
 
   @override
   String kPremiumPlusFreeCancelsLeftMany(String count) {
-    return '$count free cancels left this month';
+    return 'ເຫຼືອສິດຍົກເລີກຟຣີ $count ເທື່ອໃນເດືອນນີ້';
   }
 
   @override
-  String get kPremiumPlusMember => 'GET.Plus member';
+  String get kPremiumPlusMember => 'ສະມາຊິກ GET.Plus';
 
   @override
-  String get kPremiumPlusCoveredByYourFamily => 'Covered by your family plan';
+  String get kPremiumPlusCoveredByYourFamily => 'ຄຸ້ມຄອງໂດຍແຜນ Family ຂອງທ່ານ';
 
   @override
-  String kPremiumPlusCoveredByHost(String hostPossessive) {
-    return 'Covered by $hostPossessive family plan';
+  String kPremiumPlusCoveredByHost(String host) {
+    return 'ຄຸ້ມຄອງໂດຍແຜນ Family ຂອງ $host';
   }
 
   @override
-  String get kPremiumPlusStatusActive => 'Active';
+  String kPremiumPlusCoveredByHostS(String host) {
+    return 'ຄຸ້ມຄອງໂດຍແຜນ Family ຂອງ $host';
+  }
 
   @override
-  String get kPremiumPlusStatusPaymentDue => 'Payment due';
+  String get kPremiumPlusStatusActive => 'ໃຊ້ງານຢູ່';
 
   @override
-  String get kPremiumPlusStatusEnded => 'Ended';
+  String get kPremiumPlusStatusPaymentDue => 'ຮອດກຳນົດຈ່າຍ';
 
   @override
-  String get kPremiumPlusStatusExpired => 'Expired';
+  String get kPremiumPlusStatusEnded => 'ສິ້ນສຸດແລ້ວ';
+
+  @override
+  String get kPremiumPlusStatusExpired => 'ໝົດອາຍຸແລ້ວ';
 
   @override
   String get kPremiumPlusCantTakePremium =>
-      'You can\'t take Premium requests yet. See Services for what Premium needs.';
+      'ທ່ານຍັງຮັບຄຳຂໍ Premium ບໍ່ໄດ້. ເບິ່ງທີ່ ບໍລິການ ວ່າ Premium ຕ້ອງການຫຍັງແດ່.';
 
   @override
-  String get kPremiumPlusTopUpToJoin => 'Top up GET.wallet to join GET.Plus.';
+  String get kPremiumPlusTopUpToJoin =>
+      'ເຕີມເງິນ GET.wallet ເພື່ອສະໝັກ GET.Plus.';
 
   @override
   String kPremiumPlusTopUpPrice(String price) {
-    return 'Top up GET.wallet: GET.Plus is $price a month.';
+    return 'ເຕີມເງິນ GET.wallet: GET.Plus ລາຄາເດືອນລະ $price.';
   }
 
   @override
   String get kPremiumPlusPriceChanged =>
-      'The price of GET.Plus just changed. Check it and try again.';
+      'ລາຄາຂອງ GET.Plus ຫາກໍປ່ຽນ. ກວດເບິ່ງແລ້ວລອງໃໝ່.';
 
   @override
-  String get kPremiumPlusNotOffered => 'GET.Plus isn\'t offered here yet.';
+  String get kPremiumPlusNotOffered => 'ຍັງບໍ່ມີ GET.Plus ໃຫ້ບໍລິການຢູ່ນີ້.';
 
   @override
-  String get kPremiumPlusNotMember => 'You aren\'t a GET.Plus member.';
+  String get kPremiumPlusNotMember => 'ທ່ານບໍ່ແມ່ນສະມາຊິກ GET.Plus.';
 
   @override
   String get kPremiumPlusFailed =>
-      'Couldn\'t do that. Check your connection and try again.';
+      'ເຮັດລາຍການບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ແລ້ວລອງໃໝ່.';
 
   @override
   String kRideExtrasHiddenOne(String count) {
-    return '$count request not shown: it includes an extra you turned off.';
+    return 'ບໍ່ສະແດງ $count ຄຳຂໍ: ມີບໍລິການເສີມທີ່ທ່ານປິດໄວ້.';
   }
 
   @override
   String kRideExtrasHiddenMany(String count) {
-    return '$count requests not shown: they include an extra you turned off.';
+    return 'ບໍ່ສະແດງ $count ຄຳຂໍ: ມີບໍລິການເສີມທີ່ທ່ານປິດໄວ້.';
   }
 
   @override
-  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / minute';
+  String get kTeksiTariffNewLine => 'RM4 + RM1 / KM + RM0.30 / ນາທີ';
 
   @override
-  String get kTeksiTariffOldLineA => 'a) RM4.00 per KM or part';
+  String get kTeksiTariffOldLineA => 'a) RM4.00 ຕໍ່ KM ຫຼື ສ່ວນຂອງ KM';
 
   @override
-  String get kTeksiTariffOldLineB => 'b) RM0.35 per 200 meters or';
+  String get kTeksiTariffOldLineB => 'b) RM0.35 ຕໍ່ 200 ແມັດ ຫຼື';
 
   @override
-  String get kTeksiTariffOldLineC => 'c) RM0.35 per 36 seconds';
+  String get kTeksiTariffOldLineC => 'c) RM0.35 ຕໍ່ 36 ວິນາທີ';
 
   @override
-  String get kTeksiTariffBaseFare => 'RM4.00 base fare';
+  String get kTeksiTariffBaseFare => 'ຄ່າໂດຍສານເລີ່ມຕົ້ນ RM4.00';
 
   @override
-  String get kTeksiTariffPerKm => '+ RM1.00 per KM';
+  String get kTeksiTariffPerKm => '+ RM1.00 ຕໍ່ KM';
 
   @override
-  String get kTeksiTariffPerMinute => '+ RM0.30 per minute';
+  String get kTeksiTariffPerMinute => '+ RM0.30 ຕໍ່ນາທີ';
 
   @override
   String get kTeksiTariffNewBlurb =>
-      'Flat per-km and per-minute pricing. Simpler and predictable.';
+      'ລາຄາຄົງທີ່ຕໍ່ກມ. ແລະ ຕໍ່ນາທີ. ງ່າຍກວ່າ ແລະ ຄາດເດົາໄດ້.';
 
   @override
   String get kTeksiTariffOldBlurb =>
-      'Standard regulated meter — increments by distance or time.';
+      'ມິເຕີມາດຕະຖານຕາມກົດໝາຍ — ເພີ່ມຕາມໄລຍະທາງ ຫຼື ເວລາ.';
 
   @override
-  String get kTeksiTariffNewRates => 'NEW RATES';
+  String get kTeksiTariffNewRates => 'ອັດຕາໃໝ່';
 
   @override
-  String get kTeksiTariffOldRates => 'OLD RATES';
+  String get kTeksiTariffOldRates => 'ອັດຕາເກົ່າ';
 
   @override
   String kTeksiTariffRateCard(String name) {
-    return 'Rate card: $name';
+    return 'ຕາຕະລາງອັດຕາ: $name';
   }
 
   @override
-  String get kWalletQrDamaged =>
-      'This GET code can\'t be read. Ask for a new one.';
+  String get kWalletQrDamaged => 'ອ່ານລະຫັດ GET ນີ້ບໍ່ໄດ້. ຂໍລະຫັດໃໝ່.';
 
   @override
   String get kWalletQrNotGetCode =>
-      'This isn\'t a GET payment code. Scan a GET.wallet QR to pay.';
+      'ນີ້ບໍ່ແມ່ນລະຫັດຈ່າຍເງິນຂອງ GET. ສະແກນ QR ຂອງ GET.wallet ເພື່ອຈ່າຍ.';
 
   @override
-  String get kWalletQrAmountOverZero => 'Enter an amount greater than 0.';
+  String get kWalletQrAmountOverZero => 'ໃສ່ຈຳນວນເງິນທີ່ຫຼາຍກວ່າ 0.';
 
   @override
-  String get kWalletQrMaxPayment =>
-      'The most a single payment can be is RM100,000.';
+  String get kWalletQrMaxPayment => 'ການຈ່າຍເງິນແຕ່ລະຄັ້ງສູງສຸດ RM100,000.';
 
   @override
-  String get kWalletQrNotEnoughBalance => 'Not enough balance in GET.wallet.';
+  String get kWalletQrNotEnoughBalance => 'ຍອດເງິນໃນ GET.wallet ບໍ່ພຽງພໍ.';
 
   @override
-  String get kWalletQrAmountRange =>
-      'Enter an amount between RM0.01 and RM100,000.';
+  String get kWalletQrAmountRange => 'ໃສ່ຈຳນວນເງິນລະຫວ່າງ RM0.01 ຫາ RM100,000.';
 
   @override
   String get kWalletQrSessionNoAccess =>
-      'Your session can\'t access the shared wallet. Please sign in again.';
+      'ເຊດຊັນຂອງທ່ານເຂົ້າເຖິງກະເປົາເງິນທີ່ໃຊ້ຮ່ວມກັນບໍ່ໄດ້. ກະລຸນາເຂົ້າລະບົບອີກຄັ້ງ.';
 
   @override
-  String get kWalletQrPaymentFailed => 'Payment failed. Please try again.';
+  String get kWalletQrPaymentFailed => 'ຈ່າຍເງິນບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.';
 
   @override
   String kWalletQrAccountNo(String number) {
-    return 'Account no. $number';
+    return 'ເລກບັນຊີ $number';
   }
 
   @override
   String get kWalletQrShareCoin =>
-      'Scan this code in GET.ride to send GET.coin.';
+      'ສະແກນລະຫັດນີ້ໃນ GET.ride ເພື່ອສົ່ງ GET.coin.';
 
   @override
   String kWalletQrShareCoinTo(String name) {
-    return 'Scan this code in GET.ride to send GET.coin to $name.';
+    return 'ສະແກນລະຫັດນີ້ໃນ GET.ride ເພື່ອສົ່ງ GET.coin ໃຫ້ $name.';
   }
 
   @override
-  String get kWalletQrSharePayMe => 'Scan this code in GET.ride to pay me.';
+  String get kWalletQrSharePayMe =>
+      'ສະແກນລະຫັດນີ້ໃນ GET.ride ເພື່ອຈ່າຍໃຫ້ຂ້ອຍ.';
 
   @override
   String kWalletQrSharePayTo(String name) {
-    return 'Scan this code in GET.ride to pay $name.';
+    return 'ສະແກນລະຫັດນີ້ໃນ GET.ride ເພື່ອຈ່າຍໃຫ້ $name.';
   }
 
   @override
   String kWalletQrShareAmount(String amount, String seconds) {
-    return 'Amount: $amount (the code expires after $seconds seconds).';
+    return 'ຈຳນວນເງິນ: $amount (ລະຫັດໝົດອາຍຸຫຼັງ $seconds ວິນາທີ).';
   }
 
   @override
   String get kWalletQrHowToPoint =>
-      'Point the camera at the other person\'s GET.ride QR code, with the whole code inside the frame.';
+      'ຫັນກ້ອງໄປທີ່ QR ໂຄ້ດ GET.ride ຂອງອີກຝ່າຍ, ໃຫ້ໂຄ້ດທັງໝົດຢູ່ໃນກອບ.';
 
   @override
   String get kWalletQrHowToDark =>
-      'Too dark to read? Turn on the flashlight with the torch button.';
+      'ມືດເກີນໄປຈົນອ່ານບໍ່ໄດ້ບໍ? ເປີດໄຟສາຍດ້ວຍປຸ່ມໄຟສາຍ.';
 
   @override
   String get kWalletQrHowToPaste =>
-      'No camera, or the code won\'t read? Paste the code\'s text into the box under the camera.';
+      'ບໍ່ມີກ້ອງ ຫຼື ອ່ານໂຄ້ດບໍ່ໄດ້ບໍ? ວາງຂໍ້ຄວາມຂອງໂຄ້ດລົງໃນຊ່ອງລຸ່ມກ້ອງ.';
 
   @override
   String get kWalletQrHowToOpens =>
-      'Their code opens Send GET.coin to that person. Codes from outside GET.ride are not paid.';
+      'ໂຄ້ດຂອງອີກຝ່າຍຈະເປີດໜ້າ ສົ່ງ GET.coin ໄປຫາບຸກຄົນນັ້ນ. ໂຄ້ດຈາກນອກ GET.ride ຈະບໍ່ຖືກຈ່າຍ.';
 
   @override
-  String get kWalletQrHowToConfirm =>
-      'Enter the amount and check the confirmation before you send.';
+  String get kWalletQrHowToConfirm => 'ໃສ່ຈຳນວນເງິນ ແລະ ກວດການຢືນຢັນກ່ອນສົ່ງ.';
 
   @override
-  String get kTeamRepositoryNewTeam => 'the new team';
+  String get kTeamRepositoryNewTeam => 'ທີມໃໝ່';
 
   @override
-  String get kTeamRepositoryUser => 'User';
+  String get kTeamRepositoryUser => 'ຜູ້ໃຊ້';
 
   @override
   String get kTeamRepositoryCodeTooShort =>
-      'That referral code looks too short. Check it and try again.';
+      'ລະຫັດແນະນຳນັ້ນເບິ່ງຄືສັ້ນເກີນໄປ. ກວດເບິ່ງແລ້ວລອງໃໝ່.';
 
   @override
   String get kTeamRepositoryCodeNotFound =>
-      'We couldn\'t find anyone with that referral code.';
+      'ພວກເຮົາບໍ່ພົບໃຜທີ່ມີລະຫັດແນະນຳນັ້ນ.';
 
   @override
   String get kTeamRepositoryOwnCode =>
-      'That\'s your own code — enter a team-mate\'s code.';
+      'ນັ້ນແມ່ນລະຫັດຂອງທ່ານເອງ — ໃສ່ລະຫັດຂອງເພື່ອນຮ່ວມທີມ.';
 
   @override
   String get kTeamRepositoryAlreadyOnTeam =>
-      'You\'re already on a team. Use \"Change team\" to move.';
+      'ທ່ານຢູ່ໃນທີມແລ້ວ. ໃຊ້ \"ປ່ຽນທີມ\" ເພື່ອຍ້າຍ.';
 
   @override
-  String get kTeamRepositoryJoinFirst =>
-      'Join a team first before asking to change.';
+  String get kTeamRepositoryJoinFirst => 'ເຂົ້າຮ່ວມທີມກ່ອນຂໍປ່ຽນ.';
 
   @override
-  String get kTeamRepositorySameTeam => 'You\'re already on that team.';
+  String get kTeamRepositorySameTeam => 'ທ່ານຢູ່ໃນທີມນັ້ນແລ້ວ.';
 
   @override
   String get kTeamRepositoryRequestPending =>
-      'You already have a change request waiting for review.';
+      'ທ່ານມີຄຳຂໍປ່ຽນທີ່ລໍຖ້າການກວດສອບຢູ່ແລ້ວ.';
 
   @override
-  String get kTeamRepositoryReasonRequired =>
-      'Please give a reason for the change.';
+  String get kTeamRepositoryReasonRequired => 'ກະລຸນາລະບຸເຫດຜົນໃນການປ່ຽນ.';
 
   @override
-  String get kTeamRepositorySignIn => 'Please sign in to manage your team.';
+  String get kTeamRepositorySignIn => 'ກະລຸນາເຂົ້າລະບົບເພື່ອຈັດການທີມຂອງທ່ານ.';
 
   @override
-  String get kCreditRechargeEnterAmount => 'Enter an amount greater than 0.';
+  String get kCreditRechargeEnterAmount => 'ໃສ່ຈຳນວນເງິນທີ່ຫຼາຍກວ່າ 0.';
 
   @override
-  String get kCreditRechargeNotEnough => 'Not enough balance in GET.wallet.';
+  String get kCreditRechargeNotEnough => 'ຍອດເງິນໃນ GET.wallet ບໍ່ພຽງພໍ.';
 
   @override
   String get kCreditRechargeNoAccess =>
-      'Your session can\'t access the shared wallet. Please sign in again.';
+      'ເຊດຊັນຂອງທ່ານເຂົ້າເຖິງກະເປົາເງິນທີ່ໃຊ້ຮ່ວມກັນບໍ່ໄດ້. ກະລຸນາເຂົ້າລະບົບອີກຄັ້ງ.';
 
   @override
-  String get kCreditRechargeFailed => 'Recharge failed. Please try again.';
+  String get kCreditRechargeFailed => 'ເຕີມເງິນບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get kIcInfoMale => 'Male';
+  String get kIcInfoMale => 'ຊາຍ';
 
   @override
-  String get kIcInfoFemale => 'Female';
+  String get kIcInfoFemale => 'ຍິງ';
 
   @override
-  String get kVehicleExpiryDocument => 'Document';
+  String get kVehicleExpiryDocument => 'ເອກະສານ';
 
   @override
-  String get kVehicleExpiryVehicle => 'Vehicle';
+  String get kVehicleExpiryVehicle => 'ພາຫະນະ';
 
   @override
   String kVehicleExpiryLine(String vehicle, String document) {
@@ -22820,1579 +22813,1568 @@ class AppLocalizationsLo extends AppLocalizations {
     String document,
     String date,
   ) {
-    return '$vehicle: $document (expired $date)';
+    return '$vehicle: $document (ໝົດອາຍຸ $date)';
   }
 
   @override
-  String get kSavedPlacesChooseAddress => 'Choose the address first';
+  String get kSavedPlacesChooseAddress => 'ເລືອກທີ່ຢູ່ກ່ອນ';
 
   @override
-  String get kSavedPlacesGiveName => 'Give the place a name';
+  String get kSavedPlacesGiveName => 'ຕັ້ງຊື່ສະຖານທີ່';
 
   @override
-  String get kSavedPlacesNameTooLong => 'The name is too long';
+  String get kSavedPlacesNameTooLong => 'ຊື່ຍາວເກີນໄປ';
 
   @override
-  String get kSavedDraftsJustNow => 'just now';
+  String get kSavedDraftsJustNow => 'ເມື່ອກີ້ນີ້';
 
   @override
   String kSavedDraftsMinAgo(String mins) {
-    return '$mins min ago';
+    return '$mins ນາທີກ່ອນ';
   }
 
   @override
   String kSavedDraftsFreightLine(String ago) {
-    return 'You were booking a Freight move $ago.';
+    return 'ທ່ານກຳລັງຈອງການຂົນສົ່ງສິນຄ້າ $ago.';
   }
 
   @override
   String kSavedDraftsFromTo(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup ໄປ $drop';
   }
 
   @override
-  String get kSavedDraftsContinueBooking => 'Continue booking';
+  String get kSavedDraftsContinueBooking => 'ຈອງຕໍ່';
 
   @override
-  String get kSavedDraftsStartOver => 'Start over';
+  String get kSavedDraftsStartOver => 'ເລີ່ມໃໝ່';
 
   @override
   String kSavedDraftsSize(String size) {
-    return 'Size $size';
+    return 'ຂະໜາດ $size';
   }
 
   @override
   String kSavedDraftsTo(String place) {
-    return 'to $place';
+    return 'ໄປ $place';
   }
 
   @override
   String kSavedDraftsCourierLine(String ago) {
-    return 'You were sending a parcel $ago.';
+    return 'ທ່ານກຳລັງສົ່ງພັດສະດຸ $ago.';
   }
 
   @override
-  String get kSavedDraftsContinueSending => 'Continue sending';
+  String get kSavedDraftsContinueSending => 'ສົ່ງຕໍ່';
 
   @override
   String kSavedDraftsNext(String step) {
-    return '$step next';
+    return 'ຂັ້ນຕອນຕໍ່ໄປ: $step';
   }
 
   @override
   String kSavedDraftsVehicleLine(String ago) {
-    return 'You were adding a vehicle $ago.';
+    return 'ທ່ານກຳລັງເພີ່ມພາຫະນະ $ago.';
   }
 
   @override
-  String get kSavedDraftsContinueAdding => 'Continue adding';
+  String get kSavedDraftsContinueAdding => 'ເພີ່ມຕໍ່';
 
   @override
-  String get kSavedDraftsNotNow => 'Not now';
+  String get kSavedDraftsNotNow => 'ບໍ່ແມ່ນຕອນນີ້';
 
   @override
-  String get kRideDraftJustNow => 'just now';
+  String get kRideDraftJustNow => 'ເມື່ອກີ້ນີ້';
 
   @override
   String kRideDraftMinAgo(String mins) {
-    return '$mins min ago';
+    return '$mins ນາທີກ່ອນ';
   }
 
   @override
   String kRideDraftLine(String when) {
-    return 'You were booking a ride $when.';
+    return 'ທ່ານກຳລັງຈອງການເດີນທາງ $when.';
   }
 
   @override
   String kRideDraftLineFor(String name, String when) {
-    return 'You were booking a ride for $name $when.';
+    return 'ທ່ານກຳລັງຈອງການເດີນທາງໃຫ້ $name $when.';
   }
 
   @override
-  String get kRoadInfoMotorway => 'Motorway';
+  String get kRoadInfoMotorway => 'ທາງດ່ວນ';
 
   @override
-  String get kRoadInfoTrunk => 'Trunk road';
+  String get kRoadInfoTrunk => 'ທາງຫຼວງສາຍຫຼັກ';
 
   @override
-  String get kRoadInfoPrimary => 'Primary road';
+  String get kRoadInfoPrimary => 'ຖະໜົນສາຍຫຼັກ';
 
   @override
-  String get kRoadInfoSecondary => 'Secondary road';
+  String get kRoadInfoSecondary => 'ຖະໜົນສາຍຮອງ';
 
   @override
-  String get kRoadInfoTertiary => 'Tertiary road';
+  String get kRoadInfoTertiary => 'ຖະໜົນສາຍຍ່ອຍ';
 
   @override
-  String get kRoadInfoMinor => 'Minor road';
+  String get kRoadInfoMinor => 'ຖະໜົນນ້ອຍ';
 
   @override
-  String get kRoadInfoResidential => 'Residential road';
+  String get kRoadInfoResidential => 'ຖະໜົນໃນບ້ານ';
 
   @override
-  String get kRoadInfoService => 'Service road';
+  String get kRoadInfoService => 'ຖະໜົນບໍລິການ';
 
   @override
-  String get kRoadInfoLivingStreet => 'Living street';
+  String get kRoadInfoLivingStreet => 'ຖະໜົນໃນຊຸມຊົນ';
 
   @override
-  String get kCoinTransferEnterRecipient =>
-      'Enter a phone number or wallet ID.';
+  String get kCoinTransferEnterRecipient => 'ໃສ່ເບີໂທລະສັບ ຫຼື ID ກະເປົາເງິນ.';
 
   @override
-  String get kCoinTransferNotSelf => 'You can\'t send coins to yourself.';
+  String get kCoinTransferNotSelf => 'ທ່ານສົ່ງຫຼຽນໃຫ້ຕົນເອງບໍ່ໄດ້.';
 
   @override
-  String get kCoinTransferEnterAmount => 'Enter an amount greater than 0.';
+  String get kCoinTransferEnterAmount => 'ໃສ່ຈຳນວນທີ່ຫຼາຍກວ່າ 0.';
 
   @override
-  String get kCoinTransferNotEnough => 'Not enough GET.coin to send.';
+  String get kCoinTransferNotEnough => 'GET.coin ບໍ່ພຽງພໍທີ່ຈະສົ່ງ.';
 
   @override
   String get kCoinTransferRecipientNotFound =>
-      'Recipient not found. Check the number and try again.';
+      'ບໍ່ພົບຜູ້ຮັບ. ກວດເບີແລ້ວລອງໃໝ່.';
 
   @override
-  String get kCoinTransferSignInToSend => 'Sign in again to send GET.coin.';
+  String get kCoinTransferSignInToSend =>
+      'ເຂົ້າລະບົບອີກຄັ້ງເພື່ອສົ່ງ GET.coin.';
 
   @override
   String get kCoinTransferNotSetUp =>
-      'Sending GET.coin is not set up on this server yet.';
+      'ການສົ່ງ GET.coin ຍັງບໍ່ໄດ້ຕັ້ງຄ່າໃນເຊີບເວີນີ້.';
 
   @override
-  String get kCoinTransferRequestFailed =>
-      'Transfer request failed. Please try again.';
+  String get kCoinTransferRequestFailed => 'ຄຳຂໍໂອນບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get kCoinTransferAlreadyHandled =>
-      'This transfer request was already handled.';
+  String get kCoinTransferAlreadyHandled => 'ຄຳຂໍໂອນນີ້ໄດ້ຮັບການດຳເນີນການແລ້ວ.';
 
   @override
-  String get kCoinTransferNotFound => 'Transfer request not found.';
+  String get kCoinTransferNotFound => 'ບໍ່ພົບຄຳຂໍໂອນ.';
 
   @override
-  String get kCoinTransferNotYours =>
-      'This transfer request isn\'t addressed to you.';
+  String get kCoinTransferNotYours => 'ຄຳຂໍໂອນນີ້ບໍ່ໄດ້ສົ່ງຫາທ່ານ.';
 
   @override
-  String get kCoinTransferSignInToRespond => 'Sign in again to respond.';
+  String get kCoinTransferSignInToRespond => 'ເຂົ້າລະບົບອີກຄັ້ງເພື່ອຕອບກັບ.';
 
   @override
-  String get kCoinTransferSomethingWrong =>
-      'Something went wrong. Please try again.';
+  String get kCoinTransferSomethingWrong => 'ເກີດຂໍ້ຜິດພາດ. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get kCoinTransferTheRecipient => 'The recipient';
+  String get kCoinTransferTheRecipient => 'ຜູ້ຮັບ';
 
   @override
   String kCoinTransferAccepted(String who, String coins) {
-    return '$who accepted. $coins sent.';
+    return '$who ຍອມຮັບແລ້ວ. ສົ່ງ $coins ແລ້ວ.';
   }
 
   @override
   String kCoinTransferDeclined(String who) {
-    return '$who declined. No coins were sent.';
+    return '$who ປະຕິເສດ. ບໍ່ມີການສົ່ງຫຼຽນ.';
   }
 
   @override
-  String get kCoinTransferCancelled => 'Request cancelled. No coins were sent.';
+  String get kCoinTransferCancelled => 'ຍົກເລີກຄຳຂໍແລ້ວ. ບໍ່ມີການສົ່ງຫຼຽນ.';
 
   @override
   String kCoinTransferNoAnswer(String who) {
-    return '$who did not answer in time. No coins were sent.';
+    return '$who ບໍ່ໄດ້ຕອບທັນເວລາ. ບໍ່ມີການສົ່ງຫຼຽນ.';
   }
 
   @override
   String get kCoinTransferFailedLow =>
-      'The transfer failed: not enough GET.coin when it was accepted.';
+      'ການໂອນບໍ່ສຳເລັດ: GET.coin ບໍ່ພຽງພໍໃນຕອນທີ່ຍອມຮັບ.';
 
   @override
-  String get kCoinTransferTheSender => 'the sender';
+  String get kCoinTransferTheSender => 'ຜູ້ສົ່ງ';
 
   @override
   String kCoinTransferReceived(String coins, String name) {
-    return 'You received $coins from $name.';
+    return 'ທ່ານໄດ້ຮັບ $coins ຈາກ $name.';
   }
 
   @override
-  String get kCoinTransferExpired => 'This transfer request has expired.';
+  String get kCoinTransferExpired => 'ຄຳຂໍໂອນນີ້ໝົດອາຍຸແລ້ວ.';
 
   @override
   String get kCoinTransferSenderShort =>
-      'The sender no longer has enough GET.coin for this transfer.';
+      'ຜູ້ສົ່ງມີ GET.coin ບໍ່ພຽງພໍສຳລັບການໂອນນີ້ແລ້ວ.';
 
   @override
   String get kRideBiddingUnavailableHere =>
-      'GET.ride is currently unavailable here.';
+      'ຕອນນີ້ GET.ride ບໍ່ມີບໍລິການຢູ່ນີ້.';
 
   @override
   String kRideBiddingOfferMore(String fare) {
-    return 'Offer more than the rider\'s $fare.';
+    return 'ສະເໜີຫຼາຍກວ່າ $fare ຂອງຜູ້ໂດຍສານ.';
   }
 
   @override
   String kRideBiddingTooHigh(String times) {
-    return 'That is more than $times× the fare.';
+    return 'ນັ້ນເກີນ $times× ຂອງຄ່າໂດຍສານ.';
   }
 
   @override
-  String get kRideBiddingNewDriver => 'New driver';
+  String get kRideBiddingNewDriver => 'ຄົນຂັບໃໝ່';
 
   @override
   String kRideBiddingTrip(String count) {
-    return '$count trip';
+    return '$count ຖ້ຽວ';
   }
 
   @override
   String kRideBiddingTrips(String count) {
-    return '$count trips';
+    return '$count ຖ້ຽວ';
   }
 
   @override
-  String get kRideOffersCheapest => 'Cheapest';
+  String get kRideOffersCheapest => 'ຖືກທີ່ສຸດ';
 
   @override
-  String get kRideOffersNearest => 'Nearest';
+  String get kRideOffersNearest => 'ໃກ້ທີ່ສຸດ';
 
   @override
-  String get kRideOffersTopRated => 'Top rated';
+  String get kRideOffersTopRated => 'ຄະແນນສູງສຸດ';
 
   @override
   String kRideOffersMoreWaiting(String count) {
-    return '+$count more waiting';
+    return '+$count ລາຍການລໍຖ້າຢູ່';
   }
 
   @override
   String get kRideOffersNeedVehicle =>
-      'This job needs a vehicle. Pick the vehicle you\'re driving in Partner, then you can offer on it.';
+      'ວຽກນີ້ຕ້ອງໃຊ້ພາຫະນະ. ເລືອກພາຫະນະທີ່ທ່ານຂັບໃນໜ້າພາດເນີ, ແລ້ວຈຶ່ງສະເໜີລາຄາໄດ້.';
 
   @override
   String get kRideOffersPaused =>
-      'You cancelled too many rides this week, so offers are paused for a while.';
+      'ທ່ານຍົກເລີກການເດີນທາງຫຼາຍເກີນໄປໃນອາທິດນີ້, ການສະເໜີລາຄາຈຶ່ງຖືກໂຈະຊົ່ວຄາວ.';
 
   @override
   String kRideOffersPausedUntil(String time) {
-    return 'You cancelled too many rides this week. You can send offers again at $time.';
+    return 'ທ່ານຍົກເລີກການເດີນທາງຫຼາຍເກີນໄປໃນອາທິດນີ້. ທ່ານສົ່ງຂໍ້ສະເໜີໄດ້ອີກຄັ້ງເວລາ $time.';
   }
 
   @override
-  String get kRideOffersDeclined => 'The rider declined your offer.';
+  String get kRideOffersDeclined => 'ຜູ້ໂດຍສານປະຕິເສດຂໍ້ສະເໜີຂອງທ່ານ.';
 
   @override
   String get kRideOffersAmount =>
-      'Offer the rider\'s fare or more, up to 4 times it.';
+      'ສະເໜີເທົ່າກັບຄ່າໂດຍສານຂອງຜູ້ໂດຍສານ ຫຼື ຫຼາຍກວ່າ, ສູງສຸດ 4 ເທົ່າ.';
 
   @override
-  String get kRideOffersClosed => 'This request is no longer open.';
+  String get kRideOffersClosed => 'ຄຳຂໍນີ້ປິດແລ້ວ.';
 
   @override
-  String get kRideOffersGone => 'That offer is no longer available.';
+  String get kRideOffersGone => 'ຂໍ້ສະເໜີນັ້ນບໍ່ມີແລ້ວ.';
 
   @override
-  String get kRideOffersTooMany => 'Too many offers on this request.';
+  String get kRideOffersTooMany => 'ຄຳຂໍນີ້ມີຂໍ້ສະເໜີຫຼາຍເກີນໄປ.';
 
   @override
   String get kRideOffersCouldNotSend =>
-      'Couldn\'t send that. Check your connection and try again.';
+      'ສົ່ງບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ແລ້ວລອງໃໝ່.';
 
   @override
-  String get kRideChatSent => 'Sent';
+  String get kRideChatSent => 'ສົ່ງແລ້ວ';
 
   @override
-  String get kRideChatDelivered => 'Delivered';
+  String get kRideChatDelivered => 'ຮອດແລ້ວ';
 
   @override
-  String get kRideChatRead => 'Read';
+  String get kRideChatRead => 'ອ່ານແລ້ວ';
 
   @override
-  String get kRideChatSharedLocation => 'Shared a location';
+  String get kRideChatSharedLocation => 'ແບ່ງປັນຕຳແໜ່ງ';
 
   @override
-  String get kRideChatSentVoiceNote => 'Sent a voice note';
+  String get kRideChatSentVoiceNote => 'ສົ່ງຂໍ້ຄວາມສຽງ';
 
   @override
-  String get kRideChatSentPhoto => 'Sent a photo';
+  String get kRideChatSentPhoto => 'ສົ່ງຮູບພາບ';
 
   @override
   String kRideChatPhotoCaption(String caption) {
-    return 'Photo: $caption';
+    return 'ຮູບພາບ: $caption';
   }
 
   @override
-  String get kRideChatPhotoUnreadable => 'That photo couldn\'t be read.';
+  String get kRideChatPhotoUnreadable => 'ອ່ານຮູບພາບນັ້ນບໍ່ໄດ້.';
 
   @override
-  String get kRideChatPhotoTooBig => 'Choose a photo under 15 MB.';
+  String get kRideChatPhotoTooBig => 'ເລືອກຮູບພາບທີ່ນ້ອຍກວ່າ 15 MB.';
 
   @override
-  String get kRideChatRiderAtPickup => 'I\'m at the pickup point';
+  String get kRideChatRiderAtPickup => 'ຂ້ອຍຢູ່ຈຸດຮັບແລ້ວ';
 
   @override
-  String get kRideChatRiderLate => 'Running 2 minutes late';
+  String get kRideChatRiderLate => 'ຈະຊ້າໄປ 2 ນາທີ';
 
   @override
-  String get kRideChatRiderCallMe => 'Please call me';
+  String get kRideChatRiderCallMe => 'ກະລຸນາໂທຫາຂ້ອຍ';
 
   @override
-  String get kRideChatOk => 'OK';
+  String get kRideChatOk => 'ໂອເຄ';
 
   @override
-  String get kRideChatDriverArrived => 'I\'ve arrived';
+  String get kRideChatDriverArrived => 'ຂ້ອຍມາຮອດແລ້ວ';
 
   @override
-  String get kRideChatDriverOnWay => 'I\'m on my way';
+  String get kRideChatDriverOnWay => 'ຂ້ອຍກຳລັງໄປ';
 
   @override
-  String get kRideChatDriverTraffic => 'Stuck in traffic, 5 minutes';
+  String get kRideChatDriverTraffic => 'ລົດຕິດ, ອີກ 5 ນາທີ';
 
   @override
-  String get kRideChatToday => 'Today';
+  String get kRideChatToday => 'ມື້ນີ້';
 
   @override
-  String get kRideChatYesterday => 'Yesterday';
+  String get kRideChatYesterday => 'ມື້ວານ';
 
   @override
   String kScheduledRidesDay(String count) {
-    return '$count day';
+    return '$count ມື້';
   }
 
   @override
   String kScheduledRidesDays(String count) {
-    return '$count days';
+    return '$count ມື້';
   }
 
   @override
   String kScheduledRidesHours(String count) {
-    return '$count hours';
+    return '$count ຊົ່ວໂມງ';
   }
 
   @override
   String kScheduledRidesMinutes(String count) {
-    return '$count minutes';
+    return '$count ນາທີ';
   }
 
   @override
   String kScheduledRidesTooSoon(String lead) {
-    return 'Pick a time at least $lead from now.';
+    return 'ເລືອກເວລາທີ່ຫ່າງຈາກຕອນນີ້ຢ່າງໜ້ອຍ $lead.';
   }
 
   @override
   String kScheduledRidesTooFarDay(String count) {
-    return 'Rides can be booked up to $count day ahead.';
+    return 'ຈອງການເດີນທາງລ່ວງໜ້າໄດ້ສູງສຸດ $count ມື້.';
   }
 
   @override
   String kScheduledRidesTooFarDays(String count) {
-    return 'Rides can be booked up to $count days ahead.';
+    return 'ຈອງການເດີນທາງລ່ວງໜ້າໄດ້ສູງສຸດ $count ມື້.';
   }
 
   @override
-  String get kScheduledRidesHire => 'Hire';
+  String get kScheduledRidesHire => 'ເໝົາ';
 
   @override
   String kScheduledRidesHireDay(String title, String day) {
-    return '$title · day $day';
+    return '$title · ມື້ທີ $day';
   }
 
   @override
   String kScheduledRidesHireDayOf(String title, String day, String days) {
-    return '$title · day $day of $days';
+    return '$title · ມື້ທີ $day ຈາກ $days';
   }
 
   @override
   String get kScheduledRidesStatusScheduled =>
-      'Booked · finding a driver nearer the time';
+      'ຈອງແລ້ວ · ຈະຊອກຫາຄົນຂັບເມື່ອໃກ້ເວລາ';
 
   @override
-  String get kScheduledRidesStatusAssigned => 'Driver confirmed';
+  String get kScheduledRidesStatusAssigned => 'ຢືນຢັນຄົນຂັບແລ້ວ';
 
   @override
-  String get kScheduledRidesStatusDriverComing => 'Your driver is on the way';
+  String get kScheduledRidesStatusDriverComing => 'ຄົນຂັບກຳລັງມາຫາທ່ານ';
 
   @override
-  String get kScheduledRidesStatusFinding => 'Finding your driver now';
+  String get kScheduledRidesStatusFinding => 'ກຳລັງຊອກຫາຄົນຂັບໃຫ້ທ່ານ';
 
   @override
-  String get kScheduledRidesStatusCompleted => 'Completed';
+  String get kScheduledRidesStatusCompleted => 'ສຳເລັດ';
 
   @override
-  String get kScheduledRidesStatusLateCharged => 'Cancelled · late fee charged';
+  String get kScheduledRidesStatusLateCharged =>
+      'ຍົກເລີກແລ້ວ · ເກັບຄ່າທຳນຽມຍົກເລີກຊ້າແລ້ວ';
 
   @override
   String get kScheduledRidesStatusLateDue =>
-      'Cancelled · late fee added to your next ride';
+      'ຍົກເລີກແລ້ວ · ຄ່າທຳນຽມຍົກເລີກຊ້າຈະເພີ່ມໃນການເດີນທາງຄັ້ງຕໍ່ໄປ';
 
   @override
-  String get kScheduledRidesStatusLatePaid => 'Cancelled · late fee paid';
+  String get kScheduledRidesStatusLatePaid =>
+      'ຍົກເລີກແລ້ວ · ຈ່າຍຄ່າທຳນຽມຍົກເລີກຊ້າແລ້ວ';
 
   @override
-  String get kScheduledRidesStatusCancelled => 'Cancelled';
+  String get kScheduledRidesStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kScheduledRidesStatusExpired =>
-      'No driver was found · not charged';
+  String get kScheduledRidesStatusExpired => 'ບໍ່ພົບຄົນຂັບ · ບໍ່ມີການເກັບເງິນ';
 
   @override
-  String get kScheduledRidesErrOff => 'Scheduled rides are not available.';
+  String get kScheduledRidesErrOff =>
+      'ການເດີນທາງທີ່ຈອງລ່ວງໜ້າບໍ່ພ້ອມໃຫ້ບໍລິການ.';
 
   @override
-  String get kScheduledRidesErrTime => 'Pick another pickup time.';
+  String get kScheduledRidesErrTime => 'ເລືອກເວລາຮັບອື່ນ.';
 
   @override
-  String get kScheduledRidesErrLimit => 'You already have 5 upcoming rides.';
+  String get kScheduledRidesErrLimit =>
+      'ທ່ານມີການເດີນທາງທີ່ກຳລັງຈະມາເຖິງ 5 ລາຍການແລ້ວ.';
 
   @override
-  String get kScheduledRidesErrTaken => 'Another driver has taken this ride.';
+  String get kScheduledRidesErrTaken => 'ຄົນຂັບຄົນອື່ນຮັບການເດີນທາງນີ້ແລ້ວ.';
 
   @override
   String get kScheduledRidesErrClash =>
-      'You already have a ride within an hour of this one.';
+      'ທ່ານມີການເດີນທາງອື່ນພາຍໃນໜຶ່ງຊົ່ວໂມງຂອງການເດີນທາງນີ້ແລ້ວ.';
 
   @override
-  String get kScheduledRidesErrOnTrip => 'The trip has already started.';
+  String get kScheduledRidesErrOnTrip => 'ການເດີນທາງເລີ່ມແລ້ວ.';
 
   @override
-  String get kScheduledRidesErrClosed =>
-      'This booking can no longer be cancelled.';
+  String get kScheduledRidesErrClosed => 'ຍົກເລີກການຈອງນີ້ບໍ່ໄດ້ແລ້ວ.';
 
   @override
   String get kScheduledRidesErrNotAdvance =>
-      'Mark it as interested: you\'ll be told when you can accept it.';
+      'ກົດສົນໃຈໄວ້: ທ່ານຈະໄດ້ຮັບແຈ້ງເມື່ອຮັບວຽກໄດ້.';
 
   @override
-  String get kScheduledRidesErrTooLate => 'It is too close to pickup for that.';
+  String get kScheduledRidesErrTooLate =>
+      'ໃກ້ເວລາຮັບເກີນໄປສຳລັບການເຮັດແບບນັ້ນ.';
 
   @override
-  String get kScheduledRidesErrOfferGone => 'This request is no longer open.';
+  String get kScheduledRidesErrOfferGone => 'ຄຳຂໍນີ້ປິດແລ້ວ.';
 
   @override
-  String get kScheduledRidesErrCodeSelf => 'That is your own code.';
+  String get kScheduledRidesErrCodeSelf => 'ນັ້ນແມ່ນລະຫັດຂອງທ່ານເອງ.';
 
   @override
   String get kScheduledRidesErrCodeWait =>
-      'Too many codes that didn\'t match. Try again later.';
+      'ລະຫັດບໍ່ກົງຫຼາຍເທື່ອເກີນໄປ. ລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
   String get kScheduledRidesErrCode =>
-      'Check the driver\'s My Ride code, or scan their GET.me QR.';
+      'ກວດລະຫັດ My Ride ຂອງຄົນຂັບ, ຫຼື ສະແກນ QR GET.me ຂອງເຂົາເຈົ້າ.';
 
   @override
-  String get kScheduledRidesErrFare =>
-      'The fare could not be worked out. Please try again.';
+  String get kScheduledRidesErrFare => 'ຄິດໄລ່ຄ່າໂດຍສານບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
   String kScheduledRidesHandTo(String name) {
-    return '$name wants to hand this ride to you';
+    return '$name ຕ້ອງການສົ່ງຕໍ່ການເດີນທາງນີ້ໃຫ້ທ່ານ';
   }
 
   @override
   String get kScheduledRidesHandToSomeone =>
-      'A driver wants to hand this ride to you';
+      'ຄົນຂັບຄົນໜຶ່ງຕ້ອງການສົ່ງຕໍ່ການເດີນທາງນີ້ໃຫ້ທ່ານ';
 
   @override
-  String get kScheduledRidesChosen => 'A passenger chose you for this ride';
+  String get kScheduledRidesChosen => 'ຜູ້ໂດຍສານເລືອກທ່ານສຳລັບການເດີນທາງນີ້';
 
   @override
   String kScheduledRidesWaitingFor(String name) {
-    return 'Waiting for $name to accept';
+    return 'ກຳລັງລໍຖ້າ $name ຍອມຮັບ';
   }
 
   @override
-  String get kScheduledRidesWaitingForDriver =>
-      'Waiting for the driver to accept';
+  String get kScheduledRidesWaitingForDriver => 'ກຳລັງລໍຖ້າຄົນຂັບຍອມຮັບ';
 
   @override
-  String get kScheduledRidesToday => 'Today';
+  String get kScheduledRidesToday => 'ມື້ນີ້';
 
   @override
-  String get kScheduledRidesTomorrow => 'Tomorrow';
+  String get kScheduledRidesTomorrow => 'ມື້ອື່ນ';
 
   @override
-  String get kVehicleAssignmentOwner => 'Owner';
+  String get kVehicleAssignmentOwner => 'ເຈົ້າຂອງ';
 
   @override
-  String get kVehicleAssignmentDriver => 'Driver';
+  String get kVehicleAssignmentDriver => 'ຄົນຂັບ';
 
   @override
-  String get kVehicleAssignmentCoDriver => 'Co-driver';
+  String get kVehicleAssignmentCoDriver => 'ຄົນຂັບຮ່ວມ';
 
   @override
-  String get kVehicleAssignmentDrivingNow => 'Driving now';
+  String get kVehicleAssignmentDrivingNow => 'ກຳລັງຂັບ';
 
   @override
-  String get kVehicleAssignmentAvailable => 'Available';
+  String get kVehicleAssignmentAvailable => 'ຫວ່າງ';
 
   @override
-  String get kVehicleAssignmentPendingReview => 'Pending review';
+  String get kVehicleAssignmentPendingReview => 'ລໍຖ້າການກວດສອບ';
 
   @override
-  String get kVehicleAssignmentSetupNotFinished => 'Setup not finished';
+  String get kVehicleAssignmentSetupNotFinished => 'ຕັ້ງຄ່າຍັງບໍ່ແລ້ວ';
 
   @override
-  String get kVehicleAssignmentContactAdmin => 'Contact admin';
+  String get kVehicleAssignmentContactAdmin => 'ຕິດຕໍ່ຜູ້ດູແລລະບົບ';
 
   @override
-  String get kVehicleAssignmentVehicle => 'Vehicle';
+  String get kVehicleAssignmentVehicle => 'ພາຫະນະ';
 
   @override
   String get kVehicleAssignmentLocked =>
-      'This vehicle is locked. Contact an admin.';
+      'ພາຫະນະນີ້ຖືກລັອກ. ຕິດຕໍ່ຜູ້ດູແລລະບົບ.';
 
   @override
   String get kVehicleAssignmentReviewing =>
-      'An admin is still reviewing this vehicle.';
+      'ຜູ້ດູແລລະບົບຍັງກວດສອບພາຫະນະນີ້ຢູ່.';
 
   @override
-  String get kVehicleAssignmentFinishSetup => 'Finish setting it up first.';
+  String get kVehicleAssignmentFinishSetup => 'ຕັ້ງຄ່າໃຫ້ແລ້ວກ່ອນ.';
 
   @override
-  String get kVehicleAssignmentOwnerUnfinished =>
-      'The owner hasn\'t finished setting it up.';
+  String get kVehicleAssignmentOwnerUnfinished => 'ເຈົ້າຂອງຍັງຕັ້ງຄ່າບໍ່ແລ້ວ.';
 
   @override
-  String get kVehicleAssignmentSignInToUse => 'Sign in again to use a vehicle.';
+  String get kVehicleAssignmentSignInToUse =>
+      'ເຂົ້າລະບົບອີກຄັ້ງເພື່ອໃຊ້ພາຫະນະ.';
 
   @override
   String get kVehicleAssignmentInUse =>
-      'Another driver is using this vehicle. Ask them to hand it back first.';
+      'ຄົນຂັບຄົນອື່ນກຳລັງໃຊ້ພາຫະນະນີ້. ຂໍໃຫ້ເຂົາເຈົ້າສົ່ງຄືນກ່ອນ.';
 
   @override
   String get kVehicleAssignmentBusy =>
-      'You\'re already driving another vehicle. Hand that one back first.';
+      'ທ່ານກຳລັງຂັບພາຫະນະຄັນອື່ນຢູ່. ສົ່ງຄືນຄັນນັ້ນກ່ອນ.';
 
   @override
   String get kVehicleAssignmentNotAssigned =>
-      'You\'re not assigned to this vehicle any more.';
+      'ທ່ານບໍ່ໄດ້ຮັບມອບໝາຍໃຫ້ໃຊ້ພາຫະນະນີ້ແລ້ວ.';
 
   @override
   String get kVehicleAssignmentNotApproved =>
-      'This vehicle isn\'t approved to drive yet.';
+      'ພາຫະນະນີ້ຍັງບໍ່ໄດ້ຮັບອະນຸມັດໃຫ້ຂັບ.';
 
   @override
   String get kVehicleAssignmentTooOld =>
-      'This vehicle is too old for your Partner Service type here.';
+      'ພາຫະນະນີ້ເກົ່າເກີນໄປສຳລັບປະເພດ Partner Service ຂອງທ່ານໃນພື້ນທີ່ນີ້.';
 
   @override
   String get kVehicleAssignmentCouldNotSelect =>
-      'Couldn\'t select this vehicle. Please try again.';
+      'ເລືອກພາຫະນະນີ້ບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kVehicleAssignmentSignInToRelease =>
-      'Sign in again to hand the vehicle back.';
+      'ເຂົ້າລະບົບອີກຄັ້ງເພື່ອສົ່ງພາຫະນະຄືນ.';
 
   @override
   String get kVehicleAssignmentCouldNotRelease =>
-      'Couldn\'t hand the vehicle back. Try again.';
+      'ສົ່ງພາຫະນະຄືນບໍ່ໄດ້. ລອງໃໝ່.';
 
   @override
   String kAirportQueueGuideStep(String count) {
-    return 'How to get there · $count step ›';
+    return 'ວິທີໄປບ່ອນນັ້ນ · $count ຂັ້ນຕອນ ›';
   }
 
   @override
   String kAirportQueueGuideSteps(String count) {
-    return 'How to get there · $count steps ›';
+    return 'ວິທີໄປບ່ອນນັ້ນ · $count ຂັ້ນຕອນ ›';
   }
 
   @override
   String get kAirportQueueNoDriver =>
-      'No airport driver is free right now. Please try again in a few minutes.';
+      'ຕອນນີ້ບໍ່ມີຄົນຂັບສະໜາມບິນຫວ່າງ. ກະລຸນາລອງໃໝ່ໃນອີກສອງສາມນາທີ.';
 
   @override
-  String get kAirportQueueTheAirport => 'the airport';
+  String get kAirportQueueTheAirport => 'ສະໜາມບິນ';
 
   @override
-  String get kAirportQueueThePlace => 'the place';
+  String get kAirportQueueThePlace => 'ສະຖານທີ່';
 
   @override
-  String get kAirportQueueAirportQueue => 'airport queue';
+  String get kAirportQueueAirportQueue => 'ຄິວສະໜາມບິນ';
 
   @override
-  String get kAirportQueuePlaceQueue => 'place queue';
+  String get kAirportQueuePlaceQueue => 'ຄິວສະຖານທີ່';
 
   @override
   String kAirportQueueServiceQueue(String service) {
-    return '$service queue';
+    return 'ຄິວ $service';
   }
 
   @override
-  String get kAirportQueueOutsideAirport => 'Outside the airport';
+  String get kAirportQueueOutsideAirport => 'ຢູ່ນອກສະໜາມບິນ';
 
   @override
-  String get kAirportQueueOutsidePlace => 'Outside the place';
+  String get kAirportQueueOutsidePlace => 'ຢູ່ນອກສະຖານທີ່';
 
   @override
   String kAirportQueueAt(String where) {
-    return 'At $where';
+    return 'ຢູ່ $where';
   }
 
   @override
   String kAirportQueueDroppedAt(String where) {
-    return 'Dropped off at $where';
+    return 'ສົ່ງຜູ້ໂດຍສານທີ່ $where ແລ້ວ';
   }
 
   @override
   String kAirportQueueInQueue(String queue) {
-    return 'In the $queue';
+    return 'ຢູ່ໃນ$queue';
   }
 
   @override
-  String get kAirportQueueQueueOrder => 'Queue order';
+  String get kAirportQueueQueueOrder => 'ອໍເດີຈາກຄິວ';
 
   @override
-  String get kAirportQueueAirportOrder => 'Airport order';
+  String get kAirportQueueAirportOrder => 'ອໍເດີສະໜາມບິນ';
 
   @override
-  String get kAirportQueueCantJoin => 'Can\'t join the queue';
+  String get kAirportQueueCantJoin => 'ເຂົ້າຄິວບໍ່ໄດ້';
 
   @override
-  String get kAirportQueueNormalOrders => 'Normal orders.';
+  String get kAirportQueueNormalOrders => 'ອໍເດີປົກກະຕິ.';
 
   @override
   String get kAirportQueueGoToZoneAirport =>
-      'Go to the waiting zone to receive airport orders.';
+      'ໄປທີ່ໂຊນລໍຖ້າເພື່ອຮັບອໍເດີສະໜາມບິນ.';
 
   @override
   String get kAirportQueueGoToZonePlace =>
-      'Go to the waiting zone to receive place orders.';
+      'ໄປທີ່ໂຊນລໍຖ້າເພື່ອຮັບອໍເດີຂອງສະຖານທີ່.';
 
   @override
   String kAirportQueueGoWithin(String min, String queue) {
-    return 'Go to the waiting zone within $min min to join the $queue.';
+    return 'ໄປທີ່ໂຊນລໍຖ້າພາຍໃນ $min ນາທີເພື່ອເຂົ້າ$queue.';
   }
 
   @override
   String kAirportQueueLeftZone(String min) {
-    return 'You left the waiting zone. Go back within $min min to keep your place.';
+    return 'ທ່ານອອກຈາກໂຊນລໍຖ້າແລ້ວ. ກັບໄປພາຍໃນ $min ນາທີເພື່ອຮັກສາລຳດັບຂອງທ່ານ.';
   }
 
   @override
   String kAirportQueueOfWaiting(String total) {
-    return 'of $total waiting · stay in the zone to keep your place';
+    return 'ຈາກ $total ຄັນທີ່ລໍຖ້າຢູ່ · ຢູ່ໃນໂຊນເພື່ອຮັກສາລຳດັບຂອງທ່ານ';
   }
 
   @override
-  String get kAirportQueuePickupAtAirport => 'Pickup at the airport';
+  String get kAirportQueuePickupAtAirport => 'ຈຸດຮັບທີ່ສະໜາມບິນ';
 
   @override
-  String get kAirportQueuePickupAtPlace => 'Pickup at the place';
+  String get kAirportQueuePickupAtPlace => 'ຈຸດຮັບທີ່ສະຖານທີ່';
 
   @override
   String get kAirportQueueNoServiceAirport =>
-      'Your vehicle has no approved service type yet, so it can\'t join an airport queue. Choose one on your vehicle, or ask support to approve it.';
+      'ພາຫະນະຂອງທ່ານຍັງບໍ່ມີປະເພດບໍລິການທີ່ໄດ້ຮັບອະນຸມັດ, ຈຶ່ງເຂົ້າຄິວສະໜາມບິນບໍ່ໄດ້. ເລືອກປະເພດບໍລິການໃນພາຫະນະຂອງທ່ານ, ຫຼື ຂໍໃຫ້ຝ່າຍຊ່ວຍເຫຼືອອະນຸມັດ.';
 
   @override
   String get kAirportQueueNoServicePlace =>
-      'Your vehicle has no approved service type yet, so it can\'t join a place queue. Choose one on your vehicle, or ask support to approve it.';
+      'ພາຫະນະຂອງທ່ານຍັງບໍ່ມີປະເພດບໍລິການທີ່ໄດ້ຮັບອະນຸມັດ, ຈຶ່ງເຂົ້າຄິວສະຖານທີ່ບໍ່ໄດ້. ເລືອກປະເພດບໍລິການໃນພາຫະນະຂອງທ່ານ, ຫຼື ຂໍໃຫ້ຝ່າຍຊ່ວຍເຫຼືອອະນຸມັດ.';
 
   @override
   String kAirportQueueDropFirstAirport(String where) {
-    return 'Only drivers who dropped off at $where can wait for airport orders.';
+    return 'ສະເພາະຄົນຂັບທີ່ສົ່ງຜູ້ໂດຍສານທີ່ $where ເທົ່ານັ້ນທີ່ລໍຖ້າອໍເດີສະໜາມບິນໄດ້.';
   }
 
   @override
   String kAirportQueueDropFirstPlace(String where) {
-    return 'Only drivers who dropped off at $where can wait for place orders.';
+    return 'ສະເພາະຄົນຂັບທີ່ສົ່ງຜູ້ໂດຍສານທີ່ $where ເທົ່ານັ້ນທີ່ລໍຖ້າອໍເດີຂອງສະຖານທີ່ໄດ້.';
   }
 
   @override
-  String get kMygigNoCharge => 'No charge';
+  String get kMygigNoCharge => 'ບໍ່ມີຄ່າທຳນຽມ';
 
   @override
   String kMygigPctOfFare(String pct) {
-    return '$pct% of each fare';
+    return '$pct% ຂອງຄ່າໂດຍສານແຕ່ລະຄັ້ງ';
   }
 
   @override
   String kMygigPerTrip(String amount) {
-    return '$amount a trip';
+    return '$amount ຕໍ່ຖ້ຽວ';
   }
 
   @override
   String kMygigPerDay(String amount) {
-    return '$amount a day';
+    return '$amount ຕໍ່ມື້';
   }
 
   @override
   String kMygigPerWeek(String amount) {
-    return '$amount a week';
+    return '$amount ຕໍ່ອາທິດ';
   }
 
   @override
   String kMygigPerMonth(String amount) {
-    return '$amount a month';
+    return '$amount ຕໍ່ເດືອນ';
   }
 
   @override
   String kMygigPerHalf(String amount) {
-    return '$amount every 6 months';
+    return '$amount ທຸກ 6 ເດືອນ';
   }
 
   @override
   String kMygigPerYear(String amount) {
-    return '$amount a year';
+    return '$amount ຕໍ່ປີ';
   }
 
   @override
-  String get kMygigADay => 'a day';
+  String get kMygigADay => 'ຕໍ່ມື້';
 
   @override
-  String get kMygigAWeek => 'a week';
+  String get kMygigAWeek => 'ຕໍ່ອາທິດ';
 
   @override
-  String get kMygigAMonth => 'a month';
+  String get kMygigAMonth => 'ຕໍ່ເດືອນ';
 
   @override
-  String get kMygigEveryHalf => 'every 6 months';
+  String get kMygigEveryHalf => 'ທຸກ 6 ເດືອນ';
 
   @override
-  String get kMygigAYear => 'a year';
+  String get kMygigAYear => 'ຕໍ່ປີ';
 
   @override
-  String get kMygigLenToday => 'today';
+  String get kMygigLenToday => 'ມື້ນີ້';
 
   @override
-  String get kMygigLenWeek => '1 week';
+  String get kMygigLenWeek => '1 ອາທິດ';
 
   @override
-  String get kMygigLenMonth => '1 month';
+  String get kMygigLenMonth => '1 ເດືອນ';
 
   @override
-  String get kMygigLenHalf => '6 months';
+  String get kMygigLenHalf => '6 ເດືອນ';
 
   @override
-  String get kMygigLenYear => '1 year';
+  String get kMygigLenYear => '1 ປີ';
 
   @override
-  String get kMygigPlanNone => 'No myGiG charge for you.';
+  String get kMygigPlanNone => 'ທ່ານບໍ່ມີຄ່າທຳນຽມ myGiG.';
 
   @override
   String kMygigPlanTrip(String fee) {
-    return 'myGiG fee: $fee, from your GET.credit when each ride ends.';
+    return 'ຄ່າທຳນຽມ myGiG: $fee, ຫັກຈາກ GET.credit ຂອງທ່ານເມື່ອຈົບການເດີນທາງແຕ່ລະຄັ້ງ.';
   }
 
   @override
   String kMygigPlanPassUntil(String date) {
-    return 'myGiG pass active until $date.';
+    return 'ບັດຜ່ານ myGiG ໃຊ້ໄດ້ຮອດ $date.';
   }
 
   @override
   String kMygigPlanPassNeeded(String fee) {
-    return 'myGiG pass needed: $fee.';
+    return 'ຕ້ອງມີບັດຜ່ານ myGiG: $fee.';
   }
 
   @override
   String kMygigToday(String today) {
-    return 'myGiG today: $today';
+    return 'myGiG ມື້ນີ້: $today';
   }
 
   @override
   String kMygigTodayOf(String today, String limit) {
-    return 'myGiG today: $today of $limit';
+    return 'myGiG ມື້ນີ້: $today ຈາກ $limit';
   }
 
   @override
   String kMygigNoteLatest(String version) {
-    return 'Registered · get.ride $version (latest). No name needed. You can send the fare to their app.';
+    return 'ລົງທະບຽນແລ້ວ · get.ride $version (ລ່າສຸດ). ບໍ່ຕ້ອງໃສ່ຊື່. ທ່ານສົ່ງຄ່າໂດຍສານໄປຫາແອັບຂອງເຂົາເຈົ້າໄດ້.';
   }
 
   @override
   String kMygigNoteOld(String version) {
-    return 'Registered · get.ride $version, not the latest. No name needed. Send the trip link by WhatsApp or SMS.';
+    return 'ລົງທະບຽນແລ້ວ · get.ride $version, ບໍ່ແມ່ນເວີຊັນລ່າສຸດ. ບໍ່ຕ້ອງໃສ່ຊື່. ສົ່ງລິ້ງການເດີນທາງທາງ WhatsApp ຫຼື SMS.';
   }
 
   @override
   String kMygigNoteOldLatest(String version, String latest) {
-    return 'Registered · get.ride $version, not the latest ($latest). No name needed. Send the trip link by WhatsApp or SMS.';
+    return 'ລົງທະບຽນແລ້ວ · get.ride $version, ບໍ່ແມ່ນເວີຊັນລ່າສຸດ ($latest). ບໍ່ຕ້ອງໃສ່ຊື່. ສົ່ງລິ້ງການເດີນທາງທາງ WhatsApp ຫຼື SMS.';
   }
 
   @override
-  String get kMygigOlderVersion => 'an older version';
+  String get kMygigOlderVersion => 'ເວີຊັນເກົ່າ';
 
   @override
   String get kMygigNoteNone =>
-      'Enter their name. Send the trip link by WhatsApp or SMS.';
+      'ໃສ່ຊື່ຂອງເຂົາເຈົ້າ. ສົ່ງລິ້ງການເດີນທາງທາງ WhatsApp ຫຼື SMS.';
 
   @override
   String get kMygigNoteBlocked =>
-      'Unblock it in myGiG settings to take rides from it again.';
+      'ຍົກເລີກການບລັອກໃນການຕັ້ງຄ່າ myGiG ເພື່ອຮັບການເດີນທາງຈາກເບີນີ້ອີກຄັ້ງ.';
 
   @override
-  String get kMygigNoteShort => 'Checking when the number is complete…';
+  String get kMygigNoteShort => 'ຈະກວດເມື່ອໃສ່ເບີຄົບ…';
 
   @override
-  String get kMygigWayApp => 'Send to their app';
+  String get kMygigWayApp => 'ສົ່ງໄປຫາແອັບຂອງເຂົາເຈົ້າ';
 
   @override
-  String get kMygigWayWhatsapp => 'Send a WhatsApp link';
+  String get kMygigWayWhatsapp => 'ສົ່ງລິ້ງທາງ WhatsApp';
 
   @override
-  String get kMygigWaySms => 'Send an SMS link';
+  String get kMygigWaySms => 'ສົ່ງລິ້ງທາງ SMS';
 
   @override
-  String get kMygigWayHere => 'Show on this phone';
+  String get kMygigWayHere => 'ສະແດງໃນໂທລະສັບເຄື່ອງນີ້';
 
   @override
   String get kMygigWayAppSub =>
-      'They accept in get.ride and follow the ride there';
+      'ເຂົາເຈົ້າຍອມຮັບໃນ get.ride ແລະ ຕິດຕາມການເດີນທາງໃນແອັບ';
 
   @override
   String get kMygigWayLinkSub =>
-      'Trip link to accept the fare and follow the ride';
+      'ລິ້ງການເດີນທາງເພື່ອຍອມຮັບຄ່າໂດຍສານ ແລະ ຕິດຕາມການເດີນທາງ';
 
   @override
-  String get kMygigWayHereSub => 'Turn your phone to the passenger';
+  String get kMygigWayHereSub => 'ຫັນໂທລະສັບໃຫ້ຜູ້ໂດຍສານ';
 
   @override
-  String get kMygigPayCash => 'Cash';
+  String get kMygigPayCash => 'ເງິນສົດ';
 
   @override
-  String get kMygigPayLink => 'Pay by link';
+  String get kMygigPayLink => 'ຈ່າຍຜ່ານລິ້ງ';
 
   @override
-  String get kMygigHost => 'host';
+  String get kMygigHost => 'ເຈົ້າຂອງ';
 
   @override
   String kMygigPayFamily(String host) {
-    return 'Family · $host’s GET.wallet';
+    return 'Family · GET.wallet ຂອງ $host';
   }
 
   @override
-  String get kMygigAccount => 'account';
+  String get kMygigAccount => 'ບັນຊີ';
 
   @override
   String kMygigPayBusiness(String name) {
-    return 'Business · $name';
+    return 'ທຸລະກິດ · $name';
   }
 
   @override
   String get kMygigFeeNoteNotRegistered =>
-      'Not registered: cash or pay by link. No cancellation or no-show fee for this ride: there is no account to charge after the fact.';
+      'ບໍ່ໄດ້ລົງທະບຽນ: ເງິນສົດ ຫຼື ຈ່າຍຜ່ານລິ້ງ. ບໍ່ມີຄ່າທຳນຽມຍົກເລີກ ຫຼື ບໍ່ມາຕາມນັດສຳລັບການເດີນທາງນີ້: ບໍ່ມີບັນຊີໃຫ້ເກັບເງິນພາຍຫຼັງ.';
 
   @override
   String kMygigFeeNoteCash(String more) {
-    return 'Paying by cash: no cancellation or no-show fee. Choose GET.wallet$more to cover them.';
+    return 'ຈ່າຍດ້ວຍເງິນສົດ: ບໍ່ມີຄ່າທຳນຽມຍົກເລີກ ຫຼື ບໍ່ມາຕາມນັດ. ເລືອກ GET.wallet$more ເພື່ອໃຫ້ຄຸ້ມຄອງຄ່າທຳນຽມເຫຼົ່ານີ້.';
   }
 
   @override
   String kMygigFeeNoteLink(String more) {
-    return 'Paying by link: no cancellation or no-show fee. Choose GET.wallet$more to cover them.';
+    return 'ຈ່າຍຜ່ານລິ້ງ: ບໍ່ມີຄ່າທຳນຽມຍົກເລີກ ຫຼື ບໍ່ມາຕາມນັດ. ເລືອກ GET.wallet$more ເພື່ອໃຫ້ຄຸ້ມຄອງຄ່າທຳນຽມເຫຼົ່ານີ້.';
   }
 
   @override
   String get kMygigFeeNoteFamily => ', Family';
 
   @override
-  String get kMygigFeeNoteBusiness => ', business';
+  String get kMygigFeeNoteBusiness => ', ທຸລະກິດ';
 
   @override
   String kMygigCancelFee(String amount) {
-    return '$amount cancellation fee';
+    return 'ຄ່າທຳນຽມຍົກເລີກ $amount';
   }
 
   @override
-  String get kMygigNoCancelFee => 'no cancellation fee';
+  String get kMygigNoCancelFee => 'ບໍ່ມີຄ່າທຳນຽມຍົກເລີກ';
 
   @override
   String kMygigNoShowFee(String amount) {
-    return '$amount no-show fee';
+    return 'ຄ່າທຳນຽມບໍ່ມາຕາມນັດ $amount';
   }
 
   @override
-  String get kMygigNoNoShowFee => 'no no-show fee';
+  String get kMygigNoNoShowFee => 'ບໍ່ມີຄ່າທຳນຽມບໍ່ມາຕາມນັດ';
 
   @override
   String kMygigFeeNoteTerms(String min, String cancel, String noShow) {
-    return 'If they cancel after accepting (after $min min) or don’t come: $cancel, $noShow.';
+    return 'ຖ້າເຂົາເຈົ້າຍົກເລີກຫຼັງຍອມຮັບ (ຫຼັງ $min ນາທີ) ຫຼື ບໍ່ມາ: $cancel, $noShow.';
   }
 
   @override
   String kMygigLineFare(String what, String km) {
-    return 'Fare · $what · $km km';
+    return 'ຄ່າໂດຍສານ · $what · $km ກມ.';
   }
 
   @override
   String kMygigLineBusy(String label) {
-    return 'Busy time · $label';
+    return 'ຊ່ວງເວລາເລັ່ງດ່ວນ · $label';
   }
 
   @override
   String kMygigLineLuggage(String bags) {
-    return 'Luggage · $bags';
+    return 'ກະເປົາ · $bags';
   }
 
   @override
   String kMygigLineApproach(String km) {
-    return 'Coming to the pickup · $km km';
+    return 'ເດີນທາງມາຫາຈຸດຮັບ · $km ກມ.';
   }
 
   @override
   String kMygigLineApproachWaived(String km) {
-    return 'Coming to the pickup · $km km (waived)';
+    return 'ເດີນທາງມາຫາຈຸດຮັບ · $km ກມ. (ຍົກເວັ້ນ)';
   }
 
   @override
-  String get kMygigPlaceFee => 'Place fee';
+  String get kMygigPlaceFee => 'ຄ່າທຳນຽມສະຖານທີ່';
 
   @override
   String kMygigLinePickupFee(String name) {
-    return '$name · pickup';
+    return '$name · ຈຸດຮັບ';
   }
 
   @override
   String kMygigLineDropFee(String name) {
-    return '$name · drop-off';
+    return '$name · ຈຸດສົ່ງ';
   }
 
   @override
-  String get kMygigServiceTax => 'Service tax';
+  String get kMygigServiceTax => 'ອາກອນບໍລິການ';
 
   @override
-  String get kMygigRoundedUp => 'Rounded up';
+  String get kMygigRoundedUp => 'ປັດຂຶ້ນ';
 
   @override
-  String get kMygigTaxIncluded => 'Price includes service tax';
+  String get kMygigTaxIncluded => 'ລາຄາລວມອາກອນບໍລິການແລ້ວ';
 
   @override
   String kMygigBagsSmall(String count) {
-    return '$count small';
+    return 'ນ້ອຍ $count';
   }
 
   @override
   String kMygigBagsMedium(String count) {
-    return '$count medium';
+    return 'ກາງ $count';
   }
 
   @override
   String kMygigBagsLarge(String count) {
-    return '$count large';
+    return 'ໃຫຍ່ $count';
   }
 
   @override
   String kMygigBagsOne(String list) {
-    return '$list bag';
+    return 'ກະເປົາ $list ໜ່ວຍ';
   }
 
   @override
   String kMygigBagsMany(String list) {
-    return '$list bags';
+    return 'ກະເປົາ $list ໜ່ວຍ';
   }
 
   @override
-  String get kMygigNoLuggage => 'No luggage';
+  String get kMygigNoLuggage => 'ບໍ່ມີກະເປົາ';
 
   @override
-  String get kMygigSizeSmall => 'Small';
+  String get kMygigSizeSmall => 'ນ້ອຍ';
 
   @override
-  String get kMygigSizeSmallHint => 'Backpack, handbag';
+  String get kMygigSizeSmallHint => 'ເປ້, ກະເປົາຖື';
 
   @override
-  String get kMygigSizeMedium => 'Medium';
+  String get kMygigSizeMedium => 'ກາງ';
 
   @override
-  String get kMygigSizeMediumHint => 'Cabin bag up to 56 cm';
+  String get kMygigSizeMediumHint => 'ກະເປົາຂຶ້ນເຄື່ອງບໍ່ເກີນ 56 ຊມ.';
 
   @override
-  String get kMygigSizeLarge => 'Large';
+  String get kMygigSizeLarge => 'ໃຫຍ່';
 
   @override
-  String get kMygigSizeLargeHint => 'Check-in suitcase, box';
+  String get kMygigSizeLargeHint => 'ກະເປົາເດີນທາງໂຫຼດໃຕ້ເຄື່ອງ, ກ່ອງ';
 
   @override
-  String get kMygigFollowingApp => 'Following in their app';
+  String get kMygigFollowingApp => 'ຕິດຕາມໃນແອັບຂອງເຂົາເຈົ້າ';
 
   @override
-  String get kMygigNotShared => 'Not shared';
+  String get kMygigNotShared => 'ບໍ່ໄດ້ແບ່ງປັນ';
 
   @override
-  String get kMygigTripLinkSent => 'Trip link sent';
+  String get kMygigTripLinkSent => 'ສົ່ງລິ້ງການເດີນທາງແລ້ວ';
 
   @override
-  String get kMygigFollowingLink => 'Following on the trip link';
+  String get kMygigFollowingLink => 'ຕິດຕາມຜ່ານລິ້ງການເດີນທາງ';
 
   @override
   String get kMygigRefNobody =>
-      'get.ride has switched myGiG off for now. You can still take ride requests as usual.';
+      'get.ride ປິດ myGiG ໄວ້ຊົ່ວຄາວ. ທ່ານຍັງຮັບຄຳຂໍການເດີນທາງໄດ້ຕາມປົກກະຕິ.';
 
   @override
   String get kMygigRefNotSelected =>
-      'myGiG is open to selected drivers only. Contact get.ride support to ask for it.';
+      'myGiG ເປີດໃຫ້ສະເພາະຄົນຂັບທີ່ໄດ້ຮັບເລືອກເທົ່ານັ້ນ. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຂອງ get.ride ເພື່ອຂໍໃຊ້.';
 
   @override
   String get kMygigRefBlocked =>
-      'get.ride has turned off myGiG for your account. Contact support to find out why.';
+      'get.ride ປິດ myGiG ສຳລັບບັນຊີຂອງທ່ານແລ້ວ. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອສອບຖາມເຫດຜົນ.';
 
   @override
-  String get kMygigRefLimit => 'You reached today’s myGiG limit.';
+  String get kMygigRefLimit => 'ທ່ານຮອດຂີດຈຳກັດ myGiG ຂອງມື້ນີ້ແລ້ວ.';
 
   @override
-  String get kMygigRefPassNeeded => 'Get a myGiG pass to take myGiG rides.';
+  String get kMygigRefPassNeeded =>
+      'ຮັບບັດຜ່ານ myGiG ເພື່ອຮັບການເດີນທາງ myGiG.';
 
   @override
-  String get kMygigRefOffline => 'Go online to take a myGiG ride.';
+  String get kMygigRefOffline => 'ອອນລາຍເພື່ອຮັບການເດີນທາງ myGiG.';
 
   @override
   String get kMygigRefNoVehicle =>
-      'myGiG needs an active vehicle. Choose the vehicle you are driving first.';
+      'myGiG ຕ້ອງມີພາຫະນະທີ່ໃຊ້ງານຢູ່. ເລືອກພາຫະນະທີ່ທ່ານຂັບຢູ່ກ່ອນ.';
 
   @override
-  String get kMygigRefEnded => 'This request has ended. Send it again.';
+  String get kMygigRefEnded => 'ຄຳຂໍນີ້ສິ້ນສຸດແລ້ວ. ສົ່ງອີກຄັ້ງ.';
 
   @override
-  String get kMygigRefUnavailable => 'myGiG isn’t available right now.';
+  String get kMygigRefUnavailable => 'myGiG ບໍ່ພ້ອມໃຊ້ງານໃນຕອນນີ້.';
 
   @override
-  String get kMygigOffForYou => 'myGiG is off for you';
+  String get kMygigOffForYou => 'myGiG ຖືກປິດສຳລັບທ່ານ';
 
   @override
-  String get kMygigLimitReached => 'Daily myGiG limit reached';
+  String get kMygigLimitReached => 'ຮອດຂີດຈຳກັດ myGiG ປະຈຳວັນແລ້ວ';
 
   @override
-  String get kMygigOnARide => 'You are on a ride';
+  String get kMygigOnARide => 'ທ່ານຢູ່ລະຫວ່າງການເດີນທາງ';
 
   @override
-  String get kMygigFinishRideFirst => 'Finish the ride you are on first.';
+  String get kMygigFinishRideFirst => 'ຈົບການເດີນທາງທີ່ທ່ານເຮັດຢູ່ກ່ອນ.';
 
   @override
-  String get kAppIconsStandard => 'Standard';
+  String get kAppIconsStandard => 'ມາດຕະຖານ';
 
   @override
-  String get kAppIconsChineseNewYear => 'Chinese New Year';
+  String get kAppIconsChineseNewYear => 'ບຸນກຸດຈີນ';
 
   @override
-  String get kAppIconsThaipusam => 'Thaipusam';
+  String get kAppIconsThaipusam => 'ໄທປູຊຳ';
 
   @override
-  String get kAppIconsRamadan => 'Ramadan';
+  String get kAppIconsRamadan => 'ຣອມະດອນ';
 
   @override
-  String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
+  String get kAppIconsHariRaya => 'ຮາຣີຣາຍາ ອີດິລຟິຕຣີ';
 
   @override
   String get kAppIconsHarvest => 'Gawai & Kaamatan';
 
   @override
-  String get kAppIconsMerdeka => 'Merdeka & Malaysia Day';
+  String get kAppIconsMerdeka => 'ວັນເມີເດກາ ແລະ ວັນມາເລເຊຍ';
 
   @override
-  String get kAppIconsMidAutumn => 'Mid-Autumn';
+  String get kAppIconsMidAutumn => 'ບຸນໄຫວ້ພະຈັນ';
 
   @override
-  String get kAppIconsDeepavali => 'Deepavali';
+  String get kAppIconsDeepavali => 'ດີປາວາລີ';
 
   @override
-  String get kAppIconsChristmas => 'Christmas';
+  String get kAppIconsChristmas => 'ຄຣິສມາດ';
 
   @override
-  String get kAppIconsNewYear => 'New Year';
+  String get kAppIconsNewYear => 'ປີໃໝ່';
 
   @override
-  String get kAppIconsMonsoon => 'Monsoon';
+  String get kAppIconsMonsoon => 'ລະດູມໍລະສຸມ';
 
   @override
-  String get kAppIconsPayday => 'Payday';
+  String get kAppIconsPayday => 'ວັນເງິນເດືອນອອກ';
 
   @override
-  String get kActiveLocationOnline => 'You are online';
+  String get kActiveLocationOnline => 'ທ່ານອອນລາຍຢູ່';
 
   @override
   String get kActiveLocationOnlineText =>
-      'Sharing your location so riders nearby can find you.';
+      'ກຳລັງແບ່ງປັນຕຳແໜ່ງຂອງທ່ານເພື່ອໃຫ້ຜູ້ໂດຍສານທີ່ຢູ່ໃກ້ຊອກຫາທ່ານພົບ.';
 
   @override
-  String get kActiveLocationTrip => 'Trip in progress';
+  String get kActiveLocationTrip => 'ກຳລັງເດີນທາງ';
 
   @override
   String get kActiveLocationTripText =>
-      'Sharing your location with your passenger.';
+      'ກຳລັງແບ່ງປັນຕຳແໜ່ງຂອງທ່ານກັບຜູ້ໂດຍສານ.';
 
   @override
-  String get kActiveLocationRider => 'Your driver is on the way';
+  String get kActiveLocationRider => 'ຄົນຂັບກຳລັງມາຫາທ່ານ';
 
   @override
-  String get kActiveLocationRiderText =>
-      'Sharing your location with your driver.';
+  String get kActiveLocationRiderText => 'ກຳລັງແບ່ງປັນຕຳແໜ່ງຂອງທ່ານກັບຄົນຂັບ.';
 
   @override
-  String get kActiveLocationMeter => 'Meter Digital is running';
+  String get kActiveLocationMeter => 'Meter Digital ກຳລັງເຮັດວຽກ';
 
   @override
-  String get kActiveLocationMeterText => 'Measuring the trip for the fare.';
+  String get kActiveLocationMeterText => 'ກຳລັງວັດການເດີນທາງເພື່ອຄິດຄ່າໂດຍສານ.';
 
   @override
-  String get kActiveLocationChannel => 'Live location';
+  String get kActiveLocationChannel => 'ຕຳແໜ່ງສົດ';
 
   @override
-  String get kAuthRepositoryLookupFailed =>
-      'Could not verify number. Please try again.';
+  String get kAuthRepositoryLookupFailed => 'ຢືນຢັນເບີບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kAuthRepositoryNoSession =>
-      'Verification failed — no session returned.';
+      'ການຢືນຢັນບໍ່ສຳເລັດ — ບໍ່ໄດ້ຮັບເຊດຊັນ.';
 
   @override
   String get kAuthRepositoryPinUnavailable =>
-      'Couldn\'t reach sign-in. Check your connection, or sign in with an SMS code.';
+      'ເຊື່ອມຕໍ່ລະບົບເຂົ້າລະບົບບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່, ຫຼື ເຂົ້າລະບົບດ້ວຍລະຫັດ SMS.';
 
   @override
   String get kAuthRepositorySignInToChangePin =>
-      'Sign in again to change your PIN.';
+      'ເຂົ້າລະບົບອີກຄັ້ງເພື່ອປ່ຽນ PIN.';
 
   @override
-  String get kAuthRepositoryIncorrectPin => 'Incorrect PIN. Please try again.';
+  String get kAuthRepositoryIncorrectPin => 'PIN ບໍ່ຖືກຕ້ອງ. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kAuthRepositoryCouldNotCheckPin =>
-      'Couldn\'t check your PIN. Please try again.';
+      'ກວດ PIN ຂອງທ່ານບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kAuthRepositoryProofRequired =>
-      'Confirm it\'s you first: enter your current PIN, or use \"Forgot PIN?\".';
+      'ຢືນຢັນຕົວຕົນກ່ອນ: ໃສ່ PIN ປັດຈຸບັນ, ຫຼື ໃຊ້ \"ລືມ PIN?\".';
 
   @override
   String get kAuthRepositoryIncorrectCurrentPin =>
-      'Incorrect current PIN. Please try again.';
+      'PIN ປັດຈຸບັນບໍ່ຖືກຕ້ອງ. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get kAvatarUnreadable => 'That photo couldn\'t be read.';
+  String get kAvatarUnreadable => 'ອ່ານຮູບພາບນັ້ນບໍ່ໄດ້.';
 
   @override
-  String get kAvatarTooBig => 'Choose a photo under 5 MB.';
+  String get kAvatarTooBig => 'ເລືອກຮູບພາບທີ່ນ້ອຍກວ່າ 5 MB.';
 
   @override
-  String get kPhoneRulesNotAvailable => 'Not available';
+  String get kPhoneRulesNotAvailable => 'ບໍ່ພ້ອມໃຊ້ງານ';
 
   @override
-  String get kPhoneRulesNewAccountsClosed => 'New accounts closed';
+  String get kPhoneRulesNewAccountsClosed => 'ປິດຮັບບັນຊີໃໝ່';
 
   @override
-  String get kPhoneRulesTooManySignUps => 'Too many sign-ups right now';
+  String get kPhoneRulesTooManySignUps => 'ມີການສະໝັກຫຼາຍເກີນໄປໃນຕອນນີ້';
 
   @override
-  String get kPhoneRulesCheckNumber => 'Check your number';
+  String get kPhoneRulesCheckNumber => 'ກວດເບີຂອງທ່ານ';
 
   @override
-  String get kPhoneRulesCantSignIn => 'This number can\'t be used to sign in.';
+  String get kPhoneRulesCantSignIn => 'ໃຊ້ເບີນີ້ເຂົ້າລະບົບບໍ່ໄດ້.';
 
   @override
-  String get kPinChangeVerifyTitle => 'Enter your current PIN';
+  String get kPinChangeVerifyTitle => 'ໃສ່ PIN ປັດຈຸບັນ';
 
   @override
-  String get kPinChangeVerifySubtitle =>
-      'Verify your identity to change your PIN';
+  String get kPinChangeVerifySubtitle => 'ຢືນຢັນຕົວຕົນເພື່ອປ່ຽນ PIN';
 
   @override
-  String get kPinChangeCodeTitle => 'Enter the code';
+  String get kPinChangeCodeTitle => 'ໃສ່ລະຫັດ';
 
   @override
   String kPinChangeCodeSubtitle(String phone) {
-    return 'We sent a 6-digit code to $phone';
+    return 'ພວກເຮົາສົ່ງລະຫັດ 6 ຕົວເລກໄປທີ່ $phone';
   }
 
   @override
-  String get kPinChangeYourPhone => 'your phone';
+  String get kPinChangeYourPhone => 'ໂທລະສັບຂອງທ່ານ';
 
   @override
-  String get kPinChangeCreateNewTitle => 'Create your new PIN';
+  String get kPinChangeCreateNewTitle => 'ຕັ້ງ PIN ໃໝ່';
 
   @override
-  String get kPinChangeCreateTitle => 'Create your PIN';
+  String get kPinChangeCreateTitle => 'ຕັ້ງ PIN';
 
   @override
-  String get kPinChangeCreateSubtitle => 'Choose a 6-digit PIN to sign in with';
+  String get kPinChangeCreateSubtitle => 'ເລືອກ PIN 6 ຕົວເລກສຳລັບເຂົ້າລະບົບ';
 
   @override
-  String get kPinChangeConfirmTitle => 'Confirm your new PIN';
+  String get kPinChangeConfirmTitle => 'ຢືນຢັນ PIN ໃໝ່';
 
   @override
-  String get kPinChangeConfirmSubtitle => 'Almost done! Enter it once more';
+  String get kPinChangeConfirmSubtitle => 'ເກືອບແລ້ວ! ໃສ່ອີກຄັ້ງ';
 
   @override
-  String get kPinChangeMustBe6 => 'PIN must be 6 digits.';
+  String get kPinChangeMustBe6 => 'PIN ຕ້ອງມີ 6 ຕົວເລກ.';
 
   @override
-  String get kPinChangeMismatch => 'PINs do not match. Please try again.';
+  String get kPinChangeMismatch => 'PIN ບໍ່ກົງກັນ. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get kPinChangeSameAsCurrent =>
-      'New PIN must be different from current PIN.';
+  String get kPinChangeSameAsCurrent => 'PIN ໃໝ່ຕ້ອງບໍ່ຊ້ຳກັບ PIN ປັດຈຸບັນ.';
 
   @override
-  String get kAuthUtilsEnterName => 'Please enter your name.';
+  String get kAuthUtilsEnterName => 'ກະລຸນາໃສ່ຊື່ຂອງທ່ານ.';
 
   @override
   String kAuthUtilsNameTooLong(String max) {
-    return 'Your name can be at most $max characters.';
+    return 'ຊື່ຂອງທ່ານຍາວໄດ້ສູງສຸດ $max ຕົວອັກສອນ.';
   }
 
   @override
   String get kAuthUtilsStoreReviewOff =>
-      'The store review sign-in is switched off. Sign in with your own number.';
+      'ການເຂົ້າລະບົບສຳລັບການກວດຂອງສະໂຕຖືກປິດຢູ່. ເຂົ້າລະບົບດ້ວຍເບີຂອງທ່ານເອງ.';
 
   @override
   String get kAuthUtilsCantReachSignIn =>
-      'Couldn\'t reach sign-in. Check your connection and try again.';
+      'ເຊື່ອມຕໍ່ລະບົບເຂົ້າລະບົບບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ແລ້ວລອງໃໝ່.';
 
   @override
-  String get kAuthUtilsIncorrectPin => 'Incorrect PIN. Please try again.';
+  String get kAuthUtilsIncorrectPin => 'PIN ບໍ່ຖືກຕ້ອງ. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kAuthUtilsPinLockedUseSms =>
-      'Too many wrong PINs. Your PIN is locked for now, so sign in with an SMS code.';
+      'ໃສ່ PIN ຜິດຫຼາຍເທື່ອເກີນໄປ. PIN ຂອງທ່ານຖືກລັອກຊົ່ວຄາວ, ກະລຸນາເຂົ້າລະບົບດ້ວຍລະຫັດ SMS.';
 
   @override
   String kAuthUtilsWrongPinTriesOne(String count) {
-    return 'Wrong PIN. $count try left.';
+    return 'PIN ຜິດ. ເຫຼືອອີກ $count ເທື່ອ.';
   }
 
   @override
   String kAuthUtilsWrongPinTriesMany(String count) {
-    return 'Wrong PIN. $count tries left.';
+    return 'PIN ຜິດ. ເຫຼືອອີກ $count ເທື່ອ.';
   }
 
   @override
   String kAuthUtilsSignInLockOne(String minutes) {
-    return 'PIN locked for $minutes minute, or sign in with an SMS code.';
+    return 'PIN ຖືກລັອກ $minutes ນາທີ, ຫຼື ເຂົ້າລະບົບດ້ວຍລະຫັດ SMS.';
   }
 
   @override
   String kAuthUtilsSignInLockMany(String minutes) {
-    return 'PIN locked for $minutes minutes, or sign in with an SMS code.';
+    return 'PIN ຖືກລັອກ $minutes ນາທີ, ຫຼື ເຂົ້າລະບົບດ້ວຍລະຫັດ SMS.';
   }
 
   @override
   String kAuthUtilsPinLockOne(String minutes) {
-    return 'Too many incorrect attempts. Try again in $minutes minute.';
+    return 'ລອງຜິດຫຼາຍເທື່ອເກີນໄປ. ລອງໃໝ່ໃນ $minutes ນາທີ.';
   }
 
   @override
   String kAuthUtilsPinLockMany(String minutes) {
-    return 'Too many incorrect attempts. Try again in $minutes minutes.';
+    return 'ລອງຜິດຫຼາຍເທື່ອເກີນໄປ. ລອງໃໝ່ໃນ $minutes ນາທີ.';
   }
 
   @override
   String kAuthUtilsRateLimitOne(String minutes) {
-    return 'Too many tries from this network. Try again in $minutes minute.';
+    return 'ມີການລອງຈາກເຄືອຂ່າຍນີ້ຫຼາຍເກີນໄປ. ລອງໃໝ່ໃນ $minutes ນາທີ.';
   }
 
   @override
   String kAuthUtilsRateLimitMany(String minutes) {
-    return 'Too many tries from this network. Try again in $minutes minutes.';
+    return 'ມີການລອງຈາກເຄືອຂ່າຍນີ້ຫຼາຍເກີນໄປ. ລອງໃໝ່ໃນ $minutes ນາທີ.';
   }
 
   @override
   String get kAuthUtilsDeviceEmulator =>
-      'This device isn\'t supported for creating an account. Please sign up on a physical phone, or contact support if you think this is a mistake.';
+      'ອຸປະກອນນີ້ບໍ່ຮອງຮັບການສ້າງບັນຊີ. ກະລຸນາສະໝັກໃນໂທລະສັບແທ້, ຫຼື ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຖ້າທ່ານຄິດວ່າເປັນຂໍ້ຜິດພາດ.';
 
   @override
   String get kAuthUtilsDeviceLimit =>
-      'This device is already linked to several accounts, so a new account can\'t be created here. Please sign in to your existing account, or contact support if you think this is a mistake.';
+      'ອຸປະກອນນີ້ເຊື່ອມກັບຫຼາຍບັນຊີແລ້ວ, ຈຶ່ງສ້າງບັນຊີໃໝ່ຢູ່ນີ້ບໍ່ໄດ້. ກະລຸນາເຂົ້າລະບົບບັນຊີທີ່ມີຢູ່, ຫຼື ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຖ້າທ່ານຄິດວ່າເປັນຂໍ້ຜິດພາດ.';
 
   @override
-  String get kAuthUtilsInvalidPhone => 'Enter a valid phone number.';
+  String get kAuthUtilsInvalidPhone => 'ໃສ່ເບີໂທລະສັບທີ່ຖືກຕ້ອງ.';
 
   @override
-  String get kAuthUtilsSameNumber => 'That is already your number.';
+  String get kAuthUtilsSameNumber => 'ນີ້ແມ່ນເບີຂອງທ່ານຢູ່ແລ້ວ.';
 
   @override
-  String get kAuthUtilsNumberTaken =>
-      'This number is already linked to another account.';
+  String get kAuthUtilsNumberTaken => 'ເບີນີ້ເຊື່ອມກັບບັນຊີອື່ນຢູ່ແລ້ວ.';
 
   @override
   String get kDocAutoCheckNotRead =>
-      'We couldn\'t read it. Take a sharp photo in good light, with all four corners in view.';
+      'ພວກເຮົາອ່ານບໍ່ໄດ້. ຖ່າຍຮູບໃຫ້ຄົມຊັດໃນບ່ອນແສງດີ, ໃຫ້ເຫັນຄົບທັງສີ່ມຸມ.';
 
   @override
   String get kDocAutoCheckNotAPhoto =>
-      'We couldn\'t read this file. Upload a photo of the document.';
+      'ພວກເຮົາອ່ານໄຟລ໌ນີ້ບໍ່ໄດ້. ອັບໂຫຼດຮູບຖ່າຍຂອງເອກະສານ.';
 
   @override
-  String get kDocAutoCheckTooBig =>
-      'The file is too large. Upload a smaller photo.';
+  String get kDocAutoCheckTooBig => 'ໄຟລ໌ໃຫຍ່ເກີນໄປ. ອັບໂຫຼດຮູບທີ່ນ້ອຍກວ່ານີ້.';
 
   @override
-  String get kDocAutoCheckNoFile =>
-      'We couldn\'t open the file. Upload it again.';
+  String get kDocAutoCheckNoFile => 'ພວກເຮົາເປີດໄຟລ໌ບໍ່ໄດ້. ອັບໂຫຼດອີກຄັ້ງ.';
 
   @override
-  String get kDocAutoCheckNotADocument => 'This doesn\'t look like a document.';
+  String get kDocAutoCheckNotADocument => 'ນີ້ເບິ່ງບໍ່ຄືເອກະສານ.';
 
   @override
   String get kDocAutoCheckWrongDocument =>
-      'This looks like a different document, not the one asked for.';
+      'ນີ້ເບິ່ງຄືເອກະສານອື່ນ, ບໍ່ແມ່ນເອກະສານທີ່ຂໍ.';
 
   @override
   String get kDocAutoCheckExpired =>
-      'This document has expired. Upload the renewed one.';
+      'ເອກະສານນີ້ໝົດອາຍຸແລ້ວ. ອັບໂຫຼດສະບັບທີ່ຕໍ່ອາຍຸແລ້ວ.';
 
   @override
-  String get kDocAutoCheckNoExpiryRead => 'We couldn\'t read the expiry date.';
+  String get kDocAutoCheckNoExpiryRead => 'ພວກເຮົາອ່ານວັນໝົດອາຍຸບໍ່ໄດ້.';
 
   @override
-  String get kDocAutoCheckExpiryDiffers =>
-      'We couldn\'t read the expiry date clearly.';
+  String get kDocAutoCheckExpiryDiffers => 'ພວກເຮົາອ່ານວັນໝົດອາຍຸໄດ້ບໍ່ຊັດເຈນ.';
 
   @override
-  String get kDocAutoCheckNoPlateRead => 'We couldn\'t read the plate number.';
+  String get kDocAutoCheckNoPlateRead => 'ພວກເຮົາອ່ານເລກປ້າຍທະບຽນບໍ່ໄດ້.';
 
   @override
   String get kDocAutoCheckPlateDiffers =>
-      'The plate number on it isn\'t this vehicle\'s.';
+      'ເລກປ້າຍທະບຽນໃນເອກະສານບໍ່ແມ່ນຂອງພາຫະນະນີ້.';
 
   @override
   String get kDocAutoCheckNoOwnerRead =>
-      'We couldn\'t read the owner\'s name or ID number.';
+      'ພວກເຮົາອ່ານຊື່ ຫຼື ເລກບັດປະຈຳຕົວຂອງເຈົ້າຂອງບໍ່ໄດ້.';
 
   @override
-  String get kDocAutoCheckIdDiffers => 'The ID number on it isn\'t yours.';
+  String get kDocAutoCheckIdDiffers => 'ເລກບັດປະຈຳຕົວໃນເອກະສານບໍ່ແມ່ນຂອງທ່ານ.';
 
   @override
-  String get kDocAutoCheckNoIdRead => 'We couldn\'t read the ID number on it.';
+  String get kDocAutoCheckNoIdRead =>
+      'ພວກເຮົາອ່ານເລກບັດປະຈຳຕົວໃນເອກະສານບໍ່ໄດ້.';
 
   @override
-  String get kDocAutoCheckNameDiffers => 'The name on it isn\'t yours.';
+  String get kDocAutoCheckNameDiffers => 'ຊື່ໃນເອກະສານບໍ່ແມ່ນຊື່ຂອງທ່ານ.';
 
   @override
-  String get kDocAutoCheckNoNameRead => 'We couldn\'t read the name on it.';
+  String get kDocAutoCheckNoNameRead => 'ພວກເຮົາອ່ານຊື່ໃນເອກະສານບໍ່ໄດ້.';
 
   @override
-  String get kDocAutoCheckFaceSelfie =>
-      'The photo on it doesn\'t match your selfie.';
+  String get kDocAutoCheckFaceSelfie => 'ຮູບໃນເອກະສານບໍ່ກົງກັບເຊວຟີຂອງທ່ານ.';
 
   @override
   String get kDocAutoCheckFaceId =>
-      'The photo on it doesn\'t match your ID photo.';
+      'ຮູບໃນເອກະສານບໍ່ກົງກັບຮູບໃນບັດປະຈຳຕົວຂອງທ່ານ.';
 
   @override
   String get kDocAutoCheckNoPlatePhoto =>
-      'None of your vehicle photos shows the plate clearly.';
+      'ບໍ່ມີຮູບພາຫະນະຮູບໃດທີ່ເຫັນປ້າຍທະບຽນຊັດເຈນ.';
 
   @override
   String get kDocAutoCheckPlateNotYours =>
-      'The vehicle number on it isn\'t one of your vehicles. Add the taxi first, or ask its owner to give you access.';
+      'ເລກພາຫະນະໃນເອກະສານບໍ່ແມ່ນພາຫະນະຂອງທ່ານ. ເພີ່ມແທັກຊີກ່ອນ, ຫຼື ຂໍໃຫ້ເຈົ້າຂອງໃຫ້ສິດທ່ານ.';
 
   @override
   String get kDocAutoCheckOwnerDiffers =>
-      'The owner on it doesn\'t match the vehicle\'s grant.';
+      'ເຈົ້າຂອງໃນເອກະສານບໍ່ກົງກັບໃບທະບຽນລົດ.';
 
   @override
-  String get kDocAutoCheckFieldDocumentNumber => 'Document number';
+  String get kDocAutoCheckFieldDocumentNumber => 'ເລກທີເອກະສານ';
 
   @override
-  String get kDocAutoCheckFieldStartDate => 'Start date';
+  String get kDocAutoCheckFieldStartDate => 'ວັນທີເລີ່ມ';
 
   @override
-  String get kDocAutoCheckFieldExpiryDate => 'Expiry date';
+  String get kDocAutoCheckFieldExpiryDate => 'ວັນໝົດອາຍຸ';
 
   @override
-  String get kDocAutoCheckFieldInsurer => 'Insurer';
+  String get kDocAutoCheckFieldInsurer => 'ບໍລິສັດປະກັນໄພ';
 
   @override
-  String get kDocAutoCheckFieldVehiclePlate => 'Vehicle plate';
+  String get kDocAutoCheckFieldVehiclePlate => 'ປ້າຍທະບຽນລົດ';
 
   @override
-  String get kDocAutoCheckFieldName => 'Name';
+  String get kDocAutoCheckFieldName => 'ຊື່';
 
   @override
-  String get kDocAutoCheckFieldIdNumber => 'ID number';
+  String get kDocAutoCheckFieldIdNumber => 'ເລກບັດປະຈຳຕົວ';
 
   @override
-  String get kDriverServicesCar => 'Car';
+  String get kDriverServicesCar => 'ລົດໃຫຍ່';
 
   @override
   String kDriverServicesPausedAge(String service, String years) {
-    return '$service paused: vehicle over the $years-year limit';
+    return '$service ຖືກໂຈະ: ພາຫະນະເກີນອາຍຸ $years ປີ';
   }
 
   @override
   String kDriverServicesWaitingFor(String service, String document) {
-    return '$service waiting for $document';
+    return '$service ກຳລັງລໍຖ້າ $document';
   }
 
   @override
-  String get kDriverServicesADocument => 'a document';
+  String get kDriverServicesADocument => 'ເອກະສານ';
 
   @override
   String kDriverServicesWaitingPermit(String service) {
-    return '$service waiting for the vehicle permit';
+    return '$service ກຳລັງລໍຖ້າໃບອະນຸຍາດພາຫະນະ';
   }
 
   @override
-  String get kDriverServicesTabTransport => 'Transport';
+  String get kDriverServicesTabTransport => 'ການເດີນທາງ';
 
   @override
-  String get kDriverServicesTabDeliveries => 'Deliveries';
+  String get kDriverServicesTabDeliveries => 'ການສົ່ງເຄື່ອງ';
 
   @override
-  String get kDriverServicesNotInType => 'Not in your Partner Service type';
+  String get kDriverServicesNotInType =>
+      'ບໍ່ຢູ່ໃນປະເພດ Partner Service ຂອງທ່ານ';
 
   @override
   String get kDriverServicesCarNotApproved =>
-      'Your car\'s service isn\'t approved yet';
+      'ບໍລິການຂອງລົດທ່ານຍັງບໍ່ໄດ້ຮັບອະນຸມັດ';
 
   @override
   String kDriverServicesCarSeats(String seats) {
-    return 'This car has $seats seats';
+    return 'ລົດຄັນນີ້ມີ $seats ບ່ອນນັ່ງ';
   }
 
   @override
   String kDriverServicesNeedsCar(String service) {
-    return 'Needs a $service car';
+    return 'ຕ້ອງໃຊ້ລົດປະເພດ $service';
   }
 
   @override
-  String get kDriverServicesPermitMissing => 'Permit missing';
+  String get kDriverServicesPermitMissing => 'ບໍ່ມີໃບອະນຸຍາດ';
 
   @override
-  String get kDriverServicesNotInArea => 'Not offered in your area';
+  String get kDriverServicesNotInArea => 'ບໍ່ມີໃຫ້ບໍລິການໃນພື້ນທີ່ຂອງທ່ານ';
 
   @override
-  String get kDriverServicesMainServices => 'Main services';
+  String get kDriverServicesMainServices => 'ບໍລິການຫຼັກ';
 
   @override
-  String get kDriverServicesStreetHail => 'Street hail';
+  String get kDriverServicesStreetHail => 'ເອີ້ນລົດຕາມທາງ';
 
   @override
-  String get kDriverServicesStreetHailHint =>
-      'Passengers who stop you on the road';
+  String get kDriverServicesStreetHailHint => 'ຜູ້ໂດຍສານທີ່ໂບກລົດທ່ານເທິງຖະໜົນ';
 
   @override
-  String get kDriverServicesMeterHail => 'Meter (street hail)';
+  String get kDriverServicesMeterHail => 'ມິເຕີ (ເອີ້ນລົດຕາມທາງ)';
 
   @override
   String get kDriverServicesMeterHailHint =>
-      'Start the meter for a walk-up passenger';
+      'ເລີ່ມມິເຕີສຳລັບຜູ້ໂດຍສານທີ່ຍ່າງມາເອີ້ນ';
 
   @override
-  String get kDriverServicesHailDestination => 'Street hail with destination';
+  String get kDriverServicesHailDestination => 'ເອີ້ນລົດຕາມທາງພ້ອມຈຸດໝາຍ';
 
   @override
   String get kDriverServicesHailDestinationHint =>
-      'Set where they are going and quote the fare first';
+      'ລະບຸຈຸດໝາຍ ແລະ ແຈ້ງຄ່າໂດຍສານກ່ອນ';
 
   @override
-  String get kDriverServicesAddOns => 'Add-ons';
+  String get kDriverServicesAddOns => 'ບໍລິການເສີມ';
 
   @override
-  String get kDriverServicesAddOnsHint => 'Requests that ask for these';
+  String get kDriverServicesAddOnsHint => 'ຄຳຂໍທີ່ຕ້ອງການບໍລິການເຫຼົ່ານີ້';
 
   @override
   String kDriverServicesToggleOn(String service) {
-    return '$service on. You\'ll get these requests.';
+    return 'ເປີດ $service ແລ້ວ. ທ່ານຈະໄດ້ຮັບຄຳຂໍເຫຼົ່ານີ້.';
   }
 
   @override
   String kDriverServicesToggleOff(String service) {
-    return '$service off. You won\'t get these requests.';
+    return 'ປິດ $service ແລ້ວ. ທ່ານຈະບໍ່ໄດ້ຮັບຄຳຂໍເຫຼົ່ານີ້.';
   }
 
   @override
-  String get kDriverServicesKeptOn => 'Kept on by get.ride';
+  String get kDriverServicesKeptOn => 'get.ride ເປີດໄວ້';
 
   @override
-  String get kDriverServicesKeptOff => 'Kept off by get.ride';
+  String get kDriverServicesKeptOff => 'get.ride ປິດໄວ້';
 
   @override
   String get kDriverServicesLocked =>
-      'Set by get.ride. Contact support to change it.';
+      'ຕັ້ງຄ່າໂດຍ get.ride. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອປ່ຽນ.';
 
   @override
   String get kDriverServicesFooter =>
-      'You only get requests for services that are on. Services greyed out don\'t fit this car, your Partner Service type or your permits. Changes apply straight away.';
+      'ທ່ານຈະໄດ້ຮັບຄຳຂໍສະເພາະບໍລິການທີ່ເປີດຢູ່. ບໍລິການທີ່ເປັນສີເທົາບໍ່ເໝາະກັບລົດຄັນນີ້, ປະເພດ Partner Service ຫຼື ໃບອະນຸຍາດຂອງທ່ານ. ການປ່ຽນແປງມີຜົນທັນທີ.';
 
   @override
   String get kDriverServicesWhatStartMeter =>
-      'start the meter for a walk-up passenger';
+      'ເລີ່ມມິເຕີສຳລັບຜູ້ໂດຍສານທີ່ຍ່າງມາເອີ້ນ';
 
   @override
   String get kDriverServicesWhatSetDestination =>
-      'set a destination for a street hail';
+      'ຕັ້ງຈຸດໝາຍສຳລັບການເອີ້ນລົດຕາມທາງ';
 
   @override
   String kDriverServicesIsOff(String service) {
-    return '$service is off';
+    return '$service ປິດຢູ່';
   }
 
   @override
   String kDriverServicesKeptOffBody(String service, String action) {
-    return 'get.ride keeps $service off for you, so you can\'t $action. Contact support to change it.';
+    return 'get.ride ປິດ $service ໄວ້ສຳລັບທ່ານ, ທ່ານຈຶ່ງ$actionບໍ່ໄດ້. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອປ່ຽນ.';
   }
 
   @override
   String kDriverServicesTurnedOffBody(String service, String action) {
-    return 'You turned $service off in Services, so you can\'t $action. Turn it on in Services first.';
+    return 'ທ່ານປິດ $service ໄວ້ໃນໜ້າບໍລິການ, ຈຶ່ງ$actionບໍ່ໄດ້. ເປີດໃນໜ້າບໍລິການກ່ອນ.';
   }
 
   @override
   String kFuelRangeTankCapacity(String min, String max) {
-    return 'Tank capacity must be between $min and $max litres.';
+    return 'ຄວາມຈຸຖັງຕ້ອງຢູ່ລະຫວ່າງ $min ຫາ $max ລິດ.';
   }
 
   @override
   String kFuelRangeConsumption(String min, String max) {
-    return 'Average consumption must be between $min and $max L/100 km.';
+    return 'ອັດຕາສິ້ນເປືອງສະເລ່ຍຕ້ອງຢູ່ລະຫວ່າງ $min ຫາ $max ລິດ/100 ກມ.';
   }
 
   @override
-  String get kFuelRangeSourceMeasured =>
-      'measured from this vehicle\'s own fuel use';
+  String get kFuelRangeSourceMeasured => 'ວັດຈາກການໃຊ້ນ້ຳມັນແທ້ຂອງພາຫະນະນີ້';
 
   @override
-  String get kFuelRangeSourceFuelRate => 'from the engine\'s live fuel rate';
+  String get kFuelRangeSourceFuelRate => 'ຈາກອັດຕາການໃຊ້ນ້ຳມັນສົດຂອງເຄື່ອງຈັກ';
 
   @override
-  String get kFuelRangeSourceMaf => 'estimated from live air flow';
+  String get kFuelRangeSourceMaf => 'ປະມານຈາກການໄຫຼຂອງອາກາດແບບສົດ';
 
   @override
   String get kFuelRangeSourceConfigured =>
-      'your entered average — no live measurement yet';
+      'ຄ່າສະເລ່ຍທີ່ທ່ານໃສ່ໄວ້ — ຍັງບໍ່ມີການວັດສົດ';
 
   @override
   String kGodViewLiveSharedWithSupport(String left) {
-    return 'Shared live with support · $left left';
+    return 'ແບ່ງປັນຕຳແໜ່ງສົດກັບຝ່າຍຊ່ວຍເຫຼືອ · ເຫຼືອ $left';
   }
 
   @override
   String kHomeSectionsComingSoon(String service) {
-    return '$service isn\'t available yet. Please check back later.';
+    return '$service ຍັງບໍ່ພ້ອມໃຊ້ງານ. ກະລຸນາກັບມາກວດເບິ່ງພາຍຫຼັງ.';
   }
 
   @override
-  String get kServiceBoxesSoon => 'SOON';
+  String get kServiceBoxesSoon => 'ໄວໆນີ້';
 
   @override
-  String get kServiceBoxesNew => 'NEW';
+  String get kServiceBoxesNew => 'ໃໝ່';
 
   @override
-  String get kMygigHireKindTrip => 'myGiG ride';
+  String get kMygigHireKindTrip => 'ການເດີນທາງ myGiG';
 
   @override
-  String get kMygigHireKindHourly => 'Hourly hire';
+  String get kMygigHireKindHourly => 'ເໝົາລາຍຊົ່ວໂມງ';
 
   @override
-  String get kMygigHireKindDaily => 'Daily hire';
+  String get kMygigHireKindDaily => 'ເໝົາລາຍວັນ';
 
   @override
-  String get kMygigHireKindWeekly => 'Weekly hire';
+  String get kMygigHireKindWeekly => 'ເໝົາລາຍອາທິດ';
 
   @override
-  String get kMygigHireKindMonthly => 'Monthly hire';
+  String get kMygigHireKindMonthly => 'ເໝົາລາຍເດືອນ';
 
   @override
-  String get kMygigHireChipTrip => 'Trip';
+  String get kMygigHireChipTrip => 'ຖ້ຽວ';
 
   @override
-  String get kMygigHireChipHourly => 'Hourly';
+  String get kMygigHireChipHourly => 'ລາຍຊົ່ວໂມງ';
 
   @override
-  String get kMygigHireChipDaily => 'Daily';
+  String get kMygigHireChipDaily => 'ລາຍວັນ';
 
   @override
-  String get kMygigHireChipWeekly => 'Weekly';
+  String get kMygigHireChipWeekly => 'ລາຍອາທິດ';
 
   @override
-  String get kMygigHireChipMonthly => 'Monthly';
+  String get kMygigHireChipMonthly => 'ລາຍເດືອນ';
 
   @override
   String kMygigHireRatesText(
@@ -24401,107 +24383,107 @@ class AppLocalizationsLo extends AppLocalizations {
     String week,
     String month,
   ) {
-    return '$hour an hour, $day a day, $week a week, $month a month';
+    return 'ຊົ່ວໂມງລະ $hour, ມື້ລະ $day, ອາທິດລະ $week, ເດືອນລະ $month';
   }
 
   @override
   String kMygigHireLeadMin(String minutes) {
-    return '$minutes min';
+    return '$minutes ນາທີ';
   }
 
   @override
-  String get kMygigHireLeadOneHour => '1 hour';
+  String get kMygigHireLeadOneHour => '1 ຊົ່ວໂມງ';
 
   @override
   String kMygigHireLeadHours(String hours) {
-    return '$hours hours';
+    return '$hours ຊົ່ວໂມງ';
   }
 
   @override
-  String get kMygigHireLeadOneDay => '1 day';
+  String get kMygigHireLeadOneDay => '1 ມື້';
 
   @override
   String kMygigHireLeadDays(String days) {
-    return '$days days';
+    return '$days ມື້';
   }
 
   @override
-  String get kMygigHireDayMon => 'Mon';
+  String get kMygigHireDayMon => 'ຈ.';
 
   @override
-  String get kMygigHireDayTue => 'Tue';
+  String get kMygigHireDayTue => 'ອ.';
 
   @override
-  String get kMygigHireDayWed => 'Wed';
+  String get kMygigHireDayWed => 'ພ.';
 
   @override
-  String get kMygigHireDayThu => 'Thu';
+  String get kMygigHireDayThu => 'ພຫ.';
 
   @override
-  String get kMygigHireDayFri => 'Fri';
+  String get kMygigHireDayFri => 'ສຸ.';
 
   @override
-  String get kMygigHireDaySat => 'Sat';
+  String get kMygigHireDaySat => 'ສ.';
 
   @override
-  String get kMygigHireDaySun => 'Sun';
+  String get kMygigHireDaySun => 'ອາ.';
 
   @override
-  String get kMygigHireMonthJan => 'Jan';
+  String get kMygigHireMonthJan => 'ມ.ກ.';
 
   @override
-  String get kMygigHireMonthFeb => 'Feb';
+  String get kMygigHireMonthFeb => 'ກ.ພ.';
 
   @override
-  String get kMygigHireMonthMar => 'Mar';
+  String get kMygigHireMonthMar => 'ມ.ນ.';
 
   @override
-  String get kMygigHireMonthApr => 'Apr';
+  String get kMygigHireMonthApr => 'ມ.ສ.';
 
   @override
-  String get kMygigHireMonthMay => 'May';
+  String get kMygigHireMonthMay => 'ພ.ພ.';
 
   @override
-  String get kMygigHireMonthJun => 'Jun';
+  String get kMygigHireMonthJun => 'ມິ.ຖ.';
 
   @override
-  String get kMygigHireMonthJul => 'Jul';
+  String get kMygigHireMonthJul => 'ກ.ລ.';
 
   @override
-  String get kMygigHireMonthAug => 'Aug';
+  String get kMygigHireMonthAug => 'ສ.ຫ.';
 
   @override
-  String get kMygigHireMonthSep => 'Sep';
+  String get kMygigHireMonthSep => 'ກ.ຍ.';
 
   @override
-  String get kMygigHireMonthOct => 'Oct';
+  String get kMygigHireMonthOct => 'ຕ.ລ.';
 
   @override
-  String get kMygigHireMonthNov => 'Nov';
+  String get kMygigHireMonthNov => 'ພ.ຈ.';
 
   @override
-  String get kMygigHireMonthDec => 'Dec';
+  String get kMygigHireMonthDec => 'ທ.ວ.';
 
   @override
   String kMygigHireDayRange(String from, String to) {
-    return '$from to $to';
+    return '$from ຫາ $to';
   }
 
   @override
   String kMygigHireClockAm(String time) {
-    return '$time am';
+    return '$time ກ່ອນທ່ຽງ';
   }
 
   @override
   String kMygigHireClockPm(String time) {
-    return '$time pm';
+    return '$time ຫຼັງທ່ຽງ';
   }
 
   @override
-  String get kMygigHireToday => 'Today';
+  String get kMygigHireToday => 'ມື້ນີ້';
 
   @override
-  String get kMygigHireTomorrow => 'Tomorrow';
+  String get kMygigHireTomorrow => 'ມື້ອື່ນ';
 
   @override
   String kMygigHireDayDate(String weekday, String day, String month) {
@@ -24515,32 +24497,32 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String kMygigHireWhatHourly(String hours) {
-    return 'Hourly hire · $hours hours';
+    return 'ເໝົາລາຍຊົ່ວໂມງ · $hours ຊົ່ວໂມງ';
   }
 
   @override
   String kMygigHireWhatHourlyDirected(String hours) {
-    return 'Hourly hire · $hours hours, as directed';
+    return 'ເໝົາລາຍຊົ່ວໂມງ · $hours ຊົ່ວໂມງ, ຕາມທີ່ຜູ້ໂດຍສານກຳນົດ';
   }
 
   @override
   String kMygigHireWhatDailyOne(String days, String hours) {
-    return 'Daily hire · $days day, $hours h a day';
+    return 'ເໝົາລາຍວັນ · $days ມື້, ມື້ລະ $hours ຊມ.';
   }
 
   @override
   String kMygigHireWhatDailyMany(String days, String hours) {
-    return 'Daily hire · $days days, $hours h a day';
+    return 'ເໝົາລາຍວັນ · $days ມື້, ມື້ລະ $hours ຊມ.';
   }
 
   @override
   String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
-    return 'Weekly hire · $weeks week, $weekdays, $hours h a day';
+    return 'ເໝົາລາຍອາທິດ · $weeks ອາທິດ, $weekdays, ມື້ລະ $hours ຊມ.';
   }
 
   @override
   String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
-    return 'Weekly hire · $weeks weeks, $weekdays, $hours h a day';
+    return 'ເໝົາລາຍອາທິດ · $weeks ອາທິດ, $weekdays, ມື້ລະ $hours ຊມ.';
   }
 
   @override
@@ -24549,7 +24531,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return 'Monthly hire · $months month, $weekdays, $hours h a day';
+    return 'ເໝົາລາຍເດືອນ · $months ເດືອນ, $weekdays, ມື້ລະ $hours ຊມ.';
   }
 
   @override
@@ -24558,104 +24540,104 @@ class AppLocalizationsLo extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return 'Monthly hire · $months months, $weekdays, $hours h a day';
+    return 'ເໝົາລາຍເດືອນ · $months ເດືອນ, $weekdays, ມື້ລະ $hours ຊມ.';
   }
 
   @override
-  String get kMygigHireLaterOff => 'Bookings for later aren’t offered here.';
+  String get kMygigHireLaterOff => 'ຢູ່ນີ້ບໍ່ມີການຈອງລ່ວງໜ້າ.';
 
   @override
-  String get kMygigHireChooseStart => 'Choose the start date and time.';
+  String get kMygigHireChooseStart => 'ເລືອກວັນ ແລະ ເວລາເລີ່ມ.';
 
   @override
   String get kMygigHireTimePassed =>
-      'That time has passed. Choose a later time.';
+      'ເວລານັ້ນຜ່ານໄປແລ້ວ. ເລືອກເວລາທີ່ຊ້າກວ່ານີ້.';
 
   @override
-  String get kMygigHireALaterRide => 'A later ride';
+  String get kMygigHireALaterRide => 'ການເດີນທາງລ່ວງໜ້າ';
 
   @override
   String kMygigHireMustStartLead(String booking, String lead) {
-    return '$booking must start at least $lead from now.';
+    return '$bookingຕ້ອງເລີ່ມຫ່າງຈາກຕອນນີ້ຢ່າງໜ້ອຍ $lead.';
   }
 
   @override
   String kMygigHireAheadDays(String days) {
-    return 'Bookings go up to $days days ahead.';
+    return 'ຈອງລ່ວງໜ້າໄດ້ສູງສຸດ $days ມື້.';
   }
 
   @override
-  String get kMygigHireLaterRides => 'Later rides';
+  String get kMygigHireLaterRides => 'ການເດີນທາງລ່ວງໜ້າ';
 
   @override
   String kMygigHireLeadNote(String booking, String lead) {
-    return '$booking must be booked at least $lead ahead (set by get.ride). Saved in your Scheduled myGiG. You both get a reminder before.';
+    return '$bookingຕ້ອງຈອງລ່ວງໜ້າຢ່າງໜ້ອຍ $lead (ກຳນົດໂດຍ get.ride). ບັນທຶກໄວ້ໃນ myGiG ທີ່ຈອງລ່ວງໜ້າຂອງທ່ານ. ທັງສອງຝ່າຍຈະໄດ້ຮັບການແຈ້ງເຕືອນກ່ອນ.';
   }
 
   @override
   String kMygigHireNeedsRegistered(String hire) {
-    return '$hire needs a registered passenger paying in the app (set by get.ride).';
+    return '$hire ຕ້ອງເປັນຜູ້ໂດຍສານທີ່ລົງທະບຽນ ແລະ ຈ່າຍໃນແອັບ (ກຳນົດໂດຍ get.ride).';
   }
 
   @override
-  String get kMygigHireCashOrLink => 'cash or by link';
+  String get kMygigHireCashOrLink => 'ເງິນສົດ ຫຼື ຜ່ານລິ້ງ';
 
   @override
   String kMygigHireCancelDeposit(String hours) {
-    return 'Free to cancel until $hours h before the start; after that the deposit is kept.';
+    return 'ຍົກເລີກຟຣີໄດ້ຈົນຮອດ $hours ຊມ. ກ່ອນເລີ່ມ; ຫຼັງຈາກນັ້ນຈະບໍ່ຄືນເງິນມັດຈຳ.';
   }
 
   @override
   String kMygigHireCancelPayment(String hours) {
-    return 'Free to cancel until $hours h before the start; after that the payment is kept.';
+    return 'ຍົກເລີກຟຣີໄດ້ຈົນຮອດ $hours ຊມ. ກ່ອນເລີ່ມ; ຫຼັງຈາກນັ້ນຈະບໍ່ຄືນເງິນທີ່ຈ່າຍ.';
   }
 
   @override
-  String get kMygigHirePaidAsRideTitle => 'Paid as a myGiG ride';
+  String get kMygigHirePaidAsRideTitle => 'ຈ່າຍແບບການເດີນທາງ myGiG';
 
   @override
   String get kMygigHirePlanNowBody =>
-      'Overtime and extra km are added at the end, with tolls and parking. Nothing can be charged after the fact to a passenger without in-app payment, so they pay before the trip ends.';
+      'ຄ່າລ່ວງເວລາ ແລະ ກິໂລແມັດເພີ່ມເຕີມຈະຖືກເພີ່ມຕອນຈົບ, ພ້ອມຄ່າທາງດ່ວນ ແລະ ຄ່າຈອດລົດ. ຜູ້ໂດຍສານທີ່ບໍ່ໄດ້ຈ່າຍໃນແອັບຈະເກັບເງິນພາຍຫຼັງບໍ່ໄດ້, ຈຶ່ງຕ້ອງຈ່າຍກ່ອນການເດີນທາງຈົບ.';
 
   @override
   String kMygigHirePlanBusinessTitle(String business) {
-    return 'On $business’s monthly invoice';
+    return 'ໃນໃບແຈ້ງໜີ້ລາຍເດືອນຂອງ $business';
   }
 
   @override
-  String get kMygigHireTheBusinessAccount => 'the business account';
+  String get kMygigHireTheBusinessAccount => 'ບັນຊີທຸລະກິດ';
 
   @override
   String kMygigHirePlanBusinessBody(String cancel) {
-    return 'Nothing to pay now. $cancel';
+    return 'ບໍ່ຕ້ອງຈ່າຍຕອນນີ້. $cancel';
   }
 
   @override
-  String get kMygigHirePlanStartTitle => 'Charged when you start';
+  String get kMygigHirePlanStartTitle => 'ເກັບເງິນເມື່ອທ່ານເລີ່ມ';
 
   @override
   String kMygigHirePlanStartBodyRide(String payment, String cancel) {
-    return 'From $payment, when you start the ride. $cancel';
+    return 'ຈາກ $payment, ເມື່ອທ່ານເລີ່ມການເດີນທາງ. $cancel';
   }
 
   @override
   String kMygigHirePlanStartBodyHire(String payment, String cancel) {
-    return 'From $payment, when you start the hire. $cancel';
+    return 'ຈາກ $payment, ເມື່ອທ່ານເລີ່ມການເໝົາ. $cancel';
   }
 
   @override
   String kMygigHirePlanLinkTitle(String amount) {
-    return '$amount by link to confirm';
+    return '$amount ຜ່ານລິ້ງເພື່ອຢືນຢັນ';
   }
 
   @override
   String kMygigHirePlanLinkBody(String cancel) {
-    return 'Nothing can be charged later without in-app payment, so the booking is confirmed once this is paid (card, FPX or DuitNow). $cancel';
+    return 'ບໍ່ສາມາດເກັບເງິນພາຍຫຼັງໄດ້ຖ້າບໍ່ໄດ້ຈ່າຍໃນແອັບ, ການຈອງຈະໄດ້ຮັບການຢືນຢັນເມື່ອຈ່າຍເງິນນີ້ແລ້ວ (ບັດ, FPX ຫຼື DuitNow). $cancel';
   }
 
   @override
   String kMygigHirePlanDepositLinkTitle(String amount) {
-    return 'Deposit $amount by link to confirm';
+    return 'ມັດຈຳ $amount ຜ່ານລິ້ງເພື່ອຢືນຢັນ';
   }
 
   @override
@@ -24664,12 +24646,12 @@ class AppLocalizationsLo extends AppLocalizations {
     String how,
     String cancel,
   ) {
-    return 'Nothing can be charged later, so the booking is confirmed once the deposit is paid (card, FPX or DuitNow). The balance $balance is paid before day 1 starts, $how. $cancel';
+    return 'ບໍ່ສາມາດເກັບເງິນພາຍຫຼັງໄດ້, ການຈອງຈະໄດ້ຮັບການຢືນຢັນເມື່ອຈ່າຍເງິນມັດຈຳແລ້ວ (ບັດ, FPX ຫຼື DuitNow). ຍອດຄົງເຫຼືອ $balance ຈ່າຍກ່ອນເລີ່ມມື້ທີ 1, $how. $cancel';
   }
 
   @override
   String kMygigHirePlanDepositAppTitle(String amount, String percent) {
-    return 'Deposit $amount ($percent%) when they accept';
+    return 'ມັດຈຳ $amount ($percent%) ເມື່ອເຂົາເຈົ້າຍອມຮັບ';
   }
 
   @override
@@ -24678,144 +24660,144 @@ class AppLocalizationsLo extends AppLocalizations {
     String balance,
     String cancel,
   ) {
-    return 'From $payment. The balance $balance is charged before day 1 starts. $cancel';
+    return 'ຈາກ $payment. ຍອດຄົງເຫຼືອ $balance ຈະເກັບກ່ອນເລີ່ມມື້ທີ 1. $cancel';
   }
 
   @override
   String kMygigHirePlanFullLinkTitle(String amount) {
-    return '$amount in full by link to confirm';
+    return '$amount ເຕັມຈຳນວນຜ່ານລິ້ງເພື່ອຢືນຢັນ';
   }
 
   @override
   String kMygigHirePlanFullLinkBody(String cancel) {
-    return 'Nothing can be charged later, so the booking is confirmed once this is paid (card, FPX or DuitNow). $cancel';
+    return 'ບໍ່ສາມາດເກັບເງິນພາຍຫຼັງໄດ້, ການຈອງຈະໄດ້ຮັບການຢືນຢັນເມື່ອຈ່າຍເງິນນີ້ແລ້ວ (ບັດ, FPX ຫຼື DuitNow). $cancel';
   }
 
   @override
   String kMygigHirePlanFullAppTitle(String amount) {
-    return '$amount in full when they accept';
+    return '$amount ເຕັມຈຳນວນເມື່ອເຂົາເຈົ້າຍອມຮັບ';
   }
 
   @override
   String kMygigHirePlanFromBody(String payment, String cancel) {
-    return 'From $payment. $cancel';
+    return 'ຈາກ $payment. $cancel';
   }
 
   @override
-  String get kMygigHireThePickup => 'the pickup';
+  String get kMygigHireThePickup => 'ຈຸດຮັບ';
 
   @override
-  String get kMygigHireTheDropOff => 'the drop-off';
+  String get kMygigHireTheDropOff => 'ຈຸດສົ່ງ';
 
   @override
-  String get kMygigHirePassenger => 'myGiG passenger';
+  String get kMygigHirePassenger => 'ຜູ້ໂດຍສານ myGiG';
 
   @override
   String kMygigHireTo(String place) {
-    return 'To $place';
+    return 'ໄປ $place';
   }
 
   @override
   String kMygigHireWhatPeriodic(String hire, String weekdays, String hours) {
-    return '$hire · $weekdays, $hours h a day';
+    return '$hire · $weekdays, ມື້ລະ $hours ຊມ.';
   }
 
   @override
-  String get kMygigHirePayInvoice => 'Monthly invoice';
+  String get kMygigHirePayInvoice => 'ໃບແຈ້ງໜີ້ລາຍເດືອນ';
 
   @override
   String kMygigHirePayWaitingLink(String amount) {
-    return 'Waiting for $amount by link';
+    return 'ກຳລັງລໍຖ້າ $amount ຜ່ານລິ້ງ';
   }
 
   @override
   String kMygigHirePayPaid(String amount) {
-    return '$amount paid';
+    return 'ຈ່າຍແລ້ວ $amount';
   }
 
   @override
   String kMygigHirePayPaidDue(String paid, String due) {
-    return '$paid paid, $due before day 1';
+    return 'ຈ່າຍແລ້ວ $paid, $due ກ່ອນມື້ທີ 1';
   }
 
   @override
-  String get kMygigHirePayAtStart => 'Charged when the ride starts';
+  String get kMygigHirePayAtStart => 'ເກັບເງິນເມື່ອເລີ່ມການເດີນທາງ';
 
   @override
   String kMygigHirePayBeforeStart(String amount) {
-    return 'Pays $amount before it starts';
+    return 'ຈ່າຍ $amount ກ່ອນເລີ່ມ';
   }
 
   @override
   String kMygigHireFreeCancelUntil(String when) {
-    return 'Free to cancel until $when';
+    return 'ຍົກເລີກຟຣີໄດ້ຈົນຮອດ $when';
   }
 
   @override
   String kMygigHireCancelKeeps(String amount) {
-    return 'Cancelling now keeps $amount for the driver';
+    return 'ຍົກເລີກຕອນນີ້, ຄົນຂັບຈະໄດ້ຮັບ $amount';
   }
 
   @override
   String kMygigHireCancelFee(String amount) {
-    return 'Cancelling now costs a $amount cancellation fee';
+    return 'ຍົກເລີກຕອນນີ້ມີຄ່າທຳນຽມຍົກເລີກ $amount';
   }
 
   @override
-  String get kMygigHireCancelFree => 'Cancelling now is free';
+  String get kMygigHireCancelFree => 'ຍົກເລີກຕອນນີ້ໄດ້ຟຣີ';
 
   @override
-  String get kMygigHireStatusAwaitingPayment => 'Waiting for payment';
+  String get kMygigHireStatusAwaitingPayment => 'ລໍຖ້າການຈ່າຍເງິນ';
 
   @override
-  String get kMygigHireStatusBooked => 'Booked';
+  String get kMygigHireStatusBooked => 'ຈອງແລ້ວ';
 
   @override
-  String get kMygigHireStatusInProgress => 'Going';
+  String get kMygigHireStatusInProgress => 'ກຳລັງດຳເນີນ';
 
   @override
-  String get kMygigHireStatusCompleted => 'Done';
+  String get kMygigHireStatusCompleted => 'ແລ້ວ';
 
   @override
-  String get kMygigHireStatusCancelled => 'Cancelled';
+  String get kMygigHireStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kMygigHireStatusExpired => 'Ended';
+  String get kMygigHireStatusExpired => 'ສິ້ນສຸດແລ້ວ';
 
   @override
   String kMygigHireUsedHours(String hours) {
-    return '$hours h';
+    return '$hours ຊມ.';
   }
 
   @override
   String kMygigHireUsedHoursMin(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours ຊມ. $minutes ນາທີ';
   }
 
   @override
   String kMygigHireBookedPaidLink(String amount) {
-    return 'It is confirmed once they pay $amount by link (sent to their phone).';
+    return 'ການຈອງຈະໄດ້ຮັບການຢືນຢັນເມື່ອເຂົາເຈົ້າຈ່າຍ $amount ຜ່ານລິ້ງ (ສົ່ງໄປໂທລະສັບຂອງເຂົາເຈົ້າ).';
   }
 
   @override
   String kMygigHireBookedPaidDeposit(String amount) {
-    return '$amount paid now as the deposit.';
+    return 'ຈ່າຍ $amount ແລ້ວເປັນເງິນມັດຈຳ.';
   }
 
   @override
   String kMygigHireBookedPaidFull(String amount) {
-    return '$amount paid now.';
+    return 'ຈ່າຍ $amount ແລ້ວ.';
   }
 
   @override
   String get kMygigHireBookedPaidBusiness =>
-      'On the business account’s monthly invoice.';
+      'ໃນໃບແຈ້ງໜີ້ລາຍເດືອນຂອງບັນຊີທຸລະກິດ.';
 
   @override
-  String get kMygigHireBookedPaidStart => 'Charged in the app when you start.';
+  String get kMygigHireBookedPaidStart => 'ເກັບເງິນໃນແອັບເມື່ອທ່ານເລີ່ມ.';
 
   @override
-  String get kMygigHireBookedPaidRide => 'Paid as a myGiG ride.';
+  String get kMygigHireBookedPaidRide => 'ຈ່າຍແບບການເດີນທາງ myGiG.';
 
   @override
   String kMygigHireBookedText(
@@ -24824,7 +24806,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String total,
     String paid,
   ) {
-    return '$name · $booking, $total. $paid It is in your Scheduled myGiG, and you both get a reminder before.';
+    return '$name · $booking, $total. $paid ບັນທຶກໄວ້ໃນ myGiG ທີ່ຈອງລ່ວງໜ້າຂອງທ່ານແລ້ວ, ແລະ ທັງສອງຝ່າຍຈະໄດ້ຮັບການແຈ້ງເຕືອນກ່ອນ.';
   }
 
   @override
@@ -24835,190 +24817,189 @@ class AppLocalizationsLo extends AppLocalizations {
     String total,
     String paid,
   ) {
-    return '$name · $booking from $when, $total. $paid It is in your Scheduled myGiG, and you both get a reminder before.';
+    return '$name · $booking ຕັ້ງແຕ່ $when, $total. $paid ບັນທຶກໄວ້ໃນ myGiG ທີ່ຈອງລ່ວງໜ້າຂອງທ່ານແລ້ວ, ແລະ ທັງສອງຝ່າຍຈະໄດ້ຮັບການແຈ້ງເຕືອນກ່ອນ.';
   }
 
   @override
-  String get kPartnerRegistrationVehicleService => 'Vehicle service';
+  String get kPartnerRegistrationVehicleService => 'ບໍລິການທີ່ໃຊ້ພາຫະນະ';
 
   @override
   String kPartnerRegistrationVehicleAge(String years) {
-    return 'Vehicle up to $years years old';
+    return 'ພາຫະນະອາຍຸບໍ່ເກີນ $years ປີ';
   }
 
   @override
-  String get kPartnerRegistrationNoDocs => 'No service documents set up yet';
+  String get kPartnerRegistrationNoDocs => 'ຍັງບໍ່ໄດ້ຕັ້ງຄ່າເອກະສານບໍລິການ';
 
   @override
   String kPartnerRegistrationNeeds(String documents) {
-    return 'Needs: $documents';
+    return 'ຕ້ອງໃຊ້: $documents';
   }
 
   @override
   String get kPartnerRegistrationLeadPassport =>
-      'You are registering with a passport.';
+      'ທ່ານກຳລັງລົງທະບຽນດ້ວຍໜັງສືຜ່ານແດນ.';
 
   @override
   String get kPartnerRegistrationLeadPr =>
-      'You are registering as a permanent resident.';
+      'ທ່ານກຳລັງລົງທະບຽນໃນຖານະຜູ້ມີຖິ່ນທີ່ຢູ່ຖາວອນ.';
 
   @override
   String get kPartnerRegistrationLeadNotCitizen =>
-      'Your ID shows you are not a citizen.';
+      'ບັດປະຈຳຕົວຂອງທ່ານສະແດງວ່າທ່ານບໍ່ແມ່ນພົນລະເມືອງ.';
 
   @override
-  String get kPartnerRegistrationEnterIdNumber => 'Enter your ID number.';
+  String get kPartnerRegistrationEnterIdNumber => 'ໃສ່ເລກບັດປະຈຳຕົວຂອງທ່ານ.';
 
   @override
   String get kPartnerRegistrationEnterName =>
-      'Enter your full name as it is on your ID.';
+      'ໃສ່ຊື່ເຕັມຂອງທ່ານຕາມທີ່ລະບຸໃນບັດປະຈຳຕົວ.';
 
   @override
-  String get kPartnerRegistrationEnterDob => 'Enter your date of birth.';
+  String get kPartnerRegistrationEnterDob => 'ໃສ່ວັນເກີດຂອງທ່ານ.';
 
   @override
   String get kPartnerRegistrationEnterAddress =>
-      'Enter your address as it is on your ID.';
+      'ໃສ່ທີ່ຢູ່ຂອງທ່ານຕາມທີ່ລະບຸໃນບັດປະຈຳຕົວ.';
 
   @override
   String kPartnerRegistrationDobMismatch(String idType) {
-    return 'For a $idType, the date of birth must match the first six digits of the number.';
+    return 'ສຳລັບ $idType, ວັນເກີດຕ້ອງກົງກັບຫົກຕົວເລກທຳອິດຂອງເລກບັດ.';
   }
 
   @override
-  String get kPartnerRegistrationYouOrCompany => 'you or your company';
+  String get kPartnerRegistrationYouOrCompany => 'ທ່ານ ຫຼື ບໍລິສັດຂອງທ່ານ';
 
   @override
-  String get kPartnerRegistrationYourId => 'your ID';
+  String get kPartnerRegistrationYourId => 'ບັດປະຈຳຕົວຂອງທ່ານ';
 
   @override
   String kPartnerRegistrationOwnerNameIdDiffer(String you) {
-    return 'The owner\'s name and ID number on the grant don\'t match $you';
+    return 'ຊື່ ແລະ ເລກບັດປະຈຳຕົວຂອງເຈົ້າຂອງໃນໃບທະບຽນລົດບໍ່ກົງກັບ$you';
   }
 
   @override
   String kPartnerRegistrationOwnerIdDiffers(String you) {
-    return 'The owner\'s ID number on the grant doesn\'t match $you';
+    return 'ເລກບັດປະຈຳຕົວຂອງເຈົ້າຂອງໃນໃບທະບຽນລົດບໍ່ກົງກັບ$you';
   }
 
   @override
   String kPartnerRegistrationOwnerDiffers(String you) {
-    return 'The owner on the grant doesn\'t match $you';
+    return 'ເຈົ້າຂອງໃນໃບທະບຽນລົດບໍ່ກົງກັບ$you';
   }
 
   @override
   String kPartnerRegistrationOwnerConsent(String problem) {
-    return '$problem. After saving, add the owner\'s consent (authorisation) letter to drive this vehicle.';
+    return '$problem. ຫຼັງບັນທຶກແລ້ວ, ໃຫ້ເພີ່ມໜັງສືຍິນຍອມ (ມອບສິດ) ຈາກເຈົ້າຂອງເພື່ອຂັບພາຫະນະນີ້.';
   }
 
   @override
   String get kPartnerRegistrationNameIdMatch =>
-      'Name and ID number match your ID';
+      'ຊື່ ແລະ ເລກບັດກົງກັບບັດປະຈຳຕົວຂອງທ່ານ';
 
   @override
   String get kPartnerRegistrationNameIdDiffer =>
-      'The name and ID number on the permit don\'t match your ID';
+      'ຊື່ ແລະ ເລກບັດໃນໃບອະນຸຍາດບໍ່ກົງກັບບັດປະຈຳຕົວຂອງທ່ານ';
 
   @override
   String get kPartnerRegistrationNameDiffers =>
-      'The name on the permit doesn\'t match your ID';
+      'ຊື່ໃນໃບອະນຸຍາດບໍ່ກົງກັບບັດປະຈຳຕົວຂອງທ່ານ';
 
   @override
   String get kPartnerRegistrationIdDiffers =>
-      'The ID number on the permit doesn\'t match your ID';
+      'ເລກບັດໃນໃບອະນຸຍາດບໍ່ກົງກັບບັດປະຈຳຕົວຂອງທ່ານ';
 
   @override
   String get kPartnerRegistrationOperatorMatches =>
-      'Operator matches your company';
+      'ຜູ້ປະກອບການກົງກັບບໍລິສັດຂອງທ່ານ';
 
   @override
   String kPartnerRegistrationOperatorMatchesSsm(String ssm) {
-    return 'Operator matches your company (SSM $ssm)';
+    return 'ຜູ້ປະກອບການກົງກັບບໍລິສັດຂອງທ່ານ (SSM $ssm)';
   }
 
   @override
   String get kPartnerRegistrationOperatorNotYours =>
-      'The operator on the permit isn\'t your company';
+      'ຜູ້ປະກອບການໃນໃບອະນຸຍາດບໍ່ແມ່ນບໍລິສັດຂອງທ່ານ';
 
   @override
   String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
-    return 'The operator on the permit isn\'t your company (SSM $ssm)';
+    return 'ຜູ້ປະກອບການໃນໃບອະນຸຍາດບໍ່ແມ່ນບໍລິສັດຂອງທ່ານ (SSM $ssm)';
   }
 
   @override
   String kPartnerRegistrationPlateLater(String plate) {
-    return 'Plate $plate is checked against the vehicle you register next';
+    return 'ປ້າຍທະບຽນ $plate ຈະຖືກກວດກັບພາຫະນະທີ່ທ່ານລົງທະບຽນຕໍ່ໄປ';
   }
 
   @override
-  String get kPartnerRegistrationPlateMatches => 'Plate matches your vehicle';
+  String get kPartnerRegistrationPlateMatches => 'ປ້າຍທະບຽນກົງກັບພາຫະນະຂອງທ່ານ';
 
   @override
   String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
-    return 'The plate on the permit ($plate) isn\'t your vehicle\'s ($vehicle)';
+    return 'ປ້າຍທະບຽນໃນໃບອະນຸຍາດ ($plate) ບໍ່ແມ່ນຂອງພາຫະນະທ່ານ ($vehicle)';
   }
 
   @override
   String kPartnerRegistrationFirstDriver(String plate) {
-    return 'You are the 1st driver for $plate.';
+    return 'ທ່ານເປັນຄົນຂັບຄົນທີ 1 ຂອງ $plate.';
   }
 
   @override
   String kPartnerRegistrationNthDriver(String position, String plate) {
-    return 'You are the $position for $plate. The taxi is shared, not handed over.';
+    return 'ທ່ານເປັນ$positionຂອງ $plate. ແທັກຊີນີ້ໃຊ້ຮ່ວມກັນ, ບໍ່ໄດ້ສົ່ງມອບຕໍ່.';
   }
 
   @override
-  String get kPartnerRegistrationEnterValidUntil =>
-      'Enter the date the permit is valid until.';
+  String get kPartnerRegistrationEnterValidUntil => 'ໃສ່ວັນທີໃບອະນຸຍາດໝົດອາຍຸ.';
 
   @override
   String get kPartnerRegistrationPermitExpired =>
-      'This permit has expired. Renew it, then upload the new one: an expired permit can\'t be submitted.';
+      'ໃບອະນຸຍາດນີ້ໝົດອາຍຸແລ້ວ. ຕໍ່ອາຍຸກ່ອນ, ແລ້ວອັບໂຫຼດໃບໃໝ່: ສົ່ງໃບອະນຸຍາດທີ່ໝົດອາຍຸບໍ່ໄດ້.';
 
   @override
   String kPartnerRegistrationValidDaysSoonOne(String days) {
-    return 'Valid for $days more day. Renew it soon: we remind you before it ends.';
+    return 'ໃຊ້ໄດ້ອີກ $days ມື້. ຕໍ່ອາຍຸໄວໆນີ້: ພວກເຮົາຈະແຈ້ງເຕືອນກ່ອນໝົດອາຍຸ.';
   }
 
   @override
   String kPartnerRegistrationValidDaysSoonMany(String days) {
-    return 'Valid for $days more days. Renew it soon: we remind you before it ends.';
+    return 'ໃຊ້ໄດ້ອີກ $days ມື້. ຕໍ່ອາຍຸໄວໆນີ້: ພວກເຮົາຈະແຈ້ງເຕືອນກ່ອນໝົດອາຍຸ.';
   }
 
   @override
   String kPartnerRegistrationValidMonthsOne(String months, String remind) {
-    return 'Valid for $months more month. We remind you $remind days before it ends.';
+    return 'ໃຊ້ໄດ້ອີກ $months ເດືອນ. ພວກເຮົາຈະແຈ້ງເຕືອນ $remind ມື້ກ່ອນໝົດອາຍຸ.';
   }
 
   @override
   String kPartnerRegistrationValidMonthsMany(String months, String remind) {
-    return 'Valid for $months more months. We remind you $remind days before it ends.';
+    return 'ໃຊ້ໄດ້ອີກ $months ເດືອນ. ພວກເຮົາຈະແຈ້ງເຕືອນ $remind ມື້ກ່ອນໝົດອາຍຸ.';
   }
 
   @override
   String kPartnerRegistrationValidDays(String days, String remind) {
-    return 'Valid for $days more days. We remind you $remind days before it ends.';
+    return 'ໃຊ້ໄດ້ອີກ $days ມື້. ພວກເຮົາຈະແຈ້ງເຕືອນ $remind ມື້ກ່ອນໝົດອາຍຸ.';
   }
 
   @override
   String kPartnerRegistrationNoAgeLimit(String service) {
-    return '$service: no age limit.';
+    return '$service: ບໍ່ຈຳກັດອາຍຸ.';
   }
 
   @override
   String kPartnerRegistrationLimitYears(String years) {
-    return 'limit $years years';
+    return 'ຈຳກັດ $years ປີ';
   }
 
   @override
   String kPartnerRegistrationLimitCovered(String type, String years) {
-    return 'this vehicle is registered for $type, so its limit of $years years applies';
+    return 'ພາຫະນະນີ້ລົງທະບຽນສຳລັບ $type, ຈຶ່ງໃຊ້ຂີດຈຳກັດ $years ປີ';
   }
 
   @override
   String kPartnerRegistrationAgePaused(String service, String limit) {
-    return '$service: $limit. Not active until you add a newer vehicle.';
+    return '$service: $limit. ຍັງບໍ່ເປີດໃຊ້ຈົນກວ່າທ່ານຈະເພີ່ມພາຫະນະທີ່ໃໝ່ກວ່າ.';
   }
 
   @override
@@ -25032,20 +25013,20 @@ class AppLocalizationsLo extends AppLocalizations {
     String limit,
     String month,
   ) {
-    return '$service: $limit. Active until $month.';
+    return '$service: $limit. ໃຊ້ງານໄດ້ຮອດ $month.';
   }
 
   @override
   String kPartnerRegistrationNoPermit(String service) {
-    return '$service: no vehicle permit needed here.';
+    return '$service: ຢູ່ນີ້ບໍ່ຕ້ອງໃຊ້ໃບອະນຸຍາດພາຫະນະ.';
   }
 
   @override
-  String get kPartnerRegistrationAVehiclePermit => 'a vehicle permit';
+  String get kPartnerRegistrationAVehiclePermit => 'ໃບອະນຸຍາດພາຫະນະ';
 
   @override
   String kPartnerRegistrationNeedsPermit(String service, String permit) {
-    return '$service: needs $permit. GET.ride applies and uploads it for this vehicle after approval. $service turns on once it is uploaded.';
+    return '$service: ຕ້ອງໃຊ້$permit. GET.ride ຈະຍື່ນຂໍ ແລະ ອັບໂຫຼດໃຫ້ພາຫະນະນີ້ຫຼັງອະນຸມັດ. $service ຈະເປີດເມື່ອອັບໂຫຼດແລ້ວ.';
   }
 
   @override
@@ -25054,44 +25035,44 @@ class AppLocalizationsLo extends AppLocalizations {
     String permit,
     String issuer,
   ) {
-    return '$service: needs $permit ($issuer). GET.ride applies and uploads it for this vehicle after approval. $service turns on once it is uploaded.';
+    return '$service: ຕ້ອງໃຊ້$permit ($issuer). GET.ride ຈະຍື່ນຂໍ ແລະ ອັບໂຫຼດໃຫ້ພາຫະນະນີ້ຫຼັງອະນຸມັດ. $service ຈະເປີດເມື່ອອັບໂຫຼດແລ້ວ.';
   }
 
   @override
-  String get kPartnerStatementMonthJan => 'Jan';
+  String get kPartnerStatementMonthJan => 'ມ.ກ.';
 
   @override
-  String get kPartnerStatementMonthFeb => 'Feb';
+  String get kPartnerStatementMonthFeb => 'ກ.ພ.';
 
   @override
-  String get kPartnerStatementMonthMar => 'Mar';
+  String get kPartnerStatementMonthMar => 'ມ.ນ.';
 
   @override
-  String get kPartnerStatementMonthApr => 'Apr';
+  String get kPartnerStatementMonthApr => 'ມ.ສ.';
 
   @override
-  String get kPartnerStatementMonthMay => 'May';
+  String get kPartnerStatementMonthMay => 'ພ.ພ.';
 
   @override
-  String get kPartnerStatementMonthJun => 'Jun';
+  String get kPartnerStatementMonthJun => 'ມິ.ຖ.';
 
   @override
-  String get kPartnerStatementMonthJul => 'Jul';
+  String get kPartnerStatementMonthJul => 'ກ.ລ.';
 
   @override
-  String get kPartnerStatementMonthAug => 'Aug';
+  String get kPartnerStatementMonthAug => 'ສ.ຫ.';
 
   @override
-  String get kPartnerStatementMonthSep => 'Sep';
+  String get kPartnerStatementMonthSep => 'ກ.ຍ.';
 
   @override
-  String get kPartnerStatementMonthOct => 'Oct';
+  String get kPartnerStatementMonthOct => 'ຕ.ລ.';
 
   @override
-  String get kPartnerStatementMonthNov => 'Nov';
+  String get kPartnerStatementMonthNov => 'ພ.ຈ.';
 
   @override
-  String get kPartnerStatementMonthDec => 'Dec';
+  String get kPartnerStatementMonthDec => 'ທ.ວ.';
 
   @override
   String kPartnerStatementMonthYear(String month, String year) {
@@ -25121,114 +25102,113 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kPartnerStatementTooMany =>
-      'You\'ve downloaded a lot of statements this hour. Try again later.';
+      'ທ່ານດາວໂຫຼດລາຍງານຫຼາຍໃນຊົ່ວໂມງນີ້. ລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
   String get kPartnerStatementApprovedOnly =>
-      'Statements are for approved drivers.';
+      'ລາຍງານມີໄວ້ສຳລັບຄົນຂັບທີ່ໄດ້ຮັບອະນຸມັດແລ້ວ.';
 
   @override
   String get kPartnerStatementCantGet =>
-      'Couldn\'t get the statement. Check your connection and try again.';
+      'ຮັບລາຍງານບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ແລ້ວລອງໃໝ່.';
 
   @override
-  String get kPartnerStatementAccountNumber =>
-      'Enter the 6 to 20 digit account number.';
+  String get kPartnerStatementAccountNumber => 'ໃສ່ເລກບັນຊີ 6 ຫາ 20 ຕົວເລກ.';
 
   @override
   String kRideConfirmDurationMin(String minutes) {
-    return '~$minutes min';
+    return '~$minutes ນາທີ';
   }
 
   @override
   String kRideConfirmDurationHour(String hours) {
-    return '~$hours hr';
+    return '~$hours ຊມ.';
   }
 
   @override
   String kRideConfirmDurationHours(String hours) {
-    return '~$hours hrs';
+    return '~$hours ຊມ.';
   }
 
   @override
   String kRideConfirmDurationHourMin(String hours, String minutes) {
-    return '~$hours hr, $minutes min';
+    return '~$hours ຊມ. $minutes ນາທີ';
   }
 
   @override
   String kRideConfirmDurationHoursMin(String hours, String minutes) {
-    return '~$hours hrs, $minutes min';
+    return '~$hours ຊມ. $minutes ນາທີ';
   }
 
   @override
-  String get kRidePetsPickOne => 'Pick at least one pet type.';
+  String get kRidePetsPickOne => 'ເລືອກປະເພດສັດລ້ຽງຢ່າງໜ້ອຍໜຶ່ງປະເພດ.';
 
   @override
   String kRidePetsSizeOne(String count) {
-    return '$count size';
+    return 'ຂະໜາດ $count ລາຍການ';
   }
 
   @override
   String kRidePetsSizeMany(String count) {
-    return '$count sizes';
+    return 'ຂະໜາດ $count ລາຍການ';
   }
 
   @override
   String kRidePetsPhotoOne(String count) {
-    return '$count photo';
+    return 'ຮູບ $count ຮູບ';
   }
 
   @override
   String kRidePetsPhotoMany(String count) {
-    return '$count photos';
+    return 'ຮູບ $count ຮູບ';
   }
 
   @override
   String kRidePetsAnd(String first, String second) {
-    return '$first and $second';
+    return '$first ແລະ $second';
   }
 
   @override
   String kRidePetsStillNeeded(String items) {
-    return 'Still needed: $items.';
+    return 'ຍັງຕ້ອງໃສ່: $items.';
   }
 
   @override
-  String get kRiderLiveMapBusyTitle => 'Busy areas';
+  String get kRiderLiveMapBusyTitle => 'ພື້ນທີ່ຫຍຸ້ງ';
 
   @override
-  String get kRiderLiveMapBusyHint => 'Where bookings are high now';
+  String get kRiderLiveMapBusyHint => 'ບ່ອນທີ່ມີການຈອງສູງຕອນນີ້';
 
   @override
-  String get kRiderLiveMapPeopleTitle => 'My people';
+  String get kRiderLiveMapPeopleTitle => 'ຄົນຂອງຂ້ອຍ';
 
   @override
-  String get kRiderLiveMapPeopleHint => 'Family members on a trip';
+  String get kRiderLiveMapPeopleHint => 'ສະມາຊິກ Family ທີ່ກຳລັງເດີນທາງ';
 
   @override
-  String get kRiderLiveMapTeamTitle => 'Team';
+  String get kRiderLiveMapTeamTitle => 'ທີມ';
 
   @override
-  String get kRiderLiveMapTeamHint => 'Staff on company trips';
+  String get kRiderLiveMapTeamHint => 'ພະນັກງານທີ່ເດີນທາງໃນວຽກບໍລິສັດ';
 
   @override
-  String get kRiderLiveMapLevelALittle => 'A little busy';
+  String get kRiderLiveMapLevelALittle => 'ຫຍຸ້ງໜ້ອຍໜຶ່ງ';
 
   @override
-  String get kRiderLiveMapLevelBusy => 'Busy';
+  String get kRiderLiveMapLevelBusy => 'ຫຍຸ້ງ';
 
   @override
-  String get kRiderLiveMapLevelQuite => 'Quite busy';
+  String get kRiderLiveMapLevelQuite => 'ຂ້ອນຂ້າງຫຍຸ້ງ';
 
   @override
-  String get kRiderLiveMapLevelVery => 'Very busy';
+  String get kRiderLiveMapLevelVery => 'ຫຍຸ້ງຫຼາຍ';
 
   @override
-  String get kRiderLiveMapLevelExtremely => 'Extremely busy';
+  String get kRiderLiveMapLevelExtremely => 'ຫຍຸ້ງທີ່ສຸດ';
 
   @override
   String kRiderLiveMapQuieter(String distance, String direction) {
-    return 'Quieter $distance $direction';
+    return 'ງຽບກວ່າ $distance $direction';
   }
 
   @override
@@ -25237,1913 +25217,1907 @@ class AppLocalizationsLo extends AppLocalizations {
     String direction,
     String factor,
   ) {
-    return 'Quieter $distance $direction: about $factor';
+    return 'ງຽບກວ່າ $distance $direction: ປະມານ $factor';
   }
 
   @override
-  String get kRiderLiveMapThisArea => 'This area';
+  String get kRiderLiveMapThisArea => 'ພື້ນທີ່ນີ້';
 
   @override
   String kRiderLiveMapAreaName(String area) {
-    return '$area area';
+    return 'ພື້ນທີ່ $area';
   }
 
   @override
-  String get kRiderLiveMapUsualFares => 'Usual fares';
+  String get kRiderLiveMapUsualFares => 'ຄ່າໂດຍສານປົກກະຕິ';
 
   @override
   String kRiderLiveMapFareTimes(String factor) {
-    return 'about $factor usual';
+    return 'ປະມານ $factor ຂອງປົກກະຕິ';
   }
 
   @override
   String kRiderLiveMapAboutMin(String minutes) {
-    return 'about $minutes min';
+    return 'ປະມານ $minutes ນາທີ';
   }
 
   @override
-  String get kRiderLiveMapGettingBusier => 'Getting busier';
+  String get kRiderLiveMapGettingBusier => 'ຫຍຸ້ງຂຶ້ນ';
 
   @override
-  String get kRiderLiveMapGettingQuieter => 'Getting quieter';
+  String get kRiderLiveMapGettingQuieter => 'ງຽບລົງ';
 
   @override
-  String get kRiderLiveMapAboutSame => 'About the same';
+  String get kRiderLiveMapAboutSame => 'ປະມານເທົ່າເດີມ';
 
   @override
-  String get kRiderLiveMapUpdatedNow => 'updated just now';
+  String get kRiderLiveMapUpdatedNow => 'ອັບເດດເມື່ອກີ້ນີ້';
 
   @override
   String kRiderLiveMapUpdatedSeconds(String seconds) {
-    return 'updated $seconds s ago';
+    return 'ອັບເດດ $seconds ວິນາທີກ່ອນ';
   }
 
   @override
   String kRiderLiveMapUpdatedMinutes(String minutes) {
-    return 'updated $minutes min ago';
+    return 'ອັບເດດ $minutes ນາທີກ່ອນ';
   }
 
   @override
   String kRiderLiveMapOnARide(String name) {
-    return '$name · on a ride';
+    return '$name · ກຳລັງເດີນທາງ';
   }
 
   @override
   String kRiderLiveMapOnATrip(String name) {
-    return '$name · on a trip';
+    return '$name · ກຳລັງເດີນທາງ';
   }
 
   @override
   String kRiderLiveMapToPlace(String name, String place) {
-    return '$name · to $place';
+    return '$name · ໄປ $place';
   }
 
   @override
   String kRiderLiveMapDriverComing(String name) {
-    return '$name · driver coming';
+    return '$name · ຄົນຂັບກຳລັງມາ';
   }
 
   @override
   String kRiderLiveMapWaiting(String name) {
-    return '$name · waiting';
+    return '$name · ກຳລັງລໍຖ້າ';
   }
 
   @override
   String kRiderLiveMapArrived(String name) {
-    return '$name · arrived';
+    return '$name · ມາຮອດແລ້ວ';
   }
 
   @override
-  String get kRiderLiveMapTripOnARide => 'On a ride';
+  String get kRiderLiveMapTripOnARide => 'ກຳລັງເດີນທາງ';
 
   @override
   String kRiderLiveMapTripRideTo(String place) {
-    return 'Ride to $place';
+    return 'ເດີນທາງໄປ $place';
   }
 
   @override
-  String get kRiderLiveMapTripDriverOnWay => 'Driver on the way';
+  String get kRiderLiveMapTripDriverOnWay => 'ຄົນຂັບກຳລັງມາ';
 
   @override
-  String get kRiderLiveMapTripLooking => 'Looking for a driver';
+  String get kRiderLiveMapTripLooking => 'ກຳລັງຊອກຫາຄົນຂັບ';
 
   @override
-  String get kRiderLiveMapTripArrived => 'Arrived';
+  String get kRiderLiveMapTripArrived => 'ມາຮອດແລ້ວ';
 
   @override
   String kRiderLiveMapTripArrivedAt(String place) {
-    return 'Arrived at $place';
+    return 'ຮອດ $place ແລ້ວ';
   }
 
   @override
-  String get kRiderLiveMapTripLastSeen => 'Last seen here';
+  String get kRiderLiveMapTripLastSeen => 'ເຫັນລ່າສຸດຢູ່ນີ້';
 
   @override
-  String get kRiderLiveMapTripOnMap => 'On the map';
+  String get kRiderLiveMapTripOnMap => 'ເທິງແຜນທີ່';
 
   @override
   String kRiderLiveMapPickupIn(String minutes) {
-    return 'Pickup in $minutes min';
+    return 'ຮັບໃນ $minutes ນາທີ';
   }
 
   @override
   String kRiderLiveMapEta(String minutes) {
-    return 'ETA $minutes min';
+    return 'ຮອດໃນ $minutes ນາທີ';
   }
 
   @override
-  String get kRiderLiveMapYourCompany => 'your company';
+  String get kRiderLiveMapYourCompany => 'ບໍລິສັດຂອງທ່ານ';
 
   @override
   String kRiderLiveMapPaidByHidden(String company) {
-    return 'Paid by $company. Nobody at $company sees it on a map.';
+    return 'ຈ່າຍໂດຍ $company. ບໍ່ມີໃຜຢູ່ $company ເຫັນການເດີນທາງນີ້ເທິງແຜນທີ່.';
   }
 
   @override
   String kRiderLiveMapEveryoneSees(String company) {
-    return 'Everyone at $company can see this trip on their map until drop-off.';
+    return 'ທຸກຄົນຢູ່ $company ເຫັນການເດີນທາງນີ້ເທິງແຜນທີ່ໄດ້ຈົນຮອດຈຸດສົ່ງ.';
   }
 
   @override
   String kRiderLiveMapAdminsSee(String company) {
-    return 'Travel admins at $company can see this trip on their map until drop-off.';
+    return 'ຜູ້ດູແລການເດີນທາງຂອງ $company ເຫັນການເດີນທາງນີ້ເທິງແຜນທີ່ໄດ້ຈົນຮອດຈຸດສົ່ງ.';
   }
 
   @override
   String get kStoreReviewRefusal =>
-      'This is the store review demo account. It runs on simulated riders, drivers and trips only, so this real action is switched off.';
+      'ນີ້ແມ່ນບັນຊີສາທິດສຳລັບການກວດຂອງສະໂຕ. ໃຊ້ສະເພາະຜູ້ໂດຍສານ, ຄົນຂັບ ແລະ ການເດີນທາງຈຳລອງເທົ່ານັ້ນ, ການເຮັດລາຍການແທ້ນີ້ຈຶ່ງຖືກປິດໄວ້.';
 
   @override
-  String get kStoreReviewNewsOffers => 'Send me news and offers';
+  String get kStoreReviewNewsOffers => 'ສົ່ງຂ່າວສານ ແລະ ຂໍ້ສະເໜີໃຫ້ຂ້ອຍ';
 
   @override
-  String get kStoreReviewPermLocationTitle => 'Location while using the app';
+  String get kStoreReviewPermLocationTitle => 'ຕຳແໜ່ງຂະນະໃຊ້ແອັບ';
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'GET.ride uses your location while the app is open on your screen.\n\nWhat it is used for:\n• Setting your pickup point for you, so you do not have to type it.\n• Showing the cars near you and how long they will take to reach you.\n• Showing the prices and services where you are (some places, such as airports, have their own fees and pickup points).\n• Showing your driver where to pick you up, and where you are during the trip.\n• Sharing your trip with family or friends when you choose to.\n• Safety: SOS alerts our safety team with your exact position, and you can choose to text it to your emergency contacts.\n• While the app is open, a check-in every few minutes, so our support team can see you on its live map and announcements for your area reach you if you turned on News and offers.\n\nWho can see it: your driver or passenger, only during your trip; people you share your trip with; Family members you share with; and the GET.ride support and safety team. It is never sold.\n\nWhen it stops: when GET.ride is no longer on your screen, unless a trip is under way, you are online as a driver or Meter Digital is running (see Location all the time).\n\nYour choice: if you say no, you can still book by typing your pickup address.';
+      'GET.ride ໃຊ້ຕຳແໜ່ງຂອງທ່ານຂະນະທີ່ແອັບເປີດຢູ່ເທິງໜ້າຈໍ.\n\nໃຊ້ເຮັດຫຍັງ:\n• ຕັ້ງຈຸດຮັບໃຫ້ທ່ານ, ບໍ່ຕ້ອງພິມເອງ.\n• ສະແດງລົດທີ່ຢູ່ໃກ້ທ່ານ ແລະ ເວລາທີ່ລົດຈະມາຮອດ.\n• ສະແດງລາຄາ ແລະ ບໍລິການໃນພື້ນທີ່ທີ່ທ່ານຢູ່ (ບາງບ່ອນ ເຊັ່ນ ສະໜາມບິນ ມີຄ່າທຳນຽມ ແລະ ຈຸດຮັບຂອງຕົນເອງ).\n• ສະແດງໃຫ້ຄົນຂັບເຫັນວ່າຈະຮັບທ່ານຢູ່ໃສ, ແລະ ທ່ານຢູ່ໃສລະຫວ່າງການເດີນທາງ.\n• ແບ່ງປັນການເດີນທາງກັບຄອບຄົວ ຫຼື ໝູ່ເມື່ອທ່ານເລືອກ.\n• ຄວາມປອດໄພ: SOS ແຈ້ງທີມຄວາມປອດໄພຂອງພວກເຮົາພ້ອມຕຳແໜ່ງທີ່ແນ່ນອນ, ແລະ ທ່ານເລືອກສົ່ງ SMS ຫາຜູ້ຕິດຕໍ່ສຸກເສີນໄດ້.\n• ຂະນະທີ່ແອັບເປີດຢູ່, ຈະມີການເຊັກອິນທຸກໆສອງສາມນາທີ, ເພື່ອໃຫ້ທີມຊ່ວຍເຫຼືອເຫັນທ່ານເທິງແຜນທີ່ສົດ ແລະ ປະກາດສຳລັບພື້ນທີ່ຂອງທ່ານຈະສົ່ງຮອດທ່ານຖ້າທ່ານເປີດ ຂ່າວສານ ແລະ ຂໍ້ສະເໜີ.\n\nໃຜເຫັນໄດ້: ຄົນຂັບ ຫຼື ຜູ້ໂດຍສານຂອງທ່ານ, ສະເພາະລະຫວ່າງການເດີນທາງ; ຄົນທີ່ທ່ານແບ່ງປັນການເດີນທາງນຳ; ສະມາຊິກ Family ທີ່ທ່ານແບ່ງປັນນຳ; ແລະ ທີມຊ່ວຍເຫຼືອ ແລະ ທີມຄວາມປອດໄພຂອງ GET.ride. ບໍ່ມີການຂາຍຂໍ້ມູນນີ້.\n\nຢຸດເມື່ອໃດ: ເມື່ອ GET.ride ບໍ່ໄດ້ຢູ່ເທິງໜ້າຈໍແລ້ວ, ເວັ້ນເສຍແຕ່ກຳລັງມີການເດີນທາງ, ທ່ານອອນລາຍເປັນຄົນຂັບ ຫຼື Meter Digital ກຳລັງເຮັດວຽກ (ເບິ່ງ ຕຳແໜ່ງຕະຫຼອດເວລາ).\n\nທາງເລືອກຂອງທ່ານ: ຖ້າທ່ານປະຕິເສດ, ທ່ານຍັງຈອງໄດ້ໂດຍພິມທີ່ຢູ່ຈຸດຮັບ.';
 
   @override
-  String get kStoreReviewPermLocationBackgroundTitle => 'Location all the time';
+  String get kStoreReviewPermLocationBackgroundTitle => 'ຕຳແໜ່ງຕະຫຼອດເວລາ';
 
   @override
-  String get kStoreReviewPermCameraTitle => 'Camera';
+  String get kStoreReviewPermCameraTitle => 'ກ້ອງ';
 
   @override
   String get kStoreReviewPermCameraWhy =>
-      'The camera opens only when you tap a camera or scan button.\n\nWhat it is used for:\n• Photos of your documents, such as your ID, driving licence, vehicle grant and permits (drivers).\n• The live selfie check that confirms it is really you.\n• Photos of a parcel at pickup and delivery, a pet, or something left in a car.\n• Photos you send in chat.\n• Scanning QR codes, such as wallet payments, a driver\'s code and referral codes.\n\nWho can see the photos: documents and selfies: the GET.ride review team only, in private storage. Chat photos: the person you are chatting with, and our support team if you report a problem. Parcel photos: the people on that delivery and our support team.\n\nYour choice: if you say no, you can choose an existing photo instead, and use the rest of the app.';
+      'ກ້ອງຈະເປີດສະເພາະເມື່ອທ່ານແຕະປຸ່ມກ້ອງ ຫຼື ປຸ່ມສະແກນ.\n\nໃຊ້ເຮັດຫຍັງ:\n• ຖ່າຍຮູບເອກະສານ ເຊັ່ນ ບັດປະຈຳຕົວ, ໃບຂັບຂີ່, ໃບທະບຽນລົດ ແລະ ໃບອະນຸຍາດ (ຄົນຂັບ).\n• ການກວດເຊວຟີສົດເພື່ອຢືນຢັນວ່າແມ່ນທ່ານແທ້.\n• ຖ່າຍຮູບພັດສະດຸຕອນຮັບ ແລະ ສົ່ງ, ສັດລ້ຽງ, ຫຼື ເຄື່ອງທີ່ລືມໄວ້ໃນລົດ.\n• ຮູບທີ່ທ່ານສົ່ງໃນແຊັດ.\n• ສະແກນ QR ໂຄ້ດ ເຊັ່ນ ການຈ່າຍເງິນຜ່ານກະເປົາເງິນ, ລະຫັດຂອງຄົນຂັບ ແລະ ລະຫັດແນະນຳ.\n\nໃຜເຫັນຮູບໄດ້: ເອກະສານ ແລະ ເຊວຟີ: ສະເພາະທີມກວດສອບຂອງ GET.ride, ໃນບ່ອນເກັບຂໍ້ມູນສ່ວນຕົວ. ຮູບໃນແຊັດ: ຄົນທີ່ທ່ານແຊັດນຳ, ແລະ ທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາຖ້າທ່ານລາຍງານບັນຫາ. ຮູບພັດສະດຸ: ຜູ້ທີ່ກ່ຽວຂ້ອງກັບການສົ່ງນັ້ນ ແລະ ທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາ.\n\nທາງເລືອກຂອງທ່ານ: ຖ້າທ່ານປະຕິເສດ, ທ່ານເລືອກຮູບທີ່ມີຢູ່ແທນໄດ້, ແລະ ໃຊ້ສ່ວນອື່ນຂອງແອັບໄດ້ຕາມປົກກະຕິ.';
 
   @override
-  String get kStoreReviewPermMicrophoneTitle => 'Microphone';
+  String get kStoreReviewPermMicrophoneTitle => 'ໄມໂຄຣໂຟນ';
 
   @override
   String get kStoreReviewPermMicrophoneWhy =>
-      'The microphone is used only for the features below, and only when you start them or switch them on.\n\nIn-app calls: talk to your driver or passenger about the pickup, or to our support team, without sharing your phone number. The microphone is on only during the call. Calls are not recorded.\n\nVoice notes in chat: hold the microphone button to record a short message, then send it. Only the person you send it to, and our support team if you report a problem, can play it.\n\nAudio protection (optional, off until you turn it on): for your safety, a passenger (Audio protection) or a driver (VoiceProtection) can choose to record the sound in the car during a trip, from Start trip to the end. The recording stays encrypted on that phone; it cannot be played on the phone and is not uploaded. It is deleted automatically after 24 hours (for passengers, the time set for your area, up to 7 days, as the app shows). If a problem with that trip is reported, our support team can ask the phone to send it, and only authorised support staff can listen to it. When a passenger records, the driver is told. While a driver\'s phone records, the driver\'s trip screen shows it and the passenger sees \"Your driver is recording audio for safety\" on their trip screen, with a link to our Privacy Policy.\n\nWhen it stops: when the call ends, when you send or cancel the voice note, or when the trip ends.\n\nYour choice: if you say no, you can still chat by text and use the app, but you cannot make in-app calls, send voice notes or use audio protection.';
+      'ໄມໂຄຣໂຟນໃຊ້ສະເພາະກັບຄຸນສົມບັດລຸ່ມນີ້, ແລະ ສະເພາະເມື່ອທ່ານເລີ່ມ ຫຼື ເປີດໃຊ້ງານເທົ່ານັ້ນ.\n\nການໂທໃນແອັບ: ລົມກັບຄົນຂັບ ຫຼື ຜູ້ໂດຍສານເລື່ອງການຮັບ, ຫຼື ລົມກັບທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາ, ໂດຍບໍ່ຕ້ອງເປີດເຜີຍເບີໂທລະສັບ. ໄມໂຄຣໂຟນເປີດສະເພາະລະຫວ່າງການໂທ. ບໍ່ມີການບັນທຶກການໂທ.\n\nຂໍ້ຄວາມສຽງໃນແຊັດ: ກົດປຸ່ມໄມໂຄຣໂຟນຄ້າງໄວ້ເພື່ອບັນທຶກຂໍ້ຄວາມສັ້ນ, ແລ້ວສົ່ງ. ສະເພາະຄົນທີ່ທ່ານສົ່ງໃຫ້, ແລະ ທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາຖ້າທ່ານລາຍງານບັນຫາ, ທີ່ເປີດຟັງໄດ້.\n\nການປ້ອງກັນດ້ວຍສຽງ (ບໍ່ບັງຄັບ, ປິດຢູ່ຈົນກວ່າທ່ານຈະເປີດ): ເພື່ອຄວາມປອດໄພຂອງທ່ານ, ຜູ້ໂດຍສານ (ການປ້ອງກັນດ້ວຍສຽງ) ຫຼື ຄົນຂັບ (VoiceProtection) ເລືອກບັນທຶກສຽງໃນລົດລະຫວ່າງການເດີນທາງໄດ້, ຕັ້ງແຕ່ ເລີ່ມການເດີນທາງ ຈົນຈົບ. ໄຟລ໌ບັນທຶກຖືກເຂົ້າລະຫັດໄວ້ໃນໂທລະສັບເຄື່ອງນັ້ນ; ເປີດຟັງໃນໂທລະສັບບໍ່ໄດ້ ແລະ ບໍ່ຖືກອັບໂຫຼດ. ມັນຈະຖືກລຶບອັດຕະໂນມັດຫຼັງ 24 ຊົ່ວໂມງ (ສຳລັບຜູ້ໂດຍສານ, ຕາມເວລາທີ່ກຳນົດໃນພື້ນທີ່ຂອງທ່ານ, ສູງສຸດ 7 ມື້, ຕາມທີ່ແອັບສະແດງ). ຖ້າມີການລາຍງານບັນຫາກ່ຽວກັບການເດີນທາງນັ້ນ, ທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາຂໍໃຫ້ໂທລະສັບສົ່ງໄຟລ໌ໄດ້, ແລະ ມີພຽງພະນັກງານທີ່ໄດ້ຮັບອະນຸຍາດເທົ່ານັ້ນທີ່ຟັງໄດ້. ເມື່ອຜູ້ໂດຍສານບັນທຶກ, ຄົນຂັບຈະໄດ້ຮັບແຈ້ງ. ຂະນະທີ່ໂທລະສັບຂອງຄົນຂັບບັນທຶກ, ໜ້າການເດີນທາງຂອງຄົນຂັບຈະສະແດງສະຖານະ ແລະ ຜູ້ໂດຍສານຈະເຫັນ \"ຄົນຂັບຂອງທ່ານກຳລັງບັນທຶກສຽງເພື່ອຄວາມປອດໄພ\" ໃນໜ້າການເດີນທາງ, ພ້ອມລິ້ງໄປຫານະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງພວກເຮົາ.\n\nຢຸດເມື່ອໃດ: ເມື່ອວາງສາຍ, ເມື່ອທ່ານສົ່ງ ຫຼື ຍົກເລີກຂໍ້ຄວາມສຽງ, ຫຼື ເມື່ອການເດີນທາງຈົບ.\n\nທາງເລືອກຂອງທ່ານ: ຖ້າທ່ານປະຕິເສດ, ທ່ານຍັງແຊັດດ້ວຍຂໍ້ຄວາມ ແລະ ໃຊ້ແອັບໄດ້, ແຕ່ຈະໂທໃນແອັບ, ສົ່ງຂໍ້ຄວາມສຽງ ຫຼື ໃຊ້ການປ້ອງກັນດ້ວຍສຽງບໍ່ໄດ້.';
 
   @override
-  String get kStoreReviewPermNotificationsTitle => 'Notifications';
+  String get kStoreReviewPermNotificationsTitle => 'ການແຈ້ງເຕືອນ';
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'Notifications tell you what is happening when GET.ride is not open on your screen. You get the ones for the mode you are using: passenger or driver.\n\nYour trips (passengers): driver offers, and your driver accepting; your driver arriving, starting the trip and finishing it; reminders for rides you booked for later, hire bookings and City to City trips; updates on trips your Family books or pays for.\n\nYour work (drivers): new ride, delivery and hire requests near you, with a sound so you do not miss them; a passenger cancelling; reminders for bookings you accepted for later; your account: approvals, documents about to expire, GET.credit and statements.\n\nMessages and calls: chat messages and in-app calls from your driver, passenger or our support team. A call from your driver or passenger can ring over the lock screen like a normal call.\n\nMoney: payments, tips, wallet transfers, receipts and statements.\n\nSafety: trip safety checks and updates from our safety team.\n\nNews and offers from GET.ride: occasional announcements and promotions, sometimes for your area only, as notifications and as SMS to your number. Off unless you choose \"Send me news and offers\" below; turn them on or off any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS. Trip, safety, payment and account messages always come.\n\nYour choice: you can turn notifications off in your phone settings at any time. If you do, you may miss driver offers, your driver arriving, and new requests as a driver.';
+      'ການແຈ້ງເຕືອນບອກທ່ານວ່າເກີດຫຍັງຂຶ້ນເມື່ອ GET.ride ບໍ່ໄດ້ເປີດຢູ່ເທິງໜ້າຈໍ. ທ່ານຈະໄດ້ຮັບການແຈ້ງເຕືອນຕາມໂໝດທີ່ໃຊ້ຢູ່: ຜູ້ໂດຍສານ ຫຼື ຄົນຂັບ.\n\nການເດີນທາງຂອງທ່ານ (ຜູ້ໂດຍສານ): ຂໍ້ສະເໜີຈາກຄົນຂັບ, ແລະ ເມື່ອຄົນຂັບຮັບວຽກ; ຄົນຂັບມາຮອດ, ເລີ່ມ ແລະ ຈົບການເດີນທາງ; ການແຈ້ງເຕືອນສຳລັບການເດີນທາງທີ່ຈອງລ່ວງໜ້າ, ການຈອງເໝົາ ແລະ ການເດີນທາງ City to City; ຂ່າວສານກ່ຽວກັບການເດີນທາງທີ່ Family ຂອງທ່ານຈອງ ຫຼື ຈ່າຍໃຫ້.\n\nວຽກຂອງທ່ານ (ຄົນຂັບ): ຄຳຂໍການເດີນທາງ, ສົ່ງເຄື່ອງ ແລະ ເໝົາໃໝ່ໃກ້ທ່ານ, ພ້ອມສຽງເພື່ອບໍ່ໃຫ້ພາດ; ຜູ້ໂດຍສານຍົກເລີກ; ການແຈ້ງເຕືອນສຳລັບການຈອງລ່ວງໜ້າທີ່ທ່ານຮັບໄວ້; ບັນຊີຂອງທ່ານ: ການອະນຸມັດ, ເອກະສານໃກ້ໝົດອາຍຸ, GET.credit ແລະ ລາຍງານ.\n\nຂໍ້ຄວາມ ແລະ ການໂທ: ຂໍ້ຄວາມແຊັດ ແລະ ການໂທໃນແອັບຈາກຄົນຂັບ, ຜູ້ໂດຍສານ ຫຼື ທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາ. ສາຍຈາກຄົນຂັບ ຫຼື ຜູ້ໂດຍສານຈະດັງເທິງໜ້າຈໍລັອກຄືສາຍທຳມະດາ.\n\nເງິນ: ການຈ່າຍເງິນ, ທິບ, ການໂອນເງິນໃນກະເປົາເງິນ, ໃບບິນ ແລະ ລາຍງານ.\n\nຄວາມປອດໄພ: ການກວດຄວາມປອດໄພລະຫວ່າງການເດີນທາງ ແລະ ຂ່າວສານຈາກທີມຄວາມປອດໄພຂອງພວກເຮົາ.\n\nຂ່າວສານ ແລະ ຂໍ້ສະເໜີຈາກ GET.ride: ປະກາດ ແລະ ໂປຣໂມຊັນເປັນບາງຄັ້ງ, ບາງເທື່ອສະເພາະພື້ນທີ່ຂອງທ່ານ, ທັງເປັນການແຈ້ງເຕືອນ ແລະ SMS ໄປຫາເບີຂອງທ່ານ. ປິດໄວ້ເວັ້ນເສຍແຕ່ທ່ານເລືອກ \"ສົ່ງຂ່າວສານ ແລະ ຂໍ້ສະເໜີໃຫ້ຂ້ອຍ\" ລຸ່ມນີ້; ເປີດ ຫຼື ປິດໄດ້ທຸກເວລາໃນ ການຕັ້ງຄ່າ > ການແຈ້ງເຕືອນ > ຂ່າວສານ ແລະ ຂໍ້ສະເໜີ, ຫຼື ຕອບ STOP ໃນ SMS ໂປຣໂມຊັນ. ຂໍ້ຄວາມກ່ຽວກັບການເດີນທາງ, ຄວາມປອດໄພ, ການຈ່າຍເງິນ ແລະ ບັນຊີຈະສົ່ງຮອດສະເໝີ.\n\nທາງເລືອກຂອງທ່ານ: ທ່ານປິດການແຈ້ງເຕືອນໃນການຕັ້ງຄ່າໂທລະສັບໄດ້ທຸກເວລາ. ຖ້າປິດ, ທ່ານອາດພາດຂໍ້ສະເໜີຈາກຄົນຂັບ, ການມາຮອດຂອງຄົນຂັບ, ແລະ ຄຳຂໍໃໝ່ເມື່ອເປັນຄົນຂັບ.';
 
   @override
-  String get kStoreReviewPermBluetoothTitle => 'Nearby devices (Bluetooth)';
+  String get kStoreReviewPermBluetoothTitle => 'ອຸປະກອນໃກ້ຄຽງ (Bluetooth)';
 
   @override
   String get kStoreReviewPermBluetoothWhy =>
-      'Bluetooth connects your phone to devices close by. It is never used to find where you are.\n\nPickup and trip check (passengers and drivers, where GET.ride has turned it on): your phone and your driver\'s phone check that they are next to each other, to confirm you are getting into the right car, that you are still together during the trip, and in some places to start the trip without typing the code. Each phone sends a short code that changes every trip and never contains your name or phone number. If the network drops, chat messages with your driver or passenger can go phone to phone.\n\nDriver equipment (drivers): an OBD-II reader for the car\'s speed and distance (Meter Digital), and a receipt printer.\n\nWhen it runs: only around your trip, or while a device is connected.\n\nYour choice: if you say no, you type the trip code instead, and drivers can use the app without a reader or printer.';
+      'Bluetooth ເຊື່ອມໂທລະສັບຂອງທ່ານກັບອຸປະກອນທີ່ຢູ່ໃກ້. ມັນບໍ່ເຄີຍໃຊ້ເພື່ອຊອກຫາຕຳແໜ່ງຂອງທ່ານ.\n\nການກວດຕອນຮັບ ແລະ ລະຫວ່າງການເດີນທາງ (ຜູ້ໂດຍສານ ແລະ ຄົນຂັບ, ໃນບ່ອນທີ່ GET.ride ເປີດໃຊ້): ໂທລະສັບຂອງທ່ານ ແລະ ຂອງຄົນຂັບກວດວ່າຢູ່ໃກ້ກັນ, ເພື່ອຢືນຢັນວ່າທ່ານຂຶ້ນລົດຖືກຄັນ, ຍັງຢູ່ນຳກັນລະຫວ່າງການເດີນທາງ, ແລະ ໃນບາງບ່ອນໃຊ້ເລີ່ມການເດີນທາງໂດຍບໍ່ຕ້ອງພິມລະຫັດ. ໂທລະສັບແຕ່ລະເຄື່ອງສົ່ງລະຫັດສັ້ນທີ່ປ່ຽນທຸກການເດີນທາງ ແລະ ບໍ່ມີຊື່ ຫຼື ເບີໂທລະສັບຂອງທ່ານ. ຖ້າເຄືອຂ່າຍຫຼຸດ, ຂໍ້ຄວາມແຊັດກັບຄົນຂັບ ຫຼື ຜູ້ໂດຍສານຈະສົ່ງຈາກໂທລະສັບຫາໂທລະສັບໄດ້.\n\nອຸປະກອນຂອງຄົນຂັບ (ຄົນຂັບ): ເຄື່ອງອ່ານ OBD-II ສຳລັບຄວາມໄວ ແລະ ໄລຍະທາງຂອງລົດ (Meter Digital), ແລະ ເຄື່ອງພິມໃບບິນ.\n\nເຮັດວຽກເມື່ອໃດ: ສະເພາະຊ່ວງການເດີນທາງຂອງທ່ານ, ຫຼື ຂະນະເຊື່ອມຕໍ່ອຸປະກອນຢູ່.\n\nທາງເລືອກຂອງທ່ານ: ຖ້າທ່ານປະຕິເສດ, ໃຫ້ພິມລະຫັດການເດີນທາງແທນ, ແລະ ຄົນຂັບໃຊ້ແອັບໄດ້ໂດຍບໍ່ມີເຄື່ອງອ່ານ ຫຼື ເຄື່ອງພິມ.';
 
   @override
-  String get kStoreReviewPermCallsTitle => 'Calls running in the background';
+  String get kStoreReviewPermCallsTitle => 'ການໂທທີ່ເຮັດວຽກເບື້ອງຫຼັງ';
 
   @override
   String get kStoreReviewPermCallsWhy =>
-      'GET.ride has its own in-app calls, so your phone number stays private. You can call your driver or passenger about the pickup, and our support team.\n\nWhat it is used for:\n• Keeping a call connected when you switch to another app, such as maps or messages, or when the screen turns off.\n• Ringing you for a call from your driver or passenger, like a normal phone call, even when GET.ride is in the background.\n• Keeping the microphone and speaker working for that call only.\n\nWhat you will see: your phone shows that a GET.ride call is on for as long as it lasts.\n\nWhen it stops: as soon as the call ends. Nothing runs for calls when there is no call.\n\nWho can hear it: only you and the person on the call. Calls are not recorded (Audio protection, if you or your driver turned it on, records the sound in the car during a trip: see Microphone).';
+      'GET.ride ມີການໂທໃນແອັບຂອງຕົນເອງ, ເບີໂທລະສັບຂອງທ່ານຈຶ່ງເປັນສ່ວນຕົວ. ທ່ານໂທຫາຄົນຂັບ ຫຼື ຜູ້ໂດຍສານເລື່ອງການຮັບ, ແລະ ໂທຫາທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາໄດ້.\n\nໃຊ້ເຮັດຫຍັງ:\n• ໃຫ້ສາຍຍັງເຊື່ອມຕໍ່ຢູ່ເມື່ອທ່ານສະຫຼັບໄປແອັບອື່ນ ເຊັ່ນ ແຜນທີ່ ຫຼື ຂໍ້ຄວາມ, ຫຼື ເມື່ອໜ້າຈໍດັບ.\n• ໃຫ້ສາຍຈາກຄົນຂັບ ຫຼື ຜູ້ໂດຍສານດັງຄືສາຍໂທລະສັບທຳມະດາ, ເຖິງແມ່ນ GET.ride ເຮັດວຽກຢູ່ເບື້ອງຫຼັງ.\n• ໃຫ້ໄມໂຄຣໂຟນ ແລະ ລຳໂພງເຮັດວຽກສະເພາະສຳລັບສາຍນັ້ນ.\n\nສິ່ງທີ່ທ່ານຈະເຫັນ: ໂທລະສັບຈະສະແດງວ່າມີສາຍ GET.ride ຢູ່ຕະຫຼອດການໂທ.\n\nຢຸດເມື່ອໃດ: ທັນທີທີ່ວາງສາຍ. ບໍ່ມີຫຍັງເຮັດວຽກເມື່ອບໍ່ມີສາຍ.\n\nໃຜໄດ້ຍິນ: ສະເພາະທ່ານ ແລະ ຄູ່ສົນທະນາ. ບໍ່ມີການບັນທຶກການໂທ (ການປ້ອງກັນດ້ວຍສຽງ, ຖ້າທ່ານ ຫຼື ຄົນຂັບເປີດໄວ້, ຈະບັນທຶກສຽງໃນລົດລະຫວ່າງການເດີນທາງ: ເບິ່ງ ໄມໂຄຣໂຟນ).';
 
   @override
-  String get kStoreReviewPermPhotosTitle => 'Photos and files';
+  String get kStoreReviewPermPhotosTitle => 'ຮູບພາບ ແລະ ໄຟລ໌';
 
   @override
   String get kStoreReviewPermPhotosWhy =>
-      'GET.ride opens your photos or files only when you tap a button to attach, upload or save something. You can give access to selected photos only. It sees only what you pick, never the rest of your gallery or folders.\n\nChoosing a photo or file you already have:\n• Your profile photo.\n• Photos of your documents and vehicle for your driver account.\n• A photo or file in chat with your driver, passenger or our support team.\n• A photo of a parcel, a pet or a lost item.\n• A driver\'s QR code saved as a picture.\n• Business accounts: invoices and company documents.\n\nSaving to your phone: receipts, meter receipts, invoices and driver statements you choose to download, as PDF.\n\nWho can see them: documents: the GET.ride review team only, in private storage. Chat photos and files: the person you send them to, and our support team if you report a problem. Your profile photo: your driver or passenger during a trip.\n\nYour choice: if you say no, you can still take a new photo with the camera instead, and use the rest of the app.';
+      'GET.ride ເປີດຮູບພາບ ຫຼື ໄຟລ໌ຂອງທ່ານສະເພາະເມື່ອທ່ານແຕະປຸ່ມເພື່ອແນບ, ອັບໂຫຼດ ຫຼື ບັນທຶກບາງຢ່າງ. ທ່ານໃຫ້ສິດເຂົ້າເຖິງສະເພາະຮູບທີ່ເລືອກໄດ້. ແອັບເຫັນສະເພາະສິ່ງທີ່ທ່ານເລືອກ, ບໍ່ເຫັນສ່ວນອື່ນຂອງຄັງຮູບ ຫຼື ໂຟນເດີ.\n\nເລືອກຮູບພາບ ຫຼື ໄຟລ໌ທີ່ມີຢູ່:\n• ຮູບໂປຣໄຟລ໌ຂອງທ່ານ.\n• ຮູບເອກະສານ ແລະ ພາຫະນະສຳລັບບັນຊີຄົນຂັບ.\n• ຮູບພາບ ຫຼື ໄຟລ໌ໃນແຊັດກັບຄົນຂັບ, ຜູ້ໂດຍສານ ຫຼື ທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາ.\n• ຮູບພັດສະດຸ, ສັດລ້ຽງ ຫຼື ເຄື່ອງເສຍ.\n• QR ໂຄ້ດຂອງຄົນຂັບທີ່ບັນທຶກເປັນຮູບພາບ.\n• ບັນຊີທຸລະກິດ: ໃບແຈ້ງໜີ້ ແລະ ເອກະສານບໍລິສັດ.\n\nບັນທຶກລົງໂທລະສັບ: ໃບບິນ, ໃບບິນມິເຕີ, ໃບແຈ້ງໜີ້ ແລະ ລາຍງານຄົນຂັບທີ່ທ່ານເລືອກດາວໂຫຼດເປັນ PDF.\n\nໃຜເຫັນໄດ້: ເອກະສານ: ສະເພາະທີມກວດສອບຂອງ GET.ride, ໃນບ່ອນເກັບຂໍ້ມູນສ່ວນຕົວ. ຮູບພາບ ແລະ ໄຟລ໌ໃນແຊັດ: ຄົນທີ່ທ່ານສົ່ງໃຫ້, ແລະ ທີມຊ່ວຍເຫຼືອຂອງພວກເຮົາຖ້າທ່ານລາຍງານບັນຫາ. ຮູບໂປຣໄຟລ໌: ຄົນຂັບ ຫຼື ຜູ້ໂດຍສານຂອງທ່ານລະຫວ່າງການເດີນທາງ.\n\nທາງເລືອກຂອງທ່ານ: ຖ້າທ່ານປະຕິເສດ, ທ່ານຍັງຖ່າຍຮູບໃໝ່ດ້ວຍກ້ອງແທນໄດ້, ແລະ ໃຊ້ສ່ວນອື່ນຂອງແອັບໄດ້ຕາມປົກກະຕິ.';
 
   @override
-  String get kStoreReviewPermLocalNetworkTitle => 'Local network';
+  String get kStoreReviewPermLocalNetworkTitle => 'ເຄືອຂ່າຍທ້ອງຖິ່ນ';
 
   @override
   String get kStoreReviewPermLocalNetworkWhy =>
-      'iPhone only, for drivers: to reach a Wi-Fi OBD-II reader or a Wi-Fi receipt printer in the vehicle, for Meter Digital.\n\nWhen it runs: only while you connect to or use such a device. Nothing else on your network is read.\n\nYour choice: if you say no, use a Bluetooth reader or printer, or none.';
+      'ສະເພາະ iPhone, ສຳລັບຄົນຂັບ: ເພື່ອເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II ແບບ Wi-Fi ຫຼື ເຄື່ອງພິມໃບບິນແບບ Wi-Fi ໃນລົດ, ສຳລັບ Meter Digital.\n\nເຮັດວຽກເມື່ອໃດ: ສະເພາະຂະນະເຊື່ອມຕໍ່ ຫຼື ໃຊ້ອຸປະກອນດັ່ງກ່າວ. ບໍ່ມີການອ່ານສິ່ງອື່ນໃນເຄືອຂ່າຍຂອງທ່ານ.\n\nທາງເລືອກຂອງທ່ານ: ຖ້າທ່ານປະຕິເສດ, ໃຫ້ໃຊ້ເຄື່ອງອ່ານ ຫຼື ເຄື່ອງພິມແບບ Bluetooth, ຫຼື ບໍ່ໃຊ້ເລີຍ.';
 
   @override
-  String get kStoreReviewTourRiderHomeTitle => 'Home';
+  String get kStoreReviewTourRiderHomeTitle => 'ໜ້າຫຼັກ';
 
   @override
   String get kStoreReviewTourRiderHomeBody =>
-      'This is a passenger\'s home: the map around you, and the booking panel. Everything in this account is simulated: no real driver, rider or payment is involved.';
+      'ນີ້ແມ່ນໜ້າຫຼັກຂອງຜູ້ໂດຍສານ: ແຜນທີ່ອ້ອມຕົວທ່ານ, ແລະ ແຜງການຈອງ. ທຸກຢ່າງໃນບັນຊີນີ້ເປັນການຈຳລອງ: ບໍ່ມີຄົນຂັບ, ຜູ້ໂດຍສານ ຫຼື ການຈ່າຍເງິນແທ້.';
 
   @override
-  String get kStoreReviewTourRiderPickADestinationTitle => 'Pick a destination';
+  String get kStoreReviewTourRiderPickADestinationTitle => 'ເລືອກຈຸດໝາຍ';
 
   @override
   String get kStoreReviewTourRiderPickADestinationBody =>
-      'Tap \"Where to?\" and choose a place. The pickup is where you are; you can move it.';
+      'ແຕະ \"ໄປໃສ?\" ແລ້ວເລືອກສະຖານທີ່. ຈຸດຮັບແມ່ນບ່ອນທີ່ທ່ານຢູ່; ທ່ານຍ້າຍໄດ້.';
 
   @override
-  String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Fare and vehicles';
+  String get kStoreReviewTourRiderFareAndVehiclesTitle =>
+      'ຄ່າໂດຍສານ ແລະ ພາຫະນະ';
 
   @override
   String get kStoreReviewTourRiderFareAndVehiclesBody =>
-      'Each vehicle type shows its fare for the trip. Pick one, and how you pay.';
+      'ພາຫະນະແຕ່ລະປະເພດສະແດງຄ່າໂດຍສານຂອງການເດີນທາງ. ເລືອກໜຶ່ງປະເພດ, ແລະ ວິທີຈ່າຍເງິນ.';
 
   @override
-  String get kStoreReviewTourRiderRequestARideTitle => 'Request a ride';
+  String get kStoreReviewTourRiderRequestARideTitle => 'ຂໍການເດີນທາງ';
 
   @override
   String get kStoreReviewTourRiderRequestARideBody =>
-      'Tap \"Find driver\". In this demo the request stays on this phone; no real driver gets it.';
+      'ແຕະ \"ຊອກຫາຄົນຂັບ\". ໃນການສາທິດນີ້ ຄຳຂໍຈະຢູ່ໃນໂທລະສັບເຄື່ອງນີ້; ບໍ່ມີຄົນຂັບແທ້ໄດ້ຮັບ.';
 
   @override
-  String get kStoreReviewTourRiderDriverOffersTitle => 'Driver offers';
+  String get kStoreReviewTourRiderDriverOffersTitle => 'ຂໍ້ສະເໜີຈາກຄົນຂັບ';
 
   @override
   String get kStoreReviewTourRiderDriverOffersBody =>
-      'Simulated drivers answer: each offer slides in with the driver, the car, the time to you and the price. Accept one. Offers you leave slide away.';
+      'ຄົນຂັບຈຳລອງຕອບກັບ: ຂໍ້ສະເໜີແຕ່ລະລາຍການເລື່ອນເຂົ້າມາພ້ອມຄົນຂັບ, ລົດ, ເວລາທີ່ຈະມາຮອດທ່ານ ແລະ ລາຄາ. ຍອມຮັບໜຶ່ງລາຍການ. ຂໍ້ສະເໜີທີ່ທ່ານບໍ່ເລືອກຈະເລື່ອນອອກໄປ.';
 
   @override
-  String get kStoreReviewTourRiderDriverOnTheWayTitle => 'Driver on the way';
+  String get kStoreReviewTourRiderDriverOnTheWayTitle => 'ຄົນຂັບກຳລັງມາ';
 
   @override
   String get kStoreReviewTourRiderDriverOnTheWayBody =>
-      'The trip screen shows the car driving to your pickup and when it will arrive.';
+      'ໜ້າການເດີນທາງສະແດງລົດທີ່ກຳລັງຂັບມາຫາຈຸດຮັບຂອງທ່ານ ແລະ ເວລາທີ່ຈະມາຮອດ.';
 
   @override
   String get kStoreReviewTourRiderTripInProgressAndArrivalTitle =>
-      'Trip in progress and arrival';
+      'ລະຫວ່າງການເດີນທາງ ແລະ ການມາຮອດ';
 
   @override
   String get kStoreReviewTourRiderTripInProgressAndArrivalBody =>
-      'Once picked up, the car follows the route to your destination, and you are told when you arrive.';
+      'ເມື່ອຮັບແລ້ວ, ລົດຈະຂັບຕາມເສັ້ນທາງໄປຫາຈຸດໝາຍ, ແລະ ທ່ານຈະໄດ້ຮັບແຈ້ງເມື່ອມາຮອດ.';
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptTitle =>
-      'Pay, rate and receipt';
+      'ຈ່າຍເງິນ, ໃຫ້ຄະແນນ ແລະ ໃບບິນ';
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptBody =>
-      'At the end you pay (simulated here), rate the driver, and the receipt is kept under Trips.';
+      'ຕອນຈົບ ທ່ານຈ່າຍເງິນ (ຈຳລອງຢູ່ນີ້), ໃຫ້ຄະແນນຄົນຂັບ, ແລະ ໃບບິນຈະເກັບໄວ້ໃນ ປະຫວັດການເດີນທາງ.';
 
   @override
-  String get kStoreReviewTourRiderScheduledRidesTitle => 'Scheduled rides';
+  String get kStoreReviewTourRiderScheduledRidesTitle =>
+      'ການເດີນທາງທີ່ຈອງລ່ວງໜ້າ';
 
   @override
   String get kStoreReviewTourRiderScheduledRidesBody =>
-      'Book a ride for later: pick the date and time on the booking panel. Your bookings are listed here.';
+      'ຈອງການເດີນທາງລ່ວງໜ້າ: ເລືອກວັນ ແລະ ເວລາໃນແຜງການຈອງ. ການຈອງຂອງທ່ານຈະສະແດງຢູ່ນີ້.';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
-      'Hire by time and City to City';
+      'ເໝົາຕາມເວລາ ແລະ City to City';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
-      'On the booking panel, \"Hire by time\" books a driver and car by the hour, day, week or month, and City to City books a long trip between cities. Demo drivers answer both.';
+      'ໃນແຜງການຈອງ, \"ເໝົາຕາມເວລາ\" ຈະຈອງຄົນຂັບ ແລະ ລົດລາຍຊົ່ວໂມງ, ມື້, ອາທິດ ຫຼື ເດືອນ, ແລະ City to City ຈະຈອງການເດີນທາງໄກລະຫວ່າງເມືອງ. ຄົນຂັບສາທິດຕອບທັງສອງແບບ.';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightTitle =>
-      'Courier and Freight';
+      'Courier ແລະ ຂົນສົ່ງສິນຄ້າ';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'On the home page, Courier sends a parcel and Freight moves goods by van or lorry. Demo couriers and drivers send offers and deliver.';
+      'ໃນໜ້າຫຼັກ, Courier ໃຊ້ສົ່ງພັດສະດຸ ແລະ ຂົນສົ່ງສິນຄ້າໃຊ້ຂົນເຄື່ອງດ້ວຍລົດຕູ້ ຫຼື ລົດບັນທຸກ. ຜູ້ສົ່ງເຄື່ອງ ແລະ ຄົນຂັບສາທິດຈະສົ່ງຂໍ້ສະເໜີ ແລະ ຈັດສົ່ງ.';
 
   @override
-  String get kStoreReviewTourRiderChatAndCallTitle => 'Chat and call';
+  String get kStoreReviewTourRiderChatAndCallTitle => 'ແຊັດ ແລະ ໂທ';
 
   @override
   String get kStoreReviewTourRiderChatAndCallBody =>
-      'On a demo trip, Chat and Call reach the demo driver: the chat answers and the call connects, with no real message or call.';
+      'ໃນການເດີນທາງສາທິດ, ແຊັດ ແລະ ໂທຈະຕິດຕໍ່ຄົນຂັບສາທິດ: ແຊັດຈະຕອບກັບ ແລະ ສາຍຈະເຊື່ອມຕໍ່, ໂດຍບໍ່ມີຂໍ້ຄວາມ ຫຼື ການໂທແທ້.';
 
   @override
   String get kStoreReviewTourRiderFamilyTitle => 'Family';
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family lets a host book and pay rides for family members, with limits, a pickup code for children and trip sharing that every member can see. Here you host a demo family with two members.';
+      'Family ໃຫ້ເຈົ້າຂອງຈອງ ແລະ ຈ່າຍຄ່າເດີນທາງໃຫ້ສະມາຊິກຄອບຄົວ, ພ້ອມວົງເງິນ, ລະຫັດຮັບສຳລັບເດັກ ແລະ ການແບ່ງປັນການເດີນທາງທີ່ສະມາຊິກທຸກຄົນເຫັນໄດ້. ຢູ່ນີ້ທ່ານເປັນເຈົ້າຂອງຄອບຄົວສາທິດທີ່ມີສະມາຊິກສອງຄົນ.';
 
   @override
-  String get kStoreReviewTourRiderWalletTitle => 'Wallet';
+  String get kStoreReviewTourRiderWalletTitle => 'ກະເປົາເງິນ';
 
   @override
   String get kStoreReviewTourRiderWalletBody =>
-      'GET.wallet pays for rides and tips. Top up and pay from the demo balance, and pay a shop by QR from How it works > Try every feature. No real money moves.';
+      'GET.wallet ໃຊ້ຈ່າຍຄ່າເດີນທາງ ແລະ ທິບ. ເຕີມເງິນ ແລະ ຈ່າຍຈາກຍອດເງິນສາທິດ, ແລະ ຈ່າຍຮ້ານຄ້າດ້ວຍ QR ຈາກ ວິທີໃຊ້ງານ > ລອງທຸກຄຸນສົມບັດ. ບໍ່ມີເງິນແທ້ເຄື່ອນໄຫວ.';
 
   @override
-  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'Safety and SOS';
+  String get kStoreReviewTourRiderSafetyAndSOSTitle => 'ຄວາມປອດໄພ ແລະ SOS';
 
   @override
   String get kStoreReviewTourRiderSafetyAndSOSBody =>
-      'Emergency contacts, trip sharing and the SOS button live here. In a real trip SOS alerts our safety team. Tap Emergency SOS to see every step: in this demo nothing is sent to anyone.';
+      'ຜູ້ຕິດຕໍ່ສຸກເສີນ, ການແບ່ງປັນການເດີນທາງ ແລະ ປຸ່ມ SOS ຢູ່ນີ້. ໃນການເດີນທາງແທ້ SOS ຈະແຈ້ງທີມຄວາມປອດໄພຂອງພວກເຮົາ. ແຕະ SOS ສຸກເສີນ ເພື່ອເບິ່ງທຸກຂັ້ນຕອນ: ໃນການສາທິດນີ້ບໍ່ມີການສົ່ງຫຍັງຫາໃຜ.';
 
   @override
-  String get kStoreReviewTourRiderHelpAndSupportTitle => 'Help and support';
+  String get kStoreReviewTourRiderHelpAndSupportTitle =>
+      'ຊ່ວຍເຫຼືອ ແລະ ສະໜັບສະໜູນ';
 
   @override
   String get kStoreReviewTourRiderHelpAndSupportBody =>
-      'Chat with us opens a demo support chat that answers. Nothing is sent to our team.';
+      'ແຊັດກັບພວກເຮົາ ຈະເປີດແຊັດຝ່າຍຊ່ວຍເຫຼືອສາທິດທີ່ຕອບກັບໄດ້. ບໍ່ມີຫຍັງສົ່ງຫາທີມຂອງພວກເຮົາ.';
 
   @override
-  String get kStoreReviewTourRiderTryEveryFeatureTitle => 'Try every feature';
+  String get kStoreReviewTourRiderTryEveryFeatureTitle => 'ລອງທຸກຄຸນສົມບັດ';
 
   @override
   String get kStoreReviewTourRiderTryEveryFeatureBody =>
-      'Menu > How it works > Try every feature lists every feature with how to try it and a button to open it.';
+      'ເມນູ > ວິທີໃຊ້ງານ > ລອງທຸກຄຸນສົມບັດ ສະແດງທຸກຄຸນສົມບັດພ້ອມວິທີລອງ ແລະ ປຸ່ມເປີດ.';
 
   @override
-  String get kStoreReviewTourDriverGoOnlineTitle => 'Go online';
+  String get kStoreReviewTourDriverGoOnlineTitle => 'ອອນລາຍ';
 
   @override
   String get kStoreReviewTourDriverGoOnlineBody =>
-      'This is driver mode. Turn on the switch to go online. The app first explains why it needs your location all the time, then asks. This demo driver never reaches real riders.';
+      'ນີ້ແມ່ນໂໝດຄົນຂັບ. ເປີດສະວິດເພື່ອອອນລາຍ. ແອັບຈະອະທິບາຍກ່ອນວ່າເປັນຫຍັງຕ້ອງໃຊ້ຕຳແໜ່ງຂອງທ່ານຕະຫຼອດເວລາ, ແລ້ວຈຶ່ງຂໍອະນຸຍາດ. ຄົນຂັບສາທິດນີ້ຈະບໍ່ຕິດຕໍ່ກັບຜູ້ໂດຍສານແທ້.';
 
   @override
-  String get kStoreReviewTourDriverARequestArrivesTitle => 'A request arrives';
+  String get kStoreReviewTourDriverARequestArrivesTitle => 'ມີຄຳຂໍເຂົ້າມາ';
 
   @override
   String get kStoreReviewTourDriverARequestArrivesBody =>
-      'While online, simulated ride requests come in with the pickup, drop-off, distance and fare. Accept one.';
+      'ຂະນະອອນລາຍ, ຄຳຂໍການເດີນທາງຈຳລອງຈະເຂົ້າມາພ້ອມຈຸດຮັບ, ຈຸດສົ່ງ, ໄລຍະທາງ ແລະ ຄ່າໂດຍສານ. ຍອມຮັບໜຶ່ງຄຳຂໍ.';
 
   @override
-  String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
-      'Offer your own fare';
+  String get kStoreReviewTourDriverOfferYourOwnFareTitle => 'ສະເໜີຄ່າໂດຍສານເອງ';
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareBody =>
-      'On a request, Offer a fare sends your own price. The demo passenger takes it (up to 30% more) or says no.';
+      'ໃນຄຳຂໍ, ສະເໜີຄ່າໂດຍສານ ຈະສົ່ງລາຄາຂອງທ່ານເອງ. ຜູ້ໂດຍສານສາທິດຈະຮັບ (ສູງກວ່າໄດ້ເຖິງ 30%) ຫຼື ປະຕິເສດ.';
 
   @override
-  String get kStoreReviewTourDriverNavigateToThePickupTitle =>
-      'Navigate to the pickup';
+  String get kStoreReviewTourDriverNavigateToThePickupTitle => 'ນຳທາງໄປຈຸດຮັບ';
 
   @override
   String get kStoreReviewTourDriverNavigateToThePickupBody =>
-      'The trip screen drives you to the passenger (simulated) and opens your navigation app if you want.';
+      'ໜ້າການເດີນທາງຈະພາທ່ານໄປຫາຜູ້ໂດຍສານ (ຈຳລອງ) ແລະ ເປີດແອັບນຳທາງຂອງທ່ານຖ້າຕ້ອງການ.';
 
   @override
-  String get kStoreReviewTourDriverStartTheTripTitle => 'Start the trip';
+  String get kStoreReviewTourDriverStartTheTripTitle => 'ເລີ່ມການເດີນທາງ';
 
   @override
   String get kStoreReviewTourDriverStartTheTripBody =>
-      'At the pickup, tap Start trip once the passenger is in.';
+      'ທີ່ຈຸດຮັບ, ແຕະ ເລີ່ມການເດີນທາງ ເມື່ອຜູ້ໂດຍສານຂຶ້ນລົດແລ້ວ.';
 
   @override
-  String get kStoreReviewTourDriverCompleteTheTripTitle => 'Complete the trip';
+  String get kStoreReviewTourDriverCompleteTheTripTitle => 'ຈົບການເດີນທາງ';
 
   @override
   String get kStoreReviewTourDriverCompleteTheTripBody =>
-      'At the drop-off, complete the trip and collect the fare.';
+      'ທີ່ຈຸດສົ່ງ, ຈົບການເດີນທາງ ແລະ ເກັບຄ່າໂດຍສານ.';
 
   @override
-  String get kStoreReviewTourDriverEarningsTitle => 'Earnings';
+  String get kStoreReviewTourDriverEarningsTitle => 'ລາຍໄດ້';
 
   @override
   String get kStoreReviewTourDriverEarningsBody =>
-      'Earnings shows what you made by day and week (empty for this demo account: demo fares go to the demo GET.credit in Wallet).';
+      'ລາຍໄດ້ສະແດງສິ່ງທີ່ທ່ານໄດ້ຮັບລາຍວັນ ແລະ ລາຍອາທິດ (ວ່າງສຳລັບບັນຊີສາທິດນີ້: ຄ່າໂດຍສານສາທິດຈະເຂົ້າ GET.credit ສາທິດໃນກະເປົາເງິນ).';
 
   @override
-  String get kStoreReviewTourDriverStatementsTitle => 'Statements';
+  String get kStoreReviewTourDriverStatementsTitle => 'ລາຍງານ';
 
   @override
   String get kStoreReviewTourDriverStatementsBody =>
-      'Monthly statements list every trip, fee and payout.';
+      'ລາຍງານລາຍເດືອນສະແດງທຸກການເດີນທາງ, ຄ່າທຳນຽມ ແລະ ການຈ່າຍເງິນ.';
 
   @override
   String get kStoreReviewTourDriverGETCreditTitle => 'GET.credit';
 
   @override
   String get kStoreReviewTourDriverGETCreditBody =>
-      'GET.credit is the driver\'s balance that commission and fees come from. Move demo GET.wallet money into it with Recharge; demo fares arrive here too.';
+      'GET.credit ແມ່ນຍອດເງິນຂອງຄົນຂັບທີ່ໃຊ້ຫັກຄ່າຄອມມິດຊັນ ແລະ ຄ່າທຳນຽມ. ໂອນເງິນ GET.wallet ສາທິດເຂົ້າມາດ້ວຍ ເຕີມເງິນ; ຄ່າໂດຍສານສາທິດກໍເຂົ້າມາຢູ່ນີ້ເຊັ່ນກັນ.';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
-      'Documents and permits';
+      'ເອກະສານ ແລະ ໃບອະນຸຍາດ';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
-      'A driver\'s licence, vehicle documents and permits, with their expiry dates, are kept here.';
+      'ໃບຂັບຂີ່, ເອກະສານພາຫະນະ ແລະ ໃບອະນຸຍາດຂອງຄົນຂັບ, ພ້ອມວັນໝົດອາຍຸ, ເກັບໄວ້ຢູ່ນີ້.';
 
   @override
   String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
 
   @override
   String get kStoreReviewTourDriverMyGiGBody =>
-      'myGiG lets a driver take a passenger who stops them on the street, priced by the app. Enter where they are going and send: the demo passenger accepts and the trip starts.';
+      'myGiG ໃຫ້ຄົນຂັບຮັບຜູ້ໂດຍສານທີ່ໂບກລົດເທິງຖະໜົນ, ໂດຍແອັບຄິດລາຄາໃຫ້. ໃສ່ຈຸດໝາຍຂອງເຂົາເຈົ້າແລ້ວສົ່ງ: ຜູ້ໂດຍສານສາທິດຈະຍອມຮັບ ແລະ ການເດີນທາງເລີ່ມຕົ້ນ.';
 
   @override
-  String get kStoreReviewTourDriverScheduledJobsTitle => 'Scheduled jobs';
+  String get kStoreReviewTourDriverScheduledJobsTitle => 'ວຽກທີ່ຈອງລ່ວງໜ້າ';
 
   @override
   String get kStoreReviewTourDriverScheduledJobsBody =>
-      'Bookings for later that a driver can take: accept a demo booking, or give it back.';
+      'ການຈອງລ່ວງໜ້າທີ່ຄົນຂັບຮັບໄດ້: ຍອມຮັບການຈອງສາທິດ, ຫຼື ສົ່ງຄືນ.';
 
   @override
-  String get kStoreReviewTourDriverPreferencesTitle => 'Preferences';
+  String get kStoreReviewTourDriverPreferencesTitle => 'ການຕັ້ງຄ່າຄວາມຕ້ອງການ';
 
   @override
   String get kStoreReviewTourDriverPreferencesBody =>
-      'Choose the services you take, and your request preferences.';
+      'ເລືອກບໍລິການທີ່ທ່ານຮັບ, ແລະ ຄວາມຕ້ອງການດ້ານຄຳຂໍຂອງທ່ານ.';
 
   @override
   String kStoreReviewStep(String step, String count) {
-    return 'Step $step of $count';
+    return 'ຂັ້ນຕອນທີ $step ຈາກ $count';
   }
 
   @override
-  String get kVehicleOnboardingStepPlate => 'Grant';
+  String get kVehicleOnboardingStepPlate => 'ໃບທະບຽນລົດ';
 
   @override
-  String get kVehicleOnboardingStepMakeModel => 'Make & model';
+  String get kVehicleOnboardingStepMakeModel => 'ຍີ່ຫໍ້ ແລະ ລຸ້ນ';
 
   @override
-  String get kVehicleOnboardingStepYearColor => 'Year & colour';
+  String get kVehicleOnboardingStepYearColor => 'ປີ ແລະ ສີ';
 
   @override
-  String get kVehicleOnboardingStepPhotos => 'Photos';
+  String get kVehicleOnboardingStepPhotos => 'ຮູບພາບ';
 
   @override
-  String get kVehicleOnboardingStepOwner => 'Owner';
+  String get kVehicleOnboardingStepOwner => 'ເຈົ້າຂອງ';
 
   @override
-  String get kVehicleOnboardingStepDocuments => 'Documents';
+  String get kVehicleOnboardingStepDocuments => 'ເອກະສານ';
 
   @override
-  String get kVehicleOnboardingStepDone => 'Submitted';
+  String get kVehicleOnboardingStepDone => 'ສົ່ງແລ້ວ';
 
   @override
-  String get kVehicleOnboardingYearColor =>
-      'Please enter both the year and the colour.';
+  String get kVehicleOnboardingYearColor => 'ກະລຸນາໃສ່ທັງປີ ແລະ ສີ.';
 
   @override
   String kVehicleOnboardingYearDigits(String min, String max) {
-    return 'Enter the year as 4 digits, from $min to $max.';
+    return 'ໃສ່ປີເປັນຕົວເລກ 4 ຫຼັກ, ແຕ່ $min ຫາ $max.';
   }
 
   @override
   String get kVehicleOnboardingOwnVehicle =>
-      'Please tell us whether this is your own vehicle.';
+      'ກະລຸນາບອກພວກເຮົາວ່ານີ້ແມ່ນພາຫະນະຂອງທ່ານເອງຫຼືບໍ່.';
 
   @override
   String get kVehicleOnboardingOwnerFields =>
-      'Please enter the owner\'s name, phone and ID number.';
+      'ກະລຸນາໃສ່ຊື່, ໂທລະສັບ ແລະ ເລກບັດປະຈຳຕົວຂອງເຈົ້າຂອງ.';
 
   @override
-  String get kVehicleOnboardingBlocked => 'Blocked';
+  String get kVehicleOnboardingBlocked => 'ຖືກບລັອກ';
 
   @override
   String get kVehicleOnboardingBlockedBody =>
-      'This vehicle has been blocked. Please contact support.';
+      'ພາຫະນະນີ້ຖືກບລັອກ. ກະລຸນາຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ.';
 
   @override
-  String get kVehicleOnboardingRejected => 'Rejected';
+  String get kVehicleOnboardingRejected => 'ຖືກປະຕິເສດ';
 
   @override
   String get kVehicleOnboardingRejectedBody =>
-      'This vehicle was rejected. Check the documents below and upload any rejected ones again.';
+      'ພາຫະນະນີ້ຖືກປະຕິເສດ. ກວດເອກະສານລຸ່ມນີ້ ແລ້ວອັບໂຫຼດເອກະສານທີ່ຖືກປະຕິເສດອີກຄັ້ງ.';
 
   @override
-  String get kVehicleOnboardingApproved => 'Approved';
+  String get kVehicleOnboardingApproved => 'ອະນຸມັດແລ້ວ';
 
   @override
   String get kVehicleOnboardingApprovedBody =>
-      'This vehicle is approved and ready to use.';
+      'ພາຫະນະນີ້ໄດ້ຮັບອະນຸມັດ ແລະ ພ້ອມໃຊ້ງານ.';
 
   @override
-  String get kVehicleOnboardingPending => 'Pending review';
+  String get kVehicleOnboardingPending => 'ລໍຖ້າການກວດສອບ';
 
   @override
   String get kVehicleOnboardingPendingBody =>
-      'An admin is reviewing the vehicle details and documents.';
+      'ຜູ້ດູແລລະບົບກຳລັງກວດສອບລາຍລະອຽດ ແລະ ເອກະສານຂອງພາຫະນະ.';
 
   @override
-  String get kVehicleOnboardingServiceMissing => 'Choose the vehicle service.';
+  String get kVehicleOnboardingServiceMissing => 'ເລືອກບໍລິການຂອງພາຫະນະ.';
 
   @override
   String kVehicleOnboardingNeededFor(String services) {
-    return 'Needed for $services: you can add it later';
+    return 'ຈຳເປັນສຳລັບ $services: ເພີ່ມພາຍຫຼັງໄດ້';
   }
 
   @override
   String kVehicleOnboardingAnd(String first, String second) {
-    return '$first and $second';
+    return '$first ແລະ $second';
   }
 
   @override
-  String get kAppPermissionsNotificationsTitle => 'Notifications';
+  String get kAppPermissionsNotificationsTitle => 'ການແຈ້ງເຕືອນ';
 
   @override
   String get kAppPermissionsNotificationsWhy =>
-      'Ride requests, calls and trip updates while GET.ride is closed.';
+      'ຄຳຂໍການເດີນທາງ, ການໂທ ແລະ ຂ່າວສານການເດີນທາງຂະນະ GET.ride ປິດຢູ່.';
 
   @override
-  String get kAppPermissionsLocationTitle => 'Location';
+  String get kAppPermissionsLocationTitle => 'ຕຳແໜ່ງ';
 
   @override
   String get kAppPermissionsLocationWhy =>
-      'Finding pickups, and sharing where you are while online or on a trip.';
+      'ຊອກຫາຈຸດຮັບ, ແລະ ແບ່ງປັນຕຳແໜ່ງຂອງທ່ານຂະນະອອນລາຍ ຫຼື ລະຫວ່າງການເດີນທາງ.';
 
   @override
-  String get kAppPermissionsMicrophoneTitle => 'Microphone';
+  String get kAppPermissionsMicrophoneTitle => 'ໄມໂຄຣໂຟນ';
 
   @override
   String get kAppPermissionsMicrophoneWhy =>
-      'Calls with your driver, passenger or support, voice notes, and trip audio recording if you turn it on.';
+      'ໂທຫາຄົນຂັບ, ຜູ້ໂດຍສານ ຫຼື ຝ່າຍຊ່ວຍເຫຼືອ, ຂໍ້ຄວາມສຽງ ແລະ ການບັນທຶກສຽງລະຫວ່າງການເດີນທາງ ຖ້າທ່ານເປີດໄວ້.';
 
   @override
-  String get kAppPermissionsCameraTitle => 'Camera';
+  String get kAppPermissionsCameraTitle => 'ກ້ອງຖ່າຍຮູບ';
 
   @override
   String get kAppPermissionsCameraWhy =>
-      'Scanning QR codes and photographing your documents.';
+      'ສະແກນລະຫັດ QR ແລະ ຖ່າຍຮູບເອກະສານຂອງທ່ານ.';
 
   @override
-  String get kAppPermissionsBluetoothTitle => 'Bluetooth';
+  String get kAppPermissionsBluetoothTitle => 'ບລູທູດ';
 
   @override
   String get kAppPermissionsBluetoothWhy =>
-      'OBD-II readers and receipt printers for Meter Digital.';
+      'ເຄື່ອງອ່ານ OBD-II ແລະ ເຄື່ອງພິມໃບບິນສຳລັບ Meter Digital.';
 
   @override
-  String get kAppPermissionsFullScreenCallsTitle => 'Full-screen calls';
+  String get kAppPermissionsFullScreenCallsTitle => 'ສາຍໂທເຕັມໜ້າຈໍ';
 
   @override
   String get kAppPermissionsFullScreenCallsWhy =>
-      'Ringing calls over the lock screen.';
+      'ສະແດງສາຍໂທເຂົ້າເທິງໜ້າຈໍລັອກ.';
 
   @override
-  String get kAppPermissionsStateAlways => 'Always';
+  String get kAppPermissionsStateAlways => 'ຕະຫຼອດເວລາ';
 
   @override
-  String get kAppPermissionsStateAllowed => 'Allowed';
+  String get kAppPermissionsStateAllowed => 'ອະນຸຍາດແລ້ວ';
 
   @override
-  String get kAppPermissionsStateWhileUsing => 'While using the app';
+  String get kAppPermissionsStateWhileUsing => 'ຂະນະໃຊ້ແອັບ';
 
   @override
-  String get kAppPermissionsStateOff => 'Off';
+  String get kAppPermissionsStateOff => 'ປິດ';
 
   @override
-  String get kAppPermissionsStateNotAsked => 'Not asked yet';
+  String get kAppPermissionsStateNotAsked => 'ຍັງບໍ່ໄດ້ຂໍ';
 
   @override
-  String get kAppPermissionsStateUnknown => 'Unknown';
+  String get kAppPermissionsStateUnknown => 'ບໍ່ຮູ້';
 
   @override
   String get kAppPermissionsBackgroundDisclosure =>
-      'GET.ride collects location data to enable trip tracking, safety and ride requests, even when the app is closed or not in use.\n\nWhen it is collected in the background:\n• During a trip, for passengers and drivers: so your driver or passenger, and our safety team, can see where the car is, and SOS can share your exact position.\n• While you are online as a driver: to send you ride requests near you, match you with the closest passenger, and record the trip route and distance for the fare, the receipt and your statements.\n• While Meter Digital is running (taxi drivers): to measure the trip for the meter fare.\n• Drivers who choose \"Allow all the time\" (Always on iPhone): approximate location about every 15 minutes, or when you move about 200 m, even when the app is closed, so our safety and support team can see where you last were if you need help.\n• Passengers: only during your own trip, from pickup to drop-off. Where GET.ride offers it, you can also turn on \"Share my last location with GET.ride safety when the app is closed\" in Settings: then the same check-ins run for you too, until you turn it off. Off unless you turn it on.\n\nWho can see it: your driver or passenger, only during your trip, and the GET.ride safety and support team (on its live map). It is never sold.\n\nYour choice: you can change it any time in your phone settings. With \"While using the app\", the 15-minute check-ins never run, and location is collected only while GET.ride is open or shows that you are online, on a trip or running the meter. Drivers may need \"Always\" to go online on some phones.';
+      'GET.ride ເກັບຂໍ້ມູນສະຖານທີ່ເພື່ອຕິດຕາມການເດີນທາງ, ຄວາມປອດໄພ ແລະ ຄຳຂໍເອີ້ນລົດ, ເຖິງແມ່ນແອັບຈະປິດຢູ່ ຫຼື ບໍ່ໄດ້ໃຊ້ງານ.\n\nເມື່ອໃດທີ່ເກັບຂໍ້ມູນໃນພື້ນຫຼັງ:\n• ລະຫວ່າງການເດີນທາງ, ສຳລັບຜູ້ໂດຍສານ ແລະ ຄົນຂັບ: ເພື່ອໃຫ້ຄົນຂັບ ຫຼື ຜູ້ໂດຍສານຂອງທ່ານ ແລະ ທີມຄວາມປອດໄພຂອງພວກເຮົາ ເຫັນວ່າລົດຢູ່ໃສ, ແລະ SOS ສາມາດແບ່ງປັນຕຳແໜ່ງທີ່ແນ່ນອນຂອງທ່ານໄດ້.\n• ຂະນະທີ່ທ່ານອອນລາຍເປັນຄົນຂັບ: ເພື່ອສົ່ງຄຳຂໍເອີ້ນລົດທີ່ຢູ່ໃກ້ທ່ານ, ຈັບຄູ່ທ່ານກັບຜູ້ໂດຍສານທີ່ໃກ້ທີ່ສຸດ, ແລະ ບັນທຶກເສັ້ນທາງ ແລະ ໄລຍະທາງສຳລັບຄ່າໂດຍສານ, ໃບບິນ ແລະ ລາຍງານຂອງທ່ານ.\n• ຂະນະທີ່ Meter Digital ເຮັດວຽກ (ຄົນຂັບແທັກຊີ): ເພື່ອວັດແທກການເດີນທາງສຳລັບຄ່າໂດຍສານຕາມມິເຕີ.\n• ຄົນຂັບທີ່ເລືອກ \"ອະນຸຍາດຕະຫຼອດເວລາ\" (ຕະຫຼອດເວລາ ໃນ iPhone): ຕຳແໜ່ງໂດຍປະມານທຸກໆປະມານ 15 ນາທີ, ຫຼື ເມື່ອທ່ານເຄື່ອນທີ່ປະມານ 200 ມ., ເຖິງແມ່ນແອັບຈະປິດຢູ່, ເພື່ອໃຫ້ທີມຄວາມປອດໄພ ແລະ ຝ່າຍຊ່ວຍເຫຼືອຂອງພວກເຮົາເຫັນບ່ອນທີ່ທ່ານຢູ່ຫຼ້າສຸດ ຖ້າທ່ານຕ້ອງການຄວາມຊ່ວຍເຫຼືອ.\n• ຜູ້ໂດຍສານ: ສະເພາະລະຫວ່າງການເດີນທາງຂອງທ່ານເອງ, ຈາກຈຸດຮັບເຖິງຈຸດສົ່ງ. ບ່ອນທີ່ GET.ride ມີບໍລິການນີ້, ທ່ານຍັງສາມາດເປີດ \"ແບ່ງປັນສະຖານທີ່ຫຼ້າສຸດຂອງຂ້ອຍກັບທີມຄວາມປອດໄພ GET.ride ເມື່ອແອັບປິດຢູ່\" ໃນການຕັ້ງຄ່າ: ຈາກນັ້ນການແຈ້ງຕຳແໜ່ງແບບດຽວກັນຈະເຮັດວຽກສຳລັບທ່ານນຳ, ຈົນກວ່າທ່ານຈະປິດ. ປິດໄວ້ ເວັ້ນເສຍແຕ່ທ່ານຈະເປີດ.\n\nໃຜເຫັນໄດ້: ຄົນຂັບ ຫຼື ຜູ້ໂດຍສານຂອງທ່ານ, ສະເພາະລະຫວ່າງການເດີນທາງຂອງທ່ານ, ແລະ ທີມຄວາມປອດໄພ ແລະ ຝ່າຍຊ່ວຍເຫຼືອຂອງ GET.ride (ເທິງແຜນທີ່ສົດ). ຂໍ້ມູນຈະບໍ່ຖືກຂາຍເດັດຂາດ.\n\nທາງເລືອກຂອງທ່ານ: ທ່ານສາມາດປ່ຽນໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າໂທລະສັບ. ຖ້າເລືອກ \"ຂະນະໃຊ້ແອັບ\", ການແຈ້ງຕຳແໜ່ງທຸກ 15 ນາທີຈະບໍ່ເຮັດວຽກ, ແລະ ຈະເກັບສະຖານທີ່ສະເພາະເມື່ອ GET.ride ເປີດຢູ່ ຫຼື ສະແດງວ່າທ່ານອອນລາຍ, ຢູ່ລະຫວ່າງການເດີນທາງ ຫຼື ກຳລັງໃຊ້ມິເຕີ. ຄົນຂັບອາດຕ້ອງເລືອກ \"ຕະຫຼອດເວລາ\" ເພື່ອອອນລາຍໃນໂທລະສັບບາງລຸ້ນ.';
 
   @override
-  String get kAppPermissionsBlockServiceOffTitle => 'Turn on Location';
+  String get kAppPermissionsBlockServiceOffTitle => 'ເປີດສະຖານທີ່';
 
   @override
   String get kAppPermissionsBlockServiceOffMessage =>
-      'Location is switched off on this phone.';
+      'ສະຖານທີ່ຖືກປິດຢູ່ໃນໂທລະສັບເຄື່ອງນີ້.';
 
   @override
-  String get kAppPermissionsBlockLocationNotAskedTitle => 'Allow location';
+  String get kAppPermissionsBlockLocationNotAskedTitle => 'ອະນຸຍາດສະຖານທີ່';
 
   @override
   String get kAppPermissionsBlockLocationNotAskedMessage =>
-      'GET.ride needs your location to find your pickup and the drivers near you.';
+      'GET.ride ຕ້ອງການສະຖານທີ່ຂອງທ່ານເພື່ອຊອກຫາຈຸດຮັບ ແລະ ຄົນຂັບທີ່ຢູ່ໃກ້ທ່ານ.';
 
   @override
   String get kAppPermissionsBlockLocationOffTitle =>
-      'Allow location in Settings';
+      'ອະນຸຍາດສະຖານທີ່ໃນການຕັ້ງຄ່າ';
 
   @override
   String get kAppPermissionsBlockLocationOffMessage =>
-      'Location is off for GET.ride. Turn it on in Settings.';
+      'ສະຖານທີ່ຖືກປິດສຳລັບ GET.ride. ເປີດມັນໃນການຕັ້ງຄ່າ.';
 
   @override
-  String get kAppPermissionsBlockAllTheTimeTitle => 'Location all the time';
+  String get kAppPermissionsBlockAllTheTimeTitle => 'ສະຖານທີ່ຕະຫຼອດເວລາ';
 
   @override
-  String get kAppPermissionsBlockNotPreciseTitle => 'Precise location';
+  String get kAppPermissionsBlockNotPreciseTitle => 'ສະຖານທີ່ທີ່ແນ່ນອນ';
 
   @override
   String get kAppPermissionsBlockNotPreciseMessage =>
-      'GET.ride is only allowed your approximate location, which can be a few kilometres from where you are. That is too rough to find your pickup, show the cars near you or follow a trip. Allow your precise location.';
+      'GET.ride ໄດ້ຮັບອະນຸຍາດພຽງແຕ່ສະຖານທີ່ໂດຍປະມານຂອງທ່ານ, ເຊິ່ງອາດຫ່າງຈາກບ່ອນທີ່ທ່ານຢູ່ຫຼາຍກິໂລແມັດ. ນັ້ນບໍ່ລະອຽດພໍທີ່ຈະຊອກຫາຈຸດຮັບ, ສະແດງລົດທີ່ຢູ່ໃກ້ທ່ານ ຫຼື ຕິດຕາມການເດີນທາງ. ກະລຸນາອະນຸຍາດສະຖານທີ່ທີ່ແນ່ນອນ.';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitle =>
-      'Allow notifications';
+      'ອະນຸຍາດການແຈ້ງເຕືອນ';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedMessage =>
-      'So you hear ride requests, calls and trip updates when GET.ride is not on screen.';
+      'ເພື່ອໃຫ້ທ່ານໄດ້ຍິນຄຳຂໍເອີ້ນລົດ, ສາຍໂທ ແລະ ຂໍ້ມູນອັບເດດການເດີນທາງ ເມື່ອ GET.ride ບໍ່ໄດ້ຢູ່ເທິງໜ້າຈໍ.';
 
   @override
-  String get kAppPermissionsBlockNotificationsOffTitle =>
-      'Turn on notifications';
+  String get kAppPermissionsBlockNotificationsOffTitle => 'ເປີດການແຈ້ງເຕືອນ';
 
   @override
   String get kAppPermissionsBlockNotificationsOffMessage =>
-      'Notifications are off for GET.ride, so you wouldn\'t hear ride requests, calls or trip updates. Turn them on in Settings.';
+      'ການແຈ້ງເຕືອນຖືກປິດສຳລັບ GET.ride, ສະນັ້ນທ່ານຈະບໍ່ໄດ້ຍິນຄຳຂໍເອີ້ນລົດ, ສາຍໂທ ຫຼື ຂໍ້ມູນອັບເດດການເດີນທາງ. ເປີດມັນໃນການຕັ້ງຄ່າ.';
 
   @override
   String get kAppPermissionsPathIosAlways =>
-      'Settings > GET.ride > Location > Always';
+      'ການຕັ້ງຄ່າ > GET.ride > ສະຖານທີ່ > ຕະຫຼອດເວລາ';
 
   @override
   String get kAppPermissionsPathAndroidAllTheTime =>
-      'Settings > Apps > GET.ride > Permissions > Location > Allow all the time';
+      'ການຕັ້ງຄ່າ > ແອັບ > GET.ride > ການອະນຸຍາດ > ສະຖານທີ່ > ອະນຸຍາດຕະຫຼອດເວລາ';
 
   @override
   String get kAppPermissionsPathIosPrecise =>
-      'Settings > GET.ride > Location > Precise Location';
+      'ການຕັ້ງຄ່າ > GET.ride > ສະຖານທີ່ > ສະຖານທີ່ທີ່ແນ່ນອນ';
 
   @override
   String get kAppPermissionsPathAndroidPrecise =>
-      'Settings > Apps > GET.ride > Permissions > Location > Use precise location';
+      'ການຕັ້ງຄ່າ > ແອັບ > GET.ride > ການອະນຸຍາດ > ສະຖານທີ່ > ໃຊ້ສະຖານທີ່ທີ່ແນ່ນອນ';
 
   @override
   String get kAppPermissionsPathIosNotifications =>
-      'Settings > GET.ride > Notifications > Allow';
+      'ການຕັ້ງຄ່າ > GET.ride > ການແຈ້ງເຕືອນ > ອະນຸຍາດ';
 
   @override
-  String get kCoinTradeEnterAmount => 'Enter an amount greater than 0.';
+  String get kCoinTradeEnterAmount => 'ປ້ອນຈຳນວນທີ່ຫຼາຍກວ່າ 0.';
 
   @override
-  String get kCoinTradeRateUnavailable => 'Coin rate unavailable. Try again.';
+  String get kCoinTradeRateUnavailable => 'ບໍ່ມີອັດຕາຫຼຽນ. ລອງໃໝ່.';
 
   @override
-  String get kCoinTradeTooSmall => 'Amount is too small to trade.';
+  String get kCoinTradeTooSmall => 'ຈຳນວນໜ້ອຍເກີນໄປທີ່ຈະຊື້ຂາຍ.';
 
   @override
   String get kCoinTradeSupplyCapReached =>
-      'Supply cap reached — no more GC can be minted.';
+      'ຮອດຂີດຈຳກັດການອອກຫຼຽນແລ້ວ — ບໍ່ສາມາດສ້າງ GC ເພີ່ມໄດ້.';
 
   @override
   String kCoinTradeOnlyLeft(String coins) {
-    return 'Only $coins left before the supply cap.';
+    return 'ເຫຼືອພຽງ $coins ກ່ອນຮອດຂີດຈຳກັດການອອກຫຼຽນ.';
   }
 
   @override
-  String get kCoinTradeNotEnoughWallet => 'Not enough balance in GET.wallet.';
+  String get kCoinTradeNotEnoughWallet => 'ຍອດເງິນໃນ GET.wallet ບໍ່ພໍ.';
 
   @override
-  String get kCoinTradeNotEnoughCoin => 'Not enough GET.coin to sell.';
+  String get kCoinTradeNotEnoughCoin => 'GET.coin ບໍ່ພໍທີ່ຈະຂາຍ.';
 
   @override
-  String get kCoinTradeSignInAgain => 'Sign in again to trade GET.coin.';
+  String get kCoinTradeSignInAgain =>
+      'ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອຊື້ຂາຍ GET.coin.';
 
   @override
-  String get kCoinTradeNotSetUp =>
-      'Coin trading is not set up on this server yet.';
+  String get kCoinTradeNotSetUp => 'ຍັງບໍ່ໄດ້ຕັ້ງຄ່າການຊື້ຂາຍຫຼຽນໃນເຊີບເວີນີ້.';
 
   @override
-  String get kCoinTradeFailed => 'Trade failed. Please try again.';
+  String get kCoinTradeFailed => 'ການຊື້ຂາຍລົ້ມເຫຼວ. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kEkycStartOff =>
-      'Identity checks are not available right now. Please try again later.';
+      'ການຢືນຢັນຕົວຕົນບໍ່ພ້ອມໃຊ້ງານໃນຕອນນີ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
-  String get kEkycSignInAgain => 'Please sign in again.';
+  String get kEkycSignInAgain => 'ກະລຸນາເຂົ້າສູ່ລະບົບອີກຄັ້ງ.';
 
   @override
   String get kEkycStartFailed =>
-      'We couldn\'t start the identity check. Check your connection and try again.';
+      'ພວກເຮົາບໍ່ສາມາດເລີ່ມການຢືນຢັນຕົວຕົນໄດ້. ກວດສອບການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.';
 
   @override
-  String get kEkycVerified => 'Identity verified.';
+  String get kEkycVerified => 'ຢືນຢັນຕົວຕົນແລ້ວ.';
 
   @override
   String get kEkycBeingReviewed =>
-      'Thanks. Your ID is being reviewed; we will let you know shortly.';
+      'ຂອບໃຈ. ບັດປະຈຳຕົວຂອງທ່ານກຳລັງຖືກກວດສອບ; ພວກເຮົາຈະແຈ້ງໃຫ້ທ່ານຮູ້ໃນໄວໆນີ້.';
 
   @override
-  String get kEkycTimedOut =>
-      'The identity check timed out. Please start again.';
+  String get kEkycTimedOut => 'ການຢືນຢັນຕົວຕົນໝົດເວລາ. ກະລຸນາເລີ່ມໃໝ່.';
 
   @override
-  String get kEkycNotFinished =>
-      'The identity check didn\'t finish. Please try again.';
+  String get kEkycNotFinished => 'ການຢືນຢັນຕົວຕົນບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get kRideCancelDriverTooLong => 'Driver taking too long';
+  String get kRideCancelDriverTooLong => 'ຄົນຂັບໃຊ້ເວລາດົນເກີນໄປ';
 
   @override
-  String get kRideCancelDriverNotMoving => 'Driver isn\'t moving';
+  String get kRideCancelDriverNotMoving => 'ຄົນຂັບບໍ່ເຄື່ອນທີ່';
 
   @override
-  String get kRideCancelWrongCar => 'Car doesn\'t match';
+  String get kRideCancelWrongCar => 'ລົດບໍ່ກົງກັນ';
 
   @override
-  String get kRideCancelChangedPlans => 'Changed my plans';
+  String get kRideCancelChangedPlans => 'ປ່ຽນແຜນ';
 
   @override
-  String get kRideCancelBookedByMistake => 'Booked by mistake';
+  String get kRideCancelBookedByMistake => 'ຈອງຜິດ';
 
   @override
-  String get kRideCancelDriverAskedCancel => 'Driver asked me to cancel';
+  String get kRideCancelDriverAskedCancel => 'ຄົນຂັບຂໍໃຫ້ຂ້ອຍຍົກເລີກ';
 
   @override
-  String get kRideCancelOther => 'Other';
+  String get kRideCancelOther => 'ອື່ນໆ';
 
   @override
-  String get kRideCancelDriversTooFar => 'Drivers are too far away';
+  String get kRideCancelDriversTooFar => 'ຄົນຂັບຢູ່ໄກເກີນໄປ';
 
   @override
-  String get kRideCancelHighFares => 'High fares';
+  String get kRideCancelHighFares => 'ຄ່າໂດຍສານສູງ';
 
   @override
-  String get kRideCancelAccidentalRequest => 'Accidental request';
+  String get kRideCancelAccidentalRequest => 'ເອີ້ນລົດໂດຍບໍ່ຕັ້ງໃຈ';
 
   @override
-  String get kRideCancelWrongPoints => 'Wrong pickup or destination point';
+  String get kRideCancelWrongPoints => 'ຈຸດຮັບ ຫຼື ຈຸດໝາຍຜິດ';
 
   @override
-  String get kRideCancelNoOffers => 'No offers from drivers';
+  String get kRideCancelNoOffers => 'ບໍ່ມີຂໍ້ສະເໜີຈາກຄົນຂັບ';
 
   @override
-  String get kRideCancelBetterAlternative => 'Better alternative found';
+  String get kRideCancelBetterAlternative => 'ພົບທາງເລືອກທີ່ດີກວ່າ';
 
   @override
-  String get kRideCancelPassengerNoShow => 'Passenger no-show';
+  String get kRideCancelPassengerNoShow => 'ຜູ້ໂດຍສານບໍ່ມາ';
 
   @override
-  String get kRideCancelWrongAddress => 'Wrong pickup address';
+  String get kRideCancelWrongAddress => 'ທີ່ຢູ່ຈຸດຮັບຜິດ';
 
   @override
-  String get kRideCancelPassengerCancelled => 'Passenger asked to cancel';
+  String get kRideCancelPassengerCancelled => 'ຜູ້ໂດຍສານຂໍໃຫ້ຍົກເລີກ';
 
   @override
-  String get kRideCancelTrafficTooFar => 'Too far / heavy traffic';
+  String get kRideCancelTrafficTooFar => 'ໄກເກີນໄປ / ລົດຕິດຫຼາຍ';
 
   @override
-  String get kRideCancelVehicleIssue => 'Vehicle issue';
+  String get kRideCancelVehicleIssue => 'ພາຫະນະມີບັນຫາ';
 
   @override
-  String get kRideCancelDriverCancelled => 'Your driver cancelled this ride.';
+  String get kRideCancelDriverCancelled =>
+      'ຄົນຂັບຂອງທ່ານໄດ້ຍົກເລີກການເດີນທາງນີ້.';
 
   @override
   String kRideCancelDriverCancelledWhy(String reason) {
-    return 'Your driver cancelled this ride: $reason';
+    return 'ຄົນຂັບຂອງທ່ານໄດ້ຍົກເລີກການເດີນທາງນີ້: $reason';
   }
 
   @override
-  String get kRideCancelByYou => 'Cancelled by you';
+  String get kRideCancelByYou => 'ຍົກເລີກໂດຍທ່ານ';
 
   @override
-  String get kRideCancelByPassenger => 'Cancelled by passenger';
+  String get kRideCancelByPassenger => 'ຍົກເລີກໂດຍຜູ້ໂດຍສານ';
 
   @override
-  String get kRideCancelByDriver => 'Cancelled by driver';
+  String get kRideCancelByDriver => 'ຍົກເລີກໂດຍຄົນຂັບ';
 
   @override
-  String get kRideCancelCancelled => 'Cancelled';
+  String get kRideCancelCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kRegionServiceSwitchesThisService => 'This service';
+  String get kRegionServiceSwitchesThisService => 'ບໍລິການນີ້';
 
   @override
   String kRegionServiceSwitchesNotOfferedTitle(String service) {
-    return '$service isn\'t offered here';
+    return '$service ບໍ່ມີໃຫ້ບໍລິການຢູ່ນີ້';
   }
 
   @override
   String kRegionServiceSwitchesNotOfferedMessage(String service) {
-    return '$service isn\'t offered for pickups here. Choose another service for this trip.';
+    return '$service ບໍ່ມີໃຫ້ບໍລິການສຳລັບຈຸດຮັບຢູ່ນີ້. ເລືອກບໍລິການອື່ນສຳລັບການເດີນທາງນີ້.';
   }
 
   @override
-  String get kSupportCallSupport => 'Support';
+  String get kSupportCallSupport => 'ຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
-  String get kSupportCallCalling => 'Calling…';
+  String get kSupportCallCalling => 'ກຳລັງໂທ…';
 
   @override
-  String get kSupportCallIncoming => 'Incoming call';
+  String get kSupportCallIncoming => 'ສາຍໂທເຂົ້າ';
 
   @override
-  String get kSupportCallConnecting => 'Connecting…';
+  String get kSupportCallConnecting => 'ກຳລັງເຊື່ອມຕໍ່…';
 
   @override
-  String get kSupportCallDeclined => 'Call declined';
+  String get kSupportCallDeclined => 'ປະຕິເສດສາຍ';
 
   @override
-  String get kSupportCallEnded => 'Call ended';
+  String get kSupportCallEnded => 'ວາງສາຍແລ້ວ';
 
   @override
-  String get kSupportCallNoAnswer => 'No answer';
+  String get kSupportCallNoAnswer => 'ບໍ່ມີຄົນຮັບສາຍ';
 
   @override
-  String get kSupportCallMissed => 'Missed call';
+  String get kSupportCallMissed => 'ສາຍທີ່ບໍ່ໄດ້ຮັບ';
 
   @override
-  String get kSupportCallCancelled => 'Call cancelled';
+  String get kSupportCallCancelled => 'ຍົກເລີກສາຍແລ້ວ';
 
   @override
-  String get kWalletHistoryCatRide => 'Ride';
+  String get kWalletHistoryCatRide => 'ຖ້ຽວ';
 
   @override
-  String get kWalletHistoryCatReward => 'Reward';
+  String get kWalletHistoryCatReward => 'ລາງວັນ';
 
   @override
-  String get kWalletHistoryCatReferral => 'Referral';
+  String get kWalletHistoryCatReferral => 'ການແນະນຳ';
 
   @override
-  String get kWalletHistoryCatTransfer => 'Transfer';
+  String get kWalletHistoryCatTransfer => 'ໂອນ';
 
   @override
-  String get kWalletHistoryCatReload => 'Reload';
+  String get kWalletHistoryCatReload => 'ເຕີມເງິນ';
 
   @override
-  String get kWalletHistoryCatRefund => 'Refund';
+  String get kWalletHistoryCatRefund => 'ຄືນເງິນ';
 
   @override
-  String get kWalletHistoryCatOther => 'Other';
+  String get kWalletHistoryCatOther => 'ອື່ນໆ';
 
   @override
-  String get kWalletHistoryTopup => 'Wallet Reload';
+  String get kWalletHistoryTopup => 'ເຕີມເງິນກະເປົາເງິນ';
 
   @override
-  String get kWalletHistoryRechargeIn => 'Recharge received';
+  String get kWalletHistoryRechargeIn => 'ໄດ້ຮັບການເຕີມເງິນ';
 
   @override
-  String get kWalletHistoryRechargeOut => 'Recharge to GET.credit';
+  String get kWalletHistoryRechargeOut => 'ເຕີມເງິນເຂົ້າ GET.credit';
 
   @override
-  String get kWalletHistoryPayment => 'Payment';
+  String get kWalletHistoryPayment => 'ການຈ່າຍເງິນ';
 
   @override
-  String get kWalletHistoryCommission => 'Commission';
+  String get kWalletHistoryCommission => 'ຄ່ານາຍໜ້າ';
 
   @override
-  String get kWalletHistoryRefund => 'Refund';
+  String get kWalletHistoryRefund => 'ຄືນເງິນ';
 
   @override
-  String get kWalletHistoryReward => 'Ride Reward';
+  String get kWalletHistoryReward => 'ລາງວັນການເດີນທາງ';
 
   @override
-  String get kWalletHistoryRedeem => 'Paid with GET.coin';
+  String get kWalletHistoryRedeem => 'ຈ່າຍດ້ວຍ GET.coin';
 
   @override
-  String get kWalletHistoryTransferOut => 'Transfer Sent';
+  String get kWalletHistoryTransferOut => 'ໂອນອອກ';
 
   @override
-  String get kWalletHistoryTransferIn => 'Transfer Received';
+  String get kWalletHistoryTransferIn => 'ໄດ້ຮັບເງິນໂອນ';
 
   @override
-  String get kWalletHistoryReferral => 'Referral Bonus';
+  String get kWalletHistoryReferral => 'ໂບນັດການແນະນຳ';
 
   @override
-  String get kWalletHistoryAdjustment => 'Adjustment';
+  String get kWalletHistoryAdjustment => 'ການປັບຍອດ';
 
   @override
-  String get kWalletHistoryMethodWallet => 'Wallet Balance';
+  String get kWalletHistoryMethodWallet => 'ຍອດເງິນໃນກະເປົາເງິນ';
 
   @override
-  String get kWalletHistoryMethodQr => 'QR payment';
+  String get kWalletHistoryMethodQr => 'ຈ່າຍດ້ວຍ QR';
 
   @override
-  String get kWalletHistoryMethodCoinTrade => 'GET.coin trade';
+  String get kWalletHistoryMethodCoinTrade => 'ຊື້ຂາຍ GET.coin';
 
   @override
-  String get kWalletHistoryMethodRideFare => 'Ride fare';
+  String get kWalletHistoryMethodRideFare => 'ຄ່າໂດຍສານ';
 
   @override
-  String get kWalletHistoryThisMonth => 'This Month';
+  String get kWalletHistoryThisMonth => 'ເດືອນນີ້';
 
   @override
-  String get kWalletHistoryLastMonth => 'Last Month';
+  String get kWalletHistoryLastMonth => 'ເດືອນແລ້ວ';
 
   @override
-  String get kDeliveryAddonsCoverNotOffered =>
-      'Parcel cover isn\'t offered here.';
+  String get kDeliveryAddonsCoverNotOffered => 'ບໍ່ມີການຄຸ້ມຄອງພັດສະດຸຢູ່ນີ້.';
 
   @override
   String get kDeliveryAddonsCoverEnterValue =>
-      'Enter the value of your items to cover them.';
+      'ປ້ອນມູນຄ່າສິນຄ້າຂອງທ່ານເພື່ອຄຸ້ມຄອງ.';
 
   @override
   String kDeliveryAddonsCoverMax(String amount) {
-    return 'Parcel cover goes up to $amount here.';
+    return 'ການຄຸ້ມຄອງພັດສະດຸຢູ່ນີ້ສູງສຸດ $amount.';
   }
 
   @override
-  String get kDeliveryAddonsRoundTripNotOffered =>
-      'Round trip isn\'t offered here.';
+  String get kDeliveryAddonsRoundTripNotOffered => 'ບໍ່ມີບໍລິການໄປກັບຢູ່ນີ້.';
 
   @override
-  String get kDeliveryAddonsStairsFreightOnly => 'Stairs are for Freight only.';
+  String get kDeliveryAddonsStairsFreightOnly =>
+      'ການຂົນຂຶ້ນຂັ້ນໄດສຳລັບຂົນສົ່ງສິນຄ້າເທົ່ານັ້ນ.';
 
   @override
-  String get kDeliveryAddonsStairsNotOffered => 'Stairs aren\'t offered here.';
+  String get kDeliveryAddonsStairsNotOffered => 'ບໍ່ມີການຂົນຂຶ້ນຂັ້ນໄດຢູ່ນີ້.';
 
   @override
   String kDeliveryAddonsStairsMaxFloors(String floors) {
-    return 'At most $floors floors without a lift at each end here.';
+    return 'ຢູ່ນີ້ສູງສຸດ $floors ຊັ້ນ ໂດຍບໍ່ມີລິຟໃນແຕ່ລະຝັ່ງ.';
   }
 
   @override
   String kDeliveryAddonsStairsNeedHelper(String floors) {
-    return 'From $floors floors without a lift, add a helper.';
+    return 'ຕັ້ງແຕ່ $floors ຊັ້ນ ໂດຍບໍ່ມີລິຟ, ໃຫ້ເພີ່ມຜູ້ຊ່ວຍ.';
   }
 
   @override
   String get kDeliveryAddonsColdFreightOnly =>
-      'The cold truck is for Freight only.';
+      'ລົດຫ້ອງເຢັນສຳລັບຂົນສົ່ງສິນຄ້າເທົ່ານັ້ນ.';
 
   @override
-  String get kDeliveryAddonsColdNotOffered =>
-      'The cold truck isn\'t offered here.';
+  String get kDeliveryAddonsColdNotOffered => 'ບໍ່ມີລົດຫ້ອງເຢັນຢູ່ນີ້.';
 
   @override
   String get kDeliveryAddonsColdLevelNotOffered =>
-      'That temperature isn\'t offered here.';
+      'ບໍ່ມີອຸນຫະພູມນັ້ນໃຫ້ບໍລິການຢູ່ນີ້.';
 
   @override
   String get kDeliveryAddonsColdNeedsVehicle =>
-      'Choose a refrigerated vehicle for the cold truck.';
+      'ເລືອກພາຫະນະຫ້ອງເຢັນສຳລັບລົດຫ້ອງເຢັນ.';
 
   @override
   String get kDeliveryAddonsCodCourierOnly =>
-      'Cash on delivery for the item is for Courier only.';
+      'ເກັບເງິນປາຍທາງຄ່າສິນຄ້າສຳລັບການສົ່ງເຄື່ອງເທົ່ານັ້ນ.';
 
   @override
   String get kDeliveryAddonsCodNotOffered =>
-      'Cash on delivery isn\'t offered here.';
+      'ບໍ່ມີບໍລິການເກັບເງິນປາຍທາງຢູ່ນີ້.';
 
   @override
   String get kDeliveryAddonsCodEnterCash =>
-      'Enter the cash the courier collects for the item.';
+      'ປ້ອນເງິນສົດທີ່ຜູ້ສົ່ງເຄື່ອງຈະເກັບຄ່າສິນຄ້າ.';
 
   @override
   String kDeliveryAddonsCodMax(String amount) {
-    return 'Cash on delivery goes up to $amount a parcel here.';
+    return 'ເກັບເງິນປາຍທາງຢູ່ນີ້ສູງສຸດ $amount ຕໍ່ພັດສະດຸ.';
   }
 
   @override
   String kDeliveryAddonsCoverNote(String pct, String min, String max) {
-    return '$pct% of the declared value, min $min, up to $max';
+    return '$pct% ຂອງມູນຄ່າທີ່ແຈ້ງ, ຕ່ຳສຸດ $min, ສູງສຸດ $max';
   }
 
   @override
   String kDeliveryAddonsCodNote(String pct, String min) {
-    return 'The recipient pays the driver; it reaches your GET.wallet less $pct% (min $min)';
+    return 'ຜູ້ຮັບຈ່າຍໃຫ້ຄົນຂັບ; ເງິນຈະເຂົ້າ GET.wallet ຂອງທ່ານ ຫັກອອກ $pct% (ຕ່ຳສຸດ $min)';
   }
 
   @override
   String kDeliveryAddonsRoundTripOff(String pct) {
-    return '$pct% off the way there';
+    return 'ຫຼຸດ $pct% ຈາກຖ້ຽວໄປ';
   }
 
   @override
-  String get kDeliveryAddonsRoundTripFullFare => 'at the fare of the way there';
+  String get kDeliveryAddonsRoundTripFullFare => 'ໃນລາຄາດຽວກັບຖ້ຽວໄປ';
 
   @override
   String kDeliveryAddonsRoundTripNote(String price) {
-    return 'Back to the pickup after the drop-off, $price. For example, return the empty crates or the signed papers';
+    return 'ກັບໄປຈຸດຮັບຫຼັງຈາກສົ່ງ, $price. ຕົວຢ່າງ: ສົ່ງລັງເປົ່າ ຫຼື ເອກະສານທີ່ເຊັນແລ້ວຄືນ';
   }
 
   @override
   String kDeliveryAddonsReturnWait(String minutes) {
-    return 'Wait at drop-off, first $minutes min free';
+    return 'ລໍຖ້າຢູ່ຈຸດສົ່ງ, ຟຣີ $minutes ນາທີທຳອິດ';
   }
 
   @override
   String kDeliveryAddonsReturnWaitRule(String amount, String minutes) {
-    return 'then $amount a minute, up to $minutes min';
+    return 'ຈາກນັ້ນນາທີລະ $amount, ສູງສຸດ $minutes ນາທີ';
   }
 
   @override
-  String get kDeliveryAddonsReturnWaitFree => 'no charge after';
+  String get kDeliveryAddonsReturnWaitFree => 'ບໍ່ເສຍຄ່າຫຼັງຈາກນັ້ນ';
 
   @override
   String kDeliveryAddonsReturnLegOff(String pct) {
-    return 'Return leg ($pct% off)';
+    return 'ຖ້ຽວກັບ (ຫຼຸດ $pct%)';
   }
 
   @override
-  String get kDeliveryAddonsReturnLeg => 'Return leg';
+  String get kDeliveryAddonsReturnLeg => 'ຖ້ຽວກັບ';
 
   @override
   String kDeliveryAddonsCodPays(String amount) {
-    return 'COD: recipient pays $amount';
+    return 'COD: ຜູ້ຮັບຈ່າຍ $amount';
   }
 
   @override
   String kDeliveryAddonsCodToYou(String amount) {
-    return 'to you, less $amount';
+    return 'ເຖິງທ່ານ, ຫັກອອກ $amount';
   }
 
   @override
-  String get kDeliveryAddonsClaimEnterAmount => 'Enter the amount to claim.';
+  String get kDeliveryAddonsClaimEnterAmount => 'ປ້ອນຈຳນວນເງິນທີ່ຈະເຄລມ.';
 
   @override
   String kDeliveryAddonsClaimUpTo(String amount) {
-    return 'Claim up to the declared value, $amount.';
+    return 'ເຄລມໄດ້ສູງສຸດຕາມມູນຄ່າທີ່ແຈ້ງ, $amount.';
   }
 
   @override
-  String get kDeliveryAddonsClaimSayWhat => 'Say what happened.';
+  String get kDeliveryAddonsClaimSayWhat => 'ບອກວ່າເກີດຫຍັງຂຶ້ນ.';
 
   @override
-  String get kDeliveryAddonsClaimApproved => 'Approved';
+  String get kDeliveryAddonsClaimApproved => 'ອະນຸມັດແລ້ວ';
 
   @override
-  String get kDeliveryAddonsClaimRejected => 'Not approved';
+  String get kDeliveryAddonsClaimRejected => 'ບໍ່ອະນຸມັດ';
 
   @override
-  String get kDeliveryAddonsClaimWaiting => 'Waiting for a decision';
+  String get kDeliveryAddonsClaimWaiting => 'ລໍຖ້າການຕັດສິນ';
 
   @override
-  String get kTripCardActionCall => 'Call';
+  String get kTripCardActionCall => 'ໂທ';
 
   @override
-  String get kTripCardActionChat => 'Chat';
+  String get kTripCardActionChat => 'ແຊັດ';
 
   @override
-  String get kTripCardActionShare => 'Share trip';
+  String get kTripCardActionShare => 'ແບ່ງປັນການເດີນທາງ';
 
   @override
   String get kTripCardActionSos => 'SOS';
 
   @override
-  String get kTripCardActionCancel => 'Cancel';
+  String get kTripCardActionCancel => 'ຍົກເລີກ';
 
   @override
-  String get kTripCardActionRate => 'Rate';
+  String get kTripCardActionRate => 'ໃຫ້ຄະແນນ';
 
   @override
-  String get kTripCardParcel => 'Parcel';
+  String get kTripCardParcel => 'ພັດສະດຸ';
 
   @override
-  String get kTripCardParcelSmall => 'Small parcel';
+  String get kTripCardParcelSmall => 'ພັດສະດຸນ້ອຍ';
 
   @override
-  String get kTripCardParcelMedium => 'Medium parcel';
+  String get kTripCardParcelMedium => 'ພັດສະດຸກາງ';
 
   @override
-  String get kTripCardParcelLarge => 'Large parcel';
+  String get kTripCardParcelLarge => 'ພັດສະດຸໃຫຍ່';
 
   @override
   String kTripCardMinutes(String minutes) {
-    return '$minutes min';
+    return '$minutes ນາທີ';
   }
 
   @override
   String kTripCardKmLeft(String distance) {
-    return '$distance left';
+    return 'ເຫຼືອ $distance';
   }
 
   @override
-  String get kTripCardYourDriver => 'Your driver';
+  String get kTripCardYourDriver => 'ຄົນຂັບຂອງທ່ານ';
 
   @override
-  String get kTripCardPassenger => 'Passenger';
+  String get kTripCardPassenger => 'ຜູ້ໂດຍສານ';
 
   @override
   String kTripCardRoute(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup ຫາ $drop';
   }
 
   @override
-  String get kTripCardOnTheWay => 'On the way';
+  String get kTripCardOnTheWay => 'ກຳລັງມາ';
 
   @override
   String kTripCardDrvPickUp(String rider) {
-    return 'Pick up $rider';
+    return 'ຮັບ $rider';
   }
 
   @override
   String kTripCardDrvPickUpIn(String rider, String minutes) {
-    return 'Pick up $rider in $minutes min';
+    return 'ຮັບ $rider ໃນ $minutes ນາທີ';
   }
 
   @override
-  String get kTripCardDrvCollectParcel => 'Collect the parcel';
+  String get kTripCardDrvCollectParcel => 'ໄປຮັບພັດສະດຸ';
 
   @override
   String kTripCardDrvCollectParcelIn(String minutes) {
-    return 'Collect the parcel in $minutes min';
+    return 'ຮັບພັດສະດຸໃນ $minutes ນາທີ';
   }
 
   @override
-  String get kTripCardDrvGoToLoading => 'Go to the loading point';
+  String get kTripCardDrvGoToLoading => 'ໄປຫາຈຸດຂຶ້ນເຄື່ອງ';
 
   @override
   String kTripCardDrvLoadingIn(String minutes) {
-    return 'Loading point in $minutes min';
+    return 'ຮອດຈຸດຂຶ້ນເຄື່ອງໃນ $minutes ນາທີ';
   }
 
   @override
-  String get kTripCardWaiting => 'Waiting';
+  String get kTripCardWaiting => 'ກຳລັງລໍຖ້າ';
 
   @override
   String kTripCardDrvWaitingFor(String rider) {
-    return 'Waiting for $rider';
+    return 'ກຳລັງລໍຖ້າ $rider';
   }
 
   @override
   String kTripCardDrvCollectFrom(String rider) {
-    return 'Collect the parcel from $rider';
+    return 'ຮັບພັດສະດຸຈາກ $rider';
   }
 
   @override
-  String get kTripCardDrvLoadingCargo => 'Loading the cargo';
+  String get kTripCardDrvLoadingCargo => 'ກຳລັງຂຶ້ນສິນຄ້າ';
 
   @override
   String kTripCardDrvAt(String place) {
-    return 'At $place';
+    return 'ຢູ່ $place';
   }
 
   @override
-  String get kTripCardOnTrip => 'On trip';
+  String get kTripCardOnTrip => 'ກຳລັງເດີນທາງ';
 
   @override
-  String get kTripCardDrvToDropOff => 'On the way to the drop-off';
+  String get kTripCardDrvToDropOff => 'ກຳລັງໄປຈຸດສົ່ງ';
 
   @override
-  String get kTripCardDrvToDeliver => 'On the way to deliver';
+  String get kTripCardDrvToDeliver => 'ກຳລັງໄປສົ່ງເຄື່ອງ';
 
   @override
   String kTripCardDrvDropOffAt(String time) {
-    return 'Drop-off at $time';
+    return 'ຮອດຈຸດສົ່ງ $time';
   }
 
   @override
   String kTripCardDrvDeliveryAt(String time) {
-    return 'Delivery at $time';
+    return 'ສົ່ງເຄື່ອງເວລາ $time';
   }
 
   @override
-  String get kTripCardDone => 'Done';
+  String get kTripCardDone => 'ສຳເລັດ';
 
   @override
-  String get kTripCardDrvTripComplete => 'Trip complete';
+  String get kTripCardDrvTripComplete => 'ການເດີນທາງສຳເລັດ';
 
   @override
-  String get kTripCardParcelDelivered => 'Parcel delivered';
+  String get kTripCardParcelDelivered => 'ສົ່ງພັດສະດຸແລ້ວ';
 
   @override
-  String get kTripCardCargoDelivered => 'Cargo delivered';
+  String get kTripCardCargoDelivered => 'ສົ່ງສິນຄ້າແລ້ວ';
 
   @override
-  String get kTripCardFinding => 'Finding';
+  String get kTripCardFinding => 'ກຳລັງຊອກຫາ';
 
   @override
-  String get kTripCardLookingDriver => 'Looking for a driver';
+  String get kTripCardLookingDriver => 'ກຳລັງຊອກຫາຄົນຂັບ';
 
   @override
-  String get kTripCardLookingCourier => 'Looking for a courier';
+  String get kTripCardLookingCourier => 'ກຳລັງຊອກຫາຜູ້ສົ່ງເຄື່ອງ';
 
   @override
-  String get kTripCardLookingVan => 'Looking for a van or lorry';
+  String get kTripCardLookingVan => 'ກຳລັງຊອກຫາລົດຕູ້ ຫຼື ລົດບັນທຸກ';
 
   @override
-  String get kTripCardFreight => 'Freight';
+  String get kTripCardFreight => 'ຂົນສົ່ງສິນຄ້າ';
 
   @override
-  String get kTripCardRide => 'Ride';
+  String get kTripCardRide => 'ເອີ້ນລົດ';
 
   @override
-  String get kTripCardOffersHere => 'Offers will show here';
+  String get kTripCardOffersHere => 'ຂໍ້ສະເໜີຈະສະແດງຢູ່ນີ້';
 
   @override
   String kTripCardDriverOnTheWay(String driver) {
-    return '$driver is on the way';
+    return '$driver ກຳລັງມາ';
   }
 
   @override
   String kTripCardDriverMinAway(String driver, String minutes) {
-    return '$driver is $minutes min away';
+    return '$driver ຢູ່ຫ່າງ $minutes ນາທີ';
   }
 
   @override
   String kTripCardDriverComingParcel(String driver) {
-    return '$driver is coming for the parcel';
+    return '$driver ກຳລັງມາຮັບພັດສະດຸ';
   }
 
   @override
   String kTripCardDriverPicksUpIn(String driver, String minutes) {
-    return '$driver picks up in $minutes min';
+    return '$driver ມາຮັບໃນ $minutes ນາທີ';
   }
 
   @override
   String kTripCardDriverComingLoad(String driver) {
-    return '$driver is coming to load';
+    return '$driver ກຳລັງມາຂຶ້ນເຄື່ອງ';
   }
 
   @override
   String kTripCardDriverLoadsIn(String driver, String minutes) {
-    return '$driver loads in $minutes min';
+    return '$driver ຂຶ້ນເຄື່ອງໃນ $minutes ນາທີ';
   }
 
   @override
-  String get kTripCardArrived => 'Arrived';
+  String get kTripCardArrived => 'ມາຮອດແລ້ວ';
 
   @override
-  String get kTripCardHere => 'Here';
+  String get kTripCardHere => 'ຮອດແລ້ວ';
 
   @override
   String kTripCardDriverArrived(String driver) {
-    return '$driver has arrived';
+    return '$driver ມາຮອດແລ້ວ';
   }
 
   @override
-  String get kTripCardArrivedEmphasis => 'arrived';
+  String get kTripCardArrivedEmphasis => 'ມາຮອດແລ້ວ';
 
   @override
   String kTripCardMeetAt(String place) {
-    return 'Meet at $place';
+    return 'ພົບກັນທີ່ $place';
   }
 
   @override
   String kTripCardDriverAtPickup(String driver) {
-    return '$driver is at the pickup';
+    return '$driver ຢູ່ທີ່ຈຸດຮັບ';
   }
 
   @override
-  String get kTripCardAtPickupEmphasis => 'at the pickup';
+  String get kTripCardAtPickupEmphasis => 'ຢູ່ທີ່ຈຸດຮັບ';
 
   @override
-  String get kTripCardHandOver => 'Hand over the parcel';
+  String get kTripCardHandOver => 'ມອບພັດສະດຸ';
 
   @override
-  String get kTripCardLoading => 'Loading';
+  String get kTripCardLoading => 'ກຳລັງຂຶ້ນເຄື່ອງ';
 
   @override
-  String get kTripCardLoad => 'Load';
+  String get kTripCardLoad => 'ຂຶ້ນເຄື່ອງ';
 
   @override
-  String get kTripCardLoadingYourCargo => 'Loading your cargo';
+  String get kTripCardLoadingYourCargo => 'ກຳລັງຂຶ້ນສິນຄ້າຂອງທ່ານ';
 
   @override
   String kTripCardDriverAtLoading(String driver) {
-    return '$driver is at the loading point';
+    return '$driver ຢູ່ທີ່ຈຸດຂຶ້ນເຄື່ອງ';
   }
 
   @override
-  String get kTripCardYouOnYourWay => 'You are on your way';
+  String get kTripCardYouOnYourWay => 'ທ່ານກຳລັງເດີນທາງ';
 
   @override
   String kTripCardYouArriveAt(String time) {
-    return 'You will arrive at $time';
+    return 'ທ່ານຈະຮອດເວລາ $time';
   }
 
   @override
-  String get kTripCardShareTrip => 'Share your trip';
+  String get kTripCardShareTrip => 'ແບ່ງປັນການເດີນທາງຂອງທ່ານ';
 
   @override
-  String get kTripCardFamilyFollow => 'Family can follow you live';
+  String get kTripCardFamilyFollow => 'Family ສາມາດຕິດຕາມທ່ານແບບສົດ';
 
   @override
-  String get kTripCardOnWay => 'On way';
+  String get kTripCardOnWay => 'ກຳລັງໄປ';
 
   @override
-  String get kTripCardParcelOnTheWay => 'Parcel on the way';
+  String get kTripCardParcelOnTheWay => 'ພັດສະດຸກຳລັງຈັດສົ່ງ';
 
   @override
   String kTripCardDeliversAt(String time) {
-    return 'Delivers at $time';
+    return 'ສົ່ງຮອດເວລາ $time';
   }
 
   @override
-  String get kTripCardParcelPickedUp => 'Parcel picked up';
+  String get kTripCardParcelPickedUp => 'ຮັບພັດສະດຸແລ້ວ';
 
   @override
   String kTripCardParcelPickedUpAt(String time) {
-    return 'Parcel picked up at $time';
+    return 'ຮັບພັດສະດຸແລ້ວເວລາ $time';
   }
 
   @override
-  String get kTripCardCargoOnTheWay => 'Cargo on the way';
+  String get kTripCardCargoOnTheWay => 'ສິນຄ້າກຳລັງຈັດສົ່ງ';
 
   @override
   String kTripCardArrivesAt(String time) {
-    return 'Arrives at $time';
+    return 'ຮອດເວລາ $time';
   }
 
   @override
-  String get kTripCardYouArrived => 'You have arrived';
+  String get kTripCardYouArrived => 'ທ່ານມາຮອດແລ້ວ';
 
   @override
-  String get kTripCardHowWasRide => 'How was your ride?';
+  String get kTripCardHowWasRide => 'ການເດີນທາງຂອງທ່ານເປັນແນວໃດ?';
 
   @override
   String kTripCardTapToRate(String driver) {
-    return 'Tap to rate $driver';
+    return 'ແຕະເພື່ອໃຫ້ຄະແນນ $driver';
   }
 
   @override
-  String get kTripCardDelivered => 'Delivered';
+  String get kTripCardDelivered => 'ສົ່ງແລ້ວ';
 
   @override
   String kTripCardReceivedBy(String name) {
-    return 'Received by $name';
+    return 'ຮັບໂດຍ $name';
   }
 
   @override
-  String get kTripCardHowWasDelivery => 'How was the delivery?';
+  String get kTripCardHowWasDelivery => 'ການສົ່ງເຄື່ອງເປັນແນວໃດ?';
 
   @override
-  String get kTripCardHowWasMove => 'How was the move?';
+  String get kTripCardHowWasMove => 'ການຂົນຍ້າຍເປັນແນວໃດ?';
 
   @override
   String kLiveEtaArrivingNarrow(String minutes, String distance) {
-    return 'Arriving in $minutes min · $distance';
+    return 'ຮອດໃນ $minutes ນາທີ · $distance';
   }
 
   @override
   String kLiveEtaTripNarrow(String minutes, String distance) {
-    return '$minutes min · $distance';
+    return '$minutes ນາທີ · $distance';
   }
 
   @override
   String kLiveEtaArriving(String minutes, String time, String distance) {
-    return 'Arriving in $minutes min · $time · $distance';
+    return 'ຮອດໃນ $minutes ນາທີ · $time · $distance';
   }
 
   @override
   String kLiveEtaTrip(String time, String minutes, String distance) {
-    return 'Arrive at $time · $minutes min · $distance';
+    return 'ຮອດເວລາ $time · $minutes ນາທີ · $distance';
   }
 
   @override
-  String get kSigninChecksRoleStandAdmin => 'stand admin';
+  String get kSigninChecksRoleStandAdmin => 'ຜູ້ດູແລບ່ອນຈອດ';
 
   @override
-  String get kSigninChecksRoleFleetOwner => 'fleet owner';
+  String get kSigninChecksRoleFleetOwner => 'ເຈົ້າຂອງກອງລົດ';
 
   @override
-  String get kSigninChecksRoleStandStaff => 'stand staff';
+  String get kSigninChecksRoleStandStaff => 'ພະນັກງານບ່ອນຈອດ';
 
   @override
-  String get kSigninChecksRoleDispatch => 'dispatch';
+  String get kSigninChecksRoleDispatch => 'ຜູ້ຈັດສັນວຽກ';
 
   @override
-  String get kSigninChecksLineId => 'ID';
+  String get kSigninChecksLineId => 'ບັດປະຈຳຕົວ';
 
   @override
-  String get kSigninChecksLinePhoto => 'Photo';
+  String get kSigninChecksLinePhoto => 'ຮູບຖ່າຍ';
 
   @override
-  String get kSigninChecksStateApproved => 'Approved';
+  String get kSigninChecksStateApproved => 'ອະນຸມັດແລ້ວ';
 
   @override
-  String get kSigninChecksStateWaiting => 'Waiting for review';
+  String get kSigninChecksStateWaiting => 'ລໍຖ້າການກວດສອບ';
 
   @override
-  String get kSigninChecksStateNotSent => 'Not sent';
+  String get kSigninChecksStateNotSent => 'ຍັງບໍ່ໄດ້ສົ່ງ';
 
   @override
-  String get kSigninChecksStateReceived => 'Received';
+  String get kSigninChecksStateReceived => 'ໄດ້ຮັບແລ້ວ';
 
   @override
-  String get kSigninChecksStateNotAccepted => 'Not accepted';
+  String get kSigninChecksStateNotAccepted => 'ບໍ່ຜ່ານ';
 
   @override
-  String get kSigninChecksRejectBlurry => 'Photo blurry';
+  String get kSigninChecksRejectBlurry => 'ຮູບບໍ່ຊັດ';
 
   @override
-  String get kSigninChecksRejectFaceUnclear => 'Face not clear';
+  String get kSigninChecksRejectFaceUnclear => 'ໃບໜ້າບໍ່ຊັດ';
 
   @override
-  String get kSigninChecksRejectNameMismatch => 'Name doesn\'t match';
+  String get kSigninChecksRejectNameMismatch => 'ຊື່ບໍ່ກົງກັນ';
 
   @override
-  String get kSigninChecksRejectExpired => 'Expired';
+  String get kSigninChecksRejectExpired => 'ໝົດອາຍຸ';
 
   @override
-  String get kSigninChecksRejectWrongDocument => 'Wrong document';
+  String get kSigninChecksRejectWrongDocument => 'ເອກະສານບໍ່ຖືກຕ້ອງ';
 
   @override
-  String get kSigninChecksRejectOther => 'Other';
+  String get kSigninChecksRejectOther => 'ອື່ນໆ';
 
   @override
-  String get kSigninChecksRejectDuplicateId => 'ID on another account';
+  String get kSigninChecksRejectDuplicateId => 'ບັດນີ້ຢູ່ໃນບັນຊີອື່ນ';
 
   @override
-  String get kSigninChecksRejectDuplicateFace => 'Face on another account';
+  String get kSigninChecksRejectDuplicateFace => 'ໃບໜ້ານີ້ຢູ່ໃນບັນຊີອື່ນ';
 
   @override
-  String get kObdPidRpm => 'Engine RPM';
+  String get kObdPidRpm => 'ຮອບເຄື່ອງຈັກ';
 
   @override
-  String get kObdPidSpeed => 'Vehicle speed';
+  String get kObdPidSpeed => 'ຄວາມໄວລົດ';
 
   @override
-  String get kObdPidCoolantTemp => 'Coolant temp';
+  String get kObdPidCoolantTemp => 'ອຸນຫະພູມນ້ຳຫຼໍ່ເຢັນ';
 
   @override
-  String get kObdPidEngineLoad => 'Engine load';
+  String get kObdPidEngineLoad => 'ພາລະເຄື່ອງຈັກ';
 
   @override
-  String get kObdPidThrottle => 'Throttle';
+  String get kObdPidThrottle => 'ຄັນເລັ່ງ';
 
   @override
-  String get kObdPidFuelLevel => 'Fuel level';
+  String get kObdPidFuelLevel => 'ລະດັບນ້ຳມັນ';
 
   @override
-  String get kObdPidModuleVoltage => 'Battery / ECU voltage';
+  String get kObdPidModuleVoltage => 'ແຮງດັນແບັດເຕີຣີ / ECU';
 
   @override
-  String get kObdPidIntakeTemp => 'Intake air temp';
+  String get kObdPidIntakeTemp => 'ອຸນຫະພູມອາກາດເຂົ້າ';
 
   @override
-  String get kObdPidOdometer => 'Odometer';
+  String get kObdPidOdometer => 'ເລກໄມ';
 
   @override
   String get kObdVehicleSilent =>
-      'The reader is connected, but the vehicle isn\'t answering standard OBD-II. Most electric cars don\'t: they keep battery, range and odometer in their own maker-specific data. On a car with an engine, switch the ignition on (or the car to Ready) and it will start answering.';
+      'ເຄື່ອງອ່ານເຊື່ອມຕໍ່ແລ້ວ, ແຕ່ລົດບໍ່ຕອບສະໜອງ OBD-II ມາດຕະຖານ. ລົດໄຟຟ້າສ່ວນໃຫຍ່ບໍ່ຕອບ: ພວກມັນເກັບຂໍ້ມູນແບັດເຕີຣີ, ໄລຍະທາງທີ່ແລ່ນໄດ້ ແລະ ເລກໄມໄວ້ໃນຂໍ້ມູນສະເພາະຂອງຜູ້ຜະລິດ. ສຳລັບລົດທີ່ມີເຄື່ອງຈັກ, ໃຫ້ເປີດສະວິດກະແຈ (ຫຼື ເປີດລົດເປັນ Ready) ແລ້ວລົດຈະເລີ່ມຕອບສະໜອງ.';
 
   @override
-  String get kEvProfileSignalSoc => 'Battery';
+  String get kEvProfileSignalSoc => 'ແບັດເຕີຣີ';
 
   @override
-  String get kEvProfileSignalRange => 'Range';
+  String get kEvProfileSignalRange => 'ໄລຍະທາງທີ່ແລ່ນໄດ້';
 
   @override
-  String get kEvProfileSignalOdometer => 'Odometer';
+  String get kEvProfileSignalOdometer => 'ເລກໄມ';
 
   @override
-  String get kEvProfileSignalSoh => 'Battery health';
+  String get kEvProfileSignalSoh => 'ສຸຂະພາບແບັດເຕີຣີ';
 
   @override
-  String get kEvProfileSignalAuxVoltage => '12 V battery';
+  String get kEvProfileSignalAuxVoltage => 'ແບັດເຕີຣີ 12 V';
 
   @override
-  String get kEvProfileSignalCharging => 'Charging';
+  String get kEvProfileSignalCharging => 'ກຳລັງສາກ';
 
   @override
-  String get kEvProfileSignalSpeed => 'Speed';
+  String get kEvProfileSignalSpeed => 'ຄວາມໄວ';
 
   @override
-  String get kEvProfileSignalBatteryTemp => 'Battery temperature';
+  String get kEvProfileSignalBatteryTemp => 'ອຸນຫະພູມແບັດເຕີຣີ';
 
   @override
-  String get kEvProfileSignalHvVoltage => 'High-voltage battery';
+  String get kEvProfileSignalHvVoltage => 'ແບັດເຕີຣີແຮງດັນສູງ';
 
   @override
-  String get kEvProfileSignalHvCurrent => 'Battery current';
+  String get kEvProfileSignalHvCurrent => 'ກະແສແບັດເຕີຣີ';
 
   @override
-  String get kEvProfileYes => 'Yes';
+  String get kEvProfileYes => 'ແມ່ນ';
 
   @override
-  String get kEvProfileNo => 'No';
+  String get kEvProfileNo => 'ບໍ່';
 
   @override
   String get kVehicleInfoIdVin => 'VIN';
 
   @override
-  String get kVehicleInfoIdCalibrationId => 'Calibration ID';
+  String get kVehicleInfoIdCalibrationId => 'ລະຫັດຄາລິເບຣດ';
 
   @override
-  String get kVehicleInfoIdCvn => 'Calibration verification number';
+  String get kVehicleInfoIdCvn => 'ເລກຢືນຢັນຄາລິເບຣດ';
 
   @override
-  String get kVehicleInfoIdEcuName => 'ECU name';
+  String get kVehicleInfoIdEcuName => 'ຊື່ ECU';
 
   @override
-  String get kVehicleInfoCountryChina => 'China';
+  String get kVehicleInfoCountryChina => 'ຈີນ';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'ຝຣັ່ງ';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'ເຢຍລະມັນ';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => 'ອິນໂດເນເຊຍ';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'ອີຕາລີ';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'ຍີ່ປຸ່ນ';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => 'ມາເລເຊຍ';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'ເກົາຫຼີໃຕ້';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => 'ໄທ';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => 'ສະຫະລາຊະອານາຈັກ';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'ສະຫະລັດອາເມລິກາ';
 
   @override
-  String get kVehicleInfoDtcStored => 'Stored codes';
+  String get kVehicleInfoDtcStored => 'ລະຫັດທີ່ບັນທຶກໄວ້';
 
   @override
   String get kVehicleInfoDtcStoredHint =>
-      'Confirmed faults — these are what turn the check-engine light on.';
+      'ຂໍ້ຜິດພາດທີ່ຢືນຢັນແລ້ວ — ສິ່ງເຫຼົ່ານີ້ເຮັດໃຫ້ໄຟກວດເຄື່ອງຈັກຕິດ.';
 
   @override
-  String get kVehicleInfoDtcPending => 'Pending codes';
+  String get kVehicleInfoDtcPending => 'ລະຫັດທີ່ລໍຖ້າຢືນຢັນ';
 
   @override
   String get kVehicleInfoDtcPendingHint =>
-      'Seen once and not yet confirmed. They clear themselves if the fault does not repeat.';
+      'ພົບເທື່ອດຽວ ແລະ ຍັງບໍ່ຢືນຢັນ. ພວກມັນຈະຫາຍໄປເອງ ຖ້າຂໍ້ຜິດພາດບໍ່ເກີດຊ້ຳ.';
 
   @override
-  String get kVehicleInfoDtcPermanent => 'Permanent codes';
+  String get kVehicleInfoDtcPermanent => 'ລະຫັດຖາວອນ';
 
   @override
   String get kVehicleInfoDtcPermanentHint =>
-      'Cannot be cleared by a scan tool — the vehicle erases them itself once the repair is verified.';
+      'ລຶບດ້ວຍເຄື່ອງສະແກນບໍ່ໄດ້ — ລົດຈະລຶບເອງເມື່ອຢືນຢັນວ່າສ້ອມແປງແລ້ວ.';
 
   @override
-  String get kVehicleInfoSystemPowertrain => 'Powertrain';
+  String get kVehicleInfoSystemPowertrain => 'ລະບົບສົ່ງກຳລັງ';
 
   @override
-  String get kVehicleInfoSystemChassis => 'Chassis';
+  String get kVehicleInfoSystemChassis => 'ໂຄງລົດ';
 
   @override
-  String get kVehicleInfoSystemBody => 'Body';
+  String get kVehicleInfoSystemBody => 'ຕົວຖັງ';
 
   @override
-  String get kVehicleInfoSystemNetwork => 'Network';
+  String get kVehicleInfoSystemNetwork => 'ເຄືອຂ່າຍ';
 
   @override
-  String get kVehicleInfoSystemUnknown => 'Unknown system';
+  String get kVehicleInfoSystemUnknown => 'ລະບົບທີ່ບໍ່ຮູ້ຈັກ';
 
   @override
   String get kVehicleInfoAreaFuelAirAux =>
-      'Fuel and air metering, auxiliary emission controls';
+      'ການຈ່າຍນ້ຳມັນ ແລະ ອາກາດ, ລະບົບຄວບຄຸມອາຍເສຍເສີມ';
 
   @override
-  String get kVehicleInfoAreaFuelAir => 'Fuel and air metering';
+  String get kVehicleInfoAreaFuelAir => 'ການຈ່າຍນ້ຳມັນ ແລະ ອາກາດ';
 
   @override
   String get kVehicleInfoAreaFuelAirInjector =>
-      'Fuel and air metering — injector circuit';
+      'ການຈ່າຍນ້ຳມັນ ແລະ ອາກາດ — ວົງຈອນຫົວສີດ';
 
   @override
-  String get kVehicleInfoAreaIgnition => 'Ignition system or misfire';
+  String get kVehicleInfoAreaIgnition =>
+      'ລະບົບຈຸດລະເບີດ ຫຼື ການຈຸດລະເບີດຜິດພາດ';
 
   @override
-  String get kVehicleInfoAreaAuxEmission => 'Auxiliary emission controls';
+  String get kVehicleInfoAreaAuxEmission => 'ລະບົບຄວບຄຸມອາຍເສຍເສີມ';
 
   @override
   String get kVehicleInfoAreaSpeedIdle =>
-      'Vehicle speed, idle control, auxiliary inputs';
+      'ຄວາມໄວລົດ, ການຄວບຄຸມຮອບເດີນເບົາ, ອິນພຸດເສີມ';
 
   @override
-  String get kVehicleInfoAreaComputerOutput => 'Computer output circuit';
+  String get kVehicleInfoAreaComputerOutput => 'ວົງຈອນເອົາພຸດຄອມພິວເຕີ';
 
   @override
-  String get kVehicleInfoAreaTransmission => 'Transmission';
+  String get kVehicleInfoAreaTransmission => 'ລະບົບເກຍ';
 
   @override
-  String get kVehicleInfoAreaTransmissionModule =>
-      'Transmission / control module';
+  String get kVehicleInfoAreaTransmissionModule => 'ລະບົບເກຍ / ໂມດູນຄວບຄຸມ';
 
   @override
-  String get kVehicleInfoScopeGeneric => 'generic (SAE)';
+  String get kVehicleInfoScopeGeneric => 'ທົ່ວໄປ (SAE)';
 
   @override
-  String get kVehicleInfoScopeMaker => 'manufacturer-specific';
+  String get kVehicleInfoScopeMaker => 'ສະເພາະຜູ້ຜະລິດ';
 
   @override
-  String get kVehicleInfoMonitorMisfire => 'Misfire';
+  String get kVehicleInfoMonitorMisfire => 'ການຈຸດລະເບີດຜິດພາດ';
 
   @override
-  String get kVehicleInfoMonitorFuelSystem => 'Fuel system';
+  String get kVehicleInfoMonitorFuelSystem => 'ລະບົບນ້ຳມັນເຊື້ອໄຟ';
 
   @override
-  String get kVehicleInfoMonitorComponents => 'Components';
+  String get kVehicleInfoMonitorComponents => 'ຊິ້ນສ່ວນ';
 
   @override
-  String get kVehicleInfoMonitorCatalyst => 'Catalyst';
+  String get kVehicleInfoMonitorCatalyst => 'ແຄັດຕາລິສ';
 
   @override
-  String get kVehicleInfoMonitorHeatedCatalyst => 'Heated catalyst';
+  String get kVehicleInfoMonitorHeatedCatalyst => 'ແຄັດຕາລິສແບບອຸ່ນ';
 
   @override
-  String get kVehicleInfoMonitorEvap => 'Evaporative system';
+  String get kVehicleInfoMonitorEvap => 'ລະບົບອາຍລະເຫີຍ';
 
   @override
-  String get kVehicleInfoMonitorSecondaryAir => 'Secondary air system';
+  String get kVehicleInfoMonitorSecondaryAir => 'ລະບົບອາກາດຂັ້ນສອງ';
 
   @override
-  String get kVehicleInfoMonitorAcRefrigerant => 'A/C refrigerant';
+  String get kVehicleInfoMonitorAcRefrigerant => 'ນ້ຳຢາແອ';
 
   @override
-  String get kVehicleInfoMonitorOxygenSensor => 'Oxygen sensor';
+  String get kVehicleInfoMonitorOxygenSensor => 'ເຊັນເຊີອອກຊີເຈນ';
 
   @override
-  String get kVehicleInfoMonitorOxygenSensorHeater => 'Oxygen sensor heater';
+  String get kVehicleInfoMonitorOxygenSensorHeater => 'ຕົວອຸ່ນເຊັນເຊີອອກຊີເຈນ';
 
   @override
-  String get kVehicleInfoMonitorEgr => 'EGR system';
+  String get kVehicleInfoMonitorEgr => 'ລະບົບ EGR';
 
   @override
-  String get kVehicleInfoMonitorNmhcCatalyst => 'NMHC catalyst';
+  String get kVehicleInfoMonitorNmhcCatalyst => 'ແຄັດຕາລິສ NMHC';
 
   @override
-  String get kVehicleInfoMonitorNoxAftertreatment => 'NOx / SCR aftertreatment';
+  String get kVehicleInfoMonitorNoxAftertreatment =>
+      'ລະບົບບຳບັດອາຍເສຍ NOx / SCR';
 
   @override
-  String get kVehicleInfoMonitorBoostPressure => 'Boost pressure';
+  String get kVehicleInfoMonitorBoostPressure => 'ແຮງດັນບູສ';
 
   @override
-  String get kVehicleInfoMonitorExhaustGasSensor => 'Exhaust gas sensor';
+  String get kVehicleInfoMonitorExhaustGasSensor => 'ເຊັນເຊີອາຍເສຍ';
 
   @override
-  String get kVehicleInfoMonitorPmFilter => 'Particulate filter';
+  String get kVehicleInfoMonitorPmFilter => 'ຕົວກອງຝຸ່ນລະອອງ';
 
   @override
-  String get kVehicleInfoMonitorEgrVvt => 'EGR and VVT';
+  String get kVehicleInfoMonitorEgrVvt => 'EGR ແລະ VVT';
 
   @override
-  String get kVehicleInfoProbeFirmware => 'Adapter firmware';
+  String get kVehicleInfoProbeFirmware => 'ເຟີມແວອະແດັບເຕີ';
 
   @override
-  String get kVehicleInfoProbeDeviceDescription => 'Device description';
+  String get kVehicleInfoProbeDeviceDescription => 'ຄຳອະທິບາຍອຸປະກອນ';
 
   @override
-  String get kVehicleInfoProbeBatteryVoltage => 'Battery voltage (adapter)';
+  String get kVehicleInfoProbeBatteryVoltage => 'ແຮງດັນແບັດເຕີຣີ (ອະແດັບເຕີ)';
 
   @override
-  String get kVehicleInfoProbeProtocol => 'Protocol';
+  String get kVehicleInfoProbeProtocol => 'ໂປຣໂຕຄໍ';
 
   @override
-  String get kVehicleInfoWriteClearDtcLabel => 'Clear trouble codes';
+  String get kVehicleInfoWriteClearDtcLabel => 'ລຶບລະຫັດຂໍ້ຜິດພາດ';
 
   @override
   String get kVehicleInfoWriteClearDtcDescription =>
-      'Mode 04 — erases stored and pending fault codes, switches the check-engine light off and resets the readiness monitors.';
+      'ໂໝດ 04 — ລຶບລະຫັດຂໍ້ຜິດພາດທີ່ບັນທຶກໄວ້ ແລະ ທີ່ລໍຖ້າຢືນຢັນ, ປິດໄຟກວດເຄື່ອງຈັກ ແລະ ຣີເຊັດຕົວກວດຄວາມພ້ອມ.';
 
   @override
   String get kVehicleInfoWriteClearDtcWarningTitle =>
-      'Clear diagnostic trouble codes?';
+      'ລຶບລະຫັດຂໍ້ຜິດພາດການວິນິດໄສບໍ?';
 
   @override
   String get kVehicleInfoWriteClearDtcWarningBody =>
-      'This writes to your vehicle\'s ECU. It erases stored and pending fault codes, turns off the check-engine light and resets every readiness monitor to \"not ready\".\n\nThe underlying fault is not repaired — if it is still present the code comes back. Clearing also wipes the emissions readiness data, so the vehicle may fail an inspection until it has completed a full drive cycle.\n\nOnly do this with the engine off and the vehicle stationary.';
+      'ການນີ້ຈະຂຽນລົງ ECU ຂອງລົດທ່ານ. ມັນຈະລຶບລະຫັດຂໍ້ຜິດພາດທີ່ບັນທຶກໄວ້ ແລະ ທີ່ລໍຖ້າຢືນຢັນ, ປິດໄຟກວດເຄື່ອງຈັກ ແລະ ຣີເຊັດຕົວກວດຄວາມພ້ອມທັງໝົດເປັນ \"ຍັງບໍ່ພ້ອມ\".\n\nຂໍ້ຜິດພາດທີ່ແທ້ຈິງບໍ່ໄດ້ຖືກສ້ອມແປງ — ຖ້າຍັງມີຢູ່ ລະຫັດຈະກັບມາ. ການລຶບຍັງລຶບຂໍ້ມູນຄວາມພ້ອມດ້ານອາຍເສຍນຳ, ລົດຈຶ່ງອາດບໍ່ຜ່ານການກວດສະພາບຈົນກວ່າຈະຂັບຄົບຮອບການຂັບຂີ່.\n\nເຮັດສິ່ງນີ້ສະເພາະເມື່ອດັບເຄື່ອງຈັກ ແລະ ລົດຈອດຢູ່ກັບທີ່ເທົ່ານັ້ນ.';
 
   @override
-  String get kVehicleInfoWriteClearDtcConfirmLabel => 'Clear codes';
+  String get kVehicleInfoWriteClearDtcConfirmLabel => 'ລຶບລະຫັດ';
 
   @override
-  String get kVehicleInfoWriteSetProtocolLabel => 'Set CAN protocol';
+  String get kVehicleInfoWriteSetProtocolLabel => 'ຕັ້ງໂປຣໂຕຄໍ CAN';
 
   @override
   String get kVehicleInfoWriteSetProtocolDescription =>
-      'Pins the adapter to a specific OBD-II protocol instead of auto-detecting it. Useful when a vehicle negotiates the wrong one.';
+      'ກຳນົດອະແດັບເຕີໃຫ້ໃຊ້ໂປຣໂຕຄໍ OBD-II ສະເພາະ ແທນການກວດຫາອັດຕະໂນມັດ. ມີປະໂຫຍດເມື່ອລົດເລືອກໂປຣໂຕຄໍຜິດ.';
 
   @override
   String get kVehicleInfoWriteSetProtocolWarningTitle =>
-      'Change the adapter protocol?';
+      'ປ່ຽນໂປຣໂຕຄໍຂອງອະແດັບເຕີບໍ?';
 
   @override
   String get kVehicleInfoWriteSetProtocolWarningBody =>
-      'This reconfigures the reader, not the vehicle. The live link drops while it re-negotiates, and picking a protocol your vehicle does not speak means no data at all until you set it back to automatic.';
+      'ການນີ້ຈະຕັ້ງຄ່າເຄື່ອງອ່ານໃໝ່, ບໍ່ແມ່ນຕົວລົດ. ການເຊື່ອມຕໍ່ສົດຈະຫຼຸດລະຫວ່າງການເຈລະຈາໃໝ່, ແລະ ຖ້າເລືອກໂປຣໂຕຄໍທີ່ລົດຂອງທ່ານບໍ່ຮອງຮັບ ຈະບໍ່ມີຂໍ້ມູນເລີຍ ຈົນກວ່າທ່ານຈະຕັ້ງກັບເປັນອັດຕະໂນມັດ.';
 
   @override
-  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'Set protocol';
+  String get kVehicleInfoWriteSetProtocolConfirmLabel => 'ຕັ້ງໂປຣໂຕຄໍ';
 
   @override
-  String get kVehicleInfoWriteResetAdapterLabel => 'Reset reader';
+  String get kVehicleInfoWriteResetAdapterLabel => 'ຣີເຊັດເຄື່ອງອ່ານ';
 
   @override
   String get kVehicleInfoWriteResetAdapterDescription =>
-      'Sends ATZ — a full adapter reset, as if it had been unplugged and plugged back in. Does not touch the vehicle.';
+      'ສົ່ງ ATZ — ຣີເຊັດອະແດັບເຕີທັງໝົດ, ຄືກັບຖອດປລັກແລ້ວສຽບໃໝ່. ບໍ່ມີຜົນກັບຕົວລົດ.';
 
   @override
-  String get kVehicleInfoWriteResetAdapterWarningTitle => 'Reset the reader?';
+  String get kVehicleInfoWriteResetAdapterWarningTitle => 'ຣີເຊັດເຄື່ອງອ່ານບໍ?';
 
   @override
   String get kVehicleInfoWriteResetAdapterWarningBody =>
-      'The adapter restarts and the link drops. Nothing is written to the vehicle. The app reconnects afterwards, which takes a few seconds.';
+      'ອະແດັບເຕີຈະເປີດໃໝ່ ແລະ ການເຊື່ອມຕໍ່ຈະຫຼຸດ. ບໍ່ມີການຂຽນຫຍັງລົງໃນລົດ. ແອັບຈະເຊື່ອມຕໍ່ໃໝ່ຫຼັງຈາກນັ້ນ, ເຊິ່ງໃຊ້ເວລາບໍ່ເທົ່າໃດວິນາທີ.';
 
   @override
-  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'Reset reader';
+  String get kVehicleInfoWriteResetAdapterConfirmLabel => 'ຣີເຊັດເຄື່ອງອ່ານ';
 
   @override
-  String get kVehicleInfoWriteRawCommandLabel => 'Send raw command';
+  String get kVehicleInfoWriteRawCommandLabel => 'ສົ່ງຄຳສັ່ງດິບ';
 
   @override
   String get kVehicleInfoWriteRawCommandDescription =>
-      'Sends a command through the reader: AT commands go to the reader itself, OBD-II service commands on to the car\'s ECUs. For diagnosing an uncooperative reader, or for vehicle-specific commands you already know.';
+      'ສົ່ງຄຳສັ່ງຜ່ານເຄື່ອງອ່ານ: ຄຳສັ່ງ AT ໄປຫາເຄື່ອງອ່ານເອງ, ຄຳສັ່ງບໍລິການ OBD-II ສົ່ງຕໍ່ໄປຫາ ECU ຂອງລົດ. ສຳລັບວິນິດໄສເຄື່ອງອ່ານທີ່ບໍ່ຕອບສະໜອງ, ຫຼື ສຳລັບຄຳສັ່ງສະເພາະລົດທີ່ທ່ານຮູ້ຢູ່ແລ້ວ.';
 
   @override
-  String get kVehicleInfoWriteRawCommandWarningTitle => 'Send a raw command?';
+  String get kVehicleInfoWriteRawCommandWarningTitle => 'ສົ່ງຄຳສັ່ງດິບບໍ?';
 
   @override
   String get kVehicleInfoWriteRawCommandWarningBody =>
-      'Raw commands are passed to the adapter, and OBD-II service commands are passed on to your vehicle\'s ECUs, unchecked.\n\nA mistyped command is usually harmless — the adapter answers \"?\" — but the writing services (04, 08, 2F, 31, 3E and the manufacturer-specific ranges) can change how the vehicle runs, clear data you cannot restore, or leave a module in a diagnostic state until it is power-cycled.\n\nOnly send commands you understand, with the vehicle stationary.';
+      'ຄຳສັ່ງດິບຈະສົ່ງໄປຫາອະແດັບເຕີ, ແລະ ຄຳສັ່ງບໍລິການ OBD-II ຈະສົ່ງຕໍ່ໄປຫາ ECU ຂອງລົດທ່ານ ໂດຍບໍ່ມີການກວດສອບ.\n\nຄຳສັ່ງທີ່ພິມຜິດມັກບໍ່ເປັນອັນຕະລາຍ — ອະແດັບເຕີຈະຕອບ \"?\" — ແຕ່ບໍລິການທີ່ຂຽນຂໍ້ມູນ (04, 08, 2F, 31, 3E ແລະ ຊ່ວງສະເພາະຜູ້ຜະລິດ) ອາດປ່ຽນການເຮັດວຽກຂອງລົດ, ລຶບຂໍ້ມູນທີ່ກູ້ຄືນບໍ່ໄດ້, ຫຼື ເຮັດໃຫ້ໂມດູນຄ້າງຢູ່ໃນສະຖານະວິນິດໄສ ຈົນກວ່າຈະຕັດໄຟແລ້ວເປີດໃໝ່.\n\nສົ່ງສະເພາະຄຳສັ່ງທີ່ທ່ານເຂົ້າໃຈ, ເມື່ອລົດຈອດຢູ່ກັບທີ່.';
 
   @override
-  String get kVehicleInfoWriteRawCommandConfirmLabel => 'Send command';
+  String get kVehicleInfoWriteRawCommandConfirmLabel => 'ສົ່ງຄຳສັ່ງ';
 
   @override
-  String get kVehicleInfoWriteNeedReader => 'Connect the OBD-II reader first.';
+  String get kVehicleInfoWriteNeedReader => 'ເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II ກ່ອນ.';
 
   @override
   String get kVehicleInfoWriteDemo =>
-      'Demo Mode is virtual data — nothing can be written to a vehicle.';
+      'ໂໝດສາທິດເປັນຂໍ້ມູນຈຳລອງ — ບໍ່ສາມາດຂຽນຫຍັງລົງໃນລົດໄດ້.';
 
   @override
-  String get kVehicleInfoWriteStopFirst =>
-      'Stop the vehicle before writing to it.';
+  String get kVehicleInfoWriteStopFirst => 'ຢຸດລົດກ່ອນຂຽນຂໍ້ມູນ.';
 
   @override
   String get kVehicleInfoWriteNoMode04 =>
-      'This vehicle did not report mode 04 (clear codes) as supported.';
+      'ລົດຄັນນີ້ບໍ່ໄດ້ລາຍງານວ່າຮອງຮັບໂໝດ 04 (ລຶບລະຫັດ).';
 
   @override
-  String get kVehicleInfoRawEnter => 'Enter a command.';
+  String get kVehicleInfoRawEnter => 'ປ້ອນຄຳສັ່ງ.';
 
   @override
-  String get kVehicleInfoRawTooLong => 'Commands are at most 24 characters.';
+  String get kVehicleInfoRawTooLong => 'ຄຳສັ່ງຍາວໄດ້ບໍ່ເກີນ 24 ຕົວອັກສອນ.';
 
   @override
   String get kVehicleInfoRawChars =>
-      'Only letters, digits and @ are valid in an ELM327 command.';
+      'ຄຳສັ່ງ ELM327 ໃຊ້ໄດ້ສະເພາະຕົວອັກສອນ, ຕົວເລກ ແລະ @.';
 
   @override
   String get kVehicleInfoRawWholeBytes =>
-      'An OBD-II request is whole bytes — use an even number of hex digits.';
+      'ຄຳຂໍ OBD-II ຕ້ອງເປັນໄບເຕັມ — ໃຊ້ເລກຖານສິບຫົກຈຳນວນຄູ່.';
 
   @override
   String get kVehicleInfoRawHex =>
-      'An OBD-II request is hexadecimal. Adapter commands start with AT.';
+      'ຄຳຂໍ OBD-II ເປັນເລກຖານສິບຫົກ. ຄຳສັ່ງອະແດັບເຕີຂຶ້ນຕົ້ນດ້ວຍ AT.';
 
   @override
   String get kAiPortraitFaceMessage =>
-      'Your face stays as it is in your verified photo. Ask about the clothes, background or framing instead.';
+      'ໃບໜ້າຂອງທ່ານຈະຄືເກົ່າຕາມຮູບທີ່ຢືນຢັນແລ້ວ. ຂໍປັບເຄື່ອງນຸ່ງ, ພື້ນຫຼັງ ຫຼື ການຈັດເຟຣມແທນ.';
 
   @override
   String kAiPortraitCommentTooLong(String max) {
-    return 'Keep your comment under $max characters.';
+    return 'ຂຽນຄຳເຫັນບໍ່ເກີນ $max ຕົວອັກສອນ.';
   }
 
   @override
   String get kAiPortraitBeingMadeHere =>
-      'Your new picture is being made. It shows here when it is ready.';
+      'ກຳລັງສ້າງຮູບໃໝ່ຂອງທ່ານ. ຈະສະແດງຢູ່ນີ້ເມື່ອພ້ອມ.';
 
   @override
   String get kAiPortraitFaceChanged =>
-      'The new picture didn\'t keep your face as it is, so your picture stays the same.';
+      'ຮູບໃໝ່ບໍ່ໄດ້ຮັກສາໃບໜ້າຂອງທ່ານໄວ້ຄືເກົ່າ, ຮູບຂອງທ່ານຈຶ່ງຍັງຄືເດີມ.';
 
   @override
-  String get kAiPortraitFailed =>
-      'The new picture couldn\'t be made. Try again later.';
+  String get kAiPortraitFailed => 'ບໍ່ສາມາດສ້າງຮູບໃໝ່ໄດ້. ລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
   String kAiPortraitAskAgainWhen(String when) {
-    return 'You can ask for a new picture again $when.';
+    return 'ທ່ານສາມາດຂໍຮູບໃໝ່ໄດ້ອີກ $when.';
   }
 
   @override
   String kAiPortraitInHour(String count) {
-    return 'in $count hour';
+    return 'ໃນ $count ຊົ່ວໂມງ';
   }
 
   @override
   String kAiPortraitInHours(String count) {
-    return 'in $count hours';
+    return 'ໃນ $count ຊົ່ວໂມງ';
   }
 
   @override
-  String get kAiPortraitInAMinute => 'in a minute';
+  String get kAiPortraitInAMinute => 'ໃນອີກໜຶ່ງນາທີ';
 
   @override
   String kAiPortraitInMinutes(String count) {
-    return 'in $count minutes';
+    return 'ໃນ $count ນາທີ';
   }
 
   @override
   String get kAiPortraitOncePerDay =>
-      'You can ask for a new picture once every 24 hours.';
+      'ທ່ານສາມາດຂໍຮູບໃໝ່ໄດ້ເທື່ອດຽວທຸກ 24 ຊົ່ວໂມງ.';
 
   @override
   String kAiPortraitWaitTryAgain(String when) {
-    return 'You can ask for a new picture once every 24 hours. Try again $when.';
+    return 'ທ່ານສາມາດຂໍຮູບໃໝ່ໄດ້ເທື່ອດຽວທຸກ 24 ຊົ່ວໂມງ. ລອງໃໝ່ $when.';
   }
 
   @override
   String get kAiPortraitBusy =>
-      'Your new picture is being made. It shows on your profile when it is ready.';
+      'ກຳລັງສ້າງຮູບໃໝ່ຂອງທ່ານ. ຈະສະແດງໃນໂປຣໄຟລ໌ເມື່ອພ້ອມ.';
 
   @override
   String get kAiPortraitNotReady =>
-      'Your picture is made once your identity check is approved.';
+      'ຮູບຂອງທ່ານຈະຖືກສ້າງເມື່ອການຢືນຢັນຕົວຕົນໄດ້ຮັບການອະນຸມັດ.';
 
   @override
-  String get kAiPortraitOff => 'New pictures are not available right now.';
+  String get kAiPortraitOff => 'ຕອນນີ້ຍັງສ້າງຮູບໃໝ່ບໍ່ໄດ້.';
 
   @override
-  String get kCityToCitySeatsParcelSmall => 'Small';
+  String get kCityToCitySeatsParcelSmall => 'ນ້ອຍ';
 
   @override
-  String get kCityToCitySeatsParcelMedium => 'Medium';
+  String get kCityToCitySeatsParcelMedium => 'ກາງ';
 
   @override
-  String get kCityToCitySeatsParcelLarge => 'Large';
+  String get kCityToCitySeatsParcelLarge => 'ໃຫຍ່';
 
   @override
   String get kCityToCitySeatsParcelSmallHint =>
-      'Fits on a lap: an envelope or a shoebox';
+      'ວາງເທິງຕັກໄດ້: ຊອງຈົດໝາຍ ຫຼື ກັບເກີບ';
 
   @override
-  String get kCityToCitySeatsParcelMediumHint => 'A cabin bag';
+  String get kCityToCitySeatsParcelMediumHint => 'ກະເປົາຖືຂຶ້ນຍົນ';
 
   @override
-  String get kCityToCitySeatsParcelLargeHint => 'A suitcase';
+  String get kCityToCitySeatsParcelLargeHint => 'ກະເປົາເດີນທາງ';
 
   @override
   String kCityToCitySeatsMinutes(String minutes) {
-    return '$minutes min';
+    return '$minutes ນາທີ';
   }
 
   @override
   String kCityToCitySeatsHours(String hours) {
-    return '$hours h';
+    return '$hours ຊມ.';
   }
 
   @override
   String kCityToCitySeatsHoursMinutes(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours ຊມ. $minutes ນາທີ';
   }
 
   @override
-  String get kCityToCitySeatsFixedPrice => 'This route has a fixed seat price.';
+  String get kCityToCitySeatsFixedPrice => 'ເສັ້ນທາງນີ້ມີລາຄາບ່ອນນັ່ງຄົງທີ່.';
 
   @override
   String kCityToCitySeatsAtLeast(String amount) {
-    return 'A seat is at least $amount.';
+    return 'ບ່ອນນັ່ງລາຄາຢ່າງໜ້ອຍ $amount.';
   }
 
   @override
   String kCityToCitySeatsAtMost(String amount) {
-    return 'A seat is at most $amount.';
+    return 'ບ່ອນນັ່ງລາຄາບໍ່ເກີນ $amount.';
   }
 
   @override
-  String get kCityToCitySeatsHintFixed => 'Fixed by GET.ride for this route';
+  String get kCityToCitySeatsHintFixed => 'GET.ride ກຳນົດໄວ້ສຳລັບເສັ້ນທາງນີ້';
 
   @override
-  String get kCityToCitySeatsHintFree =>
-      'Any price; riders see it before booking';
+  String get kCityToCitySeatsHintFree => 'ລາຄາໃດກໍໄດ້; ຜູ້ໂດຍສານຈະເຫັນກ່ອນຈອງ';
 
   @override
   String kCityToCitySeatsHintRange(String low, String high) {
-    return 'Allowed $low to $high a seat (admin\'s range)';
+    return 'ອະນຸຍາດ $low ຫາ $high ຕໍ່ບ່ອນນັ່ງ (ຊ່ວງຂອງຜູ້ດູແລລະບົບ)';
   }
 
   @override
   String kCityToCitySeatsDoorLine(String km, String perKm) {
-    return 'Door pickup within $km km (+ $perKm a km)';
+    return 'ຮັບຮອດໜ້າເຮືອນພາຍໃນ $km ກມ. (+ $perKm ຕໍ່ກມ.)';
   }
 
   @override
-  String get kCityToCitySeatsOnce => 'Once';
+  String get kCityToCitySeatsOnce => 'ເທື່ອດຽວ';
 
   @override
-  String get kCityToCitySeatsEveryDay => 'Every day';
+  String get kCityToCitySeatsEveryDay => 'ທຸກມື້';
 
   @override
-  String get kCityToCitySeatsWeekdays => 'Weekdays';
+  String get kCityToCitySeatsWeekdays => 'ມື້ທຳມະດາ';
 
   @override
-  String get kCityToCitySeatsEveryWeek => 'Every week';
+  String get kCityToCitySeatsEveryWeek => 'ທຸກອາທິດ';
 
   @override
-  String get kCityToCitySeatsRepeatEveryDay => 'Repeat every day';
+  String get kCityToCitySeatsRepeatEveryDay => 'ເຮັດຊ້ຳທຸກມື້';
 
   @override
-  String get kCityToCitySeatsRepeatWeekdays => 'Repeat on weekdays';
+  String get kCityToCitySeatsRepeatWeekdays => 'ເຮັດຊ້ຳທຸກມື້ທຳມະດາ';
 
   @override
   String kCityToCitySeatsRepeatEveryWeekday(String weekday) {
-    return 'Repeat every $weekday';
+    return 'ເຮັດຊ້ຳທຸກ$weekday';
   }
 
   @override
   String kCityToCitySeatsEveryWeekday(String weekday) {
-    return 'Every $weekday';
+    return 'ທຸກ$weekday';
   }
 
   @override
   String get kCityToCitySeatsOnlyApproved =>
-      'Only approved drivers can post a trip.';
+      'ສະເພາະຄົນຂັບທີ່ໄດ້ຮັບອະນຸມັດເທົ່ານັ້ນທີ່ໂພສການເດີນທາງໄດ້.';
 
   @override
   String get kCityToCitySeatsNotOffered =>
-      'Per-seat trips aren\'t offered from here yet.';
+      'ຍັງບໍ່ມີການເດີນທາງແບບຕໍ່ບ່ອນນັ່ງຈາກບ່ອນນີ້.';
 
   @override
-  String get kCityToCitySeatsCantTakeRoute => 'You can\'t take this route yet.';
+  String get kCityToCitySeatsCantTakeRoute => 'ທ່ານຍັງຮັບເສັ້ນທາງນີ້ບໍ່ໄດ້.';
 
   @override
   String kCityToCitySeatsEarnLine(String seats, String price, String total) {
@@ -27152,397 +27126,396 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kCityToCitySeatsCommissionOff =>
-      'City to City commission comes off what riders pay.';
+      'ຄ່ານາຍໜ້າ City to City ຫັກຈາກເງິນທີ່ຜູ້ໂດຍສານຈ່າຍ.';
 
   @override
   String kCityToCitySeatsYouKeep(String amount, String pct) {
-    return 'You keep $amount after the $pct% City to City commission.';
+    return 'ທ່ານໄດ້ຮັບ $amount ຫຼັງຫັກຄ່ານາຍໜ້າ City to City $pct%.';
   }
 
   @override
   String kCityToCitySeatsPostOne(String seats) {
-    return 'Post trip with $seats seat';
+    return 'ໂພສການເດີນທາງ $seats ບ່ອນນັ່ງ';
   }
 
   @override
   String kCityToCitySeatsPostMany(String seats) {
-    return 'Post trip with $seats seats';
+    return 'ໂພສການເດີນທາງ $seats ບ່ອນນັ່ງ';
   }
 
   @override
   String kCityToCitySeatsPostTrips(String button, String trips) {
-    return '$button ($trips trips)';
+    return '$button ($trips ຖ້ຽວ)';
   }
 
   @override
-  String get kCityToCitySeatsStatusPosted => 'Posted';
+  String get kCityToCitySeatsStatusPosted => 'ໂພສແລ້ວ';
 
   @override
-  String get kCityToCitySeatsStatusOnTrip => 'On the trip';
+  String get kCityToCitySeatsStatusOnTrip => 'ກຳລັງເດີນທາງ';
 
   @override
-  String get kCityToCitySeatsStatusDone => 'Done';
+  String get kCityToCitySeatsStatusDone => 'ສຳເລັດ';
 
   @override
-  String get kCityToCitySeatsStatusCancelled => 'Cancelled';
+  String get kCityToCitySeatsStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
   String kCityToCitySeatsRoute(String from, String to) {
-    return '$from to $to';
+    return '$from ຫາ $to';
   }
 
   @override
   String kCityToCitySeatsSizeParcel(String size) {
-    return '$size parcel';
+    return 'ພັດສະດຸ$size';
   }
 
   @override
   String kCityToCitySeatsSeatsOne(String count) {
-    return '$count seat';
+    return '$count ບ່ອນນັ່ງ';
   }
 
   @override
   String kCityToCitySeatsSeatsMany(String count) {
-    return '$count seats';
+    return '$count ບ່ອນນັ່ງ';
   }
 
   @override
   String kCityToCitySeatsDoorPickup(String clock, String place) {
-    return '${clock}Door: $place';
+    return '$clockໜ້າເຮືອນ: $place';
   }
 
   @override
   String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
-    return '${clock}Door: $place, $km km off';
+    return '$clockໜ້າເຮືອນ: $place, ຫ່າງ $km ກມ.';
   }
 
   @override
   String kCityToCitySeatsPayCash(String amount) {
-    return '$amount, cash';
+    return '$amount, ເງິນສົດ';
   }
 
   @override
   String kCityToCitySeatsPayPaidInApp(String amount) {
-    return '$amount, paid in app';
+    return '$amount, ຈ່າຍໃນແອັບແລ້ວ';
   }
 
   @override
   String kCityToCitySeatsPayRefunded(String amount) {
-    return '$amount, refunded';
+    return '$amount, ຄືນເງິນແລ້ວ';
   }
 
   @override
   String kCityToCitySeatsPayAfterTrip(String amount) {
-    return '$amount, in app after the trip';
+    return '$amount, ຈ່າຍໃນແອັບຫຼັງການເດີນທາງ';
   }
 
   @override
-  String get kCityToCitySeatsNameEach => 'Name each passenger, one a seat.';
+  String get kCityToCitySeatsNameEach =>
+      'ໃສ່ຊື່ຜູ້ໂດຍສານແຕ່ລະຄົນ, ໜຶ່ງຄົນຕໍ່ໜຶ່ງບ່ອນນັ່ງ.';
 
   @override
-  String get kCityToCitySeatsTagWomenOnly => 'Women only';
+  String get kCityToCitySeatsTagWomenOnly => 'ແມ່ຍິງເທົ່ານັ້ນ';
 
   @override
-  String get kCityToCitySeatsTagInstant => 'Instant';
+  String get kCityToCitySeatsTagInstant => 'ທັນທີ';
 
   @override
-  String get kCityToCitySeatsTagDriverApproves => 'Driver approves';
+  String get kCityToCitySeatsTagDriverApproves => 'ຄົນຂັບອະນຸມັດ';
 
   @override
-  String get kCityToCitySeatsTagDoorPickup => 'Door pickup';
+  String get kCityToCitySeatsTagDoorPickup => 'ຮັບຮອດໜ້າເຮືອນ';
 
   @override
-  String get kCityToCitySeatsTagTakesParcels => 'Takes parcels';
+  String get kCityToCitySeatsTagTakesParcels => 'ຮັບພັດສະດຸ';
 
   @override
-  String get kCityToCitySeatsFull => 'full';
+  String get kCityToCitySeatsFull => 'ເຕັມ';
 
   @override
   String kCityToCitySeatsLeftOne(String count) {
-    return '$count seat left';
+    return 'ເຫຼືອ $count ບ່ອນນັ່ງ';
   }
 
   @override
   String kCityToCitySeatsLeftMany(String count) {
-    return '$count seats left';
+    return 'ເຫຼືອ $count ບ່ອນນັ່ງ';
   }
 
   @override
-  String get kCityToCitySeatsJoinInstant => 'Instant: booked when you tap';
+  String get kCityToCitySeatsJoinInstant => 'ທັນທີ: ຈອງສຳເລັດເມື່ອທ່ານແຕະ';
 
   @override
   String kCityToCitySeatsJoinApproveOne(String hours) {
-    return 'The driver approves: you hear back within $hours hour';
+    return 'ຄົນຂັບອະນຸມັດ: ທ່ານຈະໄດ້ຮັບຄຳຕອບພາຍໃນ $hours ຊົ່ວໂມງ';
   }
 
   @override
   String kCityToCitySeatsJoinApproveMany(String hours) {
-    return 'The driver approves: you hear back within $hours hours';
+    return 'ຄົນຂັບອະນຸມັດ: ທ່ານຈະໄດ້ຮັບຄຳຕອບພາຍໃນ $hours ຊົ່ວໂມງ';
   }
 
   @override
   String kCityToCitySeatsSendParcel(String total) {
-    return 'Send parcel · $total';
+    return 'ສົ່ງພັດສະດຸ · $total';
   }
 
   @override
   String kCityToCitySeatsRequestParcel(String total) {
-    return 'Request parcel space · $total';
+    return 'ຂໍພື້ນທີ່ສຳລັບພັດສະດຸ · $total';
   }
 
   @override
   String kCityToCitySeatsBookOne(String seats, String total) {
-    return 'Book $seats seat · $total';
+    return 'ຈອງ $seats ບ່ອນນັ່ງ · $total';
   }
 
   @override
   String kCityToCitySeatsBookMany(String seats, String total) {
-    return 'Book $seats seats · $total';
+    return 'ຈອງ $seats ບ່ອນນັ່ງ · $total';
   }
 
   @override
   String kCityToCitySeatsRequestOne(String seats, String total) {
-    return 'Request $seats seat · $total';
+    return 'ຂໍ $seats ບ່ອນນັ່ງ · $total';
   }
 
   @override
   String kCityToCitySeatsRequestMany(String seats, String total) {
-    return 'Request $seats seats · $total';
+    return 'ຂໍ $seats ບ່ອນນັ່ງ · $total';
   }
 
   @override
-  String get kCityToCitySeatsWholeCar => 'whole car';
+  String get kCityToCitySeatsWholeCar => 'ທັງຄັນ';
 
   @override
-  String get kCityToCitySeatsParcel => 'parcel';
+  String get kCityToCitySeatsParcel => 'ພັດສະດຸ';
 
   @override
-  String get kCityToCitySeatsFareBack => 'The fare held came back to you.';
+  String get kCityToCitySeatsFareBack => 'ຄ່າໂດຍສານທີ່ກັນໄວ້ໄດ້ຄືນໃຫ້ທ່ານແລ້ວ.';
 
   @override
-  String get kCityToCitySeatsDeclined => 'The driver declined this request.';
+  String get kCityToCitySeatsDeclined => 'ຄົນຂັບປະຕິເສດຄຳຂໍນີ້.';
 
   @override
-  String get kCityToCitySeatsExpired => 'The driver didn\'t answer in time.';
+  String get kCityToCitySeatsExpired => 'ຄົນຂັບບໍ່ໄດ້ຕອບທັນເວລາ.';
 
   @override
   String get kCityToCitySeatsDriverCancelled =>
-      'The driver cancelled this trip.';
+      'ຄົນຂັບໄດ້ຍົກເລີກການເດີນທາງນີ້.';
 
   @override
   String kCityToCitySeatsDoorNote(String km, String extra) {
-    return 'Door pickup · $km km off route · + $extra';
+    return 'ຮັບຮອດໜ້າເຮືອນ · ອອກນອກເສັ້ນທາງ $km ກມ. · + $extra';
   }
 
   @override
-  String get kDocAuthenticityIdDocument => 'ID document';
+  String get kDocAuthenticityIdDocument => 'ເອກະສານປະຈຳຕົວ';
 
   @override
-  String get kDocAuthenticityDriverPermit => 'Driver permit';
+  String get kDocAuthenticityDriverPermit => 'ໃບອະນຸຍາດຄົນຂັບ';
 
   @override
-  String get kDocAuthenticityCompanyRegistration =>
-      'Company registration (SSM)';
+  String get kDocAuthenticityCompanyRegistration => 'ທະບຽນບໍລິສັດ (SSM)';
 
   @override
-  String get kDocAuthenticityVehicleGrant => 'Vehicle grant (VOC)';
+  String get kDocAuthenticityVehicleGrant => 'ໃບທະບຽນລົດ (VOC)';
 
   @override
-  String get kDocAuthenticityAuthorisationLetter => 'Authorisation letter';
+  String get kDocAuthenticityAuthorisationLetter => 'ໜັງສືມອບສິດ';
 
   @override
-  String get kDocAuthenticityHireAgreement => 'Hire agreement';
+  String get kDocAuthenticityHireAgreement => 'ສັນຍາເຊົ່າ';
 
   @override
-  String get kDocAuthenticityVehiclePhoto => 'Vehicle photo';
+  String get kDocAuthenticityVehiclePhoto => 'ຮູບພາຫະນະ';
 
   @override
-  String get kDocAuthenticityDocument => 'Document';
+  String get kDocAuthenticityDocument => 'ເອກະສານ';
 
   @override
-  String get kDocDetectPointCamera => 'Point the camera at the whole page';
+  String get kDocDetectPointCamera => 'ຫັນກ້ອງໄປທີ່ໜ້າເອກະສານທັງໜ້າ';
 
   @override
-  String get kDocDetectMoveCloser => 'Move closer';
+  String get kDocDetectMoveCloser => 'ເຂົ້າໃກ້ອີກ';
 
   @override
-  String get kDocDetectMoveBack =>
-      'Move back so the whole page fits in the frame';
+  String get kDocDetectMoveBack => 'ຖອຍອອກໃຫ້ໜ້າເອກະສານຢູ່ໃນກອບທັງໝົດ';
 
   @override
-  String get kDocDetectKeepMiddle => 'Keep the page in the middle of the frame';
+  String get kDocDetectKeepMiddle => 'ໃຫ້ໜ້າເອກະສານຢູ່ກາງກອບ';
 
   @override
-  String get kDocDetectHoldSteady => 'Hold steady';
+  String get kDocDetectHoldSteady => 'ຖືໃຫ້ໝັ້ນ';
 
   @override
-  String get kDocDetectPageFound => 'Page found. Take the photo';
+  String get kDocDetectPageFound => 'ພົບໜ້າເອກະສານແລ້ວ. ຖ່າຍຮູບໄດ້ເລີຍ';
 
   @override
-  String get kDocumentTextPassport => 'Passport';
+  String get kDocumentTextPassport => 'ໜັງສືຜ່ານແດນ';
 
   @override
-  String get kDocumentTextLicence => 'Licence';
+  String get kDocumentTextLicence => 'ໃບຂັບຂີ່';
 
   @override
-  String get kDocumentTextMykadHint => 'Malaysian citizens.';
+  String get kDocumentTextMykadHint => 'ພົນລະເມືອງມາເລເຊຍ.';
 
   @override
-  String get kDocumentTextMyprHint => 'Permanent residents (red card).';
+  String get kDocumentTextMyprHint => 'ຜູ້ມີຖິ່ນທີ່ຢູ່ຖາວອນ (ບັດສີແດງ).';
 
   @override
-  String get kDocumentTextPassportHint => 'Everyone else.';
+  String get kDocumentTextPassportHint => 'ບຸກຄົນອື່ນທັງໝົດ.';
 
   @override
-  String get kDocumentTextLicenceHint => 'A driving licence with your photo.';
+  String get kDocumentTextLicenceHint => 'ໃບຂັບຂີ່ທີ່ມີຮູບຂອງທ່ານ.';
 
   @override
-  String get kDocumentTextPhotoPage => 'Photo page';
+  String get kDocumentTextPhotoPage => 'ໜ້າທີ່ມີຮູບ';
 
   @override
-  String get kDocumentTextVisaPass => 'Visa / work pass';
+  String get kDocumentTextVisaPass => 'ວີຊາ / ໃບອະນຸຍາດເຮັດວຽກ';
 
   @override
-  String get kDocumentTextFront => 'Front';
+  String get kDocumentTextFront => 'ດ້ານໜ້າ';
 
   @override
-  String get kDocumentTextBack => 'Back';
+  String get kDocumentTextBack => 'ດ້ານຫຼັງ';
 
   @override
   String kDocumentTextDriverSt(String n) {
-    return '${n}st driver';
+    return 'ຄົນຂັບຄົນທີ $n';
   }
 
   @override
   String kDocumentTextDriverNd(String n) {
-    return '${n}nd driver';
+    return 'ຄົນຂັບຄົນທີ $n';
   }
 
   @override
   String kDocumentTextDriverRd(String n) {
-    return '${n}rd driver';
+    return 'ຄົນຂັບຄົນທີ $n';
   }
 
   @override
   String kDocumentTextDriverTh(String n) {
-    return '${n}th driver';
+    return 'ຄົນຂັບຄົນທີ $n';
   }
 
   @override
-  String get kImageShareSavedDownloads => 'Image saved to your downloads';
+  String get kImageShareSavedDownloads => 'ບັນທຶກຮູບໄວ້ໃນດາວໂຫຼດແລ້ວ';
 
   @override
-  String get kImageShareSaved => 'Image saved';
+  String get kImageShareSaved => 'ບັນທຶກຮູບແລ້ວ';
 
   @override
   String kImageShareSavedTo(String path) {
-    return 'Image saved to $path';
+    return 'ບັນທຶກຮູບໄວ້ທີ່ $path ແລ້ວ';
   }
 
   @override
-  String get kImageShareFailed =>
-      'Couldn\'t save the image. Try Share instead.';
+  String get kImageShareFailed => 'ບໍ່ສາມາດບັນທຶກຮູບໄດ້. ລອງໃຊ້ແບ່ງປັນແທນ.';
 
   @override
-  String get kMyRideOnline => 'Online';
+  String get kMyRideOnline => 'ອອນລາຍ';
 
   @override
-  String get kMyRideSeenLastHour => 'Seen in the last hour';
+  String get kMyRideSeenLastHour => 'ພົບໃນຊົ່ວໂມງທີ່ຜ່ານມາ';
 
   @override
-  String get kMyRideSeenToday => 'Seen today';
+  String get kMyRideSeenToday => 'ພົບມື້ນີ້';
 
   @override
-  String get kMyRideAway => 'Away';
+  String get kMyRideAway => 'ບໍ່ຢູ່';
 
   @override
   String get kMyRideInvalidCode =>
-      'That doesn\'t look like a My Ride code. Codes are 8 letters and numbers.';
+      'ເບິ່ງຄືບໍ່ແມ່ນລະຫັດ My Ride. ລະຫັດມີຕົວອັກສອນ ແລະ ຕົວເລກ 8 ຕົວ.';
 
   @override
   String get kMyRideNotFound =>
-      'No driver has that code. Check it with your driver.';
+      'ບໍ່ມີຄົນຂັບທີ່ມີລະຫັດນີ້. ກວດສອບກັບຄົນຂັບຂອງທ່ານ.';
 
   @override
-  String get kMyRideOwnCode => 'That\'s your own code.';
+  String get kMyRideOwnCode => 'ນັ້ນແມ່ນລະຫັດຂອງທ່ານເອງ.';
 
   @override
-  String get kMyRideUnavailable => 'This driver can\'t be added right now.';
+  String get kMyRideUnavailable => 'ບໍ່ສາມາດເພີ່ມຄົນຂັບຄົນນີ້ໄດ້ໃນຕອນນີ້.';
 
   @override
   String get kMyRideRateLimited =>
-      'Too many codes tried. Please wait a while and try again.';
+      'ລອງລະຫັດຫຼາຍເກີນໄປ. ກະລຸນາລໍຖ້າຈັກໜ່ອຍແລ້ວລອງໃໝ່.';
 
   @override
-  String get kMyRideNoProfile => 'Finish setting up your account first.';
+  String get kMyRideNoProfile => 'ຕັ້ງຄ່າບັນຊີຂອງທ່ານໃຫ້ສຳເລັດກ່ອນ.';
 
   @override
   String get kMyRideExpiredCode =>
-      'This GET.me code has expired. Ask the driver for their current code.';
+      'ລະຫັດ GET.me ນີ້ໝົດອາຍຸແລ້ວ. ຂໍລະຫັດປັດຈຸບັນຈາກຄົນຂັບ.';
 
   @override
-  String get kMyRideWrongCode => 'That isn\'t a driver\'s GET.me code.';
+  String get kMyRideWrongCode => 'ນັ້ນບໍ່ແມ່ນລະຫັດ GET.me ຂອງຄົນຂັບ.';
 
   @override
-  String get kMyRideAddFailed => 'Couldn\'t add the driver. Please try again.';
+  String get kMyRideAddFailed => 'ບໍ່ສາມາດເພີ່ມຄົນຂັບໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
   String kMyRideLimitReached(String max) {
-    return 'You have $max favourite drivers already. Remove one to add another.';
+    return 'ທ່ານມີຄົນຂັບທີ່ມັກ $max ຄົນແລ້ວ. ລຶບອອກໜຶ່ງຄົນເພື່ອເພີ່ມຄົນໃໝ່.';
   }
 
   @override
-  String get kMygigDeliverySmall => 'Small';
+  String get kMygigDeliverySmall => 'ນ້ອຍ';
 
   @override
-  String get kMygigDeliveryMedium => 'Medium';
+  String get kMygigDeliveryMedium => 'ກາງ';
 
   @override
-  String get kMygigDeliveryLarge => 'Large';
+  String get kMygigDeliveryLarge => 'ໃຫຍ່';
 
   @override
-  String get kMygigDeliveryBulky => 'Bulky';
+  String get kMygigDeliveryBulky => 'ໃຫຍ່ພິເສດ';
 
   @override
-  String get kMygigDeliverySmallHint => 'Envelope or small box, up to 5 kg';
+  String get kMygigDeliverySmallHint => 'ຊອງ ຫຼື ກັບນ້ອຍ, ບໍ່ເກີນ 5 ກກ.';
 
   @override
-  String get kMygigDeliveryMediumHint => 'Shoebox, up to 10 kg';
+  String get kMygigDeliveryMediumHint => 'ກັບເກີບ, ບໍ່ເກີນ 10 ກກ.';
 
   @override
-  String get kMygigDeliveryLargeHint => 'Carton, up to 30 kg';
+  String get kMygigDeliveryLargeHint => 'ກັບເຈ້ຍ, ບໍ່ເກີນ 30 ກກ.';
 
   @override
-  String get kMygigDeliveryBulkyHint => 'Furniture, appliances, up to 300 kg';
+  String get kMygigDeliveryBulkyHint =>
+      'ເຟີນີເຈີ, ເຄື່ອງໃຊ້ໄຟຟ້າ, ບໍ່ເກີນ 300 ກກ.';
 
   @override
-  String get kMygigDeliveryMotorbike => 'Motorbike';
+  String get kMygigDeliveryMotorbike => 'ລົດຈັກ';
 
   @override
-  String get kMygigDeliveryCar => 'Car';
+  String get kMygigDeliveryCar => 'ລົດໃຫຍ່';
 
   @override
-  String get kMygigDeliveryVan => 'Van';
+  String get kMygigDeliveryVan => 'ລົດຕູ້';
 
   @override
-  String get kMygigDeliveryNotOffered => 'not offered';
+  String get kMygigDeliveryNotOffered => 'ບໍ່ມີໃຫ້ບໍລິການ';
 
   @override
   String kMygigDeliveryNeedsA(String vehicle) {
-    return 'needs a $vehicle';
+    return 'ຕ້ອງໃຊ້$vehicle';
   }
 
   @override
   String kMygigDeliveryNeedsAOr(String vehicles, String last) {
-    return 'needs a $vehicles or $last';
+    return 'ຕ້ອງໃຊ້$vehicles ຫຼື $last';
   }
 
   @override
-  String get kMygigDeliveryOr => ' or ';
+  String get kMygigDeliveryOr => ' ຫຼື';
 
   @override
   String kMygigDeliveryLineDelivery(String vehicle, String km) {
-    return 'Delivery · $vehicle · $km km';
+    return 'ຄ່າສົ່ງ · $vehicle · $km ກມ.';
   }
 
   @override
@@ -27551,163 +27524,161 @@ class AppLocalizationsLo extends AppLocalizations {
     String km,
     String drops,
   ) {
-    return 'Delivery · $vehicle · $km km · $drops drop-offs';
+    return 'ຄ່າສົ່ງ · $vehicle · $km ກມ. · $drops ຈຸດສົ່ງ';
   }
 
   @override
   String kMygigDeliveryLineSize(String size) {
-    return 'Size · $size';
+    return 'ຂະໜາດ · $size';
   }
 
   @override
   String kMygigDeliveryLineWeight(String freeKg, String kg) {
-    return 'Weight over $freeKg kg · $kg kg';
+    return 'ນ້ຳໜັກເກີນ $freeKg ກກ. · $kg ກກ.';
   }
 
   @override
-  String get kMygigDeliveryLineFragile => 'Fragile handling';
+  String get kMygigDeliveryLineFragile => 'ດູແລເຄື່ອງແຕກງ່າຍ';
 
   @override
   String kMygigDeliveryLineExtraDrops(String count) {
-    return 'Extra drop-offs · $count';
+    return 'ຈຸດສົ່ງເພີ່ມ · $count';
   }
 
   @override
-  String get kMygigDeliveryLineCover => 'Cover';
+  String get kMygigDeliveryLineCover => 'ຄ່າຄຸ້ມຄອງ';
 
   @override
   String kMygigDeliveryLineCoverAbove(String pct, String amount) {
-    return 'Cover · $pct% above $amount';
+    return 'ຄ່າຄຸ້ມຄອງ · $pct% ສ່ວນທີ່ເກີນ $amount';
   }
 
   @override
-  String get kMygigDeliveryLineRounded => 'Rounded up';
+  String get kMygigDeliveryLineRounded => 'ປັດຂຶ້ນ';
 
   @override
-  String get kMygigDeliveryChooseWhat => 'Choose what is being sent.';
+  String get kMygigDeliveryChooseWhat => 'ເລືອກສິ່ງທີ່ຈະສົ່ງ.';
 
   @override
-  String get kMygigDeliveryTakePhoto => 'Take a photo of the item.';
+  String get kMygigDeliveryTakePhoto => 'ຖ່າຍຮູບເຄື່ອງ.';
 
   @override
   String get kMygigDeliveryNoProhibited =>
-      'The sender must confirm there are no prohibited items.';
+      'ຜູ້ສົ່ງຕ້ອງຢືນຢັນວ່າບໍ່ມີເຄື່ອງຕ້ອງຫ້າມ.';
 
   @override
-  String get kMygigDeliverySenderPhone => 'Enter the sender’s phone.';
+  String get kMygigDeliverySenderPhone => 'ປ້ອນເບີໂທຂອງຜູ້ສົ່ງ.';
 
   @override
   String get kMygigDeliveryFinishSenderPhone =>
-      'Finish the sender’s phone number, or clear it.';
+      'ປ້ອນເບີໂທຂອງຜູ້ສົ່ງໃຫ້ຄົບ, ຫຼື ລຶບອອກ.';
 
   @override
-  String get kMygigDeliveryBlockedNumber => 'You blocked this number.';
+  String get kMygigDeliveryBlockedNumber => 'ທ່ານໄດ້ບລັອກເບີນີ້ແລ້ວ.';
 
   @override
   String get kMygigDeliveryNoRecipientPays =>
-      'You don’t take recipient pays (Delivery settings).';
+      'ທ່ານບໍ່ຮັບແບບຜູ້ຮັບຈ່າຍ (ການຕັ້ງຄ່າການສົ່ງເຄື່ອງ).';
 
   @override
   String get kMygigDeliveryRecipientPaysOff =>
-      'get.ride has switched off recipient pays.';
+      'get.ride ໄດ້ປິດແບບຜູ້ຮັບຈ່າຍແລ້ວ.';
 
   @override
-  String get kMygigDeliveryBusinessPays =>
-      'A business account pays the delivery itself.';
+  String get kMygigDeliveryBusinessPays => 'ບັນຊີທຸລະກິດເປັນຜູ້ຈ່າຍຄ່າສົ່ງເອງ.';
 
   @override
   String get kMygigDeliveryNoCod =>
-      'You don’t take cash on delivery (Delivery settings).';
+      'ທ່ານບໍ່ຮັບເກັບເງິນປາຍທາງ (ການຕັ້ງຄ່າການສົ່ງເຄື່ອງ).';
 
   @override
-  String get kMygigDeliveryCodOff =>
-      'get.ride has switched off cash on delivery here.';
+  String get kMygigDeliveryCodOff => 'get.ride ໄດ້ປິດເກັບເງິນປາຍທາງຢູ່ນີ້ແລ້ວ.';
 
   @override
-  String get kMygigDeliveryWorkingOut => 'Working out the price…';
+  String get kMygigDeliveryWorkingOut => 'ກຳລັງຄິດໄລ່ລາຄາ…';
 
   @override
   String get kMygigDeliveryCodAmount =>
-      'Enter the amount to collect, or switch cash on delivery off.';
+      'ປ້ອນຈຳນວນເງິນທີ່ຈະເກັບ, ຫຼື ປິດເກັບເງິນປາຍທາງ.';
 
   @override
   String get kMygigDeliveryDepositPhone =>
-      'A sender without in-app payment pays a refundable deposit by link: enter their phone.';
+      'ຜູ້ສົ່ງທີ່ບໍ່ໄດ້ຈ່າຍໃນແອັບຕ້ອງຈ່າຍເງິນມັດຈຳທີ່ຂໍຄືນໄດ້ຜ່ານລິ້ງ: ປ້ອນເບີໂທຂອງເຂົາ.';
 
   @override
-  String get kMygigDeliveryChooseWay => 'Choose how the sender accepts.';
+  String get kMygigDeliveryChooseWay => 'ເລືອກວິທີທີ່ຜູ້ສົ່ງຍອມຮັບ.';
 
   @override
   String get kMygigDeliveryCheckSeal =>
-      'Check the item matches and write the seal code on it first.';
+      'ກວດສອບວ່າເຄື່ອງກົງກັນ ແລະ ຂຽນລະຫັດຊີລໃສ່ເຄື່ອງກ່ອນ.';
 
   @override
-  String get kMygigDeliveryCollectFirst => 'Collect the payment first.';
+  String get kMygigDeliveryCollectFirst => 'ເກັບເງິນກ່ອນ.';
 
   @override
-  String get kMygigDeliveryHandoverPhoto => 'Take the hand-over photo.';
+  String get kMygigDeliveryHandoverPhoto => 'ຖ່າຍຮູບການມອບເຄື່ອງ.';
 
   @override
   String get kMygigDeliveryCodeOrPhoto =>
-      'Enter the delivery code, or hand it to someone else with a photo.';
+      'ປ້ອນລະຫັດການສົ່ງ, ຫຼື ມອບໃຫ້ຄົນອື່ນພ້ອມຮູບຖ່າຍ.';
 
   @override
-  String get kMygigDeliveryEnterCode => 'Enter the delivery code.';
+  String get kMygigDeliveryEnterCode => 'ປ້ອນລະຫັດການສົ່ງ.';
 
   @override
   String kMygigDeliveryNoType(String type) {
-    return 'You don’t take $type (Delivery settings).';
+    return 'ທ່ານບໍ່ຮັບ$type (ການຕັ້ງຄ່າການສົ່ງເຄື່ອງ).';
   }
 
   @override
   String kMygigDeliveryCantCarry(String vehicle) {
-    return 'Your $vehicle can’t carry this size.';
+    return '$vehicleຂອງທ່ານບັນທຸກຂະໜາດນີ້ບໍ່ໄດ້.';
   }
 
   @override
   String kMygigDeliveryTooHeavy(String vehicle, String kg) {
-    return 'Too heavy for your $vehicle (up to $kg kg).';
+    return 'ໜັກເກີນໄປສຳລັບ$vehicleຂອງທ່ານ (ບໍ່ເກີນ $kg ກກ.).';
   }
 
   @override
   String kMygigDeliveryValueOver(String amount) {
-    return 'The declared value is over the $amount limit.';
+    return 'ມູນຄ່າທີ່ແຈ້ງເກີນວົງເງິນ $amount.';
   }
 
   @override
   String get kMygigDeliverySenderNameNotRegistered =>
-      'Enter the sender’s name: this number isn’t registered.';
+      'ປ້ອນຊື່ຜູ້ສົ່ງ: ເບີນີ້ຍັງບໍ່ໄດ້ລົງທະບຽນ.';
 
   @override
-  String get kMygigDeliverySenderName => 'Enter the sender’s name.';
+  String get kMygigDeliverySenderName => 'ປ້ອນຊື່ຜູ້ສົ່ງ.';
 
   @override
   String kMygigDeliveryChooseDrop(String n) {
-    return 'Choose drop-off$n.';
+    return 'ເລືອກຈຸດສົ່ງ$n.';
   }
 
   @override
   String kMygigDeliveryRecipientPhone(String n) {
-    return 'Enter the recipient’s phone for drop-off$n.';
+    return 'ປ້ອນເບີໂທຂອງຜູ້ຮັບສຳລັບຈຸດສົ່ງ$n.';
   }
 
   @override
   String kMygigDeliveryBlockedDrop(String n) {
-    return 'You blocked the number for drop-off$n.';
+    return 'ທ່ານໄດ້ບລັອກເບີຂອງຈຸດສົ່ງ$nແລ້ວ.';
   }
 
   @override
   String kMygigDeliveryRecipientName(String n) {
-    return 'Enter the recipient’s name for drop-off$n.';
+    return 'ປ້ອນຊື່ຜູ້ຮັບສຳລັບຈຸດສົ່ງ$n.';
   }
 
   @override
   String get kMygigDeliveryCodRegistered =>
-      'Cash on delivery needs a registered sender: the money goes to their GET.wallet. Nothing can be paid out to someone without the app.';
+      'ເກັບເງິນປາຍທາງຕ້ອງໃຊ້ຜູ້ສົ່ງທີ່ລົງທະບຽນແລ້ວ: ເງິນຈະເຂົ້າ GET.wallet ຂອງເຂົາ. ບໍ່ສາມາດຈ່າຍເງິນໃຫ້ຄົນທີ່ບໍ່ມີແອັບໄດ້.';
 
   @override
   String kMygigDeliveryCodMax(String amount) {
-    return 'Cash on delivery is up to $amount.';
+    return 'ເກັບເງິນປາຍທາງໄດ້ສູງສຸດ $amount.';
   }
 
   @override
@@ -27718,7 +27689,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String wait,
     String fee,
   ) {
-    return 'No app account to charge later, so a refundable deposit of $total is paid by link when the sender accepts: return up to $ret, waiting up to $waitMin min $wait, and a $fee guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+    return 'ບໍ່ມີບັນຊີໃນແອັບໃຫ້ເກັບເງິນພາຍຫຼັງ, ຈຶ່ງຕ້ອງຈ່າຍເງິນມັດຈຳທີ່ຂໍຄືນໄດ້ $total ຜ່ານລິ້ງເມື່ອຜູ້ສົ່ງຍອມຮັບ: ຄ່າສົ່ງຄືນສູງສຸດ $ret, ຄ່າລໍຖ້າສູງສຸດ $waitMin ນາທີ $wait, ແລະ ຄ່າທຳນຽມຄ້ຳປະກັນ $fee ທີ່ບໍ່ຄືນ. ສ່ວນທີ່ເຫຼືອຈະຄືນໃຫ້ເມື່ອບໍ່ຈຳເປັນ.';
   }
 
   @override
@@ -27730,598 +27701,591 @@ class AppLocalizationsLo extends AppLocalizations {
     String fare,
     String fee,
   ) {
-    return 'No app account to charge later, so a refundable deposit of $total is paid by link when the sender accepts: return up to $ret, waiting up to $waitMin min $wait, the delivery fare $fare in case the recipient doesn’t pay, and a $fee guarantee fee that isn’t refunded. The rest is refunded once it isn’t needed.';
+    return 'ບໍ່ມີບັນຊີໃນແອັບໃຫ້ເກັບເງິນພາຍຫຼັງ, ຈຶ່ງຕ້ອງຈ່າຍເງິນມັດຈຳທີ່ຂໍຄືນໄດ້ $total ຜ່ານລິ້ງເມື່ອຜູ້ສົ່ງຍອມຮັບ: ຄ່າສົ່ງຄືນສູງສຸດ $ret, ຄ່າລໍຖ້າສູງສຸດ $waitMin ນາທີ $wait, ຄ່າສົ່ງ $fare ໃນກໍລະນີຜູ້ຮັບບໍ່ຈ່າຍ, ແລະ ຄ່າທຳນຽມຄ້ຳປະກັນ $fee ທີ່ບໍ່ຄືນ. ສ່ວນທີ່ເຫຼືອຈະຄືນໃຫ້ເມື່ອບໍ່ຈຳເປັນ.';
   }
 
   @override
   String kMygigDeliveryFailed(String most) {
-    return 'Nobody there or refused: you pay $most at most.';
+    return 'ບໍ່ມີໃຜຢູ່ ຫຼື ຖືກປະຕິເສດ: ທ່ານຈ່າຍສູງສຸດ $most.';
   }
 
   @override
   String kMygigDeliveryFailedDeposit(String most, String deposit) {
-    return 'Nobody there or refused: you pay $most at most, from the $deposit deposit paid now and refunded when it’s delivered.';
+    return 'ບໍ່ມີໃຜຢູ່ ຫຼື ຖືກປະຕິເສດ: ທ່ານຈ່າຍສູງສຸດ $most, ຈາກເງິນມັດຈຳ $deposit ທີ່ຈ່າຍຕອນນີ້ ແລະ ຈະຄືນເມື່ອສົ່ງຮອດ.';
   }
 
   @override
   String kMygigDeliveryFailedInApp(String most, String payName) {
-    return 'Nobody there or refused: you pay $most at most, from $payName only if it happens.';
+    return 'ບໍ່ມີໃຜຢູ່ ຫຼື ຖືກປະຕິເສດ: ທ່ານຈ່າຍສູງສຸດ $most, ຈາກ $payName ສະເພາະເມື່ອເກີດຂຶ້ນເທົ່ານັ້ນ.';
   }
 
   @override
   String get kMygigDeliveryAskedRecipientThey =>
-      'If the recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.';
+      'ຖ້າຜູ້ຮັບຂໍສົ່ງຄືນ: ເຂົາຈ່າຍຄ່າສົ່ງຄືນກ່ອນ. ທ່ານຈະຖືກຂໍໃຫ້ຮັບຮູ້ທຸກການສົ່ງຄືນ.';
 
   @override
   String get kMygigDeliveryAskedRecipientYou =>
-      'If the recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.';
+      'ຖ້າຜູ້ຮັບຂໍສົ່ງຄືນ: ທ່ານຈ່າຍຄ່າສົ່ງຄືນກ່ອນ. ທ່ານຈະຖືກຂໍໃຫ້ຮັບຮູ້ທຸກການສົ່ງຄືນ.';
 
   @override
   String get kMygigDeliveryAskedARecipientThey =>
-      'If a recipient asks to send it back: they pay the return fare first. You’ll be asked to acknowledge any return.';
+      'ຖ້າມີຜູ້ຮັບຄົນໃດຂໍສົ່ງຄືນ: ເຂົາຈ່າຍຄ່າສົ່ງຄືນກ່ອນ. ທ່ານຈະຖືກຂໍໃຫ້ຮັບຮູ້ທຸກການສົ່ງຄືນ.';
 
   @override
   String get kMygigDeliveryAskedARecipientYou =>
-      'If a recipient asks to send it back: you pay the return fare first. You’ll be asked to acknowledge any return.';
+      'ຖ້າມີຜູ້ຮັບຄົນໃດຂໍສົ່ງຄືນ: ທ່ານຈ່າຍຄ່າສົ່ງຄືນກ່ອນ. ທ່ານຈະຖືກຂໍໃຫ້ຮັບຮູ້ທຸກການສົ່ງຄືນ.';
 
   @override
   String kMygigDeliveryAcceptPay(String amount) {
-    return 'Accept and pay $amount';
+    return 'ຍອມຮັບ ແລະ ຈ່າຍ $amount';
   }
 
   @override
   String kMygigDeliveryAccept(String amount) {
-    return 'Accept · $amount';
+    return 'ຍອມຮັບ · $amount';
   }
 
   @override
-  String get kMygigDeliveryCodeGiven => 'Delivery code given';
+  String get kMygigDeliveryCodeGiven => 'ໃຫ້ລະຫັດການສົ່ງແລ້ວ';
 
   @override
-  String get kMygigDeliveryHandedRecipient =>
-      'Handed to the recipient, with a photo';
+  String get kMygigDeliveryHandedRecipient => 'ມອບໃຫ້ຜູ້ຮັບແລ້ວ, ພ້ອມຮູບຖ່າຍ';
 
   @override
   String kMygigDeliveryHandedTo(String name) {
-    return 'Handed to $name, with a photo';
+    return 'ມອບໃຫ້ $name ແລ້ວ, ພ້ອມຮູບຖ່າຍ';
   }
 
   @override
   String kMygigDeliveryReturnFee(String amount) {
-    return 'Return fee $amount';
+    return 'ຄ່າສົ່ງຄືນ $amount';
   }
 
   @override
   String kMygigDeliveryChargedTo(String payName) {
-    return 'Charged to $payName when it’s back';
+    return 'ເກັບຈາກ $payName ເມື່ອສົ່ງຄືນຮອດ';
   }
 
   @override
   String get kMygigDeliveryFromReturnDeposit =>
-      'From the sender’s return deposit';
+      'ຈາກເງິນມັດຈຳຄ່າສົ່ງຄືນຂອງຜູ້ສົ່ງ';
 
   @override
   String kMygigDeliveryPays(String name, String amount) {
-    return '$name pays $amount';
+    return '$name ຈ່າຍ $amount';
   }
 
   @override
-  String get kMygigDeliveryPaidAcknowledged => 'Paid and acknowledged';
+  String get kMygigDeliveryPaidAcknowledged => 'ຈ່າຍ ແລະ ຮັບຮູ້ແລ້ວ';
 
   @override
-  String get kMygigDeliveryWaitingAcceptPay =>
-      'Waiting for them to accept and pay';
+  String get kMygigDeliveryWaitingAcceptPay => 'ລໍຖ້າໃຫ້ເຂົາຍອມຮັບ ແລະ ຈ່າຍ';
 
   @override
   String kMygigDeliveryPaysByLink(String name, String amount) {
-    return '$name pays $amount by link';
+    return '$name ຈ່າຍ $amount ຜ່ານລິ້ງ';
   }
 
   @override
-  String get kMygigDeliveryPaidOnLink => 'Paid on the link';
+  String get kMygigDeliveryPaidOnLink => 'ຈ່າຍຜ່ານລິ້ງແລ້ວ';
 
   @override
-  String get kMygigDeliveryWaitingPayment => 'Waiting for the payment';
+  String get kMygigDeliveryWaitingPayment => 'ລໍຖ້າການຈ່າຍເງິນ';
 
   @override
   String kMygigDeliveryPaysInCash(String name, String amount) {
-    return '$name pays $amount in cash';
+    return '$name ຈ່າຍ $amount ເປັນເງິນສົດ';
   }
 
   @override
-  String get kMygigDeliveryYouConfirmed => 'You confirmed it';
+  String get kMygigDeliveryYouConfirmed => 'ທ່ານຢືນຢັນແລ້ວ';
 
   @override
-  String get kMygigDeliveryConfirmWhenHave => 'Confirm when you have it';
+  String get kMygigDeliveryConfirmWhenHave => 'ຢືນຢັນເມື່ອທ່ານໄດ້ຮັບແລ້ວ';
 
   @override
   String kMygigDeliveryConfirmedOnLink(String name) {
-    return '$name confirmed it on the link';
+    return '$name ຢືນຢັນຜ່ານລິ້ງແລ້ວ';
   }
 
   @override
   String kMygigDeliveryWaitingConfirmLink(String name) {
-    return 'waiting for $name to confirm on the link';
+    return 'ລໍຖ້າ $name ຢືນຢັນຜ່ານລິ້ງ';
   }
 
   @override
-  String get kMygigDeliveryPhotoNow => 'Photo of the item now';
+  String get kMygigDeliveryPhotoNow => 'ຮູບເຄື່ອງຕອນນີ້';
 
   @override
-  String get kMygigDeliverySavedWithReturn => 'Saved with the return';
+  String get kMygigDeliverySavedWithReturn => 'ບັນທຶກພ້ອມການສົ່ງຄືນ';
 
   @override
-  String get kMygigDeliveryShowsCondition =>
-      'Shows its condition before it goes back';
+  String get kMygigDeliveryShowsCondition => 'ສະແດງສະພາບກ່ອນສົ່ງຄືນ';
 
   @override
   String kMygigDeliveryAcknowledges(String name) {
-    return '$name acknowledges';
+    return '$name ຮັບຮູ້';
   }
 
   @override
   String get kMygigDeliveryKnowsComing =>
-      'They know it’s coming and have the return code';
+      'ເຂົາຮູ້ວ່າເຄື່ອງກຳລັງກັບໄປ ແລະ ມີລະຫັດສົ່ງຄືນແລ້ວ';
 
   @override
-  String get kMygigDeliveryAskedInApp => 'Asked in their app';
+  String get kMygigDeliveryAskedInApp => 'ຂໍໃນແອັບຂອງເຂົາແລ້ວ';
 
   @override
-  String get kMygigDeliveryAskedOnLink => 'Asked on a WhatsApp / SMS link';
+  String get kMygigDeliveryAskedOnLink => 'ຂໍຜ່ານລິ້ງ WhatsApp / SMS ແລ້ວ';
 
   @override
-  String get kMygigDeliveryTakePhotoFirst => 'Take a photo of the item first.';
+  String get kMygigDeliveryTakePhotoFirst => 'ຖ່າຍຮູບເຄື່ອງກ່ອນ.';
 
   @override
   String kMygigDeliveryTakePhotosFirst(String count) {
-    return 'Take $count photos of the item first.';
+    return 'ຖ່າຍຮູບເຄື່ອງ $count ຮູບກ່ອນ.';
   }
 
   @override
   String kMygigDeliverySenderPaysLinkFirst(String amount) {
-    return 'The sender pays $amount by link first.';
+    return 'ຜູ້ສົ່ງຕ້ອງຈ່າຍ $amount ຜ່ານລິ້ງກ່ອນ.';
   }
 
   @override
   String kMygigDeliveryCollectCashFirst(String amount) {
-    return 'Collect $amount in cash from the sender first.';
+    return 'ເກັບເງິນສົດ $amount ຈາກຜູ້ສົ່ງກ່ອນ.';
   }
 
   @override
   String kMygigDeliveryWaitRecipient(String min, String name) {
-    return 'Waiting after $min min: added to what $name pays.';
+    return 'ການລໍຖ້າຫຼັງ $min ນາທີ: ເພີ່ມໃສ່ຍອດທີ່ $name ຈ່າຍ.';
   }
 
   @override
   String kMygigDeliveryWaitInApp(String min, String payName) {
-    return 'Waiting after $min min: charged to $payName.';
+    return 'ການລໍຖ້າຫຼັງ $min ນາທີ: ເກັບຈາກ $payName.';
   }
 
   @override
   String kMygigDeliveryWaitDeposit(String min) {
-    return 'Waiting after $min min: paid from the sender’s deposit. When that is used up, start a return: you’re never left waiting unpaid.';
+    return 'ການລໍຖ້າຫຼັງ $min ນາທີ: ຈ່າຍຈາກເງິນມັດຈຳຂອງຜູ້ສົ່ງ. ເມື່ອໃຊ້ໝົດແລ້ວ, ໃຫ້ເລີ່ມການສົ່ງຄືນ: ທ່ານຈະບໍ່ຕ້ອງລໍຖ້າໂດຍບໍ່ໄດ້ເງິນ.';
   }
 
   @override
   String kMygigDeliveryWaitDepositLeft(String min, String left) {
-    return 'Waiting after $min min: paid from the sender’s deposit ($left left). When that is used up, start a return: you’re never left waiting unpaid.';
+    return 'ການລໍຖ້າຫຼັງ $min ນາທີ: ຈ່າຍຈາກເງິນມັດຈຳຂອງຜູ້ສົ່ງ (ເຫຼືອ $left). ເມື່ອໃຊ້ໝົດແລ້ວ, ໃຫ້ເລີ່ມການສົ່ງຄືນ: ທ່ານຈະບໍ່ຕ້ອງລໍຖ້າໂດຍບໍ່ໄດ້ເງິນ.';
   }
 
   @override
-  String get kPartnerRemoteActionGoOnline => 'Support asked you to go online';
+  String get kPartnerRemoteActionGoOnline => 'ຝ່າຍຊ່ວຍເຫຼືອຂໍໃຫ້ທ່ານອອນລາຍ';
 
   @override
-  String get kPartnerRemoteActionGoOffline => 'Support asked you to go offline';
+  String get kPartnerRemoteActionGoOffline => 'ຝ່າຍຊ່ວຍເຫຼືອຂໍໃຫ້ທ່ານອອບລາຍ';
 
   @override
   String get kPartnerRemoteActionUseVehicle =>
-      'Support asked you to use a vehicle';
+      'ຝ່າຍຊ່ວຍເຫຼືອຂໍໃຫ້ທ່ານໃຊ້ພາຫະນະ';
 
   @override
   String get kPartnerRemoteActionHandBack =>
-      'Support asked you to hand back your vehicle';
+      'ຝ່າຍຊ່ວຍເຫຼືອຂໍໃຫ້ທ່ານສົ່ງພາຫະນະຄືນ';
 
   @override
-  String get kPartnerStatusActive => 'Active';
+  String get kPartnerStatusActive => 'ໃຊ້ງານຢູ່';
 
   @override
-  String get kPartnerStatusBlockedTitle => 'Account blocked';
+  String get kPartnerStatusBlockedTitle => 'ບັນຊີຖືກລະງັບ';
 
   @override
   String get kPartnerStatusBlockedMessage =>
-      'Your partner account has been blocked, so you cannot take jobs. Contact support if you think this is a mistake.';
+      'ບັນຊີພາດເນີຂອງທ່ານຖືກລະງັບ, ທ່ານຈຶ່ງຮັບວຽກບໍ່ໄດ້. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຖ້າທ່ານຄິດວ່ານີ້ແມ່ນຄວາມຜິດພາດ.';
 
   @override
-  String get kPartnerStatusRejectedTitle => 'Application not approved';
+  String get kPartnerStatusRejectedTitle => 'ໃບສະໝັກບໍ່ໄດ້ຮັບການອະນຸມັດ';
 
   @override
   String get kPartnerStatusRejectedMessage =>
-      'An admin could not approve your application. Fix what they pointed out, then send it back for review.';
+      'ຜູ້ດູແລລະບົບບໍ່ສາມາດອະນຸມັດໃບສະໝັກຂອງທ່ານໄດ້. ແກ້ໄຂສິ່ງທີ່ລະບຸໄວ້, ແລ້ວສົ່ງຄືນເພື່ອກວດສອບ.';
 
   @override
-  String get kPartnerStatusChangesTitle => 'Changes needed';
+  String get kPartnerStatusChangesTitle => 'ຕ້ອງແກ້ໄຂ';
 
   @override
   String get kPartnerStatusChangesMessage =>
-      'An admin checked your application. Tap a line marked below to see why and fix it.';
+      'ຜູ້ດູແລລະບົບໄດ້ກວດສອບໃບສະໝັກຂອງທ່ານແລ້ວ. ແຕະແຖວທີ່ໝາຍໄວ້ຂ້າງລຸ່ມເພື່ອເບິ່ງເຫດຜົນ ແລະ ແກ້ໄຂ.';
 
   @override
-  String get kPartnerStatusIncompleteTitle => 'Finish your partner application';
+  String get kPartnerStatusIncompleteTitle => 'ສະໝັກພາດເນີໃຫ້ສຳເລັດ';
 
   @override
   String get kPartnerStatusIncompleteMessage =>
-      'A few steps are still missing before an admin can review your account.';
+      'ຍັງຂາດອີກບໍ່ເທົ່າໃດຂັ້ນຕອນ ກ່ອນທີ່ຜູ້ດູແລລະບົບຈະກວດສອບບັນຊີຂອງທ່ານໄດ້.';
 
   @override
-  String get kPartnerStatusDocsTitle => 'Documents needed';
+  String get kPartnerStatusDocsTitle => 'ຕ້ອງການເອກະສານ';
 
   @override
   String get kPartnerStatusDocsMessage =>
-      'An admin needs some of your documents updated before approving your account. Check your documents and upload any that are rejected or expired.';
+      'ຜູ້ດູແລລະບົບຕ້ອງການໃຫ້ທ່ານອັບເດດເອກະສານບາງຢ່າງກ່ອນອະນຸມັດບັນຊີ. ກວດສອບເອກະສານ ແລະ ອັບໂຫຼດເອກະສານທີ່ຖືກປະຕິເສດ ຫຼື ໝົດອາຍຸ.';
 
   @override
-  String get kPartnerStatusWaitingTitle => 'Waiting for approval';
+  String get kPartnerStatusWaitingTitle => 'ລໍຖ້າການອະນຸມັດ';
 
   @override
   String get kPartnerStatusWaitingMessage =>
-      'Your application is with an admin for review. You can take jobs here once your account is approved.';
+      'ໃບສະໝັກຂອງທ່ານຢູ່ລະຫວ່າງການກວດສອບຂອງຜູ້ດູແລລະບົບ. ທ່ານສາມາດຮັບວຽກຢູ່ນີ້ໄດ້ເມື່ອບັນຊີໄດ້ຮັບການອະນຸມັດ.';
 
   @override
   String get kPartnerStatusResubmittedMessage =>
-      'You sent your application back for review. You can take jobs here once an admin approves it.';
+      'ທ່ານໄດ້ສົ່ງໃບສະໝັກຄືນເພື່ອກວດສອບແລ້ວ. ທ່ານສາມາດຮັບວຽກຢູ່ນີ້ໄດ້ເມື່ອຜູ້ດູແລລະບົບອະນຸມັດ.';
 
   @override
-  String get kPermissionAskLocationOffPhone => 'Location is off on this phone';
+  String get kPermissionAskLocationOffPhone =>
+      'ສະຖານທີ່ຖືກປິດໃນໂທລະສັບເຄື່ອງນີ້';
 
   @override
-  String get kPermissionAskLocationOffTitle =>
-      'Location is turned off for GET.ride';
+  String get kPermissionAskLocationOffTitle => 'ສະຖານທີ່ຖືກປິດສຳລັບ GET.ride';
 
   @override
   String get kPermissionAskNotificationsOffTitle =>
-      'Notifications are turned off for GET.ride';
+      'ການແຈ້ງເຕືອນຖືກປິດສຳລັບ GET.ride';
 
   @override
   String get kPermissionAskServiceOff =>
-      'Your phone\'s Location is switched off, so GET.ride can\'t find your pickup. Open Location settings and turn it on.';
+      'ສະຖານທີ່ໃນໂທລະສັບຂອງທ່ານຖືກປິດ, GET.ride ຈຶ່ງຊອກຫາຈຸດຮັບຂອງທ່ານບໍ່ໄດ້. ເປີດການຕັ້ງຄ່າສະຖານທີ່ ແລະ ເປີດໃຊ້ງານ.';
 
   @override
   String get kPermissionAskWebLocation =>
-      'Your browser is blocking location for this site. Tap the lock icon next to the address, set Location to Allow, then reload the page.';
+      'ບຣາວເຊີຂອງທ່ານບລັອກສະຖານທີ່ສຳລັບເວັບໄຊນີ້. ແຕະໄອຄອນກະແຈຂ້າງທີ່ຢູ່ເວັບ, ຕັ້ງ Location ເປັນ Allow, ແລ້ວໂຫຼດໜ້າໃໝ່.';
 
   @override
   String get kPermissionAskWebNotifications =>
-      'Your browser is blocking notifications for this site. Tap the lock icon next to the address, set Notifications to Allow, then reload the page.';
+      'ບຣາວເຊີຂອງທ່ານບລັອກການແຈ້ງເຕືອນສຳລັບເວັບໄຊນີ້. ແຕະໄອຄອນກະແຈຂ້າງທີ່ຢູ່ເວັບ, ຕັ້ງ Notifications ເປັນ Allow, ແລ້ວໂຫຼດໜ້າໃໝ່.';
 
   @override
   String get kPermissionAskLocationIos =>
-      'Location is turned off for GET.ride. Open Settings > Location and choose While Using the App.';
+      'ສະຖານທີ່ຖືກປິດສຳລັບ GET.ride. ເປີດ ການຕັ້ງຄ່າ > ສະຖານທີ່ ແລ້ວເລືອກ ຂະນະໃຊ້ແອັບ.';
 
   @override
   String get kPermissionAskLocationAndroid =>
-      'Location is turned off for GET.ride. Open Settings > Permissions > Location and choose Allow while using the app.';
+      'ສະຖານທີ່ຖືກປິດສຳລັບ GET.ride. ເປີດ ການຕັ້ງຄ່າ > ການອະນຸຍາດ > ສະຖານທີ່ ແລ້ວເລືອກ ອະນຸຍາດຂະນະໃຊ້ແອັບ.';
 
   @override
   String get kPermissionAskNotificationsIos =>
-      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on Allow Notifications.';
+      'ການແຈ້ງເຕືອນຖືກປິດສຳລັບ GET.ride. ເປີດ ການຕັ້ງຄ່າ > ການແຈ້ງເຕືອນ ແລ້ວເປີດ ອະນຸຍາດການແຈ້ງເຕືອນ.';
 
   @override
   String get kPermissionAskNotificationsAndroid =>
-      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on All GET.ride notifications.';
+      'ການແຈ້ງເຕືອນຖືກປິດສຳລັບ GET.ride. ເປີດ ການຕັ້ງຄ່າ > ການແຈ້ງເຕືອນ ແລ້ວເປີດ ການແຈ້ງເຕືອນ GET.ride ທັງໝົດ.';
 
   @override
   String get kPermissionAskHintWeb =>
-      'Blocked by your browser: use the lock icon next to the address.';
+      'ຖືກບລັອກໂດຍບຣາວເຊີ: ໃຊ້ໄອຄອນກະແຈຂ້າງທີ່ຢູ່ເວັບ.';
 
   @override
   String get kPermissionAskHintLocation =>
-      'Refused before, so your phone won\'t ask again. Allow it in Settings.';
+      'ເຄີຍປະຕິເສດແລ້ວ, ໂທລະສັບຈະບໍ່ຖາມອີກ. ອະນຸຍາດໃນການຕັ້ງຄ່າ.';
 
   @override
   String get kPermissionAskHintNotifications =>
-      'Refused before, so your phone won\'t ask again. Turn them on in Settings.';
+      'ເຄີຍປະຕິເສດແລ້ວ, ໂທລະສັບຈະບໍ່ຖາມອີກ. ເປີດໃນການຕັ້ງຄ່າ.';
 
   @override
-  String get kPickupSlotsToday => 'Today';
+  String get kPickupSlotsToday => 'ມື້ນີ້';
 
   @override
-  String get kPrintersNameTooLong => 'Name must be 60 characters or fewer.';
+  String get kPrintersNameTooLong => 'ຊື່ຕ້ອງບໍ່ເກີນ 60 ຕົວອັກສອນ.';
 
   @override
-  String get kPrintersEnterIp => 'Enter the printer\'s IP address.';
+  String get kPrintersEnterIp => 'ປ້ອນທີ່ຢູ່ IP ຂອງເຄື່ອງພິມ.';
 
   @override
-  String get kPrintersValidHost => 'Enter a valid IP address or hostname.';
+  String get kPrintersValidHost => 'ປ້ອນທີ່ຢູ່ IP ຫຼື ຊື່ໂຮສທີ່ຖືກຕ້ອງ.';
 
   @override
-  String get kPrintersPort =>
-      'Port must be a whole number between 1 and 65535.';
+  String get kPrintersPort => 'ພອດຕ້ອງເປັນຈຳນວນເຕັມລະຫວ່າງ 1 ຫາ 65535.';
 
   @override
-  String get kPrintersPickScan => 'Pick the printer from the scan.';
+  String get kPrintersPickScan => 'ເລືອກເຄື່ອງພິມຈາກຜົນການສະແກນ.';
 
   @override
-  String get kPrintersPickPaired => 'Pick the printer from the paired devices.';
+  String get kPrintersPickPaired => 'ເລືອກເຄື່ອງພິມຈາກອຸປະກອນທີ່ຈັບຄູ່ແລ້ວ.';
 
   @override
   String get kPrintersIsReader =>
-      'That device is your OBD-II reader, not a printer. Pick the printer instead.';
+      'ອຸປະກອນນັ້ນແມ່ນເຄື່ອງອ່ານ OBD-II ຂອງທ່ານ, ບໍ່ແມ່ນເຄື່ອງພິມ. ເລືອກເຄື່ອງພິມແທນ.';
 
   @override
   String get kPrintersBrowser =>
-      'A browser cannot print to a receipt printer. Use the phone app.';
+      'ບຣາວເຊີພິມໄປຫາເຄື່ອງພິມໃບບິນບໍ່ໄດ້. ໃຊ້ແອັບໃນໂທລະສັບ.';
 
   @override
   String get kPrintersIphoneClassic =>
-      'An iPhone only talks to classic Bluetooth printers that are Apple MFi certified. Use a Bluetooth LE or Wi-Fi printer.';
+      'iPhone ເຊື່ອມຕໍ່ໄດ້ສະເພາະເຄື່ອງພິມບລູທູດແບບຄລາສສິກທີ່ໄດ້ຮັບການຮັບຮອງ Apple MFi ເທົ່ານັ້ນ. ໃຊ້ເຄື່ອງພິມ Bluetooth LE ຫຼື Wi-Fi.';
 
   @override
   String get kPrintersClassicAndroidOnly =>
-      'Classic Bluetooth printers work from the Android phone app. Use a Bluetooth LE or Wi-Fi printer here.';
+      'ເຄື່ອງພິມບລູທູດແບບຄລາສສິກໃຊ້ໄດ້ຈາກແອັບໃນໂທລະສັບ Android. ໃຊ້ເຄື່ອງພິມ Bluetooth LE ຫຼື Wi-Fi ຢູ່ນີ້.';
 
   @override
   String kPrintersNotSupported(String label) {
-    return '$label printers are not supported.';
+    return 'ບໍ່ຮອງຮັບເຄື່ອງພິມ $label.';
   }
 
   @override
   String get kPrintersNotBonded =>
-      'Pair the printer in Android Bluetooth settings first, then pick it again here.';
+      'ຈັບຄູ່ເຄື່ອງພິມໃນການຕັ້ງຄ່າບລູທູດຂອງ Android ກ່ອນ, ແລ້ວເລືອກອີກຄັ້ງຢູ່ນີ້.';
 
   @override
-  String get kPrintersBluetoothOff => 'Bluetooth is off. Turn it on to print.';
+  String get kPrintersBluetoothOff => 'ບລູທູດປິດຢູ່. ເປີດເພື່ອພິມ.';
 
   @override
   String get kPrintersPermission =>
-      'GET.ride is not allowed to use Bluetooth. Allow \"Nearby devices\" in the phone\'s settings for this app.';
+      'GET.ride ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ໃຊ້ບລູທູດ. ອະນຸຍາດ \"ອຸປະກອນໃກ້ຄຽງ\" ໃນການຕັ້ງຄ່າໂທລະສັບສຳລັບແອັບນີ້.';
 
   @override
-  String get kPrintersNoBluetooth => 'This phone has no Bluetooth.';
+  String get kPrintersNoBluetooth => 'ໂທລະສັບເຄື່ອງນີ້ບໍ່ມີບລູທູດ.';
 
   @override
   String kPrintersOutOfRange(String name) {
-    return '$name is off or out of range. Switch it on, keep it close to this phone and make sure no other phone is connected to it.';
+    return '$name ປິດຢູ່ ຫຼື ຢູ່ນອກໄລຍະ. ເປີດເຄື່ອງ, ວາງໄວ້ໃກ້ໂທລະສັບເຄື່ອງນີ້ ແລະ ກວດສອບວ່າບໍ່ມີໂທລະສັບເຄື່ອງອື່ນເຊື່ອມຕໍ່ຢູ່.';
   }
 
   @override
   String kPrintersDropped(String name) {
-    return 'The connection to $name dropped while printing. Check the printer and try again.';
+    return 'ການເຊື່ອມຕໍ່ກັບ $name ຫຼຸດລະຫວ່າງພິມ. ກວດສອບເຄື່ອງພິມແລ້ວລອງໃໝ່.';
   }
 
   @override
   String kPrintersCouldNotPrint(String name) {
-    return 'Could not print to $name.';
+    return 'ບໍ່ສາມາດພິມໄປຫາ $name ໄດ້.';
   }
 
   @override
   String kPrintersCouldNotPrintWhy(String name, String message) {
-    return 'Could not print to $name: $message.';
+    return 'ບໍ່ສາມາດພິມໄປຫາ $name ໄດ້: $message.';
   }
 
   @override
   String get kServerTimeoutMessage =>
-      'The server is taking too long to answer. Please try again.';
+      'ເຊີບເວີໃຊ້ເວລາຕອບດົນເກີນໄປ. ກະລຸນາລອງໃໝ່.';
 
   @override
   String get kServerTimeoutUnconfirmed =>
-      'The server didn\'t confirm this in time. It may still have gone through, so check your wallet history before trying again.';
+      'ເຊີບເວີບໍ່ໄດ້ຢືນຢັນລາຍການນີ້ທັນເວລາ. ລາຍການອາດສຳເລັດແລ້ວ, ສະນັ້ນກວດສອບປະຫວັດກະເປົາເງິນກ່ອນລອງໃໝ່.';
 
   @override
-  String get kRideShareLooking => 'Looking for a driver';
+  String get kRideShareLooking => 'ກຳລັງຊອກຫາຄົນຂັບ';
 
   @override
-  String get kRideShareDriverOnWay => 'The driver is on the way to the pickup';
+  String get kRideShareDriverOnWay => 'ຄົນຂັບກຳລັງໄປທີ່ຈຸດຮັບ';
 
   @override
   String kRideShareNamedDriverOnWay(String driver) {
-    return '$driver is on the way to the pickup';
+    return '$driver ກຳລັງໄປທີ່ຈຸດຮັບ';
   }
 
   @override
-  String get kRideShareDriverArrived => 'The driver has arrived at the pickup';
+  String get kRideShareDriverArrived => 'ຄົນຂັບມາຮອດຈຸດຮັບແລ້ວ';
 
   @override
   String kRideShareNamedDriverArrived(String driver) {
-    return '$driver has arrived at the pickup';
+    return '$driver ມາຮອດຈຸດຮັບແລ້ວ';
   }
 
   @override
   String kRideShareOnTrip(String passenger, String drop) {
-    return '$passenger is on the way to $drop';
+    return '$passenger ກຳລັງເດີນທາງໄປ $drop';
   }
 
   @override
   String kRideShareArrived(String passenger, String drop) {
-    return '$passenger arrived at $drop';
+    return '$passenger ຮອດ $drop ແລ້ວ';
   }
 
   @override
-  String get kRideShareCancelled => 'This ride was cancelled';
+  String get kRideShareCancelled => 'ການເດີນທາງນີ້ຖືກຍົກເລີກ';
 
   @override
-  String get kRideShareExpired => 'No driver was found for this ride';
+  String get kRideShareExpired => 'ບໍ່ພົບຄົນຂັບສຳລັບການເດີນທາງນີ້';
 
   @override
-  String get kAccountRepositoryNotSignedIn => 'Not signed in';
+  String get kAccountRepositoryNotSignedIn => 'ຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ';
 
   @override
-  String get kAccountRepositorySendPhotoVideo => 'Send a photo or a video.';
+  String get kAccountRepositorySendPhotoVideo => 'ສົ່ງຮູບ ຫຼື ວິດີໂອ.';
 
   @override
-  String get kAccountRepositoryNothingRecorded => 'Nothing was recorded.';
+  String get kAccountRepositoryNothingRecorded => 'ບໍ່ມີການບັນທຶກສຽງ.';
 
   @override
   String kVehicleScanSupported(String base) {
-    return 'Supported parameters $base';
+    return 'ພາລາມິເຕີທີ່ຮອງຮັບ $base';
   }
 
   @override
-  String get kVehicleScanReading => 'Reading parameters';
+  String get kVehicleScanReading => 'ກຳລັງອ່ານພາລາມິເຕີ';
 
   @override
-  String get kVehicleScanMonitors => 'Readiness monitors';
+  String get kVehicleScanMonitors => 'ຕົວກວດຄວາມພ້ອມ';
 
   @override
-  String get kVehicleScanIdentity => 'Vehicle identity';
+  String get kVehicleScanIdentity => 'ຂໍ້ມູນປະຈຳຕົວລົດ';
 
   @override
   String kAppBuildsBuild(String build) {
-    return 'Build $build';
+    return 'ບິວ $build';
   }
 
   @override
-  String get kAppBuildsLatestBuild => 'Latest build';
+  String get kAppBuildsLatestBuild => 'ບິວລ່າສຸດ';
 
   @override
   String kAppBuildsShareText(String build, String platform, String url) {
-    return 'Install GET.ride $build for $platform: $url';
+    return 'ຕິດຕັ້ງ GET.ride $build ສຳລັບ $platform: $url';
   }
 
   @override
   String kAppBuildsNoBuild(String platform) {
-    return 'No build has been published for $platform yet.';
+    return 'ຍັງບໍ່ມີບິວທີ່ເຜີຍແຜ່ສຳລັບ $platform.';
   }
 
   @override
   String get kAppBuildsIosStoreSigned =>
-      'This iPhone build is App Store signed: it can be downloaded (for Transporter), but not installed directly. Use TestFlight, or add an Ad Hoc profile to the release workflow.';
+      'ບິວ iPhone ນີ້ເຊັນສຳລັບ App Store: ດາວໂຫຼດໄດ້ (ສຳລັບ Transporter), ແຕ່ຕິດຕັ້ງໂດຍກົງບໍ່ໄດ້. ໃຊ້ TestFlight, ຫຼື ເພີ່ມໂປຣໄຟລ໌ Ad Hoc ໃນຂັ້ນຕອນການເຜີຍແຜ່.';
 
   @override
   String get kAppBuildsIosHint =>
-      'Open this page in Safari on the iPhone and tap Install. It only installs on iPhones registered in the Ad Hoc profile.';
+      'ເປີດໜ້ານີ້ໃນ Safari ເທິງ iPhone ແລ້ວແຕະຕິດຕັ້ງ. ຕິດຕັ້ງໄດ້ສະເພາະ iPhone ທີ່ລົງທະບຽນໃນໂປຣໄຟລ໌ Ad Hoc ເທົ່ານັ້ນ.';
 
   @override
   String get kAppBuildsAndroidHint =>
-      'Open this page on the Android phone and tap Install, then allow installs from your browser when asked. If GET.ride from Google Play is installed, remove it first: this build is signed differently.';
+      'ເປີດໜ້ານີ້ໃນໂທລະສັບ Android ແລ້ວແຕະຕິດຕັ້ງ, ຈາກນັ້ນອະນຸຍາດການຕິດຕັ້ງຈາກບຣາວເຊີເມື່ອຖືກຖາມ. ຖ້າຕິດຕັ້ງ GET.ride ຈາກ Google Play ໄວ້, ໃຫ້ລຶບອອກກ່ອນ: ບິວນີ້ເຊັນຕ່າງກັນ.';
 
   @override
-  String get kBusinessAccountsRoleAdmin => 'Admin';
+  String get kBusinessAccountsRoleAdmin => 'ຜູ້ດູແລ';
 
   @override
-  String get kBusinessAccountsRoleBooker => 'Booker';
+  String get kBusinessAccountsRoleBooker => 'ຜູ້ຈອງ';
 
   @override
-  String get kBusinessAccountsRoleRider => 'Rider';
+  String get kBusinessAccountsRoleRider => 'ຜູ້ໂດຍສານ';
 
   @override
   String get kBusinessAccountsRoleAdminHelp =>
-      'Manages members, rules and invoices; books anything allowed';
+      'ຈັດການສະມາຊິກ, ກົດລະບຽບ ແລະ ໃບແຈ້ງໜີ້; ຈອງໄດ້ທຸກຢ່າງທີ່ອະນຸຍາດ';
 
   @override
-  String get kBusinessAccountsRoleBookerHelp =>
-      'Books for themselves and for others';
+  String get kBusinessAccountsRoleBookerHelp => 'ຈອງໃຫ້ຕົນເອງ ແລະ ຄົນອື່ນ';
 
   @override
-  String get kBusinessAccountsRoleRiderHelp => 'Books rides for themselves';
+  String get kBusinessAccountsRoleRiderHelp => 'ເອີ້ນລົດໃຫ້ຕົນເອງເທົ່ານັ້ນ';
 
   @override
   String get kBusinessAccountsPickDifferentHours =>
-      'Pick different hours for from and until.';
+      'ເລືອກເວລາເລີ່ມ ແລະ ເວລາສິ້ນສຸດທີ່ຕ່າງກັນ.';
 
   @override
-  String get kBusinessAccountsNoLimit => 'No limit';
+  String get kBusinessAccountsNoLimit => 'ບໍ່ຈຳກັດ';
 
   @override
   String kBusinessAccountsPerMonth(String amount) {
-    return '$amount / month';
+    return '$amount / ເດືອນ';
   }
 
   @override
   String kBusinessAccountsDefaultLimit(String limit) {
-    return 'Default ($limit)';
+    return 'ຄ່າເລີ່ມຕົ້ນ ($limit)';
   }
 
   @override
   String kBusinessAccountsAmountSoFar(String amount) {
-    return '$amount (so far)';
+    return '$amount (ຮອດຕອນນີ້)';
   }
 
   @override
   String kBusinessAccountsTripsOne(String count) {
-    return '$count trip';
+    return '$count ຖ້ຽວ';
   }
 
   @override
   String kBusinessAccountsTripsMany(String count) {
-    return '$count trips';
+    return '$count ຖ້ຽວ';
   }
 
   @override
   String kBusinessAccountsDeliveriesOne(String count) {
-    return '$count delivery';
+    return 'ສົ່ງເຄື່ອງ $count ເທື່ອ';
   }
 
   @override
   String kBusinessAccountsDeliveriesMany(String count) {
-    return '$count deliveries';
+    return 'ສົ່ງເຄື່ອງ $count ເທື່ອ';
   }
 
   @override
   String kBusinessAccountsPrepaidWallet(String balance) {
-    return 'Prepaid wallet $balance';
+    return 'ກະເປົາເງິນແບບເຕີມເງິນ $balance';
   }
 
   @override
   String kBusinessAccountsDueInDays(String days) {
-    return 'Due in $days days';
+    return 'ຄົບກຳນົດໃນ $days ມື້';
   }
 
   @override
-  String get kCityRideExtrasYourDriver => 'your driver';
+  String get kCityRideExtrasYourDriver => 'ຄົນຂັບຂອງທ່ານ';
 
   @override
-  String get kCityRideExtrasAllToYourDriver => 'All of it goes to your driver.';
+  String get kCityRideExtrasAllToYourDriver => 'ຄົນຂັບຂອງທ່ານໄດ້ຮັບທັງໝົດ.';
 
   @override
   String kCityRideExtrasAllToName(String name) {
-    return 'All of it goes to $name.';
+    return '$name ໄດ້ຮັບທັງໝົດ.';
   }
 
   @override
   String kCityRideExtrasYourDriverGetsPct(String percent) {
-    return 'Your driver gets $percent% of it.';
+    return 'ຄົນຂັບຂອງທ່ານໄດ້ຮັບ $percent%.';
   }
 
   @override
   String kCityRideExtrasNameGetsPct(String name, String percent) {
-    return '$name gets $percent% of it.';
+    return '$name ໄດ້ຮັບ $percent%.';
   }
 
   @override
   String kCityRideExtrasTipLaterOne(String days) {
-    return 'You can also tip from the receipt for $days day.';
+    return 'ທ່ານຍັງໃຫ້ທິບຈາກໃບບິນໄດ້ພາຍໃນ $days ມື້.';
   }
 
   @override
   String kCityRideExtrasTipLaterMany(String days) {
-    return 'You can also tip from the receipt for $days days.';
+    return 'ທ່ານຍັງໃຫ້ທິບຈາກໃບບິນໄດ້ພາຍໃນ $days ມື້.';
   }
 
   @override
   String get kCityRideExtrasTipNoBalance =>
-      'Not enough balance for this tip. Top up, or pick the other balance.';
+      'ຍອດເງິນບໍ່ພໍສຳລັບທິບນີ້. ເຕີມເງິນ, ຫຼື ເລືອກຍອດເງິນອີກແຫຼ່ງ.';
 
   @override
   String get kCityRideExtrasTipExpired =>
-      'The time to tip this trip has passed.';
+      'ໝົດເວລາໃຫ້ທິບສຳລັບການເດີນທາງນີ້ແລ້ວ.';
 
   @override
-  String get kCityRideExtrasTipAmount =>
-      'That amount can\'t be given as a tip here.';
+  String get kCityRideExtrasTipAmount => 'ໃຫ້ທິບຈຳນວນນີ້ຢູ່ນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kCityRideExtrasTipOff => 'Tips aren\'t taken here.';
+  String get kCityRideExtrasTipOff => 'ຢູ່ນີ້ບໍ່ຮັບທິບ.';
 
   @override
-  String get kCityRideExtrasTipOwnTrip => 'You can\'t tip your own trip.';
+  String get kCityRideExtrasTipOwnTrip =>
+      'ທ່ານໃຫ້ທິບການເດີນທາງຂອງຕົນເອງບໍ່ໄດ້.';
 
   @override
-  String get kCityRideExtrasCoinUnavailable =>
-      'GET.coin can\'t be used right now.';
+  String get kCityRideExtrasCoinUnavailable => 'ໃຊ້ GET.coin ບໍ່ໄດ້ໃນຕອນນີ້.';
 
   @override
-  String get kCityRideExtrasTipFailed =>
-      'The tip didn\'t go through. Please try again.';
+  String get kCityRideExtrasTipFailed => 'ໃຫ້ທິບບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.';
 
   @override
   String kCityRideExtrasWaitingRuleOne(
@@ -28329,7 +28293,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waiting: the first $free minute after your driver arrives are free, then $perMinute a minute (up to $cap). Scheduled rides count from the booked time.';
+    return 'ການລໍຖ້າ: $free ນາທີທຳອິດຫຼັງຄົນຂັບມາຮອດແມ່ນຟຣີ, ຈາກນັ້ນນາທີລະ $perMinute (ສູງສຸດ $cap). ການເດີນທາງທີ່ນັດໄວ້ນັບຈາກເວລາທີ່ຈອງ.';
   }
 
   @override
@@ -28338,25 +28302,25 @@ class AppLocalizationsLo extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waiting: the first $free minutes after your driver arrives are free, then $perMinute a minute (up to $cap). Scheduled rides count from the booked time.';
+    return 'ການລໍຖ້າ: $free ນາທີທຳອິດຫຼັງຄົນຂັບມາຮອດແມ່ນຟຣີ, ຈາກນັ້ນນາທີລະ $perMinute (ສູງສຸດ $cap). ການເດີນທາງທີ່ນັດໄວ້ນັບຈາກເວລາທີ່ຈອງ.';
   }
 
   @override
   String get kCityRideExtrasWaitingStartsAtBooked =>
-      'Waiting starts at the booked time';
+      'ການລໍຖ້າເລີ່ມນັບຈາກເວລາທີ່ຈອງ';
 
   @override
-  String get kCityRideExtrasWaitingCapped => 'Waiting charge (at its most)';
+  String get kCityRideExtrasWaitingCapped => 'ຄ່າລໍຖ້າ (ສູງສຸດແລ້ວ)';
 
   @override
-  String get kCityRideExtrasWaitingRunning => 'Waiting charge running';
+  String get kCityRideExtrasWaitingRunning => 'ກຳລັງຄິດຄ່າລໍຖ້າ';
 
   @override
-  String get kCityRideExtrasFreeWaiting => 'Free waiting';
+  String get kCityRideExtrasFreeWaiting => 'ລໍຖ້າຟຣີ';
 
   @override
   String kCityRideExtrasFreeLeft(String time) {
-    return '$time free left';
+    return 'ເຫຼືອເວລາຟຣີ $time';
   }
 
   @override
@@ -28366,1061 +28330,1058 @@ class AppLocalizationsLo extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Waited $minutes min. Free $free min, then $perMinute a minute, up to $cap.';
+    return 'ລໍຖ້າ $minutes ນາທີ. ຟຣີ $free ນາທີ, ຈາກນັ້ນນາທີລະ $perMinute, ສູງສຸດ $cap.';
   }
 
   @override
   String get kCityRideExtrasTooFarToArrive =>
-      'You\'re too far from the pickup to tap Arrived. Get closer first.';
+      'ທ່ານຢູ່ໄກຈາກຈຸດຮັບເກີນໄປທີ່ຈະແຕະມາຮອດແລ້ວ. ເຂົ້າໃກ້ກ່ອນ.';
 
   @override
-  String get kCityRideExtrasLuggageFree => 'Free';
+  String get kCityRideExtrasLuggageFree => 'ຟຣີ';
 
   @override
   String kCityRideExtrasLuggageFreeThen(String free, String price) {
-    return '$free free, then $price a bag';
+    return 'ຟຣີ $free ໜ່ວຍ, ຈາກນັ້ນໜ່ວຍລະ $price';
   }
 
   @override
   String kCityRideExtrasLuggagePerBag(String price) {
-    return '$price a bag';
+    return 'ໜ່ວຍລະ $price';
   }
 
   @override
   String kCityRideExtrasBagsOne(String count) {
-    return '$count bag';
+    return '$count ໜ່ວຍ';
   }
 
   @override
   String kCityRideExtrasBagsMany(String count) {
-    return '$count bags';
+    return '$count ໜ່ວຍ';
   }
 
   @override
-  String get kDateOrderBoxDay => 'DD';
+  String get kDateOrderBoxDay => 'ວວ';
 
   @override
-  String get kDateOrderBoxMonth => 'MM';
+  String get kDateOrderBoxMonth => 'ດດ';
 
   @override
-  String get kDateOrderBoxYear => 'YYYY';
+  String get kDateOrderBoxYear => 'ປປປປ';
 
   @override
-  String get kDateOrderPartDay => 'day';
+  String get kDateOrderPartDay => 'ມື້';
 
   @override
-  String get kDateOrderPartMonth => 'month';
+  String get kDateOrderPartMonth => 'ເດືອນ';
 
   @override
-  String get kDateOrderPartYear => 'year';
+  String get kDateOrderPartYear => 'ປີ';
 
   @override
-  String get kDateOrderJan => 'Jan';
+  String get kDateOrderJan => 'ມ.ກ.';
 
   @override
-  String get kDateOrderFeb => 'Feb';
+  String get kDateOrderFeb => 'ກ.ພ.';
 
   @override
-  String get kDateOrderMar => 'Mar';
+  String get kDateOrderMar => 'ມ.ນ.';
 
   @override
-  String get kDateOrderApr => 'Apr';
+  String get kDateOrderApr => 'ມ.ສ.';
 
   @override
-  String get kDateOrderMayShort => 'May';
+  String get kDateOrderMayShort => 'ພ.ພ.';
 
   @override
-  String get kDateOrderJun => 'Jun';
+  String get kDateOrderJun => 'ມິ.ຖ.';
 
   @override
-  String get kDateOrderJul => 'Jul';
+  String get kDateOrderJul => 'ກ.ລ.';
 
   @override
-  String get kDateOrderAug => 'Aug';
+  String get kDateOrderAug => 'ສ.ຫ.';
 
   @override
-  String get kDateOrderSep => 'Sep';
+  String get kDateOrderSep => 'ກ.ຍ.';
 
   @override
-  String get kDateOrderOct => 'Oct';
+  String get kDateOrderOct => 'ຕ.ລ.';
 
   @override
-  String get kDateOrderNov => 'Nov';
+  String get kDateOrderNov => 'ພ.ຈ.';
 
   @override
-  String get kDateOrderDec => 'Dec';
+  String get kDateOrderDec => 'ທ.ວ.';
 
   @override
-  String get kDateOrderJanuary => 'January';
+  String get kDateOrderJanuary => 'ມັງກອນ';
 
   @override
-  String get kDateOrderFebruary => 'February';
+  String get kDateOrderFebruary => 'ກຸມພາ';
 
   @override
-  String get kDateOrderMarch => 'March';
+  String get kDateOrderMarch => 'ມີນາ';
 
   @override
-  String get kDateOrderApril => 'April';
+  String get kDateOrderApril => 'ເມສາ';
 
   @override
-  String get kDateOrderMay => 'May';
+  String get kDateOrderMay => 'ພຶດສະພາ';
 
   @override
-  String get kDateOrderJune => 'June';
+  String get kDateOrderJune => 'ມິຖຸນາ';
 
   @override
-  String get kDateOrderJuly => 'July';
+  String get kDateOrderJuly => 'ກໍລະກົດ';
 
   @override
-  String get kDateOrderAugust => 'August';
+  String get kDateOrderAugust => 'ສິງຫາ';
 
   @override
-  String get kDateOrderSeptember => 'September';
+  String get kDateOrderSeptember => 'ກັນຍາ';
 
   @override
-  String get kDateOrderOctober => 'October';
+  String get kDateOrderOctober => 'ຕຸລາ';
 
   @override
-  String get kDateOrderNovember => 'November';
+  String get kDateOrderNovember => 'ພະຈິກ';
 
   @override
-  String get kDateOrderDecember => 'December';
+  String get kDateOrderDecember => 'ທັນວາ';
 
   @override
-  String get kDateOrderMon => 'Mon';
+  String get kDateOrderMon => 'ຈັນ';
 
   @override
-  String get kDateOrderTue => 'Tue';
+  String get kDateOrderTue => 'ອັງຄານ';
 
   @override
-  String get kDateOrderWed => 'Wed';
+  String get kDateOrderWed => 'ພຸດ';
 
   @override
-  String get kDateOrderThu => 'Thu';
+  String get kDateOrderThu => 'ພະຫັດ';
 
   @override
-  String get kDateOrderFri => 'Fri';
+  String get kDateOrderFri => 'ສຸກ';
 
   @override
-  String get kDateOrderSat => 'Sat';
+  String get kDateOrderSat => 'ເສົາ';
 
   @override
-  String get kDateOrderSun => 'Sun';
+  String get kDateOrderSun => 'ອາທິດ';
 
   @override
-  String get kDateOrderEnterDate => 'Enter the date';
+  String get kDateOrderEnterDate => 'ປ້ອນວັນທີ';
 
   @override
-  String get kDateOrderEnterDayMonthYear => 'Enter the day, month and year';
+  String get kDateOrderEnterDayMonthYear => 'ປ້ອນວັນ, ເດືອນ ແລະ ປີ';
 
   @override
-  String get kDateOrderEnterDayMonth => 'Enter the day and month';
+  String get kDateOrderEnterDayMonth => 'ປ້ອນວັນ ແລະ ເດືອນ';
 
   @override
-  String get kDateOrderEnterDayYear => 'Enter the day and year';
+  String get kDateOrderEnterDayYear => 'ປ້ອນວັນ ແລະ ປີ';
 
   @override
-  String get kDateOrderEnterMonthYear => 'Enter the month and year';
+  String get kDateOrderEnterMonthYear => 'ປ້ອນເດືອນ ແລະ ປີ';
 
   @override
-  String get kDateOrderEnterDay => 'Enter the day';
+  String get kDateOrderEnterDay => 'ປ້ອນວັນ';
 
   @override
-  String get kDateOrderEnterMonth => 'Enter the month';
+  String get kDateOrderEnterMonth => 'ປ້ອນເດືອນ';
 
   @override
-  String get kDateOrderEnterYear => 'Enter the year';
+  String get kDateOrderEnterYear => 'ປ້ອນປີ';
 
   @override
   String get kDateOrderYearFourDigits =>
-      'Enter the year as 4 digits, e.g. 2027';
+      'ປ້ອນປີເປັນຕົວເລກ 4 ຫຼັກ, ຕົວຢ່າງ 2027';
 
   @override
-  String get kDateOrderMonthRange => 'The month must be 01 to 12';
+  String get kDateOrderMonthRange => 'ເດືອນຕ້ອງຢູ່ລະຫວ່າງ 01 ຫາ 12';
 
   @override
-  String get kDateOrderDayRange => 'The day must be 01 to 31';
+  String get kDateOrderDayRange => 'ວັນຕ້ອງຢູ່ລະຫວ່າງ 01 ຫາ 31';
 
   @override
   String kDateOrderNotRealDate(String day, String month, String year) {
-    return '$day $month $year is not a real date';
+    return '$day $month $year ບໍ່ແມ່ນວັນທີທີ່ມີແທ້';
   }
 
   @override
   String kDateOrderNotRealDateLeap(String day, String month, String year) {
-    return '$day $month $year is not a real date ($year is not a leap year)';
+    return '$day $month $year ບໍ່ແມ່ນວັນທີທີ່ມີແທ້ ($year ບໍ່ແມ່ນປີອະທິກະສຸລະທິນ)';
   }
 
   @override
-  String get kDateOrderNotInPast => 'The date can\'t be in the past';
+  String get kDateOrderNotInPast => 'ວັນທີຕ້ອງບໍ່ຢູ່ໃນອະດີດ';
 
   @override
   String kDateOrderNotBefore(String date) {
-    return 'The date can\'t be before $date';
+    return 'ວັນທີຕ້ອງບໍ່ກ່ອນ $date';
   }
 
   @override
-  String get kDateOrderNotInFuture => 'The date can\'t be in the future';
+  String get kDateOrderNotInFuture => 'ວັນທີຕ້ອງບໍ່ຢູ່ໃນອະນາຄົດ';
 
   @override
   String kDateOrderNotAfter(String date) {
-    return 'The date can\'t be after $date';
+    return 'ວັນທີຕ້ອງບໍ່ຫຼັງ $date';
   }
 
   @override
   String kFareInfoPerKm(String amount) {
-    return 'Fare per km: $amount';
+    return 'ຄ່າໂດຍສານຕໍ່ ກມ.: $amount';
   }
 
   @override
   String kFareInfoPerMinute(String amount) {
-    return 'Fare per minute: $amount';
+    return 'ຄ່າໂດຍສານຕໍ່ນາທີ: $amount';
   }
 
   @override
   String kFareInfoMinimumFare(String amount) {
-    return 'Minimum fare: $amount';
+    return 'ຄ່າໂດຍສານຂັ້ນຕ່ຳ: $amount';
   }
 
   @override
   String kFareInfoBaseFare(String amount) {
-    return 'Base fare: $amount';
+    return 'ຄ່າໂດຍສານເລີ່ມຕົ້ນ: $amount';
   }
 
   @override
   String kFareInfoBookingFee(String amount) {
-    return 'Booking fee: $amount';
+    return 'ຄ່າທຳນຽມການຈອງ: $amount';
   }
 
   @override
   String kFareInfoFlagFall(String amount) {
-    return 'Flag fall (first km): $amount';
+    return 'ຄ່າເປີດມິເຕີ (ກມ. ທຳອິດ): $amount';
   }
 
   @override
   String kFareInfoTaxiThen(String amount) {
-    return 'Then: $amount per 200 m or 36 s';
+    return 'ຈາກນັ້ນ: $amount ຕໍ່ 200 ມ. ຫຼື 36 ວິນາທີ';
   }
 
   @override
   String get kFareInfoMeteredNote =>
-      'The fare in the app is an estimate. The final fare is based on the taximeter. The fare on the taximeter may be higher due to traffic and other factors.';
+      'ຄ່າໂດຍສານໃນແອັບແມ່ນລາຄາປະມານ. ຄ່າໂດຍສານສຸດທ້າຍອີງຕາມມິເຕີແທັກຊີ. ຄ່າໂດຍສານໃນມິເຕີອາດສູງກວ່າ ເນື່ອງຈາກການຈະລາຈອນ ແລະ ປັດໄຈອື່ນໆ.';
 
   @override
-  String get kFareInfoNotesTitle => 'Fares in the app:';
+  String get kFareInfoNotesTitle => 'ຄ່າໂດຍສານໃນແອັບ:';
 
   @override
-  String get kFareInfoNoteTraffic => 'take traffic into account';
+  String get kFareInfoNoteTraffic => 'ຄຳນຶງເຖິງສະພາບການຈະລາຈອນ';
 
   @override
-  String get kFareInfoNoteBeforeRide =>
-      'are calculated before your ride starts';
+  String get kFareInfoNoteBeforeRide => 'ຄິດໄລ່ກ່ອນເລີ່ມການເດີນທາງ';
 
   @override
-  String get kFareInfoNoteNoTolls => 'do not include tolls or waiting fees';
+  String get kFareInfoNoteNoTolls => 'ບໍ່ລວມຄ່າທາງດ່ວນ ຫຼື ຄ່າລໍຖ້າ';
 
   @override
-  String get kFareInfoHighDemand => 'High demand — fare is higher';
+  String get kFareInfoHighDemand => 'ຄວາມຕ້ອງການສູງ — ຄ່າໂດຍສານສູງຂຶ້ນ';
 
   @override
-  String get kFareInfoLowDemand => 'Low demand — fare is lower';
+  String get kFareInfoLowDemand => 'ຄວາມຕ້ອງການຕ່ຳ — ຄ່າໂດຍສານຫຼຸດລົງ';
 
   @override
   String get kFareInfoHighDemandDetail =>
-      'High demand — fare is temporarily higher';
+      'ຄວາມຕ້ອງການສູງ — ຄ່າໂດຍສານສູງຂຶ້ນຊົ່ວຄາວ';
 
   @override
   String get kFareInfoLowDemandDetail =>
-      'Low demand — fare is temporarily lower';
+      'ຄວາມຕ້ອງການຕ່ຳ — ຄ່າໂດຍສານຫຼຸດລົງຊົ່ວຄາວ';
 
   @override
   String kFareInfoIncludesHighDemand(String amount) {
-    return 'Includes high demand +$amount';
+    return 'ລວມຄ່າຄວາມຕ້ອງການສູງ +$amount';
   }
 
   @override
   String kFareInfoHigherByPct(String percent) {
-    return 'Fares are $percent% higher right now because of demand and traffic on this route. They come back down as it eases.';
+    return 'ຕອນນີ້ຄ່າໂດຍສານສູງຂຶ້ນ $percent% ເນື່ອງຈາກຄວາມຕ້ອງການ ແລະ ການຈະລາຈອນໃນເສັ້ນທາງນີ້. ຈະຫຼຸດລົງເມື່ອສະຖານະການຜ່ອນຄາຍ.';
   }
 
   @override
   String get kFareInfoHigher =>
-      'Fares are higher right now because of demand and traffic on this route. They come back down as it eases.';
+      'ຕອນນີ້ຄ່າໂດຍສານສູງຂຶ້ນ ເນື່ອງຈາກຄວາມຕ້ອງການ ແລະ ການຈະລາຈອນໃນເສັ້ນທາງນີ້. ຈະຫຼຸດລົງເມື່ອສະຖານະການຜ່ອນຄາຍ.';
 
   @override
-  String get kFareOfferEnterFare => 'Enter your fare';
+  String get kFareOfferEnterFare => 'ປ້ອນຄ່າໂດຍສານຂອງທ່ານ';
 
   @override
   String kFareOfferMinimum(String amount) {
-    return 'Minimum fare is $amount';
+    return 'ຄ່າໂດຍສານຂັ້ນຕ່ຳແມ່ນ $amount';
   }
 
   @override
   String kFareOfferMaximum(String amount) {
-    return 'Maximum fare is $amount';
+    return 'ຄ່າໂດຍສານສູງສຸດແມ່ນ $amount';
   }
 
   @override
-  String get kLivenessTurnLeft => 'Turn your head to your left';
+  String get kLivenessTurnLeft => 'ຫັນຫົວໄປທາງຊ້າຍ';
 
   @override
-  String get kLivenessTurnRight => 'Turn your head to your right';
+  String get kLivenessTurnRight => 'ຫັນຫົວໄປທາງຂວາ';
 
   @override
-  String get kLivenessLookUp => 'Look up';
+  String get kLivenessLookUp => 'ເງີຍໜ້າຂຶ້ນ';
 
   @override
-  String get kLivenessLookDown => 'Look down';
+  String get kLivenessLookDown => 'ກົ້ມໜ້າລົງ';
 
   @override
-  String get kLivenessBlink => 'Blink slowly';
+  String get kLivenessBlink => 'ກະພິບຕາຊ້າໆ';
 
   @override
-  String get kLivenessFaceInFrame => 'Put your face in the frame';
+  String get kLivenessFaceInFrame => 'ໃຫ້ໃບໜ້າຢູ່ໃນກອບ';
 
   @override
-  String get kLivenessOnlyYou => 'Only you in the picture, please';
+  String get kLivenessOnlyYou => 'ກະລຸນາໃຫ້ມີແຕ່ທ່ານໃນຮູບ';
 
   @override
-  String get kLivenessCloser => 'Come a little closer';
+  String get kLivenessCloser => 'ເຂົ້າມາໃກ້ອີກໜ້ອຍໜຶ່ງ';
 
   @override
-  String get kLivenessLookStraight => 'Look straight at the camera';
+  String get kLivenessLookStraight => 'ເບິ່ງກົງໄປທີ່ກ້ອງ';
 
   @override
-  String get kLivenessBackToMiddle => 'Turn your head back to the middle';
+  String get kLivenessBackToMiddle => 'ຫັນຫົວກັບມາກາງ';
 
   @override
-  String get kLivenessChinUp => 'Lift your chin a little';
+  String get kLivenessChinUp => 'ເງີຍຄາງຂຶ້ນໜ້ອຍໜຶ່ງ';
 
   @override
-  String get kLivenessChinDown => 'Lower your chin a little';
+  String get kLivenessChinDown => 'ກົ້ມຄາງລົງໜ້ອຍໜຶ່ງ';
 
   @override
-  String get kLivenessOpenEyes => 'Open your eyes';
+  String get kLivenessOpenEyes => 'ລືມຕາ';
 
   @override
-  String get kLivenessHoldStill => 'Hold still';
+  String get kLivenessHoldStill => 'ຢູ່ນິ້ງໆ';
 
   @override
-  String get kMeterConsoleUnknownDriver => 'DRIVER';
+  String get kMeterConsoleUnknownDriver => 'ຄົນຂັບ';
 
   @override
-  String get kMeterConsoleGpsReady => 'GPS ready';
+  String get kMeterConsoleGpsReady => 'GPS ພ້ອມ';
 
   @override
   String get kMeterConsoleGpsReadyMessage =>
-      'The meter measures the hire on the phone\'s own position.';
+      'ມິເຕີວັດແທກຖ້ຽວຈາກຕຳແໜ່ງຂອງໂທລະສັບເອງ.';
 
   @override
-  String get kMeterConsoleLocationOff => 'Location is off';
+  String get kMeterConsoleLocationOff => 'ສະຖານທີ່ປິດຢູ່';
 
   @override
   String kMeterConsoleLocationOffMessage(String problem) {
-    return '$problem Allow location access for this app, then start the hire.';
+    return '$problem ອະນຸຍາດການເຂົ້າເຖິງສະຖານທີ່ສຳລັບແອັບນີ້, ແລ້ວເລີ່ມຖ້ຽວ.';
   }
 
   @override
-  String get kMeterConsoleAcquiringGps => 'Acquiring GPS…';
+  String get kMeterConsoleAcquiringGps => 'ກຳລັງຮັບສັນຍານ GPS…';
 
   @override
   String get kMeterConsoleAcquiringGpsMessage =>
-      'No position has arrived yet. The hire starts by itself as soon as the phone has a fix.';
+      'ຍັງບໍ່ໄດ້ຮັບຕຳແໜ່ງ. ຖ້ຽວຈະເລີ່ມເອງທັນທີທີ່ໂທລະສັບຈັບຕຳແໜ່ງໄດ້.';
 
   @override
-  String get kMeterConsoleVehicleLinked => 'Vehicle linked';
+  String get kMeterConsoleVehicleLinked => 'ເຊື່ອມຕໍ່ລົດແລ້ວ';
 
   @override
   String get kMeterConsoleVehicleLinkedMessage =>
-      'The OBD-II reader is answering. The meter measures the hire on the vehicle\'s own speed.';
+      'ເຄື່ອງອ່ານ OBD-II ກຳລັງຕອບສະໜອງ. ມິເຕີວັດແທກຖ້ຽວຈາກຄວາມໄວຂອງລົດເອງ.';
 
   @override
-  String get kMeterConsoleConnecting => 'Connecting to the vehicle…';
+  String get kMeterConsoleConnecting => 'ກຳລັງເຊື່ອມຕໍ່ກັບລົດ…';
 
   @override
   String get kMeterConsoleConnectingMessage =>
-      'Linking the OBD-II reader. The hire starts by itself as soon as the vehicle answers.';
+      'ກຳລັງເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II. ຖ້ຽວຈະເລີ່ມເອງທັນທີທີ່ລົດຕອບສະໜອງ.';
 
   @override
   String get kMeterConsoleNoReaderSaved =>
-      'No OBD-II reader is saved on this phone';
+      'ບໍ່ມີເຄື່ອງອ່ານ OBD-II ທີ່ບັນທຶກໄວ້ໃນໂທລະສັບເຄື່ອງນີ້';
 
   @override
   String kMeterConsoleReaderUnreachable(String error) {
-    return 'The reader could not be reached: $error';
+    return 'ຕິດຕໍ່ເຄື່ອງອ່ານບໍ່ໄດ້: $error';
   }
 
   @override
-  String get kMeterConsoleNoReaderConnected => 'No OBD-II reader is connected';
+  String get kMeterConsoleNoReaderConnected =>
+      'ບໍ່ມີເຄື່ອງອ່ານ OBD-II ທີ່ເຊື່ອມຕໍ່ຢູ່';
 
   @override
-  String get kMeterConsoleNoVehicleLink => 'No vehicle link';
+  String get kMeterConsoleNoVehicleLink => 'ບໍ່ໄດ້ເຊື່ອມຕໍ່ລົດ';
 
   @override
   String kMeterConsoleNoLinkUseGps(String reason) {
-    return '$reason. Retry the reader, or start this hire on GPS.';
+    return '$reason. ລອງເຊື່ອມຕໍ່ເຄື່ອງອ່ານໃໝ່, ຫຼື ເລີ່ມຖ້ຽວນີ້ດ້ວຍ GPS.';
   }
 
   @override
   String kMeterConsoleNoLinkObdRetry(String reason) {
-    return '$reason. This rate card bills on the vehicle\'s OBD-II reader only: retry the reader, or check it in the reader settings.';
+    return '$reason. ອັດຕາຄ່າໂດຍສານນີ້ຄິດເງິນຈາກເຄື່ອງອ່ານ OBD-II ຂອງລົດເທົ່ານັ້ນ: ລອງເຊື່ອມຕໍ່ເຄື່ອງອ່ານໃໝ່, ຫຼື ກວດສອບໃນການຕັ້ງຄ່າເຄື່ອງອ່ານ.';
   }
 
   @override
   String kMeterConsoleNoLinkObdAdd(String reason) {
-    return '$reason. This rate card bills on the vehicle\'s OBD-II reader only: add one in the reader settings.';
+    return '$reason. ອັດຕາຄ່າໂດຍສານນີ້ຄິດເງິນຈາກເຄື່ອງອ່ານ OBD-II ຂອງລົດເທົ່ານັ້ນ: ເພີ່ມເຄື່ອງອ່ານໃນການຕັ້ງຄ່າເຄື່ອງອ່ານ.';
   }
 
   @override
   String get kMyQrReferralDescription =>
-      'Friends who scan it sign up with your referral code.';
+      'ໝູ່ທີ່ສະແກນຈະສະໝັກດ້ວຍລະຫັດແນະນຳຂອງທ່ານ.';
 
   @override
   String get kMyQrMeDescription =>
-      'Passengers who scan it add you to their My Ride drivers.';
+      'ຜູ້ໂດຍສານທີ່ສະແກນຈະເພີ່ມທ່ານເຂົ້າໃນຄົນຂັບ My Ride ຂອງເຂົາ.';
 
   @override
   String get kMyQrNowDescription =>
-      'Passengers who scan it book you directly. The request comes to you only.';
+      'ຜູ້ໂດຍສານທີ່ສະແກນຈະຈອງທ່ານໂດຍກົງ. ຄຳຂໍຈະສົ່ງຫາທ່ານເທົ່ານັ້ນ.';
 
   @override
-  String get kMyQrActive => 'Active';
+  String get kMyQrActive => 'ໃຊ້ງານໄດ້';
 
   @override
-  String get kMyQrExpired => 'Expired';
+  String get kMyQrExpired => 'ໝົດອາຍຸ';
 
   @override
-  String get kMyQrTurnedOff => 'Turned off';
+  String get kMyQrTurnedOff => 'ປິດຢູ່';
 
   @override
-  String get kMyQrTtlHour => '1 hour';
+  String get kMyQrTtlHour => '1 ຊົ່ວໂມງ';
 
   @override
-  String get kMyQrTtlDay => '24 hours';
+  String get kMyQrTtlDay => '24 ຊົ່ວໂມງ';
 
   @override
-  String get kMyQrTtlWeek => '7 days';
+  String get kMyQrTtlWeek => '7 ມື້';
 
   @override
-  String get kMyQrTtlNever => 'Never';
+  String get kMyQrTtlNever => 'ບໍ່ໝົດອາຍຸ';
 
   @override
-  String get kMyQrNeverExpires => 'Never expires';
+  String get kMyQrNeverExpires => 'ບໍ່ມີວັນໝົດອາຍຸ';
 
   @override
   String kMyQrExpiresInMin(String minutes) {
-    return 'Expires in $minutes min';
+    return 'ໝົດອາຍຸໃນ $minutes ນາທີ';
   }
 
   @override
   String kMyQrExpiresInHours(String hours) {
-    return 'Expires in $hours h';
+    return 'ໝົດອາຍຸໃນ $hours ຊມ.';
   }
 
   @override
   String kMyQrExpiresInDays(String days) {
-    return 'Expires in $days days';
+    return 'ໝົດອາຍຸໃນ $days ມື້';
   }
 
   @override
-  String get kMyQrSignInToBook => 'Sign in to book this driver.';
+  String get kMyQrSignInToBook => 'ເຂົ້າສູ່ລະບົບເພື່ອຈອງຄົນຂັບຄົນນີ້.';
 
   @override
-  String get kMyQrSignInToAdd => 'Sign in to add this driver to My Ride.';
+  String get kMyQrSignInToAdd =>
+      'ເຂົ້າສູ່ລະບົບເພື່ອເພີ່ມຄົນຂັບຄົນນີ້ໃນ My Ride.';
 
   @override
-  String get kMyQrCodeExpired => 'This code has expired. Ask for a new one.';
+  String get kMyQrCodeExpired => 'ລະຫັດນີ້ໝົດອາຍຸແລ້ວ. ຂໍລະຫັດໃໝ່.';
 
   @override
-  String get kMyQrNotGetRideCode => 'This code isn\'t a GET.ride code.';
+  String get kMyQrNotGetRideCode => 'ລະຫັດນີ້ບໍ່ແມ່ນລະຫັດ GET.ride.';
 
   @override
   String get kMyQrTooManyTried =>
-      'Too many codes tried. Please wait a while and try again.';
+      'ລອງລະຫັດຫຼາຍເກີນໄປ. ກະລຸນາລໍຖ້າຈັກໜ່ອຍແລ້ວລອງໃໝ່.';
 
   @override
-  String get kMyQrCantReadYet =>
-      'This code can\'t be read yet. Please try again later.';
+  String get kMyQrCantReadYet => 'ຍັງອ່ານລະຫັດນີ້ບໍ່ໄດ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
-  String get kMyQrCouldntUpdate =>
-      'Couldn\'t update the code. Please try again.';
+  String get kMyQrCouldntUpdate => 'ບໍ່ສາມາດອັບເດດລະຫັດໄດ້. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get kMyQrPickExpiry => 'Pick when the code should expire.';
+  String get kMyQrPickExpiry => 'ເລືອກເວລາໝົດອາຍຸຂອງລະຫັດ.';
 
   @override
-  String get kMyQrForDrivers => 'GET.me and GET.now codes are for drivers.';
+  String get kMyQrForDrivers => 'ລະຫັດ GET.me ແລະ GET.now ສຳລັບຄົນຂັບ.';
 
   @override
   String get kMyQrDriverCantUse =>
-      'Your driver account can\'t use this code right now.';
+      'ບັນຊີຄົນຂັບຂອງທ່ານໃຊ້ລະຫັດນີ້ບໍ່ໄດ້ໃນຕອນນີ້.';
 
   @override
-  String get kMyQrFinishSetup => 'Finish setting up your account first.';
+  String get kMyQrFinishSetup => 'ຕັ້ງຄ່າບັນຊີຂອງທ່ານໃຫ້ສຳເລັດກ່ອນ.';
 
   @override
-  String get kMyQrNotFound => 'That code was not found.';
+  String get kMyQrNotFound => 'ບໍ່ພົບລະຫັດນັ້ນ.';
 
   @override
   String get kMyQrOnlyLast10 =>
-      'Only your last 10 codes can be used again. Make a new one instead.';
+      'ໃຊ້ຊ້ຳໄດ້ສະເພາະ 10 ລະຫັດລ່າສຸດຂອງທ່ານ. ສ້າງລະຫັດໃໝ່ແທນ.';
 
   @override
   String get kMyQrTooManyChanges =>
-      'Too many changes. Please wait a while and try again.';
+      'ປ່ຽນແປງຫຼາຍເກີນໄປ. ກະລຸນາລໍຖ້າຈັກໜ່ອຍແລ້ວລອງໃໝ່.';
 
   @override
   String get kMyQrNowExpired =>
-      'This GET.now code has expired. Ask the driver for their current code.';
+      'ລະຫັດ GET.now ນີ້ໝົດອາຍຸແລ້ວ. ຂໍລະຫັດປັດຈຸບັນຈາກຄົນຂັບ.';
 
   @override
   String get kMyQrSelfBooking =>
-      'You can\'t book yourself with your own GET.now code.';
+      'ທ່ານຈອງຕົນເອງດ້ວຍລະຫັດ GET.now ຂອງຕົນເອງບໍ່ໄດ້.';
 
   @override
-  String get kMyQrDriverUnavailable =>
-      'This driver can\'t take rides right now.';
+  String get kMyQrDriverUnavailable => 'ຄົນຂັບຄົນນີ້ຮັບວຽກບໍ່ໄດ້ໃນຕອນນີ້.';
 
   @override
   String get kMyQrBookingNotAvailable =>
-      'Booking a driver by QR isn\'t available yet. Please try again later.';
+      'ຍັງຈອງຄົນຂັບດ້ວຍ QR ບໍ່ໄດ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
   String get kMyQrServiceTooLow =>
-      'This driver\'s vehicle can\'t take this service. Choose another service, or book without the code.';
+      'ພາຫະນະຂອງຄົນຂັບຄົນນີ້ຮັບບໍລິການນີ້ບໍ່ໄດ້. ເລືອກບໍລິການອື່ນ, ຫຼື ຈອງໂດຍບໍ່ໃຊ້ລະຫັດ.';
 
   @override
-  String get kMyQrReferralCode => 'Referral code';
+  String get kMyQrReferralCode => 'ລະຫັດແນະນຳ';
 
   @override
-  String get kMyQrMyRideCode => 'My Ride code';
+  String get kMyQrMyRideCode => 'ລະຫັດ My Ride';
 
   @override
   String kMyQrKindCode(String kind) {
-    return '$kind code';
+    return 'ລະຫັດ $kind';
   }
 
   @override
   String get kOnlineSelfieNewPhone =>
-      'You are using a new phone. Take a quick selfie so we know it is you.';
+      'ທ່ານກຳລັງໃຊ້ໂທລະສັບເຄື່ອງໃໝ່. ຖ່າຍເຊວຟີສັ້ນໆ ເພື່ອໃຫ້ພວກເຮົາຮູ້ວ່າແມ່ນທ່ານ.';
 
   @override
   String get kOnlineSelfieRandomCheck =>
-      'Random safety check. Take a quick selfie before you go online.';
+      'ການກວດຄວາມປອດໄພແບບສຸ່ມ. ຖ່າຍເຊວຟີສັ້ນໆ ກ່ອນອອນລາຍ.';
 
   @override
-  String get kOnlineSelfieMatch => 'Thanks, it is you. You are online.';
+  String get kOnlineSelfieMatch => 'ຂອບໃຈ, ແມ່ນທ່ານແທ້. ທ່ານອອນລາຍແລ້ວ.';
 
   @override
   String get kOnlineSelfieLow =>
-      'Saved for the admin to check. You are online.';
+      'ບັນທຶກໄວ້ໃຫ້ຜູ້ດູແລລະບົບກວດສອບແລ້ວ. ທ່ານອອນລາຍແລ້ວ.';
 
   @override
   String get kOnlineSelfieNotChecked =>
-      'Saved for the admin to compare. You are online.';
+      'ບັນທຶກໄວ້ໃຫ້ຜູ້ດູແລລະບົບປຽບທຽບແລ້ວ. ທ່ານອອນລາຍແລ້ວ.';
 
   @override
-  String get kPermitsStatusWith => 'With permit';
+  String get kPermitsStatusWith => 'ມີໃບອະນຸຍາດ';
 
   @override
-  String get kPermitsStatusWithout => 'Without';
+  String get kPermitsStatusWithout => 'ບໍ່ມີ';
 
   @override
-  String get kPermitsStatusBypass => 'Bypass';
+  String get kPermitsStatusBypass => 'ຍົກເວັ້ນຊົ່ວຄາວ';
 
   @override
-  String get kPermitsStatusExpired => 'Expired';
+  String get kPermitsStatusExpired => 'ໝົດອາຍຸ';
 
   @override
-  String get kPermitsStatusNone => 'Not required';
+  String get kPermitsStatusNone => 'ບໍ່ຈຳເປັນ';
 
   @override
-  String get kPermitsPermits => 'Permits';
+  String get kPermitsPermits => 'ໃບອະນຸຍາດ';
 
   @override
-  String get kPermitsExpiresToday => 'Expires today';
+  String get kPermitsExpiresToday => 'ໝົດອາຍຸມື້ນີ້';
 
   @override
   String kPermitsExpiresInDayOne(String days) {
-    return 'Expires in $days day';
+    return 'ໝົດອາຍຸໃນ $days ມື້';
   }
 
   @override
   String kPermitsExpiresInDaysMany(String days) {
-    return 'Expires in $days days';
+    return 'ໝົດອາຍຸໃນ $days ມື້';
   }
 
   @override
-  String get kPermitsPermitValid => 'Permit valid';
+  String get kPermitsPermitValid => 'ໃບອະນຸຍາດໃຊ້ໄດ້';
 
   @override
   String kPermitsBypassUntil(String date) {
-    return 'Bypass until $date';
+    return 'ຍົກເວັ້ນຮອດ $date';
   }
 
   @override
-  String get kPermitsPermitExpired => 'Permit expired';
+  String get kPermitsPermitExpired => 'ໃບອະນຸຍາດໝົດອາຍຸ';
 
   @override
-  String get kPermitsWaitingForReview => 'Waiting for review';
+  String get kPermitsWaitingForReview => 'ລໍຖ້າການກວດສອບ';
 
   @override
-  String get kPermitsNoPermitYet => 'No permit yet';
+  String get kPermitsNoPermitYet => 'ຍັງບໍ່ມີໃບອະນຸຍາດ';
 
   @override
   String kPermitsYourPermitExpiresOn(String permit, String date) {
-    return 'Your $permit expires on $date.';
+    return '$permit ຂອງທ່ານໝົດອາຍຸວັນທີ $date.';
   }
 
   @override
-  String get kPermitsNewWillAppear => 'The new permit will appear here.';
+  String get kPermitsNewWillAppear => 'ໃບອະນຸຍາດໃໝ່ຈະສະແດງຢູ່ນີ້.';
 
   @override
-  String get kPermitsUploadRenewed => 'Upload the renewed permit in Documents.';
+  String get kPermitsUploadRenewed =>
+      'ອັບໂຫຼດໃບອະນຸຍາດທີ່ຕໍ່ອາຍຸແລ້ວໃນເອກະສານ.';
 
   @override
   String kPermitsExpiredCantGoOnline(String permit) {
-    return '$permit expired: you can\'t go online for rides.';
+    return '$permit ໝົດອາຍຸ: ທ່ານອອນລາຍຮັບວຽກເອີ້ນລົດບໍ່ໄດ້.';
   }
 
   @override
   String kPermitsExpiredCantGoOnlineWith(String permit, String plate) {
-    return '$permit expired: you can\'t go online for rides with $plate.';
+    return '$permit ໝົດອາຍຸ: ທ່ານອອນລາຍຮັບວຽກເອີ້ນລົດດ້ວຍ $plate ບໍ່ໄດ້.';
   }
 
   @override
   String kPermitsMissingCantGoOnline(String permit) {
-    return 'No $permit: you can\'t go online for rides.';
+    return 'ບໍ່ມີ $permit: ທ່ານອອນລາຍຮັບວຽກເອີ້ນລົດບໍ່ໄດ້.';
   }
 
   @override
   String kPermitsMissingCantGoOnlineWith(String permit, String plate) {
-    return 'No $permit: you can\'t go online for rides with $plate.';
+    return 'ບໍ່ມີ $permit: ທ່ານອອນລາຍຮັບວຽກເອີ້ນລົດດ້ວຍ $plate ບໍ່ໄດ້.';
   }
 
   @override
   String get kPermitsNotifiedWhenUploaded =>
-      'You\'ll be notified when it\'s uploaded.';
+      'ທ່ານຈະໄດ້ຮັບແຈ້ງເມື່ອອັບໂຫຼດແລ້ວ.';
 
   @override
-  String get kPermitsUploadInDocuments => 'Upload it in Documents.';
+  String get kPermitsUploadInDocuments => 'ອັບໂຫຼດໃນເອກະສານ.';
 
   @override
-  String get kRaiseNudgeFewDrivers => 'Few drivers nearby';
+  String get kRaiseNudgeFewDrivers => 'ມີຄົນຂັບໃກ້ຄຽງໜ້ອຍ';
 
   @override
   String kRaiseNudgeNearestDriver(String minutes) {
-    return 'Nearest driver about $minutes min away';
+    return 'ຄົນຂັບທີ່ໃກ້ທີ່ສຸດຫ່າງປະມານ $minutes ນາທີ';
   }
 
   @override
-  String get kRouteEstimateToll => 'Toll';
+  String get kRouteEstimateToll => 'ດ່ານ';
 
   @override
-  String get kRouteEstimateTollRoad => 'Toll road';
+  String get kRouteEstimateTollRoad => 'ທາງດ່ວນ';
 
   @override
   String get kRouteEstimateAi => 'AI';
 
   @override
-  String get kRouteEstimateRoad => 'Road';
+  String get kRouteEstimateRoad => 'ຖະໜົນ';
 
   @override
   String get kRouteEstimateWazeExplainer =>
-      'Distance, travel time and tolls from Waze live traffic';
+      'ໄລຍະທາງ, ເວລາເດີນທາງ ແລະ ຄ່າທາງດ່ວນຈາກຂໍ້ມູນການຈະລາຈອນສົດຂອງ Waze';
 
   @override
   String get kRouteEstimateGmapExplainer =>
-      'Distance and travel time from Google Maps live traffic';
+      'ໄລຍະທາງ ແລະ ເວລາເດີນທາງຈາກຂໍ້ມູນການຈະລາຈອນສົດຂອງ Google Maps';
 
   @override
   String get kRouteEstimateAppleExplainer =>
-      'Distance and travel time from Apple Maps';
+      'ໄລຍະທາງ ແລະ ເວລາເດີນທາງຈາກ Apple Maps';
 
   @override
   String get kRouteEstimateAiExplainer =>
-      'Fare and travel time worked out by AI from current traffic and demand';
+      'ຄ່າໂດຍສານ ແລະ ເວລາເດີນທາງຄິດໄລ່ໂດຍ AI ຈາກການຈະລາຈອນ ແລະ ຄວາມຕ້ອງການໃນປັດຈຸບັນ';
 
   @override
   String get kRouteEstimateRoadExplainer =>
-      'Road distance and usual travel time. Live traffic was not available for this trip';
+      'ໄລຍະທາງຖະໜົນ ແລະ ເວລາເດີນທາງປົກກະຕິ. ບໍ່ມີຂໍ້ມູນການຈະລາຈອນສົດສຳລັບການເດີນທາງນີ້';
 
   @override
-  String get kRouteEstimateWazeSpoken => 'Waze live traffic estimate';
+  String get kRouteEstimateWazeSpoken =>
+      'ການຄາດຄະເນຈາກຂໍ້ມູນການຈະລາຈອນສົດຂອງ Waze';
 
   @override
-  String get kRouteEstimateGmapSpoken => 'Google Maps live traffic estimate';
+  String get kRouteEstimateGmapSpoken =>
+      'ການຄາດຄະເນຈາກຂໍ້ມູນການຈະລາຈອນສົດຂອງ Google Maps';
 
   @override
-  String get kRouteEstimateAppleSpoken => 'Apple Maps estimate';
+  String get kRouteEstimateAppleSpoken => 'ການຄາດຄະເນຈາກ Apple Maps';
 
   @override
-  String get kRouteEstimateAiSpoken => 'AI estimate';
+  String get kRouteEstimateAiSpoken => 'ການຄາດຄະເນຈາກ AI';
 
   @override
-  String get kRouteEstimateRoadSpoken => 'Road estimate without live traffic';
+  String get kRouteEstimateRoadSpoken =>
+      'ການຄາດຄະເນຕາມຖະໜົນໂດຍບໍ່ມີຂໍ້ມູນການຈະລາຈອນສົດ';
 
   @override
   String kRouteEstimateHeavyTraffic(String minutes) {
-    return 'Heavy traffic now: the drive takes about $minutes min longer than on clear roads.';
+    return 'ຕອນນີ້ລົດຕິດຫຼາຍ: ໃຊ້ເວລາຂັບດົນກວ່າຖະໜົນວ່າງປະມານ $minutes ນາທີ.';
   }
 
   @override
   String kRouteEstimateLightTraffic(String minutes) {
-    return 'Light traffic now: the drive takes about $minutes min less than usual.';
+    return 'ຕອນນີ້ລົດບໍ່ຕິດ: ໃຊ້ເວລາຂັບໜ້ອຍກວ່າປົກກະຕິປະມານ $minutes ນາທີ.';
   }
 
   @override
   String get kRouteEstimateHeavierThanUsual =>
-      'Heavier traffic than usual on this route right now.';
+      'ຕອນນີ້ເສັ້ນທາງນີ້ລົດຕິດກວ່າປົກກະຕິ.';
 
   @override
   String get kRouteEstimateLighterThanUsual =>
-      'Lighter traffic than usual on this route right now.';
+      'ຕອນນີ້ເສັ້ນທາງນີ້ລົດຕິດໜ້ອຍກວ່າປົກກະຕິ.';
 
   @override
   String get kRouteEstimateTrafficUnavailableTitle =>
-      'Unable to fetch current traffic conditions';
+      'ບໍ່ສາມາດດຶງຂໍ້ມູນສະພາບການຈະລາຈອນປັດຈຸບັນໄດ້';
 
   @override
   String get kRouteEstimateTrafficUnavailableMessage =>
-      'Actual travel time and distance may vary';
+      'ເວລາເດີນທາງ ແລະ ໄລຍະທາງຕົວຈິງອາດແຕກຕ່າງກັນ';
 
   @override
-  String get kTaxiMeterNoSignal => 'No signal';
+  String get kTaxiMeterNoSignal => 'ບໍ່ມີສັນຍານ';
 
   @override
   String get kTaxiMeterObdOnly =>
-      'This rate card bills on the vehicle\'s OBD-II reader only. Connect the reader (OBD-II reader, top right) before starting.';
+      'ອັດຕາຄ່າໂດຍສານນີ້ຄິດເງິນຈາກເຄື່ອງອ່ານ OBD-II ຂອງລົດເທົ່ານັ້ນ. ເຊື່ອມຕໍ່ເຄື່ອງອ່ານ (ເຄື່ອງອ່ານ OBD-II, ມຸມຂວາເທິງ) ກ່ອນເລີ່ມ.';
 
   @override
-  String get kTaxiMeterNoSignalCaps => 'NO SIGNAL';
+  String get kTaxiMeterNoSignalCaps => 'ບໍ່ມີສັນຍານ';
 
   @override
-  String get kBleOffTurnOn =>
-      'Bluetooth is off. Turn it on to use a Bluetooth device.';
+  String get kBleOffTurnOn => 'ບລູທູດປິດຢູ່. ເປີດເພື່ອໃຊ້ອຸປະກອນບລູທູດ.';
 
   @override
   String get kBleNotAllowed =>
-      'GET.ride is not allowed to use Bluetooth. Allow it in the phone\'s settings for this app.';
+      'GET.ride ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ໃຊ້ບລູທູດ. ອະນຸຍາດໃນການຕັ້ງຄ່າໂທລະສັບສຳລັບແອັບນີ້.';
 
   @override
-  String get kBleNoLe => 'This device has no Bluetooth LE.';
+  String get kBleNoLe => 'ອຸປະກອນນີ້ບໍ່ມີ Bluetooth LE.';
 
   @override
-  String get kBleNotReadyYet =>
-      'Bluetooth is not ready yet. Try again in a moment.';
+  String get kBleNotReadyYet => 'ບລູທູດຍັງບໍ່ພ້ອມ. ລອງໃໝ່ໃນອີກຈັກໜ່ອຍ.';
 
   @override
   String get kBleBrowser =>
-      'A browser cannot connect to Bluetooth devices. Use the phone app.';
+      'ບຣາວເຊີເຊື່ອມຕໍ່ອຸປະກອນບລູທູດບໍ່ໄດ້. ໃຊ້ແອັບໃນໂທລະສັບ.';
 
   @override
-  String get kBleOff => 'Bluetooth is off';
+  String get kBleOff => 'ບລູທູດປິດຢູ່';
 
   @override
-  String get kBleCantBeFound => 'This phone can\'t be found over Bluetooth';
+  String get kBleCantBeFound => 'ບໍ່ພົບໂທລະສັບເຄື່ອງນີ້ຜ່ານບລູທູດ';
 
   @override
-  String get kBleNotReady => 'Bluetooth isn\'t ready';
+  String get kBleNotReady => 'ບລູທູດຍັງບໍ່ພ້ອມ';
 
   @override
   String get kPaymentsRepositoryInvalidAmount =>
-      'That amount can\'t be paid. Check the minimum and maximum.';
+      'ຈ່າຍຈຳນວນນີ້ບໍ່ໄດ້. ກວດສອບຂັ້ນຕ່ຳ ແລະ ສູງສຸດ.';
 
   @override
   String get kPaymentsRepositoryTooMany =>
-      'Too many payments in the last hour. Try again later.';
+      'ຈ່າຍເງິນຫຼາຍເກີນໄປໃນຊົ່ວໂມງທີ່ຜ່ານມາ. ລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
-  String get kPaymentsRepositoryTopUpUnavailable =>
-      'Top-up isn\'t available right now.';
+  String get kPaymentsRepositoryTopUpUnavailable => 'ເຕີມເງິນບໍ່ໄດ້ໃນຕອນນີ້.';
 
   @override
-  String get kPaymentsRepositorySignIn => 'Sign in again to pay.';
+  String get kPaymentsRepositorySignIn => 'ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອຈ່າຍເງິນ.';
 
   @override
   String get kPaymentsRepositoryProviderFailed =>
-      'The payment provider couldn\'t start the payment. Try again later.';
+      'ຜູ້ໃຫ້ບໍລິການຈ່າຍເງິນເລີ່ມການຈ່າຍເງິນບໍ່ໄດ້. ລອງໃໝ່ພາຍຫຼັງ.';
 
   @override
   String get kPaymentsRepositoryNotStarted =>
-      'The payment couldn\'t be started. Check your connection and try again.';
+      'ເລີ່ມການຈ່າຍເງິນບໍ່ໄດ້. ກວດສອບການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.';
 
   @override
   String kRidePaymentBalance(String amount) {
-    return 'Balance $amount';
+    return 'ຍອດເງິນ $amount';
   }
 
   @override
-  String get kRidePaymentNotEnoughBalance => 'Not enough balance';
+  String get kRidePaymentNotEnoughBalance => 'ຍອດເງິນບໍ່ພໍ';
 
   @override
-  String get kRidePaymentNotAvailableNow => 'Not available right now';
+  String get kRidePaymentNotAvailableNow => 'ບໍ່ພ້ອມໃຊ້ງານໃນຕອນນີ້';
 
   @override
   String kRidePaymentCoinsNeeded(String needed, String balance) {
-    return '$needed needed · balance $balance';
+    return 'ຕ້ອງໃຊ້ $needed · ຍອດເງິນ $balance';
   }
 
   @override
-  String get kRidePaymentNotEnoughCoin => 'Not enough GET.coin';
+  String get kRidePaymentNotEnoughCoin => 'GET.coin ບໍ່ພໍ';
 
   @override
-  String get kRidePaymentNotAvailableYet => 'Not available yet';
+  String get kRidePaymentNotAvailableYet => 'ຍັງບໍ່ພ້ອມໃຊ້ງານ';
 
   @override
   String get kRidePaymentTimeout =>
-      'The payment wasn\'t confirmed in time. Trying again won\'t charge you twice.';
+      'ການຈ່າຍເງິນບໍ່ໄດ້ຮັບການຢືນຢັນທັນເວລາ. ການລອງໃໝ່ຈະບໍ່ເກັບເງິນຊ້ຳ.';
 
   @override
-  String get kRidePaymentInsufficient => 'Not enough balance to pay this ride.';
+  String get kRidePaymentInsufficient => 'ຍອດເງິນບໍ່ພໍຈ່າຍການເດີນທາງນີ້.';
 
   @override
   String get kRidePaymentAmountChanged =>
-      'The amount to pay has changed. Check it and pay again.';
+      'ຈຳນວນເງິນທີ່ຕ້ອງຈ່າຍປ່ຽນໄປ. ກວດສອບແລ້ວຈ່າຍອີກຄັ້ງ.';
 
   @override
-  String get kRidePaymentCoinUnavailable =>
-      'GET.coin can\'t be used right now.';
+  String get kRidePaymentCoinUnavailable => 'ໃຊ້ GET.coin ບໍ່ໄດ້ໃນຕອນນີ້.';
 
   @override
-  String get kRidePaymentNotComplete => 'The trip isn\'t complete yet.';
+  String get kRidePaymentNotComplete => 'ການເດີນທາງຍັງບໍ່ສຳເລັດ.';
 
   @override
-  String get kRidePaymentSignIn => 'Sign in again to pay for this ride.';
+  String get kRidePaymentSignIn =>
+      'ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອຈ່າຍຄ່າເດີນທາງນີ້.';
 
   @override
-  String get kRidePaymentNoDriver => 'This ride has no driver to pay.';
+  String get kRidePaymentNoDriver => 'ການເດີນທາງນີ້ບໍ່ມີຄົນຂັບໃຫ້ຈ່າຍເງິນ.';
 
   @override
-  String get kRidePaymentFailed =>
-      'The payment didn\'t go through. Please try again.';
+  String get kRidePaymentFailed => 'ການຈ່າຍເງິນບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.';
 
   @override
   String kRidePaymentPaidCash(String amount) {
-    return '$amount paid in cash';
+    return 'ຈ່າຍ $amount ເປັນເງິນສົດແລ້ວ';
   }
 
   @override
   String kRidePaymentPaidWallet(String amount) {
-    return '$amount paid with GET.wallet';
+    return 'ຈ່າຍ $amount ດ້ວຍ GET.wallet ແລ້ວ';
   }
 
   @override
   String kRidePaymentPaidCoin(String amount) {
-    return '$amount paid with GET.coin';
+    return 'ຈ່າຍ $amount ດ້ວຍ GET.coin ແລ້ວ';
   }
 
   @override
   String kRidePaymentChargedBusiness(String amount) {
-    return '$amount charged to the business account';
+    return 'ເກັບ $amount ຈາກບັນຊີທຸລະກິດແລ້ວ';
   }
 
   @override
   String kRidePaymentPaid(String amount) {
-    return '$amount paid';
+    return 'ຈ່າຍ $amount ແລ້ວ';
   }
 
   @override
-  String get kDemoAccountWrongCode => 'That isn\'t the demo code.';
+  String get kDemoAccountWrongCode => 'ນັ້ນບໍ່ແມ່ນລະຫັດສາທິດ.';
 
   @override
   String get kDemoAccountOff =>
-      'The demo account is switched off right now. Go back and sign in with your own number.';
+      'ບັນຊີສາທິດປິດຢູ່ໃນຕອນນີ້. ກັບຄືນໄປເຂົ້າສູ່ລະບົບດ້ວຍເບີຂອງທ່ານເອງ.';
 
   @override
   String get kDemoAccountTooManyTriesMinute =>
-      'Too many tries. Try again in a minute.';
+      'ລອງຫຼາຍເກີນໄປ. ລອງໃໝ່ໃນອີກໜຶ່ງນາທີ.';
 
   @override
   String kDemoAccountTooManyTriesMinutes(String minutes) {
-    return 'Too many tries. Try again in $minutes minutes.';
+    return 'ລອງຫຼາຍເກີນໄປ. ລອງໃໝ່ໃນອີກ $minutes ນາທີ.';
   }
 
   @override
-  String get kDemoAccountEnterCode => 'Enter the 6-digit demo code.';
+  String get kDemoAccountEnterCode => 'ປ້ອນລະຫັດສາທິດ 6 ຫຼັກ.';
 
   @override
   String get kDemoAccountUnreachable =>
-      'Couldn\'t reach sign-in. Check your connection and try again.';
+      'ເຊື່ອມຕໍ່ລະບົບເຂົ້າສູ່ລະບົບບໍ່ໄດ້. ກວດສອບການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.';
 
   @override
   String get kDemoAccountGone =>
-      'This account was reset or removed, so you\'ve been signed out. Sign in again to carry on.';
+      'ບັນຊີນີ້ຖືກຣີເຊັດ ຫຼື ລຶບແລ້ວ, ທ່ານຈຶ່ງຖືກອອກຈາກລະບົບ. ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອໃຊ້ງານຕໍ່.';
 
   @override
   String kRideStopsStopN(String number) {
-    return 'Stop $number';
+    return 'ຈຸດແວະ $number';
   }
 
   @override
-  String get kStreetHailNoRoute => 'No route found';
+  String get kStreetHailNoRoute => 'ບໍ່ພົບເສັ້ນທາງ';
 
   @override
   String kStreetHailRoute(String km, String minutes) {
-    return '$km km · ~$minutes min';
+    return '$km ກມ. · ~$minutes ນາທີ';
   }
 
   @override
   String get kTripChargesTollsNotAmount =>
-      'Enter the tolls as an amount, e.g. 5.50.';
+      'ປ້ອນຄ່າທາງດ່ວນເປັນຈຳນວນເງິນ, ຕົວຢ່າງ 5.50.';
 
   @override
   String get kTripChargesOtherNotAmount =>
-      'Enter the other charges as an amount, e.g. 3.00.';
+      'ປ້ອນຄ່າໃຊ້ຈ່າຍອື່ນເປັນຈຳນວນເງິນ, ຕົວຢ່າງ 3.00.';
 
   @override
   String kTripChargesTooBig(String max) {
-    return 'A charge can be at most $max.';
+    return 'ຄ່າໃຊ້ຈ່າຍແຕ່ລະລາຍການສູງສຸດ $max.';
   }
 
   @override
-  String get kTripChargesSayWhatFor => 'Say what the other charges are for.';
+  String get kTripChargesSayWhatFor => 'ລະບຸວ່າຄ່າໃຊ້ຈ່າຍອື່ນແມ່ນຄ່າຫຍັງ.';
 
   @override
   String kTripChargesNoteTooLong(String max) {
-    return 'Keep the note under $max characters.';
+    return 'ຂຽນໝາຍເຫດບໍ່ເກີນ $max ຕົວອັກສອນ.';
   }
 
   @override
   String get kTripProgressPassengerAgreedCancel =>
-      'The passenger agreed to cancel this ride.';
+      'ຜູ້ໂດຍສານຕົກລົງຍົກເລີກການເດີນທາງນີ້.';
 
   @override
-  String get kTripProgressRideCancelled => 'This ride was cancelled.';
+  String get kTripProgressRideCancelled => 'ການເດີນທາງນີ້ຖືກຍົກເລີກ.';
 
   @override
   String kTripProgressPassengerCancelledWhy(String reason) {
-    return 'The passenger cancelled this ride: $reason';
+    return 'ຜູ້ໂດຍສານຍົກເລີກການເດີນທາງນີ້: $reason';
   }
 
   @override
-  String get kPaymentTypesCash => 'Cash';
+  String get kPaymentTypesCash => 'ເງິນສົດ';
 
   @override
-  String get kProvidedPermitsWaiting => 'Waiting for GET.ride to upload it';
+  String get kProvidedPermitsWaiting => 'ລໍຖ້າ GET.ride ອັບໂຫຼດ';
 
   @override
-  String get kProvidedPermitsUploaded => 'Uploaded by GET.ride';
+  String get kProvidedPermitsUploaded => 'ອັບໂຫຼດໂດຍ GET.ride';
 
   @override
-  String get kProvidedPermitsVehiclePermit => 'Vehicle permit';
+  String get kProvidedPermitsVehiclePermit => 'ໃບອະນຸຍາດພາຫະນະ';
 
   @override
   String kDriverPermitIcMismatch(String permitIc, String profileIc) {
-    return 'The IC number on your taxi driver permit ($permitIc) does not match your profile ($profileIc). Update your documents so they match.';
+    return 'ເລກ IC ໃນໃບອະນຸຍາດຄົນຂັບແທັກຊີຂອງທ່ານ ($permitIc) ບໍ່ກົງກັບໂປຣໄຟລ໌ ($profileIc). ອັບເດດເອກະສານໃຫ້ກົງກັນ.';
   }
 
   @override
   String get kDriverPermitExpired =>
-      'Your taxi driver permit has expired. Renew it and upload the new permit.';
+      'ໃບອະນຸຍາດຄົນຂັບແທັກຊີຂອງທ່ານໝົດອາຍຸແລ້ວ. ຕໍ່ອາຍຸ ແລ້ວອັບໂຫຼດໃບອະນຸຍາດໃໝ່.';
 
   @override
   String kDriverPermitPlateMismatch(String plate, String permitPlate) {
-    return 'The vehicle you are driving ($plate) is not the one on your permit ($permitPlate). Choose the matching vehicle.';
+    return 'ພາຫະນະທີ່ທ່ານກຳລັງຂັບ ($plate) ບໍ່ແມ່ນຄັນທີ່ຢູ່ໃນໃບອະນຸຍາດ ($permitPlate). ເລືອກພາຫະນະທີ່ກົງກັນ.';
   }
 
   @override
-  String get kDocumentAiDocumentNumberMultiple =>
-      'Document number (multiple found)';
+  String get kDocumentAiDocumentNumberMultiple => 'ເລກເອກະສານ (ພົບຫຼາຍເລກ)';
 
   @override
-  String get kDocumentAiDocumentNumber => 'Document number';
+  String get kDocumentAiDocumentNumber => 'ເລກເອກະສານ';
 
   @override
-  String get kDocumentAiStartDate => 'Start date';
+  String get kDocumentAiStartDate => 'ວັນທີເລີ່ມ';
 
   @override
-  String get kDocumentAiExpiryDate => 'Expiry date';
+  String get kDocumentAiExpiryDate => 'ວັນໝົດອາຍຸ';
 
   @override
-  String get kDocumentAiInsuranceProvider => 'Insurance provider';
+  String get kDocumentAiInsuranceProvider => 'ບໍລິສັດປະກັນໄພ';
 
   @override
-  String get kDocumentAiPwdFlag => 'PWD flag';
+  String get kDocumentAiPwdFlag => 'ສະຖານະຄົນພິການ';
 
   @override
   String get kDocumentAiNotSetUp =>
-      'AI checks are not set up. An admin will review it.';
+      'ຍັງບໍ່ໄດ້ຕັ້ງຄ່າການກວດສອບດ້ວຍ AI. ຜູ້ດູແລລະບົບຈະກວດສອບ.';
 
   @override
-  String get kDocumentAiOff => 'An admin will review it.';
+  String get kDocumentAiOff => 'ຜູ້ດູແລລະບົບຈະກວດສອບ.';
 
   @override
   String get kDocumentAiTooLarge =>
-      'The photo is too large to check automatically. An admin will review it.';
+      'ຮູບໃຫຍ່ເກີນໄປທີ່ຈະກວດສອບອັດຕະໂນມັດ. ຜູ້ດູແລລະບົບຈະກວດສອບ.';
 
   @override
   String get kDocumentAiNotDeployed =>
-      'AI checks are not available yet. An admin will review it.';
+      'ຍັງບໍ່ມີການກວດສອບດ້ວຍ AI. ຜູ້ດູແລລະບົບຈະກວດສອບ.';
 
   @override
   String get kDocumentAiSignedOut =>
-      'Sign in again to check documents automatically. An admin will review it.';
+      'ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອກວດສອບເອກະສານອັດຕະໂນມັດ. ຜູ້ດູແລລະບົບຈະກວດສອບ.';
 
   @override
   String get kDocumentAiFailed =>
-      'Couldn\'t check it automatically. An admin will review it.';
+      'ກວດສອບອັດຕະໂນມັດບໍ່ໄດ້. ຜູ້ດູແລລະບົບຈະກວດສອບ.';
 
   @override
-  String get kHomeLayoutSearchDefault => 'Where to & for how much?';
+  String get kHomeLayoutSearchDefault => 'ໄປໃສ ແລະ ລາຄາເທົ່າໃດ?';
 
   @override
   String get kRideSafetySosReminder =>
-      'Safety reports go to the safety team first, any time of day. In danger now? Use SOS.';
+      'ລາຍງານດ້ານຄວາມປອດໄພຈະສົ່ງຫາທີມຄວາມປອດໄພກ່ອນ, ຕະຫຼອດ 24 ຊົ່ວໂມງ. ຢູ່ໃນອັນຕະລາຍຕອນນີ້ບໍ? ໃຊ້ SOS.';
 
   @override
   String kRideSafetyCoverLine(String insurer, String policy, String amount) {
-    return 'Passenger personal accident cover by $insurer, policy $policy, up to $amount.';
+    return 'ປະກັນອຸບັດຕິເຫດສ່ວນບຸກຄົນສຳລັບຜູ້ໂດຍສານໂດຍ $insurer, ກົມມະທຳ $policy, ຄຸ້ມຄອງສູງສຸດ $amount.';
   }
 
   @override
   String get kRideSafetyClaim =>
-      'To claim: report the trip below. Cover details are set by the admin per region.';
+      'ການເຄລມ: ລາຍງານການເດີນທາງຂ້າງລຸ່ມ. ລາຍລະອຽດການຄຸ້ມຄອງກຳນົດໂດຍຜູ້ດູແລລະບົບຕາມແຕ່ລະພາກພື້ນ.';
 
   @override
   String kRideSafetyClaimCall(String hotline) {
-    return 'To claim: report the trip below or call $hotline. Cover details are set by the admin per region.';
+    return 'ການເຄລມ: ລາຍງານການເດີນທາງຂ້າງລຸ່ມ ຫຼື ໂທ $hotline. ລາຍລະອຽດການຄຸ້ມຄອງກຳນົດໂດຍຜູ້ດູແລລະບົບຕາມແຕ່ລະພາກພື້ນ.';
   }
 
   @override
   String kRideSafetyClaimWithinOne(String days) {
-    return 'To claim: report the trip below within $days day. Cover details are set by the admin per region.';
+    return 'ການເຄລມ: ລາຍງານການເດີນທາງຂ້າງລຸ່ມພາຍໃນ $days ມື້. ລາຍລະອຽດການຄຸ້ມຄອງກຳນົດໂດຍຜູ້ດູແລລະບົບຕາມແຕ່ລະພາກພື້ນ.';
   }
 
   @override
   String kRideSafetyClaimWithinMany(String days) {
-    return 'To claim: report the trip below within $days days. Cover details are set by the admin per region.';
+    return 'ການເຄລມ: ລາຍງານການເດີນທາງຂ້າງລຸ່ມພາຍໃນ $days ມື້. ລາຍລະອຽດການຄຸ້ມຄອງກຳນົດໂດຍຜູ້ດູແລລະບົບຕາມແຕ່ລະພາກພື້ນ.';
   }
 
   @override
   String kRideSafetyClaimCallWithinOne(String hotline, String days) {
-    return 'To claim: report the trip below or call $hotline within $days day. Cover details are set by the admin per region.';
+    return 'ການເຄລມ: ລາຍງານການເດີນທາງຂ້າງລຸ່ມ ຫຼື ໂທ $hotline ພາຍໃນ $days ມື້. ລາຍລະອຽດການຄຸ້ມຄອງກຳນົດໂດຍຜູ້ດູແລລະບົບຕາມແຕ່ລະພາກພື້ນ.';
   }
 
   @override
   String kRideSafetyClaimCallWithinMany(String hotline, String days) {
-    return 'To claim: report the trip below or call $hotline within $days days. Cover details are set by the admin per region.';
+    return 'ການເຄລມ: ລາຍງານການເດີນທາງຂ້າງລຸ່ມ ຫຼື ໂທ $hotline ພາຍໃນ $days ມື້. ລາຍລະອຽດການຄຸ້ມຄອງກຳນົດໂດຍຜູ້ດູແລລະບົບຕາມແຕ່ລະພາກພື້ນ.';
   }
 
   @override
-  String get kRideSafetyPermit => 'Permit';
+  String get kRideSafetyPermit => 'ໃບອະນຸຍາດ';
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return 'Driver licensed: $permit.';
+    return 'ຄົນຂັບໄດ້ຮັບໃບອະນຸຍາດ: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return 'Driver licensed by $issuer: $permit.';
+    return 'ຄົນຂັບໄດ້ຮັບໃບອະນຸຍາດຈາກ $issuer: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return 'Driver licensed: $permit valid to $date.';
+    return 'ຄົນຂັບໄດ້ຮັບໃບອະນຸຍາດ: $permit ໃຊ້ໄດ້ຮອດ $date.';
   }
 
   @override
@@ -29429,278 +29390,278 @@ class AppLocalizationsLo extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return 'Driver licensed by $issuer: $permit valid to $date.';
+    return 'ຄົນຂັບໄດ້ຮັບໃບອະນຸຍາດຈາກ $issuer: $permit ໃຊ້ໄດ້ຮອດ $date.';
   }
 
   @override
-  String get kRideSafetyThisDriver => 'this driver';
+  String get kRideSafetyThisDriver => 'ຄົນຂັບຄົນນີ້';
 
   @override
-  String get kRideSafetyCoveredTitle => 'You were covered on this trip';
+  String get kRideSafetyCoveredTitle => 'ທ່ານໄດ້ຮັບການຄຸ້ມຄອງໃນການເດີນທາງນີ້';
 
   @override
-  String get kRideSafetyPermitTitle => 'Your driver\'s permit';
+  String get kRideSafetyPermitTitle => 'ໃບອະນຸຍາດຂອງຄົນຂັບຂອງທ່ານ';
 
   @override
   String get kRideSafetyReportSent =>
-      'Report sent: ticket. Support replies in Help › My tickets.';
+      'ສົ່ງລາຍງານແລ້ວ: ທິກເກັດ. ຝ່າຍຊ່ວຍເຫຼືອຈະຕອບໃນ ຊ່ວຍເຫຼືອ › ທິກເກັດຂອງຂ້ອຍ.';
 
   @override
   String kRideSafetyReportSentNumber(String number) {
-    return 'Report sent: ticket #$number. Support replies in Help › My tickets.';
+    return 'ສົ່ງລາຍງານແລ້ວ: ທິກເກັດ #$number. ຝ່າຍຊ່ວຍເຫຼືອຈະຕອບໃນ ຊ່ວຍເຫຼືອ › ທິກເກັດຂອງຂ້ອຍ.';
   }
 
   @override
   String kRideSafetyReportSentCategory(String category) {
-    return 'Report sent: ticket ($category). Support replies in Help › My tickets.';
+    return 'ສົ່ງລາຍງານແລ້ວ: ທິກເກັດ ($category). ຝ່າຍຊ່ວຍເຫຼືອຈະຕອບໃນ ຊ່ວຍເຫຼືອ › ທິກເກັດຂອງຂ້ອຍ.';
   }
 
   @override
   String kRideSafetyReportSentNumberCategory(String number, String category) {
-    return 'Report sent: ticket #$number ($category). Support replies in Help › My tickets.';
+    return 'ສົ່ງລາຍງານແລ້ວ: ທິກເກັດ #$number ($category). ຝ່າຍຊ່ວຍເຫຼືອຈະຕອບໃນ ຊ່ວຍເຫຼືອ › ທິກເກັດຂອງຂ້ອຍ.';
   }
 
   @override
   String kRideSafetyDriverBlocked(String driver) {
-    return '$driver is blocked.';
+    return 'ບລັອກ $driver ແລ້ວ.';
   }
 
   @override
   String kRideSafetyCouldNotBlock(String driver, String error) {
-    return 'We couldn\'t block $driver: $error';
+    return 'ພວກເຮົາບລັອກ $driver ບໍ່ໄດ້: $error';
   }
 
   @override
   String kRideSafetyBlockSheet(String driver) {
-    return 'You won\'t be matched with $driver again: they won\'t see your requests and you won\'t get their offers. They aren\'t told. You can unblock them in Settings › Blocked drivers.';
+    return 'ທ່ານຈະບໍ່ຖືກຈັບຄູ່ກັບ $driver ອີກ: ເຂົາຈະບໍ່ເຫັນຄຳຂໍຂອງທ່ານ ແລະ ທ່ານຈະບໍ່ໄດ້ຮັບຂໍ້ສະເໜີຈາກເຂົາ. ເຂົາຈະບໍ່ໄດ້ຮັບແຈ້ງ. ທ່ານປົດບລັອກໄດ້ໃນ ການຕັ້ງຄ່າ › ຄົນຂັບທີ່ຖືກບລັອກ.';
   }
 
   @override
-  String get kRideSafetyDriver => 'Driver';
+  String get kRideSafetyDriver => 'ຄົນຂັບ';
 
   @override
   String kRideSafetyBlockedOn(String date) {
-    return 'blocked $date';
+    return 'ບລັອກເມື່ອ $date';
   }
 
   @override
-  String get kRideSafetySortNewest => 'Newest';
+  String get kRideSafetySortNewest => 'ໃໝ່ລ່າສຸດ';
 
   @override
-  String get kRideSafetySortPrice => 'Price';
+  String get kRideSafetySortPrice => 'ລາຄາ';
 
   @override
-  String get kRideSafetySortDistance => 'Distance';
+  String get kRideSafetySortDistance => 'ໄລຍະທາງ';
 
   @override
-  String get kRideSafetyAllRequests => 'All requests near you, nearest first';
+  String get kRideSafetyAllRequests => 'ຄຳຂໍທັງໝົດໃກ້ທ່ານ, ໃກ້ທີ່ສຸດກ່ອນ';
 
   @override
   String kRideSafetyFromFare(String fare) {
-    return 'From $fare';
+    return 'ຕັ້ງແຕ່ $fare';
   }
 
   @override
   String kRideSafetyWithinKm(String km) {
-    return 'within $km km';
+    return 'ພາຍໃນ $km ກມ.';
   }
 
   @override
-  String get kRideSafetyNewestFirst => 'newest first';
+  String get kRideSafetyNewestFirst => 'ໃໝ່ລ່າສຸດກ່ອນ';
 
   @override
-  String get kRideSafetyHighestFareFirst => 'highest fare first';
+  String get kRideSafetyHighestFareFirst => 'ຄ່າໂດຍສານສູງສຸດກ່ອນ';
 
   @override
-  String get kRideSafetyNearestFirst => 'nearest first';
+  String get kRideSafetyNearestFirst => 'ໃກ້ທີ່ສຸດກ່ອນ';
 
   @override
   String kRideSafetyHiddenOne(String count) {
-    return '$count request hidden by your filters';
+    return 'ເຊື່ອງຄຳຂໍ $count ລາຍການຕາມຕົວກອງຂອງທ່ານ';
   }
 
   @override
   String kRideSafetyHiddenMany(String count) {
-    return '$count requests hidden by your filters';
+    return 'ເຊື່ອງຄຳຂໍ $count ລາຍການຕາມຕົວກອງຂອງທ່ານ';
   }
 
   @override
-  String get kTelematicsMon => 'Mon';
+  String get kTelematicsMon => 'ຈັນ';
 
   @override
-  String get kTelematicsTue => 'Tue';
+  String get kTelematicsTue => 'ອັງຄານ';
 
   @override
-  String get kTelematicsWed => 'Wed';
+  String get kTelematicsWed => 'ພຸດ';
 
   @override
-  String get kTelematicsThu => 'Thu';
+  String get kTelematicsThu => 'ພະຫັດ';
 
   @override
-  String get kTelematicsFri => 'Fri';
+  String get kTelematicsFri => 'ສຸກ';
 
   @override
-  String get kTelematicsSat => 'Sat';
+  String get kTelematicsSat => 'ເສົາ';
 
   @override
-  String get kTelematicsSun => 'Sun';
+  String get kTelematicsSun => 'ອາທິດ';
 
   @override
-  String get kTelematicsJan => 'Jan';
+  String get kTelematicsJan => 'ມ.ກ.';
 
   @override
-  String get kTelematicsFeb => 'Feb';
+  String get kTelematicsFeb => 'ກ.ພ.';
 
   @override
-  String get kTelematicsMar => 'Mar';
+  String get kTelematicsMar => 'ມ.ນ.';
 
   @override
-  String get kTelematicsApr => 'Apr';
+  String get kTelematicsApr => 'ມ.ສ.';
 
   @override
-  String get kTelematicsMay => 'May';
+  String get kTelematicsMay => 'ພ.ພ.';
 
   @override
-  String get kTelematicsJun => 'Jun';
+  String get kTelematicsJun => 'ມິ.ຖ.';
 
   @override
-  String get kTelematicsJul => 'Jul';
+  String get kTelematicsJul => 'ກ.ລ.';
 
   @override
-  String get kTelematicsAug => 'Aug';
+  String get kTelematicsAug => 'ສ.ຫ.';
 
   @override
-  String get kTelematicsSep => 'Sep';
+  String get kTelematicsSep => 'ກ.ຍ.';
 
   @override
-  String get kTelematicsOct => 'Oct';
+  String get kTelematicsOct => 'ຕ.ລ.';
 
   @override
-  String get kTelematicsNov => 'Nov';
+  String get kTelematicsNov => 'ພ.ຈ.';
 
   @override
-  String get kTelematicsDec => 'Dec';
+  String get kTelematicsDec => 'ທ.ວ.';
 
   @override
   String kTelematicsWeekOf(String date) {
-    return 'Week of $date';
+    return 'ອາທິດຂອງ $date';
   }
 
   @override
-  String get kTelematicsRide => 'Ride';
+  String get kTelematicsRide => 'ເອີ້ນລົດ';
 
   @override
-  String get kTelematicsTaxiMeter => 'Taxi (meter)';
+  String get kTelematicsTaxiMeter => 'ແທັກຊີ (ມິເຕີ)';
 
   @override
-  String get kTelematicsStandOrder => 'Stand order';
+  String get kTelematicsStandOrder => 'ວຽກຈາກບ່ອນຈອດ';
 
   @override
-  String get kTelematicsAirportQueue => 'Airport queue';
+  String get kTelematicsAirportQueue => 'ຄິວສະໜາມບິນ';
 
   @override
-  String get kTelematicsScheduled => 'Scheduled';
+  String get kTelematicsScheduled => 'ທີ່ນັດໄວ້';
 
   @override
-  String get kTelematicsCallCentre => 'Call centre';
+  String get kTelematicsCallCentre => 'ສູນບໍລິການລູກຄ້າ';
 
   @override
-  String get kTelematicsDriver => 'Driver';
+  String get kTelematicsDriver => 'ຄົນຂັບ';
 
   @override
-  String get kTelematicsDriverNotRecorded => 'Driver not recorded';
+  String get kTelematicsDriverNotRecorded => 'ບໍ່ໄດ້ບັນທຶກຄົນຂັບ';
 
   @override
-  String get kTelematicsVehicleNotRecorded => 'Vehicle not recorded';
+  String get kTelematicsVehicleNotRecorded => 'ບໍ່ໄດ້ບັນທຶກພາຫະນະ';
 
   @override
-  String get kTelematicsNoPlate => 'No plate';
+  String get kTelematicsNoPlate => 'ບໍ່ມີປ້າຍທະບຽນ';
 
   @override
-  String get kMygigExtrasHandOver => 'Hand over to another driver';
+  String get kMygigExtrasHandOver => 'ສົ່ງຕໍ່ໃຫ້ຄົນຂັບຄົນອື່ນ';
 
   @override
-  String get kMygigExtrasReassign => 'Reassign to another driver';
+  String get kMygigExtrasReassign => 'ມອບໝາຍໃຫ້ຄົນຂັບຄົນອື່ນ';
 
   @override
-  String get kMygigExtrasFirstDriverKeeps => 'the first driver keeps the ride';
+  String get kMygigExtrasFirstDriverKeeps => 'ຄົນຂັບຄົນທຳອິດຍັງຮັບຖ້ຽວນີ້ຕໍ່';
 
   @override
   String get kMygigExtrasCancelledNoCharge =>
-      'the ride is cancelled with no charge';
+      'ການເດີນທາງຖືກຍົກເລີກໂດຍບໍ່ເສຍຄ່າ';
 
   @override
-  String get kMygigExtrasDriver => 'Driver';
+  String get kMygigExtrasDriver => 'ຄົນຂັບ';
 
   @override
-  String get kMygigExtrasNewRating => 'New';
+  String get kMygigExtrasNewRating => 'ໃໝ່';
 
   @override
-  String get kMygigExtrasOther => 'Other';
+  String get kMygigExtrasOther => 'ອື່ນໆ';
 
   @override
-  String get kMygigExtrasRide => 'myGiG ride';
+  String get kMygigExtrasRide => 'ຖ້ຽວ myGiG';
 
   @override
-  String get kMygigExtrasThePickup => 'the pickup';
+  String get kMygigExtrasThePickup => 'ຈຸດຮັບ';
 
   @override
-  String get kMygigExtrasAsDirected => 'As directed';
+  String get kMygigExtrasAsDirected => 'ຕາມທີ່ຜູ້ໂດຍສານບອກ';
 
   @override
-  String get kMygigExtrasTheDropOff => 'the drop-off';
+  String get kMygigExtrasTheDropOff => 'ຈຸດສົ່ງ';
 
   @override
-  String get kMygigExtrasStop => 'Stop';
+  String get kMygigExtrasStop => 'ຈຸດແວະ';
 
   @override
-  String get kMygigExtrasNow => 'Now';
+  String get kMygigExtrasNow => 'ຕອນນີ້';
 
   @override
   String kMygigExtrasNowMeet(String driver) {
-    return 'Now: meet $driver on the way to swap cars';
+    return 'ຕອນນີ້: ພົບ $driver ລະຫວ່າງທາງເພື່ອປ່ຽນລົດ';
   }
 
   @override
   String kMygigExtrasPassengerOne(String count) {
-    return '$count passenger';
+    return 'ຜູ້ໂດຍສານ $count ຄົນ';
   }
 
   @override
   String kMygigExtrasPassengerMany(String count) {
-    return '$count passengers';
+    return 'ຜູ້ໂດຍສານ $count ຄົນ';
   }
 
   @override
-  String get kMygigExtrasNoLuggage => 'no luggage';
+  String get kMygigExtrasNoLuggage => 'ບໍ່ມີກະເປົາ';
 
   @override
   String kMygigExtrasBagOne(String count) {
-    return '$count bag';
+    return '$count ໜ່ວຍ';
   }
 
   @override
   String kMygigExtrasBagMany(String count) {
-    return '$count bags';
+    return '$count ໜ່ວຍ';
   }
 
   @override
-  String get kMygigExtrasBusinessAccount => 'Business account';
+  String get kMygigExtrasBusinessAccount => 'ບັນຊີທຸລະກິດ';
 
   @override
-  String get kMygigExtrasPayByLink => 'Pay by link';
+  String get kMygigExtrasPayByLink => 'ຈ່າຍຜ່ານລິ້ງ';
 
   @override
-  String get kMygigExtrasCash => 'Cash';
+  String get kMygigExtrasCash => 'ເງິນສົດ';
 
   @override
   String kMygigExtrasMoneyLineMoves(String pay, String amount) {
-    return 'Payment: $pay; $amount already paid moves to you.';
+    return 'ການຈ່າຍເງິນ: $pay; ຍອດ $amount ທີ່ຈ່າຍແລ້ວຈະໂອນມາໃຫ້ທ່ານ.';
   }
 
   @override
   String kMygigExtrasMoneyLine(String pay) {
-    return 'Payment: $pay.';
+    return 'ການຈ່າຍເງິນ: $pay.';
   }
 
   @override
@@ -29709,426 +29670,423 @@ class AppLocalizationsLo extends AppLocalizations {
     String amount,
     String driver,
   ) {
-    return '$pay. The $amount you paid moves to $driver. Nothing else changes.';
+    return '$pay. ຍອດ $amount ທີ່ທ່ານຈ່າຍແລ້ວຈະໂອນໄປໃຫ້ $driver. ບໍ່ມີຫຍັງປ່ຽນແປງອີກ.';
   }
 
   @override
   String kMygigExtrasPassengerMoney(String pay) {
-    return '$pay. Nothing else changes.';
+    return '$pay. ບໍ່ມີຫຍັງປ່ຽນແປງອີກ.';
   }
 
   @override
   String kMygigExtrasStatusDriver(String driver, String amount) {
-    return 'Sent to $driver. They see the trip and the same price, $amount, and must tick that they accept it at the agreed price.';
+    return 'ສົ່ງໃຫ້ $driver ແລ້ວ. ເຂົາເຫັນການເດີນທາງ ແລະ ລາຄາເດີມ $amount, ແລະ ຕ້ອງໝາຍຍອມຮັບໃນລາຄາທີ່ຕົກລົງກັນໄວ້.';
   }
 
   @override
   String kMygigExtrasStatusPassenger(String driver, String where) {
-    return '$driver accepted. Waiting for the passenger: $where. They confirm $driver, keep you, or cancel free.';
+    return '$driver ຍອມຮັບແລ້ວ. ກຳລັງລໍຖ້າຜູ້ໂດຍສານ: $where. ຜູ້ໂດຍສານຈະຢືນຢັນ $driver, ໃຫ້ທ່ານຮັບຕໍ່, ຫຼື ຍົກເລີກຟຣີ.';
   }
 
   @override
   String kMygigExtrasStatusDone(String driver) {
-    return 'Handed over to $driver.';
+    return 'ສົ່ງຕໍ່ໃຫ້ $driver ແລ້ວ.';
   }
 
   @override
   String kMygigExtrasStatusDoneKept(String driver, String amount) {
-    return 'Handed over to $driver. You keep $amount for coming to the pickup.';
+    return 'ສົ່ງຕໍ່ໃຫ້ $driver ແລ້ວ. ທ່ານໄດ້ຮັບ $amount ສຳລັບການມາຈຸດຮັບ.';
   }
 
   @override
   String kMygigExtrasStatusDeclined(String driver) {
-    return '$driver can’t take it. The ride is still yours.';
+    return '$driver ຮັບວຽກນີ້ບໍ່ໄດ້. ການເດີນທາງຍັງເປັນຂອງທ່ານ.';
   }
 
   @override
   String get kMygigExtrasStatusKept =>
-      'The passenger keeps you. Nothing has changed.';
+      'ຜູ້ໂດຍສານເລືອກທ່ານຕໍ່. ບໍ່ມີຫຍັງປ່ຽນແປງ.';
 
   @override
   String get kMygigExtrasStatusCancelled =>
-      'Cancelled with no charge to the passenger.';
+      'ຍົກເລີກແລ້ວ ໂດຍບໍ່ເສຍຄ່າສຳລັບຜູ້ໂດຍສານ.';
 
   @override
   String get kMygigExtrasStatusExpired =>
-      'No answer in time. The ride is still yours.';
+      'ບໍ່ມີການຕອບທັນເວລາ. ການເດີນທາງຍັງເປັນຂອງທ່ານ.';
 
   @override
   String get kMygigExtrasStatusStopped =>
-      'You stopped reassigning. The ride is still yours.';
+      'ທ່ານຢຸດການມອບໝາຍແລ້ວ. ການເດີນທາງຍັງເປັນຂອງທ່ານ.';
 
   @override
-  String get kMygigExtrasReachApp => 'in their get.ride app';
+  String get kMygigExtrasReachApp => 'ໃນແອັບ get.ride ຂອງເຂົາ';
 
   @override
-  String get kMygigExtrasReachSms => 'on the link sent by SMS';
+  String get kMygigExtrasReachSms => 'ຜ່ານລິ້ງທີ່ສົ່ງທາງ SMS';
 
   @override
-  String get kMygigExtrasReachWhatsapp => 'on the WhatsApp link you send';
+  String get kMygigExtrasReachWhatsapp => 'ຜ່ານລິ້ງ WhatsApp ທີ່ທ່ານສົ່ງ';
 
   @override
-  String get kMygigExtrasReachHere => 'on your phone (show it to them)';
+  String get kMygigExtrasReachHere => 'ໃນໂທລະສັບຂອງທ່ານ (ໃຫ້ເຂົາເບິ່ງ)';
 
   @override
-  String get kMygigExtrasAreaNearYou => 'Area near you';
+  String get kMygigExtrasAreaNearYou => 'ພື້ນທີ່ໃກ້ທ່ານ';
 
   @override
   String kMygigExtrasHourAm(String hour) {
-    return '$hour am';
+    return '$hour ໂມງເຊົ້າ';
   }
 
   @override
   String kMygigExtrasHourPm(String hour) {
-    return '$hour pm';
+    return '$hour ໂມງແລງ';
   }
 
   @override
   String get kMygigExtrasNotEnoughRides =>
-      'Not enough myGiG rides here on this day yet.';
+      'ມື້ນີ້ຍັງມີການເດີນທາງ myGiG ຢູ່ນີ້ບໍ່ພໍ.';
 
   @override
   String kMygigExtrasBusiestAt(String hours) {
-    return 'Busiest at $hours.';
+    return 'ຫຍຸ້ງທີ່ສຸດຕອນ $hours.';
   }
 
   @override
   String kMygigExtrasListAnd(String items, String last) {
-    return '$items and $last';
+    return '$items ແລະ $last';
   }
 
   @override
-  String get kMygigExtrasYourDriver => 'your driver';
+  String get kMygigExtrasYourDriver => 'ຄົນຂັບຂອງທ່ານ';
 
   @override
-  String get kMygigExtrasAppTitle => 'Get the get.ride app';
+  String get kMygigExtrasAppTitle => 'ດາວໂຫຼດແອັບ get.ride';
 
   @override
   String kMygigExtrasAppBody(String driver) {
-    return 'Book $driver or any driver, follow your rides and keep your receipts.';
+    return 'ຈອງ $driver ຫຼື ຄົນຂັບຄົນໃດກໍໄດ້, ຕິດຕາມການເດີນທາງ ແລະ ເກັບໃບບິນຂອງທ່ານ.';
   }
 
   @override
   String kMygigExtrasAppBodyCode(String driver, String code) {
-    return 'Sign up with $driver’s code $code. Book $driver or any driver, follow your rides and keep your receipts.';
+    return 'ສະໝັກດ້ວຍລະຫັດ $code ຂອງ $driver. ຈອງ $driver ຫຼື ຄົນຂັບຄົນໃດກໍໄດ້, ຕິດຕາມການເດີນທາງ ແລະ ເກັບໃບບິນຂອງທ່ານ.';
   }
 
   @override
   String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
-    return 'Sign up with $driver’s code $code and get $coins GET.coin. Book $driver or any driver, follow your rides and keep your receipts.';
+    return 'ສະໝັກດ້ວຍລະຫັດ $code ຂອງ $driver ແລະ ຮັບ $coins GET.coin. ຈອງ $driver ຫຼື ຄົນຂັບຄົນໃດກໍໄດ້, ຕິດຕາມການເດີນທາງ ແລະ ເກັບໃບບິນຂອງທ່ານ.';
   }
 
   @override
-  String get kMygigExtrasEnterTip => 'Enter a tip.';
+  String get kMygigExtrasEnterTip => 'ປ້ອນທິບ.';
 
   @override
   String kMygigExtrasTipMax(String amount) {
-    return 'The most tip is $amount.';
+    return 'ທິບສູງສຸດແມ່ນ $amount.';
   }
 
   @override
-  String get kMygigExtrasIdPassport => 'Passport';
+  String get kMygigExtrasIdPassport => 'ໜັງສືຜ່ານແດນ';
 
   @override
-  String get kMygigExtrasIdBrn => 'Business registration';
+  String get kMygigExtrasIdBrn => 'ທະບຽນທຸລະກິດ';
 
   @override
-  String get kMygigExtrasIdArmy => 'Army or police ID';
+  String get kMygigExtrasIdArmy => 'ບັດທະຫານ ຫຼື ຕຳຫຼວດ';
 
   @override
-  String get kMygigExtrasEinvoiceName => 'Enter the name on the invoice.';
+  String get kMygigExtrasEinvoiceName => 'ປ້ອນຊື່ໃນໃບແຈ້ງໜີ້.';
 
   @override
-  String get kMygigExtrasEinvoiceEmail =>
-      'Enter an email address for the e-Invoice.';
+  String get kMygigExtrasEinvoiceEmail => 'ປ້ອນອີເມວສຳລັບ e-Invoice.';
 
   @override
   String get kMygigExtrasEinvoiceTinOrId =>
-      'Enter your TIN, or your ID or passport number.';
+      'ປ້ອນ TIN, ຫຼື ເລກບັດປະຈຳຕົວ ຫຼື ໜັງສືຜ່ານແດນຂອງທ່ານ.';
 
   @override
   String get kMygigExtrasEinvoiceTinShape =>
-      'A TIN is 6 to 20 letters and numbers.';
+      'TIN ມີຕົວອັກສອນ ແລະ ຕົວເລກ 6 ຫາ 20 ຕົວ.';
 
   @override
-  String get kMygigExtrasEinvoiceWholeId => 'Enter the whole ID number.';
+  String get kMygigExtrasEinvoiceWholeId => 'ປ້ອນເລກບັດປະຈຳຕົວໃຫ້ຄົບ.';
 
   @override
   String get kMygigExtrasEinvoiceSaved =>
-      'Saved. get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.';
+      'ບັນທຶກແລ້ວ. get.ride ຈະສົ່ງໄປຫາ LHDN MyInvois ແລະ ສົ່ງ e-Invoice ທາງອີເມວໃຫ້ທ່ານເມື່ອກວດສອບແລ້ວ.';
 
   @override
   String kMygigExtrasUsuallyGoesTo(String place) {
-    return 'Usually goes to $place';
+    return 'ມັກໄປທີ່ $place';
   }
 
   @override
   String kMygigExtrasRidesWithYouOne(String count) {
-    return '$count myGiG ride with you';
+    return 'ເດີນທາງ myGiG ກັບທ່ານ $count ເທື່ອ';
   }
 
   @override
   String kMygigExtrasRidesWithYouMany(String count) {
-    return '$count myGiG rides with you';
+    return 'ເດີນທາງ myGiG ກັບທ່ານ $count ເທື່ອ';
   }
 
   @override
   String kFreightUpToKg(String kg) {
-    return 'up to $kg kg';
+    return 'ບໍ່ເກີນ $kg ກກ.';
   }
 
   @override
   String kFreightSizeCm(String length, String width, String height) {
-    return '$length x $width x $height cm';
+    return '$length x $width x $height ຊມ.';
   }
 
   @override
   String kFreightSizeM(String length, String width, String height) {
-    return 'len/wid/hgt $length/$width/$height m';
+    return 'ຍາວ/ກວ້າງ/ສູງ $length/$width/$height ມ.';
   }
 
   @override
   String get kFreightHelperOne =>
-      'The driver loads and carries, up to 30 kg per item';
+      'ຄົນຂັບຂຶ້ນເຄື່ອງ ແລະ ຍົກເອງ, ບໍ່ເກີນ 30 ກກ. ຕໍ່ຊິ້ນ';
 
   @override
-  String get kFreightHelperTwo => 'The driver plus one helper, heavier items';
+  String get kFreightHelperTwo =>
+      'ຄົນຂັບພ້ອມຜູ້ຊ່ວຍໜຶ່ງຄົນ, ສຳລັບເຄື່ອງໜັກກວ່າ';
 
   @override
   String get kFreightClosedBody =>
-      'Only covered vans and lorries, for rain and dust';
+      'ສະເພາະລົດຕູ້ ແລະ ລົດບັນທຸກແບບມີຫຼັງຄາ, ກັນຝົນ ແລະ ຝຸ່ນ';
 
   @override
-  String get kFreightRideAlong => 'One seat for you to travel with the cargo';
+  String get kFreightRideAlong => 'ບ່ອນນັ່ງໜຶ່ງບ່ອນໃຫ້ທ່ານເດີນທາງໄປກັບສິນຄ້າ';
 
   @override
-  String get kFreightFree => 'Free';
+  String get kFreightFree => 'ຟຣີ';
 
   @override
-  String get kFreightPickupSoon => '10-20 min';
+  String get kFreightPickupSoon => '10-20 ນາທີ';
 
   @override
-  String get kFreightPickupWithinHour => 'Up to 1 hour';
+  String get kFreightPickupWithinHour => 'ພາຍໃນ 1 ຊົ່ວໂມງ';
 
   @override
-  String get kFreightPickupSchedule => 'Schedule';
+  String get kFreightPickupSchedule => 'ຕັ້ງເວລາ';
 
   @override
   String kFreightSuggested(String low, String high) {
-    return 'Suggested $low to $high for this trip and vehicle.';
+    return 'ແນະນຳ $low ຫາ $high ສຳລັບການເດີນທາງ ແລະ ພາຫະນະນີ້.';
   }
 
   @override
-  String get kFreightEnterFare => 'Enter your fare';
+  String get kFreightEnterFare => 'ປ້ອນຄ່າໂດຍສານຂອງທ່ານ';
 
   @override
-  String get kFreightAddPickup => 'Add the pickup location.';
+  String get kFreightAddPickup => 'ເພີ່ມຈຸດຮັບ.';
 
   @override
-  String get kFreightAddDestination => 'Add the destination.';
+  String get kFreightAddDestination => 'ເພີ່ມຈຸດໝາຍ.';
 
   @override
-  String get kFreightDescribeCargo => 'Describe your cargo.';
+  String get kFreightDescribeCargo => 'ອະທິບາຍສິນຄ້າຂອງທ່ານ.';
 
   @override
-  String get kFreightChooseSize => 'Choose a vehicle size.';
+  String get kFreightChooseSize => 'ເລືອກຂະໜາດພາຫະນະ.';
 
   @override
-  String get kFreightEnterValue => 'Enter the value of your items.';
+  String get kFreightEnterValue => 'ປ້ອນມູນຄ່າສິນຄ້າຂອງທ່ານ.';
 
   @override
-  String get kFreightValueOverLimit =>
-      'The value of your items is over the limit here.';
+  String get kFreightValueOverLimit => 'ມູນຄ່າສິນຄ້າຂອງທ່ານເກີນວົງເງິນຢູ່ນີ້.';
 
   @override
   String get kFreightConfirmProhibited =>
-      'Confirm that your cargo has none of the prohibited items.';
+      'ຢືນຢັນວ່າສິນຄ້າຂອງທ່ານບໍ່ມີເຄື່ອງຕ້ອງຫ້າມ.';
 
   @override
-  String get kFreightOfferFare => 'Offer your fare.';
+  String get kFreightOfferFare => 'ສະເໜີຄ່າໂດຍສານຂອງທ່ານ.';
 
   @override
-  String get kFreightWaitPhoto => 'Wait for the photo to finish uploading.';
+  String get kFreightWaitPhoto => 'ລໍຖ້າໃຫ້ອັບໂຫຼດຮູບສຳເລັດ.';
 
   @override
-  String get kFreightStatusOpen => 'Looking for drivers';
+  String get kFreightStatusOpen => 'ກຳລັງຊອກຫາຄົນຂັບ';
 
   @override
-  String get kFreightStatusAccepted => 'Driver on the way';
+  String get kFreightStatusAccepted => 'ຄົນຂັບກຳລັງມາ';
 
   @override
-  String get kFreightStatusArrived => 'Driver has arrived';
+  String get kFreightStatusArrived => 'ຄົນຂັບມາຮອດແລ້ວ';
 
   @override
-  String get kFreightStatusOnTrip => 'On the way to the destination';
+  String get kFreightStatusOnTrip => 'ກຳລັງໄປຫາຈຸດໝາຍ';
 
   @override
-  String get kFreightStatusCompleted => 'Delivered';
+  String get kFreightStatusCompleted => 'ສົ່ງແລ້ວ';
 
   @override
-  String get kFreightStatusCancelled => 'Cancelled';
+  String get kFreightStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kFreightStatusExpired => 'No driver found';
+  String get kFreightStatusExpired => 'ບໍ່ພົບຄົນຂັບ';
 
   @override
   String kFreightMinFree(String minutes) {
-    return '$minutes min free';
+    return 'ຟຣີ $minutes ນາທີ';
   }
 
   @override
   String kFreightMinFreeThen(String minutes, String amount) {
-    return '$minutes min free, then $amount a minute';
+    return 'ຟຣີ $minutes ນາທີ, ຈາກນັ້ນນາທີລະ $amount';
   }
 
   @override
   String kFreightValueAtMost(String amount) {
-    return 'The value of your items can be at most $amount here.';
+    return 'ມູນຄ່າສິນຄ້າຂອງທ່ານຢູ່ນີ້ຕ້ອງບໍ່ເກີນ $amount.';
   }
 
   @override
-  String get kPartnerReviewGroupDetails => 'Your details';
+  String get kPartnerReviewGroupDetails => 'ຂໍ້ມູນຂອງທ່ານ';
 
   @override
-  String get kPartnerReviewGroupNationalId => 'National ID';
+  String get kPartnerReviewGroupNationalId => 'ບັດປະຈຳຕົວປະຊາຊົນ';
 
   @override
-  String get kPartnerReviewGroupCompany => 'Your company';
+  String get kPartnerReviewGroupCompany => 'ບໍລິສັດຂອງທ່ານ';
 
   @override
-  String get kPartnerReviewGroupDriverPermit => 'Driver permit';
+  String get kPartnerReviewGroupDriverPermit => 'ໃບອະນຸຍາດຄົນຂັບ';
 
   @override
-  String get kPartnerReviewGroupServices => 'Partner Service type';
+  String get kPartnerReviewGroupServices => 'ປະເພດ Partner Service';
 
   @override
-  String get kPartnerReviewGroupVehicle => 'Vehicle';
+  String get kPartnerReviewGroupVehicle => 'ພາຫະນະ';
 
   @override
-  String get kPartnerReviewGroupVehicleDocs => 'Vehicle documents';
+  String get kPartnerReviewGroupVehicleDocs => 'ເອກະສານພາຫະນະ';
 
   @override
-  String get kPartnerReviewGroupServiceDocs => 'Service documents';
+  String get kPartnerReviewGroupServiceDocs => 'ເອກະສານບໍລິການ';
 
   @override
-  String get kPartnerReviewGroupVehiclePermits => 'Vehicle permits';
+  String get kPartnerReviewGroupVehiclePermits => 'ໃບອະນຸຍາດພາຫະນະ';
 
   @override
   String kPartnerReviewFilesAdded(String added, String total) {
-    return '$added of $total added';
+    return 'ເພີ່ມແລ້ວ $added ຈາກ $total';
   }
 
   @override
   String kPartnerReviewValidUntil(String date) {
-    return 'valid until $date';
+    return 'ໃຊ້ໄດ້ຮອດ $date';
   }
 
   @override
-  String get kPartnerReviewNotUploaded => 'Not uploaded';
+  String get kPartnerReviewNotUploaded => 'ຍັງບໍ່ໄດ້ອັບໂຫຼດ';
 
   @override
-  String get kPartnerReviewUploaded => 'Uploaded';
+  String get kPartnerReviewUploaded => 'ອັບໂຫຼດແລ້ວ';
 
   @override
-  String get kPartnerReviewFixed =>
-      'Fixed · will be sent with your application';
+  String get kPartnerReviewFixed => 'ແກ້ໄຂແລ້ວ · ຈະສົ່ງພ້ອມໃບສະໝັກຂອງທ່ານ';
 
   @override
-  String get kPartnerReviewApproved => 'Approved';
+  String get kPartnerReviewApproved => 'ອະນຸມັດແລ້ວ';
 
   @override
   String kPartnerReviewRejected(String note) {
-    return 'Rejected: $note';
+    return 'ຖືກປະຕິເສດ: $note';
   }
 
   @override
   String kPartnerReviewChangedByAdmin(String note) {
-    return 'Changed by admin: $note';
+    return 'ຜູ້ດູແລລະບົບແກ້ໄຂ: $note';
   }
 
   @override
-  String get kPartnerReviewRetakePhoto => 'Retake photo';
+  String get kPartnerReviewRetakePhoto => 'ຖ່າຍຮູບໃໝ່';
 
   @override
-  String get kPartnerReviewEdit => 'Edit';
+  String get kPartnerReviewEdit => 'ແກ້ໄຂ';
 
   @override
-  String get kPartnerReviewUploadAgain => 'Upload again';
+  String get kPartnerReviewUploadAgain => 'ອັບໂຫຼດອີກຄັ້ງ';
 
   @override
-  String get kPartnerReviewChangeServices => 'Change services';
+  String get kPartnerReviewChangeServices => 'ປ່ຽນບໍລິການ';
 
   @override
-  String get kPartnerReviewView => 'View';
+  String get kPartnerReviewView => 'ເບິ່ງ';
 
   @override
   String kPartnerReviewFixAgain(String action) {
-    return '$action again';
+    return '$actionອີກຄັ້ງ';
   }
 
   @override
-  String get kFamilyRuleNever => 'Never';
+  String get kFamilyRuleNever => 'ບໍ່ເຄີຍ';
 
   @override
-  String get kFamilyRuleRide => 'While on a ride';
+  String get kFamilyRuleRide => 'ຂະນະຢູ່ລະຫວ່າງການເດີນທາງ';
 
   @override
-  String get kFamilyRuleAlways => 'Always, if the member allows';
+  String get kFamilyRuleAlways => 'ຕະຫຼອດເວລາ, ຖ້າສະມາຊິກອະນຸຍາດ';
 
   @override
-  String get kFamilyMemberLineNever =>
-      'Nobody in the family sees where you are.';
+  String get kFamilyMemberLineNever => 'ບໍ່ມີໃຜໃນຄອບຄົວເຫັນບ່ອນທີ່ທ່ານຢູ່.';
 
   @override
   String get kFamilyMemberLineRide =>
-      'Your host sees your location while you are on a ride. A \"Shared with family\" chip shows whenever this is on.';
+      'ເຈົ້າຂອງຄອບຄົວເຫັນສະຖານທີ່ຂອງທ່ານຂະນະທີ່ທ່ານຢູ່ລະຫວ່າງການເດີນທາງ. ປ້າຍ \"ແບ່ງປັນກັບຄອບຄົວ\" ຈະສະແດງທຸກຄັ້ງທີ່ເປີດຢູ່.';
 
   @override
   String get kFamilyMemberLineAlways =>
-      'Your host may see your location at any time, but only after you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.';
+      'ເຈົ້າຂອງຄອບຄົວອາດເຫັນສະຖານທີ່ຂອງທ່ານໄດ້ທຸກເວລາ, ແຕ່ສະເພາະຫຼັງຈາກທ່ານເປີດ ແບ່ງປັນກັບຄອບຄົວ ເທົ່ານັ້ນ. ປ້າຍ \"ແບ່ງປັນກັບຄອບຄົວ\" ຈະສະແດງທຸກຄັ້ງທີ່ເປີດຢູ່.';
 
   @override
   String kFamilyListAnd(String items, String last) {
-    return '$items and $last';
+    return '$items ແລະ $last';
   }
 
   @override
-  String get kFamilyMember => 'Member';
+  String get kFamilyMember => 'ສະມາຊິກ';
 
   @override
-  String get kFamilySomeone => 'Someone';
+  String get kFamilySomeone => 'ບາງຄົນ';
 
   @override
-  String get kFamilyNoServicesYet => 'no services yet';
+  String get kFamilyNoServicesYet => 'ຍັງບໍ່ມີບໍລິການ';
 
   @override
   String kFamilyPayWith(String host, String services) {
-    return 'You can pay with $host\'s GET.wallet, for $services.';
+    return 'ທ່ານສາມາດຈ່າຍດ້ວຍ GET.wallet ຂອງ $host, ສຳລັບ $services.';
   }
 
   @override
   String kFamilyPayWithS(String host, String services) {
-    return 'You can pay with $host\' GET.wallet, for $services.';
+    return 'ທ່ານສາມາດຈ່າຍດ້ວຍ GET.wallet ຂອງ $host, ສຳລັບ $services.';
   }
 
   @override
   String kFamilyPayWithMonth(String host, String month, String services) {
-    return 'You can pay with $host\'s GET.wallet, up to $month a month, for $services.';
+    return 'ທ່ານສາມາດຈ່າຍດ້ວຍ GET.wallet ຂອງ $host, ສູງສຸດ $month ຕໍ່ເດືອນ, ສຳລັບ $services.';
   }
 
   @override
   String kFamilyPayWithMonthS(String host, String month, String services) {
-    return 'You can pay with $host\' GET.wallet, up to $month a month, for $services.';
+    return 'ທ່ານສາມາດຈ່າຍດ້ວຍ GET.wallet ຂອງ $host, ສູງສຸດ $month ຕໍ່ເດືອນ, ສຳລັບ $services.';
   }
 
   @override
   String kFamilyPayWithTrip(String host, String trip, String services) {
-    return 'You can pay with $host\'s GET.wallet and $trip a trip, for $services.';
+    return 'ທ່ານສາມາດຈ່າຍດ້ວຍ GET.wallet ຂອງ $host ແລະ $trip ຕໍ່ຖ້ຽວ, ສຳລັບ $services.';
   }
 
   @override
   String kFamilyPayWithTripS(String host, String trip, String services) {
-    return 'You can pay with $host\' GET.wallet and $trip a trip, for $services.';
+    return 'ທ່ານສາມາດຈ່າຍດ້ວຍ GET.wallet ຂອງ $host ແລະ $trip ຕໍ່ຖ້ຽວ, ສຳລັບ $services.';
   }
 
   @override
@@ -30138,7 +30096,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'You can pay with $host\'s GET.wallet, up to $month a month and $trip a trip, for $services.';
+    return 'ທ່ານສາມາດຈ່າຍດ້ວຍ GET.wallet ຂອງ $host, ສູງສຸດ $month ຕໍ່ເດືອນ ແລະ $trip ຕໍ່ຖ້ຽວ, ສຳລັບ $services.';
   }
 
   @override
@@ -30148,71 +30106,70 @@ class AppLocalizationsLo extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'You can pay with $host\' GET.wallet, up to $month a month and $trip a trip, for $services.';
+    return 'ທ່ານສາມາດຈ່າຍດ້ວຍ GET.wallet ຂອງ $host, ສູງສຸດ $month ຕໍ່ເດືອນ ແລະ $trip ຕໍ່ຖ້ຽວ, ສຳລັບ $services.';
   }
 
   @override
   String kFamilyTermsNever(String host) {
-    return '$host doesn\'t see your location. $host sees the trips the family pays for.';
+    return '$host ບໍ່ເຫັນສະຖານທີ່ຂອງທ່ານ. $host ເຫັນການເດີນທາງທີ່ຄອບຄົວຈ່າຍໃຫ້.';
   }
 
   @override
   String kFamilyTermsRide(String host) {
-    return '$host sees your location while you are on a ride the family covers, and those trips. A \"Shared with family\" chip shows whenever this is on.';
+    return '$host ເຫັນສະຖານທີ່ຂອງທ່ານຂະນະທີ່ທ່ານຢູ່ລະຫວ່າງການເດີນທາງທີ່ຄອບຄົວຈ່າຍໃຫ້, ແລະ ເຫັນການເດີນທາງເຫຼົ່ານັ້ນ. ປ້າຍ \"ແບ່ງປັນກັບຄອບຄົວ\" ຈະສະແດງທຸກຄັ້ງທີ່ເປີດຢູ່.';
   }
 
   @override
   String kFamilyTermsAlways(String host) {
-    return '$host sees your location while you are on a ride, and at other times only if you turn on Share with family. A \"Shared with family\" chip shows whenever this is on.';
+    return '$host ເຫັນສະຖານທີ່ຂອງທ່ານຂະນະທີ່ທ່ານຢູ່ລະຫວ່າງການເດີນທາງ, ແລະ ໃນເວລາອື່ນສະເພາະເມື່ອທ່ານເປີດ ແບ່ງປັນກັບຄອບຄົວ. ປ້າຍ \"ແບ່ງປັນກັບຄອບຄົວ\" ຈະສະແດງທຸກຄັ້ງທີ່ເປີດຢູ່.';
   }
 
   @override
   String kFamilyTermsPlus(String host) {
-    return '$host\'s GET.Plus covers you too while $host is a member: member prices, priority matching and the family\'s free cancels each month.';
+    return 'GET.Plus ຂອງ $host ຄຸ້ມຄອງທ່ານນຳ ຂະນະທີ່ $host ເປັນສະມາຊິກ: ລາຄາສະມາຊິກ, ການຈັບຄູ່ກ່ອນ ແລະ ການຍົກເລີກຟຣີຂອງຄອບຄົວໃນແຕ່ລະເດືອນ.';
   }
 
   @override
   String kFamilyTermsPlusS(String host) {
-    return '$host\' GET.Plus covers you too while $host is a member: member prices, priority matching and the family\'s free cancels each month.';
+    return 'GET.Plus ຂອງ $host ຄຸ້ມຄອງທ່ານນຳ ຂະນະທີ່ $host ເປັນສະມາຊິກ: ລາຄາສະມາຊິກ, ການຈັບຄູ່ກ່ອນ ແລະ ການຍົກເລີກຟຣີຂອງຄອບຄົວໃນແຕ່ລະເດືອນ.';
   }
 
   @override
   String get kFamilyTermsVisibility =>
-      'You can always see who can see you. Nobody can watch you without you knowing.';
+      'ທ່ານເຫັນໄດ້ສະເໝີວ່າໃຜເຫັນທ່ານໄດ້. ບໍ່ມີໃຜເບິ່ງທ່ານໄດ້ໂດຍທີ່ທ່ານບໍ່ຮູ້.';
 
   @override
-  String get kFamilyTermsLeave =>
-      'You can leave at any time; sharing stops at once.';
+  String get kFamilyTermsLeave => 'ທ່ານອອກໄດ້ທຸກເວລາ; ການແບ່ງປັນຈະຢຸດທັນທີ.';
 
   @override
   String kFamilyPayLabel(String host) {
-    return 'Family · $host\'s GET.wallet';
+    return 'Family · GET.wallet ຂອງ $host';
   }
 
   @override
   String kFamilyPayLabelS(String host) {
-    return 'Family · $host\' GET.wallet';
+    return 'Family · GET.wallet ຂອງ $host';
   }
 
   @override
-  String get kFamilyHost => 'Family host';
+  String get kFamilyHost => 'ເຈົ້າຂອງຄອບຄົວ';
 
   @override
   String kFamilyLeftThisMonth(String amount) {
-    return '$amount left this month for you';
+    return 'ເຫຼືອ $amount ສຳລັບທ່ານໃນເດືອນນີ້';
   }
 
   @override
-  String get kFamilyNotAllowedService => 'Not allowed for this service';
+  String get kFamilyNotAllowedService => 'ບໍ່ອະນຸຍາດສຳລັບບໍລິການນີ້';
 
   @override
   String kFamilyChildChip(String name) {
-    return '$name (child)';
+    return '$name (ເດັກ)';
   }
 
   @override
   String kFamilyViewerHost(String name, String what) {
-    return '$name (family host): $what.';
+    return '$name (ເຈົ້າຂອງຄອບຄົວ): $what.';
   }
 
   @override
@@ -30221,803 +30178,790 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get kFamilyLiveLocation => 'live location';
+  String get kFamilyLiveLocation => 'ສະຖານທີ່ສົດ';
 
   @override
   String get kFamilySafetyTeamSees =>
-      'GET.ride safety team: only when they open it for a report or SOS; every look is logged and you can ask to see the log.';
+      'ທີມຄວາມປອດໄພ GET.ride: ສະເພາະເມື່ອເປີດເບິ່ງເພື່ອລາຍງານ ຫຼື SOS; ທຸກການເປີດເບິ່ງຈະຖືກບັນທຶກ ແລະ ທ່ານຂໍເບິ່ງບັນທຶກໄດ້.';
 
   @override
-  String get kFamilyOnARide => 'On a ride';
+  String get kFamilyOnARide => 'ຢູ່ລະຫວ່າງການເດີນທາງ';
 
   @override
   String kFamilyOnARideRoute(String route) {
-    return 'On a ride · $route';
+    return 'ຢູ່ລະຫວ່າງການເດີນທາງ · $route';
   }
 
   @override
   String kFamilyFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from ຫາ $to';
   }
 
   @override
-  String get kFamilySharingLocation => 'Sharing location';
+  String get kFamilySharingLocation => 'ກຳລັງແບ່ງປັນສະຖານທີ່';
 
   @override
   String kFamilyNear(String area) {
-    return 'Near $area';
+    return 'ໃກ້ $area';
   }
 
   @override
-  String get kFamilyParent => 'Parent';
+  String get kFamilyParent => 'ຜູ້ປົກຄອງ';
 
   @override
-  String get kFamilyChild => 'Child';
+  String get kFamilyChild => 'ເດັກ';
 
   @override
   String kFamilyChildIntro(String name, String bookedBy) {
-    return '$name, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in.';
+    return '$name, ຈອງໂດຍ $bookedBy. ກວດສອບຮູບ ແລະ ຂໍລະຫັດ 4 ຫຼັກກ່ອນຂຶ້ນລົດ.';
   }
 
   @override
   String kFamilyChildIntroAge(String name, String age, String bookedBy) {
-    return '$name, $age, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in.';
+    return '$name, ອາຍຸ $age, ຈອງໂດຍ $bookedBy. ກວດສອບຮູບ ແລະ ຂໍລະຫັດ 4 ຫຼັກກ່ອນຂຶ້ນລົດ.';
   }
 
   @override
   String kFamilyChildIntroAdult(String name, String bookedBy) {
-    return '$name, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in (an adult rides along).';
+    return '$name, ຈອງໂດຍ $bookedBy. ກວດສອບຮູບ ແລະ ຂໍລະຫັດ 4 ຫຼັກກ່ອນຂຶ້ນລົດ (ມີຜູ້ໃຫຍ່ຮ່ວມເດີນທາງ).';
   }
 
   @override
   String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
-    return '$name, $age, booked by $bookedBy. Check the photo and ask for the 4-digit code before they get in (an adult rides along).';
+    return '$name, ອາຍຸ $age, ຈອງໂດຍ $bookedBy. ກວດສອບຮູບ ແລະ ຂໍລະຫັດ 4 ຫຼັກກ່ອນຂຶ້ນລົດ (ມີຜູ້ໃຫຍ່ຮ່ວມເດີນທາງ).';
   }
 
   @override
-  String get kFamilySignInAgain => 'Sign in again to do this.';
+  String get kFamilySignInAgain => 'ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອເຮັດລາຍການນີ້.';
 
   @override
-  String get kFamilyDidntWork => 'That didn\'t work. Please try again.';
+  String get kFamilyDidntWork => 'ບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.';
 
   @override
-  String get kFamilyErrNotMember =>
-      'You are not in a family that pays for you.';
+  String get kFamilyErrNotMember => 'ທ່ານບໍ່ໄດ້ຢູ່ໃນ Family ທີ່ຈ່າຍໃຫ້ທ່ານ.';
 
   @override
-  String get kFamilyErrOff => 'Family isn\'t available in your area.';
+  String get kFamilyErrOff => 'Family ຍັງບໍ່ມີໃຫ້ບໍລິການໃນພື້ນທີ່ຂອງທ່ານ.';
 
   @override
   String get kFamilyErrModuleOff =>
-      'Family payment isn\'t available for this service.';
+      'ການຈ່າຍດ້ວຍ Family ບໍ່ມີໃຫ້ບໍລິການສຳລັບບໍລິການນີ້.';
 
   @override
   String get kFamilyErrServiceNotAllowed =>
-      'Your family doesn\'t cover this service.';
+      'Family ຂອງທ່ານບໍ່ຄອບຄຸມບໍລິການນີ້.';
 
   @override
-  String get kFamilyErrRideLimit =>
-      'This is over the family limit for one trip.';
+  String get kFamilyErrRideLimit => 'ເກີນວົງເງິນ Family ຕໍ່ຖ້ຽວ.';
 
   @override
   String get kFamilyErrLimitReached =>
-      'The family limit for this month doesn\'t cover this.';
+      'ວົງເງິນ Family ຂອງເດືອນນີ້ບໍ່ພໍສຳລັບລາຍການນີ້.';
 
   @override
   String get kFamilyErrNotHost =>
-      'Only the family host books for family members.';
+      'ສະເພາະເຈົ້າຂອງ Family ເທົ່ານັ້ນທີ່ຈອງໃຫ້ສະມາຊິກໄດ້.';
 
   @override
   String get kFamilyErrBookForOff =>
-      'Booking for a family member isn\'t available for this service.';
+      'ບໍລິການນີ້ບໍ່ຮອງຮັບການຈອງໃຫ້ສະມາຊິກ Family.';
 
   @override
-  String get kFamilyErrChildNotAllowed =>
-      'Children can\'t be booked on this service.';
+  String get kFamilyErrChildNotAllowed => 'ບໍລິການນີ້ຈອງໃຫ້ເດັກບໍ່ໄດ້.';
 
   @override
-  String get kFamilyErrChildTooYoung => 'This child rides with an adult.';
+  String get kFamilyErrChildTooYoung => 'ເດັກຄົນນີ້ຕ້ອງເດີນທາງກັບຜູ້ໃຫຍ່.';
 
   @override
   String get kFamilyErrChildrenOff =>
-      'Rides for children aren\'t available in your area.';
+      'ພື້ນທີ່ຂອງທ່ານຍັງບໍ່ມີບໍລິການຖ້ຽວສຳລັບເດັກ.';
 
   @override
   String get kFamilyErrOnlyForMember =>
-      'Family payment is for a member\'s own trip.';
+      'ການຈ່າຍດ້ວຍ Family ໃຊ້ໄດ້ກັບຖ້ຽວຂອງສະມາຊິກເອງເທົ່ານັ້ນ.';
 
   @override
   String get kFamilyErrWomenDriversOnly =>
-      'This is a child\'s trip: only women drivers take it.';
+      'ນີ້ແມ່ນຖ້ຽວຂອງເດັກ: ຮັບໄດ້ສະເພາະຄົນຂັບຍິງ.';
 
   @override
   String get kFamilyErrPickupCodeNeeded =>
-      'Enter the child\'s pickup code to start the trip.';
+      'ປ້ອນລະຫັດຮັບຕົວຂອງເດັກເພື່ອເລີ່ມຖ້ຽວ.';
 
   @override
-  String get kFamilyErrFull => 'Your family is full. Ask for more members.';
+  String get kFamilyErrFull =>
+      'Family ຂອງທ່ານເຕັມແລ້ວ. ຂໍເພີ່ມຈຳນວນສະມາຊິກໄດ້.';
 
   @override
-  String get kFamilyErrAlreadyInvited =>
-      'This number is already in your family.';
+  String get kFamilyErrAlreadyInvited => 'ເບີນີ້ຢູ່ໃນ Family ຂອງທ່ານແລ້ວ.';
 
   @override
   String get kFamilyErrAlreadyMember =>
-      'You are already in a family. Leave it first.';
+      'ທ່ານຢູ່ໃນ Family ອື່ນແລ້ວ. ກະລຸນາອອກກ່ອນ.';
 
   @override
-  String get kFamilyErrCantInvite => 'This number can\'t be invited.';
+  String get kFamilyErrCantInvite => 'ບໍ່ສາມາດເຊີນເບີນີ້ໄດ້.';
 
   @override
-  String get kFamilyErrInviteGone => 'This invitation has ended.';
+  String get kFamilyErrInviteGone => 'ຄຳເຊີນນີ້ສິ້ນສຸດແລ້ວ.';
 
   @override
   String get kFamilyErrMonthCap =>
-      'That monthly limit is higher than your area allows.';
+      'ວົງເງິນລາຍເດືອນນັ້ນສູງກວ່າທີ່ພື້ນທີ່ຂອງທ່ານອະນຸຍາດ.';
 
   @override
-  String get kFamilyErrPerRideChoice =>
-      'Pick one of the per-trip limits offered.';
+  String get kFamilyErrPerRideChoice => 'ເລືອກວົງເງິນຕໍ່ຖ້ຽວຈາກຕົວເລືອກທີ່ມີ.';
 
   @override
   String get kFamilyErrLocationNotAllowed =>
-      'Your area doesn\'t allow that much location sharing.';
+      'ພື້ນທີ່ຂອງທ່ານບໍ່ອະນຸຍາດໃຫ້ແບ່ງປັນທີ່ຕັ້ງຫຼາຍຂະໜາດນັ້ນ.';
 
   @override
-  String get kFamilyErrBadPhone => 'Enter their phone number.';
+  String get kFamilyErrBadPhone => 'ປ້ອນເບີໂທລະສັບຂອງເຂົາເຈົ້າ.';
 
   @override
-  String get kFamilyErrNameNeeded => 'Enter a name.';
+  String get kFamilyErrNameNeeded => 'ປ້ອນຊື່.';
 
   @override
   String get kFamilyErrChildAge =>
-      'A child is under 18. Invite an adult by phone.';
+      'ເດັກແມ່ນອາຍຸຕ່ຳກວ່າ 18 ປີ. ເຊີນຜູ້ໃຫຍ່ດ້ວຍເບີໂທລະສັບ.';
 
   @override
-  String get kFamilyErrCapWanted => 'Ask for more members than you have now.';
+  String get kFamilyErrCapWanted => 'ຂໍຈຳນວນສະມາຊິກຫຼາຍກວ່າທີ່ມີຢູ່ດຽວນີ້.';
 
   @override
-  String get kFamilyErrReasonNeeded =>
-      'Give the reason, in at least 10 characters.';
+  String get kFamilyErrReasonNeeded => 'ລະບຸເຫດຜົນຢ່າງໜ້ອຍ 10 ຕົວອັກສອນ.';
 
   @override
-  String get kFamilyErrCodeUsed => 'The child was already picked up.';
+  String get kFamilyErrCodeUsed => 'ຮັບຕົວເດັກໄປແລ້ວ.';
 
   @override
-  String get kFamilyErrNotFamilyTrip =>
-      'The family doesn\'t pay for this trip.';
+  String get kFamilyErrNotFamilyTrip => 'Family ບໍ່ໄດ້ຈ່າຍຖ້ຽວນີ້.';
 
   @override
-  String get kFamilyErrGone => 'This family no longer exists.';
+  String get kFamilyErrGone => 'Family ນີ້ບໍ່ມີຢູ່ແລ້ວ.';
 
   @override
-  String get kFamilyErrRequestGone => 'This request was already decided.';
+  String get kFamilyErrRequestGone => 'ຄຳຂໍນີ້ໄດ້ຮັບການຕັດສິນແລ້ວ.';
 
   @override
-  String get kFamilyErrUnknownService => 'Pick services from the list.';
+  String get kFamilyErrUnknownService => 'ເລືອກບໍລິການຈາກລາຍການ.';
 
   @override
-  String get kFamilyErrFixed => 'Who the trip is for can\'t be changed.';
+  String get kFamilyErrFixed => 'ປ່ຽນຜູ້ເດີນທາງຂອງຖ້ຽວນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kFamilyErrBusiness =>
-      'A business trip is paid by the company, not the family.';
+  String get kFamilyErrBusiness => 'ຖ້ຽວທຸລະກິດຈ່າຍໂດຍບໍລິສັດ, ບໍ່ແມ່ນ Family.';
 
   @override
-  String get kFamilyInvited => 'Invited';
+  String get kFamilyInvited => 'ເຊີນແລ້ວ';
 
   @override
-  String get kFamilyInviteExpired => 'Invite expired';
+  String get kFamilyInviteExpired => 'ຄຳເຊີນໝົດອາຍຸ';
 
   @override
-  String get kFamilyInvitedToday => 'Invited · expires today';
+  String get kFamilyInvitedToday => 'ເຊີນແລ້ວ · ໝົດອາຍຸມື້ນີ້';
 
   @override
   String kFamilyInvitedDaysOne(String days) {
-    return 'Invited · expires in $days day';
+    return 'ເຊີນແລ້ວ · ໝົດອາຍຸໃນ $days ມື້';
   }
 
   @override
   String kFamilyInvitedDaysMany(String days) {
-    return 'Invited · expires in $days days';
+    return 'ເຊີນແລ້ວ · ໝົດອາຍຸໃນ $days ມື້';
   }
 
   @override
-  String get kFamilyOnARideNow => 'On a ride now';
+  String get kFamilyOnARideNow => 'ກຳລັງເດີນທາງຢູ່';
 
   @override
-  String get kFamilyChildProfile => 'Child profile · you book their rides';
+  String get kFamilyChildProfile => 'ໂປຣໄຟລ໌ເດັກ · ທ່ານຈອງຖ້ຽວໃຫ້';
 
   @override
-  String get kFamilyOnARideShared => 'On a ride · shared with you';
+  String get kFamilyOnARideShared => 'ກຳລັງເດີນທາງ · ແບ່ງປັນກັບທ່ານ';
 
   @override
   String kFamilySpentOfLimit(String spent, String limit) {
-    return '$spent of $limit this month';
+    return '$spent ຈາກ $limit ເດືອນນີ້';
   }
 
   @override
-  String get kFamilyReasonReport => 'A report';
+  String get kFamilyReasonReport => 'ລາຍງານ';
 
   @override
-  String get kFamilyReasonSos => 'An SOS';
+  String get kFamilyReasonSos => 'SOS';
 
   @override
-  String get kFamilyReasonLegal => 'A legal request';
+  String get kFamilyReasonLegal => 'ຄຳຂໍທາງກົດໝາຍ';
 
   @override
-  String get kFamilyReasonSupport => 'Support';
+  String get kFamilyReasonSupport => 'ຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
   String kFamilyYoureIn(String host) {
-    return 'You\'re in $host\'s family';
+    return 'ທ່ານຢູ່ໃນ Family ຂອງ $host';
   }
 
   @override
   String kFamilyYoureInS(String host) {
-    return 'You\'re in $host\' family';
+    return 'ທ່ານຢູ່ໃນ Family ຂອງ $host';
   }
 
   @override
   String kFamilyJoined(String host) {
-    return 'You joined $host\'s family. You can leave at any time.';
+    return 'ທ່ານເຂົ້າຮ່ວມ Family ຂອງ $host ແລ້ວ. ອອກໄດ້ທຸກເວລາ.';
   }
 
   @override
   String kFamilyJoinedS(String host) {
-    return 'You joined $host\' family. You can leave at any time.';
+    return 'ທ່ານເຂົ້າຮ່ວມ Family ຂອງ $host ແລ້ວ. ອອກໄດ້ທຸກເວລາ.';
   }
 
   @override
   String kFamilyOwnerGetWallet(String owner) {
-    return '$owner\'s GET wallet';
+    return 'GET wallet ຂອງ $owner';
   }
 
   @override
   String kFamilyOwnerGetWalletS(String owner) {
-    return '$owner\' GET wallet';
+    return 'GET wallet ຂອງ $owner';
   }
 
   @override
-  String get kModelsStatusOpen => 'Finding a driver';
+  String get kModelsStatusOpen => 'ກຳລັງຊອກຫາຄົນຂັບ';
 
   @override
-  String get kModelsStatusAccepted => 'Driver on the way';
+  String get kModelsStatusAccepted => 'ຄົນຂັບກຳລັງມາ';
 
   @override
-  String get kModelsStatusArrived => 'Driver has arrived';
+  String get kModelsStatusArrived => 'ຄົນຂັບມາຮອດແລ້ວ';
 
   @override
-  String get kModelsStatusOnTrip => 'On trip';
+  String get kModelsStatusOnTrip => 'ກຳລັງເດີນທາງ';
 
   @override
-  String get kModelsStatusCompleted => 'Completed';
+  String get kModelsStatusCompleted => 'ສຳເລັດ';
 
   @override
-  String get kModelsStatusCancelled => 'Cancelled';
+  String get kModelsStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kModelsStatusExpired => 'No driver found';
+  String get kModelsStatusExpired => 'ບໍ່ພົບຄົນຂັບ';
 
   @override
-  String get kModelsPassenger => 'Passenger';
+  String get kModelsPassenger => 'ຜູ້ໂດຍສານ';
 
   @override
-  String get kModelsNewDropOff => 'new drop-off';
+  String get kModelsNewDropOff => 'ຈຸດສົ່ງໃໝ່';
 
   @override
-  String get kModelsSupport => 'Support';
+  String get kModelsSupport => 'ຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
-  String get kDispatchRepositoryCantGiveRole => 'You can\'t give that role.';
+  String get kDispatchRepositoryCantGiveRole => 'ທ່ານໃຫ້ບົດບາດນັ້ນບໍ່ໄດ້.';
 
   @override
   String get kDispatchRepositoryAlreadyAdmin =>
-      'They are already the stand admin there.';
+      'ຄົນນີ້ເປັນຜູ້ດູແລບ່ອນຈອດຢູ່ທີ່ນັ້ນແລ້ວ.';
 
   @override
-  String get kDispatchRepositorySelf => 'You can\'t add yourself as staff.';
+  String get kDispatchRepositorySelf => 'ທ່ານເພີ່ມຕົວເອງເປັນພະນັກງານບໍ່ໄດ້.';
 
   @override
-  String get kDispatchRepositoryCheckNamePhone =>
-      'Check the name and phone number.';
+  String get kDispatchRepositoryCheckNamePhone => 'ກວດສອບຊື່ ແລະ ເບີໂທລະສັບ.';
 
   @override
   String kDispatchRepositoryCouldntCreateId(String code) {
-    return 'Couldn\'t create the ID ($code). Try again.';
+    return 'ສ້າງ ID ບໍ່ໄດ້ ($code). ລອງອີກຄັ້ງ.';
   }
 
   @override
   String get kDispatchRepositoryNoGateway =>
-      'No payment gateway set for dispatch: take it at the counter.';
+      'ຍັງບໍ່ໄດ້ຕັ້ງຊ່ອງທາງຈ່າຍເງິນສຳລັບການແຈກຢາຍວຽກ: ເກັບເງິນທີ່ເຄົາເຕີ.';
 
   @override
   String get kDispatchRepositoryFareUnknown =>
-      'The link is made once the fare is known.';
+      'ລິ້ງຈະສ້າງເມື່ອຮູ້ຄ່າໂດຍສານແລ້ວ.';
 
   @override
-  String get kDispatchRepositoryAlreadyPaid => 'This order is already paid.';
+  String get kDispatchRepositoryAlreadyPaid => 'ອໍເດີນີ້ຈ່າຍແລ້ວ.';
 
   @override
-  String get kDispatchRepositoryOrderClosed => 'This order is closed.';
+  String get kDispatchRepositoryOrderClosed => 'ອໍເດີນີ້ປິດແລ້ວ.';
 
   @override
   String get kDispatchRepositoryGatewayNeedsForm =>
-      'This payment gateway can\'t send a link. Pick another for dispatch payment links.';
+      'ຊ່ອງທາງຈ່າຍເງິນນີ້ສົ່ງລິ້ງບໍ່ໄດ້. ເລືອກຊ່ອງທາງອື່ນສຳລັບລິ້ງຈ່າຍເງິນຂອງການແຈກຢາຍວຽກ.';
 
   @override
   String get kDispatchRepositoryNotAuthorized =>
-      'Only this stand\'s people can send its payment link.';
+      'ສະເພາະຄົນຂອງບ່ອນຈອດນີ້ເທົ່ານັ້ນທີ່ສົ່ງລິ້ງຈ່າຍເງິນໄດ້.';
 
   @override
   String get kDispatchRepositoryLinkFailed =>
-      'The payment link couldn\'t be made. Try again.';
+      'ສ້າງລິ້ງຈ່າຍເງິນບໍ່ໄດ້. ລອງອີກຄັ້ງ.';
 
   @override
-  String get kApproverInboxRepositoryRegistrationDate => 'Registration date';
+  String get kApproverInboxRepositoryRegistrationDate => 'ວັນທີຈົດທະບຽນ';
 
   @override
-  String get kApproverInboxRepositoryStartDate => 'Start date';
+  String get kApproverInboxRepositoryStartDate => 'ວັນທີເລີ່ມ';
 
   @override
-  String get kApproverInboxRepositoryUser => 'User';
+  String get kApproverInboxRepositoryUser => 'ຜູ້ໃຊ້';
 
   @override
-  String get kApproverInboxRepositoryDocument => 'Document';
+  String get kApproverInboxRepositoryDocument => 'ເອກະສານ';
 
   @override
-  String get kApproverInboxRepositoryFront => 'Front';
+  String get kApproverInboxRepositoryFront => 'ດ້ານໜ້າ';
 
   @override
-  String get kApproverInboxRepositoryBack => 'Back';
+  String get kApproverInboxRepositoryBack => 'ດ້ານຫຼັງ';
 
   @override
-  String get kApproverInboxRepositoryLeft => 'Left';
+  String get kApproverInboxRepositoryLeft => 'ດ້ານຊ້າຍ';
 
   @override
-  String get kApproverInboxRepositoryRight => 'Right';
+  String get kApproverInboxRepositoryRight => 'ດ້ານຂວາ';
 
   @override
   String get kConnectionCheckTooSlow =>
-      'GET.ride took too long to answer. Try again in a moment.';
+      'GET.ride ຕອບກັບຊ້າເກີນໄປ. ລອງອີກຄັ້ງໃນອີກບໍ່ດົນ.';
 
   @override
   String get kConnectionCheckServerError =>
-      'GET.ride answered with an error. Try again in a moment.';
+      'GET.ride ຕອບກັບພ້ອມຂໍ້ຜິດພາດ. ລອງອີກຄັ້ງໃນອີກບໍ່ດົນ.';
 
   @override
   String get kConnectionCheckUnreachable =>
-      'Couldn\'t reach GET.ride. Check your connection and try again.';
+      'ເຊື່ອມຕໍ່ GET.ride ບໍ່ໄດ້. ກວດສອບການເຊື່ອມຕໍ່ແລ້ວລອງອີກຄັ້ງ.';
 
   @override
-  String get kDocCapturedAtUpload => 'At upload';
+  String get kDocCapturedAtUpload => 'ຕອນອັບໂຫຼດ';
 
   @override
-  String get kDocCapturedTypedByPartner => 'Typed by the partner';
+  String get kDocCapturedTypedByPartner => 'ພາດເນີພິມເອງ';
 
   @override
-  String get kDocCapturedServerReading => 'Server reading';
+  String get kDocCapturedServerReading => 'ຄ່າທີ່ເຊີບເວີອ່ານ';
 
   @override
-  String get kDocCapturedYourScan => 'Your scan';
+  String get kDocCapturedYourScan => 'ການສະແກນຂອງທ່ານ';
 
   @override
   String kDocCapturedSummary(String captured, String required) {
-    return '$captured of $required required fields captured';
+    return 'ບັນທຶກແລ້ວ $captured ຈາກ $required ຊ່ອງທີ່ຈຳເປັນ';
   }
 
   @override
   String kDocCapturedMismatches(String count) {
-    return '$count doesn\'t match';
+    return 'ບໍ່ກົງກັນ $count ລາຍການ';
   }
 
   @override
   String kDocCapturedToCheck(String count) {
-    return '$count to check';
+    return 'ຕ້ອງກວດ $count ລາຍການ';
   }
 
   @override
-  String get kDocCapturedNotReadYet => 'Not read on the server yet.';
+  String get kDocCapturedNotReadYet => 'ເຊີບເວີຍັງບໍ່ໄດ້ອ່ານ.';
 
   @override
   String kDocCapturedLastReadBy(String engine) {
-    return 'Last read on the server by $engine';
+    return 'ອ່ານລ່າສຸດເທິງເຊີບເວີໂດຍ $engine';
   }
 
   @override
-  String get kDocCapturedTheServer => 'the server';
+  String get kDocCapturedTheServer => 'ເຊີບເວີ';
 
   @override
-  String get kProfileIdentityInvalidEmail => 'Enter a valid email address';
+  String get kProfileIdentityInvalidEmail => 'ປ້ອນອີເມວທີ່ຖືກຕ້ອງ';
 
   @override
   String get kProfileIdentityIdLetters =>
-      'Use letters and numbers as printed on your ID';
+      'ໃຊ້ຕົວອັກສອນ ແລະ ຕົວເລກຕາມທີ່ພິມຢູ່ເທິງບັດຂອງທ່ານ';
 
   @override
   String get kProfileIdentityIdTooShort =>
-      'Too short for a passport or ID number';
+      'ສັ້ນເກີນໄປສຳລັບເລກໜັງສືຜ່ານແດນ ຫຼື ບັດປະຈຳຕົວ';
 
   @override
   String get kProfileIdentityIdTooLong =>
-      'Too long for a passport or ID number';
+      'ຍາວເກີນໄປສຳລັບເລກໜັງສືຜ່ານແດນ ຫຼື ບັດປະຈຳຕົວ';
 
   @override
-  String get kOptionChargeNoCharge => 'No charge';
+  String get kOptionChargeNoCharge => 'ບໍ່ມີຄ່າໃຊ້ຈ່າຍ';
 
   @override
   String kOptionChargePercentOfFare(String percent) {
-    return '$percent% of the fare';
+    return '$percent% ຂອງຄ່າໂດຍສານ';
   }
 
   @override
-  String get kTripHistoryAll => 'All';
+  String get kTripHistoryAll => 'ທັງໝົດ';
 
   @override
-  String get kTripHistoryOngoing => 'Ongoing';
+  String get kTripHistoryOngoing => 'ກຳລັງດຳເນີນ';
 
   @override
-  String get kTripHistoryCompleted => 'Completed';
+  String get kTripHistoryCompleted => 'ສຳເລັດ';
 
   @override
-  String get kTripHistoryCancelled => 'Cancelled';
+  String get kTripHistoryCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kIdAutoCheckSelfieMatches => 'Your selfie matches your ID photo';
+  String get kIdAutoCheckSelfieMatches => 'ເຊວຟີຂອງທ່ານກົງກັບຮູບໃນບັດ';
 
   @override
-  String get kIdAutoCheckComparing =>
-      'Comparing your selfie with your ID photo';
+  String get kIdAutoCheckComparing => 'ກຳລັງປຽບທຽບເຊວຟີກັບຮູບໃນບັດ';
 
   @override
-  String get kIdAutoCheckWeakMatch =>
-      'Your selfie wasn\'t a strong enough match with your ID photo';
+  String get kIdAutoCheckWeakMatch => 'ເຊວຟີຂອງທ່ານກົງກັບຮູບໃນບັດບໍ່ພຽງພໍ';
 
   @override
-  String get kIdAutoCheckNoMatch =>
-      'Your selfie couldn\'t be matched with your ID photo';
+  String get kIdAutoCheckNoMatch => 'ຈັບຄູ່ເຊວຟີກັບຮູບໃນບັດບໍ່ໄດ້';
 
   @override
-  String get kIdAutoCheckIdMatches => 'ID number matches your card';
+  String get kIdAutoCheckIdMatches => 'ເລກບັດກົງກັບບັດຂອງທ່ານ';
 
   @override
-  String get kIdAutoCheckIdUnreadable => 'Your ID couldn\'t be read clearly';
+  String get kIdAutoCheckIdUnreadable => 'ອ່ານບັດຂອງທ່ານບໍ່ຊັດເຈນ';
 
   @override
-  String get kIdAutoCheckIdMismatch =>
-      'The ID number you typed doesn\'t match your card';
+  String get kIdAutoCheckIdMismatch => 'ເລກບັດທີ່ທ່ານພິມບໍ່ກົງກັບບັດ';
 
   @override
-  String get kIdAutoCheckLivePassed => 'Live selfie (blink) passed';
+  String get kIdAutoCheckLivePassed => 'ເຊວຟີສົດ (ກະພິບຕາ) ຜ່ານແລ້ວ';
 
   @override
   String get kIdAutoCheckTakeLiveSelfie =>
-      'Take a live selfie (blink) in your profile';
+      'ຖ່າຍເຊວຟີສົດ (ກະພິບຕາ) ໃນໂປຣໄຟລ໌ຂອງທ່ານ';
 
   @override
-  String get kIdAutoCheckVerified => 'You\'re verified';
+  String get kIdAutoCheckVerified => 'ທ່ານຢືນຢັນຕົວຕົນແລ້ວ';
 
   @override
   String get kIdAutoCheckTeamWillCheck =>
-      'Thanks. Our team will check your ID shortly.';
+      'ຂອບໃຈ. ທີມງານຈະກວດສອບບັດຂອງທ່ານໃນໄວໆນີ້.';
 
   @override
   String get kHelpAnswerUnknown =>
-      'Sorry, I don\'t know the answer to that yet. Our support team can help you in a chat.';
+      'ຂໍອະໄພ, ຂ້ອຍຍັງບໍ່ຮູ້ຄຳຕອບເລື່ອງນີ້. ທີມຊ່ວຍເຫຼືອຊ່ວຍທ່ານໄດ້ທາງແຊັດ.';
 
   @override
   String get kHelpAnswerNoted =>
-      'I\'ve passed your question on so we can add an answer.';
+      'ຂ້ອຍສົ່ງຄຳຖາມຂອງທ່ານຕໍ່ແລ້ວ ເພື່ອໃຫ້ພວກເຮົາເພີ່ມຄຳຕອບ.';
 
   @override
-  String get kHelpAnswerSuggestions => 'I found a few things that might help:';
+  String get kHelpAnswerSuggestions => 'ຂ້ອຍພົບບາງຢ່າງທີ່ອາດຊ່ວຍໄດ້:';
 
   @override
-  String get kHelpAnswerTentative => 'This might help:';
+  String get kHelpAnswerTentative => 'ສິ່ງນີ້ອາດຊ່ວຍໄດ້:';
 
   @override
-  String get kRideRatingPoor => 'Poor';
+  String get kRideRatingPoor => 'ບໍ່ດີ';
 
   @override
-  String get kRideRatingFair => 'Fair';
+  String get kRideRatingFair => 'ພໍໃຊ້';
 
   @override
-  String get kRideRatingGood => 'Good';
+  String get kRideRatingGood => 'ດີ';
 
   @override
-  String get kRideRatingVeryGood => 'Very good';
+  String get kRideRatingVeryGood => 'ດີຫຼາຍ';
 
   @override
-  String get kRideRatingExcellent => 'Excellent';
+  String get kRideRatingExcellent => 'ດີເລີດ';
 
   @override
-  String get kRideRatingTapStar => 'Tap a star to rate';
+  String get kRideRatingTapStar => 'ແຕະດາວເພື່ອໃຫ້ຄະແນນ';
 
   @override
-  String get kRideRatingWhatWentWrong => 'What went wrong?';
+  String get kRideRatingWhatWentWrong => 'ມີຫຍັງບໍ່ດີ?';
 
   @override
-  String get kRideRatingWhatWentWell => 'What went well?';
+  String get kRideRatingWhatWentWell => 'ມີຫຍັງດີ?';
 
   @override
-  String get kRideRatingNotRated => 'Not rated.';
+  String get kRideRatingNotRated => 'ຍັງບໍ່ໄດ້ໃຫ້ຄະແນນ.';
 
   @override
-  String get kRideRatingRatedOne => 'You rated 1 star.';
+  String get kRideRatingRatedOne => 'ທ່ານໃຫ້ 1 ດາວ.';
 
   @override
   String kRideRatingRatedMany(String stars) {
-    return 'You rated $stars stars.';
+    return 'ທ່ານໃຫ້ $stars ດາວ.';
   }
 
   @override
-  String get kRideRatingTooLate => 'It\'s too late to rate this trip.';
+  String get kRideRatingTooLate => 'ກາຍເວລາໃຫ້ຄະແນນຖ້ຽວນີ້ແລ້ວ.';
 
   @override
-  String get kRideRatingNotFinished =>
-      'You can rate the trip once it has finished.';
+  String get kRideRatingNotFinished => 'ໃຫ້ຄະແນນໄດ້ເມື່ອຖ້ຽວສິ້ນສຸດແລ້ວ.';
 
   @override
-  String get kRideRatingChooseStars => 'Choose 1 to 5 stars.';
+  String get kRideRatingChooseStars => 'ເລືອກ 1 ຫາ 5 ດາວ.';
 
   @override
   String get kRideRatingOnlyPassenger =>
-      'Only the passenger can rate this trip.';
+      'ສະເພາະຜູ້ໂດຍສານເທົ່ານັ້ນທີ່ໃຫ້ຄະແນນຖ້ຽວນີ້ໄດ້.';
 
   @override
   String get kRideRatingSaveFailed =>
-      'Couldn\'t save your rating. Check your connection and try again.';
+      'ບັນທຶກຄະແນນບໍ່ໄດ້. ກວດສອບການເຊື່ອມຕໍ່ແລ້ວລອງອີກຄັ້ງ.';
 
   @override
   String get kSmsCodeExpired =>
-      'That code has expired. Text the keyword again for a new one.';
+      'ລະຫັດນັ້ນໝົດອາຍຸແລ້ວ. ສົ່ງຂໍ້ຄວາມຄີເວີດອີກຄັ້ງເພື່ອຮັບລະຫັດໃໝ່.';
 
   @override
   String get kSmsCodeAlreadyUsed =>
-      'That code was already used. Text the keyword again for a new one.';
+      'ລະຫັດນັ້ນຖືກໃຊ້ແລ້ວ. ສົ່ງຂໍ້ຄວາມຄີເວີດອີກຄັ້ງເພື່ອຮັບລະຫັດໃໝ່.';
 
   @override
   String get kSmsCodeTooManyWrong =>
-      'Too many wrong codes. Text the keyword again for a new one.';
+      'ປ້ອນລະຫັດຜິດຫຼາຍເທື່ອເກີນໄປ. ສົ່ງຂໍ້ຄວາມຄີເວີດອີກຄັ້ງເພື່ອຮັບລະຫັດໃໝ່.';
 
   @override
   String get kSmsCodeNotFound =>
-      'No code was sent to this number. Text the keyword from this phone first.';
+      'ບໍ່ມີລະຫັດສົ່ງໄປຫາເບີນີ້. ສົ່ງຂໍ້ຄວາມຄີເວີດຈາກໂທລະສັບເຄື່ອງນີ້ກ່ອນ.';
 
   @override
-  String get kSmsCodeWrongOneLeft => 'That code isn\'t right. 1 try left.';
+  String get kSmsCodeWrongOneLeft => 'ລະຫັດບໍ່ຖືກຕ້ອງ. ເຫຼືອອີກ 1 ເທື່ອ.';
 
   @override
   String kSmsCodeWrongTriesLeft(String count) {
-    return 'That code isn\'t right. $count tries left.';
+    return 'ລະຫັດບໍ່ຖືກຕ້ອງ. ເຫຼືອອີກ $count ເທື່ອ.';
   }
 
   @override
-  String get kSmsCodeWrong => 'That code isn\'t right.';
+  String get kSmsCodeWrong => 'ລະຫັດບໍ່ຖືກຕ້ອງ.';
 
   @override
   String get kSmsCodeLockedMinute =>
-      'Too many tries. Try again in a minute, or use “Forgot PIN? Verify by SMS”.';
+      'ລອງຫຼາຍເທື່ອເກີນໄປ. ລອງອີກຄັ້ງໃນອີກ 1 ນາທີ, ຫຼື ໃຊ້ “ລືມ PIN? ຢືນຢັນທາງ SMS”.';
 
   @override
   String kSmsCodeLockedMinutes(String minutes) {
-    return 'Too many tries. Try again in $minutes minutes, or use “Forgot PIN? Verify by SMS”.';
+    return 'ລອງຫຼາຍເທື່ອເກີນໄປ. ລອງອີກຄັ້ງໃນອີກ $minutes ນາທີ, ຫຼື ໃຊ້ “ລືມ PIN? ຢືນຢັນທາງ SMS”.';
   }
 
   @override
   String get kSmsCodeOff =>
-      'Texting for a code is switched off right now. Use the SMS code instead.';
+      'ການສົ່ງຂໍ້ຄວາມຂໍລະຫັດປິດຢູ່ດຽວນີ້. ໃຊ້ລະຫັດ SMS ແທນ.';
 
   @override
   String get kSmsCodeNeedsOtp =>
-      'This account needs a code we text you. Use “Forgot PIN? Verify by SMS”.';
+      'ບັນຊີນີ້ຕ້ອງໃຊ້ລະຫັດທີ່ພວກເຮົາສົ່ງທາງຂໍ້ຄວາມ. ໃຊ້ “ລືມ PIN? ຢືນຢັນທາງ SMS”.';
 
   @override
-  String get kSmsCodeEnterCode => 'Enter the code from the SMS.';
+  String get kSmsCodeEnterCode => 'ປ້ອນລະຫັດຈາກ SMS.';
 
   @override
   String get kSmsCodeCheckFailed =>
-      'Couldn\'t check the code right now. Try again, or use the SMS code we text you.';
+      'ກວດສອບລະຫັດບໍ່ໄດ້ໃນຕອນນີ້. ລອງອີກຄັ້ງ, ຫຼື ໃຊ້ລະຫັດ SMS ທີ່ພວກເຮົາສົ່ງໃຫ້.';
 
   @override
   String kMeterTripStillToDeclare(String items) {
-    return 'Still to declare: $items';
+    return 'ຍັງຕ້ອງແຈ້ງ: $items';
   }
 
   @override
-  String get kMeterTripPassengers => 'passengers';
+  String get kMeterTripPassengers => 'ຜູ້ໂດຍສານ';
 
   @override
-  String get kMeterTripLuggage => 'luggage';
+  String get kMeterTripLuggage => 'ກະເປົາເດີນທາງ';
 
   @override
-  String get kMeterTripAirport => 'airport';
+  String get kMeterTripAirport => 'ສະໜາມບິນ';
 
   @override
-  String get kPlaceFeesPickup => 'pickup';
+  String get kPlaceFeesPickup => 'ຈຸດຮັບ';
 
   @override
-  String get kPlaceFeesDropOff => 'drop-off';
+  String get kPlaceFeesDropOff => 'ຈຸດສົ່ງ';
 
   @override
-  String get kPlaceFeesStop => 'stop';
+  String get kPlaceFeesStop => 'ຈຸດແວະ';
 
   @override
-  String get kEvWizardChooseModel => 'Choose model';
+  String get kEvWizardChooseModel => 'ເລືອກລຸ້ນ';
 
   @override
-  String get kEvWizardSpecification => 'Specification';
+  String get kEvWizardSpecification => 'ສະເປັກ';
 
   @override
-  String get kEvWizardOrderFee => 'Order fee';
+  String get kEvWizardOrderFee => 'ຄ່າສັ່ງຊື້';
 
   @override
-  String get kEvWizardOwnership => 'Ownership';
+  String get kEvWizardOwnership => 'ກຳມະສິດ';
 
   @override
-  String get kEvWizardLicencePlate => 'Licence plate';
+  String get kEvWizardLicencePlate => 'ປ້າຍທະບຽນ';
 
   @override
-  String get kEvWizardFinancing => 'Financing';
+  String get kEvWizardFinancing => 'ສິນເຊື່ອ';
 
   @override
-  String get kEvWizardDeliveryAdvisor => 'Delivery advisor';
+  String get kEvWizardDeliveryAdvisor => 'ທີ່ປຶກສາການສົ່ງມອບ';
 
   @override
-  String get kEvWizardScheduleDelivery => 'Schedule delivery';
+  String get kEvWizardScheduleDelivery => 'ນັດວັນສົ່ງມອບ';
 
   @override
-  String get kEvWizardDeliveryChecklist => 'Delivery checklist';
+  String get kEvWizardDeliveryChecklist => 'ລາຍການກວດຮັບລົດ';
 
   @override
-  String get kEvWizardCash => 'Cash';
+  String get kEvWizardCash => 'ເງິນສົດ';
 
   @override
-  String get kEvWizardHirePurchase => 'Hire Purchase';
+  String get kEvWizardHirePurchase => 'ເຊົ່າຊື້';
 
   @override
-  String get kEvWizardLeasing => 'Leasing';
+  String get kEvWizardLeasing => 'ລີສຊິ່ງ';
 
   @override
-  String get kEvWizardRental => 'Rental';
+  String get kEvWizardRental => 'ເຊົ່າ';
 
   @override
-  String get kEvWizardFullBalance => 'Full balance';
+  String get kEvWizardFullBalance => 'ຈ່າຍເຕັມຈຳນວນ';
 
   @override
   String kEvWizardFillIn(String fields) {
-    return 'Please fill in the $fields.';
+    return 'ກະລຸນາຕື່ມ$fields.';
   }
 
   @override
-  String get kEvWizardFullName => 'full name';
+  String get kEvWizardFullName => 'ຊື່ ແລະ ນາມສະກຸນ';
 
   @override
-  String get kEvWizardIdNumber => 'ID number';
+  String get kEvWizardIdNumber => 'ເລກບັດປະຈຳຕົວ';
 
   @override
-  String get kEvWizardAddress => 'address';
+  String get kEvWizardAddress => 'ທີ່ຢູ່';
 
   @override
-  String get kEvWizardRelationship => 'relationship';
+  String get kEvWizardRelationship => 'ຄວາມສຳພັນ';
 
   @override
-  String get kEvWizardCompanyName => 'company name';
+  String get kEvWizardCompanyName => 'ຊື່ບໍລິສັດ';
 
   @override
-  String get kEvWizardRegistrationNumber => 'registration number';
+  String get kEvWizardRegistrationNumber => 'ເລກທະບຽນ';
 
   @override
-  String get kEvWizardCompanyAddress => 'company address';
+  String get kEvWizardCompanyAddress => 'ທີ່ຢູ່ບໍລິສັດ';
 
   @override
-  String get kEvWizardCashBalance => 'Cash balance';
+  String get kEvWizardCashBalance => 'ຍອດເງິນສົດຄ້າງ';
 
   @override
-  String get kEvWizardLeasingAddon => 'Leasing add-on';
+  String get kEvWizardLeasingAddon => 'ສ່ວນເພີ່ມລີສຊິ່ງ';
 
   @override
-  String get kPartnerOnboardingVerifyIdentity => 'Verify your identity';
+  String get kPartnerOnboardingVerifyIdentity => 'ຢືນຢັນຕົວຕົນ';
 
   @override
-  String get kPartnerOnboardingProfilePhoto => 'Profile photo';
+  String get kPartnerOnboardingProfilePhoto => 'ຮູບໂປຣໄຟລ໌';
 
   @override
-  String get kPartnerOnboardingServiceArea => 'Service area';
+  String get kPartnerOnboardingServiceArea => 'ພື້ນທີ່ໃຫ້ບໍລິການ';
 
   @override
-  String get kPartnerOnboardingPartnerType => 'Partner Service type';
+  String get kPartnerOnboardingPartnerType => 'ປະເພດ Partner Service';
 
   @override
-  String get kPartnerOnboardingNationalId => 'National ID';
+  String get kPartnerOnboardingNationalId => 'ບັດປະຈຳຕົວ';
 
   @override
-  String get kPartnerOnboardingCheckDetails => 'Check your details';
+  String get kPartnerOnboardingCheckDetails => 'ກວດສອບຂໍ້ມູນຂອງທ່ານ';
 
   @override
-  String get kPartnerOnboardingYourCompany => 'Your company';
+  String get kPartnerOnboardingYourCompany => 'ບໍລິສັດຂອງທ່ານ';
 
   @override
-  String get kPartnerOnboardingDriverPermit => 'Driver permit';
+  String get kPartnerOnboardingDriverPermit => 'ໃບອະນຸຍາດຄົນຂັບ';
 
   @override
-  String get kPartnerOnboardingRegisterVehicle => 'Register vehicle';
+  String get kPartnerOnboardingRegisterVehicle => 'ລົງທະບຽນພາຫະນະ';
 
   @override
-  String get kPartnerOnboardingVehicleDocuments => 'Vehicle documents';
+  String get kPartnerOnboardingVehicleDocuments => 'ເອກະສານພາຫະນະ';
 
   @override
-  String get kPartnerOnboardingServiceDocuments => 'Service documents';
+  String get kPartnerOnboardingServiceDocuments => 'ເອກະສານບໍລິການ';
 
   @override
-  String get kPartnerOnboardingPendingApproval => 'Pending admin approval';
+  String get kPartnerOnboardingPendingApproval => 'ລໍຖ້າຜູ້ດູແລລະບົບອະນຸມັດ';
 
   @override
   String get kPartnerOnboardingTypesLocked =>
-      'Your account is approved, so your Partner Service types can\'t be changed here. Contact support to add or change one: an admin reviews it first.';
+      'ບັນຊີຂອງທ່ານອະນຸມັດແລ້ວ, ຈຶ່ງປ່ຽນປະເພດ Partner Service ຢູ່ນີ້ບໍ່ໄດ້. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອເພີ່ມ ຫຼື ປ່ຽນ: ຜູ້ດູແລລະບົບຈະກວດສອບກ່ອນ.';
 
   @override
   String kPartnerOnboardingRequiredFor(String type) {
-    return 'Required for $type';
+    return 'ຈຳເປັນສຳລັບ $type';
   }
 
   @override
   String kPartnerOnboardingRequiredForIn(String type, String region) {
-    return 'Required for $type in $region';
+    return 'ຈຳເປັນສຳລັບ $type ໃນ $region';
   }
 
   @override
   String kRideAssistanceMore(String names, String count) {
-    return '$names +$count more';
+    return '$names +ອີກ $count';
   }
 
   @override
-  String get kRideAssistancePickOne => 'Pick at least one.';
+  String get kRideAssistancePickOne => 'ເລືອກຢ່າງໜ້ອຍໜຶ່ງລາຍການ.';
 
   @override
   String kRideAssistanceChooseOption(String names) {
-    return 'Choose an option for $names.';
+    return 'ເລືອກຕົວເລືອກສຳລັບ $names.';
   }
 
   @override
-  String get kRegistrationRulesThisService => 'This service';
+  String get kRegistrationRulesThisService => 'ບໍລິການນີ້';
 
   @override
-  String get kRegistrationRulesYourArea => 'your area';
+  String get kRegistrationRulesYourArea => 'ພື້ນທີ່ຂອງທ່ານ';
 
   @override
-  String get kRegistrationRulesMalaysianCitizens => 'Malaysian citizens';
+  String get kRegistrationRulesMalaysianCitizens => 'ພົນລະເມືອງມາເລເຊຍ';
 
   @override
   String kRegistrationRulesCitizensOf(String country) {
-    return 'citizens of $country';
+    return 'ພົນລະເມືອງ$country';
   }
 
   @override
   String kRegistrationRulesIdPassport(String number) {
-    return 'Your ID is a passport$number.';
+    return 'ບັດຂອງທ່ານແມ່ນໜັງສືຜ່ານແດນ$number.';
   }
 
   @override
   String kRegistrationRulesIdMypr(String number) {
-    return 'Your ID is a MyPR$number: permanent residents are not citizens.';
+    return 'ບັດຂອງທ່ານແມ່ນ MyPR$number: ຜູ້ມີຖິ່ນທີ່ຢູ່ຖາວອນບໍ່ແມ່ນພົນລະເມືອງ.';
   }
 
   @override
   String kRegistrationRulesIdLicence(String number) {
-    return 'Your ID is a driving licence$number: a licence does not show citizenship.';
+    return 'ບັດຂອງທ່ານແມ່ນໃບຂັບຂີ່$number: ໃບຂັບຂີ່ບໍ່ໄດ້ສະແດງສັນຊາດ.';
   }
 
   @override
   String get kRegistrationRulesIdNotCitizen =>
-      'Your ID shows you are not a citizen.';
+      'ບັດຂອງທ່ານສະແດງວ່າທ່ານບໍ່ແມ່ນພົນລະເມືອງ.';
 
   @override
-  String get kRegistrationRulesAddIdFirst => 'Add your National ID first.';
+  String get kRegistrationRulesAddIdFirst => 'ເພີ່ມບັດປະຈຳຕົວຂອງທ່ານກ່ອນ.';
 
   @override
   String kRegistrationRulesForCitizensTitle(String type, String citizens) {
-    return '$type is for $citizens';
+    return '$type ສຳລັບ$citizens';
   }
 
   @override
@@ -31026,7 +30970,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String place,
     String idSays,
   ) {
-    return '$type in $place takes partners with a MyKad only. $idSays Choose another Partner Service type, or sign up with a MyKad.';
+    return '$type ໃນ $place ຮັບສະເພາະພາດເນີທີ່ມີ MyKad. $idSays ເລືອກປະເພດ Partner Service ອື່ນ, ຫຼື ສະໝັກດ້ວຍ MyKad.';
   }
 
   @override
@@ -31035,79 +30979,80 @@ class AppLocalizationsLo extends AppLocalizations {
     String place,
     String idSays,
   ) {
-    return '$type in $place takes citizens only. $idSays Choose another Partner Service type, or sign up with a citizen ID.';
+    return '$type ໃນ $place ຮັບສະເພາະພົນລະເມືອງ. $idSays ເລືອກປະເພດ Partner Service ອື່ນ, ຫຼື ສະໝັກດ້ວຍບັດພົນລະເມືອງ.';
   }
 
   @override
   String get kRegistrationRulesServerNote =>
-      'Sent back by the server, so it applies to every app version. Your answers are kept.';
+      'ເຊີບເວີສົ່ງກັບມາ, ຈຶ່ງໃຊ້ກັບແອັບທຸກເວີຊັນ. ຄຳຕອບຂອງທ່ານຍັງຢູ່.';
 
   @override
-  String get kRegistrationRulesChangeType => 'Change type';
+  String get kRegistrationRulesChangeType => 'ປ່ຽນປະເພດ';
 
   @override
-  String get kRegistrationRulesRetakeSelfieTitle => 'Retake your selfie';
+  String get kRegistrationRulesRetakeSelfieTitle => 'ຖ່າຍເຊວຟີໃໝ່';
 
   @override
   String kRegistrationRulesLiveSelfieBody(String type, String place) {
-    return '$type in $place needs a selfie taken with the live check (two moves, then a straight photo). Retake your profile photo, then submit again.';
+    return '$type ໃນ $place ຕ້ອງໃຊ້ເຊວຟີທີ່ຖ່າຍດ້ວຍການກວດສົດ (ເຄື່ອນໄຫວສອງເທື່ອ, ແລ້ວຖ່າຍໜ້າຊື່). ຖ່າຍຮູບໂປຣໄຟລ໌ໃໝ່, ແລ້ວສົ່ງອີກຄັ້ງ.';
   }
 
   @override
-  String get kRegistrationRulesRetakeSelfie => 'Retake selfie';
+  String get kRegistrationRulesRetakeSelfie => 'ຖ່າຍເຊວຟີໃໝ່';
 
   @override
-  String get kRegistrationRulesCompanyNumber => 'company number';
+  String get kRegistrationRulesCompanyNumber => 'ເລກທະບຽນບໍລິສັດ';
 
   @override
-  String get kRegistrationRulesRegistrationDocument => 'registration document';
+  String get kRegistrationRulesRegistrationDocument => 'ເອກະສານຈົດທະບຽນ';
 
   @override
   String get kRegistrationRulesAddCompanyTitle =>
-      'Add your company registration';
+      'ເພີ່ມການຈົດທະບຽນບໍລິສັດຂອງທ່ານ';
 
   @override
   String kRegistrationRulesCompanyBodySsm(String type, String place) {
-    return '$type in $place needs a company number and the registration document (SSM). Add them, then submit again.';
+    return '$type ໃນ $place ຕ້ອງມີເລກທະບຽນບໍລິສັດ ແລະ ເອກະສານຈົດທະບຽນ (SSM). ເພີ່ມແລ້ວສົ່ງອີກຄັ້ງ.';
   }
 
   @override
   String kRegistrationRulesCompanyBody(String type, String place) {
-    return '$type in $place needs a company number and the registration document. Add them, then submit again.';
+    return '$type ໃນ $place ຕ້ອງມີເລກທະບຽນບໍລິສັດ ແລະ ເອກະສານຈົດທະບຽນ. ເພີ່ມແລ້ວສົ່ງອີກຄັ້ງ.';
   }
 
   @override
   String kRegistrationRulesMissing(String items) {
-    return 'Missing: $items.';
+    return 'ຂາດ: $items.';
   }
 
   @override
-  String get kRegistrationRulesAddCompany => 'Add company';
+  String get kRegistrationRulesAddCompany => 'ເພີ່ມບໍລິສັດ';
 
   @override
-  String get kRegistrationRulesDriverPermitLower => 'driver permit';
+  String get kRegistrationRulesDriverPermitLower => 'ໃບອະນຸຍາດຄົນຂັບ';
 
   @override
-  String get kRegistrationRulesUploadPermitTitle => 'Upload your driver permit';
+  String get kRegistrationRulesUploadPermitTitle =>
+      'ອັບໂຫຼດໃບອະນຸຍາດຄົນຂັບຂອງທ່ານ';
 
   @override
   String kRegistrationRulesUploadPermitTitleNamed(String permit) {
-    return 'Upload your driver permit ($permit)';
+    return 'ອັບໂຫຼດໃບອະນຸຍາດຄົນຂັບຂອງທ່ານ ($permit)';
   }
 
   @override
   String kRegistrationRulesPermitExpiredOn(String permit, String date) {
-    return 'Your $permit expired on $date: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.';
+    return '$permit ຂອງທ່ານໝົດອາຍຸເມື່ອ $date: ໃບອະນຸຍາດທີ່ໝົດອາຍຸຖືວ່າຂາດ. ອັບໂຫຼດໃບໃໝ່ທີ່ເຫັນວັນໝົດອາຍຸ, ແລ້ວສົ່ງອີກຄັ້ງ.';
   }
 
   @override
   String kRegistrationRulesPermitExpired(String permit) {
-    return 'Your $permit expired: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.';
+    return '$permit ຂອງທ່ານໝົດອາຍຸແລ້ວ: ໃບອະນຸຍາດທີ່ໝົດອາຍຸຖືວ່າຂາດ. ອັບໂຫຼດໃບໃໝ່ທີ່ເຫັນວັນໝົດອາຍຸ, ແລ້ວສົ່ງອີກຄັ້ງ.';
   }
 
   @override
   String kRegistrationRulesPermitNoExpiry(String permit) {
-    return 'Type the expiry date of your $permit as it is on the card, then submit again.';
+    return 'ພິມວັນໝົດອາຍຸຂອງ $permit ຕາມທີ່ຢູ່ເທິງບັດ, ແລ້ວສົ່ງອີກຄັ້ງ.';
   }
 
   @override
@@ -31116,421 +31061,421 @@ class AppLocalizationsLo extends AppLocalizations {
     String place,
     String permit,
   ) {
-    return '$type in $place needs a $permit. Upload a photo of the front, with the expiry date showing, then submit again.';
+    return '$type ໃນ $place ຕ້ອງມີ $permit. ອັບໂຫຼດຮູບດ້ານໜ້າທີ່ເຫັນວັນໝົດອາຍຸ, ແລ້ວສົ່ງອີກຄັ້ງ.';
   }
 
   @override
   String get kRegistrationRulesSignUpSaved =>
-      'The rest of your sign-up is saved.';
+      'ຂໍ້ມູນສະໝັກສ່ວນທີ່ເຫຼືອບັນທຶກໄວ້ແລ້ວ.';
 
   @override
-  String get kRegistrationRulesUpload => 'Upload';
+  String get kRegistrationRulesUpload => 'ອັບໂຫຼດ';
 
   @override
-  String get kRegistrationRulesStateDone => 'Done';
+  String get kRegistrationRulesStateDone => 'ຮຽບຮ້ອຍ';
 
   @override
-  String get kRegistrationRulesStateNeeded => 'Needed';
+  String get kRegistrationRulesStateNeeded => 'ຈຳເປັນ';
 
   @override
-  String get kRegistrationRulesStateLater => 'Later';
+  String get kRegistrationRulesStateLater => 'ພາຍຫຼັງ';
 
   @override
-  String get kRegistrationRulesStateNotNeeded => 'Not needed';
+  String get kRegistrationRulesStateNotNeeded => 'ບໍ່ຈຳເປັນ';
 
   @override
-  String get kRegistrationRulesCitizensOnly => 'Citizens only';
+  String get kRegistrationRulesCitizensOnly => 'ສະເພາະພົນລະເມືອງ';
 
   @override
   String get kRegistrationRulesNotNeededForTypes =>
-      'Not needed for these types';
+      'ບໍ່ຈຳເປັນສຳລັບປະເພດເຫຼົ່ານີ້';
 
   @override
-  String get kRegistrationRulesYourId => 'your ID';
+  String get kRegistrationRulesYourId => 'ບັດຂອງທ່ານ';
 
   @override
   String kRegistrationRulesNotCitizenId(String types, String id) {
-    return '$types: $id is not a citizen ID';
+    return '$types: $id ບໍ່ແມ່ນບັດພົນລະເມືອງ';
   }
 
   @override
-  String get kRegistrationRulesId => 'ID';
+  String get kRegistrationRulesId => 'ບັດ';
 
   @override
-  String get kRegistrationRulesLiveSelfie => 'Live selfie';
+  String get kRegistrationRulesLiveSelfie => 'ເຊວຟີສົດ';
 
   @override
   String kRegistrationRulesSelfieTaken(String types) {
-    return '$types: taken with the live check';
+    return '$types: ຖ່າຍດ້ວຍການກວດສົດແລ້ວ';
   }
 
   @override
   String kRegistrationRulesSelfieRetake(String types) {
-    return '$types: retake your selfie with the live check';
+    return '$types: ຖ່າຍເຊວຟີໃໝ່ດ້ວຍການກວດສົດ';
   }
 
   @override
-  String get kRegistrationRulesCompanyRegistration => 'Company registration';
+  String get kRegistrationRulesCompanyRegistration => 'ການຈົດທະບຽນບໍລິສັດ';
 
   @override
   String kRegistrationRulesAddThe(String types, String items) {
-    return '$types: add the $items';
+    return '$types: ເພີ່ມ$items';
   }
 
   @override
   String kRegistrationRulesAnd(String first, String second) {
-    return '$first and $second';
+    return '$first ແລະ $second';
   }
 
   @override
-  String get kRegistrationRulesDriverPermit => 'Driver permit';
+  String get kRegistrationRulesDriverPermit => 'ໃບອະນຸຍາດຄົນຂັບ';
 
   @override
   String kRegistrationRulesDriverPermitNamed(String permit) {
-    return 'Driver permit ($permit)';
+    return 'ໃບອະນຸຍາດຄົນຂັບ ($permit)';
   }
 
   @override
   String kRegistrationRulesUploadNamed(String type, String permit) {
-    return '$type: upload $permit';
+    return '$type: ອັບໂຫຼດ $permit';
   }
 
   @override
-  String get kRegistrationRulesPermitExpiry => 'Driver permit expiry';
+  String get kRegistrationRulesPermitExpiry => 'ວັນໝົດອາຍຸໃບອະນຸຍາດຄົນຂັບ';
 
   @override
-  String get kRegistrationRulesTypeExpiry => 'Type the expiry date';
+  String get kRegistrationRulesTypeExpiry => 'ພິມວັນໝົດອາຍຸ';
 
   @override
   String kRegistrationRulesExpiredUploadNew(String date) {
-    return 'Expired $date: upload the new one';
+    return 'ໝົດອາຍຸ $date: ອັບໂຫຼດໃບໃໝ່';
   }
 
   @override
   String kRegistrationRulesValidUntil(String date) {
-    return 'Valid until $date';
+    return 'ໃຊ້ໄດ້ຮອດ $date';
   }
 
   @override
-  String get kRegistrationRulesVehiclePermit => 'Vehicle permit';
+  String get kRegistrationRulesVehiclePermit => 'ໃບອະນຸຍາດພາຫະນະ';
 
   @override
   String kRegistrationRulesVehiclePermitNamed(String permit) {
-    return 'Vehicle permit ($permit)';
+    return 'ໃບອະນຸຍາດພາຫະນະ ($permit)';
   }
 
   @override
   String kRegistrationRulesAlso(String type, String others) {
-    return '$type, also $others';
+    return '$type, ແລະ $others';
   }
 
   @override
   String kRegistrationRulesPausedUntilUploaded(String types) {
-    return '$types: paused until uploaded';
+    return '$types: ຢຸດໄວ້ຈົນກວ່າຈະອັບໂຫຼດ';
   }
 
   @override
-  String get kRegistrationRulesVehicleAge => 'Vehicle age';
+  String get kRegistrationRulesVehicleAge => 'ອາຍຸພາຫະນະ';
 
   @override
-  String get kRegistrationRulesNoAgeLimit => 'No age limit for these types';
+  String get kRegistrationRulesNoAgeLimit => 'ບໍ່ຈຳກັດອາຍຸສຳລັບປະເພດເຫຼົ່ານີ້';
 
   @override
   String get kRegistrationRulesRegisterVehicleFirst =>
-      'Register your vehicle first';
+      'ລົງທະບຽນພາຫະນະຂອງທ່ານກ່ອນ';
 
   @override
   String kRegistrationRulesYearsFor(String years, String service) {
-    return '$years years for $service';
+    return '$years ປີສຳລັບ $service';
   }
 
   @override
   String kRegistrationRulesOverPaused(String vehicle, String limits) {
-    return '$vehicle: over $limits: paused';
+    return '$vehicle: ເກີນ $limits: ຢຸດໄວ້';
   }
 
   @override
   String kRegistrationRulesCovers(String by, String service) {
-    return ' ($by covers $service)';
+    return ' ($by ຄອບຄຸມ $service)';
   }
 
   @override
   String kRegistrationRulesWithin(String vehicle, String years, String covers) {
-    return '$vehicle: within $years years$covers';
+    return '$vehicle: ບໍ່ເກີນ $years ປີ$covers';
   }
 
   @override
   String kRegistrationRulesLead(String names) {
-    return 'You chose $names. These are the rules the server checks when you submit.';
+    return 'ທ່ານເລືອກ $names. ນີ້ແມ່ນກົດທີ່ເຊີບເວີກວດເມື່ອທ່ານສົ່ງ.';
   }
 
   @override
   String kRegistrationRulesIn(String names, String countries) {
-    return '$names in $countries';
+    return '$names ໃນ $countries';
   }
 
   @override
-  String get kUserGuideSectionGettingStarted => 'Getting started';
+  String get kUserGuideSectionGettingStarted => 'ເລີ່ມຕົ້ນໃຊ້ງານ';
 
   @override
-  String get kUserGuideSigningInTitle => 'Signing in';
+  String get kUserGuideSigningInTitle => 'ການເຂົ້າສູ່ລະບົບ';
 
   @override
   String get kUserGuideSigningInBody =>
-      'Enter your mobile number. If you already have an account, sign in with your 6-digit PIN; otherwise we send a one-time code by SMS and you choose a PIN. After 5 wrong PINs, sign-in is locked for 15 minutes.';
+      'ປ້ອນເບີໂທລະສັບມືຖື. ຖ້າມີບັນຊີແລ້ວ, ເຂົ້າສູ່ລະບົບດ້ວຍ PIN 6 ຕົວເລກ; ຖ້າຍັງບໍ່ມີ, ພວກເຮົາຈະສົ່ງລະຫັດຄັ້ງດຽວທາງ SMS ແລ້ວທ່ານຕັ້ງ PIN. ປ້ອນ PIN ຜິດ 5 ເທື່ອ ຈະລັອກການເຂົ້າສູ່ລະບົບ 15 ນາທີ.';
 
   @override
-  String get kUserGuideForgotYourPINTitle => 'Forgot your PIN';
+  String get kUserGuideForgotYourPINTitle => 'ລືມ PIN';
 
   @override
   String get kUserGuideForgotYourPINBody =>
-      'On the PIN screen, choose to verify by SMS instead, then set a new PIN.';
+      'ຢູ່ໜ້າຈໍ PIN, ເລືອກຢືນຢັນທາງ SMS ແທນ, ແລ້ວຕັ້ງ PIN ໃໝ່.';
 
   @override
-  String get kUserGuideTheTabsTitle => 'The tabs';
+  String get kUserGuideTheTabsTitle => 'ແຖບຕ່າງໆ';
 
   @override
   String get kUserGuideTheTabsBody =>
-      'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings.';
+      'ເອີ້ນລົດ ໃຊ້ຈອງຖ້ຽວ, ການເດີນທາງ ສະແດງປະຫວັດຂອງທ່ານ, ກະເປົາເງິນ ເກັບຍອດເງິນຂອງທ່ານ, ຂັບລົດ ສຳລັບພາດເນີ, ແລະ ບັນຊີ ມີໂປຣໄຟລ໌, ຄວາມປອດໄພ ແລະ ການຕັ້ງຄ່າ.';
 
   @override
-  String get kUserGuideSectionRiding => 'Riding';
+  String get kUserGuideSectionRiding => 'ການເດີນທາງ';
 
   @override
-  String get kUserGuideBookingARideTitle => 'Booking a ride';
+  String get kUserGuideBookingARideTitle => 'ການຈອງຖ້ຽວ';
 
   @override
   String get kUserGuideBookingARideBody =>
-      'On Ride, set the pickup (your current location by default) and where you are going. Search for a place, pick one of your recent destinations, or choose on the map. Pick a service, cash or wallet, add a note for the driver if you like, and book.';
+      'ໃນແຖບເອີ້ນລົດ, ຕັ້ງຈຸດຮັບ (ທີ່ຕັ້ງປັດຈຸບັນເປັນຄ່າເລີ່ມຕົ້ນ) ແລະ ຈຸດໝາຍ. ຊອກຫາສະຖານທີ່, ເລືອກຈາກຈຸດໝາຍລ່າສຸດ, ຫຼື ເລືອກໃນແຜນທີ່. ເລືອກບໍລິການ, ເງິນສົດ ຫຼື ກະເປົາເງິນ, ເພີ່ມບັນທຶກເຖິງຄົນຂັບໄດ້ຖ້າຕ້ອງການ, ແລ້ວຈອງ.';
 
   @override
-  String get kUserGuideFaresTitle => 'Fares';
+  String get kUserGuideFaresTitle => 'ຄ່າໂດຍສານ';
 
   @override
   String get kUserGuideFaresBody =>
-      'The fare is estimated from the route and, where available, live traffic. Estimated tolls are shown separately and are not included in the fare.';
+      'ຄ່າໂດຍສານປະເມີນຈາກເສັ້ນທາງ ແລະ ສະພາບການຈະລາຈອນສົດຖ້າມີ. ຄ່າທາງດ່ວນໂດຍປະມານສະແດງແຍກຕ່າງຫາກ ແລະ ບໍ່ລວມໃນຄ່າໂດຍສານ.';
 
   @override
-  String get kUserGuideOffersFromDriversTitle => 'Offers from drivers';
+  String get kUserGuideOffersFromDriversTitle => 'ຂໍ້ສະເໜີຈາກຄົນຂັບ';
 
   @override
   String get kUserGuideOffersFromDriversBody =>
-      'Where offers are allowed, a driver may propose a different price. Accept it, decline it, or raise your own fare to attract a driver sooner.';
+      'ໃນບ່ອນທີ່ອະນຸຍາດໃຫ້ສະເໜີລາຄາ, ຄົນຂັບອາດສະເໜີລາຄາອື່ນ. ຍອມຮັບ, ປະຕິເສດ, ຫຼື ເພີ່ມຄ່າໂດຍສານຂອງທ່ານເອງເພື່ອໃຫ້ໄດ້ຄົນຂັບໄວຂຶ້ນ.';
 
   @override
-  String get kUserGuideDuringTheTripTitle => 'During the trip';
+  String get kUserGuideDuringTheTripTitle => 'ລະຫວ່າງເດີນທາງ';
 
   @override
   String get kUserGuideDuringTheTripBody =>
-      'The ride screen shows your driver, their car and where they are on the map. Tell the driver your trip code when they arrive. Use SOS · Emergency to call 999 or alert your emergency contacts with your location.';
+      'ໜ້າຈໍຖ້ຽວສະແດງຄົນຂັບ, ລົດ ແລະ ທີ່ຕັ້ງໃນແຜນທີ່. ບອກລະຫັດຖ້ຽວໃຫ້ຄົນຂັບເມື່ອມາຮອດ. ໃຊ້ SOS · ສຸກເສີນ ເພື່ອໂທ 999 ຫຼື ແຈ້ງຜູ້ຕິດຕໍ່ສຸກເສີນພ້ອມທີ່ຕັ້ງຂອງທ່ານ.';
 
   @override
-  String get kUserGuideCancellingTitle => 'Cancelling';
+  String get kUserGuideCancellingTitle => 'ການຍົກເລີກ';
 
   @override
   String get kUserGuideCancellingBody =>
-      'Until a driver accepts, you can cancel straight away. After that, cancelling asks the driver to approve it.';
+      'ກ່ອນຄົນຂັບຮັບວຽກ, ທ່ານຍົກເລີກໄດ້ທັນທີ. ຫຼັງຈາກນັ້ນ ການຍົກເລີກຕ້ອງໃຫ້ຄົນຂັບອະນຸມັດ.';
 
   @override
-  String get kUserGuideRewardsTitle => 'Rewards';
+  String get kUserGuideRewardsTitle => 'ລາງວັນ';
 
   @override
   String get kUserGuideRewardsBody =>
-      'Completed trips can earn GET.coin. Claim it from the trip screen or the receipt.';
+      'ຖ້ຽວທີ່ສຳເລັດອາດໄດ້ຮັບ GET.coin. ຮັບໄດ້ຈາກໜ້າຈໍຖ້ຽວ ຫຼື ໃບບິນ.';
 
   @override
-  String get kUserGuideSectionTrips => 'Trips';
+  String get kUserGuideSectionTrips => 'ການເດີນທາງ';
 
   @override
-  String get kUserGuideHistoryAndReceiptsTitle => 'History and receipts';
+  String get kUserGuideHistoryAndReceiptsTitle => 'ປະຫວັດ ແລະ ໃບບິນ';
 
   @override
   String get kUserGuideHistoryAndReceiptsBody =>
-      'Trips lists every ride you booked or drove. Open one for its receipt, which you can share or print.';
+      'ການເດີນທາງ ສະແດງທຸກຖ້ຽວທີ່ທ່ານຈອງ ຫຼື ຂັບ. ເປີດຖ້ຽວເພື່ອເບິ່ງໃບບິນ, ເຊິ່ງແບ່ງປັນ ຫຼື ພິມໄດ້.';
 
   @override
-  String get kUserGuideSectionWallet => 'Wallet';
+  String get kUserGuideSectionWallet => 'ກະເປົາເງິນ';
 
   @override
-  String get kUserGuideYourBalancesTitle => 'Your balances';
+  String get kUserGuideYourBalancesTitle => 'ຍອດເງິນຂອງທ່ານ';
 
   @override
   String get kUserGuideYourBalancesBody =>
-      'GET.wallet is your main balance. GET.credit pays partner commissions and in-app services and is recharged from GET.wallet. GET.coin is a reward coin you can redeem, trade or send.';
+      'GET.wallet ແມ່ນຍອດເງິນຫຼັກຂອງທ່ານ. GET.credit ໃຊ້ຈ່າຍຄ່ານາຍໜ້າພາດເນີ ແລະ ບໍລິການໃນແອັບ ແລະ ເຕີມຈາກ GET.wallet. GET.coin ແມ່ນຫຼຽນລາງວັນທີ່ແລກ, ຊື້ຂາຍ ຫຼື ສົ່ງຕໍ່ໄດ້.';
 
   @override
-  String get kUserGuidePayingAndReceivingTitle => 'Paying and receiving';
+  String get kUserGuidePayingAndReceivingTitle => 'ການຈ່າຍ ແລະ ຮັບເງິນ';
 
   @override
   String get kUserGuidePayingAndReceivingBody =>
-      'Scan a merchant or friend\'s QR to pay from GET.wallet. Show your own QR to receive money or coins.';
+      'ສະແກນ QR ຂອງຮ້ານຄ້າ ຫຼື ໝູ່ເພື່ອຈ່າຍຈາກ GET.wallet. ສະແດງ QR ຂອງທ່ານເພື່ອຮັບເງິນ ຫຼື ຫຼຽນ.';
 
   @override
-  String get kUserGuideSendingGETCoinTitle => 'Sending GET.coin';
+  String get kUserGuideSendingGETCoinTitle => 'ການສົ່ງ GET.coin';
 
   @override
   String get kUserGuideSendingGETCoinBody =>
-      'Send coins by account id or phone number. The recipient has 15 minutes to accept; nothing moves until they do.';
+      'ສົ່ງຫຼຽນດ້ວຍລະຫັດບັນຊີ ຫຼື ເບີໂທລະສັບ. ຜູ້ຮັບມີເວລາ 15 ນາທີເພື່ອຍອມຮັບ; ຈະບໍ່ມີການໂອນຈົນກວ່າເຂົາເຈົ້າຍອມຮັບ.';
 
   @override
-  String get kUserGuideAddingFundsTitle => 'Adding funds';
+  String get kUserGuideAddingFundsTitle => 'ການເຕີມເງິນ';
 
   @override
   String get kUserGuideAddingFundsBody =>
-      'In-app reload is not available yet. Contact support to add funds to GET.wallet.';
+      'ຍັງເຕີມເງິນໃນແອັບບໍ່ໄດ້. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອເຕີມເງິນເຂົ້າ GET.wallet.';
 
   @override
-  String get kUserGuideSectionDriving => 'Driving';
+  String get kUserGuideSectionDriving => 'ການຂັບລົດ';
 
   @override
-  String get kUserGuideBecomingAPartnerTitle => 'Becoming a partner';
+  String get kUserGuideBecomingAPartnerTitle => 'ການເປັນພາດເນີ';
 
   @override
   String get kUserGuideBecomingAPartnerBody =>
-      'On Drive, tap Get started and add your details, documents and vehicle. You can take jobs once an admin approves your account.';
+      'ໃນແຖບຂັບລົດ, ແຕະ ເລີ່ມຕົ້ນ ແລ້ວເພີ່ມຂໍ້ມູນ, ເອກະສານ ແລະ ພາຫະນະຂອງທ່ານ. ທ່ານຮັບວຽກໄດ້ເມື່ອຜູ້ດູແລລະບົບອະນຸມັດບັນຊີແລ້ວ.';
 
   @override
-  String get kUserGuideTakingRequestsTitle => 'Taking requests';
+  String get kUserGuideTakingRequestsTitle => 'ການຮັບຄຳຂໍ';
 
   @override
   String get kUserGuideTakingRequestsBody =>
-      'Go online to see open requests, nearest first. Accept one, or offer your own price where the rider allows it. Auto-accept takes new requests for you.';
+      'ອອນລາຍເພື່ອເບິ່ງຄຳຂໍທີ່ເປີດຢູ່, ໃກ້ສຸດກ່ອນ. ຮັບວຽກ, ຫຼື ສະເໜີລາຄາຂອງທ່ານເອງຖ້າຜູ້ໂດຍສານອະນຸຍາດ. ຮັບອັດຕະໂນມັດ ຈະຮັບຄຳຂໍໃໝ່ໃຫ້ທ່ານ.';
 
   @override
-  String get kUserGuideDestinationModeTitle => 'Destination mode';
+  String get kUserGuideDestinationModeTitle => 'ໂໝດຈຸດໝາຍ';
 
   @override
   String get kUserGuideDestinationModeBody =>
-      'Set where you are heading and switch it on: trips that bring you at least 2 km closer are listed first, and auto-accept takes only those.';
+      'ຕັ້ງຈຸດທີ່ທ່ານຈະໄປແລ້ວເປີດໃຊ້: ຖ້ຽວທີ່ພາທ່ານເຂົ້າໃກ້ຢ່າງໜ້ອຍ 2 ກມ. ຈະສະແດງກ່ອນ, ແລະ ຮັບອັດຕະໂນມັດ ຈະຮັບສະເພາະຖ້ຽວເຫຼົ່ານັ້ນ.';
 
   @override
-  String get kUserGuideOnATripTitle => 'On a trip';
+  String get kUserGuideOnATripTitle => 'ລະຫວ່າງຖ້ຽວ';
 
   @override
   String get kUserGuideOnATripBody =>
-      'Navigate opens your chosen navigation app (Settings > Navigation app). Mark arrived, check the rider\'s trip code, start and complete the trip. Commission is charged to GET.credit when the trip completes.';
+      'ນຳທາງ ຈະເປີດແອັບນຳທາງທີ່ທ່ານເລືອກ (ການຕັ້ງຄ່າ > ແອັບນຳທາງ). ກົດມາຮອດແລ້ວ, ກວດລະຫັດຖ້ຽວຂອງຜູ້ໂດຍສານ, ເລີ່ມ ແລະ ຈົບຖ້ຽວ. ຄ່ານາຍໜ້າຈະຫັກຈາກ GET.credit ເມື່ອຖ້ຽວສຳເລັດ.';
 
   @override
-  String get kUserGuideSharedVehiclesTitle => 'Shared vehicles';
+  String get kUserGuideSharedVehiclesTitle => 'ພາຫະນະທີ່ໃຊ້ຮ່ວມກັນ';
 
   @override
   String get kUserGuideSharedVehiclesBody =>
-      'If you drive a car shared with other drivers, choose it on Drive and hand it back when you finish so the next driver can use it.';
+      'ຖ້າທ່ານຂັບລົດທີ່ໃຊ້ຮ່ວມກັບຄົນຂັບຄົນອື່ນ, ເລືອກລົດໃນແຖບຂັບລົດ ແລະ ສົ່ງຄືນເມື່ອເລີກວຽກ ເພື່ອໃຫ້ຄົນຂັບຄົນຕໍ່ໄປໃຊ້ໄດ້.';
 
   @override
-  String get kUserGuideSectionTEKSIMeter => 'TEKSI meter';
+  String get kUserGuideSectionTEKSIMeter => 'ມິເຕີ TEKSI';
 
   @override
   String get kUserGuideMeterDigitalTitle => 'Meter Digital';
 
   @override
   String get kUserGuideMeterDigitalBody =>
-      'TEKSI drivers bill street hires on the in-app meter. It uses the car\'s OBD-II reader when one is connected and falls back to GPS where the rate card allows it.';
+      'ຄົນຂັບ TEKSI ຄິດຄ່າໂດຍສານລູກຄ້າທີ່ໂບກລົດຕາມທາງດ້ວຍມິເຕີໃນແອັບ. ໃຊ້ເຄື່ອງອ່ານ OBD-II ຂອງລົດເມື່ອເຊື່ອມຕໍ່ຢູ່ ແລະ ໃຊ້ GPS ແທນຖ້າຕາຕະລາງອັດຕາອະນຸຍາດ.';
 
   @override
-  String get kUserGuideEndingAHireTitle => 'Ending a hire';
+  String get kUserGuideEndingAHireTitle => 'ການຈົບຖ້ຽວ';
 
   @override
   String get kUserGuideEndingAHireBody =>
-      'END stops the meter. Then record passengers, luggage, tolls and whether an airport was involved, and print or share the receipt.';
+      'ຈົບ ຈະຢຸດມິເຕີ. ຈາກນັ້ນບັນທຶກຜູ້ໂດຍສານ, ກະເປົາເດີນທາງ, ຄ່າທາງດ່ວນ ແລະ ມີສະໜາມບິນຫຼືບໍ່, ແລ້ວພິມ ຫຼື ແບ່ງປັນໃບບິນ.';
 
   @override
-  String get kUserGuideReadersAndPrintersTitle => 'Readers and printers';
+  String get kUserGuideReadersAndPrintersTitle => 'ເຄື່ອງອ່ານ ແລະ ເຄື່ອງພິມ';
 
   @override
   String get kUserGuideReadersAndPrintersBody =>
-      'Add a Wi-Fi or Bluetooth OBD-II reader and a thermal receipt printer from the meter\'s buttons. Vehicle information shows what the reader can tell about the car.';
+      'ເພີ່ມເຄື່ອງອ່ານ OBD-II ແບບ Wi-Fi ຫຼື Bluetooth ແລະ ເຄື່ອງພິມໃບບິນຄວາມຮ້ອນຈາກປຸ່ມຂອງມິເຕີ. ຂໍ້ມູນຍານພາຫະນະ ສະແດງສິ່ງທີ່ເຄື່ອງອ່ານບອກໄດ້ກ່ຽວກັບລົດ.';
 
   @override
-  String get kUserGuideSectionSafety => 'Safety';
+  String get kUserGuideSectionSafety => 'ຄວາມປອດໄພ';
 
   @override
   String get kUserGuideEmergencyContactsAndSOSTitle =>
-      'Emergency contacts and SOS';
+      'ຜູ້ຕິດຕໍ່ສຸກເສີນ ແລະ SOS';
 
   @override
   String get kUserGuideEmergencyContactsAndSOSBody =>
-      'Add up to 5 trusted contacts. Emergency SOS opens a message to all of them with a map link to where you are.';
+      'ເພີ່ມຜູ້ຕິດຕໍ່ທີ່ໄວ້ໃຈໄດ້ສູງສຸດ 5 ຄົນ. SOS ສຸກເສີນ ຈະເປີດຂໍ້ຄວາມເຖິງທຸກຄົນພ້ອມລິ້ງແຜນທີ່ໄປຫາທີ່ຕັ້ງຂອງທ່ານ.';
 
   @override
   String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
 
   @override
   String get kUserGuideVoiceProtectionBody =>
-      'When switched on, trip audio is recorded on your phone once a ride starts and kept there for 24 hours. It is only sent to our team if a ride is reported and an agent asks for it. While it records, your passenger sees a notice on their trip screen.';
+      'ເມື່ອເປີດໃຊ້, ສຽງລະຫວ່າງຖ້ຽວຈະບັນທຶກໃນໂທລະສັບຂອງທ່ານເມື່ອຖ້ຽວເລີ່ມ ແລະ ເກັບໄວ້ 24 ຊົ່ວໂມງ. ຈະສົ່ງໃຫ້ທີມງານກໍຕໍ່ເມື່ອມີການລາຍງານຖ້ຽວ ແລະ ເຈົ້າໜ້າທີ່ຂໍເທົ່ານັ້ນ. ຂະນະບັນທຶກ, ຜູ້ໂດຍສານຈະເຫັນແຈ້ງການຢູ່ໜ້າຈໍຖ້ຽວ.';
 
   @override
-  String get kUserGuideSectionAccountAndSettings => 'Account and settings';
+  String get kUserGuideSectionAccountAndSettings => 'ບັນຊີ ແລະ ການຕັ້ງຄ່າ';
 
   @override
-  String get kUserGuideProfileTitle => 'Profile';
+  String get kUserGuideProfileTitle => 'ໂປຣໄຟລ໌';
 
   @override
   String get kUserGuideProfileBody =>
-      'Edit your name, photo and details from Account. Change your phone number or PIN from Settings.';
+      'ແກ້ໄຂຊື່, ຮູບ ແລະ ຂໍ້ມູນໄດ້ຈາກບັນຊີ. ປ່ຽນເບີໂທລະສັບ ຫຼື PIN ໄດ້ຈາກການຕັ້ງຄ່າ.';
 
   @override
-  String get kUserGuideInviteFriendsTitle => 'Invite friends';
+  String get kUserGuideInviteFriendsTitle => 'ຊວນໝູ່';
 
   @override
   String get kUserGuideInviteFriendsBody =>
-      'Share your referral code. A friend who signs up with it, as a new account, earns GET.coin for both of you.';
+      'ແບ່ງປັນລະຫັດແນະນຳຂອງທ່ານ. ເມື່ອໝູ່ສະໝັກບັນຊີໃໝ່ດ້ວຍລະຫັດນີ້, ທັງທ່ານ ແລະ ໝູ່ຈະໄດ້ຮັບ GET.coin.';
 
   @override
-  String get kUserGuideAppearanceTitle => 'Appearance';
+  String get kUserGuideAppearanceTitle => 'ຮູບລັກສະນະ';
 
   @override
   String get kUserGuideAppearanceBody =>
-      'Choose light, dark or the system theme in Settings.';
+      'ເລືອກທີມແຈ້ງ, ມືດ ຫຼື ຕາມລະບົບໄດ້ໃນການຕັ້ງຄ່າ.';
 
   @override
-  String get kUserGuideHelpTitle => 'Help';
+  String get kUserGuideHelpTitle => 'ຄວາມຊ່ວຍເຫຼືອ';
 
   @override
   String get kUserGuideHelpBody =>
-      'Help assistant answers common questions straight away. Help & support opens a chat with our team. Terms, privacy and licences are under Settings > Rules & terms.';
+      'ຜູ້ຊ່ວຍຕອບຄຳຖາມ ຕອບຄຳຖາມທົ່ວໄປໄດ້ທັນທີ. ຄວາມຊ່ວຍເຫຼືອ ແລະ ການສະໜັບສະໜູນ ເປີດແຊັດກັບທີມງານ. ຂໍ້ກຳນົດ, ຄວາມເປັນສ່ວນຕົວ ແລະ ໃບອະນຸຍາດຢູ່ໃນ ການຕັ້ງຄ່າ > ກົດ ແລະ ຂໍ້ກຳນົດ.';
 
   @override
-  String get kDispatchNoFee => 'No fee';
+  String get kDispatchNoFee => 'ບໍ່ມີຄ່າທຳນຽມ';
 
   @override
   String kDispatchPerOrder(String amount) {
-    return 'RM $amount per order';
+    return 'RM $amount ຕໍ່ອໍເດີ';
   }
 
   @override
   String kDispatchPercentOfFare(String percent) {
-    return '$percent% of the fare';
+    return '$percent% ຂອງຄ່າໂດຍສານ';
   }
 
   @override
   String kDispatchPaidByCustomer(String amount) {
-    return '$amount, paid by the customer';
+    return '$amount, ລູກຄ້າຈ່າຍ';
   }
 
   @override
   String kDispatchPaidByDriver(String amount) {
-    return '$amount, paid by the driver';
+    return '$amount, ຄົນຂັບຈ່າຍ';
   }
 
   @override
-  String get kDispatchNoPlatformFee => 'No platform fee';
+  String get kDispatchNoPlatformFee => 'ບໍ່ມີຄ່າທຳນຽມແພລັດຟອມ';
 
   @override
   String kDispatchPercentOfStandFee(String percent) {
-    return '$percent% of the stand fee';
+    return '$percent% ຂອງຄ່າທຳນຽມບ່ອນຈອດ';
   }
 
   @override
-  String get kDispatchEnterLimit => 'Enter the limit.';
+  String get kDispatchEnterLimit => 'ປ້ອນວົງເງິນ.';
 
   @override
   String kDispatchLimitRange(String max) {
-    return 'The limit is RM 0 to RM $max.';
+    return 'ວົງເງິນຢູ່ລະຫວ່າງ RM 0 ຫາ RM $max.';
   }
 
   @override
-  String get kDispatchCreditTopUp => 'Top up to send counter-paid orders';
+  String get kDispatchCreditTopUp => 'ເຕີມເງິນເພື່ອສົ່ງອໍເດີທີ່ຈ່າຍທີ່ເຄົາເຕີ';
 
   @override
   String kDispatchCredit(String balance) {
@@ -31539,2185 +31484,2170 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String kDispatchCreditOfLimit(String balance, String limit) {
-    return 'GET.credit: RM $balance of $limit limit';
+    return 'GET.credit: RM $balance ຈາກວົງເງິນ $limit';
   }
 
   @override
-  String get kDispatchPhoneCall => 'Phone call';
+  String get kDispatchPhoneCall => 'ໂທລະສັບ';
 
   @override
-  String get kDispatchPhoneCallLower => 'phone call';
+  String get kDispatchPhoneCallLower => 'ໂທລະສັບ';
 
   @override
-  String get kDispatchClosedGroup => 'Closed group';
+  String get kDispatchClosedGroup => 'ກຸ່ມປິດ';
 
   @override
-  String get kDispatchClosedGroupHow => 'Only its members get the order.';
+  String get kDispatchClosedGroupHow => 'ສະເພາະສະມາຊິກເທົ່ານັ້ນທີ່ໄດ້ຮັບອໍເດີ.';
 
   @override
-  String get kDispatchOpenGroup => 'Open group';
+  String get kDispatchOpenGroup => 'ກຸ່ມເປີດ';
 
   @override
   String get kDispatchOpenGroupHow =>
-      'Its members get it first for a few seconds, then any nearby driver can take it.';
+      'ສະມາຊິກໄດ້ຮັບກ່ອນບໍ່ເທົ່າໃດວິນາທີ, ຈາກນັ້ນຄົນຂັບໃກ້ຄຽງຄົນໃດກໍຮັບໄດ້.';
 
   @override
-  String get kDispatchFleet => 'Fleet';
+  String get kDispatchFleet => 'ກອງລົດ';
 
   @override
-  String get kDispatchFleetHow =>
-      'Every driver of the fleet gets it, wherever they are.';
+  String get kDispatchFleetHow => 'ຄົນຂັບທຸກຄົນໃນກອງລົດຈະໄດ້ຮັບ, ບໍ່ວ່າຢູ່ໃສ.';
 
   @override
   String kDispatchMembersFirst(String description, String seconds) {
-    return '$description Members first for $seconds s.';
+    return '$description ສະມາຊິກໄດ້ກ່ອນ $seconds ວິນາທີ.';
   }
 
   @override
-  String get kDispatchMall => 'Mall';
+  String get kDispatchMall => 'ສູນການຄ້າ';
 
   @override
-  String get kDispatchHotel => 'Hotel';
+  String get kDispatchHotel => 'ໂຮງແຮມ';
 
   @override
-  String get kDispatchBusTerminal => 'Bus terminal';
+  String get kDispatchBusTerminal => 'ສະຖານີລົດເມ';
 
   @override
-  String get kDispatchTrainStation => 'Train station';
+  String get kDispatchTrainStation => 'ສະຖານີລົດໄຟ';
 
   @override
-  String get kDispatchAirport => 'Airport';
+  String get kDispatchAirport => 'ສະໜາມບິນ';
 
   @override
-  String get kDispatchHospital => 'Hospital';
+  String get kDispatchHospital => 'ໂຮງໝໍ';
 
   @override
-  String get kDispatchEventVenue => 'Event venue';
+  String get kDispatchEventVenue => 'ສະຖານທີ່ຈັດງານ';
 
   @override
-  String get kDispatchOther => 'Other';
+  String get kDispatchOther => 'ອື່ນໆ';
 
   @override
-  String get kDispatchCallCentre => 'Call centre';
+  String get kDispatchCallCentre => 'ສູນບໍລິການທາງໂທລະສັບ';
 
   @override
-  String get kDispatchAssign => 'Assign';
+  String get kDispatchAssign => 'ມອບໝາຍ';
 
   @override
-  String get kDispatchBroadcast => 'Broadcast';
+  String get kDispatchBroadcast => 'ກະຈາຍວຽກ';
 
   @override
-  String get kDispatchFixedFare => 'Fixed fare';
+  String get kDispatchFixedFare => 'ຄ່າໂດຍສານຄົງທີ່';
 
   @override
-  String get kDispatchCancel => 'Cancel';
+  String get kDispatchCancel => 'ຍົກເລີກ';
 
   @override
-  String get kDispatchReassign => 'Reassign';
+  String get kDispatchReassign => 'ມອບໝາຍໃໝ່';
 
   @override
-  String get kDispatchSeeReports => 'See reports';
+  String get kDispatchSeeReports => 'ເບິ່ງລາຍງານ';
 
   @override
-  String get kDispatchGiveName => 'Give the stand a name.';
+  String get kDispatchGiveName => 'ຕັ້ງຊື່ບ່ອນຈອດ.';
 
   @override
-  String get kDispatchCodeRule => 'The short code is 2 to 6 letters or digits.';
+  String get kDispatchCodeRule => 'ລະຫັດຫຍໍ້ມີ 2 ຫາ 6 ຕົວອັກສອນ ຫຼື ຕົວເລກ.';
 
   @override
-  String get kDispatchPickOnMap => 'Pick the stand on the map.';
+  String get kDispatchPickOnMap => 'ເລືອກບ່ອນຈອດໃນແຜນທີ່.';
 
   @override
-  String get kDispatchPercentRange => 'A percentage fee is 0 to 100.';
+  String get kDispatchPercentRange => 'ຄ່າທຳນຽມແບບເປີເຊັນຢູ່ລະຫວ່າງ 0 ຫາ 100.';
 
   @override
-  String get kDispatchMeter => 'Meter';
+  String get kDispatchMeter => 'ມິເຕີ';
 
   @override
-  String get kDispatchAppFare => 'App fare';
+  String get kDispatchAppFare => 'ຄ່າໂດຍສານໃນແອັບ';
 
   @override
-  String get kDispatchFixed => 'Fixed';
+  String get kDispatchFixed => 'ຄົງທີ່';
 
   @override
   String kDispatchMeterFare(String fare) {
-    return 'Meter RM $fare';
+    return 'ມິເຕີ RM $fare';
   }
 
   @override
   String kDispatchAppFareAmount(String fare) {
-    return 'App fare RM $fare';
+    return 'ຄ່າໂດຍສານໃນແອັບ RM $fare';
   }
 
   @override
   String kDispatchFixedFareAmount(String fare) {
-    return 'Fixed RM $fare';
+    return 'ຄົງທີ່ RM $fare';
   }
 
   @override
-  String get kDispatchPaidAtCounter => 'Paid at counter';
+  String get kDispatchPaidAtCounter => 'ຈ່າຍທີ່ເຄົາເຕີ';
 
   @override
-  String get kDispatchCashToDriver => 'Cash to driver';
+  String get kDispatchCashToDriver => 'ເງິນສົດໃຫ້ຄົນຂັບ';
 
   @override
-  String get kDispatchCardEwallet => 'Card / e-wallet';
+  String get kDispatchCardEwallet => 'ບັດ / e-wallet';
 
   @override
-  String get kDispatchScheduled => 'Scheduled';
+  String get kDispatchScheduled => 'ນັດລ່ວງໜ້າ';
 
   @override
-  String get kDispatchWaitingForDriver => 'Waiting for a driver';
+  String get kDispatchWaitingForDriver => 'ລໍຖ້າຄົນຂັບ';
 
   @override
-  String get kDispatchDriverComing => 'Driver coming';
+  String get kDispatchDriverComing => 'ຄົນຂັບກຳລັງມາ';
 
   @override
-  String get kDispatchOnTheWay => 'On the way';
+  String get kDispatchOnTheWay => 'ກຳລັງເດີນທາງ';
 
   @override
-  String get kDispatchDone => 'Done';
+  String get kDispatchDone => 'ສຳເລັດ';
 
   @override
-  String get kDispatchSystem => 'System';
+  String get kDispatchSystem => 'ລະບົບ';
 
   @override
   String kDispatchDriverLine(String name) {
-    return 'Driver: $name';
+    return 'ຄົນຂັບ: $name';
   }
 
   @override
-  String get kDispatchDriverOnTheWay => 'on the way';
+  String get kDispatchDriverOnTheWay => 'ກຳລັງມາ';
 
   @override
   String kDispatchCarLine(String car) {
-    return 'Car: $car';
+    return 'ລົດ: $car';
   }
 
   @override
   String kDispatchPlateLine(String plate) {
-    return 'Plate: $plate';
+    return 'ທະບຽນ: $plate';
   }
 
   @override
   String kDispatchRoute(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup ຫາ $drop';
   }
 
   @override
-  String get kDispatchDriverConfirmed => 'Driver confirmed';
+  String get kDispatchDriverConfirmed => 'ຄົນຂັບຢືນຢັນແລ້ວ';
 
   @override
   String kDispatchWaitingToConfirm(String driver) {
-    return 'Waiting for $driver to confirm';
+    return 'ລໍຖ້າ $driver ຢືນຢັນ';
   }
 
   @override
-  String get kDispatchTheDriver => 'the driver';
+  String get kDispatchTheDriver => 'ຄົນຂັບ';
 
   @override
   String kDispatchGoesOut(String minutes) {
-    return 'Goes out $minutes min before';
+    return 'ສົ່ງອອກ $minutes ນາທີກ່ອນເວລາ';
   }
 
   @override
-  String get kDispatchADriver => 'a driver';
+  String get kDispatchADriver => 'ຄົນຂັບ';
 
   @override
-  String get kDispatchNearbyDrivers => 'nearby drivers';
+  String get kDispatchNearbyDrivers => 'ຄົນຂັບໃກ້ຄຽງ';
 
   @override
-  String get kDispatchAnyNearbyDriver => 'any nearby driver';
+  String get kDispatchAnyNearbyDriver => 'ຄົນຂັບໃກ້ຄຽງຄົນໃດກໍໄດ້';
 
   @override
-  String get kDispatchTheGroup => 'the group';
+  String get kDispatchTheGroup => 'ກຸ່ມ';
 
   @override
   String kDispatchThenAnyone(String group) {
-    return '$group, then anyone nearby';
+    return '$group, ແລ້ວຄົນໃດກໍໄດ້ທີ່ຢູ່ໃກ້';
   }
 
   @override
   String get kDispatchNoGateway =>
-      'No payment gateway set · take it at the counter';
+      'ຍັງບໍ່ໄດ້ຕັ້ງຊ່ອງທາງຈ່າຍເງິນ · ເກັບເງິນທີ່ເຄົາເຕີ';
 
   @override
-  String get kDispatchPayLinkPaid => 'Pay link · Paid';
+  String get kDispatchPayLinkPaid => 'ລິ້ງຈ່າຍເງິນ · ຈ່າຍແລ້ວ';
 
   @override
-  String get kDispatchPayLinkTest => 'Pay link · Test payment (not paid out)';
+  String get kDispatchPayLinkTest =>
+      'ລິ້ງຈ່າຍເງິນ · ການຈ່າຍທົດສອບ (ບໍ່ຈ່າຍອອກ)';
 
   @override
-  String get kDispatchPayLinkPending => 'Pay link · Pending';
+  String get kDispatchPayLinkPending => 'ລິ້ງຈ່າຍເງິນ · ລໍຖ້າດຳເນີນການ';
 
   @override
-  String get kDispatchPayLinkAfterMeter => 'Pay link · after the meter fare';
+  String get kDispatchPayLinkAfterMeter =>
+      'ລິ້ງຈ່າຍເງິນ · ຫຼັງໄດ້ຄ່າໂດຍສານຈາກມິເຕີ';
 
   @override
-  String get kDispatchPayLinkNotSent => 'Pay link · not sent';
+  String get kDispatchPayLinkNotSent => 'ລິ້ງຈ່າຍເງິນ · ຍັງບໍ່ໄດ້ສົ່ງ';
 
   @override
-  String get kDispatchNoAnswer => 'No answer · back to you';
+  String get kDispatchNoAnswer => 'ບໍ່ຕອບ · ກັບມາຫາທ່ານ';
 
   @override
   String kDispatchSentAgo(String seconds) {
-    return 'Sent $seconds s ago';
+    return 'ສົ່ງເມື່ອ $seconds ວິນາທີກ່ອນ';
   }
 
   @override
-  String get kDispatchComing => 'Coming';
+  String get kDispatchComing => 'ກຳລັງມາ';
 
   @override
-  String get kDispatchAtStand => 'At the stand';
+  String get kDispatchAtStand => 'ຢູ່ບ່ອນຈອດ';
 
   @override
-  String get kDispatchNobodyTookIt => 'Nobody took it';
+  String get kDispatchNobodyTookIt => 'ບໍ່ມີໃຜຮັບ';
 
   @override
-  String get kDispatchCancelled => 'Cancelled';
+  String get kDispatchCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kDispatchFree => 'Free';
+  String get kDispatchFree => 'ວ່າງ';
 
   @override
-  String get kDispatchOnATrip => 'On a trip';
+  String get kDispatchOnATrip => 'ຢູ່ລະຫວ່າງຖ້ຽວ';
 
   @override
-  String get kDispatchOffline => 'Offline';
+  String get kDispatchOffline => 'ອອບລາຍ';
 
   @override
-  String get kDispatchSayHowBooked => 'Say how the customer booked.';
+  String get kDispatchSayHowBooked => 'ລະບຸວ່າລູກຄ້າຈອງແນວໃດ.';
 
   @override
-  String get kDispatchFindPickup => 'Find the pickup address.';
+  String get kDispatchFindPickup => 'ຊອກຫາທີ່ຢູ່ຈຸດຮັບ.';
 
   @override
   String get kDispatchPhoneNeedsName =>
-      'A phone booking needs the customer\'s name and phone.';
+      'ການຈອງທາງໂທລະສັບຕ້ອງມີຊື່ ແລະ ເບີໂທລະສັບຂອງລູກຄ້າ.';
 
   @override
   String kDispatchPickTime(String minutes) {
-    return 'Pick a time at least $minutes minutes from now.';
+    return 'ເລືອກເວລາຢ່າງໜ້ອຍ $minutes ນາທີນັບຈາກນີ້.';
   }
 
   @override
-  String get kDispatchSayWhere => 'Say where the customer is going.';
+  String get kDispatchSayWhere => 'ລະບຸວ່າລູກຄ້າຈະໄປໃສ.';
 
   @override
-  String get kDispatchPassengersRange => 'Passengers are 1 to 20.';
+  String get kDispatchPassengersRange => 'ຜູ້ໂດຍສານ 1 ຫາ 20 ຄົນ.';
 
   @override
-  String get kDispatchPhoneWrong => 'The phone number doesn\'t look right.';
+  String get kDispatchPhoneWrong => 'ເບີໂທລະສັບເບິ່ງຄືບໍ່ຖືກຕ້ອງ.';
 
   @override
-  String get kDispatchNoFixedFare => 'You can\'t set a fixed fare here.';
+  String get kDispatchNoFixedFare => 'ທ່ານຕັ້ງຄ່າໂດຍສານຄົງທີ່ຢູ່ນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kDispatchEnterFare => 'Enter the fare.';
+  String get kDispatchEnterFare => 'ປ້ອນຄ່າໂດຍສານ.';
 
   @override
-  String get kDispatchNoAssign => 'You can\'t assign drivers here.';
+  String get kDispatchNoAssign => 'ທ່ານມອບໝາຍຄົນຂັບຢູ່ນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kDispatchPickDriver => 'Pick a driver.';
+  String get kDispatchPickDriver => 'ເລືອກຄົນຂັບ.';
 
   @override
-  String get kDispatchPickGroup => 'Pick a group.';
+  String get kDispatchPickGroup => 'ເລືອກກຸ່ມ.';
 
   @override
-  String get kDispatchNoBroadcast => 'You can\'t broadcast here.';
+  String get kDispatchNoBroadcast => 'ທ່ານກະຈາຍວຽກຢູ່ນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kDispatchAssignedToYou => 'Assigned to you';
+  String get kDispatchAssignedToYou => 'ມອບໝາຍໃຫ້ທ່ານ';
 
   @override
   String kDispatchStandOrder(String group) {
-    return 'Stand order · $group';
+    return 'ອໍເດີບ່ອນຈອດ · $group';
   }
 
   @override
   String kDispatchTicket(String number) {
-    return 'Ticket $number';
+    return 'ປີ້ $number';
   }
 
   @override
-  String get kDispatchAskToJoin => 'Ask to join';
+  String get kDispatchAskToJoin => 'ຂໍເຂົ້າຮ່ວມ';
 
   @override
-  String get kDispatchWaitingApproval => 'Waiting for approval';
+  String get kDispatchWaitingApproval => 'ລໍຖ້າອະນຸມັດ';
 
   @override
-  String get kDispatchMember => 'Member';
+  String get kDispatchMember => 'ສະມາຊິກ';
 
   @override
-  String get kDispatchNotApproved => 'Not approved';
+  String get kDispatchNotApproved => 'ບໍ່ອະນຸມັດ';
 
   @override
-  String get kDispatchFleetOwner => 'the fleet owner';
+  String get kDispatchFleetOwner => 'ເຈົ້າຂອງກອງລົດ';
 
   @override
-  String get kDispatchAnAdmin => 'an admin';
+  String get kDispatchAnAdmin => 'ຜູ້ດູແລລະບົບ';
 
   @override
-  String get wCommonCancel => 'Cancel';
+  String get wCommonCancel => 'ຍົກເລີກ';
 
   @override
-  String get wCommonTryAgain => 'Try again';
+  String get wCommonTryAgain => 'ລອງອີກຄັ້ງ';
 
   @override
-  String get wCommonOk => 'OK';
+  String get wCommonOk => 'ຕົກລົງ';
 
   @override
-  String get wCommonShowDetails => 'Show details';
+  String get wCommonShowDetails => 'ສະແດງລາຍລະອຽດ';
 
   @override
-  String get wCommonHideDetails => 'Hide details';
+  String get wCommonHideDetails => 'ເຊື່ອງລາຍລະອຽດ';
 
   @override
-  String get wCommonSend => 'Send';
+  String get wCommonSend => 'ສົ່ງ';
 
   @override
   String wCommonCouldNotOpen(String url) {
-    return 'Could not open $url';
+    return 'ເປີດ $url ບໍ່ໄດ້';
   }
 
   @override
-  String get wRouteTitleSignIn => 'Sign in';
+  String get wRouteTitleSignIn => 'ເຂົ້າສູ່ລະບົບ';
 
   @override
-  String get wRouteTitleProfilePhoto => 'Profile photo';
+  String get wRouteTitleProfilePhoto => 'ຮູບໂປຣໄຟລ໌';
 
   @override
-  String get wRouteTitleTrips => 'Trips';
+  String get wRouteTitleTrips => 'ການເດີນທາງ';
 
   @override
-  String get wRouteTitleTrip => 'Trip';
+  String get wRouteTitleTrip => 'ຖ້ຽວ';
 
   @override
-  String get wRouteTitleScheduledRides => 'Scheduled rides';
+  String get wRouteTitleScheduledRides => 'ຖ້ຽວທີ່ນັດລ່ວງໜ້າ';
 
   @override
-  String get wRouteTitleYourRide => 'Your ride';
+  String get wRouteTitleYourRide => 'ຖ້ຽວຂອງທ່ານ';
 
   @override
-  String get wRouteTitleWallet => 'Wallet';
+  String get wRouteTitleWallet => 'ກະເປົາເງິນ';
 
   @override
-  String get wRouteTitleTransactionHistory => 'Transaction history';
+  String get wRouteTitleTransactionHistory => 'ປະຫວັດທຸລະກຳ';
 
   @override
-  String get wRouteTitleReceive => 'Receive';
+  String get wRouteTitleReceive => 'ຮັບເງິນ';
 
   @override
-  String get wRouteTitleScanToPay => 'Scan to pay';
+  String get wRouteTitleScanToPay => 'ສະແກນເພື່ອຈ່າຍ';
 
   @override
-  String get wRouteTitleAccount => 'Account';
+  String get wRouteTitleAccount => 'ບັນຊີ';
 
   @override
-  String get wRouteTitleProfile => 'Profile';
+  String get wRouteTitleProfile => 'ໂປຣໄຟລ໌';
 
   @override
-  String get wRouteTitleEditProfile => 'Edit profile';
+  String get wRouteTitleEditProfile => 'ແກ້ໄຂໂປຣໄຟລ໌';
 
   @override
-  String get wRouteTitleSettings => 'Settings';
+  String get wRouteTitleSettings => 'ການຕັ້ງຄ່າ';
 
   @override
-  String get wRouteTitleNotifications => 'Notifications';
+  String get wRouteTitleNotifications => 'ການແຈ້ງເຕືອນ';
 
   @override
-  String get wRouteTitleSafety => 'Safety';
+  String get wRouteTitleSafety => 'ຄວາມປອດໄພ';
 
   @override
-  String get wRouteTitleEmergencyContacts => 'Emergency contacts';
+  String get wRouteTitleEmergencyContacts => 'ຜູ້ຕິດຕໍ່ສຸກເສີນ';
 
   @override
-  String get wRouteTitleSupport => 'Support';
+  String get wRouteTitleSupport => 'ຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
-  String get wRouteTitleHelpAssistant => 'Help assistant';
+  String get wRouteTitleHelpAssistant => 'ຜູ້ຊ່ວຍຕອບຄຳຖາມ';
 
   @override
-  String get wRouteTitleUserGuide => 'User guide';
+  String get wRouteTitleUserGuide => 'ຄູ່ມືຜູ້ໃຊ້';
 
   @override
-  String get wRouteTitleInviteFriends => 'Invite friends';
+  String get wRouteTitleInviteFriends => 'ຊວນໝູ່';
 
   @override
   String get wRouteTitleMyQR => 'My QR';
 
   @override
-  String get wRouteTitleDrive => 'Drive';
+  String get wRouteTitleDrive => 'ຂັບລົດ';
 
   @override
-  String get wRouteTitleEarnings => 'Earnings';
+  String get wRouteTitleEarnings => 'ລາຍໄດ້';
 
   @override
-  String get wRouteTitleTripHistory => 'Trip history';
+  String get wRouteTitleTripHistory => 'ປະຫວັດການເດີນທາງ';
 
   @override
-  String get wRouteTitleMyPermit => 'My permit';
+  String get wRouteTitleMyPermit => 'ໃບອະນຸຍາດຂອງຂ້ອຍ';
 
   @override
-  String get wRouteTitleServices => 'Services';
+  String get wRouteTitleServices => 'ບໍລິການ';
 
   @override
-  String get wRouteTitleMyRideCode => 'My Ride code';
+  String get wRouteTitleMyRideCode => 'ລະຫັດ My Ride';
 
   @override
-  String get wRouteTitleMyGiGSettings => 'myGiG settings';
+  String get wRouteTitleMyGiGSettings => 'ການຕັ້ງຄ່າ myGiG';
 
   @override
-  String get wRouteTitleMyGiGPass => 'myGiG pass';
+  String get wRouteTitleMyGiGPass => 'ບັດຜ່ານ myGiG';
 
   @override
-  String get wRouteTitleScheduledMyGiG => 'Scheduled myGiG';
+  String get wRouteTitleScheduledMyGiG => 'myGiG ທີ່ນັດໄວ້';
 
   @override
-  String get wRouteTitleReassignTheRide => 'Reassign the ride';
+  String get wRouteTitleReassignTheRide => 'ມອບໝາຍຖ້ຽວໃໝ່';
 
   @override
-  String get wRouteTitleTakeOverThisRide => 'Take over this ride?';
+  String get wRouteTitleTakeOverThisRide => 'ຮັບຊ່ວງຖ້ຽວນີ້ບໍ?';
 
   @override
-  String get wRouteTitleMyGiGHotspots => 'myGiG hotspots';
+  String get wRouteTitleMyGiGHotspots => 'ຈຸດຮ້ອນ myGiG';
 
   @override
-  String get wRouteTitleMyGiGDelivery => 'myGiG delivery';
+  String get wRouteTitleMyGiGDelivery => 'ການສົ່ງເຄື່ອງ myGiG';
 
   @override
-  String get wRouteTitleDeliverySettings => 'Delivery settings';
+  String get wRouteTitleDeliverySettings => 'ການຕັ້ງຄ່າການສົ່ງເຄື່ອງ';
 
   @override
-  String get wRouteTitleYourDelivery => 'Your delivery';
+  String get wRouteTitleYourDelivery => 'ການສົ່ງເຄື່ອງຂອງທ່ານ';
 
   @override
-  String get wRouteTitleYourDriverIsChanging => 'Your driver is changing';
+  String get wRouteTitleYourDriverIsChanging => 'ກຳລັງປ່ຽນຄົນຂັບຂອງທ່ານ';
 
   @override
-  String get wRouteTitleAcceptYourRide => 'Accept your ride';
+  String get wRouteTitleAcceptYourRide => 'ຍອມຮັບຖ້ຽວຂອງທ່ານ';
 
   @override
-  String get wRouteTitleBecomeAPartner => 'Become a partner';
+  String get wRouteTitleBecomeAPartner => 'ມາເປັນພາດເນີ';
 
   @override
-  String get wRouteTitleTaxiPermit => 'Taxi permit';
+  String get wRouteTitleTaxiPermit => 'ໃບອະນຸຍາດແທັກຊີ';
 
   @override
-  String get wRouteTitleStatements => 'Statements';
+  String get wRouteTitleStatements => 'ໃບແຈ້ງຍອດ';
 
   @override
-  String get wRouteTitleMyRatings => 'My ratings';
+  String get wRouteTitleMyRatings => 'ຄະແນນຂອງຂ້ອຍ';
 
   @override
-  String get wRouteTitleCurrentTrip => 'Current trip';
+  String get wRouteTitleCurrentTrip => 'ຖ້ຽວປັດຈຸບັນ';
 
   @override
-  String get wRouteTitleMyVehicles => 'My vehicles';
+  String get wRouteTitleMyVehicles => 'ພາຫະນະຂອງຂ້ອຍ';
 
   @override
-  String get wRouteTitleAddVehicle => 'Add vehicle';
+  String get wRouteTitleAddVehicle => 'ເພີ່ມພາຫະນະ';
 
   @override
-  String get wRouteTitleMeter => 'Meter';
+  String get wRouteTitleMeter => 'ມິເຕີ';
 
   @override
-  String get wRouteTitlePrinter => 'Printer';
+  String get wRouteTitlePrinter => 'ເຄື່ອງພິມ';
 
   @override
-  String get wRouteTitleOBDReader => 'OBD reader';
+  String get wRouteTitleOBDReader => 'ເຄື່ອງອ່ານ OBD';
 
   @override
-  String get wRouteTitleVehicleInfo => 'Vehicle info';
+  String get wRouteTitleVehicleInfo => 'ຂໍ້ມູນພາຫະນະ';
 
   @override
-  String get wRouteTitleDestination => 'Destination';
+  String get wRouteTitleDestination => 'ຈຸດໝາຍ';
 
   @override
-  String get wRouteTitleSharedRide => 'Shared ride';
+  String get wRouteTitleSharedRide => 'ຖ້ຽວທີ່ແບ່ງປັນ';
 
   @override
-  String get wRouteTitleYourTrip => 'Your trip';
+  String get wRouteTitleYourTrip => 'ຖ້ຽວຂອງທ່ານ';
 
   @override
-  String get wRouteTitleVerifyStatement => 'Verify statement';
+  String get wRouteTitleVerifyStatement => 'ກວດສອບໃບແຈ້ງຍອດ';
 
   @override
-  String get wRouteTitleDiagnostics => 'Diagnostics';
+  String get wRouteTitleDiagnostics => 'ການວິນິດໄສ';
 
   @override
-  String get wRouteTitleDeleteYourAccount => 'Delete your account';
+  String get wRouteTitleDeleteYourAccount => 'ລຶບບັນຊີຂອງທ່ານ';
 
   @override
   String wCommonDigitCode(String count) {
-    return '$count-digit code';
+    return 'ລະຫັດ $count ຕົວເລກ';
   }
 
   @override
   String get wCommonNoConnection =>
-      'Couldn\'t reach GET.ride. Check your connection and try again.';
+      'ເຊື່ອມຕໍ່ GET.ride ບໍ່ໄດ້. ກວດສອບການເຊື່ອມຕໍ່ແລ້ວລອງອີກຄັ້ງ.';
 
   @override
   String get wCommonTimedOut =>
-      'GET.ride took too long to answer. Try again in a moment.';
+      'GET.ride ຕອບກັບຊ້າເກີນໄປ. ລອງອີກຄັ້ງໃນອີກບໍ່ດົນ.';
 
   @override
-  String get wCommonGenericError => 'Something went wrong. Try again.';
+  String get wCommonGenericError => 'ເກີດຂໍ້ຜິດພາດ. ລອງອີກຄັ້ງ.';
 
   @override
   String get wCommonServerError =>
-      'GET.ride answered with an error. Try again in a moment.';
+      'GET.ride ຕອບກັບພ້ອມຂໍ້ຜິດພາດ. ລອງອີກຄັ້ງໃນອີກບໍ່ດົນ.';
 
   @override
-  String get wCommonIdNumberTakenTitle =>
-      'This ID number is already registered';
+  String get wCommonIdNumberTakenTitle => 'ເລກບັດນີ້ລົງທະບຽນແລ້ວ';
 
   @override
   String get wCommonIdNumberTakenMessage =>
-      'Another GET.ride account uses this ID number. Sign in to that account, or contact support if it isn\'t yours.\n\nID numbers are compared on letters and digits only: 900101-14-5678 and 900101145678 are the same.';
+      'ມີບັນຊີ GET.ride ອື່ນໃຊ້ເລກບັດນີ້. ເຂົ້າສູ່ລະບົບບັນຊີນັ້ນ, ຫຼື ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຖ້າບໍ່ແມ່ນບັນຊີຂອງທ່ານ.\n\nເລກບັດປຽບທຽບສະເພາະຕົວອັກສອນ ແລະ ຕົວເລກ: 900101-14-5678 ແລະ 900101145678 ຖືວ່າຄືກັນ.';
 
   @override
-  String get wCommonContactSupport => 'Contact support';
+  String get wCommonContactSupport => 'ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
-  String get wCommonYoureOnline => 'You\'re online';
+  String get wCommonYoureOnline => 'ທ່ານອອນລາຍຢູ່';
 
   @override
-  String get wCommonGoOfflineToBook => 'Go offline to book a ride.';
+  String get wCommonGoOfflineToBook => 'ອອບລາຍກ່ອນເພື່ອຈອງຖ້ຽວ.';
 
   @override
-  String get wCommonSomethingWentWrong => 'Something went wrong';
+  String get wCommonSomethingWentWrong => 'ເກີດຂໍ້ຜິດພາດ';
 
   @override
-  String get wCommonRetry => 'Retry';
+  String get wCommonRetry => 'ລອງໃໝ່';
 
   @override
-  String get wSideMenuStyleNew => 'New';
+  String get wSideMenuStyleNew => 'ໃໝ່';
 
   @override
   String wSideMenuStyleOn(String name) {
-    return 'GET.ride on $name';
+    return 'GET.ride ເທິງ $name';
   }
 
   @override
   String wSearchSelectSearchIn(String title) {
-    return 'Search $title';
+    return 'ຊອກຫາ$title';
   }
 
   @override
-  String get wSearchSelectSearch => 'Search';
+  String get wSearchSelectSearch => 'ຊອກຫາ';
 
   @override
-  String get wSearchSelectClear => 'Clear';
+  String get wSearchSelectClear => 'ລ້າງ';
 
   @override
   String wSearchSelectChoices(String count) {
-    return '$count choices';
+    return '$count ຕົວເລືອກ';
   }
 
   @override
   String wSearchSelectOf(String shown, String total) {
-    return '$shown of $total';
+    return '$shown ຈາກ $total';
   }
 
   @override
   String wSearchSelectNothingMatches(String query) {
-    return 'Nothing matches \"$query\".';
+    return 'ບໍ່ພົບລາຍການທີ່ກົງກັບ \"$query\".';
   }
 
   @override
-  String get wImageShareCopiedForSharing => 'Copied — paste it anywhere';
+  String get wImageShareCopiedForSharing => 'ສຳເນົາແລ້ວ – ວາງໄດ້ທຸກບ່ອນ';
 
   @override
-  String get wImageShareNotReady =>
-      'Couldn\'t make the image. Please try again.';
+  String get wImageShareNotReady => 'ສ້າງຮູບບໍ່ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.';
 
   @override
   String get wImageShareCopiedForPasting =>
-      'Copied. Paste it in WhatsApp or any app.';
+      'ສຳເນົາແລ້ວ. ວາງໃນ WhatsApp ຫຼື ແອັບໃດກໍໄດ້.';
 
   @override
-  String get wImageShareCouldNotCopy => 'Couldn\'t copy it. Please try again.';
+  String get wImageShareCouldNotCopy => 'ສຳເນົາບໍ່ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.';
 
   @override
-  String get wImageShareSaved => 'Saved the image';
+  String get wImageShareSaved => 'ບັນທຶກຮູບແລ້ວ';
 
   @override
   String wImageShareSavedAnd(String copied) {
-    return 'Saved the image. $copied';
+    return 'ບັນທຶກຮູບແລ້ວ. $copied';
   }
 
   @override
-  String get wImageShareCouldNotShare =>
-      'Couldn\'t share the image. Please try again.';
+  String get wImageShareCouldNotShare => 'ແບ່ງປັນຮູບບໍ່ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.';
 
   @override
-  String get wImageShareShare => 'Share';
+  String get wImageShareShare => 'ແບ່ງປັນ';
 
   @override
-  String get wImageShareDownload => 'Download';
+  String get wImageShareDownload => 'ດາວໂຫຼດ';
 
   @override
-  String get wImageShareSaveImage => 'Save image';
+  String get wImageShareSaveImage => 'ບັນທຶກຮູບ';
 
   @override
   String get wInAppPageNotStored =>
-      'This file is not stored by GET.ride, so it was not opened.';
+      'GET.ride ບໍ່ໄດ້ເກັບໄຟລ໌ນີ້, ຈຶ່ງບໍ່ໄດ້ເປີດ.';
 
   @override
-  String get wInAppPagePayment => 'Payment';
+  String get wInAppPagePayment => 'ການຈ່າຍເງິນ';
 
   @override
   String get wInAppPagePhoneApp =>
-      'This payment method opens in the GET.ride phone app.';
+      'ວິທີຈ່າຍເງິນນີ້ເປີດໃນແອັບ GET.ride ເທິງໂທລະສັບ.';
 
   @override
-  String get wInAppPageOpeningPayment => 'Opening the payment page…';
+  String get wInAppPageOpeningPayment => 'ກຳລັງເປີດໜ້າຈ່າຍເງິນ…';
 
   @override
-  String get wInAppPagePictureFailed => 'This picture could not be loaded.';
+  String get wInAppPagePictureFailed => 'ໂຫຼດຮູບນີ້ບໍ່ໄດ້.';
 
   @override
-  String get wInAppPageDocumentFailed => 'This document could not be loaded.';
+  String get wInAppPageDocumentFailed => 'ໂຫຼດເອກະສານນີ້ບໍ່ໄດ້.';
 
   @override
-  String get wVoiceNoteCouldNotPlay => 'Couldn\'t play that voice note.';
+  String get wVoiceNoteCouldNotPlay => 'ຫຼິ້ນຂໍ້ຄວາມສຽງນັ້ນບໍ່ໄດ້.';
 
   @override
-  String get wVoiceNotePause => 'Pause';
+  String get wVoiceNotePause => 'ຢຸດຊົ່ວຄາວ';
 
   @override
-  String get wVoiceNotePlay => 'Play voice note';
+  String get wVoiceNotePlay => 'ຫຼິ້ນຂໍ້ຄວາມສຽງ';
 
   @override
-  String get wVoiceNoteVoiceNote => 'Voice note';
+  String get wVoiceNoteVoiceNote => 'ຂໍ້ຄວາມສຽງ';
 
   @override
-  String get wVoiceNoteDelete => 'Delete recording';
+  String get wVoiceNoteDelete => 'ລຶບການບັນທຶກ';
 
   @override
   String wVoiceNoteRecordingUpTo(String duration) {
-    return 'Recording… up to $duration';
+    return 'ກຳລັງບັນທຶກ… ສູງສຸດ $duration';
   }
 
   @override
-  String get wVoiceNoteSend => 'Send voice note';
+  String get wVoiceNoteSend => 'ສົ່ງຂໍ້ຄວາມສຽງ';
 
   @override
-  String get wDocCameraOpening => 'Opening the camera';
+  String get wDocCameraOpening => 'ກຳລັງເປີດກ້ອງ';
 
   @override
-  String get wDocCameraHoldStill => 'Hold still';
+  String get wDocCameraHoldStill => 'ຖືໄວ້ນິ້ງໆ';
 
   @override
-  String get wDocCameraFitPage =>
-      'Fit the whole page in the frame, then take the photo';
+  String get wDocCameraFitPage => 'ຈັດໃຫ້ທັງໜ້າຢູ່ໃນກອບ, ແລ້ວຖ່າຍຮູບ';
 
   @override
   String get wDocCameraNoCamera =>
-      'This device has no camera we can use. Choose a photo from the gallery instead.';
+      'ອຸປະກອນນີ້ບໍ່ມີກ້ອງທີ່ໃຊ້ໄດ້. ເລືອກຮູບຈາກຄັງຮູບແທນ.';
 
   @override
-  String get wDocCameraTakeFailed => 'Couldn\'t take the photo. Try again.';
+  String get wDocCameraTakeFailed => 'ຖ່າຍຮູບບໍ່ໄດ້. ລອງອີກຄັ້ງ.';
 
   @override
   String get wDocCameraTip =>
-      'Lay the page flat in good light, with no glare, and hold the phone straight above it.';
+      'ວາງເອກະສານໃຫ້ພຽງໃນບ່ອນທີ່ແຈ້ງ, ບໍ່ມີແສງສະທ້ອນ, ແລະ ຖືໂທລະສັບຊື່ຢູ່ເໜືອເອກະສານ.';
 
   @override
-  String get wDocCameraTakePhoto => 'Take the photo';
+  String get wDocCameraTakePhoto => 'ຖ່າຍຮູບ';
 
   @override
-  String get wDocCameraNoBrowserCheck =>
-      'The page check isn\'t available in a browser.';
+  String get wDocCameraNoBrowserCheck => 'ການກວດໜ້າເອກະສານໃຊ້ໃນບຣາວເຊີບໍ່ໄດ້.';
 
   @override
-  String get wConnectionStatusDialogConnected => 'Connected';
+  String get wConnectionStatusDialogConnected => 'ເຊື່ອມຕໍ່ແລ້ວ';
 
   @override
-  String get wConnectionStatusDialogNotConnected => 'Not connected to server';
+  String get wConnectionStatusDialogNotConnected => 'ບໍ່ໄດ້ເຊື່ອມຕໍ່ກັບເຊີບເວີ';
 
   @override
   String get wConnectionStatusDialogConnectedBody =>
-      'Successfully connected to the server.';
+      'ເຊື່ອມຕໍ່ກັບເຊີບເວີສຳເລັດ.';
 
   @override
   String get wConnectionStatusDialogNotConnectedBody =>
-      'Some features may not work until it is back.';
+      'ບາງຄຸນສົມບັດອາດໃຊ້ບໍ່ໄດ້ຈົນກວ່າຈະກັບມາເຊື່ອມຕໍ່.';
 
   @override
   String get wConnectionStatusDialogRebuild =>
-      'Rebuild required: the server address or key is missing from this build.';
+      'ຕ້ອງສ້າງແອັບໃໝ່: ບິວນີ້ບໍ່ມີທີ່ຢູ່ ຫຼື ຄີຂອງເຊີບເວີ.';
 
   @override
-  String get wConnectionStatusDialogWhatHappened => 'What happened';
+  String get wConnectionStatusDialogWhatHappened => 'ເກີດຫຍັງຂຶ້ນ';
 
   @override
-  String get wConnectionStatusDialogDiagnose => 'Diagnose';
+  String get wConnectionStatusDialogDiagnose => 'ວິນິດໄສ';
 
   @override
-  String get wConnectionStatusDialogContinue => 'Continue';
+  String get wConnectionStatusDialogContinue => 'ສືບຕໍ່';
 
   @override
-  String get wVehicleColourFieldBodyColour => 'Vehicle body colour';
+  String get wVehicleColourFieldBodyColour => 'ສີຕົວລົດ';
 
   @override
-  String get wVehicleColourFieldMoreThanOne =>
-      'Is the body of the vehicle more than one colour?';
+  String get wVehicleColourFieldMoreThanOne => 'ຕົວລົດມີຫຼາຍກວ່າໜຶ່ງສີບໍ?';
 
   @override
-  String get wVehicleColourFieldTwo => 'Yes, two colours';
+  String get wVehicleColourFieldTwo => 'ແມ່ນ, ສອງສີ';
 
   @override
-  String get wVehicleColourFieldOne => 'No, one colour';
+  String get wVehicleColourFieldOne => 'ບໍ່, ສີດຽວ';
 
   @override
-  String get wVehicleColourFieldPickMain => 'Pick the main colour';
+  String get wVehicleColourFieldPickMain => 'ເລືອກສີຫຼັກ';
 
   @override
-  String get wVehicleColourFieldPickColour => 'Pick the colour';
+  String get wVehicleColourFieldPickColour => 'ເລືອກສີ';
 
   @override
-  String get wVehicleColourFieldPickSecond => 'Pick the second colour';
+  String get wVehicleColourFieldPickSecond => 'ເລືອກສີທີສອງ';
 
   @override
-  String get wVehicleColourFieldColour => 'Colour';
+  String get wVehicleColourFieldColour => 'ສີ';
 
   @override
   String wVehicleColourFieldWas(String colour) {
-    return 'Was: $colour. Pick it from the list.';
+    return 'ເດີມ: $colour. ເລືອກຈາກລາຍການ.';
   }
 
   @override
   String wVehicleColourFieldNotOnList(String colour) {
-    return '\"$colour\" is not on the list. Pick it again.';
+    return '\"$colour\" ບໍ່ຢູ່ໃນລາຍການ. ເລືອກໃໝ່ອີກຄັ້ງ.';
   }
 
   @override
-  String get wVehicleColourFieldPickA => 'Pick a colour';
+  String get wVehicleColourFieldPickA => 'ເລືອກສີ';
 
   @override
-  String get wDropChangePromptChangeQ => 'Change drop-off?';
+  String get wDropChangePromptChangeQ => 'ປ່ຽນຈຸດສົ່ງບໍ?';
 
   @override
-  String get wDropChangePromptWantsTo =>
-      'The passenger wants to change the drop-off to:';
+  String get wDropChangePromptWantsTo => 'ຜູ້ໂດຍສານຕ້ອງການປ່ຽນຈຸດສົ່ງເປັນ:';
 
   @override
-  String get wDropChangePromptReject => 'Reject';
+  String get wDropChangePromptReject => 'ປະຕິເສດ';
 
   @override
-  String get wDropChangePromptAccept => 'Accept';
+  String get wDropChangePromptAccept => 'ຍອມຮັບ';
 
   @override
-  String get wDropChangePromptChange => 'Change drop-off';
+  String get wDropChangePromptChange => 'ປ່ຽນຈຸດສົ່ງ';
 
   @override
   String wDropChangePromptWas(String place) {
-    return 'was $place';
+    return 'ເດີມ $place';
   }
 
   @override
-  String get wDropChangePromptSameFareNow =>
-      'The fare stays the same. This applies straight away.';
+  String get wDropChangePromptSameFareNow => 'ຄ່າໂດຍສານເທົ່າເດີມ. ມີຜົນທັນທີ.';
 
   @override
   String get wDropChangePromptSameFareWait =>
-      'The fare stays the same. Your driver needs to accept the new drop-off first.';
+      'ຄ່າໂດຍສານເທົ່າເດີມ. ຄົນຂັບຕ້ອງຍອມຮັບຈຸດສົ່ງໃໝ່ກ່ອນ.';
 
   @override
-  String get wDropChangePromptNow => 'This applies straight away.';
+  String get wDropChangePromptNow => 'ມີຜົນທັນທີ.';
 
   @override
   String get wDropChangePromptWait =>
-      'Your driver needs to accept the new drop-off and fare first.';
+      'ຄົນຂັບຕ້ອງຍອມຮັບຈຸດສົ່ງ ແລະ ຄ່າໂດຍສານໃໝ່ກ່ອນ.';
 
   @override
-  String get wDropChangePromptKeep => 'Keep original';
+  String get wDropChangePromptKeep => 'ຮັກສາຈຸດເດີມ';
 
   @override
-  String get wDropChangePromptRequest => 'Request change';
+  String get wDropChangePromptRequest => 'ຂໍປ່ຽນ';
 
   @override
-  String get wLiveSelfieCheckFailedTitle => 'The face check couldn\'t start';
+  String get wLiveSelfieCheckFailedTitle => 'ເລີ່ມການກວດໃບໜ້າບໍ່ໄດ້';
 
   @override
   String get wLiveSelfieCheckFailedBody =>
-      'The selfie is taken once you follow the moves on the screen, checked on this phone. Close other apps using the camera, allow camera access for GET.ride, then try again.';
+      'ເຊວຟີຈະຖ່າຍເມື່ອທ່ານເຮັດຕາມທ່າທາງເທິງໜ້າຈໍ, ແລະ ກວດເທິງໂທລະສັບເຄື່ອງນີ້. ປິດແອັບອື່ນທີ່ໃຊ້ກ້ອງ, ອະນຸຍາດໃຫ້ GET.ride ເຂົ້າເຖິງກ້ອງ, ແລ້ວລອງອີກຄັ້ງ.';
 
   @override
-  String get wLiveSelfieLookAtCamera =>
-      'Look at the camera, then take the photo';
+  String get wLiveSelfieLookAtCamera => 'ເບິ່ງກ້ອງ, ແລ້ວຖ່າຍຮູບ';
 
   @override
   String get wLiveSelfieNoCamera =>
-      'This device has no camera we can use. Choose a clear photo of your face.';
+      'ອຸປະກອນນີ້ບໍ່ມີກ້ອງທີ່ໃຊ້ໄດ້. ເລືອກຮູບໃບໜ້າທີ່ຊັດເຈນ.';
 
   @override
-  String get wLiveSelfieCheckFailedHint => 'The face check couldn\'t start.';
+  String get wLiveSelfieCheckFailedHint => 'ເລີ່ມການກວດໃບໜ້າບໍ່ໄດ້.';
 
   @override
-  String get wLiveSelfieTitle => 'Take a selfie';
+  String get wLiveSelfieTitle => 'ຖ່າຍເຊວຟີ';
 
   @override
   String wLiveSelfieStepLine(String step) {
-    return '$step · Checked on this phone, to show it is really you.';
+    return '$step · ກວດເທິງໂທລະສັບເຄື່ອງນີ້, ເພື່ອຢືນຢັນວ່າແມ່ນທ່ານແທ້.';
   }
 
   @override
-  String get wLiveSelfieTakePhoto => 'Take photo';
+  String get wLiveSelfieTakePhoto => 'ຖ່າຍຮູບ';
 
   @override
   String get wLiveSelfieTip =>
-      'Face the light, hold the phone at eye level and keep your whole face in the frame.';
+      'ຫັນໜ້າເຂົ້າຫາແສງ, ຖືໂທລະສັບລະດັບສາຍຕາ ແລະ ໃຫ້ໃບໜ້າທັງໝົດຢູ່ໃນກອບ.';
 
   @override
-  String get wLiveSelfieChoosePhoto => 'Choose a photo';
+  String get wLiveSelfieChoosePhoto => 'ເລືອກຮູບ';
 
   @override
   String get wLiveSelfieNoBrowserCheck =>
-      'The live check isn\'t available in a browser. The photo is marked as not checked.';
+      'ການກວດສົດໃຊ້ໃນບຣາວເຊີບໍ່ໄດ້. ຮູບຈະຖືກໝາຍວ່າຍັງບໍ່ໄດ້ກວດ.';
 
   @override
-  String get wLiveSelfiePhoto => 'Photo';
+  String get wLiveSelfiePhoto => 'ຮູບຖ່າຍ';
 
   @override
   String wLiveSelfieMoveOf(String n, String total) {
-    return 'Move $n of $total';
+    return 'ທ່າທີ $n ຈາກ $total';
   }
 
   @override
-  String get wRideRatingCardUnavailable => 'Ratings aren\'t available yet.';
+  String get wRideRatingCardUnavailable => 'ຍັງໃຫ້ຄະແນນບໍ່ໄດ້.';
 
   @override
-  String get wRideRatingCardRateDriver => 'Rate your driver';
+  String get wRideRatingCardRateDriver => 'ໃຫ້ຄະແນນຄົນຂັບ';
 
   @override
   String wRideRatingCardRateName(String name) {
-    return 'Rate $name';
+    return 'ໃຫ້ຄະແນນ $name';
   }
 
   @override
-  String get wRideRatingCardYourRating => 'Your rating ';
+  String get wRideRatingCardYourRating => 'ຄະແນນຂອງທ່ານ ';
 
   @override
-  String get wRideRatingCardEdit => 'Edit';
+  String get wRideRatingCardEdit => 'ແກ້ໄຂ';
 
   @override
-  String get wRideRatingCardHowWas => 'How was your trip?';
+  String get wRideRatingCardHowWas => 'ຖ້ຽວນີ້ເປັນແນວໃດ?';
 
   @override
-  String get wRideRatingCardOneStar => '1 star';
+  String get wRideRatingCardOneStar => '1 ດາວ';
 
   @override
   String wRideRatingCardStars(String count) {
-    return '$count stars';
+    return '$count ດາວ';
   }
 
   @override
-  String get wRideRatingCardTapStar => 'Tap a star. It saves straight away.';
+  String get wRideRatingCardTapStar => 'ແຕະດາວ. ລະບົບຈະບັນທຶກທັນທີ.';
 
   @override
-  String get wRideRatingCardSkip => 'Skip';
+  String get wRideRatingCardSkip => 'ຂ້າມ';
 
   @override
   String get wRideRatingCardTagsNote =>
-      'Tags save a moment after you tap them. Your driver sees totals only, never who.';
+      'ແທັກຈະບັນທຶກຫຼັງຈາກແຕະບຶດໜຶ່ງ. ຄົນຂັບເຫັນສະເພາະຍອດລວມ, ບໍ່ເຫັນວ່າແມ່ນໃຜ.';
 
   @override
-  String get wRideRatingCardComment => 'Comment (optional)';
+  String get wRideRatingCardComment => 'ຄຳເຫັນ (ບໍ່ບັງຄັບ)';
 
   @override
-  String get wRideRatingCardCommentHint => 'Anything your driver should know?';
+  String get wRideRatingCardCommentHint => 'ມີຫຍັງທີ່ຄົນຂັບຄວນຮູ້ບໍ?';
 
   @override
-  String get wRideRatingCardSavedAsYouWrite => 'Saved as you write.';
+  String get wRideRatingCardSavedAsYouWrite => 'ບັນທຶກຂະນະທີ່ທ່ານພິມ.';
 
   @override
-  String get wRideRatingCardSaving => 'Saving…';
+  String get wRideRatingCardSaving => 'ກຳລັງບັນທຶກ…';
 
   @override
-  String get wRideRatingCardSaved => 'Rating saved';
+  String get wRideRatingCardSaved => 'ບັນທຶກຄະແນນແລ້ວ';
 
   @override
-  String get wTripSafetyGetHelp => 'Get help';
+  String get wTripSafetyGetHelp => 'ຂໍຄວາມຊ່ວຍເຫຼືອ';
 
   @override
   String get wTripSafetyDriverTold =>
-      'Your driver has been told. You\'ll hear back here.';
+      'ແຈ້ງຄົນຂັບແລ້ວ. ທ່ານຈະໄດ້ຮັບຄຳຕອບຢູ່ນີ້.';
 
   @override
-  String get wTripSafetyLeftSomething => 'Left something behind?';
+  String get wTripSafetyLeftSomething => 'ລືມເຄື່ອງໄວ້ບໍ?';
 
   @override
-  String get wTripSafetyTellDriver =>
-      'Tell your driver what you left in the car.';
+  String get wTripSafetyTellDriver => 'ບອກຄົນຂັບວ່າທ່ານລືມຫຍັງໄວ້ໃນລົດ.';
 
   @override
-  String get wTripSafetyReport => 'Report';
+  String get wTripSafetyReport => 'ແຈ້ງ';
 
   @override
   String wTripSafetyDriverNote(String note) {
-    return 'Driver: $note';
+    return 'ຄົນຂັບ: $note';
   }
 
   @override
-  String get wTripSafetyWhatLeft => 'What did you leave behind?';
+  String get wTripSafetyWhatLeft => 'ທ່ານລືມຫຍັງໄວ້?';
 
   @override
-  String get wTripSafetyLostHint => 'e.g. black umbrella, back seat';
+  String get wTripSafetyLostHint => 'ເຊັ່ນ: ຄັນຮົ່ມສີດຳ, ບ່ອນນັ່ງຫຼັງ';
 
   @override
-  String get wTripSafetyOnePassengerLeft => 'A passenger left something behind';
+  String get wTripSafetyOnePassengerLeft => 'ຜູ້ໂດຍສານລືມເຄື່ອງໄວ້';
 
   @override
   String wTripSafetyPassengersLeft(String count) {
-    return '$count passengers left something behind';
+    return 'ຜູ້ໂດຍສານ $count ຄົນລືມເຄື່ອງໄວ້';
   }
 
   @override
-  String get wTripSafetyCheckCar => 'Check your car and answer.';
+  String get wTripSafetyCheckCar => 'ກວດເບິ່ງລົດຂອງທ່ານແລ້ວຕອບກັບ.';
 
   @override
-  String get wTripSafetyNotFound => 'Not found';
+  String get wTripSafetyNotFound => 'ບໍ່ພົບ';
 
   @override
-  String get wTripSafetyFoundIt => 'Found it';
+  String get wTripSafetyFoundIt => 'ພົບແລ້ວ';
 
   @override
-  String get wTripSafetyReturned => 'Returned';
+  String get wTripSafetyReturned => 'ສົ່ງຄືນແລ້ວ';
 
   @override
   String get wTripSafetyHowGetBack =>
-      'How can the passenger get it back? (optional)';
+      'ຜູ້ໂດຍສານຈະຮັບເຄື່ອງຄືນໄດ້ແນວໃດ? (ບໍ່ບັງຄັບ)';
 
   @override
-  String get wTripSafetyHowReturned => 'How was it returned? (optional)';
+  String get wTripSafetyHowReturned => 'ສົ່ງຄືນແນວໃດ? (ບໍ່ບັງຄັບ)';
 
   @override
-  String get wAppBuildWidgetsTagline => 'Your ride, your way.';
+  String get wAppBuildWidgetsTagline => 'ຖ້ຽວຂອງທ່ານ, ໃນແບບຂອງທ່ານ.';
 
   @override
-  String get wAppBuildWidgetsForIphone => 'For iPhone';
+  String get wAppBuildWidgetsForIphone => 'ສຳລັບ iPhone';
 
   @override
-  String get wAppBuildWidgetsForAndroid => 'For Android';
+  String get wAppBuildWidgetsForAndroid => 'ສຳລັບ Android';
 
   @override
   String wAppBuildWidgetsInstall(String version) {
-    return 'Install $version';
+    return 'ຕິດຕັ້ງ $version';
   }
 
   @override
   String get wAppBuildWidgetsOlderPhone =>
-      'Older phone, or it won\'t install? Download the 32-bit version';
+      'ໂທລະສັບລຸ້ນເກົ່າ ຫຼື ຕິດຕັ້ງບໍ່ໄດ້? ດາວໂຫຼດເວີຊັນ 32 ບິດ';
 
   @override
   String get wAppBuildWidgetsNewerPhone =>
-      'Newer phone? Download the 64-bit version';
+      'ໂທລະສັບລຸ້ນໃໝ່? ດາວໂຫຼດເວີຊັນ 64 ບິດ';
 
   @override
   String wAppBuildWidgetsDownload(String file) {
-    return 'Download $file';
+    return 'ດາວໂຫຼດ $file';
   }
 
   @override
-  String get wPermitBoardViewCouldNotLoad => 'Could not load permits';
+  String get wPermitBoardViewCouldNotLoad => 'ໂຫຼດໃບອະນຸຍາດບໍ່ໄດ້';
 
   @override
-  String get wPermitBoardViewPending => 'Pending';
+  String get wPermitBoardViewPending => 'ລໍຖ້າດຳເນີນການ';
 
   @override
-  String get wPermitBoardViewTemporary => 'Temporary';
+  String get wPermitBoardViewTemporary => 'ຊົ່ວຄາວ';
 
   @override
-  String get wPermitBoardViewApproved => 'Approved';
+  String get wPermitBoardViewApproved => 'ອະນຸມັດແລ້ວ';
 
   @override
-  String get wPermitBoardViewSearchHint => 'Search plate, driver or permit';
+  String get wPermitBoardViewSearchHint => 'ຊອກຫາທະບຽນ, ຄົນຂັບ ຫຼື ໃບອະນຸຍາດ';
 
   @override
-  String get wPermitBoardViewNothingMatches => 'Nothing matches.';
+  String get wPermitBoardViewNothingMatches => 'ບໍ່ພົບລາຍການທີ່ກົງກັນ.';
 
   @override
-  String get wPermitBoardViewNoRequests => 'No permit requests';
+  String get wPermitBoardViewNoRequests => 'ບໍ່ມີຄຳຂໍໃບອະນຸຍາດ';
 
   @override
   String get wPermitBoardViewNoRequestsBody =>
-      'Drivers ask for a missing vehicle permit from My permit. Vehicles whose temporary exemption ended without a permit appear here too.';
+      'ຄົນຂັບຂໍໃບອະນຸຍາດພາຫະນະທີ່ຂາດໄດ້ຈາກໜ້າ ໃບອະນຸຍາດຂອງຂ້ອຍ. ພາຫະນະທີ່ການຍົກເວັ້ນຊົ່ວຄາວສິ້ນສຸດໂດຍບໍ່ມີໃບອະນຸຍາດຈະສະແດງຢູ່ນີ້ນຳ.';
 
   @override
-  String get wPermitBoardViewNoTemporary => 'No temporary exemptions';
+  String get wPermitBoardViewNoTemporary => 'ບໍ່ມີການຍົກເວັ້ນຊົ່ວຄາວ';
 
   @override
   String get wPermitBoardViewNoTemporaryBody =>
-      'Vehicles allowed online without their permit for a while appear here.';
+      'ພາຫະນະທີ່ໄດ້ຮັບອະນຸຍາດໃຫ້ອອນລາຍໂດຍບໍ່ມີໃບອະນຸຍາດຊົ່ວຄາວຈະສະແດງຢູ່ນີ້.';
 
   @override
-  String get wPermitBoardViewNoApproved => 'No approved permits';
+  String get wPermitBoardViewNoApproved => 'ບໍ່ມີໃບອະນຸຍາດທີ່ອະນຸມັດແລ້ວ';
 
   @override
   String get wPermitBoardViewNoApprovedBody =>
-      'Vehicle permits on file appear here.';
+      'ໃບອະນຸຍາດພາຫະນະທີ່ມີໃນລະບົບຈະສະແດງຢູ່ນີ້.';
 
   @override
-  String get wPermitBoardViewTheVehicle => 'the vehicle';
+  String get wPermitBoardViewTheVehicle => 'ພາຫະນະ';
 
   @override
   String wPermitBoardViewSaved(String permit) {
-    return '$permit saved. The driver has been told.';
+    return 'ບັນທຶກ $permit ແລ້ວ. ແຈ້ງຄົນຂັບແລ້ວ.';
   }
 
   @override
-  String get wPermitBoardViewPermit => 'Permit';
+  String get wPermitBoardViewPermit => 'ໃບອະນຸຍາດ';
 
   @override
   String wPermitBoardViewExemptGiven(String vehicle) {
-    return 'Temporary exemption given to $vehicle. The driver has been told.';
+    return 'ໃຫ້ການຍົກເວັ້ນຊົ່ວຄາວແກ່ $vehicle ແລ້ວ. ແຈ້ງຄົນຂັບແລ້ວ.';
   }
 
   @override
   String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
-    return 'Temporary exemption given to $vehicle until $date. The driver has been told.';
+    return 'ໃຫ້ການຍົກເວັ້ນຊົ່ວຄາວແກ່ $vehicle ຮອດ $date ແລ້ວ. ແຈ້ງຄົນຂັບແລ້ວ.';
   }
 
   @override
-  String get wPermitBoardViewEndQ => 'End the exemption?';
+  String get wPermitBoardViewEndQ => 'ສິ້ນສຸດການຍົກເວັ້ນບໍ?';
 
   @override
   String wPermitBoardViewEndBody(String vehicle) {
-    return '$vehicle will need its permit to go online again. The driver will be told.';
+    return '$vehicle ຕ້ອງມີໃບອະນຸຍາດຈຶ່ງຈະອອນລາຍໄດ້ອີກ. ຈະແຈ້ງຄົນຂັບ.';
   }
 
   @override
-  String get wPermitBoardViewTheVehicleCap => 'The vehicle';
+  String get wPermitBoardViewTheVehicleCap => 'ພາຫະນະ';
 
   @override
-  String get wPermitBoardViewEndExemption => 'End exemption';
+  String get wPermitBoardViewEndExemption => 'ສິ້ນສຸດການຍົກເວັ້ນ';
 
   @override
-  String get wPermitBoardViewEnded =>
-      'Exemption ended. The driver has been told.';
+  String get wPermitBoardViewEnded => 'ສິ້ນສຸດການຍົກເວັ້ນແລ້ວ. ແຈ້ງຄົນຂັບແລ້ວ.';
 
   @override
-  String get wPermitBoardViewPermitLower => 'permit';
+  String get wPermitBoardViewPermitLower => 'ໃບອະນຸຍາດ';
 
   @override
   String wPermitBoardViewRevokeQ(String permit) {
-    return 'Revoke the $permit?';
+    return 'ຖອນ$permitບໍ?';
   }
 
   @override
   String wPermitBoardViewRevokeBody(String vehicle) {
-    return 'It is removed from $vehicle. Where the permit is required, the driver can\'t go online until a new one is uploaded or an exemption is given. The driver will be told.';
+    return 'ຈະຖືກເອົາອອກຈາກ $vehicle. ໃນບ່ອນທີ່ຕ້ອງມີໃບອະນຸຍາດ, ຄົນຂັບຈະອອນລາຍບໍ່ໄດ້ຈົນກວ່າຈະອັບໂຫຼດໃບໃໝ່ ຫຼື ໄດ້ຮັບການຍົກເວັ້ນ. ຈະແຈ້ງຄົນຂັບ.';
   }
 
   @override
-  String get wPermitBoardViewRevoke => 'Revoke';
+  String get wPermitBoardViewRevoke => 'ຖອນ';
 
   @override
   String wPermitBoardViewRevokedExempt(String date) {
-    return 'Permit revoked. Temporary exemption until $date. The driver has been told.';
+    return 'ຖອນໃບອະນຸຍາດແລ້ວ. ຍົກເວັ້ນຊົ່ວຄາວຮອດ $date. ແຈ້ງຄົນຂັບແລ້ວ.';
   }
 
   @override
-  String get wPermitBoardViewRevoked =>
-      'Permit revoked. The driver has been told.';
+  String get wPermitBoardViewRevoked => 'ຖອນໃບອະນຸຍາດແລ້ວ. ແຈ້ງຄົນຂັບແລ້ວ.';
 
   @override
-  String get wPermitBoardViewErrSettled =>
-      'This request has already been settled.';
+  String get wPermitBoardViewErrSettled => 'ຄຳຂໍນີ້ໄດ້ຮັບການຈັດການແລ້ວ.';
 
   @override
   String get wPermitBoardViewErrNotExempt =>
-      'This vehicle is no longer on an exemption.';
+      'ພາຫະນະນີ້ບໍ່ໄດ້ຮັບການຍົກເວັ້ນແລ້ວ.';
 
   @override
-  String get wPermitBoardViewErrNotFound => 'That permit is no longer on file.';
+  String get wPermitBoardViewErrNotFound => 'ໃບອະນຸຍາດນັ້ນບໍ່ມີໃນລະບົບແລ້ວ.';
 
   @override
-  String get wPermitBoardViewErrBadDays => 'Choose between 1 and 365 days.';
+  String get wPermitBoardViewErrBadDays => 'ເລືອກລະຫວ່າງ 1 ຫາ 365 ມື້.';
 
   @override
-  String get wPermitBoardViewErrScope => 'This vehicle isn\'t in your scope.';
+  String get wPermitBoardViewErrScope => 'ພາຫະນະນີ້ບໍ່ຢູ່ໃນຂອບເຂດຂອງທ່ານ.';
 
   @override
   String get wPermitBoardViewErrNotAllowed =>
-      'You can\'t do this for this vehicle.';
+      'ທ່ານເຮັດລາຍການນີ້ກັບພາຫະນະນີ້ບໍ່ໄດ້.';
 
   @override
-  String get wPermitBoardViewErrOther => 'Couldn\'t do that. Try again.';
+  String get wPermitBoardViewErrOther => 'ເຮັດລາຍການບໍ່ໄດ້. ລອງອີກຄັ້ງ.';
 
   @override
-  String get wPermitBoardViewAsked => 'asked';
+  String get wPermitBoardViewAsked => 'ຂໍແລ້ວ';
 
   @override
   String wPermitBoardViewAskedBy(String name) {
-    return 'asked by $name';
+    return 'ຂໍໂດຍ $name';
   }
 
   @override
   String wPermitBoardViewAskedOn(String date) {
-    return 'asked on $date';
+    return 'ຂໍເມື່ອ $date';
   }
 
   @override
   String wPermitBoardViewAskedByOn(String name, String date) {
-    return 'asked by $name on $date';
+    return 'ຂໍໂດຍ $name ເມື່ອ $date';
   }
 
   @override
   String wPermitBoardViewExemptionEnded(String name, String date) {
-    return '$name · exemption ended $date';
+    return '$name · ການຍົກເວັ້ນສິ້ນສຸດ $date';
   }
 
   @override
-  String get wPermitBoardViewDriver => 'Driver';
+  String get wPermitBoardViewDriver => 'ຄົນຂັບ';
 
   @override
   String wPermitBoardViewExemptUntil(String name, String date) {
-    return '$name · exempt until $date';
+    return '$name · ຍົກເວັ້ນຮອດ $date';
   }
 
   @override
   String wPermitBoardViewBy(String name) {
-    return 'by $name';
+    return 'ໂດຍ $name';
   }
 
   @override
   String wPermitBoardViewNo(String number) {
-    return 'No. $number';
+    return 'ເລກທີ $number';
   }
 
   @override
   String wPermitBoardViewExpired(String date) {
-    return 'expired $date';
+    return 'ໝົດອາຍຸ $date';
   }
 
   @override
   String wPermitBoardViewValidUntil(String date) {
-    return 'valid until $date';
+    return 'ໃຊ້ໄດ້ຮອດ $date';
   }
 
   @override
-  String get wPermitBoardViewTemporaryExemption => 'Temporary exemption';
+  String get wPermitBoardViewTemporaryExemption => 'ການຍົກເວັ້ນຊົ່ວຄາວ';
 
   @override
-  String get wPermitBoardViewVehiclePermit => 'Vehicle permit';
+  String get wPermitBoardViewVehiclePermit => 'ໃບອະນຸຍາດພາຫະນະ';
 
   @override
-  String get wPermitBoardViewUpload => 'Upload permit (image or PDF)';
+  String get wPermitBoardViewUpload => 'ອັບໂຫຼດໃບອະນຸຍາດ (ຮູບ ຫຼື PDF)';
 
   @override
-  String get wPermitBoardViewChangeDays => 'Change exemption days';
+  String get wPermitBoardViewChangeDays => 'ປ່ຽນຈຳນວນມື້ຍົກເວັ້ນ';
 
   @override
-  String get wPermitBoardViewGiveTemporary => 'Give temporary exemption';
+  String get wPermitBoardViewGiveTemporary => 'ໃຫ້ການຍົກເວັ້ນຊົ່ວຄາວ';
 
   @override
   String get wPermitBoardViewCantExempt =>
-      'You can\'t give exemptions for this vehicle.';
+      'ທ່ານໃຫ້ການຍົກເວັ້ນສຳລັບພາຫະນະນີ້ບໍ່ໄດ້.';
 
   @override
-  String get wPermitBoardViewViewPermit => 'View permit';
+  String get wPermitBoardViewViewPermit => 'ເບິ່ງໃບອະນຸຍາດ';
 
   @override
-  String get wPermitBoardViewRevokeAndExempt => 'Revoke and give exemption';
+  String get wPermitBoardViewRevokeAndExempt => 'ຖອນ ແລະ ໃຫ້ການຍົກເວັ້ນ';
 
   @override
   String get wPermitBoardViewCantRevoke =>
-      'You can\'t revoke this vehicle\'s permits.';
+      'ທ່ານຖອນໃບອະນຸຍາດຂອງພາຫະນະນີ້ບໍ່ໄດ້.';
 
   @override
   String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
-    return 'The $permit is removed and $vehicle can go online without it for:';
+    return '$permitຈະຖືກເອົາອອກ ແລະ $vehicle ອອນລາຍໄດ້ໂດຍບໍ່ມີໃບອະນຸຍາດເປັນເວລາ:';
   }
 
   @override
   String wPermitBoardViewExemptDaysBody(String vehicle) {
-    return '$vehicle can go online without its permit for:';
+    return '$vehicle ອອນລາຍໄດ້ໂດຍບໍ່ມີໃບອະນຸຍາດເປັນເວລາ:';
   }
 
   @override
-  String get wPermitBoardViewCountryDays => 'The country\'s days';
+  String get wPermitBoardViewCountryDays => 'ຈຳນວນມື້ຕາມປະເທດ';
 
   @override
   String wPermitBoardViewCountryDay(String count) {
-    return 'The country\'s $count day';
+    return '$count ມື້ຕາມປະເທດ';
   }
 
   @override
   String wPermitBoardViewCountryDaysN(String count) {
-    return 'The country\'s $count days';
+    return '$count ມື້ຕາມປະເທດ';
   }
 
   @override
-  String get wPermitBoardViewCustom => 'Custom';
+  String get wPermitBoardViewCustom => 'ກຳນົດເອງ';
 
   @override
-  String get wPermitBoardViewDays => 'Days';
+  String get wPermitBoardViewDays => 'ມື້';
 
   @override
-  String get wPermitBoardViewOneTo365 => '1 to 365';
+  String get wPermitBoardViewOneTo365 => '1 ຫາ 365';
 
   @override
-  String get wPermitBoardViewBetween => 'Between 1 and 365';
+  String get wPermitBoardViewBetween => 'ລະຫວ່າງ 1 ຫາ 365';
 
   @override
-  String get wPermitBoardViewRevokeAndExemptShort => 'Revoke and exempt';
+  String get wPermitBoardViewRevokeAndExemptShort => 'ຖອນ ແລະ ຍົກເວັ້ນ';
 
   @override
-  String get wPermitBoardViewGiveExemption => 'Give exemption';
+  String get wPermitBoardViewGiveExemption => 'ໃຫ້ການຍົກເວັ້ນ';
 
   @override
   String get authPasskeyFailureDomainNotAssociated =>
-      'This app is not set up for passkeys on this system yet. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.';
+      'ແອັບນີ້ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ passkey ໃນລະບົບນີ້. ເປັນການຕັ້ງຄ່າຂອງເວັບໄຊ, ບໍ່ແມ່ນສິ່ງທີ່ທ່ານເຮັດ. ກະລຸນາແຈ້ງຝ່າຍຊ່ວຍເຫຼືອ GET.ride, ແລະ ເຂົ້າສູ່ລະບົບດ້ວຍ PIN ໄປກ່ອນ.';
 
   @override
   String get authPasskeyFailureSiteMismatch =>
-      'Your browser refused the passkey: this site\'s passkey setting doesn\'t match its address. It is a setting on the site rather than anything you have done. Please tell GET.ride support, and sign in with your PIN for now.';
+      'ບຣາວເຊີປະຕິເສດ passkey: ການຕັ້ງຄ່າ passkey ຂອງເວັບໄຊນີ້ບໍ່ກົງກັບທີ່ຢູ່. ເປັນການຕັ້ງຄ່າຂອງເວັບໄຊ, ບໍ່ແມ່ນສິ່ງທີ່ທ່ານເຮັດ. ກະລຸນາແຈ້ງຝ່າຍຊ່ວຍເຫຼືອ GET.ride, ແລະ ເຂົ້າສູ່ລະບົບດ້ວຍ PIN ໄປກ່ອນ.';
 
   @override
   String get authPasskeyFailureAlreadySaved =>
-      'A passkey for this account is already saved on this device.';
+      'ມີ passkey ຂອງບັນຊີນີ້ບັນທຶກໃນອຸປະກອນນີ້ແລ້ວ.';
 
   @override
   String get authPasskeyFailureBrowserCantSave =>
-      'This browser can\'t save a passkey. Try another browser, or sign in with your PIN.';
+      'ບຣາວເຊີນີ້ບັນທຶກ passkey ບໍ່ໄດ້. ລອງບຣາວເຊີອື່ນ, ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍ PIN.';
 
   @override
   String get authPasskeyFailureBrowserCantUse =>
-      'This browser can\'t use a passkey. Try another browser, or sign in with your PIN.';
+      'ບຣາວເຊີນີ້ໃຊ້ passkey ບໍ່ໄດ້. ລອງບຣາວເຊີອື່ນ, ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍ PIN.';
 
   @override
   String get authPasskeyFailureNoScreenLockSave =>
-      'This device can\'t save a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.';
+      'ອຸປະກອນນີ້ບັນທຶກ passkey ບໍ່ໄດ້ຖ້າບໍ່ມີການລັອກໜ້າຈໍ. ເປີດການລັອກໜ້າຈໍ ຫຼື ລາຍນິ້ວມື, ແລ້ວລອງອີກຄັ້ງ.';
 
   @override
   String get authPasskeyFailureNoScreenLockUse =>
-      'This device can\'t use a passkey without a screen lock. Turn on a screen lock or fingerprint, then try again.';
+      'ອຸປະກອນນີ້ໃຊ້ passkey ບໍ່ໄດ້ຖ້າບໍ່ມີການລັອກໜ້າຈໍ. ເປີດການລັອກໜ້າຈໍ ຫຼື ລາຍນິ້ວມື, ແລ້ວລອງອີກຄັ້ງ.';
 
   @override
   String authPasskeyFailureBrowserRefusedCreating(String name) {
-    return 'Your browser refused the passkey ($name). Try again, or sign in with your PIN.';
+    return 'ບຣາວເຊີປະຕິເສດ passkey ($name). ລອງອີກຄັ້ງ, ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍ PIN.';
   }
 
   @override
   String authPasskeyFailureBrowserRefusedSignIn(String name) {
-    return 'Your browser refused the passkey ($name). Sign in with your PIN instead.';
+    return 'ບຣາວເຊີປະຕິເສດ passkey ($name). ເຂົ້າສູ່ລະບົບດ້ວຍ PIN ແທນ.';
   }
 
   @override
-  String get authPasskeyNotSwitchedOn =>
-      'Passkeys are not switched on for this system yet.';
+  String get authPasskeyNotSwitchedOn => 'ລະບົບນີ້ຍັງບໍ່ໄດ້ເປີດໃຊ້ passkey.';
 
   @override
   String get authPasskeyNativeNoneSaved =>
-      'There is no passkey saved on this device for this account. Sign in with your PIN, then save one from Settings. After that this button will work here.';
+      'ບໍ່ມີ passkey ຂອງບັນຊີນີ້ບັນທຶກໃນອຸປະກອນນີ້. ເຂົ້າສູ່ລະບົບດ້ວຍ PIN, ແລ້ວບັນທຶກ passkey ຈາກການຕັ້ງຄ່າ. ຫຼັງຈາກນັ້ນປຸ່ມນີ້ຈະໃຊ້ໄດ້ຢູ່ນີ້.';
 
   @override
   String get authPasskeyNativeNoGoogleAccount =>
-      'Android saves passkeys to your Google account, and there is none signed in on this device. Add one in Settings, or sign in with your PIN.';
+      'Android ບັນທຶກ passkey ໄວ້ໃນບັນຊີ Google, ແລະ ອຸປະກອນນີ້ຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບບັນຊີໃດ. ເພີ່ມບັນຊີໃນການຕັ້ງຄ່າ, ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍ PIN.';
 
   @override
   String get authPasskeyNativeSyncUnavailable =>
-      'Android cannot reach the account it saves passkeys to. Check that Google Password Manager is switched on for this device, or sign in with your PIN.';
+      'Android ເຂົ້າເຖິງບັນຊີທີ່ໃຊ້ບັນທຶກ passkey ບໍ່ໄດ້. ກວດສອບວ່າເປີດ Google Password Manager ໃນອຸປະກອນນີ້ແລ້ວ, ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍ PIN.';
 
   @override
   String get authPasskeyNativeUnsupported =>
-      'This device cannot use passkeys. Sign in with your PIN.';
+      'ອຸປະກອນນີ້ໃຊ້ passkey ບໍ່ໄດ້. ເຂົ້າສູ່ລະບົບດ້ວຍ PIN.';
 
   @override
   String get authPasskeyNativeTimedOut =>
-      'The passkey prompt timed out. Try again, or sign in with your PIN.';
+      'ໜ້າຕ່າງ passkey ໝົດເວລາ. ລອງອີກຄັ້ງ, ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍ PIN.';
 
   @override
   String get authPasskeyNativeAlreadyHasOne =>
-      'This device already has a passkey for this account. Use it to sign in, or save one somewhere else, such as another phone or a security key.';
+      'ອຸປະກອນນີ້ມີ passkey ຂອງບັນຊີນີ້ແລ້ວ. ໃຊ້ເຂົ້າສູ່ລະບົບໄດ້ເລີຍ, ຫຼື ບັນທຶກໄວ້ບ່ອນອື່ນ ເຊັ່ນ ໂທລະສັບເຄື່ອງອື່ນ ຫຼື ກະແຈຄວາມປອດໄພ.';
 
   @override
   String get authPasskeyNativeDetailChallenge =>
-      'the sign-in challenge was not in the expected format';
+      'ຂໍ້ມູນທ້າທາຍການເຂົ້າສູ່ລະບົບບໍ່ຢູ່ໃນຮູບແບບທີ່ຄາດໄວ້';
 
   @override
   String get authPasskeyNativeDetailCredentialId =>
-      'a saved passkey was named in a format this app could not read';
+      'passkey ທີ່ບັນທຶກໄວ້ມີຊື່ໃນຮູບແບບທີ່ແອັບນີ້ອ່ານບໍ່ໄດ້';
 
   @override
   String get authPasskeyNativeDetailUserId =>
-      'the account identifier was not in the expected format';
+      'ລະຫັດບັນຊີບໍ່ຢູ່ໃນຮູບແບບທີ່ຄາດໄວ້';
 
   @override
   String get authPasskeyNativeDetailOptions =>
-      'the sign-in options could not be read';
+      'ອ່ານຕົວເລືອກການເຂົ້າສູ່ລະບົບບໍ່ໄດ້';
 
   @override
   String get authPasskeyNativeCouldNotUse =>
-      'The passkey could not be used on this device. Sign in with your PIN instead.';
+      'ໃຊ້ passkey ໃນອຸປະກອນນີ້ບໍ່ໄດ້. ເຂົ້າສູ່ລະບົບດ້ວຍ PIN ແທນ.';
 
   @override
   String authPasskeyNativeUnreadable(String detail) {
-    return 'The security check could not be set up, because this system sent something this app could not read ($detail). It is a fault on the site rather than anything you have done: please tell GET.ride support, and sign in with your PIN for now.';
+    return 'ຕັ້ງຄ່າການກວດສອບຄວາມປອດໄພບໍ່ໄດ້, ເພາະລະບົບສົ່ງຂໍ້ມູນທີ່ແອັບນີ້ອ່ານບໍ່ໄດ້ ($detail). ເປັນຂໍ້ຜິດພາດຂອງເວັບໄຊ, ບໍ່ແມ່ນສິ່ງທີ່ທ່ານເຮັດ: ກະລຸນາແຈ້ງຝ່າຍຊ່ວຍເຫຼືອ GET.ride, ແລະ ເຂົ້າສູ່ລະບົບດ້ວຍ PIN ໄປກ່ອນ.';
   }
 
   @override
-  String get setMapSettingsCardTitle => 'Map';
+  String get setMapSettingsCardTitle => 'ແຜນທີ່';
 
   @override
-  String get setMapSettingsCardShowCars => 'Show cars near me on the map';
+  String get setMapSettingsCardShowCars => 'ສະແດງລົດໃກ້ຂ້ອຍໃນແຜນທີ່';
 
   @override
   String get setMapSettingsCardShowCarsHint =>
-      'Your region shows free cars around you. Turn off to hide them.';
+      'ພາກພື້ນຂອງທ່ານສະແດງລົດວ່າງອ້ອມຕົວທ່ານ. ປິດເພື່ອເຊື່ອງ.';
 
   @override
   String get setMapSettingsCardRememberOverlays =>
-      'Map overlays remember my last choice';
+      'ຊັ້ນແຜນທີ່ຈື່ຕົວເລືອກລ່າສຸດຂອງຂ້ອຍ';
 
   @override
   String get setMapSettingsCardRememberOverlaysHint =>
-      'Busy areas, My people and Team stay on as you left them.';
+      'Busy areas, My people ແລະ Team ຈະຄົງໄວ້ຕາມທີ່ທ່ານຕັ້ງໄວ້.';
 
   @override
-  String get setRulesTermsCardTitle => 'Rules & terms';
+  String get setRulesTermsCardTitle => 'ກົດ ແລະ ຂໍ້ກຳນົດ';
 
   @override
-  String get setRulesTermsCardTerms => 'Terms and conditions';
+  String get setRulesTermsCardTerms => 'ຂໍ້ກຳນົດ ແລະ ເງື່ອນໄຂ';
 
   @override
-  String get setRulesTermsCardPrivacy => 'Privacy Policy';
+  String get setRulesTermsCardPrivacy => 'ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ';
 
   @override
-  String get setRulesTermsCardLicenses => 'Licenses';
+  String get setRulesTermsCardLicenses => 'ໃບອະນຸຍາດ';
 
   @override
-  String get setNewsOffersCardTurnedOn => 'News and offers turned on.';
+  String get setNewsOffersCardTurnedOn => 'ເປີດຂ່າວສານ ແລະ ຂໍ້ສະເໜີແລ້ວ.';
 
   @override
-  String get setNewsOffersCardTurnedOff => 'News and offers turned off.';
+  String get setNewsOffersCardTurnedOff => 'ປິດຂ່າວສານ ແລະ ຂໍ້ສະເໜີແລ້ວ.';
 
   @override
-  String get setNewsOffersCardNotifications => 'Notifications';
+  String get setNewsOffersCardNotifications => 'ການແຈ້ງເຕືອນ';
 
   @override
-  String get setNewsOffersCardTitle => 'News and offers';
+  String get setNewsOffersCardTitle => 'ຂ່າວສານ ແລະ ຂໍ້ສະເໜີ';
 
   @override
   String get setNewsOffersCardText =>
-      'Announcements and promotions from GET.ride, by notification and by SMS. Off unless you turn it on. Reply STOP to a promotion SMS to turn it off. Trip, safety, payment and account messages always come.';
+      'ປະກາດ ແລະ ໂປຣໂມຊັນຈາກ GET.ride ທາງການແຈ້ງເຕືອນ ແລະ SMS. ປິດຢູ່ຈົນກວ່າທ່ານຈະເປີດ. ຕອບ STOP ໃນ SMS ໂປຣໂມຊັນເພື່ອປິດ. ຂໍ້ຄວາມກ່ຽວກັບຖ້ຽວ, ຄວາມປອດໄພ, ການຈ່າຍເງິນ ແລະ ບັນຊີຈະສົ່ງຫາທ່ານສະເໝີ.';
 
   @override
-  String get setNavigationAppCardTitle => 'Navigation app';
+  String get setNavigationAppCardTitle => 'ແອັບນຳທາງ';
 
   @override
-  String get setNavigationAppCardSubtitle => 'Opened by Navigate on a trip.';
+  String get setNavigationAppCardSubtitle => 'ເປີດເມື່ອກົດ ນຳທາງ ລະຫວ່າງຖ້ຽວ.';
 
   @override
-  String get setNavigationAppCardWazeNotInstalled => 'Not installed';
+  String get setNavigationAppCardWazeNotInstalled => 'ບໍ່ໄດ້ຕິດຕັ້ງ';
 
   @override
   String get setNavigationAppCardWazeHint =>
-      'Opens Waze if installed, otherwise the Waze website.';
+      'ເປີດ Waze ຖ້າຕິດຕັ້ງໄວ້, ບໍ່ດັ່ງນັ້ນເປີດເວັບໄຊ Waze.';
 
   @override
   String get setShowLocationScreenWhen =>
-      'from when a driver accepts until pickup, while GET.ride is open';
+      'ຕັ້ງແຕ່ຄົນຂັບຮັບວຽກຈົນຮອດຈຸດຮັບ, ຂະນະທີ່ເປີດ GET.ride ຢູ່';
 
   @override
   String setShowLocationScreenExplanation(String when) {
-    return 'Your driver can see where you are waiting $when. It helps them find you and pick you up sooner.';
+    return 'ຄົນຂັບເຫັນບ່ອນທີ່ທ່ານລໍຖ້າ $when. ຊ່ວຍໃຫ້ຄົນຂັບຊອກຫາທ່ານເຫັນ ແລະ ຮັບທ່ານໄດ້ໄວຂຶ້ນ.';
   }
 
   @override
-  String get setShowLocationScreenWhoTitle => 'Who sees it';
+  String get setShowLocationScreenWhoTitle => 'ໃຜເຫັນແດ່';
 
   @override
   String get setShowLocationScreenWhoBody =>
-      'Only the driver who accepted your ride, on their map on the way to you. Other drivers and passengers never see it.';
+      'ສະເພາະຄົນຂັບທີ່ຮັບຖ້ຽວຂອງທ່ານ, ໃນແຜນທີ່ລະຫວ່າງມາຮັບທ່ານ. ຄົນຂັບ ແລະ ຜູ້ໂດຍສານຄົນອື່ນບໍ່ເຫັນເລີຍ.';
 
   @override
-  String get setShowLocationScreenWhenTitle => 'When it starts and stops';
+  String get setShowLocationScreenWhenTitle => 'ເລີ່ມ ແລະ ຢຸດເມື່ອໃດ';
 
   @override
   String get setShowLocationScreenWhenBody =>
-      'It starts when a driver accepts and stops at pickup. It is sent only while GET.ride is open; a position more than a minute old is not shown.';
+      'ເລີ່ມເມື່ອຄົນຂັບຮັບວຽກ ແລະ ຢຸດຢູ່ຈຸດຮັບ. ສົ່ງສະເພາະຂະນະທີ່ເປີດ GET.ride ຢູ່; ທີ່ຕັ້ງທີ່ເກົ່າກວ່າໜຶ່ງນາທີຈະບໍ່ສະແດງ.';
 
   @override
-  String get setShowLocationScreenTripTitle => 'During the trip';
+  String get setShowLocationScreenTripTitle => 'ລະຫວ່າງເດີນທາງ';
 
   @override
   String get setShowLocationScreenTripBody =>
-      'Your location is still used for safety checks (noticing if you and the car are apart), but the driver does not see it.';
+      'ທີ່ຕັ້ງຂອງທ່ານຍັງໃຊ້ກວດຄວາມປອດໄພ (ສັງເກດວ່າທ່ານກັບລົດແຍກກັນບໍ), ແຕ່ຄົນຂັບບໍ່ເຫັນ.';
 
   @override
-  String get setShowLocationScreenKeptTitle => 'What is kept';
+  String get setShowLocationScreenKeptTitle => 'ສິ່ງທີ່ເກັບໄວ້';
 
   @override
   String get setShowLocationScreenKeptBody =>
-      'The last position sent stays with the ride, as its pickup and drop-off do. Turning this off before pickup removes it from the ride straight away.';
+      'ທີ່ຕັ້ງລ່າສຸດທີ່ສົ່ງຈະຢູ່ກັບຖ້ຽວ, ຄືກັບຈຸດຮັບ ແລະ ຈຸດສົ່ງ. ການປິດກ່ອນຮອດຈຸດຮັບຈະລຶບອອກຈາກຖ້ຽວທັນທີ.';
 
   @override
-  String get setShowLocationScreenHowItsShared => 'How it\'s shared';
+  String get setShowLocationScreenHowItsShared => 'ແບ່ງປັນແນວໃດ';
 
   @override
-  String get setShowLocationScreenGotIt => 'Got it';
+  String get setShowLocationScreenGotIt => 'ເຂົ້າໃຈແລ້ວ';
 
   @override
-  String get setShowLocationScreenTileTitle => 'Show location to your driver';
+  String get setShowLocationScreenTileTitle => 'ສະແດງທີ່ຕັ້ງໃຫ້ຄົນຂັບ';
 
   @override
-  String get setShowLocationScreenOn => 'On';
+  String get setShowLocationScreenOn => 'ເປີດ';
 
   @override
-  String get setShowLocationScreenOff => 'Off';
+  String get setShowLocationScreenOff => 'ປິດ';
 
   @override
-  String get setShowLocationScreenTitle => 'Show location';
+  String get setShowLocationScreenTitle => 'ສະແດງທີ່ຕັ້ງ';
 
   @override
   String setShowLocationScreenShared(String when) {
-    return 'Shared $when.';
+    return 'ແບ່ງປັນ$when.';
   }
 
   @override
   String get setShowLocationScreenOffNote =>
-      'Your driver goes to the pickup point only. During the trip your location is still used for safety checks, not shown to the driver.';
+      'ຄົນຂັບຈະໄປທີ່ຈຸດຮັບເທົ່ານັ້ນ. ລະຫວ່າງເດີນທາງ ທີ່ຕັ້ງຂອງທ່ານຍັງໃຊ້ກວດຄວາມປອດໄພ, ບໍ່ສະແດງໃຫ້ຄົນຂັບເຫັນ.';
 
   @override
-  String get setBlockedDriversScreenTitle => 'Blocked drivers';
+  String get setBlockedDriversScreenTitle => 'ຄົນຂັບທີ່ບລັອກ';
 
   @override
   String get setBlockedDriversScreenTileSubtitle =>
-      'They don\'t see your requests';
+      'ເຂົາເຈົ້າບໍ່ເຫັນຄຳຂໍຂອງທ່ານ';
 
   @override
   String setBlockedDriversScreenUnblocked(String name) {
-    return '$name is unblocked.';
+    return 'ເລີກບລັອກ $name ແລ້ວ.';
   }
 
   @override
   String setBlockedDriversScreenIntro(String count) {
-    return 'A driver you block won\'t see your requests and can\'t send you offers. They aren\'t told. You can block up to $count drivers, from a trip\'s receipt.';
+    return 'ຄົນຂັບທີ່ທ່ານບລັອກຈະບໍ່ເຫັນຄຳຂໍຂອງທ່ານ ແລະ ສົ່ງຂໍ້ສະເໜີໃຫ້ທ່ານບໍ່ໄດ້. ເຂົາເຈົ້າບໍ່ໄດ້ຮັບແຈ້ງ. ທ່ານບລັອກໄດ້ສູງສຸດ $count ຄົນ, ຈາກໃບບິນຂອງຖ້ຽວ.';
   }
 
   @override
-  String get setBlockedDriversScreenEmptyTitle => 'No blocked drivers';
+  String get setBlockedDriversScreenEmptyTitle => 'ບໍ່ມີຄົນຂັບທີ່ບລັອກ';
 
   @override
   String get setBlockedDriversScreenEmptyMessage =>
-      'Block a driver from the receipt of a trip with them.';
+      'ບລັອກຄົນຂັບໄດ້ຈາກໃບບິນຂອງຖ້ຽວທີ່ເດີນທາງກັບເຂົາເຈົ້າ.';
 
   @override
-  String get setBlockedDriversScreenSearch => 'Search blocked drivers';
+  String get setBlockedDriversScreenSearch => 'ຊອກຫາຄົນຂັບທີ່ບລັອກ';
 
   @override
-  String get setBlockedDriversScreenUnblock => 'Unblock';
+  String get setBlockedDriversScreenUnblock => 'ເລີກບລັອກ';
 
   @override
   String setBlockedDriversScreenBlockedOn(String date) {
-    return 'blocked $date';
+    return 'ບລັອກເມື່ອ $date';
   }
 
   @override
-  String get setLocationCheckinsCardDisclosureTitle => 'Location all the time';
+  String get setLocationCheckinsCardDisclosureTitle => 'ທີ່ຕັ້ງຕະຫຼອດເວລາ';
 
   @override
-  String get setLocationCheckinsCardNotNow => 'Not now';
+  String get setLocationCheckinsCardNotNow => 'ບໍ່ແມ່ນຕອນນີ້';
 
   @override
-  String get setLocationCheckinsCardContinue => 'Continue';
+  String get setLocationCheckinsCardContinue => 'ສືບຕໍ່';
 
   @override
   String get setLocationCheckinsCardTurnedOn =>
-      'Your last location will be shared with GET.ride safety.';
+      'ທີ່ຕັ້ງລ່າສຸດຂອງທ່ານຈະແບ່ງປັນກັບຝ່າຍຄວາມປອດໄພຂອງ GET.ride.';
 
   @override
   String get setLocationCheckinsCardTurnedOff =>
-      'Stopped. Nothing is shared when the app is closed.';
+      'ຢຸດແລ້ວ. ບໍ່ມີການແບ່ງປັນເມື່ອປິດແອັບ.';
 
   @override
   String get setLocationCheckinsCardTitle =>
-      'Share my last location with GET.ride safety when the app is closed';
+      'ແບ່ງປັນທີ່ຕັ້ງລ່າສຸດກັບຝ່າຍຄວາມປອດໄພຂອງ GET.ride ເມື່ອປິດແອັບ';
 
   @override
   String get setLocationCheckinsCardSubtitle =>
-      'Off unless you turn it on. Your approximate location about every 15 minutes, so our safety team can see where you last were if you need help. Turn it off any time.';
+      'ປິດຢູ່ຈົນກວ່າທ່ານຈະເປີດ. ທີ່ຕັ້ງໂດຍປະມານຂອງທ່ານທຸກປະມານ 15 ນາທີ, ເພື່ອໃຫ້ທີມຄວາມປອດໄພເຫັນບ່ອນທີ່ທ່ານຢູ່ລ່າສຸດຖ້າທ່ານຕ້ອງການຄວາມຊ່ວຍເຫຼືອ. ປິດໄດ້ທຸກເວລາ.';
 
   @override
-  String get setPermissionsCardTitle => 'Permissions';
+  String get setPermissionsCardTitle => 'ສິດການເຂົ້າເຖິງ';
 
   @override
   String get setPermissionsCardIntro =>
-      'What GET.ride needs to work fully. Tap one to change it.';
+      'ສິ່ງທີ່ GET.ride ຕ້ອງໃຊ້ເພື່ອເຮັດວຽກໄດ້ເຕັມທີ່. ແຕະເພື່ອປ່ຽນ.';
 
   @override
-  String get setPermissionsCardWhy => 'What each one is for, in full';
+  String get setPermissionsCardWhy => 'ແຕ່ລະຢ່າງໃຊ້ເຮັດຫຍັງ, ແບບລະອຽດ';
 
   @override
-  String get setPermissionsCardReadFailed => 'Couldn\'t read the permissions';
+  String get setPermissionsCardReadFailed => 'ອ່ານສິດການເຂົ້າເຖິງບໍ່ໄດ້';
 
   @override
-  String get setPermissionsCardTryAgain => 'Try again';
+  String get setPermissionsCardTryAgain => 'ລອງອີກຄັ້ງ';
 
   @override
-  String get setPermissionsCardOpenSettings => 'Open Settings';
+  String get setPermissionsCardOpenSettings => 'ເປີດການຕັ້ງຄ່າ';
 
   @override
   String get permPermissionActionsOpenLocationSettings =>
-      'Open Location settings';
+      'ເປີດການຕັ້ງຄ່າທີ່ຕັ້ງ';
 
   @override
-  String get permPermissionActionsAllowLocation => 'Allow location';
+  String get permPermissionActionsAllowLocation => 'ອະນຸຍາດທີ່ຕັ້ງ';
 
   @override
-  String get permPermissionActionsContinue => 'Continue';
+  String get permPermissionActionsContinue => 'ສືບຕໍ່';
 
   @override
-  String get permPermissionActionsOpenSettings => 'Open settings';
+  String get permPermissionActionsOpenSettings => 'ເປີດການຕັ້ງຄ່າ';
 
   @override
-  String get permPermissionActionsAllowPrecise => 'Allow precise location';
+  String get permPermissionActionsAllowPrecise => 'ອະນຸຍາດທີ່ຕັ້ງທີ່ແມ່ນຍຳ';
 
   @override
-  String get permPermissionActionsAllowNotifications => 'Allow notifications';
+  String get permPermissionActionsAllowNotifications => 'ອະນຸຍາດການແຈ້ງເຕືອນ';
 
   @override
-  String get permPermissionActionsHowToAllow => 'How to allow';
+  String get permPermissionActionsHowToAllow => 'ວິທີອະນຸຍາດ';
 
   @override
-  String get permPermissionActionsOk => 'OK';
+  String get permPermissionActionsOk => 'ຕົກລົງ';
 
   @override
-  String get permPermissionActionsNotNow => 'Not now';
+  String get permPermissionActionsNotNow => 'ບໍ່ແມ່ນຕອນນີ້';
 
   @override
-  String get setAppIconScreenTitle => 'App icon';
+  String get setAppIconScreenTitle => 'ໄອຄອນແອັບ';
 
   @override
-  String get setAppIconScreenAutomatic => 'Automatic';
+  String get setAppIconScreenAutomatic => 'ອັດຕະໂນມັດ';
 
   @override
-  String get setAppIconScreenLocked => 'GET.ride chooses the app icon for now.';
+  String get setAppIconScreenLocked => 'ຕອນນີ້ GET.ride ເປັນຜູ້ເລືອກໄອຄອນແອັບ.';
 
   @override
   String setAppIconScreenAutomaticNow(String icon) {
-    return 'Changes with festivals, seasons and sales. Now: $icon';
+    return 'ປ່ຽນຕາມບຸນ, ລະດູການ ແລະ ຊ່ວງຫຼຸດລາຄາ. ຕອນນີ້: $icon';
   }
 
   @override
   String setAppIconScreenChosenByUs(String icon) {
-    return 'The icon GET.ride chooses: $icon';
+    return 'ໄອຄອນທີ່ GET.ride ເລືອກ: $icon';
   }
 
   @override
-  String get setAppIconScreenFestivals => 'Festivals and seasons';
+  String get setAppIconScreenFestivals => 'ບຸນ ແລະ ລະດູການ';
 
   @override
-  String get setAppIconScreenSales => 'Sales and payday';
+  String get setAppIconScreenSales => 'ຫຼຸດລາຄາ ແລະ ວັນເງິນເດືອນອອກ';
 
   @override
   String get setAppIconScreenIosNote =>
-      'Your iPhone says so when the icon changes. In dark mode the icon turns dark too.';
+      'iPhone ຂອງທ່ານຈະແຈ້ງເມື່ອໄອຄອນປ່ຽນ. ໃນໂໝດມືດ ໄອຄອນຈະເປັນສີເຂັ້ມນຳ.';
 
   @override
   String get setAppIconScreenAndroidNote =>
-      'The new icon shows on your home screen once you leave the app. In dark mode the icon turns dark too.';
+      'ໄອຄອນໃໝ່ຈະສະແດງເທິງໜ້າຈໍຫຼັກເມື່ອທ່ານອອກຈາກແອັບ. ໃນໂໝດມືດ ໄອຄອນຈະເປັນສີເຂັ້ມນຳ.';
 
   @override
-  String get setConfirmNumberScreenTheNewNumber => 'the new number';
+  String get setConfirmNumberScreenTheNewNumber => 'ເບີໃໝ່';
 
   @override
-  String get setConfirmNumberScreenWaitingTitle => 'Confirm your new number';
+  String get setConfirmNumberScreenWaitingTitle => 'ຢືນຢັນເບີໃໝ່ຂອງທ່ານ';
 
   @override
   String setConfirmNumberScreenWaitingBody(String phone) {
-    return 'Support is moving your get.ride account to $phone. Once you confirm, you sign in with it, and the old number no longer works. Your PIN stays the same.';
+    return 'ຝ່າຍຊ່ວຍເຫຼືອກຳລັງຍ້າຍບັນຊີ get.ride ຂອງທ່ານໄປທີ່ $phone. ເມື່ອຢືນຢັນແລ້ວ, ທ່ານຈະເຂົ້າສູ່ລະບົບດ້ວຍເບີນີ້, ແລະ ເບີເດີມຈະໃຊ້ບໍ່ໄດ້ອີກ. PIN ຂອງທ່ານຍັງຄືເດີມ.';
   }
 
   @override
-  String get setConfirmNumberScreenConfirmedTitle => 'Number confirmed';
+  String get setConfirmNumberScreenConfirmedTitle => 'ຢືນຢັນເບີແລ້ວ';
 
   @override
   String setConfirmNumberScreenConfirmedBody(String phone) {
-    return 'Your get.ride account now signs in with $phone.';
+    return 'ບັນຊີ get.ride ຂອງທ່ານເຂົ້າສູ່ລະບົບດ້ວຍ $phone ແລ້ວ.';
   }
 
   @override
-  String get setConfirmNumberScreenExpiredTitle => 'This link has expired';
+  String get setConfirmNumberScreenExpiredTitle => 'ລິ້ງນີ້ໝົດອາຍຸແລ້ວ';
 
   @override
   String get setConfirmNumberScreenExpiredBody =>
-      'Ask support to send a new one.';
+      'ຂໍໃຫ້ຝ່າຍຊ່ວຍເຫຼືອສົ່ງລິ້ງໃໝ່.';
 
   @override
-  String get setConfirmNumberScreenInvalidTitle => 'This link is not valid';
+  String get setConfirmNumberScreenInvalidTitle => 'ລິ້ງນີ້ບໍ່ຖືກຕ້ອງ';
 
   @override
   String get setConfirmNumberScreenInvalidBody =>
-      'Check the text you got, or ask support to send a new one.';
+      'ກວດສອບຂໍ້ຄວາມທີ່ໄດ້ຮັບ, ຫຼື ຂໍໃຫ້ຝ່າຍຊ່ວຍເຫຼືອສົ່ງລິ້ງໃໝ່.';
 
   @override
-  String get setConfirmNumberScreenTitle => 'New phone number';
+  String get setConfirmNumberScreenTitle => 'ເບີໂທລະສັບໃໝ່';
 
   @override
-  String get setConfirmNumberScreenConfirm => 'Confirm new number';
+  String get setConfirmNumberScreenConfirm => 'ຢືນຢັນເບີໃໝ່';
 
   @override
-  String get setConfirmNumberScreenOpenApp => 'Open get.ride';
+  String get setConfirmNumberScreenOpenApp => 'ເປີດ get.ride';
 
   @override
   String setChangePhoneScreenChanged(String phone) {
-    return 'Your phone number is now $phone.';
+    return 'ເບີໂທລະສັບຂອງທ່ານຕອນນີ້ແມ່ນ $phone.';
   }
 
   @override
-  String get setChangePhoneScreenTitle => 'Change phone number';
+  String get setChangePhoneScreenTitle => 'ປ່ຽນເບີໂທລະສັບ';
 
   @override
   String setChangePhoneScreenCurrent(String phone) {
-    return 'Current number: $phone';
+    return 'ເບີປັດຈຸບັນ: $phone';
   }
 
   @override
   String get setChangePhoneScreenEnterNew =>
-      'Enter your new number. We will text a code to it to confirm.';
+      'ປ້ອນເບີໃໝ່ຂອງທ່ານ. ພວກເຮົາຈະສົ່ງລະຫັດໄປຫາເບີນັ້ນເພື່ອຢືນຢັນ.';
 
   @override
-  String get setChangePhoneScreenNewNumber => 'New phone number';
+  String get setChangePhoneScreenNewNumber => 'ເບີໂທລະສັບໃໝ່';
 
   @override
   String setChangePhoneScreenEnterCode(String phone) {
-    return 'Enter the 6-digit code sent to $phone.';
+    return 'ປ້ອນລະຫັດ 6 ຕົວເລກທີ່ສົ່ງໄປຫາ $phone.';
   }
 
   @override
-  String get setChangePhoneScreenCode => 'Code';
+  String get setChangePhoneScreenCode => 'ລະຫັດ';
 
   @override
-  String get setChangePhoneScreenDifferentNumber => 'Use a different number';
+  String get setChangePhoneScreenDifferentNumber => 'ໃຊ້ເບີອື່ນ';
 
   @override
-  String get setChangePhoneScreenSendCode => 'Send code';
+  String get setChangePhoneScreenSendCode => 'ສົ່ງລະຫັດ';
 
   @override
-  String get setChangePhoneScreenConfirm => 'Confirm new number';
+  String get setChangePhoneScreenConfirm => 'ຢືນຢັນເບີໃໝ່';
 
   @override
-  String get setChangePhoneScreenPinSame => 'Your sign-in PIN stays the same.';
+  String get setChangePhoneScreenPinSame => 'PIN ສຳລັບເຂົ້າສູ່ລະບົບຍັງຄືເດີມ.';
 
   @override
   String get setChangePinScreenSignInAgain =>
-      'Sign in again to reset your PIN.';
+      'ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອຣີເຊັດ PIN.';
 
   @override
-  String get setChangePinScreenCodeSent => 'Code sent';
+  String get setChangePinScreenCodeSent => 'ສົ່ງລະຫັດແລ້ວ';
 
   @override
-  String get setChangePinScreenUpdated => 'New PIN Has Been Updated';
+  String get setChangePinScreenUpdated => 'ອັບເດດ PIN ໃໝ່ແລ້ວ';
 
   @override
-  String get setChangePinScreenSet => 'Your PIN Has Been Set';
+  String get setChangePinScreenSet => 'ຕັ້ງ PIN ແລ້ວ';
 
   @override
   String get setChangePinScreenUseNextTime =>
-      'Use it the next time you sign in.';
+      'ໃຊ້ PIN ນີ້ໃນການເຂົ້າສູ່ລະບົບຄັ້ງຕໍ່ໄປ.';
 
   @override
   String get setChangePinScreenUseNextTimeMayText =>
-      'Use it the next time you sign in. We may text you a code once to confirm it\'s you.';
+      'ໃຊ້ PIN ນີ້ໃນການເຂົ້າສູ່ລະບົບຄັ້ງຕໍ່ໄປ. ພວກເຮົາອາດສົ່ງລະຫັດທາງຂໍ້ຄວາມໜຶ່ງຄັ້ງເພື່ອຢືນຢັນວ່າແມ່ນທ່ານ.';
 
   @override
-  String get setChangePinScreenClose => 'Close';
+  String get setChangePinScreenClose => 'ປິດ';
 
   @override
-  String get setChangePinScreenChangeTitle => 'Change PIN';
+  String get setChangePinScreenChangeTitle => 'ປ່ຽນ PIN';
 
   @override
-  String get setChangePinScreenSetTitle => 'Set PIN';
+  String get setChangePinScreenSetTitle => 'ຕັ້ງ PIN';
 
   @override
-  String get setChangePinScreenForgot => 'Forgot PIN? Verify by SMS';
+  String get setChangePinScreenForgot => 'ລືມ PIN? ຢືນຢັນທາງ SMS';
 
   @override
-  String get setChangePinScreenResend => 'Resend code';
+  String get setChangePinScreenResend => 'ສົ່ງລະຫັດອີກຄັ້ງ';
 
   @override
-  String get setPasskeysScreenTitle => 'Passkeys';
+  String get setPasskeysScreenTitle => 'Passkey';
 
   @override
   String get setPasskeysScreenTileSubtitle =>
-      'Sign in with your face or fingerprint';
+      'ເຂົ້າສູ່ລະບົບດ້ວຍໃບໜ້າ ຫຼື ລາຍນິ້ວມື';
 
   @override
   String get setPasskeysScreenSaved =>
-      'Passkey saved. Next time, sign in with it.';
+      'ບັນທຶກ passkey ແລ້ວ. ຄັ້ງໜ້າເຂົ້າສູ່ລະບົບດ້ວຍ passkey ໄດ້ເລີຍ.';
 
   @override
   String get setPasskeysScreenCouldNotSave =>
-      'The passkey could not be saved on this device.';
+      'ບັນທຶກ passkey ໃນອຸປະກອນນີ້ບໍ່ໄດ້.';
 
   @override
-  String get setPasskeysScreenRemoveTitle => 'Remove this passkey?';
+  String get setPasskeysScreenRemoveTitle => 'ລຶບ passkey ນີ້ບໍ?';
 
   @override
   String get setPasskeysScreenRemoveBodyThis =>
-      'This passkey will no longer sign in to your account. You can still sign in with your number and PIN.';
+      'passkey ນີ້ຈະເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານບໍ່ໄດ້ອີກ. ທ່ານຍັງເຂົ້າສູ່ລະບົບດ້ວຍເບີ ແລະ PIN ໄດ້.';
 
   @override
   String setPasskeysScreenRemoveBody(String name) {
-    return '$name will no longer sign in to your account. You can still sign in with your number and PIN.';
+    return '$name ຈະເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານບໍ່ໄດ້ອີກ. ທ່ານຍັງເຂົ້າສູ່ລະບົບດ້ວຍເບີ ແລະ PIN ໄດ້.';
   }
 
   @override
-  String get setPasskeysScreenCancel => 'Cancel';
+  String get setPasskeysScreenCancel => 'ຍົກເລີກ';
 
   @override
-  String get setPasskeysScreenRemove => 'Remove';
+  String get setPasskeysScreenRemove => 'ລຶບ';
 
   @override
   String get setPasskeysScreenIntro =>
-      'A passkey lets you sign in with your face, fingerprint or screen lock instead of your number and PIN. It stays on your device (or your Apple or Google account) and only works for GET.ride.';
+      'passkey ຊ່ວຍໃຫ້ທ່ານເຂົ້າສູ່ລະບົບດ້ວຍໃບໜ້າ, ລາຍນິ້ວມື ຫຼື ການລັອກໜ້າຈໍ ແທນເບີ ແລະ PIN. ມັນຢູ່ໃນອຸປະກອນຂອງທ່ານ (ຫຼື ບັນຊີ Apple ຫຼື Google) ແລະ ໃຊ້ໄດ້ກັບ GET.ride ເທົ່ານັ້ນ.';
 
   @override
   String setPasskeysScreenOpenHost(String host) {
-    return 'Open $host';
+    return 'ເປີດ $host';
   }
 
   @override
-  String get setPasskeysScreenSaveOnDevice => 'Save a passkey on this device';
+  String get setPasskeysScreenSaveOnDevice => 'ບັນທຶກ passkey ໃນອຸປະກອນນີ້';
 
   @override
-  String get setPasskeysScreenSavedList => 'Saved passkeys';
+  String get setPasskeysScreenSavedList => 'passkey ທີ່ບັນທຶກໄວ້';
 
   @override
-  String get setPasskeysScreenNoneYet => 'None yet.';
+  String get setPasskeysScreenNoneYet => 'ຍັງບໍ່ມີ.';
 
   @override
   String get setPasskeysScreenPasskey => 'Passkey';
 
   @override
   String setPasskeysScreenSavedOn(String date) {
-    return 'Saved $date';
+    return 'ບັນທຶກເມື່ອ $date';
   }
 
   @override
   String setPasskeysScreenSavedOnLastUsed(String saved, String used) {
-    return 'Saved $saved · last used $used';
+    return 'ບັນທຶກເມື່ອ $saved · ໃຊ້ລ່າສຸດ $used';
   }
 
   @override
-  String get setPasskeysScreenOfferTitle => 'Faster sign-in next time?';
+  String get setPasskeysScreenOfferTitle => 'ເຂົ້າສູ່ລະບົບໄວຂຶ້ນຄັ້ງໜ້າບໍ?';
 
   @override
   String get setPasskeysScreenOfferBody =>
-      'Save a passkey and sign in with your face or fingerprint, without your number, PIN or SMS.';
+      'ບັນທຶກ passkey ແລ້ວເຂົ້າສູ່ລະບົບດ້ວຍໃບໜ້າ ຫຼື ລາຍນິ້ວມື, ໂດຍບໍ່ຕ້ອງໃຊ້ເບີ, PIN ຫຼື SMS.';
 
   @override
-  String get setPasskeysScreenOfferSave => 'Save a passkey';
+  String get setPasskeysScreenOfferSave => 'ບັນທຶກ passkey';
 
   @override
-  String get setPasskeysScreenNotNow => 'Not now';
+  String get setPasskeysScreenNotNow => 'ບໍ່ແມ່ນຕອນນີ້';
 
   @override
   String get setDeleteAccountScreenSignInAgain =>
-      'Sign in again to delete your account.';
+      'ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອລຶບບັນຊີ.';
 
   @override
-  String get setDeleteAccountScreenDeletedTitle =>
-      'Your account has been deleted';
+  String get setDeleteAccountScreenDeletedTitle => 'ລຶບບັນຊີຂອງທ່ານແລ້ວ';
 
   @override
   String get setDeleteAccountScreenDeletedBody =>
-      'Thank you for riding with GET.ride. You can sign up again with your number at any time.';
+      'ຂອບໃຈທີ່ໃຊ້ບໍລິການ GET.ride. ທ່ານສະໝັກໃໝ່ດ້ວຍເບີຂອງທ່ານໄດ້ທຸກເວລາ.';
 
   @override
-  String get setDeleteAccountScreenClose => 'Close';
+  String get setDeleteAccountScreenClose => 'ປິດ';
 
   @override
-  String get setDeleteAccountScreenTitle => 'Delete account';
+  String get setDeleteAccountScreenTitle => 'ລຶບບັນຊີ';
 
   @override
-  String get setDeleteAccountScreenTryAgain => 'Try again';
+  String get setDeleteAccountScreenTryAgain => 'ລອງອີກຄັ້ງ';
 
   @override
-  String get setDeleteAccountScreenQuestion => 'Delete your GET.ride account?';
+  String get setDeleteAccountScreenQuestion => 'ລຶບບັນຊີ GET.ride ຂອງທ່ານບໍ?';
 
   @override
-  String get setDeleteAccountScreenReason => 'Why are you leaving? (optional)';
+  String get setDeleteAccountScreenReason => 'ເປັນຫຍັງທ່ານຈຶ່ງອອກ? (ບໍ່ບັງຄັບ)';
 
   @override
   String get setDeleteAccountScreenActiveRide =>
-      'You have a ride under way. You can delete your account once it ends.';
+      'ທ່ານມີຖ້ຽວທີ່ກຳລັງດຳເນີນຢູ່. ລຶບບັນຊີໄດ້ເມື່ອຖ້ຽວສິ້ນສຸດ.';
 
   @override
-  String get setDeleteAccountScreenDeleteMine => 'Delete my account';
+  String get setDeleteAccountScreenDeleteMine => 'ລຶບບັນຊີຂອງຂ້ອຍ';
 
   @override
-  String get setDeleteAccountScreenKeepMine => 'Keep my account';
+  String get setDeleteAccountScreenKeepMine => 'ເກັບບັນຊີຂອງຂ້ອຍໄວ້';
 
   @override
-  String get setDeleteAccountScreenEnterPin => 'Enter your PIN';
+  String get setDeleteAccountScreenEnterPin => 'ປ້ອນ PIN ຂອງທ່ານ';
 
   @override
-  String get setDeleteAccountScreenEnterCode => 'Enter the code we sent';
+  String get setDeleteAccountScreenEnterCode => 'ປ້ອນລະຫັດທີ່ພວກເຮົາສົ່ງໃຫ້';
 
   @override
   String get setDeleteAccountScreenPinBody =>
-      'Confirm it\'s you to delete your account. This can\'t be undone.';
+      'ຢືນຢັນວ່າແມ່ນທ່ານເພື່ອລຶບບັນຊີ. ການດຳເນີນການນີ້ຍ້ອນກັບບໍ່ໄດ້.';
 
   @override
   String get setDeleteAccountScreenCodeBodyYourNumber =>
-      'We texted a 6-digit code to your number. Enter it to delete your account.';
+      'ພວກເຮົາສົ່ງລະຫັດ 6 ຕົວເລກໄປຫາເບີຂອງທ່ານແລ້ວ. ປ້ອນລະຫັດເພື່ອລຶບບັນຊີ.';
 
   @override
   String setDeleteAccountScreenCodeBody(String phone) {
-    return 'We texted a 6-digit code to $phone. Enter it to delete your account.';
+    return 'ພວກເຮົາສົ່ງລະຫັດ 6 ຕົວເລກໄປຫາ $phone ແລ້ວ. ປ້ອນລະຫັດເພື່ອລຶບບັນຊີ.';
   }
 
   @override
-  String get setDeleteAccountScreenUseSms => 'Use an SMS code instead';
+  String get setDeleteAccountScreenUseSms => 'ໃຊ້ລະຫັດ SMS ແທນ';
 
   @override
-  String get setDeleteAccountScreenResend => 'Resend code';
+  String get setDeleteAccountScreenResend => 'ສົ່ງລະຫັດອີກຄັ້ງ';
 
   @override
   String get setAuthDiagnosticsScreenFullNumber =>
-      'Enter the full number with its country code, e.g. +60123456789.';
+      'ປ້ອນເບີເຕັມພ້ອມລະຫັດປະເທດ, ເຊັ່ນ +60123456789.';
 
   @override
-  String get setAuthDiagnosticsScreenSendTitle => 'Send a real SMS?';
+  String get setAuthDiagnosticsScreenSendTitle => 'ສົ່ງ SMS ແທ້ບໍ?';
 
   @override
   String setAuthDiagnosticsScreenSendBody(String phone) {
-    return 'A sign-in code will be texted to $phone.';
+    return 'ຈະສົ່ງລະຫັດເຂົ້າສູ່ລະບົບທາງຂໍ້ຄວາມໄປຫາ $phone.';
   }
 
   @override
-  String get setAuthDiagnosticsScreenCancel => 'Cancel';
+  String get setAuthDiagnosticsScreenCancel => 'ຍົກເລີກ';
 
   @override
-  String get setAuthDiagnosticsScreenSend => 'Send';
+  String get setAuthDiagnosticsScreenSend => 'ສົ່ງ';
 
   @override
-  String get setAuthDiagnosticsScreenCopied => 'Report copied';
+  String get setAuthDiagnosticsScreenCopied => 'ສຳເນົາລາຍງານແລ້ວ';
 
   @override
-  String get setAuthDiagnosticsScreenTitle => 'Connection diagnostics';
+  String get setAuthDiagnosticsScreenTitle => 'ວິນິດໄສການເຊື່ອມຕໍ່';
 
   @override
-  String get setAuthDiagnosticsScreenCopy => 'Copy report';
+  String get setAuthDiagnosticsScreenCopy => 'ສຳເນົາລາຍງານ';
 
   @override
   String get setAuthDiagnosticsScreenIntro =>
-      'Checks each step between this device and the GET.ride server. Copy the report and send it to support if something fails.';
+      'ກວດແຕ່ລະຂັ້ນຕອນລະຫວ່າງອຸປະກອນນີ້ກັບເຊີບເວີ GET.ride. ສຳເນົາລາຍງານແລ້ວສົ່ງໃຫ້ຝ່າຍຊ່ວຍເຫຼືອຖ້າມີຂັ້ນຕອນໃດລົ້ມເຫຼວ.';
 
   @override
-  String get setAuthDiagnosticsScreenRunAgain => 'Run again';
+  String get setAuthDiagnosticsScreenRunAgain => 'ກວດອີກຄັ້ງ';
 
   @override
   String get setAuthDiagnosticsScreenCodeNotArriving =>
-      'Sign-in code not arriving?';
+      'ບໍ່ໄດ້ຮັບລະຫັດເຂົ້າສູ່ລະບົບ?';
 
   @override
   String get setAuthDiagnosticsScreenSendsOne =>
-      'Sends one real SMS to the number you enter.';
+      'ສົ່ງ SMS ແທ້ໜຶ່ງຂໍ້ຄວາມໄປຫາເບີທີ່ທ່ານປ້ອນ.';
 
   @override
-  String get setAuthDiagnosticsScreenPhoneLabel =>
-      'Phone number with country code';
+  String get setAuthDiagnosticsScreenPhoneLabel => 'ເບີໂທລະສັບພ້ອມລະຫັດປະເທດ';
 
   @override
-  String get setAuthDiagnosticsScreenSendTest => 'Send test code';
+  String get setAuthDiagnosticsScreenSendTest => 'ສົ່ງລະຫັດທົດສອບ';
 
   @override
   String get setDeleteAccountWebScreenEnterNumber =>
-      'Enter your mobile number.';
+      'ປ້ອນເບີໂທລະສັບມືຖືຂອງທ່ານ.';
 
   @override
   String get setDeleteAccountWebScreenKept =>
-      'Your account is kept. You have been signed out of this page.';
+      'ບັນຊີຂອງທ່ານຍັງຢູ່. ທ່ານອອກຈາກລະບົບໜ້ານີ້ແລ້ວ.';
 
   @override
-  String get setDeleteAccountWebScreenTitle => 'Delete your account';
+  String get setDeleteAccountWebScreenTitle => 'ລຶບບັນຊີຂອງທ່ານ';
 
   @override
-  String get setDeleteAccountWebScreenHeading => 'Delete your GET.ride account';
+  String get setDeleteAccountWebScreenHeading => 'ລຶບບັນຊີ GET.ride ຂອງທ່ານ';
 
   @override
   String setDeleteAccountWebScreenDeveloper(String developer) {
-    return 'GET.ride is a ride-hailing app made by $developer. On this page you can ask us to delete your GET.ride account and the data that goes with it, without the app.';
+    return 'GET.ride ແມ່ນແອັບເອີ້ນລົດທີ່ພັດທະນາໂດຍ $developer. ໃນໜ້ານີ້ ທ່ານຂໍໃຫ້ພວກເຮົາລຶບບັນຊີ GET.ride ແລະ ຂໍ້ມູນທີ່ກ່ຽວຂ້ອງໄດ້ໂດຍບໍ່ຕ້ອງໃຊ້ແອັບ.';
   }
 
   @override
-  String get setDeleteAccountWebScreenChooseHow => 'Choose how';
+  String get setDeleteAccountWebScreenChooseHow => 'ເລືອກວິທີ';
 
   @override
   String get setDeleteAccountWebScreenInApp =>
-      'Already signed in to GET.ride here? Delete it in your account settings';
+      'ເຂົ້າສູ່ລະບົບ GET.ride ຢູ່ນີ້ແລ້ວບໍ? ລຶບໄດ້ໃນການຕັ້ງຄ່າບັນຊີ';
 
   @override
-  String get setDeleteAccountWebScreenQuestions => 'Questions';
+  String get setDeleteAccountWebScreenQuestions => 'ຄຳຖາມ';
 
   @override
   String setDeleteAccountWebScreenWriteTo(String contact) {
-    return 'Write to $contact. If you can\'t receive texts on your number any more, write to us from the email on your account, or tell us the number and when you last used GET.ride.';
+    return 'ຂຽນຫາ $contact. ຖ້າທ່ານຮັບຂໍ້ຄວາມທີ່ເບີຂອງທ່ານບໍ່ໄດ້ແລ້ວ, ຂຽນຫາພວກເຮົາຈາກອີເມວໃນບັນຊີຂອງທ່ານ, ຫຼື ແຈ້ງເບີ ແລະ ເວລາທີ່ໃຊ້ GET.ride ຄັ້ງລ່າສຸດ.';
   }
 
   @override
   String get setDeleteAccountWebScreenRetentionTitle =>
-      'How long we keep your data, and why';
+      'ພວກເຮົາເກັບຂໍ້ມູນຂອງທ່ານດົນເທົ່າໃດ ແລະ ເພາະຫຍັງ';
 
   @override
-  String get setDeleteAccountWebScreenSignInWay => 'Sign in and delete';
+  String get setDeleteAccountWebScreenSignInWay => 'ເຂົ້າສູ່ລະບົບແລ້ວລຶບ';
 
   @override
   String get setDeleteAccountWebScreenSignInWayText =>
-      'Sign in with your number and a texted code. Your account is deleted straight away.';
+      'ເຂົ້າສູ່ລະບົບດ້ວຍເບີ ແລະ ລະຫັດທາງຂໍ້ຄວາມ. ບັນຊີຂອງທ່ານຈະຖືກລຶບທັນທີ.';
 
   @override
-  String get setDeleteAccountWebScreenPhoneWay => 'Request by phone';
+  String get setDeleteAccountWebScreenPhoneWay => 'ຂໍທາງໂທລະສັບ';
 
   @override
   String get setDeleteAccountWebScreenPhoneWayText =>
-      'Can\'t sign in? Confirm your number with a texted code and we delete the account for you.';
+      'ເຂົ້າສູ່ລະບົບບໍ່ໄດ້ບໍ? ຢືນຢັນເບີດ້ວຍລະຫັດທາງຂໍ້ຄວາມ ແລ້ວພວກເຮົາຈະລຶບບັນຊີໃຫ້ທ່ານ.';
 
   @override
-  String get setDeleteAccountWebScreenSteps => 'Steps';
+  String get setDeleteAccountWebScreenSteps => 'ຂັ້ນຕອນ';
 
   @override
-  String get setDeleteAccountWebScreenMobileNumber => 'Mobile number';
+  String get setDeleteAccountWebScreenMobileNumber => 'ເບີໂທລະສັບມືຖື';
 
   @override
-  String get setDeleteAccountWebScreenTextMeCode => 'Text me a code';
+  String get setDeleteAccountWebScreenTextMeCode =>
+      'ສົ່ງລະຫັດທາງຂໍ້ຄວາມໃຫ້ຂ້ອຍ';
 
   @override
   String get setDeleteAccountWebScreenReason =>
-      'Why are you leaving? (optional)';
+      'ເປັນຫຍັງທ່ານຈຶ່ງອອກ? (ບໍ່ບັງຄັບ)';
 
   @override
-  String get setDeleteAccountWebScreenNewCode => 'Send a new code';
+  String get setDeleteAccountWebScreenNewCode => 'ສົ່ງລະຫັດໃໝ່';
 
   @override
-  String get setDeleteAccountWebScreenChangeNumber => 'Change number';
+  String get setDeleteAccountWebScreenChangeNumber => 'ປ່ຽນເບີ';
 
   @override
   String setDeleteAccountWebScreenSignedInAs(String phone) {
-    return 'You are signed in as $phone.';
+    return 'ທ່ານເຂົ້າສູ່ລະບົບໃນນາມ $phone.';
   }
 
   @override
   String get setDeleteAccountWebScreenActiveRide =>
-      'You have a ride under way. You can delete your account once it ends.';
+      'ທ່ານມີຖ້ຽວທີ່ກຳລັງດຳເນີນຢູ່. ລຶບບັນຊີໄດ້ເມື່ອຖ້ຽວສິ້ນສຸດ.';
 
   @override
-  String get setDeleteAccountWebScreenDeleteMine => 'Delete my account';
+  String get setDeleteAccountWebScreenDeleteMine => 'ລຶບບັນຊີຂອງຂ້ອຍ';
 
   @override
-  String get setDeleteAccountWebScreenKeepMine => 'Keep my account';
+  String get setDeleteAccountWebScreenKeepMine => 'ເກັບບັນຊີຂອງຂ້ອຍໄວ້';
 
   @override
-  String get setDeleteAccountWebScreenReceived => 'Request received';
+  String get setDeleteAccountWebScreenReceived => 'ໄດ້ຮັບຄຳຂໍແລ້ວ';
 
   @override
-  String get setDeleteAccountWebScreenDeleted =>
-      'Your account has been deleted';
+  String get setDeleteAccountWebScreenDeleted => 'ລຶບບັນຊີຂອງທ່ານແລ້ວ';
 
   @override
   String setDeleteAccountWebScreenDeletedOn(String date) {
-    return 'Your GET.ride account will be deleted on $date. We have signed it out on every device. Changed your mind? Sign in to GET.ride again before then and the request is cancelled.';
+    return 'ບັນຊີ GET.ride ຂອງທ່ານຈະຖືກລຶບໃນວັນທີ $date. ພວກເຮົາອອກຈາກລະບົບໃນທຸກອຸປະກອນແລ້ວ. ປ່ຽນໃຈບໍ? ເຂົ້າສູ່ລະບົບ GET.ride ອີກຄັ້ງກ່ອນວັນນັ້ນ ແລ້ວຄຳຂໍຈະຖືກຍົກເລີກ.';
   }
 
   @override
   String setDeleteAccountWebScreenThankYou(String days) {
-    return 'Thank you for riding with GET.ride. Your personal details are wiped after $days, as set out below.';
+    return 'ຂອບໃຈທີ່ໃຊ້ບໍລິການ GET.ride. ຂໍ້ມູນສ່ວນຕົວຂອງທ່ານຈະຖືກລຶບຫຼັງ $days, ຕາມລາຍລະອຽດຂ້າງລຸ່ມ.';
   }
 
   @override
-  String get mTripsScreenTitle => 'Trips';
+  String get mTripsScreenTitle => 'ການເດີນທາງ';
 
   @override
-  String get mTripsScreenScheduledTab => 'Scheduled';
+  String get mTripsScreenScheduledTab => 'ນັດລ່ວງໜ້າ';
 
   @override
-  String get mCancelledCountdownClosing => 'Closing';
+  String get mCancelledCountdownClosing => 'ກຳລັງປິດ';
 
   @override
   String mCancelledCountdownIn(String label, String seconds) {
-    return '$label in ${seconds}s';
+    return '$label ໃນ $seconds ວິ';
   }
 
   @override
   String mPickupGuideCardTitle(String door) {
-    return 'How to find your driver at $door';
+    return 'ວິທີຊອກຫາຄົນຂັບທີ່ $door';
   }
 
   @override
   String mPickupGuideCardStep(String n) {
-    return '$n step with photos';
+    return '$n ຂັ້ນຕອນພ້ອມຮູບ';
   }
 
   @override
   String mPickupGuideCardSteps(String n) {
-    return '$n steps with photos';
+    return '$n ຂັ້ນຕອນພ້ອມຮູບ';
   }
 
   @override
-  String get mPickupGuideCardClose => 'Close';
+  String get mPickupGuideCardClose => 'ປິດ';
 
   @override
-  String get mPickupGuideCardDone => 'Done';
+  String get mPickupGuideCardDone => 'ສຳເລັດ';
 
   @override
-  String get mDriverCodeSheetLabel => 'Driver\'s code';
+  String get mDriverCodeSheetLabel => 'ລະຫັດຄົນຂັບ';
 
   @override
   String get mDriverCodeSheetHelper =>
-      'Their My Ride code (8 characters), or their GET.me link';
+      'ລະຫັດ My Ride ຂອງເຂົາເຈົ້າ (8 ຕົວອັກສອນ), ຫຼື ລິ້ງ GET.me';
 
   @override
-  String get mDriverCodeSheetScan => 'Scan their QR';
+  String get mDriverCodeSheetScan => 'ສະແກນ QR ຂອງເຂົາເຈົ້າ';
 
   @override
   String mCityCancelPartsFeeNoteCourier(String fee) {
-    return 'Your courier is at the pickup: cancelling now costs $fee, added to your next request.';
+    return 'ຜູ້ສົ່ງເຄື່ອງຢູ່ຈຸດຮັບແລ້ວ: ການຍົກເລີກຕອນນີ້ມີຄ່າໃຊ້ຈ່າຍ $fee, ເຊິ່ງຈະເພີ່ມໃນຄຳຂໍຄັ້ງຕໍ່ໄປ.';
   }
 
   @override
   String mCityCancelPartsFeeNoteDriver(String fee) {
-    return 'Your driver is at the pickup: cancelling now costs $fee, added to your next request.';
+    return 'ຄົນຂັບຢູ່ຈຸດຮັບແລ້ວ: ການຍົກເລີກຕອນນີ້ມີຄ່າໃຊ້ຈ່າຍ $fee, ເຊິ່ງຈະເພີ່ມໃນຄຳຂໍຄັ້ງຕໍ່ໄປ.';
   }
 
   @override
   String mCityCancelPartsFeeNote(String fee) {
-    return 'Cancelling now costs $fee, paid to your driver from GET.wallet (or added to your next trip). \"Driver isn\'t moving\" and \"Car doesn\'t match\" are always free.';
+    return 'ການຍົກເລີກຕອນນີ້ມີຄ່າໃຊ້ຈ່າຍ $fee, ຈ່າຍໃຫ້ຄົນຂັບຈາກ GET.wallet (ຫຼື ເພີ່ມໃນຖ້ຽວຕໍ່ໄປ). \"ຄົນຂັບບໍ່ເຄື່ອນທີ່\" ແລະ \"ລົດບໍ່ກົງ\" ຍົກເລີກຟຣີສະເໝີ.';
   }
 
   @override
-  String get mCityCancelPartsNoShowTitle => 'Rider didn\'t come?';
+  String get mCityCancelPartsNoShowTitle => 'ຜູ້ໂດຍສານບໍ່ມາບໍ?';
 
   @override
-  String get mCityCancelPartsNoShowBody => 'The ride ends as a no-show.';
+  String get mCityCancelPartsNoShowBody => 'ຖ້ຽວຈະຈົບລົງໃນຖານະຜູ້ໂດຍສານບໍ່ມາ.';
 
   @override
   String mCityCancelPartsNoShowBodyFee(String fee) {
-    return 'The ride ends as a no-show. The rider pays a no-show fee of $fee, paid to you less commission.';
+    return 'ຖ້ຽວຈະຈົບລົງໃນຖານະຜູ້ໂດຍສານບໍ່ມາ. ຜູ້ໂດຍສານຈ່າຍຄ່າບໍ່ມາຕາມນັດ $fee, ເຊິ່ງຈ່າຍໃຫ້ທ່ານຫຼັງຫັກຄ່ານາຍໜ້າ.';
   }
 
   @override
-  String get mCityCancelPartsKeepWaiting => 'Keep waiting';
+  String get mCityCancelPartsKeepWaiting => 'ລໍຖ້າຕໍ່';
 
   @override
-  String get mCityCancelPartsEndNoShow => 'End as no-show';
+  String get mCityCancelPartsEndNoShow => 'ຈົບເປັນຜູ້ໂດຍສານບໍ່ມາ';
 
   @override
   String mCityCancelPartsWaitingFor(String name) {
-    return 'Waiting for $name';
+    return 'ກຳລັງລໍຖ້າ $name';
   }
 
   @override
   String mCityCancelPartsUnlocksIn(String time) {
-    return '\"Rider didn\'t come\" unlocks in $time';
+    return '\"ຜູ້ໂດຍສານບໍ່ມາ\" ຈະກົດໄດ້ໃນອີກ $time';
   }
 
   @override
-  String get mCityCancelPartsCanEnd => 'You can end it as a no-show';
+  String get mCityCancelPartsCanEnd => 'ທ່ານຈົບເປັນຜູ້ໂດຍສານບໍ່ມາໄດ້';
 
   @override
-  String get mCityCancelPartsRiderDidntCome => 'Rider didn\'t come';
+  String get mCityCancelPartsRiderDidntCome => 'ຜູ້ໂດຍສານບໍ່ມາ';
 
   @override
   String mCityCancelPartsPausedUntil(String rate, String time) {
-    return '$rate Offers are paused until $time.';
+    return '$rate ຂໍ້ສະເໜີຖືກຢຸດໄວ້ຮອດ $time.';
   }
 
   @override
   String mWelcomeBackSheetFor(String name) {
-    return 'for $name';
+    return 'ສຳລັບ $name';
   }
 
   @override
-  String get mWelcomeBackSheetContinue => 'Continue booking';
+  String get mWelcomeBackSheetContinue => 'ຈອງຕໍ່';
 
   @override
-  String get mWelcomeBackSheetStartOver => 'Start over';
+  String get mWelcomeBackSheetStartOver => 'ເລີ່ມໃໝ່';
 
   @override
   String get mWelcomeBackSheetFareNote =>
-      'The fare is checked again when you continue.';
+      'ຄ່າໂດຍສານຈະກວດສອບອີກຄັ້ງເມື່ອທ່ານສືບຕໍ່.';
 
   @override
   String get mWelcomeBackSheetVehicleNote =>
-      'It stays in My vehicles either way.';
+      'ບໍ່ວ່າແນວໃດກໍຍັງຢູ່ໃນ ພາຫະນະຂອງຂ້ອຍ.';
 
   @override
   String get mWelcomeBackSheetPricesNote =>
-      'Prices are checked again when you continue.';
+      'ລາຄາຈະກວດສອບອີກຄັ້ງເມື່ອທ່ານສືບຕໍ່.';
 
   @override
-  String get mWelcomeBackSheetTitle => 'Welcome back';
+  String get mWelcomeBackSheetTitle => 'ຍິນດີຕ້ອນຮັບກັບມາ';
 
   @override
-  String get mWelcomeBackSheetPickup => 'Pickup';
+  String get mWelcomeBackSheetPickup => 'ຈຸດຮັບ';
 
   @override
-  String get mWelcomeBackSheetOneStop => '1 stop on the way';
+  String get mWelcomeBackSheetOneStop => 'ແວະ 1 ຈຸດລະຫວ່າງທາງ';
 
   @override
   String mWelcomeBackSheetStops(String n) {
-    return '$n stops on the way';
+    return 'ແວະ $n ຈຸດລະຫວ່າງທາງ';
   }
 
   @override
-  String get mWelcomeBackSheetDestination => 'Destination';
+  String get mWelcomeBackSheetDestination => 'ຈຸດໝາຍ';
 
   @override
   String mUnavailableSheetPickUpWhereIn(String region) {
-    return 'GET.ride doesn\'t pick up in $region right now.';
+    return 'ຕອນນີ້ GET.ride ຍັງບໍ່ຮັບຜູ້ໂດຍສານໃນ $region.';
   }
 
   @override
   String get mUnavailableSheetPickUpThere =>
-      'GET.ride doesn\'t pick up there right now.';
+      'ຕອນນີ້ GET.ride ຍັງບໍ່ຮັບຜູ້ໂດຍສານຢູ່ທີ່ນັ້ນ.';
 
   @override
   String mUnavailableSheetDropOffIn(String region) {
-    return 'GET.ride doesn\'t drop off in $region right now.';
+    return 'ຕອນນີ້ GET.ride ຍັງບໍ່ສົ່ງຜູ້ໂດຍສານໃນ $region.';
   }
 
   @override
   String get mUnavailableSheetDropOffThere =>
-      'GET.ride doesn\'t drop off there right now.';
+      'ຕອນນີ້ GET.ride ຍັງບໍ່ສົ່ງຜູ້ໂດຍສານຢູ່ທີ່ນັ້ນ.';
 
   @override
   String mUnavailableSheetPausedIn(String region) {
-    return 'GET.ride is paused in $region right now.';
+    return 'ຕອນນີ້ GET.ride ຢຸດໃຫ້ບໍລິການຊົ່ວຄາວໃນ $region.';
   }
 
   @override
   String get mUnavailableSheetPausedThere =>
-      'GET.ride is paused there right now.';
+      'ຕອນນີ້ GET.ride ຢຸດໃຫ້ບໍລິການຊົ່ວຄາວຢູ່ທີ່ນັ້ນ.';
 
   @override
   String mUnavailableSheetOutsideIn(String region) {
-    return 'GET.ride doesn\'t run in that part of $region yet.';
+    return 'GET.ride ຍັງບໍ່ໃຫ້ບໍລິການໃນສ່ວນນັ້ນຂອງ $region.';
   }
 
   @override
-  String get mUnavailableSheetNoPickupYet => 'We don\'t pick up there yet.';
+  String get mUnavailableSheetNoPickupYet =>
+      'ພວກເຮົາຍັງບໍ່ຮັບຜູ້ໂດຍສານຢູ່ທີ່ນັ້ນ.';
 
   @override
-  String get mUnavailableSheetNoGoYet => 'We don\'t go there yet.';
+  String get mUnavailableSheetNoGoYet => 'ພວກເຮົາຍັງບໍ່ໄປທີ່ນັ້ນ.';
 
   @override
-  String get mUnavailableSheetTryStop => 'Try removing or changing the stop.';
+  String get mUnavailableSheetTryStop => 'ລອງລຶບ ຫຼື ປ່ຽນຈຸດແວະ.';
 
   @override
-  String get mUnavailableSheetTryPickup => 'Try changing your pickup.';
+  String get mUnavailableSheetTryPickup => 'ລອງປ່ຽນຈຸດຮັບ.';
 
   @override
-  String get mUnavailableSheetTryDestination =>
-      'Try changing your destination.';
+  String get mUnavailableSheetTryDestination => 'ລອງປ່ຽນຈຸດໝາຍ.';
 
   @override
   String mUnavailableSheetMessage(String why, String next) {
@@ -33725,714 +33655,706 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get mUnavailableSheetChangePickup => 'Change pickup';
+  String get mUnavailableSheetChangePickup => 'ປ່ຽນຈຸດຮັບ';
 
   @override
-  String get mUnavailableSheetRemoveStop => 'Remove stop';
+  String get mUnavailableSheetRemoveStop => 'ລຶບຈຸດແວະ';
 
   @override
-  String get mUnavailableSheetChangeDestination => 'Change destination';
+  String get mUnavailableSheetChangeDestination => 'ປ່ຽນຈຸດໝາຍ';
 
   @override
-  String get mUnavailableSheetClose => 'Close';
+  String get mUnavailableSheetClose => 'ປິດ';
 
   @override
   String get mUnavailableSheetTitle =>
-      'Unfortunately, GET.ride is currently unavailable';
+      'ຂໍອະໄພ, ຂະນະນີ້ GET.ride ບໍ່ພ້ອມໃຫ້ບໍລິການ';
 
   @override
-  String get mTripHistoryViewRateRider => 'Rate rider';
+  String get mTripHistoryViewRateRider => 'ໃຫ້ຄະແນນຜູ້ໂດຍສານ';
 
   @override
-  String get mTripHistoryViewLoadError => 'Couldn\'t load your trips';
+  String get mTripHistoryViewLoadError => 'ໂຫຼດຖ້ຽວຂອງທ່ານບໍ່ໄດ້';
 
   @override
-  String get mTripHistoryViewTryAgain => 'Try again';
+  String get mTripHistoryViewTryAgain => 'ລອງອີກຄັ້ງ';
 
   @override
-  String get mTripHistoryViewNoTrips => 'No trips yet';
+  String get mTripHistoryViewNoTrips => 'ຍັງບໍ່ມີຖ້ຽວ';
 
   @override
   String mTripHistoryViewNoFilteredTrips(String filter) {
-    return 'No $filter trips';
+    return 'ບໍ່ມີຖ້ຽວທີ່$filter';
   }
 
   @override
-  String get mTripHistoryViewDriverEmpty =>
-      'Trips you drive will show up here.';
+  String get mTripHistoryViewDriverEmpty => 'ຖ້ຽວທີ່ທ່ານຂັບຈະສະແດງຢູ່ນີ້.';
 
   @override
-  String get mTripHistoryViewRiderEmpty => 'Rides you book will show up here.';
+  String get mTripHistoryViewRiderEmpty => 'ຖ້ຽວທີ່ທ່ານຈອງຈະສະແດງຢູ່ນີ້.';
 
   @override
-  String get mTripHistoryViewLoadMore => 'Load more';
+  String get mTripHistoryViewLoadMore => 'ໂຫຼດເພີ່ມ';
 
   @override
   String mTripHistoryViewTo(String place) {
-    return 'to $place';
+    return 'ໄປ $place';
   }
 
   @override
-  String get mTripHistoryViewNotCharged => 'Not charged';
+  String get mTripHistoryViewNotCharged => 'ບໍ່ມີການເກັບເງິນ';
 
   @override
   String mTripHistoryViewPromo(String code, String amount) {
-    return 'Promo $code −$amount';
+    return 'ໂປຣໂມຊັນ $code −$amount';
   }
 
   @override
-  String get mBookForSheetTitle => 'Who\'s riding?';
+  String get mBookForSheetTitle => 'ໃຜເປັນຜູ້ເດີນທາງ?';
 
   @override
   String get mBookForSheetIntro =>
-      'The driver will meet and call them. You can follow the ride here.';
+      'ຄົນຂັບຈະໄປພົບ ແລະ ໂທຫາຜູ້ເດີນທາງ. ທ່ານຕິດຕາມຖ້ຽວໄດ້ຢູ່ນີ້.';
 
   @override
-  String get mBookForSheetFamily => 'Your family';
+  String get mBookForSheetFamily => 'Family ຂອງທ່ານ';
 
   @override
-  String get mBookForSheetAdult => 'An adult rides with them';
+  String get mBookForSheetAdult => 'ມີຜູ້ໃຫຍ່ເດີນທາງໄປນຳ';
 
   @override
   String mBookForSheetTooYoung(String name) {
-    return '$name is too young to ride alone.';
+    return '$name ອາຍຸນ້ອຍເກີນໄປທີ່ຈະເດີນທາງຄົນດຽວ.';
   }
 
   @override
   String get mBookForSheetPickupCode =>
-      'The driver checks a 4-digit pickup code you get in the app.';
+      'ຄົນຂັບຈະກວດລະຫັດຮັບຕົວ 4 ຕົວເລກທີ່ທ່ານໄດ້ຮັບໃນແອັບ.';
 
   @override
-  String get mBookForSheetContacts => 'Choose from contacts';
+  String get mBookForSheetContacts => 'ເລືອກຈາກລາຍຊື່ຕິດຕໍ່';
 
   @override
-  String get mBookForSheetNoPhone => 'That contact has no phone number.';
+  String get mBookForSheetNoPhone => 'ລາຍຊື່ນັ້ນບໍ່ມີເບີໂທລະສັບ.';
 
   @override
   String get mBookForSheetContactsError =>
-      'Couldn\'t open your contacts. Please try again.';
+      'ເປີດລາຍຊື່ຕິດຕໍ່ບໍ່ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.';
 
   @override
-  String get mBookForSheetName => 'Passenger\'s name';
+  String get mBookForSheetName => 'ຊື່ຜູ້ໂດຍສານ';
 
   @override
-  String get mBookForSheetPhone => 'Passenger\'s phone';
+  String get mBookForSheetPhone => 'ເບີໂທຜູ້ໂດຍສານ';
 
   @override
-  String get mBookForSheetDone => 'Done';
+  String get mBookForSheetDone => 'ສຳເລັດ';
 
   @override
   String get mRiderLivenessFlowPending =>
-      'Your live selfie is being reviewed. You can continue once it is approved.';
+      'ເຊວຟີສົດຂອງທ່ານກຳລັງໄດ້ຮັບການກວດສອບ. ທ່ານສືບຕໍ່ໄດ້ເມື່ອໄດ້ຮັບອະນຸມັດ.';
 
   @override
-  String get mRiderLivenessFlowTitle => 'Take a live selfie';
+  String get mRiderLivenessFlowTitle => 'ຖ່າຍເຊວຟີສົດ';
 
   @override
   String get mRiderLivenessFlowBody =>
-      'Your profile needs a fresh live selfie before you can continue. It takes a few seconds and goes to an approver to verify.';
+      'ໂປຣໄຟລ໌ຂອງທ່ານຕ້ອງມີເຊວຟີສົດໃໝ່ກ່ອນສືບຕໍ່. ໃຊ້ເວລາບໍ່ເທົ່າໃດວິນາທີ ແລະ ຈະສົ່ງໃຫ້ຜູ້ອະນຸມັດກວດສອບ.';
 
   @override
-  String get mRiderLivenessFlowNotNow => 'Not now';
+  String get mRiderLivenessFlowNotNow => 'ບໍ່ແມ່ນຕອນນີ້';
 
   @override
-  String get mRiderLivenessFlowTake => 'Take selfie';
+  String get mRiderLivenessFlowTake => 'ຖ່າຍເຊວຟີ';
 
   @override
   String get mRiderLivenessFlowSendError =>
-      'We couldn\'t send your selfie. Please try again.';
+      'ສົ່ງເຊວຟີບໍ່ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.';
 
   @override
   String get mRiderLivenessFlowThanks =>
-      'Thanks — your selfie is being reviewed. You can continue once it is approved.';
+      'ຂອບໃຈ – ເຊວຟີຂອງທ່ານກຳລັງໄດ້ຮັບການກວດສອບ. ທ່ານສືບຕໍ່ໄດ້ເມື່ອໄດ້ຮັບອະນຸມັດ.';
 
   @override
   String mDriverCardPlate(String plate) {
-    return 'Number plate $plate';
+    return 'ປ້າຍທະບຽນ $plate';
   }
 
   @override
-  String get mDriverCardYourDriver => 'Your driver';
+  String get mDriverCardYourDriver => 'ຄົນຂັບຂອງທ່ານ';
 
   @override
   String mDriverCardRated(String rating) {
-    return 'Rated $rating out of 5';
+    return 'ຄະແນນ $rating ຈາກ 5';
   }
 
   @override
   String get mRouteCheckAlerted =>
-      'We told your emergency contacts and GET.ride support.';
+      'ພວກເຮົາແຈ້ງຜູ້ຕິດຕໍ່ສຸກເສີນ ແລະ ຝ່າຍຊ່ວຍເຫຼືອ GET.ride ແລ້ວ.';
 
   @override
-  String get mRouteCheckOk => 'I\'m OK';
+  String get mRouteCheckOk => 'ຂ້ອຍປອດໄພ';
 
   @override
   String get mRouteCheckSos => 'SOS';
 
   @override
   String mRouteCheckNoAnswer(String seconds) {
-    return 'No answer in $seconds s: we tell your emergency contacts and support.';
+    return 'ບໍ່ຕອບໃນ $seconds ວິນາທີ: ພວກເຮົາຈະແຈ້ງຜູ້ຕິດຕໍ່ສຸກເສີນ ແລະ ຝ່າຍຊ່ວຍເຫຼືອ.';
   }
 
   @override
   String get mVoiceProtectionControllerMicOff =>
-      'Microphone access is off, so this trip is not being recorded.';
+      'ການເຂົ້າເຖິງໄມໂຄຣໂຟນປິດຢູ່, ຈຶ່ງບໍ່ໄດ້ບັນທຶກຖ້ຽວນີ້.';
 
   @override
-  String get mVoiceProtectionControllerStartFailed =>
-      'Trip recording could not start.';
+  String get mVoiceProtectionControllerStartFailed => 'ເລີ່ມບັນທຶກຖ້ຽວບໍ່ໄດ້.';
 
   @override
-  String get mWebBuildGateUpdated => 'GET.ride has been updated';
+  String get mWebBuildGateUpdated => 'GET.ride ອັບເດດແລ້ວ';
 
   @override
-  String get mWebBuildGateReloadHint =>
-      'Reload this page to get the latest version.';
+  String get mWebBuildGateReloadHint => 'ໂຫຼດໜ້ານີ້ໃໝ່ເພື່ອຮັບເວີຊັນລ່າສຸດ.';
 
   @override
-  String get mWebBuildGateLater => 'Later';
+  String get mWebBuildGateLater => 'ພາຍຫຼັງ';
 
   @override
-  String get mWebBuildGateReload => 'Reload';
+  String get mWebBuildGateReload => 'ໂຫຼດໃໝ່';
 
   @override
-  String get mMapPlacePickerFinding => 'Finding address…';
+  String get mMapPlacePickerFinding => 'ກຳລັງຊອກຫາທີ່ຢູ່…';
 
   @override
   String get mMapPlacePickerNoFix =>
-      'Can\'t find your location. Turn location on and try again.';
+      'ຊອກຫາທີ່ຕັ້ງຂອງທ່ານບໍ່ໄດ້. ເປີດທີ່ຕັ້ງແລ້ວລອງອີກຄັ້ງ.';
 
   @override
-  String get mMapPlacePickerBack => 'Back';
+  String get mMapPlacePickerBack => 'ກັບຄືນ';
 
   @override
-  String get mMapPlacePickerThisPlace => 'This place';
+  String get mMapPlacePickerThisPlace => 'ສະຖານທີ່ນີ້';
 
   @override
-  String get mMapPlacePickerChooseEntrance => 'Choose an entrance';
+  String get mMapPlacePickerChooseEntrance => 'ເລືອກທາງເຂົ້າ';
 
   @override
-  String get mMapPlacePickerDone => 'Done';
+  String get mMapPlacePickerDone => 'ສຳເລັດ';
 
   @override
-  String get mMapPlacePickerUseMyLocation => 'Use my location';
+  String get mMapPlacePickerUseMyLocation => 'ໃຊ້ທີ່ຕັ້ງຂອງຂ້ອຍ';
 
   @override
-  String get mLiveRideMapRecenter => 'Recenter';
+  String get mLiveRideMapRecenter => 'ກັບໄປກາງ';
 
   @override
-  String get mLiveRideMapFollowCar => 'Follow the car';
+  String get mLiveRideMapFollowCar => 'ຕິດຕາມລົດ';
 
   @override
-  String get mLiveRideMapPassengerHere => 'Passenger is here';
+  String get mLiveRideMapPassengerHere => 'ຜູ້ໂດຍສານຢູ່ນີ້';
 
   @override
-  String get mLiveRideMapPassenger => 'Passenger';
+  String get mLiveRideMapPassenger => 'ຜູ້ໂດຍສານ';
 
   @override
-  String get mHirePartsAskMoreTime => 'Ask the rider for more time';
+  String get mHirePartsAskMoreTime => 'ຂໍເວລາເພີ່ມຈາກຜູ້ໂດຍສານ';
 
   @override
   String mHirePartsLonger(String time) {
-    return 'The hire is $time longer.';
+    return 'ການເໝົາເພີ່ມຂຶ້ນອີກ $time.';
   }
 
   @override
-  String get mHirePartsAsked =>
-      'Asked. The rider is told and answers in the app.';
+  String get mHirePartsAsked => 'ຂໍແລ້ວ. ຜູ້ໂດຍສານໄດ້ຮັບແຈ້ງ ແລະ ຈະຕອບໃນແອັບ.';
 
   @override
   String mHirePartsTimeUsed(String time) {
-    return 'Time used: $time';
+    return 'ເວລາທີ່ໃຊ້: $time';
   }
 
   @override
   String mHirePartsEndsAt(String time) {
-    return 'Ends at $time';
+    return 'ສິ້ນສຸດເວລາ $time';
   }
 
   @override
-  String get mHirePartsTimeUp => 'The booked time is up.';
+  String get mHirePartsTimeUp => 'ໝົດເວລາທີ່ຈອງໄວ້ແລ້ວ.';
 
   @override
-  String get mHirePartsNearlyUp => 'Hire time nearly up.';
+  String get mHirePartsNearlyUp => 'ໃກ້ໝົດເວລາເໝົາແລ້ວ.';
 
   @override
-  String get mHirePartsClockStarts =>
-      'The clock starts when you start the trip.';
+  String get mHirePartsClockStarts => 'ເວລາຈະເລີ່ມນັບເມື່ອທ່ານເລີ່ມຖ້ຽວ.';
 
   @override
   String mHirePartsKmIncluded(String km, String rate) {
-    return '$km km included, then $rate / km';
+    return 'ລວມ $km ກມ., ຈາກນັ້ນ $rate / ກມ.';
   }
 
   @override
   String mHirePartsWaitingRider(String time) {
-    return 'Waiting for the rider on $time more.';
+    return 'ລໍຖ້າຜູ້ໂດຍສານຕອບເລື່ອງເພີ່ມ $time.';
   }
 
   @override
   String mHirePartsRiderAsked(String time) {
-    return 'The rider asked for $time more.';
+    return 'ຜູ້ໂດຍສານຂໍເພີ່ມອີກ $time.';
   }
 
   @override
-  String get mHirePartsAskExtend => 'Ask to extend';
+  String get mHirePartsAskExtend => 'ຂໍຂະຫຍາຍເວລາ';
 
   @override
-  String get mHirePartsEndHire => 'End hire';
+  String get mHirePartsEndHire => 'ຈົບການເໝົາ';
 
   @override
-  String get mHirePartsEndTitle => 'End the hire';
+  String get mHirePartsEndTitle => 'ຈົບການເໝົາ';
 
   @override
   String mHirePartsKmAreIncluded(String km) {
-    return '$km km are included. Km past that are added to the price.';
+    return 'ລວມ $km ກມ. ກມ. ທີ່ເກີນຈະບວກເພີ່ມໃນລາຄາ.';
   }
 
   @override
-  String get mHirePartsKmDriven => 'Km driven on this hire';
+  String get mHirePartsKmDriven => 'ກມ. ທີ່ຂັບໃນການເໝົານີ້';
 
   @override
-  String get mHirePartsMeasured => 'Measured by the app';
+  String get mHirePartsMeasured => 'ວັດໂດຍແອັບ';
 
   @override
-  String get mHirePartsKm => 'km';
+  String get mHirePartsKm => 'ກມ.';
 
   @override
-  String get mHirePartsCancel => 'Cancel';
+  String get mHirePartsCancel => 'ຍົກເລີກ';
 
   @override
-  String get mHirePartsTakeHire => 'Take hourly hire';
+  String get mHirePartsTakeHire => 'ຮັບເໝົາລາຍຊົ່ວໂມງ';
 
   @override
   String get mHirePartsTakeHireHint =>
-      'Riders hire you and your car by the hour, at a fixed price. You stay with them until the time is up.';
+      'ຜູ້ໂດຍສານເໝົາທ່ານ ແລະ ລົດເປັນລາຍຊົ່ວໂມງໃນລາຄາຄົງທີ່. ທ່ານຢູ່ກັບເຂົາເຈົ້າຈົນໝົດເວລາ.';
 
   @override
-  String get mMultiHirePartsOneDay => '1 day';
+  String get mMultiHirePartsOneDay => '1 ມື້';
 
   @override
   String mMultiHirePartsDays(String n) {
-    return '$n days';
+    return '$n ມື້';
   }
 
   @override
   String mMultiHirePartsOneWeekDays(String days) {
-    return '1 week, $days days';
+    return '1 ອາທິດ, $days ມື້';
   }
 
   @override
   String mMultiHirePartsWeeksDays(String n, String days) {
-    return '$n weeks, $days days';
+    return '$n ອາທິດ, $days ມື້';
   }
 
   @override
   String mMultiHirePartsOneMonthDays(String days) {
-    return '1 month, $days days';
+    return '1 ເດືອນ, $days ມື້';
   }
 
   @override
   String mMultiHirePartsMonthsDays(String n, String days) {
-    return '$n months, $days days';
+    return '$n ເດືອນ, $days ມື້';
   }
 
   @override
   String mMultiHirePartsHoursADay(String hours) {
-    return '$hours a day';
+    return 'ມື້ລະ $hours';
   }
 
   @override
   String mMultiHirePartsKmADay(String km) {
-    return '$km km a day';
+    return 'ມື້ລະ $km ກມ.';
   }
 
   @override
-  String get mMultiHirePartsOvernight => 'overnight';
+  String get mMultiHirePartsOvernight => 'ຄ້າງຄືນ';
 
   @override
   String mMultiHirePartsKmAWeek(String km) {
-    return '$km km a week';
+    return 'ອາທິດລະ $km ກມ.';
   }
 
   @override
   String mMultiHirePartsKmAMonth(String km) {
-    return '$km km a month';
+    return 'ເດືອນລະ $km ກມ.';
   }
 
   @override
   String mMultiHirePartsMoreDays(String n, String date) {
-    return 'and $n more days, to $date';
+    return 'ແລະ ອີກ $n ມື້, ຮອດ $date';
   }
 
   @override
   String mMultiHirePartsFrom(String place) {
-    return 'From $place';
+    return 'ຈາກ $place';
   }
 
   @override
-  String get mMultiHirePartsFromPickup => 'From pickup';
+  String get mMultiHirePartsFromPickup => 'ຈາກຈຸດຮັບ';
 
   @override
   String mMultiHirePartsTo(String place) {
-    return 'To $place';
+    return 'ໄປ $place';
   }
 
   @override
   String mMultiHirePartsTaken(String date) {
-    return 'Every day is yours, from $date. The passenger is told.';
+    return 'ທຸກມື້ເປັນຂອງທ່ານ, ຕັ້ງແຕ່ $date. ແຈ້ງຜູ້ໂດຍສານແລ້ວ.';
   }
 
   @override
-  String get mMultiHirePartsTakeEveryDay => 'Take every day';
+  String get mMultiHirePartsTakeEveryDay => 'ຮັບທຸກມື້';
 
   @override
   String mCourierPartsParcel(String size) {
-    return 'Parcel $size';
+    return 'ພັດສະດຸ $size';
   }
 
   @override
-  String get mCourierPartsEnterCode => 'Enter the confirmation code';
+  String get mCourierPartsEnterCode => 'ປ້ອນລະຫັດຢືນຢັນ';
 
   @override
   String get mCourierPartsAskRecipient =>
-      'Ask the recipient for the 4-digit code. Hand over the parcel once it is right.';
+      'ຂໍລະຫັດ 4 ຕົວເລກຈາກຜູ້ຮັບ. ສົ່ງມອບພັດສະດຸເມື່ອລະຫັດຖືກຕ້ອງ.';
 
   @override
-  String get mCourierPartsCancel => 'Cancel';
+  String get mCourierPartsCancel => 'ຍົກເລີກ';
 
   @override
-  String get mCourierPartsConfirm => 'Confirm';
+  String get mCourierPartsConfirm => 'ຢືນຢັນ';
 
   @override
-  String get mFreightPartsClosedBody => 'closed body';
+  String get mFreightPartsClosedBody => 'ຕູ້ປິດ';
 
   @override
   String mFreightPartsDeclaredValue(String amount) {
-    return 'Declared value $amount';
+    return 'ມູນຄ່າທີ່ແຈ້ງ $amount';
   }
 
   @override
-  String get mFreightPartsPhotoLocked => 'The photo shows once you accept.';
+  String get mFreightPartsPhotoLocked => 'ຮູບຈະສະແດງເມື່ອທ່ານຮັບວຽກ.';
 
   @override
-  String get mFreightPartsPhotoTap => 'Tap the photo to see it larger.';
+  String get mFreightPartsPhotoTap => 'ແຕະຮູບເພື່ອເບິ່ງຮູບໃຫຍ່.';
 
   @override
   String mFreightPartsWaiting(String time) {
-    return 'Waiting $time';
+    return 'ລໍຖ້າ $time';
   }
 
   @override
   String mFreightPartsSoFar(String rule, String fee) {
-    return '$rule · $fee so far';
+    return '$rule · $fee ຈົນຮອດຕອນນີ້';
   }
 
   @override
   String get mFreightPartsCameraError =>
-      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+      'ເປີດກ້ອງບໍ່ໄດ້. ກວດສອບວ່າອະນຸຍາດໃຫ້ GET.ride ໃຊ້ກ້ອງໃນການຕັ້ງຄ່າ.';
 
   @override
-  String get mFreightPartsPhotoAdded => 'Photo added.';
+  String get mFreightPartsPhotoAdded => 'ເພີ່ມຮູບແລ້ວ.';
 
   @override
-  String get mFreightPartsAskCancelTitle => 'Ask the sender to cancel?';
+  String get mFreightPartsAskCancelTitle => 'ຂໍໃຫ້ຜູ້ສົ່ງຍົກເລີກບໍ?';
 
   @override
   String mFreightPartsAskCancelParcel(String minutes) {
-    return 'The parcel is on board, so the sender decides. If they don\'t answer in $minutes min, the request is cancelled.';
+    return 'ພັດສະດຸຢູ່ເທິງລົດແລ້ວ, ຜູ້ສົ່ງຈຶ່ງເປັນຜູ້ຕັດສິນໃຈ. ຖ້າບໍ່ຕອບໃນ $minutes ນາທີ, ຄຳຂໍຈະຖືກຍົກເລີກ.';
   }
 
   @override
   String mFreightPartsAskCancelGoods(String minutes) {
-    return 'The goods are on board, so the sender decides. If they don\'t answer in $minutes min, the request is cancelled.';
+    return 'ສິນຄ້າຢູ່ເທິງລົດແລ້ວ, ຜູ້ສົ່ງຈຶ່ງເປັນຜູ້ຕັດສິນໃຈ. ຖ້າບໍ່ຕອບໃນ $minutes ນາທີ, ຄຳຂໍຈະຖືກຍົກເລີກ.';
   }
 
   @override
-  String get mFreightPartsKeepTrip => 'Keep the trip';
+  String get mFreightPartsKeepTrip => 'ເຮັດຖ້ຽວຕໍ່';
 
   @override
-  String get mFreightPartsAskToCancel => 'Ask to cancel';
+  String get mFreightPartsAskToCancel => 'ຂໍຍົກເລີກ';
 
   @override
-  String get mFreightPartsSenderAsked => 'The sender has been asked.';
+  String get mFreightPartsSenderAsked => 'ສົ່ງຄຳຂໍເຖິງຜູ້ສົ່ງແລ້ວ.';
 
   @override
   String mFreightPartsAgain(String label) {
-    return '$label (again)';
+    return '$label (ອີກຄັ້ງ)';
   }
 
   @override
   String mFreightPartsWaitingFee(String minutes, String fee) {
-    return 'Waiting $minutes min: + $fee on the fare';
+    return 'ລໍຖ້າ $minutes ນາທີ: + $fee ໃນຄ່າໂດຍສານ';
   }
 
   @override
-  String get mFreightPartsPickupPhoto => 'Take the pickup photo';
+  String get mFreightPartsPickupPhoto => 'ຖ່າຍຮູບທີ່ຈຸດຮັບ';
 
   @override
-  String get mFreightPartsDropoffPhoto => 'Take the drop-off photo';
+  String get mFreightPartsDropoffPhoto => 'ຖ່າຍຮູບທີ່ຈຸດສົ່ງ';
 
   @override
-  String get mFreightPartsCancelAsked =>
-      'Waiting for the sender to answer your cancel request.';
+  String get mFreightPartsCancelAsked => 'ລໍຖ້າຜູ້ສົ່ງຕອບຄຳຂໍຍົກເລີກຂອງທ່ານ.';
 
   @override
-  String get mFreightPartsAskSenderCancel => 'Ask the sender to cancel';
+  String get mFreightPartsAskSenderCancel => 'ຂໍໃຫ້ຜູ້ສົ່ງຍົກເລີກ';
 
   @override
   String mCityExtrasPartsTippedAll(String name, String amount) {
-    return '$name tipped $amount (all yours).';
+    return '$name ໃຫ້ທິບ $amount (ເປັນຂອງທ່ານທັງໝົດ).';
   }
 
   @override
   String mCityExtrasPartsTippedNet(String name, String amount, String net) {
-    return '$name tipped $amount ($net after commission).';
+    return '$name ໃຫ້ທິບ $amount ($net ຫຼັງຫັກຄ່ານາຍໜ້າ).';
   }
 
   @override
   String mCityExtrasPartsRiderTippedAll(String amount) {
-    return 'Your rider tipped $amount (all yours).';
+    return 'ຜູ້ໂດຍສານໃຫ້ທິບ $amount (ເປັນຂອງທ່ານທັງໝົດ).';
   }
 
   @override
   String mCityExtrasPartsRiderTippedNet(String amount, String net) {
-    return 'Your rider tipped $amount ($net after commission).';
+    return 'ຜູ້ໂດຍສານໃຫ້ທິບ $amount ($net ຫຼັງຫັກຄ່ານາຍໜ້າ).';
   }
 
   @override
   String get mCityExtrasPartsCashTip =>
-      'Got a cash tip (for your earnings only)';
+      'ໄດ້ທິບເປັນເງິນສົດ (ສຳລັບລາຍໄດ້ຂອງທ່ານເທົ່ານັ້ນ)';
 
   @override
-  String get mCityExtrasPartsHowMuch => 'How much (optional)';
+  String get mCityExtrasPartsHowMuch => 'ຈຳນວນເທົ່າໃດ (ບໍ່ບັງຄັບ)';
 
   @override
-  String get mCityExtrasPartsOnlyYou => 'Only you see this';
+  String get mCityExtrasPartsOnlyYou => 'ສະເພາະທ່ານທີ່ເຫັນ';
 
   @override
-  String get mCityExtrasPartsSave => 'Save';
+  String get mCityExtrasPartsSave => 'ບັນທຶກ';
 
   @override
-  String get wPdfActionsShare => 'Share';
+  String get wPdfActionsShare => 'ແບ່ງປັນ';
 
   @override
-  String get wPdfActionsShareSubtitle =>
-      'Send it by WhatsApp, email or another app';
+  String get wPdfActionsShareSubtitle => 'ສົ່ງທາງ WhatsApp, ອີເມວ ຫຼື ແອັບອື່ນ';
 
   @override
-  String get wPdfActionsDownload => 'Download';
+  String get wPdfActionsDownload => 'ດາວໂຫຼດ';
 
   @override
-  String get wPdfActionsDownloadSubtitle => 'Save it to this device';
+  String get wPdfActionsDownloadSubtitle => 'ບັນທຶກລົງໃນອຸປະກອນນີ້';
 
   @override
   String wPdfActionsSaved(String filename) {
-    return 'Saved $filename';
+    return 'ບັນທຶກ $filename ແລ້ວ';
   }
 
   @override
-  String get wChatPhotoTakePhoto => 'Take a photo';
+  String get wChatPhotoTakePhoto => 'ຖ່າຍຮູບ';
 
   @override
-  String get wChatPhotoChooseFromGallery => 'Choose from gallery';
+  String get wChatPhotoChooseFromGallery => 'ເລືອກຈາກຄັງຮູບ';
 
   @override
-  String get wChatPhotoAddCaption => 'Add a caption';
+  String get wChatPhotoAddCaption => 'ເພີ່ມຄຳບັນຍາຍ';
 
   @override
-  String get wChatPhotoSendPhoto => 'Send photo';
+  String get wChatPhotoSendPhoto => 'ສົ່ງຮູບ';
 
   @override
-  String get wChatPhotoTitle => 'Photo';
+  String get wChatPhotoTitle => 'ຮູບພາບ';
 
   @override
-  String get wTollBoothsTitle => 'Toll Booths on Route';
+  String get wTollBoothsTitle => 'ດ່ານເກັບເງິນໃນເສັ້ນທາງ';
 
   @override
-  String get wTollBoothsBadge => 'TOLL';
+  String get wTollBoothsBadge => 'ດ່ານ';
 
   @override
   String wTollBoothsPlaza(String number) {
-    return 'Toll Plaza $number';
+    return 'ດ່ານເກັບເງິນ $number';
   }
 
   @override
   String wTollBoothsEst(String amount) {
-    return 'Est. $amount';
+    return 'ປະມານ $amount';
   }
 
   @override
-  String get wTollBoothsTotal => 'Total Estimated Toll';
+  String get wTollBoothsTotal => 'ຄ່າທາງດ່ວນໂດຍປະມານທັງໝົດ';
 
   @override
-  String get wPermissionsNoticeTitle => 'What GET.ride asks your phone for';
+  String get wPermissionsNoticeTitle => 'ສິ່ງທີ່ GET.ride ຂໍຈາກໂທລະສັບຂອງທ່ານ';
 
   @override
   String get wPermissionsNoticeIntro =>
-      'Your phone asks you about each of these when the app first needs it. You can change them any time in your phone\'s Settings. Tap one to read what it is for, who sees it and when it runs.';
+      'ໂທລະສັບຈະຖາມທ່ານແຕ່ລະລາຍການເມື່ອແອັບຕ້ອງໃຊ້ຄັ້ງທຳອິດ. ປ່ຽນໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າໂທລະສັບ. ແຕະລາຍການເພື່ອອ່ານວ່າໃຊ້ເຮັດຫຍັງ, ໃຜເຫັນ ແລະ ເຮັດວຽກເມື່ອໃດ.';
 
   @override
-  String get wPermissionsNoticeDriverMode => 'Driver mode';
+  String get wPermissionsNoticeDriverMode => 'ໂໝດຄົນຂັບ';
 
   @override
-  String get wPermissionsNoticeNewsOffers => 'Send me news and offers';
+  String get wPermissionsNoticeNewsOffers => 'ສົ່ງຂ່າວສານ ແລະ ຂໍ້ສະເໜີໃຫ້ຂ້ອຍ';
 
   @override
   String get wPermissionsNoticeNewsOffersSubtitle =>
-      'Occasional announcements and promotions, by notification and by SMS. Change it any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS.';
+      'ປະກາດ ແລະ ໂປຣໂມຊັນເປັນບາງຄັ້ງ, ທາງການແຈ້ງເຕືອນ ແລະ SMS. ປ່ຽນໄດ້ທຸກເວລາໃນ ການຕັ້ງຄ່າ > ການແຈ້ງເຕືອນ > ຂ່າວສານ ແລະ ຂໍ້ສະເໜີ, ຫຼື ຕອບ STOP ໃນ SMS ໂປຣໂມຊັນ.';
 
   @override
-  String get wPermissionsNoticeOk => 'OK';
+  String get wPermissionsNoticeOk => 'ຕົກລົງ';
 
   @override
-  String get wLiveSelfieGateTitle => 'Take a live selfie first';
+  String get wLiveSelfieGateTitle => 'ຖ່າຍເຊວຟີສົດກ່ອນ';
 
   @override
   String get wLiveSelfieGateBody =>
-      'This document has your photo on it, so we match it with a live selfie. Hold the phone at eye level; the photo is taken after two moves, when you look straight at the camera.';
+      'ເອກະສານນີ້ມີຮູບຂອງທ່ານ, ພວກເຮົາຈຶ່ງທຽບກັບເຊວຟີສົດ. ຖືໂທລະສັບລະດັບສາຍຕາ; ຮູບຈະຖ່າຍຫຼັງຈາກເຄື່ອນໄຫວສອງເທື່ອ, ເມື່ອທ່ານເບິ່ງຊື່ໄປທີ່ກ້ອງ.';
 
   @override
-  String get wLiveSelfieGateCancel => 'Cancel';
+  String get wLiveSelfieGateCancel => 'ຍົກເລີກ';
 
   @override
-  String get wLiveSelfieGateTake => 'Take selfie';
+  String get wLiveSelfieGateTake => 'ຖ່າຍເຊວຟີ';
 
   @override
-  String get wMapRecenterMyLocation => 'My location';
+  String get wMapRecenterMyLocation => 'ທີ່ຕັ້ງຂອງຂ້ອຍ';
 
   @override
-  String get wMapRecenterPointNorth => 'Point north';
+  String get wMapRecenterPointNorth => 'ຫັນທິດເໜືອຂຶ້ນ';
 
   @override
-  String get wMapRecenterShowWholeRoute => 'Show whole route';
+  String get wMapRecenterShowWholeRoute => 'ສະແດງເສັ້ນທາງທັງໝົດ';
 
   @override
-  String get wMapTrafficHide => 'Hide traffic';
+  String get wMapTrafficHide => 'ເຊື່ອງການຈະລາຈອນ';
 
   @override
-  String get wMapTrafficShow => 'Show traffic';
+  String get wMapTrafficShow => 'ສະແດງການຈະລາຈອນ';
 
   @override
-  String get wMapCreditOpen => 'Map credits';
+  String get wMapCreditOpen => 'ເຄຣດິດແຜນທີ່';
 
   @override
-  String get wMapCreditClose => 'Close map credits';
+  String get wMapCreditClose => 'ປິດເຄຣດິດແຜນທີ່';
 
   @override
-  String get wIdAutoCheckPanelChecking => 'Checking your ID';
+  String get wIdAutoCheckPanelChecking => 'ກຳລັງກວດບັດຂອງທ່ານ';
 
   @override
   String get wIdAutoCheckPanelFilledFromId =>
-      'Your name, birth date, gender and address were filled in from your ID.';
+      'ຊື່, ວັນເກີດ, ເພດ ແລະ ທີ່ຢູ່ຂອງທ່ານຕື່ມຈາກບັດແລ້ວ.';
 
   @override
-  String get wIdAutoCheckPanelPassed => 'Passed';
+  String get wIdAutoCheckPanelPassed => 'ຜ່ານ';
 
   @override
-  String get wIdAutoCheckPanelNotPassed => 'Not passed';
+  String get wIdAutoCheckPanelNotPassed => 'ບໍ່ຜ່ານ';
 
   @override
   String wDialCountryPickerSemantics(String dialCode, String country) {
-    return 'Country code $dialCode, $country';
+    return 'ລະຫັດປະເທດ $dialCode, $country';
   }
 
   @override
-  String get wDialCountryPickerSearch => 'Search country or code';
+  String get wDialCountryPickerSearch => 'ຊອກຫາປະເທດ ຫຼື ລະຫັດ';
 
   @override
-  String get wDialCountryPickerNoneFound => 'No country found';
+  String get wDialCountryPickerNoneFound => 'ບໍ່ພົບປະເທດ';
 
   @override
-  String get wCancelRequestPromptTitle => 'Cancel this ride?';
+  String get wCancelRequestPromptTitle => 'ຍົກເລີກຖ້ຽວນີ້ບໍ?';
 
   @override
-  String get wCancelRequestPromptDecline => 'Decline';
+  String get wCancelRequestPromptDecline => 'ປະຕິເສດ';
 
   @override
-  String get wCancelRequestPromptApprove => 'Approve';
+  String get wCancelRequestPromptApprove => 'ອະນຸມັດ';
 
   @override
-  String get wAppNoticeClose => 'Close';
+  String get wAppNoticeClose => 'ປິດ';
 
   @override
-  String get wAppNoticeOk => 'OK';
+  String get wAppNoticeOk => 'ຕົກລົງ';
 
   @override
-  String get wAppNoticeClosesByItself => 'Closes by itself';
+  String get wAppNoticeClosesByItself => 'ປິດເອງອັດຕະໂນມັດ';
 
   @override
-  String get wAppIconChangedTitle => 'App icon updated';
+  String get wAppIconChangedTitle => 'ອັບເດດໄອຄອນແອັບແລ້ວ';
 
   @override
   String get wAppIconChangedBody =>
-      'The app icon has been refreshed by the team. Enjoy the new look!';
+      'ທີມງານໄດ້ປ່ຽນໄອຄອນແອັບໃໝ່. ເພີດເພີນກັບຮູບລັກສະນະໃໝ່!';
 
   @override
-  String get wAppIconChangedContinue => 'Continue';
+  String get wAppIconChangedContinue => 'ສືບຕໍ່';
 
   @override
-  String get wPermitViewsViewPermit => 'View permit';
+  String get wPermitViewsViewPermit => 'ເບິ່ງໃບອະນຸຍາດ';
 
   @override
-  String get wPermitViewsClose => 'Close';
+  String get wPermitViewsClose => 'ປິດ';
 
   @override
   String wPlateChipSemantics(String plate) {
-    return 'Number plate $plate';
+    return 'ປ້າຍທະບຽນ $plate';
   }
 
   @override
   String wPlateChipRatedStars(String rating) {
-    return 'Rated $rating stars';
+    return 'ຄະແນນ $rating ດາວ';
   }
 
   @override
-  String get wNotificationsOffBannerTitle => 'Notifications are off';
+  String get wNotificationsOffBannerTitle => 'ການແຈ້ງເຕືອນປິດຢູ່';
 
   @override
   String get wNotificationsOffBannerText =>
-      'Notifications are off. You won\'t hear calls or new rides while GET.ride is closed.';
+      'ການແຈ້ງເຕືອນປິດຢູ່. ທ່ານຈະບໍ່ໄດ້ຍິນສາຍໂທ ຫຼື ຖ້ຽວໃໝ່ຂະນະທີ່ປິດ GET.ride.';
 
   @override
-  String get wNotificationsOffBannerOpenSettings => 'Open Settings';
+  String get wNotificationsOffBannerOpenSettings => 'ເປີດການຕັ້ງຄ່າ';
 
   @override
-  String get wSideMenuHostCloseMenu => 'Close menu';
+  String get wSideMenuHostCloseMenu => 'ປິດເມນູ';
 
   @override
-  String get wSideMenuHostMenu => 'Menu';
+  String get wSideMenuHostMenu => 'ເມນູ';
 
   @override
-  String get wSideMenuTilesComingSoonTitle => 'Coming Soon';
+  String get wSideMenuTilesComingSoonTitle => 'ໄວໆນີ້';
 
   @override
-  String get wSideMenuTilesComingSoonBody =>
-      'This feature isn\'t available yet.';
+  String get wSideMenuTilesComingSoonBody => 'ຄຸນສົມບັດນີ້ຍັງບໍ່ພ້ອມໃຊ້ງານ.';
 
   @override
-  String get wSideMenuTilesOk => 'OK';
+  String get wSideMenuTilesOk => 'ຕົກລົງ';
 
   @override
-  String get wSideMenuTilesNeedsVehicle => 'Needs an active vehicle';
+  String get wSideMenuTilesNeedsVehicle => 'ຕ້ອງມີພາຫະນະທີ່ໃຊ້ງານຢູ່';
 
   @override
-  String get wSideMenuTilesSoon => 'Soon';
+  String get wSideMenuTilesSoon => 'ໄວໆນີ້';
 
   @override
-  String get wSideMenuTilesNew => 'NEW';
+  String get wSideMenuTilesNew => 'ໃໝ່';
 
   @override
-  String get wSideMenuTeksiEv => 'Book TEKSI EV';
+  String get wSideMenuTeksiEv => 'ຈອງ TEKSI EV';
 
   @override
-  String get wSideMenuCity => 'City';
+  String get wSideMenuCity => 'ໃນເມືອງ';
 
   @override
-  String get wSideMenuRequestHistory => 'Request history';
+  String get wSideMenuRequestHistory => 'ປະຫວັດຄຳຂໍ';
 
   @override
-  String get wSideMenuScheduledRides => 'Ride Later';
+  String get wSideMenuScheduledRides => 'ເອີ້ນລົດລ່ວງໜ້າ';
 
   @override
   String get wSideMenuMyRide => 'My Ride';
@@ -34444,578 +34366,571 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wSideMenuFamily => 'Family';
 
   @override
-  String get wSideMenuFreight => 'Freight';
+  String get wSideMenuFreight => 'ຂົນສົ່ງສິນຄ້າ';
 
   @override
-  String get wSideMenuCourier => 'Courier';
+  String get wSideMenuCourier => 'ສົ່ງພັດສະດຸ';
 
   @override
-  String get wSideMenuBuySell => 'Buy & Sell';
+  String get wSideMenuBuySell => 'ຊື້ຂາຍ';
 
   @override
-  String get wSideMenuGrocery => 'Groceries';
+  String get wSideMenuGrocery => 'ເຄື່ອງໃຊ້ປະຈຳວັນ';
 
   @override
   String get wSideMenuCityToCity => 'City to City';
 
   @override
-  String get wSideMenuFood => 'Food';
+  String get wSideMenuFood => 'ອາຫານ';
 
   @override
-  String get wSideMenuPharmacy => 'Pharmacy';
+  String get wSideMenuPharmacy => 'ຮ້ານຂາຍຢາ';
 
   @override
-  String get wSideMenuShopping => 'Shopping';
+  String get wSideMenuShopping => 'ຊື້ເຄື່ອງ';
 
   @override
-  String get wSideMenuMall => 'Mall';
+  String get wSideMenuMall => 'ສູນການຄ້າ';
 
   @override
-  String get wSideMenuFinance => 'Finance';
+  String get wSideMenuFinance => 'ການເງິນ';
 
   @override
-  String get wSideMenuBillsPrepaid => 'Bills & Prepaid';
+  String get wSideMenuBillsPrepaid => 'ບິນ ແລະ ເຕີມເງິນພຣີເພດ';
 
   @override
-  String get wSideMenuDineOut => 'Dine Out';
+  String get wSideMenuDineOut => 'ກິນເຂົ້ານອກບ້ານ';
 
   @override
-  String get wSideMenuMart => 'Mart';
+  String get wSideMenuMart => 'ມາດ';
 
   @override
-  String get wSideMenuExpress => 'Express';
+  String get wSideMenuExpress => 'ດ່ວນ';
 
   @override
-  String get wSideMenuHotel => 'Hotel';
+  String get wSideMenuHotel => 'ໂຮງແຮມ';
 
   @override
-  String get wSideMenuGift => 'Gift';
+  String get wSideMenuGift => 'ຂອງຂວັນ';
 
   @override
-  String get wSideMenuLoan => 'Loan';
+  String get wSideMenuLoan => 'ເງິນກູ້';
 
   @override
-  String get wSideMenuPayLater => 'Pay Later';
+  String get wSideMenuPayLater => 'ຈ່າຍພາຍຫຼັງ';
 
   @override
-  String get wSideMenuInsurance => 'Insurance';
+  String get wSideMenuInsurance => 'ປະກັນໄພ';
 
   @override
-  String get wSideMenuWallet => 'Wallet';
+  String get wSideMenuWallet => 'ກະເປົາເງິນ';
 
   @override
-  String get wSideMenuApprover => 'Approvals';
+  String get wSideMenuApprover => 'ການອະນຸມັດ';
 
   @override
-  String get wSideMenuMyTeam => 'My Team';
+  String get wSideMenuMyTeam => 'ທີມຂອງຂ້ອຍ';
 
   @override
-  String get wSideMenuTeamLocation => 'Team Location';
+  String get wSideMenuTeamLocation => 'ທີ່ຕັ້ງທີມ';
 
   @override
-  String get wSideMenuNotifications => 'Notifications';
+  String get wSideMenuNotifications => 'ການແຈ້ງເຕືອນ';
 
   @override
-  String get wSideMenuSafety => 'Safety';
+  String get wSideMenuSafety => 'ຄວາມປອດໄພ';
 
   @override
-  String get wSideMenuSettings => 'Settings';
+  String get wSideMenuSettings => 'ການຕັ້ງຄ່າ';
 
   @override
-  String get wSideMenuUserGuide => 'User Guide';
+  String get wSideMenuUserGuide => 'ຄູ່ມືຜູ້ໃຊ້';
 
   @override
-  String get wSideMenuHelpAssistant => 'Help assistant';
+  String get wSideMenuHelpAssistant => 'ຜູ້ຊ່ວຍຕອບຄຳຖາມ';
 
   @override
-  String get wSideMenuSupport => 'Support';
+  String get wSideMenuSupport => 'ຝ່າຍຊ່ວຍເຫຼືອ';
 
   @override
-  String get wSideMenuEmergencyContacts => 'Emergency contacts';
+  String get wSideMenuEmergencyContacts => 'ຜູ້ຕິດຕໍ່ສຸກເສີນ';
 
   @override
-  String get wSideMenuInviteFriends => 'Invite friends';
+  String get wSideMenuInviteFriends => 'ຊວນໝູ່';
 
   @override
-  String get wSideMenuLogout => 'Logout';
+  String get wSideMenuLogout => 'ອອກຈາກລະບົບ';
 
   @override
-  String get wSideMenuDashboard => 'Dashboard';
+  String get wSideMenuDashboard => 'ແດຊບອດ';
 
   @override
   String get wSideMenuMygig => 'myGiG';
 
   @override
-  String get wSideMenuMygigScheduled => 'Scheduled myGiG';
+  String get wSideMenuMygigScheduled => 'myGiG ທີ່ນັດໄວ້';
 
   @override
-  String get wSideMenuMygigHotspots => 'myGiG hotspots';
+  String get wSideMenuMygigHotspots => 'ຈຸດຮ້ອນ myGiG';
 
   @override
-  String get wSideMenuMyRideCode => 'My Ride code';
+  String get wSideMenuMyRideCode => 'ລະຫັດ My Ride';
 
   @override
-  String get wSideMenuEarnings => 'Earnings';
+  String get wSideMenuEarnings => 'ລາຍໄດ້';
 
   @override
-  String get wSideMenuTelematics => 'Telematics';
+  String get wSideMenuTelematics => 'ເທເລເມຕິກ';
 
   @override
-  String get wSideMenuTripHistory => 'Trip history';
+  String get wSideMenuTripHistory => 'ປະຫວັດການເດີນທາງ';
 
   @override
-  String get wSideMenuScheduledRidesPartner => 'Scheduled rides';
+  String get wSideMenuScheduledRidesPartner => 'ຖ້ຽວທີ່ນັດລ່ວງໜ້າ';
 
   @override
-  String get wSideMenuVehicle => 'Vehicle';
+  String get wSideMenuVehicle => 'ພາຫະນະ';
 
   @override
-  String get wSideMenuServices => 'Services';
+  String get wSideMenuServices => 'ບໍລິການ';
 
   @override
-  String get wSideMenuMyPermit => 'My permit';
+  String get wSideMenuMyPermit => 'ໃບອະນຸຍາດຂອງຂ້ອຍ';
 
   @override
-  String get wSideMenuStandGroups => 'Stand groups';
+  String get wSideMenuStandGroups => 'ກຸ່ມບ່ອນຈອດ';
 
   @override
-  String get wSideMenuVehicleInformation => 'Vehicle information';
+  String get wSideMenuVehicleInformation => 'ຂໍ້ມູນຍານພາຫະນະ';
 
   @override
-  String get wSideMenuDocuments => 'Documents';
+  String get wSideMenuDocuments => 'ເອກະສານ';
 
   @override
-  String get wSideMenuSignOut => 'Sign out';
+  String get wSideMenuSignOut => 'ອອກຈາກລະບົບ';
 
   @override
-  String get wSideMenuRide => 'Ride';
+  String get wSideMenuRide => 'ເອີ້ນລົດ';
 
   @override
-  String get wSideMenuTrips => 'Trips';
+  String get wSideMenuTrips => 'ການເດີນທາງ';
 
   @override
-  String get wSideMenuDrive => 'Drive';
+  String get wSideMenuDrive => 'ຂັບລົດ';
 
   @override
-  String get wSideMenuAccount => 'Account';
+  String get wSideMenuAccount => 'ບັນຊີ';
 
   @override
-  String get wSideMenuPartnerModeButton => 'Partner Mode';
+  String get wSideMenuPartnerModeButton => 'ໂໝດພາດເນີ';
 
   @override
-  String get wSideMenuPassengerModeButton => 'Passenger Mode';
+  String get wSideMenuPassengerModeButton => 'ໂໝດຜູ້ໂດຍສານ';
 
   @override
-  String get kGateSnapOther => 'Other';
+  String get kGateSnapOther => 'ອື່ນໆ';
 
   @override
-  String get kRideCallYourDriver => 'Your driver';
+  String get kRideCallYourDriver => 'ຄົນຂັບຂອງທ່ານ';
 
   @override
-  String get kRideCallYourPassenger => 'Your passenger';
+  String get kRideCallYourPassenger => 'ຜູ້ໂດຍສານຂອງທ່ານ';
 
   @override
   String kRideCallRideTo(String place) {
-    return 'Ride to $place';
+    return 'ເດີນທາງໄປ $place';
   }
 
   @override
-  String get kRideCallAlreadyOnCall => 'There is already a call on this ride.';
+  String get kRideCallAlreadyOnCall => 'ມີການໂທໃນການເດີນທາງນີ້ຢູ່ແລ້ວ.';
 
   @override
   String get kRideCallOnlyDuringRide =>
-      'Calls are only available during the ride.';
+      'ໂທໄດ້ສະເພາະລະຫວ່າງການເດີນທາງເທົ່ານັ້ນ.';
 
   @override
   String get kRideCallCouldNotPlace =>
-      'Couldn\'t place the call. Check your connection and try again.';
+      'ໂທບໍ່ສຳເລັດ. ກວດເບິ່ງການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.';
 
   @override
-  String get kRiderRatingTripOne => '1 trip';
+  String get kRiderRatingTripOne => '1 ຖ້ຽວ';
 
   @override
   String kRiderRatingTripsMany(String count) {
-    return '$count trips';
+    return '$count ຖ້ຽວ';
   }
 
   @override
-  String get kRiderRatingNoRatings => 'No ratings yet';
+  String get kRiderRatingNoRatings => 'ຍັງບໍ່ມີຄະແນນ';
 
   @override
   String kRiderRatingFromOne(String rating) {
-    return '$rating from 1 rating';
+    return '$rating ຈາກ 1 ຄະແນນ';
   }
 
   @override
   String kRiderRatingFromMany(String rating, String count) {
-    return '$rating from $count ratings';
+    return '$rating ຈາກ $count ຄະແນນ';
   }
 
   @override
-  String get kRiderRatingTooLate => 'It\'s too late to rate this trip.';
+  String get kRiderRatingTooLate => 'ກາຍເວລາໃຫ້ຄະແນນການເດີນທາງນີ້ແລ້ວ.';
 
   @override
   String get kRiderRatingNotFinished =>
-      'You can rate a rider once the trip is finished.';
+      'ທ່ານໃຫ້ຄະແນນຜູ້ໂດຍສານໄດ້ເມື່ອການເດີນທາງຈົບແລ້ວ.';
 
   @override
   String get kRiderRatingSendFailed =>
-      'Couldn\'t send the rating. Check your connection and try again.';
+      'ສົ່ງຄະແນນບໍ່ສຳເລັດ. ກວດເບິ່ງການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.';
 
   @override
-  String get kSearchStageSearchingTitle => 'Searching for drivers';
+  String get kSearchStageSearchingTitle => 'ກຳລັງຊອກຫາຄົນຂັບ';
 
   @override
-  String get kSearchStageSearchingSubtitle => 'All drivers verified';
+  String get kSearchStageSearchingSubtitle => 'ຄົນຂັບທຸກຄົນຜ່ານການຢືນຢັນແລ້ວ';
 
   @override
-  String get kSearchStageOfferingTitle => 'Offering your fare';
+  String get kSearchStageOfferingTitle => 'ກຳລັງສະເໜີຄ່າໂດຍສານຂອງທ່ານ';
 
   @override
-  String get kSearchStageOfferingSubtitle =>
-      'Drivers nearby can see your price';
+  String get kSearchStageOfferingSubtitle => 'ຄົນຂັບໃກ້ຄຽງເຫັນລາຄາຂອງທ່ານ';
 
   @override
-  String get kSearchStageWaitingTitle => 'Waiting for responses';
+  String get kSearchStageWaitingTitle => 'ກຳລັງລໍຖ້າການຕອບຮັບ';
 
   @override
-  String get kSearchStageWaitingSubtitle => 'You choose your driver';
+  String get kSearchStageWaitingSubtitle => 'ທ່ານເລືອກຄົນຂັບເອງໄດ້';
 
   @override
-  String get kSearchStageFurtherTitle => 'Searching further';
+  String get kSearchStageFurtherTitle => 'ກຳລັງຊອກຫາໄກຂຶ້ນ';
 
   @override
-  String get kSearchStageFurtherSubtitle => 'Expanding search area';
+  String get kSearchStageFurtherSubtitle => 'ກຳລັງຂະຫຍາຍພື້ນທີ່ຊອກຫາ';
 
   @override
-  String get kSearchStageSendingTitle => 'Sending your request';
+  String get kSearchStageSendingTitle => 'ກຳລັງສົ່ງຄຳຂໍຂອງທ່ານ';
 
   @override
-  String get kSearchStageSendingSubtitle => 'Drivers nearby can see your ride';
+  String get kSearchStageSendingSubtitle => 'ຄົນຂັບໃກ້ຄຽງເຫັນການເດີນທາງຂອງທ່ານ';
 
   @override
   String get kTripStartWrongCode =>
-      'That code is not correct. Ask the passenger to check it in their app.';
+      'ລະຫັດບໍ່ຖືກຕ້ອງ. ໃຫ້ຜູ້ໂດຍສານກວດເບິ່ງໃນແອັບຂອງເຂົາເຈົ້າ.';
 
   @override
   String kTripStartTooManyTries(String minutes) {
-    return 'Too many wrong codes. Try again in $minutes min, or ask the passenger to contact support.';
+    return 'ໃສ່ລະຫັດຜິດຫຼາຍເທື່ອເກີນໄປ. ລອງໃໝ່ໃນ $minutes ນາທີ, ຫຼື ໃຫ້ຜູ້ໂດຍສານຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ.';
   }
 
   @override
-  String get kPartnerDocCheckNotUploaded => 'not uploaded';
+  String get kPartnerDocCheckNotUploaded => 'ຍັງບໍ່ໄດ້ອັບໂຫຼດ';
 
   @override
-  String get kPartnerDocCheckRejected => 'rejected';
+  String get kPartnerDocCheckRejected => 'ຖືກປະຕິເສດ';
 
   @override
-  String get kPartnerDocCheckExpired => 'expired';
+  String get kPartnerDocCheckExpired => 'ໝົດອາຍຸ';
 
   @override
   String kPartnerDocCheckMore(String count) {
-    return '• +$count more';
+    return '• +ອີກ $count ລາຍການ';
   }
 
   @override
   String kReferralMessage(String code, String link) {
-    return 'Join me on GET.ride!\n\nSign up with my referral code $code and we both earn bonus GET.coin to spend on rides.\n\n$link';
+    return 'ມາໃຊ້ GET.ride ນຳກັນ!\n\nສະໝັກດ້ວຍລະຫັດແນະນຳຂອງຂ້ອຍ $code ແລ້ວເຮົາທັງສອງຈະໄດ້ຮັບໂບນັດ GET.coin ໄວ້ໃຊ້ເດີນທາງ.\n\n$link';
   }
 
   @override
-  String get kReferralInvitedToRide => 'You\'re invited to ride';
+  String get kReferralInvitedToRide => 'ທ່ານໄດ້ຮັບຄຳເຊີນໃຫ້ເດີນທາງ';
 
   @override
   String kReferralNameInviting(String name) {
-    return '$name is inviting you to ride';
+    return '$name ຊວນທ່ານມາເດີນທາງ';
   }
 
   @override
   String kReferralAppliedBonus(String coins) {
-    return 'Referral applied. Welcome bonus: $coins added to your GET.coin.';
+    return 'ໃຊ້ລະຫັດແນະນຳແລ້ວ. ໂບນັດຕ້ອນຮັບ: ເພີ່ມ $coins ເຂົ້າ GET.coin ຂອງທ່ານແລ້ວ.';
   }
 
   @override
-  String get kReferralApplied => 'Referral applied.';
+  String get kReferralApplied => 'ໃຊ້ລະຫັດແນະນຳແລ້ວ.';
 
   @override
-  String get kReferralNotFound => 'That referral code wasn\'t found.';
+  String get kReferralNotFound => 'ບໍ່ພົບລະຫັດແນະນຳນີ້.';
 
   @override
-  String get kReferralOwnCode => 'You can\'t use your own referral code.';
+  String get kReferralOwnCode => 'ທ່ານໃຊ້ລະຫັດແນະນຳຂອງຕົນເອງບໍ່ໄດ້.';
 
   @override
-  String get kReferralAlreadyApplied =>
-      'A referral code was already applied to this account.';
+  String get kReferralAlreadyApplied => 'ບັນຊີນີ້ໃຊ້ລະຫັດແນະນຳໄປແລ້ວ.';
 
   @override
-  String get kReferralOff => 'Referral rewards are switched off right now.';
+  String get kReferralOff => 'ລາງວັນການແນະນຳປິດຢູ່ໃນຕອນນີ້.';
 
   @override
   String get kReferralNewOnly =>
-      'Referral codes can only be used when an account is new.';
+      'ໃຊ້ລະຫັດແນະນຳໄດ້ສະເພາະຕອນທີ່ບັນຊີຍັງໃໝ່ເທົ່ານັ້ນ.';
 
   @override
-  String get kReferralSignInAgain =>
-      'Sign in again to apply the referral code.';
+  String get kReferralSignInAgain => 'ເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອໃຊ້ລະຫັດແນະນຳ.';
 
   @override
-  String get kReferralCouldNotApply =>
-      'The referral code couldn\'t be applied.';
+  String get kReferralCouldNotApply => 'ໃຊ້ລະຫັດແນະນຳບໍ່ສຳເລັດ.';
 
   @override
   String kReferralBonusBoth(String friendCoins, String yourCoins) {
-    return 'Invite a friend: they get $friendCoins and you get $yourCoins when they sign up with your code.';
+    return 'ຊວນໝູ່: ໝູ່ໄດ້ຮັບ $friendCoins ແລະ ທ່ານໄດ້ຮັບ $yourCoins ເມື່ອໝູ່ສະໝັກດ້ວຍລະຫັດຂອງທ່ານ.';
   }
 
   @override
   String kReferralBonusFriend(String coins) {
-    return 'Invite a friend: they get $coins when they sign up with your code.';
+    return 'ຊວນໝູ່: ໝູ່ໄດ້ຮັບ $coins ເມື່ອສະໝັກດ້ວຍລະຫັດຂອງທ່ານ.';
   }
 
   @override
   String kReferralBonusYou(String coins) {
-    return 'Invite a friend: you get $coins when they sign up with your code.';
+    return 'ຊວນໝູ່: ທ່ານໄດ້ຮັບ $coins ເມື່ອໝູ່ສະໝັກດ້ວຍລະຫັດຂອງທ່ານ.';
   }
 
   @override
   String kReferralSignupHint(String coins) {
-    return 'Invited by a friend? You get $coins.';
+    return 'ໝູ່ຊວນມາບໍ? ທ່ານຈະໄດ້ຮັບ $coins.';
   }
 
   @override
   String kHourlyHireHours(String hours) {
-    return '$hours hr';
+    return '$hours ຊມ.';
   }
 
   @override
   String kHourlyHireMinutes(String minutes) {
-    return '$minutes min';
+    return '$minutes ນາທີ';
   }
 
   @override
   String kHourlyHireHoursMinutes(String hours, String minutes) {
-    return '$hours hr $minutes min';
+    return '$hours ຊມ. $minutes ນາທີ';
   }
 
   @override
   String kHourlyHireTitle(String hours) {
-    return 'Hourly hire · $hours';
+    return 'ເໝົາລາຍຊົ່ວໂມງ · $hours';
   }
 
   @override
   String kHourlyHireRateLine(String rate, String km) {
-    return '$rate / hr · $km km included';
+    return '$rate / ຊມ. · ລວມ $km ກມ.';
   }
 
   @override
   String kHourlyHireTermsLine(String overtime, String extraKm) {
-    return 'Overtime $overtime / hr, extra km $extraKm / km, fuel included';
+    return 'ເກີນເວລາ $overtime / ຊມ., ກມ. ເພີ່ມ $extraKm / ກມ., ລວມຄ່ານ້ຳມັນ';
   }
 
   @override
-  String get kHourlyHireHire => 'Hire';
+  String get kHourlyHireHire => 'ເໝົາ';
 
   @override
   String kHourlyHireDayHeading(String title, String day, String days) {
-    return '$title · day $day of $days';
+    return '$title · ມື້ທີ $day ຈາກ $days';
   }
 
   @override
   String kHourlyHireUsedOf(String used, String total) {
-    return '$used of $total';
+    return '$used ຈາກ $total';
   }
 
   @override
   String kHourlyHireLine(String hours) {
-    return 'Hourly hire $hours';
+    return 'ເໝົາລາຍຊົ່ວໂມງ $hours';
   }
 
   @override
   String kHourlyHireSpan(String title, String start, String end) {
-    return '$title, $start to $end';
+    return '$title, $start ຫາ $end';
   }
 
   @override
-  String get kHourlyHireErrOff =>
-      'Hiring a driver by the hour is not available.';
+  String get kHourlyHireErrOff => 'ບໍ່ມີບໍລິການເໝົາຄົນຂັບລາຍຊົ່ວໂມງ.';
 
   @override
   String get kHourlyHireErrServiceOff =>
-      'This vehicle can\'t be hired by the hour here. Choose another.';
+      'ລົດຄັນນີ້ເໝົາລາຍຊົ່ວໂມງຢູ່ນີ້ບໍ່ໄດ້. ກະລຸນາເລືອກຄັນອື່ນ.';
 
   @override
   String get kHourlyHireErrNoRate =>
-      'This vehicle has no hourly price here yet. Choose another.';
+      'ລົດຄັນນີ້ຍັງບໍ່ມີລາຄາລາຍຊົ່ວໂມງຢູ່ນີ້. ກະລຸນາເລືອກຄັນອື່ນ.';
 
   @override
-  String get kHourlyHireErrHours =>
-      'Choose a number of hours within the range shown.';
+  String get kHourlyHireErrHours => 'ເລືອກຈຳນວນຊົ່ວໂມງໃນຊ່ວງທີ່ສະແດງ.';
 
   @override
   String get kHourlyHireErrCash =>
-      'Hourly hire is paid in the app. Choose GET.wallet.';
+      'ການເໝົາລາຍຊົ່ວໂມງຈ່າຍໃນແອັບ. ກະລຸນາເລືອກ GET.wallet.';
 
   @override
   String get kHourlyHireErrNowOff =>
-      'Hourly hire can only be booked for later.';
+      'ການເໝົາລາຍຊົ່ວໂມງຈອງໄດ້ສະເພາະລ່ວງໜ້າເທົ່ານັ້ນ.';
 
   @override
-  String get kHourlyHireErrLaterOff =>
-      'Hourly hire can\'t be booked for later.';
+  String get kHourlyHireErrLaterOff => 'ການເໝົາລາຍຊົ່ວໂມງຈອງລ່ວງໜ້າບໍ່ໄດ້.';
 
   @override
   String get kHourlyHireErrBusiness =>
-      'This hire can\'t be charged to a business account.';
+      'ການເໝົານີ້ເກັບເງິນຈາກບັນຊີທຸລະກິດບໍ່ໄດ້.';
 
   @override
   String get kHourlyHireErrBalance =>
-      'Top up your GET.wallet: the hire price is held until the hire ends.';
+      'ເຕີມເງິນ GET.wallet ຂອງທ່ານ: ລະບົບຈະກັນຄ່າເໝົາໄວ້ຈົນກວ່າການເໝົາຈະສິ້ນສຸດ.';
 
   @override
-  String get kHourlyHireErrExtendPending =>
-      'An extension is already waiting for an answer.';
+  String get kHourlyHireErrExtendPending => 'ມີຄຳຂໍຕໍ່ເວລາລໍຖ້າຄຳຕອບຢູ່ແລ້ວ.';
 
   @override
-  String get kHourlyHireErrExtendGone => 'This extension was already answered.';
+  String get kHourlyHireErrExtendGone => 'ຄຳຂໍຕໍ່ເວລານີ້ໄດ້ຮັບຄຳຕອບແລ້ວ.';
 
   @override
-  String get kHourlyHireErrExtendChoice => 'Choose one of the times offered.';
+  String get kHourlyHireErrExtendChoice => 'ເລືອກເວລາໃດໜຶ່ງທີ່ສະເໜີ.';
 
   @override
-  String get kHourlyHireErrNotOn => 'This hire is not on the go.';
+  String get kHourlyHireErrNotOn => 'ການເໝົານີ້ບໍ່ໄດ້ຢູ່ລະຫວ່າງດຳເນີນການ.';
 
   @override
-  String get kHourlyHireErrKm => 'Enter the km driven (0 to 5000).';
+  String get kHourlyHireErrKm => 'ໃສ່ຈຳນວນ ກມ. ທີ່ຂັບ (0 ຫາ 5000).';
 
   @override
   String get kHourlyHireErrDriverOff =>
-      'Turn on \"Take hourly hire\" in your preferences to take hourly hires.';
+      'ເປີດ \"ຮັບວຽກເໝົາລາຍຊົ່ວໂມງ\" ໃນການຕັ້ງຄ່າຂອງທ່ານ ເພື່ອຮັບວຽກເໝົາລາຍຊົ່ວໂມງ.';
 
   @override
-  String get kHourlyHireErrFixedFare => 'Hourly hire is at a fixed price.';
+  String get kHourlyHireErrFixedFare => 'ການເໝົາລາຍຊົ່ວໂມງເປັນລາຄາຄົງທີ່.';
 
   @override
-  String get kHourlyHireErrEndUse => 'Use End hire to finish an hourly hire.';
+  String get kHourlyHireErrEndUse =>
+      'ໃຊ້ ຈົບການເໝົາ ເພື່ອສິ້ນສຸດການເໝົາລາຍຊົ່ວໂມງ.';
 
   @override
   String get kHourlyHireEarlyEndBooked =>
-      'Ending early still pays the hours booked.';
+      'ຈົບກ່ອນເວລາຍັງຕ້ອງຈ່າຍຕາມຊົ່ວໂມງທີ່ຈອງໄວ້.';
 
   @override
   String kHourlyHireEarlyEndMinimum(String hours) {
-    return 'Ending early pays the hours used, at least $hours.';
+    return 'ຈົບກ່ອນເວລາຈ່າຍຕາມຊົ່ວໂມງທີ່ໃຊ້, ຢ່າງໜ້ອຍ $hours.';
   }
 
   @override
-  String get kHourlyHireEarlyEndUsed => 'Ending early pays the hours used.';
+  String get kHourlyHireEarlyEndUsed => 'ຈົບກ່ອນເວລາຈ່າຍຕາມຊົ່ວໂມງທີ່ໃຊ້.';
 
   @override
-  String get kMultiDayHireMon => 'Mon';
+  String get kMultiDayHireMon => 'ຈ.';
 
   @override
-  String get kMultiDayHireTue => 'Tue';
+  String get kMultiDayHireTue => 'ອ.';
 
   @override
-  String get kMultiDayHireWed => 'Wed';
+  String get kMultiDayHireWed => 'ພ.';
 
   @override
-  String get kMultiDayHireThu => 'Thu';
+  String get kMultiDayHireThu => 'ພຫ.';
 
   @override
-  String get kMultiDayHireFri => 'Fri';
+  String get kMultiDayHireFri => 'ສຸ.';
 
   @override
-  String get kMultiDayHireSat => 'Sat';
+  String get kMultiDayHireSat => 'ສ.';
 
   @override
-  String get kMultiDayHireSun => 'Sun';
+  String get kMultiDayHireSun => 'ອາ.';
 
   @override
-  String get kMultiDayHireDayOne => '1 day';
+  String get kMultiDayHireDayOne => '1 ມື້';
 
   @override
   String kMultiDayHireDaysMany(String count) {
-    return '$count days';
+    return '$count ມື້';
   }
 
   @override
-  String get kMultiDayHireWeekOne => '1 week';
+  String get kMultiDayHireWeekOne => '1 ອາທິດ';
 
   @override
   String kMultiDayHireWeeksMany(String count) {
-    return '$count weeks';
+    return '$count ອາທິດ';
   }
 
   @override
-  String get kMultiDayHireMonthOne => '1 month';
+  String get kMultiDayHireMonthOne => '1 ເດືອນ';
 
   @override
   String kMultiDayHireMonthsMany(String count) {
-    return '$count months';
+    return '$count ເດືອນ';
   }
 
   @override
   String kMultiDayHireLeadHours(String hours) {
-    return 'Book at least $hours hours ahead.';
+    return 'ຈອງລ່ວງໜ້າຢ່າງໜ້ອຍ $hours ຊົ່ວໂມງ.';
   }
 
   @override
   String kMultiDayHireAheadDays(String days) {
-    return 'Book up to $days days ahead.';
+    return 'ຈອງລ່ວງໜ້າໄດ້ສູງສຸດ $days ມື້.';
   }
 
   @override
-  String get kMultiDayHireMealAllowance => 'Meal allowance';
+  String get kMultiDayHireMealAllowance => 'ຄ່າອາຫານ';
 
   @override
-  String get kMultiDayHireOvernightAllowance => 'Overnight allowance';
+  String get kMultiDayHireOvernightAllowance => 'ຄ່າພັກຄ້າງຄືນ';
 
   @override
-  String get kMultiDayHireStatusEachDay => 'Finding a driver for each day';
+  String get kMultiDayHireStatusEachDay => 'ກຳລັງຊອກຄົນຂັບສຳລັບແຕ່ລະມື້';
 
   @override
-  String get kMultiDayHireStatusEndingEarly => 'Ending early, with notice';
+  String get kMultiDayHireStatusEndingEarly =>
+      'ສິ້ນສຸດກ່ອນກຳນົດ, ໂດຍແຈ້ງລ່ວງໜ້າ';
 
   @override
-  String get kMultiDayHireStatusEveryDay => 'Finding a driver for every day';
+  String get kMultiDayHireStatusEveryDay => 'ກຳລັງຊອກຄົນຂັບສຳລັບທຸກມື້';
 
   @override
-  String get kMultiDayHireStatusConfirmed => 'Driver confirmed';
+  String get kMultiDayHireStatusConfirmed => 'ຢືນຢັນຄົນຂັບແລ້ວ';
 
   @override
-  String get kMultiDayHireStatusOnTheGo => 'On the go';
+  String get kMultiDayHireStatusOnTheGo => 'ກຳລັງດຳເນີນການ';
 
   @override
-  String get kMultiDayHireStatusCompleted => 'Completed';
+  String get kMultiDayHireStatusCompleted => 'ສຳເລັດ';
 
   @override
-  String get kMultiDayHireStatusCancelled => 'Cancelled';
+  String get kMultiDayHireStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kMultiDayHireStatusNoDriver => 'No driver found';
+  String get kMultiDayHireStatusNoDriver => 'ບໍ່ພົບຄົນຂັບ';
 
   @override
-  String get kMultiDayHirePayBusiness =>
-      'Charged to the business account, day by day';
+  String get kMultiDayHirePayBusiness => 'ເກັບເງິນຈາກບັນຊີທຸລະກິດ, ເປັນລາຍມື້';
 
   @override
   String kMultiDayHirePaid(String amount) {
-    return 'Paid $amount';
+    return 'ຈ່າຍແລ້ວ $amount';
   }
 
   @override
   String kMultiDayHireDepositPaidBalance(String deposit, String balance) {
-    return 'Deposit $deposit paid, $balance on day 1';
+    return 'ຈ່າຍເງິນມັດຈຳ $deposit ແລ້ວ, ສ່ວນທີ່ເຫຼືອ $balance ໃນມື້ທີ 1';
   }
 
   @override
   String kMultiDayHireDepositPaidDaily(String deposit) {
-    return 'Deposit $deposit paid; the rest is paid as each day ends';
+    return 'ຈ່າຍເງິນມັດຈຳ $deposit ແລ້ວ; ສ່ວນທີ່ເຫຼືອຈ່າຍເມື່ອຈົບແຕ່ລະມື້';
   }
 
   @override
   String kMultiDayHireDayOf(String day, String days) {
-    return 'Day $day of $days';
+    return 'ມື້ທີ $day ຈາກ $days';
   }
 
   @override
@@ -35025,7 +34940,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String time,
     String hours,
   ) {
-    return '$length from $date, $time · $hours a day';
+    return '$length ຕັ້ງແຕ່ $date, $time · ມື້ລະ $hours';
   }
 
   @override
@@ -35036,87 +34951,84 @@ class AppLocalizationsLo extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return '$length from $date, $time · $weekdays · $hours a day';
+    return '$length ຕັ້ງແຕ່ $date, $time · $weekdays · ມື້ລະ $hours';
   }
 
   @override
-  String get kMultiDayHireNoDay => 'No day';
+  String get kMultiDayHireNoDay => 'ບໍ່ມີມື້';
 
   @override
-  String get kMultiDayHireEveryDay => 'Every day';
+  String get kMultiDayHireEveryDay => 'ທຸກມື້';
 
   @override
   String kMultiDayHireDayRange(String first, String last) {
-    return '$first to $last';
+    return '$first ຫາ $last';
   }
 
   @override
-  String get kMultiDayHireLateDeposit => 'After that the deposit is kept.';
+  String get kMultiDayHireLateDeposit => 'ຫຼັງຈາກນັ້ນຈະບໍ່ຄືນເງິນມັດຈຳ.';
 
   @override
   String kMultiDayHireLatePercent(String percent) {
-    return 'After that $percent% of the price is kept.';
+    return 'ຫຼັງຈາກນັ້ນຈະເກັບ $percent% ຂອງລາຄາ.';
   }
 
   @override
-  String get kMultiDayHireLateFirstDay =>
-      'After that the first day is charged.';
+  String get kMultiDayHireLateFirstDay => 'ຫຼັງຈາກນັ້ນຈະເກັບຄ່າມື້ທຳອິດ.';
 
   @override
-  String get kMultiDayHireErrDays =>
-      'Choose a number of days within the range shown.';
+  String get kMultiDayHireErrDays => 'ເລືອກຈຳນວນມື້ໃນຊ່ວງທີ່ສະແດງ.';
 
   @override
   String get kMultiDayHireErrPeriods =>
-      'Choose a number of weeks or months within the range shown.';
+      'ເລືອກຈຳນວນອາທິດ ຫຼື ເດືອນໃນຊ່ວງທີ່ສະແດງ.';
 
   @override
   String get kMultiDayHireErrWeekdays =>
-      'Choose the days of the week with at least one working day.';
+      'ເລືອກມື້ໃນອາທິດ ໂດຍມີມື້ເຮັດວຽກຢ່າງໜ້ອຍໜຶ່ງມື້.';
 
   @override
-  String get kMultiDayHireErrDepositOff =>
-      'This hire is paid in full when you book it.';
+  String get kMultiDayHireErrDepositOff => 'ການເໝົານີ້ຈ່າຍເຕັມຈຳນວນຕອນຈອງ.';
 
   @override
-  String get kMultiDayHireErrLead => 'Choose a later first day.';
+  String get kMultiDayHireErrLead => 'ເລືອກມື້ທຳອິດທີ່ຊ້າກວ່ານີ້.';
 
   @override
-  String get kMultiDayHireErrAhead => 'Choose a sooner first day.';
+  String get kMultiDayHireErrAhead => 'ເລືອກມື້ທຳອິດທີ່ໄວກວ່ານີ້.';
 
   @override
   String get kMultiDayHireErrPay =>
-      'This hire is paid from GET.wallet, or charged to a business account.';
+      'ການເໝົານີ້ຈ່າຍຈາກ GET.wallet, ຫຼື ເກັບເງິນຈາກບັນຊີທຸລະກິດ.';
 
   @override
   String get kMultiDayHireErrPrepayOff =>
-      'Paying the whole hire now is not offered. Pay the deposit.';
+      'ບໍ່ມີທາງເລືອກຈ່າຍຄ່າເໝົາທັງໝົດຕອນນີ້. ກະລຸນາຈ່າຍເງິນມັດຈຳ.';
 
   @override
   String get kMultiDayHireErrBookingLimit =>
-      'You already have as many hires booked as allowed.';
+      'ທ່ານຈອງການເໝົາຄົບຈຳນວນທີ່ອະນຸຍາດແລ້ວ.';
 
   @override
   String get kMultiDayHireErrWholeBooking =>
-      'This hire is taken for all its days: accept it from the hire\'s card.';
+      'ການເໝົານີ້ຕ້ອງຮັບທຸກມື້: ຮັບວຽກຈາກບັດຂອງການເໝົາ.';
 
   @override
   String get kMultiDayHireErrBookingCancel =>
-      'Cancel the hire from its booking: its days are cancelled together.';
+      'ຍົກເລີກການເໝົາຈາກການຈອງ: ທຸກມື້ຈະຖືກຍົກເລີກພ້ອມກັນ.';
 
   @override
   String kPartnerTypeRulesEnterYear(String type, String years) {
-    return 'Enter the vehicle\'s year: vehicles for $type must be at most $years years old.';
+    return 'ໃສ່ປີຂອງລົດ: ລົດສຳລັບ $type ຕ້ອງມີອາຍຸບໍ່ເກີນ $years ປີ.';
   }
 
   @override
   String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
-    return 'Enter the vehicle\'s year: vehicles for $type in $place must be at most $years years old.';
+    return 'ໃສ່ປີຂອງລົດ: ລົດສຳລັບ $type ໃນ $place ຕ້ອງມີອາຍຸບໍ່ເກີນ $years ປີ.';
   }
 
   @override
   String kPartnerTypeRulesTooOld(String type, String years, String age) {
-    return 'Vehicles for $type must be at most $years years old (this one is $age).';
+    return 'ລົດສຳລັບ $type ຕ້ອງມີອາຍຸບໍ່ເກີນ $years ປີ (ຄັນນີ້ອາຍຸ $age ປີ).';
   }
 
   @override
@@ -35126,1066 +35038,1062 @@ class AppLocalizationsLo extends AppLocalizations {
     String years,
     String age,
   ) {
-    return 'Vehicles for $type in $place must be at most $years years old (this one is $age).';
+    return 'ລົດສຳລັບ $type ໃນ $place ຕ້ອງມີອາຍຸບໍ່ເກີນ $years ປີ (ຄັນນີ້ອາຍຸ $age ປີ).';
   }
 
   @override
   String get kPartnerTypeRulesHailNotOffered =>
-      'Street hail is not offered for your Partner Service type here. Use the app for e-hailing jobs instead.';
+      'ປະເພດ Partner Service ຂອງທ່ານບໍ່ມີບໍລິການໂບກລົດຕາມທາງຢູ່ນີ້. ໃຊ້ແອັບຮັບວຽກເອີ້ນລົດອອນໄລນ໌ແທນ.';
 
   @override
   String kPromoCodesPercentOff(String percent) {
-    return '$percent% off';
+    return 'ຫຼຸດ $percent%';
   }
 
   @override
   String kPromoCodesPercentOffUpTo(String percent, String max) {
-    return '$percent% off (up to $max)';
+    return 'ຫຼຸດ $percent% (ສູງສຸດ $max)';
   }
 
   @override
   String kPromoCodesAmountOff(String amount) {
-    return '$amount off';
+    return 'ຫຼຸດ $amount';
   }
 
   @override
-  String get kPromoCodesNotValid => 'This code isn\'t valid.';
+  String get kPromoCodesNotValid => 'ລະຫັດນີ້ບໍ່ຖືກຕ້ອງ.';
 
   @override
-  String get kPromoCodesNotActiveYet => 'This code isn\'t active yet.';
+  String get kPromoCodesNotActiveYet => 'ລະຫັດນີ້ຍັງບໍ່ເລີ່ມໃຊ້ງານ.';
 
   @override
-  String get kPromoCodesExpired => 'This code has expired.';
+  String get kPromoCodesExpired => 'ລະຫັດນີ້ໝົດອາຍຸແລ້ວ.';
 
   @override
-  String get kPromoCodesRideType =>
-      'This code can\'t be used on this kind of ride.';
+  String get kPromoCodesRideType => 'ໃຊ້ລະຫັດນີ້ກັບການເດີນທາງປະເພດນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kPromoCodesNotForYou =>
-      'This code isn\'t available on your account.';
+  String get kPromoCodesNotForYou => 'ລະຫັດນີ້ໃຊ້ກັບບັນຊີຂອງທ່ານບໍ່ໄດ້.';
 
   @override
   String get kPromoCodesFirstRideOnly =>
-      'This code is for your first ride only.';
+      'ລະຫັດນີ້ໃຊ້ໄດ້ກັບການເດີນທາງຄັ້ງທຳອິດເທົ່ານັ້ນ.';
 
   @override
-  String get kPromoCodesNotNow => 'This code can\'t be used at this time.';
+  String get kPromoCodesNotNow => 'ໃຊ້ລະຫັດນີ້ໃນເວລານີ້ບໍ່ໄດ້.';
 
   @override
   String get kPromoCodesOutsideArea =>
-      'This code doesn\'t apply to this pickup or drop-off.';
+      'ລະຫັດນີ້ໃຊ້ກັບຈຸດຮັບ ຫຼື ຈຸດສົ່ງນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kPromoCodesService => 'This code doesn\'t apply to this service.';
+  String get kPromoCodesService => 'ລະຫັດນີ້ໃຊ້ກັບບໍລິການນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kPromoCodesMinFare => 'The fare is under this code\'s minimum.';
+  String get kPromoCodesMinFare => 'ຄ່າໂດຍສານຕ່ຳກວ່າຍອດຂັ້ນຕ່ຳຂອງລະຫັດນີ້.';
 
   @override
-  String get kPromoCodesUsedUp => 'This code has been fully used.';
+  String get kPromoCodesUsedUp => 'ລະຫັດນີ້ຖືກໃຊ້ຄົບແລ້ວ.';
 
   @override
-  String get kPromoCodesUsedByYou => 'You\'ve already used this code.';
+  String get kPromoCodesUsedByYou => 'ທ່ານໃຊ້ລະຫັດນີ້ໄປແລ້ວ.';
 
   @override
   String get kPromoCodesRateLimited =>
-      'Too many tries. Please wait a few minutes and try again.';
+      'ລອງຫຼາຍເທື່ອເກີນໄປ. ກະລຸນາລໍຖ້າຈັກໜ້ອຍ ແລ້ວລອງໃໝ່.';
 
   @override
   String get kPromoCodesEndedEarly =>
-      'The trip ended early, so the promo was not applied.';
+      'ການເດີນທາງຈົບກ່ອນກຳນົດ ຈຶ່ງບໍ່ໄດ້ໃຊ້ໂປຣໂມຊັນ.';
 
   @override
-  String get kPromoCodesCantUse => 'This code can\'t be used on this ride.';
+  String get kPromoCodesCantUse => 'ໃຊ້ລະຫັດນີ້ກັບການເດີນທາງນີ້ບໍ່ໄດ້.';
 
   @override
   String kPromoCodesPayAbout(String amount) {
-    return 'You pay about $amount after promo';
+    return 'ທ່ານຈ່າຍປະມານ $amount ຫຼັງໃຊ້ໂປຣໂມຊັນ';
   }
 
   @override
-  String get kRiderAudioDriverLine => 'Audio protection on (rider)';
+  String get kRiderAudioDriverLine => 'ເປີດການປ້ອງກັນດ້ວຍສຽງ (ຜູ້ໂດຍສານ)';
 
   @override
   String kRiderAudioDays(String days) {
-    return '$days days';
+    return '$days ມື້';
   }
 
   @override
   String kRiderAudioHours(String hours) {
-    return '$hours h';
+    return '$hours ຊມ.';
   }
 
   @override
   String kRiderAudioSummary(String keep) {
-    return 'Records on your phone during the trip; kept $keep, never played in the app; support can ask for it if you report the trip';
+    return 'ບັນທຶກໃນໂທລະສັບຂອງທ່ານລະຫວ່າງການເດີນທາງ; ເກັບໄວ້ $keep, ບໍ່ມີການຫຼິ້ນໃນແອັບ; ຝ່າຍຊ່ວຍເຫຼືອຂໍໄດ້ຖ້າທ່ານລາຍງານການເດີນທາງ';
   }
 
   @override
-  String get kRiderAudioNotOffered => 'Not offered here';
+  String get kRiderAudioNotOffered => 'ບໍ່ມີໃຫ້ບໍລິການຢູ່ນີ້';
 
   @override
   String kRiderAudioConsent(String keep) {
-    return 'When on, your trip is recorded with your phone\'s microphone from the moment your driver starts the trip until the ride ends. The recording is encrypted and stays on your phone for $keep, then it is deleted. You can\'t play it in the app. It is only sent to our team if a ride is reported to support and an agent asks for it. Your driver sees that audio protection is on.';
+    return 'ເມື່ອເປີດໄວ້, ການເດີນທາງຂອງທ່ານຈະຖືກບັນທຶກດ້ວຍໄມໂຄຣໂຟນຂອງໂທລະສັບ ຕັ້ງແຕ່ຄົນຂັບເລີ່ມການເດີນທາງຈົນຈົບການເດີນທາງ. ໄຟລ໌ບັນທຶກຖືກເຂົ້າລະຫັດ ແລະ ເກັບຢູ່ໃນໂທລະສັບຂອງທ່ານ $keep, ຈາກນັ້ນຈະຖືກລຶບ. ທ່ານຫຼິ້ນໄຟລ໌ໃນແອັບບໍ່ໄດ້. ໄຟລ໌ຈະຖືກສົ່ງໃຫ້ທີມງານຂອງພວກເຮົາສະເພາະເມື່ອມີການລາຍງານການເດີນທາງຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ ແລະ ເຈົ້າໜ້າທີ່ຂໍເທົ່ານັ້ນ. ຄົນຂັບຂອງທ່ານຈະເຫັນວ່າເປີດການປ້ອງກັນດ້ວຍສຽງຢູ່.';
   }
 
   @override
   String get kRiderAudioPrivacyLine =>
-      'By turning this on, you agree to the processing of personal data for audio protection, and you tell your driver the trip is recorded, in line with the Privacy Notice.';
+      'ເມື່ອເປີດໃຊ້, ທ່ານຍິນຍອມໃຫ້ປະມວນຜົນຂໍ້ມູນສ່ວນບຸກຄົນເພື່ອການປ້ອງກັນດ້ວຍສຽງ, ແລະ ແຈ້ງຄົນຂັບວ່າມີການບັນທຶກການເດີນທາງ, ຕາມແຈ້ງການຄວາມເປັນສ່ວນຕົວ.';
 
   @override
-  String get kTripHandoverAnotherDriverNearby => 'another driver nearby';
+  String get kTripHandoverAnotherDriverNearby => 'ຄົນຂັບອີກຄົນທີ່ຢູ່ໃກ້';
 
   @override
-  String get kTripHandoverAnotherDriver => 'another driver';
+  String get kTripHandoverAnotherDriver => 'ຄົນຂັບອີກຄົນ';
 
   @override
-  String get kTripHandoverWaitingPassenger =>
-      'Waiting for the passenger to approve';
+  String get kTripHandoverWaitingPassenger => 'ກຳລັງລໍຖ້າຜູ້ໂດຍສານອະນຸມັດ';
 
   @override
   String get kTripHandoverAskingNearby =>
-      'Asking partners nearby: the first to accept takes it';
+      'ກຳລັງຖາມພາດເນີໃກ້ຄຽງ: ຄົນທຳອິດທີ່ຕອບຮັບຈະໄດ້ວຽກ';
 
   @override
-  String get kTripHandoverWaitingPartner => 'Waiting for the partner to accept';
+  String get kTripHandoverWaitingPartner => 'ກຳລັງລໍຖ້າພາດເນີຕອບຮັບ';
 
   @override
   String kTripHandoverWaitingFor(String name) {
-    return 'Waiting for $name to accept';
+    return 'ກຳລັງລໍຖ້າ $name ຕອບຮັບ';
   }
 
   @override
   String get kTripHandoverAnotherTakingOver =>
-      'Another partner is taking over the trip';
+      'ພາດເນີອີກຄົນກຳລັງຮັບການເດີນທາງຕໍ່';
 
   @override
   String kTripHandoverNameTakingOver(String name) {
-    return '$name is taking over the trip';
+    return '$name ກຳລັງຮັບການເດີນທາງຕໍ່';
   }
 
   @override
   String get kTripHandoverDeclinedRider =>
-      'The passenger would rather you finish the trip';
+      'ຜູ້ໂດຍສານຢາກໃຫ້ທ່ານເປັນຄົນສົ່ງຈົນຈົບ';
 
   @override
-  String get kTripHandoverDeclinedDriver =>
-      'No partner took it. Please carry on.';
+  String get kTripHandoverDeclinedDriver => 'ບໍ່ມີພາດເນີຮັບວຽກ. ກະລຸນາຂັບຕໍ່.';
 
   @override
-  String get kTripHandoverWithdrew => 'You withdrew it';
+  String get kTripHandoverWithdrew => 'ທ່ານຖອນຄຳຂໍແລ້ວ';
 
   @override
-  String get kTripHandoverExpired => 'No answer in time. Please carry on.';
+  String get kTripHandoverExpired => 'ບໍ່ມີຄຳຕອບທັນເວລາ. ກະລຸນາຂັບຕໍ່.';
 
   @override
   String kTripHandoverShareAdded(String amount) {
-    return '$amount added to your GET credit';
+    return 'ເພີ່ມ $amount ເຂົ້າ GET credit ຂອງທ່ານແລ້ວ';
   }
 
   @override
   String get kTripHandoverShareSome =>
-      'You\'ll get a share of the trip\'s net earnings';
+      'ທ່ານຈະໄດ້ຮັບສ່ວນແບ່ງຈາກລາຍໄດ້ສຸດທິຂອງການເດີນທາງ';
 
   @override
   String kTripHandoverSharePercent(String percent) {
-    return 'You\'ll get $percent% of the trip\'s net earnings';
+    return 'ທ່ານຈະໄດ້ຮັບ $percent% ຂອງລາຍໄດ້ສຸດທິຂອງການເດີນທາງ';
   }
 
   @override
   String get kTripHandoverOfferTitle =>
-      'A driver needs you to take over a trip';
+      'ຄົນຂັບຄົນໜຶ່ງຕ້ອງການໃຫ້ທ່ານຮັບການເດີນທາງຕໍ່';
 
   @override
   String kTripHandoverOfferTitleName(String name) {
-    return '$name needs you to take over a trip';
+    return '$name ຕ້ອງການໃຫ້ທ່ານຮັບການເດີນທາງຕໍ່';
   }
 
   @override
   String kTripHandoverTerms(String fare, String percent) {
-    return '$fare fare · you collect it and pass $percent% of the net to them';
+    return 'ຄ່າໂດຍສານ $fare · ທ່ານເກັບເງິນ ແລະ ແບ່ງ $percent% ຂອງລາຍໄດ້ສຸດທິໃຫ້ເຂົາເຈົ້າ';
   }
 
   @override
   String kTripHandoverTermsName(String fare, String percent, String name) {
-    return '$fare fare · you collect it and pass $percent% of the net to $name';
+    return 'ຄ່າໂດຍສານ $fare · ທ່ານເກັບເງິນ ແລະ ແບ່ງ $percent% ຂອງລາຍໄດ້ສຸດທິໃຫ້ $name';
   }
 
   @override
-  String get kTripSafetyInCarTitle => 'Are you in the car?';
+  String get kTripSafetyInCarTitle => 'ທ່ານຢູ່ໃນລົດບໍ?';
 
   @override
   String get kTripSafetyInCarBody =>
-      'Your trip has started, but your phone didn\'t seem to be with your driver.';
+      'ການເດີນທາງເລີ່ມແລ້ວ, ແຕ່ເບິ່ງຄືໂທລະສັບຂອງທ່ານບໍ່ໄດ້ຢູ່ກັບຄົນຂັບ.';
 
   @override
-  String get kTripSafetyInCarOk => 'Yes, I\'m in the car';
+  String get kTripSafetyInCarOk => 'ແມ່ນ, ຂ້ອຍຢູ່ໃນລົດ';
 
   @override
-  String get kTripSafetyApartTitle => 'Are you still on your trip?';
+  String get kTripSafetyApartTitle => 'ທ່ານຍັງຢູ່ໃນການເດີນທາງບໍ?';
 
   @override
   String get kTripSafetyApartBody =>
-      'Your phone and your driver\'s seem to be apart.';
+      'ເບິ່ງຄືໂທລະສັບຂອງທ່ານກັບຂອງຄົນຂັບຢູ່ຫ່າງກັນ.';
 
   @override
-  String get kTripSafetyApartOk => 'I\'m OK';
+  String get kTripSafetyApartOk => 'ຂ້ອຍປອດໄພ';
 
   @override
-  String get kTripSafetyLostWaiting => 'Waiting for your driver';
+  String get kTripSafetyLostWaiting => 'ກຳລັງລໍຖ້າຄົນຂັບຂອງທ່ານ';
 
   @override
-  String get kTripSafetyLostFound => 'Found';
+  String get kTripSafetyLostFound => 'ພົບແລ້ວ';
 
   @override
-  String get kTripSafetyLostNotFound => 'Not found';
+  String get kTripSafetyLostNotFound => 'ບໍ່ພົບ';
 
   @override
-  String get kTripSafetyLostReturned => 'Returned';
+  String get kTripSafetyLostReturned => 'ສົ່ງຄືນແລ້ວ';
 
   @override
   String get kTripSafetyLostTooLate =>
-      'It\'s too late to report this trip — contact support instead.';
+      'ກາຍເວລາລາຍງານການເດີນທາງນີ້ແລ້ວ — ກະລຸນາຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອແທນ.';
 
   @override
   String get kTripSafetyLostTooMany =>
-      'You\'ve reported this trip several times today. Contact support for more help.';
+      'ມື້ນີ້ທ່ານລາຍງານການເດີນທາງນີ້ຫຼາຍເທື່ອແລ້ວ. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອຂໍຄວາມຊ່ວຍເຫຼືອເພີ່ມເຕີມ.';
 
   @override
-  String get kTripSafetyLostOff =>
-      'Lost item reports aren\'t available right now.';
+  String get kTripSafetyLostOff => 'ຕອນນີ້ບໍ່ສາມາດແຈ້ງເຄື່ອງເສຍໄດ້.';
 
   @override
-  String get kTripSafetyLostDescribe => 'Say what you left behind.';
+  String get kTripSafetyLostDescribe => 'ບອກວ່າທ່ານລືມຫຍັງໄວ້.';
 
   @override
   String get kTripSafetyLostSendFailed =>
-      'Couldn\'t send the report. Check your connection and try again.';
+      'ສົ່ງລາຍງານບໍ່ສຳເລັດ. ກວດເບິ່ງການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.';
 
   @override
-  String get kTripSafetyOffRouteTitle => 'Your car has left the planned route';
+  String get kTripSafetyOffRouteTitle => 'ລົດຂອງທ່ານອອກນອກເສັ້ນທາງທີ່ວາງໄວ້';
 
   @override
   String kTripSafetyOffRouteBodyOne(String metres) {
-    return 'It is $metres m off the route for 1 minute. Is everything OK?';
+    return 'ລົດຢູ່ນອກເສັ້ນທາງ $metres ມ. ມາ 1 ນາທີແລ້ວ. ທຸກຢ່າງໂອເຄບໍ?';
   }
 
   @override
   String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
-    return 'It is $metres m off the route for $minutes minutes. Is everything OK?';
+    return 'ລົດຢູ່ນອກເສັ້ນທາງ $metres ມ. ມາ $minutes ນາທີແລ້ວ. ທຸກຢ່າງໂອເຄບໍ?';
   }
 
   @override
-  String get kTripSafetyStoppedTitle => 'Your car has stopped';
+  String get kTripSafetyStoppedTitle => 'ລົດຂອງທ່ານຢຸດຢູ່';
 
   @override
   String get kTripSafetyStoppedBodyOne =>
-      'It hasn\'t moved for 1 minute. Is everything OK?';
+      'ລົດບໍ່ເຄື່ອນທີ່ມາ 1 ນາທີແລ້ວ. ທຸກຢ່າງໂອເຄບໍ?';
 
   @override
   String kTripSafetyStoppedBodyMany(String minutes) {
-    return 'It hasn\'t moved for $minutes minutes. Is everything OK?';
+    return 'ລົດບໍ່ເຄື່ອນທີ່ມາ $minutes ນາທີແລ້ວ. ທຸກຢ່າງໂອເຄບໍ?';
   }
 
   @override
-  String get kTripSafetyShareAlways => 'Every trip';
+  String get kTripSafetyShareAlways => 'ທຸກການເດີນທາງ';
 
   @override
-  String get kTripSafetyShareNight => 'At night only (10 pm to 6 am)';
+  String get kTripSafetyShareNight => 'ສະເພາະກາງຄືນ (22:00 ຫາ 06:00)';
 
   @override
-  String get kTripSafetyShareNever => 'Never';
+  String get kTripSafetyShareNever => 'ບໍ່ເລີຍ';
 
   @override
-  String get kTripReceiptCommission => 'Commission';
+  String get kTripReceiptCommission => 'ຄ່ານາຍໜ້າ';
 
   @override
   String kTripReceiptCommissionRate(String rate) {
-    return 'Commission ($rate%)';
+    return 'ຄ່ານາຍໜ້າ ($rate%)';
   }
 
   @override
-  String get kTripReceiptBalancePaid => 'Balance paid';
+  String get kTripReceiptBalancePaid => 'ຍອດທີ່ຈ່າຍສ່ວນທີ່ເຫຼືອ';
 
   @override
-  String get kTripReceiptTotal => 'Total';
+  String get kTripReceiptTotal => 'ລວມ';
 
   @override
-  String get kTripReceiptEndedEarly => 'Ended early';
+  String get kTripReceiptEndedEarly => 'ຈົບກ່ອນກຳນົດ';
 
   @override
-  String get kTripReceiptCompleted => 'Completed';
+  String get kTripReceiptCompleted => 'ສຳເລັດ';
 
   @override
-  String get kTripReceiptCancelled => 'Cancelled';
+  String get kTripReceiptCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kTripReceiptExpired => 'Expired';
+  String get kTripReceiptExpired => 'ໝົດອາຍຸແລ້ວ';
 
   @override
-  String get kTripReceiptTolls => 'Tolls';
+  String get kTripReceiptTolls => 'ຄ່າທາງດ່ວນ';
 
   @override
-  String get kTripReceiptOtherCharges => 'Other charges';
+  String get kTripReceiptOtherCharges => 'ຄ່າໃຊ້ຈ່າຍອື່ນໆ';
 
   @override
   String kTripReceiptOtherChargesNote(String note) {
-    return 'Other charges ($note)';
+    return 'ຄ່າໃຊ້ຈ່າຍອື່ນໆ ($note)';
   }
 
   @override
-  String get kTripReceiptPaidWithCoin => 'Paid with GET.coin';
+  String get kTripReceiptPaidWithCoin => 'ຈ່າຍດ້ວຍ GET.coin';
 
   @override
-  String get kTripReceiptPromo => 'Promo';
+  String get kTripReceiptPromo => 'ໂປຣໂມຊັນ';
 
   @override
   String kTripReceiptPromoCode(String code) {
-    return 'Promo $code';
+    return 'ໂປຣໂມຊັນ $code';
   }
 
   @override
-  String get kTripReceiptPromoToWallet => 'Promo (to your GET.wallet)';
+  String get kTripReceiptPromoToWallet => 'ໂປຣໂມຊັນ (ເຂົ້າ GET.wallet ຂອງທ່ານ)';
 
   @override
   String kTripReceiptPromoCodeToWallet(String code) {
-    return 'Promo $code (to your GET.wallet)';
+    return 'ໂປຣໂມຊັນ $code (ເຂົ້າ GET.wallet ຂອງທ່ານ)';
   }
 
   @override
-  String get kTripReceiptPlusDiscount => 'GET.Plus member discount';
+  String get kTripReceiptPlusDiscount => 'ສ່ວນຫຼຸດສະມາຊິກ GET.Plus';
 
   @override
   String get kTripReceiptPlusDiscountToWallet =>
-      'GET.Plus member discount (to your GET.wallet)';
+      'ສ່ວນຫຼຸດສະມາຊິກ GET.Plus (ເຂົ້າ GET.wallet ຂອງທ່ານ)';
 
   @override
-  String get kTripReceiptPassenger => 'Passenger';
+  String get kTripReceiptPassenger => 'ຜູ້ໂດຍສານ';
 
   @override
-  String get kTripReceiptDriver => 'Driver';
+  String get kTripReceiptDriver => 'ຄົນຂັບ';
 
   @override
-  String get kTripReceiptBookingNo => 'Booking no.';
+  String get kTripReceiptBookingNo => 'ເລກການຈອງ';
 
   @override
-  String get kTripReceiptStatus => 'Status';
+  String get kTripReceiptStatus => 'ສະຖານະ';
 
   @override
-  String get kTripReceiptDate => 'Date';
+  String get kTripReceiptDate => 'ວັນທີ';
 
   @override
-  String get kTripReceiptService => 'Service';
+  String get kTripReceiptService => 'ບໍລິການ';
 
   @override
-  String get kTripReceiptPickedUp => 'Picked up';
+  String get kTripReceiptPickedUp => 'ເວລາຮັບ';
 
   @override
-  String get kTripReceiptDroppedOff => 'Dropped off';
+  String get kTripReceiptDroppedOff => 'ເວລາສົ່ງ';
 
   @override
-  String get kTripReceiptTripTime => 'Trip time';
+  String get kTripReceiptTripTime => 'ເວລາເດີນທາງ';
 
   @override
-  String get kTripReceiptDistance => 'Distance';
+  String get kTripReceiptDistance => 'ໄລຍະທາງ';
 
   @override
-  String get kTripReceiptPlannedDistance => 'Planned distance';
+  String get kTripReceiptPlannedDistance => 'ໄລຍະທາງຕາມແຜນ';
 
   @override
-  String get kTripReceiptVehicle => 'Vehicle';
+  String get kTripReceiptVehicle => 'ພາຫະນະ';
 
   @override
-  String get kTripReceiptPayment => 'Payment';
+  String get kTripReceiptPayment => 'ການຈ່າຍເງິນ';
 
   @override
-  String get kTripReceiptReason => 'Reason';
+  String get kTripReceiptReason => 'ເຫດຜົນ';
 
   @override
-  String get kTripReceiptTripFare => 'Trip fare';
+  String get kTripReceiptTripFare => 'ຄ່າໂດຍສານ';
 
   @override
-  String get kTripReceiptWaitingCharge => 'Waiting charge';
+  String get kTripReceiptWaitingCharge => 'ຄ່າລໍຖ້າ';
 
   @override
   String kTripReceiptWaitingLine(String minutes, String free, String rate) {
-    return 'Waiting $minutes min ($free free), $rate a min';
+    return 'ລໍຖ້າ $minutes ນາທີ (ຟຣີ $free), ນາທີລະ $rate';
   }
 
   @override
-  String get kCityToCityStatusOpen => 'Waiting for offers';
+  String get kCityToCityStatusOpen => 'ກຳລັງລໍຖ້າຂໍ້ສະເໜີ';
 
   @override
-  String get kCityToCityStatusOffered => 'Offers in';
+  String get kCityToCityStatusOffered => 'ມີຂໍ້ສະເໜີແລ້ວ';
 
   @override
-  String get kCityToCityStatusRequested => 'Waiting for the driver';
+  String get kCityToCityStatusRequested => 'ກຳລັງລໍຖ້າຄົນຂັບ';
 
   @override
-  String get kCityToCityStatusBooked => 'Booked';
+  String get kCityToCityStatusBooked => 'ຈອງແລ້ວ';
 
   @override
-  String get kCityToCityStatusDriverArriving => 'Driver on the way';
+  String get kCityToCityStatusDriverArriving => 'ຄົນຂັບກຳລັງມາ';
 
   @override
-  String get kCityToCityStatusOnTrip => 'On the trip';
+  String get kCityToCityStatusOnTrip => 'ຢູ່ລະຫວ່າງການເດີນທາງ';
 
   @override
-  String get kCityToCityStatusCompleted => 'Completed';
+  String get kCityToCityStatusCompleted => 'ສຳເລັດ';
 
   @override
-  String get kCityToCityStatusCancelled => 'Cancelled';
+  String get kCityToCityStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kCityToCityStatusExpired => 'Expired';
+  String get kCityToCityStatusExpired => 'ໝົດອາຍຸແລ້ວ';
 
   @override
-  String get kCityToCityStatusDeclined => 'Declined';
+  String get kCityToCityStatusDeclined => 'ປະຕິເສດແລ້ວ';
 
   @override
-  String get kCityToCityLuggageNone => 'No bags';
+  String get kCityToCityLuggageNone => 'ບໍ່ມີກະເປົາ';
 
   @override
-  String get kCityToCityLuggageSmall => 'Small bags';
+  String get kCityToCityLuggageSmall => 'ກະເປົານ້ອຍ';
 
   @override
-  String get kCityToCityLuggageSuitcases => '1 to 2 suitcases';
+  String get kCityToCityLuggageSuitcases => 'ກະເປົາເດີນທາງ 1 ຫາ 2 ໜ່ວຍ';
 
   @override
-  String get kCityToCityLuggageMany => '3+ suitcases';
+  String get kCityToCityLuggageMany => 'ກະເປົາເດີນທາງ 3+ ໜ່ວຍ';
 
   @override
-  String get kCityToCityPayInApp => 'In app';
+  String get kCityToCityPayInApp => 'ໃນແອັບ';
 
   @override
-  String get kCityToCityPayCash => 'Cash';
+  String get kCityToCityPayCash => 'ເງິນສົດ';
 
   @override
-  String get kCityToCityPayWayMix => 'Coins first, then GET.wallet';
+  String get kCityToCityPayWayMix => 'ໃຊ້ຫຼຽນກ່ອນ, ແລ້ວຈຶ່ງໃຊ້ GET.wallet';
 
   @override
   String kCityToCityCancelFreeOneHour(String fee) {
-    return 'Free to cancel until 1 hour before, then $fee.';
+    return 'ຍົກເລີກຟຣີຈົນຮອດ 1 ຊົ່ວໂມງກ່ອນເດີນທາງ, ຫຼັງຈາກນັ້ນ $fee.';
   }
 
   @override
   String kCityToCityCancelFreeHours(String hours, String fee) {
-    return 'Free to cancel until $hours hours before, then $fee.';
+    return 'ຍົກເລີກຟຣີຈົນຮອດ $hours ຊົ່ວໂມງກ່ອນເດີນທາງ, ຫຼັງຈາກນັ້ນ $fee.';
   }
 
   @override
-  String get kCityToCityCancelFreeAnyTime => 'Free to cancel any time.';
+  String get kCityToCityCancelFreeAnyTime => 'ຍົກເລີກຟຣີໄດ້ທຸກເວລາ.';
 
   @override
   String kCityToCityRoute(String from, String to) {
-    return '$from to $to';
+    return '$from ຫາ $to';
   }
 
   @override
-  String get kCityToCityDriver => 'Driver';
+  String get kCityToCityDriver => 'ຄົນຂັບ';
 
   @override
-  String get kCityToCityNewDriver => 'New driver';
+  String get kCityToCityNewDriver => 'ຄົນຂັບໃໝ່';
 
   @override
-  String get kCityToCityTripOne => '1 trip';
+  String get kCityToCityTripOne => '1 ຖ້ຽວ';
 
   @override
   String kCityToCityTripsMany(String count) {
-    return '$count trips';
+    return '$count ຖ້ຽວ';
   }
 
   @override
   String kCityToCityRatingTripOne(String rating) {
-    return '$rating (1 trip)';
+    return '$rating (1 ຖ້ຽວ)';
   }
 
   @override
   String kCityToCityRatingTripsMany(String rating, String count) {
-    return '$rating ($count trips)';
+    return '$rating ($count ຖ້ຽວ)';
   }
 
   @override
-  String get kCityToCityYourFare => 'Your fare';
+  String get kCityToCityYourFare => 'ຄ່າໂດຍສານຂອງທ່ານ';
 
   @override
   String kCityToCityCancelUntilOneHour(String time, String fee) {
-    return 'Free to cancel until 1 hour before ($time), then $fee. The fee goes to the driver.';
+    return 'ຍົກເລີກຟຣີຈົນຮອດ 1 ຊົ່ວໂມງກ່ອນເດີນທາງ ($time), ຫຼັງຈາກນັ້ນ $fee. ຄ່າທຳນຽມຈະເປັນຂອງຄົນຂັບ.';
   }
 
   @override
   String kCityToCityCancelUntilHours(String hours, String time, String fee) {
-    return 'Free to cancel until $hours hours before ($time), then $fee. The fee goes to the driver.';
+    return 'ຍົກເລີກຟຣີຈົນຮອດ $hours ຊົ່ວໂມງກ່ອນເດີນທາງ ($time), ຫຼັງຈາກນັ້ນ $fee. ຄ່າທຳນຽມຈະເປັນຂອງຄົນຂັບ.';
   }
 
   @override
   String kCityToCityFixedFareOf(String fare) {
-    return 'This route has a fixed fare of $fare.';
+    return 'ເສັ້ນທາງນີ້ມີຄ່າໂດຍສານຄົງທີ່ $fare.';
   }
 
   @override
   String kCityToCityFareBetween(String low, String high) {
-    return 'Your fare must be between $low and $high.';
+    return 'ຄ່າໂດຍສານຂອງທ່ານຕ້ອງຢູ່ລະຫວ່າງ $low ຫາ $high.';
   }
 
   @override
-  String get kCityToCityLeaveOneHour => 'Leave at least 1 hour from now.';
+  String get kCityToCityLeaveOneHour =>
+      'ອອກເດີນທາງຢ່າງໜ້ອຍ 1 ຊົ່ວໂມງນັບຈາກນີ້.';
 
   @override
   String get kCityToCityBookAheadOneDay =>
-      'Book up to 1 day ahead on this route.';
+      'ເສັ້ນທາງນີ້ຈອງລ່ວງໜ້າໄດ້ສູງສຸດ 1 ມື້.';
 
   @override
   String kCityToCityBookAheadDays(String days) {
-    return 'Book up to $days days ahead on this route.';
+    return 'ເສັ້ນທາງນີ້ຈອງລ່ວງໜ້າໄດ້ສູງສຸດ $days ມື້.';
   }
 
   @override
   String kCityToCityQuoteFixed(String fare) {
-    return 'Fixed fare $fare on this route';
+    return 'ຄ່າໂດຍສານຄົງທີ່ $fare ສຳລັບເສັ້ນທາງນີ້';
   }
 
   @override
   String kCityToCityQuoteCard(String fare) {
-    return 'Fare card $fare suggested';
+    return 'ລາຄາແນະນຳຕາມຕາຕະລາງຄ່າໂດຍສານ $fare';
   }
 
   @override
   String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
-    return 'Fare card $fare + City to City $addOn = $total suggested';
+    return 'ລາຄາແນະນຳ: ຕາຕະລາງຄ່າໂດຍສານ $fare + City to City $addOn = $total';
   }
 
   @override
   String kCityToCityDriversTake(String fare, String route) {
-    return 'Drivers take $fare for $route.';
+    return 'ຄົນຂັບຮັບ $fare ສຳລັບ $route.';
   }
 
   @override
   String kCityToCityMostDriversAccept(String low, String high, String route) {
-    return 'Most drivers accept $low to $high for $route.';
+    return 'ຄົນຂັບສ່ວນຫຼາຍຮັບ $low ຫາ $high ສຳລັບ $route.';
   }
 
   @override
   String kCityToCityLeaveAt(String date, String time) {
-    return 'Leave $date at $time';
+    return 'ອອກເດີນທາງ $date ເວລາ $time';
   }
 
   @override
   String kCityToCityFlexible(String from, String to) {
-    return 'Flexible, $from to $to';
+    return 'ຍືດຢຸ່ນ, $from ຫາ $to';
   }
 
   @override
-  String get kCityToCityExactTime => 'Exact time';
+  String get kCityToCityExactTime => 'ເວລາທີ່ແນ່ນອນ';
 
   @override
-  String get kCityToCityCarLineOne => 'Whole car, 1 passenger';
+  String get kCityToCityCarLineOne => 'ເໝົາທັງຄັນ, ຜູ້ໂດຍສານ 1 ຄົນ';
 
   @override
   String kCityToCityCarLineMany(String count) {
-    return 'Whole car, $count passengers';
+    return 'ເໝົາທັງຄັນ, ຜູ້ໂດຍສານ $count ຄົນ';
   }
 
   @override
   String get kCityToCityPassengerHintMpv =>
-      'Who is travelling. 5 or 6: an MPV is matched';
+      'ຜູ້ທີ່ເດີນທາງ. 5 ຫຼື 6 ຄົນ: ຈະຈັບຄູ່ລົດ MPV ໃຫ້';
 
   @override
-  String get kCityToCityPassengerHint => 'Who is travelling, you included';
+  String get kCityToCityPassengerHint => 'ຜູ້ທີ່ເດີນທາງ, ລວມທັງທ່ານ';
 
   @override
   String kCityToCityTripLineOne(String luggage) {
-    return 'Whole car · 1 passenger · $luggage';
+    return 'ເໝົາທັງຄັນ · ຜູ້ໂດຍສານ 1 ຄົນ · $luggage';
   }
 
   @override
   String kCityToCityTripLineMany(String count, String luggage) {
-    return 'Whole car · $count passengers · $luggage';
+    return 'ເໝົາທັງຄັນ · ຜູ້ໂດຍສານ $count ຄົນ · $luggage';
   }
 
   @override
-  String get kCityToCityLessThanMinute => 'less than a minute';
+  String get kCityToCityLessThanMinute => 'ບໍ່ຮອດໜຶ່ງນາທີ';
 
   @override
   String kCityToCityMinutes(String minutes) {
-    return '$minutes min';
+    return '$minutes ນາທີ';
   }
 
   @override
   String kCityToCityHoursMinutes(String hours, String minutes) {
-    return '$hours h $minutes min';
+    return '$hours ຊມ. $minutes ນາທີ';
   }
 
   @override
   String kCityToCityDaysHours(String days, String hours) {
-    return '$days d $hours h';
+    return '$days ມື້ $hours ຊມ.';
   }
 
   @override
   String get kCityToCityNoOffers =>
-      'No offers yet. Drivers who can take the trip see it now.';
+      'ຍັງບໍ່ມີຂໍ້ສະເໜີ. ຄົນຂັບທີ່ຮັບວຽກນີ້ໄດ້ກຳລັງເຫັນຄຳຂໍຂອງທ່ານ.';
 
   @override
   String kCityToCityNoOffersOpen(String left) {
-    return 'No offers yet. Drivers who can take the trip see it now. Request open for $left more.';
+    return 'ຍັງບໍ່ມີຂໍ້ສະເໜີ. ຄົນຂັບທີ່ຮັບວຽກນີ້ໄດ້ກຳລັງເຫັນຄຳຂໍຂອງທ່ານ. ຄຳຂໍເປີດຢູ່ອີກ $left.';
   }
 
   @override
-  String get kCityToCityOfferOne => '1 offer.';
+  String get kCityToCityOfferOne => '1 ຂໍ້ສະເໜີ.';
 
   @override
   String kCityToCityOfferOneOpen(String left) {
-    return '1 offer. Request open for $left more.';
+    return '1 ຂໍ້ສະເໜີ. ຄຳຂໍເປີດຢູ່ອີກ $left.';
   }
 
   @override
   String kCityToCityOffersMany(String count) {
-    return '$count offers.';
+    return '$count ຂໍ້ສະເໜີ.';
   }
 
   @override
   String kCityToCityOffersManyOpen(String count, String left) {
-    return '$count offers. Request open for $left more.';
+    return '$count ຂໍ້ສະເໜີ. ຄຳຂໍເປີດຢູ່ອີກ $left.';
   }
 
   @override
   String kCityToCityArriveAbout(String time) {
-    return 'Arrive about $time';
+    return 'ຮອດປະມານ $time';
   }
 
   @override
   String kCityToCityHours(String hours) {
-    return '$hours h';
+    return '$hours ຊມ.';
   }
 
   @override
   String kCityToCityTripSize(String km, String time) {
-    return '$km km, about $time.';
+    return '$km ກມ., ປະມານ $time.';
   }
 
   @override
   String get kCityToCityErrNotAvailable =>
-      'City to City isn\'t available from this pickup yet.';
+      'City to City ຍັງບໍ່ມີໃຫ້ບໍລິການຈາກຈຸດຮັບນີ້.';
 
   @override
-  String get kCityToCityErrBadTrip =>
-      'The distance doesn\'t match the addresses. Pick them again.';
+  String get kCityToCityErrBadTrip => 'ໄລຍະທາງບໍ່ກົງກັບທີ່ຢູ່. ກະລຸນາເລືອກໃໝ່.';
 
   @override
-  String get kCityToCityErrTooSoon => 'Leave at least 1 hour from now.';
+  String get kCityToCityErrTooSoon => 'ອອກເດີນທາງຢ່າງໜ້ອຍ 1 ຊົ່ວໂມງນັບຈາກນີ້.';
 
   @override
-  String get kCityToCityErrTooFarAhead =>
-      'That\'s too far ahead for this route.';
+  String get kCityToCityErrTooFarAhead => 'ລ່ວງໜ້າດົນເກີນໄປສຳລັບເສັ້ນທາງນີ້.';
 
   @override
   String get kCityToCityErrFareOutOfRange =>
-      'Your fare is outside the range for this route.';
+      'ຄ່າໂດຍສານຂອງທ່ານຢູ່ນອກຊ່ວງຂອງເສັ້ນທາງນີ້.';
 
   @override
   String get kCityToCityErrPaymentNotAllowed =>
-      'That payment method isn\'t offered for City to City.';
+      'City to City ບໍ່ຮອງຮັບວິທີຈ່າຍເງິນນີ້.';
 
   @override
   String get kCityToCityErrTooMany =>
-      'You have 3 City to City trips under way. Finish or cancel one first.';
+      'ທ່ານມີການເດີນທາງ City to City ທີ່ກຳລັງດຳເນີນຢູ່ 3 ລາຍການ. ກະລຸນາໃຫ້ສຳເລັດ ຫຼື ຍົກເລີກໜຶ່ງລາຍການກ່ອນ.';
 
   @override
-  String get kCityToCityErrOfferGone => 'This offer is no longer available.';
+  String get kCityToCityErrOfferGone => 'ຂໍ້ສະເໜີນີ້ບໍ່ມີແລ້ວ.';
 
   @override
   String get kCityToCityErrNotOpen =>
-      'This trip already has a driver, or it was cancelled.';
+      'ການເດີນທາງນີ້ມີຄົນຂັບແລ້ວ, ຫຼື ຖືກຍົກເລີກໄປແລ້ວ.';
 
   @override
   String get kCityToCityErrExpired =>
-      'This request has expired. Plan the trip again.';
+      'ຄຳຂໍນີ້ໝົດອາຍຸແລ້ວ. ກະລຸນາວາງແຜນການເດີນທາງໃໝ່.';
 
   @override
   String get kCityToCityErrDriverBusy =>
-      'This driver has just been booked for another trip at that time.';
+      'ຄົນຂັບຄົນນີ້ຫາກໍຖືກຈອງສຳລັບການເດີນທາງອື່ນໃນເວລານັ້ນ.';
 
   @override
   String get kCityToCityErrOnTrip =>
-      'The trip has started. Talk to your driver, or contact support.';
+      'ການເດີນທາງເລີ່ມແລ້ວ. ລົມກັບຄົນຂັບ, ຫຼື ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອ.';
 
   @override
-  String get kCityToCityErrRated => 'You have already rated this trip.';
+  String get kCityToCityErrRated => 'ທ່ານໃຫ້ຄະແນນການເດີນທາງນີ້ແລ້ວ.';
 
   @override
-  String get kCityToCityErrOwnTrip => 'You can\'t offer on your own trip.';
+  String get kCityToCityErrOwnTrip =>
+      'ທ່ານສະເໜີລາຄາໃນການເດີນທາງຂອງຕົນເອງບໍ່ໄດ້.';
 
   @override
   String get kCityToCityErrNotForYou =>
-      'This trip starts outside your service area.';
+      'ການເດີນທາງນີ້ເລີ່ມນອກພື້ນທີ່ບໍລິການຂອງທ່ານ.';
 
   @override
-  String get kCityToCityErrDriverNotEligible =>
-      'You can\'t take this route yet.';
+  String get kCityToCityErrDriverNotEligible => 'ທ່ານຍັງຮັບເສັ້ນທາງນີ້ບໍ່ໄດ້.';
 
   @override
   String get kCityToCityErrLeaveOutOfWindow =>
-      'That time is outside the rider\'s window.';
+      'ເວລານັ້ນຢູ່ນອກຊ່ວງເວລາທີ່ຜູ້ໂດຍສານເລືອກ.';
 
   @override
-  String get kCityToCityErrBadStep => 'This trip can\'t move to that step now.';
+  String get kCityToCityErrBadStep =>
+      'ການເດີນທາງນີ້ໄປຫາຂັ້ນຕອນນັ້ນຕອນນີ້ບໍ່ໄດ້.';
 
   @override
   String get kCityToCityErrTooLate =>
-      'It is past the time to leave. Contact support to cancel this trip.';
+      'ກາຍເວລາອອກເດີນທາງແລ້ວ. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອເພື່ອຍົກເລີກການເດີນທາງນີ້.';
 
   @override
   String get kCityToCityErrDrivingSinceSet =>
-      'Your driving start date is already on file. Ask support to change it.';
+      'ວັນທີເລີ່ມຂັບລົດຂອງທ່ານບັນທຶກໄວ້ແລ້ວ. ຂໍໃຫ້ຝ່າຍຊ່ວຍເຫຼືອປ່ຽນໃຫ້.';
 
   @override
-  String get kCityToCityErrBadDate =>
-      'Enter the date your driving licence was first issued.';
+  String get kCityToCityErrBadDate => 'ໃສ່ວັນທີອອກໃບຂັບຂີ່ຄັ້ງທຳອິດຂອງທ່ານ.';
 
   @override
   String get kCityToCityErrWalletShort =>
-      'Your GET wallet doesn\'t hold enough. Top up, or switch this trip to cash.';
+      'ເງິນໃນ GET wallet ຂອງທ່ານບໍ່ພໍ. ເຕີມເງິນ, ຫຼື ປ່ຽນການເດີນທາງນີ້ເປັນເງິນສົດ.';
 
   @override
   String get kCityToCityErrAmountChanged =>
-      'The amount changed. Check it and try again.';
+      'ຈຳນວນເງິນປ່ຽນໄປ. ກວດເບິ່ງ ແລ້ວລອງໃໝ່.';
 
   @override
   String get kCityToCityErrPayWay =>
-      'That way to pay isn\'t offered here. Pick another.';
+      'ບໍ່ມີວິທີຈ່າຍເງິນນີ້ຢູ່ນີ້. ກະລຸນາເລືອກວິທີອື່ນ.';
 
   @override
   String get kCityToCityErrFeesOwed =>
-      'Pay the cancel fee you owe first. Open Wallet to pay it.';
+      'ຈ່າຍຄ່າຍົກເລີກທີ່ຄ້າງຢູ່ກ່ອນ. ເປີດກະເປົາເງິນເພື່ອຈ່າຍ.';
 
   @override
   String get kCityToCityErrNothingToPay =>
-      'There is nothing to pay in the app for this trip.';
+      'ການເດີນທາງນີ້ບໍ່ມີຍອດທີ່ຕ້ອງຈ່າຍໃນແອັບ.';
 
   @override
-  String get kCityToCityErrNotDone => 'Pay once the trip is complete.';
+  String get kCityToCityErrNotDone => 'ຈ່າຍເງິນເມື່ອການເດີນທາງສຳເລັດ.';
 
   @override
-  String get kCityToCityErrDefaultRule => 'The default rule can\'t be removed.';
+  String get kCityToCityErrDefaultRule => 'ລຶບກົດເລີ່ມຕົ້ນບໍ່ໄດ້.';
 
   @override
   String get kCityToCityErrSeatsOff =>
-      'Per-seat trips aren\'t offered here yet.';
+      'ຍັງບໍ່ມີການເດີນທາງແບບລາຍບ່ອນນັ່ງຢູ່ນີ້.';
 
   @override
   String get kCityToCityErrNotADriver =>
-      'Only approved drivers can post a trip.';
+      'ສະເພາະຄົນຂັບທີ່ໄດ້ຮັບອະນຸມັດເທົ່ານັ້ນທີ່ໂພສການເດີນທາງໄດ້.';
 
   @override
-  String get kCityToCityErrBookingClosed => 'Booking for this trip has closed.';
+  String get kCityToCityErrBookingClosed => 'ປິດຮັບຈອງການເດີນທາງນີ້ແລ້ວ.';
 
   @override
-  String get kCityToCityErrNoSeats => 'Not enough seats are left on this trip.';
+  String get kCityToCityErrNoSeats => 'ການເດີນທາງນີ້ມີບ່ອນນັ່ງເຫຼືອບໍ່ພໍ.';
 
   @override
   String get kCityToCityErrTooManySeats =>
-      'That is more seats than one booking can take.';
+      'ຈຳນວນບ່ອນນັ່ງຫຼາຍກວ່າທີ່ການຈອງໜຶ່ງຄັ້ງຮັບໄດ້.';
 
   @override
-  String get kCityToCityErrWomenOnly => 'This trip is for women only.';
+  String get kCityToCityErrWomenOnly => 'ການເດີນທາງນີ້ສຳລັບແມ່ຍິງເທົ່ານັ້ນ.';
 
   @override
   String get kCityToCityErrDoorOff =>
-      'This trip has no door pickup. Pick a meeting point.';
+      'ການເດີນທາງນີ້ບໍ່ມີຮັບເຖິງໜ້າເຮືອນ. ກະລຸນາເລືອກຈຸດນັດພົບ.';
 
   @override
   String get kCityToCityErrDoorTooFar =>
-      'Your address is too far off the route. Pick a meeting point.';
+      'ທີ່ຢູ່ຂອງທ່ານຫ່າງຈາກເສັ້ນທາງຫຼາຍເກີນໄປ. ກະລຸນາເລືອກຈຸດນັດພົບ.';
 
   @override
-  String get kCityToCityErrNoParcels => 'This trip can\'t take that parcel.';
+  String get kCityToCityErrNoParcels => 'ການເດີນທາງນີ້ຮັບພັດສະດຸນັ້ນບໍ່ໄດ້.';
 
   @override
-  String get kCityToCityErrNoRepeat => 'That repeat isn\'t offered here.';
+  String get kCityToCityErrNoRepeat => 'ບໍ່ມີການເຮັດຊ້ຳແບບນັ້ນຢູ່ນີ້.';
 
   @override
-  String get kCityToCityErrNames => 'Name each passenger, one a seat.';
+  String get kCityToCityErrNames =>
+      'ລະບຸຊື່ຜູ້ໂດຍສານແຕ່ລະຄົນ, ໜຶ່ງຄົນຕໍ່ໜຶ່ງບ່ອນນັ່ງ.';
 
   @override
   String get kCityToCityErrAlreadyBooked =>
-      'You already have seats on this trip.';
+      'ທ່ານມີບ່ອນນັ່ງໃນການເດີນທາງນີ້ແລ້ວ.';
 
   @override
   String get kCityToCityErrSeatTrip =>
-      'Cancel the posted trip, or decline the request.';
+      'ຍົກເລີກການເດີນທາງທີ່ໂພສໄວ້, ຫຼື ປະຕິເສດຄຳຂໍ.';
 
   @override
   String get kCityToCityErrDriverBlocked =>
-      'You blocked this driver. Unblock them in Settings › Blocked drivers to book them.';
+      'ທ່ານບລັອກຄົນຂັບຄົນນີ້ໄວ້. ປົດບລັອກໃນ ການຕັ້ງຄ່າ › ຄົນຂັບທີ່ບລັອກ ເພື່ອຈອງຄົນຂັບຄົນນີ້.';
 
   @override
-  String get kCityToCityYearDrivingOne => '1 year of driving';
+  String get kCityToCityYearDrivingOne => 'ປະສົບການຂັບລົດ 1 ປີ';
 
   @override
   String kCityToCityYearsDriving(String years) {
-    return '$years years of driving';
+    return 'ປະສົບການຂັບລົດ $years ປີ';
   }
 
   @override
-  String get kCityToCityCantTakeYet => 'You can\'t take this route yet';
+  String get kCityToCityCantTakeYet => 'ທ່ານຍັງຮັບເສັ້ນທາງນີ້ບໍ່ໄດ້';
 
   @override
   String kCityToCityNeeds(String needs) {
-    return 'Needs: $needs';
+    return 'ຕ້ອງມີ: $needs';
   }
 
   @override
   String get kCityToCityAddLicenceDate =>
-      'Add when your licence was first issued.';
+      'ເພີ່ມວັນທີອອກໃບຂັບຂີ່ຄັ້ງທຳອິດຂອງທ່ານ.';
 
   @override
-  String get kCityToCityYouHaveOneYear => 'You have 1 year of driving.';
+  String get kCityToCityYouHaveOneYear => 'ທ່ານມີປະສົບການຂັບລົດ 1 ປີ.';
 
   @override
   String kCityToCityYouHaveYears(String years) {
-    return 'You have $years years of driving.';
+    return 'ທ່ານມີປະສົບການຂັບລົດ $years ປີ.';
   }
 
   @override
-  String get kCityToCityRider => 'Rider';
+  String get kCityToCityRider => 'ຜູ້ໂດຍສານ';
 
   @override
   String get kCityToCityOpensWhenApproved =>
-      'City to City opens once your partner account is approved.';
+      'City to City ຈະເປີດເມື່ອບັນຊີພາດເນີຂອງທ່ານໄດ້ຮັບອະນຸມັດ.';
 
   @override
   String get kCityToCityNoServiceArea =>
-      'Your service area isn\'t set. Ask support to add the states you drive in.';
+      'ຍັງບໍ່ໄດ້ຕັ້ງພື້ນທີ່ບໍລິການຂອງທ່ານ. ຂໍໃຫ້ຝ່າຍຊ່ວຍເຫຼືອເພີ່ມລັດທີ່ທ່ານຂັບ.';
 
   @override
-  String get kCityToCityPersonOne => '1 person';
+  String get kCityToCityPersonOne => '1 ຄົນ';
 
   @override
   String kCityToCityPeopleMany(String count) {
-    return '$count people';
+    return '$count ຄົນ';
   }
 
   @override
   String kCityToCityNewRider(String name) {
-    return '$name, new rider';
+    return '$name, ຜູ້ໂດຍສານໃໝ່';
   }
 
   @override
   String kCityToCityRequestWhenFlexible(String time, String people) {
-    return '$time (± 30 min), $people';
+    return '$time (± 30 ນາທີ), $people';
   }
 
   @override
   String kCityToCityBookedWhen(String time, String people) {
-    return '$time, whole car, $people';
+    return '$time, ເໝົາທັງຄັນ, $people';
   }
 
   @override
   String kCityToCityCommission(String percent) {
-    return 'Commission $percent%';
+    return 'ຄ່ານາຍໜ້າ $percent%';
   }
 
   @override
   String kCityToCityCommissionRange(String low, String high) {
-    return 'Commission $low% to $high%';
+    return 'ຄ່ານາຍໜ້າ $low% ຫາ $high%';
   }
 
   @override
   String kCityToCityKeepLine(String price, String keep, String percent) {
-    return '$price, you keep $keep after $percent%';
+    return '$price, ທ່ານໄດ້ຮັບ $keep ຫຼັງຫັກ $percent%';
   }
 
   @override
   String kCityToCityOfferBetween(String low, String high) {
-    return 'Offer between $low and $high.';
+    return 'ສະເໜີລາຄາລະຫວ່າງ $low ຫາ $high.';
   }
 
   @override
   String kCityToCityOfferSent(String price) {
-    return 'Offer of $price sent. Waiting for the rider.';
+    return 'ສົ່ງຂໍ້ສະເໜີ $price ແລ້ວ. ກຳລັງລໍຖ້າຜູ້ໂດຍສານ.';
   }
 
   @override
-  String get kCityToCityOnMyWay => 'On my way';
+  String get kCityToCityOnMyWay => 'ກຳລັງໄປ';
 
   @override
-  String get kCityToCityRiderPickedUp => 'Rider picked up';
+  String get kCityToCityRiderPickedUp => 'ຮັບຜູ້ໂດຍສານແລ້ວ';
 
   @override
-  String get kCityToCityCompleteTrip => 'Complete trip';
+  String get kCityToCityCompleteTrip => 'ຈົບການເດີນທາງ';
 
   @override
-  String get kCityToCityTagOffered => 'Offered';
+  String get kCityToCityTagOffered => 'ສະເໜີແລ້ວ';
 
   @override
-  String get kCityToCityTagRequest => 'Request';
+  String get kCityToCityTagRequest => 'ຄຳຂໍ';
 
   @override
-  String get kCityToCityTagOnTheWay => 'On the way';
+  String get kCityToCityTagOnTheWay => 'ກຳລັງໄປ';
 
   @override
-  String get kCityToCityTagDone => 'Done';
+  String get kCityToCityTagDone => 'ສຳເລັດແລ້ວ';
 
   @override
-  String get kCityToCityMyTrips => 'My trips';
+  String get kCityToCityMyTrips => 'ການເດີນທາງຂອງຂ້ອຍ';
 
   @override
   String kCityToCityMyTripsCount(String count) {
-    return 'My trips ($count)';
+    return 'ການເດີນທາງຂອງຂ້ອຍ ($count)';
   }
 
   @override
   String get kCityToCityDriverDropped =>
-      'Your request is open to drivers again, and no fee applies.';
+      'ຄຳຂໍຂອງທ່ານເປີດໃຫ້ຄົນຂັບອີກຄັ້ງແລ້ວ, ແລະ ບໍ່ມີຄ່າທຳນຽມ.';
 
   @override
-  String get kCityToCityGiveUpFree => 'Giving up this trip is free.';
+  String get kCityToCityGiveUpFree => 'ສະຫຼະການເດີນທາງນີ້ໄດ້ຟຣີ.';
 
   @override
   String kCityToCityGiveUpCosts(String fee) {
-    return 'Giving up this trip costs $fee.';
+    return 'ສະຫຼະການເດີນທາງນີ້ມີຄ່າທຳນຽມ $fee.';
   }
 
   @override
   String kCityToCityGiveUpFreeOneHour(String fee) {
-    return 'Free until 1 hour before leaving, then $fee.';
+    return 'ຟຣີຈົນຮອດ 1 ຊົ່ວໂມງກ່ອນອອກເດີນທາງ, ຫຼັງຈາກນັ້ນ $fee.';
   }
 
   @override
   String kCityToCityGiveUpFreeHours(String hours, String fee) {
-    return 'Free until $hours hours before leaving, then $fee.';
+    return 'ຟຣີຈົນຮອດ $hours ຊົ່ວໂມງກ່ອນອອກເດີນທາງ, ຫຼັງຈາກນັ້ນ $fee.';
   }
 
   @override
   String kCityToCityWayMix(String coins, String value, String wallet) {
-    return '$coins coins ($value) + $wallet from the wallet';
+    return '$coins ຫຼຽນ ($value) + $wallet ຈາກກະເປົາເງິນ';
   }
 
   @override
   String kCityToCityWayNoCoins(String wallet) {
-    return 'No coins: $wallet from the wallet';
+    return 'ບໍ່ມີຫຼຽນ: $wallet ຈາກກະເປົາເງິນ';
   }
 
   @override
   String kCityToCityWayBalance(String balance) {
-    return 'Balance $balance';
+    return 'ຍອດເຫຼືອ $balance';
   }
 
   @override
   String kCityToCityWayCoinsShort(String coins, String value) {
-    return '$coins coins = $value: not enough';
+    return '$coins ຫຼຽນ = $value: ບໍ່ພໍ';
   }
 
   @override
   String kCityToCityWayCoins(String coins) {
-    return '$coins coins';
+    return '$coins ຫຼຽນ';
   }
 
   @override
-  String get kCityToCityPayTripFare => 'Trip fare';
+  String get kCityToCityPayTripFare => 'ຄ່າໂດຍສານ';
 
   @override
-  String get kCityToCityPayCancelFeeOwed => 'Cancel fee owed';
+  String get kCityToCityPayCancelFeeOwed => 'ຄ່າຍົກເລີກທີ່ຄ້າງຈ່າຍ';
 
   @override
-  String get kCityToCityPayFromCoins => 'From coins';
+  String get kCityToCityPayFromCoins => 'ຈາກຫຼຽນ';
 
   @override
-  String get kCityToCityPayShortBy => 'Short by';
+  String get kCityToCityPayShortBy => 'ຂາດອີກ';
 
   @override
-  String get kCityToCityPayPaidInCoins => 'Paid in coins';
+  String get kCityToCityPayPaidInCoins => 'ຈ່າຍດ້ວຍຫຼຽນ';
 
   @override
-  String get kCityToCityPayHeldInCoins => 'Held in coins';
+  String get kCityToCityPayHeldInCoins => 'ກັນໄວ້ເປັນຫຼຽນ';
 
   @override
-  String get kCityToCityPayYouPayNow => 'You pay now';
+  String get kCityToCityPayYouPayNow => 'ທ່ານຈ່າຍຕອນນີ້';
 
   @override
-  String get kCityToCityPayHeldFromWallet => 'Held from GET.wallet';
+  String get kCityToCityPayHeldFromWallet => 'ກັນໄວ້ຈາກ GET.wallet';
 
   @override
   String kCityToCityTopUp(String amount) {
-    return 'Top up $amount';
+    return 'ເຕີມເງິນ $amount';
   }
 
   @override
   String kCityToCityPayAmount(String amount) {
-    return 'Pay $amount';
+    return 'ຈ່າຍ $amount';
   }
 
   @override
   String kCityToCityAcceptAndHold(String amount) {
-    return 'Accept and hold $amount';
+    return 'ຍອມຮັບ ແລະ ກັນເງິນ $amount';
   }
 
   @override
   String kCityToCityDuesOne(String amount, String trips) {
-    return 'Includes $amount cancel fee you owe from $trips.';
+    return 'ລວມຄ່າຍົກເລີກ $amount ທີ່ທ່ານຄ້າງຈາກ $trips.';
   }
 
   @override
   String kCityToCityDuesMany(String amount, String trips) {
-    return 'Includes $amount cancel fees you owe from $trips.';
+    return 'ລວມຄ່າຍົກເລີກ $amount ທີ່ທ່ານຄ້າງຈາກ $trips.';
   }
 
   @override
   String kCityToCityCollectInCash(String amount) {
-    return 'collect $amount in cash';
+    return 'ເກັບເງິນສົດ $amount';
   }
 
   @override
-  String get kCityToCityDriverPaidHeld => 'Paid in app, held';
+  String get kCityToCityDriverPaidHeld => 'ຈ່າຍໃນແອັບແລ້ວ, ກັນເງິນໄວ້';
 
   @override
-  String get kCityToCityDriverPaid => 'Paid in app';
+  String get kCityToCityDriverPaid => 'ຈ່າຍໃນແອັບແລ້ວ';
 
   @override
-  String get kCityToCityDriverPaidRefunded => 'Paid in app, given back';
+  String get kCityToCityDriverPaidRefunded => 'ຈ່າຍໃນແອັບແລ້ວ, ຄືນເງິນແລ້ວ';
 
   @override
-  String get kCityToCityDriverPaidAfter => 'In app, paid after the trip';
+  String get kCityToCityDriverPaidAfter => 'ໃນແອັບ, ຈ່າຍຫຼັງການເດີນທາງ';
 
   @override
-  String get kCityToCityDriverRiderPaysInApp => 'the rider pays in the app';
+  String get kCityToCityDriverRiderPaysInApp => 'ຜູ້ໂດຍສານຈ່າຍໃນແອັບ';
 
   @override
-  String get kCityToCityRiderInAppHeld => 'In app, held';
+  String get kCityToCityRiderInAppHeld => 'ໃນແອັບ, ກັນເງິນໄວ້';
 
   @override
-  String get kCityToCityRiderInAppPaid => 'In app, paid';
+  String get kCityToCityRiderInAppPaid => 'ໃນແອັບ, ຈ່າຍແລ້ວ';
 
   @override
-  String get kCityToCityRiderInAppAfter => 'In app, after the trip';
+  String get kCityToCityRiderInAppAfter => 'ໃນແອັບ, ຫຼັງການເດີນທາງ';
 
   @override
   String kCityToCityAlsoCollect(String amount) {
-    return 'Also collect $amount the rider owes for a cancelled trip.';
+    return 'ເກັບເງິນ $amount ທີ່ຜູ້ໂດຍສານຄ້າງຈາກການເດີນທາງທີ່ຍົກເລີກນຳ.';
   }
 
   @override
-  String get kCityToCityOwedFromTopup => 'taken from your next top-up';
+  String get kCityToCityOwedFromTopup => 'ຫັກຈາກການເຕີມເງິນຄັ້ງຕໍ່ໄປຂອງທ່ານ';
 
   @override
-  String get kCityToCityOwedNextInApp => 'added to your next in-app payment';
+  String get kCityToCityOwedNextInApp =>
+      'ເພີ່ມໃສ່ການຈ່າຍໃນແອັບຄັ້ງຕໍ່ໄປຂອງທ່ານ';
 
   @override
   String get kCityToCityOwedNextCash =>
-      'collected by the driver of your next cash trip';
+      'ເກັບໂດຍຄົນຂັບໃນການເດີນທາງແບບເງິນສົດຄັ້ງຕໍ່ໄປຂອງທ່ານ';
 
   @override
   String kCityToCityOwedOtherwise(String ways) {
-    return 'Otherwise it is $ways.';
+    return 'ຖ້າບໍ່ດັ່ງນັ້ນ ຈະ$ways.';
   }
 
   @override
   String kCityToCityOwedOr(String first, String second) {
-    return '$first, or $second';
+    return '$first, ຫຼື $second';
   }
 
   @override
   String get kCityToCityOwedBlock =>
-      'New City to City trips can be booked once it is paid.';
+      'ຈອງການເດີນທາງ City to City ໃໝ່ໄດ້ເມື່ອຈ່າຍແລ້ວ.';
 }
