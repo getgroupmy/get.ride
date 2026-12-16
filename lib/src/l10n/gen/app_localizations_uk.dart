@@ -4685,7 +4685,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String apprSendingAmount(String amount, String name) {
-    return 'Надсилання RM $amount → $name з вашого GET.wallet.';
+    return 'Надсилання RM $amount – $name з вашого GET.wallet.';
   }
 
   @override

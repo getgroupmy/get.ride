@@ -1256,7 +1256,7 @@
   "apprToWalletFrom": "На кошелёк {name} · с вашего GET.wallet (RM {balance})",
   "apprContinue": "Продолжить",
   "apprConfirmWithPin": "Подтвердить PIN-кодом",
-  "apprSendingAmount": "Отправка RM {amount} → {name} с вашего GET.wallet.",
+  "apprSendingAmount": "Отправка RM {amount} – {name} с вашего GET.wallet.",
   "apprConfirm": "Подтвердить",
   "apprDocApproved": "Документ одобрен.",
   "apprDocRejected": "Документ отклонён.",

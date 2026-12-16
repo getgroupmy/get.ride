@@ -6072,7 +6072,7 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String meterFromTo(String from, String to) {
-    return '$from → $to';
+    return '$from – $to';
   }
 
   @override
@@ -8585,7 +8585,7 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String bizFromTo(String from, String to) {
-    return '$from → $to';
+    return '$from – $to';
   }
 
   @override
