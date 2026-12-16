@@ -21338,4 +21338,916 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get familyCheckCode => 'कोड जाँचें';
+
+  @override
+  String get wCommonCancel => 'Cancel';
+
+  @override
+  String get wCommonTryAgain => 'Try again';
+
+  @override
+  String get wCommonOk => 'OK';
+
+  @override
+  String get wCommonShowDetails => 'Show details';
+
+  @override
+  String get wCommonHideDetails => 'Hide details';
+
+  @override
+  String get wCommonSend => 'Send';
+
+  @override
+  String wCommonCouldNotOpen(String url) {
+    return 'Could not open $url';
+  }
+
+  @override
+  String get wRouteTitleSignIn => 'Sign in';
+
+  @override
+  String get wRouteTitleProfilePhoto => 'Profile photo';
+
+  @override
+  String get wRouteTitleTrips => 'Trips';
+
+  @override
+  String get wRouteTitleTrip => 'Trip';
+
+  @override
+  String get wRouteTitleScheduledRides => 'Scheduled rides';
+
+  @override
+  String get wRouteTitleYourRide => 'Your ride';
+
+  @override
+  String get wRouteTitleWallet => 'Wallet';
+
+  @override
+  String get wRouteTitleTransactionHistory => 'Transaction history';
+
+  @override
+  String get wRouteTitleReceive => 'Receive';
+
+  @override
+  String get wRouteTitleScanToPay => 'Scan to pay';
+
+  @override
+  String get wRouteTitleAccount => 'Account';
+
+  @override
+  String get wRouteTitleProfile => 'Profile';
+
+  @override
+  String get wRouteTitleEditProfile => 'Edit profile';
+
+  @override
+  String get wRouteTitleSettings => 'Settings';
+
+  @override
+  String get wRouteTitleNotifications => 'Notifications';
+
+  @override
+  String get wRouteTitleSafety => 'Safety';
+
+  @override
+  String get wRouteTitleEmergencyContacts => 'Emergency contacts';
+
+  @override
+  String get wRouteTitleSupport => 'Support';
+
+  @override
+  String get wRouteTitleHelpAssistant => 'Help assistant';
+
+  @override
+  String get wRouteTitleUserGuide => 'User guide';
+
+  @override
+  String get wRouteTitleInviteFriends => 'Invite friends';
+
+  @override
+  String get wRouteTitleMyQR => 'My QR';
+
+  @override
+  String get wRouteTitleDrive => 'Drive';
+
+  @override
+  String get wRouteTitleEarnings => 'Earnings';
+
+  @override
+  String get wRouteTitleTripHistory => 'Trip history';
+
+  @override
+  String get wRouteTitleMyPermit => 'My permit';
+
+  @override
+  String get wRouteTitleServices => 'Services';
+
+  @override
+  String get wRouteTitleMyRideCode => 'My Ride code';
+
+  @override
+  String get wRouteTitleMyGiGSettings => 'myGiG settings';
+
+  @override
+  String get wRouteTitleMyGiGPass => 'myGiG pass';
+
+  @override
+  String get wRouteTitleScheduledMyGiG => 'Scheduled myGiG';
+
+  @override
+  String get wRouteTitleReassignTheRide => 'Reassign the ride';
+
+  @override
+  String get wRouteTitleTakeOverThisRide => 'Take over this ride?';
+
+  @override
+  String get wRouteTitleMyGiGHotspots => 'myGiG hotspots';
+
+  @override
+  String get wRouteTitleMyGiGDelivery => 'myGiG delivery';
+
+  @override
+  String get wRouteTitleDeliverySettings => 'Delivery settings';
+
+  @override
+  String get wRouteTitleYourDelivery => 'Your delivery';
+
+  @override
+  String get wRouteTitleYourDriverIsChanging => 'Your driver is changing';
+
+  @override
+  String get wRouteTitleAcceptYourRide => 'Accept your ride';
+
+  @override
+  String get wRouteTitleBecomeAPartner => 'Become a partner';
+
+  @override
+  String get wRouteTitleTaxiPermit => 'Taxi permit';
+
+  @override
+  String get wRouteTitleStatements => 'Statements';
+
+  @override
+  String get wRouteTitleMyRatings => 'My ratings';
+
+  @override
+  String get wRouteTitleCurrentTrip => 'Current trip';
+
+  @override
+  String get wRouteTitleMyVehicles => 'My vehicles';
+
+  @override
+  String get wRouteTitleAddVehicle => 'Add vehicle';
+
+  @override
+  String get wRouteTitleMeter => 'Meter';
+
+  @override
+  String get wRouteTitlePrinter => 'Printer';
+
+  @override
+  String get wRouteTitleOBDReader => 'OBD reader';
+
+  @override
+  String get wRouteTitleVehicleInfo => 'Vehicle info';
+
+  @override
+  String get wRouteTitleDestination => 'Destination';
+
+  @override
+  String get wRouteTitleSharedRide => 'Shared ride';
+
+  @override
+  String get wRouteTitleYourTrip => 'Your trip';
+
+  @override
+  String get wRouteTitleVerifyStatement => 'Verify statement';
+
+  @override
+  String get wRouteTitleDiagnostics => 'Diagnostics';
+
+  @override
+  String get wRouteTitleDeleteYourAccount => 'Delete your account';
+
+  @override
+  String wCommonDigitCode(String count) {
+    return '$count-digit code';
+  }
+
+  @override
+  String get wCommonNoConnection =>
+      'Couldn\'t reach GET.ride. Check your connection and try again.';
+
+  @override
+  String get wCommonTimedOut =>
+      'GET.ride took too long to answer. Try again in a moment.';
+
+  @override
+  String get wCommonGenericError => 'Something went wrong. Try again.';
+
+  @override
+  String get wCommonServerError =>
+      'GET.ride answered with an error. Try again in a moment.';
+
+  @override
+  String get wCommonIdNumberTakenTitle =>
+      'This ID number is already registered';
+
+  @override
+  String get wCommonIdNumberTakenMessage =>
+      'Another GET.ride account uses this ID number. Sign in to that account, or contact support if it isn\'t yours.\n\nID numbers are compared on letters and digits only: 900101-14-5678 and 900101145678 are the same.';
+
+  @override
+  String get wCommonContactSupport => 'Contact support';
+
+  @override
+  String get wCommonYoureOnline => 'You\'re online';
+
+  @override
+  String get wCommonGoOfflineToBook => 'Go offline to book a ride.';
+
+  @override
+  String get wCommonSomethingWentWrong => 'Something went wrong';
+
+  @override
+  String get wCommonRetry => 'Retry';
+
+  @override
+  String get wSideMenuStyleNew => 'New';
+
+  @override
+  String wSideMenuStyleOn(String name) {
+    return 'GET.ride on $name';
+  }
+
+  @override
+  String wSearchSelectSearchIn(String title) {
+    return 'Search $title';
+  }
+
+  @override
+  String get wSearchSelectSearch => 'Search';
+
+  @override
+  String get wSearchSelectClear => 'Clear';
+
+  @override
+  String wSearchSelectChoices(String count) {
+    return '$count choices';
+  }
+
+  @override
+  String wSearchSelectOf(String shown, String total) {
+    return '$shown of $total';
+  }
+
+  @override
+  String wSearchSelectNothingMatches(String query) {
+    return 'Nothing matches \"$query\".';
+  }
+
+  @override
+  String get wImageShareCopiedForSharing => 'Copied — paste it anywhere';
+
+  @override
+  String get wImageShareNotReady =>
+      'Couldn\'t make the image. Please try again.';
+
+  @override
+  String get wImageShareCopiedForPasting =>
+      'Copied. Paste it in WhatsApp or any app.';
+
+  @override
+  String get wImageShareCouldNotCopy => 'Couldn\'t copy it. Please try again.';
+
+  @override
+  String get wImageShareSaved => 'Saved the image';
+
+  @override
+  String wImageShareSavedAnd(String copied) {
+    return 'Saved the image. $copied';
+  }
+
+  @override
+  String get wImageShareCouldNotShare =>
+      'Couldn\'t share the image. Please try again.';
+
+  @override
+  String get wImageShareShare => 'Share';
+
+  @override
+  String get wImageShareDownload => 'Download';
+
+  @override
+  String get wImageShareSaveImage => 'Save image';
+
+  @override
+  String get wInAppPageNotStored =>
+      'This file is not stored by GET.ride, so it was not opened.';
+
+  @override
+  String get wInAppPagePayment => 'Payment';
+
+  @override
+  String get wInAppPagePhoneApp =>
+      'This payment method opens in the GET.ride phone app.';
+
+  @override
+  String get wInAppPageOpeningPayment => 'Opening the payment page…';
+
+  @override
+  String get wInAppPagePictureFailed => 'This picture could not be loaded.';
+
+  @override
+  String get wInAppPageDocumentFailed => 'This document could not be loaded.';
+
+  @override
+  String get wVoiceNoteCouldNotPlay => 'Couldn\'t play that voice note.';
+
+  @override
+  String get wVoiceNotePause => 'Pause';
+
+  @override
+  String get wVoiceNotePlay => 'Play voice note';
+
+  @override
+  String get wVoiceNoteVoiceNote => 'Voice note';
+
+  @override
+  String get wVoiceNoteDelete => 'Delete recording';
+
+  @override
+  String wVoiceNoteRecordingUpTo(String duration) {
+    return 'Recording… up to $duration';
+  }
+
+  @override
+  String get wVoiceNoteSend => 'Send voice note';
+
+  @override
+  String get wDocCameraOpening => 'Opening the camera';
+
+  @override
+  String get wDocCameraHoldStill => 'Hold still';
+
+  @override
+  String get wDocCameraFitPage =>
+      'Fit the whole page in the frame, then take the photo';
+
+  @override
+  String get wDocCameraNoCamera =>
+      'This device has no camera we can use. Choose a photo from the gallery instead.';
+
+  @override
+  String get wDocCameraTakeFailed => 'Couldn\'t take the photo. Try again.';
+
+  @override
+  String get wDocCameraTip =>
+      'Lay the page flat in good light, with no glare, and hold the phone straight above it.';
+
+  @override
+  String get wDocCameraTakePhoto => 'Take the photo';
+
+  @override
+  String get wDocCameraNoBrowserCheck =>
+      'The page check isn\'t available in a browser.';
+
+  @override
+  String get wConnectionStatusDialogConnected => 'Connected';
+
+  @override
+  String get wConnectionStatusDialogNotConnected => 'Not connected to server';
+
+  @override
+  String get wConnectionStatusDialogConnectedBody =>
+      'Successfully connected to the server.';
+
+  @override
+  String get wConnectionStatusDialogNotConnectedBody =>
+      'Some features may not work until it is back.';
+
+  @override
+  String get wConnectionStatusDialogRebuild =>
+      'Rebuild required: the server address or key is missing from this build.';
+
+  @override
+  String get wConnectionStatusDialogWhatHappened => 'What happened';
+
+  @override
+  String get wConnectionStatusDialogDiagnose => 'Diagnose';
+
+  @override
+  String get wConnectionStatusDialogContinue => 'Continue';
+
+  @override
+  String get wVehicleColourFieldBodyColour => 'Vehicle body colour';
+
+  @override
+  String get wVehicleColourFieldMoreThanOne =>
+      'Is the body of the vehicle more than one colour?';
+
+  @override
+  String get wVehicleColourFieldTwo => 'Yes, two colours';
+
+  @override
+  String get wVehicleColourFieldOne => 'No, one colour';
+
+  @override
+  String get wVehicleColourFieldPickMain => 'Pick the main colour';
+
+  @override
+  String get wVehicleColourFieldPickColour => 'Pick the colour';
+
+  @override
+  String get wVehicleColourFieldPickSecond => 'Pick the second colour';
+
+  @override
+  String get wVehicleColourFieldColour => 'Colour';
+
+  @override
+  String wVehicleColourFieldWas(String colour) {
+    return 'Was: $colour. Pick it from the list.';
+  }
+
+  @override
+  String wVehicleColourFieldNotOnList(String colour) {
+    return '\"$colour\" is not on the list. Pick it again.';
+  }
+
+  @override
+  String get wVehicleColourFieldPickA => 'Pick a colour';
+
+  @override
+  String get wDropChangePromptChangeQ => 'Change drop-off?';
+
+  @override
+  String get wDropChangePromptWantsTo =>
+      'The passenger wants to change the drop-off to:';
+
+  @override
+  String get wDropChangePromptReject => 'Reject';
+
+  @override
+  String get wDropChangePromptAccept => 'Accept';
+
+  @override
+  String get wDropChangePromptChange => 'Change drop-off';
+
+  @override
+  String wDropChangePromptWas(String place) {
+    return 'was $place';
+  }
+
+  @override
+  String get wDropChangePromptSameFareNow =>
+      'The fare stays the same. This applies straight away.';
+
+  @override
+  String get wDropChangePromptSameFareWait =>
+      'The fare stays the same. Your driver needs to accept the new drop-off first.';
+
+  @override
+  String get wDropChangePromptNow => 'This applies straight away.';
+
+  @override
+  String get wDropChangePromptWait =>
+      'Your driver needs to accept the new drop-off and fare first.';
+
+  @override
+  String get wDropChangePromptKeep => 'Keep original';
+
+  @override
+  String get wDropChangePromptRequest => 'Request change';
+
+  @override
+  String get wLiveSelfieCheckFailedTitle => 'The face check couldn\'t start';
+
+  @override
+  String get wLiveSelfieCheckFailedBody =>
+      'The selfie is taken once you follow the moves on the screen, checked on this phone. Close other apps using the camera, allow camera access for GET.ride, then try again.';
+
+  @override
+  String get wLiveSelfieLookAtCamera =>
+      'Look at the camera, then take the photo';
+
+  @override
+  String get wLiveSelfieNoCamera =>
+      'This device has no camera we can use. Choose a clear photo of your face.';
+
+  @override
+  String get wLiveSelfieCheckFailedHint => 'The face check couldn\'t start.';
+
+  @override
+  String get wLiveSelfieTitle => 'Take a selfie';
+
+  @override
+  String wLiveSelfieStepLine(String step) {
+    return '$step · Checked on this phone, to show it is really you.';
+  }
+
+  @override
+  String get wLiveSelfieTakePhoto => 'Take photo';
+
+  @override
+  String get wLiveSelfieTip =>
+      'Face the light, hold the phone at eye level and keep your whole face in the frame.';
+
+  @override
+  String get wLiveSelfieChoosePhoto => 'Choose a photo';
+
+  @override
+  String get wLiveSelfieNoBrowserCheck =>
+      'The live check isn\'t available in a browser. The photo is marked as not checked.';
+
+  @override
+  String get wLiveSelfiePhoto => 'Photo';
+
+  @override
+  String wLiveSelfieMoveOf(String n, String total) {
+    return 'Move $n of $total';
+  }
+
+  @override
+  String get wRideRatingCardUnavailable => 'Ratings aren\'t available yet.';
+
+  @override
+  String get wRideRatingCardRateDriver => 'Rate your driver';
+
+  @override
+  String wRideRatingCardRateName(String name) {
+    return 'Rate $name';
+  }
+
+  @override
+  String get wRideRatingCardYourRating => 'Your rating ';
+
+  @override
+  String get wRideRatingCardEdit => 'Edit';
+
+  @override
+  String get wRideRatingCardHowWas => 'How was your trip?';
+
+  @override
+  String get wRideRatingCardOneStar => '1 star';
+
+  @override
+  String wRideRatingCardStars(String count) {
+    return '$count stars';
+  }
+
+  @override
+  String get wRideRatingCardTapStar => 'Tap a star. It saves straight away.';
+
+  @override
+  String get wRideRatingCardSkip => 'Skip';
+
+  @override
+  String get wRideRatingCardTagsNote =>
+      'Tags save a moment after you tap them. Your driver sees totals only, never who.';
+
+  @override
+  String get wRideRatingCardComment => 'Comment (optional)';
+
+  @override
+  String get wRideRatingCardCommentHint => 'Anything your driver should know?';
+
+  @override
+  String get wRideRatingCardSavedAsYouWrite => 'Saved as you write.';
+
+  @override
+  String get wRideRatingCardSaving => 'Saving…';
+
+  @override
+  String get wRideRatingCardSaved => 'Rating saved';
+
+  @override
+  String get wTripSafetyGetHelp => 'Get help';
+
+  @override
+  String get wTripSafetyDriverTold =>
+      'Your driver has been told. You\'ll hear back here.';
+
+  @override
+  String get wTripSafetyLeftSomething => 'Left something behind?';
+
+  @override
+  String get wTripSafetyTellDriver =>
+      'Tell your driver what you left in the car.';
+
+  @override
+  String get wTripSafetyReport => 'Report';
+
+  @override
+  String wTripSafetyDriverNote(String note) {
+    return 'Driver: $note';
+  }
+
+  @override
+  String get wTripSafetyWhatLeft => 'What did you leave behind?';
+
+  @override
+  String get wTripSafetyLostHint => 'e.g. black umbrella, back seat';
+
+  @override
+  String get wTripSafetyOnePassengerLeft => 'A passenger left something behind';
+
+  @override
+  String wTripSafetyPassengersLeft(String count) {
+    return '$count passengers left something behind';
+  }
+
+  @override
+  String get wTripSafetyCheckCar => 'Check your car and answer.';
+
+  @override
+  String get wTripSafetyNotFound => 'Not found';
+
+  @override
+  String get wTripSafetyFoundIt => 'Found it';
+
+  @override
+  String get wTripSafetyReturned => 'Returned';
+
+  @override
+  String get wTripSafetyHowGetBack =>
+      'How can the passenger get it back? (optional)';
+
+  @override
+  String get wTripSafetyHowReturned => 'How was it returned? (optional)';
+
+  @override
+  String get wAppBuildWidgetsTagline => 'Your ride, your way.';
+
+  @override
+  String get wAppBuildWidgetsForIphone => 'For iPhone';
+
+  @override
+  String get wAppBuildWidgetsForAndroid => 'For Android';
+
+  @override
+  String wAppBuildWidgetsInstall(String version) {
+    return 'Install $version';
+  }
+
+  @override
+  String get wAppBuildWidgetsOlderPhone =>
+      'Older phone, or it won\'t install? Download the 32-bit version';
+
+  @override
+  String get wAppBuildWidgetsNewerPhone =>
+      'Newer phone? Download the 64-bit version';
+
+  @override
+  String wAppBuildWidgetsDownload(String file) {
+    return 'Download $file';
+  }
+
+  @override
+  String get wPermitBoardViewCouldNotLoad => 'Could not load permits';
+
+  @override
+  String get wPermitBoardViewPending => 'Pending';
+
+  @override
+  String get wPermitBoardViewTemporary => 'Temporary';
+
+  @override
+  String get wPermitBoardViewApproved => 'Approved';
+
+  @override
+  String get wPermitBoardViewSearchHint => 'Search plate, driver or permit';
+
+  @override
+  String get wPermitBoardViewNothingMatches => 'Nothing matches.';
+
+  @override
+  String get wPermitBoardViewNoRequests => 'No permit requests';
+
+  @override
+  String get wPermitBoardViewNoRequestsBody =>
+      'Drivers ask for a missing vehicle permit from My permit. Vehicles whose temporary exemption ended without a permit appear here too.';
+
+  @override
+  String get wPermitBoardViewNoTemporary => 'No temporary exemptions';
+
+  @override
+  String get wPermitBoardViewNoTemporaryBody =>
+      'Vehicles allowed online without their permit for a while appear here.';
+
+  @override
+  String get wPermitBoardViewNoApproved => 'No approved permits';
+
+  @override
+  String get wPermitBoardViewNoApprovedBody =>
+      'Vehicle permits on file appear here.';
+
+  @override
+  String get wPermitBoardViewTheVehicle => 'the vehicle';
+
+  @override
+  String wPermitBoardViewSaved(String permit) {
+    return '$permit saved. The driver has been told.';
+  }
+
+  @override
+  String get wPermitBoardViewPermit => 'Permit';
+
+  @override
+  String wPermitBoardViewExemptGiven(String vehicle) {
+    return 'Temporary exemption given to $vehicle. The driver has been told.';
+  }
+
+  @override
+  String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
+    return 'Temporary exemption given to $vehicle until $date. The driver has been told.';
+  }
+
+  @override
+  String get wPermitBoardViewEndQ => 'End the exemption?';
+
+  @override
+  String wPermitBoardViewEndBody(String vehicle) {
+    return '$vehicle will need its permit to go online again. The driver will be told.';
+  }
+
+  @override
+  String get wPermitBoardViewTheVehicleCap => 'The vehicle';
+
+  @override
+  String get wPermitBoardViewEndExemption => 'End exemption';
+
+  @override
+  String get wPermitBoardViewEnded =>
+      'Exemption ended. The driver has been told.';
+
+  @override
+  String get wPermitBoardViewPermitLower => 'permit';
+
+  @override
+  String wPermitBoardViewRevokeQ(String permit) {
+    return 'Revoke the $permit?';
+  }
+
+  @override
+  String wPermitBoardViewRevokeBody(String vehicle) {
+    return 'It is removed from $vehicle. Where the permit is required, the driver can\'t go online until a new one is uploaded or an exemption is given. The driver will be told.';
+  }
+
+  @override
+  String get wPermitBoardViewRevoke => 'Revoke';
+
+  @override
+  String wPermitBoardViewRevokedExempt(String date) {
+    return 'Permit revoked. Temporary exemption until $date. The driver has been told.';
+  }
+
+  @override
+  String get wPermitBoardViewRevoked =>
+      'Permit revoked. The driver has been told.';
+
+  @override
+  String get wPermitBoardViewErrSettled =>
+      'This request has already been settled.';
+
+  @override
+  String get wPermitBoardViewErrNotExempt =>
+      'This vehicle is no longer on an exemption.';
+
+  @override
+  String get wPermitBoardViewErrNotFound => 'That permit is no longer on file.';
+
+  @override
+  String get wPermitBoardViewErrBadDays => 'Choose between 1 and 365 days.';
+
+  @override
+  String get wPermitBoardViewErrScope => 'This vehicle isn\'t in your scope.';
+
+  @override
+  String get wPermitBoardViewErrNotAllowed =>
+      'You can\'t do this for this vehicle.';
+
+  @override
+  String get wPermitBoardViewErrOther => 'Couldn\'t do that. Try again.';
+
+  @override
+  String get wPermitBoardViewAsked => 'asked';
+
+  @override
+  String wPermitBoardViewAskedBy(String name) {
+    return 'asked by $name';
+  }
+
+  @override
+  String wPermitBoardViewAskedOn(String date) {
+    return 'asked on $date';
+  }
+
+  @override
+  String wPermitBoardViewAskedByOn(String name, String date) {
+    return 'asked by $name on $date';
+  }
+
+  @override
+  String wPermitBoardViewExemptionEnded(String name, String date) {
+    return '$name · exemption ended $date';
+  }
+
+  @override
+  String get wPermitBoardViewDriver => 'Driver';
+
+  @override
+  String wPermitBoardViewExemptUntil(String name, String date) {
+    return '$name · exempt until $date';
+  }
+
+  @override
+  String wPermitBoardViewBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String wPermitBoardViewNo(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String wPermitBoardViewExpired(String date) {
+    return 'expired $date';
+  }
+
+  @override
+  String wPermitBoardViewValidUntil(String date) {
+    return 'valid until $date';
+  }
+
+  @override
+  String get wPermitBoardViewTemporaryExemption => 'Temporary exemption';
+
+  @override
+  String get wPermitBoardViewVehiclePermit => 'Vehicle permit';
+
+  @override
+  String get wPermitBoardViewUpload => 'Upload permit (image or PDF)';
+
+  @override
+  String get wPermitBoardViewChangeDays => 'Change exemption days';
+
+  @override
+  String get wPermitBoardViewGiveTemporary => 'Give temporary exemption';
+
+  @override
+  String get wPermitBoardViewCantExempt =>
+      'You can\'t give exemptions for this vehicle.';
+
+  @override
+  String get wPermitBoardViewViewPermit => 'View permit';
+
+  @override
+  String get wPermitBoardViewRevokeAndExempt => 'Revoke and give exemption';
+
+  @override
+  String get wPermitBoardViewCantRevoke =>
+      'You can\'t revoke this vehicle\'s permits.';
+
+  @override
+  String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
+    return 'The $permit is removed and $vehicle can go online without it for:';
+  }
+
+  @override
+  String wPermitBoardViewExemptDaysBody(String vehicle) {
+    return '$vehicle can go online without its permit for:';
+  }
+
+  @override
+  String get wPermitBoardViewCountryDays => 'The country\'s days';
+
+  @override
+  String wPermitBoardViewCountryDay(String count) {
+    return 'The country\'s $count day';
+  }
+
+  @override
+  String wPermitBoardViewCountryDaysN(String count) {
+    return 'The country\'s $count days';
+  }
+
+  @override
+  String get wPermitBoardViewCustom => 'Custom';
+
+  @override
+  String get wPermitBoardViewDays => 'Days';
+
+  @override
+  String get wPermitBoardViewOneTo365 => '1 to 365';
+
+  @override
+  String get wPermitBoardViewBetween => 'Between 1 and 365';
+
+  @override
+  String get wPermitBoardViewRevokeAndExemptShort => 'Revoke and exempt';
+
+  @override
+  String get wPermitBoardViewGiveExemption => 'Give exemption';
 }

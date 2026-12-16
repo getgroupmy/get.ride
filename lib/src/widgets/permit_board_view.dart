@@ -20,6 +20,7 @@ import 'common.dart';
 import 'in_app_page.dart' show openStoredFile;
 import 'page_style_host.dart';
 import 'search_select.dart';
+import '../l10n/l10n.dart';
 
 /// The board's three lists.
 enum PermitBoardSection { pending, temporary, approved }
@@ -58,9 +59,9 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => EmptyState(
         icon: Icons.cloud_off,
-        title: 'Could not load permits',
+        title: context.t.wPermitBoardViewCouldNotLoad,
         message: errorText(e),
-        action: FilledButton(onPressed: () => ref.invalidate(permitBoardProvider), child: const Text('Try again')),
+        action: FilledButton(onPressed: () => ref.invalidate(permitBoardProvider), child: Text(context.t.wCommonTryAgain)),
       ),
       data: (board) {
         final list = switch (_section) {
@@ -92,9 +93,9 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(children: [
-                        chip(PermitBoardSection.pending, 'Pending', board.pending.length),
-                        chip(PermitBoardSection.temporary, 'Temporary', board.temporary.length),
-                        chip(PermitBoardSection.approved, 'Approved', board.approved.length),
+                        chip(PermitBoardSection.pending, context.t.wPermitBoardViewPending, board.pending.length),
+                        chip(PermitBoardSection.temporary, context.t.wPermitBoardViewTemporary, board.temporary.length),
+                        chip(PermitBoardSection.approved, context.t.wPermitBoardViewApproved, board.approved.length),
                       ]),
                     ),
                     const SizedBox(height: 4),
@@ -104,7 +105,7 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
                       ListSearchFilter(
                         key: ValueKey('permit-board-search-${_section.name}'),
                         count: list.length,
-                        hint: 'Search plate, driver or permit',
+                        hint: context.t.wPermitBoardViewSearchHint,
                         builder: (context, q) {
                           final shown = q.isEmpty
                               ? list
@@ -117,9 +118,9 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
                                 const Divider(height: 1),
                               ],
                               if (shown.isEmpty)
-                                const Padding(
-                                  padding: EdgeInsets.all(24),
-                                  child: Text('Nothing matches.', textAlign: TextAlign.center),
+                                Padding(
+                                  padding: const EdgeInsets.all(24),
+                                  child: Text(context.t.wPermitBoardViewNothingMatches, textAlign: TextAlign.center),
                                 ),
                             ],
                           );
@@ -136,21 +137,20 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
   }
 
   Widget _empty(PermitBoardSection s) => switch (s) {
-    PermitBoardSection.pending => const EmptyState(
+    PermitBoardSection.pending => EmptyState(
       icon: Icons.assignment_turned_in_outlined,
-      title: 'No permit requests',
-      message: 'Drivers ask for a missing vehicle permit from My permit. Vehicles whose temporary '
-          'exemption ended without a permit appear here too.',
+      title: context.t.wPermitBoardViewNoRequests,
+      message: context.t.wPermitBoardViewNoRequestsBody,
     ),
-    PermitBoardSection.temporary => const EmptyState(
+    PermitBoardSection.temporary => EmptyState(
       icon: Icons.timer_outlined,
-      title: 'No temporary exemptions',
-      message: 'Vehicles allowed online without their permit for a while appear here.',
+      title: context.t.wPermitBoardViewNoTemporary,
+      message: context.t.wPermitBoardViewNoTemporaryBody,
     ),
-    PermitBoardSection.approved => const EmptyState(
+    PermitBoardSection.approved => EmptyState(
       icon: Icons.verified_outlined,
-      title: 'No approved permits',
-      message: 'Vehicle permits on file appear here.',
+      title: context.t.wPermitBoardViewNoApproved,
+      message: context.t.wPermitBoardViewNoApprovedBody,
     ),
   };
 
@@ -189,13 +189,13 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
     message: message,
   );
 
-  String get _plateOrVehicle => 'the vehicle';
+  String get _plateOrVehicle => context.t.wPermitBoardViewTheVehicle;
 
   Future<void> _upload(PermitBoardItem i) async {
     final saved = await widget.onUpload(context, i);
     ref.invalidate(permitBoardProvider);
     if (saved == true && mounted) {
-      unawaited(_notice('${i.permitName.isEmpty ? 'Permit' : i.permitName} saved. The driver has been told.'));
+      unawaited(_notice(context.t.wPermitBoardViewSaved(i.permitName.isEmpty ? context.t.wPermitBoardViewPermit : i.permitName)));
     }
   }
 
@@ -212,9 +212,11 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
       }
       ref.invalidate(permitBoardProvider);
       if (!mounted) return;
+      final vehicle = i.plate.isEmpty ? _plateOrVehicle : i.plate;
       unawaited(_notice(
-        'Temporary exemption given to ${i.plate.isEmpty ? _plateOrVehicle : i.plate}'
-        '${until == null ? '' : ' until ${formatDateForUser(until.toLocal())}'}. The driver has been told.',
+        until == null
+            ? context.t.wPermitBoardViewExemptGiven(vehicle)
+            : context.t.wPermitBoardViewExemptGivenUntil(vehicle, formatDateForUser(until.toLocal())),
       ));
     } catch (e) {
       ref.invalidate(permitBoardProvider);
@@ -224,15 +226,15 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
 
   Future<void> _end(PermitBoardItem i) async {
     final ok = await _confirm(
-      title: 'End the exemption?',
-      message: '${i.plate.isEmpty ? 'The vehicle' : i.plate} will need its permit to go online again. The driver will be told.',
-      action: 'End exemption',
+      title: context.t.wPermitBoardViewEndQ,
+      message: context.t.wPermitBoardViewEndBody(i.plate.isEmpty ? context.t.wPermitBoardViewTheVehicleCap : i.plate),
+      action: context.t.wPermitBoardViewEndExemption,
     );
     if (!ok || !mounted) return;
     try {
       await ref.read(permitsRepositoryProvider).endExemption(i.vehicleId);
       ref.invalidate(permitBoardProvider);
-      if (mounted) unawaited(_notice('Exemption ended. The driver has been told.'));
+      if (mounted) unawaited(_notice(context.t.wPermitBoardViewEnded));
     } catch (e) {
       ref.invalidate(permitBoardProvider);
       if (mounted) unawaited(_notice(permitBoardError(e), error: true));
@@ -240,7 +242,7 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
   }
 
   Future<void> _revoke(PermitBoardItem i, {required bool exempt}) async {
-    final name = i.permitName.isEmpty ? 'permit' : i.permitName;
+    final name = i.permitName.isEmpty ? context.t.wPermitBoardViewPermitLower : i.permitName;
     int? days;
     if (exempt) {
       final pick = await askExemptionDays(context, id: '${widget.idPrefix}.exempt-days', item: i, revoking: true);
@@ -248,10 +250,9 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
       days = pick.days;
     } else {
       final ok = await _confirm(
-        title: 'Revoke the $name?',
-        message: 'It is removed from ${i.plate.isEmpty ? 'the vehicle' : i.plate}. Where the permit is required, '
-            "the driver can't go online until a new one is uploaded or an exemption is given. The driver will be told.",
-        action: 'Revoke',
+        title: context.t.wPermitBoardViewRevokeQ(name),
+        message: context.t.wPermitBoardViewRevokeBody(i.plate.isEmpty ? context.t.wPermitBoardViewTheVehicle : i.plate),
+        action: context.t.wPermitBoardViewRevoke,
       );
       if (!ok || !mounted) return;
     }
@@ -262,8 +263,8 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
       ref.invalidate(permitBoardProvider);
       if (!mounted) return;
       unawaited(_notice(exempt
-          ? 'Permit revoked. Temporary exemption until ${formatDateForUser(until?.toLocal())}. The driver has been told.'
-          : 'Permit revoked. The driver has been told.'));
+          ? context.t.wPermitBoardViewRevokedExempt(formatDateForUser(until?.toLocal()))
+          : context.t.wPermitBoardViewRevoked));
     } catch (e) {
       ref.invalidate(permitBoardProvider);
       if (mounted) unawaited(_notice(permitBoardError(e), error: true));
@@ -279,7 +280,7 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
           title: Text(title),
           content: Text(message),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.wCommonCancel)),
             FilledButton(
               key: const ValueKey('permit-board-confirm-ok'),
               onPressed: () => Navigator.pop(c, true),
@@ -294,28 +295,36 @@ class _PermitBoardViewState extends ConsumerState<PermitBoardView> {
 /// The error a board action shows.
 String permitBoardError(Object e) {
   final m = e is PostgrestException ? e.message : e.toString();
-  if (m.contains('already_settled')) return 'This request has already been settled.';
-  if (m.contains('not_exempt')) return 'This vehicle is no longer on an exemption.';
-  if (m.contains('permit_not_found')) return 'That permit is no longer on file.';
-  if (m.contains('bad_days')) return 'Choose between 1 and 365 days.';
-  if (m.contains('out_of_scope')) return "This vehicle isn't in your scope.";
-  if (m.contains('not_allowed') || m.contains('not_authorized')) return "You can't do this for this vehicle.";
-  return "Couldn't do that. Try again.";
+  final l = appText;
+  if (m.contains('already_settled')) return l.wPermitBoardViewErrSettled;
+  if (m.contains('not_exempt')) return l.wPermitBoardViewErrNotExempt;
+  if (m.contains('permit_not_found')) return l.wPermitBoardViewErrNotFound;
+  if (m.contains('bad_days')) return l.wPermitBoardViewErrBadDays;
+  if (m.contains('out_of_scope')) return l.wPermitBoardViewErrScope;
+  if (m.contains('not_allowed') || m.contains('not_authorized')) return l.wPermitBoardViewErrNotAllowed;
+  return l.wPermitBoardViewErrOther;
 }
 
 /// The line under a row.
 String permitBoardSubtitle(PermitBoardItem i) {
+  final l = appText;
   String date(DateTime? d) => formatDateForUser(d?.toLocal());
   final who = i.ownerName.isEmpty ? null : i.ownerName;
   final what = switch (i.kind) {
-    'request' => 'asked${who == null ? '' : ' by $who'}${i.createdAt == null ? '' : ' on ${date(i.createdAt)}'}',
-    'ended' => '${who ?? 'Driver'} · exemption ended ${date(i.createdAt)}',
-    'temporary' => '${who ?? 'Driver'} · exempt until ${date(i.bypassUntil)}'
-        '${i.bypassSetByName == null ? '' : ' · by ${i.bypassSetByName}'}',
+    'request' => switch ((who, i.createdAt)) {
+      (null, null) => l.wPermitBoardViewAsked,
+      (final w?, null) => l.wPermitBoardViewAskedBy(w),
+      (null, final at?) => l.wPermitBoardViewAskedOn(date(at)),
+      (final w?, final at?) => l.wPermitBoardViewAskedByOn(w, date(at)),
+    },
+    'ended' => l.wPermitBoardViewExemptionEnded(who ?? l.wPermitBoardViewDriver, date(i.createdAt)),
+    'temporary' => l.wPermitBoardViewExemptUntil(who ?? l.wPermitBoardViewDriver, date(i.bypassUntil)) +
+        (i.bypassSetByName == null ? '' : ' · ${l.wPermitBoardViewBy(i.bypassSetByName!)}'),
     _ => [
       ?who,
-      if (i.documentNumber != null) 'No. ${i.documentNumber}',
-      if (i.validUntil != null) '${i.permitState == 'expired' ? 'expired' : 'valid until'} ${date(i.validUntil)}',
+      if (i.documentNumber != null) l.wPermitBoardViewNo(i.documentNumber!),
+      if (i.validUntil != null)
+        i.permitState == 'expired' ? l.wPermitBoardViewExpired(date(i.validUntil)) : l.wPermitBoardViewValidUntil(date(i.validUntil)),
     ].join(' · '),
   };
   return [if (i.plate.isNotEmpty) i.plate, if (i.vehicleLabel.isNotEmpty) i.vehicleLabel, what].join(' · ');
@@ -337,7 +346,7 @@ class PermitBoardTile extends StatelessWidget {
     };
     final title = item.permitName.isNotEmpty
         ? item.permitName
-        : (item.kind == 'temporary' ? 'Temporary exemption' : 'Permit');
+        : (item.kind == 'temporary' ? context.t.wPermitBoardViewTemporaryExemption : context.t.wPermitBoardViewPermit);
     return ListTile(
       key: ValueKey('permit-board-row-${item.kind}-${item.requestId ?? item.documentId ?? item.vehicleId}'),
       contentPadding: EdgeInsets.zero,
@@ -381,7 +390,7 @@ class PermitBoardActions extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(i.permitName.isEmpty ? 'Vehicle permit' : i.permitName, style: t.textTheme.titleLarge),
+            Text(i.permitName.isEmpty ? context.t.wPermitBoardViewVehiclePermit : i.permitName, style: t.textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(permitBoardSubtitle(i), style: t.textTheme.bodyMedium),
             if (i.note != null) ...[
@@ -390,25 +399,25 @@ class PermitBoardActions extends StatelessWidget {
             ],
             const SizedBox(height: 8),
             if (!approved) ...[
-              button('upload', Icons.upload_file_outlined, 'Upload permit (image or PDF)', primary: true),
+              button('upload', Icons.upload_file_outlined, context.t.wPermitBoardViewUpload, primary: true),
               if (i.kind == 'temporary') ...[
-                button('exempt', Icons.more_time, 'Change exemption days', enabled: i.canExempt),
-                button('end', Icons.timer_off_outlined, 'End exemption', enabled: i.canExempt),
+                button('exempt', Icons.more_time, context.t.wPermitBoardViewChangeDays, enabled: i.canExempt),
+                button('end', Icons.timer_off_outlined, context.t.wPermitBoardViewEndExemption, enabled: i.canExempt),
               ] else
-                button('exempt', Icons.timer_outlined, 'Give temporary exemption', enabled: i.canExempt),
+                button('exempt', Icons.timer_outlined, context.t.wPermitBoardViewGiveTemporary, enabled: i.canExempt),
               if (!i.canExempt)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text("You can't give exemptions for this vehicle.", style: t.textTheme.bodySmall),
+                  child: Text(context.t.wPermitBoardViewCantExempt, style: t.textTheme.bodySmall),
                 ),
             ] else ...[
-              if (i.fileUrl != null) button('view', Icons.visibility_outlined, 'View permit'),
-              button('revoke', Icons.block, 'Revoke', enabled: i.canRevoke),
-              button('revoke-exempt', Icons.swap_horiz, 'Revoke and give exemption', enabled: i.canRevoke && i.canExempt),
+              if (i.fileUrl != null) button('view', Icons.visibility_outlined, context.t.wPermitBoardViewViewPermit),
+              button('revoke', Icons.block, context.t.wPermitBoardViewRevoke, enabled: i.canRevoke),
+              button('revoke-exempt', Icons.swap_horiz, context.t.wPermitBoardViewRevokeAndExempt, enabled: i.canRevoke && i.canExempt),
               if (!i.canRevoke)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text("You can't revoke this vehicle's permits.", style: t.textTheme.bodySmall),
+                  child: Text(context.t.wPermitBoardViewCantRevoke, style: t.textTheme.bodySmall),
                 ),
             ],
           ],
@@ -462,7 +471,7 @@ class _ExemptionDaysDialogState extends State<ExemptionDaysDialog> {
     final ready = !_custom || _typed != null;
     return AlertDialog(
       key: const ValueKey('exempt-days-dialog'),
-      title: Text(widget.revoking ? 'Revoke and give exemption' : 'Temporary exemption'),
+      title: Text(widget.revoking ? context.t.wPermitBoardViewRevokeAndExempt : context.t.wPermitBoardViewTemporaryExemption),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -470,9 +479,11 @@ class _ExemptionDaysDialogState extends State<ExemptionDaysDialog> {
           children: [
             Text(
               widget.revoking
-                  ? 'The ${i.permitName.isEmpty ? 'permit' : i.permitName} is removed and '
-                        '${i.plate.isEmpty ? 'the vehicle' : i.plate} can go online without it for:'
-                  : '${i.plate.isEmpty ? 'The vehicle' : i.plate} can go online without its permit for:',
+                  ? context.t.wPermitBoardViewRevokeDaysBody(
+                      i.permitName.isEmpty ? context.t.wPermitBoardViewPermitLower : i.permitName,
+                      i.plate.isEmpty ? context.t.wPermitBoardViewTheVehicle : i.plate,
+                    )
+                  : context.t.wPermitBoardViewExemptDaysBody(i.plate.isEmpty ? context.t.wPermitBoardViewTheVehicleCap : i.plate),
             ),
             const SizedBox(height: 8),
             RadioGroup<bool>(
@@ -484,13 +495,19 @@ class _ExemptionDaysDialogState extends State<ExemptionDaysDialog> {
                     key: const ValueKey('exempt-days-country'),
                     value: false,
                     contentPadding: EdgeInsets.zero,
-                    title: Text(country == null ? "The country's days" : "The country's $country ${country == 1 ? 'day' : 'days'}"),
+                    title: Text(
+                      country == null
+                          ? context.t.wPermitBoardViewCountryDays
+                          : country == 1
+                          ? context.t.wPermitBoardViewCountryDay('$country')
+                          : context.t.wPermitBoardViewCountryDaysN('$country'),
+                    ),
                   ),
                   RadioListTile<bool>(
                     key: const ValueKey('exempt-days-custom'),
                     value: true,
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Custom'),
+                    title: Text(context.t.wPermitBoardViewCustom),
                   ),
                 ],
               ),
@@ -503,9 +520,9 @@ class _ExemptionDaysDialogState extends State<ExemptionDaysDialog> {
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
                 decoration: InputDecoration(
-                  labelText: 'Days',
-                  helperText: '1 to 365',
-                  errorText: _days.text.isNotEmpty && _typed == null ? 'Between 1 and 365' : null,
+                  labelText: context.t.wPermitBoardViewDays,
+                  helperText: context.t.wPermitBoardViewOneTo365,
+                  errorText: _days.text.isNotEmpty && _typed == null ? context.t.wPermitBoardViewBetween : null,
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -513,11 +530,11 @@ class _ExemptionDaysDialogState extends State<ExemptionDaysDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.wCommonCancel)),
         FilledButton(
           key: const ValueKey('exempt-days-ok'),
           onPressed: ready ? () => Navigator.pop(context, (days: _custom ? _typed : null)) : null,
-          child: Text(widget.revoking ? 'Revoke and exempt' : 'Give exemption'),
+          child: Text(widget.revoking ? context.t.wPermitBoardViewRevokeAndExemptShort : context.t.wPermitBoardViewGiveExemption),
         ),
       ],
     );

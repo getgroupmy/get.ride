@@ -21682,5 +21682,878 @@
   },
   "familyChildPassenger": "Child passenger",
   "familyWrongCodeLockedWait": "Wrong code too many times: the parent gets a call and the ride waits for a new code.",
-  "familyCheckCode": "Check code"
+  "familyCheckCode": "Check code",
+  "wCommonCancel": "Cancel",
+  "wCommonTryAgain": "Try again",
+  "wCommonOk": "OK",
+  "wCommonShowDetails": "Show details",
+  "wCommonHideDetails": "Hide details",
+  "wCommonSend": "Send",
+  "@wCommonSend": {
+    "description": "Button: send the message."
+  },
+  "wCommonCouldNotOpen": "Could not open {url}",
+  "@wCommonCouldNotOpen": {
+    "description": "url: the web address that failed to open.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "wRouteTitleSignIn": "Sign in",
+  "@wRouteTitleSignIn": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleProfilePhoto": "Profile photo",
+  "@wRouteTitleProfilePhoto": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleTrips": "Trips",
+  "@wRouteTitleTrips": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleTrip": "Trip",
+  "@wRouteTitleTrip": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleScheduledRides": "Scheduled rides",
+  "@wRouteTitleScheduledRides": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleYourRide": "Your ride",
+  "@wRouteTitleYourRide": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleWallet": "Wallet",
+  "@wRouteTitleWallet": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleTransactionHistory": "Transaction history",
+  "@wRouteTitleTransactionHistory": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleReceive": "Receive",
+  "@wRouteTitleReceive": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleScanToPay": "Scan to pay",
+  "@wRouteTitleScanToPay": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleAccount": "Account",
+  "@wRouteTitleAccount": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleProfile": "Profile",
+  "@wRouteTitleProfile": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleEditProfile": "Edit profile",
+  "@wRouteTitleEditProfile": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleSettings": "Settings",
+  "@wRouteTitleSettings": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleNotifications": "Notifications",
+  "@wRouteTitleNotifications": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleSafety": "Safety",
+  "@wRouteTitleSafety": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleEmergencyContacts": "Emergency contacts",
+  "@wRouteTitleEmergencyContacts": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleSupport": "Support",
+  "@wRouteTitleSupport": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleHelpAssistant": "Help assistant",
+  "@wRouteTitleHelpAssistant": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleUserGuide": "User guide",
+  "@wRouteTitleUserGuide": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleInviteFriends": "Invite friends",
+  "@wRouteTitleInviteFriends": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyQR": "My QR",
+  "@wRouteTitleMyQR": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleDrive": "Drive",
+  "@wRouteTitleDrive": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleEarnings": "Earnings",
+  "@wRouteTitleEarnings": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleTripHistory": "Trip history",
+  "@wRouteTitleTripHistory": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyPermit": "My permit",
+  "@wRouteTitleMyPermit": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleServices": "Services",
+  "@wRouteTitleServices": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyRideCode": "My Ride code",
+  "@wRouteTitleMyRideCode": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyGiGSettings": "myGiG settings",
+  "@wRouteTitleMyGiGSettings": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyGiGPass": "myGiG pass",
+  "@wRouteTitleMyGiGPass": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleScheduledMyGiG": "Scheduled myGiG",
+  "@wRouteTitleScheduledMyGiG": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleReassignTheRide": "Reassign the ride",
+  "@wRouteTitleReassignTheRide": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleTakeOverThisRide": "Take over this ride?",
+  "@wRouteTitleTakeOverThisRide": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyGiGHotspots": "myGiG hotspots",
+  "@wRouteTitleMyGiGHotspots": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyGiGDelivery": "myGiG delivery",
+  "@wRouteTitleMyGiGDelivery": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleDeliverySettings": "Delivery settings",
+  "@wRouteTitleDeliverySettings": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleYourDelivery": "Your delivery",
+  "@wRouteTitleYourDelivery": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleYourDriverIsChanging": "Your driver is changing",
+  "@wRouteTitleYourDriverIsChanging": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleAcceptYourRide": "Accept your ride",
+  "@wRouteTitleAcceptYourRide": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleBecomeAPartner": "Become a partner",
+  "@wRouteTitleBecomeAPartner": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleTaxiPermit": "Taxi permit",
+  "@wRouteTitleTaxiPermit": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleStatements": "Statements",
+  "@wRouteTitleStatements": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyRatings": "My ratings",
+  "@wRouteTitleMyRatings": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleCurrentTrip": "Current trip",
+  "@wRouteTitleCurrentTrip": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMyVehicles": "My vehicles",
+  "@wRouteTitleMyVehicles": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleAddVehicle": "Add vehicle",
+  "@wRouteTitleAddVehicle": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleMeter": "Meter",
+  "@wRouteTitleMeter": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitlePrinter": "Printer",
+  "@wRouteTitlePrinter": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleOBDReader": "OBD reader",
+  "@wRouteTitleOBDReader": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleVehicleInfo": "Vehicle info",
+  "@wRouteTitleVehicleInfo": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleDestination": "Destination",
+  "@wRouteTitleDestination": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleSharedRide": "Shared ride",
+  "@wRouteTitleSharedRide": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleYourTrip": "Your trip",
+  "@wRouteTitleYourTrip": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleVerifyStatement": "Verify statement",
+  "@wRouteTitleVerifyStatement": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleDiagnostics": "Diagnostics",
+  "@wRouteTitleDiagnostics": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wRouteTitleDeleteYourAccount": "Delete your account",
+  "@wRouteTitleDeleteYourAccount": {
+    "description": "Browser tab title of a page (shown as \"<this> · GET.ride\")."
+  },
+  "wCommonDigitCode": "{count}-digit code",
+  "@wCommonDigitCode": {
+    "description": "Hint in a code box; count: how many digits (e.g. 6).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "wCommonNoConnection": "Couldn't reach GET.ride. Check your connection and try again.",
+  "wCommonTimedOut": "GET.ride took too long to answer. Try again in a moment.",
+  "wCommonGenericError": "Something went wrong. Try again.",
+  "wCommonServerError": "GET.ride answered with an error. Try again in a moment.",
+  "wCommonIdNumberTakenTitle": "This ID number is already registered",
+  "wCommonIdNumberTakenMessage": "Another GET.ride account uses this ID number. Sign in to that account, or contact support if it isn't yours.\n\nID numbers are compared on letters and digits only: 900101-14-5678 and 900101145678 are the same.",
+  "@wCommonIdNumberTakenMessage": {
+    "description": "Keep the two example numbers as they are."
+  },
+  "wCommonContactSupport": "Contact support",
+  "wCommonYoureOnline": "You're online",
+  "@wCommonYoureOnline": {
+    "description": "Title: the driver is online (taking trips)."
+  },
+  "wCommonGoOfflineToBook": "Go offline to book a ride.",
+  "wCommonSomethingWentWrong": "Something went wrong",
+  "wCommonRetry": "Retry",
+  "wSideMenuStyleNew": "New",
+  "@wSideMenuStyleNew": {
+    "description": "Under the name in the side menu: no rating yet (a new user)."
+  },
+  "wSideMenuStyleOn": "GET.ride on {name}",
+  "@wSideMenuStyleOn": {
+    "description": "Tooltip of a social link; name: TikTok, Facebook or Instagram.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wSearchSelectSearchIn": "Search {title}",
+  "@wSearchSelectSearchIn": {
+    "description": "Search box hint; title: what the list is (e.g. State).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wSearchSelectSearch": "Search",
+  "@wSearchSelectSearch": {
+    "description": "Search box hint."
+  },
+  "wSearchSelectClear": "Clear",
+  "@wSearchSelectClear": {
+    "description": "Tooltip: clear what was typed in the search box."
+  },
+  "wSearchSelectChoices": "{count} choices",
+  "@wSearchSelectChoices": {
+    "description": "count: number of choices in the list.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "wSearchSelectOf": "{shown} of {total}",
+  "@wSearchSelectOf": {
+    "description": "shown: choices matching the search; total: all choices.",
+    "placeholders": {
+      "shown": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "wSearchSelectNothingMatches": "Nothing matches \"{query}\".",
+  "@wSearchSelectNothingMatches": {
+    "description": "query: what was typed in the search box.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "wImageShareCopiedForSharing": "Copied — paste it anywhere",
+  "wImageShareNotReady": "Couldn't make the image. Please try again.",
+  "wImageShareCopiedForPasting": "Copied. Paste it in WhatsApp or any app.",
+  "wImageShareCouldNotCopy": "Couldn't copy it. Please try again.",
+  "wImageShareSaved": "Saved the image",
+  "wImageShareSavedAnd": "Saved the image. {copied}",
+  "@wImageShareSavedAnd": {
+    "description": "copied: the line \"Copied — paste it anywhere\" in this language.",
+    "placeholders": {
+      "copied": {
+        "type": "String"
+      }
+    }
+  },
+  "wImageShareCouldNotShare": "Couldn't share the image. Please try again.",
+  "wImageShareShare": "Share",
+  "@wImageShareShare": {
+    "description": "Button: share an image."
+  },
+  "wImageShareDownload": "Download",
+  "@wImageShareDownload": {
+    "description": "Button: download the image (in a browser)."
+  },
+  "wImageShareSaveImage": "Save image",
+  "wInAppPageNotStored": "This file is not stored by GET.ride, so it was not opened.",
+  "wInAppPagePayment": "Payment",
+  "@wInAppPagePayment": {
+    "description": "Title of the payment provider's page."
+  },
+  "wInAppPagePhoneApp": "This payment method opens in the GET.ride phone app.",
+  "wInAppPageOpeningPayment": "Opening the payment page…",
+  "wInAppPagePictureFailed": "This picture could not be loaded.",
+  "wInAppPageDocumentFailed": "This document could not be loaded.",
+  "wVoiceNoteCouldNotPlay": "Couldn't play that voice note.",
+  "wVoiceNotePause": "Pause",
+  "@wVoiceNotePause": {
+    "description": "Tooltip: pause the voice note."
+  },
+  "wVoiceNotePlay": "Play voice note",
+  "wVoiceNoteVoiceNote": "Voice note",
+  "wVoiceNoteDelete": "Delete recording",
+  "wVoiceNoteRecordingUpTo": "Recording… up to {duration}",
+  "@wVoiceNoteRecordingUpTo": {
+    "description": "duration: the longest a voice note can be, e.g. 1:00.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "wVoiceNoteSend": "Send voice note",
+  "wDocCameraOpening": "Opening the camera",
+  "wDocCameraHoldStill": "Hold still",
+  "wDocCameraFitPage": "Fit the whole page in the frame, then take the photo",
+  "wDocCameraNoCamera": "This device has no camera we can use. Choose a photo from the gallery instead.",
+  "wDocCameraTakeFailed": "Couldn't take the photo. Try again.",
+  "wDocCameraTip": "Lay the page flat in good light, with no glare, and hold the phone straight above it.",
+  "wDocCameraTakePhoto": "Take the photo",
+  "wDocCameraNoBrowserCheck": "The page check isn't available in a browser.",
+  "wConnectionStatusDialogConnected": "Connected",
+  "wConnectionStatusDialogNotConnected": "Not connected to server",
+  "wConnectionStatusDialogConnectedBody": "Successfully connected to the server.",
+  "wConnectionStatusDialogNotConnectedBody": "Some features may not work until it is back.",
+  "wConnectionStatusDialogRebuild": "Rebuild required: the server address or key is missing from this build.",
+  "wConnectionStatusDialogWhatHappened": "What happened",
+  "wConnectionStatusDialogDiagnose": "Diagnose",
+  "@wConnectionStatusDialogDiagnose": {
+    "description": "Button: open the connection diagnostics page."
+  },
+  "wConnectionStatusDialogContinue": "Continue",
+  "wVehicleColourFieldBodyColour": "Vehicle body colour",
+  "wVehicleColourFieldMoreThanOne": "Is the body of the vehicle more than one colour?",
+  "wVehicleColourFieldTwo": "Yes, two colours",
+  "wVehicleColourFieldOne": "No, one colour",
+  "wVehicleColourFieldPickMain": "Pick the main colour",
+  "wVehicleColourFieldPickColour": "Pick the colour",
+  "wVehicleColourFieldPickSecond": "Pick the second colour",
+  "wVehicleColourFieldColour": "Colour",
+  "@wVehicleColourFieldColour": {
+    "description": "Label: a vehicle's colour."
+  },
+  "wVehicleColourFieldWas": "Was: {colour}. Pick it from the list.",
+  "@wVehicleColourFieldWas": {
+    "description": "colour: the colour the vehicle had before, as typed.",
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "wVehicleColourFieldNotOnList": "\"{colour}\" is not on the list. Pick it again.",
+  "@wVehicleColourFieldNotOnList": {
+    "description": "colour: the colour as stored, not on the list.",
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "wVehicleColourFieldPickA": "Pick a colour",
+  "wDropChangePromptChangeQ": "Change drop-off?",
+  "wDropChangePromptWantsTo": "The passenger wants to change the drop-off to:",
+  "wDropChangePromptReject": "Reject",
+  "@wDropChangePromptReject": {
+    "description": "Button: the driver says no to the change."
+  },
+  "wDropChangePromptAccept": "Accept",
+  "@wDropChangePromptAccept": {
+    "description": "Button: the driver says yes to the change."
+  },
+  "wDropChangePromptChange": "Change drop-off",
+  "wDropChangePromptWas": "was {place}",
+  "@wDropChangePromptWas": {
+    "description": "Under the new drop-off; place: the old drop-off.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "wDropChangePromptSameFareNow": "The fare stays the same. This applies straight away.",
+  "wDropChangePromptSameFareWait": "The fare stays the same. Your driver needs to accept the new drop-off first.",
+  "wDropChangePromptNow": "This applies straight away.",
+  "wDropChangePromptWait": "Your driver needs to accept the new drop-off and fare first.",
+  "wDropChangePromptKeep": "Keep original",
+  "@wDropChangePromptKeep": {
+    "description": "Button: keep the drop-off as it was."
+  },
+  "wDropChangePromptRequest": "Request change",
+  "wLiveSelfieCheckFailedTitle": "The face check couldn't start",
+  "wLiveSelfieCheckFailedBody": "The selfie is taken once you follow the moves on the screen, checked on this phone. Close other apps using the camera, allow camera access for GET.ride, then try again.",
+  "wLiveSelfieLookAtCamera": "Look at the camera, then take the photo",
+  "wLiveSelfieNoCamera": "This device has no camera we can use. Choose a clear photo of your face.",
+  "wLiveSelfieCheckFailedHint": "The face check couldn't start.",
+  "wLiveSelfieTitle": "Take a selfie",
+  "wLiveSelfieStepLine": "{step} · Checked on this phone, to show it is really you.",
+  "@wLiveSelfieStepLine": {
+    "description": "step: \"Move 1 of 2\" or \"Photo\".",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "wLiveSelfieTakePhoto": "Take photo",
+  "wLiveSelfieTip": "Face the light, hold the phone at eye level and keep your whole face in the frame.",
+  "wLiveSelfieChoosePhoto": "Choose a photo",
+  "wLiveSelfieNoBrowserCheck": "The live check isn't available in a browser. The photo is marked as not checked.",
+  "wLiveSelfiePhoto": "Photo",
+  "@wLiveSelfiePhoto": {
+    "description": "Step of the selfie check: the photo is taken now."
+  },
+  "wLiveSelfieMoveOf": "Move {n} of {total}",
+  "@wLiveSelfieMoveOf": {
+    "description": "Step of the selfie check; n: this move, total: how many moves.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "wRideRatingCardUnavailable": "Ratings aren't available yet.",
+  "wRideRatingCardRateDriver": "Rate your driver",
+  "wRideRatingCardRateName": "Rate {name}",
+  "@wRideRatingCardRateName": {
+    "description": "name: the driver's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wRideRatingCardYourRating": "Your rating ",
+  "@wRideRatingCardYourRating": {
+    "description": "Followed by the stars; keep the space at the end."
+  },
+  "wRideRatingCardEdit": "Edit",
+  "@wRideRatingCardEdit": {
+    "description": "Button: change the rating."
+  },
+  "wRideRatingCardHowWas": "How was your trip?",
+  "wRideRatingCardOneStar": "1 star",
+  "wRideRatingCardStars": "{count} stars",
+  "@wRideRatingCardStars": {
+    "description": "count: 2 to 5.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "wRideRatingCardTapStar": "Tap a star. It saves straight away.",
+  "wRideRatingCardSkip": "Skip",
+  "wRideRatingCardTagsNote": "Tags save a moment after you tap them. Your driver sees totals only, never who.",
+  "wRideRatingCardComment": "Comment (optional)",
+  "wRideRatingCardCommentHint": "Anything your driver should know?",
+  "wRideRatingCardSavedAsYouWrite": "Saved as you write.",
+  "wRideRatingCardSaving": "Saving…",
+  "wRideRatingCardSaved": "Rating saved",
+  "wTripSafetyGetHelp": "Get help",
+  "wTripSafetyDriverTold": "Your driver has been told. You'll hear back here.",
+  "wTripSafetyLeftSomething": "Left something behind?",
+  "wTripSafetyTellDriver": "Tell your driver what you left in the car.",
+  "wTripSafetyReport": "Report",
+  "@wTripSafetyReport": {
+    "description": "Button: report a lost item."
+  },
+  "wTripSafetyDriverNote": "Driver: {note}",
+  "@wTripSafetyDriverNote": {
+    "description": "note: what the driver wrote back.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "wTripSafetyWhatLeft": "What did you leave behind?",
+  "wTripSafetyLostHint": "e.g. black umbrella, back seat",
+  "wTripSafetyOnePassengerLeft": "A passenger left something behind",
+  "wTripSafetyPassengersLeft": "{count} passengers left something behind",
+  "@wTripSafetyPassengersLeft": {
+    "description": "count: 2 or more.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "wTripSafetyCheckCar": "Check your car and answer.",
+  "wTripSafetyNotFound": "Not found",
+  "@wTripSafetyNotFound": {
+    "description": "Button: the driver did not find the lost item."
+  },
+  "wTripSafetyFoundIt": "Found it",
+  "@wTripSafetyFoundIt": {
+    "description": "The driver found the lost item."
+  },
+  "wTripSafetyReturned": "Returned",
+  "@wTripSafetyReturned": {
+    "description": "The lost item was given back."
+  },
+  "wTripSafetyHowGetBack": "How can the passenger get it back? (optional)",
+  "wTripSafetyHowReturned": "How was it returned? (optional)",
+  "wAppBuildWidgetsTagline": "Your ride, your way.",
+  "@wAppBuildWidgetsTagline": {
+    "description": "The app's tagline on the install page."
+  },
+  "wAppBuildWidgetsForIphone": "For iPhone",
+  "wAppBuildWidgetsForAndroid": "For Android",
+  "wAppBuildWidgetsInstall": "Install {version}",
+  "@wAppBuildWidgetsInstall": {
+    "description": "version: the build, e.g. 1.4.3 (107).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "wAppBuildWidgetsOlderPhone": "Older phone, or it won't install? Download the 32-bit version",
+  "wAppBuildWidgetsNewerPhone": "Newer phone? Download the 64-bit version",
+  "wAppBuildWidgetsDownload": "Download {file}",
+  "@wAppBuildWidgetsDownload": {
+    "description": "file: the file name, e.g. get-ride.apk.",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewCouldNotLoad": "Could not load permits",
+  "wPermitBoardViewPending": "Pending",
+  "@wPermitBoardViewPending": {
+    "description": "Tab: permit requests waiting."
+  },
+  "wPermitBoardViewTemporary": "Temporary",
+  "@wPermitBoardViewTemporary": {
+    "description": "Tab: vehicles on a temporary exemption."
+  },
+  "wPermitBoardViewApproved": "Approved",
+  "@wPermitBoardViewApproved": {
+    "description": "Tab: permits on file."
+  },
+  "wPermitBoardViewSearchHint": "Search plate, driver or permit",
+  "wPermitBoardViewNothingMatches": "Nothing matches.",
+  "wPermitBoardViewNoRequests": "No permit requests",
+  "wPermitBoardViewNoRequestsBody": "Drivers ask for a missing vehicle permit from My permit. Vehicles whose temporary exemption ended without a permit appear here too.",
+  "@wPermitBoardViewNoRequestsBody": {
+    "description": "\"My permit\" is the name of the driver's page."
+  },
+  "wPermitBoardViewNoTemporary": "No temporary exemptions",
+  "wPermitBoardViewNoTemporaryBody": "Vehicles allowed online without their permit for a while appear here.",
+  "wPermitBoardViewNoApproved": "No approved permits",
+  "wPermitBoardViewNoApprovedBody": "Vehicle permits on file appear here.",
+  "wPermitBoardViewTheVehicle": "the vehicle",
+  "@wPermitBoardViewTheVehicle": {
+    "description": "In the middle of a sentence, where there is no plate number."
+  },
+  "wPermitBoardViewSaved": "{permit} saved. The driver has been told.",
+  "@wPermitBoardViewSaved": {
+    "description": "permit: the permit's name, or \"Permit\".",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewPermit": "Permit",
+  "wPermitBoardViewExemptGiven": "Temporary exemption given to {vehicle}. The driver has been told.",
+  "@wPermitBoardViewExemptGiven": {
+    "description": "vehicle: the plate number, or \"the vehicle\".",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewExemptGivenUntil": "Temporary exemption given to {vehicle} until {date}. The driver has been told.",
+  "@wPermitBoardViewExemptGivenUntil": {
+    "description": "vehicle: the plate number, or \"the vehicle\". date: the last day.",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewEndQ": "End the exemption?",
+  "wPermitBoardViewEndBody": "{vehicle} will need its permit to go online again. The driver will be told.",
+  "@wPermitBoardViewEndBody": {
+    "description": "vehicle: the plate number, or \"The vehicle\".",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewTheVehicleCap": "The vehicle",
+  "@wPermitBoardViewTheVehicleCap": {
+    "description": "At the start of a sentence, where there is no plate number."
+  },
+  "wPermitBoardViewEndExemption": "End exemption",
+  "wPermitBoardViewEnded": "Exemption ended. The driver has been told.",
+  "wPermitBoardViewPermitLower": "permit",
+  "@wPermitBoardViewPermitLower": {
+    "description": "In the middle of a sentence: \"Revoke the permit?\"."
+  },
+  "wPermitBoardViewRevokeQ": "Revoke the {permit}?",
+  "@wPermitBoardViewRevokeQ": {
+    "description": "permit: the permit's name, or \"permit\".",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewRevokeBody": "It is removed from {vehicle}. Where the permit is required, the driver can't go online until a new one is uploaded or an exemption is given. The driver will be told.",
+  "@wPermitBoardViewRevokeBody": {
+    "description": "vehicle: the plate number, or \"the vehicle\".",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewRevoke": "Revoke",
+  "@wPermitBoardViewRevoke": {
+    "description": "Button: take the permit off the vehicle."
+  },
+  "wPermitBoardViewRevokedExempt": "Permit revoked. Temporary exemption until {date}. The driver has been told.",
+  "@wPermitBoardViewRevokedExempt": {
+    "description": "date: the exemption's last day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewRevoked": "Permit revoked. The driver has been told.",
+  "wPermitBoardViewErrSettled": "This request has already been settled.",
+  "wPermitBoardViewErrNotExempt": "This vehicle is no longer on an exemption.",
+  "wPermitBoardViewErrNotFound": "That permit is no longer on file.",
+  "wPermitBoardViewErrBadDays": "Choose between 1 and 365 days.",
+  "wPermitBoardViewErrScope": "This vehicle isn't in your scope.",
+  "wPermitBoardViewErrNotAllowed": "You can't do this for this vehicle.",
+  "wPermitBoardViewErrOther": "Couldn't do that. Try again.",
+  "wPermitBoardViewAsked": "asked",
+  "@wPermitBoardViewAsked": {
+    "description": "A driver asked for a permit (lower case, after the plate)."
+  },
+  "wPermitBoardViewAskedBy": "asked by {name}",
+  "@wPermitBoardViewAskedBy": {
+    "description": "name: the driver.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewAskedOn": "asked on {date}",
+  "@wPermitBoardViewAskedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewAskedByOn": "asked by {name} on {date}",
+  "@wPermitBoardViewAskedByOn": {
+    "description": "name: the driver.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewExemptionEnded": "{name} · exemption ended {date}",
+  "@wPermitBoardViewExemptionEnded": {
+    "description": "name: the driver, or \"Driver\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewDriver": "Driver",
+  "wPermitBoardViewExemptUntil": "{name} · exempt until {date}",
+  "@wPermitBoardViewExemptUntil": {
+    "description": "name: the driver, or \"Driver\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewBy": "by {name}",
+  "@wPermitBoardViewBy": {
+    "description": "Who gave the exemption.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewNo": "No. {number}",
+  "@wPermitBoardViewNo": {
+    "description": "Before the permit's number (short for \"number\").",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewExpired": "expired {date}",
+  "@wPermitBoardViewExpired": {
+    "description": "The permit expired on that date (lower case).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewValidUntil": "valid until {date}",
+  "@wPermitBoardViewValidUntil": {
+    "description": "Lower case.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewTemporaryExemption": "Temporary exemption",
+  "wPermitBoardViewVehiclePermit": "Vehicle permit",
+  "wPermitBoardViewUpload": "Upload permit (image or PDF)",
+  "wPermitBoardViewChangeDays": "Change exemption days",
+  "wPermitBoardViewGiveTemporary": "Give temporary exemption",
+  "wPermitBoardViewCantExempt": "You can't give exemptions for this vehicle.",
+  "wPermitBoardViewViewPermit": "View permit",
+  "wPermitBoardViewRevokeAndExempt": "Revoke and give exemption",
+  "wPermitBoardViewCantRevoke": "You can't revoke this vehicle's permits.",
+  "wPermitBoardViewRevokeDaysBody": "The {permit} is removed and {vehicle} can go online without it for:",
+  "@wPermitBoardViewRevokeDaysBody": {
+    "description": "permit: the permit's name, or \"permit\"; vehicle: the plate number, or \"the vehicle\". A number of days follows.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      },
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewExemptDaysBody": "{vehicle} can go online without its permit for:",
+  "@wPermitBoardViewExemptDaysBody": {
+    "description": "vehicle: the plate number, or \"The vehicle\". A number of days follows.",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewCountryDays": "The country's days",
+  "@wPermitBoardViewCountryDays": {
+    "description": "The number of days the country's rules give."
+  },
+  "wPermitBoardViewCountryDay": "The country's {count} day",
+  "@wPermitBoardViewCountryDay": {
+    "description": "count: 1.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewCountryDaysN": "The country's {count} days",
+  "@wPermitBoardViewCountryDaysN": {
+    "description": "count: number of days (not 1).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "wPermitBoardViewCustom": "Custom",
+  "@wPermitBoardViewCustom": {
+    "description": "A number of days typed in."
+  },
+  "wPermitBoardViewDays": "Days",
+  "wPermitBoardViewOneTo365": "1 to 365",
+  "wPermitBoardViewBetween": "Between 1 and 365",
+  "wPermitBoardViewRevokeAndExemptShort": "Revoke and exempt",
+  "wPermitBoardViewGiveExemption": "Give exemption"
 }

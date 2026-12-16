@@ -13,6 +13,7 @@ import '../core/ride_rating.dart';
 import '../data/models.dart';
 import '../data/ride_rating_repository.dart';
 import 'app_notice.dart';
+import '../l10n/l10n.dart';
 
 class RideRatingCard extends ConsumerStatefulWidget {
   const RideRatingCard({super.key, required this.ride, this.now, this.onSkip});
@@ -131,7 +132,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
           });
           ref.invalidate(myRideRatingProvider((requestId: widget.ride.id, riderId: widget.ride.riderId ?? '')));
         case RatingUnavailable():
-          unawaited(showAppNotice(id: 'notice.ride-rating', context: context, message: 'Ratings aren\'t available yet.'));
+          unawaited(showAppNotice(id: 'notice.ride-rating', context: context, message: context.t.wRideRatingCardUnavailable));
       }
     } catch (e) {
       if (!quiet && mounted) {
@@ -154,7 +155,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
     if (saved == null && !open) return const SizedBox.shrink();
     final t = Theme.of(context);
     final name = (r.partnerName ?? '').trim();
-    final title = name.isEmpty ? 'Rate your driver' : 'Rate $name';
+    final title = name.isEmpty ? context.t.wRideRatingCardRateDriver : context.t.wRideRatingCardRateName(name);
 
     if (saved != null && !_editing && !_savedHere) {
       return Card(
@@ -164,7 +165,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
           title: Wrap(
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              const Text('Your rating '),
+              Text(context.t.wRideRatingCardYourRating),
               _Stars(value: saved.stars, size: 18, color: _starColor(t)),
             ],
           ),
@@ -179,7 +180,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
               ? TextButton(
                   key: const ValueKey('ride-rating-edit'),
                   onPressed: () => _edit(saved),
-                  child: const Text('Edit'),
+                  child: Text(context.t.wRideRatingCardEdit),
                 )
               : null,
         ),
@@ -198,7 +199,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
           children: [
             Text(title, style: t.textTheme.titleMedium),
             const SizedBox(height: 4),
-            Text('How was your trip?', style: t.textTheme.bodySmall),
+            Text(context.t.wRideRatingCardHowWas, style: t.textTheme.bodySmall),
             const SizedBox(height: 8),
             // All five stars always fit: on a narrow card (320 wide) the row
             // scales down instead of cutting off the fifth.
@@ -210,7 +211,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
                   for (var i = 1; i <= 5; i++)
                     IconButton(
                       key: ValueKey('rate-star-$i'),
-                      tooltip: '$i star${i == 1 ? '' : 's'}',
+                      tooltip: i == 1 ? context.t.wRideRatingCardOneStar : context.t.wRideRatingCardStars('$i'),
                       iconSize: 36,
                       // Saved as it is tapped: leaving the screen keeps it.
                       onPressed: () => _pick(i),
@@ -227,7 +228,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
             Center(
               child: _savedHere
                   ? RatingSavedChip(key: const ValueKey('ride-rating-saved-chip'), busy: _busy)
-                  : Text('Tap a star. It saves straight away.', style: t.textTheme.bodySmall),
+                  : Text(context.t.wRideRatingCardTapStar, style: t.textTheme.bodySmall),
             ),
             if (stars == null && saved == null && widget.onSkip != null)
               Center(
@@ -235,7 +236,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
                   key: const ValueKey('ride-rating-skip'),
                   style: TextButton.styleFrom(minimumSize: const Size(120, 48)),
                   onPressed: widget.onSkip,
-                  child: const Text('Skip'),
+                  child: Text(context.t.wRideRatingCardSkip),
                 ),
               ),
             if (stars != null && shown.isNotEmpty) ...[
@@ -258,7 +259,7 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Tags save a moment after you tap them. Your driver sees totals only, never who.',
+                context.t.wRideRatingCardTagsNote,
                 style: t.textTheme.bodySmall,
               ),
             ],
@@ -275,18 +276,18 @@ class _RideRatingCardState extends ConsumerState<RideRatingCard> {
                 _commentSave?.cancel();
                 unawaited(_send());
               },
-              decoration: const InputDecoration(
-                labelText: 'Comment (optional)',
-                hintText: 'Anything your driver should know?',
-                helperText: 'Saved as you write.',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: context.t.wRideRatingCardComment,
+                hintText: context.t.wRideRatingCardCommentHint,
+                helperText: context.t.wRideRatingCardSavedAsYouWrite,
+                border: const OutlineInputBorder(),
               ),
             ),
             if (_editing && saved != null && !_savedHere)
               TextButton(
                 key: const ValueKey('ride-rating-cancel'),
                 onPressed: _busy ? null : () => setState(() => _editing = false),
-                child: const Text('Cancel'),
+                child: Text(context.t.wCommonCancel),
               ),
           ],
         ),
@@ -314,7 +315,7 @@ class RatingSavedChip extends StatelessWidget {
       avatar: busy
           ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
           : Icon(Icons.check, size: 18, color: t.colorScheme.onSecondaryContainer),
-      label: Text(busy ? 'Saving…' : 'Rating saved'),
+      label: Text(busy ? context.t.wRideRatingCardSaving : context.t.wRideRatingCardSaved),
       labelStyle: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.onSecondaryContainer),
       backgroundColor: t.colorScheme.secondaryContainer,
       side: BorderSide.none,

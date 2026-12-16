@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 
 import '../core/connection_check.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// Pings `/auth/v1/health` once, with a 5 s limit, as Expo does at launch.
 Future<ConnectionCheck> checkBackend(String url, String anonKey, {http.Client? client}) async {
@@ -107,13 +108,13 @@ class _ConnectionStatusDialogState extends State<ConnectionStatusDialog> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  ok ? 'Connected' : 'Not connected to server',
+                  ok ? context.t.wConnectionStatusDialogConnected : context.t.wConnectionStatusDialogNotConnected,
                   textAlign: TextAlign.center,
                   style: t.textTheme.titleLarge,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  ok ? 'Successfully connected to the server.' : 'Some features may not work until it is back.',
+                  ok ? context.t.wConnectionStatusDialogConnectedBody : context.t.wConnectionStatusDialogNotConnectedBody,
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodyMedium,
                 ),
@@ -121,7 +122,7 @@ class _ConnectionStatusDialogState extends State<ConnectionStatusDialog> {
                   if (!c.hasUrl || !c.hasKey) ...[
                     const SizedBox(height: 12),
                     Text(
-                      'Rebuild required: the server address or key is missing from this build.',
+                      context.t.wConnectionStatusDialogRebuild,
                       style: t.textTheme.bodySmall?.copyWith(color: const Color(0xFFB45309)),
                     ),
                   ],
@@ -135,7 +136,7 @@ class _ConnectionStatusDialogState extends State<ConnectionStatusDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('What happened', style: t.textTheme.labelMedium?.copyWith(color: color)),
+                        Text(context.t.wConnectionStatusDialogWhatHappened, style: t.textTheme.labelMedium?.copyWith(color: color)),
                         const SizedBox(height: 2),
                         Text(c.summary, key: const ValueKey('connection-summary'), style: t.textTheme.bodySmall),
                       ],
@@ -143,7 +144,7 @@ class _ConnectionStatusDialogState extends State<ConnectionStatusDialog> {
                   ),
                   TextButton(
                     onPressed: () => setState(() => _details = !_details),
-                    child: Text(_details ? 'Hide details' : 'Show details'),
+                    child: Text(_details ? context.t.wCommonHideDetails : context.t.wCommonShowDetails),
                   ),
                   if (_details)
                     for (final (k, v) in c.details)
@@ -179,7 +180,7 @@ class _ConnectionStatusDialogState extends State<ConnectionStatusDialog> {
                             if (router == null || onDiagnostics(router)) return;
                             router.push('/diagnostics');
                           },
-                          child: const Text('Diagnose'),
+                          child: Text(context.t.wConnectionStatusDialogDiagnose),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -187,7 +188,7 @@ class _ConnectionStatusDialogState extends State<ConnectionStatusDialog> {
                     Expanded(
                       child: FilledButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        child: Text(ok ? 'OK' : 'Continue'),
+                        child: Text(ok ? context.t.wCommonOk : context.t.wConnectionStatusDialogContinue),
                       ),
                     ),
                   ],

@@ -13,6 +13,7 @@ import '../core/link_view.dart';
 import '../data/storage_links.dart';
 import 'app_notice.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// Opens [url] inside the app on a screen with a back button: a web page in a
 /// web view, a picture full screen with pinch-zoom, a PDF page by page. A
@@ -42,7 +43,7 @@ Future<void> _open(BuildContext context, String link, {String? title, required b
     unawaited(showAppNotice(
       id: 'notice.in-app-link',
       context: context,
-      message: 'This file is not stored by GET.ride, so it was not opened.',
+      message: context.t.wInAppPageNotStored,
       kind: NoticeKind.error,
     ));
     return;
@@ -78,14 +79,14 @@ Future<void> openPaymentPage(
   String? url,
   ({String action, Map<String, String> fields})? form,
   List<String> closeOn = const [],
-  String title = 'Payment',
+  String? title,
 }) async {
   if (webViewSupported) {
     await Navigator.of(context, rootNavigator: true).push(AppPageRoute<void>(
       id: 'in-app.payment-page',
       builder: (_) => WebPageScreen(
         url: url ?? form!.action,
-        title: title,
+        title: title ?? context.t.wInAppPagePayment,
         html: form == null ? null : paymentFormHtml(form.action, form.fields),
         closeOn: closeOn,
       ),
@@ -96,7 +97,7 @@ Future<void> openPaymentPage(
     unawaited(showAppNotice(
       id: 'notice.in-app-link',
       context: context,
-      message: 'This payment method opens in the GET.ride phone app.',
+      message: context.t.wInAppPagePhoneApp,
     ));
     return;
   }
@@ -114,12 +115,12 @@ String paymentFormHtml(String action, Map<String, String> fields) {
   final inputs = fields.entries.map((e) => '<input type="hidden" name="${esc(e.key)}" value="${esc(e.value)}">').join();
   return '<!doctype html><html><head><meta charset="utf-8">'
       '<meta name="viewport" content="width=device-width, initial-scale=1"></head>'
-      '<body onload="document.forms[0].submit()"><p style="font-family:sans-serif">Opening the payment page…</p>'
+      '<body onload="document.forms[0].submit()"><p style="font-family:sans-serif">${esc(appText.wInAppPageOpeningPayment)}</p>'
       '<form method="post" action="${esc(action)}">$inputs</form></body></html>';
 }
 
 void _couldNotOpen(BuildContext context, String url) => unawaited(
-  showAppNotice(id: 'notice.in-app-link', context: context, message: 'Could not open $url', kind: NoticeKind.error),
+  showAppNotice(id: 'notice.in-app-link', context: context, message: context.t.wCommonCouldNotOpen(url), kind: NoticeKind.error),
 );
 
 /// Whether this build can show a web page inside the app.
@@ -256,8 +257,8 @@ class ImageViewerScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final uri = Uri.tryParse(url);
     final data = uri?.scheme == 'data' ? uri!.data?.contentAsBytes() : null;
-    Widget failed(BuildContext _, Object _, StackTrace? _) => const Center(
-      child: Text('This picture could not be loaded.', style: TextStyle(color: Colors.white70)),
+    Widget failed(BuildContext _, Object _, StackTrace? _) => Center(
+      child: Text(context.t.wInAppPagePictureFailed, style: const TextStyle(color: Colors.white70)),
     );
     return Scaffold(
       backgroundColor: Colors.black,
@@ -340,7 +341,7 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
       body = Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text('This document could not be loaded.', textAlign: TextAlign.center, style: t.textTheme.bodyLarge),
+          child: Text(context.t.wInAppPageDocumentFailed, textAlign: TextAlign.center, style: t.textTheme.bodyLarge),
         ),
       );
     } else if (_pages.isEmpty) {

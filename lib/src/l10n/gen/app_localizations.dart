@@ -35805,6 +35805,1584 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check code'**
   String get familyCheckCode;
+
+  /// No description provided for @wCommonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get wCommonCancel;
+
+  /// No description provided for @wCommonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get wCommonTryAgain;
+
+  /// No description provided for @wCommonOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get wCommonOk;
+
+  /// No description provided for @wCommonShowDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get wCommonShowDetails;
+
+  /// No description provided for @wCommonHideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide details'**
+  String get wCommonHideDetails;
+
+  /// Button: send the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get wCommonSend;
+
+  /// url: the web address that failed to open.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open {url}'**
+  String wCommonCouldNotOpen(String url);
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get wRouteTitleSignIn;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get wRouteTitleProfilePhoto;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get wRouteTitleTrips;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get wRouteTitleTrip;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled rides'**
+  String get wRouteTitleScheduledRides;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Your ride'**
+  String get wRouteTitleYourRide;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get wRouteTitleWallet;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction history'**
+  String get wRouteTitleTransactionHistory;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get wRouteTitleReceive;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to pay'**
+  String get wRouteTitleScanToPay;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get wRouteTitleAccount;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get wRouteTitleProfile;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get wRouteTitleEditProfile;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get wRouteTitleSettings;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get wRouteTitleNotifications;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get wRouteTitleSafety;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts'**
+  String get wRouteTitleEmergencyContacts;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get wRouteTitleSupport;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Help assistant'**
+  String get wRouteTitleHelpAssistant;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'User guide'**
+  String get wRouteTitleUserGuide;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get wRouteTitleInviteFriends;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'My QR'**
+  String get wRouteTitleMyQR;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Drive'**
+  String get wRouteTitleDrive;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get wRouteTitleEarnings;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Trip history'**
+  String get wRouteTitleTripHistory;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'My permit'**
+  String get wRouteTitleMyPermit;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get wRouteTitleServices;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'My Ride code'**
+  String get wRouteTitleMyRideCode;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'myGiG settings'**
+  String get wRouteTitleMyGiGSettings;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'myGiG pass'**
+  String get wRouteTitleMyGiGPass;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled myGiG'**
+  String get wRouteTitleScheduledMyGiG;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Reassign the ride'**
+  String get wRouteTitleReassignTheRide;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Take over this ride?'**
+  String get wRouteTitleTakeOverThisRide;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'myGiG hotspots'**
+  String get wRouteTitleMyGiGHotspots;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'myGiG delivery'**
+  String get wRouteTitleMyGiGDelivery;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery settings'**
+  String get wRouteTitleDeliverySettings;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Your delivery'**
+  String get wRouteTitleYourDelivery;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver is changing'**
+  String get wRouteTitleYourDriverIsChanging;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Accept your ride'**
+  String get wRouteTitleAcceptYourRide;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Become a partner'**
+  String get wRouteTitleBecomeAPartner;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Taxi permit'**
+  String get wRouteTitleTaxiPermit;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Statements'**
+  String get wRouteTitleStatements;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'My ratings'**
+  String get wRouteTitleMyRatings;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Current trip'**
+  String get wRouteTitleCurrentTrip;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'My vehicles'**
+  String get wRouteTitleMyVehicles;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Add vehicle'**
+  String get wRouteTitleAddVehicle;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Meter'**
+  String get wRouteTitleMeter;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Printer'**
+  String get wRouteTitlePrinter;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'OBD reader'**
+  String get wRouteTitleOBDReader;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle info'**
+  String get wRouteTitleVehicleInfo;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get wRouteTitleDestination;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Shared ride'**
+  String get wRouteTitleSharedRide;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip'**
+  String get wRouteTitleYourTrip;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Verify statement'**
+  String get wRouteTitleVerifyStatement;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get wRouteTitleDiagnostics;
+
+  /// Browser tab title of a page (shown as "<this> · GET.ride").
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account'**
+  String get wRouteTitleDeleteYourAccount;
+
+  /// Hint in a code box; count: how many digits (e.g. 6).
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-digit code'**
+  String wCommonDigitCode(String count);
+
+  /// No description provided for @wCommonNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach GET.ride. Check your connection and try again.'**
+  String get wCommonNoConnection;
+
+  /// No description provided for @wCommonTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride took too long to answer. Try again in a moment.'**
+  String get wCommonTimedOut;
+
+  /// No description provided for @wCommonGenericError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get wCommonGenericError;
+
+  /// No description provided for @wCommonServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride answered with an error. Try again in a moment.'**
+  String get wCommonServerError;
+
+  /// No description provided for @wCommonIdNumberTakenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This ID number is already registered'**
+  String get wCommonIdNumberTakenTitle;
+
+  /// Keep the two example numbers as they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Another GET.ride account uses this ID number. Sign in to that account, or contact support if it isn\'t yours.\n\nID numbers are compared on letters and digits only: 900101-14-5678 and 900101145678 are the same.'**
+  String get wCommonIdNumberTakenMessage;
+
+  /// No description provided for @wCommonContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get wCommonContactSupport;
+
+  /// Title: the driver is online (taking trips).
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re online'**
+  String get wCommonYoureOnline;
+
+  /// No description provided for @wCommonGoOfflineToBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Go offline to book a ride.'**
+  String get wCommonGoOfflineToBook;
+
+  /// No description provided for @wCommonSomethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get wCommonSomethingWentWrong;
+
+  /// No description provided for @wCommonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get wCommonRetry;
+
+  /// Under the name in the side menu: no rating yet (a new user).
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get wSideMenuStyleNew;
+
+  /// Tooltip of a social link; name: TikTok, Facebook or Instagram.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.ride on {name}'**
+  String wSideMenuStyleOn(String name);
+
+  /// Search box hint; title: what the list is (e.g. State).
+  ///
+  /// In en, this message translates to:
+  /// **'Search {title}'**
+  String wSearchSelectSearchIn(String title);
+
+  /// Search box hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get wSearchSelectSearch;
+
+  /// Tooltip: clear what was typed in the search box.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get wSearchSelectClear;
+
+  /// count: number of choices in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} choices'**
+  String wSearchSelectChoices(String count);
+
+  /// shown: choices matching the search; total: all choices.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total}'**
+  String wSearchSelectOf(String shown, String total);
+
+  /// query: what was typed in the search box.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches \"{query}\".'**
+  String wSearchSelectNothingMatches(String query);
+
+  /// No description provided for @wImageShareCopiedForSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied — paste it anywhere'**
+  String get wImageShareCopiedForSharing;
+
+  /// No description provided for @wImageShareNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t make the image. Please try again.'**
+  String get wImageShareNotReady;
+
+  /// No description provided for @wImageShareCopiedForPasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it in WhatsApp or any app.'**
+  String get wImageShareCopiedForPasting;
+
+  /// No description provided for @wImageShareCouldNotCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t copy it. Please try again.'**
+  String get wImageShareCouldNotCopy;
+
+  /// No description provided for @wImageShareSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved the image'**
+  String get wImageShareSaved;
+
+  /// copied: the line "Copied — paste it anywhere" in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved the image. {copied}'**
+  String wImageShareSavedAnd(String copied);
+
+  /// No description provided for @wImageShareCouldNotShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share the image. Please try again.'**
+  String get wImageShareCouldNotShare;
+
+  /// Button: share an image.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get wImageShareShare;
+
+  /// Button: download the image (in a browser).
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get wImageShareDownload;
+
+  /// No description provided for @wImageShareSaveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save image'**
+  String get wImageShareSaveImage;
+
+  /// No description provided for @wInAppPageNotStored.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not stored by GET.ride, so it was not opened.'**
+  String get wInAppPageNotStored;
+
+  /// Title of the payment provider's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get wInAppPagePayment;
+
+  /// No description provided for @wInAppPagePhoneApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment method opens in the GET.ride phone app.'**
+  String get wInAppPagePhoneApp;
+
+  /// No description provided for @wInAppPageOpeningPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the payment page…'**
+  String get wInAppPageOpeningPayment;
+
+  /// No description provided for @wInAppPagePictureFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture could not be loaded.'**
+  String get wInAppPagePictureFailed;
+
+  /// No description provided for @wInAppPageDocumentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This document could not be loaded.'**
+  String get wInAppPageDocumentFailed;
+
+  /// No description provided for @wVoiceNoteCouldNotPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play that voice note.'**
+  String get wVoiceNoteCouldNotPlay;
+
+  /// Tooltip: pause the voice note.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get wVoiceNotePause;
+
+  /// No description provided for @wVoiceNotePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play voice note'**
+  String get wVoiceNotePlay;
+
+  /// No description provided for @wVoiceNoteVoiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice note'**
+  String get wVoiceNoteVoiceNote;
+
+  /// No description provided for @wVoiceNoteDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recording'**
+  String get wVoiceNoteDelete;
+
+  /// duration: the longest a voice note can be, e.g. 1:00.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording… up to {duration}'**
+  String wVoiceNoteRecordingUpTo(String duration);
+
+  /// No description provided for @wVoiceNoteSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send voice note'**
+  String get wVoiceNoteSend;
+
+  /// No description provided for @wDocCameraOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the camera'**
+  String get wDocCameraOpening;
+
+  /// No description provided for @wDocCameraHoldStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold still'**
+  String get wDocCameraHoldStill;
+
+  /// No description provided for @wDocCameraFitPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit the whole page in the frame, then take the photo'**
+  String get wDocCameraFitPage;
+
+  /// No description provided for @wDocCameraNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no camera we can use. Choose a photo from the gallery instead.'**
+  String get wDocCameraNoCamera;
+
+  /// No description provided for @wDocCameraTakeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t take the photo. Try again.'**
+  String get wDocCameraTakeFailed;
+
+  /// No description provided for @wDocCameraTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay the page flat in good light, with no glare, and hold the phone straight above it.'**
+  String get wDocCameraTip;
+
+  /// No description provided for @wDocCameraTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the photo'**
+  String get wDocCameraTakePhoto;
+
+  /// No description provided for @wDocCameraNoBrowserCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'The page check isn\'t available in a browser.'**
+  String get wDocCameraNoBrowserCheck;
+
+  /// No description provided for @wConnectionStatusDialogConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get wConnectionStatusDialogConnected;
+
+  /// No description provided for @wConnectionStatusDialogNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to server'**
+  String get wConnectionStatusDialogNotConnected;
+
+  /// No description provided for @wConnectionStatusDialogConnectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully connected to the server.'**
+  String get wConnectionStatusDialogConnectedBody;
+
+  /// No description provided for @wConnectionStatusDialogNotConnectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some features may not work until it is back.'**
+  String get wConnectionStatusDialogNotConnectedBody;
+
+  /// No description provided for @wConnectionStatusDialogRebuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild required: the server address or key is missing from this build.'**
+  String get wConnectionStatusDialogRebuild;
+
+  /// No description provided for @wConnectionStatusDialogWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get wConnectionStatusDialogWhatHappened;
+
+  /// Button: open the connection diagnostics page.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnose'**
+  String get wConnectionStatusDialogDiagnose;
+
+  /// No description provided for @wConnectionStatusDialogContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get wConnectionStatusDialogContinue;
+
+  /// No description provided for @wVehicleColourFieldBodyColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle body colour'**
+  String get wVehicleColourFieldBodyColour;
+
+  /// No description provided for @wVehicleColourFieldMoreThanOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the body of the vehicle more than one colour?'**
+  String get wVehicleColourFieldMoreThanOne;
+
+  /// No description provided for @wVehicleColourFieldTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, two colours'**
+  String get wVehicleColourFieldTwo;
+
+  /// No description provided for @wVehicleColourFieldOne.
+  ///
+  /// In en, this message translates to:
+  /// **'No, one colour'**
+  String get wVehicleColourFieldOne;
+
+  /// No description provided for @wVehicleColourFieldPickMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the main colour'**
+  String get wVehicleColourFieldPickMain;
+
+  /// No description provided for @wVehicleColourFieldPickColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the colour'**
+  String get wVehicleColourFieldPickColour;
+
+  /// No description provided for @wVehicleColourFieldPickSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the second colour'**
+  String get wVehicleColourFieldPickSecond;
+
+  /// Label: a vehicle's colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get wVehicleColourFieldColour;
+
+  /// colour: the colour the vehicle had before, as typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Was: {colour}. Pick it from the list.'**
+  String wVehicleColourFieldWas(String colour);
+
+  /// colour: the colour as stored, not on the list.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{colour}\" is not on the list. Pick it again.'**
+  String wVehicleColourFieldNotOnList(String colour);
+
+  /// No description provided for @wVehicleColourFieldPickA.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a colour'**
+  String get wVehicleColourFieldPickA;
+
+  /// No description provided for @wDropChangePromptChangeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Change drop-off?'**
+  String get wDropChangePromptChangeQ;
+
+  /// No description provided for @wDropChangePromptWantsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'The passenger wants to change the drop-off to:'**
+  String get wDropChangePromptWantsTo;
+
+  /// Button: the driver says no to the change.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get wDropChangePromptReject;
+
+  /// Button: the driver says yes to the change.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get wDropChangePromptAccept;
+
+  /// No description provided for @wDropChangePromptChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change drop-off'**
+  String get wDropChangePromptChange;
+
+  /// Under the new drop-off; place: the old drop-off.
+  ///
+  /// In en, this message translates to:
+  /// **'was {place}'**
+  String wDropChangePromptWas(String place);
+
+  /// No description provided for @wDropChangePromptSameFareNow.
+  ///
+  /// In en, this message translates to:
+  /// **'The fare stays the same. This applies straight away.'**
+  String get wDropChangePromptSameFareNow;
+
+  /// No description provided for @wDropChangePromptSameFareWait.
+  ///
+  /// In en, this message translates to:
+  /// **'The fare stays the same. Your driver needs to accept the new drop-off first.'**
+  String get wDropChangePromptSameFareWait;
+
+  /// No description provided for @wDropChangePromptNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This applies straight away.'**
+  String get wDropChangePromptNow;
+
+  /// No description provided for @wDropChangePromptWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver needs to accept the new drop-off and fare first.'**
+  String get wDropChangePromptWait;
+
+  /// Button: keep the drop-off as it was.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep original'**
+  String get wDropChangePromptKeep;
+
+  /// No description provided for @wDropChangePromptRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request change'**
+  String get wDropChangePromptRequest;
+
+  /// No description provided for @wLiveSelfieCheckFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The face check couldn\'t start'**
+  String get wLiveSelfieCheckFailedTitle;
+
+  /// No description provided for @wLiveSelfieCheckFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The selfie is taken once you follow the moves on the screen, checked on this phone. Close other apps using the camera, allow camera access for GET.ride, then try again.'**
+  String get wLiveSelfieCheckFailedBody;
+
+  /// No description provided for @wLiveSelfieLookAtCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the camera, then take the photo'**
+  String get wLiveSelfieLookAtCamera;
+
+  /// No description provided for @wLiveSelfieNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no camera we can use. Choose a clear photo of your face.'**
+  String get wLiveSelfieNoCamera;
+
+  /// No description provided for @wLiveSelfieCheckFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The face check couldn\'t start.'**
+  String get wLiveSelfieCheckFailedHint;
+
+  /// No description provided for @wLiveSelfieTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a selfie'**
+  String get wLiveSelfieTitle;
+
+  /// step: "Move 1 of 2" or "Photo".
+  ///
+  /// In en, this message translates to:
+  /// **'{step} · Checked on this phone, to show it is really you.'**
+  String wLiveSelfieStepLine(String step);
+
+  /// No description provided for @wLiveSelfieTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get wLiveSelfieTakePhoto;
+
+  /// No description provided for @wLiveSelfieTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Face the light, hold the phone at eye level and keep your whole face in the frame.'**
+  String get wLiveSelfieTip;
+
+  /// No description provided for @wLiveSelfieChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get wLiveSelfieChoosePhoto;
+
+  /// No description provided for @wLiveSelfieNoBrowserCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'The live check isn\'t available in a browser. The photo is marked as not checked.'**
+  String get wLiveSelfieNoBrowserCheck;
+
+  /// Step of the selfie check: the photo is taken now.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get wLiveSelfiePhoto;
+
+  /// Step of the selfie check; n: this move, total: how many moves.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {n} of {total}'**
+  String wLiveSelfieMoveOf(String n, String total);
+
+  /// No description provided for @wRideRatingCardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings aren\'t available yet.'**
+  String get wRideRatingCardUnavailable;
+
+  /// No description provided for @wRideRatingCardRateDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your driver'**
+  String get wRideRatingCardRateDriver;
+
+  /// name: the driver's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {name}'**
+  String wRideRatingCardRateName(String name);
+
+  /// Followed by the stars; keep the space at the end.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating '**
+  String get wRideRatingCardYourRating;
+
+  /// Button: change the rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get wRideRatingCardEdit;
+
+  /// No description provided for @wRideRatingCardHowWas.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your trip?'**
+  String get wRideRatingCardHowWas;
+
+  /// No description provided for @wRideRatingCardOneStar.
+  ///
+  /// In en, this message translates to:
+  /// **'1 star'**
+  String get wRideRatingCardOneStar;
+
+  /// count: 2 to 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stars'**
+  String wRideRatingCardStars(String count);
+
+  /// No description provided for @wRideRatingCardTapStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star. It saves straight away.'**
+  String get wRideRatingCardTapStar;
+
+  /// No description provided for @wRideRatingCardSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get wRideRatingCardSkip;
+
+  /// No description provided for @wRideRatingCardTagsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags save a moment after you tap them. Your driver sees totals only, never who.'**
+  String get wRideRatingCardTagsNote;
+
+  /// No description provided for @wRideRatingCardComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get wRideRatingCardComment;
+
+  /// No description provided for @wRideRatingCardCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything your driver should know?'**
+  String get wRideRatingCardCommentHint;
+
+  /// No description provided for @wRideRatingCardSavedAsYouWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as you write.'**
+  String get wRideRatingCardSavedAsYouWrite;
+
+  /// No description provided for @wRideRatingCardSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get wRideRatingCardSaving;
+
+  /// No description provided for @wRideRatingCardSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating saved'**
+  String get wRideRatingCardSaved;
+
+  /// No description provided for @wTripSafetyGetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get wTripSafetyGetHelp;
+
+  /// No description provided for @wTripSafetyDriverTold.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver has been told. You\'ll hear back here.'**
+  String get wTripSafetyDriverTold;
+
+  /// No description provided for @wTripSafetyLeftSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Left something behind?'**
+  String get wTripSafetyLeftSomething;
+
+  /// No description provided for @wTripSafetyTellDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell your driver what you left in the car.'**
+  String get wTripSafetyTellDriver;
+
+  /// Button: report a lost item.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get wTripSafetyReport;
+
+  /// note: what the driver wrote back.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver: {note}'**
+  String wTripSafetyDriverNote(String note);
+
+  /// No description provided for @wTripSafetyWhatLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you leave behind?'**
+  String get wTripSafetyWhatLeft;
+
+  /// No description provided for @wTripSafetyLostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. black umbrella, back seat'**
+  String get wTripSafetyLostHint;
+
+  /// No description provided for @wTripSafetyOnePassengerLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'A passenger left something behind'**
+  String get wTripSafetyOnePassengerLeft;
+
+  /// count: 2 or more.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} passengers left something behind'**
+  String wTripSafetyPassengersLeft(String count);
+
+  /// No description provided for @wTripSafetyCheckCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your car and answer.'**
+  String get wTripSafetyCheckCar;
+
+  /// Button: the driver did not find the lost item.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get wTripSafetyNotFound;
+
+  /// The driver found the lost item.
+  ///
+  /// In en, this message translates to:
+  /// **'Found it'**
+  String get wTripSafetyFoundIt;
+
+  /// The lost item was given back.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get wTripSafetyReturned;
+
+  /// No description provided for @wTripSafetyHowGetBack.
+  ///
+  /// In en, this message translates to:
+  /// **'How can the passenger get it back? (optional)'**
+  String get wTripSafetyHowGetBack;
+
+  /// No description provided for @wTripSafetyHowReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it returned? (optional)'**
+  String get wTripSafetyHowReturned;
+
+  /// The app's tagline on the install page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ride, your way.'**
+  String get wAppBuildWidgetsTagline;
+
+  /// No description provided for @wAppBuildWidgetsForIphone.
+  ///
+  /// In en, this message translates to:
+  /// **'For iPhone'**
+  String get wAppBuildWidgetsForIphone;
+
+  /// No description provided for @wAppBuildWidgetsForAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'For Android'**
+  String get wAppBuildWidgetsForAndroid;
+
+  /// version: the build, e.g. 1.4.3 (107).
+  ///
+  /// In en, this message translates to:
+  /// **'Install {version}'**
+  String wAppBuildWidgetsInstall(String version);
+
+  /// No description provided for @wAppBuildWidgetsOlderPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Older phone, or it won\'t install? Download the 32-bit version'**
+  String get wAppBuildWidgetsOlderPhone;
+
+  /// No description provided for @wAppBuildWidgetsNewerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Newer phone? Download the 64-bit version'**
+  String get wAppBuildWidgetsNewerPhone;
+
+  /// file: the file name, e.g. get-ride.apk.
+  ///
+  /// In en, this message translates to:
+  /// **'Download {file}'**
+  String wAppBuildWidgetsDownload(String file);
+
+  /// No description provided for @wPermitBoardViewCouldNotLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load permits'**
+  String get wPermitBoardViewCouldNotLoad;
+
+  /// Tab: permit requests waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get wPermitBoardViewPending;
+
+  /// Tab: vehicles on a temporary exemption.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary'**
+  String get wPermitBoardViewTemporary;
+
+  /// Tab: permits on file.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get wPermitBoardViewApproved;
+
+  /// No description provided for @wPermitBoardViewSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search plate, driver or permit'**
+  String get wPermitBoardViewSearchHint;
+
+  /// No description provided for @wPermitBoardViewNothingMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches.'**
+  String get wPermitBoardViewNothingMatches;
+
+  /// No description provided for @wPermitBoardViewNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No permit requests'**
+  String get wPermitBoardViewNoRequests;
+
+  /// "My permit" is the name of the driver's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers ask for a missing vehicle permit from My permit. Vehicles whose temporary exemption ended without a permit appear here too.'**
+  String get wPermitBoardViewNoRequestsBody;
+
+  /// No description provided for @wPermitBoardViewNoTemporary.
+  ///
+  /// In en, this message translates to:
+  /// **'No temporary exemptions'**
+  String get wPermitBoardViewNoTemporary;
+
+  /// No description provided for @wPermitBoardViewNoTemporaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles allowed online without their permit for a while appear here.'**
+  String get wPermitBoardViewNoTemporaryBody;
+
+  /// No description provided for @wPermitBoardViewNoApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'No approved permits'**
+  String get wPermitBoardViewNoApproved;
+
+  /// No description provided for @wPermitBoardViewNoApprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle permits on file appear here.'**
+  String get wPermitBoardViewNoApprovedBody;
+
+  /// In the middle of a sentence, where there is no plate number.
+  ///
+  /// In en, this message translates to:
+  /// **'the vehicle'**
+  String get wPermitBoardViewTheVehicle;
+
+  /// permit: the permit's name, or "Permit".
+  ///
+  /// In en, this message translates to:
+  /// **'{permit} saved. The driver has been told.'**
+  String wPermitBoardViewSaved(String permit);
+
+  /// No description provided for @wPermitBoardViewPermit.
+  ///
+  /// In en, this message translates to:
+  /// **'Permit'**
+  String get wPermitBoardViewPermit;
+
+  /// vehicle: the plate number, or "the vehicle".
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary exemption given to {vehicle}. The driver has been told.'**
+  String wPermitBoardViewExemptGiven(String vehicle);
+
+  /// vehicle: the plate number, or "the vehicle". date: the last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary exemption given to {vehicle} until {date}. The driver has been told.'**
+  String wPermitBoardViewExemptGivenUntil(String vehicle, String date);
+
+  /// No description provided for @wPermitBoardViewEndQ.
+  ///
+  /// In en, this message translates to:
+  /// **'End the exemption?'**
+  String get wPermitBoardViewEndQ;
+
+  /// vehicle: the plate number, or "The vehicle".
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} will need its permit to go online again. The driver will be told.'**
+  String wPermitBoardViewEndBody(String vehicle);
+
+  /// At the start of a sentence, where there is no plate number.
+  ///
+  /// In en, this message translates to:
+  /// **'The vehicle'**
+  String get wPermitBoardViewTheVehicleCap;
+
+  /// No description provided for @wPermitBoardViewEndExemption.
+  ///
+  /// In en, this message translates to:
+  /// **'End exemption'**
+  String get wPermitBoardViewEndExemption;
+
+  /// No description provided for @wPermitBoardViewEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Exemption ended. The driver has been told.'**
+  String get wPermitBoardViewEnded;
+
+  /// In the middle of a sentence: "Revoke the permit?".
+  ///
+  /// In en, this message translates to:
+  /// **'permit'**
+  String get wPermitBoardViewPermitLower;
+
+  /// permit: the permit's name, or "permit".
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke the {permit}?'**
+  String wPermitBoardViewRevokeQ(String permit);
+
+  /// vehicle: the plate number, or "the vehicle".
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed from {vehicle}. Where the permit is required, the driver can\'t go online until a new one is uploaded or an exemption is given. The driver will be told.'**
+  String wPermitBoardViewRevokeBody(String vehicle);
+
+  /// Button: take the permit off the vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get wPermitBoardViewRevoke;
+
+  /// date: the exemption's last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Permit revoked. Temporary exemption until {date}. The driver has been told.'**
+  String wPermitBoardViewRevokedExempt(String date);
+
+  /// No description provided for @wPermitBoardViewRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Permit revoked. The driver has been told.'**
+  String get wPermitBoardViewRevoked;
+
+  /// No description provided for @wPermitBoardViewErrSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'This request has already been settled.'**
+  String get wPermitBoardViewErrSettled;
+
+  /// No description provided for @wPermitBoardViewErrNotExempt.
+  ///
+  /// In en, this message translates to:
+  /// **'This vehicle is no longer on an exemption.'**
+  String get wPermitBoardViewErrNotExempt;
+
+  /// No description provided for @wPermitBoardViewErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That permit is no longer on file.'**
+  String get wPermitBoardViewErrNotFound;
+
+  /// No description provided for @wPermitBoardViewErrBadDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose between 1 and 365 days.'**
+  String get wPermitBoardViewErrBadDays;
+
+  /// No description provided for @wPermitBoardViewErrScope.
+  ///
+  /// In en, this message translates to:
+  /// **'This vehicle isn\'t in your scope.'**
+  String get wPermitBoardViewErrScope;
+
+  /// No description provided for @wPermitBoardViewErrNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t do this for this vehicle.'**
+  String get wPermitBoardViewErrNotAllowed;
+
+  /// No description provided for @wPermitBoardViewErrOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t do that. Try again.'**
+  String get wPermitBoardViewErrOther;
+
+  /// A driver asked for a permit (lower case, after the plate).
+  ///
+  /// In en, this message translates to:
+  /// **'asked'**
+  String get wPermitBoardViewAsked;
+
+  /// name: the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'asked by {name}'**
+  String wPermitBoardViewAskedBy(String name);
+
+  /// No description provided for @wPermitBoardViewAskedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'asked on {date}'**
+  String wPermitBoardViewAskedOn(String date);
+
+  /// name: the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'asked by {name} on {date}'**
+  String wPermitBoardViewAskedByOn(String name, String date);
+
+  /// name: the driver, or "Driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · exemption ended {date}'**
+  String wPermitBoardViewExemptionEnded(String name, String date);
+
+  /// No description provided for @wPermitBoardViewDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get wPermitBoardViewDriver;
+
+  /// name: the driver, or "Driver".
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · exempt until {date}'**
+  String wPermitBoardViewExemptUntil(String name, String date);
+
+  /// Who gave the exemption.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String wPermitBoardViewBy(String name);
+
+  /// Before the permit's number (short for "number").
+  ///
+  /// In en, this message translates to:
+  /// **'No. {number}'**
+  String wPermitBoardViewNo(String number);
+
+  /// The permit expired on that date (lower case).
+  ///
+  /// In en, this message translates to:
+  /// **'expired {date}'**
+  String wPermitBoardViewExpired(String date);
+
+  /// Lower case.
+  ///
+  /// In en, this message translates to:
+  /// **'valid until {date}'**
+  String wPermitBoardViewValidUntil(String date);
+
+  /// No description provided for @wPermitBoardViewTemporaryExemption.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary exemption'**
+  String get wPermitBoardViewTemporaryExemption;
+
+  /// No description provided for @wPermitBoardViewVehiclePermit.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle permit'**
+  String get wPermitBoardViewVehiclePermit;
+
+  /// No description provided for @wPermitBoardViewUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload permit (image or PDF)'**
+  String get wPermitBoardViewUpload;
+
+  /// No description provided for @wPermitBoardViewChangeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Change exemption days'**
+  String get wPermitBoardViewChangeDays;
+
+  /// No description provided for @wPermitBoardViewGiveTemporary.
+  ///
+  /// In en, this message translates to:
+  /// **'Give temporary exemption'**
+  String get wPermitBoardViewGiveTemporary;
+
+  /// No description provided for @wPermitBoardViewCantExempt.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t give exemptions for this vehicle.'**
+  String get wPermitBoardViewCantExempt;
+
+  /// No description provided for @wPermitBoardViewViewPermit.
+  ///
+  /// In en, this message translates to:
+  /// **'View permit'**
+  String get wPermitBoardViewViewPermit;
+
+  /// No description provided for @wPermitBoardViewRevokeAndExempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke and give exemption'**
+  String get wPermitBoardViewRevokeAndExempt;
+
+  /// No description provided for @wPermitBoardViewCantRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t revoke this vehicle\'s permits.'**
+  String get wPermitBoardViewCantRevoke;
+
+  /// permit: the permit's name, or "permit"; vehicle: the plate number, or "the vehicle". A number of days follows.
+  ///
+  /// In en, this message translates to:
+  /// **'The {permit} is removed and {vehicle} can go online without it for:'**
+  String wPermitBoardViewRevokeDaysBody(String permit, String vehicle);
+
+  /// vehicle: the plate number, or "The vehicle". A number of days follows.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} can go online without its permit for:'**
+  String wPermitBoardViewExemptDaysBody(String vehicle);
+
+  /// The number of days the country's rules give.
+  ///
+  /// In en, this message translates to:
+  /// **'The country\'s days'**
+  String get wPermitBoardViewCountryDays;
+
+  /// count: 1.
+  ///
+  /// In en, this message translates to:
+  /// **'The country\'s {count} day'**
+  String wPermitBoardViewCountryDay(String count);
+
+  /// count: number of days (not 1).
+  ///
+  /// In en, this message translates to:
+  /// **'The country\'s {count} days'**
+  String wPermitBoardViewCountryDaysN(String count);
+
+  /// A number of days typed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get wPermitBoardViewCustom;
+
+  /// No description provided for @wPermitBoardViewDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get wPermitBoardViewDays;
+
+  /// No description provided for @wPermitBoardViewOneTo365.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 365'**
+  String get wPermitBoardViewOneTo365;
+
+  /// No description provided for @wPermitBoardViewBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 1 and 365'**
+  String get wPermitBoardViewBetween;
+
+  /// No description provided for @wPermitBoardViewRevokeAndExemptShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke and exempt'**
+  String get wPermitBoardViewRevokeAndExemptShort;
+
+  /// No description provided for @wPermitBoardViewGiveExemption.
+  ///
+  /// In en, this message translates to:
+  /// **'Give exemption'**
+  String get wPermitBoardViewGiveExemption;
 }
 
 class _AppLocalizationsDelegate
