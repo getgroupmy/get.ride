@@ -30,6 +30,8 @@ import '../people_screens.dart' show adminPartnersProvider;
 import '../../widgets/admin_widgets.dart';
 import '../../widgets/reject_reason.dart';
 import '../documents_screen.dart' show documentFaceText;
+import '../../../core/vehicle_colours.dart' show vehicleColourCanonical;
+import '../../../widgets/vehicle_colour_field.dart' show VehicleColourField;
 import 'people_data.dart';
 import 'people_logic.dart' show partnerTypeOptions;
 import 'partner_review_rules.dart';
@@ -645,7 +647,14 @@ class ReviewEditDialog extends StatefulWidget {
 
 class _ReviewEditDialogState extends State<ReviewEditDialog> {
   ReviewLine get l => widget.line;
-  late final _value = TextEditingController(text: l.editValue is String ? l.editValue as String : '');
+  late final _value = TextEditingController(
+    text: l.editValue is! String
+        ? ''
+        // A colour not on the list starts empty ("Now:" shows what it was).
+        : l.key == 'vehicle.color'
+            ? vehicleColourCanonical(l.editValue as String) ?? ''
+            : l.editValue as String,
+  );
   late final _note = TextEditingController(text: widget.note ?? '');
   late final Set<String> _types = {...?(l.editValue is List ? l.editValue as List : null)?.map((e) => '$e')};
   late String _service = l.edit == ReviewEdit.service && l.editValue is String ? l.editValue as String : '';
@@ -675,6 +684,13 @@ class _ReviewEditDialogState extends State<ReviewEditDialog> {
         // The service is the admin's: a note is optional.
         return Navigator.pop(context, (value: _service, note: note));
       default:
+        if (_isColour) {
+          // From the list only (0538): the server refuses anything else.
+          final c = vehicleColourCanonical(_value.text);
+          if (c == null) return setState(() => _problem = 'Pick the colour from the list.');
+          value = c;
+          break;
+        }
         if (_value.text.trim().isEmpty) return setState(() => _problem = 'Enter the new value.');
         value = _value.text.trim();
     }
@@ -682,7 +698,16 @@ class _ReviewEditDialogState extends State<ReviewEditDialog> {
     Navigator.pop(context, (value: value, note: note));
   }
 
+  /// The vehicle's colour is picked from the list with its sample (0538).
+  bool get _isColour => l.key == 'vehicle.color';
+
   Widget _field() => switch (l.edit) {
+        ReviewEdit.text when _isColour => VehicleColourField(
+            key: const ValueKey('review-edit-colour'),
+            controller: _value,
+            label: 'New colour',
+            onChanged: (_) => setState(() => _problem = null),
+          ),
         ReviewEdit.date => DateBoxesField(
             key: const ValueKey('review-edit-date'),
             label: l.label,

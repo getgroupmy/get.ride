@@ -563,14 +563,24 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('review-edit-vehicle.color')));
       await _settle(tester);
       expect(find.byKey(const ValueKey('review-edit-dialog')), findsOneWidget);
-      await tester.enterText(find.byKey(const ValueKey('review-edit-value')), 'SILVER');
+      // Picked from the list, never typed (0538).
+      expect(find.byKey(const ValueKey('review-edit-value')), findsNothing);
+      await tester.tap(find.descendant(
+          of: find.byKey(const ValueKey('review-edit-colour')), matching: find.byKey(const ValueKey('vehicle-colour-pick'))));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('vehicle-colour-one')));
+      await _settle(tester);
+      await tester.enterText(find.byType(TextField).last, 'Silver');
+      await _settle(tester);
+      await tester.tap(find.text('Silver').last);
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('review-edit-save')));
       await _settle(tester);
       expect(find.byKey(const ValueKey('review-edit-problem')), findsOneWidget, reason: 'the note is required');
       await tester.enterText(find.byKey(const ValueKey('review-edit-note')), 'Colour corrected to match the grant.');
       await tester.tap(find.byKey(const ValueKey('review-edit-save')));
       await _settle(tester);
-      expect(repo.calls.last, 'set vehicle.color edited Colour corrected to match the grant. SILVER');
+      expect(repo.calls.last, 'set vehicle.color edited Colour corrected to match the grant. Silver');
       expect(find.text('Edited: Colour corrected to match the grant.'), findsOneWidget);
       expect(find.text('Was GREY'), findsOneWidget);
     });
