@@ -103,7 +103,7 @@ class _PermissionsNoticeDialogState extends State<PermissionsNoticeDialog> {
             controlAffinity: ListTileControlAffinity.leading,
             value: _news,
             onChanged: (v) => setState(() => _news = v ?? false),
-            title: const Text(newsOffersChoice),
+            title: Text(newsOffersChoice),
             subtitle: const Text('Occasional announcements and promotions, by notification and by SMS. Change it '
                 'any time in Settings > Notifications > News and offers, or reply STOP to a promotion SMS.'),
           ),

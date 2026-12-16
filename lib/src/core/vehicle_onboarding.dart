@@ -6,21 +6,31 @@
 // partner onboarding, each step is "done" when its value is stored on the
 // `vehicle` row, so a returning partner resumes where they stopped.
 import '../admin/screens/people/people_logic.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum VehicleStep {
-  plate('plate', 'Grant'),
-  makeModel('make-model', 'Make & model'),
-  yearColor('year-color', 'Year & colour'),
-  photos('photos', 'Photos'),
-  owner('owner', 'Owner'),
-  documents('documents', 'Documents'),
-  done('done', 'Submitted');
+  plate('plate'),
+  makeModel('make-model'),
+  yearColor('year-color'),
+  photos('photos'),
+  owner('owner'),
+  documents('documents'),
+  done('done');
 
-  const VehicleStep(this.key, this.label);
+  const VehicleStep(this.key);
 
   /// The value stored in `vehicle.onboarding_step` (the Expo keys).
   final String key;
-  final String label;
+
+  String get label => switch (this) {
+        VehicleStep.plate => appText.kVehicleOnboardingStepPlate,
+        VehicleStep.makeModel => appText.kVehicleOnboardingStepMakeModel,
+        VehicleStep.yearColor => appText.kVehicleOnboardingStepYearColor,
+        VehicleStep.photos => appText.kVehicleOnboardingStepPhotos,
+        VehicleStep.owner => appText.kVehicleOnboardingStepOwner,
+        VehicleStep.documents => appText.kVehicleOnboardingStepDocuments,
+        VehicleStep.done => appText.kVehicleOnboardingStepDone,
+      };
 
   static const wizard = [plate, makeModel, yearColor, photos, owner, documents];
 }
@@ -88,11 +98,11 @@ const vehicleMinYear = 1950;
 /// the year is four digits from [vehicleMinYear] to next year's models.
 String? vehicleYearColorProblem(String year, String color, {DateTime? now}) {
   final y = year.trim();
-  if (y.isEmpty || color.trim().isEmpty) return 'Please enter both the year and the colour.';
+  if (y.isEmpty || color.trim().isEmpty) return appText.kVehicleOnboardingYearColor;
   final max = (now ?? DateTime.now()).year + 1;
   final n = RegExp(r'^\d{4}$').hasMatch(y) ? int.parse(y) : null;
   if (n == null || n < vehicleMinYear || n > max) {
-    return 'Enter the year as 4 digits, from $vehicleMinYear to $max.';
+    return appText.kVehicleOnboardingYearDigits('$vehicleMinYear', '$max');
   }
   return null;
 }
@@ -100,9 +110,9 @@ String? vehicleYearColorProblem(String year, String color, {DateTime? now}) {
 /// Why the owner step can't be saved, or null (Expo `onSaveOwner`): "Is
 /// this your own vehicle?" must be answered, and every owner field filled.
 String? vehicleOwnerProblem({required bool? ownVehicle, required String name, required String phone, required String ic}) {
-  if (ownVehicle == null) return 'Please tell us whether this is your own vehicle.';
+  if (ownVehicle == null) return appText.kVehicleOnboardingOwnVehicle;
   if (name.trim().isEmpty || phone.trim().isEmpty || ic.trim().isEmpty) {
-    return "Please enter the owner's name, phone and ID number.";
+    return appText.kVehicleOnboardingOwnerFields;
   }
   return null;
 }
@@ -163,29 +173,29 @@ bool vehicleApproved(Map<String, dynamic> v) =>
   final status = _text(v['status']).toLowerCase();
   if (status == 'blocked' || status == 'deleted') {
     return (
-      label: 'Blocked',
+      label: appText.kVehicleOnboardingBlocked,
       tone: VehicleApprovalTone.blocked,
-      description: 'This vehicle has been blocked. Please contact support.',
+      description: appText.kVehicleOnboardingBlockedBody,
     );
   }
   if (status == 'rejected') {
     return (
-      label: 'Rejected',
+      label: appText.kVehicleOnboardingRejected,
       tone: VehicleApprovalTone.rejected,
-      description: 'This vehicle was rejected. Check the documents below and upload any rejected ones again.',
+      description: appText.kVehicleOnboardingRejectedBody,
     );
   }
   if (vehicleApproved(v)) {
     return (
-      label: 'Approved',
+      label: appText.kVehicleOnboardingApproved,
       tone: VehicleApprovalTone.approved,
-      description: 'This vehicle is approved and ready to use.',
+      description: appText.kVehicleOnboardingApprovedBody,
     );
   }
   return (
-    label: 'Pending review',
+    label: appText.kVehicleOnboardingPending,
     tone: VehicleApprovalTone.pending,
-    description: 'An admin is reviewing the vehicle details and documents.',
+    description: appText.kVehicleOnboardingPendingBody,
   );
 }
 
@@ -279,7 +289,7 @@ List<RequiredDoc> vehicleRequiredDocs({
 }
 
 /// What the Vehicle service field says when nothing is chosen.
-const vehicleServiceMissing = 'Choose the vehicle service.';
+String get vehicleServiceMissing => appText.kVehicleOnboardingServiceMissing;
 
 /// A Vehicle Services entry a vehicle can be registered for.
 typedef VehicleServiceOption = ({String id, String name});
@@ -380,7 +390,7 @@ String vehicleServicePreviewText(Map<String, dynamic> r) {
       description: d.description,
       compulsory: false,
       scope: d.scope,
-      labels: [...d.labels, 'Needed for ${by.join(' and ')}: you can add it later'],
+      labels: [...d.labels, appText.kVehicleOnboardingNeededFor(by.reduce(appText.kVehicleOnboardingAnd))],
       flags: d.flags,
     ));
   }

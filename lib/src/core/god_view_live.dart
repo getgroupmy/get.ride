@@ -5,6 +5,7 @@ library;
 
 import 'god_view.dart' show godViewAge, godViewClock;
 import 'god_view_trail.dart';
+import '../l10n/l10n.dart' show appText;
 
 // ---- Update: fresh phone details -----------------------------------------------------------------
 
@@ -220,7 +221,7 @@ class GodViewLiveView {
 /// The person's own notice while a share is on: "Shared live with support
 /// · 14:55 left".
 String liveShareNoticeText(DateTime endsAt, DateTime now) =>
-    'Shared live with support · ${godViewLiveLeft(endsAt, now)} left';
+    appText.kGodViewLiveSharedWithSupport(godViewLiveLeft(endsAt, now));
 
 // ---- A new phone number --------------------------------------------------------------------------
 

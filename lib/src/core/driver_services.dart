@@ -13,6 +13,7 @@ import 'partner_type_services.dart' show partnerServiceKey;
 import 'ride_extras.dart' show RideExtraSwitch;
 import 'ride_option_settings.dart' show RideOptionKind;
 import 'service_tree.dart' show serviceParentIds;
+import '../l10n/l10n.dart' show appText;
 
 /// The keys a switch or a lock is kept under.
 abstract final class DriverServiceKey {
@@ -280,7 +281,7 @@ class DriverCar {
   /// "Perodua Bezza · Silver".
   String get title {
     final name = [make, model].where((s) => s.isNotEmpty).join(' ');
-    return [if (name.isNotEmpty) name else 'Car', if (color.isNotEmpty) color].join(' · ');
+    return [if (name.isNotEmpty) name else appText.kDriverServicesCar, if (color.isNotEmpty) color].join(' · ');
   }
 }
 
@@ -399,9 +400,9 @@ class VehicleServiceBlock {
   /// "eHailing paused: vehicle over the 15-year limit", "eHailing waiting for
   /// the vehicle permit" (the server's vehicle_service_block_text).
   String get text => switch (status) {
-        'paused_age' => '$type paused: vehicle over the ${maxAgeYears ?? '?'}-year limit',
-        'waiting_document' => '$type waiting for ${documentName ?? 'a document'}',
-        _ => '$type waiting for the vehicle permit',
+        'paused_age' => appText.kDriverServicesPausedAge(type, '${maxAgeYears ?? '?'}'),
+        'waiting_document' => appText.kDriverServicesWaitingFor(type, documentName ?? appText.kDriverServicesADocument),
+        _ => appText.kDriverServicesWaitingPermit(type),
       };
 }
 
@@ -481,11 +482,13 @@ bool servicesPageAvailable(DriverServicesOverview? o) =>
 // ---- Tabs ---------------------------------------------------------------------------
 
 enum ServiceTab {
-  transport('Transport'),
-  deliveries('Deliveries');
+  transport,
+  deliveries;
 
-  const ServiceTab(this.label);
-  final String label;
+  String get label => switch (this) {
+        ServiceTab.transport => appText.kDriverServicesTabTransport,
+        ServiceTab.deliveries => appText.kDriverServicesTabDeliveries,
+      };
 }
 
 final _delivery = RegExp(r'deliver|food|mart|parcel|courier|grocer|freight|send|pharmac|shop', caseSensitive: false);
@@ -507,16 +510,16 @@ ServiceTab serviceTabFor(String name, Iterable<String> typeNames) {
 /// while the service order applies to every booking ([orderEnforced]),
 /// as the server only refuses them then.
 String? ineligibleReason(ServiceFacts s, {ServiceFacts? own, bool orderEnforced = false, bool regionOk = true}) {
-  if (!s.partnerOk) return 'Not in your Partner Service type';
+  if (!s.partnerOk) return appText.kDriverServicesNotInType;
   if (s.vehicleBlock case final b?) return b.text;
   if (orderEnforced && !s.orderOk) {
-    if (own == null) return "Your car's service isn't approved yet";
+    if (own == null) return appText.kDriverServicesCarNotApproved;
     final mine = own.maxPax, theirs = s.maxPax;
-    if (mine != null && theirs != null && theirs > mine) return 'This car has $mine seats';
-    return 'Needs a ${s.name.trim().toLowerCase()} car';
+    if (mine != null && theirs != null && theirs > mine) return appText.kDriverServicesCarSeats('$mine');
+    return appText.kDriverServicesNeedsCar(s.name.trim().toLowerCase());
   }
-  if (s.permitMissing) return 'Permit missing';
-  if (!regionOk) return 'Not offered in your area';
+  if (s.permitMissing) return appText.kDriverServicesPermitMissing;
+  if (!regionOk) return appText.kDriverServicesNotInArea;
   return null;
 }
 
@@ -603,13 +606,13 @@ List<ServiceSection> servicesPageSections(
           on: s.on,
           lock: s.lock,
           reason: ineligibleReason(s, own: own, orderEnforced: o.orderEnforced, regionOk: !regionOff.contains(s.id)),
-          waitingDocument: s.vehicleBlock?.waitingDocument == true ? (s.vehicleBlock!.documentName ?? 'a document') : null,
+          waitingDocument: s.vehicleBlock?.waitingDocument == true ? (s.vehicleBlock!.documentName ?? appText.kDriverServicesADocument) : null,
         ),
   ];
   // What the car can do first, the greyed ones after, each in the catalogue's order.
   final ordered = [...main.where((r) => r.reason == null), ...main.where((r) => r.reason != null)];
   final out = <ServiceSection>[
-    ServiceSection(title: 'Main services', rows: ordered),
+    ServiceSection(title: appText.kDriverServicesMainServices, rows: ordered),
   ];
   if (tab != ServiceTab.transport || !tabOffered(o, ServiceTab.transport)) return out;
 
@@ -619,11 +622,11 @@ List<ServiceSection> servicesPageSections(
   }
 
   out.add(ServiceSection(
-    title: 'Street hail',
-    hint: 'Passengers who stop you on the road',
+    title: appText.kDriverServicesStreetHail,
+    hint: appText.kDriverServicesStreetHailHint,
     rows: [
-      hail(DriverServiceKey.hailMeter, 'Meter (street hail)', 'Start the meter for a walk-up passenger'),
-      hail(DriverServiceKey.hailDestination, 'Street hail with destination', 'Set where they are going and quote the fare first'),
+      hail(DriverServiceKey.hailMeter, appText.kDriverServicesMeterHail, appText.kDriverServicesMeterHailHint),
+      hail(DriverServiceKey.hailDestination, appText.kDriverServicesHailDestination, appText.kDriverServicesHailDestinationHint),
     ],
   ));
   final extras = <ServiceRow>[
@@ -644,7 +647,7 @@ List<ServiceSection> servicesPageSections(
         }(),
   ];
   if (extras.isNotEmpty) {
-    out.add(ServiceSection(title: 'Add-ons', hint: 'Requests that ask for these', rows: extras));
+    out.add(ServiceSection(title: appText.kDriverServicesAddOns, hint: appText.kDriverServicesAddOnsHint, rows: extras));
   }
   return out;
 }
@@ -653,18 +656,16 @@ List<ServiceSection> servicesPageSections(
 
 /// The toast after a switch: "Ride on. You'll get these requests."
 String serviceToggleToast(String name, bool on) =>
-    on ? "$name on. You'll get these requests." : "$name off. You won't get these requests.";
+    on ? appText.kDriverServicesToggleOn(name) : appText.kDriverServicesToggleOff(name);
 
 /// The padlock row's words.
-String lockLabel(ServiceLock l) => l.on ? 'Kept on by get.ride' : 'Kept off by get.ride';
+String lockLabel(ServiceLock l) => l.on ? appText.kDriverServicesKeptOn : appText.kDriverServicesKeptOff;
 
 /// What tapping a padlock row says.
-const lockedServiceMessage = 'Set by get.ride. Contact support to change it.';
+String get lockedServiceMessage => appText.kDriverServicesLocked;
 
 /// The page's footer.
-const servicesFooter =
-    "You only get requests for services that are on. Services greyed out don't fit this car, your Partner Service type or "
-    'your permits. Changes apply straight away.';
+String get servicesFooter => appText.kDriverServicesFooter;
 
 /// Street hail as the meter checks it before a hire: whether each kind may
 /// start, and why not.
@@ -681,22 +682,22 @@ class HailGate {
   /// Null when a hire may start ([withDestination]: one with a destination
   /// set); else the title and message to show.
   ({String title, String message})? refusal({bool withDestination = false}) {
-    if (!meter.on) return _off('Meter (street hail)', 'start the meter for a walk-up passenger', meter.lock);
+    if (!meter.on) return _off(appText.kDriverServicesMeterHail, appText.kDriverServicesWhatStartMeter, meter.lock);
     if (withDestination && !destination.on) {
-      return _off('Street hail with destination', 'set a destination for a street hail', destination.lock);
+      return _off(appText.kDriverServicesHailDestination, appText.kDriverServicesWhatSetDestination, destination.lock);
     }
     return null;
   }
 
   /// Null when a destination may be set for a street hail.
   ({String title, String message})? destinationRefusal() =>
-      destination.on ? null : _off('Street hail with destination', 'set a destination for a street hail', destination.lock);
+      destination.on ? null : _off(appText.kDriverServicesHailDestination, appText.kDriverServicesWhatSetDestination, destination.lock);
 
   static ({String title, String message}) _off(String name, String what, ServiceLock? lock) => (
-    title: '$name is off',
+    title: appText.kDriverServicesIsOff(name),
     message: lock != null && !lock.on
-        ? 'get.ride keeps $name off for you, so you can\'t $what. Contact support to change it.'
-        : "You turned $name off in Services, so you can't $what. Turn it on in Services first.",
+        ? appText.kDriverServicesKeptOffBody(name, what)
+        : appText.kDriverServicesTurnedOffBody(name, what),
   );
 }
 
@@ -821,7 +822,7 @@ Map<String, List<String>> waitingServiceDocuments(DriverServicesOverview o) {
   for (final s in o.services) {
     final b = s.vehicleBlock;
     if (b == null || !b.waitingDocument || s.pref == false) continue;
-    final list = out.putIfAbsent(b.documentName ?? 'a document', () => []);
+    final list = out.putIfAbsent(b.documentName ?? appText.kDriverServicesADocument, () => []);
     final who = b.type.isEmpty ? s.name : b.type;
     if (!list.contains(who)) list.add(who);
   }

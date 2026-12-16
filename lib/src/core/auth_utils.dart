@@ -5,6 +5,7 @@ library;
 
 import 'dart:math';
 
+import '../l10n/l10n.dart' show appText;
 /// Strips everything but digits and prefixes `+` (Expo `normalizeE164`).
 String normalizeE164(String input) {
   final digits = input.trim().replaceAll(RegExp(r'[^\d]'), '');
@@ -31,8 +32,8 @@ const signupNameMaxLength = 50;
 /// Why [name] can't be a new account's name, or null when it can.
 String? signupNameProblem(String name) {
   final n = name.trim();
-  if (n.isEmpty) return 'Please enter your name.';
-  if (n.length > signupNameMaxLength) return 'Your name can be at most $signupNameMaxLength characters.';
+  if (n.isEmpty) return appText.kAuthUtilsEnterName;
+  if (n.length > signupNameMaxLength) return appText.kAuthUtilsNameTooLong('$signupNameMaxLength');
   return null;
 }
 
@@ -127,9 +128,9 @@ String storeReviewSignInMessage(int status, Object? body) {
   final map = body is Map ? body : const {};
   final wait = map['retry_after'] is num ? (map['retry_after'] as num).toInt() : null;
   return switch (status) {
-    403 => 'The store review sign-in is switched off. Sign in with your own number.',
+    403 => appText.kAuthUtilsStoreReviewOff,
     429 => rateLimitMessage(wait ?? 60),
-    _ => "Couldn't reach sign-in. Check your connection and try again.",
+    _ => appText.kAuthUtilsCantReachSignIn,
   };
 }
 
@@ -166,17 +167,19 @@ class PinPolicy {
 /// What a wrong PIN says. From the second wrong try it counts down the
 /// tries left; at none, the PIN is locked and an SMS code is the way in.
 String wrongPinMessage(int? attemptsLeft, PinPolicy policy) {
-  if (attemptsLeft == null) return 'Incorrect PIN. Please try again.';
-  if (attemptsLeft <= 0) return 'Too many wrong PINs. Your PIN is locked for now, so sign in with an SMS code.';
+  if (attemptsLeft == null) return appText.kAuthUtilsIncorrectPin;
+  if (attemptsLeft <= 0) return appText.kAuthUtilsPinLockedUseSms;
   final wrong = policy.maxAttempts - attemptsLeft;
-  if (wrong < 2) return 'Incorrect PIN. Please try again.';
-  return 'Wrong PIN. $attemptsLeft ${attemptsLeft == 1 ? 'try' : 'tries'} left.';
+  if (wrong < 2) return appText.kAuthUtilsIncorrectPin;
+  return attemptsLeft == 1
+      ? appText.kAuthUtilsWrongPinTriesOne('$attemptsLeft')
+      : appText.kAuthUtilsWrongPinTriesMany('$attemptsLeft');
 }
 
 /// The PIN is locked at sign-in: for how long, and the way in meanwhile.
 String signInLockMessage(int seconds) {
   final mins = (seconds / 60).ceil().clamp(1, 1 << 30);
-  return 'PIN locked for $mins minute${mins == 1 ? '' : 's'}, or sign in with an SMS code.';
+  return mins == 1 ? appText.kAuthUtilsSignInLockOne('$mins') : appText.kAuthUtilsSignInLockMany('$mins');
 }
 
 /// Sign-in PINs are exactly six digits.
@@ -193,7 +196,7 @@ int? parsePinLockSeconds(String? message) {
 
 String pinLockMessage(int seconds) {
   final mins = (seconds / 60).ceil().clamp(1, 1 << 30);
-  return 'Too many incorrect attempts. Try again in $mins minute${mins == 1 ? '' : 's'}.';
+  return mins == 1 ? appText.kAuthUtilsPinLockOne('$mins') : appText.kAuthUtilsPinLockMany('$mins');
 }
 
 /// Parses the `RATE_LIMITED:<seconds>` marker the pre-login checks raise
@@ -206,7 +209,7 @@ int? parseRateLimitSeconds(String? message) {
 
 String rateLimitMessage(int seconds) {
   final mins = (seconds / 60).ceil().clamp(1, 1 << 30);
-  return 'Too many tries from this network. Try again in $mins minute${mins == 1 ? '' : 's'}.';
+  return mins == 1 ? appText.kAuthUtilsRateLimitOne('$mins') : appText.kAuthUtilsRateLimitMany('$mins');
 }
 
 /// What an SMS code confirms, from the OTP screen's `next`: choosing a PIN
@@ -351,10 +354,8 @@ bool isRegistrationBlocked(String? message) =>
 /// `pin-setup`): an emulator the admin has blocked, or a phone that already
 /// holds as many accounts as allowed.
 String deviceGuardMessage({required bool emulator}) => emulator
-    ? "This device isn't supported for creating an account. Please sign up on a physical phone, "
-        'or contact support if you think this is a mistake.'
-    : "This device is already linked to several accounts, so a new account can't be created here. "
-        'Please sign in to your existing account, or contact support if you think this is a mistake.';
+    ? appText.kAuthUtilsDeviceEmulator
+    : appText.kAuthUtilsDeviceLimit;
 
 /// `device_registration_status`: whether this device may create an account.
 class DeviceRegistration {
@@ -385,9 +386,9 @@ class DeviceRegistration {
 /// already holds the number.
 String? phoneChangeProblem(String newPhone, String? currentPhone, {required bool takenByAnother}) {
   final digits = newPhone.replaceAll(RegExp(r'\D'), '');
-  if (digits.length < 8 || digits.length > 15) return 'Enter a valid phone number.';
+  if (digits.length < 8 || digits.length > 15) return appText.kAuthUtilsInvalidPhone;
   final current = (currentPhone ?? '').replaceAll(RegExp(r'\D'), '');
-  if (current.isNotEmpty && current == digits) return 'That is already your number.';
-  if (takenByAnother) return 'This number is already linked to another account.';
+  if (current.isNotEmpty && current == digits) return appText.kAuthUtilsSameNumber;
+  if (takenByAnother) return appText.kAuthUtilsNumberTaken;
   return null;
 }

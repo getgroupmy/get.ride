@@ -7,6 +7,7 @@ library;
 import 'dart:typed_data';
 
 import 'option_charge.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// A pet type's charge (Admin → Display Settings → Ride Options): a fixed
 /// amount or a percentage of the fare, for each pet of the type or once
@@ -276,13 +277,13 @@ bool petsComplete(List<RidePet> pets, PetConfig config) {
 /// The hint beside Done: "Still needed: 1 size and 2 photos." Null once
 /// nothing is missing.
 String? petsMissingText(List<RidePet> pets, PetConfig config) {
-  if (pets.isEmpty) return 'Pick at least one pet type.';
+  if (pets.isEmpty) return appText.kRidePetsPickOne;
   final m = petsMissing(pets, config);
   final parts = [
-    if (m.sizes > 0) '${m.sizes} ${m.sizes == 1 ? 'size' : 'sizes'}',
-    if (m.photos > 0) '${m.photos} ${m.photos == 1 ? 'photo' : 'photos'}',
+    if (m.sizes > 0) m.sizes == 1 ? appText.kRidePetsSizeOne('${m.sizes}') : appText.kRidePetsSizeMany('${m.sizes}'),
+    if (m.photos > 0) m.photos == 1 ? appText.kRidePetsPhotoOne('${m.photos}') : appText.kRidePetsPhotoMany('${m.photos}'),
   ];
-  return parts.isEmpty ? null : 'Still needed: ${parts.join(' and ')}.';
+  return parts.isEmpty ? null : appText.kRidePetsStillNeeded(parts.reduce(appText.kRidePetsAnd));
 }
 
 /// Where a pet's photo goes in the `ride-pets` bucket: the rider's own
