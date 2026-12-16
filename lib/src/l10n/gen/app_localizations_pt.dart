@@ -5751,7 +5751,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String meterEstimate(String currency, String amount) {
-    return 'Est. $currency $amount';
+    return 'Aprox. $currency $amount';
   }
 
   @override
@@ -5915,11 +5915,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String meterOdoKm(String km) {
-    return 'ODO $km km';
+    return 'Hodôm. $km km';
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'Hodôm. —';
 
   @override
   String get meterLocating => 'Localizando…';
@@ -6005,7 +6005,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String meterInclExtras(String amount) {
-    return 'incl. extras $amount';
+    return 'com extras $amount';
   }
 
   @override
@@ -6025,7 +6025,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String meterEstShort(String amount) {
-    return 'est. $amount';
+    return 'aprox. $amount';
   }
 
   @override
@@ -19249,7 +19249,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get freightHouseStreet => 'Número e rua';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'Nº 12, Jalan Ampang, 3º andar';
 
   @override
   String get freightNext => 'Próximo';
@@ -21537,7 +21537,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb9Answer =>
-      'Corrida serve para reservar uma viagem, Corridas mostra seu histórico, Carteira guarda seus saldos, Dirigir é para parceiros e Conta tem seu perfil, segurança e configurações. O botão de menu abre o menu lateral com as mesmas páginas. Conta > Guia do usuário explica cada parte do app.';
+      'Corrida serve para reservar uma corrida, Corridas mostra seu histórico, Carteira guarda seus saldos, Dirigir é para parceiros e Conta tem seu perfil, segurança e configurações. O botão de menu abre o menu lateral com as mesmas páginas. Conta > Guia do usuário explica cada parte do app.';
 
   @override
   String get kHelpKb9Action => 'Abrir o guia do usuário';
@@ -21654,7 +21654,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb23Answer =>
-      'O código da corrida aparece na tela da corrida até a viagem começar. Diga-o ao motorista quando ele chegar: ele o digita para confirmar que está com o passageiro certo antes de iniciar a viagem. Nunca o compartilhe antes de o carro chegar.';
+      'O código da corrida aparece na tela da corrida até a corrida começar. Diga-o ao motorista quando ele chegar: ele o digita para confirmar que está com o passageiro certo antes de iniciar a corrida. Nunca o compartilhe antes de o carro chegar.';
 
   @override
   String get kHelpKb24Title => 'Como falo com meu motorista?';
@@ -21668,7 +21668,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb25Answer =>
-      'Antes de a viagem começar, toque em Cancelar corrida na tela da corrida e escolha um motivo; ela é cancelada na hora. Depois que você estiver na viagem, o botão vira Solicitar cancelamento: o motorista precisa confirmar, e a tela mostra Cancelamento solicitado até ele confirmar.';
+      'Antes de a corrida começar, toque em Cancelar corrida na tela da corrida e escolha um motivo; ela é cancelada na hora. Depois que você estiver na corrida, o botão vira Solicitar cancelamento: o motorista precisa confirmar, e a tela mostra Cancelamento solicitado até ele confirmar.';
 
   @override
   String get kHelpKb26Title => 'Meu motorista cancelou';
@@ -21712,7 +21712,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb30Answer =>
-      'VoiceProtection é uma chave em Configurações e Segurança. Com ela ativada, o celular do motorista grava o áudio da viagem de Iniciar corrida até o fim da corrida. A gravação fica nesse celular, nunca é reproduzida no app e é apagada após 24 horas. Ela só chega à nossa equipe se uma corrida for denunciada e um agente de suporte pedir. Enquanto grava, o passageiro vê \"Seu motorista está gravando áudio por segurança\" na tela da corrida. Só em celulares.';
+      'VoiceProtection é uma chave em Configurações e Segurança. Com ela ativada, o celular do motorista grava o áudio da corrida de Iniciar corrida até o fim da corrida. A gravação fica nesse celular, nunca é reproduzida no app e é apagada após 24 horas. Ela só chega à nossa equipe se uma corrida for denunciada e um agente de suporte pedir. Enquanto grava, o passageiro vê \"Seu motorista está gravando áudio por segurança\" na tela da corrida. Só em celulares.';
 
   @override
   String get kHelpKb30Action => 'Abrir Segurança';
@@ -21733,7 +21733,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb32Answer =>
-      'Os pedágios e outras cobranças são informados pelo motorista quando a viagem termina e aparecem em linhas próprias do seu recibo, separados da tarifa da corrida. Se algo parecer errado, abra a corrida e fale com o suporte informando o número da reserva.';
+      'Os pedágios e outras cobranças são informados pelo motorista quando a corrida termina e aparecem em linhas próprias do seu recibo, separados da tarifa da corrida. Se algo parecer errado, abra a corrida e fale com o suporte informando o número da reserva.';
 
   @override
   String get kHelpKb32Action => 'Abrir Corridas';
@@ -21743,7 +21743,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb33Answer =>
-      'Uma corrida concluída pode render GET.coin, calculado pela tarifa da corrida. A recompensa é resgatada na tela da corrida quando a viagem termina, ou pelo recibo se a viagem terminou com o app fechado. Cada corrida paga sua recompensa uma única vez.';
+      'Uma corrida concluída pode render GET.coin, calculado pela tarifa da corrida. A recompensa é resgatada na tela da corrida quando a corrida termina, ou pelo recibo se a corrida terminou com o app fechado. Cada corrida paga sua recompensa uma única vez.';
 
   @override
   String get kHelpKb33Action => 'Abrir Corridas';
@@ -21843,7 +21843,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb43Answer =>
-      'Abra a aba Dirigir e toque em Começar. O cadastro segue em ordem: uma selfie ao vivo se você ainda não tem foto de perfil, sua área de atendimento, os tipos de Partner Service que você vai oferecer, seu documento de identidade nacional (MyKad, MyPR ou passaporte) e os dados lidos dele; depois, se seus serviços exigirem, sua empresa, sua licença de motorista e seu veículo com os documentos, e por último os documentos do serviço. Ele continua de onde você parou. Depois de enviado, um administrador analisa; você poderá aceitar trabalhos quando sua conta for aprovada.';
+      'Abra a aba Dirigir e toque em Começar. O cadastro segue em ordem: uma selfie ao vivo se você ainda não tem foto de perfil, sua área de atendimento, os tipos de Partner Service que você vai oferecer, seu documento de identidade nacional (MyKad, MyPR ou passaporte) e os dados lidos dele; depois, se seus serviços exigirem, sua empresa, sua permissão de motorista e seu veículo com os documentos, e por último os documentos do serviço. Ele continua de onde você parou. Depois de enviado, um administrador analisa; você poderá aceitar trabalhos quando sua conta for aprovada.';
 
   @override
   String get kHelpKb43Action => 'Começar seu cadastro';
@@ -21910,7 +21910,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb50Answer =>
-      'Na tela da corrida: Navegar abre seu app de navegação; depois marque Cheguei, digite o código da corrida do passageiro, Inicie a viagem e Conclua no destino, informando eventuais pedágios ou outras cobranças. A comissão é descontada do GET.credit quando a corrida é concluída.';
+      'Na tela da corrida: Navegar abre seu app de navegação; depois marque Cheguei, digite o código da corrida do passageiro, Inicie a corrida e Conclua no destino, informando eventuais pedágios ou outras cobranças. A comissão é descontada do GET.credit quando a corrida é concluída.';
 
   @override
   String get kHelpKb51Title => 'Por que foi descontada comissão do GET.credit?';
@@ -21957,17 +21957,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb55Answer =>
-      'TEKSI é o serviço de táxi com taxímetro; o transporte por app recebe pedidos de corrida pelo app. Um parceiro com os dois tipos escolhe um em Modo parceiro no menu. TEKSI abre sua licença de taxista, onde o botão Meter Digital liga o taxímetro; seus documentos, veículo e licença são verificados antes.';
+      'TEKSI é o serviço de táxi com taxímetro; o transporte por app recebe pedidos de corrida pelo app. Um parceiro com os dois tipos escolhe um em Modo parceiro no menu. TEKSI abre sua permissão de taxista, onde o botão Meter Digital liga o taxímetro; seus documentos, veículo e permissão são verificados antes.';
 
   @override
-  String get kHelpKb55Action => 'Licença de motorista';
+  String get kHelpKb55Action => 'Permissão de motorista';
 
   @override
   String get kHelpKb56Title => 'Como funciona o Meter Digital?';
 
   @override
   String get kHelpKb56Answer =>
-      'O Meter Digital cobra as corridas pegadas na rua pela tabela de tarifas do operador. Ele mede a viagem com o leitor OBD-II do carro quando há um conectado, e usa o GPS quando a tabela de tarifas permite. Aperte START quando o passageiro entrar, PAUSE / RESUME quando precisar e END no destino. As teclas DAY / NIGHT e EXTRA aplicam a tarifa noturna e as cobranças extras. Não dá para sair de uma corrida em andamento até encerrá-la.';
+      'O Meter Digital cobra as corridas pegadas na rua pela tabela de tarifas do operador. Ele mede a corrida com o leitor OBD-II do carro quando há um conectado, e usa o GPS quando a tabela de tarifas permite. Aperte INICIAR quando o passageiro entrar, PAUSA / RETOMAR quando precisar e ENCERRAR no destino. As teclas DIA / NOITE e EXTRA aplicam a tarifa noturna e as cobranças extras. Não dá para sair de uma corrida em andamento até encerrá-la.';
 
   @override
   String get kHelpKb56Action => 'Abrir o taxímetro';
@@ -21977,7 +21977,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb57Answer =>
-      'END para a tarifa na hora. Depois informe os passageiros, a bagagem, os pedágios e outras cobranças, e se houve aeroporto (o que adiciona a sobretaxa dele). RESUME HIRE coloca o passageiro de volta e recomeça a partir de agora. A corrida é salva no registro de viagens com um recibo que você pode imprimir ou copiar.';
+      'ENCERRAR para a tarifa na hora. Depois informe os passageiros, a bagagem, os pedágios e outras cobranças, e se houve aeroporto (o que adiciona a sobretaxa dele). RETOMAR CORRIDA coloca o passageiro de volta e recomeça a partir de agora. A corrida é salva no registro de corridas com um recibo que você pode imprimir ou copiar.';
 
   @override
   String get kHelpKb57Action => 'Abrir o taxímetro';
@@ -21987,10 +21987,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHelpKb58Answer =>
-      'Antes de o taxímetro abrir, o app verifica se seus documentos TEKSI estão em ordem, se você tem um veículo e se sua licença de taxista confere com sua identidade, não está vencida e pertence ao veículo que você dirige. A mensagem diz qual verificação falhou; atualize o documento ou escolha o veículo certo.';
+      'Antes de o taxímetro abrir, o app verifica se seus documentos TEKSI estão em ordem, se você tem um veículo e se sua permissão de taxista confere com sua identidade, não está vencida e pertence ao veículo que você dirige. A mensagem diz qual verificação falhou; atualize o documento ou escolha o veículo certo.';
 
   @override
-  String get kHelpKb58Action => 'Licença de motorista';
+  String get kHelpKb58Action => 'Permissão de motorista';
 
   @override
   String get kHelpKb59Title => 'Como conecto um leitor OBD-II?';
@@ -22023,14 +22023,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kHelpKb61Action => 'Impressora de recibos';
 
   @override
-  String get kHelpKb62Title => 'Onde está minha licença de taxista?';
+  String get kHelpKb62Title => 'Onde está minha permissão de taxista?';
 
   @override
   String get kHelpKb62Answer =>
-      'Os parceiros TEKSI veem a licença em Dirigir > o selo da licença: a licença de taxista enviada, o status da análise e o vencimento (com aviso 30 dias antes). Envie uma nova pelos seus documentos quando ela for renovada.';
+      'Os parceiros TEKSI veem a permissão em Dirigir > o selo da permissão: a permissão de taxista enviada, o status da análise e o vencimento (com aviso 30 dias antes). Envie uma nova pelos seus documentos quando ela for renovada.';
 
   @override
-  String get kHelpKb62Action => 'Licença de motorista';
+  String get kHelpKb62Action => 'Permissão de motorista';
 
   @override
   String get kHelpKb63Title => 'Como falo com o suporte?';
@@ -22862,12 +22862,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return 'Coberto pelo plano Family ($host)';
+    return 'Coberto pelo plano Family de $host';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return 'Coberto pelo plano Family ($host)';
+    return 'Coberto pelo plano Family de $host';
   }
 
   @override
@@ -23373,7 +23373,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kRideOffersAmount =>
-      'Ofereça a tarifa do passageiro ou mais, até 4 vezes ela.';
+      'Ofereça a tarifa do passageiro ou mais, até 4 vezes esse valor.';
 
   @override
   String get kRideOffersClosed => 'Este pedido não está mais aberto.';
@@ -23546,7 +23546,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Você já tem uma corrida a menos de uma hora desta.';
 
   @override
-  String get kScheduledRidesErrOnTrip => 'A viagem já começou.';
+  String get kScheduledRidesErrOnTrip => 'A corrida já começou.';
 
   @override
   String get kScheduledRidesErrClosed =>
@@ -24173,7 +24173,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
 
   @override
-  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+  String get kAppIconsHarvest => 'Gawai e Kaamatan';
 
   @override
   String get kAppIconsMerdeka => 'Merdeka e Dia da Malásia';
@@ -24221,7 +24221,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kActiveLocationMeter => 'O Meter Digital está ligado';
 
   @override
-  String get kActiveLocationMeterText => 'Medindo a viagem para a tarifa.';
+  String get kActiveLocationMeterText => 'Medindo a corrida para a tarifa.';
 
   @override
   String get kActiveLocationChannel => 'Localização em tempo real';
@@ -24523,7 +24523,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kDriverServicesWaitingPermit(String service) {
-    return '$service aguardando a licença do veículo';
+    return '$service aguardando a permissão do veículo';
   }
 
   @override
@@ -24608,7 +24608,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kDriverServicesFooter =>
-      'Você só recebe pedidos dos serviços ativados. Os serviços em cinza não combinam com este carro, seu tipo de Partner Service ou suas licenças. As mudanças valem na hora.';
+      'Você só recebe pedidos dos serviços ativados. Os serviços em cinza não combinam com este carro, seu tipo de Partner Service ou suas permissões. As mudanças valem na hora.';
 
   @override
   String get kDriverServicesWhatStartMeter =>
@@ -24678,16 +24678,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kMygigHireKindTrip => 'Corrida myGiG';
 
   @override
-  String get kMygigHireKindHourly => 'Contratação por hora';
+  String get kMygigHireKindHourly => 'Aluguel por hora';
 
   @override
-  String get kMygigHireKindDaily => 'Contratação diária';
+  String get kMygigHireKindDaily => 'Aluguel diário';
 
   @override
-  String get kMygigHireKindWeekly => 'Contratação semanal';
+  String get kMygigHireKindWeekly => 'Aluguel semanal';
 
   @override
-  String get kMygigHireKindMonthly => 'Contratação mensal';
+  String get kMygigHireKindMonthly => 'Aluguel mensal';
 
   @override
   String get kMygigHireChipTrip => 'Corrida';
@@ -24825,32 +24825,32 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kMygigHireWhatHourly(String hours) {
-    return 'Contratação por hora · $hours horas';
+    return 'Aluguel por hora · $hours horas';
   }
 
   @override
   String kMygigHireWhatHourlyDirected(String hours) {
-    return 'Contratação por hora · $hours horas, conforme orientação';
+    return 'Aluguel por hora · $hours horas, conforme orientação';
   }
 
   @override
   String kMygigHireWhatDailyOne(String days, String hours) {
-    return 'Contratação diária · $days dia, $hours h por dia';
+    return 'Aluguel diário · $days dia, $hours h por dia';
   }
 
   @override
   String kMygigHireWhatDailyMany(String days, String hours) {
-    return 'Contratação diária · $days dias, $hours h por dia';
+    return 'Aluguel diário · $days dias, $hours h por dia';
   }
 
   @override
   String kMygigHireWhatWeeklyOne(String weeks, String weekdays, String hours) {
-    return 'Contratação semanal · $weeks semana, $weekdays, $hours h por dia';
+    return 'Aluguel semanal · $weeks semana, $weekdays, $hours h por dia';
   }
 
   @override
   String kMygigHireWhatWeeklyMany(String weeks, String weekdays, String hours) {
-    return 'Contratação semanal · $weeks semanas, $weekdays, $hours h por dia';
+    return 'Aluguel semanal · $weeks semanas, $weekdays, $hours h por dia';
   }
 
   @override
@@ -24859,7 +24859,7 @@ class AppLocalizationsPt extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return 'Contratação mensal · $months mês, $weekdays, $hours h por dia';
+    return 'Aluguel mensal · $months mês, $weekdays, $hours h por dia';
   }
 
   @override
@@ -24868,7 +24868,7 @@ class AppLocalizationsPt extends AppLocalizations {
     String weekdays,
     String hours,
   ) {
-    return 'Contratação mensal · $months meses, $weekdays, $hours h por dia';
+    return 'Aluguel mensal · $months meses, $weekdays, $hours h por dia';
   }
 
   @override
@@ -24926,7 +24926,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kMygigHirePlanNowBody =>
-      'Horas extras e km adicionais são somados no final, com pedágios e estacionamento. Nada pode ser cobrado depois de um passageiro sem pagamento pelo app, então ele paga antes de a viagem terminar.';
+      'Horas extras e km adicionais são somados no final, com pedágios e estacionamento. Nada pode ser cobrado depois de um passageiro sem pagamento pelo app, então ele paga antes de a corrida terminar.';
 
   @override
   String kMygigHirePlanBusinessTitle(String business) {
@@ -24951,7 +24951,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kMygigHirePlanStartBodyHire(String payment, String cancel) {
-    return 'De $payment, ao iniciar a contratação. $cancel';
+    return 'De $payment, ao iniciar o aluguel. $cancel';
   }
 
   @override
@@ -25230,15 +25230,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kPartnerRegistrationNameIdDiffer =>
-      'O nome e o número de identidade na licença não correspondem à sua identidade';
+      'O nome e o número de identidade na permissão não correspondem à sua identidade';
 
   @override
   String get kPartnerRegistrationNameDiffers =>
-      'O nome na licença não corresponde à sua identidade';
+      'O nome na permissão não corresponde à sua identidade';
 
   @override
   String get kPartnerRegistrationIdDiffers =>
-      'O número de identidade na licença não corresponde à sua identidade';
+      'O número de identidade na permissão não corresponde à sua identidade';
 
   @override
   String get kPartnerRegistrationOperatorMatches =>
@@ -25251,11 +25251,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kPartnerRegistrationOperatorNotYours =>
-      'O operador na licença não é a sua empresa';
+      'O operador na permissão não é a sua empresa';
 
   @override
   String kPartnerRegistrationOperatorNotYoursSsm(String ssm) {
-    return 'O operador na licença não é a sua empresa (SSM $ssm)';
+    return 'O operador na permissão não é a sua empresa (SSM $ssm)';
   }
 
   @override
@@ -25269,7 +25269,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kPartnerRegistrationPlateDiffers(String plate, String vehicle) {
-    return 'A placa na licença ($plate) não é a do seu veículo ($vehicle)';
+    return 'A placa na permissão ($plate) não é a do seu veículo ($vehicle)';
   }
 
   @override
@@ -25284,11 +25284,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kPartnerRegistrationEnterValidUntil =>
-      'Digite a data até quando a licença é válida.';
+      'Digite a data até quando a permissão é válida.';
 
   @override
   String get kPartnerRegistrationPermitExpired =>
-      'Esta licença venceu. Renove e depois envie a nova: uma licença vencida não pode ser enviada.';
+      'Esta permissão venceu. Renove e depois envie a nova: uma permissão vencida não pode ser enviada.';
 
   @override
   String kPartnerRegistrationValidDaysSoonOne(String days) {
@@ -25351,11 +25351,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kPartnerRegistrationNoPermit(String service) {
-    return '$service: não é preciso licença do veículo aqui.';
+    return '$service: não é preciso permissão do veículo aqui.';
   }
 
   @override
-  String get kPartnerRegistrationAVehiclePermit => 'uma licença do veículo';
+  String get kPartnerRegistrationAVehiclePermit => 'uma permissão do veículo';
 
   @override
   String kPartnerRegistrationNeedsPermit(String service, String permit) {
@@ -25604,7 +25604,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kRiderLiveMapOnATrip(String name) {
-    return '$name · em viagem';
+    return '$name · em corrida';
   }
 
   @override
@@ -25696,7 +25696,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'O GET.ride usa sua localização enquanto o app está aberto na tela.\n\nPara que é usada:\n• Definir seu local de embarque por você, para você não precisar digitar.\n• Mostrar os carros perto de você e quanto tempo vão levar para chegar.\n• Mostrar os preços e serviços onde você está (alguns lugares, como aeroportos, têm taxas e locais de embarque próprios).\n• Mostrar ao motorista onde buscar você e onde você está durante a viagem.\n• Compartilhar sua corrida com família ou amigos quando você quiser.\n• Segurança: o SOS alerta nossa equipe de segurança com sua posição exata, e você pode escolher enviá-la por SMS aos seus contatos de emergência.\n• Com o app aberto, um registro a cada poucos minutos, para que nossa equipe de suporte veja você no mapa em tempo real e os avisos da sua região cheguem até você se você ativou Novidades e ofertas.\n\nQuem pode ver: seu motorista ou passageiro, só durante a corrida; as pessoas com quem você compartilha a corrida; os membros do Family com quem você compartilha; e a equipe de suporte e segurança do GET.ride. Ela nunca é vendida.\n\nQuando para: quando o GET.ride sai da tela, a não ser que uma corrida esteja em andamento, você esteja online como motorista ou o Meter Digital esteja ligado (veja Localização o tempo todo).\n\nVocê escolhe: se disser não, ainda pode reservar digitando o endereço de embarque.';
+      'O GET.ride usa sua localização enquanto o app está aberto na tela.\n\nPara que é usada:\n• Definir seu local de embarque por você, para você não precisar digitar.\n• Mostrar os carros perto de você e quanto tempo vão levar para chegar.\n• Mostrar os preços e serviços onde você está (alguns lugares, como aeroportos, têm taxas e locais de embarque próprios).\n• Mostrar ao motorista onde buscar você e onde você está durante a corrida.\n• Compartilhar sua corrida com família ou amigos quando você quiser.\n• Segurança: o SOS alerta nossa equipe de segurança com sua posição exata, e você pode escolher enviá-la por SMS aos seus contatos de emergência.\n• Com o app aberto, um registro a cada poucos minutos, para que nossa equipe de suporte veja você no mapa em tempo real e os avisos da sua região cheguem até você se você ativou Novidades e ofertas.\n\nQuem pode ver: seu motorista ou passageiro, só durante a corrida; as pessoas com quem você compartilha a corrida; os membros do Family com quem você compartilha; e a equipe de suporte e segurança do GET.ride. Ela nunca é vendida.\n\nQuando para: quando o GET.ride sai da tela, a não ser que uma corrida esteja em andamento, você esteja online como motorista ou o Meter Digital esteja ligado (veja Localização o tempo todo).\n\nVocê escolhe: se disser não, ainda pode reservar digitando o endereço de embarque.';
 
   @override
   String get kStoreReviewPermLocationBackgroundTitle =>
@@ -25707,7 +25707,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kStoreReviewPermCameraWhy =>
-      'A câmera abre só quando você toca num botão de câmera ou de escanear.\n\nPara que é usada:\n• Fotos dos seus documentos, como identidade, CNH, documento do veículo e licenças (motoristas).\n• A verificação por selfie ao vivo que confirma que é você mesmo.\n• Fotos de um pacote na coleta e na entrega, de um pet ou de algo esquecido num carro.\n• Fotos que você envia no chat.\n• Escanear códigos QR, como pagamentos com a carteira, o código de um motorista e códigos de indicação.\n\nQuem pode ver as fotos: documentos e selfies: só a equipe de análise do GET.ride, em armazenamento privado. Fotos do chat: a pessoa com quem você conversa, e nossa equipe de suporte se você relatar um problema. Fotos de pacotes: as pessoas daquela entrega e nossa equipe de suporte.\n\nVocê escolhe: se disser não, pode escolher uma foto que já tem e usar o resto do app.';
+      'A câmera abre só quando você toca num botão de câmera ou de escanear.\n\nPara que é usada:\n• Fotos dos seus documentos, como identidade, CNH, documento do veículo e permissões (motoristas).\n• A verificação por selfie ao vivo que confirma que é você mesmo.\n• Fotos de um pacote na coleta e na entrega, de um pet ou de algo esquecido num carro.\n• Fotos que você envia no chat.\n• Escanear códigos QR, como pagamentos com a carteira, o código de um motorista e códigos de indicação.\n\nQuem pode ver as fotos: documentos e selfies: só a equipe de análise do GET.ride, em armazenamento privado. Fotos do chat: a pessoa com quem você conversa, e nossa equipe de suporte se você relatar um problema. Fotos de pacotes: as pessoas daquela entrega e nossa equipe de suporte.\n\nVocê escolhe: se disser não, pode escolher uma foto que já tem e usar o resto do app.';
 
   @override
   String get kStoreReviewPermMicrophoneTitle => 'Microfone';
@@ -25721,7 +25721,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'As notificações avisam o que está acontecendo quando o GET.ride não está aberto na tela. Você recebe as do modo que está usando: passageiro ou motorista.\n\nSuas corridas (passageiros): ofertas de motoristas e o aceite do seu motorista; a chegada do motorista, o início e o fim da corrida; lembretes de corridas reservadas para mais tarde, contratações e viagens City to City; novidades de corridas que seu Family reserva ou paga.\n\nSeu trabalho (motoristas): novos pedidos de corrida, entrega e contratação perto de você, com um som para você não perder; um passageiro cancelando; lembretes de reservas para mais tarde que você aceitou; sua conta: aprovações, documentos perto de vencer, GET.credit e extratos.\n\nMensagens e chamadas: mensagens do chat e chamadas no app do seu motorista, passageiro ou da nossa equipe de suporte. Uma chamada do seu motorista ou passageiro pode tocar sobre a tela de bloqueio como uma ligação normal.\n\nDinheiro: pagamentos, gorjetas, transferências da carteira, recibos e extratos.\n\nSegurança: verificações de segurança da corrida e avisos da nossa equipe de segurança.\n\nNovidades e ofertas do GET.ride: anúncios e promoções ocasionais, às vezes só para sua região, como notificações e como SMS para o seu número. Desativadas a menos que você escolha \"Enviar novidades e ofertas\" abaixo; ative ou desative quando quiser em Configurações > Notificações > Novidades e ofertas, ou responda STOP a um SMS promocional. Mensagens de corrida, segurança, pagamento e conta sempre chegam.\n\nVocê escolhe: você pode desativar as notificações nas configurações do celular a qualquer momento. Se fizer isso, pode perder ofertas de motoristas, a chegada do seu motorista e, como motorista, novos pedidos.';
+      'As notificações avisam o que está acontecendo quando o GET.ride não está aberto na tela. Você recebe as do modo que está usando: passageiro ou motorista.\n\nSuas corridas (passageiros): ofertas de motoristas e o aceite do seu motorista; a chegada do motorista, o início e o fim da corrida; lembretes de corridas reservadas para mais tarde, aluguéis e corridas City to City; novidades de corridas que sua Family reserva ou paga.\n\nSeu trabalho (motoristas): novos pedidos de corrida, entrega e aluguel perto de você, com um som para você não perder; um passageiro cancelando; lembretes de reservas para mais tarde que você aceitou; sua conta: aprovações, documentos perto de vencer, GET.credit e extratos.\n\nMensagens e chamadas: mensagens do chat e chamadas no app do seu motorista, passageiro ou da nossa equipe de suporte. Uma chamada do seu motorista ou passageiro pode tocar sobre a tela de bloqueio como uma ligação normal.\n\nDinheiro: pagamentos, gorjetas, transferências da carteira, recibos e extratos.\n\nSegurança: verificações de segurança da corrida e avisos da nossa equipe de segurança.\n\nNovidades e ofertas do GET.ride: anúncios e promoções ocasionais, às vezes só para sua região, como notificações e como SMS para o seu número. Desativadas a menos que você escolha \"Enviar novidades e ofertas\" abaixo; ative ou desative quando quiser em Configurações > Notificações > Novidades e ofertas, ou responda STOP a um SMS promocional. Mensagens de corrida, segurança, pagamento e conta sempre chegam.\n\nVocê escolhe: você pode desativar as notificações nas configurações do celular a qualquer momento. Se fizer isso, pode perder ofertas de motoristas, a chegada do seu motorista e, como motorista, novos pedidos.';
 
   @override
   String get kStoreReviewPermBluetoothTitle =>
@@ -25771,7 +25771,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderFareAndVehiclesBody =>
-      'Cada tipo de veículo mostra a tarifa da viagem. Escolha um e a forma de pagamento.';
+      'Cada tipo de veículo mostra a tarifa da corrida. Escolha um e a forma de pagamento.';
 
   @override
   String get kStoreReviewTourRiderRequestARideTitle => 'Peça uma corrida';
@@ -25819,11 +25819,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
-      'Contratação por tempo e City to City';
+      'Aluguel por tempo e City to City';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
-      'No painel de reserva, \"Contratação por tempo\" reserva um motorista e um carro por hora, dia, semana ou mês, e City to City reserva uma viagem longa entre cidades. Motoristas de demonstração respondem aos dois.';
+      'No painel de reserva, \"Aluguel por tempo\" reserva um motorista e um carro por hora, dia, semana ou mês, e City to City reserva uma viagem longa entre cidades. Motoristas de demonstração respondem aos dois.';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightTitle =>
@@ -25831,7 +25831,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'No início, Entregador envia um pacote e Frete transporta mercadorias de van ou caminhão. Entregadores e motoristas de demonstração enviam ofertas e entregam.';
+      'No início, Entregas envia um pacote e Frete transporta mercadorias de van ou caminhão. Entregadores e motoristas de demonstração enviam ofertas e entregam.';
 
   @override
   String get kStoreReviewTourRiderChatAndCallTitle => 'Chat e chamada';
@@ -25943,11 +25943,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
-      'Documentos e licenças';
+      'Documentos e permissões';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
-      'A CNH, os documentos do veículo e as licenças do motorista, com as datas de validade, ficam aqui.';
+      'A CNH, os documentos do veículo e as permissões do motorista, com as datas de validade, ficam aqui.';
 
   @override
   String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
@@ -26073,7 +26073,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kAppPermissionsMicrophoneWhy =>
-      'Chamadas com seu motorista, passageiro ou suporte, mensagens de voz e gravação de áudio da viagem, se você ativar.';
+      'Chamadas com seu motorista, passageiro ou suporte, mensagens de voz e gravação de áudio da corrida, se você ativar.';
 
   @override
   String get kAppPermissionsCameraTitle => 'Câmera';
@@ -26116,7 +26116,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kAppPermissionsBackgroundDisclosure =>
-      'O GET.ride coleta dados de localização para permitir o acompanhamento de viagens, a segurança e as solicitações de corrida, mesmo quando o app está fechado ou não está em uso.\n\nQuando são coletados em segundo plano:\n• Durante uma viagem, para passageiros e motoristas: para que seu motorista ou passageiro, e nossa equipe de segurança, vejam onde o carro está, e o SOS possa compartilhar sua posição exata.\n• Enquanto você está online como motorista: para enviar solicitações de corrida perto de você, conectar você ao passageiro mais próximo e registrar a rota e a distância da viagem para a tarifa, o recibo e seus extratos.\n• Enquanto o Meter Digital está ligado (motoristas de táxi): para medir a viagem para a tarifa do taxímetro.\n• Motoristas que escolhem “Permitir o tempo todo” (“Sempre” no iPhone): localização aproximada a cada 15 minutos, mais ou menos, ou quando você se desloca cerca de 200 m, mesmo com o app fechado, para que nossa equipe de segurança e suporte possa ver onde você esteve por último se precisar de ajuda.\n• Passageiros: apenas durante sua própria viagem, do embarque ao desembarque. Onde o GET.ride oferece, você também pode ativar “Compartilhar minha última localização com a segurança do GET.ride quando o app está fechado” em Configurações: então os mesmos registros valem para você também, até você desativar. Desativado, a menos que você ative.\n\nQuem pode ver: seu motorista ou passageiro, apenas durante sua viagem, e a equipe de segurança e suporte do GET.ride (no mapa ao vivo). Nunca é vendida.\n\nVocê escolhe: pode mudar a qualquer momento nas configurações do celular. Com “Durante o uso do app”, os registros a cada 15 minutos nunca acontecem, e a localização só é coletada enquanto o GET.ride está aberto ou mostra que você está online, em uma viagem ou com o taxímetro ligado. Em alguns celulares, os motoristas podem precisar de “Sempre” para ficar online.';
+      'O GET.ride coleta dados de localização para permitir o acompanhamento de corridas, a segurança e as solicitações de corrida, mesmo quando o app está fechado ou não está em uso.\n\nQuando são coletados em segundo plano:\n• Durante uma corrida, para passageiros e motoristas: para que seu motorista ou passageiro, e nossa equipe de segurança, vejam onde o carro está, e o SOS possa compartilhar sua posição exata.\n• Enquanto você está online como motorista: para enviar solicitações de corrida perto de você, conectar você ao passageiro mais próximo e registrar a rota e a distância da corrida para a tarifa, o recibo e seus extratos.\n• Enquanto o Meter Digital está ligado (motoristas de táxi): para medir a corrida para a tarifa do taxímetro.\n• Motoristas que escolhem “Permitir o tempo todo” (“Sempre” no iPhone): localização aproximada a cada 15 minutos, mais ou menos, ou quando você se desloca cerca de 200 m, mesmo com o app fechado, para que nossa equipe de segurança e suporte possa ver onde você esteve por último se precisar de ajuda.\n• Passageiros: apenas durante sua própria corrida, do embarque ao desembarque. Onde o GET.ride oferece, você também pode ativar “Compartilhar minha última localização com a segurança do GET.ride quando o app está fechado” em Configurações: então os mesmos registros valem para você também, até você desativar. Desativado, a menos que você ative.\n\nQuem pode ver: seu motorista ou passageiro, apenas durante sua corrida, e a equipe de segurança e suporte do GET.ride (no mapa ao vivo). Nunca é vendida.\n\nVocê escolhe: pode mudar a qualquer momento nas configurações do celular. Com “Durante o uso do app”, os registros a cada 15 minutos nunca acontecem, e a localização só é coletada enquanto o GET.ride está aberto ou mostra que você está online, em uma corrida ou com o taxímetro ligado. Em alguns celulares, os motoristas podem precisar de “Sempre” para ficar online.';
 
   @override
   String get kAppPermissionsBlockServiceOffTitle => 'Ative a localização';
@@ -26149,7 +26149,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotPreciseMessage =>
-      'O GET.ride só tem permissão para sua localização aproximada, que pode estar a alguns quilômetros de onde você está. Isso é impreciso demais para encontrar seu local de embarque, mostrar os carros perto de você ou acompanhar uma viagem. Permita sua localização exata.';
+      'O GET.ride só tem permissão para sua localização aproximada, que pode estar a alguns quilômetros de onde você está. Isso é impreciso demais para encontrar seu local de embarque, mostrar os carros perto de você ou acompanhar uma corrida. Permita sua localização exata.';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitle =>
@@ -26157,7 +26157,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedMessage =>
-      'Para você ouvir as solicitações de corrida, as chamadas e as atualizações da viagem quando o GET.ride não está na tela.';
+      'Para você ouvir as solicitações de corrida, as chamadas e as atualizações da corrida quando o GET.ride não está na tela.';
 
   @override
   String get kAppPermissionsBlockNotificationsOffTitle =>
@@ -26165,7 +26165,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsOffMessage =>
-      'As notificações estão desativadas para o GET.ride, então você não ouviria solicitações de corrida, chamadas nem atualizações da viagem. Ative em Configurações.';
+      'As notificações estão desativadas para o GET.ride, então você não ouviria solicitações de corrida, chamadas nem atualizações da corrida. Ative em Configurações.';
 
   @override
   String get kAppPermissionsPathIosAlways =>
@@ -26335,7 +26335,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kRegionServiceSwitchesNotOfferedMessage(String service) {
-    return '$service não está disponível para embarques aqui. Escolha outro serviço para esta viagem.';
+    return '$service não está disponível para embarques aqui. Escolha outro serviço para esta corrida.';
   }
 
   @override
@@ -26588,7 +26588,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kTripCardActionChat => 'Chat';
 
   @override
-  String get kTripCardActionShare => 'Compartilhar viagem';
+  String get kTripCardActionShare => 'Compartilhar corrida';
 
   @override
   String get kTripCardActionSos => 'SOS';
@@ -26683,7 +26683,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get kTripCardOnTrip => 'Em viagem';
+  String get kTripCardOnTrip => 'Em corrida';
 
   @override
   String get kTripCardDrvToDropOff => 'A caminho do desembarque';
@@ -26817,10 +26817,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get kTripCardShareTrip => 'Compartilhe sua viagem';
+  String get kTripCardShareTrip => 'Compartilhe sua corrida';
 
   @override
-  String get kTripCardFamilyFollow => 'Sua Family pode acompanhar você ao vivo';
+  String get kTripCardFamilyFollow =>
+      'Sua família pode acompanhar você ao vivo';
 
   @override
   String get kTripCardOnWay => 'A caminho';
@@ -27034,34 +27035,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kVehicleInfoCountryChina => 'China';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'França';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'Alemanha';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => 'Indonésia';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'Itália';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'Japão';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => 'Malásia';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'Coreia do Sul';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => 'Tailândia';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => 'Reino Unido';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'Estados Unidos';
 
   @override
   String get kVehicleInfoDtcStored => 'Códigos armazenados';
@@ -27673,7 +27674,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kDocAuthenticityIdDocument => 'Documento de identidade';
 
   @override
-  String get kDocAuthenticityDriverPermit => 'Licença de motorista';
+  String get kDocAuthenticityDriverPermit => 'Permissão de motorista';
 
   @override
   String get kDocAuthenticityCompanyRegistration => 'Registro da empresa (SSM)';
@@ -28587,12 +28588,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kBusinessAccountsTripsOne(String count) {
-    return '$count viagem';
+    return '$count corrida';
   }
 
   @override
   String kBusinessAccountsTripsMany(String count) {
-    return '$count viagens';
+    return '$count corridas';
   }
 
   @override
@@ -28652,7 +28653,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kCityRideExtrasTipExpired =>
-      'O prazo para dar gorjeta nesta viagem já passou.';
+      'O prazo para dar gorjeta nesta corrida já passou.';
 
   @override
   String get kCityRideExtrasTipAmount =>
@@ -28663,7 +28664,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kCityRideExtrasTipOwnTrip =>
-      'Você não pode dar gorjeta na sua própria viagem.';
+      'Você não pode dar gorjeta na sua própria corrida.';
 
   @override
   String get kCityRideExtrasCoinUnavailable =>
@@ -29274,7 +29275,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Salva para o administrador comparar. Você está online.';
 
   @override
-  String get kPermitsStatusWith => 'Com licença';
+  String get kPermitsStatusWith => 'Com permissão';
 
   @override
   String get kPermitsStatusWithout => 'Sem';
@@ -29319,7 +29320,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kPermitsWaitingForReview => 'Aguardando análise';
 
   @override
-  String get kPermitsNoPermitYet => 'Ainda sem licença';
+  String get kPermitsNoPermitYet => 'Ainda sem permissão';
 
   @override
   String kPermitsYourPermitExpiresOn(String permit, String date) {
@@ -29327,10 +29328,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get kPermitsNewWillAppear => 'A nova licença vai aparecer aqui.';
+  String get kPermitsNewWillAppear => 'A nova permissão vai aparecer aqui.';
 
   @override
-  String get kPermitsUploadRenewed => 'Envie a licença renovada em Documentos.';
+  String get kPermitsUploadRenewed =>
+      'Envie a permissão renovada em Documentos.';
 
   @override
   String kPermitsExpiredCantGoOnline(String permit) {
@@ -29397,7 +29399,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kRouteEstimateRoadExplainer =>
-      'Distância pela estrada e tempo habitual de viagem. O trânsito ao vivo não estava disponível para esta viagem';
+      'Distância pela estrada e tempo habitual de viagem. O trânsito ao vivo não estava disponível para esta corrida';
 
   @override
   String get kRouteEstimateWazeSpoken =>
@@ -29544,7 +29546,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'GET.coin não pode ser usado agora.';
 
   @override
-  String get kRidePaymentNotComplete => 'A viagem ainda não foi concluída.';
+  String get kRidePaymentNotComplete => 'A corrida ainda não foi concluída.';
 
   @override
   String get kRidePaymentSignIn => 'Entre novamente para pagar esta corrida.';
@@ -29666,20 +29668,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kProvidedPermitsUploaded => 'Enviada pelo GET.ride';
 
   @override
-  String get kProvidedPermitsVehiclePermit => 'Licença do veículo';
+  String get kProvidedPermitsVehiclePermit => 'Permissão do veículo';
 
   @override
   String kDriverPermitIcMismatch(String permitIc, String profileIc) {
-    return 'O número IC da sua licença de taxista ($permitIc) não confere com seu perfil ($profileIc). Atualize seus documentos para que confiram.';
+    return 'O número IC da sua permissão de taxista ($permitIc) não confere com seu perfil ($profileIc). Atualize seus documentos para que confiram.';
   }
 
   @override
   String get kDriverPermitExpired =>
-      'Sua licença de taxista venceu. Renove e envie a nova licença.';
+      'Sua permissão de taxista venceu. Renove e envie a nova permissão.';
 
   @override
   String kDriverPermitPlateMismatch(String plate, String permitPlate) {
-    return 'O veículo que você está dirigindo ($plate) não é o da sua licença ($permitPlate). Escolha o veículo correspondente.';
+    return 'O veículo que você está dirigindo ($plate) não é o da sua permissão ($permitPlate). Escolha o veículo correspondente.';
   }
 
   @override
@@ -29738,31 +29740,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kRideSafetyClaim =>
-      'Para solicitar: relate a viagem abaixo. Os detalhes da cobertura são definidos pelo administrador por região.';
+      'Para solicitar: relate a corrida abaixo. Os detalhes da cobertura são definidos pelo administrador por região.';
 
   @override
   String kRideSafetyClaimCall(String hotline) {
-    return 'Para solicitar: relate a viagem abaixo ou ligue para $hotline. Os detalhes da cobertura são definidos pelo administrador por região.';
+    return 'Para solicitar: relate a corrida abaixo ou ligue para $hotline. Os detalhes da cobertura são definidos pelo administrador por região.';
   }
 
   @override
   String kRideSafetyClaimWithinOne(String days) {
-    return 'Para solicitar: relate a viagem abaixo em até $days dia. Os detalhes da cobertura são definidos pelo administrador por região.';
+    return 'Para solicitar: relate a corrida abaixo em até $days dia. Os detalhes da cobertura são definidos pelo administrador por região.';
   }
 
   @override
   String kRideSafetyClaimWithinMany(String days) {
-    return 'Para solicitar: relate a viagem abaixo em até $days dias. Os detalhes da cobertura são definidos pelo administrador por região.';
+    return 'Para solicitar: relate a corrida abaixo em até $days dias. Os detalhes da cobertura são definidos pelo administrador por região.';
   }
 
   @override
   String kRideSafetyClaimCallWithinOne(String hotline, String days) {
-    return 'Para solicitar: relate a viagem abaixo ou ligue para $hotline em até $days dia. Os detalhes da cobertura são definidos pelo administrador por região.';
+    return 'Para solicitar: relate a corrida abaixo ou ligue para $hotline em até $days dia. Os detalhes da cobertura são definidos pelo administrador por região.';
   }
 
   @override
   String kRideSafetyClaimCallWithinMany(String hotline, String days) {
-    return 'Para solicitar: relate a viagem abaixo ou ligue para $hotline em até $days dias. Os detalhes da cobertura são definidos pelo administrador por região.';
+    return 'Para solicitar: relate a corrida abaixo ou ligue para $hotline em até $days dias. Os detalhes da cobertura são definidos pelo administrador por região.';
   }
 
   @override
@@ -29770,17 +29772,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return 'Motorista licenciado: $permit.';
+    return 'Motorista com permissão: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return 'Motorista licenciado por $issuer: $permit.';
+    return 'Motorista com permissão de $issuer: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return 'Motorista licenciado: $permit válida até $date.';
+    return 'Motorista com permissão: $permit válida até $date.';
   }
 
   @override
@@ -29789,17 +29791,17 @@ class AppLocalizationsPt extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return 'Motorista licenciado por $issuer: $permit válida até $date.';
+    return 'Motorista com permissão de $issuer: $permit válida até $date.';
   }
 
   @override
   String get kRideSafetyThisDriver => 'este motorista';
 
   @override
-  String get kRideSafetyCoveredTitle => 'Você estava coberto nesta viagem';
+  String get kRideSafetyCoveredTitle => 'Você estava coberto nesta corrida';
 
   @override
-  String get kRideSafetyPermitTitle => 'A licença do seu motorista';
+  String get kRideSafetyPermitTitle => 'A permissão do seu motorista';
 
   @override
   String get kRideSafetyReportSent =>
@@ -30081,7 +30083,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kMygigExtrasStatusDriver(String driver, String amount) {
-    return 'Enviado para $driver. Ele vê a viagem e o mesmo preço, $amount, e precisa marcar que aceita pelo preço combinado.';
+    return 'Enviado para $driver. Ele vê a corrida e o mesmo preço, $amount, e precisa marcar que aceita pelo preço combinado.';
   }
 
   @override
@@ -30279,7 +30281,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kFreightSuggested(String low, String high) {
-    return 'Sugerido: $low a $high para esta viagem e veículo.';
+    return 'Sugerido: $low a $high para esta corrida e veículo.';
   }
 
   @override
@@ -30361,7 +30363,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kPartnerReviewGroupCompany => 'Sua empresa';
 
   @override
-  String get kPartnerReviewGroupDriverPermit => 'Licença de motorista';
+  String get kPartnerReviewGroupDriverPermit => 'Permissão de motorista';
 
   @override
   String get kPartnerReviewGroupServices => 'Tipo de Partner Service';
@@ -30376,7 +30378,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kPartnerReviewGroupServiceDocs => 'Documentos do serviço';
 
   @override
-  String get kPartnerReviewGroupVehiclePermits => 'Licenças do veículo';
+  String get kPartnerReviewGroupVehiclePermits => 'Permissões do veículo';
 
   @override
   String kPartnerReviewFilesAdded(String added, String total) {
@@ -30486,12 +30488,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kFamilyPayWithTrip(String host, String trip, String services) {
-    return 'Você pode pagar com a GET.wallet de $host e $trip por viagem, para $services.';
+    return 'Você pode pagar com a GET.wallet de $host e $trip por corrida, para $services.';
   }
 
   @override
   String kFamilyPayWithTripS(String host, String trip, String services) {
-    return 'Você pode pagar com a GET.wallet de $host e $trip por viagem, para $services.';
+    return 'Você pode pagar com a GET.wallet de $host e $trip por corrida, para $services.';
   }
 
   @override
@@ -30501,7 +30503,7 @@ class AppLocalizationsPt extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'Você pode pagar com a GET.wallet de $host, até $month por mês e $trip por viagem, para $services.';
+    return 'Você pode pagar com a GET.wallet de $host, até $month por mês e $trip por corrida, para $services.';
   }
 
   @override
@@ -30511,17 +30513,17 @@ class AppLocalizationsPt extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'Você pode pagar com a GET.wallet de $host, até $month por mês e $trip por viagem, para $services.';
+    return 'Você pode pagar com a GET.wallet de $host, até $month por mês e $trip por corrida, para $services.';
   }
 
   @override
   String kFamilyTermsNever(String host) {
-    return '$host não vê sua localização. $host vê as viagens que a família paga.';
+    return '$host não vê sua localização. $host vê as corridas que a família paga.';
   }
 
   @override
   String kFamilyTermsRide(String host) {
-    return '$host vê sua localização enquanto você está em uma corrida paga pela família, e essas viagens. Um selo “Compartilhado com a família” aparece sempre que isso está ativo.';
+    return '$host vê sua localização enquanto você está em uma corrida paga pela família, e essas corridas. Um selo “Compartilhado com a família” aparece sempre que isso está ativo.';
   }
 
   @override
@@ -30660,7 +30662,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kFamilyErrRideLimit =>
-      'Isso passa do limite da Family para uma viagem.';
+      'Isso passa do limite da Family para uma corrida.';
 
   @override
   String get kFamilyErrLimitReached =>
@@ -30687,15 +30689,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kFamilyErrOnlyForMember =>
-      'O pagamento da Family é para a própria viagem de um membro.';
+      'O pagamento da Family é para a própria corrida de um membro.';
 
   @override
   String get kFamilyErrWomenDriversOnly =>
-      'É a viagem de uma criança: só motoristas mulheres podem aceitá-la.';
+      'É a corrida de uma criança: só motoristas mulheres podem aceitá-la.';
 
   @override
   String get kFamilyErrPickupCodeNeeded =>
-      'Digite o código de embarque da criança para iniciar a viagem.';
+      'Digite o código de embarque da criança para iniciar a corrida.';
 
   @override
   String get kFamilyErrFull => 'Sua Family está cheia. Peça mais membros.';
@@ -30719,7 +30721,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kFamilyErrPerRideChoice =>
-      'Escolha um dos limites por viagem oferecidos.';
+      'Escolha um dos limites por corrida oferecidos.';
 
   @override
   String get kFamilyErrLocationNotAllowed =>
@@ -30746,7 +30748,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kFamilyErrCodeUsed => 'A criança já foi buscada.';
 
   @override
-  String get kFamilyErrNotFamilyTrip => 'A Family não paga esta viagem.';
+  String get kFamilyErrNotFamilyTrip => 'A Family não paga esta corrida.';
 
   @override
   String get kFamilyErrGone => 'Esta Family não existe mais.';
@@ -30758,11 +30760,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kFamilyErrUnknownService => 'Escolha serviços da lista.';
 
   @override
-  String get kFamilyErrFixed => 'Não é possível mudar para quem é a viagem.';
+  String get kFamilyErrFixed => 'Não é possível mudar para quem é a corrida.';
 
   @override
   String get kFamilyErrBusiness =>
-      'Uma viagem a trabalho é paga pela empresa, não pela Family.';
+      'Uma corrida a trabalho é paga pela empresa, não pela Family.';
 
   @override
   String get kFamilyInvited => 'Convidado';
@@ -30850,7 +30852,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kModelsStatusArrived => 'O motorista chegou';
 
   @override
-  String get kModelsStatusOnTrip => 'Em viagem';
+  String get kModelsStatusOnTrip => 'Em corrida';
 
   @override
   String get kModelsStatusCompleted => 'Concluída';
@@ -31119,18 +31121,18 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get kRideRatingTooLate => 'Já é tarde para avaliar esta viagem.';
+  String get kRideRatingTooLate => 'Já é tarde para avaliar esta corrida.';
 
   @override
   String get kRideRatingNotFinished =>
-      'Você pode avaliar a viagem quando ela terminar.';
+      'Você pode avaliar a corrida quando ela terminar.';
 
   @override
   String get kRideRatingChooseStars => 'Escolha de 1 a 5 estrelas.';
 
   @override
   String get kRideRatingOnlyPassenger =>
-      'Só o passageiro pode avaliar esta viagem.';
+      'Só o passageiro pode avaliar esta corrida.';
 
   @override
   String get kRideRatingSaveFailed =>
@@ -31307,7 +31309,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kPartnerOnboardingYourCompany => 'Sua empresa';
 
   @override
-  String get kPartnerOnboardingDriverPermit => 'Licença de motorista';
+  String get kPartnerOnboardingDriverPermit => 'Permissão de motorista';
 
   @override
   String get kPartnerOnboardingRegisterVehicle => 'Registrar veículo';
@@ -31456,30 +31458,30 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kRegistrationRulesAddCompany => 'Adicionar empresa';
 
   @override
-  String get kRegistrationRulesDriverPermitLower => 'licença de motorista';
+  String get kRegistrationRulesDriverPermitLower => 'permissão de motorista';
 
   @override
   String get kRegistrationRulesUploadPermitTitle =>
-      'Envie sua licença de motorista';
+      'Envie sua permissão de motorista';
 
   @override
   String kRegistrationRulesUploadPermitTitleNamed(String permit) {
-    return 'Envie sua licença de motorista ($permit)';
+    return 'Envie sua permissão de motorista ($permit)';
   }
 
   @override
   String kRegistrationRulesPermitExpiredOn(String permit, String date) {
-    return 'Seu $permit venceu em $date: uma licença vencida conta como ausente. Envie a nova, com a data de validade visível, e envie outra vez.';
+    return 'Sua $permit venceu em $date: uma permissão vencida conta como ausente. Envie a nova, com a data de validade visível, e envie outra vez.';
   }
 
   @override
   String kRegistrationRulesPermitExpired(String permit) {
-    return 'Seu $permit venceu: uma licença vencida conta como ausente. Envie a nova, com a data de validade visível, e envie outra vez.';
+    return 'Sua $permit venceu: uma permissão vencida conta como ausente. Envie a nova, com a data de validade visível, e envie outra vez.';
   }
 
   @override
   String kRegistrationRulesPermitNoExpiry(String permit) {
-    return 'Digite a data de validade do seu $permit como está no cartão e envie outra vez.';
+    return 'Digite a data de validade da sua $permit como está no cartão e envie outra vez.';
   }
 
   @override
@@ -31488,7 +31490,7 @@ class AppLocalizationsPt extends AppLocalizations {
     String place,
     String permit,
   ) {
-    return '$type em $place precisa de um $permit. Envie uma foto da frente, com a data de validade visível, e envie outra vez.';
+    return '$type em $place precisa de uma $permit. Envie uma foto da frente, com a data de validade visível, e envie outra vez.';
   }
 
   @override
@@ -31555,11 +31557,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get kRegistrationRulesDriverPermit => 'Licença de motorista';
+  String get kRegistrationRulesDriverPermit => 'Permissão de motorista';
 
   @override
   String kRegistrationRulesDriverPermitNamed(String permit) {
-    return 'Licença de motorista ($permit)';
+    return 'Permissão de motorista ($permit)';
   }
 
   @override
@@ -31569,7 +31571,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kRegistrationRulesPermitExpiry =>
-      'Validade da licença de motorista';
+      'Validade da permissão de motorista';
 
   @override
   String get kRegistrationRulesTypeExpiry => 'Digite a data de validade';
@@ -31585,11 +31587,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get kRegistrationRulesVehiclePermit => 'Licença do veículo';
+  String get kRegistrationRulesVehiclePermit => 'Permissão do veículo';
 
   @override
   String kRegistrationRulesVehiclePermitNamed(String permit) {
-    return 'Licença do veículo ($permit)';
+    return 'Permissão do veículo ($permit)';
   }
 
   @override
@@ -31665,7 +31667,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kUserGuideTheTabsBody =>
-      'Corrida reserva uma viagem, Corridas lista seu histórico, Carteira guarda seus saldos, Dirigir é para parceiros, e Conta tem seu perfil, segurança e configurações.';
+      'Corrida reserva uma corrida, Corridas lista seu histórico, Carteira guarda seus saldos, Dirigir é para parceiros, e Conta tem seu perfil, segurança e configurações.';
 
   @override
   String get kUserGuideSectionRiding => 'Viajar';
@@ -31692,11 +31694,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Onde ofertas são permitidas, um motorista pode propor outro preço. Aceite, recuse ou aumente sua tarifa para atrair um motorista mais rápido.';
 
   @override
-  String get kUserGuideDuringTheTripTitle => 'Durante a viagem';
+  String get kUserGuideDuringTheTripTitle => 'Durante a corrida';
 
   @override
   String get kUserGuideDuringTheTripBody =>
-      'A tela da corrida mostra seu motorista, o carro dele e onde ele está no mapa. Diga ao motorista seu código da viagem quando ele chegar. Use SOS · Emergência para ligar para o 999 ou alertar seus contatos de emergência com sua localização.';
+      'A tela da corrida mostra seu motorista, o carro dele e onde ele está no mapa. Diga ao motorista seu código da corrida quando ele chegar. Use SOS · Emergência para ligar para o 999 ou alertar seus contatos de emergência com sua localização.';
 
   @override
   String get kUserGuideCancellingTitle => 'Cancelamento';
@@ -31710,10 +31712,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kUserGuideRewardsBody =>
-      'Viagens concluídas podem render GET.coin. Resgate na tela da viagem ou no recibo.';
+      'Corridas concluídas podem render GET.coin. Resgate na tela da corrida ou no recibo.';
 
   @override
-  String get kUserGuideSectionTrips => 'Viagens';
+  String get kUserGuideSectionTrips => 'Corridas';
 
   @override
   String get kUserGuideHistoryAndReceiptsTitle => 'Histórico e recibos';
@@ -31775,14 +31777,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kUserGuideDestinationModeBody =>
-      'Defina para onde está indo e ative: viagens que deixam você pelo menos 2 km mais perto aparecem primeiro, e o aceite automático só aceita essas.';
+      'Defina para onde está indo e ative: corridas que deixam você pelo menos 2 km mais perto aparecem primeiro, e o aceite automático só aceita essas.';
 
   @override
-  String get kUserGuideOnATripTitle => 'Em viagem';
+  String get kUserGuideOnATripTitle => 'Em corrida';
 
   @override
   String get kUserGuideOnATripBody =>
-      'Navegar abre o app de navegação escolhido (Configurações > App de navegação). Marque a chegada, confira o código da viagem do passageiro, inicie e conclua a viagem. A comissão é cobrada no GET.credit quando a viagem termina.';
+      'Navegar abre o app de navegação escolhido (Configurações > App de navegação). Marque a chegada, confira o código da corrida do passageiro, inicie e conclua a corrida. A comissão é cobrada no GET.credit quando a corrida termina.';
 
   @override
   String get kUserGuideSharedVehiclesTitle => 'Veículos compartilhados';
@@ -31806,7 +31808,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kUserGuideEndingAHireBody =>
-      'FIM para o taxímetro. Depois registre passageiros, bagagem, pedágios e se houve aeroporto, e imprima ou compartilhe o recibo.';
+      'ENCERRAR para o taxímetro. Depois registre passageiros, bagagem, pedágios e se houve aeroporto, e imprima ou compartilhe o recibo.';
 
   @override
   String get kUserGuideReadersAndPrintersTitle => 'Leitores e impressoras';
@@ -31831,7 +31833,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kUserGuideVoiceProtectionBody =>
-      'Quando ativado, o áudio da viagem é gravado no seu celular quando a corrida começa e fica guardado lá por 24 horas. Só é enviado à nossa equipe se uma corrida for denunciada e um agente pedir. Enquanto grava, seu passageiro vê um aviso na tela da viagem.';
+      'Quando ativado, o áudio da corrida é gravado no seu celular quando a corrida começa e fica guardado lá por 24 horas. Só é enviado à nossa equipe se uma corrida for denunciada e um agente pedir. Enquanto grava, seu passageiro vê um aviso na tela da corrida.';
 
   @override
   String get kUserGuideSectionAccountAndSettings => 'Conta e configurações';
@@ -32158,7 +32160,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kDispatchFree => 'Livre';
 
   @override
-  String get kDispatchOnATrip => 'Em viagem';
+  String get kDispatchOnATrip => 'Em corrida';
 
   @override
   String get kDispatchOffline => 'Offline';
@@ -32335,7 +32337,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wRouteTitleTripHistory => 'Histórico de viagens';
 
   @override
-  String get wRouteTitleMyPermit => 'Minha licença';
+  String get wRouteTitleMyPermit => 'Minha permissão';
 
   @override
   String get wRouteTitleServices => 'Serviços';
@@ -32380,7 +32382,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wRouteTitleBecomeAPartner => 'Torne-se parceiro';
 
   @override
-  String get wRouteTitleTaxiPermit => 'Licença de táxi';
+  String get wRouteTitleTaxiPermit => 'Permissão de táxi';
 
   @override
   String get wRouteTitleStatements => 'Extratos';
@@ -32389,7 +32391,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wRouteTitleMyRatings => 'Minhas avaliações';
 
   @override
-  String get wRouteTitleCurrentTrip => 'Viagem atual';
+  String get wRouteTitleCurrentTrip => 'Corrida atual';
 
   @override
   String get wRouteTitleMyVehicles => 'Meus veículos';
@@ -32416,7 +32418,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wRouteTitleSharedRide => 'Corrida compartilhada';
 
   @override
-  String get wRouteTitleYourTrip => 'Sua viagem';
+  String get wRouteTitleYourTrip => 'Sua corrida';
 
   @override
   String get wRouteTitleVerifyStatement => 'Verificar extrato';
@@ -32791,7 +32793,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wRideRatingCardEdit => 'Editar';
 
   @override
-  String get wRideRatingCardHowWas => 'Como foi sua viagem?';
+  String get wRideRatingCardHowWas => 'Como foi sua corrida?';
 
   @override
   String get wRideRatingCardOneStar => '1 estrela';
@@ -32911,7 +32913,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get wPermitBoardViewCouldNotLoad =>
-      'Não foi possível carregar as licenças';
+      'Não foi possível carregar as permissões';
 
   @override
   String get wPermitBoardViewPending => 'Pendentes';
@@ -32923,31 +32925,32 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wPermitBoardViewApproved => 'Aprovadas';
 
   @override
-  String get wPermitBoardViewSearchHint => 'Buscar placa, motorista ou licença';
+  String get wPermitBoardViewSearchHint =>
+      'Buscar placa, motorista ou permissão';
 
   @override
   String get wPermitBoardViewNothingMatches => 'Nada corresponde.';
 
   @override
-  String get wPermitBoardViewNoRequests => 'Nenhum pedido de licença';
+  String get wPermitBoardViewNoRequests => 'Nenhum pedido de permissão';
 
   @override
   String get wPermitBoardViewNoRequestsBody =>
-      'Os motoristas pedem uma licença de veículo que falta em Minha licença. Veículos cuja isenção temporária terminou sem licença também aparecem aqui.';
+      'Os motoristas pedem uma permissão de veículo que falta em Minha permissão. Veículos cuja isenção temporária terminou sem permissão também aparecem aqui.';
 
   @override
   String get wPermitBoardViewNoTemporary => 'Nenhuma isenção temporária';
 
   @override
   String get wPermitBoardViewNoTemporaryBody =>
-      'Veículos autorizados a ficar online sem licença por um tempo aparecem aqui.';
+      'Veículos autorizados a ficar online sem permissão por um tempo aparecem aqui.';
 
   @override
-  String get wPermitBoardViewNoApproved => 'Nenhuma licença aprovada';
+  String get wPermitBoardViewNoApproved => 'Nenhuma permissão aprovada';
 
   @override
   String get wPermitBoardViewNoApprovedBody =>
-      'As licenças de veículo registradas aparecem aqui.';
+      'As permissões de veículo registradas aparecem aqui.';
 
   @override
   String get wPermitBoardViewTheVehicle => 'o veículo';
@@ -32975,7 +32978,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String wPermitBoardViewEndBody(String vehicle) {
-    return '$vehicle vai precisar da licença para ficar online de novo. O motorista será avisado.';
+    return '$vehicle vai precisar da permissão para ficar online de novo. O motorista será avisado.';
   }
 
   @override
@@ -32989,7 +32992,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Isenção encerrada. O motorista foi avisado.';
 
   @override
-  String get wPermitBoardViewPermitLower => 'licença';
+  String get wPermitBoardViewPermitLower => 'permissão';
 
   @override
   String wPermitBoardViewRevokeQ(String permit) {
@@ -32998,7 +33001,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokeBody(String vehicle) {
-    return 'Ela é removida de $vehicle. Onde a licença é obrigatória, o motorista não pode ficar online até enviar uma nova ou receber uma isenção. O motorista será avisado.';
+    return 'Ela é removida de $vehicle. Onde a permissão é obrigatória, o motorista não pode ficar online até enviar uma nova ou receber uma isenção. O motorista será avisado.';
   }
 
   @override
@@ -33006,12 +33009,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokedExempt(String date) {
-    return 'Licença revogada. Isenção temporária até $date. O motorista foi avisado.';
+    return 'Permissão revogada. Isenção temporária até $date. O motorista foi avisado.';
   }
 
   @override
   String get wPermitBoardViewRevoked =>
-      'Licença revogada. O motorista foi avisado.';
+      'Permissão revogada. O motorista foi avisado.';
 
   @override
   String get wPermitBoardViewErrSettled => 'Este pedido já foi resolvido.';
@@ -33022,7 +33025,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get wPermitBoardViewErrNotFound =>
-      'Essa licença não está mais registrada.';
+      'Essa permissão não está mais registrada.';
 
   @override
   String get wPermitBoardViewErrBadDays => 'Escolha entre 1 e 365 dias.';
@@ -33093,10 +33096,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wPermitBoardViewTemporaryExemption => 'Isenção temporária';
 
   @override
-  String get wPermitBoardViewVehiclePermit => 'Licença do veículo';
+  String get wPermitBoardViewVehiclePermit => 'Permissão do veículo';
 
   @override
-  String get wPermitBoardViewUpload => 'Enviar licença (imagem ou PDF)';
+  String get wPermitBoardViewUpload => 'Enviar permissão (imagem ou PDF)';
 
   @override
   String get wPermitBoardViewChangeDays => 'Mudar dias de isenção';
@@ -33109,14 +33112,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Você não pode dar isenções para este veículo.';
 
   @override
-  String get wPermitBoardViewViewPermit => 'Ver licença';
+  String get wPermitBoardViewViewPermit => 'Ver permissão';
 
   @override
   String get wPermitBoardViewRevokeAndExempt => 'Revogar e dar isenção';
 
   @override
   String get wPermitBoardViewCantRevoke =>
-      'Você não pode revogar as licenças deste veículo.';
+      'Você não pode revogar as permissões deste veículo.';
 
   @override
   String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
@@ -33125,7 +33128,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String wPermitBoardViewExemptDaysBody(String vehicle) {
-    return '$vehicle pode ficar online sem a licença por:';
+    return '$vehicle pode ficar online sem a permissão por:';
   }
 
   @override
@@ -33295,14 +33298,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get setNewsOffersCardText =>
-      'Anúncios e promoções da GET.ride, por notificação e por SMS. Desativado, a menos que você ative. Responda STOP a um SMS promocional para desativar. Mensagens de viagem, segurança, pagamento e conta sempre chegam.';
+      'Anúncios e promoções da GET.ride, por notificação e por SMS. Desativado, a menos que você ative. Responda STOP a um SMS promocional para desativar. Mensagens de corrida, segurança, pagamento e conta sempre chegam.';
 
   @override
   String get setNavigationAppCardTitle => 'App de navegação';
 
   @override
   String get setNavigationAppCardSubtitle =>
-      'Aberto por Navegar durante uma viagem.';
+      'Aberto por Navegar durante uma corrida.';
 
   @override
   String get setNavigationAppCardWazeNotInstalled => 'Não instalado';
@@ -33335,7 +33338,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Começa quando um motorista aceita e termina no embarque. Só é enviada enquanto a GET.ride está aberta; uma posição com mais de um minuto não é mostrada.';
 
   @override
-  String get setShowLocationScreenTripTitle => 'Durante a viagem';
+  String get setShowLocationScreenTripTitle => 'Durante a corrida';
 
   @override
   String get setShowLocationScreenTripBody =>
@@ -33374,7 +33377,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get setShowLocationScreenOffNote =>
-      'Seu motorista vai apenas ao ponto de embarque. Durante a viagem, sua localização continua sendo usada para verificações de segurança, sem aparecer para o motorista.';
+      'Seu motorista vai apenas ao ponto de embarque. Durante a corrida, sua localização continua sendo usada para verificações de segurança, sem aparecer para o motorista.';
 
   @override
   String get setBlockedDriversScreenTitle => 'Motoristas bloqueados';
@@ -33390,7 +33393,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String setBlockedDriversScreenIntro(String count) {
-    return 'Um motorista que você bloquear não verá seus pedidos e não poderá enviar ofertas. Ele não é avisado. Você pode bloquear até $count motoristas, pelo recibo de uma viagem.';
+    return 'Um motorista que você bloquear não verá seus pedidos e não poderá enviar ofertas. Ele não é avisado. Você pode bloquear até $count motoristas, pelo recibo de uma corrida.';
   }
 
   @override
@@ -33398,7 +33401,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get setBlockedDriversScreenEmptyMessage =>
-      'Bloqueie um motorista pelo recibo de uma viagem com ele.';
+      'Bloqueie um motorista pelo recibo de uma corrida com ele.';
 
   @override
   String get setBlockedDriversScreenSearch => 'Buscar motoristas bloqueados';
@@ -33986,7 +33989,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String mCityCancelPartsFeeNote(String fee) {
-    return 'Cancelar agora custa $fee, pago ao seu motorista pela GET.wallet (ou somado à sua próxima viagem). \"O motorista não está se movendo\" e \"O carro não confere\" são sempre gratuitos.';
+    return 'Cancelar agora custa $fee, pago ao seu motorista pela GET.wallet (ou somado à sua próxima corrida). \"O motorista não está se movendo\" e \"O carro não confere\" são sempre gratuitos.';
   }
 
   @override
@@ -34142,22 +34145,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mTripHistoryViewLoadError =>
-      'Não foi possível carregar suas viagens';
+      'Não foi possível carregar suas corridas';
 
   @override
   String get mTripHistoryViewTryAgain => 'Tentar de novo';
 
   @override
-  String get mTripHistoryViewNoTrips => 'Nenhuma viagem ainda';
+  String get mTripHistoryViewNoTrips => 'Nenhuma corrida ainda';
 
   @override
   String mTripHistoryViewNoFilteredTrips(String filter) {
-    return 'Nenhuma viagem $filter';
+    return 'Nenhuma corrida $filter';
   }
 
   @override
   String get mTripHistoryViewDriverEmpty =>
-      'As viagens que você dirigir aparecerão aqui.';
+      'As corridas que você dirigir aparecerão aqui.';
 
   @override
   String get mTripHistoryViewRiderEmpty =>
@@ -34275,7 +34278,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mVoiceProtectionControllerMicOff =>
-      'O acesso ao microfone está desativado, então esta viagem não está sendo gravada.';
+      'O acesso ao microfone está desativado, então esta corrida não está sendo gravada.';
 
   @override
   String get mVoiceProtectionControllerStartFailed =>
@@ -34333,7 +34336,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String mHirePartsLonger(String time) {
-    return 'A contratação ficou $time mais longa.';
+    return 'O aluguel ficou $time mais longo.';
   }
 
   @override
@@ -34358,7 +34361,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mHirePartsClockStarts =>
-      'O relógio começa quando você inicia a viagem.';
+      'O relógio começa quando você inicia a corrida.';
 
   @override
   String mHirePartsKmIncluded(String km, String rate) {
@@ -34379,10 +34382,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mHirePartsAskExtend => 'Pedir prorrogação';
 
   @override
-  String get mHirePartsEndHire => 'Encerrar contratação';
+  String get mHirePartsEndHire => 'Encerrar aluguel';
 
   @override
-  String get mHirePartsEndTitle => 'Encerrar a contratação';
+  String get mHirePartsEndTitle => 'Encerrar o aluguel';
 
   @override
   String mHirePartsKmAreIncluded(String km) {
@@ -34390,7 +34393,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get mHirePartsKmDriven => 'Km rodados nesta contratação';
+  String get mHirePartsKmDriven => 'Km rodados neste aluguel';
 
   @override
   String get mHirePartsMeasured => 'Medido pelo app';
@@ -34402,11 +34405,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mHirePartsCancel => 'Cancelar';
 
   @override
-  String get mHirePartsTakeHire => 'Aceitar contratação por hora';
+  String get mHirePartsTakeHire => 'Aceitar aluguel por hora';
 
   @override
   String get mHirePartsTakeHireHint =>
-      'Os passageiros contratam você e seu carro por hora, a preço fixo. Você fica com eles até o tempo acabar.';
+      'Os passageiros alugam você e seu carro por hora, a preço fixo. Você fica com eles até o tempo acabar.';
 
   @override
   String get mMultiHirePartsOneDay => '1 dia';
@@ -34548,7 +34551,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get mFreightPartsKeepTrip => 'Manter a viagem';
+  String get mFreightPartsKeepTrip => 'Manter a corrida';
 
   @override
   String get mFreightPartsAskToCancel => 'Pedir para cancelar';
@@ -34772,7 +34775,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wAppIconChangedContinue => 'Continuar';
 
   @override
-  String get wPermitViewsViewPermit => 'Ver licença';
+  String get wPermitViewsViewPermit => 'Ver permissão';
 
   @override
   String get wPermitViewsClose => 'Fechar';
@@ -34974,7 +34977,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wSideMenuServices => 'Serviços';
 
   @override
-  String get wSideMenuMyPermit => 'Minha licença';
+  String get wSideMenuMyPermit => 'Minha permissão';
 
   @override
   String get wSideMenuStandGroups => 'Grupos de pontos';
@@ -35032,11 +35035,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível fazer a chamada. Verifique sua conexão e tente de novo.';
 
   @override
-  String get kRiderRatingTripOne => '1 corrida';
+  String get kRiderRatingTripOne => '1 corrida';
 
   @override
   String kRiderRatingTripsMany(String count) {
-    return '$count corridas';
+    return '$count corridas';
   }
 
   @override
@@ -35205,7 +35208,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kHourlyHireTitle(String hours) {
-    return 'Contratação por hora · $hours';
+    return 'Aluguel por hora · $hours';
   }
 
   @override
@@ -35233,7 +35236,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kHourlyHireLine(String hours) {
-    return 'Contratação por hora $hours';
+    return 'Aluguel por hora $hours';
   }
 
   @override
@@ -35243,11 +35246,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHourlyHireErrOff =>
-      'A contratação de motorista por hora não está disponível.';
+      'O aluguel de motorista por hora não está disponível.';
 
   @override
   String get kHourlyHireErrServiceOff =>
-      'Este veículo não pode ser contratado por hora aqui. Escolha outro.';
+      'Este veículo não pode ser alugado por hora aqui. Escolha outro.';
 
   @override
   String get kHourlyHireErrNoRate =>
@@ -35259,23 +35262,23 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kHourlyHireErrCash =>
-      'A contratação por hora é paga no app. Escolha GET.wallet.';
+      'O aluguel por hora é pago no app. Escolha GET.wallet.';
 
   @override
   String get kHourlyHireErrNowOff =>
-      'A contratação por hora só pode ser reservada para mais tarde.';
+      'O aluguel por hora só pode ser reservado para mais tarde.';
 
   @override
   String get kHourlyHireErrLaterOff =>
-      'A contratação por hora não pode ser reservada para mais tarde.';
+      'O aluguel por hora não pode ser reservado para mais tarde.';
 
   @override
   String get kHourlyHireErrBusiness =>
-      'Esta contratação não pode ser cobrada em uma conta empresarial.';
+      'Este aluguel não pode ser cobrado em uma conta empresarial.';
 
   @override
   String get kHourlyHireErrBalance =>
-      'Recarregue sua GET.wallet: o preço da contratação fica reservado até o fim.';
+      'Recarregue sua GET.wallet: o preço do aluguel fica reservado até o fim.';
 
   @override
   String get kHourlyHireErrExtendPending =>
@@ -35288,22 +35291,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kHourlyHireErrExtendChoice => 'Escolha um dos tempos oferecidos.';
 
   @override
-  String get kHourlyHireErrNotOn => 'Esta contratação não está em andamento.';
+  String get kHourlyHireErrNotOn => 'Este aluguel não está em andamento.';
 
   @override
   String get kHourlyHireErrKm => 'Digite os km rodados (0 a 5000).';
 
   @override
   String get kHourlyHireErrDriverOff =>
-      'Ative \"Aceitar contratação por hora\" nas suas preferências para aceitar contratações por hora.';
+      'Ative \"Aceitar aluguel por hora\" nas suas preferências para aceitar aluguéis por hora.';
 
   @override
-  String get kHourlyHireErrFixedFare =>
-      'A contratação por hora tem preço fixo.';
+  String get kHourlyHireErrFixedFare => 'O aluguel por hora tem preço fixo.';
 
   @override
   String get kHourlyHireErrEndUse =>
-      'Use Encerrar contratação para finalizar uma contratação por hora.';
+      'Use Encerrar aluguel para finalizar um aluguel por hora.';
 
   @override
   String get kHourlyHireEarlyEndBooked =>
@@ -35487,7 +35489,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kMultiDayHireErrDepositOff =>
-      'Esta contratação é paga integralmente na reserva.';
+      'Este aluguel é pago integralmente na reserva.';
 
   @override
   String get kMultiDayHireErrLead => 'Escolha um primeiro dia mais tarde.';
@@ -35497,11 +35499,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kMultiDayHireErrPay =>
-      'Esta contratação é paga pela GET.wallet ou cobrada em uma conta empresarial.';
+      'Este aluguel é pago pela GET.wallet ou cobrado em uma conta empresarial.';
 
   @override
   String get kMultiDayHireErrPrepayOff =>
-      'Pagar a contratação inteira agora não está disponível. Pague o depósito.';
+      'Pagar o aluguel inteiro agora não está disponível. Pague o depósito.';
 
   @override
   String get kMultiDayHireErrBookingLimit =>
@@ -35509,11 +35511,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kMultiDayHireErrWholeBooking =>
-      'Esta contratação é assumida para todos os dias: aceite pelo cartão da contratação.';
+      'Este aluguel é assumido para todos os dias: aceite pelo cartão do aluguel.';
 
   @override
   String get kMultiDayHireErrBookingCancel =>
-      'Cancele a contratação pela reserva: os dias são cancelados juntos.';
+      'Cancele o aluguel pela reserva: os dias são cancelados juntos.';
 
   @override
   String kPartnerTypeRulesEnterYear(String type, String years) {
@@ -35977,7 +35979,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get kCityToCityPayCash => 'Dinheiro';
 
   @override
-  String get kCityToCityPayWayMix => 'Primeiro coins, depois GET.wallet';
+  String get kCityToCityPayWayMix => 'Primeiro GET.coin, depois GET.wallet';
 
   @override
   String kCityToCityCancelFreeOneHour(String fee) {
@@ -36481,12 +36483,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kCityToCityWayMix(String coins, String value, String wallet) {
-    return '$coins coins ($value) + $wallet da carteira';
+    return '$coins moedas ($value) + $wallet da carteira';
   }
 
   @override
   String kCityToCityWayNoCoins(String wallet) {
-    return 'Sem coins: $wallet da carteira';
+    return 'Sem moedas: $wallet da carteira';
   }
 
   @override
@@ -36501,7 +36503,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String kCityToCityWayCoins(String coins) {
-    return '$coins coins';
+    return '$coins moedas';
   }
 
   @override

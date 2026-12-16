@@ -4962,7 +4962,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprSpecStatus => '状态';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => '车辆识别码（VIN）';
 
   @override
   String get apprSpecEngineNo => '引擎号码';
@@ -5205,7 +5205,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get apprSeatsHelper => '依据车辆所有权证书';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => '车辆识别码（VIN）';
 
   @override
   String get apprEngineNo => '引擎号码';
@@ -5640,11 +5640,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String meterOdoKm(String km) {
-    return 'ODO $km km';
+    return '里程表 $km km';
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => '里程表 —';
 
   @override
   String get meterLocating => '正在定位…';
@@ -7600,7 +7600,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return '车辆识别码 $vin';
   }
 
   @override
@@ -7663,7 +7663,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get evLocation => '地点';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => '车辆识别码（VIN）';
 
   @override
   String get evWheels => '轮毂';
@@ -18430,7 +18430,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freightHouseStreet => '门牌号和街道';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'Jalan Ampang 12号，3楼';
 
   @override
   String get freightNext => '下一步';
@@ -18928,7 +18928,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner的 GET.wallet';
   }
 
   @override
@@ -20634,7 +20634,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb9Answer =>
-      '“Ride”用于预订行程，“Trips”列出您的记录，“钱包”存放您的余额，“Drive”供伙伴使用，“账户”包含您的个人资料、安全与设置。菜单按钮会打开侧边菜单，里面有相同的页面。账户 > 用户指南 会说明应用的每个部分。';
+      '“叫车”用于预订行程，“行程”列出您的记录，“钱包”存放您的余额，“驾驶”供伙伴使用，“账户”包含您的个人资料、安全与设置。菜单按钮会打开侧边菜单，里面有相同的页面。账户 > 用户指南 会说明应用的每个部分。';
 
   @override
   String get kHelpKb9Action => '打开用户指南';
@@ -20644,7 +20644,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb10Answer =>
-      '在“Ride”标签页，上车地点就是您的当前位置。点按“去哪里？”，搜索目的地，选择最近或已保存的地点，或在地图上选择。选择服务，以现金或 GET.wallet 付款，如有需要可给司机留言，然后点按“找司机”。附近的司机会立即收到请求；无人接单的请求会在 7 分钟后过期。';
+      '在“叫车”标签页，上车地点就是您的当前位置。点按“去哪里？”，搜索目的地，选择最近或已保存的地点，或在地图上选择。选择服务，以现金或 GET.wallet 付款，如有需要可给司机留言，然后点按“找司机”。附近的司机会立即收到请求；无人接单的请求会在 7 分钟后过期。';
 
   @override
   String get kHelpKb10Action => '预订行程';
@@ -20791,7 +20791,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '行程中点按“SOS · 紧急求助”。您可以拨打 999（警察、救护车和消防），或以短信通知您的紧急联系人，附上您的位置、司机和车辆资料。不在行程中时，账户 > 安全 > 紧急 SOS 会向您的联系人发送您所在位置的地图链接。';
 
   @override
-  String get kHelpKb28Action => '打开安全';
+  String get kHelpKb28Action => '打开“安全”';
 
   @override
   String get kHelpKb29Title => '如何添加紧急联系人？';
@@ -20811,17 +20811,17 @@ class AppLocalizationsZh extends AppLocalizations {
       'VoiceProtection 是“设置”和“安全”中的一个开关。开启后，司机的手机会从“开始行程”到行程结束期间录制行程音频。录音保存在该手机上，绝不会在应用中播放，并在 24 小时后删除。只有当行程被举报且客服人员要求时，录音才会交给我们的团队。录音期间，乘客的行程画面会显示“您的司机正在为安全录音”。仅限手机。';
 
   @override
-  String get kHelpKb30Action => '打开安全';
+  String get kHelpKb30Action => '打开“安全”';
 
   @override
   String get kHelpKb31Title => '过往行程和收据在哪里？';
 
   @override
   String get kHelpKb31Answer =>
-      '打开“Trips”查看您预订的行程；作为司机，可在司机菜单中打开“行程记录”查看您驾驶的行程。点按已完成的行程即可查看收据，包括预订编号、路线、时间、司机和车辆、付款方式、车费以及任何过路费或其他费用。可打印，或点按 PDF 分享或下载。点按顶部的预订编号即可复制。';
+      '打开“行程”查看您预订的行程；作为司机，可在司机菜单中打开“行程记录”查看您驾驶的行程。点按已完成的行程即可查看收据，包括预订编号、路线、时间、司机和车辆、付款方式、车费以及任何过路费或其他费用。可打印，或点按 PDF 分享或下载。点按顶部的预订编号即可复制。';
 
   @override
-  String get kHelpKb31Action => '打开 Trips';
+  String get kHelpKb31Action => '打开“行程”';
 
   @override
   String get kHelpKb32Title => '为什么我被收取过路费？';
@@ -20831,7 +20831,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '过路费和其他费用由司机在行程结束时申报，并在收据上单独列出，与行程车费分开。如有疑问，请打开该行程并附上预订编号联系客服。';
 
   @override
-  String get kHelpKb32Action => '打开 Trips';
+  String get kHelpKb32Action => '打开“行程”';
 
   @override
   String get kHelpKb33Title => '如何从行程中赚取 GET.coin？';
@@ -20841,7 +20841,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '完成的行程可赚取 GET.coin，数量按行程车费计算。行程结束时在行程画面领取奖励；如果行程结束时应用已关闭，可从收据领取。每趟行程的奖励只发放一次。';
 
   @override
-  String get kHelpKb33Action => '打开 Trips';
+  String get kHelpKb33Action => '打开“行程”';
 
   @override
   String get kHelpKb34Title => 'GET.wallet、GET.credit 和 GET.coin 是什么？';
@@ -20861,7 +20861,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '目前尚不支持应用内充值：由于未连接支付网关，无法在应用内为 GET.wallet 充值。如需加入资金，请联系客服。在此期间，您可以通过行程和推荐赚取 GET.coin。';
 
   @override
-  String get kHelpKb35Action => '联系客服聊天';
+  String get kHelpKb35Action => '与客服聊天';
 
   @override
   String get kHelpKb36Title => '如何把 GET.coin 发送给他人？';
@@ -20898,7 +20898,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb39Answer =>
-      '打开 钱包 > 扫码支付，将相机对准二维码（或粘贴代码）。商家的代码从 GET.wallet 付款，可选择部分以 GET.coin 支付。GET.ride 账户的代码会打开“发送”，收款方为该账户。';
+      '打开 钱包 > 扫码支付，将相机对准QR 码（或粘贴代码）。商家的代码从 GET.wallet 付款，可选择部分以 GET.coin 支付。GET.ride 账户的代码会打开“发送”，收款方为该账户。';
 
   @override
   String get kHelpKb39Action => '扫码支付';
@@ -20908,7 +20908,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb40Answer =>
-      '打开 钱包 > 收款 显示您的二维码，可选择设定固定金额（有效 60 秒）。GET.coin QR 码显示同一个代码以及您的钱包 ID。';
+      '打开 钱包 > 收款 显示您的QR 码，可选择设定固定金额（有效 60 秒）。GET.coin QR 码显示同一个代码以及您的钱包 ID。';
 
   @override
   String get kHelpKb40Action => '显示我的 QR';
@@ -20928,7 +20928,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb42Answer =>
-      '打开 账户 > 邀请好友，获取您的推荐码和邀请链接。好友以新账户注册，并在设置 PIN 的步骤输入您的推荐码，您们双方都可获得 GET.coin 奖金。推荐码只限过去 7 天内创建的账户使用。';
+      '打开 账户 > 邀请好友，获取您的推荐码和邀请链接。好友以新账户注册，并在设置 PIN 的步骤输入您的推荐码，您和好友都可获得 GET.coin 奖金。推荐码只限过去 7 天内创建的账户使用。';
 
   @override
   String get kHelpKb42Action => '邀请好友';
@@ -20938,7 +20938,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb43Answer =>
-      '打开“Drive”标签页并点按“开始”。申请按顺序进行：如果您还没有头像，先拍一张实时自拍；然后是服务区域、您将提供的 Partner Service 类型、身份证件（MyKad、MyPR 或护照）及从中读取的资料；接着，如果您的服务需要，还有您的公司、驾驶准证和车辆及其文件；最后是服务文件。申请会从您上次停下的地方继续。提交后由管理员审核；账户获批后即可接单。';
+      '打开“驾驶”标签页并点按“开始”。申请按顺序进行：如果您还没有头像，先拍一张实时自拍；然后是服务区域、您将提供的 Partner Service 类型、身份证件（MyKad、MyPR 或护照）及从中读取的资料；接着，如果您的服务需要，还有您的公司、驾驶准证和车辆及其文件；最后是服务文件。申请会从您上次停下的地方继续。提交后由管理员审核；账户获批后即可接单。';
 
   @override
   String get kHelpKb43Action => '开始申请';
@@ -20948,27 +20948,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb44Answer =>
-      '“Drive”标签页会显示“申请未获批准”以及管理员给出的原因。修正指出的问题（通常是文件），然后再次点按“提交审核”。您也可以在该画面联系客服。';
+      '“驾驶”标签页会显示“申请未获批准”以及管理员给出的原因。修正指出的问题（通常是文件），然后再次点按“提交审核”。您也可以在该画面联系客服。';
 
   @override
-  String get kHelpKb44Action => '打开 Drive';
+  String get kHelpKb44Action => '打开“驾驶”';
 
   @override
   String get kHelpKb45Title => '审批需要多久？';
 
   @override
   String get kHelpKb45Answer =>
-      '您的申请正由管理员审核；在作出决定前，“Drive”标签页会显示“等待批准”，有结果时会通知您。如果显示“需要文件”，表示管理员要求更新部分文件：请上传任何被拒绝或已过期的文件。';
+      '您的申请正由管理员审核；在作出决定前，“驾驶”标签页会显示“等待批准”，有结果时会通知您。如果显示“需要文件”，表示管理员要求更新部分文件：请上传任何被拒绝或已过期的文件。';
 
   @override
-  String get kHelpKb45Action => '打开 Drive';
+  String get kHelpKb45Action => '打开“驾驶”';
 
   @override
   String get kHelpKb46Title => '如何上传或更新文件？';
 
   @override
   String get kHelpKb46Answer =>
-      '打开“Drive”（或 司机菜单 > 文件）。每份必需文件都会显示其状态；为任何被拒绝或已过期的文件上传新照片。照片会尽可能先自动检查，再由管理员审核。';
+      '打开“驾驶”（或 司机菜单 > 文件）。每份必需文件都会显示其状态；为任何被拒绝或已过期的文件上传新照片。照片会尽可能先自动检查，再由管理员审核。';
 
   @override
   String get kHelpKb46Action => '更新文件';
@@ -20978,7 +20978,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb47Answer =>
-      '前往 Drive > 我的车辆 > 添加车辆。输入车牌、品牌和型号、年份及颜色，添加四张照片和车主（或选择“我自己的车辆”），然后上传车辆文件。车辆会由管理员审核。已登记在其他账户下的车牌无法添加。';
+      '前往 驾驶 > 我的车辆 > 添加车辆。输入车牌、品牌和型号、年份及颜色，添加四张照片和车主（或选择“我自己的车辆”），然后上传车辆文件。车辆会由管理员审核。已登记在其他账户下的车牌无法添加。';
 
   @override
   String get kHelpKb47Action => '添加车辆';
@@ -20988,10 +20988,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb48Answer =>
-      '在“Drive”标签页把自己切换为上线。开放的请求按距离由近至远列出；接受即可接单。“自动接单”会替您接受新请求，“允许 OfferMe 请求”让您在乘客允许时发送自己的价格。上线前会检查您的文件。';
+      '在“驾驶”标签页把自己切换为上线。开放的请求按距离由近至远列出；接受即可接单。“自动接单”会替您接受新请求，“允许 OfferMe 请求”让您在乘客允许时发送自己的价格。上线前会检查您的文件。';
 
   @override
-  String get kHelpKb48Action => '打开 Drive';
+  String get kHelpKb48Action => '打开“驾驶”';
 
   @override
   String get kHelpKb49Title => '如何向乘客出价？';
@@ -21022,20 +21022,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb52Answer =>
-      '在“Drive”标签页上线时，设定您要前往的地点并开启目的地模式。能让您至少接近目的地 2 公里的请求会优先列出，并标示为“顺路往您的目的地”；自动接单只会接受这些请求。';
+      '在“驾驶”标签页上线时，设定您要前往的地点并开启目的地模式。能让您至少接近目的地 2 km 的请求会优先列出，并标示为“顺路往您的目的地”；自动接单只会接受这些请求。';
 
   @override
-  String get kHelpKb52Action => '打开 Drive';
+  String get kHelpKb52Action => '打开“驾驶”';
 
   @override
   String get kHelpKb53Title => '共享车辆如何运作？';
 
   @override
   String get kHelpKb53Answer =>
-      '一辆车可由车主及管理员添加的司机驾驶。在“Drive”标签页的车辆卡片上选择车辆；同一时间只有一位司机可以使用。完成后点按“交还”，让下一位司机可以使用。';
+      '一辆车可由车主及管理员添加的司机驾驶。在“驾驶”标签页的车辆卡片上选择车辆；同一时间只有一位司机可以使用。完成后点按“交还”，让下一位司机可以使用。';
 
   @override
-  String get kHelpKb53Action => '打开 Drive';
+  String get kHelpKb53Action => '打开“驾驶”';
 
   @override
   String get kHelpKb54Title => '会打开哪个导航应用？';
@@ -21122,7 +21122,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kHelpKb62Answer =>
-      'TEKSI 伙伴可在 Drive > 准证徽章 查看准证：已上传的德士司机准证、审核状态和到期日（30 天内到期会有提醒）。准证更新后，请从您的文件上传新的准证。';
+      'TEKSI 伙伴可在 驾驶 > 准证徽章 查看准证：已上传的德士司机准证、审核状态和到期日（30 天内到期会有提醒）。准证更新后，请从您的文件上传新的准证。';
 
   @override
   String get kHelpKb62Action => '驾驶准证';
@@ -21135,17 +21135,17 @@ class AppLocalizationsZh extends AppLocalizations {
       '打开“帮助与客服”并点按“与我们聊天”。我们的团队会在聊天中回复，您也可以发送照片或视频。在聊天中使用“致电客服”即可进行应用内语音通话。';
 
   @override
-  String get kHelpKb63Action => '联系客服聊天';
+  String get kHelpKb63Action => '与客服聊天';
 
   @override
   String get kHelpKb64Title => '如何举报行程问题？';
 
   @override
   String get kHelpKb64Answer =>
-      '从“Trips”打开该行程以找到预订编号，然后在“帮助与客服”中开始聊天，告诉我们发生了什么。如有遗失物品，请说明物品是什么以及您坐的位置。紧急情况下请先使用 SOS。';
+      '从“行程”打开该行程以找到预订编号，然后在“帮助与客服”中开始聊天，告诉我们发生了什么。如有遗失物品，请说明物品是什么以及您坐的位置。紧急情况下请先使用 SOS。';
 
   @override
-  String get kHelpKb64Action => '联系客服聊天';
+  String get kHelpKb64Action => '与客服聊天';
 
   @override
   String get kHelpKb65Title => '我会收到通知吗？';
@@ -21708,7 +21708,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kIdCheckReadSingaporean => '新加坡';
 
   @override
-  String get kIdCheckReadIndonesian => '印度尼西亚';
+  String get kIdCheckReadIndonesian => '印尼';
 
   @override
   String get kIdCheckReadThai => '泰国';
@@ -21809,7 +21809,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kObdAdaptersRetryMfi =>
-      '每隔几秒重试一次。请检查已打开点火开关，读取器已在 Settings > Bluetooth 中配对，并且没有被其他应用使用。';
+      '每隔几秒重试一次。请检查已打开点火开关，读取器已在 设置 > 蓝牙 中配对，并且没有被其他应用使用。';
 
   @override
   String get kObdAdaptersRetryUsb => '每隔几秒重试一次。请检查已打开点火开关且数据线已插好。';
@@ -21879,7 +21879,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kPremiumPlusPriorityMatching => '优先配对';
+  String get kPremiumPlusPriorityMatching => '优先匹配';
 
   @override
   String get kPremiumPlusNoFreeCancelsLeft => '本月已无免费取消次数';
@@ -21898,16 +21898,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kPremiumPlusMember => 'GET.Plus 会员';
 
   @override
-  String get kPremiumPlusCoveredByYourFamily => '由您的 Family 方案支付';
+  String get kPremiumPlusCoveredByYourFamily => '费用由您的 Family 方案承担';
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return '由 $host Family 方案支付';
+    return '费用由 $host 的 Family 方案承担';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return '由 $host Family 方案支付';
+    return '费用由 $host 的 Family 方案承担';
   }
 
   @override
@@ -21981,7 +21981,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kTeksiTariffNewBlurb => '按公里和分钟统一计价。更简单，更可预期。';
 
   @override
-  String get kTeksiTariffOldBlurb => '标准管制计价表 — 按距离或时间递增。';
+  String get kTeksiTariffOldBlurb => '标准管制计价表 — 按距离或时间跳表。';
 
   @override
   String get kTeksiTariffNewRates => '新费率';
@@ -22247,7 +22247,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kCoinTransferEnterRecipient => '请输入手机号码或钱包 ID。';
 
   @override
-  String get kCoinTransferNotSelf => '您不能发送硬币给自己。';
+  String get kCoinTransferNotSelf => '您不能发送 GET.coin 给自己。';
 
   @override
   String get kCoinTransferEnterAmount => '请输入大于 0 的金额。';
@@ -22292,15 +22292,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kCoinTransferDeclined(String who) {
-    return '$who已拒绝。没有发送任何硬币。';
+    return '$who已拒绝。没有发送任何 GET.coin。';
   }
 
   @override
-  String get kCoinTransferCancelled => '请求已取消。没有发送任何硬币。';
+  String get kCoinTransferCancelled => '请求已取消。没有发送任何 GET.coin。';
 
   @override
   String kCoinTransferNoAnswer(String who) {
-    return '$who未及时回应。没有发送任何硬币。';
+    return '$who未及时回应。没有发送任何 GET.coin。';
   }
 
   @override
@@ -22699,7 +22699,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kAirportQueueDroppedAt(String where) {
-    return '已在 $where 下客';
+    return '已在 $where 让乘客下车';
   }
 
   @override
@@ -22737,7 +22737,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kAirportQueueOfWaiting(String total) {
-    return '/ 共 $total 人等候 · 留在候车区内以保留您的位置';
+    return '/ 共 $total 位等候 · 请留在候车区内以保留您的位置';
   }
 
   @override
@@ -22756,12 +22756,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kAirportQueueDropFirstAirport(String where) {
-    return '只有在 $where 下客的司机才能等候机场订单。';
+    return '只有在 $where 让乘客下车的司机才能等候机场订单。';
   }
 
   @override
   String kAirportQueueDropFirstPlace(String where) {
-    return '只有在 $where 下客的司机才能等候地点订单。';
+    return '只有在 $where 让乘客下车的司机才能等候地点订单。';
   }
 
   @override
@@ -24176,7 +24176,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kPartnerRegistrationNthDriver(String position, String plate) {
-    return '您是 $plate 的$position。这辆德士是共用，而不是转交。';
+    return '您是 $plate 的$position。这辆德士是共用的，并非转让。';
   }
 
   @override
@@ -24694,7 +24694,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptBody =>
-      '最后您付款（此处为模拟）、为司机评分，收据会保存在“Trips”中。';
+      '最后您付款（此处为模拟）、为司机评分，收据会保存在“行程”中。';
 
   @override
   String get kStoreReviewTourRiderScheduledRidesTitle => '预约行程';
@@ -24730,7 +24730,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family 让户主为家庭成员预订并支付行程，可设定限额、为儿童设置上车代码，以及每位成员都能看到的行程分享。在这里，您是一个有两名成员的演示家庭的户主。';
+      'Family 让户主为家庭成员预订并支付行程，可设定限额、为儿童设置上车码，并提供每位成员都能看到的行程分享。在这里，您是一个有两名成员的演示 Family 的户主。';
 
   @override
   String get kStoreReviewTourRiderWalletTitle => '钱包';
@@ -24941,7 +24941,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kAppPermissionsMicrophoneTitle => '麦克风';
 
   @override
-  String get kAppPermissionsMicrophoneWhy => '与司机、乘客或客服通话、语音留言，以及您开启后的行程录音。';
+  String get kAppPermissionsMicrophoneWhy => '与司机、乘客或客服通话、语音消息，以及您开启后的行程录音。';
 
   @override
   String get kAppPermissionsCameraTitle => '相机';
@@ -24982,7 +24982,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kAppPermissionsBackgroundDisclosure =>
-      'GET.ride 会收集位置数据，以便进行行程追踪、安全保障和接收行程请求，即使应用已关闭或未在使用。\n\n何时在后台收集：\n• 行程中（乘客和司机）：让您的司机或乘客以及我们的安全团队能看到车辆位置，SOS 也能分享您的准确位置。\n• 司机在线时：向您发送附近的行程请求，为您匹配最近的乘客，并记录行程路线和距离，用于车费、收据和您的结单。\n• Meter Digital 运行时（德士司机）：测量行程以计算计价车费。\n• 选择“始终允许”（iPhone 上为“始终”）的司机：即使应用已关闭，大约每 15 分钟或您移动约 200 米时记录大致位置，以便您需要帮助时，我们的安全和客服团队能看到您最后的位置。\n• 乘客：仅在您自己的行程中，从上车地点到下车地点。在 GET.ride 提供此功能的地区，您也可以在设置中开启“应用关闭时与 GET.ride 安全团队分享我的最后位置”：之后同样的定时记录也会为您运行，直到您关闭为止。除非您开启，否则为关闭状态。\n\n谁能看到：您的司机或乘客（仅在您的行程中），以及 GET.ride 安全和客服团队（在其实时地图上）。绝不出售。\n\n您的选择：您可以随时在手机设置中更改。选择“使用应用期间”时，15 分钟定时记录不会运行，只有在 GET.ride 打开或显示您在线、行程中或计价器运行时才会收集位置。在部分手机上，司机可能需要“始终”才能上线。';
+      'GET.ride 会收集位置数据，以便进行行程追踪、安全保障和接收行程请求，即使应用已关闭或未在使用。\n\n何时在后台收集：\n• 行程中（乘客和司机）：让您的司机或乘客以及我们的安全团队能看到车辆位置，SOS 也能分享您的准确位置。\n• 您作为司机上线期间：向您发送附近的行程请求，为您匹配最近的乘客，并记录行程路线和距离，用于车费、收据和您的结单。\n• Meter Digital 运行时（德士司机）：测量行程以计算计价表车费。\n• 选择“始终允许”（iPhone 上为“始终”）的司机：即使应用已关闭，大约每 15 分钟或您移动约 200 米时记录大致位置，以便您需要帮助时，我们的安全和客服团队能看到您最后的位置。\n• 乘客：仅在您自己的行程中，从上车地点到下车地点。在 GET.ride 提供此功能的地区，您也可以在设置中开启“应用关闭时与 GET.ride 安全团队分享我的最后位置”：之后同样的定时记录也会为您运行，直到您关闭为止。除非您开启，否则为关闭状态。\n\n谁能看到：您的司机或乘客（仅在您的行程中），以及 GET.ride 安全和客服团队（在其实时地图上）。绝不出售。\n\n您的选择：您可以随时在手机设置中更改。选择“使用应用期间”时，15 分钟定时记录不会运行，只有在 GET.ride 打开或显示您已上线、正在行程中或计价表正在运行时才会收集位置。在部分手机上，司机可能需要“始终”才能上线。';
 
   @override
   String get kAppPermissionsBlockServiceOffTitle => '开启位置';
@@ -25005,7 +25005,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'GET.ride 的位置权限已关闭。请在设置中开启。';
 
   @override
-  String get kAppPermissionsBlockAllTheTimeTitle => '始终允许位置';
+  String get kAppPermissionsBlockAllTheTimeTitle => '始终允许使用位置';
 
   @override
   String get kAppPermissionsBlockNotPreciseTitle => '精确位置';
@@ -25049,13 +25049,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kCoinTradeEnterAmount => '请输入大于 0 的金额。';
 
   @override
-  String get kCoinTradeRateUnavailable => '币价暂不可用，请重试。';
+  String get kCoinTradeRateUnavailable => 'GET.coin 价格暂不可用，请重试。';
 
   @override
   String get kCoinTradeTooSmall => '金额太小，无法交易。';
 
   @override
-  String get kCoinTradeSupplyCapReached => '已达供应上限 — 无法再铸造 GC。';
+  String get kCoinTradeSupplyCapReached => '已达供应上限 — 无法再发行 GET.coin。';
 
   @override
   String kCoinTradeOnlyLeft(String coins) {
@@ -25072,7 +25072,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kCoinTradeSignInAgain => '请重新登录以交易 GET.coin。';
 
   @override
-  String get kCoinTradeNotSetUp => '此服务器尚未设置币交易。';
+  String get kCoinTradeNotSetUp => '此服务器尚未开通 GET.coin 交易。';
 
   @override
   String get kCoinTradeFailed => '交易失败，请重试。';
@@ -25309,7 +25309,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kDeliveryAddonsStairsMaxFloors(String floors) {
-    return '此处每端最多 $floors 层无电梯。';
+    return '此处每端最多 $floors 层无电梯的楼梯搬运。';
   }
 
   @override
@@ -25327,7 +25327,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kDeliveryAddonsColdLevelNotOffered => '此处不提供该温度。';
 
   @override
-  String get kDeliveryAddonsColdNeedsVehicle => '冷藏车请选择冷藏车辆。';
+  String get kDeliveryAddonsColdNeedsVehicle => '如需冷藏运输，请选择冷藏车辆。';
 
   @override
   String get kDeliveryAddonsCodCourierOnly => '货到付款仅限快递。';
@@ -25394,7 +25394,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kDeliveryAddonsCodToYou(String amount) {
-    return '到您手上，扣除 $amount';
+    return '扣除 $amount 后转给您';
   }
 
   @override
@@ -25559,7 +25559,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kTripCardLookingCourier => '正在寻找快递员';
 
   @override
-  String get kTripCardLookingVan => '正在寻找货车或罗厘';
+  String get kTripCardLookingVan => '正在寻找货车或罗里';
 
   @override
   String get kTripCardFreight => '货运';
@@ -25656,7 +25656,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kTripCardShareTrip => '分享您的行程';
 
   @override
-  String get kTripCardFamilyFollow => 'Family 可实时跟随您';
+  String get kTripCardFamilyFollow => 'Family 成员可实时追踪您的行程';
 
   @override
   String get kTripCardOnWay => '途中';
@@ -25731,13 +25731,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kSigninChecksRoleStandAdmin => '车站管理员';
+  String get kSigninChecksRoleStandAdmin => '德士站管理员';
 
   @override
   String get kSigninChecksRoleFleetOwner => '车队老板';
 
   @override
-  String get kSigninChecksRoleStandStaff => '车站职员';
+  String get kSigninChecksRoleStandStaff => '德士站职员';
 
   @override
   String get kSigninChecksRoleDispatch => '调度员';
@@ -25855,7 +25855,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kEvProfileNo => '否';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => '车辆识别码（VIN）';
 
   @override
   String get kVehicleInfoIdCalibrationId => '标定 ID';
@@ -25867,37 +25867,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kVehicleInfoIdEcuName => 'ECU 名称';
 
   @override
-  String get kVehicleInfoCountryChina => 'China';
+  String get kVehicleInfoCountryChina => '中国';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => '法国';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => '德国';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => '印尼';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => '意大利';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => '日本';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => '马来西亚';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => '韩国';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => '泰国';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => '英国';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => '美国';
 
   @override
   String get kVehicleInfoDtcStored => '已存储故障码';
@@ -26444,7 +26444,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kCityToCitySeatsWholeCar => '包车';
+  String get kCityToCitySeatsWholeCar => '包整车';
 
   @override
   String get kCityToCitySeatsParcel => '包裹';
@@ -26470,13 +26470,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kDocAuthenticityIdDocument => '身份证件';
 
   @override
-  String get kDocAuthenticityDriverPermit => '司机准证';
+  String get kDocAuthenticityDriverPermit => '驾驶准证';
 
   @override
   String get kDocAuthenticityCompanyRegistration => '公司注册 (SSM)';
 
   @override
-  String get kDocAuthenticityVehicleGrant => '车辆地契 (VOC)';
+  String get kDocAuthenticityVehicleGrant => '车辆注册卡 (VOC)';
 
   @override
   String get kDocAuthenticityAuthorisationLetter => '授权书';
@@ -26582,7 +26582,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kMyRideSeenToday => '今天在线';
 
   @override
-  String get kMyRideAway => '离开';
+  String get kMyRideAway => '暂离';
 
   @override
   String get kMyRideInvalidCode => '这不像 My Ride 代码。代码由 8 个字母和数字组成。';
@@ -26706,7 +26706,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kMygigDeliveryLineRounded => '四舍五入';
+  String get kMygigDeliveryLineRounded => '进位调整';
 
   @override
   String get kMygigDeliveryChooseWhat => '请选择寄送的物品。';
@@ -26733,7 +26733,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kMygigDeliveryRecipientPaysOff => 'get.ride 已关闭收件人付款。';
 
   @override
-  String get kMygigDeliveryBusinessPays => '商业账户自行支付配送费。';
+  String get kMygigDeliveryBusinessPays => '企业账户自行支付配送费。';
 
   @override
   String get kMygigDeliveryNoCod => '您不接受货到付款（配送设置）。';
@@ -27022,13 +27022,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kPartnerRemoteActionGoOffline => '客服请您下线';
 
   @override
-  String get kPartnerRemoteActionUseVehicle => '客服请您使用一辆车辆';
+  String get kPartnerRemoteActionUseVehicle => '客服请您使用车辆';
 
   @override
   String get kPartnerRemoteActionHandBack => '客服请您交还车辆';
 
   @override
-  String get kPartnerStatusActive => '活跃';
+  String get kPartnerStatusActive => '已启用';
 
   @override
   String get kPartnerStatusBlockedTitle => '账户已被封锁';
@@ -27409,7 +27409,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return '等候：司机到达后的前 $free 分钟免费，之后每分钟 $perMinute（最多 $cap）。预约行程从预订时间开始计算。';
+    return '等候：司机到达后的前 $free 分钟免费，之后每分钟 $perMinute（最多 $cap）。预约行程从预订的时间开始计算。';
   }
 
   @override
@@ -27475,13 +27475,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kDateOrderBoxDay => 'DD';
+  String get kDateOrderBoxDay => '日';
 
   @override
-  String get kDateOrderBoxMonth => 'MM';
+  String get kDateOrderBoxMonth => '月';
 
   @override
-  String get kDateOrderBoxYear => 'YYYY';
+  String get kDateOrderBoxYear => '年';
 
   @override
   String get kDateOrderPartDay => '日';
@@ -27681,7 +27681,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kFareInfoMeteredNote =>
-      '应用中的车费为估算。最终车费以计价器为准。由于交通等因素，计价器上的车费可能更高。';
+      '应用中的车费为估算。最终车费以计价表为准。由于交通等因素，计价表上的车费可能更高。';
 
   @override
   String get kFareInfoNotesTitle => '应用中的车费：';
@@ -27782,7 +27782,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kMeterConsoleGpsReady => 'GPS 就绪';
 
   @override
-  String get kMeterConsoleGpsReadyMessage => '计价器根据手机自身的定位计算载客行程。';
+  String get kMeterConsoleGpsReadyMessage => '计价表根据手机自身的定位计算载客行程。';
 
   @override
   String get kMeterConsoleLocationOff => '位置已关闭';
@@ -27803,7 +27803,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kMeterConsoleVehicleLinkedMessage =>
-      'OBD-II 读取器正在响应。计价器根据车辆自身的车速计算载客行程。';
+      'OBD-II 读取器正在响应。计价表根据车辆自身的车速计算载客行程。';
 
   @override
   String get kMeterConsoleConnecting => '正在连接车辆…';
@@ -27976,7 +27976,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kPermitsStatusWith => '有准证';
 
   @override
-  String get kPermitsStatusWithout => '无';
+  String get kPermitsStatusWithout => '无准证';
 
   @override
   String get kPermitsStatusBypass => '豁免';
@@ -28062,7 +28062,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kRaiseNudgeNearestDriver(String minutes) {
-    return '最近的司机约 $minutes 分钟远';
+    return '最近的司机约 $minutes 分钟可到';
   }
 
   @override
@@ -28244,7 +28244,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kRidePaymentChargedBusiness(String amount) {
-    return '已向商业账户收取 $amount';
+    return '已向企业账户收取 $amount';
   }
 
   @override
@@ -28423,17 +28423,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return '司机持有执照：$permit。';
+    return '司机持有准证：$permit。';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return '司机执照由 $issuer 发出：$permit。';
+    return '司机持有 $issuer 发出的准证：$permit。';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return '司机持有执照：$permit，有效期至 $date。';
+    return '司机持有准证：$permit，有效期至 $date。';
   }
 
   @override
@@ -28442,7 +28442,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return '司机执照由 $issuer 发出：$permit，有效期至 $date。';
+    return '司机持有 $issuer 发出的准证：$permit，有效期至 $date。';
   }
 
   @override
@@ -28602,10 +28602,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kTelematicsRide => '行程';
 
   @override
-  String get kTelematicsTaxiMeter => '德士（计价器）';
+  String get kTelematicsTaxiMeter => '德士（计价表）';
 
   @override
-  String get kTelematicsStandOrder => '车站订单';
+  String get kTelematicsStandOrder => '德士站订单';
 
   @override
   String get kTelematicsAirportQueue => '机场排队';
@@ -28696,7 +28696,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kMygigExtrasBusinessAccount => '商业账户';
+  String get kMygigExtrasBusinessAccount => '企业账户';
 
   @override
   String get kMygigExtrasPayByLink => '通过链接付款';
@@ -28897,7 +28897,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kFreightHelperTwo => '司机加一名帮手，可搬较重物品';
 
   @override
-  String get kFreightClosedBody => '仅限有篷货车和罗厘，防雨防尘';
+  String get kFreightClosedBody => '仅限有篷货车和罗里，防雨防尘';
 
   @override
   String get kFreightRideAlong => '一个座位，让您随货同行';
@@ -28920,7 +28920,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kFreightEnterFare => '输入您的车费';
+  String get kFreightEnterFare => '输入您的运费';
 
   @override
   String get kFreightAddPickup => '请添加取货地点。';
@@ -28995,7 +28995,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kPartnerReviewGroupCompany => '您的公司';
 
   @override
-  String get kPartnerReviewGroupDriverPermit => '司机准证';
+  String get kPartnerReviewGroupDriverPermit => '驾驶准证';
 
   @override
   String get kPartnerReviewGroupServices => 'Partner Service 类型';
@@ -29074,15 +29074,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kFamilyRuleAlways => '始终（如成员允许）';
 
   @override
-  String get kFamilyMemberLineNever => '家庭中没有人能看到您的位置。';
+  String get kFamilyMemberLineNever => 'Family 中没有人能看到您的位置。';
 
   @override
   String get kFamilyMemberLineRide =>
-      '您在行程中时，家庭主人可以看到您的位置。只要此功能开启，就会显示“已与家人共享”标签。';
+      '您在行程中时，您的户主可以看到您的位置。只要此功能开启，就会显示“已与家人共享”标签。';
 
   @override
   String get kFamilyMemberLineAlways =>
-      '家庭主人可随时看到您的位置，但仅在您开启“与家人共享”之后。只要此功能开启，就会显示“已与家人共享”标签。';
+      '您的户主可随时看到您的位置，但仅在您开启“与家人共享”之后。只要此功能开启，就会显示“已与家人共享”标签。';
 
   @override
   String kFamilyListAnd(String items, String last) {
@@ -29100,32 +29100,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kFamilyPayWith(String host, String services) {
-    return '您可以使用 $host 的 GET.wallet，用于$services。';
+    return '您可以用 $host 的 GET.wallet 支付：$services。';
   }
 
   @override
   String kFamilyPayWithS(String host, String services) {
-    return '您可以使用 $host 的 GET.wallet，用于$services。';
+    return '您可以用 $host 的 GET.wallet 支付：$services。';
   }
 
   @override
   String kFamilyPayWithMonth(String host, String month, String services) {
-    return '您可以使用 $host 的 GET.wallet，每月最多 $month，用于$services。';
+    return '您可以用 $host 的 GET.wallet 支付（每月最多 $month）：$services。';
   }
 
   @override
   String kFamilyPayWithMonthS(String host, String month, String services) {
-    return '您可以使用 $host 的 GET.wallet，每月最多 $month，用于$services。';
+    return '您可以用 $host 的 GET.wallet 支付（每月最多 $month）：$services。';
   }
 
   @override
   String kFamilyPayWithTrip(String host, String trip, String services) {
-    return '您可以使用 $host 的 GET.wallet，每趟行程 $trip，用于$services。';
+    return '您可以用 $host 的 GET.wallet 支付（每趟行程最多 $trip）：$services。';
   }
 
   @override
   String kFamilyPayWithTripS(String host, String trip, String services) {
-    return '您可以使用 $host 的 GET.wallet，每趟行程 $trip，用于$services。';
+    return '您可以用 $host 的 GET.wallet 支付（每趟行程最多 $trip）：$services。';
   }
 
   @override
@@ -29135,7 +29135,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return '您可以使用 $host 的 GET.wallet，每月最多 $month，每趟行程 $trip，用于$services。';
+    return '您可以用 $host 的 GET.wallet 支付（每月最多 $month，每趟行程最多 $trip）：$services。';
   }
 
   @override
@@ -29145,17 +29145,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return '您可以使用 $host 的 GET.wallet，每月最多 $month，每趟行程 $trip，用于$services。';
+    return '您可以用 $host 的 GET.wallet 支付（每月最多 $month，每趟行程最多 $trip）：$services。';
   }
 
   @override
   String kFamilyTermsNever(String host) {
-    return '$host 看不到您的位置。$host 能看到由家庭支付的行程。';
+    return '$host 看不到您的位置。$host 能看到由 Family 支付的行程。';
   }
 
   @override
   String kFamilyTermsRide(String host) {
-    return '您在由家庭支付的行程中时，$host 可以看到您的位置以及这些行程。只要此功能开启，就会显示“已与家人共享”标签。';
+    return '您在由 Family 支付的行程中时，$host 可以看到您的位置以及这些行程。只要此功能开启，就会显示“已与家人共享”标签。';
   }
 
   @override
@@ -29165,12 +29165,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kFamilyTermsPlus(String host) {
-    return '$host 是会员期间，$host 的 GET.Plus 也覆盖您：会员价、优先匹配，以及家庭每月的免费取消次数。';
+    return '$host 是会员期间，$host 的 GET.Plus 也覆盖您：会员价、优先匹配，以及 Family 每月的免费取消次数。';
   }
 
   @override
   String kFamilyTermsPlusS(String host) {
-    return '$host 是会员期间，$host 的 GET.Plus 也覆盖您：会员价、优先匹配，以及家庭每月的免费取消次数。';
+    return '$host 是会员期间，$host 的 GET.Plus 也覆盖您：会员价、优先匹配，以及 Family 每月的免费取消次数。';
   }
 
   @override
@@ -29190,7 +29190,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kFamilyHost => '家庭主人';
+  String get kFamilyHost => 'Family 户主';
 
   @override
   String kFamilyLeftThisMonth(String amount) {
@@ -29207,7 +29207,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kFamilyViewerHost(String name, String what) {
-    return '$name（家庭主人）：$what。';
+    return '$name（Family 户主）：$what。';
   }
 
   @override
@@ -29251,22 +29251,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kFamilyChildIntro(String name, String bookedBy) {
-    return '$name，由 $bookedBy 预订。上车前请核对照片并索取 4 位数代码。';
+    return '$name，由 $bookedBy 预订。上车前请核对照片并索取 4 位数上车码。';
   }
 
   @override
   String kFamilyChildIntroAge(String name, String age, String bookedBy) {
-    return '$name，$age，由 $bookedBy 预订。上车前请核对照片并索取 4 位数代码。';
+    return '$name，$age，由 $bookedBy 预订。上车前请核对照片并索取 4 位数上车码。';
   }
 
   @override
   String kFamilyChildIntroAdult(String name, String bookedBy) {
-    return '$name，由 $bookedBy 预订。上车前请核对照片并索取 4 位数代码（有一名成人同行）。';
+    return '$name，由 $bookedBy 预订。上车前请核对照片并索取 4 位数上车码（有一名成人同行）。';
   }
 
   @override
   String kFamilyChildIntroAgeAdult(String name, String age, String bookedBy) {
-    return '$name，$age，由 $bookedBy 预订。上车前请核对照片并索取 4 位数代码（有一名成人同行）。';
+    return '$name，$age，由 $bookedBy 预订。上车前请核对照片并索取 4 位数上车码（有一名成人同行）。';
   }
 
   @override
@@ -29276,7 +29276,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kFamilyDidntWork => '操作未成功，请重试。';
 
   @override
-  String get kFamilyErrNotMember => '您不在为您付款的家庭中。';
+  String get kFamilyErrNotMember => '您不在任何为您付款的 Family 中。';
 
   @override
   String get kFamilyErrOff => '您所在地区不提供 Family。';
@@ -29315,7 +29315,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kFamilyErrWomenDriversOnly => '这是儿童行程：仅限女司机接单。';
 
   @override
-  String get kFamilyErrPickupCodeNeeded => '请输入儿童的接送码以开始行程。';
+  String get kFamilyErrPickupCodeNeeded => '请输入儿童的上车码以开始行程。';
 
   @override
   String get kFamilyErrFull => '您的 Family 已满。请申请更多成员名额。';
@@ -29444,12 +29444,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kFamilyOwnerGetWallet(String owner) {
-    return '$owner 的 GET wallet';
+    return '$owner 的 GET.wallet';
   }
 
   @override
   String kFamilyOwnerGetWalletS(String owner) {
-    return '$owner 的 GET wallet';
+    return '$owner 的 GET.wallet';
   }
 
   @override
@@ -29486,7 +29486,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kDispatchRepositoryCantGiveRole => '您不能分配该角色。';
 
   @override
-  String get kDispatchRepositoryAlreadyAdmin => '对方已是该站的管理员。';
+  String get kDispatchRepositoryAlreadyAdmin => '对方已是该德士站的管理员。';
 
   @override
   String get kDispatchRepositorySelf => '您不能将自己添加为员工。';
@@ -29516,7 +29516,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '此支付网关无法发送链接。请为调度付款链接选择其他网关。';
 
   @override
-  String get kDispatchRepositoryNotAuthorized => '只有本站人员可以发送其付款链接。';
+  String get kDispatchRepositoryNotAuthorized => '只有此德士站的人员才能发送其付款链接。';
 
   @override
   String get kDispatchRepositoryLinkFailed => '无法生成付款链接。请重试。';
@@ -29593,7 +29593,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kDocCapturedTheServer => '服务器';
 
   @override
-  String get kProfileIdentityInvalidEmail => '请输入有效的电子邮件地址';
+  String get kProfileIdentityInvalidEmail => '请输入有效的电邮地址';
 
   @override
   String get kProfileIdentityIdLetters => '请按证件上印的字母和数字填写';
@@ -29751,7 +29751,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kSmsCodeOff => '短信获取验证码功能目前已关闭。请改用短信验证码。';
+  String get kSmsCodeOff => '发送短信索取验证码的功能目前已关闭。请改用我们发送给您的短信验证码。';
 
   @override
   String get kSmsCodeNeedsOtp => '此账户需要我们通过短信发送的验证码。请使用“忘记 PIN？通过短信验证”。';
@@ -29783,7 +29783,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kPlaceFeesDropOff => '下车地点';
 
   @override
-  String get kPlaceFeesStop => '途经站';
+  String get kPlaceFeesStop => '停靠点';
 
   @override
   String get kEvWizardChooseModel => '选择车型';
@@ -29881,7 +29881,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kPartnerOnboardingYourCompany => '您的公司';
 
   @override
-  String get kPartnerOnboardingDriverPermit => '司机许可证';
+  String get kPartnerOnboardingDriverPermit => '驾驶准证';
 
   @override
   String get kPartnerOnboardingRegisterVehicle => '登记车辆';
@@ -29911,7 +29911,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kRideAssistanceMore(String names, String count) {
-    return '$names 等另 $count 项';
+    return '$names 及另外 $count 项';
   }
 
   @override
@@ -30025,24 +30025,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kRegistrationRulesAddCompany => '添加公司';
 
   @override
-  String get kRegistrationRulesDriverPermitLower => '司机许可证';
+  String get kRegistrationRulesDriverPermitLower => '驾驶准证';
 
   @override
-  String get kRegistrationRulesUploadPermitTitle => '上传您的司机许可证';
+  String get kRegistrationRulesUploadPermitTitle => '上传您的驾驶准证';
 
   @override
   String kRegistrationRulesUploadPermitTitleNamed(String permit) {
-    return '上传您的司机许可证（$permit）';
+    return '上传您的驾驶准证（$permit）';
   }
 
   @override
   String kRegistrationRulesPermitExpiredOn(String permit, String date) {
-    return '您的 $permit 已于 $date 过期：过期许可证视为缺失。请上传新的许可证（须显示有效期），然后重新提交。';
+    return '您的 $permit 已于 $date 过期：过期准证视为缺失。请上传新的准证（须显示有效期），然后重新提交。';
   }
 
   @override
   String kRegistrationRulesPermitExpired(String permit) {
-    return '您的 $permit 已过期：过期许可证视为缺失。请上传新的许可证（须显示有效期），然后重新提交。';
+    return '您的 $permit 已过期：过期准证视为缺失。请上传新的准证（须显示有效期），然后重新提交。';
   }
 
   @override
@@ -30121,11 +30121,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kRegistrationRulesDriverPermit => '司机许可证';
+  String get kRegistrationRulesDriverPermit => '驾驶准证';
 
   @override
   String kRegistrationRulesDriverPermitNamed(String permit) {
-    return '司机许可证（$permit）';
+    return '驾驶准证（$permit）';
   }
 
   @override
@@ -30134,7 +30134,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kRegistrationRulesPermitExpiry => '司机许可证有效期';
+  String get kRegistrationRulesPermitExpiry => '驾驶准证有效期';
 
   @override
   String get kRegistrationRulesTypeExpiry => '输入有效期';
@@ -30150,11 +30150,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kRegistrationRulesVehiclePermit => '车辆许可证';
+  String get kRegistrationRulesVehiclePermit => '车辆准证';
 
   @override
   String kRegistrationRulesVehiclePermitNamed(String permit) {
-    return '车辆许可证（$permit）';
+    return '车辆准证（$permit）';
   }
 
   @override
@@ -30303,7 +30303,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kUserGuideSendingGETCoinBody =>
-      '通过账户 ID 或电话号码转送币。收款人有 15 分钟时间接受；在对方接受前不会转出任何款项。';
+      '通过账户 ID 或电话号码转送 GET.coin。收款人有 15 分钟时间接受；在对方接受前不会转出任何款项。';
 
   @override
   String get kUserGuideAddingFundsTitle => '充值';
@@ -30333,7 +30333,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kUserGuideDestinationModeBody =>
-      '设置您要前往的地方并开启：能让您至少接近 2 公里的行程会排在前面，自动接单也只接这些行程。';
+      '设置您要前往的地方并开启：能让您离目的地至少近 2 km 的行程会排在前面，自动接单也只接这些行程。';
 
   @override
   String get kUserGuideOnATripTitle => '行程中';
@@ -30350,28 +30350,28 @@ class AppLocalizationsZh extends AppLocalizations {
       '如果您驾驶与其他司机共用的车辆，请在“驾驶”中选择该车，结束后交还，以便下一位司机使用。';
 
   @override
-  String get kUserGuideSectionTEKSIMeter => 'TEKSI 计价器';
+  String get kUserGuideSectionTEKSIMeter => 'TEKSI 计价表';
 
   @override
   String get kUserGuideMeterDigitalTitle => 'Meter Digital';
 
   @override
   String get kUserGuideMeterDigitalBody =>
-      'TEKSI 司机使用应用内计价器为路边载客计费。连接了车辆的 OBD-II 读取器时会使用它，费率表允许时则改用 GPS。';
+      'TEKSI 司机使用应用内计价表为路边载客计费。连接了车辆的 OBD-II 读取器时会使用它，费率表允许时则改用 GPS。';
 
   @override
   String get kUserGuideEndingAHireTitle => '结束载客';
 
   @override
   String get kUserGuideEndingAHireBody =>
-      '“结束”会停止计价器。然后记录乘客、行李、过路费以及是否涉及机场，再打印或分享收据。';
+      '“结束”会停止计价表。然后记录乘客、行李、过路费以及是否涉及机场，再打印或分享收据。';
 
   @override
   String get kUserGuideReadersAndPrintersTitle => '读取器和打印机';
 
   @override
   String get kUserGuideReadersAndPrintersBody =>
-      '通过计价器的按钮添加 Wi-Fi 或蓝牙 OBD-II 读取器以及热敏收据打印机。“车辆信息”显示读取器能获取的车辆资料。';
+      '通过计价表的按钮添加 Wi-Fi 或蓝牙 OBD-II 读取器以及热敏收据打印机。“车辆信息”显示读取器能获取的车辆资料。';
 
   @override
   String get kUserGuideSectionSafety => '安全';
@@ -30404,7 +30404,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kUserGuideInviteFriendsBody =>
-      '分享您的推荐码。好友以新账户使用该码注册后，你们双方都能获得 GET.coin。';
+      '分享您的推荐码。好友以新账户使用该码注册后，您和好友都能获得 GET.coin。';
 
   @override
   String get kUserGuideAppearanceTitle => '外观';
@@ -30417,7 +30417,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kUserGuideHelpBody =>
-      '帮助助手会立即回答常见问题。“帮助与支持”会开启与我们团队的聊天。条款、隐私和许可证位于 设置 > 规则与条款。';
+      '帮助助手会立即回答常见问题。“帮助与客服”会开启与我们团队的聊天。条款、隐私和许可协议位于 设置 > 规则与条款。';
 
   @override
   String get kDispatchNoFee => '无费用';
@@ -30497,7 +30497,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kDispatchMembersFirst(String description, String seconds) {
-    return '$description 成员优先 $seconds 秒。';
+    return '$description成员优先 $seconds 秒。';
   }
 
   @override
@@ -30525,7 +30525,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kDispatchOther => '其他';
 
   @override
-  String get kDispatchCallCentre => '客服中心';
+  String get kDispatchCallCentre => '呼叫中心';
 
   @override
   String get kDispatchAssign => '指派';
@@ -30558,7 +30558,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kDispatchPercentRange => '百分比费用为 0 至 100。';
 
   @override
-  String get kDispatchMeter => '计价器';
+  String get kDispatchMeter => '计价表';
 
   @override
   String get kDispatchAppFare => '应用车费';
@@ -30568,7 +30568,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kDispatchMeterFare(String fare) {
-    return '计价器 RM $fare';
+    return '计价表 RM $fare';
   }
 
   @override
@@ -30588,7 +30588,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kDispatchCashToDriver => '现金付给司机';
 
   @override
-  String get kDispatchCardEwallet => '卡 / 电子钱包';
+  String get kDispatchCardEwallet => '银行卡 / 电子钱包';
 
   @override
   String get kDispatchScheduled => '预约';
@@ -30677,7 +30677,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kDispatchPayLinkPending => '付款链接 · 待处理';
 
   @override
-  String get kDispatchPayLinkAfterMeter => '付款链接 · 计价器车费之后';
+  String get kDispatchPayLinkAfterMeter => '付款链接 · 计价表车费之后';
 
   @override
   String get kDispatchPayLinkNotSent => '付款链接 · 未发送';
@@ -30882,7 +30882,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wRouteTitleTripHistory => '行程记录';
 
   @override
-  String get wRouteTitleMyPermit => '我的许可证';
+  String get wRouteTitleMyPermit => '我的准证';
 
   @override
   String get wRouteTitleServices => '服务';
@@ -30927,7 +30927,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wRouteTitleBecomeAPartner => '成为伙伴';
 
   @override
-  String get wRouteTitleTaxiPermit => '德士许可证';
+  String get wRouteTitleTaxiPermit => '德士准证';
 
   @override
   String get wRouteTitleStatements => '结单';
@@ -30945,7 +30945,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wRouteTitleAddVehicle => '添加车辆';
 
   @override
-  String get wRouteTitleMeter => '计价器';
+  String get wRouteTitleMeter => '计价表';
 
   @override
   String get wRouteTitlePrinter => '打印机';
@@ -30960,7 +30960,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wRouteTitleDestination => '目的地';
 
   @override
-  String get wRouteTitleSharedRide => '拼车行程';
+  String get wRouteTitleSharedRide => '分享的行程';
 
   @override
   String get wRouteTitleYourTrip => '您的行程';
@@ -31005,7 +31005,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wCommonYoureOnline => '您已上线';
 
   @override
-  String get wCommonGoOfflineToBook => '请先离线再预订行程。';
+  String get wCommonGoOfflineToBook => '请先下线再预订行程。';
 
   @override
   String get wCommonSomethingWentWrong => '出了点问题';
@@ -31018,7 +31018,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String wSideMenuStyleOn(String name) {
-    return 'GET.ride 的 $name';
+    return '$name 上的 GET.ride';
   }
 
   @override
@@ -31098,16 +31098,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wInAppPageDocumentFailed => '无法加载此文件。';
 
   @override
-  String get wVoiceNoteCouldNotPlay => '无法播放该语音留言。';
+  String get wVoiceNoteCouldNotPlay => '无法播放该语音消息。';
 
   @override
   String get wVoiceNotePause => '暂停';
 
   @override
-  String get wVoiceNotePlay => '播放语音留言';
+  String get wVoiceNotePlay => '播放语音消息';
 
   @override
-  String get wVoiceNoteVoiceNote => '语音留言';
+  String get wVoiceNoteVoiceNote => '语音消息';
 
   @override
   String get wVoiceNoteDelete => '删除录音';
@@ -31118,7 +31118,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get wVoiceNoteSend => '发送语音留言';
+  String get wVoiceNoteSend => '发送语音消息';
 
   @override
   String get wDocCameraOpening => '正在打开相机';
@@ -31417,7 +31417,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get wPermitBoardViewCouldNotLoad => '无法加载许可证';
+  String get wPermitBoardViewCouldNotLoad => '无法加载准证';
 
   @override
   String get wPermitBoardViewPending => '待处理';
@@ -31429,29 +31429,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wPermitBoardViewApproved => '已批准';
 
   @override
-  String get wPermitBoardViewSearchHint => '搜索车牌、司机或许可证';
+  String get wPermitBoardViewSearchHint => '搜索车牌、司机或准证';
 
   @override
   String get wPermitBoardViewNothingMatches => '没有匹配的结果。';
 
   @override
-  String get wPermitBoardViewNoRequests => '没有许可证申请';
+  String get wPermitBoardViewNoRequests => '没有准证申请';
 
   @override
   String get wPermitBoardViewNoRequestsBody =>
-      '司机会在“我的许可证”中申请缺少的车辆许可证。临时豁免结束但仍无许可证的车辆也会显示在这里。';
+      '司机会在“我的准证”中申请缺少的车辆准证。临时豁免结束但仍无准证的车辆也会显示在这里。';
 
   @override
   String get wPermitBoardViewNoTemporary => '没有临时豁免';
 
   @override
-  String get wPermitBoardViewNoTemporaryBody => '暂时允许在无许可证情况下上线的车辆会显示在这里。';
+  String get wPermitBoardViewNoTemporaryBody => '暂时允许在无准证情况下上线的车辆会显示在这里。';
 
   @override
-  String get wPermitBoardViewNoApproved => '没有已批准的许可证';
+  String get wPermitBoardViewNoApproved => '没有已批准的准证';
 
   @override
-  String get wPermitBoardViewNoApprovedBody => '已存档的车辆许可证会显示在这里。';
+  String get wPermitBoardViewNoApprovedBody => '已存档的车辆准证会显示在这里。';
 
   @override
   String get wPermitBoardViewTheVehicle => '该车辆';
@@ -31462,7 +31462,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get wPermitBoardViewPermit => '许可证';
+  String get wPermitBoardViewPermit => '准证';
 
   @override
   String wPermitBoardViewExemptGiven(String vehicle) {
@@ -31479,7 +31479,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String wPermitBoardViewEndBody(String vehicle) {
-    return '$vehicle 需要许可证才能再次上线。司机会收到通知。';
+    return '$vehicle 需要准证才能再次上线。司机会收到通知。';
   }
 
   @override
@@ -31492,7 +31492,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wPermitBoardViewEnded => '豁免已结束。已通知司机。';
 
   @override
-  String get wPermitBoardViewPermitLower => '许可证';
+  String get wPermitBoardViewPermitLower => '准证';
 
   @override
   String wPermitBoardViewRevokeQ(String permit) {
@@ -31501,7 +31501,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokeBody(String vehicle) {
-    return '该许可证将从 $vehicle 移除。在需要许可证的地方，司机须上传新许可证或获得豁免后才能上线。司机会收到通知。';
+    return '该准证将从 $vehicle 移除。在需要准证的地方，司机须上传新准证或获得豁免后才能上线。司机会收到通知。';
   }
 
   @override
@@ -31509,11 +31509,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokedExempt(String date) {
-    return '许可证已撤销。临时豁免至 $date。已通知司机。';
+    return '准证已撤销。临时豁免至 $date。已通知司机。';
   }
 
   @override
-  String get wPermitBoardViewRevoked => '许可证已撤销。已通知司机。';
+  String get wPermitBoardViewRevoked => '准证已撤销。已通知司机。';
 
   @override
   String get wPermitBoardViewErrSettled => '此申请已处理。';
@@ -31522,7 +31522,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wPermitBoardViewErrNotExempt => '此车辆已不在豁免期内。';
 
   @override
-  String get wPermitBoardViewErrNotFound => '该许可证已不在档案中。';
+  String get wPermitBoardViewErrNotFound => '该准证已不在档案中。';
 
   @override
   String get wPermitBoardViewErrBadDays => '请选择 1 至 365 天。';
@@ -31591,10 +31591,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wPermitBoardViewTemporaryExemption => '临时豁免';
 
   @override
-  String get wPermitBoardViewVehiclePermit => '车辆许可证';
+  String get wPermitBoardViewVehiclePermit => '车辆准证';
 
   @override
-  String get wPermitBoardViewUpload => '上传许可证（图片或 PDF）';
+  String get wPermitBoardViewUpload => '上传准证（图片或 PDF）';
 
   @override
   String get wPermitBoardViewChangeDays => '更改豁免天数';
@@ -31606,22 +31606,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wPermitBoardViewCantExempt => '您不能为此车辆给予豁免。';
 
   @override
-  String get wPermitBoardViewViewPermit => '查看许可证';
+  String get wPermitBoardViewViewPermit => '查看准证';
 
   @override
   String get wPermitBoardViewRevokeAndExempt => '撤销并给予豁免';
 
   @override
-  String get wPermitBoardViewCantRevoke => '您不能撤销此车辆的许可证。';
+  String get wPermitBoardViewCantRevoke => '您不能撤销此车辆的准证。';
 
   @override
   String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
-    return '$permit将被移除，$vehicle 可在无许可证情况下上线：';
+    return '$permit将被移除，$vehicle 可在无准证情况下上线：';
   }
 
   @override
   String wPermitBoardViewExemptDaysBody(String vehicle) {
-    return '$vehicle 可在无许可证情况下上线：';
+    return '$vehicle 可在无准证情况下上线：';
   }
 
   @override
@@ -31751,7 +31751,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get setMapSettingsCardRememberOverlaysHint =>
-      '“繁忙区域”、“我的人”和“团队”会保持您上次的设置。';
+      '“繁忙地区”、“我的家人”和“团队”会保持您上次的设置。';
 
   @override
   String get setRulesTermsCardTitle => '规则与条款';
@@ -31763,7 +31763,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get setRulesTermsCardPrivacy => '隐私政策';
 
   @override
-  String get setRulesTermsCardLicenses => '许可证';
+  String get setRulesTermsCardLicenses => '许可协议';
 
   @override
   String get setNewsOffersCardTurnedOn => '已开启新闻和优惠。';
@@ -31885,11 +31885,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String setBlockedDriversScreenBlockedOn(String date) {
-    return '$date 已屏蔽';
+    return '于 $date 屏蔽';
   }
 
   @override
-  String get setLocationCheckinsCardDisclosureTitle => '始终获取位置';
+  String get setLocationCheckinsCardDisclosureTitle => '始终允许使用位置';
 
   @override
   String get setLocationCheckinsCardNotNow => '暂不';
@@ -32305,7 +32305,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String setDeleteAccountWebScreenWriteTo(String contact) {
-    return '请发送邮件至 $contact。如果您的号码已无法接收短信，请使用账户上的电子邮件联系我们，或告诉我们该号码以及您最后一次使用 GET.ride 的时间。';
+    return '请发送电邮至 $contact。如果您的号码已无法接收短信，请用账户上登记的电邮联系我们，或告诉我们该号码以及您最后一次使用 GET.ride 的时间。';
   }
 
   @override
@@ -32497,11 +32497,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mWelcomeBackSheetPickup => '上车地点';
 
   @override
-  String get mWelcomeBackSheetOneStop => '途经 1 站';
+  String get mWelcomeBackSheetOneStop => '途中 1 个停靠点';
 
   @override
   String mWelcomeBackSheetStops(String n) {
-    return '途经 $n 站';
+    return '途中 $n 个停靠点';
   }
 
   @override
@@ -32509,19 +32509,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String mUnavailableSheetPickUpWhereIn(String region) {
-    return 'GET.ride 目前不在 $region 接载。';
+    return 'GET.ride 目前不在 $region 接载乘客。';
   }
 
   @override
-  String get mUnavailableSheetPickUpThere => 'GET.ride 目前不在该处接载。';
+  String get mUnavailableSheetPickUpThere => 'GET.ride 目前不在该处接载乘客。';
 
   @override
   String mUnavailableSheetDropOffIn(String region) {
-    return 'GET.ride 目前不在 $region 下车。';
+    return 'GET.ride 目前不提供在 $region 下车的服务。';
   }
 
   @override
-  String get mUnavailableSheetDropOffThere => 'GET.ride 目前不在该处下车。';
+  String get mUnavailableSheetDropOffThere => 'GET.ride 目前不提供在该处下车的服务。';
 
   @override
   String mUnavailableSheetPausedIn(String region) {
@@ -32537,13 +32537,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mUnavailableSheetNoPickupYet => '我们尚未在该处接载。';
+  String get mUnavailableSheetNoPickupYet => '我们尚未在该处提供接载服务。';
 
   @override
   String get mUnavailableSheetNoGoYet => '我们尚未开通该地点。';
 
   @override
-  String get mUnavailableSheetTryStop => '请尝试移除或更改途经站。';
+  String get mUnavailableSheetTryStop => '请尝试移除或更改停靠点。';
 
   @override
   String get mUnavailableSheetTryPickup => '请尝试更改上车地点。';
@@ -32560,7 +32560,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mUnavailableSheetChangePickup => '更改上车地点';
 
   @override
-  String get mUnavailableSheetRemoveStop => '移除途经站';
+  String get mUnavailableSheetRemoveStop => '移除停靠点';
 
   @override
   String get mUnavailableSheetChangeDestination => '更改目的地';
@@ -32628,7 +32628,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mBookForSheetPickupCode => '司机会核对您在应用中收到的 4 位数接送码。';
+  String get mBookForSheetPickupCode => '司机会核对您在应用中收到的 4 位数上车码。';
 
   @override
   String get mBookForSheetContacts => '从通讯录中选择';
@@ -33028,7 +33028,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wPdfActionsShare => '分享';
 
   @override
-  String get wPdfActionsShareSubtitle => '通过 WhatsApp、电子邮件或其他应用发送';
+  String get wPdfActionsShareSubtitle => '通过 WhatsApp、电邮或其他应用发送';
 
   @override
   String get wPdfActionsDownload => '下载';
@@ -33180,7 +33180,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wAppIconChangedContinue => '继续';
 
   @override
-  String get wPermitViewsViewPermit => '查看许可证';
+  String get wPermitViewsViewPermit => '查看准证';
 
   @override
   String get wPermitViewsClose => '关闭';
@@ -33220,7 +33220,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wSideMenuTilesOk => '确定';
 
   @override
-  String get wSideMenuTilesNeedsVehicle => '需要一辆在用车辆';
+  String get wSideMenuTilesNeedsVehicle => '需要一辆使用中的车辆';
 
   @override
   String get wSideMenuTilesSoon => '即将推出';
@@ -33379,7 +33379,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wSideMenuServices => '服务';
 
   @override
-  String get wSideMenuMyPermit => '我的许可证';
+  String get wSideMenuMyPermit => '我的准证';
 
   @override
   String get wSideMenuStandGroups => '德士站群组';
@@ -33471,7 +33471,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kSearchStageSearchingSubtitle => '所有司机均已验证';
 
   @override
-  String get kSearchStageOfferingTitle => '正在发出您的车费';
+  String get kSearchStageOfferingTitle => '正在发出您的出价';
 
   @override
   String get kSearchStageOfferingSubtitle => '附近的司机可以看到您的价格';
@@ -33495,7 +33495,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kSearchStageSendingSubtitle => '附近的司机可以看到您的行程';
 
   @override
-  String get kTripStartWrongCode => '验证码不正确。请让乘客在其应用中核对。';
+  String get kTripStartWrongCode => '行程代码不正确。请让乘客在其应用中核对。';
 
   @override
   String kTripStartTooManyTries(String minutes) {
@@ -33674,13 +33674,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kHourlyHireErrKm => '请输入行驶的公里数（0 至 5000）。';
 
   @override
-  String get kHourlyHireErrDriverOff => '请在偏好设置中开启\"接按小时包车\"，才能接按小时包车单。';
+  String get kHourlyHireErrDriverOff => '请在偏好设置中开启“接按小时包车”，才能接按小时包车的订单。';
 
   @override
   String get kHourlyHireErrFixedFare => '按小时包车为固定价格。';
 
   @override
-  String get kHourlyHireErrEndUse => '请使用\"结束包车\"来结束按小时包车。';
+  String get kHourlyHireErrEndUse => '请使用“结束包车”来结束按小时包车。';
 
   @override
   String get kHourlyHireEarlyEndBooked => '提前结束仍需支付预订的小时数。';
@@ -33904,7 +33904,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kPartnerTypeRulesHailNotOffered =>
-      '此处不为您的 Partner Service 类型提供路边招车。请改用应用接电召订单。';
+      '此处不为您的 Partner Service 类型提供路边招车。请改用应用接网约车订单。';
 
   @override
   String kPromoCodesPercentOff(String percent) {
@@ -33952,7 +33952,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kPromoCodesMinFare => '车费未达此优惠码的最低消费。';
 
   @override
-  String get kPromoCodesUsedUp => '此优惠码已被领完。';
+  String get kPromoCodesUsedUp => '此优惠码已达使用上限。';
 
   @override
   String get kPromoCodesUsedByYou => '您已使用过此优惠码。';
@@ -34043,7 +34043,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kTripHandoverShareAdded(String amount) {
-    return '$amount 已加入您的 GET credit';
+    return '$amount 已加入您的 GET.credit';
   }
 
   @override
@@ -34300,7 +34300,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kCityToCityLuggageNone => '无行李';
 
   @override
-  String get kCityToCityLuggageSmall => '小包';
+  String get kCityToCityLuggageSmall => '小型行李';
 
   @override
   String get kCityToCityLuggageSuitcases => '1 至 2 个行李箱';
@@ -34315,16 +34315,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kCityToCityPayCash => '现金';
 
   @override
-  String get kCityToCityPayWayMix => '先用硬币，再用 GET.wallet';
+  String get kCityToCityPayWayMix => '先用 GET.coin，再用 GET.wallet';
 
   @override
   String kCityToCityCancelFreeOneHour(String fee) {
-    return '出发前 1 小时内可免费取消，之后收取 $fee。';
+    return '出发前 1 小时之前可免费取消，之后收取 $fee。';
   }
 
   @override
   String kCityToCityCancelFreeHours(String hours, String fee) {
-    return '出发前 $hours 小时内可免费取消，之后收取 $fee。';
+    return '出发前 $hours 小时之前可免费取消，之后收取 $fee。';
   }
 
   @override
@@ -34410,12 +34410,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kCityToCityDriversTake(String fare, String route) {
-    return '司机接受 $fare 跑 $route。';
+    return '$route：司机接受 $fare。';
   }
 
   @override
   String kCityToCityMostDriversAccept(String low, String high, String route) {
-    return '大多数司机接受 $low 至 $high 跑 $route。';
+    return '$route：大多数司机接受 $low 至 $high。';
   }
 
   @override
@@ -34429,7 +34429,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityExactTime => '准时';
+  String get kCityToCityExactTime => '指定时间';
 
   @override
   String get kCityToCityCarLineOne => '包整车，1 位乘客';
@@ -34578,7 +34578,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kCityToCityErrBadDate => '请输入您的驾照首次签发日期。';
 
   @override
-  String get kCityToCityErrWalletShort => '您的 GET wallet 余额不足。请充值，或将此行程改为现金支付。';
+  String get kCityToCityErrWalletShort => '您的 GET.wallet 余额不足。请充值，或将此行程改为现金支付。';
 
   @override
   String get kCityToCityErrAmountChanged => '金额已变更。请核对后重试。';
@@ -34617,7 +34617,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kCityToCityErrWomenOnly => '此行程仅限女性。';
 
   @override
-  String get kCityToCityErrDoorOff => '此行程不提供上门接送。请选择集合点。';
+  String get kCityToCityErrDoorOff => '此行程不提供上门接载。请选择集合点。';
 
   @override
   String get kCityToCityErrDoorTooFar => '您的地址离路线太远。请选择集合点。';
@@ -34776,12 +34776,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kCityToCityWayMix(String coins, String value, String wallet) {
-    return '$coins 硬币（$value）+ 钱包 $wallet';
+    return '$coins GET.coin（$value）+ 钱包 $wallet';
   }
 
   @override
   String kCityToCityWayNoCoins(String wallet) {
-    return '无硬币：钱包 $wallet';
+    return '不用 GET.coin：钱包 $wallet';
   }
 
   @override
@@ -34791,12 +34791,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String kCityToCityWayCoinsShort(String coins, String value) {
-    return '$coins 硬币 = $value：不足';
+    return '$coins GET.coin = $value：不足';
   }
 
   @override
   String kCityToCityWayCoins(String coins) {
-    return '$coins 硬币';
+    return '$coins GET.coin';
   }
 
   @override
@@ -34806,16 +34806,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kCityToCityPayCancelFeeOwed => '欠付的取消费';
 
   @override
-  String get kCityToCityPayFromCoins => '硬币抵扣';
+  String get kCityToCityPayFromCoins => 'GET.coin 抵扣';
 
   @override
   String get kCityToCityPayShortBy => '尚差';
 
   @override
-  String get kCityToCityPayPaidInCoins => '已用硬币支付';
+  String get kCityToCityPayPaidInCoins => '已用 GET.coin 支付';
 
   @override
-  String get kCityToCityPayHeldInCoins => '已冻结硬币';
+  String get kCityToCityPayHeldInCoins => '已冻结 GET.coin';
 
   @override
   String get kCityToCityPayYouPayNow => '您现在支付';

@@ -19189,7 +19189,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get freightHouseStreet => 'Номер дома и улица';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'д. 12, Jalan Ampang, 3-й этаж';
 
   @override
   String get freightNext => 'Далее';
@@ -21629,7 +21629,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kHelpKb28Answer =>
-      'Во время поездки нажмите «SOS · Экстренная помощь». Можно позвонить по номеру 999 (полиция, скорая помощь и пожарные) или оповестить экстренные контакты по SMS с вашим местоположением, данными водителя и автомобиля. Вне поездки Аккаунт > Безопасность > Экстренный SOS отправляет вашим контактам ссылку на карту с вашим местоположением.';
+      'Во время поездки нажмите «SOS · Экстренный вызов». Можно позвонить по номеру 999 (полиция, скорая помощь и пожарные) или оповестить экстренные контакты по SMS с вашим местоположением, данными водителя и автомобиля. Вне поездки Аккаунт > Безопасность > Экстренный SOS отправляет вашим контактам ссылку на карту с вашим местоположением.';
 
   @override
   String get kHelpKb28Action => 'Открыть «Безопасность»';
@@ -21659,7 +21659,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kHelpKb31Answer =>
-      'Откройте «Поездки», чтобы увидеть заказанные вами поездки; как водитель — откройте «История поездок» в меню водителя для выполненных вами поездок. Нажмите на завершённую поездку, чтобы увидеть чек с номером бронирования, маршрутом, временем, водителем и автомобилем, способом оплаты, стоимостью и платными дорогами или другими сборами. Распечатайте его или нажмите PDF, чтобы поделиться или скачать. Нажмите на ID бронирования вверху, чтобы скопировать его.';
+      'Откройте «Поездки», чтобы увидеть заказанные вами поездки; как водитель — откройте «История поездок» в меню водителя для выполненных вами поездок. Нажмите на завершённую поездку, чтобы увидеть чек с номером заказа, маршрутом, временем, водителем и автомобилем, способом оплаты, стоимостью и платными дорогами или другими сборами. Распечатайте его или нажмите PDF, чтобы поделиться или скачать. Нажмите на ID заказа вверху, чтобы скопировать его.';
 
   @override
   String get kHelpKb31Action => 'Открыть «Поездки»';
@@ -21669,7 +21669,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kHelpKb32Answer =>
-      'Платные дороги и другие сборы указывает водитель в конце поездки, и они идут отдельными строками в вашем чеке, отдельно от стоимости поездки. Если что-то выглядит неверно, откройте поездку и обратитесь в поддержку, указав номер бронирования.';
+      'Платные дороги и другие сборы указывает водитель в конце поездки, и они идут отдельными строками в вашем чеке, отдельно от стоимости поездки. Если что-то выглядит неверно, откройте поездку и обратитесь в поддержку, указав номер заказа.';
 
   @override
   String get kHelpKb32Action => 'Открыть «Поездки»';
@@ -21819,7 +21819,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kHelpKb47Answer =>
-      'Откройте Вождение > Мой транспорт > Добавить автомобиль. Введите номер, марку и модель, год и цвет, добавьте четыре фото и владельца (или выберите «мой транспорт»), затем загрузите документы на транспорт. Его проверит администратор. Номер, уже зарегистрированный на другой аккаунт, добавить нельзя.';
+      'Откройте Вождение > Мой транспорт > Добавить транспорт. Введите номер, марку и модель, год и цвет, добавьте четыре фото и владельца (или выберите «мой транспорт»), затем загрузите документы на транспорт. Его проверит администратор. Номер, уже зарегистрированный на другой аккаунт, добавить нельзя.';
 
   @override
   String get kHelpKb47Action => 'Добавить транспорт';
@@ -21984,7 +21984,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kHelpKb64Answer =>
-      'Откройте поездку в «Поездках», чтобы найти номер бронирования, затем начните чат в «Помощь и поддержка» и расскажите, что произошло. Если вы что-то забыли, укажите, что это и где вы сидели. В экстренной ситуации сначала используйте SOS.';
+      'Откройте поездку в «Поездках», чтобы найти номер заказа, затем начните чат в «Помощь и поддержка» и расскажите, что произошло. Если вы что-то забыли, укажите, что это и где вы сидели. В экстренной ситуации сначала используйте SOS.';
 
   @override
   String get kHelpKb64Action => 'Написать в поддержку';
@@ -22787,12 +22787,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return 'Входит в семейный план: $host';
+    return 'Входит в семейный план пользователя $host';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return 'Входит в семейный план: $host';
+    return 'Входит в семейный план пользователя $host';
   }
 
   @override
@@ -23468,8 +23468,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kScheduledRidesErrOnTrip => 'Поездка уже началась.';
 
   @override
-  String get kScheduledRidesErrClosed =>
-      'Это бронирование больше нельзя отменить.';
+  String get kScheduledRidesErrClosed => 'Этот заказ больше нельзя отменить.';
 
   @override
   String get kScheduledRidesErrNotAdvance =>
@@ -23871,7 +23870,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String kMygigPayFamily(String host) {
-    return 'Family · GET.wallet $host';
+    return 'Family · GET.wallet: $host';
   }
 
   @override
@@ -24874,7 +24873,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String kMygigHirePlanLinkBody(String cancel) {
-    return 'Без оплаты в приложении ничего нельзя списать позже, поэтому бронирование подтверждается после этой оплаты (карта, FPX или DuitNow). $cancel';
+    return 'Без оплаты в приложении ничего нельзя списать позже, поэтому заказ подтверждается после этой оплаты (карта, FPX или DuitNow). $cancel';
   }
 
   @override
@@ -24888,7 +24887,7 @@ class AppLocalizationsRu extends AppLocalizations {
     String how,
     String cancel,
   ) {
-    return 'Позже ничего нельзя списать, поэтому бронирование подтверждается после оплаты депозита (карта, FPX или DuitNow). Остаток $balance оплачивается до начала первого дня, $how. $cancel';
+    return 'Позже ничего нельзя списать, поэтому заказ подтверждается после оплаты депозита (карта, FPX или DuitNow). Остаток $balance оплачивается до начала первого дня, $how. $cancel';
   }
 
   @override
@@ -24912,7 +24911,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String kMygigHirePlanFullLinkBody(String cancel) {
-    return 'Позже ничего нельзя списать, поэтому бронирование подтверждается после этой оплаты (карта, FPX или DuitNow). $cancel';
+    return 'Позже ничего нельзя списать, поэтому заказ подтверждается после этой оплаты (карта, FPX или DuitNow). $cancel';
   }
 
   @override
@@ -25633,7 +25632,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'Уведомления сообщают о происходящем, когда GET.ride не открыт на экране. Вы получаете уведомления для режима, которым пользуетесь: пассажир или водитель.\n\nВаши поездки (пассажиры): предложения водителей и принятие заказа водителем; прибытие водителя, начало и окончание поездки; напоминания о поездках, заказанных на потом, бронированиях аренды и поездках City to City; новости о поездках, которые заказывает или оплачивает ваша Family.\n\nВаша работа (водители): новые заказы поездок, доставок и аренды рядом с вами со звуком, чтобы вы их не пропустили; отмена пассажиром; напоминания о принятых бронированиях на потом; ваш аккаунт: одобрения, документы с истекающим сроком, GET.credit и выписки.\n\nСообщения и звонки: сообщения в чате и звонки в приложении от водителя, пассажира или нашей поддержки. Звонок от водителя или пассажира может звонить поверх экрана блокировки, как обычный звонок.\n\nДеньги: платежи, чаевые, переводы в кошельке, чеки и выписки.\n\nБезопасность: проверки безопасности поездки и новости от нашей службы безопасности.\n\nНовости и предложения от GET.ride: периодические объявления и акции, иногда только для вашего района, в виде уведомлений и SMS на ваш номер. Выключены, если вы не выберете «Присылать мне новости и предложения» ниже; включайте и выключайте их в любое время в Настройки > Уведомления > Новости и предложения или ответьте STOP на рекламное SMS. Сообщения о поездках, безопасности, платежах и аккаунте приходят всегда.\n\nВаш выбор: вы можете отключить уведомления в настройках телефона в любое время. Тогда вы можете пропустить предложения водителей, прибытие водителя, а как водитель — новые заказы.';
+      'Уведомления сообщают о происходящем, когда GET.ride не открыт на экране. Вы получаете уведомления для режима, которым пользуетесь: пассажир или водитель.\n\nВаши поездки (пассажиры): предложения водителей и принятие заказа водителем; прибытие водителя, начало и окончание поездки; напоминания о поездках, заказанных на потом, заказах аренды и поездках City to City; новости о поездках, которые заказывает или оплачивает ваша Family.\n\nВаша работа (водители): новые заказы поездок, доставок и аренды рядом с вами со звуком, чтобы вы их не пропустили; отмена пассажиром; напоминания о принятых заказах на потом; ваш аккаунт: одобрения, документы с истекающим сроком, GET.credit и выписки.\n\nСообщения и звонки: сообщения в чате и звонки в приложении от водителя, пассажира или нашей поддержки. Звонок от водителя или пассажира может звонить поверх экрана блокировки, как обычный звонок.\n\nДеньги: платежи, чаевые, переводы в кошельке, чеки и выписки.\n\nБезопасность: проверки безопасности поездки и новости от нашей службы безопасности.\n\nНовости и предложения от GET.ride: периодические объявления и акции, иногда только для вашего района, в виде уведомлений и SMS на ваш номер. Выключены, если вы не выберете «Присылать мне новости и предложения» ниже; включайте и выключайте их в любое время в Настройки > Уведомления > Новости и предложения или ответьте STOP на рекламное SMS. Сообщения о поездках, безопасности, платежах и аккаунте приходят всегда.\n\nВаш выбор: вы можете отключить уведомления в настройках телефона в любое время. Тогда вы можете пропустить предложения водителей, прибытие водителя, а как водитель — новые заказы.';
 
   @override
   String get kStoreReviewPermBluetoothTitle =>
@@ -25730,7 +25729,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderScheduledRidesBody =>
-      'Закажите поездку на потом: выберите дату и время на панели заказа. Ваши бронирования показаны здесь.';
+      'Закажите поездку на потом: выберите дату и время на панели заказа. Ваши заказы показаны здесь.';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
@@ -25738,7 +25737,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
-      'На панели заказа «Аренда по времени» бронирует водителя с машиной на час, день, неделю или месяц, а City to City — дальнюю поездку между городами. Демо-водители отвечают на оба.';
+      'На панели заказа «Аренда по времени» заказывает водителя с машиной на час, день, неделю или месяц, а City to City — дальнюю поездку между городами. Демо-водители отвечают на оба.';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightTitle =>
@@ -25760,7 +25759,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family позволяет хосту заказывать и оплачивать поездки для членов семьи с лимитами, кодом посадки для детей и общим доступом к поездкам, который видит каждый участник. Здесь вы хост демо-семьи из двух участников.';
+      'Family позволяет организатору заказывать и оплачивать поездки для членов семьи с лимитами, кодом посадки для детей и общим доступом к поездкам, который видит каждый участник. Здесь вы организатор демо-семьи из двух участников.';
 
   @override
   String get kStoreReviewTourRiderWalletTitle => 'Кошелёк';
@@ -25877,7 +25876,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverScheduledJobsBody =>
-      'Бронирования на потом, которые может взять водитель: примите демо-бронирование или верните его.';
+      'Заказы на потом, которые может взять водитель: примите демо-заказ или верните его.';
 
   @override
   String get kStoreReviewTourDriverPreferencesTitle => 'Предпочтения';
@@ -26948,37 +26947,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kVehicleInfoIdEcuName => 'Имя ЭБУ';
 
   @override
-  String get kVehicleInfoCountryChina => 'China';
+  String get kVehicleInfoCountryChina => 'Китай';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'Франция';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'Германия';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => 'Индонезия';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'Италия';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'Япония';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => 'Малайзия';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'Южная Корея';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => 'Таиланд';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => 'Великобритания';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'США';
 
   @override
   String get kVehicleInfoDtcStored => 'Сохранённые коды';
@@ -28592,7 +28591,7 @@ class AppLocalizationsRu extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Ожидание: первая $free минута после прибытия водителя бесплатна, затем $perMinute в минуту (до $cap). Для запланированных поездок отсчёт идёт с забронированного времени.';
+    return 'Ожидание: первая $free минута после прибытия водителя бесплатна, затем $perMinute в минуту (до $cap). Для запланированных поездок отсчёт идёт с назначенного времени.';
   }
 
   @override
@@ -28601,7 +28600,7 @@ class AppLocalizationsRu extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Ожидание: первые $free мин после прибытия водителя бесплатно, затем $perMinute в минуту (до $cap). Для запланированных поездок отсчёт идёт с забронированного времени.';
+    return 'Ожидание: первые $free мин после прибытия водителя бесплатно, затем $perMinute в минуту (до $cap). Для запланированных поездок отсчёт идёт с назначенного времени.';
   }
 
   @override
@@ -30078,12 +30077,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String kMygigExtrasAppBodyCode(String driver, String code) {
-    return 'Зарегистрируйтесь по коду $code от водителя ($driver). Заказывайте его или любого другого водителя, следите за поездками и храните чеки.';
+    return 'Зарегистрируйтесь по коду $code от водителя ($driver). Заказывайте водителя $driver или любого другого, следите за поездками и храните чеки.';
   }
 
   @override
   String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
-    return 'Зарегистрируйтесь по коду $code от водителя ($driver) и получите $coins GET.coin. Заказывайте его или любого другого водителя, следите за поездками и храните чеки.';
+    return 'Зарегистрируйтесь по коду $code от водителя ($driver) и получите $coins GET.coin. Заказывайте водителя $driver или любого другого, следите за поездками и храните чеки.';
   }
 
   @override
@@ -30573,11 +30572,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kFamilyErrNotHost =>
-      'Только организатор Family бронирует для участников.';
+      'Только организатор Family заказывает поездки для участников.';
 
   @override
   String get kFamilyErrBookForOff =>
-      'Бронирование для участника Family недоступно для этой услуги.';
+      'Заказ для участника Family недоступен для этой услуги.';
 
   @override
   String get kFamilyErrChildNotAllowed =>
@@ -30693,7 +30692,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kFamilyOnARideNow => 'Сейчас в поездке';
 
   @override
-  String get kFamilyChildProfile => 'Профиль ребёнка · поездки бронируете вы';
+  String get kFamilyChildProfile => 'Профиль ребёнка · поездки заказываете вы';
 
   @override
   String get kFamilyOnARideShared => 'В поездке · доступно вам';
@@ -30737,12 +30736,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String kFamilyOwnerGetWallet(String owner) {
-    return 'GET wallet пользователя $owner';
+    return 'GET.wallet пользователя $owner';
   }
 
   @override
   String kFamilyOwnerGetWalletS(String owner) {
-    return 'GET wallet пользователя $owner';
+    return 'GET.wallet пользователя $owner';
   }
 
   @override
@@ -31568,17 +31567,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kUserGuideTheTabsBody =>
-      '«Поездка» — бронирование поездки, «Поездки» — ваша история, «Кошелёк» — ваши балансы, «Вождение» — для партнёров, а в «Аккаунте» — профиль, безопасность и настройки.';
+      '«Поездка» — заказ поездки, «Поездки» — ваша история, «Кошелёк» — ваши балансы, «Вождение» — для партнёров, а в «Аккаунте» — профиль, безопасность и настройки.';
 
   @override
   String get kUserGuideSectionRiding => 'Поездки';
 
   @override
-  String get kUserGuideBookingARideTitle => 'Бронирование поездки';
+  String get kUserGuideBookingARideTitle => 'Заказ поездки';
 
   @override
   String get kUserGuideBookingARideBody =>
-      'В разделе «Поездка» укажите место посадки (по умолчанию — ваше текущее местоположение) и куда вы едете. Найдите место, выберите одно из недавних направлений или укажите на карте. Выберите услугу, наличные или кошелёк, при желании добавьте комментарий водителю и бронируйте.';
+      'В разделе «Поездка» укажите место посадки (по умолчанию — ваше текущее местоположение) и куда вы едете. Найдите место, выберите одно из недавних направлений или укажите на карте. Выберите услугу, наличные или кошелёк, при желании добавьте комментарий водителю и закажите поездку.';
 
   @override
   String get kUserGuideFaresTitle => 'Стоимость';
@@ -31623,7 +31622,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kUserGuideHistoryAndReceiptsBody =>
-      'В разделе «Поездки» — все поездки, которые вы бронировали или выполняли как водитель. Откройте любую, чтобы увидеть чек, которым можно поделиться или распечатать.';
+      'В разделе «Поездки» — все поездки, которые вы заказывали или выполняли как водитель. Откройте любую, чтобы увидеть чек, которым можно поделиться или распечатать.';
 
   @override
   String get kUserGuideSectionWallet => 'Кошелёк';
@@ -32366,7 +32365,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get wCommonGoOfflineToBook =>
-      'Уйдите с линии, чтобы забронировать поездку.';
+      'Уйдите с линии, чтобы заказать поездку.';
 
   @override
   String get wCommonSomethingWentWrong => 'Что-то пошло не так';
@@ -33935,7 +33934,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get mWelcomeBackSheetContinue => 'Продолжить бронирование';
+  String get mWelcomeBackSheetContinue => 'Продолжить заказ';
 
   @override
   String get mWelcomeBackSheetStartOver => 'Начать заново';
@@ -35380,7 +35379,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kMultiDayHireErrDepositOff =>
-      'Эта аренда оплачивается полностью при бронировании.';
+      'Эта аренда оплачивается полностью при заказе.';
 
   @override
   String get kMultiDayHireErrLead => 'Выберите более поздний первый день.';
@@ -35406,7 +35405,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kMultiDayHireErrBookingCancel =>
-      'Отмените аренду в её бронировании: все дни отменяются вместе.';
+      'Отмените аренду в её заказе: все дни отменяются вместе.';
 
   @override
   String kPartnerTypeRulesEnterYear(String type, String years) {
@@ -36106,7 +36105,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kCityToCityErrDriverBusy =>
-      'Этого водителя только что забронировали на другую поездку в это время.';
+      'Этого водителя только что заказали на другую поездку в это время.';
 
   @override
   String get kCityToCityErrOnTrip =>
@@ -36149,7 +36148,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kCityToCityErrWalletShort =>
-      'На вашем GET wallet недостаточно средств. Пополните его или переведите поездку на наличные.';
+      'На вашем GET.wallet недостаточно средств. Пополните его или переведите поездку на наличные.';
 
   @override
   String get kCityToCityErrAmountChanged =>
@@ -36226,7 +36225,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kCityToCityErrDriverBlocked =>
-      'Вы заблокировали этого водителя. Чтобы забронировать его, разблокируйте его в Настройки › Заблокированные водители.';
+      'Вы заблокировали этого водителя. Чтобы заказать его, разблокируйте его в Настройки › Заблокированные водители.';
 
   @override
   String get kCityToCityYearDrivingOne => '1 год стажа вождения';
@@ -36498,7 +36497,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kCityToCityOwedBlock =>
-      'Новые поездки City to City можно будет бронировать после оплаты.';
+      'Новые поездки City to City можно будет заказывать после оплаты.';
 
   @override
   String get kDelPageRetention1 =>

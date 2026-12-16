@@ -4881,7 +4881,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprBank => 'ທະນາຄານ';
 
   @override
-  String get apprEwallet => 'e-Wallet';
+  String get apprEwallet => 'ກະເປົາເງິນອີເລັກໂທຣນິກ';
 
   @override
   String get apprAccountNumber => 'ເລກບັນຊີ';
@@ -5111,7 +5111,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprSpecStatus => 'ສະຖານະ';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'ເລກຖັງລົດ (VIN)';
 
   @override
   String get apprSpecEngineNo => 'ເລກຈັກ';
@@ -5363,7 +5363,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get apprSeatsHelper => 'ຈາກໃບຢັ້ງຢືນການເປັນເຈົ້າຂອງພາຫະນະ';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'ເລກຖັງລົດ (VIN)';
 
   @override
   String get apprEngineNo => 'ເລກຈັກ';
@@ -5822,7 +5822,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'ເລກໄມ —';
 
   @override
   String get meterLocating => 'ກຳລັງຊອກຫາຕຳແໜ່ງ…';
@@ -7821,7 +7821,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'ເລກຖັງລົດ $vin';
   }
 
   @override
@@ -7884,7 +7884,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get evLocation => 'ສະຖານທີ່';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'ເລກຖັງລົດ (VIN)';
 
   @override
   String get evWheels => 'ລໍ້';
@@ -14072,7 +14072,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get drvMoneyBank => 'ທະນາຄານ';
 
   @override
-  String get drvMoneyEwallet => 'e-Wallet';
+  String get drvMoneyEwallet => 'ກະເປົາເງິນອີເລັກໂທຣນິກ';
 
   @override
   String get drvMoneyAccountNumber => 'ເລກບັນຊີ';
@@ -21266,7 +21266,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb9Answer =>
-      'ເດີນທາງ ໃຊ້ຈອງການເດີນທາງ, ປະຫວັດການເດີນທາງ ສະແດງປະຫວັດຂອງທ່ານ, ກະເປົາເງິນ ເກັບຍອດເງິນຂອງທ່ານ, ຂັບ ສຳລັບພາດເນີ, ແລະ ບັນຊີ ມີໂປຣໄຟລ໌, ຄວາມປອດໄພ ແລະ ການຕັ້ງຄ່າຂອງທ່ານ. ປຸ່ມເມນູຈະເປີດເມນູດ້ານຂ້າງທີ່ມີໜ້າດຽວກັນ. ບັນຊີ > ຄູ່ມືຜູ້ໃຊ້ ອະທິບາຍທຸກສ່ວນຂອງແອັບ.';
+      'ເອີ້ນລົດ ໃຊ້ຈອງການເດີນທາງ, ການເດີນທາງ ສະແດງປະຫວັດຂອງທ່ານ, ກະເປົາເງິນ ເກັບຍອດເງິນຂອງທ່ານ, ຂັບລົດ ສຳລັບຄູ່ຮ່ວມງານ, ແລະ ບັນຊີ ມີໂປຣໄຟລ໌, ຄວາມປອດໄພ ແລະ ການຕັ້ງຄ່າຂອງທ່ານ. ປຸ່ມເມນູຈະເປີດເມນູດ້ານຂ້າງທີ່ມີໜ້າດຽວກັນ. ບັນຊີ > ຄູ່ມືຜູ້ໃຊ້ ອະທິບາຍທຸກສ່ວນຂອງແອັບ.';
 
   @override
   String get kHelpKb9Action => 'ເປີດຄູ່ມືຜູ້ໃຊ້';
@@ -21276,7 +21276,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb10Answer =>
-      'ໃນໜ້າເດີນທາງ, ຈຸດຮັບແມ່ນຕຳແໜ່ງປັດຈຸບັນຂອງທ່ານ. ແຕະ ໄປໃສ?, ຄົ້ນຫາຈຸດໝາຍ, ເລືອກສະຖານທີ່ລ່າສຸດ ຫຼື ທີ່ບັນທຶກໄວ້, ຫຼື ເລືອກເທິງແຜນທີ່. ເລືອກບໍລິການ, ຈ່າຍດ້ວຍເງິນສົດ ຫຼື GET.wallet, ເພີ່ມຂໍ້ຄວາມເຖິງຄົນຂັບຖ້າຕ້ອງການ, ແລ້ວແຕະ ຊອກຫາຄົນຂັບ. ຄົນຂັບທີ່ຢູ່ໃກ້ຈະໄດ້ຮັບຄຳຂໍທັນທີ; ຄຳຂໍທີ່ບໍ່ມີໃຜຮັບຈະໝົດອາຍຸຫຼັງ 7 ນາທີ.';
+      'ໃນໜ້າ ເອີ້ນລົດ, ຈຸດຮັບແມ່ນຕຳແໜ່ງປັດຈຸບັນຂອງທ່ານ. ແຕະ ໄປໃສ?, ຄົ້ນຫາຈຸດໝາຍ, ເລືອກສະຖານທີ່ລ່າສຸດ ຫຼື ທີ່ບັນທຶກໄວ້, ຫຼື ເລືອກເທິງແຜນທີ່. ເລືອກບໍລິການ, ຈ່າຍດ້ວຍເງິນສົດ ຫຼື GET.wallet, ເພີ່ມຂໍ້ຄວາມເຖິງຄົນຂັບຖ້າຕ້ອງການ, ແລ້ວແຕະ ຊອກຫາຄົນຂັບ. ຄົນຂັບທີ່ຢູ່ໃກ້ຈະໄດ້ຮັບຄຳຂໍທັນທີ; ຄຳຂໍທີ່ບໍ່ມີໃຜຮັບຈະໝົດອາຍຸຫຼັງ 7 ນາທີ.';
 
   @override
   String get kHelpKb10Action => 'ຈອງການເດີນທາງ';
@@ -21450,10 +21450,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb31Answer =>
-      'ເປີດ ປະຫວັດການເດີນທາງ ສຳລັບການເດີນທາງທີ່ທ່ານຈອງ; ຖ້າທ່ານເປັນຄົນຂັບ, ເປີດ ປະຫວັດການເດີນທາງ ໃນເມນູຄົນຂັບ ສຳລັບການເດີນທາງທີ່ທ່ານຂັບ. ແຕະການເດີນທາງທີ່ສຳເລັດແລ້ວເພື່ອເບິ່ງໃບບິນ, ເຊິ່ງມີເລກການຈອງ, ເສັ້ນທາງ, ເວລາ, ຄົນຂັບ ແລະ ລົດ, ວິທີຈ່າຍເງິນ, ຄ່າໂດຍສານ ແລະ ຄ່າທາງດ່ວນ ຫຼື ຄ່າໃຊ້ຈ່າຍອື່ນໆ. ພິມໃບບິນ, ຫຼື ແຕະ PDF ເພື່ອແບ່ງປັນ ຫຼື ດາວໂຫຼດ. ແຕະລະຫັດການຈອງດ້ານເທິງເພື່ອສຳເນົາ.';
+      'ເປີດ ການເດີນທາງ ສຳລັບການເດີນທາງທີ່ທ່ານຈອງ; ຖ້າທ່ານເປັນຄົນຂັບ, ເປີດ ປະຫວັດການເດີນທາງ ໃນເມນູຄົນຂັບ ສຳລັບການເດີນທາງທີ່ທ່ານຂັບ. ແຕະການເດີນທາງທີ່ສຳເລັດແລ້ວເພື່ອເບິ່ງໃບບິນ, ເຊິ່ງມີເລກການຈອງ, ເສັ້ນທາງ, ເວລາ, ຄົນຂັບ ແລະ ລົດ, ວິທີຈ່າຍເງິນ, ຄ່າໂດຍສານ ແລະ ຄ່າທາງດ່ວນ ຫຼື ຄ່າໃຊ້ຈ່າຍອື່ນໆ. ພິມໃບບິນ, ຫຼື ແຕະ PDF ເພື່ອແບ່ງປັນ ຫຼື ດາວໂຫຼດ. ແຕະລະຫັດການຈອງດ້ານເທິງເພື່ອສຳເນົາ.';
 
   @override
-  String get kHelpKb31Action => 'ເປີດປະຫວັດການເດີນທາງ';
+  String get kHelpKb31Action => 'ເປີດການເດີນທາງ';
 
   @override
   String get kHelpKb32Title => 'ເປັນຫຍັງຂ້ອຍຖືກເກັບຄ່າທາງດ່ວນ?';
@@ -21463,7 +21463,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຄ່າທາງດ່ວນ ແລະ ຄ່າໃຊ້ຈ່າຍອື່ນໆ ຄົນຂັບຈະແຈ້ງເມື່ອຈົບການເດີນທາງ ແລະ ສະແດງເປັນລາຍການແຍກໃນໃບບິນຂອງທ່ານ, ບໍ່ລວມກັບຄ່າໂດຍສານ. ຖ້າມີຫຍັງບໍ່ຖືກຕ້ອງ, ໃຫ້ເປີດການເດີນທາງນັ້ນ ແລ້ວຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອພ້ອມເລກການຈອງ.';
 
   @override
-  String get kHelpKb32Action => 'ເປີດປະຫວັດການເດີນທາງ';
+  String get kHelpKb32Action => 'ເປີດການເດີນທາງ';
 
   @override
   String get kHelpKb33Title => 'ຂ້ອຍຈະໄດ້ຮັບ GET.coin ຈາກການເດີນທາງແນວໃດ?';
@@ -21473,14 +21473,14 @@ class AppLocalizationsLo extends AppLocalizations {
       'ການເດີນທາງທີ່ສຳເລັດອາດໄດ້ຮັບ GET.coin ຕາມຄ່າໂດຍສານຂອງການເດີນທາງນັ້ນ. ລາງວັນຈະຮັບໄດ້ໃນໜ້າການເດີນທາງເມື່ອຈົບການເດີນທາງ, ຫຼື ຈາກໃບບິນຖ້າການເດີນທາງຈົບຂະນະປິດແອັບຢູ່. ແຕ່ລະການເດີນທາງໃຫ້ລາງວັນພຽງຄັ້ງດຽວ.';
 
   @override
-  String get kHelpKb33Action => 'ເປີດປະຫວັດການເດີນທາງ';
+  String get kHelpKb33Action => 'ເປີດການເດີນທາງ';
 
   @override
   String get kHelpKb34Title => 'GET.wallet, GET.credit ແລະ GET.coin ແມ່ນຫຍັງ?';
 
   @override
   String get kHelpKb34Answer =>
-      'GET.wallet ແມ່ນຍອດເງິນຫຼັກຂອງທ່ານ, ໃຊ້ໄດ້ທັງໃນຖານະຜູ້ໂດຍສານ ແລະ ຄົນຂັບ. GET.credit ສຳລັບພາດເນີ: ໃຊ້ຈ່າຍຄ່າຄອມມິດຊັນການເດີນທາງ ແລະ ບໍລິການໃນແອັບ, ແລະ ເຕີມຈາກ GET.wallet; ອາດຕິດລົບໄດ້ເມື່ອມີຄ່າຄອມມິດຊັນຄ້າງຈ່າຍ. GET.coin ແມ່ນຫຼຽນລາງວັນທີ່ໃຊ້ຈ່າຍຄ່າໂດຍສານ ແລະ ຈ່າຍຜ່ານ QR, ແລກກັບ GET.wallet ຫຼື ສົ່ງໃຫ້ຄົນອື່ນໄດ້.';
+      'GET.wallet ແມ່ນຍອດເງິນຫຼັກຂອງທ່ານ, ໃຊ້ໄດ້ທັງໃນຖານະຜູ້ໂດຍສານ ແລະ ຄົນຂັບ. GET.credit ສຳລັບຄູ່ຮ່ວມງານ: ໃຊ້ຈ່າຍຄ່າຄອມມິດຊັນການເດີນທາງ ແລະ ບໍລິການໃນແອັບ, ແລະ ເຕີມຈາກ GET.wallet; ອາດຕິດລົບໄດ້ເມື່ອມີຄ່າຄອມມິດຊັນຄ້າງຈ່າຍ. GET.coin ແມ່ນຫຼຽນລາງວັນທີ່ໃຊ້ຈ່າຍຄ່າໂດຍສານ ແລະ ຈ່າຍຜ່ານ QR, ແລກກັບ GET.wallet ຫຼື ສົ່ງໃຫ້ຄົນອື່ນໄດ້.';
 
   @override
   String get kHelpKb34Action => 'ເປີດກະເປົາເງິນ';
@@ -21550,7 +21550,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb41Answer =>
-      'ເປີດ ກະເປົາເງິນ > ເບິ່ງທັງໝົດ. ປະຫວັດຈະສະແດງທຸລະກຳຂອງທ່ານເທື່ອລະເດືອນ, ມີແຖບແຍກຕາມກະເປົາເງິນ (GET.credit ສຳລັບພາດເນີ), ປ້າຍໝວດໝູ່ ເຊັ່ນ ການເດີນທາງ, ລາງວັນ, ການແນະນຳ ແລະ ການໂອນ, ແລະ ລາຍລະອຽດຂອງແຕ່ລະລາຍການ.';
+      'ເປີດ ກະເປົາເງິນ > ເບິ່ງທັງໝົດ. ປະຫວັດຈະສະແດງທຸລະກຳຂອງທ່ານເທື່ອລະເດືອນ, ມີແຖບແຍກຕາມກະເປົາເງິນ (GET.credit ສຳລັບຄູ່ຮ່ວມງານ), ປ້າຍໝວດໝູ່ ເຊັ່ນ ການເດີນທາງ, ລາງວັນ, ການແນະນຳ ແລະ ການໂອນ, ແລະ ລາຍລະອຽດຂອງແຕ່ລະລາຍການ.';
 
   @override
   String get kHelpKb41Action => 'ປະຫວັດກະເປົາເງິນ';
@@ -21570,37 +21570,37 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb43Answer =>
-      'ເປີດແຖບ ຂັບ ແລ້ວແຕະ ເລີ່ມຕົ້ນ. ການສະໝັກຈະເຮັດຕາມລຳດັບ: ເຊວຟີສົດຖ້າທ່ານຍັງບໍ່ມີຮູບໂປຣໄຟລ໌, ພື້ນທີ່ໃຫ້ບໍລິການຂອງທ່ານ, ປະເພດ Partner Service ທີ່ທ່ານຈະໃຫ້ບໍລິການ, ບັດປະຈຳຕົວ (MyKad, MyPR ຫຼື ໜັງສືຜ່ານແດນ) ແລະ ຂໍ້ມູນທີ່ອ່ານໄດ້ຈາກບັດ, ຈາກນັ້ນຖ້າບໍລິການຂອງທ່ານຕ້ອງການ, ກໍຈະເປັນບໍລິສັດ, ໃບອະນຸຍາດຄົນຂັບ ແລະ ພາຫະນະພ້ອມເອກະສານ, ແລະ ສຸດທ້າຍແມ່ນເອກະສານບໍລິການ. ລະບົບຈະສືບຕໍ່ຈາກບ່ອນທີ່ທ່ານຄ້າງໄວ້. ເມື່ອສົ່ງແລ້ວ, ຜູ້ດູແລລະບົບຈະກວດສອບ; ທ່ານຈະຮັບວຽກໄດ້ເມື່ອບັນຊີໄດ້ຮັບອະນຸມັດ.';
+      'ເປີດແຖບ ຂັບລົດ ແລ້ວແຕະ ເລີ່ມຕົ້ນ. ການສະໝັກຈະເຮັດຕາມລຳດັບ: ເຊວຟີສົດຖ້າທ່ານຍັງບໍ່ມີຮູບໂປຣໄຟລ໌, ພື້ນທີ່ໃຫ້ບໍລິການຂອງທ່ານ, ປະເພດ Partner Service ທີ່ທ່ານຈະໃຫ້ບໍລິການ, ບັດປະຈຳຕົວ (MyKad, MyPR ຫຼື ໜັງສືຜ່ານແດນ) ແລະ ຂໍ້ມູນທີ່ອ່ານໄດ້ຈາກບັດ, ຈາກນັ້ນຖ້າບໍລິການຂອງທ່ານຕ້ອງການ, ກໍຈະເປັນບໍລິສັດ, ໃບອະນຸຍາດຄົນຂັບ ແລະ ພາຫະນະພ້ອມເອກະສານ, ແລະ ສຸດທ້າຍແມ່ນເອກະສານບໍລິການ. ລະບົບຈະສືບຕໍ່ຈາກບ່ອນທີ່ທ່ານຄ້າງໄວ້. ເມື່ອສົ່ງແລ້ວ, ຜູ້ດູແລລະບົບຈະກວດສອບ; ທ່ານຈະຮັບວຽກໄດ້ເມື່ອບັນຊີໄດ້ຮັບອະນຸມັດ.';
 
   @override
   String get kHelpKb43Action => 'ເລີ່ມການສະໝັກ';
 
   @override
-  String get kHelpKb44Title => 'ການສະໝັກພາດເນີຂອງຂ້ອຍຖືກປະຕິເສດ';
+  String get kHelpKb44Title => 'ການສະໝັກຄູ່ຮ່ວມງານຂອງຂ້ອຍຖືກປະຕິເສດ';
 
   @override
   String get kHelpKb44Answer =>
-      'ແຖບ ຂັບ ຈະສະແດງ ການສະໝັກບໍ່ໄດ້ຮັບອະນຸມັດ ພ້ອມເຫດຜົນຈາກຜູ້ດູແລລະບົບ. ແກ້ໄຂສິ່ງທີ່ເຂົາເຈົ້າລະບຸ (ສ່ວນຫຼາຍແມ່ນເອກະສານ), ແລ້ວແຕະ ສົ່ງກວດສອບອີກຄັ້ງ. ທ່ານຍັງຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຈາກໜ້ານັ້ນໄດ້.';
+      'ແຖບ ຂັບລົດ ຈະສະແດງ ການສະໝັກບໍ່ໄດ້ຮັບອະນຸມັດ ພ້ອມເຫດຜົນຈາກຜູ້ດູແລລະບົບ. ແກ້ໄຂສິ່ງທີ່ເຂົາເຈົ້າລະບຸ (ສ່ວນຫຼາຍແມ່ນເອກະສານ), ແລ້ວແຕະ ສົ່ງກວດສອບອີກຄັ້ງ. ທ່ານຍັງຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຈາກໜ້ານັ້ນໄດ້.';
 
   @override
-  String get kHelpKb44Action => 'ເປີດຂັບ';
+  String get kHelpKb44Action => 'ເປີດຂັບລົດ';
 
   @override
   String get kHelpKb45Title => 'ການອະນຸມັດໃຊ້ເວລາດົນປານໃດ?';
 
   @override
   String get kHelpKb45Answer =>
-      'ໃບສະໝັກຂອງທ່ານຢູ່ລະຫວ່າງການກວດສອບໂດຍຜູ້ດູແລລະບົບ; ແຖບ ຂັບ ຈະສະແດງ ລໍຖ້າການອະນຸມັດ ຈົນກວ່າເຂົາເຈົ້າຈະຕັດສິນ, ແລະ ທ່ານຈະໄດ້ຮັບແຈ້ງເມື່ອມີຜົນ. ຖ້າສະແດງ ຕ້ອງການເອກະສານ, ຜູ້ດູແລລະບົບຕ້ອງການໃຫ້ອັບເດດເອກະສານບາງລາຍການ: ອັບໂຫຼດເອກະສານທີ່ຖືກປະຕິເສດ ຫຼື ໝົດອາຍຸ.';
+      'ໃບສະໝັກຂອງທ່ານຢູ່ລະຫວ່າງການກວດສອບໂດຍຜູ້ດູແລລະບົບ; ແຖບ ຂັບລົດ ຈະສະແດງ ລໍຖ້າການອະນຸມັດ ຈົນກວ່າເຂົາເຈົ້າຈະຕັດສິນ, ແລະ ທ່ານຈະໄດ້ຮັບແຈ້ງເມື່ອມີຜົນ. ຖ້າສະແດງ ຕ້ອງການເອກະສານ, ຜູ້ດູແລລະບົບຕ້ອງການໃຫ້ອັບເດດເອກະສານບາງລາຍການ: ອັບໂຫຼດເອກະສານທີ່ຖືກປະຕິເສດ ຫຼື ໝົດອາຍຸ.';
 
   @override
-  String get kHelpKb45Action => 'ເປີດຂັບ';
+  String get kHelpKb45Action => 'ເປີດຂັບລົດ';
 
   @override
   String get kHelpKb46Title => 'ຂ້ອຍຈະອັບໂຫຼດ ຫຼື ຕໍ່ອາຍຸເອກະສານແນວໃດ?';
 
   @override
   String get kHelpKb46Answer =>
-      'ເປີດ ຂັບ (ຫຼື ເມນູຄົນຂັບ > ເອກະສານ). ເອກະສານທີ່ຕ້ອງໃຊ້ແຕ່ລະລາຍການຈະສະແດງສະຖານະ; ອັບໂຫຼດຮູບໃໝ່ຂອງເອກະສານທີ່ຖືກປະຕິເສດ ຫຼື ໝົດອາຍຸ. ຮູບຈະຖືກກວດອັດຕະໂນມັດເມື່ອເຮັດໄດ້ ແລ້ວຈຶ່ງໃຫ້ຜູ້ດູແລລະບົບກວດສອບ.';
+      'ເປີດ ຂັບລົດ (ຫຼື ເມນູຄົນຂັບ > ເອກະສານ). ເອກະສານທີ່ຕ້ອງໃຊ້ແຕ່ລະລາຍການຈະສະແດງສະຖານະ; ອັບໂຫຼດຮູບໃໝ່ຂອງເອກະສານທີ່ຖືກປະຕິເສດ ຫຼື ໝົດອາຍຸ. ຮູບຈະຖືກກວດອັດຕະໂນມັດເມື່ອເຮັດໄດ້ ແລ້ວຈຶ່ງໃຫ້ຜູ້ດູແລລະບົບກວດສອບ.';
 
   @override
   String get kHelpKb46Action => 'ອັບເດດເອກະສານ';
@@ -21610,7 +21610,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb47Answer =>
-      'ໄປທີ່ ຂັບ > ພາຫະນະຂອງຂ້ອຍ > ເພີ່ມພາຫະນະ. ໃສ່ປ້າຍທະບຽນ, ຍີ່ຫໍ້ ແລະ ລຸ້ນ, ປີ ແລະ ສີ, ເພີ່ມຮູບສີ່ຮູບ ແລະ ເຈົ້າຂອງ (ຫຼື ເລືອກ ພາຫະນະຂອງຂ້ອຍເອງ), ແລ້ວອັບໂຫຼດເອກະສານຂອງພາຫະນະ. ຜູ້ດູແລລະບົບຈະກວດສອບ. ປ້າຍທະບຽນທີ່ລົງໄວ້ກັບບັນຊີອື່ນແລ້ວຈະເພີ່ມບໍ່ໄດ້.';
+      'ໄປທີ່ ຂັບລົດ > ພາຫະນະຂອງຂ້ອຍ > ເພີ່ມພາຫະນະ. ໃສ່ປ້າຍທະບຽນ, ຍີ່ຫໍ້ ແລະ ລຸ້ນ, ປີ ແລະ ສີ, ເພີ່ມຮູບສີ່ຮູບ ແລະ ເຈົ້າຂອງ (ຫຼື ເລືອກ ພາຫະນະຂອງຂ້ອຍເອງ), ແລ້ວອັບໂຫຼດເອກະສານຂອງພາຫະນະ. ຜູ້ດູແລລະບົບຈະກວດສອບ. ປ້າຍທະບຽນທີ່ລົງໄວ້ກັບບັນຊີອື່ນແລ້ວຈະເພີ່ມບໍ່ໄດ້.';
 
   @override
   String get kHelpKb47Action => 'ເພີ່ມພາຫະນະ';
@@ -21620,10 +21620,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb48Answer =>
-      'ໃນແຖບ ຂັບ, ເປີດສະຖານະເປັນອອນລາຍ. ຄຳຂໍທີ່ເປີດຢູ່ຈະລຽງຈາກໃກ້ທີ່ສຸດກ່ອນ; ຍອມຮັບຄຳຂໍເພື່ອຮັບວຽກ. ຮັບອັດຕະໂນມັດ ຈະຮັບຄຳຂໍໃໝ່ໃຫ້ທ່ານ, ແລະ ອະນຸຍາດຄຳຂໍ OfferMe ໃຫ້ທ່ານສົ່ງລາຄາຂອງທ່ານເອງເມື່ອຜູ້ໂດຍສານອະນຸຍາດ. ເອກະສານຂອງທ່ານຈະຖືກກວດກ່ອນອອນລາຍ.';
+      'ໃນແຖບ ຂັບລົດ, ເປີດສະຖານະເປັນອອນລາຍ. ຄຳຂໍທີ່ເປີດຢູ່ຈະລຽງຈາກໃກ້ທີ່ສຸດກ່ອນ; ຍອມຮັບຄຳຂໍເພື່ອຮັບວຽກ. ຮັບອັດຕະໂນມັດ ຈະຮັບຄຳຂໍໃໝ່ໃຫ້ທ່ານ, ແລະ ອະນຸຍາດຄຳຂໍ OfferMe ໃຫ້ທ່ານສົ່ງລາຄາຂອງທ່ານເອງເມື່ອຜູ້ໂດຍສານອະນຸຍາດ. ເອກະສານຂອງທ່ານຈະຖືກກວດກ່ອນອອນລາຍ.';
 
   @override
-  String get kHelpKb48Action => 'ເປີດຂັບ';
+  String get kHelpKb48Action => 'ເປີດຂັບລົດ';
 
   @override
   String get kHelpKb49Title => 'ຂ້ອຍຈະສະເໜີລາຄາໃຫ້ຜູ້ໂດຍສານແນວໃດ?';
@@ -21654,20 +21654,20 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb52Answer =>
-      'ຂະນະອອນລາຍໃນແຖບ ຂັບ, ຕັ້ງບ່ອນທີ່ທ່ານກຳລັງຈະໄປ ແລະ ເປີດໂໝດຈຸດໝາຍ. ຄຳຂໍທີ່ພາທ່ານເຂົ້າໃກ້ຢ່າງໜ້ອຍ 2 ກມ. ຈະສະແດງກ່ອນ ແລະ ມີປ້າຍ ມຸ່ງໄປຫາຈຸດໝາຍຂອງທ່ານ; ຮັບອັດຕະໂນມັດຈະຮັບສະເພາະຄຳຂໍເຫຼົ່ານັ້ນ.';
+      'ຂະນະອອນລາຍໃນແຖບ ຂັບລົດ, ຕັ້ງບ່ອນທີ່ທ່ານກຳລັງຈະໄປ ແລະ ເປີດໂໝດຈຸດໝາຍ. ຄຳຂໍທີ່ພາທ່ານເຂົ້າໃກ້ຢ່າງໜ້ອຍ 2 ກມ. ຈະສະແດງກ່ອນ ແລະ ມີປ້າຍ ມຸ່ງໄປຫາຈຸດໝາຍຂອງທ່ານ; ຮັບອັດຕະໂນມັດຈະຮັບສະເພາະຄຳຂໍເຫຼົ່ານັ້ນ.';
 
   @override
-  String get kHelpKb52Action => 'ເປີດຂັບ';
+  String get kHelpKb52Action => 'ເປີດຂັບລົດ';
 
   @override
   String get kHelpKb53Title => 'ພາຫະນະທີ່ໃຊ້ຮ່ວມກັນເຮັດວຽກແນວໃດ?';
 
   @override
   String get kHelpKb53Answer =>
-      'ລົດໜຶ່ງຄັນຂັບໄດ້ໂດຍເຈົ້າຂອງ ແລະ ຄົນຂັບທີ່ຜູ້ດູແລລະບົບເພີ່ມໄວ້. ເລືອກລົດໃນບັດພາຫະນະຂອງແຖບ ຂັບ; ໃຊ້ໄດ້ເທື່ອລະຄົນຂັບດຽວເທົ່ານັ້ນ. ແຕະ ສົ່ງຄືນ ເມື່ອເລີກໃຊ້ ເພື່ອໃຫ້ຄົນຂັບຄົນຕໍ່ໄປໃຊ້ໄດ້.';
+      'ລົດໜຶ່ງຄັນຂັບໄດ້ໂດຍເຈົ້າຂອງ ແລະ ຄົນຂັບທີ່ຜູ້ດູແລລະບົບເພີ່ມໄວ້. ເລືອກລົດໃນບັດພາຫະນະຂອງແຖບ ຂັບລົດ; ໃຊ້ໄດ້ເທື່ອລະຄົນຂັບດຽວເທົ່ານັ້ນ. ແຕະ ສົ່ງຄືນ ເມື່ອເລີກໃຊ້ ເພື່ອໃຫ້ຄົນຂັບຄົນຕໍ່ໄປໃຊ້ໄດ້.';
 
   @override
-  String get kHelpKb53Action => 'ເປີດຂັບ';
+  String get kHelpKb53Action => 'ເປີດຂັບລົດ';
 
   @override
   String get kHelpKb54Title => 'ແອັບນຳທາງໃດຈະຖືກເປີດ?';
@@ -21684,7 +21684,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb55Answer =>
-      'TEKSI ແມ່ນບໍລິການແທັກຊີມິເຕີ; e-hailing ຮັບຄຳຂໍການເດີນທາງຈາກແອັບ. ພາດເນີທີ່ມີທັງສອງປະເພດເລືອກໄດ້ຈາກ ໂໝດພາດເນີ ໃນເມນູ. TEKSI ຈະເປີດໃບອະນຸຍາດຄົນຂັບແທັກຊີຂອງທ່ານ, ເຊິ່ງປຸ່ມ Meter Digital ຈະເລີ່ມມິເຕີ; ເອກະສານ, ພາຫະນະ ແລະ ໃບອະນຸຍາດຂອງທ່ານຈະຖືກກວດກ່ອນ.';
+      'TEKSI ແມ່ນບໍລິການແທັກຊີມິເຕີ; ເອີ້ນລົດຜ່ານແອັບ (e-hailing) ຮັບຄຳຂໍການເດີນທາງຈາກແອັບ. ຄູ່ຮ່ວມງານທີ່ມີທັງສອງປະເພດເລືອກໄດ້ຈາກ ໂໝດຄູ່ຮ່ວມງານ ໃນເມນູ. TEKSI ຈະເປີດໃບອະນຸຍາດຄົນຂັບແທັກຊີຂອງທ່ານ, ເຊິ່ງປຸ່ມ Meter Digital ຈະເລີ່ມມິເຕີ; ເອກະສານ, ພາຫະນະ ແລະ ໃບອະນຸຍາດຂອງທ່ານຈະຖືກກວດກ່ອນ.';
 
   @override
   String get kHelpKb55Action => 'ໃບອະນຸຍາດຄົນຂັບ';
@@ -21754,7 +21754,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb62Answer =>
-      'ພາດເນີ TEKSI ເບິ່ງໃບອະນຸຍາດໄດ້ຈາກ ຂັບ > ປ້າຍໃບອະນຸຍາດ: ໃບອະນຸຍາດຄົນຂັບແທັກຊີທີ່ອັບໂຫຼດ, ສະຖານະການກວດສອບ ແລະ ວັນໝົດອາຍຸ (ມີຄຳເຕືອນພາຍໃນ 30 ມື້). ອັບໂຫຼດໃບໃໝ່ຈາກເອກະສານຂອງທ່ານເມື່ອຕໍ່ອາຍຸແລ້ວ.';
+      'ຄູ່ຮ່ວມງານ TEKSI ເບິ່ງໃບອະນຸຍາດໄດ້ຈາກ ຂັບລົດ > ປ້າຍໃບອະນຸຍາດ: ໃບອະນຸຍາດຄົນຂັບແທັກຊີທີ່ອັບໂຫຼດ, ສະຖານະການກວດສອບ ແລະ ວັນໝົດອາຍຸ (ມີຄຳເຕືອນພາຍໃນ 30 ມື້). ອັບໂຫຼດໃບໃໝ່ຈາກເອກະສານຂອງທ່ານເມື່ອຕໍ່ອາຍຸແລ້ວ.';
 
   @override
   String get kHelpKb62Action => 'ໃບອະນຸຍາດຄົນຂັບ';
@@ -21774,7 +21774,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb64Answer =>
-      'ເປີດການເດີນທາງຈາກ ປະຫວັດການເດີນທາງ ເພື່ອເບິ່ງເລກການຈອງ, ແລ້ວເລີ່ມແຊັດໃນ ຊ່ວຍເຫຼືອ ແລະ ສະໜັບສະໜູນ ແລະ ເລົ່າວ່າເກີດຫຍັງຂຶ້ນ. ສຳລັບເຄື່ອງເສຍ, ໃຫ້ບອກວ່າແມ່ນຫຍັງ ແລະ ທ່ານນັ່ງບ່ອນໃດ. ໃນກໍລະນີສຸກເສີນ, ໃຫ້ໃຊ້ SOS ກ່ອນ.';
+      'ເປີດການເດີນທາງຈາກ ການເດີນທາງ ເພື່ອເບິ່ງເລກການຈອງ, ແລ້ວເລີ່ມແຊັດໃນ ຊ່ວຍເຫຼືອ ແລະ ສະໜັບສະໜູນ ແລະ ເລົ່າວ່າເກີດຫຍັງຂຶ້ນ. ສຳລັບເຄື່ອງເສຍ, ໃຫ້ບອກວ່າແມ່ນຫຍັງ ແລະ ທ່ານນັ່ງບ່ອນໃດ. ໃນກໍລະນີສຸກເສີນ, ໃຫ້ໃຊ້ SOS ກ່ອນ.';
 
   @override
   String get kHelpKb64Action => 'ແຊັດກັບຝ່າຍຊ່ວຍເຫຼືອ';
@@ -21784,7 +21784,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb65Answer =>
-      'ໃນ Android ແລະ iPhone ແອັບຈະສົ່ງການແຈ້ງເຕືອນແບບພຸດສຳລັບຄຳຂໍການເດີນທາງ (ພາດເນີ), ການໂອນ GET.coin ແລະ ຂ່າວສານຈາກຜູ້ໃຫ້ບໍລິການ. ອະນຸຍາດການແຈ້ງເຕືອນຂອງ GET.ride ໃນການຕັ້ງຄ່າໂທລະສັບ. ແຕະການແຈ້ງເຕືອນເພື່ອເປີດໜ້າທີ່ກ່ຽວຂ້ອງ.';
+      'ໃນ Android ແລະ iPhone ແອັບຈະສົ່ງການແຈ້ງເຕືອນແບບພຸດສຳລັບຄຳຂໍການເດີນທາງ (ຄູ່ຮ່ວມງານ), ການໂອນ GET.coin ແລະ ຂ່າວສານຈາກຜູ້ໃຫ້ບໍລິການ. ອະນຸຍາດການແຈ້ງເຕືອນຂອງ GET.ride ໃນການຕັ້ງຄ່າໂທລະສັບ. ແຕະການແຈ້ງເຕືອນເພື່ອເປີດໜ້າທີ່ກ່ຽວຂ້ອງ.';
 
   @override
   String get kHelpKb66Title => 'ຂ້ອຍສັ່ງຊື້ TEKSI EV ໄດ້ບໍ?';
@@ -21807,11 +21807,11 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kHelpKb67Action => 'ບົດຄວາມຊ່ວຍເຫຼືອ';
 
   @override
-  String get kHelpKb68Title => 'ຂ້ອຍຈະກວດສອບເອກະສານພາດເນີແນວໃດ?';
+  String get kHelpKb68Title => 'ຂ້ອຍຈະກວດສອບເອກະສານຄູ່ຮ່ວມງານແນວໃດ?';
 
   @override
   String get kHelpKb68Answer =>
-      'ຜູ້ດູແລລະບົບ > ເອກະສານ ແມ່ນຄິວການກວດສອບ: ເປີດໄຟລ໌ຂອງເອກະສານ ແລະ ຜົນການກວດອັດຕະໂນມັດ, ແລ້ວອະນຸມັດ ຫຼື ປະຕິເສດພ້ອມໝາຍເຫດ. ຜູ້ດູແລລະບົບ > ພາດເນີ ໃຊ້ຕັ້ງສະຖານະຂອງພາດເນີ; ການປະຕິເສດ ຫຼື ການບລັອກຈະມີເຫດຜົນທີ່ພາດເນີເຫັນໄດ້.';
+      'ຜູ້ດູແລລະບົບ > ເອກະສານ ແມ່ນຄິວການກວດສອບ: ເປີດໄຟລ໌ຂອງເອກະສານ ແລະ ຜົນການກວດອັດຕະໂນມັດ, ແລ້ວອະນຸມັດ ຫຼື ປະຕິເສດພ້ອມໝາຍເຫດ. ຜູ້ດູແລລະບົບ > ຄູ່ຮ່ວມງານ ໃຊ້ຕັ້ງສະຖານະຂອງຄູ່ຮ່ວມງານ; ການປະຕິເສດ ຫຼື ການບລັອກຈະມີເຫດຜົນທີ່ຄູ່ຮ່ວມງານເຫັນໄດ້.';
 
   @override
   String get kHelpKb68Action => 'ເອກະສານ';
@@ -21821,7 +21821,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kHelpKb69Answer =>
-      'ຜູ້ດູແລລະບົບ > ການແຈ້ງເຕືອນແບບພຸດ ໃຊ້ສົ່ງຂໍ້ຄວາມຫາທຸກຄົນ, ຜູ້ໂດຍສານ ຫຼື ພາດເນີ, ແລະ ເກັບປະຫວັດສິ່ງທີ່ສົ່ງໄປແລ້ວ.';
+      'ຜູ້ດູແລລະບົບ > ການແຈ້ງເຕືອນແບບພຸດ ໃຊ້ສົ່ງຂໍ້ຄວາມຫາທຸກຄົນ, ຜູ້ໂດຍສານ ຫຼື ຄູ່ຮ່ວມງານ, ແລະ ເກັບປະຫວັດສິ່ງທີ່ສົ່ງໄປແລ້ວ.';
 
   @override
   String get kHelpKb69Action => 'ການແຈ້ງເຕືອນແບບພຸດ';
@@ -22036,11 +22036,11 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kAppDisplayPartnerRegistrationPausedTitle =>
-      'ໂຈະການລົງທະບຽນພາດເນີໃໝ່ຊົ່ວຄາວ';
+      'ໂຈະການລົງທະບຽນຄູ່ຮ່ວມງານໃໝ່ຊົ່ວຄາວ';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedMessage =>
-      'ຕອນນີ້ພວກເຮົາຍັງບໍ່ຮັບໃບສະໝັກພາດເນີໃໝ່. ກະລຸນາກັບມາກວດເບິ່ງພາຍຫຼັງ.';
+      'ຕອນນີ້ພວກເຮົາຍັງບໍ່ຮັບໃບສະໝັກຄູ່ຮ່ວມງານໃໝ່. ກະລຸນາກັບມາກວດເບິ່ງພາຍຫຼັງ.';
 
   @override
   String get kAppDisplayPinDriverPaused =>
@@ -22124,7 +22124,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String kCityCancelCourierHereCosts(String amount) {
-    return 'ຜູ້ສົ່ງເຄື່ອງມາຮອດແລ້ວ: ຍົກເລີກຕອນນີ້ມີຄ່າທຳນຽມ $amount';
+    return 'ພະນັກງານສົ່ງເຄື່ອງມາຮອດແລ້ວ: ຍົກເລີກຕອນນີ້ມີຄ່າທຳນຽມ $amount';
   }
 
   @override
@@ -22216,13 +22216,13 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kCourierOfferPrice => 'ສະເໜີລາຄາຂອງທ່ານ.';
 
   @override
-  String get kCourierStatusOpen => 'ກຳລັງຊອກຫາຜູ້ສົ່ງເຄື່ອງ';
+  String get kCourierStatusOpen => 'ກຳລັງຊອກຫາພະນັກງານສົ່ງເຄື່ອງ';
 
   @override
   String get kCourierStatusAccepted => 'ຜູ້ສົ່ງເຄື່ອງກຳລັງມາ';
 
   @override
-  String get kCourierStatusArrived => 'ຜູ້ສົ່ງເຄື່ອງຮອດຈຸດຮັບແລ້ວ';
+  String get kCourierStatusArrived => 'ພະນັກງານສົ່ງເຄື່ອງຮອດຈຸດຮັບແລ້ວ';
 
   @override
   String get kCourierStatusOnTrip => 'ກຳລັງໄປຫາຜູ້ຮັບ';
@@ -22234,7 +22234,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kCourierStatusCancelled => 'ຍົກເລີກແລ້ວ';
 
   @override
-  String get kCourierStatusExpired => 'ບໍ່ພົບຜູ້ສົ່ງເຄື່ອງ';
+  String get kCourierStatusExpired => 'ບໍ່ພົບພະນັກງານສົ່ງເຄື່ອງ';
 
   @override
   String get kCourierCodeWrong => 'ລະຫັດບໍ່ຖືກຕ້ອງ. ຖາມຜູ້ຮັບອີກຄັ້ງ.';
@@ -22249,16 +22249,16 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kCourierCodeGive =>
-      'ໃຫ້ລະຫັດນີ້ກັບຜູ້ຮັບ. ຜູ້ສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
+      'ໃຫ້ລະຫັດນີ້ກັບຜູ້ຮັບ. ພະນັກງານສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
 
   @override
   String kCourierCodeAlsoSent(String channels) {
-    return 'ພວກເຮົາຍັງສົ່ງລະຫັດໃຫ້ຜູ້ຮັບທາງ $channels ນຳ. ຜູ້ສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
+    return 'ພວກເຮົາຍັງສົ່ງລະຫັດໃຫ້ຜູ້ຮັບທາງ $channels ນຳ. ພະນັກງານສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
   }
 
   @override
   String kCourierCodeSent(String channels) {
-    return 'ພວກເຮົາສົ່ງລະຫັດໃຫ້ຜູ້ຮັບທາງ $channels. ຜູ້ສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
+    return 'ພວກເຮົາສົ່ງລະຫັດໃຫ້ຜູ້ຮັບທາງ $channels. ພະນັກງານສົ່ງເຄື່ອງຈະໃສ່ລະຫັດເພື່ອຈົບການສົ່ງ.';
   }
 
   @override
@@ -23053,7 +23053,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kRideOffersNeedVehicle =>
-      'ວຽກນີ້ຕ້ອງໃຊ້ພາຫະນະ. ເລືອກພາຫະນະທີ່ທ່ານຂັບໃນໜ້າພາດເນີ, ແລ້ວຈຶ່ງສະເໜີລາຄາໄດ້.';
+      'ວຽກນີ້ຕ້ອງໃຊ້ພາຫະນະ. ເລືອກພາຫະນະທີ່ທ່ານຂັບໃນໜ້າຄູ່ຮ່ວມງານ, ແລ້ວຈຶ່ງສະເໜີລາຄາໄດ້.';
 
   @override
   String get kRideOffersPaused =>
@@ -23861,7 +23861,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kAppIconsHariRaya => 'ຮາຣີຣາຍາ ອີດິລຟິຕຣີ';
 
   @override
-  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+  String get kAppIconsHarvest => 'ກາວາຍ ແລະ ກາອາມາຕັນ';
 
   @override
   String get kAppIconsMerdeka => 'ວັນເມີເດກາ ແລະ ວັນມາເລເຊຍ';
@@ -25472,7 +25472,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptBody =>
-      'ຕອນຈົບ ທ່ານຈ່າຍເງິນ (ຈຳລອງຢູ່ນີ້), ໃຫ້ຄະແນນຄົນຂັບ, ແລະ ໃບບິນຈະເກັບໄວ້ໃນ ປະຫວັດການເດີນທາງ.';
+      'ຕອນຈົບ ທ່ານຈ່າຍເງິນ (ຈຳລອງຢູ່ນີ້), ໃຫ້ຄະແນນຄົນຂັບ, ແລະ ໃບບິນຈະເກັບໄວ້ໃນ ການເດີນທາງ.';
 
   @override
   String get kStoreReviewTourRiderScheduledRidesTitle =>
@@ -25496,7 +25496,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'ໃນໜ້າຫຼັກ, Courier ໃຊ້ສົ່ງພັດສະດຸ ແລະ ຂົນສົ່ງສິນຄ້າໃຊ້ຂົນເຄື່ອງດ້ວຍລົດຕູ້ ຫຼື ລົດບັນທຸກ. ຜູ້ສົ່ງເຄື່ອງ ແລະ ຄົນຂັບສາທິດຈະສົ່ງຂໍ້ສະເໜີ ແລະ ຈັດສົ່ງ.';
+      'ໃນໜ້າຫຼັກ, ສົ່ງພັດສະດຸ ໃຊ້ສົ່ງພັດສະດຸ ແລະ ຂົນສົ່ງສິນຄ້າ ໃຊ້ຂົນເຄື່ອງດ້ວຍລົດຕູ້ ຫຼື ລົດບັນທຸກ. ພະນັກງານສົ່ງເຄື່ອງ ແລະ ຄົນຂັບສາທິດຈະສົ່ງຂໍ້ສະເໜີ ແລະ ຈັດສົ່ງ.';
 
   @override
   String get kStoreReviewTourRiderChatAndCallTitle => 'ແຊັດ ແລະ ໂທ';
@@ -26021,7 +26021,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kSupportCallCancelled => 'ຍົກເລີກສາຍແລ້ວ';
 
   @override
-  String get kWalletHistoryCatRide => 'ຖ້ຽວ';
+  String get kWalletHistoryCatRide => 'ການເດີນທາງ';
 
   @override
   String get kWalletHistoryCatReward => 'ລາງວັນ';
@@ -26152,7 +26152,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kDeliveryAddonsCodEnterCash =>
-      'ປ້ອນເງິນສົດທີ່ຜູ້ສົ່ງເຄື່ອງຈະເກັບຄ່າສິນຄ້າ.';
+      'ປ້ອນເງິນສົດທີ່ພະນັກງານສົ່ງເຄື່ອງຈະເກັບຄ່າສິນຄ້າ.';
 
   @override
   String kDeliveryAddonsCodMax(String amount) {
@@ -26372,7 +26372,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kTripCardLookingDriver => 'ກຳລັງຊອກຫາຄົນຂັບ';
 
   @override
-  String get kTripCardLookingCourier => 'ກຳລັງຊອກຫາຜູ້ສົ່ງເຄື່ອງ';
+  String get kTripCardLookingCourier => 'ກຳລັງຊອກຫາພະນັກງານສົ່ງເຄື່ອງ';
 
   @override
   String get kTripCardLookingVan => 'ກຳລັງຊອກຫາລົດຕູ້ ຫຼື ລົດບັນທຸກ';
@@ -26671,7 +26671,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kEvProfileNo => 'ບໍ່';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'ເລກຖັງລົດ (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'ລະຫັດຄາລິເບຣດ';
@@ -27897,7 +27897,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kPartnerStatusBlockedMessage =>
-      'ບັນຊີພາດເນີຂອງທ່ານຖືກລະງັບ, ທ່ານຈຶ່ງຮັບວຽກບໍ່ໄດ້. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຖ້າທ່ານຄິດວ່ານີ້ແມ່ນຄວາມຜິດພາດ.';
+      'ບັນຊີຄູ່ຮ່ວມງານຂອງທ່ານຖືກລະງັບ, ທ່ານຈຶ່ງຮັບວຽກບໍ່ໄດ້. ຕິດຕໍ່ຝ່າຍຊ່ວຍເຫຼືອຖ້າທ່ານຄິດວ່ານີ້ແມ່ນຄວາມຜິດພາດ.';
 
   @override
   String get kPartnerStatusRejectedTitle => 'ໃບສະໝັກບໍ່ໄດ້ຮັບການອະນຸມັດ';
@@ -27914,7 +27914,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຜູ້ດູແລລະບົບໄດ້ກວດສອບໃບສະໝັກຂອງທ່ານແລ້ວ. ແຕະແຖວທີ່ໝາຍໄວ້ຂ້າງລຸ່ມເພື່ອເບິ່ງເຫດຜົນ ແລະ ແກ້ໄຂ.';
 
   @override
-  String get kPartnerStatusIncompleteTitle => 'ສະໝັກພາດເນີໃຫ້ສຳເລັດ';
+  String get kPartnerStatusIncompleteTitle => 'ສະໝັກຄູ່ຮ່ວມງານໃຫ້ສຳເລັດ';
 
   @override
   String get kPartnerStatusIncompleteMessage =>
@@ -28293,7 +28293,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'ການລໍຖ້າ: $free ນາທີທຳອິດຫຼັງຄົນຂັບມາຮອດແມ່ນຟຣີ, ຈາກນັ້ນນາທີລະ $perMinute (ສູງສຸດ $cap). ການເດີນທາງທີ່ນັດໄວ້ນັບຈາກເວລາທີ່ຈອງ.';
+    return 'ການລໍຖ້າ: $free ນາທີທຳອິດຫຼັງຄົນຂັບມາຮອດແມ່ນຟຣີ, ຈາກນັ້ນນາທີລະ $perMinute (ສູງສຸດ $cap). ການເດີນທາງທີ່ຈອງລ່ວງໜ້ານັບຈາກເວລາທີ່ຈອງ.';
   }
 
   @override
@@ -28302,7 +28302,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'ການລໍຖ້າ: $free ນາທີທຳອິດຫຼັງຄົນຂັບມາຮອດແມ່ນຟຣີ, ຈາກນັ້ນນາທີລະ $perMinute (ສູງສຸດ $cap). ການເດີນທາງທີ່ນັດໄວ້ນັບຈາກເວລາທີ່ຈອງ.';
+    return 'ການລໍຖ້າ: $free ນາທີທຳອິດຫຼັງຄົນຂັບມາຮອດແມ່ນຟຣີ, ຈາກນັ້ນນາທີລະ $perMinute (ສູງສຸດ $cap). ການເດີນທາງທີ່ຈອງລ່ວງໜ້ານັບຈາກເວລາທີ່ຈອງ.';
   }
 
   @override
@@ -28673,14 +28673,14 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kMeterConsoleGpsReadyMessage =>
-      'ມິເຕີວັດແທກຖ້ຽວຈາກຕຳແໜ່ງຂອງໂທລະສັບເອງ.';
+      'ມິເຕີວັດແທກການເໝົາຈາກຕຳແໜ່ງຂອງໂທລະສັບເອງ.';
 
   @override
   String get kMeterConsoleLocationOff => 'ສະຖານທີ່ປິດຢູ່';
 
   @override
   String kMeterConsoleLocationOffMessage(String problem) {
-    return '$problem ອະນຸຍາດການເຂົ້າເຖິງສະຖານທີ່ສຳລັບແອັບນີ້, ແລ້ວເລີ່ມຖ້ຽວ.';
+    return '$problem ອະນຸຍາດການເຂົ້າເຖິງສະຖານທີ່ສຳລັບແອັບນີ້, ແລ້ວເລີ່ມການເໝົາ.';
   }
 
   @override
@@ -28688,21 +28688,21 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kMeterConsoleAcquiringGpsMessage =>
-      'ຍັງບໍ່ໄດ້ຮັບຕຳແໜ່ງ. ຖ້ຽວຈະເລີ່ມເອງທັນທີທີ່ໂທລະສັບຈັບຕຳແໜ່ງໄດ້.';
+      'ຍັງບໍ່ໄດ້ຮັບຕຳແໜ່ງ. ການເໝົາຈະເລີ່ມເອງທັນທີທີ່ໂທລະສັບຈັບຕຳແໜ່ງໄດ້.';
 
   @override
   String get kMeterConsoleVehicleLinked => 'ເຊື່ອມຕໍ່ລົດແລ້ວ';
 
   @override
   String get kMeterConsoleVehicleLinkedMessage =>
-      'ເຄື່ອງອ່ານ OBD-II ກຳລັງຕອບສະໜອງ. ມິເຕີວັດແທກຖ້ຽວຈາກຄວາມໄວຂອງລົດເອງ.';
+      'ເຄື່ອງອ່ານ OBD-II ກຳລັງຕອບສະໜອງ. ມິເຕີວັດແທກການເໝົາຈາກຄວາມໄວຂອງລົດເອງ.';
 
   @override
   String get kMeterConsoleConnecting => 'ກຳລັງເຊື່ອມຕໍ່ກັບລົດ…';
 
   @override
   String get kMeterConsoleConnectingMessage =>
-      'ກຳລັງເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II. ຖ້ຽວຈະເລີ່ມເອງທັນທີທີ່ລົດຕອບສະໜອງ.';
+      'ກຳລັງເຊື່ອມຕໍ່ເຄື່ອງອ່ານ OBD-II. ການເໝົາຈະເລີ່ມເອງທັນທີທີ່ລົດຕອບສະໜອງ.';
 
   @override
   String get kMeterConsoleNoReaderSaved =>
@@ -28722,7 +28722,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String kMeterConsoleNoLinkUseGps(String reason) {
-    return '$reason. ລອງເຊື່ອມຕໍ່ເຄື່ອງອ່ານໃໝ່, ຫຼື ເລີ່ມຖ້ຽວນີ້ດ້ວຍ GPS.';
+    return '$reason. ລອງເຊື່ອມຕໍ່ເຄື່ອງອ່ານໃໝ່, ຫຼື ເລີ່ມການເໝົານີ້ດ້ວຍ GPS.';
   }
 
   @override
@@ -29584,7 +29584,8 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kMygigExtrasReassign => 'ມອບໝາຍໃຫ້ຄົນຂັບຄົນອື່ນ';
 
   @override
-  String get kMygigExtrasFirstDriverKeeps => 'ຄົນຂັບຄົນທຳອິດຍັງຮັບຖ້ຽວນີ້ຕໍ່';
+  String get kMygigExtrasFirstDriverKeeps =>
+      'ຄົນຂັບຄົນທຳອິດຍັງຮັບການເດີນທາງນີ້ຕໍ່';
 
   @override
   String get kMygigExtrasCancelledNoCharge =>
@@ -29600,7 +29601,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kMygigExtrasOther => 'ອື່ນໆ';
 
   @override
-  String get kMygigExtrasRide => 'ຖ້ຽວ myGiG';
+  String get kMygigExtrasRide => 'ການເດີນທາງ myGiG';
 
   @override
   String get kMygigExtrasThePickup => 'ຈຸດຮັບ';
@@ -29815,7 +29816,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kMygigExtrasEinvoiceSaved =>
-      'ບັນທຶກແລ້ວ. get.ride ຈະສົ່ງໄປຫາ LHDN MyInvois ແລະ ສົ່ງ e-Invoice ທາງອີເມວໃຫ້ທ່ານເມື່ອກວດສອບແລ້ວ.';
+      'ບັນທຶກແລ້ວ. get.ride ຈະສົ່ງໄປຫາ LHDN MyInvois ແລະ ສົ່ງໃບແຈ້ງໜີ້ອີເລັກໂທຣນິກ (e-Invoice) ທາງອີເມວໃຫ້ທ່ານເມື່ອກວດສອບແລ້ວ.';
 
   @override
   String kMygigExtrasUsuallyGoesTo(String place) {
@@ -30278,15 +30279,15 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kFamilyErrOnlyForMember =>
-      'ການຈ່າຍດ້ວຍ Family ໃຊ້ໄດ້ກັບຖ້ຽວຂອງສະມາຊິກເອງເທົ່ານັ້ນ.';
+      'ການຈ່າຍດ້ວຍ Family ໃຊ້ໄດ້ກັບການເດີນທາງຂອງສະມາຊິກເອງເທົ່ານັ້ນ.';
 
   @override
   String get kFamilyErrWomenDriversOnly =>
-      'ນີ້ແມ່ນຖ້ຽວຂອງເດັກ: ຮັບໄດ້ສະເພາະຄົນຂັບຍິງ.';
+      'ນີ້ແມ່ນການເດີນທາງຂອງເດັກ: ຮັບໄດ້ສະເພາະຄົນຂັບຍິງ.';
 
   @override
   String get kFamilyErrPickupCodeNeeded =>
-      'ປ້ອນລະຫັດຮັບຕົວຂອງເດັກເພື່ອເລີ່ມຖ້ຽວ.';
+      'ປ້ອນລະຫັດຮັບຕົວຂອງເດັກເພື່ອເລີ່ມການເດີນທາງ.';
 
   @override
   String get kFamilyErrFull =>
@@ -30336,7 +30337,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kFamilyErrCodeUsed => 'ຮັບຕົວເດັກໄປແລ້ວ.';
 
   @override
-  String get kFamilyErrNotFamilyTrip => 'Family ບໍ່ໄດ້ຈ່າຍຖ້ຽວນີ້.';
+  String get kFamilyErrNotFamilyTrip => 'Family ບໍ່ໄດ້ຈ່າຍການເດີນທາງນີ້.';
 
   @override
   String get kFamilyErrGone => 'Family ນີ້ບໍ່ມີຢູ່ແລ້ວ.';
@@ -30348,10 +30349,11 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kFamilyErrUnknownService => 'ເລືອກບໍລິການຈາກລາຍການ.';
 
   @override
-  String get kFamilyErrFixed => 'ປ່ຽນຜູ້ເດີນທາງຂອງຖ້ຽວນີ້ບໍ່ໄດ້.';
+  String get kFamilyErrFixed => 'ປ່ຽນຜູ້ເດີນທາງຂອງການເດີນທາງນີ້ບໍ່ໄດ້.';
 
   @override
-  String get kFamilyErrBusiness => 'ຖ້ຽວທຸລະກິດຈ່າຍໂດຍບໍລິສັດ, ບໍ່ແມ່ນ Family.';
+  String get kFamilyErrBusiness =>
+      'ການເດີນທາງທຸລະກິດຈ່າຍໂດຍບໍລິສັດ, ບໍ່ແມ່ນ Family.';
 
   @override
   String get kFamilyInvited => 'ເຊີນແລ້ວ';
@@ -30376,7 +30378,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kFamilyOnARideNow => 'ກຳລັງເດີນທາງຢູ່';
 
   @override
-  String get kFamilyChildProfile => 'ໂປຣໄຟລ໌ເດັກ · ທ່ານຈອງຖ້ຽວໃຫ້';
+  String get kFamilyChildProfile => 'ໂປຣໄຟລ໌ເດັກ · ທ່ານຈອງການເດີນທາງໃຫ້';
 
   @override
   String get kFamilyOnARideShared => 'ກຳລັງເດີນທາງ · ແບ່ງປັນກັບທ່ານ';
@@ -30420,12 +30422,12 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String kFamilyOwnerGetWallet(String owner) {
-    return 'GET wallet ຂອງ $owner';
+    return 'ກະເປົາເງິນ GET ຂອງ $owner';
   }
 
   @override
   String kFamilyOwnerGetWalletS(String owner) {
-    return 'GET wallet ຂອງ $owner';
+    return 'ກະເປົາເງິນ GET ຂອງ $owner';
   }
 
   @override
@@ -30542,7 +30544,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kDocCapturedAtUpload => 'ຕອນອັບໂຫຼດ';
 
   @override
-  String get kDocCapturedTypedByPartner => 'ພາດເນີພິມເອງ';
+  String get kDocCapturedTypedByPartner => 'ຄູ່ຮ່ວມງານພິມເອງ';
 
   @override
   String get kDocCapturedServerReading => 'ຄ່າທີ່ເຊີບເວີອ່ານ';
@@ -30696,17 +30698,17 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get kRideRatingTooLate => 'ກາຍເວລາໃຫ້ຄະແນນຖ້ຽວນີ້ແລ້ວ.';
+  String get kRideRatingTooLate => 'ກາຍເວລາໃຫ້ຄະແນນການເດີນທາງນີ້ແລ້ວ.';
 
   @override
-  String get kRideRatingNotFinished => 'ໃຫ້ຄະແນນໄດ້ເມື່ອຖ້ຽວສິ້ນສຸດແລ້ວ.';
+  String get kRideRatingNotFinished => 'ໃຫ້ຄະແນນໄດ້ເມື່ອການເດີນທາງສິ້ນສຸດແລ້ວ.';
 
   @override
   String get kRideRatingChooseStars => 'ເລືອກ 1 ຫາ 5 ດາວ.';
 
   @override
   String get kRideRatingOnlyPassenger =>
-      'ສະເພາະຜູ້ໂດຍສານເທົ່ານັ້ນທີ່ໃຫ້ຄະແນນຖ້ຽວນີ້ໄດ້.';
+      'ສະເພາະຜູ້ໂດຍສານເທົ່ານັ້ນທີ່ໃຫ້ຄະແນນການເດີນທາງນີ້ໄດ້.';
 
   @override
   String get kRideRatingSaveFailed =>
@@ -30970,7 +30972,7 @@ class AppLocalizationsLo extends AppLocalizations {
     String place,
     String idSays,
   ) {
-    return '$type ໃນ $place ຮັບສະເພາະພາດເນີທີ່ມີ MyKad. $idSays ເລືອກປະເພດ Partner Service ອື່ນ, ຫຼື ສະໝັກດ້ວຍ MyKad.';
+    return '$type ໃນ $place ຮັບສະເພາະຄູ່ຮ່ວມງານທີ່ມີ MyKad. $idSays ເລືອກປະເພດ Partner Service ອື່ນ, ຫຼື ສະໝັກດ້ວຍ MyKad.';
   }
 
   @override
@@ -31236,13 +31238,13 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kUserGuideTheTabsBody =>
-      'ເອີ້ນລົດ ໃຊ້ຈອງຖ້ຽວ, ການເດີນທາງ ສະແດງປະຫວັດຂອງທ່ານ, ກະເປົາເງິນ ເກັບຍອດເງິນຂອງທ່ານ, ຂັບລົດ ສຳລັບພາດເນີ, ແລະ ບັນຊີ ມີໂປຣໄຟລ໌, ຄວາມປອດໄພ ແລະ ການຕັ້ງຄ່າ.';
+      'ເອີ້ນລົດ ໃຊ້ຈອງການເດີນທາງ, ການເດີນທາງ ສະແດງປະຫວັດຂອງທ່ານ, ກະເປົາເງິນ ເກັບຍອດເງິນຂອງທ່ານ, ຂັບລົດ ສຳລັບຄູ່ຮ່ວມງານ, ແລະ ບັນຊີ ມີໂປຣໄຟລ໌, ຄວາມປອດໄພ ແລະ ການຕັ້ງຄ່າ.';
 
   @override
   String get kUserGuideSectionRiding => 'ການເດີນທາງ';
 
   @override
-  String get kUserGuideBookingARideTitle => 'ການຈອງຖ້ຽວ';
+  String get kUserGuideBookingARideTitle => 'ການຈອງການເດີນທາງ';
 
   @override
   String get kUserGuideBookingARideBody =>
@@ -31267,7 +31269,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kUserGuideDuringTheTripBody =>
-      'ໜ້າຈໍຖ້ຽວສະແດງຄົນຂັບ, ລົດ ແລະ ທີ່ຕັ້ງໃນແຜນທີ່. ບອກລະຫັດຖ້ຽວໃຫ້ຄົນຂັບເມື່ອມາຮອດ. ໃຊ້ SOS · ສຸກເສີນ ເພື່ອໂທ 999 ຫຼື ແຈ້ງຜູ້ຕິດຕໍ່ສຸກເສີນພ້ອມທີ່ຕັ້ງຂອງທ່ານ.';
+      'ໜ້າຈໍການເດີນທາງສະແດງຄົນຂັບ, ລົດ ແລະ ທີ່ຕັ້ງໃນແຜນທີ່. ບອກລະຫັດການເດີນທາງໃຫ້ຄົນຂັບເມື່ອມາຮອດ. ໃຊ້ SOS · ສຸກເສີນ ເພື່ອໂທ 999 ຫຼື ແຈ້ງຜູ້ຕິດຕໍ່ສຸກເສີນພ້ອມທີ່ຕັ້ງຂອງທ່ານ.';
 
   @override
   String get kUserGuideCancellingTitle => 'ການຍົກເລີກ';
@@ -31281,7 +31283,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kUserGuideRewardsBody =>
-      'ຖ້ຽວທີ່ສຳເລັດອາດໄດ້ຮັບ GET.coin. ຮັບໄດ້ຈາກໜ້າຈໍຖ້ຽວ ຫຼື ໃບບິນ.';
+      'ການເດີນທາງທີ່ສຳເລັດອາດໄດ້ຮັບ GET.coin. ຮັບໄດ້ຈາກໜ້າຈໍການເດີນທາງ ຫຼື ໃບບິນ.';
 
   @override
   String get kUserGuideSectionTrips => 'ການເດີນທາງ';
@@ -31291,7 +31293,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kUserGuideHistoryAndReceiptsBody =>
-      'ການເດີນທາງ ສະແດງທຸກຖ້ຽວທີ່ທ່ານຈອງ ຫຼື ຂັບ. ເປີດຖ້ຽວເພື່ອເບິ່ງໃບບິນ, ເຊິ່ງແບ່ງປັນ ຫຼື ພິມໄດ້.';
+      'ການເດີນທາງ ສະແດງທຸກການເດີນທາງທີ່ທ່ານຈອງ ຫຼື ຂັບ. ເປີດລາຍການໃດກໍໄດ້ເພື່ອເບິ່ງໃບບິນ, ເຊິ່ງແບ່ງປັນ ຫຼື ພິມໄດ້.';
 
   @override
   String get kUserGuideSectionWallet => 'ກະເປົາເງິນ';
@@ -31301,7 +31303,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kUserGuideYourBalancesBody =>
-      'GET.wallet ແມ່ນຍອດເງິນຫຼັກຂອງທ່ານ. GET.credit ໃຊ້ຈ່າຍຄ່ານາຍໜ້າພາດເນີ ແລະ ບໍລິການໃນແອັບ ແລະ ເຕີມຈາກ GET.wallet. GET.coin ແມ່ນຫຼຽນລາງວັນທີ່ແລກ, ຊື້ຂາຍ ຫຼື ສົ່ງຕໍ່ໄດ້.';
+      'GET.wallet ແມ່ນຍອດເງິນຫຼັກຂອງທ່ານ. GET.credit ໃຊ້ຈ່າຍຄ່ານາຍໜ້າຄູ່ຮ່ວມງານ ແລະ ບໍລິການໃນແອັບ ແລະ ເຕີມຈາກ GET.wallet. GET.coin ແມ່ນຫຼຽນລາງວັນທີ່ແລກ, ຊື້ຂາຍ ຫຼື ສົ່ງຕໍ່ໄດ້.';
 
   @override
   String get kUserGuidePayingAndReceivingTitle => 'ການຈ່າຍ ແລະ ຮັບເງິນ';
@@ -31328,7 +31330,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kUserGuideSectionDriving => 'ການຂັບລົດ';
 
   @override
-  String get kUserGuideBecomingAPartnerTitle => 'ການເປັນພາດເນີ';
+  String get kUserGuideBecomingAPartnerTitle => 'ການເປັນຄູ່ຮ່ວມງານ';
 
   @override
   String get kUserGuideBecomingAPartnerBody =>
@@ -31346,14 +31348,14 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kUserGuideDestinationModeBody =>
-      'ຕັ້ງຈຸດທີ່ທ່ານຈະໄປແລ້ວເປີດໃຊ້: ຖ້ຽວທີ່ພາທ່ານເຂົ້າໃກ້ຢ່າງໜ້ອຍ 2 ກມ. ຈະສະແດງກ່ອນ, ແລະ ຮັບອັດຕະໂນມັດ ຈະຮັບສະເພາະຖ້ຽວເຫຼົ່ານັ້ນ.';
+      'ຕັ້ງຈຸດທີ່ທ່ານຈະໄປແລ້ວເປີດໃຊ້: ການເດີນທາງທີ່ພາທ່ານເຂົ້າໃກ້ຢ່າງໜ້ອຍ 2 ກມ. ຈະສະແດງກ່ອນ, ແລະ ຮັບອັດຕະໂນມັດ ຈະຮັບສະເພາະການເດີນທາງເຫຼົ່ານັ້ນ.';
 
   @override
-  String get kUserGuideOnATripTitle => 'ລະຫວ່າງຖ້ຽວ';
+  String get kUserGuideOnATripTitle => 'ລະຫວ່າງການເດີນທາງ';
 
   @override
   String get kUserGuideOnATripBody =>
-      'ນຳທາງ ຈະເປີດແອັບນຳທາງທີ່ທ່ານເລືອກ (ການຕັ້ງຄ່າ > ແອັບນຳທາງ). ກົດມາຮອດແລ້ວ, ກວດລະຫັດຖ້ຽວຂອງຜູ້ໂດຍສານ, ເລີ່ມ ແລະ ຈົບຖ້ຽວ. ຄ່ານາຍໜ້າຈະຫັກຈາກ GET.credit ເມື່ອຖ້ຽວສຳເລັດ.';
+      'ນຳທາງ ຈະເປີດແອັບນຳທາງທີ່ທ່ານເລືອກ (ການຕັ້ງຄ່າ > ແອັບນຳທາງ). ກົດມາຮອດແລ້ວ, ກວດລະຫັດການເດີນທາງຂອງຜູ້ໂດຍສານ, ເລີ່ມ ແລະ ຈົບການເດີນທາງ. ຄ່ານາຍໜ້າຈະຫັກຈາກ GET.credit ເມື່ອການເດີນທາງສຳເລັດ.';
 
   @override
   String get kUserGuideSharedVehiclesTitle => 'ພາຫະນະທີ່ໃຊ້ຮ່ວມກັນ';
@@ -31370,10 +31372,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kUserGuideMeterDigitalBody =>
-      'ຄົນຂັບ TEKSI ຄິດຄ່າໂດຍສານລູກຄ້າທີ່ໂບກລົດຕາມທາງດ້ວຍມິເຕີໃນແອັບ. ໃຊ້ເຄື່ອງອ່ານ OBD-II ຂອງລົດເມື່ອເຊື່ອມຕໍ່ຢູ່ ແລະ ໃຊ້ GPS ແທນຖ້າຕາຕະລາງອັດຕາອະນຸຍາດ.';
+      'ຄົນຂັບ TEKSI ຄິດຄ່າໂດຍສານຜູ້ໂດຍສານທີ່ໂບກລົດຕາມທາງດ້ວຍມິເຕີໃນແອັບ. ໃຊ້ເຄື່ອງອ່ານ OBD-II ຂອງລົດເມື່ອເຊື່ອມຕໍ່ຢູ່ ແລະ ໃຊ້ GPS ແທນຖ້າຕາຕະລາງອັດຕາອະນຸຍາດ.';
 
   @override
-  String get kUserGuideEndingAHireTitle => 'ການຈົບຖ້ຽວ';
+  String get kUserGuideEndingAHireTitle => 'ການຈົບການເໝົາ';
 
   @override
   String get kUserGuideEndingAHireBody =>
@@ -31402,7 +31404,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kUserGuideVoiceProtectionBody =>
-      'ເມື່ອເປີດໃຊ້, ສຽງລະຫວ່າງຖ້ຽວຈະບັນທຶກໃນໂທລະສັບຂອງທ່ານເມື່ອຖ້ຽວເລີ່ມ ແລະ ເກັບໄວ້ 24 ຊົ່ວໂມງ. ຈະສົ່ງໃຫ້ທີມງານກໍຕໍ່ເມື່ອມີການລາຍງານຖ້ຽວ ແລະ ເຈົ້າໜ້າທີ່ຂໍເທົ່ານັ້ນ. ຂະນະບັນທຶກ, ຜູ້ໂດຍສານຈະເຫັນແຈ້ງການຢູ່ໜ້າຈໍຖ້ຽວ.';
+      'ເມື່ອເປີດໃຊ້, ສຽງລະຫວ່າງການເດີນທາງຈະບັນທຶກໃນໂທລະສັບຂອງທ່ານເມື່ອການເດີນທາງເລີ່ມ ແລະ ເກັບໄວ້ 24 ຊົ່ວໂມງ. ຈະສົ່ງໃຫ້ທີມງານກໍຕໍ່ເມື່ອມີການລາຍງານການເດີນທາງ ແລະ ເຈົ້າໜ້າທີ່ຂໍເທົ່ານັ້ນ. ຂະນະບັນທຶກ, ຜູ້ໂດຍສານຈະເຫັນແຈ້ງການຢູ່ໜ້າຈໍການເດີນທາງ.';
 
   @override
   String get kUserGuideSectionAccountAndSettings => 'ບັນຊີ ແລະ ການຕັ້ງຄ່າ';
@@ -31605,7 +31607,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kDispatchCashToDriver => 'ເງິນສົດໃຫ້ຄົນຂັບ';
 
   @override
-  String get kDispatchCardEwallet => 'ບັດ / e-wallet';
+  String get kDispatchCardEwallet => 'ບັດ / ກະເປົາເງິນອີເລັກໂທຣນິກ';
 
   @override
   String get kDispatchScheduled => 'ນັດລ່ວງໜ້າ';
@@ -31726,7 +31728,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kDispatchFree => 'ວ່າງ';
 
   @override
-  String get kDispatchOnATrip => 'ຢູ່ລະຫວ່າງຖ້ຽວ';
+  String get kDispatchOnATrip => 'ຢູ່ລະຫວ່າງການເດີນທາງ';
 
   @override
   String get kDispatchOffline => 'ອອບລາຍ';
@@ -31840,10 +31842,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wRouteTitleTrip => 'ຖ້ຽວ';
 
   @override
-  String get wRouteTitleScheduledRides => 'ຖ້ຽວທີ່ນັດລ່ວງໜ້າ';
+  String get wRouteTitleScheduledRides => 'ການເດີນທາງທີ່ຈອງລ່ວງໜ້າ';
 
   @override
-  String get wRouteTitleYourRide => 'ຖ້ຽວຂອງທ່ານ';
+  String get wRouteTitleYourRide => 'ການເດີນທາງຂອງທ່ານ';
 
   @override
   String get wRouteTitleWallet => 'ກະເປົາເງິນ';
@@ -31918,13 +31920,13 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wRouteTitleMyGiGPass => 'ບັດຜ່ານ myGiG';
 
   @override
-  String get wRouteTitleScheduledMyGiG => 'myGiG ທີ່ນັດໄວ້';
+  String get wRouteTitleScheduledMyGiG => 'myGiG ທີ່ຈອງລ່ວງໜ້າ';
 
   @override
-  String get wRouteTitleReassignTheRide => 'ມອບໝາຍຖ້ຽວໃໝ່';
+  String get wRouteTitleReassignTheRide => 'ມອບໝາຍການເດີນທາງໃໝ່';
 
   @override
-  String get wRouteTitleTakeOverThisRide => 'ຮັບຊ່ວງຖ້ຽວນີ້ບໍ?';
+  String get wRouteTitleTakeOverThisRide => 'ຮັບຊ່ວງການເດີນທາງນີ້ບໍ?';
 
   @override
   String get wRouteTitleMyGiGHotspots => 'ຈຸດຮ້ອນ myGiG';
@@ -31942,10 +31944,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wRouteTitleYourDriverIsChanging => 'ກຳລັງປ່ຽນຄົນຂັບຂອງທ່ານ';
 
   @override
-  String get wRouteTitleAcceptYourRide => 'ຍອມຮັບຖ້ຽວຂອງທ່ານ';
+  String get wRouteTitleAcceptYourRide => 'ຍອມຮັບການເດີນທາງຂອງທ່ານ';
 
   @override
-  String get wRouteTitleBecomeAPartner => 'ມາເປັນພາດເນີ';
+  String get wRouteTitleBecomeAPartner => 'ມາເປັນຄູ່ຮ່ວມງານ';
 
   @override
   String get wRouteTitleTaxiPermit => 'ໃບອະນຸຍາດແທັກຊີ';
@@ -31957,7 +31959,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wRouteTitleMyRatings => 'ຄະແນນຂອງຂ້ອຍ';
 
   @override
-  String get wRouteTitleCurrentTrip => 'ຖ້ຽວປັດຈຸບັນ';
+  String get wRouteTitleCurrentTrip => 'ການເດີນທາງປັດຈຸບັນ';
 
   @override
   String get wRouteTitleMyVehicles => 'ພາຫະນະຂອງຂ້ອຍ';
@@ -31981,10 +31983,10 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wRouteTitleDestination => 'ຈຸດໝາຍ';
 
   @override
-  String get wRouteTitleSharedRide => 'ຖ້ຽວທີ່ແບ່ງປັນ';
+  String get wRouteTitleSharedRide => 'ການເດີນທາງທີ່ແບ່ງປັນ';
 
   @override
-  String get wRouteTitleYourTrip => 'ຖ້ຽວຂອງທ່ານ';
+  String get wRouteTitleYourTrip => 'ການເດີນທາງຂອງທ່ານ';
 
   @override
   String get wRouteTitleVerifyStatement => 'ກວດສອບໃບແຈ້ງຍອດ';
@@ -32029,7 +32031,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wCommonYoureOnline => 'ທ່ານອອນລາຍຢູ່';
 
   @override
-  String get wCommonGoOfflineToBook => 'ອອບລາຍກ່ອນເພື່ອຈອງຖ້ຽວ.';
+  String get wCommonGoOfflineToBook => 'ອອບລາຍກ່ອນເພື່ອຈອງການເດີນທາງ.';
 
   @override
   String get wCommonSomethingWentWrong => 'ເກີດຂໍ້ຜິດພາດ';
@@ -32342,7 +32344,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wRideRatingCardEdit => 'ແກ້ໄຂ';
 
   @override
-  String get wRideRatingCardHowWas => 'ຖ້ຽວນີ້ເປັນແນວໃດ?';
+  String get wRideRatingCardHowWas => 'ການເດີນທາງນີ້ເປັນແນວໃດ?';
 
   @override
   String get wRideRatingCardOneStar => '1 ດາວ';
@@ -32432,7 +32434,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wTripSafetyHowReturned => 'ສົ່ງຄືນແນວໃດ? (ບໍ່ບັງຄັບ)';
 
   @override
-  String get wAppBuildWidgetsTagline => 'ຖ້ຽວຂອງທ່ານ, ໃນແບບຂອງທ່ານ.';
+  String get wAppBuildWidgetsTagline => 'ການເດີນທາງຂອງທ່ານ, ໃນແບບຂອງທ່ານ.';
 
   @override
   String get wAppBuildWidgetsForIphone => 'ສຳລັບ iPhone';
@@ -32837,13 +32839,14 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get setNewsOffersCardText =>
-      'ປະກາດ ແລະ ໂປຣໂມຊັນຈາກ GET.ride ທາງການແຈ້ງເຕືອນ ແລະ SMS. ປິດຢູ່ຈົນກວ່າທ່ານຈະເປີດ. ຕອບ STOP ໃນ SMS ໂປຣໂມຊັນເພື່ອປິດ. ຂໍ້ຄວາມກ່ຽວກັບຖ້ຽວ, ຄວາມປອດໄພ, ການຈ່າຍເງິນ ແລະ ບັນຊີຈະສົ່ງຫາທ່ານສະເໝີ.';
+      'ປະກາດ ແລະ ໂປຣໂມຊັນຈາກ GET.ride ທາງການແຈ້ງເຕືອນ ແລະ SMS. ປິດຢູ່ຈົນກວ່າທ່ານຈະເປີດ. ຕອບ STOP ໃນ SMS ໂປຣໂມຊັນເພື່ອປິດ. ຂໍ້ຄວາມກ່ຽວກັບການເດີນທາງ, ຄວາມປອດໄພ, ການຈ່າຍເງິນ ແລະ ບັນຊີຈະສົ່ງຫາທ່ານສະເໝີ.';
 
   @override
   String get setNavigationAppCardTitle => 'ແອັບນຳທາງ';
 
   @override
-  String get setNavigationAppCardSubtitle => 'ເປີດເມື່ອກົດ ນຳທາງ ລະຫວ່າງຖ້ຽວ.';
+  String get setNavigationAppCardSubtitle =>
+      'ເປີດເມື່ອກົດ ນຳທາງ ລະຫວ່າງການເດີນທາງ.';
 
   @override
   String get setNavigationAppCardWazeNotInstalled => 'ບໍ່ໄດ້ຕິດຕັ້ງ';
@@ -32866,7 +32869,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get setShowLocationScreenWhoBody =>
-      'ສະເພາະຄົນຂັບທີ່ຮັບຖ້ຽວຂອງທ່ານ, ໃນແຜນທີ່ລະຫວ່າງມາຮັບທ່ານ. ຄົນຂັບ ແລະ ຜູ້ໂດຍສານຄົນອື່ນບໍ່ເຫັນເລີຍ.';
+      'ສະເພາະຄົນຂັບທີ່ຮັບການເດີນທາງຂອງທ່ານ, ໃນແຜນທີ່ລະຫວ່າງມາຮັບທ່ານ. ຄົນຂັບ ແລະ ຜູ້ໂດຍສານຄົນອື່ນບໍ່ເຫັນເລີຍ.';
 
   @override
   String get setShowLocationScreenWhenTitle => 'ເລີ່ມ ແລະ ຢຸດເມື່ອໃດ';
@@ -32887,7 +32890,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get setShowLocationScreenKeptBody =>
-      'ທີ່ຕັ້ງລ່າສຸດທີ່ສົ່ງຈະຢູ່ກັບຖ້ຽວ, ຄືກັບຈຸດຮັບ ແລະ ຈຸດສົ່ງ. ການປິດກ່ອນຮອດຈຸດຮັບຈະລຶບອອກຈາກຖ້ຽວທັນທີ.';
+      'ທີ່ຕັ້ງລ່າສຸດທີ່ສົ່ງຈະຢູ່ກັບການເດີນທາງ, ຄືກັບຈຸດຮັບ ແລະ ຈຸດສົ່ງ. ການປິດກ່ອນຮອດຈຸດຮັບຈະລຶບອອກຈາກການເດີນທາງທັນທີ.';
 
   @override
   String get setShowLocationScreenHowItsShared => 'ແບ່ງປັນແນວໃດ';
@@ -32938,7 +32941,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get setBlockedDriversScreenEmptyMessage =>
-      'ບລັອກຄົນຂັບໄດ້ຈາກໃບບິນຂອງຖ້ຽວທີ່ເດີນທາງກັບເຂົາເຈົ້າ.';
+      'ບລັອກຄົນຂັບໄດ້ຈາກໃບບິນຂອງການເດີນທາງທີ່ເດີນທາງກັບເຂົາເຈົ້າ.';
 
   @override
   String get setBlockedDriversScreenSearch => 'ຊອກຫາຄົນຂັບທີ່ບລັອກ';
@@ -33226,7 +33229,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get setPasskeysScreenNoneYet => 'ຍັງບໍ່ມີ.';
 
   @override
-  String get setPasskeysScreenPasskey => 'Passkey';
+  String get setPasskeysScreenPasskey => 'ພາສຄີ';
 
   @override
   String setPasskeysScreenSavedOn(String date) {
@@ -33279,7 +33282,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get setDeleteAccountScreenActiveRide =>
-      'ທ່ານມີຖ້ຽວທີ່ກຳລັງດຳເນີນຢູ່. ລຶບບັນຊີໄດ້ເມື່ອຖ້ຽວສິ້ນສຸດ.';
+      'ທ່ານມີການເດີນທາງທີ່ກຳລັງດຳເນີນຢູ່. ລຶບບັນຊີໄດ້ເມື່ອການເດີນທາງສິ້ນສຸດ.';
 
   @override
   String get setDeleteAccountScreenDeleteMine => 'ລຶບບັນຊີຂອງຂ້ອຍ';
@@ -33439,7 +33442,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get setDeleteAccountWebScreenActiveRide =>
-      'ທ່ານມີຖ້ຽວທີ່ກຳລັງດຳເນີນຢູ່. ລຶບບັນຊີໄດ້ເມື່ອຖ້ຽວສິ້ນສຸດ.';
+      'ທ່ານມີການເດີນທາງທີ່ກຳລັງດຳເນີນຢູ່. ລຶບບັນຊີໄດ້ເມື່ອການເດີນທາງສິ້ນສຸດ.';
 
   @override
   String get setDeleteAccountWebScreenDeleteMine => 'ລຶບບັນຊີຂອງຂ້ອຍ';
@@ -33510,7 +33513,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String mCityCancelPartsFeeNoteCourier(String fee) {
-    return 'ຜູ້ສົ່ງເຄື່ອງຢູ່ຈຸດຮັບແລ້ວ: ການຍົກເລີກຕອນນີ້ມີຄ່າໃຊ້ຈ່າຍ $fee, ເຊິ່ງຈະເພີ່ມໃນຄຳຂໍຄັ້ງຕໍ່ໄປ.';
+    return 'ພະນັກງານສົ່ງເຄື່ອງຢູ່ຈຸດຮັບແລ້ວ: ການຍົກເລີກຕອນນີ້ມີຄ່າໃຊ້ຈ່າຍ $fee, ເຊິ່ງຈະເພີ່ມໃນຄຳຂໍຄັ້ງຕໍ່ໄປ.';
   }
 
   @override
@@ -33520,18 +33523,19 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String mCityCancelPartsFeeNote(String fee) {
-    return 'ການຍົກເລີກຕອນນີ້ມີຄ່າໃຊ້ຈ່າຍ $fee, ຈ່າຍໃຫ້ຄົນຂັບຈາກ GET.wallet (ຫຼື ເພີ່ມໃນຖ້ຽວຕໍ່ໄປ). \"ຄົນຂັບບໍ່ເຄື່ອນທີ່\" ແລະ \"ລົດບໍ່ກົງ\" ຍົກເລີກຟຣີສະເໝີ.';
+    return 'ການຍົກເລີກຕອນນີ້ມີຄ່າໃຊ້ຈ່າຍ $fee, ຈ່າຍໃຫ້ຄົນຂັບຈາກ GET.wallet (ຫຼື ເພີ່ມໃນການເດີນທາງຕໍ່ໄປ). \"ຄົນຂັບບໍ່ເຄື່ອນທີ່\" ແລະ \"ລົດບໍ່ກົງ\" ຍົກເລີກຟຣີສະເໝີ.';
   }
 
   @override
   String get mCityCancelPartsNoShowTitle => 'ຜູ້ໂດຍສານບໍ່ມາບໍ?';
 
   @override
-  String get mCityCancelPartsNoShowBody => 'ຖ້ຽວຈະຈົບລົງໃນຖານະຜູ້ໂດຍສານບໍ່ມາ.';
+  String get mCityCancelPartsNoShowBody =>
+      'ການເດີນທາງຈະຈົບລົງໃນຖານະຜູ້ໂດຍສານບໍ່ມາ.';
 
   @override
   String mCityCancelPartsNoShowBodyFee(String fee) {
-    return 'ຖ້ຽວຈະຈົບລົງໃນຖານະຜູ້ໂດຍສານບໍ່ມາ. ຜູ້ໂດຍສານຈ່າຍຄ່າບໍ່ມາຕາມນັດ $fee, ເຊິ່ງຈ່າຍໃຫ້ທ່ານຫຼັງຫັກຄ່ານາຍໜ້າ.';
+    return 'ການເດີນທາງຈະຈົບລົງໃນຖານະຜູ້ໂດຍສານບໍ່ມາ. ຜູ້ໂດຍສານຈ່າຍຄ່າບໍ່ມາຕາມນັດ $fee, ເຊິ່ງຈ່າຍໃຫ້ທ່ານຫຼັງຫັກຄ່ານາຍໜ້າ.';
   }
 
   @override
@@ -33674,21 +33678,22 @@ class AppLocalizationsLo extends AppLocalizations {
   String get mTripHistoryViewRateRider => 'ໃຫ້ຄະແນນຜູ້ໂດຍສານ';
 
   @override
-  String get mTripHistoryViewLoadError => 'ໂຫຼດຖ້ຽວຂອງທ່ານບໍ່ໄດ້';
+  String get mTripHistoryViewLoadError => 'ໂຫຼດການເດີນທາງຂອງທ່ານບໍ່ໄດ້';
 
   @override
   String get mTripHistoryViewTryAgain => 'ລອງອີກຄັ້ງ';
 
   @override
-  String get mTripHistoryViewNoTrips => 'ຍັງບໍ່ມີຖ້ຽວ';
+  String get mTripHistoryViewNoTrips => 'ຍັງບໍ່ມີການເດີນທາງ';
 
   @override
   String mTripHistoryViewNoFilteredTrips(String filter) {
-    return 'ບໍ່ມີຖ້ຽວທີ່$filter';
+    return 'ບໍ່ມີການເດີນທາງທີ່$filter';
   }
 
   @override
-  String get mTripHistoryViewDriverEmpty => 'ຖ້ຽວທີ່ທ່ານຂັບຈະສະແດງຢູ່ນີ້.';
+  String get mTripHistoryViewDriverEmpty =>
+      'ການເດີນທາງທີ່ທ່ານຂັບຈະສະແດງຢູ່ນີ້.';
 
   @override
   String get mTripHistoryViewRiderEmpty => 'ຖ້ຽວທີ່ທ່ານຈອງຈະສະແດງຢູ່ນີ້.';
@@ -33714,7 +33719,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get mBookForSheetIntro =>
-      'ຄົນຂັບຈະໄປພົບ ແລະ ໂທຫາຜູ້ເດີນທາງ. ທ່ານຕິດຕາມຖ້ຽວໄດ້ຢູ່ນີ້.';
+      'ຄົນຂັບຈະໄປພົບ ແລະ ໂທຫາຜູ້ເດີນທາງ. ທ່ານຕິດຕາມການເດີນທາງໄດ້ຢູ່ນີ້.';
 
   @override
   String get mBookForSheetFamily => 'Family ຂອງທ່ານ';
@@ -33805,7 +33810,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get mVoiceProtectionControllerMicOff =>
-      'ການເຂົ້າເຖິງໄມໂຄຣໂຟນປິດຢູ່, ຈຶ່ງບໍ່ໄດ້ບັນທຶກຖ້ຽວນີ້.';
+      'ການເຂົ້າເຖິງໄມໂຄຣໂຟນປິດຢູ່, ຈຶ່ງບໍ່ໄດ້ບັນທຶກການເດີນທາງນີ້.';
 
   @override
   String get mVoiceProtectionControllerStartFailed => 'ເລີ່ມບັນທຶກຖ້ຽວບໍ່ໄດ້.';
@@ -33884,7 +33889,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get mHirePartsNearlyUp => 'ໃກ້ໝົດເວລາເໝົາແລ້ວ.';
 
   @override
-  String get mHirePartsClockStarts => 'ເວລາຈະເລີ່ມນັບເມື່ອທ່ານເລີ່ມຖ້ຽວ.';
+  String get mHirePartsClockStarts => 'ເວລາຈະເລີ່ມນັບເມື່ອທ່ານເລີ່ມການເດີນທາງ.';
 
   @override
   String mHirePartsKmIncluded(String km, String rate) {
@@ -34074,7 +34079,7 @@ class AppLocalizationsLo extends AppLocalizations {
   }
 
   @override
-  String get mFreightPartsKeepTrip => 'ເຮັດຖ້ຽວຕໍ່';
+  String get mFreightPartsKeepTrip => 'ບໍ່ຍົກເລີກການເດີນທາງ';
 
   @override
   String get mFreightPartsAskToCancel => 'ຂໍຍົກເລີກ';
@@ -34267,7 +34272,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wDialCountryPickerNoneFound => 'ບໍ່ພົບປະເທດ';
 
   @override
-  String get wCancelRequestPromptTitle => 'ຍົກເລີກຖ້ຽວນີ້ບໍ?';
+  String get wCancelRequestPromptTitle => 'ຍົກເລີກການເດີນທາງນີ້ບໍ?';
 
   @override
   String get wCancelRequestPromptDecline => 'ປະຕິເສດ';
@@ -34315,7 +34320,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get wNotificationsOffBannerText =>
-      'ການແຈ້ງເຕືອນປິດຢູ່. ທ່ານຈະບໍ່ໄດ້ຍິນສາຍໂທ ຫຼື ຖ້ຽວໃໝ່ຂະນະທີ່ປິດ GET.ride.';
+      'ການແຈ້ງເຕືອນປິດຢູ່. ທ່ານຈະບໍ່ໄດ້ຍິນສາຍໂທ ຫຼື ການເດີນທາງໃໝ່ຂະນະທີ່ປິດ GET.ride.';
 
   @override
   String get wNotificationsOffBannerOpenSettings => 'ເປີດການຕັ້ງຄ່າ';
@@ -34468,7 +34473,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wSideMenuMygig => 'myGiG';
 
   @override
-  String get wSideMenuMygigScheduled => 'myGiG ທີ່ນັດໄວ້';
+  String get wSideMenuMygigScheduled => 'myGiG ທີ່ຈອງລ່ວງໜ້າ';
 
   @override
   String get wSideMenuMygigHotspots => 'ຈຸດຮ້ອນ myGiG';
@@ -34486,7 +34491,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get wSideMenuTripHistory => 'ປະຫວັດການເດີນທາງ';
 
   @override
-  String get wSideMenuScheduledRidesPartner => 'ຖ້ຽວທີ່ນັດລ່ວງໜ້າ';
+  String get wSideMenuScheduledRidesPartner => 'ການເດີນທາງທີ່ຈອງລ່ວງໜ້າ';
 
   @override
   String get wSideMenuVehicle => 'ພາຫະນະ';
@@ -34553,7 +34558,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ໂທບໍ່ສຳເລັດ. ກວດເບິ່ງການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.';
 
   @override
-  String get kRiderRatingTripOne => '1 ຖ້ຽວ';
+  String get kRiderRatingTripOne => '1 ການເດີນທາງ';
 
   @override
   String kRiderRatingTripsMany(String count) {
@@ -35155,10 +35160,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kTripHandoverAskingNearby =>
-      'ກຳລັງຖາມພາດເນີໃກ້ຄຽງ: ຄົນທຳອິດທີ່ຕອບຮັບຈະໄດ້ວຽກ';
+      'ກຳລັງຖາມຄູ່ຮ່ວມງານໃກ້ຄຽງ: ຄົນທຳອິດທີ່ຕອບຮັບຈະໄດ້ວຽກ';
 
   @override
-  String get kTripHandoverWaitingPartner => 'ກຳລັງລໍຖ້າພາດເນີຕອບຮັບ';
+  String get kTripHandoverWaitingPartner => 'ກຳລັງລໍຖ້າຄູ່ຮ່ວມງານຕອບຮັບ';
 
   @override
   String kTripHandoverWaitingFor(String name) {
@@ -35167,7 +35172,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kTripHandoverAnotherTakingOver =>
-      'ພາດເນີອີກຄົນກຳລັງຮັບການເດີນທາງຕໍ່';
+      'ຄູ່ຮ່ວມງານອີກຄົນກຳລັງຮັບການເດີນທາງຕໍ່';
 
   @override
   String kTripHandoverNameTakingOver(String name) {
@@ -35179,7 +35184,8 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຜູ້ໂດຍສານຢາກໃຫ້ທ່ານເປັນຄົນສົ່ງຈົນຈົບ';
 
   @override
-  String get kTripHandoverDeclinedDriver => 'ບໍ່ມີພາດເນີຮັບວຽກ. ກະລຸນາຂັບຕໍ່.';
+  String get kTripHandoverDeclinedDriver =>
+      'ບໍ່ມີຄູ່ຮ່ວມງານຮັບວຽກ. ກະລຸນາຂັບຕໍ່.';
 
   @override
   String get kTripHandoverWithdrew => 'ທ່ານຖອນຄຳຂໍແລ້ວ';
@@ -35496,7 +35502,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get kCityToCityNewDriver => 'ຄົນຂັບໃໝ່';
 
   @override
-  String get kCityToCityTripOne => '1 ຖ້ຽວ';
+  String get kCityToCityTripOne => '1 ການເດີນທາງ';
 
   @override
   String kCityToCityTripsMany(String count) {
@@ -35505,7 +35511,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String kCityToCityRatingTripOne(String rating) {
-    return '$rating (1 ຖ້ຽວ)';
+    return '$rating (1 ການເດີນທາງ)';
   }
 
   @override
@@ -35751,7 +35757,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kCityToCityErrWalletShort =>
-      'ເງິນໃນ GET wallet ຂອງທ່ານບໍ່ພໍ. ເຕີມເງິນ, ຫຼື ປ່ຽນການເດີນທາງນີ້ເປັນເງິນສົດ.';
+      'ເງິນໃນກະເປົາເງິນ GET ຂອງທ່ານບໍ່ພໍ. ເຕີມເງິນ, ຫຼື ປ່ຽນການເດີນທາງນີ້ເປັນເງິນສົດ.';
 
   @override
   String get kCityToCityErrAmountChanged =>
@@ -35859,7 +35865,7 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get kCityToCityOpensWhenApproved =>
-      'City to City ຈະເປີດເມື່ອບັນຊີພາດເນີຂອງທ່ານໄດ້ຮັບອະນຸມັດ.';
+      'City to City ຈະເປີດເມື່ອບັນຊີຄູ່ຮ່ວມງານຂອງທ່ານໄດ້ຮັບອະນຸມັດ.';
 
   @override
   String get kCityToCityNoServiceArea =>

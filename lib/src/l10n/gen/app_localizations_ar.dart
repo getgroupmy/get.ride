@@ -5083,7 +5083,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get apprSpecStatus => 'الحالة';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'رقم الهيكل (VIN)';
 
   @override
   String get apprSpecEngineNo => 'رقم المحرك';
@@ -5335,7 +5335,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get apprSeatsHelper => 'من شهادة ملكية المركبة';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'رقم الهيكل';
 
   @override
   String get apprEngineNo => 'رقم المحرك';
@@ -7787,7 +7787,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'رقم الهيكل $vin';
   }
 
   @override
@@ -7850,7 +7850,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get evLocation => 'الموقع';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'رقم الهيكل';
 
   @override
   String get evWheels => 'العجلات';
@@ -21338,7 +21338,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kHelpKb28Answer =>
-      'أثناء الرحلة، اضغط «SOS · طوارئ». يمكنك الاتصال بـ 999 (الشرطة والإسعاف والإطفاء) أو تنبيه جهات اتصال الطوارئ برسالة نصية تتضمن موقعك والسائق والسيارة. خارج الرحلة، يرسل الحساب > السلامة > SOS الطوارئ رسالة إلى جهات اتصالك مع رابط خريطة لمكانك.';
+      'أثناء الرحلة، اضغط «SOS · طوارئ». يمكنك الاتصال بـ 999 (الشرطة والإسعاف والإطفاء) أو تنبيه جهات اتصال الطوارئ برسالة نصية تتضمن موقعك والسائق والسيارة. خارج الرحلة، يرسل الحساب > السلامة > SOS للطوارئ رسالة إلى جهات اتصالك مع رابط خريطة لمكانك.';
 
   @override
   String get kHelpKb28Action => 'فتح السلامة';
@@ -21348,7 +21348,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kHelpKb29Answer =>
-      'انتقل إلى الحساب > جهات اتصال الطوارئ وأضف حتى 5 أشخاص، بكتابتهم أو اختيارهم من جهات اتصالك. هم من يراسلهم SOS الطوارئ. أضف شخصًا واحدًا على الأقل قبل أن تحتاج إلى SOS.';
+      'انتقل إلى الحساب > جهات اتصال الطوارئ وأضف حتى 5 أشخاص، بكتابتهم أو اختيارهم من جهات اتصالك. هم من يراسلهم SOS للطوارئ. أضف شخصًا واحدًا على الأقل قبل أن تحتاج إلى SOS.';
 
   @override
   String get kHelpKb29Action => 'جهات اتصال الطوارئ';
@@ -22487,12 +22487,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return 'مشمول بخطة Family لـ $host';
+    return 'مشمول بخطة Family الخاصة بـ$host';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return 'مشمول بخطة Family لـ $host';
+    return 'مشمول بخطة Family الخاصة بـ$host';
   }
 
   @override
@@ -24858,7 +24858,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kPartnerRegistrationEnterValidUntil =>
-      'أدخل التاريخ الذي يسري التصريح حتى.';
+      'أدخل تاريخ انتهاء سريان التصريح.';
 
   @override
   String get kPartnerRegistrationPermitExpired =>
@@ -25402,7 +25402,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'في الصفحة الرئيسية، يرسل «المندوب» طردًا وينقل «الشحن» البضائع بشاحنة صغيرة أو كبيرة. يرسل المندوبون والسائقون التجريبيون عروضًا ويوصلون.';
+      'في الصفحة الرئيسية، يرسل «التوصيل» طردًا وينقل «الشحن» البضائع بشاحنة صغيرة أو كبيرة. يرسل المندوبون والسائقون التجريبيون عروضًا ويوصلون.';
 
   @override
   String get kStoreReviewTourRiderChatAndCallTitle => 'الدردشة والاتصال';
@@ -25494,7 +25494,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverEarningsBody =>
-      'تعرض «الأرباح» ما كسبته يوميًا وأسبوعيًا (فارغة لهذا الحساب التجريبي: تذهب الأجور التجريبية إلى GET.credit التجريبي في المحفظة).';
+      'تعرض «الأرباح» ما كسبته يوميًا وأسبوعيًا (فارغة لهذا الحساب التجريبي: تذهب الأجرة التجريبية إلى GET.credit التجريبي في المحفظة).';
 
   @override
   String get kStoreReviewTourDriverStatementsTitle => 'الكشوفات';
@@ -25508,7 +25508,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverGETCreditBody =>
-      'GET.credit هو رصيد السائق الذي تُخصم منه العمولة والرسوم. انقل أموال GET.wallet التجريبية إليه عبر «شحن»؛ وتصل الأجور التجريبية إليه أيضًا.';
+      'GET.credit هو رصيد السائق الذي تُخصم منه العمولة والرسوم. انقل أموال GET.wallet التجريبية إليه عبر «شحن»؛ وتصل الأجرة التجريبية إليه أيضًا.';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
@@ -26573,7 +26573,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kEvProfileNo => 'لا';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'رقم الهيكل (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'معرّف المعايرة';
@@ -26585,37 +26585,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kVehicleInfoIdEcuName => 'اسم ECU';
 
   @override
-  String get kVehicleInfoCountryChina => 'China';
+  String get kVehicleInfoCountryChina => 'الصين';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'فرنسا';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'ألمانيا';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => 'إندونيسيا';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'إيطاليا';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'اليابان';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => 'ماليزيا';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'كوريا الجنوبية';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => 'تايلاند';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => 'المملكة المتحدة';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'الولايات المتحدة';
 
   @override
   String get kVehicleInfoDtcStored => 'الرموز المخزنة';
@@ -27035,7 +27035,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String kCityToCitySeatsPostOne(String seats) {
-    return 'نشر رحلة بمقعد $seats';
+    return 'نشر رحلة بـ $seats مقعد';
   }
 
   @override
@@ -31131,7 +31131,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kUserGuideDuringTheTripBody =>
-      'تعرض شاشة الرحلة سائقك وسيارته ومكانه على الخريطة. أخبر السائق برمز رحلتك عند وصوله. استخدم SOS · الطوارئ للاتصال بـ 999 أو تنبيه جهات اتصال الطوارئ بموقعك.';
+      'تعرض شاشة الرحلة سائقك وسيارته ومكانه على الخريطة. أخبر السائق برمز رحلتك عند وصوله. استخدم «SOS · طوارئ» للاتصال بـ 999 أو تنبيه جهات اتصال الطوارئ بموقعك.';
 
   @override
   String get kUserGuideCancellingTitle => 'الإلغاء';
@@ -31196,14 +31196,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kUserGuideBecomingAPartnerBody =>
-      'في «القيادة»، اضغط على «البدء» وأضف بياناتك ومستنداتك ومركبتك. يمكنك قبول المهام بعد موافقة المسؤول على حسابك.';
+      'في «القيادة»، اضغط على «ابدأ» وأضف بياناتك ومستنداتك ومركبتك. يمكنك قبول المهام بعد موافقة المسؤول على حسابك.';
 
   @override
   String get kUserGuideTakingRequestsTitle => 'تلقي الطلبات';
 
   @override
   String get kUserGuideTakingRequestsBody =>
-      'اتصل بالإنترنت لرؤية الطلبات المفتوحة، الأقرب أولاً. اقبل واحدًا، أو قدّم سعرك الخاص حيث يسمح الراكب بذلك. القبول التلقائي يقبل الطلبات الجديدة نيابةً عنك.';
+      'ابدأ العمل لرؤية الطلبات المفتوحة، الأقرب أولاً. اقبل واحدًا، أو قدّم سعرك الخاص حيث يسمح الراكب بذلك. القبول التلقائي يقبل الطلبات الجديدة نيابةً عنك.';
 
   @override
   String get kUserGuideDestinationModeTitle => 'وضع الوجهة';
@@ -31891,7 +31891,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wCommonYoureOnline => 'أنت متصل';
 
   @override
-  String get wCommonGoOfflineToBook => 'اقطع الاتصال لحجز رحلة.';
+  String get wCommonGoOfflineToBook => 'انتقل إلى وضع غير متصل لحجز رحلة.';
 
   @override
   String get wCommonSomethingWentWrong => 'حدث خطأ ما';
@@ -32351,7 +32351,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wPermitBoardViewNoTemporaryBody =>
-      'تظهر هنا المركبات المسموح لها بالاتصال دون تصريحها لفترة.';
+      'تظهر هنا المركبات المسموح لها ببدء العمل دون تصريحها لفترة.';
 
   @override
   String get wPermitBoardViewNoApproved => 'لا توجد تصاريح موافق عليها';
@@ -32386,7 +32386,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wPermitBoardViewEndBody(String vehicle) {
-    return 'ستحتاج $vehicle إلى تصريحها للاتصال مرة أخرى. سيتم إبلاغ السائق.';
+    return 'ستحتاج $vehicle إلى تصريحها لبدء العمل مرة أخرى. سيتم إبلاغ السائق.';
   }
 
   @override
@@ -32408,7 +32408,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokeBody(String vehicle) {
-    return 'يُزال من $vehicle. حيث يكون التصريح مطلوبًا، لا يمكن للسائق الاتصال حتى يُرفع تصريح جديد أو يُمنح إعفاء. سيتم إبلاغ السائق.';
+    return 'يُزال من $vehicle. حيث يكون التصريح مطلوبًا، لا يمكن للسائق بدء العمل حتى يُرفع تصريح جديد أو يُمنح إعفاء. سيتم إبلاغ السائق.';
   }
 
   @override
@@ -32523,12 +32523,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
-    return 'يُزال $permit ويمكن لـ $vehicle الاتصال بدونه لمدة:';
+    return 'يُزال $permit ويمكن لـ $vehicle بدء العمل بدونه لمدة:';
   }
 
   @override
   String wPermitBoardViewExemptDaysBody(String vehicle) {
-    return 'يمكن لـ $vehicle الاتصال دون تصريحها لمدة:';
+    return 'يمكن لـ $vehicle بدء العمل دون تصريحها لمدة:';
   }
 
   @override
@@ -33969,12 +33969,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String mCityExtrasPartsRiderTippedAll(String amount) {
-    return 'أعطاك راكبك بقشيشًا $amount (كله لك).';
+    return 'أعطاك راكبك إكرامية $amount (كله لك).';
   }
 
   @override
   String mCityExtrasPartsRiderTippedNet(String amount, String net) {
-    return 'أعطاك راكبك بقشيشًا $amount ($net بعد العمولة).';
+    return 'أعطاك راكبك إكرامية $amount ($net بعد العمولة).';
   }
 
   @override

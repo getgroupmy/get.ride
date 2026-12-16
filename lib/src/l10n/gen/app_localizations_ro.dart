@@ -1815,7 +1815,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get gigSetBusiness => 'Business';
+  String get gigSetBusiness => 'Firmă';
 
   @override
   String get gigSetBusinessBody =>
@@ -5750,7 +5750,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String meterEstimate(String currency, String amount) {
-    return 'Est. $currency $amount';
+    return 'Aprox. $currency $amount';
   }
 
   @override
@@ -5915,11 +5915,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String meterOdoKm(String km) {
-    return 'ODO $km km';
+    return 'Odom. $km km';
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'Odom. —';
 
   @override
   String get meterLocating => 'Se localizează…';
@@ -6027,7 +6027,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String meterEstShort(String amount) {
-    return 'est. $amount';
+    return 'aprox. $amount';
   }
 
   @override
@@ -6066,7 +6066,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get meterResume => 'RELUARE';
 
   @override
-  String get meterStart => 'START';
+  String get meterStart => 'PORNIRE';
 
   @override
   String get meterEnd => 'FINAL';
@@ -6142,7 +6142,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get meterConfirmRecord => 'CONFIRMĂ ȘI ÎNREGISTREAZĂ';
 
   @override
-  String get meterResumeHire => 'RELUAȚI CURSA';
+  String get meterResumeHire => 'RELUARE CURSĂ';
 
   @override
   String get meterReceiptSentToService =>
@@ -8510,7 +8510,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get bizInvitationDeclined => 'Invitație refuzată.';
 
   @override
-  String get bizBusiness => 'Business';
+  String get bizBusiness => 'Conturi de firmă';
 
   @override
   String get bizIntro =>
@@ -9469,7 +9469,7 @@ class AppLocalizationsRo extends AppLocalizations {
       'Fonduri insuficiente în GET.wallet demonstrativ. Reîncarcă-l din Portofel sau plătește cash.';
 
   @override
-  String get reviewCash => 'Cash';
+  String get reviewCash => 'Numerar';
 
   @override
   String reviewPayFare(String fare) {
@@ -17699,7 +17699,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get accountBusiness => 'Business';
+  String get accountBusiness => 'Conturi de firmă';
 
   @override
   String get accountDispatch => 'Dispecerat';
@@ -19234,7 +19234,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get freightHouseStreet => 'Număr și stradă';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'Nr. 12, Jalan Ampang, etajul 3';
 
   @override
   String get freightNext => 'Înainte';
@@ -21110,7 +21110,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get familyAskMoreButton => 'Cere mai mulți membri';
 
   @override
-  String get familyPillLive => 'Live';
+  String get familyPillLive => 'În direct';
 
   @override
   String get familyPillChild => 'Copil';
@@ -21521,7 +21521,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kHelpKb9Answer =>
-      'Cursă rezervă o călătorie, Curse îți arată istoricul, Portofel îți păstrează soldurile, Condu este pentru parteneri, iar Cont are profilul, siguranța și setările tale. Butonul de meniu deschide meniul lateral cu aceleași pagini. Cont > Ghid de utilizare explică fiecare parte a aplicației.';
+      'Cursă rezervă o cursă, Curse îți arată istoricul, Portofel îți păstrează soldurile, Condu este pentru parteneri, iar Cont are profilul, siguranța și setările tale. Butonul de meniu deschide meniul lateral cu aceleași pagini. Cont > Ghid de utilizare explică fiecare parte a aplicației.';
 
   @override
   String get kHelpKb9Action => 'Deschide ghidul de utilizare';
@@ -21638,7 +21638,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kHelpKb23Answer =>
-      'Codul cursei apare pe ecranul cursei până începe călătoria. Spune-l șoferului când ajunge: îl introduce ca să confirme că are pasagerul potrivit înainte să înceapă călătoria. Nu-l spune niciodată înainte să ajungă mașina.';
+      'Codul cursei apare pe ecranul cursei până începe cursa. Spune-l șoferului când ajunge: îl introduce ca să confirme că are pasagerul potrivit înainte să înceapă cursa. Nu-l spune niciodată înainte să ajungă mașina.';
 
   @override
   String get kHelpKb24Title => 'Cum îmi contactez șoferul?';
@@ -21652,7 +21652,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kHelpKb25Answer =>
-      'Înainte să înceapă călătoria, apasă Anulează cursa pe ecranul cursei și alege un motiv; se anulează imediat. După ce ești în cursă, butonul devine Solicită anularea: șoferul trebuie să confirme, iar ecranul arată Anulare solicitată până confirmă.';
+      'Înainte să înceapă cursa, apasă Anulează cursa pe ecranul cursei și alege un motiv; se anulează imediat. După ce ești în cursă, butonul devine Solicită anularea: șoferul trebuie să confirme, iar ecranul arată Anulare solicitată până confirmă.';
 
   @override
   String get kHelpKb26Title => 'Șoferul meu a anulat';
@@ -21716,7 +21716,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kHelpKb32Answer =>
-      'Taxele de drum și alte costuri sunt declarate de șofer la finalul călătoriei și apar pe rânduri separate în chitanță, separat de tariful cursei. Dacă ceva pare greșit, deschide cursa și contactează asistența cu numărul rezervării.';
+      'Taxele de drum și alte costuri sunt declarate de șofer la finalul cursei și apar pe rânduri separate în chitanță, separat de tariful cursei. Dacă ceva pare greșit, deschide cursa și contactează asistența cu numărul rezervării.';
 
   @override
   String get kHelpKb32Action => 'Deschide Curse';
@@ -21950,7 +21950,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital taxează cursele luate din stradă după grila de tarife a operatorului. Măsoară călătoria cu cititorul OBD-II al mașinii când e conectat unul și trece pe GPS acolo unde grila de tarife permite. Apasă START când pasagerul a urcat, PAUSE / RESUME când e nevoie și END la destinație. Tastele DAY / NIGHT și EXTRA aplică tariful de noapte și costurile suplimentare. O cursă în desfășurare nu poate fi părăsită până nu este încheiată.';
+      'Meter Digital taxează cursele luate din stradă după grila de tarife a operatorului. Măsoară cursa cu cititorul OBD-II al mașinii când e conectat unul și trece pe GPS acolo unde grila de tarife permite. Apasă PORNIRE când pasagerul a urcat, PAUZĂ / RELUARE când e nevoie și FINAL la destinație. Tastele ZI / NOAPTE și EXTRA aplică tariful de noapte și costurile suplimentare. O cursă în desfășurare nu poate fi părăsită până nu este încheiată.';
 
   @override
   String get kHelpKb56Action => 'Deschide aparatul de taxat';
@@ -21960,7 +21960,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kHelpKb57Answer =>
-      'END oprește tariful imediat. Apoi declară pasagerii, bagajele, taxele de drum și alte costuri și dacă a fost implicat un aeroport (care adaugă suprataxa lui). RESUME HIRE îl readuce pe pasager și repornește de acum. Cursa se salvează în jurnalul curselor cu o chitanță pe care o poți tipări sau copia.';
+      'FINAL oprește tariful imediat. Apoi declară pasagerii, bagajele, taxele de drum și alte costuri și dacă a fost implicat un aeroport (care adaugă suprataxa lui). RELUARE CURSĂ îl readuce pe pasager și repornește de acum. Cursa se salvează în jurnalul curselor cu o chitanță pe care o poți tipări sau copia.';
 
   @override
   String get kHelpKb57Action => 'Deschide aparatul de taxat';
@@ -22840,12 +22840,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return 'Acoperit de planul Family ($host)';
+    return 'Acoperit de planul Family al lui $host';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return 'Acoperit de planul Family ($host)';
+    return 'Acoperit de planul Family al lui $host';
   }
 
   @override
@@ -23924,7 +23924,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kMygigWayHereSub => 'Întoarce telefonul spre pasager';
 
   @override
-  String get kMygigPayCash => 'Cash';
+  String get kMygigPayCash => 'Numerar';
 
   @override
   String get kMygigPayLink => 'Plată prin link';
@@ -23942,7 +23942,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kMygigPayBusiness(String name) {
-    return 'Business · $name';
+    return 'Firmă · $name';
   }
 
   @override
@@ -23963,7 +23963,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kMygigFeeNoteFamily => ', Family';
 
   @override
-  String get kMygigFeeNoteBusiness => ', business';
+  String get kMygigFeeNoteBusiness => ', cont de firmă';
 
   @override
   String kMygigCancelFee(String amount) {
@@ -24152,7 +24152,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
 
   @override
-  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+  String get kAppIconsHarvest => 'Gawai și Kaamatan';
 
   @override
   String get kAppIconsMerdeka => 'Merdeka și Ziua Malaeziei';
@@ -25580,7 +25580,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kRiderLiveMapOnATrip(String name) {
-    return '$name · în călătorie';
+    return '$name · în cursă';
   }
 
   @override
@@ -25695,7 +25695,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'Notificările îți spun ce se întâmplă când GET.ride nu este deschis pe ecran. Le primești pe cele pentru modul pe care îl folosești: pasager sau șofer.\n\nCursele tale (pasageri): ofertele șoferilor și acceptarea șoferului tău; sosirea șoferului, începutul și finalul cursei; mementouri pentru cursele rezervate pentru mai târziu, închirieri și călătorii City to City; noutăți despre cursele pe care Family le rezervă sau le plătește.\n\nMunca ta (șoferi): cereri noi de cursă, livrare și închiriere în apropiere, cu un sunet ca să nu le ratezi; anularea unui pasager; mementouri pentru rezervările acceptate pentru mai târziu; contul tău: aprobări, documente care expiră curând, GET.credit și extrase.\n\nMesaje și apeluri: mesaje din chat și apeluri în aplicație de la șofer, pasager sau echipa noastră de asistență. Un apel de la șofer sau pasager poate suna peste ecranul de blocare ca un apel obișnuit.\n\nBani: plăți, bacșișuri, transferuri din portofel, chitanțe și extrase.\n\nSiguranță: verificări de siguranță pentru cursă și noutăți de la echipa noastră de siguranță.\n\nNoutăți și oferte de la GET.ride: anunțuri și promoții ocazionale, uneori doar pentru zona ta, ca notificări și ca SMS pe numărul tău. Oprite dacă nu alegi „Trimite-mi noutăți și oferte” mai jos; le poți porni sau opri oricând din Setări > Notificări > Noutăți și oferte sau răspunzând STOP la un SMS promoțional. Mesajele despre curse, siguranță, plăți și cont vin mereu.\n\nAlegerea ta: poți opri notificările oricând din setările telefonului. Dacă faci asta, poți rata ofertele șoferilor, sosirea șoferului și, ca șofer, cererile noi.';
+      'Notificările îți spun ce se întâmplă când GET.ride nu este deschis pe ecran. Le primești pe cele pentru modul pe care îl folosești: pasager sau șofer.\n\nCursele tale (pasageri): ofertele șoferilor și acceptarea șoferului tău; sosirea șoferului, începutul și finalul cursei; mementouri pentru cursele rezervate pentru mai târziu, închirieri și curse City to City; noutăți despre cursele pe care Family le rezervă sau le plătește.\n\nMunca ta (șoferi): cereri noi de cursă, livrare și închiriere în apropiere, cu un sunet ca să nu le ratezi; anularea unui pasager; mementouri pentru rezervările acceptate pentru mai târziu; contul tău: aprobări, documente care expiră curând, GET.credit și extrase.\n\nMesaje și apeluri: mesaje din chat și apeluri în aplicație de la șofer, pasager sau echipa noastră de asistență. Un apel de la șofer sau pasager poate suna peste ecranul de blocare ca un apel obișnuit.\n\nBani: plăți, bacșișuri, transferuri din portofel, chitanțe și extrase.\n\nSiguranță: verificări de siguranță pentru cursă și noutăți de la echipa noastră de siguranță.\n\nNoutăți și oferte de la GET.ride: anunțuri și promoții ocazionale, uneori doar pentru zona ta, ca notificări și ca SMS pe numărul tău. Oprite dacă nu alegi „Trimite-mi noutăți și oferte” mai jos; le poți porni sau opri oricând din Setări > Notificări > Noutăți și oferte sau răspunzând STOP la un SMS promoțional. Mesajele despre curse, siguranță, plăți și cont vin mereu.\n\nAlegerea ta: poți opri notificările oricând din setările telefonului. Dacă faci asta, poți rata ofertele șoferilor, sosirea șoferului și, ca șofer, cererile noi.';
 
   @override
   String get kStoreReviewPermBluetoothTitle =>
@@ -26047,7 +26047,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kAppPermissionsMicrophoneWhy =>
-      'Apeluri cu șoferul, pasagerul sau asistența, mesaje vocale și înregistrarea audio a călătoriei, dacă o activezi.';
+      'Apeluri cu șoferul, pasagerul sau asistența, mesaje vocale și înregistrarea audio a cursei, dacă o activezi.';
 
   @override
   String get kAppPermissionsCameraTitle => 'Cameră';
@@ -26090,7 +26090,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kAppPermissionsBackgroundDisclosure =>
-      'GET.ride colectează date de localizare pentru urmărirea călătoriilor, siguranță și cererile de cursă, chiar și când aplicația este închisă sau nu este folosită.\n\nCând sunt colectate în fundal:\n• În timpul unei călătorii, pentru pasageri și șoferi: ca șoferul sau pasagerul tău și echipa noastră de siguranță să vadă unde este mașina, iar SOS să poată trimite poziția ta exactă.\n• Cât timp ești online ca șofer: ca să-ți trimitem cereri de cursă din apropiere, să te potrivim cu cel mai apropiat pasager și să înregistrăm traseul și distanța călătoriei pentru tarif, chitanță și extrasele tale.\n• Cât timp Meter Digital funcționează (șoferi de taxi): pentru a măsura călătoria pentru tariful aparatului de taxat.\n• Șoferii care aleg „Permite oricând” („Întotdeauna” pe iPhone): locația aproximativă cam la fiecare 15 minute sau când te deplasezi cu aproximativ 200 m, chiar și când aplicația este închisă, ca echipa noastră de siguranță și asistență să vadă unde ai fost ultima dată dacă ai nevoie de ajutor.\n• Pasageri: doar în timpul propriei călătorii, de la preluare până la destinație. Acolo unde GET.ride oferă această opțiune, poți activa și „Trimite ultima mea locație echipei de siguranță GET.ride când aplicația este închisă” în Setări: atunci aceleași verificări se fac și pentru tine, până o dezactivezi. Dezactivat dacă nu o activezi.\n\nCine o poate vedea: șoferul sau pasagerul tău, doar în timpul călătoriei, și echipa de siguranță și asistență GET.ride (pe harta live). Nu este vândută niciodată.\n\nAlegerea ta: o poți schimba oricând din setările telefonului. Cu „Când folosești aplicația”, verificările la 15 minute nu se fac niciodată, iar locația este colectată doar cât GET.ride este deschisă sau arată că ești online, într-o călătorie sau cu aparatul de taxat pornit. Pe unele telefoane, șoferii pot avea nevoie de „Întotdeauna” pentru a intra online.';
+      'GET.ride colectează date de localizare pentru urmărirea curselor, siguranță și cererile de cursă, chiar și când aplicația este închisă sau nu este folosită.\n\nCând sunt colectate în fundal:\n• În timpul unei curse, pentru pasageri și șoferi: ca șoferul sau pasagerul tău și echipa noastră de siguranță să vadă unde este mașina, iar SOS să poată trimite poziția ta exactă.\n• Cât timp ești online ca șofer: ca să-ți trimitem cereri de cursă din apropiere, să te potrivim cu cel mai apropiat pasager și să înregistrăm traseul și distanța cursei pentru tarif, chitanță și extrasele tale.\n• Cât timp Meter Digital funcționează (șoferi de taxi): pentru a măsura cursa pentru tariful aparatului de taxat.\n• Șoferii care aleg „Permite oricând” („Întotdeauna” pe iPhone): locația aproximativă cam la fiecare 15 minute sau când te deplasezi cu aproximativ 200 m, chiar și când aplicația este închisă, ca echipa noastră de siguranță și asistență să vadă unde ai fost ultima dată dacă ai nevoie de ajutor.\n• Pasageri: doar în timpul propriei curse, de la preluare până la destinație. Acolo unde GET.ride oferă această opțiune, poți activa și „Trimite ultima mea locație echipei de siguranță GET.ride când aplicația este închisă” în Setări: atunci aceleași verificări se fac și pentru tine, până o dezactivezi. Dezactivat dacă nu o activezi.\n\nCine o poate vedea: șoferul sau pasagerul tău, doar în timpul cursei, și echipa de siguranță și asistență GET.ride (pe harta live). Nu este vândută niciodată.\n\nAlegerea ta: o poți schimba oricând din setările telefonului. Cu „Când folosești aplicația”, verificările la 15 minute nu se fac niciodată, iar locația este colectată doar cât GET.ride este deschisă sau arată că ești online, într-o cursă sau cu aparatul de taxat pornit. Pe unele telefoane, șoferii pot avea nevoie de „Întotdeauna” pentru a intra online.';
 
   @override
   String get kAppPermissionsBlockServiceOffTitle => 'Activează locația';
@@ -26122,7 +26122,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotPreciseMessage =>
-      'GET.ride are acces doar la locația ta aproximativă, care poate fi la câțiva kilometri de unde ești. Este prea imprecisă pentru a găsi punctul de preluare, a arăta mașinile din apropiere sau a urmări o călătorie. Permite locația precisă.';
+      'GET.ride are acces doar la locația ta aproximativă, care poate fi la câțiva kilometri de unde ești. Este prea imprecisă pentru a găsi punctul de preluare, a arăta mașinile din apropiere sau a urmări o cursă. Permite locația precisă.';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitle =>
@@ -26130,7 +26130,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedMessage =>
-      'Ca să auzi cererile de cursă, apelurile și noutățile călătoriei când GET.ride nu este pe ecran.';
+      'Ca să auzi cererile de cursă, apelurile și noutățile cursei când GET.ride nu este pe ecran.';
 
   @override
   String get kAppPermissionsBlockNotificationsOffTitle =>
@@ -26138,7 +26138,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotificationsOffMessage =>
-      'Notificările sunt dezactivate pentru GET.ride, așa că nu ai auzi cererile de cursă, apelurile sau noutățile călătoriei. Activează-le în Setări.';
+      'Notificările sunt dezactivate pentru GET.ride, așa că nu ai auzi cererile de cursă, apelurile sau noutățile cursei. Activează-le în Setări.';
 
   @override
   String get kAppPermissionsPathIosAlways =>
@@ -26308,7 +26308,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kRegionServiceSwitchesNotOfferedMessage(String service) {
-    return '$service nu este oferit pentru preluări aici. Alege alt serviciu pentru această călătorie.';
+    return '$service nu este oferit pentru preluări aici. Alege alt serviciu pentru această cursă.';
   }
 
   @override
@@ -26561,7 +26561,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kTripCardActionChat => 'Chat';
 
   @override
-  String get kTripCardActionShare => 'Trimite călătoria';
+  String get kTripCardActionShare => 'Trimite cursa';
 
   @override
   String get kTripCardActionSos => 'SOS';
@@ -26790,10 +26790,10 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get kTripCardShareTrip => 'Trimite călătoria ta';
+  String get kTripCardShareTrip => 'Trimite cursa ta';
 
   @override
-  String get kTripCardFamilyFollow => 'Family te poate urmări live';
+  String get kTripCardFamilyFollow => 'Familia te poate urmări live';
 
   @override
   String get kTripCardOnWay => 'Pe drum';
@@ -27007,34 +27007,34 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kVehicleInfoCountryChina => 'China';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'Franța';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'Germania';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => 'Indonezia';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'Italia';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'Japonia';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => 'Malaezia';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'Coreea de Sud';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => 'Thailanda';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => 'Regatul Unit';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'Statele Unite';
 
   @override
   String get kVehicleInfoDtcStored => 'Coduri memorate';
@@ -27439,11 +27439,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kCityToCitySeatsOnlyApproved =>
-      'Doar șoferii aprobați pot publica o cursă.';
+      'Doar șoferii aprobați pot publica o călătorie.';
 
   @override
   String get kCityToCitySeatsNotOffered =>
-      'Cursele pe loc nu sunt încă oferite de aici.';
+      'Călătoriile pe loc nu sunt încă oferite de aici.';
 
   @override
   String get kCityToCitySeatsCantTakeRoute => 'Încă nu poți face această rută.';
@@ -27464,24 +27464,24 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kCityToCitySeatsPostOne(String seats) {
-    return 'Publică cursa cu $seats loc';
+    return 'Publică călătoria cu $seats loc';
   }
 
   @override
   String kCityToCitySeatsPostMany(String seats) {
-    return 'Publică cursa cu $seats locuri';
+    return 'Publică călătoria cu $seats locuri';
   }
 
   @override
   String kCityToCitySeatsPostTrips(String button, String trips) {
-    return '$button ($trips curse)';
+    return '$button ($trips călătorii)';
   }
 
   @override
   String get kCityToCitySeatsStatusPosted => 'Publicată';
 
   @override
-  String get kCityToCitySeatsStatusOnTrip => 'În cursă';
+  String get kCityToCitySeatsStatusOnTrip => 'În călătorie';
 
   @override
   String get kCityToCitySeatsStatusDone => 'Încheiată';
@@ -27536,7 +27536,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kCityToCitySeatsPayAfterTrip(String amount) {
-    return '$amount, în aplicație după cursă';
+    return '$amount, în aplicație după călătorie';
   }
 
   @override
@@ -27631,7 +27631,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kCityToCitySeatsDriverCancelled =>
-      'Șoferul a anulat această cursă.';
+      'Șoferul a anulat această călătorie.';
 
   @override
   String kCityToCitySeatsDoorNote(String km, String extra) {
@@ -29366,7 +29366,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kRouteEstimateRoadExplainer =>
-      'Distanța pe drum și durata obișnuită. Traficul live nu a fost disponibil pentru această călătorie';
+      'Distanța pe drum și durata obișnuită. Traficul live nu a fost disponibil pentru această cursă';
 
   @override
   String get kRouteEstimateWazeSpoken => 'Estimare după traficul live Waze';
@@ -29706,31 +29706,31 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kRideSafetyClaim =>
-      'Pentru despăgubire: raportează călătoria mai jos. Detaliile asigurării sunt stabilite de administrator pe regiune.';
+      'Pentru despăgubire: raportează cursa mai jos. Detaliile asigurării sunt stabilite de administrator pe regiune.';
 
   @override
   String kRideSafetyClaimCall(String hotline) {
-    return 'Pentru despăgubire: raportează călătoria mai jos sau sună la $hotline. Detaliile asigurării sunt stabilite de administrator pe regiune.';
+    return 'Pentru despăgubire: raportează cursa mai jos sau sună la $hotline. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
   String kRideSafetyClaimWithinOne(String days) {
-    return 'Pentru despăgubire: raportează călătoria mai jos în $days zi. Detaliile asigurării sunt stabilite de administrator pe regiune.';
+    return 'Pentru despăgubire: raportează cursa mai jos în $days zi. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
   String kRideSafetyClaimWithinMany(String days) {
-    return 'Pentru despăgubire: raportează călătoria mai jos în $days zile. Detaliile asigurării sunt stabilite de administrator pe regiune.';
+    return 'Pentru despăgubire: raportează cursa mai jos în $days zile. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
   String kRideSafetyClaimCallWithinOne(String hotline, String days) {
-    return 'Pentru despăgubire: raportează călătoria mai jos sau sună la $hotline în $days zi. Detaliile asigurării sunt stabilite de administrator pe regiune.';
+    return 'Pentru despăgubire: raportează cursa mai jos sau sună la $hotline în $days zi. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
   String kRideSafetyClaimCallWithinMany(String hotline, String days) {
-    return 'Pentru despăgubire: raportează călătoria mai jos sau sună la $hotline în $days zile. Detaliile asigurării sunt stabilite de administrator pe regiune.';
+    return 'Pentru despăgubire: raportează cursa mai jos sau sună la $hotline în $days zile. Detaliile asigurării sunt stabilite de administrator pe regiune.';
   }
 
   @override
@@ -29738,17 +29738,17 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return 'Șofer autorizat: $permit.';
+    return 'Șofer cu permis: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return 'Șofer autorizat de $issuer: $permit.';
+    return 'Șofer cu permis emis de $issuer: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return 'Șofer autorizat: $permit valabil până la $date.';
+    return 'Șofer cu permis: $permit valabil până la $date.';
   }
 
   @override
@@ -29757,14 +29757,14 @@ class AppLocalizationsRo extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return 'Șofer autorizat de $issuer: $permit valabil până la $date.';
+    return 'Șofer cu permis emis de $issuer: $permit valabil până la $date.';
   }
 
   @override
   String get kRideSafetyThisDriver => 'acest șofer';
 
   @override
-  String get kRideSafetyCoveredTitle => 'Ai fost asigurat în această călătorie';
+  String get kRideSafetyCoveredTitle => 'Ai fost asigurat în această cursă';
 
   @override
   String get kRideSafetyPermitTitle => 'Permisul șoferului tău';
@@ -30451,12 +30451,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kFamilyPayWithTrip(String host, String trip, String services) {
-    return 'Poți plăti cu GET.wallet-ul lui $host și $trip pe călătorie, pentru $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host și $trip pe cursă, pentru $services.';
   }
 
   @override
   String kFamilyPayWithTripS(String host, String trip, String services) {
-    return 'Poți plăti cu GET.wallet-ul lui $host și $trip pe călătorie, pentru $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host și $trip pe cursă, pentru $services.';
   }
 
   @override
@@ -30466,7 +30466,7 @@ class AppLocalizationsRo extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'Poți plăti cu GET.wallet-ul lui $host, până la $month pe lună și $trip pe călătorie, pentru $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host, până la $month pe lună și $trip pe cursă, pentru $services.';
   }
 
   @override
@@ -30476,17 +30476,17 @@ class AppLocalizationsRo extends AppLocalizations {
     String trip,
     String services,
   ) {
-    return 'Poți plăti cu GET.wallet-ul lui $host, până la $month pe lună și $trip pe călătorie, pentru $services.';
+    return 'Poți plăti cu GET.wallet-ul lui $host, până la $month pe lună și $trip pe cursă, pentru $services.';
   }
 
   @override
   String kFamilyTermsNever(String host) {
-    return '$host nu îți vede locația. $host vede călătoriile plătite de familie.';
+    return '$host nu îți vede locația. $host vede cursele plătite de familie.';
   }
 
   @override
   String kFamilyTermsRide(String host) {
-    return '$host îți vede locația cât ești într-o cursă acoperită de familie, precum și acele călătorii. Eticheta „Partajat cu familia” apare de fiecare dată când aceasta este activă.';
+    return '$host îți vede locația cât ești într-o cursă acoperită de familie, precum și acele curse. Eticheta „Partajat cu familia” apare de fiecare dată când aceasta este activă.';
   }
 
   @override
@@ -31433,12 +31433,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kRegistrationRulesPermitExpiredOn(String permit, String date) {
-    return 'Permisul tău $permit a expirat pe $date: un permis expirat contează ca lipsă. Încarcă-l pe cel nou, cu data expirării vizibilă, apoi trimite din nou.';
+    return '$permit a expirat pe $date: un permis expirat contează ca lipsă. Încarcă-l pe cel nou, cu data expirării vizibilă, apoi trimite din nou.';
   }
 
   @override
   String kRegistrationRulesPermitExpired(String permit) {
-    return 'Permisul tău $permit a expirat: un permis expirat contează ca lipsă. Încarcă-l pe cel nou, cu data expirării vizibilă, apoi trimite din nou.';
+    return '$permit a expirat: un permis expirat contează ca lipsă. Încarcă-l pe cel nou, cu data expirării vizibilă, apoi trimite din nou.';
   }
 
   @override
@@ -31762,14 +31762,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kUserGuideMeterDigitalBody =>
-      'Șoferii TEKSI taxează cursele din stradă cu taximetrul din aplicație. Folosește cititorul OBD-II al mașinii când e conectat și trece pe GPS unde grila tarifară permite.';
+      'Șoferii TEKSI taxează cursele din stradă cu aparatul de taxat din aplicație. Folosește cititorul OBD-II al mașinii când e conectat și trece pe GPS unde grila tarifară permite.';
 
   @override
   String get kUserGuideEndingAHireTitle => 'Încheierea unei curse';
 
   @override
   String get kUserGuideEndingAHireBody =>
-      'END oprește taximetrul. Apoi notează pasagerii, bagajele, taxele de drum și dacă a fost implicat un aeroport, și tipărește sau partajează chitanța.';
+      'FINAL oprește taximetrul. Apoi notează pasagerii, bagajele, taxele de drum și dacă a fost implicat un aeroport, și tipărește sau partajează chitanța.';
 
   @override
   String get kUserGuideReadersAndPrintersTitle => 'Cititoare și imprimante';
@@ -34436,7 +34436,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String mMultiHirePartsTaken(String date) {
-    return 'Fiecare zi este a ta, de pe $date. Pasagerul este anunțat.';
+    return 'Fiecare zi este a ta, începând cu $date. Pasagerul este anunțat.';
   }
 
   @override
@@ -34988,11 +34988,11 @@ class AppLocalizationsRo extends AppLocalizations {
       'Apelul nu a putut fi efectuat. Verifică-ți conexiunea și încearcă din nou.';
 
   @override
-  String get kRiderRatingTripOne => '1 cursă';
+  String get kRiderRatingTripOne => '1 cursă';
 
   @override
   String kRiderRatingTripsMany(String count) {
-    return '$count curse';
+    return '$count curse';
   }
 
   @override
@@ -35251,7 +35251,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kHourlyHireErrDriverOff =>
-      'Activează „Accept închiriere pe oră” în preferințe pentru a primi închirieri pe oră.';
+      'Activează „Preia închiriere pe oră” în preferințe pentru a primi închirieri pe oră.';
 
   @override
   String get kHourlyHireErrFixedFare => 'Închirierea pe oră are preț fix.';
@@ -35462,7 +35462,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get kMultiDayHireErrWholeBooking =>
-      'Această închiriere se preia pentru toate zilele ei: accept-o de pe cardul închirierii.';
+      'Această închiriere se preia pentru toate zilele ei: acceptă-o de pe cardul închirierii.';
 
   @override
   String get kMultiDayHireErrBookingCancel =>
@@ -35926,10 +35926,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get kCityToCityPayInApp => 'În aplicație';
 
   @override
-  String get kCityToCityPayCash => 'Cash';
+  String get kCityToCityPayCash => 'Numerar';
 
   @override
-  String get kCityToCityPayWayMix => 'Întâi coins, apoi GET.wallet';
+  String get kCityToCityPayWayMix => 'Întâi GET.coin, apoi GET.wallet';
 
   @override
   String kCityToCityCancelFreeOneHour(String fee) {
@@ -36436,12 +36436,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kCityToCityWayMix(String coins, String value, String wallet) {
-    return '$coins coins ($value) + $wallet din portofel';
+    return '$coins monede ($value) + $wallet din portofel';
   }
 
   @override
   String kCityToCityWayNoCoins(String wallet) {
-    return 'Fără coins: $wallet din portofel';
+    return 'Fără monede: $wallet din portofel';
   }
 
   @override
@@ -36456,7 +36456,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String kCityToCityWayCoins(String coins) {
-    return '$coins coins';
+    return '$coins monede';
   }
 
   @override

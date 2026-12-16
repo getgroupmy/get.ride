@@ -137,7 +137,7 @@ void _setDateLocale(String name) {
 
 /// Runs [build] with dates in English: the PDF receipts and invoices, whose
 /// font has Latin letters only.
-T pdfInEnglish<T>(T Function() build) => Intl.withLocale('en', build);
+T pdfInEnglish<T>(T Function() build) => Intl.withLocale('en_US', build);
 
 extension AppText on BuildContext {
   /// The app's text in the current language; English where the app has no

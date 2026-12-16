@@ -87,7 +87,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gigDelPerKmRm => 'Per km (RM)';
 
   @override
-  String get gigDelMinRm => 'Minimum (RM)';
+  String get gigDelMinRm => 'Minimal (RM)';
 
   @override
   String gigDelExtraRm(String size) {
@@ -3699,7 +3699,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprTabToReview => 'Perlu ditinjau';
 
   @override
-  String get apprTabLiveness => 'Liveness';
+  String get apprTabLiveness => 'Cek keaktifan';
 
   @override
   String get apprTabPendingUpload => 'Menunggu Unggahan';
@@ -5183,14 +5183,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprSpecStatus => 'STATUS';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'NO. RANGKA (VIN)';
 
   @override
   String get apprSpecEngineNo => 'NO. MESIN';
 
   @override
   String apprExpShort(String date) {
-    return 'Exp $date';
+    return 'Berlaku s/d $date';
   }
 
   @override
@@ -5274,7 +5274,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprPermitOnFile => 'Tercatat';
 
   @override
-  String get apprPermitBypass => 'Bypass';
+  String get apprPermitBypass => 'Dilewati';
 
   @override
   String get apprPermitMissing => 'Tidak ada';
@@ -5440,7 +5440,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get apprSeatsHelper => 'Dari sertifikat kepemilikan kendaraan';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'Nomor rangka (VIN)';
 
   @override
   String get apprEngineNo => 'No. mesin';
@@ -6233,7 +6233,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String meterSerial(String serial) {
-    return 'Serial $serial';
+    return 'No. seri $serial';
   }
 
   @override
@@ -6531,7 +6531,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get meterKmOdometer => 'km odometer';
+  String get meterKmOdometer => 'km di odometer';
 
   @override
   String get meterPercentInTank => '% di tangki';
@@ -14238,7 +14238,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get drvMoneyBank => 'Bank';
 
   @override
-  String get drvMoneyEwallet => 'e-Wallet';
+  String get drvMoneyEwallet => 'Dompet digital';
 
   @override
   String get drvMoneyAccountNumber => 'Nomor rekening';
@@ -21492,7 +21492,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb7Answer =>
-      'Buka Akun > Ubah profil (atau ketuk nama Anda di atas menu). Anda bisa mengubah nama dan email, serta mengambil atau memilih foto profil. Pengemudi melihat foto Anda saat menjemput Anda.';
+      'Buka Akun > Ubah profil (atau ketuk nama Anda di atas menu). Anda bisa mengubah nama dan email, serta mengambil atau memilih foto profil. Driver melihat foto Anda saat menjemput Anda.';
 
   @override
   String get kHelpKb7Action => 'Ubah profil';
@@ -21512,7 +21512,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb9Answer =>
-      'Ride untuk memesan perjalanan, Perjalanan berisi riwayat Anda, Dompet menyimpan saldo Anda, Drive untuk mitra, dan Akun berisi profil, keselamatan, dan setelan Anda. Tombol menu membuka menu samping dengan halaman yang sama. Akun > Panduan pengguna menjelaskan setiap bagian aplikasi.';
+      'Perjalanan untuk memesan perjalanan, Riwayat berisi riwayat Anda, Dompet menyimpan saldo Anda, Mengemudi untuk mitra, dan Akun berisi profil, keselamatan, dan setelan Anda. Tombol menu membuka menu samping dengan halaman yang sama. Akun > Panduan pengguna menjelaskan setiap bagian aplikasi.';
 
   @override
   String get kHelpKb9Action => 'Buka panduan pengguna';
@@ -21522,7 +21522,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb10Answer =>
-      'Di Ride, titik jemput adalah lokasi Anda saat ini. Ketuk Mau ke mana?, cari tujuan Anda, pilih tempat terakhir atau tersimpan, atau pilih di peta. Pilih layanan, bayar dengan tunai atau GET.wallet, tambahkan catatan untuk pengemudi jika perlu, lalu ketuk Cari driver. Pengemudi terdekat langsung ditawari; permintaan yang tidak diterima siapa pun kedaluwarsa setelah 7 menit.';
+      'Di tab Perjalanan, titik jemput adalah lokasi Anda saat ini. Ketuk Ke mana?, cari tujuan Anda, pilih tempat terakhir atau tersimpan, atau pilih di peta. Pilih layanan, bayar dengan tunai atau GET.wallet, tambahkan catatan untuk driver jika perlu, lalu ketuk Cari driver. Driver terdekat langsung dihubungi; permintaan yang tidak diterima siapa pun kedaluwarsa setelah 7 menit.';
 
   @override
   String get kHelpKb10Action => 'Pesan perjalanan';
@@ -21539,7 +21539,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb12Answer =>
-      'Jika penawaran diizinkan di area Anda, lembar pemesanan menampilkan tarif yang disarankan dengan tombol − dan +, dan Anda bisa mengetik jumlah sendiri dari 70% hingga 400% tarif itu. Pengemudi juga bisa mengirim tawaran balik saat Anda menunggu; terima, tolak, atau naikkan tarif Anda. Hanya satu tawaran pengemudi yang berlaku pada satu waktu.';
+      'Jika penawaran diizinkan di area Anda, lembar pemesanan menampilkan tarif yang disarankan dengan tombol − dan +, dan Anda bisa mengetik jumlah sendiri dari 70% hingga 400% tarif itu. Driver juga bisa mengirim penawaran balik saat Anda menunggu; terima, tolak, atau naikkan tarif Anda. Hanya satu penawaran driver yang berlaku pada satu waktu.';
 
   @override
   String get kHelpKb12Action => 'Pesan perjalanan';
@@ -21549,21 +21549,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb13Answer =>
-      'Selama permintaan Anda masih mencari pengemudi, pakai tombol naikkan (+RM1, +RM5 atau +RM10) di layar perjalanan. Kenaikan bisa membawa tarif hingga 4 kali penawaran pertama; kenaikan menghapus tawaran pengemudi yang sedang berlaku dan memberi tahu pengemudi lagi. Jika belum ada yang menerima setelah beberapa saat, aplikasi menawarkan untuk menaikkan tarif untuk Anda.';
+      'Selama permintaan Anda masih mencari driver, pakai tombol naikkan (+RM1, +RM5 atau +RM10) di layar perjalanan. Kenaikan bisa membawa tarif hingga 4 kali harga awal; kenaikan menghapus penawaran driver yang sedang berlaku dan memberi tahu driver lagi. Jika belum ada yang menerima setelah beberapa saat, aplikasi menawarkan untuk menaikkan tarif untuk Anda.';
 
   @override
-  String get kHelpKb14Title => 'Pengemudi menawarkan harga lain';
+  String get kHelpKb14Title => 'Driver menawarkan harga lain';
 
   @override
   String get kHelpKb14Answer =>
-      'Tawaran balik pengemudi muncul sebagai kartu di layar perjalanan dengan mobil dan rating mereka. Terima untuk memesan pengemudi itu dengan harganya, atau Tolak untuk tetap menunggu dengan tarif Anda. Tawaran berlaku 45 detik; jika diganti tawaran yang lebih baru, hanya yang ditampilkan yang bisa diterima.';
+      'Penawaran balik driver muncul sebagai kartu di layar perjalanan dengan mobil dan rating mereka. Terima untuk memesan driver itu dengan harganya, atau Tolak untuk tetap menunggu dengan tarif Anda. Penawaran berlaku 45 detik; jika diganti penawaran yang lebih baru, hanya yang ditampilkan yang bisa diterima.';
 
   @override
   String get kHelpKb15Title => 'Bisakah saya menambah perhentian di jalan?';
 
   @override
   String get kHelpKb15Answer =>
-      'Bisa. Di lembar pemesanan ketuk Tambah perhentian lain. Anda bisa menambah hingga 4 perhentian antara titik jemput dan tujuan; perhentian dikunjungi berurutan, dan rute serta tarif melewatinya. Pengemudi melihat setiap perhentian.';
+      'Bisa. Di lembar pemesanan ketuk Tambah perhentian lain. Anda bisa menambah hingga 4 perhentian antara titik jemput dan tujuan; perhentian dikunjungi berurutan, dan rute serta tarif melewatinya. Driver melihat setiap perhentian.';
 
   @override
   String get kHelpKb15Action => 'Pesan perjalanan';
@@ -21601,7 +21601,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb19Answer =>
-      'Lembar pemesanan punya kotak kode promo, tetapi saat ini tidak ada promosi yang berjalan, jadi kode tidak diterima. Hadiah perjalanan dalam GET.coin dan bonus referral adalah cara berhemat saat ini.';
+      'Lembar pemesanan punya kotak kode promo, tetapi saat ini tidak ada promosi yang berjalan, jadi kode tidak diterima. Hadiah perjalanan dalam GET.coin dan bonus referal adalah cara berhemat saat ini.';
 
   @override
   String get kHelpKb20Title => 'GET.ride tidak tersedia di sini';
@@ -21616,42 +21616,42 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb21Answer =>
-      'Buka Opsi di lembar pemesanan untuk meminta kursi keselamatan anak, memberi tahu bahwa Anda bepergian dengan hewan peliharaan, atau bahwa jumlah penumpang melebihi kursi mobil standar. Tambahkan hal lain di catatan untuk pengemudi.';
+      'Buka Opsi di lembar pemesanan untuk meminta kursi keselamatan anak, memberi tahu bahwa Anda bepergian dengan hewan peliharaan, atau bahwa jumlah penumpang melebihi kursi mobil standar. Tambahkan hal lain di catatan untuk driver.';
 
   @override
-  String get kHelpKb22Title => 'Bagaimana cara melacak pengemudi saya?';
+  String get kHelpKb22Title => 'Bagaimana cara melacak driver saya?';
 
   @override
   String get kHelpKb22Answer =>
-      'Setelah pengemudi menerima, layar perjalanan menampilkan nama, foto, mobil, pelat, dan rating mereka, serta menggerakkan mobil mereka di peta saat menuju Anda. Semuanya diperbarui langsung; jika Anda menutup aplikasi, membukanya lagi akan membawa Anda kembali ke perjalanan.';
+      'Setelah driver menerima, layar perjalanan menampilkan nama, foto, mobil, pelat, dan rating mereka, serta menggerakkan mobil mereka di peta saat menuju Anda. Semuanya diperbarui langsung; jika Anda menutup aplikasi, membukanya lagi akan membawa Anda kembali ke perjalanan.';
 
   @override
   String get kHelpKb23Title => 'Apa itu kode perjalanan?';
 
   @override
   String get kHelpKb23Answer =>
-      'Kode perjalanan ditampilkan di layar perjalanan Anda sampai perjalanan dimulai. Sebutkan kode itu kepada pengemudi saat mereka tiba: mereka memasukkannya untuk memastikan penumpangnya benar sebelum memulai perjalanan. Jangan pernah membagikannya sebelum mobil tiba.';
+      'Kode perjalanan ditampilkan di layar perjalanan Anda sampai perjalanan dimulai. Sebutkan kode itu kepada driver saat mereka tiba: mereka memasukkannya untuk memastikan penumpangnya benar sebelum memulai perjalanan. Jangan pernah membagikannya sebelum mobil tiba.';
 
   @override
-  String get kHelpKb24Title => 'Bagaimana cara menghubungi pengemudi saya?';
+  String get kHelpKb24Title => 'Bagaimana cara menghubungi driver saya?';
 
   @override
   String get kHelpKb24Answer =>
-      'Pakai Telepon atau Pesan di layar perjalanan setelah pengemudi menerima. Telepon memanggil pengemudi Anda di aplikasi lewat data seluler atau Wi-Fi, tanpa menampilkan nomor telepon siapa pun; tekan lama Telepon untuk panggilan telepon biasa jika nomor mereka tersedia. Pesan membuka chat dalam aplikasi untuk perjalanan ini.';
+      'Pakai Telepon atau Pesan di layar perjalanan setelah driver menerima. Telepon memanggil driver Anda di aplikasi lewat data seluler atau Wi-Fi, tanpa menampilkan nomor telepon siapa pun; tekan lama Telepon untuk panggilan telepon biasa jika nomor mereka tersedia. Pesan membuka chat dalam aplikasi untuk perjalanan ini.';
 
   @override
   String get kHelpKb25Title => 'Bagaimana cara membatalkan perjalanan?';
 
   @override
   String get kHelpKb25Answer =>
-      'Sebelum perjalanan dimulai, ketuk Batalkan perjalanan di layar perjalanan lalu pilih alasan; perjalanan langsung dibatalkan. Setelah Anda dalam perjalanan, tombolnya menjadi Minta pembatalan: pengemudi diminta mengonfirmasi, dan layar menampilkan Pembatalan diminta sampai mereka mengonfirmasi.';
+      'Sebelum perjalanan dimulai, ketuk Batalkan perjalanan di layar perjalanan lalu pilih alasan; perjalanan langsung dibatalkan. Setelah Anda dalam perjalanan, tombolnya menjadi Minta pembatalan: driver diminta mengonfirmasi, dan layar menampilkan Pembatalan diminta sampai mereka mengonfirmasi.';
 
   @override
-  String get kHelpKb26Title => 'Pengemudi saya membatalkan';
+  String get kHelpKb26Title => 'Driver saya membatalkan';
 
   @override
   String get kHelpKb26Answer =>
-      'Pengemudi hanya bisa membatalkan sebelum Anda naik, dan harus memberi alasan, yang ditampilkan di layar perjalanan. Anda tidak dikenai biaya untuk perjalanan yang dibatalkan. Anda bisa langsung memesan perjalanan lain dari peta.';
+      'Driver hanya bisa membatalkan sebelum Anda naik, dan harus memberi alasan, yang ditampilkan di layar perjalanan. Anda tidak dikenai biaya untuk perjalanan yang dibatalkan. Anda bisa langsung memesan perjalanan lain dari peta.';
 
   @override
   String get kHelpKb26Action => 'Pesan perjalanan';
@@ -21662,14 +21662,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb27Answer =>
-      'Ketuk tombol bagikan di layar perjalanan. Tombol ini mengirim tautan getride.my yang bisa dibuka siapa saja, dengan atau tanpa akun, untuk mengikuti mobil di peta. Tautan menampilkan pengemudi, mobil, dan rute, tetapi tidak pernah menampilkan nomor telepon.';
+      'Ketuk tombol bagikan di layar perjalanan. Tombol ini mengirim tautan getride.my yang bisa dibuka siapa saja, dengan atau tanpa akun, untuk mengikuti mobil di peta. Tautan menampilkan driver, mobil, dan rute, tetapi tidak pernah menampilkan nomor telepon.';
 
   @override
   String get kHelpKb28Title => 'Apa fungsi SOS?';
 
   @override
   String get kHelpKb28Answer =>
-      'Selama perjalanan, ketuk SOS · Darurat. Anda bisa menelepon 999 (polisi, ambulans, dan pemadam kebakaran) atau memberi tahu kontak darurat lewat SMS dengan lokasi Anda, pengemudi, dan mobilnya. Di luar perjalanan, Akun > Keselamatan > SOS Darurat mengirim pesan ke kontak Anda dengan tautan peta ke lokasi Anda.';
+      'Selama perjalanan, ketuk SOS · Darurat. Anda bisa menelepon 999 (polisi, ambulans, dan pemadam kebakaran) atau memberi tahu kontak darurat lewat SMS dengan lokasi Anda, driver, dan mobilnya. Di luar perjalanan, Akun > Keselamatan > SOS Darurat mengirim pesan ke kontak Anda dengan tautan peta ke lokasi Anda.';
 
   @override
   String get kHelpKb28Action => 'Buka Keselamatan';
@@ -21689,7 +21689,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb30Answer =>
-      'VoiceProtection adalah sakelar di Setelan dan Keselamatan. Jika aktif, ponsel pengemudi merekam audio perjalanan dari Mulai perjalanan hingga akhir perjalanan. Rekaman tetap di ponsel itu, tidak pernah diputar di aplikasi, dan dihapus setelah 24 jam. Rekaman hanya sampai ke tim kami jika suatu perjalanan dilaporkan dan agen dukungan memintanya. Selama merekam, penumpang melihat \"Pengemudi Anda merekam audio demi keselamatan\" di layar perjalanan mereka. Hanya di ponsel.';
+      'VoiceProtection adalah sakelar di Setelan dan Keselamatan. Jika aktif, ponsel driver merekam audio perjalanan dari Mulai perjalanan hingga akhir perjalanan. Rekaman tetap di ponsel itu, tidak pernah diputar di aplikasi, dan dihapus setelah 24 jam. Rekaman hanya sampai ke tim kami jika suatu perjalanan dilaporkan dan agen dukungan memintanya. Selama merekam, penumpang melihat \"Driver Anda merekam audio demi keselamatan\" di layar perjalanan mereka. Hanya di ponsel.';
 
   @override
   String get kHelpKb30Action => 'Buka Keselamatan';
@@ -21699,20 +21699,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb31Answer =>
-      'Buka Perjalanan untuk perjalanan yang Anda pesan; sebagai pengemudi, buka Riwayat perjalanan di menu pengemudi untuk perjalanan yang Anda kemudikan. Ketuk perjalanan yang selesai untuk melihat struknya, dengan nomor pemesanan, rute, waktu, pengemudi dan mobil, cara pembayaran, tarif, serta tol atau biaya lain. Cetak, atau ketuk PDF untuk membagikan atau mengunduhnya. Ketuk ID pemesanan di bagian atas untuk menyalinnya.';
+      'Buka Riwayat untuk perjalanan yang Anda pesan; sebagai driver, buka Riwayat perjalanan di menu driver untuk perjalanan yang Anda kemudikan. Ketuk perjalanan yang selesai untuk melihat struknya, dengan nomor pemesanan, rute, waktu, driver dan mobil, cara pembayaran, tarif, serta tol atau biaya lain. Cetak, atau ketuk PDF untuk membagikan atau mengunduhnya. Ketuk ID pemesanan di bagian atas untuk menyalinnya.';
 
   @override
-  String get kHelpKb31Action => 'Buka Perjalanan';
+  String get kHelpKb31Action => 'Buka Riwayat';
 
   @override
   String get kHelpKb32Title => 'Mengapa saya dikenai biaya tol?';
 
   @override
   String get kHelpKb32Answer =>
-      'Tol dan biaya lain dilaporkan oleh pengemudi saat perjalanan berakhir dan dicantumkan di baris tersendiri pada struk Anda, terpisah dari tarif perjalanan. Jika ada yang tampak salah, buka perjalanan itu dan hubungi dukungan dengan nomor pemesanan.';
+      'Tol dan biaya lain dilaporkan oleh driver saat perjalanan berakhir dan dicantumkan di baris tersendiri pada struk Anda, terpisah dari tarif perjalanan. Jika ada yang tampak salah, buka perjalanan itu dan hubungi dukungan dengan nomor pemesanan.';
 
   @override
-  String get kHelpKb32Action => 'Buka Perjalanan';
+  String get kHelpKb32Action => 'Buka Riwayat';
 
   @override
   String get kHelpKb33Title =>
@@ -21723,14 +21723,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Perjalanan yang selesai bisa menghasilkan GET.coin, dihitung dari tarif perjalanan. Hadiah diklaim di layar perjalanan saat perjalanan selesai, atau dari struk jika perjalanan selesai saat aplikasi tertutup. Setiap perjalanan memberi hadiahnya sekali.';
 
   @override
-  String get kHelpKb33Action => 'Buka Perjalanan';
+  String get kHelpKb33Action => 'Buka Riwayat';
 
   @override
   String get kHelpKb34Title => 'Apa itu GET.wallet, GET.credit, dan GET.coin?';
 
   @override
   String get kHelpKb34Answer =>
-      'GET.wallet adalah saldo utama Anda, dipakai sebagai penumpang maupun pengemudi. GET.credit untuk mitra: dipakai membayar komisi perjalanan dan layanan dalam aplikasi, dan diisi ulang dari GET.wallet; saldonya bisa di bawah nol saat ada komisi terutang. GET.coin adalah koin hadiah yang bisa Anda pakai untuk tarif dan pembayaran QR, ditukar dengan GET.wallet, atau dikirim ke orang lain.';
+      'GET.wallet adalah saldo utama Anda, dipakai sebagai penumpang maupun driver. GET.credit untuk mitra: dipakai membayar komisi perjalanan dan layanan dalam aplikasi, dan diisi ulang dari GET.wallet; saldonya bisa di bawah nol saat ada komisi terutang. GET.coin adalah koin hadiah yang bisa Anda pakai untuk tarif dan pembayaran QR, ditukar dengan GET.wallet, atau dikirim ke orang lain.';
 
   @override
   String get kHelpKb34Action => 'Buka Dompet';
@@ -21740,7 +21740,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb35Answer =>
-      'Isi saldo di aplikasi belum tersedia: belum ada payment gateway yang terhubung, jadi GET.wallet tidak bisa diisi dari aplikasi. Hubungi dukungan jika Anda perlu menambah dana. Sementara itu, GET.coin bisa didapat dari perjalanan dan referral.';
+      'Isi saldo di aplikasi belum tersedia: belum ada payment gateway yang terhubung, jadi GET.wallet tidak bisa diisi saldo dari aplikasi. Hubungi dukungan jika Anda perlu menambah dana. Sementara itu, GET.coin bisa didapat dari perjalanan dan referal.';
 
   @override
   String get kHelpKb35Action => 'Chat dengan dukungan';
@@ -21801,7 +21801,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb41Answer =>
-      'Buka Dompet > Lihat semua. Riwayat menampilkan transaksi Anda per bulan, dengan tab per dompet (GET.credit untuk mitra), chip kategori seperti Perjalanan, Hadiah, Referral, dan Transfer, serta detail tiap baris.';
+      'Buka Dompet > Lihat semua. Riwayat menampilkan transaksi Anda per bulan, dengan tab per dompet (GET.credit untuk mitra), chip kategori seperti Perjalanan, Hadiah, Referal, dan Transfer, serta detail tiap baris.';
 
   @override
   String get kHelpKb41Action => 'Riwayat dompet';
@@ -21817,11 +21817,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get kHelpKb42Action => 'Undang teman';
 
   @override
-  String get kHelpKb43Title => 'Bagaimana cara menjadi pengemudi?';
+  String get kHelpKb43Title => 'Bagaimana cara menjadi driver?';
 
   @override
   String get kHelpKb43Answer =>
-      'Buka tab Drive lalu ketuk Mulai. Pendaftaran berjalan berurutan: swafoto langsung jika Anda belum punya foto profil, area layanan Anda, jenis Partner Service yang akan Anda tawarkan, identitas nasional Anda (MyKad, MyPR, atau paspor) dan data yang terbaca darinya, lalu, jika layanan Anda membutuhkannya, perusahaan Anda, izin pengemudi, dan kendaraan Anda beserta dokumennya, dan terakhir dokumen layanan. Pendaftaran dilanjutkan dari tempat terakhir Anda. Setelah dikirim, admin akan meninjaunya; Anda bisa mengambil pekerjaan setelah akun Anda disetujui.';
+      'Buka tab Mengemudi lalu ketuk Mulai. Pendaftaran berjalan berurutan: swafoto langsung jika Anda belum punya foto profil, area layanan Anda, jenis Partner Service yang akan Anda tawarkan, identitas nasional Anda (MyKad, MyPR, atau paspor) dan data yang terbaca darinya, lalu, jika layanan Anda membutuhkannya, perusahaan Anda, izin driver, dan kendaraan Anda beserta dokumennya, dan terakhir dokumen layanan. Pendaftaran dilanjutkan dari tempat terakhir Anda. Setelah dikirim, admin akan meninjaunya; Anda bisa mengambil pekerjaan setelah akun Anda disetujui.';
 
   @override
   String get kHelpKb43Action => 'Mulai pendaftaran Anda';
@@ -21831,20 +21831,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb44Answer =>
-      'Tab Drive menampilkan Pendaftaran tidak disetujui dengan alasan dari admin. Perbaiki yang mereka tunjukkan (biasanya dokumen), lalu ketuk Kirim untuk ditinjau lagi. Anda juga bisa menghubungi dukungan dari layar itu.';
+      'Tab Mengemudi menampilkan Pengajuan tidak disetujui dengan alasan dari admin. Perbaiki yang mereka tunjukkan (biasanya dokumen), lalu ketuk Kirim untuk ditinjau lagi. Anda juga bisa menghubungi dukungan dari layar itu.';
 
   @override
-  String get kHelpKb44Action => 'Buka Drive';
+  String get kHelpKb44Action => 'Buka Mengemudi';
 
   @override
   String get kHelpKb45Title => 'Berapa lama proses persetujuan?';
 
   @override
   String get kHelpKb45Answer =>
-      'Pendaftaran Anda sedang ditinjau admin; tab Drive menampilkan Menunggu persetujuan sampai mereka memutuskan, dan Anda akan diberi tahu saat itu. Jika tertulis Dokumen diperlukan, admin ingin beberapa dokumen diperbarui: unggah dokumen yang ditolak atau kedaluwarsa.';
+      'Pendaftaran Anda sedang ditinjau admin; tab Mengemudi menampilkan Menunggu persetujuan sampai mereka memutuskan, dan Anda akan diberi tahu saat itu. Jika tertulis Dokumen diperlukan, admin ingin beberapa dokumen diperbarui: unggah dokumen yang ditolak atau kedaluwarsa.';
 
   @override
-  String get kHelpKb45Action => 'Buka Drive';
+  String get kHelpKb45Action => 'Buka Mengemudi';
 
   @override
   String get kHelpKb46Title =>
@@ -21852,7 +21852,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb46Answer =>
-      'Buka Drive (atau menu pengemudi > Dokumen). Setiap dokumen wajib menampilkan statusnya; unggah foto baru untuk dokumen yang ditolak atau kedaluwarsa. Foto diperiksa otomatis jika memungkinkan, lalu ditinjau oleh admin.';
+      'Buka Mengemudi (atau menu driver > Dokumen). Setiap dokumen wajib menampilkan statusnya; unggah foto baru untuk dokumen yang ditolak atau kedaluwarsa. Foto diperiksa otomatis jika memungkinkan, lalu ditinjau oleh admin.';
 
   @override
   String get kHelpKb46Action => 'Perbarui dokumen';
@@ -21862,7 +21862,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb47Answer =>
-      'Buka Drive > Kendaraan saya > Tambah kendaraan. Masukkan pelat, merek dan model, tahun dan warna, tambahkan empat foto dan pemiliknya (atau pilih kendaraan saya sendiri), lalu unggah dokumen kendaraan. Kendaraan ditinjau oleh admin. Pelat yang sudah terdaftar di akun lain tidak bisa ditambahkan.';
+      'Buka Mengemudi > Kendaraan saya > Tambah kendaraan. Masukkan pelat, merek dan model, tahun dan warna, tambahkan empat foto dan pemiliknya (atau pilih kendaraan saya sendiri), lalu unggah dokumen kendaraan. Kendaraan ditinjau oleh admin. Pelat yang sudah terdaftar di akun lain tidak bisa ditambahkan.';
 
   @override
   String get kHelpKb47Action => 'Tambah kendaraan';
@@ -21872,10 +21872,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb48Answer =>
-      'Di tab Drive, aktifkan status online Anda. Permintaan terbuka ditampilkan dari yang terdekat; terima salah satu untuk mengambilnya. Terima otomatis mengambil permintaan baru untuk Anda, dan Izinkan permintaan OfferMe memungkinkan Anda mengirim harga sendiri jika penumpang mengizinkan. Dokumen Anda diperiksa sebelum Anda online.';
+      'Di tab Mengemudi, aktifkan status online Anda. Permintaan terbuka ditampilkan dari yang terdekat; terima salah satu untuk mengambilnya. Terima otomatis mengambil permintaan baru untuk Anda, dan Izinkan permintaan OfferMe memungkinkan Anda mengirim harga sendiri jika penumpang mengizinkan. Dokumen Anda diperiksa sebelum Anda online.';
 
   @override
-  String get kHelpKb48Action => 'Buka Drive';
+  String get kHelpKb48Action => 'Buka Mengemudi';
 
   @override
   String get kHelpKb49Title =>
@@ -21883,14 +21883,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb49Answer =>
-      'Pada permintaan yang terbuka untuk penawaran, ketuk Tawarkan harga lalu pilih pilihan siap pakai (+20%, +30% atau +50%). Penumpang punya waktu hingga 45 detik untuk menjawab; Anda melihat apakah Anda menang, kalah tawaran, ditolak, atau penumpang menaikkan tarif. Matikan Izinkan permintaan OfferMe untuk hanya mengambil harga dari penumpang.';
+      'Pada permintaan yang terbuka untuk penawaran, ketuk Tawarkan harga lalu pilih pilihan siap pakai (+20%, +30% atau +50%). Penumpang punya waktu hingga 45 detik untuk menjawab; Anda melihat apakah Anda menang, kalah penawaran, ditolak, atau penumpang menaikkan tarif. Matikan Izinkan permintaan OfferMe untuk hanya mengambil harga dari penumpang.';
 
   @override
   String get kHelpKb50Title => 'Bagaimana cara menyelesaikan perjalanan?';
 
   @override
   String get kHelpKb50Answer =>
-      'Di layar perjalanan: Navigasi membuka aplikasi navigasi Anda, lalu tandai Tiba, masukkan kode perjalanan penumpang, Mulai perjalanan, dan Selesaikan di titik antar, dengan melaporkan tol atau biaya lain. Komisi diambil dari GET.credit saat perjalanan selesai.';
+      'Di layar perjalanan: Navigasi membuka aplikasi navigasi Anda, lalu tandai Tiba, masukkan kode perjalanan penumpang, Mulai perjalanan, dan Selesaikan di titik turun, dengan melaporkan tol atau biaya lain. Komisi diambil dari GET.credit saat perjalanan selesai.';
 
   @override
   String get kHelpKb51Title => 'Mengapa komisi diambil dari GET.credit?';
@@ -21907,20 +21907,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb52Answer =>
-      'Saat online di tab Drive, atur ke mana Anda menuju lalu aktifkan mode tujuan. Permintaan yang membawa Anda setidaknya 2 km lebih dekat ditampilkan lebih dulu dan ditandai Searah tujuan Anda; terima otomatis hanya mengambil permintaan itu.';
+      'Saat online di tab Mengemudi, atur ke mana Anda menuju lalu aktifkan mode tujuan. Permintaan yang membawa Anda setidaknya 2 km lebih dekat ditampilkan lebih dulu dan ditandai Searah tujuan Anda; terima otomatis hanya mengambil permintaan itu.';
 
   @override
-  String get kHelpKb52Action => 'Buka Drive';
+  String get kHelpKb52Action => 'Buka Mengemudi';
 
   @override
   String get kHelpKb53Title => 'Bagaimana cara kerja kendaraan bersama?';
 
   @override
   String get kHelpKb53Answer =>
-      'Mobil bisa dikemudikan oleh pemiliknya dan oleh pengemudi yang ditambahkan admin. Pilih mobilnya di kartu Kendaraan pada tab Drive; hanya satu pengemudi yang bisa memakainya pada satu waktu. Ketuk Serahkan kembali setelah selesai agar pengemudi berikutnya bisa memakainya.';
+      'Mobil bisa dikemudikan oleh pemiliknya dan oleh driver yang ditambahkan admin. Pilih mobilnya di kartu Kendaraan pada tab Mengemudi; hanya satu driver yang bisa memakainya pada satu waktu. Ketuk Serahkan kembali setelah selesai agar driver berikutnya bisa memakainya.';
 
   @override
-  String get kHelpKb53Action => 'Buka Drive';
+  String get kHelpKb53Action => 'Buka Mengemudi';
 
   @override
   String get kHelpKb54Title => 'Aplikasi navigasi mana yang terbuka?';
@@ -21937,17 +21937,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb55Answer =>
-      'TEKSI adalah layanan taksi berargo; e-hailing menerima permintaan perjalanan dari aplikasi. Mitra yang punya kedua jenis memilih salah satunya dari Mode Mitra di menu. TEKSI membuka izin pengemudi taksi Anda, tempat tombol Meter Digital menyalakan argo; dokumen, kendaraan, dan izin Anda diperiksa terlebih dahulu.';
+      'TEKSI adalah layanan taksi berargo; e-hailing menerima permintaan perjalanan dari aplikasi. Mitra yang punya kedua jenis memilih salah satunya dari Mode Mitra di menu. TEKSI membuka izin driver taksi Anda, tempat tombol Meter Digital menyalakan argo; dokumen, kendaraan, dan izin Anda diperiksa terlebih dahulu.';
 
   @override
-  String get kHelpKb55Action => 'Izin pengemudi';
+  String get kHelpKb55Action => 'Izin driver';
 
   @override
   String get kHelpKb56Title => 'Bagaimana cara kerja Meter Digital?';
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital menagih sewa jalanan sesuai kartu tarif operator. Meter mengukur perjalanan dengan pembaca OBD-II mobil jika terhubung, dan beralih ke GPS jika kartu tarif mengizinkan. Tekan START saat penumpang sudah naik, PAUSE / RESUME sesuai kebutuhan, dan END di tujuan. Tombol DAY / NIGHT dan EXTRA menerapkan tarif malam dan biaya tambahan. Sewa yang sedang berjalan tidak bisa ditinggalkan sampai diakhiri.';
+      'Meter Digital menagih sewa jalanan sesuai kartu tarif operator. Meter mengukur perjalanan dengan pembaca OBD-II mobil jika terhubung, dan beralih ke GPS jika kartu tarif mengizinkan. Tekan MULAI saat penumpang sudah naik, JEDA / LANJUT sesuai kebutuhan, dan SELESAI di tujuan. Tombol SIANG / MALAM dan TAMBAHAN menerapkan tarif malam dan biaya tambahan. Sewa yang sedang berjalan tidak bisa ditinggalkan sampai diakhiri.';
 
   @override
   String get kHelpKb56Action => 'Buka argo';
@@ -21957,7 +21957,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb57Answer =>
-      'END langsung menghentikan tarif. Lalu laporkan penumpang, bagasi, tol, dan biaya lain, serta apakah melibatkan bandara (yang menambahkan biaya tambahannya). RESUME HIRE mengembalikan penumpang dan memulai lagi dari sekarang. Sewa disimpan ke log perjalanan dengan struk yang bisa Anda cetak atau salin.';
+      'SELESAI langsung menghentikan tarif. Lalu laporkan penumpang, bagasi, tol, dan biaya lain, serta apakah melibatkan bandara (yang menambahkan biaya tambahannya). LANJUTKAN SEWA mengembalikan penumpang dan memulai lagi dari sekarang. Sewa disimpan ke log perjalanan dengan struk yang bisa Anda cetak atau salin.';
 
   @override
   String get kHelpKb57Action => 'Buka argo';
@@ -21967,10 +21967,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb58Answer =>
-      'Sebelum argo terbuka, aplikasi memeriksa bahwa dokumen TEKSI Anda lengkap, bahwa Anda punya kendaraan, dan bahwa izin pengemudi taksi Anda cocok dengan IC Anda, belum kedaluwarsa, dan terdaftar untuk kendaraan yang Anda kemudikan. Pesan akan menyebutkan pemeriksaan mana yang gagal; perbarui dokumennya atau pilih kendaraan yang benar.';
+      'Sebelum argo terbuka, aplikasi memeriksa bahwa dokumen TEKSI Anda lengkap, bahwa Anda punya kendaraan, dan bahwa izin driver taksi Anda cocok dengan IC Anda, belum kedaluwarsa, dan terdaftar untuk kendaraan yang Anda kemudikan. Pesan akan menyebutkan pemeriksaan mana yang gagal; perbarui dokumennya atau pilih kendaraan yang benar.';
 
   @override
-  String get kHelpKb58Action => 'Izin pengemudi';
+  String get kHelpKb58Action => 'Izin driver';
 
   @override
   String get kHelpKb59Title => 'Bagaimana cara menghubungkan pembaca OBD-II?';
@@ -22003,14 +22003,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get kHelpKb61Action => 'Printer struk';
 
   @override
-  String get kHelpKb62Title => 'Di mana izin pengemudi taksi saya?';
+  String get kHelpKb62Title => 'Di mana izin driver taksi saya?';
 
   @override
   String get kHelpKb62Answer =>
-      'Mitra TEKSI melihat izinnya dari Drive > lencana izin: izin pengemudi taksi yang diunggah, status tinjauan, dan masa berlakunya (dengan peringatan dalam 30 hari). Unggah yang baru dari dokumen Anda saat izin diperpanjang.';
+      'Mitra TEKSI melihat izinnya dari Mengemudi > lencana izin: izin driver taksi yang diunggah, status tinjauan, dan masa berlakunya (dengan peringatan dalam 30 hari). Unggah yang baru dari dokumen Anda saat izin diperpanjang.';
 
   @override
-  String get kHelpKb62Action => 'Izin pengemudi';
+  String get kHelpKb62Action => 'Izin driver';
 
   @override
   String get kHelpKb63Title => 'Bagaimana cara menghubungi dukungan?';
@@ -22027,7 +22027,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kHelpKb64Answer =>
-      'Buka perjalanan dari Perjalanan untuk menemukan nomor pemesanannya, lalu mulai chat di Bantuan & dukungan dan ceritakan yang terjadi. Untuk barang hilang, sebutkan barangnya dan di mana Anda duduk. Dalam keadaan darurat, gunakan SOS terlebih dahulu.';
+      'Buka perjalanan dari Riwayat untuk menemukan nomor pemesanannya, lalu mulai chat di Bantuan & dukungan dan ceritakan yang terjadi. Untuk barang hilang, sebutkan barangnya dan di mana Anda duduk. Dalam keadaan darurat, gunakan SOS terlebih dahulu.';
 
   @override
   String get kHelpKb64Action => 'Chat dengan dukungan';
@@ -22284,11 +22284,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kAppDisplayPassengerSignUpPaused =>
-      'Akun penumpang baru dihentikan sementara. Anda bisa mendaftar sebagai pengemudi.';
+      'Akun penumpang baru dihentikan sementara. Anda bisa mendaftar sebagai driver.';
 
   @override
   String get kAppDisplayDriverSignUpPaused =>
-      'Akun pengemudi baru dihentikan sementara. Anda bisa mendaftar sebagai penumpang.';
+      'Akun driver baru dihentikan sementara. Anda bisa mendaftar sebagai penumpang.';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedTitle =>
@@ -22300,7 +22300,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kAppDisplayPinDriverPaused =>
-      'Akun pengemudi baru sedang dihentikan sementara. Silakan coba lagi nanti.';
+      'Akun driver baru sedang dihentikan sementara. Silakan coba lagi nanti.';
 
   @override
   String get kAppDisplayPinPassengerPaused =>
@@ -22318,14 +22318,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get kBleHandshakeSearchingDriver => 'Mencari ponsel penumpang…';
 
   @override
-  String get kBleHandshakeSearchingRider => 'Mencari ponsel pengemudi Anda…';
+  String get kBleHandshakeSearchingRider => 'Mencari ponsel driver Anda…';
 
   @override
   String get kBleHandshakeNearbyDriver => 'Ponsel penumpang ada di dekat sini…';
 
   @override
   String get kBleHandshakeNearbyRider =>
-      'Ponsel pengemudi Anda ada di dekat sini…';
+      'Ponsel driver Anda ada di dekat sini…';
 
   @override
   String get kBleHandshakeDetectedDriver =>
@@ -22378,7 +22378,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kCityCancelDriverHereCosts(String amount) {
-    return 'Pengemudi Anda sudah tiba: membatalkan sekarang dikenai $amount';
+    return 'Driver Anda sudah tiba: membatalkan sekarang dikenai $amount';
   }
 
   @override
@@ -22796,7 +22796,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kPremiumPlusDriversAfter(String rule) {
-    return 'pengemudi $rule';
+    return 'driver $rule';
   }
 
   @override
@@ -22835,12 +22835,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return 'Ditanggung paket keluarga $host';
+    return 'Ditanggung paket keluarga milik $host';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return 'Ditanggung paket keluarga $host';
+    return 'Ditanggung paket keluarga milik $host';
   }
 
   @override
@@ -23302,7 +23302,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kRideBiddingNewDriver => 'Pengemudi baru';
+  String get kRideBiddingNewDriver => 'Driver baru';
 
   @override
   String kRideBiddingTrip(String count) {
@@ -23468,17 +23468,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kScheduledRidesStatusScheduled =>
-      'Dipesan · mencari pengemudi menjelang waktunya';
+      'Dipesan · mencari driver menjelang waktunya';
 
   @override
   String get kScheduledRidesStatusAssigned => 'Pengemudi dikonfirmasi';
 
   @override
   String get kScheduledRidesStatusDriverComing =>
-      'Pengemudi Anda dalam perjalanan';
+      'Driver Anda dalam perjalanan';
 
   @override
-  String get kScheduledRidesStatusFinding => 'Mencari pengemudi Anda sekarang';
+  String get kScheduledRidesStatusFinding => 'Mencari driver Anda sekarang';
 
   @override
   String get kScheduledRidesStatusCompleted => 'Selesai';
@@ -23500,7 +23500,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kScheduledRidesStatusExpired =>
-      'Tidak ada pengemudi ditemukan · tidak dikenai biaya';
+      'Tidak ada driver ditemukan · tidak dikenai biaya';
 
   @override
   String get kScheduledRidesErrOff => 'Perjalanan terjadwal tidak tersedia.';
@@ -23514,7 +23514,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kScheduledRidesErrTaken =>
-      'Pengemudi lain sudah mengambil perjalanan ini.';
+      'Driver lain sudah mengambil perjalanan ini.';
 
   @override
   String get kScheduledRidesErrClash =>
@@ -23548,7 +23548,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kScheduledRidesErrCode =>
-      'Periksa kode My Ride pengemudi, atau pindai QR GET.me mereka.';
+      'Periksa kode My Ride driver, atau pindai QR GET.me mereka.';
 
   @override
   String get kScheduledRidesErrFare =>
@@ -23561,7 +23561,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kScheduledRidesHandToSomeone =>
-      'Seorang pengemudi ingin menyerahkan perjalanan ini kepada Anda';
+      'Seorang driver ingin menyerahkan perjalanan ini kepada Anda';
 
   @override
   String get kScheduledRidesChosen =>
@@ -23573,7 +23573,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kScheduledRidesWaitingForDriver => 'Menunggu pengemudi menerima';
+  String get kScheduledRidesWaitingForDriver => 'Menunggu driver menerima';
 
   @override
   String get kScheduledRidesToday => 'Hari ini';
@@ -23588,7 +23588,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kVehicleAssignmentDriver => 'Pengemudi';
 
   @override
-  String get kVehicleAssignmentCoDriver => 'Pengemudi pendamping';
+  String get kVehicleAssignmentCoDriver => 'Driver pendamping';
 
   @override
   String get kVehicleAssignmentDrivingNow => 'Sedang dikemudikan';
@@ -23629,7 +23629,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kVehicleAssignmentInUse =>
-      'Pengemudi lain sedang memakai kendaraan ini. Minta mereka menyerahkannya kembali dulu.';
+      'Driver lain sedang memakai kendaraan ini. Minta mereka menyerahkannya kembali dulu.';
 
   @override
   String get kVehicleAssignmentBusy =>
@@ -23671,7 +23671,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kAirportQueueNoDriver =>
-      'Tidak ada pengemudi bandara yang tersedia saat ini. Silakan coba lagi dalam beberapa menit.';
+      'Tidak ada driver bandara yang tersedia saat ini. Silakan coba lagi dalam beberapa menit.';
 
   @override
   String get kAirportQueueTheAirport => 'bandara';
@@ -23762,12 +23762,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kAirportQueueDropFirstAirport(String where) {
-    return 'Hanya pengemudi yang mengantar di $where yang bisa menunggu pesanan bandara.';
+    return 'Hanya driver yang mengantar di $where yang bisa menunggu pesanan bandara.';
   }
 
   @override
   String kAirportQueueDropFirstPlace(String where) {
-    return 'Hanya pengemudi yang mengantar di $where yang bisa menunggu pesanan tempat.';
+    return 'Hanya driver yang mengantar di $where yang bisa menunggu pesanan tempat.';
   }
 
   @override
@@ -24016,7 +24016,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kMygigLineDropFee(String name) {
-    return '$name · pengantaran';
+    return '$name · titik turun';
   }
 
   @override
@@ -24092,7 +24092,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kMygigRefNotSelected =>
-      'myGiG hanya terbuka untuk pengemudi terpilih. Hubungi dukungan get.ride untuk memintanya.';
+      'myGiG hanya terbuka untuk driver terpilih. Hubungi dukungan get.ride untuk memintanya.';
 
   @override
   String get kMygigRefBlocked =>
@@ -24106,7 +24106,8 @@ class AppLocalizationsId extends AppLocalizations {
       'Dapatkan pass myGiG untuk mengambil perjalanan myGiG.';
 
   @override
-  String get kMygigRefOffline => 'Online-lah untuk mengambil perjalanan myGiG.';
+  String get kMygigRefOffline =>
+      'Aktifkan status online untuk mengambil perjalanan myGiG.';
 
   @override
   String get kMygigRefNoVehicle =>
@@ -24144,7 +24145,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kAppIconsRamadan => 'Ramadan';
 
   @override
-  String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
+  String get kAppIconsHariRaya => 'Hari Raya Idulfitri';
 
   @override
   String get kAppIconsHarvest => 'Gawai & Kaamatan';
@@ -24185,11 +24186,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Membagikan lokasi Anda dengan penumpang.';
 
   @override
-  String get kActiveLocationRider => 'Pengemudi Anda dalam perjalanan';
+  String get kActiveLocationRider => 'Driver Anda dalam perjalanan';
 
   @override
   String get kActiveLocationRiderText =>
-      'Membagikan lokasi Anda dengan pengemudi.';
+      'Membagikan lokasi Anda dengan driver.';
 
   @override
   String get kActiveLocationMeter => 'Meter Digital sedang berjalan';
@@ -24992,7 +24993,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kMygigHireThePickup => 'titik jemput';
 
   @override
-  String get kMygigHireTheDropOff => 'titik antar';
+  String get kMygigHireTheDropOff => 'titik turun';
 
   @override
   String get kMygigHirePassenger => 'Penumpang myGiG';
@@ -25040,7 +25041,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kMygigHireCancelKeeps(String amount) {
-    return 'Membatalkan sekarang, $amount tetap untuk pengemudi';
+    return 'Membatalkan sekarang, $amount tetap untuk driver';
   }
 
   @override
@@ -25250,7 +25251,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kPartnerRegistrationFirstDriver(String plate) {
-    return 'Anda pengemudi ke-1 untuk $plate.';
+    return 'Anda driver ke-1 untuk $plate.';
   }
 
   @override
@@ -25415,7 +25416,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kPartnerStatementApprovedOnly =>
-      'Laporan hanya untuk pengemudi yang disetujui.';
+      'Laporan hanya untuk driver yang disetujui.';
 
   @override
   String get kPartnerStatementCantGet =>
@@ -25592,7 +25593,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kRiderLiveMapDriverComing(String name) {
-    return '$name · pengemudi menuju';
+    return '$name · driver menuju';
   }
 
   @override
@@ -25617,7 +25618,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kRiderLiveMapTripDriverOnWay => 'Pengemudi dalam perjalanan';
 
   @override
-  String get kRiderLiveMapTripLooking => 'Mencari pengemudi';
+  String get kRiderLiveMapTripLooking => 'Mencari driver';
 
   @override
   String get kRiderLiveMapTripArrived => 'Tiba';
@@ -25663,7 +25664,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewRefusal =>
-      'Ini akun demo untuk tinjauan toko aplikasi. Akun ini hanya berjalan dengan penumpang, pengemudi, dan perjalanan simulasi, jadi tindakan nyata ini dinonaktifkan.';
+      'Ini akun demo untuk tinjauan toko aplikasi. Akun ini hanya berjalan dengan penumpang, driver, dan perjalanan simulasi, jadi tindakan nyata ini dinonaktifkan.';
 
   @override
   String get kStoreReviewNewsOffers => 'Kirimi saya berita dan penawaran';
@@ -25673,7 +25674,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'GET.ride menggunakan lokasi Anda saat aplikasi terbuka di layar Anda.\n\nDigunakan untuk:\n• Mengatur titik jemput untuk Anda, agar Anda tidak perlu mengetiknya.\n• Menampilkan mobil di dekat Anda dan berapa lama mereka sampai ke Anda.\n• Menampilkan harga dan layanan di tempat Anda berada (beberapa tempat, seperti bandara, punya biaya dan titik jemput sendiri).\n• Menunjukkan kepada pengemudi di mana menjemput Anda, dan di mana Anda selama perjalanan.\n• Membagikan perjalanan Anda kepada keluarga atau teman saat Anda memilihnya.\n• Keselamatan: SOS memberi tahu tim keselamatan kami posisi tepat Anda, dan Anda bisa memilih mengirimkannya lewat SMS ke kontak darurat Anda.\n• Saat aplikasi terbuka, laporan posisi setiap beberapa menit, agar tim dukungan kami bisa melihat Anda di peta langsungnya dan pengumuman untuk area Anda sampai ke Anda jika Anda mengaktifkan Berita dan penawaran.\n\nSiapa yang bisa melihatnya: pengemudi atau penumpang Anda, hanya selama perjalanan; orang yang Anda bagikan perjalanan; anggota Family yang Anda bagikan; serta tim dukungan dan keselamatan GET.ride. Lokasi Anda tidak pernah dijual.\n\nKapan berhenti: saat GET.ride tidak lagi di layar Anda, kecuali ada perjalanan yang berlangsung, Anda online sebagai pengemudi, atau Meter Digital sedang berjalan (lihat Lokasi sepanjang waktu).\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa memesan dengan mengetik alamat penjemputan.';
+      'GET.ride menggunakan lokasi Anda saat aplikasi terbuka di layar Anda.\n\nDigunakan untuk:\n• Mengatur titik jemput untuk Anda, agar Anda tidak perlu mengetiknya.\n• Menampilkan mobil di dekat Anda dan berapa lama mereka sampai ke Anda.\n• Menampilkan harga dan layanan di tempat Anda berada (beberapa tempat, seperti bandara, punya biaya dan titik jemput sendiri).\n• Menunjukkan kepada driver di mana menjemput Anda, dan di mana Anda selama perjalanan.\n• Membagikan perjalanan Anda kepada keluarga atau teman saat Anda memilihnya.\n• Keselamatan: SOS memberi tahu tim keselamatan kami posisi tepat Anda, dan Anda bisa memilih mengirimkannya lewat SMS ke kontak darurat Anda.\n• Saat aplikasi terbuka, laporan posisi setiap beberapa menit, agar tim dukungan kami bisa melihat Anda di peta langsungnya dan pengumuman untuk area Anda sampai ke Anda jika Anda mengaktifkan Berita dan penawaran.\n\nSiapa yang bisa melihatnya: driver atau penumpang Anda, hanya selama perjalanan; orang yang Anda bagikan perjalanan; anggota Family yang Anda bagikan; serta tim dukungan dan keselamatan GET.ride. Lokasi Anda tidak pernah dijual.\n\nKapan berhenti: saat GET.ride tidak lagi di layar Anda, kecuali ada perjalanan yang berlangsung, Anda online sebagai driver, atau Meter Digital sedang berjalan (lihat Lokasi sepanjang waktu).\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa memesan dengan mengetik alamat penjemputan.';
 
   @override
   String get kStoreReviewPermLocationBackgroundTitle =>
@@ -25684,21 +25685,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewPermCameraWhy =>
-      'Kamera hanya terbuka saat Anda mengetuk tombol kamera atau pindai.\n\nDigunakan untuk:\n• Foto dokumen Anda, seperti identitas, SIM, grant kendaraan, dan izin (pengemudi).\n• Pemeriksaan swafoto langsung yang memastikan itu benar-benar Anda.\n• Foto paket saat penjemputan dan pengantaran, hewan peliharaan, atau barang yang tertinggal di mobil.\n• Foto yang Anda kirim di chat.\n• Memindai kode QR, seperti pembayaran dompet, kode pengemudi, dan kode referral.\n\nSiapa yang bisa melihat fotonya: dokumen dan swafoto: hanya tim peninjau GET.ride, di penyimpanan pribadi. Foto chat: orang yang Anda ajak chat, dan tim dukungan kami jika Anda melaporkan masalah. Foto paket: orang yang terlibat dalam pengantaran itu dan tim dukungan kami.\n\nPilihan Anda: jika Anda menolak, Anda bisa memilih foto yang sudah ada, dan memakai bagian lain aplikasi.';
+      'Kamera hanya terbuka saat Anda mengetuk tombol kamera atau pindai.\n\nDigunakan untuk:\n• Foto dokumen Anda, seperti identitas, SIM, grant kendaraan, dan izin (driver).\n• Pemeriksaan swafoto langsung yang memastikan itu benar-benar Anda.\n• Foto paket saat penjemputan dan pengantaran, hewan peliharaan, atau barang yang tertinggal di mobil.\n• Foto yang Anda kirim di chat.\n• Memindai kode QR, seperti pembayaran dompet, kode driver, dan kode referal.\n\nSiapa yang bisa melihat fotonya: dokumen dan swafoto: hanya tim peninjau GET.ride, di penyimpanan pribadi. Foto chat: orang yang Anda ajak chat, dan tim dukungan kami jika Anda melaporkan masalah. Foto paket: orang yang terlibat dalam pengantaran itu dan tim dukungan kami.\n\nPilihan Anda: jika Anda menolak, Anda bisa memilih foto yang sudah ada, dan memakai bagian lain aplikasi.';
 
   @override
   String get kStoreReviewPermMicrophoneTitle => 'Mikrofon';
 
   @override
   String get kStoreReviewPermMicrophoneWhy =>
-      'Mikrofon hanya digunakan untuk fitur di bawah ini, dan hanya saat Anda memulai atau mengaktifkannya.\n\nPanggilan di aplikasi: bicara dengan pengemudi atau penumpang tentang penjemputan, atau dengan tim dukungan kami, tanpa membagikan nomor telepon Anda. Mikrofon hanya aktif selama panggilan. Panggilan tidak direkam.\n\nPesan suara di chat: tahan tombol mikrofon untuk merekam pesan singkat, lalu kirim. Hanya orang yang Anda kirimi, dan tim dukungan kami jika Anda melaporkan masalah, yang bisa memutarnya.\n\nPerlindungan audio (opsional, nonaktif sampai Anda mengaktifkannya): demi keselamatan Anda, penumpang (Perlindungan audio) atau pengemudi (VoiceProtection) bisa memilih merekam suara di dalam mobil selama perjalanan, dari Mulai perjalanan hingga selesai. Rekaman tetap terenkripsi di ponsel itu; tidak bisa diputar di ponsel dan tidak diunggah. Rekaman dihapus otomatis setelah 24 jam (untuk penumpang, sesuai waktu yang diatur untuk area Anda, hingga 7 hari, seperti yang ditampilkan aplikasi). Jika ada masalah yang dilaporkan untuk perjalanan itu, tim dukungan kami bisa meminta ponsel mengirimkannya, dan hanya staf dukungan berwenang yang bisa mendengarkannya. Saat penumpang merekam, pengemudi diberi tahu. Saat ponsel pengemudi merekam, layar perjalanan pengemudi menampilkannya dan penumpang melihat \"Pengemudi Anda merekam audio demi keselamatan\" di layar perjalanan mereka, dengan tautan ke Kebijakan Privasi kami.\n\nKapan berhenti: saat panggilan berakhir, saat Anda mengirim atau membatalkan pesan suara, atau saat perjalanan berakhir.\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa chat dengan teks dan memakai aplikasi, tetapi tidak bisa melakukan panggilan di aplikasi, mengirim pesan suara, atau memakai perlindungan audio.';
+      'Mikrofon hanya digunakan untuk fitur di bawah ini, dan hanya saat Anda memulai atau mengaktifkannya.\n\nPanggilan di aplikasi: bicara dengan driver atau penumpang tentang penjemputan, atau dengan tim dukungan kami, tanpa membagikan nomor telepon Anda. Mikrofon hanya aktif selama panggilan. Panggilan tidak direkam.\n\nPesan suara di chat: tahan tombol mikrofon untuk merekam pesan singkat, lalu kirim. Hanya orang yang Anda kirimi, dan tim dukungan kami jika Anda melaporkan masalah, yang bisa memutarnya.\n\nPerlindungan audio (opsional, nonaktif sampai Anda mengaktifkannya): demi keselamatan Anda, penumpang (Perlindungan audio) atau driver (VoiceProtection) bisa memilih merekam suara di dalam mobil selama perjalanan, dari Mulai perjalanan hingga selesai. Rekaman tetap terenkripsi di ponsel itu; tidak bisa diputar di ponsel dan tidak diunggah. Rekaman dihapus otomatis setelah 24 jam (untuk penumpang, sesuai waktu yang diatur untuk area Anda, hingga 7 hari, seperti yang ditampilkan aplikasi). Jika ada masalah yang dilaporkan untuk perjalanan itu, tim dukungan kami bisa meminta ponsel mengirimkannya, dan hanya staf dukungan berwenang yang bisa mendengarkannya. Saat penumpang merekam, driver diberi tahu. Saat ponsel driver merekam, layar perjalanan driver menampilkannya dan penumpang melihat \"Driver Anda merekam audio demi keselamatan\" di layar perjalanan mereka, dengan tautan ke Kebijakan Privasi kami.\n\nKapan berhenti: saat panggilan berakhir, saat Anda mengirim atau membatalkan pesan suara, atau saat perjalanan berakhir.\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa chat dengan teks dan memakai aplikasi, tetapi tidak bisa melakukan panggilan di aplikasi, mengirim pesan suara, atau memakai perlindungan audio.';
 
   @override
   String get kStoreReviewPermNotificationsTitle => 'Notifikasi';
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'Notifikasi memberi tahu Anda apa yang terjadi saat GET.ride tidak terbuka di layar Anda. Anda menerima notifikasi untuk mode yang Anda gunakan: penumpang atau pengemudi.\n\nPerjalanan Anda (penumpang): penawaran pengemudi, dan pengemudi yang menerima; pengemudi tiba, memulai perjalanan, dan menyelesaikannya; pengingat untuk perjalanan yang Anda pesan untuk nanti, pemesanan sewa, dan perjalanan City to City; kabar tentang perjalanan yang dipesan atau dibayar Family Anda.\n\nPekerjaan Anda (pengemudi): permintaan perjalanan, pengantaran, dan sewa baru di dekat Anda, dengan suara agar tidak terlewat; penumpang yang membatalkan; pengingat untuk pemesanan yang Anda terima untuk nanti; akun Anda: persetujuan, dokumen yang akan kedaluwarsa, GET.credit, dan laporan.\n\nPesan dan panggilan: pesan chat dan panggilan di aplikasi dari pengemudi, penumpang, atau tim dukungan kami. Panggilan dari pengemudi atau penumpang bisa berdering di layar kunci seperti panggilan biasa.\n\nUang: pembayaran, tip, transfer dompet, struk, dan laporan.\n\nKeselamatan: pemeriksaan keselamatan perjalanan dan kabar dari tim keselamatan kami.\n\nBerita dan penawaran dari GET.ride: pengumuman dan promosi sesekali, terkadang hanya untuk area Anda, sebagai notifikasi dan SMS ke nomor Anda. Nonaktif kecuali Anda memilih \"Kirimi saya berita dan penawaran\" di bawah; aktifkan atau nonaktifkan kapan saja di Setelan > Notifikasi > Berita dan penawaran, atau balas STOP ke SMS promosi. Pesan perjalanan, keselamatan, pembayaran, dan akun selalu dikirim.\n\nPilihan Anda: Anda bisa menonaktifkan notifikasi di setelan ponsel kapan saja. Jika Anda melakukannya, Anda mungkin melewatkan penawaran pengemudi, kedatangan pengemudi, dan permintaan baru sebagai pengemudi.';
+      'Notifikasi memberi tahu Anda apa yang terjadi saat GET.ride tidak terbuka di layar Anda. Anda menerima notifikasi untuk mode yang Anda gunakan: penumpang atau driver.\n\nPerjalanan Anda (penumpang): penawaran driver, dan driver yang menerima; driver tiba, memulai perjalanan, dan menyelesaikannya; pengingat untuk perjalanan yang Anda pesan untuk nanti, pemesanan sewa, dan perjalanan City to City; kabar tentang perjalanan yang dipesan atau dibayar Family Anda.\n\nPekerjaan Anda (driver): permintaan perjalanan, pengantaran, dan sewa baru di dekat Anda, dengan suara agar tidak terlewat; penumpang yang membatalkan; pengingat untuk pemesanan yang Anda terima untuk nanti; akun Anda: persetujuan, dokumen yang akan kedaluwarsa, GET.credit, dan laporan.\n\nPesan dan panggilan: pesan chat dan panggilan di aplikasi dari driver, penumpang, atau tim dukungan kami. Panggilan dari driver atau penumpang bisa berdering di layar kunci seperti panggilan biasa.\n\nUang: pembayaran, tip, transfer dompet, struk, dan laporan.\n\nKeselamatan: pemeriksaan keselamatan perjalanan dan kabar dari tim keselamatan kami.\n\nBerita dan penawaran dari GET.ride: pengumuman dan promosi sesekali, terkadang hanya untuk area Anda, sebagai notifikasi dan SMS ke nomor Anda. Nonaktif kecuali Anda memilih \"Kirimi saya berita dan penawaran\" di bawah; aktifkan atau nonaktifkan kapan saja di Setelan > Notifikasi > Berita dan penawaran, atau balas STOP ke SMS promosi. Pesan perjalanan, keselamatan, pembayaran, dan akun selalu dikirim.\n\nPilihan Anda: Anda bisa menonaktifkan notifikasi di setelan ponsel kapan saja. Jika Anda melakukannya, Anda mungkin melewatkan penawaran driver, kedatangan driver, dan permintaan baru sebagai driver.';
 
   @override
   String get kStoreReviewPermBluetoothTitle =>
@@ -25706,7 +25707,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewPermBluetoothWhy =>
-      'Bluetooth menghubungkan ponsel Anda ke perangkat di dekatnya. Bluetooth tidak pernah dipakai untuk mencari lokasi Anda.\n\nPemeriksaan penjemputan dan perjalanan (penumpang dan pengemudi, jika GET.ride mengaktifkannya): ponsel Anda dan ponsel pengemudi memeriksa bahwa keduanya berdekatan, untuk memastikan Anda naik ke mobil yang benar, bahwa Anda masih bersama selama perjalanan, dan di beberapa tempat untuk memulai perjalanan tanpa mengetik kode. Setiap ponsel mengirim kode singkat yang berganti setiap perjalanan dan tidak pernah berisi nama atau nomor telepon Anda. Jika jaringan terputus, pesan chat dengan pengemudi atau penumpang bisa dikirim langsung antarponsel.\n\nPeralatan pengemudi (pengemudi): pembaca OBD-II untuk kecepatan dan jarak mobil (Meter Digital), dan printer struk.\n\nKapan berjalan: hanya di sekitar perjalanan Anda, atau saat perangkat terhubung.\n\nPilihan Anda: jika Anda menolak, Anda mengetik kode perjalanan, dan pengemudi bisa memakai aplikasi tanpa pembaca atau printer.';
+      'Bluetooth menghubungkan ponsel Anda ke perangkat di dekatnya. Bluetooth tidak pernah dipakai untuk mencari lokasi Anda.\n\nPemeriksaan penjemputan dan perjalanan (penumpang dan driver, jika GET.ride mengaktifkannya): ponsel Anda dan ponsel driver memeriksa bahwa keduanya berdekatan, untuk memastikan Anda naik ke mobil yang benar, bahwa Anda masih bersama selama perjalanan, dan di beberapa tempat untuk memulai perjalanan tanpa mengetik kode. Setiap ponsel mengirim kode singkat yang berganti setiap perjalanan dan tidak pernah berisi nama atau nomor telepon Anda. Jika jaringan terputus, pesan chat dengan driver atau penumpang bisa dikirim langsung antarponsel.\n\nPeralatan driver (driver): pembaca OBD-II untuk kecepatan dan jarak mobil (Meter Digital), dan printer struk.\n\nKapan berjalan: hanya di sekitar perjalanan Anda, atau saat perangkat terhubung.\n\nPilihan Anda: jika Anda menolak, Anda mengetik kode perjalanan, dan driver bisa memakai aplikasi tanpa pembaca atau printer.';
 
   @override
   String get kStoreReviewPermCallsTitle =>
@@ -25714,35 +25715,35 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewPermCallsWhy =>
-      'GET.ride punya panggilan di aplikasi sendiri, jadi nomor telepon Anda tetap pribadi. Anda bisa menelepon pengemudi atau penumpang tentang penjemputan, dan tim dukungan kami.\n\nDigunakan untuk:\n• Menjaga panggilan tetap tersambung saat Anda beralih ke aplikasi lain, seperti peta atau pesan, atau saat layar mati.\n• Memberi dering untuk panggilan dari pengemudi atau penumpang, seperti panggilan telepon biasa, bahkan saat GET.ride di latar belakang.\n• Menjaga mikrofon dan speaker tetap berfungsi hanya untuk panggilan itu.\n\nYang akan Anda lihat: ponsel Anda menampilkan bahwa panggilan GET.ride sedang berlangsung selama panggilan itu.\n\nKapan berhenti: segera setelah panggilan berakhir. Tidak ada yang berjalan untuk panggilan saat tidak ada panggilan.\n\nSiapa yang bisa mendengarnya: hanya Anda dan orang yang Anda telepon. Panggilan tidak direkam (Perlindungan audio, jika Anda atau pengemudi mengaktifkannya, merekam suara di dalam mobil selama perjalanan: lihat Mikrofon).';
+      'GET.ride punya panggilan di aplikasi sendiri, jadi nomor telepon Anda tetap pribadi. Anda bisa menelepon driver atau penumpang tentang penjemputan, dan tim dukungan kami.\n\nDigunakan untuk:\n• Menjaga panggilan tetap tersambung saat Anda beralih ke aplikasi lain, seperti peta atau pesan, atau saat layar mati.\n• Memberi dering untuk panggilan dari driver atau penumpang, seperti panggilan telepon biasa, bahkan saat GET.ride di latar belakang.\n• Menjaga mikrofon dan speaker tetap berfungsi hanya untuk panggilan itu.\n\nYang akan Anda lihat: ponsel Anda menampilkan bahwa panggilan GET.ride sedang berlangsung selama panggilan itu.\n\nKapan berhenti: segera setelah panggilan berakhir. Tidak ada yang berjalan untuk panggilan saat tidak ada panggilan.\n\nSiapa yang bisa mendengarnya: hanya Anda dan orang yang Anda telepon. Panggilan tidak direkam (Perlindungan audio, jika Anda atau driver mengaktifkannya, merekam suara di dalam mobil selama perjalanan: lihat Mikrofon).';
 
   @override
   String get kStoreReviewPermPhotosTitle => 'Foto dan berkas';
 
   @override
   String get kStoreReviewPermPhotosWhy =>
-      'GET.ride membuka foto atau berkas Anda hanya saat Anda mengetuk tombol untuk melampirkan, mengunggah, atau menyimpan sesuatu. Anda bisa memberi akses ke foto tertentu saja. Aplikasi hanya melihat yang Anda pilih, tidak pernah sisa galeri atau folder Anda.\n\nMemilih foto atau berkas yang sudah ada:\n• Foto profil Anda.\n• Foto dokumen dan kendaraan untuk akun pengemudi Anda.\n• Foto atau berkas di chat dengan pengemudi, penumpang, atau tim dukungan kami.\n• Foto paket, hewan peliharaan, atau barang hilang.\n• Kode QR pengemudi yang disimpan sebagai gambar.\n• Akun bisnis: faktur dan dokumen perusahaan.\n\nMenyimpan ke ponsel Anda: struk, struk argo, faktur, dan laporan pengemudi yang Anda pilih untuk diunduh, sebagai PDF.\n\nSiapa yang bisa melihatnya: dokumen: hanya tim peninjau GET.ride, di penyimpanan pribadi. Foto dan berkas chat: orang yang Anda kirimi, dan tim dukungan kami jika Anda melaporkan masalah. Foto profil Anda: pengemudi atau penumpang Anda selama perjalanan.\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa mengambil foto baru dengan kamera, dan memakai bagian lain aplikasi.';
+      'GET.ride membuka foto atau berkas Anda hanya saat Anda mengetuk tombol untuk melampirkan, mengunggah, atau menyimpan sesuatu. Anda bisa memberi akses ke foto tertentu saja. Aplikasi hanya melihat yang Anda pilih, tidak pernah sisa galeri atau folder Anda.\n\nMemilih foto atau berkas yang sudah ada:\n• Foto profil Anda.\n• Foto dokumen dan kendaraan untuk akun driver Anda.\n• Foto atau berkas di chat dengan driver, penumpang, atau tim dukungan kami.\n• Foto paket, hewan peliharaan, atau barang hilang.\n• Kode QR driver yang disimpan sebagai gambar.\n• Akun bisnis: faktur dan dokumen perusahaan.\n\nMenyimpan ke ponsel Anda: struk, struk argo, faktur, dan laporan driver yang Anda pilih untuk diunduh, sebagai PDF.\n\nSiapa yang bisa melihatnya: dokumen: hanya tim peninjau GET.ride, di penyimpanan pribadi. Foto dan berkas chat: orang yang Anda kirimi, dan tim dukungan kami jika Anda melaporkan masalah. Foto profil Anda: driver atau penumpang Anda selama perjalanan.\n\nPilihan Anda: jika Anda menolak, Anda tetap bisa mengambil foto baru dengan kamera, dan memakai bagian lain aplikasi.';
 
   @override
   String get kStoreReviewPermLocalNetworkTitle => 'Jaringan lokal';
 
   @override
   String get kStoreReviewPermLocalNetworkWhy =>
-      'Hanya iPhone, untuk pengemudi: untuk menjangkau pembaca OBD-II Wi-Fi atau printer struk Wi-Fi di kendaraan, untuk Meter Digital.\n\nKapan berjalan: hanya saat Anda menghubungkan atau memakai perangkat tersebut. Tidak ada hal lain di jaringan Anda yang dibaca.\n\nPilihan Anda: jika Anda menolak, gunakan pembaca atau printer Bluetooth, atau tidak sama sekali.';
+      'Hanya iPhone, untuk driver: untuk menjangkau pembaca OBD-II Wi-Fi atau printer struk Wi-Fi di kendaraan, untuk Meter Digital.\n\nKapan berjalan: hanya saat Anda menghubungkan atau memakai perangkat tersebut. Tidak ada hal lain di jaringan Anda yang dibaca.\n\nPilihan Anda: jika Anda menolak, gunakan pembaca atau printer Bluetooth, atau tidak sama sekali.';
 
   @override
   String get kStoreReviewTourRiderHomeTitle => 'Beranda';
 
   @override
   String get kStoreReviewTourRiderHomeBody =>
-      'Ini beranda penumpang: peta di sekitar Anda, dan panel pemesanan. Semua di akun ini adalah simulasi: tidak ada pengemudi, penumpang, atau pembayaran nyata yang terlibat.';
+      'Ini beranda penumpang: peta di sekitar Anda, dan panel pemesanan. Semua di akun ini adalah simulasi: tidak ada driver, penumpang, atau pembayaran nyata yang terlibat.';
 
   @override
   String get kStoreReviewTourRiderPickADestinationTitle => 'Pilih tujuan';
 
   @override
   String get kStoreReviewTourRiderPickADestinationBody =>
-      'Ketuk \"Mau ke mana?\" lalu pilih tempat. Titik jemput adalah lokasi Anda; Anda bisa memindahkannya.';
+      'Ketuk \"Ke mana?\" lalu pilih tempat. Titik jemput adalah lokasi Anda; Anda bisa memindahkannya.';
 
   @override
   String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Tarif dan kendaraan';
@@ -25756,14 +25757,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderRequestARideBody =>
-      'Ketuk \"Cari driver\". Dalam demo ini permintaan tetap di ponsel ini; tidak ada pengemudi nyata yang menerimanya.';
+      'Ketuk \"Cari driver\". Dalam demo ini permintaan tetap di ponsel ini; tidak ada driver nyata yang menerimanya.';
 
   @override
-  String get kStoreReviewTourRiderDriverOffersTitle => 'Penawaran pengemudi';
+  String get kStoreReviewTourRiderDriverOffersTitle => 'Penawaran driver';
 
   @override
   String get kStoreReviewTourRiderDriverOffersBody =>
-      'Pengemudi simulasi menjawab: setiap penawaran masuk dengan pengemudi, mobil, waktu sampai ke Anda, dan harganya. Terima salah satu. Penawaran yang dibiarkan akan bergeser pergi.';
+      'Driver simulasi menjawab: setiap penawaran masuk dengan driver, mobil, waktu sampai ke Anda, dan harganya. Terima salah satu. Penawaran yang dibiarkan akan bergeser pergi.';
 
   @override
   String get kStoreReviewTourRiderDriverOnTheWayTitle =>
@@ -25787,7 +25788,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptBody =>
-      'Di akhir Anda membayar (simulasi di sini), memberi rating pengemudi, dan struk disimpan di Perjalanan.';
+      'Di akhir Anda membayar (simulasi di sini), memberi rating driver, dan struk disimpan di Riwayat.';
 
   @override
   String get kStoreReviewTourRiderScheduledRidesTitle => 'Perjalanan terjadwal';
@@ -25802,21 +25803,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
-      'Di panel pemesanan, \"Sewa per waktu\" memesan pengemudi dan mobil per jam, hari, minggu, atau bulan, dan City to City memesan perjalanan jauh antarkota. Pengemudi demo menjawab keduanya.';
+      'Di panel pemesanan, \"Sewa per waktu\" memesan driver dan mobil per jam, hari, minggu, atau bulan, dan City to City memesan perjalanan jauh antarkota. Driver demo menjawab keduanya.';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightTitle => 'Kurir dan Kargo';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'Di beranda, Kurir mengirim paket dan Kargo memindahkan barang dengan van atau truk. Kurir dan pengemudi demo mengirim penawaran dan mengantar.';
+      'Di beranda, Kurir mengirim paket dan Kargo memindahkan barang dengan van atau truk. Kurir dan driver demo mengirim penawaran dan mengantar.';
 
   @override
   String get kStoreReviewTourRiderChatAndCallTitle => 'Chat dan telepon';
 
   @override
   String get kStoreReviewTourRiderChatAndCallBody =>
-      'Pada perjalanan demo, Chat dan Telepon menghubungi pengemudi demo: chat menjawab dan panggilan tersambung, tanpa pesan atau panggilan nyata.';
+      'Pada perjalanan demo, Chat dan Telepon menghubungi driver demo: chat menjawab dan panggilan tersambung, tanpa pesan atau panggilan nyata.';
 
   @override
   String get kStoreReviewTourRiderFamilyTitle => 'Family';
@@ -25858,14 +25859,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverGoOnlineBody =>
-      'Ini mode pengemudi. Aktifkan sakelar untuk online. Aplikasi lebih dulu menjelaskan mengapa perlu lokasi Anda sepanjang waktu, lalu meminta izin. Pengemudi demo ini tidak pernah menjangkau penumpang nyata.';
+      'Ini mode driver. Aktifkan sakelar untuk online. Aplikasi lebih dulu menjelaskan mengapa perlu lokasi Anda sepanjang waktu, lalu meminta izin. Driver demo ini tidak pernah menjangkau penumpang nyata.';
 
   @override
   String get kStoreReviewTourDriverARequestArrivesTitle => 'Permintaan masuk';
 
   @override
   String get kStoreReviewTourDriverARequestArrivesBody =>
-      'Saat online, permintaan perjalanan simulasi masuk dengan titik jemput, titik antar, jarak, dan tarif. Terima salah satu.';
+      'Saat online, permintaan perjalanan simulasi masuk dengan titik jemput, titik turun, jarak, dan tarif. Terima salah satu.';
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
@@ -25896,7 +25897,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverCompleteTheTripBody =>
-      'Di titik antar, selesaikan perjalanan dan tagih tarifnya.';
+      'Di titik turun, selesaikan perjalanan dan tagih tarifnya.';
 
   @override
   String get kStoreReviewTourDriverEarningsTitle => 'Pendapatan';
@@ -25917,7 +25918,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverGETCreditBody =>
-      'GET.credit adalah saldo pengemudi tempat komisi dan biaya diambil. Pindahkan uang GET.wallet demo ke sana dengan Isi ulang; tarif demo juga masuk ke sini.';
+      'GET.credit adalah saldo driver tempat komisi dan biaya diambil. Pindahkan uang GET.wallet demo ke sana dengan Isi ulang; tarif demo juga masuk ke sini.';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
@@ -25925,21 +25926,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsBody =>
-      'SIM, dokumen kendaraan, dan izin pengemudi, beserta tanggal kedaluwarsanya, disimpan di sini.';
+      'SIM, dokumen kendaraan, dan izin driver, beserta tanggal kedaluwarsanya, disimpan di sini.';
 
   @override
   String get kStoreReviewTourDriverMyGiGTitle => 'myGiG';
 
   @override
   String get kStoreReviewTourDriverMyGiGBody =>
-      'myGiG memungkinkan pengemudi mengambil penumpang yang menghentikannya di jalan, dengan harga dari aplikasi. Masukkan tujuan mereka lalu kirim: penumpang demo menerima dan perjalanan dimulai.';
+      'myGiG memungkinkan driver mengambil penumpang yang menghentikannya di jalan, dengan harga dari aplikasi. Masukkan tujuan mereka lalu kirim: penumpang demo menerima dan perjalanan dimulai.';
 
   @override
   String get kStoreReviewTourDriverScheduledJobsTitle => 'Pekerjaan terjadwal';
 
   @override
   String get kStoreReviewTourDriverScheduledJobsBody =>
-      'Pemesanan untuk nanti yang bisa diambil pengemudi: terima pemesanan demo, atau kembalikan.';
+      'Pemesanan untuk nanti yang bisa diambil driver: terima pemesanan demo, atau kembalikan.';
 
   @override
   String get kStoreReviewTourDriverPreferencesTitle => 'Preferensi';
@@ -25954,7 +25955,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kVehicleOnboardingStepPlate => 'Grant';
+  String get kVehicleOnboardingStepPlate => 'Grant kendaraan';
 
   @override
   String get kVehicleOnboardingStepMakeModel => 'Merek & model';
@@ -26050,7 +26051,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kAppPermissionsMicrophoneWhy =>
-      'Panggilan dengan pengemudi, penumpang, atau dukungan, pesan suara, dan rekaman audio perjalanan jika Anda mengaktifkannya.';
+      'Panggilan dengan driver, penumpang, atau dukungan, pesan suara, dan rekaman audio perjalanan jika Anda mengaktifkannya.';
 
   @override
   String get kAppPermissionsCameraTitle => 'Kamera';
@@ -26093,7 +26094,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kAppPermissionsBackgroundDisclosure =>
-      'GET.ride mengumpulkan data lokasi untuk pelacakan perjalanan, keselamatan, dan permintaan perjalanan, bahkan saat aplikasi ditutup atau tidak digunakan.\n\nKapan data dikumpulkan di latar belakang:\n• Selama perjalanan, untuk penumpang dan pengemudi: agar pengemudi atau penumpang Anda, serta tim keselamatan kami, dapat melihat posisi mobil, dan SOS dapat membagikan posisi tepat Anda.\n• Saat Anda online sebagai pengemudi: untuk mengirimkan permintaan perjalanan di dekat Anda, mencocokkan Anda dengan penumpang terdekat, dan mencatat rute serta jarak perjalanan untuk tarif, struk, dan laporan Anda.\n• Saat Meter Digital berjalan (pengemudi taksi): untuk mengukur perjalanan bagi tarif argo.\n• Pengemudi yang memilih \"Izinkan sepanjang waktu\" (Selalu di iPhone): perkiraan lokasi sekitar setiap 15 menit, atau saat Anda berpindah sekitar 200 m, bahkan saat aplikasi ditutup, agar tim keselamatan dan dukungan kami dapat melihat posisi terakhir Anda jika Anda butuh bantuan.\n• Penumpang: hanya selama perjalanan Anda sendiri, dari penjemputan hingga titik antar. Jika GET.ride menawarkannya, Anda juga dapat mengaktifkan \"Bagikan lokasi terakhir saya ke tim keselamatan GET.ride saat aplikasi ditutup\" di Pengaturan: maka pengecekan yang sama juga berjalan untuk Anda, sampai Anda mematikannya. Mati kecuali Anda mengaktifkannya.\n\nSiapa yang dapat melihatnya: pengemudi atau penumpang Anda, hanya selama perjalanan Anda, serta tim keselamatan dan dukungan GET.ride (di peta langsungnya). Data ini tidak pernah dijual.\n\nPilihan Anda: Anda dapat mengubahnya kapan saja di pengaturan ponsel. Dengan \"Saat aplikasi digunakan\", pengecekan 15 menit tidak pernah berjalan, dan lokasi hanya dikumpulkan saat GET.ride terbuka atau menunjukkan bahwa Anda online, sedang dalam perjalanan, atau menjalankan argo. Pengemudi mungkin memerlukan \"Selalu\" untuk online di beberapa ponsel.';
+      'GET.ride mengumpulkan data lokasi untuk pelacakan perjalanan, keselamatan, dan permintaan perjalanan, bahkan saat aplikasi ditutup atau tidak digunakan.\n\nKapan data dikumpulkan di latar belakang:\n• Selama perjalanan, untuk penumpang dan driver: agar driver atau penumpang Anda, serta tim keselamatan kami, dapat melihat posisi mobil, dan SOS dapat membagikan posisi tepat Anda.\n• Saat Anda online sebagai driver: untuk mengirimkan permintaan perjalanan di dekat Anda, mencocokkan Anda dengan penumpang terdekat, dan mencatat rute serta jarak perjalanan untuk tarif, struk, dan laporan Anda.\n• Saat Meter Digital berjalan (driver taksi): untuk mengukur perjalanan bagi tarif argo.\n• Driver yang memilih \"Izinkan sepanjang waktu\" (Selalu di iPhone): perkiraan lokasi sekitar setiap 15 menit, atau saat Anda berpindah sekitar 200 m, bahkan saat aplikasi ditutup, agar tim keselamatan dan dukungan kami dapat melihat posisi terakhir Anda jika Anda butuh bantuan.\n• Penumpang: hanya selama perjalanan Anda sendiri, dari penjemputan hingga titik turun. Jika GET.ride menawarkannya, Anda juga dapat mengaktifkan \"Bagikan lokasi terakhir saya ke tim keselamatan GET.ride saat aplikasi ditutup\" di Setelan: maka pengecekan yang sama juga berjalan untuk Anda, sampai Anda mematikannya. Mati kecuali Anda mengaktifkannya.\n\nSiapa yang dapat melihatnya: driver atau penumpang Anda, hanya selama perjalanan Anda, serta tim keselamatan dan dukungan GET.ride (di peta langsungnya). Data ini tidak pernah dijual.\n\nPilihan Anda: Anda dapat mengubahnya kapan saja di pengaturan ponsel. Dengan \"Saat aplikasi digunakan\", pengecekan 15 menit tidak pernah berjalan, dan lokasi hanya dikumpulkan saat GET.ride terbuka atau menunjukkan bahwa Anda online, sedang dalam perjalanan, atau menjalankan argo. Driver mungkin memerlukan \"Selalu\" untuk online di beberapa ponsel.';
 
   @override
   String get kAppPermissionsBlockServiceOffTitle => 'Aktifkan Lokasi';
@@ -26107,7 +26108,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockLocationNotAskedMessage =>
-      'GET.ride memerlukan lokasi Anda untuk menemukan titik jemput dan pengemudi di dekat Anda.';
+      'GET.ride memerlukan lokasi Anda untuk menemukan titik jemput dan driver di dekat Anda.';
 
   @override
   String get kAppPermissionsBlockLocationOffTitle =>
@@ -26240,8 +26241,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kRideCancelBookedByMistake => 'Salah pesan';
 
   @override
-  String get kRideCancelDriverAskedCancel =>
-      'Pengemudi meminta saya membatalkan';
+  String get kRideCancelDriverAskedCancel => 'Driver meminta saya membatalkan';
 
   @override
   String get kRideCancelOther => 'Lainnya';
@@ -26259,7 +26259,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kRideCancelWrongPoints => 'Titik jemput atau tujuan salah';
 
   @override
-  String get kRideCancelNoOffers => 'Tidak ada penawaran dari pengemudi';
+  String get kRideCancelNoOffers => 'Tidak ada penawaran dari driver';
 
   @override
   String get kRideCancelBetterAlternative =>
@@ -26282,11 +26282,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kRideCancelDriverCancelled =>
-      'Pengemudi Anda membatalkan perjalanan ini.';
+      'Driver Anda membatalkan perjalanan ini.';
 
   @override
   String kRideCancelDriverCancelledWhy(String reason) {
-    return 'Pengemudi Anda membatalkan perjalanan ini: $reason';
+    return 'Driver Anda membatalkan perjalanan ini: $reason';
   }
 
   @override
@@ -26296,7 +26296,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kRideCancelByPassenger => 'Dibatalkan oleh penumpang';
 
   @override
-  String get kRideCancelByDriver => 'Dibatalkan oleh pengemudi';
+  String get kRideCancelByDriver => 'Dibatalkan oleh driver';
 
   @override
   String get kRideCancelCancelled => 'Dibatalkan';
@@ -26348,7 +26348,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kWalletHistoryCatReward => 'Hadiah';
 
   @override
-  String get kWalletHistoryCatReferral => 'Referral';
+  String get kWalletHistoryCatReferral => 'Referal';
 
   @override
   String get kWalletHistoryCatTransfer => 'Transfer';
@@ -26490,7 +26490,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kDeliveryAddonsCodNote(String pct, String min) {
-    return 'Penerima membayar pengemudi; dana masuk ke GET.wallet Anda dikurangi $pct% (min. $min)';
+    return 'Penerima membayar driver; dana masuk ke GET.wallet Anda dikurangi $pct% (min. $min)';
   }
 
   @override
@@ -26599,7 +26599,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kTripCardYourDriver => 'Pengemudi Anda';
+  String get kTripCardYourDriver => 'Driver Anda';
 
   @override
   String get kTripCardPassenger => 'Penumpang';
@@ -26694,7 +26694,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kTripCardFinding => 'Mencari';
 
   @override
-  String get kTripCardLookingDriver => 'Mencari pengemudi';
+  String get kTripCardLookingDriver => 'Mencari driver';
 
   @override
   String get kTripCardLookingCourier => 'Mencari kurir';
@@ -26882,7 +26882,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kSigninChecksRoleStandStaff => 'staf pangkalan';
 
   @override
-  String get kSigninChecksRoleDispatch => 'dispatch';
+  String get kSigninChecksRoleDispatch => 'petugas dispatch';
 
   @override
   String get kSigninChecksLineId => 'ID';
@@ -26942,7 +26942,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kObdPidEngineLoad => 'Beban mesin';
 
   @override
-  String get kObdPidThrottle => 'Throttle';
+  String get kObdPidThrottle => 'Katup gas';
 
   @override
   String get kObdPidFuelLevel => 'Level bahan bakar';
@@ -26997,7 +26997,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kEvProfileNo => 'Tidak';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'Nomor rangka (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'ID kalibrasi';
@@ -27063,7 +27063,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Tidak dapat dihapus oleh alat pemindai — kendaraan menghapusnya sendiri setelah perbaikan terverifikasi.';
 
   @override
-  String get kVehicleInfoSystemPowertrain => 'Powertrain';
+  String get kVehicleInfoSystemPowertrain => 'Sistem penggerak';
 
   @override
   String get kVehicleInfoSystemChassis => 'Sasis';
@@ -27114,7 +27114,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kVehicleInfoScopeMaker => 'khusus pabrikan';
 
   @override
-  String get kVehicleInfoMonitorMisfire => 'Misfire';
+  String get kVehicleInfoMonitorMisfire => 'Salah pengapian';
 
   @override
   String get kVehicleInfoMonitorFuelSystem => 'Sistem bahan bakar';
@@ -27442,7 +27442,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kCityToCitySeatsOnlyApproved =>
-      'Hanya pengemudi yang disetujui yang dapat memposting perjalanan.';
+      'Hanya driver yang disetujui yang dapat memposting perjalanan.';
 
   @override
   String get kCityToCitySeatsNotOffered =>
@@ -27581,12 +27581,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kCityToCitySeatsJoinApproveOne(String hours) {
-    return 'Pengemudi menyetujui: Anda mendapat jawaban dalam $hours jam';
+    return 'Driver menyetujui: Anda mendapat jawaban dalam $hours jam';
   }
 
   @override
   String kCityToCitySeatsJoinApproveMany(String hours) {
-    return 'Pengemudi menyetujui: Anda mendapat jawaban dalam $hours jam';
+    return 'Driver menyetujui: Anda mendapat jawaban dalam $hours jam';
   }
 
   @override
@@ -27630,14 +27630,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Tarif yang ditahan sudah dikembalikan kepada Anda.';
 
   @override
-  String get kCityToCitySeatsDeclined => 'Pengemudi menolak permintaan ini.';
+  String get kCityToCitySeatsDeclined => 'Driver menolak permintaan ini.';
 
   @override
-  String get kCityToCitySeatsExpired => 'Pengemudi tidak menjawab tepat waktu.';
+  String get kCityToCitySeatsExpired => 'Driver tidak menjawab tepat waktu.';
 
   @override
   String get kCityToCitySeatsDriverCancelled =>
-      'Pengemudi membatalkan perjalanan ini.';
+      'Driver membatalkan perjalanan ini.';
 
   @override
   String kCityToCitySeatsDoorNote(String km, String extra) {
@@ -27648,7 +27648,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kDocAuthenticityIdDocument => 'Dokumen identitas';
 
   @override
-  String get kDocAuthenticityDriverPermit => 'Izin pengemudi';
+  String get kDocAuthenticityDriverPermit => 'Izin driver';
 
   @override
   String get kDocAuthenticityCompanyRegistration =>
@@ -27720,22 +27720,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kDocumentTextDriverSt(String n) {
-    return 'Pengemudi ke-$n';
+    return 'Driver ke-$n';
   }
 
   @override
   String kDocumentTextDriverNd(String n) {
-    return 'Pengemudi ke-$n';
+    return 'Driver ke-$n';
   }
 
   @override
   String kDocumentTextDriverRd(String n) {
-    return 'Pengemudi ke-$n';
+    return 'Driver ke-$n';
   }
 
   @override
   String kDocumentTextDriverTh(String n) {
-    return 'Pengemudi ke-$n';
+    return 'Driver ke-$n';
   }
 
   @override
@@ -27771,14 +27771,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kMyRideNotFound =>
-      'Tidak ada pengemudi dengan kode itu. Periksa dengan pengemudi Anda.';
+      'Tidak ada driver dengan kode itu. Periksa dengan driver Anda.';
 
   @override
   String get kMyRideOwnCode => 'Itu kode Anda sendiri.';
 
   @override
   String get kMyRideUnavailable =>
-      'Pengemudi ini tidak dapat ditambahkan saat ini.';
+      'Driver ini tidak dapat ditambahkan saat ini.';
 
   @override
   String get kMyRideRateLimited =>
@@ -27790,18 +27790,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kMyRideExpiredCode =>
-      'Kode GET.me ini sudah kedaluwarsa. Minta kode terbaru kepada pengemudi.';
+      'Kode GET.me ini sudah kedaluwarsa. Minta kode terbaru kepada driver.';
 
   @override
-  String get kMyRideWrongCode => 'Itu bukan kode GET.me pengemudi.';
+  String get kMyRideWrongCode => 'Itu bukan kode GET.me driver.';
 
   @override
   String get kMyRideAddFailed =>
-      'Tidak dapat menambahkan pengemudi. Silakan coba lagi.';
+      'Tidak dapat menambahkan driver. Silakan coba lagi.';
 
   @override
   String kMyRideLimitReached(String max) {
-    return 'Anda sudah memiliki $max pengemudi favorit. Hapus satu untuk menambahkan yang lain.';
+    return 'Anda sudah memiliki $max driver favorit. Hapus satu untuk menambahkan yang lain.';
   }
 
   @override
@@ -27836,7 +27836,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kMygigDeliveryCar => 'Mobil';
 
   @override
-  String get kMygigDeliveryVan => 'Van';
+  String get kMygigDeliveryVan => 'Mobil van';
 
   @override
   String get kMygigDeliveryNotOffered => 'tidak tersedia';
@@ -28429,10 +28429,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Server tidak mengonfirmasi ini tepat waktu. Mungkin sudah berhasil, jadi periksa riwayat dompet Anda sebelum mencoba lagi.';
 
   @override
-  String get kRideShareLooking => 'Mencari pengemudi';
+  String get kRideShareLooking => 'Mencari driver';
 
   @override
-  String get kRideShareDriverOnWay => 'Pengemudi sedang menuju titik jemput';
+  String get kRideShareDriverOnWay => 'Driver sedang menuju titik jemput';
 
   @override
   String kRideShareNamedDriverOnWay(String driver) {
@@ -28440,7 +28440,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kRideShareDriverArrived => 'Pengemudi sudah tiba di titik jemput';
+  String get kRideShareDriverArrived => 'Driver sudah tiba di titik jemput';
 
   @override
   String kRideShareNamedDriverArrived(String driver) {
@@ -28462,7 +28462,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kRideShareExpired =>
-      'Tidak ada pengemudi yang ditemukan untuk perjalanan ini';
+      'Tidak ada driver yang ditemukan untuk perjalanan ini';
 
   @override
   String get kAccountRepositoryNotSignedIn => 'Belum masuk';
@@ -28552,7 +28552,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kBusinessAccountsDefaultLimit(String limit) {
-    return 'Default ($limit)';
+    return 'Bawaan ($limit)';
   }
 
   @override
@@ -28591,10 +28591,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kCityRideExtrasYourDriver => 'pengemudi Anda';
+  String get kCityRideExtrasYourDriver => 'driver Anda';
 
   @override
-  String get kCityRideExtrasAllToYourDriver => 'Semuanya untuk pengemudi Anda.';
+  String get kCityRideExtrasAllToYourDriver => 'Semuanya untuk driver Anda.';
 
   @override
   String kCityRideExtrasAllToName(String name) {
@@ -28603,7 +28603,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kCityRideExtrasYourDriverGetsPct(String percent) {
-    return 'Pengemudi Anda menerima $percent% darinya.';
+    return 'Driver Anda menerima $percent% darinya.';
   }
 
   @override
@@ -28654,7 +28654,7 @@ class AppLocalizationsId extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Menunggu: $free menit pertama setelah pengemudi Anda tiba gratis, lalu $perMinute per menit (maks. $cap). Perjalanan terjadwal dihitung dari waktu yang dipesan.';
+    return 'Menunggu: $free menit pertama setelah driver Anda tiba gratis, lalu $perMinute per menit (maks. $cap). Perjalanan terjadwal dihitung dari waktu yang dipesan.';
   }
 
   @override
@@ -28663,7 +28663,7 @@ class AppLocalizationsId extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Menunggu: $free menit pertama setelah pengemudi Anda tiba gratis, lalu $perMinute per menit (maks. $cap). Perjalanan terjadwal dihitung dari waktu yang dipesan.';
+    return 'Menunggu: $free menit pertama setelah driver Anda tiba gratis, lalu $perMinute per menit (maks. $cap). Perjalanan terjadwal dihitung dari waktu yang dipesan.';
   }
 
   @override
@@ -29103,7 +29103,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kMyQrMeDescription =>
-      'Penumpang yang memindainya menambahkan Anda ke pengemudi My Ride mereka.';
+      'Penumpang yang memindainya menambahkan Anda ke driver My Ride mereka.';
 
   @override
   String get kMyQrNowDescription =>
@@ -29149,11 +29149,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kMyQrSignInToBook => 'Masuk untuk memesan pengemudi ini.';
+  String get kMyQrSignInToBook => 'Masuk untuk memesan driver ini.';
 
   @override
   String get kMyQrSignInToAdd =>
-      'Masuk untuk menambahkan pengemudi ini ke My Ride.';
+      'Masuk untuk menambahkan driver ini ke My Ride.';
 
   @override
   String get kMyQrCodeExpired => 'Kode ini sudah kedaluwarsa. Minta kode baru.';
@@ -29177,11 +29177,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get kMyQrPickExpiry => 'Pilih kapan kode akan kedaluwarsa.';
 
   @override
-  String get kMyQrForDrivers => 'Kode GET.me dan GET.now untuk pengemudi.';
+  String get kMyQrForDrivers => 'Kode GET.me dan GET.now untuk driver.';
 
   @override
   String get kMyQrDriverCantUse =>
-      'Akun pengemudi Anda tidak dapat menggunakan kode ini saat ini.';
+      'Akun driver Anda tidak dapat menggunakan kode ini saat ini.';
 
   @override
   String get kMyQrFinishSetup =>
@@ -29200,7 +29200,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kMyQrNowExpired =>
-      'Kode GET.now ini sudah kedaluwarsa. Minta kode terbaru kepada pengemudi.';
+      'Kode GET.now ini sudah kedaluwarsa. Minta kode terbaru kepada driver.';
 
   @override
   String get kMyQrSelfBooking =>
@@ -29208,15 +29208,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kMyQrDriverUnavailable =>
-      'Pengemudi ini tidak dapat menerima perjalanan saat ini.';
+      'Driver ini tidak dapat menerima perjalanan saat ini.';
 
   @override
   String get kMyQrBookingNotAvailable =>
-      'Memesan pengemudi melalui QR belum tersedia. Silakan coba lagi nanti.';
+      'Memesan driver melalui QR belum tersedia. Silakan coba lagi nanti.';
 
   @override
   String get kMyQrServiceTooLow =>
-      'Kendaraan pengemudi ini tidak dapat melayani layanan ini. Pilih layanan lain, atau pesan tanpa kode.';
+      'Kendaraan driver ini tidak dapat melayani layanan ini. Pilih layanan lain, atau pesan tanpa kode.';
 
   @override
   String get kMyQrReferralCode => 'Kode referral';
@@ -29337,11 +29337,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get kPermitsUploadInDocuments => 'Unggah di Dokumen.';
 
   @override
-  String get kRaiseNudgeFewDrivers => 'Sedikit pengemudi di sekitar';
+  String get kRaiseNudgeFewDrivers => 'Sedikit driver di sekitar';
 
   @override
   String kRaiseNudgeNearestDriver(String minutes) {
-    return 'Pengemudi terdekat sekitar $minutes mnt lagi';
+    return 'Driver terdekat sekitar $minutes mnt lagi';
   }
 
   @override
@@ -29527,7 +29527,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kRidePaymentNoDriver =>
-      'Perjalanan ini tidak memiliki pengemudi untuk dibayar.';
+      'Perjalanan ini tidak memiliki driver untuk dibayar.';
 
   @override
   String get kRidePaymentFailed =>
@@ -29645,12 +29645,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kDriverPermitIcMismatch(String permitIc, String profileIc) {
-    return 'Nomor IC pada izin pengemudi taksi Anda ($permitIc) tidak sesuai dengan profil Anda ($profileIc). Perbarui dokumen Anda agar sesuai.';
+    return 'Nomor IC pada izin driver taksi Anda ($permitIc) tidak sesuai dengan profil Anda ($profileIc). Perbarui dokumen Anda agar sesuai.';
   }
 
   @override
   String get kDriverPermitExpired =>
-      'Izin pengemudi taksi Anda sudah kedaluwarsa. Perpanjang dan unggah izin yang baru.';
+      'Izin driver taksi Anda sudah kedaluwarsa. Perpanjang dan unggah izin yang baru.';
 
   @override
   String kDriverPermitPlateMismatch(String plate, String permitPlate) {
@@ -29745,17 +29745,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return 'Pengemudi berlisensi: $permit.';
+    return 'Driver berlisensi: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return 'Pengemudi berlisensi dari $issuer: $permit.';
+    return 'Driver berlisensi dari $issuer: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return 'Pengemudi berlisensi: $permit berlaku hingga $date.';
+    return 'Driver berlisensi: $permit berlaku hingga $date.';
   }
 
   @override
@@ -29764,17 +29764,17 @@ class AppLocalizationsId extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return 'Pengemudi berlisensi dari $issuer: $permit berlaku hingga $date.';
+    return 'Driver berlisensi dari $issuer: $permit berlaku hingga $date.';
   }
 
   @override
-  String get kRideSafetyThisDriver => 'pengemudi ini';
+  String get kRideSafetyThisDriver => 'driver ini';
 
   @override
   String get kRideSafetyCoveredTitle => 'Anda terlindungi dalam perjalanan ini';
 
   @override
-  String get kRideSafetyPermitTitle => 'Izin pengemudi Anda';
+  String get kRideSafetyPermitTitle => 'Izin driver Anda';
 
   @override
   String get kRideSafetyReportSent =>
@@ -29807,7 +29807,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kRideSafetyBlockSheet(String driver) {
-    return 'Anda tidak akan dipasangkan dengan $driver lagi: mereka tidak akan melihat permintaan Anda dan Anda tidak akan menerima penawaran mereka. Mereka tidak diberi tahu. Anda dapat membuka blokir di Pengaturan › Pengemudi yang diblokir.';
+    return 'Anda tidak akan dipasangkan dengan $driver lagi: mereka tidak akan melihat permintaan Anda dan Anda tidak akan menerima penawaran mereka. Mereka tidak diberi tahu. Anda dapat membuka blokir di Setelan › Driver yang diblokir.';
   }
 
   @override
@@ -29953,14 +29953,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get kTelematicsNoPlate => 'Tanpa pelat';
 
   @override
-  String get kMygigExtrasHandOver => 'Serahkan ke pengemudi lain';
+  String get kMygigExtrasHandOver => 'Serahkan ke driver lain';
 
   @override
-  String get kMygigExtrasReassign => 'Alihkan ke pengemudi lain';
+  String get kMygigExtrasReassign => 'Alihkan ke driver lain';
 
   @override
   String get kMygigExtrasFirstDriverKeeps =>
-      'pengemudi pertama tetap mendapatkan perjalanan';
+      'driver pertama tetap mendapatkan perjalanan';
 
   @override
   String get kMygigExtrasCancelledNoCharge =>
@@ -29985,7 +29985,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kMygigExtrasAsDirected => 'Sesuai arahan';
 
   @override
-  String get kMygigExtrasTheDropOff => 'titik antar';
+  String get kMygigExtrasTheDropOff => 'titik turun';
 
   @override
   String get kMygigExtrasStop => 'Perhentian';
@@ -30137,24 +30137,24 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kMygigExtrasYourDriver => 'pengemudi Anda';
+  String get kMygigExtrasYourDriver => 'driver Anda';
 
   @override
   String get kMygigExtrasAppTitle => 'Dapatkan aplikasi get.ride';
 
   @override
   String kMygigExtrasAppBody(String driver) {
-    return 'Pesan $driver atau pengemudi mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
+    return 'Pesan $driver atau driver mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
   }
 
   @override
   String kMygigExtrasAppBodyCode(String driver, String code) {
-    return 'Daftar dengan kode $code milik $driver. Pesan $driver atau pengemudi mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
+    return 'Daftar dengan kode $code milik $driver. Pesan $driver atau driver mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
   }
 
   @override
   String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
-    return 'Daftar dengan kode $code milik $driver dan dapatkan $coins GET.coin. Pesan $driver atau pengemudi mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
+    return 'Daftar dengan kode $code milik $driver dan dapatkan $coins GET.coin. Pesan $driver atau driver mana pun, pantau perjalanan Anda, dan simpan struk Anda.';
   }
 
   @override
@@ -30228,11 +30228,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kFreightHelperOne =>
-      'Pengemudi memuat dan mengangkut, hingga 30 kg per barang';
+      'Driver memuat dan mengangkut, hingga 30 kg per barang';
 
   @override
   String get kFreightHelperTwo =>
-      'Pengemudi ditambah satu helper, untuk barang lebih berat';
+      'Driver ditambah satu asisten, untuk barang lebih berat';
 
   @override
   String get kFreightClosedBody =>
@@ -30291,7 +30291,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kFreightWaitPhoto => 'Tunggu hingga foto selesai diunggah.';
 
   @override
-  String get kFreightStatusOpen => 'Mencari pengemudi';
+  String get kFreightStatusOpen => 'Mencari driver';
 
   @override
   String get kFreightStatusAccepted => 'Pengemudi dalam perjalanan';
@@ -30309,7 +30309,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kFreightStatusCancelled => 'Dibatalkan';
 
   @override
-  String get kFreightStatusExpired => 'Pengemudi tidak ditemukan';
+  String get kFreightStatusExpired => 'Driver tidak ditemukan';
 
   @override
   String kFreightMinFree(String minutes) {
@@ -30336,7 +30336,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kPartnerReviewGroupCompany => 'Perusahaan Anda';
 
   @override
-  String get kPartnerReviewGroupDriverPermit => 'Izin pengemudi';
+  String get kPartnerReviewGroupDriverPermit => 'Izin driver';
 
   @override
   String get kPartnerReviewGroupServices => 'Jenis Partner Service';
@@ -30669,7 +30669,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kFamilyErrWomenDriversOnly =>
-      'Ini perjalanan anak: hanya pengemudi perempuan yang dapat menerimanya.';
+      'Ini perjalanan anak: hanya driver perempuan yang dapat menerimanya.';
 
   @override
   String get kFamilyErrPickupCodeNeeded =>
@@ -30821,7 +30821,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kModelsStatusOpen => 'Mencari pengemudi';
+  String get kModelsStatusOpen => 'Mencari driver';
 
   @override
   String get kModelsStatusAccepted => 'Pengemudi dalam perjalanan';
@@ -30839,13 +30839,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get kModelsStatusCancelled => 'Dibatalkan';
 
   @override
-  String get kModelsStatusExpired => 'Pengemudi tidak ditemukan';
+  String get kModelsStatusExpired => 'Driver tidak ditemukan';
 
   @override
   String get kModelsPassenger => 'Penumpang';
 
   @override
-  String get kModelsNewDropOff => 'titik antar baru';
+  String get kModelsNewDropOff => 'titik turun baru';
 
   @override
   String get kModelsSupport => 'Dukungan';
@@ -31185,7 +31185,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kPlaceFeesPickup => 'jemput';
 
   @override
-  String get kPlaceFeesDropOff => 'antar';
+  String get kPlaceFeesDropOff => 'turun';
 
   @override
   String get kPlaceFeesStop => 'perhentian';
@@ -31224,7 +31224,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kEvWizardHirePurchase => 'Kredit (Hire Purchase)';
 
   @override
-  String get kEvWizardLeasing => 'Leasing';
+  String get kEvWizardLeasing => 'Sewa guna usaha';
 
   @override
   String get kEvWizardRental => 'Sewa';
@@ -31286,7 +31286,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kPartnerOnboardingYourCompany => 'Perusahaan Anda';
 
   @override
-  String get kPartnerOnboardingDriverPermit => 'Izin pengemudi';
+  String get kPartnerOnboardingDriverPermit => 'Izin driver';
 
   @override
   String get kPartnerOnboardingRegisterVehicle => 'Daftarkan kendaraan';
@@ -31434,15 +31434,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get kRegistrationRulesAddCompany => 'Tambah perusahaan';
 
   @override
-  String get kRegistrationRulesDriverPermitLower => 'izin pengemudi';
+  String get kRegistrationRulesDriverPermitLower => 'izin driver';
 
   @override
-  String get kRegistrationRulesUploadPermitTitle =>
-      'Unggah izin pengemudi Anda';
+  String get kRegistrationRulesUploadPermitTitle => 'Unggah izin driver Anda';
 
   @override
   String kRegistrationRulesUploadPermitTitleNamed(String permit) {
-    return 'Unggah izin pengemudi Anda ($permit)';
+    return 'Unggah izin driver Anda ($permit)';
   }
 
   @override
@@ -31533,11 +31532,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kRegistrationRulesDriverPermit => 'Izin pengemudi';
+  String get kRegistrationRulesDriverPermit => 'Izin driver';
 
   @override
   String kRegistrationRulesDriverPermitNamed(String permit) {
-    return 'Izin pengemudi ($permit)';
+    return 'Izin driver ($permit)';
   }
 
   @override
@@ -31546,7 +31545,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kRegistrationRulesPermitExpiry => 'Masa berlaku izin pengemudi';
+  String get kRegistrationRulesPermitExpiry => 'Masa berlaku izin driver';
 
   @override
   String get kRegistrationRulesTypeExpiry => 'Ketik tanggal kedaluwarsa';
@@ -31652,7 +31651,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kUserGuideBookingARideBody =>
-      'Di Perjalanan, atur titik jemput (lokasi Anda saat ini secara default) dan tujuan Anda. Cari tempat, pilih salah satu tujuan terakhir Anda, atau pilih di peta. Pilih layanan, tunai atau dompet, tambahkan catatan untuk pengemudi jika mau, lalu pesan.';
+      'Di tab Perjalanan, atur titik jemput (lokasi Anda saat ini secara default) dan tujuan Anda. Cari tempat, pilih salah satu tujuan terakhir Anda, atau pilih di peta. Pilih layanan, tunai atau dompet, tambahkan catatan untuk driver jika mau, lalu pesan.';
 
   @override
   String get kUserGuideFaresTitle => 'Tarif';
@@ -31662,7 +31661,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Tarif diperkirakan dari rute dan, jika tersedia, lalu lintas langsung. Perkiraan tol ditampilkan terpisah dan tidak termasuk dalam tarif.';
 
   @override
-  String get kUserGuideOffersFromDriversTitle => 'Penawaran dari pengemudi';
+  String get kUserGuideOffersFromDriversTitle => 'Penawaran dari driver';
 
   @override
   String get kUserGuideOffersFromDriversBody =>
@@ -31673,14 +31672,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kUserGuideDuringTheTripBody =>
-      'Layar perjalanan menampilkan pengemudi Anda, mobilnya, dan posisinya di peta. Sebutkan kode perjalanan Anda kepada pengemudi saat ia tiba. Gunakan SOS · Darurat untuk menelepon 999 atau memberi tahu kontak darurat Anda beserta lokasi Anda.';
+      'Layar perjalanan menampilkan driver Anda, mobilnya, dan posisinya di peta. Sebutkan kode perjalanan Anda kepada driver saat ia tiba. Gunakan SOS · Darurat untuk menelepon 999 atau memberi tahu kontak darurat Anda beserta lokasi Anda.';
 
   @override
   String get kUserGuideCancellingTitle => 'Membatalkan';
 
   @override
   String get kUserGuideCancellingBody =>
-      'Sebelum pengemudi menerima, Anda dapat langsung membatalkan. Setelah itu, pembatalan memerlukan persetujuan pengemudi.';
+      'Sebelum driver menerima, Anda dapat langsung membatalkan. Setelah itu, pembatalan memerlukan persetujuan driver.';
 
   @override
   String get kUserGuideRewardsTitle => 'Hadiah';
@@ -31690,7 +31689,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Perjalanan yang selesai bisa mendapatkan GET.coin. Klaim dari layar perjalanan atau struk.';
 
   @override
-  String get kUserGuideSectionTrips => 'Perjalanan';
+  String get kUserGuideSectionTrips => 'Riwayat';
 
   @override
   String get kUserGuideHistoryAndReceiptsTitle => 'Riwayat dan struk';
@@ -31745,7 +31744,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kUserGuideTakingRequestsBody =>
-      'Jadilah online untuk melihat permintaan yang terbuka, yang terdekat lebih dulu. Terima salah satunya, atau tawarkan harga Anda sendiri jika penumpang mengizinkan. Terima otomatis menerima permintaan baru untuk Anda.';
+      'Aktifkan status online untuk melihat permintaan yang terbuka, yang terdekat lebih dulu. Terima salah satunya, atau tawarkan harga Anda sendiri jika penumpang mengizinkan. Terima otomatis menerima permintaan baru untuk Anda.';
 
   @override
   String get kUserGuideDestinationModeTitle => 'Mode tujuan';
@@ -31766,7 +31765,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kUserGuideSharedVehiclesBody =>
-      'Jika Anda mengemudikan mobil yang dipakai bersama pengemudi lain, pilih mobil itu di Mengemudi dan kembalikan setelah selesai agar pengemudi berikutnya bisa memakainya.';
+      'Jika Anda mengemudikan mobil yang dipakai bersama driver lain, pilih mobil itu di Mengemudi dan kembalikan setelah selesai agar driver berikutnya bisa memakainya.';
 
   @override
   String get kUserGuideSectionTEKSIMeter => 'Argo TEKSI';
@@ -31776,7 +31775,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kUserGuideMeterDigitalBody =>
-      'Pengemudi TEKSI menagih penumpang jalanan dengan argo dalam aplikasi. Argo memakai pembaca OBD-II mobil jika tersambung dan beralih ke GPS jika kartu tarif mengizinkan.';
+      'Driver TEKSI menagih penumpang jalanan dengan argo dalam aplikasi. Argo memakai pembaca OBD-II mobil jika tersambung dan beralih ke GPS jika kartu tarif mengizinkan.';
 
   @override
   String get kUserGuideEndingAHireTitle => 'Mengakhiri sewa';
@@ -31860,7 +31859,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kDispatchPaidByDriver(String amount) {
-    return '$amount, dibayar pengemudi';
+    return '$amount, dibayar driver';
   }
 
   @override
@@ -31911,14 +31910,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kDispatchOpenGroupHow =>
-      'Anggotanya mendapatkannya lebih dulu selama beberapa detik, lalu pengemudi terdekat mana pun bisa mengambilnya.';
+      'Anggotanya mendapatkannya lebih dulu selama beberapa detik, lalu driver terdekat mana pun bisa mengambilnya.';
 
   @override
   String get kDispatchFleet => 'Armada';
 
   @override
   String get kDispatchFleetHow =>
-      'Semua pengemudi armada mendapatkannya, di mana pun mereka berada.';
+      'Semua driver armada mendapatkannya, di mana pun mereka berada.';
 
   @override
   String kDispatchMembersFirst(String description, String seconds) {
@@ -32011,7 +32010,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kDispatchPaidAtCounter => 'Dibayar di loket';
 
   @override
-  String get kDispatchCashToDriver => 'Tunai ke pengemudi';
+  String get kDispatchCashToDriver => 'Tunai ke driver';
 
   @override
   String get kDispatchCardEwallet => 'Kartu / e-wallet';
@@ -32020,7 +32019,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kDispatchScheduled => 'Terjadwal';
 
   @override
-  String get kDispatchWaitingForDriver => 'Menunggu pengemudi';
+  String get kDispatchWaitingForDriver => 'Menunggu driver';
 
   @override
   String get kDispatchDriverComing => 'Pengemudi datang';
@@ -32066,7 +32065,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kDispatchTheDriver => 'pengemudi';
+  String get kDispatchTheDriver => 'driver';
 
   @override
   String kDispatchGoesOut(String minutes) {
@@ -32074,13 +32073,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kDispatchADriver => 'seorang pengemudi';
+  String get kDispatchADriver => 'seorang driver';
 
   @override
-  String get kDispatchNearbyDrivers => 'pengemudi terdekat';
+  String get kDispatchNearbyDrivers => 'driver terdekat';
 
   @override
-  String get kDispatchAnyNearbyDriver => 'pengemudi terdekat mana pun';
+  String get kDispatchAnyNearbyDriver => 'driver terdekat mana pun';
 
   @override
   String get kDispatchTheGroup => 'grup';
@@ -32171,11 +32170,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get kDispatchEnterFare => 'Masukkan tarif.';
 
   @override
-  String get kDispatchNoAssign =>
-      'Anda tidak dapat menugaskan pengemudi di sini.';
+  String get kDispatchNoAssign => 'Anda tidak dapat menugaskan driver di sini.';
 
   @override
-  String get kDispatchPickDriver => 'Pilih pengemudi.';
+  String get kDispatchPickDriver => 'Pilih driver.';
 
   @override
   String get kDispatchPickGroup => 'Pilih grup.';
@@ -32349,7 +32347,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get wRouteTitleYourDelivery => 'Pengiriman Anda';
 
   @override
-  String get wRouteTitleYourDriverIsChanging => 'Pengemudi Anda berganti';
+  String get wRouteTitleYourDriverIsChanging => 'Driver Anda berganti';
 
   @override
   String get wRouteTitleAcceptYourRide => 'Terima perjalanan Anda';
@@ -32440,7 +32438,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wCommonGoOfflineToBook =>
-      'Jadilah offline untuk memesan perjalanan.';
+      'Beralih ke offline untuk memesan perjalanan.';
 
   @override
   String get wCommonSomethingWentWrong => 'Terjadi kesalahan';
@@ -32655,11 +32653,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get wVehicleColourFieldPickA => 'Pilih warna';
 
   @override
-  String get wDropChangePromptChangeQ => 'Ubah titik antar?';
+  String get wDropChangePromptChangeQ => 'Ubah titik turun?';
 
   @override
   String get wDropChangePromptWantsTo =>
-      'Penumpang ingin mengubah titik antar ke:';
+      'Penumpang ingin mengubah titik turun ke:';
 
   @override
   String get wDropChangePromptReject => 'Tolak';
@@ -32668,7 +32666,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get wDropChangePromptAccept => 'Terima';
 
   @override
-  String get wDropChangePromptChange => 'Ubah titik antar';
+  String get wDropChangePromptChange => 'Ubah titik turun';
 
   @override
   String wDropChangePromptWas(String place) {
@@ -32681,14 +32679,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wDropChangePromptSameFareWait =>
-      'Tarif tetap sama. Pengemudi Anda harus menerima titik antar baru dulu.';
+      'Tarif tetap sama. Driver Anda harus menerima titik turun baru dulu.';
 
   @override
   String get wDropChangePromptNow => 'Ini langsung berlaku.';
 
   @override
   String get wDropChangePromptWait =>
-      'Pengemudi Anda harus menerima titik antar dan tarif baru dulu.';
+      'Driver Anda harus menerima titik turun dan tarif baru dulu.';
 
   @override
   String get wDropChangePromptKeep => 'Tetap yang awal';
@@ -32749,7 +32747,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get wRideRatingCardUnavailable => 'Penilaian belum tersedia.';
 
   @override
-  String get wRideRatingCardRateDriver => 'Nilai pengemudi Anda';
+  String get wRideRatingCardRateDriver => 'Nilai driver Anda';
 
   @override
   String wRideRatingCardRateName(String name) {
@@ -32781,14 +32779,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wRideRatingCardTagsNote =>
-      'Tag tersimpan sesaat setelah Anda mengetuknya. Pengemudi Anda hanya melihat jumlahnya, tidak pernah siapa yang memberi.';
+      'Tag tersimpan sesaat setelah Anda mengetuknya. Driver Anda hanya melihat jumlahnya, tidak pernah siapa yang memberi.';
 
   @override
   String get wRideRatingCardComment => 'Komentar (opsional)';
 
   @override
   String get wRideRatingCardCommentHint =>
-      'Ada yang perlu diketahui pengemudi Anda?';
+      'Ada yang perlu diketahui driver Anda?';
 
   @override
   String get wRideRatingCardSavedAsYouWrite => 'Tersimpan saat Anda menulis.';
@@ -32804,14 +32802,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wTripSafetyDriverTold =>
-      'Pengemudi Anda sudah diberi tahu. Anda akan mendapat kabar di sini.';
+      'Driver Anda sudah diberi tahu. Anda akan mendapat kabar di sini.';
 
   @override
   String get wTripSafetyLeftSomething => 'Ada barang yang tertinggal?';
 
   @override
   String get wTripSafetyTellDriver =>
-      'Beri tahu pengemudi apa yang tertinggal di mobil.';
+      'Beri tahu driver apa yang tertinggal di mobil.';
 
   @override
   String get wTripSafetyReport => 'Laporkan';
@@ -32895,7 +32893,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get wPermitBoardViewApproved => 'Disetujui';
 
   @override
-  String get wPermitBoardViewSearchHint => 'Cari pelat, pengemudi, atau izin';
+  String get wPermitBoardViewSearchHint => 'Cari pelat, driver, atau izin';
 
   @override
   String get wPermitBoardViewNothingMatches => 'Tidak ada yang cocok.';
@@ -32905,7 +32903,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wPermitBoardViewNoRequestsBody =>
-      'Pengemudi meminta izin kendaraan yang kurang dari Izin saya. Kendaraan yang pengecualian sementaranya berakhir tanpa izin juga muncul di sini.';
+      'Driver meminta izin kendaraan yang kurang dari Izin saya. Kendaraan yang pengecualian sementaranya berakhir tanpa izin juga muncul di sini.';
 
   @override
   String get wPermitBoardViewNoTemporary => 'Tidak ada pengecualian sementara';
@@ -32926,7 +32924,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String wPermitBoardViewSaved(String permit) {
-    return '$permit disimpan. Pengemudi sudah diberi tahu.';
+    return '$permit disimpan. Driver sudah diberi tahu.';
   }
 
   @override
@@ -32934,12 +32932,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String wPermitBoardViewExemptGiven(String vehicle) {
-    return 'Pengecualian sementara diberikan kepada $vehicle. Pengemudi sudah diberi tahu.';
+    return 'Pengecualian sementara diberikan kepada $vehicle. Driver sudah diberi tahu.';
   }
 
   @override
   String wPermitBoardViewExemptGivenUntil(String vehicle, String date) {
-    return 'Pengecualian sementara diberikan kepada $vehicle hingga $date. Pengemudi sudah diberi tahu.';
+    return 'Pengecualian sementara diberikan kepada $vehicle hingga $date. Driver sudah diberi tahu.';
   }
 
   @override
@@ -32947,7 +32945,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String wPermitBoardViewEndBody(String vehicle) {
-    return '$vehicle akan memerlukan izinnya untuk online lagi. Pengemudi akan diberi tahu.';
+    return '$vehicle akan memerlukan izinnya untuk online lagi. Driver akan diberi tahu.';
   }
 
   @override
@@ -32958,7 +32956,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wPermitBoardViewEnded =>
-      'Pengecualian berakhir. Pengemudi sudah diberi tahu.';
+      'Pengecualian berakhir. Driver sudah diberi tahu.';
 
   @override
   String get wPermitBoardViewPermitLower => 'izin';
@@ -32970,7 +32968,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokeBody(String vehicle) {
-    return 'Izin dihapus dari $vehicle. Jika izin diwajibkan, pengemudi tidak dapat online sampai izin baru diunggah atau pengecualian diberikan. Pengemudi akan diberi tahu.';
+    return 'Izin dihapus dari $vehicle. Jika izin diwajibkan, driver tidak dapat online sampai izin baru diunggah atau pengecualian diberikan. Driver akan diberi tahu.';
   }
 
   @override
@@ -32978,12 +32976,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokedExempt(String date) {
-    return 'Izin dicabut. Pengecualian sementara hingga $date. Pengemudi sudah diberi tahu.';
+    return 'Izin dicabut. Pengecualian sementara hingga $date. Driver sudah diberi tahu.';
   }
 
   @override
   String get wPermitBoardViewRevoked =>
-      'Izin dicabut. Pengemudi sudah diberi tahu.';
+      'Izin dicabut. Driver sudah diberi tahu.';
 
   @override
   String get wPermitBoardViewErrSettled => 'Permintaan ini sudah diselesaikan.';
@@ -33283,11 +33281,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get setShowLocationScreenWhen =>
-      'sejak pengemudi menerima hingga penjemputan, selama GET.ride terbuka';
+      'sejak driver menerima hingga penjemputan, selama GET.ride terbuka';
 
   @override
   String setShowLocationScreenExplanation(String when) {
-    return 'Pengemudi Anda dapat melihat tempat Anda menunggu $when. Ini membantunya menemukan dan menjemput Anda lebih cepat.';
+    return 'Driver Anda dapat melihat tempat Anda menunggu $when. Ini membantunya menemukan dan menjemput Anda lebih cepat.';
   }
 
   @override
@@ -33295,28 +33293,28 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get setShowLocationScreenWhoBody =>
-      'Hanya pengemudi yang menerima perjalanan Anda, di petanya dalam perjalanan ke Anda. Pengemudi dan penumpang lain tidak pernah melihatnya.';
+      'Hanya driver yang menerima perjalanan Anda, di petanya dalam perjalanan ke Anda. Driver dan penumpang lain tidak pernah melihatnya.';
 
   @override
   String get setShowLocationScreenWhenTitle => 'Kapan dimulai dan berhenti';
 
   @override
   String get setShowLocationScreenWhenBody =>
-      'Dimulai saat pengemudi menerima dan berhenti saat penjemputan. Lokasi hanya dikirim selama GET.ride terbuka; posisi yang lebih dari satu menit tidak ditampilkan.';
+      'Dimulai saat driver menerima dan berhenti saat penjemputan. Lokasi hanya dikirim selama GET.ride terbuka; posisi yang lebih dari satu menit tidak ditampilkan.';
 
   @override
   String get setShowLocationScreenTripTitle => 'Selama perjalanan';
 
   @override
   String get setShowLocationScreenTripBody =>
-      'Lokasi Anda tetap dipakai untuk pemeriksaan keselamatan (mendeteksi jika Anda dan mobil terpisah), tetapi pengemudi tidak melihatnya.';
+      'Lokasi Anda tetap dipakai untuk pemeriksaan keselamatan (mendeteksi jika Anda dan mobil terpisah), tetapi driver tidak melihatnya.';
 
   @override
   String get setShowLocationScreenKeptTitle => 'Apa yang disimpan';
 
   @override
   String get setShowLocationScreenKeptBody =>
-      'Posisi terakhir yang dikirim tetap tersimpan bersama perjalanan, seperti titik jemput dan titik antarnya. Mematikan ini sebelum penjemputan langsung menghapusnya dari perjalanan.';
+      'Posisi terakhir yang dikirim tetap tersimpan bersama perjalanan, seperti titik jemput dan titik turunnya. Mematikan ini sebelum penjemputan langsung menghapusnya dari perjalanan.';
 
   @override
   String get setShowLocationScreenHowItsShared => 'Cara dibagikan';
@@ -33326,7 +33324,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get setShowLocationScreenTileTitle =>
-      'Tampilkan lokasi ke pengemudi Anda';
+      'Tampilkan lokasi ke driver Anda';
 
   @override
   String get setShowLocationScreenOn => 'Aktif';
@@ -33344,10 +33342,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get setShowLocationScreenOffNote =>
-      'Pengemudi Anda hanya menuju titik jemput. Selama perjalanan, lokasi Anda tetap dipakai untuk pemeriksaan keselamatan, tidak ditampilkan ke pengemudi.';
+      'Driver Anda hanya menuju titik jemput. Selama perjalanan, lokasi Anda tetap dipakai untuk pemeriksaan keselamatan, tidak ditampilkan ke driver.';
 
   @override
-  String get setBlockedDriversScreenTitle => 'Pengemudi yang diblokir';
+  String get setBlockedDriversScreenTitle => 'Driver yang diblokir';
 
   @override
   String get setBlockedDriversScreenTileSubtitle =>
@@ -33360,19 +33358,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String setBlockedDriversScreenIntro(String count) {
-    return 'Pengemudi yang Anda blokir tidak akan melihat permintaan Anda dan tidak dapat mengirim penawaran. Mereka tidak diberi tahu. Anda dapat memblokir hingga $count pengemudi, dari struk perjalanan.';
+    return 'Driver yang Anda blokir tidak akan melihat permintaan Anda dan tidak dapat mengirim penawaran. Mereka tidak diberi tahu. Anda dapat memblokir hingga $count driver, dari struk perjalanan.';
   }
 
   @override
   String get setBlockedDriversScreenEmptyTitle =>
-      'Tidak ada pengemudi yang diblokir';
+      'Tidak ada driver yang diblokir';
 
   @override
   String get setBlockedDriversScreenEmptyMessage =>
-      'Blokir pengemudi dari struk perjalanan bersamanya.';
+      'Blokir driver dari struk perjalanan bersamanya.';
 
   @override
-  String get setBlockedDriversScreenSearch => 'Cari pengemudi yang diblokir';
+  String get setBlockedDriversScreenSearch => 'Cari driver yang diblokir';
 
   @override
   String get setBlockedDriversScreenUnblock => 'Buka blokir';
@@ -33911,7 +33909,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String mPickupGuideCardTitle(String door) {
-    return 'Cara menemukan pengemudi Anda di $door';
+    return 'Cara menemukan driver Anda di $door';
   }
 
   @override
@@ -33947,12 +33945,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String mCityCancelPartsFeeNoteDriver(String fee) {
-    return 'Pengemudi Anda sudah di titik jemput: membatalkan sekarang dikenai $fee, ditambahkan ke permintaan Anda berikutnya.';
+    return 'Driver Anda sudah di titik jemput: membatalkan sekarang dikenai $fee, ditambahkan ke permintaan Anda berikutnya.';
   }
 
   @override
   String mCityCancelPartsFeeNote(String fee) {
-    return 'Membatalkan sekarang dikenai $fee, dibayarkan ke pengemudi Anda dari GET.wallet (atau ditambahkan ke perjalanan Anda berikutnya). \"Pengemudi tidak bergerak\" dan \"Mobil tidak sesuai\" selalu gratis.';
+    return 'Membatalkan sekarang dikenai $fee, dibayarkan ke driver Anda dari GET.wallet (atau ditambahkan ke perjalanan Anda berikutnya). \"Driver tidak bergerak\" dan \"Mobil tidak sesuai\" selalu gratis.';
   }
 
   @override
@@ -34147,7 +34145,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mBookForSheetIntro =>
-      'Pengemudi akan menemui dan meneleponnya. Anda dapat mengikuti perjalanannya di sini.';
+      'Driver akan menemui dan meneleponnya. Anda dapat mengikuti perjalanannya di sini.';
 
   @override
   String get mBookForSheetFamily => 'Family Anda';
@@ -34162,7 +34160,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mBookForSheetPickupCode =>
-      'Pengemudi memeriksa kode jemput 4 digit yang Anda dapatkan di aplikasi.';
+      'Driver memeriksa kode jemput 4 digit yang Anda dapatkan di aplikasi.';
 
   @override
   String get mBookForSheetContacts => 'Pilih dari kontak';
@@ -34214,7 +34212,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get mDriverCardYourDriver => 'Pengemudi Anda';
+  String get mDriverCardYourDriver => 'Driver Anda';
 
   @override
   String mDriverCardRated(String rating) {
@@ -34534,7 +34532,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get mFreightPartsPickupPhoto => 'Ambil foto penjemputan';
 
   @override
-  String get mFreightPartsDropoffPhoto => 'Ambil foto pengantaran';
+  String get mFreightPartsDropoffPhoto => 'Ambil foto di titik antar';
 
   @override
   String get mFreightPartsCancelAsked =>
@@ -34846,7 +34844,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get wSideMenuMart => 'Mart';
 
   @override
-  String get wSideMenuExpress => 'Express';
+  String get wSideMenuExpress => 'Ekspres';
 
   @override
   String get wSideMenuHotel => 'Hotel';
@@ -34972,7 +34970,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kGateSnapOther => 'Lainnya';
 
   @override
-  String get kRideCallYourDriver => 'Pengemudi Anda';
+  String get kRideCallYourDriver => 'Driver Anda';
 
   @override
   String get kRideCallYourPassenger => 'Penumpang Anda';
@@ -35028,10 +35026,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Penilaian tidak dapat dikirim. Periksa koneksi Anda dan coba lagi.';
 
   @override
-  String get kSearchStageSearchingTitle => 'Mencari pengemudi';
+  String get kSearchStageSearchingTitle => 'Mencari driver';
 
   @override
-  String get kSearchStageSearchingSubtitle => 'Semua pengemudi terverifikasi';
+  String get kSearchStageSearchingSubtitle => 'Semua driver terverifikasi';
 
   @override
   String get kSearchStageOfferingTitle => 'Menawarkan tarif Anda';
@@ -35044,7 +35042,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kSearchStageWaitingTitle => 'Menunggu tanggapan';
 
   @override
-  String get kSearchStageWaitingSubtitle => 'Anda yang memilih pengemudi';
+  String get kSearchStageWaitingSubtitle => 'Anda yang memilih driver';
 
   @override
   String get kSearchStageFurtherTitle => 'Mencari lebih jauh';
@@ -35057,7 +35055,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kSearchStageSendingSubtitle =>
-      'Pengemudi terdekat dapat melihat perjalanan Anda';
+      'Driver terdekat dapat melihat perjalanan Anda';
 
   @override
   String get kTripStartWrongCode =>
@@ -35088,11 +35086,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kReferralInvitedToRide => 'Anda diundang untuk naik';
+  String get kReferralInvitedToRide => 'Anda diundang untuk bepergian';
 
   @override
   String kReferralNameInviting(String name) {
-    return '$name mengundang Anda untuk naik';
+    return '$name mengundang Anda untuk bepergian';
   }
 
   @override
@@ -35202,7 +35200,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get kHourlyHireErrOff => 'Sewa pengemudi per jam tidak tersedia.';
+  String get kHourlyHireErrOff => 'Sewa driver per jam tidak tersedia.';
 
   @override
   String get kHourlyHireErrServiceOff =>
@@ -35339,15 +35337,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get kMultiDayHireOvernightAllowance => 'Uang menginap';
 
   @override
-  String get kMultiDayHireStatusEachDay => 'Mencari pengemudi untuk tiap hari';
+  String get kMultiDayHireStatusEachDay => 'Mencari driver untuk tiap hari';
 
   @override
   String get kMultiDayHireStatusEndingEarly =>
       'Berakhir lebih awal, dengan pemberitahuan';
 
   @override
-  String get kMultiDayHireStatusEveryDay =>
-      'Mencari pengemudi untuk setiap hari';
+  String get kMultiDayHireStatusEveryDay => 'Mencari driver untuk setiap hari';
 
   @override
   String get kMultiDayHireStatusConfirmed => 'Pengemudi dikonfirmasi';
@@ -35362,7 +35359,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kMultiDayHireStatusCancelled => 'Dibatalkan';
 
   @override
-  String get kMultiDayHireStatusNoDriver => 'Pengemudi tidak ditemukan';
+  String get kMultiDayHireStatusNoDriver => 'Driver tidak ditemukan';
 
   @override
   String get kMultiDayHirePayBusiness => 'Ditagihkan ke akun bisnis, per hari';
@@ -35596,18 +35593,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kRiderAudioConsent(String keep) {
-    return 'Saat aktif, perjalanan Anda direkam dengan mikrofon ponsel sejak pengemudi memulai perjalanan hingga perjalanan selesai. Rekaman dienkripsi dan tetap di ponsel Anda selama $keep, lalu dihapus. Anda tidak dapat memutarnya di aplikasi. Rekaman hanya dikirim ke tim kami jika perjalanan dilaporkan ke dukungan dan petugas memintanya. Pengemudi Anda melihat bahwa perlindungan audio aktif.';
+    return 'Saat aktif, perjalanan Anda direkam dengan mikrofon ponsel sejak driver memulai perjalanan hingga perjalanan selesai. Rekaman dienkripsi dan tetap di ponsel Anda selama $keep, lalu dihapus. Anda tidak dapat memutarnya di aplikasi. Rekaman hanya dikirim ke tim kami jika perjalanan dilaporkan ke dukungan dan petugas memintanya. Driver Anda melihat bahwa perlindungan audio aktif.';
   }
 
   @override
   String get kRiderAudioPrivacyLine =>
-      'Dengan mengaktifkan ini, Anda menyetujui pemrosesan data pribadi untuk perlindungan audio, dan Anda memberi tahu pengemudi bahwa perjalanan direkam, sesuai dengan Pemberitahuan Privasi.';
+      'Dengan mengaktifkan ini, Anda menyetujui pemrosesan data pribadi untuk perlindungan audio, dan Anda memberi tahu driver bahwa perjalanan direkam, sesuai dengan Pemberitahuan Privasi.';
 
   @override
-  String get kTripHandoverAnotherDriverNearby => 'pengemudi lain di dekat Anda';
+  String get kTripHandoverAnotherDriverNearby => 'driver lain di dekat Anda';
 
   @override
-  String get kTripHandoverAnotherDriver => 'pengemudi lain';
+  String get kTripHandoverAnotherDriver => 'driver lain';
 
   @override
   String get kTripHandoverWaitingPassenger => 'Menunggu persetujuan penumpang';
@@ -35664,7 +35661,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kTripHandoverOfferTitle =>
-      'Seorang pengemudi meminta Anda mengambil alih perjalanan';
+      'Seorang driver meminta Anda mengambil alih perjalanan';
 
   @override
   String kTripHandoverOfferTitleName(String name) {
@@ -35686,7 +35683,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kTripSafetyInCarBody =>
-      'Perjalanan Anda sudah dimulai, tetapi ponsel Anda tampaknya tidak bersama pengemudi.';
+      'Perjalanan Anda sudah dimulai, tetapi ponsel Anda tampaknya tidak bersama driver.';
 
   @override
   String get kTripSafetyInCarOk => 'Ya, saya di dalam mobil';
@@ -35696,13 +35693,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kTripSafetyApartBody =>
-      'Ponsel Anda dan ponsel pengemudi tampaknya berjauhan.';
+      'Ponsel Anda dan ponsel driver tampaknya berjauhan.';
 
   @override
   String get kTripSafetyApartOk => 'Saya baik-baik saja';
 
   @override
-  String get kTripSafetyLostWaiting => 'Menunggu pengemudi Anda';
+  String get kTripSafetyLostWaiting => 'Menunggu driver Anda';
 
   @override
   String get kTripSafetyLostFound => 'Ditemukan';
@@ -35890,7 +35887,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kCityToCityStatusOffered => 'Ada penawaran';
 
   @override
-  String get kCityToCityStatusRequested => 'Menunggu pengemudi';
+  String get kCityToCityStatusRequested => 'Menunggu driver';
 
   @override
   String get kCityToCityStatusBooked => 'Dipesan';
@@ -35956,7 +35953,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get kCityToCityDriver => 'Pengemudi';
 
   @override
-  String get kCityToCityNewDriver => 'Pengemudi baru';
+  String get kCityToCityNewDriver => 'Driver baru';
 
   @override
   String get kCityToCityTripOne => '1 perjalanan';
@@ -35981,12 +35978,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kCityToCityCancelUntilOneHour(String time, String fee) {
-    return 'Gratis batal hingga 1 jam sebelumnya ($time), lalu $fee. Biaya diberikan kepada pengemudi.';
+    return 'Gratis batal hingga 1 jam sebelumnya ($time), lalu $fee. Biaya diberikan kepada driver.';
   }
 
   @override
   String kCityToCityCancelUntilHours(String hours, String time, String fee) {
-    return 'Gratis batal hingga $hours jam sebelumnya ($time), lalu $fee. Biaya diberikan kepada pengemudi.';
+    return 'Gratis batal hingga $hours jam sebelumnya ($time), lalu $fee. Biaya diberikan kepada driver.';
   }
 
   @override
@@ -36029,12 +36026,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String kCityToCityDriversTake(String fare, String route) {
-    return 'Pengemudi menerima $fare untuk $route.';
+    return 'Driver menerima $fare untuk $route.';
   }
 
   @override
   String kCityToCityMostDriversAccept(String low, String high, String route) {
-    return 'Sebagian besar pengemudi menerima $low sampai $high untuk $route.';
+    return 'Sebagian besar driver menerima $low sampai $high untuk $route.';
   }
 
   @override
@@ -36095,11 +36092,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kCityToCityNoOffers =>
-      'Belum ada penawaran. Pengemudi yang dapat mengambil perjalanan ini sudah melihatnya.';
+      'Belum ada penawaran. Driver yang dapat mengambil perjalanan ini sudah melihatnya.';
 
   @override
   String kCityToCityNoOffersOpen(String left) {
-    return 'Belum ada penawaran. Pengemudi yang dapat mengambil perjalanan ini sudah melihatnya. Permintaan terbuka $left lagi.';
+    return 'Belum ada penawaran. Driver yang dapat mengambil perjalanan ini sudah melihatnya. Permintaan terbuka $left lagi.';
   }
 
   @override
@@ -36167,7 +36164,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kCityToCityErrNotOpen =>
-      'Perjalanan ini sudah punya pengemudi, atau sudah dibatalkan.';
+      'Perjalanan ini sudah punya driver, atau sudah dibatalkan.';
 
   @override
   String get kCityToCityErrExpired =>
@@ -36175,11 +36172,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kCityToCityErrDriverBusy =>
-      'Pengemudi ini baru saja dipesan untuk perjalanan lain pada waktu itu.';
+      'Driver ini baru saja dipesan untuk perjalanan lain pada waktu itu.';
 
   @override
   String get kCityToCityErrOnTrip =>
-      'Perjalanan sudah dimulai. Bicaralah dengan pengemudi Anda, atau hubungi dukungan.';
+      'Perjalanan sudah dimulai. Bicaralah dengan driver Anda, atau hubungi dukungan.';
 
   @override
   String get kCityToCityErrRated => 'Anda sudah menilai perjalanan ini.';
@@ -36248,7 +36245,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kCityToCityErrNotADriver =>
-      'Hanya pengemudi yang disetujui yang dapat memasang perjalanan.';
+      'Hanya driver yang disetujui yang dapat memasang perjalanan.';
 
   @override
   String get kCityToCityErrBookingClosed =>
@@ -36295,7 +36292,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kCityToCityErrDriverBlocked =>
-      'Anda memblokir pengemudi ini. Buka blokirnya di Pengaturan › Pengemudi diblokir untuk memesannya.';
+      'Anda memblokir driver ini. Buka blokirnya di Setelan › Driver yang diblokir untuk memesannya.';
 
   @override
   String get kCityToCityYearDrivingOne => '1 tahun mengemudi';
@@ -36416,7 +36413,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kCityToCityDriverDropped =>
-      'Permintaan Anda terbuka lagi untuk pengemudi, dan tidak ada biaya.';
+      'Permintaan Anda terbuka lagi untuk driver, dan tidak ada biaya.';
 
   @override
   String get kCityToCityGiveUpFree => 'Melepas perjalanan ini gratis.';
@@ -36557,7 +36554,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get kCityToCityOwedNextCash =>
-      'ditagih oleh pengemudi perjalanan tunai Anda berikutnya';
+      'ditagih oleh driver perjalanan tunai Anda berikutnya';
 
   @override
   String kCityToCityOwedOtherwise(String ways) {

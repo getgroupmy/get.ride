@@ -21551,7 +21551,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb9Answer =>
-      'Ride untuk menempah perjalanan, Trips menyenaraikan sejarah anda, Dompet menyimpan baki anda, Pandu untuk rakan kongsi, dan Akaun mengandungi profil, keselamatan dan tetapan anda. Butang menu membuka menu sisi dengan halaman yang sama. Akaun > Panduan pengguna menerangkan setiap bahagian aplikasi.';
+      'Perjalanan untuk menempah perjalanan, Sejarah perjalanan menyenaraikan perjalanan lepas anda, Dompet menyimpan baki anda, Pandu untuk rakan kongsi, dan Akaun mengandungi profil, keselamatan dan tetapan anda. Butang menu membuka menu sisi dengan halaman yang sama. Akaun > Panduan pengguna menerangkan setiap bahagian aplikasi.';
 
   @override
   String get kHelpKb9Action => 'Buka panduan pengguna';
@@ -21561,7 +21561,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb10Answer =>
-      'Pada tab Ride, tempat ambil ialah lokasi semasa anda. Ketik Ke mana?, cari destinasi anda, pilih tempat terkini atau tempat yang disimpan, atau pilih pada peta. Pilih perkhidmatan, bayar dengan tunai atau GET.wallet, tambah nota untuk pemandu jika mahu, dan ketik Cari pemandu. Pemandu berdekatan akan ditanya serta-merta; permintaan yang tidak diterima oleh sesiapa akan tamat tempoh selepas 7 minit.';
+      'Pada tab Perjalanan, tempat ambil ialah lokasi semasa anda. Ketik Ke mana?, cari destinasi anda, pilih tempat terkini atau tempat yang disimpan, atau pilih pada peta. Pilih perkhidmatan, bayar dengan tunai atau GET.wallet, tambah nota untuk pemandu jika mahu, dan ketik Cari pemandu. Pemandu berdekatan akan ditanya serta-merta; permintaan yang tidak diterima oleh sesiapa akan tamat tempoh selepas 7 minit.';
 
   @override
   String get kHelpKb10Action => 'Tempah perjalanan';
@@ -21578,7 +21578,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb12Answer =>
-      'Di kawasan yang membenarkan tawaran, helaian tempahan menunjukkan tambang yang disyorkan dengan butang − dan +, dan anda boleh menaip jumlah sendiri dari 70% hingga 400% daripadanya. Pemandu juga boleh menghantar tawaran balas semasa anda menunggu; terima, tolak, atau naikkan tambang anda. Hanya tawaran seorang pemandu yang berlaku pada satu masa.';
+      'Di kawasan yang membenarkan tawaran, helaian tempahan menunjukkan tambang yang disyorkan dengan butang − dan +, dan anda boleh menaip jumlah sendiri dari 70% hingga 400% daripadanya. Pemandu juga boleh menghantar tawaran balas semasa anda menunggu; terima, tolak, atau naikkan tambang anda. Hanya tawaran daripada seorang pemandu yang sah pada satu masa.';
 
   @override
   String get kHelpKb12Action => 'Tempah perjalanan';
@@ -21596,7 +21596,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb14Answer =>
-      'Tawaran balas pemandu dipaparkan sebagai kad pada skrin perjalanan bersama kereta dan penilaiannya. Terima untuk menempah pemandu itu pada harganya, atau Tolak untuk terus menunggu dengan tambang anda. Tawaran berlaku selama 45 saat; jika tawaran yang lebih baharu menggantikannya, hanya tawaran yang dipaparkan boleh diterima.';
+      'Tawaran balas pemandu dipaparkan sebagai kad pada skrin perjalanan bersama kereta dan penilaiannya. Terima untuk menempah pemandu itu pada harganya, atau Tolak untuk terus menunggu dengan tambang anda. Tawaran sah selama 45 saat; jika tawaran yang lebih baharu menggantikannya, hanya tawaran yang dipaparkan boleh diterima.';
 
   @override
   String get kHelpKb15Title =>
@@ -21626,7 +21626,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb17Answer =>
-      'Pada Ke mana?, buka tab Disimpan. Tetapkan Rumah dan Tempat kerja, dan tambah tempat lain yang sering anda kunjungi, setiap satu dengan pintu masuk untuk menunggu. Tempat yang disimpan disimpan dalam akaun anda dan hanya anda boleh melihatnya. Anda perlu log masuk.';
+      'Pada Ke mana?, buka tab Disimpan. Tetapkan Rumah dan Tempat kerja, dan tambah tempat lain yang sering anda kunjungi, setiap satu dengan pintu masuk untuk menunggu. Tempat simpanan anda disimpan dalam akaun anda dan hanya anda boleh melihatnya. Anda perlu log masuk.';
 
   @override
   String get kHelpKb17Action => 'Tempah perjalanan';
@@ -21690,7 +21690,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Sebelum perjalanan bermula, ketik Batalkan perjalanan pada skrin perjalanan dan pilih sebab; ia dibatalkan serta-merta. Sebaik sahaja anda dalam perjalanan, butang itu bertukar menjadi Minta pembatalan: pemandu diminta mengesahkan, dan skrin menunjukkan Pembatalan diminta sehingga dia berbuat demikian.';
 
   @override
-  String get kHelpKb26Title => 'Pemandu saya membatalkan';
+  String get kHelpKb26Title => 'Pemandu saya membatalkan perjalanan';
 
   @override
   String get kHelpKb26Answer =>
@@ -21742,10 +21742,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb31Answer =>
-      'Buka Trips untuk perjalanan yang anda tempah; sebagai pemandu, buka Sejarah perjalanan dalam menu pemandu untuk perjalanan yang anda pandu. Ketik perjalanan yang telah selesai untuk melihat resitnya, dengan nombor tempahan, laluan, masa, pemandu dan kereta, cara pembayaran, tambang serta sebarang tol atau caj lain. Cetak, atau ketik PDF untuk berkongsi atau memuat turun. Ketik ID tempahan di bahagian atas untuk menyalinnya.';
+      'Buka Sejarah perjalanan untuk perjalanan yang anda tempah; sebagai pemandu, buka Sejarah perjalanan dalam menu pemandu untuk perjalanan yang anda pandu. Ketik perjalanan yang telah selesai untuk melihat resitnya, dengan nombor tempahan, laluan, masa, pemandu dan kereta, cara pembayaran, tambang serta sebarang tol atau caj lain. Cetak, atau ketik PDF untuk berkongsi atau memuat turun. Ketik ID tempahan di bahagian atas untuk menyalinnya.';
 
   @override
-  String get kHelpKb31Action => 'Buka Trips';
+  String get kHelpKb31Action => 'Buka Sejarah perjalanan';
 
   @override
   String get kHelpKb32Title => 'Kenapa saya dikenakan tol?';
@@ -21755,7 +21755,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Tol dan caj lain diisytiharkan oleh pemandu apabila perjalanan tamat dan disenaraikan pada baris tersendiri dalam resit anda, berasingan daripada tambang perjalanan. Jika ada yang kelihatan salah, buka perjalanan itu dan hubungi sokongan dengan nombor tempahan.';
 
   @override
-  String get kHelpKb32Action => 'Buka Trips';
+  String get kHelpKb32Action => 'Buka Sejarah perjalanan';
 
   @override
   String get kHelpKb33Title =>
@@ -21763,10 +21763,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb33Answer =>
-      'Perjalanan yang selesai boleh memberikan GET.coin, dikira berdasarkan tambang perjalanan. Ganjaran dituntut pada skrin perjalanan apabila perjalanan tamat, atau daripada resit jika perjalanan tamat semasa aplikasi ditutup. Setiap perjalanan membayar ganjarannya sekali sahaja.';
+      'Perjalanan yang selesai boleh memberikan GET.coin, dikira berdasarkan tambang perjalanan. Ganjaran dituntut pada skrin perjalanan apabila perjalanan tamat, atau daripada resit jika perjalanan tamat semasa aplikasi ditutup. Ganjaran setiap perjalanan dibayar sekali sahaja.';
 
   @override
-  String get kHelpKb33Action => 'Buka Trips';
+  String get kHelpKb33Action => 'Buka Sejarah perjalanan';
 
   @override
   String get kHelpKb34Title => 'Apakah GET.wallet, GET.credit dan GET.coin?';
@@ -21794,7 +21794,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb36Answer =>
-      'Buka Dompet > GET.coin: beli, jual, hantar, pilih Hantar dan masukkan nombor telefon atau ID dompet orang itu serta jumlahnya. Dia akan menerima permintaan untuk diterima; tiada apa yang berpindah sehingga dia menerimanya, dan permintaan tamat tempoh selepas 15 minit. Anda boleh menarik balik permintaan semasa menunggu. Demi privasi, anda hanya melihat bentuk ringkas namanya.';
+      'Buka Dompet > GET.coin: beli, jual, hantar, pilih Hantar dan masukkan nombor telefon atau ID dompet orang itu serta jumlahnya. Dia akan menerima permintaan yang perlu diterima; tiada apa-apa dipindahkan sehingga dia menerimanya, dan permintaan tamat tempoh selepas 15 minit. Anda boleh menarik balik permintaan semasa menunggu. Demi privasi, anda hanya melihat bentuk ringkas namanya.';
 
   @override
   String get kHelpKb36Action => 'Hantar GET.coin';
@@ -21880,7 +21880,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kHelpKb44Action => 'Buka Pandu';
 
   @override
-  String get kHelpKb45Title => 'Berapa lama kelulusan diambil?';
+  String get kHelpKb45Title => 'Berapa lama proses kelulusan?';
 
   @override
   String get kHelpKb45Answer =>
@@ -21927,7 +21927,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb49Answer =>
-      'Pada permintaan yang terbuka kepada tawaran, ketik Tawar harga dan pilih pratetap (+20%, +30% atau +50%). Penumpang mempunyai sehingga 45 saat untuk menjawab; anda akan melihat sama ada anda menang, ditawar lebih tinggi, ditolak, atau penumpang menaikkan tambang. Matikan Benarkan permintaan OfferMe untuk mengambil harga penumpang sahaja.';
+      'Pada permintaan yang terbuka kepada tawaran, ketik Tawar harga dan pilih pratetap (+20%, +30% atau +50%). Penumpang mempunyai sehingga 45 saat untuk menjawab; anda akan melihat sama ada anda menang, kalah kepada tawaran lain, ditolak, atau penumpang menaikkan tambang. Matikan Benarkan permintaan OfferMe untuk mengambil harga penumpang sahaja.';
 
   @override
   String get kHelpKb50Title => 'Bagaimana saya menyelesaikan perjalanan?';
@@ -22002,7 +22002,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb57Answer =>
-      'TAMAT menghentikan tambang serta-merta. Kemudian isytiharkan penumpang, bagasi, tol dan caj lain, serta sama ada lapangan terbang terlibat (yang menambah surajnya). SAMBUNG SEWA meletakkan semula penumpang dan bermula semula dari sekarang. Sewa disimpan dalam log perjalanan bersama resit yang boleh anda cetak atau salin.';
+      'TAMAT menghentikan tambang serta-merta. Kemudian isytiharkan penumpang, bagasi, tol dan caj lain, serta sama ada lapangan terbang terlibat (yang menambah surcajnya). SAMBUNG SEWA meletakkan semula penumpang dan bermula semula dari sekarang. Sewa disimpan dalam log perjalanan bersama resit yang boleh anda cetak atau salin.';
 
   @override
   String get kHelpKb57Action => 'Buka meter';
@@ -22033,7 +22033,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb60Answer =>
-      'Apabila pembaca OBD-II dipautkan, Maklumat kenderaan menunjukkan odometer, paras bahan api dan anggaran jarak, VIN dan identiti ECU, kod masalah yang disimpan dan belum selesai, monitor kesediaan serta setiap parameter yang dilaporkan oleh kereta.';
+      'Apabila pembaca OBD-II dipautkan, Maklumat kenderaan menunjukkan odometer, paras bahan api dan anggaran jarak, VIN dan identiti ECU, kod kerosakan tersimpan dan belum disahkan, monitor kesediaan serta setiap parameter yang dilaporkan oleh kereta.';
 
   @override
   String get kHelpKb60Action => 'Maklumat kenderaan';
@@ -22074,7 +22074,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHelpKb64Answer =>
-      'Buka perjalanan itu daripada Trips untuk mendapatkan nombor tempahannya, kemudian mulakan sembang dalam Bantuan & sokongan dan beritahu kami apa yang berlaku. Untuk barang yang hilang, nyatakan barang itu dan tempat anda duduk. Dalam kecemasan, gunakan SOS dahulu.';
+      'Buka perjalanan itu daripada Sejarah perjalanan untuk mendapatkan nombor tempahannya, kemudian mulakan sembang dalam Bantuan & sokongan dan beritahu kami apa yang berlaku. Untuk barang yang hilang, nyatakan barang itu dan tempat anda duduk. Dalam kecemasan, gunakan SOS dahulu.';
 
   @override
   String get kHelpKb64Action => 'Sembang dengan sokongan';
@@ -22405,7 +22405,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get kBleHandshakeOver30m => '30+ m jauhnya';
+  String get kBleHandshakeOver30m => '30+ m jauh';
 
   @override
   String get kBookingChipsNow => 'Sekarang';
@@ -22423,17 +22423,17 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityCancelDriverHereCosts(String amount) {
-    return 'Pemandu anda sudah tiba: membatalkan sekarang dikenakan $amount';
+    return 'Pemandu anda sudah tiba: pembatalan sekarang dikenakan $amount';
   }
 
   @override
   String kCityCancelCourierHereCosts(String amount) {
-    return 'Kurier anda sudah tiba: membatalkan sekarang dikenakan $amount';
+    return 'Kurier anda sudah tiba: pembatalan sekarang dikenakan $amount';
   }
 
   @override
   String kCityCancelCostsNow(String amount) {
-    return 'Membatalkan sekarang dikenakan $amount. Sebab keselamatan sentiasa percuma.';
+    return 'Pembatalan sekarang dikenakan $amount. Sebab keselamatan sentiasa percuma.';
   }
 
   @override
@@ -23696,7 +23696,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kVehicleAssignmentTooOld =>
-      'Kenderaan ini terlalu lama untuk jenis Partner Service anda di sini.';
+      'Kenderaan ini terlalu usang untuk jenis Partner Service anda di sini.';
 
   @override
   String get kVehicleAssignmentCouldNotSelect =>
@@ -23754,7 +23754,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kAirportQueueDroppedAt(String where) {
-    return 'Diturunkan di $where';
+    return 'Menurunkan penumpang di $where';
   }
 
   @override
@@ -23763,24 +23763,24 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get kAirportQueueQueueOrder => 'Pesanan barisan';
+  String get kAirportQueueQueueOrder => 'Tempahan barisan';
 
   @override
-  String get kAirportQueueAirportOrder => 'Pesanan lapangan terbang';
+  String get kAirportQueueAirportOrder => 'Tempahan lapangan terbang';
 
   @override
   String get kAirportQueueCantJoin => 'Tidak dapat menyertai barisan';
 
   @override
-  String get kAirportQueueNormalOrders => 'Pesanan biasa.';
+  String get kAirportQueueNormalOrders => 'Tempahan biasa.';
 
   @override
   String get kAirportQueueGoToZoneAirport =>
-      'Pergi ke zon menunggu untuk menerima pesanan lapangan terbang.';
+      'Pergi ke zon menunggu untuk menerima tempahan lapangan terbang.';
 
   @override
   String get kAirportQueueGoToZonePlace =>
-      'Pergi ke zon menunggu untuk menerima pesanan tempat.';
+      'Pergi ke zon menunggu untuk menerima tempahan tempat.';
 
   @override
   String kAirportQueueGoWithin(String min, String queue) {
@@ -23813,12 +23813,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kAirportQueueDropFirstAirport(String where) {
-    return 'Hanya pemandu yang menurunkan penumpang di $where boleh menunggu pesanan lapangan terbang.';
+    return 'Hanya pemandu yang menurunkan penumpang di $where boleh menunggu tempahan lapangan terbang.';
   }
 
   @override
   String kAirportQueueDropFirstPlace(String where) {
-    return 'Hanya pemandu yang menurunkan penumpang di $where boleh menunggu pesanan tempat.';
+    return 'Hanya pemandu yang menurunkan penumpang di $where boleh menunggu tempahan tempat.';
   }
 
   @override
@@ -23944,7 +23944,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Nyahsekat dalam tetapan myGiG untuk mengambil perjalanan daripadanya semula.';
 
   @override
-  String get kMygigNoteShort => 'Menyemak apabila nombor lengkap…';
+  String get kMygigNoteShort => 'Akan disemak apabila nombor lengkap…';
 
   @override
   String get kMygigWayApp => 'Hantar ke aplikasi mereka';
@@ -23967,7 +23967,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pautan perjalanan untuk menerima tambang dan mengikuti perjalanan';
 
   @override
-  String get kMygigWayHereSub => 'Pusingkan telefon anda kepada penumpang';
+  String get kMygigWayHereSub => 'Hadapkan telefon anda kepada penumpang';
 
   @override
   String get kMygigPayCash => 'Tunai';
@@ -24206,7 +24206,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kAppIconsMerdeka => 'Merdeka & Hari Malaysia';
 
   @override
-  String get kAppIconsMidAutumn => 'Pertengahan Musim Luruh';
+  String get kAppIconsMidAutumn => 'Pesta Kuih Bulan';
 
   @override
   String get kAppIconsDeepavali => 'Deepavali';
@@ -24579,7 +24579,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get kDriverServicesPermitMissing => 'Permit tiada';
+  String get kDriverServicesPermitMissing => 'Tiada permit';
 
   @override
   String get kDriverServicesNotInArea => 'Tidak ditawarkan di kawasan anda';
@@ -24654,7 +24654,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kDriverServicesKeptOffBody(String service, String action) {
-    return 'get.ride mengekalkan $service dimatikan untuk anda, jadi anda tidak boleh $action. Hubungi sokongan untuk menukarnya.';
+    return 'get.ride memastikan $service dimatikan untuk anda, jadi anda tidak boleh $action. Hubungi sokongan untuk menukarnya.';
   }
 
   @override
@@ -25094,16 +25094,16 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kMygigHireCancelKeeps(String amount) {
-    return 'Membatalkan sekarang, $amount diberikan kepada pemandu';
+    return 'Jika dibatalkan sekarang, $amount diberikan kepada pemandu';
   }
 
   @override
   String kMygigHireCancelFee(String amount) {
-    return 'Membatalkan sekarang dikenakan yuran pembatalan $amount';
+    return 'Pembatalan sekarang dikenakan yuran pembatalan $amount';
   }
 
   @override
-  String get kMygigHireCancelFree => 'Membatalkan sekarang adalah percuma';
+  String get kMygigHireCancelFree => 'Pembatalan sekarang adalah percuma';
 
   @override
   String get kMygigHireStatusAwaitingPayment => 'Menunggu pembayaran';
@@ -25314,7 +25314,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kPartnerRegistrationEnterValidUntil =>
-      'Masukkan tarikh sah permit sehingga.';
+      'Masukkan tarikh permit sah sehingga.';
 
   @override
   String get kPartnerRegistrationPermitExpired =>
@@ -25545,7 +25545,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kRiderLiveMapBusyHint => 'Kawasan yang banyak tempahan sekarang';
 
   @override
-  String get kRiderLiveMapPeopleTitle => 'Orang saya';
+  String get kRiderLiveMapPeopleTitle => 'Keluarga saya';
 
   @override
   String get kRiderLiveMapPeopleHint =>
@@ -25558,7 +25558,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kRiderLiveMapTeamHint => 'Kakitangan dalam perjalanan syarikat';
 
   @override
-  String get kRiderLiveMapLevelALittle => 'Agak sibuk sedikit';
+  String get kRiderLiveMapLevelALittle => 'Sedikit sibuk';
 
   @override
   String get kRiderLiveMapLevelBusy => 'Sibuk';
@@ -25599,7 +25599,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kRiderLiveMapFareTimes(String factor) {
-    return 'kira-kira $factor daripada biasa';
+    return 'kira-kira $factor berbanding biasa';
   }
 
   @override
@@ -25707,12 +25707,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kRiderLiveMapEveryoneSees(String company) {
-    return 'Semua orang di $company boleh melihat perjalanan ini pada peta mereka sehingga turun.';
+    return 'Semua orang di $company boleh melihat perjalanan ini pada peta mereka sehingga tiba di tempat turun.';
   }
 
   @override
   String kRiderLiveMapAdminsSee(String company) {
-    return 'Pentadbir perjalanan di $company boleh melihat perjalanan ini pada peta mereka sehingga turun.';
+    return 'Pentadbir perjalanan di $company boleh melihat perjalanan ini pada peta mereka sehingga tiba di tempat turun.';
   }
 
   @override
@@ -25767,7 +25767,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kStoreReviewPermCallsWhy =>
-      'GET.ride mempunyai panggilan dalam aplikasi sendiri, jadi nombor telefon anda kekal peribadi. Anda boleh menghubungi pemandu atau penumpang anda tentang tempat ambil, dan pasukan sokongan kami.\n\nKegunaannya:\n• Mengekalkan panggilan bersambung apabila anda beralih ke aplikasi lain, seperti peta atau mesej, atau apabila skrin dimatikan.\n• Mendering untuk panggilan daripada pemandu atau penumpang anda, seperti panggilan telefon biasa, walaupun GET.ride berada di latar belakang.\n• Memastikan mikrofon dan pembesar suara berfungsi untuk panggilan itu sahaja.\n\nApa yang anda akan lihat: telefon anda menunjukkan bahawa panggilan GET.ride sedang berlangsung selagi ia berjalan.\n\nBila ia berhenti: sebaik sahaja panggilan tamat. Tiada apa yang berjalan untuk panggilan apabila tiada panggilan.\n\nSiapa yang boleh mendengarnya: hanya anda dan orang dalam panggilan. Panggilan tidak dirakam (Perlindungan audio, jika anda atau pemandu anda menghidupkannya, merakam bunyi dalam kereta semasa perjalanan: lihat Mikrofon).';
+      'GET.ride mempunyai panggilan dalam aplikasi sendiri, jadi nombor telefon anda kekal peribadi. Anda boleh menghubungi pemandu atau penumpang anda tentang tempat ambil, dan pasukan sokongan kami.\n\nKegunaannya:\n• Mengekalkan panggilan bersambung apabila anda beralih ke aplikasi lain, seperti peta atau mesej, atau apabila skrin dimatikan.\n• Berdering apabila ada panggilan daripada pemandu atau penumpang anda, seperti panggilan telefon biasa, walaupun GET.ride berada di latar belakang.\n• Memastikan mikrofon dan pembesar suara berfungsi untuk panggilan itu sahaja.\n\nApa yang anda akan lihat: telefon anda menunjukkan bahawa panggilan GET.ride sedang berlangsung selagi ia berjalan.\n\nBila ia berhenti: sebaik sahaja panggilan tamat. Tiada apa yang berjalan untuk panggilan apabila tiada panggilan.\n\nSiapa yang boleh mendengarnya: hanya anda dan orang dalam panggilan. Panggilan tidak dirakam (Perlindungan audio, jika anda atau pemandu anda menghidupkannya, merakam bunyi dalam kereta semasa perjalanan: lihat Mikrofon).';
 
   @override
   String get kStoreReviewPermPhotosTitle => 'Foto dan fail';
@@ -25781,7 +25781,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kStoreReviewPermLocalNetworkWhy =>
-      'iPhone sahaja, untuk pemandu: untuk menyambung ke pembaca OBD-II Wi-Fi atau pencetak resit Wi-Fi dalam kenderaan, untuk Meter Digital.\n\nBila ia berjalan: hanya semasa anda menyambung atau menggunakan peranti sedemikian. Tiada apa lagi dalam rangkaian anda yang dibaca.\n\nPilihan anda: jika anda menolak, gunakan pembaca atau pencetak Bluetooth, atau tidak menggunakan langsung.';
+      'iPhone sahaja, untuk pemandu: untuk menyambung ke pembaca OBD-II Wi-Fi atau pencetak resit Wi-Fi dalam kenderaan, untuk Meter Digital.\n\nBila ia berjalan: hanya semasa anda menyambung atau menggunakan peranti sedemikian. Tiada apa lagi dalam rangkaian anda yang dibaca.\n\nPilihan anda: jika anda menolak, gunakan pembaca atau pencetak Bluetooth, atau tanpa kedua-duanya.';
 
   @override
   String get kStoreReviewTourRiderHomeTitle => 'Laman utama';
@@ -25841,7 +25841,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptBody =>
-      'Pada akhirnya anda membayar (simulasi di sini), menilai pemandu, dan resit disimpan di bawah Trips.';
+      'Pada akhirnya anda membayar (simulasi di sini), menilai pemandu, dan resit disimpan di bawah Sejarah perjalanan.';
 
   @override
   String get kStoreReviewTourRiderScheduledRidesTitle => 'Perjalanan berjadual';
@@ -26223,7 +26223,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kCoinTradeRateUnavailable =>
-      'Kadar coin tidak tersedia. Cuba lagi.';
+      'Kadar syiling tidak tersedia. Cuba lagi.';
 
   @override
   String get kCoinTradeTooSmall => 'Jumlah terlalu kecil untuk didagangkan.';
@@ -26250,7 +26250,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kCoinTradeNotSetUp =>
-      'Dagangan coin belum disediakan pada pelayan ini.';
+      'Dagangan syiling belum disediakan pada pelayan ini.';
 
   @override
   String get kCoinTradeFailed => 'Dagangan gagal. Sila cuba lagi.';
@@ -26290,7 +26290,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kRideCancelWrongCar => 'Kereta tidak sepadan';
 
   @override
-  String get kRideCancelChangedPlans => 'Tukar rancangan';
+  String get kRideCancelChangedPlans => 'Rancangan berubah';
 
   @override
   String get kRideCancelBookedByMistake => 'Tertempah secara tidak sengaja';
@@ -26317,7 +26317,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kRideCancelNoOffers => 'Tiada tawaran daripada pemandu';
 
   @override
-  String get kRideCancelBetterAlternative => 'Jumpa pilihan lebih baik';
+  String get kRideCancelBetterAlternative => 'Menemui pilihan yang lebih baik';
 
   @override
   String get kRideCancelPassengerNoShow => 'Penumpang tidak muncul';
@@ -26533,7 +26533,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kDeliveryAddonsCodMax(String amount) {
-    return 'Bayar semasa serahan sehingga $amount sebungkus di sini.';
+    return 'Bayar semasa serahan sehingga $amount setiap bungkusan di sini.';
   }
 
   @override
@@ -26557,7 +26557,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kDeliveryAddonsRoundTripNote(String price) {
-    return 'Kembali ke tempat ambil selepas tempat turun, $price. Contohnya, pulangkan peti kosong atau dokumen yang ditandatangani';
+    return 'Kembali ke tempat ambil selepas penghantaran, $price. Contohnya, pulangkan peti kosong atau dokumen yang ditandatangani';
   }
 
   @override
@@ -26724,7 +26724,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kTripCardDrvDropOffAt(String time) {
-    return 'Turun pada $time';
+    return 'Turunkan penumpang pada $time';
   }
 
   @override
@@ -26782,7 +26782,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kTripCardDriverPicksUpIn(String driver, String minutes) {
-    return '$driver ambil dalam $minutes min';
+    return '$driver akan ambil dalam $minutes min';
   }
 
   @override
@@ -26927,16 +26927,16 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get kSigninChecksRoleStandAdmin => 'pentadbir stesen';
+  String get kSigninChecksRoleStandAdmin => 'pentadbir perhentian';
 
   @override
   String get kSigninChecksRoleFleetOwner => 'pemilik armada';
 
   @override
-  String get kSigninChecksRoleStandStaff => 'kakitangan stesen';
+  String get kSigninChecksRoleStandStaff => 'kakitangan perhentian';
 
   @override
-  String get kSigninChecksRoleDispatch => 'penghantar';
+  String get kSigninChecksRoleDispatch => 'petugas penghantaran';
 
   @override
   String get kSigninChecksLineId => 'ID';
@@ -27012,7 +27012,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kObdVehicleSilent =>
-      'Pembaca disambungkan, tetapi kenderaan tidak menjawab OBD-II standard. Kebanyakan kereta elektrik tidak menjawab: ia menyimpan bateri, jarak dan odometer dalam data khusus pembuatnya sendiri. Pada kereta berenjin, hidupkan pencucuhan (atau kereta ke Ready) dan ia akan mula menjawab.';
+      'Pembaca disambungkan, tetapi kenderaan tidak menjawab OBD-II standard. Kebanyakan kereta elektrik tidak menjawab: ia menyimpan bateri, jarak dan odometer dalam data khusus pembuatnya sendiri. Pada kereta berenjin, hidupkan pencucuhan (atau tetapkan kereta kepada Ready) dan ia akan mula menjawab.';
 
   @override
   String get kEvProfileSignalSoc => 'Bateri';
@@ -27066,25 +27066,25 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kVehicleInfoCountryChina => 'China';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'Perancis';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'Jerman';
 
   @override
   String get kVehicleInfoCountryIndonesia => 'Indonesia';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'Itali';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'Jepun';
 
   @override
   String get kVehicleInfoCountryMalaysia => 'Malaysia';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'Korea Selatan';
 
   @override
   String get kVehicleInfoCountryThailand => 'Thailand';
@@ -27093,7 +27093,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'Amerika Syarikat';
 
   @override
   String get kVehicleInfoDtcStored => 'Kod tersimpan';
@@ -27439,12 +27439,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityToCitySeatsAtLeast(String amount) {
-    return 'Satu tempat duduk sekurang-kurangnya $amount.';
+    return 'Harga satu tempat duduk sekurang-kurangnya $amount.';
   }
 
   @override
   String kCityToCitySeatsAtMost(String amount) {
-    return 'Satu tempat duduk paling banyak $amount.';
+    return 'Harga satu tempat duduk paling tinggi $amount.';
   }
 
   @override
@@ -27462,7 +27462,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityToCitySeatsDoorLine(String km, String perKm) {
-    return 'Ambil di pintu dalam $km km (+ $perKm sekm)';
+    return 'Ambil di depan pintu dalam lingkungan $km km (+ $perKm setiap km)';
   }
 
   @override
@@ -27516,7 +27516,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityToCitySeatsYouKeep(String amount, String pct) {
-    return 'Anda simpan $amount selepas komisen City to City $pct%.';
+    return 'Anda menerima $amount selepas komisen City to City $pct%.';
   }
 
   @override
@@ -27568,12 +27568,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityToCitySeatsDoorPickup(String clock, String place) {
-    return '${clock}Pintu: $place';
+    return '${clock}Depan pintu: $place';
   }
 
   @override
   String kCityToCitySeatsDoorPickupKm(String clock, String place, String km) {
-    return '${clock}Pintu: $place, $km km dari laluan';
+    return '${clock}Depan pintu: $place, $km km dari laluan';
   }
 
   @override
@@ -27607,10 +27607,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kCityToCitySeatsTagInstant => 'Segera';
 
   @override
-  String get kCityToCitySeatsTagDriverApproves => 'Pemandu meluluskan';
+  String get kCityToCitySeatsTagDriverApproves => 'Perlu kelulusan pemandu';
 
   @override
-  String get kCityToCitySeatsTagDoorPickup => 'Ambil di pintu';
+  String get kCityToCitySeatsTagDoorPickup => 'Ambil di depan pintu';
 
   @override
   String get kCityToCitySeatsTagTakesParcels => 'Terima bungkusan';
@@ -27630,16 +27630,16 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kCityToCitySeatsJoinInstant =>
-      'Segera: ditempah apabila anda ketik';
+      'Segera: ditempah sebaik sahaja anda mengetik';
 
   @override
   String kCityToCitySeatsJoinApproveOne(String hours) {
-    return 'Pemandu meluluskan: anda akan dimaklumkan dalam $hours jam';
+    return 'Pemandu perlu meluluskan: anda akan dimaklumkan dalam tempoh $hours jam';
   }
 
   @override
   String kCityToCitySeatsJoinApproveMany(String hours) {
-    return 'Pemandu meluluskan: anda akan dimaklumkan dalam $hours jam';
+    return 'Pemandu perlu meluluskan: anda akan dimaklumkan dalam tempoh $hours jam';
   }
 
   @override
@@ -27695,7 +27695,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityToCitySeatsDoorNote(String km, String extra) {
-    return 'Ambil di pintu · $km km dari laluan · + $extra';
+    return 'Ambil di depan pintu · $km km dari laluan · + $extra';
   }
 
   @override
@@ -27817,7 +27817,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kMyRideSeenToday => 'Dilihat hari ini';
 
   @override
-  String get kMyRideAway => 'Tiada';
+  String get kMyRideAway => 'Tidak aktif';
 
   @override
   String get kMyRideInvalidCode =>
@@ -27867,7 +27867,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kMygigDeliveryLarge => 'Besar';
 
   @override
-  String get kMygigDeliveryBulky => 'Pukal';
+  String get kMygigDeliveryBulky => 'Sangat besar';
 
   @override
   String get kMygigDeliverySmallHint =>
@@ -27948,7 +27948,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get kMygigDeliveryLineRounded => 'Dibundarkan';
+  String get kMygigDeliveryLineRounded => 'Dibundarkan ke atas';
 
   @override
   String get kMygigDeliveryChooseWhat => 'Pilih apa yang dihantar.';
@@ -27972,11 +27972,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kMygigDeliveryNoRecipientPays =>
-      'Anda tidak menerima penerima bayar (Tetapan penghantaran).';
+      'Anda tidak menerima pilihan penerima bayar (Tetapan penghantaran).';
 
   @override
   String get kMygigDeliveryRecipientPaysOff =>
-      'get.ride telah mematikan penerima bayar.';
+      'get.ride telah mematikan pilihan penerima bayar.';
 
   @override
   String get kMygigDeliveryBusinessPays =>
@@ -28281,7 +28281,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kPartnerRemoteActionGoOffline =>
-      'Sokongan meminta anda keluar dari talian';
+      'Sokongan meminta anda bertukar ke luar talian';
 
   @override
   String get kPartnerRemoteActionUseVehicle =>
@@ -28722,7 +28722,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Menunggu bermula pada masa yang ditempah';
 
   @override
-  String get kCityRideExtrasWaitingCapped => 'Caj menunggu (pada maksimum)';
+  String get kCityRideExtrasWaitingCapped => 'Caj menunggu (sudah maksimum)';
 
   @override
   String get kCityRideExtrasWaitingRunning => 'Caj menunggu sedang berjalan';
@@ -28732,7 +28732,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityRideExtrasFreeLeft(String time) {
-    return '$time percuma lagi';
+    return 'Baki masa percuma $time';
   }
 
   @override
@@ -28742,7 +28742,7 @@ class AppLocalizationsMs extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Menunggu $minutes min. Percuma $free min, kemudian $perMinute seminit, sehingga $cap.';
+    return 'Telah menunggu $minutes min. Percuma $free min, kemudian $perMinute seminit, sehingga $cap.';
   }
 
   @override
@@ -28945,7 +28945,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kFareInfoPerKm(String amount) {
-    return 'Tambang sekm: $amount';
+    return 'Tambang setiap km: $amount';
   }
 
   @override
@@ -29055,10 +29055,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kLivenessFaceInFrame => 'Letakkan wajah anda dalam bingkai';
 
   @override
-  String get kLivenessOnlyYou => 'Hanya anda dalam gambar, ya';
+  String get kLivenessOnlyYou => 'Pastikan hanya anda dalam gambar';
 
   @override
-  String get kLivenessCloser => 'Dekat sedikit';
+  String get kLivenessCloser => 'Dekatkan sedikit';
 
   @override
   String get kLivenessLookStraight => 'Pandang terus ke kamera';
@@ -29304,10 +29304,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kPermitsStatusWith => 'Ada permit';
 
   @override
-  String get kPermitsStatusWithout => 'Tiada';
+  String get kPermitsStatusWithout => 'Tiada permit';
 
   @override
-  String get kPermitsStatusBypass => 'Kecualian';
+  String get kPermitsStatusBypass => 'Pengecualian';
 
   @override
   String get kPermitsStatusExpired => 'Tamat tempoh';
@@ -29336,7 +29336,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kPermitsBypassUntil(String date) {
-    return 'Kecualian sehingga $date';
+    return 'Pengecualian sehingga $date';
   }
 
   @override
@@ -29388,7 +29388,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kPermitsUploadInDocuments => 'Muat naiknya dalam Dokumen.';
 
   @override
-  String get kRaiseNudgeFewDrivers => 'Sedikit pemandu berhampiran';
+  String get kRaiseNudgeFewDrivers => 'Tidak banyak pemandu berhampiran';
 
   @override
   String kRaiseNudgeNearestDriver(String minutes) {
@@ -29656,7 +29656,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kTripChargesTooBig(String max) {
-    return 'Satu caj paling banyak $max.';
+    return 'Setiap caj tidak boleh melebihi $max.';
   }
 
   @override
@@ -29977,7 +29977,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kTelematicsTaxiMeter => 'Teksi (meter)';
 
   @override
-  String get kTelematicsStandOrder => 'Pesanan stesen';
+  String get kTelematicsStandOrder => 'Tempahan perhentian';
 
   @override
   String get kTelematicsAirportQueue => 'Barisan lapangan terbang';
@@ -30118,7 +30118,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kMygigExtrasStatusDoneKept(String driver, String amount) {
-    return 'Diserahkan kepada $driver. Anda simpan $amount kerana datang ke tempat ambil.';
+    return 'Diserahkan kepada $driver. Anda menerima $amount untuk perjalanan ke tempat ambil.';
   }
 
   @override
@@ -30209,7 +30209,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kMygigExtrasTipMax(String amount) {
-    return 'Tip paling banyak $amount.';
+    return 'Tip maksimum ialah $amount.';
   }
 
   @override
@@ -30733,7 +30733,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kFamilyErrAlreadyMember =>
-      'Anda sudah berada dalam satu Family. Keluar dahulu.';
+      'Anda sudah berada dalam satu Family. Keluar daripadanya dahulu.';
 
   @override
   String get kFamilyErrCantInvite => 'Nombor ini tidak boleh dijemput.';
@@ -30789,7 +30789,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kFamilyErrFixed =>
-      'Untuk siapa perjalanan ini tidak boleh ditukar.';
+      'Penumpang bagi perjalanan ini tidak boleh ditukar.';
 
   @override
   String get kFamilyErrBusiness =>
@@ -30819,7 +30819,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kFamilyChildProfile =>
-      'Profil kanak-kanak · anda tempah perjalanan mereka';
+      'Profil kanak-kanak · anda menempah perjalanan mereka';
 
   @override
   String get kFamilyOnARideShared => 'Dalam perjalanan · dikongsi dengan anda';
@@ -30907,7 +30907,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kDispatchRepositoryAlreadyAdmin =>
-      'Mereka sudah menjadi admin perhentian di situ.';
+      'Mereka sudah menjadi pentadbir perhentian di situ.';
 
   @override
   String get kDispatchRepositorySelf =>
@@ -30931,10 +30931,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pautan dibuat sebaik sahaja tambang diketahui.';
 
   @override
-  String get kDispatchRepositoryAlreadyPaid => 'Pesanan ini sudah dibayar.';
+  String get kDispatchRepositoryAlreadyPaid => 'Tempahan ini sudah dibayar.';
 
   @override
-  String get kDispatchRepositoryOrderClosed => 'Pesanan ini sudah ditutup.';
+  String get kDispatchRepositoryOrderClosed => 'Tempahan ini sudah ditutup.';
 
   @override
   String get kDispatchRepositoryGatewayNeedsForm =>
@@ -31350,11 +31350,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kPartnerOnboardingServiceDocuments => 'Dokumen perkhidmatan';
 
   @override
-  String get kPartnerOnboardingPendingApproval => 'Menunggu kelulusan admin';
+  String get kPartnerOnboardingPendingApproval =>
+      'Menunggu kelulusan pentadbir';
 
   @override
   String get kPartnerOnboardingTypesLocked =>
-      'Akaun anda telah diluluskan, jadi jenis Partner Service anda tidak boleh ditukar di sini. Hubungi sokongan untuk menambah atau menukarnya: admin akan menyemaknya dahulu.';
+      'Akaun anda telah diluluskan, jadi jenis Partner Service anda tidak boleh ditukar di sini. Hubungi sokongan untuk menambah atau menukarnya: pentadbir akan menyemaknya dahulu.';
 
   @override
   String kPartnerOnboardingRequiredFor(String type) {
@@ -31400,7 +31401,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kRegistrationRulesIdMypr(String number) {
-    return 'ID anda ialah MyPR$number: pemastautin tetap bukan warganegara.';
+    return 'ID anda ialah MyPR$number: penduduk tetap bukan warganegara.';
   }
 
   @override
@@ -31479,7 +31480,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kRegistrationRulesMissing(String items) {
-    return 'Tiada: $items.';
+    return 'Belum ada: $items.';
   }
 
   @override
@@ -31693,10 +31694,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kUserGuideTheTabsBody =>
-      'Perjalanan untuk menempah perjalanan, Sejarah menyenaraikan sejarah anda, Dompet menyimpan baki anda, Pandu untuk rakan kongsi, dan Akaun mengandungi profil, keselamatan dan tetapan anda.';
+      'Perjalanan untuk menempah perjalanan, Sejarah perjalanan menyenaraikan perjalanan lepas anda, Dompet menyimpan baki anda, Pandu untuk rakan kongsi, dan Akaun mengandungi profil, keselamatan dan tetapan anda.';
 
   @override
-  String get kUserGuideSectionRiding => 'Menaiki';
+  String get kUserGuideSectionRiding => 'Sebagai penumpang';
 
   @override
   String get kUserGuideBookingARideTitle => 'Menempah perjalanan';
@@ -31789,14 +31790,14 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kUserGuideBecomingAPartnerBody =>
-      'Di Pandu, ketik Mula dan tambah butiran, dokumen dan kenderaan anda. Anda boleh mengambil tugasan sebaik sahaja admin meluluskan akaun anda.';
+      'Di Pandu, ketik Mula dan tambah butiran, dokumen dan kenderaan anda. Anda boleh mengambil tugasan sebaik sahaja pentadbir meluluskan akaun anda.';
 
   @override
   String get kUserGuideTakingRequestsTitle => 'Menerima permintaan';
 
   @override
   String get kUserGuideTakingRequestsBody =>
-      'Pergi dalam talian untuk melihat permintaan terbuka, yang terdekat dahulu. Terima satu, atau tawarkan harga anda sendiri jika penumpang membenarkannya. Terima automatik mengambil permintaan baharu untuk anda.';
+      'Masuk dalam talian untuk melihat permintaan terbuka, yang terdekat dahulu. Terima satu, atau tawarkan harga anda sendiri jika penumpang membenarkannya. Terima automatik mengambil permintaan baharu untuk anda.';
 
   @override
   String get kUserGuideDestinationModeTitle => 'Mod destinasi';
@@ -31810,7 +31811,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kUserGuideOnATripBody =>
-      'Navigasi membuka aplikasi navigasi pilihan anda (Tetapan > Aplikasi navigasi). Tandakan sudah tiba, semak kod perjalanan penumpang, mula dan selesaikan perjalanan. Komisen dicaj ke GET.credit apabila perjalanan selesai.';
+      'Navigasi membuka aplikasi navigasi pilihan anda (Tetapan > Aplikasi navigasi). Tandakan sudah tiba, semak kod perjalanan penumpang, mulakan dan selesaikan perjalanan. Komisen dicaj ke GET.credit apabila perjalanan selesai.';
 
   @override
   String get kUserGuideSharedVehiclesTitle => 'Kenderaan dikongsi';
@@ -31897,7 +31898,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kDispatchPerOrder(String amount) {
-    return 'RM $amount setiap pesanan';
+    return 'RM $amount setiap tempahan';
   }
 
   @override
@@ -31933,7 +31934,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kDispatchCreditTopUp =>
-      'Tambah nilai untuk menghantar pesanan bayar di kaunter';
+      'Tambah nilai untuk menghantar tempahan bayar di kaunter';
 
   @override
   String kDispatchCredit(String balance) {
@@ -31955,7 +31956,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kDispatchClosedGroup => 'Kumpulan tertutup';
 
   @override
-  String get kDispatchClosedGroupHow => 'Hanya ahlinya mendapat pesanan.';
+  String get kDispatchClosedGroupHow => 'Hanya ahlinya menerima tempahan.';
 
   @override
   String get kDispatchOpenGroup => 'Kumpulan terbuka';
@@ -32074,7 +32075,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kDispatchWaitingForDriver => 'Menunggu pemandu';
 
   @override
-  String get kDispatchDriverComing => 'Pemandu akan datang';
+  String get kDispatchDriverComing => 'Pemandu sedang datang';
 
   @override
   String get kDispatchOnTheWay => 'Dalam perjalanan';
@@ -32143,7 +32144,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kDispatchNoGateway =>
-      'Tiada gerbang pembayaran ditetapkan · terima di kaunter';
+      'Tiada gerbang pembayaran ditetapkan · terima bayaran di kaunter';
 
   @override
   String get kDispatchPayLinkPaid => 'Pautan bayar · Dibayar';
@@ -32171,7 +32172,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get kDispatchComing => 'Akan datang';
+  String get kDispatchComing => 'Sedang datang';
 
   @override
   String get kDispatchAtStand => 'Di perhentian';
@@ -32183,7 +32184,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kDispatchCancelled => 'Dibatalkan';
 
   @override
-  String get kDispatchFree => 'Kosong';
+  String get kDispatchFree => 'Tersedia';
 
   @override
   String get kDispatchOnATrip => 'Dalam perjalanan';
@@ -32211,7 +32212,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kDispatchSayWhere => 'Nyatakan destinasi pelanggan.';
 
   @override
-  String get kDispatchPassengersRange => 'Penumpang ialah 1 hingga 20.';
+  String get kDispatchPassengersRange =>
+      'Bilangan penumpang mestilah 1 hingga 20.';
 
   @override
   String get kDispatchPhoneWrong => 'Nombor telefon itu nampaknya tidak betul.';
@@ -32241,7 +32243,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kDispatchStandOrder(String group) {
-    return 'Pesanan perhentian · $group';
+    return 'Tempahan perhentian · $group';
   }
 
   @override
@@ -32265,7 +32267,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kDispatchFleetOwner => 'pemilik armada';
 
   @override
-  String get kDispatchAnAdmin => 'seorang admin';
+  String get kDispatchAnAdmin => 'seorang pentadbir';
 
   @override
   String get wCommonCancel => 'Batal';
@@ -32493,7 +32495,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get wCommonGoOfflineToBook =>
-      'Pergi luar talian untuk menempah perjalanan.';
+      'Tukar ke luar talian untuk menempah perjalanan.';
 
   @override
   String get wCommonSomethingWentWrong => 'Ada sesuatu yang tidak kena';
@@ -32744,7 +32746,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pemandu anda perlu menerima tempat turun dan tambang baharu dahulu.';
 
   @override
-  String get wDropChangePromptKeep => 'Kekalkan asal';
+  String get wDropChangePromptKeep => 'Kekalkan yang asal';
 
   @override
   String get wDropChangePromptRequest => 'Minta perubahan';
@@ -32967,7 +32969,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get wPermitBoardViewNoTemporaryBody =>
-      'Kenderaan yang dibenarkan dalam talian tanpa permit untuk seketika dipaparkan di sini.';
+      'Kenderaan yang dibenarkan masuk dalam talian tanpa permit untuk seketika dipaparkan di sini.';
 
   @override
   String get wPermitBoardViewNoApproved => 'Tiada permit diluluskan';
@@ -33002,7 +33004,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String wPermitBoardViewEndBody(String vehicle) {
-    return '$vehicle akan memerlukan permitnya untuk dalam talian semula. Pemandu akan dimaklumkan.';
+    return '$vehicle akan memerlukan permitnya untuk masuk dalam talian semula. Pemandu akan dimaklumkan.';
   }
 
   @override
@@ -33025,7 +33027,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokeBody(String vehicle) {
-    return 'Ia dikeluarkan daripada $vehicle. Jika permit diperlukan, pemandu tidak boleh dalam talian sehingga permit baharu dimuat naik atau pengecualian diberikan. Pemandu akan dimaklumkan.';
+    return 'Ia dikeluarkan daripada $vehicle. Jika permit diperlukan, pemandu tidak boleh masuk dalam talian sehingga permit baharu dimuat naik atau pengecualian diberikan. Pemandu akan dimaklumkan.';
   }
 
   @override
@@ -33147,12 +33149,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String wPermitBoardViewRevokeDaysBody(String permit, String vehicle) {
-    return '$permit dikeluarkan dan $vehicle boleh dalam talian tanpanya selama:';
+    return '$permit dikeluarkan dan $vehicle boleh masuk dalam talian tanpanya selama:';
   }
 
   @override
   String wPermitBoardViewExemptDaysBody(String vehicle) {
-    return '$vehicle boleh dalam talian tanpa permitnya selama:';
+    return '$vehicle boleh masuk dalam talian tanpa permitnya selama:';
   }
 
   @override
@@ -33189,11 +33191,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get authPasskeyFailureDomainNotAssociated =>
-      'Aplikasi ini belum disediakan untuk kunci laluan pada sistem ini. Ia ialah tetapan pada laman, bukan sesuatu yang anda lakukan. Sila beritahu sokongan GET.ride, dan log masuk dengan PIN anda buat masa ini.';
+      'Aplikasi ini belum disediakan untuk kunci laluan pada sistem ini. Ini berpunca daripada tetapan pada laman, bukan sesuatu yang anda lakukan. Sila beritahu sokongan GET.ride, dan log masuk dengan PIN anda buat masa ini.';
 
   @override
   String get authPasskeyFailureSiteMismatch =>
-      'Pelayar anda menolak kunci laluan: tetapan kunci laluan laman ini tidak sepadan dengan alamatnya. Ia ialah tetapan pada laman, bukan sesuatu yang anda lakukan. Sila beritahu sokongan GET.ride, dan log masuk dengan PIN anda buat masa ini.';
+      'Pelayar anda menolak kunci laluan: tetapan kunci laluan laman ini tidak sepadan dengan alamatnya. Ini berpunca daripada tetapan pada laman, bukan sesuatu yang anda lakukan. Sila beritahu sokongan GET.ride, dan log masuk dengan PIN anda buat masa ini.';
 
   @override
   String get authPasskeyFailureAlreadySaved =>
@@ -33275,7 +33277,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String authPasskeyNativeUnreadable(String detail) {
-    return 'Semakan keselamatan tidak dapat disediakan, kerana sistem ini menghantar sesuatu yang tidak dapat dibaca oleh aplikasi ini ($detail). Ia ialah kerosakan pada laman, bukan sesuatu yang anda lakukan: sila beritahu sokongan GET.ride, dan log masuk dengan PIN anda buat masa ini.';
+    return 'Semakan keselamatan tidak dapat disediakan, kerana sistem ini menghantar sesuatu yang tidak dapat dibaca oleh aplikasi ini ($detail). Ini ialah kerosakan pada laman, bukan sesuatu yang anda lakukan: sila beritahu sokongan GET.ride, dan log masuk dengan PIN anda buat masa ini.';
   }
 
   @override
@@ -33295,7 +33297,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get setMapSettingsCardRememberOverlaysHint =>
-      'Kawasan sibuk, Orang saya dan Pasukan kekal seperti yang anda tinggalkan.';
+      'Kawasan sibuk, Keluarga saya dan Pasukan kekal seperti yang anda tinggalkan.';
 
   @override
   String get setRulesTermsCardTitle => 'Peraturan & terma';
@@ -33337,11 +33339,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get setNavigationAppCardWazeHint =>
-      'Membuka Waze jika dipasang, jika tidak laman web Waze.';
+      'Membuka Waze jika dipasang; jika tidak, laman web Waze.';
 
   @override
   String get setShowLocationScreenWhen =>
-      'dari saat pemandu menerima sehingga diambil, semasa GET.ride dibuka';
+      'dari saat pemandu menerima sehingga anda diambil, semasa GET.ride dibuka';
 
   @override
   String setShowLocationScreenExplanation(String when) {
@@ -33360,7 +33362,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get setShowLocationScreenWhenBody =>
-      'Ia bermula apabila pemandu menerima dan berhenti semasa diambil. Ia hanya dihantar semasa GET.ride dibuka; kedudukan yang lebih daripada seminit tidak ditunjukkan.';
+      'Ia bermula apabila pemandu menerima dan berhenti apabila anda diambil. Ia hanya dihantar semasa GET.ride dibuka; kedudukan yang berusia lebih daripada seminit tidak ditunjukkan.';
 
   @override
   String get setShowLocationScreenTripTitle => 'Semasa perjalanan';
@@ -33374,7 +33376,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get setShowLocationScreenKeptBody =>
-      'Kedudukan terakhir yang dihantar kekal bersama perjalanan, seperti tempat ambil dan tempat turunnya. Mematikan ini sebelum diambil akan membuangnya daripada perjalanan serta-merta.';
+      'Kedudukan terakhir yang dihantar kekal bersama perjalanan, seperti tempat ambil dan tempat turunnya. Mematikan ini sebelum anda diambil akan membuangnya daripada perjalanan serta-merta.';
 
   @override
   String get setShowLocationScreenHowItsShared => 'Cara ia dikongsi';
@@ -33647,7 +33649,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get setChangePinScreenUseNextTimeMayText =>
-      'Gunakannya apabila anda log masuk kali seterusnya. Kami mungkin menghantar kod sekali melalui SMS untuk mengesahkan ia anda.';
+      'Gunakannya apabila anda log masuk kali seterusnya. Kami mungkin menghantar kod sekali melalui SMS untuk mengesahkan identiti anda.';
 
   @override
   String get setChangePinScreenClose => 'Tutup';
@@ -33711,7 +33713,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Simpan kunci laluan pada peranti ini';
 
   @override
-  String get setPasskeysScreenSavedList => 'Kunci laluan disimpan';
+  String get setPasskeysScreenSavedList => 'Kunci laluan yang disimpan';
 
   @override
   String get setPasskeysScreenNoneYet => 'Belum ada.';
@@ -33766,7 +33768,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get setDeleteAccountScreenQuestion => 'Padam akaun GET.ride anda?';
 
   @override
-  String get setDeleteAccountScreenReason => 'Kenapa anda pergi? (pilihan)';
+  String get setDeleteAccountScreenReason =>
+      'Kenapa anda ingin keluar? (pilihan)';
 
   @override
   String get setDeleteAccountScreenActiveRide =>
@@ -33786,7 +33789,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get setDeleteAccountScreenPinBody =>
-      'Sahkan ia anda untuk memadam akaun anda. Ini tidak boleh dibuat asal.';
+      'Sahkan identiti anda untuk memadam akaun anda. Tindakan ini tidak boleh dibuat asal.';
 
   @override
   String get setDeleteAccountScreenCodeBodyYourNumber =>
@@ -33914,7 +33917,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get setDeleteAccountWebScreenTextMeCode => 'Hantar kod kepada saya';
 
   @override
-  String get setDeleteAccountWebScreenReason => 'Kenapa anda pergi? (pilihan)';
+  String get setDeleteAccountWebScreenReason =>
+      'Kenapa anda ingin keluar? (pilihan)';
 
   @override
   String get setDeleteAccountWebScreenNewCode => 'Hantar kod baharu';
@@ -33945,7 +33949,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String setDeleteAccountWebScreenDeletedOn(String date) {
-    return 'Akaun GET.ride anda akan dipadam pada $date. Kami telah melog keluarnya pada setiap peranti. Ubah fikiran? Log masuk ke GET.ride semula sebelum itu dan permintaan dibatalkan.';
+    return 'Akaun GET.ride anda akan dipadam pada $date. Kami telah melog keluarnya pada setiap peranti. Berubah fikiran? Log masuk ke GET.ride semula sebelum itu dan permintaan dibatalkan.';
   }
 
   @override
@@ -33960,7 +33964,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get mTripsScreenScheduledTab => 'Berjadual';
 
   @override
-  String get mCancelledCountdownClosing => 'Menutup';
+  String get mCancelledCountdownClosing => 'Ditutup';
 
   @override
   String mCancelledCountdownIn(String label, String seconds) {
@@ -34000,17 +34004,17 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String mCityCancelPartsFeeNoteCourier(String fee) {
-    return 'Kurier anda berada di tempat ambil: membatalkan sekarang dikenakan $fee, ditambah pada permintaan anda yang seterusnya.';
+    return 'Kurier anda berada di tempat ambil: pembatalan sekarang dikenakan $fee, ditambah pada permintaan anda yang seterusnya.';
   }
 
   @override
   String mCityCancelPartsFeeNoteDriver(String fee) {
-    return 'Pemandu anda berada di tempat ambil: membatalkan sekarang dikenakan $fee, ditambah pada permintaan anda yang seterusnya.';
+    return 'Pemandu anda berada di tempat ambil: pembatalan sekarang dikenakan $fee, ditambah pada permintaan anda yang seterusnya.';
   }
 
   @override
   String mCityCancelPartsFeeNote(String fee) {
-    return 'Membatalkan sekarang dikenakan $fee, dibayar kepada pemandu anda daripada GET.wallet (atau ditambah pada perjalanan anda yang seterusnya). \"Pemandu tidak bergerak\" dan \"Kereta tidak sepadan\" sentiasa percuma.';
+    return 'Pembatalan sekarang dikenakan $fee, dibayar kepada pemandu anda daripada GET.wallet (atau ditambah pada perjalanan anda yang seterusnya). \"Pemandu tidak bergerak\" dan \"Kereta tidak sepadan\" sentiasa percuma.';
   }
 
   @override
@@ -34022,7 +34026,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String mCityCancelPartsNoShowBodyFee(String fee) {
-    return 'Perjalanan tamat sebagai tidak hadir. Penumpang membayar yuran tidak hadir sebanyak $fee, dibayar kepada anda tolak komisen.';
+    return 'Perjalanan tamat sebagai tidak hadir. Penumpang membayar yuran tidak hadir sebanyak $fee, dibayar kepada anda selepas ditolak komisen.';
   }
 
   @override
@@ -34205,7 +34209,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get mBookForSheetTitle => 'Siapa yang menaiki?';
+  String get mBookForSheetTitle => 'Untuk siapa perjalanan ini?';
 
   @override
   String get mBookForSheetIntro =>
@@ -34215,11 +34219,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get mBookForSheetFamily => 'Family anda';
 
   @override
-  String get mBookForSheetAdult => 'Orang dewasa menaiki bersama mereka';
+  String get mBookForSheetAdult => 'Seorang dewasa menemani mereka';
 
   @override
   String mBookForSheetTooYoung(String name) {
-    return '$name terlalu muda untuk menaiki seorang diri.';
+    return '$name terlalu muda untuk menaiki kenderaan seorang diri.';
   }
 
   @override
@@ -34392,7 +34396,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String mHirePartsWaitingRider(String time) {
-    return 'Menunggu penumpang untuk $time lagi.';
+    return 'Menunggu jawapan penumpang untuk tambahan $time.';
   }
 
   @override
@@ -34508,7 +34512,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get mMultiHirePartsTakeEveryDay => 'Ambil setiap hari';
+  String get mMultiHirePartsTakeEveryDay => 'Terima setiap hari';
 
   @override
   String mCourierPartsParcel(String size) {
@@ -34581,7 +34585,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get mFreightPartsAskToCancel => 'Minta untuk membatalkan';
 
   @override
-  String get mFreightPartsSenderAsked => 'Pengirim telah diminta.';
+  String get mFreightPartsSenderAsked => 'Pengirim telah ditanya.';
 
   @override
   String mFreightPartsAgain(String label) {
@@ -34628,7 +34632,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get mCityExtrasPartsCashTip =>
-      'Menerima tip tunai (untuk pendapatan anda sahaja)';
+      'Menerima tip tunai (untuk rekod pendapatan anda sahaja)';
 
   @override
   String get mCityExtrasPartsHowMuch => 'Berapa (pilihan)';
@@ -34787,7 +34791,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get wAppNoticeOk => 'OK';
 
   @override
-  String get wAppNoticeClosesByItself => 'Tutup dengan sendirinya';
+  String get wAppNoticeClosesByItself => 'Ditutup secara automatik';
 
   @override
   String get wAppIconChangedTitle => 'Ikon aplikasi dikemas kini';
@@ -35152,11 +35156,12 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get kReferralInvitedToRide => 'Anda dijemput untuk menaiki perjalanan';
+  String get kReferralInvitedToRide =>
+      'Anda dijemput untuk menempah perjalanan';
 
   @override
   String kReferralNameInviting(String name) {
-    return '$name menjemput anda untuk menaiki perjalanan';
+    return '$name menjemput anda untuk menempah perjalanan';
   }
 
   @override
@@ -35322,7 +35327,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Hidupkan \"Terima sewa ikut jam\" dalam pilihan anda untuk menerima sewa ikut jam.';
 
   @override
-  String get kHourlyHireErrFixedFare => 'Sewa ikut jam pada harga tetap.';
+  String get kHourlyHireErrFixedFare => 'Sewa ikut jam dikenakan harga tetap.';
 
   @override
   String get kHourlyHireErrEndUse =>
@@ -35330,16 +35335,16 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kHourlyHireEarlyEndBooked =>
-      'Tamat awal tetap membayar jam yang ditempah.';
+      'Jika ditamatkan awal, bayaran tetap mengikut jam yang ditempah.';
 
   @override
   String kHourlyHireEarlyEndMinimum(String hours) {
-    return 'Tamat awal membayar jam yang digunakan, sekurang-kurangnya $hours.';
+    return 'Jika ditamatkan awal, bayaran mengikut jam yang digunakan, sekurang-kurangnya $hours.';
   }
 
   @override
   String get kHourlyHireEarlyEndUsed =>
-      'Tamat awal membayar jam yang digunakan.';
+      'Jika ditamatkan awal, bayaran mengikut jam yang digunakan.';
 
   @override
   String get kMultiDayHireMon => 'Isn';
@@ -35442,7 +35447,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kMultiDayHireDepositPaidDaily(String deposit) {
-    return 'Deposit $deposit dibayar; bakinya dibayar setiap kali hari tamat';
+    return 'Deposit $deposit dibayar; bakinya dibayar pada akhir setiap hari';
   }
 
   @override
@@ -35538,17 +35543,17 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kPartnerTypeRulesEnterYear(String type, String years) {
-    return 'Masukkan tahun kenderaan: kenderaan untuk $type mestilah berusia tidak lebih $years tahun.';
+    return 'Masukkan tahun kenderaan: kenderaan untuk $type mestilah berusia tidak lebih daripada $years tahun.';
   }
 
   @override
   String kPartnerTypeRulesEnterYearIn(String type, String place, String years) {
-    return 'Masukkan tahun kenderaan: kenderaan untuk $type di $place mestilah berusia tidak lebih $years tahun.';
+    return 'Masukkan tahun kenderaan: kenderaan untuk $type di $place mestilah berusia tidak lebih daripada $years tahun.';
   }
 
   @override
   String kPartnerTypeRulesTooOld(String type, String years, String age) {
-    return 'Kenderaan untuk $type mestilah berusia tidak lebih $years tahun (kenderaan ini berusia $age).';
+    return 'Kenderaan untuk $type mestilah berusia tidak lebih daripada $years tahun (kenderaan ini berusia $age).';
   }
 
   @override
@@ -35558,12 +35563,12 @@ class AppLocalizationsMs extends AppLocalizations {
     String years,
     String age,
   ) {
-    return 'Kenderaan untuk $type di $place mestilah berusia tidak lebih $years tahun (kenderaan ini berusia $age).';
+    return 'Kenderaan untuk $type di $place mestilah berusia tidak lebih daripada $years tahun (kenderaan ini berusia $age).';
   }
 
   @override
   String get kPartnerTypeRulesHailNotOffered =>
-      'Tahan teksi di jalan tidak ditawarkan untuk jenis Partner Service anda di sini. Gunakan aplikasi untuk kerja e-hailing.';
+      'Tahan di jalan tidak ditawarkan untuk jenis Partner Service anda di sini. Gunakan aplikasi untuk kerja e-hailing.';
 
   @override
   String kPromoCodesPercentOff(String percent) {
@@ -35802,12 +35807,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kTripSafetyOffRouteBodyOne(String metres) {
-    return 'Ia $metres m dari laluan selama 1 minit. Adakah semuanya OK?';
+    return 'Kereta telah menyimpang $metres m dari laluan selama 1 minit. Adakah semuanya OK?';
   }
 
   @override
   String kTripSafetyOffRouteBodyMany(String metres, String minutes) {
-    return 'Ia $metres m dari laluan selama $minutes minit. Adakah semuanya OK?';
+    return 'Kereta telah menyimpang $metres m dari laluan selama $minutes minit. Adakah semuanya OK?';
   }
 
   @override
@@ -35815,11 +35820,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kTripSafetyStoppedBodyOne =>
-      'Ia tidak bergerak selama 1 minit. Adakah semuanya OK?';
+      'Kereta tidak bergerak selama 1 minit. Adakah semuanya OK?';
 
   @override
   String kTripSafetyStoppedBodyMany(String minutes) {
-    return 'Ia tidak bergerak selama $minutes minit. Adakah semuanya OK?';
+    return 'Kereta tidak bergerak selama $minutes minit. Adakah semuanya OK?';
   }
 
   @override
@@ -35952,7 +35957,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get kCityToCityStatusOpen => 'Menunggu tawaran';
 
   @override
-  String get kCityToCityStatusOffered => 'Tawaran diterima';
+  String get kCityToCityStatusOffered => 'Ada tawaran';
 
   @override
   String get kCityToCityStatusRequested => 'Menunggu pemandu';
@@ -36126,10 +36131,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kCityToCityPassengerHintMpv =>
-      'Siapa yang ikut. 5 atau 6: MPV dipadankan';
+      'Siapa yang ikut serta. Jika 5 atau 6 orang: MPV akan dipadankan';
 
   @override
-  String get kCityToCityPassengerHint => 'Siapa yang ikut, termasuk anda';
+  String get kCityToCityPassengerHint => 'Siapa yang ikut serta, termasuk anda';
 
   @override
   String kCityToCityTripLineOne(String luggage) {
@@ -36215,7 +36220,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kCityToCityErrTooFarAhead =>
-      'Itu terlalu jauh ke hadapan untuk laluan ini.';
+      'Tarikh itu terlalu jauh untuk laluan ini.';
 
   @override
   String get kCityToCityErrFareOutOfRange =>
@@ -36246,7 +36251,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kCityToCityErrOnTrip =>
-      'Perjalanan telah bermula. Bercakap dengan pemandu anda, atau hubungi sokongan.';
+      'Perjalanan telah bermula. Berbincang dengan pemandu anda, atau hubungi sokongan.';
 
   @override
   String get kCityToCityErrRated => 'Anda sudah menilai perjalanan ini.';
@@ -36297,7 +36302,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kCityToCityErrFeesOwed =>
-      'Bayar caj pembatalan yang anda tertunggak dahulu. Buka Dompet untuk membayarnya.';
+      'Bayar caj pembatalan tertunggak anda dahulu. Buka Dompet untuk membayarnya.';
 
   @override
   String get kCityToCityErrNothingToPay =>
@@ -36335,7 +36340,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kCityToCityErrDoorOff =>
-      'Perjalanan ini tiada ambil di pintu. Pilih tempat berkumpul.';
+      'Perjalanan ini tiada perkhidmatan ambil di depan pintu. Pilih tempat berkumpul.';
 
   @override
   String get kCityToCityErrDoorTooFar =>
@@ -36439,12 +36444,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityToCityKeepLine(String price, String keep, String percent) {
-    return '$price, anda simpan $keep selepas $percent%';
+    return '$price, anda terima $keep selepas $percent%';
   }
 
   @override
   String kCityToCityOfferBetween(String low, String high) {
-    return 'Tawar antara $low dan $high.';
+    return 'Tawarkan antara $low dan $high.';
   }
 
   @override
@@ -36453,7 +36458,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityOnMyWay => 'Dalam perjalanan';
+  String get kCityToCityOnMyWay => 'Saya dalam perjalanan';
 
   @override
   String get kCityToCityRiderPickedUp => 'Penumpang telah diambil';
@@ -36570,12 +36575,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String kCityToCityDuesOne(String amount, String trips) {
-    return 'Termasuk caj pembatalan $amount yang anda tertunggak daripada $trips.';
+    return 'Termasuk caj pembatalan tertunggak $amount daripada $trips.';
   }
 
   @override
   String kCityToCityDuesMany(String amount, String trips) {
-    return 'Termasuk caj pembatalan $amount yang anda tertunggak daripada $trips.';
+    return 'Termasuk caj pembatalan tertunggak $amount daripada $trips.';
   }
 
   @override

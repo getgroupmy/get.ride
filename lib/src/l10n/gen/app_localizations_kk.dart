@@ -7959,7 +7959,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get evPhone => 'Телефон';
 
   @override
-  String get evEmail => 'Email';
+  String get evEmail => 'Эл. пошта';
 
   @override
   String get evLocation => 'Орналасқан жері';
@@ -16528,7 +16528,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get placesVerify => 'Растау';
 
   @override
-  String get placesDemoMark => 'DEMO';
+  String get placesDemoMark => 'ДЕМО';
 
   @override
   String get placesDemoDriverOnTheWay => 'Жүргізуші жолда';
@@ -17575,7 +17575,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get accountPhoneNumber => 'Телефон нөмірі';
 
   @override
-  String get accountEmail => 'Email';
+  String get accountEmail => 'Эл. пошта';
 
   @override
   String get accountSectionIdentity => 'Жеке басы';
@@ -19703,7 +19703,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return 'GET.wallet ($owner)';
   }
 
   @override
@@ -21472,7 +21472,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kHelpKb10Answer =>
-      'Сапар қойындысында алу орны – сіздің қазіргі орналасқан жеріңіз. «Қайда барасыз?» түймесін басып, баратын жеріңізді іздеңіз, соңғы немесе сақталған орынды таңдаңыз не картадан белгілеңіз. Қызметті таңдап, қолма-қол ақшамен немесе GET.wallet арқылы төлеңіз, қаласаңыз жүргізушіге ескертпе қосып, «Жүргізуші табу» түймесін басыңыз. Жақын жүргізушілерге бірден сұрау жіберіледі; ешкім қабылдамаған сұрау 7 минуттан кейін мерзімі өтеді.';
+      'Сапар қойындысында отырғызу орны – сіздің қазіргі орналасқан жеріңіз. «Қайда?» түймесін басып, баратын жеріңізді іздеңіз, соңғы немесе сақталған орынды таңдаңыз не картадан белгілеңіз. Қызметті таңдап, қолма-қол ақшамен немесе GET.wallet арқылы төлеңіз, қаласаңыз жүргізушіге ескертпе қосып, «Жүргізуші табу» түймесін басыңыз. Жақын жүргізушілерге бірден сұрау жіберіледі; ешкім қабылдамаған сұрау 7 минуттан кейін мерзімі өтеді.';
 
   @override
   String get kHelpKb10Action => 'Сапарға брондау';
@@ -21513,7 +21513,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kHelpKb15Answer =>
-      'Иә. Брондау парағында «Тағы аялдама қосу» түймесін басыңыз. Алу орны мен баратын жер арасында 4 аялдамаға дейін қоса аласыз; олар ретімен аралады, ал маршрут пен баға солар арқылы өтеді. Жүргізуші әр аялдаманы көреді.';
+      'Иә. Брондау парағында «Тағы аялдама қосу» түймесін басыңыз. Отырғызу орны мен баратын жер арасында 4 аялдамаға дейін қоса аласыз; олар ретімен аралады, ал маршрут пен баға солар арқылы өтеді. Жүргізуші әр аялдаманы көреді.';
 
   @override
   String get kHelpKb15Action => 'Сапарға брондау';
@@ -21558,7 +21558,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kHelpKb20Answer =>
-      'GET.ride тек оператор белгілеген аймақтарда жұмыс істейді, ал аймақ уақытша тоқтатылуы мүмкін. Алу орны, аялдама немесе баратын жер олардан тыс болса, қолданба бұл туралы айтып, сол нүктені өзгертуді ұсынады. Жақын маңдағы негізгі жолды байқап көріңіз немесе аялдаманы алып тастаңыз. Кіру кезінде «Қызмет қолжетімсіз» көрсеңіз, желіңіз бұғатталған; басқа байланысты байқап көріңіз немесе қолдау қызметіне хабарласыңыз.';
+      'GET.ride тек оператор белгілеген аймақтарда жұмыс істейді, ал аймақ уақытша тоқтатылуы мүмкін. Отырғызу орны, аялдама немесе баратын жер олардан тыс болса, қолданба бұл туралы айтып, сол нүктені өзгертуді ұсынады. Жақын маңдағы негізгі жолды байқап көріңіз немесе аялдаманы алып тастаңыз. Кіру кезінде «Қызмет қолжетімсіз» көрсеңіз, желіңіз бұғатталған; басқа байланысты байқап көріңіз немесе қолдау қызметіне хабарласыңыз.';
 
   @override
   String get kHelpKb21Title =>
@@ -22781,12 +22781,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return '$host отбасылық жоспарымен қамтылған';
+    return 'Family иесінің ($host) отбасылық жоспарымен қамтылған';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return '$host отбасылық жоспарымен қамтылған';
+    return 'Family иесінің ($host) отбасылық жоспарымен қамтылған';
   }
 
   @override
@@ -23053,7 +23053,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kSavedDraftsFreightLine(String ago) {
-    return 'Сіз $ago Жүк тасымалын брондап жатқансыз.';
+    return 'Сіз $ago жүк тасымалын брондап жатқансыз.';
   }
 
   @override
@@ -23335,7 +23335,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kRideChatPhotoTooBig => '15 МБ-тан кіші фотоны таңдаңыз.';
 
   @override
-  String get kRideChatRiderAtPickup => 'Мен алу орнындамын';
+  String get kRideChatRiderAtPickup => 'Мен отырғызу орнындамын';
 
   @override
   String get kRideChatRiderLate => '2 минутқа кешігіп жатырмын';
@@ -23448,7 +23448,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kScheduledRidesErrOff => 'Жоспарланған сапарлар қолжетімсіз.';
 
   @override
-  String get kScheduledRidesErrTime => 'Басқа алу уақытын таңдаңыз.';
+  String get kScheduledRidesErrTime => 'Басқа отырғызу уақытын таңдаңыз.';
 
   @override
   String get kScheduledRidesErrLimit => 'Сізде алдағы 5 сапар бар.';
@@ -23472,7 +23472,7 @@ class AppLocalizationsKk extends AppLocalizations {
       'Қызығушылық білдіріңіз: оны қашан қабылдай алатыныңыз хабарланады.';
 
   @override
-  String get kScheduledRidesErrTooLate => 'Бұл үшін алу уақыты тым жақын.';
+  String get kScheduledRidesErrTooLate => 'Бұл үшін отырғызу уақыты тым жақын.';
 
   @override
   String get kScheduledRidesErrOfferGone => 'Бұл тапсырыс енді ашық емес.';
@@ -23866,7 +23866,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kMygigPayFamily(String host) {
-    return 'Family · $host GET.wallet-ы';
+    return 'Family · GET.wallet ($host)';
   }
 
   @override
@@ -23935,12 +23935,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kMygigLineApproach(String km) {
-    return 'Алу орнына келу · $km км';
+    return 'Отырғызу орнына келу · $km км';
   }
 
   @override
   String kMygigLineApproachWaived(String km) {
-    return 'Алу орнына келу · $km км (кешірілді)';
+    return 'Отырғызу орнына келу · $km км (кешірілді)';
   }
 
   @override
@@ -23948,7 +23948,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kMygigLinePickupFee(String name) {
-    return '$name · алу';
+    return '$name · отырғызу';
   }
 
   @override
@@ -24074,16 +24074,16 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kAppIconsChineseNewYear => 'Қытай жаңа жылы';
 
   @override
-  String get kAppIconsThaipusam => 'Thaipusam';
+  String get kAppIconsThaipusam => 'Тайпусам';
 
   @override
   String get kAppIconsRamadan => 'Рамазан';
 
   @override
-  String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
+  String get kAppIconsHariRaya => 'Хари Рая (Ораза айт)';
 
   @override
-  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+  String get kAppIconsHarvest => 'Гавай мен Кааматан';
 
   @override
   String get kAppIconsMerdeka => 'Merdeka және Малайзия күні';
@@ -24092,7 +24092,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kAppIconsMidAutumn => 'Күз ортасы мерекесі';
 
   @override
-  String get kAppIconsDeepavali => 'Deepavali';
+  String get kAppIconsDeepavali => 'Дипавали';
 
   @override
   String get kAppIconsChristmas => 'Рождество';
@@ -24916,7 +24916,7 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get kMygigHireThePickup => 'алу орны';
+  String get kMygigHireThePickup => 'отырғызу орны';
 
   @override
   String get kMygigHireTheDropOff => 'түсіру орны';
@@ -25597,7 +25597,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'GET.ride қолданба экраныңызда ашық тұрғанда орналасқан жеріңізді пайдаланады.\n\nНе үшін пайдаланылады:\n• Алу орныңызды сіз үшін белгілеу, оны теріп отырмауыңыз үшін.\n• Жақын маңдағы көліктерді және олардың сізге қанша уақытта жететінін көрсету.\n• Сіз тұрған жердегі бағалар мен қызметтерді көрсету (әуежай сияқты кейбір жерлердің өз ақылары мен алу орындары бар).\n• Жүргізушіңізге сізді қай жерден алу керектігін және сапар кезінде қай жерде екеніңізді көрсету.\n• Өзіңіз таңдағанда сапарыңызды отбасыңызбен немесе достарыңызбен бөлісу.\n• Қауіпсіздік: SOS біздің қауіпсіздік тобына нақты орналасқан жеріңізді хабарлайды, және оны төтенше жағдай контактілеріңізге SMS арқылы жіберуді таңдай аласыз.\n• Қолданба ашық тұрғанда бірнеше минут сайын белгі беру, осылайша біздің қолдау тобымыз сізді нақты уақыттағы картасынан көре алады, ал «Жаңалықтар мен ұсыныстар» қосулы болса, аймағыңызға арналған хабарландырулар сізге жетеді.\n\nКім көре алады: жүргізушіңіз немесе жолаушыңыз, тек сапар кезінде; сапарыңызды бөліскен адамдар; сіз бөлісетін Family мүшелері; және GET.ride қолдау және қауіпсіздік тобы. Ол ешқашан сатылмайды.\n\nҚашан тоқтайды: GET.ride экраныңызда болмағанда, егер сапар жүріп жатпаса, сіз жүргізуші ретінде желіде болмасаңыз немесе Meter Digital жұмыс істемесе («Орналасу әрқашан» бөлімін қараңыз).\n\nСіздің таңдауыңыз: бас тартсаңыз да, алу мекенжайын теріп брондай аласыз.';
+      'GET.ride қолданба экраныңызда ашық тұрғанда орналасқан жеріңізді пайдаланады.\n\nНе үшін пайдаланылады:\n• Отырғызу орныңызды сіз үшін белгілеу, оны теріп отырмауыңыз үшін.\n• Жақын маңдағы көліктерді және олардың сізге қанша уақытта жететінін көрсету.\n• Сіз тұрған жердегі бағалар мен қызметтерді көрсету (әуежай сияқты кейбір жерлердің өз ақылары мен отырғызу орындары бар).\n• Жүргізушіңізге сізді қай жерден алу керектігін және сапар кезінде қай жерде екеніңізді көрсету.\n• Өзіңіз таңдағанда сапарыңызды отбасыңызбен немесе достарыңызбен бөлісу.\n• Қауіпсіздік: SOS біздің қауіпсіздік тобына нақты орналасқан жеріңізді хабарлайды, және оны төтенше жағдай контактілеріңізге SMS арқылы жіберуді таңдай аласыз.\n• Қолданба ашық тұрғанда бірнеше минут сайын белгі беру, осылайша біздің қолдау тобымыз сізді нақты уақыттағы картасынан көре алады, ал «Жаңалықтар мен ұсыныстар» қосулы болса, аймағыңызға арналған хабарландырулар сізге жетеді.\n\nКім көре алады: жүргізушіңіз немесе жолаушыңыз, тек сапар кезінде; сапарыңызды бөліскен адамдар; сіз бөлісетін Family мүшелері; және GET.ride қолдау және қауіпсіздік тобы. Ол ешқашан сатылмайды.\n\nҚашан тоқтайды: GET.ride экраныңызда болмағанда, егер сапар жүріп жатпаса, сіз жүргізуші ретінде желіде болмасаңыз немесе Meter Digital жұмыс істемесе («Орналасу әрқашан» бөлімін қараңыз).\n\nСіздің таңдауыңыз: бас тартсаңыз да, отырғызу мекенжайын теріп брондай аласыз.';
 
   @override
   String get kStoreReviewPermLocationBackgroundTitle => 'Орналасу әрқашан';
@@ -25614,7 +25614,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewPermMicrophoneWhy =>
-      'Микрофон тек төмендегі мүмкіндіктер үшін және тек оларды өзіңіз бастағанда немесе қосқанда пайдаланылады.\n\nҚолданба ішіндегі қоңыраулар: телефон нөміріңізді бөліспей, жүргізушіңізбен немесе жолаушыңызбен алу орны туралы не біздің қолдау тобымен сөйлесіңіз. Микрофон тек қоңырау кезінде қосулы. Қоңыраулар жазылмайды.\n\nЧаттағы дауыстық хабарламалар: қысқа хабарлама жазу үшін микрофон түймесін басып тұрып, оны жіберіңіз. Оны тек сіз жіберген адам және мәселе туралы хабарласаңыз, біздің қолдау тобы тыңдай алады.\n\nДыбыстық қорғау (қосымша, өзіңіз қоспайынша өшірулі): қауіпсіздігіңіз үшін жолаушы (Дыбыстық қорғау) немесе жүргізуші (VoiceProtection) сапар кезінде көліктегі дыбысты «Сапарды бастау» сәтінен соңына дейін жазуды таңдай алады. Жазба сол телефонда шифрланған күйде сақталады; оны телефонда ойнатуға болмайды және ол жүктелмейді. Ол 24 сағаттан кейін автоматты түрде жойылады (жолаушылар үшін – қолданба көрсеткендей, аймағыңызға белгіленген уақыт, 7 күнге дейін). Сол сапарға қатысты мәселе туралы хабарланса, біздің қолдау тобы телефоннан оны жіберуді сұрай алады, және оны тек уәкілетті қолдау қызметкерлері тыңдай алады. Жолаушы жазғанда, жүргізушіге хабарланады. Жүргізушінің телефоны жазып жатқанда, жүргізушінің сапар экранында бұл көрсетіледі, ал жолаушы өз сапар экранында «Жүргізушіңіз қауіпсіздік үшін дыбыс жазып жатыр» деген жазуды Құпиялылық саясатына сілтемемен бірге көреді.\n\nҚашан тоқтайды: қоңырау аяқталғанда, дауыстық хабарламаны жібергенде немесе тоқтатқанда, немесе сапар аяқталғанда.\n\nСіздің таңдауыңыз: бас тартсаңыз, бәрібір мәтінмен сөйлесіп, қолданбаны пайдалана аласыз, бірақ қолданба ішінде қоңырау шала, дауыстық хабарлама жібере немесе дыбыстық қорғауды пайдалана алмайсыз.';
+      'Микрофон тек төмендегі мүмкіндіктер үшін және тек оларды өзіңіз бастағанда немесе қосқанда пайдаланылады.\n\nҚолданба ішіндегі қоңыраулар: телефон нөміріңізді бөліспей, жүргізушіңізбен немесе жолаушыңызбен отырғызу орны туралы не біздің қолдау тобымен сөйлесіңіз. Микрофон тек қоңырау кезінде қосулы. Қоңыраулар жазылмайды.\n\nЧаттағы дауыстық хабарламалар: қысқа хабарлама жазу үшін микрофон түймесін басып тұрып, оны жіберіңіз. Оны тек сіз жіберген адам және мәселе туралы хабарласаңыз, біздің қолдау тобы тыңдай алады.\n\nДыбыстық қорғау (қосымша, өзіңіз қоспайынша өшірулі): қауіпсіздігіңіз үшін жолаушы (Дыбыстық қорғау) немесе жүргізуші (VoiceProtection) сапар кезінде көліктегі дыбысты «Сапарды бастау» сәтінен соңына дейін жазуды таңдай алады. Жазба сол телефонда шифрланған күйде сақталады; оны телефонда ойнатуға болмайды және ол жүктелмейді. Ол 24 сағаттан кейін автоматты түрде жойылады (жолаушылар үшін – қолданба көрсеткендей, аймағыңызға белгіленген уақыт, 7 күнге дейін). Сол сапарға қатысты мәселе туралы хабарланса, біздің қолдау тобы телефоннан оны жіберуді сұрай алады, және оны тек уәкілетті қолдау қызметкерлері тыңдай алады. Жолаушы жазғанда, жүргізушіге хабарланады. Жүргізушінің телефоны жазып жатқанда, жүргізушінің сапар экранында бұл көрсетіледі, ал жолаушы өз сапар экранында «Жүргізушіңіз қауіпсіздік үшін дыбыс жазып жатыр» деген жазуды Құпиялылық саясатына сілтемемен бірге көреді.\n\nҚашан тоқтайды: қоңырау аяқталғанда, дауыстық хабарламаны жібергенде немесе тоқтатқанда, немесе сапар аяқталғанда.\n\nСіздің таңдауыңыз: бас тартсаңыз, бәрібір мәтінмен сөйлесіп, қолданбаны пайдалана аласыз, бірақ қолданба ішінде қоңырау шала, дауыстық хабарлама жібере немесе дыбыстық қорғауды пайдалана алмайсыз.';
 
   @override
   String get kStoreReviewPermNotificationsTitle => 'Хабарландырулар';
@@ -25628,14 +25628,14 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewPermBluetoothWhy =>
-      'Bluetooth телефоныңызды жақын тұрған құрылғыларға қосады. Ол ешқашан сіздің қай жерде екеніңізді табу үшін пайдаланылмайды.\n\nАлу және сапарды тексеру (GET.ride қосқан жерлерде жолаушылар мен жүргізушілер): сіздің телефоныңыз бен жүргізушіңіздің телефоны бір-бірінің жанында екенін тексереді – дұрыс көлікке отырғаныңызды, сапар кезінде бірге екеніңізді растау үшін, ал кейбір жерлерде кодты термей-ақ сапарды бастау үшін. Әр телефон әр сапарда өзгеретін және ешқашан атыңызды не телефон нөміріңізді қамтымайтын қысқа код жібереді. Желі үзілсе, жүргізушіңізбен немесе жолаушыңызбен чат хабарламалары телефоннан телефонға жете алады.\n\nЖүргізуші жабдығы (жүргізушілер): көліктің жылдамдығы мен қашықтығына арналған OBD-II оқу құралы (Meter Digital) және түбіртек принтері.\n\nҚашан жұмыс істейді: тек сапарыңыз барысында немесе құрылғы қосулы тұрғанда.\n\nСіздің таңдауыңыз: бас тартсаңыз, оның орнына сапар кодын тересіз, ал жүргізушілер қолданбаны оқу құралы мен принтерсіз пайдалана алады.';
+      'Bluetooth телефоныңызды жақын тұрған құрылғыларға қосады. Ол ешқашан сіздің қай жерде екеніңізді табу үшін пайдаланылмайды.\n\nОтырғызу және сапарды тексеру (GET.ride қосқан жерлерде жолаушылар мен жүргізушілер): сіздің телефоныңыз бен жүргізушіңіздің телефоны бір-бірінің жанында екенін тексереді – дұрыс көлікке отырғаныңызды, сапар кезінде бірге екеніңізді растау үшін, ал кейбір жерлерде кодты термей-ақ сапарды бастау үшін. Әр телефон әр сапарда өзгеретін және ешқашан атыңызды не телефон нөміріңізді қамтымайтын қысқа код жібереді. Желі үзілсе, жүргізушіңізбен немесе жолаушыңызбен чат хабарламалары телефоннан телефонға жете алады.\n\nЖүргізуші жабдығы (жүргізушілер): көліктің жылдамдығы мен қашықтығына арналған OBD-II оқу құралы (Meter Digital) және түбіртек принтері.\n\nҚашан жұмыс істейді: тек сапарыңыз барысында немесе құрылғы қосулы тұрғанда.\n\nСіздің таңдауыңыз: бас тартсаңыз, оның орнына сапар кодын тересіз, ал жүргізушілер қолданбаны оқу құралы мен принтерсіз пайдалана алады.';
 
   @override
   String get kStoreReviewPermCallsTitle => 'Фондық режимдегі қоңыраулар';
 
   @override
   String get kStoreReviewPermCallsWhy =>
-      'GET.ride-тың өз қолданба ішіндегі қоңыраулары бар, сондықтан телефон нөміріңіз құпия қалады. Жүргізушіңізге немесе жолаушыңызға алу орны туралы және біздің қолдау тобына қоңырау шала аласыз.\n\nНе үшін пайдаланылады:\n• Карта немесе хабарламалар сияқты басқа қолданбаға ауысқанда немесе экран өшкенде қоңырауды үзбей ұстау.\n• GET.ride фондық режимде тұрса да, жүргізушіңіздің немесе жолаушыңыздың қоңырауы кезінде қарапайым телефон қоңырауы сияқты шырылдату.\n• Микрофон мен динамикті тек сол қоңырау үшін жұмыс істеп тұру.\n\nНе көресіз: телефоныңыз GET.ride қоңырауы жүріп жатқанын ол созылғанша көрсетеді.\n\nҚашан тоқтайды: қоңырау аяқталған бойда. Қоңырау болмағанда қоңырау үшін ештеңе жұмыс істемейді.\n\nКім ести алады: тек сіз және қоңыраудағы адам. Қоңыраулар жазылмайды (Дыбыстық қорғау, оны сіз немесе жүргізушіңіз қосқан болса, сапар кезінде көліктегі дыбысты жазады: Микрофон бөлімін қараңыз).';
+      'GET.ride-тың өз қолданба ішіндегі қоңыраулары бар, сондықтан телефон нөміріңіз құпия қалады. Жүргізушіңізге немесе жолаушыңызға отырғызу орны туралы және біздің қолдау тобына қоңырау шала аласыз.\n\nНе үшін пайдаланылады:\n• Карта немесе хабарламалар сияқты басқа қолданбаға ауысқанда немесе экран өшкенде қоңырауды үзбей ұстау.\n• GET.ride фондық режимде тұрса да, жүргізушіңіздің немесе жолаушыңыздың қоңырауы кезінде қарапайым телефон қоңырауы сияқты шырылдату.\n• Микрофон мен динамикті тек сол қоңырау үшін жұмыс істеп тұру.\n\nНе көресіз: телефоныңыз GET.ride қоңырауы жүріп жатқанын ол созылғанша көрсетеді.\n\nҚашан тоқтайды: қоңырау аяқталған бойда. Қоңырау болмағанда қоңырау үшін ештеңе жұмыс істемейді.\n\nКім ести алады: тек сіз және қоңыраудағы адам. Қоңыраулар жазылмайды (Дыбыстық қорғау, оны сіз немесе жүргізушіңіз қосқан болса, сапар кезінде көліктегі дыбысты жазады: Микрофон бөлімін қараңыз).';
 
   @override
   String get kStoreReviewPermPhotosTitle => 'Фотолар мен файлдар';
@@ -25664,7 +25664,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderPickADestinationBody =>
-      '«Қайда барасыз?» түймесін басып, орынды таңдаңыз. Алу орны – сіз тұрған жер; оны жылжыта аласыз.';
+      '«Қайда?» түймесін басып, орынды таңдаңыз. Отырғызу орны – сіз тұрған жер; оны жылжыта аласыз.';
 
   @override
   String get kStoreReviewTourRiderFareAndVehiclesTitle => 'Баға және көліктер';
@@ -25692,7 +25692,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderDriverOnTheWayBody =>
-      'Сапар экраны көліктің алу орныңызға келе жатқанын және қашан жететінін көрсетеді.';
+      'Сапар экраны көліктің отырғызу орныңызға келе жатқанын және қашан жететінін көрсетеді.';
 
   @override
   String get kStoreReviewTourRiderTripInProgressAndArrivalTitle =>
@@ -25746,7 +25746,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family иесіне отбасы мүшелері үшін шектеулермен сапар брондап, төлеуге мүмкіндік береді, балаларға алу коды және әр мүше көре алатын сапарды бөлісу бар. Мұнда сіз екі мүшесі бар демо отбасының иесісіз.';
+      'Family иесіне отбасы мүшелері үшін шектеулермен сапар брондап, төлеуге мүмкіндік береді, балаларға отырғызу коды және әр мүше көре алатын сапарды бөлісу бар. Мұнда сіз екі мүшесі бар демо отбасының иесісіз.';
 
   @override
   String get kStoreReviewTourRiderWalletTitle => 'Әмиян';
@@ -25789,7 +25789,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverARequestArrivesBody =>
-      'Желіде тұрғанда алу орны, түсіру орны, қашықтық және баға көрсетілген симуляцияланған сапар тапсырыстары келеді. Біреуін қабылдаңыз.';
+      'Желіде тұрғанда отырғызу орны, түсіру орны, қашықтық және баға көрсетілген симуляцияланған сапар тапсырыстары келеді. Біреуін қабылдаңыз.';
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
@@ -25801,7 +25801,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverNavigateToThePickupTitle =>
-      'Алу орнына бару';
+      'Отырғызу орнына бару';
 
   @override
   String get kStoreReviewTourDriverNavigateToThePickupBody =>
@@ -25812,7 +25812,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverStartTheTripBody =>
-      'Алу орнында жолаушы отырғаннан кейін «Сапарды бастау» түймесін басыңыз.';
+      'Отырғызу орнында жолаушы отырғаннан кейін «Сапарды бастау» түймесін басыңыз.';
 
   @override
   String get kStoreReviewTourDriverCompleteTheTripTitle => 'Сапарды аяқтау';
@@ -25966,7 +25966,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kAppPermissionsLocationWhy =>
-      'Алу орындарын табу және желіде не сапарда тұрғанда қай жерде екеніңізді бөлісу.';
+      'Отырғызу орындарын табу және желіде не сапарда тұрғанда қай жерде екеніңізді бөлісу.';
 
   @override
   String get kAppPermissionsMicrophoneTitle => 'Микрофон';
@@ -26164,7 +26164,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kRideCancelBookedByMistake => 'Қателесіп брондадым';
 
   @override
-  String get kRideCancelDriverAskedCancel => 'Жүргізуші болдырмауды сұрады';
+  String get kRideCancelDriverAskedCancel => 'Жүргізуші бас тартуды сұрады';
 
   @override
   String get kRideCancelOther => 'Басқа';
@@ -26194,7 +26194,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kRideCancelWrongAddress => 'Отырғызу мекенжайы қате';
 
   @override
-  String get kRideCancelPassengerCancelled => 'Жолаушы болдырмауды сұрады';
+  String get kRideCancelPassengerCancelled => 'Жолаушы бас тартуды сұрады';
 
   @override
   String get kRideCancelTrafficTooFar => 'Тым алыс / көлік кептелісі';
@@ -26204,21 +26204,21 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kRideCancelDriverCancelled =>
-      'Жүргізушіңіз бұл сапарды болдырмады.';
+      'Жүргізушіңіз бұл сапардан бас тартты.';
 
   @override
   String kRideCancelDriverCancelledWhy(String reason) {
-    return 'Жүргізушіңіз бұл сапарды болдырмады: $reason';
+    return 'Жүргізушіңіз бұл сапардан бас тартты: $reason';
   }
 
   @override
   String get kRideCancelByYou => 'Сіз болдырмадыңыз';
 
   @override
-  String get kRideCancelByPassenger => 'Жолаушы болдырмады';
+  String get kRideCancelByPassenger => 'Жолаушы бас тартты';
 
   @override
-  String get kRideCancelByDriver => 'Жүргізуші болдырмады';
+  String get kRideCancelByDriver => 'Жүргізуші бас тартты';
 
   @override
   String get kRideCancelCancelled => 'Болдырылмады';
@@ -26386,7 +26386,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kDeliveryAddonsColdNeedsVehicle =>
-      'Тоңазытқыш жүк көлігі үшін тоңазытқышты көлікті таңдаңыз.';
+      'Тоңазытқышы бар көлікті таңдаңыз.';
 
   @override
   String get kDeliveryAddonsCodCourierOnly =>
@@ -26425,12 +26425,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kDeliveryAddonsRoundTripNote(String price) {
-    return 'Түсіру орнынан кейін отырғызу орнына қайту, $price. Мысалы, бос жәшіктерді немесе қол қойылған құжаттарды қайтару';
+    return 'Жеткізгеннен кейін алу орнына қайту, $price. Мысалы, бос жәшіктерді немесе қол қойылған құжаттарды қайтару';
   }
 
   @override
   String kDeliveryAddonsReturnWait(String minutes) {
-    return 'Түсіру орнында күту, алғашқы $minutes мин тегін';
+    return 'Жеткізу орнында күту, алғашқы $minutes мин тегін';
   }
 
   @override
@@ -26930,37 +26930,37 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kVehicleInfoIdEcuName => 'ECU атауы';
 
   @override
-  String get kVehicleInfoCountryChina => 'China';
+  String get kVehicleInfoCountryChina => 'Қытай';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'Франция';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'Германия';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => 'Индонезия';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'Италия';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'Жапония';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => 'Малайзия';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'Оңтүстік Корея';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => 'Тайланд';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => 'Ұлыбритания';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'АҚШ';
 
   @override
   String get kVehicleInfoDtcStored => 'Сақталған кодтар';
@@ -27179,7 +27179,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kVehicleInfoWriteDemo =>
-      'Demo режимі — виртуалды деректер, көлікке ештеңе жазуға болмайды.';
+      'Демо режимі – виртуалды деректер, көлікке ештеңе жазуға болмайды.';
 
   @override
   String get kVehicleInfoWriteStopFirst =>
@@ -27187,7 +27187,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kVehicleInfoWriteNoMode04 =>
-      'Бұл көлік mode 04 (кодтарды өшіру) қолдауын хабарламады.';
+      'Бұл көлік 04 режимін (кодтарды өшіру) қолдайтынын хабарламады.';
 
   @override
   String get kVehicleInfoRawEnter => 'Команда енгізіңіз.';
@@ -27333,7 +27333,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kCityToCitySeatsDoorLine(String km, String perKm) {
-    return '$km км ішінде есіктен алу (+ км-ге $perKm)';
+    return '$km км ішінде есік алдынан отырғызу (+ км-ге $perKm)';
   }
 
   @override
@@ -27480,7 +27480,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kCityToCitySeatsTagDriverApproves => 'Жүргізуші мақұлдайды';
 
   @override
-  String get kCityToCitySeatsTagDoorPickup => 'Есіктен алу';
+  String get kCityToCitySeatsTagDoorPickup => 'Есік алдынан отырғызу';
 
   @override
   String get kCityToCitySeatsTagTakesParcels => 'Сәлемдеме алады';
@@ -27558,11 +27558,11 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kCityToCitySeatsDriverCancelled =>
-      'Жүргізуші бұл сапарды болдырмады.';
+      'Жүргізуші бұл сапардан бас тартты.';
 
   @override
   String kCityToCitySeatsDoorNote(String km, String extra) {
-    return 'Есіктен алу · бағыттан $km км шетте · + $extra';
+    return 'Есік алдынан отырғызу · бағыттан $km км шетте · + $extra';
   }
 
   @override
@@ -27783,7 +27783,7 @@ class AppLocalizationsKk extends AppLocalizations {
     String km,
     String drops,
   ) {
-    return 'Жеткізу · $vehicle · $km км · $drops түсіру орны';
+    return 'Жеткізу · $vehicle · $km км · $drops жеткізу орны';
   }
 
   @override
@@ -27801,7 +27801,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kMygigDeliveryLineExtraDrops(String count) {
-    return 'Қосымша түсіру орындары · $count';
+    return 'Қосымша жеткізу орындары · $count';
   }
 
   @override
@@ -27915,22 +27915,22 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kMygigDeliveryChooseDrop(String n) {
-    return 'Түсіру орны$n таңдаңыз.';
+    return 'Жеткізу орны$n – таңдаңыз.';
   }
 
   @override
   String kMygigDeliveryRecipientPhone(String n) {
-    return 'Түсіру орны$n үшін алушының телефонын енгізіңіз.';
+    return 'Жеткізу орны$n үшін алушының телефонын енгізіңіз.';
   }
 
   @override
   String kMygigDeliveryBlockedDrop(String n) {
-    return 'Түсіру орны$n нөмірін бұғаттадыңыз.';
+    return 'Жеткізу орны$n нөмірін бұғаттадыңыз.';
   }
 
   @override
   String kMygigDeliveryRecipientName(String n) {
-    return 'Түсіру орны$n үшін алушының атын енгізіңіз.';
+    return 'Жеткізу орны$n үшін алушының атын енгізіңіз.';
   }
 
   @override
@@ -28370,11 +28370,11 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kRideShareArrived(String passenger, String drop) {
-    return '$passenger $drop жетті';
+    return '$passenger межелі жерге жетті: $drop';
   }
 
   @override
-  String get kRideShareCancelled => 'Бұл сапар болдырылмады';
+  String get kRideShareCancelled => 'Бұл сапардан бас тартылды';
 
   @override
   String get kRideShareExpired => 'Бұл сапарға жүргізуші табылмады';
@@ -29527,14 +29527,14 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kTripProgressPassengerAgreedCancel =>
-      'Жолаушы бұл сапарды болдырмауға келісті.';
+      'Жолаушы бұл сапардан бас тартуға келісті.';
 
   @override
-  String get kTripProgressRideCancelled => 'Бұл сапар болдырылмады.';
+  String get kTripProgressRideCancelled => 'Бұл сапардан бас тартылды.';
 
   @override
   String kTripProgressPassengerCancelledWhy(String reason) {
-    return 'Жолаушы бұл сапарды болдырмады: $reason';
+    return 'Жолаушы бұл сапардан бас тартты: $reason';
   }
 
   @override
@@ -29651,17 +29651,17 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return 'Жүргізушінің лицензиясы бар: $permit.';
+    return 'Жүргізушінің рұқсаты бар: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return 'Жүргізушіге $issuer лицензия берген: $permit.';
+    return 'Жүргізушіге $issuer рұқсат берген: $permit.';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return 'Жүргізушінің лицензиясы бар: $permit, $date дейін жарамды.';
+    return 'Жүргізушінің рұқсаты бар: $permit, $date дейін жарамды.';
   }
 
   @override
@@ -29670,7 +29670,7 @@ class AppLocalizationsKk extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return 'Жүргізушіге $issuer лицензия берген: $permit, $date дейін жарамды.';
+    return 'Жүргізушіге $issuer рұқсат берген: $permit, $date дейін жарамды.';
   }
 
   @override
@@ -29868,7 +29868,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kMygigExtrasFirstDriverKeeps => 'сапар бірінші жүргізушіде қалады';
 
   @override
-  String get kMygigExtrasCancelledNoCharge => 'сапар ақысыз болдырылмайды';
+  String get kMygigExtrasCancelledNoCharge => 'сапардан ақысыз бас тартылады';
 
   @override
   String get kMygigExtrasDriver => 'Жүргізуші';
@@ -29965,7 +29965,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kMygigExtrasStatusPassenger(String driver, String where) {
-    return '$driver қабылдады. Жолаушы күтілуде: $where. Ол $driver жүргізушіні растайды, сізді қалдырады немесе тегін болдырмайды.';
+    return '$driver қабылдады. Жолаушы күтілуде: $where. Ол $driver жүргізушіні растайды, сізді қалдырады немесе тегін бас тартады.';
   }
 
   @override
@@ -29989,7 +29989,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kMygigExtrasStatusCancelled =>
-      'Жолаушыдан ақы алынбай болдырылмады.';
+      'Жолаушыдан ақы алынбай бас тартылды.';
 
   @override
   String get kMygigExtrasStatusExpired =>
@@ -30097,7 +30097,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kMygigExtrasEinvoiceSaved =>
-      'Сақталды. get.ride оны LHDN MyInvois жүйесіне жібереді және расталғаннан кейін e-Invoice-ты электрондық поштаңызға жібереді.';
+      'Сақталды. get.ride оны LHDN MyInvois жүйесіне жібереді және расталғаннан кейін электрондық шот-фактураны электрондық поштаңызға жібереді.';
 
   @override
   String kMygigExtrasUsuallyGoesTo(String place) {
@@ -30164,7 +30164,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get kFreightEnterFare => 'Бағаңызды енгізіңіз';
 
   @override
-  String get kFreightAddPickup => 'Отырғызу орнын қосыңыз.';
+  String get kFreightAddPickup => 'Алу орнын қосыңыз.';
 
   @override
   String get kFreightAddDestination => 'Баратын жерді қосыңыз.';
@@ -30410,12 +30410,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kFamilyTermsPlus(String host) {
-    return '$host мүше болғанда, оның GET.Plus жазылымы сізге де қолданылады: мүше бағалары, басым сәйкестендіру және отбасының ай сайынғы тегін болдырмаулары.';
+    return 'Family иесінің ($host) GET.Plus жазылымы $host мүше болғанда сізге де қолданылады: мүше бағалары, басым сәйкестендіру және отбасының ай сайынғы тегін бас тартулары.';
   }
 
   @override
   String kFamilyTermsPlusS(String host) {
-    return '$host мүше болғанда, оның GET.Plus жазылымы сізге де қолданылады: мүше бағалары, басым сәйкестендіру және отбасының ай сайынғы тегін болдырмаулары.';
+    return 'Family иесінің ($host) GET.Plus жазылымы $host мүше болғанда сізге де қолданылады: мүше бағалары, басым сәйкестендіру және отбасының ай сайынғы тегін бас тартулары.';
   }
 
   @override
@@ -30707,12 +30707,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String kFamilyOwnerGetWallet(String owner) {
-    return '$owner GET wallet-ы';
+    return 'GET.wallet ($owner)';
   }
 
   @override
   String kFamilyOwnerGetWalletS(String owner) {
-    return '$owner GET wallet-ы';
+    return 'GET.wallet ($owner)';
   }
 
   @override
@@ -31576,7 +31576,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kUserGuideRewardsBody =>
-      'Аяқталған сапарлар үшін GET.coin алуға болады. Оны сапар экранынан немесе чектен алыңыз.';
+      'Аяқталған сапарлар үшін GET.coin алуға болады. Оны сапар экранынан немесе түбіртектен алыңыз.';
 
   @override
   String get kUserGuideSectionTrips => 'Сапарлар';
@@ -31586,7 +31586,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kUserGuideHistoryAndReceiptsBody =>
-      'Сапарлар бөлімінде сіз брондаған не жүргізген әр сапар бар. Біреуін ашып, чегін көріңіз: оны бөлісуге не басып шығаруға болады.';
+      'Сапарлар бөлімінде сіз брондаған не жүргізген әр сапар бар. Біреуін ашып, түбіртегін көріңіз: оны бөлісуге не басып шығаруға болады.';
 
   @override
   String get kUserGuideSectionWallet => 'Әмиян';
@@ -31672,7 +31672,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kUserGuideEndingAHireBody =>
-      'END таксометрді тоқтатады. Содан кейін жолаушыларды, жүкті, жол ақысын және әуежайға қатысы болғанын жазып, чекті басып шығарыңыз не бөлісіңіз.';
+      'END таксометрді тоқтатады. Содан кейін жолаушыларды, жүкті, жол ақысын және әуежайға қатысы болғанын жазып, түбіртекті басып шығарыңыз не бөлісіңіз.';
 
   @override
   String get kUserGuideReadersAndPrintersTitle =>
@@ -33245,7 +33245,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String setBlockedDriversScreenIntro(String count) {
-    return 'Сіз бұғаттаған жүргізуші сұрауларыңызды көрмейді және сізге ұсыныс жібере алмайды. Оған хабарланбайды. Сапар чегінен $count жүргізушіге дейін бұғаттай аласыз.';
+    return 'Сіз бұғаттаған жүргізуші сұрауларыңызды көрмейді және сізге ұсыныс жібере алмайды. Оған хабарланбайды. Сапар түбіртегінен $count жүргізушіге дейін бұғаттай аласыз.';
   }
 
   @override
@@ -33254,7 +33254,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get setBlockedDriversScreenEmptyMessage =>
-      'Жүргізушіні онымен болған сапардың чегінен бұғаттаңыз.';
+      'Жүргізушіні онымен болған сапардың түбіртегінен бұғаттаңыз.';
 
   @override
   String get setBlockedDriversScreenSearch =>
@@ -33839,7 +33839,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String mCityCancelPartsFeeNoteDriver(String fee) {
-    return 'Жүргізушіңіз алу орнында: қазір бас тартсаңыз, $fee төлейсіз, ол келесі сұрауыңызға қосылады.';
+    return 'Жүргізушіңіз отырғызу орнында: қазір бас тартсаңыз, $fee төлейсіз, ол келесі сұрауыңызға қосылады.';
   }
 
   @override
@@ -34225,7 +34225,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String mHirePartsWaitingRider(String time) {
-    return 'Жолаушының тағы $time жауабы күтілуде.';
+    return 'Жолаушының $time ұзартуға жауабы күтілуде.';
   }
 
   @override
@@ -35127,7 +35127,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kHourlyHireErrBalance =>
-      'GET.wallet толтырыңыз: жалдау бағасы жалдау аяқталғанша ұсталады.';
+      'GET.wallet-ты толықтырыңыз: жалдау бағасы жалдау аяқталғанша ұсталады.';
 
   @override
   String get kHourlyHireErrExtendPending => 'Ұзарту жауап күтіп тұр.';
@@ -35433,7 +35433,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kPromoCodesOutsideArea =>
-      'Бұл код осы алу немесе түсіру орнына жарамайды.';
+      'Бұл код осы отырғызу немесе түсіру орнына жарамайды.';
 
   @override
   String get kPromoCodesService => 'Бұл код осы қызметке жарамайды.';
@@ -36032,7 +36032,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kCityToCityErrNotAvailable =>
-      'City to City бұл алу орнынан әзірге қолжетімсіз.';
+      'City to City бұл отырғызу орнынан әзірге қолжетімсіз.';
 
   @override
   String get kCityToCityErrBadTrip =>
@@ -36111,7 +36111,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kCityToCityErrWalletShort =>
-      'GET wallet-те қаражат жеткіліксіз. Толтырыңыз немесе бұл сапарды қолма-қол төлемге ауыстырыңыз.';
+      'GET.wallet-те қаражат жеткіліксіз. Толықтырыңыз немесе бұл сапарды қолма-қол төлемге ауыстырыңыз.';
 
   @override
   String get kCityToCityErrAmountChanged =>
@@ -36157,7 +36157,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get kCityToCityErrDoorOff =>
-      'Бұл сапарда есіктен алу жоқ. Кездесу орнын таңдаңыз.';
+      'Бұл сапарда есік алдынан отырғызу жоқ. Кездесу орнын таңдаңыз.';
 
   @override
   String get kCityToCityErrDoorTooFar =>
@@ -36432,7 +36432,7 @@ class AppLocalizationsKk extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityOwedFromTopup => 'келесі толтыруыңыздан алынады';
+  String get kCityToCityOwedFromTopup => 'келесі толықтыруыңыздан алынады';
 
   @override
   String get kCityToCityOwedNextInApp =>

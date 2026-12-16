@@ -5040,7 +5040,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprSpecStatus => 'ሁኔታ';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'የሻሲ ቁጥር (VIN)';
 
   @override
   String get apprSpecEngineNo => 'የሞተር ቁ.';
@@ -5289,7 +5289,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get apprSeatsHelper => 'ከተሽከርካሪው የባለቤትነት ሰርተፍኬት';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'የሻሲ ቁጥር';
 
   @override
   String get apprEngineNo => 'የሞተር ቁ.';
@@ -5742,7 +5742,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'ኦዶሜትር —';
 
   @override
   String get meterLocating => 'አካባቢን በመፈለግ ላይ…';
@@ -7726,7 +7726,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'የሻሲ ቁጥር $vin';
   }
 
   @override
@@ -7789,7 +7789,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get evLocation => 'አካባቢ';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'የሻሲ ቁጥር';
 
   @override
   String get evWheels => 'ጎማዎች';
@@ -19262,7 +19262,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner GET.wallet';
   }
 
   @override
@@ -21007,14 +21007,14 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kHelpKb11Answer =>
-      'የጉዞ ዋጋው ከመንገዱ ርቀትና ጊዜ ይገመታል፣ ባለበት ቦታ የቀጥታ የትራፊክ መረጃን በመጠቀም፣ እና በመረጡት አገልግሎት መሠረት ይሰላል። የተገመቱ የመንገድ ክፍያዎች ለብቻቸው ይታያሉ እና በጉዞ ዋጋው ውስጥ አይካተቱም። ቅናሾች በሚፈቀዱበት ቦታ ከማስያዝዎ በፊት የራስዎን ዋጋ ማስቀመጥ ይችላሉ (ከተመከረው ዋጋ ከ70% እስከ 400%)።';
+      'የጉዞ ዋጋው ከመንገዱ ርቀትና ጊዜ ይገመታል፣ ባለበት ቦታ የቀጥታ የትራፊክ መረጃን በመጠቀም፣ እና በመረጡት አገልግሎት መሠረት ይሰላል። የተገመቱ የመንገድ ክፍያዎች ለብቻቸው ይታያሉ እና በጉዞ ዋጋው ውስጥ አይካተቱም። አቅርቦቶች በሚፈቀዱበት ቦታ ከማስያዝዎ በፊት የራስዎን ዋጋ ማስቀመጥ ይችላሉ (ከተመከረው ዋጋ ከ70% እስከ 400%)።';
 
   @override
   String get kHelpKb12Title => 'የራሴን ዋጋ ማቅረብ እችላለሁ?';
 
   @override
   String get kHelpKb12Answer =>
-      'በአካባቢዎ ቅናሾች በሚፈቀዱበት ቦታ፣ የማስያዣ ገጹ የተመከረውን ዋጋ ከ − እና + አዝራሮች ጋር ያሳያል፣ እና ከእሱ ከ70% እስከ 400% የራስዎን መጠን ማስገባት ይችላሉ። በሚጠብቁበት ጊዜ ሹፌሮችም የመልስ ቅናሽ ሊልኩልዎት ይችላሉ፤ ይቀበሉት፣ ውድቅ ያድርጉት ወይም ዋጋዎን ከፍ ያድርጉ። በአንድ ጊዜ የአንድ ሹፌር ቅናሽ ብቻ ይቆማል።';
+      'በአካባቢዎ አቅርቦቶች በሚፈቀዱበት ቦታ፣ የማስያዣ ገጹ የተመከረውን ዋጋ ከ − እና + አዝራሮች ጋር ያሳያል፣ እና ከእሱ ከ70% እስከ 400% የራስዎን መጠን ማስገባት ይችላሉ። በሚጠብቁበት ጊዜ ሹፌሮችም የመልስ አቅርቦት ሊልኩልዎት ይችላሉ፤ ይቀበሉት፣ ውድቅ ያድርጉት ወይም ዋጋዎን ከፍ ያድርጉ። በአንድ ጊዜ የአንድ ሹፌር አቅርቦት ብቻ ይቆማል።';
 
   @override
   String get kHelpKb12Action => 'ጉዞ ያስይዙ';
@@ -21024,21 +21024,21 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kHelpKb13Answer =>
-      'ጥያቄዎ አሁንም ሹፌር እየፈለገ ሳለ፣ በጉዞ ገጹ ላይ ያሉትን የመጨመሪያ አዝራሮች (+RM1፣ +RM5 ወይም +RM10) ይጠቀሙ። ጭማሪ ዋጋውን እስከ መጀመሪያው ግምት 4 እጥፍ ሊያደርስ ይችላል፤ ያለውን የሹፌር ቅናሽ ያስወግዳል እና ሹፌሮችን እንደገና ያሳውቃል። ከተወሰነ ጊዜ በኋላ ማንም ካልተቀበለ መተግበሪያው ዋጋውን እንዲጨምርልዎ ያቀርባል።';
+      'ጥያቄዎ አሁንም ሹፌር እየፈለገ ሳለ፣ በጉዞ ገጹ ላይ ያሉትን የመጨመሪያ አዝራሮች (+RM1፣ +RM5 ወይም +RM10) ይጠቀሙ። ጭማሪ ዋጋውን እስከ መጀመሪያው ግምት 4 እጥፍ ሊያደርስ ይችላል፤ ያለውን የሹፌር አቅርቦት ያስወግዳል እና ሹፌሮችን እንደገና ያሳውቃል። ከተወሰነ ጊዜ በኋላ ማንም ካልተቀበለ መተግበሪያው ዋጋውን እንዲጨምርልዎ ያቀርባል።';
 
   @override
   String get kHelpKb14Title => 'አንድ ሹፌር የተለየ ዋጋ አቀረበ';
 
   @override
   String get kHelpKb14Answer =>
-      'የሹፌሩ የመልስ ቅናሽ በጉዞ ገጹ ላይ ከመኪናውና ደረጃው ጋር እንደ ካርድ ይታያል። ያንን ሹፌር በዋጋው ለማስያዝ «ተቀበል»፣ በዋጋዎ መጠበቅ ለመቀጠል «አትቀበል» ይንኩ። ቅናሽ ለ45 ሰከንድ ይቆያል፤ አዲስ ቅናሽ ቢተካው፣ መቀበል የሚቻለው የሚታየውን ብቻ ነው።';
+      'የሹፌሩ የመልስ አቅርቦት በጉዞ ገጹ ላይ ከመኪናውና ደረጃው ጋር እንደ ካርድ ይታያል። ያንን ሹፌር በዋጋው ለማስያዝ «ተቀበል»፣ በዋጋዎ መጠበቅ ለመቀጠል «አትቀበል» ይንኩ። አቅርቦት ለ45 ሰከንድ ይቆያል፤ አዲስ አቅርቦት ቢተካው፣ መቀበል የሚቻለው የሚታየውን ብቻ ነው።';
 
   @override
   String get kHelpKb15Title => 'በመንገድ ላይ ማቆሚያዎችን ማከል እችላለሁ?';
 
   @override
   String get kHelpKb15Answer =>
-      'አዎ። በማስያዣ ገጹ ላይ «ሌላ ማቆሚያ አክል» የሚለውን ይንኩ። በመሳፈሪያ ቦታውና በመድረሻው መካከል እስከ 4 ማቆሚያዎች ማከል ይችላሉ፤ በቅደም ተከተል ይጎበኛሉ፣ መንገዱና ዋጋውም በእነሱ በኩል ያልፋሉ። ሹፌሩ እያንዳንዱን ማቆሚያ ያያል።';
+      'አዎ። በማስያዣ ገጹ ላይ «ሌላ ማቆሚያ ያክሉ» የሚለውን ይንኩ። በመሳፈሪያ ቦታውና በመድረሻው መካከል እስከ 4 ማቆሚያዎች ማከል ይችላሉ፤ በቅደም ተከተል ይጎበኛሉ፣ መንገዱና ዋጋውም በእነሱ በኩል ያልፋሉ። ሹፌሩ እያንዳንዱን ማቆሚያ ያያል።';
 
   @override
   String get kHelpKb15Action => 'ጉዞ ያስይዙ';
@@ -21048,7 +21048,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kHelpKb16Answer =>
-      'በማስያዣ ገጹ ላይ «ለሌላ ሰው ያስይዙ» የሚለውን ይምረጡና የተሳፋሪውን ስምና ስልክ ቁጥር ያስገቡ፣ ወይም «ከዕውቂያዎች ይምረጡ»። ከራስዎ ጉዞ በተጨማሪ ለሌሎች ሰዎች ማንኛውንም ያህል ጉዞዎችን፣ ለእያንዳንዱ ተሳፋሪ አንድ፣ ማስያዝ ይችላሉ። መኪናውን እንዲከታተሉና የጉዞ ኮዱን እንዲያዩ የጉዞውን ሊንክ ያጋሩዋቸው።';
+      'በማስያዣ ገጹ ላይ «ለሌላ ሰው ያዙ» የሚለውን ይምረጡና የተሳፋሪውን ስምና ስልክ ቁጥር ያስገቡ፣ ወይም «ከዕውቂያዎች ይምረጡ»። ከራስዎ ጉዞ በተጨማሪ ለሌሎች ሰዎች ማንኛውንም ያህል ጉዞዎችን፣ ለእያንዳንዱ ተሳፋሪ አንድ፣ ማስያዝ ይችላሉ። መኪናውን እንዲከታተሉና የጉዞ ኮዱን እንዲያዩ የጉዞውን ሊንክ ያጋሩዋቸው።';
 
   @override
   String get kHelpKb16Action => 'ጉዞ ያስይዙ';
@@ -21141,7 +21141,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kHelpKb28Answer =>
-      'በጉዞ ወቅት «SOS · ድንገተኛ» የሚለውን ይንኩ። ወደ 999 (ፖሊስ፣ አምቡላንስና እሳት አደጋ) መደወል ወይም የአደጋ ጊዜ ዕውቂያዎችዎን ከአካባቢዎ፣ ከሹፌሩና ከመኪናው ጋር በኤስኤምኤስ ማሳወቅ ይችላሉ። ከጉዞ ውጭ፣ መለያ > ደህንነት > የአደጋ ጊዜ SOS ያሉበትን የካርታ ሊንክ ለዕውቂያዎችዎ ይልካል።';
+      'በጉዞ ወቅት «SOS · አደጋ ጊዜ» የሚለውን ይንኩ። ወደ 999 (ፖሊስ፣ አምቡላንስና እሳት አደጋ) መደወል ወይም የአደጋ ጊዜ ዕውቂያዎችዎን ከአካባቢዎ፣ ከሹፌሩና ከመኪናው ጋር በኤስኤምኤስ ማሳወቅ ይችላሉ። ከጉዞ ውጭ፣ መለያ > ደህንነት > የአደጋ ጊዜ SOS ያሉበትን የካርታ ሊንክ ለዕውቂያዎችዎ ይልካል።';
 
   @override
   String get kHelpKb28Action => 'ደህንነትን ክፈት';
@@ -21351,7 +21351,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kHelpKb49Answer =>
-      'ለቅናሾች ክፍት በሆነ ጥያቄ ላይ «ዋጋ አቅርብ»ን ይንኩና ቅድመ-ዝግጁ ምርጫ (+20%፣ +30% ወይም +50%) ይምረጡ። ተሳፋሪው ለመመለስ እስከ 45 ሰከንድ አለው፤ እንዳሸነፉ፣ በከፍተኛ ዋጋ እንደተበለጡ፣ ውድቅ እንደተደረጉ፣ ወይም ተሳፋሪው ዋጋውን እንደጨመረ ያያሉ። የተሳፋሪዎችን ዋጋ ብቻ ለመቀበል «የOfferMe ጥያቄዎችን ፍቀድ»ን ያጥፉ።';
+      'ለአቅርቦቶች ክፍት በሆነ ጥያቄ ላይ «ዋጋ አቅርብ»ን ይንኩና ቅድመ-ዝግጁ ምርጫ (+20%፣ +30% ወይም +50%) ይምረጡ። ተሳፋሪው ለመመለስ እስከ 45 ሰከንድ አለው፤ እንዳሸነፉ፣ በከፍተኛ ዋጋ እንደተበለጡ፣ ውድቅ እንደተደረጉ፣ ወይም ተሳፋሪው ዋጋውን እንደጨመረ ያያሉ። የተሳፋሪዎችን ዋጋ ብቻ ለመቀበል «የOfferMe ጥያቄዎችን ፍቀድ»ን ያጥፉ።';
 
   @override
   String get kHelpKb50Title => 'ጉዞን እንዴት አጠናቅቃለሁ?';
@@ -21395,7 +21395,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kHelpKb54Answer =>
-      'ቅንብሮች > የአሰሳ መተግበሪያ Google Maps፣ Waze ወይም (በApple መሣሪያዎች ላይ) Apple Maps እንዲመርጡ ያስችልዎታል። በጉዞ ላይ ያለው «አቅጣጫ» አዝራር የመረጡትን ይከፍታል።';
+      'ቅንብሮች > የአቅጣጫ መተግበሪያ Google Maps፣ Waze ወይም (በApple መሣሪያዎች ላይ) Apple Maps እንዲመርጡ ያስችልዎታል። በጉዞ ላይ ያለው «አቅጣጫ» አዝራር የመረጡትን ይከፍታል።';
 
   @override
   String get kHelpKb54Action => 'ቅንብሮችን ክፈት';
@@ -21869,7 +21869,7 @@ class AppLocalizationsAm extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'በዚህ ሳምንት የመሰረዝ መጠንዎ፦ $percent% ($cancels ከ$rides)። ከ$limit% በላይ ከሆነ ለ$minutes ደቂቃ ቅናሾችን መላክ አይችሉም።';
+    return 'በዚህ ሳምንት የመሰረዝ መጠንዎ፦ $percent% ($cancels ከ$rides)። ከ$limit% በላይ ከሆነ ለ$minutes ደቂቃ አቅርቦቶችን መላክ አይችሉም።';
   }
 
   @override
@@ -21881,7 +21881,7 @@ class AppLocalizationsAm extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'ባለፉት $days ቀናት የመሰረዝ መጠንዎ፦ $percent% ($cancels ከ$rides)። ከ$limit% በላይ ከሆነ ለ$minutes ደቂቃ ቅናሾችን መላክ አይችሉም።';
+    return 'ባለፉት $days ቀናት የመሰረዝ መጠንዎ፦ $percent% ($cancels ከ$rides)። ከ$limit% በላይ ከሆነ ለ$minutes ደቂቃ አቅርቦቶችን መላክ አይችሉም።';
   }
 
   @override
@@ -21938,7 +21938,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kCourierStatusAccepted => 'መልእክተኛው በመንገድ ላይ ነው';
 
   @override
-  String get kCourierStatusArrived => 'መልእክተኛው መውሰጃ ቦታ ላይ ነው';
+  String get kCourierStatusArrived => 'መልእክተኛው መቀበያ ቦታ ላይ ነው';
 
   @override
   String get kCourierStatusOnTrip => 'ወደ ተቀባዩ በመንገድ ላይ';
@@ -22754,19 +22754,19 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kRideOffersNeedVehicle =>
-      'ይህ ሥራ ተሽከርካሪ ያስፈልገዋል። በ«አጋር» ውስጥ የሚነዱትን ተሽከርካሪ ይምረጡ፣ ከዚያም ቅናሽ ማቅረብ ይችላሉ።';
+      'ይህ ሥራ ተሽከርካሪ ያስፈልገዋል። በ«አጋር» ውስጥ የሚነዱትን ተሽከርካሪ ይምረጡ፣ ከዚያም ዋጋ ማቅረብ ይችላሉ።';
 
   @override
   String get kRideOffersPaused =>
-      'በዚህ ሳምንት በጣም ብዙ ጉዞዎችን ስለሰረዙ ቅናሾች ለተወሰነ ጊዜ ቆመዋል።';
+      'በዚህ ሳምንት በጣም ብዙ ጉዞዎችን ስለሰረዙ አቅርቦቶች ለተወሰነ ጊዜ ቆመዋል።';
 
   @override
   String kRideOffersPausedUntil(String time) {
-    return 'በዚህ ሳምንት በጣም ብዙ ጉዞዎችን ሰርዘዋል። በ$time እንደገና ቅናሾችን መላክ ይችላሉ።';
+    return 'በዚህ ሳምንት በጣም ብዙ ጉዞዎችን ሰርዘዋል። በ$time እንደገና አቅርቦቶችን መላክ ይችላሉ።';
   }
 
   @override
-  String get kRideOffersDeclined => 'ተሳፋሪው ቅናሽዎን አልተቀበለም።';
+  String get kRideOffersDeclined => 'ተሳፋሪው አቅርቦትዎን አልተቀበለም።';
 
   @override
   String get kRideOffersAmount => 'የተሳፋሪውን ዋጋ ወይም ከዚያ በላይ፣ እስከ 4 እጥፉ ያቅርቡ።';
@@ -22775,10 +22775,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kRideOffersClosed => 'ይህ ጥያቄ ከአሁን በኋላ ክፍት አይደለም።';
 
   @override
-  String get kRideOffersGone => 'ያ ቅናሽ ከአሁን በኋላ አይገኝም።';
+  String get kRideOffersGone => 'ያ አቅርቦት ከአሁን በኋላ አይገኝም።';
 
   @override
-  String get kRideOffersTooMany => 'በዚህ ጥያቄ ላይ በጣም ብዙ ቅናሾች አሉ።';
+  String get kRideOffersTooMany => 'በዚህ ጥያቄ ላይ በጣም ብዙ አቅርቦቶች አሉ።';
 
   @override
   String get kRideOffersCouldNotSend =>
@@ -25032,7 +25032,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kStoreReviewPermCameraWhy =>
-      'ካሜራው የሚከፈተው የካሜራ ወይም የመቃኛ አዝራር ሲነኩ ብቻ ነው።\n\nለምን ይውላል፦\n• እንደ መታወቂያዎ፣ መንጃ ፈቃድዎ፣ የተሽከርካሪ ባለቤትነት ሰነድና ፈቃዶች (ሹፌሮች) ያሉ የሰነዶችዎ ፎቶዎች።\n• በእርግጥ እርስዎ መሆንዎን የሚያረጋግጠው የቀጥታ ሰልፊ ፍተሻ።\n• በመውሰጃና በማድረሻ ጊዜ የጥቅል፣ የቤት እንስሳ ወይም በመኪና ውስጥ የተረሳ ነገር ፎቶዎች።\n• በውይይት የሚልኳቸው ፎቶዎች።\n• እንደ የዋሌት ክፍያዎች፣ የሹፌር ኮድና የሪፈራል ኮዶች ያሉ QR ኮዶችን መቃኘት።\n\nፎቶዎቹን ማን ሊያይ ይችላል፦ ሰነዶችና ሰልፊዎች፦ የGET.ride ገምጋሚ ቡድን ብቻ፣ በግል ማከማቻ። የውይይት ፎቶዎች፦ የሚወያዩት ሰው፣ እና ችግር ሪፖርት ካደረጉ የድጋፍ ቡድናችን። የጥቅል ፎቶዎች፦ በዚያ ማድረስ ላይ ያሉ ሰዎችና የድጋፍ ቡድናችን።\n\nምርጫዎ፦ እምቢ ካሉ፣ በምትኩ ያለ ፎቶ መምረጥና የቀረውን መተግበሪያ መጠቀም ይችላሉ።';
+      'ካሜራው የሚከፈተው የካሜራ ወይም የመቃኛ አዝራር ሲነኩ ብቻ ነው።\n\nለምን ይውላል፦\n• እንደ መታወቂያዎ፣ መንጃ ፈቃድዎ፣ የተሽከርካሪ ባለቤትነት ሰነድና ፈቃዶች (ሹፌሮች) ያሉ የሰነዶችዎ ፎቶዎች።\n• በእርግጥ እርስዎ መሆንዎን የሚያረጋግጠው የቀጥታ ሰልፊ ፍተሻ።\n• በመቀበያና በማድረሻ ጊዜ የጥቅል፣ የቤት እንስሳ ወይም በመኪና ውስጥ የተረሳ ነገር ፎቶዎች።\n• በውይይት የሚልኳቸው ፎቶዎች።\n• እንደ የዋሌት ክፍያዎች፣ የሹፌር ኮድና የሪፈራል ኮዶች ያሉ QR ኮዶችን መቃኘት።\n\nፎቶዎቹን ማን ሊያይ ይችላል፦ ሰነዶችና ሰልፊዎች፦ የGET.ride ገምጋሚ ቡድን ብቻ፣ በግል ማከማቻ። የውይይት ፎቶዎች፦ የሚወያዩት ሰው፣ እና ችግር ሪፖርት ካደረጉ የድጋፍ ቡድናችን። የጥቅል ፎቶዎች፦ በዚያ ማድረስ ላይ ያሉ ሰዎችና የድጋፍ ቡድናችን።\n\nምርጫዎ፦ እምቢ ካሉ፣ በምትኩ ያለ ፎቶ መምረጥና የቀረውን መተግበሪያ መጠቀም ይችላሉ።';
 
   @override
   String get kStoreReviewPermMicrophoneTitle => 'ማይክሮፎን';
@@ -25046,7 +25046,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'ማሳወቂያዎች GET.ride በስክሪንዎ ላይ ክፍት ባልሆነ ጊዜ ምን እየሆነ እንዳለ ይነግሩዎታል። የሚደርሱዎት እየተጠቀሙበት ላለው ሁነታ የሆኑት ናቸው፦ ተሳፋሪ ወይም ሹፌር።\n\nጉዞዎችዎ (ተሳፋሪዎች)፦ የሹፌር ቅናሾች፣ እና ሹፌርዎ መቀበሉ፤ ሹፌርዎ መድረሱ፣ ጉዞውን መጀመሩና መጨረሱ፤ ለበኋላ ላስያዟቸው ጉዞዎች፣ ለኪራይ ማስያዣዎችና ለCity to City ጉዞዎች ማስታወሻዎች፤ Family ስለሚያስይዛቸው ወይም ስለሚከፍልባቸው ጉዞዎች ዝማኔዎች።\n\nሥራዎ (ሹፌሮች)፦ በአቅራቢያዎ ያሉ አዲስ የጉዞ፣ የማድረስና የኪራይ ጥያቄዎች፣ እንዳያመልጡዎ ከድምፅ ጋር፤ ተሳፋሪ መሰረዙ፤ ለበኋላ ለተቀበሏቸው ማስያዣዎች ማስታወሻዎች፤ መለያዎ፦ ማጽደቆች፣ ጊዜያቸው ሊያልፍ የተቃረቡ ሰነዶች፣ GET.credit እና መግለጫዎች።\n\nመልእክቶችና ጥሪዎች፦ ከሹፌርዎ፣ ከተሳፋሪዎ ወይም ከድጋፍ ቡድናችን የሚመጡ የውይይት መልእክቶችና በመተግበሪያ ውስጥ ጥሪዎች። ከሹፌርዎ ወይም ከተሳፋሪዎ የሚመጣ ጥሪ እንደ መደበኛ ጥሪ በመቆለፊያ ስክሪኑ ላይ ሊጮህ ይችላል።\n\nገንዘብ፦ ክፍያዎች፣ ጉርሻዎች፣ የዋሌት ማስተላለፎች፣ ደረሰኞችና መግለጫዎች።\n\nደህንነት፦ የጉዞ ደህንነት ፍተሻዎችና ከደህንነት ቡድናችን የሚመጡ ዝማኔዎች።\n\nከGET.ride ዜናዎችና ቅናሾች፦ አልፎ አልፎ የሚወጡ ማስታወቂያዎችና ማስተዋወቂያዎች፣ አንዳንድ ጊዜ ለአካባቢዎ ብቻ፣ እንደ ማሳወቂያና ወደ ቁጥርዎ እንደ ኤስኤምኤስ። ከታች «ዜናዎችንና ቅናሾችን ላኩልኝ»ን ካልመረጡ በስተቀር ጠፍተዋል፤ በማንኛውም ጊዜ በቅንብሮች > ማሳወቂያዎች > ዜናና ቅናሾች ውስጥ ያብሩ ወይም ያጥፉ፣ ወይም ለማስተዋወቂያ ኤስኤምኤስ STOP ብለው ይመልሱ። የጉዞ፣ የደህንነት፣ የክፍያና የመለያ መልእክቶች ሁልጊዜ ይደርሳሉ።\n\nምርጫዎ፦ በማንኛውም ጊዜ በስልክዎ ቅንብሮች ውስጥ ማሳወቂያዎችን ማጥፋት ይችላሉ። ካጠፉ፣ የሹፌር ቅናሾች፣ የሹፌርዎ መድረስ እና እንደ ሹፌር አዲስ ጥያቄዎች ሊያመልጡዎ ይችላሉ።';
+      'ማሳወቂያዎች GET.ride በስክሪንዎ ላይ ክፍት ባልሆነ ጊዜ ምን እየሆነ እንዳለ ይነግሩዎታል። የሚደርሱዎት እየተጠቀሙበት ላለው ሁነታ የሆኑት ናቸው፦ ተሳፋሪ ወይም ሹፌር።\n\nጉዞዎችዎ (ተሳፋሪዎች)፦ የሹፌር አቅርቦቶች፣ እና ሹፌርዎ መቀበሉ፤ ሹፌርዎ መድረሱ፣ ጉዞውን መጀመሩና መጨረሱ፤ ለበኋላ ላስያዟቸው ጉዞዎች፣ ለኪራይ ማስያዣዎችና ለCity to City ጉዞዎች ማስታወሻዎች፤ Family ስለሚያስይዛቸው ወይም ስለሚከፍልባቸው ጉዞዎች ዝማኔዎች።\n\nሥራዎ (ሹፌሮች)፦ በአቅራቢያዎ ያሉ አዲስ የጉዞ፣ የማድረስና የኪራይ ጥያቄዎች፣ እንዳያመልጡዎ ከድምፅ ጋር፤ ተሳፋሪ መሰረዙ፤ ለበኋላ ለተቀበሏቸው ማስያዣዎች ማስታወሻዎች፤ መለያዎ፦ ማጽደቆች፣ ጊዜያቸው ሊያልፍ የተቃረቡ ሰነዶች፣ GET.credit እና መግለጫዎች።\n\nመልእክቶችና ጥሪዎች፦ ከሹፌርዎ፣ ከተሳፋሪዎ ወይም ከድጋፍ ቡድናችን የሚመጡ የውይይት መልእክቶችና በመተግበሪያ ውስጥ ጥሪዎች። ከሹፌርዎ ወይም ከተሳፋሪዎ የሚመጣ ጥሪ እንደ መደበኛ ጥሪ በመቆለፊያ ስክሪኑ ላይ ሊጮህ ይችላል።\n\nገንዘብ፦ ክፍያዎች፣ ጉርሻዎች፣ የዋሌት ማስተላለፎች፣ ደረሰኞችና መግለጫዎች።\n\nደህንነት፦ የጉዞ ደህንነት ፍተሻዎችና ከደህንነት ቡድናችን የሚመጡ ዝማኔዎች።\n\nከGET.ride ዜናዎችና ቅናሾች፦ አልፎ አልፎ የሚወጡ ማስታወቂያዎችና ማስተዋወቂያዎች፣ አንዳንድ ጊዜ ለአካባቢዎ ብቻ፣ እንደ ማሳወቂያና ወደ ቁጥርዎ እንደ ኤስኤምኤስ። ከታች «ዜናዎችንና ቅናሾችን ላኩልኝ»ን ካልመረጡ በስተቀር ጠፍተዋል፤ በማንኛውም ጊዜ በቅንብሮች > ማሳወቂያዎች > ዜናና ቅናሾች ውስጥ ያብሩ ወይም ያጥፉ፣ ወይም ለማስተዋወቂያ ኤስኤምኤስ STOP ብለው ይመልሱ። የጉዞ፣ የደህንነት፣ የክፍያና የመለያ መልእክቶች ሁልጊዜ ይደርሳሉ።\n\nምርጫዎ፦ በማንኛውም ጊዜ በስልክዎ ቅንብሮች ውስጥ ማሳወቂያዎችን ማጥፋት ይችላሉ። ካጠፉ፣ የሹፌር አቅርቦቶች፣ የሹፌርዎ መድረስ እና እንደ ሹፌር አዲስ ጥያቄዎች ሊያመልጡዎ ይችላሉ።';
 
   @override
   String get kStoreReviewPermBluetoothTitle => 'በአቅራቢያ ያሉ መሣሪያዎች (Bluetooth)';
@@ -25105,11 +25105,11 @@ class AppLocalizationsAm extends AppLocalizations {
       '«ሹፌር ፈልግ»ን ይንኩ። በዚህ ማሳያ ጥያቄው በዚህ ስልክ ላይ ይቆያል፤ ምንም እውነተኛ ሹፌር አያገኘውም።';
 
   @override
-  String get kStoreReviewTourRiderDriverOffersTitle => 'የሹፌር ቅናሾች';
+  String get kStoreReviewTourRiderDriverOffersTitle => 'የሹፌር አቅርቦቶች';
 
   @override
   String get kStoreReviewTourRiderDriverOffersBody =>
-      'ምናባዊ ሹፌሮች ይመልሳሉ፦ እያንዳንዱ ቅናሽ ከሹፌሩ፣ ከመኪናው፣ እርስዎ ጋር ለመድረስ ከሚወስደው ጊዜና ከዋጋው ጋር ተንሸራቶ ይገባል። አንዱን ይቀበሉ። የተዉዋቸው ቅናሾች ተንሸራተው ይሄዳሉ።';
+      'ምናባዊ ሹፌሮች ይመልሳሉ፦ እያንዳንዱ አቅርቦት ከሹፌሩ፣ ከመኪናው፣ እርስዎ ጋር ለመድረስ ከሚወስደው ጊዜና ከዋጋው ጋር ተንሸራቶ ይገባል። አንዱን ይቀበሉ። የተዉዋቸው አቅርቦቶች ተንሸራተው ይሄዳሉ።';
 
   @override
   String get kStoreReviewTourRiderDriverOnTheWayTitle => 'ሹፌሩ በመንገድ ላይ ነው';
@@ -25153,7 +25153,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'በመነሻ ገጹ ላይ «መልእክተኛ» ጥቅል ይልካል፣ «ጭነት» ደግሞ ዕቃዎችን በቫን ወይም በከባድ መኪና ያጓጉዛል። የማሳያ መልእክተኞችና ሹፌሮች ቅናሾችን ይልካሉ እና ያደርሳሉ።';
+      'በመነሻ ገጹ ላይ «መልእክተኛ» ጥቅል ይልካል፣ «ጭነት» ደግሞ ዕቃዎችን በቫን ወይም በከባድ መኪና ያጓጉዛል። የማሳያ መልእክተኞችና ሹፌሮች አቅርቦቶችን ይልካሉ እና ያደርሳሉ።';
 
   @override
   String get kStoreReviewTourRiderChatAndCallTitle => 'ውይይትና ጥሪ';
@@ -25389,7 +25389,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kAppPermissionsMicrophoneWhy =>
-      'ከአሽከርካሪዎ፣ ከተሳፋሪ ወይም ከድጋፍ ጋር ጥሪዎች፣ የድምፅ መልዕክቶች፣ እና ካበሩት የጉዞ ድምፅ ቀረጻ።';
+      'ከሹፌርዎ፣ ከተሳፋሪ ወይም ከድጋፍ ጋር ጥሪዎች፣ የድምፅ መልዕክቶች፣ እና ካበሩት የጉዞ ድምፅ ቀረጻ።';
 
   @override
   String get kAppPermissionsCameraTitle => 'ካሜራ';
@@ -25430,7 +25430,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kAppPermissionsBackgroundDisclosure =>
-      'GET.ride የጉዞ ክትትልን፣ ደህንነትን እና የጉዞ ጥያቄዎችን ለማስቻል የአካባቢ መረጃ ይሰበስባል፣ መተግበሪያው ተዘግቶ ወይም ጥቅም ላይ ሳይውል እንኳ።\n\nበጀርባ የሚሰበሰበው መቼ ነው፦\n• በጉዞ ወቅት፣ ለተሳፋሪዎች እና ለአሽከርካሪዎች፦ አሽከርካሪዎ ወይም ተሳፋሪዎ እና የደህንነት ቡድናችን መኪናው የት እንዳለ እንዲያዩ፣ እና SOS ትክክለኛ ቦታዎን እንዲያጋራ።\n• እንደ አሽከርካሪ መስመር ላይ ሲሆኑ፦ በአቅራቢያዎ ያሉ የጉዞ ጥያቄዎችን ለመላክ፣ ከቅርብ ተሳፋሪ ጋር ለማገናኘት፣ እና የጉዞውን መስመርና ርቀት ለዋጋው፣ ለደረሰኙ እና ለሂሳብ መግለጫዎችዎ ለመመዝገብ።\n• Meter Digital በሚሰራበት ጊዜ (የታክሲ አሽከርካሪዎች)፦ ጉዞውን ለሜትር ዋጋ ለመለካት።\n• «ሁልጊዜ ፍቀድ» የመረጡ አሽከርካሪዎች (በiPhone ላይ ሁልጊዜ)፦ መተግበሪያው ተዘግቶ እንኳ በግምት በየ15 ደቂቃው ወይም 200 ሜ ገደማ ሲንቀሳቀሱ ግምታዊ ቦታ፣ እርዳታ ቢያስፈልግዎ የደህንነትና የድጋፍ ቡድናችን ለመጨረሻ ጊዜ የት እንደነበሩ እንዲያይ።\n• ተሳፋሪዎች፦ በራስዎ ጉዞ ወቅት ብቻ፣ ከመነሻ እስከ ማውረጃ። GET.ride ባቀረበበት ቦታ፣ በቅንብሮች ውስጥ «መተግበሪያው ሲዘጋ የመጨረሻ ቦታዬን ለGET.ride ደህንነት አጋራ»ን ማብራት ይችላሉ፦ ከዚያ እስኪያጠፉት ድረስ ተመሳሳይ ምልከታዎች ለእርስዎም ይሰራሉ። ካላበሩት ጠፍቷል።\n\nማን ሊያየው ይችላል፦ አሽከርካሪዎ ወይም ተሳፋሪዎ፣ በጉዞዎ ወቅት ብቻ፣ እና የGET.ride የደህንነትና የድጋፍ ቡድን (በቀጥታ ካርታው ላይ)። በፍጹም አይሸጥም።\n\nምርጫው የእርስዎ ነው፦ በስልክዎ ቅንብሮች ውስጥ በማንኛውም ጊዜ መቀየር ይችላሉ። በ«መተግበሪያውን ሲጠቀሙ»፣ የ15 ደቂቃ ምልከታዎቹ በፍጹም አይሰሩም፣ ቦታም የሚሰበሰበው GET.ride ክፍት ሲሆን ወይም መስመር ላይ፣ በጉዞ ላይ ወይም ሜትሩን እያስኬዱ መሆንዎን ሲያሳይ ብቻ ነው። በአንዳንድ ስልኮች አሽከርካሪዎች መስመር ላይ ለመግባት «ሁልጊዜ» ሊያስፈልጋቸው ይችላል።';
+      'GET.ride የጉዞ ክትትልን፣ ደህንነትን እና የጉዞ ጥያቄዎችን ለማስቻል የአካባቢ መረጃ ይሰበስባል፣ መተግበሪያው ተዘግቶ ወይም ጥቅም ላይ ሳይውል እንኳ።\n\nበጀርባ የሚሰበሰበው መቼ ነው፦\n• በጉዞ ወቅት፣ ለተሳፋሪዎች እና ለሹፌሮች፦ ሹፌርዎ ወይም ተሳፋሪዎ እና የደህንነት ቡድናችን መኪናው የት እንዳለ እንዲያዩ፣ እና SOS ትክክለኛ ቦታዎን እንዲያጋራ።\n• እንደ ሹፌር መስመር ላይ ሲሆኑ፦ በአቅራቢያዎ ያሉ የጉዞ ጥያቄዎችን ለመላክ፣ ከቅርብ ተሳፋሪ ጋር ለማገናኘት፣ እና የጉዞውን መስመርና ርቀት ለዋጋው፣ ለደረሰኙ እና ለሂሳብ መግለጫዎችዎ ለመመዝገብ።\n• Meter Digital በሚሰራበት ጊዜ (የታክሲ ሹፌሮች)፦ ጉዞውን ለሜትር ዋጋ ለመለካት።\n• «ሁልጊዜ ፍቀድ» የመረጡ ሹፌሮች (በiPhone ላይ ሁልጊዜ)፦ መተግበሪያው ተዘግቶ እንኳ በግምት በየ15 ደቂቃው ወይም 200 ሜ ገደማ ሲንቀሳቀሱ ግምታዊ ቦታ፣ እርዳታ ቢያስፈልግዎ የደህንነትና የድጋፍ ቡድናችን ለመጨረሻ ጊዜ የት እንደነበሩ እንዲያይ።\n• ተሳፋሪዎች፦ በራስዎ ጉዞ ወቅት ብቻ፣ ከመሳፈሪያ እስከ መውረጃ። GET.ride ባቀረበበት ቦታ፣ በቅንብሮች ውስጥ «መተግበሪያው ሲዘጋ የመጨረሻ ቦታዬን ለGET.ride ደህንነት አጋራ»ን ማብራት ይችላሉ፦ ከዚያ እስኪያጠፉት ድረስ ተመሳሳይ ምልከታዎች ለእርስዎም ይሰራሉ። ካላበሩት ጠፍቷል።\n\nማን ሊያየው ይችላል፦ ሹፌርዎ ወይም ተሳፋሪዎ፣ በጉዞዎ ወቅት ብቻ፣ እና የGET.ride የደህንነትና የድጋፍ ቡድን (በቀጥታ ካርታው ላይ)። በፍጹም አይሸጥም።\n\nምርጫው የእርስዎ ነው፦ በስልክዎ ቅንብሮች ውስጥ በማንኛውም ጊዜ መቀየር ይችላሉ። በ«መተግበሪያውን ሲጠቀሙ»፣ የ15 ደቂቃ ምልከታዎቹ በፍጹም አይሰሩም፣ ቦታም የሚሰበሰበው GET.ride ክፍት ሲሆን ወይም መስመር ላይ፣ በጉዞ ላይ ወይም ሜትሩን እያስኬዱ መሆንዎን ሲያሳይ ብቻ ነው። በአንዳንድ ስልኮች ሹፌሮች መስመር ላይ ለመግባት «ሁልጊዜ» ሊያስፈልጋቸው ይችላል።';
 
   @override
   String get kAppPermissionsBlockServiceOffTitle => 'አካባቢን ያብሩ';
@@ -25443,7 +25443,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockLocationNotAskedMessage =>
-      'GET.ride መነሻዎን እና በአቅራቢያዎ ያሉ አሽከርካሪዎችን ለማግኘት አካባቢዎን ይፈልጋል።';
+      'GET.ride የመሳፈሪያ ቦታዎን እና በአቅራቢያዎ ያሉ ሹፌሮችን ለማግኘት አካባቢዎን ይፈልጋል።';
 
   @override
   String get kAppPermissionsBlockLocationOffTitle => 'በቅንብሮች ውስጥ አካባቢን ፍቀድ';
@@ -25460,7 +25460,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kAppPermissionsBlockNotPreciseMessage =>
-      'GET.ride የተፈቀደለት ግምታዊ አካባቢዎን ብቻ ነው፤ ይህም ካሉበት ጥቂት ኪሎሜትሮች ሊርቅ ይችላል። ይህ መነሻዎን ለማግኘት፣ በአቅራቢያዎ ያሉ መኪኖችን ለማሳየት ወይም ጉዞን ለመከታተል በጣም ግምታዊ ነው። ትክክለኛ አካባቢዎን ይፍቀዱ።';
+      'GET.ride የተፈቀደለት ግምታዊ አካባቢዎን ብቻ ነው፤ ይህም ካሉበት ጥቂት ኪሎሜትሮች ሊርቅ ይችላል። ይህ የመሳፈሪያ ቦታዎን ለማግኘት፣ በአቅራቢያዎ ያሉ መኪኖችን ለማሳየት ወይም ጉዞን ለመከታተል በጣም ግምታዊ ነው። ትክክለኛ አካባቢዎን ይፍቀዱ።';
 
   @override
   String get kAppPermissionsBlockNotificationsNotAskedTitle => 'ማሳወቂያዎችን ፍቀድ';
@@ -25567,7 +25567,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kRideCancelBookedByMistake => 'በስህተት ያዝኩ';
 
   @override
-  String get kRideCancelDriverAskedCancel => 'አሽከርካሪው እንድሰርዝ ጠየቀኝ';
+  String get kRideCancelDriverAskedCancel => 'ሹፌሩ እንድሰርዝ ጠየቀኝ';
 
   @override
   String get kRideCancelOther => 'ሌላ';
@@ -25582,10 +25582,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kRideCancelAccidentalRequest => 'በድንገት የተላከ ጥያቄ';
 
   @override
-  String get kRideCancelWrongPoints => 'የተሳሳተ መነሻ ወይም መድረሻ';
+  String get kRideCancelWrongPoints => 'የተሳሳተ የመሳፈሪያ ቦታ ወይም መድረሻ';
 
   @override
-  String get kRideCancelNoOffers => 'ከአሽከርካሪዎች ምንም ቅናሽ የለም';
+  String get kRideCancelNoOffers => 'ከሹፌሮች ምንም አቅርቦት የለም';
 
   @override
   String get kRideCancelBetterAlternative => 'የተሻለ አማራጭ ተገኝቷል';
@@ -25594,7 +25594,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kRideCancelPassengerNoShow => 'ተሳፋሪው አልመጣም';
 
   @override
-  String get kRideCancelWrongAddress => 'የተሳሳተ የመነሻ አድራሻ';
+  String get kRideCancelWrongAddress => 'የተሳሳተ የመሳፈሪያ አድራሻ';
 
   @override
   String get kRideCancelPassengerCancelled => 'ተሳፋሪው እንድሰርዝ ጠየቀ';
@@ -25606,11 +25606,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kRideCancelVehicleIssue => 'የተሽከርካሪ ችግር';
 
   @override
-  String get kRideCancelDriverCancelled => 'አሽከርካሪዎ ይህን ጉዞ ሰርዟል።';
+  String get kRideCancelDriverCancelled => 'ሹፌርዎ ይህን ጉዞ ሰርዟል።';
 
   @override
   String kRideCancelDriverCancelledWhy(String reason) {
-    return 'አሽከርካሪዎ ይህን ጉዞ ሰርዟል፦ $reason';
+    return 'ሹፌርዎ ይህን ጉዞ ሰርዟል፦ $reason';
   }
 
   @override
@@ -25620,7 +25620,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kRideCancelByPassenger => 'በተሳፋሪው ተሰርዟል';
 
   @override
-  String get kRideCancelByDriver => 'በአሽከርካሪው ተሰርዟል';
+  String get kRideCancelByDriver => 'በሹፌሩ ተሰርዟል';
 
   @override
   String get kRideCancelCancelled => 'ተሰርዟል';
@@ -25635,7 +25635,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kRegionServiceSwitchesNotOfferedMessage(String service) {
-    return '$service ከዚህ ለመነሻ አይሰጥም። ለዚህ ጉዞ ሌላ አገልግሎት ይምረጡ።';
+    return '$service ከዚህ ለመሳፈሪያ አይሰጥም። ለዚህ ጉዞ ሌላ አገልግሎት ይምረጡ።';
   }
 
   @override
@@ -25806,7 +25806,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kDeliveryAddonsCodNote(String pct, String min) {
-    return 'ተቀባዩ ለአሽከርካሪው ይከፍላል፤ $pct% (ቢያንስ $min) ተቀንሶ ወደ GET.walletዎ ይደርሳል';
+    return 'ተቀባዩ ለሹፌሩ ይከፍላል፤ $pct% (ቢያንስ $min) ተቀንሶ ወደ GET.walletዎ ይደርሳል';
   }
 
   @override
@@ -25819,7 +25819,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kDeliveryAddonsRoundTripNote(String price) {
-    return 'ከማውረጃው በኋላ ወደ መነሻው መመለስ፣ $price። ለምሳሌ፣ ባዶ ሳጥኖችን ወይም የተፈረሙ ወረቀቶችን ለመመለስ';
+    return 'ከማውረጃው በኋላ ወደ መቀበያው መመለስ፣ $price። ለምሳሌ፣ ባዶ ሳጥኖችን ወይም የተፈረሙ ወረቀቶችን ለመመለስ';
   }
 
   @override
@@ -25914,7 +25914,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kTripCardYourDriver => 'አሽከርካሪዎ';
+  String get kTripCardYourDriver => 'ሹፌርዎ';
 
   @override
   String get kTripCardPassenger => 'ተሳፋሪ';
@@ -25978,7 +25978,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kTripCardOnTrip => 'በጉዞ ላይ';
 
   @override
-  String get kTripCardDrvToDropOff => 'ወደ ማውረጃው በመንገድ ላይ';
+  String get kTripCardDrvToDropOff => 'ወደ መውረጃው በመንገድ ላይ';
 
   @override
   String get kTripCardDrvToDeliver => 'ለማድረስ በመንገድ ላይ';
@@ -26009,7 +26009,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kTripCardFinding => 'በመፈለግ ላይ';
 
   @override
-  String get kTripCardLookingDriver => 'አሽከርካሪ በመፈለግ ላይ';
+  String get kTripCardLookingDriver => 'ሹፌር በመፈለግ ላይ';
 
   @override
   String get kTripCardLookingCourier => 'መልእክተኛ በመፈለግ ላይ';
@@ -26077,11 +26077,11 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kTripCardDriverAtPickup(String driver) {
-    return '$driver መነሻው ላይ ነው';
+    return '$driver መሳፈሪያ ቦታው ላይ ነው';
   }
 
   @override
-  String get kTripCardAtPickupEmphasis => 'መነሻው ላይ';
+  String get kTripCardAtPickupEmphasis => 'መሳፈሪያ ቦታው ላይ';
 
   @override
   String get kTripCardHandOver => 'ጥቅሉን ያስረክቡ';
@@ -26187,13 +26187,13 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kSigninChecksRoleStandAdmin => 'የፌርማታ አስተዳዳሪ';
+  String get kSigninChecksRoleStandAdmin => 'የመቆሚያ አስተዳዳሪ';
 
   @override
   String get kSigninChecksRoleFleetOwner => 'የመርከብ ባለቤት';
 
   @override
-  String get kSigninChecksRoleStandStaff => 'የፌርማታ ሰራተኛ';
+  String get kSigninChecksRoleStandStaff => 'የመቆሚያ ሰራተኛ';
 
   @override
   String get kSigninChecksRoleDispatch => 'ዲስፓች';
@@ -26311,7 +26311,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kEvProfileNo => 'አይ';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'የሻሲ ቁጥር (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'የካሊብሬሽን መለያ';
@@ -26323,37 +26323,37 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kVehicleInfoIdEcuName => 'የECU ስም';
 
   @override
-  String get kVehicleInfoCountryChina => 'China';
+  String get kVehicleInfoCountryChina => 'ቻይና';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'ፈረንሳይ';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'ጀርመን';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => 'ኢንዶኔዥያ';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'ጣሊያን';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'ጃፓን';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => 'ማሌዢያ';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'ደቡብ ኮሪያ';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => 'ታይላንድ';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => 'ዩናይትድ ኪንግደም';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'ዩናይትድ ስቴትስ';
 
   @override
   String get kVehicleInfoDtcStored => 'የተቀመጡ ኮዶች';
@@ -26707,7 +26707,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kCityToCitySeatsDoorLine(String km, String perKm) {
-    return 'በ$km ኪሜ ውስጥ ከበር መውሰድ (+ በኪሜ $perKm)';
+    return 'በ$km ኪሜ ውስጥ የበር መሳፈሪያ (+ በኪሜ $perKm)';
   }
 
   @override
@@ -26739,8 +26739,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kCityToCitySeatsOnlyApproved =>
-      'ጉዞ መለጠፍ የሚችሉት የጸደቁ አሽከርካሪዎች ብቻ ናቸው።';
+  String get kCityToCitySeatsOnlyApproved => 'ጉዞ መለጠፍ የሚችሉት የጸደቁ ሹፌሮች ብቻ ናቸው።';
 
   @override
   String get kCityToCitySeatsNotOffered => 'በመቀመጫ የሚደረጉ ጉዞዎች ከዚህ ገና አይሰጡም።';
@@ -26852,7 +26851,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kCityToCitySeatsTagDriverApproves => 'አሽከርካሪው ያጸድቃል';
 
   @override
-  String get kCityToCitySeatsTagDoorPickup => 'ከበር መውሰድ';
+  String get kCityToCitySeatsTagDoorPickup => 'የበር መሳፈሪያ';
 
   @override
   String get kCityToCitySeatsTagTakesParcels => 'ጥቅሎችን ይወስዳል';
@@ -26875,12 +26874,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kCityToCitySeatsJoinApproveOne(String hours) {
-    return 'አሽከርካሪው ያጸድቃል፦ በ$hours ሰዓት ውስጥ ምላሽ ያገኛሉ';
+    return 'ሹፌሩ ያጸድቃል፦ በ$hours ሰዓት ውስጥ ምላሽ ያገኛሉ';
   }
 
   @override
   String kCityToCitySeatsJoinApproveMany(String hours) {
-    return 'አሽከርካሪው ያጸድቃል፦ በ$hours ሰዓታት ውስጥ ምላሽ ያገኛሉ';
+    return 'ሹፌሩ ያጸድቃል፦ በ$hours ሰዓታት ውስጥ ምላሽ ያገኛሉ';
   }
 
   @override
@@ -26923,24 +26922,24 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kCityToCitySeatsFareBack => 'የተያዘው ዋጋ ወደ እርስዎ ተመልሷል።';
 
   @override
-  String get kCityToCitySeatsDeclined => 'አሽከርካሪው ይህን ጥያቄ አልተቀበለም።';
+  String get kCityToCitySeatsDeclined => 'ሹፌሩ ይህን ጥያቄ አልተቀበለም።';
 
   @override
-  String get kCityToCitySeatsExpired => 'አሽከርካሪው በጊዜው አልመለሰም።';
+  String get kCityToCitySeatsExpired => 'ሹፌሩ በጊዜው አልመለሰም።';
 
   @override
-  String get kCityToCitySeatsDriverCancelled => 'አሽከርካሪው ይህን ጉዞ ሰርዟል።';
+  String get kCityToCitySeatsDriverCancelled => 'ሹፌሩ ይህን ጉዞ ሰርዟል።';
 
   @override
   String kCityToCitySeatsDoorNote(String km, String extra) {
-    return 'ከበር መውሰድ · ከመስመር $km ኪሜ ርቀት · + $extra';
+    return 'የበር መሳፈሪያ · ከመስመር $km ኪሜ ርቀት · + $extra';
   }
 
   @override
   String get kDocAuthenticityIdDocument => 'የመታወቂያ ሰነድ';
 
   @override
-  String get kDocAuthenticityDriverPermit => 'የአሽከርካሪ ፈቃድ';
+  String get kDocAuthenticityDriverPermit => 'የሹፌር ፈቃድ';
 
   @override
   String get kDocAuthenticityCompanyRegistration => 'የኩባንያ ምዝገባ (SSM)';
@@ -27010,22 +27009,22 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kDocumentTextDriverSt(String n) {
-    return '$nኛ አሽከርካሪ';
+    return '$nኛ ሹፌር';
   }
 
   @override
   String kDocumentTextDriverNd(String n) {
-    return '$nኛ አሽከርካሪ';
+    return '$nኛ ሹፌር';
   }
 
   @override
   String kDocumentTextDriverRd(String n) {
-    return '$nኛ አሽከርካሪ';
+    return '$nኛ ሹፌር';
   }
 
   @override
   String kDocumentTextDriverTh(String n) {
-    return '$nኛ አሽከርካሪ';
+    return '$nኛ ሹፌር';
   }
 
   @override
@@ -27059,13 +27058,13 @@ class AppLocalizationsAm extends AppLocalizations {
       'ያ የMy Ride ኮድ አይመስልም። ኮዶች 8 ፊደላትና ቁጥሮች ናቸው።';
 
   @override
-  String get kMyRideNotFound => 'ያ ኮድ ያለው አሽከርካሪ የለም። ከአሽከርካሪዎ ጋር ያረጋግጡ።';
+  String get kMyRideNotFound => 'ያ ኮድ ያለው ሹፌር የለም። ከሹፌርዎ ጋር ያረጋግጡ።';
 
   @override
   String get kMyRideOwnCode => 'ያ የራስዎ ኮድ ነው።';
 
   @override
-  String get kMyRideUnavailable => 'ይህ አሽከርካሪ አሁን ሊታከል አይችልም።';
+  String get kMyRideUnavailable => 'ይህ ሹፌር አሁን ሊታከል አይችልም።';
 
   @override
   String get kMyRideRateLimited =>
@@ -27076,17 +27075,17 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kMyRideExpiredCode =>
-      'ይህ የGET.me ኮድ ጊዜው አልፏል። አሽከርካሪውን የአሁኑን ኮድ ይጠይቁ።';
+      'ይህ የGET.me ኮድ ጊዜው አልፏል። ሹፌሩን የአሁኑን ኮድ ይጠይቁ።';
 
   @override
-  String get kMyRideWrongCode => 'ያ የአሽከርካሪ GET.me ኮድ አይደለም።';
+  String get kMyRideWrongCode => 'ያ የሹፌር GET.me ኮድ አይደለም።';
 
   @override
-  String get kMyRideAddFailed => 'አሽከርካሪውን ማከል አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+  String get kMyRideAddFailed => 'ሹፌሩን ማከል አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
 
   @override
   String kMyRideLimitReached(String max) {
-    return 'አስቀድመው $max ተወዳጅ አሽከርካሪዎች አሉዎት። ሌላ ለማከል አንዱን ያስወግዱ።';
+    return 'አስቀድመው $max ተወዳጅ ሹፌሮች አሉዎት። ሌላ ለማከል አንዱን ያስወግዱ።';
   }
 
   @override
@@ -27567,7 +27566,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kPermissionAskServiceOff =>
-      'የስልክዎ አካባቢ ጠፍቷል፣ ስለዚህ GET.ride መነሻዎን ማግኘት አይችልም። የአካባቢ ቅንብሮችን ከፍተው ያብሩት።';
+      'የስልክዎ አካባቢ ጠፍቷል፣ ስለዚህ GET.ride የመሳፈሪያ ቦታዎን ማግኘት አይችልም። የአካባቢ ቅንብሮችን ከፍተው ያብሩት።';
 
   @override
   String get kPermissionAskWebLocation =>
@@ -27689,22 +27688,22 @@ class AppLocalizationsAm extends AppLocalizations {
       'ሰርቨሩ ይህን በጊዜው አላረጋገጠም። አሁንም ተፈጽሞ ሊሆን ይችላል፣ ስለዚህ እንደገና ከመሞከርዎ በፊት የዋሌት ታሪክዎን ይፈትሹ።';
 
   @override
-  String get kRideShareLooking => 'አሽከርካሪ በመፈለግ ላይ';
+  String get kRideShareLooking => 'ሹፌር በመፈለግ ላይ';
 
   @override
-  String get kRideShareDriverOnWay => 'አሽከርካሪው ወደ መነሻው በመንገድ ላይ ነው';
+  String get kRideShareDriverOnWay => 'ሹፌሩ ወደ መሳፈሪያ ቦታው በመንገድ ላይ ነው';
 
   @override
   String kRideShareNamedDriverOnWay(String driver) {
-    return '$driver ወደ መነሻው በመንገድ ላይ ነው';
+    return '$driver ወደ መሳፈሪያ ቦታው በመንገድ ላይ ነው';
   }
 
   @override
-  String get kRideShareDriverArrived => 'አሽከርካሪው መነሻው ላይ ደርሷል';
+  String get kRideShareDriverArrived => 'ሹፌሩ መሳፈሪያ ቦታው ላይ ደርሷል';
 
   @override
   String kRideShareNamedDriverArrived(String driver) {
-    return '$driver መነሻው ላይ ደርሷል';
+    return '$driver መሳፈሪያ ቦታው ላይ ደርሷል';
   }
 
   @override
@@ -27721,7 +27720,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kRideShareCancelled => 'ይህ ጉዞ ተሰርዟል';
 
   @override
-  String get kRideShareExpired => 'ለዚህ ጉዞ አሽከርካሪ አልተገኘም';
+  String get kRideShareExpired => 'ለዚህ ጉዞ ሹፌር አልተገኘም';
 
   @override
   String get kAccountRepositoryNotSignedIn => 'አልገቡም';
@@ -27848,10 +27847,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kCityRideExtrasYourDriver => 'አሽከርካሪዎ';
+  String get kCityRideExtrasYourDriver => 'ሹፌርዎ';
 
   @override
-  String get kCityRideExtrasAllToYourDriver => 'ሁሉም ለአሽከርካሪዎ ይሄዳል።';
+  String get kCityRideExtrasAllToYourDriver => 'ሁሉም ለሹፌርዎ ይሄዳል።';
 
   @override
   String kCityRideExtrasAllToName(String name) {
@@ -27860,7 +27859,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kCityRideExtrasYourDriverGetsPct(String percent) {
-    return 'አሽከርካሪዎ ከዚህ $percent% ያገኛል።';
+    return 'ሹፌርዎ ከዚህ $percent% ያገኛል።';
   }
 
   @override
@@ -27906,7 +27905,7 @@ class AppLocalizationsAm extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'መጠበቅ፦ አሽከርካሪዎ ከደረሰ በኋላ የመጀመሪያው $free ደቂቃ ነፃ ነው፣ ከዚያ በደቂቃ $perMinute (እስከ $cap)። የታቀዱ ጉዞዎች ከተያዘው ሰዓት ጀምሮ ይቆጠራሉ።';
+    return 'መጠበቅ፦ ሹፌርዎ ከደረሰ በኋላ የመጀመሪያው $free ደቂቃ ነፃ ነው፣ ከዚያ በደቂቃ $perMinute (እስከ $cap)። የታቀዱ ጉዞዎች ከተያዘው ሰዓት ጀምሮ ይቆጠራሉ።';
   }
 
   @override
@@ -27915,7 +27914,7 @@ class AppLocalizationsAm extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'መጠበቅ፦ አሽከርካሪዎ ከደረሰ በኋላ የመጀመሪያዎቹ $free ደቂቃዎች ነፃ ናቸው፣ ከዚያ በደቂቃ $perMinute (እስከ $cap)። የታቀዱ ጉዞዎች ከተያዘው ሰዓት ጀምሮ ይቆጠራሉ።';
+    return 'መጠበቅ፦ ሹፌርዎ ከደረሰ በኋላ የመጀመሪያዎቹ $free ደቂቃዎች ነፃ ናቸው፣ ከዚያ በደቂቃ $perMinute (እስከ $cap)። የታቀዱ ጉዞዎች ከተያዘው ሰዓት ጀምሮ ይቆጠራሉ።';
   }
 
   @override
@@ -27947,7 +27946,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kCityRideExtrasTooFarToArrive =>
-      '«ደርሻለሁ»ን ለመንካት ከመነሻው በጣም ሩቅ ነዎት። መጀመሪያ ይቅረቡ።';
+      '«ደርሻለሁ»ን ለመንካት ከመሳፈሪያ ቦታው በጣም ሩቅ ነዎት። መጀመሪያ ይቅረቡ።';
 
   @override
   String get kCityRideExtrasLuggageFree => 'ነፃ';
@@ -28345,7 +28344,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kMyQrReferralDescription => 'የሚቃኙት ጓደኞች በሪፈራል ኮድዎ ይመዘገባሉ።';
 
   @override
-  String get kMyQrMeDescription => 'የሚቃኙት ተሳፋሪዎች ወደ My Ride አሽከርካሪዎቻቸው ያክሉዎታል።';
+  String get kMyQrMeDescription => 'የሚቃኙት ተሳፋሪዎች ወደ My Ride ሹፌሮቻቸው ያክሉዎታል።';
 
   @override
   String get kMyQrNowDescription =>
@@ -28391,10 +28390,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kMyQrSignInToBook => 'ይህን አሽከርካሪ ለማስያዝ ይግቡ።';
+  String get kMyQrSignInToBook => 'ይህን ሹፌር ለማስያዝ ይግቡ።';
 
   @override
-  String get kMyQrSignInToAdd => 'ይህን አሽከርካሪ ወደ My Ride ለማከል ይግቡ።';
+  String get kMyQrSignInToAdd => 'ይህን ሹፌር ወደ My Ride ለማከል ይግቡ።';
 
   @override
   String get kMyQrCodeExpired => 'ይህ ኮድ ጊዜው አልፏል። አዲስ ይጠይቁ።';
@@ -28416,10 +28415,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kMyQrPickExpiry => 'ኮዱ መቼ ጊዜው እንዲያልፍ ይምረጡ።';
 
   @override
-  String get kMyQrForDrivers => 'የGET.me እና GET.now ኮዶች ለአሽከርካሪዎች ናቸው።';
+  String get kMyQrForDrivers => 'የGET.me እና GET.now ኮዶች ለሹፌሮች ናቸው።';
 
   @override
-  String get kMyQrDriverCantUse => 'የአሽከርካሪ መለያዎ አሁን ይህን ኮድ መጠቀም አይችልም።';
+  String get kMyQrDriverCantUse => 'የሹፌር መለያዎ አሁን ይህን ኮድ መጠቀም አይችልም።';
 
   @override
   String get kMyQrFinishSetup => 'መጀመሪያ መለያዎን አዘጋጅተው ይጨርሱ።';
@@ -28435,22 +28434,21 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kMyQrTooManyChanges => 'በጣም ብዙ ለውጦች። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።';
 
   @override
-  String get kMyQrNowExpired =>
-      'ይህ የGET.now ኮድ ጊዜው አልፏል። አሽከርካሪውን የአሁኑን ኮድ ይጠይቁ።';
+  String get kMyQrNowExpired => 'ይህ የGET.now ኮድ ጊዜው አልፏል። ሹፌሩን የአሁኑን ኮድ ይጠይቁ።';
 
   @override
   String get kMyQrSelfBooking => 'በራስዎ GET.now ኮድ ራስዎን ማስያዝ አይችሉም።';
 
   @override
-  String get kMyQrDriverUnavailable => 'ይህ አሽከርካሪ አሁን ጉዞዎችን መውሰድ አይችልም።';
+  String get kMyQrDriverUnavailable => 'ይህ ሹፌር አሁን ጉዞዎችን መውሰድ አይችልም።';
 
   @override
   String get kMyQrBookingNotAvailable =>
-      'አሽከርካሪን በQR ማስያዝ ገና አይገኝም። እባክዎ ቆይተው ይሞክሩ።';
+      'ሹፌርን በQR ማስያዝ ገና አይገኝም። እባክዎ ቆይተው ይሞክሩ።';
 
   @override
   String get kMyQrServiceTooLow =>
-      'የዚህ አሽከርካሪ ተሽከርካሪ ይህን አገልግሎት መውሰድ አይችልም። ሌላ አገልግሎት ይምረጡ፣ ወይም ያለ ኮዱ ያስይዙ።';
+      'የዚህ ሹፌር ተሽከርካሪ ይህን አገልግሎት መውሰድ አይችልም። ሌላ አገልግሎት ይምረጡ፣ ወይም ያለ ኮዱ ያስይዙ።';
 
   @override
   String get kMyQrReferralCode => 'የሪፈራል ኮድ';
@@ -28566,11 +28564,11 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kPermitsUploadInDocuments => 'በሰነዶች ውስጥ ይስቀሉት።';
 
   @override
-  String get kRaiseNudgeFewDrivers => 'በአቅራቢያ ጥቂት አሽከርካሪዎች';
+  String get kRaiseNudgeFewDrivers => 'በአቅራቢያ ጥቂት ሹፌሮች';
 
   @override
   String kRaiseNudgeNearestDriver(String minutes) {
-    return 'ቅርብ አሽከርካሪ በግምት $minutes ደቂቃ ርቀት ላይ';
+    return 'ቅርብ ሹፌር በግምት $minutes ደቂቃ ርቀት ላይ';
   }
 
   @override
@@ -28744,7 +28742,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kRidePaymentSignIn => 'ለዚህ ጉዞ ለመክፈል እንደገና ይግቡ።';
 
   @override
-  String get kRidePaymentNoDriver => 'ይህ ጉዞ የሚከፈለው አሽከርካሪ የለውም።';
+  String get kRidePaymentNoDriver => 'ይህ ጉዞ የሚከፈለው ሹፌር የለውም።';
 
   @override
   String get kRidePaymentFailed => 'ክፍያው አልተሳካም። እባክዎ እንደገና ይሞክሩ።';
@@ -28859,12 +28857,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kDriverPermitIcMismatch(String permitIc, String profileIc) {
-    return 'በታክሲ አሽከርካሪ ፈቃድዎ ላይ ያለው የIC ቁጥር ($permitIc) ከመገለጫዎ ($profileIc) ጋር አይዛመድም። እንዲዛመዱ ሰነዶችዎን ያዘምኑ።';
+    return 'በታክሲ ሹፌር ፈቃድዎ ላይ ያለው የIC ቁጥር ($permitIc) ከመገለጫዎ ($profileIc) ጋር አይዛመድም። እንዲዛመዱ ሰነዶችዎን ያዘምኑ።';
   }
 
   @override
   String get kDriverPermitExpired =>
-      'የታክሲ አሽከርካሪ ፈቃድዎ ጊዜው አልፏል። ያድሱት እና አዲሱን ፈቃድ ይስቀሉ።';
+      'የታክሲ ሹፌር ፈቃድዎ ጊዜው አልፏል። ያድሱት እና አዲሱን ፈቃድ ይስቀሉ።';
 
   @override
   String kDriverPermitPlateMismatch(String plate, String permitPlate) {
@@ -28955,17 +28953,17 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kRideSafetyPermitLine(String permit) {
-    return 'ፈቃድ ያለው አሽከርካሪ፦ $permit።';
+    return 'ፈቃድ ያለው ሹፌር፦ $permit።';
   }
 
   @override
   String kRideSafetyPermitLineBy(String issuer, String permit) {
-    return 'በ$issuer ፈቃድ ያለው አሽከርካሪ፦ $permit።';
+    return 'በ$issuer ፈቃድ ያለው ሹፌር፦ $permit።';
   }
 
   @override
   String kRideSafetyPermitLineUntil(String permit, String date) {
-    return 'ፈቃድ ያለው አሽከርካሪ፦ $permit እስከ $date የሚሰራ።';
+    return 'ፈቃድ ያለው ሹፌር፦ $permit እስከ $date የሚሰራ።';
   }
 
   @override
@@ -28974,17 +28972,17 @@ class AppLocalizationsAm extends AppLocalizations {
     String permit,
     String date,
   ) {
-    return 'በ$issuer ፈቃድ ያለው አሽከርካሪ፦ $permit እስከ $date የሚሰራ።';
+    return 'በ$issuer ፈቃድ ያለው ሹፌር፦ $permit እስከ $date የሚሰራ።';
   }
 
   @override
-  String get kRideSafetyThisDriver => 'ይህ አሽከርካሪ';
+  String get kRideSafetyThisDriver => 'ይህ ሹፌር';
 
   @override
   String get kRideSafetyCoveredTitle => 'በዚህ ጉዞ ላይ ዋስትና ነበረዎት';
 
   @override
-  String get kRideSafetyPermitTitle => 'የአሽከርካሪዎ ፈቃድ';
+  String get kRideSafetyPermitTitle => 'የሹፌርዎ ፈቃድ';
 
   @override
   String get kRideSafetyReportSent =>
@@ -29017,7 +29015,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kRideSafetyBlockSheet(String driver) {
-    return 'ከ$driver ጋር እንደገና አይገናኙም፦ ጥያቄዎችዎን አያዩም፣ ቅናሾቻቸውንም አያገኙም። አይነገራቸውም። በቅንብሮች › የታገዱ አሽከርካሪዎች ውስጥ እገዳውን ማንሳት ይችላሉ።';
+    return 'ከ$driver ጋር እንደገና አይገናኙም፦ ጥያቄዎችዎን አያዩም፣ አቅርቦቶቻቸውንም አያገኙም። አይነገራቸውም። በቅንብሮች › የታገዱ ሹፌሮች ውስጥ እገዳውን ማንሳት ይችላሉ።';
   }
 
   @override
@@ -29162,13 +29160,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kTelematicsNoPlate => 'ሰሌዳ የለም';
 
   @override
-  String get kMygigExtrasHandOver => 'ለሌላ አሽከርካሪ ያስረክቡ';
+  String get kMygigExtrasHandOver => 'ለሌላ ሹፌር ያስረክቡ';
 
   @override
-  String get kMygigExtrasReassign => 'ለሌላ አሽከርካሪ እንደገና ይመድቡ';
+  String get kMygigExtrasReassign => 'ለሌላ ሹፌር እንደገና ይመድቡ';
 
   @override
-  String get kMygigExtrasFirstDriverKeeps => 'የመጀመሪያው አሽከርካሪ ጉዞውን ይይዛል';
+  String get kMygigExtrasFirstDriverKeeps => 'የመጀመሪያው ሹፌር ጉዞውን ይይዛል';
 
   @override
   String get kMygigExtrasCancelledNoCharge => 'ጉዞው ያለ ክፍያ ይሰረዛል';
@@ -29186,13 +29184,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kMygigExtrasRide => 'የmyGiG ጉዞ';
 
   @override
-  String get kMygigExtrasThePickup => 'መነሻው';
+  String get kMygigExtrasThePickup => 'መሳፈሪያ ቦታው';
 
   @override
   String get kMygigExtrasAsDirected => 'እንደተመራው';
 
   @override
-  String get kMygigExtrasTheDropOff => 'ማውረጃው';
+  String get kMygigExtrasTheDropOff => 'መውረጃ ቦታው';
 
   @override
   String get kMygigExtrasStop => 'ማቆሚያ';
@@ -29278,7 +29276,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kMygigExtrasStatusDoneKept(String driver, String amount) {
-    return 'ለ$driver ተላልፏል። ወደ መነሻው ስለመጡ $amount ይቀርልዎታል።';
+    return 'ለ$driver ተላልፏል። ወደ መሳፈሪያ ቦታው ስለመጡ $amount ይቀርልዎታል።';
   }
 
   @override
@@ -29338,24 +29336,24 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kMygigExtrasYourDriver => 'አሽከርካሪዎ';
+  String get kMygigExtrasYourDriver => 'ሹፌርዎ';
 
   @override
   String get kMygigExtrasAppTitle => 'የget.ride መተግበሪያን ያግኙ';
 
   @override
   String kMygigExtrasAppBody(String driver) {
-    return '$driverን ወይም ማንኛውንም አሽከርካሪ ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
+    return '$driverን ወይም ማንኛውንም ሹፌር ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
   }
 
   @override
   String kMygigExtrasAppBodyCode(String driver, String code) {
-    return 'በ$driver ኮድ $code ይመዝገቡ። $driverን ወይም ማንኛውንም አሽከርካሪ ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
+    return 'በ$driver ኮድ $code ይመዝገቡ። $driverን ወይም ማንኛውንም ሹፌር ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
   }
 
   @override
   String kMygigExtrasAppBodyCoins(String driver, String code, String coins) {
-    return 'በ$driver ኮድ $code ይመዝገቡ እና $coins GET.coin ያግኙ። $driverን ወይም ማንኛውንም አሽከርካሪ ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
+    return 'በ$driver ኮድ $code ይመዝገቡ እና $coins GET.coin ያግኙ። $driverን ወይም ማንኛውንም ሹፌር ያስይዙ፣ ጉዞዎችዎን ይከታተሉ እና ደረሰኞችዎን ያስቀምጡ።';
   }
 
   @override
@@ -29426,10 +29424,10 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kFreightHelperOne => 'አሽከርካሪው ይጭናል እና ይሸከማል፣ በአንድ ዕቃ እስከ 30 ኪ.ግ';
+  String get kFreightHelperOne => 'ሹፌሩ ይጭናል እና ይሸከማል፣ በአንድ ዕቃ እስከ 30 ኪ.ግ';
 
   @override
-  String get kFreightHelperTwo => 'አሽከርካሪው እና አንድ ረዳት፣ ለከባድ ዕቃዎች';
+  String get kFreightHelperTwo => 'ሹፌሩ እና አንድ ረዳት፣ ለከባድ ዕቃዎች';
 
   @override
   String get kFreightClosedBody => 'የተሸፈኑ ቫኖችና የጭነት መኪኖች ብቻ፣ ለዝናብና ለአቧራ';
@@ -29458,7 +29456,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kFreightEnterFare => 'ዋጋዎን ያስገቡ';
 
   @override
-  String get kFreightAddPickup => 'የመነሻ ቦታውን ያክሉ።';
+  String get kFreightAddPickup => 'የመቀበያ ቦታውን ያክሉ።';
 
   @override
   String get kFreightAddDestination => 'መድረሻውን ያክሉ።';
@@ -29485,7 +29483,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kFreightWaitPhoto => 'ፎቶው ሰቅሎ እስኪጨርስ ይጠብቁ።';
 
   @override
-  String get kFreightStatusOpen => 'አሽከርካሪዎችን በመፈለግ ላይ';
+  String get kFreightStatusOpen => 'ሹፌሮችን በመፈለግ ላይ';
 
   @override
   String get kFreightStatusAccepted => 'አሽከርካሪው በመንገድ ላይ ነው';
@@ -29503,7 +29501,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kFreightStatusCancelled => 'ተሰርዟል';
 
   @override
-  String get kFreightStatusExpired => 'አሽከርካሪ አልተገኘም';
+  String get kFreightStatusExpired => 'ሹፌር አልተገኘም';
 
   @override
   String kFreightMinFree(String minutes) {
@@ -29530,7 +29528,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kPartnerReviewGroupCompany => 'የእርስዎ ኩባንያ';
 
   @override
-  String get kPartnerReviewGroupDriverPermit => 'የአሽከርካሪ ፈቃድ';
+  String get kPartnerReviewGroupDriverPermit => 'የሹፌር ፈቃድ';
 
   @override
   String get kPartnerReviewGroupServices => 'የPartner Service አይነት';
@@ -29981,12 +29979,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kFamilyOwnerGetWallet(String owner) {
-    return 'የ$owner GET wallet';
+    return 'የ$owner GET.wallet';
   }
 
   @override
   String kFamilyOwnerGetWalletS(String owner) {
-    return 'የ$owner GET wallet';
+    return 'የ$owner GET.wallet';
   }
 
   @override
@@ -30014,7 +30012,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kModelsPassenger => 'ተሳፋሪ';
 
   @override
-  String get kModelsNewDropOff => 'አዲስ ማውረጃ';
+  String get kModelsNewDropOff => 'አዲስ መውረጃ';
 
   @override
   String get kModelsSupport => 'ድጋፍ';
@@ -30334,7 +30332,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kPlaceFeesPickup => 'መሳፈሪያ';
 
   @override
-  String get kPlaceFeesDropOff => 'ማውረጃ';
+  String get kPlaceFeesDropOff => 'መውረጃ';
 
   @override
   String get kPlaceFeesStop => 'ፌርማታ';
@@ -30803,11 +30801,11 @@ class AppLocalizationsAm extends AppLocalizations {
       'ዋጋው የሚገመተው ከመንገዱ እና ካለ ከቀጥታ የትራፊክ ሁኔታ ነው። የተገመቱ የመንገድ ክፍያዎች ለብቻ ይታያሉ እና በዋጋው ውስጥ አይካተቱም።';
 
   @override
-  String get kUserGuideOffersFromDriversTitle => 'የሹፌሮች ቅናሾች';
+  String get kUserGuideOffersFromDriversTitle => 'የሹፌሮች አቅርቦቶች';
 
   @override
   String get kUserGuideOffersFromDriversBody =>
-      'ቅናሾች በሚፈቀዱበት ቦታ ሹፌር የተለየ ዋጋ ሊያቀርብ ይችላል። ይቀበሉት፣ ውድቅ ያድርጉት፣ ወይም ሹፌር ቶሎ ለማግኘት የራስዎን ዋጋ ይጨምሩ።';
+      'አቅርቦቶች በሚፈቀዱበት ቦታ ሹፌር የተለየ ዋጋ ሊያቀርብ ይችላል። ይቀበሉት፣ ውድቅ ያድርጉት፣ ወይም ሹፌር ቶሎ ለማግኘት የራስዎን ዋጋ ይጨምሩ።';
 
   @override
   String get kUserGuideDuringTheTripTitle => 'በጉዞው ወቅት';
@@ -30879,7 +30877,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kUserGuideBecomingAPartnerBody =>
-      'በ«መንዳት» ላይ «ጀምር» የሚለውን ይንኩ እና ዝርዝሮችዎን፣ ሰነዶችዎን እና ተሽከርካሪዎን ያክሉ። አስተዳዳሪ መለያዎን ካጸደቀ በኋላ ሥራዎችን መውሰድ ይችላሉ።';
+      'በ«መንዳት» ላይ «ይጀምሩ» የሚለውን ይንኩ እና ዝርዝሮችዎን፣ ሰነዶችዎን እና ተሽከርካሪዎን ያክሉ። አስተዳዳሪ መለያዎን ካጸደቀ በኋላ ሥራዎችን መውሰድ ይችላሉ።';
 
   @override
   String get kUserGuideTakingRequestsTitle => 'ጥያቄዎችን መቀበል';
@@ -31777,10 +31775,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get wVehicleColourFieldPickA => 'ቀለም ይምረጡ';
 
   @override
-  String get wDropChangePromptChangeQ => 'ማውረጃውን ይቀይሩ?';
+  String get wDropChangePromptChangeQ => 'መውረጃውን ይቀይሩ?';
 
   @override
-  String get wDropChangePromptWantsTo => 'ተሳፋሪው ማውረጃውን ወደዚህ መቀየር ይፈልጋል፦';
+  String get wDropChangePromptWantsTo => 'ተሳፋሪው መውረጃውን ወደዚህ መቀየር ይፈልጋል፦';
 
   @override
   String get wDropChangePromptReject => 'ውድቅ አድርግ';
@@ -31789,7 +31787,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get wDropChangePromptAccept => 'ተቀበል';
 
   @override
-  String get wDropChangePromptChange => 'ማውረጃ ቀይር';
+  String get wDropChangePromptChange => 'መውረጃ ቀይር';
 
   @override
   String wDropChangePromptWas(String place) {
@@ -31801,13 +31799,13 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get wDropChangePromptSameFareWait =>
-      'ዋጋው እንዳለ ይቆያል። ሹፌርዎ መጀመሪያ አዲሱን ማውረጃ መቀበል አለበት።';
+      'ዋጋው እንዳለ ይቆያል። ሹፌርዎ መጀመሪያ አዲሱን መውረጃ መቀበል አለበት።';
 
   @override
   String get wDropChangePromptNow => 'ይህ ወዲያውኑ ይተገበራል።';
 
   @override
-  String get wDropChangePromptWait => 'ሹፌርዎ መጀመሪያ አዲሱን ማውረጃ እና ዋጋ መቀበል አለበት።';
+  String get wDropChangePromptWait => 'ሹፌርዎ መጀመሪያ አዲሱን መውረጃ እና ዋጋ መቀበል አለበት።';
 
   @override
   String get wDropChangePromptKeep => 'የመጀመሪያውን አቆይ';
@@ -32006,7 +32004,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get wPermitBoardViewApproved => 'የጸደቁ';
 
   @override
-  String get wPermitBoardViewSearchHint => 'ሰሌዳ፣ ሹፌር ወይም ፈቃድ ይፈልጉ';
+  String get wPermitBoardViewSearchHint => 'ታርጋ፣ ሹፌር ወይም ፈቃድ ይፈልጉ';
 
   @override
   String get wPermitBoardViewNothingMatches => 'የሚዛመድ የለም።';
@@ -32237,11 +32235,11 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get authPasskeyFailureDomainNotAssociated =>
-      'ይህ መተግበሪያ በዚህ ሲስተም ላይ ለpasskey ገና አልተዘጋጀም። ይህ እርስዎ ያደረጉት ነገር ሳይሆን የድረ-ገጹ ቅንብር ነው። እባክዎ ለGET.ride ድጋፍ ይንገሩ፣ ለአሁኑ በPINዎ ይግቡ።';
+      'ይህ መተግበሪያ በዚህ ሲስተም ላይ የይለፍ ቁልፎችን ለመጠቀም ገና አልተዘጋጀም። ይህ እርስዎ ያደረጉት ነገር ሳይሆን የድረ-ገጹ ቅንብር ነው። እባክዎ ለGET.ride ድጋፍ ይንገሩ፣ ለአሁኑ በPINዎ ይግቡ።';
 
   @override
   String get authPasskeyFailureSiteMismatch =>
-      'አሳሽዎ passkeyን አልተቀበለም፦ የዚህ ድረ-ገጽ passkey ቅንብር ከአድራሻው ጋር አይዛመድም። ይህ እርስዎ ያደረጉት ነገር ሳይሆን የድረ-ገጹ ቅንብር ነው። እባክዎ ለGET.ride ድጋፍ ይንገሩ፣ ለአሁኑ በPINዎ ይግቡ።';
+      'አሳሽዎ የይለፍ ቁልፉን አልተቀበለም፦ የዚህ ድረ-ገጽ የይለፍ ቁልፍ ቅንብር ከአድራሻው ጋር አይዛመድም። ይህ እርስዎ ያደረጉት ነገር ሳይሆን የድረ-ገጹ ቅንብር ነው። እባክዎ ለGET.ride ድጋፍ ይንገሩ፣ ለአሁኑ በPINዎ ይግቡ።';
 
   @override
   String get authPasskeyFailureAlreadySaved =>
@@ -32417,7 +32415,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get setShowLocationScreenKeptBody =>
-      'የተላከው የመጨረሻ አካባቢ እንደ መሳፈሪያውና ማውረጃው ከጉዞው ጋር ይቆያል። ይህን ከመሳፈሪያ በፊት ማጥፋት ወዲያውኑ ከጉዞው ያስወግደዋል።';
+      'የተላከው የመጨረሻ አካባቢ እንደ መሳፈሪያውና መውረጃው ከጉዞው ጋር ይቆያል። ይህን ከመሳፈሪያ በፊት ማጥፋት ወዲያውኑ ከጉዞው ያስወግደዋል።';
 
   @override
   String get setShowLocationScreenHowItsShared => 'እንዴት እንደሚጋራ';
@@ -32459,7 +32457,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String setBlockedDriversScreenIntro(String count) {
-    return 'የሚያግዱት ሹፌር ጥያቄዎችዎን አያይም እና ቅናሾችን ሊልክልዎ አይችልም። አይነገረውም። ከጉዞ ደረሰኝ እስከ $count ሹፌሮችን ማገድ ይችላሉ።';
+    return 'የሚያግዱት ሹፌር ጥያቄዎችዎን አያይም እና አቅርቦቶችን ሊልክልዎ አይችልም። አይነገረውም። ከጉዞ ደረሰኝ እስከ $count ሹፌሮችን ማገድ ይችላሉ።';
   }
 
   @override
@@ -32699,7 +32697,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get setChangePinScreenResend => 'ኮዱን እንደገና ላክ';
 
   @override
-  String get setPasskeysScreenTitle => 'Passkeys';
+  String get setPasskeysScreenTitle => 'የይለፍ ቁልፎች';
 
   @override
   String get setPasskeysScreenTileSubtitle => 'በፊትዎ ወይም በጣት አሻራዎ ይግቡ';
@@ -32731,7 +32729,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get setPasskeysScreenIntro =>
-      'passkey በቁጥርዎ እና በPINዎ ፋንታ በፊትዎ፣ በጣት አሻራዎ ወይም በማያ ገጽ መቆለፊያዎ እንዲገቡ ያስችልዎታል። በመሣሪያዎ (ወይም በApple ወይም Google መለያዎ) ላይ ይቆያል፣ የሚሠራውም ለGET.ride ብቻ ነው።';
+      'የይለፍ ቁልፍ በቁጥርዎ እና በPINዎ ፋንታ በፊትዎ፣ በጣት አሻራዎ ወይም በማያ ገጽ መቆለፊያዎ እንዲገቡ ያስችልዎታል። በመሣሪያዎ (ወይም በApple ወይም Google መለያዎ) ላይ ይቆያል፣ የሚሠራውም ለGET.ride ብቻ ነው።';
 
   @override
   String setPasskeysScreenOpenHost(String host) {
@@ -32748,7 +32746,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get setPasskeysScreenNoneYet => 'ገና የለም።';
 
   @override
-  String get setPasskeysScreenPasskey => 'Passkey';
+  String get setPasskeysScreenPasskey => 'የይለፍ ቁልፍ';
 
   @override
   String setPasskeysScreenSavedOn(String date) {
@@ -33031,7 +33029,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String mCityCancelPartsFeeNoteDriver(String fee) {
-    return 'ሹፌርዎ መቀበያው ላይ ነው፦ አሁን መሰረዝ $fee ያስከፍላል፣ በሚቀጥለው ጥያቄዎ ላይ ይጨመራል።';
+    return 'ሹፌርዎ መሳፈሪያ ቦታው ላይ ነው፦ አሁን መሰረዝ $fee ያስከፍላል፣ በሚቀጥለው ጥያቄዎ ላይ ይጨመራል።';
   }
 
   @override
@@ -34037,7 +34035,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kGateSnapOther => 'ሌላ';
 
   @override
-  String get kRideCallYourDriver => 'የእርስዎ አሽከርካሪ';
+  String get kRideCallYourDriver => 'የእርስዎ ሹፌር';
 
   @override
   String get kRideCallYourPassenger => 'የእርስዎ ተሳፋሪ';
@@ -34089,13 +34087,13 @@ class AppLocalizationsAm extends AppLocalizations {
       'ደረጃውን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
 
   @override
-  String get kSearchStageSearchingTitle => 'አሽከርካሪዎችን በመፈለግ ላይ';
+  String get kSearchStageSearchingTitle => 'ሹፌሮችን በመፈለግ ላይ';
 
   @override
-  String get kSearchStageSearchingSubtitle => 'ሁሉም አሽከርካሪዎች የተረጋገጡ ናቸው';
+  String get kSearchStageSearchingSubtitle => 'ሁሉም ሹፌሮች የተረጋገጡ ናቸው';
 
   @override
-  String get kSearchStageOfferingTitle => 'ታሪፍዎን በማቅረብ ላይ';
+  String get kSearchStageOfferingTitle => 'ዋጋዎን በማቅረብ ላይ';
 
   @override
   String get kSearchStageOfferingSubtitle => 'በአቅራቢያ ያሉ አሽከርካሪዎች ዋጋዎን ማየት ይችላሉ';
@@ -34104,7 +34102,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kSearchStageWaitingTitle => 'ምላሾችን በመጠበቅ ላይ';
 
   @override
-  String get kSearchStageWaitingSubtitle => 'አሽከርካሪዎን እርስዎ ይመርጣሉ';
+  String get kSearchStageWaitingSubtitle => 'ሹፌርዎን እርስዎ ይመርጣሉ';
 
   @override
   String get kSearchStageFurtherTitle => 'ራቅ ብሎ በመፈለግ ላይ';
@@ -34116,7 +34114,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kSearchStageSendingTitle => 'ጥያቄዎን በመላክ ላይ';
 
   @override
-  String get kSearchStageSendingSubtitle => 'በአቅራቢያ ያሉ አሽከርካሪዎች ጉዞዎን ማየት ይችላሉ';
+  String get kSearchStageSendingSubtitle => 'በአቅራቢያ ያሉ ሹፌሮች ጉዞዎን ማየት ይችላሉ';
 
   @override
   String get kTripStartWrongCode =>
@@ -34257,7 +34255,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kHourlyHireErrOff => 'አሽከርካሪን በሰዓት መከራየት አይገኝም።';
+  String get kHourlyHireErrOff => 'ሹፌርን በሰዓት መከራየት አይገኝም።';
 
   @override
   String get kHourlyHireErrServiceOff =>
@@ -34385,13 +34383,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kMultiDayHireOvernightAllowance => 'የአዳር አበል';
 
   @override
-  String get kMultiDayHireStatusEachDay => 'ለእያንዳንዱ ቀን አሽከርካሪ በመፈለግ ላይ';
+  String get kMultiDayHireStatusEachDay => 'ለእያንዳንዱ ቀን ሹፌር በመፈለግ ላይ';
 
   @override
   String get kMultiDayHireStatusEndingEarly => 'በማሳወቂያ ቀድሞ በማብቃት ላይ';
 
   @override
-  String get kMultiDayHireStatusEveryDay => 'ለሁሉም ቀናት አሽከርካሪ በመፈለግ ላይ';
+  String get kMultiDayHireStatusEveryDay => 'ለሁሉም ቀናት ሹፌር በመፈለግ ላይ';
 
   @override
   String get kMultiDayHireStatusConfirmed => 'አሽከርካሪ ተረጋግጧል';
@@ -34406,7 +34404,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kMultiDayHireStatusCancelled => 'ተሰርዟል';
 
   @override
-  String get kMultiDayHireStatusNoDriver => 'አሽከርካሪ አልተገኘም';
+  String get kMultiDayHireStatusNoDriver => 'ሹፌር አልተገኘም';
 
   @override
   String get kMultiDayHirePayBusiness => 'በንግድ መለያ ላይ፣ በየቀኑ ይከፈላል';
@@ -34579,13 +34577,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kPromoCodesNotNow => 'ይህ ኮድ በዚህ ጊዜ መጠቀም አይቻልም።';
 
   @override
-  String get kPromoCodesOutsideArea => 'ይህ ኮድ ለዚህ መነሻ ወይም ማውረጃ አይሠራም።';
+  String get kPromoCodesOutsideArea => 'ይህ ኮድ ለዚህ የመሳፈሪያ ወይም የመውረጃ ቦታ አይሠራም።';
 
   @override
   String get kPromoCodesService => 'ይህ ኮድ ለዚህ አገልግሎት አይሠራም።';
 
   @override
-  String get kPromoCodesMinFare => 'ታሪፉ ከዚህ ኮድ ዝቅተኛ መጠን በታች ነው።';
+  String get kPromoCodesMinFare => 'ዋጋው ከዚህ ኮድ ዝቅተኛ መጠን በታች ነው።';
 
   @override
   String get kPromoCodesUsedUp => 'ይህ ኮድ ሙሉ በሙሉ ጥቅም ላይ ውሏል።';
@@ -34631,18 +34629,18 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kRiderAudioConsent(String keep) {
-    return 'ሲበራ፣ አሽከርካሪዎ ጉዞውን ከጀመረበት ጊዜ አንስቶ ጉዞው እስኪያበቃ ድረስ ጉዞዎ በስልክዎ ማይክሮፎን ይቀዳል። ቅጂው የተመሰጠረ ሲሆን ለ$keep በስልክዎ ላይ ይቆያል፣ ከዚያም ይሰረዛል። በመተግበሪያው ውስጥ ማጫወት አይችሉም። ወደ ቡድናችን የሚላከው አንድ ጉዞ ለድጋፍ ሪፖርት ከተደረገና አንድ ወኪል ከጠየቀው ብቻ ነው። አሽከርካሪዎ የድምፅ ጥበቃ መብራቱን ያያል።';
+    return 'ሲበራ፣ ሹፌርዎ ጉዞውን ከጀመረበት ጊዜ አንስቶ ጉዞው እስኪያበቃ ድረስ ጉዞዎ በስልክዎ ማይክሮፎን ይቀዳል። ቅጂው የተመሰጠረ ሲሆን ለ$keep በስልክዎ ላይ ይቆያል፣ ከዚያም ይሰረዛል። በመተግበሪያው ውስጥ ማጫወት አይችሉም። ወደ ቡድናችን የሚላከው አንድ ጉዞ ለድጋፍ ሪፖርት ከተደረገና አንድ ወኪል ከጠየቀው ብቻ ነው። ሹፌርዎ የድምፅ ጥበቃ መብራቱን ያያል።';
   }
 
   @override
   String get kRiderAudioPrivacyLine =>
-      'ይህን በማብራት፣ በግላዊነት ማሳሰቢያው መሠረት ለድምፅ ጥበቃ የግል መረጃ እንዲሠራበት ይስማማሉ፣ እንዲሁም ጉዞው እየተቀዳ መሆኑን ለአሽከርካሪዎ ያሳውቃሉ።';
+      'ይህን በማብራት፣ በግላዊነት ማሳሰቢያው መሠረት ለድምፅ ጥበቃ የግል መረጃ እንዲሠራበት ይስማማሉ፣ እንዲሁም ጉዞው እየተቀዳ መሆኑን ለሹፌርዎ ያሳውቃሉ።';
 
   @override
-  String get kTripHandoverAnotherDriverNearby => 'በአቅራቢያ ያለ ሌላ አሽከርካሪ';
+  String get kTripHandoverAnotherDriverNearby => 'በአቅራቢያ ያለ ሌላ ሹፌር';
 
   @override
-  String get kTripHandoverAnotherDriver => 'ሌላ አሽከርካሪ';
+  String get kTripHandoverAnotherDriver => 'ሌላ ሹፌር';
 
   @override
   String get kTripHandoverWaitingPassenger => 'ተሳፋሪው እንዲፈቅድ በመጠበቅ ላይ';
@@ -34693,7 +34691,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kTripHandoverOfferTitle => 'አንድ አሽከርካሪ ጉዞ እንዲረከቡ ይፈልጋል';
+  String get kTripHandoverOfferTitle => 'አንድ ሹፌር ጉዞ እንዲረከቡ ይፈልጋል';
 
   @override
   String kTripHandoverOfferTitleName(String name) {
@@ -34702,12 +34700,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kTripHandoverTerms(String fare, String percent) {
-    return '$fare ታሪፍ · እርስዎ ይሰበስባሉ፣ ከተጣራው $percent% ለእሱ ያስተላልፋሉ';
+    return '$fare ዋጋ · እርስዎ ይሰበስባሉ፣ ከተጣራው $percent% ለእሱ ያስተላልፋሉ';
   }
 
   @override
   String kTripHandoverTermsName(String fare, String percent, String name) {
-    return '$fare ታሪፍ · እርስዎ ይሰበስባሉ፣ ከተጣራው $percent% ለ$name ያስተላልፋሉ';
+    return '$fare ዋጋ · እርስዎ ይሰበስባሉ፣ ከተጣራው $percent% ለ$name ያስተላልፋሉ';
   }
 
   @override
@@ -34715,7 +34713,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kTripSafetyInCarBody =>
-      'ጉዞዎ ተጀምሯል፣ ነገር ግን ስልክዎ ከአሽከርካሪዎ ጋር ያለ አይመስልም።';
+      'ጉዞዎ ተጀምሯል፣ ነገር ግን ስልክዎ ከሹፌርዎ ጋር ያለ አይመስልም።';
 
   @override
   String get kTripSafetyInCarOk => 'አዎ፣ መኪናው ውስጥ ነኝ';
@@ -34724,13 +34722,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kTripSafetyApartTitle => 'አሁንም በጉዞዎ ላይ ነዎት?';
 
   @override
-  String get kTripSafetyApartBody => 'የእርስዎና የአሽከርካሪዎ ስልኮች የተራራቁ ይመስላሉ።';
+  String get kTripSafetyApartBody => 'የእርስዎና የሹፌርዎ ስልኮች የተራራቁ ይመስላሉ።';
 
   @override
   String get kTripSafetyApartOk => 'ደህና ነኝ';
 
   @override
-  String get kTripSafetyLostWaiting => 'አሽከርካሪዎን በመጠበቅ ላይ';
+  String get kTripSafetyLostWaiting => 'ሹፌርዎን በመጠበቅ ላይ';
 
   @override
   String get kTripSafetyLostFound => 'ተገኝቷል';
@@ -34898,7 +34896,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kTripReceiptReason => 'ምክንያት';
 
   @override
-  String get kTripReceiptTripFare => 'የጉዞ ታሪፍ';
+  String get kTripReceiptTripFare => 'የጉዞ ዋጋ';
 
   @override
   String get kTripReceiptWaitingCharge => 'የመጠበቂያ ክፍያ';
@@ -34909,13 +34907,13 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityStatusOpen => 'ቅናሾችን በመጠበቅ ላይ';
+  String get kCityToCityStatusOpen => 'አቅርቦቶችን በመጠበቅ ላይ';
 
   @override
   String get kCityToCityStatusOffered => 'ቅናሾች ገብተዋል';
 
   @override
-  String get kCityToCityStatusRequested => 'አሽከርካሪውን በመጠበቅ ላይ';
+  String get kCityToCityStatusRequested => 'ሹፌሩን በመጠበቅ ላይ';
 
   @override
   String get kCityToCityStatusBooked => 'ተይዟል';
@@ -34981,7 +34979,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kCityToCityDriver => 'አሽከርካሪ';
 
   @override
-  String get kCityToCityNewDriver => 'አዲስ አሽከርካሪ';
+  String get kCityToCityNewDriver => 'አዲስ ሹፌር';
 
   @override
   String get kCityToCityTripOne => '1 ጉዞ';
@@ -35002,26 +35000,26 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityYourFare => 'የእርስዎ ታሪፍ';
+  String get kCityToCityYourFare => 'የእርስዎ ዋጋ';
 
   @override
   String kCityToCityCancelUntilOneHour(String time, String fee) {
-    return 'እስከ 1 ሰዓት በፊት ($time) በነፃ መሰረዝ፣ ከዚያ $fee። ክፍያው ለአሽከርካሪው ይሄዳል።';
+    return 'እስከ 1 ሰዓት በፊት ($time) በነፃ መሰረዝ፣ ከዚያ $fee። ክፍያው ለሹፌሩ ይሄዳል።';
   }
 
   @override
   String kCityToCityCancelUntilHours(String hours, String time, String fee) {
-    return 'እስከ $hours ሰዓት በፊት ($time) በነፃ መሰረዝ፣ ከዚያ $fee። ክፍያው ለአሽከርካሪው ይሄዳል።';
+    return 'እስከ $hours ሰዓት በፊት ($time) በነፃ መሰረዝ፣ ከዚያ $fee። ክፍያው ለሹፌሩ ይሄዳል።';
   }
 
   @override
   String kCityToCityFixedFareOf(String fare) {
-    return 'ይህ መንገድ $fare ቋሚ ታሪፍ አለው።';
+    return 'ይህ መንገድ $fare ቋሚ ዋጋ አለው።';
   }
 
   @override
   String kCityToCityFareBetween(String low, String high) {
-    return 'ታሪፍዎ ከ$low እስከ $high መሆን አለበት።';
+    return 'ዋጋዎ ከ$low እስከ $high መሆን አለበት።';
   }
 
   @override
@@ -35037,27 +35035,27 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kCityToCityQuoteFixed(String fare) {
-    return 'በዚህ መንገድ ቋሚ ታሪፍ $fare';
+    return 'በዚህ መንገድ ቋሚ ዋጋ $fare';
   }
 
   @override
   String kCityToCityQuoteCard(String fare) {
-    return 'የታሪፍ ካርድ $fare ይመክራል';
+    return 'የዋጋ ካርድ $fare ይመክራል';
   }
 
   @override
   String kCityToCityQuoteCardAddOn(String fare, String addOn, String total) {
-    return 'የታሪፍ ካርድ $fare + City to City $addOn = $total የሚመከር';
+    return 'የዋጋ ካርድ $fare + City to City $addOn = $total የሚመከር';
   }
 
   @override
   String kCityToCityDriversTake(String fare, String route) {
-    return 'አሽከርካሪዎች ለ$route $fare ይወስዳሉ።';
+    return 'ሹፌሮች ለ$route $fare ይወስዳሉ።';
   }
 
   @override
   String kCityToCityMostDriversAccept(String low, String high, String route) {
-    return 'አብዛኞቹ አሽከርካሪዎች ለ$route ከ$low እስከ $high ይቀበላሉ።';
+    return 'አብዛኞቹ ሹፌሮች ለ$route ከ$low እስከ $high ይቀበላሉ።';
   }
 
   @override
@@ -35117,29 +35115,29 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kCityToCityNoOffers =>
-      'እስካሁን ቅናሽ የለም። ጉዞውን መውሰድ የሚችሉ አሽከርካሪዎች አሁን ያዩታል።';
+      'እስካሁን አቅርቦት የለም። ጉዞውን መውሰድ የሚችሉ ሹፌሮች አሁን ያዩታል።';
 
   @override
   String kCityToCityNoOffersOpen(String left) {
-    return 'እስካሁን ቅናሽ የለም። ጉዞውን መውሰድ የሚችሉ አሽከርካሪዎች አሁን ያዩታል። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
+    return 'እስካሁን አቅርቦት የለም። ጉዞውን መውሰድ የሚችሉ ሹፌሮች አሁን ያዩታል። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
   }
 
   @override
-  String get kCityToCityOfferOne => '1 ቅናሽ።';
+  String get kCityToCityOfferOne => '1 አቅርቦት።';
 
   @override
   String kCityToCityOfferOneOpen(String left) {
-    return '1 ቅናሽ። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
+    return '1 አቅርቦት። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
   }
 
   @override
   String kCityToCityOffersMany(String count) {
-    return '$count ቅናሾች።';
+    return '$count አቅርቦቶች።';
   }
 
   @override
   String kCityToCityOffersManyOpen(String count, String left) {
-    return '$count ቅናሾች። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
+    return '$count አቅርቦቶች። ጥያቄው ለተጨማሪ $left ክፍት ይሆናል።';
   }
 
   @override
@@ -35158,7 +35156,8 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityErrNotAvailable => 'City to City ከዚህ መነሻ ገና አይገኝም።';
+  String get kCityToCityErrNotAvailable =>
+      'City to City ከዚህ የመሳፈሪያ ቦታ ገና አይገኝም።';
 
   @override
   String get kCityToCityErrBadTrip => 'ርቀቱ ከአድራሻዎቹ ጋር አይዛመድም። እንደገና ይምረጧቸው።';
@@ -35170,7 +35169,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kCityToCityErrTooFarAhead => 'ያ ለዚህ መንገድ በጣም ሩቅ ጊዜ ነው።';
 
   @override
-  String get kCityToCityErrFareOutOfRange => 'ታሪፍዎ ከዚህ መንገድ ክልል ውጭ ነው።';
+  String get kCityToCityErrFareOutOfRange => 'ዋጋዎ ከዚህ መንገድ ክልል ውጭ ነው።';
 
   @override
   String get kCityToCityErrPaymentNotAllowed =>
@@ -35181,25 +35180,25 @@ class AppLocalizationsAm extends AppLocalizations {
       'በሂደት ላይ ያሉ 3 የCity to City ጉዞዎች አሉዎት። መጀመሪያ አንዱን ይጨርሱ ወይም ይሰርዙ።';
 
   @override
-  String get kCityToCityErrOfferGone => 'ይህ ቅናሽ ከአሁን በኋላ አይገኝም።';
+  String get kCityToCityErrOfferGone => 'ይህ አቅርቦት ከአሁን በኋላ አይገኝም።';
 
   @override
-  String get kCityToCityErrNotOpen => 'ይህ ጉዞ አስቀድሞ አሽከርካሪ አለው፣ ወይም ተሰርዟል።';
+  String get kCityToCityErrNotOpen => 'ይህ ጉዞ አስቀድሞ ሹፌር አለው፣ ወይም ተሰርዟል።';
 
   @override
   String get kCityToCityErrExpired => 'የዚህ ጥያቄ ጊዜ አልፏል። ጉዞውን እንደገና ያቅዱ።';
 
   @override
-  String get kCityToCityErrDriverBusy => 'ይህ አሽከርካሪ አሁን በዚያ ሰዓት ለሌላ ጉዞ ተይዟል።';
+  String get kCityToCityErrDriverBusy => 'ይህ ሹፌር አሁን በዚያ ሰዓት ለሌላ ጉዞ ተይዟል።';
 
   @override
-  String get kCityToCityErrOnTrip => 'ጉዞው ተጀምሯል። አሽከርካሪዎን ያነጋግሩ፣ ወይም ድጋፍን ያግኙ።';
+  String get kCityToCityErrOnTrip => 'ጉዞው ተጀምሯል። ሹፌርዎን ያነጋግሩ፣ ወይም ድጋፍን ያግኙ።';
 
   @override
   String get kCityToCityErrRated => 'ይህን ጉዞ አስቀድመው ደረጃ ሰጥተዋል።';
 
   @override
-  String get kCityToCityErrOwnTrip => 'በራስዎ ጉዞ ላይ ቅናሽ ማቅረብ አይችሉም።';
+  String get kCityToCityErrOwnTrip => 'በራስዎ ጉዞ ላይ አቅርቦት ማቅረብ አይችሉም።';
 
   @override
   String get kCityToCityErrNotForYou => 'ይህ ጉዞ ከአገልግሎት ክልልዎ ውጭ ይጀምራል።';
@@ -35250,7 +35249,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kCityToCityErrSeatsOff => 'በመቀመጫ የሚሆኑ ጉዞዎች እዚህ ገና አይቀርቡም።';
 
   @override
-  String get kCityToCityErrNotADriver => 'ጉዞ መለጠፍ የሚችሉት የጸደቁ አሽከርካሪዎች ብቻ ናቸው።';
+  String get kCityToCityErrNotADriver => 'ጉዞ መለጠፍ የሚችሉት የጸደቁ ሹፌሮች ብቻ ናቸው።';
 
   @override
   String get kCityToCityErrBookingClosed => 'የዚህ ጉዞ ቦታ ማስያዝ ተዘግቷል።';
@@ -35266,7 +35265,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kCityToCityErrWomenOnly => 'ይህ ጉዞ ለሴቶች ብቻ ነው።';
 
   @override
-  String get kCityToCityErrDoorOff => 'ይህ ጉዞ ከበር መውሰድ የለውም። መገናኛ ቦታ ይምረጡ።';
+  String get kCityToCityErrDoorOff => 'ይህ ጉዞ የበር መሳፈሪያ የለውም። መገናኛ ቦታ ይምረጡ።';
 
   @override
   String get kCityToCityErrDoorTooFar => 'አድራሻዎ ከመንገዱ በጣም ሩቅ ነው። መገናኛ ቦታ ይምረጡ።';
@@ -35288,7 +35287,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kCityToCityErrDriverBlocked =>
-      'ይህን አሽከርካሪ አግደዋል። እሱን ለመያዝ በቅንብሮች › የታገዱ አሽከርካሪዎች ውስጥ እገዳውን ያንሱ።';
+      'ይህን ሹፌር አግደዋል። እሱን ለመያዝ በቅንብሮች › የታገዱ ሹፌሮች ውስጥ እገዳውን ያንሱ።';
 
   @override
   String get kCityToCityYearDrivingOne => '1 ዓመት የመንዳት ልምድ';
@@ -35373,7 +35372,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String kCityToCityOfferSent(String price) {
-    return 'የ$price ቅናሽ ተልኳል። ተሳፋሪውን በመጠበቅ ላይ።';
+    return 'የ$price አቅርቦት ተልኳል። ተሳፋሪውን በመጠበቅ ላይ።';
   }
 
   @override
@@ -35407,7 +35406,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kCityToCityDriverDropped =>
-      'ጥያቄዎ እንደገና ለአሽከርካሪዎች ክፍት ነው፣ ምንም ክፍያ አይኖርም።';
+      'ጥያቄዎ እንደገና ለሹፌሮች ክፍት ነው፣ ምንም ክፍያ አይኖርም።';
 
   @override
   String get kCityToCityGiveUpFree => 'ይህን ጉዞ መተው ነፃ ነው።';
@@ -35453,7 +35452,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityPayTripFare => 'የጉዞ ታሪፍ';
+  String get kCityToCityPayTripFare => 'የጉዞ ዋጋ';
 
   @override
   String get kCityToCityPayCancelFeeOwed => 'ያለብዎት የመሰረዣ ክፍያ';
@@ -35542,7 +35541,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kCityToCityOwedNextInApp => 'በሚቀጥለው የመተግበሪያ ክፍያዎ ላይ ይታከላል';
 
   @override
-  String get kCityToCityOwedNextCash => 'በሚቀጥለው የጥሬ ገንዘብ ጉዞዎ አሽከርካሪ ይሰበሰባል';
+  String get kCityToCityOwedNextCash => 'በሚቀጥለው የጥሬ ገንዘብ ጉዞዎ ሹፌር ይሰበሰባል';
 
   @override
   String kCityToCityOwedOtherwise(String ways) {

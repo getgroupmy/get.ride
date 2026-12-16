@@ -5164,7 +5164,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get apprSpecStatus => 'स्थिति';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'चेसिस नंबर (VIN)';
 
   @override
   String get apprSpecEngineNo => 'इंजन नंबर';
@@ -5420,7 +5420,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get apprSeatsHelper => 'वाहन स्वामित्व प्रमाणपत्र से';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'चेसिस नंबर (VIN)';
 
   @override
   String get apprEngineNo => 'इंजन नंबर';
@@ -5877,11 +5877,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String meterOdoKm(String km) {
-    return 'ODO $km km';
+    return 'ओडोमीटर $km km';
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'ओडोमीटर —';
 
   @override
   String get meterLocating => 'लोकेशन ढूँढी जा रही है…';
@@ -7883,7 +7883,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'चेसिस नंबर (VIN) $vin';
   }
 
   @override
@@ -7946,7 +7946,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get evLocation => 'लोकेशन';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'चेसिस नंबर (VIN)';
 
   @override
   String get evWheels => 'पहिए';
@@ -14161,7 +14161,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get drvMoneyBank => 'बैंक';
 
   @override
-  String get drvMoneyEwallet => 'e-Wallet';
+  String get drvMoneyEwallet => 'ई-वॉलेट';
 
   @override
   String get drvMoneyAccountNumber => 'खाता नंबर';
@@ -19136,7 +19136,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get freightHouseStreet => 'मकान नंबर और सड़क';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'नं. 12, Jalan Ampang, लेवल 3';
 
   @override
   String get freightNext => 'आगे';
@@ -19657,7 +19657,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner का GET wallet';
   }
 
   @override
@@ -21415,7 +21415,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kHelpKb9Answer =>
-      'राइड से ट्रिप बुक होती है, ट्रिप्स में आपका इतिहास है, वॉलेट में आपके बैलेंस हैं, ड्राइव पार्टनरों के लिए है, और खाता में आपकी प्रोफ़ाइल, सुरक्षा और सेटिंग्स हैं। मेनू बटन उन्हीं पेजों वाला साइड मेनू खोलता है। खाता > यूज़र गाइड ऐप के हर हिस्से को समझाता है।';
+      'राइड से ट्रिप बुक होती है, ट्रिप में आपका इतिहास है, वॉलेट में आपके बैलेंस हैं, ड्राइव पार्टनरों के लिए है, और खाता में आपकी प्रोफ़ाइल, सुरक्षा और सेटिंग्स हैं। मेनू बटन उन्हीं पेजों वाला साइड मेनू खोलता है। खाता > यूज़र गाइड ऐप के हर हिस्से को समझाता है।';
 
   @override
   String get kHelpKb9Action => 'यूज़र गाइड खोलें';
@@ -21600,10 +21600,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kHelpKb31Answer =>
-      'आपकी बुक की गई राइड के लिए ट्रिप्स खोलें; ड्राइवर के रूप में, आपकी चलाई गई ट्रिप के लिए ड्राइवर मेनू में ट्रिप इतिहास खोलें। रसीद के लिए किसी पूरी हुई ट्रिप पर टैप करें, जिसमें बुकिंग नंबर, रूट, समय, ड्राइवर और कार, भुगतान का तरीका, किराया और कोई टोल या अन्य शुल्क होते हैं। इसे प्रिंट करें, या शेयर या डाउनलोड करने के लिए PDF पर टैप करें। कॉपी करने के लिए ऊपर बुकिंग ID पर टैप करें।';
+      'आपकी बुक की गई राइड के लिए ट्रिप खोलें; ड्राइवर के रूप में, आपकी चलाई गई ट्रिप के लिए ड्राइवर मेनू में ट्रिप इतिहास खोलें। रसीद के लिए किसी पूरी हुई ट्रिप पर टैप करें, जिसमें बुकिंग नंबर, रूट, समय, ड्राइवर और कार, भुगतान का तरीका, किराया और कोई टोल या अन्य शुल्क होते हैं। इसे प्रिंट करें, या शेयर या डाउनलोड करने के लिए PDF पर टैप करें। कॉपी करने के लिए ऊपर बुकिंग ID पर टैप करें।';
 
   @override
-  String get kHelpKb31Action => 'ट्रिप्स खोलें';
+  String get kHelpKb31Action => 'ट्रिप खोलें';
 
   @override
   String get kHelpKb32Title => 'मुझसे टोल क्यों लिया गया?';
@@ -21613,7 +21613,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'टोल और अन्य शुल्क ट्रिप खत्म होने पर ड्राइवर बताता है और वे आपकी रसीद में ट्रिप के किराये से अलग, अपनी-अपनी लाइनों में दिखते हैं। अगर कुछ गलत लगे, तो ट्रिप खोलें और बुकिंग नंबर के साथ सपोर्ट से संपर्क करें।';
 
   @override
-  String get kHelpKb32Action => 'ट्रिप्स खोलें';
+  String get kHelpKb32Action => 'ट्रिप खोलें';
 
   @override
   String get kHelpKb33Title => 'मैं राइड से GET.coin कैसे कमाऊँ?';
@@ -21623,7 +21623,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'पूरी हुई ट्रिप पर GET.coin मिल सकता है, जो राइड के किराये के हिसाब से तय होता है। रिवॉर्ड ट्रिप खत्म होने पर राइड स्क्रीन पर क्लेम किया जाता है, या अगर ऐप बंद रहते ट्रिप खत्म हुई हो तो रसीद से। हर राइड का रिवॉर्ड एक बार मिलता है।';
 
   @override
-  String get kHelpKb33Action => 'ट्रिप्स खोलें';
+  String get kHelpKb33Action => 'ट्रिप खोलें';
 
   @override
   String get kHelpKb34Title => 'GET.wallet, GET.credit और GET.coin क्या हैं?';
@@ -21924,7 +21924,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kHelpKb64Answer =>
-      'बुकिंग नंबर के लिए ट्रिप्स से ट्रिप खोलें, फिर मदद और सपोर्ट में चैट शुरू करें और बताएँ कि क्या हुआ। खोई हुई चीज़ के लिए बताएँ कि वह क्या है और आप कहाँ बैठे थे। आपात स्थिति में पहले SOS इस्तेमाल करें।';
+      'बुकिंग नंबर के लिए ट्रिप से ट्रिप खोलें, फिर मदद और सपोर्ट में चैट शुरू करें और बताएँ कि क्या हुआ। खोई हुई चीज़ के लिए बताएँ कि वह क्या है और आप कहाँ बैठे थे। आपात स्थिति में पहले SOS इस्तेमाल करें।';
 
   @override
   String get kHelpKb64Action => 'सपोर्ट से चैट करें';
@@ -22728,12 +22728,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return '$host Family प्लान में शामिल';
+    return '$host के Family प्लान में शामिल';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return '$host Family प्लान में शामिल';
+    return '$host के Family प्लान में शामिल';
   }
 
   @override
@@ -23000,7 +23000,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String kSavedDraftsFreightLine(String ago) {
-    return 'आप $ago एक Freight मूव बुक कर रहे थे।';
+    return 'आप $ago एक फ्रेट मूव बुक कर रहे थे।';
   }
 
   @override
@@ -25648,7 +25648,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderPayRateAndReceiptBody =>
-      'अंत में आप भुगतान करते हैं (यहाँ नकली), ड्राइवर को रेटिंग देते हैं, और रसीद ट्रिप्स में रखी जाती है।';
+      'अंत में आप भुगतान करते हैं (यहाँ नकली), ड्राइवर को रेटिंग देते हैं, और रसीद ट्रिप में रखी जाती है।';
 
   @override
   String get kStoreReviewTourRiderScheduledRidesTitle => 'शेड्यूल्ड राइड';
@@ -25670,7 +25670,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'होम पेज पर, कूरियर पार्सल भेजता है और Freight वैन या लॉरी से सामान ले जाता है। डेमो कूरियर और ड्राइवर ऑफ़र भेजते हैं और डिलीवर करते हैं।';
+      'होम पेज पर, कूरियर पार्सल भेजता है और फ्रेट वैन या लॉरी से सामान ले जाता है। डेमो कूरियर और ड्राइवर ऑफ़र भेजते हैं और डिलीवर करते हैं।';
 
   @override
   String get kStoreReviewTourRiderChatAndCallTitle => 'चैट और कॉल';
@@ -26856,7 +26856,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get kEvProfileNo => 'नहीं';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'चेसिस नंबर (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'कैलिब्रेशन ID';
@@ -29145,7 +29145,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kPermitsUploadRenewed =>
-      'नवीनीकृत परमिट Documents में अपलोड करें।';
+      'नवीनीकृत परमिट दस्तावेज़ में अपलोड करें।';
 
   @override
   String kPermitsExpiredCantGoOnline(String permit) {
@@ -30249,11 +30249,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kFamilyMemberLineRide =>
-      'राइड पर होने के दौरान आपका होस्ट आपकी लोकेशन देखता है। जब भी यह चालू हो, \"Shared with family\" चिप दिखती है।';
+      'राइड पर होने के दौरान आपका होस्ट आपकी लोकेशन देखता है। जब भी यह चालू हो, \"परिवार के साथ साझा\" चिप दिखती है।';
 
   @override
   String get kFamilyMemberLineAlways =>
-      'आपका होस्ट किसी भी समय आपकी लोकेशन देख सकता है, लेकिन केवल तब जब आप Share with family चालू करें। जब भी यह चालू हो, \"Shared with family\" चिप दिखती है।';
+      'आपका होस्ट किसी भी समय आपकी लोकेशन देख सकता है, लेकिन केवल तब जब आप \"परिवार के साथ साझा करें\" चालू करें। जब भी यह चालू हो, \"परिवार के साथ साझा\" चिप दिखती है।';
 
   @override
   String kFamilyListAnd(String items, String last) {
@@ -30326,12 +30326,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String kFamilyTermsRide(String host) {
-    return 'परिवार द्वारा कवर की गई राइड पर होने के दौरान $host आपकी लोकेशन और वे ट्रिप देखते हैं। जब भी यह चालू हो, \"Shared with family\" चिप दिखती है।';
+    return 'परिवार द्वारा कवर की गई राइड पर होने के दौरान $host आपकी लोकेशन और वे ट्रिप देखते हैं। जब भी यह चालू हो, \"परिवार के साथ साझा\" चिप दिखती है।';
   }
 
   @override
   String kFamilyTermsAlways(String host) {
-    return 'राइड पर होने के दौरान $host आपकी लोकेशन देखते हैं, और अन्य समय केवल तब जब आप Share with family चालू करें। जब भी यह चालू हो, \"Shared with family\" चिप दिखती है।';
+    return 'राइड पर होने के दौरान $host आपकी लोकेशन देखते हैं, और अन्य समय केवल तब जब आप \"परिवार के साथ साझा करें\" चालू करें। जब भी यह चालू हो, \"परिवार के साथ साझा\" चिप दिखती है।';
   }
 
   @override
@@ -34811,11 +34811,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'कॉल नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।';
 
   @override
-  String get kRiderRatingTripOne => '1 ट्रिप';
+  String get kRiderRatingTripOne => '1 ट्रिप';
 
   @override
   String kRiderRatingTripsMany(String count) {
-    return '$count ट्रिप';
+    return '$count ट्रिप';
   }
 
   @override

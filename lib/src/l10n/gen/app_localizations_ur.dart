@@ -5170,7 +5170,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get apprSpecStatus => 'حیثیت';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'چیسس نمبر (VIN)';
 
   @override
   String get apprSpecEngineNo => 'انجن نمبر';
@@ -5426,7 +5426,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get apprSeatsHelper => 'گاڑی کی ملکیت کے سرٹیفکیٹ سے';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'چیسس نمبر (VIN)';
 
   @override
   String get apprEngineNo => 'انجن نمبر';
@@ -5882,11 +5882,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String meterOdoKm(String km) {
-    return 'ODO $km km';
+    return 'اوڈومیٹر $km km';
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'اوڈومیٹر —';
 
   @override
   String get meterLocating => 'مقام تلاش کیا جا رہا ہے…';
@@ -7888,7 +7888,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'چیسس نمبر (VIN) $vin';
   }
 
   @override
@@ -7951,7 +7951,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get evLocation => 'مقام';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'چیسس نمبر (VIN)';
 
   @override
   String get evWheels => 'پہیے';
@@ -14172,7 +14172,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get drvMoneyBank => 'بینک';
 
   @override
-  String get drvMoneyEwallet => 'e-Wallet';
+  String get drvMoneyEwallet => 'ای والیٹ';
 
   @override
   String get drvMoneyAccountNumber => 'اکاؤنٹ نمبر';
@@ -19148,7 +19148,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get freightHouseStreet => 'مکان نمبر اور گلی';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'نمبر 12، Jalan Ampang، تیسری منزل';
 
   @override
   String get freightNext => 'آگے';
@@ -19669,7 +19669,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner کا GET wallet';
   }
 
   @override
@@ -21569,7 +21569,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get kHelpKb26Action => 'رائیڈ بک کریں';
 
   @override
-  String get kHelpKb27Title => 'میں اپنی رائیڈ خاندان کے ساتھ کیسے شیئر کروں؟';
+  String get kHelpKb27Title => 'میں اپنی رائیڈ فیملی کے ساتھ کیسے شیئر کروں؟';
 
   @override
   String get kHelpKb27Answer =>
@@ -22738,12 +22738,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return '$host Family پلان میں شامل';
+    return '$host کے Family پلان میں شامل';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return '$host Family پلان میں شامل';
+    return '$host کے Family پلان میں شامل';
   }
 
   @override
@@ -23011,7 +23011,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String kSavedDraftsFreightLine(String ago) {
-    return 'آپ $ago ایک Freight منتقلی بک کر رہے تھے۔';
+    return 'آپ $ago ایک فریٹ منتقلی بک کر رہے تھے۔';
   }
 
   @override
@@ -25556,7 +25556,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'جب ایپ آپ کی اسکرین پر کھلی ہو، GET.ride آپ کا مقام استعمال کرتا ہے۔\n\nیہ کس لیے استعمال ہوتا ہے:\n• آپ کے لیے پک اپ پوائنٹ سیٹ کرنا، تاکہ آپ کو ٹائپ نہ کرنا پڑے۔\n• آپ کے قریب کی گاڑیاں اور وہ کتنی دیر میں آپ تک پہنچیں گی، دکھانا۔\n• آپ جہاں ہیں وہاں کی قیمتیں اور سروسز دکھانا (کچھ جگہوں، جیسے ایئرپورٹس، کی اپنی فیسیں اور پک اپ پوائنٹس ہوتے ہیں)۔\n• آپ کے ڈرائیور کو دکھانا کہ آپ کو کہاں سے لینا ہے، اور ٹرپ کے دوران آپ کہاں ہیں۔\n• جب آپ چاہیں، اپنا ٹرپ خاندان یا دوستوں کے ساتھ شیئر کرنا۔\n• حفاظت: SOS ہماری حفاظتی ٹیم کو آپ کے درست مقام کے ساتھ مطلع کرتا ہے، اور آپ اسے اپنے ہنگامی رابطوں کو SMS کرنے کا انتخاب کر سکتے ہیں۔\n• ایپ کھلی ہونے پر ہر چند منٹ میں ایک چیک اِن، تاکہ ہماری سپورٹ ٹیم آپ کو اپنے لائیو نقشے پر دیکھ سکے اور اگر آپ نے خبریں اور پیشکشیں آن کی ہیں تو آپ کے علاقے کے اعلانات آپ تک پہنچیں۔\n\nکون دیکھ سکتا ہے: آپ کا ڈرائیور یا مسافر، صرف آپ کے ٹرپ کے دوران؛ وہ لوگ جن کے ساتھ آپ ٹرپ شیئر کرتے ہیں؛ Family ممبرز جن کے ساتھ آپ شیئر کرتے ہیں؛ اور GET.ride سپورٹ اور حفاظتی ٹیم۔ اسے کبھی بیچا نہیں جاتا۔\n\nیہ کب رکتا ہے: جب GET.ride آپ کی اسکرین پر نہ ہو، الا یہ کہ کوئی ٹرپ جاری ہو، آپ ڈرائیور کے طور پر آن لائن ہوں یا Meter Digital چل رہا ہو (ہر وقت مقام دیکھیں)۔\n\nآپ کا انتخاب: اگر آپ انکار کریں، تب بھی آپ اپنا پک اپ پتہ ٹائپ کر کے بک کر سکتے ہیں۔';
+      'جب ایپ آپ کی اسکرین پر کھلی ہو، GET.ride آپ کا مقام استعمال کرتا ہے۔\n\nیہ کس لیے استعمال ہوتا ہے:\n• آپ کے لیے پک اپ پوائنٹ سیٹ کرنا، تاکہ آپ کو ٹائپ نہ کرنا پڑے۔\n• آپ کے قریب کی گاڑیاں اور وہ کتنی دیر میں آپ تک پہنچیں گی، دکھانا۔\n• آپ جہاں ہیں وہاں کی قیمتیں اور سروسز دکھانا (کچھ جگہوں، جیسے ایئرپورٹس، کی اپنی فیسیں اور پک اپ پوائنٹس ہوتے ہیں)۔\n• آپ کے ڈرائیور کو دکھانا کہ آپ کو کہاں سے لینا ہے، اور ٹرپ کے دوران آپ کہاں ہیں۔\n• جب آپ چاہیں، اپنا ٹرپ فیملی یا دوستوں کے ساتھ شیئر کرنا۔\n• حفاظت: SOS ہماری حفاظتی ٹیم کو آپ کے درست مقام کے ساتھ مطلع کرتا ہے، اور آپ اسے اپنے ہنگامی رابطوں کو SMS کرنے کا انتخاب کر سکتے ہیں۔\n• ایپ کھلی ہونے پر ہر چند منٹ میں ایک چیک اِن، تاکہ ہماری سپورٹ ٹیم آپ کو اپنے لائیو نقشے پر دیکھ سکے اور اگر آپ نے خبریں اور پیشکشیں آن کی ہیں تو آپ کے علاقے کے اعلانات آپ تک پہنچیں۔\n\nکون دیکھ سکتا ہے: آپ کا ڈرائیور یا مسافر، صرف آپ کے ٹرپ کے دوران؛ وہ لوگ جن کے ساتھ آپ ٹرپ شیئر کرتے ہیں؛ Family ممبرز جن کے ساتھ آپ شیئر کرتے ہیں؛ اور GET.ride سپورٹ اور حفاظتی ٹیم۔ اسے کبھی بیچا نہیں جاتا۔\n\nیہ کب رکتا ہے: جب GET.ride آپ کی اسکرین پر نہ ہو، الا یہ کہ کوئی ٹرپ جاری ہو، آپ ڈرائیور کے طور پر آن لائن ہوں یا Meter Digital چل رہا ہو (ہر وقت مقام دیکھیں)۔\n\nآپ کا انتخاب: اگر آپ انکار کریں، تب بھی آپ اپنا پک اپ پتہ ٹائپ کر کے بک کر سکتے ہیں۔';
 
   @override
   String get kStoreReviewPermLocationBackgroundTitle => 'ہر وقت مقام';
@@ -25689,7 +25689,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'ہوم پیج پر، کوریئر پارسل بھیجتا ہے اور Freight وین یا لاری سے سامان منتقل کرتا ہے۔ ڈیمو کوریئرز اور ڈرائیور پیشکشیں بھیجتے ہیں اور ڈیلیور کرتے ہیں۔';
+      'ہوم پیج پر، کوریئر پارسل بھیجتا ہے اور فریٹ وین یا لاری سے سامان منتقل کرتا ہے۔ ڈیمو کوریئرز اور ڈرائیور پیشکشیں بھیجتے ہیں اور ڈیلیور کرتے ہیں۔';
 
   @override
   String get kStoreReviewTourRiderChatAndCallTitle => 'چیٹ اور کال';
@@ -25703,7 +25703,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family سے ایک ہوسٹ خاندان کے ارکان کے لیے رائیڈز بک اور ادا کر سکتا ہے، حدود، بچوں کے لیے پک اپ کوڈ اور ایسی ٹرپ شیئرنگ کے ساتھ جو ہر رکن دیکھ سکتا ہے۔ یہاں آپ دو ارکان والے ایک ڈیمو خاندان کے ہوسٹ ہیں۔';
+      'Family سے ایک ہوسٹ فیملی کے ارکان کے لیے رائیڈز بک اور ادا کر سکتا ہے، حدود، بچوں کے لیے پک اپ کوڈ اور ایسی ٹرپ شیئرنگ کے ساتھ جو ہر رکن دیکھ سکتا ہے۔ یہاں آپ دو ارکان والے ایک ڈیمو فیملی کے ہوسٹ ہیں۔';
 
   @override
   String get kStoreReviewTourRiderWalletTitle => 'والیٹ';
@@ -26139,7 +26139,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get kRideCancelWrongPoints => 'غلط پک اپ یا منزل کا پوائنٹ';
 
   @override
-  String get kRideCancelNoOffers => 'ڈرائیوروں سے کوئی آفر نہیں';
+  String get kRideCancelNoOffers => 'ڈرائیوروں سے کوئی پیشکش نہیں';
 
   @override
   String get kRideCancelBetterAlternative => 'بہتر متبادل مل گیا';
@@ -26869,7 +26869,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get kEvProfileNo => 'نہیں';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'چیسس نمبر (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'کیلیبریشن ID';
@@ -29156,7 +29156,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get kPermitsUploadRenewed =>
-      'تجدید شدہ پرمٹ Documents میں اپ لوڈ کریں۔';
+      'تجدید شدہ پرمٹ دستاویزات میں اپ لوڈ کریں۔';
 
   @override
   String kPermitsExpiredCantGoOnline(String permit) {
@@ -29654,7 +29654,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String kRideSafetyBlockSheet(String driver) {
-    return 'آپ کو $driver سے دوبارہ نہیں ملایا جائے گا: وہ آپ کی ریکویسٹس نہیں دیکھیں گے اور آپ کو ان کی آفرز نہیں ملیں گی۔ انہیں بتایا نہیں جاتا۔ آپ انہیں سیٹنگز › بلاک شدہ ڈرائیورز میں ان بلاک کر سکتے ہیں۔';
+    return 'آپ کو $driver سے دوبارہ نہیں ملایا جائے گا: وہ آپ کی ریکویسٹس نہیں دیکھیں گے اور آپ کو ان کی پیشکشیں نہیں ملیں گی۔ انہیں بتایا نہیں جاتا۔ آپ انہیں سیٹنگز › بلاک شدہ ڈرائیورز میں ان بلاک کر سکتے ہیں۔';
   }
 
   @override
@@ -30128,7 +30128,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'تصدیق کریں کہ آپ کے سامان میں کوئی ممنوعہ چیز نہیں ہے۔';
 
   @override
-  String get kFreightOfferFare => 'اپنا کرایہ آفر کریں۔';
+  String get kFreightOfferFare => 'اپنا کرایہ پیش کریں۔';
 
   @override
   String get kFreightWaitPhoto => 'تصویر اپ لوڈ مکمل ہونے کا انتظار کریں۔';
@@ -30264,11 +30264,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get kFamilyMemberLineRide =>
-      'رائیڈ پر ہونے کے دوران آپ کا ہوسٹ آپ کی لوکیشن دیکھتا ہے۔ جب بھی یہ آن ہو، \"Shared with family\" چپ نظر آتی ہے۔';
+      'رائیڈ پر ہونے کے دوران آپ کا ہوسٹ آپ کی لوکیشن دیکھتا ہے۔ جب بھی یہ آن ہو، \"فیملی کے ساتھ شیئر\" چپ نظر آتی ہے۔';
 
   @override
   String get kFamilyMemberLineAlways =>
-      'آپ کا ہوسٹ کسی بھی وقت آپ کی لوکیشن دیکھ سکتا ہے، لیکن صرف تب جب آپ Share with family آن کریں۔ جب بھی یہ آن ہو، \"Shared with family\" چپ نظر آتی ہے۔';
+      'آپ کا ہوسٹ کسی بھی وقت آپ کی لوکیشن دیکھ سکتا ہے، لیکن صرف تب جب آپ \"فیملی کے ساتھ شیئر کریں\" آن کریں۔ جب بھی یہ آن ہو، \"فیملی کے ساتھ شیئر\" چپ نظر آتی ہے۔';
 
   @override
   String kFamilyListAnd(String items, String last) {
@@ -30341,12 +30341,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String kFamilyTermsRide(String host) {
-    return 'فیملی کی طرف سے کور کی گئی رائیڈ پر ہونے کے دوران $host آپ کی لوکیشن اور وہ ٹرپس دیکھتے ہیں۔ جب بھی یہ آن ہو، \"Shared with family\" چپ نظر آتی ہے۔';
+    return 'فیملی کی طرف سے کور کی گئی رائیڈ پر ہونے کے دوران $host آپ کی لوکیشن اور وہ ٹرپس دیکھتے ہیں۔ جب بھی یہ آن ہو، \"فیملی کے ساتھ شیئر\" چپ نظر آتی ہے۔';
   }
 
   @override
   String kFamilyTermsAlways(String host) {
-    return 'رائیڈ پر ہونے کے دوران $host آپ کی لوکیشن دیکھتے ہیں، اور دوسرے اوقات میں صرف تب جب آپ Share with family آن کریں۔ جب بھی یہ آن ہو، \"Shared with family\" چپ نظر آتی ہے۔';
+    return 'رائیڈ پر ہونے کے دوران $host آپ کی لوکیشن دیکھتے ہیں، اور دوسرے اوقات میں صرف تب جب آپ \"فیملی کے ساتھ شیئر کریں\" آن کریں۔ جب بھی یہ آن ہو، \"فیملی کے ساتھ شیئر\" چپ نظر آتی ہے۔';
   }
 
   @override
@@ -34814,11 +34814,11 @@ class AppLocalizationsUr extends AppLocalizations {
       'کال نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
 
   @override
-  String get kRiderRatingTripOne => '1 ٹرپ';
+  String get kRiderRatingTripOne => '1 ٹرپ';
 
   @override
   String kRiderRatingTripsMany(String count) {
-    return '$count ٹرپس';
+    return '$count ٹرپس';
   }
 
   @override

@@ -5157,7 +5157,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get apprSpecStatus => 'TRẠNG THÁI';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'SỐ KHUNG (VIN)';
 
   @override
   String get apprSpecEngineNo => 'SỐ MÁY';
@@ -5414,7 +5414,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get apprSeatsHelper => 'Theo giấy chứng nhận sở hữu xe';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'Số khung (VIN)';
 
   @override
   String get apprEngineNo => 'Số máy';
@@ -7386,7 +7386,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dispTabMyFleet => 'Đội xe của tôi';
 
   @override
-  String get dispTabTelematics => 'Telematics';
+  String get dispTabTelematics => 'Dữ liệu hành trình';
 
   @override
   String get dispDispatch => 'Điều phối';
@@ -7880,7 +7880,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'Số khung $vin';
   }
 
   @override
@@ -7943,7 +7943,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get evLocation => 'Địa điểm';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'Số khung (VIN)';
 
   @override
   String get evWheels => 'Mâm xe';
@@ -20062,7 +20062,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String cityTipAmountButton(String amount) {
-    return 'Tip $amount';
+    return 'Boa $amount';
   }
 
   @override
@@ -21348,7 +21348,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb4Answer =>
-      'Vào Cài đặt > Đổi PIN đăng nhập. Nhập PIN hiện tại, chọn PIN mới 6 chữ số và nhập lại. PIN mới có hiệu lực ngay trên cả hai ứng dụng GET.ride.';
+      'Vào Cài đặt > Đổi mã PIN đăng nhập. Nhập PIN hiện tại, chọn PIN mới 6 chữ số và nhập lại. PIN mới có hiệu lực ngay trên cả hai ứng dụng GET.ride.';
 
   @override
   String get kHelpKb4Action => 'Đổi PIN đăng nhập';
@@ -21415,14 +21415,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb11Answer =>
-      'Cước phí được ước tính theo quãng đường và thời gian của lộ trình, dùng dữ liệu giao thông trực tiếp nếu có, và tính giá theo dịch vụ bạn chọn. Phí cầu đường ước tính được hiển thị riêng và không tính vào cước phí. Ở nơi cho phép đề xuất giá, bạn có thể tự đặt cước phí trước khi đặt chuyến (từ 70% đến 400% cước phí đề xuất).';
+      'Cước phí được ước tính theo quãng đường và thời gian của lộ trình, dùng dữ liệu giao thông trực tiếp nếu có, và tính giá theo dịch vụ bạn chọn. Phí cầu đường ước tính được hiển thị riêng và không tính vào cước phí. Ở nơi cho phép đề nghị giá, bạn có thể tự đặt cước phí trước khi đặt chuyến (từ 70% đến 400% cước phí đề xuất).';
 
   @override
-  String get kHelpKb12Title => 'Tôi có thể tự đề xuất cước phí không?';
+  String get kHelpKb12Title => 'Tôi có thể tự đề nghị cước phí không?';
 
   @override
   String get kHelpKb12Answer =>
-      'Ở khu vực cho phép đề xuất giá, màn hình đặt chuyến hiển thị cước phí đề xuất với nút − và +, và bạn có thể tự nhập số tiền từ 70% đến 400% mức đó. Tài xế cũng có thể gửi đề xuất ngược lại khi bạn đang chờ; hãy chấp nhận, từ chối hoặc tăng cước phí. Mỗi lúc chỉ có một đề xuất của tài xế còn hiệu lực.';
+      'Ở khu vực cho phép đề nghị giá, màn hình đặt chuyến hiển thị cước phí đề xuất với nút − và +, và bạn có thể tự nhập số tiền từ 70% đến 400% mức đó. Tài xế cũng có thể gửi đề nghị giá khác khi bạn đang chờ; hãy chấp nhận, từ chối hoặc tăng cước phí. Mỗi lúc chỉ có một đề nghị của tài xế còn hiệu lực.';
 
   @override
   String get kHelpKb12Action => 'Đặt chuyến đi';
@@ -21432,21 +21432,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb13Answer =>
-      'Khi yêu cầu của bạn vẫn đang tìm tài xế, hãy dùng các nút tăng giá (+RM1, +RM5 hoặc +RM10) trên màn hình chuyến đi. Có thể tăng cước phí tối đa gấp 4 lần báo giá đầu tiên; việc tăng giá sẽ xóa đề xuất của tài xế đang chờ và báo lại cho tài xế. Nếu sau một lúc vẫn chưa ai nhận, ứng dụng sẽ đề nghị tăng cước phí cho bạn.';
+      'Khi yêu cầu của bạn vẫn đang tìm tài xế, hãy dùng các nút tăng giá (+RM1, +RM5 hoặc +RM10) trên màn hình chuyến đi. Có thể tăng cước phí tối đa gấp 4 lần báo giá đầu tiên; việc tăng giá sẽ xóa đề nghị của tài xế đang chờ và báo lại cho tài xế. Nếu sau một lúc vẫn chưa ai nhận, ứng dụng sẽ đề nghị tăng cước phí cho bạn.';
 
   @override
-  String get kHelpKb14Title => 'Tài xế đề xuất giá khác';
+  String get kHelpKb14Title => 'Tài xế đề nghị giá khác';
 
   @override
   String get kHelpKb14Answer =>
-      'Đề xuất ngược lại của tài xế hiện dưới dạng thẻ trên màn hình chuyến đi, kèm xe và đánh giá của họ. Chấp nhận để đặt tài xế đó với giá của họ, hoặc Từ chối để tiếp tục chờ với giá của bạn. Mỗi đề xuất có hiệu lực 45 giây; nếu có đề xuất mới thay thế, chỉ có thể chấp nhận đề xuất đang hiển thị.';
+      'Đề nghị giá khác của tài xế hiện dưới dạng thẻ trên màn hình chuyến đi, kèm xe và đánh giá của họ. Chấp nhận để đặt tài xế đó với giá của họ, hoặc Từ chối để tiếp tục chờ với giá của bạn. Mỗi đề nghị có hiệu lực 45 giây; nếu có đề nghị mới thay thế, chỉ có thể chấp nhận đề nghị đang hiển thị.';
 
   @override
   String get kHelpKb15Title => 'Tôi có thể thêm điểm dừng trên đường không?';
 
   @override
   String get kHelpKb15Answer =>
-      'Có. Trên màn hình đặt chuyến, chạm Thêm điểm dừng. Bạn có thể thêm tối đa 4 điểm dừng giữa điểm đón và điểm đến; các điểm được đi theo thứ tự, và lộ trình cùng cước phí sẽ đi qua chúng. Tài xế thấy mọi điểm dừng.';
+      'Có. Trên màn hình đặt chuyến, chạm Thêm điểm dừng khác. Bạn có thể thêm tối đa 4 điểm dừng giữa điểm đón và điểm đến; các điểm được đi theo thứ tự, và lộ trình cùng cước phí sẽ đi qua chúng. Tài xế thấy mọi điểm dừng.';
 
   @override
   String get kHelpKb15Action => 'Đặt chuyến đi';
@@ -21519,7 +21519,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb24Answer =>
-      'Dùng Gọi hoặc Nhắn tin trên màn hình chuyến đi khi tài xế đã nhận chuyến. Gọi sẽ gọi tài xế trong ứng dụng qua dữ liệu di động hoặc Wi-Fi, không hiển thị số điện thoại của hai bên; nhấn giữ Gọi để gọi điện thông thường khi có số của họ. Nhắn tin mở trò chuyện trong ứng dụng cho chuyến đi này.';
+      'Dùng Gọi hoặc Tin nhắn trên màn hình chuyến đi khi tài xế đã nhận chuyến. Gọi sẽ gọi tài xế trong ứng dụng qua dữ liệu di động hoặc Wi-Fi, không hiển thị số điện thoại của hai bên; nhấn giữ Gọi để gọi điện thông thường khi có số của họ. Tin nhắn mở trò chuyện trong ứng dụng cho chuyến đi này.';
 
   @override
   String get kHelpKb25Title => 'Làm sao để hủy chuyến đi?';
@@ -21670,7 +21670,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb40Answer =>
-      'Mở Ví > Nhận để hiển thị mã của bạn, có thể kèm số tiền cố định (có hiệu lực 60 giây). GET.coin QR hiển thị cùng mã đó kèm ID ví của bạn.';
+      'Mở Ví > Nhận tiền để hiển thị mã của bạn, có thể kèm số tiền cố định (có hiệu lực 60 giây). GET.coin QR hiển thị cùng mã đó kèm ID ví của bạn.';
 
   @override
   String get kHelpKb40Action => 'Hiện QR của tôi';
@@ -21680,7 +21680,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb41Answer =>
-      'Mở Ví > Xem tất cả. Lịch sử hiển thị các giao dịch của bạn theo từng tháng, có tab cho mỗi ví (GET.credit cho đối tác), thẻ danh mục như Chuyến đi, Thưởng, Giới thiệu và Chuyển tiền, và chi tiết cho từng dòng.';
+      'Mở Ví > Xem tất cả. Lịch sử hiển thị các giao dịch của bạn theo từng tháng, có tab cho mỗi ví (GET.credit cho đối tác), thẻ danh mục như Chuyến đi, Phần thưởng, Giới thiệu và Chuyển tiền, và chi tiết cho từng dòng.';
 
   @override
   String get kHelpKb41Action => 'Lịch sử ví';
@@ -21710,7 +21710,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb44Answer =>
-      'Tab Lái xe hiển thị Hồ sơ chưa được duyệt kèm lý do của quản trị viên. Sửa những gì họ chỉ ra (thường là một giấy tờ), rồi chạm Gửi xét duyệt lại. Bạn cũng có thể liên hệ hỗ trợ từ màn hình đó.';
+      'Tab Lái xe hiển thị Hồ sơ không được duyệt kèm lý do của quản trị viên. Sửa những gì họ chỉ ra (thường là một giấy tờ), rồi chạm lại Gửi để duyệt. Bạn cũng có thể liên hệ hỗ trợ từ màn hình đó.';
 
   @override
   String get kHelpKb44Action => 'Mở Lái xe';
@@ -21756,11 +21756,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get kHelpKb48Action => 'Mở Lái xe';
 
   @override
-  String get kHelpKb49Title => 'Làm sao để đề xuất giá cho hành khách?';
+  String get kHelpKb49Title => 'Làm sao để đề nghị giá cho hành khách?';
 
   @override
   String get kHelpKb49Answer =>
-      'Ở yêu cầu cho phép đề xuất, chạm Đề xuất giá và chọn mức có sẵn (+20%, +30% hoặc +50%). Hành khách có tối đa 45 giây để trả lời; bạn sẽ thấy mình thắng, bị trả giá cao hơn, bị từ chối, hay hành khách đã tăng cước phí. Tắt Cho phép yêu cầu OfferMe để chỉ nhận giá của hành khách.';
+      'Ở yêu cầu cho phép đề nghị giá, chạm Đề nghị giá và chọn mức có sẵn (+20%, +30% hoặc +50%). Hành khách có tối đa 45 giây để trả lời; bạn sẽ thấy mình thắng, bị trả giá cao hơn, bị từ chối, hay hành khách đã tăng cước phí. Tắt Cho phép yêu cầu OfferMe để chỉ nhận giá của hành khách.';
 
   @override
   String get kHelpKb50Title => 'Làm sao để hoàn thành chuyến đi?';
@@ -21794,7 +21794,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb53Answer =>
-      'Một xe có thể do chủ xe và các tài xế được quản trị viên thêm vào lái. Chọn xe ở thẻ Xe của tab Lái xe; mỗi lúc chỉ một tài xế được dùng. Chạm Trả xe khi bạn xong để tài xế tiếp theo có thể dùng.';
+      'Một xe có thể do chủ xe và các tài xế được quản trị viên thêm vào lái. Chọn xe ở thẻ Xe của tab Lái xe; mỗi lúc chỉ một tài xế được dùng. Chạm Trả lại khi bạn xong để tài xế tiếp theo có thể dùng.';
 
   @override
   String get kHelpKb53Action => 'Mở Lái xe';
@@ -21824,7 +21824,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital tính cước các chuyến thuê dọc đường theo bảng giá của nhà vận hành. Nó đo chuyến đi bằng đầu đọc OBD-II của xe khi đã kết nối, và chuyển sang GPS khi bảng giá cho phép. Nhấn START khi hành khách đã lên xe, PAUSE / RESUME khi cần, và END tại điểm đến. Các phím DAY / NIGHT và EXTRA áp dụng giá ban đêm và phụ phí. Không thể rời một chuyến thuê đang chạy cho đến khi kết thúc.';
+      'Meter Digital tính cước các chuyến thuê dọc đường theo bảng giá của nhà vận hành. Nó đo chuyến đi bằng đầu đọc OBD-II của xe khi đã kết nối, và chuyển sang GPS khi bảng giá cho phép. Nhấn BẮT ĐẦU khi hành khách đã lên xe, TẠM DỪNG / TIẾP TỤC khi cần, và KẾT THÚC tại điểm đến. Các phím NGÀY / ĐÊM và PHỤ PHÍ áp dụng giá ban đêm và phụ phí. Không thể rời một chuyến thuê đang chạy cho đến khi kết thúc.';
 
   @override
   String get kHelpKb56Action => 'Mở đồng hồ';
@@ -21834,7 +21834,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kHelpKb57Answer =>
-      'END dừng tính cước ngay. Sau đó khai báo số hành khách, hành lý, phí cầu đường và phí khác, và có liên quan đến sân bay không (sẽ cộng phụ phí). RESUME HIRE đưa hành khách trở lại và tính lại từ bây giờ. Chuyến thuê được lưu vào nhật ký chuyến đi kèm hóa đơn bạn có thể in hoặc sao chép.';
+      'KẾT THÚC dừng tính cước ngay. Sau đó khai báo số hành khách, hành lý, phí cầu đường và phí khác, và có liên quan đến sân bay không (sẽ cộng phụ phí). TIẾP TỤC CHUYẾN đưa hành khách trở lại và tính lại từ bây giờ. Chuyến thuê được lưu vào nhật ký chuyến đi kèm hóa đơn bạn có thể in hoặc sao chép.';
 
   @override
   String get kHelpKb57Action => 'Mở đồng hồ';
@@ -22284,7 +22284,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'Tỷ lệ hủy tuần này của bạn: $percent% ($cancels trên $rides). Trên $limit%, bạn không thể gửi đề xuất trong $minutes phút.';
+    return 'Tỷ lệ hủy tuần này của bạn: $percent% ($cancels trên $rides). Trên $limit%, bạn không thể gửi đề nghị trong $minutes phút.';
   }
 
   @override
@@ -22296,7 +22296,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String limit,
     String minutes,
   ) {
-    return 'Tỷ lệ hủy của bạn trong $days ngày qua: $percent% ($cancels trên $rides). Trên $limit%, bạn không thể gửi đề xuất trong $minutes phút.';
+    return 'Tỷ lệ hủy của bạn trong $days ngày qua: $percent% ($cancels trên $rides). Trên $limit%, bạn không thể gửi đề nghị trong $minutes phút.';
   }
 
   @override
@@ -23156,7 +23156,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String kRideBiddingOfferMore(String fare) {
-    return 'Đề xuất cao hơn $fare của hành khách.';
+    return 'Đề nghị cao hơn $fare của hành khách.';
   }
 
   @override
@@ -23193,32 +23193,32 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kRideOffersNeedVehicle =>
-      'Chuyến này cần có xe. Chọn xe bạn đang lái trong mục Đối tác, sau đó bạn có thể đề xuất giá.';
+      'Chuyến này cần có xe. Chọn xe bạn đang lái trong mục Đối tác, sau đó bạn có thể đề nghị giá.';
 
   @override
   String get kRideOffersPaused =>
-      'Bạn đã hủy quá nhiều chuyến trong tuần này, nên việc đề xuất giá bị tạm dừng một thời gian.';
+      'Bạn đã hủy quá nhiều chuyến trong tuần này, nên việc đề nghị giá bị tạm dừng một thời gian.';
 
   @override
   String kRideOffersPausedUntil(String time) {
-    return 'Bạn đã hủy quá nhiều chuyến trong tuần này. Bạn có thể gửi đề xuất lại lúc $time.';
+    return 'Bạn đã hủy quá nhiều chuyến trong tuần này. Bạn có thể gửi đề nghị lại lúc $time.';
   }
 
   @override
-  String get kRideOffersDeclined => 'Hành khách đã từ chối đề xuất của bạn.';
+  String get kRideOffersDeclined => 'Hành khách đã từ chối đề nghị của bạn.';
 
   @override
   String get kRideOffersAmount =>
-      'Đề xuất bằng cước phí của hành khách hoặc cao hơn, tối đa gấp 4 lần.';
+      'Đề nghị bằng cước phí của hành khách hoặc cao hơn, tối đa gấp 4 lần.';
 
   @override
   String get kRideOffersClosed => 'Yêu cầu này không còn mở.';
 
   @override
-  String get kRideOffersGone => 'Đề xuất đó không còn nữa.';
+  String get kRideOffersGone => 'Đề nghị đó không còn nữa.';
 
   @override
-  String get kRideOffersTooMany => 'Yêu cầu này có quá nhiều đề xuất.';
+  String get kRideOffersTooMany => 'Yêu cầu này có quá nhiều đề nghị.';
 
   @override
   String get kRideOffersCouldNotSend =>
@@ -23992,7 +23992,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get kAppIconsThaipusam => 'Thaipusam';
 
   @override
-  String get kAppIconsRamadan => 'Ramadan';
+  String get kAppIconsRamadan => 'Tháng Ramadan';
 
   @override
   String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
@@ -24717,7 +24717,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String kMygigHireLeadNote(String booking, String lead) {
-    return '$booking phải được đặt trước ít nhất $lead (do get.ride quy định). Được lưu trong myGiG đã lên lịch của bạn. Cả hai bên đều nhận lời nhắc trước.';
+    return '$booking phải được đặt trước ít nhất $lead (do get.ride quy định). Được lưu trong myGiG đặt trước của bạn. Cả hai bên đều nhận lời nhắc trước.';
   }
 
   @override
@@ -24953,7 +24953,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String total,
     String paid,
   ) {
-    return '$name · $booking, $total. $paid Đã lưu trong myGiG đã lên lịch của bạn, và cả hai bên đều nhận lời nhắc trước.';
+    return '$name · $booking, $total. $paid Đã lưu trong myGiG đặt trước của bạn, và cả hai bên đều nhận lời nhắc trước.';
   }
 
   @override
@@ -24964,7 +24964,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String total,
     String paid,
   ) {
-    return '$name · $booking từ $when, $total. $paid Đã lưu trong myGiG đã lên lịch của bạn, và cả hai bên đều nhận lời nhắc trước.';
+    return '$name · $booking từ $when, $total. $paid Đã lưu trong myGiG đặt trước của bạn, và cả hai bên đều nhận lời nhắc trước.';
   }
 
   @override
@@ -25518,7 +25518,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get kStoreReviewPermLocationBackgroundTitle => 'Vị trí mọi lúc';
 
   @override
-  String get kStoreReviewPermCameraTitle => 'Camera';
+  String get kStoreReviewPermCameraTitle => 'Máy ảnh';
 
   @override
   String get kStoreReviewPermCameraWhy =>
@@ -25536,7 +25536,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kStoreReviewPermNotificationsWhy =>
-      'Thông báo cho bạn biết điều gì đang diễn ra khi GET.ride không mở trên màn hình. Bạn nhận thông báo theo chế độ đang dùng: hành khách hoặc tài xế.\n\nChuyến đi của bạn (hành khách): đề xuất của tài xế và khi tài xế nhận chuyến; tài xế đến, bắt đầu và kết thúc chuyến đi; lời nhắc cho chuyến đặt trước, đặt thuê và chuyến City to City; cập nhật về chuyến đi mà Family của bạn đặt hoặc trả tiền.\n\nCông việc của bạn (tài xế): yêu cầu chuyến đi, giao hàng và thuê xe mới gần bạn, kèm âm thanh để bạn không bỏ lỡ; hành khách hủy; lời nhắc cho các đặt trước bạn đã nhận; tài khoản của bạn: phê duyệt, giấy tờ sắp hết hạn, GET.credit và sao kê.\n\nTin nhắn và cuộc gọi: tin nhắn trò chuyện và cuộc gọi trong ứng dụng từ tài xế, hành khách hoặc đội hỗ trợ. Cuộc gọi từ tài xế hoặc hành khách có thể đổ chuông trên màn hình khóa như cuộc gọi thông thường.\n\nTiền: thanh toán, tiền tip, chuyển tiền ví, hóa đơn và sao kê.\n\nAn toàn: kiểm tra an toàn chuyến đi và cập nhật từ đội an toàn.\n\nTin tức và ưu đãi từ GET.ride: thông báo và khuyến mãi thỉnh thoảng, đôi khi chỉ cho khu vực của bạn, dưới dạng thông báo và SMS đến số của bạn. Tắt trừ khi bạn chọn \"Gửi cho tôi tin tức và ưu đãi\" bên dưới; bật hoặc tắt bất cứ lúc nào trong Cài đặt > Thông báo > Tin tức và ưu đãi, hoặc trả lời STOP cho SMS khuyến mãi. Tin nhắn về chuyến đi, an toàn, thanh toán và tài khoản luôn được gửi.\n\nLựa chọn của bạn: bạn có thể tắt thông báo trong cài đặt điện thoại bất cứ lúc nào. Nếu tắt, bạn có thể bỏ lỡ đề xuất của tài xế, việc tài xế đến, và yêu cầu mới khi là tài xế.';
+      'Thông báo cho bạn biết điều gì đang diễn ra khi GET.ride không mở trên màn hình. Bạn nhận thông báo theo chế độ đang dùng: hành khách hoặc tài xế.\n\nChuyến đi của bạn (hành khách): đề nghị của tài xế và khi tài xế nhận chuyến; tài xế đến, bắt đầu và kết thúc chuyến đi; lời nhắc cho chuyến đặt trước, đặt thuê và chuyến City to City; cập nhật về chuyến đi mà Family của bạn đặt hoặc trả tiền.\n\nCông việc của bạn (tài xế): yêu cầu chuyến đi, giao hàng và thuê xe mới gần bạn, kèm âm thanh để bạn không bỏ lỡ; hành khách hủy; lời nhắc cho các đặt trước bạn đã nhận; tài khoản của bạn: phê duyệt, giấy tờ sắp hết hạn, GET.credit và sao kê.\n\nTin nhắn và cuộc gọi: tin nhắn trò chuyện và cuộc gọi trong ứng dụng từ tài xế, hành khách hoặc đội hỗ trợ. Cuộc gọi từ tài xế hoặc hành khách có thể đổ chuông trên màn hình khóa như cuộc gọi thông thường.\n\nTiền: thanh toán, tiền tip, chuyển tiền ví, hóa đơn và sao kê.\n\nAn toàn: kiểm tra an toàn chuyến đi và cập nhật từ đội an toàn.\n\nTin tức và ưu đãi từ GET.ride: thông báo và khuyến mãi thỉnh thoảng, đôi khi chỉ cho khu vực của bạn, dưới dạng thông báo và SMS đến số của bạn. Tắt trừ khi bạn chọn \"Gửi cho tôi tin tức và ưu đãi\" bên dưới; bật hoặc tắt bất cứ lúc nào trong Cài đặt > Thông báo > Tin tức và ưu đãi, hoặc trả lời STOP cho SMS khuyến mãi. Tin nhắn về chuyến đi, an toàn, thanh toán và tài khoản luôn được gửi.\n\nLựa chọn của bạn: bạn có thể tắt thông báo trong cài đặt điện thoại bất cứ lúc nào. Nếu tắt, bạn có thể bỏ lỡ đề nghị của tài xế, việc tài xế đến, và yêu cầu mới khi là tài xế.';
 
   @override
   String get kStoreReviewPermBluetoothTitle => 'Thiết bị lân cận (Bluetooth)';
@@ -25595,11 +25595,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chạm \"Tìm tài xế\". Trong bản demo này, yêu cầu chỉ ở trên điện thoại này; không có tài xế thật nào nhận được.';
 
   @override
-  String get kStoreReviewTourRiderDriverOffersTitle => 'Đề xuất của tài xế';
+  String get kStoreReviewTourRiderDriverOffersTitle => 'Đề nghị của tài xế';
 
   @override
   String get kStoreReviewTourRiderDriverOffersBody =>
-      'Tài xế mô phỏng trả lời: mỗi đề xuất trượt vào kèm tài xế, xe, thời gian đến chỗ bạn và giá. Chấp nhận một đề xuất. Các đề xuất bạn bỏ qua sẽ trượt đi.';
+      'Tài xế mô phỏng trả lời: mỗi đề nghị trượt vào kèm tài xế, xe, thời gian đến chỗ bạn và giá. Chấp nhận một đề nghị. Các đề nghị bạn bỏ qua sẽ trượt đi.';
 
   @override
   String get kStoreReviewTourRiderDriverOnTheWayTitle => 'Tài xế đang đến';
@@ -25645,7 +25645,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightBody =>
-      'Trên trang chủ, Courier dùng để gửi bưu kiện và Chở hàng vận chuyển hàng hóa bằng xe van hoặc xe tải. Người giao hàng và tài xế demo gửi đề xuất và giao hàng.';
+      'Trên trang chủ, Giao hàng dùng để gửi bưu kiện và Chở hàng vận chuyển hàng hóa bằng xe van hoặc xe tải. Người giao hàng và tài xế demo gửi đề nghị và giao hàng.';
 
   @override
   String get kStoreReviewTourRiderChatAndCallTitle => 'Trò chuyện và gọi';
@@ -25705,11 +25705,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareTitle =>
-      'Tự đề xuất cước phí';
+      'Tự đề nghị cước phí';
 
   @override
   String get kStoreReviewTourDriverOfferYourOwnFareBody =>
-      'Trên một yêu cầu, Đề xuất cước phí gửi giá của riêng bạn. Hành khách demo sẽ nhận (cao hơn tối đa 30%) hoặc từ chối.';
+      'Trên một yêu cầu, Đề nghị giá cước gửi giá của riêng bạn. Hành khách demo sẽ nhận (cao hơn tối đa 30%) hoặc từ chối.';
 
   @override
   String get kStoreReviewTourDriverNavigateToThePickupTitle =>
@@ -25724,7 +25724,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverStartTheTripBody =>
-      'Tại điểm đón, chạm Bắt đầu chuyến đi khi hành khách đã lên xe.';
+      'Tại điểm đón, chạm Bắt đầu chuyến khi hành khách đã lên xe.';
 
   @override
   String get kStoreReviewTourDriverCompleteTheTripTitle =>
@@ -25753,7 +25753,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kStoreReviewTourDriverGETCreditBody =>
-      'GET.credit là số dư của tài xế dùng để trừ hoa hồng và phí. Chuyển tiền GET.wallet demo vào đó bằng Nạp lại; cước phí demo cũng được cộng vào đây.';
+      'GET.credit là số dư của tài xế dùng để trừ hoa hồng và phí. Chuyển tiền GET.wallet demo vào đó bằng Nạp; cước phí demo cũng được cộng vào đây.';
 
   @override
   String get kStoreReviewTourDriverDocumentsAndPermitsTitle =>
@@ -26092,7 +26092,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get kRideCancelWrongPoints => 'Sai điểm đón hoặc điểm đến';
 
   @override
-  String get kRideCancelNoOffers => 'Không có đề xuất từ tài xế';
+  String get kRideCancelNoOffers => 'Không có đề nghị từ tài xế';
 
   @override
   String get kRideCancelBetterAlternative => 'Đã tìm được lựa chọn tốt hơn';
@@ -26829,7 +26829,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get kEvProfileNo => 'Không';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'Số khung (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'Mã hiệu chuẩn';
@@ -28461,7 +28461,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Chờ: $free phút đầu sau khi tài xế đến được miễn phí, sau đó $perMinute mỗi phút (tối đa $cap). Chuyến đã lên lịch tính từ giờ đã đặt.';
+    return 'Chờ: $free phút đầu sau khi tài xế đến được miễn phí, sau đó $perMinute mỗi phút (tối đa $cap). Chuyến đặt trước tính từ giờ đã đặt.';
   }
 
   @override
@@ -28470,7 +28470,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String perMinute,
     String cap,
   ) {
-    return 'Chờ: $free phút đầu sau khi tài xế đến được miễn phí, sau đó $perMinute mỗi phút (tối đa $cap). Chuyến đã lên lịch tính từ giờ đã đặt.';
+    return 'Chờ: $free phút đầu sau khi tài xế đến được miễn phí, sau đó $perMinute mỗi phút (tối đa $cap). Chuyến đặt trước tính từ giờ đã đặt.';
   }
 
   @override
@@ -28503,7 +28503,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kCityRideExtrasTooFarToArrive =>
-      'Bạn ở quá xa điểm đón để chạm Đã đến. Hãy đến gần hơn trước.';
+      'Bạn ở quá xa điểm đón để chạm Tôi đã đến. Hãy đến gần hơn trước.';
 
   @override
   String get kCityRideExtrasLuggageFree => 'Miễn phí';
@@ -29106,7 +29106,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kPermitsUploadRenewed =>
-      'Tải giấy phép đã gia hạn lên trong Tài liệu.';
+      'Tải giấy phép đã gia hạn lên trong Giấy tờ.';
 
   @override
   String kPermitsExpiredCantGoOnline(String permit) {
@@ -29605,7 +29605,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String kRideSafetyBlockSheet(String driver) {
-    return 'Bạn sẽ không được ghép với $driver nữa: họ sẽ không thấy yêu cầu của bạn và bạn sẽ không nhận đề xuất của họ. Họ không được thông báo. Bạn có thể bỏ chặn trong Cài đặt › Tài xế bị chặn.';
+    return 'Bạn sẽ không được ghép với $driver nữa: họ sẽ không thấy yêu cầu của bạn và bạn sẽ không nhận đề nghị của họ. Họ không được thông báo. Bạn có thể bỏ chặn trong Cài đặt › Tài xế đã chặn.';
   }
 
   @override
@@ -30079,7 +30079,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Xác nhận hàng hóa của bạn không có hàng cấm.';
 
   @override
-  String get kFreightOfferFare => 'Đưa ra cước phí của bạn.';
+  String get kFreightOfferFare => 'Đề nghị cước phí của bạn.';
 
   @override
   String get kFreightWaitPhoto => 'Hãy đợi ảnh tải lên xong.';
@@ -30214,11 +30214,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kFamilyMemberLineRide =>
-      'Chủ gia đình thấy vị trí của bạn khi bạn đang trong chuyến đi. Nhãn \"Chia sẻ với gia đình\" hiển thị mỗi khi tính năng này bật.';
+      'Chủ Family thấy vị trí của bạn khi bạn đang trong chuyến đi. Nhãn \"Chia sẻ với gia đình\" hiển thị mỗi khi tính năng này bật.';
 
   @override
   String get kFamilyMemberLineAlways =>
-      'Chủ gia đình có thể thấy vị trí của bạn bất cứ lúc nào, nhưng chỉ sau khi bạn bật Chia sẻ với gia đình. Nhãn \"Chia sẻ với gia đình\" hiển thị mỗi khi tính năng này bật.';
+      'Chủ Family có thể thấy vị trí của bạn bất cứ lúc nào, nhưng chỉ sau khi bạn bật Chia sẻ với gia đình. Nhãn \"Chia sẻ với gia đình\" hiển thị mỗi khi tính năng này bật.';
 
   @override
   String kFamilyListAnd(String items, String last) {
@@ -30328,7 +30328,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get kFamilyHost => 'Chủ gia đình';
+  String get kFamilyHost => 'Chủ Family';
 
   @override
   String kFamilyLeftThisMonth(String amount) {
@@ -30345,7 +30345,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String kFamilyViewerHost(String name, String what) {
-    return '$name (chủ gia đình): $what.';
+    return '$name (chủ Family): $what.';
   }
 
   @override
@@ -31540,7 +31540,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kUserGuideOnATripBody =>
-      'Dẫn đường mở ứng dụng dẫn đường bạn chọn (Cài đặt > Ứng dụng dẫn đường). Báo đã đến, kiểm tra mã chuyến của hành khách, bắt đầu và hoàn tất chuyến. Hoa hồng được trừ vào GET.credit khi chuyến hoàn tất.';
+      'Chỉ đường mở ứng dụng dẫn đường bạn chọn (Cài đặt > Ứng dụng dẫn đường). Báo đã đến, kiểm tra mã chuyến của hành khách, bắt đầu và hoàn tất chuyến. Hoa hồng được trừ vào GET.credit khi chuyến hoàn tất.';
 
   @override
   String get kUserGuideSharedVehiclesTitle => 'Xe dùng chung';
@@ -31560,7 +31560,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tài xế TEKSI tính cước khách vẫy dọc đường bằng đồng hồ trong ứng dụng. Đồng hồ dùng đầu đọc OBD-II của xe khi có kết nối và chuyển sang GPS nếu bảng giá cho phép.';
 
   @override
-  String get kUserGuideEndingAHireTitle => 'Kết thúc chuyến';
+  String get kUserGuideEndingAHireTitle => 'Kết thúc chuyến thuê';
 
   @override
   String get kUserGuideEndingAHireBody =>
@@ -32026,7 +32026,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wRouteTitleTrip => 'Chuyến đi';
 
   @override
-  String get wRouteTitleScheduledRides => 'Chuyến đã lên lịch';
+  String get wRouteTitleScheduledRides => 'Chuyến đặt trước';
 
   @override
   String get wRouteTitleYourRide => 'Chuyến của bạn';
@@ -32101,10 +32101,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wRouteTitleMyGiGSettings => 'Cài đặt myGiG';
 
   @override
-  String get wRouteTitleMyGiGPass => 'Thẻ myGiG';
+  String get wRouteTitleMyGiGPass => 'Vé myGiG';
 
   @override
-  String get wRouteTitleScheduledMyGiG => 'myGiG đã lên lịch';
+  String get wRouteTitleScheduledMyGiG => 'myGiG đặt trước';
 
   @override
   String get wRouteTitleReassignTheRide => 'Phân công lại chuyến';
@@ -33041,7 +33041,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get setNavigationAppCardSubtitle =>
-      'Được mở bằng nút Dẫn đường trong chuyến.';
+      'Được mở bằng nút Chỉ đường trong chuyến.';
 
   @override
   String get setNavigationAppCardWazeNotInstalled => 'Chưa cài đặt';
@@ -34677,7 +34677,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wSideMenuMygig => 'myGiG';
 
   @override
-  String get wSideMenuMygigScheduled => 'myGiG đã lên lịch';
+  String get wSideMenuMygigScheduled => 'myGiG đặt trước';
 
   @override
   String get wSideMenuMygigHotspots => 'Điểm nóng myGiG';
@@ -34695,7 +34695,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wSideMenuTripHistory => 'Lịch sử chuyến đi';
 
   @override
-  String get wSideMenuScheduledRidesPartner => 'Chuyến đã lên lịch';
+  String get wSideMenuScheduledRidesPartner => 'Chuyến đặt trước';
 
   @override
   String get wSideMenuVehicle => 'Xe';
@@ -35648,7 +35648,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get kCityToCityStatusOpen => 'Đang chờ đề xuất';
+  String get kCityToCityStatusOpen => 'Đang chờ đề nghị';
 
   @override
   String get kCityToCityStatusOffered => 'Đã có đề xuất';
@@ -35859,29 +35859,29 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kCityToCityNoOffers =>
-      'Chưa có đề xuất. Các tài xế có thể nhận chuyến đang thấy yêu cầu này.';
+      'Chưa có đề nghị. Các tài xế có thể nhận chuyến đang thấy yêu cầu này.';
 
   @override
   String kCityToCityNoOffersOpen(String left) {
-    return 'Chưa có đề xuất. Các tài xế có thể nhận chuyến đang thấy yêu cầu này. Yêu cầu còn mở thêm $left.';
+    return 'Chưa có đề nghị. Các tài xế có thể nhận chuyến đang thấy yêu cầu này. Yêu cầu còn mở thêm $left.';
   }
 
   @override
-  String get kCityToCityOfferOne => '1 đề xuất.';
+  String get kCityToCityOfferOne => '1 đề nghị.';
 
   @override
   String kCityToCityOfferOneOpen(String left) {
-    return '1 đề xuất. Yêu cầu còn mở thêm $left.';
+    return '1 đề nghị. Yêu cầu còn mở thêm $left.';
   }
 
   @override
   String kCityToCityOffersMany(String count) {
-    return '$count đề xuất.';
+    return '$count đề nghị.';
   }
 
   @override
   String kCityToCityOffersManyOpen(String count, String left) {
-    return '$count đề xuất. Yêu cầu còn mở thêm $left.';
+    return '$count đề nghị. Yêu cầu còn mở thêm $left.';
   }
 
   @override
@@ -35927,7 +35927,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bạn đang có 3 chuyến City to City. Hãy hoàn tất hoặc hủy một chuyến trước.';
 
   @override
-  String get kCityToCityErrOfferGone => 'Đề xuất này không còn nữa.';
+  String get kCityToCityErrOfferGone => 'Đề nghị này không còn nữa.';
 
   @override
   String get kCityToCityErrNotOpen =>
@@ -35950,7 +35950,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kCityToCityErrOwnTrip =>
-      'Bạn không thể đề xuất cho chuyến đi của chính mình.';
+      'Bạn không thể đề nghị cho chuyến đi của chính mình.';
 
   @override
   String get kCityToCityErrNotForYou =>
@@ -36140,7 +36140,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String kCityToCityOfferSent(String price) {
-    return 'Đã gửi đề xuất $price. Đang chờ hành khách.';
+    return 'Đã gửi đề nghị $price. Đang chờ hành khách.';
   }
 
   @override

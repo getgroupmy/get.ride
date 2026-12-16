@@ -5150,7 +5150,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get apprSpecStatus => 'স্ট্যাটাস';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'চেসিস নম্বর (VIN)';
 
   @override
   String get apprSpecEngineNo => 'ইঞ্জিন নং';
@@ -5410,7 +5410,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get apprSeatsHelper => 'গাড়ির মালিকানা সনদ থেকে';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'চেসিস নম্বর (VIN)';
 
   @override
   String get apprEngineNo => 'ইঞ্জিন নং';
@@ -5872,7 +5872,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get meterOdoNone => 'ODO —';
+  String get meterOdoNone => 'ওডোমিটার —';
 
   @override
   String get meterLocating => 'অবস্থান খোঁজা হচ্ছে…';
@@ -7874,7 +7874,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'চেসিস নম্বর (VIN) $vin';
   }
 
   @override
@@ -7937,7 +7937,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get evLocation => 'অবস্থান';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'চেসিস নম্বর (VIN)';
 
   @override
   String get evWheels => 'চাকা';
@@ -19119,7 +19119,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get freightHouseStreet => 'বাড়ির নম্বর ও রাস্তা';
 
   @override
-  String get freightHouseStreetHint => 'No. 12, Jalan Ampang, Level 3';
+  String get freightHouseStreetHint => 'নং ১২, Jalan Ampang, লেভেল ৩';
 
   @override
   String get freightNext => 'পরবর্তী';
@@ -19642,7 +19642,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner-এর GET wallet';
   }
 
   @override
@@ -21539,7 +21539,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get kHelpKb26Action => 'রাইড বুক করুন';
 
   @override
-  String get kHelpKb27Title => 'কীভাবে পরিবারের সঙ্গে আমার রাইড শেয়ার করব?';
+  String get kHelpKb27Title => 'কীভাবে ফ্যামিলির সঙ্গে আমার রাইড শেয়ার করব?';
 
   @override
   String get kHelpKb27Answer =>
@@ -22702,17 +22702,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get kPremiumPlusMember => 'GET.Plus সদস্য';
 
   @override
-  String get kPremiumPlusCoveredByYourFamily =>
-      'আপনার ফ্যামিলি প্ল্যানের আওতায়';
+  String get kPremiumPlusCoveredByYourFamily => 'আপনার Family প্ল্যানের আওতায়';
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return '$host ফ্যামিলি প্ল্যানের আওতায়';
+    return '$host-এর Family প্ল্যানের আওতায়';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return '$host ফ্যামিলি প্ল্যানের আওতায়';
+    return '$host-এর Family প্ল্যানের আওতায়';
   }
 
   @override
@@ -25522,7 +25521,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'অ্যাপটি আপনার স্ক্রিনে খোলা থাকার সময় GET.ride আপনার অবস্থান ব্যবহার করে।\n\nযে কাজে ব্যবহার হয়:\n• আপনার পিকআপ পয়েন্ট আপনার হয়ে সেট করা, যাতে আপনাকে টাইপ করতে না হয়।\n• আপনার কাছের গাড়িগুলো এবং আপনার কাছে পৌঁছাতে কত সময় লাগবে তা দেখানো।\n• আপনি যেখানে আছেন সেখানকার দাম ও সার্ভিস দেখানো (এয়ারপোর্টের মতো কিছু জায়গার নিজস্ব ফি ও পিকআপ পয়েন্ট আছে)।\n• আপনার ড্রাইভারকে কোথায় পিকআপ করবেন এবং ট্রিপের সময় আপনি কোথায় আছেন তা দেখানো।\n• আপনি চাইলে পরিবার বা বন্ধুদের সঙ্গে আপনার ট্রিপ শেয়ার করা।\n• নিরাপত্তা: SOS আমাদের নিরাপত্তা টিমকে আপনার সঠিক অবস্থান জানায়, এবং আপনি চাইলে তা আপনার জরুরি পরিচিতিদের SMS করতে পারেন।\n• অ্যাপ খোলা থাকার সময় কয়েক মিনিট পরপর একটি চেক-ইন, যাতে আমাদের সাপোর্ট টিম তাদের লাইভ ম্যাপে আপনাকে দেখতে পায় এবং আপনি খবর ও অফার চালু করলে আপনার এলাকার ঘোষণা আপনার কাছে পৌঁছায়।\n\nকে দেখতে পারেন: আপনার ড্রাইভার বা যাত্রী, কেবল আপনার ট্রিপ চলাকালীন; যাঁদের সঙ্গে আপনি ট্রিপ শেয়ার করেন; যে Family সদস্যদের সঙ্গে আপনি শেয়ার করেন; এবং GET.ride সাপোর্ট ও নিরাপত্তা টিম। এটি কখনো বিক্রি করা হয় না।\n\nকখন বন্ধ হয়: GET.ride আর আপনার স্ক্রিনে না থাকলে, যদি না কোনো ট্রিপ চলছে, আপনি ড্রাইভার হিসেবে অনলাইনে আছেন বা Meter Digital চলছে (সবসময় অবস্থান দেখুন)।\n\nআপনার সিদ্ধান্ত: না বললেও আপনি পিকআপের ঠিকানা টাইপ করে বুক করতে পারবেন।';
+      'অ্যাপটি আপনার স্ক্রিনে খোলা থাকার সময় GET.ride আপনার অবস্থান ব্যবহার করে।\n\nযে কাজে ব্যবহার হয়:\n• আপনার পিকআপ পয়েন্ট আপনার হয়ে সেট করা, যাতে আপনাকে টাইপ করতে না হয়।\n• আপনার কাছের গাড়িগুলো এবং আপনার কাছে পৌঁছাতে কত সময় লাগবে তা দেখানো।\n• আপনি যেখানে আছেন সেখানকার দাম ও সার্ভিস দেখানো (এয়ারপোর্টের মতো কিছু জায়গার নিজস্ব ফি ও পিকআপ পয়েন্ট আছে)।\n• আপনার ড্রাইভারকে কোথায় পিকআপ করবেন এবং ট্রিপের সময় আপনি কোথায় আছেন তা দেখানো।\n• আপনি চাইলে ফ্যামিলি বা বন্ধুদের সঙ্গে আপনার ট্রিপ শেয়ার করা।\n• নিরাপত্তা: SOS আমাদের নিরাপত্তা টিমকে আপনার সঠিক অবস্থান জানায়, এবং আপনি চাইলে তা আপনার জরুরি পরিচিতিদের SMS করতে পারেন।\n• অ্যাপ খোলা থাকার সময় কয়েক মিনিট পরপর একটি চেক-ইন, যাতে আমাদের সাপোর্ট টিম তাদের লাইভ ম্যাপে আপনাকে দেখতে পায় এবং আপনি খবর ও অফার চালু করলে আপনার এলাকার ঘোষণা আপনার কাছে পৌঁছায়।\n\nকে দেখতে পারেন: আপনার ড্রাইভার বা যাত্রী, কেবল আপনার ট্রিপ চলাকালীন; যাঁদের সঙ্গে আপনি ট্রিপ শেয়ার করেন; যে Family সদস্যদের সঙ্গে আপনি শেয়ার করেন; এবং GET.ride সাপোর্ট ও নিরাপত্তা টিম। এটি কখনো বিক্রি করা হয় না।\n\nকখন বন্ধ হয়: GET.ride আর আপনার স্ক্রিনে না থাকলে, যদি না কোনো ট্রিপ চলছে, আপনি ড্রাইভার হিসেবে অনলাইনে আছেন বা Meter Digital চলছে (সবসময় অবস্থান দেখুন)।\n\nআপনার সিদ্ধান্ত: না বললেও আপনি পিকআপের ঠিকানা টাইপ করে বুক করতে পারবেন।';
 
   @override
   String get kStoreReviewPermLocationBackgroundTitle => 'সবসময় অবস্থান';
@@ -25670,7 +25669,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family একজন হোস্টকে পরিবারের সদস্যদের জন্য রাইড বুক ও পরিশোধ করতে দেয়, সীমা, শিশুদের জন্য পিকআপ কোড এবং প্রতিটি সদস্য দেখতে পায় এমন ট্রিপ শেয়ারিংসহ। এখানে আপনি দুই সদস্যের একটি ডেমো পরিবারের হোস্ট।';
+      'Family একজন হোস্টকে ফ্যামিলির সদস্যদের জন্য রাইড বুক ও পরিশোধ করতে দেয়, সীমা, শিশুদের জন্য পিকআপ কোড এবং প্রতিটি সদস্য দেখতে পায় এমন ট্রিপ শেয়ারিংসহ। এখানে আপনি দুই সদস্যের একটি ডেমো ফ্যামিলির হোস্ট।';
 
   @override
   String get kStoreReviewTourRiderWalletTitle => 'ওয়ালেট';
@@ -26840,7 +26839,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get kEvProfileNo => 'না';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'চেসিস নম্বর (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'ক্যালিব্রেশন আইডি';
@@ -29133,7 +29132,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kPermitsUploadRenewed =>
-      'নবায়ন করা পারমিট ডকুমেন্টস-এ আপলোড করুন।';
+      'নবায়ন করা পারমিট ডকুমেন্ট-এ আপলোড করুন।';
 
   @override
   String kPermitsExpiredCantGoOnline(String permit) {
@@ -30231,15 +30230,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kFamilyMemberLineNever =>
-      'পরিবারের কেউ আপনি কোথায় আছেন তা দেখতে পান না।';
+      'ফ্যামিলির কেউ আপনি কোথায় আছেন তা দেখতে পান না।';
 
   @override
   String get kFamilyMemberLineRide =>
-      'আপনি রাইডে থাকাকালীন আপনার হোস্ট আপনার লোকেশন দেখতে পান। এটি চালু থাকলে সবসময় একটি \"পরিবারের সাথে শেয়ার করা\" চিপ দেখায়।';
+      'আপনি রাইডে থাকাকালীন আপনার হোস্ট আপনার লোকেশন দেখতে পান। এটি চালু থাকলে সবসময় একটি \"ফ্যামিলির সাথে শেয়ার করা\" চিপ দেখায়।';
 
   @override
   String get kFamilyMemberLineAlways =>
-      'আপনার হোস্ট যেকোনো সময় আপনার লোকেশন দেখতে পারেন, তবে শুধু আপনি \"পরিবারের সাথে শেয়ার করুন\" চালু করার পরে। এটি চালু থাকলে সবসময় একটি \"পরিবারের সাথে শেয়ার করা\" চিপ দেখায়।';
+      'আপনার হোস্ট যেকোনো সময় আপনার লোকেশন দেখতে পারেন, তবে শুধু আপনি \"ফ্যামিলির সাথে শেয়ার করুন\" চালু করার পরে। এটি চালু থাকলে সবসময় একটি \"ফ্যামিলির সাথে শেয়ার করা\" চিপ দেখায়।';
 
   @override
   String kFamilyListAnd(String items, String last) {
@@ -30307,27 +30306,27 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String kFamilyTermsNever(String host) {
-    return '$host আপনার লোকেশন দেখেন না। পরিবার যে ট্রিপের টাকা দেয় $host সেগুলো দেখেন।';
+    return '$host আপনার লোকেশন দেখেন না। ফ্যামিলি যে ট্রিপের টাকা দেয় $host সেগুলো দেখেন।';
   }
 
   @override
   String kFamilyTermsRide(String host) {
-    return 'পরিবারের খরচে রাইডে থাকাকালীন $host আপনার লোকেশন এবং সেই ট্রিপগুলো দেখেন। এটি চালু থাকলে সবসময় একটি \"পরিবারের সাথে শেয়ার করা\" চিপ দেখায়।';
+    return 'ফ্যামিলির খরচে রাইডে থাকাকালীন $host আপনার লোকেশন এবং সেই ট্রিপগুলো দেখেন। এটি চালু থাকলে সবসময় একটি \"ফ্যামিলির সাথে শেয়ার করা\" চিপ দেখায়।';
   }
 
   @override
   String kFamilyTermsAlways(String host) {
-    return 'রাইডে থাকাকালীন $host আপনার লোকেশন দেখেন, এবং অন্য সময় শুধু আপনি \"পরিবারের সাথে শেয়ার করুন\" চালু করলে। এটি চালু থাকলে সবসময় একটি \"পরিবারের সাথে শেয়ার করা\" চিপ দেখায়।';
+    return 'রাইডে থাকাকালীন $host আপনার লোকেশন দেখেন, এবং অন্য সময় শুধু আপনি \"ফ্যামিলির সাথে শেয়ার করুন\" চালু করলে। এটি চালু থাকলে সবসময় একটি \"ফ্যামিলির সাথে শেয়ার করা\" চিপ দেখায়।';
   }
 
   @override
   String kFamilyTermsPlus(String host) {
-    return '$host সদস্য থাকাকালীন $host-এর GET.Plus আপনাকেও কভার করে: সদস্য মূল্য, অগ্রাধিকার ম্যাচিং এবং প্রতি মাসে পরিবারের ফ্রি বাতিল।';
+    return '$host সদস্য থাকাকালীন $host-এর GET.Plus আপনাকেও কভার করে: সদস্য মূল্য, অগ্রাধিকার ম্যাচিং এবং প্রতি মাসে ফ্যামিলির ফ্রি বাতিল।';
   }
 
   @override
   String kFamilyTermsPlusS(String host) {
-    return '$host সদস্য থাকাকালীন $host-এর GET.Plus আপনাকেও কভার করে: সদস্য মূল্য, অগ্রাধিকার ম্যাচিং এবং প্রতি মাসে পরিবারের ফ্রি বাতিল।';
+    return '$host সদস্য থাকাকালীন $host-এর GET.Plus আপনাকেও কভার করে: সদস্য মূল্য, অগ্রাধিকার ম্যাচিং এবং প্রতি মাসে ফ্যামিলির ফ্রি বাতিল।';
   }
 
   @override
@@ -30436,7 +30435,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get kFamilyErrNotMember =>
-      'আপনি এমন কোনো পরিবারে নেই যা আপনার জন্য টাকা দেয়।';
+      'আপনি এমন কোনো ফ্যামিলিতে নেই যা আপনার জন্য টাকা দেয়।';
 
   @override
   String get kFamilyErrOff => 'আপনার এলাকায় Family পাওয়া যায় না।';
@@ -34777,11 +34776,11 @@ class AppLocalizationsBn extends AppLocalizations {
       'কল করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।';
 
   @override
-  String get kRiderRatingTripOne => '১টি ট্রিপ';
+  String get kRiderRatingTripOne => '১টি ট্রিপ';
 
   @override
   String kRiderRatingTripsMany(String count) {
-    return '$countটি ট্রিপ';
+    return '$countটি ট্রিপ';
   }
 
   @override

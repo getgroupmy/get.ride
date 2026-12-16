@@ -87,7 +87,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gigDelPerKmRm => 'Km başına (RM)';
 
   @override
-  String get gigDelMinRm => 'Minimum (RM)';
+  String get gigDelMinRm => 'En az (RM)';
 
   @override
   String gigDelExtraRm(String size) {
@@ -5150,7 +5150,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprSpecStatus => 'DURUM';
 
   @override
-  String get apprSpecVin => 'VIN';
+  String get apprSpecVin => 'ŞASİ NO (VIN)';
 
   @override
   String get apprSpecEngineNo => 'MOTOR NO.';
@@ -5405,7 +5405,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get apprSeatsHelper => 'Araç ruhsatından';
 
   @override
-  String get apprVin => 'VIN';
+  String get apprVin => 'Şasi no (VIN)';
 
   @override
   String get apprEngineNo => 'Motor no.';
@@ -7875,7 +7875,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String evVin(String vin) {
-    return 'VIN $vin';
+    return 'Şasi no $vin';
   }
 
   @override
@@ -7938,7 +7938,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get evLocation => 'Konum';
 
   @override
-  String get evVinLabel => 'VIN';
+  String get evVinLabel => 'Şasi no (VIN)';
 
   @override
   String get evWheels => 'Jantlar';
@@ -19654,7 +19654,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String cityOwnerGetWallet(String owner) {
-    return '$owner GET wallet';
+    return '$owner GET wallet\'ı';
   }
 
   @override
@@ -21417,7 +21417,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb9Answer =>
-      'Yolculuk bir yolculuk ayırtır, Yolculuklar geçmişinizi listeler, Cüzdan bakiyelerinizi tutar, Sür ortaklar içindir ve Hesap\'ta profiliniz, güvenlik ve ayarlar bulunur. Menü düğmesi aynı sayfaları içeren yan menüyü açar. Hesap > Kullanım kılavuzu uygulamanın her bölümünü açıklar.';
+      'Yolculuk ile yolculuk ayırtırsınız, Yolculuklar geçmişinizi listeler, Cüzdan bakiyelerinizi tutar, Sürüş iş ortakları içindir ve Hesap\'ta profiliniz, güvenlik ve ayarlar bulunur. Menü düğmesi aynı sayfaları içeren yan menüyü açar. Hesap > Kullanım kılavuzu uygulamanın her bölümünü açıklar.';
 
   @override
   String get kHelpKb9Action => 'Kullanım kılavuzunu aç';
@@ -21444,7 +21444,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb12Answer =>
-      'Bölgenizde tekliflere izin veriliyorsa, ayırtma ekranı önerilen ücreti − ve + düğmeleriyle gösterir ve bunun %70\'i ile %400\'ü arasında kendi tutarınızı yazabilirsiniz. Beklerken sürücüler de size karşı teklif gönderebilir; kabul edin, reddedin veya ücretinizi artırın. Aynı anda yalnızca bir sürücünün teklifi geçerlidir.';
+      'Bölgenizde tekliflere izin veriliyorsa, rezervasyon ekranı önerilen ücreti − ve + düğmeleriyle gösterir ve bunun %70\'i ile %400\'ü arasında kendi tutarınızı yazabilirsiniz. Beklerken sürücüler de size karşı teklif gönderebilir; kabul edin, reddedin veya ücretinizi artırın. Aynı anda yalnızca bir sürücünün teklifi geçerlidir.';
 
   @override
   String get kHelpKb12Action => 'Yolculuk ayırt';
@@ -21468,7 +21468,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb15Answer =>
-      'Evet. Ayırtma ekranında Başka durak ekle\'ye dokunun. Alış noktası ile varış yeri arasına en fazla 4 durak ekleyebilirsiniz; sırayla uğranır ve güzergâh ile ücret bunlardan geçer. Sürücü her durağı görür.';
+      'Evet. Rezervasyon ekranında Başka durak ekle\'ye dokunun. Alış noktası ile varış yeri arasına en fazla 4 durak ekleyebilirsiniz; sırayla uğranır ve güzergâh ile ücret bunlardan geçer. Sürücü her durağı görür.';
 
   @override
   String get kHelpKb15Action => 'Yolculuk ayırt';
@@ -21478,7 +21478,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb16Answer =>
-      'Ayırtma ekranında Başkası için ayırt\'ı seçin ve yolcunun adını ve telefon numarasını girin ya da Kişilerden seç\'e dokunun. Kendi yolculuğunuzun yanı sıra başkaları için istediğiniz kadar yolculuk ayırtabilirsiniz, her yolcu için bir tane. Aracı takip edip yolculuk kodunu görebilmeleri için yolculuk bağlantısını onlarla paylaşın.';
+      'Rezervasyon ekranında Başkası için ayırt\'ı seçin ve yolcunun adını ve telefon numarasını girin ya da Kişilerden seç\'e dokunun. Kendi yolculuğunuzun yanı sıra başkaları için istediğiniz kadar yolculuk ayırtabilirsiniz, her yolcu için bir tane. Aracı takip edip yolculuk kodunu görebilmeleri için yolculuk bağlantısını onlarla paylaşın.';
 
   @override
   String get kHelpKb16Action => 'Yolculuk ayırt';
@@ -21498,14 +21498,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb18Answer =>
-      'Ayırtmadan önce ayırtma ekranında nakit veya GET.wallet\'ı seçin. GET.coin\'iniz varsa, bırakışta ücretin bir kısmını düşmek için GET.coin\'i de açabilirsiniz; kalanını her zamanki gibi ödersiniz.';
+      'Ayırtmadan önce rezervasyon ekranında nakit veya GET.wallet\'ı seçin. GET.coin\'iniz varsa, bırakışta ücretin bir kısmını düşmek için GET.coin\'i de açabilirsiniz; kalanını her zamanki gibi ödersiniz.';
 
   @override
   String get kHelpKb19Title => 'Promosyon kodları çalışıyor mu?';
 
   @override
   String get kHelpKb19Answer =>
-      'Ayırtma ekranında bir promosyon kodu kutusu var, ancak şu anda devam eden bir kampanya olmadığından kodlar kabul edilmiyor. Şu anki tasarruf yolları GET.coin yolculuk ödülleri ve davet bonuslarıdır.';
+      'Rezervasyon ekranında bir promosyon kodu kutusu var, ancak şu anda devam eden bir kampanya olmadığından kodlar kabul edilmiyor. Şu anki tasarruf yolları GET.coin yolculuk ödülleri ve davet bonuslarıdır.';
 
   @override
   String get kHelpKb20Title => 'GET.ride burada kullanılamıyor';
@@ -21520,7 +21520,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb21Answer =>
-      'Çocuk güvenlik koltuğu istemek, evcil hayvanla seyahat ettiğinizi veya standart bir aracın koltuğundan daha fazla yolcu olduğunuzu belirtmek için ayırtma ekranında Seçenekler\'i açın. Başka bir şey varsa sürücünüze notunuza ekleyin.';
+      'Çocuk güvenlik koltuğu istemek, evcil hayvanla seyahat ettiğinizi veya standart bir aracın koltuğundan daha fazla yolcu olduğunuzu belirtmek için rezervasyon ekranında Seçenekler\'i açın. Başka bir şey varsa sürücünüze notunuza ekleyin.';
 
   @override
   String get kHelpKb22Title => 'Sürücümü nasıl takip ederim?';
@@ -21572,7 +21572,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb28Answer =>
-      'Yolculuk sırasında SOS · Acil durum\'a dokunun. 999\'u (polis, ambulans ve itfaiye) arayabilir veya acil durum kişilerinize konumunuz, sürücü ve araçla birlikte SMS ile haber verebilirsiniz. Yolculuk dışında Hesap > Güvenlik > Acil SOS, kişilerinize bulunduğunuz yerin harita bağlantısını gönderir.';
+      'Yolculuk sırasında SOS · Acil durum\'a dokunun. 999\'u (polis, ambulans ve itfaiye) arayabilir veya acil durum kişilerinize konumunuz, sürücü ve araçla birlikte SMS ile haber verebilirsiniz. Yolculuk dışında Hesap > Güvenlik > Acil Durum SOS, kişilerinize bulunduğunuz yerin harita bağlantısını gönderir.';
 
   @override
   String get kHelpKb28Action => 'Güvenliği aç';
@@ -21582,7 +21582,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb29Answer =>
-      'Hesap > Acil durum kişileri\'ne gidin ve yazarak veya kişilerinizden seçerek en fazla 5 kişi ekleyin. Acil SOS bu kişilere mesaj gönderir. SOS\'a ihtiyaç duymadan önce en az bir kişi ekleyin.';
+      'Hesap > Acil durum kişileri\'ne gidin ve yazarak veya kişilerinizden seçerek en fazla 5 kişi ekleyin. Acil Durum SOS bu kişilere mesaj gönderir. SOS\'a ihtiyaç duymadan önce en az bir kişi ekleyin.';
 
   @override
   String get kHelpKb29Action => 'Acil durum kişileri';
@@ -21632,7 +21632,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb34Answer =>
-      'GET.wallet, hem yolcu hem sürücü olarak kullanılan ana bakiyenizdir. GET.credit ortaklar içindir: yolculuk komisyonunu ve uygulama içi hizmetleri öder ve GET.wallet\'tan yüklenir; komisyon borcu olduğunda sıfırın altına düşebilir. GET.coin, ücretlerde ve QR ödemelerinde kullanabileceğiniz, GET.wallet ile takas edebileceğiniz veya başkalarına gönderebileceğiniz bir ödül jetonudur.';
+      'GET.wallet, hem yolcu hem sürücü olarak kullanılan ana bakiyenizdir. GET.credit iş ortakları içindir: yolculuk komisyonunu ve uygulama içi hizmetleri öder ve GET.wallet\'tan yüklenir; komisyon borcu olduğunda sıfırın altına düşebilir. GET.coin, ücretlerde ve QR ödemelerinde kullanabileceğiniz, GET.wallet ile takas edebileceğiniz veya başkalarına gönderebileceğiniz bir ödül jetonudur.';
 
   @override
   String get kHelpKb34Action => 'Cüzdanı aç';
@@ -21702,7 +21702,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb41Answer =>
-      'Cüzdan > Tümünü gör\'ü açın. Geçmiş, işlemlerinizi aylık olarak sayfalar halinde gösterir; her cüzdan için sekmeler (ortaklar için GET.credit), Yolculuk, Ödül, Davet ve Transfer gibi kategori çipleri ve her satırın ayrıntıları vardır.';
+      'Cüzdan > Tümünü gör\'ü açın. Geçmiş, işlemlerinizi aylık olarak sayfalar halinde gösterir; her cüzdan için sekmeler (iş ortakları için GET.credit), Yolculuk, Ödül, Davet ve Transfer gibi kategori çipleri ve her satırın ayrıntıları vardır.';
 
   @override
   String get kHelpKb41Action => 'Cüzdan geçmişi';
@@ -21722,37 +21722,37 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb43Answer =>
-      'Sür sekmesini açın ve Başlayın\'a dokunun. Başvuru sırayla ilerler: henüz profil fotoğrafınız yoksa canlı bir özçekim, hizmet bölgeniz, sunacağınız Partner Service türleri, kimliğiniz (MyKad, MyPR veya pasaport) ve ondan okunan bilgiler, ardından hizmetleriniz gerektiriyorsa şirketiniz, sürücü izniniz ve belgeleriyle birlikte aracınız, son olarak da hizmet belgeleri. Kaldığınız yerden devam eder. Gönderildikten sonra bir yönetici inceler; hesabınız onaylanınca iş alabilirsiniz.';
+      'Sürüş sekmesini açın ve Başlayın\'a dokunun. Başvuru sırayla ilerler: henüz profil fotoğrafınız yoksa canlı bir özçekim, hizmet bölgeniz, sunacağınız Partner Service türleri, kimliğiniz (MyKad, MyPR veya pasaport) ve ondan okunan bilgiler, ardından hizmetleriniz gerektiriyorsa şirketiniz, sürücü izniniz ve belgeleriyle birlikte aracınız, son olarak da hizmet belgeleri. Kaldığınız yerden devam eder. Gönderildikten sonra bir yönetici inceler; hesabınız onaylanınca iş alabilirsiniz.';
 
   @override
   String get kHelpKb43Action => 'Başvurunuzu başlatın';
 
   @override
-  String get kHelpKb44Title => 'Ortaklık başvurum reddedildi';
+  String get kHelpKb44Title => 'İş ortaklığı başvurum reddedildi';
 
   @override
   String get kHelpKb44Answer =>
-      'Sür sekmesi, yöneticinin nedeniyle birlikte Başvuru onaylanmadı gösterir. Belirttikleri şeyi (genellikle bir belgeyi) düzeltin, ardından yeniden İncelemeye gönder\'e dokunun. Aynı ekrandan destekle de iletişime geçebilirsiniz.';
+      'Sürüş sekmesi, yöneticinin nedeniyle birlikte Başvuru onaylanmadı gösterir. Belirttikleri şeyi (genellikle bir belgeyi) düzeltin, ardından yeniden İncelemeye gönder\'e dokunun. Aynı ekrandan destekle de iletişime geçebilirsiniz.';
 
   @override
-  String get kHelpKb44Action => 'Sür\'ü aç';
+  String get kHelpKb44Action => 'Sürüş\'ü aç';
 
   @override
   String get kHelpKb45Title => 'Onay ne kadar sürer?';
 
   @override
   String get kHelpKb45Answer =>
-      'Başvurunuz incelenmek üzere bir yöneticide; karar verene kadar Sür sekmesi Onay bekleniyor gösterir ve karar verildiğinde bildirim alırsınız. Belgeler gerekli yazıyorsa, bir yönetici bazı belgelerin güncellenmesini istiyordur: reddedilen veya süresi dolanları yükleyin.';
+      'Başvurunuz incelenmek üzere bir yöneticide; karar verene kadar Sürüş sekmesi Onay bekleniyor gösterir ve karar verildiğinde bildirim alırsınız. Belgeler gerekli yazıyorsa, bir yönetici bazı belgelerin güncellenmesini istiyordur: reddedilen veya süresi dolanları yükleyin.';
 
   @override
-  String get kHelpKb45Action => 'Sür\'ü aç';
+  String get kHelpKb45Action => 'Sürüş\'ü aç';
 
   @override
   String get kHelpKb46Title => 'Belgelerimi nasıl yükler veya yenilerim?';
 
   @override
   String get kHelpKb46Answer =>
-      'Sür\'ü (veya sürücü menüsü > Belgeler\'i) açın. Gerekli her belge durumunu gösterir; reddedilen veya süresi dolan belgenin yeni bir fotoğrafını yükleyin. Fotoğraflar mümkün olduğunda otomatik olarak kontrol edilir, ardından bir yönetici tarafından incelenir.';
+      'Sürüş\'ü (veya sürücü menüsü > Belgeler\'i) açın. Gerekli her belge durumunu gösterir; reddedilen veya süresi dolan belgenin yeni bir fotoğrafını yükleyin. Fotoğraflar mümkün olduğunda otomatik olarak kontrol edilir, ardından bir yönetici tarafından incelenir.';
 
   @override
   String get kHelpKb46Action => 'Belgeleri güncelle';
@@ -21762,7 +21762,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb47Answer =>
-      'Sür > Araçlarım > Araç ekle\'ye gidin. Plakayı, marka ve modeli, yılı ve rengi girin, dört fotoğraf ve sahibini ekleyin (veya kendi aracımı seçin), ardından aracın belgelerini yükleyin. Bir yönetici tarafından incelenir. Başka bir hesaba kayıtlı bir plaka eklenemez.';
+      'Sürüş > Araçlarım > Araç ekle\'ye gidin. Plakayı, marka ve modeli, yılı ve rengi girin, dört fotoğraf ve sahibini ekleyin (veya kendi aracımı seçin), ardından aracın belgelerini yükleyin. Bir yönetici tarafından incelenir. Başka bir hesaba kayıtlı bir plaka eklenemez.';
 
   @override
   String get kHelpKb47Action => 'Araç ekle';
@@ -21772,10 +21772,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb48Answer =>
-      'Sür sekmesinde kendinizi çevrimiçi yapın. Açık talepler en yakından başlayarak listelenir; birini almak için kabul edin. Otomatik kabul yeni talepleri sizin için alır, OfferMe taleplerine izin ver ise yolcunun izin verdiği yerlerde kendi fiyatınızı göndermenizi sağlar. Çevrimiçi olmadan önce belgeleriniz kontrol edilir.';
+      'Sürüş sekmesinde kendinizi çevrimiçi yapın. Açık talepler en yakından başlayarak listelenir; birini almak için kabul edin. Otomatik kabul yeni talepleri sizin için alır, OfferMe taleplerine izin ver ise yolcunun izin verdiği yerlerde kendi fiyatınızı göndermenizi sağlar. Çevrimiçi olmadan önce belgeleriniz kontrol edilir.';
 
   @override
-  String get kHelpKb48Action => 'Sür\'ü aç';
+  String get kHelpKb48Action => 'Sürüş\'ü aç';
 
   @override
   String get kHelpKb49Title => 'Bir yolcuya nasıl fiyat teklif ederim?';
@@ -21806,20 +21806,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb52Answer =>
-      'Sür sekmesinde çevrimiçiyken nereye gittiğinizi belirleyin ve varış yeri modunu açın. Sizi en az 2 km yaklaştıran talepler önce listelenir ve Varış yerinize doğru olarak işaretlenir; otomatik kabul yalnızca bunları alır.';
+      'Sürüş sekmesinde çevrimiçiyken nereye gittiğinizi belirleyin ve varış yeri modunu açın. Sizi en az 2 km yaklaştıran talepler önce listelenir ve Hedefinize doğru olarak işaretlenir; otomatik kabul yalnızca bunları alır.';
 
   @override
-  String get kHelpKb52Action => 'Sür\'ü aç';
+  String get kHelpKb52Action => 'Sürüş\'ü aç';
 
   @override
   String get kHelpKb53Title => 'Paylaşılan araçlar nasıl çalışır?';
 
   @override
   String get kHelpKb53Answer =>
-      'Bir araç, sahibi ve bir yöneticinin eklediği sürücüler tarafından kullanılabilir. Aracı Sür sekmesinin Araç kartından seçin; aynı anda yalnızca bir sürücü kullanabilir. Bir sonraki sürücünün alabilmesi için işiniz bitince Teslim et\'e dokunun.';
+      'Bir araç, sahibi ve bir yöneticinin eklediği sürücüler tarafından kullanılabilir. Aracı Sürüş sekmesinin Araç kartından seçin; aynı anda yalnızca bir sürücü kullanabilir. Bir sonraki sürücünün alabilmesi için işiniz bitince Teslim et\'e dokunun.';
 
   @override
-  String get kHelpKb53Action => 'Sür\'ü aç';
+  String get kHelpKb53Action => 'Sürüş\'ü aç';
 
   @override
   String get kHelpKb54Title => 'Hangi navigasyon uygulaması açılır?';
@@ -21836,7 +21836,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb55Answer =>
-      'TEKSI taksimetreli taksi hizmetidir; e-hailing uygulamadan yolculuk talepleri alır. Her iki türe de sahip bir ortak, menüdeki Ortak Modu\'ndan birini seçer. TEKSI, taksi sürücü izninizi açar; orada Meter Digital düğmesi taksimetreyi başlatır; önce belgeleriniz, aracınız ve izniniz kontrol edilir.';
+      'TEKSI taksimetreli taksi hizmetidir; e-hailing uygulamadan yolculuk talepleri alır. Her iki türe de sahip bir iş ortağı, menüdeki Ortak Modu\'ndan birini seçer. TEKSI, taksi sürücü izninizi açar; orada Meter Digital düğmesi taksimetreyi başlatır; önce belgeleriniz, aracınız ve izniniz kontrol edilir.';
 
   @override
   String get kHelpKb55Action => 'Sürücü izni';
@@ -21846,7 +21846,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb56Answer =>
-      'Meter Digital, sokaktan alınan kiralamaları operatörün tarife kartına göre ücretlendirir. Bağlıysa aracın OBD-II okuyucusuyla yolculuğu ölçer, tarife kartı izin veriyorsa GPS\'e geçer. Yolcu bindiğinde START\'a, gerektiğinde PAUSE / RESUME\'a ve varış yerinde END\'e basın. DAY / NIGHT ve EXTRA tuşları gece tarifesini ve ek ücretleri uygular. Süren bir kiralama bitirilmeden bırakılamaz.';
+      'Meter Digital, sokaktan alınan kiralamaları operatörün tarife kartına göre ücretlendirir. Bağlıysa aracın OBD-II okuyucusuyla yolculuğu ölçer, tarife kartı izin veriyorsa GPS\'e geçer. Yolcu bindiğinde BAŞLAT\'a, gerektiğinde DURAKLAT / DEVAM\'a ve varış yerinde BİTİR\'e basın. GÜNDÜZ / GECE ve EK ÜCRET tuşları gece tarifesini ve ek ücretleri uygular. Süren bir kiralama bitirilmeden bırakılamaz.';
 
   @override
   String get kHelpKb56Action => 'Taksimetreyi aç';
@@ -21856,7 +21856,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb57Answer =>
-      'END ücreti hemen durdurur. Ardından yolcuları, bagajı, geçiş ücretlerini ve diğer ücretleri ve bir havalimanının söz konusu olup olmadığını (kendi ek ücretini ekler) bildirin. RESUME HIRE yolcuyu geri alır ve şu andan itibaren yeniden başlatır. Kiralama, yazdırabileceğiniz veya kopyalayabileceğiniz bir makbuzla yolculuk kaydına kaydedilir.';
+      'BİTİR ücreti hemen durdurur. Ardından yolcuları, bagajı, geçiş ücretlerini ve diğer ücretleri ve bir havalimanının söz konusu olup olmadığını (kendi ek ücretini ekler) bildirin. YOLCULUĞA DEVAM ET yolcuyu geri alır ve şu andan itibaren yeniden başlatır. Kiralama, yazdırabileceğiniz veya kopyalayabileceğiniz bir makbuzla yolculuk kaydına kaydedilir.';
 
   @override
   String get kHelpKb57Action => 'Taksimetreyi aç';
@@ -21906,7 +21906,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb62Answer =>
-      'TEKSI ortakları izinlerini Sür > izin rozetinden görür: yüklenen taksi sürücü izni, inceleme durumu ve son geçerlilik tarihi (30 gün kala uyarıyla). Yenilendiğinde belgelerinizden yenisini yükleyin.';
+      'TEKSI iş ortakları izinlerini Sürüş > izin rozetinden görür: yüklenen taksi sürücü izni, inceleme durumu ve son geçerlilik tarihi (30 gün kala uyarıyla). Yenilendiğinde belgelerinizden yenisini yükleyin.';
 
   @override
   String get kHelpKb62Action => 'Sürücü izni';
@@ -21936,7 +21936,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb65Answer =>
-      'Android ve iPhone\'da uygulama, yolculuk talepleri (ortaklar için), GET.coin transferleri ve operatörden gelen güncellemeler için anlık bildirimler gönderir. Telefonunuzun ayarlarında GET.ride için bildirimlere izin verin. Birine dokunmak doğru ekranı açar.';
+      'Android ve iPhone\'da uygulama, yolculuk talepleri (iş ortakları için), GET.coin transferleri ve operatörden gelen güncellemeler için anlık bildirimler gönderir. Telefonunuzun ayarlarında GET.ride için bildirimlere izin verin. Birine dokunmak doğru ekranı açar.';
 
   @override
   String get kHelpKb66Title => 'TEKSI EV sipariş edebilir miyim?';
@@ -21959,11 +21959,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kHelpKb67Action => 'Yardım makaleleri';
 
   @override
-  String get kHelpKb68Title => 'Ortak belgelerini nasıl incelerim?';
+  String get kHelpKb68Title => 'İş ortağı belgelerini nasıl incelerim?';
 
   @override
   String get kHelpKb68Answer =>
-      'Yönetici > Belgeler inceleme kuyruğudur: bir belgenin dosyalarını ve otomatik kontrolünü açın, ardından bir notla onaylayın veya reddedin. Yönetici > Ortaklar bir ortağın durumunu belirler; ret veya engelleme, ortağın gördüğü bir nedenle birlikte gelir.';
+      'Yönetici > Belgeler inceleme kuyruğudur: bir belgenin dosyalarını ve otomatik kontrolünü açın, ardından bir notla onaylayın veya reddedin. Yönetici > İş ortakları bir iş ortağının durumunu belirler; ret veya engelleme, iş ortağının gördüğü bir nedenle birlikte gelir.';
 
   @override
   String get kHelpKb68Action => 'Belgeler';
@@ -21973,7 +21973,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kHelpKb69Answer =>
-      'Yönetici > Anlık bildirimler herkese, yolculara veya ortaklara mesaj gönderir ve gönderilenlerin geçmişini tutar.';
+      'Yönetici > Anlık bildirimler herkese, yolculara veya iş ortaklarına mesaj gönderir ve gönderilenlerin geçmişini tutar.';
 
   @override
   String get kHelpKb69Action => 'Anlık bildirimler';
@@ -22191,11 +22191,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kAppDisplayPartnerRegistrationPausedTitle =>
-      'Yeni ortak kaydı duraklatıldı';
+      'Yeni iş ortağı kaydı duraklatıldı';
 
   @override
   String get kAppDisplayPartnerRegistrationPausedMessage =>
-      'Şu anda yeni ortak başvurusu almıyoruz. Lütfen daha sonra tekrar bakın.';
+      'Şu anda yeni iş ortağı başvurusu almıyoruz. Lütfen daha sonra tekrar bakın.';
 
   @override
   String get kAppDisplayPinDriverPaused =>
@@ -22730,12 +22730,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String kPremiumPlusCoveredByHost(String host) {
-    return '$host aile planı kapsamında';
+    return '$host tarafından aile planıyla karşılanıyor';
   }
 
   @override
   String kPremiumPlusCoveredByHostS(String host) {
-    return '$host aile planı kapsamında';
+    return '$host tarafından aile planıyla karşılanıyor';
   }
 
   @override
@@ -23013,7 +23013,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get kSavedDraftsContinueBooking => 'Ayırtmaya devam et';
+  String get kSavedDraftsContinueBooking => 'Rezervasyona devam et';
 
   @override
   String get kSavedDraftsStartOver => 'Baştan başla';
@@ -23195,7 +23195,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String kRideBiddingTooHigh(String times) {
-    return 'Bu, ücretin $times× katından fazla.';
+    return 'Bu, ücretin $times katından fazla.';
   }
 
   @override
@@ -23227,7 +23227,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kRideOffersNeedVehicle =>
-      'Bu iş için bir araç gerekiyor. Ortak bölümünde kullandığınız aracı seçin, ardından teklif verebilirsiniz.';
+      'Bu iş için bir araç gerekiyor. İş ortağı bölümünde kullandığınız aracı seçin, ardından teklif verebilirsiniz.';
 
   @override
   String get kRideOffersPaused =>
@@ -24034,10 +24034,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kAppIconsRamadan => 'Ramazan';
 
   @override
-  String get kAppIconsHariRaya => 'Hari Raya Aidilfitri';
+  String get kAppIconsHariRaya => 'Hari Raya (Ramazan Bayramı)';
 
   @override
-  String get kAppIconsHarvest => 'Gawai & Kaamatan';
+  String get kAppIconsHarvest => 'Gawai ve Kaamatan';
 
   @override
   String get kAppIconsMerdeka => 'Merdeka ve Malezya Günü';
@@ -25549,7 +25549,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kStoreReviewPermLocationWhy =>
-      'GET.ride, uygulama ekranınızda açıkken konumunuzu kullanır.\n\nNe için kullanılır:\n• Alış noktanızı sizin için belirlemek, böylece yazmanız gerekmez.\n• Yakınınızdaki araçları ve size ne kadar sürede ulaşacaklarını göstermek.\n• Bulunduğunuz yerdeki fiyatları ve hizmetleri göstermek (havalimanları gibi bazı yerlerin kendi ücretleri ve alış noktaları vardır).\n• Sürücünüze sizi nereden alacağını ve yolculuk sırasında nerede olduğunuzu göstermek.\n• Siz seçtiğinizde yolculuğunuzu ailenizle veya arkadaşlarınızla paylaşmak.\n• Güvenlik: SOS, güvenlik ekibimize tam konumunuzu bildirir ve bunu acil durum kişilerinize SMS ile göndermeyi seçebilirsiniz.\n• Uygulama açıkken birkaç dakikada bir konum bildirimi; böylece destek ekibimiz sizi canlı haritasında görebilir ve Haberler ve teklifler\'i açtıysanız bölgenize yönelik duyurular size ulaşır.\n\nKimler görebilir: sürücünüz veya yolcunuz, yalnızca yolculuğunuz sırasında; yolculuğunuzu paylaştığınız kişiler; paylaştığınız Family üyeleri; ve GET.ride destek ve güvenlik ekibi. Asla satılmaz.\n\nNe zaman durur: GET.ride artık ekranınızda olmadığında; bir yolculuk sürmüyorsa, sürücü olarak çevrimiçi değilseniz veya Meter Digital çalışmıyorsa (bkz. Her zaman konum).\n\nSizin seçiminiz: hayır derseniz, alış adresinizi yazarak yine de ayırtabilirsiniz.';
+      'GET.ride, uygulama ekranınızda açıkken konumunuzu kullanır.\n\nNe için kullanılır:\n• Alış noktanızı sizin için belirlemek, böylece yazmanız gerekmez.\n• Yakınınızdaki araçları ve size ne kadar sürede ulaşacaklarını göstermek.\n• Bulunduğunuz yerdeki fiyatları ve hizmetleri göstermek (havalimanları gibi bazı yerlerin kendi ücretleri ve alış noktaları vardır).\n• Sürücünüze sizi nereden alacağını ve yolculuk sırasında nerede olduğunuzu göstermek.\n• Siz seçtiğinizde yolculuğunuzu ailenizle veya arkadaşlarınızla paylaşmak.\n• Güvenlik: SOS, güvenlik ekibimize tam konumunuzu bildirir ve bunu acil durum kişilerinize SMS ile göndermeyi seçebilirsiniz.\n• Uygulama açıkken birkaç dakikada bir konum bildirimi; böylece destek ekibimiz sizi canlı haritasında görebilir ve Haberler ve teklifler\'i açtıysanız bölgenize yönelik duyurular size ulaşır.\n\nKimler görebilir: sürücünüz veya yolcunuz, yalnızca yolculuğunuz sırasında; yolculuğunuzu paylaştığınız kişiler; paylaştığınız Family üyeleri; ve GET.ride destek ve güvenlik ekibi. Asla satılmaz.\n\nNe zaman durur: GET.ride artık ekranınızda olmadığında; bir yolculuk sürmüyor, sürücü olarak çevrimiçi değil ve Meter Digital çalışmıyorsa (bkz. Her zaman konum).\n\nSizin seçiminiz: hayır derseniz, alış adresinizi yazarak yine de ayırtabilirsiniz.';
 
   @override
   String get kStoreReviewPermLocationBackgroundTitle => 'Her zaman konum';
@@ -25608,7 +25608,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderHomeBody =>
-      'Bu bir yolcunun ana sayfasıdır: çevrenizdeki harita ve ayırtma paneli. Bu hesaptaki her şey simülasyondur: gerçek sürücü, yolcu veya ödeme yoktur.';
+      'Bu bir yolcunun ana sayfasıdır: çevrenizdeki harita ve rezervasyon paneli. Bu hesaptaki her şey simülasyondur: gerçek sürücü, yolcu veya ödeme yoktur.';
 
   @override
   String get kStoreReviewTourRiderPickADestinationTitle =>
@@ -25667,7 +25667,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderScheduledRidesBody =>
-      'İleri tarih için yolculuk ayırtın: ayırtma panelinde tarihi ve saati seçin. Rezervasyonlarınız burada listelenir.';
+      'İleri tarih için yolculuk ayırtın: rezervasyon panelinde tarihi ve saati seçin. Rezervasyonlarınız burada listelenir.';
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityTitle =>
@@ -25675,7 +25675,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderHireByTimeAndCityToCityBody =>
-      'Ayırtma panelinde \"Süreli kiralama\" bir sürücüyü ve aracı saatlik, günlük, haftalık veya aylık ayırtır; City to City ise şehirler arası uzun bir yolculuk ayırtır. Demo sürücüler ikisine de yanıt verir.';
+      'Rezervasyon panelinde \"Süreli kiralama\" bir sürücüyü ve aracı saatlik, günlük, haftalık veya aylık ayırtır; City to City ise şehirler arası uzun bir yolculuk ayırtır. Demo sürücüler ikisine de yanıt verir.';
 
   @override
   String get kStoreReviewTourRiderCourierAndFreightTitle =>
@@ -25697,14 +25697,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kStoreReviewTourRiderFamilyBody =>
-      'Family, bir ev sahibinin aile üyeleri için sınırlarla yolculuk ayırtıp ödemesini sağlar; çocuklar için alış kodu ve her üyenin görebileceği yolculuk paylaşımı vardır. Burada iki üyeli bir demo ailenin ev sahibisiniz.';
+      'Family, Family sahibinin aile üyeleri için sınırlarla yolculuk ayırtıp ödemesini sağlar; çocuklar için alış kodu ve her üyenin görebileceği yolculuk paylaşımı vardır. Burada iki üyeli bir demo ailenin sahibisiniz.';
 
   @override
   String get kStoreReviewTourRiderWalletTitle => 'Cüzdan';
 
   @override
   String get kStoreReviewTourRiderWalletBody =>
-      'GET.wallet yolculukları ve bahşişleri öder. Demo bakiyeden yükleyip ödeyin ve Nasıl çalışır > Tüm özellikleri deneyin bölümünden bir mağazaya QR ile ödeyin. Gerçek para aktarılmaz.';
+      'GET.wallet yolculukları ve bahşişleri öder. Bakiye yükleyin ve demo bakiyeden ödeyin ve Nasıl çalışır > Tüm özellikleri deneyin bölümünden bir mağazaya QR ile ödeyin. Gerçek para aktarılmaz.';
 
   @override
   String get kStoreReviewTourRiderSafetyAndSOSTitle => 'Güvenlik ve SOS';
@@ -26373,12 +26373,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String kDeliveryAddonsRoundTripNote(String price) {
-    return 'Bırakış noktasından sonra alış noktasına dönüş, $price. Örneğin boş kasaları veya imzalı evrakları geri getirmek için';
+    return 'Teslimat noktasından sonra alış noktasına dönüş, $price. Örneğin boş kasaları veya imzalı evrakları geri getirmek için';
   }
 
   @override
   String kDeliveryAddonsReturnWait(String minutes) {
-    return 'Bırakış noktasında bekleme, ilk $minutes dk ücretsiz';
+    return 'Teslimat noktasında bekleme, ilk $minutes dk ücretsiz';
   }
 
   @override
@@ -26865,7 +26865,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kEvProfileNo => 'Hayır';
 
   @override
-  String get kVehicleInfoIdVin => 'VIN';
+  String get kVehicleInfoIdVin => 'Şasi no (VIN)';
 
   @override
   String get kVehicleInfoIdCalibrationId => 'Kalibrasyon kimliği';
@@ -26877,37 +26877,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kVehicleInfoIdEcuName => 'ECU adı';
 
   @override
-  String get kVehicleInfoCountryChina => 'China';
+  String get kVehicleInfoCountryChina => 'Çin';
 
   @override
-  String get kVehicleInfoCountryFrance => 'France';
+  String get kVehicleInfoCountryFrance => 'Fransa';
 
   @override
-  String get kVehicleInfoCountryGermany => 'Germany';
+  String get kVehicleInfoCountryGermany => 'Almanya';
 
   @override
-  String get kVehicleInfoCountryIndonesia => 'Indonesia';
+  String get kVehicleInfoCountryIndonesia => 'Endonezya';
 
   @override
-  String get kVehicleInfoCountryItaly => 'Italy';
+  String get kVehicleInfoCountryItaly => 'İtalya';
 
   @override
-  String get kVehicleInfoCountryJapan => 'Japan';
+  String get kVehicleInfoCountryJapan => 'Japonya';
 
   @override
-  String get kVehicleInfoCountryMalaysia => 'Malaysia';
+  String get kVehicleInfoCountryMalaysia => 'Malezya';
 
   @override
-  String get kVehicleInfoCountrySouthKorea => 'South Korea';
+  String get kVehicleInfoCountrySouthKorea => 'Güney Kore';
 
   @override
-  String get kVehicleInfoCountryThailand => 'Thailand';
+  String get kVehicleInfoCountryThailand => 'Tayland';
 
   @override
-  String get kVehicleInfoCountryUnitedKingdom => 'United Kingdom';
+  String get kVehicleInfoCountryUnitedKingdom => 'Birleşik Krallık';
 
   @override
-  String get kVehicleInfoCountryUnitedStates => 'United States';
+  String get kVehicleInfoCountryUnitedStates => 'Amerika Birleşik Devletleri';
 
   @override
   String get kVehicleInfoDtcStored => 'Kayıtlı kodlar';
@@ -27125,7 +27125,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Demo Modu sanal veridir — araca hiçbir şey yazılamaz.';
 
   @override
-  String get kVehicleInfoWriteStopFirst => 'Araca yazmadan önce durun.';
+  String get kVehicleInfoWriteStopFirst => 'Yazmadan önce aracı durdurun.';
 
   @override
   String get kVehicleInfoWriteNoMode04 =>
@@ -27725,7 +27725,7 @@ class AppLocalizationsTr extends AppLocalizations {
     String km,
     String drops,
   ) {
-    return 'Teslimat · $vehicle · $km km · $drops bırakış noktası';
+    return 'Teslimat · $vehicle · $km km · $drops teslimat noktası';
   }
 
   @override
@@ -27743,7 +27743,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String kMygigDeliveryLineExtraDrops(String count) {
-    return 'Ek bırakış noktaları · $count';
+    return 'Ek teslimat noktaları · $count';
   }
 
   @override
@@ -27856,22 +27856,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String kMygigDeliveryChooseDrop(String n) {
-    return 'Bırakış noktası$n seçin.';
+    return 'Teslimat noktası$n seçin.';
   }
 
   @override
   String kMygigDeliveryRecipientPhone(String n) {
-    return 'Bırakış noktası$n için alıcının telefonunu girin.';
+    return 'Teslimat noktası$n için alıcının telefonunu girin.';
   }
 
   @override
   String kMygigDeliveryBlockedDrop(String n) {
-    return 'Bırakış noktası$n numarasını engellediniz.';
+    return 'Teslimat noktası$n numarasını engellediniz.';
   }
 
   @override
   String kMygigDeliveryRecipientName(String n) {
-    return 'Bırakış noktası$n için alıcının adını girin.';
+    return 'Teslimat noktası$n için alıcının adını girin.';
   }
 
   @override
@@ -28103,7 +28103,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kPartnerStatusBlockedMessage =>
-      'Ortak hesabınız engellendi, bu yüzden iş alamazsınız. Bunun bir hata olduğunu düşünüyorsanız destekle iletişime geçin.';
+      'İş ortağı hesabınız engellendi, bu yüzden iş alamazsınız. Bunun bir hata olduğunu düşünüyorsanız destekle iletişime geçin.';
 
   @override
   String get kPartnerStatusRejectedTitle => 'Başvuru onaylanmadı';
@@ -28120,7 +28120,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir yönetici başvurunuzu inceledi. Nedenini görmek ve düzeltmek için aşağıda işaretli satıra dokunun.';
 
   @override
-  String get kPartnerStatusIncompleteTitle => 'Ortak başvurunuzu tamamlayın';
+  String get kPartnerStatusIncompleteTitle =>
+      'İş ortağı başvurunuzu tamamlayın';
 
   @override
   String get kPartnerStatusIncompleteMessage =>
@@ -30349,12 +30350,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String kFamilyTermsPlus(String host) {
-    return '$host üye olduğu sürece GET.Plus üyeliği sizi de kapsar: üye fiyatları, öncelikli eşleşme ve ailenin her ay ücretsiz iptalleri.';
+    return '$host kişisinin GET.Plus üyeliği, $host üye olduğu sürece sizi de kapsar: üye fiyatları, öncelikli eşleşme ve ailenin her ay ücretsiz iptalleri.';
   }
 
   @override
   String kFamilyTermsPlusS(String host) {
-    return '$host üye olduğu sürece GET.Plus üyeliği sizi de kapsar: üye fiyatları, öncelikli eşleşme ve ailenin her ay ücretsiz iptalleri.';
+    return '$host kişisinin GET.Plus üyeliği, $host üye olduğu sürece sizi de kapsar: üye fiyatları, öncelikli eşleşme ve ailenin her ay ücretsiz iptalleri.';
   }
 
   @override
@@ -30771,7 +30772,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kDocCapturedAtUpload => 'Yükleme sırasında';
 
   @override
-  String get kDocCapturedTypedByPartner => 'Ortak tarafından yazıldı';
+  String get kDocCapturedTypedByPartner => 'İş ortağı tarafından yazıldı';
 
   @override
   String get kDocCapturedServerReading => 'Sunucu okuması';
@@ -31055,7 +31056,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kEvWizardHirePurchase => 'Taksitli satış';
 
   @override
-  String get kEvWizardLeasing => 'Leasing';
+  String get kEvWizardLeasing => 'Finansal kiralama';
 
   @override
   String get kEvWizardRental => 'Kiralama';
@@ -31205,7 +31206,7 @@ class AppLocalizationsTr extends AppLocalizations {
     String place,
     String idSays,
   ) {
-    return '$place bölgesinde $type yalnızca MyKad sahibi ortakları kabul eder. $idSays Başka bir Partner Service türü seçin veya MyKad ile kaydolun.';
+    return '$place bölgesinde $type yalnızca MyKad sahibi iş ortaklarını kabul eder. $idSays Başka bir Partner Service türü seçin veya MyKad ile kaydolun.';
   }
 
   @override
@@ -31471,13 +31472,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kUserGuideTheTabsBody =>
-      'Yolculuk bir yolculuk ayarlar, Yolculuklar geçmişinizi listeler, Cüzdan bakiyelerinizi tutar, Sürüş ortaklar içindir, Hesap ise profilinizi, güvenliğinizi ve ayarlarınızı içerir.';
+      'Yolculuk ile yolculuk ayırtırsınız, Yolculuklar geçmişinizi listeler, Cüzdan bakiyelerinizi tutar, Sürüş iş ortakları içindir, Hesap ise profilinizi, güvenliğinizi ve ayarlarınızı içerir.';
 
   @override
   String get kUserGuideSectionRiding => 'Yolculuk yapma';
 
   @override
-  String get kUserGuideBookingARideTitle => 'Yolculuk ayarlama';
+  String get kUserGuideBookingARideTitle => 'Yolculuk ayırtma';
 
   @override
   String get kUserGuideBookingARideBody =>
@@ -31526,7 +31527,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kUserGuideHistoryAndReceiptsBody =>
-      'Yolculuklar, ayarladığınız veya sürdüğünüz her yolculuğu listeler. Fişini görmek için birini açın; fişi paylaşabilir veya yazdırabilirsiniz.';
+      'Yolculuklar, ayırttığınız veya sürdüğünüz her yolculuğu listeler. Fişini görmek için birini açın; fişi paylaşabilir veya yazdırabilirsiniz.';
 
   @override
   String get kUserGuideSectionWallet => 'Cüzdan';
@@ -31536,7 +31537,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kUserGuideYourBalancesBody =>
-      'GET.wallet ana bakiyenizdir. GET.credit ortak komisyonlarını ve uygulama içi hizmetleri öder, GET.wallet\'tan yüklenir. GET.coin, kullanabileceğiniz, takas edebileceğiniz veya gönderebileceğiniz bir ödül coinidir.';
+      'GET.wallet ana bakiyenizdir. GET.credit iş ortağı komisyonlarını ve uygulama içi hizmetleri öder, GET.wallet\'tan yüklenir. GET.coin, kullanabileceğiniz, takas edebileceğiniz veya gönderebileceğiniz bir ödül coinidir.';
 
   @override
   String get kUserGuidePayingAndReceivingTitle => 'Ödeme ve alma';
@@ -31563,7 +31564,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kUserGuideSectionDriving => 'Sürüş';
 
   @override
-  String get kUserGuideBecomingAPartnerTitle => 'Ortak olma';
+  String get kUserGuideBecomingAPartnerTitle => 'İş ortağı olma';
 
   @override
   String get kUserGuideBecomingAPartnerBody =>
@@ -31588,7 +31589,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kUserGuideOnATripBody =>
-      'Navigasyon, seçtiğiniz navigasyon uygulamasını açar (Ayarlar > Navigasyon uygulaması). Geldiğinizi işaretleyin, yolcunun yolculuk kodunu kontrol edin, yolculuğu başlatıp tamamlayın. Yolculuk tamamlanınca komisyon GET.credit\'ten alınır.';
+      'Yol tarifi, seçtiğiniz navigasyon uygulamasını açar (Ayarlar > Navigasyon uygulaması). Geldiğinizi işaretleyin, yolcunun yolculuk kodunu kontrol edin, yolculuğu başlatıp tamamlayın. Yolculuk tamamlanınca komisyon GET.credit\'ten alınır.';
 
   @override
   String get kUserGuideSharedVehiclesTitle => 'Paylaşılan araçlar';
@@ -31612,7 +31613,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kUserGuideEndingAHireBody =>
-      'END taksimetreyi durdurur. Ardından yolcuları, bagajı, geçiş ücretlerini ve havalimanı olup olmadığını kaydedin, fişi yazdırın veya paylaşın.';
+      'BİTİR taksimetreyi durdurur. Ardından yolcuları, bagajı, geçiş ücretlerini ve havalimanı olup olmadığını kaydedin, fişi yazdırın veya paylaşın.';
 
   @override
   String get kUserGuideReadersAndPrintersTitle => 'Okuyucular ve yazıcılar';
@@ -32152,7 +32153,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wRouteTitleMyGiGSettings => 'myGiG ayarları';
 
   @override
-  String get wRouteTitleMyGiGPass => 'myGiG pass';
+  String get wRouteTitleMyGiGPass => 'myGiG kartı';
 
   @override
   String get wRouteTitleScheduledMyGiG => 'Planlı myGiG';
@@ -32183,7 +32184,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wRouteTitleAcceptYourRide => 'Yolculuğunuzu kabul edin';
 
   @override
-  String get wRouteTitleBecomeAPartner => 'Ortak olun';
+  String get wRouteTitleBecomeAPartner => 'İş ortağı olun';
 
   @override
   String get wRouteTitleTaxiPermit => 'Taksi izni';
@@ -32268,7 +32269,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get wCommonGoOfflineToBook =>
-      'Yolculuk ayarlamak için çevrimdışı olun.';
+      'Yolculuk ayırtmak için çevrimdışı olun.';
 
   @override
   String get wCommonSomethingWentWrong => 'Bir sorun oluştu';
@@ -34620,7 +34621,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wSideMenuRequestHistory => 'Talep geçmişi';
 
   @override
-  String get wSideMenuScheduledRides => 'Sonra Yolculuk';
+  String get wSideMenuScheduledRides => 'İleri Tarihli Yolculuk';
 
   @override
   String get wSideMenuMyRide => 'My Ride';
@@ -35433,10 +35434,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kTripHandoverAskingNearby =>
-      'Yakındaki ortaklara soruluyor: ilk kabul eden alır';
+      'Yakındaki iş ortaklarına soruluyor: ilk kabul eden alır';
 
   @override
-  String get kTripHandoverWaitingPartner => 'Ortağın kabul etmesi bekleniyor';
+  String get kTripHandoverWaitingPartner =>
+      'İş ortağının kabul etmesi bekleniyor';
 
   @override
   String kTripHandoverWaitingFor(String name) {
@@ -35445,7 +35447,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kTripHandoverAnotherTakingOver =>
-      'Başka bir ortak yolculuğu devralıyor';
+      'Başka bir iş ortağı yolculuğu devralıyor';
 
   @override
   String kTripHandoverNameTakingOver(String name) {
@@ -35458,7 +35460,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kTripHandoverDeclinedDriver =>
-      'Hiçbir ortak almadı. Lütfen devam edin.';
+      'Hiçbir iş ortağı almadı. Lütfen devam edin.';
 
   @override
   String get kTripHandoverWithdrew => 'Geri çektiniz';
@@ -36146,7 +36148,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kCityToCityOpensWhenApproved =>
-      'City to City, ortak hesabınız onaylandığında açılır.';
+      'City to City, iş ortağı hesabınız onaylandığında açılır.';
 
   @override
   String get kCityToCityNoServiceArea =>
