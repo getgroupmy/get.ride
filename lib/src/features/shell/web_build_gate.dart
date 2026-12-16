@@ -12,7 +12,7 @@ typedef WebBuildFetcher = Future<String?> Function();
 
 Future<String?> _fetchServedBuild() async {
   try {
-    // The query string keeps any cache between here and Vercel out of it.
+    // The query string keeps any cache between here and the server out of it.
     final url = Uri.base.resolve('$webBuildPath?t=${DateTime.now().millisecondsSinceEpoch}');
     final r = await http.get(url, headers: const {'cache-control': 'no-cache'}).timeout(const Duration(seconds: 10));
     return r.statusCode == 200 ? parseWebBuild(r.body) : null;

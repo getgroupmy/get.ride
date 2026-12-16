@@ -139,6 +139,31 @@ Locale resolveAppLocale(String? saved, Iterable<Locale> phone) {
   return const Locale('en');
 }
 
+/// The code of the language [locale] shows (as [resolveAppLocale] picks it).
+String appLanguageCodeFor(Locale locale) {
+  for (final a in appLanguages) {
+    if (a.locale == locale) return a.code;
+  }
+  for (final a in appLanguages) {
+    if (a.locale.languageCode == locale.languageCode) return a.code;
+  }
+  return 'en';
+}
+
+/// The language the app shows when following [phone]'s languages: the server
+/// writes pushes in it while the user has not picked one (0541).
+String phoneAppLanguage(Iterable<Locale> phone) => appLanguageCodeFor(resolveAppLocale(null, phone));
+
+/// The language the app shows now: the one picked on this phone, else the
+/// phone's. For requests made before there is an account (the code SMS).
+Future<String> currentAppLanguageCode() async {
+  try {
+    final v = (await SharedPreferences.getInstance()).getString('app_language');
+    if (v != null && appLanguageCodes.contains(v)) return v;
+  } catch (_) {}
+  return phoneAppLanguage(WidgetsBinding.instance.platformDispatcher.locales);
+}
+
 /// The user's choice: one of [appLanguageCodes], or null for the phone's language.
 class AppLanguageNotifier extends Notifier<String?> {
   static const _key = 'app_language';
@@ -158,8 +183,25 @@ class AppLanguageNotifier extends Notifier<String?> {
     ref.listen(profileProvider, (_, next) {
       final v = '${next.value?.raw['language'] ?? ''}';
       if (!_chosenHere && appLanguageCodes.contains(v) && state != v) state = v;
+      _reportPhoneLanguage(next.value?.raw);
     });
     return null;
+  }
+
+  String? _reported;
+
+  /// Tells the server the phone's language, so pushes read in it while the
+  /// user follows the phone (profiles.device_language, 0541).
+  void _reportPhoneLanguage(Map<String, dynamic>? profile) {
+    if (profile == null) return;
+    final phone = phoneAppLanguage(WidgetsBinding.instance.platformDispatcher.locales);
+    if ('${profile['device_language'] ?? ''}' == phone || _reported == phone) return;
+    _reported = phone;
+    try {
+      ref.read(supabaseProvider).rpc('set_my_device_language', params: {'p_language': phone}).catchError((_) => null);
+    } catch (_) {
+      // Signed out or offline: next time.
+    }
   }
 
   Future<void> set(String? code) async {

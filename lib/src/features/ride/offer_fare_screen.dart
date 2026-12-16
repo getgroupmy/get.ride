@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/fare_offer.dart';
@@ -190,11 +191,11 @@ class _OfferFareScreenState extends State<OfferFareScreen> {
         centerTitle: true,
         leading: IconButton(
           key: const ValueKey('offer-fare-back'),
-          tooltip: 'Back',
+          tooltip: context.t.confirmBack,
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context, _result()),
         ),
-        title: Text('Offer your fare', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+        title: Text(context.t.confirmOfferYourFare, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
       ),
       body: ListView(
         padding: EdgeInsets.zero,
@@ -212,7 +213,7 @@ class _OfferFareScreenState extends State<OfferFareScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('You can change the recommended fare', style: t.textTheme.bodyLarge?.copyWith(color: muted)),
+                Text(context.t.confirmYouCanChangeFare, style: t.textTheme.bodyLarge?.copyWith(color: muted)),
                 Container(
                   decoration: BoxDecoration(
                     border: Border(bottom: BorderSide(color: t.colorScheme.outlineVariant)),
@@ -249,7 +250,7 @@ class _OfferFareScreenState extends State<OfferFareScreen> {
                 Text(
                   _fare.text.isNotEmpty && problem != null
                       ? problem
-                      : 'Recommended fare: ${widget.money(widget.recommended)}',
+                      : context.t.confirmRecommendedFareAmount(widget.money(widget.recommended)),
                   key: const ValueKey('offer-fare-note'),
                   style: t.textTheme.bodyLarge?.copyWith(
                     color: _fare.text.isNotEmpty && problem != null ? t.colorScheme.error : ink,
@@ -269,7 +270,7 @@ class _OfferFareScreenState extends State<OfferFareScreen> {
                   const SizedBox(width: 14),
                   Expanded(
                     child: Text(
-                      "Fare doesn't include state entry tax, tolls, or parking fees",
+                      context.t.confirmFareDoesntInclude,
                       style: t.textTheme.bodyLarge,
                     ),
                   ),
@@ -303,7 +304,7 @@ class _OfferFareScreenState extends State<OfferFareScreen> {
                   contentPadding: const EdgeInsets.fromLTRB(16, 0, 8, 8),
                   leading: const AutoAcceptIcon(),
                   title: Text(
-                    'Automatically accept the nearest driver for ${widget.money(shown)}',
+                    context.t.confirmAutoAcceptNearest(widget.money(shown)),
                     style: t.textTheme.bodyLarge,
                   ),
                   trailing: ConfirmSwitch(
@@ -331,7 +332,7 @@ class _OfferFareScreenState extends State<OfferFareScreen> {
                     ),
                     trailing: ActionChipButton(
                       key: const ValueKey('offer-fare-entrance'),
-                      label: Text(_entrance.isEmpty ? 'Entrance' : 'Entrance $_entrance'),
+                      label: Text(_entrance.isEmpty ? context.t.confirmEntrance : context.t.confirmEntranceNumber(_entrance)),
                       shape: const StadiumBorder(),
                       side: BorderSide.none,
                       backgroundColor: t.colorScheme.surfaceContainerHighest,
@@ -354,7 +355,7 @@ class _OfferFareScreenState extends State<OfferFareScreen> {
                         ? null
                         : IconButton(
                             key: const ValueKey('offer-fare-add-stop'),
-                            tooltip: 'Add another stop',
+                            tooltip: context.t.confirmAddAnotherStop,
                             icon: Icon(Icons.add, color: ink, size: 28),
                             onPressed: widget.onAddStop,
                           ),
@@ -382,7 +383,7 @@ class _OfferFareScreenState extends State<OfferFareScreen> {
                       textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                     ),
                     onPressed: problem == null ? () => Navigator.pop(context, _result(find: true)) : null,
-                    child: const Text('Find a driver'),
+                    child: Text(context.t.confirmFindDriver),
                   ),
                 ),
               ),

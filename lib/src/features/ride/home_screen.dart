@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../l10n/l10n.dart';
 import '../../config.dart';
 import '../../core/fare_timing.dart';
 import '../../core/booking_modules.dart' show familyModuleHire, familyModuleRide;
@@ -718,7 +719,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// "Set pickup here": the pickup moves to [p], named once the geocoder
   /// answers, as a pickup picked on the map.
   Future<void> _setPickupAt(LatLng p) async {
-    setState(() => _pickup = Place(name: 'Finding address…', address: '', point: p));
+    setState(() => _pickup = Place(name: context.t.homeFindingAddress, address: '', point: p));
     _flyToPickup();
     final place = await ref.read(geoServiceProvider).reverse(p);
     if (!mounted || _pickup?.point != p) return;
@@ -1025,13 +1026,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       context: context,
       builder: (c) => AlertDialog(
         key: const ValueKey('home-request-expired'),
-        title: const Text('Request expired'),
+        title: Text(c.t.homeRequestExpired),
         content: Text(
           r.offerMe
-              ? "We couldn't find a driver in time. Try again, perhaps with a higher fare."
-              : "We couldn't find a driver in time. Please try again.",
+              ? c.t.homeRequestExpiredOffer
+              : c.t.homeRequestExpiredRetry,
         ),
-        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: Text(c.t.homeOk))],
       ),
     );
   }
@@ -1374,7 +1375,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
           key: const ValueKey('traffic-unavailable'),
           title: const Text(trafficUnavailableTitle),
           content: const Text(trafficUnavailableMessage),
-          actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(c.t.homeOk))],
         ),
       ));
     }
@@ -1490,16 +1491,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     if (_stops.length >= maxRideStops) return;
     final pick = await showPlaceSearch(
       context,
-      title: 'Add a stop',
+      title: context.t.homeAddStop,
       near: _me ?? _pickup?.point,
       usage: GateUsage.drop,
       // A stop, on the trip it joins.
-      fieldLabel: 'Stop',
+      fieldLabel: context.t.homeStopField,
       routeLine: addStopRouteLine(_pickup, _stops, _drop),
     );
     if (pick == null || !mounted) return;
     final place = pick.place;
-    if (place == null) return showInfo(context, 'Search for the stop by name or address.');
+    if (place == null) return showInfo(context, context.t.homeSearchStopByName);
     // What the trip was before the stop, to show what it adds and to go
     // back to on Cancel.
     final before = (route: _route, ai: _ai, adjust: _adjust, fare: _fareFor(_service), minutes: _basis?.durationMin);
@@ -1529,11 +1530,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         await confirmAddStop(
           context,
           stopName: place.name,
-          extraFare: extra <= 0 ? 'No extra cost' : '+${_fareMoney(extra)}',
+          extraFare: extra <= 0 ? context.t.homeNoExtraCost : context.t.homeExtraCost(_fareMoney(extra)),
           extraMinutes: after.durationMin - (before.minutes ?? after.durationMin),
         );
     if (!mounted || add) return;
-    if (after == null) showInfo(context, "Couldn't work out the route through that stop.");
+    if (after == null) showInfo(context, context.t.homeStopRouteFailed);
     // Cancelled: the trip as it was, without asking for its route again.
     _routeSeq++;
     setState(() {
@@ -1602,7 +1603,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     unawaited(_refreshHere());
     final pick = await showPlaceSearch(
       context,
-      title: 'Enter your route',
+      title: context.t.homeEnterYourRoute,
       near: _me ?? _pickup?.point,
       current: _here,
       usage: GateUsage.drop,
@@ -1623,7 +1624,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     final toPickup = pickup || pick.from;
     if (pick.pickOnMap) {
       setState(() => _pinTarget = toPickup ? _PinTarget.pickup : target);
-      showInfo(context, 'Tap the map to set the ${toPickup ? 'pickup' : 'destination'}');
+      showInfo(context, toPickup ? context.t.homeTapMapPickup : context.t.homeTapMapDestination);
       return;
     }
     // A pickup inside an area that says riders must pick a gate: the gate
@@ -1676,7 +1677,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   Future<void> _onPinDropped(LatLng p) async {
     setState(() {
       _dragged = p;
-      _pickup = Place(name: 'Finding address…', address: '', point: p);
+      _pickup = Place(name: context.t.homeFindingAddress, address: '', point: p);
     });
     if (await _runToGate(p) || !mounted || _pickup?.point != p) return;
     // At a gate: its callout at once, before the address is found.
@@ -1896,7 +1897,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       // The admin left the Later chip on but turned scheduled rides off: the
       // toggle still shows (to match the booking row), so say why Later can't
       // be picked rather than leaving a dead tap.
-      if (mounted) showInfo(context, 'Scheduled rides are not available right now.');
+      if (mounted) showInfo(context, context.t.homeScheduledNotAvailableNow);
       return;
     }
     final at = await _pickLater(c);
@@ -1943,12 +1944,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     Widget? toggle;
     if (laterChip != null) {
       final nowChip = all.where((c) => c.id == bookingChipNowId).firstOrNull;
-      final nowLabel = nowChip != null && nowChip.label.trim().isNotEmpty ? nowChip.label : 'Now';
+      final nowLabel = nowChip != null && nowChip.label.trim().isNotEmpty ? nowChip.label : context.t.homeNow;
       final at = _scheduleAt;
       toggle = NowLaterToggle(
         laterSelected: at != null,
         nowLabel: nowLabel,
-        laterLabel: at != null ? formatPickupChip(at) : (laterChip.label.trim().isEmpty ? 'Later' : laterChip.label),
+        laterLabel: at != null ? formatPickupChip(at) : (laterChip.label.trim().isEmpty ? context.t.homeLater : laterChip.label),
         onNow: _selectNow,
         onLater: () => unawaited(_openLaterFromChip()),
       );
@@ -2075,11 +2076,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
           // Its charges are the place fees, shown on their own above.
           if (!(l.charge && !fees.isEmpty)) '${l.charge ? '+ ' : ''}${l.label}: ${formatMoney(l.amount, _currency)}',
         // A place's (0258) is the fare with its charge: no "Airport" in it.
-        '${(ref.read(airportAreasProvider).value ?? const <AirportArea>[]).any((x) => x.isPlace && x.id == airport.areaId) ? 'Total' : 'Airport fare'}: '
-            '${formatMoney(airport.total, _currency)}',
+        (ref.read(airportAreasProvider).value ?? const <AirportArea>[]).any((x) => x.isPlace && x.id == airport.areaId)
+            ? context.t.homeTotalAmount(formatMoney(airport.total, _currency))
+            : context.t.homeAirportFareAmount(formatMoney(airport.total, _currency)),
       ],
       for (final l in lines) '+ ${l.label}: ${formatMoney(l.amount, _currency)}',
-      if (!fees.isEmpty && airport == null) 'Total: ${formatMoney(_totalWithFees(_service), _currency)}',
+      if (!fees.isEmpty && airport == null) context.t.homeTotalAmount(formatMoney(_totalWithFees(_service), _currency)),
     ].join('\n');
   }
 
@@ -2105,7 +2107,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// "Find a driver · RM 59.00": with place fees on the trip (0324), the
   /// button says what the ride comes to with them.
   String _withFeesTotal(String label) =>
-      _placeFeesFor(_service).isEmpty ? label : '$label · ${formatMoney(_totalWithFees(_service), _currency)}';
+      _placeFeesFor(_service).isEmpty ? label : context.t.homeLabelWithTotal(label, formatMoney(_totalWithFees(_service), _currency));
 
   /// The place fee lines (0324) of [s], as shown before booking.
   List<PlaceFeeRow> _placeFeeRows(RideService s) =>
@@ -2187,16 +2189,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       id: 'place-fees.later',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Place fees at that time'),
+        title: Text(c.t.homePlaceFeesAtThatTime),
         content: Text(
           later.isEmpty
-              ? 'No place fee applies at that pickup time.'
+              ? c.t.homeNoPlaceFeeAtThatTime
               : [for (final l in later.lines) '${l.label}: ${formatMoney(l.amount, _currency)}'].join('\n'),
           key: const ValueKey('place-fees-later'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Book')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.homeCancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(c.t.homeBook)),
         ],
       ),
     );
@@ -2512,8 +2514,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
             payments: _payments,
             autoAccept: _autoAcceptOn,
             entrance: _entrance,
-            pickupName: _pickup?.name ?? 'Pickup',
-            routeLabel: _stops.isEmpty ? (_drop?.name ?? 'Destination') : '${_stops.length + 1} route stops',
+            pickupName: _pickup?.name ?? context.t.homePickup,
+            routeLabel: _stops.isEmpty ? (_drop?.name ?? context.t.homeDestination) : context.t.homeRouteStops('${_stops.length + 1}'),
             onRoute: _drop == null
                 ? null
                 : () => showRouteStopsSheet(context, destinations: [..._stops, _drop!], onChanged: _setDestinations),
@@ -2555,11 +2557,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     if (a == null || b == null || r == null) return;
     final forWhom = _forOtherOn ? bookedFor(_otherName.text, _otherPhone.text) : null;
     if (_forOtherOn && forWhom == null) {
-      showInfo(context, bookForProblem(_otherName.text, _otherPhone.text) ?? "Enter the passenger's details.");
+      showInfo(context, bookForProblem(_otherName.text, _otherPhone.text) ?? context.t.homeEnterPassengerDetails);
       return;
     }
     if (await ref.read(deviceBlockedProvider.future)) {
-      if (mounted) showInfo(context, '$serviceNotAvailable. This device is not permitted to place a request.');
+      if (mounted) showInfo(context, context.t.homeDeviceNotPermitted);
       return;
     }
     if (!(await ref.read(appDisplayProvider.future)).serviceEnabled) {
@@ -2620,14 +2622,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       if (scheduleAt != null) {
         final c = await ref.read(scheduledRidesConfigProvider.future);
         final problem = !c.enabled
-            ? 'Scheduled rides are not available.'
+            ? (mounted ? context.t.homeScheduledNotAvailable : '')
             : pickupTimeProblem(scheduleAt, DateTime.now(), c);
         if (problem != null) {
           if (mounted) showInfo(context, problem);
           return;
         }
       } else if (!_availableNow(_service, rules)) {
-        if (mounted) showInfo(context, '${_service.name} is not available here right now.');
+        if (mounted) showInfo(context, context.t.homeServiceNotAvailableHere(_service.name));
         return;
       }
       final offerMe = _biddingFor(_service, rules: rules, fallback: regionOn);
@@ -2703,7 +2705,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
           ref,
           accountId: businessId,
           company: businessAccountFor(_payment, ref.read(myBusinessAccountsProvider).value ?? const [])?.name ??
-              'your company',
+              context.t.homeYourCompanyLower,
           service: _service.name,
           fare: _fareFor(_service, biddingOn: offerMe),
           pickupAt: scheduleAt,
@@ -2766,7 +2768,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       final later = booked.later;
       final promoSent = _promo;
       if (later != null && promoSent != null && later.promoCode == null && mounted) {
-        showInfo(context, 'Promo ${promoSent.code} was not applied. ${promoReasonText(later.promoError)}');
+        showInfo(context, context.t.homePromoNotApplied(promoSent.code, promoReasonText(later.promoError)));
       }
       if (later != null) {
         ref.invalidate(myScheduledRidesProvider);
@@ -2776,11 +2778,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         _leaveConfirm();
         await showNotice(
           context,
-          title: 'Ride scheduled',
-          message:
-              'Pickup ${pickupLabel(confirmedPickupAt(later, scheduleAt))}'
-              '${later.bookedForName == null ? '' : ' for ${later.bookedForName}'}. '
-              "We'll find your driver before then and let you know.",
+          title: context.t.homeRideScheduled,
+          message: later.bookedForName == null
+              ? context.t.homeScheduledMessage(pickupLabel(confirmedPickupAt(later, scheduleAt)))
+              : context.t.homeScheduledForMessage(pickupLabel(confirmedPickupAt(later, scheduleAt)), later.bookedForName!),
         );
         if (mounted) context.push('/trips/scheduled');
         return;
@@ -2803,7 +2804,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       // dropped and the ride is booked at its full fare.
       final sent = _promo;
       if (sent != null && req.promo == null && mounted) {
-        showInfo(context, 'Promo ${sent.code} was not applied. ${promoReasonText(req.raw['promo_error'] as String?)}');
+        showInfo(context, context.t.homePromoNotApplied(sent.code, promoReasonText(req.raw['promo_error'] as String?)));
       }
       if (mounted) context.push('/ride/${req.id}').then((_) => _checkOngoing());
     } on DuplicateRideRequest catch (e) {
@@ -2817,7 +2818,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       // Nothing was stored and no driver told: the code can't book now, so
       // the booking goes back to an ordinary one for the rider to send.
       ref.read(directBookingProvider.notifier).clear();
-      if (mounted) await showNotice(context, title: "Couldn't book this driver", message: e.toString());
+      if (mounted) await showNotice(context, title: context.t.homeCouldNotBookDriver, message: e.toString());
     } on ServiceUnavailableError catch (e) {
       // The database's own check refused it (0125): the same sheet.
       if (!mounted) return;
@@ -3075,7 +3076,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   Future<DateTime?> _pickLater(ScheduledRidesConfig c) {
     final fee = _schedulingSurchargeFor(_fareFor(_service), c);
     return showPickupTimeSheet(context, c,
-        initial: _scheduleAt, note: fee > 0 ? '+ ${formatMoney(fee, _currency)} scheduling fee' : null);
+        initial: _scheduleAt, note: fee > 0 ? context.t.homeSchedulingFee(formatMoney(fee, _currency)) : null);
   }
 
   /// The advance-booking surcharge previewed before booking (0415): a
@@ -3117,11 +3118,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         context: context,
         builder: (c) => AlertDialog(
           key: const ValueKey('ride-in-progress'),
-          title: const Text('Ride in progress'),
-          content: const Text('You already have a ride in progress. Finish or cancel it before booking another.'),
+          title: Text(c.t.homeRideInProgress),
+          content: Text(c.t.homeRideInProgressMessage),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('OK')),
-            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('View ride')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.homeOk)),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(c.t.homeViewRide)),
           ],
         ),
       );
@@ -3178,7 +3179,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         k: ref.watch(multiHireConfigProvider(k)).value ?? MultiHireConfig(package: k),
     };
     final packages = [
-      if (hc.enabled) (key: hirePackageHourly, label: 'Hourly'),
+      if (hc.enabled) (key: hirePackageHourly, label: context.t.homeHourly),
       for (final c in multis.values)
         if (c.enabled) (key: c.package, label: c.chipLabel),
     ];
@@ -3227,12 +3228,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   /// A stop on a hire's plan (0327): searched for.
   Future<void> _addHireStop() async {
     if (_hireStops.length >= maxRideStops) {
-      showInfo(context, 'A plan has up to $maxRideStops stops.');
+      showInfo(context, context.t.homePlanStopsLimit('$maxRideStops'));
       return;
     }
     final pick = await showPlaceSearch(
       context,
-      title: 'Add a stop to the plan',
+      title: context.t.homeAddStopToPlan,
       near: _pickup?.point ?? _me,
       current: _here,
       usage: GateUsage.drop,
@@ -3241,7 +3242,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     if (pick == null || !mounted) return;
     final place = pick.place;
     if (pick.pickOnMap || place == null) {
-      showInfo(context, 'Search for the stop by its name or address.');
+      showInfo(context, context.t.homeSearchStopByItsName);
       return;
     }
     setState(() => _hireStops.add(place));
@@ -3293,7 +3294,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
   Future<void> _chooseHireDrop() async {
     final pick = await showPlaceSearch(
       context,
-      title: 'Where to? (optional)',
+      title: context.t.homeWhereToOptional,
       near: _pickup?.point ?? _me,
       current: _here,
       usage: GateUsage.drop,
@@ -3305,7 +3306,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     if (pick.pickOnMap) {
       // 0327: dropped on the map as well as searched for.
       setState(() => _pinTarget = _PinTarget.hireDrop);
-      showInfo(context, 'Tap the map to set the drop-off');
+      showInfo(context, context.t.homeTapMapDropOff);
       return;
     }
     if (place == null) return;
@@ -3331,10 +3332,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
           if (!mounted) return;
           await showNotice(
             context,
-            title: 'Hire booked',
-            message: 'Pickup ${pickupLabel(confirmedPickupAt(later, at))} · ${hireTitle(b.hours)}'
-                '${later.bookedForName == null ? '' : ' for ${later.bookedForName}'}. '
-                "We'll find your driver before then and let you know.",
+            title: context.t.homeHireBooked,
+            message: later.bookedForName == null
+                ? context.t.homeHireScheduledMessage(pickupLabel(confirmedPickupAt(later, at)), hireTitle(b.hours))
+                : context.t.homeHireScheduledForMessage(
+                    pickupLabel(confirmedPickupAt(later, at)), hireTitle(b.hours), later.bookedForName!),
           );
           if (mounted) context.push('/trips/scheduled');
           return;
@@ -3379,10 +3381,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         if (!mounted || m == null) return;
         await showNotice(
           context,
-          title: '${m.title} booked',
-          message: '${m.span}. '
-              '${m.paymentText((v) => formatMoney(v, _currency, v == v.roundToDouble() ? 0 : 2))}. '
-              "We'll find your driver before then and let you know.",
+          title: context.t.homePackageBooked(m.title),
+          message: context.t.homePackageBookedMessage(
+            m.span,
+            m.paymentText((v) => formatMoney(v, _currency, v == v.roundToDouble() ? 0 : 2)),
+          ),
         );
         if (!mounted) return;
         setState(_hireStops.clear);
@@ -3411,7 +3414,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     if (a == null) return;
     final forWhom = _forOtherOn ? bookedFor(_otherName.text, _otherPhone.text) : null;
     if (_forOtherOn && forWhom == null) {
-      showInfo(context, bookForProblem(_otherName.text, _otherPhone.text) ?? "Enter the passenger's details.");
+      showInfo(context, bookForProblem(_otherName.text, _otherPhone.text) ?? context.t.homeEnterPassengerDetails);
       return;
     }
     if (at == null && forWhom == null && _ongoing != null) {
@@ -3419,7 +3422,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
       return;
     }
     if (await ref.read(deviceBlockedProvider.future)) {
-      if (mounted) showInfo(context, '$serviceNotAvailable. This device is not permitted to place a request.');
+      if (mounted) showInfo(context, context.t.homeDeviceNotPermitted);
       return;
     }
     if (!(await ref.read(appDisplayProvider.future)).serviceEnabled) {
@@ -3438,7 +3441,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     }
     if (at != null && bookHireDays == null) {
       final c = await ref.read(scheduledRidesConfigProvider.future);
-      final problem = !c.enabled ? 'Scheduled rides are not available.' : pickupTimeProblem(at, DateTime.now(), c);
+      final problem = !c.enabled ? (mounted ? context.t.homeScheduledNotAvailable : '') : pickupTimeProblem(at, DateTime.now(), c);
       if (problem != null) {
         if (mounted) showInfo(context, problem);
         return;
@@ -3456,7 +3459,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
         ref,
         accountId: businessId,
         company: businessAccountFor(payment, ref.read(myBusinessAccountsProvider).value ?? const [])?.name ??
-            'your company',
+            context.t.homeYourCompanyLower,
         service: service.name,
         fare: fare,
         pickupAt: at,
@@ -3597,9 +3600,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
     void comingSoon(String body) => showAppDialog<void>(id: 'home.coming-soon',
           context: context,
           builder: (c) => AlertDialog(
-            title: const Text('Coming Soon'),
+            title: Text(c.t.homeComingSoon),
             content: Text(body),
-            actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+            actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(c.t.homeOk))],
           ),
         );
     void whereTo() => serviceOn ? _choose(_PinTarget.drop) : comingSoon(serviceComingSoonMessage);
@@ -3669,7 +3672,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
             key: const ValueKey('home-pickup-row'),
             contentPadding: EdgeInsets.zero,
             leading: Icon(Icons.trip_origin, color: Colors.green.shade700),
-            title: Text(_pickup?.name ?? 'Set pickup'),
+            title: Text(_pickup?.name ?? context.t.homeSetPickupShort),
             onTap: () => _choose(_PinTarget.pickup),
           ));
         case HomeSectionType.upcoming when s.on:
@@ -4087,7 +4090,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
                   labelAbovePin(
                     _pickup!.point,
                     GateCallout(
-                      name: _pickupDoor?.name ?? 'Any gate',
+                      name: _pickupDoor?.name ?? context.t.homeAnyGate,
                       onTap: _openGatePicker,
                       // The place's type icon on the map (0264).
                       leading: PlaceTypeIcon(type: _areaType(_gateArea!.area), size: 32),
@@ -4142,13 +4145,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
               elevation: 3,
               child: ListTile(
                 leading: const Icon(Icons.touch_app),
-                title: Text('Tap the map to set the ${switch (_pinTarget) {
-                  _PinTarget.pickup => 'pickup',
-                  _PinTarget.hireDrop => 'drop-off',
-                  _ => 'destination',
-                }}'),
+                title: Text(switch (_pinTarget) {
+                  _PinTarget.pickup => context.t.homeTapMapPickup,
+                  _PinTarget.hireDrop => context.t.homeTapMapDropOff,
+                  _ => context.t.homeTapMapDestination,
+                }),
                 trailing: IconButton(
-                  tooltip: 'Stop picking on the map',
+                  tooltip: context.t.homeStopPickingOnMap,
                   icon: const Icon(Icons.close),
                   onPressed: () => setState(() => _pinTarget = _PinTarget.none),
                 ),
@@ -4197,7 +4200,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
                     builder: (context) => FloatingActionButton.small(
                       key: const ValueKey('home-menu'),
                       heroTag: 'home-menu',
-                      tooltip: 'Menu',
+                      tooltip: context.t.homeMenu,
                       onPressed: () => SideMenuHost.of(context)?.open(),
                       child: const Icon(Icons.menu),
                     ),
@@ -4325,7 +4328,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
               elevation: 3,
               child: IconButton(
                 key: const ValueKey('confirm-back'),
-                tooltip: 'Back',
+                tooltip: context.t.homeBack,
                 icon: const Icon(Icons.arrow_back),
                 onPressed: _backFromConfirm,
               ),
@@ -4344,7 +4347,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
               elevation: 3,
               child: IconButton(
                 key: const ValueKey('confirm-back'),
-                tooltip: 'Back',
+                tooltip: context.t.homeBack,
                 icon: const Icon(Icons.arrow_back),
                 onPressed: _backFromConfirm,
               ),
@@ -4418,7 +4421,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
                 context,
                 _payment,
                 payments: _payments,
-                coinTitle: showCoin ? 'Use GET.coin' : null,
+                coinTitle: showCoin ? context.t.homeUseGetCoin : null,
                 coinSubtitleFor: !showCoin
                     ? null
                     : (on) => fareCoinSubtitle(
@@ -4434,14 +4437,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
               if (p != null && mounted) setState(() => _paymentPick = p);
             },
             // Offers only come where bidding is on for this service.
-            autoAcceptLabel: layout.showAutoAccept && _biddingFor(_service) ? 'Auto-accept offer of ${_fareMoney(_fareFor(_service))}' : null,
+            autoAcceptLabel: layout.showAutoAccept && _biddingFor(_service) ? context.t.homeAutoAcceptOffer(_fareMoney(_fareFor(_service))) : null,
             autoAccept: _autoAccept,
             onAutoAccept: (v) => setState(() => _autoAccept = v),
             label: _withFeesTotal(_forOtherOn
-                ? 'Find a driver for ${otherName.isEmpty ? 'someone else' : otherName}'
+                ? context.t.homeFindDriverFor(otherName.isEmpty ? context.t.homeSomeoneElse : otherName)
                 : direct != null
-                ? 'Book ${direct.driverName}'
-                : 'Find a driver'),
+                ? context.t.homeBookDriver(direct.driverName)
+                : context.t.homeFindDriver),
             onFind: _booking ||
                     _routing ||
                     _basis == null ||
@@ -4652,14 +4655,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with SingleTickerProvid
                       child: Row(children: [
                         IconButton(
                           key: const ValueKey('confirm-back'),
-                          tooltip: 'Back',
+                          tooltip: context.t.homeBack,
                           icon: const Icon(Icons.arrow_back),
                           onPressed: _backFromConfirm,
                         ),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            'Choose your ride',
+                            context.t.homeChooseYourRide,
                             style: Theme.of(context).textTheme.titleMedium,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -4947,7 +4950,7 @@ class _BookingPanel extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.local_taxi),
               title: Text(ongoing!.status.label),
-              subtitle: Text('${ongoing!.pickupLabel} to ${ongoing!.dropLabel}',
+              subtitle: Text(context.t.homeFromTo(ongoing!.pickupLabel, ongoing!.dropLabel),
                   maxLines: 1, overflow: TextOverflow.ellipsis),
               trailing: const Icon(Icons.chevron_right),
               onTap: onOpenOngoing,
@@ -4960,8 +4963,8 @@ class _BookingPanel extends StatelessWidget {
             key: ValueKey('for-other-${r.id}'),
             child: ListTile(
               leading: const Icon(Icons.person_pin_circle_outlined),
-              title: Text('For ${r.passengerName} · ${r.status.label}'),
-              subtitle: Text('${r.pickupLabel} to ${r.dropLabel}', maxLines: 1, overflow: TextOverflow.ellipsis),
+              title: Text(context.t.homeForPassengerStatus(r.passengerName, r.status.label)),
+              subtitle: Text(context.t.homeFromTo(r.pickupLabel, r.dropLabel), maxLines: 1, overflow: TextOverflow.ellipsis),
               trailing: const Icon(Icons.chevron_right),
               onTap: onOpenRide == null ? null : () => onOpenRide!(r),
             ),
@@ -4975,13 +4978,13 @@ class _BookingPanel extends StatelessWidget {
         // The confirm step (Expo ride-confirm): the addresses are on the
         // map, so the sheet opens on the vehicles.
         if (idle == null && drop == null) ...[
-          Text('Where are you going?', style: t.textTheme.titleLarge),
+          Text(context.t.homeWhereAreYouGoing, style: t.textTheme.titleLarge),
           const SizedBox(height: 12),
           Card(
             child: Column(children: [
               ListTile(
                 leading: Icon(Icons.trip_origin, color: Colors.green.shade700),
-                title: Text(pickup?.name ?? 'Set pickup'),
+                title: Text(pickup?.name ?? context.t.homeSetPickupShort),
                 subtitle: pickup == null
                     ? null
                     : Text(pickup!.address, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -4990,7 +4993,7 @@ class _BookingPanel extends StatelessWidget {
               const Divider(indent: 56),
               ListTile(
                 leading: Icon(Icons.location_on, color: Colors.red.shade700),
-                title: const Text('Where to?'),
+                title: Text(context.t.homeWhereTo),
                 onTap: onDrop,
               ),
             ]),
@@ -5110,7 +5113,7 @@ class RouteBasisLine extends StatelessWidget {
     final t = Theme.of(context);
     final a = ai;
     final source = a == null ? null : EstimateSource.of(a);
-    final traffic = source == null ? null : (source.withTraffic ? 'with traffic' : 'without live traffic');
+    final traffic = source == null ? null : (source.withTraffic ? context.t.homeWithTraffic : context.t.homeWithoutLiveTraffic);
     final asChip = trafficChip && a != null;
     final base = a == null
         ? '${formatDistance(route.distanceKm)} · ${formatDuration(route.durationMin)}'
@@ -5137,12 +5140,12 @@ class RouteBasisLine extends StatelessWidget {
     final tipMessage = source == null
         ? ''
         : deviceWaze
-            ? 'Distance read on your phone from Waze, priced on our server'
+            ? context.t.homeWazeDeviceTip
             : source.explainer;
     final spoken = source == null
         ? ''
         : deviceWaze
-            ? 'Waze estimate read on your device. Distance read on your phone from Waze, priced on our server'
+            ? context.t.homeWazeDeviceSpoken
             : '${source.spoken}. ${source.explainer}';
     Widget explained(Widget chip, {required String label}) => Tooltip(
           message: tipMessage,
@@ -5307,9 +5310,9 @@ class _WhoRiding extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Book for someone else', style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                Text(context.t.homeBookForSomeoneElse, style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
                 Text(
-                  who == null ? 'Their name and phone go to the driver' : '${who.name} · ${who.phone}',
+                  who == null ? context.t.homeBookForSomeoneElseHint : '${who.name} · ${who.phone}',
                   key: const ValueKey('book-for-who'),
                   style: t.textTheme.bodySmall,
                   maxLines: 2,
@@ -5321,7 +5324,7 @@ class _WhoRiding extends StatelessWidget {
           if (who != null)
             IconButton(
               key: const ValueKey('book-for-edit'),
-              tooltip: "Edit passenger's details",
+              tooltip: context.t.homeEditPassengerDetails,
               visualDensity: VisualDensity.compact,
               icon: Icon(Icons.edit_outlined, size: 18, color: t.colorScheme.onSurfaceVariant),
               onPressed: () => _ask(context),

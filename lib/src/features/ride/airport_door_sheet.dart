@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/airport_queue.dart';
 import '../../core/format.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/page_style_host.dart';
 import '../../widgets/storage_image.dart';
 
@@ -111,13 +112,15 @@ class _AirportDoorSheetState extends State<AirportDoorSheet> {
         children: [
           Text(
             _pickup
-                ? 'Where should the driver pick you up?'
-                : 'Which door are you going to?',
+                ? context.t.placesAirportPickupQuestion
+                : context.t.placesAirportDropQuestion,
             style: t.textTheme.titleMedium,
           ),
           const SizedBox(height: 2),
           Text(
-            '${widget.airportName} · ${_pickup ? 'pickup' : 'drop-off'}',
+            _pickup
+                ? context.t.placesAirportNamePickup(widget.airportName)
+                : context.t.placesAirportNameDropOff(widget.airportName),
             style: t.textTheme.bodySmall?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
@@ -158,7 +161,7 @@ class _AirportDoorSheetState extends State<AirportDoorSheet> {
                 children: [
                   Expanded(
                     child: Text(
-                      charge.name.isEmpty ? 'Airport fee' : charge.name,
+                      charge.name.isEmpty ? context.t.placesAirportFee : charge.name,
                     ),
                   ),
                   Text(
@@ -172,7 +175,7 @@ class _AirportDoorSheetState extends State<AirportDoorSheet> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Added to your fare',
+              context.t.placesAddedToFare,
               style: t.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -182,7 +185,7 @@ class _AirportDoorSheetState extends State<AirportDoorSheet> {
           FilledButton(
             key: const ValueKey('airport-door-confirm'),
             onPressed: picked == null ? null : () => widget.onDone(picked),
-            child: Text(_pickup ? 'Confirm pickup' : 'Confirm drop-off'),
+            child: Text(_pickup ? context.t.placesConfirmPickup : context.t.placesConfirmDropOff),
           ),
         ],
       ),
@@ -264,15 +267,16 @@ class AirportGuideViewer extends StatefulWidget {
     required this.door,
     required this.onBack,
     required this.onPickHere,
-    this.doneLabel = 'Pick up here',
-    this.backLabel = 'Pickup doors',
+    this.doneLabel,
+    this.backLabel,
   });
   final AirportDoor door;
   final VoidCallback onBack;
   final VoidCallback onPickHere;
 
-  /// The last step's button, and the way back (after booking: "Done", "Close").
-  final String doneLabel, backLabel;
+  /// The last step's button, and the way back (after booking: "Done", "Close");
+  /// "Pick up here" and "Pickup doors" when not given.
+  final String? doneLabel, backLabel;
 
   @override
   State<AirportGuideViewer> createState() => _AirportGuideViewerState();
@@ -290,8 +294,8 @@ class _AirportGuideViewerState extends State<AirportGuideViewer> {
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('No steps yet.'),
-          TextButton(onPressed: widget.onBack, child: const Text('Back')),
+          Text(context.t.placesNoStepsYet),
+          TextButton(onPressed: widget.onBack, child: Text(context.t.placesBack)),
         ],
       );
     }
@@ -311,12 +315,12 @@ class _AirportGuideViewerState extends State<AirportGuideViewer> {
             ),
             onPressed: widget.onBack,
             icon: const Icon(Icons.chevron_left),
-            label: Text(widget.backLabel),
+            label: Text(widget.backLabel ?? context.t.placesPickupDoors),
           ),
         ),
         Text(widget.door.name, style: t.textTheme.titleMedium),
         Text(
-          'Step ${i + 1} of ${steps.length}',
+          context.t.placesStepOf('${i + 1}', '${steps.length}'),
           key: const ValueKey('airport-guide-step'),
           style: t.textTheme.bodySmall?.copyWith(
             color: scheme.onSurfaceVariant,
@@ -331,7 +335,7 @@ class _AirportGuideViewerState extends State<AirportGuideViewer> {
               color: scheme.surfaceContainerHighest,
               child: s.photo == null
                   ? Center(
-                      child: Text('No photo', style: t.textTheme.bodySmall),
+                      child: Text(context.t.placesNoPhoto, style: t.textTheme.bodySmall),
                     )
                   : StorageImage(
                       s.photo!,
@@ -345,7 +349,7 @@ class _AirportGuideViewerState extends State<AirportGuideViewer> {
         ),
         const SizedBox(height: 8),
         Text(
-          s.text.isEmpty ? '(no text yet)' : s.text,
+          s.text.isEmpty ? context.t.placesNoTextYet : s.text,
           style: t.textTheme.bodyMedium?.copyWith(height: 1.45),
         ),
         const SizedBox(height: 8),
@@ -373,7 +377,7 @@ class _AirportGuideViewerState extends State<AirportGuideViewer> {
               child: OutlinedButton(
                 key: const ValueKey('airport-guide-prev'),
                 onPressed: i == 0 ? null : () => setState(() => _step = i - 1),
-                child: const Text('Back'),
+                child: Text(context.t.placesBack),
               ),
             ),
             const SizedBox(width: 8),
@@ -382,12 +386,12 @@ class _AirportGuideViewerState extends State<AirportGuideViewer> {
                   ? FilledButton(
                       key: const ValueKey('airport-guide-done'),
                       onPressed: widget.onPickHere,
-                      child: Text(widget.doneLabel),
+                      child: Text(widget.doneLabel ?? context.t.placesPickUpHere),
                     )
                   : FilledButton(
                       key: const ValueKey('airport-guide-next'),
                       onPressed: () => setState(() => _step = i + 1),
-                      child: const Text('Next'),
+                      child: Text(context.t.placesNext),
                     ),
             ),
           ],

@@ -112,19 +112,19 @@ flutter build macos | windows | linux
 
 CI (`.github/workflows/flutter.yml`) analyses, tests and builds every platform.
 
-## Deploy (web → Vercel)
+## Deploy (web → GET.host, Vercel as standby)
 
-Production is **https://getride.my**. `www.getride.my` redirects there, and `getride-snowy.vercel.app` is the project's own Vercel address for the same deployment. Both domains are attached in the Vercel project (Settings → Domains), so no workflow names them: every production deploy is served on them automatically. The privacy policy is a plain static page, `web/privacy.html`, served at https://getride.my/privacy; the apps and the store listings link to it.
+Production is **https://www.getride.my**, served by GET.host on the office Mac mini: `getride.my` redirects to it, `app.getride.my` is the web app, and every pull request from a branch of this repository gets a preview at `pr-<number>-get-ride.getcdn.link`. How it is built, set up and reached, and how to go back to Vercel, is in [deploy/web/README.md](deploy/web/README.md). The privacy policy is a plain static page, `web/privacy.html`, served at https://www.getride.my/privacy; the apps and the store listings link to it.
 
-Deploying is the last step of CI. Every push to `main` whose `flutter analyze` and tests pass (`.github/workflows/flutter.yml`) runs `.github/workflows/deploy-web.yml`, which builds the web app and uploads it to Vercel **production**. Other branches and pull requests get the checks only: the team is on Vercel's free plan (100 deployments a day, shared with every project on the team), and per-branch previews used that up. Running *Deploy web* by hand on another branch still makes a preview. Vercel has no Flutter builder, so the site is built in GitHub Actions and shipped prebuilt (`vercel deploy --prebuilt`); every unknown path falls back to `index.html` so deep links reach the router. It can also be run by hand from the Actions tab (*Deploy web*).
+Vercel still receives every production deploy, as the way back, and `getride-snowy.vercel.app` is its own address for it. getride.my's domains stay attached in the Vercel project (Settings → Domains) for that reason.
+
+Deploying is the last step of CI. Every push to `main` whose `flutter analyze` and tests pass (`.github/workflows/flutter.yml`) runs `.github/workflows/deploy-web.yml`, which asks GET.host to build and deploy that commit (the `GETHOST_DEPLOY_URL` secret) and builds and uploads the same commit to Vercel **production**, the standby. Other branches and pull requests get the checks only: the team is on Vercel's free plan (100 deployments a day, shared with every project on the team), and per-branch previews used that up. Running *Deploy web* by hand on another branch still makes a preview. Vercel has no Flutter builder, so the site is built in GitHub Actions and shipped prebuilt (`vercel deploy --prebuilt`); every unknown path falls back to `index.html` so deep links reach the router. It can also be run by hand from the Actions tab (*Deploy web*).
 
 The only credential is the `VERCEL_TOKEN` repository secret. The team and project ids (`team_EBG91tunYkCckYh5bCELGRU3`, `prj_P1tZDFvZfEFMT7z84MtAVd1sa80b`) are identifiers, so they are written into the workflow; a `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID` secret or variable overrides them. Vercel's own Git deployments should stay off for the project (Settings → Git), since they cannot build Flutter and would publish an empty site.
 
-Web Analytics and Speed Insights are wired into `web/index.html` as Vercel's script tags (the non-npm forms of `@vercel/analytics` and `@vercel/speed-insights`); turn each on in the project's **Analytics** / **Speed Insights** tab and it starts reporting from the next deploy. The web app uses real path URLs (`/rides`, not `/#/rides`; `usePathUrlStrategy()` in `lib/main.dart`), so Analytics reports each screen separately; old `/#/…` links are rewritten to their path on load.
+Visitor stats are Umami on the office server (`deploy/nas-stats`, `web/stats.js`); Vercel's Web Analytics and Speed Insights were removed when the site moved to GET.host. The web app uses real path URLs (`/rides`, not `/#/rides`; `usePathUrlStrategy()` in `lib/main.dart`); old `/#/…` links are rewritten to their path on load.
 
 Until all three are set, the workflow skips the deploy and leaves a notice instead of failing. It can also be run by hand from the Actions tab (**Run workflow**), which deploys `main` to production and any other branch as a preview.
-
-The same site can be served by GET.host on the office Mac mini, with a preview per pull request: `deploy/web/Dockerfile` builds it into an nginx image that answers like Vercel does. Setup, the move of getride.my and the way back are in [deploy/web/README.md](deploy/web/README.md). Until DNS is switched, Vercel stays production.
 
 ## Release (App Store / Google Play)
 

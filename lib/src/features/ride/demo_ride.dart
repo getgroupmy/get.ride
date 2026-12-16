@@ -11,6 +11,7 @@ import '../../core/demo_mode.dart';
 import '../../core/format.dart';
 import '../../data/app_display_repository.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/map_sheet_layout.dart';
 import '../../widgets/ride_map.dart';
@@ -101,9 +102,9 @@ class DemoChip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
     decoration: BoxDecoration(color: const Color(0xFF7C3AED), borderRadius: BorderRadius.circular(6)),
-    child: const Text(
-      'DEMO',
-      style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800),
+    child: Text(
+      context.t.placesDemoMark,
+      style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800),
     ),
   );
 }
@@ -234,9 +235,9 @@ class _DemoTripScreenState extends ConsumerState<DemoTripScreen> {
     };
     final words = demoTripWords(a.module, driver: o.name, pickup: a.pickupName, drop: a.dropName);
     final (title, detail) = switch (now.phase) {
-      DemoPhase.arriving => ('Driver is on the way', words.arriving),
-      DemoPhase.arrived => ('Driver has arrived', words.arrived),
-      DemoPhase.onTrip => ('On the way', words.onTrip),
+      DemoPhase.arriving => (context.t.placesDemoDriverOnTheWay, words.arriving),
+      DemoPhase.arrived => (context.t.placesDemoDriverArrived, words.arrived),
+      DemoPhase.onTrip => (context.t.placesDemoOnTheWay, words.onTrip),
       DemoPhase.completed => (words.done, words.doneDetail),
     };
     // The store review account (0333) tries chat, calls and SOS here too,
@@ -254,7 +255,7 @@ class _DemoTripScreenState extends ConsumerState<DemoTripScreen> {
           if (review)
             IconButton(
               key: const ValueKey('demo-trip-sos'),
-              tooltip: 'SOS · Emergency',
+              tooltip: context.t.placesSosEmergency,
               color: const Color(0xFFE53935),
               icon: const Icon(Icons.sos),
               onPressed: () => showDemoSos(context, ref),
@@ -290,29 +291,29 @@ class _DemoTripScreenState extends ConsumerState<DemoTripScreen> {
                       onPressed: () =>
                           openDemoChat(context, peer: courier ? DemoPeer.courier : DemoPeer.driver, name: o.name),
                       icon: const Icon(Icons.chat_bubble_outline),
-                      label: const Text('Chat'),
+                      label: Text(context.t.placesChat),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: OutlinedButton.icon(
                       key: const ValueKey('demo-trip-call'),
-                      onPressed: () => openDemoCall(context, name: o.name, role: courier ? 'Courier' : 'Driver'),
+                      onPressed: () => openDemoCall(context, name: o.name, role: courier ? context.t.placesCourier : context.t.placesDriver),
                       icon: const Icon(Icons.call_outlined),
-                      label: const Text('Call'),
+                      label: Text(context.t.placesCall),
                     ),
                   ),
                 ]),
-              Text('This is a demo trip: no driver is coming and nothing is charged.', style: t.textTheme.bodySmall),
+              Text(context.t.placesDemoTripNote, style: t.textTheme.bodySmall),
               if (now.phase == DemoPhase.completed) ...[
                 // The store review account (0333) pays its demo wallet,
                 // rates and gets a receipt, as a rider would.
                 if (ref.watch(storeReviewProvider)) ...[
                   const SizedBox(height: 12),
-                  DemoTripFinish(fare: o.price, driver: o.name, route: '${a.pickupName} to ${a.dropName}'),
+                  DemoTripFinish(fare: o.price, driver: o.name, route: context.t.placesDemoRoute(a.pickupName, a.dropName)),
                 ],
                 const SizedBox(height: 12),
-                FilledButton(onPressed: () => context.go('/'), child: const Text('Done')),
+                FilledButton(onPressed: () => context.go('/'), child: Text(context.t.placesDone)),
               ],
             ],
           ),

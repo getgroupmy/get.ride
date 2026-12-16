@@ -6,6 +6,7 @@ import '../../core/avatar.dart';
 import '../../core/date_order.dart' show formatStoredDateForUser;
 import '../../core/rider_id_gate.dart';
 import '../../data/models.dart' show Profile;
+import '../../l10n/l10n.dart';
 import '../../data/rider_id_gate_repository.dart' show idCheckPendingProvider, riderIdGateConfigProvider;
 import '../ride/rider_id_gate_flow.dart' show runIdVerification;
 import '../../data/identity_repository.dart' show recordProfileSelfie;
@@ -88,8 +89,8 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
       context,
       ref,
       rule,
-      verifiedMessage: "You're verified.",
-      pendingMessage: 'Thanks. Your ID is with our team for a quick check.',
+      verifiedMessage: context.t.accountYoureVerifiedDot,
+      pendingMessage: context.t.accountIdWithTeam,
     );
     if (!mounted) return;
     ref.invalidate(profileProvider);
@@ -131,76 +132,73 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
           child: ListTile(leading: CircleAvatar(radius: 16, child: Text('$n')), title: Text(text)),
         );
     final passportOnly = rule.idType == 'passport';
+    final l = context.t;
     final children = <Widget>[
       if (!done) ...[
-        Text('Verify your identity', key: const ValueKey('signup-id-title'), style: t.textTheme.headlineSmall),
+        Text(l.accountVerifyYourIdentity, key: const ValueKey('signup-id-title'), style: t.textTheme.headlineSmall),
         const SizedBox(height: 8),
         Text(
-          '${check == SignupIdCheck.required ? 'Every account is verified before it can book or drive.' : 'Verify now and you can book from day one.'} '
-          'It takes about a minute.',
+          '${check == SignupIdCheck.required ? l.accountIdEveryAccountVerified : l.accountIdVerifyNowBook} '
+          '${l.accountIdTakesAMinute}',
           style: t.textTheme.bodyLarge,
         ),
         const SizedBox(height: 20),
-        step(1, passportOnly ? 'A photo of your passport' : 'A photo of your MyKad or passport'),
-        if (!passportOnly) step(2, 'The back of your MyKad'),
-        step(passportOnly ? 2 : 3,
-            'A live selfie in 3 quick steps: look at the camera, one move, then hold the phone further away. '
-            'The last photo becomes your profile picture.'),
+        step(1, passportOnly ? l.accountIdStepPassport : l.accountIdStepMyKadOrPassport),
+        if (!passportOnly) step(2, l.accountIdStepMyKadBack),
+        step(passportOnly ? 2 : 3, l.accountIdStepSelfie),
         const SizedBox(height: 8),
-        Text('Checked by GET.eKYC. Your ID is seen only by GET.ride\'s team, and the photos are kept 7 days to '
-            'improve the checks.', style: muted),
+        Text(l.accountIdCheckedBy, style: muted),
         const SizedBox(height: 24),
         BusyButton.filled(
           key: const ValueKey('signup-id-start'),
           onPressed: _checking ? null : () => _verify(rule),
-          child: const Text('Start'),
+          child: Text(l.accountStart),
         ),
         if (check == SignupIdCheck.optional)
           TextButton(
             key: const ValueKey('signup-id-skip'),
             onPressed: _checking ? null : _done,
-            child: const Text('Skip for now'),
+            child: Text(l.accountSkipForNow),
           ),
       ] else if (_verified == true) ...[
         Icon(Icons.verified, size: 72, color: t.colorScheme.primary),
         const SizedBox(height: 8),
-        Text("You're verified", key: const ValueKey('signup-id-verified'), textAlign: TextAlign.center,
+        Text(l.accountYoureVerified, key: const ValueKey('signup-id-verified'), textAlign: TextAlign.center,
             style: t.textTheme.headlineSmall),
         const SizedBox(height: 4),
-        Text('We filled these in from your ID.', textAlign: TextAlign.center, style: muted),
+        Text(l.accountFilledFromId, textAlign: TextAlign.center, style: muted),
         const SizedBox(height: 16),
         if ((p?.avatarUrl ?? '').isNotEmpty)
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: CircleAvatar(radius: 28, backgroundImage: NetworkImage(p!.avatarUrl!)),
-            title: const Text('Your step-back photo is now your profile picture.'),
+            title: Text(l.accountStepBackPhoto),
           ),
         _details(p, muted),
         const SizedBox(height: 4),
-        Text('Saved to your profile. Your ID, date of birth and gender can only be changed by our team.',
+        Text(l.accountSavedToProfileLocked,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
         const SizedBox(height: 20),
         FilledButton(
           key: const ValueKey('signup-id-continue'),
           onPressed: _done,
-          child: Text(widget.next == driverSignupLanding ? 'Continue to partner registration' : 'Start booking'),
+          child: Text(widget.next == driverSignupLanding ? l.accountContinuePartnerRegistration : l.accountStartBooking),
         ),
       ] else ...[
         Icon(Icons.hourglass_top, size: 64, color: t.colorScheme.tertiary),
         const SizedBox(height: 8),
-        Text('Sent for review', key: const ValueKey('signup-id-review'), textAlign: TextAlign.center,
+        Text(l.accountSentForReview, key: const ValueKey('signup-id-review'), textAlign: TextAlign.center,
             style: t.textTheme.headlineSmall),
         const SizedBox(height: 8),
         Text(
-          "Our team checks IDs quickly and we'll let you know. You can look around the app, but "
-          '${widget.next == driverSignupLanding ? 'you can go online' : 'booking opens'} once you\'re verified.',
+          widget.next == driverSignupLanding ? l.accountReviewBodyDriver : l.accountReviewBodyRider,
           textAlign: TextAlign.center,
           style: muted,
         ),
         // The details read off the ID, once the person confirmed them (0472).
         if ((p?.idNumber ?? '').trim().isNotEmpty) ...[
           const SizedBox(height: 16),
-          Text('Saved to your profile', key: const ValueKey('signup-id-saved'), style: t.textTheme.titleSmall),
+          Text(l.accountSavedToProfile, key: const ValueKey('signup-id-saved'), style: t.textTheme.titleSmall),
           const SizedBox(height: 4),
           _details(p, muted),
         ],
@@ -208,7 +206,7 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
         FilledButton(
           key: const ValueKey('signup-id-continue'),
           onPressed: _done,
-          child: Text(widget.next == driverSignupLanding ? 'Continue to partner registration' : 'Look around'),
+          child: Text(widget.next == driverSignupLanding ? l.accountContinuePartnerRegistration : l.accountLookAround),
         ),
       ],
     ];
@@ -219,7 +217,7 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
             ? null
             : IconButton(
                 key: const ValueKey('signup-id-close'),
-                tooltip: 'Close',
+                tooltip: l.accountClose,
                 icon: const Icon(Icons.close),
                 onPressed: _checking ? null : () => _later(check),
               ),
@@ -240,12 +238,15 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
       padding: const EdgeInsets.all(12),
       child: Column(children: [
         for (final (label, value) in [
-          ('Name', p?.name),
-          ('ID number', p?.idNumber),
-          ('Date of birth', p?.birthDate == null ? null : formatStoredDateForUser(p!.birthDate)),
-          ('Gender', switch (p?.gender) { 'male' => 'Male', 'female' => 'Female', _ => null }),
-          ('Nationality', p?.nationality),
-          ('Address', p?.address),
+          (context.t.accountName, p?.name),
+          (context.t.accountIdNumber, p?.idNumber),
+          (context.t.accountDateOfBirth, p?.birthDate == null ? null : formatStoredDateForUser(p!.birthDate)),
+          (
+            context.t.accountGender,
+            switch (p?.gender) { 'male' => context.t.accountMale, 'female' => context.t.accountFemale, _ => null },
+          ),
+          (context.t.accountNationality, p?.nationality),
+          (context.t.accountAddress, p?.address),
         ])
           if ((value ?? '').trim().isNotEmpty)
             Padding(
@@ -268,16 +269,15 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
       context: context,
       builder: (c) => AlertDialog(
         key: const ValueKey('signup-id-later'),
-        title: const Text('Verify later?'),
-        content: const Text('You can look around the app, but booking a ride and driving stay locked until your '
-            'ID is verified. You can verify any time from Book or Drive.'),
+        title: Text(c.t.accountVerifyLater),
+        content: Text(c.t.accountVerifyLaterBody),
         actions: [
           TextButton(
             key: const ValueKey('signup-id-later-yes'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Later'),
+            child: Text(c.t.accountLater),
           ),
-          FilledButton(onPressed: () => Navigator.pop(c, false), child: const Text('Verify now')),
+          FilledButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.accountVerifyNow)),
         ],
       ),
     );
@@ -290,6 +290,7 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
     final p = ref.watch(profileProvider).value;
     final url = p?.avatarUrl;
     final initial = (p?.name?.trim().isNotEmpty ?? false) ? p!.name!.trim()[0].toUpperCase() : '?';
+    final l = context.t;
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -298,7 +299,7 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
         // optional.
         actions: [
           if (widget.next != driverSignupLanding)
-            TextButton(onPressed: _uploading ? null : _done, child: const Text('Skip')),
+            TextButton(onPressed: _uploading ? null : _done, child: Text(l.accountSkip)),
         ],
       ),
       body: SingleChildScrollView(
@@ -308,12 +309,11 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Add a profile photo', style: t.textTheme.headlineSmall),
+              Text(l.accountAddProfilePhoto, style: t.textTheme.headlineSmall),
               const SizedBox(height: 8),
               Text(
-                '${widget.next == driverSignupLanding ? 'Drivers need one to be approved. ' : ''}'
-                'Drivers and passengers see it on your trips. Good lighting, no hat or sunglasses, '
-                'and fill the frame with your face.',
+                '${widget.next == driverSignupLanding ? '${l.accountPhotoDriversNeedOne} ' : ''}'
+                '${l.accountPhotoBody}',
                 style: t.textTheme.bodyLarge,
               ),
               const SizedBox(height: 32),
@@ -340,10 +340,10 @@ class _SignupPhotoScreenState extends ConsumerState<SignupPhotoScreen> {
               BusyButton.outlined(
                 onPressed: _uploading ? null : _pick,
                 icon: const Icon(Icons.photo_camera_outlined),
-                child: Text(url == null ? 'Take a selfie' : 'Take a new selfie'),
+                child: Text(url == null ? l.accountTakeSelfie : l.accountTakeNewSelfie),
               ),
               const SizedBox(height: 12),
-              FilledButton(onPressed: url == null || _uploading ? null : _done, child: const Text('Continue')),
+              FilledButton(onPressed: url == null || _uploading ? null : _done, child: Text(l.accountContinue)),
             ],
           ),
         ),

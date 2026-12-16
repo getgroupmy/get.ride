@@ -3,6 +3,7 @@
 // confirm. A wheel turned to a time that can't be booked rolls back to the
 // nearest one that can.
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 
 import '../../core/pickup_slots.dart';
 import '../../core/scheduled_rides.dart';
@@ -145,11 +146,10 @@ class _PickupTimeSheetState extends State<PickupTimeSheet> {
         t.colorScheme.surfaceContainerLow;
     final muted = t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t, background: sheetFill));
     final rows = pickupWheelRows(MediaQuery.sizeOf(context).height);
-    final days = c.maxDaysAhead == 1 ? '1 day' : '${c.maxDaysAhead} days';
+    final days = c.maxDaysAhead == 1 ? context.t.confirmOneDay : context.t.confirmDays('${c.maxDaysAhead}');
     final footer = c.lateCancelFee > 0
-        ? 'Free cancellation until ${pickupClock(freeCancelUntil(_at, c))}. Your driver will be there at '
-              '${pickupClock(_at)}.'
-        : 'Your driver will be there at ${pickupClock(_at)}. You can cancel before pickup.';
+        ? context.t.confirmFreeCancelUntil(pickupClock(freeCancelUntil(_at, c)), pickupClock(_at))
+        : context.t.confirmDriverThereAt(pickupClock(_at));
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -158,9 +158,9 @@ class _PickupTimeSheetState extends State<PickupTimeSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Choose date and time', style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            Text(context.t.confirmChooseDateTime, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
-            Text('Book your pickup from ${pickupLeadText(c.minLeadMinutes)} to $days ahead.', style: muted),
+            Text(context.t.confirmBookPickupRange(pickupLeadText(c.minLeadMinutes), days), style: muted),
             const SizedBox(height: 16),
             SizedBox(
               height: _rowHeight * rows,
@@ -192,7 +192,7 @@ class _PickupTimeSheetState extends State<PickupTimeSheet> {
                           flex: 3,
                           child: _Wheel(
                             key: const ValueKey('pickup-day-wheel'),
-                            label: 'Day',
+                            label: context.t.confirmWheelDay,
                             controller: _day,
                             labels: [
                               for (var i = _ghosts; i > 0; i--)
@@ -208,7 +208,7 @@ class _PickupTimeSheetState extends State<PickupTimeSheet> {
                           flex: 2,
                           child: _Wheel(
                             key: const ValueKey('pickup-hour-wheel'),
-                            label: 'Hour',
+                            label: context.t.confirmWheelHour,
                             controller: _hour,
                             labels: [for (var h = 1; h <= 12; h++) '$h'],
                             looping: true,
@@ -218,7 +218,7 @@ class _PickupTimeSheetState extends State<PickupTimeSheet> {
                           flex: 2,
                           child: _Wheel(
                             key: const ValueKey('pickup-minute-wheel'),
-                            label: 'Minute',
+                            label: context.t.confirmWheelMinute,
                             controller: _minute,
                             labels: [for (final m in pickupMinutes) m.toString().padLeft(2, '0')],
                             looping: true,
@@ -228,7 +228,7 @@ class _PickupTimeSheetState extends State<PickupTimeSheet> {
                           flex: 2,
                           child: _Wheel(
                             key: const ValueKey('pickup-ampm-wheel'),
-                            label: 'AM or PM',
+                            label: context.t.confirmWheelAmPm,
                             controller: _pm,
                             labels: const ['AM', 'PM'],
                           ),
@@ -267,7 +267,7 @@ class _PickupTimeSheetState extends State<PickupTimeSheet> {
                   textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                 ),
                 onPressed: _confirm,
-                child: const Text('Confirm time'),
+                child: Text(context.t.confirmConfirmTime),
               ),
             ),
           ],

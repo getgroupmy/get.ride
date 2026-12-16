@@ -11,6 +11,7 @@ import '../../data/coin_trade_repository.dart';
 import '../../widgets/image_share.dart';
 import '../../widgets/side_menu_host.dart';
 import 'referral_card.dart';
+import '../../l10n/l10n.dart';
 
 final myReferrerProvider = FutureProvider.autoDispose<MyReferrer?>(
   (ref) => ref.watch(referralRepositoryProvider).myReferrer(),
@@ -29,8 +30,9 @@ class ReferralScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context);
+    final l = context.t;
     return Scaffold(
-      appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Invite friends')),
+      appBar: AppBar(leading: sideMenuLeading(context), title: Text(l.accountInviteFriends)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -40,7 +42,7 @@ class ReferralScreen extends ConsumerWidget {
               value: ref.watch(profileProvider),
               onRetry: () => ref.invalidate(profileProvider),
               data: (p) {
-                if (p == null) return const EmptyState(icon: Icons.card_giftcard, title: 'Sign in to invite friends');
+                if (p == null) return EmptyState(icon: Icons.card_giftcard, title: l.accountSignInToInviteFriends);
                 final code = referralCodeFor(userId: p.id, explicitCode: p.referralCode);
                 final link = referralLink(code);
                 final count = ref.watch(myReferralCountProvider).value;
@@ -72,7 +74,7 @@ class ReferralScreen extends ConsumerWidget {
                                 style: t.textTheme.bodyMedium,
                               ),
                             const SizedBox(height: 16),
-                            Text('Your referral code', style: t.textTheme.labelLarge),
+                            Text(l.accountYourReferralCode, style: t.textTheme.labelLarge),
                             SelectableText(
                               code,
                               key: const ValueKey('referral-code'),
@@ -84,7 +86,7 @@ class ReferralScreen extends ConsumerWidget {
                             if (count != null) ...[
                               const SizedBox(height: 8),
                               Text(
-                                count == 1 ? '1 friend joined with your code' : '$count friends joined with your code',
+                                count == 1 ? l.accountFriendsJoinedOne : l.accountFriendsJoined('$count'),
                                 key: const ValueKey('referral-count'),
                                 style: t.textTheme.bodySmall,
                               ),
@@ -102,31 +104,31 @@ class ReferralScreen extends ConsumerWidget {
                         OutlinedButton.icon(
                           key: const ValueKey('referral-copy-code'),
                           icon: const Icon(Icons.copy),
-                          label: const Text('Copy code'),
-                          onPressed: () => _copy(context, code, 'Referral code copied'),
+                          label: Text(l.accountCopyCode),
+                          onPressed: () => _copy(context, code, l.accountReferralCodeCopied),
                         ),
                         OutlinedButton.icon(
                           key: const ValueKey('referral-copy-invite'),
                           icon: const Icon(Icons.content_paste_go),
-                          label: const Text('Copy invite'),
+                          label: Text(l.accountCopyInvite),
                           onPressed: () =>
-                              _copy(context, referralMessage(code, link), 'Invite copied, paste it to a friend'),
+                              _copy(context, referralMessage(code, link), l.accountInviteCopied),
                         ),
                         Builder(
                           builder: (bc) => FilledButton.icon(
                             key: const ValueKey('referral-share-invite'),
                             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
                             icon: const Icon(Icons.send),
-                            label: const Text('Share invite'),
+                            label: Text(l.accountShareInvite),
                             onPressed: () async {
                               final copied = await ref.read(textSharerProvider)(
                                 referralMessage(code, link),
-                                subject: 'Join me on GET.ride',
+                                subject: l.accountJoinMeSubject,
                                 origin: shareOriginOf(bc),
                               );
                               // No share sheet here (a desktop browser): it went
                               // on the clipboard instead.
-                              if (copied && context.mounted) showInfo(context, 'Invite copied, paste it to a friend');
+                              if (copied && context.mounted) showInfo(context, l.accountInviteCopied);
                             },
                           ),
                         ),
@@ -150,8 +152,8 @@ class ReferralScreen extends ConsumerWidget {
                         child: ListTile(
                           key: const ValueKey('referral-referrer'),
                           leading: const Icon(Icons.verified_outlined),
-                          title: Text(referrer.name == null ? 'Referred' : 'Invited by ${referrer.name}'),
-                          subtitle: referrer.code == null ? null : Text('Joined with code ${referrer.code}'),
+                          title: Text(referrer.name == null ? l.accountReferred : l.accountInvitedBy('${referrer.name}')),
+                          subtitle: referrer.code == null ? null : Text(l.accountJoinedWithCode('${referrer.code}')),
                         ),
                       ),
                     ],

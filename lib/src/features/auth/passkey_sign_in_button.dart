@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/demo_account.dart' show accountGoneMessage;
 import '../../core/sign_in_security.dart';
 import '../../data/session_guard.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import 'passkey/passkey.dart' as pk;
@@ -61,7 +62,7 @@ class _PasskeySignInButtonState extends ConsumerState<PasskeySignInButton> {
       // Signed in: the router moves on by itself. Closing the prompt is a
       // decision, not a failure, so it says nothing.
       if (result.outcome == pk.PasskeyOutcome.failed) {
-        showInfo(context, result.message ?? 'The passkey could not be used. Sign in with your number instead.');
+        showInfo(context, result.message ?? context.t.accountPasskeyFailed);
       }
     } catch (e) {
       if (mounted) showError(context, e);
@@ -84,7 +85,7 @@ class _PasskeySignInButtonState extends ConsumerState<PasskeySignInButton> {
         ),
         onPressed: () => openPasskeyAddress(fix),
         icon: const Icon(Icons.open_in_new),
-        label: const Text('Use a passkey at $passkeyHost'),
+        label: Text(context.t.accountUsePasskeyAt(passkeyHost)),
       );
     }
     // The secondary way in, outlined: "Continue with phone" is the filled
@@ -103,7 +104,7 @@ class _PasskeySignInButtonState extends ConsumerState<PasskeySignInButton> {
               child: CircularProgressIndicator(strokeWidth: 2, color: t.colorScheme.primary),
             )
           : const Icon(Icons.how_to_reg_outlined),
-      label: const Text('Continue with passkey'),
+      label: Text(context.t.accountContinueWithPasskey),
     );
   }
 }
@@ -135,7 +136,7 @@ class SignedOutElsewhereNote extends StatelessWidget {
                 style: TextStyle(color: t.colorScheme.onSecondaryContainer),
               ),
               trailing: IconButton(
-                tooltip: 'Dismiss',
+                tooltip: context.t.accountDismiss,
                 icon: Icon(Icons.close, color: t.colorScheme.onSecondaryContainer),
                 onPressed: () {
                   signedOutElsewhere.value = false;

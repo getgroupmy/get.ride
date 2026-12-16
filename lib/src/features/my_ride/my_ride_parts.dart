@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/my_ride.dart';
 import '../../data/models.dart';
 import '../../data/my_ride_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/net_image.dart';
@@ -86,8 +87,11 @@ String addFavouriteMessage(AddFavouriteError e, {Duration? retryAfter}) =>
     ? 'Too many codes tried. Try again in ${myRideWait(retryAfter)}.'
     : e.message;
 
-/// "Opens to all nearby drivers in 42s".
-String myRideOpensIn(Duration left) => 'Opens to all nearby drivers in ${(left.inMilliseconds / 1000).ceil()}s';
+/// "Opens to all nearby drivers in 42s"; in the app's language when [l] is given.
+String myRideOpensIn(Duration left, [AppLocalizations? l]) {
+  final s = '${(left.inMilliseconds / 1000).ceil()}';
+  return l?.myRideOpensIn(s) ?? 'Opens to all nearby drivers in ${s}s';
+}
 
 const myRideUnavailableMessage = "My Ride isn't available yet. Please check back later.";
 
@@ -119,10 +123,10 @@ class MyRideStatusChip extends StatelessWidget {
     final dark = t.brightness == Brightness.dark;
     final d = driver;
     final (label, bg, fg) = !d.available
-        ? ('Unavailable', t.colorScheme.errorContainer, t.colorScheme.onErrorContainer)
+        ? (context.t.myRideUnavailable, t.colorScheme.errorContainer, t.colorScheme.onErrorContainer)
         : d.online
         ? (
-            'Online',
+            context.t.myRideOnline,
             dark ? const Color(0xFF14532D) : const Color(0xFFDCFCE7),
             dark ? const Color(0xFFBBF7D0) : const Color(0xFF166534),
           )
@@ -202,7 +206,7 @@ class FavouriteDriverTile extends StatelessWidget {
                           ],
                         ),
                       if (d.available && d.online && km != null)
-                        Text('${_km(km)} away', style: t.textTheme.bodySmall?.copyWith(color: muted)),
+                        Text(context.t.myRideAway(_km(km)), style: t.textTheme.bodySmall?.copyWith(color: muted)),
                     ],
                   ),
                 ],
@@ -229,8 +233,8 @@ Future<Set<String>?> showMyRidePicker(
   required List<FavouriteDriver> drivers,
   Set<String> selected = const {},
   double? maxKm,
-  String title = 'Offer to your drivers',
-  String doneLabel = 'Done',
+  String? title,
+  String? doneLabel,
   int taken = 0,
 }) => showAppSheet<Set<String>>(id: 'my-ride.show-my-ride-picker',
   context: context,
@@ -241,8 +245,8 @@ Future<Set<String>?> showMyRidePicker(
     drivers: myRidePickOrder(drivers),
     selected: selected,
     maxKm: maxKm,
-    title: title,
-    doneLabel: doneLabel,
+    title: title ?? context.t.myRideOfferToYourDrivers,
+    doneLabel: doneLabel ?? context.t.myRideDone,
     limit: (myRideMaxTargets - taken).clamp(0, myRideMaxTargets),
   ),
 );
@@ -297,7 +301,7 @@ class _MyRidePickerState extends State<_MyRidePicker> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                'They see your request first. If none of them takes it, it opens to every driver nearby.',
+                context.t.myRidePickerIntro,
                 style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
               ),
             ),
@@ -305,7 +309,7 @@ class _MyRidePickerState extends State<_MyRidePicker> {
               CheckboxListTile(
                 key: const ValueKey('my-ride-pick-all'),
                 value: all,
-                title: const Text('Select all'),
+                title: Text(context.t.myRideSelectAll),
                 controlAffinity: ListTileControlAffinity.leading,
                 onChanged: (v) => setState(() {
                   _on.clear();
@@ -319,7 +323,7 @@ class _MyRidePickerState extends State<_MyRidePicker> {
               child: FilledButton(
                 key: const ValueKey('my-ride-pick-done'),
                 onPressed: _on.isEmpty ? null : () => Navigator.pop(context, {..._on}),
-                child: Text(_on.isEmpty ? 'Pick a driver' : '${widget.doneLabel} (${_on.length})'),
+                child: Text(_on.isEmpty ? context.t.myRidePickADriver : '${widget.doneLabel} (${_on.length})'),
               ),
             ),
           ],
@@ -345,7 +349,7 @@ class _MyRidePickerState extends State<_MyRidePicker> {
           Padding(
             padding: const EdgeInsets.fromLTRB(76, 0, 16, 8),
             child: Text(
-              'Farther than your ${myRideMaxKmLabel(widget.maxKm)} limit',
+              context.t.myRideFartherThanLimit(myRideMaxKmLabel(widget.maxKm, context.t)),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error),
             ),
           ),
@@ -395,7 +399,7 @@ class MyRideConfirmRow extends StatelessWidget {
               children: [
                 Text('My Ride', style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
                 Text(
-                  on && names != null ? 'To $names first · Change' : 'Offer it to your favourite drivers first',
+                  on && names != null ? context.t.myRideToNamesFirst(names!) : context.t.myRideOfferFavouritesFirst,
                   style: t.textTheme.bodySmall,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -484,9 +488,9 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
         case OfferToAllOutcome.opened || OfferToAllOutcome.alreadyOpen:
           setState(() => _offeredAll = true);
         case OfferToAllOutcome.notOpen:
-          showInfo(context, 'This request is no longer open.');
+          showInfo(context, context.t.myRideNoLongerOpen);
         case OfferToAllOutcome.unavailable:
-          showInfo(context, myRideUnavailableMessage);
+          showInfo(context, context.t.myRideNotAvailableYet);
       }
     } catch (e) {
       if (mounted) showError(context, e);
@@ -502,15 +506,15 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
         if (!taken.contains(d.driverId)) d,
     ];
     if (!rest.any((d) => myRidePickable(d, _r.myRideMaxKm))) {
-      showInfo(context, 'All your available drivers already have this request.');
+      showInfo(context, context.t.myRideAllHaveIt);
       return;
     }
     final picked = await showMyRidePicker(
       context,
       drivers: rest,
       maxKm: _r.myRideMaxKm,
-      title: 'Add a driver',
-      doneLabel: 'Add',
+      title: context.t.myRideAddADriver,
+      doneLabel: context.t.myRideAdd,
       taken: taken.length,
     );
     if (picked == null || picked.isEmpty || !mounted) return;
@@ -519,7 +523,7 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
       final now = await ref.read(myRideRepositoryProvider).addTargets(_r.id, picked.toList());
       if (!mounted) return;
       if (now == null) {
-        showInfo(context, myRideUnavailableMessage);
+        showInfo(context, context.t.myRideNotAvailableYet);
         return;
       }
       final added = [
@@ -530,8 +534,8 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
       showInfo(
         context,
         added.isEmpty
-            ? "Those drivers can't be offered this ride right now."
-            : 'Offered to ${myRideNames(added, favourites)} too.',
+            ? context.t.myRideCantOffer
+            : context.t.myRideOfferedToToo(myRideNames(added, favourites)),
       );
     } catch (e) {
       if (mounted) showError(context, e);
@@ -551,7 +555,7 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
     for (final d in favourites) {
       if (d.driverId == id && d.name.trim().isNotEmpty) return d.name.trim();
     }
-    return 'your driver';
+    return context.t.myRideYourDriver;
   }
 
   Widget _direct(BuildContext context) {
@@ -565,7 +569,7 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
           children: [
             Icon(Icons.groups_outlined, color: t.colorScheme.primary),
             const SizedBox(width: 12),
-            Expanded(child: Text('Now offered to all nearby drivers', style: t.textTheme.bodyMedium)),
+            Expanded(child: Text(context.t.myRideNowOfferedAll, style: t.textTheme.bodyMedium)),
           ],
         ),
       );
@@ -581,12 +585,12 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
             children: [
               Icon(Icons.qr_code_2, color: t.colorScheme.primary, size: 20),
               const SizedBox(width: 10),
-              Expanded(child: Text('Booked directly with $name', style: t.textTheme.titleSmall)),
+              Expanded(child: Text(context.t.myRideBookedDirectly(name), style: t.textTheme.titleSmall)),
             ],
           ),
           const SizedBox(height: 6),
           Text(
-            "Only $name gets this request. If they can't take it, offer it to every driver nearby.",
+            context.t.myRideOnlyNameGets(name),
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 10),
@@ -598,7 +602,7 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
                 key: const ValueKey('direct-offer-all'),
                 onPressed: _busy ? null : _offerToAll,
                 icon: const Icon(Icons.groups_outlined),
-                label: const Text('Offer to all nearby'),
+                label: Text(context.t.myRideOfferAllNearby),
               ),
             ],
           ),
@@ -621,7 +625,7 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
           children: [
             Icon(Icons.groups_outlined, color: t.colorScheme.primary),
             const SizedBox(width: 12),
-            Expanded(child: Text('Now offered to all nearby drivers', style: t.textTheme.bodyMedium)),
+            Expanded(child: Text(context.t.myRideNowOfferedAll, style: t.textTheme.bodyMedium)),
           ],
         ),
       );
@@ -649,7 +653,7 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Offered to your drivers: ${myRideNames(_targets, favourites)}',
+                  context.t.myRideOfferedToYourDrivers(myRideNames(_targets, favourites)),
                   style: t.textTheme.titleSmall,
                 ),
               ),
@@ -667,7 +671,7 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
             ),
           ),
           const SizedBox(height: 6),
-          Text(myRideOpensIn(left), style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+          Text(myRideOpensIn(left, context.t), style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -677,14 +681,14 @@ class _MyRideSearchBannerState extends ConsumerState<MyRideSearchBanner> {
                 key: const ValueKey('my-ride-offer-all'),
                 onPressed: _busy ? null : _offerToAll,
                 icon: const Icon(Icons.groups_outlined),
-                label: const Text('Offer to all nearby'),
+                label: Text(context.t.myRideOfferAllNearby),
               ),
               if (more)
                 OutlinedButton.icon(
                   key: const ValueKey('my-ride-add-target'),
                   onPressed: _busy ? null : () => _addDriver(favourites),
                   icon: const Icon(Icons.person_add_alt_1_outlined),
-                  label: const Text('Add a driver'),
+                  label: Text(context.t.myRideAddADriver),
                 ),
             ],
           ),

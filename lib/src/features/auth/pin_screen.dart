@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/auth_utils.dart';
 import '../../data/auth_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -84,6 +85,7 @@ class _PinScreenState extends ConsumerState<PinScreen> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final l = context.t;
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
@@ -91,9 +93,9 @@ class _PinScreenState extends ConsumerState<PinScreen> {
           maxWidth: 440,
           padding: const EdgeInsets.all(24),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('Welcome back', style: t.textTheme.headlineSmall),
+            Text(l.accountWelcomeBack, style: t.textTheme.headlineSmall),
             const SizedBox(height: 4),
-            Text('Enter the 6-digit PIN for ${widget.phone}'),
+            Text(l.accountEnterPinFor(widget.phone)),
             const SizedBox(height: 32),
             CodeField(controller: _pin, length: 6, obscure: true, onCompleted: _submit),
             if (_error != null) ...[
@@ -107,7 +109,7 @@ class _PinScreenState extends ConsumerState<PinScreen> {
               builder: (_, v, _) => BusyButton.filled(
                 key: const ValueKey('pin-sign-in'),
                 onPressed: _busy || !isValidPin(v.text) ? null : _submit,
-                child: const Text('Sign in'),
+                child: Text(l.accountSignIn),
               ),
             ),
             const SizedBox(height: 8),
@@ -115,7 +117,7 @@ class _PinScreenState extends ConsumerState<PinScreen> {
               BusyButton.tonal(
                 key: const ValueKey('pin-sms-unlock'),
                 onPressed: _busy ? null : () => _smsCode('unlock'),
-                child: const Text('Sign in with an SMS code instead'),
+                child: Text(l.accountSignInWithSmsInstead),
               ),
               const SizedBox(height: 8),
             ],
@@ -125,7 +127,7 @@ class _PinScreenState extends ConsumerState<PinScreen> {
                 key: const ValueKey('pin-forgot-sms'),
                 onPressed: _busy ? null : () => _smsCode('set-pin'),
                 icon: const Icon(Icons.sms_outlined),
-                child: const Text('Forgot PIN? Verify by SMS'),
+                child: Text(l.accountForgotPin),
               ),
             ),
             // get.sms (0460): the same as Forgot PIN, a new PIN after; shown

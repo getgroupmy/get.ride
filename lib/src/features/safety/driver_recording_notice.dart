@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 
 import '../../config.dart';
 import '../../widgets/in_app_page.dart';
@@ -22,12 +23,13 @@ class DriverRecordingNotice extends StatelessWidget {
   const DriverRecordingNotice({
     super.key,
     required this.recording,
-    this.text = driverRecordingNoticeText,
+    this.text,
     this.padding = const EdgeInsets.only(top: 8),
   });
 
   final bool recording;
-  final String text;
+  /// The line to show; the passenger's own by default.
+  final String? text;
   final EdgeInsetsGeometry padding;
 
   @override
@@ -35,13 +37,19 @@ class DriverRecordingNotice extends StatelessWidget {
     if (!recording) return const SizedBox.shrink();
     final t = Theme.of(context);
     final cs = t.colorScheme;
+    final l = context.t;
+    final label = switch (text) {
+      null || driverRecordingNoticeText => l.safetyDriverRecordingNotice,
+      driverRecordingNoticeOtherText => l.safetyDriverRecordingNoticeOther,
+      final other => other,
+    };
     return Padding(
       key: const ValueKey('driver-recording-notice'),
       padding: padding,
       child: Semantics(
         container: true,
         liveRegion: true,
-        label: text,
+        label: label,
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
           decoration: BoxDecoration(
@@ -56,7 +64,7 @@ class DriverRecordingNotice extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: ExcludeSemantics(
-                child: Text(text, style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                child: Text(label, style: t.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
               ),
             ),
             TextButton(
@@ -66,8 +74,8 @@ class DriverRecordingNotice extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 foregroundColor: privacyLinkColor(t),
               ),
-              onPressed: () => openInApp(context, driverRecordingLearnMoreUrl, title: 'Privacy Notice'),
-              child: const Text('Learn more'),
+              onPressed: () => openInApp(context, driverRecordingLearnMoreUrl, title: l.safetyPrivacyNotice),
+              child: Text(l.safetyLearnMore),
             ),
           ]),
         ),

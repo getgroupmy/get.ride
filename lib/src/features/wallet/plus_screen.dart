@@ -14,6 +14,7 @@ import '../../core/premium_plus.dart';
 import '../../data/family_repository.dart' show familyPayOptionProvider;
 import '../../data/geo_service.dart' show knownPosition;
 import '../../data/premium_plus_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/app_notice.dart';
 import '../../widgets/busy.dart';
 import '../../widgets/common.dart';
@@ -50,18 +51,15 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
       context: context,
       builder: (c) => AlertDialog(
         icon: const Icon(Icons.workspace_premium),
-        title: const Text('Join GET.Plus?'),
-        content: Text(
-          '${formatMoney(price)} is taken from GET.wallet now, and again each month until you cancel. '
-          'Cancel any time: GET.Plus stays until the end of the month you paid for.',
-        ),
+        title: Text(context.t.walletPlusJoinTitle),
+        content: Text(context.t.walletPlusJoinBody(formatMoney(price))),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Not now')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.walletNotNow)),
           FilledButton(
             key: const ValueKey('plus-join-confirm'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(c, true),
-            child: Text('Pay ${formatMoney(price)}'),
+            child: Text(context.t.walletPayAmount(formatMoney(price))),
           ),
         ],
       ),
@@ -73,10 +71,10 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
       unawaited(showAppNotice(
         id: 'notice.plus',
         context: context,
-        title: 'Welcome to GET.Plus',
+        title: context.t.walletPlusWelcome,
         message: charged > 0
-            ? '${formatMoney(charged)} paid from GET.wallet. Your member prices show when you book.'
-            : 'GET.Plus carries on. It renews by itself each month.',
+            ? context.t.walletPlusPaid(formatMoney(charged))
+            : context.t.walletPlusCarriesOn,
       ));
     } catch (e) {
       if (!mounted) return;
@@ -85,9 +83,9 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
         id: 'notice.plus',
         context: context,
         kind: NoticeKind.error,
-        title: short ? 'Top up first' : 'Couldn\'t join',
+        title: short ? context.t.walletTopUpFirst : context.t.walletCouldntJoin,
         message: plusError(e, price: price),
-        actionLabel: short ? 'Top up' : null,
+        actionLabel: short ? context.t.walletTopUp : null,
         onAction: short ? () => context.go('/wallet') : null,
       ));
     } finally {
@@ -101,17 +99,17 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
       id: 'plus.cancel',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel GET.Plus?'),
+        title: Text(context.t.walletPlusCancelTitle),
         content: Text(m.status == PlusStatus.grace
-            ? 'GET.Plus ends now. You can join again any time.'
-            : 'You keep GET.Plus until ${_day(m.periodEnd)}. Nothing more is taken from GET.wallet.'),
+            ? context.t.walletPlusEndsNow
+            : context.t.walletPlusKeepUntil(_day(m.periodEnd))),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep it')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(context.t.walletKeepIt)),
           FilledButton(
             key: const ValueKey('plus-cancel-confirm'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Cancel GET.Plus'),
+            child: Text(context.t.walletPlusCancel),
           ),
         ],
       ),
@@ -128,7 +126,7 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
   Future<void> _keep() async {
     try {
       await ref.read(premiumPlusRepositoryProvider).setAutoRenew(true);
-      if (mounted) showInfo(context, 'GET.Plus will renew each month.');
+      if (mounted) showInfo(context, context.t.walletPlusWillRenew);
     } catch (e) {
       if (mounted) showError(context, plusError(e));
     }
@@ -177,9 +175,9 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
                   Expanded(
                     child: Text(
                       live
-                          ? 'You\'re a GET.Plus member'
+                          ? context.t.walletPlusMember
                           : covered != null
-                              ? 'You\'re covered by GET.Plus'
+                              ? context.t.walletPlusCovered
                               : 'GET.Plus',
                       key: const ValueKey('plus-title'),
                       style: t.textTheme.titleLarge?.copyWith(color: c.text),
@@ -195,13 +193,13 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
                   )
                 else if (o.on)
                   Text(
-                    '${formatMoney(o.price)} a month, paid from GET.wallet.',
+                    context.t.walletPlusPriceLine(formatMoney(o.price)),
                     key: const ValueKey('plus-price'),
                     style: t.textTheme.bodyLarge?.copyWith(color: c.text),
                   )
                 else
                   Text(
-                    'GET.Plus isn\'t offered where you are yet.',
+                    context.t.walletPlusNotOffered,
                     key: const ValueKey('plus-off'),
                     style: t.textTheme.bodyLarge?.copyWith(color: c.text),
                   ),
@@ -211,22 +209,24 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
             if (o.on) ...[
               _Benefit(
                 icon: Icons.sell_outlined,
-                title: '${_n(o.discountPct)}% off your rides',
+                title: context.t.walletPlusDiscount(_n(o.discountPct)),
                 body: o.maxDiscount > 0
-                    ? 'Up to ${formatMoney(o.maxDiscount)} off a ride. Your driver still gets the full fare.'
-                    : 'Your driver still gets the full fare.',
+                    ? context.t.walletPlusUpTo(formatMoney(o.maxDiscount))
+                    : context.t.walletPlusDriverFullFare,
               ),
               if (o.priority)
-                const _Benefit(
+                _Benefit(
                   icon: Icons.bolt_outlined,
-                  title: 'Priority matching',
-                  body: 'Your requests are shown to drivers first.',
+                  title: context.t.walletPlusPriority,
+                  body: context.t.walletPlusPriorityBody,
                 ),
               if (o.freeCancels > 0)
                 _Benefit(
                   icon: Icons.event_busy_outlined,
-                  title: '${o.freeCancels} free ${o.freeCancels == 1 ? 'cancel' : 'cancels'} a month',
-                  body: 'No late cancel fee while you have one left. A no-show still costs its fee.',
+                  title: o.freeCancels == 1
+                      ? context.t.walletPlusFreeCancelsOne('${o.freeCancels}')
+                      : context.t.walletPlusFreeCancels('${o.freeCancels}'),
+                  body: context.t.walletPlusFreeCancelsBody,
                 ),
               const SizedBox(height: 12),
             ],
@@ -238,7 +238,7 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
-                  'Your family plan covers GET.Plus here while ${familyRow.hostName.split(' ').first} is a member.',
+                  context.t.walletPlusFamilyHint(familyRow.hostName.split(' ').first),
                   key: const ValueKey('plus-family-hint'),
                   style: muted,
                 ),
@@ -249,7 +249,7 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
                 key: const ValueKey('plus-join'),
                 style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
                 onPressed: () => _join(at, terms),
-                child: Text('Pay ${formatMoney(o.price)} now'),
+                child: Text(context.t.walletPayAmountNow(formatMoney(o.price))),
               ),
               const SizedBox(height: 8),
             ],
@@ -258,35 +258,35 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
                 key: const ValueKey('plus-cancel'),
                 style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
                 onPressed: () => _cancel(m),
-                child: const Text('Cancel GET.Plus'),
+                child: Text(context.t.walletPlusCancel),
               )
             else if (live && m.cancelling)
               BusyButton.filled(
                 key: const ValueKey('plus-keep'),
                 onPressed: _keep,
-                child: const Text('Keep GET.Plus'),
+                child: Text(context.t.walletPlusKeep),
               )
             else if (o.on && !live && covered == null)
               FilledButton(
                 key: const ValueKey('plus-join'),
                 style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
                 onPressed: () => _join(at, terms),
-                child: Text('Join for ${formatMoney(o.price)} a month'),
+                child: Text(context.t.walletPlusJoinFor(formatMoney(o.price))),
               ),
             if (o.on && covered == null && (!live || m.status == PlusStatus.grace))
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text('GET.wallet: ${formatMoney(terms.walletBalance)}', key: const ValueKey('plus-wallet'),
+                child: Text(context.t.walletPlusWalletLine(formatMoney(terms.walletBalance)), key: const ValueKey('plus-wallet'),
                     style: muted),
               ),
             const SizedBox(height: 20),
-            Text('Receipts', style: t.textTheme.titleMedium),
+            Text(context.t.walletReceipts, style: t.textTheme.titleMedium),
             const SizedBox(height: 6),
             AsyncView(
               value: receipts,
               onRetry: () => ref.invalidate(plusReceiptsProvider),
               data: (list) => list.isEmpty
-                  ? Text('No GET.Plus payments yet.', style: muted)
+                  ? Text(context.t.walletPlusNoPayments, style: muted)
                   : Card(
                       margin: EdgeInsets.zero,
                       clipBehavior: Clip.antiAlias,
@@ -297,11 +297,11 @@ class _PlusScreenState extends ConsumerState<PlusScreen> {
                             key: ValueKey('plus-receipt-${r.id}'),
                             leading: Icon(r.paid ? Icons.receipt_long_outlined : Icons.error_outline,
                                 color: r.paid ? null : t.colorScheme.error),
-                            title: Text('${r.label} · ${r.kind == 'join' ? 'Joined' : 'Renewal'}'),
+                            title: Text(r.kind == 'join' ? context.t.walletPlusReceiptJoined(r.label) : context.t.walletPlusReceiptRenewal(r.label)),
                             subtitle: Text(r.paid
-                                ? '${_day(r.periodStart)} to ${_day(r.periodEnd)} · paid ${_day(r.createdAt)}'
-                                : '${r.note ?? 'Not paid'} · ${_day(r.createdAt)}'),
-                            trailing: Text(r.paid ? formatMoney(r.amount) : 'Not paid', style: t.textTheme.titleSmall),
+                                ? context.t.walletPlusReceiptPaid(_day(r.periodStart), _day(r.periodEnd), _day(r.createdAt))
+                                : '${r.note ?? context.t.walletNotPaid} · ${_day(r.createdAt)}'),
+                            trailing: Text(r.paid ? formatMoney(r.amount) : context.t.walletNotPaid, style: t.textTheme.titleSmall),
                           ),
                         ],
                       ]),
@@ -349,18 +349,20 @@ class _FamilyPlanCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Family plan', style: t.textTheme.titleMedium),
+          Text(context.t.walletFamilyPlan, style: t.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(
-            '${b.familyLine}. You don\'t pay for GET.Plus while you are in the family.',
+            context.t.walletPlusFamilyLine('${b.familyLine}'),
             key: const ValueKey('plus-family-line'),
           ),
           if (b.freeCancels > 0) ...[
             const SizedBox(height: 4),
             Text(
               left <= 0
-                  ? 'No free cancels left for the family this month.'
-                  : '$left free ${left == 1 ? 'cancel' : 'cancels'} left for the family this month.',
+                  ? context.t.walletPlusFamilyNoCancels
+                  : left == 1
+                      ? context.t.walletPlusFamilyCancelsLeftOne('$left')
+                      : context.t.walletPlusFamilyCancelsLeft('$left'),
               key: const ValueKey('plus-family-cancels'),
               style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
             ),
@@ -380,12 +382,11 @@ class _MembershipCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final line = switch (m.status) {
-      PlusStatus.active when !m.autoRenew => 'Cancelled: GET.Plus stays until ${_day(m.periodEnd)}.',
-      PlusStatus.active => 'Renews on ${_day(m.periodEnd)} for ${formatMoney(m.price)}.',
-      PlusStatus.grace =>
-        'We couldn\'t take this month\'s ${formatMoney(m.price)}. Top up GET.wallet by ${_day(m.graceUntil)} to keep GET.Plus.',
-      PlusStatus.ended => 'Your GET.Plus ended. Join again any time.',
-      PlusStatus.expired => 'GET.Plus ended because GET.wallet was short. Join again any time.',
+      PlusStatus.active when !m.autoRenew => context.t.walletPlusLineCancelled(_day(m.periodEnd)),
+      PlusStatus.active => context.t.walletPlusLineRenews(_day(m.periodEnd), formatMoney(m.price)),
+      PlusStatus.grace => context.t.walletPlusLineGrace(formatMoney(m.price), _day(m.graceUntil)),
+      PlusStatus.ended => context.t.walletPlusLineEnded,
+      PlusStatus.expired => context.t.walletPlusLineExpired,
     };
     final left = freeCancels - m.freeCancelsUsed;
     return Card(
@@ -400,7 +401,11 @@ class _MembershipCard extends StatelessWidget {
           if (m.live && freeCancels > 0) ...[
             const SizedBox(height: 4),
             Text(
-              left <= 0 ? 'No free cancels left this month.' : '$left free ${left == 1 ? 'cancel' : 'cancels'} left this month.',
+              left <= 0
+                  ? context.t.walletPlusNoCancelsLeft
+                  : left == 1
+                      ? context.t.walletPlusCancelsLeftOne('$left')
+                      : context.t.walletPlusCancelsLeft('$left'),
               style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
             ),
           ],

@@ -14,24 +14,22 @@ import '../../config.dart';
 import '../../core/auth_utils.dart' show signInAddress;
 import '../../data/app_display_repository.dart';
 import '../../data/session_guard.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/in_app_page.dart';
 import 'passkey_sign_in_button.dart';
 
+/// A slide's words come from the language files ([title] and [body] pick them).
 class _Slide {
   const _Slide(this.icon, this.title, this.body);
   final IconData icon;
-  final String title;
-  final String body;
+  final String Function(AppLocalizations l) title;
+  final String Function(AppLocalizations l) body;
 }
 
-const _slides = [
-  _Slide(Icons.handshake_outlined, 'Your app for fair rides', 'Choose the ride and the price that suit you'),
-  _Slide(
-    Icons.verified_user_outlined,
-    'Your safety comes first',
-    'Only verified drivers.\nChoose yours by rating and more',
-  ),
+final _slides = [
+  _Slide(Icons.handshake_outlined, (l) => l.accountSlideFairTitle, (l) => l.accountSlideFairBody),
+  _Slide(Icons.verified_user_outlined, (l) => l.accountSlideSafetyTitle, (l) => l.accountSlideSafetyBody),
 ];
 
 class WelcomeScreen extends ConsumerStatefulWidget {
@@ -46,9 +44,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   int _page = 0;
   Timer? _auto;
   late final TapGestureRecognizer _terms = TapGestureRecognizer()
-    ..onTap = () => openInApp(context, AppConfig.termsUrl, title: 'Terms of Use');
+    ..onTap = () => openInApp(context, AppConfig.termsUrl, title: context.t.accountTermsOfUse);
   late final TapGestureRecognizer _privacy = TapGestureRecognizer()
-    ..onTap = () => openInApp(context, AppConfig.privacyUrl, title: 'Privacy Policy');
+    ..onTap = () => openInApp(context, AppConfig.privacyUrl, title: context.t.accountPrivacyPolicy);
 
   @override
   void initState() {
@@ -80,6 +78,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
     final label = t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600);
     final muted = mutedTextColor(t);
+    final l = context.t;
     final page = Scaffold(
       key: const ValueKey('welcome'),
       body: SafeArea(
@@ -100,7 +99,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         alignment: Alignment.centerRight,
                         child: IconButton(
                           key: const ValueKey('phone-diagnostics'),
-                          tooltip: 'Connection diagnostics',
+                          tooltip: l.accountConnectionDiagnostics,
                           icon: Icon(Icons.network_check, color: muted),
                           onPressed: () => context.push('/diagnostics'),
                         ),
@@ -128,7 +127,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     Semantics(
                       button: true,
                       selected: i == _page,
-                      label: 'Slide ${i + 1} of ${_slides.length}',
+                      label: l.accountSlideOf('${i + 1}', '${_slides.length}'),
                       child: InkWell(
                         key: ValueKey('welcome-dot-$i'),
                         customBorder: const CircleBorder(),
@@ -168,7 +167,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   // The page asked for before sign-in rides along (`to`).
                   context.push(signInAddress('/login/phone'));
                 },
-                child: const Text('Continue with phone'),
+                child: Text(l.accountContinueWithPhone),
               ),
               const SizedBox(height: 16),
               Text.rich(
@@ -176,15 +175,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 TextSpan(
                   style: t.textTheme.bodySmall?.copyWith(color: muted),
                   children: [
-                    const TextSpan(text: 'Joining our app means you agree with our '),
+                    TextSpan(text: l.accountTermsLead),
                     TextSpan(
-                      text: 'Terms of Use',
+                      text: l.accountTermsOfUse,
                       style: const TextStyle(decoration: TextDecoration.underline),
                       recognizer: _terms,
                     ),
-                    const TextSpan(text: ' and '),
+                    TextSpan(text: l.accountTermsAnd),
                     TextSpan(
-                      text: 'Privacy Policy',
+                      text: l.accountPrivacyPolicy,
                       style: const TextStyle(decoration: TextDecoration.underline),
                       recognizer: _privacy,
                     ),
@@ -272,17 +271,17 @@ class _SlideView extends StatelessWidget {
             const SizedBox(height: 28),
             ],
             Text(
-              slide.title,
+              slide.title(context.t),
               textAlign: TextAlign.center,
               style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
-            Text(slide.body, textAlign: TextAlign.center, style: t.textTheme.bodyLarge),
+            Text(slide.body(context.t), textAlign: TextAlign.center, style: t.textTheme.bodyLarge),
             // Kept for the app's first screen, as before.
             const SizedBox(height: 4),
             if (slide == _slides.first)
               Text(
-                'Your ride, your way.',
+                context.t.accountYourRideYourWay,
                 style: t.textTheme.bodySmall?.copyWith(color: mutedTextColor(t)),
               ),
           ],

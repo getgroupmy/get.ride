@@ -15,6 +15,7 @@ import '../../core/multi_day_hire.dart' show HireDaysBooking;
 import '../../data/hourly_hire_repository.dart' show myHireBookingsProvider;
 import 'multi_hire_parts.dart' show HireBookingCard;
 import '../../core/format.dart';
+import '../../l10n/l10n.dart';
 import '../../core/mygig_hire.dart' show MygigBooking;
 import '../../core/scheduled_rides.dart';
 import '../../data/mygig_repository.dart' show mygigMyBookingsProvider;
@@ -48,11 +49,11 @@ class UpcomingRideCard extends ConsumerWidget {
         child: ListTile(
           leading: Icon(Icons.event_available, color: t.colorScheme.onSecondaryContainer),
           title: Text(
-            'Upcoming ride · ${pickupLabel(next.pickupAt)}',
+            context.t.tripScheduledUpcomingRide(pickupLabel(next.pickupAt)),
             style: TextStyle(color: t.colorScheme.onSecondaryContainer, fontWeight: FontWeight.w600),
           ),
           subtitle: Text(
-            [scheduledStatusLabel(next), if (more > 0) '+$more more'].join(' · '),
+            [scheduledStatusLabel(next), if (more > 0) context.t.tripScheduledMore('$more')].join(' · '),
             style: TextStyle(color: t.colorScheme.onSecondaryContainer),
           ),
           trailing: Icon(Icons.chevron_right, color: t.colorScheme.onSecondaryContainer),
@@ -69,7 +70,7 @@ class ScheduledRidesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Scheduled rides')),
+    appBar: AppBar(title: Text(context.t.tripScheduledTitle)),
     body: const ScheduledRidesList(),
   );
 }
@@ -114,12 +115,12 @@ class ScheduledRidesList extends ConsumerWidget {
         // Near the top, as Trips and Wallet history have theirs.
         if (all.isEmpty && bookings.isEmpty && gigs.isEmpty) {
           return ListView(
-            children: const [
+            children: [
               EmptyState(
-                key: ValueKey('scheduled-empty'),
+                key: const ValueKey('scheduled-empty'),
                 icon: Icons.event_outlined,
-                title: 'No scheduled rides',
-                message: 'On the booking screen, tap Later to book a ride ahead.',
+                title: context.t.tripScheduledEmpty,
+                message: context.t.tripScheduledEmptyBody,
               ),
             ],
           );
@@ -134,13 +135,13 @@ class ScheduledRidesList extends ConsumerWidget {
                 for (final g in gigs) MygigPassengerBookingCard(booking: g),
               ],
               if (upcoming.isNotEmpty || bookings.any((b) => b.open)) ...[
-                const _Heading('Upcoming'),
+                _Heading(context.t.tripScheduledUpcoming),
                 for (final b in bookings)
                   if (b.open) hireCard(b),
                 for (final r in upcoming) _BookingCard(ride: r, config: config),
               ],
               if (past.isNotEmpty || bookings.any((b) => !b.open)) ...[
-                const _Heading('Past'),
+                _Heading(context.t.tripScheduledPast),
                 for (final b in bookings.take(10))
                   if (!b.open) hireCard(b),
                 for (final r in past.take(30)) _BookingCard(ride: r, config: config),
@@ -176,19 +177,18 @@ class _BookingCard extends ConsumerWidget {
     final ok = await showAppDialog<bool>(id: 'scheduled-rides.cancel',
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel this ride?'),
+        title: Text(c.t.tripScheduledCancelTitle),
         content: Text(
           fee > 0
-              ? 'It is less than ${config.freeCancelMinutes} minutes to pickup, so a $money late cancellation fee '
-                    'applies. It comes out of your GET wallet, or is added to your next ride.'
-              : 'You can cancel free of charge.',
+              ? c.t.tripScheduledLateFee('${config.freeCancelMinutes}', money)
+              : c.t.tripScheduledCancelFree,
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep ride')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.tripScheduledKeepRide)),
           FilledButton(
             key: const ValueKey('scheduled-cancel-confirm'),
             onPressed: () => Navigator.pop(c, true),
-            child: Text(fee > 0 ? 'Cancel and pay $money' : 'Cancel ride'),
+            child: Text(fee > 0 ? c.t.tripScheduledCancelAndPay(money) : c.t.tripScheduledCancelRide),
           ),
         ],
       ),
@@ -198,10 +198,9 @@ class _BookingCard extends ConsumerWidget {
       final r = await ref.read(scheduledRideRepositoryProvider).cancel(ride.id);
       if (context.mounted) {
         showInfo(context, switch (r.cancelFeeStatus) {
-          'charged' =>
-            'Ride cancelled. ${formatMoney(r.cancelFee, r.currency ?? 'MYR')} was taken from your GET wallet.',
-          'due' => 'Ride cancelled. The late fee will be added to your next ride.',
-          _ => 'Ride cancelled.',
+          'charged' => context.t.tripScheduledCancelledCharged(formatMoney(r.cancelFee, r.currency ?? 'MYR')),
+          'due' => context.t.tripScheduledCancelledDue,
+          _ => context.t.tripScheduledCancelled,
         });
       }
     } catch (e) {
@@ -215,16 +214,14 @@ class _BookingCard extends ConsumerWidget {
   Future<void> _chooseDriver(BuildContext context, WidgetRef ref) async {
     final code = await askDriverCode(
       context,
-      title: 'Choose a driver',
-      message:
-          "Enter your driver's My Ride code or scan their GET.me QR. They're asked to accept; until then "
-          'any driver can still take your ride.',
-      action: 'Ask driver',
+      title: context.t.tripScheduledChooseDriver,
+      message: context.t.tripScheduledChooseDriverBody,
+      action: context.t.tripScheduledAskDriver,
     );
     if (code == null || !context.mounted) return;
     try {
       await ref.read(scheduledRideRepositoryProvider).requestDriver(ride.id, code);
-      if (context.mounted) showInfo(context, "Sent. We'll tell you when the driver answers.");
+      if (context.mounted) showInfo(context, context.t.tripScheduledSent);
     } catch (e) {
       if (context.mounted) showError(context, e);
     }
@@ -281,36 +278,36 @@ class _BookingCard extends ConsumerWidget {
             const SizedBox(height: 6),
             Text(scheduledStatusLabel(ride), style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.primary)),
             const SizedBox(height: 6),
-            _Place(icon: Icons.trip_origin, color: Colors.green.shade600, text: ride.pickupAddress ?? 'Pickup'),
+            _Place(icon: Icons.trip_origin, color: Colors.green.shade600, text: ride.pickupAddress ?? context.t.tripScheduledPickup),
             _Place(
               icon: Icons.location_on,
               color: Colors.red.shade600,
-              text: ride.dropAddress ?? (ride.isHire ? 'No drop-off set' : 'Destination'),
+              text: ride.dropAddress ?? (ride.isHire ? context.t.tripScheduledNoDropOff : context.t.tripScheduledDestination),
             ),
             if (ride.bookedForName != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  'For ${ride.bookedForName} · ${ride.bookedForPhone ?? ''}',
+                  context.t.tripScheduledFor(ride.bookedForName!, ride.bookedForPhone ?? ''),
                   style: t.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ),
             if (ride.schedulingFee > 0)
               Text(
-                'Includes ${formatMoney(ride.schedulingFee, currency)} scheduling fee',
+                context.t.tripScheduledSchedulingFee(formatMoney(ride.schedulingFee, currency)),
                 style: t.textTheme.bodySmall?.copyWith(color: muted),
               ),
             // The place fees locked when it was booked (0324).
             for (final (i, l) in ride.placeFees.indexed)
               Text(
-                'Includes ${formatMoney(l.amount, currency)} ${l.label}',
+                context.t.tripScheduledPlaceFee(formatMoney(l.amount, currency), l.label),
                 key: ValueKey('scheduled-place-fee-${ride.id}-$i'),
                 style: t.textTheme.bodySmall?.copyWith(color: muted),
               ),
             // A promo code kept on the booking (0242): off the fare, not the fee.
             if (ride.promoCode != null && ride.upcoming)
               Text(
-                'Promo ${ride.promoCode} · about −${formatMoney(ride.promoEstimate ?? 0, currency)} off the fare',
+                context.t.tripScheduledPromo(ride.promoCode!, formatMoney(ride.promoEstimate ?? 0, currency)),
                 key: ValueKey('scheduled-promo-${ride.id}'),
                 style: t.textTheme.bodySmall?.copyWith(color: muted),
               ),
@@ -333,7 +330,7 @@ class _BookingCard extends ConsumerWidget {
                     BusyButton.outlined(
                       key: ValueKey('scheduled-withdraw-${ride.id}'),
                       onPressed: () => _withdraw(context, ref, asked),
-                      child: const Text('Withdraw request'),
+                      child: Text(context.t.tripScheduledWithdraw),
                     )
                   else if (ride.status == ScheduledStatus.scheduled)
                     // Not a busy button: it would spin while the code sheet is open.
@@ -341,7 +338,7 @@ class _BookingCard extends ConsumerWidget {
                       key: ValueKey('scheduled-choose-driver-${ride.id}'),
                       onPressed: () => _chooseDriver(context, ref),
                       icon: const Icon(Icons.person_search_outlined),
-                      label: const Text('Choose a driver'),
+                      label: Text(context.t.tripScheduledChooseDriver),
                     ),
                   // The store review account (0333): its demo booking plays
                   // out now, on the phone.
@@ -349,20 +346,20 @@ class _BookingCard extends ConsumerWidget {
                     FilledButton.icon(
                       key: ValueKey('scheduled-demo-run-${ride.id}'),
                       icon: const Icon(Icons.play_arrow),
-                      label: const Text('Run it now (demo)'),
+                      label: Text(context.t.tripScheduledRunDemo),
                       onPressed: () => runDemoScheduled(context, ref, ride),
                     ),
                   if (ride.status == ScheduledStatus.released && rideId != null)
                     FilledButton.tonalIcon(
                       key: ValueKey('scheduled-track-${ride.id}'),
                       icon: const Icon(Icons.near_me_outlined),
-                      label: const Text('Track ride'),
+                      label: Text(context.t.tripScheduledTrack),
                       onPressed: () => context.push('/ride/$rideId'),
                     ),
                   BusyButton.outlined(
                     key: ValueKey('scheduled-cancel-${ride.id}'),
                     onPressed: () => _cancel(context, ref),
-                    child: const Text('Cancel'),
+                    child: Text(context.t.tripScheduledCancel),
                   ),
                 ],
               ),

@@ -14,6 +14,7 @@ import '../../data/approver_inbox_repository.dart' show approverSelfProvider, is
 import '../../data/dispatch_repository.dart' show dispatchRolesProvider;
 import '../../data/identity_repository.dart' show dispatchChecksProvider;
 import '../../data/scheduled_ride_repository.dart' show scheduledRidesConfigProvider;
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import '../../widgets/side_menu_tiles.dart';
@@ -81,18 +82,18 @@ Future<bool> confirmSignOut(BuildContext context) async {
   final ok = await showAppDialog<bool>(id: 'account.confirm-sign-out',
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('Sign out?'),
-      content: const Text('You will need your phone number and PIN to sign in again.'),
+      title: Text(c.t.accountSignOutQuestion),
+      content: Text(c.t.accountSignOutBody),
       actions: [
         TextButton(
           key: const ValueKey('sign-out-cancel'),
           onPressed: () => Navigator.pop(c, false),
-          child: const Text('Cancel'),
+          child: Text(c.t.accountCancel),
         ),
         FilledButton(
           key: const ValueKey('sign-out-confirm'),
           onPressed: () => Navigator.pop(c, true),
-          child: const Text('Sign out'),
+          child: Text(c.t.accountSignOut),
         ),
       ],
     ),
@@ -107,7 +108,7 @@ class AccountScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(leading: sideMenuLeading(context), title: const Text('Account')),
+    appBar: AppBar(leading: sideMenuLeading(context), title: Text(context.t.accountTitle)),
     body: ListView(children: const [ResponsiveCenter(maxWidth: 760, child: RiderMenu())]),
   );
 }
@@ -125,6 +126,7 @@ class RiderMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context);
+    final l = context.t;
     final profile = ref.watch(profileProvider);
     final isAdmin = ref.watch(adminAccessProvider).value?.isAdmin ?? false;
     // Also while the role is shut for its sign-in checks (0281): the steps are there.
@@ -156,7 +158,7 @@ class RiderMenu extends ConsumerWidget {
             key: const ValueKey('menu-profile'),
             contentPadding: const EdgeInsets.all(16),
             leading: NetAvatar(url: p?.avatarUrl, radius: 28, fallback: const Icon(Icons.person, size: 28)),
-            title: Text(p?.name ?? 'Add your name', style: t.textTheme.titleLarge),
+            title: Text(p?.name ?? l.accountAddYourName, style: t.textTheme.titleLarge),
             // Phone and ID side by side, each whole on its own line when
             // large text has no room for both.
             subtitle: Wrap(
@@ -176,9 +178,9 @@ class RiderMenu extends ConsumerWidget {
           child: ListTile(
             key: const ValueKey('account-referral'),
             leading: const Icon(Icons.card_giftcard),
-            title: const Text('Invite friends'),
+            title: Text(l.accountInviteFriends),
             subtitle: Text(
-              'Your code ${referralCodeFor(userId: profile.value!.id, explicitCode: profile.value!.referralCode)}',
+              l.accountYourCode(referralCodeFor(userId: profile.value!.id, explicitCode: profile.value!.referralCode)),
             ),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => go('/account/referral'),
@@ -202,7 +204,7 @@ class RiderMenu extends ConsumerWidget {
           ListTile(
             key: const ValueKey('account-business'),
             leading: const Icon(Icons.business_center_outlined),
-            title: const Text('Business'),
+            title: Text(l.accountBusiness),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => go('/account/business'),
           ),
@@ -210,7 +212,7 @@ class RiderMenu extends ConsumerWidget {
             ListTile(
               key: const ValueKey('account-dispatch'),
               leading: const Icon(Icons.storefront_outlined),
-              title: const Text('Dispatch'),
+              title: Text(l.accountDispatch),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => go('/dispatch'),
             ),
@@ -238,7 +240,7 @@ class RiderMenu extends ConsumerWidget {
         child: ListTile(
           key: const ValueKey('account-delete'),
           leading: Icon(Icons.person_remove_outlined, color: t.colorScheme.error),
-          title: Text('Delete account', style: TextStyle(color: t.colorScheme.error)),
+          title: Text(l.accountDeleteAccount, style: TextStyle(color: t.colorScheme.error)),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => go('/account/settings/delete'),
         ),

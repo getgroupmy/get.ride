@@ -28,6 +28,7 @@ import 'gate_picker.dart';
 import 'map_place_picker.dart';
 import 'saved_place_form.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// Result of the place picker: either a concrete place or a request to drop
 /// a pin on the map.
@@ -330,10 +331,10 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
   /// the choose-on-map button (inDrive's, 58 high).
   /// The search field's caption: what it is for.
   String get _fieldLabel => widget.fieldLabel ?? (_editFrom
-      ? 'From'
+      ? context.t.placesFrom
       : _route
-      ? 'To'
-      : 'Address');
+      ? context.t.placesTo
+      : context.t.placesAddress);
 
   Widget _field(ThemeData t) {
     final muted = mutedTextColor(t, background: t.colorScheme.surface);
@@ -395,7 +396,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
             else if (_query.text.isNotEmpty)
               IconButton(
                 key: const ValueKey('place-search-clear'),
-                tooltip: 'Clear',
+                tooltip: context.t.placesClear,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.cancel, size: 22, color: muted.withValues(alpha: 0.6)),
                 onPressed: () {
@@ -405,7 +406,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
               ),
             // Choose the spot on the map instead.
             Tooltip(
-              message: 'Choose on map',
+              message: context.t.placesChooseOnMap,
               child: InkWell(
                 key: const ValueKey('place-search-map'),
                 borderRadius: BorderRadius.circular(10),
@@ -718,7 +719,11 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
                     const SizedBox(height: 4),
                     Text(
                       // The type line already counts the gates.
-                      type != null ? 'Choose a gate' : gates.length == 1 ? '1 gate · Choose a gate' : '${gates.length} gates · Choose a gate',
+                      type != null
+                          ? context.t.placesChooseAGate
+                          : gates.length == 1
+                          ? context.t.placesOneGateChooseAGate
+                          : context.t.placesGatesChooseAGate('${gates.length}'),
                       key: ValueKey('result-gates-${_id(p)}'),
                       style: t.textTheme.labelMedium?.copyWith(color: t.colorScheme.primary),
                     ),
@@ -726,7 +731,9 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
                   if (_grouped[p] case final g? when g.count > 0) ...[
                     const SizedBox(height: 2),
                     Text(
-                      '+ ${g.count} more ${g.count == 1 ? 'result' : 'results'} inside ${g.name}',
+                      g.count == 1
+                          ? context.t.placesOneMoreResultInside(g.name)
+                          : context.t.placesMoreResultsInside('${g.count}', g.name),
                       key: ValueKey('result-grouped-${g.id}'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -757,7 +764,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
               padding: const EdgeInsets.only(left: 12),
               child: IconButton.filledTonal(
                 key: ValueKey('result-save-${_id(p)}'),
-                tooltip: saved == null ? 'Save place' : 'Saved',
+                tooltip: saved == null ? context.t.placesSavePlace : context.t.placesSaved,
                 style: _roundButton(t),
                 icon: Icon(saved == null ? Icons.bookmark_border : Icons.bookmark, size: 20),
                 onPressed: _picking ? null : () => _savePlace(p, saved),
@@ -827,14 +834,14 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
   }
 
   void _notFound() => unawaited(
-    showAppNotice(id: 'notice.place-search', context: context, message: "Couldn't find that place. Try another."),
+    showAppNotice(id: 'notice.place-search', context: context, message: context.t.placesNotFound),
   );
 
   /// The bookmark: [p] saved as one of the rider's places (looked up first
   /// when it is a suggestion), or the saved one opened.
   Future<void> _savePlace(Place p, SavedPlace? saved) async {
     if (ref.read(currentUserIdProvider) == null) {
-      unawaited(showAppNotice(id: 'notice.place-search', context: context, message: 'Sign in to save your places'));
+      unawaited(showAppNotice(id: 'notice.place-search', context: context, message: context.t.placesSignInToSave));
       return;
     }
     if (saved != null) {
@@ -915,7 +922,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
           key: const ValueKey('place-verified'),
           context: context,
           // No ✓ on the web: the browser would fetch a symbol font for it.
-          message: '${kIsWeb ? '' : '✓ '}Address confirmed by Google: ${place.address}',
+          message: '${kIsWeb ? '' : '✓ '}${context.t.placesAddressConfirmed(place.address)}',
           kind: NoticeKind.success,
         ));
       }
@@ -940,7 +947,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
           ListTile(
             key: ValueKey('smart-saved-${s.id}'),
             leading: const Icon(Icons.star_rounded),
-            title: Text('Saved: ${s.title}', maxLines: 1, overflow: TextOverflow.ellipsis),
+            title: Text(context.t.placesSavedTitle(s.title), maxLines: 1, overflow: TextOverflow.ellipsis),
             subtitle: Text(s.address, maxLines: 1, overflow: TextOverflow.ellipsis),
             onTap: () => _done(PlacePick.place(savedPlaceAsPlace(s), entrance: s.entrance)),
           )
@@ -948,7 +955,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
           ListTile(
             key: ValueKey('smart-recent-${r.place!.point.latitude},${r.place!.point.longitude}'),
             leading: const Icon(Icons.history),
-            title: Text('Recent: ${r.place!.name}', maxLines: 1, overflow: TextOverflow.ellipsis),
+            title: Text(context.t.placesRecentName(r.place!.name), maxLines: 1, overflow: TextOverflow.ellipsis),
             // As a search result's: area then city, never the name again.
             subtitle: switch (placeAreaLine(r.place!, clean: smart.clean, homeRegion: areaRegion(_current))) {
               final a? => Text(a, key: const ValueKey('recent-subtitle'), maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -967,7 +974,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
               const Expanded(child: Divider()),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text('Addresses', style: t.textTheme.labelMedium),
+                child: Text(context.t.placesAddresses, style: t.textTheme.labelMedium),
               ),
               const Expanded(child: Divider()),
             ],
@@ -1008,7 +1015,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
               const SizedBox(width: 4),
               IconButton.filledTonal(
                 key: const ValueKey('place-search-close'),
-                tooltip: 'Close',
+                tooltip: context.t.placesClose,
                 style: _roundButton(t),
                 icon: const Icon(Icons.close, size: 22),
                 onPressed: () => Navigator.pop(context),
@@ -1042,7 +1049,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
             t,
             key: const ValueKey('place-search-from'),
             icon: Icons.emoji_people,
-            label: 'From',
+            label: context.t.placesFrom,
             value: _from?.name,
             onTap: _changeFrom,
           ),
@@ -1052,7 +1059,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
             t,
             key: const ValueKey('place-search-to'),
             icon: Icons.flag,
-            label: 'To',
+            label: context.t.placesTo,
             value: widget.to?.name,
             onTap: _changeTo,
           )
@@ -1074,7 +1081,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
                     for (final tab in [if (typing) _Tab.results, _Tab.suggested, _Tab.saved]) ...[
                       _Pill(
                         key: ValueKey('place-tab-${tab.name}'),
-                        label: tab.label,
+                        label: tab.label(context),
                         on: _tab == tab,
                         onTap: () => setState(() => _tab = tab),
                       ),
@@ -1096,7 +1103,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
                 ListTile(
                   key: const ValueKey('place-search-map-row'),
                   leading: const Icon(Icons.map_outlined),
-                  title: const Text('Choose on map'),
+                  title: Text(context.t.placesChooseOnMap),
                   onTap: _onMap,
                 ),
                 ..._suggested(t),
@@ -1135,7 +1142,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
       ListTile(
         leading: const Icon(Icons.my_location),
         key: const ValueKey('place-search-current'),
-        title: const Text('Current location'),
+        title: Text(context.t.placesCurrentLocation),
         // The same short label as the From row, the full address under it.
         // Bare coordinates until the address arrives say nothing to a rider.
         subtitle: isCoordinateLabel(_current!.address)
@@ -1155,7 +1162,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
         if (_current != null) const Divider(),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-          child: Text('Recent', style: t.textTheme.titleSmall),
+          child: Text(context.t.placesRecent, style: t.textTheme.titleSmall),
         ),
         for (final p in recent)
           ListTile(
@@ -1183,7 +1190,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
   /// place, as inDrive's Saved tab.
   List<Widget> _savedList(ThemeData t) {
     if (ref.watch(currentUserIdProvider) == null) {
-      return const [ListTile(leading: Icon(Icons.bookmark_border), title: Text('Sign in to save your places'))];
+      return [ListTile(leading: const Icon(Icons.bookmark_border), title: Text(context.t.placesSignInToSave))];
     }
     final v = arrangeSavedPlaces(ref.watch(savedPlacesProvider).value ?? const []);
     final muted = mutedTextColor(t, background: routeSheetBackground(t));
@@ -1270,7 +1277,7 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
               padding: const EdgeInsets.only(left: 12),
               child: IconButton.filledTonal(
                 key: ValueKey('saved-edit-${p.id}'),
-                tooltip: 'Edit',
+                tooltip: context.t.placesEdit,
                 style: _roundButton(t),
                 icon: const Icon(Icons.edit_outlined, size: 20),
                 onPressed: () => showSavedPlaceForm(context, p, near: widget.near),
@@ -1301,11 +1308,11 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
     return [
       v.home != null
           ? saved(v.home!, Icons.home_outlined)
-          : add('Add Home', Icons.home_outlined, SavedPlaceKind.home, const ValueKey('saved-add-home')),
+          : add(context.t.placesAddHome, Icons.home_outlined, SavedPlaceKind.home, const ValueKey('saved-add-home')),
       v.work != null
           ? saved(v.work!, Icons.work_outline)
-          : add('Add Work', Icons.work_outline, SavedPlaceKind.work, const ValueKey('saved-add-work')),
-      add('Another place', Icons.add, SavedPlaceKind.other, const ValueKey('saved-add-other')),
+          : add(context.t.placesAddWork, Icons.work_outline, SavedPlaceKind.work, const ValueKey('saved-add-work')),
+      add(context.t.placesAnotherPlace, Icons.add, SavedPlaceKind.other, const ValueKey('saved-add-other')),
       for (final p in v.others) saved(p, Icons.bookmark_border),
     ];
   }
@@ -1313,12 +1320,15 @@ class _PlaceSearchState extends ConsumerState<_PlaceSearch> {
 
 /// The sheet's tabs: what was found, the suggestions, the saved places.
 enum _Tab {
-  results('Search Results'),
-  suggested('Suggested'),
-  saved('Saved');
+  results,
+  suggested,
+  saved;
 
-  const _Tab(this.label);
-  final String label;
+  String label(BuildContext context) => switch (this) {
+    results => context.t.placesTabSearchResults,
+    suggested => context.t.placesTabSuggested,
+    saved => context.t.placesTabSaved,
+  };
 }
 
 /// A tab: black when on, grey when off (inDrive's).

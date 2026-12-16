@@ -1,0 +1,75 @@
+# Applies one migration from main to the live database.
+#
+# Runs by hand: Actions → Apply migration → Run workflow, name the file under
+# supabase/migrations (e.g. 0542_server_text_translations_1.sql). For a file too
+# big to paste into a SQL editor or an assistant's tool (the generated
+# translation seeds, 0542-0544). It runs the file as one statement batch
+# through the Supabase Management API and records it in the migration history.
+#
+# Only main is applied, and only a file already merged there, so what runs on
+# the live database is what was reviewed and passed the Migrations replay.
+# Needs the repository secret SUPABASE_ACCESS_TOKEN (a Supabase personal
+# access token), the one Deploy edge function uses.
+name: Apply migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Migration file under supabase/migrations (e.g. 0542_server_text_translations_1.sql)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apply-migration
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: rqlavogkgywxspuxgiwk
+      FILE: ${{ inputs.file }}
+    steps:
+      - name: Only main goes live
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run this from main (it was run from ${GITHUB_REF})."
+          exit 1
+      - uses: actions/checkout@v5
+      - name: Check the file
+        run: |
+          if ! [[ "$FILE" =~ ^[0-9]{4}_[a-z0-9_]+\.sql$ ]] || [ ! -f "supabase/migrations/$FILE" ]; then
+            echo "::error::No migration named '$FILE' under supabase/migrations."
+            exit 1
+          fi
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::error::Add the SUPABASE_ACCESS_TOKEN repository secret first."
+            exit 1
+          fi
+      - name: Apply
+        run: |
+          set -euo pipefail
+          api="https://api.supabase.com/v1/projects/$PROJECT_REF/database/query"
+          jq -Rs '{query: .}' "supabase/migrations/$FILE" > /tmp/body.json
+          code=$(curl -sS -o /tmp/out.json -w '%{http_code}' -X POST "$api" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H 'Content-Type: application/json' \
+            --data-binary @/tmp/body.json)
+          if [ "$code" -ge 300 ]; then
+            echo "::error::The database refused $FILE (HTTP $code):"
+            head -c 2000 /tmp/out.json; echo
+            exit 1
+          fi
+          # Into the history, as the SQL editor's migrations are.
+          name="${FILE%.sql}"
+          version=$(date -u +%Y%m%d%H%M%S)
+          # Safe to splice: the file name was checked to be [0-9a-z_] above.
+          jq -n --arg q "insert into supabase_migrations.schema_migrations (version, name) values ('$version', '$name') on conflict do nothing" \
+            '{query: $q}' > /tmp/hist.json
+          curl -sS -o /dev/null -X POST "$api" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            -H 'Content-Type: application/json' --data-binary @/tmp/hist.json || true
+          echo "Applied $FILE from $(git rev-parse --short HEAD) (history $version $name)."

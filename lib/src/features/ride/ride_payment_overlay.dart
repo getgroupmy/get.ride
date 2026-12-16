@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -252,19 +253,19 @@ class _RidePaymentOverlayState extends ConsumerState<RidePaymentOverlay> {
       key: const ValueKey('payment-pay-now'),
       onPressed: () => setState(() => _stage = _Stage.options),
       icon: const Icon(Icons.account_balance_wallet_outlined),
-      label: const Text('Pay now'),
+      label: Text(context.t.confirmPayNow),
     );
     final cash = BusyButton.outlined(
       key: const ValueKey('payment-cash'),
       icon: const Icon(Icons.payments_outlined),
       onPressed: _payCash,
-      child: const Text('Paid in cash'),
+      child: Text(context.t.confirmPaidInCash),
     );
     return Column(
       key: const ValueKey('payment-choose'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _title(t, Icons.check_circle_outline, 'Trip complete'),
+        _title(t, Icons.check_circle_outline, context.t.confirmTripComplete),
         const SizedBox(height: 12),
         if (added)
           Container(
@@ -278,34 +279,34 @@ class _RidePaymentOverlayState extends ConsumerState<RidePaymentOverlay> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Your driver added tolls or other charges.',
+                    context.t.confirmDriverAddedCharges,
                     style: TextStyle(color: t.colorScheme.onTertiaryContainer),
                   ),
                 ),
               ],
             ),
           ),
-        _line('Trip fare', r.fareText(r.effectiveFare)),
+        _line(context.t.confirmTripFare, r.fareText(r.effectiveFare)),
         for (final l in r.chargeLines) _line(l.label, _money(l.amount)),
-        if ((r.tollCharges ?? 0) > 0) _line('Tolls', _money(r.tollCharges), key: const ValueKey('payment-tolls')),
+        if ((r.tollCharges ?? 0) > 0) _line(context.t.confirmTolls, _money(r.tollCharges), key: const ValueKey('payment-tolls')),
         if ((r.otherCharges ?? 0) > 0)
-          _line('Other charges', _money(r.otherCharges), sub: r.otherChargesNote, key: const ValueKey('payment-other')),
-        if (r.fareCoinsValue > 0) _line('Paid with GET.coin', '−${_money(r.fareCoinsValue)}'),
+          _line(context.t.confirmOtherCharges, _money(r.otherCharges), sub: r.otherChargesNote, key: const ValueKey('payment-other')),
+        if (r.fareCoinsValue > 0) _line(context.t.confirmPaidWithCoin, '−${_money(r.fareCoinsValue)}'),
         const Divider(height: 20),
-        _line('Total to pay', _money(due), bold: true, key: const ValueKey('payment-total')),
+        _line(context.t.confirmTotalToPay, _money(due), bold: true, key: const ValueKey('payment-total')),
         const SizedBox(height: 8),
-        Text('Booked with ${r.paymentMode}', style: t.textTheme.bodySmall),
+        Text(context.t.confirmBookedWith(r.paymentMode), style: t.textTheme.bodySmall),
         if (wallet != null)
           _BalanceLine(
             key: const ValueKey('payment-wallet-balance'),
-            label: 'GET.wallet ${_money(wallet)}',
+            label: context.t.confirmWalletBalance(_money(wallet)),
             enough: walletOk,
             chosen: !bookedWithCash(r.paymentMode),
           ),
         if (coins != null && coinNeed != null)
           _BalanceLine(
             key: const ValueKey('payment-coin-balance'),
-            label: 'GET.coin ${formatCoins(coins)}',
+            label: context.t.confirmCoinBalance(formatCoins(coins)),
             enough: coinOk,
             chosen: !bookedWithCash(r.paymentMode),
           ),
@@ -338,11 +339,11 @@ class _RidePaymentOverlayState extends ConsumerState<RidePaymentOverlay> {
           children: [
             IconButton(
               key: const ValueKey('payment-back'),
-              tooltip: 'Back',
+              tooltip: context.t.confirmBack,
               onPressed: () => setState(() => _stage = _Stage.choose),
               icon: const Icon(Icons.arrow_back),
             ),
-            Expanded(child: Text('Pay ${_money(due)} with', style: t.textTheme.titleMedium)),
+            Expanded(child: Text(context.t.confirmPayWith(_money(due)), style: t.textTheme.titleMedium)),
           ],
         ),
         const SizedBox(height: 8),
@@ -354,10 +355,10 @@ class _RidePaymentOverlayState extends ConsumerState<RidePaymentOverlay> {
             child: ListTile(
               key: const ValueKey('payment-option-family'),
               leading: const Icon(Icons.family_restroom),
-              title: Text(familyPayLabel(ref.watch(familyTripStatusProvider(r.id)).value?.payer ?? 'Family host')),
+              title: Text(familyPayLabel(ref.watch(familyTripStatusProvider(r.id)).value?.payer ?? context.t.confirmFamilyHost)),
               subtitle: Text(switch (ref.watch(familyTripStatusProvider(r.id)).value?.left) {
-                final left? => '${_money(left)} left this month for you',
-                null => 'Within your family limit',
+                final left? => context.t.confirmFamilyLeftThisMonth(_money(left)),
+                null => context.t.confirmWithinFamilyLimit,
               }),
               trailing: const Icon(Icons.chevron_right),
               onTap: _payFamily,
@@ -390,7 +391,7 @@ class _RidePaymentOverlayState extends ConsumerState<RidePaymentOverlay> {
       const SizedBox(height: 12),
       const CircularProgressIndicator(),
       const SizedBox(height: 16),
-      Text('Processing payment…', style: t.textTheme.titleMedium),
+      Text(context.t.confirmProcessingPayment, style: t.textTheme.titleMedium),
       const SizedBox(height: 12),
     ],
   );
@@ -398,21 +399,21 @@ class _RidePaymentOverlayState extends ConsumerState<RidePaymentOverlay> {
   Widget _failed(ThemeData t) => Column(
     key: const ValueKey('payment-failed'),
     children: [
-      _title(t, Icons.error_outline, 'Transaction not Successful', color: t.colorScheme.error),
+      _title(t, Icons.error_outline, context.t.confirmTransactionFailed, color: t.colorScheme.error),
       const SizedBox(height: 8),
       if (_failure != null) Text(_failure!, textAlign: TextAlign.center),
       const SizedBox(height: 16),
-      Text('Back in $_countdown s', key: const ValueKey('payment-failed-timer'), style: t.textTheme.bodySmall),
+      Text(context.t.confirmBackInSeconds('$_countdown'), key: const ValueKey('payment-failed-timer'), style: t.textTheme.bodySmall),
     ],
   );
 
   Widget _pending(ThemeData t) => Column(
     key: const ValueKey('payment-cash-pending'),
     children: [
-      _title(t, Icons.hourglass_top, 'Pending confirmation'),
+      _title(t, Icons.hourglass_top, context.t.confirmPendingConfirmation),
       const SizedBox(height: 8),
       Text(
-        'Waiting for your driver to confirm they received ${_money(_r.cashDue)} in cash.',
+        context.t.confirmWaitingDriverCash(_money(_r.cashDue)),
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: 16),
@@ -427,22 +428,22 @@ class _RidePaymentOverlayState extends ConsumerState<RidePaymentOverlay> {
       key: const ValueKey('payment-done'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _title(t, Icons.check_circle, 'Done', color: Colors.green),
+        _title(t, Icons.check_circle, context.t.confirmPaymentDone, color: Colors.green),
         const SizedBox(height: 8),
         Text(
-          r.paymentStatus == RidePaymentStatus.paid ? ridePaidSummary(r.paidMethod, amount) : 'Payment complete',
+          r.paymentStatus == RidePaymentStatus.paid ? ridePaidSummary(r.paidMethod, amount) : context.t.confirmPaymentComplete,
           textAlign: TextAlign.center,
           style: t.textTheme.titleMedium,
         ),
         const SizedBox(height: 4),
-        Text('Thanks for riding!', textAlign: TextAlign.center, style: t.textTheme.bodySmall),
+        Text(context.t.confirmThanksForRiding, textAlign: TextAlign.center, style: t.textTheme.bodySmall),
         // A tip for the driver (0314); touching it stops the countdown.
         TipCard(ride: r, onInteract: _holdClose),
         const SizedBox(height: 20),
         FilledButton(
           key: const ValueKey('payment-close'),
           onPressed: _close,
-          child: Text(_closeTimer == null && _held ? 'Close' : 'Close ($_closeIn)'),
+          child: Text(_closeTimer == null && _held ? context.t.confirmClose : context.t.confirmCloseCountdown('$_closeIn')),
         ),
       ],
     );
@@ -470,7 +471,7 @@ class _BalanceLine extends StatelessWidget {
           Icon(icon, size: 16, color: color),
           const SizedBox(width: 6),
           Expanded(child: Text(label)),
-          Text(enough ? 'Enough' : (chosen ? 'Not enough' : 'Top up to use'), style: TextStyle(color: color)),
+          Text(enough ? context.t.confirmEnough : (chosen ? context.t.confirmNotEnough : context.t.confirmTopUpToUse), style: TextStyle(color: color)),
         ],
       ),
     );

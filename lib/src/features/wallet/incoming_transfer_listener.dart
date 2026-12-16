@@ -8,6 +8,7 @@ import '../../admin/screens/commerce/get_coin.dart';
 import '../../core/coin_transfer.dart';
 import '../../data/coin_trade_repository.dart';
 import '../../data/coin_transfer_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import 'wallet_screen.dart';
 
@@ -173,9 +174,9 @@ class _RequestCard extends StatelessWidget {
           children: [
             const Icon(Icons.toll, size: 40, color: Color(0xFFEAB308)),
             const SizedBox(height: 12),
-            Text('Incoming GET.coin', style: t.textTheme.titleLarge),
+            Text(context.t.walletIncomingCoin, style: t.textTheme.titleLarge),
             const SizedBox(height: 8),
-            Text('${request.fromName ?? 'Someone'} wants to send you', textAlign: TextAlign.center),
+            Text(context.t.walletWantsToSendYou(request.fromName ?? context.t.walletSomeone), textAlign: TextAlign.center),
             const SizedBox(height: 4),
             Text(formatCoins(request.coins), style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
             if (request.note != null) ...[
@@ -183,7 +184,7 @@ class _RequestCard extends StatelessWidget {
               Text('"${request.note}"', textAlign: TextAlign.center, style: t.textTheme.bodyMedium),
             ],
             const SizedBox(height: 8),
-            Text('Coins arrive only if you accept.', style: t.textTheme.bodySmall),
+            Text(context.t.walletCoinsArriveIfAccept, style: t.textTheme.bodySmall),
             const SizedBox(height: 20),
             Row(
               children: [
@@ -191,7 +192,7 @@ class _RequestCard extends StatelessWidget {
                   child: BusyButton.outlined(
                     onPressed: responding ? null : onDecline,
                     icon: const Icon(Icons.close),
-                    child: const Text('Decline'),
+                    child: Text(context.t.walletDecline),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -199,7 +200,7 @@ class _RequestCard extends StatelessWidget {
                   child: BusyButton.filled(
                     onPressed: responding ? null : onAccept,
                     icon: const Icon(Icons.check),
-                    child: const Text('Accept'),
+                    child: Text(context.t.walletAccept),
                   ),
                 ),
               ],
@@ -237,7 +238,7 @@ class _ResultCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(result.message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            FilledButton(onPressed: onClose, child: const Text('OK')),
+            FilledButton(onPressed: onClose, child: Text(context.t.walletOk)),
           ],
         ),
       ),

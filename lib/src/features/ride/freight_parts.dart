@@ -25,6 +25,7 @@ import '../../widgets/chat_photo.dart' show choosePhotoSource;
 import '../../widgets/common.dart' show showError, showInfo;
 import '../../widgets/net_image.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 import 'courier_parts.dart' show CourierCodeCard, CourierParcelLines;
 import 'home_parts.dart' show uriImage;
 
@@ -93,7 +94,7 @@ Future<void> showCargoPhoto(BuildContext context, String path) => showAppDialog<
             child: TextButton(
               key: const ValueKey('cargo-photo-close'),
               onPressed: () => Navigator.pop(c),
-              child: const Text('Close'),
+              child: Text(context.t.freightClose),
             ),
           ),
         ]),
@@ -252,7 +253,7 @@ class FreightProofView extends StatelessWidget {
         const SizedBox(height: 4),
         Text(label, textAlign: TextAlign.center, maxLines: 2, style: t.textTheme.labelSmall),
         Text(
-          path == null ? 'Not yet' : 'Added',
+          path == null ? context.t.freightNotYet : context.t.freightAdded,
           key: ValueKey('freight-proof-$key-state'),
           style: t.textTheme.labelSmall?.copyWith(color: muted),
         ),
@@ -263,12 +264,12 @@ class FreightProofView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('Proof of delivery', style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+        Text(context.t.freightProofOfDelivery, style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
         Wrap(spacing: 8, runSpacing: 8, children: [
-          proof('pickup', 'At pickup', r.pickupProofPath, Icons.photo_camera_outlined),
-          proof('dropoff', 'At drop-off', r.dropoffProofPath, Icons.photo_camera_outlined),
-          proof('signature', 'Signature', r.signaturePath, Icons.draw_outlined),
+          proof('pickup', context.t.freightAtPickup, r.pickupProofPath, Icons.photo_camera_outlined),
+          proof('dropoff', context.t.freightAtDropOff, r.dropoffProofPath, Icons.photo_camera_outlined),
+          proof('signature', context.t.freightSignature, r.signaturePath, Icons.draw_outlined),
         ]),
       ],
     );
@@ -450,10 +451,10 @@ class _SignatureSheetState extends State<_SignatureSheet> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Sign for the delivery', textAlign: TextAlign.center, style: t.textTheme.titleMedium),
+        Text(context.t.freightSignForDelivery, textAlign: TextAlign.center, style: t.textTheme.titleMedium),
         const SizedBox(height: 4),
         Text(
-          'Optional. Sign with your finger to confirm the cargo was delivered.',
+          context.t.freightSignNote,
           textAlign: TextAlign.center,
           style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
         ),
@@ -465,7 +466,7 @@ class _SignatureSheetState extends State<_SignatureSheet> {
             child: OutlinedButton(
               key: const ValueKey('signature-clear'),
               onPressed: _signed ? () => _pad.currentState?.clear() : null,
-              child: const Text('Clear'),
+              child: Text(context.t.freightClear),
             ),
           ),
           const SizedBox(width: 12),
@@ -479,7 +480,7 @@ class _SignatureSheetState extends State<_SignatureSheet> {
                       if (context.mounted) Navigator.pop(context, png);
                     }
                   : null,
-              child: const Text('Save'),
+              child: Text(context.t.freightSave),
             ),
           ),
         ]),
@@ -667,7 +668,7 @@ class _FreightSenderPanelState extends ConsumerState<FreightSenderPanel> {
     try {
       final path = await ref.read(freightProofUploadProvider)(png, 'signature.png', 'signature');
       await ref.read(freightRepositoryProvider).setProof(widget.request.id, 'delivery_signature_path', path);
-      if (mounted) showInfo(context, 'Thanks, your signature is saved.');
+      if (mounted) showInfo(context, context.t.freightSignatureSaved);
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -695,7 +696,9 @@ class _FreightSenderPanelState extends ConsumerState<FreightSenderPanel> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'The ${r.isCourier ? 'courier' : 'driver'} waited ${r.waitingMinutes ?? 0} min: + ${r.fareText(r.waitingFee)} on the fare',
+                r.isCourier
+                    ? context.t.freightCourierWaited('${r.waitingMinutes ?? 0}', r.fareText(r.waitingFee))
+                    : context.t.freightDriverWaited('${r.waitingMinutes ?? 0}', r.fareText(r.waitingFee)),
                 style: t.textTheme.bodySmall,
               ),
             ),
@@ -706,7 +709,7 @@ class _FreightSenderPanelState extends ConsumerState<FreightSenderPanel> {
               style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
               onPressed: _saving ? null : _sign,
               icon: const Icon(Icons.draw_outlined),
-              label: const Text('Sign for the delivery'),
+              label: Text(context.t.freightSignForDelivery),
             ),
           ],
         ]),

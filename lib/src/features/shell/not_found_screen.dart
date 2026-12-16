@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../widgets/common.dart';
@@ -20,7 +21,7 @@ class NotFoundScreen extends StatelessWidget {
     final path = (location ?? '').trim();
     return Scaffold(
       key: const ValueKey('not-found'),
-      appBar: AppBar(title: const Text('Page not found')),
+      appBar: AppBar(title: Text(context.t.miscPageNotFound)),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -32,10 +33,10 @@ class NotFoundScreen extends StatelessWidget {
               children: [
                 Icon(Icons.explore_off_outlined, size: 64, color: t.colorScheme.primary),
                 const SizedBox(height: 16),
-                Text("We couldn't find that page", textAlign: TextAlign.center, style: t.textTheme.titleLarge),
+                Text(context.t.miscNotFoundTitle, textAlign: TextAlign.center, style: t.textTheme.titleLarge),
                 const SizedBox(height: 8),
                 Text(
-                  'The link may be old or mistyped. Everything else is where you left it.',
+                  context.t.miscNotFoundBody,
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
                 ),
@@ -52,7 +53,7 @@ class NotFoundScreen extends StatelessWidget {
                   key: const ValueKey('not-found-home'),
                   onPressed: () => context.go('/'),
                   icon: const Icon(Icons.home_outlined),
-                  label: const Text('Go to home'),
+                  label: Text(context.t.miscGoHome),
                 ),
               ],
             ),

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/courier.dart';
 import '../../data/freight_repository.dart';
 import '../../data/models.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart' show CodeField, errorText;
 
 /// A courier request's parcel: its size and kilos, and, when the recipient
@@ -83,7 +84,7 @@ class CourierCodeCard extends ConsumerWidget {
       return Row(key: const ValueKey('courier-code-done'), children: [
         Icon(Icons.verified_outlined, color: t.colorScheme.primary),
         const SizedBox(width: 8),
-        const Expanded(child: Text('The courier confirmed the code. Delivered.')),
+        Expanded(child: Text(context.t.courierCodeConfirmed)),
       ]);
     }
     final code = ref.watch(courierDeliveryCodeProvider(r.id)).value;
@@ -99,7 +100,7 @@ class CourierCodeCard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('Confirmation code', style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+        Text(context.t.courierConfirmationCode, style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
         Row(children: [
           for (final d in code.split(''))

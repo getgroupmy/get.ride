@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/auth_utils.dart';
 import '../../core/demo_account.dart';
 import '../../data/auth_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../providers.dart';
 import '../../widgets/common.dart';
 import 'text_code_screen.dart';
@@ -130,7 +131,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     try {
       await ref.read(authRepositoryProvider).sendOtp(widget.phone, createUser: widget.createUser);
       _startCooldown();
-      if (mounted) showInfo(context, 'Code sent');
+      if (mounted) showInfo(context, context.t.accountCodeSent);
     } catch (e) {
       if (mounted) showError(context, e);
     }
@@ -144,7 +145,8 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     // field comes into view.
     final mq = MediaQuery.of(context);
     final short = otpShortScreen(mq);
-    const title = 'Verify your number';
+    final l = context.t;
+    final title = l.accountVerifyYourNumber;
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: short ? 44 : null,
@@ -162,11 +164,10 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
             Text(
               key: const ValueKey('otp-intro'),
               widget.demo
-                  ? 'Demo account. Enter the demo code ($demoAccountCode). No SMS is sent, and the account '
-                      'is reset every hour at :30.'
+                  ? l.accountDemoCodeIntro(demoAccountCode)
                   : widget.phone.isEmpty
-                  ? 'Enter the 6-digit code sent by SMS to your number'
-                  : 'Enter the 6-digit code sent by SMS to ${widget.phone}',
+                  ? l.accountEnterSmsCode
+                  : l.accountEnterSmsCodeTo(widget.phone),
             ),
             SizedBox(height: short ? 12 : 32),
             CodeField(controller: _code, length: 6, onCompleted: _verify),
@@ -179,7 +180,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 onPressed: _busy || v.text.length != 6 ? null : _verify,
                 child: _busy
                     ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Verify'),
+                    : Text(l.accountVerify),
               ),
             ),
             if (!widget.demo) ...[
@@ -190,7 +191,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 key: const ValueKey('otp-resend'),
                 onPressed: _cooldown > 0 ? null : _resend,
                 icon: const Icon(Icons.refresh),
-                child: Text(_cooldown > 0 ? 'Resend code in ${_cooldown}s' : 'Resend code'),
+                child: Text(_cooldown > 0 ? l.accountResendCodeIn('$_cooldown') : l.accountResendCode),
               ),
             ),
             // get.sms (0460): text us instead, shown only while it is on.

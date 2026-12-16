@@ -1,8 +1,9 @@
 # The web app on GET.host
 
-`deploy/web/Dockerfile` builds the web app (getride.my) into an nginx image, so
-it can be served by [GET.host](https://github.com/getgroupmy/get.host) on the
-office Mac mini instead of Vercel, with a preview for each pull request.
+`deploy/web/Dockerfile` builds the web app (getride.my) into an nginx image,
+served by [GET.host](https://github.com/getgroupmy/get.host) on the office Mac
+mini, with a preview for each pull request. getride.my moved here from Vercel
+on 16 December 2026; Vercel is kept up to date as the way back (below).
 
 - The build is `scripts/ci/web_build.sh`: the same steps, flags and settings as
   the Vercel deploy (`.github/workflows/deploy-web.yml`).
@@ -35,12 +36,23 @@ In GET.host, create an application from the git repository:
 | Dockerfile path | `deploy/web/Dockerfile` |
 | Port | `80` |
 | Health check path | `/build.json` |
-| Domains | `http://get-ride.getcdn.link` to try it; at the switch, `http://www.getride.my` and `http://getride.my` |
+| Domains | `http://www.getride.my`, `http://getride.my` and the test address `http://get-ride.getcdn.link` |
 | Deploy automatically on push | off: CI deploys once the tests pass (below) |
 | Preview deployments for pull requests | on |
 
 The domains are `http://` because Cloudflare serves HTTPS and the tunnel brings
 requests to GET.host's proxy in plain HTTP.
+
+**A changed domain list takes effect at the next deploy**: GET.host routes by
+labels on the running container, and saving only says "Saved — deploy to apply
+the changes". Click **Deploy** after saving, then check on the Mac that the
+proxy routes the name before pointing DNS at it:
+
+```bash
+curl -s -H 'Host: www.getride.my' http://localhost/build.json
+```
+
+It should print the build, not `404 page not found`.
 
 **Build variables** (Environment tab; tick *Build* on each). All are optional
 and are the same values as the repository's variables and secrets for the
@@ -75,34 +87,34 @@ requests*.
 - Passkeys and the landing page belong to `getride.my`, so a preview always
   shows the app.
 
-## Switching getride.my from Vercel
+## How getride.my reaches GET.host
 
-Do this once the GET.host app has deployed `main` and has been tried on its
-test domain.
+In Cloudflare (zone getride.my):
 
-1. In GET.host, add `http://www.getride.my` and `http://getride.my` to the
-   app's domains.
-2. In Cloudflare (zone getride.my), change the `getride.my` and `www` records
-   from the Vercel CNAME to a CNAME to the GET.host tunnel
-   (`<tunnel id>.cfargotunnel.com`), **proxied**. The tunnel's catch-all rule
-   already sends every host to GET.host's proxy.
-3. Nothing to change in the `*.getride.my` worker (`cloudflare/subdomain-proxy`).
-   Its route matches `www` once that record is proxied, but it passes `www`
-   straight through. For every other subdomain it keeps fetching
-   `www.getride.my`, which now comes from GET.host.
-4. Check:
-   - `https://getride.my/rides` redirects to `https://www.getride.my/rides`;
-   - `https://www.getride.my/` is the landing page;
-   - `https://qr.getride.my/.well-known/assetlinks.json` is JSON;
-   - signing in with a passkey works.
-5. Remove the Vercel tags from `web/index.html` (Analytics and Speed Insights
-   no longer have anything behind them: `/_vercel/*` is a 404). Update
-   `web/privacy.html`, which names Vercel as the host. Then turn off the Vercel
-   deploy: delete the `VERCEL_TOKEN` secret, and the job skips with a notice.
+- `getride.my` and `www` are CNAMEs to the GET.host tunnel
+  (`794f4533-25b1-49ef-9ea0-4e8aaa214dd5.cfargotunnel.com`), **proxied**. The
+  tunnel's catch-all rule sends every host to GET.host's proxy.
+- A redirect rule sends `http://getride.my/…` and `http://www.getride.my/…` to
+  `https://www.getride.my/…` (308, query kept), as Vercel did. *Always Use
+  HTTPS* stays off, so the zone's other hosts are unchanged.
+- The worker route `www.getride.my/*` has no worker, so the `*.getride.my`
+  worker (`cloudflare/subdomain-proxy`) does not run for `www`. For every other
+  subdomain (`app`, `qr`, …) it fetches `www.getride.my`, which is GET.host.
+- The zone's *Browser Cache TTL* is "Respect existing headers", so the cache
+  headers above reach browsers unchanged.
 
-**Rolling back** is step 2 in reverse: point the two records at the Vercel CNAME
-again (`3b0812edaa2b5c41.vercel-dns-017.com`, DNS only). Until step 5, CI keeps
-deploying every commit to Vercel as well, so Vercel is never behind.
+To check after a change:
+
+- `https://getride.my/rides` redirects to `https://www.getride.my/rides`;
+- `https://www.getride.my/` is the landing page, `https://app.getride.my/` the app;
+- `https://qr.getride.my/.well-known/assetlinks.json` is JSON;
+- signing in with a passkey works.
+
+**Going back to Vercel**: point `getride.my` and `www` at
+`3b0812edaa2b5c41.vercel-dns-017.com` again, **DNS only** (Vercel serves them
+itself). As long as the `VERCEL_TOKEN` secret is set, CI deploys every commit to
+Vercel too, so it is never behind. Deleting the secret ends the Vercel deploys
+(the job skips with a notice) and with them this way back.
 
 ## Building by hand
 

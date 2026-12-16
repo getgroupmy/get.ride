@@ -18,6 +18,7 @@ import '../../core/format.dart' show formatMoney;
 import '../../core/rider_live_map.dart';
 import '../../data/family_repository.dart' show familyMineProvider;
 import '../../data/rider_live_map_repository.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart' show mutedTextColor;
 import '../../widgets/map_brightness.dart' show mapIsDark;
 import '../../widgets/page_style_host.dart';
@@ -43,7 +44,7 @@ class MapOverlaysButton extends StatelessWidget {
         child: FloatingActionButton.small(
           key: const ValueKey('map-overlays'),
           heroTag: null,
-          tooltip: 'Map overlays',
+          tooltip: context.t.homeMapOverlays,
           backgroundColor: active ? scheme.primary : null,
           foregroundColor: active ? scheme.onPrimary : null,
           onPressed: onPressed,
@@ -90,13 +91,13 @@ class BusyLegend extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(10, 7, 12, 7),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text('Busy:', style: style.copyWith(fontWeight: FontWeight.w700)),
+          Text(context.t.homeBusyLegendTitle, style: style.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(width: 6),
-          Text('low', style: style),
+          Text(context.t.homeBusyLegendLow, style: style),
           const SizedBox(width: 6),
           BusyRampBar(colours: colours),
           const SizedBox(width: 6),
-          Text('very high', style: style),
+          Text(context.t.homeBusyLegendVeryHigh, style: style),
         ]),
       ),
     );
@@ -312,10 +313,10 @@ class OverlayPickerSheet extends ConsumerWidget {
     }
 
     return LiveSheetBody(key: const ValueKey('overlay-picker'), children: [
-      const LiveSheetHead(title: 'Map overlays'),
+      LiveSheetHead(title: context.t.homeMapOverlays),
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
-        child: Text('Turn on as many as you like.', style: t.textTheme.bodyMedium?.copyWith(color: mutedTextColor(t))),
+        child: Text(context.t.homeOverlaysHint, style: t.textTheme.bodyMedium?.copyWith(color: mutedTextColor(t))),
       ),
       for (final o in LiveOverlay.values)
         if (config.overlays.contains(o)) row(o),
@@ -331,8 +332,8 @@ class OverlayPickerSheet extends ConsumerWidget {
       if (config.carsOn)
         LiveNote(
           config.carsMayHide
-              ? 'Cars near you show when your region has them on. You can hide them in Settings.'
-              : 'Cars near you show when your region has them on.',
+              ? context.t.homeCarsNoteHideable
+              : context.t.homeCarsNote,
         ),
     ]);
   }
@@ -364,7 +365,7 @@ class LiveSheetHead extends StatelessWidget {
         ),
         IconButton(
           key: const ValueKey('live-sheet-close'),
-          tooltip: 'Close',
+          tooltip: context.t.homeClose,
           onPressed: () => Navigator.of(context).maybePop(),
           icon: const Icon(Icons.close),
         ),
@@ -538,15 +539,15 @@ class BusyAreaSheet extends StatelessWidget {
     return LiveSheetBody(key: const ValueKey('busy-area-sheet'), children: [
       LiveSheetHead(
         title: cell.title,
-        below: Text('Busy areas · ${updatedAgo(areas.at, DateTime.now())}', style: t.textTheme.bodyMedium?.copyWith(color: muted)),
+        below: Text(context.t.homeBusyAreasUpdated(updatedAgo(areas.at, DateTime.now())), style: t.textTheme.bodyMedium?.copyWith(color: muted)),
       ),
       const SizedBox(height: 6),
-      LiveInfoRow(Icons.local_fire_department, 'Busy level', busyLabel(cell.level), tone: tone, pill: true),
-      if (cell.fareLine case final f?) LiveInfoRow(Icons.payments_outlined, 'Fares here now', f),
-      if (cell.waitLine case final w?) LiveInfoRow(Icons.schedule, 'Pickup wait', w),
+      LiveInfoRow(Icons.local_fire_department, context.t.homeBusyLevel, busyLabel(cell.level), tone: tone, pill: true),
+      if (cell.fareLine case final f?) LiveInfoRow(Icons.payments_outlined, context.t.homeFaresHereNow, f),
+      if (cell.waitLine case final w?) LiveInfoRow(Icons.schedule, context.t.homePickupWait, w),
       if (cell.nextLine case final n?)
         LiveInfoRow(cell.next == 'down' ? Icons.trending_down : (cell.next == 'up' ? Icons.trending_up : Icons.trending_flat),
-            'Next hour', n),
+            context.t.homeNextHour, n),
       if (cell.tip case final tip?)
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
@@ -578,7 +579,7 @@ class BusyAreaSheet extends StatelessWidget {
             onSetPickup();
           },
           icon: const Icon(Icons.trip_origin),
-          label: const Text('Set pickup here'),
+          label: Text(context.t.homeSetPickupHere),
         ),
       ),
     ]);
@@ -619,7 +620,7 @@ class FamilyMemberSheet extends ConsumerWidget {
         ),
         below: Align(
           alignment: Alignment.centerLeft,
-          child: _chip(context, Icons.family_restroom, 'Shared with family', key: const ValueKey('family-member-shared')),
+          child: _chip(context, Icons.family_restroom, context.t.homeSharedWithFamily, key: const ValueKey('family-member-shared')),
         ),
       ),
       const SizedBox(height: 4),
@@ -627,9 +628,10 @@ class FamilyMemberSheet extends ConsumerWidget {
         LiveInfoRow(p.status == 'here' ? Icons.place_outlined : Icons.local_taxi, p.tripLine,
             p.etaLine ?? (p.area ?? ''), tone: const Color(0xFF2DABE2)),
       if (p.car != null || p.driver != null)
-        LiveInfoRow(Icons.directions_car_outlined, 'Car', [p.car, if (p.driver != null) 'with ${p.driver}'].nonNulls.join(', ')),
+        LiveInfoRow(Icons.directions_car_outlined, context.t.homeCar,
+            [p.car, if (p.driver != null) context.t.homeWithDriver(p.driver!)].nonNulls.join(', ')),
       if (drop != null)
-        LiveInfoRow(Icons.flag_outlined, p.status == 'dropped' ? 'Dropped off' : 'Drop-off about',
+        LiveInfoRow(Icons.flag_outlined, p.status == 'dropped' ? context.t.homeDroppedOff : context.t.homeDropOffAbout,
             TimeOfDay.fromDateTime(drop).format(context)),
       if (p.progress != null) _progress(context, p.from, p.to, p.progress!),
       _updated(context, p.at ?? at),
@@ -641,11 +643,11 @@ class FamilyMemberSheet extends ConsumerWidget {
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
             onPressed: () => launchUrl(Uri(scheme: 'tel', path: phone)),
             icon: const Icon(Icons.call_outlined),
-            label: const Text('Call'),
+            label: Text(context.t.homeCall),
           ),
         ),
       const SizedBox(height: 10),
-      LiveNote("${p.name} can see that it's shared with the family and can stop sharing at any time.",
+      LiveNote(context.t.homeFamilySharedNote(p.name),
           icon: Icons.visibility_outlined),
     ]);
   }
@@ -670,10 +672,10 @@ class TeamTripSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = trip;
-    final company = p.company ?? 'Your company';
+    final company = p.company ?? context.t.homeYourCompany;
     return LiveSheetBody(key: const ValueKey('team-trip-sheet'), children: [
       LiveSheetHead(
-        title: '${p.name} · Company trip',
+        title: context.t.homeCompanyTripTitle(p.name),
         leading: const CircleAvatar(
           radius: 22,
           backgroundColor: _teamColour,
@@ -682,14 +684,14 @@ class TeamTripSheet extends StatelessWidget {
         below: Align(alignment: Alignment.centerLeft, child: _chip(context, Icons.apartment, company)),
       ),
       const SizedBox(height: 4),
-      if (p.to != null) LiveInfoRow(Icons.place_outlined, 'To', p.to!, tone: _teamColour),
-      if (p.purpose != null) LiveInfoRow(Icons.work_outline, 'Purpose', p.purpose!),
-      if (p.eta != null) LiveInfoRow(Icons.schedule, 'ETA', '${p.eta} min'),
-      if (p.cost != null) LiveInfoRow(Icons.receipt_long_outlined, 'Cost so far', formatMoney(p.cost, p.currency)),
+      if (p.to != null) LiveInfoRow(Icons.place_outlined, context.t.homeTo, p.to!, tone: _teamColour),
+      if (p.purpose != null) LiveInfoRow(Icons.work_outline, context.t.homePurpose, p.purpose!),
+      if (p.eta != null) LiveInfoRow(Icons.schedule, context.t.homeEta, context.t.homeMinutesShort('${p.eta}')),
+      if (p.cost != null) LiveInfoRow(Icons.receipt_long_outlined, context.t.homeCostSoFar, formatMoney(p.cost, p.currency)),
       if (p.progress != null) _progress(context, p.from, p.to, p.progress!),
       _updated(context, p.at ?? at),
       const SizedBox(height: 12),
-      LiveNote('Shown because $company pays for this trip.', icon: Icons.verified_user_outlined),
+      LiveNote(context.t.homeShownBecauseCompanyPays(company), icon: Icons.verified_user_outlined),
     ]);
   }
 }
@@ -719,7 +721,7 @@ class _CompanyTripChipState extends ConsumerState<CompanyTripChip> {
         ActionChip(
           key: const ValueKey('company-trip-chip'),
           avatar: Icon(Icons.business_center, size: 18, color: c.primary),
-          label: const Text('Company trip'),
+          label: Text(context.t.homeCompanyTrip),
           labelStyle: TextStyle(color: c.primary, fontWeight: FontWeight.w600),
           backgroundColor: c.primaryContainer.withValues(alpha: 0.5),
           side: BorderSide(color: c.primary),
@@ -735,10 +737,10 @@ class _CompanyTripChipState extends ConsumerState<CompanyTripChip> {
                 Text(n.whoLine),
                 if (n.seenBy.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text('Looked lately: ${n.seenBy.join(', ')}', style: TextStyle(color: c.onSurfaceVariant)),
+                  Text(context.t.homeLookedLately(n.seenBy.join(', ')), style: TextStyle(color: c.onSurfaceVariant)),
                 ],
                 const SizedBox(height: 4),
-                Text('Your personal trips never show.', style: TextStyle(color: c.onSurfaceVariant)),
+                Text(context.t.homePersonalTripsNeverShow, style: TextStyle(color: c.onSurfaceVariant)),
               ]),
             ),
           ),

@@ -20,7 +20,7 @@ import 'src/data/timeout_http_client.dart';
 
 Future<void> main() async {
   // Real paths (/rides) instead of hash URLs (/#/rides) on web, so links read
-  // cleanly and Vercel Analytics can tell screens apart. No-op elsewhere.
+  // cleanly and visitor stats can tell pages apart. No-op elsewhere.
   usePathUrlStrategy();
   // A pushed page (the sign-in steps, diagnostics) shows its own address in
   // the browser too, so a reload stays on it. Pages that carry state only in
