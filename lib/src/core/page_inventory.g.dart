@@ -308,6 +308,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:partner.service-document-needed', SurfaceKind.modal, 'Partner · Service document needed', 'lib/src/features/partner/partner_screen.dart'),
   SurfaceEntry('modal:partner.submit-refused', SurfaceKind.modal, 'Partner · Submit refused', 'lib/src/features/partner/registration_rules_parts.dart'),
   SurfaceEntry('modal:partner.type-rules-blocked', SurfaceKind.modal, 'Partner · Type rules blocked', 'lib/src/features/partner/partner_screen.dart'),
+  SurfaceEntry('modal:partner.vehicle-docs-expired', SurfaceKind.modal, 'Partner · Vehicle docs expired', 'lib/src/features/partner/partner_screen.dart'),
   SurfaceEntry('modal:partner.vehicle-first', SurfaceKind.modal, 'Partner · Vehicle first', 'lib/src/features/partner/partner_screen.dart'),
   SurfaceEntry('modal:partner.vehicle-permit-blocked', SurfaceKind.modal, 'Partner · Vehicle permit blocked', 'lib/src/features/partner/partner_screen.dart'),
   SurfaceEntry('modal:partner.vehicle-ready', SurfaceKind.modal, 'Partner · Vehicle ready', 'lib/src/features/partner/partner_screen.dart'),

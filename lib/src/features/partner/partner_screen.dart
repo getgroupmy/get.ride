@@ -23,6 +23,7 @@ import '../../core/driver_permit.dart';
 import '../../core/format.dart';
 import '../../core/partner_doc_check.dart';
 import '../../core/partner_queue.dart';
+import '../../core/vehicle_expiry.dart' show ExpiredVehicle, expiredVehiclesText, vehicleToRenew;
 import '../../core/premium_plus.dart' show plusPriorityFirst, premiumRefusalReason;
 import '../../widgets/app_notice.dart' show showAppNotice;
 import '../../widgets/doc_authenticity_notice.dart' show DocAuthToDoCard;
@@ -629,6 +630,10 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
         return _refusal ?? 'Required documents need updating before going online.';
       }
       if (!mounted) return gone;
+      if (partner != null && !await _vehicleExpiryCleared()) {
+        return _refusal ?? 'An expired vehicle document needs updating before going online.';
+      }
+      if (!mounted) return gone;
       if (partner != null) {
         final needed = await _vehicleNeeded(partner, teksi: false);
         if (!mounted) return gone;
@@ -722,6 +727,63 @@ class _PartnerScreenState extends ConsumerState<PartnerScreen> {
       ),
     );
     if (update == true && mounted) context.push('/drive/onboarding');
+    return false;
+  }
+
+  /// 0537: a vehicle with an expired document is not approved and can't go
+  /// online. When it is the one in use, or no other vehicle can be driven,
+  /// ask for the renewed document (or another vehicle, when there is one).
+  /// Unanswered lets the driver through: the server still keeps them offline.
+  Future<bool> _vehicleExpiryCleared() async {
+    final List<ExpiredVehicle> held;
+    try {
+      held = await ref.read(vehicleExpiryCheckProvider)().timeout(goOnlineCheckTimeout);
+    } catch (_) {
+      return true;
+    }
+    if (held.isEmpty) return true;
+    List<AssignableVehicle> vehicles;
+    try {
+      vehicles = await ref.read(assignableVehiclesProvider.future).timeout(goOnlineCheckTimeout);
+    } catch (_) {
+      vehicles = const [];
+    }
+    final heldIds = {for (final v in held) v.vehicleId};
+    final another = vehicles.any((v) => v.selectable && !heldIds.contains(v.id));
+    if (another && !held.any((v) => v.inUse)) return true;
+    if (!mounted) return false;
+    final renew = vehicleToRenew(held)!;
+    final list = expiredVehiclesText(held);
+    _refusal = 'Before you can go online, please update the expired document:\n$list';
+    final choice = await showAppDialog<String>(
+      id: 'partner.vehicle-docs-expired',
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const ValueKey('vehicle-docs-expired'),
+        title: const Text('Update expired document'),
+        content: Text(
+          'This vehicle is not approved while a document is expired, so it can\'t go online. '
+          'Upload the renewed document and it is approved again once checked.\n\n$list',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Not now')),
+          if (another)
+            TextButton(
+              key: const ValueKey('vehicle-docs-expired-other'),
+              onPressed: () => Navigator.pop(ctx, 'other'),
+              child: const Text('Use another vehicle'),
+            ),
+          FilledButton(
+            key: const ValueKey('vehicle-docs-expired-update'),
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+            onPressed: () => Navigator.pop(ctx, 'update'),
+            child: const Text('Update document'),
+          ),
+        ],
+      ),
+    );
+    if (choice == 'other') return true;
+    if (choice == 'update' && mounted) unawaited(context.push('/drive/vehicles/${renew.vehicleId}'));
     return false;
   }
 

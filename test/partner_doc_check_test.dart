@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_ride/src/core/vehicle_expiry.dart';
 import 'package:get_ride/src/admin/screens/people/people_logic.dart';
 import 'package:get_ride/src/core/partner_doc_check.dart';
 import 'package:get_ride/src/core/vehicle_assignment.dart';
@@ -108,7 +109,12 @@ void main() {
   });
 
   group('Drive screen', () {
-    Future<void> pump(WidgetTester tester, PartnerDocCheck check, {bool wasOnline = false}) async {
+    Future<void> pump(
+      WidgetTester tester,
+      PartnerDocCheck check, {
+      bool wasOnline = false,
+      VehicleExpiryCheck? vehicles,
+    }) async {
       SharedPreferences.setMockInitialValues({if (wasOnline) driverOnlineKey('u1'): true});
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(700, 1400);
@@ -119,6 +125,10 @@ void main() {
           GoRoute(
             path: '/drive/onboarding',
             builder: (_, _) => const Scaffold(body: Text('onboarding')),
+          ),
+          GoRoute(
+            path: '/drive/vehicles/:id',
+            builder: (_, s) => Scaffold(body: Text('vehicle ${s.pathParameters['id']}')),
           ),
         ],
       );
@@ -136,6 +146,7 @@ void main() {
               ],
             ),
             partnerDocCheckProvider.overrideWithValue(check),
+            vehicleExpiryCheckProvider.overrideWithValue(vehicles ?? () async => const []),
             currentUserIdProvider.overrideWithValue('u1'),
           ],
           child: MaterialApp.router(routerConfig: router),
@@ -159,6 +170,32 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('docs-update')));
       await tester.pumpAndSettle();
       expect(find.text('onboarding'), findsOneWidget);
+    });
+
+    testWidgets('a vehicle with an expired document asks for the renewed one', (tester) async {
+      await pump(
+        tester,
+        (partner, {required teksi}) async => const [],
+        vehicles: () async => parseExpiredVehicles([
+          {
+            'vehicle_id': 'v9',
+            'plate': 'TST9',
+            'in_use': true,
+            'expired': [
+              {'name': 'Road tax', 'expiry_date': '2026-12-01'},
+            ],
+          },
+        ]),
+      );
+      await tester.tap(find.text('You are offline'));
+      await tester.pump();
+      await _pumpOpen(tester);
+      expect(find.byKey(const ValueKey('vehicle-docs-expired')), findsOneWidget);
+      expect(find.textContaining('TST9: Road tax'), findsOneWidget);
+      expect(find.byKey(const ValueKey('vehicle-docs-expired-other')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('vehicle-docs-expired-update')));
+      await tester.pumpAndSettle();
+      expect(find.text('vehicle v9'), findsOneWidget);
     });
 
     testWidgets('optional issues and unreadable documents do not block', (tester) async {
