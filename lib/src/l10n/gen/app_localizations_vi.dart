@@ -36331,211 +36331,212 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kDelPageRetention1 =>
-      'When your account is deleted, it is closed and hidden at once: you are signed out on every device, nobody can sign in to it or find it by your phone number, open ride requests and upcoming bookings are cancelled, and your number is free to use for a new account.';
+      'Khi tài khoản của bạn bị xóa, tài khoản sẽ được đóng và ẩn ngay: bạn bị đăng xuất trên mọi thiết bị, không ai có thể đăng nhập hay tìm thấy tài khoản bằng số điện thoại của bạn, các yêu cầu chuyến đi đang mở và các lượt đặt chuyến sắp tới bị hủy, và số của bạn có thể dùng để tạo tài khoản mới.';
 
   @override
   String kDelPageRetention2(String days) {
-    return 'We then keep the closed account for $days. During that time we keep your trips, receipts and payments, your GET.wallet, GET.credit and GET.coin records, safety reports and support conversations, with the personal details that go with them.';
+    return 'Sau đó chúng tôi giữ tài khoản đã đóng trong $days. Trong thời gian đó, chúng tôi giữ các chuyến đi, biên lai và thanh toán của bạn, hồ sơ GET.wallet, GET.credit và GET.coin của bạn, báo cáo an toàn và các cuộc trò chuyện với bộ phận hỗ trợ, cùng thông tin cá nhân đi kèm.';
   }
 
   @override
   String get kDelPageRetention3 =>
-      'We keep them because the law requires us to keep tax and financial records, because we must be able to look into safety reports and fraud, and so we can settle disputes about trips and payments.';
+      'Chúng tôi giữ chúng vì pháp luật yêu cầu chúng tôi lưu hồ sơ thuế và tài chính, vì chúng tôi phải có khả năng xem xét báo cáo an toàn và gian lận, và để chúng tôi có thể giải quyết tranh chấp về chuyến đi và thanh toán.';
 
   @override
   String kDelPageRetention4(String days) {
-    return 'After $days your personal details are wiped from your account. Trip and payment records are then kept only without your name and phone number. Copies in support records and backups are kept securely and are not used for anything else.';
+    return 'Sau $days, thông tin cá nhân của bạn bị xóa khỏi tài khoản. Khi đó, hồ sơ chuyến đi và thanh toán chỉ được giữ mà không có tên và số điện thoại của bạn. Bản sao trong hồ sơ hỗ trợ và bản sao lưu được lưu giữ an toàn và không dùng vào việc gì khác.';
   }
 
   @override
-  String get kDelPageOneDay => '1 day';
+  String get kDelPageOneDay => '1 ngày';
 
   @override
   String kDelPageDays(int count) {
-    return '$count days';
+    return '$count ngày';
   }
 
   @override
   String get kDelPageSignInStep1 =>
-      'Enter your mobile number and tap Text me a code.';
+      'Nhập số điện thoại di động của bạn và nhấn Nhắn mã cho tôi.';
 
   @override
   String get kDelPageSignInStep2 =>
-      'Enter the 6-digit code we text you. This signs you in.';
+      'Nhập mã 6 chữ số chúng tôi nhắn cho bạn. Thao tác này sẽ đăng nhập cho bạn.';
 
   @override
   String get kDelPageSignInStep3 =>
-      'Read what happens, then tap Delete my account. It is deleted straight away.';
+      'Đọc những gì sẽ xảy ra, sau đó nhấn Xóa tài khoản của tôi. Tài khoản sẽ bị xóa ngay.';
 
   @override
   String get kDelPagePhoneStep1 =>
-      'Enter the mobile number of your account and tap Text me a code.';
+      'Nhập số điện thoại di động của tài khoản và nhấn Nhắn mã cho tôi.';
 
   @override
   String kDelPagePhoneStep2(int minutes) {
-    return 'Enter the 6-digit code we text you (it works for $minutes minutes).';
+    return 'Nhập mã 6 chữ số chúng tôi nhắn cho bạn (mã có hiệu lực trong $minutes phút).';
   }
 
   @override
-  String get kDelPagePhoneStepNow => 'Your account is deleted straight away.';
+  String get kDelPagePhoneStepNow => 'Tài khoản của bạn bị xóa ngay.';
 
   @override
   String kDelPagePhoneStepLater(String days) {
-    return 'We sign you out on every device and delete your account after $days. To change your mind, just sign in to GET.ride again before then.';
+    return 'Chúng tôi đăng xuất bạn trên mọi thiết bị và xóa tài khoản của bạn sau $days. Nếu đổi ý, bạn chỉ cần đăng nhập lại GET.ride trước thời điểm đó.';
   }
 
   @override
   String get kDelPageDeleted1 =>
-      'You are signed out on every device and can\'t sign in to this account again.';
+      'Bạn bị đăng xuất trên mọi thiết bị và không thể đăng nhập lại tài khoản này.';
 
   @override
   String get kDelPageDeleted2 =>
-      'Your phone number is released. Signing up with it again makes a new account.';
+      'Số điện thoại của bạn được giải phóng. Đăng ký lại bằng số này sẽ tạo một tài khoản mới.';
 
   @override
   String get kDelPageDeleted3 =>
-      'A ride request still looking for a driver, and your upcoming scheduled rides, are cancelled with no fee.';
+      'Yêu cầu chuyến đi còn đang tìm tài xế, và các chuyến đặt trước sắp tới của bạn, sẽ bị hủy miễn phí.';
 
   @override
   String get kDelPageDeleted4 =>
-      'Drivers: you are taken off the map, your partner profile is closed, and bookings you took go to another driver.';
+      'Tài xế: bạn bị gỡ khỏi bản đồ, hồ sơ đối tác của bạn bị đóng, và các lượt đặt chuyến bạn đã nhận sẽ chuyển cho tài xế khác.';
 
   @override
   String get kDelPageDeleted5 =>
-      'The notification tokens of your devices are removed.';
+      'Mã thông báo (token) của các thiết bị của bạn bị xóa.';
 
   @override
   String get kDelPageWiped1 =>
-      'Your name, email, ID number, address, date of birth, gender and nationality.';
+      'Tên, email, số giấy tờ tùy thân, địa chỉ, ngày sinh, giới tính và quốc tịch của bạn.';
 
   @override
-  String get kDelPageWiped2 => 'Your profile photo, ID photos and PIN.';
+  String get kDelPageWiped2 =>
+      'Ảnh hồ sơ, ảnh giấy tờ tùy thân và mã PIN của bạn.';
 
   @override
   String get kDelPageWiped3 =>
-      'Partner documents (licence, permits, insurance, vehicle papers) and their files.';
+      'Giấy tờ đối tác (bằng lái, giấy phép, bảo hiểm, giấy tờ xe) và các tệp của chúng.';
 
   @override
   String get kDelPageWiped4 =>
-      'Emergency contacts, saved places, favourite drivers, personal QR codes and notifications.';
+      'Liên hệ khẩn cấp, địa điểm đã lưu, tài xế yêu thích, mã QR cá nhân và thông báo.';
 
   @override
   String get kDelPageWiped5 =>
-      'Your location history and Voice Protection recordings.';
+      'Lịch sử vị trí và các bản ghi âm VoiceProtection của bạn.';
 
   @override
   String get kDelPageWiped6 =>
-      'Your name and number on past trips and safety reports. They then read \"Deleted user\".';
+      'Tên và số của bạn trên các chuyến đi trước đây và báo cáo an toàn. Sau đó sẽ hiển thị \"Người dùng đã xóa\".';
 
   @override
   String get kDelPageKept1 =>
-      'Trips and receipts (times, places, fares) and payments: tax and financial record-keeping law requires them. Your name and number are removed.';
+      'Chuyến đi và biên lai (thời gian, địa điểm, giá cước) và thanh toán: luật lưu giữ hồ sơ thuế và tài chính yêu cầu. Tên và số của bạn bị xóa.';
 
   @override
   String get kDelPageKept2 =>
-      'The GET.wallet, GET.credit and GET.coin ledger, and any amount a partner still owes: the same reason. Balances are frozen when you delete, so use or settle them first.';
+      'Sổ cái GET.wallet, GET.credit và GET.coin, và mọi khoản đối tác còn nợ: cùng lý do trên. Số dư bị đóng băng khi bạn xóa tài khoản, vì vậy hãy dùng hết hoặc thanh toán trước.';
 
   @override
   String get kDelPageKept3 =>
-      'Ratings and support conversations, without your name: to settle disputes and keep riders and drivers safe.';
+      'Đánh giá và các cuộc trò chuyện với bộ phận hỗ trợ, không có tên bạn: để giải quyết tranh chấp và giữ an toàn cho hành khách và tài xế.';
 
   @override
   String get kDelPageKept4 =>
-      'A record that the account was deleted, and when: to show we did what you asked.';
+      'Bản ghi rằng tài khoản đã bị xóa, và khi nào: để chứng minh chúng tôi đã làm theo yêu cầu của bạn.';
 
   @override
-  String get kDelPageDeletedTitle => 'What is deleted straight away';
+  String get kDelPageDeletedTitle => 'Những gì bị xóa ngay';
 
   @override
-  String get kDelPageDeletedIntro => 'When your account is deleted:';
+  String get kDelPageDeletedIntro => 'Khi tài khoản của bạn bị xóa:';
 
   @override
   String kDelPageWipedTitle(String days) {
-    return 'What is wiped after $days';
+    return 'Những gì bị xóa sạch sau $days';
   }
 
   @override
   String kDelPageWipedIntro(String days) {
-    return 'Until then the deleted account is kept, frozen, so we can answer disputes and, if you ask, move your history to a new account. After $days our team wipes:';
+    return 'Cho đến lúc đó, tài khoản đã xóa được giữ ở trạng thái đóng băng, để chúng tôi có thể phản hồi tranh chấp và, nếu bạn yêu cầu, chuyển lịch sử của bạn sang tài khoản mới. Sau $days, đội ngũ của chúng tôi xóa sạch:';
   }
 
   @override
-  String get kDelPageKeptTitle => 'What we keep and why';
+  String get kDelPageKeptTitle => 'Những gì chúng tôi giữ và lý do';
 
   @override
-  String get kDelPageHowLongTitle => 'How long';
+  String get kDelPageHowLongTitle => 'Bao lâu';
 
   @override
   String kDelPageHowLongPhone(String wait) {
-    return 'A request by phone: $wait.';
+    return 'Yêu cầu qua điện thoại: $wait.';
   }
 
   @override
-  String get kDelPageNoWaiting => 'no waiting';
+  String get kDelPageNoWaiting => 'không phải chờ';
 
   @override
   String kDelPageToChangeMind(String days) {
-    return '$days to change your mind';
+    return '$days để đổi ý';
   }
 
   @override
   String kDelPageHowLongFrozen(String days) {
-    return 'The deleted account, frozen: $days, then personal details are wiped.';
+    return 'Tài khoản đã xóa, ở trạng thái đóng băng: $days, sau đó thông tin cá nhân bị xóa sạch.';
   }
 
   @override
   String get kDelPageHowLongLocation =>
-      'Location history: at most 90 days, deleted or not.';
+      'Lịch sử vị trí: tối đa 90 ngày, dù tài khoản có bị xóa hay không.';
 
   @override
-  String get kDelPageHowLongNotifications => 'Notifications: at most 90 days.';
+  String get kDelPageHowLongNotifications => 'Thông báo: tối đa 90 ngày.';
 
   @override
   String kDelPageHowLongFinancial(String period) {
-    return 'Anonymised trips, payments and the wallet ledger: $period.';
+    return 'Chuyến đi, thanh toán và sổ cái ví đã ẩn danh: $period.';
   }
 
   @override
   String kDelPageHowLongSupport(String period) {
-    return 'Support conversations and call records: $period.';
+    return 'Các cuộc trò chuyện với bộ phận hỗ trợ và bản ghi cuộc gọi: $period.';
   }
 
   @override
   String kDelPageHowLongBackups(String period) {
-    return 'Backup copies: $period. They are not used to bring the account back.';
+    return 'Bản sao lưu: $period. Chúng không được dùng để khôi phục tài khoản.';
   }
 
   @override
   String get kDelPageFinancialPeriod =>
-      'kept with no end date, without your name and phone number';
+      'được giữ không thời hạn, không có tên và số điện thoại của bạn';
 
   @override
-  String get kDelPageNoEndDate => 'kept with no end date';
+  String get kDelPageNoEndDate => 'được giữ không thời hạn';
 
   @override
   String get kDelPageWrongCode =>
-      'That code is wrong or has expired. Check it, or ask for a new one.';
+      'Mã đó sai hoặc đã hết hạn. Hãy kiểm tra lại, hoặc yêu cầu mã mới.';
 
   @override
   String get kDelPageSendFailed =>
-      'Couldn\'t send your request. Please try again.';
+      'Không gửi được yêu cầu của bạn. Vui lòng thử lại.';
 
   @override
   String kDelPageCodeSent(String phone) {
-    return 'If $phone has a GET.ride account, we have texted it a 6-digit code. No text after a minute? Check the number, or ask for a new code.';
+    return 'Nếu $phone có tài khoản GET.ride, chúng tôi đã nhắn mã 6 chữ số đến số đó. Sau một phút vẫn chưa nhận được tin nhắn? Hãy kiểm tra số, hoặc yêu cầu mã mới.';
   }
 
   @override
   String kRemoteActionTapToConfirm(String prompt) {
-    return '$prompt. Tap to confirm';
+    return '$prompt. Nhấn để xác nhận';
   }
 
   @override
-  String get kRemoteActionConfirm => 'Confirm';
+  String get kRemoteActionConfirm => 'Xác nhận';
 
   @override
-  String get kSavedPlaceHome => 'Home';
+  String get kSavedPlaceHome => 'Nhà';
 
   @override
-  String get kSavedPlaceWork => 'Work';
+  String get kSavedPlaceWork => 'Công ty';
 }

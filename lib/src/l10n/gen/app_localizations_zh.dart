@@ -34906,211 +34906,191 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kDelPageRetention1 =>
-      'When your account is deleted, it is closed and hidden at once: you are signed out on every device, nobody can sign in to it or find it by your phone number, open ride requests and upcoming bookings are cancelled, and your number is free to use for a new account.';
+      '您的账户删除后，会立即关闭并隐藏：您将在所有设备上退出登录，任何人都无法登录该账户或通过您的手机号码找到它，未完成的行程请求和即将进行的预订会被取消，您的号码也可以用来注册新账户。';
 
   @override
   String kDelPageRetention2(String days) {
-    return 'We then keep the closed account for $days. During that time we keep your trips, receipts and payments, your GET.wallet, GET.credit and GET.coin records, safety reports and support conversations, with the personal details that go with them.';
+    return '之后，我们会将已关闭的账户保留 $days。在此期间，我们会保留您的行程、收据和付款记录，您的 GET.wallet、GET.credit 和 GET.coin 记录，安全报告和客服对话，以及与之相关的个人资料。';
   }
 
   @override
   String get kDelPageRetention3 =>
-      'We keep them because the law requires us to keep tax and financial records, because we must be able to look into safety reports and fraud, and so we can settle disputes about trips and payments.';
+      '我们保留这些资料，是因为法律要求我们保存税务和财务记录，我们必须能够调查安全报告和欺诈行为，并且需要处理有关行程和付款的争议。';
 
   @override
   String kDelPageRetention4(String days) {
-    return 'After $days your personal details are wiped from your account. Trip and payment records are then kept only without your name and phone number. Copies in support records and backups are kept securely and are not used for anything else.';
+    return '$days后，您的个人资料将从账户中清除。之后行程和付款记录只会在去除您的姓名和手机号码后保留。客服记录和备份中的副本会被安全保存，不会用于任何其他用途。';
   }
 
   @override
-  String get kDelPageOneDay => '1 day';
+  String get kDelPageOneDay => '1 天';
 
   @override
   String kDelPageDays(int count) {
-    return '$count days';
+    return '$count 天';
   }
 
   @override
-  String get kDelPageSignInStep1 =>
-      'Enter your mobile number and tap Text me a code.';
+  String get kDelPageSignInStep1 => '输入您的手机号码，然后点击“发送验证码给我”。';
 
   @override
-  String get kDelPageSignInStep2 =>
-      'Enter the 6-digit code we text you. This signs you in.';
+  String get kDelPageSignInStep2 => '输入我们以短信发送的 6 位数验证码，即可登录。';
 
   @override
-  String get kDelPageSignInStep3 =>
-      'Read what happens, then tap Delete my account. It is deleted straight away.';
+  String get kDelPageSignInStep3 => '阅读删除后的影响，然后点击“删除我的账户”。账户会立即删除。';
 
   @override
-  String get kDelPagePhoneStep1 =>
-      'Enter the mobile number of your account and tap Text me a code.';
+  String get kDelPagePhoneStep1 => '输入您账户的手机号码，然后点击“发送验证码给我”。';
 
   @override
   String kDelPagePhoneStep2(int minutes) {
-    return 'Enter the 6-digit code we text you (it works for $minutes minutes).';
+    return '输入我们以短信发送的 6 位数验证码（$minutes 分钟内有效）。';
   }
 
   @override
-  String get kDelPagePhoneStepNow => 'Your account is deleted straight away.';
+  String get kDelPagePhoneStepNow => '您的账户会立即删除。';
 
   @override
   String kDelPagePhoneStepLater(String days) {
-    return 'We sign you out on every device and delete your account after $days. To change your mind, just sign in to GET.ride again before then.';
+    return '我们会在所有设备上将您退出登录，并在 $days后删除您的账户。如果改变主意，只需在此之前重新登录 GET.ride。';
   }
 
   @override
-  String get kDelPageDeleted1 =>
-      'You are signed out on every device and can\'t sign in to this account again.';
+  String get kDelPageDeleted1 => '您将在所有设备上退出登录，并且无法再登录此账户。';
 
   @override
-  String get kDelPageDeleted2 =>
-      'Your phone number is released. Signing up with it again makes a new account.';
+  String get kDelPageDeleted2 => '您的手机号码会被释放。用它重新注册会建立一个新账户。';
 
   @override
-  String get kDelPageDeleted3 =>
-      'A ride request still looking for a driver, and your upcoming scheduled rides, are cancelled with no fee.';
+  String get kDelPageDeleted3 => '仍在寻找司机的行程请求，以及您即将进行的预约行程，都会被取消，不收任何费用。';
 
   @override
-  String get kDelPageDeleted4 =>
-      'Drivers: you are taken off the map, your partner profile is closed, and bookings you took go to another driver.';
+  String get kDelPageDeleted4 => '司机：您会从地图上移除，您的伙伴资料会被关闭，您已接的预订会转给其他司机。';
 
   @override
-  String get kDelPageDeleted5 =>
-      'The notification tokens of your devices are removed.';
+  String get kDelPageDeleted5 => '您设备的通知令牌会被移除。';
 
   @override
-  String get kDelPageWiped1 =>
-      'Your name, email, ID number, address, date of birth, gender and nationality.';
+  String get kDelPageWiped1 => '您的姓名、电邮、身份证号码、地址、出生日期、性别和国籍。';
 
   @override
-  String get kDelPageWiped2 => 'Your profile photo, ID photos and PIN.';
+  String get kDelPageWiped2 => '您的头像、证件照片和 PIN。';
 
   @override
-  String get kDelPageWiped3 =>
-      'Partner documents (licence, permits, insurance, vehicle papers) and their files.';
+  String get kDelPageWiped3 => '伙伴文件（驾照、准证、保险、车辆文件）及其档案。';
 
   @override
-  String get kDelPageWiped4 =>
-      'Emergency contacts, saved places, favourite drivers, personal QR codes and notifications.';
+  String get kDelPageWiped4 => '紧急联系人、已保存地点、收藏的司机、个人 QR 码和通知。';
 
   @override
-  String get kDelPageWiped5 =>
-      'Your location history and Voice Protection recordings.';
+  String get kDelPageWiped5 => '您的位置记录和 VoiceProtection 录音。';
 
   @override
-  String get kDelPageWiped6 =>
-      'Your name and number on past trips and safety reports. They then read \"Deleted user\".';
+  String get kDelPageWiped6 => '过往行程和安全报告中您的姓名和号码。之后会显示为“已删除用户”。';
 
   @override
   String get kDelPageKept1 =>
-      'Trips and receipts (times, places, fares) and payments: tax and financial record-keeping law requires them. Your name and number are removed.';
+      '行程和收据（时间、地点、车费）以及付款：税务和财务记录保存法律要求保留。您的姓名和号码会被移除。';
 
   @override
   String get kDelPageKept2 =>
-      'The GET.wallet, GET.credit and GET.coin ledger, and any amount a partner still owes: the same reason. Balances are frozen when you delete, so use or settle them first.';
+      'GET.wallet、GET.credit 和 GET.coin 账目，以及伙伴仍欠的任何款项：原因同上。删除账户时余额会被冻结，请先用完或结清。';
 
   @override
-  String get kDelPageKept3 =>
-      'Ratings and support conversations, without your name: to settle disputes and keep riders and drivers safe.';
+  String get kDelPageKept3 => '评分和客服对话（不含您的姓名）：用于处理争议，保障乘客和司机的安全。';
 
   @override
-  String get kDelPageKept4 =>
-      'A record that the account was deleted, and when: to show we did what you asked.';
+  String get kDelPageKept4 => '账户已删除及删除时间的记录：用以证明我们已按您的要求处理。';
 
   @override
-  String get kDelPageDeletedTitle => 'What is deleted straight away';
+  String get kDelPageDeletedTitle => '立即删除的内容';
 
   @override
-  String get kDelPageDeletedIntro => 'When your account is deleted:';
+  String get kDelPageDeletedIntro => '您的账户删除后：';
 
   @override
   String kDelPageWipedTitle(String days) {
-    return 'What is wiped after $days';
+    return '$days后清除的内容';
   }
 
   @override
   String kDelPageWipedIntro(String days) {
-    return 'Until then the deleted account is kept, frozen, so we can answer disputes and, if you ask, move your history to a new account. After $days our team wipes:';
+    return '在此之前，已删除的账户会被冻结保留，以便我们处理争议，并在您要求时将您的记录转移到新账户。$days后，我们的团队会清除：';
   }
 
   @override
-  String get kDelPageKeptTitle => 'What we keep and why';
+  String get kDelPageKeptTitle => '我们保留的内容及原因';
 
   @override
-  String get kDelPageHowLongTitle => 'How long';
+  String get kDelPageHowLongTitle => '保留多久';
 
   @override
   String kDelPageHowLongPhone(String wait) {
-    return 'A request by phone: $wait.';
+    return '通过手机申请：$wait。';
   }
 
   @override
-  String get kDelPageNoWaiting => 'no waiting';
+  String get kDelPageNoWaiting => '无需等待';
 
   @override
   String kDelPageToChangeMind(String days) {
-    return '$days to change your mind';
+    return '有 $days可以改变主意';
   }
 
   @override
   String kDelPageHowLongFrozen(String days) {
-    return 'The deleted account, frozen: $days, then personal details are wiped.';
+    return '已删除的账户（冻结）：$days，之后清除个人资料。';
   }
 
   @override
-  String get kDelPageHowLongLocation =>
-      'Location history: at most 90 days, deleted or not.';
+  String get kDelPageHowLongLocation => '位置记录：最多 90 天，无论账户是否删除。';
 
   @override
-  String get kDelPageHowLongNotifications => 'Notifications: at most 90 days.';
+  String get kDelPageHowLongNotifications => '通知：最多 90 天。';
 
   @override
   String kDelPageHowLongFinancial(String period) {
-    return 'Anonymised trips, payments and the wallet ledger: $period.';
+    return '匿名化的行程、付款和钱包账目：$period。';
   }
 
   @override
   String kDelPageHowLongSupport(String period) {
-    return 'Support conversations and call records: $period.';
+    return '客服对话和通话记录：$period。';
   }
 
   @override
   String kDelPageHowLongBackups(String period) {
-    return 'Backup copies: $period. They are not used to bring the account back.';
+    return '备份副本：$period。不会用来恢复账户。';
   }
 
   @override
-  String get kDelPageFinancialPeriod =>
-      'kept with no end date, without your name and phone number';
+  String get kDelPageFinancialPeriod => '无限期保留，不含您的姓名和手机号码';
 
   @override
-  String get kDelPageNoEndDate => 'kept with no end date';
+  String get kDelPageNoEndDate => '无限期保留';
 
   @override
-  String get kDelPageWrongCode =>
-      'That code is wrong or has expired. Check it, or ask for a new one.';
+  String get kDelPageWrongCode => '验证码错误或已过期。请检查，或申请新的验证码。';
 
   @override
-  String get kDelPageSendFailed =>
-      'Couldn\'t send your request. Please try again.';
+  String get kDelPageSendFailed => '无法发送您的申请，请再试一次。';
 
   @override
   String kDelPageCodeSent(String phone) {
-    return 'If $phone has a GET.ride account, we have texted it a 6-digit code. No text after a minute? Check the number, or ask for a new code.';
+    return '如果 $phone 有 GET.ride 账户，我们已向它发送 6 位数验证码短信。一分钟后仍未收到？请检查号码，或申请新的验证码。';
   }
 
   @override
   String kRemoteActionTapToConfirm(String prompt) {
-    return '$prompt. Tap to confirm';
+    return '$prompt。点击确认';
   }
 
   @override
-  String get kRemoteActionConfirm => 'Confirm';
+  String get kRemoteActionConfirm => '确认';
 
   @override
-  String get kSavedPlaceHome => 'Home';
+  String get kSavedPlaceHome => '家';
 
   @override
-  String get kSavedPlaceWork => 'Work';
+  String get kSavedPlaceWork => '公司';
 }

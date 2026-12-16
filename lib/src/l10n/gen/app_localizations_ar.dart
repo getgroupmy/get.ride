@@ -35945,211 +35945,208 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kDelPageRetention1 =>
-      'When your account is deleted, it is closed and hidden at once: you are signed out on every device, nobody can sign in to it or find it by your phone number, open ride requests and upcoming bookings are cancelled, and your number is free to use for a new account.';
+      'عند حذف حسابك، يُغلق ويُخفى فورًا: يُسجَّل خروجك من كل الأجهزة، ولا يمكن لأحد تسجيل الدخول إليه أو العثور عليه برقم هاتفك، وتُلغى طلبات الرحلات المفتوحة والحجوزات القادمة، ويصبح رقمك متاحًا لإنشاء حساب جديد.';
 
   @override
   String kDelPageRetention2(String days) {
-    return 'We then keep the closed account for $days. During that time we keep your trips, receipts and payments, your GET.wallet, GET.credit and GET.coin records, safety reports and support conversations, with the personal details that go with them.';
+    return 'بعد ذلك نحتفظ بالحساب المغلق لمدة $days. خلال هذه المدة نحتفظ برحلاتك وإيصالاتك ومدفوعاتك، وسجلات GET.wallet وGET.credit وGET.coin الخاصة بك، وبلاغات السلامة ومحادثات الدعم، مع البيانات الشخصية المرتبطة بها.';
   }
 
   @override
   String get kDelPageRetention3 =>
-      'We keep them because the law requires us to keep tax and financial records, because we must be able to look into safety reports and fraud, and so we can settle disputes about trips and payments.';
+      'نحتفظ بها لأن القانون يُلزمنا بالاحتفاظ بالسجلات الضريبية والمالية، ولأنه يجب أن نتمكن من التحقق في بلاغات السلامة والاحتيال، ولكي نتمكن من تسوية النزاعات حول الرحلات والمدفوعات.';
 
   @override
   String kDelPageRetention4(String days) {
-    return 'After $days your personal details are wiped from your account. Trip and payment records are then kept only without your name and phone number. Copies in support records and backups are kept securely and are not used for anything else.';
+    return 'بعد $days تُمسح بياناتك الشخصية من حسابك. بعدها تُحفظ سجلات الرحلات والمدفوعات فقط دون اسمك ورقم هاتفك. وتُحفظ النسخ الموجودة في سجلات الدعم والنسخ الاحتياطية بشكل آمن ولا تُستخدم لأي غرض آخر.';
   }
 
   @override
-  String get kDelPageOneDay => '1 day';
+  String get kDelPageOneDay => 'يوم واحد';
 
   @override
   String kDelPageDays(int count) {
-    return '$count days';
+    return '$count يومًا';
   }
 
   @override
   String get kDelPageSignInStep1 =>
-      'Enter your mobile number and tap Text me a code.';
+      'أدخل رقم هاتفك المحمول واضغط على أرسل لي رمزًا.';
 
   @override
   String get kDelPageSignInStep2 =>
-      'Enter the 6-digit code we text you. This signs you in.';
+      'أدخل الرمز المكوّن من 6 أرقام الذي نرسله لك في رسالة. بهذا تسجّل الدخول.';
 
   @override
   String get kDelPageSignInStep3 =>
-      'Read what happens, then tap Delete my account. It is deleted straight away.';
+      'اقرأ ما سيحدث، ثم اضغط على حذف حسابي. يُحذف الحساب فورًا.';
 
   @override
   String get kDelPagePhoneStep1 =>
-      'Enter the mobile number of your account and tap Text me a code.';
+      'أدخل رقم الهاتف المحمول الخاص بحسابك واضغط على أرسل لي رمزًا.';
 
   @override
   String kDelPagePhoneStep2(int minutes) {
-    return 'Enter the 6-digit code we text you (it works for $minutes minutes).';
+    return 'أدخل الرمز المكوّن من 6 أرقام الذي نرسله لك في رسالة (صالح لمدة $minutes دقيقة).';
   }
 
   @override
-  String get kDelPagePhoneStepNow => 'Your account is deleted straight away.';
+  String get kDelPagePhoneStepNow => 'يُحذف حسابك فورًا.';
 
   @override
   String kDelPagePhoneStepLater(String days) {
-    return 'We sign you out on every device and delete your account after $days. To change your mind, just sign in to GET.ride again before then.';
+    return 'نسجّل خروجك من كل الأجهزة ونحذف حسابك بعد $days. إذا غيّرت رأيك، فقط سجّل الدخول إلى GET.ride مرة أخرى قبل ذلك.';
   }
 
   @override
   String get kDelPageDeleted1 =>
-      'You are signed out on every device and can\'t sign in to this account again.';
+      'يُسجَّل خروجك من كل الأجهزة ولا يمكنك تسجيل الدخول إلى هذا الحساب مرة أخرى.';
 
   @override
   String get kDelPageDeleted2 =>
-      'Your phone number is released. Signing up with it again makes a new account.';
+      'يُحرَّر رقم هاتفك. التسجيل به مرة أخرى يُنشئ حسابًا جديدًا.';
 
   @override
   String get kDelPageDeleted3 =>
-      'A ride request still looking for a driver, and your upcoming scheduled rides, are cancelled with no fee.';
+      'طلب الرحلة الذي لا يزال يبحث عن سائق، ورحلاتك المجدولة القادمة، تُلغى دون أي رسوم.';
 
   @override
   String get kDelPageDeleted4 =>
-      'Drivers: you are taken off the map, your partner profile is closed, and bookings you took go to another driver.';
+      'السائقون: تُزال من الخريطة، ويُغلق ملفك كشريك، وتنتقل الحجوزات التي قبلتها إلى سائق آخر.';
 
   @override
-  String get kDelPageDeleted5 =>
-      'The notification tokens of your devices are removed.';
+  String get kDelPageDeleted5 => 'تُزال رموز الإشعارات الخاصة بأجهزتك.';
 
   @override
   String get kDelPageWiped1 =>
-      'Your name, email, ID number, address, date of birth, gender and nationality.';
+      'اسمك وبريدك الإلكتروني ورقم هويتك وعنوانك وتاريخ ميلادك وجنسك وجنسيتك.';
 
   @override
-  String get kDelPageWiped2 => 'Your profile photo, ID photos and PIN.';
+  String get kDelPageWiped2 => 'صورة ملفك الشخصي وصور هويتك ورمز PIN.';
 
   @override
   String get kDelPageWiped3 =>
-      'Partner documents (licence, permits, insurance, vehicle papers) and their files.';
+      'مستندات الشريك (الرخصة، التصاريح، التأمين، أوراق المركبة) وملفاتها.';
 
   @override
   String get kDelPageWiped4 =>
-      'Emergency contacts, saved places, favourite drivers, personal QR codes and notifications.';
+      'جهات اتصال الطوارئ، والأماكن المحفوظة، والسائقون المفضلون، ورموز QR الشخصية، والإشعارات.';
 
   @override
-  String get kDelPageWiped5 =>
-      'Your location history and Voice Protection recordings.';
+  String get kDelPageWiped5 => 'سجل مواقعك وتسجيلات VoiceProtection.';
 
   @override
   String get kDelPageWiped6 =>
-      'Your name and number on past trips and safety reports. They then read \"Deleted user\".';
+      'اسمك ورقمك في الرحلات السابقة وبلاغات السلامة. بعدها يظهر بدلًا منهما \"مستخدم محذوف\".';
 
   @override
   String get kDelPageKept1 =>
-      'Trips and receipts (times, places, fares) and payments: tax and financial record-keeping law requires them. Your name and number are removed.';
+      'الرحلات والإيصالات (الأوقات، الأماكن، الأجرة) والمدفوعات: يفرضها قانون حفظ السجلات الضريبية والمالية. يُزال اسمك ورقمك.';
 
   @override
   String get kDelPageKept2 =>
-      'The GET.wallet, GET.credit and GET.coin ledger, and any amount a partner still owes: the same reason. Balances are frozen when you delete, so use or settle them first.';
+      'دفتر GET.wallet وGET.credit وGET.coin، وأي مبلغ لا يزال مستحقًا على الشريك: للسبب نفسه. تُجمَّد الأرصدة عند الحذف، لذا استخدمها أو سوّها أولًا.';
 
   @override
   String get kDelPageKept3 =>
-      'Ratings and support conversations, without your name: to settle disputes and keep riders and drivers safe.';
+      'التقييمات ومحادثات الدعم، دون اسمك: لتسوية النزاعات والحفاظ على سلامة الركاب والسائقين.';
 
   @override
   String get kDelPageKept4 =>
-      'A record that the account was deleted, and when: to show we did what you asked.';
+      'سجل بأن الحساب حُذف، ومتى: لإثبات أننا نفّذنا ما طلبته.';
 
   @override
-  String get kDelPageDeletedTitle => 'What is deleted straight away';
+  String get kDelPageDeletedTitle => 'ما يُحذف فورًا';
 
   @override
-  String get kDelPageDeletedIntro => 'When your account is deleted:';
+  String get kDelPageDeletedIntro => 'عند حذف حسابك:';
 
   @override
   String kDelPageWipedTitle(String days) {
-    return 'What is wiped after $days';
+    return 'ما يُمسح بعد $days';
   }
 
   @override
   String kDelPageWipedIntro(String days) {
-    return 'Until then the deleted account is kept, frozen, so we can answer disputes and, if you ask, move your history to a new account. After $days our team wipes:';
+    return 'حتى ذلك الحين يُحتفظ بالحساب المحذوف مجمّدًا، لكي نتمكن من الرد على النزاعات، ونقل سجلك إلى حساب جديد إذا طلبت ذلك. بعد $days يمسح فريقنا:';
   }
 
   @override
-  String get kDelPageKeptTitle => 'What we keep and why';
+  String get kDelPageKeptTitle => 'ما نحتفظ به ولماذا';
 
   @override
-  String get kDelPageHowLongTitle => 'How long';
+  String get kDelPageHowLongTitle => 'المدة';
 
   @override
   String kDelPageHowLongPhone(String wait) {
-    return 'A request by phone: $wait.';
+    return 'الطلب عبر الهاتف: $wait.';
   }
 
   @override
-  String get kDelPageNoWaiting => 'no waiting';
+  String get kDelPageNoWaiting => 'دون انتظار';
 
   @override
   String kDelPageToChangeMind(String days) {
-    return '$days to change your mind';
+    return '$days لتغيير رأيك';
   }
 
   @override
   String kDelPageHowLongFrozen(String days) {
-    return 'The deleted account, frozen: $days, then personal details are wiped.';
+    return 'الحساب المحذوف، مجمّدًا: $days، ثم تُمسح البيانات الشخصية.';
   }
 
   @override
   String get kDelPageHowLongLocation =>
-      'Location history: at most 90 days, deleted or not.';
+      'سجل المواقع: 90 يومًا كحد أقصى، سواء حُذف الحساب أم لا.';
 
   @override
-  String get kDelPageHowLongNotifications => 'Notifications: at most 90 days.';
+  String get kDelPageHowLongNotifications => 'الإشعارات: 90 يومًا كحد أقصى.';
 
   @override
   String kDelPageHowLongFinancial(String period) {
-    return 'Anonymised trips, payments and the wallet ledger: $period.';
+    return 'الرحلات والمدفوعات ودفتر المحفظة بعد إخفاء الهوية: $period.';
   }
 
   @override
   String kDelPageHowLongSupport(String period) {
-    return 'Support conversations and call records: $period.';
+    return 'محادثات الدعم وسجلات المكالمات: $period.';
   }
 
   @override
   String kDelPageHowLongBackups(String period) {
-    return 'Backup copies: $period. They are not used to bring the account back.';
+    return 'النسخ الاحتياطية: $period. لا تُستخدم لاستعادة الحساب.';
   }
 
   @override
   String get kDelPageFinancialPeriod =>
-      'kept with no end date, without your name and phone number';
+      'تُحفظ دون تاريخ انتهاء، دون اسمك ورقم هاتفك';
 
   @override
-  String get kDelPageNoEndDate => 'kept with no end date';
+  String get kDelPageNoEndDate => 'تُحفظ دون تاريخ انتهاء';
 
   @override
   String get kDelPageWrongCode =>
-      'That code is wrong or has expired. Check it, or ask for a new one.';
+      'هذا الرمز غير صحيح أو انتهت صلاحيته. تحقّق منه، أو اطلب رمزًا جديدًا.';
 
   @override
-  String get kDelPageSendFailed =>
-      'Couldn\'t send your request. Please try again.';
+  String get kDelPageSendFailed => 'تعذّر إرسال طلبك. يُرجى المحاولة مرة أخرى.';
 
   @override
   String kDelPageCodeSent(String phone) {
-    return 'If $phone has a GET.ride account, we have texted it a 6-digit code. No text after a minute? Check the number, or ask for a new code.';
+    return 'إذا كان للرقم $phone حساب على GET.ride، فقد أرسلنا إليه رمزًا من 6 أرقام في رسالة. لم تصلك رسالة بعد دقيقة؟ تحقّق من الرقم، أو اطلب رمزًا جديدًا.';
   }
 
   @override
   String kRemoteActionTapToConfirm(String prompt) {
-    return '$prompt. Tap to confirm';
+    return '$prompt. اضغط للتأكيد';
   }
 
   @override
-  String get kRemoteActionConfirm => 'Confirm';
+  String get kRemoteActionConfirm => 'تأكيد';
 
   @override
-  String get kSavedPlaceHome => 'Home';
+  String get kSavedPlaceHome => 'المنزل';
 
   @override
-  String get kSavedPlaceWork => 'Work';
+  String get kSavedPlaceWork => 'العمل';
 }

@@ -36673,211 +36673,212 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get kDelPageRetention1 =>
-      'When your account is deleted, it is closed and hidden at once: you are signed out on every device, nobody can sign in to it or find it by your phone number, open ride requests and upcoming bookings are cancelled, and your number is free to use for a new account.';
+      'Kapag na-delete ang account mo, agad itong isinasara at itinatago: masa-sign out ka sa bawat device, walang makakapag-sign in dito o makakahanap nito gamit ang phone number mo, makakansela ang mga bukas na ride request at paparating na booking, at puwede nang gamitin ang number mo para sa bagong account.';
 
   @override
   String kDelPageRetention2(String days) {
-    return 'We then keep the closed account for $days. During that time we keep your trips, receipts and payments, your GET.wallet, GET.credit and GET.coin records, safety reports and support conversations, with the personal details that go with them.';
+    return 'Pagkatapos, itatago namin ang saradong account nang $days. Sa panahong iyon, itatago namin ang mga ride, resibo at bayad mo, ang mga record mo sa GET.wallet, GET.credit at GET.coin, mga safety report at usapan sa support, kasama ang mga personal na detalyeng kaugnay ng mga ito.';
   }
 
   @override
   String get kDelPageRetention3 =>
-      'We keep them because the law requires us to keep tax and financial records, because we must be able to look into safety reports and fraud, and so we can settle disputes about trips and payments.';
+      'Itinatago namin ang mga ito dahil hinihingi ng batas na magtago kami ng mga tax at financial record, dahil kailangan naming masuri ang mga safety report at panloloko, at para maayos namin ang mga hindi pagkakaunawaan tungkol sa mga ride at bayad.';
 
   @override
   String kDelPageRetention4(String days) {
-    return 'After $days your personal details are wiped from your account. Trip and payment records are then kept only without your name and phone number. Copies in support records and backups are kept securely and are not used for anything else.';
+    return 'Pagkalipas ng $days, buburahin ang mga personal na detalye mo sa account mo. Pagkatapos, itatago na lang ang mga record ng ride at bayad nang wala ang pangalan at phone number mo. Ang mga kopya sa mga support record at backup ay ligtas na itinatago at hindi ginagamit sa ibang bagay.';
   }
 
   @override
-  String get kDelPageOneDay => '1 day';
+  String get kDelPageOneDay => '1 araw';
 
   @override
   String kDelPageDays(int count) {
-    return '$count days';
+    return '$count araw';
   }
 
   @override
   String get kDelPageSignInStep1 =>
-      'Enter your mobile number and tap Text me a code.';
+      'Ilagay ang mobile number mo at i-tap ang I-text sa akin ang code.';
 
   @override
   String get kDelPageSignInStep2 =>
-      'Enter the 6-digit code we text you. This signs you in.';
+      'Ilagay ang 6-digit na code na ite-text namin sa iyo. Dito ka masa-sign in.';
 
   @override
   String get kDelPageSignInStep3 =>
-      'Read what happens, then tap Delete my account. It is deleted straight away.';
+      'Basahin kung ano ang mangyayari, saka i-tap ang I-delete ang account ko. Agad itong made-delete.';
 
   @override
   String get kDelPagePhoneStep1 =>
-      'Enter the mobile number of your account and tap Text me a code.';
+      'Ilagay ang mobile number ng account mo at i-tap ang I-text sa akin ang code.';
 
   @override
   String kDelPagePhoneStep2(int minutes) {
-    return 'Enter the 6-digit code we text you (it works for $minutes minutes).';
+    return 'Ilagay ang 6-digit na code na ite-text namin sa iyo (gumagana ito nang $minutes minuto).';
   }
 
   @override
-  String get kDelPagePhoneStepNow => 'Your account is deleted straight away.';
+  String get kDelPagePhoneStepNow => 'Agad na made-delete ang account mo.';
 
   @override
   String kDelPagePhoneStepLater(String days) {
-    return 'We sign you out on every device and delete your account after $days. To change your mind, just sign in to GET.ride again before then.';
+    return 'Isa-sign out ka namin sa bawat device at ide-delete ang account mo pagkalipas ng $days. Kung magbago ang isip mo, mag-sign in lang ulit sa GET.ride bago iyon.';
   }
 
   @override
   String get kDelPageDeleted1 =>
-      'You are signed out on every device and can\'t sign in to this account again.';
+      'Masa-sign out ka sa bawat device at hindi ka na makakapag-sign in sa account na ito.';
 
   @override
   String get kDelPageDeleted2 =>
-      'Your phone number is released. Signing up with it again makes a new account.';
+      'Ire-release ang phone number mo. Kapag nag-sign up ka ulit gamit ito, bagong account ang magagawa.';
 
   @override
   String get kDelPageDeleted3 =>
-      'A ride request still looking for a driver, and your upcoming scheduled rides, are cancelled with no fee.';
+      'Ang ride request na naghahanap pa ng driver, at ang mga paparating mong naka-schedule na ride, ay kakanselahin nang walang bayad.';
 
   @override
   String get kDelPageDeleted4 =>
-      'Drivers: you are taken off the map, your partner profile is closed, and bookings you took go to another driver.';
+      'Mga driver: aalisin ka sa mapa, isasara ang partner profile mo, at mapupunta sa ibang driver ang mga booking na tinanggap mo.';
 
   @override
   String get kDelPageDeleted5 =>
-      'The notification tokens of your devices are removed.';
+      'Aalisin ang mga notification token ng mga device mo.';
 
   @override
   String get kDelPageWiped1 =>
-      'Your name, email, ID number, address, date of birth, gender and nationality.';
+      'Ang pangalan, email, ID number, address, petsa ng kapanganakan, kasarian at nasyonalidad mo.';
 
   @override
-  String get kDelPageWiped2 => 'Your profile photo, ID photos and PIN.';
+  String get kDelPageWiped2 => 'Ang profile photo, mga ID photo at PIN mo.';
 
   @override
   String get kDelPageWiped3 =>
-      'Partner documents (licence, permits, insurance, vehicle papers) and their files.';
+      'Mga partner document (lisensya, permit, insurance, papeles ng sasakyan) at ang mga file nito.';
 
   @override
   String get kDelPageWiped4 =>
-      'Emergency contacts, saved places, favourite drivers, personal QR codes and notifications.';
+      'Mga emergency contact, naka-save na lugar, paboritong driver, personal na QR code at notification.';
 
   @override
   String get kDelPageWiped5 =>
-      'Your location history and Voice Protection recordings.';
+      'Ang location history mo at mga recording ng VoiceProtection.';
 
   @override
   String get kDelPageWiped6 =>
-      'Your name and number on past trips and safety reports. They then read \"Deleted user\".';
+      'Ang pangalan at number mo sa mga nakaraang ride at safety report. Pagkatapos, \"Na-delete na user\" na ang makikita roon.';
 
   @override
   String get kDelPageKept1 =>
-      'Trips and receipts (times, places, fares) and payments: tax and financial record-keeping law requires them. Your name and number are removed.';
+      'Mga ride at resibo (oras, lugar, pamasahe) at bayad: hinihingi ito ng batas sa pagtatago ng tax at financial record. Aalisin ang pangalan at number mo.';
 
   @override
   String get kDelPageKept2 =>
-      'The GET.wallet, GET.credit and GET.coin ledger, and any amount a partner still owes: the same reason. Balances are frozen when you delete, so use or settle them first.';
+      'Ang ledger ng GET.wallet, GET.credit at GET.coin, at anumang halagang may utang pa ang isang partner: sa parehong dahilan. Fino-freeze ang mga balance kapag nag-delete ka, kaya gamitin o bayaran muna ang mga ito.';
 
   @override
   String get kDelPageKept3 =>
-      'Ratings and support conversations, without your name: to settle disputes and keep riders and drivers safe.';
+      'Mga rating at usapan sa support, nang wala ang pangalan mo: para maayos ang mga hindi pagkakaunawaan at mapanatiling ligtas ang mga pasahero at driver.';
 
   @override
   String get kDelPageKept4 =>
-      'A record that the account was deleted, and when: to show we did what you asked.';
+      'Isang record na na-delete ang account, at kung kailan: para maipakitang ginawa namin ang hiniling mo.';
 
   @override
-  String get kDelPageDeletedTitle => 'What is deleted straight away';
+  String get kDelPageDeletedTitle => 'Ano ang agad na dine-delete';
 
   @override
-  String get kDelPageDeletedIntro => 'When your account is deleted:';
+  String get kDelPageDeletedIntro => 'Kapag na-delete ang account mo:';
 
   @override
   String kDelPageWipedTitle(String days) {
-    return 'What is wiped after $days';
+    return 'Ano ang binubura pagkalipas ng $days';
   }
 
   @override
   String kDelPageWipedIntro(String days) {
-    return 'Until then the deleted account is kept, frozen, so we can answer disputes and, if you ask, move your history to a new account. After $days our team wipes:';
+    return 'Hanggang doon, itinatago ang na-delete na account nang naka-freeze, para masagot namin ang mga hindi pagkakaunawaan at, kung hihilingin mo, mailipat ang history mo sa bagong account. Pagkalipas ng $days, buburahin ng team namin ang:';
   }
 
   @override
-  String get kDelPageKeptTitle => 'What we keep and why';
+  String get kDelPageKeptTitle => 'Ano ang itinatago namin at bakit';
 
   @override
-  String get kDelPageHowLongTitle => 'How long';
+  String get kDelPageHowLongTitle => 'Gaano katagal';
 
   @override
   String kDelPageHowLongPhone(String wait) {
-    return 'A request by phone: $wait.';
+    return 'Request sa phone: $wait.';
   }
 
   @override
-  String get kDelPageNoWaiting => 'no waiting';
+  String get kDelPageNoWaiting => 'walang hintayan';
 
   @override
   String kDelPageToChangeMind(String days) {
-    return '$days to change your mind';
+    return '$days para magbago ang isip mo';
   }
 
   @override
   String kDelPageHowLongFrozen(String days) {
-    return 'The deleted account, frozen: $days, then personal details are wiped.';
+    return 'Ang na-delete na account, naka-freeze: $days, saka buburahin ang mga personal na detalye.';
   }
 
   @override
   String get kDelPageHowLongLocation =>
-      'Location history: at most 90 days, deleted or not.';
+      'Location history: hanggang 90 araw lang, na-delete man o hindi.';
 
   @override
-  String get kDelPageHowLongNotifications => 'Notifications: at most 90 days.';
+  String get kDelPageHowLongNotifications =>
+      'Mga notification: hanggang 90 araw lang.';
 
   @override
   String kDelPageHowLongFinancial(String period) {
-    return 'Anonymised trips, payments and the wallet ledger: $period.';
+    return 'Mga anonymised na ride, bayad at ledger ng wallet: $period.';
   }
 
   @override
   String kDelPageHowLongSupport(String period) {
-    return 'Support conversations and call records: $period.';
+    return 'Mga usapan sa support at record ng tawag: $period.';
   }
 
   @override
   String kDelPageHowLongBackups(String period) {
-    return 'Backup copies: $period. They are not used to bring the account back.';
+    return 'Mga backup copy: $period. Hindi ginagamit ang mga ito para ibalik ang account.';
   }
 
   @override
   String get kDelPageFinancialPeriod =>
-      'kept with no end date, without your name and phone number';
+      'itinatago nang walang katapusang petsa, nang wala ang pangalan at phone number mo';
 
   @override
-  String get kDelPageNoEndDate => 'kept with no end date';
+  String get kDelPageNoEndDate => 'itinatago nang walang katapusang petsa';
 
   @override
   String get kDelPageWrongCode =>
-      'That code is wrong or has expired. Check it, or ask for a new one.';
+      'Mali o expired na ang code na iyan. Suriin ito, o humingi ng bago.';
 
   @override
   String get kDelPageSendFailed =>
-      'Couldn\'t send your request. Please try again.';
+      'Hindi maipadala ang request mo. Pakisubukan ulit.';
 
   @override
   String kDelPageCodeSent(String phone) {
-    return 'If $phone has a GET.ride account, we have texted it a 6-digit code. No text after a minute? Check the number, or ask for a new code.';
+    return 'Kung may GET.ride account ang $phone, nag-text na kami rito ng 6-digit na code. Walang text pagkalipas ng isang minuto? Suriin ang number, o humingi ng bagong code.';
   }
 
   @override
   String kRemoteActionTapToConfirm(String prompt) {
-    return '$prompt. Tap to confirm';
+    return '$prompt. I-tap para kumpirmahin';
   }
 
   @override
-  String get kRemoteActionConfirm => 'Confirm';
+  String get kRemoteActionConfirm => 'Kumpirmahin';
 
   @override
-  String get kSavedPlaceHome => 'Home';
+  String get kSavedPlaceHome => 'Bahay';
 
   @override
-  String get kSavedPlaceWork => 'Work';
+  String get kSavedPlaceWork => 'Trabaho';
 }
