@@ -5,7 +5,8 @@ import '../admin/screens/people/people_logic.dart';
 import '../core/partner_doc_check.dart';
 import '../core/partner_onboarding.dart';
 import '../core/vehicle_onboarding.dart';
-import '../providers.dart' show partnerProvider;
+import '../core/vehicle_expiry.dart';
+import '../providers.dart' show partnerProvider, supabaseProvider;
 import 'live_tables.dart';
 
 /// The document issues for [partner] in one service mode: the admin's
@@ -109,4 +110,14 @@ final partnerTypeEntriesProvider = FutureProvider.autoDispose<List<({String id, 
   } catch (_) {
     return const [];
   }
+});
+
+/// The driver's vehicles held by an expired document (0537), as the Drive
+/// screen checks before going online. Throws when it can't be read; tests
+/// replace it.
+typedef VehicleExpiryCheck = Future<List<ExpiredVehicle>> Function();
+
+final vehicleExpiryCheckProvider = Provider<VehicleExpiryCheck>((ref) {
+  final db = ref.watch(supabaseProvider);
+  return () async => parseExpiredVehicles(await db.rpc('my_vehicle_expired_documents'));
 });
