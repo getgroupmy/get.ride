@@ -49,161 +49,162 @@ class AppLocalizationsFil extends AppLocalizations {
   String get backend => 'Server';
 
   @override
-  String get homeLuggageTitle => 'Luggage';
+  String get homeLuggageTitle => 'Bagahe';
 
   @override
-  String get homeLuggageBags => 'Bags';
+  String get homeLuggageBags => 'Bag';
 
   @override
-  String get homeLuggageFewerBags => 'Fewer bags';
+  String get homeLuggageFewerBags => 'Bawasan ang bag';
 
   @override
-  String get homeLuggageMoreBags => 'More bags';
+  String get homeLuggageMoreBags => 'Dagdagan ang bag';
 
   @override
-  String get homeDone => 'Done';
+  String get homeDone => 'Tapos na';
 
   @override
   String get homePassengersCapNote =>
-      'We can\'t fit more than this in a car! Book 2 cars instead. ';
+      'Hindi na kasya ang higit dito sa isang kotse! Mag-book na lang ng 2 kotse. ';
 
   @override
-  String get homeLearnMore => 'Learn more';
+  String get homeLearnMore => 'Alamin pa';
 
   @override
-  String get homeGroupSizeTitle => 'What\'s your group size?';
+  String get homeGroupSizeTitle => 'Ilan kayo sa grupo?';
 
   @override
-  String get homeGroupSizeSubtitle => 'Let\'s find you a ride that fits. ';
+  String get homeGroupSizeSubtitle => 'Hanapan natin kayo ng ride na kasya. ';
 
   @override
-  String get homeSeeGuidelines => 'See guidelines';
+  String get homeSeeGuidelines => 'Tingnan ang mga gabay';
 
   @override
-  String get homePassengers => 'Passengers';
+  String get homePassengers => 'Mga pasahero';
 
   @override
-  String get homeFewer => 'Fewer';
+  String get homeFewer => 'Bawasan';
 
   @override
-  String get homeMore => 'More';
+  String get homeMore => 'Dagdagan';
 
   @override
-  String get homeReset => 'Reset';
+  String get homeReset => 'I-reset';
 
   @override
-  String get homeConfirm => 'Confirm';
+  String get homeConfirm => 'Kumpirmahin';
 
   @override
-  String get homeGroupGuidelinesTitle => 'Group size guidelines';
+  String get homeGroupGuidelinesTitle => 'Mga gabay sa laki ng grupo';
 
   @override
   String get homeGroupGuidelinesIntro =>
-      'Pick a ride that fits everyone in your group — safely and comfortably.';
+      'Pumili ng ride na kasya ang lahat sa grupo mo — ligtas at komportable.';
 
   @override
   String get homeGroupGuidelineCount =>
-      'Count everyone riding — adults, children and infants each take a seat.';
+      'Bilangin ang lahat ng sasakay — bawat matanda, bata at sanggol ay may sariling upuan.';
 
   @override
   String homeGroupGuidelineSeatbelt(String maxSeats) {
-    return 'Every passenger must wear a seatbelt; a car can only carry as many people as it has seats (up to $maxSeats here).';
+    return 'Dapat naka-seatbelt ang bawat pasahero; ang kotse ay makakapagsakay lang ng kasindami ng upuan nito (hanggang $maxSeats dito).';
   }
 
   @override
   String get homeGroupGuidelineLuggage =>
-      'Large luggage takes up space — a bigger car may be more comfortable.';
+      'Kumakain ng espasyo ang malalaking bagahe — mas komportable ang mas malaking kotse.';
 
   @override
   String get homeGroupGuidelineBigger =>
-      'Bigger group? Book two cars so everyone rides safely.';
+      'Mas malaking grupo? Mag-book ng dalawang kotse para ligtas ang lahat.';
 
   @override
-  String get homeGotIt => 'Got it';
+  String get homeGotIt => 'Sige';
 
   @override
-  String get homeMapOverlays => 'Map overlays';
+  String get homeMapOverlays => 'Mga overlay ng mapa';
 
   @override
-  String get homeBusyLegendTitle => 'Busy:';
+  String get homeBusyLegendTitle => 'Dami ng tao:';
 
   @override
-  String get homeBusyLegendLow => 'low';
+  String get homeBusyLegendLow => 'mababa';
 
   @override
-  String get homeBusyLegendVeryHigh => 'very high';
+  String get homeBusyLegendVeryHigh => 'napakataas';
 
   @override
-  String get homeOverlaysHint => 'Turn on as many as you like.';
+  String get homeOverlaysHint => 'I-on ang kahit ilan.';
 
   @override
   String get homeCarsNoteHideable =>
-      'Cars near you show when your region has them on. You can hide them in Settings.';
+      'Lumalabas ang mga kotse malapit sa iyo kapag naka-on ito sa rehiyon mo. Maitatago mo sila sa Settings.';
 
   @override
-  String get homeCarsNote => 'Cars near you show when your region has them on.';
+  String get homeCarsNote =>
+      'Lumalabas ang mga kotse malapit sa iyo kapag naka-on ito sa rehiyon mo.';
 
   @override
-  String get homeClose => 'Close';
+  String get homeClose => 'Isara';
 
   @override
   String homeBusyAreasUpdated(String updated) {
-    return 'Busy areas · $updated';
+    return 'Mataong lugar · $updated';
   }
 
   @override
-  String get homeBusyLevel => 'Busy level';
+  String get homeBusyLevel => 'Antas ng dami';
 
   @override
-  String get homeFaresHereNow => 'Fares here now';
+  String get homeFaresHereNow => 'Pamasahe dito ngayon';
 
   @override
-  String get homePickupWait => 'Pickup wait';
+  String get homePickupWait => 'Hintay sa pickup';
 
   @override
-  String get homeNextHour => 'Next hour';
+  String get homeNextHour => 'Susunod na oras';
 
   @override
-  String get homeSetPickupHere => 'Set pickup here';
+  String get homeSetPickupHere => 'Dito ang pickup';
 
   @override
-  String get homeSharedWithFamily => 'Shared with family';
+  String get homeSharedWithFamily => 'Naka-share sa pamilya';
 
   @override
-  String get homeCar => 'Car';
+  String get homeCar => 'Kotse';
 
   @override
   String homeWithDriver(String driver) {
-    return 'with $driver';
+    return 'kasama si $driver';
   }
 
   @override
-  String get homeDroppedOff => 'Dropped off';
+  String get homeDroppedOff => 'Naibaba na';
 
   @override
-  String get homeDropOffAbout => 'Drop-off about';
+  String get homeDropOffAbout => 'Baba bandang';
 
   @override
-  String get homeCall => 'Call';
+  String get homeCall => 'Tawagan';
 
   @override
   String homeFamilySharedNote(String name) {
-    return '$name can see that it\'s shared with the family and can stop sharing at any time.';
+    return 'Nakikita ni $name na naka-share ito sa pamilya at puwede niyang ihinto ang pag-share anumang oras.';
   }
 
   @override
-  String get homeYourCompany => 'Your company';
+  String get homeYourCompany => 'Ang kompanya mo';
 
   @override
   String homeCompanyTripTitle(String name) {
-    return '$name · Company trip';
+    return '$name · Biyahe ng kompanya';
   }
 
   @override
-  String get homeTo => 'To';
+  String get homeTo => 'Papunta';
 
   @override
-  String get homePurpose => 'Purpose';
+  String get homePurpose => 'Layunin';
 
   @override
   String get homeEta => 'ETA';
@@ -214,69 +215,71 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeCostSoFar => 'Cost so far';
+  String get homeCostSoFar => 'Gastos sa ngayon';
 
   @override
   String homeShownBecauseCompanyPays(String company) {
-    return 'Shown because $company pays for this trip.';
+    return 'Ipinapakita dahil ang $company ang nagbabayad ng biyaheng ito.';
   }
 
   @override
-  String get homeCompanyTrip => 'Company trip';
+  String get homeCompanyTrip => 'Biyahe ng kompanya';
 
   @override
   String homeLookedLately(String names) {
-    return 'Looked lately: $names';
+    return 'Tumingin kamakailan: $names';
   }
 
   @override
-  String get homePersonalTripsNeverShow => 'Your personal trips never show.';
+  String get homePersonalTripsNeverShow =>
+      'Hindi kailanman ipinapakita ang mga personal mong biyahe.';
 
   @override
   String get homeOk => 'OK';
 
   @override
-  String get homeFareDetails => 'Fare details';
+  String get homeFareDetails => 'Detalye ng pamasahe';
 
   @override
   String homeFareDetailsFor(String service) {
-    return 'Fare details for $service';
+    return 'Detalye ng pamasahe para sa $service';
   }
 
   @override
   String get homePickupPoint => 'Pickup point';
 
   @override
-  String get homeSetPickupShort => 'Set pickup';
+  String get homeSetPickupShort => 'Itakda ang pickup';
 
   @override
-  String get homeSetPickupLocation => 'Set pickup location';
+  String get homeSetPickupLocation => 'Itakda ang pickup location';
 
   @override
-  String get homeFindingAddress => 'Finding address…';
+  String get homeFindingAddress => 'Hinahanap ang address…';
 
   @override
-  String get homeRequestExpired => 'Request expired';
+  String get homeRequestExpired => 'Nag-expire ang request';
 
   @override
   String get homeRequestExpiredOffer =>
-      'We couldn\'t find a driver in time. Try again, perhaps with a higher fare.';
+      'Wala kaming nahanap na driver sa oras. Subukan ulit, baka sa mas mataas na pamasahe.';
 
   @override
   String get homeRequestExpiredRetry =>
-      'We couldn\'t find a driver in time. Please try again.';
+      'Wala kaming nahanap na driver sa oras. Pakisubukan ulit.';
 
   @override
-  String get homeAddStop => 'Add a stop';
+  String get homeAddStop => 'Magdagdag ng stop';
 
   @override
   String get homeStopField => 'Stop';
 
   @override
-  String get homeSearchStopByName => 'Search for the stop by name or address.';
+  String get homeSearchStopByName =>
+      'Hanapin ang stop ayon sa pangalan o address.';
 
   @override
-  String get homeNoExtraCost => 'No extra cost';
+  String get homeNoExtraCost => 'Walang dagdag na bayad';
 
   @override
   String homeExtraCost(String amount) {
@@ -285,38 +288,39 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get homeStopRouteFailed =>
-      'Couldn\'t work out the route through that stop.';
+      'Hindi ma-compute ang ruta sa stop na iyon.';
 
   @override
-  String get homeEnterYourRoute => 'Enter your route';
+  String get homeEnterYourRoute => 'Ilagay ang ruta mo';
 
   @override
-  String get homeTapMapPickup => 'Tap the map to set the pickup';
+  String get homeTapMapPickup => 'I-tap ang mapa para itakda ang pickup';
 
   @override
-  String get homeTapMapDestination => 'Tap the map to set the destination';
+  String get homeTapMapDestination =>
+      'I-tap ang mapa para itakda ang destinasyon';
 
   @override
-  String get homeTapMapDropOff => 'Tap the map to set the drop-off';
+  String get homeTapMapDropOff => 'I-tap ang mapa para itakda ang drop-off';
 
   @override
   String get homeScheduledNotAvailableNow =>
-      'Scheduled rides are not available right now.';
+      'Hindi available ang mga naka-schedule na ride ngayon.';
 
   @override
-  String get homeNow => 'Now';
+  String get homeNow => 'Ngayon';
 
   @override
-  String get homeLater => 'Later';
+  String get homeLater => 'Mamaya';
 
   @override
   String homeTotalAmount(String amount) {
-    return 'Total: $amount';
+    return 'Kabuuan: $amount';
   }
 
   @override
   String homeAirportFareAmount(String amount) {
-    return 'Airport fare: $amount';
+    return 'Pamasahe sa airport: $amount';
   }
 
   @override
@@ -325,67 +329,68 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homePlaceFeesAtThatTime => 'Place fees at that time';
+  String get homePlaceFeesAtThatTime => 'Bayad sa lugar sa oras na iyon';
 
   @override
   String get homeNoPlaceFeeAtThatTime =>
-      'No place fee applies at that pickup time.';
+      'Walang bayad sa lugar sa oras ng pickup na iyon.';
 
   @override
-  String get homeCancel => 'Cancel';
+  String get homeCancel => 'Kanselahin';
 
   @override
-  String get homeBook => 'Book';
+  String get homeBook => 'I-book';
 
   @override
   String get homePickup => 'Pickup';
 
   @override
-  String get homeDestination => 'Destination';
+  String get homeDestination => 'Destinasyon';
 
   @override
   String homeRouteStops(String count) {
-    return '$count route stops';
+    return '$count stop sa ruta';
   }
 
   @override
-  String get homeEnterPassengerDetails => 'Enter the passenger\'s details.';
+  String get homeEnterPassengerDetails => 'Ilagay ang detalye ng pasahero.';
 
   @override
   String get homeDeviceNotPermitted =>
-      'Service Not Available. This device is not permitted to place a request.';
+      'Hindi Available ang Serbisyo. Hindi pinapayagang mag-request ang device na ito.';
 
   @override
-  String get homeScheduledNotAvailable => 'Scheduled rides are not available.';
+  String get homeScheduledNotAvailable =>
+      'Hindi available ang mga naka-schedule na ride.';
 
   @override
   String homeServiceNotAvailableHere(String service) {
-    return '$service is not available here right now.';
+    return 'Hindi available ang $service dito ngayon.';
   }
 
   @override
-  String get homeYourCompanyLower => 'your company';
+  String get homeYourCompanyLower => 'ang kompanya mo';
 
   @override
   String homePromoNotApplied(String code, String reason) {
-    return 'Promo $code was not applied. $reason';
+    return 'Hindi nailapat ang promo $code. $reason';
   }
 
   @override
-  String get homeRideScheduled => 'Ride scheduled';
+  String get homeRideScheduled => 'Naka-schedule ang ride';
 
   @override
   String homeScheduledMessage(String when) {
-    return 'Pickup $when. We\'ll find your driver before then and let you know.';
+    return 'Pickup $when. Hahanapan ka namin ng driver bago noon at sasabihan ka namin.';
   }
 
   @override
   String homeScheduledForMessage(String when, String name) {
-    return 'Pickup $when for $name. We\'ll find your driver before then and let you know.';
+    return 'Pickup $when para kay $name. Hahanapan ka namin ng driver bago noon at sasabihan ka namin.';
   }
 
   @override
-  String get homeCouldNotBookDriver => 'Couldn\'t book this driver';
+  String get homeCouldNotBookDriver => 'Hindi ma-book ang driver na ito';
 
   @override
   String homeSchedulingFee(String amount) {
@@ -393,137 +398,137 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeRideInProgress => 'Ride in progress';
+  String get homeRideInProgress => 'May ride na kasalukuyang nagaganap';
 
   @override
   String get homeRideInProgressMessage =>
-      'You already have a ride in progress. Finish or cancel it before booking another.';
+      'May ride ka pang nagaganap. Tapusin o kanselahin muna ito bago mag-book ulit.';
 
   @override
-  String get homeViewRide => 'View ride';
+  String get homeViewRide => 'Tingnan ang ride';
 
   @override
-  String get homeHourly => 'Hourly';
+  String get homeHourly => 'Kada oras';
 
   @override
   String homePlanStopsLimit(String count) {
-    return 'A plan has up to $count stops.';
+    return 'Hanggang $count stop ang isang plano.';
   }
 
   @override
-  String get homeAddStopToPlan => 'Add a stop to the plan';
+  String get homeAddStopToPlan => 'Magdagdag ng stop sa plano';
 
   @override
   String get homeSearchStopByItsName =>
-      'Search for the stop by its name or address.';
+      'Hanapin ang stop ayon sa pangalan o address nito.';
 
   @override
-  String get homeWhereToOptional => 'Where to? (optional)';
+  String get homeWhereToOptional => 'Saan papunta? (opsyonal)';
 
   @override
-  String get homeHireBooked => 'Hire booked';
+  String get homeHireBooked => 'Na-book ang hire';
 
   @override
   String homeHireScheduledMessage(String when, String hire) {
-    return 'Pickup $when · $hire. We\'ll find your driver before then and let you know.';
+    return 'Pickup $when · $hire. Hahanapan ka namin ng driver bago noon at sasabihan ka namin.';
   }
 
   @override
   String homeHireScheduledForMessage(String when, String hire, String name) {
-    return 'Pickup $when · $hire for $name. We\'ll find your driver before then and let you know.';
+    return 'Pickup $when · $hire para kay $name. Hahanapan ka namin ng driver bago noon at sasabihan ka namin.';
   }
 
   @override
   String homePackageBooked(String title) {
-    return '$title booked';
+    return 'Na-book ang $title';
   }
 
   @override
   String homePackageBookedMessage(String span, String payment) {
-    return '$span. $payment. We\'ll find your driver before then and let you know.';
+    return '$span. $payment. Hahanapan ka namin ng driver bago noon at sasabihan ka namin.';
   }
 
   @override
-  String get homeComingSoon => 'Coming Soon';
+  String get homeComingSoon => 'Malapit Na';
 
   @override
-  String get homeAnyGate => 'Any gate';
+  String get homeAnyGate => 'Kahit anong gate';
 
   @override
-  String get homeStopPickingOnMap => 'Stop picking on the map';
+  String get homeStopPickingOnMap => 'Ihinto ang pagpili sa mapa';
 
   @override
   String get homeMenu => 'Menu';
 
   @override
-  String get homeBack => 'Back';
+  String get homeBack => 'Bumalik';
 
   @override
-  String get homeUseGetCoin => 'Use GET.coin';
+  String get homeUseGetCoin => 'Gamitin ang GET.coin';
 
   @override
   String homeAutoAcceptOffer(String amount) {
-    return 'Auto-accept offer of $amount';
+    return 'Awtomatikong tanggapin ang alok na $amount';
   }
 
   @override
   String homeFindDriverFor(String name) {
-    return 'Find a driver for $name';
+    return 'Humanap ng driver para kay $name';
   }
 
   @override
-  String get homeSomeoneElse => 'someone else';
+  String get homeSomeoneElse => 'ibang tao';
 
   @override
   String homeBookDriver(String driver) {
-    return 'Book $driver';
+    return 'I-book si $driver';
   }
 
   @override
-  String get homeFindDriver => 'Find a driver';
+  String get homeFindDriver => 'Humanap ng driver';
 
   @override
-  String get homeChooseYourRide => 'Choose your ride';
+  String get homeChooseYourRide => 'Piliin ang ride mo';
 
   @override
   String homeFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from papuntang $to';
   }
 
   @override
   String homeForPassengerStatus(String name, String status) {
-    return 'For $name · $status';
+    return 'Para kay $name · $status';
   }
 
   @override
-  String get homeWhereAreYouGoing => 'Where are you going?';
+  String get homeWhereAreYouGoing => 'Saan ka pupunta?';
 
   @override
-  String get homeWhereTo => 'Where to?';
+  String get homeWhereTo => 'Saan papunta?';
 
   @override
-  String get homeWithTraffic => 'with traffic';
+  String get homeWithTraffic => 'may traffic';
 
   @override
-  String get homeWithoutLiveTraffic => 'without live traffic';
+  String get homeWithoutLiveTraffic => 'walang live traffic';
 
   @override
   String get homeWazeDeviceTip =>
-      'Distance read on your phone from Waze, priced on our server';
+      'Distansyang binasa sa phone mo mula sa Waze, presyong kinompute sa server namin';
 
   @override
   String get homeWazeDeviceSpoken =>
-      'Waze estimate read on your device. Distance read on your phone from Waze, priced on our server';
+      'Tantiya ng Waze na binasa sa device mo. Distansyang binasa sa phone mo mula sa Waze, presyong kinompute sa server namin';
 
   @override
-  String get homeBookForSomeoneElse => 'Book for someone else';
+  String get homeBookForSomeoneElse => 'Mag-book para sa ibang tao';
 
   @override
   String get homeBookForSomeoneElseHint =>
-      'Their name and phone go to the driver';
+      'Ipapadala sa driver ang pangalan at phone nila';
 
   @override
-  String get homeEditPassengerDetails => 'Edit passenger\'s details';
+  String get homeEditPassengerDetails => 'I-edit ang detalye ng pasahero';
 
   @override
   String get confirmPickup => 'Pickup';
@@ -533,95 +538,95 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String confirmFromPlace(String place) {
-    return 'From: $place';
+    return 'Mula: $place';
   }
 
   @override
-  String get confirmSetPickup => 'Set pickup';
+  String get confirmSetPickup => 'Itakda ang pickup';
 
   @override
-  String get confirmSetEntrance => 'Set entrance';
+  String get confirmSetEntrance => 'Itakda ang pasukan';
 
   @override
   String confirmEntranceChange(String entrance) {
-    return 'Entrance $entrance, change';
+    return 'Pasukan $entrance, palitan';
   }
 
   @override
-  String get confirmEntrance => 'Entrance';
+  String get confirmEntrance => 'Pasukan';
 
   @override
   String confirmEntranceNumber(String entrance) {
-    return 'Entrance $entrance';
+    return 'Pasukan $entrance';
   }
 
   @override
   String confirmToPlace(String place) {
-    return 'To: $place';
+    return 'Papunta: $place';
   }
 
   @override
   String confirmToPlaceDuration(String place, String duration) {
-    return 'To: $place, $duration';
+    return 'Papunta: $place, $duration';
   }
 
   @override
   String confirmRouteStops(String count) {
-    return 'Route: $count stops';
+    return 'Ruta: $count stop';
   }
 
   @override
   String confirmRouteStopsDuration(String count, String duration) {
-    return 'Route: $count stops, $duration';
+    return 'Ruta: $count stop, $duration';
   }
 
   @override
   String confirmRouteStopsCount(String count) {
-    return '$count route stops';
+    return '$count stop sa ruta';
   }
 
   @override
-  String get confirmAddAnotherStop => 'Add another stop';
+  String get confirmAddAnotherStop => 'Magdagdag ng isa pang stop';
 
   @override
-  String get confirmAddStop => 'Add stop';
+  String get confirmAddStop => 'Magdagdag ng stop';
 
   @override
-  String get confirmEntranceHint => 'Gate or door number, e.g. 3';
+  String get confirmEntranceHint => 'Numero ng gate o pinto, hal. 3';
 
   @override
-  String get confirmClose => 'Close';
+  String get confirmClose => 'Isara';
 
   @override
-  String get confirmDone => 'Done';
+  String get confirmDone => 'Tapos na';
 
   @override
-  String get confirmClearEntrance => 'Clear entrance';
+  String get confirmClearEntrance => 'Alisin ang pasukan';
 
   @override
-  String get confirmDelete => 'Delete';
+  String get confirmDelete => 'Burahin';
 
   @override
-  String get confirmDestinationAddresses => 'Destination addresses';
+  String get confirmDestinationAddresses => 'Mga address ng destinasyon';
 
   @override
-  String get confirmBack => 'Back';
+  String get confirmBack => 'Bumalik';
 
   @override
-  String get confirmRemove => 'Remove';
+  String get confirmRemove => 'Alisin';
 
   @override
   String confirmWasPrice(String price) {
-    return 'Was $price';
+    return 'Dating $price';
   }
 
   @override
   String confirmHighDemandUplift(String amount) {
-    return 'High demand, $amount';
+    return 'Mataas na demand, $amount';
   }
 
   @override
-  String get confirmFareDetails => 'Fare details';
+  String get confirmFareDetails => 'Detalye ng pamasahe';
 
   @override
   String confirmSeatsEta(String seats, String minutes) {
@@ -629,236 +634,239 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get confirmEditFare => 'Edit fare';
+  String get confirmEditFare => 'I-edit ang pamasahe';
 
   @override
-  String get confirmRecommendedFare => 'Recommended fare';
+  String get confirmRecommendedFare => 'Inirerekomendang pamasahe';
 
   @override
   String confirmRecommendedFareAmount(String amount) {
-    return 'Recommended fare: $amount';
+    return 'Inirerekomendang pamasahe: $amount';
   }
 
   @override
   String confirmTollBooths(String count) {
-    return 'Est. Toll Booths: $count';
+    return 'Tantiyang Toll Booth: $count';
   }
 
   @override
   String confirmTollCharges(String amount) {
-    return 'Est. Toll Charges $amount';
+    return 'Tantiyang Toll $amount';
   }
 
   @override
   String confirmLowerFareBy(String amount) {
-    return 'Lower fare by $amount';
+    return 'Ibaba ang pamasahe nang $amount';
   }
 
   @override
   String confirmRaiseFareBy(String amount) {
-    return 'Raise fare by $amount';
+    return 'Itaas ang pamasahe nang $amount';
   }
 
   @override
   String get confirmFareExcludes =>
-      'Fare does not include state entry tax, tolls, or parking fees';
+      'Hindi kasama sa pamasahe ang state entry tax, toll, o parking fee';
 
   @override
-  String get confirmPaymentMethod => 'Payment method';
+  String get confirmPaymentMethod => 'Paraan ng pagbayad';
 
   @override
   String confirmPaymentMethodChange(String method) {
-    return 'Payment method: $method. Change';
+    return 'Paraan ng pagbayad: $method. Palitan';
   }
 
   @override
-  String get confirmOptions => 'Options';
+  String get confirmOptions => 'Mga opsyon';
 
   @override
-  String get confirmEdit => 'Edit';
+  String get confirmEdit => 'I-edit';
 
   @override
-  String get confirmOneLess => 'One less';
+  String get confirmOneLess => 'Bawasan ng isa';
 
   @override
-  String get confirmOneMore => 'One more';
+  String get confirmOneMore => 'Dagdagan ng isa';
 
   @override
-  String get confirmComments => 'Comments';
+  String get confirmComments => 'Mga komento';
 
   @override
-  String get confirmCommentsHint => 'What your driver should know?';
+  String get confirmCommentsHint => 'Ano ang dapat malaman ng driver mo?';
 
   @override
-  String get confirmSave => 'Save';
+  String get confirmSave => 'I-save';
 
   @override
-  String get confirmCalculatingFare => 'Calculating fare';
+  String get confirmCalculatingFare => 'Kinukuwenta ang pamasahe';
 
   @override
   String get confirmAddStopWorking =>
-      'Working out what the stop adds to the trip…';
+      'Kinukuwenta ang idinadagdag ng stop sa biyahe…';
 
   @override
-  String get confirmAddThisStop => 'Add this stop?';
+  String get confirmAddThisStop => 'Idagdag ang stop na ito?';
 
   @override
-  String get confirmAdditionalCost => 'Additional cost';
+  String get confirmAdditionalCost => 'Dagdag na bayad';
 
   @override
-  String get confirmAdditionalTime => 'Additional time';
+  String get confirmAdditionalTime => 'Dagdag na oras';
 
   @override
-  String get confirmNoExtraTime => 'No extra time';
+  String get confirmNoExtraTime => 'Walang dagdag na oras';
 
   @override
-  String get confirmCancel => 'Cancel';
+  String get confirmCancel => 'Kanselahin';
 
   @override
-  String get confirmAdd => 'Add';
+  String get confirmAdd => 'Idagdag';
 
   @override
   String confirmDemandFareDetails(String headline) {
-    return '$headline. Fare details';
+    return '$headline. Detalye ng pamasahe';
   }
 
   @override
   String get confirmOk => 'OK';
 
   @override
-  String get confirmFindDriver => 'Find a driver';
+  String get confirmFindDriver => 'Humanap ng driver';
 
   @override
-  String get confirmLater => 'Later';
+  String get confirmLater => 'Mamaya';
 
   @override
   String confirmMinimumFare(String amount) {
-    return 'Minimum fare is $amount';
+    return 'Ang minimum na pamasahe ay $amount';
   }
 
   @override
-  String get confirmMostYouCanAdd => 'That\'s the most you can add here';
+  String get confirmMostYouCanAdd =>
+      'Iyan na ang pinakamarami na maidadagdag mo rito';
 
   @override
   String get confirmRecommendedFareTapToOffer =>
-      'Recommended fare · tap to offer your own';
+      'Inirerekomendang pamasahe · i-tap para mag-alok ng sarili mo';
 
   @override
-  String get confirmOfferYourFare => 'Offer your fare';
+  String get confirmOfferYourFare => 'Ialok ang pamasahe mo';
 
   @override
   String get confirmDriversSeeFare =>
-      'Drivers see this fare and can accept or counter it.';
+      'Nakikita ng mga driver ang pamasaheng ito at puwede nilang tanggapin o tawaran.';
 
   @override
-  String get confirmSetFare => 'Set fare';
+  String get confirmSetFare => 'Itakda ang pamasahe';
 
   @override
-  String get confirmUseRecommendedFare => 'Use recommended fare';
+  String get confirmUseRecommendedFare =>
+      'Gamitin ang inirerekomendang pamasahe';
 
   @override
-  String get confirmYouCanChangeFare => 'You can change the recommended fare';
+  String get confirmYouCanChangeFare =>
+      'Puwede mong palitan ang inirerekomendang pamasahe';
 
   @override
   String get confirmFareDoesntInclude =>
-      'Fare doesn\'t include state entry tax, tolls, or parking fees';
+      'Hindi kasama sa pamasahe ang state entry tax, toll, o parking fee';
 
   @override
   String confirmAutoAcceptNearest(String amount) {
-    return 'Automatically accept the nearest driver for $amount';
+    return 'Awtomatikong tanggapin ang pinakamalapit na driver sa $amount';
   }
 
   @override
-  String get confirmOneDay => '1 day';
+  String get confirmOneDay => '1 araw';
 
   @override
   String confirmDays(String count) {
-    return '$count days';
+    return '$count araw';
   }
 
   @override
   String confirmFreeCancelUntil(String until, String pickup) {
-    return 'Free cancellation until $until. Your driver will be there at $pickup.';
+    return 'Libreng pagkansela hanggang $until. Darating ang driver mo nang $pickup.';
   }
 
   @override
   String confirmDriverThereAt(String pickup) {
-    return 'Your driver will be there at $pickup. You can cancel before pickup.';
+    return 'Darating ang driver mo nang $pickup. Puwede kang magkansela bago ang pickup.';
   }
 
   @override
-  String get confirmChooseDateTime => 'Choose date and time';
+  String get confirmChooseDateTime => 'Pumili ng petsa at oras';
 
   @override
   String confirmBookPickupRange(String from, String days) {
-    return 'Book your pickup from $from to $days ahead.';
+    return 'I-book ang pickup mo mula $from hanggang $days bago.';
   }
 
   @override
-  String get confirmWheelDay => 'Day';
+  String get confirmWheelDay => 'Araw';
 
   @override
-  String get confirmWheelHour => 'Hour';
+  String get confirmWheelHour => 'Oras';
 
   @override
-  String get confirmWheelMinute => 'Minute';
+  String get confirmWheelMinute => 'Minuto';
 
   @override
-  String get confirmWheelAmPm => 'AM or PM';
+  String get confirmWheelAmPm => 'AM o PM';
 
   @override
-  String get confirmConfirmTime => 'Confirm time';
+  String get confirmConfirmTime => 'Kumpirmahin ang oras';
 
   @override
-  String get confirmPromoZone => 'You are within promo zone';
+  String get confirmPromoZone => 'Nasa promo zone ka';
 
   @override
   String confirmPromoAvailable(String code) {
-    return 'Promo $code available';
+    return 'May promo $code';
   }
 
   @override
   String confirmPromosAvailable(String count) {
-    return '$count promos available';
+    return '$count promo ang available';
   }
 
   @override
   String confirmPromoAppliedAuto(String code) {
-    return '$code applied automatically';
+    return 'Awtomatikong nailapat ang $code';
   }
 
   @override
   String confirmPromoApplied(String code) {
-    return '$code applied';
+    return 'Nailapat ang $code';
   }
 
   @override
-  String get confirmPromoTapToApply => 'Tap to apply';
+  String get confirmPromoTapToApply => 'I-tap para ilapat';
 
   @override
   String confirmPromoPayAfter(String amount) {
-    return 'You pay about $amount after promo';
+    return 'Mga $amount ang babayaran mo pagkatapos ng promo';
   }
 
   @override
-  String get confirmPromoApply => 'Apply';
+  String get confirmPromoApply => 'Ilapat';
 
   @override
-  String get confirmPromoChange => 'Change';
+  String get confirmPromoChange => 'Palitan';
 
   @override
   String get confirmPromoCheckFailed =>
-      'Couldn\'t check the code. Please try again.';
+      'Hindi ma-check ang code. Pakisubukan ulit.';
 
   @override
   String get confirmPromoCode => 'Promo code';
 
   @override
-  String get confirmPromoScheduled => 'Promo for your scheduled ride';
+  String get confirmPromoScheduled => 'Promo para sa naka-schedule mong ride';
 
   @override
   String get confirmPromoHelp =>
-      'From a GET.ride campaign or a friend\'s invite';
+      'Mula sa campaign ng GET.ride o imbitasyon ng kaibigan';
 
   @override
   String confirmPromoPickupAt(String time) {
@@ -866,110 +874,110 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get confirmPromoForThisTrip => 'For this trip';
+  String get confirmPromoForThisTrip => 'Para sa biyaheng ito';
 
   @override
   String confirmPromoYouPayAbout(String amount) {
-    return 'You pay about $amount';
+    return 'Mga $amount ang babayaran mo';
   }
 
   @override
-  String get confirmPromoAppliesByItself => 'Applies by itself';
+  String get confirmPromoAppliesByItself => 'Kusang nailalapat';
 
   @override
   String confirmPromoRemove(String code) {
-    return 'Remove $code';
+    return 'Alisin ang $code';
   }
 
   @override
-  String get confirmPromoEnterCode => 'Enter promo code';
+  String get confirmPromoEnterCode => 'Ilagay ang promo code';
 
   @override
-  String get confirmPromoEnterAnother => 'Or enter another code';
+  String get confirmPromoEnterAnother => 'O maglagay ng ibang code';
 
   @override
-  String get confirmPromoBookWithout => 'Book without a promo';
+  String get confirmPromoBookWithout => 'Mag-book nang walang promo';
 
   @override
   String confirmPromoBookWith(String code) {
-    return 'Book with $code';
+    return 'Mag-book gamit ang $code';
   }
 
   @override
-  String get confirmPromoAppliedMark => 'Promo applied';
+  String get confirmPromoAppliedMark => 'Nailapat ang promo';
 
   @override
   String confirmPromoNotApplied(String code) {
-    return 'Promo $code not applied';
+    return 'Hindi nailapat ang promo $code';
   }
 
   @override
   String get confirmPromoEndedEarly =>
-      'The trip ended early. Collect the full amount.';
+      'Maagang natapos ang biyahe. Singilin ang buong halaga.';
 
   @override
-  String get confirmPromoCollectFull => 'Collect the full amount.';
+  String get confirmPromoCollectFull => 'Singilin ang buong halaga.';
 
   @override
   String confirmPromoToWallet(String code, String amount) {
-    return 'Promo $code: $amount to your GET.wallet';
+    return 'Promo $code: $amount sa GET.wallet mo';
   }
 
   @override
   String confirmPromoCollectCash(String amount) {
-    return 'Collect $amount in cash';
+    return 'Singilin ang $amount na cash';
   }
 
   @override
   String get confirmPromoPassengerPaysRest =>
-      'The passenger pays the rest in the app';
+      'Babayaran ng pasahero ang natitira sa app';
 
   @override
   String confirmPromoCodeApplied(String code) {
-    return 'Promo $code applied';
+    return 'Nailapat ang promo $code';
   }
 
   @override
   String confirmPromoCollectAboutCash(String amount, String promo) {
-    return 'Collect about $amount in cash. The promo amount (about $promo) goes to your GET.wallet.';
+    return 'Singilin ang mga $amount na cash. Mapupunta sa GET.wallet mo ang halaga ng promo (mga $promo).';
   }
 
   @override
   String confirmPromoAmountToWallet(String promo) {
-    return 'The promo amount (about $promo) goes to your GET.wallet.';
+    return 'Mapupunta sa GET.wallet mo ang halaga ng promo (mga $promo).';
   }
 
   @override
-  String get confirmPayNow => 'Pay now';
+  String get confirmPayNow => 'Magbayad ngayon';
 
   @override
-  String get confirmPaidInCash => 'Paid in cash';
+  String get confirmPaidInCash => 'Binayaran nang cash';
 
   @override
-  String get confirmTripComplete => 'Trip complete';
+  String get confirmTripComplete => 'Tapos na ang biyahe';
 
   @override
   String get confirmDriverAddedCharges =>
-      'Your driver added tolls or other charges.';
+      'Nagdagdag ang driver mo ng toll o ibang singil.';
 
   @override
-  String get confirmTripFare => 'Trip fare';
+  String get confirmTripFare => 'Pamasahe ng biyahe';
 
   @override
-  String get confirmTolls => 'Tolls';
+  String get confirmTolls => 'Toll';
 
   @override
-  String get confirmOtherCharges => 'Other charges';
+  String get confirmOtherCharges => 'Ibang singil';
 
   @override
-  String get confirmPaidWithCoin => 'Paid with GET.coin';
+  String get confirmPaidWithCoin => 'Binayaran gamit ang GET.coin';
 
   @override
-  String get confirmTotalToPay => 'Total to pay';
+  String get confirmTotalToPay => 'Kabuuang babayaran';
 
   @override
   String confirmBookedWith(String method) {
-    return 'Booked with $method';
+    return 'Na-book gamit ang $method';
   }
 
   @override
@@ -984,166 +992,168 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String confirmPayWith(String amount) {
-    return 'Pay $amount with';
+    return 'Bayaran ang $amount gamit ang';
   }
 
   @override
-  String get confirmFamilyHost => 'Family host';
+  String get confirmFamilyHost => 'Host ng pamilya';
 
   @override
   String confirmFamilyLeftThisMonth(String amount) {
-    return '$amount left this month for you';
+    return '$amount pa ang natitira para sa iyo ngayong buwan';
   }
 
   @override
-  String get confirmWithinFamilyLimit => 'Within your family limit';
+  String get confirmWithinFamilyLimit => 'Pasok sa limit ng pamilya mo';
 
   @override
-  String get confirmProcessingPayment => 'Processing payment…';
+  String get confirmProcessingPayment => 'Pinoproseso ang bayad…';
 
   @override
-  String get confirmTransactionFailed => 'Transaction not Successful';
+  String get confirmTransactionFailed => 'Hindi Matagumpay ang Transaksyon';
 
   @override
   String confirmBackInSeconds(String seconds) {
-    return 'Back in $seconds s';
+    return 'Babalik sa loob ng $seconds s';
   }
 
   @override
-  String get confirmPendingConfirmation => 'Pending confirmation';
+  String get confirmPendingConfirmation => 'Hinihintay ang kumpirmasyon';
 
   @override
   String confirmWaitingDriverCash(String amount) {
-    return 'Waiting for your driver to confirm they received $amount in cash.';
+    return 'Hinihintay ang driver mo na kumpirmahing natanggap niya ang $amount na cash.';
   }
 
   @override
-  String get confirmPaymentDone => 'Done';
+  String get confirmPaymentDone => 'Tapos na';
 
   @override
-  String get confirmPaymentComplete => 'Payment complete';
+  String get confirmPaymentComplete => 'Kumpleto na ang bayad';
 
   @override
-  String get confirmThanksForRiding => 'Thanks for riding!';
+  String get confirmThanksForRiding => 'Salamat sa pagsakay!';
 
   @override
   String confirmCloseCountdown(String seconds) {
-    return 'Close ($seconds)';
+    return 'Isara ($seconds)';
   }
 
   @override
-  String get confirmEnough => 'Enough';
+  String get confirmEnough => 'Sapat';
 
   @override
-  String get confirmNotEnough => 'Not enough';
+  String get confirmNotEnough => 'Kulang';
 
   @override
-  String get confirmTopUpToUse => 'Top up to use';
+  String get confirmTopUpToUse => 'Mag-top up para magamit';
 
   @override
-  String get trackHandoverAskTitle => 'Your driver asks to hand over your trip';
+  String get trackHandoverAskTitle =>
+      'Hinihiling ng driver mo na ipasa ang biyahe mo';
 
   @override
   String trackHandoverAskBody(String who) {
-    return '$who would meet you where the car is and take you the rest of the way. Your fare stays the same.';
+    return 'Sasalubungin ka ni $who kung nasaan ang kotse at ihahatid ka hanggang dulo. Pareho pa rin ang pamasahe mo.';
   }
 
   @override
-  String get trackDecline => 'Decline';
+  String get trackDecline => 'Tanggihan';
 
   @override
-  String get trackApprove => 'Approve';
+  String get trackApprove => 'Aprubahan';
 
   @override
   String trackHandoverNewDriverOnWay(String name) {
-    return '$name is on the way to take you the rest of the way. Stay with the car.';
+    return 'Papunta na si $name para ihatid ka hanggang dulo. Manatili sa kotse.';
   }
 
   @override
-  String get trackHandoverYourNewDriver => 'Your new driver';
+  String get trackHandoverYourNewDriver => 'Ang bago mong driver';
 
   @override
   String get trackHandoverFinding =>
-      'Finding a driver to take over. Your driver carries on until then.';
+      'Naghahanap ng papalit na driver. Tuloy muna ang driver mo hanggang doon.';
 
   @override
-  String get trackLocShareNowOn => 'Your driver can see your location now.';
+  String get trackLocShareNowOn => 'Nakikita na ng driver mo ang lokasyon mo.';
 
   @override
   String get trackLocShareOffThisRide =>
-      'Your driver can no longer see your location on this ride.';
+      'Hindi na nakikita ng driver mo ang lokasyon mo sa ride na ito.';
 
   @override
   String get trackLocShareOffAllRides =>
-      'Drivers can no longer see your location on any ride. Turn it back on here or in Settings.';
+      'Hindi na nakikita ng mga driver ang lokasyon mo sa anumang ride. I-on ulit dito o sa Settings.';
 
   @override
-  String get trackLocSharedSemantics => 'Location shared with your driver';
+  String get trackLocSharedSemantics => 'Naka-share ang lokasyon sa driver mo';
 
   @override
   String get trackLocNotSharedSemantics =>
-      'Location not shared with your driver';
+      'Hindi naka-share ang lokasyon sa driver mo';
 
   @override
   String get trackLocShareSheetTitle =>
-      'Smoother pickups with location sharing';
+      'Mas maayos na pickup sa pag-share ng lokasyon';
 
   @override
   String get trackLocShareSheetBody =>
-      'Your driver can see where you are waiting until the ride starts, while GET.ride is open.';
+      'Nakikita ng driver mo kung saan ka naghihintay hanggang magsimula ang ride, habang bukas ang GET.ride.';
 
   @override
-  String get trackLearnMore => 'Learn more';
+  String get trackLearnMore => 'Alamin pa';
 
   @override
-  String get trackKeepSharing => 'Keep sharing';
+  String get trackKeepSharing => 'Ituloy ang pag-share';
 
   @override
-  String get trackShareMyLocation => 'Share my location';
+  String get trackShareMyLocation => 'I-share ang lokasyon ko';
 
   @override
-  String get trackTurnOff => 'Turn off';
+  String get trackTurnOff => 'I-off';
 
   @override
-  String get trackNotNow => 'Not now';
+  String get trackNotNow => 'Hindi muna';
 
   @override
   String get trackLocOffScopeTitle =>
-      'Turn off location sharing for this ride only?';
+      'I-off ang pag-share ng lokasyon para sa ride na ito lang?';
 
   @override
-  String get trackOnlyThisRide => 'Only this ride';
+  String get trackOnlyThisRide => 'Ride na ito lang';
 
   @override
-  String get trackAllRides => 'All rides';
+  String get trackAllRides => 'Lahat ng ride';
 
   @override
-  String get trackSharedRideTitle => 'Shared ride';
+  String get trackSharedRideTitle => 'Naka-share na ride';
 
   @override
   String get trackSharedLoadFailed =>
-      'Couldn\'t load this ride. Check your connection.';
+      'Hindi ma-load ang ride na ito. Tingnan ang koneksyon mo.';
 
   @override
-  String get trackSharedLinkInvalid => 'This link has expired or is not valid.';
+  String get trackSharedLinkInvalid =>
+      'Nag-expire na o hindi valid ang link na ito.';
 
   @override
-  String get trackOpenGetRide => 'Open GET.ride';
+  String get trackOpenGetRide => 'Buksan ang GET.ride';
 
   @override
   String trackSosCall(String number) {
-    return 'Call $number';
+    return 'Tawagan ang $number';
   }
 
   @override
-  String get trackSosCallSubtitle => 'Police, ambulance and fire';
+  String get trackSosCallSubtitle => 'Pulis, ambulansya at bumbero';
 
   @override
-  String get trackSosSendAlert => 'Send an emergency alert';
+  String get trackSosSendAlert => 'Magpadala ng emergency alert';
 
   @override
   String get trackSosSendSubtitle =>
-      'The car\'s location, driver, plate and car';
+      'Lokasyon ng kotse, driver, plaka at kotse';
 
   @override
   String get trackSosTooltip => 'SOS · Emergency';
@@ -1152,156 +1162,161 @@ class AppLocalizationsFil extends AppLocalizations {
   String get trackTripCode => 'Trip code';
 
   @override
-  String get trackSharedTripCodeHint => 'Tell the driver this code at pickup.';
+  String get trackSharedTripCodeHint =>
+      'Sabihin ang code na ito sa driver sa pickup.';
 
   @override
   String trackColour(String colour) {
-    return 'Colour: $colour';
+    return 'Kulay: $colour';
   }
 
   @override
   String trackDriverLocationUpdated(String time) {
-    return 'Driver location updated $time';
+    return 'Na-update ang lokasyon ng driver $time';
   }
 
   @override
   String trackSharedBy(String name) {
-    return 'A read-only view shared by $name. It updates by itself.';
+    return 'View na pambasa lang na ibinahagi ni $name. Kusa itong nag-a-update.';
   }
 
   @override
-  String get trackSharedByFallback => 'a GET.ride rider';
+  String get trackSharedByFallback => 'isang rider ng GET.ride';
 
   @override
-  String get trackYourRide => 'Your ride';
+  String get trackYourRide => 'Ang ride mo';
 
   @override
-  String get trackShareRide => 'Share ride';
+  String get trackShareRide => 'I-share ang ride';
 
   @override
-  String get trackDriverAskedCancel => 'Your driver asked to cancel this ride.';
+  String get trackDriverAskedCancel =>
+      'Hiniling ng driver mo na kanselahin ang ride na ito.';
 
   @override
   String trackDriverAcceptedNewDrop(String fare) {
-    return 'Your driver accepted the new drop-off — $fare.';
+    return 'Tinanggap ng driver mo ang bagong drop-off — $fare.';
   }
 
   @override
-  String get trackDriverKeptDrop => 'Your driver kept the original drop-off.';
+  String get trackDriverKeptDrop =>
+      'Pinanatili ng driver mo ang orihinal na drop-off.';
 
   @override
   String trackDropUpdated(String fare) {
-    return 'Drop-off updated — $fare.';
+    return 'Na-update ang drop-off — $fare.';
   }
 
   @override
-  String get trackChange => 'Change';
+  String get trackChange => 'Palitan';
 
   @override
   String get trackDriverDeclinedCancel =>
-      'Your driver declined the cancellation. The ride continues.';
+      'Tinanggihan ng driver mo ang pagkansela. Tuloy ang ride.';
 
   @override
-  String get trackRequestNoLongerOpen => 'This request is no longer open.';
+  String get trackRequestNoLongerOpen => 'Hindi na bukas ang request na ito.';
 
   @override
   String trackYouRaisedFareTo(String fare) {
-    return 'You raised the fare to $fare. Searching again.';
+    return 'Itinaas mo ang pamasahe sa $fare. Naghahanap ulit.';
   }
 
   @override
-  String get trackRequestExpired => 'Request expired';
+  String get trackRequestExpired => 'Nag-expire ang request';
 
   @override
   String get trackNoDriverHigherFare =>
-      'We couldn\'t find a driver in time. Try again, perhaps with a higher fare.';
+      'Wala kaming nahanap na driver sa oras. Subukan ulit, baka sa mas mataas na pamasahe.';
 
   @override
   String get trackNoDriverTryAgain =>
-      'We couldn\'t find a driver in time. Please try again.';
+      'Wala kaming nahanap na driver sa oras. Pakisubukan ulit.';
 
   @override
   String get trackOk => 'OK';
 
   @override
-  String get trackYouRaisedFare => 'You raised the fare';
+  String get trackYouRaisedFare => 'Itinaas mo ang pamasahe';
 
   @override
-  String get trackOfferChanged => 'That offer changed before you accepted it.';
+  String get trackOfferChanged =>
+      'Nagbago ang alok na iyon bago mo ito tinanggap.';
 
   @override
-  String get trackRequestCancelled => 'Request cancelled';
+  String get trackRequestCancelled => 'Kinansela ang request';
 
   @override
   String trackConfirmAmount(String amount) {
-    return 'Confirm $amount';
+    return 'Kumpirmahin ang $amount';
   }
 
   @override
-  String get trackConfirm => 'Confirm';
+  String get trackConfirm => 'Kumpirmahin';
 
   @override
   String trackAutoAccept(String amount) {
-    return 'Auto-accept an offer of $amount';
+    return 'Awtomatikong tanggapin ang alok na $amount';
   }
 
   @override
-  String get trackCancelRequest => 'Cancel request';
+  String get trackCancelRequest => 'Kanselahin ang request';
 
   @override
   String trackCancelReason(String reason) {
-    return 'Reason: $reason';
+    return 'Dahilan: $reason';
   }
 
   @override
-  String get trackFindAnotherDriver => 'Find another driver';
+  String get trackFindAnotherDriver => 'Humanap ng ibang driver';
 
   @override
-  String get trackBookAnotherRide => 'Book another ride';
+  String get trackBookAnotherRide => 'Mag-book ng ibang ride';
 
   @override
-  String get trackDone => 'Done';
+  String get trackDone => 'Tapos na';
 
   @override
   String trackBookedFor(String name, String phone) {
-    return 'Booked for $name · $phone';
+    return 'Naka-book para kay $name · $phone';
   }
 
   @override
-  String get trackShareCodeAtPickup => 'Share with your driver at pickup';
+  String get trackShareCodeAtPickup => 'Ibigay sa driver mo sa pickup';
 
   @override
-  String get trackYourDriverPeer => 'your driver';
+  String get trackYourDriverPeer => 'ang driver mo';
 
   @override
-  String get trackMessage => 'Message';
+  String get trackMessage => 'Mag-message';
 
   @override
-  String get trackBookFromMap => 'You can book another ride from the map.';
+  String get trackBookFromMap =>
+      'Puwede kang mag-book ng ibang ride mula sa mapa.';
 
   @override
   String get trackServiceRide => 'Ride';
 
   @override
-  String get trackNotCharged => 'Not charged';
+  String get trackNotCharged => 'Hindi siningil';
 
   @override
-  String get trackRequestCancellation => 'Request cancellation';
+  String get trackRequestCancellation => 'Humiling ng pagkansela';
 
   @override
-  String get trackCancelRide => 'Cancel ride';
+  String get trackCancelRide => 'Kanselahin ang ride';
 
   @override
-  String get trackTripFare => 'Trip fare';
+  String get trackTripFare => 'Pamasahe ng biyahe';
 
   @override
-  String get trackTolls => 'Tolls';
+  String get trackTolls => 'Toll';
 
   @override
-  String get trackOtherCharges => 'Other charges';
+  String get trackOtherCharges => 'Ibang singil';
 
   @override
-  String get trackPaidWithCoin => 'Paid with GET.coin';
+  String get trackPaidWithCoin => 'Binayaran gamit ang GET.coin';
 
   @override
   String trackPromo(String code) {
@@ -1309,64 +1324,64 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get trackPlusDiscount => 'GET.Plus member discount';
+  String get trackPlusDiscount => 'Diskwento ng GET.Plus member';
 
   @override
-  String get trackLeftToPay => 'Left to pay';
+  String get trackLeftToPay => 'Natitirang babayaran';
 
   @override
-  String get trackTotalToPay => 'Total to pay';
+  String get trackTotalToPay => 'Kabuuang babayaran';
 
   @override
-  String get trackCoinAtDropoff => 'GET.coin will be applied at drop-off';
+  String get trackCoinAtDropoff => 'Ilalapat ang GET.coin sa drop-off';
 
   @override
   String trackPaidWithCoinAmount(String amount) {
-    return '$amount paid with GET.coin';
+    return '$amount binayaran gamit ang GET.coin';
   }
 
   @override
   String trackCoinsUsed(String coins) {
-    return '$coins used · pay the rest as usual';
+    return '$coins nagamit · bayaran ang natitira gaya ng dati';
   }
 
   @override
   String trackYouEarned(String coins) {
-    return 'You earned $coins';
+    return 'Nakakuha ka ng $coins';
   }
 
   @override
-  String get trackRideReward => 'Ride reward, added to your GET.coin';
+  String get trackRideReward => 'Reward sa ride, idinagdag sa GET.coin mo';
 
   @override
-  String get trackCancelRequestQ => 'Cancel request?';
+  String get trackCancelRequestQ => 'Kanselahin ang request?';
 
   @override
-  String get trackRequestCancellationQ => 'Request cancellation?';
+  String get trackRequestCancellationQ => 'Humiling ng pagkansela?';
 
   @override
   String get trackCancelOnTripBody =>
-      'You\'re on your trip. Your driver will be asked to approve the cancellation.';
+      'Nasa biyahe ka na. Hihilingin sa driver mo na aprubahan ang pagkansela.';
 
   @override
   String get trackCancelAcceptedBody =>
-      'Your driver has accepted. They will be asked to approve the cancellation.';
+      'Tumanggap na ang driver mo. Hihilingin sa kanya na aprubahan ang pagkansela.';
 
   @override
-  String get trackWhyCancelling => 'Why are you cancelling?';
+  String get trackWhyCancelling => 'Bakit ka magkakansela?';
 
   @override
-  String get trackTellUsMore => 'Tell us more';
+  String get trackTellUsMore => 'Magkuwento pa';
 
   @override
-  String get trackKeepRide => 'Keep ride';
+  String get trackKeepRide => 'Ituloy ang ride';
 
   @override
-  String get trackWaitingForDriver => 'Waiting for your driver';
+  String get trackWaitingForDriver => 'Hinihintay ang driver mo';
 
   @override
   String trackNewDropWait(String place, String fare, String countdown) {
-    return 'New drop-off: $place · $fare$countdown. You are still heading to the original drop until the driver accepts.';
+    return 'Bagong drop-off: $place · $fare$countdown. Papunta ka pa rin sa orihinal na drop-off hangga\'t hindi tumatanggap ang driver.';
   }
 
   @override
@@ -1375,25 +1390,25 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get trackCancelTheChange => 'Cancel the change';
+  String get trackCancelTheChange => 'Kanselahin ang pagbabago';
 
   @override
-  String get trackCancellationRequested => 'Cancellation requested';
+  String get trackCancellationRequested => 'Hiniling ang pagkansela';
 
   @override
   String trackWaitingDriverConfirm(String time) {
-    return 'Waiting for the driver to confirm · $time';
+    return 'Hinihintay ang kumpirmasyon ng driver · $time';
   }
 
   @override
-  String get trackDriverDidntRespond => 'Your driver didn\'t respond';
+  String get trackDriverDidntRespond => 'Hindi sumagot ang driver mo';
 
   @override
   String get trackRideCarriesOn =>
-      'The ride carries on. You can ask again, contact support, or use SOS if you feel unsafe.';
+      'Tuloy ang ride. Puwede kang humiling ulit, kontakin ang support, o gamitin ang SOS kung hindi ka ligtas.';
 
   @override
-  String get trackAskAgain => 'Ask again';
+  String get trackAskAgain => 'Humiling ulit';
 
   @override
   String get trackSupport => 'Support';
@@ -1402,71 +1417,71 @@ class AppLocalizationsFil extends AppLocalizations {
   String get trackSos => 'SOS';
 
   @override
-  String get trackKeepRiding => 'Keep riding';
+  String get trackKeepRiding => 'Ituloy ang pagsakay';
 
   @override
-  String get trackAllDriversVerified => 'All drivers verified';
+  String get trackAllDriversVerified => 'Beripikado ang lahat ng driver';
 
   @override
-  String get trackOneOffer => '1 offer — choose a driver';
+  String get trackOneOffer => '1 alok — pumili ng driver';
 
   @override
   String trackNOffers(String n) {
-    return '$n offers — choose a driver';
+    return '$n alok — pumili ng driver';
   }
 
   @override
-  String get trackAcceptOneThatSuits => 'Accept the one that suits you';
+  String get trackAcceptOneThatSuits => 'Tanggapin ang babagay sa iyo';
 
   @override
-  String get trackNoOffersYet => 'No offers yet';
+  String get trackNoOffersYet => 'Wala pang alok';
 
   @override
-  String get trackRaiseAndSearch => 'Raise your fare and search again';
+  String get trackRaiseAndSearch => 'Itaas ang pamasahe at maghanap ulit';
 
   @override
   String trackFareMaxed(String fare) {
-    return 'Your fare of $fare is as high as it can go. Drivers nearby can still take it.';
+    return 'Pinakamataas na ang pamasahe mong $fare. Puwede pa rin itong kunin ng mga driver sa malapit.';
   }
 
   @override
   String trackNoAnswerAtFare(String fare) {
-    return 'No driver has answered at $fare yet. A higher fare often gets one sooner.';
+    return 'Wala pang driver na sumagot sa $fare. Kadalasang mas mabilis makakuha sa mas mataas na pamasahe.';
   }
 
   @override
   String trackRaiseTo(String fare) {
-    return 'Raise to $fare';
+    return 'Itaas sa $fare';
   }
 
   @override
-  String get trackKeepWaiting => 'Keep waiting';
+  String get trackKeepWaiting => 'Maghintay pa';
 
   @override
-  String get trackLower => 'Lower';
+  String get trackLower => 'Ibaba';
 
   @override
-  String get trackRaise => 'Raise';
+  String get trackRaise => 'Itaas';
 
   @override
-  String get trackAccept => 'Accept';
+  String get trackAccept => 'Tanggapin';
 
   @override
   String trackAcceptOffer(String price) {
-    return 'Accept $price';
+    return 'Tanggapin ang $price';
   }
 
   @override
   String trackAcceptOfferFrom(String price, String name) {
-    return 'Accept $price from $name';
+    return 'Tanggapin ang $price mula kay $name';
   }
 
   @override
-  String get trackOneSecondLeft => ', 1 second left';
+  String get trackOneSecondLeft => ', 1 segundo na lang';
 
   @override
   String trackSecondsLeft(String n) {
-    return ', $n seconds left';
+    return ', $n segundo na lang';
   }
 
   @override
@@ -1475,302 +1490,307 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get trackYourFare => 'Your fare';
+  String get trackYourFare => 'Pamasahe mo';
 
   @override
-  String get trackADriver => 'A driver';
+  String get trackADriver => 'Isang driver';
 
   @override
-  String get trackLowest => 'Lowest';
+  String get trackLowest => 'Pinakamura';
 
   @override
-  String get trackChooseDriver => 'Choose a driver';
+  String get trackChooseDriver => 'Pumili ng driver';
 
   @override
-  String get trackWhyCancel => 'Why do you want to cancel?';
+  String get trackWhyCancel => 'Bakit mo gustong magkansela?';
 
   @override
-  String get trackClose => 'Close';
+  String get trackClose => 'Isara';
 
   @override
-  String get trackSkip => 'Skip';
+  String get trackSkip => 'Laktawan';
 
   @override
-  String get trackBack => 'Back';
+  String get trackBack => 'Bumalik';
 
   @override
-  String get trackCancelYourRequest => 'Cancel your request?';
+  String get trackCancelYourRequest => 'Kanselahin ang request mo?';
 
   @override
-  String get trackKeepSearching => 'Keep searching';
+  String get trackKeepSearching => 'Ituloy ang paghahanap';
 
   @override
   String tripChatKeepUnder(String max) {
-    return 'Keep it under $max characters.';
+    return 'Hanggang $max character lang.';
   }
 
   @override
   String get tripChatQueuedOffline =>
-      'No connection. It will be sent when you are back online.';
+      'Walang koneksyon. Ipapadala ito pagbalik mo online.';
 
   @override
   String get tripChatNoLocation =>
-      'Couldn\'t get your location. Check that location is on.';
+      'Hindi makuha ang lokasyon mo. Tiyaking naka-on ang location.';
 
   @override
   String get tripChatCameraBlocked =>
-      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+      'Hindi mabuksan ang camera. Tiyaking pinapayagan ang GET.ride na gamitin ito sa Settings.';
 
   @override
   String get tripChatPhotosBlocked =>
-      'Couldn\'t open your photos. Check that GET.ride may use them in Settings.';
+      'Hindi mabuksan ang mga photo mo. Tiyaking pinapayagan ang GET.ride na gamitin ang mga ito sa Settings.';
 
   @override
-  String get tripChatYourDriver => 'Your driver';
+  String get tripChatYourDriver => 'Ang driver mo';
 
   @override
-  String get tripChatYourPassenger => 'Your passenger';
+  String get tripChatYourPassenger => 'Ang pasahero mo';
 
   @override
   String get tripChatTitle => 'Chat';
 
   @override
-  String get tripChatNotYourRide => 'Not your ride';
+  String get tripChatNotYourRide => 'Hindi mo ride ito';
 
   @override
   String get tripChatNotYourRideBody =>
-      'Only the passenger and the driver of this ride can chat here.';
+      'Ang pasahero at driver lang ng ride na ito ang puwedeng mag-chat dito.';
 
   @override
-  String get tripChatYourDriverC2c => 'Your driver · City to City';
+  String get tripChatYourDriverC2c => 'Ang driver mo · City to City';
 
   @override
-  String get tripChatYourPassengerC2c => 'Your passenger · City to City';
+  String get tripChatYourPassengerC2c => 'Ang pasahero mo · City to City';
 
   @override
   String tripCallPeer(String name) {
-    return 'Call $name';
+    return 'Tawagan si $name';
   }
 
   @override
-  String get tripChatNotYourTrip => 'Not your trip';
+  String get tripChatNotYourTrip => 'Hindi mo biyahe ito';
 
   @override
   String get tripChatNotYourTripBody =>
-      'Only the rider and the driver of this trip can chat here.';
+      'Ang rider at driver lang ng biyaheng ito ang puwedeng mag-chat dito.';
 
   @override
-  String get tripChatC2cEnded => 'This trip has ended. The chat is read-only.';
+  String get tripChatC2cEnded =>
+      'Natapos na ang biyaheng ito. Pambasa na lang ang chat.';
 
   @override
   String get tripChatC2cCancelled =>
-      'This trip was cancelled. The chat is read-only.';
+      'Kinansela ang biyaheng ito. Pambasa na lang ang chat.';
 
   @override
   String get tripChatC2cOpensOnBooking =>
-      'The chat opens once a driver is booked.';
+      'Magbubukas ang chat kapag may na-book nang driver.';
 
   @override
-  String get tripChatNoMessages => 'No messages yet';
+  String get tripChatNoMessages => 'Wala pang mensahe';
 
   @override
-  String get tripChatEmptyRider => 'Message your driver about the pickup.';
+  String get tripChatEmptyRider => 'I-message ang driver mo tungkol sa pickup.';
 
   @override
-  String get tripChatEmptyPartner => 'Message your passenger about the pickup.';
+  String get tripChatEmptyPartner =>
+      'I-message ang pasahero mo tungkol sa pickup.';
 
   @override
-  String get tripChatQuickHint => 'Sends this message';
+  String get tripChatQuickHint => 'Ipapadala ang mensaheng ito';
 
   @override
-  String get tripChatShareLocation => 'Share my location';
+  String get tripChatShareLocation => 'I-share ang lokasyon ko';
 
   @override
-  String get tripChatSendPhoto => 'Send a photo';
+  String get tripChatSendPhoto => 'Magpadala ng photo';
 
   @override
-  String get tripChatTypeMessage => 'Type a message';
+  String get tripChatTypeMessage => 'Mag-type ng mensahe';
 
   @override
-  String get tripChatSend => 'Send';
+  String get tripChatSend => 'Ipadala';
 
   @override
-  String get tripChatRecordVoice => 'Record a voice note';
+  String get tripChatRecordVoice => 'Mag-record ng voice note';
 
   @override
   String get tripChatOpensOnAccept =>
-      'The chat opens once a driver accepts the ride.';
+      'Magbubukas ang chat kapag tinanggap ng driver ang ride.';
 
   @override
-  String get tripChatRideEnded => 'This ride has ended. The chat is read-only.';
+  String get tripChatRideEnded =>
+      'Natapos na ang ride na ito. Pambasa na lang ang chat.';
 
   @override
   String get tripChatRideCancelled =>
-      'This ride was cancelled. The chat is read-only.';
+      'Kinansela ang ride na ito. Pambasa na lang ang chat.';
 
   @override
-  String get tripChatRideOver => 'This ride is over. The chat is read-only.';
+  String get tripChatRideOver =>
+      'Tapos na ang ride na ito. Pambasa na lang ang chat.';
 
   @override
-  String get tripChatMyLocation => 'My location';
+  String get tripChatMyLocation => 'Lokasyon ko';
 
   @override
-  String get tripChatSharedLocation => 'Shared location';
+  String get tripChatSharedLocation => 'Naka-share na lokasyon';
 
   @override
-  String get tripChatTapOpenMaps => 'Tap to open in maps';
+  String get tripChatTapOpenMaps => 'I-tap para buksan sa maps';
 
   @override
-  String get tripChatDeliveredBluetooth => 'Delivered by Bluetooth';
+  String get tripChatDeliveredBluetooth => 'Naipadala sa Bluetooth';
 
   @override
-  String get tripChatWaitingNetwork => 'Waiting for network';
+  String get tripChatWaitingNetwork => 'Hinihintay ang network';
 
   @override
-  String get tripChatArrivedBluetooth => 'Arrived by Bluetooth';
+  String get tripChatArrivedBluetooth => 'Dumating sa Bluetooth';
 
   @override
-  String get tripCallFromOtherDevice => 'Calling from another device';
+  String get tripCallFromOtherDevice => 'Tumatawag mula sa ibang device';
 
   @override
-  String get tripCallAnsweredElsewhere => 'Answered on another device';
+  String get tripCallAnsweredElsewhere => 'Sinagot sa ibang device';
 
   @override
-  String get tripCallUnavailable => 'This call is no longer available.';
+  String get tripCallUnavailable => 'Hindi na available ang tawag na ito.';
 
   @override
   String get tripCallConnectFailed =>
-      'Couldn\'t connect the call. Please try again.';
+      'Hindi maikonekta ang tawag. Pakisubukan ulit.';
 
   @override
-  String get tripCallConnecting => 'Connecting…';
+  String get tripCallConnecting => 'Kumokonekta…';
 
   @override
-  String get tripCallTitle => 'Call';
+  String get tripCallTitle => 'Tawag';
 
   @override
-  String get tripClose => 'Close';
+  String get tripClose => 'Isara';
 
   @override
-  String get tripCallDecline => 'Decline';
+  String get tripCallDecline => 'Tanggihan';
 
   @override
-  String get tripCallAccept => 'Accept';
+  String get tripCallAccept => 'Sagutin';
 
   @override
-  String get tripCallUnmute => 'Unmute';
+  String get tripCallUnmute => 'I-unmute';
 
   @override
-  String get tripCallMute => 'Mute';
+  String get tripCallMute => 'I-mute';
 
   @override
-  String get tripCallEnd => 'End';
+  String get tripCallEnd => 'Ibaba';
 
   @override
   String get tripCallSpeaker => 'Speaker';
 
   @override
-  String get tripCallBookerInApp => 'Call the booker in the app';
+  String get tripCallBookerInApp => 'Tawagan ang nag-book sa app';
 
   @override
-  String get tripCallInApp => 'Call in the app';
+  String get tripCallInApp => 'Tumawag sa app';
 
   @override
-  String get tripCallMoreWays => 'More ways to call';
+  String get tripCallMoreWays => 'Iba pang paraan ng pagtawag';
 
   @override
-  String get tripCallButton => 'Call';
+  String get tripCallButton => 'Tawagan';
 
   @override
-  String get tripCallUsesData => 'Uses mobile data or Wi-Fi';
+  String get tripCallUsesData => 'Gumagamit ng mobile data o Wi-Fi';
 
   @override
   String get tripCallPhoneCall => 'Phone call';
 
   @override
-  String get tripCallPassenger => 'Passenger';
+  String get tripCallPassenger => 'Pasahero';
 
   @override
   String get tripCallDriver => 'Driver';
 
   @override
-  String get tripReceiptTitle => 'Trip receipt';
+  String get tripReceiptTitle => 'Resibo ng biyahe';
 
   @override
-  String get tripReceiptNotFound => 'Trip not found';
+  String get tripReceiptNotFound => 'Hindi nahanap ang biyahe';
 
   @override
-  String get tripSummaryPaused => 'Paused while you read. Tap Close when done.';
+  String get tripSummaryPaused =>
+      'Naka-pause habang nagbabasa ka. I-tap ang Isara kapag tapos na.';
 
   @override
   String tripSummaryClosingIn(String seconds) {
-    return 'Closing in $seconds s. Touch to pause.';
+    return 'Magsasara sa loob ng $seconds s. Pindutin para i-pause.';
   }
 
   @override
-  String get tripSummaryTitle => 'Trip summary';
+  String get tripSummaryTitle => 'Buod ng biyahe';
 
   @override
-  String get tripReceiptIdCopied => 'Booking ID copied';
+  String get tripReceiptIdCopied => 'Nakopya ang booking ID';
 
   @override
   String get tripReceiptBookingId => 'Booking ID';
 
   @override
-  String get tripReceiptCopyId => 'Copy booking ID';
+  String get tripReceiptCopyId => 'Kopyahin ang booking ID';
 
   @override
-  String get tripReceiptNoCharge => 'No charge';
+  String get tripReceiptNoCharge => 'Walang singil';
 
   @override
   String tripReceiptPickedUp(String time) {
-    return 'Picked up $time';
+    return 'Sinundo $time';
   }
 
   @override
   String tripReceiptDroppedOff(String time) {
-    return 'Dropped off $time';
+    return 'Ibinaba $time';
   }
 
   @override
-  String get tripReceiptNotChargedYet => 'Not charged yet';
+  String get tripReceiptNotChargedYet => 'Hindi pa siningil';
 
   @override
-  String get tripReceiptPlatformFees => 'Platform fees';
+  String get tripReceiptPlatformFees => 'Platform fee';
 
   @override
   String get tripReceiptStandFee => 'Stand fee';
 
   @override
-  String get tripReceiptYouEarn => 'You earn';
+  String get tripReceiptYouEarn => 'Kita mo';
 
   @override
-  String get tripReceiptPrint => 'Print';
+  String get tripReceiptPrint => 'I-print';
 
   @override
   String tripReceiptShareTitle(String bookingNo) {
-    return 'Receipt $bookingNo';
+    return 'Resibo $bookingNo';
   }
 
   @override
   String tripSafetyBlocked(String driver) {
-    return '$driver is blocked.';
+    return 'Naka-block si $driver.';
   }
 
   @override
   String tripSafetyUnblocked(String driver) {
-    return '$driver is unblocked.';
+    return 'Na-unblock si $driver.';
   }
 
   @override
-  String get tripSafetySomethingWrong => 'Something wrong?';
+  String get tripSafetySomethingWrong => 'May problema?';
 
   @override
-  String get tripSafetyReported => 'Reported';
+  String get tripSafetyReported => 'Na-report';
 
   @override
   String tripSafetyReportedTicket(String number) {
-    return 'Reported: ticket #$number';
+    return 'Na-report: ticket #$number';
   }
 
   @override
@@ -1779,357 +1799,359 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get tripSafetyReportProblem => 'Report a problem with this trip';
+  String get tripSafetyReportProblem =>
+      'Mag-report ng problema sa biyaheng ito';
 
   @override
   String tripSafetyUnblock(String driver) {
-    return 'Unblock $driver';
+    return 'I-unblock si $driver';
   }
 
   @override
-  String get tripSafetyBlockDriver => 'Block this driver';
+  String get tripSafetyBlockDriver => 'I-block ang driver na ito';
 
   @override
-  String get tripSafetyHideClaim => 'Hide claim details';
+  String get tripSafetyHideClaim => 'Itago ang detalye ng claim';
 
   @override
-  String get tripSafetyHowToClaim => 'How to claim';
+  String get tripSafetyHowToClaim => 'Paano mag-claim';
 
   @override
   String tripSafetyTerms(String url) {
-    return 'Terms: $url';
+    return 'Mga tuntunin: $url';
   }
 
   @override
-  String get tripSafetyWhatHappened => 'What happened?';
+  String get tripSafetyWhatHappened => 'Ano ang nangyari?';
 
   @override
   String get tripSafetyReportIncludes =>
-      'The trip, route, fare and driver go with your report.';
+      'Kasama sa report mo ang biyahe, ruta, pamasahe at driver.';
 
   @override
-  String get tripSafetyTellUsMore => 'Tell us more (optional)';
+  String get tripSafetyTellUsMore => 'Magkuwento pa (opsyonal)';
 
   @override
   String get tripSafetyPhoto => 'Photo';
 
   @override
-  String get tripSafetyPhotoAdded => 'Photo added';
+  String get tripSafetyPhotoAdded => 'Naidagdag ang photo';
 
   @override
   String tripSafetyStopRecording(String elapsed, String max) {
-    return 'Stop $elapsed s of $max s';
+    return 'Ihinto $elapsed s ng $max s';
   }
 
   @override
   String get tripSafetyVoiceNote => 'Voice note';
 
   @override
-  String get tripSafetyVoiceNoteAdded => 'Voice note added';
+  String get tripSafetyVoiceNoteAdded => 'Naidagdag ang voice note';
 
   @override
   String tripSafetyAlsoBlock(String driver) {
-    return 'Also block $driver';
+    return 'I-block din si $driver';
   }
 
   @override
-  String get tripSafetySendReport => 'Send report';
+  String get tripSafetySendReport => 'Ipadala ang report';
 
   @override
   String tripSafetyBlockTitle(String driver) {
-    return 'Block $driver?';
+    return 'I-block si $driver?';
   }
 
   @override
-  String get tripSafetyBlock => 'Block';
+  String get tripSafetyBlock => 'I-block';
 
   @override
-  String get tripSafetyCancel => 'Cancel';
+  String get tripSafetyCancel => 'Kanselahin';
 
   @override
-  String get tripSafetyLicensedDrivers => 'Licensed drivers';
+  String get tripSafetyLicensedDrivers => 'Mga lisensyadong driver';
 
   @override
-  String get tripSafetyCoveredTrips => 'You are covered on your trips';
+  String get tripSafetyCoveredTrips => 'Protektado ka sa mga biyahe mo';
 
   @override
   String get tripSafetyPermitOnReceipt =>
-      'Your driver\'s permit and its expiry are on each trip\'s receipt.';
+      'Nasa resibo ng bawat biyahe ang permit ng driver mo at ang expiry nito.';
 
   @override
   String tripScheduledUpcomingRide(String when) {
-    return 'Upcoming ride · $when';
+    return 'Paparating na ride · $when';
   }
 
   @override
   String tripScheduledMore(String count) {
-    return '+$count more';
+    return '+$count pa';
   }
 
   @override
-  String get tripScheduledTitle => 'Scheduled rides';
+  String get tripScheduledTitle => 'Mga naka-schedule na ride';
 
   @override
-  String get tripScheduledEmpty => 'No scheduled rides';
+  String get tripScheduledEmpty => 'Walang naka-schedule na ride';
 
   @override
   String get tripScheduledEmptyBody =>
-      'On the booking screen, tap Later to book a ride ahead.';
+      'Sa booking screen, i-tap ang Mamaya para mag-book ng ride nang maaga.';
 
   @override
-  String get tripScheduledUpcoming => 'Upcoming';
+  String get tripScheduledUpcoming => 'Paparating';
 
   @override
-  String get tripScheduledPast => 'Past';
+  String get tripScheduledPast => 'Nakaraan';
 
   @override
-  String get tripScheduledCancelTitle => 'Cancel this ride?';
+  String get tripScheduledCancelTitle => 'Kanselahin ang ride na ito?';
 
   @override
   String tripScheduledLateFee(String minutes, String fee) {
-    return 'It is less than $minutes minutes to pickup, so a $fee late cancellation fee applies. It comes out of your GET wallet, or is added to your next ride.';
+    return 'Wala nang $minutes minuto bago ang pickup, kaya may $fee na late cancellation fee. Ibabawas ito sa GET wallet mo, o idadagdag sa susunod mong ride.';
   }
 
   @override
-  String get tripScheduledCancelFree => 'You can cancel free of charge.';
+  String get tripScheduledCancelFree => 'Puwede kang magkansela nang libre.';
 
   @override
-  String get tripScheduledKeepRide => 'Keep ride';
+  String get tripScheduledKeepRide => 'Ituloy ang ride';
 
   @override
   String tripScheduledCancelAndPay(String fee) {
-    return 'Cancel and pay $fee';
+    return 'Kanselahin at magbayad ng $fee';
   }
 
   @override
-  String get tripScheduledCancelRide => 'Cancel ride';
+  String get tripScheduledCancelRide => 'Kanselahin ang ride';
 
   @override
   String tripScheduledCancelledCharged(String fee) {
-    return 'Ride cancelled. $fee was taken from your GET wallet.';
+    return 'Kinansela ang ride. Kinuha ang $fee sa GET wallet mo.';
   }
 
   @override
   String get tripScheduledCancelledDue =>
-      'Ride cancelled. The late fee will be added to your next ride.';
+      'Kinansela ang ride. Idadagdag ang late fee sa susunod mong ride.';
 
   @override
-  String get tripScheduledCancelled => 'Ride cancelled.';
+  String get tripScheduledCancelled => 'Kinansela ang ride.';
 
   @override
-  String get tripScheduledChooseDriver => 'Choose a driver';
+  String get tripScheduledChooseDriver => 'Pumili ng driver';
 
   @override
   String get tripScheduledChooseDriverBody =>
-      'Enter your driver\'s My Ride code or scan their GET.me QR. They\'re asked to accept; until then any driver can still take your ride.';
+      'Ilagay ang My Ride code ng driver mo o i-scan ang GET.me QR niya. Hihilingin sa kanyang tumanggap; hanggang doon, puwede pa ring kunin ng kahit sinong driver ang ride mo.';
 
   @override
-  String get tripScheduledAskDriver => 'Ask driver';
+  String get tripScheduledAskDriver => 'Tanungin ang driver';
 
   @override
   String get tripScheduledSent =>
-      'Sent. We\'ll tell you when the driver answers.';
+      'Naipadala. Sasabihan ka namin kapag sumagot ang driver.';
 
   @override
   String get tripScheduledPickup => 'Pickup';
 
   @override
-  String get tripScheduledNoDropOff => 'No drop-off set';
+  String get tripScheduledNoDropOff => 'Walang nakatakdang drop-off';
 
   @override
-  String get tripScheduledDestination => 'Destination';
+  String get tripScheduledDestination => 'Destinasyon';
 
   @override
   String tripScheduledFor(String name, String phone) {
-    return 'For $name · $phone';
+    return 'Para kay $name · $phone';
   }
 
   @override
   String tripScheduledSchedulingFee(String fee) {
-    return 'Includes $fee scheduling fee';
+    return 'Kasama ang $fee na scheduling fee';
   }
 
   @override
   String tripScheduledPlaceFee(String amount, String label) {
-    return 'Includes $amount $label';
+    return 'Kasama ang $amount na $label';
   }
 
   @override
   String tripScheduledPromo(String code, String amount) {
-    return 'Promo $code · about −$amount off the fare';
+    return 'Promo $code · mga −$amount bawas sa pamasahe';
   }
 
   @override
-  String get tripScheduledWithdraw => 'Withdraw request';
+  String get tripScheduledWithdraw => 'Bawiin ang request';
 
   @override
-  String get tripScheduledRunDemo => 'Run it now (demo)';
+  String get tripScheduledRunDemo => 'Patakbuhin ngayon (demo)';
 
   @override
-  String get tripScheduledTrack => 'Track ride';
+  String get tripScheduledTrack => 'I-track ang ride';
 
   @override
-  String get tripScheduledCancel => 'Cancel';
+  String get tripScheduledCancel => 'Kanselahin';
 
   @override
-  String get placesFrom => 'From';
+  String get placesFrom => 'Mula';
 
   @override
-  String get placesTo => 'To';
+  String get placesTo => 'Papunta';
 
   @override
   String get placesAddress => 'Address';
 
   @override
-  String get placesClear => 'Clear';
+  String get placesClear => 'I-clear';
 
   @override
-  String get placesChooseOnMap => 'Choose on map';
+  String get placesChooseOnMap => 'Pumili sa mapa';
 
   @override
-  String get placesChooseAGate => 'Choose a gate';
+  String get placesChooseAGate => 'Pumili ng gate';
 
   @override
-  String get placesOneGateChooseAGate => '1 gate · Choose a gate';
+  String get placesOneGateChooseAGate => '1 gate · Pumili ng gate';
 
   @override
   String placesGatesChooseAGate(String count) {
-    return '$count gates · Choose a gate';
+    return '$count gate · Pumili ng gate';
   }
 
   @override
   String placesOneMoreResultInside(String place) {
-    return '+ 1 more result inside $place';
+    return '+ 1 pang resulta sa loob ng $place';
   }
 
   @override
   String placesMoreResultsInside(String count, String place) {
-    return '+ $count more results inside $place';
+    return '+ $count pang resulta sa loob ng $place';
   }
 
   @override
-  String get placesSavePlace => 'Save place';
+  String get placesSavePlace => 'I-save ang lugar';
 
   @override
-  String get placesSaved => 'Saved';
+  String get placesSaved => 'Naka-save';
 
   @override
-  String get placesNotFound => 'Couldn\'t find that place. Try another.';
+  String get placesNotFound =>
+      'Hindi mahanap ang lugar na iyon. Sumubok ng iba.';
 
   @override
-  String get placesSignInToSave => 'Sign in to save your places';
+  String get placesSignInToSave => 'Mag-sign in para i-save ang mga lugar mo';
 
   @override
   String placesAddressConfirmed(String address) {
-    return 'Address confirmed by Google: $address';
+    return 'Kinumpirma ng Google ang address: $address';
   }
 
   @override
   String placesSavedTitle(String name) {
-    return 'Saved: $name';
+    return 'Naka-save: $name';
   }
 
   @override
   String placesRecentName(String name) {
-    return 'Recent: $name';
+    return 'Kamakailan: $name';
   }
 
   @override
-  String get placesAddresses => 'Addresses';
+  String get placesAddresses => 'Mga address';
 
   @override
-  String get placesClose => 'Close';
+  String get placesClose => 'Isara';
 
   @override
-  String get placesCurrentLocation => 'Current location';
+  String get placesCurrentLocation => 'Kasalukuyang lokasyon';
 
   @override
-  String get placesRecent => 'Recent';
+  String get placesRecent => 'Kamakailan';
 
   @override
-  String get placesEdit => 'Edit';
+  String get placesEdit => 'I-edit';
 
   @override
-  String get placesAddHome => 'Add Home';
+  String get placesAddHome => 'Idagdag ang Bahay';
 
   @override
-  String get placesAddWork => 'Add Work';
+  String get placesAddWork => 'Idagdag ang Trabaho';
 
   @override
-  String get placesAnotherPlace => 'Another place';
+  String get placesAnotherPlace => 'Ibang lugar';
 
   @override
-  String get placesTabSearchResults => 'Search Results';
+  String get placesTabSearchResults => 'Mga Resulta ng Paghahanap';
 
   @override
-  String get placesTabSuggested => 'Suggested';
+  String get placesTabSuggested => 'Iminumungkahi';
 
   @override
-  String get placesTabSaved => 'Saved';
+  String get placesTabSaved => 'Naka-save';
 
   @override
-  String get placesHomeAddress => 'Home address';
+  String get placesHomeAddress => 'Address ng bahay';
 
   @override
-  String get placesWorkAddress => 'Work address';
+  String get placesWorkAddress => 'Address ng trabaho';
 
   @override
-  String get placesEnterAddress => 'Enter address';
+  String get placesEnterAddress => 'Ilagay ang address';
 
   @override
   String placesEditingPlace(String place) {
-    return 'Editing $place';
+    return 'Ine-edit ang $place';
   }
 
   @override
   String placesAddPlace(String place) {
-    return 'Add $place';
+    return 'Idagdag ang $place';
   }
 
   @override
   String placesCouldNotSave(String error) {
-    return 'Could not save the place. $error';
+    return 'Hindi ma-save ang lugar. $error';
   }
 
   @override
   String placesCouldNotDelete(String error) {
-    return 'Could not delete the place. $error';
+    return 'Hindi mabura ang lugar. $error';
   }
 
   @override
   String placesDeleteConfirm(String place) {
-    return 'Delete $place?';
+    return 'Burahin ang $place?';
   }
 
   @override
-  String get placesCancel => 'Cancel';
+  String get placesCancel => 'Kanselahin';
 
   @override
-  String get placesDelete => 'Delete';
+  String get placesDelete => 'Burahin';
 
   @override
-  String get placesName => 'Name';
+  String get placesName => 'Pangalan';
 
   @override
-  String get placesEntrance => 'Entrance';
+  String get placesEntrance => 'Pasukan';
 
   @override
-  String get placesDeletePlace => 'Delete place';
+  String get placesDeletePlace => 'Burahin ang lugar';
 
   @override
-  String get placesSave => 'Save';
+  String get placesSave => 'I-save';
 
   @override
-  String get placesBack => 'Back';
+  String get placesBack => 'Bumalik';
 
   @override
-  String get placesAnyGate => 'Any gate';
+  String get placesAnyGate => 'Kahit anong gate';
 
   @override
-  String get placesNoGatesYet => 'No gates listed here yet.';
+  String get placesNoGatesYet => 'Wala pang nakalistang gate dito.';
 
   @override
-  String get placesDone => 'Done';
+  String get placesDone => 'Tapos na';
 
   @override
   String placesGateLetter(String letter) {
@@ -2140,11 +2162,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get placesPickupPoint => 'Pickup point';
 
   @override
-  String get placesAirportPickupQuestion =>
-      'Where should the driver pick you up?';
+  String get placesAirportPickupQuestion => 'Saan ka dapat sunduin ng driver?';
 
   @override
-  String get placesAirportDropQuestion => 'Which door are you going to?';
+  String get placesAirportDropQuestion => 'Saang pinto ka pupunta?';
 
   @override
   String placesAirportNamePickup(String airport) {
@@ -2160,108 +2181,111 @@ class AppLocalizationsFil extends AppLocalizations {
   String get placesAirportFee => 'Airport fee';
 
   @override
-  String get placesAddedToFare => 'Added to your fare';
+  String get placesAddedToFare => 'Idinagdag sa pamasahe mo';
 
   @override
-  String get placesConfirmPickup => 'Confirm pickup';
+  String get placesConfirmPickup => 'Kumpirmahin ang pickup';
 
   @override
-  String get placesConfirmDropOff => 'Confirm drop-off';
+  String get placesConfirmDropOff => 'Kumpirmahin ang drop-off';
 
   @override
-  String get placesNoStepsYet => 'No steps yet.';
+  String get placesNoStepsYet => 'Wala pang hakbang.';
 
   @override
-  String get placesPickupDoors => 'Pickup doors';
+  String get placesPickupDoors => 'Mga pinto ng pickup';
 
   @override
   String placesStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return 'Hakbang $step ng $total';
   }
 
   @override
-  String get placesNoPhoto => 'No photo';
+  String get placesNoPhoto => 'Walang photo';
 
   @override
-  String get placesNoTextYet => '(no text yet)';
+  String get placesNoTextYet => '(wala pang text)';
 
   @override
-  String get placesPickUpHere => 'Pick up here';
+  String get placesPickUpHere => 'Dito magpasundo';
 
   @override
-  String get placesNext => 'Next';
+  String get placesNext => 'Susunod';
 
   @override
   String get placesIdUnderReviewBook =>
-      'Our team is checking your ID. We\'ll let you know as soon as it\'s approved, and then you can book.';
+      'Sinusuri ng team namin ang ID mo. Sasabihan ka namin agad kapag naaprubahan na, at saka ka makakapag-book.';
 
   @override
-  String get placesIdUnderReviewTitle => 'Your ID is being reviewed';
+  String get placesIdUnderReviewTitle => 'Sinusuri ang ID mo';
 
   @override
-  String get placesIdVerifiedBook => 'Identity verified. You can book now.';
+  String get placesIdVerifiedBook =>
+      'Beripikado ang pagkakakilanlan. Puwede ka nang mag-book.';
 
   @override
   String get placesIdPendingBook =>
-      'Thanks — your ID is being reviewed. You can book once it is approved, usually shortly.';
+      'Salamat — sinusuri ang ID mo. Makakapag-book ka kapag naaprubahan na ito, kadalasan sandali lang.';
 
   @override
-  String get placesIdVerifiedContinue => 'Identity verified. You can continue.';
+  String get placesIdVerifiedContinue =>
+      'Beripikado ang pagkakakilanlan. Puwede ka nang magpatuloy.';
 
   @override
   String get placesIdPendingContinue =>
-      'Thanks — your ID is being reviewed. You can continue once it is approved, usually shortly.';
+      'Salamat — sinusuri ang ID mo. Makakapagpatuloy ka kapag naaprubahan na ito, kadalasan sandali lang.';
 
   @override
   String get placesIdCouldNotVerify =>
-      'We couldn\'t verify your ID. Please try again.';
+      'Hindi namin ma-verify ang ID mo. Pakisubukan ulit.';
 
   @override
-  String get placesCheckingId => 'Checking your ID…';
+  String get placesCheckingId => 'Sinusuri ang ID mo…';
 
   @override
-  String get placesScanNationalId => 'Scan your National ID';
+  String get placesScanNationalId => 'I-scan ang National ID mo';
 
   @override
-  String get placesScanPassport => 'Scan your Passport';
+  String get placesScanPassport => 'I-scan ang Passport mo';
 
   @override
-  String get placesScanLicence => 'Scan your driving licence';
+  String get placesScanLicence => 'I-scan ang driver\'s license mo';
 
   @override
   String get placesScanAnyId =>
-      'Scan your National ID, passport or driving licence';
+      'I-scan ang National ID, passport o driver\'s license mo';
 
   @override
-  String get placesVerifyIdToBook => 'Verify your ID to book';
+  String get placesVerifyIdToBook => 'I-verify ang ID mo para makapag-book';
 
   @override
   String get placesVerifyIdWhy =>
-      'We need to confirm who you are before this booking. It takes a minute, once.';
+      'Kailangan naming kumpirmahin kung sino ka bago ang booking na ito. Isang minuto lang, isang beses.';
 
   @override
-  String get placesTakeSelfie => 'Take a quick selfie, matched to your ID';
+  String get placesTakeSelfie => 'Mag-selfie sandali, itutugma sa ID mo';
 
   @override
-  String get placesCaptureLive => 'Capture both live with the camera.';
+  String get placesCaptureLive =>
+      'Kunan ang dalawa nang live gamit ang camera.';
 
   @override
-  String get placesNotNow => 'Not now';
+  String get placesNotNow => 'Hindi muna';
 
   @override
-  String get placesVerify => 'Verify';
+  String get placesVerify => 'I-verify';
 
   @override
   String get placesDemoMark => 'DEMO';
 
   @override
-  String get placesDemoDriverOnTheWay => 'Driver is on the way';
+  String get placesDemoDriverOnTheWay => 'Papunta na ang driver';
 
   @override
-  String get placesDemoDriverArrived => 'Driver has arrived';
+  String get placesDemoDriverArrived => 'Dumating na ang driver';
 
   @override
-  String get placesDemoOnTheWay => 'On the way';
+  String get placesDemoOnTheWay => 'Nasa biyahe';
 
   @override
   String get placesSosEmergency => 'SOS · Emergency';
@@ -2276,86 +2300,86 @@ class AppLocalizationsFil extends AppLocalizations {
   String get placesDriver => 'Driver';
 
   @override
-  String get placesCall => 'Call';
+  String get placesCall => 'Tawagan';
 
   @override
   String get placesDemoTripNote =>
-      'This is a demo trip: no driver is coming and nothing is charged.';
+      'Demo trip ito: walang darating na driver at walang sisingilin.';
 
   @override
   String placesDemoRoute(String pickup, String drop) {
-    return '$pickup to $drop';
+    return '$pickup papuntang $drop';
   }
 
   @override
-  String get placesAssistTitle => 'What help do you need?';
+  String get placesAssistTitle => 'Anong tulong ang kailangan mo?';
 
   @override
   String get placesAssistIntro =>
-      'Pick all that apply. Drivers see them before they accept.';
+      'Piliin lahat ng angkop. Nakikita ito ng mga driver bago sila tumanggap.';
 
   @override
-  String get placesAssistSearch => 'Search help';
+  String get placesAssistSearch => 'Hanapin ang tulong';
 
   @override
-  String get placesAssistPickedBefore => 'Picked before';
+  String get placesAssistPickedBefore => 'Napili dati';
 
   @override
-  String get placesAssistNoteLabel => 'Anything else the driver should know';
+  String get placesAssistNoteLabel => 'Iba pang dapat malaman ng driver';
 
   @override
   String get placesAssistNoteHelper =>
-      'Only the driver who takes your ride sees this.';
+      'Ang driver lang na kukuha ng ride mo ang makakakita nito.';
 
   @override
-  String get placesAssistFlag => 'Rider needs assistance';
+  String get placesAssistFlag => 'Kailangan ng tulong ng rider';
 
   @override
   String get placesAssistNoteAfterAccept =>
-      'Any note from the rider shows once you accept.';
+      'Lalabas ang anumang note mula sa rider kapag tinanggap mo na.';
 
   @override
   String placesFareIncludes(String charges) {
-    return 'Fare includes $charges';
+    return 'Kasama sa pamasahe ang $charges';
   }
 
   @override
   String get placesPetCameraFailed =>
-      'Couldn\'t open the camera. Check that GET.ride may use it in Settings.';
+      'Hindi mabuksan ang camera. Tiyaking pinapayagan ang GET.ride na gamitin ito sa Settings.';
 
   @override
   String get placesPetPhotosFailed =>
-      'Couldn\'t open your photos. Check that GET.ride may use them in Settings.';
+      'Hindi mabuksan ang mga photo mo. Tiyaking pinapayagan ang GET.ride na gamitin ang mga ito sa Settings.';
 
   @override
-  String get placesPetTitle => 'Your pets';
+  String get placesPetTitle => 'Mga alaga mo';
 
   @override
   String get placesPetIntroPhoto =>
-      'Pick every type riding along, then a size and a photo for each pet.';
+      'Piliin ang bawat uri na sasama, tapos laki at photo para sa bawat alaga.';
 
   @override
   String get placesPetIntro =>
-      'Pick every type riding along, then a size for each pet.';
+      'Piliin ang bawat uri na sasama, tapos laki para sa bawat alaga.';
 
   @override
-  String get placesPetTypes => 'Pet types';
+  String get placesPetTypes => 'Mga uri ng alaga';
 
   @override
-  String get placesPetSearch => 'Search pets';
+  String get placesPetSearch => 'Hanapin ang alaga';
 
   @override
-  String get placesPetUploading => 'Uploading photos…';
+  String get placesPetUploading => 'Ina-upload ang mga photo…';
 
   @override
-  String get placesPetOneLess => 'One less';
+  String get placesPetOneLess => 'Bawasan ng isa';
 
   @override
-  String get placesPetOneMore => 'One more';
+  String get placesPetOneMore => 'Dagdagan ng isa';
 
   @override
   String placesPetSize(String pet, String number) {
-    return '$pet $number size';
+    return 'Laki ng $pet $number';
   }
 
   @override
@@ -2363,68 +2387,70 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String placesPetAddPhoto(String pet, String number) {
-    return 'Add a photo of $pet $number';
+    return 'Magdagdag ng photo ng $pet $number';
   }
 
   @override
   String placesPetChangePhoto(String pet, String number) {
-    return 'Change the photo of $pet $number';
+    return 'Palitan ang photo ng $pet $number';
   }
 
   @override
-  String get placesPetPhotosAfterAccept => 'Photos show once you accept.';
+  String get placesPetPhotosAfterAccept =>
+      'Lalabas ang mga photo kapag tinanggap mo na.';
 
   @override
   String walletC2cYouOwe(String amount) {
-    return 'City to City: you owe $amount';
+    return 'City to City: may utang kang $amount';
   }
 
   @override
   String walletC2cRiderFee(String fee, String ref) {
-    return '$fee cancel fee, $ref: cancelled late when your GET wallet was short.';
+    return '$fee cancel fee, $ref: huling nakansela noong kulang ang GET wallet mo.';
   }
 
   @override
   String walletC2cRiderFeeRoute(String fee, String ref, String route) {
-    return '$fee cancel fee, $ref ($route): cancelled late when your GET wallet was short.';
+    return '$fee cancel fee, $ref ($route): huling nakansela noong kulang ang GET wallet mo.';
   }
 
   @override
   String walletC2cDriverLeft(String owed, String fee, String ref) {
-    return '$owed left of the $fee fee for giving up $ref.';
+    return '$owed pa ang natitira sa $fee na fee sa pagbitaw sa $ref.';
   }
 
   @override
   String get walletC2cGiveUpNote =>
-      'A give-up fee comes from your next earnings first.';
+      'Unang ibabawas ang give-up fee sa susunod mong kita.';
 
   @override
   String walletC2cPaid(String amount) {
-    return 'Paid $amount from your GET wallet.';
+    return 'Binayaran ang $amount mula sa GET wallet mo.';
   }
 
   @override
-  String get walletPayNow => 'Pay now';
+  String get walletPayNow => 'Magbayad ngayon';
 
   @override
-  String get walletIncomingCoin => 'Incoming GET.coin';
+  String get walletIncomingCoin => 'Paparating na GET.coin';
 
   @override
-  String get walletSomeone => 'Someone';
+  String get walletSomeone => 'May isang tao';
 
   @override
   String walletWantsToSendYou(String name) {
-    return '$name wants to send you';
+    return 'Gustong magpadala sa iyo ni $name';
   }
 
   @override
-  String get walletCoinsArriveIfAccept => 'Coins arrive only if you accept.';
+  String get walletCoinsArriveIfAccept =>
+      'Darating lang ang coins kung tatanggapin mo.';
 
   @override
-  String get walletDecline => 'Decline';
+  String get walletDecline => 'Tanggihan';
 
   @override
-  String get walletAccept => 'Accept';
+  String get walletAccept => 'Tanggapin';
 
   @override
   String get walletOk => 'OK';
@@ -2433,11 +2459,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get walletTitle => 'Wallet';
 
   @override
-  String get walletNoWalletYet => 'No wallet yet';
+  String get walletNoWalletYet => 'Wala pang wallet';
 
   @override
   String get walletNoWalletYetBody =>
-      'Your wallet is created with your first top-up or reward.';
+      'Malilikha ang wallet mo sa una mong top-up o reward.';
 
   @override
   String walletCoinsAmount(String amount) {
@@ -2448,116 +2474,117 @@ class AppLocalizationsFil extends AppLocalizations {
   String get walletScanPay => 'Scan & Pay';
 
   @override
-  String get walletReceive => 'Receive';
+  String get walletReceive => 'Tumanggap';
 
   @override
   String get walletCoinQr => 'GET.coin QR';
 
   @override
-  String get walletTopUpTitle => 'Top up GET.wallet';
+  String get walletTopUpTitle => 'Mag-top up ng GET.wallet';
 
   @override
-  String get walletTopUpSubtitle => 'Pay by card, online banking or e-wallet';
+  String get walletTopUpSubtitle =>
+      'Magbayad gamit ang card, online banking o e-wallet';
 
   @override
-  String get walletCoinTradeTitle => 'GET.coin: buy, sell, send';
+  String get walletCoinTradeTitle => 'GET.coin: bumili, magbenta, magpadala';
 
   @override
   String get walletCoinTradeSubtitle =>
-      'Trade with GET.wallet or send coins to another account';
+      'Makipagpalitan gamit ang GET.wallet o magpadala ng coins sa ibang account';
 
   @override
   String get walletPlusTitle => 'GET.Plus membership';
 
   @override
   String get walletPlusSubtitle =>
-      'Ride discounts, priority matching and free cancels, paid monthly';
+      'Mga diskwento sa ride, priority matching at libreng pagkansela, buwanang bayad';
 
   @override
-  String get walletRechargeCredit => 'Recharge GET.credit';
+  String get walletRechargeCredit => 'Mag-recharge ng GET.credit';
 
   @override
   String get walletRechargeSubtitle =>
-      'Pays for in-app services and commissions. Recharge from GET.wallet.';
+      'Pambayad sa in-app services at commission. Mag-recharge mula sa GET.wallet.';
 
   @override
-  String get walletRecentTransactions => 'Recent transactions';
+  String get walletRecentTransactions => 'Mga kamakailang transaksyon';
 
   @override
-  String get walletSeeAll => 'See all';
+  String get walletSeeAll => 'Tingnan lahat';
 
   @override
-  String get walletNoTransactionsYet => 'No transactions yet';
+  String get walletNoTransactionsYet => 'Wala pang transaksyon';
 
   @override
   String walletCreditRecharged(String amount) {
-    return 'GET.credit recharged with $amount.';
+    return 'Na-recharge ang GET.credit ng $amount.';
   }
 
   @override
   String walletBalanceLine(String amount) {
-    return 'GET.wallet balance: $amount';
+    return 'Balanse ng GET.wallet: $amount';
   }
 
   @override
-  String get walletAmountRm => 'Amount (RM)';
+  String get walletAmountRm => 'Halaga (RM)';
 
   @override
-  String get walletCancel => 'Cancel';
+  String get walletCancel => 'Kanselahin';
 
   @override
-  String get walletRecharge => 'Recharge';
+  String get walletRecharge => 'Mag-recharge';
 
   @override
   String walletTopUpRange(String min, String max) {
-    return 'Enter an amount from $min to $max.';
+    return 'Maglagay ng halaga mula $min hanggang $max.';
   }
 
   @override
   String get walletTopUpLoadFailed =>
-      'Top-up couldn\'t be loaded. Check your connection and try again.';
+      'Hindi ma-load ang top-up. Tingnan ang koneksyon mo at subukan ulit.';
 
   @override
   String get walletTopUpUnavailable =>
-      'Top-up isn\'t available yet: no payment provider is set up. Contact support if you need funds added.';
+      'Hindi pa available ang top-up: wala pang naka-set up na payment provider. Kontakin ang support kung kailangan mong magdagdag ng pondo.';
 
   @override
-  String get walletAmount => 'Amount';
+  String get walletAmount => 'Halaga';
 
   @override
   String walletTopUpFromTo(String min, String max) {
-    return 'From $min to $max';
+    return 'Mula $min hanggang $max';
   }
 
   @override
   String get walletTopUpTestMode =>
-      'Test mode: the provider takes test payments only, and nothing is added to your wallet.';
+      'Test mode: test payment lang ang tinatanggap ng provider, at walang naidadagdag sa wallet mo.';
 
   @override
-  String get walletContinueToPayment => 'Continue to payment';
+  String get walletContinueToPayment => 'Magpatuloy sa pagbayad';
 
   @override
   String walletPayWith(String provider) {
-    return 'Pay with $provider';
+    return 'Magbayad gamit ang $provider';
   }
 
   @override
   String get walletTopUpSecureNote =>
-      'You pay on the provider\'s secure page. GET.wallet is topped up once they confirm the payment.';
+      'Magbabayad ka sa secure na page ng provider. Mata-top up ang GET.wallet kapag nakumpirma nila ang bayad.';
 
   @override
   String walletTopUpPaidTest(String amount) {
-    return 'Test payment of $amount received. Nothing was added to your wallet (test mode).';
+    return 'Natanggap ang test payment na $amount. Walang naidagdag sa wallet mo (test mode).';
   }
 
   @override
   String walletTopUpPaid(String amount) {
-    return '$amount added to GET.wallet.';
+    return '$amount naidagdag sa GET.wallet.';
   }
 
   @override
   String walletTopUpWaiting(String amount) {
-    return 'Waiting for the provider to confirm $amount…';
+    return 'Hinihintay ang provider na kumpirmahin ang $amount…';
   }
 
   @override
@@ -2566,146 +2593,145 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get walletTopUpCancelled =>
-      'The payment was cancelled. Nothing was charged.';
+  String get walletTopUpCancelled => 'Kinansela ang bayad. Walang siningil.';
 
   @override
   String get walletTopUpFailed =>
-      'The payment did not go through. Nothing was added to your wallet.';
+      'Hindi natuloy ang bayad. Walang naidagdag sa wallet mo.';
 
   @override
-  String get walletOpenPaymentAgain => 'Open the payment page again';
+  String get walletOpenPaymentAgain => 'Buksan ulit ang payment page';
 
   @override
-  String get walletTryAgain => 'Try again';
+  String get walletTryAgain => 'Subukan ulit';
 
   @override
-  String get walletDone => 'Done';
+  String get walletDone => 'Tapos na';
 
   @override
-  String get walletPlusJoinTitle => 'Join GET.Plus?';
+  String get walletPlusJoinTitle => 'Sumali sa GET.Plus?';
 
   @override
   String walletPlusJoinBody(String price) {
-    return '$price is taken from GET.wallet now, and again each month until you cancel. Cancel any time: GET.Plus stays until the end of the month you paid for.';
+    return 'Kukunin ang $price sa GET.wallet ngayon, at ulit bawat buwan hanggang magkansela ka. Magkansela anumang oras: mananatili ang GET.Plus hanggang matapos ang buwang binayaran mo.';
   }
 
   @override
-  String get walletNotNow => 'Not now';
+  String get walletNotNow => 'Hindi muna';
 
   @override
   String walletPayAmount(String amount) {
-    return 'Pay $amount';
+    return 'Magbayad ng $amount';
   }
 
   @override
-  String get walletPlusWelcome => 'Welcome to GET.Plus';
+  String get walletPlusWelcome => 'Welcome sa GET.Plus';
 
   @override
   String walletPlusPaid(String amount) {
-    return '$amount paid from GET.wallet. Your member prices show when you book.';
+    return '$amount binayaran mula sa GET.wallet. Lalabas ang member prices mo kapag nag-book ka.';
   }
 
   @override
   String get walletPlusCarriesOn =>
-      'GET.Plus carries on. It renews by itself each month.';
+      'Tuloy ang GET.Plus. Kusa itong nare-renew bawat buwan.';
 
   @override
-  String get walletTopUpFirst => 'Top up first';
+  String get walletTopUpFirst => 'Mag-top up muna';
 
   @override
-  String get walletCouldntJoin => 'Couldn\'t join';
+  String get walletCouldntJoin => 'Hindi makasali';
 
   @override
-  String get walletTopUp => 'Top up';
+  String get walletTopUp => 'Mag-top up';
 
   @override
-  String get walletPlusCancelTitle => 'Cancel GET.Plus?';
+  String get walletPlusCancelTitle => 'Kanselahin ang GET.Plus?';
 
   @override
   String get walletPlusEndsNow =>
-      'GET.Plus ends now. You can join again any time.';
+      'Tapos na ang GET.Plus ngayon. Puwede kang sumali ulit anumang oras.';
 
   @override
   String walletPlusKeepUntil(String date) {
-    return 'You keep GET.Plus until $date. Nothing more is taken from GET.wallet.';
+    return 'Nasa iyo ang GET.Plus hanggang $date. Wala nang kukunin sa GET.wallet.';
   }
 
   @override
-  String get walletKeepIt => 'Keep it';
+  String get walletKeepIt => 'Ituloy';
 
   @override
-  String get walletPlusCancel => 'Cancel GET.Plus';
+  String get walletPlusCancel => 'Kanselahin ang GET.Plus';
 
   @override
-  String get walletPlusWillRenew => 'GET.Plus will renew each month.';
+  String get walletPlusWillRenew => 'Mare-renew ang GET.Plus bawat buwan.';
 
   @override
-  String get walletPlusMember => 'You\'re a GET.Plus member';
+  String get walletPlusMember => 'GET.Plus member ka';
 
   @override
-  String get walletPlusCovered => 'You\'re covered by GET.Plus';
+  String get walletPlusCovered => 'Sakop ka ng GET.Plus';
 
   @override
   String walletPlusPriceLine(String price) {
-    return '$price a month, paid from GET.wallet.';
+    return '$price kada buwan, bayad mula sa GET.wallet.';
   }
 
   @override
   String get walletPlusNotOffered =>
-      'GET.Plus isn\'t offered where you are yet.';
+      'Hindi pa available ang GET.Plus sa lugar mo.';
 
   @override
   String walletPlusDiscount(String percent) {
-    return '$percent% off your rides';
+    return '$percent% bawas sa mga ride mo';
   }
 
   @override
   String walletPlusUpTo(String amount) {
-    return 'Up to $amount off a ride. Your driver still gets the full fare.';
+    return 'Hanggang $amount bawas kada ride. Buong pamasahe pa rin ang makukuha ng driver mo.';
   }
 
   @override
   String get walletPlusDriverFullFare =>
-      'Your driver still gets the full fare.';
+      'Buong pamasahe pa rin ang makukuha ng driver mo.';
 
   @override
   String get walletPlusPriority => 'Priority matching';
 
   @override
   String get walletPlusPriorityBody =>
-      'Your requests are shown to drivers first.';
+      'Unang ipinapakita sa mga driver ang mga request mo.';
 
   @override
   String walletPlusFreeCancelsOne(String count) {
-    return '$count free cancel a month';
+    return '$count libreng pagkansela kada buwan';
   }
 
   @override
   String walletPlusFreeCancels(String count) {
-    return '$count free cancels a month';
+    return '$count libreng pagkansela kada buwan';
   }
 
   @override
   String get walletPlusFreeCancelsBody =>
-      'No late cancel fee while you have one left. A no-show still costs its fee.';
+      'Walang late cancel fee habang may natitira ka pa. May bayad pa rin ang no-show.';
 
   @override
   String walletPlusFamilyHint(String name) {
-    return 'Your family plan covers GET.Plus here while $name is a member.';
+    return 'Sakop ng family plan mo ang GET.Plus dito habang member si $name.';
   }
 
   @override
   String walletPayAmountNow(String amount) {
-    return 'Pay $amount now';
+    return 'Magbayad ng $amount ngayon';
   }
 
   @override
-  String get walletPlusKeep => 'Keep GET.Plus';
+  String get walletPlusKeep => 'Ituloy ang GET.Plus';
 
   @override
   String walletPlusJoinFor(String price) {
-    return 'Join for $price a month';
+    return 'Sumali sa halagang $price kada buwan';
   }
 
   @override
@@ -2714,14 +2740,14 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get walletReceipts => 'Receipts';
+  String get walletReceipts => 'Mga resibo';
 
   @override
-  String get walletPlusNoPayments => 'No GET.Plus payments yet.';
+  String get walletPlusNoPayments => 'Wala pang bayad sa GET.Plus.';
 
   @override
   String walletPlusReceiptJoined(String receipt) {
-    return '$receipt · Joined';
+    return '$receipt · Sumali';
   }
 
   @override
@@ -2731,153 +2757,155 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String walletPlusReceiptPaid(String start, String end, String paid) {
-    return '$start to $end · paid $paid';
+    return '$start hanggang $end · binayaran $paid';
   }
 
   @override
-  String get walletNotPaid => 'Not paid';
+  String get walletNotPaid => 'Hindi bayad';
 
   @override
   String get walletFamilyPlan => 'Family plan';
 
   @override
   String walletPlusFamilyLine(String line) {
-    return '$line. You don\'t pay for GET.Plus while you are in the family.';
+    return '$line. Hindi ka magbabayad ng GET.Plus habang nasa pamilya ka.';
   }
 
   @override
   String get walletPlusFamilyNoCancels =>
-      'No free cancels left for the family this month.';
+      'Wala nang libreng pagkansela para sa pamilya ngayong buwan.';
 
   @override
   String walletPlusFamilyCancelsLeftOne(String count) {
-    return '$count free cancel left for the family this month.';
+    return '$count libreng pagkansela na lang para sa pamilya ngayong buwan.';
   }
 
   @override
   String walletPlusFamilyCancelsLeft(String count) {
-    return '$count free cancels left for the family this month.';
+    return '$count libreng pagkansela na lang para sa pamilya ngayong buwan.';
   }
 
   @override
   String walletPlusLineCancelled(String date) {
-    return 'Cancelled: GET.Plus stays until $date.';
+    return 'Kinansela: mananatili ang GET.Plus hanggang $date.';
   }
 
   @override
   String walletPlusLineRenews(String date, String price) {
-    return 'Renews on $date for $price.';
+    return 'Mare-renew sa $date sa halagang $price.';
   }
 
   @override
   String walletPlusLineGrace(String price, String date) {
-    return 'We couldn\'t take this month\'s $price. Top up GET.wallet by $date to keep GET.Plus.';
+    return 'Hindi namin makuha ang $price ngayong buwan. Mag-top up ng GET.wallet bago mag-$date para manatili ang GET.Plus.';
   }
 
   @override
-  String get walletPlusLineEnded => 'Your GET.Plus ended. Join again any time.';
+  String get walletPlusLineEnded =>
+      'Natapos na ang GET.Plus mo. Sumali ulit anumang oras.';
 
   @override
   String get walletPlusLineExpired =>
-      'GET.Plus ended because GET.wallet was short. Join again any time.';
+      'Natapos ang GET.Plus dahil kulang ang GET.wallet. Sumali ulit anumang oras.';
 
   @override
-  String get walletPlusNoCancelsLeft => 'No free cancels left this month.';
+  String get walletPlusNoCancelsLeft =>
+      'Wala nang libreng pagkansela ngayong buwan.';
 
   @override
   String walletPlusCancelsLeftOne(String count) {
-    return '$count free cancel left this month.';
+    return '$count libreng pagkansela na lang ngayong buwan.';
   }
 
   @override
   String walletPlusCancelsLeft(String count) {
-    return '$count free cancels left this month.';
+    return '$count libreng pagkansela na lang ngayong buwan.';
   }
 
   @override
   String get walletHistoryOlderFailed =>
-      'Couldn\'t load older months. Please try again.';
+      'Hindi ma-load ang mga mas lumang buwan. Pakisubukan ulit.';
 
   @override
-  String get walletHistoryNoOlder => 'There are no older transactions.';
+  String get walletHistoryNoOlder => 'Wala nang mas lumang transaksyon.';
 
   @override
-  String get walletChooseMonth => 'Choose a month';
+  String get walletChooseMonth => 'Pumili ng buwan';
 
   @override
-  String get walletHistoryTitle => 'Transaction history';
+  String get walletHistoryTitle => 'History ng transaksyon';
 
   @override
   String walletMonthLabel(String month) {
-    return 'Month, $month';
+    return 'Buwan, $month';
   }
 
   @override
-  String get walletMonth => 'Month';
+  String get walletMonth => 'Buwan';
 
   @override
-  String get walletOlder => 'Older…';
+  String get walletOlder => 'Mas luma…';
 
   @override
   String get walletFilterWallet => 'Wallet';
 
   @override
-  String get walletFilterType => 'Type';
+  String get walletFilterType => 'Uri';
 
   @override
-  String get walletAll => 'All';
+  String get walletAll => 'Lahat';
 
   @override
-  String get walletNoTransactions => 'No transactions';
+  String get walletNoTransactions => 'Walang transaksyon';
 
   @override
   String walletHistoryNothingFor(String month) {
-    return 'Nothing recorded for $month.';
+    return 'Walang naitala para sa $month.';
   }
 
   @override
   String walletHistoryNoCategoryFor(String category, String month) {
-    return 'No $category transactions for $month.';
+    return 'Walang transaksyong $category para sa $month.';
   }
 
   @override
-  String get walletUndated => 'Undated';
+  String get walletUndated => 'Walang petsa';
 
   @override
-  String get walletEndOfHistory => 'End of history';
+  String get walletEndOfHistory => 'Dulo ng history';
 
   @override
   String get walletBonus => 'BONUS';
 
   @override
-  String get walletDetailCategory => 'Category';
+  String get walletDetailCategory => 'Kategorya';
 
   @override
-  String get walletDetailType => 'Type';
+  String get walletDetailType => 'Uri';
 
   @override
-  String get walletDetailDate => 'Date';
+  String get walletDetailDate => 'Petsa';
 
   @override
-  String get walletDetailPaymentMethod => 'Payment method';
+  String get walletDetailPaymentMethod => 'Paraan ng pagbayad';
 
   @override
   String get walletDetailWallet => 'Wallet';
 
   @override
-  String get walletDetailBalanceAfter => 'Balance after';
+  String get walletDetailBalanceAfter => 'Balanse pagkatapos';
 
   @override
   String get walletDetailStatus => 'Status';
 
   @override
-  String get walletDetailCompleted => 'Completed';
+  String get walletDetailCompleted => 'Kumpleto';
 
   @override
   String get walletDetailReference => 'Reference';
 
   @override
-  String get walletTransactionDetails => 'Transaction details';
+  String get walletTransactionDetails => 'Detalye ng transaksyon';
 
   @override
   String walletTransactionId(String id) {
@@ -2885,38 +2913,38 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get walletCopyId => 'Copy ID';
+  String get walletCopyId => 'Kopyahin ang ID';
 
   @override
-  String get walletCoinBuyTitle => 'Buy GET.coin?';
+  String get walletCoinBuyTitle => 'Bumili ng GET.coin?';
 
   @override
-  String get walletCoinSellTitle => 'Sell GET.coin?';
+  String get walletCoinSellTitle => 'Magbenta ng GET.coin?';
 
   @override
   String walletCoinBuyBody(String coins, String amount, String rate) {
-    return 'Buy $coins for $amount from GET.wallet at $rate/GC.';
+    return 'Bumili ng $coins sa halagang $amount mula sa GET.wallet sa $rate/GC.';
   }
 
   @override
   String walletCoinSellBody(String coins, String amount, String rate) {
-    return 'Sell $coins for $amount into GET.wallet at $rate/GC.';
+    return 'Magbenta ng $coins sa halagang $amount papunta sa GET.wallet sa $rate/GC.';
   }
 
   @override
-  String get walletBuy => 'Buy';
+  String get walletBuy => 'Bumili';
 
   @override
-  String get walletSell => 'Sell';
+  String get walletSell => 'Magbenta';
 
   @override
   String walletCoinBought(String coins, String amount) {
-    return 'Bought $coins for $amount.';
+    return 'Nakabili ng $coins sa halagang $amount.';
   }
 
   @override
   String walletCoinSold(String coins, String amount) {
-    return 'Sold $coins for $amount.';
+    return 'Naibenta ang $coins sa halagang $amount.';
   }
 
   @override
@@ -2925,115 +2953,115 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get walletCoinSendTitle => 'Send GET.coin?';
+  String get walletCoinSendTitle => 'Magpadala ng GET.coin?';
 
   @override
   String walletCoinSendBody(String who, String coins) {
-    return 'Ask $who to accept $coins. The coins only leave your wallet when they accept, and the request expires after 15 minutes.';
+    return 'Hilingin kay $who na tanggapin ang $coins. Aalis lang ang coins sa wallet mo kapag tinanggap nila, at mag-e-expire ang request pagkalipas ng 15 minuto.';
   }
 
   @override
-  String get walletSendRequest => 'Send request';
+  String get walletSendRequest => 'Ipadala ang request';
 
   @override
-  String get walletSendTo => 'Send to';
+  String get walletSendTo => 'Ipadala kay';
 
   @override
-  String get walletSendToHint => 'Phone number or wallet ID';
+  String get walletSendToHint => 'Phone number o wallet ID';
 
   @override
-  String get walletSendToError => 'Enter a phone number or wallet ID.';
+  String get walletSendToError => 'Maglagay ng phone number o wallet ID.';
 
   @override
   String walletCodeAsksFor(String amount) {
-    return 'The code asks for $amount';
+    return 'Humihingi ang code ng $amount';
   }
 
   @override
   String walletThatIsCoins(String coins) {
-    return 'That is $coins at the GET.coin rate.';
+    return 'Katumbas iyan ng $coins sa GET.coin rate.';
   }
 
   @override
-  String get walletUse => 'Use';
+  String get walletUse => 'Gamitin';
 
   @override
-  String get walletGcToSend => 'GC to send';
+  String get walletGcToSend => 'GC na ipapadala';
 
   @override
   String get walletMax => 'MAX';
 
   @override
-  String get walletNoteOptional => 'Note (optional)';
+  String get walletNoteOptional => 'Note (opsyonal)';
 
   @override
-  String get walletCoinSend => 'Send GET.coin';
+  String get walletCoinSend => 'Magpadala ng GET.coin';
 
   @override
   String get walletCoinSendNote =>
-      'The recipient is asked to accept first. Nothing leaves your wallet until they do.';
+      'Hihilingin muna sa tatanggap na tanggapin ito. Walang aalis sa wallet mo hangga\'t hindi nila ginagawa.';
 
   @override
-  String get walletSend => 'Send';
+  String get walletSend => 'Ipadala';
 
   @override
-  String get walletGcToBuy => 'GC to buy';
+  String get walletGcToBuy => 'GC na bibilhin';
 
   @override
-  String get walletGcToSell => 'GC to sell';
+  String get walletGcToSell => 'GC na ibebenta';
 
   @override
   String walletCoinBuyHelper(String balance, String coins) {
-    return 'GET.wallet $balance · up to $coins';
+    return 'GET.wallet $balance · hanggang $coins';
   }
 
   @override
-  String get walletYouPay => 'You pay';
+  String get walletYouPay => 'Babayaran mo';
 
   @override
-  String get walletYouReceive => 'You receive';
+  String get walletYouReceive => 'Matatanggap mo';
 
   @override
   String walletAtRate(String rate) {
-    return 'at $rate/GC';
+    return 'sa $rate/GC';
   }
 
   @override
-  String get walletCoinBuy => 'Buy GET.coin';
+  String get walletCoinBuy => 'Bumili ng GET.coin';
 
   @override
-  String get walletCoinSell => 'Sell GET.coin';
+  String get walletCoinSell => 'Magbenta ng GET.coin';
 
   @override
   String get walletCoinServerSettles =>
-      'The server settles at its own buy or sell price.';
+      'Sa sarili nitong buy o sell price nagse-settle ang server.';
 
   @override
-  String get walletTheRecipient => 'The recipient';
+  String get walletTheRecipient => 'Ang tatanggap';
 
   @override
-  String get walletTheRecipientLower => 'the recipient';
+  String get walletTheRecipientLower => 'ang tatanggap';
 
   @override
   String walletTransferCheckFailed(String who) {
-    return 'Couldn\'t check whether $who answered. Look in your wallet history before sending again.';
+    return 'Hindi ma-check kung sumagot si $who. Tingnan ang history ng wallet mo bago magpadala ulit.';
   }
 
   @override
   String walletTransferNoAnswer(String who) {
-    return '$who did not answer in time. No coins were sent.';
+    return 'Hindi sumagot si $who sa oras. Walang naipadalang coins.';
   }
 
   @override
   String get walletTransferCancelled =>
-      'Request cancelled. No coins were sent.';
+      'Kinansela ang request. Walang naipadalang coins.';
 
   @override
-  String get walletTransferCancelFailed => 'Couldn\'t cancel the request.';
+  String get walletTransferCancelFailed => 'Hindi makansela ang request.';
 
   @override
   String walletWaitingFor(String who) {
-    return 'Waiting for $who';
+    return 'Hinihintay si $who';
   }
 
   @override
@@ -3041,232 +3069,236 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String walletTransferNotified(String who, String coins) {
-    return '$who got a notification to accept $coins. Coins move only when they accept.';
+    return 'Nakatanggap si $who ng notification para tanggapin ang $coins. Gagalaw lang ang coins kapag tinanggap nila.';
   }
 
   @override
-  String get walletCancelling => 'Cancelling…';
+  String get walletCancelling => 'Kinakansela…';
 
   @override
-  String get walletCancelRequest => 'Cancel request';
+  String get walletCancelRequest => 'Kanselahin ang request';
 
   @override
   String get walletCoinAbovePeg =>
-      'Above the peg, buying costs the market price and selling pays the peg.';
+      'Kapag lampas sa peg, market price ang bili at peg ang bayad sa benta.';
 
   @override
   String get walletCoinBelowPeg =>
-      'Below the peg, selling pays the market price and buying costs the peg.';
+      'Kapag mas mababa sa peg, market price ang bayad sa benta at peg ang bili.';
 
   @override
   String get walletCoinFixedRate =>
-      'Fixed rate — set by admin, market pricing is off.';
+      'Fixed rate — itinakda ng admin, naka-off ang market pricing.';
 
   @override
   String walletCoinMarketRate(String base, String swing) {
-    return 'Market rate · base $base, moves at most ±$swing%';
+    return 'Market rate · base $base, gumagalaw nang hanggang ±$swing%';
   }
 
   @override
-  String get walletCoinWhatsMoving => 'What\'s moving the price';
+  String get walletCoinWhatsMoving => 'Ano ang nagpapagalaw sa presyo';
 
   @override
   String walletCoinSupply(String supply, String max, String left) {
-    return 'Coin supply: $supply of $max ($left left)';
+    return 'Supply ng coins: $supply sa $max ($left natitira)';
   }
 
   @override
   String get walletCoinChartBuilding =>
-      'Price chart builds as rates are recorded';
+      'Mabubuo ang price chart habang naitatala ang mga rate';
 
   @override
-  String get walletSignInToShowCode => 'Sign in to show your code';
+  String get walletSignInToShowCode => 'Mag-sign in para ipakita ang code mo';
 
   @override
-  String get walletQrSubjectCoin => 'My GET.coin code';
+  String get walletQrSubjectCoin => 'Ang GET.coin code ko';
 
   @override
-  String get walletQrSubjectPay => 'My GET.ride pay code';
+  String get walletQrSubjectPay => 'Ang GET.ride pay code ko';
 
   @override
-  String get walletMe => 'me';
+  String get walletMe => 'ako';
 
   @override
   String walletScanToSendCoin(String name) {
-    return 'Scan to send GET.coin to $name';
+    return 'I-scan para magpadala ng GET.coin kay $name';
   }
 
   @override
-  String get walletMyCode => 'My code';
+  String get walletMyCode => 'Code ko';
 
   @override
-  String get walletQrExpired => 'QR code expired';
+  String get walletQrExpired => 'Nag-expire ang QR code';
 
   @override
-  String get walletCodeExpired => 'This code has expired.';
+  String get walletCodeExpired => 'Nag-expire na ang code na ito.';
 
   @override
   String walletValidFor(String seconds) {
-    return 'Valid for ${seconds}s';
+    return 'Valid sa loob ng ${seconds}s';
   }
 
   @override
   String get walletAccountNo => 'Account no.';
 
   @override
-  String get walletCopy => 'Copy';
+  String get walletCopy => 'Kopyahin';
 
   @override
-  String get walletCopied => 'Copied';
+  String get walletCopied => 'Nakopya';
 
   @override
   String get walletQrReceiveNote =>
-      'Anyone who scans this in GET.ride sends you GET.coin. You accept each transfer before it arrives.';
+      'Sinumang mag-scan nito sa GET.ride ay magpapadala sa iyo ng GET.coin. Tatanggapin mo muna ang bawat transfer bago ito dumating.';
 
   @override
-  String get walletEnterSpecificAmount => 'Enter specific amount';
+  String get walletEnterSpecificAmount => 'Maglagay ng tiyak na halaga';
 
   @override
-  String get walletEnterNewAmount => 'Enter new amount';
+  String get walletEnterNewAmount => 'Maglagay ng bagong halaga';
 
   @override
-  String get walletRegenerate => 'Regenerate';
+  String get walletRegenerate => 'Gumawa ulit';
 
   @override
-  String get walletCancelAmount => 'Cancel amount';
+  String get walletCancelAmount => 'Alisin ang halaga';
 
   @override
-  String get walletConfirm => 'Confirm';
+  String get walletConfirm => 'Kumpirmahin';
 
   @override
-  String get walletHowToPay => 'How to pay';
+  String get walletHowToPay => 'Paano magbayad';
 
   @override
-  String get walletGotIt => 'Got it';
+  String get walletGotIt => 'Sige';
 
   @override
-  String get walletOwnCode => 'That is your own code.';
+  String get walletOwnCode => 'Sarili mong code iyan.';
 
   @override
   String get walletFlashlightUnavailable =>
-      'The flashlight isn\'t available right now.';
+      'Hindi available ang flashlight ngayon.';
 
   @override
-  String get walletNoFlashlight => 'No flashlight on this device';
+  String get walletNoFlashlight => 'Walang flashlight ang device na ito';
 
   @override
-  String get walletFlashlightOff => 'Turn flashlight off';
+  String get walletFlashlightOff => 'I-off ang flashlight';
 
   @override
-  String get walletFlashlightOn => 'Turn flashlight on';
+  String get walletFlashlightOn => 'I-on ang flashlight';
 
   @override
   String get walletCameraOff =>
-      'Camera access is off. Allow it in your settings to scan, or enter the code below.';
+      'Naka-off ang access sa camera. Payagan ito sa settings mo para mag-scan, o ilagay ang code sa ibaba.';
 
   @override
   String get walletCameraUnavailable =>
-      'The camera is not available here. Enter the code below instead.';
+      'Hindi available ang camera dito. Ilagay na lang ang code sa ibaba.';
 
   @override
-  String get walletScanHint => 'Point the camera at a GET.ride QR code.';
+  String get walletScanHint => 'Itutok ang camera sa isang GET.ride QR code.';
 
   @override
-  String get walletPasteCode => 'Or paste a code';
+  String get walletPasteCode => 'O i-paste ang code';
 
   @override
-  String get walletContinue => 'Continue';
+  String get walletContinue => 'Magpatuloy';
 
   @override
-  String get accountInviteFriends => 'Invite friends';
+  String get accountInviteFriends => 'Mag-imbita ng mga kaibigan';
 
   @override
-  String get accountSignInToInviteFriends => 'Sign in to invite friends';
+  String get accountSignInToInviteFriends =>
+      'Mag-sign in para mag-imbita ng mga kaibigan';
 
   @override
-  String get accountYourReferralCode => 'Your referral code';
+  String get accountYourReferralCode => 'Ang referral code mo';
 
   @override
-  String get accountFriendsJoinedOne => '1 friend joined with your code';
+  String get accountFriendsJoinedOne =>
+      '1 kaibigan ang sumali gamit ang code mo';
 
   @override
   String accountFriendsJoined(String count) {
-    return '$count friends joined with your code';
+    return '$count kaibigan ang sumali gamit ang code mo';
   }
 
   @override
-  String get accountCopyCode => 'Copy code';
+  String get accountCopyCode => 'Kopyahin ang code';
 
   @override
-  String get accountReferralCodeCopied => 'Referral code copied';
+  String get accountReferralCodeCopied => 'Nakopya ang referral code';
 
   @override
-  String get accountCopyInvite => 'Copy invite';
+  String get accountCopyInvite => 'Kopyahin ang imbitasyon';
 
   @override
-  String get accountInviteCopied => 'Invite copied, paste it to a friend';
+  String get accountInviteCopied =>
+      'Nakopya ang imbitasyon, i-paste ito sa kaibigan';
 
   @override
-  String get accountShareInvite => 'Share invite';
+  String get accountShareInvite => 'I-share ang imbitasyon';
 
   @override
-  String get accountJoinMeSubject => 'Join me on GET.ride';
+  String get accountJoinMeSubject => 'Sumali ka sa akin sa GET.ride';
 
   @override
-  String get accountReferred => 'Referred';
+  String get accountReferred => 'Na-refer';
 
   @override
   String accountInvitedBy(String name) {
-    return 'Invited by $name';
+    return 'Inimbitahan ni $name';
   }
 
   @override
   String accountJoinedWithCode(String code) {
-    return 'Joined with code $code';
+    return 'Sumali gamit ang code $code';
   }
 
   @override
   String get accountPosterBody =>
-      'Sign up with this code and we both earn bonus GET.coin to spend on rides.';
+      'Mag-sign up gamit ang code na ito at pareho tayong makakakuha ng bonus na GET.coin na magagamit sa mga ride.';
 
   @override
-  String get accountPosterForYou => 'for you';
+  String get accountPosterForYou => 'para sa iyo';
 
   @override
-  String get accountPosterForYourFriend => 'for your friend';
+  String get accountPosterForYourFriend => 'para sa kaibigan mo';
 
   @override
   String accountPosterForName(String name) {
-    return 'for $name';
+    return 'para kay $name';
   }
 
   @override
-  String get accountPosterYourReferralCode => 'YOUR REFERRAL CODE';
+  String get accountPosterYourReferralCode => 'ANG REFERRAL CODE MO';
 
   @override
-  String get accountPosterScan => 'Scan to download GET.ride & join';
+  String get accountPosterScan =>
+      'I-scan para i-download ang GET.ride at sumali';
 
   @override
-  String get accountYourInviteCard => 'Your invite card';
+  String get accountYourInviteCard => 'Ang invite card mo';
 
   @override
   String get accountInviteCardHint =>
-      'Share it on WhatsApp or Instagram. Friends scan the QR to get the app with your code.';
+      'I-share ito sa WhatsApp o Instagram. I-scan ng mga kaibigan ang QR para makuha ang app gamit ang code mo.';
 
   @override
-  String get accountShareCard => 'Share card';
+  String get accountShareCard => 'I-share ang card';
 
   @override
-  String get accountSaveCard => 'Save card';
+  String get accountSaveCard => 'I-save ang card';
 
   @override
   String get accountProfile => 'Profile';
 
   @override
-  String get accountNotSet => 'Not set';
+  String get accountNotSet => 'Hindi nakatakda';
 
   @override
-  String get accountAddYourName => 'Add your name';
+  String get accountAddYourName => 'Ilagay ang pangalan mo';
 
   @override
   String accountAccountId(String id) {
@@ -3275,7 +3307,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String accountReferredBy(String name) {
-    return 'Referred by $name';
+    return 'Ni-refer ni $name';
   }
 
   @override
@@ -3283,12 +3315,12 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String accountRideCount(String count) {
-    return '$count rides';
+    return '$count ride';
   }
 
   @override
   String accountYourRating(String rating) {
-    return 'Your rating: $rating';
+    return 'Ang rating mo: $rating';
   }
 
   @override
@@ -3301,74 +3333,74 @@ class AppLocalizationsFil extends AppLocalizations {
   String get accountEmail => 'Email';
 
   @override
-  String get accountSectionIdentity => 'Identity';
+  String get accountSectionIdentity => 'Pagkakakilanlan';
 
   @override
-  String get accountCountry => 'Country';
+  String get accountCountry => 'Bansa';
 
   @override
   String get accountIdPassportNo => 'ID / passport no.';
 
   @override
-  String get accountAddressFromId => 'Address (from your ID)';
+  String get accountAddressFromId => 'Address (mula sa ID mo)';
 
   @override
   String get accountAddress => 'Address';
 
   @override
-  String get accountCurrentAddress => 'Current address';
+  String get accountCurrentAddress => 'Kasalukuyang address';
 
   @override
-  String get accountSectionSecurity => 'Security';
+  String get accountSectionSecurity => 'Seguridad';
 
   @override
-  String get accountSetSignInPin => 'Set sign-in PIN';
+  String get accountSetSignInPin => 'Itakda ang sign-in PIN';
 
   @override
-  String get accountChangeSignInPin => 'Change sign-in PIN';
+  String get accountChangeSignInPin => 'Palitan ang sign-in PIN';
 
   @override
-  String get accountChangePhoneNumber => 'Change phone number';
+  String get accountChangePhoneNumber => 'Palitan ang phone number';
 
   @override
-  String get accountEditProfile => 'Edit profile';
+  String get accountEditProfile => 'I-edit ang profile';
 
   @override
-  String get accountSignOut => 'Sign out';
+  String get accountSignOut => 'Mag-sign out';
 
   @override
-  String get accountConfirmNewNumber => 'Confirm your new number';
+  String get accountConfirmNewNumber => 'Kumpirmahin ang bago mong numero';
 
   @override
-  String get accountYourTeam => 'Your team';
+  String get accountYourTeam => 'Ang team mo';
 
   @override
   String accountPhoneProposalBody(String by, String phone) {
-    return '$by proposed $phone as your new mobile number. Only you can change your sign-in number — confirm it with a code texted to the new number. Your current number keeps working until you do.';
+    return 'Iminungkahi ni $by ang $phone bilang bago mong mobile number. Ikaw lang ang makakapagpalit ng sign-in number mo — kumpirmahin ito gamit ang code na ite-text sa bagong numero. Gagana pa rin ang kasalukuyan mong numero hanggang gawin mo ito.';
   }
 
   @override
-  String get accountNotNow => 'Not now';
+  String get accountNotNow => 'Hindi muna';
 
   @override
-  String get accountConfirmNumber => 'Confirm number';
+  String get accountConfirmNumber => 'Kumpirmahin ang numero';
 
   @override
-  String get accountSignOutQuestion => 'Sign out?';
+  String get accountSignOutQuestion => 'Mag-sign out?';
 
   @override
   String get accountSignOutBody =>
-      'You will need your phone number and PIN to sign in again.';
+      'Kakailanganin mo ang phone number at PIN mo para mag-sign in ulit.';
 
   @override
-  String get accountCancel => 'Cancel';
+  String get accountCancel => 'Kanselahin';
 
   @override
   String get accountTitle => 'Account';
 
   @override
   String accountYourCode(String code) {
-    return 'Your code $code';
+    return 'Ang code mo $code';
   }
 
   @override
@@ -3378,837 +3410,845 @@ class AppLocalizationsFil extends AppLocalizations {
   String get accountDispatch => 'Dispatch';
 
   @override
-  String get accountDeleteAccount => 'Delete account';
+  String get accountDeleteAccount => 'Burahin ang account';
 
   @override
-  String get accountUserGuide => 'User guide';
+  String get accountUserGuide => 'Gabay sa paggamit';
 
   @override
-  String get accountSearchGuide => 'Search the guide';
+  String get accountSearchGuide => 'Hanapin sa gabay';
 
   @override
   String accountGuideNoMatch(String query) {
-    return 'Nothing matches \"$query\".';
+    return 'Walang tumutugma sa \"$query\".';
   }
 
   @override
-  String get accountEnterName => 'Enter a name';
+  String get accountEnterName => 'Maglagay ng pangalan';
 
   @override
-  String get accountEnterPhone => 'Enter a phone number';
+  String get accountEnterPhone => 'Maglagay ng phone number';
 
   @override
-  String get accountEnterFullPhone => 'Enter a full phone number';
+  String get accountEnterFullPhone => 'Maglagay ng buong phone number';
 
   @override
-  String get accountAddContact => 'Add contact';
+  String get accountAddContact => 'Magdagdag ng contact';
 
   @override
-  String get accountEditContact => 'Edit contact';
+  String get accountEditContact => 'I-edit ang contact';
 
   @override
-  String get accountContacts => 'Contacts';
+  String get accountContacts => 'Mga contact';
 
   @override
   String get accountContactNoPhone =>
-      'The selected contact has no phone number.';
+      'Walang phone number ang napiling contact.';
 
   @override
   String get accountContactsOpenFailed =>
-      'Couldn\'t open your contacts. Please try again.';
+      'Hindi mabuksan ang mga contact mo. Pakisubukan ulit.';
 
   @override
-  String get accountName => 'Name';
+  String get accountName => 'Pangalan';
 
   @override
   String get accountPhone => 'Phone';
 
   @override
-  String get accountSave => 'Save';
+  String get accountSave => 'I-save';
 
   @override
-  String get accountDeleteContactQuestion => 'Delete contact?';
+  String get accountDeleteContactQuestion => 'Burahin ang contact?';
 
   @override
   String accountDeleteContactBody(String name) {
-    return '$name will no longer be told about your trips in an emergency.';
+    return 'Hindi na sasabihan si $name tungkol sa mga biyahe mo sa oras ng emergency.';
   }
 
   @override
-  String get accountDelete => 'Delete';
+  String get accountDelete => 'Burahin';
 
   @override
-  String get accountEmergencyContacts => 'Emergency contacts';
+  String get accountEmergencyContacts => 'Mga emergency contact';
 
   @override
-  String get accountNoEmergencyContacts => 'No emergency contacts';
+  String get accountNoEmergencyContacts => 'Walang emergency contact';
 
   @override
   String get accountNoEmergencyContactsBody =>
-      'Add people we can share your trip with in an emergency.';
+      'Magdagdag ng mga taong mapagbabahagian namin ng biyahe mo sa oras ng emergency.';
 
   @override
   String accountCallName(String name) {
-    return 'Call $name';
+    return 'Tawagan si $name';
   }
 
   @override
   String accountDeleteName(String name) {
-    return 'Delete $name';
+    return 'Burahin si $name';
   }
 
   @override
-  String get accountShareTripsAutomatically => 'Share my trips automatically';
+  String get accountShareTripsAutomatically =>
+      'Awtomatikong i-share ang mga biyahe ko';
 
   @override
   String get accountShareTripsBody =>
-      'When a trip starts, your contacts get its live link by SMS or WhatsApp.';
+      'Kapag nagsimula ang biyahe, makukuha ng mga contact mo ang live link nito sa SMS o WhatsApp.';
 
   @override
-  String get accountNewPicture => 'New picture';
+  String get accountNewPicture => 'Bagong picture';
 
   @override
   String get accountNewPictureBeingMade =>
-      'Your new picture is being made. It shows on your profile when it is ready.';
+      'Ginagawa na ang bago mong picture. Lalabas ito sa profile mo kapag handa na.';
 
   @override
-  String get accountAskNewPicture => 'Ask for a new picture';
+  String get accountAskNewPicture => 'Humiling ng bagong picture';
 
   @override
   String get accountNewPictureBody =>
-      'Your picture is made from your verified photo, and your face stays as it is. Tell us what to change about the clothes, background or framing. You can ask once every 24 hours.';
+      'Ginagawa ang picture mo mula sa beripikadong photo mo, at mananatili ang mukha mo. Sabihin sa amin kung ano ang babaguhin sa damit, background o framing. Puwede kang humiling isang beses kada 24 oras.';
 
   @override
-  String get accountWhatShouldChange => 'What should change? (optional)';
+  String get accountWhatShouldChange => 'Ano ang dapat baguhin? (opsyonal)';
 
   @override
   String get accountWhatShouldChangeHint =>
-      'For example: a lighter shirt, straighten the collar';
+      'Halimbawa: mas maliwanag na damit, ayusin ang kwelyo';
 
   @override
-  String get accountSend => 'Send';
+  String get accountSend => 'Ipadala';
 
   @override
-  String get accountAddCurrentAddress => 'Add current address';
+  String get accountAddCurrentAddress => 'Idagdag ang kasalukuyang address';
 
   @override
-  String get accountChangeCurrentAddress => 'Change current address';
+  String get accountChangeCurrentAddress => 'Palitan ang kasalukuyang address';
 
   @override
   String get accountCurrentAddressBody =>
-      'Where you live now, if it is not the address on your ID. Your ID address stays as it is.';
+      'Kung saan ka nakatira ngayon, kung hindi ito ang address sa ID mo. Mananatili ang address sa ID mo.';
 
   @override
-  String get accountProfilePhotoUpdated => 'Profile photo updated';
+  String get accountProfilePhotoUpdated => 'Na-update ang profile photo';
 
   @override
-  String get accountIdentityVerified => 'Identity verified.';
+  String get accountIdentityVerified => 'Beripikado ang pagkakakilanlan.';
 
   @override
   String get accountIdBeingReviewed =>
-      'Thanks — your ID is being reviewed. We will let you know shortly.';
+      'Salamat — sinusuri ang ID mo. Sasabihan ka namin sa lalong madaling panahon.';
 
   @override
-  String get accountIdPhotoSaved => 'ID photo saved';
+  String get accountIdPhotoSaved => 'Na-save ang photo ng ID';
 
   @override
-  String get accountAddPhoto => 'Add photo';
+  String get accountAddPhoto => 'Magdagdag ng photo';
 
   @override
-  String get accountChangePhoto => 'Change photo';
+  String get accountChangePhoto => 'Palitan ang photo';
 
   @override
-  String get accountIdentityLocked => 'Name, ID number and photo are locked';
+  String get accountIdentityLocked =>
+      'Naka-lock ang pangalan, ID number at photo';
 
   @override
   String get accountIdentityLockedBody =>
-      'You are an approved partner. Contact support to change them.';
+      'Aprubadong partner ka. Kontakin ang support para baguhin ang mga ito.';
 
   @override
-  String get accountFullName => 'Full name';
+  String get accountFullName => 'Buong pangalan';
 
   @override
-  String get accountEmailOptional => 'Email (optional)';
+  String get accountEmailOptional => 'Email (opsyonal)';
 
   @override
   String get accountMobileNumber => 'Mobile number';
 
   @override
-  String get accountSelectCountry => 'Select country';
+  String get accountSelectCountry => 'Pumili ng bansa';
 
   @override
-  String get accountPhotographId => 'Photograph passport or ID';
+  String get accountPhotographId => 'Kunan ng photo ang passport o ID';
 
   @override
-  String get accountRetakeIdPhoto => 'Retake ID photo';
+  String get accountRetakeIdPhoto => 'Kunan ulit ang photo ng ID';
 
   @override
   String get accountPassportIdNumber => 'Passport / ID number';
 
   @override
-  String get accountAsPrintedOnId => 'As printed on your ID';
+  String get accountAsPrintedOnId => 'Ayon sa nakasulat sa ID mo';
 
   @override
   String get accountAddressFromIdHelper =>
-      'From your ID. If you live somewhere else, add it below.';
+      'Mula sa ID mo. Kung sa ibang lugar ka nakatira, idagdag ito sa ibaba.';
 
   @override
-  String get accountCurrentAddressOptional => 'Current address (optional)';
+  String get accountCurrentAddressOptional => 'Kasalukuyang address (opsyonal)';
 
   @override
   String get accountCurrentAddressHint =>
-      'Where you live now, if not the address on your ID';
+      'Kung saan ka nakatira ngayon, kung hindi ito ang address sa ID mo';
 
   @override
-  String get accountSearchCountry => 'Search country';
+  String get accountSearchCountry => 'Hanapin ang bansa';
 
   @override
   String accountNoCountriesMatch(String query) {
-    return 'No countries match \"$query\".';
+    return 'Walang bansang tumutugma sa \"$query\".';
   }
 
   @override
-  String get accountCodeSent => 'Code sent';
+  String get accountCodeSent => 'Naipadala ang code';
 
   @override
-  String get accountVerifyYourNumber => 'Verify your number';
+  String get accountVerifyYourNumber => 'I-verify ang numero mo';
 
   @override
   String accountDemoCodeIntro(String code) {
-    return 'Demo account. Enter the demo code ($code). No SMS is sent, and the account is reset every hour at :30.';
+    return 'Demo account. Ilagay ang demo code ($code). Walang SMS na ipinapadala, at nire-reset ang account bawat oras sa :30.';
   }
 
   @override
   String get accountEnterSmsCode =>
-      'Enter the 6-digit code sent by SMS to your number';
+      'Ilagay ang 6-digit na code na ipinadala sa SMS sa numero mo';
 
   @override
   String accountEnterSmsCodeTo(String phone) {
-    return 'Enter the 6-digit code sent by SMS to $phone';
+    return 'Ilagay ang 6-digit na code na ipinadala sa SMS sa $phone';
   }
 
   @override
-  String get accountVerify => 'Verify';
+  String get accountVerify => 'I-verify';
 
   @override
   String accountResendCodeIn(String seconds) {
-    return 'Resend code in ${seconds}s';
+    return 'Ipadala ulit ang code sa loob ng ${seconds}s';
   }
 
   @override
-  String get accountResendCode => 'Resend code';
+  String get accountResendCode => 'Ipadala ulit ang code';
 
   @override
   String get accountWelcomeBack => 'Welcome back';
 
   @override
   String accountEnterPinFor(String phone) {
-    return 'Enter the 6-digit PIN for $phone';
+    return 'Ilagay ang 6-digit na PIN para sa $phone';
   }
 
   @override
-  String get accountSignIn => 'Sign in';
+  String get accountSignIn => 'Mag-sign in';
 
   @override
-  String get accountSignInWithSmsInstead => 'Sign in with an SMS code instead';
+  String get accountSignInWithSmsInstead =>
+      'Mag-sign in gamit ang SMS code na lang';
 
   @override
-  String get accountForgotPin => 'Forgot PIN? Verify by SMS';
+  String get accountForgotPin => 'Nakalimutan ang PIN? Mag-verify sa SMS';
 
   @override
-  String get accountSignInWithYourNumber => 'Sign in with your number';
+  String get accountSignInWithYourNumber => 'Mag-sign in gamit ang numero mo';
 
   @override
-  String get accountUseDifferentNumber => 'Use a different number';
+  String get accountUseDifferentNumber => 'Gumamit ng ibang numero';
 
   @override
   String get accountPasskeyFailed =>
-      'The passkey could not be used. Sign in with your number instead.';
+      'Hindi magamit ang passkey. Mag-sign in na lang gamit ang numero mo.';
 
   @override
   String accountUsePasskeyAt(String host) {
-    return 'Use a passkey at $host';
+    return 'Gumamit ng passkey sa $host';
   }
 
   @override
-  String get accountContinueWithPasskey => 'Continue with passkey';
+  String get accountContinueWithPasskey => 'Magpatuloy gamit ang passkey';
 
   @override
-  String get accountDismiss => 'Dismiss';
+  String get accountDismiss => 'Isara';
 
   @override
   String get accountDriverSignupNote =>
-      'After your photo you will set up your partner account: ID, the service you offer and your documents.';
+      'Pagkatapos ng photo mo, ise-set up mo ang partner account mo: ID, serbisyong iniaalok mo at mga dokumento mo.';
 
   @override
-  String get accountPinMustBe6 => 'PIN must be 6 digits';
+  String get accountPinMustBe6 => 'Dapat 6 na digit ang PIN';
 
   @override
-  String get accountPinsDontMatch => 'PINs don\'t match';
+  String get accountPinsDontMatch => 'Hindi magkatugma ang mga PIN';
 
   @override
-  String get accountReferralNotFound => 'That referral code wasn\'t found.';
+  String get accountReferralNotFound =>
+      'Hindi nahanap ang referral code na iyon.';
 
   @override
-  String get accountReferralNotApplied =>
-      'The referral code couldn\'t be applied.';
+  String get accountReferralNotApplied => 'Hindi mailapat ang referral code.';
 
   @override
-  String get accountSetYourPin => 'Set your PIN';
+  String get accountSetYourPin => 'Itakda ang PIN mo';
 
   @override
   String get accountSetPinIntro =>
-      'Use this 6-digit PIN to sign in on any device. No SMS needed.';
+      'Gamitin ang 6-digit na PIN na ito para mag-sign in sa kahit anong device. Hindi na kailangan ng SMS.';
 
   @override
-  String get accountPassengerOrDriver => 'Are you a passenger or a driver?';
+  String get accountPassengerOrDriver => 'Pasahero ka ba o driver?';
 
   @override
-  String get accountPassenger => 'Passenger';
+  String get accountPassenger => 'Pasahero';
 
   @override
   String get accountDriver => 'Driver';
 
   @override
-  String get accountChangeModeLater => 'You can change the mode later';
+  String get accountChangeModeLater => 'Puwede mong palitan ang mode mamaya';
 
   @override
-  String get accountYourName => 'Your name';
+  String get accountYourName => 'Pangalan mo';
 
   @override
-  String get accountNewPin => 'New PIN';
+  String get accountNewPin => 'Bagong PIN';
 
   @override
-  String get accountConfirmPin => 'Confirm PIN';
+  String get accountConfirmPin => 'Kumpirmahin ang PIN';
 
   @override
-  String get accountReferralCodeOptional => 'Referral code (optional)';
+  String get accountReferralCodeOptional => 'Referral code (opsyonal)';
 
   @override
-  String get accountSavePin => 'Save PIN';
+  String get accountSavePin => 'I-save ang PIN';
 
   @override
-  String get accountNoSmsArriving => 'No SMS arriving?';
+  String get accountNoSmsArriving => 'Walang dumarating na SMS?';
 
   @override
-  String get accountSmsOfferText => 'Text ';
+  String get accountSmsOfferText => 'I-text ang ';
 
   @override
-  String get accountSmsOfferTo => ' to ';
+  String get accountSmsOfferTo => ' sa ';
 
   @override
-  String get accountSmsOfferEnd => ' and we\'ll text you back a sign-in code.';
+  String get accountSmsOfferEnd =>
+      ' at ite-text ka namin pabalik ng sign-in code.';
 
   @override
-  String get accountTextUsForCode => 'Text us for a code';
+  String get accountTextUsForCode => 'I-text kami para sa code';
 
   @override
   String accountOpenMessagesText(String keyword, String number) {
-    return 'Open your messages app and text $keyword to $number.';
+    return 'Buksan ang messages app mo at i-text ang $keyword sa $number.';
   }
 
   @override
   String get accountTextCodeOff =>
-      'This isn\'t available right now. Go back and use the code we text you.';
+      'Hindi ito available ngayon. Bumalik at gamitin ang code na ite-text namin sa iyo.';
 
   @override
   String accountTextCodeIntro(String phone, String length) {
-    return 'From the phone with $phone, send this text. We\'ll reply with a $length-digit code.';
+    return 'Mula sa phone na may $phone, ipadala ang text na ito. Sasagot kami ng $length-digit na code.';
   }
 
   @override
-  String get accountSmsSendLabel => 'Send';
+  String get accountSmsSendLabel => 'Ipadala';
 
   @override
-  String get accountSmsToLabel => 'To';
+  String get accountSmsToLabel => 'Sa';
 
   @override
-  String get accountOpenMessages => 'Open Messages';
+  String get accountOpenMessages => 'Buksan ang Messages';
 
   @override
-  String get accountCodeWeTexted => 'Code we texted you';
+  String get accountCodeWeTexted => 'Code na tinext namin sa iyo';
 
   @override
   String accountTextCodeOnlyFor(String phone) {
-    return 'The code only works for $phone. Standard SMS rates apply.';
+    return 'Para lang sa $phone gagana ang code. May standard na SMS rate.';
   }
 
   @override
   String accountCopyValue(String value) {
-    return 'Copy $value';
+    return 'Kopyahin ang $value';
   }
 
   @override
-  String get accountEnterValidPhone => 'Enter a valid phone number.';
+  String get accountEnterValidPhone => 'Maglagay ng valid na phone number.';
 
   @override
   String get accountDeleted =>
-      'This account has been deleted. Contact support to restore it.';
+      'Binura na ang account na ito. Kontakin ang support para maibalik ito.';
 
   @override
-  String get accountTryAnotherNumber => 'Try another number';
+  String get accountTryAnotherNumber => 'Sumubok ng ibang numero';
 
   @override
-  String get accountCreateNewAccount => 'Create a new account?';
+  String get accountCreateNewAccount => 'Gumawa ng bagong account?';
 
   @override
   String get accountNumberNotRecognised =>
-      'We don\'t recognise this number. We\'ll text a 6-digit code to:';
+      'Hindi namin kilala ang numerong ito. Magte-text kami ng 6-digit na code sa:';
 
   @override
-  String get accountSignUpSendCode => 'Sign up & send code';
+  String get accountSignUpSendCode => 'Mag-sign up at ipadala ang code';
 
   @override
-  String get accountJoinViaPhone => 'Join us via phone number';
+  String get accountJoinViaPhone => 'Sumali gamit ang phone number';
 
   @override
-  String get accountBack => 'Back';
+  String get accountBack => 'Bumalik';
 
   @override
   String get accountConnectionDiagnostics => 'Connection diagnostics';
 
   @override
   String get accountSignInOrCreate =>
-      'Sign in or create your account with your mobile number';
+      'Mag-sign in o gumawa ng account gamit ang mobile number mo';
 
   @override
-  String get accountNext => 'Next';
+  String get accountNext => 'Susunod';
 
   @override
-  String get accountClear => 'Clear';
+  String get accountClear => 'I-clear';
 
   @override
-  String get accountSlideFairTitle => 'Your app for fair rides';
+  String get accountSlideFairTitle => 'Ang app mo para sa patas na ride';
 
   @override
   String get accountSlideFairBody =>
-      'Choose the ride and the price that suit you';
+      'Piliin ang ride at presyong babagay sa iyo';
 
   @override
-  String get accountSlideSafetyTitle => 'Your safety comes first';
+  String get accountSlideSafetyTitle => 'Kaligtasan mo ang una';
 
   @override
   String get accountSlideSafetyBody =>
-      'Only verified drivers.\nChoose yours by rating and more';
+      'Mga beripikadong driver lang.\nPumili ayon sa rating at iba pa';
 
   @override
-  String get accountTermsOfUse => 'Terms of Use';
+  String get accountTermsOfUse => 'Mga Tuntunin ng Paggamit';
 
   @override
-  String get accountPrivacyPolicy => 'Privacy Policy';
+  String get accountPrivacyPolicy => 'Patakaran sa Privacy';
 
   @override
   String accountSlideOf(String number, String total) {
-    return 'Slide $number of $total';
+    return 'Slide $number ng $total';
   }
 
   @override
-  String get accountContinueWithPhone => 'Continue with phone';
+  String get accountContinueWithPhone => 'Magpatuloy gamit ang phone';
 
   @override
-  String get accountTermsLead => 'Joining our app means you agree with our ';
+  String get accountTermsLead =>
+      'Ang pagsali sa app namin ay nangangahulugang sumasang-ayon ka sa aming ';
 
   @override
-  String get accountTermsAnd => ' and ';
+  String get accountTermsAnd => ' at ';
 
   @override
-  String get accountYourRideYourWay => 'Your ride, your way.';
+  String get accountYourRideYourWay => 'Ride mo, sa paraan mo.';
 
   @override
-  String get accountYoureVerifiedDot => 'You\'re verified.';
+  String get accountYoureVerifiedDot => 'Beripikado ka na.';
 
   @override
   String get accountIdWithTeam =>
-      'Thanks. Your ID is with our team for a quick check.';
+      'Salamat. Nasa team namin ang ID mo para sa mabilisang pagsusuri.';
 
   @override
-  String get accountVerifyYourIdentity => 'Verify your identity';
+  String get accountVerifyYourIdentity => 'I-verify ang pagkakakilanlan mo';
 
   @override
   String get accountIdEveryAccountVerified =>
-      'Every account is verified before it can book or drive.';
+      'Bawat account ay bineberipika bago makapag-book o makapag-drive.';
 
   @override
   String get accountIdVerifyNowBook =>
-      'Verify now and you can book from day one.';
+      'Mag-verify ngayon at makakapag-book ka mula sa unang araw.';
 
   @override
-  String get accountIdTakesAMinute => 'It takes about a minute.';
+  String get accountIdTakesAMinute => 'Mga isang minuto lang ito.';
 
   @override
-  String get accountIdStepPassport => 'A photo of your passport';
+  String get accountIdStepPassport => 'Photo ng passport mo';
 
   @override
-  String get accountIdStepMyKadOrPassport =>
-      'A photo of your MyKad or passport';
+  String get accountIdStepMyKadOrPassport => 'Photo ng MyKad o passport mo';
 
   @override
-  String get accountIdStepMyKadBack => 'The back of your MyKad';
+  String get accountIdStepMyKadBack => 'Likod ng MyKad mo';
 
   @override
   String get accountIdStepSelfie =>
-      'A live selfie in 3 quick steps: look at the camera, one move, then hold the phone further away. The last photo becomes your profile picture.';
+      'Live selfie sa 3 mabilis na hakbang: tumingin sa camera, isang galaw, tapos ilayo ang phone. Ang huling photo ang magiging profile picture mo.';
 
   @override
   String get accountIdCheckedBy =>
-      'Checked by GET.eKYC. Your ID is seen only by GET.ride\'s team, and the photos are kept 7 days to improve the checks.';
+      'Sinuri ng GET.eKYC. Ang team lang ng GET.ride ang nakakakita ng ID mo, at itinatago ang mga photo nang 7 araw para mapahusay ang pagsusuri.';
 
   @override
-  String get accountStart => 'Start';
+  String get accountStart => 'Simulan';
 
   @override
-  String get accountSkipForNow => 'Skip for now';
+  String get accountSkipForNow => 'Laktawan muna';
 
   @override
-  String get accountYoureVerified => 'You\'re verified';
+  String get accountYoureVerified => 'Beripikado ka na';
 
   @override
-  String get accountFilledFromId => 'We filled these in from your ID.';
+  String get accountFilledFromId => 'Pinunan namin ang mga ito mula sa ID mo.';
 
   @override
   String get accountStepBackPhoto =>
-      'Your step-back photo is now your profile picture.';
+      'Ang step-back photo mo na ngayon ang profile picture mo.';
 
   @override
   String get accountSavedToProfileLocked =>
-      'Saved to your profile. Your ID, date of birth and gender can only be changed by our team.';
+      'Na-save sa profile mo. Ang team lang namin ang makakapagpalit ng ID, petsa ng kapanganakan at kasarian mo.';
 
   @override
   String get accountContinuePartnerRegistration =>
-      'Continue to partner registration';
+      'Magpatuloy sa partner registration';
 
   @override
-  String get accountStartBooking => 'Start booking';
+  String get accountStartBooking => 'Magsimulang mag-book';
 
   @override
-  String get accountSentForReview => 'Sent for review';
+  String get accountSentForReview => 'Ipinadala para suriin';
 
   @override
   String get accountReviewBodyDriver =>
-      'Our team checks IDs quickly and we\'ll let you know. You can look around the app, but you can go online once you\'re verified.';
+      'Mabilis na sinusuri ng team namin ang mga ID at sasabihan ka namin. Puwede kang mag-explore sa app, pero makakapag-online ka lang kapag beripikado ka na.';
 
   @override
   String get accountReviewBodyRider =>
-      'Our team checks IDs quickly and we\'ll let you know. You can look around the app, but booking opens once you\'re verified.';
+      'Mabilis na sinusuri ng team namin ang mga ID at sasabihan ka namin. Puwede kang mag-explore sa app, pero magbubukas ang booking kapag beripikado ka na.';
 
   @override
-  String get accountSavedToProfile => 'Saved to your profile';
+  String get accountSavedToProfile => 'Na-save sa profile mo';
 
   @override
-  String get accountLookAround => 'Look around';
+  String get accountLookAround => 'Mag-explore muna';
 
   @override
-  String get accountClose => 'Close';
+  String get accountClose => 'Isara';
 
   @override
   String get accountIdNumber => 'ID number';
 
   @override
-  String get accountDateOfBirth => 'Date of birth';
+  String get accountDateOfBirth => 'Petsa ng kapanganakan';
 
   @override
-  String get accountGender => 'Gender';
+  String get accountGender => 'Kasarian';
 
   @override
-  String get accountMale => 'Male';
+  String get accountMale => 'Lalaki';
 
   @override
-  String get accountFemale => 'Female';
+  String get accountFemale => 'Babae';
 
   @override
-  String get accountNationality => 'Nationality';
+  String get accountNationality => 'Nasyonalidad';
 
   @override
-  String get accountVerifyLater => 'Verify later?';
+  String get accountVerifyLater => 'Mag-verify mamaya?';
 
   @override
   String get accountVerifyLaterBody =>
-      'You can look around the app, but booking a ride and driving stay locked until your ID is verified. You can verify any time from Book or Drive.';
+      'Puwede kang mag-explore sa app, pero mananatiling naka-lock ang pag-book ng ride at pag-drive hanggang ma-verify ang ID mo. Puwede kang mag-verify anumang oras mula sa Book o Drive.';
 
   @override
-  String get accountLater => 'Later';
+  String get accountLater => 'Mamaya';
 
   @override
-  String get accountVerifyNow => 'Verify now';
+  String get accountVerifyNow => 'Mag-verify ngayon';
 
   @override
-  String get accountSkip => 'Skip';
+  String get accountSkip => 'Laktawan';
 
   @override
-  String get accountAddProfilePhoto => 'Add a profile photo';
+  String get accountAddProfilePhoto => 'Magdagdag ng profile photo';
 
   @override
-  String get accountPhotoDriversNeedOne => 'Drivers need one to be approved.';
+  String get accountPhotoDriversNeedOne =>
+      'Kailangan ito ng mga driver para maaprubahan.';
 
   @override
   String get accountPhotoBody =>
-      'Drivers and passengers see it on your trips. Good lighting, no hat or sunglasses, and fill the frame with your face.';
+      'Nakikita ito ng mga driver at pasahero sa mga biyahe mo. Maliwanag na ilaw, walang sombrero o sunglasses, at punuin ng mukha mo ang frame.';
 
   @override
-  String get accountTakeSelfie => 'Take a selfie';
+  String get accountTakeSelfie => 'Mag-selfie';
 
   @override
-  String get accountTakeNewSelfie => 'Take a new selfie';
+  String get accountTakeNewSelfie => 'Mag-selfie ulit';
 
   @override
-  String get accountContinue => 'Continue';
+  String get accountContinue => 'Magpatuloy';
 
   @override
   String get safetyDriverRecordingNotice =>
-      'Your driver is recording audio for safety';
+      'Nagre-record ng audio ang driver mo para sa kaligtasan';
 
   @override
   String get safetyDriverRecordingNoticeOther =>
-      'The driver is recording audio for safety';
+      'Nagre-record ng audio ang driver para sa kaligtasan';
 
   @override
   String get safetyPrivacyNotice => 'Privacy Notice';
 
   @override
-  String get safetyLearnMore => 'Learn more';
+  String get safetyLearnMore => 'Alamin pa';
 
   @override
   String get safetySosIntro =>
-      'Whichever you choose, GET.ride\'s safety team is told where you are.';
+      'Anuman ang piliin mo, sasabihan ang safety team ng GET.ride kung nasaan ka.';
 
   @override
-  String get safetySosAlertTeam => 'Alert the GET.ride safety team';
+  String get safetySosAlertTeam => 'Alertuhin ang safety team ng GET.ride';
 
   @override
   String get safetySosAlertTeamSub =>
-      'They see your trip and location, and get in touch';
+      'Makikita nila ang biyahe at lokasyon mo, at kokontakin ka nila';
 
   @override
   String safetySosCall(String number) {
-    return 'Call $number';
+    return 'Tawagan ang $number';
   }
 
   @override
-  String get safetySosCallSub => 'Police, ambulance and fire';
+  String get safetySosCallSub => 'Pulis, ambulansya at bumbero';
 
   @override
-  String get safetySosContacts => 'Alert my emergency contacts';
+  String get safetySosContacts => 'Alertuhin ang mga emergency contact ko';
 
   @override
-  String get safetySosSmsLocation => 'SMS with your location';
+  String get safetySosSmsLocation => 'SMS na may lokasyon mo';
 
   @override
   String get safetySosSmsLocationDriver =>
-      'SMS with your location, driver and car';
+      'SMS na may lokasyon mo, driver at kotse';
 
   @override
   String get safetySosTeamAlerted =>
-      'GET.ride\'s safety team has been alerted with your location.';
+      'Naalertuhan na ang safety team ng GET.ride kasama ang lokasyon mo.';
 
   @override
   String get safetySosTooltip => 'SOS · Emergency';
 
   @override
-  String get safetyNoContactsTitle => 'No emergency contacts';
+  String get safetyNoContactsTitle => 'Walang emergency contact';
 
   @override
   String get safetyNoContactsBody =>
-      'Add at least one trusted contact before using Emergency SOS.';
+      'Magdagdag ng kahit isang pinagkakatiwalaang contact bago gamitin ang Emergency SOS.';
 
   @override
-  String get safetyCancel => 'Cancel';
+  String get safetyCancel => 'Kanselahin';
 
   @override
-  String get safetyAddContact => 'Add contact';
+  String get safetyAddContact => 'Magdagdag ng contact';
 
   @override
-  String get safetySendSosTitle => 'Send Emergency SOS?';
+  String get safetySendSosTitle => 'Ipadala ang Emergency SOS?';
 
   @override
   String safetySendSosBodyOne(String count, String names) {
-    return 'We\'ll open Messages to alert $count contact ($names) with your location.';
+    return 'Bubuksan namin ang Messages para alertuhin ang $count contact ($names) kasama ang lokasyon mo.';
   }
 
   @override
   String safetySendSosBodyMany(String count, String names) {
-    return 'We\'ll open Messages to alert $count contacts ($names) with your location.';
+    return 'Bubuksan namin ang Messages para alertuhin ang $count contact ($names) kasama ang lokasyon mo.';
   }
 
   @override
-  String get safetySendSos => 'Send SOS';
+  String get safetySendSos => 'Ipadala ang SOS';
 
   @override
   String get safetyMessagesFailed =>
-      'Couldn\'t open Messages. Please contact your emergency contacts directly.';
+      'Hindi mabuksan ang Messages. Direktang kontakin ang mga emergency contact mo.';
 
   @override
-  String get safetyTitle => 'Safety';
+  String get safetyTitle => 'Kaligtasan';
 
   @override
-  String get safetyEmergencyContacts => 'Emergency contacts';
+  String get safetyEmergencyContacts => 'Mga emergency contact';
 
   @override
   String get safetyContactsSub =>
-      'They get an SMS with your location when you send an SOS.';
+      'Makakatanggap sila ng SMS na may lokasyon mo kapag nagpadala ka ng SOS.';
 
   @override
-  String get safetyContactsSubNone => 'No contacts yet. Add a trusted contact.';
+  String get safetyContactsSubNone =>
+      'Wala pang contact. Magdagdag ng pinagkakatiwalaang contact.';
 
   @override
   String get safetyContactsSubOne =>
-      '1 contact gets an SMS with your location when you send an SOS.';
+      '1 contact ang makakatanggap ng SMS na may lokasyon mo kapag nagpadala ka ng SOS.';
 
   @override
   String safetyContactsSubMany(String count) {
-    return '$count contacts get an SMS with your location when you send an SOS.';
+    return '$count contact ang makakatanggap ng SMS na may lokasyon mo kapag nagpadala ka ng SOS.';
   }
 
   @override
   String get safetyEmergencySos => 'Emergency SOS';
 
   @override
-  String get safetyAddContactToEnable => 'Add a contact to enable';
+  String get safetyAddContactToEnable => 'Magdagdag ng contact para ma-enable';
 
   @override
   String safetyImmediateDanger(String number) {
-    return 'In immediate danger, call $number.';
+    return 'Kung nasa agarang panganib, tumawag sa $number.';
   }
 
   @override
-  String get safetyAppOnly => 'Available in the phone app';
+  String get safetyAppOnly => 'Available sa phone app';
 
   @override
   String get safetyVoiceCompactSub =>
-      'Records trip audio, kept on your phone for 24 hours';
+      'Nire-record ang audio ng biyahe, itinatago sa phone mo nang 24 oras';
 
   @override
-  String get safetyVoiceSub => 'Record trip audio while you drive';
+  String get safetyVoiceSub =>
+      'I-record ang audio ng biyahe habang nagda-drive ka';
 
   @override
   String get safetyVoiceBody =>
-      'When on, trip audio is recorded with your phone\'s microphone once a ride starts. Recordings stay privately on your phone for 24 hours and are never accessible to you. They are only sent to our team if a ride is reported to support and an agent asks for them. While it records, your passenger sees \"Your driver is recording audio for safety\" on their trip screen.';
+      'Kapag naka-on, nire-record ang audio ng biyahe gamit ang mikropono ng phone mo kapag nagsimula ang ride. Pribadong nananatili sa phone mo ang mga recording nang 24 oras at hindi mo kailanman maa-access. Ipinapadala lang ang mga ito sa team namin kung na-report sa support ang ride at hiningi ito ng isang agent. Habang nagre-record, makikita ng pasahero mo ang \"Nagre-record ng audio ang driver mo para sa kaligtasan\" sa trip screen niya.';
 
   @override
   String get safetyVoiceConsent =>
-      'By turning this on, you and your passengers agree to the processing of personal data for VoiceProtection, in line with the Privacy Notice.';
+      'Sa pag-on nito, sumasang-ayon ka at ang mga pasahero mo sa pagproseso ng personal na data para sa VoiceProtection, alinsunod sa Privacy Notice.';
 
   @override
-  String get safetyRiderAudioTitle => 'Turn on audio protection?';
+  String get safetyRiderAudioTitle => 'I-on ang audio protection?';
 
   @override
-  String get safetyNotNow => 'Not now';
+  String get safetyNotNow => 'Hindi muna';
 
   @override
-  String get safetyTurnOn => 'Turn on';
+  String get safetyTurnOn => 'I-on';
 
   @override
   String get safetyRiderAudioStaysOn =>
-      'Stays on for your next rides until you turn it off under Safety.';
+      'Mananatiling naka-on sa mga susunod mong ride hanggang i-off mo ito sa Kaligtasan.';
 
   @override
   String get safetyAudioProtection => 'Audio protection';
 
   @override
-  String get safetyRiderAudioSub => 'Record the trip when you ride';
+  String get safetyRiderAudioSub => 'I-record ang biyahe kapag sumasakay ka';
 
   @override
   String get safetyRiderAudioBody =>
-      'When on, the trip is recorded with your phone\'s microphone once your driver starts it. Recordings are encrypted, stay on your phone for the hours set where you ride (usually 24), and are never playable in the app. They are only sent to our team if a ride is reported to support and an agent asks for them. Your driver sees that audio protection is on.';
+      'Kapag naka-on, nire-record ang biyahe gamit ang mikropono ng phone mo kapag sinimulan ito ng driver mo. Naka-encrypt ang mga recording, nananatili sa phone mo nang ilang oras na itinakda kung saan ka sumasakay (karaniwang 24), at hindi kailanman mapapakinggan sa app. Ipinapadala lang ang mga ito sa team namin kung na-report sa support ang ride at hiningi ito ng isang agent. Nakikita ng driver mo na naka-on ang audio protection.';
 
   @override
-  String get safetyRiderAudioRecording => 'Audio protection recording';
+  String get safetyRiderAudioRecording => 'Nagre-record ang audio protection';
 
   @override
-  String get safetyPrivacyPolicy => 'Privacy Policy';
+  String get safetyPrivacyPolicy => 'Patakaran sa Privacy';
 
   @override
-  String get safetyLocationTitle => 'Background location is on';
+  String get safetyLocationTitle => 'Naka-on ang background location';
 
   @override
   String get safetyLocationBody =>
-      'An administrator has turned on background location for your account for a safety review. Your location may be shared with GET.ride while this is on.';
+      'In-on ng isang administrator ang background location sa account mo para sa safety review. Maaaring ma-share ang lokasyon mo sa GET.ride habang naka-on ito.';
 
   @override
   String get safetyOk => 'OK';
 
   @override
-  String get safetyLiveLocation => 'Live Location Active';
+  String get safetyLiveLocation => 'Aktibo ang Live Location';
 
   @override
-  String get safetyLocationOn => 'Background location: On';
+  String get safetyLocationOn => 'Background location: Naka-on';
 
   @override
   String get safetyLocationTurnedOn =>
-      'Turned on by GET.ride for a safety review. Contact support with any questions.';
+      'In-on ng GET.ride para sa safety review. Kontakin ang support kung may tanong.';
 
   @override
   String safetyLocationTurnedOnDate(String date) {
-    return 'Turned on by GET.ride for a safety review on $date. Contact support with any questions.';
+    return 'In-on ng GET.ride para sa safety review noong $date. Kontakin ang support kung may tanong.';
   }
 
   @override
   String get supportHelpAssistant => 'Help assistant';
 
   @override
-  String get supportHelpAssistantSub => 'Get an answer straight away';
+  String get supportHelpAssistantSub => 'Makakuha agad ng sagot';
 
   @override
   String get supportGetRideSupport => 'GET.ride support';
 
   @override
-  String get supportTitle => 'Help & support';
+  String get supportTitle => 'Tulong at support';
 
   @override
-  String get supportChatWithUs => 'Chat with us';
+  String get supportChatWithUs => 'Mag-chat sa amin';
 
   @override
-  String get supportEmptyTitle => 'How can we help?';
+  String get supportEmptyTitle => 'Paano kami makakatulong?';
 
   @override
   String get supportEmptyBody =>
-      'Start a chat and our support team will reply here.';
+      'Magsimula ng chat at sasagot dito ang support team namin.';
 
   @override
-  String get supportNoMessages => 'No messages yet';
+  String get supportNoMessages => 'Wala pang mensahe';
 
   @override
   String get supportHelpGreeting =>
-      'Hi! Ask me anything about GET.ride: booking, payments, your account or driving. I answer from our help articles.';
+      'Hi! Itanong mo sa akin ang kahit ano tungkol sa GET.ride: booking, bayad, account mo o pag-drive. Sumasagot ako mula sa mga help article namin.';
 
   @override
-  String get supportAskQuestion => 'Ask a question';
+  String get supportAskQuestion => 'Magtanong';
 
   @override
-  String get supportAsk => 'Ask';
+  String get supportAsk => 'Itanong';
 
   @override
-  String get supportHelpTentative => 'This might help:';
+  String get supportHelpTentative => 'Baka makatulong ito:';
 
   @override
   String get supportHelpNoted =>
-      'I\'ve passed your question on so we can add an answer.';
+      'Ipinasa ko ang tanong mo para makapagdagdag kami ng sagot.';
 
   @override
-  String get supportOpen => 'Open';
+  String get supportOpen => 'Buksan';
 
   @override
-  String get supportChatWithSupport => 'Chat with support';
+  String get supportChatWithSupport => 'Mag-chat sa support';
 
   @override
-  String get supportRelated => 'Related questions';
+  String get supportRelated => 'Mga kaugnay na tanong';
 
   @override
-  String get supportThanks => 'Thanks for your feedback.';
+  String get supportThanks => 'Salamat sa feedback mo.';
 
   @override
-  String get supportSorry => 'Sorry that didn’t help. What next?';
+  String get supportSorry =>
+      'Pasensya, hindi iyon nakatulong. Ano ang susunod?';
 
   @override
-  String get supportTryDifferently => 'Try asking differently';
+  String get supportTryDifferently => 'Subukang magtanong sa ibang paraan';
 
   @override
-  String get supportWasHelpful => 'Was this helpful?';
+  String get supportWasHelpful => 'Nakatulong ba ito?';
 
   @override
-  String get supportHelpful => 'Helpful';
+  String get supportHelpful => 'Nakatulong';
 
   @override
-  String get supportNotHelpful => 'Not helpful';
+  String get supportNotHelpful => 'Hindi nakatulong';
 
   @override
   String get supportChatTitle => 'Support chat';
@@ -4220,222 +4260,222 @@ class AppLocalizationsFil extends AppLocalizations {
   String get supportPhoto => '📷 Photo';
 
   @override
-  String get supportVideoTapToPlay => 'Video · tap to play';
+  String get supportVideoTapToPlay => 'Video · i-tap para i-play';
 
   @override
-  String get supportCallSupport => 'Call support';
+  String get supportCallSupport => 'Tawagan ang support';
 
   @override
-  String get supportSayHello => 'Say hello 👋';
+  String get supportSayHello => 'Mag-hello 👋';
 
   @override
-  String get supportSayHelloBody => 'Tell us what you need help with.';
+  String get supportSayHelloBody =>
+      'Sabihin sa amin kung saan mo kailangan ng tulong.';
 
   @override
   String get supportSupportName => 'Support';
 
   @override
-  String get supportAttach => 'Send a photo or video';
+  String get supportAttach => 'Magpadala ng photo o video';
 
   @override
-  String get supportTypeMessage => 'Type a message';
+  String get supportTypeMessage => 'Mag-type ng mensahe';
 
   @override
-  String get supportSend => 'Send';
+  String get supportSend => 'Ipadala';
 
   @override
-  String get supportRecordVoice => 'Record a voice note';
+  String get supportRecordVoice => 'Mag-record ng voice note';
 
   @override
-  String get supportCallUnavailable => 'This call is no longer available.';
+  String get supportCallUnavailable => 'Hindi na available ang tawag na ito.';
 
   @override
-  String get supportCallEnded => 'This call has ended.';
+  String get supportCallEnded => 'Natapos na ang tawag na ito.';
 
   @override
-  String get supportCallFromOtherDevice => 'Calling from another device';
+  String get supportCallFromOtherDevice => 'Tumatawag mula sa ibang device';
 
   @override
-  String get supportCallAnsweredElsewhere => 'Answered on another device';
+  String get supportCallAnsweredElsewhere => 'Sinagot sa ibang device';
 
   @override
   String get supportCallConnectFailed =>
-      'Couldn\'t connect the call. Please try again.';
+      'Hindi maikonekta ang tawag. Pakisubukan ulit.';
 
   @override
-  String get supportCallConnecting => 'Connecting…';
+  String get supportCallConnecting => 'Kumokonekta…';
 
   @override
-  String get supportClose => 'Close';
+  String get supportClose => 'Isara';
 
   @override
-  String get supportCallUnmute => 'Unmute';
+  String get supportCallUnmute => 'I-unmute';
 
   @override
-  String get supportCallMute => 'Mute';
+  String get supportCallMute => 'I-mute';
 
   @override
-  String get supportCallEnd => 'End';
+  String get supportCallEnd => 'Ibaba';
 
   @override
   String get supportCallSpeaker => 'Speaker';
 
   @override
-  String get supportCallPlaceFailed =>
-      'Couldn\'t place the call. Please try again.';
+  String get supportCallPlaceFailed => 'Hindi matawagan. Pakisubukan ulit.';
 
   @override
   String supportCallIsCalling(String name) {
-    return '$name is calling';
+    return 'Tumatawag si $name';
   }
 
   @override
   String get supportVoiceCall => 'Voice call';
 
   @override
-  String get supportDecline => 'Decline';
+  String get supportDecline => 'Tanggihan';
 
   @override
-  String get supportAnswer => 'Answer';
+  String get supportAnswer => 'Sagutin';
 
   @override
-  String get supportMicTitle => 'Allow microphone';
+  String get supportMicTitle => 'Payagan ang mikropono';
 
   @override
   String get supportMicAskCall =>
-      'Calls need your microphone. Tap Allow, then choose Allow when your phone asks.';
+      'Kailangan ng mikropono mo para sa mga tawag. I-tap ang Payagan, tapos piliin ang Allow kapag nagtanong ang phone mo.';
 
   @override
   String get supportMicAskVoice =>
-      'Voice notes need your microphone. Tap Allow, then choose Allow when your phone asks.';
+      'Kailangan ng mikropono mo para sa mga voice note. I-tap ang Payagan, tapos piliin ang Allow kapag nagtanong ang phone mo.';
 
   @override
   String get supportMicWebCall =>
-      'Calls need your microphone. Allow microphone for this site in your browser, then try again.';
+      'Kailangan ng mikropono mo para sa mga tawag. Payagan ang mikropono para sa site na ito sa browser mo, tapos subukan ulit.';
 
   @override
   String get supportMicWebVoice =>
-      'Voice notes need your microphone. Allow microphone for this site in your browser, then try again.';
+      'Kailangan ng mikropono mo para sa mga voice note. Payagan ang mikropono para sa site na ito sa browser mo, tapos subukan ulit.';
 
   @override
   String get supportMicSettingsCall =>
-      'Calls need your microphone. Turn on Microphone for GET.ride in Settings, and the call will start when you come back.';
+      'Kailangan ng mikropono mo para sa mga tawag. I-on ang Microphone para sa GET.ride sa Settings, at magsisimula ang tawag pagbalik mo.';
 
   @override
   String get supportMicSettingsVoice =>
-      'Voice notes need your microphone. Turn on Microphone for GET.ride in Settings, and you can record when you come back.';
+      'Kailangan ng mikropono mo para sa mga voice note. I-on ang Microphone para sa GET.ride sa Settings, at makakapag-record ka pagbalik mo.';
 
   @override
-  String get supportNotNow => 'Not now';
+  String get supportNotNow => 'Hindi muna';
 
   @override
-  String get supportAllow => 'Allow';
+  String get supportAllow => 'Payagan';
 
   @override
-  String get supportOpenSettings => 'Open Settings';
+  String get supportOpenSettings => 'Buksan ang Settings';
 
   @override
-  String get miscNotificationsUpdateFailed => 'Couldn\'t update. Try again.';
+  String get miscNotificationsUpdateFailed => 'Hindi ma-update. Subukan ulit.';
 
   @override
-  String get miscNotificationsTitle => 'Notifications';
+  String get miscNotificationsTitle => 'Mga notification';
 
   @override
-  String get miscMarkAllRead => 'Mark all read';
+  String get miscMarkAllRead => 'Markahang nabasa lahat';
 
   @override
-  String get miscNotificationsEmptyTitle => 'No notifications yet';
+  String get miscNotificationsEmptyTitle => 'Wala pang notification';
 
   @override
   String get miscNotificationsEmptyBody =>
-      'Ride updates, approvals, GET.coin transfers and news from GET.ride appear here.';
+      'Dito lalabas ang mga update sa ride, approval, GET.coin transfer at balita mula sa GET.ride.';
 
   @override
   String miscTimesCount(String count) {
-    return ', $count times';
+    return ', $count beses';
   }
 
   @override
   String get miscNotification => 'Notification';
 
   @override
-  String get miscMessageUnavailable => 'This message is no longer available';
+  String get miscMessageUnavailable => 'Hindi na available ang mensaheng ito';
 
   @override
-  String get miscAddYourName => 'Add your name';
+  String get miscAddYourName => 'Ilagay ang pangalan mo';
 
   @override
-  String get miscHowItWorks => 'How it works';
+  String get miscHowItWorks => 'Paano ito gumagana';
 
   @override
-  String get miscPageNotFound => 'Page not found';
+  String get miscPageNotFound => 'Hindi nahanap ang page';
 
   @override
-  String get miscNotFoundTitle => 'We couldn\'t find that page';
+  String get miscNotFoundTitle => 'Hindi namin mahanap ang page na iyon';
 
   @override
   String get miscNotFoundBody =>
-      'The link may be old or mistyped. Everything else is where you left it.';
+      'Maaaring luma o mali ang pagkaka-type ng link. Nasa dati pa rin ang lahat ng iba pa.';
 
   @override
-  String get miscGoHome => 'Go to home';
+  String get miscGoHome => 'Pumunta sa home';
 
   @override
   String get miscUpdateAfterTrip =>
-      'A new version of GET.ride is out. Update when this trip ends.';
+      'May bagong bersyon ng GET.ride. Mag-update kapag natapos ang biyaheng ito.';
 
   @override
-  String get miscUpdateAvailable => 'Update available';
+  String get miscUpdateAvailable => 'May available na update';
 
   @override
   String miscUpdateFromStore(String version) {
-    return 'Version $version is out. Update from your app store.';
+    return 'Labas na ang bersyon $version. Mag-update mula sa app store mo.';
   }
 
   @override
   String miscUpdateVersionOut(String version, String current) {
-    return 'Version $version is out (you have $current).';
+    return 'Labas na ang bersyon $version (nasa $current ka).';
   }
 
   @override
-  String get miscLater => 'Later';
+  String get miscLater => 'Mamaya';
 
   @override
-  String get miscUpdate => 'Update';
+  String get miscUpdate => 'I-update';
 
   @override
-  String get miscUpdateRequired => 'Update required';
+  String get miscUpdateRequired => 'Kailangang mag-update';
 
   @override
   String get miscUpdateNew =>
-      'A new version of GET.ride is out. Update to keep using the app.';
+      'May bagong bersyon ng GET.ride. Mag-update para patuloy na magamit ang app.';
 
   @override
   String miscUpdateUnsupported(String current, String version) {
-    return 'This version of GET.ride ($current) is no longer supported. Please update to version $version to keep using the app.';
+    return 'Hindi na suportado ang bersyong ito ng GET.ride ($current). Pakiupdate sa bersyon $version para patuloy na magamit ang app.';
   }
 
   @override
-  String get miscUpdateNow => 'Update now';
+  String get miscUpdateNow => 'I-update ngayon';
 
   @override
   String get miscUpdateOpenAppStore =>
-      'Open the App Store and update GET.ride.';
+      'Buksan ang App Store at i-update ang GET.ride.';
 
   @override
   String get miscUpdateStoreFailed =>
-      'The store couldn\'t be opened. Update GET.ride from your app store.';
+      'Hindi mabuksan ang store. I-update ang GET.ride mula sa app store mo.';
 
   @override
-  String get miscBeforeYouStart => 'Before you start';
+  String get miscBeforeYouStart => 'Bago ka magsimula';
 
   @override
   String get miscPermissionsRiderBody =>
-      'GET.ride needs these to find your pickup, match you with drivers and keep you updated about your ride.';
+      'Kailangan ito ng GET.ride para mahanap ang pickup mo, maitugma ka sa mga driver at ma-update ka tungkol sa ride mo.';
 
   @override
-  String get miscCheckAgain => 'Check again';
+  String get miscCheckAgain => 'Tingnan ulit';
 
   @override
-  String get miscSignOut => 'Sign out';
+  String get miscSignOut => 'Mag-sign out';
 }
