@@ -7,7 +7,6 @@ library;
 import '../admin/screens/meterapp/display_logic.dart';
 import '../l10n/l10n.dart';
 import 'expo_routes.dart';
-import '../l10n/l10n.dart' show appText;
 
 class MenuEntry {
   const MenuEntry({
