@@ -6,6 +6,8 @@
 /// account has.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// Letters and digits only, upper-cased.
 String normalizeReferralCode(String? raw) => (raw ?? '').replaceAll(RegExp(r'[^a-zA-Z0-9]'), '').toUpperCase();
 
@@ -28,14 +30,12 @@ String referralLink(String code, {String base = 'https://getride.my/'}) =>
 
 /// The invitation text, as Expo shares it.
 String referralMessage(String code, String link) =>
-    'Join me on GET.ride!\n\n'
-    'Sign up with my referral code $code and we both earn bonus GET.coin '
-    'to spend on rides.\n\n$link';
+    appText.kReferralMessage(code, link);
 
 /// The invite card's headline: who is inviting, when the account has a name.
 String referralCardHeadline(String? inviterName) {
   final name = (inviterName ?? '').trim();
-  return name.isEmpty ? "You're invited to ride" : '$name is inviting you to ride';
+  return name.isEmpty ? appText.kReferralInvitedToRide : appText.kReferralNameInviting(name);
 }
 
 /// The file name the invite card image travels under.
@@ -85,17 +85,17 @@ String applyReferralMessage(ApplyReferralResult r, {String Function(double)? coi
   final fmt = coins ?? (v) => '${v.toStringAsFixed(v == v.roundToDouble() ? 0 : 2)} GC';
   if (r.ok) {
     return r.referredCoins > 0
-        ? 'Referral applied. Welcome bonus: ${fmt(r.referredCoins)} added to your GET.coin.'
-        : 'Referral applied.';
+        ? appText.kReferralAppliedBonus(fmt(r.referredCoins))
+        : appText.kReferralApplied;
   }
   return switch (r.error) {
-    'code_not_found' || 'invalid_code' => "That referral code wasn't found.",
-    'self_referral' => "You can't use your own referral code.",
-    'already_referred' => 'A referral code was already applied to this account.',
-    'disabled' => 'Referral rewards are switched off right now.',
-    'not_new_account' => 'Referral codes can only be used when an account is new.',
-    'not_authenticated' => 'Sign in again to apply the referral code.',
-    _ => "The referral code couldn't be applied.",
+    'code_not_found' || 'invalid_code' => appText.kReferralNotFound,
+    'self_referral' => appText.kReferralOwnCode,
+    'already_referred' => appText.kReferralAlreadyApplied,
+    'disabled' => appText.kReferralOff,
+    'not_new_account' => appText.kReferralNewOnly,
+    'not_authenticated' => appText.kReferralSignInAgain,
+    _ => appText.kReferralCouldNotApply,
   };
 }
 
@@ -126,13 +126,13 @@ class PendingReferral {
 String? referralBonusLine({required bool enabled, required double referrer, required double referred, required String Function(double) coins}) {
   if (!enabled) return null;
   if (referred > 0 && referrer > 0) {
-    return 'Invite a friend: they get ${coins(referred)} and you get ${coins(referrer)} when they sign up with your code.';
+    return appText.kReferralBonusBoth(coins(referred), coins(referrer));
   }
-  if (referred > 0) return 'Invite a friend: they get ${coins(referred)} when they sign up with your code.';
-  if (referrer > 0) return 'Invite a friend: you get ${coins(referrer)} when they sign up with your code.';
+  if (referred > 0) return appText.kReferralBonusFriend(coins(referred));
+  if (referrer > 0) return appText.kReferralBonusYou(coins(referrer));
   return null;
 }
 
 /// The sign-up hint under the referral code field.
 String? referralSignupHint({required bool enabled, required double referred, required String Function(double) coins}) =>
-    enabled && referred > 0 ? 'Invited by a friend? You get ${coins(referred)}.' : null;
+    enabled && referred > 0 ? appText.kReferralSignupHint(coins(referred)) : null;

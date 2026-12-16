@@ -6,6 +6,7 @@
 import 'dart:math' as math;
 
 import 'package:latlong2/latlong.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The admin's switches, kept in the reliability-messaging row (read the
 /// same way server-side by reliability_safety()). The start and mid-trip
@@ -165,14 +166,14 @@ SafetyAsk? safetyAsk({required bool onTrip, DateTime? startFlagAt, DateTime? sep
 
 ({String title, String body, String ok}) safetyAskCopy(SafetyAsk a) => switch (a) {
   SafetyAsk.startCheck => (
-    title: 'Are you in the car?',
-    body: 'Your trip has started, but your phone didn\'t seem to be with your driver.',
-    ok: 'Yes, I\'m in the car',
+    title: appText.kTripSafetyInCarTitle,
+    body: appText.kTripSafetyInCarBody,
+    ok: appText.kTripSafetyInCarOk,
   ),
   SafetyAsk.separation => (
-    title: 'Are you still on your trip?',
-    body: 'Your phone and your driver\'s seem to be apart.',
-    ok: 'I\'m OK',
+    title: appText.kTripSafetyApartTitle,
+    body: appText.kTripSafetyApartBody,
+    ok: appText.kTripSafetyApartOk,
   ),
 };
 
@@ -191,13 +192,17 @@ bool canReportLostItem({
 }) => enabled && completed && completedAt != null && now.difference(completedAt) < lostItemWindow;
 
 enum LostItemStatus {
-  open('Waiting for your driver'),
-  found('Found'),
-  notFound('Not found'),
-  returned('Returned');
+  open,
+  found,
+  notFound,
+  returned;
 
-  const LostItemStatus(this.label);
-  final String label;
+  String get label => switch (this) {
+    open => appText.kTripSafetyLostWaiting,
+    found => appText.kTripSafetyLostFound,
+    notFound => appText.kTripSafetyLostNotFound,
+    returned => appText.kTripSafetyLostReturned,
+  };
 
   String get db => switch (this) {
     LostItemStatus.notFound => 'not_found',
@@ -249,11 +254,11 @@ String? cleanLostItemText(String? input) {
 /// The server's refusal, in words.
 String lostItemError(Object e) {
   final s = '$e';
-  if (s.contains('too_late')) return 'It\'s too late to report this trip — contact support instead.';
-  if (s.contains('too_many')) return 'You\'ve reported this trip several times today. Contact support for more help.';
-  if (s.contains('lost_items_off')) return 'Lost item reports aren\'t available right now.';
-  if (s.contains('describe_it')) return 'Say what you left behind.';
-  return 'Couldn\'t send the report. Check your connection and try again.';
+  if (s.contains('too_late')) return appText.kTripSafetyLostTooLate;
+  if (s.contains('too_many')) return appText.kTripSafetyLostTooMany;
+  if (s.contains('lost_items_off')) return appText.kTripSafetyLostOff;
+  if (s.contains('describe_it')) return appText.kTripSafetyLostDescribe;
+  return appText.kTripSafetyLostSendFailed;
 }
 
 // ---- Admin: what happened ----------------------------------------------------------
@@ -322,12 +327,14 @@ class RouteAlert {
 /// The rider's sheet: "Your car has left the planned route".
 ({String title, String body}) routeAlertCopy(RouteAlert a, {required int minutes}) => switch (a.kind) {
   RouteAlertKind.offRoute => (
-    title: 'Your car has left the planned route',
-    body: 'It is ${a.offM ?? 0} m off the route for $minutes ${minutes == 1 ? 'minute' : 'minutes'}. Is everything OK?',
+    title: appText.kTripSafetyOffRouteTitle,
+    body: minutes == 1
+        ? appText.kTripSafetyOffRouteBodyOne('${a.offM ?? 0}')
+        : appText.kTripSafetyOffRouteBodyMany('${a.offM ?? 0}', '$minutes'),
   ),
   RouteAlertKind.stopped => (
-    title: 'Your car has stopped',
-    body: 'It hasn\'t moved for $minutes ${minutes == 1 ? 'minute' : 'minutes'}. Is everything OK?',
+    title: appText.kTripSafetyStoppedTitle,
+    body: minutes == 1 ? appText.kTripSafetyStoppedBodyOne : appText.kTripSafetyStoppedBodyMany('$minutes'),
   ),
 };
 
@@ -418,12 +425,15 @@ Duration routeAnswerWindow(SafetySettings s) => Duration(seconds: s.noAnswerS);
 
 /// The rider's choice on Profile > Emergency contacts (profiles.trip_share_mode).
 enum TripShareMode {
-  always('Every trip'),
-  night('At night only (10 pm to 6 am)'),
-  never('Never');
+  always,
+  night,
+  never;
 
-  const TripShareMode(this.label);
-  final String label;
+  String get label => switch (this) {
+    always => appText.kTripSafetyShareAlways,
+    night => appText.kTripSafetyShareNight,
+    never => appText.kTripSafetyShareNever,
+  };
 
   static TripShareMode parse(Object? v) => switch (v) {
     'always' => TripShareMode.always,

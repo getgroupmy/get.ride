@@ -322,7 +322,7 @@ class _OfferCard extends ConsumerWidget {
             ),
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Text(c2cMoney(o.price, booking.currency), style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-              Text(diff, style: t.textTheme.bodySmall?.copyWith(color: diff == 'Your fare' ? look.onGood : look.muted)),
+              Text(diff, style: t.textTheme.bodySmall?.copyWith(color: c2cRound2(o.price - booking.fare) == 0 ? look.onGood : look.muted)),
             ]),
           ]),
           const SizedBox(height: 8),

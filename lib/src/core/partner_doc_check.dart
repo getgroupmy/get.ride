@@ -6,14 +6,18 @@
 library;
 
 import '../admin/screens/people/people_logic.dart';
+import '../l10n/l10n.dart' show appText;
 
 enum DocIssueReason {
-  missing('not uploaded'),
-  rejected('rejected'),
-  expired('expired');
+  missing,
+  rejected,
+  expired;
 
-  const DocIssueReason(this.label);
-  final String label;
+  String get label => switch (this) {
+    missing => appText.kPartnerDocCheckNotUploaded,
+    rejected => appText.kPartnerDocCheckRejected,
+    expired => appText.kPartnerDocCheckExpired,
+  };
 }
 
 typedef DocIssue = ({String id, String name, bool compulsory, DocIssueReason reason});
@@ -101,7 +105,7 @@ List<String> partnerTypesForMode(List<String> assigned, {required bool teksi}) {
 String summarizeDocIssues(List<DocIssue> issues) {
   if (issues.isEmpty) return '';
   final top = issues.take(4).map((i) => '• ${i.name} (${i.reason.label})');
-  final more = issues.length > 4 ? ['• +${issues.length - 4} more'] : const <String>[];
+  final more = issues.length > 4 ? [appText.kPartnerDocCheckMore('${issues.length - 4}')] : const <String>[];
   return [...top, ...more].join('\n');
 }
 

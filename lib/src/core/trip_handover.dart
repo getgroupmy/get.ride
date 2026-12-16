@@ -4,6 +4,7 @@
 // pay the commission, and pass a share of the net to the first driver as
 // GET credit when the trip completes.
 import 'package:flutter/foundation.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Admin → Trip handover. The share can be set per region too (Regions →
 /// handoverSharePercent); this is the default.
@@ -164,29 +165,31 @@ class TripHandover {
   );
 
   /// Who would take the trip, as the passenger is told.
-  String get whoTakesOver => nearby && toName == null ? 'another driver nearby' : toName ?? 'another driver';
+  String get whoTakesOver =>
+      nearby && toName == null ? appText.kTripHandoverAnotherDriverNearby : toName ?? appText.kTripHandoverAnotherDriver;
 
   /// What the driver who asked reads while it is open, and after.
   String get driverStatusLabel => switch (status) {
-    TripHandoverStatus.awaitingRider => 'Waiting for the passenger to approve',
+    TripHandoverStatus.awaitingRider => appText.kTripHandoverWaitingPassenger,
     TripHandoverStatus.offered =>
       nearby
-          ? 'Asking partners nearby: the first to accept takes it'
-          : 'Waiting for ${toName ?? 'the partner'} to accept',
-    TripHandoverStatus.accepted => '${toName ?? 'Another partner'} is taking over the trip',
-    TripHandoverStatus.declinedRider => 'The passenger would rather you finish the trip',
-    TripHandoverStatus.declinedDriver => 'No partner took it. Please carry on.',
-    TripHandoverStatus.cancelled => 'You withdrew it',
-    TripHandoverStatus.expired => 'No answer in time. Please carry on.',
+          ? appText.kTripHandoverAskingNearby
+          : toName == null
+          ? appText.kTripHandoverWaitingPartner
+          : appText.kTripHandoverWaitingFor(toName!),
+    TripHandoverStatus.accepted =>
+      toName == null ? appText.kTripHandoverAnotherTakingOver : appText.kTripHandoverNameTakingOver(toName!),
+    TripHandoverStatus.declinedRider => appText.kTripHandoverDeclinedRider,
+    TripHandoverStatus.declinedDriver => appText.kTripHandoverDeclinedDriver,
+    TripHandoverStatus.cancelled => appText.kTripHandoverWithdrew,
+    TripHandoverStatus.expired => appText.kTripHandoverExpired,
   };
 
   /// The first driver's part of the net, as they are told.
   String shareLabel(String currency) {
-    if (shareAmount != null) return '$currency ${shareAmount!.toStringAsFixed(2)} added to your GET credit';
+    if (shareAmount != null) return appText.kTripHandoverShareAdded('$currency ${shareAmount!.toStringAsFixed(2)}');
     final p = sharePercent;
-    return p == null
-        ? "You'll get a share of the trip's net earnings"
-        : "You'll get ${_pct(p)}% of the trip's net earnings";
+    return p == null ? appText.kTripHandoverShareSome : appText.kTripHandoverSharePercent(_pct(p));
   }
 }
 
@@ -238,12 +241,13 @@ class HandoverOffer {
     sharePercent: TripHandover._n(r['share_percent']) ?? 0,
   );
 
-  String get title => '${fromName ?? 'A driver'} needs you to take over a trip';
+  String get title =>
+      fromName == null ? appText.kTripHandoverOfferTitle : appText.kTripHandoverOfferTitleName(fromName!);
 
   /// "RM 42.00 fare · you pass 10% of the net to Ali".
-  String get terms =>
-      '$currency ${fare.toStringAsFixed(2)} fare · you collect it and pass '
-      '${_pct(sharePercent)}% of the net to ${fromName ?? 'them'}';
+  String get terms => fromName == null
+      ? appText.kTripHandoverTerms('$currency ${fare.toStringAsFixed(2)}', _pct(sharePercent))
+      : appText.kTripHandoverTermsName('$currency ${fare.toStringAsFixed(2)}', _pct(sharePercent), fromName!);
 }
 
 /// The open handover in [all] for [rideId], else the latest one; null when none.

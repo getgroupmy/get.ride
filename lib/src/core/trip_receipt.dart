@@ -3,7 +3,12 @@
 /// ended the trip, so it can be opened again from the trip list.
 library;
 
+import 'dart:ui' show Locale;
+
 import 'package:latlong2/latlong.dart';
+
+import '../l10n/gen/app_localizations.dart' show AppLocalizations, lookupAppLocalizations;
+import '../l10n/l10n.dart' show appText;
 
 import 'hourly_hire.dart' show RideHire;
 import '../data/models.dart';
@@ -22,6 +27,10 @@ String tripBookingNo(String id) {
 
 /// One priced line on the receipt.
 typedef ReceiptLine = ({String label, double amount});
+
+/// The receipt's words: in the language on screen, or in English for the PDF
+/// (drawn with a Latin-only font).
+AppLocalizations _words(bool english) => english ? lookupAppLocalizations(const Locale('en')) : appText;
 
 class TripReceipt {
   const TripReceipt({
@@ -49,7 +58,18 @@ class TripReceipt {
     this.standFee = 0,
     this.endedEarly = false,
     this.timezone,
+    this.english = false,
+    this.ride,
   });
+
+  /// Its words are in English (for the PDF), not the language on screen.
+  final bool english;
+
+  /// The ride it was built from, to build it again in English.
+  final RideRequest? ride;
+
+  /// This receipt in English, for the PDF.
+  TripReceipt get inEnglish => english || ride == null ? this : TripReceipt.fromRide(ride!, asDriver: asDriver, english: true);
 
   /// The pickup region's time zone (IANA): times are printed as the clocks
   /// there showed them, labelled where that isn't the phone's own zone.
@@ -113,16 +133,17 @@ class TripReceipt {
   /// "Commission (15%)", or plain "Commission" without a stored rate.
   String get commissionLabel {
     final rate = commissionRate;
-    if (rate == null) return 'Commission';
+    if (rate == null) return _words(english).kTripReceiptCommission;
     final pct = rate * 100;
-    return 'Commission (${pct == pct.roundToDouble() ? pct.round() : pct.toStringAsFixed(1)}%)';
+    return _words(english).kTripReceiptCommissionRate('${pct == pct.roundToDouble() ? pct.round() : pct.toStringAsFixed(1)}');
   }
 
   double get total => charged ? lines.fold(0, (s, l) => s + l.amount) : 0;
 
   /// "Total", or "Balance paid" once GET.coin covered part of it (the coins
   /// are a negative line, so [total] is then what was paid otherwise).
-  String get totalLabel => lines.any((l) => l.amount < 0) ? 'Balance paid' : 'Total';
+  String get totalLabel =>
+      lines.any((l) => l.amount < 0) ? _words(english).kTripReceiptBalancePaid : _words(english).kTripReceiptTotal;
 
   /// Minutes between pickup and drop-off, when both were stamped.
   int? get tripMinutes {
@@ -132,16 +153,17 @@ class TripReceipt {
   }
 
   String get statusLabel => switch (status) {
-    RideStatus.completed when endedEarly => 'Ended early',
-    RideStatus.completed => 'Completed',
-    RideStatus.cancelled => 'Cancelled',
-    RideStatus.expired => 'Expired',
+    RideStatus.completed when endedEarly => _words(english).kTripReceiptEndedEarly,
+    RideStatus.completed => _words(english).kTripReceiptCompleted,
+    RideStatus.cancelled => _words(english).kTripReceiptCancelled,
+    RideStatus.expired => _words(english).kTripReceiptExpired,
     _ => status.label,
   };
 
   /// Builds the receipt for [r] as seen by the rider, or by the driver when
-  /// [asDriver] is set.
-  factory TripReceipt.fromRide(RideRequest r, {bool asDriver = false}) {
+  /// [asDriver] is set; in English when [english] is.
+  factory TripReceipt.fromRide(RideRequest r, {bool asDriver = false, bool english = false}) {
+    final w = _words(english);
     final charged = r.status == RideStatus.completed;
     final fare = r.effectiveFare ?? 0;
     final tolls = r.tollCharges ?? 0;
@@ -159,32 +181,34 @@ class TripReceipt {
         // on their own lines, the trip fare without them.
         // An hourly hire (0326): its hours, overtime and extra km.
         ...switch (RideHire.fromRow(r.raw)) {
-          final h? => h.lines(fare),
-          null => fareLinesOf(r, fare),
+          final h? => h.lines(fare, english: english),
+          null => fareLinesOf(r, fare, english: english),
         },
         // The region's surcharges and taxes in force at booking.
         for (final l in r.chargeLines) (label: l.label, amount: l.amount),
-        if (tolls > 0) (label: 'Tolls', amount: tolls),
+        if (tolls > 0) (label: w.kTripReceiptTolls, amount: tolls),
         if (other > 0)
           (
-            label: (r.otherChargesNote ?? '').trim().isEmpty ? 'Other charges' : 'Other charges (${r.otherChargesNote!.trim()})',
+            label: (r.otherChargesNote ?? '').trim().isEmpty
+                ? w.kTripReceiptOtherCharges
+                : w.kTripReceiptOtherChargesNote(r.otherChargesNote!.trim()),
             amount: other,
           ),
-        if (r.fareCoinsValue > 0) (label: 'Paid with GET.coin', amount: -r.fareCoinsValue),
+        if (r.fareCoinsValue > 0) (label: w.kTripReceiptPaidWithCoin, amount: -r.fareCoinsValue),
         // A promo settled on the trip (0242): off the rider's bill, paid to
         // the driver's GET.wallet by the platform.
         if (charged && r.promoDiscount > 0)
           (
-            label: asDriver
-                ? 'Promo ${r.promo?.code ?? ''} (to your GET.wallet)'.replaceAll('  ', ' ')
-                : 'Promo ${r.promo?.code ?? ''}'.trim(),
+            label: (r.promo?.code ?? '').isEmpty
+                ? (asDriver ? w.kTripReceiptPromoToWallet : w.kTripReceiptPromo)
+                : (asDriver ? w.kTripReceiptPromoCodeToWallet(r.promo!.code) : w.kTripReceiptPromoCode(r.promo!.code)),
             amount: -r.promoDiscount,
           ),
         // A GET.Plus member's discount (0316): off the rider's bill, paid to
         // the driver's GET.wallet by the platform.
         if (charged && r.plusDiscount > 0)
           (
-            label: asDriver ? 'GET.Plus member discount (to your GET.wallet)' : 'GET.Plus member discount',
+            label: asDriver ? w.kTripReceiptPlusDiscountToWallet : w.kTripReceiptPlusDiscount,
             amount: -r.plusDiscount,
           ),
       ],
@@ -195,7 +219,7 @@ class TripReceipt {
       distanceKm: r.distanceKm,
       service: r.service,
       paymentMode: r.paymentMode,
-      counterpartLabel: asDriver ? 'Passenger' : 'Driver',
+      counterpartLabel: asDriver ? w.kTripReceiptPassenger : w.kTripReceiptDriver,
       counterpart: asDriver ? r.riderName : r.partnerName,
       vehicle: asDriver || vehicle.isEmpty ? null : vehicle,
       cancelReason: r.status == RideStatus.cancelled ? cancelReasonLabel(r.cancelReason) : null,
@@ -205,26 +229,31 @@ class TripReceipt {
       platformFees: asDriver ? platformFeesOf(r.raw['charges']) : 0,
       standFee: asDriver && r.raw['stand_fee_bearer'] == 'driver' ? ((r.raw['stand_fee_amount'] as num?) ?? 0).toDouble() : 0,
       timezone: r.timezone,
+      english: english,
+      ride: r,
     );
   }
 
   /// Label/value rows shared by the screen, the PDF and the share text.
-  List<(String, String)> get details => [
-    ('Booking no.', bookingNo),
-    ('Status', statusLabel),
-    if (date != null) ('Date', formatInZone(date, timezone)),
-    if (service != null) ('Service', service!),
+  List<(String, String)> get details {
+    final w = _words(english);
+    return [
+    (w.kTripReceiptBookingNo, bookingNo),
+    (w.kTripReceiptStatus, statusLabel),
+    if (date != null) (w.kTripReceiptDate, formatInZone(date, timezone)),
+    if (service != null) (w.kTripReceiptService, service!),
     // A cancelled trip never ran: no pick-up time, and the distance is
     // the one that was planned.
-    if (charged && startedAt != null) ('Picked up', formatInZone(startedAt, timezone, pattern: 'h:mm a')),
-    if (charged && endedAt != null) ('Dropped off', formatInZone(endedAt, timezone, pattern: 'h:mm a')),
-    if (charged && tripMinutes != null) ('Trip time', formatDuration(tripMinutes)),
-    if (distanceKm != null) (charged ? 'Distance' : 'Planned distance', formatDistance(distanceKm)),
-    if (counterpart != null && counterpart!.trim().isNotEmpty) (counterpartLabel ?? 'Driver', counterpart!.trim()),
-    if (vehicle != null) ('Vehicle', vehicle!),
-    if (paymentMode != null) ('Payment', paymentMode!),
-    if (cancelReason != null && cancelReason!.trim().isNotEmpty) ('Reason', cancelReason!.trim()),
+    if (charged && startedAt != null) (w.kTripReceiptPickedUp, formatInZone(startedAt, timezone, pattern: 'h:mm a')),
+    if (charged && endedAt != null) (w.kTripReceiptDroppedOff, formatInZone(endedAt, timezone, pattern: 'h:mm a')),
+    if (charged && tripMinutes != null) (w.kTripReceiptTripTime, formatDuration(tripMinutes)),
+    if (distanceKm != null) (charged ? w.kTripReceiptDistance : w.kTripReceiptPlannedDistance, formatDistance(distanceKm)),
+    if (counterpart != null && counterpart!.trim().isNotEmpty) (counterpartLabel ?? w.kTripReceiptDriver, counterpart!.trim()),
+    if (vehicle != null) (w.kTripReceiptVehicle, vehicle!),
+    if (paymentMode != null) (w.kTripReceiptPayment, paymentMode!),
+    if (cancelReason != null && cancelReason!.trim().isNotEmpty) (w.kTripReceiptReason, cancelReason!.trim()),
   ];
+  }
 
   /// Plain text for sharing or the clipboard.
   String get text {
@@ -254,28 +283,30 @@ class TripReceipt {
 
 /// The fare as receipt lines: the trip fare, then the waiting charge and
 /// the luggage it includes (0314), when there are any and they fit in it.
-List<ReceiptLine> fareLinesOf(RideRequest r, double fare) {
+List<ReceiptLine> fareLinesOf(RideRequest r, double fare, {bool english = false}) {
+  final w = _words(english);
   final waiting = r.waitingCharge ?? 0;
   final bags = [for (final l in r.optionCharges) if (l.kind == luggageChargeKind) l];
   final luggage = bags.fold(0.0, (s, l) => s + l.amount);
   final base = ((fare - waiting - luggage) * 100).roundToDouble() / 100;
-  if ((waiting <= 0 && luggage <= 0) || base < 0) return [(label: 'Trip fare', amount: fare)];
+  if ((waiting <= 0 && luggage <= 0) || base < 0) return [(label: w.kTripReceiptTripFare, amount: fare)];
   return [
-    (label: 'Trip fare', amount: base),
-    if (waiting > 0) (label: waitingLineLabel(r), amount: waiting),
+    (label: w.kTripReceiptTripFare, amount: base),
+    if (waiting > 0) (label: waitingLineLabel(r, english: english), amount: waiting),
     for (final l in bags) (label: l.name, amount: l.amount),
   ];
 }
 
 /// "Waiting 9 min (3 free), RM0.30 a min".
-String waitingLineLabel(RideRequest r) {
+String waitingLineLabel(RideRequest r, {bool english = false}) {
+  final w = _words(english);
   final terms = WaitingTerms.fromJson(r.waitingTermsRaw);
   final mins = r.cityWaitingMinutes;
-  if (terms == null || mins == null) return 'Waiting charge';
+  if (terms == null || mins == null) return w.kTripReceiptWaitingCharge;
   final free = terms.freeMinutes == terms.freeMinutes.roundToDouble()
       ? terms.freeMinutes.round().toString()
       : terms.freeMinutes.toStringAsFixed(1);
-  return 'Waiting $mins min ($free free), ${formatMoney(terms.perMinute, r.currency)} a min';
+  return w.kTripReceiptWaitingLine('$mins', free, formatMoney(terms.perMinute, r.currency));
 }
 
 /// The trip drawn on the receipt map (Expo `ride-detail`): pickup, any stops,

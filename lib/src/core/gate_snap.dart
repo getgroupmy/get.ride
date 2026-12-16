@@ -14,6 +14,7 @@ import 'package:latlong2/latlong.dart';
 
 import 'airport_areas.dart';
 import 'airport_queue.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The area holding [p] (no buffer), as the server's `area_at`: the
 /// smallest place holding it, or the first airport, and where both hold it
@@ -106,7 +107,7 @@ List<GateGroup> gateGroups(List<AirportDoor> gates) {
   final hasNone = gates.any((g) => g.group.isEmpty);
   return [
     for (final n in names) (name: n, gates: [for (final g in gates) if (g.group == n) g]),
-    if (hasNone) (name: 'Other', gates: [for (final g in gates) if (g.group.isEmpty) g]),
+    if (hasNone) (name: appText.kGateSnapOther, gates: [for (final g in gates) if (g.group.isEmpty) g]),
   ];
 }
 

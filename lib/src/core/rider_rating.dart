@@ -2,6 +2,8 @@
 // after a trip, the admin's settings, and the badge a driver sees on a
 // request ("New rider", "Low"). Pure.
 
+import '../l10n/l10n.dart' show appText;
+
 /// Tags for 3 stars or less.
 const riderLowTags = ['Late to pickup', 'Rude', 'Wrong pickup point', 'Left a mess', 'Unsafe request'];
 
@@ -72,22 +74,22 @@ String riderRatingLine({double? rating, int? ratings, int? trips, RiderRatingSet
   final parts = <String>[
     if (rating != null && riderBadge(rating: rating, ratings: ratings, s: s) != RiderBadge.newRider)
       rating.toStringAsFixed(1),
-    if (trips != null) '$trips ${trips == 1 ? 'trip' : 'trips'}',
+    if (trips != null) trips == 1 ? appText.kRiderRatingTripOne : appText.kRiderRatingTripsMany('$trips'),
   ];
   return parts.join(' · ');
 }
 
 /// What the rider sees of their own rating on Profile.
 String ownRiderRatingText({double? rating, int ratings = 0, RiderRatingSettings s = RiderRatingSettings.standard}) {
-  if (rating == null || ratings == 0) return 'No ratings yet';
-  final n = ratings == 1 ? '1 rating' : '$ratings ratings';
-  return '${rating.toStringAsFixed(2)} from $n';
+  if (rating == null || ratings == 0) return appText.kRiderRatingNoRatings;
+  final r = rating.toStringAsFixed(2);
+  return ratings == 1 ? appText.kRiderRatingFromOne(r) : appText.kRiderRatingFromMany(r, '$ratings');
 }
 
 /// The server's refusal, in words.
 String rateRiderError(Object e) {
   final s = '$e';
-  if (s.contains('too_late')) return 'It\'s too late to rate this trip.';
-  if (s.contains('not_completed')) return 'You can rate a rider once the trip is finished.';
-  return 'Couldn\'t send the rating. Check your connection and try again.';
+  if (s.contains('too_late')) return appText.kRiderRatingTooLate;
+  if (s.contains('not_completed')) return appText.kRiderRatingNotFinished;
+  return appText.kRiderRatingSendFailed;
 }

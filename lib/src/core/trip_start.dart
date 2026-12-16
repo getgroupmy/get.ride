@@ -2,6 +2,8 @@
 // passenger's 4-digit code and the server checks it (start_trip). What the
 // server answered, and what the driver is told. Pure.
 
+import '../l10n/l10n.dart' show appText;
+
 sealed class TripStartOutcome {
   const TripStartOutcome();
 }
@@ -35,9 +37,9 @@ TripStartOutcome tripStartOutcome(Object? reply) {
 /// What the driver is told when the trip didn't start; null when it did.
 String? tripStartMessage(TripStartOutcome o) => switch (o) {
   TripStarted() => null,
-  TripWrongCode() => 'That code is not correct. Ask the passenger to check it in their app.',
+  TripWrongCode() => appText.kTripStartWrongCode,
   TripTooManyTries(:final wait) =>
-    'Too many wrong codes. Try again in ${(wait.inSeconds / 60).ceil()} min, or ask the passenger to contact support.',
+    appText.kTripStartTooManyTries('${(wait.inSeconds / 60).ceil()}'),
 };
 
 /// A code the driver may send: four digits, spaces ignored.

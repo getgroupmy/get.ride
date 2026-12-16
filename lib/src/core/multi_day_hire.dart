@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 
 import 'hourly_hire.dart' show hireClock, hireHoursText;
 import 'region_pricing.dart';
+import '../l10n/l10n.dart' show appText;
 
 const hirePackageDaily = 'daily';
 const hirePackageWeekly = 'weekly';
@@ -56,7 +57,15 @@ _Defaults _defaultsFor(String package) => switch (package) {
 };
 
 /// Monday to Sunday, ISO numbers 1 to 7.
-const hireWeekdayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+List<String> get hireWeekdayNames => [
+  appText.kMultiDayHireMon,
+  appText.kMultiDayHireTue,
+  appText.kMultiDayHireWed,
+  appText.kMultiDayHireThu,
+  appText.kMultiDayHireFri,
+  appText.kMultiDayHireSat,
+  appText.kMultiDayHireSun,
+];
 
 /// Admin › Settings › Daily hire, Weekly hire, Monthly hire (app_settings
 /// 'daily_hire', 'weekly_hire', 'monthly_hire'), as hire_multi_normalize keeps them.
@@ -196,7 +205,11 @@ class MultiHireConfig {
   };
 
   /// "2 weeks", "1 month", "3 days".
-  String periodsText(int n) => n == 1 ? '1 $periodWord' : '$n ${periodWord}s';
+  String periodsText(int n) => switch (package) {
+    hirePackageWeekly => n == 1 ? appText.kMultiDayHireWeekOne : appText.kMultiDayHireWeeksMany('$n'),
+    hirePackageMonthly => n == 1 ? appText.kMultiDayHireMonthOne : appText.kMultiDayHireMonthsMany('$n'),
+    _ => n == 1 ? appText.kMultiDayHireDayOne : appText.kMultiDayHireDaysMany('$n'),
+  };
 
   Map<String, dynamic> toJson() {
     final periodKey = switch (package) {
@@ -254,8 +267,8 @@ class MultiHireConfig {
 
   /// Why the first day at [at] can't be booked at [now], or null.
   String? firstDayProblem(DateTime at, DateTime now) {
-    if (at.isBefore(earliest(now))) return 'Book at least $leadHours hours ahead.';
-    if (at.isAfter(latest(now))) return 'Book up to $bookAheadDays days ahead.';
+    if (at.isBefore(earliest(now))) return appText.kMultiDayHireLeadHours('$leadHours');
+    if (at.isAfter(latest(now))) return appText.kMultiDayHireAheadDays('$bookAheadDays');
     return null;
   }
 }
@@ -408,8 +421,8 @@ class MultiHireQuote {
   final base = pricing.wholeFare ? (q.dayPrice(day) - 1e-9).ceilToDouble() : q.dayPrice(day);
   final fixed = [
     for (final f in q.placeFees) (name: f.name, amount: f.amount),
-    if (q.mealAllowance > 0) (name: 'Meal allowance', amount: q.mealAllowance),
-    if (q.overnightOn(day) > 0) (name: 'Overnight allowance', amount: q.overnightOn(day)),
+    if (q.mealAllowance > 0) (name: appText.kMultiDayHireMealAllowance, amount: q.mealAllowance),
+    if (q.overnightOn(day) > 0) (name: appText.kMultiDayHireOvernightAllowance, amount: q.overnightOn(day)),
   ];
   final regionSurcharges = pricing.charges.where((c) => !c.isTax).length;
   final all = RegionPricing(
@@ -587,26 +600,26 @@ class HireDaysBooking {
   bool get open => const {'booked', 'assigned', 'in_progress'}.contains(status);
 
   String get statusLabel => switch (status) {
-    'booked' when splitAt != null || !sameDriver => 'Finding a driver for each day',
-    'in_progress' when noticeUntil != null => 'Ending early, with notice',
-    'booked' => 'Finding a driver for every day',
-    'assigned' => 'Driver confirmed',
-    'in_progress' => 'On the go',
-    'completed' => 'Completed',
-    'cancelled' => 'Cancelled',
-    'expired' => 'No driver found',
+    'booked' when splitAt != null || !sameDriver => appText.kMultiDayHireStatusEachDay,
+    'in_progress' when noticeUntil != null => appText.kMultiDayHireStatusEndingEarly,
+    'booked' => appText.kMultiDayHireStatusEveryDay,
+    'assigned' => appText.kMultiDayHireStatusConfirmed,
+    'in_progress' => appText.kMultiDayHireStatusOnTheGo,
+    'completed' => appText.kMultiDayHireStatusCompleted,
+    'cancelled' => appText.kMultiDayHireStatusCancelled,
+    'expired' => appText.kMultiDayHireStatusNoDriver,
     _ => status,
   };
 
   /// "Paid 340.50 deposit, 794.50 on day 1".
   String paymentText(String Function(double) money) => switch (paymentPlan) {
-    HirePayPlan.business => 'Charged to the business account, day by day',
-    HirePayPlan.prepay => 'Paid ${money(paidAmount)}',
+    HirePayPlan.business => appText.kMultiDayHirePayBusiness,
+    HirePayPlan.prepay => appText.kMultiDayHirePaid(money(paidAmount)),
     HirePayPlan.deposit when paymentState == 'deposit_paid' =>
-      'Deposit ${money(depositAmount)} paid, ${money(balanceAmount)} on day 1',
+      appText.kMultiDayHireDepositPaidBalance(money(depositAmount), money(balanceAmount)),
     HirePayPlan.deposit when paymentState == 'balance_short' =>
-      'Deposit ${money(depositAmount)} paid; the rest is paid as each day ends',
-    HirePayPlan.deposit => 'Paid ${money(paidAmount)}',
+      appText.kMultiDayHireDepositPaidDaily(money(depositAmount)),
+    HirePayPlan.deposit => appText.kMultiDayHirePaid(money(paidAmount)),
   };
 }
 
@@ -750,34 +763,45 @@ class OpenHireBooking {
 }
 
 /// "Day 2 of 3".
-String hireDayText(int day, int days) => 'Day $day of $days';
+String hireDayText(int day, int days) => appText.kMultiDayHireDayOf('$day', '$days');
 
 /// "Daily hire · day 2 of 3".
-String hireDayTitle(String title, int day, int days) => '$title · day $day of $days';
+String hireDayTitle(String title, int day, int days) => appText.kHourlyHireDayHeading(title, '$day', '$days');
 
 /// "Mon 2 Nov".
 String hireDate(DateTime d) => DateFormat('EEE d MMM').format(d.toLocal());
 
 /// "3 days from Mon 2 Nov, 9:00 am · 10 hr a day".
 String hireBookingSpan(DateTime first, int days, double hoursPerDay) =>
-    '${days == 1 ? '1 day' : '$days days'} from ${hireDate(first)}, ${hireClock(first)} · '
-    '${hireHoursText(hoursPerDay)} a day';
+    appText.kMultiDayHireSpan(
+      days == 1 ? appText.kMultiDayHireDayOne : appText.kMultiDayHireDaysMany('$days'),
+      hireDate(first),
+      hireClock(first),
+      hireHoursText(hoursPerDay),
+    );
 
 /// "Mon to Fri", "Mon, Wed, Fri", "Every day".
 String hireWeekdaysText(List<int> days) {
   final d = [...{...days}]..sort();
-  if (d.isEmpty) return 'No day';
-  if (d.length == 7) return 'Every day';
+  if (d.isEmpty) return appText.kMultiDayHireNoDay;
+  if (d.length == 7) return appText.kMultiDayHireEveryDay;
   final run = d.length >= 3 && d.last - d.first == d.length - 1;
-  if (run) return '${hireWeekdayNames[d.first - 1]} to ${hireWeekdayNames[d.last - 1]}';
+  if (run) return appText.kMultiDayHireDayRange(hireWeekdayNames[d.first - 1], hireWeekdayNames[d.last - 1]);
   return [for (final x in d) hireWeekdayNames[x - 1]].join(', ');
 }
 
 /// "2 weeks from Mon 2 Nov, 9:00 am · Mon to Fri · 8 hr a day".
 String hirePeriodSpan(String package, int periods, List<int> weekdays, DateTime first, double hoursPerDay) {
-  final word = package == hirePackageMonthly ? 'month' : 'week';
-  return '${periods == 1 ? '1 $word' : '$periods ${word}s'} from ${hireDate(first)}, ${hireClock(first)} · '
-      '${hireWeekdaysText(weekdays)} · ${hireHoursText(hoursPerDay)} a day';
+  final length = package == hirePackageMonthly
+      ? (periods == 1 ? appText.kMultiDayHireMonthOne : appText.kMultiDayHireMonthsMany('$periods'))
+      : (periods == 1 ? appText.kMultiDayHireWeekOne : appText.kMultiDayHireWeeksMany('$periods'));
+  return appText.kMultiDayHirePeriodSpan(
+    length,
+    hireDate(first),
+    hireClock(first),
+    hireWeekdaysText(weekdays),
+    hireHoursText(hoursPerDay),
+  );
 }
 
 /// The days of a booking from [first] (each at the same local time).
@@ -791,9 +815,9 @@ DateTime hireFreeCancelUntil(DateTime first, int hours) => first.subtract(Durati
 
 /// What a late cancel costs, in plain words.
 String hireLateCancelText(MultiHireConfig c) => switch (c.lateCancel) {
-  HireLateCancel.deposit => 'After that the deposit is kept.',
-  HireLateCancel.percent => 'After that ${_plain(c.lateCancelPercent)}% of the price is kept.',
-  HireLateCancel.firstDay => 'After that the first day is charged.',
+  HireLateCancel.deposit => appText.kMultiDayHireLateDeposit,
+  HireLateCancel.percent => appText.kMultiDayHireLatePercent(_plain(c.lateCancelPercent)),
+  HireLateCancel.firstDay => appText.kMultiDayHireLateFirstDay,
 };
 
 String _plain(double v) => v == v.roundToDouble() ? '${v.round()}' : v.toStringAsFixed(1);
@@ -801,19 +825,19 @@ String _plain(double v) => v == v.roundToDouble() ? '${v.round()}' : v.toStringA
 /// What the rider reads when the server refuses a multi-day hire.
 String? multiHireRefusalText(String? message) {
   final m = message ?? '';
-  const codes = {
-    'HIRE_DAYS': 'Choose a number of days within the range shown.',
-    'HIRE_PERIODS': 'Choose a number of weeks or months within the range shown.',
-    'HIRE_WEEKDAYS': 'Choose the days of the week with at least one working day.',
-    'HIRE_DEPOSIT_OFF': 'This hire is paid in full when you book it.',
-    'HIRE_BUSINESS_OFF': "This hire can't be charged to a business account.",
-    'HIRE_LEAD': 'Choose a later first day.',
-    'HIRE_AHEAD': 'Choose a sooner first day.',
-    'HIRE_PAY': 'This hire is paid from GET.wallet, or charged to a business account.',
-    'HIRE_PREPAY_OFF': 'Paying the whole hire now is not offered. Pay the deposit.',
-    'HIRE_BOOKING_LIMIT': 'You already have as many hires booked as allowed.',
-    'HIRE_WHOLE_BOOKING': 'This hire is taken for all its days: accept it from the hire\'s card.',
-    'HIRE_BOOKING_CANCEL': 'Cancel the hire from its booking: its days are cancelled together.',
+  final codes = {
+    'HIRE_DAYS': appText.kMultiDayHireErrDays,
+    'HIRE_PERIODS': appText.kMultiDayHireErrPeriods,
+    'HIRE_WEEKDAYS': appText.kMultiDayHireErrWeekdays,
+    'HIRE_DEPOSIT_OFF': appText.kMultiDayHireErrDepositOff,
+    'HIRE_BUSINESS_OFF': appText.kHourlyHireErrBusiness,
+    'HIRE_LEAD': appText.kMultiDayHireErrLead,
+    'HIRE_AHEAD': appText.kMultiDayHireErrAhead,
+    'HIRE_PAY': appText.kMultiDayHireErrPay,
+    'HIRE_PREPAY_OFF': appText.kMultiDayHireErrPrepayOff,
+    'HIRE_BOOKING_LIMIT': appText.kMultiDayHireErrBookingLimit,
+    'HIRE_WHOLE_BOOKING': appText.kMultiDayHireErrWholeBooking,
+    'HIRE_BOOKING_CANCEL': appText.kMultiDayHireErrBookingCancel,
   };
   for (final e in codes.entries) {
     if (m.contains(e.key)) return e.value;
