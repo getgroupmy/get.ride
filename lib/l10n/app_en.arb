@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "settingsTitle": "Settings",
+  "@settingsTitle": {"description": "Settings screen title."},
+  "appearance": "Appearance",
+  "@appearance": {"description": "Settings: the light / dark choice."},
+  "themeSystem": "System",
+  "@themeSystem": {"description": "Appearance: follow the phone."},
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "@language": {"description": "Settings: the app's language."},
+  "languagePhone": "Phone",
+  "@languagePhone": {"description": "Language: follow the phone's language. One short word."},
+  "languageEnglish": "English",
+  "languageMalay": "Bahasa Melayu",
+  "changePhoneNumber": "Change phone number",
+  "setSignInPin": "Set sign-in PIN",
+  "changeSignInPin": "Change sign-in PIN",
+  "deleteAccount": "Delete account",
+  "backend": "Backend",
+  "@backend": {"description": "Admins only: which server the app talks to."}
+}

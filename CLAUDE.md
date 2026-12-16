@@ -114,3 +114,20 @@ the owner parks one.
 ## Popups are modals
 
 Every message to the user is a modal with an OK, never a bar at the bottom: use `showInfo` / `showError` or `showAppNotice(id: 'notice.<area>', ...)` (`lib/src/widgets/app_notice.dart`), never `SnackBar` / `showSnackBar` — `test/app_notice_test.dart` fails otherwise.
+
+## Text is in English and Bahasa Melayu
+
+The app is being translated into Malaysian Malay (`lib/src/l10n/l10n.dart`), screen by
+screen: Settings first, then the rider and driver screens. Admin screens stay in English.
+
+- Text lives in `lib/l10n/app_en.arb` (the template, with a description for anything
+  unclear) and `lib/l10n/app_ms.arb`. A screen reads it with `context.t.<name>`; run
+  `flutter gen-l10n` (or `flutter pub get`) after changing them.
+- On a screen already translated, add new text to both files, never as an English
+  string in the code. Malaysian Malay, not Indonesian; keep product names (GET.wallet,
+  GET.ride) and official terms (JPJ, LKM, MyKad, eVP) as they are.
+- The user's choice is `appLanguageProvider` (null follows the phone) and is kept on
+  `profiles.language` (0539); the server writes to them in `profile_language(user)`.
+
+`test/l10n_test.dart` fails when a text is in one file and not the other, or their
+`{placeholders}` differ.

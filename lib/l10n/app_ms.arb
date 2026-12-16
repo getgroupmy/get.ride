@@ -1,0 +1,17 @@
+{
+  "@@locale": "ms",
+  "settingsTitle": "Tetapan",
+  "appearance": "Paparan",
+  "themeSystem": "Sistem",
+  "themeLight": "Cerah",
+  "themeDark": "Gelap",
+  "language": "Bahasa",
+  "languagePhone": "Telefon",
+  "languageEnglish": "English",
+  "languageMalay": "Bahasa Melayu",
+  "changePhoneNumber": "Tukar nombor telefon",
+  "setSignInPin": "Tetapkan PIN log masuk",
+  "changeSignInPin": "Tukar PIN log masuk",
+  "deleteAccount": "Padam akaun",
+  "backend": "Pelayan"
+}
