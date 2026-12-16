@@ -1,3 +1,5 @@
+
+import '../l10n/l10n.dart' show appText;
 // My Ride — favourite drivers (migration 0160). A rider adds a driver by the
 // driver's My Ride code (or its QR, `getride://myride/<CODE>`), and may book
 // with My Ride on: the request goes to the picked favourites first, for the
@@ -163,10 +165,10 @@ enum LastSeen {
   };
 
   String get label => switch (this) {
-    LastSeen.online => 'Online',
-    LastSeen.recent => 'Seen in the last hour',
-    LastSeen.today => 'Seen today',
-    LastSeen.away => 'Away',
+    LastSeen.online => appText.kMyRideOnline,
+    LastSeen.recent => appText.kMyRideSeenLastHour,
+    LastSeen.today => appText.kMyRideSeenToday,
+    LastSeen.away => appText.kMyRideAway,
   };
 }
 
@@ -301,17 +303,16 @@ enum AddFavouriteError {
   };
 
   String get message => switch (this) {
-    AddFavouriteError.invalidCode => "That doesn't look like a My Ride code. Codes are 8 letters and numbers.",
-    AddFavouriteError.notFound => 'No driver has that code. Check it with your driver.',
-    AddFavouriteError.ownCode => "That's your own code.",
-    AddFavouriteError.unavailable => "This driver can't be added right now.",
-    AddFavouriteError.limitReached =>
-      'You have $myRideMaxFavourites favourite drivers already. Remove one to add another.',
-    AddFavouriteError.rateLimited => 'Too many codes tried. Please wait a while and try again.',
-    AddFavouriteError.noProfile => 'Finish setting up your account first.',
-    AddFavouriteError.expiredCode => 'This GET.me code has expired. Ask the driver for their current code.',
-    AddFavouriteError.wrongCode => "That isn't a driver's GET.me code.",
-    AddFavouriteError.unknown => "Couldn't add the driver. Please try again.",
+    AddFavouriteError.invalidCode => appText.kMyRideInvalidCode,
+    AddFavouriteError.notFound => appText.kMyRideNotFound,
+    AddFavouriteError.ownCode => appText.kMyRideOwnCode,
+    AddFavouriteError.unavailable => appText.kMyRideUnavailable,
+    AddFavouriteError.limitReached => appText.kMyRideLimitReached('$myRideMaxFavourites'),
+    AddFavouriteError.rateLimited => appText.kMyRideRateLimited,
+    AddFavouriteError.noProfile => appText.kMyRideNoProfile,
+    AddFavouriteError.expiredCode => appText.kMyRideExpiredCode,
+    AddFavouriteError.wrongCode => appText.kMyRideWrongCode,
+    AddFavouriteError.unknown => appText.kMyRideAddFailed,
   };
 }
 

@@ -1,3 +1,5 @@
+
+import '../l10n/l10n.dart' show appText;
 // Asking the phone again for location or notifications, and what to say
 // when it won't show its question any more. Android stops asking after two
 // refusals ("Don't allow"), iOS after the first, and the browser once the
@@ -55,39 +57,30 @@ AskResult refusal({required bool forever, required Duration took}) {
 
 /// The explanation's title.
 String askBlockedTitle(AskKind kind, {bool serviceOff = false}) => switch (kind) {
-  _ when serviceOff => 'Location is off on this phone',
-  AskKind.location => 'Location is turned off for GET.ride',
-  AskKind.notifications => 'Notifications are turned off for GET.ride',
+  _ when serviceOff => appText.kPermissionAskLocationOffPhone,
+  AskKind.location => appText.kPermissionAskLocationOffTitle,
+  AskKind.notifications => appText.kPermissionAskNotificationsOffTitle,
 };
 
 /// What to do, for a phone ([web] false) or the browser.
 String askBlockedMessage(AskKind kind, {bool serviceOff = false, bool web = false, bool ios = false}) {
   if (serviceOff) {
-    return "Your phone's Location is switched off, so GET.ride can't find your pickup. Open Location settings and "
-        'turn it on.';
+    return appText.kPermissionAskServiceOff;
   }
   if (web) {
-    final what = kind == AskKind.location ? 'Location' : 'Notifications';
-    return 'Your browser is blocking ${what.toLowerCase()} for this site. Tap the lock icon next to the address, '
-        'set $what to Allow, then reload the page.';
+    return kind == AskKind.location ? appText.kPermissionAskWebLocation : appText.kPermissionAskWebNotifications;
   }
   return switch (kind) {
-    AskKind.location when ios =>
-      'Location is turned off for GET.ride. Open Settings > Location and choose While Using the App.',
-    AskKind.location =>
-      'Location is turned off for GET.ride. Open Settings > Permissions > Location and choose Allow while using '
-          'the app.',
-    AskKind.notifications when ios =>
-      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on Allow Notifications.',
-    AskKind.notifications =>
-      'Notifications are turned off for GET.ride. Open Settings > Notifications and turn on All GET.ride '
-          'notifications.',
+    AskKind.location when ios => appText.kPermissionAskLocationIos,
+    AskKind.location => appText.kPermissionAskLocationAndroid,
+    AskKind.notifications when ios => appText.kPermissionAskNotificationsIos,
+    AskKind.notifications => appText.kPermissionAskNotificationsAndroid,
   };
 }
 
 /// The one-line hint under a card's button once only Settings can help.
 String askBlockedHint(AskKind kind, {bool web = false}) => web
-    ? 'Blocked by your browser: use the lock icon next to the address.'
+    ? appText.kPermissionAskHintWeb
     : kind == AskKind.location
-    ? 'Refused before, so your phone won\'t ask again. Allow it in Settings.'
-    : 'Refused before, so your phone won\'t ask again. Turn them on in Settings.';
+    ? appText.kPermissionAskHintLocation
+    : appText.kPermissionAskHintNotifications;

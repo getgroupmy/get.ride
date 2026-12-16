@@ -4,6 +4,7 @@
 // changes needed (0289), one rejected (with the admin's reason, and a way to
 // send it back for review), or a blocked account (with the reason, and
 // support). Pure.
+import '../l10n/l10n.dart' show appText;
 import 'partner_onboarding.dart';
 
 enum PartnerStatusKind { active, incomplete, underReview, docsNeeded, changesNeeded, rejected, blocked }
@@ -43,59 +44,51 @@ PartnerStatusView partnerStatusView(Map<String, dynamic> partner) {
   final reason = _text(partner['status_note']);
   final resubmitted = DateTime.tryParse('${partner['resubmitted_at'] ?? ''}');
   if (status == 'approved' || status.startsWith('permit-')) {
-    return const PartnerStatusView(kind: PartnerStatusKind.active, title: 'Active', message: '');
+    return PartnerStatusView(kind: PartnerStatusKind.active, title: appText.kPartnerStatusActive, message: '');
   }
   if (status == 'blocked') {
     return PartnerStatusView(
       kind: PartnerStatusKind.blocked,
-      title: 'Account blocked',
-      message:
-          'Your partner account has been blocked, so you cannot take jobs. '
-          'Contact support if you think this is a mistake.',
+      title: appText.kPartnerStatusBlockedTitle,
+      message: appText.kPartnerStatusBlockedMessage,
       reason: reason,
     );
   }
   if (status == 'rejected') {
     return PartnerStatusView(
       kind: PartnerStatusKind.rejected,
-      title: 'Application not approved',
-      message:
-          'An admin could not approve your application. Fix what they pointed out, '
-          'then send it back for review.',
+      title: appText.kPartnerStatusRejectedTitle,
+      message: appText.kPartnerStatusRejectedMessage,
       reason: reason,
     );
   }
   // An admin checked each line and sent it back (0289): the lines say what
   // to fix.
   if (status == 'changes-needed') {
-    return const PartnerStatusView(
+    return PartnerStatusView(
       kind: PartnerStatusKind.changesNeeded,
-      title: 'Changes needed',
-      message: 'An admin checked your application. Tap a line marked below to see why and fix it.',
+      title: appText.kPartnerStatusChangesTitle,
+      message: appText.kPartnerStatusChangesMessage,
     );
   }
   if (partnerSetupIncomplete(partner)) {
-    return const PartnerStatusView(
+    return PartnerStatusView(
       kind: PartnerStatusKind.incomplete,
-      title: 'Finish your partner application',
-      message: 'A few steps are still missing before an admin can review your account.',
+      title: appText.kPartnerStatusIncompleteTitle,
+      message: appText.kPartnerStatusIncompleteMessage,
     );
   }
   if (status == 'unapproved-docs') {
-    return const PartnerStatusView(
+    return PartnerStatusView(
       kind: PartnerStatusKind.docsNeeded,
-      title: 'Documents needed',
-      message:
-          'An admin needs some of your documents updated before approving your account. '
-          'Check your documents and upload any that are rejected or expired.',
+      title: appText.kPartnerStatusDocsTitle,
+      message: appText.kPartnerStatusDocsMessage,
     );
   }
   return PartnerStatusView(
     kind: PartnerStatusKind.underReview,
-    title: 'Waiting for approval',
-    message: resubmitted == null
-        ? 'Your application is with an admin for review. You can take jobs here once your account is approved.'
-        : 'You sent your application back for review. You can take jobs here once an admin approves it.',
+    title: appText.kPartnerStatusWaitingTitle,
+    message: resubmitted == null ? appText.kPartnerStatusWaitingMessage : appText.kPartnerStatusResubmittedMessage,
     resubmittedAt: resubmitted,
   );
 }

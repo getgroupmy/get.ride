@@ -3,6 +3,8 @@
 /// told once it is saved.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// How a save went. A phone has no gallery-save plugin in this build, so
 /// there it is the share sheet (whose "Save image" puts it in Photos).
 enum ImageSaveOutcome {
@@ -39,8 +41,8 @@ String pngFileName(String base) {
 /// What to tell the person after a save; null when the share sheet is
 /// already on screen and says it itself.
 String? imageSaveMessage(ImageSaveResult r) => switch (r.outcome) {
-  ImageSaveOutcome.downloaded => 'Image saved to your downloads',
-  ImageSaveOutcome.savedToFile => r.path == null ? 'Image saved' : 'Image saved to ${r.path}',
+  ImageSaveOutcome.downloaded => appText.kImageShareSavedDownloads,
+  ImageSaveOutcome.savedToFile => r.path == null ? appText.kImageShareSaved : appText.kImageShareSavedTo('${r.path}'),
   ImageSaveOutcome.shareSheet => null,
-  ImageSaveOutcome.failed => "Couldn't save the image. Try Share instead.",
+  ImageSaveOutcome.failed => appText.kImageShareFailed,
 };

@@ -1,3 +1,5 @@
+
+import '../l10n/l10n.dart' show appText;
 // The document camera (widgets/doc_camera.dart): the shutter turns on only
 // once a whole page is in the guide frame. The phone's text reader looks at
 // the camera's frames (live_selfie/on_device_mlkit.dart) and says where the
@@ -32,12 +34,12 @@ enum DocHint { none, closer, fit, center, steady, ready }
 
 extension DocHintText on DocHint {
   String get text => switch (this) {
-        DocHint.none => 'Point the camera at the whole page',
-        DocHint.closer => 'Move closer',
-        DocHint.fit => 'Move back so the whole page fits in the frame',
-        DocHint.center => 'Keep the page in the middle of the frame',
-        DocHint.steady => 'Hold steady',
-        DocHint.ready => 'Page found. Take the photo',
+        DocHint.none => appText.kDocDetectPointCamera,
+        DocHint.closer => appText.kDocDetectMoveCloser,
+        DocHint.fit => appText.kDocDetectMoveBack,
+        DocHint.center => appText.kDocDetectKeepMiddle,
+        DocHint.steady => appText.kDocDetectHoldSteady,
+        DocHint.ready => appText.kDocDetectPageFound,
       };
 }
 

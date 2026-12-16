@@ -11,6 +11,7 @@
 // hardware, no widgets. See test/vehicle_scan_test.dart.
 import 'obd_pid_catalog.dart';
 import 'vehicle_info.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// One decoded parameter as the screen renders it.
 class VehicleReading {
@@ -192,7 +193,7 @@ Future<VehicleScanReport> scanVehicle(
   // --- 2. Which mode-01 PIDs the vehicle implements ------------------------
   String? base = supportRangePids[0];
   while (base != null && alive()) {
-    step('Supported parameters $base');
+    step(appText.kVehicleScanSupported(base));
     final raw = await ask('01$base');
     final range = answered(raw) ? parseSupportedPids(raw!, base) : null;
     if (range == null) break;
@@ -205,11 +206,11 @@ Future<VehicleScanReport> scanVehicle(
   // Now that the supported set is known, the estimate can be honest.
   final readablePids = supportedPids.where((pid) => !_structuralPids.contains(pid)).toList();
   total += readablePids.length;
-  progress?.call(ScanProgress(done: done, total: total, label: 'Reading parameters'));
+  progress?.call(ScanProgress(done: done, total: total, label: appText.kVehicleScanReading));
 
   // --- 3. Readiness monitors (mode 01 PID 01) ------------------------------
   if (alive()) {
-    step('Readiness monitors');
+    step(appText.kVehicleScanMonitors);
     final raw = await ask('0101');
     monitor = answered(raw) ? parseMonitorStatusResponse(raw!) : null;
   }
@@ -234,7 +235,7 @@ Future<VehicleScanReport> scanVehicle(
 
   // --- 5. Mode 09 identity --------------------------------------------------
   if (alive()) {
-    step('Vehicle identity');
+    step(appText.kVehicleScanIdentity);
     final raw = await ask('0900');
     final range = answered(raw) ? parseSupportedPids(raw!, '00', '49') : null;
     supportedMode09 = range?.pids ?? <String>[];

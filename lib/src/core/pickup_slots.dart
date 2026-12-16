@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'date_order.dart' show formatWeekdayDayMonthForUser;
 
 import 'scheduled_rides.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The wheel's minute steps.
 const pickupSlotMinutes = 15;
@@ -49,7 +50,7 @@ DateTime clampPickup(DateTime at, DateTime now, ScheduledRidesConfig c) {
 
 /// "Today", or "Fri 16 Oct" ("Fri Oct 16" where the month comes first).
 String pickupDayLabel(DateTime day, DateTime now) =>
-    _day(day) == _day(now) ? 'Today' : formatWeekdayDayMonthForUser(day);
+    _day(day) == _day(now) ? appText.kPickupSlotsToday : formatWeekdayDayMonthForUser(day);
 
 /// The wheels' four positions for [at]: the hour 1–12 (index 0 is 1), the
 /// minute step and AM (0) or PM (1).

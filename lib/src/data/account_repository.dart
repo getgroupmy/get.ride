@@ -11,6 +11,7 @@ import '../core/support_media.dart';
 import 'doc_photos.dart';
 import 'models.dart';
 import 'realtime_backup.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// Profile, partner record, wallet, emergency contacts and support — the
 /// per-user tables, all protected by "own row" RLS policies.
@@ -20,7 +21,7 @@ class AccountRepository {
 
   String get _uid {
     final id = _db.auth.currentUser?.id;
-    if (id == null) throw StateError('Not signed in');
+    if (id == null) throw StateError(appText.kAccountRepositoryNotSignedIn);
     return id;
   }
 
@@ -233,7 +234,7 @@ class AccountRepository {
   }) async {
     final ext = fileExt(name);
     final kind = supportMediaKind(ext);
-    if (kind == null) throw StateError('Send a photo or a video.');
+    if (kind == null) throw StateError(appText.kAccountRepositorySendPhotoVideo);
     final path = supportMediaPath(ticketId, kind, ext, DateTime.now(), const Uuid().v4().substring(0, 8));
     final bucket = _db.storage.from('support-media');
     await bucket.uploadBinary(
@@ -262,7 +263,7 @@ class AccountRepository {
     required Duration duration,
     String? senderName,
   }) async {
-    if (bytes.isEmpty) throw StateError('Nothing was recorded.');
+    if (bytes.isEmpty) throw StateError(appText.kAccountRepositoryNothingRecorded);
     final path = supportMediaPath(ticketId, 'audio', ext, DateTime.now(), const Uuid().v4().substring(0, 8));
     final bucket = _db.storage.from('support-media');
     await bucket.uploadBinary(
