@@ -36844,4 +36844,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kRemoteActionConfirm => 'Confirm';
+
+  @override
+  String get kSavedPlaceHome => 'Home';
+
+  @override
+  String get kSavedPlaceWork => 'Work';
 }

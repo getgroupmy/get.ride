@@ -60525,6 +60525,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm'**
   String get kRemoteActionConfirm;
+
+  /// A rider's saved place: their home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get kSavedPlaceHome;
+
+  /// A rider's saved place: their workplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get kSavedPlaceWork;
 }
 
 class _AppLocalizationsDelegate
