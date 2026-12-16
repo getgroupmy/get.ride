@@ -57755,6 +57755,2470 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passenger Mode'**
   String get wSideMenuPassengerModeButton;
+
+  /// Heading of the airport gate group for gates that have no group, in the gate picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kGateSnapOther;
+
+  /// On the in-app call screen: the other person when no name is known and they are the driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver'**
+  String get kRideCallYourDriver;
+
+  /// On the in-app call screen: the other person when no name is known and they are the passenger.
+  ///
+  /// In en, this message translates to:
+  /// **'Your passenger'**
+  String get kRideCallYourPassenger;
+
+  /// Line under the caller's name on the in-app call screen. {place} is the ride's drop-off.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride to {place}'**
+  String kRideCallRideTo(String place);
+
+  /// No description provided for @kRideCallAlreadyOnCall.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a call on this ride.'**
+  String get kRideCallAlreadyOnCall;
+
+  /// No description provided for @kRideCallOnlyDuringRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls are only available during the ride.'**
+  String get kRideCallOnlyDuringRide;
+
+  /// No description provided for @kRideCallCouldNotPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t place the call. Check your connection and try again.'**
+  String get kRideCallCouldNotPlace;
+
+  /// Next to a rider's name on a ride request: their trip count when it is one.
+  ///
+  /// In en, this message translates to:
+  /// **'1 trip'**
+  String get kRiderRatingTripOne;
+
+  /// Next to a rider's name on a ride request: their trip count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} trips'**
+  String kRiderRatingTripsMany(String count);
+
+  /// The rider's own rating on Profile when they have none.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings yet'**
+  String get kRiderRatingNoRatings;
+
+  /// The rider's own rating on Profile. {rating} is the average, e.g. 4.80.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} from 1 rating'**
+  String kRiderRatingFromOne(String rating);
+
+  /// The rider's own rating on Profile. {rating} is the average, e.g. 4.80; {count} how many ratings.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} from {count} ratings'**
+  String kRiderRatingFromMany(String rating, String count);
+
+  /// No description provided for @kRiderRatingTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s too late to rate this trip.'**
+  String get kRiderRatingTooLate;
+
+  /// No description provided for @kRiderRatingNotFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'You can rate a rider once the trip is finished.'**
+  String get kRiderRatingNotFinished;
+
+  /// No description provided for @kRiderRatingSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the rating. Check your connection and try again.'**
+  String get kRiderRatingSendFailed;
+
+  /// Headline on the rider's search sheet while drivers are found (cycles every few seconds).
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for drivers'**
+  String get kSearchStageSearchingTitle;
+
+  /// Line under the headline on the rider's search sheet while drivers are found.
+  ///
+  /// In en, this message translates to:
+  /// **'All drivers verified'**
+  String get kSearchStageSearchingSubtitle;
+
+  /// Headline on the rider's search sheet while drivers are found (cycles every few seconds).
+  ///
+  /// In en, this message translates to:
+  /// **'Offering your fare'**
+  String get kSearchStageOfferingTitle;
+
+  /// Line under the headline on the rider's search sheet while drivers are found.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers nearby can see your price'**
+  String get kSearchStageOfferingSubtitle;
+
+  /// Headline on the rider's search sheet while drivers are found (cycles every few seconds).
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for responses'**
+  String get kSearchStageWaitingTitle;
+
+  /// Line under the headline on the rider's search sheet while drivers are found.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose your driver'**
+  String get kSearchStageWaitingSubtitle;
+
+  /// Headline on the rider's search sheet while drivers are found (cycles every few seconds).
+  ///
+  /// In en, this message translates to:
+  /// **'Searching further'**
+  String get kSearchStageFurtherTitle;
+
+  /// Line under the headline on the rider's search sheet while drivers are found.
+  ///
+  /// In en, this message translates to:
+  /// **'Expanding search area'**
+  String get kSearchStageFurtherSubtitle;
+
+  /// Headline on the rider's search sheet while drivers are found (cycles every few seconds).
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your request'**
+  String get kSearchStageSendingTitle;
+
+  /// Line under the headline on the rider's search sheet while drivers are found.
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers nearby can see your ride'**
+  String get kSearchStageSendingSubtitle;
+
+  /// No description provided for @kTripStartWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not correct. Ask the passenger to check it in their app.'**
+  String get kTripStartWrongCode;
+
+  /// Shown to the driver when the trip start code was wrong too often. {minutes} is a whole number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Try again in {minutes} min, or ask the passenger to contact support.'**
+  String kTripStartTooManyTries(String minutes);
+
+  /// Why a document blocks the driver from going online, in brackets after its name: "• Driving licence (not uploaded)".
+  ///
+  /// In en, this message translates to:
+  /// **'not uploaded'**
+  String get kPartnerDocCheckNotUploaded;
+
+  /// Why a document blocks the driver from going online, in brackets after its name: "• Driving licence (rejected)".
+  ///
+  /// In en, this message translates to:
+  /// **'rejected'**
+  String get kPartnerDocCheckRejected;
+
+  /// Why a document blocks the driver from going online, in brackets after its name: "• Driving licence (expired)".
+  ///
+  /// In en, this message translates to:
+  /// **'expired'**
+  String get kPartnerDocCheckExpired;
+
+  /// Last line of the list of documents that block the driver: how many more are not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'• +{count} more'**
+  String kPartnerDocCheckMore(String count);
+
+  /// Invitation text the user shares with a friend. {code} is their referral code; {link} the invite link.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on GET.ride!\n\nSign up with my referral code {code} and we both earn bonus GET.coin to spend on rides.\n\n{link}'**
+  String kReferralMessage(String code, String link);
+
+  /// Headline of the invite card image when the inviter has no name.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re invited to ride'**
+  String get kReferralInvitedToRide;
+
+  /// Headline of the invite card image. {name} is the inviter's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is inviting you to ride'**
+  String kReferralNameInviting(String name);
+
+  /// After sign-up with a referral code. {coins} is an amount of GET.coin, e.g. "5 GC".
+  ///
+  /// In en, this message translates to:
+  /// **'Referral applied. Welcome bonus: {coins} added to your GET.coin.'**
+  String kReferralAppliedBonus(String coins);
+
+  /// No description provided for @kReferralApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral applied.'**
+  String get kReferralApplied;
+
+  /// No description provided for @kReferralNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That referral code wasn\'t found.'**
+  String get kReferralNotFound;
+
+  /// No description provided for @kReferralOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t use your own referral code.'**
+  String get kReferralOwnCode;
+
+  /// No description provided for @kReferralAlreadyApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'A referral code was already applied to this account.'**
+  String get kReferralAlreadyApplied;
+
+  /// No description provided for @kReferralOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral rewards are switched off right now.'**
+  String get kReferralOff;
+
+  /// No description provided for @kReferralNewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral codes can only be used when an account is new.'**
+  String get kReferralNewOnly;
+
+  /// No description provided for @kReferralSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to apply the referral code.'**
+  String get kReferralSignInAgain;
+
+  /// No description provided for @kReferralCouldNotApply.
+  ///
+  /// In en, this message translates to:
+  /// **'The referral code couldn\'t be applied.'**
+  String get kReferralCouldNotApply;
+
+  /// On the invite card. Both are an amount of GET.coin, e.g. "5 GC".
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend: they get {friendCoins} and you get {yourCoins} when they sign up with your code.'**
+  String kReferralBonusBoth(String friendCoins, String yourCoins);
+
+  /// On the invite card. {coins} is an amount of GET.coin, e.g. "5 GC".
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend: they get {coins} when they sign up with your code.'**
+  String kReferralBonusFriend(String coins);
+
+  /// On the invite card. {coins} is an amount of GET.coin, e.g. "5 GC".
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend: you get {coins} when they sign up with your code.'**
+  String kReferralBonusYou(String coins);
+
+  /// Hint under the referral code field at sign-up. {coins} is an amount of GET.coin, e.g. "5 GC".
+  ///
+  /// In en, this message translates to:
+  /// **'Invited by a friend? You get {coins}.'**
+  String kReferralSignupHint(String coins);
+
+  /// Hire length in hours, e.g. "4 hr", "1.5 hr". {hours} is the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hr'**
+  String kHourlyHireHours(String hours);
+
+  /// Hire time in minutes, e.g. "30 min".
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String kHourlyHireMinutes(String minutes);
+
+  /// Hire time, e.g. "1 hr 30 min".
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hr {minutes} min'**
+  String kHourlyHireHoursMinutes(String hours, String minutes);
+
+  /// Title of an hourly hire booking. {hours} is a length of time, e.g. "4 hr".
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly hire · {hours}'**
+  String kHourlyHireTitle(String hours);
+
+  /// Under a hire price. {rate} is a money amount; {km} a number of km.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} / hr · {km} km included'**
+  String kHourlyHireRateLine(String rate, String km);
+
+  /// What is not in the hire price. Both are money amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime {overtime} / hr, extra km {extraKm} / km, fuel included'**
+  String kHourlyHireTermsLine(String overtime, String extraKm);
+
+  /// Fallback name of a multi-day hire booking, in "Hire · day 2 of 3".
+  ///
+  /// In en, this message translates to:
+  /// **'Hire'**
+  String get kHourlyHireHire;
+
+  /// Heading of one day of a multi-day hire, e.g. "Daily hire · day 2 of 3". {title} is the package's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · day {day} of {days}'**
+  String kHourlyHireDayHeading(String title, String day, String days);
+
+  /// Hire time used so far, e.g. "1 hr 20 min of 4 hr".
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {total}'**
+  String kHourlyHireUsedOf(String used, String total);
+
+  /// Receipt line of an hourly hire, on screen. {hours} is a length of time, e.g. "4 hr".
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly hire {hours}'**
+  String kHourlyHireLine(String hours);
+
+  /// A scheduled hire: "Hourly hire · 4 hr, 9:00 am to 1:00 pm". {start} and {end} are clock times.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {start} to {end}'**
+  String kHourlyHireSpan(String title, String start, String end);
+
+  /// No description provided for @kHourlyHireErrOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiring a driver by the hour is not available.'**
+  String get kHourlyHireErrOff;
+
+  /// No description provided for @kHourlyHireErrServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This vehicle can\'t be hired by the hour here. Choose another.'**
+  String get kHourlyHireErrServiceOff;
+
+  /// No description provided for @kHourlyHireErrNoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'This vehicle has no hourly price here yet. Choose another.'**
+  String get kHourlyHireErrNoRate;
+
+  /// No description provided for @kHourlyHireErrHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a number of hours within the range shown.'**
+  String get kHourlyHireErrHours;
+
+  /// No description provided for @kHourlyHireErrCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly hire is paid in the app. Choose GET.wallet.'**
+  String get kHourlyHireErrCash;
+
+  /// No description provided for @kHourlyHireErrNowOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly hire can only be booked for later.'**
+  String get kHourlyHireErrNowOff;
+
+  /// No description provided for @kHourlyHireErrLaterOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly hire can\'t be booked for later.'**
+  String get kHourlyHireErrLaterOff;
+
+  /// No description provided for @kHourlyHireErrBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'This hire can\'t be charged to a business account.'**
+  String get kHourlyHireErrBusiness;
+
+  /// No description provided for @kHourlyHireErrBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up your GET.wallet: the hire price is held until the hire ends.'**
+  String get kHourlyHireErrBalance;
+
+  /// No description provided for @kHourlyHireErrExtendPending.
+  ///
+  /// In en, this message translates to:
+  /// **'An extension is already waiting for an answer.'**
+  String get kHourlyHireErrExtendPending;
+
+  /// No description provided for @kHourlyHireErrExtendGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This extension was already answered.'**
+  String get kHourlyHireErrExtendGone;
+
+  /// No description provided for @kHourlyHireErrExtendChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of the times offered.'**
+  String get kHourlyHireErrExtendChoice;
+
+  /// No description provided for @kHourlyHireErrNotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'This hire is not on the go.'**
+  String get kHourlyHireErrNotOn;
+
+  /// No description provided for @kHourlyHireErrKm.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the km driven (0 to 5000).'**
+  String get kHourlyHireErrKm;
+
+  /// No description provided for @kHourlyHireErrDriverOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on \"Take hourly hire\" in your preferences to take hourly hires.'**
+  String get kHourlyHireErrDriverOff;
+
+  /// No description provided for @kHourlyHireErrFixedFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly hire is at a fixed price.'**
+  String get kHourlyHireErrFixedFare;
+
+  /// No description provided for @kHourlyHireErrEndUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use End hire to finish an hourly hire.'**
+  String get kHourlyHireErrEndUse;
+
+  /// No description provided for @kHourlyHireEarlyEndBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending early still pays the hours booked.'**
+  String get kHourlyHireEarlyEndBooked;
+
+  /// Shown to the rider before ending a hire early. {hours} is a length of time, e.g. "4 hr".
+  ///
+  /// In en, this message translates to:
+  /// **'Ending early pays the hours used, at least {hours}.'**
+  String kHourlyHireEarlyEndMinimum(String hours);
+
+  /// No description provided for @kHourlyHireEarlyEndUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending early pays the hours used.'**
+  String get kHourlyHireEarlyEndUsed;
+
+  /// Short weekday name on the hire day chips and in "Mon to Fri".
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get kMultiDayHireMon;
+
+  /// Short weekday name on the hire day chips and in "Mon to Fri".
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get kMultiDayHireTue;
+
+  /// Short weekday name on the hire day chips and in "Mon to Fri".
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get kMultiDayHireWed;
+
+  /// Short weekday name on the hire day chips and in "Mon to Fri".
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get kMultiDayHireThu;
+
+  /// Short weekday name on the hire day chips and in "Mon to Fri".
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get kMultiDayHireFri;
+
+  /// Short weekday name on the hire day chips and in "Mon to Fri".
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get kMultiDayHireSat;
+
+  /// Short weekday name on the hire day chips and in "Mon to Fri".
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get kMultiDayHireSun;
+
+  /// Length of a hire booking.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get kMultiDayHireDayOne;
+
+  /// Length of a hire booking, e.g. "3 days".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String kMultiDayHireDaysMany(String count);
+
+  /// Length of a weekly hire.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week'**
+  String get kMultiDayHireWeekOne;
+
+  /// Length of a weekly hire, e.g. "2 weeks".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} weeks'**
+  String kMultiDayHireWeeksMany(String count);
+
+  /// Length of a monthly hire.
+  ///
+  /// In en, this message translates to:
+  /// **'1 month'**
+  String get kMultiDayHireMonthOne;
+
+  /// Length of a monthly hire, e.g. "3 months".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} months'**
+  String kMultiDayHireMonthsMany(String count);
+
+  /// Why a hire's first day can't be booked. {hours} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Book at least {hours} hours ahead.'**
+  String kMultiDayHireLeadHours(String hours);
+
+  /// Why a hire's first day can't be booked. {days} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Book up to {days} days ahead.'**
+  String kMultiDayHireAheadDays(String days);
+
+  /// A line in a hire's price: the driver's meal allowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal allowance'**
+  String get kMultiDayHireMealAllowance;
+
+  /// A line in a hire's price: the driver's overnight allowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Overnight allowance'**
+  String get kMultiDayHireOvernightAllowance;
+
+  /// Status of the rider's hire booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a driver for each day'**
+  String get kMultiDayHireStatusEachDay;
+
+  /// Status of the rider's hire booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending early, with notice'**
+  String get kMultiDayHireStatusEndingEarly;
+
+  /// Status of the rider's hire booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a driver for every day'**
+  String get kMultiDayHireStatusEveryDay;
+
+  /// Status of the rider's hire booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver confirmed'**
+  String get kMultiDayHireStatusConfirmed;
+
+  /// Status of the rider's hire booking: it is under way.
+  ///
+  /// In en, this message translates to:
+  /// **'On the go'**
+  String get kMultiDayHireStatusOnTheGo;
+
+  /// Status of the rider's hire booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get kMultiDayHireStatusCompleted;
+
+  /// Status of the rider's hire booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get kMultiDayHireStatusCancelled;
+
+  /// Status of the rider's hire booking.
+  ///
+  /// In en, this message translates to:
+  /// **'No driver found'**
+  String get kMultiDayHireStatusNoDriver;
+
+  /// How a hire booking is paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged to the business account, day by day'**
+  String get kMultiDayHirePayBusiness;
+
+  /// How a hire booking is paid. {amount} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount}'**
+  String kMultiDayHirePaid(String amount);
+
+  /// How a hire booking is paid. Both are money amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit {deposit} paid, {balance} on day 1'**
+  String kMultiDayHireDepositPaidBalance(String deposit, String balance);
+
+  /// How a hire booking is paid. {deposit} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit {deposit} paid; the rest is paid as each day ends'**
+  String kMultiDayHireDepositPaidDaily(String deposit);
+
+  /// Which day of a multi-day hire, e.g. "Day 2 of 3".
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of {days}'**
+  String kMultiDayHireDayOf(String day, String days);
+
+  /// A daily hire booking: "3 days from Mon 2 Nov, 9:00 am · 10 hr a day". {length} like "3 days", {date} a date, {time} a clock time, {hours} like "10 hr".
+  ///
+  /// In en, this message translates to:
+  /// **'{length} from {date}, {time} · {hours} a day'**
+  String kMultiDayHireSpan(
+    String length,
+    String date,
+    String time,
+    String hours,
+  );
+
+  /// A weekly or monthly hire: "2 weeks from Mon 2 Nov, 9:00 am · Mon to Fri · 8 hr a day". {length} like "2 weeks", {date} a date, {time} a clock time, {weekdays} like "Mon to Fri", {hours} like "8 hr".
+  ///
+  /// In en, this message translates to:
+  /// **'{length} from {date}, {time} · {weekdays} · {hours} a day'**
+  String kMultiDayHirePeriodSpan(
+    String length,
+    String date,
+    String time,
+    String weekdays,
+    String hours,
+  );
+
+  /// The working days of a hire when none is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'No day'**
+  String get kMultiDayHireNoDay;
+
+  /// The working days of a hire when all seven are picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get kMultiDayHireEveryDay;
+
+  /// A run of working days, e.g. "Mon to Fri". Both are short weekday names.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String kMultiDayHireDayRange(String first, String last);
+
+  /// After the free cancel time of a hire.
+  ///
+  /// In en, this message translates to:
+  /// **'After that the deposit is kept.'**
+  String get kMultiDayHireLateDeposit;
+
+  /// After the free cancel time of a hire. {percent} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'After that {percent}% of the price is kept.'**
+  String kMultiDayHireLatePercent(String percent);
+
+  /// After the free cancel time of a hire.
+  ///
+  /// In en, this message translates to:
+  /// **'After that the first day is charged.'**
+  String get kMultiDayHireLateFirstDay;
+
+  /// No description provided for @kMultiDayHireErrDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a number of days within the range shown.'**
+  String get kMultiDayHireErrDays;
+
+  /// No description provided for @kMultiDayHireErrPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a number of weeks or months within the range shown.'**
+  String get kMultiDayHireErrPeriods;
+
+  /// No description provided for @kMultiDayHireErrWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the days of the week with at least one working day.'**
+  String get kMultiDayHireErrWeekdays;
+
+  /// No description provided for @kMultiDayHireErrDepositOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This hire is paid in full when you book it.'**
+  String get kMultiDayHireErrDepositOff;
+
+  /// No description provided for @kMultiDayHireErrLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a later first day.'**
+  String get kMultiDayHireErrLead;
+
+  /// No description provided for @kMultiDayHireErrAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sooner first day.'**
+  String get kMultiDayHireErrAhead;
+
+  /// No description provided for @kMultiDayHireErrPay.
+  ///
+  /// In en, this message translates to:
+  /// **'This hire is paid from GET.wallet, or charged to a business account.'**
+  String get kMultiDayHireErrPay;
+
+  /// No description provided for @kMultiDayHireErrPrepayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Paying the whole hire now is not offered. Pay the deposit.'**
+  String get kMultiDayHireErrPrepayOff;
+
+  /// No description provided for @kMultiDayHireErrBookingLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have as many hires booked as allowed.'**
+  String get kMultiDayHireErrBookingLimit;
+
+  /// No description provided for @kMultiDayHireErrWholeBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'This hire is taken for all its days: accept it from the hire\'s card.'**
+  String get kMultiDayHireErrWholeBooking;
+
+  /// No description provided for @kMultiDayHireErrBookingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the hire from its booking: its days are cancelled together.'**
+  String get kMultiDayHireErrBookingCancel;
+
+  /// Vehicle registration. {type} is the driver's Partner Service type (e.g. Teksi); {years} the most years allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the vehicle\'s year: vehicles for {type} must be at most {years} years old.'**
+  String kPartnerTypeRulesEnterYear(String type, String years);
+
+  /// Vehicle registration. {type} is the driver's Partner Service type (e.g. Teksi); {years} the most years allowed; {place} the region the limit is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the vehicle\'s year: vehicles for {type} in {place} must be at most {years} years old.'**
+  String kPartnerTypeRulesEnterYearIn(String type, String place, String years);
+
+  /// Vehicle registration. {type} is the driver's Partner Service type (e.g. Teksi); {years} the most years allowed; {age} the vehicle's age in years.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles for {type} must be at most {years} years old (this one is {age}).'**
+  String kPartnerTypeRulesTooOld(String type, String years, String age);
+
+  /// Vehicle registration. {type} is the driver's Partner Service type (e.g. Teksi); {years} the most years allowed; {place} the region the limit is for; {age} the vehicle's age in years.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles for {type} in {place} must be at most {years} years old (this one is {age}).'**
+  String kPartnerTypeRulesTooOldIn(
+    String type,
+    String place,
+    String years,
+    String age,
+  );
+
+  /// No description provided for @kPartnerTypeRulesHailNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Street hail is not offered for your Partner Service type here. Use the app for e-hailing jobs instead.'**
+  String get kPartnerTypeRulesHailNotOffered;
+
+  /// A promo's discount, e.g. "10% off". {percent} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String kPromoCodesPercentOff(String percent);
+
+  /// A promo's discount, e.g. "10% off (up to RM3.00)". {percent} is a number; {max} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off (up to {max})'**
+  String kPromoCodesPercentOffUpTo(String percent, String max);
+
+  /// A promo's discount, e.g. "RM5.00 off". {amount} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} off'**
+  String kPromoCodesAmountOff(String amount);
+
+  /// No description provided for @kPromoCodesNotValid.
+  ///
+  /// In en, this message translates to:
+  /// **'This code isn\'t valid.'**
+  String get kPromoCodesNotValid;
+
+  /// No description provided for @kPromoCodesNotActiveYet.
+  ///
+  /// In en, this message translates to:
+  /// **'This code isn\'t active yet.'**
+  String get kPromoCodesNotActiveYet;
+
+  /// No description provided for @kPromoCodesExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired.'**
+  String get kPromoCodesExpired;
+
+  /// No description provided for @kPromoCodesRideType.
+  ///
+  /// In en, this message translates to:
+  /// **'This code can\'t be used on this kind of ride.'**
+  String get kPromoCodesRideType;
+
+  /// No description provided for @kPromoCodesNotForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'This code isn\'t available on your account.'**
+  String get kPromoCodesNotForYou;
+
+  /// No description provided for @kPromoCodesFirstRideOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is for your first ride only.'**
+  String get kPromoCodesFirstRideOnly;
+
+  /// No description provided for @kPromoCodesNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This code can\'t be used at this time.'**
+  String get kPromoCodesNotNow;
+
+  /// No description provided for @kPromoCodesOutsideArea.
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t apply to this pickup or drop-off.'**
+  String get kPromoCodesOutsideArea;
+
+  /// No description provided for @kPromoCodesService.
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t apply to this service.'**
+  String get kPromoCodesService;
+
+  /// No description provided for @kPromoCodesMinFare.
+  ///
+  /// In en, this message translates to:
+  /// **'The fare is under this code\'s minimum.'**
+  String get kPromoCodesMinFare;
+
+  /// No description provided for @kPromoCodesUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has been fully used.'**
+  String get kPromoCodesUsedUp;
+
+  /// No description provided for @kPromoCodesUsedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already used this code.'**
+  String get kPromoCodesUsedByYou;
+
+  /// No description provided for @kPromoCodesRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Please wait a few minutes and try again.'**
+  String get kPromoCodesRateLimited;
+
+  /// No description provided for @kPromoCodesEndedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip ended early, so the promo was not applied.'**
+  String get kPromoCodesEndedEarly;
+
+  /// No description provided for @kPromoCodesCantUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This code can\'t be used on this ride.'**
+  String get kPromoCodesCantUse;
+
+  /// Under the promo code. {amount} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay about {amount} after promo'**
+  String kPromoCodesPayAbout(String amount);
+
+  /// On the driver's trip screen when the rider records the trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio protection on (rider)'**
+  String get kRiderAudioDriverLine;
+
+  /// How long an audio recording is kept, in whole days, e.g. "2 days".
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String kRiderAudioDays(String days);
+
+  /// How long an audio recording is kept, in hours, e.g. "24 h".
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String kRiderAudioHours(String hours);
+
+  /// Line under the Audio protection switch. {keep} is how long the recording is kept, e.g. "24 h" or "2 days".
+  ///
+  /// In en, this message translates to:
+  /// **'Records on your phone during the trip; kept {keep}, never played in the app; support can ask for it if you report the trip'**
+  String kRiderAudioSummary(String keep);
+
+  /// Line under the Audio protection switch when it is not offered in this area.
+  ///
+  /// In en, this message translates to:
+  /// **'Not offered here'**
+  String get kRiderAudioNotOffered;
+
+  /// Consent text under the Audio protection switch on the Safety page. {keep} is how long the recording is kept, e.g. "24 h" or "2 days".
+  ///
+  /// In en, this message translates to:
+  /// **'When on, your trip is recorded with your phone\'s microphone from the moment your driver starts the trip until the ride ends. The recording is encrypted and stays on your phone for {keep}, then it is deleted. You can\'t play it in the app. It is only sent to our team if a ride is reported to support and an agent asks for it. Your driver sees that audio protection is on.'**
+  String kRiderAudioConsent(String keep);
+
+  /// No description provided for @kRiderAudioPrivacyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'By turning this on, you agree to the processing of personal data for audio protection, and you tell your driver the trip is recorded, in line with the Privacy Notice.'**
+  String get kRiderAudioPrivacyLine;
+
+  /// Lower-case fragment: who takes over the trip, put into "{who} will finish your trip" on the rider's handover card.
+  ///
+  /// In en, this message translates to:
+  /// **'another driver nearby'**
+  String get kTripHandoverAnotherDriverNearby;
+
+  /// Lower-case fragment: who takes over the trip, on the rider's handover card.
+  ///
+  /// In en, this message translates to:
+  /// **'another driver'**
+  String get kTripHandoverAnotherDriver;
+
+  /// Driver's trip handover status.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the passenger to approve'**
+  String get kTripHandoverWaitingPassenger;
+
+  /// Driver's trip handover status.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking partners nearby: the first to accept takes it'**
+  String get kTripHandoverAskingNearby;
+
+  /// Driver's trip handover status.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the partner to accept'**
+  String get kTripHandoverWaitingPartner;
+
+  /// Driver's trip handover status. {name} is the other driver.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to accept'**
+  String kTripHandoverWaitingFor(String name);
+
+  /// Driver's trip handover status.
+  ///
+  /// In en, this message translates to:
+  /// **'Another partner is taking over the trip'**
+  String get kTripHandoverAnotherTakingOver;
+
+  /// Driver's trip handover status. {name} is the other driver.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is taking over the trip'**
+  String kTripHandoverNameTakingOver(String name);
+
+  /// Driver's trip handover status.
+  ///
+  /// In en, this message translates to:
+  /// **'The passenger would rather you finish the trip'**
+  String get kTripHandoverDeclinedRider;
+
+  /// Driver's trip handover status.
+  ///
+  /// In en, this message translates to:
+  /// **'No partner took it. Please carry on.'**
+  String get kTripHandoverDeclinedDriver;
+
+  /// Driver's trip handover status.
+  ///
+  /// In en, this message translates to:
+  /// **'You withdrew it'**
+  String get kTripHandoverWithdrew;
+
+  /// Driver's trip handover status.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer in time. Please carry on.'**
+  String get kTripHandoverExpired;
+
+  /// The handing-over driver's share. {amount} is a money amount, e.g. "RM 4.20".
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} added to your GET credit'**
+  String kTripHandoverShareAdded(String amount);
+
+  /// No description provided for @kTripHandoverShareSome.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a share of the trip\'s net earnings'**
+  String get kTripHandoverShareSome;
+
+  /// The handing-over driver's share. {percent} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get {percent}% of the trip\'s net earnings'**
+  String kTripHandoverSharePercent(String percent);
+
+  /// Title of a trip handover offer to another driver.
+  ///
+  /// In en, this message translates to:
+  /// **'A driver needs you to take over a trip'**
+  String get kTripHandoverOfferTitle;
+
+  /// Title of a trip handover offer. {name} is the driver handing over.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs you to take over a trip'**
+  String kTripHandoverOfferTitleName(String name);
+
+  /// Terms of a handover offer. {fare} is a money amount; {percent} a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{fare} fare · you collect it and pass {percent}% of the net to them'**
+  String kTripHandoverTerms(String fare, String percent);
+
+  /// Terms of a handover offer. {fare} is a money amount; {percent} a number; {name} the driver handing over.
+  ///
+  /// In en, this message translates to:
+  /// **'{fare} fare · you collect it and pass {percent}% of the net to {name}'**
+  String kTripHandoverTermsName(String fare, String percent, String name);
+
+  /// No description provided for @kTripSafetyInCarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you in the car?'**
+  String get kTripSafetyInCarTitle;
+
+  /// No description provided for @kTripSafetyInCarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip has started, but your phone didn\'t seem to be with your driver.'**
+  String get kTripSafetyInCarBody;
+
+  /// No description provided for @kTripSafetyInCarOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I\'m in the car'**
+  String get kTripSafetyInCarOk;
+
+  /// No description provided for @kTripSafetyApartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you still on your trip?'**
+  String get kTripSafetyApartTitle;
+
+  /// No description provided for @kTripSafetyApartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone and your driver\'s seem to be apart.'**
+  String get kTripSafetyApartBody;
+
+  /// Button: the rider confirms they are safe.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m OK'**
+  String get kTripSafetyApartOk;
+
+  /// Status of the rider's lost item report.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your driver'**
+  String get kTripSafetyLostWaiting;
+
+  /// Status of the rider's lost item report.
+  ///
+  /// In en, this message translates to:
+  /// **'Found'**
+  String get kTripSafetyLostFound;
+
+  /// Status of the rider's lost item report.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get kTripSafetyLostNotFound;
+
+  /// Status of the rider's lost item report.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get kTripSafetyLostReturned;
+
+  /// No description provided for @kTripSafetyLostTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s too late to report this trip — contact support instead.'**
+  String get kTripSafetyLostTooLate;
+
+  /// No description provided for @kTripSafetyLostTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reported this trip several times today. Contact support for more help.'**
+  String get kTripSafetyLostTooMany;
+
+  /// No description provided for @kTripSafetyLostOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost item reports aren\'t available right now.'**
+  String get kTripSafetyLostOff;
+
+  /// No description provided for @kTripSafetyLostDescribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you left behind.'**
+  String get kTripSafetyLostDescribe;
+
+  /// No description provided for @kTripSafetyLostSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the report. Check your connection and try again.'**
+  String get kTripSafetyLostSendFailed;
+
+  /// No description provided for @kTripSafetyOffRouteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your car has left the planned route'**
+  String get kTripSafetyOffRouteTitle;
+
+  /// Rider's route check. {metres} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'It is {metres} m off the route for 1 minute. Is everything OK?'**
+  String kTripSafetyOffRouteBodyOne(String metres);
+
+  /// Rider's route check. {metres} and {minutes} are numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'It is {metres} m off the route for {minutes} minutes. Is everything OK?'**
+  String kTripSafetyOffRouteBodyMany(String metres, String minutes);
+
+  /// No description provided for @kTripSafetyStoppedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your car has stopped'**
+  String get kTripSafetyStoppedTitle;
+
+  /// No description provided for @kTripSafetyStoppedBodyOne.
+  ///
+  /// In en, this message translates to:
+  /// **'It hasn\'t moved for 1 minute. Is everything OK?'**
+  String get kTripSafetyStoppedBodyOne;
+
+  /// Rider's route check. {minutes} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'It hasn\'t moved for {minutes} minutes. Is everything OK?'**
+  String kTripSafetyStoppedBodyMany(String minutes);
+
+  /// Choice on Profile › Emergency contacts: when the trip is shared with them.
+  ///
+  /// In en, this message translates to:
+  /// **'Every trip'**
+  String get kTripSafetyShareAlways;
+
+  /// Choice on Profile › Emergency contacts: when the trip is shared with them.
+  ///
+  /// In en, this message translates to:
+  /// **'At night only (10 pm to 6 am)'**
+  String get kTripSafetyShareNight;
+
+  /// Choice on Profile › Emergency contacts: when the trip is shared with them.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get kTripSafetyShareNever;
+
+  /// Driver's trip receipt: the platform's commission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get kTripReceiptCommission;
+
+  /// Driver's trip receipt. {rate} is a number, e.g. 15.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission ({rate}%)'**
+  String kTripReceiptCommissionRate(String rate);
+
+  /// Trip receipt total once GET.coin paid part of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance paid'**
+  String get kTripReceiptBalancePaid;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get kTripReceiptTotal;
+
+  /// Trip status on the receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended early'**
+  String get kTripReceiptEndedEarly;
+
+  /// Trip status on the receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get kTripReceiptCompleted;
+
+  /// Trip status on the receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get kTripReceiptCancelled;
+
+  /// Trip status on the receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get kTripReceiptExpired;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Tolls'**
+  String get kTripReceiptTolls;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Other charges'**
+  String get kTripReceiptOtherCharges;
+
+  /// Trip receipt line. {note} is the driver's note on the charge.
+  ///
+  /// In en, this message translates to:
+  /// **'Other charges ({note})'**
+  String kTripReceiptOtherChargesNote(String note);
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with GET.coin'**
+  String get kTripReceiptPaidWithCoin;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Promo'**
+  String get kTripReceiptPromo;
+
+  /// Trip receipt line. {code} is the promo code.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo {code}'**
+  String kTripReceiptPromoCode(String code);
+
+  /// Driver's trip receipt: the promo discount is paid to their GET.wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo (to your GET.wallet)'**
+  String get kTripReceiptPromoToWallet;
+
+  /// Driver's trip receipt. {code} is the promo code.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo {code} (to your GET.wallet)'**
+  String kTripReceiptPromoCodeToWallet(String code);
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'GET.Plus member discount'**
+  String get kTripReceiptPlusDiscount;
+
+  /// Driver's trip receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'GET.Plus member discount (to your GET.wallet)'**
+  String get kTripReceiptPlusDiscountToWallet;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger'**
+  String get kTripReceiptPassenger;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get kTripReceiptDriver;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Booking no.'**
+  String get kTripReceiptBookingNo;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get kTripReceiptStatus;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get kTripReceiptDate;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get kTripReceiptService;
+
+  /// Label on the trip receipt (screen and PDF). The pickup time.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get kTripReceiptPickedUp;
+
+  /// Label on the trip receipt (screen and PDF). The drop-off time.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped off'**
+  String get kTripReceiptDroppedOff;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Trip time'**
+  String get kTripReceiptTripTime;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get kTripReceiptDistance;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Planned distance'**
+  String get kTripReceiptPlannedDistance;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get kTripReceiptVehicle;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get kTripReceiptPayment;
+
+  /// Label on the trip receipt (screen and PDF). Why the trip was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get kTripReceiptReason;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Trip fare'**
+  String get kTripReceiptTripFare;
+
+  /// Label on the trip receipt (screen and PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting charge'**
+  String get kTripReceiptWaitingCharge;
+
+  /// Trip receipt line, e.g. "Waiting 9 min (3 free), RM0.30 a min". {minutes} and {free} are numbers; {rate} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting {minutes} min ({free} free), {rate} a min'**
+  String kTripReceiptWaitingLine(String minutes, String free, String rate);
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for offers'**
+  String get kCityToCityStatusOpen;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers in'**
+  String get kCityToCityStatusOffered;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the driver'**
+  String get kCityToCityStatusRequested;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get kCityToCityStatusBooked;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver on the way'**
+  String get kCityToCityStatusDriverArriving;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'On the trip'**
+  String get kCityToCityStatusOnTrip;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get kCityToCityStatusCompleted;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get kCityToCityStatusCancelled;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get kCityToCityStatusExpired;
+
+  /// Status of a City to City trip, as the rider and driver see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get kCityToCityStatusDeclined;
+
+  /// Luggage choice for a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'No bags'**
+  String get kCityToCityLuggageNone;
+
+  /// Luggage choice for a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Small bags'**
+  String get kCityToCityLuggageSmall;
+
+  /// Luggage choice for a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 2 suitcases'**
+  String get kCityToCityLuggageSuitcases;
+
+  /// Luggage choice for a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'3+ suitcases'**
+  String get kCityToCityLuggageMany;
+
+  /// How the rider pays a City to City trip: in the app.
+  ///
+  /// In en, this message translates to:
+  /// **'In app'**
+  String get kCityToCityPayInApp;
+
+  /// How the rider pays a City to City trip: in cash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get kCityToCityPayCash;
+
+  /// A way to pay a City to City trip in the app: GET.coin first, then GET.wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins first, then GET.wallet'**
+  String get kCityToCityPayWayMix;
+
+  /// City to City cancel terms. {fee} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel until 1 hour before, then {fee}.'**
+  String kCityToCityCancelFreeOneHour(String fee);
+
+  /// City to City cancel terms. {hours} is a number; {fee} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel until {hours} hours before, then {fee}.'**
+  String kCityToCityCancelFreeHours(String hours, String fee);
+
+  /// No description provided for @kCityToCityCancelFreeAnyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel any time.'**
+  String get kCityToCityCancelFreeAnyTime;
+
+  /// A City to City trip's route, e.g. "Kuala Lumpur to Ipoh". Both are place names.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String kCityToCityRoute(String from, String to);
+
+  /// A City to City driver whose name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get kCityToCityDriver;
+
+  /// A City to City driver with no rating or trips yet.
+  ///
+  /// In en, this message translates to:
+  /// **'New driver'**
+  String get kCityToCityNewDriver;
+
+  /// A City to City driver's trip count.
+  ///
+  /// In en, this message translates to:
+  /// **'1 trip'**
+  String get kCityToCityTripOne;
+
+  /// A City to City driver's trip count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} trips'**
+  String kCityToCityTripsMany(String count);
+
+  /// A City to City driver's rating and trip count. {rating} is e.g. 4.9.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} (1 trip)'**
+  String kCityToCityRatingTripOne(String rating);
+
+  /// A City to City driver's rating and trip count, e.g. "4.9 (312 trips)".
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} ({count} trips)'**
+  String kCityToCityRatingTripsMany(String rating, String count);
+
+  /// On a driver's offer: its price is the same as the rider's fare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fare'**
+  String get kCityToCityYourFare;
+
+  /// On a booked City to City trip. {time} is a day and time; {fee} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel until 1 hour before ({time}), then {fee}. The fee goes to the driver.'**
+  String kCityToCityCancelUntilOneHour(String time, String fee);
+
+  /// On a booked City to City trip. {hours} is a number; {time} a day and time; {fee} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel until {hours} hours before ({time}), then {fee}. The fee goes to the driver.'**
+  String kCityToCityCancelUntilHours(String hours, String time, String fee);
+
+  /// {fare} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'This route has a fixed fare of {fare}.'**
+  String kCityToCityFixedFareOf(String fare);
+
+  /// Both are money amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fare must be between {low} and {high}.'**
+  String kCityToCityFareBetween(String low, String high);
+
+  /// No description provided for @kCityToCityLeaveOneHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave at least 1 hour from now.'**
+  String get kCityToCityLeaveOneHour;
+
+  /// No description provided for @kCityToCityBookAheadOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Book up to 1 day ahead on this route.'**
+  String get kCityToCityBookAheadOneDay;
+
+  /// {days} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Book up to {days} days ahead on this route.'**
+  String kCityToCityBookAheadDays(String days);
+
+  /// {fare} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed fare {fare} on this route'**
+  String kCityToCityQuoteFixed(String fare);
+
+  /// The suggested City to City fare from the fare card. {fare} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare card {fare} suggested'**
+  String kCityToCityQuoteCard(String fare);
+
+  /// The suggested City to City fare. All three are money amounts; "City to City" is the service's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare card {fare} + City to City {addOn} = {total} suggested'**
+  String kCityToCityQuoteCardAddOn(String fare, String addOn, String total);
+
+  /// {fare} is a money amount; {route} like "Kuala Lumpur to Ipoh".
+  ///
+  /// In en, this message translates to:
+  /// **'Drivers take {fare} for {route}.'**
+  String kCityToCityDriversTake(String fare, String route);
+
+  /// {low} and {high} are money amounts; {route} like "Kuala Lumpur to Ipoh".
+  ///
+  /// In en, this message translates to:
+  /// **'Most drivers accept {low} to {high} for {route}.'**
+  String kCityToCityMostDriversAccept(String low, String high, String route);
+
+  /// When a City to City trip leaves, e.g. "Leave Fri 30 Oct at 9:00".
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {date} at {time}'**
+  String kCityToCityLeaveAt(String date, String time);
+
+  /// The rider's flexible leaving time, e.g. "Flexible, 8:30 to 9:30". Both are clock times.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible, {from} to {to}'**
+  String kCityToCityFlexible(String from, String to);
+
+  /// The rider leaves at the exact time picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact time'**
+  String get kCityToCityExactTime;
+
+  /// A City to City booking takes the whole car.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole car, 1 passenger'**
+  String get kCityToCityCarLineOne;
+
+  /// A City to City booking takes the whole car. {count} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole car, {count} passengers'**
+  String kCityToCityCarLineMany(String count);
+
+  /// No description provided for @kCityToCityPassengerHintMpv.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is travelling. 5 or 6: an MPV is matched'**
+  String get kCityToCityPassengerHintMpv;
+
+  /// No description provided for @kCityToCityPassengerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is travelling, you included'**
+  String get kCityToCityPassengerHint;
+
+  /// {luggage} is the luggage choice, e.g. "Small bags".
+  ///
+  /// In en, this message translates to:
+  /// **'Whole car · 1 passenger · {luggage}'**
+  String kCityToCityTripLineOne(String luggage);
+
+  /// {count} is a number; {luggage} the luggage choice, e.g. "Small bags".
+  ///
+  /// In en, this message translates to:
+  /// **'Whole car · {count} passengers · {luggage}'**
+  String kCityToCityTripLineMany(String count, String luggage);
+
+  /// Lower-case: time left on a City to City request, in "Request open for {left} more.".
+  ///
+  /// In en, this message translates to:
+  /// **'less than a minute'**
+  String get kCityToCityLessThanMinute;
+
+  /// A time in minutes, e.g. "14 min".
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String kCityToCityMinutes(String minutes);
+
+  /// A time, e.g. "3 h 20 min".
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String kCityToCityHoursMinutes(String hours, String minutes);
+
+  /// A time, e.g. "2 d 14 h".
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d {hours} h'**
+  String kCityToCityDaysHours(String days, String hours);
+
+  /// No description provided for @kCityToCityNoOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers yet. Drivers who can take the trip see it now.'**
+  String get kCityToCityNoOffers;
+
+  /// {left} is the time the request stays open, e.g. "2 d 14 h".
+  ///
+  /// In en, this message translates to:
+  /// **'No offers yet. Drivers who can take the trip see it now. Request open for {left} more.'**
+  String kCityToCityNoOffersOpen(String left);
+
+  /// No description provided for @kCityToCityOfferOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 offer.'**
+  String get kCityToCityOfferOne;
+
+  /// {left} is the time the request stays open, e.g. "2 d 14 h".
+  ///
+  /// In en, this message translates to:
+  /// **'1 offer. Request open for {left} more.'**
+  String kCityToCityOfferOneOpen(String left);
+
+  /// {count} is a number of offers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} offers.'**
+  String kCityToCityOffersMany(String count);
+
+  /// {count} is a number of offers. {left} is the time the request stays open, e.g. "2 d 14 h".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} offers. Request open for {left} more.'**
+  String kCityToCityOffersManyOpen(String count, String left);
+
+  /// {time} is a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive about {time}'**
+  String kCityToCityArriveAbout(String time);
+
+  /// A time in hours, e.g. "2 h".
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String kCityToCityHours(String hours);
+
+  /// A City to City trip's length, e.g. "205 km, about 2 h 40 min.".
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km, about {time}.'**
+  String kCityToCityTripSize(String km, String time);
+
+  /// No description provided for @kCityToCityErrNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'City to City isn\'t available from this pickup yet.'**
+  String get kCityToCityErrNotAvailable;
+
+  /// No description provided for @kCityToCityErrBadTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'The distance doesn\'t match the addresses. Pick them again.'**
+  String get kCityToCityErrBadTrip;
+
+  /// No description provided for @kCityToCityErrTooSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave at least 1 hour from now.'**
+  String get kCityToCityErrTooSoon;
+
+  /// No description provided for @kCityToCityErrTooFarAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s too far ahead for this route.'**
+  String get kCityToCityErrTooFarAhead;
+
+  /// No description provided for @kCityToCityErrFareOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fare is outside the range for this route.'**
+  String get kCityToCityErrFareOutOfRange;
+
+  /// No description provided for @kCityToCityErrPaymentNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'That payment method isn\'t offered for City to City.'**
+  String get kCityToCityErrPaymentNotAllowed;
+
+  /// No description provided for @kCityToCityErrTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 3 City to City trips under way. Finish or cancel one first.'**
+  String get kCityToCityErrTooMany;
+
+  /// No description provided for @kCityToCityErrOfferGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer is no longer available.'**
+  String get kCityToCityErrOfferGone;
+
+  /// No description provided for @kCityToCityErrNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip already has a driver, or it was cancelled.'**
+  String get kCityToCityErrNotOpen;
+
+  /// No description provided for @kCityToCityErrExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This request has expired. Plan the trip again.'**
+  String get kCityToCityErrExpired;
+
+  /// No description provided for @kCityToCityErrDriverBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'This driver has just been booked for another trip at that time.'**
+  String get kCityToCityErrDriverBusy;
+
+  /// No description provided for @kCityToCityErrOnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip has started. Talk to your driver, or contact support.'**
+  String get kCityToCityErrOnTrip;
+
+  /// No description provided for @kCityToCityErrRated.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already rated this trip.'**
+  String get kCityToCityErrRated;
+
+  /// No description provided for @kCityToCityErrOwnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t offer on your own trip.'**
+  String get kCityToCityErrOwnTrip;
+
+  /// No description provided for @kCityToCityErrNotForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip starts outside your service area.'**
+  String get kCityToCityErrNotForYou;
+
+  /// No description provided for @kCityToCityErrDriverNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t take this route yet.'**
+  String get kCityToCityErrDriverNotEligible;
+
+  /// No description provided for @kCityToCityErrLeaveOutOfWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'That time is outside the rider\'s window.'**
+  String get kCityToCityErrLeaveOutOfWindow;
+
+  /// No description provided for @kCityToCityErrBadStep.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip can\'t move to that step now.'**
+  String get kCityToCityErrBadStep;
+
+  /// No description provided for @kCityToCityErrTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'It is past the time to leave. Contact support to cancel this trip.'**
+  String get kCityToCityErrTooLate;
+
+  /// No description provided for @kCityToCityErrDrivingSinceSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driving start date is already on file. Ask support to change it.'**
+  String get kCityToCityErrDrivingSinceSet;
+
+  /// No description provided for @kCityToCityErrBadDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date your driving licence was first issued.'**
+  String get kCityToCityErrBadDate;
+
+  /// No description provided for @kCityToCityErrWalletShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Your GET wallet doesn\'t hold enough. Top up, or switch this trip to cash.'**
+  String get kCityToCityErrWalletShort;
+
+  /// No description provided for @kCityToCityErrAmountChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount changed. Check it and try again.'**
+  String get kCityToCityErrAmountChanged;
+
+  /// No description provided for @kCityToCityErrPayWay.
+  ///
+  /// In en, this message translates to:
+  /// **'That way to pay isn\'t offered here. Pick another.'**
+  String get kCityToCityErrPayWay;
+
+  /// No description provided for @kCityToCityErrFeesOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the cancel fee you owe first. Open Wallet to pay it.'**
+  String get kCityToCityErrFeesOwed;
+
+  /// No description provided for @kCityToCityErrNothingToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to pay in the app for this trip.'**
+  String get kCityToCityErrNothingToPay;
+
+  /// No description provided for @kCityToCityErrNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once the trip is complete.'**
+  String get kCityToCityErrNotDone;
+
+  /// No description provided for @kCityToCityErrDefaultRule.
+  ///
+  /// In en, this message translates to:
+  /// **'The default rule can\'t be removed.'**
+  String get kCityToCityErrDefaultRule;
+
+  /// No description provided for @kCityToCityErrSeatsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Per-seat trips aren\'t offered here yet.'**
+  String get kCityToCityErrSeatsOff;
+
+  /// No description provided for @kCityToCityErrNotADriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Only approved drivers can post a trip.'**
+  String get kCityToCityErrNotADriver;
+
+  /// No description provided for @kCityToCityErrBookingClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking for this trip has closed.'**
+  String get kCityToCityErrBookingClosed;
+
+  /// No description provided for @kCityToCityErrNoSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough seats are left on this trip.'**
+  String get kCityToCityErrNoSeats;
+
+  /// No description provided for @kCityToCityErrTooManySeats.
+  ///
+  /// In en, this message translates to:
+  /// **'That is more seats than one booking can take.'**
+  String get kCityToCityErrTooManySeats;
+
+  /// No description provided for @kCityToCityErrWomenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is for women only.'**
+  String get kCityToCityErrWomenOnly;
+
+  /// No description provided for @kCityToCityErrDoorOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip has no door pickup. Pick a meeting point.'**
+  String get kCityToCityErrDoorOff;
+
+  /// No description provided for @kCityToCityErrDoorTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Your address is too far off the route. Pick a meeting point.'**
+  String get kCityToCityErrDoorTooFar;
+
+  /// No description provided for @kCityToCityErrNoParcels.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip can\'t take that parcel.'**
+  String get kCityToCityErrNoParcels;
+
+  /// No description provided for @kCityToCityErrNoRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'That repeat isn\'t offered here.'**
+  String get kCityToCityErrNoRepeat;
+
+  /// No description provided for @kCityToCityErrNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Name each passenger, one a seat.'**
+  String get kCityToCityErrNames;
+
+  /// No description provided for @kCityToCityErrAlreadyBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have seats on this trip.'**
+  String get kCityToCityErrAlreadyBooked;
+
+  /// No description provided for @kCityToCityErrSeatTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the posted trip, or decline the request.'**
+  String get kCityToCityErrSeatTrip;
+
+  /// No description provided for @kCityToCityErrDriverBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You blocked this driver. Unblock them in Settings › Blocked drivers to book them.'**
+  String get kCityToCityErrDriverBlocked;
+
+  /// What a City to City route needs of the driver, after "Needs:".
+  ///
+  /// In en, this message translates to:
+  /// **'1 year of driving'**
+  String get kCityToCityYearDrivingOne;
+
+  /// What a City to City route needs of the driver, after "Needs:". {years} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} years of driving'**
+  String kCityToCityYearsDriving(String years);
+
+  /// No description provided for @kCityToCityCantTakeYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t take this route yet'**
+  String get kCityToCityCantTakeYet;
+
+  /// On a City to City request the driver can't take yet. {needs} is a list, e.g. "Singapore permit, 5 years of driving".
+  ///
+  /// In en, this message translates to:
+  /// **'Needs: {needs}'**
+  String kCityToCityNeeds(String needs);
+
+  /// No description provided for @kCityToCityAddLicenceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add when your licence was first issued.'**
+  String get kCityToCityAddLicenceDate;
+
+  /// No description provided for @kCityToCityYouHaveOneYear.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 1 year of driving.'**
+  String get kCityToCityYouHaveOneYear;
+
+  /// {years} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {years} years of driving.'**
+  String kCityToCityYouHaveYears(String years);
+
+  /// A City to City rider whose name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider'**
+  String get kCityToCityRider;
+
+  /// No description provided for @kCityToCityOpensWhenApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'City to City opens once your partner account is approved.'**
+  String get kCityToCityOpensWhenApproved;
+
+  /// No description provided for @kCityToCityNoServiceArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Your service area isn\'t set. Ask support to add the states you drive in.'**
+  String get kCityToCityNoServiceArea;
+
+  /// How many travel on a City to City request.
+  ///
+  /// In en, this message translates to:
+  /// **'1 person'**
+  String get kCityToCityPersonOne;
+
+  /// How many travel on a City to City request, e.g. "2 people".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} people'**
+  String kCityToCityPeopleMany(String count);
+
+  /// A City to City rider with no rating yet. {name} is like "Farah T.".
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, new rider'**
+  String kCityToCityNewRider(String name);
+
+  /// A City to City request's time and size, e.g. "Fri 30 Oct, 9:00 (± 30 min), 2 people".
+  ///
+  /// In en, this message translates to:
+  /// **'{time} (± 30 min), {people}'**
+  String kCityToCityRequestWhenFlexible(String time, String people);
+
+  /// A booked City to City trip, e.g. "Thu 29 Oct, 18:00, whole car, 1 person".
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, whole car, {people}'**
+  String kCityToCityBookedWhen(String time, String people);
+
+  /// Header of the driver's City to City page. {percent} is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission {percent}%'**
+  String kCityToCityCommission(String percent);
+
+  /// Header of the driver's City to City page. Both are numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission {low}% to {high}%'**
+  String kCityToCityCommissionRange(String low, String high);
+
+  /// What the driver keeps of a price, e.g. "RM 90, you keep RM 79.20 after 12%".
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, you keep {keep} after {percent}%'**
+  String kCityToCityKeepLine(String price, String keep, String percent);
+
+  /// Both are money amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer between {low} and {high}.'**
+  String kCityToCityOfferBetween(String low, String high);
+
+  /// {price} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer of {price} sent. Waiting for the rider.'**
+  String kCityToCityOfferSent(String price);
+
+  /// Driver's button on a booked City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'On my way'**
+  String get kCityToCityOnMyWay;
+
+  /// Driver's button on a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider picked up'**
+  String get kCityToCityRiderPickedUp;
+
+  /// Driver's button on a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete trip'**
+  String get kCityToCityCompleteTrip;
+
+  /// Tag on a trip in the driver's City to City "My trips".
+  ///
+  /// In en, this message translates to:
+  /// **'Offered'**
+  String get kCityToCityTagOffered;
+
+  /// Tag on a trip in the driver's City to City "My trips".
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get kCityToCityTagRequest;
+
+  /// Tag on a trip in the driver's City to City "My trips".
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get kCityToCityTagOnTheWay;
+
+  /// Tag on a trip in the driver's City to City "My trips".
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get kCityToCityTagDone;
+
+  /// Tab on the driver's City to City page.
+  ///
+  /// In en, this message translates to:
+  /// **'My trips'**
+  String get kCityToCityMyTrips;
+
+  /// Tab on the driver's City to City page with how many trips.
+  ///
+  /// In en, this message translates to:
+  /// **'My trips ({count})'**
+  String kCityToCityMyTripsCount(String count);
+
+  /// No description provided for @kCityToCityDriverDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is open to drivers again, and no fee applies.'**
+  String get kCityToCityDriverDropped;
+
+  /// Shown to the driver before giving up a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Giving up this trip is free.'**
+  String get kCityToCityGiveUpFree;
+
+  /// {fee} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Giving up this trip costs {fee}.'**
+  String kCityToCityGiveUpCosts(String fee);
+
+  /// Driver's give-up terms. {fee} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Free until 1 hour before leaving, then {fee}.'**
+  String kCityToCityGiveUpFreeOneHour(String fee);
+
+  /// Driver's give-up terms. {hours} is a number; {fee} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Free until {hours} hours before leaving, then {fee}.'**
+  String kCityToCityGiveUpFreeHours(String hours, String fee);
+
+  /// Under a way to pay. {coins} is a coin count; {value} and {wallet} money amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins ({value}) + {wallet} from the wallet'**
+  String kCityToCityWayMix(String coins, String value, String wallet);
+
+  /// Under a way to pay. {wallet} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'No coins: {wallet} from the wallet'**
+  String kCityToCityWayNoCoins(String wallet);
+
+  /// Under GET.wallet as a way to pay. {balance} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {balance}'**
+  String kCityToCityWayBalance(String balance);
+
+  /// Under GET.coin as a way to pay. {coins} is a coin count; {value} a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins = {value}: not enough'**
+  String kCityToCityWayCoinsShort(String coins, String value);
+
+  /// Under GET.coin as a way to pay. {coins} is a coin count.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins'**
+  String kCityToCityWayCoins(String coins);
+
+  /// A line on the City to City pay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip fare'**
+  String get kCityToCityPayTripFare;
+
+  /// A line on the City to City pay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel fee owed'**
+  String get kCityToCityPayCancelFeeOwed;
+
+  /// A line on the City to City pay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'From coins'**
+  String get kCityToCityPayFromCoins;
+
+  /// A line on the City to City pay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Short by'**
+  String get kCityToCityPayShortBy;
+
+  /// A line on the City to City pay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in coins'**
+  String get kCityToCityPayPaidInCoins;
+
+  /// A line on the City to City pay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Held in coins'**
+  String get kCityToCityPayHeldInCoins;
+
+  /// A line on the City to City pay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay now'**
+  String get kCityToCityPayYouPayNow;
+
+  /// A line on the City to City pay sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Held from GET.wallet'**
+  String get kCityToCityPayHeldFromWallet;
+
+  /// Button on the City to City pay sheet. {amount} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up {amount}'**
+  String kCityToCityTopUp(String amount);
+
+  /// Button on the City to City pay sheet. {amount} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String kCityToCityPayAmount(String amount);
+
+  /// Button on the City to City pay sheet. {amount} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept and hold {amount}'**
+  String kCityToCityAcceptAndHold(String amount);
+
+  /// On the City to City pay sheet. {amount} is a money amount; {trips} the trip's reference, e.g. "CC-20014 (Sat 18 Oct)".
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {amount} cancel fee you owe from {trips}.'**
+  String kCityToCityDuesOne(String amount, String trips);
+
+  /// On the City to City pay sheet. {amount} is a money amount; {trips} the trips' references.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {amount} cancel fees you owe from {trips}.'**
+  String kCityToCityDuesMany(String amount, String trips);
+
+  /// How the driver's City to City trip is paid, after the trip's size: "Whole car · 2 passengers · {this}". Lower-case. {amount} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'collect {amount} in cash'**
+  String kCityToCityCollectInCash(String amount);
+
+  /// How the driver's City to City trip is paid, after the trip's size: "Whole car · 2 passengers · {this}".
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in app, held'**
+  String get kCityToCityDriverPaidHeld;
+
+  /// How the driver's City to City trip is paid, after the trip's size: "Whole car · 2 passengers · {this}".
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in app'**
+  String get kCityToCityDriverPaid;
+
+  /// How the driver's City to City trip is paid, after the trip's size: "Whole car · 2 passengers · {this}".
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in app, given back'**
+  String get kCityToCityDriverPaidRefunded;
+
+  /// How the driver's City to City trip is paid, after the trip's size: "Whole car · 2 passengers · {this}".
+  ///
+  /// In en, this message translates to:
+  /// **'In app, paid after the trip'**
+  String get kCityToCityDriverPaidAfter;
+
+  /// How the driver's City to City trip is paid, after the trip's size: "Whole car · 2 passengers · {this}". Lower-case.
+  ///
+  /// In en, this message translates to:
+  /// **'the rider pays in the app'**
+  String get kCityToCityDriverRiderPaysInApp;
+
+  /// The rider's Payment tile on a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'In app, held'**
+  String get kCityToCityRiderInAppHeld;
+
+  /// The rider's Payment tile on a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'In app, paid'**
+  String get kCityToCityRiderInAppPaid;
+
+  /// The rider's Payment tile on a City to City trip.
+  ///
+  /// In en, this message translates to:
+  /// **'In app, after the trip'**
+  String get kCityToCityRiderInAppAfter;
+
+  /// To the driver of a cash City to City trip. {amount} is a money amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Also collect {amount} the rider owes for a cancelled trip.'**
+  String kCityToCityAlsoCollect(String amount);
+
+  /// Lower-case fragment: how a City to City cancel fee the rider owes is collected, in "Otherwise it is {ways}.".
+  ///
+  /// In en, this message translates to:
+  /// **'taken from your next top-up'**
+  String get kCityToCityOwedFromTopup;
+
+  /// Lower-case fragment: how a City to City cancel fee the rider owes is collected, in "Otherwise it is {ways}.".
+  ///
+  /// In en, this message translates to:
+  /// **'added to your next in-app payment'**
+  String get kCityToCityOwedNextInApp;
+
+  /// Lower-case fragment: how a City to City cancel fee the rider owes is collected, in "Otherwise it is {ways}.".
+  ///
+  /// In en, this message translates to:
+  /// **'collected by the driver of your next cash trip'**
+  String get kCityToCityOwedNextCash;
+
+  /// How a cancel fee the rider owes is collected. {ways} is one or more of the ways, joined by ", or ".
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise it is {ways}.'**
+  String kCityToCityOwedOtherwise(String ways);
+
+  /// Joins two ways a fee is collected.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, or {second}'**
+  String kCityToCityOwedOr(String first, String second);
+
+  /// No description provided for @kCityToCityOwedBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'New City to City trips can be booked once it is paid.'**
+  String get kCityToCityOwedBlock;
 }
 
 class _AppLocalizationsDelegate
