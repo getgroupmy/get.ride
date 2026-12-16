@@ -5,6 +5,7 @@
 library;
 
 import 'option_charge.dart';
+import '../l10n/l10n.dart' show appText;
 
 /// The groups the catalogue starts with, in order. An admin may type more.
 const assistanceDefaultGroups = ['Mobility', 'Senses and communication', 'Help on the way'];
@@ -397,7 +398,7 @@ class RideAssistance {
 String assistanceSummary(List<AssistancePick> items) {
   if (items.isEmpty) return '';
   final names = [for (final i in items.take(2)) i.name].join(', ');
-  return items.length > 2 ? '$names +${items.length - 2} more' : names;
+  return items.length > 2 ? appText.kRideAssistanceMore(names, '${items.length - 2}') : names;
 }
 
 /// For the driver's note: "Assistance: Wheelchair user (Foldable, ...),
@@ -420,8 +421,8 @@ bool assistanceComplete(List<AssistancePick> items, AssistanceCatalogue catalogu
 
 /// The hint beside Done; null once nothing is missing.
 String? assistanceMissingText(List<AssistancePick> items, AssistanceCatalogue catalogue) {
-  if (items.isEmpty) return 'Pick at least one.';
+  if (items.isEmpty) return appText.kRideAssistancePickOne;
   final open = [for (final p in items) if (assistanceNeedsChoice(p, catalogue)) p.name];
   if (open.isEmpty) return null;
-  return 'Choose an option for ${open.join(', ')}.';
+  return appText.kRideAssistanceChooseOption(open.join(', '));
 }

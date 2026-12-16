@@ -3,6 +3,7 @@
 // until [rideRatingWindow] after drop-off. Pure: the repository is
 // lib/src/data/ride_rating_repository.dart, the card
 // lib/src/widgets/ride_rating_card.dart.
+import '../l10n/l10n.dart' show appText;
 
 /// How long after drop-off a rating can be given or changed (the server
 /// allows 7 days).
@@ -29,12 +30,12 @@ String? cleanRatingComment(String? input) {
 
 /// A short word for a star count, under the stars.
 String starsLabel(int stars) => switch (stars) {
-  1 => 'Poor',
-  2 => 'Fair',
-  3 => 'Good',
-  4 => 'Very good',
-  5 => 'Excellent',
-  _ => 'Tap a star to rate',
+  1 => appText.kRideRatingPoor,
+  2 => appText.kRideRatingFair,
+  3 => appText.kRideRatingGood,
+  4 => appText.kRideRatingVeryGood,
+  5 => appText.kRideRatingExcellent,
+  _ => appText.kRideRatingTapStar,
 };
 
 class RideRating {
@@ -101,7 +102,7 @@ class DriverRatingTags {
 }
 
 /// "What went wrong?" for 1-3 stars, "What went well?" for 4-5.
-String driverTagQuestion(int stars) => stars <= 3 ? 'What went wrong?' : 'What went well?';
+String driverTagQuestion(int stars) => stars <= 3 ? appText.kRideRatingWhatWentWrong : appText.kRideRatingWhatWentWell;
 
 /// [picked] kept to the list for [stars], in that list's order.
 List<String> keepDriverTags(Set<String> picked, int? stars, DriverRatingTags tags) =>
@@ -221,7 +222,9 @@ const tripSummaryCloseAfter = Duration(seconds: 3);
 
 /// The line on the trip summary: what the rider gave, if anything.
 String tripSummaryRatedLine(int? stars) =>
-    stars == null || stars < 1 ? 'Not rated.' : 'You rated $stars star${stars == 1 ? '' : 's'}.';
+    stars == null || stars < 1
+        ? appText.kRideRatingNotRated
+        : (stars == 1 ? appText.kRideRatingRatedOne : appText.kRideRatingRatedMany('$stars'));
 
 /// What saving a rating came to.
 sealed class RateRideResult {
@@ -243,9 +246,9 @@ class RatingUnavailable extends RateRideResult {
 /// The server's refusal, in words.
 String rideRatingError(Object e) {
   final s = '$e';
-  if (s.contains('too_late')) return 'It\'s too late to rate this trip.';
-  if (s.contains('not_completed')) return 'You can rate the trip once it has finished.';
-  if (s.contains('bad_stars')) return 'Choose 1 to 5 stars.';
-  if (s.contains('not_authorized')) return 'Only the passenger can rate this trip.';
-  return 'Couldn\'t save your rating. Check your connection and try again.';
+  if (s.contains('too_late')) return appText.kRideRatingTooLate;
+  if (s.contains('not_completed')) return appText.kRideRatingNotFinished;
+  if (s.contains('bad_stars')) return appText.kRideRatingChooseStars;
+  if (s.contains('not_authorized')) return appText.kRideRatingOnlyPassenger;
+  return appText.kRideRatingSaveFailed;
 }

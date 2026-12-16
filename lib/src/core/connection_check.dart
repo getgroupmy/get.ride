@@ -5,6 +5,8 @@ library;
 
 import 'dart:async';
 
+import '../l10n/l10n.dart' show appText;
+
 class ConnectionCheck {
   const ConnectionCheck({
     required this.reachable,
@@ -31,9 +33,9 @@ class ConnectionCheck {
 
   /// What went wrong, in words for the user; [error] stays under "Show details".
   String get summary {
-    if (errorName == connectionTimedOut) return 'GET.ride took too long to answer. Try again in a moment.';
-    if (httpStatus != null) return 'GET.ride answered with an error. Try again in a moment.';
-    return "Couldn't reach GET.ride. Check your connection and try again.";
+    if (errorName == connectionTimedOut) return appText.kConnectionCheckTooSlow;
+    if (httpStatus != null) return appText.kConnectionCheckServerError;
+    return appText.kConnectionCheckUnreachable;
   }
 
   /// The rows "Show details" reveals.

@@ -14,20 +14,21 @@
 
 import '../admin/screens/commerce/commerce_logic.dart';
 import '../admin/screens/commerce/ev_orders.dart';
+import '../l10n/l10n.dart' show appText;
 
 String _s(Object? v) => v == null ? '' : '$v'.trim();
 
 /// The wizard's steps, in order (the keys `deriveEvOrderStep` answers in).
-const evStepTitles = {
-  'model': 'Choose model',
-  'specification': 'Specification',
-  'deposit': 'Order fee',
-  'ownership': 'Ownership',
-  'plate': 'Licence plate',
-  'financing': 'Financing',
-  'advisor': 'Delivery advisor',
-  'schedule': 'Schedule delivery',
-  'delivery': 'Delivery checklist',
+Map<String, String> get evStepTitles => {
+  'model': appText.kEvWizardChooseModel,
+  'specification': appText.kEvWizardSpecification,
+  'deposit': appText.kEvWizardOrderFee,
+  'ownership': appText.kEvWizardOwnership,
+  'plate': appText.kEvWizardLicencePlate,
+  'financing': appText.kEvWizardFinancing,
+  'advisor': appText.kEvWizardDeliveryAdvisor,
+  'schedule': appText.kEvWizardScheduleDelivery,
+  'delivery': appText.kEvWizardDeliveryChecklist,
 };
 
 /// Wheel options every custom build offers; the middle one is the default.
@@ -215,7 +216,12 @@ List<String> availableFinanceTypes(List<Map<String, dynamic>> options) {
   return [for (final t in const ['cash', 'hp', 'leasing', 'rental']) if (types.contains(t)) t];
 }
 
-const evFinanceTypeLabels = {'cash': 'Cash', 'hp': 'Hire Purchase', 'leasing': 'Leasing', 'rental': 'Rental'};
+Map<String, String> get evFinanceTypeLabels => {
+  'cash': appText.kEvWizardCash,
+  'hp': appText.kEvWizardHirePurchase,
+  'leasing': appText.kEvWizardLeasing,
+  'rental': appText.kEvWizardRental,
+};
 
 /// The active plans of [type], in the admin's display order.
 List<({String id, Map<String, dynamic> values})> financePlansFor(
@@ -234,7 +240,7 @@ List<({String id, Map<String, dynamic> values})> financePlansFor(
 String describeFinancePlan(Map<String, dynamic> v) {
   final parts = <String>[];
   if (_s(v['paymentMode']) == 'Full Balance') {
-    parts.add('Full balance');
+    parts.add(appText.kEvWizardFullBalance);
   } else if (toNum(v['paymentAmount']) > 0) {
     parts.add(evMoney(toNum(v['paymentAmount'])));
   }
@@ -334,15 +340,15 @@ String? resumableEvOrder(List<({String id, Map<String, dynamic> values, DateTime
 /// are complete, else what is missing.
 String? ownershipProblem(Map<String, String> f, String ownerType) {
   final missing = <String>[
-    if ((f['fullName'] ?? '').trim().isEmpty) 'full name',
-    if ((f['idNumber'] ?? '').trim().isEmpty) 'ID number',
-    if ((f['address'] ?? '').trim().isEmpty) 'address',
-    if (ownerType == 'other' && (f['relationship'] ?? '').trim().isEmpty) 'relationship',
-    if (ownerType == 'company' && (f['companyName'] ?? '').trim().isEmpty) 'company name',
-    if (ownerType == 'company' && (f['companyRegNo'] ?? '').trim().isEmpty) 'registration number',
-    if (ownerType == 'company' && (f['companyAddress'] ?? '').trim().isEmpty) 'company address',
+    if ((f['fullName'] ?? '').trim().isEmpty) appText.kEvWizardFullName,
+    if ((f['idNumber'] ?? '').trim().isEmpty) appText.kEvWizardIdNumber,
+    if ((f['address'] ?? '').trim().isEmpty) appText.kEvWizardAddress,
+    if (ownerType == 'other' && (f['relationship'] ?? '').trim().isEmpty) appText.kEvWizardRelationship,
+    if (ownerType == 'company' && (f['companyName'] ?? '').trim().isEmpty) appText.kEvWizardCompanyName,
+    if (ownerType == 'company' && (f['companyRegNo'] ?? '').trim().isEmpty) appText.kEvWizardRegistrationNumber,
+    if (ownerType == 'company' && (f['companyAddress'] ?? '').trim().isEmpty) appText.kEvWizardCompanyAddress,
   ];
-  return missing.isEmpty ? null : 'Please fill in the ${missing.join(', ')}.';
+  return missing.isEmpty ? null : appText.kEvWizardFillIn(missing.join(', '));
 }
 
 /// What confirming ownership writes onto the order.
@@ -367,12 +373,12 @@ List<({String key, String label, double amount, String currency, bool received})
   final type = mapAdminTypeToFinanceType(v['financeType']);
   return [
     if (v.containsKey('depositAmount'))
-      (key: 'deposit', label: 'Order fee', amount: toNum(v['depositAmount']), currency: currency, received: evFlag(v['depositPaid'])),
+      (key: 'deposit', label: appText.kEvWizardOrderFee, amount: toNum(v['depositAmount']), currency: currency, received: evFlag(v['depositPaid'])),
     if (type == 'cash' && (evFlag(v['cashBalanceConfirmed']) || evFlag(v['cashBalancePaid'])))
-      (key: 'balance', label: 'Cash balance', amount: toNum(v['balanceDueAmount'] ?? v['balancePaidAmount']), currency: 'RM', received: evFlag(v['cashBalancePaid'])),
+      (key: 'balance', label: appText.kEvWizardCashBalance, amount: toNum(v['balanceDueAmount'] ?? v['balancePaidAmount']), currency: 'RM', received: evFlag(v['cashBalancePaid'])),
     if (type == 'leasing' && _s(v['leasingAddonRequired']) == 'yes' &&
         (evFlag(v['leasingAddonConfirmed']) || evFlag(v['leasingAddonPaid'])))
-      (key: 'addon', label: 'Leasing add-on', amount: toNum(v['leasingAddonAmount']), currency: 'RM', received: evFlag(v['leasingAddonPaid'])),
+      (key: 'addon', label: appText.kEvWizardLeasingAddon, amount: toNum(v['leasingAddonAmount']), currency: 'RM', received: evFlag(v['leasingAddonPaid'])),
   ];
 }
 

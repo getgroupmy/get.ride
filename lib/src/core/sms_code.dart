@@ -8,6 +8,8 @@
 /// Pure.
 library;
 
+import '../l10n/l10n.dart' show appText;
+
 /// What the server says about offering it.
 class SmsCodeStatus {
   const SmsCodeStatus({required this.active, this.keyword, this.numbers = const [], this.codeLength = 6});
@@ -70,26 +72,27 @@ String smsCodeErrorText(int status, Object? body) {
     case 'wrong_code':
       final left = m['attempts_left'];
       return switch (m['reason']) {
-        'expired' => 'That code has expired. Text the keyword again for a new one.',
-        'already_used' => 'That code was already used. Text the keyword again for a new one.',
-        'too_many_attempts' => 'Too many wrong codes. Text the keyword again for a new one.',
-        'not_found' => 'No code was sent to this number. Text the keyword from this phone first.',
-        _ => left is int ? "That code isn't right. ${left == 1 ? '1 try' : '$left tries'} left." : "That code isn't right.",
+        'expired' => appText.kSmsCodeExpired,
+        'already_used' => appText.kSmsCodeAlreadyUsed,
+        'too_many_attempts' => appText.kSmsCodeTooManyWrong,
+        'not_found' => appText.kSmsCodeNotFound,
+        _ => left is int
+            ? (left == 1 ? appText.kSmsCodeWrongOneLeft : appText.kSmsCodeWrongTriesLeft('$left'))
+            : appText.kSmsCodeWrong,
       };
     case 'locked':
     case 'rate_limited':
       final s = m['retry_after'];
       final mins = s is num ? (s / 60).ceil() : 10;
-      return 'Too many tries. Try again in ${mins <= 1 ? 'a minute' : '$mins minutes'}, '
-          'or use “Forgot PIN? Verify by SMS”.';
+      return mins <= 1 ? appText.kSmsCodeLockedMinute : appText.kSmsCodeLockedMinutes('$mins');
     case 'off':
-      return 'Texting for a code is switched off right now. Use the SMS code instead.';
+      return appText.kSmsCodeOff;
     case 'needs_otp':
-      return 'This account needs a code we text you. Use “Forgot PIN? Verify by SMS”.';
+      return appText.kSmsCodeNeedsOtp;
     case 'bad_request':
-      return 'Enter the code from the SMS.';
+      return appText.kSmsCodeEnterCode;
   }
-  return "Couldn't check the code right now. Try again, or use the SMS code we text you.";
+  return appText.kSmsCodeCheckFailed;
 }
 
 // ---- Admin › SMS / WhatsApp: the settings on get.sms --------------------------

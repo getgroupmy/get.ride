@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'taxi_meter.dart';
+import '../l10n/l10n.dart' show appText;
 
 const airportSurcharge = 3.0;
 const minPax = 1, maxPax = 8;
@@ -73,14 +74,14 @@ class MeterTripDetails {
 }
 
 List<String> missingTripDetails(MeterTripDetailsDraft d) => [
-      if (clampPax(d.pax) == null) 'passengers',
-      if (clampLuggage(d.luggage) == null) 'luggage',
-      if (d.airport == null) 'airport',
+      if (clampPax(d.pax) == null) appText.kMeterTripPassengers,
+      if (clampLuggage(d.luggage) == null) appText.kMeterTripLuggage,
+      if (d.airport == null) appText.kMeterTripAirport,
     ];
 
 String? describeMissingTripDetails(MeterTripDetailsDraft d) {
   final m = missingTripDetails(d);
-  return m.isEmpty ? null : 'Still to declare: ${m.join(' · ')}';
+  return m.isEmpty ? null : appText.kMeterTripStillToDeclare(m.join(' · '));
 }
 
 /// The answered form, or null while anything is unanswered (which is what

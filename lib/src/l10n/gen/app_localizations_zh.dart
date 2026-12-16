@@ -20557,4 +20557,1285 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get familyCheckCode => '核对代码';
+
+  @override
+  String get kConnectionCheckTooSlow =>
+      'GET.ride took too long to answer. Try again in a moment.';
+
+  @override
+  String get kConnectionCheckServerError =>
+      'GET.ride answered with an error. Try again in a moment.';
+
+  @override
+  String get kConnectionCheckUnreachable =>
+      'Couldn\'t reach GET.ride. Check your connection and try again.';
+
+  @override
+  String get kDocCapturedAtUpload => 'At upload';
+
+  @override
+  String get kDocCapturedTypedByPartner => 'Typed by the partner';
+
+  @override
+  String get kDocCapturedServerReading => 'Server reading';
+
+  @override
+  String get kDocCapturedYourScan => 'Your scan';
+
+  @override
+  String kDocCapturedSummary(String captured, String required) {
+    return '$captured of $required required fields captured';
+  }
+
+  @override
+  String kDocCapturedMismatches(String count) {
+    return '$count doesn\'t match';
+  }
+
+  @override
+  String kDocCapturedToCheck(String count) {
+    return '$count to check';
+  }
+
+  @override
+  String get kDocCapturedNotReadYet => 'Not read on the server yet.';
+
+  @override
+  String kDocCapturedLastReadBy(String engine) {
+    return 'Last read on the server by $engine';
+  }
+
+  @override
+  String get kDocCapturedTheServer => 'the server';
+
+  @override
+  String get kProfileIdentityInvalidEmail => 'Enter a valid email address';
+
+  @override
+  String get kProfileIdentityIdLetters =>
+      'Use letters and numbers as printed on your ID';
+
+  @override
+  String get kProfileIdentityIdTooShort =>
+      'Too short for a passport or ID number';
+
+  @override
+  String get kProfileIdentityIdTooLong =>
+      'Too long for a passport or ID number';
+
+  @override
+  String get kOptionChargeNoCharge => 'No charge';
+
+  @override
+  String kOptionChargePercentOfFare(String percent) {
+    return '$percent% of the fare';
+  }
+
+  @override
+  String get kTripHistoryAll => 'All';
+
+  @override
+  String get kTripHistoryOngoing => 'Ongoing';
+
+  @override
+  String get kTripHistoryCompleted => 'Completed';
+
+  @override
+  String get kTripHistoryCancelled => 'Cancelled';
+
+  @override
+  String get kIdAutoCheckSelfieMatches => 'Your selfie matches your ID photo';
+
+  @override
+  String get kIdAutoCheckComparing =>
+      'Comparing your selfie with your ID photo';
+
+  @override
+  String get kIdAutoCheckWeakMatch =>
+      'Your selfie wasn\'t a strong enough match with your ID photo';
+
+  @override
+  String get kIdAutoCheckNoMatch =>
+      'Your selfie couldn\'t be matched with your ID photo';
+
+  @override
+  String get kIdAutoCheckIdMatches => 'ID number matches your card';
+
+  @override
+  String get kIdAutoCheckIdUnreadable => 'Your ID couldn\'t be read clearly';
+
+  @override
+  String get kIdAutoCheckIdMismatch =>
+      'The ID number you typed doesn\'t match your card';
+
+  @override
+  String get kIdAutoCheckLivePassed => 'Live selfie (blink) passed';
+
+  @override
+  String get kIdAutoCheckTakeLiveSelfie =>
+      'Take a live selfie (blink) in your profile';
+
+  @override
+  String get kIdAutoCheckVerified => 'You\'re verified';
+
+  @override
+  String get kIdAutoCheckTeamWillCheck =>
+      'Thanks. Our team will check your ID shortly.';
+
+  @override
+  String get kHelpAnswerUnknown =>
+      'Sorry, I don\'t know the answer to that yet. Our support team can help you in a chat.';
+
+  @override
+  String get kHelpAnswerNoted =>
+      'I\'ve passed your question on so we can add an answer.';
+
+  @override
+  String get kHelpAnswerSuggestions => 'I found a few things that might help:';
+
+  @override
+  String get kHelpAnswerTentative => 'This might help:';
+
+  @override
+  String get kRideRatingPoor => 'Poor';
+
+  @override
+  String get kRideRatingFair => 'Fair';
+
+  @override
+  String get kRideRatingGood => 'Good';
+
+  @override
+  String get kRideRatingVeryGood => 'Very good';
+
+  @override
+  String get kRideRatingExcellent => 'Excellent';
+
+  @override
+  String get kRideRatingTapStar => 'Tap a star to rate';
+
+  @override
+  String get kRideRatingWhatWentWrong => 'What went wrong?';
+
+  @override
+  String get kRideRatingWhatWentWell => 'What went well?';
+
+  @override
+  String get kRideRatingNotRated => 'Not rated.';
+
+  @override
+  String get kRideRatingRatedOne => 'You rated 1 star.';
+
+  @override
+  String kRideRatingRatedMany(String stars) {
+    return 'You rated $stars stars.';
+  }
+
+  @override
+  String get kRideRatingTooLate => 'It\'s too late to rate this trip.';
+
+  @override
+  String get kRideRatingNotFinished =>
+      'You can rate the trip once it has finished.';
+
+  @override
+  String get kRideRatingChooseStars => 'Choose 1 to 5 stars.';
+
+  @override
+  String get kRideRatingOnlyPassenger =>
+      'Only the passenger can rate this trip.';
+
+  @override
+  String get kRideRatingSaveFailed =>
+      'Couldn\'t save your rating. Check your connection and try again.';
+
+  @override
+  String get kSmsCodeExpired =>
+      'That code has expired. Text the keyword again for a new one.';
+
+  @override
+  String get kSmsCodeAlreadyUsed =>
+      'That code was already used. Text the keyword again for a new one.';
+
+  @override
+  String get kSmsCodeTooManyWrong =>
+      'Too many wrong codes. Text the keyword again for a new one.';
+
+  @override
+  String get kSmsCodeNotFound =>
+      'No code was sent to this number. Text the keyword from this phone first.';
+
+  @override
+  String get kSmsCodeWrongOneLeft => 'That code isn\'t right. 1 try left.';
+
+  @override
+  String kSmsCodeWrongTriesLeft(String count) {
+    return 'That code isn\'t right. $count tries left.';
+  }
+
+  @override
+  String get kSmsCodeWrong => 'That code isn\'t right.';
+
+  @override
+  String get kSmsCodeLockedMinute =>
+      'Too many tries. Try again in a minute, or use “Forgot PIN? Verify by SMS”.';
+
+  @override
+  String kSmsCodeLockedMinutes(String minutes) {
+    return 'Too many tries. Try again in $minutes minutes, or use “Forgot PIN? Verify by SMS”.';
+  }
+
+  @override
+  String get kSmsCodeOff =>
+      'Texting for a code is switched off right now. Use the SMS code instead.';
+
+  @override
+  String get kSmsCodeNeedsOtp =>
+      'This account needs a code we text you. Use “Forgot PIN? Verify by SMS”.';
+
+  @override
+  String get kSmsCodeEnterCode => 'Enter the code from the SMS.';
+
+  @override
+  String get kSmsCodeCheckFailed =>
+      'Couldn\'t check the code right now. Try again, or use the SMS code we text you.';
+
+  @override
+  String kMeterTripStillToDeclare(String items) {
+    return 'Still to declare: $items';
+  }
+
+  @override
+  String get kMeterTripPassengers => 'passengers';
+
+  @override
+  String get kMeterTripLuggage => 'luggage';
+
+  @override
+  String get kMeterTripAirport => 'airport';
+
+  @override
+  String get kPlaceFeesPickup => 'pickup';
+
+  @override
+  String get kPlaceFeesDropOff => 'drop-off';
+
+  @override
+  String get kPlaceFeesStop => 'stop';
+
+  @override
+  String get kEvWizardChooseModel => 'Choose model';
+
+  @override
+  String get kEvWizardSpecification => 'Specification';
+
+  @override
+  String get kEvWizardOrderFee => 'Order fee';
+
+  @override
+  String get kEvWizardOwnership => 'Ownership';
+
+  @override
+  String get kEvWizardLicencePlate => 'Licence plate';
+
+  @override
+  String get kEvWizardFinancing => 'Financing';
+
+  @override
+  String get kEvWizardDeliveryAdvisor => 'Delivery advisor';
+
+  @override
+  String get kEvWizardScheduleDelivery => 'Schedule delivery';
+
+  @override
+  String get kEvWizardDeliveryChecklist => 'Delivery checklist';
+
+  @override
+  String get kEvWizardCash => 'Cash';
+
+  @override
+  String get kEvWizardHirePurchase => 'Hire Purchase';
+
+  @override
+  String get kEvWizardLeasing => 'Leasing';
+
+  @override
+  String get kEvWizardRental => 'Rental';
+
+  @override
+  String get kEvWizardFullBalance => 'Full balance';
+
+  @override
+  String kEvWizardFillIn(String fields) {
+    return 'Please fill in the $fields.';
+  }
+
+  @override
+  String get kEvWizardFullName => 'full name';
+
+  @override
+  String get kEvWizardIdNumber => 'ID number';
+
+  @override
+  String get kEvWizardAddress => 'address';
+
+  @override
+  String get kEvWizardRelationship => 'relationship';
+
+  @override
+  String get kEvWizardCompanyName => 'company name';
+
+  @override
+  String get kEvWizardRegistrationNumber => 'registration number';
+
+  @override
+  String get kEvWizardCompanyAddress => 'company address';
+
+  @override
+  String get kEvWizardCashBalance => 'Cash balance';
+
+  @override
+  String get kEvWizardLeasingAddon => 'Leasing add-on';
+
+  @override
+  String get kPartnerOnboardingVerifyIdentity => 'Verify your identity';
+
+  @override
+  String get kPartnerOnboardingProfilePhoto => 'Profile photo';
+
+  @override
+  String get kPartnerOnboardingServiceArea => 'Service area';
+
+  @override
+  String get kPartnerOnboardingPartnerType => 'Partner Service type';
+
+  @override
+  String get kPartnerOnboardingNationalId => 'National ID';
+
+  @override
+  String get kPartnerOnboardingCheckDetails => 'Check your details';
+
+  @override
+  String get kPartnerOnboardingYourCompany => 'Your company';
+
+  @override
+  String get kPartnerOnboardingDriverPermit => 'Driver permit';
+
+  @override
+  String get kPartnerOnboardingRegisterVehicle => 'Register vehicle';
+
+  @override
+  String get kPartnerOnboardingVehicleDocuments => 'Vehicle documents';
+
+  @override
+  String get kPartnerOnboardingServiceDocuments => 'Service documents';
+
+  @override
+  String get kPartnerOnboardingPendingApproval => 'Pending admin approval';
+
+  @override
+  String get kPartnerOnboardingTypesLocked =>
+      'Your account is approved, so your Partner Service types can\'t be changed here. Contact support to add or change one: an admin reviews it first.';
+
+  @override
+  String kPartnerOnboardingRequiredFor(String type) {
+    return 'Required for $type';
+  }
+
+  @override
+  String kPartnerOnboardingRequiredForIn(String type, String region) {
+    return 'Required for $type in $region';
+  }
+
+  @override
+  String kRideAssistanceMore(String names, String count) {
+    return '$names +$count more';
+  }
+
+  @override
+  String get kRideAssistancePickOne => 'Pick at least one.';
+
+  @override
+  String kRideAssistanceChooseOption(String names) {
+    return 'Choose an option for $names.';
+  }
+
+  @override
+  String get kRegistrationRulesThisService => 'This service';
+
+  @override
+  String get kRegistrationRulesYourArea => 'your area';
+
+  @override
+  String get kRegistrationRulesMalaysianCitizens => 'Malaysian citizens';
+
+  @override
+  String kRegistrationRulesCitizensOf(String country) {
+    return 'citizens of $country';
+  }
+
+  @override
+  String kRegistrationRulesIdPassport(String number) {
+    return 'Your ID is a passport$number.';
+  }
+
+  @override
+  String kRegistrationRulesIdMypr(String number) {
+    return 'Your ID is a MyPR$number: permanent residents are not citizens.';
+  }
+
+  @override
+  String kRegistrationRulesIdLicence(String number) {
+    return 'Your ID is a driving licence$number: a licence does not show citizenship.';
+  }
+
+  @override
+  String get kRegistrationRulesIdNotCitizen =>
+      'Your ID shows you are not a citizen.';
+
+  @override
+  String get kRegistrationRulesAddIdFirst => 'Add your National ID first.';
+
+  @override
+  String kRegistrationRulesForCitizensTitle(String type, String citizens) {
+    return '$type is for $citizens';
+  }
+
+  @override
+  String kRegistrationRulesMyKadOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$type in $place takes partners with a MyKad only. $idSays Choose another Partner Service type, or sign up with a MyKad.';
+  }
+
+  @override
+  String kRegistrationRulesCitizensOnlyBody(
+    String type,
+    String place,
+    String idSays,
+  ) {
+    return '$type in $place takes citizens only. $idSays Choose another Partner Service type, or sign up with a citizen ID.';
+  }
+
+  @override
+  String get kRegistrationRulesServerNote =>
+      'Sent back by the server, so it applies to every app version. Your answers are kept.';
+
+  @override
+  String get kRegistrationRulesChangeType => 'Change type';
+
+  @override
+  String get kRegistrationRulesRetakeSelfieTitle => 'Retake your selfie';
+
+  @override
+  String kRegistrationRulesLiveSelfieBody(String type, String place) {
+    return '$type in $place needs a selfie taken with the live check (two moves, then a straight photo). Retake your profile photo, then submit again.';
+  }
+
+  @override
+  String get kRegistrationRulesRetakeSelfie => 'Retake selfie';
+
+  @override
+  String get kRegistrationRulesCompanyNumber => 'company number';
+
+  @override
+  String get kRegistrationRulesRegistrationDocument => 'registration document';
+
+  @override
+  String get kRegistrationRulesAddCompanyTitle =>
+      'Add your company registration';
+
+  @override
+  String kRegistrationRulesCompanyBodySsm(String type, String place) {
+    return '$type in $place needs a company number and the registration document (SSM). Add them, then submit again.';
+  }
+
+  @override
+  String kRegistrationRulesCompanyBody(String type, String place) {
+    return '$type in $place needs a company number and the registration document. Add them, then submit again.';
+  }
+
+  @override
+  String kRegistrationRulesMissing(String items) {
+    return 'Missing: $items.';
+  }
+
+  @override
+  String get kRegistrationRulesAddCompany => 'Add company';
+
+  @override
+  String get kRegistrationRulesDriverPermitLower => 'driver permit';
+
+  @override
+  String get kRegistrationRulesUploadPermitTitle => 'Upload your driver permit';
+
+  @override
+  String kRegistrationRulesUploadPermitTitleNamed(String permit) {
+    return 'Upload your driver permit ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpiredOn(String permit, String date) {
+    return 'Your $permit expired on $date: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.';
+  }
+
+  @override
+  String kRegistrationRulesPermitExpired(String permit) {
+    return 'Your $permit expired: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.';
+  }
+
+  @override
+  String kRegistrationRulesPermitNoExpiry(String permit) {
+    return 'Type the expiry date of your $permit as it is on the card, then submit again.';
+  }
+
+  @override
+  String kRegistrationRulesPermitNeeded(
+    String type,
+    String place,
+    String permit,
+  ) {
+    return '$type in $place needs a $permit. Upload a photo of the front, with the expiry date showing, then submit again.';
+  }
+
+  @override
+  String get kRegistrationRulesSignUpSaved =>
+      'The rest of your sign-up is saved.';
+
+  @override
+  String get kRegistrationRulesUpload => 'Upload';
+
+  @override
+  String get kRegistrationRulesStateDone => 'Done';
+
+  @override
+  String get kRegistrationRulesStateNeeded => 'Needed';
+
+  @override
+  String get kRegistrationRulesStateLater => 'Later';
+
+  @override
+  String get kRegistrationRulesStateNotNeeded => 'Not needed';
+
+  @override
+  String get kRegistrationRulesCitizensOnly => 'Citizens only';
+
+  @override
+  String get kRegistrationRulesNotNeededForTypes =>
+      'Not needed for these types';
+
+  @override
+  String get kRegistrationRulesYourId => 'your ID';
+
+  @override
+  String kRegistrationRulesNotCitizenId(String types, String id) {
+    return '$types: $id is not a citizen ID';
+  }
+
+  @override
+  String get kRegistrationRulesId => 'ID';
+
+  @override
+  String get kRegistrationRulesLiveSelfie => 'Live selfie';
+
+  @override
+  String kRegistrationRulesSelfieTaken(String types) {
+    return '$types: taken with the live check';
+  }
+
+  @override
+  String kRegistrationRulesSelfieRetake(String types) {
+    return '$types: retake your selfie with the live check';
+  }
+
+  @override
+  String get kRegistrationRulesCompanyRegistration => 'Company registration';
+
+  @override
+  String kRegistrationRulesAddThe(String types, String items) {
+    return '$types: add the $items';
+  }
+
+  @override
+  String kRegistrationRulesAnd(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get kRegistrationRulesDriverPermit => 'Driver permit';
+
+  @override
+  String kRegistrationRulesDriverPermitNamed(String permit) {
+    return 'Driver permit ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesUploadNamed(String type, String permit) {
+    return '$type: upload $permit';
+  }
+
+  @override
+  String get kRegistrationRulesPermitExpiry => 'Driver permit expiry';
+
+  @override
+  String get kRegistrationRulesTypeExpiry => 'Type the expiry date';
+
+  @override
+  String kRegistrationRulesExpiredUploadNew(String date) {
+    return 'Expired $date: upload the new one';
+  }
+
+  @override
+  String kRegistrationRulesValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get kRegistrationRulesVehiclePermit => 'Vehicle permit';
+
+  @override
+  String kRegistrationRulesVehiclePermitNamed(String permit) {
+    return 'Vehicle permit ($permit)';
+  }
+
+  @override
+  String kRegistrationRulesAlso(String type, String others) {
+    return '$type, also $others';
+  }
+
+  @override
+  String kRegistrationRulesPausedUntilUploaded(String types) {
+    return '$types: paused until uploaded';
+  }
+
+  @override
+  String get kRegistrationRulesVehicleAge => 'Vehicle age';
+
+  @override
+  String get kRegistrationRulesNoAgeLimit => 'No age limit for these types';
+
+  @override
+  String get kRegistrationRulesRegisterVehicleFirst =>
+      'Register your vehicle first';
+
+  @override
+  String kRegistrationRulesYearsFor(String years, String service) {
+    return '$years years for $service';
+  }
+
+  @override
+  String kRegistrationRulesOverPaused(String vehicle, String limits) {
+    return '$vehicle: over $limits: paused';
+  }
+
+  @override
+  String kRegistrationRulesCovers(String by, String service) {
+    return ' ($by covers $service)';
+  }
+
+  @override
+  String kRegistrationRulesWithin(String vehicle, String years, String covers) {
+    return '$vehicle: within $years years$covers';
+  }
+
+  @override
+  String kRegistrationRulesLead(String names) {
+    return 'You chose $names. These are the rules the server checks when you submit.';
+  }
+
+  @override
+  String kRegistrationRulesIn(String names, String countries) {
+    return '$names in $countries';
+  }
+
+  @override
+  String get kUserGuideSectionGettingStarted => 'Getting started';
+
+  @override
+  String get kUserGuideSigningInTitle => 'Signing in';
+
+  @override
+  String get kUserGuideSigningInBody =>
+      'Enter your mobile number. If you already have an account, sign in with your 6-digit PIN; otherwise we send a one-time code by SMS and you choose a PIN. After 5 wrong PINs, sign-in is locked for 15 minutes.';
+
+  @override
+  String get kUserGuideForgotYourPINTitle => 'Forgot your PIN';
+
+  @override
+  String get kUserGuideForgotYourPINBody =>
+      'On the PIN screen, choose to verify by SMS instead, then set a new PIN.';
+
+  @override
+  String get kUserGuideTheTabsTitle => 'The tabs';
+
+  @override
+  String get kUserGuideTheTabsBody =>
+      'Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings.';
+
+  @override
+  String get kUserGuideSectionRiding => 'Riding';
+
+  @override
+  String get kUserGuideBookingARideTitle => 'Booking a ride';
+
+  @override
+  String get kUserGuideBookingARideBody =>
+      'On Ride, set the pickup (your current location by default) and where you are going. Search for a place, pick one of your recent destinations, or choose on the map. Pick a service, cash or wallet, add a note for the driver if you like, and book.';
+
+  @override
+  String get kUserGuideFaresTitle => 'Fares';
+
+  @override
+  String get kUserGuideFaresBody =>
+      'The fare is estimated from the route and, where available, live traffic. Estimated tolls are shown separately and are not included in the fare.';
+
+  @override
+  String get kUserGuideOffersFromDriversTitle => 'Offers from drivers';
+
+  @override
+  String get kUserGuideOffersFromDriversBody =>
+      'Where offers are allowed, a driver may propose a different price. Accept it, decline it, or raise your own fare to attract a driver sooner.';
+
+  @override
+  String get kUserGuideDuringTheTripTitle => 'During the trip';
+
+  @override
+  String get kUserGuideDuringTheTripBody =>
+      'The ride screen shows your driver, their car and where they are on the map. Tell the driver your trip code when they arrive. Use SOS · Emergency to call 999 or alert your emergency contacts with your location.';
+
+  @override
+  String get kUserGuideCancellingTitle => 'Cancelling';
+
+  @override
+  String get kUserGuideCancellingBody =>
+      'Until a driver accepts, you can cancel straight away. After that, cancelling asks the driver to approve it.';
+
+  @override
+  String get kUserGuideRewardsTitle => 'Rewards';
+
+  @override
+  String get kUserGuideRewardsBody =>
+      'Completed trips can earn GET.coin. Claim it from the trip screen or the receipt.';
+
+  @override
+  String get kUserGuideSectionTrips => 'Trips';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsTitle => 'History and receipts';
+
+  @override
+  String get kUserGuideHistoryAndReceiptsBody =>
+      'Trips lists every ride you booked or drove. Open one for its receipt, which you can share or print.';
+
+  @override
+  String get kUserGuideSectionWallet => 'Wallet';
+
+  @override
+  String get kUserGuideYourBalancesTitle => 'Your balances';
+
+  @override
+  String get kUserGuideYourBalancesBody =>
+      'GET.wallet is your main balance. GET.credit pays partner commissions and in-app services and is recharged from GET.wallet. GET.coin is a reward coin you can redeem, trade or send.';
+
+  @override
+  String get kUserGuidePayingAndReceivingTitle => 'Paying and receiving';
+
+  @override
+  String get kUserGuidePayingAndReceivingBody =>
+      'Scan a merchant or friend\'s QR to pay from GET.wallet. Show your own QR to receive money or coins.';
+
+  @override
+  String get kUserGuideSendingGETCoinTitle => 'Sending GET.coin';
+
+  @override
+  String get kUserGuideSendingGETCoinBody =>
+      'Send coins by account id or phone number. The recipient has 15 minutes to accept; nothing moves until they do.';
+
+  @override
+  String get kUserGuideAddingFundsTitle => 'Adding funds';
+
+  @override
+  String get kUserGuideAddingFundsBody =>
+      'In-app reload is not available yet. Contact support to add funds to GET.wallet.';
+
+  @override
+  String get kUserGuideSectionDriving => 'Driving';
+
+  @override
+  String get kUserGuideBecomingAPartnerTitle => 'Becoming a partner';
+
+  @override
+  String get kUserGuideBecomingAPartnerBody =>
+      'On Drive, tap Get started and add your details, documents and vehicle. You can take jobs once an admin approves your account.';
+
+  @override
+  String get kUserGuideTakingRequestsTitle => 'Taking requests';
+
+  @override
+  String get kUserGuideTakingRequestsBody =>
+      'Go online to see open requests, nearest first. Accept one, or offer your own price where the rider allows it. Auto-accept takes new requests for you.';
+
+  @override
+  String get kUserGuideDestinationModeTitle => 'Destination mode';
+
+  @override
+  String get kUserGuideDestinationModeBody =>
+      'Set where you are heading and switch it on: trips that bring you at least 2 km closer are listed first, and auto-accept takes only those.';
+
+  @override
+  String get kUserGuideOnATripTitle => 'On a trip';
+
+  @override
+  String get kUserGuideOnATripBody =>
+      'Navigate opens your chosen navigation app (Settings > Navigation app). Mark arrived, check the rider\'s trip code, start and complete the trip. Commission is charged to GET.credit when the trip completes.';
+
+  @override
+  String get kUserGuideSharedVehiclesTitle => 'Shared vehicles';
+
+  @override
+  String get kUserGuideSharedVehiclesBody =>
+      'If you drive a car shared with other drivers, choose it on Drive and hand it back when you finish so the next driver can use it.';
+
+  @override
+  String get kUserGuideSectionTEKSIMeter => 'TEKSI meter';
+
+  @override
+  String get kUserGuideMeterDigitalTitle => 'Meter Digital';
+
+  @override
+  String get kUserGuideMeterDigitalBody =>
+      'TEKSI drivers bill street hires on the in-app meter. It uses the car\'s OBD-II reader when one is connected and falls back to GPS where the rate card allows it.';
+
+  @override
+  String get kUserGuideEndingAHireTitle => 'Ending a hire';
+
+  @override
+  String get kUserGuideEndingAHireBody =>
+      'END stops the meter. Then record passengers, luggage, tolls and whether an airport was involved, and print or share the receipt.';
+
+  @override
+  String get kUserGuideReadersAndPrintersTitle => 'Readers and printers';
+
+  @override
+  String get kUserGuideReadersAndPrintersBody =>
+      'Add a Wi-Fi or Bluetooth OBD-II reader and a thermal receipt printer from the meter\'s buttons. Vehicle information shows what the reader can tell about the car.';
+
+  @override
+  String get kUserGuideSectionSafety => 'Safety';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSTitle =>
+      'Emergency contacts and SOS';
+
+  @override
+  String get kUserGuideEmergencyContactsAndSOSBody =>
+      'Add up to 5 trusted contacts. Emergency SOS opens a message to all of them with a map link to where you are.';
+
+  @override
+  String get kUserGuideVoiceProtectionTitle => 'VoiceProtection';
+
+  @override
+  String get kUserGuideVoiceProtectionBody =>
+      'When switched on, trip audio is recorded on your phone once a ride starts and kept there for 24 hours. It is only sent to our team if a ride is reported and an agent asks for it. While it records, your passenger sees a notice on their trip screen.';
+
+  @override
+  String get kUserGuideSectionAccountAndSettings => 'Account and settings';
+
+  @override
+  String get kUserGuideProfileTitle => 'Profile';
+
+  @override
+  String get kUserGuideProfileBody =>
+      'Edit your name, photo and details from Account. Change your phone number or PIN from Settings.';
+
+  @override
+  String get kUserGuideInviteFriendsTitle => 'Invite friends';
+
+  @override
+  String get kUserGuideInviteFriendsBody =>
+      'Share your referral code. A friend who signs up with it, as a new account, earns GET.coin for both of you.';
+
+  @override
+  String get kUserGuideAppearanceTitle => 'Appearance';
+
+  @override
+  String get kUserGuideAppearanceBody =>
+      'Choose light, dark or the system theme in Settings.';
+
+  @override
+  String get kUserGuideHelpTitle => 'Help';
+
+  @override
+  String get kUserGuideHelpBody =>
+      'Help assistant answers common questions straight away. Help & support opens a chat with our team. Terms, privacy and licences are under Settings > Rules & terms.';
+
+  @override
+  String get kDispatchNoFee => 'No fee';
+
+  @override
+  String kDispatchPerOrder(String amount) {
+    return 'RM $amount per order';
+  }
+
+  @override
+  String kDispatchPercentOfFare(String percent) {
+    return '$percent% of the fare';
+  }
+
+  @override
+  String kDispatchPaidByCustomer(String amount) {
+    return '$amount, paid by the customer';
+  }
+
+  @override
+  String kDispatchPaidByDriver(String amount) {
+    return '$amount, paid by the driver';
+  }
+
+  @override
+  String get kDispatchNoPlatformFee => 'No platform fee';
+
+  @override
+  String kDispatchPercentOfStandFee(String percent) {
+    return '$percent% of the stand fee';
+  }
+
+  @override
+  String get kDispatchEnterLimit => 'Enter the limit.';
+
+  @override
+  String kDispatchLimitRange(String max) {
+    return 'The limit is RM 0 to RM $max.';
+  }
+
+  @override
+  String get kDispatchCreditTopUp => 'Top up to send counter-paid orders';
+
+  @override
+  String kDispatchCredit(String balance) {
+    return 'GET.credit: RM $balance';
+  }
+
+  @override
+  String kDispatchCreditOfLimit(String balance, String limit) {
+    return 'GET.credit: RM $balance of $limit limit';
+  }
+
+  @override
+  String get kDispatchPhoneCall => 'Phone call';
+
+  @override
+  String get kDispatchPhoneCallLower => 'phone call';
+
+  @override
+  String get kDispatchClosedGroup => 'Closed group';
+
+  @override
+  String get kDispatchClosedGroupHow => 'Only its members get the order.';
+
+  @override
+  String get kDispatchOpenGroup => 'Open group';
+
+  @override
+  String get kDispatchOpenGroupHow =>
+      'Its members get it first for a few seconds, then any nearby driver can take it.';
+
+  @override
+  String get kDispatchFleet => 'Fleet';
+
+  @override
+  String get kDispatchFleetHow =>
+      'Every driver of the fleet gets it, wherever they are.';
+
+  @override
+  String kDispatchMembersFirst(String description, String seconds) {
+    return '$description Members first for $seconds s.';
+  }
+
+  @override
+  String get kDispatchMall => 'Mall';
+
+  @override
+  String get kDispatchHotel => 'Hotel';
+
+  @override
+  String get kDispatchBusTerminal => 'Bus terminal';
+
+  @override
+  String get kDispatchTrainStation => 'Train station';
+
+  @override
+  String get kDispatchAirport => 'Airport';
+
+  @override
+  String get kDispatchHospital => 'Hospital';
+
+  @override
+  String get kDispatchEventVenue => 'Event venue';
+
+  @override
+  String get kDispatchOther => 'Other';
+
+  @override
+  String get kDispatchCallCentre => 'Call centre';
+
+  @override
+  String get kDispatchAssign => 'Assign';
+
+  @override
+  String get kDispatchBroadcast => 'Broadcast';
+
+  @override
+  String get kDispatchFixedFare => 'Fixed fare';
+
+  @override
+  String get kDispatchCancel => 'Cancel';
+
+  @override
+  String get kDispatchReassign => 'Reassign';
+
+  @override
+  String get kDispatchSeeReports => 'See reports';
+
+  @override
+  String get kDispatchGiveName => 'Give the stand a name.';
+
+  @override
+  String get kDispatchCodeRule => 'The short code is 2 to 6 letters or digits.';
+
+  @override
+  String get kDispatchPickOnMap => 'Pick the stand on the map.';
+
+  @override
+  String get kDispatchPercentRange => 'A percentage fee is 0 to 100.';
+
+  @override
+  String get kDispatchMeter => 'Meter';
+
+  @override
+  String get kDispatchAppFare => 'App fare';
+
+  @override
+  String get kDispatchFixed => 'Fixed';
+
+  @override
+  String kDispatchMeterFare(String fare) {
+    return 'Meter RM $fare';
+  }
+
+  @override
+  String kDispatchAppFareAmount(String fare) {
+    return 'App fare RM $fare';
+  }
+
+  @override
+  String kDispatchFixedFareAmount(String fare) {
+    return 'Fixed RM $fare';
+  }
+
+  @override
+  String get kDispatchPaidAtCounter => 'Paid at counter';
+
+  @override
+  String get kDispatchCashToDriver => 'Cash to driver';
+
+  @override
+  String get kDispatchCardEwallet => 'Card / e-wallet';
+
+  @override
+  String get kDispatchScheduled => 'Scheduled';
+
+  @override
+  String get kDispatchWaitingForDriver => 'Waiting for a driver';
+
+  @override
+  String get kDispatchDriverComing => 'Driver coming';
+
+  @override
+  String get kDispatchOnTheWay => 'On the way';
+
+  @override
+  String get kDispatchDone => 'Done';
+
+  @override
+  String get kDispatchSystem => 'System';
+
+  @override
+  String kDispatchDriverLine(String name) {
+    return 'Driver: $name';
+  }
+
+  @override
+  String get kDispatchDriverOnTheWay => 'on the way';
+
+  @override
+  String kDispatchCarLine(String car) {
+    return 'Car: $car';
+  }
+
+  @override
+  String kDispatchPlateLine(String plate) {
+    return 'Plate: $plate';
+  }
+
+  @override
+  String kDispatchRoute(String pickup, String drop) {
+    return '$pickup to $drop';
+  }
+
+  @override
+  String get kDispatchDriverConfirmed => 'Driver confirmed';
+
+  @override
+  String kDispatchWaitingToConfirm(String driver) {
+    return 'Waiting for $driver to confirm';
+  }
+
+  @override
+  String get kDispatchTheDriver => 'the driver';
+
+  @override
+  String kDispatchGoesOut(String minutes) {
+    return 'Goes out $minutes min before';
+  }
+
+  @override
+  String get kDispatchADriver => 'a driver';
+
+  @override
+  String get kDispatchNearbyDrivers => 'nearby drivers';
+
+  @override
+  String get kDispatchAnyNearbyDriver => 'any nearby driver';
+
+  @override
+  String get kDispatchTheGroup => 'the group';
+
+  @override
+  String kDispatchThenAnyone(String group) {
+    return '$group, then anyone nearby';
+  }
+
+  @override
+  String get kDispatchNoGateway =>
+      'No payment gateway set · take it at the counter';
+
+  @override
+  String get kDispatchPayLinkPaid => 'Pay link · Paid';
+
+  @override
+  String get kDispatchPayLinkTest => 'Pay link · Test payment (not paid out)';
+
+  @override
+  String get kDispatchPayLinkPending => 'Pay link · Pending';
+
+  @override
+  String get kDispatchPayLinkAfterMeter => 'Pay link · after the meter fare';
+
+  @override
+  String get kDispatchPayLinkNotSent => 'Pay link · not sent';
+
+  @override
+  String get kDispatchNoAnswer => 'No answer · back to you';
+
+  @override
+  String kDispatchSentAgo(String seconds) {
+    return 'Sent $seconds s ago';
+  }
+
+  @override
+  String get kDispatchComing => 'Coming';
+
+  @override
+  String get kDispatchAtStand => 'At the stand';
+
+  @override
+  String get kDispatchNobodyTookIt => 'Nobody took it';
+
+  @override
+  String get kDispatchCancelled => 'Cancelled';
+
+  @override
+  String get kDispatchFree => 'Free';
+
+  @override
+  String get kDispatchOnATrip => 'On a trip';
+
+  @override
+  String get kDispatchOffline => 'Offline';
+
+  @override
+  String get kDispatchSayHowBooked => 'Say how the customer booked.';
+
+  @override
+  String get kDispatchFindPickup => 'Find the pickup address.';
+
+  @override
+  String get kDispatchPhoneNeedsName =>
+      'A phone booking needs the customer\'s name and phone.';
+
+  @override
+  String kDispatchPickTime(String minutes) {
+    return 'Pick a time at least $minutes minutes from now.';
+  }
+
+  @override
+  String get kDispatchSayWhere => 'Say where the customer is going.';
+
+  @override
+  String get kDispatchPassengersRange => 'Passengers are 1 to 20.';
+
+  @override
+  String get kDispatchPhoneWrong => 'The phone number doesn\'t look right.';
+
+  @override
+  String get kDispatchNoFixedFare => 'You can\'t set a fixed fare here.';
+
+  @override
+  String get kDispatchEnterFare => 'Enter the fare.';
+
+  @override
+  String get kDispatchNoAssign => 'You can\'t assign drivers here.';
+
+  @override
+  String get kDispatchPickDriver => 'Pick a driver.';
+
+  @override
+  String get kDispatchPickGroup => 'Pick a group.';
+
+  @override
+  String get kDispatchNoBroadcast => 'You can\'t broadcast here.';
+
+  @override
+  String get kDispatchAssignedToYou => 'Assigned to you';
+
+  @override
+  String kDispatchStandOrder(String group) {
+    return 'Stand order · $group';
+  }
+
+  @override
+  String kDispatchTicket(String number) {
+    return 'Ticket $number';
+  }
+
+  @override
+  String get kDispatchAskToJoin => 'Ask to join';
+
+  @override
+  String get kDispatchWaitingApproval => 'Waiting for approval';
+
+  @override
+  String get kDispatchMember => 'Member';
+
+  @override
+  String get kDispatchNotApproved => 'Not approved';
+
+  @override
+  String get kDispatchFleetOwner => 'the fleet owner';
+
+  @override
+  String get kDispatchAnAdmin => 'an admin';
 }

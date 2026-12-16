@@ -20,6 +20,7 @@ import 'document_text.dart';
 import 'partner_onboarding.dart' show OnboardingStep;
 import 'partner_registration.dart';
 import 'partner_type_rules.dart';
+import '../l10n/l10n.dart' show appText;
 
 // ---- What the server says ------------------------------------------------------------------------
 
@@ -165,81 +166,82 @@ typedef SubmitRefusal = ({
 bool _malaysia(String place) => const {'malaysia', 'my', 'mys', ''}.contains(place.trim().toLowerCase());
 
 /// "Malaysian citizens", or "citizens of Singapore".
-String citizensOf(String country) => _malaysia(country) ? 'Malaysian citizens' : 'citizens of ${country.trim()}';
+String citizensOf(String country) =>
+    _malaysia(country) ? appText.kRegistrationRulesMalaysianCitizens : appText.kRegistrationRulesCitizensOf(country.trim());
 
 String _idSays(IdDocType? type, String number) {
   final n = number.trim().isEmpty ? '' : ' (${number.trim()})';
   return switch (type) {
-    IdDocType.passport => 'Your ID is a passport$n.',
-    IdDocType.mypr => 'Your ID is a MyPR$n: permanent residents are not citizens.',
-    IdDocType.licence => 'Your ID is a driving licence$n: a licence does not show citizenship.',
-    IdDocType.mykad => 'Your ID shows you are not a citizen.',
-    null => 'Add your National ID first.',
+    IdDocType.passport => appText.kRegistrationRulesIdPassport(n),
+    IdDocType.mypr => appText.kRegistrationRulesIdMypr(n),
+    IdDocType.licence => appText.kRegistrationRulesIdLicence(n),
+    IdDocType.mykad => appText.kRegistrationRulesIdNotCitizen,
+    null => appText.kRegistrationRulesAddIdFirst,
   };
 }
 
 /// The modal for [p], with [idType] and [idNumber] from the driver's
 /// profile when the server didn't send them.
 SubmitRefusal submitRefusal(RuleProblem p, {IdDocType? idType, String idNumber = ''}) {
-  final type = p.type.isEmpty ? 'This service' : p.type;
-  final place = p.place.isEmpty ? 'your area' : p.place;
+  final type = p.type.isEmpty ? appText.kRegistrationRulesThisService : p.type;
+  final place = p.place.isEmpty ? appText.kRegistrationRulesYourArea : p.place;
   switch (p.rule) {
     case RegRule.citizensOnly:
       final id = p.idType ?? idType;
       final number = p.idNumber.isNotEmpty ? p.idNumber : idNumber;
       final my = _malaysia(p.place);
       return (
-        title: '$type is for ${citizensOf(p.place)}',
+        title: appText.kRegistrationRulesForCitizensTitle(type, citizensOf(p.place)),
         body: my
-            ? '$type in $place takes partners with a MyKad only. ${_idSays(id, number)} Choose another Partner '
-                'Service type, or sign up with a MyKad.'
-            : '$type in $place takes citizens only. ${_idSays(id, number)} Choose another Partner Service type, '
-                'or sign up with a citizen ID.',
-        note: 'Sent back by the server, so it applies to every app version. Your answers are kept.',
-        action: 'Change type',
+            ? appText.kRegistrationRulesMyKadOnlyBody(type, place, _idSays(id, number))
+            : appText.kRegistrationRulesCitizensOnlyBody(type, place, _idSays(id, number)),
+        note: appText.kRegistrationRulesServerNote,
+        action: appText.kRegistrationRulesChangeType,
         step: OnboardingStep.partnerType,
         rule: p.rule,
       );
     case RegRule.liveSelfie:
       return (
-        title: 'Retake your selfie',
-        body: '$type in $place needs a selfie taken with the live check (two moves, then a straight photo). '
-            'Retake your profile photo, then submit again.',
-        note: 'Sent back by the server, so it applies to every app version. Your answers are kept.',
-        action: 'Retake selfie',
+        title: appText.kRegistrationRulesRetakeSelfieTitle,
+        body: appText.kRegistrationRulesLiveSelfieBody(type, place),
+        note: appText.kRegistrationRulesServerNote,
+        action: appText.kRegistrationRulesRetakeSelfie,
         step: OnboardingStep.avatar,
         rule: p.rule,
       );
     case RegRule.businessRegistration:
-      final missing = p.missing.isEmpty ? const ['company number', 'registration document'] : p.missing;
+      final missing = p.missing.isEmpty
+          ? [appText.kRegistrationRulesCompanyNumber, appText.kRegistrationRulesRegistrationDocument]
+          : p.missing;
       return (
-        title: 'Add your company registration',
-        body: '$type in $place needs a company number and the registration document'
-            '${_malaysia(p.place) ? ' (SSM)' : ''}. Add them, then submit again.',
-        note: 'Missing: ${missing.join(', ')}.',
-        action: 'Add company',
+        title: appText.kRegistrationRulesAddCompanyTitle,
+        body: _malaysia(p.place)
+            ? appText.kRegistrationRulesCompanyBodySsm(type, place)
+            : appText.kRegistrationRulesCompanyBody(type, place),
+        note: appText.kRegistrationRulesMissing(missing.join(', ')),
+        action: appText.kRegistrationRulesAddCompany,
         step: OnboardingStep.company,
         rule: p.rule,
       );
     case RegRule.driverPermit:
     case RegRule.vehiclePermit:
     case RegRule.vehicleAge:
-      final permit = p.permit.isEmpty || p.permit == 'permit' ? 'driver permit' : p.permit;
+      final permit = p.permit.isEmpty || p.permit == 'permit' ? appText.kRegistrationRulesDriverPermitLower : p.permit;
       final title = p.permit.isEmpty || p.permit == 'permit'
-          ? 'Upload your driver permit'
-          : 'Upload your driver permit ($permit)';
+          ? appText.kRegistrationRulesUploadPermitTitle
+          : appText.kRegistrationRulesUploadPermitTitleNamed(permit);
       final body = switch (p.permitState) {
-        'expired' => 'Your $permit expired${p.validUntil.isEmpty ? '' : ' on ${formatStoredDateForUser(p.validUntil)}'}: '
-            'an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.',
-        'no_expiry' => 'Type the expiry date of your $permit as it is on the card, then submit again.',
-        _ => '$type in $place needs a $permit. Upload a photo of the front, with the expiry date showing, then '
-            'submit again.',
+        'expired' => p.validUntil.isEmpty
+            ? appText.kRegistrationRulesPermitExpired(permit)
+            : appText.kRegistrationRulesPermitExpiredOn(permit, formatStoredDateForUser(p.validUntil)),
+        'no_expiry' => appText.kRegistrationRulesPermitNoExpiry(permit),
+        _ => appText.kRegistrationRulesPermitNeeded(type, place, permit),
       };
       return (
         title: title,
         body: body,
-        note: 'The rest of your sign-up is saved.',
-        action: 'Upload',
+        note: appText.kRegistrationRulesSignUpSaved,
+        action: appText.kRegistrationRulesUpload,
         step: OnboardingStep.driverPermit,
         rule: RegRule.driverPermit,
       );
@@ -251,13 +253,17 @@ SubmitRefusal submitRefusal(RuleProblem p, {IdDocType? idType, String idNumber =
 /// A checklist row: Done, Needed (the server refuses the Submit), Later
 /// (that service is paused until it is added) or Not needed.
 enum CheckState {
-  done('Done'),
-  needed('Needed'),
-  later('Later'),
-  notNeeded('Not needed');
+  done,
+  needed,
+  later,
+  notNeeded;
 
-  const CheckState(this.label);
-  final String label;
+  String get label => switch (this) {
+    done => appText.kRegistrationRulesStateDone,
+    needed => appText.kRegistrationRulesStateNeeded,
+    later => appText.kRegistrationRulesStateLater,
+    notNeeded => appText.kRegistrationRulesStateNotNeeded,
+  };
 }
 
 typedef ChecklistRow = ({String name, String detail, CheckState state, OnboardingStep? step});
@@ -279,24 +285,25 @@ List<ChecklistRow> submitChecklist({
   final types = parseStringList(partner['partner_types']);
   final area = ServiceArea.fromRow(partner);
   final rows = <ChecklistRow>[];
+  final notNeeded = appText.kRegistrationRulesNotNeededForTypes;
 
   // Citizens only.
   final only = citizensOnlyTypes(types, entries, area);
   final idType = IdDocType.parse(profile?['id_type']);
   final ic = _s(profile?['ic']);
   if (only.isEmpty) {
-    rows.add((name: 'Citizens only', detail: 'Not needed for these types', state: CheckState.notNeeded, step: null));
+    rows.add((name: appText.kRegistrationRulesCitizensOnly, detail: notNeeded, state: CheckState.notNeeded, step: null));
   } else if (idShowsNonCitizen(idType, _s(profile?['nationality']))) {
     rows.add((
-      name: 'Citizens only',
-      detail: '${only.join(', ')}: ${idType?.label ?? 'your ID'} is not a citizen ID',
+      name: appText.kRegistrationRulesCitizensOnly,
+      detail: appText.kRegistrationRulesNotCitizenId(only.join(', '), idType?.label ?? appText.kRegistrationRulesYourId),
       state: CheckState.needed,
       step: OnboardingStep.partnerType,
     ));
   } else {
     rows.add((
-      name: 'Citizens only',
-      detail: '${only.join(', ')}: ${[idType?.label ?? 'ID', if (ic.isNotEmpty) ic].join(' ')}',
+      name: appText.kRegistrationRulesCitizensOnly,
+      detail: '${only.join(', ')}: ${[idType?.label ?? appText.kRegistrationRulesId, if (ic.isNotEmpty) ic].join(' ')}',
       state: CheckState.done,
       step: null,
     ));
@@ -305,13 +312,18 @@ List<ChecklistRow> submitChecklist({
   // Live selfie (0346).
   final live = liveSelfieTypes(types, entries, area);
   if (live.isEmpty) {
-    rows.add((name: 'Live selfie', detail: 'Not needed for these types', state: CheckState.notNeeded, step: null));
+    rows.add((name: appText.kRegistrationRulesLiveSelfie, detail: notNeeded, state: CheckState.notNeeded, step: null));
   } else if (_s(partner['selfie_liveness']) == 'passed') {
-    rows.add((name: 'Live selfie', detail: '${live.join(', ')}: taken with the live check', state: CheckState.done, step: null));
+    rows.add((
+      name: appText.kRegistrationRulesLiveSelfie,
+      detail: appText.kRegistrationRulesSelfieTaken(live.join(', ')),
+      state: CheckState.done,
+      step: null,
+    ));
   } else {
     rows.add((
-      name: 'Live selfie',
-      detail: '${live.join(', ')}: retake your selfie with the live check',
+      name: appText.kRegistrationRulesLiveSelfie,
+      detail: appText.kRegistrationRulesSelfieRetake(live.join(', ')),
       state: CheckState.needed,
       step: OnboardingStep.avatar,
     ));
@@ -320,22 +332,25 @@ List<ChecklistRow> submitChecklist({
   // Company registration.
   final business = businessRegistrationTypes(types, entries, area);
   if (business.isEmpty) {
-    rows.add((name: 'Company registration', detail: 'Not needed for these types', state: CheckState.notNeeded, step: null));
+    rows.add((name: appText.kRegistrationRulesCompanyRegistration, detail: notNeeded, state: CheckState.notNeeded, step: null));
   } else {
     final missing = [
-      if (_s(partner['company_reg_no']).isEmpty) 'company number',
-      if (_s(partner['company_document_url']).isEmpty) 'registration document',
+      if (_s(partner['company_reg_no']).isEmpty) appText.kRegistrationRulesCompanyNumber,
+      if (_s(partner['company_document_url']).isEmpty) appText.kRegistrationRulesRegistrationDocument,
     ];
     rows.add(missing.isEmpty
         ? (
-            name: 'Company registration',
+            name: appText.kRegistrationRulesCompanyRegistration,
             detail: '${business.join(', ')}: ${_s(partner['company_reg_no'])}',
             state: CheckState.done,
             step: null,
           )
         : (
-            name: 'Company registration',
-            detail: '${business.join(', ')}: add the ${missing.join(' and ')}',
+            name: appText.kRegistrationRulesCompanyRegistration,
+            detail: appText.kRegistrationRulesAddThe(
+              business.join(', '),
+              missing.length == 2 ? appText.kRegistrationRulesAnd(missing[0], missing[1]) : missing.join(),
+            ),
             state: CheckState.needed,
             step: OnboardingStep.company,
           ));
@@ -344,28 +359,39 @@ List<ChecklistRow> submitChecklist({
   // Driver permit, and its expiry date.
   final permit = driverPermitFor(types, entries, area).firstOrNull;
   if (permit == null) {
-    rows.add((name: 'Driver permit', detail: 'Not needed for these types', state: CheckState.notNeeded, step: null));
+    rows.add((name: appText.kRegistrationRulesDriverPermit, detail: notNeeded, state: CheckState.notNeeded, step: null));
   } else {
-    final name = permit.name.isEmpty ? 'driver permit' : permit.name;
-    final title = permit.name.isEmpty ? 'Driver permit' : 'Driver permit ($name)';
+    final name = permit.name.isEmpty ? appText.kRegistrationRulesDriverPermitLower : permit.name;
+    final title =
+        permit.name.isEmpty ? appText.kRegistrationRulesDriverPermit : appText.kRegistrationRulesDriverPermitNamed(name);
     final uploaded = _s(partner['driver_permit_card_no']).isNotEmpty && _s(partner['driver_permit_front_url']).isNotEmpty;
     rows.add(uploaded
         ? (name: title, detail: '${permit.type}: ${_s(partner['driver_permit_card_no'])}', state: CheckState.done, step: null)
-        : (name: title, detail: '${permit.type}: upload $name', state: CheckState.needed, step: OnboardingStep.driverPermit));
+        : (
+            name: title,
+            detail: appText.kRegistrationRulesUploadNamed(permit.type, name),
+            state: CheckState.needed,
+            step: OnboardingStep.driverPermit,
+          ));
     final until = DateTime.tryParse(_s(partner['driver_permit_valid_until']));
     final day = DateTime(today.year, today.month, today.day);
     rows.add(until == null
-        ? (name: 'Driver permit expiry', detail: 'Type the expiry date', state: CheckState.needed, step: OnboardingStep.driverPermit)
+        ? (
+            name: appText.kRegistrationRulesPermitExpiry,
+            detail: appText.kRegistrationRulesTypeExpiry,
+            state: CheckState.needed,
+            step: OnboardingStep.driverPermit,
+          )
         : until.isBefore(day)
             ? (
-                name: 'Driver permit expiry',
-                detail: 'Expired ${formatDateForUser(until, order: order)}: upload the new one',
+                name: appText.kRegistrationRulesPermitExpiry,
+                detail: appText.kRegistrationRulesExpiredUploadNew(formatDateForUser(until, order: order)),
                 state: CheckState.needed,
                 step: OnboardingStep.driverPermit,
               )
             : (
-                name: 'Driver permit expiry',
-                detail: 'Valid until ${formatDateForUser(until, order: order)}',
+                name: appText.kRegistrationRulesPermitExpiry,
+                detail: appText.kRegistrationRulesValidUntil(formatDateForUser(until, order: order)),
                 state: CheckState.done,
                 step: null,
               ));
@@ -378,14 +404,22 @@ List<ChecklistRow> submitChecklist({
     final need = vehiclePermitFor(s, services, entries, area);
     if (need == null) continue;
     final also = EffectiveTypeRules.of(s, entries).settings.vehiclePermitAlsoFor;
-    final label = need.name.isEmpty ? 'Vehicle permit' : 'Vehicle permit (${need.name})';
-    permits.putIfAbsent(label, () => []).add(also.isEmpty ? need.type : '${need.type}, also ${also.join(', ')}');
+    final label =
+        need.name.isEmpty ? appText.kRegistrationRulesVehiclePermit : appText.kRegistrationRulesVehiclePermitNamed(need.name);
+    permits
+        .putIfAbsent(label, () => [])
+        .add(also.isEmpty ? need.type : appText.kRegistrationRulesAlso(need.type, also.join(', ')));
   }
   if (permits.isEmpty) {
-    rows.add((name: 'Vehicle permit', detail: 'Not needed for these types', state: CheckState.notNeeded, step: null));
+    rows.add((name: appText.kRegistrationRulesVehiclePermit, detail: notNeeded, state: CheckState.notNeeded, step: null));
   } else {
     for (final e in permits.entries) {
-      rows.add((name: e.key, detail: '${e.value.join('; ')}: paused until uploaded', state: CheckState.later, step: null));
+      rows.add((
+        name: e.key,
+        detail: appText.kRegistrationRulesPausedUntilUploaded(e.value.join('; ')),
+        state: CheckState.later,
+        step: null,
+      ));
     }
   }
 
@@ -399,8 +433,8 @@ List<ChecklistRow> submitChecklist({
   final which = [if (plate.isNotEmpty) plate, if (year.isNotEmpty) year].join(', ');
   if (limited.isEmpty || registered == null) {
     rows.add((
-      name: 'Vehicle age',
-      detail: limited.isEmpty ? 'No age limit for these types' : 'Register your vehicle first',
+      name: appText.kRegistrationRulesVehicleAge,
+      detail: limited.isEmpty ? appText.kRegistrationRulesNoAgeLimit : appText.kRegistrationRulesRegisterVehicleFirst,
       state: CheckState.notNeeded,
       step: null,
     ));
@@ -408,17 +442,20 @@ List<ChecklistRow> submitChecklist({
     final over = [for (final s in limited) if (s.state == VehicleServiceState.pausedAge) s];
     if (over.isNotEmpty) {
       rows.add((
-        name: 'Vehicle age',
-        detail: '$which: over ${over.map((s) => '${s.limit!.maxYears} years for ${s.service}').join(', ')}: paused',
+        name: appText.kRegistrationRulesVehicleAge,
+        detail: appText.kRegistrationRulesOverPaused(
+          which,
+          over.map((s) => appText.kRegistrationRulesYearsFor('${s.limit!.maxYears}', s.service)).join(', '),
+        ),
         state: CheckState.later,
         step: null,
       ));
     } else {
       final s = limited.first;
-      final cover = s.coveredBy == null ? '' : ' (${s.coveredBy} covers ${s.service})';
+      final cover = s.coveredBy == null ? '' : appText.kRegistrationRulesCovers(s.coveredBy!, s.service);
       rows.add((
-        name: 'Vehicle age',
-        detail: '$which: within ${s.limit!.maxYears} years$cover',
+        name: appText.kRegistrationRulesVehicleAge,
+        detail: appText.kRegistrationRulesWithin(which, '${s.limit!.maxYears}', cover),
         state: CheckState.done,
         step: null,
       ));
@@ -440,9 +477,9 @@ String checklistLead(Map<String, dynamic> partner) {
   final area = ServiceArea.fromRow(partner);
   final names = types.length <= 1
       ? types.join()
-      : '${types.sublist(0, types.length - 1).join(', ')} and ${types.last}';
-  final where = area.countries.isEmpty ? '' : ' in ${area.countries.join(', ')}';
-  return 'You chose $names$where. These are the rules the server checks when you submit.';
+      : appText.kRegistrationRulesAnd(types.sublist(0, types.length - 1).join(', '), types.last);
+  final chosen = area.countries.isEmpty ? names : appText.kRegistrationRulesIn(names, area.countries.join(', '));
+  return appText.kRegistrationRulesLead(chosen);
 }
 
 // ---- The admin's review ----------------------------------------------------------------------------------

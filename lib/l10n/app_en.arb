@@ -21682,5 +21682,1860 @@
   },
   "familyChildPassenger": "Child passenger",
   "familyWrongCodeLockedWait": "Wrong code too many times: the parent gets a call and the ride waits for a new code.",
-  "familyCheckCode": "Check code"
+  "familyCheckCode": "Check code",
+  "kConnectionCheckTooSlow": "GET.ride took too long to answer. Try again in a moment.",
+  "@kConnectionCheckTooSlow": {
+    "description": "Connection check: the server did not answer in time."
+  },
+  "kConnectionCheckServerError": "GET.ride answered with an error. Try again in a moment.",
+  "@kConnectionCheckServerError": {
+    "description": "Connection check: the server answered with an error."
+  },
+  "kConnectionCheckUnreachable": "Couldn't reach GET.ride. Check your connection and try again.",
+  "@kConnectionCheckUnreachable": {
+    "description": "Connection check: the server could not be reached."
+  },
+  "kDocCapturedAtUpload": "At upload",
+  "@kDocCapturedAtUpload": {
+    "description": "Captured details (approver): where a value came from: read when the document was uploaded."
+  },
+  "kDocCapturedTypedByPartner": "Typed by the partner",
+  "@kDocCapturedTypedByPartner": {
+    "description": "Captured details: the value was typed by the partner."
+  },
+  "kDocCapturedServerReading": "Server reading",
+  "@kDocCapturedServerReading": {
+    "description": "Captured details: the value is the server's reading."
+  },
+  "kDocCapturedYourScan": "Your scan",
+  "@kDocCapturedYourScan": {
+    "description": "Captured details: the value came from the approver's own scan."
+  },
+  "kDocCapturedSummary": "{captured} of {required} required fields captured",
+  "@kDocCapturedSummary": {
+    "description": "Captured details summary. {captured} and {required} are numbers.",
+    "placeholders": {
+      "captured": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocCapturedMismatches": "{count} doesn't match",
+  "@kDocCapturedMismatches": {
+    "description": "Captured details summary part: {count} is how many fields don't match what is on file.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocCapturedToCheck": "{count} to check",
+  "@kDocCapturedToCheck": {
+    "description": "Captured details summary part: {count} is how many fields need checking.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocCapturedNotReadYet": "Not read on the server yet.",
+  "@kDocCapturedNotReadYet": {
+    "description": "Captured details: the server has not read the document yet."
+  },
+  "kDocCapturedLastReadBy": "Last read on the server by {engine}",
+  "@kDocCapturedLastReadBy": {
+    "description": "Captured details: {engine} is the reader (GET.ocr, GET.eKYC, or \"the server\").",
+    "placeholders": {
+      "engine": {
+        "type": "String"
+      }
+    }
+  },
+  "kDocCapturedTheServer": "the server",
+  "@kDocCapturedTheServer": {
+    "description": "Fills {engine} in \"Last read on the server by {engine}\" when the reader is unknown."
+  },
+  "kProfileIdentityInvalidEmail": "Enter a valid email address",
+  "@kProfileIdentityInvalidEmail": {
+    "description": "Edit profile: the email does not look right."
+  },
+  "kProfileIdentityIdLetters": "Use letters and numbers as printed on your ID",
+  "@kProfileIdentityIdLetters": {
+    "description": "Edit profile: the ID number has characters that are not allowed."
+  },
+  "kProfileIdentityIdTooShort": "Too short for a passport or ID number",
+  "@kProfileIdentityIdTooShort": {
+    "description": "Edit profile: the ID number is too short."
+  },
+  "kProfileIdentityIdTooLong": "Too long for a passport or ID number",
+  "@kProfileIdentityIdTooLong": {
+    "description": "Edit profile: the ID number is too long."
+  },
+  "kOptionChargeNoCharge": "No charge",
+  "@kOptionChargeNoCharge": {
+    "description": "A ride option with no charge."
+  },
+  "kOptionChargePercentOfFare": "{percent}% of the fare",
+  "@kOptionChargePercentOfFare": {
+    "description": "A ride option charged as a share of the fare; {percent} is a number like 10.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripHistoryAll": "All",
+  "@kTripHistoryAll": {
+    "description": "Trip history filter chip: every trip."
+  },
+  "kTripHistoryOngoing": "Ongoing",
+  "@kTripHistoryOngoing": {
+    "description": "Trip history filter chip: trips not finished yet."
+  },
+  "kTripHistoryCompleted": "Completed",
+  "@kTripHistoryCompleted": {
+    "description": "Trip history filter chip: completed trips."
+  },
+  "kTripHistoryCancelled": "Cancelled",
+  "@kTripHistoryCancelled": {
+    "description": "Trip history filter chip: cancelled trips."
+  },
+  "kIdAutoCheckSelfieMatches": "Your selfie matches your ID photo",
+  "@kIdAutoCheckSelfieMatches": {
+    "description": "ID check line shown to the person."
+  },
+  "kIdAutoCheckComparing": "Comparing your selfie with your ID photo",
+  "@kIdAutoCheckComparing": {
+    "description": "ID check line: the face comparison is still running."
+  },
+  "kIdAutoCheckWeakMatch": "Your selfie wasn't a strong enough match with your ID photo",
+  "@kIdAutoCheckWeakMatch": {
+    "description": "ID check line."
+  },
+  "kIdAutoCheckNoMatch": "Your selfie couldn't be matched with your ID photo",
+  "@kIdAutoCheckNoMatch": {
+    "description": "ID check line."
+  },
+  "kIdAutoCheckIdMatches": "ID number matches your card",
+  "@kIdAutoCheckIdMatches": {
+    "description": "ID check line."
+  },
+  "kIdAutoCheckIdUnreadable": "Your ID couldn't be read clearly",
+  "@kIdAutoCheckIdUnreadable": {
+    "description": "ID check line."
+  },
+  "kIdAutoCheckIdMismatch": "The ID number you typed doesn't match your card",
+  "@kIdAutoCheckIdMismatch": {
+    "description": "ID check line."
+  },
+  "kIdAutoCheckLivePassed": "Live selfie (blink) passed",
+  "@kIdAutoCheckLivePassed": {
+    "description": "ID check line: the blink liveness check passed."
+  },
+  "kIdAutoCheckTakeLiveSelfie": "Take a live selfie (blink) in your profile",
+  "@kIdAutoCheckTakeLiveSelfie": {
+    "description": "ID check line: no selfie passed the blink check yet."
+  },
+  "kIdAutoCheckVerified": "You're verified",
+  "@kIdAutoCheckVerified": {
+    "description": "ID check headline."
+  },
+  "kIdAutoCheckTeamWillCheck": "Thanks. Our team will check your ID shortly.",
+  "@kIdAutoCheckTeamWillCheck": {
+    "description": "ID check headline when not verified automatically."
+  },
+  "kHelpAnswerUnknown": "Sorry, I don't know the answer to that yet. Our support team can help you in a chat.",
+  "@kHelpAnswerUnknown": {
+    "description": "Help assistant reply when it has no answer."
+  },
+  "kHelpAnswerNoted": "I've passed your question on so we can add an answer.",
+  "@kHelpAnswerNoted": {
+    "description": "Help assistant: the unanswered question was logged."
+  },
+  "kHelpAnswerSuggestions": "I found a few things that might help:",
+  "@kHelpAnswerSuggestions": {
+    "description": "Help assistant: before a list of suggested articles."
+  },
+  "kHelpAnswerTentative": "This might help:",
+  "@kHelpAnswerTentative": {
+    "description": "Help assistant: before an answer on a weak match."
+  },
+  "kRideRatingPoor": "Poor",
+  "@kRideRatingPoor": {
+    "description": "Under the rating stars: 1 star."
+  },
+  "kRideRatingFair": "Fair",
+  "@kRideRatingFair": {
+    "description": "Under the rating stars: 2 stars."
+  },
+  "kRideRatingGood": "Good",
+  "@kRideRatingGood": {
+    "description": "Under the rating stars: 3 stars."
+  },
+  "kRideRatingVeryGood": "Very good",
+  "@kRideRatingVeryGood": {
+    "description": "Under the rating stars: 4 stars."
+  },
+  "kRideRatingExcellent": "Excellent",
+  "@kRideRatingExcellent": {
+    "description": "Under the rating stars: 5 stars."
+  },
+  "kRideRatingTapStar": "Tap a star to rate",
+  "@kRideRatingTapStar": {
+    "description": "Under the rating stars before any is picked."
+  },
+  "kRideRatingWhatWentWrong": "What went wrong?",
+  "@kRideRatingWhatWentWrong": {
+    "description": "Rating card: above the tags for 1 to 3 stars."
+  },
+  "kRideRatingWhatWentWell": "What went well?",
+  "@kRideRatingWhatWentWell": {
+    "description": "Rating card: above the tags for 4 or 5 stars."
+  },
+  "kRideRatingNotRated": "Not rated.",
+  "@kRideRatingNotRated": {
+    "description": "Trip summary: the rider gave no rating."
+  },
+  "kRideRatingRatedOne": "You rated 1 star.",
+  "@kRideRatingRatedOne": {
+    "description": "Trip summary: the rider gave 1 star."
+  },
+  "kRideRatingRatedMany": "You rated {stars} stars.",
+  "@kRideRatingRatedMany": {
+    "description": "Trip summary: {stars} is the number of stars, 2 to 5.",
+    "placeholders": {
+      "stars": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideRatingTooLate": "It's too late to rate this trip.",
+  "@kRideRatingTooLate": {
+    "description": "Rating refused by the server."
+  },
+  "kRideRatingNotFinished": "You can rate the trip once it has finished.",
+  "@kRideRatingNotFinished": {
+    "description": "Rating refused by the server."
+  },
+  "kRideRatingChooseStars": "Choose 1 to 5 stars.",
+  "@kRideRatingChooseStars": {
+    "description": "Rating refused by the server."
+  },
+  "kRideRatingOnlyPassenger": "Only the passenger can rate this trip.",
+  "@kRideRatingOnlyPassenger": {
+    "description": "Rating refused by the server."
+  },
+  "kRideRatingSaveFailed": "Couldn't save your rating. Check your connection and try again.",
+  "@kRideRatingSaveFailed": {
+    "description": "Rating could not be saved."
+  },
+  "kSmsCodeExpired": "That code has expired. Text the keyword again for a new one.",
+  "@kSmsCodeExpired": {
+    "description": "Sign-in with a texted code: refused."
+  },
+  "kSmsCodeAlreadyUsed": "That code was already used. Text the keyword again for a new one.",
+  "@kSmsCodeAlreadyUsed": {
+    "description": "Sign-in with a texted code: refused."
+  },
+  "kSmsCodeTooManyWrong": "Too many wrong codes. Text the keyword again for a new one.",
+  "@kSmsCodeTooManyWrong": {
+    "description": "Sign-in with a texted code: refused."
+  },
+  "kSmsCodeNotFound": "No code was sent to this number. Text the keyword from this phone first.",
+  "@kSmsCodeNotFound": {
+    "description": "Sign-in with a texted code: refused."
+  },
+  "kSmsCodeWrongOneLeft": "That code isn't right. 1 try left.",
+  "@kSmsCodeWrongOneLeft": {
+    "description": "Sign-in with a texted code: wrong code, one try left."
+  },
+  "kSmsCodeWrongTriesLeft": "That code isn't right. {count} tries left.",
+  "@kSmsCodeWrongTriesLeft": {
+    "description": "Sign-in with a texted code: wrong code; {count} is the tries left (2 or more).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kSmsCodeWrong": "That code isn't right.",
+  "@kSmsCodeWrong": {
+    "description": "Sign-in with a texted code: wrong code."
+  },
+  "kSmsCodeLockedMinute": "Too many tries. Try again in a minute, or use “Forgot PIN? Verify by SMS”.",
+  "@kSmsCodeLockedMinute": {
+    "description": "Sign-in locked for a minute. “Forgot PIN? Verify by SMS” names a button on the PIN screen."
+  },
+  "kSmsCodeLockedMinutes": "Too many tries. Try again in {minutes} minutes, or use “Forgot PIN? Verify by SMS”.",
+  "@kSmsCodeLockedMinutes": {
+    "description": "Sign-in locked; {minutes} is a number. “Forgot PIN? Verify by SMS” names a button on the PIN screen.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kSmsCodeOff": "Texting for a code is switched off right now. Use the SMS code instead.",
+  "@kSmsCodeOff": {
+    "description": "Sign-in with a texted code is switched off."
+  },
+  "kSmsCodeNeedsOtp": "This account needs a code we text you. Use “Forgot PIN? Verify by SMS”.",
+  "@kSmsCodeNeedsOtp": {
+    "description": "Sign-in: the account needs an SMS code."
+  },
+  "kSmsCodeEnterCode": "Enter the code from the SMS.",
+  "@kSmsCodeEnterCode": {
+    "description": "Sign-in: no code was entered."
+  },
+  "kSmsCodeCheckFailed": "Couldn't check the code right now. Try again, or use the SMS code we text you.",
+  "@kSmsCodeCheckFailed": {
+    "description": "Sign-in: the code could not be checked."
+  },
+  "kMeterTripStillToDeclare": "Still to declare: {items}",
+  "@kMeterTripStillToDeclare": {
+    "description": "Meter: end-of-hire form hint; {items} is a list such as \"passengers · luggage · airport\".",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "kMeterTripPassengers": "passengers",
+  "@kMeterTripPassengers": {
+    "description": "Meter: an item still to declare, inside \"Still to declare: {items}\"."
+  },
+  "kMeterTripLuggage": "luggage",
+  "@kMeterTripLuggage": {
+    "description": "Meter: an item still to declare, inside \"Still to declare: {items}\"."
+  },
+  "kMeterTripAirport": "airport",
+  "@kMeterTripAirport": {
+    "description": "Meter: an item still to declare, inside \"Still to declare: {items}\"."
+  },
+  "kPlaceFeesPickup": "pickup",
+  "@kPlaceFeesPickup": {
+    "description": "Place fee line: the end it is charged at, in brackets after the fee name (\"KLIA kerbside fee (pickup)\")."
+  },
+  "kPlaceFeesDropOff": "drop-off",
+  "@kPlaceFeesDropOff": {
+    "description": "Place fee line: the end it is charged at, in brackets after the fee name."
+  },
+  "kPlaceFeesStop": "stop",
+  "@kPlaceFeesStop": {
+    "description": "Place fee line: charged at a stop, in brackets after the fee name."
+  },
+  "kEvWizardChooseModel": "Choose model",
+  "@kEvWizardChooseModel": {
+    "description": "EV order step title."
+  },
+  "kEvWizardSpecification": "Specification",
+  "@kEvWizardSpecification": {
+    "description": "EV order step title."
+  },
+  "kEvWizardOrderFee": "Order fee",
+  "@kEvWizardOrderFee": {
+    "description": "EV order step title, and the order fee line in sums due."
+  },
+  "kEvWizardOwnership": "Ownership",
+  "@kEvWizardOwnership": {
+    "description": "EV order step title."
+  },
+  "kEvWizardLicencePlate": "Licence plate",
+  "@kEvWizardLicencePlate": {
+    "description": "EV order step title."
+  },
+  "kEvWizardFinancing": "Financing",
+  "@kEvWizardFinancing": {
+    "description": "EV order step title."
+  },
+  "kEvWizardDeliveryAdvisor": "Delivery advisor",
+  "@kEvWizardDeliveryAdvisor": {
+    "description": "EV order step title."
+  },
+  "kEvWizardScheduleDelivery": "Schedule delivery",
+  "@kEvWizardScheduleDelivery": {
+    "description": "EV order step title."
+  },
+  "kEvWizardDeliveryChecklist": "Delivery checklist",
+  "@kEvWizardDeliveryChecklist": {
+    "description": "EV order step title."
+  },
+  "kEvWizardCash": "Cash",
+  "@kEvWizardCash": {
+    "description": "EV order finance type chip."
+  },
+  "kEvWizardHirePurchase": "Hire Purchase",
+  "@kEvWizardHirePurchase": {
+    "description": "EV order finance type chip."
+  },
+  "kEvWizardLeasing": "Leasing",
+  "@kEvWizardLeasing": {
+    "description": "EV order finance type chip."
+  },
+  "kEvWizardRental": "Rental",
+  "@kEvWizardRental": {
+    "description": "EV order finance type chip."
+  },
+  "kEvWizardFullBalance": "Full balance",
+  "@kEvWizardFullBalance": {
+    "description": "EV finance plan: paid in full."
+  },
+  "kEvWizardFillIn": "Please fill in the {fields}.",
+  "@kEvWizardFillIn": {
+    "description": "EV order ownership form: {fields} lists what is missing, e.g. \"full name, ID number\".",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "kEvWizardFullName": "full name",
+  "@kEvWizardFullName": {
+    "description": "EV ownership form: a missing field, inside \"Please fill in the {fields}.\""
+  },
+  "kEvWizardIdNumber": "ID number",
+  "@kEvWizardIdNumber": {
+    "description": "EV ownership form: a missing field."
+  },
+  "kEvWizardAddress": "address",
+  "@kEvWizardAddress": {
+    "description": "EV ownership form: a missing field."
+  },
+  "kEvWizardRelationship": "relationship",
+  "@kEvWizardRelationship": {
+    "description": "EV ownership form: a missing field."
+  },
+  "kEvWizardCompanyName": "company name",
+  "@kEvWizardCompanyName": {
+    "description": "EV ownership form: a missing field."
+  },
+  "kEvWizardRegistrationNumber": "registration number",
+  "@kEvWizardRegistrationNumber": {
+    "description": "EV ownership form: a missing field."
+  },
+  "kEvWizardCompanyAddress": "company address",
+  "@kEvWizardCompanyAddress": {
+    "description": "EV ownership form: a missing field."
+  },
+  "kEvWizardCashBalance": "Cash balance",
+  "@kEvWizardCashBalance": {
+    "description": "EV order: a sum still owed."
+  },
+  "kEvWizardLeasingAddon": "Leasing add-on",
+  "@kEvWizardLeasingAddon": {
+    "description": "EV order: a sum still owed."
+  },
+  "kPartnerOnboardingVerifyIdentity": "Verify your identity",
+  "@kPartnerOnboardingVerifyIdentity": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingProfilePhoto": "Profile photo",
+  "@kPartnerOnboardingProfilePhoto": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingServiceArea": "Service area",
+  "@kPartnerOnboardingServiceArea": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingPartnerType": "Partner Service type",
+  "@kPartnerOnboardingPartnerType": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingNationalId": "National ID",
+  "@kPartnerOnboardingNationalId": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingCheckDetails": "Check your details",
+  "@kPartnerOnboardingCheckDetails": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingYourCompany": "Your company",
+  "@kPartnerOnboardingYourCompany": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingDriverPermit": "Driver permit",
+  "@kPartnerOnboardingDriverPermit": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingRegisterVehicle": "Register vehicle",
+  "@kPartnerOnboardingRegisterVehicle": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingVehicleDocuments": "Vehicle documents",
+  "@kPartnerOnboardingVehicleDocuments": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingServiceDocuments": "Service documents",
+  "@kPartnerOnboardingServiceDocuments": {
+    "description": "Partner sign-up step."
+  },
+  "kPartnerOnboardingPendingApproval": "Pending admin approval",
+  "@kPartnerOnboardingPendingApproval": {
+    "description": "Partner sign-up: the last step, waiting for approval."
+  },
+  "kPartnerOnboardingTypesLocked": "Your account is approved, so your Partner Service types can't be changed here. Contact support to add or change one: an admin reviews it first.",
+  "@kPartnerOnboardingTypesLocked": {
+    "description": "Partner sign-up: the server refused a change of service types."
+  },
+  "kPartnerOnboardingRequiredFor": "Required for {type}",
+  "@kPartnerOnboardingRequiredFor": {
+    "description": "Label on a required permit document; {type} is a Partner Service type name.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "kPartnerOnboardingRequiredForIn": "Required for {type} in {region}",
+  "@kPartnerOnboardingRequiredForIn": {
+    "description": "Label on a required permit document; {type} is a Partner Service type name, {region} a place.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideAssistanceMore": "{names} +{count} more",
+  "@kRideAssistanceMore": {
+    "description": "Options row subtitle: {names} is up to two help names, {count} how many more.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "kRideAssistancePickOne": "Pick at least one.",
+  "@kRideAssistancePickOne": {
+    "description": "Assistance sheet: hint beside Done."
+  },
+  "kRideAssistanceChooseOption": "Choose an option for {names}.",
+  "@kRideAssistanceChooseOption": {
+    "description": "Assistance sheet: hint beside Done; {names} lists the picked help that still needs a choice.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesThisService": "This service",
+  "@kRegistrationRulesThisService": {
+    "description": "Partner sign-up refusal: fills {type} when the service type is unknown."
+  },
+  "kRegistrationRulesYourArea": "your area",
+  "@kRegistrationRulesYourArea": {
+    "description": "Partner sign-up refusal: fills {place} when the place is unknown."
+  },
+  "kRegistrationRulesMalaysianCitizens": "Malaysian citizens",
+  "@kRegistrationRulesMalaysianCitizens": {
+    "description": "Fills {citizens} in \"{type} is for {citizens}\"."
+  },
+  "kRegistrationRulesCitizensOf": "citizens of {country}",
+  "@kRegistrationRulesCitizensOf": {
+    "description": "Fills {citizens} in \"{type} is for {citizens}\"; {country} is a country name.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesIdPassport": "Your ID is a passport{number}.",
+  "@kRegistrationRulesIdPassport": {
+    "description": "Sign-up refusal sentence; {number} is \" (A1234567)\" with the ID number in brackets, or empty.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesIdMypr": "Your ID is a MyPR{number}: permanent residents are not citizens.",
+  "@kRegistrationRulesIdMypr": {
+    "description": "Sign-up refusal sentence; {number} is \" (number)\" or empty. MyPR is an official card name.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesIdLicence": "Your ID is a driving licence{number}: a licence does not show citizenship.",
+  "@kRegistrationRulesIdLicence": {
+    "description": "Sign-up refusal sentence; {number} is \" (number)\" or empty.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesIdNotCitizen": "Your ID shows you are not a citizen.",
+  "@kRegistrationRulesIdNotCitizen": {
+    "description": "Sign-up refusal sentence."
+  },
+  "kRegistrationRulesAddIdFirst": "Add your National ID first.",
+  "@kRegistrationRulesAddIdFirst": {
+    "description": "Sign-up refusal sentence."
+  },
+  "kRegistrationRulesForCitizensTitle": "{type} is for {citizens}",
+  "@kRegistrationRulesForCitizensTitle": {
+    "description": "Sign-up refusal title; {type} is a Partner Service type, {citizens} \"Malaysian citizens\" or \"citizens of <country>\".",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "citizens": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesMyKadOnlyBody": "{type} in {place} takes partners with a MyKad only. {idSays} Choose another Partner Service type, or sign up with a MyKad.",
+  "@kRegistrationRulesMyKadOnlyBody": {
+    "description": "Sign-up refusal; {type} is a service type, {place} a place, {idSays} a sentence about the ID.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "idSays": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesCitizensOnlyBody": "{type} in {place} takes citizens only. {idSays} Choose another Partner Service type, or sign up with a citizen ID.",
+  "@kRegistrationRulesCitizensOnlyBody": {
+    "description": "Sign-up refusal; {type} is a service type, {place} a place, {idSays} a sentence about the ID.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "idSays": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesServerNote": "Sent back by the server, so it applies to every app version. Your answers are kept.",
+  "@kRegistrationRulesServerNote": {
+    "description": "Sign-up refusal: the small note."
+  },
+  "kRegistrationRulesChangeType": "Change type",
+  "@kRegistrationRulesChangeType": {
+    "description": "Sign-up refusal: button."
+  },
+  "kRegistrationRulesRetakeSelfieTitle": "Retake your selfie",
+  "@kRegistrationRulesRetakeSelfieTitle": {
+    "description": "Sign-up refusal title."
+  },
+  "kRegistrationRulesLiveSelfieBody": "{type} in {place} needs a selfie taken with the live check (two moves, then a straight photo). Retake your profile photo, then submit again.",
+  "@kRegistrationRulesLiveSelfieBody": {
+    "description": "Sign-up refusal; {type} is a service type, {place} a place.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesRetakeSelfie": "Retake selfie",
+  "@kRegistrationRulesRetakeSelfie": {
+    "description": "Sign-up refusal: button."
+  },
+  "kRegistrationRulesCompanyNumber": "company number",
+  "@kRegistrationRulesCompanyNumber": {
+    "description": "A missing company item, in a list."
+  },
+  "kRegistrationRulesRegistrationDocument": "registration document",
+  "@kRegistrationRulesRegistrationDocument": {
+    "description": "A missing company item, in a list."
+  },
+  "kRegistrationRulesAddCompanyTitle": "Add your company registration",
+  "@kRegistrationRulesAddCompanyTitle": {
+    "description": "Sign-up refusal title."
+  },
+  "kRegistrationRulesCompanyBodySsm": "{type} in {place} needs a company number and the registration document (SSM). Add them, then submit again.",
+  "@kRegistrationRulesCompanyBodySsm": {
+    "description": "Sign-up refusal in Malaysia; {type} is a service type, {place} a place. SSM is an official name.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesCompanyBody": "{type} in {place} needs a company number and the registration document. Add them, then submit again.",
+  "@kRegistrationRulesCompanyBody": {
+    "description": "Sign-up refusal; {type} is a service type, {place} a place.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesMissing": "Missing: {items}.",
+  "@kRegistrationRulesMissing": {
+    "description": "Sign-up refusal note; {items} lists what is missing.",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesAddCompany": "Add company",
+  "@kRegistrationRulesAddCompany": {
+    "description": "Sign-up refusal: button."
+  },
+  "kRegistrationRulesDriverPermitLower": "driver permit",
+  "@kRegistrationRulesDriverPermitLower": {
+    "description": "Fills {permit} in sign-up sentences when the permit has no own name."
+  },
+  "kRegistrationRulesUploadPermitTitle": "Upload your driver permit",
+  "@kRegistrationRulesUploadPermitTitle": {
+    "description": "Sign-up refusal title."
+  },
+  "kRegistrationRulesUploadPermitTitleNamed": "Upload your driver permit ({permit})",
+  "@kRegistrationRulesUploadPermitTitleNamed": {
+    "description": "Sign-up refusal title; {permit} is the permit name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesPermitExpiredOn": "Your {permit} expired on {date}: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.",
+  "@kRegistrationRulesPermitExpiredOn": {
+    "description": "Sign-up refusal; {permit} is the permit name, {date} the expiry date.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesPermitExpired": "Your {permit} expired: an expired permit counts as missing. Upload the new one, with the expiry date showing, then submit again.",
+  "@kRegistrationRulesPermitExpired": {
+    "description": "Sign-up refusal; {permit} is the permit name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesPermitNoExpiry": "Type the expiry date of your {permit} as it is on the card, then submit again.",
+  "@kRegistrationRulesPermitNoExpiry": {
+    "description": "Sign-up refusal; {permit} is the permit name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesPermitNeeded": "{type} in {place} needs a {permit}. Upload a photo of the front, with the expiry date showing, then submit again.",
+  "@kRegistrationRulesPermitNeeded": {
+    "description": "Sign-up refusal; {type} is a service type, {place} a place, {permit} the permit name.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesSignUpSaved": "The rest of your sign-up is saved.",
+  "@kRegistrationRulesSignUpSaved": {
+    "description": "Sign-up refusal: the small note."
+  },
+  "kRegistrationRulesUpload": "Upload",
+  "@kRegistrationRulesUpload": {
+    "description": "Sign-up refusal: button."
+  },
+  "kRegistrationRulesStateDone": "Done",
+  "@kRegistrationRulesStateDone": {
+    "description": "Before you submit: a check that is done."
+  },
+  "kRegistrationRulesStateNeeded": "Needed",
+  "@kRegistrationRulesStateNeeded": {
+    "description": "Before you submit: a check the server will refuse."
+  },
+  "kRegistrationRulesStateLater": "Later",
+  "@kRegistrationRulesStateLater": {
+    "description": "Before you submit: a check that only pauses a service until added."
+  },
+  "kRegistrationRulesStateNotNeeded": "Not needed",
+  "@kRegistrationRulesStateNotNeeded": {
+    "description": "Before you submit: a check not needed for the chosen types."
+  },
+  "kRegistrationRulesCitizensOnly": "Citizens only",
+  "@kRegistrationRulesCitizensOnly": {
+    "description": "Before you submit: checklist row name."
+  },
+  "kRegistrationRulesNotNeededForTypes": "Not needed for these types",
+  "@kRegistrationRulesNotNeededForTypes": {
+    "description": "Before you submit: checklist row detail."
+  },
+  "kRegistrationRulesYourId": "your ID",
+  "@kRegistrationRulesYourId": {
+    "description": "Fills {id} in \"{types}: {id} is not a citizen ID\" when the ID type is unknown."
+  },
+  "kRegistrationRulesNotCitizenId": "{types}: {id} is not a citizen ID",
+  "@kRegistrationRulesNotCitizenId": {
+    "description": "Checklist detail; {types} lists service types, {id} the ID type (passport, MyPR...).",
+    "placeholders": {
+      "types": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesId": "ID",
+  "@kRegistrationRulesId": {
+    "description": "Checklist detail: the ID type when unknown, before the ID number."
+  },
+  "kRegistrationRulesLiveSelfie": "Live selfie",
+  "@kRegistrationRulesLiveSelfie": {
+    "description": "Before you submit: checklist row name."
+  },
+  "kRegistrationRulesSelfieTaken": "{types}: taken with the live check",
+  "@kRegistrationRulesSelfieTaken": {
+    "description": "Checklist detail; {types} lists service types.",
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesSelfieRetake": "{types}: retake your selfie with the live check",
+  "@kRegistrationRulesSelfieRetake": {
+    "description": "Checklist detail; {types} lists service types.",
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesCompanyRegistration": "Company registration",
+  "@kRegistrationRulesCompanyRegistration": {
+    "description": "Before you submit: checklist row name."
+  },
+  "kRegistrationRulesAddThe": "{types}: add the {items}",
+  "@kRegistrationRulesAddThe": {
+    "description": "Checklist detail; {types} lists service types, {items} is \"company number and registration document\" or one of them.",
+    "placeholders": {
+      "types": {
+        "type": "String"
+      },
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesAnd": "{first} and {second}",
+  "@kRegistrationRulesAnd": {
+    "description": "Joins two missing items in a checklist detail.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesDriverPermit": "Driver permit",
+  "@kRegistrationRulesDriverPermit": {
+    "description": "Before you submit: checklist row name."
+  },
+  "kRegistrationRulesDriverPermitNamed": "Driver permit ({permit})",
+  "@kRegistrationRulesDriverPermitNamed": {
+    "description": "Checklist row name; {permit} is the permit name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesUploadNamed": "{type}: upload {permit}",
+  "@kRegistrationRulesUploadNamed": {
+    "description": "Checklist detail; {type} is a service type, {permit} the permit name.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesPermitExpiry": "Driver permit expiry",
+  "@kRegistrationRulesPermitExpiry": {
+    "description": "Before you submit: checklist row name."
+  },
+  "kRegistrationRulesTypeExpiry": "Type the expiry date",
+  "@kRegistrationRulesTypeExpiry": {
+    "description": "Checklist detail."
+  },
+  "kRegistrationRulesExpiredUploadNew": "Expired {date}: upload the new one",
+  "@kRegistrationRulesExpiredUploadNew": {
+    "description": "Checklist detail; {date} is the expiry date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesValidUntil": "Valid until {date}",
+  "@kRegistrationRulesValidUntil": {
+    "description": "Checklist detail; {date} is the expiry date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesVehiclePermit": "Vehicle permit",
+  "@kRegistrationRulesVehiclePermit": {
+    "description": "Before you submit: checklist row name."
+  },
+  "kRegistrationRulesVehiclePermitNamed": "Vehicle permit ({permit})",
+  "@kRegistrationRulesVehiclePermitNamed": {
+    "description": "Checklist row name; {permit} is the permit name.",
+    "placeholders": {
+      "permit": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesAlso": "{type}, also {others}",
+  "@kRegistrationRulesAlso": {
+    "description": "Checklist detail part; {type} is a service type, {others} more service types the permit covers.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "others": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesPausedUntilUploaded": "{types}: paused until uploaded",
+  "@kRegistrationRulesPausedUntilUploaded": {
+    "description": "Checklist detail; {types} lists service types.",
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesVehicleAge": "Vehicle age",
+  "@kRegistrationRulesVehicleAge": {
+    "description": "Before you submit: checklist row name."
+  },
+  "kRegistrationRulesNoAgeLimit": "No age limit for these types",
+  "@kRegistrationRulesNoAgeLimit": {
+    "description": "Checklist detail."
+  },
+  "kRegistrationRulesRegisterVehicleFirst": "Register your vehicle first",
+  "@kRegistrationRulesRegisterVehicleFirst": {
+    "description": "Checklist detail."
+  },
+  "kRegistrationRulesYearsFor": "{years} years for {service}",
+  "@kRegistrationRulesYearsFor": {
+    "description": "Checklist detail part; {years} is a number, {service} a service type.",
+    "placeholders": {
+      "years": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesOverPaused": "{vehicle}: over {limits}: paused",
+  "@kRegistrationRulesOverPaused": {
+    "description": "Checklist detail; {vehicle} is the plate and year, {limits} a list like \"10 years for Teksi\".",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "limits": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesCovers": " ({by} covers {service})",
+  "@kRegistrationRulesCovers": {
+    "description": "Checklist detail part, with its leading space; {by} and {service} are service types.",
+    "placeholders": {
+      "by": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesWithin": "{vehicle}: within {years} years{covers}",
+  "@kRegistrationRulesWithin": {
+    "description": "Checklist detail; {vehicle} is the plate and year, {years} a number, {covers} \" (X covers Y)\" or empty.",
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      },
+      "covers": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesLead": "You chose {names}. These are the rules the server checks when you submit.",
+  "@kRegistrationRulesLead": {
+    "description": "Before you submit: lead line; {names} lists the chosen types and maybe \" in <countries>\", e.g. \"eHailing and Teksi in Malaysia\".",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "kRegistrationRulesIn": "{names} in {countries}",
+  "@kRegistrationRulesIn": {
+    "description": "Fills {names} in the lead line; {names} lists types, {countries} lists countries.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "countries": {
+        "type": "String"
+      }
+    }
+  },
+  "kUserGuideSectionGettingStarted": "Getting started",
+  "@kUserGuideSectionGettingStarted": {
+    "description": "User guide: section heading."
+  },
+  "kUserGuideSigningInTitle": "Signing in",
+  "@kUserGuideSigningInTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideSigningInBody": "Enter your mobile number. If you already have an account, sign in with your 6-digit PIN; otherwise we send a one-time code by SMS and you choose a PIN. After 5 wrong PINs, sign-in is locked for 15 minutes.",
+  "@kUserGuideSigningInBody": {
+    "description": "User guide: the text under \"Signing in\"."
+  },
+  "kUserGuideForgotYourPINTitle": "Forgot your PIN",
+  "@kUserGuideForgotYourPINTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideForgotYourPINBody": "On the PIN screen, choose to verify by SMS instead, then set a new PIN.",
+  "@kUserGuideForgotYourPINBody": {
+    "description": "User guide: the text under \"Forgot your PIN\"."
+  },
+  "kUserGuideTheTabsTitle": "The tabs",
+  "@kUserGuideTheTabsTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideTheTabsBody": "Ride books a trip, Trips lists your history, Wallet holds your balances, Drive is for partners, and Account has your profile, safety and settings.",
+  "@kUserGuideTheTabsBody": {
+    "description": "User guide: the text under \"The tabs\"."
+  },
+  "kUserGuideSectionRiding": "Riding",
+  "@kUserGuideSectionRiding": {
+    "description": "User guide: section heading."
+  },
+  "kUserGuideBookingARideTitle": "Booking a ride",
+  "@kUserGuideBookingARideTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideBookingARideBody": "On Ride, set the pickup (your current location by default) and where you are going. Search for a place, pick one of your recent destinations, or choose on the map. Pick a service, cash or wallet, add a note for the driver if you like, and book.",
+  "@kUserGuideBookingARideBody": {
+    "description": "User guide: the text under \"Booking a ride\"."
+  },
+  "kUserGuideFaresTitle": "Fares",
+  "@kUserGuideFaresTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideFaresBody": "The fare is estimated from the route and, where available, live traffic. Estimated tolls are shown separately and are not included in the fare.",
+  "@kUserGuideFaresBody": {
+    "description": "User guide: the text under \"Fares\"."
+  },
+  "kUserGuideOffersFromDriversTitle": "Offers from drivers",
+  "@kUserGuideOffersFromDriversTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideOffersFromDriversBody": "Where offers are allowed, a driver may propose a different price. Accept it, decline it, or raise your own fare to attract a driver sooner.",
+  "@kUserGuideOffersFromDriversBody": {
+    "description": "User guide: the text under \"Offers from drivers\"."
+  },
+  "kUserGuideDuringTheTripTitle": "During the trip",
+  "@kUserGuideDuringTheTripTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideDuringTheTripBody": "The ride screen shows your driver, their car and where they are on the map. Tell the driver your trip code when they arrive. Use SOS · Emergency to call 999 or alert your emergency contacts with your location.",
+  "@kUserGuideDuringTheTripBody": {
+    "description": "User guide: the text under \"During the trip\"."
+  },
+  "kUserGuideCancellingTitle": "Cancelling",
+  "@kUserGuideCancellingTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideCancellingBody": "Until a driver accepts, you can cancel straight away. After that, cancelling asks the driver to approve it.",
+  "@kUserGuideCancellingBody": {
+    "description": "User guide: the text under \"Cancelling\"."
+  },
+  "kUserGuideRewardsTitle": "Rewards",
+  "@kUserGuideRewardsTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideRewardsBody": "Completed trips can earn GET.coin. Claim it from the trip screen or the receipt.",
+  "@kUserGuideRewardsBody": {
+    "description": "User guide: the text under \"Rewards\"."
+  },
+  "kUserGuideSectionTrips": "Trips",
+  "@kUserGuideSectionTrips": {
+    "description": "User guide: section heading."
+  },
+  "kUserGuideHistoryAndReceiptsTitle": "History and receipts",
+  "@kUserGuideHistoryAndReceiptsTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideHistoryAndReceiptsBody": "Trips lists every ride you booked or drove. Open one for its receipt, which you can share or print.",
+  "@kUserGuideHistoryAndReceiptsBody": {
+    "description": "User guide: the text under \"History and receipts\"."
+  },
+  "kUserGuideSectionWallet": "Wallet",
+  "@kUserGuideSectionWallet": {
+    "description": "User guide: section heading."
+  },
+  "kUserGuideYourBalancesTitle": "Your balances",
+  "@kUserGuideYourBalancesTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideYourBalancesBody": "GET.wallet is your main balance. GET.credit pays partner commissions and in-app services and is recharged from GET.wallet. GET.coin is a reward coin you can redeem, trade or send.",
+  "@kUserGuideYourBalancesBody": {
+    "description": "User guide: the text under \"Your balances\"."
+  },
+  "kUserGuidePayingAndReceivingTitle": "Paying and receiving",
+  "@kUserGuidePayingAndReceivingTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuidePayingAndReceivingBody": "Scan a merchant or friend's QR to pay from GET.wallet. Show your own QR to receive money or coins.",
+  "@kUserGuidePayingAndReceivingBody": {
+    "description": "User guide: the text under \"Paying and receiving\"."
+  },
+  "kUserGuideSendingGETCoinTitle": "Sending GET.coin",
+  "@kUserGuideSendingGETCoinTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideSendingGETCoinBody": "Send coins by account id or phone number. The recipient has 15 minutes to accept; nothing moves until they do.",
+  "@kUserGuideSendingGETCoinBody": {
+    "description": "User guide: the text under \"Sending GET.coin\"."
+  },
+  "kUserGuideAddingFundsTitle": "Adding funds",
+  "@kUserGuideAddingFundsTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideAddingFundsBody": "In-app reload is not available yet. Contact support to add funds to GET.wallet.",
+  "@kUserGuideAddingFundsBody": {
+    "description": "User guide: the text under \"Adding funds\"."
+  },
+  "kUserGuideSectionDriving": "Driving",
+  "@kUserGuideSectionDriving": {
+    "description": "User guide: section heading."
+  },
+  "kUserGuideBecomingAPartnerTitle": "Becoming a partner",
+  "@kUserGuideBecomingAPartnerTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideBecomingAPartnerBody": "On Drive, tap Get started and add your details, documents and vehicle. You can take jobs once an admin approves your account.",
+  "@kUserGuideBecomingAPartnerBody": {
+    "description": "User guide: the text under \"Becoming a partner\"."
+  },
+  "kUserGuideTakingRequestsTitle": "Taking requests",
+  "@kUserGuideTakingRequestsTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideTakingRequestsBody": "Go online to see open requests, nearest first. Accept one, or offer your own price where the rider allows it. Auto-accept takes new requests for you.",
+  "@kUserGuideTakingRequestsBody": {
+    "description": "User guide: the text under \"Taking requests\"."
+  },
+  "kUserGuideDestinationModeTitle": "Destination mode",
+  "@kUserGuideDestinationModeTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideDestinationModeBody": "Set where you are heading and switch it on: trips that bring you at least 2 km closer are listed first, and auto-accept takes only those.",
+  "@kUserGuideDestinationModeBody": {
+    "description": "User guide: the text under \"Destination mode\"."
+  },
+  "kUserGuideOnATripTitle": "On a trip",
+  "@kUserGuideOnATripTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideOnATripBody": "Navigate opens your chosen navigation app (Settings > Navigation app). Mark arrived, check the rider's trip code, start and complete the trip. Commission is charged to GET.credit when the trip completes.",
+  "@kUserGuideOnATripBody": {
+    "description": "User guide: the text under \"On a trip\"."
+  },
+  "kUserGuideSharedVehiclesTitle": "Shared vehicles",
+  "@kUserGuideSharedVehiclesTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideSharedVehiclesBody": "If you drive a car shared with other drivers, choose it on Drive and hand it back when you finish so the next driver can use it.",
+  "@kUserGuideSharedVehiclesBody": {
+    "description": "User guide: the text under \"Shared vehicles\"."
+  },
+  "kUserGuideSectionTEKSIMeter": "TEKSI meter",
+  "@kUserGuideSectionTEKSIMeter": {
+    "description": "User guide: section heading."
+  },
+  "kUserGuideMeterDigitalTitle": "Meter Digital",
+  "@kUserGuideMeterDigitalTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideMeterDigitalBody": "TEKSI drivers bill street hires on the in-app meter. It uses the car's OBD-II reader when one is connected and falls back to GPS where the rate card allows it.",
+  "@kUserGuideMeterDigitalBody": {
+    "description": "User guide: the text under \"Meter Digital\"."
+  },
+  "kUserGuideEndingAHireTitle": "Ending a hire",
+  "@kUserGuideEndingAHireTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideEndingAHireBody": "END stops the meter. Then record passengers, luggage, tolls and whether an airport was involved, and print or share the receipt.",
+  "@kUserGuideEndingAHireBody": {
+    "description": "User guide: the text under \"Ending a hire\"."
+  },
+  "kUserGuideReadersAndPrintersTitle": "Readers and printers",
+  "@kUserGuideReadersAndPrintersTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideReadersAndPrintersBody": "Add a Wi-Fi or Bluetooth OBD-II reader and a thermal receipt printer from the meter's buttons. Vehicle information shows what the reader can tell about the car.",
+  "@kUserGuideReadersAndPrintersBody": {
+    "description": "User guide: the text under \"Readers and printers\"."
+  },
+  "kUserGuideSectionSafety": "Safety",
+  "@kUserGuideSectionSafety": {
+    "description": "User guide: section heading."
+  },
+  "kUserGuideEmergencyContactsAndSOSTitle": "Emergency contacts and SOS",
+  "@kUserGuideEmergencyContactsAndSOSTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideEmergencyContactsAndSOSBody": "Add up to 5 trusted contacts. Emergency SOS opens a message to all of them with a map link to where you are.",
+  "@kUserGuideEmergencyContactsAndSOSBody": {
+    "description": "User guide: the text under \"Emergency contacts and SOS\"."
+  },
+  "kUserGuideVoiceProtectionTitle": "VoiceProtection",
+  "@kUserGuideVoiceProtectionTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideVoiceProtectionBody": "When switched on, trip audio is recorded on your phone once a ride starts and kept there for 24 hours. It is only sent to our team if a ride is reported and an agent asks for it. While it records, your passenger sees a notice on their trip screen.",
+  "@kUserGuideVoiceProtectionBody": {
+    "description": "User guide: the text under \"VoiceProtection\"."
+  },
+  "kUserGuideSectionAccountAndSettings": "Account and settings",
+  "@kUserGuideSectionAccountAndSettings": {
+    "description": "User guide: section heading."
+  },
+  "kUserGuideProfileTitle": "Profile",
+  "@kUserGuideProfileTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideProfileBody": "Edit your name, photo and details from Account. Change your phone number or PIN from Settings.",
+  "@kUserGuideProfileBody": {
+    "description": "User guide: the text under \"Profile\"."
+  },
+  "kUserGuideInviteFriendsTitle": "Invite friends",
+  "@kUserGuideInviteFriendsTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideInviteFriendsBody": "Share your referral code. A friend who signs up with it, as a new account, earns GET.coin for both of you.",
+  "@kUserGuideInviteFriendsBody": {
+    "description": "User guide: the text under \"Invite friends\"."
+  },
+  "kUserGuideAppearanceTitle": "Appearance",
+  "@kUserGuideAppearanceTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideAppearanceBody": "Choose light, dark or the system theme in Settings.",
+  "@kUserGuideAppearanceBody": {
+    "description": "User guide: the text under \"Appearance\"."
+  },
+  "kUserGuideHelpTitle": "Help",
+  "@kUserGuideHelpTitle": {
+    "description": "User guide: topic heading."
+  },
+  "kUserGuideHelpBody": "Help assistant answers common questions straight away. Help & support opens a chat with our team. Terms, privacy and licences are under Settings > Rules & terms.",
+  "@kUserGuideHelpBody": {
+    "description": "User guide: the text under \"Help\"."
+  },
+  "kDispatchNoFee": "No fee",
+  "@kDispatchNoFee": {
+    "description": "Stand fee: none."
+  },
+  "kDispatchPerOrder": "RM {amount} per order",
+  "@kDispatchPerOrder": {
+    "description": "Stand fee: a fixed amount per order; {amount} like 3.00.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchPercentOfFare": "{percent}% of the fare",
+  "@kDispatchPercentOfFare": {
+    "description": "Stand fee: a share of the fare; {percent} like 10.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchPaidByCustomer": "{amount}, paid by the customer",
+  "@kDispatchPaidByCustomer": {
+    "description": "Stand fee; {amount} is \"RM 3.00 per order\" or \"10% of the fare\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchPaidByDriver": "{amount}, paid by the driver",
+  "@kDispatchPaidByDriver": {
+    "description": "Stand fee; {amount} is \"RM 3.00 per order\" or \"10% of the fare\".",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchNoPlatformFee": "No platform fee",
+  "@kDispatchNoPlatformFee": {
+    "description": "Stand charges: no platform fee."
+  },
+  "kDispatchPercentOfStandFee": "{percent}% of the stand fee",
+  "@kDispatchPercentOfStandFee": {
+    "description": "Platform fee as a share of the stand fee; {percent} like 10.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchEnterLimit": "Enter the limit.",
+  "@kDispatchEnterLimit": {
+    "description": "Stand credit limit form."
+  },
+  "kDispatchLimitRange": "The limit is RM 0 to RM {max}.",
+  "@kDispatchLimitRange": {
+    "description": "Stand credit limit form; {max} is an amount like 500.00.",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchCreditTopUp": "Top up to send counter-paid orders",
+  "@kDispatchCreditTopUp": {
+    "description": "A stand past its GET.credit limit."
+  },
+  "kDispatchCredit": "GET.credit: RM {balance}",
+  "@kDispatchCredit": {
+    "description": "Stand's GET.credit balance; {balance} like 150 or −320.",
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchCreditOfLimit": "GET.credit: RM {balance} of {limit} limit",
+  "@kDispatchCreditOfLimit": {
+    "description": "Stand's GET.credit balance and limit; {balance} and {limit} are amounts.",
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchPhoneCall": "Phone call",
+  "@kDispatchPhoneCall": {
+    "description": "Call centre: how the customer booked (chip)."
+  },
+  "kDispatchPhoneCallLower": "phone call",
+  "@kDispatchPhoneCallLower": {
+    "description": "Call centre: fills {who} in \"Booked by {who}\"."
+  },
+  "kDispatchClosedGroup": "Closed group",
+  "@kDispatchClosedGroup": {
+    "description": "Dispatch group kind."
+  },
+  "kDispatchClosedGroupHow": "Only its members get the order.",
+  "@kDispatchClosedGroupHow": {
+    "description": "Dispatch group kind: how it works."
+  },
+  "kDispatchOpenGroup": "Open group",
+  "@kDispatchOpenGroup": {
+    "description": "Dispatch group kind."
+  },
+  "kDispatchOpenGroupHow": "Its members get it first for a few seconds, then any nearby driver can take it.",
+  "@kDispatchOpenGroupHow": {
+    "description": "Dispatch group kind: how it works."
+  },
+  "kDispatchFleet": "Fleet",
+  "@kDispatchFleet": {
+    "description": "Dispatch group kind."
+  },
+  "kDispatchFleetHow": "Every driver of the fleet gets it, wherever they are.",
+  "@kDispatchFleetHow": {
+    "description": "Dispatch group kind: how it works."
+  },
+  "kDispatchMembersFirst": "{description} Members first for {seconds} s.",
+  "@kDispatchMembersFirst": {
+    "description": "Open group: {description} is how the kind works, {seconds} a number.",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchMall": "Mall",
+  "@kDispatchMall": {
+    "description": "Stand kind."
+  },
+  "kDispatchHotel": "Hotel",
+  "@kDispatchHotel": {
+    "description": "Stand kind."
+  },
+  "kDispatchBusTerminal": "Bus terminal",
+  "@kDispatchBusTerminal": {
+    "description": "Stand kind."
+  },
+  "kDispatchTrainStation": "Train station",
+  "@kDispatchTrainStation": {
+    "description": "Stand kind."
+  },
+  "kDispatchAirport": "Airport",
+  "@kDispatchAirport": {
+    "description": "Stand kind."
+  },
+  "kDispatchHospital": "Hospital",
+  "@kDispatchHospital": {
+    "description": "Stand kind."
+  },
+  "kDispatchEventVenue": "Event venue",
+  "@kDispatchEventVenue": {
+    "description": "Stand kind."
+  },
+  "kDispatchOther": "Other",
+  "@kDispatchOther": {
+    "description": "Stand kind."
+  },
+  "kDispatchCallCentre": "Call centre",
+  "@kDispatchCallCentre": {
+    "description": "Stand kind: the admins' own pickup for phone and text bookings."
+  },
+  "kDispatchAssign": "Assign",
+  "@kDispatchAssign": {
+    "description": "Stand staff access chip."
+  },
+  "kDispatchBroadcast": "Broadcast",
+  "@kDispatchBroadcast": {
+    "description": "Stand staff access chip."
+  },
+  "kDispatchFixedFare": "Fixed fare",
+  "@kDispatchFixedFare": {
+    "description": "Stand staff access chip."
+  },
+  "kDispatchCancel": "Cancel",
+  "@kDispatchCancel": {
+    "description": "Stand staff access chip."
+  },
+  "kDispatchReassign": "Reassign",
+  "@kDispatchReassign": {
+    "description": "Stand staff access chip."
+  },
+  "kDispatchSeeReports": "See reports",
+  "@kDispatchSeeReports": {
+    "description": "Stand staff access chip."
+  },
+  "kDispatchGiveName": "Give the stand a name.",
+  "@kDispatchGiveName": {
+    "description": "Stand form."
+  },
+  "kDispatchCodeRule": "The short code is 2 to 6 letters or digits.",
+  "@kDispatchCodeRule": {
+    "description": "Stand form."
+  },
+  "kDispatchPickOnMap": "Pick the stand on the map.",
+  "@kDispatchPickOnMap": {
+    "description": "Stand form."
+  },
+  "kDispatchPercentRange": "A percentage fee is 0 to 100.",
+  "@kDispatchPercentRange": {
+    "description": "Stand form."
+  },
+  "kDispatchMeter": "Meter",
+  "@kDispatchMeter": {
+    "description": "Stand order fare: by the meter."
+  },
+  "kDispatchAppFare": "App fare",
+  "@kDispatchAppFare": {
+    "description": "Stand order fare: the app's estimate."
+  },
+  "kDispatchFixed": "Fixed",
+  "@kDispatchFixed": {
+    "description": "Stand order fare: fixed."
+  },
+  "kDispatchMeterFare": "Meter RM {fare}",
+  "@kDispatchMeterFare": {
+    "description": "Stand order fare; {fare} like 28.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchAppFareAmount": "App fare RM {fare}",
+  "@kDispatchAppFareAmount": {
+    "description": "Stand order fare; {fare} like 22.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchFixedFareAmount": "Fixed RM {fare}",
+  "@kDispatchFixedFareAmount": {
+    "description": "Stand order fare; {fare} like 28.00.",
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchPaidAtCounter": "Paid at counter",
+  "@kDispatchPaidAtCounter": {
+    "description": "Stand order payment."
+  },
+  "kDispatchCashToDriver": "Cash to driver",
+  "@kDispatchCashToDriver": {
+    "description": "Stand order payment."
+  },
+  "kDispatchCardEwallet": "Card / e-wallet",
+  "@kDispatchCardEwallet": {
+    "description": "Stand order payment."
+  },
+  "kDispatchScheduled": "Scheduled",
+  "@kDispatchScheduled": {
+    "description": "Dispatch board column, and the pill of a booking ahead."
+  },
+  "kDispatchWaitingForDriver": "Waiting for a driver",
+  "@kDispatchWaitingForDriver": {
+    "description": "Dispatch board column."
+  },
+  "kDispatchDriverComing": "Driver coming",
+  "@kDispatchDriverComing": {
+    "description": "Dispatch board column."
+  },
+  "kDispatchOnTheWay": "On the way",
+  "@kDispatchOnTheWay": {
+    "description": "Dispatch board column and order pill."
+  },
+  "kDispatchDone": "Done",
+  "@kDispatchDone": {
+    "description": "Dispatch board column and order pill."
+  },
+  "kDispatchSystem": "System",
+  "@kDispatchSystem": {
+    "description": "Dispatch order history: done by the system, not a person."
+  },
+  "kDispatchDriverLine": "Driver: {name}",
+  "@kDispatchDriverLine": {
+    "description": "Dispatch order; {name} is the driver, or \"on the way\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchDriverOnTheWay": "on the way",
+  "@kDispatchDriverOnTheWay": {
+    "description": "Fills {name} in \"Driver: {name}\" before a driver is known."
+  },
+  "kDispatchCarLine": "Car: {car}",
+  "@kDispatchCarLine": {
+    "description": "Dispatch order; {car} like \"Silver Toyota Vios\".",
+    "placeholders": {
+      "car": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchPlateLine": "Plate: {plate}",
+  "@kDispatchPlateLine": {
+    "description": "Dispatch order; {plate} is the number plate.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchRoute": "{pickup} to {drop}",
+  "@kDispatchRoute": {
+    "description": "Call centre order route; {pickup} and {drop} are place names.",
+    "placeholders": {
+      "pickup": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchDriverConfirmed": "Driver confirmed",
+  "@kDispatchDriverConfirmed": {
+    "description": "Booking ahead: the driver confirmed."
+  },
+  "kDispatchWaitingToConfirm": "Waiting for {driver} to confirm",
+  "@kDispatchWaitingToConfirm": {
+    "description": "Booking ahead; {driver} is the driver name or \"the driver\".",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchTheDriver": "the driver",
+  "@kDispatchTheDriver": {
+    "description": "Fills {driver} when the name is unknown."
+  },
+  "kDispatchGoesOut": "Goes out {minutes} min before",
+  "@kDispatchGoesOut": {
+    "description": "Booking ahead; {minutes} is a number.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchADriver": "a driver",
+  "@kDispatchADriver": {
+    "description": "Who an order was sent to: a driver whose name is unknown."
+  },
+  "kDispatchNearbyDrivers": "nearby drivers",
+  "@kDispatchNearbyDrivers": {
+    "description": "Who an order was sent to."
+  },
+  "kDispatchAnyNearbyDriver": "any nearby driver",
+  "@kDispatchAnyNearbyDriver": {
+    "description": "Who an order was sent to."
+  },
+  "kDispatchTheGroup": "the group",
+  "@kDispatchTheGroup": {
+    "description": "Who an order was sent to: a group whose name is unknown."
+  },
+  "kDispatchThenAnyone": "{group}, then anyone nearby",
+  "@kDispatchThenAnyone": {
+    "description": "Who an order was sent to; {group} is the group name.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchNoGateway": "No payment gateway set · take it at the counter",
+  "@kDispatchNoGateway": {
+    "description": "Card order payment line."
+  },
+  "kDispatchPayLinkPaid": "Pay link · Paid",
+  "@kDispatchPayLinkPaid": {
+    "description": "Card order payment line."
+  },
+  "kDispatchPayLinkTest": "Pay link · Test payment (not paid out)",
+  "@kDispatchPayLinkTest": {
+    "description": "Card order payment line."
+  },
+  "kDispatchPayLinkPending": "Pay link · Pending",
+  "@kDispatchPayLinkPending": {
+    "description": "Card order payment line."
+  },
+  "kDispatchPayLinkAfterMeter": "Pay link · after the meter fare",
+  "@kDispatchPayLinkAfterMeter": {
+    "description": "Card order payment line."
+  },
+  "kDispatchPayLinkNotSent": "Pay link · not sent",
+  "@kDispatchPayLinkNotSent": {
+    "description": "Card order payment line."
+  },
+  "kDispatchNoAnswer": "No answer · back to you",
+  "@kDispatchNoAnswer": {
+    "description": "Order pill: the assigned driver did not answer."
+  },
+  "kDispatchSentAgo": "Sent {seconds} s ago",
+  "@kDispatchSentAgo": {
+    "description": "Order pill; {seconds} is a number.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchComing": "Coming",
+  "@kDispatchComing": {
+    "description": "Order pill: the driver is coming."
+  },
+  "kDispatchAtStand": "At the stand",
+  "@kDispatchAtStand": {
+    "description": "Order pill and driver state."
+  },
+  "kDispatchNobodyTookIt": "Nobody took it",
+  "@kDispatchNobodyTookIt": {
+    "description": "Order pill: expired."
+  },
+  "kDispatchCancelled": "Cancelled",
+  "@kDispatchCancelled": {
+    "description": "Order pill."
+  },
+  "kDispatchFree": "Free",
+  "@kDispatchFree": {
+    "description": "Driver state near the stand."
+  },
+  "kDispatchOnATrip": "On a trip",
+  "@kDispatchOnATrip": {
+    "description": "Driver state near the stand."
+  },
+  "kDispatchOffline": "Offline",
+  "@kDispatchOffline": {
+    "description": "Driver state near the stand."
+  },
+  "kDispatchSayHowBooked": "Say how the customer booked.",
+  "@kDispatchSayHowBooked": {
+    "description": "New order form."
+  },
+  "kDispatchFindPickup": "Find the pickup address.",
+  "@kDispatchFindPickup": {
+    "description": "New order form."
+  },
+  "kDispatchPhoneNeedsName": "A phone booking needs the customer's name and phone.",
+  "@kDispatchPhoneNeedsName": {
+    "description": "New order form."
+  },
+  "kDispatchPickTime": "Pick a time at least {minutes} minutes from now.",
+  "@kDispatchPickTime": {
+    "description": "New order form; {minutes} is a number.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchSayWhere": "Say where the customer is going.",
+  "@kDispatchSayWhere": {
+    "description": "New order form."
+  },
+  "kDispatchPassengersRange": "Passengers are 1 to 20.",
+  "@kDispatchPassengersRange": {
+    "description": "New order form."
+  },
+  "kDispatchPhoneWrong": "The phone number doesn't look right.",
+  "@kDispatchPhoneWrong": {
+    "description": "New order form."
+  },
+  "kDispatchNoFixedFare": "You can't set a fixed fare here.",
+  "@kDispatchNoFixedFare": {
+    "description": "New order form."
+  },
+  "kDispatchEnterFare": "Enter the fare.",
+  "@kDispatchEnterFare": {
+    "description": "New order form."
+  },
+  "kDispatchNoAssign": "You can't assign drivers here.",
+  "@kDispatchNoAssign": {
+    "description": "New order form."
+  },
+  "kDispatchPickDriver": "Pick a driver.",
+  "@kDispatchPickDriver": {
+    "description": "New order form."
+  },
+  "kDispatchPickGroup": "Pick a group.",
+  "@kDispatchPickGroup": {
+    "description": "New order form."
+  },
+  "kDispatchNoBroadcast": "You can't broadcast here.",
+  "@kDispatchNoBroadcast": {
+    "description": "New order form."
+  },
+  "kDispatchAssignedToYou": "Assigned to you",
+  "@kDispatchAssignedToYou": {
+    "description": "Driver's request card: a stand order assigned to them."
+  },
+  "kDispatchStandOrder": "Stand order · {group}",
+  "@kDispatchStandOrder": {
+    "description": "Driver's request card; {group} is the group name or \"nearby drivers\".",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchTicket": "Ticket {number}",
+  "@kDispatchTicket": {
+    "description": "Driver's request card; {number} is the stand ticket number.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "kDispatchAskToJoin": "Ask to join",
+  "@kDispatchAskToJoin": {
+    "description": "Driver's place in a dispatch group."
+  },
+  "kDispatchWaitingApproval": "Waiting for approval",
+  "@kDispatchWaitingApproval": {
+    "description": "Driver's place in a dispatch group."
+  },
+  "kDispatchMember": "Member",
+  "@kDispatchMember": {
+    "description": "Driver's place in a dispatch group."
+  },
+  "kDispatchNotApproved": "Not approved",
+  "@kDispatchNotApproved": {
+    "description": "Driver's place in a dispatch group."
+  },
+  "kDispatchFleetOwner": "the fleet owner",
+  "@kDispatchFleetOwner": {
+    "description": "Who approves a request to join a fleet."
+  },
+  "kDispatchAnAdmin": "an admin",
+  "@kDispatchAnAdmin": {
+    "description": "Who approves a request to join a group."
+  }
 }
