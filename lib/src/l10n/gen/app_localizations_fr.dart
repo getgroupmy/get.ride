@@ -49,62 +49,62 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backend => 'Serveur';
 
   @override
-  String get gigDelSettingsSaved => 'Delivery settings saved';
+  String get gigDelSettingsSaved => 'Paramètres de livraison enregistrés';
 
   @override
   String get gigDelSettingsSavedBody =>
-      'Used from your next myGiG delivery. Values above get.ride’s limits were brought within them.';
+      'Appliqués dès votre prochaine livraison myGiG. Les valeurs au-delà des limites de get.ride ont été ramenées dans ces limites.';
 
   @override
-  String get gigDelSettingsTitle => 'Delivery settings';
+  String get gigDelSettingsTitle => 'Paramètres de livraison';
 
   @override
   String gigDelSettingsIntro(String vehicle) {
-    return 'Your own values for myGiG deliveries with your $vehicle. Senders see the price before they accept.';
+    return 'Vos propres valeurs pour les livraisons myGiG avec votre $vehicle. Les expéditeurs voient le prix avant d’accepter.';
   }
 
   @override
-  String get gigDelRates => 'Delivery rates';
+  String get gigDelRates => 'Tarifs de livraison';
 
   @override
-  String get gigDelGetrideRates => 'get.ride delivery rates';
+  String get gigDelGetrideRates => 'Tarifs de livraison get.ride';
 
   @override
   String gigDelRatesLine(String line, String medium, String large) {
-    return '$line; Medium +$medium, Large +$large';
+    return '$line ; Moyen +$medium, Grand +$large';
   }
 
   @override
-  String get gigDelOwnRates => 'My own delivery rates';
+  String get gigDelOwnRates => 'Mes propres tarifs de livraison';
 
   @override
-  String get gigDelSetThemBelow => 'Set them below';
+  String get gigDelSetThemBelow => 'Définissez-les ci-dessous';
 
   @override
   String get gigDelBaseRm => 'Base (RM)';
 
   @override
-  String get gigDelPerKmRm => 'Per km (RM)';
+  String get gigDelPerKmRm => 'Par km (RM)';
 
   @override
   String get gigDelMinRm => 'Minimum (RM)';
 
   @override
   String gigDelExtraRm(String size) {
-    return '$size extra (RM)';
+    return 'Supplément $size (RM)';
   }
 
   @override
-  String get gigDelFreeKg => 'Free weight (kg)';
+  String get gigDelFreeKg => 'Poids gratuit (kg)';
 
   @override
-  String get gigDelPerKgRm => 'Then per kg (RM)';
+  String get gigDelPerKgRm => 'Puis par kg (RM)';
 
   @override
   String get gigDelFragileRm => 'Fragile (RM)';
 
   @override
-  String get gigDelExtraDropRm => 'Each extra drop-off (RM)';
+  String get gigDelExtraDropRm => 'Chaque dépôt supplémentaire (RM)';
 
   @override
   String gigDelRateLimits(
@@ -113,159 +113,162 @@ class AppLocalizationsFr extends AppLocalizations {
     String perKmMax,
     String extraMax,
   ) {
-    return 'Allowed by get.ride: base up to $base, per km $perKmMin to $perKmMax, each extra up to $extraMax.';
+    return 'Autorisé par get.ride : base jusqu’à $base, par km de $perKmMin à $perKmMax, chaque supplément jusqu’à $extraMax.';
   }
 
   @override
   String gigDelRatesLocked(String line) {
-    return '$line. Your partner type uses get.ride’s rates.';
+    return '$line. Votre type de partenaire utilise les tarifs de get.ride.';
   }
 
   @override
-  String get gigDelWaitingSec => 'Waiting at the pickup or a drop-off';
+  String get gigDelWaitingSec =>
+      'Attente au point de prise en charge ou de dépôt';
 
   @override
-  String get gigDelOwnWait => 'My own waiting charge';
+  String get gigDelOwnWait => 'Mes propres frais d’attente';
 
   @override
-  String get gigDelSetItBelow => 'Set it below';
+  String get gigDelSetItBelow => 'Définissez-les ci-dessous';
 
   @override
   String gigDelGetrideWait(String free, String perMin) {
-    return 'get.ride’s: $free min free, then $perMin a minute';
+    return 'get.ride : $free min gratuites, puis $perMin la minute';
   }
 
   @override
-  String get gigDelFreeMin => 'Free (min)';
+  String get gigDelFreeMin => 'Gratuit (min)';
 
   @override
-  String get gigDelPerMinRm => 'Then per minute (RM)';
+  String get gigDelPerMinRm => 'Puis par minute (RM)';
 
   @override
   String gigDelWaitLimit(String max) {
-    return 'Up to $max a minute (set by get.ride).';
+    return 'Jusqu’à $max la minute (fixé par get.ride).';
   }
 
   @override
-  String get gigDelGetrideWaitTitle => 'get.ride waiting charge';
+  String get gigDelGetrideWaitTitle => 'Frais d’attente get.ride';
 
   @override
   String gigDelWaitLocked(String free, String perMin) {
-    return '$free min free, then $perMin a minute.';
+    return '$free min gratuites, puis $perMin la minute.';
   }
 
   @override
-  String get gigDelReturns => 'Returns';
+  String get gigDelReturns => 'Retours';
 
   @override
-  String get gigDelReturnPct => 'Return charge (% of the return fare)';
+  String get gigDelReturnPct => 'Frais de retour (% du tarif de retour)';
 
   @override
   String gigDelReturnNote(String max) {
-    return 'When the recipient refuses or isn’t there. The sender pays it, from their in-app account or their deposit; up to $max% (set by get.ride).';
+    return 'Quand le destinataire refuse ou est absent. L’expéditeur les paie, depuis son compte dans l’appli ou sa caution ; jusqu’à $max % (fixé par get.ride).';
   }
 
   @override
-  String get gigDelWhatYouCarry => 'What you carry';
+  String get gigDelWhatYouCarry => 'Ce que vous transportez';
 
   @override
   String get gigDelTypesHint =>
-      'Tap to switch an item type off. Sizes follow your vehicle (get.ride’s list).';
+      'Touchez pour désactiver un type d’objet. Les tailles suivent votre véhicule (liste de get.ride).';
 
   @override
-  String get gigDelMaxKm => 'Longest delivery (km)';
+  String get gigDelMaxKm => 'Livraison la plus longue (km)';
 
   @override
-  String get gigDelPaymentsYouTake => 'Payments you take';
+  String get gigDelPaymentsYouTake => 'Paiements acceptés';
 
   @override
-  String get gigDelCod => 'Cash on delivery';
+  String get gigDelCod => 'Paiement à la livraison';
 
   @override
-  String get gigDelCodSub => 'Collect the item’s price from the recipient';
+  String get gigDelCodSub =>
+      'Encaisser le prix de l’objet auprès du destinataire';
 
   @override
-  String get gigDelRecipientPaysTitle => 'Recipient pays';
+  String get gigDelRecipientPaysTitle => 'Le destinataire paie';
 
   @override
   String get gigDelRecipientPaysSub =>
-      'The recipient pays the delivery at the door';
+      'Le destinataire paie la livraison à la porte';
 
   @override
   String get gigDelNarrowNote =>
-      'These only narrow what get.ride allows; get.ride’s rules for senders without the app still apply.';
+      'Ces options ne font que restreindre ce que get.ride autorise ; les règles de get.ride pour les expéditeurs sans l’appli s’appliquent toujours.';
 
   @override
-  String get gigDelPriceShows => 'How the price shows';
+  String get gigDelPriceShows => 'Affichage du prix';
 
   @override
-  String get gigDelShowTax => 'Show service tax as its own line';
+  String get gigDelShowTax =>
+      'Afficher la taxe de service sur une ligne à part';
 
   @override
-  String get gigDelShowTaxOff => 'Off: one price that includes the tax';
+  String get gigDelShowTaxOff => 'Désactivé : un prix unique, taxe incluse';
 
   @override
-  String get gigDelRoundUp => 'Round up to whole ringgit';
+  String get gigDelRoundUp => 'Arrondir au ringgit supérieur';
 
   @override
-  String get gigDelRoundUpOn => 'RM16.37 shows as RM17';
+  String get gigDelRoundUpOn => 'RM16.37 s’affiche RM17';
 
   @override
-  String get gigDelRoundUpOff => 'Off: shows cents';
+  String get gigDelRoundUpOff => 'Désactivé : affiche les centimes';
 
   @override
-  String get gigDelSave => 'Save';
+  String get gigDelSave => 'Enregistrer';
 
   @override
-  String get gigDelHere => 'Here';
+  String get gigDelHere => 'Ici';
 
   @override
-  String get gigDelFindingYou => 'Finding where you are…';
+  String get gigDelFindingYou => 'Localisation en cours…';
 
   @override
-  String get gigDelNewTitle => 'myGiG delivery';
+  String get gigDelNewTitle => 'Livraison myGiG';
 
   @override
-  String get gigDelStepRoute => 'Sender and drop-offs';
+  String get gigDelStepRoute => 'Expéditeur et dépôts';
 
   @override
-  String get gigDelStepPrice => 'Price and payment';
+  String get gigDelStepPrice => 'Prix et paiement';
 
   @override
-  String get gigDelNextRoute => 'Next: sender and drop-offs';
+  String get gigDelNextRoute => 'Suivant : expéditeur et dépôts';
 
   @override
-  String get gigDelNextPrice => 'Next: price and payment';
+  String get gigDelNextPrice => 'Suivant : prix et paiement';
 
   @override
-  String get gigDelShowSender => 'Show the sender';
+  String get gigDelShowSender => 'Montrer à l’expéditeur';
 
   @override
-  String get gigDelSendSender => 'Send to the sender';
+  String get gigDelSendSender => 'Envoyer à l’expéditeur';
 
   @override
-  String get gigDelWhatIsIt => 'What is it?';
+  String get gigDelWhatIsIt => 'Qu’est-ce que c’est ?';
 
   @override
   String get gigDelCrossedOut =>
-      'Crossed out: you don’t take these (Delivery settings).';
+      'Barré : vous ne prenez pas ces objets (Paramètres de livraison).';
 
   @override
-  String get gigDelSize => 'Size';
+  String get gigDelSize => 'Taille';
 
   @override
   String gigDelYourVehicle(String vehicle) {
-    return 'Your $vehicle';
+    return 'Votre $vehicle';
   }
 
   @override
-  String get gigDelWeight => 'Weight';
+  String get gigDelWeight => 'Poids';
 
   @override
-  String get gigDelLighter => 'Lighter';
+  String get gigDelLighter => 'Plus léger';
 
   @override
-  String get gigDelHeavier => 'Heavier';
+  String get gigDelHeavier => 'Plus lourd';
 
   @override
   String gigDelKgValue(String kg) {
@@ -273,11 +276,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigDelDeclaredValue => 'Declared value';
+  String get gigDelDeclaredValue => 'Valeur déclarée';
 
   @override
   String gigDelCoverNote(String free, String fee, String pct, String max) {
-    return 'Covered up to $free for a $fee cover fee; above that, $pct% of the value. Up to $max.';
+    return 'Couvert jusqu’à $free pour $fee de frais de couverture ; au-delà, $pct % de la valeur. Jusqu’à $max.';
   }
 
   @override
@@ -285,17 +288,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String gigDelFragileSub(String amount) {
-    return 'Handle with care · +$amount';
+    return 'Manipuler avec soin · +$amount';
   }
 
   @override
-  String get gigDelUpright => 'Keep upright';
+  String get gigDelUpright => 'Garder à la verticale';
 
   @override
-  String get gigDelUprightSub => 'Food, drinks, plants';
+  String get gigDelUprightSub => 'Nourriture, boissons, plantes';
 
   @override
-  String get gigDelPhotoSec => 'Photo of the item';
+  String get gigDelPhotoSec => 'Photo de l’objet';
 
   @override
   String gigDelPhotoN(String n) {
@@ -303,108 +306,109 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigDelSaving => 'Saving…';
+  String get gigDelSaving => 'Enregistrement…';
 
   @override
-  String get gigDelTakePhoto => 'Take a photo';
+  String get gigDelTakePhoto => 'Prendre une photo';
 
   @override
-  String get gigDelAddAnother => 'Add another';
+  String get gigDelAddAnother => 'Ajouter une autre';
 
   @override
   String get gigDelNoProhibitedSender =>
-      'The sender says there are no prohibited items';
+      'L’expéditeur déclare qu’il n’y a aucun objet interdit';
 
   @override
-  String get gigDelBlocked => 'You blocked this number';
+  String get gigDelBlocked => 'Vous avez bloqué ce numéro';
 
   @override
-  String get gigDelBlockedBody => 'Unblock it in myGiG settings first.';
+  String get gigDelBlockedBody =>
+      'Débloquez-le d’abord dans les paramètres myGiG.';
 
   @override
-  String get gigDelRegistered => 'Registered';
+  String get gigDelRegistered => 'Inscrit';
 
   @override
   String get gigDelLatestSender =>
-      'Registered, latest app. No name needed; can accept in the app.';
+      'Inscrit, appli à jour. Pas besoin de nom ; peut accepter dans l’appli.';
 
   @override
   String get gigDelLatestRecipient =>
-      'Registered, latest app. No name needed; tracks it in the app.';
+      'Inscrit, appli à jour. Pas besoin de nom ; suit la livraison dans l’appli.';
 
   @override
   String get gigDelOldApp =>
-      'Registered, older app. No name needed; gets a link by WhatsApp or SMS.';
+      'Inscrit, ancienne appli. Pas besoin de nom ; reçoit un lien par WhatsApp ou SMS.';
 
   @override
-  String get gigDelNotRegistered => 'Not registered';
+  String get gigDelNotRegistered => 'Non inscrit';
 
   @override
   String get gigDelNotRegisteredBody =>
-      'Enter the name. Gets a link by WhatsApp or SMS.';
+      'Saisissez le nom. Reçoit un lien par WhatsApp ou SMS.';
 
   @override
-  String get gigDelPickup => 'Pickup';
+  String get gigDelPickup => 'Prise en charge';
 
   @override
-  String get gigDelWhereNow => 'Where you are now';
+  String get gigDelWhereNow => 'Où vous êtes maintenant';
 
   @override
-  String get gigDelAnotherPlace => 'Another place';
+  String get gigDelAnotherPlace => 'Un autre lieu';
 
   @override
-  String get gigDelPickupLocation => 'Pickup location';
+  String get gigDelPickupLocation => 'Lieu de prise en charge';
 
   @override
-  String get gigDelChange => 'Change';
+  String get gigDelChange => 'Modifier';
 
   @override
-  String get gigDelSender => 'Sender';
+  String get gigDelSender => 'Expéditeur';
 
   @override
-  String get gigDelPhoneRequired => 'Phone required';
+  String get gigDelPhoneRequired => 'Téléphone obligatoire';
 
   @override
-  String get gigDelPhoneOptional => 'Phone optional';
+  String get gigDelPhoneOptional => 'Téléphone facultatif';
 
   @override
-  String get gigDelSenderPhone => 'Sender’s phone';
+  String get gigDelSenderPhone => 'Téléphone de l’expéditeur';
 
   @override
-  String get gigDelSenderName => 'Sender’s name (required)';
+  String get gigDelSenderName => 'Nom de l’expéditeur (obligatoire)';
 
   @override
-  String get gigDelDropOff => 'Drop-off';
+  String get gigDelDropOff => 'Dépôt';
 
   @override
   String gigDelDropOffN(String n) {
-    return 'Drop-off $n';
+    return 'Dépôt $n';
   }
 
   @override
   String gigDelRemoveDrop(String n) {
-    return 'Remove drop-off $n';
+    return 'Supprimer le dépôt $n';
   }
 
   @override
-  String get gigDelChoosePlace => 'Choose the place';
+  String get gigDelChoosePlace => 'Choisir le lieu';
 
   @override
-  String get gigDelRecipientPhone => 'Recipient’s phone';
+  String get gigDelRecipientPhone => 'Téléphone du destinataire';
 
   @override
-  String get gigDelRecipientName => 'Recipient’s name (required)';
+  String get gigDelRecipientName => 'Nom du destinataire (obligatoire)';
 
   @override
-  String get gigDelAddDrop => 'Add another drop-off';
+  String get gigDelAddDrop => 'Ajouter un autre dépôt';
 
   @override
   String gigDelMaxDrops(String n) {
-    return 'Up to $n drop-offs.';
+    return 'Jusqu’à $n dépôts.';
   }
 
   @override
-  String get gigDelWorkingPrice => 'Working out the price…';
+  String get gigDelWorkingPrice => 'Calcul du prix…';
 
   @override
   String gigDelKmVehicle(String km, String vehicle) {
@@ -413,152 +417,154 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gigDelOwnRatesNote =>
-      'Your own delivery rates (Delivery settings).';
+      'Vos propres tarifs de livraison (Paramètres de livraison).';
 
   @override
   String gigDelWaitNote(String free, String perMin) {
-    return 'Waiting over $free min at the pickup or a drop-off is $perMin a minute.';
+    return 'L’attente au-delà de $free min à la prise en charge ou à un dépôt coûte $perMin la minute.';
   }
 
   @override
-  String get gigDelWhoPays => 'Who pays the delivery';
+  String get gigDelWhoPays => 'Qui paie la livraison';
 
   @override
-  String get gigDelRecipient => 'Recipient';
+  String get gigDelRecipient => 'Destinataire';
 
   @override
-  String get gigDelSenderAccountReturn => 'Sender’s account for a return trip';
+  String get gigDelSenderAccountReturn =>
+      'Compte de l’expéditeur pour un retour';
 
   @override
-  String get gigDelSenderPaysBy => 'Sender pays by';
+  String get gigDelSenderPaysBy => 'L’expéditeur paie par';
 
   @override
   String gigDelRecipientPaysAmount(String amount) {
-    return 'Recipient pays $amount on delivery';
+    return 'Le destinataire paie $amount à la livraison';
   }
 
   @override
   String gigDelGuaranteed(String payer) {
-    return 'Guaranteed by $payer: if the recipient doesn’t pay, the sender does.';
+    return 'Garanti par $payer : si le destinataire ne paie pas, l’expéditeur paie.';
   }
 
   @override
-  String get gigDelSenderDeposit => 'the sender’s deposit';
+  String get gigDelSenderDeposit => 'la caution de l’expéditeur';
 
   @override
-  String get gigDelCollectCash => 'Collect the cash at pickup, before you go.';
+  String get gigDelCollectCash =>
+      'Encaissez l’argent à la prise en charge, avant de partir.';
 
   @override
   String get gigDelLinkNote =>
-      'The sender pays by card, FPX or DuitNow before you pick up.';
+      'L’expéditeur paie par carte, FPX ou DuitNow avant la prise en charge.';
 
   @override
-  String get gigDelCollectFromRecipient => 'Collect from the recipient';
+  String get gigDelCollectFromRecipient => 'À encaisser auprès du destinataire';
 
   @override
   String gigDelCodNote(String sender, String pct) {
-    return 'For the item, on top of any delivery fare. It goes to $sender’s GET.wallet after delivery, less the $pct% COD fee.';
+    return 'Pour l’objet, en plus des frais de livraison. Versé sur le GET.wallet de $sender après la livraison, moins les frais de paiement à la livraison de $pct %.';
   }
 
   @override
   String gigDelCodNoteFee(String sender, String pct, String fee) {
-    return 'For the item, on top of any delivery fare. It goes to $sender’s GET.wallet after delivery, less the $pct% COD fee ($fee).';
+    return 'Pour l’objet, en plus des frais de livraison. Versé sur le GET.wallet de $sender après la livraison, moins les frais de paiement à la livraison de $pct % ($fee).';
   }
 
   @override
-  String get gigDelTheSender => 'the sender';
+  String get gigDelTheSender => 'l’expéditeur';
 
   @override
-  String get gigDelComesBack => 'If it comes back';
+  String get gigDelComesBack => 'En cas de retour';
 
   @override
-  String get gigDelNobodyThere => 'Nobody there, or refused';
+  String get gigDelNobodyThere => 'Personne, ou refusé';
 
   @override
   String gigDelFailTermsShort(String pct) {
-    return 'The sender pays $pct% of the return fare.';
+    return 'L’expéditeur paie $pct % du tarif de retour.';
   }
 
   @override
   String gigDelFailTerms(String pct, String max, String more) {
-    return 'The sender pays $pct% of the return fare, up to $max. $more';
+    return 'L’expéditeur paie $pct % du tarif de retour, jusqu’à $max. $more';
   }
 
   @override
   String gigDelChargedIfHappens(String payer) {
-    return 'Charged to $payer only if it happens.';
+    return 'Facturé à $payer uniquement si cela arrive.';
   }
 
   @override
-  String get gigDelRecipientAsks => 'The recipient asks to send it back';
+  String get gigDelRecipientAsks => 'Le destinataire demande le renvoi';
 
   @override
-  String get gigDelFullReturn => 'The full return fare is paid by:';
+  String get gigDelFullReturn => 'Le tarif de retour complet est payé par :';
 
   @override
   String gigDelFullReturnUpTo(String max) {
-    return 'The full return fare (up to $max) is paid by:';
+    return 'Le tarif de retour complet (jusqu’à $max) est payé par :';
   }
 
   @override
   String gigDelWhoeverPays(String sender) {
-    return 'Whoever pays, pays before the return starts. $sender must acknowledge every return before it leaves.';
+    return 'Celui qui paie, paie avant le début du retour. $sender doit valider chaque retour avant le départ.';
   }
 
   @override
-  String get gigDelHowAccepts => 'How the sender accepts';
+  String get gigDelHowAccepts => 'Comment l’expéditeur accepte';
 
   @override
-  String get gigDelShowOnPhone => 'Show on this phone';
+  String get gigDelShowOnPhone => 'Afficher sur ce téléphone';
 
   @override
-  String get gigDelTaxIncluded => 'Price includes service tax';
+  String get gigDelTaxIncluded => 'Prix taxe de service incluse';
 
   @override
   String get gigDelPayLinkOff =>
-      'Paying by link isn’t available right now. Pay in cash, or try again later.';
+      'Le paiement par lien n’est pas disponible pour le moment. Payez en espèces ou réessayez plus tard.';
 
   @override
-  String get gigDelYouAccepted => 'You accepted this delivery.';
+  String get gigDelYouAccepted => 'Vous avez accepté cette livraison.';
 
   @override
   String get gigDelYouDeclined =>
-      'You declined this delivery. Nothing was charged.';
+      'Vous avez refusé cette livraison. Rien n’a été facturé.';
 
   @override
   String get gigDelRequestEnded =>
-      'This request has ended. Ask the driver to send it again.';
+      'Cette demande est terminée. Demandez au chauffeur de la renvoyer.';
 
   @override
-  String get gigDelReadChoose => 'Read it and choose.';
+  String get gigDelReadChoose => 'Lisez puis choisissez.';
 
   @override
   String gigDelYourDeliveryWith(String driver) {
-    return 'Your delivery with $driver';
+    return 'Votre livraison avec $driver';
   }
 
   @override
-  String get gigDelYourDriverLower => 'your driver';
+  String get gigDelYourDriverLower => 'votre chauffeur';
 
   @override
-  String get gigDelYourDriver => 'Your driver';
+  String get gigDelYourDriver => 'Votre chauffeur';
 
   @override
   String gigDelToRecipient(String name) {
-    return 'To $name · gets a tracking link and a delivery code';
+    return 'À $name · reçoit un lien de suivi et un code de livraison';
   }
 
   @override
-  String get gigDelTheRecipient => 'the recipient';
+  String get gigDelTheRecipient => 'le destinataire';
 
   @override
-  String get gigDelTheRecipientCap => 'The recipient';
+  String get gigDelTheRecipientCap => 'Le destinataire';
 
   @override
-  String get gigDelRecipientPaysOnDel => 'Recipient pays on delivery';
+  String get gigDelRecipientPaysOnDel => 'Le destinataire paie à la livraison';
 
   @override
-  String get gigDelYouPay => 'You pay';
+  String get gigDelYouPay => 'Vous payez';
 
   @override
   String gigDelFamilyLabel(String module) {
@@ -566,31 +572,31 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigDelPaidByFamilyHost => 'Paid by your Family host';
+  String get gigDelPaidByFamilyHost => 'Payé par votre hôte Family';
 
   @override
   String gigDelCodTitle(String amount) {
-    return 'Cash on delivery $amount';
+    return 'Paiement à la livraison $amount';
   }
 
   @override
   String gigDelCodBody(String fee) {
-    return 'Collected from the recipient and paid to your GET.wallet less $fee.';
+    return 'Encaissé auprès du destinataire et versé sur votre GET.wallet, moins $fee.';
   }
 
   @override
   String gigDelCovered(String amount) {
-    return 'Covered up to $amount';
+    return 'Couvert jusqu’à $amount';
   }
 
   @override
   String gigDelCoveredBody(String value) {
-    return 'If the item is lost or damaged in the driver’s care. Declared value $value.';
+    return 'Si l’objet est perdu ou endommagé sous la garde du chauffeur. Valeur déclarée $value.';
   }
 
   @override
   String get gigDelNoProhibitedAck =>
-      'No prohibited items, and the details are right';
+      'Aucun objet interdit, et les informations sont exactes';
 
   @override
   String gigDelParcelSummary(
@@ -599,56 +605,56 @@ class AppLocalizationsFr extends AppLocalizations {
     String kg,
     String value,
   ) {
-    return '$type, $size, $kg kg, worth $value.';
+    return '$type, $size, $kg kg, d’une valeur de $value.';
   }
 
   @override
-  String get gigDelParcel => 'Parcel';
+  String get gigDelParcel => 'Colis';
 
   @override
-  String get gigDelDecline => 'Decline';
+  String get gigDelDecline => 'Refuser';
 
   @override
-  String get gigDelYourDelivery => 'Your delivery';
+  String get gigDelYourDelivery => 'Votre livraison';
 
   @override
   String get gigDelShownOnDriverPhone =>
-      'Shown to the sender on the driver’s phone';
+      'Montré à l’expéditeur sur le téléphone du chauffeur';
 
   @override
-  String get gigDelDeclined => 'Declined';
+  String get gigDelDeclined => 'Refusée';
 
   @override
   String get gigDelDeclinedBody =>
-      'The delivery wasn’t booked. Nothing was charged.';
+      'La livraison n’a pas été réservée. Rien n’a été facturé.';
 
   @override
-  String get gigDelRefresh => 'Refresh';
+  String get gigDelRefresh => 'Actualiser';
 
   @override
-  String get gigDelDelivered => 'Delivered';
+  String get gigDelDelivered => 'Livré';
 
   @override
-  String get gigDelDeliveryDone => 'Delivery done';
+  String get gigDelDeliveryDone => 'Livraison terminée';
 
   @override
-  String get gigDelDriverDidntTake => 'The driver didn’t take the item';
+  String get gigDelDriverDidntTake => 'Le chauffeur n’a pas pris l’objet';
 
   @override
-  String get gigDelCancelled => 'Delivery cancelled';
+  String get gigDelCancelled => 'Livraison annulée';
 
   @override
-  String get gigDelBeingPickedUp => 'Your parcel is being picked up';
+  String get gigDelBeingPickedUp => 'Votre colis est en cours de récupération';
 
   @override
-  String get gigDelWaitingPickup => 'Waiting for the pickup';
+  String get gigDelWaitingPickup => 'En attente de la prise en charge';
 
   @override
-  String get gigDelOnTheWay => 'Your parcel is on the way';
+  String get gigDelOnTheWay => 'Votre colis est en route';
 
   @override
   String gigDelFollowLine(String type, String size, String code) {
-    return '$type, $size · seal code $code';
+    return '$type, $size · code de scellé $code';
   }
 
   @override
@@ -658,246 +664,249 @@ class AppLocalizationsFr extends AppLocalizations {
     String size,
     String code,
   ) {
-    return 'From $sender · $type, $size · seal code $code';
+    return 'De $sender · $type, $size · code de scellé $code';
   }
 
   @override
-  String get gigDelTrackLive => 'Track live';
+  String get gigDelTrackLive => 'Suivre en direct';
 
   @override
   String gigDelPayBeforePickup(String amount) {
-    return 'Pay $amount before the pickup';
+    return 'Payez $amount avant la prise en charge';
   }
 
   @override
   String get gigDelPayFirstBody =>
-      'By card, FPX or DuitNow. The deposit part is refunded once it isn’t needed (but the guarantee fee).';
+      'Par carte, FPX ou DuitNow. La part de caution est remboursée dès qu’elle n’est plus nécessaire (sauf les frais de garantie).';
 
   @override
   String gigDelPayAmount(String amount) {
-    return 'Pay $amount';
+    return 'Payer $amount';
   }
 
   @override
   String get gigDelYourCode =>
-      'Your delivery code. Give it to the driver only when you have the parcel.';
+      'Votre code de livraison. Donnez-le au chauffeur uniquement quand vous avez le colis.';
 
   @override
   String gigDelPayOnDelivery(String amount) {
-    return 'Pay $amount on delivery';
+    return 'Payez $amount à la livraison';
   }
 
   @override
   String gigDelPartDelivery(String amount) {
-    return 'Delivery $amount';
+    return 'Livraison $amount';
   }
 
   @override
   String gigDelPartWaiting(String amount) {
-    return 'waiting $amount';
+    return 'attente $amount';
   }
 
   @override
   String gigDelPartItem(String amount) {
-    return 'item $amount';
+    return 'objet $amount';
   }
 
   @override
   String gigDelPayDoorBody(String parts) {
-    return '$parts. Cash to the driver, or pay here when they are at your door.';
+    return '$parts. En espèces au chauffeur, ou payez ici quand il est à votre porte.';
   }
 
   @override
   String gigDelDeliveredAt(String time) {
-    return 'Delivered at $time';
+    return 'Livré à $time';
   }
 
   @override
-  String get gigDelPhotoSavedTail => '. A photo is saved with the delivery.';
+  String get gigDelPhotoSavedTail =>
+      '. Une photo est enregistrée avec la livraison.';
 
   @override
-  String get gigDelAtDoor => 'The driver is at the door';
+  String get gigDelAtDoor => 'Le chauffeur est à la porte';
 
   @override
-  String get gigDelComingBack => 'Coming back to the sender';
+  String get gigDelComingBack => 'Retour vers l’expéditeur';
 
   @override
-  String get gigDelBackWithSender => 'Back with the sender';
+  String get gigDelBackWithSender => 'De retour chez l’expéditeur';
 
   @override
-  String get gigDelOnTheWayShort => 'On the way';
+  String get gigDelOnTheWayShort => 'En route';
 
   @override
-  String get gigDelSendBackLink => 'Something wrong? Send it back';
+  String get gigDelSendBackLink => 'Un problème ? Renvoyez-le';
 
   @override
   String get gigDelCancelledDone =>
-      'Cancelled. Nothing was charged; anything paid by link is refunded.';
+      'Annulée. Rien n’a été facturé ; tout paiement par lien est remboursé.';
 
   @override
-  String get gigDelCancelDelivery => 'Cancel the delivery';
+  String get gigDelCancelDelivery => 'Annuler la livraison';
 
   @override
   String gigDelDepositRefund(String amount) {
-    return 'Deposit refund $amount';
+    return 'Remboursement de la caution $amount';
   }
 
   @override
   String get gigDelDepositRefundBody =>
-      'Back to the card or account you paid with.';
+      'Sur la carte ou le compte utilisé pour payer.';
 
   @override
   String gigDelGoingBackTo(String sender) {
-    return 'It’s going back to $sender';
+    return 'Il retourne à $sender';
   }
 
   @override
   String gigDelPayReturnFirst(String amount) {
-    return 'Pay the return fare, $amount, first.';
+    return 'Payez d’abord le tarif de retour, $amount.';
   }
 
   @override
   String gigDelYouConfirmedCash(String amount) {
-    return 'You confirmed paying $amount in cash';
+    return 'Vous avez confirmé avoir payé $amount en espèces';
   }
 
   @override
-  String get gigDelDriverConfirmedToo => 'The driver confirmed it too.';
+  String get gigDelDriverConfirmedToo => 'Le chauffeur l’a aussi confirmé.';
 
   @override
   String get gigDelWaitingDriverConfirm =>
-      'Waiting for the driver to confirm it.';
+      'En attente de la confirmation du chauffeur.';
 
   @override
   String gigDelIPaidCash(String amount) {
-    return 'I paid $amount in cash to the driver';
+    return 'J’ai payé $amount en espèces au chauffeur';
   }
 
   @override
-  String get gigDelComingBackTitle => 'Your parcel is coming back';
+  String get gigDelComingBackTitle => 'Votre colis revient';
 
   @override
   String gigDelCouldntDeliverTo(String name, String reason) {
-    return 'It couldn’t be delivered to $name: $reason.';
+    return 'Il n’a pas pu être livré à $name : $reason.';
   }
 
   @override
   String gigDelSendingBack(String name, String reason) {
-    return '$name is sending it back: $reason.';
+    return '$name le renvoie : $reason.';
   }
 
   @override
-  String get gigDelReturnFee => 'Return fee';
+  String get gigDelReturnFee => 'Frais de retour';
 
   @override
   String gigDelReturnFeeApp(String amount, String payer) {
-    return '$amount from $payer, as agreed.';
+    return '$amount depuis $payer, comme convenu.';
   }
 
   @override
   String gigDelReturnFeeDeposit(String amount) {
-    return '$amount from your return deposit, as agreed.';
+    return '$amount depuis votre caution de retour, comme convenu.';
   }
 
   @override
   String gigDelRecipientPaysReturn(String name) {
-    return '$name pays the return.';
+    return '$name paie le retour.';
   }
 
   @override
   String gigDelYouAgreedReturns(String amount) {
-    return 'You agreed to pay returns the recipient asks for: $amount.';
+    return 'Vous avez accepté de payer les retours demandés par le destinataire : $amount.';
   }
 
   @override
   String get gigDelYourReturnCode =>
-      'Your return code. Give it to the driver only when you have the parcel back.';
+      'Votre code de retour. Donnez-le au chauffeur uniquement quand vous avez récupéré le colis.';
 
   @override
   String gigDelIllBeAt(String place) {
-    return 'I’ll be at $place to take it back';
+    return 'Je serai à $place pour le récupérer';
   }
 
   @override
   String get gigDelIllBeAtSub =>
-      'The driver brings it straight back. I’ll check it against the pickup photos.';
+      'Le chauffeur le rapporte directement. Je le vérifierai avec les photos de la prise en charge.';
 
   @override
   String gigDelAckPay(String amount) {
-    return 'Acknowledge and pay $amount';
+    return 'Valider et payer $amount';
   }
 
   @override
-  String get gigDelAcknowledge => 'Acknowledge';
+  String get gigDelAcknowledge => 'Valider';
 
   @override
-  String get gigDelCantBeThere => 'Can’t be there? Contact get.ride support.';
+  String get gigDelCantBeThere =>
+      'Vous ne pouvez pas y être ? Contactez l’assistance get.ride.';
 
   @override
-  String get gigDelAcknowledged => 'Acknowledged';
+  String get gigDelAcknowledged => 'Validé';
 
   @override
-  String get gigDelDriverBringsBack => 'The driver brings it back to you.';
+  String get gigDelDriverBringsBack => 'Le chauffeur vous le rapporte.';
 
   @override
-  String get gigDelCouldntLoad => 'Couldn’t load the delivery';
+  String get gigDelCouldntLoad => 'Impossible de charger la livraison';
 
   @override
-  String get gigDelRefuseTitle => 'Refuse this item?';
+  String get gigDelRefuseTitle => 'Refuser cet objet ?';
 
   @override
   String get gigDelRefuseBody =>
-      'Nothing is charged and nothing is saved. Anything the sender paid by link is refunded (but the small guarantee fee). Give back any cash they handed you.';
+      'Rien n’est facturé et rien n’est enregistré. Tout ce que l’expéditeur a payé par lien est remboursé (sauf les petits frais de garantie). Rendez l’argent liquide qu’il vous a remis.';
 
   @override
-  String get gigDelKeepIt => 'Keep it';
+  String get gigDelKeepIt => 'Le garder';
 
   @override
-  String get gigDelRefuse => 'Refuse';
+  String get gigDelRefuse => 'Refuser';
 
   @override
   String get gigDelRefusedDone =>
-      'Item refused. Nothing was charged. You’re online for the next request.';
+      'Objet refusé. Rien n’a été facturé. Vous êtes en ligne pour la prochaine demande.';
 
   @override
   String get gigDelStartedDone =>
-      'Each recipient got the tracking link and their delivery code (in the app, or by SMS).';
+      'Chaque destinataire a reçu le lien de suivi et son code de livraison (dans l’appli ou par SMS).';
 
   @override
   String gigDelDoneOneDrop(String n, String sender) {
-    return '$n drop-off done. Proof sent to $sender. You’re online for the next request.';
+    return '$n dépôt effectué. Preuve envoyée à $sender. Vous êtes en ligne pour la prochaine demande.';
   }
 
   @override
   String gigDelDoneDrops(String n, String sender) {
-    return '$n drop-offs done. Proof sent to $sender. You’re online for the next request.';
+    return '$n dépôts effectués. Preuve envoyée à $sender. Vous êtes en ligne pour la prochaine demande.';
   }
 
   @override
-  String get gigDelNotHereTitle => 'Nobody here, or refused?';
+  String get gigDelNotHereTitle => 'Personne, ou refusé ?';
 
   @override
   String gigDelNotHereBody(String free, String sender, String fee, String how) {
-    return 'Waiting counts after $free min. If you can’t deliver, start a return to $sender. The return fee is $fee: $how. $sender must acknowledge before you go.';
+    return 'L’attente compte après $free min. Si vous ne pouvez pas livrer, lancez un retour vers $sender. Les frais de retour sont de $fee : $how. $sender doit valider avant votre départ.';
   }
 
   @override
   String gigDelChargedWhenBack(String payer) {
-    return 'charged to $payer when it’s back';
+    return 'facturés à $payer au retour';
   }
 
   @override
-  String get gigDelFromReturnDeposit => 'paid from the sender’s return deposit';
+  String get gigDelFromReturnDeposit =>
+      'payés sur la caution de retour de l’expéditeur';
 
   @override
-  String get gigDelKeepWaiting => 'Keep waiting';
+  String get gigDelKeepWaiting => 'Continuer d’attendre';
 
   @override
-  String get gigDelStartReturn => 'Start a return';
+  String get gigDelStartReturn => 'Lancer un retour';
 
   @override
   String gigDelReturnDoneBody(String sender) {
-    return '$sender gave the return code and has the parcel back. The return is in the delivery’s history with both acknowledgements.';
+    return '$sender a donné le code de retour et a récupéré le colis. Le retour figure dans l’historique de la livraison avec les deux validations.';
   }
 
   @override
@@ -912,435 +921,437 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String gigDelFromSeal(String sender, String code) {
-    return 'From $sender · seal code $code';
+    return 'De $sender · code de scellé $code';
   }
 
   @override
   String gigDelDoneBody(String sender, String amount) {
-    return 'Proof sent to $sender. Earned $amount.';
+    return 'Preuve envoyée à $sender. Gagné : $amount.';
   }
 
   @override
-  String get gigDelPickUpParcel => 'Pick up the parcel';
+  String get gigDelPickUpParcel => 'Récupérer le colis';
 
   @override
-  String get gigDelArrivedPickup => 'I’ve arrived at the pickup';
+  String get gigDelArrivedPickup => 'Je suis arrivé à la prise en charge';
 
   @override
   String gigDelPickupPhotos(String n, String need) {
-    return 'Photos at pickup · $n of $need';
+    return 'Photos à la prise en charge · $n sur $need';
   }
 
   @override
-  String get gigDelMatches => 'The item matches the description';
+  String get gigDelMatches => 'L’objet correspond à la description';
 
   @override
-  String get gigDelMatchesSub => 'Size, weight, nothing that looks prohibited';
+  String get gigDelMatchesSub => 'Taille, poids, rien qui semble interdit';
 
   @override
   String gigDelSealWritten(String code) {
-    return 'Seal code written on the parcel: $code';
+    return 'Code de scellé écrit sur le colis : $code';
   }
 
   @override
-  String get gigDelSealSub => 'The recipient can check it at the door';
+  String get gigDelSealSub => 'Le destinataire peut le vérifier à la porte';
 
   @override
   String gigDelConfirmCash(String amount) {
-    return 'Confirm cash $amount received';
+    return 'Confirmer la réception de $amount en espèces';
   }
 
   @override
   String gigDelWaitingLinkPay(String sender, String amount) {
-    return 'Waiting for $sender to pay $amount by link';
+    return 'En attente du paiement de $amount par lien de $sender';
   }
 
   @override
   String get gigDelLinkFareDeposit =>
-      'The delivery and the refundable deposit, before you pick up.';
+      'La livraison et la caution remboursable, avant la prise en charge.';
 
   @override
-  String get gigDelLinkDeposit => 'The refundable deposit, before you pick up.';
+  String get gigDelLinkDeposit =>
+      'La caution remboursable, avant la prise en charge.';
 
   @override
-  String get gigDelPaidByLink => 'Paid by link';
+  String get gigDelPaidByLink => 'Payé par lien';
 
   @override
-  String get gigDelChargedBusiness => 'Charged to the business account';
+  String get gigDelChargedBusiness => 'Facturé au compte professionnel';
 
   @override
-  String get gigDelPaidByFamily => 'Paid by Family';
+  String get gigDelPaidByFamily => 'Payé par Family';
 
   @override
-  String get gigDelPaidWallet => 'Paid with GET.wallet';
+  String get gigDelPaidWallet => 'Payé avec GET.wallet';
 
   @override
-  String get gigDelCashReceived => 'Cash received';
+  String get gigDelCashReceived => 'Espèces reçues';
 
   @override
-  String get gigDelDepositPaid => 'The sender’s deposit is paid.';
+  String get gigDelDepositPaid => 'La caution de l’expéditeur est payée.';
 
   @override
-  String get gigDelNothingMore => 'Nothing more to collect here.';
+  String get gigDelNothingMore => 'Plus rien à encaisser ici.';
 
   @override
-  String get gigDelPayOnPhone => 'Pay on this phone';
+  String get gigDelPayOnPhone => 'Payer sur ce téléphone';
 
   @override
   String gigDelPickupWaitOver(String min, String amount, String how) {
-    return 'Waiting $min min over the free time: $amount, $how.';
+    return 'Attente de $min min au-delà du temps gratuit : $amount, $how.';
   }
 
   @override
   String gigDelChargedTo(String payer) {
-    return 'charged to $payer';
+    return 'facturé à $payer';
   }
 
   @override
-  String get gigDelFromSenderDeposit => 'from the sender’s deposit';
+  String get gigDelFromSenderDeposit => 'sur la caution de l’expéditeur';
 
   @override
-  String get gigDelRefuseItem => 'Refuse this item';
+  String get gigDelRefuseItem => 'Refuser cet objet';
 
   @override
-  String get gigDelStartDelivery => 'Start delivery';
+  String get gigDelStartDelivery => 'Commencer la livraison';
 
   @override
   String gigDelDropDelivered(String name) {
-    return '$name · delivered';
+    return '$name · livré';
   }
 
   @override
   String gigDelDropComingBack(String name) {
-    return '$name · coming back';
+    return '$name · en retour';
   }
 
   @override
   String gigDelDropBack(String name) {
-    return '$name · back with the sender';
+    return '$name · de retour chez l’expéditeur';
   }
 
   @override
   String gigDelFollowLive(String code) {
-    return 'The sender and every recipient follow it live. Seal code $code.';
+    return 'L’expéditeur et chaque destinataire suivent en direct. Code de scellé $code.';
   }
 
   @override
   String gigDelArrivedAt(String name) {
-    return 'I’ve arrived · $name';
+    return 'Je suis arrivé · $name';
   }
 
   @override
   String gigDelAtDrop(String name) {
-    return 'At the drop-off · $name';
+    return 'Au dépôt · $name';
   }
 
   @override
   String gigDelAtDropN(String n, String name) {
-    return 'At the drop-off $n · $name';
+    return 'Au dépôt $n · $name';
   }
 
   @override
-  String get gigDelFare => 'Delivery fare';
+  String get gigDelFare => 'Frais de livraison';
 
   @override
-  String get gigDelWaiting => 'Waiting';
+  String get gigDelWaiting => 'Attente';
 
   @override
   String gigDelCodFor(String sender) {
-    return 'Cash on delivery for $sender';
+    return 'Paiement à la livraison pour $sender';
   }
 
   @override
   String gigDelCollectFrom(String name) {
-    return 'Collect from $name';
+    return 'Encaisser auprès de $name';
   }
 
   @override
-  String get gigDelPayByLink => 'Pay by link';
+  String get gigDelPayByLink => 'Payer par lien';
 
   @override
   String get gigDelCodCredit =>
-      'Cash COD comes off your GET.credit at once. If it can’t cover it, the recipient pays by link.';
+      'Le paiement à la livraison en espèces est déduit immédiatement de votre GET.credit. S’il ne suffit pas, le destinataire paie par lien.';
 
   @override
   String gigDelWaitOver(String min, String amount) {
-    return 'Waiting $min min over the free time: $amount.';
+    return 'Attente de $min min au-delà du temps gratuit : $amount.';
   }
 
   @override
   String get gigDelAllowanceUsed =>
-      'The deposit’s waiting allowance is used up';
+      'Le temps d’attente couvert par la caution est épuisé';
 
   @override
   String get gigDelAllowanceUsedBody =>
-      'Start a return now: you’re never left waiting unpaid.';
+      'Lancez un retour maintenant : vous n’attendez jamais sans être payé.';
 
   @override
-  String get gigDelProof => 'Proof of delivery';
+  String get gigDelProof => 'Preuve de livraison';
 
   @override
   String gigDelCodeFrom(String name) {
-    return 'Delivery code from $name';
+    return 'Code de livraison de $name';
   }
 
   @override
-  String get gigDel4Digits => '4 digits';
+  String get gigDel4Digits => '4 chiffres';
 
   @override
-  String get gigDelHandOther => 'Recipient not here: hand it to someone else';
+  String get gigDelHandOther =>
+      'Destinataire absent : remettre à quelqu’un d’autre';
 
   @override
   String get gigDelHandOtherSub =>
-      'A guard, a neighbour, reception. Their name and a photo';
+      'Un gardien, un voisin, la réception. Son nom et une photo';
 
   @override
-  String get gigDelHandedTo => 'Handed to (name)';
+  String get gigDelHandedTo => 'Remis à (nom)';
 
   @override
-  String get gigDelPhotoTaken => 'Photo taken';
+  String get gigDelPhotoTaken => 'Photo prise';
 
   @override
-  String get gigDelHandPhoto => 'Photo of the hand-over';
+  String get gigDelHandPhoto => 'Photo de la remise';
 
   @override
-  String get gigDelNobodyRefused => 'Nobody here / refused';
+  String get gigDelNobodyRefused => 'Personne / refusé';
 
   @override
   String gigDelWantsBack(String name) {
-    return '$name wants to send it back';
+    return '$name veut le renvoyer';
   }
 
   @override
-  String get gigDelDeliveredFinish => 'Delivered · finish';
+  String get gigDelDeliveredFinish => 'Livré · terminer';
 
   @override
-  String get gigDelDeliveredNext => 'Delivered · next drop-off';
+  String get gigDelDeliveredNext => 'Livré · dépôt suivant';
 
   @override
   String gigDelCouldntDeliverToTitle(String name) {
-    return 'Couldn’t deliver to $name';
+    return 'Livraison impossible à $name';
   }
 
   @override
   String gigDelIsSendingBack(String name) {
-    return '$name is sending it back';
+    return '$name le renvoie';
   }
 
   @override
   String gigDelGoesBackBody(String reason, String sender, String place) {
-    return '$reason. It goes back to $sender at $place.';
+    return '$reason. Il retourne à $sender à $place.';
   }
 
   @override
   String gigDelTakingBack(String sender) {
-    return 'Taking it back to $sender';
+    return 'Retour vers $sender';
   }
 
   @override
   String gigDelReturnCodeFrom(String sender) {
-    return 'Return code from $sender';
+    return 'Code de retour de $sender';
   }
 
   @override
-  String get gigDelBackWithSenderBtn => 'Back with the sender';
+  String get gigDelBackWithSenderBtn => 'De retour chez l’expéditeur';
 
   @override
   String get gigDelEveryLine =>
-      'Every line must be done before you start. Nothing is charged later to anyone without the app.';
+      'Chaque ligne doit être validée avant de commencer. Rien n’est facturé plus tard à une personne sans l’appli.';
 
   @override
-  String get gigDelSupportDeciding => 'get.ride support is deciding';
+  String get gigDelSupportDeciding => 'L’assistance get.ride décide';
 
   @override
   String get gigDelSupportDecidingBody =>
-      'The sender didn’t answer in time. Support calls you; don’t keep the parcel.';
+      'L’expéditeur n’a pas répondu à temps. L’assistance vous appelle ; ne gardez pas le colis.';
 
   @override
   String gigDelNoAnswer(String sender, String min) {
-    return 'No answer from $sender in $min min: get.ride support is told and decides. You don’t keep the parcel.';
+    return 'Pas de réponse de $sender en $min min : l’assistance get.ride est prévenue et décide. Vous ne gardez pas le colis.';
   }
 
   @override
-  String get gigDelStartTheReturn => 'Start the return';
+  String get gigDelStartTheReturn => 'Lancer le retour';
 
   @override
   String gigDelSendBackTo(String sender) {
-    return 'Send it back to $sender';
+    return 'Le renvoyer à $sender';
   }
 
   @override
-  String get gigDelWhy => 'Why?';
+  String get gigDelWhy => 'Pourquoi ?';
 
   @override
-  String get gigDelReasonWrong => 'Wrong item';
+  String get gigDelReasonWrong => 'Mauvais objet';
 
   @override
-  String get gigDelReasonDamaged => 'Damaged';
+  String get gigDelReasonDamaged => 'Endommagé';
 
   @override
-  String get gigDelReasonDontWant => 'Don’t want it';
+  String get gigDelReasonDontWant => 'Je n’en veux pas';
 
   @override
-  String get gigDelReasonOther => 'Other';
+  String get gigDelReasonOther => 'Autre';
 
   @override
   String gigDelYouPayReturn(String amount) {
-    return 'You pay the return: $amount';
+    return 'Vous payez le retour : $amount';
   }
 
   @override
   String gigDelSenderPaysReturn(String sender, String amount) {
-    return '$sender pays the return: $amount';
+    return '$sender paie le retour : $amount';
   }
 
   @override
   String get gigDelAsAgreedPaid =>
-      'As agreed when the parcel was sent. Paid before it leaves.';
+      'Comme convenu à l’envoi du colis. Payé avant le départ.';
 
   @override
   String gigDelAsAgreedSender(String sender) {
-    return 'As agreed when the parcel was sent. $sender confirms and pays before it leaves.';
+    return 'Comme convenu à l’envoi du colis. $sender confirme et paie avant le départ.';
   }
 
   @override
-  String get gigDelHowYouPay => 'How you pay';
+  String get gigDelHowYouPay => 'Comment vous payez';
 
   @override
-  String get gigDelPayNowLink => 'Pay now by link';
+  String get gigDelPayNowLink => 'Payer maintenant par lien';
 
   @override
-  String get gigDelCashToDriver => 'Cash to the driver';
+  String get gigDelCashToDriver => 'En espèces au chauffeur';
 
   @override
   String get gigDelCashNote =>
-      'Hand the cash to the driver. The driver confirms it in the app and you confirm it on your link, so there’s a record on both sides.';
+      'Remettez l’argent au chauffeur. Le chauffeur le confirme dans l’appli et vous le confirmez sur votre lien, pour une trace des deux côtés.';
 
   @override
   String gigDelImSendingBack(String sender) {
-    return 'I’m sending it back to $sender';
+    return 'Je le renvoie à $sender';
   }
 
   @override
   String gigDelSendBackSub(String place) {
-    return 'To $place, in the same condition I received it.';
+    return 'À $place, dans l’état où je l’ai reçu.';
   }
 
   @override
   String gigDelSendBackSubPay(String place, String amount) {
-    return 'To $place, in the same condition I received it. I pay $amount before it leaves.';
+    return 'À $place, dans l’état où je l’ai reçu. Je paie $amount avant le départ.';
   }
 
   @override
   String gigDelSendBackPay(String amount) {
-    return 'Send it back and pay $amount';
+    return 'Le renvoyer et payer $amount';
   }
 
   @override
-  String get gigDelSendBack => 'Send it back';
+  String get gigDelSendBack => 'Le renvoyer';
 
   @override
-  String get gigSetSavedTitle => 'Settings saved';
+  String get gigSetSavedTitle => 'Paramètres enregistrés';
 
   @override
   String get gigSetSavedBody =>
-      'Your myGiG settings are saved and used from your next myGiG ride.';
+      'Vos paramètres myGiG sont enregistrés et appliqués dès votre prochaine course myGiG.';
 
   @override
-  String get gigSetTitle => 'myGiG settings';
+  String get gigSetTitle => 'Paramètres myGiG';
 
   @override
-  String get gigSetSave => 'Save';
+  String get gigSetSave => 'Enregistrer';
 
   @override
   String get gigSetIntro =>
-      'Your own prices and display for myGiG rides. They apply to every myGiG ride you take, and passengers see them before they accept.';
+      'Vos propres prix et affichage pour les courses myGiG. Ils s’appliquent à chaque course myGiG que vous prenez, et les passagers les voient avant d’accepter.';
 
   @override
   String gigSetPlan(String plan) {
-    return 'Your myGiG plan: $plan';
+    return 'Votre forfait myGiG : $plan';
   }
 
   @override
-  String get gigSetPlanOwnRate => 'A rate get.ride set for you. ';
+  String get gigSetPlanOwnRate => 'Un tarif fixé pour vous par get.ride. ';
 
   @override
-  String get gigSetFare => 'Fare';
+  String get gigSetFare => 'Tarif';
 
   @override
-  String get gigSetFareGetride => 'get.ride myGiG fare';
+  String get gigSetFareGetride => 'Tarif myGiG get.ride';
 
   @override
-  String get gigSetFareOwn => 'My own fare';
+  String get gigSetFareOwn => 'Mon propre tarif';
 
   @override
-  String get gigSetFareOwnSub => 'Set your own prices below';
+  String get gigSetFareOwnSub => 'Définissez vos propres prix ci-dessous';
 
   @override
-  String get gigSetBaseFare => 'Base fare (RM)';
+  String get gigSetBaseFare => 'Prise en charge (RM)';
 
   @override
-  String get gigSetPerKmRm => 'Per km (RM)';
+  String get gigSetPerKmRm => 'Par km (RM)';
 
   @override
-  String get gigSetPerMinRm => 'Per minute (RM)';
+  String get gigSetPerMinRm => 'Par minute (RM)';
 
   @override
-  String get gigSetMinFare => 'Minimum fare (RM)';
+  String get gigSetMinFare => 'Tarif minimum (RM)';
 
   @override
-  String get gigSetLugSmall => 'Small, each (RM)';
+  String get gigSetLugSmall => 'Petit, chacun (RM)';
 
   @override
-  String get gigSetLugMedium => 'Medium, each (RM)';
+  String get gigSetLugMedium => 'Moyen, chacun (RM)';
 
   @override
-  String get gigSetLugLarge => 'Large, each (RM)';
+  String get gigSetLugLarge => 'Grand, chacun (RM)';
 
   @override
-  String get gigSetFreeBags => 'Free bags';
+  String get gigSetFreeBags => 'Bagages gratuits';
 
   @override
-  String get gigSetAmountRm => 'Amount (RM)';
+  String get gigSetAmountRm => 'Montant (RM)';
 
   @override
-  String get gigSetApproachFreeKm => 'Free for the first (km)';
+  String get gigSetApproachFreeKm => 'Gratuit pour les premiers (km)';
 
   @override
-  String get gigSetBusyNight => 'Night (%)';
+  String get gigSetBusyNight => 'Nuit (%)';
 
   @override
-  String get gigSetBusyPeak => 'Peak (RM)';
+  String get gigSetBusyPeak => 'Heure de pointe (RM)';
 
   @override
-  String get gigSetBusyWeekend => 'Weekend (%)';
+  String get gigSetBusyWeekend => 'Week-end (%)';
 
   @override
-  String get gigSetWaitFree => 'Free at the pickup (min)';
+  String get gigSetWaitFree => 'Gratuit à la prise en charge (min)';
 
   @override
-  String get gigSetWaitPerMin => 'Then per minute (RM)';
+  String get gigSetWaitPerMin => 'Puis par minute (RM)';
 
   @override
-  String get gigSetFeeRm => 'Fee (RM)';
+  String get gigSetFeeRm => 'Frais (RM)';
 
   @override
-  String get gigSetHireHour => 'Per hour (RM)';
+  String get gigSetHireHour => 'Par heure (RM)';
 
   @override
-  String get gigSetHireDay => 'Per day, 10 h (RM)';
+  String get gigSetHireDay => 'Par jour, 10 h (RM)';
 
   @override
-  String get gigSetHireWeek => 'Per week, 5 days (RM)';
+  String get gigSetHireWeek => 'Par semaine, 5 jours (RM)';
 
   @override
-  String get gigSetHireMonth => 'Per month (RM)';
+  String get gigSetHireMonth => 'Par mois (RM)';
 
   @override
-  String get gigSetHireOvertime => 'Overtime per hour (RM)';
+  String get gigSetHireOvertime => 'Heure supplémentaire (RM)';
 
   @override
-  String get gigSetHireOvernight => 'Overnight allowance (RM)';
+  String get gigSetHireOvernight => 'Indemnité de nuit (RM)';
 
   @override
   String gigSetFareLimits(
@@ -1350,63 +1361,64 @@ class AppLocalizationsFr extends AppLocalizations {
     String perMin,
     String min,
   ) {
-    return 'Allowed by get.ride: base up to $base, per km $perKmMin to $perKmMax, per minute up to $perMin, minimum up to $min.';
+    return 'Autorisé par get.ride : base jusqu’à $base, par km de $perKmMin à $perKmMax, par minute jusqu’à $perMin, minimum jusqu’à $min.';
   }
 
   @override
   String gigSetFareFixed(String fare) {
-    return 'Your partner type uses the fare set by get.ride: $fare.';
+    return 'Votre type de partenaire utilise le tarif fixé par get.ride : $fare.';
   }
 
   @override
-  String get gigSetLuggage => 'Luggage charges';
+  String get gigSetLuggage => 'Frais de bagages';
 
   @override
   String gigSetLugNote(String amount) {
-    return 'Set a size to 0 to carry it free. Free bags are taken off the cheapest sizes first. At most $amount a bag (set by get.ride).';
+    return 'Mettez une taille à 0 pour la transporter gratuitement. Les bagages gratuits sont déduits des tailles les moins chères d’abord. Au maximum $amount par bagage (fixé par get.ride).';
   }
 
   @override
-  String get gigSetApproach => 'Coming to the pickup';
+  String get gigSetApproach => 'Trajet vers la prise en charge';
 
   @override
   String get gigSetApproachOff =>
-      'get.ride doesn’t allow a charge for coming to the pickup here.';
+      'get.ride n’autorise pas de frais pour le trajet vers la prise en charge ici.';
 
   @override
   String get gigSetApproachIntro =>
-      'When the pickup isn’t where you are, you can charge for driving there.';
+      'Quand la prise en charge n’est pas là où vous êtes, vous pouvez facturer le trajet jusque-là.';
 
   @override
-  String get gigSetApproachNone => 'No charge';
+  String get gigSetApproachNone => 'Sans frais';
 
   @override
-  String get gigSetApproachNoneSub => 'Drive to the pickup for free';
+  String get gigSetApproachNoneSub => 'Aller à la prise en charge gratuitement';
 
   @override
-  String get gigSetApproachPerKm => 'Per km';
+  String get gigSetApproachPerKm => 'Par km';
 
   @override
   String get gigSetApproachPerKmSub =>
-      'A price for each km you drive to the pickup';
+      'Un prix pour chaque km parcouru jusqu’à la prise en charge';
 
   @override
-  String get gigSetApproachFixed => 'Fixed amount';
+  String get gigSetApproachFixed => 'Montant fixe';
 
   @override
-  String get gigSetApproachFixedSub => 'One amount, whatever the distance';
+  String get gigSetApproachFixedSub =>
+      'Un seul montant, quelle que soit la distance';
 
   @override
   String gigSetApproachMax(String amount) {
-    return 'Up to $amount per ride (set by get.ride). You can switch it off for any ride before you send it.';
+    return 'Jusqu’à $amount par course (fixé par get.ride). Vous pouvez le désactiver pour n’importe quelle course avant de l’envoyer.';
   }
 
   @override
-  String get gigSetBusy => 'Busy times';
+  String get gigSetBusy => 'Heures chargées';
 
   @override
   String get gigSetBusyOff =>
-      'get.ride has busy-time extras switched off here.';
+      'get.ride a désactivé les suppléments aux heures chargées ici.';
 
   @override
   String gigSetBusyNote(
@@ -1417,297 +1429,303 @@ class AppLocalizationsFr extends AppLocalizations {
     String pct,
     String amount,
   ) {
-    return 'Night $nightFrom to $nightTo, peak $peakFrom to $peakTo (set by get.ride). Up to $pct% or $amount.';
+    return 'Nuit de $nightFrom à $nightTo, pointe de $peakFrom à $peakTo (fixé par get.ride). Jusqu’à $pct % ou $amount.';
   }
 
   @override
-  String get gigSetBusyOffNote => 'Off: the same price all day.';
+  String get gigSetBusyOffNote => 'Désactivé : le même prix toute la journée.';
 
   @override
-  String get gigSetWaiting => 'Waiting';
+  String get gigSetWaiting => 'Attente';
 
   @override
-  String get gigSetWaitOffNote => 'Off: waiting is free.';
+  String get gigSetWaitOffNote => 'Désactivé : l’attente est gratuite.';
 
   @override
-  String get gigSetWaitGetride => 'get.ride waiting charge';
+  String get gigSetWaitGetride => 'Frais d’attente get.ride';
 
   @override
   String gigSetWaitRate(String free, String rate) {
-    return '$free min free, then $rate a minute';
+    return '$free min gratuites, puis $rate la minute';
   }
 
   @override
   String gigSetWaitRateFull(String free, String rate) {
-    return '$free min free, then $rate a minute.';
+    return '$free min gratuites, puis $rate la minute.';
   }
 
   @override
-  String get gigSetWaitOwn => 'My own waiting charge';
+  String get gigSetWaitOwn => 'Mes propres frais d’attente';
 
   @override
-  String get gigSetWaitOwnSub => 'Set your own below';
+  String get gigSetWaitOwnSub => 'Définissez les vôtres ci-dessous';
 
   @override
   String gigSetWaitLimit(String amount) {
-    return 'Allowed by get.ride: up to $amount a minute.';
+    return 'Autorisé par get.ride : jusqu’à $amount la minute.';
   }
 
   @override
   String get gigSetWaitStops =>
-      'Every minute waited at a stop is charged too. Cash and link passengers pay it at the end with the fare.';
+      'Chaque minute d’attente à un arrêt est aussi facturée. Les passagers en espèces ou par lien la paient à la fin avec le tarif.';
 
   @override
-  String get gigSetNoShow => 'No-show fee';
+  String get gigSetNoShow => 'Frais de non-présentation';
 
   @override
   String gigSetNoShowMax(String amount) {
-    return 'Up to $amount (set by get.ride).';
+    return 'Jusqu’à $amount (fixé par get.ride).';
   }
 
   @override
-  String get gigSetCancel => 'Cancellation fee';
+  String get gigSetCancel => 'Frais d’annulation';
 
   @override
   String get gigSetCancelOff =>
-      'get.ride has cancellation fees switched off for myGiG.';
+      'get.ride a désactivé les frais d’annulation pour myGiG.';
 
   @override
   String gigSetCancelNote(String min, String amount) {
-    return 'When the passenger cancels more than $min min after accepting. Up to $amount (set by get.ride).';
+    return 'Quand le passager annule plus de $min min après avoir accepté. Jusqu’à $amount (fixé par get.ride).';
   }
 
   @override
-  String get gigSetFeesWho => 'Who can be charged these fees';
+  String get gigSetFeesWho => 'Qui peut être facturé de ces frais';
 
   @override
   String get gigSetFeesWhoBody =>
-      'Only registered passengers paying in the app (GET.wallet, Family or business). Passengers without the app, or paying cash or by link, can’t be charged after the fact, so they never get a cancellation or no-show fee.';
+      'Uniquement les passagers inscrits qui paient dans l’appli (GET.wallet, Family ou professionnel). Les passagers sans l’appli, ou qui paient en espèces ou par lien, ne peuvent pas être facturés après coup ; ils n’ont donc jamais de frais d’annulation ni de non-présentation.';
 
   @override
-  String get gigSetBlocked => 'Blocked numbers';
+  String get gigSetBlocked => 'Numéros bloqués';
 
   @override
-  String get gigSetBlockedNone => 'No blocked numbers.';
+  String get gigSetBlockedNone => 'Aucun numéro bloqué.';
 
   @override
-  String get gigSetBlockedSub => 'No myGiG rides from this number';
+  String get gigSetBlockedSub => 'Aucune course myGiG depuis ce numéro';
 
   @override
-  String get gigSetUnblock => 'Unblock';
+  String get gigSetUnblock => 'Débloquer';
 
   @override
-  String get gigSetPriceShows => 'How the price shows';
+  String get gigSetPriceShows => 'Affichage du prix';
 
   @override
-  String get gigSetShowTax => 'Show service tax as its own line';
+  String get gigSetShowTax =>
+      'Afficher la taxe de service sur une ligne à part';
 
   @override
   String get gigSetShowTaxSub =>
-      'Off: one price that includes the tax. The tax is still charged and recorded.';
+      'Désactivé : un prix unique taxe incluse. La taxe est toujours facturée et enregistrée.';
 
   @override
-  String get gigSetRoundUp => 'Round up to whole ringgit';
+  String get gigSetRoundUp => 'Arrondir au ringgit supérieur';
 
   @override
-  String get gigSetRoundUpOn => 'RM16.37 shows as RM17';
+  String get gigSetRoundUpOn => 'RM16.37 s’affiche RM17';
 
   @override
-  String get gigSetRoundUpOff => 'Off: RM16.37 shows as RM16.37';
+  String get gigSetRoundUpOff => 'Désactivé : RM16.37 s’affiche RM16.37';
 
   @override
-  String get gigSetExample => 'Example: a 6.6 km trip, about 16 min';
+  String get gigSetExample => 'Exemple : un trajet de 6,6 km, environ 16 min';
 
   @override
-  String get gigSetServiceTax => 'Service tax';
+  String get gigSetServiceTax => 'Taxe de service';
 
   @override
-  String get gigSetRoundedUp => 'Rounded up';
+  String get gigSetRoundedUp => 'Arrondi';
 
   @override
-  String get gigSetIncludesTax => 'Price includes service tax';
+  String get gigSetIncludesTax => 'Prix taxe de service incluse';
 
   @override
-  String get gigSetPassengerPays => 'Passenger pays';
+  String get gigSetPassengerPays => 'Le passager paie';
 
   @override
   String gigSetFrom(String amount) {
-    return 'from $amount';
+    return 'à partir de $amount';
   }
 
   @override
   String gigSetUpTo(String amount) {
-    return 'up to $amount';
+    return 'jusqu’à $amount';
   }
 
   @override
-  String get gigSetHire => 'Hire by time';
+  String get gigSetHire => 'Location à la durée';
 
   @override
   String get gigSetHireIntro =>
-      'What you offer, and your rates. Passengers hire you by the hour, day, week or month.';
+      'Ce que vous proposez, et vos tarifs. Les passagers vous louent à l’heure, à la journée, à la semaine ou au mois.';
 
   @override
-  String get gigSetHireGetride => 'get.ride hire rates';
+  String get gigSetHireGetride => 'Tarifs de location get.ride';
 
   @override
-  String get gigSetHireOwn => 'My own hire rates';
+  String get gigSetHireOwn => 'Mes propres tarifs de location';
 
   @override
-  String get gigSetHireOwnSub => 'Set them below';
+  String get gigSetHireOwnSub => 'Définissez-les ci-dessous';
 
   @override
   String gigSetHireLimits(String hour, String day, String week, String month) {
-    return 'Allowed by get.ride: an hour $hour, a day $day, a week $week, a month $month. km included, the extra km price and the limits are set by get.ride.';
+    return 'Autorisé par get.ride : une heure $hour, une journée $day, une semaine $week, un mois $month. Les km inclus, le prix du km supplémentaire et les limites sont fixés par get.ride.';
   }
 
   @override
-  String get gigSetNeedWeekdays => 'Choose the working days.';
+  String get gigSetNeedWeekdays => 'Choisissez les jours de travail.';
 
   @override
   String get gigSetLinkNeedsPhoneBooking =>
-      'Paying by link needs the passenger’s phone: they pay before the booking is confirmed.';
+      'Le paiement par lien nécessite le téléphone du passager : il paie avant la confirmation de la réservation.';
 
   @override
-  String get gigSetBlockedNumberDot => 'You blocked this number.';
+  String get gigSetBlockedNumberDot => 'Vous avez bloqué ce numéro.';
 
   @override
-  String get gigSetLinkNeedsPhone => 'Pay by link needs the passenger’s phone.';
+  String get gigSetLinkNeedsPhone =>
+      'Le paiement par lien nécessite le téléphone du passager.';
 
   @override
-  String get gigSetEnterPhone => 'Enter the passenger’s phone number.';
+  String get gigSetEnterPhone =>
+      'Saisissez le numéro de téléphone du passager.';
 
   @override
-  String get gigSetFinishPhone => 'Finish the phone number, or clear it.';
+  String get gigSetFinishPhone =>
+      'Terminez le numéro de téléphone, ou effacez-le.';
 
   @override
   String get gigSetEnterName =>
-      'Enter the passenger’s name: this number isn’t registered.';
+      'Saisissez le nom du passager : ce numéro n’est pas inscrit.';
 
   @override
-  String get gigSetPricing => 'Working out the price…';
+  String get gigSetPricing => 'Calcul du prix…';
 
   @override
-  String get gigSetChooseWay => 'Choose how the passenger accepts the fare.';
+  String get gigSetChooseWay =>
+      'Choisissez comment le passager accepte le tarif.';
 
   @override
-  String get gigSetCurrentLocation => 'Current location';
+  String get gigSetCurrentLocation => 'Position actuelle';
 
   @override
-  String get gigSetSearchPlace => 'Search another place';
+  String get gigSetSearchPlace => 'Chercher un autre lieu';
 
   @override
   String get gigSetSearchPlaceSub =>
-      'For example, meeting the passenger at a mall entrance';
+      'Par exemple, retrouver le passager à l’entrée d’un centre commercial';
 
   @override
-  String get gigSetPickupLocation => 'Pickup location';
+  String get gigSetPickupLocation => 'Lieu de prise en charge';
 
   @override
-  String get gigSetWhereTo => 'Where to?';
+  String get gigSetWhereTo => 'Où allez-vous ?';
 
   @override
-  String get gigSetAddAStop => 'Add a stop';
+  String get gigSetAddAStop => 'Ajouter un arrêt';
 
   @override
-  String get gigSetAsDirected => 'No drop-off · as directed';
+  String get gigSetAsDirected => 'Pas de destination · selon les indications';
 
   @override
-  String get gigSetDemoPassenger => 'myGiG passenger';
+  String get gigSetDemoPassenger => 'Passager myGiG';
 
   @override
-  String get gigSetDemoTitle => 'Accepted (demo)';
+  String get gigSetDemoTitle => 'Accepté (démo)';
 
   @override
   String gigSetDemoBody(String name, String amount) {
-    return '$name accepted $amount. In the demo nothing is sent or texted; the trip now plays out on this phone.';
+    return '$name a accepté $amount. Dans la démo, rien n’est envoyé ; le trajet se déroule maintenant sur ce téléphone.';
   }
 
   @override
   String get gigSetSearchOrTap =>
-      'Search, or tap the map where the passenger is going.';
+      'Cherchez, ou touchez la carte là où va le passager.';
 
   @override
-  String get gigSetOrHire => 'Or hire by time';
+  String get gigSetOrHire => 'Ou louer à la durée';
 
   @override
-  String get gigSetFindingYou => 'Finding where you are…';
+  String get gigSetFindingYou => 'Localisation en cours…';
 
   @override
-  String get gigSetPickupHere => 'Pickup · your current location';
+  String get gigSetPickupHere => 'Prise en charge · votre position actuelle';
 
   @override
-  String get gigSetPickup => 'Pickup';
+  String get gigSetPickup => 'Prise en charge';
 
   @override
-  String get gigSetChangePickup => 'Change pickup';
+  String get gigSetChangePickup => 'Modifier la prise en charge';
 
   @override
   String gigSetNoPickupsAt(String place) {
-    return 'No myGiG pickups at $place';
+    return 'Aucune prise en charge myGiG à $place';
   }
 
   @override
   String gigSetNoDropsAt(String place) {
-    return 'No myGiG drop-offs at $place';
+    return 'Aucune dépose myGiG à $place';
   }
 
   @override
   String gigSetPlaceProblem(String reason) {
-    return '$reason Change it, or ask the passenger to book in the app.';
+    return '$reason Modifiez-le, ou demandez au passager de réserver dans l’appli.';
   }
 
   @override
   String gigSetStopN(String n) {
-    return 'Stop $n';
+    return 'Arrêt $n';
   }
 
   @override
   String gigSetRemoveStop(String n) {
-    return 'Remove stop $n';
+    return 'Supprimer l’arrêt $n';
   }
 
   @override
-  String get gigSetDirectedSub => 'The passenger tells you where to go';
+  String get gigSetDirectedSub => 'Le passager vous indique où aller';
 
   @override
-  String get gigSetDropOff => 'Drop-off';
+  String get gigSetDropOff => 'Destination';
 
   @override
-  String get gigSetChangeDrop => 'Change drop-off';
+  String get gigSetChangeDrop => 'Modifier la destination';
 
   @override
-  String get gigSetAddStop => 'Add stop';
+  String get gigSetAddStop => 'Ajouter un arrêt';
 
   @override
   String gigSetMaxStops(String n) {
-    return 'Up to $n stops.';
+    return 'Jusqu’à $n arrêts.';
   }
 
   @override
-  String get gigSetRoundTrip => 'Round trip';
+  String get gigSetRoundTrip => 'Aller-retour';
 
   @override
-  String get gigSetRoundTripSub => 'Back to the pickup at the end';
+  String get gigSetRoundTripSub =>
+      'Retour au point de prise en charge à la fin';
 
   @override
   String gigSetLongRound(String min) {
-    return 'Long round trip: about $min min';
+    return 'Long aller-retour : environ $min min';
   }
 
   @override
   String get gigSetLongRoundSub =>
-      'Hourly hire may suit better: the passenger keeps you by the hour.';
+      'La location à l’heure peut mieux convenir : le passager vous garde à l’heure.';
 
   @override
-  String get gigSetSwitch => 'Switch';
+  String get gigSetSwitch => 'Changer';
 
   @override
-  String get gigSetFindingRoute => 'Finding the route…';
+  String get gigSetFindingRoute => 'Recherche de l’itinéraire…';
 
   @override
   String gigSetKmIncluded(String km, String length) {
-    return '$km km included · $length';
+    return '$km km inclus · $length';
   }
 
   @override
@@ -1717,7 +1735,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String gigSetDaysN(String n) {
-    return '$n days';
+    return '$n jours';
   }
 
   @override
@@ -1726,688 +1744,695 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigSetGuardTitle => 'Much higher than the app price';
+  String get gigSetGuardTitle => 'Bien plus cher que le prix de l’appli';
 
   @override
   String gigSetGuardBody(String amount) {
-    return 'The same trip is about $amount in the get.ride app. The passenger sees that price too.';
+    return 'Le même trajet coûte environ $amount dans l’appli get.ride. Le passager voit aussi ce prix.';
   }
 
   @override
-  String get gigSetChargeApproach => 'Charge for coming to the pickup';
+  String get gigSetChargeApproach =>
+      'Facturer le trajet vers la prise en charge';
 
   @override
   String gigSetApproachLine(String km, String amount) {
-    return '$km km from where you are · $amount';
+    return '$km km de votre position · $amount';
   }
 
   @override
   String get gigSetFixedHire =>
-      'A fixed package price. Overtime and extra km are added at the end of each day; tolls and parking too.';
+      'Un prix forfaitaire fixe. Les heures supplémentaires et les km en plus sont ajoutés à la fin de chaque journée ; les péages et le stationnement aussi.';
 
   @override
   String get gigSetFixedTrip =>
-      'A fixed price for the passenger. Tolls and parking are added at the end.';
+      'Un prix fixe pour le passager. Les péages et le stationnement sont ajoutés à la fin.';
 
   @override
-  String get gigSetPassengers => 'Passengers';
+  String get gigSetPassengers => 'Passagers';
 
   @override
-  String get gigSetLuggageTitle => 'Luggage';
+  String get gigSetLuggageTitle => 'Bagages';
 
   @override
   String gigSetBagsFree(String n) {
-    return '$n free · ';
+    return '$n gratuits · ';
   }
 
   @override
   String gigSetBagEach(String amount) {
-    return '+$amount each';
+    return '+$amount chacun';
   }
 
   @override
-  String get gigSetBagFree => 'Free';
+  String get gigSetBagFree => 'Gratuit';
 
   @override
-  String get gigSetPassenger => 'Passenger';
+  String get gigSetPassenger => 'Passager';
 
   @override
-  String get gigSetPhoneRequired => 'Phone required';
+  String get gigSetPhoneRequired => 'Téléphone obligatoire';
 
   @override
-  String get gigSetPhoneOptional => 'Phone optional';
+  String get gigSetPhoneOptional => 'Téléphone facultatif';
 
   @override
-  String get gigSetPhone => 'Phone';
+  String get gigSetPhone => 'Téléphone';
 
   @override
-  String get gigSetPhoneOpt => 'Phone (optional)';
+  String get gigSetPhoneOpt => 'Téléphone (facultatif)';
 
   @override
-  String get gigSetUse => 'Use';
+  String get gigSetUse => 'Utiliser';
 
   @override
-  String get gigSetNameRequired => 'Passenger name (required)';
+  String get gigSetNameRequired => 'Nom du passager (obligatoire)';
 
   @override
-  String get gigSetPayment => 'Payment';
+  String get gigSetPayment => 'Paiement';
 
   @override
   String gigSetPaidBy(String name) {
-    return 'Paid by $name';
+    return 'Payé par $name';
   }
 
   @override
   String gigSetFamilyBody(String name, String left) {
-    return 'From $name’s GET.wallet, within the passenger’s Family limit$left. They accept in the app.';
+    return 'Depuis le GET.wallet de $name, dans la limite Family du passager$left. Il accepte dans l’appli.';
   }
 
   @override
   String gigSetFamilyLeft(String amount) {
-    return ' ($amount left this month)';
+    return ' ($amount restants ce mois-ci)';
   }
 
   @override
-  String get gigSetBusiness => 'Business';
+  String get gigSetBusiness => 'Professionnel';
 
   @override
   String get gigSetBusinessBody =>
-      'Charged to the business account, on its own settlement.';
+      'Facturé au compte professionnel, sur son propre règlement.';
 
   @override
   String get gigSetLinkNote =>
-      'The passenger pays on their phone by card, FPX or DuitNow when the trip ends. If they don’t, take cash.';
+      'Le passager paie sur son téléphone par carte, FPX ou DuitNow à la fin du trajet. S’il ne le fait pas, prenez des espèces.';
 
   @override
-  String get gigSetNotOffered => 'Not offered';
+  String get gigSetNotOffered => 'Non proposé';
 
   @override
-  String get gigSetHowAccept => 'How they accept the fare';
+  String get gigSetHowAccept => 'Comment il accepte le tarif';
 
   @override
   String get gigSetNoPhoneNote =>
-      'With no phone, the fare can only be shown on this phone, and no receipt or trip link is sent.';
+      'Sans téléphone, le tarif ne peut être affiché que sur ce téléphone, et aucun reçu ni lien de trajet n’est envoyé.';
 
   @override
-  String get gigSetQuickTrips => 'Quick trips';
+  String get gigSetQuickTrips => 'Trajets rapides';
 
   @override
-  String get gigSetChecking => 'Checking when the number is complete…';
+  String get gigSetChecking => 'Vérification une fois le numéro complet…';
 
   @override
-  String get gigSetBlockedNumber => 'You blocked this number';
+  String get gigSetBlockedNumber => 'Vous avez bloqué ce numéro';
 
   @override
-  String get gigSetRegistered => 'Registered passenger';
+  String get gigSetRegistered => 'Passager inscrit';
 
   @override
-  String get gigSetNotRegistered => 'Not registered';
+  String get gigSetNotRegistered => 'Non inscrit';
 
   @override
   String gigSetRepeat(String n) {
-    return '$n myGiG rides from this number this week';
+    return '$n courses myGiG depuis ce numéro cette semaine';
   }
 
   @override
   String get gigSetRepeatBody =>
-      'get.ride shows this to the admin. A regular passenger can book you in the app with your QR.';
+      'get.ride le signale à l’administrateur. Un passager régulier peut vous réserver dans l’appli avec votre QR.';
 
   @override
-  String get gigSetFewer => 'Fewer';
+  String get gigSetFewer => 'Moins';
 
   @override
-  String get gigSetMore => 'More';
+  String get gigSetMore => 'Plus';
 
   @override
-  String get gigSetChooseAccept => 'Choose how they accept';
+  String get gigSetChooseAccept => 'Choisissez comment il accepte';
 
   @override
   String gigSetSendBooking(String when) {
-    return 'Send booking for $when';
+    return 'Envoyer la réservation pour $when';
   }
 
   @override
-  String get gigSetSendToTheirApp => 'Send to their app';
+  String get gigSetSendToTheirApp => 'Envoyer à son appli';
 
   @override
   String gigSetSendToNamedApp(String name) {
-    return 'Send to $name’s app';
+    return 'Envoyer à l’appli de $name';
   }
 
   @override
-  String get gigSetSendWhatsApp => 'Send WhatsApp link';
+  String get gigSetSendWhatsApp => 'Envoyer le lien WhatsApp';
 
   @override
-  String get gigSetSendSms => 'Send SMS link';
+  String get gigSetSendSms => 'Envoyer le lien SMS';
 
   @override
-  String get gigSetShowPassenger => 'Show the passenger';
+  String get gigSetShowPassenger => 'Montrer au passager';
 
   @override
-  String get gigSetStopOne => '1 stop';
+  String get gigSetStopOne => '1 arrêt';
 
   @override
   String gigSetStopsN(String n) {
-    return '$n stops';
+    return '$n arrêts';
   }
 
   @override
-  String get gigSetRoundTripLower => 'round trip';
+  String get gigSetRoundTripLower => 'aller-retour';
 
   @override
-  String get gigSetHoursADay => 'Hours a day';
+  String get gigSetHoursADay => 'Heures par jour';
 
   @override
   String gigSetHoursN(String n) {
-    return '$n hours';
+    return '$n heures';
   }
 
   @override
-  String get gigSetWorkingDays => 'Working days';
+  String get gigSetWorkingDays => 'Jours de travail';
 
   @override
-  String get gigSetHoursLabel => 'Hours';
+  String get gigSetHoursLabel => 'Heures';
 
   @override
-  String get gigSetDaysInRow => 'Days in a row';
+  String get gigSetDaysInRow => 'Jours consécutifs';
 
   @override
-  String get gigSetWeeks => 'Weeks';
+  String get gigSetWeeks => 'Semaines';
 
   @override
-  String get gigSetMonths => 'Months';
+  String get gigSetMonths => 'Mois';
 
   @override
-  String get gigSetOvernight => 'Overnight trip';
+  String get gigSetOvernight => 'Trajet avec nuitée';
 
   @override
   String gigSetOvernightSub(String amount) {
-    return '$amount a night for your stay away from home';
+    return '$amount par nuit pour votre séjour hors de chez vous';
   }
 
   @override
   String get gigSetHolidays =>
-      'Public holidays in the period are skipped (set by get.ride).';
+      'Les jours fériés de la période sont exclus (fixé par get.ride).';
 
   @override
   String gigSetIncludesKmFuel(String km) {
-    return 'Includes $km km and fuel. ';
+    return 'Comprend $km km et le carburant. ';
   }
 
   @override
   String gigSetAfterThat(String overtime, String extraKm) {
-    return 'After that: overtime $overtime an hour, extra km $extraKm.';
+    return 'Ensuite : heure supplémentaire $overtime l’heure, km en plus $extraKm.';
   }
 
   @override
-  String get gigSetEveryDay => ' You drive every day of the booking.';
+  String get gigSetEveryDay => ' Vous conduisez chaque jour de la réservation.';
 
   @override
-  String get gigSetNow => 'Now';
+  String get gigSetNow => 'Maintenant';
 
   @override
-  String get gigSetLater => 'Later';
+  String get gigSetLater => 'Plus tard';
 
   @override
-  String get gigSetStartsOn => 'Starts on';
+  String get gigSetStartsOn => 'Commence le';
 
   @override
-  String get gigSetOtherDate => 'Other date';
+  String get gigSetOtherDate => 'Autre date';
 
   @override
-  String get gigSetStartDate => 'Start date';
+  String get gigSetStartDate => 'Date de début';
 
   @override
-  String get gigSetDayPassed => 'That day has passed. Choose a later date.';
+  String get gigSetDayPassed =>
+      'Ce jour est passé. Choisissez une date ultérieure.';
 
   @override
   String gigSetAheadDays(String n) {
-    return 'Bookings go up to $n days ahead.';
+    return 'Les réservations sont possibles jusqu’à $n jours à l’avance.';
   }
 
   @override
-  String get gigSetStartTime => 'Start time';
+  String get gigSetStartTime => 'Heure de début';
 
   @override
   String gigSetTermsFrom(String when) {
-    return 'from $when';
+    return 'à partir du $when';
   }
 
   @override
   String gigSetTermsIncludes(String km) {
-    return 'Includes $km km. Overtime and extra km are added each day.';
+    return 'Comprend $km km. Les heures supplémentaires et les km en plus sont ajoutés chaque jour.';
   }
 
   @override
-  String get gigSetTermsByLink => ' by link';
+  String get gigSetTermsByLink => ' par lien';
 
   @override
   String gigSetTermsDeposit(String amount, String how, String balance) {
-    return 'Deposit $amount now$how; the balance $balance before day 1.';
+    return 'Acompte de $amount maintenant$how ; le solde de $balance avant le jour 1.';
   }
 
   @override
   String gigSetTermsFull(String amount, String how) {
-    return '$amount in full now$how.';
+    return '$amount en totalité maintenant$how.';
   }
 
   @override
   String gigSetTermsLinkFirst(String amount) {
-    return '$amount by link now: the booking is confirmed once it is paid.';
+    return '$amount par lien maintenant : la réservation est confirmée une fois payée.';
   }
 
   @override
   String gigSetTermsStart(String amount) {
-    return '$amount is charged when your driver starts.';
+    return '$amount est facturé quand votre chauffeur commence.';
   }
 
   @override
   String get gigSetTermsBusiness =>
-      'On your business account’s monthly invoice.';
+      'Sur la facture mensuelle de votre compte professionnel.';
 
   @override
-  String get gigSetTermsMygig => 'Paid as a myGiG ride.';
+  String get gigSetTermsMygig => 'Payé comme une course myGiG.';
 
   @override
   String gigSetTermsFreeCancel(String when) {
-    return 'Free to cancel until $when; after that what you paid now is kept.';
+    return 'Annulation gratuite jusqu’au $when ; après, ce que vous avez payé maintenant est conservé.';
   }
 
   @override
-  String get gigSetNotOfferedTitle => 'myGiG isn’t offered here';
+  String get gigSetNotOfferedTitle => 'myGiG n’est pas proposé ici';
 
   @override
   String get gigSetNotOfferedBody =>
-      'myGiG isn’t offered for your Partner Service type here.';
+      'myGiG n’est pas proposé pour votre type de service partenaire ici.';
 
   @override
   String get gigSetSheetIntro =>
-      'A passenger stopped you. Do they have the get.ride app with them?';
+      'Un passager vous a arrêté. A-t-il l’appli get.ride sur lui ?';
 
   @override
-  String get gigSetSheetQr => 'Yes, show my booking QR';
+  String get gigSetSheetQr => 'Oui, montrer mon QR de réservation';
 
   @override
-  String get gigSetSheetQrSub => 'They scan it and book you in their app';
+  String get gigSetSheetQrSub => 'Il le scanne et vous réserve dans son appli';
 
   @override
-  String get gigSetSheetEnter => 'No, I\'ll enter the trip';
+  String get gigSetSheetEnter => 'Non, je saisis le trajet';
 
   @override
-  String get gigSetSheetEnterSub => 'Set the trip and send them the fare';
+  String get gigSetSheetEnterSub => 'Définir le trajet et lui envoyer le tarif';
 
   @override
-  String get gigSetSheetDelivery => 'A delivery';
+  String get gigSetSheetDelivery => 'Une livraison';
 
   @override
-  String get gigSetSheetDeliverySub => 'Take a parcel to one or more people';
+  String get gigSetSheetDeliverySub =>
+      'Apporter un colis à une ou plusieurs personnes';
 
   @override
-  String get gigSetSheetDeliverySettings => 'Delivery settings';
+  String get gigSetSheetDeliverySettings => 'Paramètres de livraison';
 
   @override
   String get gigSetSheetDeliverySettingsSub =>
-      'Your rates, what you carry, waiting, returns';
+      'Vos tarifs, ce que vous transportez, l’attente, les retours';
 
   @override
   String get gigSetSheetSettingsSub =>
-      'Fare, luggage, busy times, waiting, no-show';
+      'Tarif, bagages, heures chargées, attente, non-présentation';
 
   @override
-  String get gigSetTodayOff => ' · Off for you';
+  String get gigSetTodayOff => ' · Désactivé pour vous';
 
   @override
   String gigSetTodayPass(String date) {
-    return ' · Pass until $date';
+    return ' · Pass jusqu’au $date';
   }
 
   @override
-  String get gigSetTodayNoPass => ' · No pass';
+  String get gigSetTodayNoPass => ' · Pas de pass';
 
   @override
-  String get gigSetPassReady => 'myGiG pass ready';
+  String get gigSetPassReady => 'Pass myGiG prêt';
 
   @override
   String gigSetPassPaid(String amount, String until, String time) {
-    return '$amount paid. Take myGiG rides until $until$time.';
+    return '$amount payé. Prenez des courses myGiG jusqu’au $until$time.';
   }
 
   @override
-  String get gigSetPassPeriodEnd => 'the end of the period';
+  String get gigSetPassPeriodEnd => 'la fin de la période';
 
   @override
-  String get gigSetPassMidnight => ', 11:59 pm';
+  String get gigSetPassMidnight => ', 23 h 59';
 
   @override
-  String get gigSetPassTitle => 'myGiG pass';
+  String get gigSetPassTitle => 'Pass myGiG';
 
   @override
-  String get gigSetPassNeed => 'To take myGiG rides you need a pass.';
+  String get gigSetPassNeed =>
+      'Pour prendre des courses myGiG, il vous faut un pass.';
 
   @override
   String gigSetPassFor(String length) {
-    return 'for $length';
+    return 'pour $length';
   }
 
   @override
   String get gigSetPassBody =>
-      'As many myGiG rides as you like until it ends. Daily limit and other rules still apply.';
+      'Autant de courses myGiG que vous voulez jusqu’à son expiration. La limite quotidienne et les autres règles s’appliquent toujours.';
 
   @override
-  String get gigSetPassOwnRate => ' This is a rate get.ride set for you.';
+  String get gigSetPassOwnRate =>
+      ' C’est un tarif fixé pour vous par get.ride.';
 
   @override
   String gigSetPassGet(String amount) {
-    return 'Get pass · $amount';
+    return 'Obtenir le pass · $amount';
   }
 
   @override
-  String get gigSetHotspotsTitle => 'myGiG hotspots';
+  String get gigSetHotspotsTitle => 'Points chauds myGiG';
 
   @override
-  String get gigSetWhereAreYou => 'Where are you?';
+  String get gigSetWhereAreYou => 'Où êtes-vous ?';
 
   @override
   String get gigSetTurnOnLocation =>
-      'Turn on location to see where myGiG passengers wave near you.';
+      'Activez la localisation pour voir où les passagers myGiG font signe près de vous.';
 
   @override
-  String get gigSetHotspotsOff => 'Hotspots aren’t shown here';
+  String get gigSetHotspotsOff => 'Les points chauds ne sont pas affichés ici';
 
   @override
   String get gigSetHotspotsOffBody =>
-      'get.ride hasn’t turned on myGiG hotspots in this area.';
+      'get.ride n’a pas activé les points chauds myGiG dans cette zone.';
 
   @override
-  String get gigSetBusiestAreas => 'Busiest areas';
+  String get gigSetBusiestAreas => 'Zones les plus actives';
 
   @override
   String get gigSetNoAreas =>
-      'Not enough myGiG rides around you yet to show an area.';
+      'Pas encore assez de courses myGiG autour de vous pour afficher une zone.';
 
   @override
   String gigSetAreaRideOne(String weeks) {
-    return '1 myGiG ride in the last $weeks weeks';
+    return '1 course myGiG ces $weeks dernières semaines';
   }
 
   @override
   String gigSetAreaRides(String n, String weeks) {
-    return '$n myGiG rides in the last $weeks weeks';
+    return '$n courses myGiG ces $weeks dernières semaines';
   }
 
   @override
   String gigSetAreaNow(String n) {
-    return ', $n around this hour';
+    return ', $n vers cette heure-ci';
   }
 
   @override
   String gigSetAreaKm(String km) {
-    return ' · $km km away';
+    return ' · à $km km';
   }
 
   @override
   String gigSetDriveTo(String place) {
-    return 'Drive to $place';
+    return 'Aller à $place';
   }
 
   @override
-  String get gigSetBestHours => 'Best hours today';
+  String get gigSetBestHours => 'Meilleures heures aujourd’hui';
 
   @override
-  String get gigSetNoHours => 'Not enough myGiG rides here on this day yet.';
+  String get gigSetNoHours =>
+      'Pas encore assez de courses myGiG ici ce jour-là.';
 
   @override
   String gigSetHotspotsFoot(String weeks) {
-    return 'From myGiG rides around you in the last $weeks weeks. Counts only, no passenger details.';
+    return 'D’après les courses myGiG autour de vous ces $weeks dernières semaines. Uniquement des chiffres, aucune donnée de passager.';
   }
 
   @override
   String gigSetHourBarsLabel(String best) {
-    return 'myGiG rides by hour today. $best';
+    return 'Courses myGiG par heure aujourd’hui. $best';
   }
 
   @override
-  String get gigSetGoOnline => 'Go online for myGiG';
+  String get gigSetGoOnline => 'Passer en ligne pour myGiG';
 
   @override
   String get gigSetGoOnlineBody =>
-      'myGiG needs you online with your active vehicle. Turn on Online on the home screen, then tap myGiG again.';
+      'myGiG nécessite que vous soyez en ligne avec votre véhicule actif. Activez En ligne sur l’écran d’accueil, puis touchez à nouveau myGiG.';
 
   @override
-  String get gigSetVehicleTitle => 'myGiG needs an active vehicle';
+  String get gigSetVehicleTitle => 'myGiG nécessite un véhicule actif';
 
   @override
   String get gigSetVehicleLead =>
-      'myGiG is for the vehicle you are driving, so it needs a vehicle that is active for you.';
+      'myGiG concerne le véhicule que vous conduisez ; il faut donc un véhicule actif pour vous.';
 
   @override
   String gigSetVehicleTakeQ(String vehicle) {
-    return 'Drive $vehicle now?';
+    return 'Conduire $vehicle maintenant ?';
   }
 
   @override
   String gigSetVehicleUse(String vehicle) {
-    return 'Use $vehicle';
+    return 'Utiliser $vehicle';
   }
 
   @override
-  String get gigSetVehiclePick => 'Pick the one you are driving.';
+  String get gigSetVehiclePick => 'Choisissez celui que vous conduisez.';
 
   @override
-  String get gigSetVehicleChoose => 'Choose vehicle';
+  String get gigSetVehicleChoose => 'Choisir un véhicule';
 
   @override
-  String get gigSetYourVehicle => 'Your vehicle';
+  String get gigSetYourVehicle => 'Votre véhicule';
 
   @override
   String gigSetVehicleUnfinished(String vehicle, String step) {
-    return '$vehicle isn\'t set up yet: $step is still missing.';
+    return '$vehicle n’est pas encore configuré : il manque encore $step.';
   }
 
   @override
-  String get gigSetVehicleFinish => 'Finish vehicle';
+  String get gigSetVehicleFinish => 'Terminer le véhicule';
 
   @override
-  String get gigSetVehicleNone => 'None of yours can be driven yet.';
+  String get gigSetVehicleNone =>
+      'Aucun de vos véhicules ne peut encore être conduit.';
 
   @override
-  String get gigSetMyVehicles => 'My vehicles';
+  String get gigSetMyVehicles => 'Mes véhicules';
 
   @override
   String get gigSetVehicleAddMsg =>
-      'Add the vehicle you drive, or ask your fleet to assign you one.';
+      'Ajoutez le véhicule que vous conduisez, ou demandez à votre flotte de vous en attribuer un.';
 
   @override
-  String get gigSetVehicleAdd => 'Add a vehicle';
+  String get gigSetVehicleAdd => 'Ajouter un véhicule';
 
   @override
-  String get gigSetNotNow => 'Not now';
+  String get gigSetNotNow => 'Pas maintenant';
 
   @override
-  String get gigTripYourDriver => 'Your driver';
+  String get gigTripYourDriver => 'Votre chauffeur';
 
   @override
   String gigTripFrom(String place) {
-    return 'From $place';
+    return 'De $place';
   }
 
   @override
   String gigTripStop(String place) {
-    return 'Stop: $place';
+    return 'Arrêt : $place';
   }
 
   @override
   String gigTripTo(String place) {
-    return 'To $place';
+    return 'Vers $place';
   }
 
   @override
-  String get gigTripThePickup => 'the pickup';
+  String get gigTripThePickup => 'le point de prise en charge';
 
   @override
-  String get gigTripTheDropOff => 'the drop-off';
+  String get gigTripTheDropOff => 'la destination';
 
   @override
-  String get gigTripDecline => 'Decline';
+  String get gigTripDecline => 'Refuser';
 
   @override
-  String get gigTripFixedPrice => 'Fixed price';
+  String get gigTripFixedPrice => 'Prix fixe';
 
   @override
   String gigTripPayByCard(String amount) {
-    return 'Pay $amount by card, FPX or DuitNow';
+    return 'Payer $amount par carte, FPX ou DuitNow';
   }
 
   @override
-  String get gigTripCancelRide => 'Cancel ride';
+  String get gigTripCancelRide => 'Annuler la course';
 
   @override
-  String get gigTripKeepRide => 'Keep ride';
+  String get gigTripKeepRide => 'Garder la course';
 
   @override
-  String get gigTripCancelRideQ => 'Cancel this ride?';
+  String get gigTripCancelRideQ => 'Annuler cette course ?';
 
   @override
-  String get gigTripNoChargeToCancel => 'There’s no charge to cancel.';
+  String get gigTripNoChargeToCancel => 'L’annulation est gratuite.';
 
   @override
-  String get gigTripCancelBookingQ => 'Cancel this booking?';
+  String get gigTripCancelBookingQ => 'Annuler cette réservation ?';
 
   @override
-  String get gigTripKeepBooking => 'Keep booking';
+  String get gigTripKeepBooking => 'Garder la réservation';
 
   @override
-  String get gigTripCancelBooking => 'Cancel booking';
+  String get gigTripCancelBooking => 'Annuler la réservation';
 
   @override
   String gigTripKeptForDriver(String amount) {
-    return '$amount you paid is kept for the driver; the rest is refunded.';
+    return '$amount que vous avez payé est conservé pour le chauffeur ; le reste est remboursé.';
   }
 
   @override
   String get gigTripFreeToCancel =>
-      'It is free to cancel now. What you paid is refunded.';
+      'L’annulation est gratuite maintenant. Ce que vous avez payé est remboursé.';
 
   @override
   String get gigTripRequestEndedAskAgain =>
-      'This request has ended. Ask the driver to send it again.';
+      'Cette demande est terminée. Demandez au chauffeur de la renvoyer.';
 
   @override
-  String get gigTripYourTrip => 'Your trip';
+  String get gigTripYourTrip => 'Votre trajet';
 
   @override
-  String get gigTripDriverChanged => 'Driver changed';
+  String get gigTripDriverChanged => 'Chauffeur changé';
 
   @override
-  String get gigTripDriverKept => 'Driver kept';
+  String get gigTripDriverKept => 'Chauffeur conservé';
 
   @override
-  String get gigTripRideCancelled => 'Ride cancelled';
+  String get gigTripRideCancelled => 'Course annulée';
 
   @override
   String get gigTripNewDriverOnWay =>
-      'Your new driver is on the way. Check the plate before you get in.';
+      'Votre nouveau chauffeur est en route. Vérifiez la plaque avant de monter.';
 
   @override
   String get gigTripFirstDriverKeeps =>
-      'Your first driver keeps your ride. Nothing has changed.';
+      'Votre premier chauffeur garde votre course. Rien n’a changé.';
 
   @override
   String get gigTripCancelledNoCharge =>
-      'Your ride is cancelled with no charge. Anything you paid is refunded.';
+      'Votre course est annulée sans frais. Tout ce que vous avez payé est remboursé.';
 
   @override
   String get gigTripTotal => 'Total';
 
   @override
-  String get gigTripSendItAgain => 'Send it again';
+  String get gigTripSendItAgain => 'Renvoyer';
 
   @override
   String gigTripReceivedCash(String amount) {
-    return 'Received $amount in cash';
+    return '$amount reçu en espèces';
   }
 
   @override
-  String get gigTripSentAgain => 'Sent again';
+  String get gigTripSentAgain => 'Renvoyé';
 
   @override
   String gigTripSentTo(String who) {
-    return 'Sent to $who';
+    return 'Envoyé à $who';
   }
 
   @override
-  String get gigTripThePassenger => 'the passenger';
+  String get gigTripThePassenger => 'le passager';
 
   @override
-  String get gigTripCancel => 'Cancel';
+  String get gigTripCancel => 'Annuler';
 
   @override
   String gigTripPlaceToPlace(String from, String to) {
-    return '$from to $to';
+    return '$from à $to';
   }
 
   @override
   String gigTripPassengerOne(String count) {
-    return '$count passenger';
+    return '$count passager';
   }
 
   @override
   String gigTripPassengerMany(String count) {
-    return '$count passengers';
+    return '$count passagers';
   }
 
   @override
   String gigTripUsualPrice(String amount) {
-    return 'Usual app price about $amount';
+    return 'Prix habituel dans l’appli : environ $amount';
   }
 
   @override
-  String get gigTripRouteNotChanged => 'Route not changed';
+  String get gigTripRouteNotChanged => 'Itinéraire inchangé';
 
   @override
   String get gigTripSendPaymentLinkHint =>
-      'Send the payment link: card, FPX or DuitNow.';
+      'Envoyez le lien de paiement : carte, FPX ou DuitNow.';
 
   @override
-  String get gigTripSendPaymentLink => 'Send payment link';
+  String get gigTripSendPaymentLink => 'Envoyer le lien de paiement';
 
   @override
-  String get gigTripBooked => 'Booked';
+  String get gigTripBooked => 'Réservé';
 
   @override
   String get gigTripBookedBody =>
-      'Your myGiG booking is in Scheduled rides, with what you paid and until when it is free to cancel. You get a reminder before it starts.';
+      'Votre réservation myGiG se trouve dans Courses programmées, avec ce que vous avez payé et jusqu’à quand l’annulation est gratuite. Vous recevrez un rappel avant le début.';
 
   @override
-  String get gigTripDeclined => 'Declined';
+  String get gigTripDeclined => 'Refusé';
 
   @override
   String get gigTripDriverCarriesOn =>
-      'Your driver carries on with the route you accepted.';
+      'Votre chauffeur poursuit l’itinéraire que vous avez accepté.';
 
   @override
   String get gigTripRideNotBooked =>
-      'The ride wasn’t booked. Nothing was charged.';
+      'La course n’a pas été réservée. Rien n’a été facturé.';
 
   @override
   String get gigTripDeliveryNotBooked =>
-      'The delivery wasn’t booked. Nothing was charged.';
+      'La livraison n’a pas été réservée. Rien n’a été facturé.';
 
   @override
-  String get gigTripAcceptYourRide => 'Accept your ride?';
+  String get gigTripAcceptYourRide => 'Accepter votre course ?';
 
   @override
-  String get gigTripYouAcceptedRide => 'You accepted this ride.';
+  String get gigTripYouAcceptedRide => 'Vous avez accepté cette course.';
 
   @override
-  String get gigTripYouDeclinedRide => 'You declined this ride.';
+  String get gigTripYouDeclinedRide => 'Vous avez refusé cette course.';
 
   @override
-  String get gigTripNewFixedPrice => 'New fixed price';
+  String get gigTripNewFixedPrice => 'Nouveau prix fixe';
 
   @override
   String get gigTripPriceHigherDecline =>
-      'This driver’s price is higher. You can decline and book in the app.';
+      'Le prix de ce chauffeur est plus élevé. Vous pouvez refuser et réserver dans l’appli.';
 
   @override
   String gigTripModuleFamily(String module) {
@@ -2415,288 +2440,289 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gigTripPaidByFamilyHost => 'Paid by your Family host';
+  String get gigTripPaidByFamilyHost => 'Payé par votre hôte Family';
 
   @override
   String gigTripOfferTerms(String passengers, String bags, String pay) {
-    return '$passengers · $bags · pay by $pay. Tolls and parking on the way are added.';
+    return '$passengers · $bags · paiement par $pay. Les péages et le stationnement en route sont ajoutés.';
   }
 
   @override
   String gigTripCancelTerms(String min, String cancelFee, String noShowFee) {
-    return 'If you cancel after accepting (after $min min) or don’t come: $cancelFee, $noShowFee.';
+    return 'Si vous annulez après avoir accepté (après $min min) ou ne venez pas : $cancelFee, $noShowFee.';
   }
 
   @override
   String gigTripCancelFee(String amount) {
-    return '$amount cancellation fee';
+    return '$amount de frais d’annulation';
   }
 
   @override
-  String get gigTripNoCancelFee => 'no cancellation fee';
+  String get gigTripNoCancelFee => 'pas de frais d’annulation';
 
   @override
   String gigTripNoShowFee(String amount) {
-    return '$amount no-show fee';
+    return '$amount de frais de non-présentation';
   }
 
   @override
-  String get gigTripNoNoShowFee => 'no no-show fee';
+  String get gigTripNoNoShowFee => 'pas de frais de non-présentation';
 
   @override
   String gigTripCancelRideFee(String amount) {
-    return 'Cancel ride · $amount fee';
+    return 'Annuler la course · $amount de frais';
   }
 
   @override
   String gigTripCancelFeeCharged(String min, String amount, String pay) {
-    return 'You accepted more than $min min ago and your driver is on the way, so a $amount cancellation fee is charged to $pay.';
+    return 'Vous avez accepté il y a plus de $min min et votre chauffeur est en route : $amount de frais d’annulation sont donc facturés à $pay.';
   }
 
   @override
   String gigTripCancelFeeApplies(String amount) {
-    return 'A $amount cancellation fee applies.';
+    return 'Des frais d’annulation de $amount s’appliquent.';
   }
 
   @override
-  String get gigTripDone => 'Your trip is done';
+  String get gigTripDone => 'Votre trajet est terminé';
 
   @override
-  String get gigTripRideWasCancelled => 'This ride was cancelled';
+  String get gigTripRideWasCancelled => 'Cette course a été annulée';
 
   @override
-  String get gigTripOnTheWay => 'On the way';
+  String get gigTripOnTheWay => 'En route';
 
   @override
   String gigTripDriverArrived(String name) {
-    return '$name has arrived';
+    return '$name est arrivé';
   }
 
   @override
   String gigTripDriverComing(String name) {
-    return '$name is coming to the pickup';
+    return '$name arrive au point de prise en charge';
   }
 
   @override
-  String get gigTripHereIsYourTrip => 'Here is your trip';
+  String get gigTripHereIsYourTrip => 'Voici votre trajet';
 
   @override
   String gigTripHiHereIsYourTrip(String name) {
-    return 'Hi $name, here is your trip';
+    return 'Bonjour $name, voici votre trajet';
   }
 
   @override
   String gigTripUsualPriceLink(String amount) {
-    return 'Usual app price about $amount. This driver’s price is higher. You can decline and book in the get.ride app.';
+    return 'Prix habituel dans l’appli : environ $amount. Le prix de ce chauffeur est plus élevé. Vous pouvez refuser et réserver dans l’appli get.ride.';
   }
 
   @override
   String gigTripLinkPayTerms(String pay) {
-    return 'Pay by $pay. Tolls and parking on the way are added. This price stays the same unless you change where you’re going or the stops.';
+    return 'Paiement par $pay. Les péages et le stationnement en route sont ajoutés. Ce prix reste le même sauf si vous changez de destination ou d’arrêts.';
   }
 
   @override
   String gigTripAcceptNewPrice(String amount) {
-    return 'Accept new price $amount';
+    return 'Accepter le nouveau prix $amount';
   }
 
   @override
   String get gigTripYouDeclinedTrip =>
-      'You declined this trip. Nothing was booked.';
+      'Vous avez refusé ce trajet. Rien n’a été réservé.';
 
   @override
   String get gigTripDriverCancelledRequest =>
-      'The driver cancelled this request.';
+      'Le chauffeur a annulé cette demande.';
 
   @override
-  String get gigTripSeeTrip => 'See the trip';
+  String get gigTripSeeTrip => 'Voir le trajet';
 
   @override
-  String get gigTripFollowLive => 'Follow the ride live';
+  String get gigTripFollowLive => 'Suivre la course en direct';
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'Your driver sends you a link to pay $amount before the trip. Or pay them in cash.';
+    return 'Votre chauffeur vous envoie un lien pour payer $amount avant le trajet. Ou payez-le en espèces.';
   }
 
   @override
   String get gigTripLinkShowsRide =>
-      'This link shows the ride live until it ends, then the receipt.';
+      'Ce lien affiche la course en direct jusqu’à la fin, puis le reçu.';
 
   @override
   String gigTripAcceptFare(String amount) {
-    return 'Accept fare $amount';
+    return 'Accepter le tarif $amount';
   }
 
   @override
   String gigTripAcceptThenPay(String amount) {
-    return 'Accept, then pay $amount';
+    return 'Accepter, puis payer $amount';
   }
 
   @override
   String gigTripAcceptAndPay(String amount) {
-    return 'Accept and pay $amount';
+    return 'Accepter et payer $amount';
   }
 
   @override
   String gigTripAcceptBooking(String amount) {
-    return 'Accept booking $amount';
+    return 'Accepter la réservation $amount';
   }
 
   @override
   String gigTripAcceptPrice(String amount) {
-    return 'Accept price $amount';
+    return 'Accepter le prix $amount';
   }
 
   @override
   String gigTripDriverSendsLink(String amount) {
-    return 'Your driver sends you a link to pay $amount.';
+    return 'Votre chauffeur vous envoie un lien pour payer $amount.';
   }
 
   @override
   String get gigTripLinkShowsBooking =>
-      'This link shows your booking until it ends.';
+      'Ce lien affiche votre réservation jusqu’à la fin.';
 
   @override
-  String get gigTripHandOverRide => 'Hand over the ride';
+  String get gigTripHandOverRide => 'Transférer la course';
 
   @override
-  String get gigTripReassignRide => 'Reassign the ride';
+  String get gigTripReassignRide => 'Réattribuer la course';
 
   @override
   String get gigTripReassignIntro =>
-      'The price, the trip and the payment stay the same. The new driver accepts first, then the passenger must confirm the new driver before anything changes.';
+      'Le prix, le trajet et le paiement restent les mêmes. Le nouveau chauffeur accepte d’abord, puis le passager doit confirmer le nouveau chauffeur avant tout changement.';
 
   @override
-  String get gigTripWhy => 'Why';
+  String get gigTripWhy => 'Pourquoi';
 
   @override
-  String get gigTripNearbyDrivers => 'Nearby drivers with myGiG';
+  String get gigTripNearbyDrivers => 'Chauffeurs myGiG à proximité';
 
   @override
   String gigTripNoDriversNear(String km) {
-    return 'No myGiG drivers within $km km right now. Enter a driver’s code below.';
+    return 'Aucun chauffeur myGiG à moins de $km km pour le moment. Saisissez le code d’un chauffeur ci-dessous.';
   }
 
   @override
   String gigTripKmAway(String km) {
-    return '$km km away';
+    return 'à $km km';
   }
 
   @override
-  String get gigTripEnterDriverCode => 'Or enter a driver’s code';
+  String get gigTripEnterDriverCode => 'Ou saisissez le code d’un chauffeur';
 
   @override
-  String get gigTripCodeHint => 'My Ride code or GET.me QR';
+  String get gigTripCodeHint => 'Code My Ride ou QR GET.me';
 
   @override
   String get gigTripNoPhoneConfirmHere =>
-      'This passenger gave no phone, so they confirm the new driver on your phone.';
+      'Ce passager n’a pas donné de téléphone : il confirme le nouveau chauffeur sur votre téléphone.';
 
   @override
   String gigTripAnswerWithin(String min, String outcome) {
-    return 'They have $min min to answer. With no answer, $outcome.';
+    return 'Il a $min min pour répondre. Sans réponse, $outcome.';
   }
 
   @override
-  String get gigTripYouKeepRide => 'you keep the ride';
+  String get gigTripYouKeepRide => 'vous gardez la course';
 
   @override
   String get gigTripSameOrBigger =>
-      'Only a vehicle as big as yours or bigger can be chosen.';
+      'Seul un véhicule aussi grand ou plus grand que le vôtre peut être choisi.';
 
   @override
   String gigTripSendTo(String name) {
-    return 'Send to $name';
+    return 'Envoyer à $name';
   }
 
   @override
-  String get gigTripSendToNewDriver => 'Send to the new driver';
+  String get gigTripSendToNewDriver => 'Envoyer au nouveau chauffeur';
 
   @override
   String get gigTripPassengerTextedLink =>
-      'The passenger was texted a new link.';
+      'Un nouveau lien a été envoyé au passager par SMS.';
 
   @override
   String gigTripAcceptedWaitingPax(String name) {
-    return '$name accepted. Waiting for the passenger';
+    return '$name a accepté. En attente du passager';
   }
 
   @override
-  String get gigTripHandedOver => 'Handed over';
+  String get gigTripHandedOver => 'Transférée';
 
   @override
-  String get gigTripRideStillYours => 'The ride is still yours';
+  String get gigTripRideStillYours => 'La course est toujours à vous';
 
   @override
   String gigTripNoAnswerBy(String time, String outcome) {
-    return 'No answer by $time: $outcome. Until then the ride is still yours.';
+    return 'Sans réponse avant $time : $outcome. D’ici là, la course est toujours à vous.';
   }
 
   @override
-  String get gigTripRideStaysWithYou => 'the ride stays with you';
+  String get gigTripRideStaysWithYou => 'la course reste à vous';
 
   @override
   String gigTripHasUntil(String name, String time) {
-    return '$name has until $time to answer.';
+    return '$name a jusqu’à $time pour répondre.';
   }
 
   @override
-  String get gigTripShowPassenger => 'Show the passenger';
+  String get gigTripShowPassenger => 'Montrer au passager';
 
   @override
-  String get gigTripSendLinkWhatsApp => 'Send the link on WhatsApp';
+  String get gigTripSendLinkWhatsApp => 'Envoyer le lien sur WhatsApp';
 
   @override
-  String get gigTripTextLinkAgain => 'Text the link again';
+  String get gigTripTextLinkAgain => 'Renvoyer le lien par SMS';
 
   @override
-  String get gigTripStopReassigning => 'Stop reassigning';
+  String get gigTripStopReassigning => 'Arrêter la réattribution';
 
   @override
   String get gigTripOk => 'OK';
 
   @override
   String gigTripDaysLeft(String left, String days) {
-    return '$left of $days days left';
+    return '$left jours restants sur $days';
   }
 
   @override
-  String get gigTripPassenger => 'Passenger';
+  String get gigTripPassenger => 'Passager';
 
   @override
-  String get gigTripRegistered => 'registered';
+  String get gigTripRegistered => 'inscrit';
 
   @override
-  String get gigTripNotRegistered => 'not registered (trip link)';
+  String get gigTripNotRegistered => 'non inscrit (lien de trajet)';
 
   @override
-  String get gigTripTakeOverQ => 'Take over this ride?';
+  String get gigTripTakeOverQ => 'Reprendre cette course ?';
 
   @override
   String gigTripFromReason(String name, String reason) {
-    return 'From $name: $reason.';
+    return 'De $name : $reason.';
   }
 
   @override
   String gigTripAgreedPrice(String amount) {
-    return 'Agreed price $amount';
+    return 'Prix convenu $amount';
   }
 
   @override
   String get gigTripAlreadyAgreed =>
-      'The passenger already agreed this price, so your own myGiG prices don’t apply.';
+      'Le passager a déjà accepté ce prix, donc vos propres prix myGiG ne s’appliquent pas.';
 
   @override
   String gigTripYourPlan(String plan) {
-    return 'Your myGiG plan: $plan';
+    return 'Votre forfait myGiG : $plan';
   }
 
   @override
-  String get gigTripPlanApplies => 'It applies to this ride like any of yours.';
+  String get gigTripPlanApplies =>
+      'Il s’applique à cette course comme à toutes les vôtres.';
 
   @override
-  String get gigTripIAcceptAgreed => 'I accept this ride at the agreed price';
+  String get gigTripIAcceptAgreed => 'J’accepte cette course au prix convenu';
 
   @override
   String gigTripIllPickUp(
@@ -2705,1038 +2731,1048 @@ class AppLocalizationsFr extends AppLocalizations {
     String when,
     String vehicle,
   ) {
-    return 'I’ll pick up $passenger at $pickup$when in my $vehicle. The passenger confirms me before the ride is mine.';
+    return 'Je prendrai $passenger à $pickup$when dans mon $vehicle. Le passager me confirme avant que la course soit à moi.';
   }
 
   @override
   String get gigTripYouAcceptedWaiting =>
-      'You accepted. Waiting for the passenger to confirm you.';
+      'Vous avez accepté. En attente de la confirmation du passager.';
 
   @override
   String get gigTripPaxConfirmedYou =>
-      'The passenger confirmed you. The ride is yours.';
+      'Le passager vous a confirmé. La course est à vous.';
 
   @override
-  String get gigTripYouDeclined => 'You declined.';
+  String get gigTripYouDeclined => 'Vous avez refusé.';
 
   @override
-  String get gigTripRequestEnded => 'This request has ended.';
+  String get gigTripRequestEnded => 'Cette demande est terminée.';
 
   @override
-  String get gigTripOpenRide => 'Open the ride';
+  String get gigTripOpenRide => 'Ouvrir la course';
 
   @override
-  String get gigTripOpenScheduled => 'Open Scheduled myGiG';
+  String get gigTripOpenScheduled => 'Ouvrir myGiG programmé';
 
   @override
-  String get gigTripAcceptRide => 'Accept the ride';
+  String get gigTripAcceptRide => 'Accepter la course';
 
   @override
-  String get gigTripDriverChanging => 'Your driver is changing';
+  String get gigTripDriverChanging => 'Votre chauffeur change';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
-    return '$from can’t take your ride: $reason. $to has accepted it at the same price.';
+    return '$from ne peut pas assurer votre course : $reason. $to l’a acceptée au même prix.';
   }
 
   @override
-  String get gigTripMeetsToSwap => 'Meets you on the way to swap cars';
+  String get gigTripMeetsToSwap =>
+      'Vous rejoint en route pour changer de voiture';
 
   @override
-  String get gigTripComingToPickup => 'Coming to your pickup';
+  String get gigTripComingToPickup => 'Arrive à votre point de prise en charge';
 
   @override
   String gigTripPicksYouUp(String when) {
-    return 'Picks you up $when';
+    return 'Vous prend en charge $when';
   }
 
   @override
   String gigTripSamePrice(String amount) {
-    return 'Same price $amount, same payment';
+    return 'Même prix $amount, même paiement';
   }
 
   @override
   String gigTripUnderstandDriver(String name) {
-    return 'I understand my driver is now $name';
+    return 'Je comprends que mon chauffeur est maintenant $name';
   }
 
   @override
   String gigTripPlate(String plate) {
-    return 'plate $plate';
+    return 'plaque $plate';
   }
 
   @override
-  String get gigTripCheckPlate => 'I’ll check the plate before I get in.';
+  String get gigTripCheckPlate => 'Je vérifierai la plaque avant de monter.';
 
   @override
   String gigTripPleaseAnswerBy(String time, String outcome) {
-    return 'Please answer by $time. With no answer, $outcome.';
+    return 'Merci de répondre avant $time. Sans réponse, $outcome.';
   }
 
   @override
   String gigTripKeepsYourRide(String name) {
-    return '$name keeps your ride';
+    return '$name garde votre course';
   }
 
   @override
   String gigTripConfirmAsDriver(String name) {
-    return 'Confirm $name as my driver';
+    return 'Confirmer $name comme chauffeur';
   }
 
   @override
   String gigTripKeepDriver(String name) {
-    return 'Keep $name';
+    return 'Garder $name';
   }
 
   @override
-  String get gigTripCancelMyRideFree => 'Cancel my ride (no charge)';
+  String get gigTripCancelMyRideFree => 'Annuler ma course (sans frais)';
 
   @override
-  String get gigTripForPassenger => 'For the passenger';
+  String get gigTripForPassenger => 'Pour le passager';
 
   @override
   String gigTripDriverIsNow(String name) {
-    return 'Your driver is now $name.';
+    return 'Votre chauffeur est maintenant $name.';
   }
 
   @override
   String get gigTripRideCancelledNoCharge =>
-      'Your ride was cancelled with no charge.';
+      'Votre course a été annulée sans frais.';
 
   @override
   String get gigTripDriverKeepsRide =>
-      'Your driver keeps your ride. Nothing has changed.';
+      'Votre chauffeur garde votre course. Rien n’a changé.';
 
   @override
   String gigTripDriverChangingTo(String name) {
-    return 'Your driver is changing to $name';
+    return 'Votre chauffeur change pour $name';
   }
 
   @override
   String gigTripConfirmKeepOrCancel(String name) {
-    return 'Confirm the new driver, keep $name, or cancel free.';
+    return 'Confirmez le nouveau chauffeur, gardez $name ou annulez gratuitement.';
   }
 
   @override
   String gigTripAsksTakeOver(String name, String kind) {
-    return '$name asks you to take over a $kind';
+    return '$name vous demande de prendre le relais : $kind';
   }
 
   @override
-  String get gigTripThankYou => 'Thank you';
+  String get gigTripThankYou => 'Merci';
 
   @override
   String gigTripToldCashTip(String name, String amount) {
-    return '$name is told you’ll tip $amount in cash.';
+    return '$name est informé que vous donnerez un pourboire de $amount en espèces.';
   }
 
   @override
   String gigTripTipWentWallet(String amount, String name) {
-    return '$amount went to $name from your GET.wallet.';
+    return '$amount a été versé à $name depuis votre GET.wallet.';
   }
 
   @override
   String get gigTripEnterPhones =>
-      'Enter a phone number for each other person.';
+      'Saisissez un numéro de téléphone pour chaque autre personne.';
 
   @override
-  String get gigTripEinvoiceRequested => 'e-Invoice requested';
+  String get gigTripEinvoiceRequested => 'Facture électronique demandée';
 
   @override
   String gigTripDriverSaved(String name) {
-    return '$name saved';
+    return '$name enregistré';
   }
 
   @override
   String gigTripInFavourites(String name) {
-    return '$name is in your favourite drivers. Book them again from My Ride.';
+    return '$name fait partie de vos chauffeurs favoris. Réservez-le à nouveau depuis My Ride.';
   }
 
   @override
   String gigTripBookInApp(String name) {
-    return 'Book $name in the app';
+    return 'Réserver $name dans l’appli';
   }
 
   @override
   String gigTripGetAppToBook(String name) {
-    return 'Get the get.ride app to book $name again.';
+    return 'Téléchargez l’appli get.ride pour réserver à nouveau $name.';
   }
 
   @override
   String gigTripThanksRiding(String name) {
-    return 'Thanks for riding with $name';
+    return 'Merci d’avoir voyagé avec $name';
   }
 
   @override
-  String get gigTripTolls => 'Tolls';
+  String get gigTripTolls => 'Péages';
 
   @override
-  String get gigTripOtherCharges => 'Other charges';
+  String get gigTripOtherCharges => 'Autres frais';
 
   @override
-  String get gigTripWaiting => 'Waiting';
+  String get gigTripWaiting => 'Attente';
 
   @override
-  String get gigTripPaidDot => 'Paid.';
+  String get gigTripPaidDot => 'Payé.';
 
   @override
   String gigTripPayInCash(String name) {
-    return 'Pay $name in cash.';
+    return 'Payez $name en espèces.';
   }
 
   @override
-  String get gigTripPaidFamily => 'Paid from your Family’s GET.wallet.';
+  String get gigTripPaidFamily => 'Payé depuis le GET.wallet de votre Family.';
 
   @override
-  String get gigTripChargedBusinessDot => 'Charged to the business account.';
+  String get gigTripChargedBusinessDot => 'Facturé au compte professionnel.';
 
   @override
   String gigTripStillToPay(String amount) {
-    return '$amount still to pay.';
+    return '$amount restant à payer.';
   }
 
   @override
-  String get gigTripSplitFare => 'Split the fare';
+  String get gigTripSplitFare => 'Partager le tarif';
 
   @override
-  String get gigTripJustMe => 'Just me';
+  String get gigTripJustMe => 'Juste moi';
 
   @override
   String gigTripPeople(String count) {
-    return '$count people';
+    return '$count personnes';
   }
 
   @override
   String gigTripEachPays(String amount) {
-    return 'Each pays about $amount. The others get a pay link by SMS.';
+    return 'Chacun paie environ $amount. Les autres reçoivent un lien de paiement par SMS.';
   }
 
   @override
   String gigTripPersonPhone(String number) {
-    return 'Person $number’s phone';
+    return 'Téléphone de la personne $number';
   }
 
   @override
   String gigTripSendLinksPay(String amount) {
-    return 'Send links and pay my $amount';
+    return 'Envoyer les liens et payer mes $amount';
   }
 
   @override
   String gigTripShareOf(String number, String count, String amount) {
-    return 'Share $number of $count: $amount';
+    return 'Part $number sur $count : $amount';
   }
 
   @override
-  String get gigTripPaid => 'Paid';
+  String get gigTripPaid => 'Payé';
 
   @override
   String gigTripLinkSentTo(String phone) {
-    return 'Link sent to $phone';
+    return 'Lien envoyé au $phone';
   }
 
   @override
-  String get gigTripYours => 'Yours';
+  String get gigTripYours => 'La vôtre';
 
   @override
-  String get gigTripPay => 'Pay';
+  String get gigTripPay => 'Payer';
 
   @override
   String gigTripRate(String name) {
-    return 'Rate $name';
+    return 'Noter $name';
   }
 
   @override
   String gigTripStarOne(String count) {
-    return '$count star';
+    return '$count étoile';
   }
 
   @override
   String gigTripStars(String count) {
-    return '$count stars';
+    return '$count étoiles';
   }
 
   @override
   String gigTripYoullTipCash(String amount) {
-    return 'You’ll tip $amount in cash. Thank you!';
+    return 'Vous donnerez un pourboire de $amount en espèces. Merci !';
   }
 
   @override
   String gigTripYouTipped(String amount) {
-    return 'You tipped $amount. Thank you!';
+    return 'Vous avez donné un pourboire de $amount. Merci !';
   }
 
   @override
-  String get gigTripAddTip => 'Add a tip';
+  String get gigTripAddTip => 'Ajouter un pourboire';
 
   @override
-  String get gigTripNoTip => 'No tip';
+  String get gigTripNoTip => 'Pas de pourboire';
 
   @override
-  String get gigTripOther => 'Other';
+  String get gigTripOther => 'Autre';
 
   @override
   String gigTripTipUpTo(String amount) {
-    return 'Tip (up to $amount)';
+    return 'Pourboire (jusqu’à $amount)';
   }
 
   @override
   String gigTripTipByCard(String amount) {
-    return 'Tip $amount by card, FPX or DuitNow';
+    return 'Pourboire de $amount par carte, FPX ou DuitNow';
   }
 
   @override
-  String get gigTripTipInCash => 'I’ll tip in cash';
+  String get gigTripTipInCash => 'Je donnerai un pourboire en espèces';
 
   @override
   String gigTripTipFromWallet(String amount) {
-    return 'Tip $amount from GET.wallet';
+    return 'Pourboire de $amount depuis GET.wallet';
   }
 
   @override
-  String get gigTripEinvoiceSent => 'e-Invoice sent';
+  String get gigTripEinvoiceSent => 'Facture électronique envoyée';
 
   @override
   String gigTripEmailedTo(String email) {
-    return 'Emailed to $email.';
+    return 'Envoyée par e-mail à $email.';
   }
 
   @override
   String gigTripEinvoiceWillSend(String email) {
-    return 'get.ride sends it to LHDN MyInvois and emails it to $email once validated.';
+    return 'get.ride l’envoie à LHDN MyInvois et l’envoie par e-mail à $email une fois validée.';
   }
 
   @override
-  String get gigTripRequestEinvoice => 'Request e-Invoice';
+  String get gigTripRequestEinvoice => 'Demander une facture électronique';
 
   @override
   String gigTripInMyRide(String name) {
-    return '$name is in My Ride';
+    return '$name est dans My Ride';
   }
 
   @override
   String gigTripBookAgain(String name) {
-    return 'Book $name again';
+    return 'Réserver à nouveau $name';
   }
 
   @override
-  String get gigTripInvoiceName => 'Name on the invoice';
+  String get gigTripInvoiceName => 'Nom sur la facture';
 
   @override
-  String get gigTripEmail => 'Email';
+  String get gigTripEmail => 'E-mail';
 
   @override
-  String get gigTripTin => 'TIN (tax number)';
+  String get gigTripTin => 'TIN (numéro fiscal)';
 
   @override
-  String get gigTripOrGiveId => 'Or give your ID below';
+  String get gigTripOrGiveId => 'Ou indiquez votre pièce d’identité ci-dessous';
 
   @override
-  String get gigTripIdOrPassport => 'ID or passport number';
+  String get gigTripIdOrPassport =>
+      'Numéro de pièce d’identité ou de passeport';
 
   @override
   String get gigTripEinvoiceNote =>
-      'get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.';
+      'get.ride l’envoie à LHDN MyInvois et vous envoie la facture électronique par e-mail une fois validée.';
 
   @override
-  String get gigTripRequest => 'Request';
+  String get gigTripRequest => 'Demander';
 
   @override
-  String get gigTripYourShare => 'Your share';
+  String get gigTripYourShare => 'Votre part';
 
   @override
   String gigTripShareWith(String name) {
-    return 'Your share of a ride with $name';
+    return 'Votre part d’une course avec $name';
   }
 
   @override
-  String get gigTripPaidThanks => 'Paid. Thank you!';
+  String get gigTripPaidThanks => 'Payé. Merci !';
 
   @override
   String get gigTripShareNotNeeded =>
-      'This share isn’t needed any more: the fare is paid.';
+      'Cette part n’est plus nécessaire : le tarif est payé.';
 
   @override
-  String get gigTripScheduledMygig => 'Scheduled myGiG';
+  String get gigTripScheduledMygig => 'myGiG programmé';
 
   @override
-  String get gigTripNoBookings => 'No myGiG bookings yet';
+  String get gigTripNoBookings => 'Pas encore de réservation myGiG';
 
   @override
   String get gigTripNoBookingsHint =>
-      'On the trip details, choose Later, or hire by time, to book a passenger ahead.';
+      'Dans les détails du trajet, choisissez Plus tard, ou la location à la durée, pour réserver un passager à l’avance.';
 
   @override
   String get gigTripScheduledNote =>
-      'Later rides and hire by time you booked with myGiG. Each day of a daily, weekly or monthly hire starts here.';
+      'Les courses ultérieures et les locations à la durée réservées avec myGiG. Chaque jour d’une location journalière, hebdomadaire ou mensuelle commence ici.';
 
   @override
   String gigTripReceivedCashQ(String amount) {
-    return 'Received $amount in cash?';
+    return '$amount reçu en espèces ?';
   }
 
   @override
   String get gigTripConfirmOncePaid =>
-      'Confirm only once the passenger has paid you. It is recorded on the booking.';
+      'Confirmez uniquement une fois que le passager vous a payé. C’est enregistré sur la réservation.';
 
   @override
-  String get gigTripNotYet => 'Not yet';
+  String get gigTripNotYet => 'Pas encore';
 
   @override
-  String get gigTripReceived => 'Received';
+  String get gigTripReceived => 'Reçu';
 
   @override
   String get gigTripPaxToldRefund =>
-      'The passenger is told, and everything they paid is refunded.';
+      'Le passager est prévenu, et tout ce qu’il a payé est remboursé.';
 
   @override
-  String get gigTripBookingCancelled => 'Booking cancelled';
+  String get gigTripBookingCancelled => 'Réservation annulée';
 
   @override
   String get gigTripPaxWasToldRefund =>
-      'The passenger was told. What they paid is refunded.';
+      'Le passager a été prévenu. Ce qu’il a payé est remboursé.';
 
   @override
-  String get gigTripTagRide => 'Ride';
+  String get gigTripTagRide => 'Course';
 
   @override
-  String get gigTripTagHourly => 'Hourly';
+  String get gigTripTagHourly => 'À l’heure';
 
   @override
-  String get gigTripOpenTodaysTrip => 'Open today’s trip';
+  String get gigTripOpenTodaysTrip => 'Ouvrir le trajet du jour';
 
   @override
   String gigTripStartDay(String day) {
-    return 'Start day $day';
+    return 'Commencer le jour $day';
   }
 
   @override
-  String get gigTripStart => 'Start';
+  String get gigTripStart => 'Commencer';
 
   @override
   String gigTripBookingLine(String name, String pickup, String price) {
-    return '$name · from $pickup · $price';
+    return '$name · depuis $pickup · $price';
   }
 
   @override
   String get gigTripNotConfirmedUntilPaid =>
-      'Not confirmed until the passenger pays. It ends if they don’t pay in time.';
+      'Non confirmée tant que le passager n’a pas payé. Elle prend fin s’il ne paie pas à temps.';
 
   @override
-  String get gigTripSendPayLink => 'Send pay link';
+  String get gigTripSendPayLink => 'Envoyer le lien de paiement';
 
   @override
-  String get gigTripReassign => 'Reassign';
+  String get gigTripReassign => 'Réattribuer';
 
   @override
   String gigTripStartFrom(String when) {
-    return 'Start from $when';
+    return 'Commencer à partir du $when';
   }
 
   @override
   String gigTripScheduledMygigCount(String count) {
-    return 'Scheduled myGiG: $count';
+    return 'myGiG programmé : $count';
   }
 
   @override
   String gigTripPastFreeCancel(String amount) {
-    return 'It is past the free-cancel time, so a $amount cancellation fee is charged to your GET.wallet for the driver.';
+    return 'Le délai d’annulation gratuite est dépassé : des frais d’annulation de $amount sont donc facturés sur votre GET.wallet pour le chauffeur.';
   }
 
   @override
-  String get gigTripFollowRide => 'Follow the ride';
+  String get gigTripFollowRide => 'Suivre la course';
 
   @override
   String gigTripPayAmount(String amount) {
-    return 'Pay $amount';
+    return 'Payer $amount';
   }
 
   @override
   String gigTripDayOf(String day, String days) {
-    return 'day $day of $days';
+    return 'jour $day sur $days';
   }
 
   @override
-  String get gigTripClockStarts => 'The clock starts when you start the trip.';
+  String get gigTripClockStarts =>
+      'Le compteur démarre quand vous commencez le trajet.';
 
   @override
   String gigTripTimeUsed(String used, String hours) {
-    return 'Time used today: $used of $hours h';
+    return 'Temps utilisé aujourd’hui : $used sur $hours h';
   }
 
   @override
   String gigTripOvertimeSoFar(String min, String amount) {
-    return 'Overtime $min min · $amount so far, paid before the day ends';
+    return 'Heures sup. $min min · $amount pour l’instant, payé avant la fin de la journée';
   }
 
   @override
   String gigTripKmIncluded(String km, String rate) {
-    return '$km km included today, then $rate a km';
+    return '$km km inclus aujourd’hui, puis $rate le km';
   }
 
   @override
   String gigTripOvertimeRate(String rate) {
-    return 'Overtime $rate an hour';
+    return 'Heure supplémentaire $rate l’heure';
   }
 
   @override
   String gigTripEndDayOf(String day, String days) {
-    return 'End day $day of $days';
+    return 'Terminer le jour $day sur $days';
   }
 
   @override
-  String get gigTripEndHire => 'End hire';
+  String get gigTripEndHire => 'Terminer la location';
 
   @override
-  String get gigTripNoShowQ => 'Passenger didn’t come?';
+  String get gigTripNoShowQ => 'Le passager n’est pas venu ?';
 
   @override
   String gigTripYouWaited(String min) {
-    return 'You waited $min min.';
+    return 'Vous avez attendu $min min.';
   }
 
   @override
   String gigTripNoShowFeeCharged(String amount, String pay) {
-    return 'The no-show fee of $amount is charged to $pay.';
+    return 'Les frais de non-présentation de $amount sont facturés à $pay.';
   }
 
   @override
   String gigTripEndsNoFee(String reason) {
-    return 'The ride ends with no fee: $reason, so nothing can be charged after the fact.';
+    return 'La course se termine sans frais : $reason, donc rien ne peut être facturé après coup.';
   }
 
   @override
-  String get gigTripTheyPayCash => 'they pay by cash';
+  String get gigTripTheyPayCash => 'il paie en espèces';
 
   @override
-  String get gigTripTheyPayLink => 'they pay by link';
+  String get gigTripTheyPayLink => 'il paie par lien';
 
   @override
-  String get gigTripTheyArentRegistered => 'they aren’t registered';
+  String get gigTripTheyArentRegistered => 'il n’est pas inscrit';
 
   @override
-  String get gigTripKeepWaiting => 'Keep waiting';
+  String get gigTripKeepWaiting => 'Continuer d’attendre';
 
   @override
-  String get gigTripEndRide => 'End ride';
+  String get gigTripEndRide => 'Terminer la course';
 
   @override
-  String get gigTripRideEndedNoShow => 'Ride ended: no-show';
+  String get gigTripRideEndedNoShow => 'Course terminée : non-présentation';
 
   @override
   String gigTripNoShowCharged(String amount) {
-    return '$amount no-show fee charged. It goes to your GET.wallet.';
+    return '$amount de frais de non-présentation facturés. Ils sont versés sur votre GET.wallet.';
   }
 
   @override
   String get gigTripNothingCharged =>
-      'Nothing was charged. You’re online for the next request.';
+      'Rien n’a été facturé. Vous êtes en ligne pour la prochaine demande.';
 
   @override
-  String get gigTripAddAStop => 'Add a stop';
+  String get gigTripAddAStop => 'Ajouter un arrêt';
 
   @override
-  String get gigTripChangeDestination => 'Change destination';
+  String get gigTripChangeDestination => 'Changer de destination';
 
   @override
-  String get gigTripWaitingFree => 'Waiting is free on this ride.';
+  String get gigTripWaitingFree => 'L’attente est gratuite pour cette course.';
 
   @override
-  String get gigTripNoShowButton => 'Passenger didn’t come';
+  String get gigTripNoShowButton => 'Le passager n’est pas venu';
 
   @override
   String gigTripChargeAmount(String amount) {
-    return 'charge $amount';
+    return 'facturer $amount';
   }
 
   @override
-  String get gigTripNoFee => 'no fee';
+  String get gigTripNoFee => 'sans frais';
 
   @override
   String gigTripWaitSoFar(String amount) {
-    return 'Waiting so far: $amount (the passenger sees it)';
+    return 'Attente jusqu’ici : $amount (le passager le voit)';
   }
 
   @override
-  String get gigTripAddStop => 'Add stop';
+  String get gigTripAddStop => 'Ajouter un arrêt';
 
   @override
   String gigTripCarryOn(String min) {
-    return 'Carry on (waiting $min min)';
+    return 'Continuer ($min min d’attente)';
   }
 
   @override
-  String get gigTripWaitingAtStop => 'Waiting at a stop';
+  String get gigTripWaitingAtStop => 'Attente à un arrêt';
 
   @override
   String gigTripBlockQ(String who) {
-    return 'Block $who?';
+    return 'Bloquer $who ?';
   }
 
   @override
-  String get gigTripThisNumber => 'this number';
+  String get gigTripThisNumber => 'ce numéro';
 
   @override
   String get gigTripBlockBody =>
-      'You won’t be able to send a myGiG to this number. get.ride is told, and you can unblock it in myGiG settings.';
+      'Vous ne pourrez plus envoyer de myGiG à ce numéro. get.ride est prévenu, et vous pouvez le débloquer dans les paramètres myGiG.';
 
   @override
-  String get gigTripBlock => 'Block';
+  String get gigTripBlock => 'Bloquer';
 
   @override
-  String get gigTripNumberBlocked => 'Number blocked';
+  String get gigTripNumberBlocked => 'Numéro bloqué';
 
   @override
   String get gigTripNumberBlockedBody =>
-      'No more myGiG rides from this number. Unblock it any time in myGiG settings.';
+      'Plus de courses myGiG depuis ce numéro. Débloquez-le à tout moment dans les paramètres myGiG.';
 
   @override
   String gigTripYourFee(String fee) {
-    return 'Your myGiG fee ($fee), from GET.credit';
+    return 'Vos frais myGiG ($fee), depuis GET.credit';
   }
 
   @override
-  String get gigTripPaidLinkBefore => 'Paid by link before the end';
+  String get gigTripPaidLinkBefore => 'Payé par lien avant la fin';
 
   @override
-  String get gigTripPaidCashBefore => 'Paid in cash before the end';
+  String get gigTripPaidCashBefore => 'Payé en espèces avant la fin';
 
   @override
   String get gigTripPaidByFamilyWallet =>
-      'Paid by the Family host’s GET.wallet';
+      'Payé par le GET.wallet de l’hôte Family';
 
   @override
-  String get gigTripFamilyPays => 'Family pays this trip';
+  String get gigTripFamilyPays => 'Family paie ce trajet';
 
   @override
-  String get gigTripFamilyNothing => 'Family · nothing to collect';
+  String get gigTripFamilyNothing => 'Family · rien à encaisser';
 
   @override
   String get gigTripFamilyCantCover =>
-      'If Family can’t cover it, the passenger pays in their app.';
+      'Si Family ne peut pas le couvrir, le passager paie dans son appli.';
 
   @override
-  String get gigTripChargedBusiness => 'Charged to the business account';
+  String get gigTripChargedBusiness => 'Facturé au compte professionnel';
 
   @override
-  String get gigTripBusinessNothing => 'Business account · nothing to collect';
+  String get gigTripBusinessNothing =>
+      'Compte professionnel · rien à encaisser';
 
   @override
-  String get gigTripWaitingForPay => 'Waiting for the passenger to pay';
+  String get gigTripWaitingForPay => 'En attente du paiement du passager';
 
   @override
   String gigTripPaymentLinkSentTo(String who) {
-    return 'Payment link sent to $who: card, FPX or DuitNow.';
+    return 'Lien de paiement envoyé à $who : carte, FPX ou DuitNow.';
   }
 
   @override
-  String get gigTripTakeCash => 'Didn’t pay? Take cash';
+  String get gigTripTakeCash => 'Pas payé ? Prendre des espèces';
 
   @override
-  String get gigTripReceiptApp => 'Receipt sent to their app';
+  String get gigTripReceiptApp => 'Reçu envoyé à son appli';
 
   @override
-  String get gigTripReceiptLink => 'The receipt is on their trip link';
+  String get gigTripReceiptLink => 'Le reçu est sur son lien de trajet';
 
   @override
-  String get gigTripBlockNumber => 'Block this number';
+  String get gigTripBlockNumber => 'Bloquer ce numéro';
 
   @override
   String gigTripCollectMore(String amount) {
-    return 'Collect $amount more before you complete (tolls, parking, waiting or a changed route)';
+    return 'Encaissez $amount de plus avant de terminer (péages, stationnement, attente ou itinéraire modifié)';
   }
 
   @override
   String gigTripPaxPaysBefore(String amount) {
-    return 'The passenger pays $amount by link before the trip starts';
+    return 'Le passager paie $amount par lien avant le début du trajet';
   }
 
   @override
   String get gigTripPaymentLinkSent =>
-      'Payment link sent. It updates here once paid.';
+      'Lien de paiement envoyé. Mis à jour ici une fois payé.';
 
   @override
   String gigTripReceivedApproach(String amount) {
-    return 'Received $amount for coming to the pickup';
+    return '$amount reçu pour le trajet vers la prise en charge';
   }
 
   @override
-  String get gigTripTripNotStarted => 'Trip not started';
+  String get gigTripTripNotStarted => 'Trajet non commencé';
 
   @override
   String get gigTripPaxDidntAcceptNew =>
-      'The passenger didn’t accept the new price. Carry on with the route they accepted.';
+      'Le passager n’a pas accepté le nouveau prix. Continuez sur l’itinéraire qu’il a accepté.';
 
   @override
   String get gigTripPaxDidntAcceptFare =>
-      'The passenger didn’t accept the fare. Nothing was saved or charged.';
+      'Le passager n’a pas accepté le tarif. Rien n’a été enregistré ni facturé.';
 
   @override
-  String get gigTripMygigBooked => 'myGiG booked';
+  String get gigTripMygigBooked => 'myGiG réservé';
 
   @override
-  String get gigTripThePassengerCap => 'The passenger';
+  String get gigTripThePassengerCap => 'Le passager';
 
   @override
-  String get gigTripNotificationSentAgain => 'The notification was sent again.';
+  String get gigTripNotificationSentAgain => 'La notification a été renvoyée.';
 
   @override
-  String get gigTripLinkSentAgain => 'The link was sent again.';
+  String get gigTripLinkSentAgain => 'Le lien a été renvoyé.';
 
   @override
-  String get gigTripUseAnotherWay => 'Use another way';
+  String get gigTripUseAnotherWay => 'Utiliser un autre moyen';
 
   @override
   String gigTripViaApp(String name) {
-    return '$name’s get.ride app';
+    return 'L’appli get.ride de $name';
   }
 
   @override
-  String get gigTripThisPhone => 'this phone';
+  String get gigTripThisPhone => 'ce téléphone';
 
   @override
-  String get gigTripWaitingForPassenger => 'Waiting for the passenger';
+  String get gigTripWaitingForPassenger => 'En attente du passager';
 
   @override
   String get gigTripTheyGetNotification =>
-      'They get a notification and accept the fare in the app.';
+      'Il reçoit une notification et accepte le tarif dans l’appli.';
 
   @override
   String get gigTripTheyOpenLink =>
-      'They open the link, see the trip and accept the fare.';
+      'Il ouvre le lien, voit le trajet et accepte le tarif.';
 
   @override
-  String get gigTripPickup => 'Pickup';
+  String get gigTripPickup => 'Prise en charge';
 
   @override
-  String get gigTripDropOff => 'Drop-off';
+  String get gigTripDropOff => 'Destination';
 
   @override
   String get gigTripNotAcceptedInTime =>
-      'Not accepted in time: it ended, nothing was saved. Send it again or cancel.';
+      'Pas accepté à temps : la demande est terminée, rien n’a été enregistré. Renvoyez-la ou annulez.';
 
   @override
   String gigTripEndsIn(String time) {
-    return 'Ends in $time if not accepted';
+    return 'Se termine dans $time sans acceptation';
   }
 
   @override
-  String get gigTripResend => 'Resend';
+  String get gigTripResend => 'Renvoyer';
 
   @override
-  String get gigTripShowOnPhone => 'Show on this phone';
+  String get gigTripShowOnPhone => 'Afficher sur ce téléphone';
 
   @override
-  String get gigTripKeepRoute => 'Keep the accepted route';
+  String get gigTripKeepRoute => 'Garder l’itinéraire accepté';
 
   @override
-  String get gigTripCancelMygig => 'Cancel myGiG';
+  String get gigTripCancelMygig => 'Annuler myGiG';
 
   @override
-  String get gigTripNewPrice => 'New price';
+  String get gigTripNewPrice => 'Nouveau prix';
 
   @override
   String gigTripKmAbout(String km, String min, String bags) {
-    return '$km km · about $min min · $bags';
+    return '$km km · environ $min min · $bags';
   }
 
   @override
   String gigTripUsualPriceHere(String amount) {
-    return 'Usual app price about $amount. This driver’s price is higher. You can decline and book in the app.';
+    return 'Prix habituel dans l’appli : environ $amount. Le prix de ce chauffeur est plus élevé. Vous pouvez refuser et réserver dans l’appli.';
   }
 
   @override
   String gigTripAgreeTerms(String pay) {
-    return 'This price stays the same unless you change where you’re going or the stops. Tolls and parking on the way are added. You pay by $pay.';
+    return 'Ce prix reste le même sauf si vous changez de destination ou d’arrêts. Les péages et le stationnement en route sont ajoutés. Vous payez par $pay.';
   }
 
   @override
-  String get gigTripAgreeNewPrice => 'I agree to the new price';
+  String get gigTripAgreeNewPrice => 'J’accepte le nouveau prix';
 
   @override
-  String get gigTripAgreeBook => 'I agree, book it';
+  String get gigTripAgreeBook => 'J’accepte, réserver';
 
   @override
-  String get gigTripAgreeStart => 'I agree, start the trip';
+  String get gigTripAgreeStart => 'J’accepte, commencer le trajet';
 
   @override
-  String get gigTripNotNow => 'Not now';
+  String get gigTripNotNow => 'Pas maintenant';
 
   @override
-  String get teamMembersTitle => 'Team members';
+  String get teamMembersTitle => 'Membres de l’équipe';
 
   @override
-  String get teamNoTeamYet => 'No team yet';
+  String get teamNoTeamYet => 'Pas encore d’équipe';
 
   @override
   String get teamNoTeamYetBody =>
-      'Join a team from your profile to see its members here.';
+      'Rejoignez une équipe depuis votre profil pour voir ses membres ici.';
 
   @override
-  String get teamLead => 'Team lead';
+  String get teamLead => 'Chef d’équipe';
 
   @override
-  String get teamYou => 'You';
+  String get teamYou => 'Vous';
 
   @override
-  String get teamNoVehicleOnFile => 'No vehicle on file';
+  String get teamNoVehicleOnFile => 'Aucun véhicule enregistré';
 
   @override
-  String get teamChat => 'Chat';
+  String get teamChat => 'Discuter';
 
   @override
   String get teamChatComingSoon =>
-      'In-app chat with team members is coming soon.';
+      'La messagerie dans l’appli avec les membres de l’équipe arrive bientôt.';
 
   @override
-  String get teamJoinATeam => 'Join a team';
+  String get teamJoinATeam => 'Rejoindre une équipe';
 
   @override
-  String get teamJoinSubtitle => 'Enter a team-mate’s referral code';
+  String get teamJoinSubtitle =>
+      'Saisissez le code de parrainage d’un coéquipier';
 
   @override
-  String get teamYourTeam => 'Your team';
+  String get teamYourTeam => 'Votre équipe';
 
   @override
   String teamChangeTo(String name) {
-    return 'Change to $name';
+    return 'Passer chez $name';
   }
 
   @override
-  String get teamWaitingAdminReview => 'Waiting for admin review';
+  String get teamWaitingAdminReview =>
+      'En attente de l’examen de l’administrateur';
 
   @override
-  String get teamViewMembers => 'View members';
+  String get teamViewMembers => 'Voir les membres';
 
   @override
-  String get teamChangeTeam => 'Change team';
+  String get teamChangeTeam => 'Changer d’équipe';
 
   @override
-  String get teamNeedsAdminApproval => 'Needs admin approval';
+  String get teamNeedsAdminApproval =>
+      'Nécessite l’approbation de l’administrateur';
 
   @override
-  String get teamCardTitle => 'Team';
+  String get teamCardTitle => 'Équipe';
 
   @override
   String get teamChangeRequestSent =>
-      'Request sent. An admin will review your team change.';
+      'Demande envoyée. Un administrateur examinera votre changement d’équipe.';
 
   @override
-  String get teamJoined => 'You joined the team.';
+  String get teamJoined => 'Vous avez rejoint l’équipe.';
 
   @override
-  String get teamCouldNotDoThat => 'Couldn\'t do that. Try again.';
+  String get teamCouldNotDoThat =>
+      'Impossible d’effectuer cette action. Réessayez.';
 
   @override
   String get teamChangeSheetBody =>
-      'Enter the new team lead’s referral code and why you’re moving. An admin reviews every change.';
+      'Saisissez le code de parrainage du nouveau chef d’équipe et la raison de votre changement. Un administrateur examine chaque changement.';
 
   @override
   String get teamJoinSheetBody =>
-      'Enter the referral code of the person whose team you’re joining.';
+      'Saisissez le code de parrainage de la personne dont vous rejoignez l’équipe.';
 
   @override
-  String get teamReferralCode => 'Referral code';
+  String get teamReferralCode => 'Code de parrainage';
 
   @override
   String get teamReferralCodeHint =>
-      'e.g. TEAMALPHA or an 8-character account code';
+      'ex. TEAMALPHA ou un code de compte à 8 caractères';
 
   @override
-  String get teamReasonForChange => 'Reason for the change';
+  String get teamReasonForChange => 'Raison du changement';
 
   @override
-  String get teamReasonForChangeHint => 'Tell the admin why you’re moving';
+  String get teamReasonForChangeHint =>
+      'Dites à l’administrateur pourquoi vous changez';
 
   @override
-  String get teamSendRequest => 'Send request';
+  String get teamSendRequest => 'Envoyer la demande';
 
   @override
-  String get teamJoinTeam => 'Join team';
+  String get teamJoinTeam => 'Rejoindre l’équipe';
 
   @override
-  String get apprReadingDocAgain => 'Reading the document again…';
+  String get apprReadingDocAgain => 'Nouvelle lecture du document…';
 
   @override
   String get apprSentToBeReadAgain =>
-      'Sent to be read again. It can take a minute: pull down to see the new reading.';
+      'Envoyé pour une nouvelle lecture. Cela peut prendre une minute : tirez vers le bas pour voir la nouvelle lecture.';
 
   @override
   String get apprReadAgainDone =>
-      'Read again. The fields below are the new reading.';
+      'Relu. Les champs ci-dessous sont la nouvelle lecture.';
 
   @override
   String get apprCouldNotAskReread =>
-      'Couldn\'t ask for it to be read again. Try again.';
+      'Impossible de demander une nouvelle lecture. Réessayez.';
 
   @override
   String apprSavingFieldOnVehicle(String field) {
-    return 'Saving $field on the vehicle…';
+    return 'Enregistrement de $field sur le véhicule…';
   }
 
   @override
   String apprFieldOnVehicleNow(String field, String value) {
-    return '$field on the vehicle is now $value.';
+    return '$field sur le véhicule est maintenant $value.';
   }
 
   @override
   String get apprCouldNotSaveOnVehicle =>
-      'Couldn\'t save it on the vehicle. Try again.';
+      'Impossible de l’enregistrer sur le véhicule. Réessayez.';
 
   @override
-  String get apprReadingYourPhoto => 'Reading your photo…';
+  String get apprReadingYourPhoto => 'Lecture de votre photo…';
 
   @override
   String get apprNothingReadOffPhoto =>
-      'Nothing could be read off that photo. Try again with the whole page in view.';
+      'Rien n’a pu être lu sur cette photo. Réessayez avec toute la page visible.';
 
   @override
   String get apprReadFromYourPhoto =>
-      'Read from your photo. Check the fields, then use the photo if it is better.';
+      'Lu sur votre photo. Vérifiez les champs, puis utilisez la photo si elle est meilleure.';
 
   @override
-  String get apprCouldNotReadPhoto => 'Couldn\'t read the photo. Try again.';
+  String get apprCouldNotReadPhoto => 'Impossible de lire la photo. Réessayez.';
 
   @override
-  String get apprSavingThePhoto => 'Saving the photo…';
+  String get apprSavingThePhoto => 'Enregistrement de la photo…';
 
   @override
-  String get apprPhotoReplaced => 'Photo replaced. The server reads it again.';
+  String get apprPhotoReplaced => 'Photo remplacée. Le serveur la relit.';
 
   @override
-  String get apprCouldNotSavePhoto => 'Couldn\'t save the photo. Try again.';
+  String get apprCouldNotSavePhoto =>
+      'Impossible d’enregistrer la photo. Réessayez.';
 
   @override
-  String get apprCapturedDetails => 'Captured details';
+  String get apprCapturedDetails => 'Informations relevées';
 
   @override
   String get apprDocDetailsCantShow =>
-      'This document\'s details can\'t be shown.';
+      'Les informations de ce document ne peuvent pas être affichées.';
 
   @override
   String get apprDocNotReadFieldByField =>
-      'This document is not read field by field: check the photo by eye.';
+      'Ce document n’est pas lu champ par champ : vérifiez la photo à l’œil.';
 
   @override
   String apprReadAs(String kind) {
-    return 'Read as $kind';
+    return 'Lu comme $kind';
   }
 
   @override
   String apprNotCapturedList(String fields) {
-    return 'Not captured: $fields.';
+    return 'Non relevé : $fields.';
   }
 
   @override
   String apprNeverReadOrKept(String fields) {
-    return 'Never read or kept: $fields.';
+    return 'Jamais lu ni conservé : $fields.';
   }
 
   @override
-  String get apprUseThisPhoto => 'Use this photo for the document';
+  String get apprUseThisPhoto => 'Utiliser cette photo pour le document';
 
   @override
-  String get apprReread => 'Re-read';
+  String get apprReread => 'Relire';
 
   @override
-  String get apprRescan => 'Rescan';
+  String get apprRescan => 'Rescanner';
 
   @override
   String apprKeyedIn(String value) {
-    return 'Keyed in: $value';
+    return 'Saisi : $value';
   }
 
   @override
-  String get apprNotOnThisDocument => 'Not on this document';
+  String get apprNotOnThisDocument => 'Absent de ce document';
 
   @override
-  String get apprNotKeyedInYet => 'Not keyed in yet';
+  String get apprNotKeyedInYet => 'Pas encore saisi';
 
   @override
-  String get apprNotCaptured => 'Not captured';
+  String get apprNotCaptured => 'Non relevé';
 
   @override
   String apprOnFile(String value) {
-    return 'On file: $value';
+    return 'Enregistré : $value';
   }
 
   @override
-  String get apprUseReading => 'Use reading';
+  String get apprUseReading => 'Utiliser la lecture';
 
   @override
-  String get apprSourcePartner => 'Partner registration';
+  String get apprSourcePartner => 'Inscription partenaire';
 
   @override
-  String get apprSourceVehicle => 'Vehicle document';
+  String get apprSourceVehicle => 'Document du véhicule';
 
   @override
-  String get apprSourceIdentity => 'User ID';
+  String get apprSourceIdentity => 'Identité de l’utilisateur';
 
   @override
   String get apprSourceDocument => 'Document';
 
   @override
-  String get apprApprovalsTitle => 'Approvals';
+  String get apprApprovalsTitle => 'Approbations';
 
   @override
-  String get apprDocAuthenticity => 'Document authenticity';
+  String get apprDocAuthenticity => 'Authenticité du document';
 
   @override
-  String get apprTabToReview => 'To review';
+  String get apprTabToReview => 'À examiner';
 
   @override
-  String get apprTabLiveness => 'Liveness';
+  String get apprTabLiveness => 'Vivacité';
 
   @override
-  String get apprTabPendingUpload => 'Pending Upload';
+  String get apprTabPendingUpload => 'Envoi en attente';
 
   @override
-  String get apprTabPermits => 'Permits';
+  String get apprTabPermits => 'Permis';
 
   @override
-  String get apprNoLiveSelfies => 'No live selfies to verify';
+  String get apprNoLiveSelfies => 'Aucun selfie en direct à vérifier';
 
   @override
-  String get apprNothingToReview => 'Nothing to review';
+  String get apprNothingToReview => 'Rien à examiner';
 
   @override
   String apprNoKindDocsToReview(String kind) {
-    return 'No $kind documents to review';
+    return 'Aucun document $kind à examiner';
   }
 
   @override
   String get apprNoLiveSelfiesBody =>
-      'Live selfies people have submitted for verification appear here, within the scope your admin set.';
+      'Les selfies en direct envoyés pour vérification apparaissent ici, dans le périmètre défini par votre administrateur.';
 
   @override
   String get apprNothingToReviewBody =>
-      'Documents waiting for your review appear here, within the scope your admin set.';
+      'Les documents en attente de votre examen apparaissent ici, dans le périmètre défini par votre administrateur.';
 
   @override
   String apprOwnerLineYourOwn(String line) {
-    return '$line · Your own';
+    return '$line · Le vôtre';
   }
 
   @override
-  String get apprOwnHeader => 'Your own · another approver reviews these';
+  String get apprOwnHeader => 'Les vôtres · un autre approbateur les examine';
 
   @override
-  String get apprOwnDocTitle => 'Your own document';
+  String get apprOwnDocTitle => 'Votre propre document';
 
   @override
   String get apprOwnDocBody =>
-      'You can’t review your own documents. Another approver or an admin reviews this one, and you’ll be told when it is approved or rejected.';
+      'Vous ne pouvez pas examiner vos propres documents. Un autre approbateur ou un administrateur examine celui-ci, et vous serez prévenu quand il sera approuvé ou refusé.';
 
   @override
-  String get apprKindUser => 'User';
+  String get apprKindUser => 'Utilisateur';
 
   @override
-  String get apprKindPartner => 'Partner';
+  String get apprKindPartner => 'Partenaire';
 
   @override
-  String get apprKindVehicle => 'Vehicle';
+  String get apprKindVehicle => 'Véhicule';
 
   @override
-  String get apprKindAll => 'All';
+  String get apprKindAll => 'Tous';
 
   @override
   String apprChipCount(String label, String count) {
@@ -3744,432 +3780,440 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get apprNothingPendingUpload => 'Nothing pending upload';
+  String get apprNothingPendingUpload => 'Aucun envoi en attente';
 
   @override
   String get apprNothingPendingUploadBody =>
-      'Required documents your people still need to upload appear here, within the scope your admin set. You can nudge each one from this list.';
+      'Les documents obligatoires que vos membres doivent encore envoyer apparaissent ici, dans le périmètre défini par votre administrateur. Vous pouvez relancer chacun depuis cette liste.';
 
   @override
-  String get apprEveryone => 'Everyone';
+  String get apprEveryone => 'Tout le monde';
 
   @override
-  String get apprPartners => 'Partners';
+  String get apprPartners => 'Partenaires';
 
   @override
-  String get apprUsers => 'Users';
+  String get apprUsers => 'Utilisateurs';
 
   @override
   String get apprNoUsersPendingUpload =>
-      'No users have a document pending upload.';
+      'Aucun utilisateur n’a de document en attente d’envoi.';
 
   @override
   String get apprNoPartnersPendingUpload =>
-      'No partners have a document pending upload.';
+      'Aucun partenaire n’a de document en attente d’envoi.';
 
   @override
-  String get apprPuPartnersHeader => 'Providers · Partners · Drivers';
+  String get apprPuPartnersHeader => 'Prestataires · Partenaires · Chauffeurs';
 
   @override
-  String get apprPuUsersHeader => 'Users';
+  String get apprPuUsersHeader => 'Utilisateurs';
 
   @override
   String apprUploadReminderSent(String name) {
-    return 'Upload reminder sent to $name.';
+    return 'Rappel d’envoi envoyé à $name.';
   }
 
   @override
   String apprNoDeviceToNotifyYet(String name) {
-    return '$name has no device to notify yet — they haven\'t installed the app or turned on notifications. The request is logged.';
+    return '$name n’a pas encore d’appareil à notifier — l’appli n’est pas installée ou les notifications ne sont pas activées. La demande est enregistrée.';
   }
 
   @override
   String get apprCantRequestUploads =>
-      'You can\'t request uploads for this member.';
+      'Vous ne pouvez pas demander d’envois pour ce membre.';
 
   @override
-  String get apprMemberNotInScope => 'This member isn\'t in your scope.';
+  String get apprMemberNotInScope =>
+      'Ce membre n’est pas dans votre périmètre.';
 
   @override
   String get apprCouldNotSendRequest =>
-      'Couldn\'t send the request. Try again.';
+      'Impossible d’envoyer la demande. Réessayez.';
 
   @override
-  String get apprNoDeviceToNotify => 'No device to notify';
+  String get apprNoDeviceToNotify => 'Aucun appareil à notifier';
 
   @override
   String apprRequestedCount(String count) {
-    return 'Requested $count×';
+    return 'Demandé $count×';
   }
 
   @override
   String apprRequestedCountLast(String count, String when) {
-    return 'Requested $count× · last $when';
+    return 'Demandé $count× · dernière fois $when';
   }
 
   @override
-  String get apprNotifyAgain => 'Notify again';
+  String get apprNotifyAgain => 'Notifier à nouveau';
 
   @override
-  String get apprNotify => 'Notify';
+  String get apprNotify => 'Notifier';
 
   @override
   String get apprAlreadyDecided =>
-      'This document was already decided, approved automatically or by another approver. Its status is shown here and the list is refreshed.';
+      'Ce document a déjà fait l’objet d’une décision, approuvé automatiquement ou par un autre approbateur. Son statut est affiché ici et la liste est actualisée.';
 
   @override
-  String get apprCouldNotSave => 'Couldn\'t save. Try again.';
+  String get apprCouldNotSave => 'Impossible d’enregistrer. Réessayez.';
 
   @override
-  String get apprApprovedDone => 'Approved.';
+  String get apprApprovedDone => 'Approuvé.';
 
   @override
-  String get apprRejectedDone => 'Rejected.';
+  String get apprRejectedDone => 'Refusé.';
 
   @override
-  String get apprDeletedDone => 'Deleted.';
+  String get apprDeletedDone => 'Supprimé.';
 
   @override
-  String get apprSentBackDone => 'Sent back for re-upload.';
+  String get apprSentBackDone => 'Renvoyé pour un nouvel envoi.';
 
   @override
-  String get apprDetailsSaved => 'Details saved.';
+  String get apprDetailsSaved => 'Informations enregistrées.';
 
   @override
   String apprUpdatedFieldToRead(String field) {
-    return 'Updated $field to what the document reads.';
+    return '$field mis à jour selon ce qu’indique le document.';
   }
 
   @override
   String get apprExpiryInPast =>
-      'The document reads an expiry in the past — it can\'t be applied.';
+      'Le document indique une date d’expiration passée — elle ne peut pas être appliquée.';
 
   @override
-  String get apprCouldNotApply => 'Couldn\'t apply that. Try again.';
+  String get apprCouldNotApply => 'Impossible d’appliquer cela. Réessayez.';
 
   @override
   String get apprReadNothingMatched =>
-      'The document was read but nothing matched. Check the fields and type them if needed.';
+      'Le document a été lu mais rien ne correspond. Vérifiez les champs et saisissez-les si besoin.';
 
   @override
   String get apprReadFromDocument =>
-      'Read from the document. Check the fields before saving.';
+      'Lu sur le document. Vérifiez les champs avant d’enregistrer.';
 
   @override
   String get apprCouldNotReadDocument =>
-      'Couldn\'t read the document. Type the details instead.';
+      'Impossible de lire le document. Saisissez plutôt les informations.';
 
   @override
   String get apprSentToBeReadAgainOpen =>
-      'Sent to be read again. It can take a minute: open Captured details to see the new reading.';
+      'Envoyé pour une nouvelle lecture. Cela peut prendre une minute : ouvrez Informations relevées pour voir la nouvelle lecture.';
 
   @override
-  String get apprReadAgainShort => 'Read again.';
+  String get apprReadAgainShort => 'Relu.';
 
   @override
   String apprReadAgainByServer(String summary) {
-    return 'Read again by the server: $summary.';
+    return 'Relu par le serveur : $summary.';
   }
 
   @override
   String apprReadAgainBy(String engine, String summary) {
-    return 'Read again by $engine: $summary.';
+    return 'Relu par $engine : $summary.';
   }
 
   @override
   String apprReadApprovedAuto(String read) {
-    return '$read It matches, so it was approved automatically.';
+    return '$read Cela correspond, il a donc été approuvé automatiquement.';
   }
 
   @override
   String apprReadNowStatus(String read, String status) {
-    return '$read It is now $status.';
+    return '$read Il est maintenant $status.';
   }
 
   @override
-  String get apprImageReplaced => 'Image replaced.';
+  String get apprImageReplaced => 'Image remplacée.';
 
   @override
-  String get apprNoImageUploaded => 'No image was uploaded for this document.';
+  String get apprNoImageUploaded =>
+      'Aucune image n’a été envoyée pour ce document.';
 
   @override
-  String get apprCouldNotLoadImage => 'Couldn\'t load this image.';
+  String get apprCouldNotLoadImage => 'Impossible de charger cette image.';
 
   @override
-  String get apprHeaderReadVsStored => 'READ FROM DOCUMENT VS STORED';
+  String get apprHeaderReadVsStored => 'LU SUR LE DOCUMENT VS ENREGISTRÉ';
 
   @override
   String apprStoredValue(String value) {
-    return 'stored: $value';
+    return 'enregistré : $value';
   }
 
   @override
-  String get apprMatch => 'match';
+  String get apprMatch => 'correspond';
 
   @override
-  String get apprNotOnThisDocumentLower => 'not on this document';
+  String get apprNotOnThisDocumentLower => 'absent de ce document';
 
   @override
-  String get apprFix => 'Fix';
+  String get apprFix => 'Corriger';
 
   @override
-  String get apprDiffers => 'differs';
+  String get apprDiffers => 'diffère';
 
   @override
-  String get apprHeaderAiVerification => 'AI VERIFICATION';
+  String get apprHeaderAiVerification => 'VÉRIFICATION PAR IA';
 
   @override
-  String get apprGenuine => 'Genuine';
+  String get apprGenuine => 'Authentique';
 
   @override
-  String get apprNotGenuine => 'Not genuine';
+  String get apprNotGenuine => 'Non authentique';
 
   @override
   String apprMatchesTitle(String title) {
-    return 'Matches \"$title\"';
+    return 'Correspond à « $title »';
   }
 
   @override
   String apprDoesNotMatchTitle(String title) {
-    return 'Does not match \"$title\"';
+    return 'Ne correspond pas à « $title »';
   }
 
   @override
   String apprConfidence(String value) {
-    return 'Confidence $value';
+    return 'Confiance $value';
   }
 
   @override
   String apprCountry(String value) {
-    return 'Country $value';
+    return 'Pays $value';
   }
 
   @override
-  String get apprHeaderFaceCheck => 'FACE CHECK';
+  String get apprHeaderFaceCheck => 'VÉRIFICATION DU VISAGE';
 
   @override
-  String get apprPortraitMatchesSelfie => 'Portrait matches selfie';
+  String get apprPortraitMatchesSelfie => 'Le portrait correspond au selfie';
 
   @override
-  String get apprFaceCheck => 'Face check';
+  String get apprFaceCheck => 'Vérification du visage';
 
   @override
-  String get apprStatus => 'Status';
+  String get apprStatus => 'Statut';
 
   @override
-  String get apprReviewerNotes => 'Reviewer notes';
+  String get apprReviewerNotes => 'Notes de l’examinateur';
 
   @override
-  String get apprChangedBy => 'Changed by';
+  String get apprChangedBy => 'Modifié par';
 
   @override
-  String get apprUploaded => 'Uploaded';
+  String get apprUploaded => 'Envoyé';
 
   @override
-  String get apprReviewed => 'Reviewed';
+  String get apprReviewed => 'Examiné';
 
   @override
-  String get apprHeaderStatusHistory => 'STATUS & HISTORY';
+  String get apprHeaderStatusHistory => 'STATUT ET HISTORIQUE';
 
   @override
-  String get apprNotProvided => 'Not provided';
+  String get apprNotProvided => 'Non fourni';
 
   @override
-  String get apprDocumentNumber => 'Document number';
+  String get apprDocumentNumber => 'Numéro du document';
 
   @override
-  String get apprExpiryDate => 'Expiry date';
+  String get apprExpiryDate => 'Date d’expiration';
 
   @override
-  String get apprExpired => 'Expired';
+  String get apprExpired => 'Expiré';
 
   @override
   String get apprViewOnly =>
-      'You can view these documents; your admin has not granted a review action.';
+      'Vous pouvez consulter ces documents ; votre administrateur ne vous a accordé aucune action d’examen.';
 
   @override
-  String get apprReason => 'Reason';
+  String get apprReason => 'Raison';
 
   @override
-  String get apprRejectReasonHint => 'Tell the owner why, so they can fix it';
+  String get apprRejectReasonHint =>
+      'Indiquez la raison au propriétaire pour qu’il puisse corriger';
 
   @override
-  String get apprBack => 'Back';
+  String get apprBack => 'Retour';
 
   @override
-  String get apprReject => 'Reject';
+  String get apprReject => 'Refuser';
 
   @override
   String get apprDeleteConfirm =>
-      'Permanently delete this document? This cannot be undone.';
+      'Supprimer définitivement ce document ? Cette action est irréversible.';
 
   @override
   String get apprSendBackConfirm =>
-      'Remove this upload and ask the owner to send a new one?';
+      'Retirer cet envoi et demander au propriétaire d’en envoyer un nouveau ?';
 
   @override
-  String get apprNoteOptional => 'Note (optional)';
+  String get apprNoteOptional => 'Note (facultative)';
 
   @override
-  String get apprReasonForOwnerOptional => 'Reason for the owner (optional)';
+  String get apprReasonForOwnerOptional =>
+      'Raison pour le propriétaire (facultative)';
 
   @override
-  String get apprDelete => 'Delete';
+  String get apprDelete => 'Supprimer';
 
   @override
-  String get apprSendBack => 'Send back';
+  String get apprSendBack => 'Renvoyer';
 
   @override
-  String get apprRescanToCapture => 'Rescan to capture';
+  String get apprRescanToCapture => 'Rescanner pour relever';
 
   @override
   String get apprDateInPast =>
-      'That date is in the past. Use the renewed document.';
+      'Cette date est passée. Utilisez le document renouvelé.';
 
   @override
-  String get apprSave => 'Save';
+  String get apprSave => 'Enregistrer';
 
   @override
-  String get apprApprove => 'Approve';
+  String get apprApprove => 'Approuver';
 
   @override
   String get apprImageDidNotLoad =>
-      'The image didn\'t load, so this can\'t be approved. Send it back or replace it.';
+      'L’image ne s’est pas chargée, ce document ne peut donc pas être approuvé. Renvoyez-le ou remplacez-le.';
 
   @override
-  String get apprEditDetails => 'Edit details';
+  String get apprEditDetails => 'Modifier les informations';
 
   @override
-  String get apprReplaceImage => 'Replace image';
+  String get apprReplaceImage => 'Remplacer l’image';
 
   @override
-  String get apprCreditWrongPin => 'That PIN is not right. Try again.';
+  String get apprCreditWrongPin => 'Ce PIN est incorrect. Réessayez.';
 
   @override
   String get apprCreditInsufficient =>
-      'Your GET.wallet doesn\'t have enough for that.';
+      'Votre GET.wallet n’a pas assez de fonds pour cela.';
 
   @override
   String get apprCreditInvalidAmount =>
-      'Enter an amount between RM1 and RM10,000.';
+      'Saisissez un montant entre RM1 et RM10,000.';
 
   @override
-  String get apprCreditNotAllowed => 'You\'re not allowed to add credit.';
+  String get apprCreditNotAllowed =>
+      'Vous n’êtes pas autorisé à ajouter du crédit.';
 
   @override
-  String get apprCreditPinLocked => 'Too many wrong PINs. Try again later.';
+  String get apprCreditPinLocked =>
+      'Trop de PIN incorrects. Réessayez plus tard.';
 
   @override
   String get apprCreditRateLimited =>
-      'Too many attempts. Try again in a moment.';
+      'Trop de tentatives. Réessayez dans un instant.';
 
   @override
-  String get apprMyTeamTitle => 'My Team';
+  String get apprMyTeamTitle => 'Mon équipe';
 
   @override
-  String get apprSearchVehiclesHint => 'Search plate, make, model or owner';
+  String get apprSearchVehiclesHint =>
+      'Rechercher plaque, marque, modèle ou propriétaire';
 
   @override
-  String get apprSearchPeopleHint => 'Search name, phone, plate or ID';
+  String get apprSearchPeopleHint =>
+      'Rechercher nom, téléphone, plaque ou pièce d’identité';
 
   @override
-  String get apprAllPartners => 'All Partners';
+  String get apprAllPartners => 'Tous les partenaires';
 
   @override
-  String get apprAllVehicles => 'All Vehicles';
+  String get apprAllVehicles => 'Tous les véhicules';
 
   @override
-  String get apprStatusApproved => 'Approved';
+  String get apprStatusApproved => 'Approuvé';
 
   @override
-  String get apprStatusUnapproved => 'Unapproved';
+  String get apprStatusUnapproved => 'Non approuvé';
 
   @override
-  String get apprAnyUsage => 'Any usage';
+  String get apprAnyUsage => 'Toute utilisation';
 
   @override
-  String get apprUnassigned => 'Un-assigned';
+  String get apprUnassigned => 'Non attribué';
 
   @override
-  String get apprInUseOnline => 'In use · online';
+  String get apprInUseOnline => 'Utilisé · en ligne';
 
   @override
-  String get apprInUseOffline => 'In use · offline';
+  String get apprInUseOffline => 'Utilisé · hors ligne';
 
   @override
-  String get apprAnyPresence => 'Any presence';
+  String get apprAnyPresence => 'Toute présence';
 
   @override
-  String get apprOnline => 'Online';
+  String get apprOnline => 'En ligne';
 
   @override
-  String get apprOffline => 'Offline';
+  String get apprOffline => 'Hors ligne';
 
   @override
-  String get apprSomethingWentWrong => 'Something went wrong';
+  String get apprSomethingWentWrong => 'Un problème est survenu';
 
   @override
-  String get apprRetry => 'Retry';
+  String get apprRetry => 'Réessayer';
 
   @override
-  String get apprNoMatches => 'No matches';
+  String get apprNoMatches => 'Aucun résultat';
 
   @override
-  String get apprNoVehiclesYet => 'No vehicles yet';
+  String get apprNoVehiclesYet => 'Pas encore de véhicule';
 
   @override
-  String get apprNoOneInTeamYet => 'No one in your team yet';
+  String get apprNoOneInTeamYet => 'Personne dans votre équipe pour l’instant';
 
   @override
   String get apprNoVehiclesMatchFilters =>
-      'No vehicles in your scope matches these filters.';
+      'Aucun véhicule de votre périmètre ne correspond à ces filtres.';
 
   @override
   String get apprNoOneMatchesFilters =>
-      'No one in your scope matches these filters.';
+      'Personne dans votre périmètre ne correspond à ces filtres.';
 
   @override
   String get apprNoVehiclesYetBody =>
-      'Vehicles owned by people in your scope appear here.';
+      'Les véhicules des personnes de votre périmètre apparaissent ici.';
 
   @override
   String get apprNoOneInTeamYetBody =>
-      'People within the scope your admin set appear here.';
+      'Les personnes du périmètre défini par votre administrateur apparaissent ici.';
 
   @override
   String get apprScopeBannerAll =>
-      'Showing everyone your approver access covers. Your own and your referrals’ records are hidden.';
+      'Affichage de toutes les personnes couvertes par votre accès d’approbateur. Vos propres dossiers et ceux de vos filleuls sont masqués.';
 
   @override
   String apprScopeBanner(String scope) {
-    return 'Showing scope — $scope. Your own and your referrals’ records are hidden.';
+    return 'Périmètre affiché — $scope. Vos propres dossiers et ceux de vos filleuls sont masqués.';
   }
 
   @override
-  String get apprThatsEveryone => 'That\'s everyone in your scope.';
+  String get apprThatsEveryone => 'C’est tout le monde dans votre périmètre.';
 
   @override
-  String get apprGridIdNo => 'ID NO.';
+  String get apprGridIdNo => 'N° D’IDENTITÉ';
 
   @override
-  String get apprGridServiceCity => 'SERVICE CITY';
+  String get apprGridServiceCity => 'VILLE DE SERVICE';
 
   @override
-  String get apprGridRegistered => 'REGISTERED';
+  String get apprGridRegistered => 'INSCRIT LE';
 
   @override
-  String get apprGridLastUpdated => 'LAST UPDATED';
+  String get apprGridLastUpdated => 'DERNIÈRE MISE À JOUR';
 
   @override
   String apprNToReview(String count) {
-    return '$count to review';
+    return '$count à examiner';
   }
 
   @override
-  String get apprNoDocumentsWaiting => 'No documents waiting';
+  String get apprNoDocumentsWaiting => 'Aucun document en attente';
 
   @override
-  String get apprOpen => 'Open';
+  String get apprOpen => 'Ouvrir';
 
   @override
   String apprDocumentsCount(String count) {
@@ -4180,1685 +4224,1723 @@ class AppLocalizationsFr extends AppLocalizations {
   String get apprDocuments => 'Documents';
 
   @override
-  String get apprStatistics => 'Statistics';
+  String get apprStatistics => 'Statistiques';
 
   @override
   String apprNExpiring(String count) {
-    return '$count expiring';
+    return '$count expirent bientôt';
   }
 
   @override
   String get apprCouldNotCheckDocs =>
-      'Couldn\'t check the documents. Try again.';
+      'Impossible de vérifier les documents. Réessayez.';
 
   @override
   String apprVehicleDocsNeedApprovalOne(String count) {
-    return '$count required vehicle document still need approval. Opening the vehicle…';
+    return '$count document obligatoire du véhicule doit encore être approuvé. Ouverture du véhicule…';
   }
 
   @override
   String apprVehicleDocsNeedApprovalMany(String count) {
-    return '$count required vehicle documents still need approval. Opening the vehicle…';
+    return '$count documents obligatoires du véhicule doivent encore être approuvés. Ouverture du véhicule…';
   }
 
   @override
   String apprApprovePlateQ(String plate) {
-    return 'Approve $plate?';
+    return 'Approuver $plate ?';
   }
 
   @override
   String apprSetPlateUnapprovedQ(String plate) {
-    return 'Set $plate to Unapproved?';
+    return 'Passer $plate en Non approuvé ?';
   }
 
   @override
   String get apprApproveVehicleBody =>
-      'All required vehicle documents are approved. Mark this vehicle Approved?';
+      'Tous les documents obligatoires du véhicule sont approuvés. Marquer ce véhicule comme Approuvé ?';
 
   @override
   String get apprUnapproveVehicleBody =>
-      'This vehicle will be marked Unapproved.';
+      'Ce véhicule sera marqué Non approuvé.';
 
   @override
-  String get apprUnapprove => 'Unapprove';
+  String get apprUnapprove => 'Retirer l’approbation';
 
   @override
   String apprPlateApproved(String plate) {
-    return '$plate approved.';
+    return '$plate approuvé.';
   }
 
   @override
   String apprPlateSetUnapproved(String plate) {
-    return '$plate set to Unapproved.';
+    return '$plate passé en Non approuvé.';
   }
 
   @override
-  String get apprCancel => 'Cancel';
+  String get apprCancel => 'Annuler';
 
   @override
   String get apprCantChangeVehicleStatus =>
-      'You can\'t change this vehicle\'s status.';
+      'Vous ne pouvez pas modifier le statut de ce véhicule.';
 
   @override
-  String get apprCouldNotUpdateStatus => 'Couldn\'t update status. Try again.';
+  String get apprCouldNotUpdateStatus =>
+      'Impossible de mettre à jour le statut. Réessayez.';
 
   @override
   String apprMemberDocsNeedApprovalOne(String count, String name) {
-    return '$count required document still need approval before $name can be approved.';
+    return '$count document obligatoire doit encore être approuvé avant que $name puisse être approuvé.';
   }
 
   @override
   String apprMemberDocsNeedApprovalMany(String count, String name) {
-    return '$count required documents still need approval before $name can be approved.';
+    return '$count documents obligatoires doivent encore être approuvés avant que $name puisse être approuvé.';
   }
 
   @override
   String apprApproveNameQ(String name) {
-    return 'Approve $name?';
+    return 'Approuver $name ?';
   }
 
   @override
   String apprApproveNameAsPartnerQ(String name) {
-    return 'Approve $name as a partner?';
+    return 'Approuver $name comme partenaire ?';
   }
 
   @override
-  String get apprSetToUnapprovedQ => 'Set to Unapproved?';
+  String get apprSetToUnapprovedQ => 'Passer en Non approuvé ?';
 
   @override
   String get apprApprovePartnerBody =>
-      'All required documents are approved. Approve this partner? Their user account is approved too.';
+      'Tous les documents obligatoires sont approuvés. Approuver ce partenaire ? Son compte utilisateur est aussi approuvé.';
 
   @override
   String get apprApproveMemberBody =>
-      'All required documents are approved. Mark this member Approved?';
+      'Tous les documents obligatoires sont approuvés. Marquer ce membre comme Approuvé ?';
 
   @override
   String get apprUnapprovePartnerBody =>
-      'This partner will be marked Unapproved. Their user account stays as it is.';
+      'Ce partenaire sera marqué Non approuvé. Son compte utilisateur reste tel quel.';
 
   @override
-  String get apprUnapproveMemberBody =>
-      'This member will be marked Unapproved.';
+  String get apprUnapproveMemberBody => 'Ce membre sera marqué Non approuvé.';
 
   @override
   String get apprCantChangeMemberStatus =>
-      'You can\'t change this member\'s status.';
+      'Vous ne pouvez pas modifier le statut de ce membre.';
 
   @override
   String apprSetNameOnlineQ(String name) {
-    return 'Set $name online?';
+    return 'Mettre $name en ligne ?';
   }
 
   @override
   String apprSetNameOfflineQ(String name) {
-    return 'Set $name offline?';
+    return 'Mettre $name hors ligne ?';
   }
 
   @override
   String apprSetOnlineBody(String name) {
-    return 'This marks $name available for dispatch and re-activates their live session if their device has one open. It can\'t start a session their device never opened.';
+    return 'Cela marque $name comme disponible pour les courses et réactive sa session en direct si son appareil en a une ouverte. Cela ne peut pas démarrer une session que son appareil n’a jamais ouverte.';
   }
 
   @override
   String apprSetOfflineBody(String name) {
-    return 'This ends $name\'s live session and takes them off dispatch. They stay offline until they go back online.';
+    return 'Cela met fin à la session en direct de $name et le retire des courses. Il reste hors ligne jusqu’à ce qu’il se remette en ligne.';
   }
 
   @override
-  String get apprSetOnline => 'Set online';
+  String get apprSetOnline => 'Mettre en ligne';
 
   @override
-  String get apprSetOffline => 'Set offline';
+  String get apprSetOffline => 'Mettre hors ligne';
 
   @override
   String apprNameSetOnline(String name) {
-    return '$name set online.';
+    return '$name mis en ligne.';
   }
 
   @override
   String apprNameSetOffline(String name) {
-    return '$name set offline.';
+    return '$name mis hors ligne.';
   }
 
   @override
   String get apprCantChangeAvailability =>
-      'You can\'t change this member\'s availability.';
+      'Vous ne pouvez pas modifier la disponibilité de ce membre.';
 
   @override
   String get apprCouldNotUpdateAvailability =>
-      'Couldn\'t update availability. Try again.';
+      'Impossible de mettre à jour la disponibilité. Réessayez.';
 
   @override
-  String get apprCourierEnabled => 'Courier enabled.';
+  String get apprCourierEnabled => 'Courier activé.';
 
   @override
-  String get apprCourierRemoved => 'Courier removed.';
+  String get apprCourierRemoved => 'Courier retiré.';
 
   @override
   String get apprCantChangeServices =>
-      'You can\'t change this member\'s services.';
+      'Vous ne pouvez pas modifier les services de ce membre.';
 
   @override
   String get apprServicesAdminOnly =>
-      'This member is approved, so an admin changes their services.';
+      'Ce membre est approuvé : c’est donc un administrateur qui modifie ses services.';
 
   @override
-  String get apprCouldNotUpdate => 'Couldn\'t update. Try again.';
+  String get apprCouldNotUpdate => 'Impossible de mettre à jour. Réessayez.';
 
   @override
-  String get apprAccessApproved => 'Access approved.';
+  String get apprAccessApproved => 'Accès approuvé.';
 
   @override
-  String get apprRequestDeclined => 'Request declined.';
+  String get apprRequestDeclined => 'Demande refusée.';
 
   @override
-  String get apprAccessRevoked => 'Access revoked.';
+  String get apprAccessRevoked => 'Accès révoqué.';
 
   @override
-  String get apprDone => 'Done.';
+  String get apprDone => 'Terminé.';
 
   @override
-  String get apprCantManageVehicle => 'You can\'t manage this vehicle.';
+  String get apprCantManageVehicle => 'Vous ne pouvez pas gérer ce véhicule.';
 
   @override
-  String get apprVehicleNotInScope => 'This vehicle isn\'t in your scope.';
+  String get apprVehicleNotInScope =>
+      'Ce véhicule n’est pas dans votre périmètre.';
 
   @override
-  String get apprCouldNotUpdateAccess => 'Couldn\'t update access. Try again.';
+  String get apprCouldNotUpdateAccess =>
+      'Impossible de mettre à jour l’accès. Réessayez.';
 
   @override
-  String get apprMemberTitle => 'Member';
+  String get apprMemberTitle => 'Membre';
 
   @override
-  String get apprEditProfile => 'Edit profile';
+  String get apprEditProfile => 'Modifier le profil';
 
   @override
-  String get apprTabProfile => 'Profile';
+  String get apprTabProfile => 'Profil';
 
   @override
-  String get apprName => 'Name';
+  String get apprName => 'Nom';
 
   @override
   String get apprServices => 'Services';
 
   @override
-  String get apprCourierEnabledRemove => 'Courier enabled · remove';
+  String get apprCourierEnabledRemove => 'Courier activé · retirer';
 
   @override
-  String get apprEnableCourier => 'Enable Courier';
+  String get apprEnableCourier => 'Activer Courier';
 
   @override
-  String get apprDriverNo => 'Driver no.';
+  String get apprDriverNo => 'N° de chauffeur';
 
   @override
   String get apprMobile => 'Mobile';
 
   @override
-  String get apprEmail => 'Email';
+  String get apprEmail => 'E-mail';
 
   @override
-  String get apprIdNo => 'ID no.';
+  String get apprIdNo => 'N° d’identité';
 
   @override
-  String get apprViewEditIdDetails => 'View / edit ID details';
+  String get apprViewEditIdDetails => 'Voir / modifier la pièce d’identité';
 
   @override
-  String get apprAddress => 'Address';
+  String get apprAddress => 'Adresse';
 
   @override
-  String get apprPayout => 'Payout';
+  String get apprPayout => 'Versement';
 
   @override
-  String get apprBankEwallet => 'Bank / e-wallet';
+  String get apprBankEwallet => 'Banque / portefeuille électronique';
 
   @override
-  String get apprNationality => 'Nationality';
+  String get apprNationality => 'Nationalité';
 
   @override
-  String get apprRegistered => 'Registered';
+  String get apprRegistered => 'Inscrit le';
 
   @override
-  String get apprLastUpdated => 'Last updated';
+  String get apprLastUpdated => 'Dernière mise à jour';
 
   @override
-  String get apprServiceCity => 'Service city';
+  String get apprServiceCity => 'Ville de service';
 
   @override
-  String get apprCurrentStatus => 'Current status';
+  String get apprCurrentStatus => 'Statut actuel';
 
   @override
-  String get apprAddCredit => 'Add credit';
+  String get apprAddCredit => 'Ajouter du crédit';
 
   @override
-  String get apprRequestLiveSelfie => 'Request live selfie';
+  String get apprRequestLiveSelfie => 'Demander un selfie en direct';
 
   @override
-  String get apprResetPin => 'Reset PIN';
+  String get apprResetPin => 'Réinitialiser le PIN';
 
   @override
   String apprRequestSelfieFromQ(String name) {
-    return 'Request a new live selfie from $name?';
+    return 'Demander un nouveau selfie en direct à $name ?';
   }
 
   @override
   String get apprRequestSelfieBody =>
-      'Their current profile photo is removed and they must take a new live selfie. Until they do and it is verified, they cannot book or transact.';
+      'Sa photo de profil actuelle est supprimée et il doit prendre un nouveau selfie en direct. Tant que ce n’est pas fait et vérifié, il ne peut ni réserver ni effectuer de transaction.';
 
   @override
-  String get apprRequest => 'Request';
+  String get apprRequest => 'Demander';
 
   @override
   String apprMustTakeNewSelfie(String name) {
-    return '$name must take a new live selfie before their next transaction.';
+    return '$name doit prendre un nouveau selfie en direct avant sa prochaine transaction.';
   }
 
   @override
   String get apprCantRequestSelfie =>
-      'You can\'t request a selfie from this member.';
+      'Vous ne pouvez pas demander de selfie à ce membre.';
 
   @override
   String get apprCouldNotRequestSelfie =>
-      'Couldn\'t request a selfie. Try again.';
+      'Impossible de demander un selfie. Réessayez.';
 
   @override
   String apprResetPinQ(String name) {
-    return 'Reset $name’s PIN?';
+    return 'Réinitialiser le PIN de $name ?';
   }
 
   @override
   String get apprResetPinBody =>
-      'Their sign-in PIN becomes 123456. They will be required to set a new PIN the next time they sign in.';
+      'Son PIN de connexion devient 123456. Il devra définir un nouveau PIN à sa prochaine connexion.';
 
   @override
   String apprPinWasReset(String name) {
-    return '$name’s PIN was reset to 123456. They must set a new one at next sign-in.';
+    return 'Le PIN de $name a été réinitialisé à 123456. Il doit en définir un nouveau à la prochaine connexion.';
   }
 
   @override
-  String get apprCantResetPin => 'You can\'t reset this member\'s PIN.';
+  String get apprCantResetPin =>
+      'Vous ne pouvez pas réinitialiser le PIN de ce membre.';
 
   @override
-  String get apprCouldNotResetPin => 'Couldn\'t reset the PIN. Try again.';
+  String get apprCouldNotResetPin =>
+      'Impossible de réinitialiser le PIN. Réessayez.';
 
   @override
-  String get apprVerified => 'Verified';
+  String get apprVerified => 'Vérifiée';
 
   @override
-  String get apprNotVerified => 'Not verified';
+  String get apprNotVerified => 'Non vérifiée';
 
   @override
-  String get apprThisMonth => 'This month';
+  String get apprThisMonth => 'Ce mois-ci';
 
   @override
-  String get apprLastMonth => 'Last month';
+  String get apprLastMonth => 'Le mois dernier';
 
   @override
-  String get apprAllTime => 'All time';
+  String get apprAllTime => 'Depuis le début';
 
   @override
-  String get apprDriverStatistics => 'Driver statistics';
+  String get apprDriverStatistics => 'Statistiques du chauffeur';
 
   @override
   String apprCouldNotLoadStats(String error) {
-    return 'Couldn\'t load statistics.\n$error';
+    return 'Impossible de charger les statistiques.\n$error';
   }
 
   @override
-  String get apprNoLongerInScope => 'This member is no longer in your scope.';
+  String get apprNoLongerInScope =>
+      'Ce membre n’est plus dans votre périmètre.';
 
   @override
-  String get apprStatInAppJobs => 'Total in-app jobs';
+  String get apprStatInAppJobs => 'Total des courses dans l’appli';
 
   @override
-  String get apprStatMygigJobs => 'Total myGiG jobs';
+  String get apprStatMygigJobs => 'Total des courses myGiG';
 
   @override
-  String get apprStatMyEarning => 'My earning';
+  String get apprStatMyEarning => 'Mes gains';
 
   @override
-  String get apprStatAvgPerKm => 'Avg. earning / KM';
+  String get apprStatAvgPerKm => 'Gain moyen / KM';
 
   @override
-  String get apprStatMinutesOnline => 'Total minutes online';
+  String get apprStatMinutesOnline => 'Total des minutes en ligne';
 
   @override
-  String get apprStatOnlineKm => 'Online KM travelled';
+  String get apprStatOnlineKm => 'KM parcourus en ligne';
 
   @override
-  String get apprStatTotalKm => 'Total KM job done';
+  String get apprStatTotalKm => 'Total des KM en course';
 
   @override
-  String get apprStatCancelledByDriver => 'Cancelled by driver';
+  String get apprStatCancelledByDriver => 'Annulées par le chauffeur';
 
   @override
-  String get apprStatCancelledByUser => 'Cancelled by user';
+  String get apprStatCancelledByUser => 'Annulées par l’utilisateur';
 
   @override
-  String get apprCouldNotLoadVehicles => 'Couldn\'t load vehicles';
+  String get apprCouldNotLoadVehicles => 'Impossible de charger les véhicules';
 
   @override
-  String get apprNoVehicles => 'No vehicles';
+  String get apprNoVehicles => 'Aucun véhicule';
 
   @override
   String get apprNoVehiclesBody =>
-      'This member has no vehicle registered or shared to them.';
+      'Ce membre n’a aucun véhicule enregistré ou partagé avec lui.';
 
   @override
-  String get apprRegisteredUnderThisId => 'REGISTERED UNDER THIS ID';
+  String get apprRegisteredUnderThisId => 'ENREGISTRÉS SOUS CETTE IDENTITÉ';
 
   @override
   String apprNationalIdValue(String ic) {
-    return 'National ID · $ic';
+    return 'Carte d’identité · $ic';
   }
 
   @override
-  String get apprAllowedToUse => 'ALLOWED TO USE';
+  String get apprAllowedToUse => 'AUTORISÉS À CONDUIRE';
 
   @override
-  String get apprAssignAnotherVehicle => 'Assign / approve another vehicle';
+  String get apprAssignAnotherVehicle =>
+      'Attribuer / approuver un autre véhicule';
 
   @override
-  String get apprOwnerSelf => 'Owner: Self';
+  String get apprOwnerSelf => 'Propriétaire : lui-même';
 
   @override
   String apprOwnerSelfRegistered(String date) {
-    return 'Owner: Self · Registered $date';
+    return 'Propriétaire : lui-même · Inscrit le $date';
   }
 
   @override
   String apprOwnerName(String name) {
-    return 'Owner: $name';
+    return 'Propriétaire : $name';
   }
 
   @override
   String apprOwnerNameIc(String name, String ic) {
-    return 'Owner: $name · National ID $ic';
+    return 'Propriétaire : $name · Carte d’identité $ic';
   }
 
   @override
-  String get apprView => 'View';
+  String get apprView => 'Voir';
 
   @override
-  String get apprApproveAccess => 'Approve access';
+  String get apprApproveAccess => 'Approuver l’accès';
 
   @override
-  String get apprDecline => 'Decline';
+  String get apprDecline => 'Refuser';
 
   @override
-  String get apprRevokeAccess => 'Revoke access';
+  String get apprRevokeAccess => 'Révoquer l’accès';
 
   @override
-  String get apprCouldNotLoadDocuments => 'Couldn\'t load documents';
+  String get apprCouldNotLoadDocuments => 'Impossible de charger les documents';
 
   @override
-  String get apprNoDocuments => 'No documents';
+  String get apprNoDocuments => 'Aucun document';
 
   @override
   String get apprNoDocumentsBody =>
-      'This person has no documents on file in your scope.';
+      'Cette personne n’a aucun document enregistré dans votre périmètre.';
 
   @override
-  String get apprDriverDocumentsHeader => 'DRIVER DOCUMENTS';
+  String get apprDriverDocumentsHeader => 'DOCUMENTS DU CHAUFFEUR';
 
   @override
-  String get apprVehicleDocumentsHeader => 'VEHICLE DOCUMENTS';
+  String get apprVehicleDocumentsHeader => 'DOCUMENTS DU VÉHICULE';
 
   @override
   String get apprDocsTabFootnote =>
-      'Approve / Reject review the document; Rescan reads the stored image again and shows what it read, without changing the document; Upload adds a new image on the driver’s behalf as a pending replacement, and the previous approved image stays live until it is approved. Every action re-checks your grant’s scope and permission on the server before any change.';
+      'Approuver / Refuser examinent le document ; Rescanner relit l’image enregistrée et montre ce qui a été lu, sans modifier le document ; Envoyer ajoute une nouvelle image au nom du chauffeur comme remplacement en attente, et l’image approuvée précédente reste active jusqu’à son approbation. Chaque action revérifie sur le serveur le périmètre et l’autorisation de votre accès avant toute modification.';
 
   @override
-  String get apprCantAddDocs => 'You can\'t add documents for this member.';
+  String get apprCantAddDocs =>
+      'Vous ne pouvez pas ajouter de documents pour ce membre.';
 
   @override
   String get apprNoPartnerRecord =>
-      'This member has no partner record to attach the document to.';
+      'Ce membre n’a aucun dossier partenaire auquel rattacher le document.';
 
   @override
-  String get apprDocAlreadyExists => 'That document already exists.';
+  String get apprDocAlreadyExists => 'Ce document existe déjà.';
 
   @override
-  String get apprCouldNotAddDoc => 'Couldn\'t add the document. Try again.';
+  String get apprCouldNotAddDoc =>
+      'Impossible d’ajouter le document. Réessayez.';
 
   @override
   String get apprDocAddedOpenIt =>
-      'Document added — open it to upload the image.';
+      'Document ajouté — ouvrez-le pour envoyer l’image.';
 
   @override
-  String get apprPendingApproval => 'Pending approval';
+  String get apprPendingApproval => 'En attente d’approbation';
 
   @override
-  String get apprAccessEnded => 'Access ended';
+  String get apprAccessEnded => 'Accès terminé';
 
   @override
-  String get apprAccessActive => 'Access active';
+  String get apprAccessActive => 'Accès actif';
 
   @override
   String apprCreditAdded(String amount, String name) {
-    return 'RM$amount added. $name has been notified.';
+    return 'RM$amount ajouté. $name a été prévenu.';
   }
 
   @override
-  String get apprCouldNotAddCredit => 'Couldn\'t add credit. Try again.';
+  String get apprCouldNotAddCredit =>
+      'Impossible d’ajouter du crédit. Réessayez.';
 
   @override
   String apprTopUpBody(String name) {
-    return 'Top up $name’s GET.wallet from your own GET.wallet.';
+    return 'Rechargez le GET.wallet de $name depuis votre propre GET.wallet.';
   }
 
   @override
-  String get apprAmount => 'Amount';
+  String get apprAmount => 'Montant';
 
   @override
   String apprToWalletFrom(String name, String balance) {
-    return 'To $name’s wallet · from your GET.wallet (RM $balance)';
+    return 'Vers le portefeuille de $name · depuis votre GET.wallet (RM $balance)';
   }
 
   @override
-  String get apprContinue => 'Continue';
+  String get apprContinue => 'Continuer';
 
   @override
-  String get apprConfirmWithPin => 'Confirm with PIN';
+  String get apprConfirmWithPin => 'Confirmer avec le PIN';
 
   @override
   String apprSendingAmount(String amount, String name) {
-    return 'Sending RM $amount to $name from your GET.wallet.';
+    return 'Envoi de RM $amount à $name depuis votre GET.wallet.';
   }
 
   @override
-  String get apprConfirm => 'Confirm';
+  String get apprConfirm => 'Confirmer';
 
   @override
-  String get apprDocApproved => 'Document approved.';
+  String get apprDocApproved => 'Document approuvé.';
 
   @override
-  String get apprDocRejected => 'Document rejected.';
+  String get apprDocRejected => 'Document refusé.';
 
   @override
-  String get apprCantReviewDoc => 'You can\'t review this document.';
+  String get apprCantReviewDoc => 'Vous ne pouvez pas examiner ce document.';
 
   @override
   String get apprCouldNotUpdateDoc =>
-      'Couldn\'t update the document. Try again.';
+      'Impossible de mettre à jour le document. Réessayez.';
 
   @override
   String get apprNoImageToRescan =>
-      'There is no uploaded image to re-scan yet.';
+      'Il n’y a pas encore d’image envoyée à rescanner.';
 
   @override
   String get apprReplacementBanner =>
-      'New image uploaded on behalf — awaiting approval. The approved image stays live until this is approved; Reject keeps it and discards the new one.';
+      'Nouvelle image envoyée pour le compte du membre — en attente d’approbation. L’image approuvée reste active jusqu’à l’approbation ; Refuser la conserve et supprime la nouvelle.';
 
   @override
-  String get apprThumbNew => 'New';
+  String get apprThumbNew => 'Nouvelle';
 
   @override
-  String get apprThumbLive => 'Live';
+  String get apprThumbLive => 'Active';
 
   @override
-  String get apprStatusPrefix => 'Status: ';
+  String get apprStatusPrefix => 'Statut : ';
 
   @override
-  String get apprNewImagePendingReview => 'New image · pending review';
+  String get apprNewImagePendingReview =>
+      'Nouvelle image · en attente d’examen';
 
   @override
-  String get apprPendingReview => 'Pending review';
+  String get apprPendingReview => 'En attente d’examen';
 
   @override
-  String get apprLiveImageApproved => 'Live image: Approved';
+  String get apprLiveImageApproved => 'Image active : Approuvée';
 
   @override
   String apprExpiryValue(String date) {
-    return 'Expiry: $date';
+    return 'Expiration : $date';
   }
 
   @override
   String apprNumberValue(String number) {
-    return 'No. $number';
+    return 'N° $number';
   }
 
   @override
   String apprPlateValue(String plate) {
-    return 'Plate $plate';
+    return 'Plaque $plate';
   }
 
   @override
   String apprInsuranceValue(String provider) {
-    return 'Insurance: $provider';
+    return 'Assurance : $provider';
   }
 
   @override
   String apprChangedByValue(String name) {
-    return 'Changed by: $name';
+    return 'Modifié par : $name';
   }
 
   @override
-  String get apprDetails => 'Details';
+  String get apprDetails => 'Détails';
 
   @override
-  String get apprUpload => 'Upload';
+  String get apprUpload => 'Envoyer';
 
   @override
-  String get apprRemove => 'Remove';
+  String get apprRemove => 'Retirer';
 
   @override
-  String get apprStatusNoDocument => 'Status: No Document';
+  String get apprStatusNoDocument => 'Statut : Aucun document';
 
   @override
-  String get apprRequiredNothingUploaded => 'Required — nothing uploaded.';
+  String get apprRequiredNothingUploaded =>
+      'Obligatoire — rien n’a été envoyé.';
 
   @override
-  String get apprOptionalNothingUploaded => 'Optional — nothing uploaded.';
+  String get apprOptionalNothingUploaded => 'Facultatif — rien n’a été envoyé.';
 
   @override
-  String get apprUploadOnBehalf => 'Upload on behalf';
+  String get apprUploadOnBehalf => 'Envoyer pour le compte du membre';
 
   @override
   String apprUploadRequestSent(String label) {
-    return 'Upload request sent to $label.';
+    return 'Demande d’envoi transmise pour $label.';
   }
 
   @override
-  String get apprRequestAgain => 'Request again';
+  String get apprRequestAgain => 'Redemander';
 
   @override
-  String get apprRequestUpload => 'Request upload';
+  String get apprRequestUpload => 'Demander l’envoi';
 
   @override
   String apprFieldUpdatedToRead(String field) {
-    return '$field updated to the value read from the document.';
+    return '$field mis à jour avec la valeur lue sur le document.';
   }
 
   @override
-  String get apprCantEditId => 'You can\'t edit this member\'s ID.';
+  String get apprCantEditId =>
+      'Vous ne pouvez pas modifier la pièce d’identité de ce membre.';
 
   @override
-  String get apprRejectIdQ => 'Reject ID?';
+  String get apprRejectIdQ => 'Refuser la pièce d’identité ?';
 
   @override
-  String get apprReasonShownToMember => 'Reason (shown to the member)';
+  String get apprReasonShownToMember => 'Raison (visible par le membre)';
 
   @override
-  String get apprRejectIdHint => 'e.g. Blurry photo, expired';
+  String get apprRejectIdHint => 'ex. Photo floue, expirée';
 
   @override
-  String get apprIdVerified => 'ID verified.';
+  String get apprIdVerified => 'Pièce d’identité vérifiée.';
 
   @override
-  String get apprIdRejected => 'ID rejected.';
+  String get apprIdRejected => 'Pièce d’identité refusée.';
 
   @override
-  String get apprAddReasonWhenRejecting => 'Add a reason when rejecting.';
+  String get apprAddReasonWhenRejecting =>
+      'Ajoutez une raison en cas de refus.';
 
   @override
-  String get apprCantReviewId => 'You can\'t review this ID.';
+  String get apprCantReviewId =>
+      'Vous ne pouvez pas examiner cette pièce d’identité.';
 
   @override
-  String get apprIdNoLongerPending => 'This ID is no longer pending.';
+  String get apprIdNoLongerPending =>
+      'Cette pièce d’identité n’est plus en attente.';
 
   @override
-  String get apprCouldNotLoadId => 'Couldn\'t load the ID';
+  String get apprCouldNotLoadId => 'Impossible de charger la pièce d’identité';
 
   @override
-  String get apprNoIdOnFile => 'No ID on file';
+  String get apprNoIdOnFile => 'Aucune pièce d’identité enregistrée';
 
   @override
   String get apprNoIdOnFileBody =>
-      'This member has not uploaded an ID document in your scope.';
+      'Ce membre n’a envoyé aucune pièce d’identité dans votre périmètre.';
 
   @override
-  String get apprIdentityDocument => 'Identity document';
+  String get apprIdentityDocument => 'Pièce d’identité';
 
   @override
-  String get apprFront => 'Front';
+  String get apprFront => 'Recto';
 
   @override
-  String get apprBackSide => 'Back';
+  String get apprBackSide => 'Verso';
 
   @override
-  String get apprDateOfBirth => 'Date of birth';
+  String get apprDateOfBirth => 'Date de naissance';
 
   @override
-  String get apprGender => 'Gender';
+  String get apprGender => 'Sexe';
 
   @override
-  String get apprExpiry => 'Expiry';
+  String get apprExpiry => 'Expiration';
 
   @override
-  String get apprHeaderReadVsStoredId => 'READ FROM DOCUMENT vs STORED';
+  String get apprHeaderReadVsStoredId => 'LU SUR LE DOCUMENT vs ENREGISTRÉ';
 
   @override
-  String get apprNoReadBack => 'No read-back on file for this document.';
+  String get apprNoReadBack => 'Aucune lecture enregistrée pour ce document.';
 
   @override
-  String get apprNothingReadOffDoc => 'Nothing was read off this document.';
+  String get apprNothingReadOffDoc => 'Rien n’a été lu sur ce document.';
 
   @override
-  String get apprVerify => 'Verify';
+  String get apprVerify => 'Vérifier';
 
   @override
-  String get apprUploadedAtSignup => 'Uploaded at sign-up, before ID checks';
+  String get apprUploadedAtSignup =>
+      'Envoyé à l’inscription, avant les contrôles d’identité';
 
   @override
   String get apprSignupIdNotChecked =>
-      'This photo was not read or checked. There is nothing to approve or reject here; ask for a new ID through eKYC to have it checked.';
+      'Cette photo n’a été ni lue ni vérifiée. Il n’y a rien à approuver ni à refuser ici ; demandez une nouvelle pièce d’identité via eKYC pour la faire vérifier.';
 
   @override
-  String get apprStatusRejected => 'Rejected';
+  String get apprStatusRejected => 'Refusé';
 
   @override
-  String get apprStatusActive => 'Active';
+  String get apprStatusActive => 'Actif';
 
   @override
-  String get apprStatusBlocked => 'Blocked';
+  String get apprStatusBlocked => 'Bloqué';
 
   @override
-  String get apprProfileUpdated => 'Profile updated.';
+  String get apprProfileUpdated => 'Profil mis à jour.';
 
   @override
-  String get apprIdMarkedVerified => 'ID marked verified.';
+  String get apprIdMarkedVerified => 'Pièce d’identité marquée comme vérifiée.';
 
   @override
-  String get apprCouldNotLoadMember => 'Couldn\'t load this member.';
+  String get apprCouldNotLoadMember => 'Impossible de charger ce membre.';
 
   @override
-  String get apprIdPassportNo => 'ID / passport no.';
+  String get apprIdPassportNo => 'N° d’identité / de passeport';
 
   @override
-  String get apprAccountStatus => 'Account status';
+  String get apprAccountStatus => 'Statut du compte';
 
   @override
   String get apprServicesHelp =>
-      'The partner service types this member drives for.';
+      'Les types de service partenaire pour lesquels ce membre conduit.';
 
   @override
-  String get apprIdAlreadyVerified => 'ID already verified';
+  String get apprIdAlreadyVerified => 'Pièce d’identité déjà vérifiée';
 
   @override
-  String get apprMarkIdVerified => 'Mark ID verified';
+  String get apprMarkIdVerified => 'Marquer la pièce d’identité comme vérifiée';
 
   @override
-  String get apprNotAllowedChange => 'You\'re not allowed to make that change.';
+  String get apprNotAllowedChange =>
+      'Vous n’êtes pas autorisé à faire cette modification.';
 
   @override
-  String get apprPickValidStatus => 'Pick a valid status.';
+  String get apprPickValidStatus => 'Choisissez un statut valide.';
 
   @override
-  String get apprInvalidIdVerification => 'Invalid ID verification value.';
+  String get apprInvalidIdVerification =>
+      'Valeur de vérification d’identité non valide.';
 
   @override
-  String get apprPayoutSaved => 'Payout account saved.';
+  String get apprPayoutSaved => 'Compte de versement enregistré.';
 
   @override
   String get apprInvalidPayout =>
-      'Enter the provider, holder and a 6–20 digit account number.';
+      'Saisissez le prestataire, le titulaire et un numéro de compte de 6 à 20 chiffres.';
 
   @override
-  String get apprCantSetPayout => 'You can\'t set this member\'s payout.';
+  String get apprCantSetPayout =>
+      'Vous ne pouvez pas définir le versement de ce membre.';
 
   @override
-  String get apprPayoutAccount => 'Payout account';
+  String get apprPayoutAccount => 'Compte de versement';
 
   @override
   String apprWherePaidOut(String name) {
-    return 'Where $name is paid out.';
+    return 'Où $name reçoit ses versements.';
   }
 
   @override
-  String get apprBank => 'Bank';
+  String get apprBank => 'Banque';
 
   @override
-  String get apprEwallet => 'e-Wallet';
+  String get apprEwallet => 'Portefeuille électronique';
 
   @override
-  String get apprAccountNumber => 'Account number';
+  String get apprAccountNumber => 'Numéro de compte';
 
   @override
-  String get apprAccountHolderName => 'Account holder name';
+  String get apprAccountHolderName => 'Nom du titulaire du compte';
 
   @override
-  String get apprSavePayout => 'Save payout';
+  String get apprSavePayout => 'Enregistrer le versement';
 
   @override
   String apprPhoneProposed(String name) {
-    return 'Proposed. $name will get a notification to confirm the new number themselves.';
+    return 'Proposé. $name recevra une notification pour confirmer lui-même le nouveau numéro.';
   }
 
   @override
   String get apprCouldNotProposePhone =>
-      'Couldn\'t propose that number. Try again.';
+      'Impossible de proposer ce numéro. Réessayez.';
 
   @override
-  String get apprChangeMobileNumber => 'Change mobile number';
+  String get apprChangeMobileNumber => 'Changer le numéro de mobile';
 
   @override
   String apprChangeMobileBody(String name) {
-    return 'You can\'t change a member\'s sign-in number directly — it protects their account. Enter the new number and $name will be asked to confirm it themselves with a code texted to the new number. Their current number keeps working until they do.';
+    return 'Vous ne pouvez pas changer directement le numéro de connexion d’un membre — cela protège son compte. Saisissez le nouveau numéro et $name devra le confirmer lui-même avec un code envoyé par SMS au nouveau numéro. Son numéro actuel fonctionne jusque-là.';
   }
 
   @override
   String apprCurrentPhone(String phone) {
-    return 'Current: $phone';
+    return 'Actuel : $phone';
   }
 
   @override
-  String get apprNewMobileNumber => 'New mobile number';
+  String get apprNewMobileNumber => 'Nouveau numéro de mobile';
 
   @override
   String get apprNewMobileHelper =>
-      'Full international format, starting with the country code (+60…).';
+      'Format international complet, commençant par l’indicatif du pays (+60…).';
 
   @override
-  String get apprSendForConfirmation => 'Send for confirmation';
+  String get apprSendForConfirmation => 'Envoyer pour confirmation';
 
   @override
   String get apprInvalidPhone =>
-      'Enter a full international number, e.g. +60 12-345 6789.';
+      'Saisissez un numéro international complet, ex. +60 12-345 6789.';
 
   @override
-  String get apprSamePhone => 'That\'s already this member\'s number.';
+  String get apprSamePhone => 'C’est déjà le numéro de ce membre.';
 
   @override
-  String get apprPhoneInUse => 'Another account already uses that number.';
+  String get apprPhoneInUse => 'Un autre compte utilise déjà ce numéro.';
 
   @override
-  String get apprCantChangeVehicleAccess => 'You can\'t change vehicle access.';
+  String get apprCantChangeVehicleAccess =>
+      'Vous ne pouvez pas modifier l’accès aux véhicules.';
 
   @override
-  String get apprCouldNotLoadVehicle => 'Couldn\'t load this vehicle.';
+  String get apprCouldNotLoadVehicle => 'Impossible de charger ce véhicule.';
 
   @override
   String get apprVehicleNoLongerInScope =>
-      'This vehicle is no longer in your scope.';
+      'Ce véhicule n’est plus dans votre périmètre.';
 
   @override
-  String get apprClose => 'Close';
+  String get apprClose => 'Fermer';
 
   @override
   String get apprVocNotVerified =>
-      'Approved · ownership certificate not verified';
+      'Approuvé · certificat de propriété non vérifié';
 
   @override
   String apprVehiclePhotosAngles(String count) {
-    return 'VEHICLE PHOTOS · $count ANGLES';
+    return 'PHOTOS DU VÉHICULE · $count ANGLES';
   }
 
   @override
-  String get apprSectionVehicle => 'VEHICLE';
+  String get apprSectionVehicle => 'VÉHICULE';
 
   @override
-  String get apprSectionOwner => 'OWNER';
+  String get apprSectionOwner => 'PROPRIÉTAIRE';
 
   @override
-  String get apprOwnerNameLabel => 'Owner name';
+  String get apprOwnerNameLabel => 'Nom du propriétaire';
 
   @override
-  String get apprOwnerId => 'Owner ID';
+  String get apprOwnerId => 'Identité du propriétaire';
 
   @override
-  String get apprNationalId => 'National ID';
+  String get apprNationalId => 'Carte d’identité';
 
   @override
-  String get apprOwnerPhone => 'Owner phone';
+  String get apprOwnerPhone => 'Téléphone du propriétaire';
 
   @override
-  String get apprSectionServicesPermits => 'SERVICES & PERMITS';
+  String get apprSectionServicesPermits => 'SERVICES ET PERMIS';
 
   @override
   String apprWhoCanDrive(String count) {
-    return 'WHO CAN DRIVE THIS · $count';
+    return 'QUI PEUT LE CONDUIRE · $count';
   }
 
   @override
-  String get apprNoDriversAssigned => 'No drivers assigned.';
+  String get apprNoDriversAssigned => 'Aucun chauffeur attribué.';
 
   @override
-  String get apprNoDocumentsOnFile => 'No documents on file.';
+  String get apprNoDocumentsOnFile => 'Aucun document enregistré.';
 
   @override
-  String get apprEditVehicle => 'Edit vehicle';
+  String get apprEditVehicle => 'Modifier le véhicule';
 
   @override
-  String get apprAssignDriver => 'Assign driver';
+  String get apprAssignDriver => 'Attribuer un chauffeur';
 
   @override
   String apprRevokeNameAccess(String name) {
-    return 'Revoke $name’s access';
+    return 'Révoquer l’accès de $name';
   }
 
   @override
-  String get apprCheckingDocs => 'Checking the documents…';
+  String get apprCheckingDocs => 'Vérification des documents…';
 
   @override
   String get apprCouldNotCheckDocsReopen =>
-      'Couldn\'t check the documents. Close and open the vehicle again.';
+      'Impossible de vérifier les documents. Fermez puis rouvrez le véhicule.';
 
   @override
   String get apprAllVehicleDocsApproved =>
-      'All required vehicle documents are approved.';
+      'Tous les documents obligatoires du véhicule sont approuvés.';
 
   @override
   String apprWaitingFor(String docs) {
-    return 'Waiting for: $docs';
+    return 'En attente de : $docs';
   }
 
   @override
   String apprVehicleDocsStillNeedOne(String count) {
-    return '$count required vehicle document still need approval.';
+    return '$count document obligatoire du véhicule doit encore être approuvé.';
   }
 
   @override
   String apprVehicleDocsStillNeedMany(String count) {
-    return '$count required vehicle documents still need approval.';
+    return '$count documents obligatoires du véhicule doivent encore être approuvés.';
   }
 
   @override
-  String get apprApproveVehicle => 'Approve vehicle';
+  String get apprApproveVehicle => 'Approuver le véhicule';
 
   @override
   String get apprCouldNotApproveVehicle =>
-      'Couldn\'t approve the vehicle. Try again.';
+      'Impossible d’approuver le véhicule. Réessayez.';
 
   @override
-  String get apprCouldNotRevokeAccess => 'Couldn\'t revoke access. Try again.';
+  String get apprCouldNotRevokeAccess =>
+      'Impossible de révoquer l’accès. Réessayez.';
 
   @override
-  String get apprCouldNotLoadTeam => 'Couldn\'t load your team. Try again.';
+  String get apprCouldNotLoadTeam =>
+      'Impossible de charger votre équipe. Réessayez.';
 
   @override
-  String get apprNoOneToAssign => 'No one in your team to assign yet.';
+  String get apprNoOneToAssign =>
+      'Personne dans votre équipe à attribuer pour l’instant.';
 
   @override
-  String get apprAssignADriver => 'Assign a driver';
+  String get apprAssignADriver => 'Attribuer un chauffeur';
 
   @override
   String get apprDriverRequestSent =>
-      'Request sent — the vehicle owner was notified and must approve it.';
+      'Demande envoyée — le propriétaire du véhicule a été prévenu et doit l’approuver.';
 
   @override
-  String get apprDriverAssigned => 'Driver assigned.';
+  String get apprDriverAssigned => 'Chauffeur attribué.';
 
   @override
   String get apprCantManageDrivers =>
-      'You can\'t manage this vehicle\'s drivers.';
+      'Vous ne pouvez pas gérer les chauffeurs de ce véhicule.';
 
   @override
-  String get apprPersonNotInTeam => 'That person isn\'t in your team.';
+  String get apprPersonNotInTeam =>
+      'Cette personne ne fait pas partie de votre équipe.';
 
   @override
   String get apprCouldNotAssignDriver =>
-      'Couldn\'t assign the driver. Try again.';
+      'Impossible d’attribuer le chauffeur. Réessayez.';
 
   @override
-  String get apprVehicleUpdated => 'Vehicle updated.';
+  String get apprVehicleUpdated => 'Véhicule mis à jour.';
 
   @override
-  String get apprCantEditVehicle => 'You can\'t edit this vehicle.';
+  String get apprCantEditVehicle => 'Vous ne pouvez pas modifier ce véhicule.';
 
   @override
   String get apprCouldNotUpdateVehicle =>
-      'Couldn\'t update the vehicle. Try again.';
+      'Impossible de mettre à jour le véhicule. Réessayez.';
 
   @override
   String get apprCantAddVehicleDocs =>
-      'You can\'t add documents for this vehicle.';
+      'Vous ne pouvez pas ajouter de documents pour ce véhicule.';
 
   @override
   String get apprDocExistsOnVehicle =>
-      'That document already exists on this vehicle.';
+      'Ce document existe déjà pour ce véhicule.';
 
   @override
-  String get apprRevoke => 'Revoke';
+  String get apprRevoke => 'Révoquer';
 
   @override
-  String get apprPending => 'Pending';
+  String get apprPending => 'En attente';
 
   @override
-  String get apprThisMember => 'this member';
+  String get apprThisMember => 'ce membre';
 
   @override
-  String get apprPlateMatch => 'Plate match';
+  String get apprPlateMatch => 'Plaque conforme';
 
   @override
-  String get apprPlateMismatch => 'Plate mismatch';
+  String get apprPlateMismatch => 'Plaque non conforme';
 
   @override
   String apprPlateMismatchValue(String plate) {
-    return 'Plate mismatch · $plate';
+    return 'Plaque non conforme · $plate';
   }
 
   @override
-  String get apprSpecMakeModel => 'MAKE / MODEL';
+  String get apprSpecMakeModel => 'MARQUE / MODÈLE';
 
   @override
-  String get apprSpecYear => 'YEAR';
+  String get apprSpecYear => 'ANNÉE';
 
   @override
-  String get apprSpecColour => 'COLOUR';
+  String get apprSpecColour => 'COULEUR';
 
   @override
   String get apprSpecType => 'TYPE';
 
   @override
-  String get apprSpecEnergy => 'ENERGY';
+  String get apprSpecEnergy => 'ÉNERGIE';
 
   @override
-  String get apprSpecStatus => 'STATUS';
+  String get apprSpecStatus => 'STATUT';
 
   @override
   String get apprSpecVin => 'VIN';
 
   @override
-  String get apprSpecEngineNo => 'ENGINE NO.';
+  String get apprSpecEngineNo => 'N° DE MOTEUR';
 
   @override
   String apprExpShort(String date) {
-    return 'Exp $date';
+    return 'Exp. $date';
   }
 
   @override
   String get apprCouldNotOpenDoc =>
-      'Couldn\'t open this document. Open it from the owner\'s Documents tab.';
+      'Impossible d’ouvrir ce document. Ouvrez-le depuis l’onglet Documents du propriétaire.';
 
   @override
-  String get apprBypassOn => 'E-hailing bypass turned on.';
+  String get apprBypassOn => 'Dérogation e-hailing activée.';
 
   @override
-  String get apprBypassOff => 'E-hailing bypass turned off.';
+  String get apprBypassOff => 'Dérogation e-hailing désactivée.';
 
   @override
-  String get apprPermitRevoked => 'Permit revoked.';
+  String get apprPermitRevoked => 'Permis révoqué.';
 
   @override
   String get apprCantManagePermits =>
-      'You can\'t manage this vehicle\'s permits.';
+      'Vous ne pouvez pas gérer les permis de ce véhicule.';
 
   @override
-  String get apprPermitNotOnFile => 'That permit is no longer on file.';
+  String get apprPermitNotOnFile => 'Ce permis n’est plus enregistré.';
 
   @override
   String get apprCouldNotUpdatePermit =>
-      'Couldn\'t update the permit. Try again.';
+      'Impossible de mettre à jour le permis. Réessayez.';
 
   @override
   String get apprPermitDetailsUnavailable =>
-      'Permit details are unavailable here.';
+      'Les détails du permis ne sont pas disponibles ici.';
 
   @override
   String get apprNoPermitsConfigured =>
-      'No permits configured for this vehicle.';
+      'Aucun permis configuré pour ce véhicule.';
 
   @override
-  String get apprVehicleAge => 'Vehicle age';
+  String get apprVehicleAge => 'Âge du véhicule';
 
   @override
   String apprAgeYrReg(String age, String year) {
-    return '$age yr · reg. $year';
+    return '$age an · immat. $year';
   }
 
   @override
   String apprAgeYrsReg(String age, String year) {
-    return '$age yrs · reg. $year';
+    return '$age ans · immat. $year';
   }
 
   @override
   String apprAgeOverLimitOne(String limit, String over) {
-    return 'Over the e-hailing $limit-year limit by $over yr. TEKSI (taxi): no limit.';
+    return 'Dépasse la limite e-hailing de $limit ans de $over an. TEKSI (taxi) : aucune limite.';
   }
 
   @override
   String apprAgeOverLimitMany(String limit, String over) {
-    return 'Over the e-hailing $limit-year limit by $over yrs. TEKSI (taxi): no limit.';
+    return 'Dépasse la limite e-hailing de $limit ans de $over ans. TEKSI (taxi) : aucune limite.';
   }
 
   @override
   String apprAgeLeftOne(String limit, String left, String until) {
-    return 'e-Hailing limit $limit years · $left year left (until $until). TEKSI (taxi): no limit.';
+    return 'Limite e-hailing $limit ans · $left an restant (jusqu’en $until). TEKSI (taxi) : aucune limite.';
   }
 
   @override
   String apprAgeLeftMany(String limit, String left, String until) {
-    return 'e-Hailing limit $limit years · $left years left (until $until). TEKSI (taxi): no limit.';
+    return 'Limite e-hailing $limit ans · $left ans restants (jusqu’en $until). TEKSI (taxi) : aucune limite.';
   }
 
   @override
   String apprBypassedUntil(String date) {
-    return 'Bypassed until $date';
+    return 'Dérogation jusqu’au $date';
   }
 
   @override
   String get apprBypassHelp =>
-      'Let this vehicle take e-hailing jobs without a valid permit.';
+      'Permettre à ce véhicule de prendre des courses e-hailing sans permis valide.';
 
   @override
-  String get apprBypassTitle => 'E-hailing permit bypass';
+  String get apprBypassTitle => 'Dérogation au permis e-hailing';
 
   @override
-  String get apprPermitOnFile => 'On file';
+  String get apprPermitOnFile => 'Enregistré';
 
   @override
-  String get apprPermitBypass => 'Bypass';
+  String get apprPermitBypass => 'Dérogation';
 
   @override
-  String get apprPermitMissing => 'Missing';
+  String get apprPermitMissing => 'Manquant';
 
   @override
   String apprValidTo(String date) {
-    return 'Valid to $date';
+    return 'Valable jusqu’au $date';
   }
 
   @override
-  String get apprPermit => 'Permit';
+  String get apprPermit => 'Permis';
 
   @override
-  String get apprReplace => 'Replace';
+  String get apprReplace => 'Remplacer';
 
   @override
   String get apprNoPermitApplies =>
-      'This vehicle isn\'t in your scope, or no permit applies to it.';
+      'Ce véhicule n’est pas dans votre périmètre, ou aucun permis ne s’y applique.';
 
   @override
   String get apprPdfUnreadable =>
-      'That PDF couldn\'t be read. Try a photo instead.';
+      'Ce PDF n’a pas pu être lu. Essayez plutôt une photo.';
 
   @override
   String get apprImageTooLarge =>
-      'That image is too large. Try a smaller photo.';
+      'Cette image est trop lourde. Essayez une photo plus petite.';
 
   @override
   String get apprScannedNothingMatched =>
-      'Scanned, but nothing matched — type the details.';
+      'Scanné, mais rien ne correspond — saisissez les informations.';
 
   @override
   String apprPermitPlateMismatch(String permitPlate, String vehiclePlate) {
-    return 'This permit reads for $permitPlate — not $vehiclePlate. Check it\'s the right permit.';
+    return 'Ce permis indique $permitPlate — et non $vehiclePlate. Vérifiez que c’est le bon permis.';
   }
 
   @override
   String get apprReadFromPermit =>
-      'Read from the permit. Check the details before saving.';
+      'Lu sur le permis. Vérifiez les informations avant d’enregistrer.';
 
   @override
-  String get apprCantScanPermits => 'You can\'t scan permits.';
+  String get apprCantScanPermits => 'Vous ne pouvez pas scanner de permis.';
 
   @override
   String get apprCouldNotReadPermit =>
-      'Couldn\'t read the permit. Type the details instead.';
+      'Impossible de lire le permis. Saisissez plutôt les informations.';
 
   @override
   String apprNameSaved(String name) {
-    return '$name saved.';
+    return '$name enregistré.';
   }
 
   @override
-  String get apprCouldNotSavePermit => 'Couldn\'t save the permit. Try again.';
+  String get apprCouldNotSavePermit =>
+      'Impossible d’enregistrer le permis. Réessayez.';
 
   @override
-  String get apprPutPermitOnFile => 'Put the permit on file for this vehicle.';
+  String get apprPutPermitOnFile => 'Enregistrez le permis pour ce véhicule.';
 
   @override
-  String get apprScanAPhoto => 'Scan a photo';
+  String get apprScanAPhoto => 'Scanner une photo';
 
   @override
-  String get apprPhotoSelectedScanAgain => 'Photo selected · scan again';
+  String get apprPhotoSelectedScanAgain => 'Photo choisie · rescanner';
 
   @override
-  String get apprChooseAPdf => 'Choose a PDF';
+  String get apprChooseAPdf => 'Choisir un PDF';
 
   @override
-  String get apprPermitNumber => 'Permit number';
+  String get apprPermitNumber => 'Numéro du permis';
 
   @override
-  String get apprSavePermit => 'Save permit';
+  String get apprSavePermit => 'Enregistrer le permis';
 
   @override
-  String get apprPutOnFile => 'Put on file';
+  String get apprPutOnFile => 'Enregistrer';
 
   @override
   String apprPermitReadsFor(String plate) {
-    return 'Permit reads for $plate.';
+    return 'Le permis indique $plate.';
   }
 
   @override
   String apprPermitMatches(String plate) {
-    return 'Permit matches $plate.';
+    return 'Le permis correspond à $plate.';
   }
 
   @override
   String apprPermitReadsForNot(String permitPlate, String vehiclePlate) {
-    return 'Permit reads for $permitPlate — not $vehiclePlate.';
+    return 'Le permis indique $permitPlate — et non $vehiclePlate.';
   }
 
   @override
   String get apprReadFromCertificate =>
-      'Read from the certificate. Check the details before saving.';
+      'Lu sur le certificat. Vérifiez les informations avant d’enregistrer.';
 
   @override
-  String get apprCantScanCertificates => 'You can\'t scan certificates.';
+  String get apprCantScanCertificates =>
+      'Vous ne pouvez pas scanner de certificats.';
 
   @override
   String get apprCouldNotReadCertificate =>
-      'Couldn\'t read the certificate. Type the details instead.';
+      'Impossible de lire le certificat. Saisissez plutôt les informations.';
 
   @override
-  String get apprFindMakeModel => 'Find a make / model';
+  String get apprFindMakeModel => 'Trouver une marque / un modèle';
 
   @override
-  String get apprMake => 'Make';
+  String get apprMake => 'Marque';
 
   @override
-  String get apprModelOptional => 'Model (optional)';
+  String get apprModelOptional => 'Modèle (facultatif)';
 
   @override
-  String get apprSearch => 'Search';
+  String get apprSearch => 'Rechercher';
 
   @override
   String get apprMakeModelNotFound =>
-      'Couldn\'t find that make/model. Check the spelling.';
+      'Marque/modèle introuvable. Vérifiez l’orthographe.';
 
   @override
   String apprAddedToCatalogue(String vehicle) {
-    return 'Added $vehicle to the catalogue.';
+    return '$vehicle ajouté au catalogue.';
   }
 
   @override
-  String get apprCantAddToCatalogue => 'You can\'t add to the catalogue.';
+  String get apprCantAddToCatalogue =>
+      'Vous ne pouvez pas ajouter au catalogue.';
 
   @override
-  String get apprCouldNotSearch => 'Couldn\'t search. Try again.';
+  String get apprCouldNotSearch => 'Recherche impossible. Réessayez.';
 
   @override
-  String get apprPickMakeModel => 'Pick a make and model from the list.';
+  String get apprPickMakeModel =>
+      'Choisissez une marque et un modèle dans la liste.';
 
   @override
-  String get apprRequired => 'Required';
+  String get apprRequired => 'Obligatoire';
 
   @override
-  String get apprReading => 'Reading…';
+  String get apprReading => 'Lecture…';
 
   @override
-  String get apprScanOwnershipCert => 'Scan ownership certificate';
+  String get apprScanOwnershipCert => 'Scanner le certificat de propriété';
 
   @override
-  String get apprPlate => 'Plate';
+  String get apprPlate => 'Plaque';
 
   @override
-  String get apprModel => 'Model';
+  String get apprModel => 'Modèle';
 
   @override
-  String get apprSearchWithAi => 'Can\'t find it? Search with AI';
+  String get apprSearchWithAi => 'Introuvable ? Rechercher avec l’IA';
 
   @override
-  String get apprYear => 'Year';
+  String get apprYear => 'Année';
 
   @override
   String get apprType => 'Type';
 
   @override
-  String get apprEnergy => 'Energy';
+  String get apprEnergy => 'Énergie';
 
   @override
-  String get apprSeats => 'Seats';
+  String get apprSeats => 'Places';
 
   @override
-  String get apprSeatsHelper => 'From the vehicle ownership certificate';
+  String get apprSeatsHelper =>
+      'D’après le certificat de propriété du véhicule';
 
   @override
   String get apprVin => 'VIN';
 
   @override
-  String get apprEngineNo => 'Engine no.';
+  String get apprEngineNo => 'N° de moteur';
 
   @override
-  String get apprOwner => 'Owner';
+  String get apprOwner => 'Propriétaire';
 
   @override
-  String get apprOwnerIdType => 'Owner ID type';
+  String get apprOwnerIdType => 'Type de pièce d’identité du propriétaire';
 
   @override
-  String get apprCantAssignVehicles => 'You can\'t assign vehicles.';
+  String get apprCantAssignVehicles =>
+      'Vous ne pouvez pas attribuer de véhicules.';
 
   @override
   String apprAccessGrantedTo(String name) {
-    return 'Access granted to $name.';
+    return 'Accès accordé à $name.';
   }
 
   @override
-  String get apprCouldNotGrantAccess => 'Couldn\'t grant access. Try again.';
+  String get apprCouldNotGrantAccess =>
+      'Impossible d’accorder l’accès. Réessayez.';
 
   @override
-  String get apprAssignAVehicle => 'Assign a vehicle';
+  String get apprAssignAVehicle => 'Attribuer un véhicule';
 
   @override
   String apprAssignVehicleBody(String name) {
-    return 'Find a registered vehicle by plate, then grant $name access to drive it.';
+    return 'Trouvez un véhicule enregistré par sa plaque, puis autorisez $name à le conduire.';
   }
 
   @override
-  String get apprPlateNumber => 'Plate number';
+  String get apprPlateNumber => 'Numéro de plaque';
 
   @override
-  String get apprFindVehicle => 'Find vehicle';
+  String get apprFindVehicle => 'Trouver le véhicule';
 
   @override
   String apprOwnerNameIcShort(String name, String ic) {
-    return 'Owner: $name · $ic';
+    return 'Propriétaire : $name · $ic';
   }
 
   @override
-  String get apprGrantAccess => 'Grant access';
+  String get apprGrantAccess => 'Accorder l’accès';
 
   @override
   String get apprPlateOutOfScope =>
-      'A vehicle with that plate exists, but it isn\'t in your scope to assign.';
+      'Un véhicule avec cette plaque existe, mais il n’est pas dans votre périmètre d’attribution.';
 
   @override
-  String get apprNoVehicleWithPlate => 'No vehicle found with that plate.';
+  String get apprNoVehicleWithPlate =>
+      'Aucun véhicule trouvé avec cette plaque.';
 
   @override
-  String get apprDoneButton => 'Done';
+  String get apprDoneButton => 'Terminé';
 
   @override
-  String get apprPassport => 'Passport';
+  String get apprPassport => 'Passeport';
 
   @override
-  String get apprBusinessRegistration => 'Business Registration';
+  String get apprBusinessRegistration => 'Immatriculation d’entreprise';
 
   @override
-  String get apprOther => 'Other';
+  String get apprOther => 'Autre';
 
   @override
-  String get apprStatusUnapprovedDocs => 'Unapproved · docs';
+  String get apprStatusUnapprovedDocs => 'Non approuvé · documents';
 
   @override
-  String get apprStatusPermitPending => 'Permit pending';
+  String get apprStatusPermitPending => 'Permis en attente';
 
   @override
-  String get apprStatusPermitNotVerified => 'Permit not verified';
+  String get apprStatusPermitNotVerified => 'Permis non vérifié';
 
   @override
-  String get apprStatusPermitVerified => 'Permit verified';
+  String get apprStatusPermitVerified => 'Permis vérifié';
 
   @override
-  String get apprStatusChangesNeeded => 'Changes needed';
+  String get apprStatusChangesNeeded => 'Modifications nécessaires';
 
   @override
-  String get meterScanning => 'Scanning…';
+  String get meterScanning => 'Recherche…';
 
   @override
-  String get meterScanFinished => 'Scan finished';
+  String get meterScanFinished => 'Recherche terminée';
 
   @override
-  String get meterScanAgain => 'Scan again';
+  String get meterScanAgain => 'Relancer la recherche';
 
   @override
-  String get meterShowAllBluetooth => 'Show all Bluetooth devices';
+  String get meterShowAllBluetooth => 'Afficher tous les appareils Bluetooth';
 
   @override
-  String get meterSearchByName => 'Search by name';
+  String get meterSearchByName => 'Rechercher par nom';
 
   @override
-  String get meterUnnamedDevice => 'Unnamed device';
+  String get meterUnnamedDevice => 'Appareil sans nom';
 
   @override
   String get meterClassicNotSupported =>
-      'Classic Bluetooth printers are not supported here.';
+      'Les imprimantes Bluetooth classiques ne sont pas prises en charge ici.';
 
   @override
-  String get meterPairedReadFailed => 'Could not read the paired devices.';
+  String get meterPairedReadFailed =>
+      'Impossible de lire les appareils associés.';
 
   @override
   String meterPairedReadFailedWhy(String reason) {
-    return 'Could not read the paired devices: $reason.';
+    return 'Impossible de lire les appareils associés : $reason.';
   }
 
   @override
   String get meterOpenBtSettingsToPair =>
-      'Open Settings > Bluetooth on this phone to pair the printer.';
+      'Ouvrez Paramètres > Bluetooth sur ce téléphone pour associer l\'imprimante.';
 
   @override
-  String get meterPairedPrinters => 'Paired Bluetooth printers';
+  String get meterPairedPrinters => 'Imprimantes Bluetooth associées';
 
   @override
-  String get meterReadingPaired => 'Reading paired devices…';
+  String get meterReadingPaired => 'Lecture des appareils associés…';
 
   @override
-  String get meterDevicesPairedWithPhone => 'Devices paired with this phone';
+  String get meterDevicesPairedWithPhone => 'Appareils associés à ce téléphone';
 
   @override
-  String get meterRefresh => 'Refresh';
+  String get meterRefresh => 'Actualiser';
 
   @override
   String get meterPairPrinterFirst =>
-      'Pair the printer in Android Bluetooth settings first (its PIN is usually 0000 or 1234), then come back and pick it here.';
+      'Associez d\'abord l\'imprimante dans les paramètres Bluetooth d\'Android (son code PIN est généralement 0000 ou 1234), puis revenez la choisir ici.';
 
   @override
-  String get meterOpenBtSettings => 'Open Bluetooth settings';
+  String get meterOpenBtSettings => 'Ouvrir les paramètres Bluetooth';
 
   @override
   String get meterNoPairedDevices =>
-      'No paired devices. Switch the printer on and pair it in Android Bluetooth settings.';
+      'Aucun appareil associé. Allumez l\'imprimante et associez-la dans les paramètres Bluetooth d\'Android.';
 
   @override
   String get meterEvEnterHexRange =>
-      'Enter the first and last identifier in hex, e.g. 0100 and 01FF.';
+      'Saisissez le premier et le dernier identifiant en hexadécimal, par ex. 0100 et 01FF.';
 
   @override
-  String get meterEvEnterVehicle => 'Enter the make, model and year.';
+  String get meterEvEnterVehicle =>
+      'Saisissez la marque, le modèle et l\'année.';
 
   @override
   String get meterEvEnterBattery =>
-      'Enter the battery as a number from 0 to 100.';
+      'Saisissez la batterie sous forme de nombre entre 0 et 100.';
 
   @override
   String get meterEvSendFailed =>
-      'Could not send it. Check the phone is online and try again.';
+      'Envoi impossible. Vérifiez que le téléphone est connecté et réessayez.';
 
   @override
-  String get meterEvRecordForSupport => 'Record for support';
+  String get meterEvRecordForSupport => 'Enregistrer pour l\'assistance';
 
   @override
   String get meterEvIntro =>
-      'If your electric car doesn\'t show its battery here, record what it answers and send it to support. Support uses it to add your car.';
+      'Si votre voiture électrique n\'affiche pas sa batterie ici, enregistrez ses réponses et envoyez-les à l\'assistance. L\'assistance s\'en sert pour ajouter votre voiture.';
 
   @override
   String get meterEvSwitchCarOn =>
-      'Switch the car on (Ready, as for driving) and keep it parked. It takes about a minute. The app only asks questions: nothing in the car is changed.';
+      'Allumez la voiture (Ready, comme pour rouler) et laissez-la stationnée. Cela prend environ une minute. L\'application ne fait que poser des questions : rien n\'est modifié dans la voiture.';
 
   @override
-  String get meterEvMakeModelYear => 'Make, model and year';
+  String get meterEvMakeModelYear => 'Marque, modèle et année';
 
   @override
-  String get meterEvBatteryNow => 'Battery now, % (optional)';
+  String get meterEvBatteryNow => 'Batterie actuelle, % (facultatif)';
 
   @override
   String get meterEvBatteryNowHelp =>
-      'As the dashboard shows it: it helps support find the battery in the answers.';
+      'Telle qu\'affichée au tableau de bord : cela aide l\'assistance à trouver la batterie dans les réponses.';
 
   @override
-  String get meterEvAdvancedScan => 'Advanced: also scan a range';
+  String get meterEvAdvancedScan => 'Avancé : analyser aussi une plage';
 
   @override
-  String get meterEvOnlyWhenAsked => 'Only when support asks for it';
+  String get meterEvOnlyWhenAsked => 'Uniquement si l\'assistance le demande';
 
   @override
-  String get meterEvEcuHeader => 'ECU header';
+  String get meterEvEcuHeader => 'En-tête ECU';
 
   @override
-  String get meterEvEcuHeaderHint => 'e.g. 7E4';
+  String get meterEvEcuHeaderHint => 'ex. 7E4';
 
   @override
-  String get meterEvFirstId => 'First identifier (hex)';
+  String get meterEvFirstId => 'Premier identifiant (hex)';
 
   @override
-  String get meterEvLastId => 'Last identifier (hex)';
+  String get meterEvLastId => 'Dernier identifiant (hex)';
 
   @override
-  String get meterEvConnectReaderFirst => 'Connect the OBD-II reader first.';
+  String get meterEvConnectReaderFirst =>
+      'Connectez d\'abord le lecteur OBD-II.';
 
   @override
-  String get meterEvStartRecording => 'Start recording';
+  String get meterEvStartRecording => 'Démarrer l\'enregistrement';
 
   @override
   String get meterEvRecording =>
-      'Recording… Keep the car on and the phone near the reader.';
+      'Enregistrement… Laissez la voiture allumée et le téléphone près du lecteur.';
 
   @override
   String meterEvProgress(String done, String total) {
-    return '$done of $total';
+    return '$done sur $total';
   }
 
   @override
   String meterEvProgressAsking(String done, String total, String request) {
-    return '$done of $total · asking $request';
+    return '$done sur $total · demande $request';
   }
 
   @override
-  String get meterEvStopping => 'Stopping…';
+  String get meterEvStopping => 'Arrêt…';
 
   @override
-  String get meterCancel => 'Cancel';
+  String get meterCancel => 'Annuler';
 
   @override
   String meterEvStopped(String asked, String total) {
-    return 'Stopped. $asked of $total questions were asked.';
+    return 'Arrêté. $asked questions posées sur $total.';
   }
 
   @override
-  String get meterEvDone => 'Done.';
+  String get meterEvDone => 'Terminé.';
 
   @override
   String meterEvSummary(String answered, String refused, String silent) {
-    return '$answered answered, $refused refused by the car, $silent with no answer.';
+    return '$answered avec réponse, $refused refusées par la voiture, $silent sans réponse.';
   }
 
   @override
   String get meterEvNothingAnswered =>
-      'Nothing answered. Check the car is on (Ready) — support can still use this to see what your reader can reach.';
+      'Aucune réponse. Vérifiez que la voiture est allumée (Ready) — l\'assistance peut quand même s\'en servir pour voir ce que votre lecteur peut atteindre.';
 
   @override
   String meterEvReader(String name) {
-    return 'Reader: $name';
+    return 'Lecteur : $name';
   }
 
   @override
-  String get meterEvSending => 'Sending…';
+  String get meterEvSending => 'Envoi…';
 
   @override
-  String get meterEvSendToSupport => 'Send to support';
+  String get meterEvSendToSupport => 'Envoyer à l\'assistance';
 
   @override
-  String get meterEvDiscard => 'Discard';
+  String get meterEvDiscard => 'Supprimer';
 
   @override
   String get meterEvSent =>
-      'Sent. Thank you — support will use it to add your car. Once it is added, the battery shows here by itself.';
+      'Envoyé. Merci — l\'assistance s\'en servira pour ajouter votre voiture. Une fois ajoutée, la batterie s\'affichera ici automatiquement.';
 
   @override
-  String get meterClose => 'Close';
+  String get meterClose => 'Fermer';
 
   @override
-  String get meterEvWhichCar => 'Which car is this?';
+  String get meterEvWhichCar => 'Quelle est cette voiture ?';
 
   @override
   String get meterEvSeveralProfiles =>
-      'This car answers more than one EV profile. Choose yours: the app remembers it for this reader.';
+      'Cette voiture répond à plusieurs profils VE. Choisissez le vôtre : l\'application le retient pour ce lecteur.';
 
   @override
-  String get meterEvChecking => 'Checking whether an EV profile fits this car…';
+  String get meterEvChecking =>
+      'Vérification d\'un profil VE adapté à cette voiture…';
 
   @override
-  String get meterEvReadVerified => 'Read through its EV profile.';
+  String get meterEvReadVerified => 'Lu via son profil VE.';
 
   @override
   String get meterEvReadUnverified =>
-      'Read through its EV profile, which is still being checked: treat the values as a guide.';
+      'Lu via son profil VE, encore en cours de vérification : considérez les valeurs comme indicatives.';
 
   @override
-  String get meterEvReadingCar => 'Reading the car…';
+  String get meterEvReadingCar => 'Lecture de la voiture…';
 
   @override
-  String get meterWhereTo => 'Where to?';
+  String get meterWhereTo => 'Où allez-vous ?';
 
   @override
-  String get meterRecentDestinations => 'Recent destinations';
+  String get meterRecentDestinations => 'Destinations récentes';
 
   @override
-  String get meterFindingRoute => 'Finding the route…';
+  String get meterFindingRoute => 'Recherche de l\'itinéraire…';
 
   @override
   String get meterHailSearchHint =>
-      'Search, or tap the map where the passenger is going.';
+      'Recherchez, ou touchez la carte là où va le passager.';
 
   @override
   String get meterDestination => 'Destination';
 
   @override
-  String get meterNoEstimate => 'No estimate';
+  String get meterNoEstimate => 'Pas d\'estimation';
 
   @override
   String meterEstimate(String currency, String amount) {
-    return 'Est. $currency $amount';
+    return 'Env. $currency $amount';
   }
 
   @override
   String get meterHailQuoteNote =>
-      'The meter bills what it measures; this is a quote.';
+      'Le compteur facture ce qu\'il mesure ; ceci est un devis.';
 
   @override
-  String get meterSetDestination => 'Set destination';
+  String get meterSetDestination => 'Définir la destination';
 
   @override
-  String get meterClearDestination => 'Clear destination';
+  String get meterClearDestination => 'Effacer la destination';
 
   @override
-  String get meterTurnSideways => 'Turn your phone sideways';
+  String get meterTurnSideways => 'Tournez votre téléphone';
 
   @override
   String get meterLandscapeHint =>
-      'The meter is laid out for landscape. Turn off rotation lock if the page does not turn.';
+      'Le compteur est conçu pour le mode paysage. Désactivez le verrouillage de rotation si la page ne tourne pas.';
 
   @override
-  String get meterContinueAnyway => 'Continue anyway';
+  String get meterContinueAnyway => 'Continuer quand même';
 
   @override
-  String get meterOnOff => 'Meter on/off';
+  String get meterOnOff => 'Compteur on/off';
 
   @override
-  String get meterOnForSignIn => 'On for this sign-in';
+  String get meterOnForSignIn => 'Activé pour cette connexion';
 
   @override
-  String get meterOffForSignIn => 'Off for this sign-in';
+  String get meterOffForSignIn => 'Désactivé pour cette connexion';
 
   @override
-  String get meterTurnOnQuestion => 'Turn the meter on?';
+  String get meterTurnOnQuestion => 'Activer le compteur ?';
 
   @override
   String get meterTurnOnBody =>
-      'With the meter on, the app opens on the meter console for this sign-in. Not now takes you to the app as usual, and you can turn the meter on later from the driver menu.';
+      'Avec le compteur activé, l\'application s\'ouvre sur la console du compteur pour cette connexion. Pas maintenant vous emmène dans l\'application comme d\'habitude, et vous pourrez activer le compteur plus tard depuis le menu chauffeur.';
 
   @override
-  String get meterNotNow => 'Not now';
+  String get meterNotNow => 'Pas maintenant';
 
   @override
-  String get meterTurnOn => 'Turn the meter on';
+  String get meterTurnOn => 'Activer le compteur';
 
   @override
-  String get meterLocationOff => 'Location is turned off on this device.';
+  String get meterLocationOff =>
+      'La localisation est désactivée sur cet appareil.';
 
   @override
   String get meterLocationPermission =>
-      'Location permission is needed to meter on GPS.';
+      'L\'autorisation de localisation est nécessaire pour mesurer par GPS.';
 
   @override
   String meterLocationUnavailable(String error) {
-    return 'Location is not available here ($error).';
+    return 'Localisation indisponible ici ($error).';
   }
 
   @override
   String meterLostLocationFeed(String error) {
-    return 'Lost the location feed ($error).';
+    return 'Flux de localisation perdu ($error).';
   }
 
   @override
-  String get meterStreetHailUnavailable => 'Street hail not available here';
+  String get meterStreetHailUnavailable =>
+      'Prise en charge dans la rue indisponible ici';
 
   @override
-  String get meterCannotStart => 'Cannot start the meter';
+  String get meterCannotStart => 'Impossible de démarrer le compteur';
 
   @override
-  String get meterGateCancel => 'CANCEL';
+  String get meterGateCancel => 'ANNULER';
 
   @override
-  String get meterGateRetry => 'RETRY';
+  String get meterGateRetry => 'RÉESSAYER';
 
   @override
-  String get meterGateReaderSettings => 'READER SETTINGS';
+  String get meterGateReaderSettings => 'PARAMÈTRES DU LECTEUR';
 
   @override
-  String get meterGateAddReader => 'ADD A READER';
+  String get meterGateAddReader => 'AJOUTER UN LECTEUR';
 
   @override
-  String get meterGateLocationSettings => 'LOCATION SETTINGS';
+  String get meterGateLocationSettings => 'PARAMÈTRES DE LOCALISATION';
 
   @override
-  String get meterGateStartOnGps => 'START ON GPS';
+  String get meterGateStartOnGps => 'DÉMARRER EN GPS';
 
   @override
-  String get meterVehicle => 'Vehicle';
+  String get meterVehicle => 'Véhicule';
 
   @override
   String get meterVehiclesUnreadable =>
-      'Your vehicles could not be read, so the meter runs unassigned for now.';
+      'Impossible de lire vos véhicules : le compteur fonctionne sans véhicule attribué pour l\'instant.';
 
   @override
   String meterCouldNotTake(String plate) {
-    return 'Could not take $plate';
+    return 'Impossible de prendre $plate';
   }
 
   @override
-  String get meterLeaveQuestion => 'Leave the meter?';
+  String get meterLeaveQuestion => 'Quitter le compteur ?';
 
   @override
-  String get meterStayOnMeter => 'STAY ON THE METER';
+  String get meterStayOnMeter => 'RESTER SUR LE COMPTEUR';
 
   @override
-  String get meterLeaveApp => 'Leave the app';
+  String get meterLeaveApp => 'Quitter l\'application';
 
   @override
-  String get meterCouldNotOpenApp => 'Could not open the app';
+  String get meterCouldNotOpenApp => 'Impossible d\'ouvrir l\'application';
 
   @override
-  String get meterOn => 'Meter on';
+  String get meterOn => 'Compteur activé';
 
   @override
   String get meterEndHireBeforeOff =>
-      'End the hire before turning the meter off.';
+      'Terminez la course avant de désactiver le compteur.';
 
   @override
   String get meterOk => 'OK';
 
   @override
   String get meterEndHireBeforeLeaving =>
-      'End the hire before leaving the meter.';
+      'Terminez la course avant de quitter le compteur.';
 
   @override
-  String get meterBack => 'Back';
+  String get meterBack => 'Retour';
 
   @override
   String get meterOnOffTooltip =>
-      'Meter on/off: turn the meter off for this sign-in';
+      'Compteur on/off : désactiver le compteur pour cette connexion';
 
   @override
-  String get meterSwitchLabel => 'METER';
+  String get meterSwitchLabel => 'COMPTEUR';
 
   @override
   String get meterNoPrinterTooltip =>
-      'No receipt printer set up: receipts use the phone\'s print service';
+      'Aucune imprimante de reçus configurée : les reçus utilisent le service d\'impression du téléphone';
 
   @override
   String meterPrintingTo(String printer) {
-    return 'Printing to $printer';
+    return 'Impression sur $printer';
   }
 
   @override
-  String get meterVehicleInformation => 'Vehicle information';
+  String get meterVehicleInformation => 'Informations du véhicule';
 
   @override
-  String get meterObdReader => 'OBD-II reader';
+  String get meterObdReader => 'Lecteur OBD-II';
 
   @override
-  String get meterSelect => 'SELECT';
+  String get meterSelect => 'CHOISIR';
 
   @override
-  String get meterSelectVehicle => 'Select the vehicle you are driving';
+  String get meterSelectVehicle => 'Choisissez le véhicule que vous conduisez';
 
   @override
-  String get meterChangeVehicle => 'Change vehicle';
+  String get meterChangeVehicle => 'Changer de véhicule';
 
   @override
-  String get meterPickup => 'PICKUP';
+  String get meterPickup => 'PRISE EN CHARGE';
 
   @override
   String meterOdoKm(String km) {
@@ -5869,859 +5951,866 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meterOdoNone => 'ODO —';
 
   @override
-  String get meterLocating => 'Locating…';
+  String get meterLocating => 'Localisation…';
 
   @override
   String get meterGpsNotUsed =>
-      'Not used: this rate card bills on the vehicle only';
+      'Non utilisé : ce barème facture uniquement sur le véhicule';
 
   @override
-  String get meterWaitingForFix => 'Waiting for a fix…';
+  String get meterWaitingForFix => 'En attente d\'un signal…';
 
   @override
-  String get meterFixLost => 'Fix lost, waiting…';
+  String get meterFixLost => 'Signal perdu, en attente…';
 
   @override
-  String get meterFix => 'Fix';
+  String get meterFix => 'Signal';
 
   @override
   String meterFixAccuracy(String metres) {
-    return 'Fix ±$metres m';
+    return 'Signal ±$metres m';
   }
 
   @override
-  String get meterObdNotUsed => 'Not used: this rate card bills on GPS only';
+  String get meterObdNotUsed =>
+      'Non utilisé : ce barème facture uniquement sur le GPS';
 
   @override
-  String get meterLinked => 'Linked';
+  String get meterLinked => 'Connecté';
 
   @override
-  String get meterConnecting => 'Connecting…';
+  String get meterConnecting => 'Connexion…';
 
   @override
-  String get meterNoReaderSaved => 'No reader saved on this phone';
+  String get meterNoReaderSaved => 'Aucun lecteur enregistré sur ce téléphone';
 
   @override
-  String get meterNotConnected => 'Not connected';
+  String get meterNotConnected => 'Non connecté';
 
   @override
-  String get meterRateCard => 'RATE CARD';
+  String get meterRateCard => 'BARÈME';
 
   @override
-  String get meterOperatorRateCard => 'Operator rate card';
+  String get meterOperatorRateCard => 'Barème de l\'opérateur';
 
   @override
   String meterBuiltInTariff(String rate) {
-    return 'Built-in TEKSI tariff · $rate';
+    return 'Tarif TEKSI intégré · $rate';
   }
 
   @override
   String get meterOperatorCardNote =>
-      'Set by your operator. It replaces the OLD / NEW keys, and a hire keeps the card it opened on.';
+      'Défini par votre opérateur. Il remplace les touches OLD / NEW, et une course garde le barème sur lequel elle a commencé.';
 
   @override
-  String get meterSensors => 'SENSORS';
+  String get meterSensors => 'CAPTEURS';
 
   @override
   String meterReadingProfile(String profile) {
-    return 'Reading $profile…';
+    return 'Lecture de $profile…';
   }
 
   @override
-  String get meterNotSelected => 'Not selected';
+  String get meterNotSelected => 'Non sélectionné';
 
   @override
-  String get meterTabMeter => 'Meter';
+  String get meterTabMeter => 'Compteur';
 
   @override
-  String get meterTabTrips => 'Trip log';
+  String get meterTabTrips => 'Historique';
 
   @override
-  String get meterTabSettings => 'Settings';
+  String get meterTabSettings => 'Paramètres';
 
   @override
-  String get meterStatusHired => 'HIRED';
+  String get meterStatusHired => 'OCCUPÉ';
 
   @override
-  String get meterStatusStopped => 'STOPPED';
+  String get meterStatusStopped => 'ARRÊTÉ';
 
   @override
-  String get meterStatusForHire => 'FOR HIRE';
+  String get meterStatusForHire => 'LIBRE';
 
   @override
-  String get meterFare => 'FARE';
+  String get meterFare => 'TARIF';
 
   @override
   String meterInclExtras(String amount) {
-    return 'incl. extras $amount';
+    return 'dont suppléments $amount';
   }
 
   @override
   String get meterDistance => 'DISTANCE';
 
   @override
-  String get meterTime => 'TIME';
+  String get meterTime => 'TEMPS';
 
   @override
-  String get meterWaiting => 'WAITING';
+  String get meterWaiting => 'ATTENTE';
 
   @override
-  String get meterSpeed => 'SPEED';
+  String get meterSpeed => 'VITESSE';
 
   @override
-  String get meterNoDestination => 'NO DESTINATION';
+  String get meterNoDestination => 'AUCUNE DESTINATION';
 
   @override
   String meterEstShort(String amount) {
-    return 'est. $amount';
+    return 'env. $amount';
   }
 
   @override
-  String get meterNavigate => 'Navigate';
+  String get meterNavigate => 'Naviguer';
 
   @override
-  String get meterSet => 'SET';
+  String get meterSet => 'DÉFINIR';
 
   @override
-  String get meterChange => 'CHANGE';
+  String get meterChange => 'CHANGER';
 
   @override
-  String get meterDay => 'DAY';
+  String get meterDay => 'JOUR';
 
   @override
   String meterNight(String percent) {
-    return 'NIGHT +$percent%';
+    return 'NUIT +$percent%';
   }
 
   @override
-  String get meterExtra => 'EXTRA';
+  String get meterExtra => 'SUPPLÉMENT';
 
   @override
-  String get meterLessExtra => 'Less extra';
+  String get meterLessExtra => 'Moins de supplément';
 
   @override
-  String get meterMoreExtra => 'More extra';
+  String get meterMoreExtra => 'Plus de supplément';
 
   @override
   String get meterPause => 'PAUSE';
 
   @override
-  String get meterReadingOdometer => 'READING ODOMETER…';
+  String get meterReadingOdometer => 'LECTURE DU COMPTEUR KILOMÉTRIQUE…';
 
   @override
-  String get meterResume => 'RESUME';
+  String get meterResume => 'REPRENDRE';
 
   @override
-  String get meterStart => 'START';
+  String get meterStart => 'DÉMARRER';
 
   @override
-  String get meterEnd => 'END';
+  String get meterEnd => 'TERMINER';
 
   @override
-  String get meterNoHires => 'No hires on this device yet.';
+  String get meterNoHires => 'Aucune course sur cet appareil pour l\'instant.';
 
   @override
-  String get meterOneHire => '1 hire';
+  String get meterOneHire => '1 course';
 
   @override
   String meterHires(String count) {
-    return '$count hires';
+    return '$count courses';
   }
 
   @override
   String meterFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from à $to';
   }
 
   @override
   String meterToPlace(String place) {
-    return 'to $place';
+    return 'vers $place';
   }
 
   @override
-  String get meterClearTripLog => 'Clear the trip log';
+  String get meterClearTripLog => 'Effacer l\'historique des courses';
 
   @override
-  String get meterClearTripLogQuestion => 'Clear the trip log?';
+  String get meterClearTripLogQuestion => 'Effacer l\'historique des courses ?';
 
   @override
   String get meterClearTripLogBody =>
-      'Every hire recorded on this device is removed. This cannot be undone.';
+      'Toutes les courses enregistrées sur cet appareil seront supprimées. Cette action est irréversible.';
 
   @override
-  String get meterClear => 'Clear';
+  String get meterClear => 'Effacer';
 
   @override
   String meterHireEnded(String fare) {
-    return 'Hire ended · fare $fare';
+    return 'Course terminée · tarif $fare';
   }
 
   @override
   String get meterDeclareIntro =>
-      'Declare what the meter cannot measure. Each charge prints on the receipt on its own line.';
+      'Déclarez ce que le compteur ne peut pas mesurer. Chaque frais s\'imprime sur sa propre ligne du reçu.';
 
   @override
-  String get meterPassengers => 'PASSENGERS';
+  String get meterPassengers => 'PASSAGERS';
 
   @override
-  String get meterLuggage => 'LUGGAGE';
+  String get meterLuggage => 'BAGAGES';
 
   @override
-  String get meterNone => 'None';
+  String get meterNone => 'Aucun';
 
   @override
-  String get meterAirport => 'AIRPORT';
+  String get meterAirport => 'AÉROPORT';
 
   @override
-  String get meterNoAirport => 'No airport';
+  String get meterNoAirport => 'Pas d\'aéroport';
 
   @override
-  String get meterTollsCharges => 'TOLLS & OTHER CHARGES';
+  String get meterTollsCharges => 'PÉAGES ET AUTRES FRAIS';
 
   @override
-  String get meterLess => 'Less';
+  String get meterLess => 'Moins';
 
   @override
-  String get meterMore => 'More';
+  String get meterMore => 'Plus';
 
   @override
-  String get meterConfirmRecord => 'CONFIRM & RECORD';
+  String get meterConfirmRecord => 'CONFIRMER ET ENREGISTRER';
 
   @override
-  String get meterResumeHire => 'RESUME HIRE';
+  String get meterResumeHire => 'REPRENDRE LA COURSE';
 
   @override
-  String get meterReceiptSentToService => 'Receipt sent to the print service.';
+  String get meterReceiptSentToService =>
+      'Reçu envoyé au service d\'impression.';
 
   @override
   String get meterNotPrinted =>
-      'Not printed. Check a printer is set up in this phone\'s print settings.';
+      'Non imprimé. Vérifiez qu\'une imprimante est configurée dans les paramètres d\'impression de ce téléphone.';
 
   @override
-  String get meterNoPrinterSetUp => 'No printer set up';
+  String get meterNoPrinterSetUp => 'Aucune imprimante configurée';
 
   @override
   String get meterNoPrinterBody =>
-      'Add a Bluetooth or Wi-Fi receipt printer to print receipts, or use the phone\'s print service. This receipt stays in the trip log either way.';
+      'Ajoutez une imprimante de reçus Bluetooth ou Wi-Fi pour imprimer les reçus, ou utilisez le service d\'impression du téléphone. Ce reçu reste dans l\'historique des courses dans tous les cas.';
 
   @override
-  String get meterUseSystemPrint => 'Use system print';
+  String get meterUseSystemPrint => 'Utiliser l\'impression système';
 
   @override
-  String get meterSetUpPrinter => 'Set up printer';
+  String get meterSetUpPrinter => 'Configurer une imprimante';
 
   @override
   String meterReceiptSentTo(String printer) {
-    return 'Receipt sent to $printer.';
+    return 'Reçu envoyé à $printer.';
   }
 
   @override
-  String get meterPrinterNotReachable => 'Printer not reachable';
+  String get meterPrinterNotReachable => 'Imprimante injoignable';
 
   @override
-  String get meterReceipt => 'Receipt';
+  String get meterReceipt => 'Reçu';
 
   @override
   String meterReceiptVehicle(String plate) {
-    return 'Vehicle $plate';
+    return 'Véhicule $plate';
   }
 
   @override
   String meterReceiptDriver(String name) {
-    return 'Driver $name';
+    return 'Chauffeur $name';
   }
 
   @override
-  String get meterReceiptCopied => 'Receipt copied';
+  String get meterReceiptCopied => 'Reçu copié';
 
   @override
-  String get meterCopy => 'Copy';
+  String get meterCopy => 'Copier';
 
   @override
-  String get meterPrint => 'Print';
+  String get meterPrint => 'Imprimer';
 
   @override
-  String get meterDone => 'Done';
+  String get meterDone => 'Terminé';
 
   @override
-  String get meterRemoveReaderQuestion => 'Remove reader?';
+  String get meterRemoveReaderQuestion => 'Supprimer le lecteur ?';
 
   @override
   String meterReaderWillBeRemoved(String name) {
-    return '$name will be removed from this phone.';
+    return '$name sera supprimé de ce téléphone.';
   }
 
   @override
-  String get meterRemove => 'Remove';
+  String get meterRemove => 'Supprimer';
 
   @override
-  String get meterHowReaderConnects => 'How does the reader connect?';
+  String get meterHowReaderConnects => 'Comment le lecteur se connecte-t-il ?';
 
   @override
-  String get meterBluetoothReader => 'Bluetooth reader';
+  String get meterBluetoothReader => 'Lecteur Bluetooth';
 
   @override
   String get meterBluetoothReaderHint =>
-      'Plugged in and powered by the car; found with a scan';
+      'Branché et alimenté par la voiture ; trouvé par une recherche';
 
   @override
-  String get meterMfiReader => 'Bluetooth MFi reader';
+  String get meterMfiReader => 'Lecteur Bluetooth MFi';
 
   @override
   String get meterMfiReaderHint =>
-      'Certified readers such as OBDLink MX+, paired in Settings > Bluetooth';
+      'Lecteurs certifiés comme l\'OBDLink MX+, associés dans Réglages > Bluetooth';
 
   @override
-  String get meterWifiReader => 'Wi-Fi reader';
+  String get meterWifiReader => 'Lecteur Wi-Fi';
 
   @override
-  String get meterWifiReaderHint => 'Join the reader\'s Wi-Fi network first';
+  String get meterWifiReaderHint =>
+      'Connectez-vous d\'abord au réseau Wi-Fi du lecteur';
 
   @override
-  String get meterPairedMfiReaders => 'Paired MFi readers';
+  String get meterPairedMfiReaders => 'Lecteurs MFi associés';
 
   @override
-  String get meterNoMfiReader => 'No MFi reader is connected';
+  String get meterNoMfiReader => 'Aucun lecteur MFi connecté';
 
   @override
   String get meterNoMfiReaderHint =>
-      'Pair the reader in Settings > Bluetooth with the ignition on, then come back here. Readers that are not MFi-certified are added as Bluetooth readers instead.';
+      'Associez le lecteur dans Réglages > Bluetooth, contact mis, puis revenez ici. Les lecteurs non certifiés MFi sont ajoutés comme lecteurs Bluetooth.';
 
   @override
-  String get meterMfiAccessory => 'MFi accessory';
+  String get meterMfiAccessory => 'Accessoire MFi';
 
   @override
   String meterSerial(String serial) {
-    return 'Serial $serial';
+    return 'N° de série $serial';
   }
 
   @override
-  String get meterReadersNearby => 'Bluetooth readers nearby';
+  String get meterReadersNearby => 'Lecteurs Bluetooth à proximité';
 
   @override
   String get meterReadersShowAllHint =>
-      'For a reader that does not advertise an OBD-II name';
+      'Pour un lecteur qui n\'affiche pas de nom OBD-II';
 
   @override
   String get meterLookingForReaders =>
-      'Looking for readers… Keep the phone near the car with the ignition on.';
+      'Recherche de lecteurs… Gardez le téléphone près de la voiture, contact mis.';
 
   @override
   String get meterNoReaderFound =>
-      'No reader found. Check it is plugged in with the ignition on, then scan again.';
+      'Aucun lecteur trouvé. Vérifiez qu\'il est branché, contact mis, puis relancez la recherche.';
 
   @override
-  String get meterAddReader => 'Add reader';
+  String get meterAddReader => 'Ajouter un lecteur';
 
   @override
-  String get meterUsePhoneApp => 'Use the phone app';
+  String get meterUsePhoneApp => 'Utiliser l\'application du téléphone';
 
   @override
   String get meterBrowserNoReader =>
-      'A browser cannot talk to an OBD-II reader. Open GET.ride on the phone in the car.';
+      'Un navigateur ne peut pas communiquer avec un lecteur OBD-II. Ouvrez GET.ride sur le téléphone dans la voiture.';
 
   @override
-  String get meterSavedReaders => 'Saved readers';
+  String get meterSavedReaders => 'Lecteurs enregistrés';
 
   @override
   String get meterSavedReadersNote =>
-      'The meter connects to the selected reader when it opens and bills on the vehicle speed while it answers, falling back to GPS where the rate card allows it.';
+      'Le compteur se connecte au lecteur choisi à l\'ouverture et facture selon la vitesse du véhicule tant qu\'il répond, en repassant au GPS si le barème le permet.';
 
   @override
-  String get meterNoReaderYet => 'No reader yet';
+  String get meterNoReaderYet => 'Pas encore de lecteur';
 
   @override
   String get meterNoReaderYetHint =>
-      'Plug the reader into the OBD-II port with the ignition on, then add it here.';
+      'Branchez le lecteur sur la prise OBD-II, contact mis, puis ajoutez-le ici.';
 
   @override
-  String get meterDisconnect => 'Disconnect';
+  String get meterDisconnect => 'Déconnecter';
 
   @override
-  String get meterConnect => 'Connect';
+  String get meterConnect => 'Connecter';
 
   @override
   String meterRemoveNamed(String name) {
-    return 'Remove $name';
+    return 'Supprimer $name';
   }
 
   @override
-  String get meterTalkingToReader => 'Talking to the reader…';
+  String get meterTalkingToReader => 'Communication avec le lecteur…';
 
   @override
-  String get meterConnected => 'Connected';
+  String get meterConnected => 'Connecté';
 
   @override
-  String get meterNotReachable => 'Not reachable';
+  String get meterNotReachable => 'Injoignable';
 
   @override
   String meterDevice(String device) {
-    return 'Device $device';
+    return 'Appareil $device';
   }
 
   @override
   String meterProtocol(String protocol) {
-    return 'Protocol $protocol';
+    return 'Protocole $protocol';
   }
 
   @override
   String meterOdometerKm(String km) {
-    return 'Odometer $km km';
+    return 'Compteur kilométrique $km km';
   }
 
   @override
   String get meterNoOdometer =>
-      'This vehicle does not publish its odometer (PID A6).';
+      'Ce véhicule ne publie pas son kilométrage (PID A6).';
 
   @override
-  String get meterAddWifiReader => 'Add Wi-Fi reader';
+  String get meterAddWifiReader => 'Ajouter un lecteur Wi-Fi';
 
   @override
   String get meterWifiReaderIntro =>
-      'Join the reader\'s Wi-Fi network (often \"OBDII\" or \"WiFi_OBDII\") in the phone\'s settings first. Leave the address blank for the usual 192.168.0.10:35000.';
+      'Connectez-vous d\'abord au réseau Wi-Fi du lecteur (souvent \"OBDII\" ou \"WiFi_OBDII\") dans les paramètres du téléphone. Laissez l\'adresse vide pour l\'habituelle 192.168.0.10:35000.';
 
   @override
-  String get meterNameOptional => 'Name (optional)';
+  String get meterNameOptional => 'Nom (facultatif)';
 
   @override
-  String get meterIpAddress => 'IP address';
+  String get meterIpAddress => 'Adresse IP';
 
   @override
   String get meterPort => 'Port';
 
   @override
-  String get meterSaveConnect => 'Save & connect';
+  String get meterSaveConnect => 'Enregistrer et connecter';
 
   @override
   String meterTestPageSent(String printer) {
-    return 'Test page sent to $printer.';
+    return 'Page de test envoyée à $printer.';
   }
 
   @override
   String meterLastReceiptSent(String printer) {
-    return 'Last receipt sent to $printer.';
+    return 'Dernier reçu envoyé à $printer.';
   }
 
   @override
-  String get meterRemovePrinterQuestion => 'Remove printer?';
+  String get meterRemovePrinterQuestion => 'Supprimer l\'imprimante ?';
 
   @override
-  String get meterHowPrinterConnects => 'How does the printer connect?';
+  String get meterHowPrinterConnects =>
+      'Comment l\'imprimante se connecte-t-elle ?';
 
   @override
-  String get meterBlePrinter => 'Bluetooth LE printer';
+  String get meterBlePrinter => 'Imprimante Bluetooth LE';
 
   @override
   String get meterBlePrinterHint =>
-      'A mini printer beside the driver; found with a scan';
+      'Une mini-imprimante à côté du chauffeur ; trouvée par une recherche';
 
   @override
-  String get meterClassicPrinter => 'Bluetooth (classic / paired)';
+  String get meterClassicPrinter => 'Bluetooth (classique / associé)';
 
   @override
   String get meterClassicPrinterHint =>
-      'A printer paired in Android Bluetooth settings; not found by a scan';
+      'Une imprimante associée dans les paramètres Bluetooth d\'Android ; introuvable par une recherche';
 
   @override
-  String get meterNotAvailableOnDevice => 'Not available on this device';
+  String get meterNotAvailableOnDevice => 'Non disponible sur cet appareil';
 
   @override
-  String get meterWifiPrinter => 'Wi-Fi printer';
+  String get meterWifiPrinter => 'Imprimante Wi-Fi';
 
   @override
   String get meterWifiPrinterHint =>
-      'On the same Wi-Fi as this phone; added by its IP address';
+      'Sur le même Wi-Fi que ce téléphone ; ajoutée par son adresse IP';
 
   @override
-  String get meterPrintersNearby => 'Bluetooth printers nearby';
+  String get meterPrintersNearby => 'Imprimantes Bluetooth à proximité';
 
   @override
-  String get meterPrintersShowAllHint =>
-      'Include devices that advertise no name';
+  String get meterPrintersShowAllHint => 'Inclure les appareils sans nom';
 
   @override
   String get meterLookingForPrinters =>
-      'Looking for printers… Switch the printer on and keep it close to this phone.';
+      'Recherche d\'imprimantes… Allumez l\'imprimante et gardez-la près de ce téléphone.';
 
   @override
   String get meterNoPrinterFound =>
-      'No printer found. Check it is switched on and not connected to another phone, then scan again.';
+      'Aucune imprimante trouvée. Vérifiez qu\'elle est allumée et non connectée à un autre téléphone, puis relancez la recherche.';
 
   @override
-  String get meterAddPrinter => 'Add printer';
+  String get meterAddPrinter => 'Ajouter une imprimante';
 
   @override
-  String get meterReceiptPrinter => 'Receipt printer';
+  String get meterReceiptPrinter => 'Imprimante de reçus';
 
   @override
   String get meterBrowserNoPrinter =>
-      'A browser cannot print to a receipt printer. Open GET.ride on the phone in the car.';
+      'Un navigateur ne peut pas imprimer sur une imprimante de reçus. Ouvrez GET.ride sur le téléphone dans la voiture.';
 
   @override
   String get meterPrinterIntro =>
-      'Receipts print straight to the selected mini thermal (ESC/POS) printer, with no print dialog. A Bluetooth printer must be switched on and close by; a Wi-Fi printer must be on the same Wi-Fi as this phone. A classic Bluetooth printer is paired in the phone\'s Bluetooth settings first.';
+      'Les reçus s\'impriment directement sur la mini-imprimante thermique (ESC/POS) choisie, sans boîte de dialogue. Une imprimante Bluetooth doit être allumée et à proximité ; une imprimante Wi-Fi doit être sur le même Wi-Fi que ce téléphone. Une imprimante Bluetooth classique s\'associe d\'abord dans les paramètres Bluetooth du téléphone.';
 
   @override
-  String get meterNoPrinterYet => 'No printer yet';
+  String get meterNoPrinterYet => 'Pas encore d\'imprimante';
 
   @override
   String get meterNoPrinterYetHint =>
-      'Switch the printer on and add it here. A Wi-Fi printer needs its IP address, which is on its self-test page (usually printed by holding the feed button as it powers on).';
+      'Allumez l\'imprimante et ajoutez-la ici. Une imprimante Wi-Fi nécessite son adresse IP, indiquée sur sa page d\'autotest (généralement imprimée en maintenant le bouton d\'avance papier à l\'allumage).';
 
   @override
-  String get meterReceiptsPrintHere => 'Receipts print here';
+  String get meterReceiptsPrintHere => 'Les reçus s\'impriment ici';
 
   @override
-  String get meterTestPrint => 'Test print';
+  String get meterTestPrint => 'Impression test';
 
   @override
-  String get meterPrintLastReceipt => 'Print last receipt';
+  String get meterPrintLastReceipt => 'Imprimer le dernier reçu';
 
   @override
-  String get meterAddWifiPrinter => 'Add Wi-Fi printer';
+  String get meterAddWifiPrinter => 'Ajouter une imprimante Wi-Fi';
 
   @override
-  String get meterBtPrinterClassic => 'Bluetooth printer (classic)';
+  String get meterBtPrinterClassic => 'Imprimante Bluetooth (classique)';
 
   @override
-  String get meterBtPrinter => 'Bluetooth printer';
+  String get meterBtPrinter => 'Imprimante Bluetooth';
 
   @override
-  String get meterName => 'Name';
+  String get meterName => 'Nom';
 
   @override
-  String get meterPaperWidth => 'Paper width';
+  String get meterPaperWidth => 'Largeur du papier';
 
   @override
-  String get meterSave => 'Save';
+  String get meterSave => 'Enregistrer';
 
   @override
-  String get meterOnCarEcu => 'On the car\'s ECU';
+  String get meterOnCarEcu => 'Sur l\'ECU de la voiture';
 
   @override
-  String get meterOnObdReader => 'On the OBD-II reader';
+  String get meterOnObdReader => 'Sur le lecteur OBD-II';
 
   @override
-  String get meterOnReaderOrEcu => 'On the OBD-II reader or the car\'s ECU';
+  String get meterOnReaderOrEcu =>
+      'Sur le lecteur OBD-II ou l\'ECU de la voiture';
 
   @override
-  String get meterReaderNotConnected => 'The OBD-II reader is not connected.';
+  String get meterReaderNotConnected =>
+      'Le lecteur OBD-II n\'est pas connecté.';
 
   @override
-  String get meterScanStarting => 'Starting';
+  String get meterScanStarting => 'Démarrage';
 
   @override
-  String get meterCouldNotReadVehicle => 'Could not read from the vehicle.';
+  String get meterCouldNotReadVehicle => 'Impossible de lire le véhicule.';
 
   @override
-  String get meterReadAgain => 'Read again';
+  String get meterReadAgain => 'Relire';
 
   @override
-  String get meterOdometerFuel => 'Odometer & fuel';
+  String get meterOdometerFuel => 'Kilométrage et carburant';
 
   @override
-  String get meterWriteToVehicle => 'Write to vehicle';
+  String get meterWriteToVehicle => 'Écrire dans le véhicule';
 
   @override
-  String get meterVehicleIdentity => 'Vehicle identity';
+  String get meterVehicleIdentity => 'Identité du véhicule';
 
   @override
-  String get meterIdentity => 'Identity';
+  String get meterIdentity => 'Identité';
 
   @override
-  String get meterNoIdentity => 'The vehicle did not report any (mode 09).';
+  String get meterNoIdentity => 'Le véhicule n\'en a signalé aucune (mode 09).';
 
   @override
-  String get meterManufacturerCode => 'Manufacturer code';
+  String get meterManufacturerCode => 'Code constructeur';
 
   @override
-  String get meterModelYear => 'Model year';
+  String get meterModelYear => 'Année modèle';
 
   @override
-  String get meterPlantSerial => 'Plant · serial';
+  String get meterPlantSerial => 'Usine · n° de série';
 
   @override
-  String get meterDtcHeader => 'Diagnostic trouble codes';
+  String get meterDtcHeader => 'Codes de défaut';
 
   @override
-  String get meterNoCodes => 'None';
+  String get meterNoCodes => 'Aucun';
 
   @override
-  String get meterEmissionsReadiness => 'Emissions readiness';
+  String get meterEmissionsReadiness => 'État de préparation des émissions';
 
   @override
-  String get meterCheckEngine => 'Check-engine light';
+  String get meterCheckEngine => 'Voyant moteur';
 
   @override
-  String get meterLightOn => 'On';
+  String get meterLightOn => 'Allumé';
 
   @override
-  String get meterLightOff => 'Off';
+  String get meterLightOff => 'Éteint';
 
   @override
-  String get meterConfirmedFaults => 'Confirmed faults';
+  String get meterConfirmedFaults => 'Défauts confirmés';
 
   @override
-  String get meterEngineType => 'Engine type';
+  String get meterEngineType => 'Type de moteur';
 
   @override
   String get meterDiesel => 'Diesel (compression)';
 
   @override
-  String get meterPetrol => 'Petrol (spark)';
+  String get meterPetrol => 'Essence (allumage commandé)';
 
   @override
-  String get meterReady => 'Ready';
+  String get meterReady => 'Prêt';
 
   @override
-  String get meterNotReady => 'Not ready';
+  String get meterNotReady => 'Pas prêt';
 
   @override
-  String get meterLiveParameters => 'Live parameters';
+  String get meterLiveParameters => 'Paramètres en direct';
 
   @override
   String meterCountOf(String count, String total) {
-    return '$count of $total';
+    return '$count sur $total';
   }
 
   @override
   String meterUnreadablePids(String pids) {
-    return 'Listed as supported but did not answer: $pids';
+    return 'Indiqués comme pris en charge mais sans réponse : $pids';
   }
 
   @override
-  String get meterKmOdometer => 'km odometer';
+  String get meterKmOdometer => 'km au compteur';
 
   @override
-  String get meterPercentInTank => '% in the tank';
+  String get meterPercentInTank => '% dans le réservoir';
 
   @override
-  String get meterKmRemaining => 'km remaining';
+  String get meterKmRemaining => 'km restants';
 
   @override
-  String get meterFuelLevel => 'Fuel level';
+  String get meterFuelLevel => 'Niveau de carburant';
 
   @override
-  String get meterNotReported => 'Not reported by this vehicle';
+  String get meterNotReported => 'Non communiqué par ce véhicule';
 
   @override
-  String get meterFuelRemaining => 'Fuel remaining';
+  String get meterFuelRemaining => 'Carburant restant';
 
   @override
   String meterLitresOf(String litres, String tank) {
-    return '$litres L of $tank L';
+    return '$litres L sur $tank L';
   }
 
   @override
-  String get meterConsumptionUsed => 'Consumption used';
+  String get meterConsumptionUsed => 'Consommation utilisée';
 
   @override
   String meterRangeNote(String tank, String consumption, String source) {
-    return 'Range is worked out from a $tank L tank at $consumption L/100 km — $source. OBD-II publishes neither tank size nor distance to empty, so this is the app\'s own estimate, not the figure on your dashboard.';
+    return 'L\'autonomie est calculée à partir d\'un réservoir de $tank L à $consumption L/100 km — $source. L\'OBD-II ne publie ni la taille du réservoir ni la distance jusqu\'à la panne sèche : il s\'agit donc d\'une estimation de l\'application, pas du chiffre de votre tableau de bord.';
   }
 
   @override
   String get meterNoOdometerParam =>
-      'This vehicle does not answer the odometer parameter (mode 01 PID A6). Most cars built before the late 2010s keep the odometer on the instrument cluster and never put it on the diagnostic bus.';
+      'Ce véhicule ne répond pas au paramètre de kilométrage (mode 01 PID A6). La plupart des voitures construites avant la fin des années 2010 gardent le kilométrage au tableau de bord et ne le mettent jamais sur le bus de diagnostic.';
 
   @override
-  String get meterDistanceSinceCleared => 'Distance since codes cleared';
+  String get meterDistanceSinceCleared =>
+      'Distance depuis l\'effacement des codes';
 
   @override
-  String get meterTankConsumption => 'Tank & consumption';
+  String get meterTankConsumption => 'Réservoir et consommation';
 
   @override
-  String get meterForgetMeasured => 'Forget measured consumption';
+  String get meterForgetMeasured => 'Oublier la consommation mesurée';
 
   @override
-  String get meterCheckValues => 'Check the values and try again.';
+  String get meterCheckValues => 'Vérifiez les valeurs et réessayez.';
 
   @override
   String get meterTankIntro =>
-      'OBD-II does not report the tank size, so enter it from the owner\'s manual. The consumption is used until the app has measured this vehicle\'s own.';
+      'L\'OBD-II n\'indique pas la taille du réservoir : saisissez-la depuis le manuel du véhicule. Cette consommation est utilisée jusqu\'à ce que l\'application ait mesuré celle de ce véhicule.';
 
   @override
-  String get meterTankSize => 'Tank size';
+  String get meterTankSize => 'Taille du réservoir';
 
   @override
-  String get meterAvgConsumption => 'Average consumption';
+  String get meterAvgConsumption => 'Consommation moyenne';
 
   @override
   String get meterPlugReaderIntro =>
-      'Plug the OBD-II reader in with the ignition on and connect it. This screen reads everything the reader can tell about the vehicle.';
+      'Branchez le lecteur OBD-II, contact mis, et connectez-le. Cet écran lit tout ce que le lecteur peut dire du véhicule.';
 
   @override
   String meterReadingItem(String item) {
-    return 'Reading: $item';
+    return 'Lecture : $item';
   }
 
   @override
   String meterReadAt(String time) {
-    return 'Read $time';
+    return 'Lu à $time';
   }
 
   @override
-  String get meterWriteUnavailable => 'This write is not available right now.';
+  String get meterWriteUnavailable =>
+      'Cette écriture n\'est pas disponible pour le moment.';
 
   @override
   String get meterCodesCleared =>
-      'Codes cleared. The readiness monitors are now \"not ready\" until the vehicle completes a drive cycle.';
+      'Codes effacés. Les moniteurs de préparation sont désormais \"pas prêts\" jusqu\'à ce que le véhicule effectue un cycle de conduite.';
 
   @override
   String meterVehicleRefused(String reply) {
-    return 'The vehicle refused the request: $reply';
+    return 'Le véhicule a refusé la demande : $reply';
   }
 
   @override
-  String get meterProtocolSet => 'Protocol set.';
+  String get meterProtocolSet => 'Protocole défini.';
 
   @override
   String meterProtocolSetNow(String protocol) {
-    return 'Protocol set — now $protocol.';
+    return 'Protocole défini — maintenant $protocol.';
   }
 
   @override
   String meterAdapterRefused(String reply) {
-    return 'The adapter refused the change: $reply';
+    return 'L\'adaptateur a refusé la modification : $reply';
   }
 
   @override
-  String get meterReaderReset => 'Reader reset and re-initialised.';
+  String get meterReaderReset => 'Lecteur réinitialisé et redémarré.';
 
   @override
-  String get meterInvalidCommand => 'Invalid command.';
+  String get meterInvalidCommand => 'Commande invalide.';
 
   @override
-  String get meterNoResponse => '(no response)';
+  String get meterNoResponse => '(aucune réponse)';
 
   @override
-  String get meterCommandFailed => 'The command failed.';
+  String get meterCommandFailed => 'La commande a échoué.';
 
   @override
-  String get meterProtocolLabel => 'Protocol';
+  String get meterProtocolLabel => 'Protocole';
 
   @override
-  String get meterCommand => 'Command';
+  String get meterCommand => 'Commande';
 
   @override
-  String get meterCommandHint => 'e.g. ATRV or 0100';
+  String get meterCommandHint => 'ex. ATRV ou 0100';
 
   @override
-  String get meterWritesToVehicle => 'Writes to the vehicle';
+  String get meterWritesToVehicle => 'Écrit dans le véhicule';
 
   @override
-  String get meterReaderCommand => 'Reader command';
+  String get meterReaderCommand => 'Commande du lecteur';
 
   @override
-  String get meterVehicleRead => 'Vehicle read';
+  String get meterVehicleRead => 'Lecture du véhicule';
 
   @override
   String meterConnectedTo(String name) {
-    return 'Connected — $name';
+    return 'Connecté — $name';
   }
 
   @override
   String meterConnectingTo(String name) {
-    return 'Connecting to $name…';
+    return 'Connexion à $name…';
   }
 
   @override
-  String get meterCouldNotConnect => 'Could not connect';
+  String get meterCouldNotConnect => 'Connexion impossible';
 
   @override
-  String get meterNoFaultCodes => 'No fault codes';
+  String get meterNoFaultCodes => 'Aucun code de défaut';
 
   @override
-  String get meterOneCodeReported => '1 code reported';
+  String get meterOneCodeReported => '1 code signalé';
 
   @override
   String meterCodesReported(String count) {
-    return '$count codes reported';
+    return '$count codes signalés';
   }
 
   @override
-  String get meterOr => 'or';
+  String get meterOr => 'ou';
 
   @override
   String meterModelYears(String years) {
-    return '$years (the VIN year code repeats every 30 years)';
+    return '$years (le code année du VIN se répète tous les 30 ans)';
   }
 
   @override
   String get meterGenericWriteNote =>
-      'Generic OBD-II defines exactly one write every vehicle must accept — clearing diagnostic information. Anything a workshop tool appears to reprogram beyond that is manufacturer-specific and outside what this reader can safely be asked to do.';
+      'L\'OBD-II générique définit une seule écriture que tout véhicule doit accepter — l\'effacement des informations de diagnostic. Tout ce qu\'un outil d\'atelier semble reprogrammer au-delà est propre au constructeur et dépasse ce que ce lecteur peut faire sans risque.';
 
   @override
-  String get teleToday => 'Today';
+  String get teleToday => 'Aujourd\'hui';
 
   @override
-  String get teleThisWeek => 'This week';
+  String get teleThisWeek => 'Cette semaine';
 
   @override
-  String get teleWeekShort => 'Week';
+  String get teleWeekShort => 'Semaine';
 
   @override
-  String get teleThisMonth => 'This month';
+  String get teleThisMonth => 'Ce mois-ci';
 
   @override
-  String get teleMonthShort => 'Month';
+  String get teleMonthShort => 'Mois';
 
   @override
-  String get teleCustom => 'Custom';
+  String get teleCustom => 'Personnalisé';
 
   @override
-  String get teleGroupDriver => 'Driver';
+  String get teleGroupDriver => 'Chauffeur';
 
   @override
-  String get teleGroupVehicle => 'Vehicle';
+  String get teleGroupVehicle => 'Véhicule';
 
   @override
-  String get teleGroupPair => 'Driver + vehicle';
+  String get teleGroupPair => 'Chauffeur + véhicule';
 
   @override
-  String get teleGroupDrivers => 'drivers';
+  String get teleGroupDrivers => 'chauffeurs';
 
   @override
-  String get teleGroupVehicles => 'vehicles';
+  String get teleGroupVehicles => 'véhicules';
 
   @override
-  String get teleGroupPairs => 'driver + vehicle pairs';
+  String get teleGroupPairs => 'duos chauffeur + véhicule';
 
   @override
-  String get teleFrom => 'From';
+  String get teleFrom => 'Du';
 
   @override
-  String get teleTo => 'To';
+  String get teleTo => 'Au';
 
   @override
-  String get teleKmOnlineNotShown => 'km driven online (not shown)';
+  String get teleKmOnlineNotShown => 'km parcourus en ligne (non affichés)';
 
   @override
-  String get teleKmDrivenOnline => 'km driven (online)';
+  String get teleKmDrivenOnline => 'km parcourus (en ligne)';
 
   @override
-  String get teleTripCompleted => 'trip completed';
+  String get teleTripCompleted => 'course terminée';
 
   @override
-  String get teleTripsCompleted => 'trips completed';
+  String get teleTripsCompleted => 'courses terminées';
 
   @override
-  String get teleKmOnTrips => 'km on trips';
+  String get teleKmOnTrips => 'km en course';
 
   @override
-  String get teleShareOfKm => 'of km on trips';
+  String get teleShareOfKm => 'des km en course';
 
   @override
-  String get teleToPickup => 'To pickup';
+  String get teleToPickup => 'Vers la prise en charge';
 
   @override
-  String get teleWithPassenger => 'With passenger';
+  String get teleWithPassenger => 'Avec passager';
 
   @override
-  String get teleOtherOnline => 'Other driving while online';
+  String get teleOtherOnline => 'Autres trajets en ligne';
 
   @override
-  String get teleNoKm => 'No kilometres in this period';
+  String get teleNoKm => 'Aucun kilomètre sur cette période';
 
   @override
   String teleBarReadout(
@@ -6730,7 +6819,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String passenger,
     String other,
   ) {
-    return '$period: to pickup $pickup km, with passenger $passenger km, other $other km';
+    return '$period : vers la prise en charge $pickup km, avec passager $passenger km, autres $other km';
   }
 
   @override
@@ -6739,241 +6828,243 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get teleOther => 'Other';
+  String get teleOther => 'Autres';
 
   @override
-  String get teleOneTrip => '1 trip';
+  String get teleOneTrip => '1 course';
 
   @override
   String teleTrips(String count) {
-    return '$count trips';
+    return '$count courses';
   }
 
   @override
-  String get teleCompletedTripsKm => 'Completed trips, km';
+  String get teleCompletedTripsKm => 'Courses terminées, km';
 
   @override
-  String get teleEstimated => 'Estimated';
+  String get teleEstimated => 'Estimé';
 
   @override
-  String get teleActual => 'Actual';
+  String get teleActual => 'Réel';
 
   @override
-  String get teleDiff => 'Diff';
+  String get teleDiff => 'Écart';
 
   @override
-  String get telePickupToDrop => 'Pickup to drop';
+  String get telePickupToDrop => 'Prise en charge à dépose';
 
   @override
   String get teleTotal => 'Total';
 
   @override
   String get teleKmNote =>
-      'Estimated: the app\'s route to the pickup when the trip was taken, and the booking\'s distance. Actual: the phone\'s GPS track, or the car\'s odometer when a reader was connected.';
+      'Estimé : l\'itinéraire de l\'application vers la prise en charge au moment où la course a été acceptée, et la distance de la réservation. Réel : le tracé GPS du téléphone, ou le compteur kilométrique de la voiture quand un lecteur était connecté.';
 
   @override
   String get teleNoActualKm =>
-      'No actual km recorded in this period (trips before telematics have estimates only).';
+      'Aucun km réel enregistré sur cette période (les courses antérieures à la télématique n\'ont que des estimations).';
 
   @override
-  String get teleDiffOneTrip => 'Diff compares the trip with both.';
+  String get teleDiffOneTrip => 'L\'écart compare la course qui a les deux.';
 
   @override
   String teleDiffTrips(String count) {
-    return 'Diff compares the $count trips with both.';
+    return 'L\'écart compare les $count courses qui ont les deux.';
   }
 
   @override
   String teleDiffOneTripObd(String obd) {
-    return 'Diff compares the trip with both; $obd read off the car.';
+    return 'L\'écart compare la course qui a les deux ; $obd lu sur la voiture.';
   }
 
   @override
   String teleDiffTripsObd(String count, String obd) {
-    return 'Diff compares the $count trips with both; $obd read off the car.';
+    return 'L\'écart compare les $count courses qui ont les deux ; $obd lues sur la voiture.';
   }
 
   @override
-  String get teleNoCompletedTrips => 'No completed trips in this period';
+  String get teleNoCompletedTrips => 'Aucune course terminée sur cette période';
 
   @override
-  String get teleKilometres => 'Kilometres';
+  String get teleKilometres => 'Kilomètres';
 
   @override
-  String get teleTripsByType => 'Trips by type';
+  String get teleTripsByType => 'Courses par type';
 
   @override
-  String get teleKmPerHour => 'Kilometres per hour';
+  String get teleKmPerHour => 'Kilomètres par heure';
 
   @override
-  String get teleKmPerDay => 'Kilometres per day';
+  String get teleKmPerDay => 'Kilomètres par jour';
 
   @override
-  String get teleKmPerWeek => 'Kilometres per week';
+  String get teleKmPerWeek => 'Kilomètres par semaine';
 
   @override
-  String get teleKmPerMonth => 'Kilometres per month';
+  String get teleKmPerMonth => 'Kilomètres par mois';
 
   @override
   String get teleStandNote =>
-      'Your stand\'s orders only: what drivers drive between them is not shown.';
+      'Uniquement les commandes de votre station : les trajets des chauffeurs entre elles ne sont pas affichés.';
 
   @override
   String teleListEmpty(String group) {
-    return 'No $group with trips or online km in this period';
+    return 'Pas de $group avec des courses ou des km en ligne sur cette période';
   }
 
   @override
-  String get teleNotRecorded => 'Not recorded';
+  String get teleNotRecorded => 'Non enregistré';
 
   @override
   String teleSearchGroup(String group) {
-    return 'Search $group';
+    return 'Rechercher des $group';
   }
 
   @override
-  String get teleColKmDriven => 'km driven';
+  String get teleColKmDriven => 'km parcourus';
 
   @override
-  String get teleColTrips => 'Trips';
+  String get teleColTrips => 'Courses';
 
   @override
-  String get teleColTripKmEst => 'Trip km est.';
+  String get teleColTripKmEst => 'Km course est.';
 
   @override
-  String get teleColTripKmActual => 'Trip km actual';
+  String get teleColTripKmActual => 'Km course réels';
 
   @override
   String teleAllOfFleet(String group) {
-    return 'All $group of the fleet';
+    return 'Tous les $group de la flotte';
   }
 
   @override
   String teleAllOfStand(String group) {
-    return 'All $group of the stand';
+    return 'Tous les $group de la station';
   }
 
   @override
   String teleAllOf(String group, String name) {
-    return 'All $group of $name';
+    return 'Tous les $group de $name';
   }
 
   @override
   String teleAll(String group) {
-    return 'All $group';
+    return 'Tous les $group';
   }
 
   @override
   String teleDriverInUnrecorded(String driver) {
-    return '$driver in a vehicle not recorded';
+    return '$driver dans un véhicule non enregistré';
   }
 
   @override
   String teleDriverInPlate(String driver, String plate) {
-    return '$driver in $plate';
+    return '$driver dans $plate';
   }
 
   @override
   String telePickSubtitle(String km, String trips) {
-    return '$km km online · $trips trips';
+    return '$km km en ligne · $trips courses';
   }
 
   @override
-  String get telePickDriver => 'Pick a driver';
+  String get telePickDriver => 'Choisir un chauffeur';
 
   @override
-  String get telePickVehicle => 'Pick a vehicle';
+  String get telePickVehicle => 'Choisir un véhicule';
 
   @override
-  String get telePickPair => 'Pick a driver + vehicle';
+  String get telePickPair => 'Choisir un chauffeur + véhicule';
 
   @override
   String teleDownloaded(String file) {
-    return 'Downloaded $file.';
+    return '$file téléchargé.';
   }
 
   @override
   String get teleCsvCopied =>
-      'Couldn\'t open sharing; the CSV is on your clipboard.';
+      'Impossible d\'ouvrir le partage ; le CSV est dans votre presse-papiers.';
 
   @override
-  String get teleCsvFailed => 'Couldn\'t export the CSV.';
+  String get teleCsvFailed => 'Impossible d\'exporter le CSV.';
 
   @override
-  String get teleExportCsv => 'Export CSV';
+  String get teleExportCsv => 'Exporter en CSV';
 
   @override
-  String get teleLoadFailed => 'Couldn\'t load telematics';
+  String get teleLoadFailed => 'Impossible de charger la télématique';
 
   @override
   String teleAllInPeriod(String group) {
-    return 'All $group in this period';
+    return 'Tous les $group sur cette période';
   }
 
   @override
-  String get teleListLoadFailed => 'Couldn\'t load the list';
+  String get teleListLoadFailed => 'Impossible de charger la liste';
 
   @override
-  String get dispPickup => 'Pickup';
+  String get dispPickup => 'Prise en charge';
 
   @override
-  String get dispPickupAddress => 'Pickup address';
+  String get dispPickupAddress => 'Adresse de prise en charge';
 
   @override
   String get dispDestination => 'Destination';
 
   @override
-  String get dispEnterPickupDateTime => 'Enter the pickup date and time.';
+  String get dispEnterPickupDateTime =>
+      'Saisissez la date et l\'heure de prise en charge.';
 
   @override
-  String get dispNewOrder => 'New order';
+  String get dispNewOrder => 'Nouvelle commande';
 
   @override
   String dispPickupAt(String place) {
-    return 'Pickup: $place';
+    return 'Prise en charge : $place';
   }
 
   @override
-  String get dispBookedBy => 'Booked by';
+  String get dispBookedBy => 'Réservé par';
 
   @override
-  String get dispSearchAddressOrPin => 'Search the address, or drop a pin';
+  String get dispSearchAddressOrPin =>
+      'Recherchez l\'adresse ou placez un repère';
 
   @override
-  String get dispFindPickup => 'Find the pickup';
+  String get dispFindPickup => 'Trouver le lieu de prise en charge';
 
   @override
-  String get dispWhen => 'When';
+  String get dispWhen => 'Quand';
 
   @override
-  String get dispNow => 'Now';
+  String get dispNow => 'Maintenant';
 
   @override
-  String get dispSchedule => 'Schedule';
+  String get dispSchedule => 'Planifier';
 
   @override
-  String get dispPickupDate => 'Pickup date';
+  String get dispPickupDate => 'Date de prise en charge';
 
   @override
-  String get dispTime => 'Time';
+  String get dispTime => 'Heure';
 
   @override
-  String get dispSendToDrivers => 'Send to drivers';
+  String get dispSendToDrivers => 'Envoyer aux chauffeurs';
 
   @override
   String dispMinBefore(String minutes) {
-    return '$minutes min before';
+    return '$minutes min avant';
   }
 
   @override
   String get dispScheduledHelp =>
-      'Like scheduled rides in the app: an assigned driver is asked to confirm now and reminded before pickup; a broadcast goes out at the time chosen above.';
+      'Comme les courses planifiées dans l\'application : un chauffeur attribué doit confirmer maintenant et reçoit un rappel avant la prise en charge ; une diffusion part à l\'heure choisie ci-dessus.';
 
   @override
-  String get dispWhereTo => 'Where to?';
+  String get dispWhereTo => 'Où allez-vous ?';
 
   @override
-  String get dispPickOnMap => 'Pick on the map';
+  String get dispPickOnMap => 'Choisir sur la carte';
 
   @override
   String dispKmMin(String km, String minutes) {
@@ -6981,166 +7072,168 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get dispCustomerName => 'Customer name';
+  String get dispCustomerName => 'Nom du client';
 
   @override
-  String get dispCustomerNameOptional => 'Customer name (optional)';
+  String get dispCustomerNameOptional => 'Nom du client (facultatif)';
 
   @override
-  String get dispPhone => 'Phone';
+  String get dispPhone => 'Téléphone';
 
   @override
-  String get dispPhoneOptional => 'Phone (optional)';
+  String get dispPhoneOptional => 'Téléphone (facultatif)';
 
   @override
   String dispFoundAccount(String name) {
-    return 'Found a GET.ride account: $name. The ride is booked on their account, so it shows in their app with live tracking.';
+    return 'Compte GET.ride trouvé : $name. La course est réservée sur son compte et s\'affiche dans son application avec suivi en direct.';
   }
 
   @override
-  String get dispCustomer => 'customer';
+  String get dispCustomer => 'client';
 
   @override
   String get dispNoAccount =>
-      'No GET.ride account for this number. The ride is booked as a guest; they get the driver\'s details and a tracking link by SMS.';
+      'Aucun compte GET.ride pour ce numéro. La course est réservée en tant qu\'invité ; le client reçoit les coordonnées du chauffeur et un lien de suivi par SMS.';
 
   @override
   String get dispService => 'Service';
 
   @override
-  String get dispAny => 'Any';
+  String get dispAny => 'Indifférent';
 
   @override
-  String get dispPassengers => 'Passengers';
+  String get dispPassengers => 'Passagers';
 
   @override
-  String get dispFare => 'Fare';
+  String get dispFare => 'Tarif';
 
   @override
-  String get dispFixedFare => 'Fixed fare';
+  String get dispFixedFare => 'Tarif fixe';
 
   @override
-  String get dispAppFare => 'App fare';
+  String get dispAppFare => 'Tarif de l\'application';
 
   @override
   String get dispEstimateHelp =>
-      'Worked out like a normal booking; pick the place on the map.';
+      'Calculé comme une réservation normale ; choisissez le lieu sur la carte.';
 
   @override
   String dispStandFeeIs(String fee) {
-    return 'Stand fee: $fee';
+    return 'Frais de station : $fee';
   }
 
   @override
-  String get dispPayment => 'Payment';
+  String get dispPayment => 'Paiement';
 
   @override
   String dispCreditOrdersStillGo(String topUp) {
-    return '$topUp. Cash to driver orders still go out.';
+    return '$topUp. Les commandes payées en espèces au chauffeur partent toujours.';
   }
 
   @override
   String get dispPayLinkNote =>
-      'The customer gets a card / e-wallet payment link by SMS once the fare is known.';
+      'Le client reçoit par SMS un lien de paiement par carte / portefeuille électronique une fois le tarif connu.';
 
   @override
   String get dispNoGateway =>
-      'No payment gateway set: card / e-wallet is taken at the counter.';
+      'Aucune passerelle de paiement : la carte / le portefeuille électronique est encaissé au comptoir.';
 
   @override
-  String get dispNoteForDriver => 'Note for the driver';
+  String get dispNoteForDriver => 'Note pour le chauffeur';
 
   @override
-  String get dispBroadcast => 'Broadcast';
+  String get dispBroadcast => 'Diffuser';
 
   @override
-  String get dispAssignDriver => 'Assign a driver';
+  String get dispAssignDriver => 'Attribuer un chauffeur';
 
   @override
-  String get dispAccessAssignOnly => 'Your access: assign a driver only';
+  String get dispAccessAssignOnly =>
+      'Votre accès : attribuer un chauffeur uniquement';
 
   @override
-  String get dispAccessBroadcastOnly => 'Your access: broadcast only';
+  String get dispAccessBroadcastOnly => 'Votre accès : diffusion uniquement';
 
   @override
   String get dispNoSendAccess =>
-      'Your access doesn\'t include sending orders. Ask your stand admin.';
+      'Votre accès ne permet pas d\'envoyer des commandes. Demandez à l\'administrateur de votre station.';
 
   @override
-  String get dispAssignOrder => 'Assign order';
+  String get dispAssignOrder => 'Attribuer la commande';
 
   @override
-  String get dispBroadcastOrder => 'Broadcast order';
+  String get dispBroadcastOrder => 'Diffuser la commande';
 
   @override
   String get dispTicketShown =>
-      'A ticket is shown (and sent by SMS when there is a phone) for the customer.';
+      'Un ticket est affiché (et envoyé par SMS s\'il y a un téléphone) pour le client.';
 
   @override
-  String get dispNoGroups => 'This stand has no groups yet.';
+  String get dispNoGroups => 'Cette station n\'a pas encore de groupes.';
 
   @override
-  String get dispSendTo => 'Send to';
+  String get dispSendTo => 'Envoyer à';
 
   @override
-  String get dispSearchGroups => 'Search groups';
+  String get dispSearchGroups => 'Rechercher des groupes';
 
   @override
-  String get dispNearbyDriversNormal => 'Nearby drivers · normal booking';
+  String get dispNearbyDriversNormal =>
+      'Chauffeurs à proximité · réservation normale';
 
   @override
   String get dispNearbyHelp =>
-      'Goes to nearby drivers exactly like a booking made in the app (same fare, same dispatch rules).';
+      'Part aux chauffeurs à proximité exactement comme une réservation faite dans l\'application (même tarif, mêmes règles d\'attribution).';
 
   @override
   String dispGroupOneDriver(String howItWorks) {
-    return '$howItWorks 1 driver in it.';
+    return '$howItWorks 1 chauffeur dans ce groupe.';
   }
 
   @override
   String dispGroupDrivers(String howItWorks, String count) {
-    return '$howItWorks $count drivers in it.';
+    return '$howItWorks $count chauffeurs dans ce groupe.';
   }
 
   @override
-  String get dispDriverNearestFirst => 'Driver (nearest first)';
+  String get dispDriverNearestFirst => 'Chauffeur (le plus proche d\'abord)';
 
   @override
-  String get dispRefresh => 'Refresh';
+  String get dispRefresh => 'Actualiser';
 
   @override
-  String get dispCouldNotLoadDrivers => 'Could not load drivers.';
+  String get dispCouldNotLoadDrivers => 'Impossible de charger les chauffeurs.';
 
   @override
-  String get dispNoDriverNearby => 'No driver is online nearby.';
+  String get dispNoDriverNearby => 'Aucun chauffeur en ligne à proximité.';
 
   @override
-  String get dispSearchDrivers => 'Search drivers';
+  String get dispSearchDrivers => 'Rechercher des chauffeurs';
 
   @override
   String dispAssignHelp(String seconds) {
-    return 'The driver gets the order straight away and must accept it. If they decline or don\'t answer in $seconds s, it comes back to you.';
+    return 'Le chauffeur reçoit la commande immédiatement et doit l\'accepter. S\'il refuse ou ne répond pas sous $seconds s, elle vous revient.';
   }
 
   @override
-  String get dispOrdersAllStands => 'Orders · all stands';
+  String get dispOrdersAllStands => 'Commandes · toutes les stations';
 
   @override
   String dispOrdersAt(String stand) {
-    return 'Orders at $stand';
+    return 'Commandes à $stand';
   }
 
   @override
-  String get dispThisStand => 'this stand';
+  String get dispThisStand => 'cette station';
 
   @override
   String dispCouldNotLoadOrders(String reason) {
-    return 'Could not load the orders. $reason';
+    return 'Impossible de charger les commandes. $reason';
   }
 
   @override
   String get dispBoardHelp =>
-      'Waiting orders show who they went to and for how long. Re-send widens a broadcast or picks another driver. Every action is logged with the person\'s name.';
+      'Les commandes en attente indiquent à qui elles ont été envoyées et depuis combien de temps. Renvoyer élargit une diffusion ou choisit un autre chauffeur. Chaque action est enregistrée avec le nom de la personne.';
 
   @override
   String dispReportToday(
@@ -7150,203 +7243,205 @@ class AppLocalizationsFr extends AppLocalizations {
     String fares,
     String fees,
   ) {
-    return 'Today: $orders orders · $done done · $cancelled cancelled · fares RM $fares · stand fees RM $fees';
+    return 'Aujourd\'hui : $orders commandes · $done terminées · $cancelled annulées · tarifs RM $fares · frais de station RM $fees';
   }
 
   @override
-  String get dispNone => 'None';
+  String get dispNone => 'Aucune';
 
   @override
   String dispPayLinkSent(String amount) {
-    return 'Payment link for RM $amount sent to the customer';
+    return 'Lien de paiement de RM $amount envoyé au client';
   }
 
   @override
   String dispCancelTicket(String ticket) {
-    return 'Cancel $ticket?';
+    return 'Annuler $ticket ?';
   }
 
   @override
   String dispDriverToldCancelled(String driver) {
-    return '$driver is told the order is cancelled.';
+    return '$driver est informé que la commande est annulée.';
   }
 
   @override
-  String get dispTheDriver => 'The driver';
+  String get dispTheDriver => 'Le chauffeur';
 
   @override
-  String get dispDriversStopSeeing => 'The drivers stop seeing it.';
+  String get dispDriversStopSeeing => 'Les chauffeurs ne la voient plus.';
 
   @override
-  String get dispKeepIt => 'Keep it';
+  String get dispKeepIt => 'La garder';
 
   @override
-  String get dispCancelOrder => 'Cancel order';
+  String get dispCancelOrder => 'Annuler la commande';
 
   @override
   String dispBookedByVia(String who) {
-    return 'Booked by $who';
+    return 'Réservé par $who';
   }
 
   @override
   String dispBookedByOnAccount(String who) {
-    return 'Booked by $who · on their account';
+    return 'Réservé par $who · sur son compte';
   }
 
   @override
   String dispSentTo(String who) {
-    return 'To: $who';
+    return 'À : $who';
   }
 
   @override
   String dispBy(String name) {
-    return 'By $name';
+    return 'Par $name';
   }
 
   @override
-  String get dispSendNow => 'Send now';
+  String get dispSendNow => 'Envoyer maintenant';
 
   @override
-  String get dispEditTime => 'Edit time';
+  String get dispEditTime => 'Modifier l\'heure';
 
   @override
-  String get dispResend => 'Re-send';
+  String get dispResend => 'Renvoyer';
 
   @override
-  String get dispPickedUp => 'Picked up';
+  String get dispPickedUp => 'Pris en charge';
 
   @override
-  String get dispReassign => 'Reassign';
+  String get dispReassign => 'Réattribuer';
 
   @override
-  String get dispComplete => 'Complete';
+  String get dispComplete => 'Terminer';
 
   @override
-  String get dispCancel => 'Cancel';
+  String get dispCancel => 'Annuler';
 
   @override
-  String get dispPayLink => 'Pay link';
+  String get dispPayLink => 'Lien de paiement';
 
   @override
-  String get dispResendPayLink => 'Resend pay link';
+  String get dispResendPayLink => 'Renvoyer le lien de paiement';
 
   @override
   String get dispTicket => 'Ticket';
 
   @override
   String dispReassignTicket(String ticket) {
-    return 'Reassign $ticket';
+    return 'Réattribuer $ticket';
   }
 
   @override
   String dispResendTicket(String ticket) {
-    return 'Re-send $ticket';
+    return 'Renvoyer $ticket';
   }
 
   @override
-  String get dispAnyNearbyDriver => 'Any nearby driver';
+  String get dispAnyNearbyDriver => 'N\'importe quel chauffeur à proximité';
 
   @override
   String get dispWidenBeyondGroup =>
-      'Widen it beyond the group, like a normal booking';
+      'L\'élargir au-delà du groupe, comme une réservation normale';
 
   @override
-  String get dispPickADriver => 'Pick a driver';
+  String get dispPickADriver => 'Choisir un chauffeur';
 
   @override
-  String get dispNearestFirst => 'Nearest first';
+  String get dispNearestFirst => 'Le plus proche d\'abord';
 
   @override
-  String get dispMeterFare => 'Meter fare';
+  String get dispMeterFare => 'Tarif au compteur';
 
   @override
-  String get dispWhatMeterShows => 'What the meter shows';
+  String get dispWhatMeterShows => 'Ce qu\'affiche le compteur';
 
   @override
-  String get dispBack => 'Back';
+  String get dispBack => 'Retour';
 
   @override
-  String get dispEnterTheFare => 'Enter the fare';
+  String get dispEnterTheFare => 'Saisissez le tarif';
 
   @override
-  String get dispEditPickupTime => 'Edit pickup time';
+  String get dispEditPickupTime => 'Modifier l\'heure de prise en charge';
 
   @override
   String dispPickTimeAhead(String minutes) {
-    return 'Pick a time at least $minutes minutes from now.';
+    return 'Choisissez une heure au moins $minutes minutes plus tard.';
   }
 
   @override
-  String get dispSave => 'Save';
+  String get dispSave => 'Enregistrer';
 
   @override
-  String get dispApproved => 'Approved';
+  String get dispApproved => 'Approuvé';
 
   @override
-  String get dispRejected => 'Rejected';
+  String get dispRejected => 'Refusé';
 
   @override
-  String get dispPendingReview => 'Pending review';
+  String get dispPendingReview => 'En attente de vérification';
 
   @override
-  String get dispDocumentsToAdd => 'Documents to add';
+  String get dispDocumentsToAdd => 'Documents à ajouter';
 
   @override
   String dispFleetDrivers(String fleet) {
-    return '$fleet · drivers';
+    return '$fleet · chauffeurs';
   }
 
   @override
-  String get dispNoDriversYet => 'No drivers yet.';
+  String get dispNoDriversYet => 'Pas encore de chauffeurs.';
 
   @override
-  String get dispRemoved => 'Removed';
+  String get dispRemoved => 'Supprimé';
 
   @override
-  String get dispRemove => 'Remove';
+  String get dispRemove => 'Supprimer';
 
   @override
-  String get dispAddDriverByPhonePlate => 'Add a driver by phone or plate';
+  String get dispAddDriverByPhonePlate =>
+      'Ajouter un chauffeur par téléphone ou plaque';
 
   @override
-  String get dispPlateExample => 'e.g. WRR 1180';
+  String get dispPlateExample => 'ex. WRR 1180';
 
   @override
-  String get dispDriverAdded => 'Driver added';
+  String get dispDriverAdded => 'Chauffeur ajouté';
 
   @override
-  String get dispAdd => 'Add';
+  String get dispAdd => 'Ajouter';
 
   @override
-  String get dispVehicles => 'Vehicles';
+  String get dispVehicles => 'Véhicules';
 
   @override
-  String get dispNoVehiclesYet => 'No vehicles yet.';
+  String get dispNoVehiclesYet => 'Pas encore de véhicules.';
 
   @override
-  String get dispAddVehicle => 'Add vehicle';
+  String get dispAddVehicle => 'Ajouter un véhicule';
 
   @override
   String get dispFleetVehicleHelp =>
-      'Add the plate, make and model, then upload the vehicle\'s documents — the same steps as a driver adding a vehicle. New vehicles and every driver–vehicle assignment go to the admin\'s usual approval. Until approved, the vehicle can\'t be driven.';
+      'Ajoutez la plaque, la marque et le modèle, puis téléversez les documents du véhicule — les mêmes étapes qu\'un chauffeur qui ajoute un véhicule. Les nouveaux véhicules et chaque attribution chauffeur–véhicule passent par l\'approbation habituelle de l\'administrateur. Avant approbation, le véhicule ne peut pas être conduit.';
 
   @override
-  String get dispAskingToJoin => 'Asking to join';
+  String get dispAskingToJoin => 'Demandes d\'adhésion';
 
   @override
-  String get dispNobodyWaiting => 'Nobody waiting.';
+  String get dispNobodyWaiting => 'Personne en attente.';
 
   @override
-  String get dispDriver => 'Driver';
+  String get dispDriver => 'Chauffeur';
 
   @override
-  String get dispAskedFromDriverApp => 'Asked from the driver app';
+  String get dispAskedFromDriverApp =>
+      'Demandé depuis l\'application chauffeur';
 
   @override
-  String get dispApprove => 'Approve';
+  String get dispApprove => 'Approuver';
 
   @override
-  String get dispReject => 'Reject';
+  String get dispReject => 'Refuser';
 
   @override
   String dispFleetToday(
@@ -7355,368 +7450,373 @@ class AppLocalizationsFr extends AppLocalizations {
     String cancelled,
     String fares,
   ) {
-    return 'Fleet stand orders today: $orders · done $done · cancelled $cancelled · fares RM $fares';
+    return 'Commandes de station de la flotte aujourd\'hui : $orders · terminées $done · annulées $cancelled · tarifs RM $fares';
   }
 
   @override
-  String get dispFleet => 'Fleet';
+  String get dispFleet => 'Flotte';
 
   @override
   String get dispTabConsole => 'Console';
 
   @override
-  String get dispTabMyStaff => 'My staff';
+  String get dispTabMyStaff => 'Mon personnel';
 
   @override
-  String get dispTabCharges => 'Charges';
+  String get dispTabCharges => 'Frais';
 
   @override
-  String get dispTabMyFleet => 'My fleet';
+  String get dispTabMyFleet => 'Ma flotte';
 
   @override
-  String get dispTabTelematics => 'Telematics';
+  String get dispTabTelematics => 'Télématique';
 
   @override
-  String get dispDispatch => 'Dispatch';
+  String get dispDispatch => 'Répartition';
 
   @override
   String dispDispatchAt(String stand) {
-    return 'Dispatch · $stand';
+    return 'Répartition · $stand';
   }
 
   @override
-  String get dispNoStandOrFleet => 'No stand or fleet';
+  String get dispNoStandOrFleet => 'Aucune station ni flotte';
 
   @override
   String get dispNotLinked =>
-      'Your account is not linked to a stand or a fleet. Ask the admin who gave you your ID.';
+      'Votre compte n\'est lié à aucune station ni flotte. Demandez à l\'administrateur qui vous a donné votre identifiant.';
 
   @override
   String dispTicketLine(String ticket, String route) {
-    return 'Ticket $ticket: $route';
+    return 'Ticket $ticket : $route';
   }
 
   @override
   String dispToPay(String amount) {
-    return 'To pay: RM $amount (fare and stand fee)';
+    return 'À payer : RM $amount (tarif et frais de station)';
   }
 
   @override
-  String get dispPaidByCard => 'Paid by card / e-wallet';
+  String get dispPaidByCard => 'Payé par carte / portefeuille électronique';
 
   @override
   String dispPayByCardAt(String url) {
-    return 'Pay by card / e-wallet: $url';
+    return 'Payer par carte / portefeuille électronique : $url';
   }
 
   @override
-  String get dispPayByCard => 'Pay by card / e-wallet';
+  String get dispPayByCard => 'Payer par carte / portefeuille électronique';
 
   @override
   String dispTripCodeLine(String code) {
-    return 'Trip code: $code (give it to the driver)';
+    return 'Code de course : $code (à donner au chauffeur)';
   }
 
   @override
-  String get dispTripCode => 'Trip code';
+  String get dispTripCode => 'Code de course';
 
   @override
   String get dispFindingDriver =>
-      'Finding your driver… Please wait at the stand.';
+      'Recherche de votre chauffeur… Veuillez patienter à la station.';
 
   @override
   String dispTrack(String url) {
-    return 'Track: $url';
+    return 'Suivre : $url';
   }
 
   @override
   String dispTo(String place) {
-    return 'to $place';
+    return 'vers $place';
   }
 
   @override
-  String get dispCustomersTicket => 'Customer\'s ticket';
+  String get dispCustomersTicket => 'Ticket du client';
 
   @override
-  String get dispActionLog => 'Action log';
+  String get dispActionLog => 'Journal des actions';
 
   @override
-  String get dispTicketCopied => 'Ticket copied';
+  String get dispTicketCopied => 'Ticket copié';
 
   @override
-  String get dispCopy => 'Copy';
+  String get dispCopy => 'Copier';
 
   @override
-  String get dispDone => 'Done';
+  String get dispDone => 'Terminé';
 
   @override
-  String get dispSetYourPin => 'Set your PIN';
+  String get dispSetYourPin => 'Définissez votre PIN';
 
   @override
-  String get dispChoosePin => 'Choose the 6-digit PIN you sign in with.';
+  String get dispChoosePin =>
+      'Choisissez le PIN à 6 chiffres avec lequel vous vous connectez.';
 
   @override
   String dispRolePaused(String role) {
-    return 'Your $role role is paused: not verified. Finish the steps below to open it.';
+    return 'Votre rôle $role est suspendu : non vérifié. Terminez les étapes ci-dessous pour l\'activer.';
   }
 
   @override
   String dispBeforeRole(String role) {
-    return 'Before you use your $role role';
+    return 'Avant d\'utiliser votre rôle $role';
   }
 
   @override
   String dispBeforeRoleOneDay(String role) {
-    return 'Before you use your $role role. 1 day left to finish.';
+    return 'Avant d\'utiliser votre rôle $role. Plus qu\'1 jour pour terminer.';
   }
 
   @override
   String dispBeforeRoleDays(String role, String days) {
-    return 'Before you use your $role role. $days days left to finish.';
+    return 'Avant d\'utiliser votre rôle $role. Plus que $days jours pour terminer.';
   }
 
   @override
-  String get dispGoToUserMode => 'Go to user mode';
+  String get dispGoToUserMode => 'Passer en mode utilisateur';
 
   @override
   String dispNotAccepted(String what, String reason) {
-    return 'Your $what wasn\'t accepted: $reason';
+    return 'Votre $what n\'a pas été acceptée : $reason';
   }
 
   @override
   String get dispWhatPhoto => 'photo';
 
   @override
-  String get dispWhatId => 'ID';
+  String get dispWhatId => 'pièce d\'identité';
 
   @override
-  String get dispNewPhoneSelfie => 'New phone: take a selfie';
+  String get dispNewPhoneSelfie => 'Nouveau téléphone : prenez un selfie';
 
   @override
-  String get dispTakeSelfie => 'Take a selfie';
+  String get dispTakeSelfie => 'Prendre un selfie';
 
   @override
   String get dispNewPhoneHelp =>
-      'You\'re signed in on a phone we haven\'t seen before. Take a selfie to show it\'s you.';
+      'Vous êtes connecté sur un téléphone que nous ne connaissons pas. Prenez un selfie pour prouver que c\'est bien vous.';
 
   @override
   String get dispSelfieHelp =>
-      'A live photo of you, with the front camera. You will be asked to make two moves, then look straight at the camera.';
+      'Une photo de vous en direct, avec la caméra frontale. Vous devrez faire deux mouvements, puis regarder droit dans la caméra.';
 
   @override
-  String get dispSending => 'Sending';
+  String get dispSending => 'Envoi';
 
   @override
-  String get dispOpenCamera => 'Open camera';
+  String get dispOpenCamera => 'Ouvrir la caméra';
 
   @override
-  String get dispAddFrontBack => 'Add a photo of the front and the back.';
+  String get dispAddFrontBack => 'Ajoutez une photo du recto et du verso.';
 
   @override
-  String get dispAddPassportExpiry => 'Add the passport\'s expiry date.';
+  String get dispAddPassportExpiry =>
+      'Ajoutez la date d\'expiration du passeport.';
 
   @override
   String get dispIdRunOutUseValid =>
-      'This ID has run out. Use one that is still valid.';
+      'Cette pièce d\'identité a expiré. Utilisez-en une encore valide.';
 
   @override
-  String get dispCheckNewId => 'Check a new ID';
+  String get dispCheckNewId => 'Vérifier une nouvelle pièce d\'identité';
 
   @override
-  String get dispCheckYourId => 'Check your ID';
+  String get dispCheckYourId => 'Vérifier votre pièce d\'identité';
 
   @override
   String dispIdRunsOutCheck(String date) {
-    return 'Your ID runs out on $date. Check a new one so your role keeps working.';
+    return 'Votre pièce d\'identité expire le $date. Faites vérifier la nouvelle pour que votre rôle continue de fonctionner.';
   }
 
   @override
   String get dispEkycHelp =>
-      'Your MyKad or passport: photos of the card and a short selfie with a head turn, inside the app.';
+      'Votre MyKad ou passeport : des photos de la carte et un court selfie en tournant la tête, dans l\'application.';
 
   @override
-  String get dispStartIdCheck => 'Start ID check';
+  String get dispStartIdCheck => 'Commencer la vérification d\'identité';
 
   @override
-  String get dispUploadNewId => 'Upload a new ID';
+  String get dispUploadNewId => 'Téléverser une nouvelle pièce d\'identité';
 
   @override
-  String get dispUploadYourId => 'Upload your ID';
+  String get dispUploadYourId => 'Téléverser votre pièce d\'identité';
 
   @override
   String dispIdRunsOutSend(String date) {
-    return 'Your ID runs out on $date. Send a new one so your role keeps working.';
+    return 'Votre pièce d\'identité expire le $date. Envoyez-en une nouvelle pour que votre rôle continue de fonctionner.';
   }
 
   @override
   String get dispIdRunOutSend =>
-      'Your ID has run out. Send one that is still valid.';
+      'Votre pièce d\'identité a expiré. Envoyez-en une encore valide.';
 
   @override
   String get dispIdPhotoHelp =>
-      'Your MyKad or passport: a clear photo of the front and the back.';
+      'Votre MyKad ou passeport : une photo nette du recto et du verso.';
 
   @override
-  String get dispPassport => 'Passport';
+  String get dispPassport => 'Passeport';
 
   @override
-  String get dispFront => 'Front';
+  String get dispFront => 'Recto';
 
   @override
-  String get dispBack2 => 'Back';
+  String get dispBack2 => 'Verso';
 
   @override
   String get dispCleanPhotoHint =>
-      'Send a clear photo — do not write, stamp or mark over the name, number or address, or it cannot be read.';
+      'Envoyez une photo nette — n\'écrivez pas, ne tamponnez pas et ne marquez pas sur le nom, le numéro ou l\'adresse, sinon elle ne pourra pas être lue.';
 
   @override
   String dispReadFromCard(String details) {
-    return 'Read from the card: $details';
+    return 'Lu sur la carte : $details';
   }
 
   @override
-  String get dispExpiryDate => 'Expiry date';
+  String get dispExpiryDate => 'Date d\'expiration';
 
   @override
-  String get dispCheckYear => 'Check the year.';
+  String get dispCheckYear => 'Vérifiez l\'année.';
 
   @override
-  String get dispPassportRunOut => 'This passport has run out.';
+  String get dispPassportRunOut => 'Ce passeport a expiré.';
 
   @override
-  String get dispSendForReview => 'Send for review';
+  String get dispSendForReview => 'Envoyer pour vérification';
 
   @override
-  String get dispWaitingApproval => 'Waiting for approval';
+  String get dispWaitingApproval => 'En attente d\'approbation';
 
   @override
   String dispWeCheckId(String role) {
-    return 'We check your ID, usually within a day. Your $role role opens once it is approved, and we let you know.';
+    return 'Nous vérifions votre pièce d\'identité, généralement sous un jour. Votre rôle $role s\'ouvre une fois approuvée, et nous vous prévenons.';
   }
 
   @override
-  String get dispNewId => 'New ID';
+  String get dispNewId => 'Nouvelle pièce d\'identité';
 
   @override
-  String get dispIdRunsOutSoon => 'Your ID runs out soon';
+  String get dispIdRunsOutSoon => 'Votre pièce d\'identité expire bientôt';
 
   @override
   String dispIdRunsOutOn(String date) {
-    return 'Your ID runs out on $date';
+    return 'Votre pièce d\'identité expire le $date';
   }
 
   @override
   String get dispSendNewKeepWorking =>
-      'Send a new one so you can keep working.';
+      'Envoyez-en une nouvelle pour continuer à travailler.';
 
   @override
-  String get dispUploadNewIdBtn => 'Upload new ID';
+  String get dispUploadNewIdBtn => 'Téléverser une nouvelle pièce';
 
   @override
-  String get dispPercentRange => 'A percentage is 0 to 100.';
+  String get dispPercentRange => 'Un pourcentage va de 0 à 100.';
 
   @override
-  String get dispEnterLimitAmount => 'Enter the limit as an amount.';
+  String get dispEnterLimitAmount =>
+      'Saisissez la limite sous forme de montant.';
 
   @override
-  String get dispChargesSaved => 'Charges saved';
+  String get dispChargesSaved => 'Frais enregistrés';
 
   @override
   String dispStandFeeAt(String stand) {
-    return 'Stand fee · $stand';
+    return 'Frais de station · $stand';
   }
 
   @override
-  String get dispStand => 'Stand';
+  String get dispStand => 'Station';
 
   @override
-  String get dispYouSetFee => 'You set your stand\'s fee.';
+  String get dispYouSetFee => 'Vous fixez les frais de votre station.';
 
   @override
-  String get dispFeeSetByAdmin => 'Your fee is set by the admin.';
+  String get dispFeeSetByAdmin => 'Vos frais sont fixés par l\'administrateur.';
 
   @override
-  String get dispFeePerOrder => 'Fee per order';
+  String get dispFeePerOrder => 'Frais par commande';
 
   @override
-  String get dispFixed => 'Fixed';
+  String get dispFixed => 'Fixe';
 
   @override
-  String get dispPercentOfFare => '% of fare';
+  String get dispPercentOfFare => '% du tarif';
 
   @override
-  String get dispStandFee => 'Stand fee';
+  String get dispStandFee => 'Frais de station';
 
   @override
-  String get dispWhoPays => 'Who pays it';
+  String get dispWhoPays => 'Qui paie';
 
   @override
-  String get dispCustomerAddedToFare => 'Customer (added to the fare)';
+  String get dispCustomerAddedToFare => 'Le client (ajouté au tarif)';
 
   @override
-  String get dispDriverFromEarnings => 'Driver (taken from their earnings)';
+  String get dispDriverFromEarnings => 'Le chauffeur (déduit de ses gains)';
 
   @override
-  String get dispPlatformFeeFromStand => 'Platform fee from the stand';
+  String get dispPlatformFeeFromStand =>
+      'Frais de plateforme prélevés à la station';
 
   @override
   String get dispPlatformFeeHelp =>
-      'What GET.ride takes from the stand for each order, out of the stand\'s fee.';
+      'Ce que GET.ride prélève à la station pour chaque commande, sur les frais de la station.';
 
   @override
-  String get dispPercentOfStandFee => '% of the stand fee';
+  String get dispPercentOfStandFee => '% des frais de station';
 
   @override
-  String get dispFixedPerOrder => 'Fixed per order';
+  String get dispFixedPerOrder => 'Fixe par commande';
 
   @override
-  String get dispPlatformFee => 'Platform fee';
+  String get dispPlatformFee => 'Frais de plateforme';
 
   @override
-  String get dispSetByAdmin => 'Set by the admin.';
+  String get dispSetByAdmin => 'Fixé par l\'administrateur.';
 
   @override
-  String get dispExampleFare => 'Example, fare ';
+  String get dispExampleFare => 'Exemple, tarif ';
 
   @override
   String dispCustomerPays(String customer, String driver) {
-    return 'Customer pays $customer · driver gets $driver';
+    return 'Le client paie $customer · le chauffeur reçoit $driver';
   }
 
   @override
   String dispFeeSplit(String fee, String platform, String stand) {
-    return 'Stand fee $fee: the platform takes $platform, stand keeps $stand';
+    return 'Frais de station $fee : la plateforme prend $platform, la station garde $stand';
   }
 
   @override
   String get dispEarningsHelp =>
-      'Stand earnings and platform fees show on the stand\'s statement; the driver\'s commission still applies as usual.';
+      'Les gains de la station et les frais de plateforme figurent sur le relevé de la station ; la commission du chauffeur s\'applique comme d\'habitude.';
 
   @override
-  String get dispCreditLimit => 'Credit limit';
+  String get dispCreditLimit => 'Limite de crédit';
 
   @override
   String get dispCreditLimitHelp =>
-      'How far below zero the stand\'s GET.credit may go with orders paid at the counter. Past it, the console sends only Cash to driver orders until the stand tops up.';
+      'Jusqu\'où le GET.credit de la station peut descendre sous zéro avec des commandes payées au comptoir. Au-delà, la console n\'envoie que des commandes payées en espèces au chauffeur jusqu\'à ce que la station recharge.';
 
   @override
-  String get dispLimit => 'Limit';
+  String get dispLimit => 'Limite';
 
   @override
   String dispYouChooseLimit(String max) {
-    return 'You choose RM 0 to RM $max.';
+    return 'Vous choisissez de RM 0 à RM $max.';
   }
 
   @override
-  String get dispSaveCharges => 'Save charges';
+  String get dispSaveCharges => 'Enregistrer les frais';
 
   @override
   String dispStatementDays(String days) {
-    return 'Statement · last $days days';
+    return 'Relevé · $days derniers jours';
   }
 
   @override
-  String get dispCantSeeStatement => 'You can\'t see this stand\'s statement.';
+  String get dispCantSeeStatement =>
+      'Vous ne pouvez pas voir le relevé de cette station.';
 
   @override
   String dispStatementTotals(
@@ -7726,145 +7826,146 @@ class AppLocalizationsFr extends AppLocalizations {
     String platform,
     String stand,
   ) {
-    return '$orders orders · fares $fares · stand fees $fees · platform $platform · stand keeps $stand';
+    return '$orders commandes · tarifs $fares · frais de station $fees · plateforme $platform · la station garde $stand';
   }
 
   @override
   String dispTakenAtCounter(String amount) {
-    return 'Taken at the counter: $amount';
+    return 'Encaissé au comptoir : $amount';
   }
 
   @override
-  String get dispSearchTickets => 'Search tickets';
+  String get dispSearchTickets => 'Rechercher des tickets';
 
   @override
   String dispStatementLine(String fare, String fee, String platform) {
-    return 'Fare $fare · fee $fee · platform $platform';
+    return 'Tarif $fare · frais $fee · plateforme $platform';
   }
 
   @override
-  String get dispGiveName => 'Give their name.';
+  String get dispGiveName => 'Indiquez son nom.';
 
   @override
-  String get dispPhoneWrong => 'The phone number doesn\'t look right.';
+  String get dispPhoneWrong => 'Le numéro de téléphone ne semble pas correct.';
 
   @override
   String get dispStaffIdMade =>
-      'Staff ID made. They get an SMS to set their PIN.';
+      'Identifiant créé. La personne reçoit un SMS pour définir son PIN.';
 
   @override
-  String get dispStaffAdded => 'Staff added.';
+  String get dispStaffAdded => 'Membre du personnel ajouté.';
 
   @override
-  String get dispAddStaff => 'Add staff';
+  String get dispAddStaff => 'Ajouter du personnel';
 
   @override
-  String get dispName => 'Name';
+  String get dispName => 'Nom';
 
   @override
-  String get dispPhoneSignInId => 'Phone (their sign-in ID)';
+  String get dispPhoneSignInId => 'Téléphone (son identifiant de connexion)';
 
   @override
-  String get dispAccess => 'Access';
+  String get dispAccess => 'Accès';
 
   @override
-  String get dispCreateStaffId => 'Create staff ID';
+  String get dispCreateStaffId => 'Créer un identifiant';
 
   @override
   String dispStaffHelp(String stand) {
-    return 'Staff sign in with their phone and a PIN they set from the SMS. They only see the console for $stand, with the access you give.';
+    return 'Le personnel se connecte avec son téléphone et un PIN défini à partir du SMS. Il ne voit que la console de $stand, avec l\'accès que vous lui donnez.';
   }
 
   @override
   String dispStaffAt(String stand) {
-    return 'Staff at $stand';
+    return 'Personnel de $stand';
   }
 
   @override
-  String get dispNoStaffYet => 'No staff yet.';
+  String get dispNoStaffYet => 'Pas encore de personnel.';
 
   @override
-  String get dispSearchStaff => 'Search staff';
+  String get dispSearchStaff => 'Rechercher du personnel';
 
   @override
-  String get dispStaff => 'Staff';
+  String get dispStaff => 'Personnel';
 
   @override
-  String get dispNothingToShow => 'Nothing to show';
+  String get dispNothingToShow => 'Rien à afficher';
 
   @override
   String dispFleetName(String name) {
-    return 'Fleet: $name';
+    return 'Flotte : $name';
   }
 
   @override
   String dispStandName(String name) {
-    return 'Stand: $name';
+    return 'Station : $name';
   }
 
   @override
-  String get dispShow => 'Show';
+  String get dispShow => 'Afficher';
 
   @override
   String get evCouldNotLoadOrder =>
-      'Could not load your order. Check your connection and try again.';
+      'Impossible de charger votre commande. Vérifiez votre connexion et réessayez.';
 
   @override
   String evCouldNotSave(String error) {
-    return 'Could not save: $error';
+    return 'Enregistrement impossible : $error';
   }
 
   @override
-  String get evBookTitle => 'Book TEKSI EV';
+  String get evBookTitle => 'Réserver TEKSI EV';
 
   @override
-  String get evRefresh => 'Refresh';
+  String get evRefresh => 'Actualiser';
 
   @override
   String get evCouldNotLoadCatalogue =>
-      'Could not load the TEKSI EV catalogue.';
+      'Impossible de charger le catalogue TEKSI EV.';
 
   @override
   String evStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return 'Étape $step sur $total';
   }
 
   @override
-  String get evBack => 'Back';
+  String get evBack => 'Retour';
 
   @override
-  String get evContinue => 'Continue';
+  String get evContinue => 'Continuer';
 
   @override
   String evContinueTotal(String total) {
-    return 'Continue · $total';
+    return 'Continuer · $total';
   }
 
   @override
   String get evOrderPlacedFixed =>
-      'Your order has been placed, so its build can no longer be changed here. Contact TEKSI if you need to change it.';
+      'Votre commande a été passée : sa configuration ne peut plus être modifiée ici. Contactez TEKSI si vous devez la changer.';
 
   @override
-  String get evCustomBuild => 'Custom build';
+  String get evCustomBuild => 'Configuration sur mesure';
 
   @override
-  String get evInStock => 'In stock';
+  String get evInStock => 'En stock';
 
   @override
   String get evReadyUnits =>
-      'Ready units, assigned with a VIN, for faster delivery.';
+      'Unités prêtes, attribuées avec un VIN, pour une livraison plus rapide.';
 
   @override
-  String get evNoUnits => 'No units in stock right now. Try a custom build.';
+  String get evNoUnits =>
+      'Aucune unité en stock pour le moment. Essayez une configuration sur mesure.';
 
   @override
   String evFromPlusTax(String price, String tax) {
-    return 'From $price + $tax tax';
+    return 'À partir de $price + $tax de taxe';
   }
 
   @override
   String evFrom(String price) {
-    return 'From $price';
+    return 'À partir de $price';
   }
 
   @override
@@ -7873,968 +7974,980 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get evNoModels => 'No models are available yet.';
+  String get evNoModels => 'Aucun modèle disponible pour l\'instant.';
 
   @override
   String evFromTax(String price, String tax) {
-    return 'From $price · tax $tax';
+    return 'À partir de $price · taxe $tax';
   }
 
   @override
-  String get evConfigureBuild => 'Configure your build';
+  String get evConfigureBuild => 'Configurez votre véhicule';
 
   @override
-  String get evExterior => 'Exterior';
+  String get evExterior => 'Extérieur';
 
   @override
-  String get evInterior => 'Interior';
+  String get evInterior => 'Intérieur';
 
   @override
-  String get evFeatures => 'Features';
+  String get evFeatures => 'Équipements';
 
   @override
-  String get evAccessories => 'Accessories';
+  String get evAccessories => 'Accessoires';
 
   @override
-  String get evBasePrice => 'Base price';
+  String get evBasePrice => 'Prix de base';
 
   @override
-  String get evTax => 'Tax';
+  String get evTax => 'Taxe';
 
   @override
   String get evOptions => 'Options';
 
   @override
-  String get evEstimatedTotal => 'Estimated total';
+  String get evEstimatedTotal => 'Total estimé';
 
   @override
-  String get evVehicleTotal => 'Vehicle total';
+  String get evVehicleTotal => 'Total du véhicule';
 
   @override
-  String get evOrderFee => 'Order fee';
+  String get evOrderFee => 'Frais de commande';
 
   @override
-  String get evAdvisor => 'Advisor';
+  String get evAdvisor => 'Conseiller';
 
   @override
-  String get evDealership => 'Dealership';
+  String get evDealership => 'Concession';
 
   @override
-  String get evDaNumber => 'DA number';
+  String get evDaNumber => 'Numéro DA';
 
   @override
-  String get evPhone => 'Phone';
+  String get evPhone => 'Téléphone';
 
   @override
-  String get evEmail => 'Email';
+  String get evEmail => 'E-mail';
 
   @override
-  String get evLocation => 'Location';
+  String get evLocation => 'Lieu';
 
   @override
   String get evVinLabel => 'VIN';
 
   @override
-  String get evWheels => 'Wheels';
+  String get evWheels => 'Jantes';
 
   @override
   String evFactoryFitted(String wheels) {
-    return 'Factory fitted: $wheels';
+    return 'Montées en usine : $wheels';
   }
 
   @override
   String get evChangeWheels =>
-      'Change the wheels (they will be re-fitted before delivery)';
+      'Changer les jantes (elles seront remontées avant la livraison)';
 
   @override
-  String get evExteriorColour => 'Exterior colour';
+  String get evExteriorColour => 'Couleur extérieure';
 
   @override
-  String get evInteriorColour => 'Interior colour';
+  String get evInteriorColour => 'Couleur intérieure';
 
   @override
-  String get evSearchAccessories => 'Search accessories';
+  String get evSearchAccessories => 'Rechercher des accessoires';
 
   @override
   String get evPlaceOrderNote =>
-      'Place the order to continue; the next steps are delivery details.';
+      'Passez la commande pour continuer ; les étapes suivantes concernent la livraison.';
 
   @override
   String evOrderFeeAmount(String amount) {
-    return 'Order fee $amount';
+    return 'Frais de commande $amount';
   }
 
   @override
-  String get evReceivedThanks => 'Received by TEKSI. Thank you.';
+  String get evReceivedThanks => 'Reçu par TEKSI. Merci.';
 
   @override
   String get evFeeDue =>
-      'Due. TEKSI will contact you to collect it; your order goes ahead meanwhile.';
+      'À payer. TEKSI vous contactera pour l\'encaisser ; votre commande avance en attendant.';
 
   @override
   String evOrderPlacedStatus(String status) {
-    return 'Order placed · $status';
+    return 'Commande passée · $status';
   }
 
   @override
   String get evNonRefundable =>
-      'Non-refundable. It secures your vehicle and counts towards its price.';
+      'Non remboursable. Ils réservent votre véhicule et sont déduits de son prix.';
 
   @override
   String get evNothingCharged =>
-      'Nothing is charged in the app. Placing the order records the fee as due, and TEKSI will contact you with how to pay it (bank transfer or at the showroom). You can carry on with the next steps meanwhile.';
+      'Rien n\'est débité dans l\'application. Passer la commande enregistre les frais comme dus, et TEKSI vous contactera pour vous indiquer comment les payer (virement bancaire ou au showroom). Vous pouvez continuer les étapes suivantes en attendant.';
 
   @override
-  String get evPlaceOrder => 'Place order';
+  String get evPlaceOrder => 'Passer la commande';
 
   @override
   String get evOrderPlacedDue =>
-      'Order placed. The order fee is recorded as due.';
+      'Commande passée. Les frais de commande sont enregistrés comme dus.';
 
   @override
   String evCouldNotPlace(String error) {
-    return 'Could not place the order: $error';
+    return 'Impossible de passer la commande : $error';
   }
 
   @override
-  String get evRegisteredTo => 'Who will the vehicle be registered to?';
+  String get evRegisteredTo =>
+      'Au nom de qui le véhicule sera-t-il immatriculé ?';
 
   @override
-  String get evMyself => 'Myself';
+  String get evMyself => 'Moi-même';
 
   @override
-  String get evSomeoneElse => 'Someone else';
+  String get evSomeoneElse => 'Quelqu\'un d\'autre';
 
   @override
-  String get evCompany => 'Company';
+  String get evCompany => 'Entreprise';
 
   @override
-  String get evCompanyName => 'Company name';
+  String get evCompanyName => 'Nom de l\'entreprise';
 
   @override
-  String get evRegistrationNumber => 'Registration number';
+  String get evRegistrationNumber => 'Numéro d\'immatriculation';
 
   @override
-  String get evCompanyAddress => 'Company address';
+  String get evCompanyAddress => 'Adresse de l\'entreprise';
 
   @override
-  String get evDirectorId => 'Director\'s or authorised person\'s ID';
+  String get evDirectorId =>
+      'Pièce d\'identité du directeur ou de la personne autorisée';
 
   @override
-  String get evRelationship => 'Relationship to you';
+  String get evRelationship => 'Lien avec vous';
 
   @override
-  String get evNationalId => 'National ID';
+  String get evNationalId => 'Carte d\'identité nationale';
 
   @override
-  String get evPassport => 'Passport';
+  String get evPassport => 'Passeport';
 
   @override
-  String get evCountryOfIssue => 'Country of issue';
+  String get evCountryOfIssue => 'Pays de délivrance';
 
   @override
-  String get evFullName => 'Full name (as on the ID)';
+  String get evFullName => 'Nom complet (comme sur la pièce d\'identité)';
 
   @override
-  String get evPassportNumber => 'Passport number';
+  String get evPassportNumber => 'Numéro de passeport';
 
   @override
-  String get evIdNumber => 'ID number';
+  String get evIdNumber => 'Numéro d\'identité';
 
   @override
-  String get evAddress => 'Address';
+  String get evAddress => 'Adresse';
 
   @override
-  String get evUpdateOwner => 'Update owner details';
+  String get evUpdateOwner => 'Mettre à jour le propriétaire';
 
   @override
-  String get evConfirmOwner => 'Confirm owner details';
+  String get evConfirmOwner => 'Confirmer le propriétaire';
 
   @override
-  String get evOwnerSaved => 'Owner details saved.';
+  String get evOwnerSaved => 'Informations du propriétaire enregistrées.';
 
   @override
-  String get evIdPhotoOptional => 'Photo of the ID (optional)';
+  String get evIdPhotoOptional => 'Photo de la pièce d\'identité (facultatif)';
 
   @override
-  String get evIdPhotoAdded => 'ID photo added';
+  String get evIdPhotoAdded => 'Photo de la pièce d\'identité ajoutée';
 
   @override
   String get evIdPhotoHelp =>
-      'Helps TEKSI check the details. Only you and TEKSI can see your order.';
+      'Aide TEKSI à vérifier les informations. Seuls vous et TEKSI pouvez voir votre commande.';
 
   @override
-  String get evAdd => 'Add';
+  String get evAdd => 'Ajouter';
 
   @override
-  String get evReplace => 'Replace';
+  String get evReplace => 'Remplacer';
 
   @override
-  String get evIdPhotoAddedDone => 'ID photo added.';
+  String get evIdPhotoAddedDone => 'Photo de la pièce d\'identité ajoutée.';
 
   @override
   String evCouldNotUpload(String error) {
-    return 'Could not upload the photo: $error';
+    return 'Impossible de téléverser la photo : $error';
   }
 
   @override
   String get evPlateQuestion =>
-      'Are you transferring a number plate you already own to this vehicle?';
+      'Transférez-vous une plaque d\'immatriculation que vous possédez déjà sur ce véhicule ?';
 
   @override
-  String get evYesTransfer => 'Yes, transfer';
+  String get evYesTransfer => 'Oui, transférer';
 
   @override
-  String get evNoIssueNew => 'No, issue new';
+  String get evNoIssueNew => 'Non, en délivrer une nouvelle';
 
   @override
   String get evPlateNote =>
-      'The plate must be registered to the vehicle\'s new owner. JPJ completes the transfer.';
+      'La plaque doit être enregistrée au nom du nouveau propriétaire du véhicule. Le JPJ finalise le transfert.';
 
   @override
-  String get evPlateNumber => 'Plate number';
+  String get evPlateNumber => 'Numéro de plaque';
 
   @override
-  String get evEnterPlate => 'Enter the plate number.';
+  String get evEnterPlate => 'Saisissez le numéro de plaque.';
 
   @override
-  String get evPlateSaved => 'Plate number saved.';
+  String get evPlateSaved => 'Numéro de plaque enregistré.';
 
   @override
-  String get evSavePlate => 'Save plate number';
+  String get evSavePlate => 'Enregistrer le numéro de plaque';
 
   @override
-  String get evJpjNewPlate => 'JPJ will issue a new plate number on delivery.';
+  String get evJpjNewPlate =>
+      'Le JPJ délivrera un nouveau numéro de plaque à la livraison.';
 
   @override
   String get evNoFinancing =>
-      'No financing options are available yet. TEKSI will contact you.';
+      'Aucune option de financement disponible pour l\'instant. TEKSI vous contactera.';
 
   @override
-  String get evHowPay => 'How will you pay?';
+  String get evHowPay => 'Comment allez-vous payer ?';
 
   @override
-  String get evPlan => 'Plan';
+  String get evPlan => 'Formule';
 
   @override
   String evBalanceToPay(String amount) {
-    return 'Balance to pay: $amount';
+    return 'Solde à payer : $amount';
   }
 
   @override
-  String get evReceived => 'Received by TEKSI.';
+  String get evReceived => 'Reçu par TEKSI.';
 
   @override
   String get evRecordedDueContact =>
-      'Recorded as due. TEKSI will contact you with how to pay it.';
+      'Enregistré comme dû. TEKSI vous contactera pour vous indiquer comment le payer.';
 
   @override
   String get evBalanceHelp =>
-      'The vehicle total less the order fee, paid to TEKSI before delivery.';
+      'Le total du véhicule moins les frais de commande, payé à TEKSI avant la livraison.';
 
   @override
-  String get evConfirm => 'Confirm';
+  String get evConfirm => 'Confirmer';
 
   @override
   String get evAdvisorPaperwork =>
-      'Your delivery advisor will arrange the paperwork for this plan with you.';
+      'Votre conseiller livraison préparera avec vous les documents de cette formule.';
 
   @override
-  String get evAddonQuestion => 'Does your lease need an add-on payment?';
+  String get evAddonQuestion =>
+      'Votre location nécessite-t-elle un paiement complémentaire ?';
 
   @override
-  String get evNoAddon => 'No add-on';
+  String get evNoAddon => 'Pas de complément';
 
   @override
-  String get evYesAddon => 'Yes, add-on';
+  String get evYesAddon => 'Oui, un complément';
 
   @override
   String evAddonAmountLine(String amount) {
-    return 'Add-on $amount';
+    return 'Complément $amount';
   }
 
   @override
-  String get evRecordedDue => 'Recorded as due.';
+  String get evRecordedDue => 'Enregistré comme dû.';
 
   @override
-  String get evAddonAmount => 'Add-on amount (RM)';
+  String get evAddonAmount => 'Montant du complément (RM)';
 
   @override
-  String get evEnterAddon => 'Enter the add-on amount.';
+  String get evEnterAddon => 'Saisissez le montant du complément.';
 
   @override
   String get evAdvisorGuide =>
-      'Your delivery advisor will guide you through to handover.';
+      'Votre conseiller livraison vous accompagnera jusqu\'à la remise du véhicule.';
 
   @override
   String get evAwaitingAdvisor =>
-      'Awaiting assignment. TEKSI will assign a delivery advisor to your order; check back here.';
+      'En attente d\'attribution. TEKSI attribuera un conseiller livraison à votre commande ; revenez vérifier ici.';
 
   @override
-  String get evHaveAdvisor => 'Already have a delivery advisor?';
+  String get evHaveAdvisor => 'Vous avez déjà un conseiller livraison ?';
 
   @override
-  String get evTheirDaCode => 'Their DA code';
+  String get evTheirDaCode => 'Son code DA';
 
   @override
-  String get evNoAdvisorCode => 'No delivery advisor has that code.';
+  String get evNoAdvisorCode => 'Aucun conseiller livraison n\'a ce code.';
 
   @override
   String evLinkedTo(String name) {
-    return 'Linked to $name.';
+    return 'Lié à $name.';
   }
 
   @override
-  String get evYourAdvisor => 'your advisor';
+  String get evYourAdvisor => 'votre conseiller';
 
   @override
-  String get evLink => 'Link';
+  String get evLink => 'Lier';
 
   @override
-  String get evDayMon => 'Mon';
+  String get evDayMon => 'lun.';
 
   @override
-  String get evDayTue => 'Tue';
+  String get evDayTue => 'mar.';
 
   @override
-  String get evDayWed => 'Wed';
+  String get evDayWed => 'mer.';
 
   @override
-  String get evDayThu => 'Thu';
+  String get evDayThu => 'jeu.';
 
   @override
-  String get evDayFri => 'Fri';
+  String get evDayFri => 'ven.';
 
   @override
-  String get evDaySat => 'Sat';
+  String get evDaySat => 'sam.';
 
   @override
-  String get evDaySun => 'Sun';
+  String get evDaySun => 'dim.';
 
   @override
-  String get evMonthJan => 'Jan';
+  String get evMonthJan => 'janv.';
 
   @override
-  String get evMonthFeb => 'Feb';
+  String get evMonthFeb => 'févr.';
 
   @override
-  String get evMonthMar => 'Mar';
+  String get evMonthMar => 'mars';
 
   @override
-  String get evMonthApr => 'Apr';
+  String get evMonthApr => 'avr.';
 
   @override
-  String get evMonthMay => 'May';
+  String get evMonthMay => 'mai';
 
   @override
-  String get evMonthJun => 'Jun';
+  String get evMonthJun => 'juin';
 
   @override
-  String get evMonthJul => 'Jul';
+  String get evMonthJul => 'juil.';
 
   @override
-  String get evMonthAug => 'Aug';
+  String get evMonthAug => 'août';
 
   @override
-  String get evMonthSep => 'Sep';
+  String get evMonthSep => 'sept.';
 
   @override
-  String get evMonthOct => 'Oct';
+  String get evMonthOct => 'oct.';
 
   @override
-  String get evMonthNov => 'Nov';
+  String get evMonthNov => 'nov.';
 
   @override
-  String get evMonthDec => 'Dec';
+  String get evMonthDec => 'déc.';
 
   @override
-  String get evReady => 'Your vehicle is ready for delivery.';
+  String get evReady => 'Votre véhicule est prêt à être livré.';
 
   @override
   String get evBeingPrepared =>
-      'Your vehicle is being prepared. Pick the day that suits you.';
+      'Votre véhicule est en préparation. Choisissez le jour qui vous convient.';
 
   @override
   String evDeliveryBooked(String date) {
-    return 'Delivery booked for $date.';
+    return 'Livraison prévue le $date.';
   }
 
   @override
   String get evDeliveryAcceptedEnjoy =>
-      'Delivery accepted. Enjoy your TEKSI EV!';
+      'Livraison acceptée. Profitez de votre TEKSI EV !';
 
   @override
   String get evChecklistDone =>
-      'Your advisor has completed the handover checklist. Check it, then accept delivery.';
+      'Votre conseiller a rempli la liste de contrôle de remise. Vérifiez-la, puis acceptez la livraison.';
 
   @override
   String get evChecklistAtHandover =>
-      'Your advisor will complete this checklist at handover.';
+      'Votre conseiller remplira cette liste de contrôle lors de la remise.';
 
   @override
-  String get evNoChecklist => 'No delivery checklist has been set up yet.';
+  String get evNoChecklist =>
+      'Aucune liste de contrôle de livraison n\'a encore été configurée.';
 
   @override
   String evStillToPay(String items) {
-    return 'Still to pay TEKSI: $items.';
+    return 'Reste à payer à TEKSI : $items.';
   }
 
   @override
-  String get evDeliveryAcceptedDone => 'Delivery accepted.';
+  String get evDeliveryAcceptedDone => 'Livraison acceptée.';
 
   @override
-  String get evDeliveryAccepted => 'Delivery accepted';
+  String get evDeliveryAccepted => 'Livraison acceptée';
 
   @override
-  String get evAcceptDelivery => 'Accept delivery';
+  String get evAcceptDelivery => 'Accepter la livraison';
 
   @override
-  String get bizEnterNameSsm => 'Enter the company name and its SSM number.';
+  String get bizEnterNameSsm =>
+      'Saisissez le nom de l\'entreprise et son numéro SSM.';
 
   @override
-  String get bizPickState => 'Pick the state the company is registered in.';
+  String get bizPickState =>
+      'Choisissez l\'État où l\'entreprise est enregistrée.';
 
   @override
-  String get bizUploadSsm => 'Upload the company\'s SSM document.';
+  String get bizUploadSsm => 'Téléversez le document SSM de l\'entreprise.';
 
   @override
-  String get bizApplicationSent => 'Application sent';
+  String get bizApplicationSent => 'Demande envoyée';
 
   @override
   String get bizApplicationSentBody =>
-      'get.ride checks the company\'s documents and tells you when the account is ready. You are its Admin.';
+      'get.ride vérifie les documents de l\'entreprise et vous prévient quand le compte est prêt. Vous en êtes l\'Admin.';
 
   @override
-  String get bizApplyTitle => 'Apply for a business account';
+  String get bizApplyTitle => 'Demander un compte professionnel';
 
   @override
-  String get bizCompanyRegistration => 'Company registration';
+  String get bizCompanyRegistration => 'Immatriculation de l\'entreprise';
 
   @override
   String get bizUploadHelp =>
-      'Upload the SSM certificate or company profile (Form 9, Section 17, or an e-Info printout). We read the company details from it; check them below.';
+      'Téléversez le certificat SSM ou le profil de l\'entreprise (Form 9, Section 17 ou une impression e-Info). Nous en lisons les informations de l\'entreprise ; vérifiez-les ci-dessous.';
 
   @override
-  String get bizPhotoOfDocument => 'Photo of the document';
+  String get bizPhotoOfDocument => 'Photo du document';
 
   @override
-  String get bizDocumentUploaded => 'Document uploaded';
+  String get bizDocumentUploaded => 'Document téléversé';
 
   @override
-  String get bizReplace => 'Replace';
+  String get bizReplace => 'Remplacer';
 
   @override
-  String get bizOrUploadPdf => 'Or upload the PDF';
+  String get bizOrUploadPdf => 'Ou téléversez le PDF';
 
   @override
-  String get bizReadFromDoc => 'Read from your document. Check the details.';
+  String get bizReadFromDoc =>
+      'Lu dans votre document. Vérifiez les informations.';
 
   @override
   String get bizCouldNotRead =>
-      'We couldn\'t read the document. Type the details as they are on it.';
+      'Nous n\'avons pas pu lire le document. Saisissez les informations telles qu\'elles y figurent.';
 
   @override
-  String get bizCompanyName => 'Company name';
+  String get bizCompanyName => 'Nom de l\'entreprise';
 
   @override
-  String get bizRegNo => 'Registration no. (SSM)';
+  String get bizRegNo => 'N° d\'immatriculation (SSM)';
 
   @override
-  String get bizTypeOptional => 'Type (optional)';
+  String get bizTypeOptional => 'Type (facultatif)';
 
   @override
-  String get bizRegisteredAddress => 'Registered address';
+  String get bizRegisteredAddress => 'Adresse du siège';
 
   @override
-  String get bizCountry => 'Country';
+  String get bizCountry => 'Pays';
 
   @override
-  String get bizState => 'State';
+  String get bizState => 'État';
 
   @override
-  String get bizStateOrProvince => 'State or province';
+  String get bizStateOrProvince => 'État ou province';
 
   @override
-  String get bizCityOptional => 'City (optional)';
+  String get bizCityOptional => 'Ville (facultatif)';
 
   @override
   String get bizStateSetsCredit =>
-      'The company\'s state sets its starting credit limit and terms. You become its Admin and invite the others by phone.';
+      'L\'État de l\'entreprise détermine sa limite de crédit de départ et ses conditions. Vous en devenez l\'Admin et invitez les autres par téléphone.';
 
   @override
-  String get bizSendApplication => 'Send application';
+  String get bizSendApplication => 'Envoyer la demande';
 
   @override
-  String get bizTripNote => 'Trip note';
+  String get bizTripNote => 'Note de course';
 
   @override
   String bizAsksForNote(String company) {
-    return '$company asks for the project or the reason for each trip.';
+    return '$company demande le projet ou le motif de chaque course.';
   }
 
   @override
-  String get bizProjectOrReason => 'Project or reason';
+  String get bizProjectOrReason => 'Projet ou motif';
 
   @override
-  String get bizCancel => 'Cancel';
+  String get bizCancel => 'Annuler';
 
   @override
-  String get bizContinue => 'Continue';
+  String get bizContinue => 'Continuer';
 
   @override
-  String get bizApprovalNeeded => 'Approval needed';
+  String get bizApprovalNeeded => 'Approbation requise';
 
   @override
   String bizAskApproval(String message, String fare) {
-    return '$message Ask your company\'s Admins to approve this $fare trip? You\'ll be told when they answer.';
+    return '$message Demander aux Admins de votre entreprise d\'approuver cette course de $fare ? Vous serez prévenu de leur réponse.';
   }
 
   @override
-  String get bizNotNow => 'Not now';
+  String get bizNotNow => 'Pas maintenant';
 
   @override
-  String get bizAskForApproval => 'Ask for approval';
+  String get bizAskForApproval => 'Demander l\'approbation';
 
   @override
   String bizApprovalWaiting(String company) {
-    return 'Your approval request is waiting for an Admin of $company. Book again once it is approved.';
+    return 'Votre demande d\'approbation attend un Admin de $company. Réservez à nouveau une fois qu\'elle est approuvée.';
   }
 
   @override
   String bizSentToAdmins(String company) {
-    return 'Sent to $company\'s Admins. You\'ll be told when they answer; then book again.';
+    return 'Envoyé aux Admins de $company. Vous serez prévenu de leur réponse ; réservez ensuite à nouveau.';
   }
 
   @override
   String bizCantBook(String company) {
-    return 'This trip can\'t be booked on $company\'s account.';
+    return 'Cette course ne peut pas être réservée sur le compte de $company.';
   }
 
   @override
-  String get bizCsvNotSaved => 'The CSV couldn\'t be saved.';
+  String get bizCsvNotSaved => 'Impossible d\'enregistrer le CSV.';
 
   @override
   String bizLower(String label) {
-    return 'Lower $label';
+    return 'Réduire $label';
   }
 
   @override
   String bizRaise(String label) {
-    return 'Raise $label';
+    return 'Augmenter $label';
   }
 
   @override
-  String get bizActive => 'Active';
+  String get bizActive => 'Actif';
 
   @override
-  String get bizWaitingApproval => 'Waiting for approval';
+  String get bizWaitingApproval => 'En attente d\'approbation';
 
   @override
-  String get bizSuspended => 'Suspended';
+  String get bizSuspended => 'Suspendu';
 
   @override
-  String get bizNotApproved => 'Not approved';
+  String get bizNotApproved => 'Non approuvé';
 
   @override
-  String get bizInvited => 'Invited';
+  String get bizInvited => 'Invité';
 
   @override
   String bizJoined(String company) {
-    return 'You joined $company. Pick \"Business: $company\" as the payment when you book.';
+    return 'Vous avez rejoint $company. Choisissez \"Business: $company\" comme paiement lors de la réservation.';
   }
 
   @override
-  String get bizInvitationDeclined => 'Invitation declined.';
+  String get bizInvitationDeclined => 'Invitation refusée.';
 
   @override
-  String get bizBusiness => 'Business';
+  String get bizBusiness => 'Entreprise';
 
   @override
   String get bizIntro =>
-      'Your company pays for the trips its people book: city rides, scheduled rides, Freight and Courier. Book as usual and pick \"Business: (your company)\" as the payment.';
+      'Votre entreprise paie les courses que réservent ses collaborateurs : courses en ville, courses planifiées, Freight et Courier. Réservez comme d\'habitude et choisissez \"Business: (votre entreprise)\" comme paiement.';
 
   @override
   String bizInvitedAs(String role) {
-    return 'You were invited as $role';
+    return 'Vous avez été invité en tant que $role';
   }
 
   @override
-  String get bizDecline => 'Decline';
+  String get bizDecline => 'Refuser';
 
   @override
-  String get bizJoin => 'Join';
+  String get bizJoin => 'Rejoindre';
 
   @override
-  String get bizNoAccount => 'No business account yet';
+  String get bizNoAccount => 'Pas encore de compte professionnel';
 
   @override
   String get bizNoAccountHelp =>
-      'Apply for your company, or ask its Admin to invite your phone number.';
+      'Faites une demande pour votre entreprise, ou demandez à son Admin d\'inviter votre numéro de téléphone.';
 
   @override
-  String get bizTabOverview => 'Overview';
+  String get bizTabOverview => 'Aperçu';
 
   @override
-  String get bizTabMembers => 'Members';
+  String get bizTabMembers => 'Membres';
 
   @override
-  String get bizTabRules => 'Rules';
+  String get bizTabRules => 'Règles';
 
   @override
-  String get bizTabInvoices => 'Invoices';
+  String get bizTabInvoices => 'Factures';
 
   @override
   String get bizPendingNote =>
-      'get.ride checks the company documents. You can book once it is approved.';
+      'get.ride vérifie les documents de l\'entreprise. Vous pourrez réserver une fois approuvé.';
 
   @override
-  String get bizPausedNote => 'Bookings on this account are paused.';
+  String get bizPausedNote => 'Les réservations sur ce compte sont suspendues.';
 
   @override
-  String get bizBookingsPaused => 'Bookings are paused';
+  String get bizBookingsPaused => 'Réservations suspendues';
 
   @override
   String bizInvoiceOverdue(String invoice) {
-    return 'Invoice $invoice is overdue. Bookings go on once it is paid.';
+    return 'La facture $invoice est en retard. Les réservations reprennent une fois réglée.';
   }
 
   @override
-  String get bizThisMonth => 'This month';
+  String get bizThisMonth => 'Ce mois-ci';
 
   @override
-  String get bizCreditLimit => 'Credit limit';
+  String get bizCreditLimit => 'Limite de crédit';
 
   @override
-  String get bizSetByGetride => 'Set by get.ride';
+  String get bizSetByGetride => 'Fixée par get.ride';
 
   @override
-  String get bizWallet => 'Business wallet';
+  String get bizWallet => 'Portefeuille professionnel';
 
   @override
-  String get bizPrepaid => 'Prepaid; top-ups through get.ride';
+  String get bizPrepaid => 'Prépayé ; recharges via get.ride';
 
   @override
-  String get bizNextInvoice => 'Next invoice';
+  String get bizNextInvoice => 'Prochaine facture';
 
   @override
-  String get bizYourSpend => 'Your spend this month';
+  String get bizYourSpend => 'Vos dépenses ce mois-ci';
 
   @override
   String bizOfYourLimit(String limit) {
-    return 'Of your $limit monthly limit';
+    return 'Sur votre limite mensuelle de $limit';
   }
 
   @override
-  String get bizNoMonthlyLimit => 'No monthly limit';
+  String get bizNoMonthlyLimit => 'Pas de limite mensuelle';
 
   @override
-  String get bizTripsWaiting => 'Trips waiting for approval';
+  String get bizTripsWaiting => 'Courses en attente d\'approbation';
 
   @override
   String bizFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from à $to';
   }
 
   @override
-  String get bizApprove => 'Approve';
+  String get bizApprove => 'Approuver';
 
   @override
   String bizMembersBook(String payment) {
-    return 'Members book as usual and pick \"$payment\" as the payment.';
+    return 'Les membres réservent comme d\'habitude et choisissent \"$payment\" comme paiement.';
   }
 
   @override
-  String get bizInviteByPhone => 'Invite by phone';
+  String get bizInviteByPhone => 'Inviter par téléphone';
 
   @override
-  String get bizSearchMembers => 'Search members';
+  String get bizSearchMembers => 'Rechercher des membres';
 
   @override
   String bizChange(String name) {
-    return 'Change $name';
+    return 'Modifier $name';
   }
 
   @override
-  String get bizMonthlyLimit => 'Monthly limit';
+  String get bizMonthlyLimit => 'Limite mensuelle';
 
   @override
-  String get bizAccountDefault => 'The account\'s default';
+  String get bizAccountDefault => 'La valeur par défaut du compte';
 
   @override
   String bizSpentThisMonth(String amount) {
-    return 'Spent $amount this month';
+    return '$amount dépensés ce mois-ci';
   }
 
   @override
-  String get bizNoLimit => 'No limit';
+  String get bizNoLimit => 'Sans limite';
 
   @override
-  String get bizEnterPhone => 'Enter the person\'s phone number.';
+  String get bizEnterPhone =>
+      'Saisissez le numéro de téléphone de la personne.';
 
   @override
-  String get bizPhoneNumber => 'Phone number';
+  String get bizPhoneNumber => 'Numéro de téléphone';
 
   @override
-  String get bizNameOptional => 'Name (optional)';
+  String get bizNameOptional => 'Nom (facultatif)';
 
   @override
-  String get bizTeamOptional => 'Team (optional)';
+  String get bizTeamOptional => 'Équipe (facultatif)';
 
   @override
-  String get bizSendInvitation => 'Send invitation';
+  String get bizSendInvitation => 'Envoyer l\'invitation';
 
   @override
-  String get bizTeam => 'Team';
+  String get bizTeam => 'Équipe';
 
   @override
-  String get bizSave => 'Save';
+  String get bizSave => 'Enregistrer';
 
   @override
-  String get bizUseDefaultLimit => 'Use the account\'s default limit';
+  String get bizUseDefaultLimit => 'Utiliser la limite par défaut du compte';
 
   @override
-  String get bizRemoveFromAccount => 'Remove from the account';
+  String get bizRemoveFromAccount => 'Retirer du compte';
 
   @override
-  String get bizRulesSaved => 'Rules saved.';
+  String get bizRulesSaved => 'Règles enregistrées.';
 
   @override
-  String get bizRuleHours => 'Business trips only at set hours';
+  String get bizRuleHours =>
+      'Courses professionnelles uniquement à certaines heures';
 
   @override
-  String get bizFrom => 'From';
+  String get bizFrom => 'De';
 
   @override
-  String get bizUntil => 'Until';
+  String get bizUntil => 'À';
 
   @override
-  String get bizRuleNote => 'A trip note (project or reason) is required';
+  String get bizRuleNote =>
+      'Une note de course (projet ou motif) est obligatoire';
 
   @override
   String get bizRuleApproval =>
-      'Trips above an amount need an Admin\'s approval';
+      'Les courses au-delà d\'un montant nécessitent l\'approbation d\'un Admin';
 
   @override
-  String get bizAbove => 'Above';
+  String get bizAbove => 'Au-delà de';
 
   @override
-  String get bizRuleCap => 'Company spend cap per month';
+  String get bizRuleCap => 'Plafond de dépenses mensuel de l\'entreprise';
 
   @override
-  String get bizCap => 'Cap';
+  String get bizCap => 'Plafond';
 
   @override
-  String get bizRuleFreight => 'Bookers may book Freight and Courier';
+  String get bizRuleFreight =>
+      'Les réservants peuvent réserver Freight et Courier';
 
   @override
-  String get bizSaveRules => 'Save rules';
+  String get bizSaveRules => 'Enregistrer les règles';
 
   @override
-  String get bizNoInvoices => 'No invoices yet';
+  String get bizNoInvoices => 'Pas encore de factures';
 
   @override
-  String get bizFirstInvoice => 'The first one starts with the first trip.';
+  String get bizFirstInvoice => 'La première commence avec la première course.';
 
   @override
   String bizInvoiceLineOne(String invoice, String status) {
-    return '$invoice · $status · 1 trip';
+    return '$invoice · $status · 1 course';
   }
 
   @override
   String bizInvoiceLine(String invoice, String status, String count) {
-    return '$invoice · $status · $count trips';
+    return '$invoice · $status · $count courses';
   }
 
   @override
-  String get myQrThisDriver => 'this driver';
+  String get myQrThisDriver => 'ce chauffeur';
 
   @override
   String myQrBookingDirectly(String driver) {
-    return 'Booking $driver directly';
+    return 'Réservation directe de $driver';
   }
 
   @override
-  String get myQrOnlyThisDriver => 'Only this driver gets your request';
+  String get myQrOnlyThisDriver => 'Seul ce chauffeur reçoit votre demande';
 
   @override
-  String get myQrBookAnyDriver => 'Book any driver instead';
+  String get myQrBookAnyDriver => 'Réserver plutôt n\'importe quel chauffeur';
 
   @override
   String get myQrUnavailable =>
-      'My QR isn\'t available yet. Please check back later.';
+      'My QR n\'est pas encore disponible. Revenez plus tard.';
 
   @override
   String myQrTooManyChanges(String wait) {
-    return 'Too many changes. Try again in $wait.';
+    return 'Trop de modifications. Réessayez dans $wait.';
   }
 
   @override
-  String get myQrMonthJan => 'Jan';
+  String get myQrMonthJan => 'janv.';
 
   @override
-  String get myQrMonthFeb => 'Feb';
+  String get myQrMonthFeb => 'févr.';
 
   @override
-  String get myQrMonthMar => 'Mar';
+  String get myQrMonthMar => 'mars';
 
   @override
-  String get myQrMonthApr => 'Apr';
+  String get myQrMonthApr => 'avr.';
 
   @override
-  String get myQrMonthMay => 'May';
+  String get myQrMonthMay => 'mai';
 
   @override
-  String get myQrMonthJun => 'Jun';
+  String get myQrMonthJun => 'juin';
 
   @override
-  String get myQrMonthJul => 'Jul';
+  String get myQrMonthJul => 'juil.';
 
   @override
-  String get myQrMonthAug => 'Aug';
+  String get myQrMonthAug => 'août';
 
   @override
-  String get myQrMonthSep => 'Sep';
+  String get myQrMonthSep => 'sept.';
 
   @override
-  String get myQrMonthOct => 'Oct';
+  String get myQrMonthOct => 'oct.';
 
   @override
-  String get myQrMonthNov => 'Nov';
+  String get myQrMonthNov => 'nov.';
 
   @override
-  String get myQrMonthDec => 'Dec';
+  String get myQrMonthDec => 'déc.';
 
   @override
   String myQrMade(String date) {
-    return 'Made $date';
+    return 'Créé le $date';
   }
 
   @override
   String myQrTurnedOff(String date) {
-    return 'Turned off $date';
+    return 'Désactivé le $date';
   }
 
   @override
   String myQrExpiredOn(String date) {
-    return 'Expired $date';
+    return 'Expiré le $date';
   }
 
   @override
   String myQrGenerateNewQ(String kind) {
-    return 'Generate a new $kind code?';
+    return 'Générer un nouveau code $kind ?';
   }
 
   @override
   String myQrGenerateA(String kind) {
-    return 'Generate a $kind code';
+    return 'Générer un code $kind';
   }
 
   @override
   String myQrCurrentStops(String kind) {
-    return 'Your current $kind code will stop working.';
+    return 'Votre code $kind actuel cessera de fonctionner.';
   }
 
   @override
-  String get myQrGenerateNew => 'Generate new';
+  String get myQrGenerateNew => 'Générer un nouveau';
 
   @override
-  String get myQrGenerate => 'Generate';
+  String get myQrGenerate => 'Générer';
 
   @override
   String myQrNewReady(String kind) {
-    return 'Your new $kind code is ready.';
+    return 'Votre nouveau code $kind est prêt.';
   }
 
   @override
   String myQrExpireQ(String kind) {
-    return 'Expire your $kind code?';
+    return 'Faire expirer votre code $kind ?';
   }
 
   @override
   String get myQrExpireHelp =>
-      'It stops working now. You can generate a new one, or reuse this one later from Earlier codes.';
+      'Il cesse de fonctionner immédiatement. Vous pouvez en générer un nouveau, ou réutiliser celui-ci plus tard depuis Codes précédents.';
 
   @override
-  String get myQrCancel => 'Cancel';
+  String get myQrCancel => 'Annuler';
 
   @override
-  String get myQrExpireNow => 'Expire now';
+  String get myQrExpireNow => 'Faire expirer maintenant';
 
   @override
   String myQrHasExpired(String kind) {
-    return 'Your $kind code has expired.';
+    return 'Votre code $kind a expiré.';
   }
 
   @override
   String myQrReuseQ(String kind) {
-    return 'Reuse this $kind code?';
+    return 'Réutiliser ce code $kind ?';
   }
 
   @override
   String myQrWillExpireCurrent(String kind) {
-    return 'This will expire your current $kind code.';
+    return 'Cela fera expirer votre code $kind actuel.';
   }
 
   @override
-  String get myQrReuse => 'Reuse';
+  String get myQrReuse => 'Réutiliser';
 
   @override
   String myQrWorksAgain(String kind) {
-    return 'Your earlier $kind code works again.';
+    return 'Votre ancien code $kind fonctionne à nouveau.';
   }
 
   @override
   String get myQrTitle => 'My QR';
 
   @override
-  String get myQrScanCode => 'Scan a code';
+  String get myQrScanCode => 'Scanner un code';
 
   @override
-  String get myQrNotAvailableTitle => 'My QR isn\'t available yet';
+  String get myQrNotAvailableTitle => 'My QR n\'est pas encore disponible';
 
   @override
   String get myQrComingSoon =>
-      'Personal QR codes are coming soon. Please check back later.';
+      'Les QR codes personnels arrivent bientôt. Revenez plus tard.';
 
   @override
-  String get myQrEarlierCodes => 'Earlier codes';
+  String get myQrEarlierCodes => 'Codes précédents';
 
   @override
   String get myQrLast10 =>
-      'Your last 10 codes can be reused: the same QR works again.';
+      'Vos 10 derniers codes peuvent être réutilisés : le même QR fonctionne à nouveau.';
 
   @override
   String myQrSince(String date) {
-    return 'Since $date';
+    return 'Depuis le $date';
   }
 
   @override
   String myQrShareSubject(String kind) {
-    return 'My $kind code';
+    return 'Mon code $kind';
   }
 
   @override
-  String get myQrCopy => 'Copy';
+  String get myQrCopy => 'Copier';
 
   @override
   String myQrCopied(String label) {
-    return '$label copied';
+    return '$label copié';
   }
 
   @override
-  String get myQrYourInviteCode => 'Your invite code';
+  String get myQrYourInviteCode => 'Votre code d\'invitation';
 
   @override
-  String get myQrMakeExpiring => 'Make a code that expires';
+  String get myQrMakeExpiring => 'Créer un code qui expire';
 
   @override
   String myQrNoActive(String kind) {
-    return 'No active $kind code';
+    return 'Aucun code $kind actif';
   }
 
   @override
   String get myQrGenerateHelp =>
-      'Generate one to share. You choose when it expires, and you can expire it any time.';
+      'Générez-en un à partager. Vous choisissez quand il expire, et vous pouvez le faire expirer à tout moment.';
 
   @override
   String myQrCodeTail(String tail) {
@@ -8842,272 +8955,273 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get myQrExpiresAfter => 'Expires automatically after';
+  String get myQrExpiresAfter => 'Expire automatiquement après';
 
   @override
-  String get myQrNever => 'Never (until you expire it)';
+  String get myQrNever => 'Jamais (jusqu\'à ce que vous le fassiez expirer)';
 
   @override
-  String get myQrClose => 'Close';
+  String get myQrClose => 'Fermer';
 
   @override
-  String get myQrGetrideCode => 'GET.ride code';
+  String get myQrGetrideCode => 'Code GET.ride';
 
   @override
-  String get myQrYourOwnCode => 'That is your own code.';
+  String get myQrYourOwnCode => 'C\'est votre propre code.';
 
   @override
-  String get myQrNotGetrideCode => 'That isn\'t a GET.ride code.';
+  String get myQrNotGetrideCode => 'Ce n\'est pas un code GET.ride.';
 
   @override
   String get myQrCouldNotRead =>
-      'Couldn\'t read this code. Check your connection and try again.';
+      'Impossible de lire ce code. Vérifiez votre connexion et réessayez.';
 
   @override
-  String get myQrTryAgain => 'Try again';
+  String get myQrTryAgain => 'Réessayer';
 
   @override
-  String get myQrSignInToContinue => 'Sign in to continue';
+  String get myQrSignInToContinue => 'Connectez-vous pour continuer';
 
   @override
   String myQrTooManyCodes(String wait) {
-    return 'Too many codes tried. Try again in $wait.';
+    return 'Trop de codes essayés. Réessayez dans $wait.';
   }
 
   @override
   String get myQrReferralNotApplied =>
-      'The referral code couldn\'t be applied.';
+      'Le code de parrainage n\'a pas pu être appliqué.';
 
   @override
   String get myQrReferralUnreadable =>
-      'This referral code can\'t be read. Ask your friend to share it again.';
+      'Ce code de parrainage est illisible. Demandez à votre ami de le partager à nouveau.';
 
   @override
-  String get myQrOwnReferral => 'This is your own referral code.';
+  String get myQrOwnReferral => 'C\'est votre propre code de parrainage.';
 
   @override
-  String get myQrInvited => 'You\'re invited to GET.ride';
+  String get myQrInvited => 'Vous êtes invité sur GET.ride';
 
   @override
   String myQrInvitedBy(String name) {
-    return '$name invited you to GET.ride';
+    return '$name vous a invité sur GET.ride';
   }
 
   @override
-  String get myQrSignUpWithCode => 'Sign up with this code';
+  String get myQrSignUpWithCode => 'S\'inscrire avec ce code';
 
   @override
-  String get myQrDone => 'Done';
+  String get myQrDone => 'Terminé';
 
   @override
-  String get myQrApplyReferral => 'Apply referral code';
+  String get myQrApplyReferral => 'Appliquer le code de parrainage';
 
   @override
   String get myQrReferralNewOnly =>
-      'Referral codes can only be used while an account is new.';
+      'Les codes de parrainage ne peuvent être utilisés que tant que le compte est récent.';
 
   @override
   String myQrChoosePickup(String driver) {
-    return 'Choose your pickup and destination to book $driver.';
+    return 'Choisissez votre lieu de prise en charge et votre destination pour réserver $driver.';
   }
 
   @override
-  String get myQrThisDriverCap => 'This driver';
+  String get myQrThisDriverCap => 'Ce chauffeur';
 
   @override
   String myQrOwnKind(String kind) {
-    return 'This is your own $kind code.';
+    return 'C\'est votre propre code $kind.';
   }
 
   @override
   String myQrCantTakeRides(String name) {
-    return '$name can\'t take rides right now.';
+    return '$name ne peut pas prendre de courses pour le moment.';
   }
 
   @override
   String myQrCantAddMyRide(String name) {
-    return '$name can\'t be added to My Ride right now.';
+    return '$name ne peut pas être ajouté à My Ride pour le moment.';
   }
 
   @override
   String myQrNotOnline(String name) {
-    return '$name isn\'t online right now, so they may not see your request in time.';
+    return '$name n\'est pas en ligne pour le moment et risque de ne pas voir votre demande à temps.';
   }
 
   @override
-  String get myQrBookDirectly => 'Book this driver directly';
+  String get myQrBookDirectly => 'Réserver ce chauffeur directement';
 
   @override
-  String get myQrAddToMyRideDriver => 'Add this driver to My Ride';
+  String get myQrAddToMyRideDriver => 'Ajouter ce chauffeur à My Ride';
 
   @override
-  String get myQrGetrideDriver => 'GET.ride driver';
+  String get myQrGetrideDriver => 'Chauffeur GET.ride';
 
   @override
-  String get myQrBookThisDriver => 'Book this driver';
+  String get myQrBookThisDriver => 'Réserver ce chauffeur';
 
   @override
   String myQrAddedToMyRide(String name) {
-    return '$name added to My Ride';
+    return '$name ajouté à My Ride';
   }
 
   @override
-  String get myQrAlreadyInMyRide => 'Already in My Ride';
+  String get myQrAlreadyInMyRide => 'Déjà dans My Ride';
 
   @override
-  String get myQrAddToMyRide => 'Add to My Ride';
+  String get myQrAddToMyRide => 'Ajouter à My Ride';
 
   @override
-  String get identStartingCheck => 'Starting the identity check…';
+  String get identStartingCheck => 'Démarrage de la vérification d\'identité…';
 
   @override
-  String get identReadingId => 'Reading your ID…';
+  String get identReadingId => 'Lecture de votre pièce d\'identité…';
 
   @override
-  String get identStartingSelfie => 'Starting the selfie check…';
+  String get identStartingSelfie => 'Démarrage de la vérification du selfie…';
 
   @override
-  String get identCheckingSelfie => 'Checking your selfie…';
+  String get identCheckingSelfie => 'Vérification de votre selfie…';
 
   @override
-  String get identCheckingId => 'Checking your ID…';
+  String get identCheckingId => 'Vérification de votre pièce d\'identité…';
 
   @override
-  String get identCheckFailed => 'The check didn\'t come through';
+  String get identCheckFailed => 'La vérification n\'a pas abouti';
 
   @override
   String get identUseAppCamera =>
-      'Take the selfie with the app\'s camera instead.';
+      'Prenez plutôt le selfie avec la caméra de l\'application.';
 
   @override
   String get identSavedChecking =>
-      'Saved to your profile. Our team is checking your ID and we\'ll let you know once it\'s approved.';
+      'Enregistré dans votre profil. Notre équipe vérifie votre pièce d\'identité et vous préviendra une fois approuvée.';
 
   @override
   String get identThanksVerified =>
-      'Thanks. You\'re verified and your details are saved. Our team will check your ID, correct what\'s wrong and let you know. You can follow it in Help, My tickets.';
+      'Merci. Vous êtes vérifié et vos informations sont enregistrées. Notre équipe vérifiera votre pièce d\'identité, corrigera ce qui ne va pas et vous préviendra. Vous pouvez suivre cela dans Aide, Mes tickets.';
 
   @override
   String get identThanksSaved =>
-      'Thanks. Your details are saved. Our team will check your ID, correct what\'s wrong and let you know. You can follow it in Help, My tickets.';
+      'Merci. Vos informations sont enregistrées. Notre équipe vérifiera votre pièce d\'identité, corrigera ce qui ne va pas et vous préviendra. Vous pouvez suivre cela dans Aide, Mes tickets.';
 
   @override
   String get identPopupBlocked =>
-      'The identity check page didn\'t open. Allow pop-ups for this site and try again.';
+      'La page de vérification d\'identité ne s\'est pas ouverte. Autorisez les fenêtres pop-up pour ce site et réessayez.';
 
   @override
-  String get identFinishNewTab => 'Finish in the new tab';
+  String get identFinishNewTab => 'Terminez dans le nouvel onglet';
 
   @override
   String get identCompleteInTab =>
-      'Complete the identity check in the tab that just opened. When it says \"All done\", come back here and tap Done.';
+      'Terminez la vérification d\'identité dans l\'onglet qui vient de s\'ouvrir. Quand il indique \"All done\", revenez ici et touchez Terminé.';
 
   @override
-  String get identCancel => 'Cancel';
+  String get identCancel => 'Annuler';
 
   @override
-  String get identDone => 'Done';
+  String get identDone => 'Terminé';
 
   @override
-  String get identName => 'Name';
+  String get identName => 'Nom';
 
   @override
-  String get identDateOfBirth => 'Date of birth';
+  String get identDateOfBirth => 'Date de naissance';
 
   @override
-  String get identGender => 'Gender';
+  String get identGender => 'Sexe';
 
   @override
-  String get identNationality => 'Nationality';
+  String get identNationality => 'Nationalité';
 
   @override
-  String get identAddress => 'Address';
+  String get identAddress => 'Adresse';
 
   @override
-  String get identIdExpires => 'ID expires';
+  String get identIdExpires => 'Expiration de la pièce';
 
   @override
-  String get identTestDataTitle => 'Test data for this ID';
+  String get identTestDataTitle => 'Données de test pour cette pièce';
 
   @override
   String get identTestDataThisId =>
-      'This ID is on test data from an earlier test check. Override deletes that test data, here and at GET.eKYC: the earlier ID and selfie photos, their checks and the ID details on the test accounts. Then the identity check runs again.';
+      'Cette pièce d\'identité figure dans des données de test d\'une vérification de test antérieure. Remplacer supprime ces données de test, ici et chez GET.eKYC : les anciennes photos de pièce d\'identité et de selfie, leurs vérifications et les informations d\'identité des comptes de test. La vérification d\'identité est ensuite relancée.';
 
   @override
   String identTestDataNumber(String number) {
-    return 'The ID number $number is on test data from an earlier test check. Override deletes that test data, here and at GET.eKYC: the earlier ID and selfie photos, their checks and the ID details on the test accounts. Then the identity check runs again.';
+    return 'Le numéro d\'identité $number figure dans des données de test d\'une vérification de test antérieure. Remplacer supprime ces données de test, ici et chez GET.eKYC : les anciennes photos de pièce d\'identité et de selfie, leurs vérifications et les informations d\'identité des comptes de test. La vérification d\'identité est ensuite relancée.';
   }
 
   @override
-  String get identNotNow => 'Not now';
+  String get identNotNow => 'Pas maintenant';
 
   @override
-  String get identOverride => 'Override';
+  String get identOverride => 'Remplacer';
 
   @override
   String get identCouldNotClear =>
-      'We couldn\'t clear the test data. Please contact the admin team.';
+      'Nous n\'avons pas pu effacer les données de test. Veuillez contacter l\'équipe d\'administration.';
 
   @override
   String identCurrentAddress(String address) {
-    return 'Current address: $address';
+    return 'Adresse actuelle : $address';
   }
 
   @override
   String get identAddCurrentAddress =>
-      'Live somewhere else? Add current address';
+      'Vous habitez ailleurs ? Ajoutez votre adresse actuelle';
 
   @override
-  String get identChangeCurrentAddress => 'Change current address';
+  String get identChangeCurrentAddress => 'Modifier l\'adresse actuelle';
 
   @override
-  String get identMyKadFront => 'MyKad · front';
+  String get identMyKadFront => 'MyKad · recto';
 
   @override
   String get identCouldNotReadCard =>
-      'We couldn\'t read your card just now. Please try again.';
+      'Nous n\'avons pas pu lire votre carte pour le moment. Veuillez réessayer.';
 
   @override
-  String get identNoNameAddress => 'We couldn\'t read your name and address';
+  String get identNoNameAddress =>
+      'Nous n\'avons pas pu lire votre nom et votre adresse';
 
   @override
-  String get identNoName => 'We couldn\'t read your name';
+  String get identNoName => 'Nous n\'avons pas pu lire votre nom';
 
   @override
-  String get identNoAddress => 'We couldn\'t read your address';
+  String get identNoAddress => 'Nous n\'avons pas pu lire votre adresse';
 
   @override
   String get identMyKadNeedsBoth =>
-      'Your MyKad needs both before your ID can be approved. Read your card again, or take a new photo of the front.';
+      'Votre MyKad doit comporter les deux avant que votre pièce d\'identité puisse être approuvée. Relisez votre carte ou prenez une nouvelle photo du recto.';
 
   @override
-  String get identReadAgain => 'Read my card again';
+  String get identReadAgain => 'Relire ma carte';
 
   @override
-  String get identNewFrontPhoto => 'Take a new photo of the front';
+  String get identNewFrontPhoto => 'Prendre une nouvelle photo du recto';
 
   @override
-  String get identAlreadyRegistered => 'Already registered';
+  String get identAlreadyRegistered => 'Déjà enregistré';
 
   @override
-  String get identSavedToProfile => 'Saved to your profile';
+  String get identSavedToProfile => 'Enregistré dans votre profil';
 
   @override
-  String get identCheckDetails => 'Check your details';
+  String get identCheckDetails => 'Vérifiez vos informations';
 
   @override
-  String get identClose => 'Close';
+  String get identClose => 'Fermer';
 
   @override
-  String get identVerified => 'You\'re verified';
+  String get identVerified => 'Vous êtes vérifié';
 
   @override
   String get identSavedDetails =>
-      'We saved these details from your ID to your profile.';
+      'Nous avons enregistré ces informations de votre pièce d\'identité dans votre profil.';
 
   @override
   String get identTellUs =>
-      'If something isn\'t right, tell us. Your details stay saved and you stay verified while our team checks your ID and corrects it.';
+      'Si quelque chose ne va pas, dites-le-nous. Vos informations restent enregistrées et vous restez vérifié pendant que notre équipe vérifie et corrige votre pièce d\'identité.';
 
   @override
   String get identOk => 'OK';
@@ -9118,442 +9232,450 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get identSomethingWrong => 'Something\'s wrong';
+  String get identSomethingWrong => 'Quelque chose ne va pas';
 
   @override
-  String get identIsThisRight => 'Is this right?';
+  String get identIsThisRight => 'Est-ce correct ?';
 
   @override
   String get identWeRead =>
-      'We read these from your ID. Check each one before we save them to your profile.';
+      'Nous avons lu ces informations sur votre pièce d\'identité. Vérifiez chacune avant que nous les enregistrions dans votre profil.';
 
   @override
   String get identStillChecked =>
-      'Your ID is still checked by our team. Booking and driving open once it is approved, and we\'ll let you know.';
+      'Votre pièce d\'identité est encore vérifiée par notre équipe. Les réservations et la conduite s\'ouvrent une fois approuvée, et nous vous préviendrons.';
 
   @override
-  String get identYesSave => 'Yes, save and continue';
+  String get identYesSave => 'Oui, enregistrer et continuer';
 
   @override
-  String get identAlreadyAccount => 'You already have an account';
+  String get identAlreadyAccount => 'Vous avez déjà un compte';
 
   @override
-  String get identIdRegistered => 'This ID is already registered';
+  String get identIdRegistered =>
+      'Cette pièce d\'identité est déjà enregistrée';
 
   @override
   String get identFaceMatches =>
-      'Your face matches another GET.ride account, so we can\'t continue. Please contact our admin team to sort it out.';
+      'Votre visage correspond à un autre compte GET.ride, nous ne pouvons donc pas continuer. Veuillez contacter notre équipe d\'administration pour régler cela.';
 
   @override
   String get identIdNumberUsed =>
-      'This ID number is already used by another GET.ride account, so we can\'t continue. Please contact our admin team to sort it out.';
+      'Ce numéro d\'identité est déjà utilisé par un autre compte GET.ride, nous ne pouvons donc pas continuer. Veuillez contacter notre équipe d\'administration pour régler cela.';
 
   @override
   String identIdNumberUsedNumber(String number) {
-    return 'The ID number $number is already used by another GET.ride account, so we can\'t continue. Please contact our admin team to sort it out.';
+    return 'Le numéro d\'identité $number est déjà utilisé par un autre compte GET.ride, nous ne pouvons donc pas continuer. Veuillez contacter notre équipe d\'administration pour régler cela.';
   }
 
   @override
   String get identNothingSaved =>
-      'We haven\'t saved anything from this check. Once the admin team has helped you, start the identity check again.';
+      'Nous n\'avons rien enregistré de cette vérification. Une fois que l\'équipe d\'administration vous aura aidé, recommencez la vérification d\'identité.';
 
   @override
-  String get identContactAdmin => 'Contact admin';
+  String get identContactAdmin => 'Contacter l\'administration';
 
   @override
-  String get identTestOverride => 'This is test data: override';
+  String get identTestOverride => 'Ce sont des données de test : remplacer';
 
   @override
-  String get identItShouldBe => 'It should be';
+  String get identItShouldBe => 'Cela devrait être';
 
   @override
-  String get identMale => 'Male';
+  String get identMale => 'Homme';
 
   @override
-  String get identFemale => 'Female';
+  String get identFemale => 'Femme';
 
   @override
-  String get identAsOnId => 'As on your ID';
+  String get identAsOnId => 'Comme sur votre pièce d\'identité';
 
   @override
-  String get identWhatsWrong => 'What\'s wrong?';
+  String get identWhatsWrong => 'Qu\'est-ce qui ne va pas ?';
 
   @override
   String get identTickVerified =>
-      'Tick each line that is wrong and tell us what it should be. You stay verified; our team checks your ID and corrects it.';
+      'Cochez chaque ligne erronée et indiquez-nous ce qu\'elle devrait être. Vous restez vérifié ; notre équipe vérifie et corrige votre pièce d\'identité.';
 
   @override
   String get identTickSaved =>
-      'Tick each line that is wrong and tell us what it should be. We save your details as read; our team checks your ID and corrects them.';
+      'Cochez chaque ligne erronée et indiquez-nous ce qu\'elle devrait être. Nous enregistrons vos informations telles que lues ; notre équipe vérifie votre pièce d\'identité et les corrige.';
 
   @override
-  String get identAnythingElse => 'Anything else (optional)';
+  String get identAnythingElse => 'Autre chose (facultatif)';
 
   @override
-  String get identSendToTeam => 'Send to the team';
+  String get identSendToTeam => 'Envoyer à l\'équipe';
 
   @override
-  String get installTitle => 'Install GET.ride';
+  String get installTitle => 'Installer GET.ride';
 
   @override
-  String get installNoBuild => 'There is no build for that platform.';
+  String get installNoBuild =>
+      'Il n\'existe pas de version pour cette plateforme.';
 
   @override
   String installFor(String platform) {
-    return 'GET.ride for $platform';
+    return 'GET.ride pour $platform';
   }
 
   @override
-  String get installCouldNotLoad => 'Couldn\'t load the latest build.';
+  String get installCouldNotLoad =>
+      'Impossible de charger la dernière version.';
 
   @override
-  String get installTryAgain => 'Try again';
+  String get installTryAgain => 'Réessayer';
 
   @override
-  String get installScanIphone => 'On a computer? Scan this with the iPhone.';
+  String get installScanIphone =>
+      'Sur un ordinateur ? Scannez ceci avec l\'iPhone.';
 
   @override
   String get installScanAndroid =>
-      'On a computer? Scan this with the Android phone.';
+      'Sur un ordinateur ? Scannez ceci avec le téléphone Android.';
 
   @override
   String installLookingFor(String platform) {
-    return 'Looking for $platform?';
+    return 'Vous cherchez $platform ?';
   }
 
   @override
-  String get reviewChargedTwice => 'I was charged twice';
+  String get reviewChargedTwice => 'J\'ai été débité deux fois';
 
   @override
-  String get reviewLeftSomething => 'I left something in the car';
+  String get reviewLeftSomething =>
+      'J\'ai oublié quelque chose dans la voiture';
 
   @override
-  String get reviewThankYou => 'Thank you';
+  String get reviewThankYou => 'Merci';
 
   @override
-  String get reviewImOutside => 'I\'m outside';
+  String get reviewImOutside => 'Je suis dehors';
 
   @override
-  String get reviewWhereAreYou => 'Where are you?';
+  String get reviewWhereAreYou => 'Où êtes-vous ?';
 
   @override
-  String get reviewWait2Min => 'Please wait 2 minutes';
+  String get reviewWait2Min => 'Merci de patienter 2 minutes';
 
   @override
-  String get reviewCall => 'Call';
+  String get reviewCall => 'Appel';
 
   @override
-  String get reviewRoleDriver => 'Driver';
+  String get reviewRoleDriver => 'Chauffeur';
 
   @override
-  String get reviewRolePassenger => 'Passenger';
+  String get reviewRolePassenger => 'Passager';
 
   @override
-  String get reviewRoleCourier => 'Courier';
+  String get reviewRoleCourier => 'Coursier';
 
   @override
-  String get reviewRoleSupport => 'Support';
+  String get reviewRoleSupport => 'Assistance';
 
   @override
   String get reviewDemoChatBanner =>
-      'Demo chat: the replies are simulated. No message is sent to anyone.';
+      'Chat de démonstration : les réponses sont simulées. Aucun message n\'est envoyé à personne.';
 
   @override
   String reviewTyping(String name) {
-    return '$name is typing…';
+    return '$name écrit…';
   }
 
   @override
   String get reviewMessage => 'Message';
 
   @override
-  String get reviewSend => 'Send';
+  String get reviewSend => 'Envoyer';
 
   @override
-  String get reviewRinging => 'Ringing…';
+  String get reviewRinging => 'Sonnerie…';
 
   @override
   String reviewConnected(String time) {
-    return 'Connected · $time';
+    return 'Connecté · $time';
   }
 
   @override
-  String get reviewCallEnded => 'Call ended';
+  String get reviewCallEnded => 'Appel terminé';
 
   @override
   String get reviewDemoCallBanner =>
-      'Demo call: simulated on this phone. No real call is made and the microphone is not used.';
+      'Appel de démonstration : simulé sur ce téléphone. Aucun véritable appel n\'est passé et le micro n\'est pas utilisé.';
 
   @override
   String reviewDemoVoice(String name) {
-    return '\"Hello, this is $name. I can hear you.\" (demo voice)';
+    return '\"Bonjour, ici $name. Je vous entends.\" (voix de démonstration)';
   }
 
   @override
-  String get reviewUnmute => 'Unmute';
+  String get reviewUnmute => 'Réactiver le micro';
 
   @override
-  String get reviewMute => 'Mute';
+  String get reviewMute => 'Couper le micro';
 
   @override
-  String get reviewEndCall => 'End call';
+  String get reviewEndCall => 'Raccrocher';
 
   @override
-  String get reviewSpeakerOff => 'Speaker off';
+  String get reviewSpeakerOff => 'Haut-parleur désactivé';
 
   @override
-  String get reviewSpeaker => 'Speaker';
+  String get reviewSpeaker => 'Haut-parleur';
 
   @override
-  String get reviewClose => 'Close';
+  String get reviewClose => 'Fermer';
 
   @override
   String get reviewDemoSosBanner =>
-      'Demo SOS: you see every step, but nothing is sent to anyone.';
+      'SOS de démonstration : vous voyez chaque étape, mais rien n\'est envoyé à personne.';
 
   @override
-  String get reviewAlertSafety => 'Alert the GET.ride safety team';
+  String get reviewAlertSafety => 'Alerter l\'équipe sécurité de GET.ride';
 
   @override
   String get reviewAlertSafetySub =>
-      'They see your trip and location, and get in touch';
+      'Elle voit votre course et votre position, et vous contacte';
 
   @override
-  String get reviewCall999 => 'Call 999';
+  String get reviewCall999 => 'Appeler le 999';
 
   @override
-  String get reviewPolice => 'Police, ambulance and fire';
+  String get reviewPolice => 'Police, ambulance et pompiers';
 
   @override
-  String get reviewAlertContacts => 'Alert my emergency contacts';
+  String get reviewAlertContacts => 'Alerter mes contacts d\'urgence';
 
   @override
-  String get reviewAlertContactsSub => 'SMS with your location, driver and car';
+  String get reviewAlertContactsSub =>
+      'SMS avec votre position, le chauffeur et la voiture';
 
   @override
   String get reviewRealCalls999 =>
-      'In a real emergency this calls 999 from your phone.';
+      'En cas de véritable urgence, cela appelle le 999 depuis votre téléphone.';
 
   @override
   String get reviewRealContacts =>
-      'In a real emergency this opens a text to your emergency contacts with your location.';
+      'En cas de véritable urgence, cela ouvre un SMS à vos contacts d\'urgence avec votre position.';
 
   @override
   String get reviewRealSafety =>
-      'In a real emergency GET.ride\'s safety team is alerted at once.';
+      'En cas de véritable urgence, l\'équipe sécurité de GET.ride est alertée immédiatement.';
 
   @override
-  String get reviewSosDemo => 'SOS (demo)';
+  String get reviewSosDemo => 'SOS (démo)';
 
   @override
   String get reviewRealSosAlso =>
-      'Whichever you choose, a real SOS also does this:';
+      'Quel que soit votre choix, un vrai SOS fait aussi ceci :';
 
   @override
   String get reviewOk => 'OK';
 
   @override
-  String get reviewPayByQr => 'Pay by QR';
+  String get reviewPayByQr => 'Payer par QR';
 
   @override
   String reviewQrScanned(String amount) {
-    return 'Scanned: Kedai Demo (a demo shop).\nAmount: $amount\n\nPaid from your demo GET.wallet. No real money moves.';
+    return 'Scanné : Kedai Demo (une boutique de démonstration).\nMontant : $amount\n\nPayé avec votre GET.wallet de démonstration. Aucun argent réel n\'est déplacé.';
   }
 
   @override
-  String get reviewCancel => 'Cancel';
+  String get reviewCancel => 'Annuler';
 
   @override
-  String get reviewPay => 'Pay';
+  String get reviewPay => 'Payer';
 
   @override
-  String get reviewPaidDemo => 'Paid (demo)';
+  String get reviewPaidDemo => 'Payé (démo)';
 
   @override
   String reviewYouPaid(String amount, String balance) {
-    return 'You paid $amount to Kedai Demo. New demo GET.wallet balance: $balance.';
+    return 'Vous avez payé $amount à Kedai Demo. Nouveau solde du GET.wallet de démonstration : $balance.';
   }
 
   @override
   String get reviewNotEnough =>
-      'Not enough in the demo GET.wallet. Top it up in Wallet first.';
+      'Solde insuffisant dans le GET.wallet de démonstration. Rechargez-le d\'abord dans Portefeuille.';
 
   @override
-  String get reviewQuickTrip => 'Quick demo trip';
+  String get reviewQuickTrip => 'Course de démonstration rapide';
 
   @override
-  String get reviewOpen => 'Open';
+  String get reviewOpen => 'Ouvrir';
 
   @override
-  String get reviewTryEvery => 'Try every feature';
+  String get reviewTryEvery => 'Essayer toutes les fonctions';
 
   @override
-  String get reviewAsPassenger => 'As a passenger';
+  String get reviewAsPassenger => 'En tant que passager';
 
   @override
-  String get reviewAsDriver => 'As a driver';
+  String get reviewAsDriver => 'En tant que chauffeur';
 
   @override
-  String get reviewTopUp => 'Top up GET.wallet';
+  String get reviewTopUp => 'Recharger GET.wallet';
 
   @override
   String get reviewTopUpHelp =>
-      'Demo account: the top-up succeeds at once and no real money moves.';
+      'Compte de démonstration : la recharge réussit immédiatement et aucun argent réel n\'est déplacé.';
 
   @override
   String get reviewNotEnoughCash =>
-      'Not enough in the demo GET.wallet. Top it up in Wallet, or pay cash.';
+      'Solde insuffisant dans le GET.wallet de démonstration. Rechargez-le dans Portefeuille, ou payez en espèces.';
 
   @override
-  String get reviewCash => 'Cash';
+  String get reviewCash => 'Espèces';
 
   @override
   String reviewPayFare(String fare) {
-    return 'Pay $fare';
+    return 'Payer $fare';
   }
 
   @override
   String reviewPayWithWallet(String balance) {
-    return 'Pay with GET.wallet ($balance)';
+    return 'Payer avec GET.wallet ($balance)';
   }
 
   @override
-  String get reviewPaidCash => 'Paid cash';
+  String get reviewPaidCash => 'Payé en espèces';
 
   @override
   String reviewRate(String driver) {
-    return 'Rate $driver';
+    return 'Noter $driver';
   }
 
   @override
-  String get reviewOneStar => '1 star';
+  String get reviewOneStar => '1 étoile';
 
   @override
   String reviewStars(String count) {
-    return '$count stars';
+    return '$count étoiles';
   }
 
   @override
-  String get reviewSubmitRating => 'Submit rating';
+  String get reviewSubmitRating => 'Envoyer la note';
 
   @override
-  String get reviewReceipt => 'Receipt';
+  String get reviewReceipt => 'Reçu';
 
   @override
   String reviewDriverRated(String driver, String stars) {
-    return 'Driver: $driver · rated $stars of 5';
+    return 'Chauffeur : $driver · noté $stars sur 5';
   }
 
   @override
   String reviewFarePaidBy(String fare, String method) {
-    return 'Fare $fare · paid by $method';
+    return 'Tarif $fare · payé par $method';
   }
 
   @override
-  String get reviewSimulated => 'Simulated: no money moved.';
+  String get reviewSimulated => 'Simulé : aucun argent n\'a été déplacé.';
 
   @override
-  String get reviewHowUse => 'How do you want to use GET.ride?';
+  String get reviewHowUse => 'Comment voulez-vous utiliser GET.ride ?';
 
   @override
   String get reviewDemoIntro =>
-      'This is the store review demo account. Everything works as for a real user, on simulated riders, drivers, trips and money: nothing reaches real people or real payments. You can switch any time from the menu, under How it works.';
+      'Ceci est le compte de démonstration pour l\'examen des stores. Tout fonctionne comme pour un vrai utilisateur, avec des passagers, chauffeurs, courses et paiements simulés : rien n\'atteint de vraies personnes ni de vrais paiements. Vous pouvez changer à tout moment depuis le menu, sous Comment ça marche.';
 
   @override
-  String get reviewUsePassenger => 'Use as a passenger';
+  String get reviewUsePassenger => 'Utiliser en tant que passager';
 
   @override
-  String get reviewUseDriver => 'Use as a driver';
+  String get reviewUseDriver => 'Utiliser en tant que chauffeur';
 
   @override
-  String get reviewShowAroundQ => 'Show me around?';
+  String get reviewShowAroundQ => 'Une visite guidée ?';
 
   @override
   String get reviewTourDriverHelp =>
-      'A few short step cards point out how the driver side works while you use it. Skip them any time; restart them from the menu, under How it works.';
+      'Quelques courtes fiches d\'étapes montrent le fonctionnement du côté chauffeur pendant que vous l\'utilisez. Passez-les à tout moment ; relancez-les depuis le menu, sous Comment ça marche.';
 
   @override
   String get reviewTourPassengerHelp =>
-      'A few short step cards point out how the passenger side works while you use it. Skip them any time; restart them from the menu, under How it works.';
+      'Quelques courtes fiches d\'étapes montrent le fonctionnement du côté passager pendant que vous l\'utilisez. Passez-les à tout moment ; relancez-les depuis le menu, sous Comment ça marche.';
 
   @override
-  String get reviewNotNow => 'Not now';
+  String get reviewNotNow => 'Pas maintenant';
 
   @override
-  String get reviewShowAround => 'Show me around';
+  String get reviewShowAround => 'Faire la visite';
 
   @override
-  String get reviewHowItWorks => 'How it works';
+  String get reviewHowItWorks => 'Comment ça marche';
 
   @override
   String get reviewDemoDataOnly =>
-      'Store review demo account: simulated data only.';
+      'Compte de démonstration pour l\'examen des stores : données simulées uniquement.';
 
   @override
   String get reviewTryEverySub =>
-      'Each feature, how to try it, and a button to open it';
+      'Chaque fonction, comment l\'essayer, et un bouton pour l\'ouvrir';
 
   @override
-  String get reviewPassengerTour => 'Passenger tour';
+  String get reviewPassengerTour => 'Visite passager';
 
   @override
-  String get reviewDriverTour => 'Driver tour';
+  String get reviewDriverTour => 'Visite chauffeur';
 
   @override
-  String get reviewSwitchMode => 'Switch passenger / driver';
+  String get reviewSwitchMode => 'Basculer passager / chauffeur';
 
   @override
-  String get reviewPermissions => 'What the app asks your phone for';
+  String get reviewPermissions =>
+      'Ce que l\'application demande à votre téléphone';
 
   @override
-  String get reviewStopTour => 'Stop the tour';
+  String get reviewStopTour => 'Arrêter la visite';
 
   @override
   String reviewTourPill(String step) {
-    return 'Tour · $step';
+    return 'Visite · $step';
   }
 
   @override
   String reviewStepTitle(String step, String title) {
-    return '$step: $title';
+    return '$step : $title';
   }
 
   @override
-  String get reviewHide => 'Hide';
+  String get reviewHide => 'Masquer';
 
   @override
-  String get reviewSkip => 'Skip';
+  String get reviewSkip => 'Passer';
 
   @override
-  String get reviewBack => 'Back';
+  String get reviewBack => 'Retour';
 
   @override
-  String get reviewFinish => 'Finish';
+  String get reviewFinish => 'Terminer';
 
   @override
-  String get reviewNext => 'Next';
+  String get reviewNext => 'Suivant';
 
   @override
-  String get reviewDemoSimulated => 'Demo · simulated';
+  String get reviewDemoSimulated => 'Démo · simulé';
 
   @override
-  String get evNoPlans => 'No plans of this kind are available.';
+  String get evNoPlans => 'Aucune formule de ce type n\'est disponible.';
 
   @override
-  String get dispCantDoThat => 'You can\'t do that here.';
+  String get dispCantDoThat => 'Vous ne pouvez pas faire cela ici.';
 
   @override
   String dispCashStillWorks(String topUp) {
-    return '$topUp. Cash to driver still works.';
+    return '$topUp. Le paiement en espèces au chauffeur fonctionne toujours.';
   }
 
   @override
   String get dispOrderMovedOn =>
-      'The order has moved on; the board shows it as it is now.';
+      'La commande a évolué ; le tableau l\'affiche dans son état actuel.';
 
   @override
-  String get dispCheckOrder => 'Check the order and try again.';
+  String get dispCheckOrder => 'Vérifiez la commande et réessayez.';
 
   @override
-  String get dispCouldNotReach => 'Couldn\'t reach the server. Try again.';
+  String get dispCouldNotReach =>
+      'Impossible de joindre le serveur. Réessayez.';
 }

@@ -49,62 +49,62 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backend => 'Máy chủ';
 
   @override
-  String get gigDelSettingsSaved => 'Delivery settings saved';
+  String get gigDelSettingsSaved => 'Đã lưu cài đặt giao hàng';
 
   @override
   String get gigDelSettingsSavedBody =>
-      'Used from your next myGiG delivery. Values above get.ride’s limits were brought within them.';
+      'Áp dụng từ đơn giao hàng myGiG tiếp theo của bạn. Các giá trị vượt giới hạn của get.ride đã được điều chỉnh về trong giới hạn.';
 
   @override
-  String get gigDelSettingsTitle => 'Delivery settings';
+  String get gigDelSettingsTitle => 'Cài đặt giao hàng';
 
   @override
   String gigDelSettingsIntro(String vehicle) {
-    return 'Your own values for myGiG deliveries with your $vehicle. Senders see the price before they accept.';
+    return 'Giá riêng của bạn cho đơn giao hàng myGiG bằng $vehicle. Người gửi thấy giá trước khi đồng ý.';
   }
 
   @override
-  String get gigDelRates => 'Delivery rates';
+  String get gigDelRates => 'Giá giao hàng';
 
   @override
-  String get gigDelGetrideRates => 'get.ride delivery rates';
+  String get gigDelGetrideRates => 'Giá giao hàng của get.ride';
 
   @override
   String gigDelRatesLine(String line, String medium, String large) {
-    return '$line; Medium +$medium, Large +$large';
+    return '$line; Vừa +$medium, Lớn +$large';
   }
 
   @override
-  String get gigDelOwnRates => 'My own delivery rates';
+  String get gigDelOwnRates => 'Giá giao hàng riêng của tôi';
 
   @override
-  String get gigDelSetThemBelow => 'Set them below';
+  String get gigDelSetThemBelow => 'Đặt ở bên dưới';
 
   @override
-  String get gigDelBaseRm => 'Base (RM)';
+  String get gigDelBaseRm => 'Giá mở cửa (RM)';
 
   @override
-  String get gigDelPerKmRm => 'Per km (RM)';
+  String get gigDelPerKmRm => 'Mỗi km (RM)';
 
   @override
-  String get gigDelMinRm => 'Minimum (RM)';
+  String get gigDelMinRm => 'Tối thiểu (RM)';
 
   @override
   String gigDelExtraRm(String size) {
-    return '$size extra (RM)';
+    return 'Phụ phí $size (RM)';
   }
 
   @override
-  String get gigDelFreeKg => 'Free weight (kg)';
+  String get gigDelFreeKg => 'Khối lượng miễn phí (kg)';
 
   @override
-  String get gigDelPerKgRm => 'Then per kg (RM)';
+  String get gigDelPerKgRm => 'Sau đó mỗi kg (RM)';
 
   @override
-  String get gigDelFragileRm => 'Fragile (RM)';
+  String get gigDelFragileRm => 'Hàng dễ vỡ (RM)';
 
   @override
-  String get gigDelExtraDropRm => 'Each extra drop-off (RM)';
+  String get gigDelExtraDropRm => 'Mỗi điểm giao thêm (RM)';
 
   @override
   String gigDelRateLimits(
@@ -113,159 +113,158 @@ class AppLocalizationsVi extends AppLocalizations {
     String perKmMax,
     String extraMax,
   ) {
-    return 'Allowed by get.ride: base up to $base, per km $perKmMin to $perKmMax, each extra up to $extraMax.';
+    return 'get.ride cho phép: giá mở cửa tối đa $base, mỗi km từ $perKmMin đến $perKmMax, mỗi phụ phí tối đa $extraMax.';
   }
 
   @override
   String gigDelRatesLocked(String line) {
-    return '$line. Your partner type uses get.ride’s rates.';
+    return '$line. Loại đối tác của bạn dùng giá của get.ride.';
   }
 
   @override
-  String get gigDelWaitingSec => 'Waiting at the pickup or a drop-off';
+  String get gigDelWaitingSec => 'Chờ tại điểm lấy hoặc điểm giao';
 
   @override
-  String get gigDelOwnWait => 'My own waiting charge';
+  String get gigDelOwnWait => 'Phí chờ riêng của tôi';
 
   @override
-  String get gigDelSetItBelow => 'Set it below';
+  String get gigDelSetItBelow => 'Đặt ở bên dưới';
 
   @override
   String gigDelGetrideWait(String free, String perMin) {
-    return 'get.ride’s: $free min free, then $perMin a minute';
+    return 'Của get.ride: miễn phí $free phút, sau đó $perMin mỗi phút';
   }
 
   @override
-  String get gigDelFreeMin => 'Free (min)';
+  String get gigDelFreeMin => 'Miễn phí (phút)';
 
   @override
-  String get gigDelPerMinRm => 'Then per minute (RM)';
+  String get gigDelPerMinRm => 'Sau đó mỗi phút (RM)';
 
   @override
   String gigDelWaitLimit(String max) {
-    return 'Up to $max a minute (set by get.ride).';
+    return 'Tối đa $max mỗi phút (do get.ride quy định).';
   }
 
   @override
-  String get gigDelGetrideWaitTitle => 'get.ride waiting charge';
+  String get gigDelGetrideWaitTitle => 'Phí chờ của get.ride';
 
   @override
   String gigDelWaitLocked(String free, String perMin) {
-    return '$free min free, then $perMin a minute.';
+    return 'Miễn phí $free phút, sau đó $perMin mỗi phút.';
   }
 
   @override
-  String get gigDelReturns => 'Returns';
+  String get gigDelReturns => 'Hoàn hàng';
 
   @override
-  String get gigDelReturnPct => 'Return charge (% of the return fare)';
+  String get gigDelReturnPct => 'Phí hoàn hàng (% cước chiều về)';
 
   @override
   String gigDelReturnNote(String max) {
-    return 'When the recipient refuses or isn’t there. The sender pays it, from their in-app account or their deposit; up to $max% (set by get.ride).';
+    return 'Khi người nhận từ chối hoặc không có mặt. Người gửi trả phí này, từ tài khoản trong ứng dụng hoặc tiền đặt cọc; tối đa $max% (do get.ride quy định).';
   }
 
   @override
-  String get gigDelWhatYouCarry => 'What you carry';
+  String get gigDelWhatYouCarry => 'Hàng bạn nhận chở';
 
   @override
   String get gigDelTypesHint =>
-      'Tap to switch an item type off. Sizes follow your vehicle (get.ride’s list).';
+      'Chạm để tắt một loại hàng. Kích cỡ theo xe của bạn (danh sách của get.ride).';
 
   @override
-  String get gigDelMaxKm => 'Longest delivery (km)';
+  String get gigDelMaxKm => 'Quãng đường giao xa nhất (km)';
 
   @override
-  String get gigDelPaymentsYouTake => 'Payments you take';
+  String get gigDelPaymentsYouTake => 'Hình thức thanh toán bạn nhận';
 
   @override
-  String get gigDelCod => 'Cash on delivery';
+  String get gigDelCod => 'Thu tiền khi giao hàng (COD)';
 
   @override
-  String get gigDelCodSub => 'Collect the item’s price from the recipient';
+  String get gigDelCodSub => 'Thu tiền hàng từ người nhận';
 
   @override
-  String get gigDelRecipientPaysTitle => 'Recipient pays';
+  String get gigDelRecipientPaysTitle => 'Người nhận trả';
 
   @override
-  String get gigDelRecipientPaysSub =>
-      'The recipient pays the delivery at the door';
+  String get gigDelRecipientPaysSub => 'Người nhận trả phí giao tại cửa';
 
   @override
   String get gigDelNarrowNote =>
-      'These only narrow what get.ride allows; get.ride’s rules for senders without the app still apply.';
+      'Các mục này chỉ thu hẹp những gì get.ride cho phép; quy định của get.ride cho người gửi không dùng ứng dụng vẫn áp dụng.';
 
   @override
-  String get gigDelPriceShows => 'How the price shows';
+  String get gigDelPriceShows => 'Cách hiển thị giá';
 
   @override
-  String get gigDelShowTax => 'Show service tax as its own line';
+  String get gigDelShowTax => 'Hiện thuế dịch vụ thành dòng riêng';
 
   @override
-  String get gigDelShowTaxOff => 'Off: one price that includes the tax';
+  String get gigDelShowTaxOff => 'Tắt: một giá đã gồm thuế';
 
   @override
-  String get gigDelRoundUp => 'Round up to whole ringgit';
+  String get gigDelRoundUp => 'Làm tròn lên thành ringgit chẵn';
 
   @override
-  String get gigDelRoundUpOn => 'RM16.37 shows as RM17';
+  String get gigDelRoundUpOn => 'RM16.37 hiện thành RM17';
 
   @override
-  String get gigDelRoundUpOff => 'Off: shows cents';
+  String get gigDelRoundUpOff => 'Tắt: hiện cả xu';
 
   @override
-  String get gigDelSave => 'Save';
+  String get gigDelSave => 'Lưu';
 
   @override
-  String get gigDelHere => 'Here';
+  String get gigDelHere => 'Tại đây';
 
   @override
-  String get gigDelFindingYou => 'Finding where you are…';
+  String get gigDelFindingYou => 'Đang tìm vị trí của bạn…';
 
   @override
-  String get gigDelNewTitle => 'myGiG delivery';
+  String get gigDelNewTitle => 'Giao hàng myGiG';
 
   @override
-  String get gigDelStepRoute => 'Sender and drop-offs';
+  String get gigDelStepRoute => 'Người gửi và điểm giao';
 
   @override
-  String get gigDelStepPrice => 'Price and payment';
+  String get gigDelStepPrice => 'Giá và thanh toán';
 
   @override
-  String get gigDelNextRoute => 'Next: sender and drop-offs';
+  String get gigDelNextRoute => 'Tiếp: người gửi và điểm giao';
 
   @override
-  String get gigDelNextPrice => 'Next: price and payment';
+  String get gigDelNextPrice => 'Tiếp: giá và thanh toán';
 
   @override
-  String get gigDelShowSender => 'Show the sender';
+  String get gigDelShowSender => 'Cho người gửi xem';
 
   @override
-  String get gigDelSendSender => 'Send to the sender';
+  String get gigDelSendSender => 'Gửi cho người gửi';
 
   @override
-  String get gigDelWhatIsIt => 'What is it?';
+  String get gigDelWhatIsIt => 'Đây là gì?';
 
   @override
   String get gigDelCrossedOut =>
-      'Crossed out: you don’t take these (Delivery settings).';
+      'Bị gạch: bạn không nhận những loại này (Cài đặt giao hàng).';
 
   @override
-  String get gigDelSize => 'Size';
+  String get gigDelSize => 'Kích cỡ';
 
   @override
   String gigDelYourVehicle(String vehicle) {
-    return 'Your $vehicle';
+    return '$vehicle của bạn';
   }
 
   @override
-  String get gigDelWeight => 'Weight';
+  String get gigDelWeight => 'Khối lượng';
 
   @override
-  String get gigDelLighter => 'Lighter';
+  String get gigDelLighter => 'Nhẹ hơn';
 
   @override
-  String get gigDelHeavier => 'Heavier';
+  String get gigDelHeavier => 'Nặng hơn';
 
   @override
   String gigDelKgValue(String kg) {
@@ -273,138 +272,137 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get gigDelDeclaredValue => 'Declared value';
+  String get gigDelDeclaredValue => 'Giá trị khai báo';
 
   @override
   String gigDelCoverNote(String free, String fee, String pct, String max) {
-    return 'Covered up to $free for a $fee cover fee; above that, $pct% of the value. Up to $max.';
+    return 'Bảo hiểm đến $free với phí bảo hiểm $fee; trên mức đó, $pct% giá trị. Tối đa $max.';
   }
 
   @override
-  String get gigDelFragile => 'Fragile';
+  String get gigDelFragile => 'Dễ vỡ';
 
   @override
   String gigDelFragileSub(String amount) {
-    return 'Handle with care · +$amount';
+    return 'Xử lý cẩn thận · +$amount';
   }
 
   @override
-  String get gigDelUpright => 'Keep upright';
+  String get gigDelUpright => 'Giữ thẳng đứng';
 
   @override
-  String get gigDelUprightSub => 'Food, drinks, plants';
+  String get gigDelUprightSub => 'Đồ ăn, đồ uống, cây cảnh';
 
   @override
-  String get gigDelPhotoSec => 'Photo of the item';
+  String get gigDelPhotoSec => 'Ảnh món hàng';
 
   @override
   String gigDelPhotoN(String n) {
-    return 'Photo $n';
+    return 'Ảnh $n';
   }
 
   @override
-  String get gigDelSaving => 'Saving…';
+  String get gigDelSaving => 'Đang lưu…';
 
   @override
-  String get gigDelTakePhoto => 'Take a photo';
+  String get gigDelTakePhoto => 'Chụp ảnh';
 
   @override
-  String get gigDelAddAnother => 'Add another';
+  String get gigDelAddAnother => 'Thêm ảnh khác';
 
   @override
-  String get gigDelNoProhibitedSender =>
-      'The sender says there are no prohibited items';
+  String get gigDelNoProhibitedSender => 'Người gửi xác nhận không có hàng cấm';
 
   @override
-  String get gigDelBlocked => 'You blocked this number';
+  String get gigDelBlocked => 'Bạn đã chặn số này';
 
   @override
-  String get gigDelBlockedBody => 'Unblock it in myGiG settings first.';
+  String get gigDelBlockedBody => 'Hãy bỏ chặn trong cài đặt myGiG trước.';
 
   @override
-  String get gigDelRegistered => 'Registered';
+  String get gigDelRegistered => 'Đã đăng ký';
 
   @override
   String get gigDelLatestSender =>
-      'Registered, latest app. No name needed; can accept in the app.';
+      'Đã đăng ký, ứng dụng mới nhất. Không cần tên; có thể đồng ý trong ứng dụng.';
 
   @override
   String get gigDelLatestRecipient =>
-      'Registered, latest app. No name needed; tracks it in the app.';
+      'Đã đăng ký, ứng dụng mới nhất. Không cần tên; theo dõi trong ứng dụng.';
 
   @override
   String get gigDelOldApp =>
-      'Registered, older app. No name needed; gets a link by WhatsApp or SMS.';
+      'Đã đăng ký, ứng dụng cũ. Không cần tên; nhận liên kết qua WhatsApp hoặc SMS.';
 
   @override
-  String get gigDelNotRegistered => 'Not registered';
+  String get gigDelNotRegistered => 'Chưa đăng ký';
 
   @override
   String get gigDelNotRegisteredBody =>
-      'Enter the name. Gets a link by WhatsApp or SMS.';
+      'Nhập tên. Sẽ nhận liên kết qua WhatsApp hoặc SMS.';
 
   @override
-  String get gigDelPickup => 'Pickup';
+  String get gigDelPickup => 'Điểm lấy hàng';
 
   @override
-  String get gigDelWhereNow => 'Where you are now';
+  String get gigDelWhereNow => 'Vị trí hiện tại của bạn';
 
   @override
-  String get gigDelAnotherPlace => 'Another place';
+  String get gigDelAnotherPlace => 'Nơi khác';
 
   @override
-  String get gigDelPickupLocation => 'Pickup location';
+  String get gigDelPickupLocation => 'Vị trí lấy hàng';
 
   @override
-  String get gigDelChange => 'Change';
+  String get gigDelChange => 'Đổi';
 
   @override
-  String get gigDelSender => 'Sender';
+  String get gigDelSender => 'Người gửi';
 
   @override
-  String get gigDelPhoneRequired => 'Phone required';
+  String get gigDelPhoneRequired => 'Bắt buộc có số điện thoại';
 
   @override
-  String get gigDelPhoneOptional => 'Phone optional';
+  String get gigDelPhoneOptional => 'Số điện thoại không bắt buộc';
 
   @override
-  String get gigDelSenderPhone => 'Sender’s phone';
+  String get gigDelSenderPhone => 'Số điện thoại người gửi';
 
   @override
-  String get gigDelSenderName => 'Sender’s name (required)';
+  String get gigDelSenderName => 'Tên người gửi (bắt buộc)';
 
   @override
-  String get gigDelDropOff => 'Drop-off';
+  String get gigDelDropOff => 'Điểm giao';
 
   @override
   String gigDelDropOffN(String n) {
-    return 'Drop-off $n';
+    return 'Điểm giao $n';
   }
 
   @override
   String gigDelRemoveDrop(String n) {
-    return 'Remove drop-off $n';
+    return 'Xóa điểm giao $n';
   }
 
   @override
-  String get gigDelChoosePlace => 'Choose the place';
+  String get gigDelChoosePlace => 'Chọn địa điểm';
 
   @override
-  String get gigDelRecipientPhone => 'Recipient’s phone';
+  String get gigDelRecipientPhone => 'Số điện thoại người nhận';
 
   @override
-  String get gigDelRecipientName => 'Recipient’s name (required)';
+  String get gigDelRecipientName => 'Tên người nhận (bắt buộc)';
 
   @override
-  String get gigDelAddDrop => 'Add another drop-off';
+  String get gigDelAddDrop => 'Thêm điểm giao';
 
   @override
   String gigDelMaxDrops(String n) {
-    return 'Up to $n drop-offs.';
+    return 'Tối đa $n điểm giao.';
   }
 
   @override
-  String get gigDelWorkingPrice => 'Working out the price…';
+  String get gigDelWorkingPrice => 'Đang tính giá…';
 
   @override
   String gigDelKmVehicle(String km, String vehicle) {
@@ -413,152 +411,154 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get gigDelOwnRatesNote =>
-      'Your own delivery rates (Delivery settings).';
+      'Giá giao hàng riêng của bạn (Cài đặt giao hàng).';
 
   @override
   String gigDelWaitNote(String free, String perMin) {
-    return 'Waiting over $free min at the pickup or a drop-off is $perMin a minute.';
+    return 'Chờ quá $free phút tại điểm lấy hoặc điểm giao tính $perMin mỗi phút.';
   }
 
   @override
-  String get gigDelWhoPays => 'Who pays the delivery';
+  String get gigDelWhoPays => 'Ai trả phí giao hàng';
 
   @override
-  String get gigDelRecipient => 'Recipient';
+  String get gigDelRecipient => 'Người nhận';
 
   @override
-  String get gigDelSenderAccountReturn => 'Sender’s account for a return trip';
+  String get gigDelSenderAccountReturn =>
+      'Tài khoản người gửi cho chuyến hoàn hàng';
 
   @override
-  String get gigDelSenderPaysBy => 'Sender pays by';
+  String get gigDelSenderPaysBy => 'Người gửi trả bằng';
 
   @override
   String gigDelRecipientPaysAmount(String amount) {
-    return 'Recipient pays $amount on delivery';
+    return 'Người nhận trả $amount khi nhận hàng';
   }
 
   @override
   String gigDelGuaranteed(String payer) {
-    return 'Guaranteed by $payer: if the recipient doesn’t pay, the sender does.';
+    return 'Được bảo đảm bởi $payer: nếu người nhận không trả, người gửi sẽ trả.';
   }
 
   @override
-  String get gigDelSenderDeposit => 'the sender’s deposit';
+  String get gigDelSenderDeposit => 'tiền đặt cọc của người gửi';
 
   @override
-  String get gigDelCollectCash => 'Collect the cash at pickup, before you go.';
+  String get gigDelCollectCash =>
+      'Thu tiền mặt tại điểm lấy hàng, trước khi đi.';
 
   @override
   String get gigDelLinkNote =>
-      'The sender pays by card, FPX or DuitNow before you pick up.';
+      'Người gửi trả bằng thẻ, FPX hoặc DuitNow trước khi bạn lấy hàng.';
 
   @override
-  String get gigDelCollectFromRecipient => 'Collect from the recipient';
+  String get gigDelCollectFromRecipient => 'Thu từ người nhận';
 
   @override
   String gigDelCodNote(String sender, String pct) {
-    return 'For the item, on top of any delivery fare. It goes to $sender’s GET.wallet after delivery, less the $pct% COD fee.';
+    return 'Tiền hàng, ngoài phí giao hàng. Tiền vào GET.wallet của $sender sau khi giao, trừ phí COD $pct%.';
   }
 
   @override
   String gigDelCodNoteFee(String sender, String pct, String fee) {
-    return 'For the item, on top of any delivery fare. It goes to $sender’s GET.wallet after delivery, less the $pct% COD fee ($fee).';
+    return 'Tiền hàng, ngoài phí giao hàng. Tiền vào GET.wallet của $sender sau khi giao, trừ phí COD $pct% ($fee).';
   }
 
   @override
-  String get gigDelTheSender => 'the sender';
+  String get gigDelTheSender => 'người gửi';
 
   @override
-  String get gigDelComesBack => 'If it comes back';
+  String get gigDelComesBack => 'Nếu hàng bị hoàn';
 
   @override
-  String get gigDelNobodyThere => 'Nobody there, or refused';
+  String get gigDelNobodyThere => 'Không có ai, hoặc bị từ chối';
 
   @override
   String gigDelFailTermsShort(String pct) {
-    return 'The sender pays $pct% of the return fare.';
+    return 'Người gửi trả $pct% cước chiều về.';
   }
 
   @override
   String gigDelFailTerms(String pct, String max, String more) {
-    return 'The sender pays $pct% of the return fare, up to $max. $more';
+    return 'Người gửi trả $pct% cước chiều về, tối đa $max. $more';
   }
 
   @override
   String gigDelChargedIfHappens(String payer) {
-    return 'Charged to $payer only if it happens.';
+    return 'Chỉ trừ vào $payer nếu điều đó xảy ra.';
   }
 
   @override
-  String get gigDelRecipientAsks => 'The recipient asks to send it back';
+  String get gigDelRecipientAsks => 'Người nhận yêu cầu gửi trả lại';
 
   @override
-  String get gigDelFullReturn => 'The full return fare is paid by:';
+  String get gigDelFullReturn => 'Toàn bộ cước chiều về do ai trả:';
 
   @override
   String gigDelFullReturnUpTo(String max) {
-    return 'The full return fare (up to $max) is paid by:';
+    return 'Toàn bộ cước chiều về (tối đa $max) do ai trả:';
   }
 
   @override
   String gigDelWhoeverPays(String sender) {
-    return 'Whoever pays, pays before the return starts. $sender must acknowledge every return before it leaves.';
+    return 'Bên trả phí phải trả trước khi bắt đầu hoàn hàng. $sender phải xác nhận mọi lần hoàn hàng trước khi xuất phát.';
   }
 
   @override
-  String get gigDelHowAccepts => 'How the sender accepts';
+  String get gigDelHowAccepts => 'Cách người gửi đồng ý';
 
   @override
-  String get gigDelShowOnPhone => 'Show on this phone';
+  String get gigDelShowOnPhone => 'Hiện trên điện thoại này';
 
   @override
-  String get gigDelTaxIncluded => 'Price includes service tax';
+  String get gigDelTaxIncluded => 'Giá đã gồm thuế dịch vụ';
 
   @override
   String get gigDelPayLinkOff =>
-      'Paying by link isn’t available right now. Pay in cash, or try again later.';
+      'Hiện không thể thanh toán qua liên kết. Hãy trả tiền mặt hoặc thử lại sau.';
 
   @override
-  String get gigDelYouAccepted => 'You accepted this delivery.';
+  String get gigDelYouAccepted => 'Bạn đã đồng ý đơn giao hàng này.';
 
   @override
   String get gigDelYouDeclined =>
-      'You declined this delivery. Nothing was charged.';
+      'Bạn đã từ chối đơn giao hàng này. Không bị tính phí.';
 
   @override
   String get gigDelRequestEnded =>
-      'This request has ended. Ask the driver to send it again.';
+      'Yêu cầu này đã kết thúc. Hãy nhờ tài xế gửi lại.';
 
   @override
-  String get gigDelReadChoose => 'Read it and choose.';
+  String get gigDelReadChoose => 'Đọc và chọn.';
 
   @override
   String gigDelYourDeliveryWith(String driver) {
-    return 'Your delivery with $driver';
+    return 'Đơn giao hàng của bạn với $driver';
   }
 
   @override
-  String get gigDelYourDriverLower => 'your driver';
+  String get gigDelYourDriverLower => 'tài xế của bạn';
 
   @override
-  String get gigDelYourDriver => 'Your driver';
+  String get gigDelYourDriver => 'Tài xế của bạn';
 
   @override
   String gigDelToRecipient(String name) {
-    return 'To $name · gets a tracking link and a delivery code';
+    return 'Đến $name · nhận liên kết theo dõi và mã giao hàng';
   }
 
   @override
-  String get gigDelTheRecipient => 'the recipient';
+  String get gigDelTheRecipient => 'người nhận';
 
   @override
-  String get gigDelTheRecipientCap => 'The recipient';
+  String get gigDelTheRecipientCap => 'Người nhận';
 
   @override
-  String get gigDelRecipientPaysOnDel => 'Recipient pays on delivery';
+  String get gigDelRecipientPaysOnDel => 'Người nhận trả khi nhận hàng';
 
   @override
-  String get gigDelYouPay => 'You pay';
+  String get gigDelYouPay => 'Bạn trả';
 
   @override
   String gigDelFamilyLabel(String module) {
@@ -566,31 +566,31 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get gigDelPaidByFamilyHost => 'Paid by your Family host';
+  String get gigDelPaidByFamilyHost => 'Do chủ Family của bạn trả';
 
   @override
   String gigDelCodTitle(String amount) {
-    return 'Cash on delivery $amount';
+    return 'Thu tiền khi giao $amount';
   }
 
   @override
   String gigDelCodBody(String fee) {
-    return 'Collected from the recipient and paid to your GET.wallet less $fee.';
+    return 'Thu từ người nhận và chuyển vào GET.wallet của bạn, trừ $fee.';
   }
 
   @override
   String gigDelCovered(String amount) {
-    return 'Covered up to $amount';
+    return 'Bảo hiểm đến $amount';
   }
 
   @override
   String gigDelCoveredBody(String value) {
-    return 'If the item is lost or damaged in the driver’s care. Declared value $value.';
+    return 'Nếu hàng bị mất hoặc hư hỏng khi tài xế giữ. Giá trị khai báo $value.';
   }
 
   @override
   String get gigDelNoProhibitedAck =>
-      'No prohibited items, and the details are right';
+      'Không có hàng cấm và thông tin chính xác';
 
   @override
   String gigDelParcelSummary(
@@ -599,56 +599,56 @@ class AppLocalizationsVi extends AppLocalizations {
     String kg,
     String value,
   ) {
-    return '$type, $size, $kg kg, worth $value.';
+    return '$type, $size, $kg kg, trị giá $value.';
   }
 
   @override
-  String get gigDelParcel => 'Parcel';
+  String get gigDelParcel => 'Bưu kiện';
 
   @override
-  String get gigDelDecline => 'Decline';
+  String get gigDelDecline => 'Từ chối';
 
   @override
-  String get gigDelYourDelivery => 'Your delivery';
+  String get gigDelYourDelivery => 'Đơn giao hàng của bạn';
 
   @override
   String get gigDelShownOnDriverPhone =>
-      'Shown to the sender on the driver’s phone';
+      'Hiện cho người gửi trên điện thoại của tài xế';
 
   @override
-  String get gigDelDeclined => 'Declined';
+  String get gigDelDeclined => 'Đã từ chối';
 
   @override
   String get gigDelDeclinedBody =>
-      'The delivery wasn’t booked. Nothing was charged.';
+      'Đơn giao hàng chưa được đặt. Không bị tính phí.';
 
   @override
-  String get gigDelRefresh => 'Refresh';
+  String get gigDelRefresh => 'Làm mới';
 
   @override
-  String get gigDelDelivered => 'Delivered';
+  String get gigDelDelivered => 'Đã giao';
 
   @override
-  String get gigDelDeliveryDone => 'Delivery done';
+  String get gigDelDeliveryDone => 'Đã giao xong';
 
   @override
-  String get gigDelDriverDidntTake => 'The driver didn’t take the item';
+  String get gigDelDriverDidntTake => 'Tài xế không nhận món hàng';
 
   @override
-  String get gigDelCancelled => 'Delivery cancelled';
+  String get gigDelCancelled => 'Đã hủy giao hàng';
 
   @override
-  String get gigDelBeingPickedUp => 'Your parcel is being picked up';
+  String get gigDelBeingPickedUp => 'Bưu kiện của bạn đang được lấy';
 
   @override
-  String get gigDelWaitingPickup => 'Waiting for the pickup';
+  String get gigDelWaitingPickup => 'Đang chờ lấy hàng';
 
   @override
-  String get gigDelOnTheWay => 'Your parcel is on the way';
+  String get gigDelOnTheWay => 'Bưu kiện của bạn đang trên đường';
 
   @override
   String gigDelFollowLine(String type, String size, String code) {
-    return '$type, $size · seal code $code';
+    return '$type, $size · mã niêm phong $code';
   }
 
   @override
@@ -658,246 +658,246 @@ class AppLocalizationsVi extends AppLocalizations {
     String size,
     String code,
   ) {
-    return 'From $sender · $type, $size · seal code $code';
+    return 'Từ $sender · $type, $size · mã niêm phong $code';
   }
 
   @override
-  String get gigDelTrackLive => 'Track live';
+  String get gigDelTrackLive => 'Theo dõi trực tiếp';
 
   @override
   String gigDelPayBeforePickup(String amount) {
-    return 'Pay $amount before the pickup';
+    return 'Trả $amount trước khi lấy hàng';
   }
 
   @override
   String get gigDelPayFirstBody =>
-      'By card, FPX or DuitNow. The deposit part is refunded once it isn’t needed (but the guarantee fee).';
+      'Bằng thẻ, FPX hoặc DuitNow. Phần tiền đặt cọc được hoàn lại khi không cần nữa (trừ phí bảo đảm).';
 
   @override
   String gigDelPayAmount(String amount) {
-    return 'Pay $amount';
+    return 'Trả $amount';
   }
 
   @override
   String get gigDelYourCode =>
-      'Your delivery code. Give it to the driver only when you have the parcel.';
+      'Mã giao hàng của bạn. Chỉ đưa cho tài xế khi bạn đã nhận bưu kiện.';
 
   @override
   String gigDelPayOnDelivery(String amount) {
-    return 'Pay $amount on delivery';
+    return 'Trả $amount khi nhận hàng';
   }
 
   @override
   String gigDelPartDelivery(String amount) {
-    return 'Delivery $amount';
+    return 'Giao hàng $amount';
   }
 
   @override
   String gigDelPartWaiting(String amount) {
-    return 'waiting $amount';
+    return 'chờ $amount';
   }
 
   @override
   String gigDelPartItem(String amount) {
-    return 'item $amount';
+    return 'tiền hàng $amount';
   }
 
   @override
   String gigDelPayDoorBody(String parts) {
-    return '$parts. Cash to the driver, or pay here when they are at your door.';
+    return '$parts. Trả tiền mặt cho tài xế, hoặc trả tại đây khi tài xế đến cửa.';
   }
 
   @override
   String gigDelDeliveredAt(String time) {
-    return 'Delivered at $time';
+    return 'Đã giao lúc $time';
   }
 
   @override
-  String get gigDelPhotoSavedTail => '. A photo is saved with the delivery.';
+  String get gigDelPhotoSavedTail => '. Một ảnh được lưu cùng đơn giao hàng.';
 
   @override
-  String get gigDelAtDoor => 'The driver is at the door';
+  String get gigDelAtDoor => 'Tài xế đang ở trước cửa';
 
   @override
-  String get gigDelComingBack => 'Coming back to the sender';
+  String get gigDelComingBack => 'Đang trả về người gửi';
 
   @override
-  String get gigDelBackWithSender => 'Back with the sender';
+  String get gigDelBackWithSender => 'Đã về lại người gửi';
 
   @override
-  String get gigDelOnTheWayShort => 'On the way';
+  String get gigDelOnTheWayShort => 'Đang trên đường';
 
   @override
-  String get gigDelSendBackLink => 'Something wrong? Send it back';
+  String get gigDelSendBackLink => 'Có vấn đề? Gửi trả lại';
 
   @override
   String get gigDelCancelledDone =>
-      'Cancelled. Nothing was charged; anything paid by link is refunded.';
+      'Đã hủy. Không bị tính phí; số tiền trả qua liên kết sẽ được hoàn lại.';
 
   @override
-  String get gigDelCancelDelivery => 'Cancel the delivery';
+  String get gigDelCancelDelivery => 'Hủy giao hàng';
 
   @override
   String gigDelDepositRefund(String amount) {
-    return 'Deposit refund $amount';
+    return 'Hoàn tiền đặt cọc $amount';
   }
 
   @override
   String get gigDelDepositRefundBody =>
-      'Back to the card or account you paid with.';
+      'Về lại thẻ hoặc tài khoản bạn đã dùng để trả.';
 
   @override
   String gigDelGoingBackTo(String sender) {
-    return 'It’s going back to $sender';
+    return 'Đang được trả về $sender';
   }
 
   @override
   String gigDelPayReturnFirst(String amount) {
-    return 'Pay the return fare, $amount, first.';
+    return 'Hãy trả cước chiều về, $amount, trước.';
   }
 
   @override
   String gigDelYouConfirmedCash(String amount) {
-    return 'You confirmed paying $amount in cash';
+    return 'Bạn đã xác nhận trả $amount tiền mặt';
   }
 
   @override
-  String get gigDelDriverConfirmedToo => 'The driver confirmed it too.';
+  String get gigDelDriverConfirmedToo => 'Tài xế cũng đã xác nhận.';
 
   @override
-  String get gigDelWaitingDriverConfirm =>
-      'Waiting for the driver to confirm it.';
+  String get gigDelWaitingDriverConfirm => 'Đang chờ tài xế xác nhận.';
 
   @override
   String gigDelIPaidCash(String amount) {
-    return 'I paid $amount in cash to the driver';
+    return 'Tôi đã trả $amount tiền mặt cho tài xế';
   }
 
   @override
-  String get gigDelComingBackTitle => 'Your parcel is coming back';
+  String get gigDelComingBackTitle => 'Bưu kiện của bạn đang được trả về';
 
   @override
   String gigDelCouldntDeliverTo(String name, String reason) {
-    return 'It couldn’t be delivered to $name: $reason.';
+    return 'Không thể giao cho $name: $reason.';
   }
 
   @override
   String gigDelSendingBack(String name, String reason) {
-    return '$name is sending it back: $reason.';
+    return '$name đang gửi trả lại: $reason.';
   }
 
   @override
-  String get gigDelReturnFee => 'Return fee';
+  String get gigDelReturnFee => 'Phí hoàn hàng';
 
   @override
   String gigDelReturnFeeApp(String amount, String payer) {
-    return '$amount from $payer, as agreed.';
+    return '$amount từ $payer, như đã thỏa thuận.';
   }
 
   @override
   String gigDelReturnFeeDeposit(String amount) {
-    return '$amount from your return deposit, as agreed.';
+    return '$amount từ tiền đặt cọc hoàn hàng của bạn, như đã thỏa thuận.';
   }
 
   @override
   String gigDelRecipientPaysReturn(String name) {
-    return '$name pays the return.';
+    return '$name trả phí hoàn hàng.';
   }
 
   @override
   String gigDelYouAgreedReturns(String amount) {
-    return 'You agreed to pay returns the recipient asks for: $amount.';
+    return 'Bạn đã đồng ý trả phí hoàn hàng khi người nhận yêu cầu: $amount.';
   }
 
   @override
   String get gigDelYourReturnCode =>
-      'Your return code. Give it to the driver only when you have the parcel back.';
+      'Mã hoàn hàng của bạn. Chỉ đưa cho tài xế khi bạn đã nhận lại bưu kiện.';
 
   @override
   String gigDelIllBeAt(String place) {
-    return 'I’ll be at $place to take it back';
+    return 'Tôi sẽ có mặt tại $place để nhận lại';
   }
 
   @override
   String get gigDelIllBeAtSub =>
-      'The driver brings it straight back. I’ll check it against the pickup photos.';
+      'Tài xế mang về ngay. Tôi sẽ đối chiếu với ảnh lúc lấy hàng.';
 
   @override
   String gigDelAckPay(String amount) {
-    return 'Acknowledge and pay $amount';
+    return 'Xác nhận và trả $amount';
   }
 
   @override
-  String get gigDelAcknowledge => 'Acknowledge';
+  String get gigDelAcknowledge => 'Xác nhận';
 
   @override
-  String get gigDelCantBeThere => 'Can’t be there? Contact get.ride support.';
+  String get gigDelCantBeThere => 'Không thể có mặt? Liên hệ hỗ trợ get.ride.';
 
   @override
-  String get gigDelAcknowledged => 'Acknowledged';
+  String get gigDelAcknowledged => 'Đã xác nhận';
 
   @override
-  String get gigDelDriverBringsBack => 'The driver brings it back to you.';
+  String get gigDelDriverBringsBack => 'Tài xế sẽ mang về cho bạn.';
 
   @override
-  String get gigDelCouldntLoad => 'Couldn’t load the delivery';
+  String get gigDelCouldntLoad => 'Không tải được đơn giao hàng';
 
   @override
-  String get gigDelRefuseTitle => 'Refuse this item?';
+  String get gigDelRefuseTitle => 'Từ chối món hàng này?';
 
   @override
   String get gigDelRefuseBody =>
-      'Nothing is charged and nothing is saved. Anything the sender paid by link is refunded (but the small guarantee fee). Give back any cash they handed you.';
+      'Không bị tính phí và không lưu gì cả. Số tiền người gửi trả qua liên kết sẽ được hoàn lại (trừ phí bảo đảm nhỏ). Hãy trả lại tiền mặt họ đã đưa bạn.';
 
   @override
-  String get gigDelKeepIt => 'Keep it';
+  String get gigDelKeepIt => 'Giữ lại';
 
   @override
-  String get gigDelRefuse => 'Refuse';
+  String get gigDelRefuse => 'Từ chối';
 
   @override
   String get gigDelRefusedDone =>
-      'Item refused. Nothing was charged. You’re online for the next request.';
+      'Đã từ chối món hàng. Không bị tính phí. Bạn đang trực tuyến chờ yêu cầu tiếp theo.';
 
   @override
   String get gigDelStartedDone =>
-      'Each recipient got the tracking link and their delivery code (in the app, or by SMS).';
+      'Mỗi người nhận đã nhận liên kết theo dõi và mã giao hàng (trong ứng dụng hoặc qua SMS).';
 
   @override
   String gigDelDoneOneDrop(String n, String sender) {
-    return '$n drop-off done. Proof sent to $sender. You’re online for the next request.';
+    return 'Đã giao $n điểm. Đã gửi bằng chứng cho $sender. Bạn đang trực tuyến chờ yêu cầu tiếp theo.';
   }
 
   @override
   String gigDelDoneDrops(String n, String sender) {
-    return '$n drop-offs done. Proof sent to $sender. You’re online for the next request.';
+    return 'Đã giao $n điểm. Đã gửi bằng chứng cho $sender. Bạn đang trực tuyến chờ yêu cầu tiếp theo.';
   }
 
   @override
-  String get gigDelNotHereTitle => 'Nobody here, or refused?';
+  String get gigDelNotHereTitle => 'Không có ai, hoặc bị từ chối?';
 
   @override
   String gigDelNotHereBody(String free, String sender, String fee, String how) {
-    return 'Waiting counts after $free min. If you can’t deliver, start a return to $sender. The return fee is $fee: $how. $sender must acknowledge before you go.';
+    return 'Tính phí chờ sau $free phút. Nếu không giao được, hãy bắt đầu hoàn hàng về $sender. Phí hoàn hàng là $fee: $how. $sender phải xác nhận trước khi bạn đi.';
   }
 
   @override
   String gigDelChargedWhenBack(String payer) {
-    return 'charged to $payer when it’s back';
+    return 'trừ vào $payer khi hàng về';
   }
 
   @override
-  String get gigDelFromReturnDeposit => 'paid from the sender’s return deposit';
+  String get gigDelFromReturnDeposit =>
+      'trả từ tiền đặt cọc hoàn hàng của người gửi';
 
   @override
-  String get gigDelKeepWaiting => 'Keep waiting';
+  String get gigDelKeepWaiting => 'Tiếp tục chờ';
 
   @override
-  String get gigDelStartReturn => 'Start a return';
+  String get gigDelStartReturn => 'Bắt đầu hoàn hàng';
 
   @override
   String gigDelReturnDoneBody(String sender) {
-    return '$sender gave the return code and has the parcel back. The return is in the delivery’s history with both acknowledgements.';
+    return '$sender đã đưa mã hoàn hàng và nhận lại bưu kiện. Việc hoàn hàng có trong lịch sử đơn giao cùng xác nhận của cả hai bên.';
   }
 
   @override
@@ -907,440 +907,441 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String gigDelParcelLineFragile(String type, String size, String kg) {
-    return '$type · $size · $kg kg · fragile';
+    return '$type · $size · $kg kg · dễ vỡ';
   }
 
   @override
   String gigDelFromSeal(String sender, String code) {
-    return 'From $sender · seal code $code';
+    return 'Từ $sender · mã niêm phong $code';
   }
 
   @override
   String gigDelDoneBody(String sender, String amount) {
-    return 'Proof sent to $sender. Earned $amount.';
+    return 'Đã gửi bằng chứng cho $sender. Thu nhập $amount.';
   }
 
   @override
-  String get gigDelPickUpParcel => 'Pick up the parcel';
+  String get gigDelPickUpParcel => 'Lấy bưu kiện';
 
   @override
-  String get gigDelArrivedPickup => 'I’ve arrived at the pickup';
+  String get gigDelArrivedPickup => 'Tôi đã đến điểm lấy hàng';
 
   @override
   String gigDelPickupPhotos(String n, String need) {
-    return 'Photos at pickup · $n of $need';
+    return 'Ảnh lúc lấy hàng · $n / $need';
   }
 
   @override
-  String get gigDelMatches => 'The item matches the description';
+  String get gigDelMatches => 'Món hàng khớp với mô tả';
 
   @override
-  String get gigDelMatchesSub => 'Size, weight, nothing that looks prohibited';
+  String get gigDelMatchesSub =>
+      'Kích cỡ, khối lượng, không có gì trông giống hàng cấm';
 
   @override
   String gigDelSealWritten(String code) {
-    return 'Seal code written on the parcel: $code';
+    return 'Mã niêm phong đã ghi trên bưu kiện: $code';
   }
 
   @override
-  String get gigDelSealSub => 'The recipient can check it at the door';
+  String get gigDelSealSub => 'Người nhận có thể kiểm tra tại cửa';
 
   @override
   String gigDelConfirmCash(String amount) {
-    return 'Confirm cash $amount received';
+    return 'Xác nhận đã nhận tiền mặt $amount';
   }
 
   @override
   String gigDelWaitingLinkPay(String sender, String amount) {
-    return 'Waiting for $sender to pay $amount by link';
+    return 'Đang chờ $sender trả $amount qua liên kết';
   }
 
   @override
   String get gigDelLinkFareDeposit =>
-      'The delivery and the refundable deposit, before you pick up.';
+      'Phí giao hàng và tiền đặt cọc được hoàn lại, trước khi bạn lấy hàng.';
 
   @override
-  String get gigDelLinkDeposit => 'The refundable deposit, before you pick up.';
+  String get gigDelLinkDeposit =>
+      'Tiền đặt cọc được hoàn lại, trước khi bạn lấy hàng.';
 
   @override
-  String get gigDelPaidByLink => 'Paid by link';
+  String get gigDelPaidByLink => 'Đã trả qua liên kết';
 
   @override
-  String get gigDelChargedBusiness => 'Charged to the business account';
+  String get gigDelChargedBusiness => 'Tính vào tài khoản doanh nghiệp';
 
   @override
-  String get gigDelPaidByFamily => 'Paid by Family';
+  String get gigDelPaidByFamily => 'Do Family trả';
 
   @override
-  String get gigDelPaidWallet => 'Paid with GET.wallet';
+  String get gigDelPaidWallet => 'Đã trả bằng GET.wallet';
 
   @override
-  String get gigDelCashReceived => 'Cash received';
+  String get gigDelCashReceived => 'Đã nhận tiền mặt';
 
   @override
-  String get gigDelDepositPaid => 'The sender’s deposit is paid.';
+  String get gigDelDepositPaid => 'Tiền đặt cọc của người gửi đã được trả.';
 
   @override
-  String get gigDelNothingMore => 'Nothing more to collect here.';
+  String get gigDelNothingMore => 'Không cần thu thêm gì ở đây.';
 
   @override
-  String get gigDelPayOnPhone => 'Pay on this phone';
+  String get gigDelPayOnPhone => 'Trả trên điện thoại này';
 
   @override
   String gigDelPickupWaitOver(String min, String amount, String how) {
-    return 'Waiting $min min over the free time: $amount, $how.';
+    return 'Chờ quá thời gian miễn phí $min phút: $amount, $how.';
   }
 
   @override
   String gigDelChargedTo(String payer) {
-    return 'charged to $payer';
+    return 'trừ vào $payer';
   }
 
   @override
-  String get gigDelFromSenderDeposit => 'from the sender’s deposit';
+  String get gigDelFromSenderDeposit => 'từ tiền đặt cọc của người gửi';
 
   @override
-  String get gigDelRefuseItem => 'Refuse this item';
+  String get gigDelRefuseItem => 'Từ chối món hàng này';
 
   @override
-  String get gigDelStartDelivery => 'Start delivery';
+  String get gigDelStartDelivery => 'Bắt đầu giao hàng';
 
   @override
   String gigDelDropDelivered(String name) {
-    return '$name · delivered';
+    return '$name · đã giao';
   }
 
   @override
   String gigDelDropComingBack(String name) {
-    return '$name · coming back';
+    return '$name · đang trả về';
   }
 
   @override
   String gigDelDropBack(String name) {
-    return '$name · back with the sender';
+    return '$name · đã về lại người gửi';
   }
 
   @override
   String gigDelFollowLive(String code) {
-    return 'The sender and every recipient follow it live. Seal code $code.';
+    return 'Người gửi và mọi người nhận đều theo dõi trực tiếp. Mã niêm phong $code.';
   }
 
   @override
   String gigDelArrivedAt(String name) {
-    return 'I’ve arrived · $name';
+    return 'Tôi đã đến · $name';
   }
 
   @override
   String gigDelAtDrop(String name) {
-    return 'At the drop-off · $name';
+    return 'Tại điểm giao · $name';
   }
 
   @override
   String gigDelAtDropN(String n, String name) {
-    return 'At the drop-off $n · $name';
+    return 'Tại điểm giao $n · $name';
   }
 
   @override
-  String get gigDelFare => 'Delivery fare';
+  String get gigDelFare => 'Cước giao hàng';
 
   @override
-  String get gigDelWaiting => 'Waiting';
+  String get gigDelWaiting => 'Phí chờ';
 
   @override
   String gigDelCodFor(String sender) {
-    return 'Cash on delivery for $sender';
+    return 'Thu tiền khi giao cho $sender';
   }
 
   @override
   String gigDelCollectFrom(String name) {
-    return 'Collect from $name';
+    return 'Thu từ $name';
   }
 
   @override
-  String get gigDelPayByLink => 'Pay by link';
+  String get gigDelPayByLink => 'Trả qua liên kết';
 
   @override
   String get gigDelCodCredit =>
-      'Cash COD comes off your GET.credit at once. If it can’t cover it, the recipient pays by link.';
+      'Tiền COD thu bằng tiền mặt được trừ ngay vào GET.credit của bạn. Nếu không đủ, người nhận sẽ trả qua liên kết.';
 
   @override
   String gigDelWaitOver(String min, String amount) {
-    return 'Waiting $min min over the free time: $amount.';
+    return 'Chờ quá thời gian miễn phí $min phút: $amount.';
   }
 
   @override
-  String get gigDelAllowanceUsed =>
-      'The deposit’s waiting allowance is used up';
+  String get gigDelAllowanceUsed => 'Hạn mức phí chờ từ tiền đặt cọc đã hết';
 
   @override
   String get gigDelAllowanceUsedBody =>
-      'Start a return now: you’re never left waiting unpaid.';
+      'Hãy bắt đầu hoàn hàng ngay: bạn sẽ không bao giờ phải chờ mà không được trả tiền.';
 
   @override
-  String get gigDelProof => 'Proof of delivery';
+  String get gigDelProof => 'Bằng chứng giao hàng';
 
   @override
   String gigDelCodeFrom(String name) {
-    return 'Delivery code from $name';
+    return 'Mã giao hàng từ $name';
   }
 
   @override
-  String get gigDel4Digits => '4 digits';
+  String get gigDel4Digits => '4 chữ số';
 
   @override
-  String get gigDelHandOther => 'Recipient not here: hand it to someone else';
+  String get gigDelHandOther => 'Người nhận không có mặt: giao cho người khác';
 
   @override
   String get gigDelHandOtherSub =>
-      'A guard, a neighbour, reception. Their name and a photo';
+      'Bảo vệ, hàng xóm, lễ tân. Tên và ảnh của họ';
 
   @override
-  String get gigDelHandedTo => 'Handed to (name)';
+  String get gigDelHandedTo => 'Giao cho (tên)';
 
   @override
-  String get gigDelPhotoTaken => 'Photo taken';
+  String get gigDelPhotoTaken => 'Đã chụp ảnh';
 
   @override
-  String get gigDelHandPhoto => 'Photo of the hand-over';
+  String get gigDelHandPhoto => 'Ảnh lúc bàn giao';
 
   @override
-  String get gigDelNobodyRefused => 'Nobody here / refused';
+  String get gigDelNobodyRefused => 'Không có ai / bị từ chối';
 
   @override
   String gigDelWantsBack(String name) {
-    return '$name wants to send it back';
+    return '$name muốn gửi trả lại';
   }
 
   @override
-  String get gigDelDeliveredFinish => 'Delivered · finish';
+  String get gigDelDeliveredFinish => 'Đã giao · hoàn tất';
 
   @override
-  String get gigDelDeliveredNext => 'Delivered · next drop-off';
+  String get gigDelDeliveredNext => 'Đã giao · điểm giao tiếp theo';
 
   @override
   String gigDelCouldntDeliverToTitle(String name) {
-    return 'Couldn’t deliver to $name';
+    return 'Không giao được cho $name';
   }
 
   @override
   String gigDelIsSendingBack(String name) {
-    return '$name is sending it back';
+    return '$name đang gửi trả lại';
   }
 
   @override
   String gigDelGoesBackBody(String reason, String sender, String place) {
-    return '$reason. It goes back to $sender at $place.';
+    return '$reason. Hàng được trả về $sender tại $place.';
   }
 
   @override
   String gigDelTakingBack(String sender) {
-    return 'Taking it back to $sender';
+    return 'Đang mang trả về $sender';
   }
 
   @override
   String gigDelReturnCodeFrom(String sender) {
-    return 'Return code from $sender';
+    return 'Mã hoàn hàng từ $sender';
   }
 
   @override
-  String get gigDelBackWithSenderBtn => 'Back with the sender';
+  String get gigDelBackWithSenderBtn => 'Đã trả lại người gửi';
 
   @override
   String get gigDelEveryLine =>
-      'Every line must be done before you start. Nothing is charged later to anyone without the app.';
+      'Phải hoàn tất mọi dòng trước khi bắt đầu. Không ai không dùng ứng dụng bị tính phí về sau.';
 
   @override
-  String get gigDelSupportDeciding => 'get.ride support is deciding';
+  String get gigDelSupportDeciding => 'Bộ phận hỗ trợ get.ride đang quyết định';
 
   @override
   String get gigDelSupportDecidingBody =>
-      'The sender didn’t answer in time. Support calls you; don’t keep the parcel.';
+      'Người gửi không trả lời kịp. Bộ phận hỗ trợ sẽ gọi cho bạn; đừng giữ bưu kiện.';
 
   @override
   String gigDelNoAnswer(String sender, String min) {
-    return 'No answer from $sender in $min min: get.ride support is told and decides. You don’t keep the parcel.';
+    return '$sender không trả lời trong $min phút: bộ phận hỗ trợ get.ride đã được báo và sẽ quyết định. Bạn không giữ bưu kiện.';
   }
 
   @override
-  String get gigDelStartTheReturn => 'Start the return';
+  String get gigDelStartTheReturn => 'Bắt đầu hoàn hàng';
 
   @override
   String gigDelSendBackTo(String sender) {
-    return 'Send it back to $sender';
+    return 'Gửi trả lại cho $sender';
   }
 
   @override
-  String get gigDelWhy => 'Why?';
+  String get gigDelWhy => 'Lý do?';
 
   @override
-  String get gigDelReasonWrong => 'Wrong item';
+  String get gigDelReasonWrong => 'Sai hàng';
 
   @override
-  String get gigDelReasonDamaged => 'Damaged';
+  String get gigDelReasonDamaged => 'Bị hư hỏng';
 
   @override
-  String get gigDelReasonDontWant => 'Don’t want it';
+  String get gigDelReasonDontWant => 'Không muốn nhận';
 
   @override
-  String get gigDelReasonOther => 'Other';
+  String get gigDelReasonOther => 'Khác';
 
   @override
   String gigDelYouPayReturn(String amount) {
-    return 'You pay the return: $amount';
+    return 'Bạn trả phí hoàn hàng: $amount';
   }
 
   @override
   String gigDelSenderPaysReturn(String sender, String amount) {
-    return '$sender pays the return: $amount';
+    return '$sender trả phí hoàn hàng: $amount';
   }
 
   @override
   String get gigDelAsAgreedPaid =>
-      'As agreed when the parcel was sent. Paid before it leaves.';
+      'Như đã thỏa thuận khi gửi bưu kiện. Trả trước khi hàng đi.';
 
   @override
   String gigDelAsAgreedSender(String sender) {
-    return 'As agreed when the parcel was sent. $sender confirms and pays before it leaves.';
+    return 'Như đã thỏa thuận khi gửi bưu kiện. $sender xác nhận và trả trước khi hàng đi.';
   }
 
   @override
-  String get gigDelHowYouPay => 'How you pay';
+  String get gigDelHowYouPay => 'Cách bạn trả';
 
   @override
-  String get gigDelPayNowLink => 'Pay now by link';
+  String get gigDelPayNowLink => 'Trả ngay qua liên kết';
 
   @override
-  String get gigDelCashToDriver => 'Cash to the driver';
+  String get gigDelCashToDriver => 'Tiền mặt cho tài xế';
 
   @override
   String get gigDelCashNote =>
-      'Hand the cash to the driver. The driver confirms it in the app and you confirm it on your link, so there’s a record on both sides.';
+      'Đưa tiền mặt cho tài xế. Tài xế xác nhận trong ứng dụng và bạn xác nhận trên liên kết của mình, để cả hai bên đều có ghi nhận.';
 
   @override
   String gigDelImSendingBack(String sender) {
-    return 'I’m sending it back to $sender';
+    return 'Tôi gửi trả lại cho $sender';
   }
 
   @override
   String gigDelSendBackSub(String place) {
-    return 'To $place, in the same condition I received it.';
+    return 'Đến $place, trong tình trạng như khi tôi nhận.';
   }
 
   @override
   String gigDelSendBackSubPay(String place, String amount) {
-    return 'To $place, in the same condition I received it. I pay $amount before it leaves.';
+    return 'Đến $place, trong tình trạng như khi tôi nhận. Tôi trả $amount trước khi hàng đi.';
   }
 
   @override
   String gigDelSendBackPay(String amount) {
-    return 'Send it back and pay $amount';
+    return 'Gửi trả lại và trả $amount';
   }
 
   @override
-  String get gigDelSendBack => 'Send it back';
+  String get gigDelSendBack => 'Gửi trả lại';
 
   @override
-  String get gigSetSavedTitle => 'Settings saved';
+  String get gigSetSavedTitle => 'Đã lưu cài đặt';
 
   @override
   String get gigSetSavedBody =>
-      'Your myGiG settings are saved and used from your next myGiG ride.';
+      'Cài đặt myGiG của bạn đã được lưu và áp dụng từ chuyến myGiG tiếp theo.';
 
   @override
-  String get gigSetTitle => 'myGiG settings';
+  String get gigSetTitle => 'Cài đặt myGiG';
 
   @override
-  String get gigSetSave => 'Save';
+  String get gigSetSave => 'Lưu';
 
   @override
   String get gigSetIntro =>
-      'Your own prices and display for myGiG rides. They apply to every myGiG ride you take, and passengers see them before they accept.';
+      'Giá và cách hiển thị riêng của bạn cho chuyến myGiG. Áp dụng cho mọi chuyến myGiG bạn nhận, và hành khách thấy trước khi đồng ý.';
 
   @override
   String gigSetPlan(String plan) {
-    return 'Your myGiG plan: $plan';
+    return 'Gói myGiG của bạn: $plan';
   }
 
   @override
-  String get gigSetPlanOwnRate => 'A rate get.ride set for you. ';
+  String get gigSetPlanOwnRate => 'Mức giá get.ride đặt cho bạn. ';
 
   @override
-  String get gigSetFare => 'Fare';
+  String get gigSetFare => 'Cước phí';
 
   @override
-  String get gigSetFareGetride => 'get.ride myGiG fare';
+  String get gigSetFareGetride => 'Cước myGiG của get.ride';
 
   @override
-  String get gigSetFareOwn => 'My own fare';
+  String get gigSetFareOwn => 'Cước phí riêng của tôi';
 
   @override
-  String get gigSetFareOwnSub => 'Set your own prices below';
+  String get gigSetFareOwnSub => 'Đặt giá riêng của bạn bên dưới';
 
   @override
-  String get gigSetBaseFare => 'Base fare (RM)';
+  String get gigSetBaseFare => 'Giá mở cửa (RM)';
 
   @override
-  String get gigSetPerKmRm => 'Per km (RM)';
+  String get gigSetPerKmRm => 'Mỗi km (RM)';
 
   @override
-  String get gigSetPerMinRm => 'Per minute (RM)';
+  String get gigSetPerMinRm => 'Mỗi phút (RM)';
 
   @override
-  String get gigSetMinFare => 'Minimum fare (RM)';
+  String get gigSetMinFare => 'Cước tối thiểu (RM)';
 
   @override
-  String get gigSetLugSmall => 'Small, each (RM)';
+  String get gigSetLugSmall => 'Nhỏ, mỗi kiện (RM)';
 
   @override
-  String get gigSetLugMedium => 'Medium, each (RM)';
+  String get gigSetLugMedium => 'Vừa, mỗi kiện (RM)';
 
   @override
-  String get gigSetLugLarge => 'Large, each (RM)';
+  String get gigSetLugLarge => 'Lớn, mỗi kiện (RM)';
 
   @override
-  String get gigSetFreeBags => 'Free bags';
+  String get gigSetFreeBags => 'Số túi miễn phí';
 
   @override
-  String get gigSetAmountRm => 'Amount (RM)';
+  String get gigSetAmountRm => 'Số tiền (RM)';
 
   @override
-  String get gigSetApproachFreeKm => 'Free for the first (km)';
+  String get gigSetApproachFreeKm => 'Miễn phí cho quãng đầu (km)';
 
   @override
-  String get gigSetBusyNight => 'Night (%)';
+  String get gigSetBusyNight => 'Ban đêm (%)';
 
   @override
-  String get gigSetBusyPeak => 'Peak (RM)';
+  String get gigSetBusyPeak => 'Giờ cao điểm (RM)';
 
   @override
-  String get gigSetBusyWeekend => 'Weekend (%)';
+  String get gigSetBusyWeekend => 'Cuối tuần (%)';
 
   @override
-  String get gigSetWaitFree => 'Free at the pickup (min)';
+  String get gigSetWaitFree => 'Miễn phí tại điểm đón (phút)';
 
   @override
-  String get gigSetWaitPerMin => 'Then per minute (RM)';
+  String get gigSetWaitPerMin => 'Sau đó mỗi phút (RM)';
 
   @override
-  String get gigSetFeeRm => 'Fee (RM)';
+  String get gigSetFeeRm => 'Phí (RM)';
 
   @override
-  String get gigSetHireHour => 'Per hour (RM)';
+  String get gigSetHireHour => 'Mỗi giờ (RM)';
 
   @override
-  String get gigSetHireDay => 'Per day, 10 h (RM)';
+  String get gigSetHireDay => 'Mỗi ngày, 10 giờ (RM)';
 
   @override
-  String get gigSetHireWeek => 'Per week, 5 days (RM)';
+  String get gigSetHireWeek => 'Mỗi tuần, 5 ngày (RM)';
 
   @override
-  String get gigSetHireMonth => 'Per month (RM)';
+  String get gigSetHireMonth => 'Mỗi tháng (RM)';
 
   @override
-  String get gigSetHireOvertime => 'Overtime per hour (RM)';
+  String get gigSetHireOvertime => 'Làm thêm giờ, mỗi giờ (RM)';
 
   @override
-  String get gigSetHireOvernight => 'Overnight allowance (RM)';
+  String get gigSetHireOvernight => 'Phụ cấp qua đêm (RM)';
 
   @override
   String gigSetFareLimits(
@@ -1350,63 +1351,62 @@ class AppLocalizationsVi extends AppLocalizations {
     String perMin,
     String min,
   ) {
-    return 'Allowed by get.ride: base up to $base, per km $perKmMin to $perKmMax, per minute up to $perMin, minimum up to $min.';
+    return 'get.ride cho phép: giá mở cửa tối đa $base, mỗi km từ $perKmMin đến $perKmMax, mỗi phút tối đa $perMin, tối thiểu tối đa $min.';
   }
 
   @override
   String gigSetFareFixed(String fare) {
-    return 'Your partner type uses the fare set by get.ride: $fare.';
+    return 'Loại đối tác của bạn dùng cước do get.ride đặt: $fare.';
   }
 
   @override
-  String get gigSetLuggage => 'Luggage charges';
+  String get gigSetLuggage => 'Phí hành lý';
 
   @override
   String gigSetLugNote(String amount) {
-    return 'Set a size to 0 to carry it free. Free bags are taken off the cheapest sizes first. At most $amount a bag (set by get.ride).';
+    return 'Đặt một cỡ về 0 để chở miễn phí. Túi miễn phí được trừ vào cỡ rẻ nhất trước. Tối đa $amount mỗi túi (do get.ride quy định).';
   }
 
   @override
-  String get gigSetApproach => 'Coming to the pickup';
+  String get gigSetApproach => 'Đến điểm đón';
 
   @override
   String get gigSetApproachOff =>
-      'get.ride doesn’t allow a charge for coming to the pickup here.';
+      'Tại đây get.ride không cho phép tính phí đến điểm đón.';
 
   @override
   String get gigSetApproachIntro =>
-      'When the pickup isn’t where you are, you can charge for driving there.';
+      'Khi điểm đón không phải nơi bạn đang ở, bạn có thể tính phí lái xe đến đó.';
 
   @override
-  String get gigSetApproachNone => 'No charge';
+  String get gigSetApproachNone => 'Không tính phí';
 
   @override
-  String get gigSetApproachNoneSub => 'Drive to the pickup for free';
+  String get gigSetApproachNoneSub => 'Đến điểm đón miễn phí';
 
   @override
-  String get gigSetApproachPerKm => 'Per km';
+  String get gigSetApproachPerKm => 'Mỗi km';
 
   @override
   String get gigSetApproachPerKmSub =>
-      'A price for each km you drive to the pickup';
+      'Một mức giá cho mỗi km bạn lái đến điểm đón';
 
   @override
-  String get gigSetApproachFixed => 'Fixed amount';
+  String get gigSetApproachFixed => 'Số tiền cố định';
 
   @override
-  String get gigSetApproachFixedSub => 'One amount, whatever the distance';
+  String get gigSetApproachFixedSub => 'Một số tiền, bất kể quãng đường';
 
   @override
   String gigSetApproachMax(String amount) {
-    return 'Up to $amount per ride (set by get.ride). You can switch it off for any ride before you send it.';
+    return 'Tối đa $amount mỗi chuyến (do get.ride quy định). Bạn có thể tắt cho bất kỳ chuyến nào trước khi gửi.';
   }
 
   @override
-  String get gigSetBusy => 'Busy times';
+  String get gigSetBusy => 'Giờ cao điểm';
 
   @override
-  String get gigSetBusyOff =>
-      'get.ride has busy-time extras switched off here.';
+  String get gigSetBusyOff => 'Tại đây get.ride đã tắt phụ phí giờ cao điểm.';
 
   @override
   String gigSetBusyNote(
@@ -1417,997 +1417,996 @@ class AppLocalizationsVi extends AppLocalizations {
     String pct,
     String amount,
   ) {
-    return 'Night $nightFrom to $nightTo, peak $peakFrom to $peakTo (set by get.ride). Up to $pct% or $amount.';
+    return 'Ban đêm $nightFrom đến $nightTo, cao điểm $peakFrom đến $peakTo (do get.ride quy định). Tối đa $pct% hoặc $amount.';
   }
 
   @override
-  String get gigSetBusyOffNote => 'Off: the same price all day.';
+  String get gigSetBusyOffNote => 'Tắt: cùng một giá cả ngày.';
 
   @override
-  String get gigSetWaiting => 'Waiting';
+  String get gigSetWaiting => 'Chờ';
 
   @override
-  String get gigSetWaitOffNote => 'Off: waiting is free.';
+  String get gigSetWaitOffNote => 'Tắt: chờ miễn phí.';
 
   @override
-  String get gigSetWaitGetride => 'get.ride waiting charge';
+  String get gigSetWaitGetride => 'Phí chờ của get.ride';
 
   @override
   String gigSetWaitRate(String free, String rate) {
-    return '$free min free, then $rate a minute';
+    return 'Miễn phí $free phút, sau đó $rate mỗi phút';
   }
 
   @override
   String gigSetWaitRateFull(String free, String rate) {
-    return '$free min free, then $rate a minute.';
+    return 'Miễn phí $free phút, sau đó $rate mỗi phút.';
   }
 
   @override
-  String get gigSetWaitOwn => 'My own waiting charge';
+  String get gigSetWaitOwn => 'Phí chờ riêng của tôi';
 
   @override
-  String get gigSetWaitOwnSub => 'Set your own below';
+  String get gigSetWaitOwnSub => 'Đặt mức riêng của bạn bên dưới';
 
   @override
   String gigSetWaitLimit(String amount) {
-    return 'Allowed by get.ride: up to $amount a minute.';
+    return 'get.ride cho phép: tối đa $amount mỗi phút.';
   }
 
   @override
   String get gigSetWaitStops =>
-      'Every minute waited at a stop is charged too. Cash and link passengers pay it at the end with the fare.';
+      'Mỗi phút chờ tại điểm dừng cũng được tính phí. Hành khách trả tiền mặt hoặc qua liên kết sẽ trả vào cuối cùng với cước phí.';
 
   @override
-  String get gigSetNoShow => 'No-show fee';
+  String get gigSetNoShow => 'Phí khách không đến';
 
   @override
   String gigSetNoShowMax(String amount) {
-    return 'Up to $amount (set by get.ride).';
+    return 'Tối đa $amount (do get.ride quy định).';
   }
 
   @override
-  String get gigSetCancel => 'Cancellation fee';
+  String get gigSetCancel => 'Phí hủy chuyến';
 
   @override
-  String get gigSetCancelOff =>
-      'get.ride has cancellation fees switched off for myGiG.';
+  String get gigSetCancelOff => 'get.ride đã tắt phí hủy chuyến cho myGiG.';
 
   @override
   String gigSetCancelNote(String min, String amount) {
-    return 'When the passenger cancels more than $min min after accepting. Up to $amount (set by get.ride).';
+    return 'Khi hành khách hủy sau khi đồng ý hơn $min phút. Tối đa $amount (do get.ride quy định).';
   }
 
   @override
-  String get gigSetFeesWho => 'Who can be charged these fees';
+  String get gigSetFeesWho => 'Ai có thể bị tính các phí này';
 
   @override
   String get gigSetFeesWhoBody =>
-      'Only registered passengers paying in the app (GET.wallet, Family or business). Passengers without the app, or paying cash or by link, can’t be charged after the fact, so they never get a cancellation or no-show fee.';
+      'Chỉ hành khách đã đăng ký trả trong ứng dụng (GET.wallet, Family hoặc doanh nghiệp). Hành khách không dùng ứng dụng, hoặc trả tiền mặt hay qua liên kết, không thể bị tính phí về sau, nên họ không bao giờ chịu phí hủy hay phí không đến.';
 
   @override
-  String get gigSetBlocked => 'Blocked numbers';
+  String get gigSetBlocked => 'Số đã chặn';
 
   @override
-  String get gigSetBlockedNone => 'No blocked numbers.';
+  String get gigSetBlockedNone => 'Không có số nào bị chặn.';
 
   @override
-  String get gigSetBlockedSub => 'No myGiG rides from this number';
+  String get gigSetBlockedSub => 'Không nhận chuyến myGiG từ số này';
 
   @override
-  String get gigSetUnblock => 'Unblock';
+  String get gigSetUnblock => 'Bỏ chặn';
 
   @override
-  String get gigSetPriceShows => 'How the price shows';
+  String get gigSetPriceShows => 'Cách hiển thị giá';
 
   @override
-  String get gigSetShowTax => 'Show service tax as its own line';
+  String get gigSetShowTax => 'Hiện thuế dịch vụ thành dòng riêng';
 
   @override
   String get gigSetShowTaxSub =>
-      'Off: one price that includes the tax. The tax is still charged and recorded.';
+      'Tắt: một giá đã gồm thuế. Thuế vẫn được thu và ghi nhận.';
 
   @override
-  String get gigSetRoundUp => 'Round up to whole ringgit';
+  String get gigSetRoundUp => 'Làm tròn lên thành ringgit chẵn';
 
   @override
-  String get gigSetRoundUpOn => 'RM16.37 shows as RM17';
+  String get gigSetRoundUpOn => 'RM16.37 hiện thành RM17';
 
   @override
-  String get gigSetRoundUpOff => 'Off: RM16.37 shows as RM16.37';
+  String get gigSetRoundUpOff => 'Tắt: RM16.37 hiện thành RM16.37';
 
   @override
-  String get gigSetExample => 'Example: a 6.6 km trip, about 16 min';
+  String get gigSetExample => 'Ví dụ: chuyến 6.6 km, khoảng 16 phút';
 
   @override
-  String get gigSetServiceTax => 'Service tax';
+  String get gigSetServiceTax => 'Thuế dịch vụ';
 
   @override
-  String get gigSetRoundedUp => 'Rounded up';
+  String get gigSetRoundedUp => 'Làm tròn lên';
 
   @override
-  String get gigSetIncludesTax => 'Price includes service tax';
+  String get gigSetIncludesTax => 'Giá đã gồm thuế dịch vụ';
 
   @override
-  String get gigSetPassengerPays => 'Passenger pays';
+  String get gigSetPassengerPays => 'Hành khách trả';
 
   @override
   String gigSetFrom(String amount) {
-    return 'from $amount';
+    return 'từ $amount';
   }
 
   @override
   String gigSetUpTo(String amount) {
-    return 'up to $amount';
+    return 'đến $amount';
   }
 
   @override
-  String get gigSetHire => 'Hire by time';
+  String get gigSetHire => 'Thuê theo thời gian';
 
   @override
   String get gigSetHireIntro =>
-      'What you offer, and your rates. Passengers hire you by the hour, day, week or month.';
+      'Những gì bạn cung cấp và giá của bạn. Hành khách thuê bạn theo giờ, ngày, tuần hoặc tháng.';
 
   @override
-  String get gigSetHireGetride => 'get.ride hire rates';
+  String get gigSetHireGetride => 'Giá thuê của get.ride';
 
   @override
-  String get gigSetHireOwn => 'My own hire rates';
+  String get gigSetHireOwn => 'Giá thuê riêng của tôi';
 
   @override
-  String get gigSetHireOwnSub => 'Set them below';
+  String get gigSetHireOwnSub => 'Đặt ở bên dưới';
 
   @override
   String gigSetHireLimits(String hour, String day, String week, String month) {
-    return 'Allowed by get.ride: an hour $hour, a day $day, a week $week, a month $month. km included, the extra km price and the limits are set by get.ride.';
+    return 'get.ride cho phép: mỗi giờ $hour, mỗi ngày $day, mỗi tuần $week, mỗi tháng $month. Số km bao gồm, giá km thêm và các giới hạn do get.ride quy định.';
   }
 
   @override
-  String get gigSetNeedWeekdays => 'Choose the working days.';
+  String get gigSetNeedWeekdays => 'Chọn ngày làm việc.';
 
   @override
   String get gigSetLinkNeedsPhoneBooking =>
-      'Paying by link needs the passenger’s phone: they pay before the booking is confirmed.';
+      'Trả qua liên kết cần số điện thoại hành khách: họ trả trước khi đặt chuyến được xác nhận.';
 
   @override
-  String get gigSetBlockedNumberDot => 'You blocked this number.';
+  String get gigSetBlockedNumberDot => 'Bạn đã chặn số này.';
 
   @override
-  String get gigSetLinkNeedsPhone => 'Pay by link needs the passenger’s phone.';
+  String get gigSetLinkNeedsPhone =>
+      'Trả qua liên kết cần số điện thoại hành khách.';
 
   @override
-  String get gigSetEnterPhone => 'Enter the passenger’s phone number.';
+  String get gigSetEnterPhone => 'Nhập số điện thoại hành khách.';
 
   @override
-  String get gigSetFinishPhone => 'Finish the phone number, or clear it.';
+  String get gigSetFinishPhone => 'Nhập đủ số điện thoại, hoặc xóa đi.';
 
   @override
-  String get gigSetEnterName =>
-      'Enter the passenger’s name: this number isn’t registered.';
+  String get gigSetEnterName => 'Nhập tên hành khách: số này chưa đăng ký.';
 
   @override
-  String get gigSetPricing => 'Working out the price…';
+  String get gigSetPricing => 'Đang tính giá…';
 
   @override
-  String get gigSetChooseWay => 'Choose how the passenger accepts the fare.';
+  String get gigSetChooseWay => 'Chọn cách hành khách đồng ý cước phí.';
 
   @override
-  String get gigSetCurrentLocation => 'Current location';
+  String get gigSetCurrentLocation => 'Vị trí hiện tại';
 
   @override
-  String get gigSetSearchPlace => 'Search another place';
+  String get gigSetSearchPlace => 'Tìm nơi khác';
 
   @override
   String get gigSetSearchPlaceSub =>
-      'For example, meeting the passenger at a mall entrance';
+      'Ví dụ: gặp hành khách ở lối vào trung tâm thương mại';
 
   @override
-  String get gigSetPickupLocation => 'Pickup location';
+  String get gigSetPickupLocation => 'Vị trí đón';
 
   @override
-  String get gigSetWhereTo => 'Where to?';
+  String get gigSetWhereTo => 'Đi đâu?';
 
   @override
-  String get gigSetAddAStop => 'Add a stop';
+  String get gigSetAddAStop => 'Thêm điểm dừng';
 
   @override
-  String get gigSetAsDirected => 'No drop-off · as directed';
+  String get gigSetAsDirected => 'Không có điểm trả · theo chỉ dẫn';
 
   @override
-  String get gigSetDemoPassenger => 'myGiG passenger';
+  String get gigSetDemoPassenger => 'Hành khách myGiG';
 
   @override
-  String get gigSetDemoTitle => 'Accepted (demo)';
+  String get gigSetDemoTitle => 'Đã đồng ý (bản demo)';
 
   @override
   String gigSetDemoBody(String name, String amount) {
-    return '$name accepted $amount. In the demo nothing is sent or texted; the trip now plays out on this phone.';
+    return '$name đã đồng ý $amount. Trong bản demo không có gì được gửi hay nhắn tin; chuyến đi giờ diễn ra trên điện thoại này.';
   }
 
   @override
   String get gigSetSearchOrTap =>
-      'Search, or tap the map where the passenger is going.';
+      'Tìm kiếm, hoặc chạm vào bản đồ nơi hành khách muốn đến.';
 
   @override
-  String get gigSetOrHire => 'Or hire by time';
+  String get gigSetOrHire => 'Hoặc thuê theo thời gian';
 
   @override
-  String get gigSetFindingYou => 'Finding where you are…';
+  String get gigSetFindingYou => 'Đang tìm vị trí của bạn…';
 
   @override
-  String get gigSetPickupHere => 'Pickup · your current location';
+  String get gigSetPickupHere => 'Điểm đón · vị trí hiện tại của bạn';
 
   @override
-  String get gigSetPickup => 'Pickup';
+  String get gigSetPickup => 'Điểm đón';
 
   @override
-  String get gigSetChangePickup => 'Change pickup';
+  String get gigSetChangePickup => 'Đổi điểm đón';
 
   @override
   String gigSetNoPickupsAt(String place) {
-    return 'No myGiG pickups at $place';
+    return 'Không đón myGiG tại $place';
   }
 
   @override
   String gigSetNoDropsAt(String place) {
-    return 'No myGiG drop-offs at $place';
+    return 'Không trả khách myGiG tại $place';
   }
 
   @override
   String gigSetPlaceProblem(String reason) {
-    return '$reason Change it, or ask the passenger to book in the app.';
+    return '$reason Hãy đổi địa điểm, hoặc nhờ hành khách đặt trong ứng dụng.';
   }
 
   @override
   String gigSetStopN(String n) {
-    return 'Stop $n';
+    return 'Điểm dừng $n';
   }
 
   @override
   String gigSetRemoveStop(String n) {
-    return 'Remove stop $n';
+    return 'Xóa điểm dừng $n';
   }
 
   @override
-  String get gigSetDirectedSub => 'The passenger tells you where to go';
+  String get gigSetDirectedSub => 'Hành khách chỉ cho bạn nơi cần đến';
 
   @override
-  String get gigSetDropOff => 'Drop-off';
+  String get gigSetDropOff => 'Điểm trả';
 
   @override
-  String get gigSetChangeDrop => 'Change drop-off';
+  String get gigSetChangeDrop => 'Đổi điểm trả';
 
   @override
-  String get gigSetAddStop => 'Add stop';
+  String get gigSetAddStop => 'Thêm điểm dừng';
 
   @override
   String gigSetMaxStops(String n) {
-    return 'Up to $n stops.';
+    return 'Tối đa $n điểm dừng.';
   }
 
   @override
-  String get gigSetRoundTrip => 'Round trip';
+  String get gigSetRoundTrip => 'Khứ hồi';
 
   @override
-  String get gigSetRoundTripSub => 'Back to the pickup at the end';
+  String get gigSetRoundTripSub => 'Quay về điểm đón khi kết thúc';
 
   @override
   String gigSetLongRound(String min) {
-    return 'Long round trip: about $min min';
+    return 'Chuyến khứ hồi dài: khoảng $min phút';
   }
 
   @override
   String get gigSetLongRoundSub =>
-      'Hourly hire may suit better: the passenger keeps you by the hour.';
+      'Thuê theo giờ có thể phù hợp hơn: hành khách giữ bạn theo giờ.';
 
   @override
-  String get gigSetSwitch => 'Switch';
+  String get gigSetSwitch => 'Chuyển';
 
   @override
-  String get gigSetFindingRoute => 'Finding the route…';
+  String get gigSetFindingRoute => 'Đang tìm tuyến đường…';
 
   @override
   String gigSetKmIncluded(String km, String length) {
-    return '$km km included · $length';
+    return 'Gồm $km km · $length';
   }
 
   @override
   String gigSetHoursShort(String n) {
-    return '$n h';
+    return '$n giờ';
   }
 
   @override
   String gigSetDaysN(String n) {
-    return '$n days';
+    return '$n ngày';
   }
 
   @override
   String gigSetKmMin(String km, String min) {
-    return '$km km · $min min';
+    return '$km km · $min phút';
   }
 
   @override
-  String get gigSetGuardTitle => 'Much higher than the app price';
+  String get gigSetGuardTitle => 'Cao hơn nhiều so với giá trong ứng dụng';
 
   @override
   String gigSetGuardBody(String amount) {
-    return 'The same trip is about $amount in the get.ride app. The passenger sees that price too.';
+    return 'Cùng chuyến đi này trong ứng dụng get.ride khoảng $amount. Hành khách cũng thấy giá đó.';
   }
 
   @override
-  String get gigSetChargeApproach => 'Charge for coming to the pickup';
+  String get gigSetChargeApproach => 'Tính phí đến điểm đón';
 
   @override
   String gigSetApproachLine(String km, String amount) {
-    return '$km km from where you are · $amount';
+    return '$km km từ vị trí của bạn · $amount';
   }
 
   @override
   String get gigSetFixedHire =>
-      'A fixed package price. Overtime and extra km are added at the end of each day; tolls and parking too.';
+      'Giá trọn gói cố định. Phí làm thêm giờ và km thêm được cộng vào cuối mỗi ngày; cả phí cầu đường và đỗ xe.';
 
   @override
   String get gigSetFixedTrip =>
-      'A fixed price for the passenger. Tolls and parking are added at the end.';
+      'Giá cố định cho hành khách. Phí cầu đường và đỗ xe được cộng vào cuối chuyến.';
 
   @override
-  String get gigSetPassengers => 'Passengers';
+  String get gigSetPassengers => 'Hành khách';
 
   @override
-  String get gigSetLuggageTitle => 'Luggage';
+  String get gigSetLuggageTitle => 'Hành lý';
 
   @override
   String gigSetBagsFree(String n) {
-    return '$n free · ';
+    return '$n miễn phí · ';
   }
 
   @override
   String gigSetBagEach(String amount) {
-    return '+$amount each';
+    return '+$amount mỗi kiện';
   }
 
   @override
-  String get gigSetBagFree => 'Free';
+  String get gigSetBagFree => 'Miễn phí';
 
   @override
-  String get gigSetPassenger => 'Passenger';
+  String get gigSetPassenger => 'Hành khách';
 
   @override
-  String get gigSetPhoneRequired => 'Phone required';
+  String get gigSetPhoneRequired => 'Bắt buộc có số điện thoại';
 
   @override
-  String get gigSetPhoneOptional => 'Phone optional';
+  String get gigSetPhoneOptional => 'Số điện thoại không bắt buộc';
 
   @override
-  String get gigSetPhone => 'Phone';
+  String get gigSetPhone => 'Điện thoại';
 
   @override
-  String get gigSetPhoneOpt => 'Phone (optional)';
+  String get gigSetPhoneOpt => 'Điện thoại (không bắt buộc)';
 
   @override
-  String get gigSetUse => 'Use';
+  String get gigSetUse => 'Dùng';
 
   @override
-  String get gigSetNameRequired => 'Passenger name (required)';
+  String get gigSetNameRequired => 'Tên hành khách (bắt buộc)';
 
   @override
-  String get gigSetPayment => 'Payment';
+  String get gigSetPayment => 'Thanh toán';
 
   @override
   String gigSetPaidBy(String name) {
-    return 'Paid by $name';
+    return 'Do $name trả';
   }
 
   @override
   String gigSetFamilyBody(String name, String left) {
-    return 'From $name’s GET.wallet, within the passenger’s Family limit$left. They accept in the app.';
+    return 'Từ GET.wallet của $name, trong hạn mức Family của hành khách$left. Họ đồng ý trong ứng dụng.';
   }
 
   @override
   String gigSetFamilyLeft(String amount) {
-    return ' ($amount left this month)';
+    return ' (còn $amount tháng này)';
   }
 
   @override
-  String get gigSetBusiness => 'Business';
+  String get gigSetBusiness => 'Doanh nghiệp';
 
   @override
   String get gigSetBusinessBody =>
-      'Charged to the business account, on its own settlement.';
+      'Tính vào tài khoản doanh nghiệp, theo kỳ quyết toán riêng của tài khoản đó.';
 
   @override
   String get gigSetLinkNote =>
-      'The passenger pays on their phone by card, FPX or DuitNow when the trip ends. If they don’t, take cash.';
+      'Hành khách trả trên điện thoại bằng thẻ, FPX hoặc DuitNow khi chuyến đi kết thúc. Nếu họ không trả, hãy thu tiền mặt.';
 
   @override
-  String get gigSetNotOffered => 'Not offered';
+  String get gigSetNotOffered => 'Không cung cấp';
 
   @override
-  String get gigSetHowAccept => 'How they accept the fare';
+  String get gigSetHowAccept => 'Cách họ đồng ý cước phí';
 
   @override
   String get gigSetNoPhoneNote =>
-      'With no phone, the fare can only be shown on this phone, and no receipt or trip link is sent.';
+      'Không có số điện thoại, cước phí chỉ có thể hiện trên điện thoại này, và không có biên lai hay liên kết chuyến đi nào được gửi.';
 
   @override
-  String get gigSetQuickTrips => 'Quick trips';
+  String get gigSetQuickTrips => 'Chuyến nhanh';
 
   @override
-  String get gigSetChecking => 'Checking when the number is complete…';
+  String get gigSetChecking => 'Đang kiểm tra khi số điện thoại đầy đủ…';
 
   @override
-  String get gigSetBlockedNumber => 'You blocked this number';
+  String get gigSetBlockedNumber => 'Bạn đã chặn số này';
 
   @override
-  String get gigSetRegistered => 'Registered passenger';
+  String get gigSetRegistered => 'Hành khách đã đăng ký';
 
   @override
-  String get gigSetNotRegistered => 'Not registered';
+  String get gigSetNotRegistered => 'Chưa đăng ký';
 
   @override
   String gigSetRepeat(String n) {
-    return '$n myGiG rides from this number this week';
+    return '$n chuyến myGiG từ số này trong tuần này';
   }
 
   @override
   String get gigSetRepeatBody =>
-      'get.ride shows this to the admin. A regular passenger can book you in the app with your QR.';
+      'get.ride hiển thị thông tin này cho quản trị viên. Hành khách quen có thể đặt bạn trong ứng dụng bằng mã QR của bạn.';
 
   @override
-  String get gigSetFewer => 'Fewer';
+  String get gigSetFewer => 'Ít hơn';
 
   @override
-  String get gigSetMore => 'More';
+  String get gigSetMore => 'Nhiều hơn';
 
   @override
-  String get gigSetChooseAccept => 'Choose how they accept';
+  String get gigSetChooseAccept => 'Chọn cách họ đồng ý';
 
   @override
   String gigSetSendBooking(String when) {
-    return 'Send booking for $when';
+    return 'Gửi đặt chuyến cho $when';
   }
 
   @override
-  String get gigSetSendToTheirApp => 'Send to their app';
+  String get gigSetSendToTheirApp => 'Gửi đến ứng dụng của họ';
 
   @override
   String gigSetSendToNamedApp(String name) {
-    return 'Send to $name’s app';
+    return 'Gửi đến ứng dụng của $name';
   }
 
   @override
-  String get gigSetSendWhatsApp => 'Send WhatsApp link';
+  String get gigSetSendWhatsApp => 'Gửi liên kết WhatsApp';
 
   @override
-  String get gigSetSendSms => 'Send SMS link';
+  String get gigSetSendSms => 'Gửi liên kết SMS';
 
   @override
-  String get gigSetShowPassenger => 'Show the passenger';
+  String get gigSetShowPassenger => 'Cho hành khách xem';
 
   @override
-  String get gigSetStopOne => '1 stop';
+  String get gigSetStopOne => '1 điểm dừng';
 
   @override
   String gigSetStopsN(String n) {
-    return '$n stops';
+    return '$n điểm dừng';
   }
 
   @override
-  String get gigSetRoundTripLower => 'round trip';
+  String get gigSetRoundTripLower => 'khứ hồi';
 
   @override
-  String get gigSetHoursADay => 'Hours a day';
+  String get gigSetHoursADay => 'Số giờ mỗi ngày';
 
   @override
   String gigSetHoursN(String n) {
-    return '$n hours';
+    return '$n giờ';
   }
 
   @override
-  String get gigSetWorkingDays => 'Working days';
+  String get gigSetWorkingDays => 'Ngày làm việc';
 
   @override
-  String get gigSetHoursLabel => 'Hours';
+  String get gigSetHoursLabel => 'Số giờ';
 
   @override
-  String get gigSetDaysInRow => 'Days in a row';
+  String get gigSetDaysInRow => 'Số ngày liên tiếp';
 
   @override
-  String get gigSetWeeks => 'Weeks';
+  String get gigSetWeeks => 'Số tuần';
 
   @override
-  String get gigSetMonths => 'Months';
+  String get gigSetMonths => 'Số tháng';
 
   @override
-  String get gigSetOvernight => 'Overnight trip';
+  String get gigSetOvernight => 'Chuyến qua đêm';
 
   @override
   String gigSetOvernightSub(String amount) {
-    return '$amount a night for your stay away from home';
+    return '$amount mỗi đêm cho thời gian bạn ở xa nhà';
   }
 
   @override
   String get gigSetHolidays =>
-      'Public holidays in the period are skipped (set by get.ride).';
+      'Các ngày lễ trong thời gian này được bỏ qua (do get.ride quy định).';
 
   @override
   String gigSetIncludesKmFuel(String km) {
-    return 'Includes $km km and fuel. ';
+    return 'Gồm $km km và nhiên liệu. ';
   }
 
   @override
   String gigSetAfterThat(String overtime, String extraKm) {
-    return 'After that: overtime $overtime an hour, extra km $extraKm.';
+    return 'Sau đó: làm thêm giờ $overtime mỗi giờ, km thêm $extraKm.';
   }
 
   @override
-  String get gigSetEveryDay => ' You drive every day of the booking.';
+  String get gigSetEveryDay => ' Bạn lái mỗi ngày trong thời gian đặt.';
 
   @override
-  String get gigSetNow => 'Now';
+  String get gigSetNow => 'Bây giờ';
 
   @override
-  String get gigSetLater => 'Later';
+  String get gigSetLater => 'Để sau';
 
   @override
-  String get gigSetStartsOn => 'Starts on';
+  String get gigSetStartsOn => 'Bắt đầu từ';
 
   @override
-  String get gigSetOtherDate => 'Other date';
+  String get gigSetOtherDate => 'Ngày khác';
 
   @override
-  String get gigSetStartDate => 'Start date';
+  String get gigSetStartDate => 'Ngày bắt đầu';
 
   @override
-  String get gigSetDayPassed => 'That day has passed. Choose a later date.';
+  String get gigSetDayPassed => 'Ngày đó đã qua. Hãy chọn ngày sau.';
 
   @override
   String gigSetAheadDays(String n) {
-    return 'Bookings go up to $n days ahead.';
+    return 'Có thể đặt trước tối đa $n ngày.';
   }
 
   @override
-  String get gigSetStartTime => 'Start time';
+  String get gigSetStartTime => 'Giờ bắt đầu';
 
   @override
   String gigSetTermsFrom(String when) {
-    return 'from $when';
+    return 'từ $when';
   }
 
   @override
   String gigSetTermsIncludes(String km) {
-    return 'Includes $km km. Overtime and extra km are added each day.';
+    return 'Gồm $km km. Phí làm thêm giờ và km thêm được cộng mỗi ngày.';
   }
 
   @override
-  String get gigSetTermsByLink => ' by link';
+  String get gigSetTermsByLink => ' qua liên kết';
 
   @override
   String gigSetTermsDeposit(String amount, String how, String balance) {
-    return 'Deposit $amount now$how; the balance $balance before day 1.';
+    return 'Đặt cọc $amount ngay$how; phần còn lại $balance trước ngày 1.';
   }
 
   @override
   String gigSetTermsFull(String amount, String how) {
-    return '$amount in full now$how.';
+    return 'Trả đủ $amount ngay$how.';
   }
 
   @override
   String gigSetTermsLinkFirst(String amount) {
-    return '$amount by link now: the booking is confirmed once it is paid.';
+    return '$amount qua liên kết ngay: đặt chuyến được xác nhận khi đã thanh toán.';
   }
 
   @override
   String gigSetTermsStart(String amount) {
-    return '$amount is charged when your driver starts.';
+    return '$amount được tính khi tài xế của bạn bắt đầu.';
   }
 
   @override
   String get gigSetTermsBusiness =>
-      'On your business account’s monthly invoice.';
+      'Trong hóa đơn hằng tháng của tài khoản doanh nghiệp.';
 
   @override
-  String get gigSetTermsMygig => 'Paid as a myGiG ride.';
+  String get gigSetTermsMygig => 'Trả như một chuyến myGiG.';
 
   @override
   String gigSetTermsFreeCancel(String when) {
-    return 'Free to cancel until $when; after that what you paid now is kept.';
+    return 'Hủy miễn phí đến $when; sau đó số tiền bạn đã trả sẽ không được hoàn.';
   }
 
   @override
-  String get gigSetNotOfferedTitle => 'myGiG isn’t offered here';
+  String get gigSetNotOfferedTitle => 'myGiG không có ở đây';
 
   @override
   String get gigSetNotOfferedBody =>
-      'myGiG isn’t offered for your Partner Service type here.';
+      'myGiG không có ở đây cho loại Dịch vụ Đối tác của bạn.';
 
   @override
   String get gigSetSheetIntro =>
-      'A passenger stopped you. Do they have the get.ride app with them?';
+      'Một hành khách vẫy bạn. Họ có ứng dụng get.ride không?';
 
   @override
-  String get gigSetSheetQr => 'Yes, show my booking QR';
+  String get gigSetSheetQr => 'Có, hiện mã QR đặt chuyến của tôi';
 
   @override
-  String get gigSetSheetQrSub => 'They scan it and book you in their app';
+  String get gigSetSheetQrSub => 'Họ quét và đặt bạn trong ứng dụng của họ';
 
   @override
-  String get gigSetSheetEnter => 'No, I\'ll enter the trip';
+  String get gigSetSheetEnter => 'Không, tôi sẽ nhập chuyến đi';
 
   @override
-  String get gigSetSheetEnterSub => 'Set the trip and send them the fare';
+  String get gigSetSheetEnterSub => 'Đặt chuyến đi và gửi cước phí cho họ';
 
   @override
-  String get gigSetSheetDelivery => 'A delivery';
+  String get gigSetSheetDelivery => 'Giao hàng';
 
   @override
-  String get gigSetSheetDeliverySub => 'Take a parcel to one or more people';
+  String get gigSetSheetDeliverySub => 'Mang bưu kiện đến một hoặc nhiều người';
 
   @override
-  String get gigSetSheetDeliverySettings => 'Delivery settings';
+  String get gigSetSheetDeliverySettings => 'Cài đặt giao hàng';
 
   @override
   String get gigSetSheetDeliverySettingsSub =>
-      'Your rates, what you carry, waiting, returns';
+      'Giá của bạn, hàng bạn chở, chờ, hoàn hàng';
 
   @override
   String get gigSetSheetSettingsSub =>
-      'Fare, luggage, busy times, waiting, no-show';
+      'Cước phí, hành lý, giờ cao điểm, chờ, khách không đến';
 
   @override
-  String get gigSetTodayOff => ' · Off for you';
+  String get gigSetTodayOff => ' · Đã tắt cho bạn';
 
   @override
   String gigSetTodayPass(String date) {
-    return ' · Pass until $date';
+    return ' · Vé đến $date';
   }
 
   @override
-  String get gigSetTodayNoPass => ' · No pass';
+  String get gigSetTodayNoPass => ' · Không có vé';
 
   @override
-  String get gigSetPassReady => 'myGiG pass ready';
+  String get gigSetPassReady => 'Vé myGiG đã sẵn sàng';
 
   @override
   String gigSetPassPaid(String amount, String until, String time) {
-    return '$amount paid. Take myGiG rides until $until$time.';
+    return 'Đã trả $amount. Nhận chuyến myGiG đến $until$time.';
   }
 
   @override
-  String get gigSetPassPeriodEnd => 'the end of the period';
+  String get gigSetPassPeriodEnd => 'cuối kỳ';
 
   @override
-  String get gigSetPassMidnight => ', 11:59 pm';
+  String get gigSetPassMidnight => ', 23:59';
 
   @override
-  String get gigSetPassTitle => 'myGiG pass';
+  String get gigSetPassTitle => 'Vé myGiG';
 
   @override
-  String get gigSetPassNeed => 'To take myGiG rides you need a pass.';
+  String get gigSetPassNeed => 'Bạn cần vé để nhận chuyến myGiG.';
 
   @override
   String gigSetPassFor(String length) {
-    return 'for $length';
+    return 'trong $length';
   }
 
   @override
   String get gigSetPassBody =>
-      'As many myGiG rides as you like until it ends. Daily limit and other rules still apply.';
+      'Nhận bao nhiêu chuyến myGiG tùy thích đến khi hết hạn. Giới hạn hằng ngày và các quy định khác vẫn áp dụng.';
 
   @override
-  String get gigSetPassOwnRate => ' This is a rate get.ride set for you.';
+  String get gigSetPassOwnRate => ' Đây là mức giá get.ride đặt cho bạn.';
 
   @override
   String gigSetPassGet(String amount) {
-    return 'Get pass · $amount';
+    return 'Mua vé · $amount';
   }
 
   @override
-  String get gigSetHotspotsTitle => 'myGiG hotspots';
+  String get gigSetHotspotsTitle => 'Điểm nóng myGiG';
 
   @override
-  String get gigSetWhereAreYou => 'Where are you?';
+  String get gigSetWhereAreYou => 'Bạn đang ở đâu?';
 
   @override
   String get gigSetTurnOnLocation =>
-      'Turn on location to see where myGiG passengers wave near you.';
+      'Bật vị trí để xem hành khách myGiG vẫy xe ở đâu gần bạn.';
 
   @override
-  String get gigSetHotspotsOff => 'Hotspots aren’t shown here';
+  String get gigSetHotspotsOff => 'Không hiển thị điểm nóng ở đây';
 
   @override
   String get gigSetHotspotsOffBody =>
-      'get.ride hasn’t turned on myGiG hotspots in this area.';
+      'get.ride chưa bật điểm nóng myGiG tại khu vực này.';
 
   @override
-  String get gigSetBusiestAreas => 'Busiest areas';
+  String get gigSetBusiestAreas => 'Khu vực đông nhất';
 
   @override
   String get gigSetNoAreas =>
-      'Not enough myGiG rides around you yet to show an area.';
+      'Chưa đủ chuyến myGiG quanh bạn để hiển thị khu vực.';
 
   @override
   String gigSetAreaRideOne(String weeks) {
-    return '1 myGiG ride in the last $weeks weeks';
+    return '1 chuyến myGiG trong $weeks tuần qua';
   }
 
   @override
   String gigSetAreaRides(String n, String weeks) {
-    return '$n myGiG rides in the last $weeks weeks';
+    return '$n chuyến myGiG trong $weeks tuần qua';
   }
 
   @override
   String gigSetAreaNow(String n) {
-    return ', $n around this hour';
+    return ', $n chuyến quanh giờ này';
   }
 
   @override
   String gigSetAreaKm(String km) {
-    return ' · $km km away';
+    return ' · cách $km km';
   }
 
   @override
   String gigSetDriveTo(String place) {
-    return 'Drive to $place';
+    return 'Lái đến $place';
   }
 
   @override
-  String get gigSetBestHours => 'Best hours today';
+  String get gigSetBestHours => 'Giờ tốt nhất hôm nay';
 
   @override
-  String get gigSetNoHours => 'Not enough myGiG rides here on this day yet.';
+  String get gigSetNoHours => 'Chưa đủ chuyến myGiG ở đây vào ngày này.';
 
   @override
   String gigSetHotspotsFoot(String weeks) {
-    return 'From myGiG rides around you in the last $weeks weeks. Counts only, no passenger details.';
+    return 'Từ các chuyến myGiG quanh bạn trong $weeks tuần qua. Chỉ đếm số, không có thông tin hành khách.';
   }
 
   @override
   String gigSetHourBarsLabel(String best) {
-    return 'myGiG rides by hour today. $best';
+    return 'Chuyến myGiG theo giờ hôm nay. $best';
   }
 
   @override
-  String get gigSetGoOnline => 'Go online for myGiG';
+  String get gigSetGoOnline => 'Trực tuyến để nhận myGiG';
 
   @override
   String get gigSetGoOnlineBody =>
-      'myGiG needs you online with your active vehicle. Turn on Online on the home screen, then tap myGiG again.';
+      'myGiG cần bạn trực tuyến với xe đang hoạt động. Bật Trực tuyến ở màn hình chính, rồi chạm myGiG lần nữa.';
 
   @override
-  String get gigSetVehicleTitle => 'myGiG needs an active vehicle';
+  String get gigSetVehicleTitle => 'myGiG cần một xe đang hoạt động';
 
   @override
   String get gigSetVehicleLead =>
-      'myGiG is for the vehicle you are driving, so it needs a vehicle that is active for you.';
+      'myGiG dành cho xe bạn đang lái, nên cần một xe đang hoạt động cho bạn.';
 
   @override
   String gigSetVehicleTakeQ(String vehicle) {
-    return 'Drive $vehicle now?';
+    return 'Lái $vehicle bây giờ?';
   }
 
   @override
   String gigSetVehicleUse(String vehicle) {
-    return 'Use $vehicle';
+    return 'Dùng $vehicle';
   }
 
   @override
-  String get gigSetVehiclePick => 'Pick the one you are driving.';
+  String get gigSetVehiclePick => 'Chọn xe bạn đang lái.';
 
   @override
-  String get gigSetVehicleChoose => 'Choose vehicle';
+  String get gigSetVehicleChoose => 'Chọn xe';
 
   @override
-  String get gigSetYourVehicle => 'Your vehicle';
+  String get gigSetYourVehicle => 'Xe của bạn';
 
   @override
   String gigSetVehicleUnfinished(String vehicle, String step) {
-    return '$vehicle isn\'t set up yet: $step is still missing.';
+    return '$vehicle chưa thiết lập xong: còn thiếu $step.';
   }
 
   @override
-  String get gigSetVehicleFinish => 'Finish vehicle';
+  String get gigSetVehicleFinish => 'Hoàn tất xe';
 
   @override
-  String get gigSetVehicleNone => 'None of yours can be driven yet.';
+  String get gigSetVehicleNone => 'Chưa có xe nào của bạn có thể lái.';
 
   @override
-  String get gigSetMyVehicles => 'My vehicles';
+  String get gigSetMyVehicles => 'Xe của tôi';
 
   @override
   String get gigSetVehicleAddMsg =>
-      'Add the vehicle you drive, or ask your fleet to assign you one.';
+      'Thêm xe bạn lái, hoặc nhờ đội xe giao cho bạn một chiếc.';
 
   @override
-  String get gigSetVehicleAdd => 'Add a vehicle';
+  String get gigSetVehicleAdd => 'Thêm xe';
 
   @override
-  String get gigSetNotNow => 'Not now';
+  String get gigSetNotNow => 'Để sau';
 
   @override
-  String get gigTripYourDriver => 'Your driver';
+  String get gigTripYourDriver => 'Tài xế của bạn';
 
   @override
   String gigTripFrom(String place) {
-    return 'From $place';
+    return 'Từ $place';
   }
 
   @override
   String gigTripStop(String place) {
-    return 'Stop: $place';
+    return 'Điểm dừng: $place';
   }
 
   @override
   String gigTripTo(String place) {
-    return 'To $place';
+    return 'Đến $place';
   }
 
   @override
-  String get gigTripThePickup => 'the pickup';
+  String get gigTripThePickup => 'điểm đón';
 
   @override
-  String get gigTripTheDropOff => 'the drop-off';
+  String get gigTripTheDropOff => 'điểm trả';
 
   @override
-  String get gigTripDecline => 'Decline';
+  String get gigTripDecline => 'Từ chối';
 
   @override
-  String get gigTripFixedPrice => 'Fixed price';
+  String get gigTripFixedPrice => 'Giá cố định';
 
   @override
   String gigTripPayByCard(String amount) {
-    return 'Pay $amount by card, FPX or DuitNow';
+    return 'Trả $amount bằng thẻ, FPX hoặc DuitNow';
   }
 
   @override
-  String get gigTripCancelRide => 'Cancel ride';
+  String get gigTripCancelRide => 'Hủy chuyến';
 
   @override
-  String get gigTripKeepRide => 'Keep ride';
+  String get gigTripKeepRide => 'Giữ chuyến';
 
   @override
-  String get gigTripCancelRideQ => 'Cancel this ride?';
+  String get gigTripCancelRideQ => 'Hủy chuyến này?';
 
   @override
-  String get gigTripNoChargeToCancel => 'There’s no charge to cancel.';
+  String get gigTripNoChargeToCancel => 'Hủy không mất phí.';
 
   @override
-  String get gigTripCancelBookingQ => 'Cancel this booking?';
+  String get gigTripCancelBookingQ => 'Hủy đặt chuyến này?';
 
   @override
-  String get gigTripKeepBooking => 'Keep booking';
+  String get gigTripKeepBooking => 'Giữ đặt chuyến';
 
   @override
-  String get gigTripCancelBooking => 'Cancel booking';
+  String get gigTripCancelBooking => 'Hủy đặt chuyến';
 
   @override
   String gigTripKeptForDriver(String amount) {
-    return '$amount you paid is kept for the driver; the rest is refunded.';
+    return '$amount bạn đã trả được giữ cho tài xế; phần còn lại được hoàn.';
   }
 
   @override
   String get gigTripFreeToCancel =>
-      'It is free to cancel now. What you paid is refunded.';
+      'Hủy bây giờ miễn phí. Số tiền bạn đã trả sẽ được hoàn.';
 
   @override
   String get gigTripRequestEndedAskAgain =>
-      'This request has ended. Ask the driver to send it again.';
+      'Yêu cầu này đã kết thúc. Hãy nhờ tài xế gửi lại.';
 
   @override
-  String get gigTripYourTrip => 'Your trip';
+  String get gigTripYourTrip => 'Chuyến đi của bạn';
 
   @override
-  String get gigTripDriverChanged => 'Driver changed';
+  String get gigTripDriverChanged => 'Đã đổi tài xế';
 
   @override
-  String get gigTripDriverKept => 'Driver kept';
+  String get gigTripDriverKept => 'Giữ tài xế';
 
   @override
-  String get gigTripRideCancelled => 'Ride cancelled';
+  String get gigTripRideCancelled => 'Đã hủy chuyến';
 
   @override
   String get gigTripNewDriverOnWay =>
-      'Your new driver is on the way. Check the plate before you get in.';
+      'Tài xế mới đang đến. Kiểm tra biển số trước khi lên xe.';
 
   @override
   String get gigTripFirstDriverKeeps =>
-      'Your first driver keeps your ride. Nothing has changed.';
+      'Tài xế đầu tiên vẫn giữ chuyến của bạn. Không có gì thay đổi.';
 
   @override
   String get gigTripCancelledNoCharge =>
-      'Your ride is cancelled with no charge. Anything you paid is refunded.';
+      'Chuyến của bạn đã hủy không mất phí. Số tiền đã trả sẽ được hoàn.';
 
   @override
-  String get gigTripTotal => 'Total';
+  String get gigTripTotal => 'Tổng cộng';
 
   @override
-  String get gigTripSendItAgain => 'Send it again';
+  String get gigTripSendItAgain => 'Gửi lại';
 
   @override
   String gigTripReceivedCash(String amount) {
-    return 'Received $amount in cash';
+    return 'Đã nhận $amount tiền mặt';
   }
 
   @override
-  String get gigTripSentAgain => 'Sent again';
+  String get gigTripSentAgain => 'Đã gửi lại';
 
   @override
   String gigTripSentTo(String who) {
-    return 'Sent to $who';
+    return 'Đã gửi đến $who';
   }
 
   @override
-  String get gigTripThePassenger => 'the passenger';
+  String get gigTripThePassenger => 'hành khách';
 
   @override
-  String get gigTripCancel => 'Cancel';
+  String get gigTripCancel => 'Hủy';
 
   @override
   String gigTripPlaceToPlace(String from, String to) {
-    return '$from to $to';
+    return '$from đến $to';
   }
 
   @override
   String gigTripPassengerOne(String count) {
-    return '$count passenger';
+    return '$count hành khách';
   }
 
   @override
   String gigTripPassengerMany(String count) {
-    return '$count passengers';
+    return '$count hành khách';
   }
 
   @override
   String gigTripUsualPrice(String amount) {
-    return 'Usual app price about $amount';
+    return 'Giá thường trong ứng dụng khoảng $amount';
   }
 
   @override
-  String get gigTripRouteNotChanged => 'Route not changed';
+  String get gigTripRouteNotChanged => 'Không đổi tuyến đường';
 
   @override
   String get gigTripSendPaymentLinkHint =>
-      'Send the payment link: card, FPX or DuitNow.';
+      'Gửi liên kết thanh toán: thẻ, FPX hoặc DuitNow.';
 
   @override
-  String get gigTripSendPaymentLink => 'Send payment link';
+  String get gigTripSendPaymentLink => 'Gửi liên kết thanh toán';
 
   @override
-  String get gigTripBooked => 'Booked';
+  String get gigTripBooked => 'Đã đặt';
 
   @override
   String get gigTripBookedBody =>
-      'Your myGiG booking is in Scheduled rides, with what you paid and until when it is free to cancel. You get a reminder before it starts.';
+      'Đặt chuyến myGiG của bạn có trong Chuyến đã lên lịch, cùng số tiền đã trả và thời hạn hủy miễn phí. Bạn sẽ được nhắc trước khi bắt đầu.';
 
   @override
-  String get gigTripDeclined => 'Declined';
+  String get gigTripDeclined => 'Đã từ chối';
 
   @override
   String get gigTripDriverCarriesOn =>
-      'Your driver carries on with the route you accepted.';
+      'Tài xế tiếp tục theo tuyến đường bạn đã đồng ý.';
 
   @override
   String get gigTripRideNotBooked =>
-      'The ride wasn’t booked. Nothing was charged.';
+      'Chuyến đi chưa được đặt. Không bị tính phí.';
 
   @override
   String get gigTripDeliveryNotBooked =>
-      'The delivery wasn’t booked. Nothing was charged.';
+      'Đơn giao hàng chưa được đặt. Không bị tính phí.';
 
   @override
-  String get gigTripAcceptYourRide => 'Accept your ride?';
+  String get gigTripAcceptYourRide => 'Đồng ý chuyến đi?';
 
   @override
-  String get gigTripYouAcceptedRide => 'You accepted this ride.';
+  String get gigTripYouAcceptedRide => 'Bạn đã đồng ý chuyến này.';
 
   @override
-  String get gigTripYouDeclinedRide => 'You declined this ride.';
+  String get gigTripYouDeclinedRide => 'Bạn đã từ chối chuyến này.';
 
   @override
-  String get gigTripNewFixedPrice => 'New fixed price';
+  String get gigTripNewFixedPrice => 'Giá cố định mới';
 
   @override
   String get gigTripPriceHigherDecline =>
-      'This driver’s price is higher. You can decline and book in the app.';
+      'Giá của tài xế này cao hơn. Bạn có thể từ chối và đặt trong ứng dụng.';
 
   @override
   String gigTripModuleFamily(String module) {
@@ -2415,288 +2414,289 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get gigTripPaidByFamilyHost => 'Paid by your Family host';
+  String get gigTripPaidByFamilyHost => 'Do chủ Family của bạn trả';
 
   @override
   String gigTripOfferTerms(String passengers, String bags, String pay) {
-    return '$passengers · $bags · pay by $pay. Tolls and parking on the way are added.';
+    return '$passengers · $bags · trả bằng $pay. Phí cầu đường và đỗ xe trên đường được cộng thêm.';
   }
 
   @override
   String gigTripCancelTerms(String min, String cancelFee, String noShowFee) {
-    return 'If you cancel after accepting (after $min min) or don’t come: $cancelFee, $noShowFee.';
+    return 'Nếu bạn hủy sau khi đồng ý (sau $min phút) hoặc không đến: $cancelFee, $noShowFee.';
   }
 
   @override
   String gigTripCancelFee(String amount) {
-    return '$amount cancellation fee';
+    return 'phí hủy $amount';
   }
 
   @override
-  String get gigTripNoCancelFee => 'no cancellation fee';
+  String get gigTripNoCancelFee => 'không có phí hủy';
 
   @override
   String gigTripNoShowFee(String amount) {
-    return '$amount no-show fee';
+    return 'phí không đến $amount';
   }
 
   @override
-  String get gigTripNoNoShowFee => 'no no-show fee';
+  String get gigTripNoNoShowFee => 'không có phí không đến';
 
   @override
   String gigTripCancelRideFee(String amount) {
-    return 'Cancel ride · $amount fee';
+    return 'Hủy chuyến · phí $amount';
   }
 
   @override
   String gigTripCancelFeeCharged(String min, String amount, String pay) {
-    return 'You accepted more than $min min ago and your driver is on the way, so a $amount cancellation fee is charged to $pay.';
+    return 'Bạn đã đồng ý hơn $min phút trước và tài xế đang đến, nên phí hủy $amount được tính vào $pay.';
   }
 
   @override
   String gigTripCancelFeeApplies(String amount) {
-    return 'A $amount cancellation fee applies.';
+    return 'Áp dụng phí hủy $amount.';
   }
 
   @override
-  String get gigTripDone => 'Your trip is done';
+  String get gigTripDone => 'Chuyến đi của bạn đã hoàn tất';
 
   @override
-  String get gigTripRideWasCancelled => 'This ride was cancelled';
+  String get gigTripRideWasCancelled => 'Chuyến này đã bị hủy';
 
   @override
-  String get gigTripOnTheWay => 'On the way';
+  String get gigTripOnTheWay => 'Đang trên đường';
 
   @override
   String gigTripDriverArrived(String name) {
-    return '$name has arrived';
+    return '$name đã đến';
   }
 
   @override
   String gigTripDriverComing(String name) {
-    return '$name is coming to the pickup';
+    return '$name đang đến điểm đón';
   }
 
   @override
-  String get gigTripHereIsYourTrip => 'Here is your trip';
+  String get gigTripHereIsYourTrip => 'Đây là chuyến đi của bạn';
 
   @override
   String gigTripHiHereIsYourTrip(String name) {
-    return 'Hi $name, here is your trip';
+    return 'Chào $name, đây là chuyến đi của bạn';
   }
 
   @override
   String gigTripUsualPriceLink(String amount) {
-    return 'Usual app price about $amount. This driver’s price is higher. You can decline and book in the get.ride app.';
+    return 'Giá thường trong ứng dụng khoảng $amount. Giá của tài xế này cao hơn. Bạn có thể từ chối và đặt trong ứng dụng get.ride.';
   }
 
   @override
   String gigTripLinkPayTerms(String pay) {
-    return 'Pay by $pay. Tolls and parking on the way are added. This price stays the same unless you change where you’re going or the stops.';
+    return 'Trả bằng $pay. Phí cầu đường và đỗ xe trên đường được cộng thêm. Giá này giữ nguyên trừ khi bạn đổi điểm đến hoặc điểm dừng.';
   }
 
   @override
   String gigTripAcceptNewPrice(String amount) {
-    return 'Accept new price $amount';
+    return 'Đồng ý giá mới $amount';
   }
 
   @override
   String get gigTripYouDeclinedTrip =>
-      'You declined this trip. Nothing was booked.';
+      'Bạn đã từ chối chuyến này. Không có gì được đặt.';
 
   @override
-  String get gigTripDriverCancelledRequest =>
-      'The driver cancelled this request.';
+  String get gigTripDriverCancelledRequest => 'Tài xế đã hủy yêu cầu này.';
 
   @override
-  String get gigTripSeeTrip => 'See the trip';
+  String get gigTripSeeTrip => 'Xem chuyến đi';
 
   @override
-  String get gigTripFollowLive => 'Follow the ride live';
+  String get gigTripFollowLive => 'Theo dõi chuyến trực tiếp';
 
   @override
   String gigTripDriverSendsLinkBefore(String amount) {
-    return 'Your driver sends you a link to pay $amount before the trip. Or pay them in cash.';
+    return 'Tài xế sẽ gửi bạn liên kết để trả $amount trước chuyến đi. Hoặc trả tiền mặt cho tài xế.';
   }
 
   @override
   String get gigTripLinkShowsRide =>
-      'This link shows the ride live until it ends, then the receipt.';
+      'Liên kết này hiển thị chuyến đi trực tiếp đến khi kết thúc, sau đó là biên lai.';
 
   @override
   String gigTripAcceptFare(String amount) {
-    return 'Accept fare $amount';
+    return 'Đồng ý cước $amount';
   }
 
   @override
   String gigTripAcceptThenPay(String amount) {
-    return 'Accept, then pay $amount';
+    return 'Đồng ý, rồi trả $amount';
   }
 
   @override
   String gigTripAcceptAndPay(String amount) {
-    return 'Accept and pay $amount';
+    return 'Đồng ý và trả $amount';
   }
 
   @override
   String gigTripAcceptBooking(String amount) {
-    return 'Accept booking $amount';
+    return 'Đồng ý đặt chuyến $amount';
   }
 
   @override
   String gigTripAcceptPrice(String amount) {
-    return 'Accept price $amount';
+    return 'Đồng ý giá $amount';
   }
 
   @override
   String gigTripDriverSendsLink(String amount) {
-    return 'Your driver sends you a link to pay $amount.';
+    return 'Tài xế sẽ gửi bạn liên kết để trả $amount.';
   }
 
   @override
   String get gigTripLinkShowsBooking =>
-      'This link shows your booking until it ends.';
+      'Liên kết này hiển thị đặt chuyến của bạn đến khi kết thúc.';
 
   @override
-  String get gigTripHandOverRide => 'Hand over the ride';
+  String get gigTripHandOverRide => 'Chuyển giao chuyến đi';
 
   @override
-  String get gigTripReassignRide => 'Reassign the ride';
+  String get gigTripReassignRide => 'Giao lại chuyến đi';
 
   @override
   String get gigTripReassignIntro =>
-      'The price, the trip and the payment stay the same. The new driver accepts first, then the passenger must confirm the new driver before anything changes.';
+      'Giá, chuyến đi và thanh toán giữ nguyên. Tài xế mới đồng ý trước, sau đó hành khách phải xác nhận tài xế mới trước khi có bất kỳ thay đổi nào.';
 
   @override
-  String get gigTripWhy => 'Why';
+  String get gigTripWhy => 'Lý do';
 
   @override
-  String get gigTripNearbyDrivers => 'Nearby drivers with myGiG';
+  String get gigTripNearbyDrivers => 'Tài xế myGiG gần đây';
 
   @override
   String gigTripNoDriversNear(String km) {
-    return 'No myGiG drivers within $km km right now. Enter a driver’s code below.';
+    return 'Hiện không có tài xế myGiG trong $km km. Nhập mã tài xế bên dưới.';
   }
 
   @override
   String gigTripKmAway(String km) {
-    return '$km km away';
+    return 'cách $km km';
   }
 
   @override
-  String get gigTripEnterDriverCode => 'Or enter a driver’s code';
+  String get gigTripEnterDriverCode => 'Hoặc nhập mã tài xế';
 
   @override
-  String get gigTripCodeHint => 'My Ride code or GET.me QR';
+  String get gigTripCodeHint => 'Mã My Ride hoặc QR GET.me';
 
   @override
   String get gigTripNoPhoneConfirmHere =>
-      'This passenger gave no phone, so they confirm the new driver on your phone.';
+      'Hành khách này không cho số điện thoại, nên họ xác nhận tài xế mới trên điện thoại của bạn.';
 
   @override
   String gigTripAnswerWithin(String min, String outcome) {
-    return 'They have $min min to answer. With no answer, $outcome.';
+    return 'Họ có $min phút để trả lời. Nếu không trả lời, $outcome.';
   }
 
   @override
-  String get gigTripYouKeepRide => 'you keep the ride';
+  String get gigTripYouKeepRide => 'bạn giữ chuyến đi';
 
   @override
   String get gigTripSameOrBigger =>
-      'Only a vehicle as big as yours or bigger can be chosen.';
+      'Chỉ có thể chọn xe lớn bằng hoặc lớn hơn xe của bạn.';
 
   @override
   String gigTripSendTo(String name) {
-    return 'Send to $name';
+    return 'Gửi cho $name';
   }
 
   @override
-  String get gigTripSendToNewDriver => 'Send to the new driver';
+  String get gigTripSendToNewDriver => 'Gửi cho tài xế mới';
 
   @override
   String get gigTripPassengerTextedLink =>
-      'The passenger was texted a new link.';
+      'Hành khách đã được nhắn liên kết mới.';
 
   @override
   String gigTripAcceptedWaitingPax(String name) {
-    return '$name accepted. Waiting for the passenger';
+    return '$name đã đồng ý. Đang chờ hành khách';
   }
 
   @override
-  String get gigTripHandedOver => 'Handed over';
+  String get gigTripHandedOver => 'Đã chuyển giao';
 
   @override
-  String get gigTripRideStillYours => 'The ride is still yours';
+  String get gigTripRideStillYours => 'Chuyến đi vẫn là của bạn';
 
   @override
   String gigTripNoAnswerBy(String time, String outcome) {
-    return 'No answer by $time: $outcome. Until then the ride is still yours.';
+    return 'Không trả lời trước $time: $outcome. Đến lúc đó chuyến đi vẫn là của bạn.';
   }
 
   @override
-  String get gigTripRideStaysWithYou => 'the ride stays with you';
+  String get gigTripRideStaysWithYou => 'chuyến đi vẫn thuộc về bạn';
 
   @override
   String gigTripHasUntil(String name, String time) {
-    return '$name has until $time to answer.';
+    return '$name có đến $time để trả lời.';
   }
 
   @override
-  String get gigTripShowPassenger => 'Show the passenger';
+  String get gigTripShowPassenger => 'Cho hành khách xem';
 
   @override
-  String get gigTripSendLinkWhatsApp => 'Send the link on WhatsApp';
+  String get gigTripSendLinkWhatsApp => 'Gửi liên kết qua WhatsApp';
 
   @override
-  String get gigTripTextLinkAgain => 'Text the link again';
+  String get gigTripTextLinkAgain => 'Nhắn lại liên kết';
 
   @override
-  String get gigTripStopReassigning => 'Stop reassigning';
+  String get gigTripStopReassigning => 'Dừng giao lại';
 
   @override
   String get gigTripOk => 'OK';
 
   @override
   String gigTripDaysLeft(String left, String days) {
-    return '$left of $days days left';
+    return 'Còn $left / $days ngày';
   }
 
   @override
-  String get gigTripPassenger => 'Passenger';
+  String get gigTripPassenger => 'Hành khách';
 
   @override
-  String get gigTripRegistered => 'registered';
+  String get gigTripRegistered => 'đã đăng ký';
 
   @override
-  String get gigTripNotRegistered => 'not registered (trip link)';
+  String get gigTripNotRegistered => 'chưa đăng ký (liên kết chuyến đi)';
 
   @override
-  String get gigTripTakeOverQ => 'Take over this ride?';
+  String get gigTripTakeOverQ => 'Nhận chuyến này?';
 
   @override
   String gigTripFromReason(String name, String reason) {
-    return 'From $name: $reason.';
+    return 'Từ $name: $reason.';
   }
 
   @override
   String gigTripAgreedPrice(String amount) {
-    return 'Agreed price $amount';
+    return 'Giá đã thỏa thuận $amount';
   }
 
   @override
   String get gigTripAlreadyAgreed =>
-      'The passenger already agreed this price, so your own myGiG prices don’t apply.';
+      'Hành khách đã đồng ý giá này, nên giá myGiG riêng của bạn không áp dụng.';
 
   @override
   String gigTripYourPlan(String plan) {
-    return 'Your myGiG plan: $plan';
+    return 'Gói myGiG của bạn: $plan';
   }
 
   @override
-  String get gigTripPlanApplies => 'It applies to this ride like any of yours.';
+  String get gigTripPlanApplies =>
+      'Áp dụng cho chuyến này như mọi chuyến khác của bạn.';
 
   @override
-  String get gigTripIAcceptAgreed => 'I accept this ride at the agreed price';
+  String get gigTripIAcceptAgreed =>
+      'Tôi nhận chuyến này với giá đã thỏa thuận';
 
   @override
   String gigTripIllPickUp(
@@ -2705,1038 +2705,1035 @@ class AppLocalizationsVi extends AppLocalizations {
     String when,
     String vehicle,
   ) {
-    return 'I’ll pick up $passenger at $pickup$when in my $vehicle. The passenger confirms me before the ride is mine.';
+    return 'Tôi sẽ đón $passenger tại $pickup$when bằng $vehicle của tôi. Hành khách xác nhận tôi trước khi chuyến đi thuộc về tôi.';
   }
 
   @override
   String get gigTripYouAcceptedWaiting =>
-      'You accepted. Waiting for the passenger to confirm you.';
+      'Bạn đã đồng ý. Đang chờ hành khách xác nhận bạn.';
 
   @override
   String get gigTripPaxConfirmedYou =>
-      'The passenger confirmed you. The ride is yours.';
+      'Hành khách đã xác nhận bạn. Chuyến đi là của bạn.';
 
   @override
-  String get gigTripYouDeclined => 'You declined.';
+  String get gigTripYouDeclined => 'Bạn đã từ chối.';
 
   @override
-  String get gigTripRequestEnded => 'This request has ended.';
+  String get gigTripRequestEnded => 'Yêu cầu này đã kết thúc.';
 
   @override
-  String get gigTripOpenRide => 'Open the ride';
+  String get gigTripOpenRide => 'Mở chuyến đi';
 
   @override
-  String get gigTripOpenScheduled => 'Open Scheduled myGiG';
+  String get gigTripOpenScheduled => 'Mở myGiG đã lên lịch';
 
   @override
-  String get gigTripAcceptRide => 'Accept the ride';
+  String get gigTripAcceptRide => 'Nhận chuyến';
 
   @override
-  String get gigTripDriverChanging => 'Your driver is changing';
+  String get gigTripDriverChanging => 'Tài xế của bạn đang thay đổi';
 
   @override
   String gigTripCantTake(String from, String reason, String to) {
-    return '$from can’t take your ride: $reason. $to has accepted it at the same price.';
+    return '$from không thể nhận chuyến của bạn: $reason. $to đã đồng ý với cùng mức giá.';
   }
 
   @override
-  String get gigTripMeetsToSwap => 'Meets you on the way to swap cars';
+  String get gigTripMeetsToSwap => 'Gặp bạn trên đường để đổi xe';
 
   @override
-  String get gigTripComingToPickup => 'Coming to your pickup';
+  String get gigTripComingToPickup => 'Đang đến điểm đón của bạn';
 
   @override
   String gigTripPicksYouUp(String when) {
-    return 'Picks you up $when';
+    return 'Đón bạn $when';
   }
 
   @override
   String gigTripSamePrice(String amount) {
-    return 'Same price $amount, same payment';
+    return 'Cùng giá $amount, cùng cách thanh toán';
   }
 
   @override
   String gigTripUnderstandDriver(String name) {
-    return 'I understand my driver is now $name';
+    return 'Tôi hiểu tài xế của tôi giờ là $name';
   }
 
   @override
   String gigTripPlate(String plate) {
-    return 'plate $plate';
+    return 'biển số $plate';
   }
 
   @override
-  String get gigTripCheckPlate => 'I’ll check the plate before I get in.';
+  String get gigTripCheckPlate => 'Tôi sẽ kiểm tra biển số trước khi lên xe.';
 
   @override
   String gigTripPleaseAnswerBy(String time, String outcome) {
-    return 'Please answer by $time. With no answer, $outcome.';
+    return 'Vui lòng trả lời trước $time. Nếu không trả lời, $outcome.';
   }
 
   @override
   String gigTripKeepsYourRide(String name) {
-    return '$name keeps your ride';
+    return '$name giữ chuyến của bạn';
   }
 
   @override
   String gigTripConfirmAsDriver(String name) {
-    return 'Confirm $name as my driver';
+    return 'Xác nhận $name là tài xế của tôi';
   }
 
   @override
   String gigTripKeepDriver(String name) {
-    return 'Keep $name';
+    return 'Giữ $name';
   }
 
   @override
-  String get gigTripCancelMyRideFree => 'Cancel my ride (no charge)';
+  String get gigTripCancelMyRideFree => 'Hủy chuyến của tôi (miễn phí)';
 
   @override
-  String get gigTripForPassenger => 'For the passenger';
+  String get gigTripForPassenger => 'Dành cho hành khách';
 
   @override
   String gigTripDriverIsNow(String name) {
-    return 'Your driver is now $name.';
+    return 'Tài xế của bạn giờ là $name.';
   }
 
   @override
   String get gigTripRideCancelledNoCharge =>
-      'Your ride was cancelled with no charge.';
+      'Chuyến của bạn đã được hủy không mất phí.';
 
   @override
   String get gigTripDriverKeepsRide =>
-      'Your driver keeps your ride. Nothing has changed.';
+      'Tài xế vẫn giữ chuyến của bạn. Không có gì thay đổi.';
 
   @override
   String gigTripDriverChangingTo(String name) {
-    return 'Your driver is changing to $name';
+    return 'Tài xế của bạn đang đổi sang $name';
   }
 
   @override
   String gigTripConfirmKeepOrCancel(String name) {
-    return 'Confirm the new driver, keep $name, or cancel free.';
+    return 'Xác nhận tài xế mới, giữ $name, hoặc hủy miễn phí.';
   }
 
   @override
   String gigTripAsksTakeOver(String name, String kind) {
-    return '$name asks you to take over a $kind';
+    return '$name nhờ bạn nhận tiếp một $kind';
   }
 
   @override
-  String get gigTripThankYou => 'Thank you';
+  String get gigTripThankYou => 'Cảm ơn bạn';
 
   @override
   String gigTripToldCashTip(String name, String amount) {
-    return '$name is told you’ll tip $amount in cash.';
+    return '$name đã được báo bạn sẽ tip $amount bằng tiền mặt.';
   }
 
   @override
   String gigTripTipWentWallet(String amount, String name) {
-    return '$amount went to $name from your GET.wallet.';
+    return '$amount đã chuyển đến $name từ GET.wallet của bạn.';
   }
 
   @override
-  String get gigTripEnterPhones =>
-      'Enter a phone number for each other person.';
+  String get gigTripEnterPhones => 'Nhập số điện thoại cho từng người.';
 
   @override
-  String get gigTripEinvoiceRequested => 'e-Invoice requested';
+  String get gigTripEinvoiceRequested => 'Đã yêu cầu hóa đơn điện tử';
 
   @override
   String gigTripDriverSaved(String name) {
-    return '$name saved';
+    return 'Đã lưu $name';
   }
 
   @override
   String gigTripInFavourites(String name) {
-    return '$name is in your favourite drivers. Book them again from My Ride.';
+    return '$name có trong danh sách tài xế yêu thích của bạn. Đặt lại từ My Ride.';
   }
 
   @override
   String gigTripBookInApp(String name) {
-    return 'Book $name in the app';
+    return 'Đặt $name trong ứng dụng';
   }
 
   @override
   String gigTripGetAppToBook(String name) {
-    return 'Get the get.ride app to book $name again.';
+    return 'Tải ứng dụng get.ride để đặt lại $name.';
   }
 
   @override
   String gigTripThanksRiding(String name) {
-    return 'Thanks for riding with $name';
+    return 'Cảm ơn bạn đã đi cùng $name';
   }
 
   @override
-  String get gigTripTolls => 'Tolls';
+  String get gigTripTolls => 'Phí cầu đường';
 
   @override
-  String get gigTripOtherCharges => 'Other charges';
+  String get gigTripOtherCharges => 'Phí khác';
 
   @override
-  String get gigTripWaiting => 'Waiting';
+  String get gigTripWaiting => 'Phí chờ';
 
   @override
-  String get gigTripPaidDot => 'Paid.';
+  String get gigTripPaidDot => 'Đã thanh toán.';
 
   @override
   String gigTripPayInCash(String name) {
-    return 'Pay $name in cash.';
+    return 'Trả tiền mặt cho $name.';
   }
 
   @override
-  String get gigTripPaidFamily => 'Paid from your Family’s GET.wallet.';
+  String get gigTripPaidFamily => 'Đã trả từ GET.wallet của Family bạn.';
 
   @override
-  String get gigTripChargedBusinessDot => 'Charged to the business account.';
+  String get gigTripChargedBusinessDot => 'Đã tính vào tài khoản doanh nghiệp.';
 
   @override
   String gigTripStillToPay(String amount) {
-    return '$amount still to pay.';
+    return 'Còn phải trả $amount.';
   }
 
   @override
-  String get gigTripSplitFare => 'Split the fare';
+  String get gigTripSplitFare => 'Chia tiền cước';
 
   @override
-  String get gigTripJustMe => 'Just me';
+  String get gigTripJustMe => 'Chỉ mình tôi';
 
   @override
   String gigTripPeople(String count) {
-    return '$count people';
+    return '$count người';
   }
 
   @override
   String gigTripEachPays(String amount) {
-    return 'Each pays about $amount. The others get a pay link by SMS.';
+    return 'Mỗi người trả khoảng $amount. Những người khác nhận liên kết thanh toán qua SMS.';
   }
 
   @override
   String gigTripPersonPhone(String number) {
-    return 'Person $number’s phone';
+    return 'Số điện thoại người thứ $number';
   }
 
   @override
   String gigTripSendLinksPay(String amount) {
-    return 'Send links and pay my $amount';
+    return 'Gửi liên kết và trả phần $amount của tôi';
   }
 
   @override
   String gigTripShareOf(String number, String count, String amount) {
-    return 'Share $number of $count: $amount';
+    return 'Phần $number / $count: $amount';
   }
 
   @override
-  String get gigTripPaid => 'Paid';
+  String get gigTripPaid => 'Đã trả';
 
   @override
   String gigTripLinkSentTo(String phone) {
-    return 'Link sent to $phone';
+    return 'Đã gửi liên kết đến $phone';
   }
 
   @override
-  String get gigTripYours => 'Yours';
+  String get gigTripYours => 'Của bạn';
 
   @override
-  String get gigTripPay => 'Pay';
+  String get gigTripPay => 'Trả';
 
   @override
   String gigTripRate(String name) {
-    return 'Rate $name';
+    return 'Đánh giá $name';
   }
 
   @override
   String gigTripStarOne(String count) {
-    return '$count star';
+    return '$count sao';
   }
 
   @override
   String gigTripStars(String count) {
-    return '$count stars';
+    return '$count sao';
   }
 
   @override
   String gigTripYoullTipCash(String amount) {
-    return 'You’ll tip $amount in cash. Thank you!';
+    return 'Bạn sẽ tip $amount bằng tiền mặt. Cảm ơn bạn!';
   }
 
   @override
   String gigTripYouTipped(String amount) {
-    return 'You tipped $amount. Thank you!';
+    return 'Bạn đã tip $amount. Cảm ơn bạn!';
   }
 
   @override
-  String get gigTripAddTip => 'Add a tip';
+  String get gigTripAddTip => 'Thêm tiền tip';
 
   @override
-  String get gigTripNoTip => 'No tip';
+  String get gigTripNoTip => 'Không tip';
 
   @override
-  String get gigTripOther => 'Other';
+  String get gigTripOther => 'Khác';
 
   @override
   String gigTripTipUpTo(String amount) {
-    return 'Tip (up to $amount)';
+    return 'Tip (tối đa $amount)';
   }
 
   @override
   String gigTripTipByCard(String amount) {
-    return 'Tip $amount by card, FPX or DuitNow';
+    return 'Tip $amount bằng thẻ, FPX hoặc DuitNow';
   }
 
   @override
-  String get gigTripTipInCash => 'I’ll tip in cash';
+  String get gigTripTipInCash => 'Tôi sẽ tip bằng tiền mặt';
 
   @override
   String gigTripTipFromWallet(String amount) {
-    return 'Tip $amount from GET.wallet';
+    return 'Tip $amount từ GET.wallet';
   }
 
   @override
-  String get gigTripEinvoiceSent => 'e-Invoice sent';
+  String get gigTripEinvoiceSent => 'Đã gửi hóa đơn điện tử';
 
   @override
   String gigTripEmailedTo(String email) {
-    return 'Emailed to $email.';
+    return 'Đã gửi email đến $email.';
   }
 
   @override
   String gigTripEinvoiceWillSend(String email) {
-    return 'get.ride sends it to LHDN MyInvois and emails it to $email once validated.';
+    return 'get.ride gửi đến LHDN MyInvois và gửi email đến $email sau khi được xác thực.';
   }
 
   @override
-  String get gigTripRequestEinvoice => 'Request e-Invoice';
+  String get gigTripRequestEinvoice => 'Yêu cầu hóa đơn điện tử';
 
   @override
   String gigTripInMyRide(String name) {
-    return '$name is in My Ride';
+    return '$name có trong My Ride';
   }
 
   @override
   String gigTripBookAgain(String name) {
-    return 'Book $name again';
+    return 'Đặt lại $name';
   }
 
   @override
-  String get gigTripInvoiceName => 'Name on the invoice';
+  String get gigTripInvoiceName => 'Tên trên hóa đơn';
 
   @override
   String get gigTripEmail => 'Email';
 
   @override
-  String get gigTripTin => 'TIN (tax number)';
+  String get gigTripTin => 'TIN (mã số thuế)';
 
   @override
-  String get gigTripOrGiveId => 'Or give your ID below';
+  String get gigTripOrGiveId => 'Hoặc cung cấp giấy tờ tùy thân bên dưới';
 
   @override
-  String get gigTripIdOrPassport => 'ID or passport number';
+  String get gigTripIdOrPassport => 'Số CMND/CCCD hoặc hộ chiếu';
 
   @override
   String get gigTripEinvoiceNote =>
-      'get.ride sends it to LHDN MyInvois and emails you the e-Invoice once it is validated.';
+      'get.ride gửi đến LHDN MyInvois và gửi hóa đơn điện tử qua email cho bạn sau khi được xác thực.';
 
   @override
-  String get gigTripRequest => 'Request';
+  String get gigTripRequest => 'Gửi yêu cầu';
 
   @override
-  String get gigTripYourShare => 'Your share';
+  String get gigTripYourShare => 'Phần của bạn';
 
   @override
   String gigTripShareWith(String name) {
-    return 'Your share of a ride with $name';
+    return 'Phần của bạn trong chuyến đi với $name';
   }
 
   @override
-  String get gigTripPaidThanks => 'Paid. Thank you!';
+  String get gigTripPaidThanks => 'Đã trả. Cảm ơn bạn!';
 
   @override
   String get gigTripShareNotNeeded =>
-      'This share isn’t needed any more: the fare is paid.';
+      'Phần này không cần nữa: cước phí đã được trả.';
 
   @override
-  String get gigTripScheduledMygig => 'Scheduled myGiG';
+  String get gigTripScheduledMygig => 'myGiG đã lên lịch';
 
   @override
-  String get gigTripNoBookings => 'No myGiG bookings yet';
+  String get gigTripNoBookings => 'Chưa có đặt chuyến myGiG nào';
 
   @override
   String get gigTripNoBookingsHint =>
-      'On the trip details, choose Later, or hire by time, to book a passenger ahead.';
+      'Trong chi tiết chuyến đi, chọn Để sau, hoặc thuê theo thời gian, để đặt trước hành khách.';
 
   @override
   String get gigTripScheduledNote =>
-      'Later rides and hire by time you booked with myGiG. Each day of a daily, weekly or monthly hire starts here.';
+      'Các chuyến để sau và thuê theo thời gian bạn đã đặt với myGiG. Mỗi ngày của gói thuê ngày, tuần hoặc tháng bắt đầu tại đây.';
 
   @override
   String gigTripReceivedCashQ(String amount) {
-    return 'Received $amount in cash?';
+    return 'Đã nhận $amount tiền mặt?';
   }
 
   @override
   String get gigTripConfirmOncePaid =>
-      'Confirm only once the passenger has paid you. It is recorded on the booking.';
+      'Chỉ xác nhận khi hành khách đã trả bạn. Việc này được ghi vào đặt chuyến.';
 
   @override
-  String get gigTripNotYet => 'Not yet';
+  String get gigTripNotYet => 'Chưa';
 
   @override
-  String get gigTripReceived => 'Received';
+  String get gigTripReceived => 'Đã nhận';
 
   @override
   String get gigTripPaxToldRefund =>
-      'The passenger is told, and everything they paid is refunded.';
+      'Hành khách đã được báo, và mọi khoản họ đã trả được hoàn lại.';
 
   @override
-  String get gigTripBookingCancelled => 'Booking cancelled';
+  String get gigTripBookingCancelled => 'Đã hủy đặt chuyến';
 
   @override
   String get gigTripPaxWasToldRefund =>
-      'The passenger was told. What they paid is refunded.';
+      'Hành khách đã được báo. Số tiền họ đã trả được hoàn lại.';
 
   @override
-  String get gigTripTagRide => 'Ride';
+  String get gigTripTagRide => 'Chuyến';
 
   @override
-  String get gigTripTagHourly => 'Hourly';
+  String get gigTripTagHourly => 'Theo giờ';
 
   @override
-  String get gigTripOpenTodaysTrip => 'Open today’s trip';
+  String get gigTripOpenTodaysTrip => 'Mở chuyến hôm nay';
 
   @override
   String gigTripStartDay(String day) {
-    return 'Start day $day';
+    return 'Bắt đầu ngày $day';
   }
 
   @override
-  String get gigTripStart => 'Start';
+  String get gigTripStart => 'Bắt đầu';
 
   @override
   String gigTripBookingLine(String name, String pickup, String price) {
-    return '$name · from $pickup · $price';
+    return '$name · từ $pickup · $price';
   }
 
   @override
   String get gigTripNotConfirmedUntilPaid =>
-      'Not confirmed until the passenger pays. It ends if they don’t pay in time.';
+      'Chưa xác nhận cho đến khi hành khách trả. Sẽ kết thúc nếu họ không trả kịp.';
 
   @override
-  String get gigTripSendPayLink => 'Send pay link';
+  String get gigTripSendPayLink => 'Gửi liên kết thanh toán';
 
   @override
-  String get gigTripReassign => 'Reassign';
+  String get gigTripReassign => 'Giao lại';
 
   @override
   String gigTripStartFrom(String when) {
-    return 'Start from $when';
+    return 'Bắt đầu từ $when';
   }
 
   @override
   String gigTripScheduledMygigCount(String count) {
-    return 'Scheduled myGiG: $count';
+    return 'myGiG đã lên lịch: $count';
   }
 
   @override
   String gigTripPastFreeCancel(String amount) {
-    return 'It is past the free-cancel time, so a $amount cancellation fee is charged to your GET.wallet for the driver.';
+    return 'Đã quá thời hạn hủy miễn phí, nên phí hủy $amount được trừ vào GET.wallet của bạn cho tài xế.';
   }
 
   @override
-  String get gigTripFollowRide => 'Follow the ride';
+  String get gigTripFollowRide => 'Theo dõi chuyến đi';
 
   @override
   String gigTripPayAmount(String amount) {
-    return 'Pay $amount';
+    return 'Trả $amount';
   }
 
   @override
   String gigTripDayOf(String day, String days) {
-    return 'day $day of $days';
+    return 'ngày $day / $days';
   }
 
   @override
-  String get gigTripClockStarts => 'The clock starts when you start the trip.';
+  String get gigTripClockStarts => 'Đồng hồ bắt đầu khi bạn bắt đầu chuyến đi.';
 
   @override
   String gigTripTimeUsed(String used, String hours) {
-    return 'Time used today: $used of $hours h';
+    return 'Thời gian đã dùng hôm nay: $used / $hours giờ';
   }
 
   @override
   String gigTripOvertimeSoFar(String min, String amount) {
-    return 'Overtime $min min · $amount so far, paid before the day ends';
+    return 'Làm thêm $min phút · $amount đến nay, trả trước khi hết ngày';
   }
 
   @override
   String gigTripKmIncluded(String km, String rate) {
-    return '$km km included today, then $rate a km';
+    return 'Gồm $km km hôm nay, sau đó $rate mỗi km';
   }
 
   @override
   String gigTripOvertimeRate(String rate) {
-    return 'Overtime $rate an hour';
+    return 'Làm thêm giờ $rate mỗi giờ';
   }
 
   @override
   String gigTripEndDayOf(String day, String days) {
-    return 'End day $day of $days';
+    return 'Kết thúc ngày $day / $days';
   }
 
   @override
-  String get gigTripEndHire => 'End hire';
+  String get gigTripEndHire => 'Kết thúc thuê';
 
   @override
-  String get gigTripNoShowQ => 'Passenger didn’t come?';
+  String get gigTripNoShowQ => 'Hành khách không đến?';
 
   @override
   String gigTripYouWaited(String min) {
-    return 'You waited $min min.';
+    return 'Bạn đã chờ $min phút.';
   }
 
   @override
   String gigTripNoShowFeeCharged(String amount, String pay) {
-    return 'The no-show fee of $amount is charged to $pay.';
+    return 'Phí không đến $amount được tính vào $pay.';
   }
 
   @override
   String gigTripEndsNoFee(String reason) {
-    return 'The ride ends with no fee: $reason, so nothing can be charged after the fact.';
+    return 'Chuyến đi kết thúc không tính phí: $reason, nên không thể tính phí về sau.';
   }
 
   @override
-  String get gigTripTheyPayCash => 'they pay by cash';
+  String get gigTripTheyPayCash => 'họ trả tiền mặt';
 
   @override
-  String get gigTripTheyPayLink => 'they pay by link';
+  String get gigTripTheyPayLink => 'họ trả qua liên kết';
 
   @override
-  String get gigTripTheyArentRegistered => 'they aren’t registered';
+  String get gigTripTheyArentRegistered => 'họ chưa đăng ký';
 
   @override
-  String get gigTripKeepWaiting => 'Keep waiting';
+  String get gigTripKeepWaiting => 'Tiếp tục chờ';
 
   @override
-  String get gigTripEndRide => 'End ride';
+  String get gigTripEndRide => 'Kết thúc chuyến';
 
   @override
-  String get gigTripRideEndedNoShow => 'Ride ended: no-show';
+  String get gigTripRideEndedNoShow => 'Chuyến đã kết thúc: khách không đến';
 
   @override
   String gigTripNoShowCharged(String amount) {
-    return '$amount no-show fee charged. It goes to your GET.wallet.';
+    return 'Đã tính phí không đến $amount. Tiền vào GET.wallet của bạn.';
   }
 
   @override
   String get gigTripNothingCharged =>
-      'Nothing was charged. You’re online for the next request.';
+      'Không bị tính phí. Bạn đang trực tuyến chờ yêu cầu tiếp theo.';
 
   @override
-  String get gigTripAddAStop => 'Add a stop';
+  String get gigTripAddAStop => 'Thêm điểm dừng';
 
   @override
-  String get gigTripChangeDestination => 'Change destination';
+  String get gigTripChangeDestination => 'Đổi điểm đến';
 
   @override
-  String get gigTripWaitingFree => 'Waiting is free on this ride.';
+  String get gigTripWaitingFree => 'Chờ miễn phí trong chuyến này.';
 
   @override
-  String get gigTripNoShowButton => 'Passenger didn’t come';
+  String get gigTripNoShowButton => 'Hành khách không đến';
 
   @override
   String gigTripChargeAmount(String amount) {
-    return 'charge $amount';
+    return 'tính $amount';
   }
 
   @override
-  String get gigTripNoFee => 'no fee';
+  String get gigTripNoFee => 'không tính phí';
 
   @override
   String gigTripWaitSoFar(String amount) {
-    return 'Waiting so far: $amount (the passenger sees it)';
+    return 'Phí chờ đến nay: $amount (hành khách thấy được)';
   }
 
   @override
-  String get gigTripAddStop => 'Add stop';
+  String get gigTripAddStop => 'Thêm điểm dừng';
 
   @override
   String gigTripCarryOn(String min) {
-    return 'Carry on (waiting $min min)';
+    return 'Tiếp tục (đã chờ $min phút)';
   }
 
   @override
-  String get gigTripWaitingAtStop => 'Waiting at a stop';
+  String get gigTripWaitingAtStop => 'Chờ tại điểm dừng';
 
   @override
   String gigTripBlockQ(String who) {
-    return 'Block $who?';
+    return 'Chặn $who?';
   }
 
   @override
-  String get gigTripThisNumber => 'this number';
+  String get gigTripThisNumber => 'số này';
 
   @override
   String get gigTripBlockBody =>
-      'You won’t be able to send a myGiG to this number. get.ride is told, and you can unblock it in myGiG settings.';
+      'Bạn sẽ không thể gửi myGiG đến số này. get.ride sẽ được báo, và bạn có thể bỏ chặn trong cài đặt myGiG.';
 
   @override
-  String get gigTripBlock => 'Block';
+  String get gigTripBlock => 'Chặn';
 
   @override
-  String get gigTripNumberBlocked => 'Number blocked';
+  String get gigTripNumberBlocked => 'Đã chặn số';
 
   @override
   String get gigTripNumberBlockedBody =>
-      'No more myGiG rides from this number. Unblock it any time in myGiG settings.';
+      'Không nhận chuyến myGiG từ số này nữa. Bỏ chặn bất cứ lúc nào trong cài đặt myGiG.';
 
   @override
   String gigTripYourFee(String fee) {
-    return 'Your myGiG fee ($fee), from GET.credit';
+    return 'Phí myGiG của bạn ($fee), từ GET.credit';
   }
 
   @override
-  String get gigTripPaidLinkBefore => 'Paid by link before the end';
+  String get gigTripPaidLinkBefore => 'Đã trả qua liên kết trước khi kết thúc';
 
   @override
-  String get gigTripPaidCashBefore => 'Paid in cash before the end';
+  String get gigTripPaidCashBefore => 'Đã trả tiền mặt trước khi kết thúc';
 
   @override
   String get gigTripPaidByFamilyWallet =>
-      'Paid by the Family host’s GET.wallet';
+      'Đã trả bằng GET.wallet của chủ Family';
 
   @override
-  String get gigTripFamilyPays => 'Family pays this trip';
+  String get gigTripFamilyPays => 'Family trả chuyến này';
 
   @override
-  String get gigTripFamilyNothing => 'Family · nothing to collect';
+  String get gigTripFamilyNothing => 'Family · không cần thu';
 
   @override
   String get gigTripFamilyCantCover =>
-      'If Family can’t cover it, the passenger pays in their app.';
+      'Nếu Family không đủ chi trả, hành khách trả trong ứng dụng của họ.';
 
   @override
-  String get gigTripChargedBusiness => 'Charged to the business account';
+  String get gigTripChargedBusiness => 'Tính vào tài khoản doanh nghiệp';
 
   @override
-  String get gigTripBusinessNothing => 'Business account · nothing to collect';
+  String get gigTripBusinessNothing => 'Tài khoản doanh nghiệp · không cần thu';
 
   @override
-  String get gigTripWaitingForPay => 'Waiting for the passenger to pay';
+  String get gigTripWaitingForPay => 'Đang chờ hành khách thanh toán';
 
   @override
   String gigTripPaymentLinkSentTo(String who) {
-    return 'Payment link sent to $who: card, FPX or DuitNow.';
+    return 'Đã gửi liên kết thanh toán đến $who: thẻ, FPX hoặc DuitNow.';
   }
 
   @override
-  String get gigTripTakeCash => 'Didn’t pay? Take cash';
+  String get gigTripTakeCash => 'Không trả? Thu tiền mặt';
 
   @override
-  String get gigTripReceiptApp => 'Receipt sent to their app';
+  String get gigTripReceiptApp => 'Đã gửi biên lai đến ứng dụng của họ';
 
   @override
-  String get gigTripReceiptLink => 'The receipt is on their trip link';
+  String get gigTripReceiptLink => 'Biên lai có trên liên kết chuyến đi của họ';
 
   @override
-  String get gigTripBlockNumber => 'Block this number';
+  String get gigTripBlockNumber => 'Chặn số này';
 
   @override
   String gigTripCollectMore(String amount) {
-    return 'Collect $amount more before you complete (tolls, parking, waiting or a changed route)';
+    return 'Thu thêm $amount trước khi hoàn tất (phí cầu đường, đỗ xe, chờ hoặc đổi tuyến đường)';
   }
 
   @override
   String gigTripPaxPaysBefore(String amount) {
-    return 'The passenger pays $amount by link before the trip starts';
+    return 'Hành khách trả $amount qua liên kết trước khi chuyến đi bắt đầu';
   }
 
   @override
   String get gigTripPaymentLinkSent =>
-      'Payment link sent. It updates here once paid.';
+      'Đã gửi liên kết thanh toán. Sẽ cập nhật tại đây khi đã trả.';
 
   @override
   String gigTripReceivedApproach(String amount) {
-    return 'Received $amount for coming to the pickup';
+    return 'Đã nhận $amount phí đến điểm đón';
   }
 
   @override
-  String get gigTripTripNotStarted => 'Trip not started';
+  String get gigTripTripNotStarted => 'Chuyến đi chưa bắt đầu';
 
   @override
   String get gigTripPaxDidntAcceptNew =>
-      'The passenger didn’t accept the new price. Carry on with the route they accepted.';
+      'Hành khách không đồng ý giá mới. Tiếp tục theo tuyến đường họ đã đồng ý.';
 
   @override
   String get gigTripPaxDidntAcceptFare =>
-      'The passenger didn’t accept the fare. Nothing was saved or charged.';
+      'Hành khách không đồng ý cước phí. Không lưu và không tính phí gì.';
 
   @override
-  String get gigTripMygigBooked => 'myGiG booked';
+  String get gigTripMygigBooked => 'Đã đặt myGiG';
 
   @override
-  String get gigTripThePassengerCap => 'The passenger';
+  String get gigTripThePassengerCap => 'Hành khách';
 
   @override
-  String get gigTripNotificationSentAgain => 'The notification was sent again.';
+  String get gigTripNotificationSentAgain => 'Đã gửi lại thông báo.';
 
   @override
-  String get gigTripLinkSentAgain => 'The link was sent again.';
+  String get gigTripLinkSentAgain => 'Đã gửi lại liên kết.';
 
   @override
-  String get gigTripUseAnotherWay => 'Use another way';
+  String get gigTripUseAnotherWay => 'Dùng cách khác';
 
   @override
   String gigTripViaApp(String name) {
-    return '$name’s get.ride app';
+    return 'Ứng dụng get.ride của $name';
   }
 
   @override
-  String get gigTripThisPhone => 'this phone';
+  String get gigTripThisPhone => 'điện thoại này';
 
   @override
-  String get gigTripWaitingForPassenger => 'Waiting for the passenger';
+  String get gigTripWaitingForPassenger => 'Đang chờ hành khách';
 
   @override
   String get gigTripTheyGetNotification =>
-      'They get a notification and accept the fare in the app.';
+      'Họ nhận thông báo và đồng ý cước phí trong ứng dụng.';
 
   @override
   String get gigTripTheyOpenLink =>
-      'They open the link, see the trip and accept the fare.';
+      'Họ mở liên kết, xem chuyến đi và đồng ý cước phí.';
 
   @override
-  String get gigTripPickup => 'Pickup';
+  String get gigTripPickup => 'Điểm đón';
 
   @override
-  String get gigTripDropOff => 'Drop-off';
+  String get gigTripDropOff => 'Điểm trả';
 
   @override
   String get gigTripNotAcceptedInTime =>
-      'Not accepted in time: it ended, nothing was saved. Send it again or cancel.';
+      'Không được đồng ý kịp: đã kết thúc, không lưu gì. Gửi lại hoặc hủy.';
 
   @override
   String gigTripEndsIn(String time) {
-    return 'Ends in $time if not accepted';
+    return 'Kết thúc sau $time nếu không được đồng ý';
   }
 
   @override
-  String get gigTripResend => 'Resend';
+  String get gigTripResend => 'Gửi lại';
 
   @override
-  String get gigTripShowOnPhone => 'Show on this phone';
+  String get gigTripShowOnPhone => 'Hiện trên điện thoại này';
 
   @override
-  String get gigTripKeepRoute => 'Keep the accepted route';
+  String get gigTripKeepRoute => 'Giữ tuyến đường đã đồng ý';
 
   @override
-  String get gigTripCancelMygig => 'Cancel myGiG';
+  String get gigTripCancelMygig => 'Hủy myGiG';
 
   @override
-  String get gigTripNewPrice => 'New price';
+  String get gigTripNewPrice => 'Giá mới';
 
   @override
   String gigTripKmAbout(String km, String min, String bags) {
-    return '$km km · about $min min · $bags';
+    return '$km km · khoảng $min phút · $bags';
   }
 
   @override
   String gigTripUsualPriceHere(String amount) {
-    return 'Usual app price about $amount. This driver’s price is higher. You can decline and book in the app.';
+    return 'Giá thường trong ứng dụng khoảng $amount. Giá của tài xế này cao hơn. Bạn có thể từ chối và đặt trong ứng dụng.';
   }
 
   @override
   String gigTripAgreeTerms(String pay) {
-    return 'This price stays the same unless you change where you’re going or the stops. Tolls and parking on the way are added. You pay by $pay.';
+    return 'Giá này giữ nguyên trừ khi bạn đổi điểm đến hoặc điểm dừng. Phí cầu đường và đỗ xe trên đường được cộng thêm. Bạn trả bằng $pay.';
   }
 
   @override
-  String get gigTripAgreeNewPrice => 'I agree to the new price';
+  String get gigTripAgreeNewPrice => 'Tôi đồng ý giá mới';
 
   @override
-  String get gigTripAgreeBook => 'I agree, book it';
+  String get gigTripAgreeBook => 'Tôi đồng ý, đặt chuyến';
 
   @override
-  String get gigTripAgreeStart => 'I agree, start the trip';
+  String get gigTripAgreeStart => 'Tôi đồng ý, bắt đầu chuyến đi';
 
   @override
-  String get gigTripNotNow => 'Not now';
+  String get gigTripNotNow => 'Để sau';
 
   @override
-  String get teamMembersTitle => 'Team members';
+  String get teamMembersTitle => 'Thành viên nhóm';
 
   @override
-  String get teamNoTeamYet => 'No team yet';
+  String get teamNoTeamYet => 'Chưa có nhóm';
 
   @override
   String get teamNoTeamYetBody =>
-      'Join a team from your profile to see its members here.';
+      'Tham gia một nhóm từ hồ sơ của bạn để xem thành viên tại đây.';
 
   @override
-  String get teamLead => 'Team lead';
+  String get teamLead => 'Trưởng nhóm';
 
   @override
-  String get teamYou => 'You';
+  String get teamYou => 'Bạn';
 
   @override
-  String get teamNoVehicleOnFile => 'No vehicle on file';
+  String get teamNoVehicleOnFile => 'Chưa có thông tin xe';
 
   @override
-  String get teamChat => 'Chat';
+  String get teamChat => 'Trò chuyện';
 
   @override
   String get teamChatComingSoon =>
-      'In-app chat with team members is coming soon.';
+      'Trò chuyện trong ứng dụng với thành viên nhóm sắp ra mắt.';
 
   @override
-  String get teamJoinATeam => 'Join a team';
+  String get teamJoinATeam => 'Tham gia nhóm';
 
   @override
-  String get teamJoinSubtitle => 'Enter a team-mate’s referral code';
+  String get teamJoinSubtitle => 'Nhập mã giới thiệu của đồng đội';
 
   @override
-  String get teamYourTeam => 'Your team';
+  String get teamYourTeam => 'Nhóm của bạn';
 
   @override
   String teamChangeTo(String name) {
-    return 'Change to $name';
+    return 'Đổi sang $name';
   }
 
   @override
-  String get teamWaitingAdminReview => 'Waiting for admin review';
+  String get teamWaitingAdminReview => 'Đang chờ quản trị viên xem xét';
 
   @override
-  String get teamViewMembers => 'View members';
+  String get teamViewMembers => 'Xem thành viên';
 
   @override
-  String get teamChangeTeam => 'Change team';
+  String get teamChangeTeam => 'Đổi nhóm';
 
   @override
-  String get teamNeedsAdminApproval => 'Needs admin approval';
+  String get teamNeedsAdminApproval => 'Cần quản trị viên phê duyệt';
 
   @override
-  String get teamCardTitle => 'Team';
+  String get teamCardTitle => 'Nhóm';
 
   @override
   String get teamChangeRequestSent =>
-      'Request sent. An admin will review your team change.';
+      'Đã gửi yêu cầu. Quản trị viên sẽ xem xét việc đổi nhóm của bạn.';
 
   @override
-  String get teamJoined => 'You joined the team.';
+  String get teamJoined => 'Bạn đã tham gia nhóm.';
 
   @override
-  String get teamCouldNotDoThat => 'Couldn\'t do that. Try again.';
+  String get teamCouldNotDoThat => 'Không thực hiện được. Hãy thử lại.';
 
   @override
   String get teamChangeSheetBody =>
-      'Enter the new team lead’s referral code and why you’re moving. An admin reviews every change.';
+      'Nhập mã giới thiệu của trưởng nhóm mới và lý do bạn chuyển. Quản trị viên xem xét mọi thay đổi.';
 
   @override
   String get teamJoinSheetBody =>
-      'Enter the referral code of the person whose team you’re joining.';
+      'Nhập mã giới thiệu của người có nhóm bạn muốn tham gia.';
 
   @override
-  String get teamReferralCode => 'Referral code';
+  String get teamReferralCode => 'Mã giới thiệu';
 
   @override
-  String get teamReferralCodeHint =>
-      'e.g. TEAMALPHA or an 8-character account code';
+  String get teamReferralCodeHint => 'vd: TEAMALPHA hoặc mã tài khoản 8 ký tự';
 
   @override
-  String get teamReasonForChange => 'Reason for the change';
+  String get teamReasonForChange => 'Lý do thay đổi';
 
   @override
-  String get teamReasonForChangeHint => 'Tell the admin why you’re moving';
+  String get teamReasonForChangeHint =>
+      'Cho quản trị viên biết lý do bạn chuyển';
 
   @override
-  String get teamSendRequest => 'Send request';
+  String get teamSendRequest => 'Gửi yêu cầu';
 
   @override
-  String get teamJoinTeam => 'Join team';
+  String get teamJoinTeam => 'Tham gia nhóm';
 
   @override
-  String get apprReadingDocAgain => 'Reading the document again…';
+  String get apprReadingDocAgain => 'Đang đọc lại tài liệu…';
 
   @override
   String get apprSentToBeReadAgain =>
-      'Sent to be read again. It can take a minute: pull down to see the new reading.';
+      'Đã gửi để đọc lại. Có thể mất một phút: kéo xuống để xem kết quả mới.';
 
   @override
   String get apprReadAgainDone =>
-      'Read again. The fields below are the new reading.';
+      'Đã đọc lại. Các trường bên dưới là kết quả mới.';
 
   @override
-  String get apprCouldNotAskReread =>
-      'Couldn\'t ask for it to be read again. Try again.';
+  String get apprCouldNotAskReread => 'Không thể yêu cầu đọc lại. Hãy thử lại.';
 
   @override
   String apprSavingFieldOnVehicle(String field) {
-    return 'Saving $field on the vehicle…';
+    return 'Đang lưu $field vào xe…';
   }
 
   @override
   String apprFieldOnVehicleNow(String field, String value) {
-    return '$field on the vehicle is now $value.';
+    return '$field của xe giờ là $value.';
   }
 
   @override
-  String get apprCouldNotSaveOnVehicle =>
-      'Couldn\'t save it on the vehicle. Try again.';
+  String get apprCouldNotSaveOnVehicle => 'Không lưu được vào xe. Hãy thử lại.';
 
   @override
-  String get apprReadingYourPhoto => 'Reading your photo…';
+  String get apprReadingYourPhoto => 'Đang đọc ảnh của bạn…';
 
   @override
   String get apprNothingReadOffPhoto =>
-      'Nothing could be read off that photo. Try again with the whole page in view.';
+      'Không đọc được gì từ ảnh đó. Hãy thử lại với toàn bộ trang trong khung hình.';
 
   @override
   String get apprReadFromYourPhoto =>
-      'Read from your photo. Check the fields, then use the photo if it is better.';
+      'Đã đọc từ ảnh của bạn. Kiểm tra các trường, rồi dùng ảnh nếu nó tốt hơn.';
 
   @override
-  String get apprCouldNotReadPhoto => 'Couldn\'t read the photo. Try again.';
+  String get apprCouldNotReadPhoto => 'Không đọc được ảnh. Hãy thử lại.';
 
   @override
-  String get apprSavingThePhoto => 'Saving the photo…';
+  String get apprSavingThePhoto => 'Đang lưu ảnh…';
 
   @override
-  String get apprPhotoReplaced => 'Photo replaced. The server reads it again.';
+  String get apprPhotoReplaced => 'Đã thay ảnh. Máy chủ sẽ đọc lại.';
 
   @override
-  String get apprCouldNotSavePhoto => 'Couldn\'t save the photo. Try again.';
+  String get apprCouldNotSavePhoto => 'Không lưu được ảnh. Hãy thử lại.';
 
   @override
-  String get apprCapturedDetails => 'Captured details';
+  String get apprCapturedDetails => 'Thông tin đã đọc';
 
   @override
   String get apprDocDetailsCantShow =>
-      'This document\'s details can\'t be shown.';
+      'Không thể hiển thị chi tiết tài liệu này.';
 
   @override
   String get apprDocNotReadFieldByField =>
-      'This document is not read field by field: check the photo by eye.';
+      'Tài liệu này không được đọc từng trường: hãy kiểm tra ảnh bằng mắt.';
 
   @override
   String apprReadAs(String kind) {
-    return 'Read as $kind';
+    return 'Đọc là $kind';
   }
 
   @override
   String apprNotCapturedList(String fields) {
-    return 'Not captured: $fields.';
+    return 'Không đọc được: $fields.';
   }
 
   @override
   String apprNeverReadOrKept(String fields) {
-    return 'Never read or kept: $fields.';
+    return 'Không bao giờ đọc hay lưu: $fields.';
   }
 
   @override
-  String get apprUseThisPhoto => 'Use this photo for the document';
+  String get apprUseThisPhoto => 'Dùng ảnh này cho tài liệu';
 
   @override
-  String get apprReread => 'Re-read';
+  String get apprReread => 'Đọc lại';
 
   @override
-  String get apprRescan => 'Rescan';
+  String get apprRescan => 'Quét lại';
 
   @override
   String apprKeyedIn(String value) {
-    return 'Keyed in: $value';
+    return 'Nhập tay: $value';
   }
 
   @override
-  String get apprNotOnThisDocument => 'Not on this document';
+  String get apprNotOnThisDocument => 'Không có trên tài liệu này';
 
   @override
-  String get apprNotKeyedInYet => 'Not keyed in yet';
+  String get apprNotKeyedInYet => 'Chưa nhập';
 
   @override
-  String get apprNotCaptured => 'Not captured';
+  String get apprNotCaptured => 'Không đọc được';
 
   @override
   String apprOnFile(String value) {
-    return 'On file: $value';
+    return 'Đang lưu: $value';
   }
 
   @override
-  String get apprUseReading => 'Use reading';
+  String get apprUseReading => 'Dùng kết quả đọc';
 
   @override
-  String get apprSourcePartner => 'Partner registration';
+  String get apprSourcePartner => 'Đăng ký đối tác';
 
   @override
-  String get apprSourceVehicle => 'Vehicle document';
+  String get apprSourceVehicle => 'Giấy tờ xe';
 
   @override
-  String get apprSourceIdentity => 'User ID';
+  String get apprSourceIdentity => 'Giấy tờ tùy thân người dùng';
 
   @override
-  String get apprSourceDocument => 'Document';
+  String get apprSourceDocument => 'Tài liệu';
 
   @override
-  String get apprApprovalsTitle => 'Approvals';
+  String get apprApprovalsTitle => 'Phê duyệt';
 
   @override
-  String get apprDocAuthenticity => 'Document authenticity';
+  String get apprDocAuthenticity => 'Tính xác thực của tài liệu';
 
   @override
-  String get apprTabToReview => 'To review';
+  String get apprTabToReview => 'Cần xem xét';
 
   @override
-  String get apprTabLiveness => 'Liveness';
+  String get apprTabLiveness => 'Kiểm tra người thật';
 
   @override
-  String get apprTabPendingUpload => 'Pending Upload';
+  String get apprTabPendingUpload => 'Chờ tải lên';
 
   @override
-  String get apprTabPermits => 'Permits';
+  String get apprTabPermits => 'Giấy phép';
 
   @override
-  String get apprNoLiveSelfies => 'No live selfies to verify';
+  String get apprNoLiveSelfies => 'Không có ảnh selfie trực tiếp cần xác minh';
 
   @override
-  String get apprNothingToReview => 'Nothing to review';
+  String get apprNothingToReview => 'Không có gì cần xem xét';
 
   @override
   String apprNoKindDocsToReview(String kind) {
-    return 'No $kind documents to review';
+    return 'Không có tài liệu $kind cần xem xét';
   }
 
   @override
   String get apprNoLiveSelfiesBody =>
-      'Live selfies people have submitted for verification appear here, within the scope your admin set.';
+      'Ảnh selfie trực tiếp mọi người gửi để xác minh hiển thị tại đây, trong phạm vi quản trị viên của bạn đã đặt.';
 
   @override
   String get apprNothingToReviewBody =>
-      'Documents waiting for your review appear here, within the scope your admin set.';
+      'Tài liệu đang chờ bạn xem xét hiển thị tại đây, trong phạm vi quản trị viên của bạn đã đặt.';
 
   @override
   String apprOwnerLineYourOwn(String line) {
-    return '$line · Your own';
+    return '$line · Của bạn';
   }
 
   @override
-  String get apprOwnHeader => 'Your own · another approver reviews these';
+  String get apprOwnHeader => 'Của bạn · người phê duyệt khác sẽ xem xét';
 
   @override
-  String get apprOwnDocTitle => 'Your own document';
+  String get apprOwnDocTitle => 'Tài liệu của chính bạn';
 
   @override
   String get apprOwnDocBody =>
-      'You can’t review your own documents. Another approver or an admin reviews this one, and you’ll be told when it is approved or rejected.';
+      'Bạn không thể xem xét tài liệu của chính mình. Người phê duyệt khác hoặc quản trị viên sẽ xem xét tài liệu này, và bạn sẽ được báo khi nó được phê duyệt hoặc bị từ chối.';
 
   @override
-  String get apprKindUser => 'User';
+  String get apprKindUser => 'Người dùng';
 
   @override
-  String get apprKindPartner => 'Partner';
+  String get apprKindPartner => 'Đối tác';
 
   @override
-  String get apprKindVehicle => 'Vehicle';
+  String get apprKindVehicle => 'Xe';
 
   @override
-  String get apprKindAll => 'All';
+  String get apprKindAll => 'Tất cả';
 
   @override
   String apprChipCount(String label, String count) {
@@ -3744,2121 +3741,2135 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get apprNothingPendingUpload => 'Nothing pending upload';
+  String get apprNothingPendingUpload => 'Không có gì chờ tải lên';
 
   @override
   String get apprNothingPendingUploadBody =>
-      'Required documents your people still need to upload appear here, within the scope your admin set. You can nudge each one from this list.';
+      'Tài liệu bắt buộc mà người của bạn còn phải tải lên hiển thị tại đây, trong phạm vi quản trị viên của bạn đã đặt. Bạn có thể nhắc từng người từ danh sách này.';
 
   @override
-  String get apprEveryone => 'Everyone';
+  String get apprEveryone => 'Mọi người';
 
   @override
-  String get apprPartners => 'Partners';
+  String get apprPartners => 'Đối tác';
 
   @override
-  String get apprUsers => 'Users';
+  String get apprUsers => 'Người dùng';
 
   @override
   String get apprNoUsersPendingUpload =>
-      'No users have a document pending upload.';
+      'Không có người dùng nào có tài liệu chờ tải lên.';
 
   @override
   String get apprNoPartnersPendingUpload =>
-      'No partners have a document pending upload.';
+      'Không có đối tác nào có tài liệu chờ tải lên.';
 
   @override
-  String get apprPuPartnersHeader => 'Providers · Partners · Drivers';
+  String get apprPuPartnersHeader => 'Nhà cung cấp · Đối tác · Tài xế';
 
   @override
-  String get apprPuUsersHeader => 'Users';
+  String get apprPuUsersHeader => 'Người dùng';
 
   @override
   String apprUploadReminderSent(String name) {
-    return 'Upload reminder sent to $name.';
+    return 'Đã gửi lời nhắc tải lên cho $name.';
   }
 
   @override
   String apprNoDeviceToNotifyYet(String name) {
-    return '$name has no device to notify yet — they haven\'t installed the app or turned on notifications. The request is logged.';
+    return '$name chưa có thiết bị để nhận thông báo — họ chưa cài ứng dụng hoặc chưa bật thông báo. Yêu cầu đã được ghi lại.';
   }
 
   @override
   String get apprCantRequestUploads =>
-      'You can\'t request uploads for this member.';
+      'Bạn không thể yêu cầu thành viên này tải lên.';
 
   @override
-  String get apprMemberNotInScope => 'This member isn\'t in your scope.';
+  String get apprMemberNotInScope =>
+      'Thành viên này không thuộc phạm vi của bạn.';
 
   @override
-  String get apprCouldNotSendRequest =>
-      'Couldn\'t send the request. Try again.';
+  String get apprCouldNotSendRequest => 'Không gửi được yêu cầu. Hãy thử lại.';
 
   @override
-  String get apprNoDeviceToNotify => 'No device to notify';
+  String get apprNoDeviceToNotify => 'Không có thiết bị để thông báo';
 
   @override
   String apprRequestedCount(String count) {
-    return 'Requested $count×';
+    return 'Đã yêu cầu $count lần';
   }
 
   @override
   String apprRequestedCountLast(String count, String when) {
-    return 'Requested $count× · last $when';
+    return 'Đã yêu cầu $count lần · lần cuối $when';
   }
 
   @override
-  String get apprNotifyAgain => 'Notify again';
+  String get apprNotifyAgain => 'Thông báo lại';
 
   @override
-  String get apprNotify => 'Notify';
+  String get apprNotify => 'Thông báo';
 
   @override
   String get apprAlreadyDecided =>
-      'This document was already decided, approved automatically or by another approver. Its status is shown here and the list is refreshed.';
+      'Tài liệu này đã được quyết định, được phê duyệt tự động hoặc bởi người phê duyệt khác. Trạng thái hiển thị tại đây và danh sách đã được làm mới.';
 
   @override
-  String get apprCouldNotSave => 'Couldn\'t save. Try again.';
+  String get apprCouldNotSave => 'Không lưu được. Hãy thử lại.';
 
   @override
-  String get apprApprovedDone => 'Approved.';
+  String get apprApprovedDone => 'Đã phê duyệt.';
 
   @override
-  String get apprRejectedDone => 'Rejected.';
+  String get apprRejectedDone => 'Đã từ chối.';
 
   @override
-  String get apprDeletedDone => 'Deleted.';
+  String get apprDeletedDone => 'Đã xóa.';
 
   @override
-  String get apprSentBackDone => 'Sent back for re-upload.';
+  String get apprSentBackDone => 'Đã gửi trả để tải lên lại.';
 
   @override
-  String get apprDetailsSaved => 'Details saved.';
+  String get apprDetailsSaved => 'Đã lưu thông tin.';
 
   @override
   String apprUpdatedFieldToRead(String field) {
-    return 'Updated $field to what the document reads.';
+    return 'Đã cập nhật $field theo nội dung đọc từ tài liệu.';
   }
 
   @override
   String get apprExpiryInPast =>
-      'The document reads an expiry in the past — it can\'t be applied.';
+      'Tài liệu ghi ngày hết hạn trong quá khứ — không thể áp dụng.';
 
   @override
-  String get apprCouldNotApply => 'Couldn\'t apply that. Try again.';
+  String get apprCouldNotApply => 'Không áp dụng được. Hãy thử lại.';
 
   @override
   String get apprReadNothingMatched =>
-      'The document was read but nothing matched. Check the fields and type them if needed.';
+      'Đã đọc tài liệu nhưng không có gì khớp. Kiểm tra các trường và nhập tay nếu cần.';
 
   @override
   String get apprReadFromDocument =>
-      'Read from the document. Check the fields before saving.';
+      'Đã đọc từ tài liệu. Kiểm tra các trường trước khi lưu.';
 
   @override
   String get apprCouldNotReadDocument =>
-      'Couldn\'t read the document. Type the details instead.';
+      'Không đọc được tài liệu. Hãy nhập thông tin thủ công.';
 
   @override
   String get apprSentToBeReadAgainOpen =>
-      'Sent to be read again. It can take a minute: open Captured details to see the new reading.';
+      'Đã gửi để đọc lại. Có thể mất một phút: mở Thông tin đã đọc để xem kết quả mới.';
 
   @override
-  String get apprReadAgainShort => 'Read again.';
+  String get apprReadAgainShort => 'Đã đọc lại.';
 
   @override
   String apprReadAgainByServer(String summary) {
-    return 'Read again by the server: $summary.';
+    return 'Máy chủ đã đọc lại: $summary.';
   }
 
   @override
   String apprReadAgainBy(String engine, String summary) {
-    return 'Read again by $engine: $summary.';
+    return '$engine đã đọc lại: $summary.';
   }
 
   @override
   String apprReadApprovedAuto(String read) {
-    return '$read It matches, so it was approved automatically.';
+    return '$read Thông tin khớp, nên đã được phê duyệt tự động.';
   }
 
   @override
   String apprReadNowStatus(String read, String status) {
-    return '$read It is now $status.';
+    return '$read Trạng thái hiện là $status.';
   }
 
   @override
-  String get apprImageReplaced => 'Image replaced.';
+  String get apprImageReplaced => 'Đã thay ảnh.';
 
   @override
-  String get apprNoImageUploaded => 'No image was uploaded for this document.';
+  String get apprNoImageUploaded =>
+      'Chưa có ảnh nào được tải lên cho tài liệu này.';
 
   @override
-  String get apprCouldNotLoadImage => 'Couldn\'t load this image.';
+  String get apprCouldNotLoadImage => 'Không tải được ảnh này.';
 
   @override
-  String get apprHeaderReadVsStored => 'READ FROM DOCUMENT VS STORED';
+  String get apprHeaderReadVsStored => 'ĐỌC TỪ TÀI LIỆU SO VỚI DỮ LIỆU ĐÃ LƯU';
 
   @override
   String apprStoredValue(String value) {
-    return 'stored: $value';
+    return 'đã lưu: $value';
   }
 
   @override
-  String get apprMatch => 'match';
+  String get apprMatch => 'khớp';
 
   @override
-  String get apprNotOnThisDocumentLower => 'not on this document';
+  String get apprNotOnThisDocumentLower => 'không có trên tài liệu này';
 
   @override
-  String get apprFix => 'Fix';
+  String get apprFix => 'Sửa';
 
   @override
-  String get apprDiffers => 'differs';
+  String get apprDiffers => 'khác';
 
   @override
-  String get apprHeaderAiVerification => 'AI VERIFICATION';
+  String get apprHeaderAiVerification => 'XÁC MINH BẰNG AI';
 
   @override
-  String get apprGenuine => 'Genuine';
+  String get apprGenuine => 'Thật';
 
   @override
-  String get apprNotGenuine => 'Not genuine';
+  String get apprNotGenuine => 'Không phải thật';
 
   @override
   String apprMatchesTitle(String title) {
-    return 'Matches \"$title\"';
+    return 'Khớp với \"$title\"';
   }
 
   @override
   String apprDoesNotMatchTitle(String title) {
-    return 'Does not match \"$title\"';
+    return 'Không khớp với \"$title\"';
   }
 
   @override
   String apprConfidence(String value) {
-    return 'Confidence $value';
+    return 'Độ tin cậy $value';
   }
 
   @override
   String apprCountry(String value) {
-    return 'Country $value';
+    return 'Quốc gia $value';
   }
 
   @override
-  String get apprHeaderFaceCheck => 'FACE CHECK';
+  String get apprHeaderFaceCheck => 'KIỂM TRA KHUÔN MẶT';
 
   @override
-  String get apprPortraitMatchesSelfie => 'Portrait matches selfie';
+  String get apprPortraitMatchesSelfie => 'Ảnh chân dung khớp với selfie';
 
   @override
-  String get apprFaceCheck => 'Face check';
+  String get apprFaceCheck => 'Kiểm tra khuôn mặt';
 
   @override
-  String get apprStatus => 'Status';
+  String get apprStatus => 'Trạng thái';
 
   @override
-  String get apprReviewerNotes => 'Reviewer notes';
+  String get apprReviewerNotes => 'Ghi chú của người xem xét';
 
   @override
-  String get apprChangedBy => 'Changed by';
+  String get apprChangedBy => 'Thay đổi bởi';
 
   @override
-  String get apprUploaded => 'Uploaded';
+  String get apprUploaded => 'Đã tải lên';
 
   @override
-  String get apprReviewed => 'Reviewed';
+  String get apprReviewed => 'Đã xem xét';
 
   @override
-  String get apprHeaderStatusHistory => 'STATUS & HISTORY';
+  String get apprHeaderStatusHistory => 'TRẠNG THÁI & LỊCH SỬ';
 
   @override
-  String get apprNotProvided => 'Not provided';
+  String get apprNotProvided => 'Không cung cấp';
 
   @override
-  String get apprDocumentNumber => 'Document number';
+  String get apprDocumentNumber => 'Số tài liệu';
 
   @override
-  String get apprExpiryDate => 'Expiry date';
+  String get apprExpiryDate => 'Ngày hết hạn';
 
   @override
-  String get apprExpired => 'Expired';
+  String get apprExpired => 'Đã hết hạn';
 
   @override
   String get apprViewOnly =>
-      'You can view these documents; your admin has not granted a review action.';
+      'Bạn có thể xem các tài liệu này; quản trị viên chưa cấp quyền xem xét.';
 
   @override
-  String get apprReason => 'Reason';
+  String get apprReason => 'Lý do';
 
   @override
-  String get apprRejectReasonHint => 'Tell the owner why, so they can fix it';
+  String get apprRejectReasonHint => 'Cho chủ sở hữu biết lý do để họ sửa';
 
   @override
-  String get apprBack => 'Back';
+  String get apprBack => 'Quay lại';
 
   @override
-  String get apprReject => 'Reject';
+  String get apprReject => 'Từ chối';
 
   @override
   String get apprDeleteConfirm =>
-      'Permanently delete this document? This cannot be undone.';
+      'Xóa vĩnh viễn tài liệu này? Không thể hoàn tác.';
 
   @override
   String get apprSendBackConfirm =>
-      'Remove this upload and ask the owner to send a new one?';
+      'Xóa tệp đã tải lên này và yêu cầu chủ sở hữu gửi tệp mới?';
 
   @override
-  String get apprNoteOptional => 'Note (optional)';
+  String get apprNoteOptional => 'Ghi chú (không bắt buộc)';
 
   @override
-  String get apprReasonForOwnerOptional => 'Reason for the owner (optional)';
+  String get apprReasonForOwnerOptional =>
+      'Lý do cho chủ sở hữu (không bắt buộc)';
 
   @override
-  String get apprDelete => 'Delete';
+  String get apprDelete => 'Xóa';
 
   @override
-  String get apprSendBack => 'Send back';
+  String get apprSendBack => 'Gửi trả';
 
   @override
-  String get apprRescanToCapture => 'Rescan to capture';
+  String get apprRescanToCapture => 'Quét lại để đọc';
 
   @override
-  String get apprDateInPast =>
-      'That date is in the past. Use the renewed document.';
+  String get apprDateInPast => 'Ngày đó đã qua. Hãy dùng tài liệu đã gia hạn.';
 
   @override
-  String get apprSave => 'Save';
+  String get apprSave => 'Lưu';
 
   @override
-  String get apprApprove => 'Approve';
+  String get apprApprove => 'Phê duyệt';
 
   @override
   String get apprImageDidNotLoad =>
-      'The image didn\'t load, so this can\'t be approved. Send it back or replace it.';
+      'Ảnh không tải được nên không thể phê duyệt. Hãy gửi trả hoặc thay ảnh.';
 
   @override
-  String get apprEditDetails => 'Edit details';
+  String get apprEditDetails => 'Sửa thông tin';
 
   @override
-  String get apprReplaceImage => 'Replace image';
+  String get apprReplaceImage => 'Thay ảnh';
 
   @override
-  String get apprCreditWrongPin => 'That PIN is not right. Try again.';
+  String get apprCreditWrongPin => 'Mã PIN không đúng. Hãy thử lại.';
 
   @override
-  String get apprCreditInsufficient =>
-      'Your GET.wallet doesn\'t have enough for that.';
+  String get apprCreditInsufficient => 'GET.wallet của bạn không đủ số dư.';
 
   @override
-  String get apprCreditInvalidAmount =>
-      'Enter an amount between RM1 and RM10,000.';
+  String get apprCreditInvalidAmount => 'Nhập số tiền từ RM1 đến RM10,000.';
 
   @override
-  String get apprCreditNotAllowed => 'You\'re not allowed to add credit.';
+  String get apprCreditNotAllowed => 'Bạn không được phép nạp tín dụng.';
 
   @override
-  String get apprCreditPinLocked => 'Too many wrong PINs. Try again later.';
+  String get apprCreditPinLocked =>
+      'Nhập sai mã PIN quá nhiều lần. Hãy thử lại sau.';
 
   @override
   String get apprCreditRateLimited =>
-      'Too many attempts. Try again in a moment.';
+      'Quá nhiều lần thử. Hãy thử lại sau giây lát.';
 
   @override
-  String get apprMyTeamTitle => 'My Team';
+  String get apprMyTeamTitle => 'Nhóm của tôi';
 
   @override
-  String get apprSearchVehiclesHint => 'Search plate, make, model or owner';
+  String get apprSearchVehiclesHint => 'Tìm biển số, hãng, mẫu xe hoặc chủ xe';
 
   @override
-  String get apprSearchPeopleHint => 'Search name, phone, plate or ID';
+  String get apprSearchPeopleHint =>
+      'Tìm tên, số điện thoại, biển số hoặc giấy tờ tùy thân';
 
   @override
-  String get apprAllPartners => 'All Partners';
+  String get apprAllPartners => 'Tất cả đối tác';
 
   @override
-  String get apprAllVehicles => 'All Vehicles';
+  String get apprAllVehicles => 'Tất cả xe';
 
   @override
-  String get apprStatusApproved => 'Approved';
+  String get apprStatusApproved => 'Đã phê duyệt';
 
   @override
-  String get apprStatusUnapproved => 'Unapproved';
+  String get apprStatusUnapproved => 'Chưa phê duyệt';
 
   @override
-  String get apprAnyUsage => 'Any usage';
+  String get apprAnyUsage => 'Mọi tình trạng sử dụng';
 
   @override
-  String get apprUnassigned => 'Un-assigned';
+  String get apprUnassigned => 'Chưa giao';
 
   @override
-  String get apprInUseOnline => 'In use · online';
+  String get apprInUseOnline => 'Đang dùng · trực tuyến';
 
   @override
-  String get apprInUseOffline => 'In use · offline';
+  String get apprInUseOffline => 'Đang dùng · ngoại tuyến';
 
   @override
-  String get apprAnyPresence => 'Any presence';
+  String get apprAnyPresence => 'Mọi trạng thái';
 
   @override
-  String get apprOnline => 'Online';
+  String get apprOnline => 'Trực tuyến';
 
   @override
-  String get apprOffline => 'Offline';
+  String get apprOffline => 'Ngoại tuyến';
 
   @override
-  String get apprSomethingWentWrong => 'Something went wrong';
+  String get apprSomethingWentWrong => 'Đã xảy ra lỗi';
 
   @override
-  String get apprRetry => 'Retry';
+  String get apprRetry => 'Thử lại';
 
   @override
-  String get apprNoMatches => 'No matches';
+  String get apprNoMatches => 'Không có kết quả phù hợp';
 
   @override
-  String get apprNoVehiclesYet => 'No vehicles yet';
+  String get apprNoVehiclesYet => 'Chưa có xe nào';
 
   @override
-  String get apprNoOneInTeamYet => 'No one in your team yet';
+  String get apprNoOneInTeamYet => 'Chưa có ai trong nhóm của bạn';
 
   @override
   String get apprNoVehiclesMatchFilters =>
-      'No vehicles in your scope matches these filters.';
+      'Không có xe nào trong phạm vi của bạn khớp với bộ lọc này.';
 
   @override
   String get apprNoOneMatchesFilters =>
-      'No one in your scope matches these filters.';
+      'Không có ai trong phạm vi của bạn khớp với bộ lọc này.';
 
   @override
   String get apprNoVehiclesYetBody =>
-      'Vehicles owned by people in your scope appear here.';
+      'Xe của những người trong phạm vi của bạn hiển thị tại đây.';
 
   @override
   String get apprNoOneInTeamYetBody =>
-      'People within the scope your admin set appear here.';
+      'Những người trong phạm vi quản trị viên của bạn đã đặt hiển thị tại đây.';
 
   @override
   String get apprScopeBannerAll =>
-      'Showing everyone your approver access covers. Your own and your referrals’ records are hidden.';
+      'Đang hiển thị mọi người trong quyền phê duyệt của bạn. Hồ sơ của bạn và của người bạn giới thiệu bị ẩn.';
 
   @override
   String apprScopeBanner(String scope) {
-    return 'Showing scope — $scope. Your own and your referrals’ records are hidden.';
+    return 'Đang hiển thị phạm vi — $scope. Hồ sơ của bạn và của người bạn giới thiệu bị ẩn.';
   }
 
   @override
-  String get apprThatsEveryone => 'That\'s everyone in your scope.';
+  String get apprThatsEveryone =>
+      'Đó là tất cả mọi người trong phạm vi của bạn.';
 
   @override
-  String get apprGridIdNo => 'ID NO.';
+  String get apprGridIdNo => 'SỐ CMND/CCCD';
 
   @override
-  String get apprGridServiceCity => 'SERVICE CITY';
+  String get apprGridServiceCity => 'THÀNH PHỐ HOẠT ĐỘNG';
 
   @override
-  String get apprGridRegistered => 'REGISTERED';
+  String get apprGridRegistered => 'ĐĂNG KÝ';
 
   @override
-  String get apprGridLastUpdated => 'LAST UPDATED';
+  String get apprGridLastUpdated => 'CẬP NHẬT LẦN CUỐI';
 
   @override
   String apprNToReview(String count) {
-    return '$count to review';
+    return '$count cần xem xét';
   }
 
   @override
-  String get apprNoDocumentsWaiting => 'No documents waiting';
+  String get apprNoDocumentsWaiting => 'Không có tài liệu nào đang chờ';
 
   @override
-  String get apprOpen => 'Open';
+  String get apprOpen => 'Mở';
 
   @override
   String apprDocumentsCount(String count) {
-    return 'Documents ($count)';
+    return 'Tài liệu ($count)';
   }
 
   @override
-  String get apprDocuments => 'Documents';
+  String get apprDocuments => 'Tài liệu';
 
   @override
-  String get apprStatistics => 'Statistics';
+  String get apprStatistics => 'Thống kê';
 
   @override
   String apprNExpiring(String count) {
-    return '$count expiring';
+    return '$count sắp hết hạn';
   }
 
   @override
   String get apprCouldNotCheckDocs =>
-      'Couldn\'t check the documents. Try again.';
+      'Không kiểm tra được tài liệu. Hãy thử lại.';
 
   @override
   String apprVehicleDocsNeedApprovalOne(String count) {
-    return '$count required vehicle document still need approval. Opening the vehicle…';
+    return 'Còn $count tài liệu xe bắt buộc cần phê duyệt. Đang mở xe…';
   }
 
   @override
   String apprVehicleDocsNeedApprovalMany(String count) {
-    return '$count required vehicle documents still need approval. Opening the vehicle…';
+    return 'Còn $count tài liệu xe bắt buộc cần phê duyệt. Đang mở xe…';
   }
 
   @override
   String apprApprovePlateQ(String plate) {
-    return 'Approve $plate?';
+    return 'Phê duyệt $plate?';
   }
 
   @override
   String apprSetPlateUnapprovedQ(String plate) {
-    return 'Set $plate to Unapproved?';
+    return 'Đặt $plate thành Chưa phê duyệt?';
   }
 
   @override
   String get apprApproveVehicleBody =>
-      'All required vehicle documents are approved. Mark this vehicle Approved?';
+      'Tất cả tài liệu xe bắt buộc đã được phê duyệt. Đánh dấu xe này là Đã phê duyệt?';
 
   @override
   String get apprUnapproveVehicleBody =>
-      'This vehicle will be marked Unapproved.';
+      'Xe này sẽ được đánh dấu Chưa phê duyệt.';
 
   @override
-  String get apprUnapprove => 'Unapprove';
+  String get apprUnapprove => 'Hủy phê duyệt';
 
   @override
   String apprPlateApproved(String plate) {
-    return '$plate approved.';
+    return 'Đã phê duyệt $plate.';
   }
 
   @override
   String apprPlateSetUnapproved(String plate) {
-    return '$plate set to Unapproved.';
+    return 'Đã đặt $plate thành Chưa phê duyệt.';
   }
 
   @override
-  String get apprCancel => 'Cancel';
+  String get apprCancel => 'Hủy';
 
   @override
   String get apprCantChangeVehicleStatus =>
-      'You can\'t change this vehicle\'s status.';
+      'Bạn không thể thay đổi trạng thái của xe này.';
 
   @override
-  String get apprCouldNotUpdateStatus => 'Couldn\'t update status. Try again.';
+  String get apprCouldNotUpdateStatus =>
+      'Không cập nhật được trạng thái. Hãy thử lại.';
 
   @override
   String apprMemberDocsNeedApprovalOne(String count, String name) {
-    return '$count required document still need approval before $name can be approved.';
+    return 'Còn $count tài liệu bắt buộc cần phê duyệt trước khi có thể phê duyệt $name.';
   }
 
   @override
   String apprMemberDocsNeedApprovalMany(String count, String name) {
-    return '$count required documents still need approval before $name can be approved.';
+    return 'Còn $count tài liệu bắt buộc cần phê duyệt trước khi có thể phê duyệt $name.';
   }
 
   @override
   String apprApproveNameQ(String name) {
-    return 'Approve $name?';
+    return 'Phê duyệt $name?';
   }
 
   @override
   String apprApproveNameAsPartnerQ(String name) {
-    return 'Approve $name as a partner?';
+    return 'Phê duyệt $name làm đối tác?';
   }
 
   @override
-  String get apprSetToUnapprovedQ => 'Set to Unapproved?';
+  String get apprSetToUnapprovedQ => 'Đặt thành Chưa phê duyệt?';
 
   @override
   String get apprApprovePartnerBody =>
-      'All required documents are approved. Approve this partner? Their user account is approved too.';
+      'Tất cả tài liệu bắt buộc đã được phê duyệt. Phê duyệt đối tác này? Tài khoản người dùng của họ cũng được phê duyệt.';
 
   @override
   String get apprApproveMemberBody =>
-      'All required documents are approved. Mark this member Approved?';
+      'Tất cả tài liệu bắt buộc đã được phê duyệt. Đánh dấu thành viên này là Đã phê duyệt?';
 
   @override
   String get apprUnapprovePartnerBody =>
-      'This partner will be marked Unapproved. Their user account stays as it is.';
+      'Đối tác này sẽ được đánh dấu Chưa phê duyệt. Tài khoản người dùng của họ giữ nguyên.';
 
   @override
   String get apprUnapproveMemberBody =>
-      'This member will be marked Unapproved.';
+      'Thành viên này sẽ được đánh dấu Chưa phê duyệt.';
 
   @override
   String get apprCantChangeMemberStatus =>
-      'You can\'t change this member\'s status.';
+      'Bạn không thể thay đổi trạng thái của thành viên này.';
 
   @override
   String apprSetNameOnlineQ(String name) {
-    return 'Set $name online?';
+    return 'Đặt $name trực tuyến?';
   }
 
   @override
   String apprSetNameOfflineQ(String name) {
-    return 'Set $name offline?';
+    return 'Đặt $name ngoại tuyến?';
   }
 
   @override
   String apprSetOnlineBody(String name) {
-    return 'This marks $name available for dispatch and re-activates their live session if their device has one open. It can\'t start a session their device never opened.';
+    return 'Thao tác này đánh dấu $name sẵn sàng nhận chuyến và kích hoạt lại phiên trực tiếp nếu thiết bị của họ đang mở. Không thể bắt đầu phiên mà thiết bị của họ chưa từng mở.';
   }
 
   @override
   String apprSetOfflineBody(String name) {
-    return 'This ends $name\'s live session and takes them off dispatch. They stay offline until they go back online.';
+    return 'Thao tác này kết thúc phiên trực tiếp của $name và đưa họ khỏi điều phối. Họ ngoại tuyến cho đến khi tự trực tuyến lại.';
   }
 
   @override
-  String get apprSetOnline => 'Set online';
+  String get apprSetOnline => 'Đặt trực tuyến';
 
   @override
-  String get apprSetOffline => 'Set offline';
+  String get apprSetOffline => 'Đặt ngoại tuyến';
 
   @override
   String apprNameSetOnline(String name) {
-    return '$name set online.';
+    return 'Đã đặt $name trực tuyến.';
   }
 
   @override
   String apprNameSetOffline(String name) {
-    return '$name set offline.';
+    return 'Đã đặt $name ngoại tuyến.';
   }
 
   @override
   String get apprCantChangeAvailability =>
-      'You can\'t change this member\'s availability.';
+      'Bạn không thể thay đổi trạng thái sẵn sàng của thành viên này.';
 
   @override
   String get apprCouldNotUpdateAvailability =>
-      'Couldn\'t update availability. Try again.';
+      'Không cập nhật được trạng thái sẵn sàng. Hãy thử lại.';
 
   @override
-  String get apprCourierEnabled => 'Courier enabled.';
+  String get apprCourierEnabled => 'Đã bật Courier.';
 
   @override
-  String get apprCourierRemoved => 'Courier removed.';
+  String get apprCourierRemoved => 'Đã gỡ Courier.';
 
   @override
   String get apprCantChangeServices =>
-      'You can\'t change this member\'s services.';
+      'Bạn không thể thay đổi dịch vụ của thành viên này.';
 
   @override
   String get apprServicesAdminOnly =>
-      'This member is approved, so an admin changes their services.';
+      'Thành viên này đã được phê duyệt, nên quản trị viên sẽ thay đổi dịch vụ của họ.';
 
   @override
-  String get apprCouldNotUpdate => 'Couldn\'t update. Try again.';
+  String get apprCouldNotUpdate => 'Không cập nhật được. Hãy thử lại.';
 
   @override
-  String get apprAccessApproved => 'Access approved.';
+  String get apprAccessApproved => 'Đã phê duyệt quyền truy cập.';
 
   @override
-  String get apprRequestDeclined => 'Request declined.';
+  String get apprRequestDeclined => 'Đã từ chối yêu cầu.';
 
   @override
-  String get apprAccessRevoked => 'Access revoked.';
+  String get apprAccessRevoked => 'Đã thu hồi quyền truy cập.';
 
   @override
-  String get apprDone => 'Done.';
+  String get apprDone => 'Xong.';
 
   @override
-  String get apprCantManageVehicle => 'You can\'t manage this vehicle.';
+  String get apprCantManageVehicle => 'Bạn không thể quản lý xe này.';
 
   @override
-  String get apprVehicleNotInScope => 'This vehicle isn\'t in your scope.';
+  String get apprVehicleNotInScope => 'Xe này không thuộc phạm vi của bạn.';
 
   @override
-  String get apprCouldNotUpdateAccess => 'Couldn\'t update access. Try again.';
+  String get apprCouldNotUpdateAccess =>
+      'Không cập nhật được quyền truy cập. Hãy thử lại.';
 
   @override
-  String get apprMemberTitle => 'Member';
+  String get apprMemberTitle => 'Thành viên';
 
   @override
-  String get apprEditProfile => 'Edit profile';
+  String get apprEditProfile => 'Sửa hồ sơ';
 
   @override
-  String get apprTabProfile => 'Profile';
+  String get apprTabProfile => 'Hồ sơ';
 
   @override
-  String get apprName => 'Name';
+  String get apprName => 'Tên';
 
   @override
-  String get apprServices => 'Services';
+  String get apprServices => 'Dịch vụ';
 
   @override
-  String get apprCourierEnabledRemove => 'Courier enabled · remove';
+  String get apprCourierEnabledRemove => 'Đã bật Courier · gỡ';
 
   @override
-  String get apprEnableCourier => 'Enable Courier';
+  String get apprEnableCourier => 'Bật Courier';
 
   @override
-  String get apprDriverNo => 'Driver no.';
+  String get apprDriverNo => 'Số tài xế';
 
   @override
-  String get apprMobile => 'Mobile';
+  String get apprMobile => 'Di động';
 
   @override
   String get apprEmail => 'Email';
 
   @override
-  String get apprIdNo => 'ID no.';
+  String get apprIdNo => 'Số CMND/CCCD';
 
   @override
-  String get apprViewEditIdDetails => 'View / edit ID details';
+  String get apprViewEditIdDetails => 'Xem / sửa thông tin giấy tờ tùy thân';
 
   @override
-  String get apprAddress => 'Address';
+  String get apprAddress => 'Địa chỉ';
 
   @override
-  String get apprPayout => 'Payout';
+  String get apprPayout => 'Nhận tiền';
 
   @override
-  String get apprBankEwallet => 'Bank / e-wallet';
+  String get apprBankEwallet => 'Ngân hàng / ví điện tử';
 
   @override
-  String get apprNationality => 'Nationality';
+  String get apprNationality => 'Quốc tịch';
 
   @override
-  String get apprRegistered => 'Registered';
+  String get apprRegistered => 'Đăng ký';
 
   @override
-  String get apprLastUpdated => 'Last updated';
+  String get apprLastUpdated => 'Cập nhật lần cuối';
 
   @override
-  String get apprServiceCity => 'Service city';
+  String get apprServiceCity => 'Thành phố hoạt động';
 
   @override
-  String get apprCurrentStatus => 'Current status';
+  String get apprCurrentStatus => 'Trạng thái hiện tại';
 
   @override
-  String get apprAddCredit => 'Add credit';
+  String get apprAddCredit => 'Nạp tín dụng';
 
   @override
-  String get apprRequestLiveSelfie => 'Request live selfie';
+  String get apprRequestLiveSelfie => 'Yêu cầu selfie trực tiếp';
 
   @override
-  String get apprResetPin => 'Reset PIN';
+  String get apprResetPin => 'Đặt lại mã PIN';
 
   @override
   String apprRequestSelfieFromQ(String name) {
-    return 'Request a new live selfie from $name?';
+    return 'Yêu cầu $name chụp selfie trực tiếp mới?';
   }
 
   @override
   String get apprRequestSelfieBody =>
-      'Their current profile photo is removed and they must take a new live selfie. Until they do and it is verified, they cannot book or transact.';
+      'Ảnh hồ sơ hiện tại của họ sẽ bị xóa và họ phải chụp selfie trực tiếp mới. Cho đến khi chụp và được xác minh, họ không thể đặt chuyến hay giao dịch.';
 
   @override
-  String get apprRequest => 'Request';
+  String get apprRequest => 'Yêu cầu';
 
   @override
   String apprMustTakeNewSelfie(String name) {
-    return '$name must take a new live selfie before their next transaction.';
+    return '$name phải chụp selfie trực tiếp mới trước giao dịch tiếp theo.';
   }
 
   @override
   String get apprCantRequestSelfie =>
-      'You can\'t request a selfie from this member.';
+      'Bạn không thể yêu cầu selfie từ thành viên này.';
 
   @override
   String get apprCouldNotRequestSelfie =>
-      'Couldn\'t request a selfie. Try again.';
+      'Không yêu cầu được selfie. Hãy thử lại.';
 
   @override
   String apprResetPinQ(String name) {
-    return 'Reset $name’s PIN?';
+    return 'Đặt lại mã PIN của $name?';
   }
 
   @override
   String get apprResetPinBody =>
-      'Their sign-in PIN becomes 123456. They will be required to set a new PIN the next time they sign in.';
+      'Mã PIN đăng nhập của họ sẽ là 123456. Họ sẽ phải đặt mã PIN mới ở lần đăng nhập tiếp theo.';
 
   @override
   String apprPinWasReset(String name) {
-    return '$name’s PIN was reset to 123456. They must set a new one at next sign-in.';
+    return 'Mã PIN của $name đã được đặt lại thành 123456. Họ phải đặt mã mới ở lần đăng nhập tiếp theo.';
   }
 
   @override
-  String get apprCantResetPin => 'You can\'t reset this member\'s PIN.';
+  String get apprCantResetPin =>
+      'Bạn không thể đặt lại mã PIN của thành viên này.';
 
   @override
-  String get apprCouldNotResetPin => 'Couldn\'t reset the PIN. Try again.';
+  String get apprCouldNotResetPin => 'Không đặt lại được mã PIN. Hãy thử lại.';
 
   @override
-  String get apprVerified => 'Verified';
+  String get apprVerified => 'Đã xác minh';
 
   @override
-  String get apprNotVerified => 'Not verified';
+  String get apprNotVerified => 'Chưa xác minh';
 
   @override
-  String get apprThisMonth => 'This month';
+  String get apprThisMonth => 'Tháng này';
 
   @override
-  String get apprLastMonth => 'Last month';
+  String get apprLastMonth => 'Tháng trước';
 
   @override
-  String get apprAllTime => 'All time';
+  String get apprAllTime => 'Toàn bộ thời gian';
 
   @override
-  String get apprDriverStatistics => 'Driver statistics';
+  String get apprDriverStatistics => 'Thống kê tài xế';
 
   @override
   String apprCouldNotLoadStats(String error) {
-    return 'Couldn\'t load statistics.\n$error';
+    return 'Không tải được thống kê.\n$error';
   }
 
   @override
-  String get apprNoLongerInScope => 'This member is no longer in your scope.';
+  String get apprNoLongerInScope =>
+      'Thành viên này không còn thuộc phạm vi của bạn.';
 
   @override
-  String get apprStatInAppJobs => 'Total in-app jobs';
+  String get apprStatInAppJobs => 'Tổng số chuyến trong ứng dụng';
 
   @override
-  String get apprStatMygigJobs => 'Total myGiG jobs';
+  String get apprStatMygigJobs => 'Tổng số chuyến myGiG';
 
   @override
-  String get apprStatMyEarning => 'My earning';
+  String get apprStatMyEarning => 'Thu nhập của tôi';
 
   @override
-  String get apprStatAvgPerKm => 'Avg. earning / KM';
+  String get apprStatAvgPerKm => 'Thu nhập TB / KM';
 
   @override
-  String get apprStatMinutesOnline => 'Total minutes online';
+  String get apprStatMinutesOnline => 'Tổng số phút trực tuyến';
 
   @override
-  String get apprStatOnlineKm => 'Online KM travelled';
+  String get apprStatOnlineKm => 'KM đã đi khi trực tuyến';
 
   @override
-  String get apprStatTotalKm => 'Total KM job done';
+  String get apprStatTotalKm => 'Tổng KM chở khách';
 
   @override
-  String get apprStatCancelledByDriver => 'Cancelled by driver';
+  String get apprStatCancelledByDriver => 'Tài xế hủy';
 
   @override
-  String get apprStatCancelledByUser => 'Cancelled by user';
+  String get apprStatCancelledByUser => 'Người dùng hủy';
 
   @override
-  String get apprCouldNotLoadVehicles => 'Couldn\'t load vehicles';
+  String get apprCouldNotLoadVehicles => 'Không tải được danh sách xe';
 
   @override
-  String get apprNoVehicles => 'No vehicles';
+  String get apprNoVehicles => 'Không có xe';
 
   @override
   String get apprNoVehiclesBody =>
-      'This member has no vehicle registered or shared to them.';
+      'Thành viên này không có xe nào được đăng ký hoặc chia sẻ cho họ.';
 
   @override
-  String get apprRegisteredUnderThisId => 'REGISTERED UNDER THIS ID';
+  String get apprRegisteredUnderThisId => 'ĐĂNG KÝ THEO GIẤY TỜ NÀY';
 
   @override
   String apprNationalIdValue(String ic) {
-    return 'National ID · $ic';
+    return 'CCCD · $ic';
   }
 
   @override
-  String get apprAllowedToUse => 'ALLOWED TO USE';
+  String get apprAllowedToUse => 'ĐƯỢC PHÉP SỬ DỤNG';
 
   @override
-  String get apprAssignAnotherVehicle => 'Assign / approve another vehicle';
+  String get apprAssignAnotherVehicle => 'Giao / phê duyệt xe khác';
 
   @override
-  String get apprOwnerSelf => 'Owner: Self';
+  String get apprOwnerSelf => 'Chủ xe: Bản thân';
 
   @override
   String apprOwnerSelfRegistered(String date) {
-    return 'Owner: Self · Registered $date';
+    return 'Chủ xe: Bản thân · Đăng ký $date';
   }
 
   @override
   String apprOwnerName(String name) {
-    return 'Owner: $name';
+    return 'Chủ xe: $name';
   }
 
   @override
   String apprOwnerNameIc(String name, String ic) {
-    return 'Owner: $name · National ID $ic';
+    return 'Chủ xe: $name · CCCD $ic';
   }
 
   @override
-  String get apprView => 'View';
+  String get apprView => 'Xem';
 
   @override
-  String get apprApproveAccess => 'Approve access';
+  String get apprApproveAccess => 'Phê duyệt quyền truy cập';
 
   @override
-  String get apprDecline => 'Decline';
+  String get apprDecline => 'Từ chối';
 
   @override
-  String get apprRevokeAccess => 'Revoke access';
+  String get apprRevokeAccess => 'Thu hồi quyền truy cập';
 
   @override
-  String get apprCouldNotLoadDocuments => 'Couldn\'t load documents';
+  String get apprCouldNotLoadDocuments => 'Không tải được tài liệu';
 
   @override
-  String get apprNoDocuments => 'No documents';
+  String get apprNoDocuments => 'Không có tài liệu';
 
   @override
   String get apprNoDocumentsBody =>
-      'This person has no documents on file in your scope.';
+      'Người này không có tài liệu nào trong phạm vi của bạn.';
 
   @override
-  String get apprDriverDocumentsHeader => 'DRIVER DOCUMENTS';
+  String get apprDriverDocumentsHeader => 'TÀI LIỆU TÀI XẾ';
 
   @override
-  String get apprVehicleDocumentsHeader => 'VEHICLE DOCUMENTS';
+  String get apprVehicleDocumentsHeader => 'TÀI LIỆU XE';
 
   @override
   String get apprDocsTabFootnote =>
-      'Approve / Reject review the document; Rescan reads the stored image again and shows what it read, without changing the document; Upload adds a new image on the driver’s behalf as a pending replacement, and the previous approved image stays live until it is approved. Every action re-checks your grant’s scope and permission on the server before any change.';
+      'Phê duyệt / Từ chối là xem xét tài liệu; Quét lại đọc lại ảnh đã lưu và hiển thị kết quả mà không thay đổi tài liệu; Tải lên thêm ảnh mới thay mặt tài xế như một bản thay thế chờ duyệt, và ảnh đã duyệt trước đó vẫn được dùng cho đến khi ảnh mới được duyệt. Mọi thao tác đều kiểm tra lại phạm vi và quyền của bạn trên máy chủ trước khi thay đổi.';
 
   @override
-  String get apprCantAddDocs => 'You can\'t add documents for this member.';
+  String get apprCantAddDocs =>
+      'Bạn không thể thêm tài liệu cho thành viên này.';
 
   @override
   String get apprNoPartnerRecord =>
-      'This member has no partner record to attach the document to.';
+      'Thành viên này không có hồ sơ đối tác để đính kèm tài liệu.';
 
   @override
-  String get apprDocAlreadyExists => 'That document already exists.';
+  String get apprDocAlreadyExists => 'Tài liệu đó đã tồn tại.';
 
   @override
-  String get apprCouldNotAddDoc => 'Couldn\'t add the document. Try again.';
+  String get apprCouldNotAddDoc => 'Không thêm được tài liệu. Hãy thử lại.';
 
   @override
-  String get apprDocAddedOpenIt =>
-      'Document added — open it to upload the image.';
+  String get apprDocAddedOpenIt => 'Đã thêm tài liệu — mở để tải ảnh lên.';
 
   @override
-  String get apprPendingApproval => 'Pending approval';
+  String get apprPendingApproval => 'Chờ phê duyệt';
 
   @override
-  String get apprAccessEnded => 'Access ended';
+  String get apprAccessEnded => 'Quyền truy cập đã kết thúc';
 
   @override
-  String get apprAccessActive => 'Access active';
+  String get apprAccessActive => 'Quyền truy cập đang hoạt động';
 
   @override
   String apprCreditAdded(String amount, String name) {
-    return 'RM$amount added. $name has been notified.';
+    return 'Đã nạp RM$amount. $name đã được thông báo.';
   }
 
   @override
-  String get apprCouldNotAddCredit => 'Couldn\'t add credit. Try again.';
+  String get apprCouldNotAddCredit => 'Không nạp được tín dụng. Hãy thử lại.';
 
   @override
   String apprTopUpBody(String name) {
-    return 'Top up $name’s GET.wallet from your own GET.wallet.';
+    return 'Nạp tiền vào GET.wallet của $name từ GET.wallet của bạn.';
   }
 
   @override
-  String get apprAmount => 'Amount';
+  String get apprAmount => 'Số tiền';
 
   @override
   String apprToWalletFrom(String name, String balance) {
-    return 'To $name’s wallet · from your GET.wallet (RM $balance)';
+    return 'Đến ví của $name · từ GET.wallet của bạn (RM $balance)';
   }
 
   @override
-  String get apprContinue => 'Continue';
+  String get apprContinue => 'Tiếp tục';
 
   @override
-  String get apprConfirmWithPin => 'Confirm with PIN';
+  String get apprConfirmWithPin => 'Xác nhận bằng mã PIN';
 
   @override
   String apprSendingAmount(String amount, String name) {
-    return 'Sending RM $amount to $name from your GET.wallet.';
+    return 'Đang gửi RM $amount cho $name từ GET.wallet của bạn.';
   }
 
   @override
-  String get apprConfirm => 'Confirm';
+  String get apprConfirm => 'Xác nhận';
 
   @override
-  String get apprDocApproved => 'Document approved.';
+  String get apprDocApproved => 'Đã phê duyệt tài liệu.';
 
   @override
-  String get apprDocRejected => 'Document rejected.';
+  String get apprDocRejected => 'Đã từ chối tài liệu.';
 
   @override
-  String get apprCantReviewDoc => 'You can\'t review this document.';
+  String get apprCantReviewDoc => 'Bạn không thể xem xét tài liệu này.';
 
   @override
   String get apprCouldNotUpdateDoc =>
-      'Couldn\'t update the document. Try again.';
+      'Không cập nhật được tài liệu. Hãy thử lại.';
 
   @override
-  String get apprNoImageToRescan =>
-      'There is no uploaded image to re-scan yet.';
+  String get apprNoImageToRescan => 'Chưa có ảnh tải lên để quét lại.';
 
   @override
   String get apprReplacementBanner =>
-      'New image uploaded on behalf — awaiting approval. The approved image stays live until this is approved; Reject keeps it and discards the new one.';
+      'Đã tải ảnh mới lên thay mặt — đang chờ phê duyệt. Ảnh đã duyệt vẫn được dùng cho đến khi ảnh này được duyệt; Từ chối sẽ giữ ảnh cũ và bỏ ảnh mới.';
 
   @override
-  String get apprThumbNew => 'New';
+  String get apprThumbNew => 'Mới';
 
   @override
-  String get apprThumbLive => 'Live';
+  String get apprThumbLive => 'Đang dùng';
 
   @override
-  String get apprStatusPrefix => 'Status: ';
+  String get apprStatusPrefix => 'Trạng thái: ';
 
   @override
-  String get apprNewImagePendingReview => 'New image · pending review';
+  String get apprNewImagePendingReview => 'Ảnh mới · chờ xem xét';
 
   @override
-  String get apprPendingReview => 'Pending review';
+  String get apprPendingReview => 'Chờ xem xét';
 
   @override
-  String get apprLiveImageApproved => 'Live image: Approved';
+  String get apprLiveImageApproved => 'Ảnh đang dùng: Đã phê duyệt';
 
   @override
   String apprExpiryValue(String date) {
-    return 'Expiry: $date';
+    return 'Hết hạn: $date';
   }
 
   @override
   String apprNumberValue(String number) {
-    return 'No. $number';
+    return 'Số $number';
   }
 
   @override
   String apprPlateValue(String plate) {
-    return 'Plate $plate';
+    return 'Biển số $plate';
   }
 
   @override
   String apprInsuranceValue(String provider) {
-    return 'Insurance: $provider';
+    return 'Bảo hiểm: $provider';
   }
 
   @override
   String apprChangedByValue(String name) {
-    return 'Changed by: $name';
+    return 'Thay đổi bởi: $name';
   }
 
   @override
-  String get apprDetails => 'Details';
+  String get apprDetails => 'Chi tiết';
 
   @override
-  String get apprUpload => 'Upload';
+  String get apprUpload => 'Tải lên';
 
   @override
-  String get apprRemove => 'Remove';
+  String get apprRemove => 'Gỡ bỏ';
 
   @override
-  String get apprStatusNoDocument => 'Status: No Document';
+  String get apprStatusNoDocument => 'Trạng thái: Không có tài liệu';
 
   @override
-  String get apprRequiredNothingUploaded => 'Required — nothing uploaded.';
+  String get apprRequiredNothingUploaded => 'Bắt buộc — chưa tải lên.';
 
   @override
-  String get apprOptionalNothingUploaded => 'Optional — nothing uploaded.';
+  String get apprOptionalNothingUploaded => 'Không bắt buộc — chưa tải lên.';
 
   @override
-  String get apprUploadOnBehalf => 'Upload on behalf';
+  String get apprUploadOnBehalf => 'Tải lên thay mặt';
 
   @override
   String apprUploadRequestSent(String label) {
-    return 'Upload request sent to $label.';
+    return 'Đã gửi yêu cầu tải lên $label.';
   }
 
   @override
-  String get apprRequestAgain => 'Request again';
+  String get apprRequestAgain => 'Yêu cầu lại';
 
   @override
-  String get apprRequestUpload => 'Request upload';
+  String get apprRequestUpload => 'Yêu cầu tải lên';
 
   @override
   String apprFieldUpdatedToRead(String field) {
-    return '$field updated to the value read from the document.';
+    return '$field đã được cập nhật theo giá trị đọc từ tài liệu.';
   }
 
   @override
-  String get apprCantEditId => 'You can\'t edit this member\'s ID.';
+  String get apprCantEditId =>
+      'Bạn không thể sửa giấy tờ tùy thân của thành viên này.';
 
   @override
-  String get apprRejectIdQ => 'Reject ID?';
+  String get apprRejectIdQ => 'Từ chối giấy tờ tùy thân?';
 
   @override
-  String get apprReasonShownToMember => 'Reason (shown to the member)';
+  String get apprReasonShownToMember => 'Lý do (hiển thị cho thành viên)';
 
   @override
-  String get apprRejectIdHint => 'e.g. Blurry photo, expired';
+  String get apprRejectIdHint => 'vd: Ảnh mờ, đã hết hạn';
 
   @override
-  String get apprIdVerified => 'ID verified.';
+  String get apprIdVerified => 'Đã xác minh giấy tờ tùy thân.';
 
   @override
-  String get apprIdRejected => 'ID rejected.';
+  String get apprIdRejected => 'Đã từ chối giấy tờ tùy thân.';
 
   @override
-  String get apprAddReasonWhenRejecting => 'Add a reason when rejecting.';
+  String get apprAddReasonWhenRejecting => 'Hãy thêm lý do khi từ chối.';
 
   @override
-  String get apprCantReviewId => 'You can\'t review this ID.';
+  String get apprCantReviewId => 'Bạn không thể xem xét giấy tờ tùy thân này.';
 
   @override
-  String get apprIdNoLongerPending => 'This ID is no longer pending.';
+  String get apprIdNoLongerPending =>
+      'Giấy tờ tùy thân này không còn chờ xử lý.';
 
   @override
-  String get apprCouldNotLoadId => 'Couldn\'t load the ID';
+  String get apprCouldNotLoadId => 'Không tải được giấy tờ tùy thân';
 
   @override
-  String get apprNoIdOnFile => 'No ID on file';
+  String get apprNoIdOnFile => 'Chưa có giấy tờ tùy thân';
 
   @override
   String get apprNoIdOnFileBody =>
-      'This member has not uploaded an ID document in your scope.';
+      'Thành viên này chưa tải lên giấy tờ tùy thân nào trong phạm vi của bạn.';
 
   @override
-  String get apprIdentityDocument => 'Identity document';
+  String get apprIdentityDocument => 'Giấy tờ tùy thân';
 
   @override
-  String get apprFront => 'Front';
+  String get apprFront => 'Mặt trước';
 
   @override
-  String get apprBackSide => 'Back';
+  String get apprBackSide => 'Mặt sau';
 
   @override
-  String get apprDateOfBirth => 'Date of birth';
+  String get apprDateOfBirth => 'Ngày sinh';
 
   @override
-  String get apprGender => 'Gender';
+  String get apprGender => 'Giới tính';
 
   @override
-  String get apprExpiry => 'Expiry';
+  String get apprExpiry => 'Ngày hết hạn';
 
   @override
-  String get apprHeaderReadVsStoredId => 'READ FROM DOCUMENT vs STORED';
+  String get apprHeaderReadVsStoredId =>
+      'ĐỌC TỪ TÀI LIỆU so với DỮ LIỆU ĐÃ LƯU';
 
   @override
-  String get apprNoReadBack => 'No read-back on file for this document.';
+  String get apprNoReadBack => 'Chưa có kết quả đọc cho tài liệu này.';
 
   @override
-  String get apprNothingReadOffDoc => 'Nothing was read off this document.';
+  String get apprNothingReadOffDoc => 'Không đọc được gì từ tài liệu này.';
 
   @override
-  String get apprVerify => 'Verify';
+  String get apprVerify => 'Xác minh';
 
   @override
-  String get apprUploadedAtSignup => 'Uploaded at sign-up, before ID checks';
+  String get apprUploadedAtSignup =>
+      'Đã tải lên khi đăng ký, trước khi kiểm tra giấy tờ';
 
   @override
   String get apprSignupIdNotChecked =>
-      'This photo was not read or checked. There is nothing to approve or reject here; ask for a new ID through eKYC to have it checked.';
+      'Ảnh này chưa được đọc hay kiểm tra. Không có gì để phê duyệt hay từ chối ở đây; hãy yêu cầu giấy tờ mới qua eKYC để được kiểm tra.';
 
   @override
-  String get apprStatusRejected => 'Rejected';
+  String get apprStatusRejected => 'Đã từ chối';
 
   @override
-  String get apprStatusActive => 'Active';
+  String get apprStatusActive => 'Đang hoạt động';
 
   @override
-  String get apprStatusBlocked => 'Blocked';
+  String get apprStatusBlocked => 'Đã bị chặn';
 
   @override
-  String get apprProfileUpdated => 'Profile updated.';
+  String get apprProfileUpdated => 'Đã cập nhật hồ sơ.';
 
   @override
-  String get apprIdMarkedVerified => 'ID marked verified.';
+  String get apprIdMarkedVerified =>
+      'Đã đánh dấu giấy tờ tùy thân là đã xác minh.';
 
   @override
-  String get apprCouldNotLoadMember => 'Couldn\'t load this member.';
+  String get apprCouldNotLoadMember => 'Không tải được thành viên này.';
 
   @override
-  String get apprIdPassportNo => 'ID / passport no.';
+  String get apprIdPassportNo => 'Số CMND/CCCD / hộ chiếu';
 
   @override
-  String get apprAccountStatus => 'Account status';
+  String get apprAccountStatus => 'Trạng thái tài khoản';
 
   @override
   String get apprServicesHelp =>
-      'The partner service types this member drives for.';
+      'Các loại dịch vụ đối tác mà thành viên này lái xe.';
 
   @override
-  String get apprIdAlreadyVerified => 'ID already verified';
+  String get apprIdAlreadyVerified => 'Giấy tờ tùy thân đã được xác minh';
 
   @override
-  String get apprMarkIdVerified => 'Mark ID verified';
+  String get apprMarkIdVerified => 'Đánh dấu đã xác minh giấy tờ';
 
   @override
-  String get apprNotAllowedChange => 'You\'re not allowed to make that change.';
+  String get apprNotAllowedChange =>
+      'Bạn không được phép thực hiện thay đổi đó.';
 
   @override
-  String get apprPickValidStatus => 'Pick a valid status.';
+  String get apprPickValidStatus => 'Hãy chọn trạng thái hợp lệ.';
 
   @override
-  String get apprInvalidIdVerification => 'Invalid ID verification value.';
+  String get apprInvalidIdVerification =>
+      'Giá trị xác minh giấy tờ không hợp lệ.';
 
   @override
-  String get apprPayoutSaved => 'Payout account saved.';
+  String get apprPayoutSaved => 'Đã lưu tài khoản nhận tiền.';
 
   @override
   String get apprInvalidPayout =>
-      'Enter the provider, holder and a 6–20 digit account number.';
+      'Nhập nhà cung cấp, chủ tài khoản và số tài khoản 6–20 chữ số.';
 
   @override
-  String get apprCantSetPayout => 'You can\'t set this member\'s payout.';
+  String get apprCantSetPayout =>
+      'Bạn không thể đặt tài khoản nhận tiền của thành viên này.';
 
   @override
-  String get apprPayoutAccount => 'Payout account';
+  String get apprPayoutAccount => 'Tài khoản nhận tiền';
 
   @override
   String apprWherePaidOut(String name) {
-    return 'Where $name is paid out.';
+    return 'Nơi $name nhận tiền.';
   }
 
   @override
-  String get apprBank => 'Bank';
+  String get apprBank => 'Ngân hàng';
 
   @override
-  String get apprEwallet => 'e-Wallet';
+  String get apprEwallet => 'Ví điện tử';
 
   @override
-  String get apprAccountNumber => 'Account number';
+  String get apprAccountNumber => 'Số tài khoản';
 
   @override
-  String get apprAccountHolderName => 'Account holder name';
+  String get apprAccountHolderName => 'Tên chủ tài khoản';
 
   @override
-  String get apprSavePayout => 'Save payout';
+  String get apprSavePayout => 'Lưu tài khoản nhận tiền';
 
   @override
   String apprPhoneProposed(String name) {
-    return 'Proposed. $name will get a notification to confirm the new number themselves.';
+    return 'Đã đề xuất. $name sẽ nhận thông báo để tự xác nhận số mới.';
   }
 
   @override
   String get apprCouldNotProposePhone =>
-      'Couldn\'t propose that number. Try again.';
+      'Không đề xuất được số đó. Hãy thử lại.';
 
   @override
-  String get apprChangeMobileNumber => 'Change mobile number';
+  String get apprChangeMobileNumber => 'Đổi số di động';
 
   @override
   String apprChangeMobileBody(String name) {
-    return 'You can\'t change a member\'s sign-in number directly — it protects their account. Enter the new number and $name will be asked to confirm it themselves with a code texted to the new number. Their current number keeps working until they do.';
+    return 'Bạn không thể đổi trực tiếp số đăng nhập của thành viên — điều này bảo vệ tài khoản của họ. Nhập số mới và $name sẽ được yêu cầu tự xác nhận bằng mã gửi qua tin nhắn đến số mới. Số hiện tại vẫn hoạt động cho đến khi họ xác nhận.';
   }
 
   @override
   String apprCurrentPhone(String phone) {
-    return 'Current: $phone';
+    return 'Hiện tại: $phone';
   }
 
   @override
-  String get apprNewMobileNumber => 'New mobile number';
+  String get apprNewMobileNumber => 'Số di động mới';
 
   @override
   String get apprNewMobileHelper =>
-      'Full international format, starting with the country code (+60…).';
+      'Định dạng quốc tế đầy đủ, bắt đầu bằng mã quốc gia (+60…).';
 
   @override
-  String get apprSendForConfirmation => 'Send for confirmation';
+  String get apprSendForConfirmation => 'Gửi để xác nhận';
 
   @override
-  String get apprInvalidPhone =>
-      'Enter a full international number, e.g. +60 12-345 6789.';
+  String get apprInvalidPhone => 'Nhập số quốc tế đầy đủ, vd: +60 12-345 6789.';
 
   @override
-  String get apprSamePhone => 'That\'s already this member\'s number.';
+  String get apprSamePhone => 'Đó đã là số của thành viên này.';
 
   @override
-  String get apprPhoneInUse => 'Another account already uses that number.';
+  String get apprPhoneInUse => 'Một tài khoản khác đã dùng số đó.';
 
   @override
-  String get apprCantChangeVehicleAccess => 'You can\'t change vehicle access.';
+  String get apprCantChangeVehicleAccess =>
+      'Bạn không thể thay đổi quyền truy cập xe.';
 
   @override
-  String get apprCouldNotLoadVehicle => 'Couldn\'t load this vehicle.';
+  String get apprCouldNotLoadVehicle => 'Không tải được xe này.';
 
   @override
   String get apprVehicleNoLongerInScope =>
-      'This vehicle is no longer in your scope.';
+      'Xe này không còn thuộc phạm vi của bạn.';
 
   @override
-  String get apprClose => 'Close';
+  String get apprClose => 'Đóng';
 
   @override
   String get apprVocNotVerified =>
-      'Approved · ownership certificate not verified';
+      'Đã phê duyệt · chưa xác minh giấy chứng nhận sở hữu';
 
   @override
   String apprVehiclePhotosAngles(String count) {
-    return 'VEHICLE PHOTOS · $count ANGLES';
+    return 'ẢNH XE · $count GÓC';
   }
 
   @override
-  String get apprSectionVehicle => 'VEHICLE';
+  String get apprSectionVehicle => 'XE';
 
   @override
-  String get apprSectionOwner => 'OWNER';
+  String get apprSectionOwner => 'CHỦ XE';
 
   @override
-  String get apprOwnerNameLabel => 'Owner name';
+  String get apprOwnerNameLabel => 'Tên chủ xe';
 
   @override
-  String get apprOwnerId => 'Owner ID';
+  String get apprOwnerId => 'Giấy tờ chủ xe';
 
   @override
-  String get apprNationalId => 'National ID';
+  String get apprNationalId => 'CCCD';
 
   @override
-  String get apprOwnerPhone => 'Owner phone';
+  String get apprOwnerPhone => 'Số điện thoại chủ xe';
 
   @override
-  String get apprSectionServicesPermits => 'SERVICES & PERMITS';
+  String get apprSectionServicesPermits => 'DỊCH VỤ & GIẤY PHÉP';
 
   @override
   String apprWhoCanDrive(String count) {
-    return 'WHO CAN DRIVE THIS · $count';
+    return 'AI CÓ THỂ LÁI XE NÀY · $count';
   }
 
   @override
-  String get apprNoDriversAssigned => 'No drivers assigned.';
+  String get apprNoDriversAssigned => 'Chưa giao tài xế nào.';
 
   @override
-  String get apprNoDocumentsOnFile => 'No documents on file.';
+  String get apprNoDocumentsOnFile => 'Không có tài liệu nào.';
 
   @override
-  String get apprEditVehicle => 'Edit vehicle';
+  String get apprEditVehicle => 'Sửa xe';
 
   @override
-  String get apprAssignDriver => 'Assign driver';
+  String get apprAssignDriver => 'Giao tài xế';
 
   @override
   String apprRevokeNameAccess(String name) {
-    return 'Revoke $name’s access';
+    return 'Thu hồi quyền truy cập của $name';
   }
 
   @override
-  String get apprCheckingDocs => 'Checking the documents…';
+  String get apprCheckingDocs => 'Đang kiểm tra tài liệu…';
 
   @override
   String get apprCouldNotCheckDocsReopen =>
-      'Couldn\'t check the documents. Close and open the vehicle again.';
+      'Không kiểm tra được tài liệu. Đóng và mở lại xe.';
 
   @override
   String get apprAllVehicleDocsApproved =>
-      'All required vehicle documents are approved.';
+      'Tất cả tài liệu xe bắt buộc đã được phê duyệt.';
 
   @override
   String apprWaitingFor(String docs) {
-    return 'Waiting for: $docs';
+    return 'Đang chờ: $docs';
   }
 
   @override
   String apprVehicleDocsStillNeedOne(String count) {
-    return '$count required vehicle document still need approval.';
+    return 'Còn $count tài liệu xe bắt buộc cần phê duyệt.';
   }
 
   @override
   String apprVehicleDocsStillNeedMany(String count) {
-    return '$count required vehicle documents still need approval.';
+    return 'Còn $count tài liệu xe bắt buộc cần phê duyệt.';
   }
 
   @override
-  String get apprApproveVehicle => 'Approve vehicle';
+  String get apprApproveVehicle => 'Phê duyệt xe';
 
   @override
   String get apprCouldNotApproveVehicle =>
-      'Couldn\'t approve the vehicle. Try again.';
+      'Không phê duyệt được xe. Hãy thử lại.';
 
   @override
-  String get apprCouldNotRevokeAccess => 'Couldn\'t revoke access. Try again.';
+  String get apprCouldNotRevokeAccess =>
+      'Không thu hồi được quyền truy cập. Hãy thử lại.';
 
   @override
-  String get apprCouldNotLoadTeam => 'Couldn\'t load your team. Try again.';
+  String get apprCouldNotLoadTeam =>
+      'Không tải được nhóm của bạn. Hãy thử lại.';
 
   @override
-  String get apprNoOneToAssign => 'No one in your team to assign yet.';
+  String get apprNoOneToAssign => 'Chưa có ai trong nhóm để giao.';
 
   @override
-  String get apprAssignADriver => 'Assign a driver';
+  String get apprAssignADriver => 'Giao một tài xế';
 
   @override
   String get apprDriverRequestSent =>
-      'Request sent — the vehicle owner was notified and must approve it.';
+      'Đã gửi yêu cầu — chủ xe đã được thông báo và phải phê duyệt.';
 
   @override
-  String get apprDriverAssigned => 'Driver assigned.';
+  String get apprDriverAssigned => 'Đã giao tài xế.';
 
   @override
   String get apprCantManageDrivers =>
-      'You can\'t manage this vehicle\'s drivers.';
+      'Bạn không thể quản lý tài xế của xe này.';
 
   @override
-  String get apprPersonNotInTeam => 'That person isn\'t in your team.';
+  String get apprPersonNotInTeam => 'Người đó không thuộc nhóm của bạn.';
 
   @override
-  String get apprCouldNotAssignDriver =>
-      'Couldn\'t assign the driver. Try again.';
+  String get apprCouldNotAssignDriver => 'Không giao được tài xế. Hãy thử lại.';
 
   @override
-  String get apprVehicleUpdated => 'Vehicle updated.';
+  String get apprVehicleUpdated => 'Đã cập nhật xe.';
 
   @override
-  String get apprCantEditVehicle => 'You can\'t edit this vehicle.';
+  String get apprCantEditVehicle => 'Bạn không thể sửa xe này.';
 
   @override
   String get apprCouldNotUpdateVehicle =>
-      'Couldn\'t update the vehicle. Try again.';
+      'Không cập nhật được xe. Hãy thử lại.';
 
   @override
   String get apprCantAddVehicleDocs =>
-      'You can\'t add documents for this vehicle.';
+      'Bạn không thể thêm tài liệu cho xe này.';
 
   @override
-  String get apprDocExistsOnVehicle =>
-      'That document already exists on this vehicle.';
+  String get apprDocExistsOnVehicle => 'Tài liệu đó đã có trên xe này.';
 
   @override
-  String get apprRevoke => 'Revoke';
+  String get apprRevoke => 'Thu hồi';
 
   @override
-  String get apprPending => 'Pending';
+  String get apprPending => 'Đang chờ';
 
   @override
-  String get apprThisMember => 'this member';
+  String get apprThisMember => 'thành viên này';
 
   @override
-  String get apprPlateMatch => 'Plate match';
+  String get apprPlateMatch => 'Biển số khớp';
 
   @override
-  String get apprPlateMismatch => 'Plate mismatch';
+  String get apprPlateMismatch => 'Biển số không khớp';
 
   @override
   String apprPlateMismatchValue(String plate) {
-    return 'Plate mismatch · $plate';
+    return 'Biển số không khớp · $plate';
   }
 
   @override
-  String get apprSpecMakeModel => 'MAKE / MODEL';
+  String get apprSpecMakeModel => 'HÃNG / MẪU XE';
 
   @override
-  String get apprSpecYear => 'YEAR';
+  String get apprSpecYear => 'NĂM';
 
   @override
-  String get apprSpecColour => 'COLOUR';
+  String get apprSpecColour => 'MÀU';
 
   @override
-  String get apprSpecType => 'TYPE';
+  String get apprSpecType => 'LOẠI';
 
   @override
-  String get apprSpecEnergy => 'ENERGY';
+  String get apprSpecEnergy => 'NĂNG LƯỢNG';
 
   @override
-  String get apprSpecStatus => 'STATUS';
+  String get apprSpecStatus => 'TRẠNG THÁI';
 
   @override
   String get apprSpecVin => 'VIN';
 
   @override
-  String get apprSpecEngineNo => 'ENGINE NO.';
+  String get apprSpecEngineNo => 'SỐ MÁY';
 
   @override
   String apprExpShort(String date) {
-    return 'Exp $date';
+    return 'HH $date';
   }
 
   @override
   String get apprCouldNotOpenDoc =>
-      'Couldn\'t open this document. Open it from the owner\'s Documents tab.';
+      'Không mở được tài liệu này. Hãy mở từ tab Tài liệu của chủ sở hữu.';
 
   @override
-  String get apprBypassOn => 'E-hailing bypass turned on.';
+  String get apprBypassOn => 'Đã bật miễn giấy phép e-hailing.';
 
   @override
-  String get apprBypassOff => 'E-hailing bypass turned off.';
+  String get apprBypassOff => 'Đã tắt miễn giấy phép e-hailing.';
 
   @override
-  String get apprPermitRevoked => 'Permit revoked.';
+  String get apprPermitRevoked => 'Đã thu hồi giấy phép.';
 
   @override
   String get apprCantManagePermits =>
-      'You can\'t manage this vehicle\'s permits.';
+      'Bạn không thể quản lý giấy phép của xe này.';
 
   @override
-  String get apprPermitNotOnFile => 'That permit is no longer on file.';
+  String get apprPermitNotOnFile => 'Giấy phép đó không còn trong hồ sơ.';
 
   @override
   String get apprCouldNotUpdatePermit =>
-      'Couldn\'t update the permit. Try again.';
+      'Không cập nhật được giấy phép. Hãy thử lại.';
 
   @override
   String get apprPermitDetailsUnavailable =>
-      'Permit details are unavailable here.';
+      'Không có thông tin giấy phép ở đây.';
 
   @override
   String get apprNoPermitsConfigured =>
-      'No permits configured for this vehicle.';
+      'Chưa cấu hình giấy phép nào cho xe này.';
 
   @override
-  String get apprVehicleAge => 'Vehicle age';
+  String get apprVehicleAge => 'Tuổi xe';
 
   @override
   String apprAgeYrReg(String age, String year) {
-    return '$age yr · reg. $year';
+    return '$age năm · ĐK $year';
   }
 
   @override
   String apprAgeYrsReg(String age, String year) {
-    return '$age yrs · reg. $year';
+    return '$age năm · ĐK $year';
   }
 
   @override
   String apprAgeOverLimitOne(String limit, String over) {
-    return 'Over the e-hailing $limit-year limit by $over yr. TEKSI (taxi): no limit.';
+    return 'Vượt giới hạn e-hailing $limit năm $over năm. TEKSI (taxi): không giới hạn.';
   }
 
   @override
   String apprAgeOverLimitMany(String limit, String over) {
-    return 'Over the e-hailing $limit-year limit by $over yrs. TEKSI (taxi): no limit.';
+    return 'Vượt giới hạn e-hailing $limit năm $over năm. TEKSI (taxi): không giới hạn.';
   }
 
   @override
   String apprAgeLeftOne(String limit, String left, String until) {
-    return 'e-Hailing limit $limit years · $left year left (until $until). TEKSI (taxi): no limit.';
+    return 'Giới hạn e-hailing $limit năm · còn $left năm (đến $until). TEKSI (taxi): không giới hạn.';
   }
 
   @override
   String apprAgeLeftMany(String limit, String left, String until) {
-    return 'e-Hailing limit $limit years · $left years left (until $until). TEKSI (taxi): no limit.';
+    return 'Giới hạn e-hailing $limit năm · còn $left năm (đến $until). TEKSI (taxi): không giới hạn.';
   }
 
   @override
   String apprBypassedUntil(String date) {
-    return 'Bypassed until $date';
+    return 'Được miễn đến $date';
   }
 
   @override
   String get apprBypassHelp =>
-      'Let this vehicle take e-hailing jobs without a valid permit.';
+      'Cho phép xe này nhận chuyến e-hailing mà không cần giấy phép hợp lệ.';
 
   @override
-  String get apprBypassTitle => 'E-hailing permit bypass';
+  String get apprBypassTitle => 'Miễn giấy phép e-hailing';
 
   @override
-  String get apprPermitOnFile => 'On file';
+  String get apprPermitOnFile => 'Có trong hồ sơ';
 
   @override
-  String get apprPermitBypass => 'Bypass';
+  String get apprPermitBypass => 'Miễn';
 
   @override
-  String get apprPermitMissing => 'Missing';
+  String get apprPermitMissing => 'Thiếu';
 
   @override
   String apprValidTo(String date) {
-    return 'Valid to $date';
+    return 'Hiệu lực đến $date';
   }
 
   @override
-  String get apprPermit => 'Permit';
+  String get apprPermit => 'Giấy phép';
 
   @override
-  String get apprReplace => 'Replace';
+  String get apprReplace => 'Thay thế';
 
   @override
   String get apprNoPermitApplies =>
-      'This vehicle isn\'t in your scope, or no permit applies to it.';
+      'Xe này không thuộc phạm vi của bạn, hoặc không có giấy phép nào áp dụng.';
 
   @override
   String get apprPdfUnreadable =>
-      'That PDF couldn\'t be read. Try a photo instead.';
+      'Không đọc được tệp PDF đó. Hãy thử dùng ảnh.';
 
   @override
-  String get apprImageTooLarge =>
-      'That image is too large. Try a smaller photo.';
+  String get apprImageTooLarge => 'Ảnh đó quá lớn. Hãy thử ảnh nhỏ hơn.';
 
   @override
   String get apprScannedNothingMatched =>
-      'Scanned, but nothing matched — type the details.';
+      'Đã quét nhưng không có gì khớp — hãy nhập thông tin.';
 
   @override
   String apprPermitPlateMismatch(String permitPlate, String vehiclePlate) {
-    return 'This permit reads for $permitPlate — not $vehiclePlate. Check it\'s the right permit.';
+    return 'Giấy phép này ghi biển số $permitPlate — không phải $vehiclePlate. Kiểm tra xem có đúng giấy phép không.';
   }
 
   @override
   String get apprReadFromPermit =>
-      'Read from the permit. Check the details before saving.';
+      'Đã đọc từ giấy phép. Kiểm tra thông tin trước khi lưu.';
 
   @override
-  String get apprCantScanPermits => 'You can\'t scan permits.';
+  String get apprCantScanPermits => 'Bạn không thể quét giấy phép.';
 
   @override
   String get apprCouldNotReadPermit =>
-      'Couldn\'t read the permit. Type the details instead.';
+      'Không đọc được giấy phép. Hãy nhập thông tin thủ công.';
 
   @override
   String apprNameSaved(String name) {
-    return '$name saved.';
+    return 'Đã lưu $name.';
   }
 
   @override
-  String get apprCouldNotSavePermit => 'Couldn\'t save the permit. Try again.';
+  String get apprCouldNotSavePermit => 'Không lưu được giấy phép. Hãy thử lại.';
 
   @override
-  String get apprPutPermitOnFile => 'Put the permit on file for this vehicle.';
+  String get apprPutPermitOnFile => 'Lưu giấy phép vào hồ sơ của xe này.';
 
   @override
-  String get apprScanAPhoto => 'Scan a photo';
+  String get apprScanAPhoto => 'Quét ảnh';
 
   @override
-  String get apprPhotoSelectedScanAgain => 'Photo selected · scan again';
+  String get apprPhotoSelectedScanAgain => 'Đã chọn ảnh · quét lại';
 
   @override
-  String get apprChooseAPdf => 'Choose a PDF';
+  String get apprChooseAPdf => 'Chọn tệp PDF';
 
   @override
-  String get apprPermitNumber => 'Permit number';
+  String get apprPermitNumber => 'Số giấy phép';
 
   @override
-  String get apprSavePermit => 'Save permit';
+  String get apprSavePermit => 'Lưu giấy phép';
 
   @override
-  String get apprPutOnFile => 'Put on file';
+  String get apprPutOnFile => 'Lưu vào hồ sơ';
 
   @override
   String apprPermitReadsFor(String plate) {
-    return 'Permit reads for $plate.';
+    return 'Giấy phép ghi biển số $plate.';
   }
 
   @override
   String apprPermitMatches(String plate) {
-    return 'Permit matches $plate.';
+    return 'Giấy phép khớp với $plate.';
   }
 
   @override
   String apprPermitReadsForNot(String permitPlate, String vehiclePlate) {
-    return 'Permit reads for $permitPlate — not $vehiclePlate.';
+    return 'Giấy phép ghi biển số $permitPlate — không phải $vehiclePlate.';
   }
 
   @override
   String get apprReadFromCertificate =>
-      'Read from the certificate. Check the details before saving.';
+      'Đã đọc từ giấy chứng nhận. Kiểm tra thông tin trước khi lưu.';
 
   @override
-  String get apprCantScanCertificates => 'You can\'t scan certificates.';
+  String get apprCantScanCertificates => 'Bạn không thể quét giấy chứng nhận.';
 
   @override
   String get apprCouldNotReadCertificate =>
-      'Couldn\'t read the certificate. Type the details instead.';
+      'Không đọc được giấy chứng nhận. Hãy nhập thông tin thủ công.';
 
   @override
-  String get apprFindMakeModel => 'Find a make / model';
+  String get apprFindMakeModel => 'Tìm hãng / mẫu xe';
 
   @override
-  String get apprMake => 'Make';
+  String get apprMake => 'Hãng';
 
   @override
-  String get apprModelOptional => 'Model (optional)';
+  String get apprModelOptional => 'Mẫu xe (không bắt buộc)';
 
   @override
-  String get apprSearch => 'Search';
+  String get apprSearch => 'Tìm';
 
   @override
   String get apprMakeModelNotFound =>
-      'Couldn\'t find that make/model. Check the spelling.';
+      'Không tìm thấy hãng/mẫu xe đó. Kiểm tra chính tả.';
 
   @override
   String apprAddedToCatalogue(String vehicle) {
-    return 'Added $vehicle to the catalogue.';
+    return 'Đã thêm $vehicle vào danh mục.';
   }
 
   @override
-  String get apprCantAddToCatalogue => 'You can\'t add to the catalogue.';
+  String get apprCantAddToCatalogue => 'Bạn không thể thêm vào danh mục.';
 
   @override
-  String get apprCouldNotSearch => 'Couldn\'t search. Try again.';
+  String get apprCouldNotSearch => 'Không tìm được. Hãy thử lại.';
 
   @override
-  String get apprPickMakeModel => 'Pick a make and model from the list.';
+  String get apprPickMakeModel => 'Chọn hãng và mẫu xe từ danh sách.';
 
   @override
-  String get apprRequired => 'Required';
+  String get apprRequired => 'Bắt buộc';
 
   @override
-  String get apprReading => 'Reading…';
+  String get apprReading => 'Đang đọc…';
 
   @override
-  String get apprScanOwnershipCert => 'Scan ownership certificate';
+  String get apprScanOwnershipCert => 'Quét giấy chứng nhận sở hữu';
 
   @override
-  String get apprPlate => 'Plate';
+  String get apprPlate => 'Biển số';
 
   @override
-  String get apprModel => 'Model';
+  String get apprModel => 'Mẫu xe';
 
   @override
-  String get apprSearchWithAi => 'Can\'t find it? Search with AI';
+  String get apprSearchWithAi => 'Không tìm thấy? Tìm bằng AI';
 
   @override
-  String get apprYear => 'Year';
+  String get apprYear => 'Năm';
 
   @override
-  String get apprType => 'Type';
+  String get apprType => 'Loại';
 
   @override
-  String get apprEnergy => 'Energy';
+  String get apprEnergy => 'Năng lượng';
 
   @override
-  String get apprSeats => 'Seats';
+  String get apprSeats => 'Số chỗ';
 
   @override
-  String get apprSeatsHelper => 'From the vehicle ownership certificate';
+  String get apprSeatsHelper => 'Theo giấy chứng nhận sở hữu xe';
 
   @override
   String get apprVin => 'VIN';
 
   @override
-  String get apprEngineNo => 'Engine no.';
+  String get apprEngineNo => 'Số máy';
 
   @override
-  String get apprOwner => 'Owner';
+  String get apprOwner => 'Chủ xe';
 
   @override
-  String get apprOwnerIdType => 'Owner ID type';
+  String get apprOwnerIdType => 'Loại giấy tờ chủ xe';
 
   @override
-  String get apprCantAssignVehicles => 'You can\'t assign vehicles.';
+  String get apprCantAssignVehicles => 'Bạn không thể giao xe.';
 
   @override
   String apprAccessGrantedTo(String name) {
-    return 'Access granted to $name.';
+    return 'Đã cấp quyền truy cập cho $name.';
   }
 
   @override
-  String get apprCouldNotGrantAccess => 'Couldn\'t grant access. Try again.';
+  String get apprCouldNotGrantAccess =>
+      'Không cấp được quyền truy cập. Hãy thử lại.';
 
   @override
-  String get apprAssignAVehicle => 'Assign a vehicle';
+  String get apprAssignAVehicle => 'Giao một xe';
 
   @override
   String apprAssignVehicleBody(String name) {
-    return 'Find a registered vehicle by plate, then grant $name access to drive it.';
+    return 'Tìm xe đã đăng ký theo biển số, rồi cấp quyền cho $name lái xe đó.';
   }
 
   @override
-  String get apprPlateNumber => 'Plate number';
+  String get apprPlateNumber => 'Biển số xe';
 
   @override
-  String get apprFindVehicle => 'Find vehicle';
+  String get apprFindVehicle => 'Tìm xe';
 
   @override
   String apprOwnerNameIcShort(String name, String ic) {
-    return 'Owner: $name · $ic';
+    return 'Chủ xe: $name · $ic';
   }
 
   @override
-  String get apprGrantAccess => 'Grant access';
+  String get apprGrantAccess => 'Cấp quyền truy cập';
 
   @override
   String get apprPlateOutOfScope =>
-      'A vehicle with that plate exists, but it isn\'t in your scope to assign.';
+      'Có xe mang biển số đó, nhưng không thuộc phạm vi bạn được giao.';
 
   @override
-  String get apprNoVehicleWithPlate => 'No vehicle found with that plate.';
+  String get apprNoVehicleWithPlate => 'Không tìm thấy xe nào với biển số đó.';
 
   @override
-  String get apprDoneButton => 'Done';
+  String get apprDoneButton => 'Xong';
 
   @override
-  String get apprPassport => 'Passport';
+  String get apprPassport => 'Hộ chiếu';
 
   @override
-  String get apprBusinessRegistration => 'Business Registration';
+  String get apprBusinessRegistration => 'Đăng ký kinh doanh';
 
   @override
-  String get apprOther => 'Other';
+  String get apprOther => 'Khác';
 
   @override
-  String get apprStatusUnapprovedDocs => 'Unapproved · docs';
+  String get apprStatusUnapprovedDocs => 'Chưa phê duyệt · tài liệu';
 
   @override
-  String get apprStatusPermitPending => 'Permit pending';
+  String get apprStatusPermitPending => 'Giấy phép đang chờ';
 
   @override
-  String get apprStatusPermitNotVerified => 'Permit not verified';
+  String get apprStatusPermitNotVerified => 'Giấy phép chưa xác minh';
 
   @override
-  String get apprStatusPermitVerified => 'Permit verified';
+  String get apprStatusPermitVerified => 'Giấy phép đã xác minh';
 
   @override
-  String get apprStatusChangesNeeded => 'Changes needed';
+  String get apprStatusChangesNeeded => 'Cần thay đổi';
 
   @override
-  String get meterScanning => 'Scanning…';
+  String get meterScanning => 'Đang quét…';
 
   @override
-  String get meterScanFinished => 'Scan finished';
+  String get meterScanFinished => 'Đã quét xong';
 
   @override
-  String get meterScanAgain => 'Scan again';
+  String get meterScanAgain => 'Quét lại';
 
   @override
-  String get meterShowAllBluetooth => 'Show all Bluetooth devices';
+  String get meterShowAllBluetooth => 'Hiện tất cả thiết bị Bluetooth';
 
   @override
-  String get meterSearchByName => 'Search by name';
+  String get meterSearchByName => 'Tìm theo tên';
 
   @override
-  String get meterUnnamedDevice => 'Unnamed device';
+  String get meterUnnamedDevice => 'Thiết bị không tên';
 
   @override
   String get meterClassicNotSupported =>
-      'Classic Bluetooth printers are not supported here.';
+      'Máy in Bluetooth Classic không được hỗ trợ ở đây.';
 
   @override
-  String get meterPairedReadFailed => 'Could not read the paired devices.';
+  String get meterPairedReadFailed =>
+      'Không đọc được các thiết bị đã ghép nối.';
 
   @override
   String meterPairedReadFailedWhy(String reason) {
-    return 'Could not read the paired devices: $reason.';
+    return 'Không đọc được các thiết bị đã ghép nối: $reason.';
   }
 
   @override
   String get meterOpenBtSettingsToPair =>
-      'Open Settings > Bluetooth on this phone to pair the printer.';
+      'Mở Cài đặt > Bluetooth trên điện thoại này để ghép nối máy in.';
 
   @override
-  String get meterPairedPrinters => 'Paired Bluetooth printers';
+  String get meterPairedPrinters => 'Máy in Bluetooth đã ghép nối';
 
   @override
-  String get meterReadingPaired => 'Reading paired devices…';
+  String get meterReadingPaired => 'Đang đọc thiết bị đã ghép nối…';
 
   @override
-  String get meterDevicesPairedWithPhone => 'Devices paired with this phone';
+  String get meterDevicesPairedWithPhone =>
+      'Thiết bị đã ghép nối với điện thoại này';
 
   @override
-  String get meterRefresh => 'Refresh';
+  String get meterRefresh => 'Làm mới';
 
   @override
   String get meterPairPrinterFirst =>
-      'Pair the printer in Android Bluetooth settings first (its PIN is usually 0000 or 1234), then come back and pick it here.';
+      'Hãy ghép nối máy in trong cài đặt Bluetooth của Android trước (mã PIN thường là 0000 hoặc 1234), rồi quay lại chọn ở đây.';
 
   @override
-  String get meterOpenBtSettings => 'Open Bluetooth settings';
+  String get meterOpenBtSettings => 'Mở cài đặt Bluetooth';
 
   @override
   String get meterNoPairedDevices =>
-      'No paired devices. Switch the printer on and pair it in Android Bluetooth settings.';
+      'Không có thiết bị đã ghép nối. Bật máy in và ghép nối trong cài đặt Bluetooth của Android.';
 
   @override
   String get meterEvEnterHexRange =>
-      'Enter the first and last identifier in hex, e.g. 0100 and 01FF.';
+      'Nhập mã định danh đầu và cuối dạng hex, ví dụ 0100 và 01FF.';
 
   @override
-  String get meterEvEnterVehicle => 'Enter the make, model and year.';
+  String get meterEvEnterVehicle => 'Nhập hãng, mẫu xe và năm.';
 
   @override
-  String get meterEvEnterBattery =>
-      'Enter the battery as a number from 0 to 100.';
+  String get meterEvEnterBattery => 'Nhập pin dưới dạng số từ 0 đến 100.';
 
   @override
   String get meterEvSendFailed =>
-      'Could not send it. Check the phone is online and try again.';
+      'Không gửi được. Hãy kiểm tra điện thoại có kết nối mạng rồi thử lại.';
 
   @override
-  String get meterEvRecordForSupport => 'Record for support';
+  String get meterEvRecordForSupport => 'Ghi lại để gửi hỗ trợ';
 
   @override
   String get meterEvIntro =>
-      'If your electric car doesn\'t show its battery here, record what it answers and send it to support. Support uses it to add your car.';
+      'Nếu xe điện của bạn không hiện pin ở đây, hãy ghi lại các phản hồi của xe và gửi cho bộ phận hỗ trợ. Bộ phận hỗ trợ sẽ dùng nó để thêm xe của bạn.';
 
   @override
   String get meterEvSwitchCarOn =>
-      'Switch the car on (Ready, as for driving) and keep it parked. It takes about a minute. The app only asks questions: nothing in the car is changed.';
+      'Bật xe (Ready, như khi lái) và giữ xe đỗ yên. Mất khoảng một phút. Ứng dụng chỉ hỏi thông tin: không thay đổi gì trong xe.';
 
   @override
-  String get meterEvMakeModelYear => 'Make, model and year';
+  String get meterEvMakeModelYear => 'Hãng, mẫu xe và năm';
 
   @override
-  String get meterEvBatteryNow => 'Battery now, % (optional)';
+  String get meterEvBatteryNow => 'Pin hiện tại, % (không bắt buộc)';
 
   @override
   String get meterEvBatteryNowHelp =>
-      'As the dashboard shows it: it helps support find the battery in the answers.';
+      'Theo số hiện trên bảng đồng hồ: giúp bộ phận hỗ trợ tìm pin trong các phản hồi.';
 
   @override
-  String get meterEvAdvancedScan => 'Advanced: also scan a range';
+  String get meterEvAdvancedScan => 'Nâng cao: quét thêm một dải';
 
   @override
-  String get meterEvOnlyWhenAsked => 'Only when support asks for it';
+  String get meterEvOnlyWhenAsked => 'Chỉ khi bộ phận hỗ trợ yêu cầu';
 
   @override
-  String get meterEvEcuHeader => 'ECU header';
+  String get meterEvEcuHeader => 'Header ECU';
 
   @override
-  String get meterEvEcuHeaderHint => 'e.g. 7E4';
+  String get meterEvEcuHeaderHint => 'vd: 7E4';
 
   @override
-  String get meterEvFirstId => 'First identifier (hex)';
+  String get meterEvFirstId => 'Mã định danh đầu (hex)';
 
   @override
-  String get meterEvLastId => 'Last identifier (hex)';
+  String get meterEvLastId => 'Mã định danh cuối (hex)';
 
   @override
-  String get meterEvConnectReaderFirst => 'Connect the OBD-II reader first.';
+  String get meterEvConnectReaderFirst => 'Hãy kết nối đầu đọc OBD-II trước.';
 
   @override
-  String get meterEvStartRecording => 'Start recording';
+  String get meterEvStartRecording => 'Bắt đầu ghi';
 
   @override
   String get meterEvRecording =>
-      'Recording… Keep the car on and the phone near the reader.';
+      'Đang ghi… Giữ xe bật và để điện thoại gần đầu đọc.';
 
   @override
   String meterEvProgress(String done, String total) {
-    return '$done of $total';
+    return '$done/$total';
   }
 
   @override
   String meterEvProgressAsking(String done, String total, String request) {
-    return '$done of $total · asking $request';
+    return '$done/$total · đang hỏi $request';
   }
 
   @override
-  String get meterEvStopping => 'Stopping…';
+  String get meterEvStopping => 'Đang dừng…';
 
   @override
-  String get meterCancel => 'Cancel';
+  String get meterCancel => 'Hủy';
 
   @override
   String meterEvStopped(String asked, String total) {
-    return 'Stopped. $asked of $total questions were asked.';
+    return 'Đã dừng. Đã hỏi $asked/$total câu.';
   }
 
   @override
-  String get meterEvDone => 'Done.';
+  String get meterEvDone => 'Xong.';
 
   @override
   String meterEvSummary(String answered, String refused, String silent) {
-    return '$answered answered, $refused refused by the car, $silent with no answer.';
+    return '$answered câu có phản hồi, $refused bị xe từ chối, $silent không phản hồi.';
   }
 
   @override
   String get meterEvNothingAnswered =>
-      'Nothing answered. Check the car is on (Ready) — support can still use this to see what your reader can reach.';
+      'Không có phản hồi. Kiểm tra xe đã bật (Ready) — bộ phận hỗ trợ vẫn có thể dùng dữ liệu này để xem đầu đọc của bạn truy cập được gì.';
 
   @override
   String meterEvReader(String name) {
-    return 'Reader: $name';
+    return 'Đầu đọc: $name';
   }
 
   @override
-  String get meterEvSending => 'Sending…';
+  String get meterEvSending => 'Đang gửi…';
 
   @override
-  String get meterEvSendToSupport => 'Send to support';
+  String get meterEvSendToSupport => 'Gửi cho hỗ trợ';
 
   @override
-  String get meterEvDiscard => 'Discard';
+  String get meterEvDiscard => 'Bỏ';
 
   @override
   String get meterEvSent =>
-      'Sent. Thank you — support will use it to add your car. Once it is added, the battery shows here by itself.';
+      'Đã gửi. Cảm ơn bạn — bộ phận hỗ trợ sẽ dùng nó để thêm xe của bạn. Khi đã thêm, pin sẽ tự hiện ở đây.';
 
   @override
-  String get meterClose => 'Close';
+  String get meterClose => 'Đóng';
 
   @override
-  String get meterEvWhichCar => 'Which car is this?';
+  String get meterEvWhichCar => 'Đây là xe nào?';
 
   @override
   String get meterEvSeveralProfiles =>
-      'This car answers more than one EV profile. Choose yours: the app remembers it for this reader.';
+      'Xe này khớp với nhiều hồ sơ EV. Hãy chọn đúng xe của bạn: ứng dụng sẽ nhớ lựa chọn cho đầu đọc này.';
 
   @override
-  String get meterEvChecking => 'Checking whether an EV profile fits this car…';
+  String get meterEvChecking => 'Đang kiểm tra hồ sơ EV phù hợp với xe này…';
 
   @override
-  String get meterEvReadVerified => 'Read through its EV profile.';
+  String get meterEvReadVerified => 'Đã đọc qua hồ sơ EV.';
 
   @override
   String get meterEvReadUnverified =>
-      'Read through its EV profile, which is still being checked: treat the values as a guide.';
+      'Đã đọc qua hồ sơ EV đang được kiểm tra: chỉ xem các giá trị để tham khảo.';
 
   @override
-  String get meterEvReadingCar => 'Reading the car…';
+  String get meterEvReadingCar => 'Đang đọc dữ liệu xe…';
 
   @override
-  String get meterWhereTo => 'Where to?';
+  String get meterWhereTo => 'Đi đâu?';
 
   @override
-  String get meterRecentDestinations => 'Recent destinations';
+  String get meterRecentDestinations => 'Điểm đến gần đây';
 
   @override
-  String get meterFindingRoute => 'Finding the route…';
+  String get meterFindingRoute => 'Đang tìm đường…';
 
   @override
   String get meterHailSearchHint =>
-      'Search, or tap the map where the passenger is going.';
+      'Tìm kiếm hoặc chạm vào bản đồ nơi hành khách muốn đến.';
 
   @override
-  String get meterDestination => 'Destination';
+  String get meterDestination => 'Điểm đến';
 
   @override
-  String get meterNoEstimate => 'No estimate';
+  String get meterNoEstimate => 'Không có ước tính';
 
   @override
   String meterEstimate(String currency, String amount) {
-    return 'Est. $currency $amount';
+    return 'Ước tính $currency $amount';
   }
 
   @override
   String get meterHailQuoteNote =>
-      'The meter bills what it measures; this is a quote.';
+      'Đồng hồ tính tiền theo số đo thực tế; đây chỉ là giá ước tính.';
 
   @override
-  String get meterSetDestination => 'Set destination';
+  String get meterSetDestination => 'Đặt điểm đến';
 
   @override
-  String get meterClearDestination => 'Clear destination';
+  String get meterClearDestination => 'Xóa điểm đến';
 
   @override
-  String get meterTurnSideways => 'Turn your phone sideways';
+  String get meterTurnSideways => 'Xoay ngang điện thoại';
 
   @override
   String get meterLandscapeHint =>
-      'The meter is laid out for landscape. Turn off rotation lock if the page does not turn.';
+      'Đồng hồ tính tiền được thiết kế cho màn hình ngang. Tắt khóa xoay nếu màn hình không xoay.';
 
   @override
-  String get meterContinueAnyway => 'Continue anyway';
+  String get meterContinueAnyway => 'Vẫn tiếp tục';
 
   @override
-  String get meterOnOff => 'Meter on/off';
+  String get meterOnOff => 'Bật/tắt đồng hồ tính tiền';
 
   @override
-  String get meterOnForSignIn => 'On for this sign-in';
+  String get meterOnForSignIn => 'Bật cho lần đăng nhập này';
 
   @override
-  String get meterOffForSignIn => 'Off for this sign-in';
+  String get meterOffForSignIn => 'Tắt cho lần đăng nhập này';
 
   @override
-  String get meterTurnOnQuestion => 'Turn the meter on?';
+  String get meterTurnOnQuestion => 'Bật đồng hồ tính tiền?';
 
   @override
   String get meterTurnOnBody =>
-      'With the meter on, the app opens on the meter console for this sign-in. Not now takes you to the app as usual, and you can turn the meter on later from the driver menu.';
+      'Khi bật đồng hồ tính tiền, ứng dụng sẽ mở màn hình đồng hồ cho lần đăng nhập này. Để sau sẽ đưa bạn vào ứng dụng như bình thường, và bạn có thể bật đồng hồ sau từ menu tài xế.';
 
   @override
-  String get meterNotNow => 'Not now';
+  String get meterNotNow => 'Để sau';
 
   @override
-  String get meterTurnOn => 'Turn the meter on';
+  String get meterTurnOn => 'Bật đồng hồ tính tiền';
 
   @override
-  String get meterLocationOff => 'Location is turned off on this device.';
+  String get meterLocationOff => 'Vị trí đang tắt trên thiết bị này.';
 
   @override
   String get meterLocationPermission =>
-      'Location permission is needed to meter on GPS.';
+      'Cần quyền truy cập vị trí để tính tiền bằng GPS.';
 
   @override
   String meterLocationUnavailable(String error) {
-    return 'Location is not available here ($error).';
+    return 'Vị trí không khả dụng tại đây ($error).';
   }
 
   @override
   String meterLostLocationFeed(String error) {
-    return 'Lost the location feed ($error).';
+    return 'Mất tín hiệu vị trí ($error).';
   }
 
   @override
-  String get meterStreetHailUnavailable => 'Street hail not available here';
+  String get meterStreetHailUnavailable =>
+      'Không hỗ trợ đón khách vẫy tay tại đây';
 
   @override
-  String get meterCannotStart => 'Cannot start the meter';
+  String get meterCannotStart => 'Không thể khởi động đồng hồ tính tiền';
 
   @override
-  String get meterGateCancel => 'CANCEL';
+  String get meterGateCancel => 'HỦY';
 
   @override
-  String get meterGateRetry => 'RETRY';
+  String get meterGateRetry => 'THỬ LẠI';
 
   @override
-  String get meterGateReaderSettings => 'READER SETTINGS';
+  String get meterGateReaderSettings => 'CÀI ĐẶT ĐẦU ĐỌC';
 
   @override
-  String get meterGateAddReader => 'ADD A READER';
+  String get meterGateAddReader => 'THÊM ĐẦU ĐỌC';
 
   @override
-  String get meterGateLocationSettings => 'LOCATION SETTINGS';
+  String get meterGateLocationSettings => 'CÀI ĐẶT VỊ TRÍ';
 
   @override
-  String get meterGateStartOnGps => 'START ON GPS';
+  String get meterGateStartOnGps => 'BẮT ĐẦU BẰNG GPS';
 
   @override
-  String get meterVehicle => 'Vehicle';
+  String get meterVehicle => 'Xe';
 
   @override
   String get meterVehiclesUnreadable =>
-      'Your vehicles could not be read, so the meter runs unassigned for now.';
+      'Không đọc được danh sách xe của bạn, nên tạm thời đồng hồ chạy mà không gán xe.';
 
   @override
   String meterCouldNotTake(String plate) {
-    return 'Could not take $plate';
+    return 'Không thể nhận xe $plate';
   }
 
   @override
-  String get meterLeaveQuestion => 'Leave the meter?';
+  String get meterLeaveQuestion => 'Rời đồng hồ tính tiền?';
 
   @override
-  String get meterStayOnMeter => 'STAY ON THE METER';
+  String get meterStayOnMeter => 'Ở LẠI ĐỒNG HỒ';
 
   @override
-  String get meterLeaveApp => 'Leave the app';
+  String get meterLeaveApp => 'Rời ứng dụng';
 
   @override
-  String get meterCouldNotOpenApp => 'Could not open the app';
+  String get meterCouldNotOpenApp => 'Không mở được ứng dụng';
 
   @override
-  String get meterOn => 'Meter on';
+  String get meterOn => 'Đồng hồ đang bật';
 
   @override
-  String get meterEndHireBeforeOff =>
-      'End the hire before turning the meter off.';
+  String get meterEndHireBeforeOff => 'Kết thúc chuyến trước khi tắt đồng hồ.';
 
   @override
   String get meterOk => 'OK';
 
   @override
   String get meterEndHireBeforeLeaving =>
-      'End the hire before leaving the meter.';
+      'Kết thúc chuyến trước khi rời đồng hồ.';
 
   @override
-  String get meterBack => 'Back';
+  String get meterBack => 'Quay lại';
 
   @override
   String get meterOnOffTooltip =>
-      'Meter on/off: turn the meter off for this sign-in';
+      'Bật/tắt đồng hồ: tắt đồng hồ cho lần đăng nhập này';
 
   @override
-  String get meterSwitchLabel => 'METER';
+  String get meterSwitchLabel => 'ĐỒNG HỒ';
 
   @override
   String get meterNoPrinterTooltip =>
-      'No receipt printer set up: receipts use the phone\'s print service';
+      'Chưa cài máy in hóa đơn: hóa đơn sẽ dùng dịch vụ in của điện thoại';
 
   @override
   String meterPrintingTo(String printer) {
-    return 'Printing to $printer';
+    return 'In tới $printer';
   }
 
   @override
-  String get meterVehicleInformation => 'Vehicle information';
+  String get meterVehicleInformation => 'Thông tin xe';
 
   @override
-  String get meterObdReader => 'OBD-II reader';
+  String get meterObdReader => 'Đầu đọc OBD-II';
 
   @override
-  String get meterSelect => 'SELECT';
+  String get meterSelect => 'CHỌN';
 
   @override
-  String get meterSelectVehicle => 'Select the vehicle you are driving';
+  String get meterSelectVehicle => 'Chọn xe bạn đang lái';
 
   @override
-  String get meterChangeVehicle => 'Change vehicle';
+  String get meterChangeVehicle => 'Đổi xe';
 
   @override
-  String get meterPickup => 'PICKUP';
+  String get meterPickup => 'ĐIỂM ĐÓN';
 
   @override
   String meterOdoKm(String km) {
@@ -5869,859 +5880,858 @@ class AppLocalizationsVi extends AppLocalizations {
   String get meterOdoNone => 'ODO —';
 
   @override
-  String get meterLocating => 'Locating…';
+  String get meterLocating => 'Đang định vị…';
 
   @override
-  String get meterGpsNotUsed =>
-      'Not used: this rate card bills on the vehicle only';
+  String get meterGpsNotUsed => 'Không dùng: bảng giá này chỉ tính theo xe';
 
   @override
-  String get meterWaitingForFix => 'Waiting for a fix…';
+  String get meterWaitingForFix => 'Đang chờ tín hiệu…';
 
   @override
-  String get meterFixLost => 'Fix lost, waiting…';
+  String get meterFixLost => 'Mất tín hiệu, đang chờ…';
 
   @override
-  String get meterFix => 'Fix';
+  String get meterFix => 'Có tín hiệu';
 
   @override
   String meterFixAccuracy(String metres) {
-    return 'Fix ±$metres m';
+    return 'Tín hiệu ±$metres m';
   }
 
   @override
-  String get meterObdNotUsed => 'Not used: this rate card bills on GPS only';
+  String get meterObdNotUsed => 'Không dùng: bảng giá này chỉ tính theo GPS';
 
   @override
-  String get meterLinked => 'Linked';
+  String get meterLinked => 'Đã kết nối';
 
   @override
-  String get meterConnecting => 'Connecting…';
+  String get meterConnecting => 'Đang kết nối…';
 
   @override
-  String get meterNoReaderSaved => 'No reader saved on this phone';
+  String get meterNoReaderSaved => 'Chưa lưu đầu đọc nào trên điện thoại này';
 
   @override
-  String get meterNotConnected => 'Not connected';
+  String get meterNotConnected => 'Chưa kết nối';
 
   @override
-  String get meterRateCard => 'RATE CARD';
+  String get meterRateCard => 'BẢNG GIÁ';
 
   @override
-  String get meterOperatorRateCard => 'Operator rate card';
+  String get meterOperatorRateCard => 'Bảng giá của nhà vận hành';
 
   @override
   String meterBuiltInTariff(String rate) {
-    return 'Built-in TEKSI tariff · $rate';
+    return 'Biểu giá TEKSI có sẵn · $rate';
   }
 
   @override
   String get meterOperatorCardNote =>
-      'Set by your operator. It replaces the OLD / NEW keys, and a hire keeps the card it opened on.';
+      'Do nhà vận hành của bạn đặt. Thay cho phím OLD / NEW, và mỗi chuyến giữ bảng giá lúc bắt đầu.';
 
   @override
-  String get meterSensors => 'SENSORS';
+  String get meterSensors => 'CẢM BIẾN';
 
   @override
   String meterReadingProfile(String profile) {
-    return 'Reading $profile…';
+    return 'Đang đọc $profile…';
   }
 
   @override
-  String get meterNotSelected => 'Not selected';
+  String get meterNotSelected => 'Chưa chọn';
 
   @override
-  String get meterTabMeter => 'Meter';
+  String get meterTabMeter => 'Đồng hồ';
 
   @override
-  String get meterTabTrips => 'Trip log';
+  String get meterTabTrips => 'Nhật ký chuyến';
 
   @override
-  String get meterTabSettings => 'Settings';
+  String get meterTabSettings => 'Cài đặt';
 
   @override
-  String get meterStatusHired => 'HIRED';
+  String get meterStatusHired => 'CÓ KHÁCH';
 
   @override
-  String get meterStatusStopped => 'STOPPED';
+  String get meterStatusStopped => 'TẠM DỪNG';
 
   @override
-  String get meterStatusForHire => 'FOR HIRE';
+  String get meterStatusForHire => 'XE TRỐNG';
 
   @override
-  String get meterFare => 'FARE';
+  String get meterFare => 'CƯỚC';
 
   @override
   String meterInclExtras(String amount) {
-    return 'incl. extras $amount';
+    return 'gồm phụ phí $amount';
   }
 
   @override
-  String get meterDistance => 'DISTANCE';
+  String get meterDistance => 'QUÃNG ĐƯỜNG';
 
   @override
-  String get meterTime => 'TIME';
+  String get meterTime => 'THỜI GIAN';
 
   @override
-  String get meterWaiting => 'WAITING';
+  String get meterWaiting => 'CHỜ';
 
   @override
-  String get meterSpeed => 'SPEED';
+  String get meterSpeed => 'TỐC ĐỘ';
 
   @override
-  String get meterNoDestination => 'NO DESTINATION';
+  String get meterNoDestination => 'CHƯA CÓ ĐIỂM ĐẾN';
 
   @override
   String meterEstShort(String amount) {
-    return 'est. $amount';
+    return 'ước tính $amount';
   }
 
   @override
-  String get meterNavigate => 'Navigate';
+  String get meterNavigate => 'Dẫn đường';
 
   @override
-  String get meterSet => 'SET';
+  String get meterSet => 'ĐẶT';
 
   @override
-  String get meterChange => 'CHANGE';
+  String get meterChange => 'ĐỔI';
 
   @override
-  String get meterDay => 'DAY';
+  String get meterDay => 'NGÀY';
 
   @override
   String meterNight(String percent) {
-    return 'NIGHT +$percent%';
+    return 'ĐÊM +$percent%';
   }
 
   @override
-  String get meterExtra => 'EXTRA';
+  String get meterExtra => 'PHỤ PHÍ';
 
   @override
-  String get meterLessExtra => 'Less extra';
+  String get meterLessExtra => 'Giảm phụ phí';
 
   @override
-  String get meterMoreExtra => 'More extra';
+  String get meterMoreExtra => 'Tăng phụ phí';
 
   @override
-  String get meterPause => 'PAUSE';
+  String get meterPause => 'TẠM DỪNG';
 
   @override
-  String get meterReadingOdometer => 'READING ODOMETER…';
+  String get meterReadingOdometer => 'ĐANG ĐỌC ODO…';
 
   @override
-  String get meterResume => 'RESUME';
+  String get meterResume => 'TIẾP TỤC';
 
   @override
-  String get meterStart => 'START';
+  String get meterStart => 'BẮT ĐẦU';
 
   @override
-  String get meterEnd => 'END';
+  String get meterEnd => 'KẾT THÚC';
 
   @override
-  String get meterNoHires => 'No hires on this device yet.';
+  String get meterNoHires => 'Chưa có chuyến nào trên thiết bị này.';
 
   @override
-  String get meterOneHire => '1 hire';
+  String get meterOneHire => '1 chuyến';
 
   @override
   String meterHires(String count) {
-    return '$count hires';
+    return '$count chuyến';
   }
 
   @override
   String meterFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from đến $to';
   }
 
   @override
   String meterToPlace(String place) {
-    return 'to $place';
+    return 'đến $place';
   }
 
   @override
-  String get meterClearTripLog => 'Clear the trip log';
+  String get meterClearTripLog => 'Xóa nhật ký chuyến';
 
   @override
-  String get meterClearTripLogQuestion => 'Clear the trip log?';
+  String get meterClearTripLogQuestion => 'Xóa nhật ký chuyến?';
 
   @override
   String get meterClearTripLogBody =>
-      'Every hire recorded on this device is removed. This cannot be undone.';
+      'Mọi chuyến đã ghi trên thiết bị này sẽ bị xóa. Không thể hoàn tác.';
 
   @override
-  String get meterClear => 'Clear';
+  String get meterClear => 'Xóa';
 
   @override
   String meterHireEnded(String fare) {
-    return 'Hire ended · fare $fare';
+    return 'Đã kết thúc chuyến · cước $fare';
   }
 
   @override
   String get meterDeclareIntro =>
-      'Declare what the meter cannot measure. Each charge prints on the receipt on its own line.';
+      'Khai báo những khoản đồng hồ không đo được. Mỗi khoản được in trên một dòng riêng trong hóa đơn.';
 
   @override
-  String get meterPassengers => 'PASSENGERS';
+  String get meterPassengers => 'HÀNH KHÁCH';
 
   @override
-  String get meterLuggage => 'LUGGAGE';
+  String get meterLuggage => 'HÀNH LÝ';
 
   @override
-  String get meterNone => 'None';
+  String get meterNone => 'Không có';
 
   @override
-  String get meterAirport => 'AIRPORT';
+  String get meterAirport => 'SÂN BAY';
 
   @override
-  String get meterNoAirport => 'No airport';
+  String get meterNoAirport => 'Không qua sân bay';
 
   @override
-  String get meterTollsCharges => 'TOLLS & OTHER CHARGES';
+  String get meterTollsCharges => 'PHÍ CẦU ĐƯỜNG & PHÍ KHÁC';
 
   @override
-  String get meterLess => 'Less';
+  String get meterLess => 'Giảm';
 
   @override
-  String get meterMore => 'More';
+  String get meterMore => 'Tăng';
 
   @override
-  String get meterConfirmRecord => 'CONFIRM & RECORD';
+  String get meterConfirmRecord => 'XÁC NHẬN & LƯU';
 
   @override
-  String get meterResumeHire => 'RESUME HIRE';
+  String get meterResumeHire => 'TIẾP TỤC CHUYẾN';
 
   @override
-  String get meterReceiptSentToService => 'Receipt sent to the print service.';
+  String get meterReceiptSentToService => 'Đã gửi hóa đơn tới dịch vụ in.';
 
   @override
   String get meterNotPrinted =>
-      'Not printed. Check a printer is set up in this phone\'s print settings.';
+      'Chưa in. Kiểm tra đã cài máy in trong cài đặt in của điện thoại này.';
 
   @override
-  String get meterNoPrinterSetUp => 'No printer set up';
+  String get meterNoPrinterSetUp => 'Chưa cài máy in';
 
   @override
   String get meterNoPrinterBody =>
-      'Add a Bluetooth or Wi-Fi receipt printer to print receipts, or use the phone\'s print service. This receipt stays in the trip log either way.';
+      'Thêm máy in hóa đơn Bluetooth hoặc Wi-Fi để in hóa đơn, hoặc dùng dịch vụ in của điện thoại. Dù thế nào, hóa đơn này vẫn được lưu trong nhật ký chuyến.';
 
   @override
-  String get meterUseSystemPrint => 'Use system print';
+  String get meterUseSystemPrint => 'Dùng in hệ thống';
 
   @override
-  String get meterSetUpPrinter => 'Set up printer';
+  String get meterSetUpPrinter => 'Cài máy in';
 
   @override
   String meterReceiptSentTo(String printer) {
-    return 'Receipt sent to $printer.';
+    return 'Đã gửi hóa đơn tới $printer.';
   }
 
   @override
-  String get meterPrinterNotReachable => 'Printer not reachable';
+  String get meterPrinterNotReachable => 'Không kết nối được máy in';
 
   @override
-  String get meterReceipt => 'Receipt';
+  String get meterReceipt => 'Hóa đơn';
 
   @override
   String meterReceiptVehicle(String plate) {
-    return 'Vehicle $plate';
+    return 'Xe $plate';
   }
 
   @override
   String meterReceiptDriver(String name) {
-    return 'Driver $name';
+    return 'Tài xế $name';
   }
 
   @override
-  String get meterReceiptCopied => 'Receipt copied';
+  String get meterReceiptCopied => 'Đã sao chép hóa đơn';
 
   @override
-  String get meterCopy => 'Copy';
+  String get meterCopy => 'Sao chép';
 
   @override
-  String get meterPrint => 'Print';
+  String get meterPrint => 'In';
 
   @override
-  String get meterDone => 'Done';
+  String get meterDone => 'Xong';
 
   @override
-  String get meterRemoveReaderQuestion => 'Remove reader?';
+  String get meterRemoveReaderQuestion => 'Gỡ đầu đọc?';
 
   @override
   String meterReaderWillBeRemoved(String name) {
-    return '$name will be removed from this phone.';
+    return '$name sẽ bị gỡ khỏi điện thoại này.';
   }
 
   @override
-  String get meterRemove => 'Remove';
+  String get meterRemove => 'Gỡ';
 
   @override
-  String get meterHowReaderConnects => 'How does the reader connect?';
+  String get meterHowReaderConnects => 'Đầu đọc kết nối bằng cách nào?';
 
   @override
-  String get meterBluetoothReader => 'Bluetooth reader';
+  String get meterBluetoothReader => 'Đầu đọc Bluetooth';
 
   @override
   String get meterBluetoothReaderHint =>
-      'Plugged in and powered by the car; found with a scan';
+      'Cắm vào và lấy điện từ xe; tìm bằng cách quét';
 
   @override
-  String get meterMfiReader => 'Bluetooth MFi reader';
+  String get meterMfiReader => 'Đầu đọc Bluetooth MFi';
 
   @override
   String get meterMfiReaderHint =>
-      'Certified readers such as OBDLink MX+, paired in Settings > Bluetooth';
+      'Đầu đọc được chứng nhận như OBDLink MX+, ghép nối trong Cài đặt > Bluetooth';
 
   @override
-  String get meterWifiReader => 'Wi-Fi reader';
+  String get meterWifiReader => 'Đầu đọc Wi-Fi';
 
   @override
-  String get meterWifiReaderHint => 'Join the reader\'s Wi-Fi network first';
+  String get meterWifiReaderHint =>
+      'Hãy kết nối vào mạng Wi-Fi của đầu đọc trước';
 
   @override
-  String get meterPairedMfiReaders => 'Paired MFi readers';
+  String get meterPairedMfiReaders => 'Đầu đọc MFi đã ghép nối';
 
   @override
-  String get meterNoMfiReader => 'No MFi reader is connected';
+  String get meterNoMfiReader => 'Chưa có đầu đọc MFi nào được kết nối';
 
   @override
   String get meterNoMfiReaderHint =>
-      'Pair the reader in Settings > Bluetooth with the ignition on, then come back here. Readers that are not MFi-certified are added as Bluetooth readers instead.';
+      'Ghép nối đầu đọc trong Cài đặt > Bluetooth khi đã bật khóa điện, rồi quay lại đây. Đầu đọc không có chứng nhận MFi sẽ được thêm như đầu đọc Bluetooth.';
 
   @override
-  String get meterMfiAccessory => 'MFi accessory';
+  String get meterMfiAccessory => 'Phụ kiện MFi';
 
   @override
   String meterSerial(String serial) {
-    return 'Serial $serial';
+    return 'Số sê-ri $serial';
   }
 
   @override
-  String get meterReadersNearby => 'Bluetooth readers nearby';
+  String get meterReadersNearby => 'Đầu đọc Bluetooth gần đây';
 
   @override
   String get meterReadersShowAllHint =>
-      'For a reader that does not advertise an OBD-II name';
+      'Dành cho đầu đọc không hiển thị tên OBD-II';
 
   @override
   String get meterLookingForReaders =>
-      'Looking for readers… Keep the phone near the car with the ignition on.';
+      'Đang tìm đầu đọc… Để điện thoại gần xe và bật khóa điện.';
 
   @override
   String get meterNoReaderFound =>
-      'No reader found. Check it is plugged in with the ignition on, then scan again.';
+      'Không tìm thấy đầu đọc. Kiểm tra đầu đọc đã cắm và đã bật khóa điện, rồi quét lại.';
 
   @override
-  String get meterAddReader => 'Add reader';
+  String get meterAddReader => 'Thêm đầu đọc';
 
   @override
-  String get meterUsePhoneApp => 'Use the phone app';
+  String get meterUsePhoneApp => 'Dùng ứng dụng điện thoại';
 
   @override
   String get meterBrowserNoReader =>
-      'A browser cannot talk to an OBD-II reader. Open GET.ride on the phone in the car.';
+      'Trình duyệt không thể giao tiếp với đầu đọc OBD-II. Hãy mở GET.ride trên điện thoại trong xe.';
 
   @override
-  String get meterSavedReaders => 'Saved readers';
+  String get meterSavedReaders => 'Đầu đọc đã lưu';
 
   @override
   String get meterSavedReadersNote =>
-      'The meter connects to the selected reader when it opens and bills on the vehicle speed while it answers, falling back to GPS where the rate card allows it.';
+      'Đồng hồ tính tiền kết nối với đầu đọc đã chọn khi mở và tính tiền theo tốc độ xe khi đầu đọc phản hồi, chuyển sang GPS nếu bảng giá cho phép.';
 
   @override
-  String get meterNoReaderYet => 'No reader yet';
+  String get meterNoReaderYet => 'Chưa có đầu đọc';
 
   @override
   String get meterNoReaderYetHint =>
-      'Plug the reader into the OBD-II port with the ignition on, then add it here.';
+      'Cắm đầu đọc vào cổng OBD-II khi đã bật khóa điện, rồi thêm ở đây.';
 
   @override
-  String get meterDisconnect => 'Disconnect';
+  String get meterDisconnect => 'Ngắt kết nối';
 
   @override
-  String get meterConnect => 'Connect';
+  String get meterConnect => 'Kết nối';
 
   @override
   String meterRemoveNamed(String name) {
-    return 'Remove $name';
+    return 'Gỡ $name';
   }
 
   @override
-  String get meterTalkingToReader => 'Talking to the reader…';
+  String get meterTalkingToReader => 'Đang giao tiếp với đầu đọc…';
 
   @override
-  String get meterConnected => 'Connected';
+  String get meterConnected => 'Đã kết nối';
 
   @override
-  String get meterNotReachable => 'Not reachable';
+  String get meterNotReachable => 'Không kết nối được';
 
   @override
   String meterDevice(String device) {
-    return 'Device $device';
+    return 'Thiết bị $device';
   }
 
   @override
   String meterProtocol(String protocol) {
-    return 'Protocol $protocol';
+    return 'Giao thức $protocol';
   }
 
   @override
   String meterOdometerKm(String km) {
-    return 'Odometer $km km';
+    return 'Công-tơ-mét $km km';
   }
 
   @override
   String get meterNoOdometer =>
-      'This vehicle does not publish its odometer (PID A6).';
+      'Xe này không cung cấp số công-tơ-mét (PID A6).';
 
   @override
-  String get meterAddWifiReader => 'Add Wi-Fi reader';
+  String get meterAddWifiReader => 'Thêm đầu đọc Wi-Fi';
 
   @override
   String get meterWifiReaderIntro =>
-      'Join the reader\'s Wi-Fi network (often \"OBDII\" or \"WiFi_OBDII\") in the phone\'s settings first. Leave the address blank for the usual 192.168.0.10:35000.';
+      'Hãy kết nối vào mạng Wi-Fi của đầu đọc (thường là \"OBDII\" hoặc \"WiFi_OBDII\") trong cài đặt điện thoại trước. Để trống địa chỉ để dùng mặc định 192.168.0.10:35000.';
 
   @override
-  String get meterNameOptional => 'Name (optional)';
+  String get meterNameOptional => 'Tên (không bắt buộc)';
 
   @override
-  String get meterIpAddress => 'IP address';
+  String get meterIpAddress => 'Địa chỉ IP';
 
   @override
-  String get meterPort => 'Port';
+  String get meterPort => 'Cổng';
 
   @override
-  String get meterSaveConnect => 'Save & connect';
+  String get meterSaveConnect => 'Lưu & kết nối';
 
   @override
   String meterTestPageSent(String printer) {
-    return 'Test page sent to $printer.';
+    return 'Đã gửi trang in thử tới $printer.';
   }
 
   @override
   String meterLastReceiptSent(String printer) {
-    return 'Last receipt sent to $printer.';
+    return 'Đã gửi hóa đơn gần nhất tới $printer.';
   }
 
   @override
-  String get meterRemovePrinterQuestion => 'Remove printer?';
+  String get meterRemovePrinterQuestion => 'Gỡ máy in?';
 
   @override
-  String get meterHowPrinterConnects => 'How does the printer connect?';
+  String get meterHowPrinterConnects => 'Máy in kết nối bằng cách nào?';
 
   @override
-  String get meterBlePrinter => 'Bluetooth LE printer';
+  String get meterBlePrinter => 'Máy in Bluetooth LE';
 
   @override
   String get meterBlePrinterHint =>
-      'A mini printer beside the driver; found with a scan';
+      'Máy in mini cạnh tài xế; tìm bằng cách quét';
 
   @override
-  String get meterClassicPrinter => 'Bluetooth (classic / paired)';
+  String get meterClassicPrinter => 'Bluetooth (classic / đã ghép nối)';
 
   @override
   String get meterClassicPrinterHint =>
-      'A printer paired in Android Bluetooth settings; not found by a scan';
+      'Máy in đã ghép nối trong cài đặt Bluetooth của Android; không tìm thấy khi quét';
 
   @override
-  String get meterNotAvailableOnDevice => 'Not available on this device';
+  String get meterNotAvailableOnDevice => 'Không khả dụng trên thiết bị này';
 
   @override
-  String get meterWifiPrinter => 'Wi-Fi printer';
+  String get meterWifiPrinter => 'Máy in Wi-Fi';
 
   @override
   String get meterWifiPrinterHint =>
-      'On the same Wi-Fi as this phone; added by its IP address';
+      'Cùng mạng Wi-Fi với điện thoại này; thêm bằng địa chỉ IP';
 
   @override
-  String get meterPrintersNearby => 'Bluetooth printers nearby';
+  String get meterPrintersNearby => 'Máy in Bluetooth gần đây';
 
   @override
-  String get meterPrintersShowAllHint =>
-      'Include devices that advertise no name';
+  String get meterPrintersShowAllHint => 'Bao gồm thiết bị không hiển thị tên';
 
   @override
   String get meterLookingForPrinters =>
-      'Looking for printers… Switch the printer on and keep it close to this phone.';
+      'Đang tìm máy in… Bật máy in và để gần điện thoại này.';
 
   @override
   String get meterNoPrinterFound =>
-      'No printer found. Check it is switched on and not connected to another phone, then scan again.';
+      'Không tìm thấy máy in. Kiểm tra máy in đã bật và không kết nối với điện thoại khác, rồi quét lại.';
 
   @override
-  String get meterAddPrinter => 'Add printer';
+  String get meterAddPrinter => 'Thêm máy in';
 
   @override
-  String get meterReceiptPrinter => 'Receipt printer';
+  String get meterReceiptPrinter => 'Máy in hóa đơn';
 
   @override
   String get meterBrowserNoPrinter =>
-      'A browser cannot print to a receipt printer. Open GET.ride on the phone in the car.';
+      'Trình duyệt không thể in ra máy in hóa đơn. Hãy mở GET.ride trên điện thoại trong xe.';
 
   @override
   String get meterPrinterIntro =>
-      'Receipts print straight to the selected mini thermal (ESC/POS) printer, with no print dialog. A Bluetooth printer must be switched on and close by; a Wi-Fi printer must be on the same Wi-Fi as this phone. A classic Bluetooth printer is paired in the phone\'s Bluetooth settings first.';
+      'Hóa đơn được in thẳng ra máy in nhiệt mini (ESC/POS) đã chọn, không có hộp thoại in. Máy in Bluetooth phải bật và ở gần; máy in Wi-Fi phải cùng mạng Wi-Fi với điện thoại này. Máy in Bluetooth classic cần được ghép nối trong cài đặt Bluetooth của điện thoại trước.';
 
   @override
-  String get meterNoPrinterYet => 'No printer yet';
+  String get meterNoPrinterYet => 'Chưa có máy in';
 
   @override
   String get meterNoPrinterYetHint =>
-      'Switch the printer on and add it here. A Wi-Fi printer needs its IP address, which is on its self-test page (usually printed by holding the feed button as it powers on).';
+      'Bật máy in và thêm ở đây. Máy in Wi-Fi cần địa chỉ IP, có trên trang tự kiểm tra của máy (thường in ra bằng cách giữ nút đẩy giấy khi bật máy).';
 
   @override
-  String get meterReceiptsPrintHere => 'Receipts print here';
+  String get meterReceiptsPrintHere => 'Hóa đơn được in ở đây';
 
   @override
-  String get meterTestPrint => 'Test print';
+  String get meterTestPrint => 'In thử';
 
   @override
-  String get meterPrintLastReceipt => 'Print last receipt';
+  String get meterPrintLastReceipt => 'In hóa đơn gần nhất';
 
   @override
-  String get meterAddWifiPrinter => 'Add Wi-Fi printer';
+  String get meterAddWifiPrinter => 'Thêm máy in Wi-Fi';
 
   @override
-  String get meterBtPrinterClassic => 'Bluetooth printer (classic)';
+  String get meterBtPrinterClassic => 'Máy in Bluetooth (classic)';
 
   @override
-  String get meterBtPrinter => 'Bluetooth printer';
+  String get meterBtPrinter => 'Máy in Bluetooth';
 
   @override
-  String get meterName => 'Name';
+  String get meterName => 'Tên';
 
   @override
-  String get meterPaperWidth => 'Paper width';
+  String get meterPaperWidth => 'Khổ giấy';
 
   @override
-  String get meterSave => 'Save';
+  String get meterSave => 'Lưu';
 
   @override
-  String get meterOnCarEcu => 'On the car\'s ECU';
+  String get meterOnCarEcu => 'Trên ECU của xe';
 
   @override
-  String get meterOnObdReader => 'On the OBD-II reader';
+  String get meterOnObdReader => 'Trên đầu đọc OBD-II';
 
   @override
-  String get meterOnReaderOrEcu => 'On the OBD-II reader or the car\'s ECU';
+  String get meterOnReaderOrEcu => 'Trên đầu đọc OBD-II hoặc ECU của xe';
 
   @override
-  String get meterReaderNotConnected => 'The OBD-II reader is not connected.';
+  String get meterReaderNotConnected => 'Đầu đọc OBD-II chưa được kết nối.';
 
   @override
-  String get meterScanStarting => 'Starting';
+  String get meterScanStarting => 'Đang bắt đầu';
 
   @override
-  String get meterCouldNotReadVehicle => 'Could not read from the vehicle.';
+  String get meterCouldNotReadVehicle => 'Không đọc được dữ liệu từ xe.';
 
   @override
-  String get meterReadAgain => 'Read again';
+  String get meterReadAgain => 'Đọc lại';
 
   @override
-  String get meterOdometerFuel => 'Odometer & fuel';
+  String get meterOdometerFuel => 'Công-tơ-mét & nhiên liệu';
 
   @override
-  String get meterWriteToVehicle => 'Write to vehicle';
+  String get meterWriteToVehicle => 'Ghi vào xe';
 
   @override
-  String get meterVehicleIdentity => 'Vehicle identity';
+  String get meterVehicleIdentity => 'Nhận dạng xe';
 
   @override
-  String get meterIdentity => 'Identity';
+  String get meterIdentity => 'Nhận dạng';
 
   @override
-  String get meterNoIdentity => 'The vehicle did not report any (mode 09).';
+  String get meterNoIdentity => 'Xe không báo thông tin nào (mode 09).';
 
   @override
-  String get meterManufacturerCode => 'Manufacturer code';
+  String get meterManufacturerCode => 'Mã nhà sản xuất';
 
   @override
-  String get meterModelYear => 'Model year';
+  String get meterModelYear => 'Năm sản xuất';
 
   @override
-  String get meterPlantSerial => 'Plant · serial';
+  String get meterPlantSerial => 'Nhà máy · số sê-ri';
 
   @override
-  String get meterDtcHeader => 'Diagnostic trouble codes';
+  String get meterDtcHeader => 'Mã lỗi chẩn đoán';
 
   @override
-  String get meterNoCodes => 'None';
+  String get meterNoCodes => 'Không có';
 
   @override
-  String get meterEmissionsReadiness => 'Emissions readiness';
+  String get meterEmissionsReadiness => 'Sẵn sàng khí thải';
 
   @override
-  String get meterCheckEngine => 'Check-engine light';
+  String get meterCheckEngine => 'Đèn báo lỗi động cơ';
 
   @override
-  String get meterLightOn => 'On';
+  String get meterLightOn => 'Bật';
 
   @override
-  String get meterLightOff => 'Off';
+  String get meterLightOff => 'Tắt';
 
   @override
-  String get meterConfirmedFaults => 'Confirmed faults';
+  String get meterConfirmedFaults => 'Lỗi đã xác nhận';
 
   @override
-  String get meterEngineType => 'Engine type';
+  String get meterEngineType => 'Loại động cơ';
 
   @override
-  String get meterDiesel => 'Diesel (compression)';
+  String get meterDiesel => 'Diesel (nén)';
 
   @override
-  String get meterPetrol => 'Petrol (spark)';
+  String get meterPetrol => 'Xăng (bugi)';
 
   @override
-  String get meterReady => 'Ready';
+  String get meterReady => 'Sẵn sàng';
 
   @override
-  String get meterNotReady => 'Not ready';
+  String get meterNotReady => 'Chưa sẵn sàng';
 
   @override
-  String get meterLiveParameters => 'Live parameters';
+  String get meterLiveParameters => 'Thông số trực tiếp';
 
   @override
   String meterCountOf(String count, String total) {
-    return '$count of $total';
+    return '$count/$total';
   }
 
   @override
   String meterUnreadablePids(String pids) {
-    return 'Listed as supported but did not answer: $pids';
+    return 'Được liệt kê là hỗ trợ nhưng không phản hồi: $pids';
   }
 
   @override
-  String get meterKmOdometer => 'km odometer';
+  String get meterKmOdometer => 'km công-tơ-mét';
 
   @override
-  String get meterPercentInTank => '% in the tank';
+  String get meterPercentInTank => '% trong bình';
 
   @override
-  String get meterKmRemaining => 'km remaining';
+  String get meterKmRemaining => 'km còn lại';
 
   @override
-  String get meterFuelLevel => 'Fuel level';
+  String get meterFuelLevel => 'Mức nhiên liệu';
 
   @override
-  String get meterNotReported => 'Not reported by this vehicle';
+  String get meterNotReported => 'Xe này không báo';
 
   @override
-  String get meterFuelRemaining => 'Fuel remaining';
+  String get meterFuelRemaining => 'Nhiên liệu còn lại';
 
   @override
   String meterLitresOf(String litres, String tank) {
-    return '$litres L of $tank L';
+    return '$litres L / $tank L';
   }
 
   @override
-  String get meterConsumptionUsed => 'Consumption used';
+  String get meterConsumptionUsed => 'Mức tiêu hao đang dùng';
 
   @override
   String meterRangeNote(String tank, String consumption, String source) {
-    return 'Range is worked out from a $tank L tank at $consumption L/100 km — $source. OBD-II publishes neither tank size nor distance to empty, so this is the app\'s own estimate, not the figure on your dashboard.';
+    return 'Quãng đường được tính từ bình $tank L với mức $consumption L/100 km — $source. OBD-II không cung cấp dung tích bình lẫn quãng đường đến khi hết nhiên liệu, nên đây là ước tính của ứng dụng, không phải số trên bảng đồng hồ của bạn.';
   }
 
   @override
   String get meterNoOdometerParam =>
-      'This vehicle does not answer the odometer parameter (mode 01 PID A6). Most cars built before the late 2010s keep the odometer on the instrument cluster and never put it on the diagnostic bus.';
+      'Xe này không phản hồi thông số công-tơ-mét (mode 01 PID A6). Phần lớn xe sản xuất trước cuối những năm 2010 lưu công-tơ-mét trên cụm đồng hồ và không đưa lên bus chẩn đoán.';
 
   @override
-  String get meterDistanceSinceCleared => 'Distance since codes cleared';
+  String get meterDistanceSinceCleared => 'Quãng đường từ khi xóa mã';
 
   @override
-  String get meterTankConsumption => 'Tank & consumption';
+  String get meterTankConsumption => 'Bình & mức tiêu hao';
 
   @override
-  String get meterForgetMeasured => 'Forget measured consumption';
+  String get meterForgetMeasured => 'Quên mức tiêu hao đã đo';
 
   @override
-  String get meterCheckValues => 'Check the values and try again.';
+  String get meterCheckValues => 'Kiểm tra các giá trị rồi thử lại.';
 
   @override
   String get meterTankIntro =>
-      'OBD-II does not report the tank size, so enter it from the owner\'s manual. The consumption is used until the app has measured this vehicle\'s own.';
+      'OBD-II không báo dung tích bình, nên hãy nhập theo sổ hướng dẫn xe. Mức tiêu hao này được dùng cho đến khi ứng dụng đo được mức thực tế của xe.';
 
   @override
-  String get meterTankSize => 'Tank size';
+  String get meterTankSize => 'Dung tích bình';
 
   @override
-  String get meterAvgConsumption => 'Average consumption';
+  String get meterAvgConsumption => 'Mức tiêu hao trung bình';
 
   @override
   String get meterPlugReaderIntro =>
-      'Plug the OBD-II reader in with the ignition on and connect it. This screen reads everything the reader can tell about the vehicle.';
+      'Cắm đầu đọc OBD-II khi đã bật khóa điện rồi kết nối. Màn hình này đọc mọi thông tin đầu đọc có thể biết về xe.';
 
   @override
   String meterReadingItem(String item) {
-    return 'Reading: $item';
+    return 'Đang đọc: $item';
   }
 
   @override
   String meterReadAt(String time) {
-    return 'Read $time';
+    return 'Đã đọc lúc $time';
   }
 
   @override
-  String get meterWriteUnavailable => 'This write is not available right now.';
+  String get meterWriteUnavailable => 'Hiện không thể ghi mục này.';
 
   @override
   String get meterCodesCleared =>
-      'Codes cleared. The readiness monitors are now \"not ready\" until the vehicle completes a drive cycle.';
+      'Đã xóa mã. Các bộ giám sát sẵn sàng giờ ở trạng thái \"chưa sẵn sàng\" cho đến khi xe hoàn thành một chu trình lái.';
 
   @override
   String meterVehicleRefused(String reply) {
-    return 'The vehicle refused the request: $reply';
+    return 'Xe đã từ chối yêu cầu: $reply';
   }
 
   @override
-  String get meterProtocolSet => 'Protocol set.';
+  String get meterProtocolSet => 'Đã đặt giao thức.';
 
   @override
   String meterProtocolSetNow(String protocol) {
-    return 'Protocol set — now $protocol.';
+    return 'Đã đặt giao thức — hiện là $protocol.';
   }
 
   @override
   String meterAdapterRefused(String reply) {
-    return 'The adapter refused the change: $reply';
+    return 'Bộ chuyển đổi từ chối thay đổi: $reply';
   }
 
   @override
-  String get meterReaderReset => 'Reader reset and re-initialised.';
+  String get meterReaderReset => 'Đã đặt lại và khởi tạo lại đầu đọc.';
 
   @override
-  String get meterInvalidCommand => 'Invalid command.';
+  String get meterInvalidCommand => 'Lệnh không hợp lệ.';
 
   @override
-  String get meterNoResponse => '(no response)';
+  String get meterNoResponse => '(không phản hồi)';
 
   @override
-  String get meterCommandFailed => 'The command failed.';
+  String get meterCommandFailed => 'Lệnh thất bại.';
 
   @override
-  String get meterProtocolLabel => 'Protocol';
+  String get meterProtocolLabel => 'Giao thức';
 
   @override
-  String get meterCommand => 'Command';
+  String get meterCommand => 'Lệnh';
 
   @override
-  String get meterCommandHint => 'e.g. ATRV or 0100';
+  String get meterCommandHint => 'vd: ATRV hoặc 0100';
 
   @override
-  String get meterWritesToVehicle => 'Writes to the vehicle';
+  String get meterWritesToVehicle => 'Ghi vào xe';
 
   @override
-  String get meterReaderCommand => 'Reader command';
+  String get meterReaderCommand => 'Lệnh đầu đọc';
 
   @override
-  String get meterVehicleRead => 'Vehicle read';
+  String get meterVehicleRead => 'Đọc từ xe';
 
   @override
   String meterConnectedTo(String name) {
-    return 'Connected — $name';
+    return 'Đã kết nối — $name';
   }
 
   @override
   String meterConnectingTo(String name) {
-    return 'Connecting to $name…';
+    return 'Đang kết nối tới $name…';
   }
 
   @override
-  String get meterCouldNotConnect => 'Could not connect';
+  String get meterCouldNotConnect => 'Không kết nối được';
 
   @override
-  String get meterNoFaultCodes => 'No fault codes';
+  String get meterNoFaultCodes => 'Không có mã lỗi';
 
   @override
-  String get meterOneCodeReported => '1 code reported';
+  String get meterOneCodeReported => 'Có 1 mã lỗi';
 
   @override
   String meterCodesReported(String count) {
-    return '$count codes reported';
+    return 'Có $count mã lỗi';
   }
 
   @override
-  String get meterOr => 'or';
+  String get meterOr => 'hoặc';
 
   @override
   String meterModelYears(String years) {
-    return '$years (the VIN year code repeats every 30 years)';
+    return '$years (mã năm trong VIN lặp lại mỗi 30 năm)';
   }
 
   @override
   String get meterGenericWriteNote =>
-      'Generic OBD-II defines exactly one write every vehicle must accept — clearing diagnostic information. Anything a workshop tool appears to reprogram beyond that is manufacturer-specific and outside what this reader can safely be asked to do.';
+      'OBD-II chung chỉ quy định đúng một thao tác ghi mà mọi xe phải chấp nhận — xóa thông tin chẩn đoán. Những gì công cụ của xưởng có vẻ lập trình lại ngoài điều đó là riêng của từng hãng và nằm ngoài những gì đầu đọc này có thể làm an toàn.';
 
   @override
-  String get teleToday => 'Today';
+  String get teleToday => 'Hôm nay';
 
   @override
-  String get teleThisWeek => 'This week';
+  String get teleThisWeek => 'Tuần này';
 
   @override
-  String get teleWeekShort => 'Week';
+  String get teleWeekShort => 'Tuần';
 
   @override
-  String get teleThisMonth => 'This month';
+  String get teleThisMonth => 'Tháng này';
 
   @override
-  String get teleMonthShort => 'Month';
+  String get teleMonthShort => 'Tháng';
 
   @override
-  String get teleCustom => 'Custom';
+  String get teleCustom => 'Tùy chọn';
 
   @override
-  String get teleGroupDriver => 'Driver';
+  String get teleGroupDriver => 'Tài xế';
 
   @override
-  String get teleGroupVehicle => 'Vehicle';
+  String get teleGroupVehicle => 'Xe';
 
   @override
-  String get teleGroupPair => 'Driver + vehicle';
+  String get teleGroupPair => 'Tài xế + xe';
 
   @override
-  String get teleGroupDrivers => 'drivers';
+  String get teleGroupDrivers => 'tài xế';
 
   @override
-  String get teleGroupVehicles => 'vehicles';
+  String get teleGroupVehicles => 'xe';
 
   @override
-  String get teleGroupPairs => 'driver + vehicle pairs';
+  String get teleGroupPairs => 'cặp tài xế + xe';
 
   @override
-  String get teleFrom => 'From';
+  String get teleFrom => 'Từ';
 
   @override
-  String get teleTo => 'To';
+  String get teleTo => 'Đến';
 
   @override
-  String get teleKmOnlineNotShown => 'km driven online (not shown)';
+  String get teleKmOnlineNotShown => 'km lái khi trực tuyến (không hiển thị)';
 
   @override
-  String get teleKmDrivenOnline => 'km driven (online)';
+  String get teleKmDrivenOnline => 'km đã lái (trực tuyến)';
 
   @override
-  String get teleTripCompleted => 'trip completed';
+  String get teleTripCompleted => 'chuyến hoàn thành';
 
   @override
-  String get teleTripsCompleted => 'trips completed';
+  String get teleTripsCompleted => 'chuyến hoàn thành';
 
   @override
-  String get teleKmOnTrips => 'km on trips';
+  String get teleKmOnTrips => 'km trong chuyến';
 
   @override
-  String get teleShareOfKm => 'of km on trips';
+  String get teleShareOfKm => 'số km trong chuyến';
 
   @override
-  String get teleToPickup => 'To pickup';
+  String get teleToPickup => 'Đến điểm đón';
 
   @override
-  String get teleWithPassenger => 'With passenger';
+  String get teleWithPassenger => 'Có hành khách';
 
   @override
-  String get teleOtherOnline => 'Other driving while online';
+  String get teleOtherOnline => 'Lái khác khi trực tuyến';
 
   @override
-  String get teleNoKm => 'No kilometres in this period';
+  String get teleNoKm => 'Không có km nào trong giai đoạn này';
 
   @override
   String teleBarReadout(
@@ -6730,7 +6740,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String passenger,
     String other,
   ) {
-    return '$period: to pickup $pickup km, with passenger $passenger km, other $other km';
+    return '$period: đến điểm đón $pickup km, có hành khách $passenger km, khác $other km';
   }
 
   @override
@@ -6739,408 +6749,409 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get teleOther => 'Other';
+  String get teleOther => 'Khác';
 
   @override
-  String get teleOneTrip => '1 trip';
+  String get teleOneTrip => '1 chuyến';
 
   @override
   String teleTrips(String count) {
-    return '$count trips';
+    return '$count chuyến';
   }
 
   @override
-  String get teleCompletedTripsKm => 'Completed trips, km';
+  String get teleCompletedTripsKm => 'Chuyến hoàn thành, km';
 
   @override
-  String get teleEstimated => 'Estimated';
+  String get teleEstimated => 'Ước tính';
 
   @override
-  String get teleActual => 'Actual';
+  String get teleActual => 'Thực tế';
 
   @override
-  String get teleDiff => 'Diff';
+  String get teleDiff => 'Chênh lệch';
 
   @override
-  String get telePickupToDrop => 'Pickup to drop';
+  String get telePickupToDrop => 'Từ điểm đón đến điểm trả';
 
   @override
-  String get teleTotal => 'Total';
+  String get teleTotal => 'Tổng';
 
   @override
   String get teleKmNote =>
-      'Estimated: the app\'s route to the pickup when the trip was taken, and the booking\'s distance. Actual: the phone\'s GPS track, or the car\'s odometer when a reader was connected.';
+      'Ước tính: lộ trình của ứng dụng đến điểm đón khi nhận chuyến, và quãng đường của đơn đặt. Thực tế: lộ trình GPS của điện thoại, hoặc công-tơ-mét của xe khi có kết nối đầu đọc.';
 
   @override
   String get teleNoActualKm =>
-      'No actual km recorded in this period (trips before telematics have estimates only).';
+      'Không có km thực tế nào được ghi trong giai đoạn này (các chuyến trước khi có telematics chỉ có ước tính).';
 
   @override
-  String get teleDiffOneTrip => 'Diff compares the trip with both.';
+  String get teleDiffOneTrip => 'Chênh lệch so sánh chuyến có cả hai giá trị.';
 
   @override
   String teleDiffTrips(String count) {
-    return 'Diff compares the $count trips with both.';
+    return 'Chênh lệch so sánh $count chuyến có cả hai giá trị.';
   }
 
   @override
   String teleDiffOneTripObd(String obd) {
-    return 'Diff compares the trip with both; $obd read off the car.';
+    return 'Chênh lệch so sánh chuyến có cả hai giá trị; $obd đọc từ xe.';
   }
 
   @override
   String teleDiffTripsObd(String count, String obd) {
-    return 'Diff compares the $count trips with both; $obd read off the car.';
+    return 'Chênh lệch so sánh $count chuyến có cả hai giá trị; $obd đọc từ xe.';
   }
 
   @override
-  String get teleNoCompletedTrips => 'No completed trips in this period';
+  String get teleNoCompletedTrips =>
+      'Không có chuyến hoàn thành trong giai đoạn này';
 
   @override
-  String get teleKilometres => 'Kilometres';
+  String get teleKilometres => 'Kilômét';
 
   @override
-  String get teleTripsByType => 'Trips by type';
+  String get teleTripsByType => 'Chuyến theo loại';
 
   @override
-  String get teleKmPerHour => 'Kilometres per hour';
+  String get teleKmPerHour => 'Kilômét mỗi giờ';
 
   @override
-  String get teleKmPerDay => 'Kilometres per day';
+  String get teleKmPerDay => 'Kilômét mỗi ngày';
 
   @override
-  String get teleKmPerWeek => 'Kilometres per week';
+  String get teleKmPerWeek => 'Kilômét mỗi tuần';
 
   @override
-  String get teleKmPerMonth => 'Kilometres per month';
+  String get teleKmPerMonth => 'Kilômét mỗi tháng';
 
   @override
   String get teleStandNote =>
-      'Your stand\'s orders only: what drivers drive between them is not shown.';
+      'Chỉ các đơn của điểm đỗ của bạn: không hiển thị quãng đường tài xế lái giữa các đơn.';
 
   @override
   String teleListEmpty(String group) {
-    return 'No $group with trips or online km in this period';
+    return 'Không có $group nào có chuyến hoặc km trực tuyến trong giai đoạn này';
   }
 
   @override
-  String get teleNotRecorded => 'Not recorded';
+  String get teleNotRecorded => 'Không được ghi';
 
   @override
   String teleSearchGroup(String group) {
-    return 'Search $group';
+    return 'Tìm $group';
   }
 
   @override
-  String get teleColKmDriven => 'km driven';
+  String get teleColKmDriven => 'km đã lái';
 
   @override
-  String get teleColTrips => 'Trips';
+  String get teleColTrips => 'Chuyến';
 
   @override
-  String get teleColTripKmEst => 'Trip km est.';
+  String get teleColTripKmEst => 'Km chuyến ước tính';
 
   @override
-  String get teleColTripKmActual => 'Trip km actual';
+  String get teleColTripKmActual => 'Km chuyến thực tế';
 
   @override
   String teleAllOfFleet(String group) {
-    return 'All $group of the fleet';
+    return 'Tất cả $group của đội xe';
   }
 
   @override
   String teleAllOfStand(String group) {
-    return 'All $group of the stand';
+    return 'Tất cả $group của điểm đỗ';
   }
 
   @override
   String teleAllOf(String group, String name) {
-    return 'All $group of $name';
+    return 'Tất cả $group của $name';
   }
 
   @override
   String teleAll(String group) {
-    return 'All $group';
+    return 'Tất cả $group';
   }
 
   @override
   String teleDriverInUnrecorded(String driver) {
-    return '$driver in a vehicle not recorded';
+    return '$driver trên xe chưa được ghi nhận';
   }
 
   @override
   String teleDriverInPlate(String driver, String plate) {
-    return '$driver in $plate';
+    return '$driver trên xe $plate';
   }
 
   @override
   String telePickSubtitle(String km, String trips) {
-    return '$km km online · $trips trips';
+    return '$km km trực tuyến · $trips chuyến';
   }
 
   @override
-  String get telePickDriver => 'Pick a driver';
+  String get telePickDriver => 'Chọn tài xế';
 
   @override
-  String get telePickVehicle => 'Pick a vehicle';
+  String get telePickVehicle => 'Chọn xe';
 
   @override
-  String get telePickPair => 'Pick a driver + vehicle';
+  String get telePickPair => 'Chọn tài xế + xe';
 
   @override
   String teleDownloaded(String file) {
-    return 'Downloaded $file.';
+    return 'Đã tải xuống $file.';
   }
 
   @override
   String get teleCsvCopied =>
-      'Couldn\'t open sharing; the CSV is on your clipboard.';
+      'Không mở được chia sẻ; tệp CSV đã được sao chép vào bộ nhớ tạm.';
 
   @override
-  String get teleCsvFailed => 'Couldn\'t export the CSV.';
+  String get teleCsvFailed => 'Không xuất được tệp CSV.';
 
   @override
-  String get teleExportCsv => 'Export CSV';
+  String get teleExportCsv => 'Xuất CSV';
 
   @override
-  String get teleLoadFailed => 'Couldn\'t load telematics';
+  String get teleLoadFailed => 'Không tải được dữ liệu telematics';
 
   @override
   String teleAllInPeriod(String group) {
-    return 'All $group in this period';
+    return 'Tất cả $group trong giai đoạn này';
   }
 
   @override
-  String get teleListLoadFailed => 'Couldn\'t load the list';
+  String get teleListLoadFailed => 'Không tải được danh sách';
 
   @override
-  String get dispPickup => 'Pickup';
+  String get dispPickup => 'Điểm đón';
 
   @override
-  String get dispPickupAddress => 'Pickup address';
+  String get dispPickupAddress => 'Địa chỉ đón';
 
   @override
-  String get dispDestination => 'Destination';
+  String get dispDestination => 'Điểm đến';
 
   @override
-  String get dispEnterPickupDateTime => 'Enter the pickup date and time.';
+  String get dispEnterPickupDateTime => 'Nhập ngày và giờ đón.';
 
   @override
-  String get dispNewOrder => 'New order';
+  String get dispNewOrder => 'Đơn mới';
 
   @override
   String dispPickupAt(String place) {
-    return 'Pickup: $place';
+    return 'Điểm đón: $place';
   }
 
   @override
-  String get dispBookedBy => 'Booked by';
+  String get dispBookedBy => 'Người đặt';
 
   @override
-  String get dispSearchAddressOrPin => 'Search the address, or drop a pin';
+  String get dispSearchAddressOrPin => 'Tìm địa chỉ hoặc thả ghim';
 
   @override
-  String get dispFindPickup => 'Find the pickup';
+  String get dispFindPickup => 'Tìm điểm đón';
 
   @override
-  String get dispWhen => 'When';
+  String get dispWhen => 'Thời gian';
 
   @override
-  String get dispNow => 'Now';
+  String get dispNow => 'Ngay';
 
   @override
-  String get dispSchedule => 'Schedule';
+  String get dispSchedule => 'Hẹn giờ';
 
   @override
-  String get dispPickupDate => 'Pickup date';
+  String get dispPickupDate => 'Ngày đón';
 
   @override
-  String get dispTime => 'Time';
+  String get dispTime => 'Giờ';
 
   @override
-  String get dispSendToDrivers => 'Send to drivers';
+  String get dispSendToDrivers => 'Gửi cho tài xế';
 
   @override
   String dispMinBefore(String minutes) {
-    return '$minutes min before';
+    return 'Trước $minutes phút';
   }
 
   @override
   String get dispScheduledHelp =>
-      'Like scheduled rides in the app: an assigned driver is asked to confirm now and reminded before pickup; a broadcast goes out at the time chosen above.';
+      'Giống chuyến đặt trước trong ứng dụng: tài xế được giao sẽ được yêu cầu xác nhận ngay và được nhắc trước giờ đón; đơn gửi chung sẽ được phát vào thời điểm đã chọn ở trên.';
 
   @override
-  String get dispWhereTo => 'Where to?';
+  String get dispWhereTo => 'Đi đâu?';
 
   @override
-  String get dispPickOnMap => 'Pick on the map';
+  String get dispPickOnMap => 'Chọn trên bản đồ';
 
   @override
   String dispKmMin(String km, String minutes) {
-    return '$km km · $minutes min';
+    return '$km km · $minutes phút';
   }
 
   @override
-  String get dispCustomerName => 'Customer name';
+  String get dispCustomerName => 'Tên khách hàng';
 
   @override
-  String get dispCustomerNameOptional => 'Customer name (optional)';
+  String get dispCustomerNameOptional => 'Tên khách hàng (không bắt buộc)';
 
   @override
-  String get dispPhone => 'Phone';
+  String get dispPhone => 'Điện thoại';
 
   @override
-  String get dispPhoneOptional => 'Phone (optional)';
+  String get dispPhoneOptional => 'Điện thoại (không bắt buộc)';
 
   @override
   String dispFoundAccount(String name) {
-    return 'Found a GET.ride account: $name. The ride is booked on their account, so it shows in their app with live tracking.';
+    return 'Đã tìm thấy tài khoản GET.ride: $name. Chuyến đi được đặt trên tài khoản của họ, nên sẽ hiện trong ứng dụng của họ kèm theo dõi trực tiếp.';
   }
 
   @override
-  String get dispCustomer => 'customer';
+  String get dispCustomer => 'khách hàng';
 
   @override
   String get dispNoAccount =>
-      'No GET.ride account for this number. The ride is booked as a guest; they get the driver\'s details and a tracking link by SMS.';
+      'Không có tài khoản GET.ride cho số này. Chuyến đi được đặt dưới dạng khách; họ sẽ nhận thông tin tài xế và đường dẫn theo dõi qua SMS.';
 
   @override
-  String get dispService => 'Service';
+  String get dispService => 'Dịch vụ';
 
   @override
-  String get dispAny => 'Any';
+  String get dispAny => 'Bất kỳ';
 
   @override
-  String get dispPassengers => 'Passengers';
+  String get dispPassengers => 'Hành khách';
 
   @override
-  String get dispFare => 'Fare';
+  String get dispFare => 'Cước phí';
 
   @override
-  String get dispFixedFare => 'Fixed fare';
+  String get dispFixedFare => 'Cước cố định';
 
   @override
-  String get dispAppFare => 'App fare';
+  String get dispAppFare => 'Cước theo ứng dụng';
 
   @override
   String get dispEstimateHelp =>
-      'Worked out like a normal booking; pick the place on the map.';
+      'Tính như một đơn đặt thông thường; hãy chọn địa điểm trên bản đồ.';
 
   @override
   String dispStandFeeIs(String fee) {
-    return 'Stand fee: $fee';
+    return 'Phí điểm đỗ: $fee';
   }
 
   @override
-  String get dispPayment => 'Payment';
+  String get dispPayment => 'Thanh toán';
 
   @override
   String dispCreditOrdersStillGo(String topUp) {
-    return '$topUp. Cash to driver orders still go out.';
+    return '$topUp. Đơn trả tiền mặt cho tài xế vẫn được gửi đi.';
   }
 
   @override
   String get dispPayLinkNote =>
-      'The customer gets a card / e-wallet payment link by SMS once the fare is known.';
+      'Khách hàng sẽ nhận đường dẫn thanh toán bằng thẻ / ví điện tử qua SMS khi đã biết cước.';
 
   @override
   String get dispNoGateway =>
-      'No payment gateway set: card / e-wallet is taken at the counter.';
+      'Chưa cài cổng thanh toán: thanh toán thẻ / ví điện tử tại quầy.';
 
   @override
-  String get dispNoteForDriver => 'Note for the driver';
+  String get dispNoteForDriver => 'Ghi chú cho tài xế';
 
   @override
-  String get dispBroadcast => 'Broadcast';
+  String get dispBroadcast => 'Gửi chung';
 
   @override
-  String get dispAssignDriver => 'Assign a driver';
+  String get dispAssignDriver => 'Giao cho tài xế';
 
   @override
-  String get dispAccessAssignOnly => 'Your access: assign a driver only';
+  String get dispAccessAssignOnly => 'Quyền của bạn: chỉ giao cho tài xế';
 
   @override
-  String get dispAccessBroadcastOnly => 'Your access: broadcast only';
+  String get dispAccessBroadcastOnly => 'Quyền của bạn: chỉ gửi chung';
 
   @override
   String get dispNoSendAccess =>
-      'Your access doesn\'t include sending orders. Ask your stand admin.';
+      'Quyền của bạn không bao gồm gửi đơn. Hãy hỏi quản trị viên điểm đỗ.';
 
   @override
-  String get dispAssignOrder => 'Assign order';
+  String get dispAssignOrder => 'Giao đơn';
 
   @override
-  String get dispBroadcastOrder => 'Broadcast order';
+  String get dispBroadcastOrder => 'Gửi chung đơn';
 
   @override
   String get dispTicketShown =>
-      'A ticket is shown (and sent by SMS when there is a phone) for the customer.';
+      'Một vé sẽ được hiển thị cho khách hàng (và gửi qua SMS nếu có số điện thoại).';
 
   @override
-  String get dispNoGroups => 'This stand has no groups yet.';
+  String get dispNoGroups => 'Điểm đỗ này chưa có nhóm nào.';
 
   @override
-  String get dispSendTo => 'Send to';
+  String get dispSendTo => 'Gửi tới';
 
   @override
-  String get dispSearchGroups => 'Search groups';
+  String get dispSearchGroups => 'Tìm nhóm';
 
   @override
-  String get dispNearbyDriversNormal => 'Nearby drivers · normal booking';
+  String get dispNearbyDriversNormal => 'Tài xế gần đây · đặt thông thường';
 
   @override
   String get dispNearbyHelp =>
-      'Goes to nearby drivers exactly like a booking made in the app (same fare, same dispatch rules).';
+      'Gửi tới tài xế gần đây y như đơn đặt trong ứng dụng (cùng cước, cùng quy tắc điều phối).';
 
   @override
   String dispGroupOneDriver(String howItWorks) {
-    return '$howItWorks 1 driver in it.';
+    return '$howItWorks Có 1 tài xế.';
   }
 
   @override
   String dispGroupDrivers(String howItWorks, String count) {
-    return '$howItWorks $count drivers in it.';
+    return '$howItWorks Có $count tài xế.';
   }
 
   @override
-  String get dispDriverNearestFirst => 'Driver (nearest first)';
+  String get dispDriverNearestFirst => 'Tài xế (gần nhất trước)';
 
   @override
-  String get dispRefresh => 'Refresh';
+  String get dispRefresh => 'Làm mới';
 
   @override
-  String get dispCouldNotLoadDrivers => 'Could not load drivers.';
+  String get dispCouldNotLoadDrivers => 'Không tải được danh sách tài xế.';
 
   @override
-  String get dispNoDriverNearby => 'No driver is online nearby.';
+  String get dispNoDriverNearby => 'Không có tài xế trực tuyến gần đây.';
 
   @override
-  String get dispSearchDrivers => 'Search drivers';
+  String get dispSearchDrivers => 'Tìm tài xế';
 
   @override
   String dispAssignHelp(String seconds) {
-    return 'The driver gets the order straight away and must accept it. If they decline or don\'t answer in $seconds s, it comes back to you.';
+    return 'Tài xế nhận đơn ngay và phải chấp nhận. Nếu họ từ chối hoặc không phản hồi trong $seconds giây, đơn sẽ quay lại với bạn.';
   }
 
   @override
-  String get dispOrdersAllStands => 'Orders · all stands';
+  String get dispOrdersAllStands => 'Đơn · tất cả điểm đỗ';
 
   @override
   String dispOrdersAt(String stand) {
-    return 'Orders at $stand';
+    return 'Đơn tại $stand';
   }
 
   @override
-  String get dispThisStand => 'this stand';
+  String get dispThisStand => 'điểm đỗ này';
 
   @override
   String dispCouldNotLoadOrders(String reason) {
-    return 'Could not load the orders. $reason';
+    return 'Không tải được đơn. $reason';
   }
 
   @override
   String get dispBoardHelp =>
-      'Waiting orders show who they went to and for how long. Re-send widens a broadcast or picks another driver. Every action is logged with the person\'s name.';
+      'Đơn đang chờ hiển thị đã gửi cho ai và bao lâu. Gửi lại sẽ mở rộng phạm vi gửi chung hoặc chọn tài xế khác. Mọi thao tác đều được ghi lại kèm tên người thực hiện.';
 
   @override
   String dispReportToday(
@@ -7150,203 +7161,204 @@ class AppLocalizationsVi extends AppLocalizations {
     String fares,
     String fees,
   ) {
-    return 'Today: $orders orders · $done done · $cancelled cancelled · fares RM $fares · stand fees RM $fees';
+    return 'Hôm nay: $orders đơn · $done hoàn thành · $cancelled đã hủy · cước RM $fares · phí điểm đỗ RM $fees';
   }
 
   @override
-  String get dispNone => 'None';
+  String get dispNone => 'Không có';
 
   @override
   String dispPayLinkSent(String amount) {
-    return 'Payment link for RM $amount sent to the customer';
+    return 'Đã gửi đường dẫn thanh toán RM $amount cho khách hàng';
   }
 
   @override
   String dispCancelTicket(String ticket) {
-    return 'Cancel $ticket?';
+    return 'Hủy $ticket?';
   }
 
   @override
   String dispDriverToldCancelled(String driver) {
-    return '$driver is told the order is cancelled.';
+    return '$driver sẽ được báo đơn đã bị hủy.';
   }
 
   @override
-  String get dispTheDriver => 'The driver';
+  String get dispTheDriver => 'Tài xế';
 
   @override
-  String get dispDriversStopSeeing => 'The drivers stop seeing it.';
+  String get dispDriversStopSeeing => 'Các tài xế sẽ không còn thấy đơn này.';
 
   @override
-  String get dispKeepIt => 'Keep it';
+  String get dispKeepIt => 'Giữ lại';
 
   @override
-  String get dispCancelOrder => 'Cancel order';
+  String get dispCancelOrder => 'Hủy đơn';
 
   @override
   String dispBookedByVia(String who) {
-    return 'Booked by $who';
+    return 'Người đặt: $who';
   }
 
   @override
   String dispBookedByOnAccount(String who) {
-    return 'Booked by $who · on their account';
+    return 'Người đặt: $who · trên tài khoản của họ';
   }
 
   @override
   String dispSentTo(String who) {
-    return 'To: $who';
+    return 'Tới: $who';
   }
 
   @override
   String dispBy(String name) {
-    return 'By $name';
+    return 'Bởi $name';
   }
 
   @override
-  String get dispSendNow => 'Send now';
+  String get dispSendNow => 'Gửi ngay';
 
   @override
-  String get dispEditTime => 'Edit time';
+  String get dispEditTime => 'Sửa giờ';
 
   @override
-  String get dispResend => 'Re-send';
+  String get dispResend => 'Gửi lại';
 
   @override
-  String get dispPickedUp => 'Picked up';
+  String get dispPickedUp => 'Đã đón';
 
   @override
-  String get dispReassign => 'Reassign';
+  String get dispReassign => 'Giao lại';
 
   @override
-  String get dispComplete => 'Complete';
+  String get dispComplete => 'Hoàn thành';
 
   @override
-  String get dispCancel => 'Cancel';
+  String get dispCancel => 'Hủy';
 
   @override
-  String get dispPayLink => 'Pay link';
+  String get dispPayLink => 'Link thanh toán';
 
   @override
-  String get dispResendPayLink => 'Resend pay link';
+  String get dispResendPayLink => 'Gửi lại link thanh toán';
 
   @override
-  String get dispTicket => 'Ticket';
+  String get dispTicket => 'Vé';
 
   @override
   String dispReassignTicket(String ticket) {
-    return 'Reassign $ticket';
+    return 'Giao lại $ticket';
   }
 
   @override
   String dispResendTicket(String ticket) {
-    return 'Re-send $ticket';
+    return 'Gửi lại $ticket';
   }
 
   @override
-  String get dispAnyNearbyDriver => 'Any nearby driver';
+  String get dispAnyNearbyDriver => 'Bất kỳ tài xế nào gần đây';
 
   @override
   String get dispWidenBeyondGroup =>
-      'Widen it beyond the group, like a normal booking';
+      'Mở rộng ra ngoài nhóm, như đơn đặt thông thường';
 
   @override
-  String get dispPickADriver => 'Pick a driver';
+  String get dispPickADriver => 'Chọn tài xế';
 
   @override
-  String get dispNearestFirst => 'Nearest first';
+  String get dispNearestFirst => 'Gần nhất trước';
 
   @override
-  String get dispMeterFare => 'Meter fare';
+  String get dispMeterFare => 'Cước theo đồng hồ';
 
   @override
-  String get dispWhatMeterShows => 'What the meter shows';
+  String get dispWhatMeterShows => 'Số tiền đồng hồ hiển thị';
 
   @override
-  String get dispBack => 'Back';
+  String get dispBack => 'Quay lại';
 
   @override
-  String get dispEnterTheFare => 'Enter the fare';
+  String get dispEnterTheFare => 'Nhập cước';
 
   @override
-  String get dispEditPickupTime => 'Edit pickup time';
+  String get dispEditPickupTime => 'Sửa giờ đón';
 
   @override
   String dispPickTimeAhead(String minutes) {
-    return 'Pick a time at least $minutes minutes from now.';
+    return 'Chọn thời gian cách hiện tại ít nhất $minutes phút.';
   }
 
   @override
-  String get dispSave => 'Save';
+  String get dispSave => 'Lưu';
 
   @override
-  String get dispApproved => 'Approved';
+  String get dispApproved => 'Đã duyệt';
 
   @override
-  String get dispRejected => 'Rejected';
+  String get dispRejected => 'Bị từ chối';
 
   @override
-  String get dispPendingReview => 'Pending review';
+  String get dispPendingReview => 'Đang chờ duyệt';
 
   @override
-  String get dispDocumentsToAdd => 'Documents to add';
+  String get dispDocumentsToAdd => 'Giấy tờ cần bổ sung';
 
   @override
   String dispFleetDrivers(String fleet) {
-    return '$fleet · drivers';
+    return '$fleet · tài xế';
   }
 
   @override
-  String get dispNoDriversYet => 'No drivers yet.';
+  String get dispNoDriversYet => 'Chưa có tài xế.';
 
   @override
-  String get dispRemoved => 'Removed';
+  String get dispRemoved => 'Đã gỡ';
 
   @override
-  String get dispRemove => 'Remove';
+  String get dispRemove => 'Gỡ';
 
   @override
-  String get dispAddDriverByPhonePlate => 'Add a driver by phone or plate';
+  String get dispAddDriverByPhonePlate =>
+      'Thêm tài xế bằng số điện thoại hoặc biển số';
 
   @override
-  String get dispPlateExample => 'e.g. WRR 1180';
+  String get dispPlateExample => 'vd: WRR 1180';
 
   @override
-  String get dispDriverAdded => 'Driver added';
+  String get dispDriverAdded => 'Đã thêm tài xế';
 
   @override
-  String get dispAdd => 'Add';
+  String get dispAdd => 'Thêm';
 
   @override
-  String get dispVehicles => 'Vehicles';
+  String get dispVehicles => 'Xe';
 
   @override
-  String get dispNoVehiclesYet => 'No vehicles yet.';
+  String get dispNoVehiclesYet => 'Chưa có xe.';
 
   @override
-  String get dispAddVehicle => 'Add vehicle';
+  String get dispAddVehicle => 'Thêm xe';
 
   @override
   String get dispFleetVehicleHelp =>
-      'Add the plate, make and model, then upload the vehicle\'s documents — the same steps as a driver adding a vehicle. New vehicles and every driver–vehicle assignment go to the admin\'s usual approval. Until approved, the vehicle can\'t be driven.';
+      'Nhập biển số, hãng và mẫu xe, rồi tải lên giấy tờ xe — các bước giống như khi tài xế thêm xe. Xe mới và mọi lần gán tài xế–xe đều qua quy trình duyệt thông thường của quản trị viên. Khi chưa được duyệt, xe không thể chạy.';
 
   @override
-  String get dispAskingToJoin => 'Asking to join';
+  String get dispAskingToJoin => 'Đang xin gia nhập';
 
   @override
-  String get dispNobodyWaiting => 'Nobody waiting.';
+  String get dispNobodyWaiting => 'Không có ai đang chờ.';
 
   @override
-  String get dispDriver => 'Driver';
+  String get dispDriver => 'Tài xế';
 
   @override
-  String get dispAskedFromDriverApp => 'Asked from the driver app';
+  String get dispAskedFromDriverApp => 'Gửi yêu cầu từ ứng dụng tài xế';
 
   @override
-  String get dispApprove => 'Approve';
+  String get dispApprove => 'Duyệt';
 
   @override
-  String get dispReject => 'Reject';
+  String get dispReject => 'Từ chối';
 
   @override
   String dispFleetToday(
@@ -7355,368 +7367,369 @@ class AppLocalizationsVi extends AppLocalizations {
     String cancelled,
     String fares,
   ) {
-    return 'Fleet stand orders today: $orders · done $done · cancelled $cancelled · fares RM $fares';
+    return 'Đơn điểm đỗ của đội xe hôm nay: $orders · hoàn thành $done · đã hủy $cancelled · cước RM $fares';
   }
 
   @override
-  String get dispFleet => 'Fleet';
+  String get dispFleet => 'Đội xe';
 
   @override
-  String get dispTabConsole => 'Console';
+  String get dispTabConsole => 'Bảng điều phối';
 
   @override
-  String get dispTabMyStaff => 'My staff';
+  String get dispTabMyStaff => 'Nhân viên của tôi';
 
   @override
-  String get dispTabCharges => 'Charges';
+  String get dispTabCharges => 'Phí';
 
   @override
-  String get dispTabMyFleet => 'My fleet';
+  String get dispTabMyFleet => 'Đội xe của tôi';
 
   @override
   String get dispTabTelematics => 'Telematics';
 
   @override
-  String get dispDispatch => 'Dispatch';
+  String get dispDispatch => 'Điều phối';
 
   @override
   String dispDispatchAt(String stand) {
-    return 'Dispatch · $stand';
+    return 'Điều phối · $stand';
   }
 
   @override
-  String get dispNoStandOrFleet => 'No stand or fleet';
+  String get dispNoStandOrFleet => 'Không có điểm đỗ hay đội xe';
 
   @override
   String get dispNotLinked =>
-      'Your account is not linked to a stand or a fleet. Ask the admin who gave you your ID.';
+      'Tài khoản của bạn chưa liên kết với điểm đỗ hay đội xe nào. Hãy hỏi quản trị viên đã cấp ID cho bạn.';
 
   @override
   String dispTicketLine(String ticket, String route) {
-    return 'Ticket $ticket: $route';
+    return 'Vé $ticket: $route';
   }
 
   @override
   String dispToPay(String amount) {
-    return 'To pay: RM $amount (fare and stand fee)';
+    return 'Cần trả: RM $amount (cước và phí điểm đỗ)';
   }
 
   @override
-  String get dispPaidByCard => 'Paid by card / e-wallet';
+  String get dispPaidByCard => 'Đã thanh toán bằng thẻ / ví điện tử';
 
   @override
   String dispPayByCardAt(String url) {
-    return 'Pay by card / e-wallet: $url';
+    return 'Thanh toán bằng thẻ / ví điện tử: $url';
   }
 
   @override
-  String get dispPayByCard => 'Pay by card / e-wallet';
+  String get dispPayByCard => 'Thanh toán bằng thẻ / ví điện tử';
 
   @override
   String dispTripCodeLine(String code) {
-    return 'Trip code: $code (give it to the driver)';
+    return 'Mã chuyến: $code (đưa cho tài xế)';
   }
 
   @override
-  String get dispTripCode => 'Trip code';
+  String get dispTripCode => 'Mã chuyến';
 
   @override
   String get dispFindingDriver =>
-      'Finding your driver… Please wait at the stand.';
+      'Đang tìm tài xế cho bạn… Vui lòng chờ tại điểm đỗ.';
 
   @override
   String dispTrack(String url) {
-    return 'Track: $url';
+    return 'Theo dõi: $url';
   }
 
   @override
   String dispTo(String place) {
-    return 'to $place';
+    return 'đến $place';
   }
 
   @override
-  String get dispCustomersTicket => 'Customer\'s ticket';
+  String get dispCustomersTicket => 'Vé của khách hàng';
 
   @override
-  String get dispActionLog => 'Action log';
+  String get dispActionLog => 'Nhật ký thao tác';
 
   @override
-  String get dispTicketCopied => 'Ticket copied';
+  String get dispTicketCopied => 'Đã sao chép vé';
 
   @override
-  String get dispCopy => 'Copy';
+  String get dispCopy => 'Sao chép';
 
   @override
-  String get dispDone => 'Done';
+  String get dispDone => 'Xong';
 
   @override
-  String get dispSetYourPin => 'Set your PIN';
+  String get dispSetYourPin => 'Đặt mã PIN';
 
   @override
-  String get dispChoosePin => 'Choose the 6-digit PIN you sign in with.';
+  String get dispChoosePin => 'Chọn mã PIN 6 chữ số để đăng nhập.';
 
   @override
   String dispRolePaused(String role) {
-    return 'Your $role role is paused: not verified. Finish the steps below to open it.';
+    return 'Vai trò $role của bạn đang tạm dừng: chưa xác minh. Hoàn tất các bước dưới đây để mở lại.';
   }
 
   @override
   String dispBeforeRole(String role) {
-    return 'Before you use your $role role';
+    return 'Trước khi dùng vai trò $role';
   }
 
   @override
   String dispBeforeRoleOneDay(String role) {
-    return 'Before you use your $role role. 1 day left to finish.';
+    return 'Trước khi dùng vai trò $role. Còn 1 ngày để hoàn tất.';
   }
 
   @override
   String dispBeforeRoleDays(String role, String days) {
-    return 'Before you use your $role role. $days days left to finish.';
+    return 'Trước khi dùng vai trò $role. Còn $days ngày để hoàn tất.';
   }
 
   @override
-  String get dispGoToUserMode => 'Go to user mode';
+  String get dispGoToUserMode => 'Chuyển sang chế độ người dùng';
 
   @override
   String dispNotAccepted(String what, String reason) {
-    return 'Your $what wasn\'t accepted: $reason';
+    return '$what của bạn không được chấp nhận: $reason';
   }
 
   @override
-  String get dispWhatPhoto => 'photo';
+  String get dispWhatPhoto => 'Ảnh';
 
   @override
-  String get dispWhatId => 'ID';
+  String get dispWhatId => 'Giấy tờ tùy thân';
 
   @override
-  String get dispNewPhoneSelfie => 'New phone: take a selfie';
+  String get dispNewPhoneSelfie => 'Điện thoại mới: chụp ảnh selfie';
 
   @override
-  String get dispTakeSelfie => 'Take a selfie';
+  String get dispTakeSelfie => 'Chụp ảnh selfie';
 
   @override
   String get dispNewPhoneHelp =>
-      'You\'re signed in on a phone we haven\'t seen before. Take a selfie to show it\'s you.';
+      'Bạn đang đăng nhập trên điện thoại chúng tôi chưa thấy trước đây. Hãy chụp selfie để xác nhận đó là bạn.';
 
   @override
   String get dispSelfieHelp =>
-      'A live photo of you, with the front camera. You will be asked to make two moves, then look straight at the camera.';
+      'Ảnh chụp trực tiếp của bạn bằng camera trước. Bạn sẽ được yêu cầu làm hai động tác, rồi nhìn thẳng vào camera.';
 
   @override
-  String get dispSending => 'Sending';
+  String get dispSending => 'Đang gửi';
 
   @override
-  String get dispOpenCamera => 'Open camera';
+  String get dispOpenCamera => 'Mở camera';
 
   @override
-  String get dispAddFrontBack => 'Add a photo of the front and the back.';
+  String get dispAddFrontBack => 'Thêm ảnh mặt trước và mặt sau.';
 
   @override
-  String get dispAddPassportExpiry => 'Add the passport\'s expiry date.';
+  String get dispAddPassportExpiry => 'Thêm ngày hết hạn của hộ chiếu.';
 
   @override
   String get dispIdRunOutUseValid =>
-      'This ID has run out. Use one that is still valid.';
+      'Giấy tờ này đã hết hạn. Hãy dùng giấy tờ còn hiệu lực.';
 
   @override
-  String get dispCheckNewId => 'Check a new ID';
+  String get dispCheckNewId => 'Kiểm tra giấy tờ mới';
 
   @override
-  String get dispCheckYourId => 'Check your ID';
+  String get dispCheckYourId => 'Kiểm tra giấy tờ của bạn';
 
   @override
   String dispIdRunsOutCheck(String date) {
-    return 'Your ID runs out on $date. Check a new one so your role keeps working.';
+    return 'Giấy tờ của bạn hết hạn vào $date. Hãy kiểm tra giấy tờ mới để vai trò của bạn tiếp tục hoạt động.';
   }
 
   @override
   String get dispEkycHelp =>
-      'Your MyKad or passport: photos of the card and a short selfie with a head turn, inside the app.';
+      'MyKad hoặc hộ chiếu của bạn: ảnh thẻ và một đoạn selfie ngắn có quay đầu, ngay trong ứng dụng.';
 
   @override
-  String get dispStartIdCheck => 'Start ID check';
+  String get dispStartIdCheck => 'Bắt đầu kiểm tra giấy tờ';
 
   @override
-  String get dispUploadNewId => 'Upload a new ID';
+  String get dispUploadNewId => 'Tải lên giấy tờ mới';
 
   @override
-  String get dispUploadYourId => 'Upload your ID';
+  String get dispUploadYourId => 'Tải lên giấy tờ của bạn';
 
   @override
   String dispIdRunsOutSend(String date) {
-    return 'Your ID runs out on $date. Send a new one so your role keeps working.';
+    return 'Giấy tờ của bạn hết hạn vào $date. Hãy gửi giấy tờ mới để vai trò của bạn tiếp tục hoạt động.';
   }
 
   @override
   String get dispIdRunOutSend =>
-      'Your ID has run out. Send one that is still valid.';
+      'Giấy tờ của bạn đã hết hạn. Hãy gửi giấy tờ còn hiệu lực.';
 
   @override
   String get dispIdPhotoHelp =>
-      'Your MyKad or passport: a clear photo of the front and the back.';
+      'MyKad hoặc hộ chiếu của bạn: ảnh rõ nét mặt trước và mặt sau.';
 
   @override
-  String get dispPassport => 'Passport';
+  String get dispPassport => 'Hộ chiếu';
 
   @override
-  String get dispFront => 'Front';
+  String get dispFront => 'Mặt trước';
 
   @override
-  String get dispBack2 => 'Back';
+  String get dispBack2 => 'Mặt sau';
 
   @override
   String get dispCleanPhotoHint =>
-      'Send a clear photo — do not write, stamp or mark over the name, number or address, or it cannot be read.';
+      'Gửi ảnh rõ nét — không viết, đóng dấu hay đánh dấu đè lên tên, số hoặc địa chỉ, nếu không sẽ không đọc được.';
 
   @override
   String dispReadFromCard(String details) {
-    return 'Read from the card: $details';
+    return 'Đọc từ thẻ: $details';
   }
 
   @override
-  String get dispExpiryDate => 'Expiry date';
+  String get dispExpiryDate => 'Ngày hết hạn';
 
   @override
-  String get dispCheckYear => 'Check the year.';
+  String get dispCheckYear => 'Kiểm tra lại năm.';
 
   @override
-  String get dispPassportRunOut => 'This passport has run out.';
+  String get dispPassportRunOut => 'Hộ chiếu này đã hết hạn.';
 
   @override
-  String get dispSendForReview => 'Send for review';
+  String get dispSendForReview => 'Gửi để duyệt';
 
   @override
-  String get dispWaitingApproval => 'Waiting for approval';
+  String get dispWaitingApproval => 'Đang chờ duyệt';
 
   @override
   String dispWeCheckId(String role) {
-    return 'We check your ID, usually within a day. Your $role role opens once it is approved, and we let you know.';
+    return 'Chúng tôi sẽ kiểm tra giấy tờ của bạn, thường trong vòng một ngày. Vai trò $role của bạn sẽ mở khi được duyệt, và chúng tôi sẽ báo cho bạn.';
   }
 
   @override
-  String get dispNewId => 'New ID';
+  String get dispNewId => 'Giấy tờ mới';
 
   @override
-  String get dispIdRunsOutSoon => 'Your ID runs out soon';
+  String get dispIdRunsOutSoon => 'Giấy tờ của bạn sắp hết hạn';
 
   @override
   String dispIdRunsOutOn(String date) {
-    return 'Your ID runs out on $date';
+    return 'Giấy tờ của bạn hết hạn vào $date';
   }
 
   @override
   String get dispSendNewKeepWorking =>
-      'Send a new one so you can keep working.';
+      'Hãy gửi giấy tờ mới để tiếp tục làm việc.';
 
   @override
-  String get dispUploadNewIdBtn => 'Upload new ID';
+  String get dispUploadNewIdBtn => 'Tải lên giấy tờ mới';
 
   @override
-  String get dispPercentRange => 'A percentage is 0 to 100.';
+  String get dispPercentRange => 'Tỷ lệ phần trăm từ 0 đến 100.';
 
   @override
-  String get dispEnterLimitAmount => 'Enter the limit as an amount.';
+  String get dispEnterLimitAmount => 'Nhập hạn mức dưới dạng số tiền.';
 
   @override
-  String get dispChargesSaved => 'Charges saved';
+  String get dispChargesSaved => 'Đã lưu phí';
 
   @override
   String dispStandFeeAt(String stand) {
-    return 'Stand fee · $stand';
+    return 'Phí điểm đỗ · $stand';
   }
 
   @override
-  String get dispStand => 'Stand';
+  String get dispStand => 'Điểm đỗ';
 
   @override
-  String get dispYouSetFee => 'You set your stand\'s fee.';
+  String get dispYouSetFee => 'Bạn tự đặt phí cho điểm đỗ của mình.';
 
   @override
-  String get dispFeeSetByAdmin => 'Your fee is set by the admin.';
+  String get dispFeeSetByAdmin => 'Phí của bạn do quản trị viên đặt.';
 
   @override
-  String get dispFeePerOrder => 'Fee per order';
+  String get dispFeePerOrder => 'Phí mỗi đơn';
 
   @override
-  String get dispFixed => 'Fixed';
+  String get dispFixed => 'Cố định';
 
   @override
-  String get dispPercentOfFare => '% of fare';
+  String get dispPercentOfFare => '% cước';
 
   @override
-  String get dispStandFee => 'Stand fee';
+  String get dispStandFee => 'Phí điểm đỗ';
 
   @override
-  String get dispWhoPays => 'Who pays it';
+  String get dispWhoPays => 'Ai trả';
 
   @override
-  String get dispCustomerAddedToFare => 'Customer (added to the fare)';
+  String get dispCustomerAddedToFare => 'Khách hàng (cộng vào cước)';
 
   @override
-  String get dispDriverFromEarnings => 'Driver (taken from their earnings)';
+  String get dispDriverFromEarnings => 'Tài xế (trừ vào thu nhập)';
 
   @override
-  String get dispPlatformFeeFromStand => 'Platform fee from the stand';
+  String get dispPlatformFeeFromStand => 'Phí nền tảng từ điểm đỗ';
 
   @override
   String get dispPlatformFeeHelp =>
-      'What GET.ride takes from the stand for each order, out of the stand\'s fee.';
+      'Khoản GET.ride thu từ điểm đỗ cho mỗi đơn, trích từ phí của điểm đỗ.';
 
   @override
-  String get dispPercentOfStandFee => '% of the stand fee';
+  String get dispPercentOfStandFee => '% phí điểm đỗ';
 
   @override
-  String get dispFixedPerOrder => 'Fixed per order';
+  String get dispFixedPerOrder => 'Cố định mỗi đơn';
 
   @override
-  String get dispPlatformFee => 'Platform fee';
+  String get dispPlatformFee => 'Phí nền tảng';
 
   @override
-  String get dispSetByAdmin => 'Set by the admin.';
+  String get dispSetByAdmin => 'Do quản trị viên đặt.';
 
   @override
-  String get dispExampleFare => 'Example, fare ';
+  String get dispExampleFare => 'Ví dụ, cước ';
 
   @override
   String dispCustomerPays(String customer, String driver) {
-    return 'Customer pays $customer · driver gets $driver';
+    return 'Khách trả $customer · tài xế nhận $driver';
   }
 
   @override
   String dispFeeSplit(String fee, String platform, String stand) {
-    return 'Stand fee $fee: the platform takes $platform, stand keeps $stand';
+    return 'Phí điểm đỗ $fee: nền tảng thu $platform, điểm đỗ giữ $stand';
   }
 
   @override
   String get dispEarningsHelp =>
-      'Stand earnings and platform fees show on the stand\'s statement; the driver\'s commission still applies as usual.';
+      'Thu nhập của điểm đỗ và phí nền tảng hiển thị trên sao kê của điểm đỗ; hoa hồng của tài xế vẫn áp dụng như thường lệ.';
 
   @override
-  String get dispCreditLimit => 'Credit limit';
+  String get dispCreditLimit => 'Hạn mức tín dụng';
 
   @override
   String get dispCreditLimitHelp =>
-      'How far below zero the stand\'s GET.credit may go with orders paid at the counter. Past it, the console sends only Cash to driver orders until the stand tops up.';
+      'GET.credit của điểm đỗ được phép âm tối đa bao nhiêu với các đơn thanh toán tại quầy. Vượt mức này, bảng điều phối chỉ gửi đơn trả tiền mặt cho tài xế cho đến khi điểm đỗ nạp tiền.';
 
   @override
-  String get dispLimit => 'Limit';
+  String get dispLimit => 'Hạn mức';
 
   @override
   String dispYouChooseLimit(String max) {
-    return 'You choose RM 0 to RM $max.';
+    return 'Bạn chọn từ RM 0 đến RM $max.';
   }
 
   @override
-  String get dispSaveCharges => 'Save charges';
+  String get dispSaveCharges => 'Lưu phí';
 
   @override
   String dispStatementDays(String days) {
-    return 'Statement · last $days days';
+    return 'Sao kê · $days ngày gần nhất';
   }
 
   @override
-  String get dispCantSeeStatement => 'You can\'t see this stand\'s statement.';
+  String get dispCantSeeStatement =>
+      'Bạn không thể xem sao kê của điểm đỗ này.';
 
   @override
   String dispStatementTotals(
@@ -7726,145 +7739,143 @@ class AppLocalizationsVi extends AppLocalizations {
     String platform,
     String stand,
   ) {
-    return '$orders orders · fares $fares · stand fees $fees · platform $platform · stand keeps $stand';
+    return '$orders đơn · cước $fares · phí điểm đỗ $fees · nền tảng $platform · điểm đỗ giữ $stand';
   }
 
   @override
   String dispTakenAtCounter(String amount) {
-    return 'Taken at the counter: $amount';
+    return 'Thu tại quầy: $amount';
   }
 
   @override
-  String get dispSearchTickets => 'Search tickets';
+  String get dispSearchTickets => 'Tìm vé';
 
   @override
   String dispStatementLine(String fare, String fee, String platform) {
-    return 'Fare $fare · fee $fee · platform $platform';
+    return 'Cước $fare · phí $fee · nền tảng $platform';
   }
 
   @override
-  String get dispGiveName => 'Give their name.';
+  String get dispGiveName => 'Nhập tên của họ.';
 
   @override
-  String get dispPhoneWrong => 'The phone number doesn\'t look right.';
+  String get dispPhoneWrong => 'Số điện thoại có vẻ không đúng.';
 
   @override
   String get dispStaffIdMade =>
-      'Staff ID made. They get an SMS to set their PIN.';
+      'Đã tạo ID nhân viên. Họ sẽ nhận SMS để đặt mã PIN.';
 
   @override
-  String get dispStaffAdded => 'Staff added.';
+  String get dispStaffAdded => 'Đã thêm nhân viên.';
 
   @override
-  String get dispAddStaff => 'Add staff';
+  String get dispAddStaff => 'Thêm nhân viên';
 
   @override
-  String get dispName => 'Name';
+  String get dispName => 'Tên';
 
   @override
-  String get dispPhoneSignInId => 'Phone (their sign-in ID)';
+  String get dispPhoneSignInId => 'Điện thoại (ID đăng nhập của họ)';
 
   @override
-  String get dispAccess => 'Access';
+  String get dispAccess => 'Quyền truy cập';
 
   @override
-  String get dispCreateStaffId => 'Create staff ID';
+  String get dispCreateStaffId => 'Tạo ID nhân viên';
 
   @override
   String dispStaffHelp(String stand) {
-    return 'Staff sign in with their phone and a PIN they set from the SMS. They only see the console for $stand, with the access you give.';
+    return 'Nhân viên đăng nhập bằng số điện thoại và mã PIN họ đặt từ SMS. Họ chỉ thấy bảng điều phối của $stand, theo quyền bạn cấp.';
   }
 
   @override
   String dispStaffAt(String stand) {
-    return 'Staff at $stand';
+    return 'Nhân viên tại $stand';
   }
 
   @override
-  String get dispNoStaffYet => 'No staff yet.';
+  String get dispNoStaffYet => 'Chưa có nhân viên.';
 
   @override
-  String get dispSearchStaff => 'Search staff';
+  String get dispSearchStaff => 'Tìm nhân viên';
 
   @override
-  String get dispStaff => 'Staff';
+  String get dispStaff => 'Nhân viên';
 
   @override
-  String get dispNothingToShow => 'Nothing to show';
+  String get dispNothingToShow => 'Không có gì để hiển thị';
 
   @override
   String dispFleetName(String name) {
-    return 'Fleet: $name';
+    return 'Đội xe: $name';
   }
 
   @override
   String dispStandName(String name) {
-    return 'Stand: $name';
+    return 'Điểm đỗ: $name';
   }
 
   @override
-  String get dispShow => 'Show';
+  String get dispShow => 'Hiển thị';
 
   @override
   String get evCouldNotLoadOrder =>
-      'Could not load your order. Check your connection and try again.';
+      'Không tải được đơn hàng của bạn. Kiểm tra kết nối rồi thử lại.';
 
   @override
   String evCouldNotSave(String error) {
-    return 'Could not save: $error';
+    return 'Không lưu được: $error';
   }
 
   @override
-  String get evBookTitle => 'Book TEKSI EV';
+  String get evBookTitle => 'Đặt TEKSI EV';
 
   @override
-  String get evRefresh => 'Refresh';
+  String get evRefresh => 'Làm mới';
 
   @override
-  String get evCouldNotLoadCatalogue =>
-      'Could not load the TEKSI EV catalogue.';
+  String get evCouldNotLoadCatalogue => 'Không tải được danh mục TEKSI EV.';
 
   @override
   String evStepOf(String step, String total) {
-    return 'Step $step of $total';
+    return 'Bước $step/$total';
   }
 
   @override
-  String get evBack => 'Back';
+  String get evBack => 'Quay lại';
 
   @override
-  String get evContinue => 'Continue';
+  String get evContinue => 'Tiếp tục';
 
   @override
   String evContinueTotal(String total) {
-    return 'Continue · $total';
+    return 'Tiếp tục · $total';
   }
 
   @override
   String get evOrderPlacedFixed =>
-      'Your order has been placed, so its build can no longer be changed here. Contact TEKSI if you need to change it.';
+      'Đơn hàng của bạn đã được đặt, nên không thể thay đổi cấu hình ở đây nữa. Hãy liên hệ TEKSI nếu cần thay đổi.';
 
   @override
-  String get evCustomBuild => 'Custom build';
+  String get evCustomBuild => 'Đặt cấu hình riêng';
 
   @override
-  String get evInStock => 'In stock';
+  String get evInStock => 'Có sẵn';
 
   @override
-  String get evReadyUnits =>
-      'Ready units, assigned with a VIN, for faster delivery.';
+  String get evReadyUnits => 'Xe có sẵn, đã gán VIN, giao nhanh hơn.';
 
   @override
-  String get evNoUnits => 'No units in stock right now. Try a custom build.';
+  String get evNoUnits => 'Hiện không có xe sẵn. Hãy thử đặt cấu hình riêng.';
 
   @override
   String evFromPlusTax(String price, String tax) {
-    return 'From $price + $tax tax';
+    return 'Từ $price + thuế $tax';
   }
 
   @override
   String evFrom(String price) {
-    return 'From $price';
+    return 'Từ $price';
   }
 
   @override
@@ -7873,1241 +7884,1241 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get evNoModels => 'No models are available yet.';
+  String get evNoModels => 'Chưa có mẫu xe nào.';
 
   @override
   String evFromTax(String price, String tax) {
-    return 'From $price · tax $tax';
+    return 'Từ $price · thuế $tax';
   }
 
   @override
-  String get evConfigureBuild => 'Configure your build';
+  String get evConfigureBuild => 'Cấu hình xe của bạn';
 
   @override
-  String get evExterior => 'Exterior';
+  String get evExterior => 'Ngoại thất';
 
   @override
-  String get evInterior => 'Interior';
+  String get evInterior => 'Nội thất';
 
   @override
-  String get evFeatures => 'Features';
+  String get evFeatures => 'Tính năng';
 
   @override
-  String get evAccessories => 'Accessories';
+  String get evAccessories => 'Phụ kiện';
 
   @override
-  String get evBasePrice => 'Base price';
+  String get evBasePrice => 'Giá cơ bản';
 
   @override
-  String get evTax => 'Tax';
+  String get evTax => 'Thuế';
 
   @override
-  String get evOptions => 'Options';
+  String get evOptions => 'Tùy chọn';
 
   @override
-  String get evEstimatedTotal => 'Estimated total';
+  String get evEstimatedTotal => 'Tổng ước tính';
 
   @override
-  String get evVehicleTotal => 'Vehicle total';
+  String get evVehicleTotal => 'Tổng giá xe';
 
   @override
-  String get evOrderFee => 'Order fee';
+  String get evOrderFee => 'Phí đặt hàng';
 
   @override
-  String get evAdvisor => 'Advisor';
+  String get evAdvisor => 'Tư vấn viên';
 
   @override
-  String get evDealership => 'Dealership';
+  String get evDealership => 'Đại lý';
 
   @override
-  String get evDaNumber => 'DA number';
+  String get evDaNumber => 'Số DA';
 
   @override
-  String get evPhone => 'Phone';
+  String get evPhone => 'Điện thoại';
 
   @override
   String get evEmail => 'Email';
 
   @override
-  String get evLocation => 'Location';
+  String get evLocation => 'Địa điểm';
 
   @override
   String get evVinLabel => 'VIN';
 
   @override
-  String get evWheels => 'Wheels';
+  String get evWheels => 'Mâm xe';
 
   @override
   String evFactoryFitted(String wheels) {
-    return 'Factory fitted: $wheels';
+    return 'Lắp từ nhà máy: $wheels';
   }
 
   @override
-  String get evChangeWheels =>
-      'Change the wheels (they will be re-fitted before delivery)';
+  String get evChangeWheels => 'Đổi mâm xe (sẽ được lắp lại trước khi giao)';
 
   @override
-  String get evExteriorColour => 'Exterior colour';
+  String get evExteriorColour => 'Màu ngoại thất';
 
   @override
-  String get evInteriorColour => 'Interior colour';
+  String get evInteriorColour => 'Màu nội thất';
 
   @override
-  String get evSearchAccessories => 'Search accessories';
+  String get evSearchAccessories => 'Tìm phụ kiện';
 
   @override
   String get evPlaceOrderNote =>
-      'Place the order to continue; the next steps are delivery details.';
+      'Đặt hàng để tiếp tục; các bước tiếp theo là thông tin giao xe.';
 
   @override
   String evOrderFeeAmount(String amount) {
-    return 'Order fee $amount';
+    return 'Phí đặt hàng $amount';
   }
 
   @override
-  String get evReceivedThanks => 'Received by TEKSI. Thank you.';
+  String get evReceivedThanks => 'TEKSI đã nhận. Cảm ơn bạn.';
 
   @override
   String get evFeeDue =>
-      'Due. TEKSI will contact you to collect it; your order goes ahead meanwhile.';
+      'Chưa thanh toán. TEKSI sẽ liên hệ để thu; trong lúc đó đơn hàng của bạn vẫn được xử lý.';
 
   @override
   String evOrderPlacedStatus(String status) {
-    return 'Order placed · $status';
+    return 'Đã đặt hàng · $status';
   }
 
   @override
   String get evNonRefundable =>
-      'Non-refundable. It secures your vehicle and counts towards its price.';
+      'Không hoàn lại. Khoản này giữ xe cho bạn và được tính vào giá xe.';
 
   @override
   String get evNothingCharged =>
-      'Nothing is charged in the app. Placing the order records the fee as due, and TEKSI will contact you with how to pay it (bank transfer or at the showroom). You can carry on with the next steps meanwhile.';
+      'Không có khoản nào bị trừ trong ứng dụng. Khi đặt hàng, phí được ghi nhận là chưa thanh toán, và TEKSI sẽ liên hệ hướng dẫn cách trả (chuyển khoản ngân hàng hoặc tại showroom). Trong lúc đó bạn có thể tiếp tục các bước tiếp theo.';
 
   @override
-  String get evPlaceOrder => 'Place order';
+  String get evPlaceOrder => 'Đặt hàng';
 
   @override
   String get evOrderPlacedDue =>
-      'Order placed. The order fee is recorded as due.';
+      'Đã đặt hàng. Phí đặt hàng được ghi nhận là chưa thanh toán.';
 
   @override
   String evCouldNotPlace(String error) {
-    return 'Could not place the order: $error';
+    return 'Không đặt được hàng: $error';
   }
 
   @override
-  String get evRegisteredTo => 'Who will the vehicle be registered to?';
+  String get evRegisteredTo => 'Xe sẽ được đăng ký đứng tên ai?';
 
   @override
-  String get evMyself => 'Myself';
+  String get evMyself => 'Bản thân tôi';
 
   @override
-  String get evSomeoneElse => 'Someone else';
+  String get evSomeoneElse => 'Người khác';
 
   @override
-  String get evCompany => 'Company';
+  String get evCompany => 'Công ty';
 
   @override
-  String get evCompanyName => 'Company name';
+  String get evCompanyName => 'Tên công ty';
 
   @override
-  String get evRegistrationNumber => 'Registration number';
+  String get evRegistrationNumber => 'Số đăng ký kinh doanh';
 
   @override
-  String get evCompanyAddress => 'Company address';
+  String get evCompanyAddress => 'Địa chỉ công ty';
 
   @override
-  String get evDirectorId => 'Director\'s or authorised person\'s ID';
+  String get evDirectorId =>
+      'Giấy tờ tùy thân của giám đốc hoặc người được ủy quyền';
 
   @override
-  String get evRelationship => 'Relationship to you';
+  String get evRelationship => 'Quan hệ với bạn';
 
   @override
-  String get evNationalId => 'National ID';
+  String get evNationalId => 'CMND/CCCD';
 
   @override
-  String get evPassport => 'Passport';
+  String get evPassport => 'Hộ chiếu';
 
   @override
-  String get evCountryOfIssue => 'Country of issue';
+  String get evCountryOfIssue => 'Quốc gia cấp';
 
   @override
-  String get evFullName => 'Full name (as on the ID)';
+  String get evFullName => 'Họ và tên (như trên giấy tờ)';
 
   @override
-  String get evPassportNumber => 'Passport number';
+  String get evPassportNumber => 'Số hộ chiếu';
 
   @override
-  String get evIdNumber => 'ID number';
+  String get evIdNumber => 'Số giấy tờ';
 
   @override
-  String get evAddress => 'Address';
+  String get evAddress => 'Địa chỉ';
 
   @override
-  String get evUpdateOwner => 'Update owner details';
+  String get evUpdateOwner => 'Cập nhật thông tin chủ xe';
 
   @override
-  String get evConfirmOwner => 'Confirm owner details';
+  String get evConfirmOwner => 'Xác nhận thông tin chủ xe';
 
   @override
-  String get evOwnerSaved => 'Owner details saved.';
+  String get evOwnerSaved => 'Đã lưu thông tin chủ xe.';
 
   @override
-  String get evIdPhotoOptional => 'Photo of the ID (optional)';
+  String get evIdPhotoOptional => 'Ảnh giấy tờ (không bắt buộc)';
 
   @override
-  String get evIdPhotoAdded => 'ID photo added';
+  String get evIdPhotoAdded => 'Đã thêm ảnh giấy tờ';
 
   @override
   String get evIdPhotoHelp =>
-      'Helps TEKSI check the details. Only you and TEKSI can see your order.';
+      'Giúp TEKSI kiểm tra thông tin. Chỉ bạn và TEKSI xem được đơn hàng của bạn.';
 
   @override
-  String get evAdd => 'Add';
+  String get evAdd => 'Thêm';
 
   @override
-  String get evReplace => 'Replace';
+  String get evReplace => 'Thay';
 
   @override
-  String get evIdPhotoAddedDone => 'ID photo added.';
+  String get evIdPhotoAddedDone => 'Đã thêm ảnh giấy tờ.';
 
   @override
   String evCouldNotUpload(String error) {
-    return 'Could not upload the photo: $error';
+    return 'Không tải lên được ảnh: $error';
   }
 
   @override
   String get evPlateQuestion =>
-      'Are you transferring a number plate you already own to this vehicle?';
+      'Bạn có chuyển biển số bạn đang sở hữu sang xe này không?';
 
   @override
-  String get evYesTransfer => 'Yes, transfer';
+  String get evYesTransfer => 'Có, chuyển';
 
   @override
-  String get evNoIssueNew => 'No, issue new';
+  String get evNoIssueNew => 'Không, cấp mới';
 
   @override
   String get evPlateNote =>
-      'The plate must be registered to the vehicle\'s new owner. JPJ completes the transfer.';
+      'Biển số phải được đăng ký cho chủ xe mới. JPJ sẽ hoàn tất việc chuyển.';
 
   @override
-  String get evPlateNumber => 'Plate number';
+  String get evPlateNumber => 'Biển số';
 
   @override
-  String get evEnterPlate => 'Enter the plate number.';
+  String get evEnterPlate => 'Nhập biển số.';
 
   @override
-  String get evPlateSaved => 'Plate number saved.';
+  String get evPlateSaved => 'Đã lưu biển số.';
 
   @override
-  String get evSavePlate => 'Save plate number';
+  String get evSavePlate => 'Lưu biển số';
 
   @override
-  String get evJpjNewPlate => 'JPJ will issue a new plate number on delivery.';
+  String get evJpjNewPlate => 'JPJ sẽ cấp biển số mới khi giao xe.';
 
   @override
   String get evNoFinancing =>
-      'No financing options are available yet. TEKSI will contact you.';
+      'Chưa có phương án trả góp. TEKSI sẽ liên hệ với bạn.';
 
   @override
-  String get evHowPay => 'How will you pay?';
+  String get evHowPay => 'Bạn sẽ thanh toán thế nào?';
 
   @override
-  String get evPlan => 'Plan';
+  String get evPlan => 'Gói';
 
   @override
   String evBalanceToPay(String amount) {
-    return 'Balance to pay: $amount';
+    return 'Số còn phải trả: $amount';
   }
 
   @override
-  String get evReceived => 'Received by TEKSI.';
+  String get evReceived => 'TEKSI đã nhận.';
 
   @override
   String get evRecordedDueContact =>
-      'Recorded as due. TEKSI will contact you with how to pay it.';
+      'Đã ghi nhận là chưa thanh toán. TEKSI sẽ liên hệ hướng dẫn cách trả.';
 
   @override
   String get evBalanceHelp =>
-      'The vehicle total less the order fee, paid to TEKSI before delivery.';
+      'Tổng giá xe trừ phí đặt hàng, trả cho TEKSI trước khi giao xe.';
 
   @override
-  String get evConfirm => 'Confirm';
+  String get evConfirm => 'Xác nhận';
 
   @override
   String get evAdvisorPaperwork =>
-      'Your delivery advisor will arrange the paperwork for this plan with you.';
+      'Tư vấn viên giao xe sẽ cùng bạn chuẩn bị giấy tờ cho gói này.';
 
   @override
-  String get evAddonQuestion => 'Does your lease need an add-on payment?';
+  String get evAddonQuestion =>
+      'Hợp đồng thuê của bạn có cần khoản trả thêm không?';
 
   @override
-  String get evNoAddon => 'No add-on';
+  String get evNoAddon => 'Không trả thêm';
 
   @override
-  String get evYesAddon => 'Yes, add-on';
+  String get evYesAddon => 'Có, trả thêm';
 
   @override
   String evAddonAmountLine(String amount) {
-    return 'Add-on $amount';
+    return 'Trả thêm $amount';
   }
 
   @override
-  String get evRecordedDue => 'Recorded as due.';
+  String get evRecordedDue => 'Đã ghi nhận là chưa thanh toán.';
 
   @override
-  String get evAddonAmount => 'Add-on amount (RM)';
+  String get evAddonAmount => 'Số tiền trả thêm (RM)';
 
   @override
-  String get evEnterAddon => 'Enter the add-on amount.';
+  String get evEnterAddon => 'Nhập số tiền trả thêm.';
 
   @override
   String get evAdvisorGuide =>
-      'Your delivery advisor will guide you through to handover.';
+      'Tư vấn viên giao xe sẽ hướng dẫn bạn đến khi bàn giao.';
 
   @override
   String get evAwaitingAdvisor =>
-      'Awaiting assignment. TEKSI will assign a delivery advisor to your order; check back here.';
+      'Đang chờ phân công. TEKSI sẽ chỉ định tư vấn viên giao xe cho đơn hàng của bạn; hãy quay lại đây sau.';
 
   @override
-  String get evHaveAdvisor => 'Already have a delivery advisor?';
+  String get evHaveAdvisor => 'Đã có tư vấn viên giao xe?';
 
   @override
-  String get evTheirDaCode => 'Their DA code';
+  String get evTheirDaCode => 'Mã DA của họ';
 
   @override
-  String get evNoAdvisorCode => 'No delivery advisor has that code.';
+  String get evNoAdvisorCode => 'Không có tư vấn viên giao xe nào có mã này.';
 
   @override
   String evLinkedTo(String name) {
-    return 'Linked to $name.';
+    return 'Đã liên kết với $name.';
   }
 
   @override
-  String get evYourAdvisor => 'your advisor';
+  String get evYourAdvisor => 'tư vấn viên của bạn';
 
   @override
-  String get evLink => 'Link';
+  String get evLink => 'Liên kết';
 
   @override
-  String get evDayMon => 'Mon';
+  String get evDayMon => 'T2';
 
   @override
-  String get evDayTue => 'Tue';
+  String get evDayTue => 'T3';
 
   @override
-  String get evDayWed => 'Wed';
+  String get evDayWed => 'T4';
 
   @override
-  String get evDayThu => 'Thu';
+  String get evDayThu => 'T5';
 
   @override
-  String get evDayFri => 'Fri';
+  String get evDayFri => 'T6';
 
   @override
-  String get evDaySat => 'Sat';
+  String get evDaySat => 'T7';
 
   @override
-  String get evDaySun => 'Sun';
+  String get evDaySun => 'CN';
 
   @override
-  String get evMonthJan => 'Jan';
+  String get evMonthJan => 'Th1';
 
   @override
-  String get evMonthFeb => 'Feb';
+  String get evMonthFeb => 'Th2';
 
   @override
-  String get evMonthMar => 'Mar';
+  String get evMonthMar => 'Th3';
 
   @override
-  String get evMonthApr => 'Apr';
+  String get evMonthApr => 'Th4';
 
   @override
-  String get evMonthMay => 'May';
+  String get evMonthMay => 'Th5';
 
   @override
-  String get evMonthJun => 'Jun';
+  String get evMonthJun => 'Th6';
 
   @override
-  String get evMonthJul => 'Jul';
+  String get evMonthJul => 'Th7';
 
   @override
-  String get evMonthAug => 'Aug';
+  String get evMonthAug => 'Th8';
 
   @override
-  String get evMonthSep => 'Sep';
+  String get evMonthSep => 'Th9';
 
   @override
-  String get evMonthOct => 'Oct';
+  String get evMonthOct => 'Th10';
 
   @override
-  String get evMonthNov => 'Nov';
+  String get evMonthNov => 'Th11';
 
   @override
-  String get evMonthDec => 'Dec';
+  String get evMonthDec => 'Th12';
 
   @override
-  String get evReady => 'Your vehicle is ready for delivery.';
+  String get evReady => 'Xe của bạn đã sẵn sàng để giao.';
 
   @override
   String get evBeingPrepared =>
-      'Your vehicle is being prepared. Pick the day that suits you.';
+      'Xe của bạn đang được chuẩn bị. Hãy chọn ngày phù hợp với bạn.';
 
   @override
   String evDeliveryBooked(String date) {
-    return 'Delivery booked for $date.';
+    return 'Đã đặt lịch giao xe vào $date.';
   }
 
   @override
   String get evDeliveryAcceptedEnjoy =>
-      'Delivery accepted. Enjoy your TEKSI EV!';
+      'Đã nhận xe. Chúc bạn tận hưởng TEKSI EV!';
 
   @override
   String get evChecklistDone =>
-      'Your advisor has completed the handover checklist. Check it, then accept delivery.';
+      'Tư vấn viên đã hoàn tất danh sách kiểm tra bàn giao. Hãy xem lại rồi xác nhận nhận xe.';
 
   @override
   String get evChecklistAtHandover =>
-      'Your advisor will complete this checklist at handover.';
+      'Tư vấn viên sẽ hoàn tất danh sách kiểm tra này khi bàn giao.';
 
   @override
-  String get evNoChecklist => 'No delivery checklist has been set up yet.';
+  String get evNoChecklist => 'Chưa có danh sách kiểm tra giao xe.';
 
   @override
   String evStillToPay(String items) {
-    return 'Still to pay TEKSI: $items.';
+    return 'Còn phải trả TEKSI: $items.';
   }
 
   @override
-  String get evDeliveryAcceptedDone => 'Delivery accepted.';
+  String get evDeliveryAcceptedDone => 'Đã nhận xe.';
 
   @override
-  String get evDeliveryAccepted => 'Delivery accepted';
+  String get evDeliveryAccepted => 'Đã nhận xe';
 
   @override
-  String get evAcceptDelivery => 'Accept delivery';
+  String get evAcceptDelivery => 'Xác nhận nhận xe';
 
   @override
-  String get bizEnterNameSsm => 'Enter the company name and its SSM number.';
+  String get bizEnterNameSsm => 'Nhập tên công ty và số SSM.';
 
   @override
-  String get bizPickState => 'Pick the state the company is registered in.';
+  String get bizPickState => 'Chọn bang nơi công ty đăng ký.';
 
   @override
-  String get bizUploadSsm => 'Upload the company\'s SSM document.';
+  String get bizUploadSsm => 'Tải lên giấy tờ SSM của công ty.';
 
   @override
-  String get bizApplicationSent => 'Application sent';
+  String get bizApplicationSent => 'Đã gửi đơn';
 
   @override
   String get bizApplicationSentBody =>
-      'get.ride checks the company\'s documents and tells you when the account is ready. You are its Admin.';
+      'get.ride sẽ kiểm tra giấy tờ của công ty và báo cho bạn khi tài khoản sẵn sàng. Bạn là Quản trị viên của tài khoản.';
 
   @override
-  String get bizApplyTitle => 'Apply for a business account';
+  String get bizApplyTitle => 'Đăng ký tài khoản doanh nghiệp';
 
   @override
-  String get bizCompanyRegistration => 'Company registration';
+  String get bizCompanyRegistration => 'Đăng ký công ty';
 
   @override
   String get bizUploadHelp =>
-      'Upload the SSM certificate or company profile (Form 9, Section 17, or an e-Info printout). We read the company details from it; check them below.';
+      'Tải lên giấy chứng nhận SSM hoặc hồ sơ công ty (Form 9, Section 17, hoặc bản in e-Info). Chúng tôi đọc thông tin công ty từ đó; hãy kiểm tra bên dưới.';
 
   @override
-  String get bizPhotoOfDocument => 'Photo of the document';
+  String get bizPhotoOfDocument => 'Ảnh giấy tờ';
 
   @override
-  String get bizDocumentUploaded => 'Document uploaded';
+  String get bizDocumentUploaded => 'Đã tải lên giấy tờ';
 
   @override
-  String get bizReplace => 'Replace';
+  String get bizReplace => 'Thay';
 
   @override
-  String get bizOrUploadPdf => 'Or upload the PDF';
+  String get bizOrUploadPdf => 'Hoặc tải lên PDF';
 
   @override
-  String get bizReadFromDoc => 'Read from your document. Check the details.';
+  String get bizReadFromDoc =>
+      'Đã đọc từ giấy tờ của bạn. Hãy kiểm tra thông tin.';
 
   @override
   String get bizCouldNotRead =>
-      'We couldn\'t read the document. Type the details as they are on it.';
+      'Chúng tôi không đọc được giấy tờ. Hãy nhập thông tin đúng như trên giấy tờ.';
 
   @override
-  String get bizCompanyName => 'Company name';
+  String get bizCompanyName => 'Tên công ty';
 
   @override
-  String get bizRegNo => 'Registration no. (SSM)';
+  String get bizRegNo => 'Số đăng ký (SSM)';
 
   @override
-  String get bizTypeOptional => 'Type (optional)';
+  String get bizTypeOptional => 'Loại hình (không bắt buộc)';
 
   @override
-  String get bizRegisteredAddress => 'Registered address';
+  String get bizRegisteredAddress => 'Địa chỉ đăng ký';
 
   @override
-  String get bizCountry => 'Country';
+  String get bizCountry => 'Quốc gia';
 
   @override
-  String get bizState => 'State';
+  String get bizState => 'Bang';
 
   @override
-  String get bizStateOrProvince => 'State or province';
+  String get bizStateOrProvince => 'Bang hoặc tỉnh';
 
   @override
-  String get bizCityOptional => 'City (optional)';
+  String get bizCityOptional => 'Thành phố (không bắt buộc)';
 
   @override
   String get bizStateSetsCredit =>
-      'The company\'s state sets its starting credit limit and terms. You become its Admin and invite the others by phone.';
+      'Bang của công ty quyết định hạn mức tín dụng và điều khoản ban đầu. Bạn sẽ là Quản trị viên và mời người khác qua số điện thoại.';
 
   @override
-  String get bizSendApplication => 'Send application';
+  String get bizSendApplication => 'Gửi đơn';
 
   @override
-  String get bizTripNote => 'Trip note';
+  String get bizTripNote => 'Ghi chú chuyến đi';
 
   @override
   String bizAsksForNote(String company) {
-    return '$company asks for the project or the reason for each trip.';
+    return '$company yêu cầu ghi dự án hoặc lý do cho mỗi chuyến đi.';
   }
 
   @override
-  String get bizProjectOrReason => 'Project or reason';
+  String get bizProjectOrReason => 'Dự án hoặc lý do';
 
   @override
-  String get bizCancel => 'Cancel';
+  String get bizCancel => 'Hủy';
 
   @override
-  String get bizContinue => 'Continue';
+  String get bizContinue => 'Tiếp tục';
 
   @override
-  String get bizApprovalNeeded => 'Approval needed';
+  String get bizApprovalNeeded => 'Cần phê duyệt';
 
   @override
   String bizAskApproval(String message, String fare) {
-    return '$message Ask your company\'s Admins to approve this $fare trip? You\'ll be told when they answer.';
+    return '$message Gửi yêu cầu Quản trị viên của công ty duyệt chuyến đi $fare này? Bạn sẽ được báo khi họ trả lời.';
   }
 
   @override
-  String get bizNotNow => 'Not now';
+  String get bizNotNow => 'Để sau';
 
   @override
-  String get bizAskForApproval => 'Ask for approval';
+  String get bizAskForApproval => 'Yêu cầu phê duyệt';
 
   @override
   String bizApprovalWaiting(String company) {
-    return 'Your approval request is waiting for an Admin of $company. Book again once it is approved.';
+    return 'Yêu cầu phê duyệt của bạn đang chờ Quản trị viên của $company. Hãy đặt lại khi được duyệt.';
   }
 
   @override
   String bizSentToAdmins(String company) {
-    return 'Sent to $company\'s Admins. You\'ll be told when they answer; then book again.';
+    return 'Đã gửi tới Quản trị viên của $company. Bạn sẽ được báo khi họ trả lời; sau đó hãy đặt lại.';
   }
 
   @override
   String bizCantBook(String company) {
-    return 'This trip can\'t be booked on $company\'s account.';
+    return 'Không thể đặt chuyến đi này trên tài khoản của $company.';
   }
 
   @override
-  String get bizCsvNotSaved => 'The CSV couldn\'t be saved.';
+  String get bizCsvNotSaved => 'Không lưu được tệp CSV.';
 
   @override
   String bizLower(String label) {
-    return 'Lower $label';
+    return 'Giảm $label';
   }
 
   @override
   String bizRaise(String label) {
-    return 'Raise $label';
+    return 'Tăng $label';
   }
 
   @override
-  String get bizActive => 'Active';
+  String get bizActive => 'Đang hoạt động';
 
   @override
-  String get bizWaitingApproval => 'Waiting for approval';
+  String get bizWaitingApproval => 'Đang chờ duyệt';
 
   @override
-  String get bizSuspended => 'Suspended';
+  String get bizSuspended => 'Bị tạm ngưng';
 
   @override
-  String get bizNotApproved => 'Not approved';
+  String get bizNotApproved => 'Không được duyệt';
 
   @override
-  String get bizInvited => 'Invited';
+  String get bizInvited => 'Đã mời';
 
   @override
   String bizJoined(String company) {
-    return 'You joined $company. Pick \"Business: $company\" as the payment when you book.';
+    return 'Bạn đã tham gia $company. Chọn \"Business: $company\" làm phương thức thanh toán khi đặt xe.';
   }
 
   @override
-  String get bizInvitationDeclined => 'Invitation declined.';
+  String get bizInvitationDeclined => 'Đã từ chối lời mời.';
 
   @override
-  String get bizBusiness => 'Business';
+  String get bizBusiness => 'Doanh nghiệp';
 
   @override
   String get bizIntro =>
-      'Your company pays for the trips its people book: city rides, scheduled rides, Freight and Courier. Book as usual and pick \"Business: (your company)\" as the payment.';
+      'Công ty của bạn trả tiền cho các chuyến đi nhân viên đặt: xe trong thành phố, chuyến đặt trước, Freight và Courier. Đặt như bình thường và chọn \"Business: (công ty của bạn)\" làm phương thức thanh toán.';
 
   @override
   String bizInvitedAs(String role) {
-    return 'You were invited as $role';
+    return 'Bạn được mời với vai trò $role';
   }
 
   @override
-  String get bizDecline => 'Decline';
+  String get bizDecline => 'Từ chối';
 
   @override
-  String get bizJoin => 'Join';
+  String get bizJoin => 'Tham gia';
 
   @override
-  String get bizNoAccount => 'No business account yet';
+  String get bizNoAccount => 'Chưa có tài khoản doanh nghiệp';
 
   @override
   String get bizNoAccountHelp =>
-      'Apply for your company, or ask its Admin to invite your phone number.';
+      'Đăng ký cho công ty của bạn, hoặc nhờ Quản trị viên của công ty mời số điện thoại của bạn.';
 
   @override
-  String get bizTabOverview => 'Overview';
+  String get bizTabOverview => 'Tổng quan';
 
   @override
-  String get bizTabMembers => 'Members';
+  String get bizTabMembers => 'Thành viên';
 
   @override
-  String get bizTabRules => 'Rules';
+  String get bizTabRules => 'Quy định';
 
   @override
-  String get bizTabInvoices => 'Invoices';
+  String get bizTabInvoices => 'Hóa đơn';
 
   @override
   String get bizPendingNote =>
-      'get.ride checks the company documents. You can book once it is approved.';
+      'get.ride đang kiểm tra giấy tờ công ty. Bạn có thể đặt xe khi được duyệt.';
 
   @override
-  String get bizPausedNote => 'Bookings on this account are paused.';
+  String get bizPausedNote => 'Việc đặt xe trên tài khoản này đang tạm dừng.';
 
   @override
-  String get bizBookingsPaused => 'Bookings are paused';
+  String get bizBookingsPaused => 'Đặt xe đang tạm dừng';
 
   @override
   String bizInvoiceOverdue(String invoice) {
-    return 'Invoice $invoice is overdue. Bookings go on once it is paid.';
+    return 'Hóa đơn $invoice đã quá hạn. Có thể đặt xe tiếp khi đã thanh toán.';
   }
 
   @override
-  String get bizThisMonth => 'This month';
+  String get bizThisMonth => 'Tháng này';
 
   @override
-  String get bizCreditLimit => 'Credit limit';
+  String get bizCreditLimit => 'Hạn mức tín dụng';
 
   @override
-  String get bizSetByGetride => 'Set by get.ride';
+  String get bizSetByGetride => 'Do get.ride đặt';
 
   @override
-  String get bizWallet => 'Business wallet';
+  String get bizWallet => 'Ví doanh nghiệp';
 
   @override
-  String get bizPrepaid => 'Prepaid; top-ups through get.ride';
+  String get bizPrepaid => 'Trả trước; nạp tiền qua get.ride';
 
   @override
-  String get bizNextInvoice => 'Next invoice';
+  String get bizNextInvoice => 'Hóa đơn tiếp theo';
 
   @override
-  String get bizYourSpend => 'Your spend this month';
+  String get bizYourSpend => 'Chi tiêu của bạn tháng này';
 
   @override
   String bizOfYourLimit(String limit) {
-    return 'Of your $limit monthly limit';
+    return 'Trên hạn mức hàng tháng $limit của bạn';
   }
 
   @override
-  String get bizNoMonthlyLimit => 'No monthly limit';
+  String get bizNoMonthlyLimit => 'Không giới hạn hàng tháng';
 
   @override
-  String get bizTripsWaiting => 'Trips waiting for approval';
+  String get bizTripsWaiting => 'Chuyến đi chờ duyệt';
 
   @override
   String bizFromTo(String from, String to) {
-    return '$from to $to';
+    return '$from đến $to';
   }
 
   @override
-  String get bizApprove => 'Approve';
+  String get bizApprove => 'Duyệt';
 
   @override
   String bizMembersBook(String payment) {
-    return 'Members book as usual and pick \"$payment\" as the payment.';
+    return 'Thành viên đặt như bình thường và chọn \"$payment\" làm phương thức thanh toán.';
   }
 
   @override
-  String get bizInviteByPhone => 'Invite by phone';
+  String get bizInviteByPhone => 'Mời qua số điện thoại';
 
   @override
-  String get bizSearchMembers => 'Search members';
+  String get bizSearchMembers => 'Tìm thành viên';
 
   @override
   String bizChange(String name) {
-    return 'Change $name';
+    return 'Thay đổi $name';
   }
 
   @override
-  String get bizMonthlyLimit => 'Monthly limit';
+  String get bizMonthlyLimit => 'Hạn mức hàng tháng';
 
   @override
-  String get bizAccountDefault => 'The account\'s default';
+  String get bizAccountDefault => 'Mặc định của tài khoản';
 
   @override
   String bizSpentThisMonth(String amount) {
-    return 'Spent $amount this month';
+    return 'Đã chi $amount tháng này';
   }
 
   @override
-  String get bizNoLimit => 'No limit';
+  String get bizNoLimit => 'Không giới hạn';
 
   @override
-  String get bizEnterPhone => 'Enter the person\'s phone number.';
+  String get bizEnterPhone => 'Nhập số điện thoại của người đó.';
 
   @override
-  String get bizPhoneNumber => 'Phone number';
+  String get bizPhoneNumber => 'Số điện thoại';
 
   @override
-  String get bizNameOptional => 'Name (optional)';
+  String get bizNameOptional => 'Tên (không bắt buộc)';
 
   @override
-  String get bizTeamOptional => 'Team (optional)';
+  String get bizTeamOptional => 'Nhóm (không bắt buộc)';
 
   @override
-  String get bizSendInvitation => 'Send invitation';
+  String get bizSendInvitation => 'Gửi lời mời';
 
   @override
-  String get bizTeam => 'Team';
+  String get bizTeam => 'Nhóm';
 
   @override
-  String get bizSave => 'Save';
+  String get bizSave => 'Lưu';
 
   @override
-  String get bizUseDefaultLimit => 'Use the account\'s default limit';
+  String get bizUseDefaultLimit => 'Dùng hạn mức mặc định của tài khoản';
 
   @override
-  String get bizRemoveFromAccount => 'Remove from the account';
+  String get bizRemoveFromAccount => 'Xóa khỏi tài khoản';
 
   @override
-  String get bizRulesSaved => 'Rules saved.';
+  String get bizRulesSaved => 'Đã lưu quy định.';
 
   @override
-  String get bizRuleHours => 'Business trips only at set hours';
+  String get bizRuleHours => 'Chỉ đi công tác vào giờ quy định';
 
   @override
-  String get bizFrom => 'From';
+  String get bizFrom => 'Từ';
 
   @override
-  String get bizUntil => 'Until';
+  String get bizUntil => 'Đến';
 
   @override
-  String get bizRuleNote => 'A trip note (project or reason) is required';
+  String get bizRuleNote => 'Bắt buộc ghi chú chuyến đi (dự án hoặc lý do)';
 
   @override
   String get bizRuleApproval =>
-      'Trips above an amount need an Admin\'s approval';
+      'Chuyến đi trên một mức tiền cần Quản trị viên duyệt';
 
   @override
-  String get bizAbove => 'Above';
+  String get bizAbove => 'Trên';
 
   @override
-  String get bizRuleCap => 'Company spend cap per month';
+  String get bizRuleCap => 'Hạn mức chi tiêu công ty mỗi tháng';
 
   @override
-  String get bizCap => 'Cap';
+  String get bizCap => 'Hạn mức';
 
   @override
-  String get bizRuleFreight => 'Bookers may book Freight and Courier';
+  String get bizRuleFreight => 'Người đặt được đặt Freight và Courier';
 
   @override
-  String get bizSaveRules => 'Save rules';
+  String get bizSaveRules => 'Lưu quy định';
 
   @override
-  String get bizNoInvoices => 'No invoices yet';
+  String get bizNoInvoices => 'Chưa có hóa đơn';
 
   @override
-  String get bizFirstInvoice => 'The first one starts with the first trip.';
+  String get bizFirstInvoice =>
+      'Hóa đơn đầu tiên bắt đầu từ chuyến đi đầu tiên.';
 
   @override
   String bizInvoiceLineOne(String invoice, String status) {
-    return '$invoice · $status · 1 trip';
+    return '$invoice · $status · 1 chuyến';
   }
 
   @override
   String bizInvoiceLine(String invoice, String status, String count) {
-    return '$invoice · $status · $count trips';
+    return '$invoice · $status · $count chuyến';
   }
 
   @override
-  String get myQrThisDriver => 'this driver';
+  String get myQrThisDriver => 'tài xế này';
 
   @override
   String myQrBookingDirectly(String driver) {
-    return 'Booking $driver directly';
+    return 'Đặt trực tiếp $driver';
   }
 
   @override
-  String get myQrOnlyThisDriver => 'Only this driver gets your request';
+  String get myQrOnlyThisDriver => 'Chỉ tài xế này nhận yêu cầu của bạn';
 
   @override
-  String get myQrBookAnyDriver => 'Book any driver instead';
+  String get myQrBookAnyDriver => 'Đặt tài xế bất kỳ';
 
   @override
-  String get myQrUnavailable =>
-      'My QR isn\'t available yet. Please check back later.';
+  String get myQrUnavailable => 'My QR chưa khả dụng. Vui lòng quay lại sau.';
 
   @override
   String myQrTooManyChanges(String wait) {
-    return 'Too many changes. Try again in $wait.';
+    return 'Thay đổi quá nhiều lần. Thử lại sau $wait.';
   }
 
   @override
-  String get myQrMonthJan => 'Jan';
+  String get myQrMonthJan => 'Th1';
 
   @override
-  String get myQrMonthFeb => 'Feb';
+  String get myQrMonthFeb => 'Th2';
 
   @override
-  String get myQrMonthMar => 'Mar';
+  String get myQrMonthMar => 'Th3';
 
   @override
-  String get myQrMonthApr => 'Apr';
+  String get myQrMonthApr => 'Th4';
 
   @override
-  String get myQrMonthMay => 'May';
+  String get myQrMonthMay => 'Th5';
 
   @override
-  String get myQrMonthJun => 'Jun';
+  String get myQrMonthJun => 'Th6';
 
   @override
-  String get myQrMonthJul => 'Jul';
+  String get myQrMonthJul => 'Th7';
 
   @override
-  String get myQrMonthAug => 'Aug';
+  String get myQrMonthAug => 'Th8';
 
   @override
-  String get myQrMonthSep => 'Sep';
+  String get myQrMonthSep => 'Th9';
 
   @override
-  String get myQrMonthOct => 'Oct';
+  String get myQrMonthOct => 'Th10';
 
   @override
-  String get myQrMonthNov => 'Nov';
+  String get myQrMonthNov => 'Th11';
 
   @override
-  String get myQrMonthDec => 'Dec';
+  String get myQrMonthDec => 'Th12';
 
   @override
   String myQrMade(String date) {
-    return 'Made $date';
+    return 'Tạo ngày $date';
   }
 
   @override
   String myQrTurnedOff(String date) {
-    return 'Turned off $date';
+    return 'Tắt ngày $date';
   }
 
   @override
   String myQrExpiredOn(String date) {
-    return 'Expired $date';
+    return 'Hết hạn ngày $date';
   }
 
   @override
   String myQrGenerateNewQ(String kind) {
-    return 'Generate a new $kind code?';
+    return 'Tạo mã $kind mới?';
   }
 
   @override
   String myQrGenerateA(String kind) {
-    return 'Generate a $kind code';
+    return 'Tạo mã $kind';
   }
 
   @override
   String myQrCurrentStops(String kind) {
-    return 'Your current $kind code will stop working.';
+    return 'Mã $kind hiện tại của bạn sẽ ngừng hoạt động.';
   }
 
   @override
-  String get myQrGenerateNew => 'Generate new';
+  String get myQrGenerateNew => 'Tạo mới';
 
   @override
-  String get myQrGenerate => 'Generate';
+  String get myQrGenerate => 'Tạo';
 
   @override
   String myQrNewReady(String kind) {
-    return 'Your new $kind code is ready.';
+    return 'Mã $kind mới của bạn đã sẵn sàng.';
   }
 
   @override
   String myQrExpireQ(String kind) {
-    return 'Expire your $kind code?';
+    return 'Cho mã $kind của bạn hết hạn?';
   }
 
   @override
   String get myQrExpireHelp =>
-      'It stops working now. You can generate a new one, or reuse this one later from Earlier codes.';
+      'Mã sẽ ngừng hoạt động ngay. Bạn có thể tạo mã mới, hoặc dùng lại mã này sau từ Mã trước đây.';
 
   @override
-  String get myQrCancel => 'Cancel';
+  String get myQrCancel => 'Hủy';
 
   @override
-  String get myQrExpireNow => 'Expire now';
+  String get myQrExpireNow => 'Cho hết hạn ngay';
 
   @override
   String myQrHasExpired(String kind) {
-    return 'Your $kind code has expired.';
+    return 'Mã $kind của bạn đã hết hạn.';
   }
 
   @override
   String myQrReuseQ(String kind) {
-    return 'Reuse this $kind code?';
+    return 'Dùng lại mã $kind này?';
   }
 
   @override
   String myQrWillExpireCurrent(String kind) {
-    return 'This will expire your current $kind code.';
+    return 'Thao tác này sẽ làm mã $kind hiện tại của bạn hết hạn.';
   }
 
   @override
-  String get myQrReuse => 'Reuse';
+  String get myQrReuse => 'Dùng lại';
 
   @override
   String myQrWorksAgain(String kind) {
-    return 'Your earlier $kind code works again.';
+    return 'Mã $kind trước đây của bạn đã hoạt động trở lại.';
   }
 
   @override
   String get myQrTitle => 'My QR';
 
   @override
-  String get myQrScanCode => 'Scan a code';
+  String get myQrScanCode => 'Quét mã';
 
   @override
-  String get myQrNotAvailableTitle => 'My QR isn\'t available yet';
+  String get myQrNotAvailableTitle => 'My QR chưa khả dụng';
 
   @override
   String get myQrComingSoon =>
-      'Personal QR codes are coming soon. Please check back later.';
+      'Mã QR cá nhân sắp ra mắt. Vui lòng quay lại sau.';
 
   @override
-  String get myQrEarlierCodes => 'Earlier codes';
+  String get myQrEarlierCodes => 'Mã trước đây';
 
   @override
   String get myQrLast10 =>
-      'Your last 10 codes can be reused: the same QR works again.';
+      '10 mã gần nhất của bạn có thể dùng lại: mã QR cũ sẽ hoạt động trở lại.';
 
   @override
   String myQrSince(String date) {
-    return 'Since $date';
+    return 'Từ $date';
   }
 
   @override
   String myQrShareSubject(String kind) {
-    return 'My $kind code';
+    return 'Mã $kind của tôi';
   }
 
   @override
-  String get myQrCopy => 'Copy';
+  String get myQrCopy => 'Sao chép';
 
   @override
   String myQrCopied(String label) {
-    return '$label copied';
+    return 'Đã sao chép $label';
   }
 
   @override
-  String get myQrYourInviteCode => 'Your invite code';
+  String get myQrYourInviteCode => 'Mã mời của bạn';
 
   @override
-  String get myQrMakeExpiring => 'Make a code that expires';
+  String get myQrMakeExpiring => 'Tạo mã có hạn sử dụng';
 
   @override
   String myQrNoActive(String kind) {
-    return 'No active $kind code';
+    return 'Không có mã $kind đang hoạt động';
   }
 
   @override
   String get myQrGenerateHelp =>
-      'Generate one to share. You choose when it expires, and you can expire it any time.';
+      'Tạo một mã để chia sẻ. Bạn chọn khi nào mã hết hạn, và có thể cho hết hạn bất cứ lúc nào.';
 
   @override
   String myQrCodeTail(String tail) {
-    return 'Code …$tail';
+    return 'Mã …$tail';
   }
 
   @override
-  String get myQrExpiresAfter => 'Expires automatically after';
+  String get myQrExpiresAfter => 'Tự động hết hạn sau';
 
   @override
-  String get myQrNever => 'Never (until you expire it)';
+  String get myQrNever => 'Không bao giờ (cho đến khi bạn cho hết hạn)';
 
   @override
-  String get myQrClose => 'Close';
+  String get myQrClose => 'Đóng';
 
   @override
-  String get myQrGetrideCode => 'GET.ride code';
+  String get myQrGetrideCode => 'Mã GET.ride';
 
   @override
-  String get myQrYourOwnCode => 'That is your own code.';
+  String get myQrYourOwnCode => 'Đó là mã của chính bạn.';
 
   @override
-  String get myQrNotGetrideCode => 'That isn\'t a GET.ride code.';
+  String get myQrNotGetrideCode => 'Đây không phải mã GET.ride.';
 
   @override
   String get myQrCouldNotRead =>
-      'Couldn\'t read this code. Check your connection and try again.';
+      'Không đọc được mã này. Kiểm tra kết nối rồi thử lại.';
 
   @override
-  String get myQrTryAgain => 'Try again';
+  String get myQrTryAgain => 'Thử lại';
 
   @override
-  String get myQrSignInToContinue => 'Sign in to continue';
+  String get myQrSignInToContinue => 'Đăng nhập để tiếp tục';
 
   @override
   String myQrTooManyCodes(String wait) {
-    return 'Too many codes tried. Try again in $wait.';
+    return 'Đã thử quá nhiều mã. Thử lại sau $wait.';
   }
 
   @override
-  String get myQrReferralNotApplied =>
-      'The referral code couldn\'t be applied.';
+  String get myQrReferralNotApplied => 'Không áp dụng được mã giới thiệu.';
 
   @override
   String get myQrReferralUnreadable =>
-      'This referral code can\'t be read. Ask your friend to share it again.';
+      'Không đọc được mã giới thiệu này. Hãy nhờ bạn bè chia sẻ lại.';
 
   @override
-  String get myQrOwnReferral => 'This is your own referral code.';
+  String get myQrOwnReferral => 'Đây là mã giới thiệu của chính bạn.';
 
   @override
-  String get myQrInvited => 'You\'re invited to GET.ride';
+  String get myQrInvited => 'Bạn được mời tham gia GET.ride';
 
   @override
   String myQrInvitedBy(String name) {
-    return '$name invited you to GET.ride';
+    return '$name mời bạn tham gia GET.ride';
   }
 
   @override
-  String get myQrSignUpWithCode => 'Sign up with this code';
+  String get myQrSignUpWithCode => 'Đăng ký bằng mã này';
 
   @override
-  String get myQrDone => 'Done';
+  String get myQrDone => 'Xong';
 
   @override
-  String get myQrApplyReferral => 'Apply referral code';
+  String get myQrApplyReferral => 'Áp dụng mã giới thiệu';
 
   @override
   String get myQrReferralNewOnly =>
-      'Referral codes can only be used while an account is new.';
+      'Mã giới thiệu chỉ dùng được khi tài khoản còn mới.';
 
   @override
   String myQrChoosePickup(String driver) {
-    return 'Choose your pickup and destination to book $driver.';
+    return 'Chọn điểm đón và điểm đến để đặt $driver.';
   }
 
   @override
-  String get myQrThisDriverCap => 'This driver';
+  String get myQrThisDriverCap => 'Tài xế này';
 
   @override
   String myQrOwnKind(String kind) {
-    return 'This is your own $kind code.';
+    return 'Đây là mã $kind của chính bạn.';
   }
 
   @override
   String myQrCantTakeRides(String name) {
-    return '$name can\'t take rides right now.';
+    return '$name hiện không thể nhận chuyến.';
   }
 
   @override
   String myQrCantAddMyRide(String name) {
-    return '$name can\'t be added to My Ride right now.';
+    return 'Hiện không thể thêm $name vào My Ride.';
   }
 
   @override
   String myQrNotOnline(String name) {
-    return '$name isn\'t online right now, so they may not see your request in time.';
+    return '$name hiện không trực tuyến, nên có thể không thấy yêu cầu của bạn kịp thời.';
   }
 
   @override
-  String get myQrBookDirectly => 'Book this driver directly';
+  String get myQrBookDirectly => 'Đặt trực tiếp tài xế này';
 
   @override
-  String get myQrAddToMyRideDriver => 'Add this driver to My Ride';
+  String get myQrAddToMyRideDriver => 'Thêm tài xế này vào My Ride';
 
   @override
-  String get myQrGetrideDriver => 'GET.ride driver';
+  String get myQrGetrideDriver => 'Tài xế GET.ride';
 
   @override
-  String get myQrBookThisDriver => 'Book this driver';
+  String get myQrBookThisDriver => 'Đặt tài xế này';
 
   @override
   String myQrAddedToMyRide(String name) {
-    return '$name added to My Ride';
+    return 'Đã thêm $name vào My Ride';
   }
 
   @override
-  String get myQrAlreadyInMyRide => 'Already in My Ride';
+  String get myQrAlreadyInMyRide => 'Đã có trong My Ride';
 
   @override
-  String get myQrAddToMyRide => 'Add to My Ride';
+  String get myQrAddToMyRide => 'Thêm vào My Ride';
 
   @override
-  String get identStartingCheck => 'Starting the identity check…';
+  String get identStartingCheck => 'Đang bắt đầu xác minh danh tính…';
 
   @override
-  String get identReadingId => 'Reading your ID…';
+  String get identReadingId => 'Đang đọc giấy tờ của bạn…';
 
   @override
-  String get identStartingSelfie => 'Starting the selfie check…';
+  String get identStartingSelfie => 'Đang bắt đầu kiểm tra selfie…';
 
   @override
-  String get identCheckingSelfie => 'Checking your selfie…';
+  String get identCheckingSelfie => 'Đang kiểm tra ảnh selfie của bạn…';
 
   @override
-  String get identCheckingId => 'Checking your ID…';
+  String get identCheckingId => 'Đang kiểm tra giấy tờ của bạn…';
 
   @override
-  String get identCheckFailed => 'The check didn\'t come through';
+  String get identCheckFailed => 'Việc kiểm tra không thành công';
 
   @override
-  String get identUseAppCamera =>
-      'Take the selfie with the app\'s camera instead.';
+  String get identUseAppCamera => 'Hãy chụp selfie bằng camera của ứng dụng.';
 
   @override
   String get identSavedChecking =>
-      'Saved to your profile. Our team is checking your ID and we\'ll let you know once it\'s approved.';
+      'Đã lưu vào hồ sơ của bạn. Đội ngũ của chúng tôi đang kiểm tra giấy tờ và sẽ báo cho bạn khi được duyệt.';
 
   @override
   String get identThanksVerified =>
-      'Thanks. You\'re verified and your details are saved. Our team will check your ID, correct what\'s wrong and let you know. You can follow it in Help, My tickets.';
+      'Cảm ơn bạn. Bạn đã được xác minh và thông tin đã được lưu. Đội ngũ của chúng tôi sẽ kiểm tra giấy tờ, sửa chỗ sai và báo cho bạn. Bạn có thể theo dõi trong Trợ giúp, Phiếu hỗ trợ của tôi.';
 
   @override
   String get identThanksSaved =>
-      'Thanks. Your details are saved. Our team will check your ID, correct what\'s wrong and let you know. You can follow it in Help, My tickets.';
+      'Cảm ơn bạn. Thông tin của bạn đã được lưu. Đội ngũ của chúng tôi sẽ kiểm tra giấy tờ, sửa chỗ sai và báo cho bạn. Bạn có thể theo dõi trong Trợ giúp, Phiếu hỗ trợ của tôi.';
 
   @override
   String get identPopupBlocked =>
-      'The identity check page didn\'t open. Allow pop-ups for this site and try again.';
+      'Trang xác minh danh tính không mở được. Hãy cho phép cửa sổ bật lên cho trang web này rồi thử lại.';
 
   @override
-  String get identFinishNewTab => 'Finish in the new tab';
+  String get identFinishNewTab => 'Hoàn tất trong thẻ mới';
 
   @override
   String get identCompleteInTab =>
-      'Complete the identity check in the tab that just opened. When it says \"All done\", come back here and tap Done.';
+      'Hoàn tất xác minh danh tính trong thẻ vừa mở. Khi thấy \"All done\", hãy quay lại đây và nhấn Xong.';
 
   @override
-  String get identCancel => 'Cancel';
+  String get identCancel => 'Hủy';
 
   @override
-  String get identDone => 'Done';
+  String get identDone => 'Xong';
 
   @override
-  String get identName => 'Name';
+  String get identName => 'Họ tên';
 
   @override
-  String get identDateOfBirth => 'Date of birth';
+  String get identDateOfBirth => 'Ngày sinh';
 
   @override
-  String get identGender => 'Gender';
+  String get identGender => 'Giới tính';
 
   @override
-  String get identNationality => 'Nationality';
+  String get identNationality => 'Quốc tịch';
 
   @override
-  String get identAddress => 'Address';
+  String get identAddress => 'Địa chỉ';
 
   @override
-  String get identIdExpires => 'ID expires';
+  String get identIdExpires => 'Giấy tờ hết hạn';
 
   @override
-  String get identTestDataTitle => 'Test data for this ID';
+  String get identTestDataTitle => 'Dữ liệu thử của giấy tờ này';
 
   @override
   String get identTestDataThisId =>
-      'This ID is on test data from an earlier test check. Override deletes that test data, here and at GET.eKYC: the earlier ID and selfie photos, their checks and the ID details on the test accounts. Then the identity check runs again.';
+      'Giấy tờ này nằm trong dữ liệu thử từ một lần kiểm tra thử trước đây. Ghi đè sẽ xóa dữ liệu thử đó, ở đây và tại GET.eKYC: ảnh giấy tờ và selfie trước đây, kết quả kiểm tra và thông tin giấy tờ trên các tài khoản thử. Sau đó việc xác minh danh tính sẽ chạy lại.';
 
   @override
   String identTestDataNumber(String number) {
-    return 'The ID number $number is on test data from an earlier test check. Override deletes that test data, here and at GET.eKYC: the earlier ID and selfie photos, their checks and the ID details on the test accounts. Then the identity check runs again.';
+    return 'Số giấy tờ $number nằm trong dữ liệu thử từ một lần kiểm tra thử trước đây. Ghi đè sẽ xóa dữ liệu thử đó, ở đây và tại GET.eKYC: ảnh giấy tờ và selfie trước đây, kết quả kiểm tra và thông tin giấy tờ trên các tài khoản thử. Sau đó việc xác minh danh tính sẽ chạy lại.';
   }
 
   @override
-  String get identNotNow => 'Not now';
+  String get identNotNow => 'Để sau';
 
   @override
-  String get identOverride => 'Override';
+  String get identOverride => 'Ghi đè';
 
   @override
   String get identCouldNotClear =>
-      'We couldn\'t clear the test data. Please contact the admin team.';
+      'Chúng tôi không xóa được dữ liệu thử. Vui lòng liên hệ đội quản trị.';
 
   @override
   String identCurrentAddress(String address) {
-    return 'Current address: $address';
+    return 'Địa chỉ hiện tại: $address';
   }
 
   @override
-  String get identAddCurrentAddress =>
-      'Live somewhere else? Add current address';
+  String get identAddCurrentAddress => 'Sống ở nơi khác? Thêm địa chỉ hiện tại';
 
   @override
-  String get identChangeCurrentAddress => 'Change current address';
+  String get identChangeCurrentAddress => 'Đổi địa chỉ hiện tại';
 
   @override
-  String get identMyKadFront => 'MyKad · front';
+  String get identMyKadFront => 'MyKad · mặt trước';
 
   @override
   String get identCouldNotReadCard =>
-      'We couldn\'t read your card just now. Please try again.';
+      'Chúng tôi chưa đọc được thẻ của bạn. Vui lòng thử lại.';
 
   @override
-  String get identNoNameAddress => 'We couldn\'t read your name and address';
+  String get identNoNameAddress =>
+      'Chúng tôi không đọc được họ tên và địa chỉ của bạn';
 
   @override
-  String get identNoName => 'We couldn\'t read your name';
+  String get identNoName => 'Chúng tôi không đọc được họ tên của bạn';
 
   @override
-  String get identNoAddress => 'We couldn\'t read your address';
+  String get identNoAddress => 'Chúng tôi không đọc được địa chỉ của bạn';
 
   @override
   String get identMyKadNeedsBoth =>
-      'Your MyKad needs both before your ID can be approved. Read your card again, or take a new photo of the front.';
+      'MyKad của bạn cần có cả hai thông tin này trước khi giấy tờ được duyệt. Hãy đọc lại thẻ, hoặc chụp lại ảnh mặt trước.';
 
   @override
-  String get identReadAgain => 'Read my card again';
+  String get identReadAgain => 'Đọc lại thẻ của tôi';
 
   @override
-  String get identNewFrontPhoto => 'Take a new photo of the front';
+  String get identNewFrontPhoto => 'Chụp lại ảnh mặt trước';
 
   @override
-  String get identAlreadyRegistered => 'Already registered';
+  String get identAlreadyRegistered => 'Đã đăng ký';
 
   @override
-  String get identSavedToProfile => 'Saved to your profile';
+  String get identSavedToProfile => 'Đã lưu vào hồ sơ của bạn';
 
   @override
-  String get identCheckDetails => 'Check your details';
+  String get identCheckDetails => 'Kiểm tra thông tin của bạn';
 
   @override
-  String get identClose => 'Close';
+  String get identClose => 'Đóng';
 
   @override
-  String get identVerified => 'You\'re verified';
+  String get identVerified => 'Bạn đã được xác minh';
 
   @override
   String get identSavedDetails =>
-      'We saved these details from your ID to your profile.';
+      'Chúng tôi đã lưu các thông tin này từ giấy tờ vào hồ sơ của bạn.';
 
   @override
   String get identTellUs =>
-      'If something isn\'t right, tell us. Your details stay saved and you stay verified while our team checks your ID and corrects it.';
+      'Nếu có gì chưa đúng, hãy báo cho chúng tôi. Thông tin của bạn vẫn được lưu và bạn vẫn được xác minh trong khi đội ngũ của chúng tôi kiểm tra và sửa lại.';
 
   @override
   String get identOk => 'OK';
@@ -9118,399 +9129,399 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get identSomethingWrong => 'Something\'s wrong';
+  String get identSomethingWrong => 'Có gì đó sai';
 
   @override
-  String get identIsThisRight => 'Is this right?';
+  String get identIsThisRight => 'Thông tin này đúng không?';
 
   @override
   String get identWeRead =>
-      'We read these from your ID. Check each one before we save them to your profile.';
+      'Chúng tôi đọc các thông tin này từ giấy tờ của bạn. Hãy kiểm tra từng mục trước khi chúng tôi lưu vào hồ sơ.';
 
   @override
   String get identStillChecked =>
-      'Your ID is still checked by our team. Booking and driving open once it is approved, and we\'ll let you know.';
+      'Giấy tờ của bạn vẫn đang được đội ngũ của chúng tôi kiểm tra. Đặt xe và lái xe sẽ mở khi được duyệt, và chúng tôi sẽ báo cho bạn.';
 
   @override
-  String get identYesSave => 'Yes, save and continue';
+  String get identYesSave => 'Đúng, lưu và tiếp tục';
 
   @override
-  String get identAlreadyAccount => 'You already have an account';
+  String get identAlreadyAccount => 'Bạn đã có tài khoản';
 
   @override
-  String get identIdRegistered => 'This ID is already registered';
+  String get identIdRegistered => 'Giấy tờ này đã được đăng ký';
 
   @override
   String get identFaceMatches =>
-      'Your face matches another GET.ride account, so we can\'t continue. Please contact our admin team to sort it out.';
+      'Khuôn mặt của bạn trùng với một tài khoản GET.ride khác, nên chúng tôi không thể tiếp tục. Vui lòng liên hệ đội quản trị để giải quyết.';
 
   @override
   String get identIdNumberUsed =>
-      'This ID number is already used by another GET.ride account, so we can\'t continue. Please contact our admin team to sort it out.';
+      'Số giấy tờ này đã được dùng cho một tài khoản GET.ride khác, nên chúng tôi không thể tiếp tục. Vui lòng liên hệ đội quản trị để giải quyết.';
 
   @override
   String identIdNumberUsedNumber(String number) {
-    return 'The ID number $number is already used by another GET.ride account, so we can\'t continue. Please contact our admin team to sort it out.';
+    return 'Số giấy tờ $number đã được dùng cho một tài khoản GET.ride khác, nên chúng tôi không thể tiếp tục. Vui lòng liên hệ đội quản trị để giải quyết.';
   }
 
   @override
   String get identNothingSaved =>
-      'We haven\'t saved anything from this check. Once the admin team has helped you, start the identity check again.';
+      'Chúng tôi chưa lưu gì từ lần kiểm tra này. Khi đội quản trị đã hỗ trợ bạn, hãy bắt đầu xác minh danh tính lại.';
 
   @override
-  String get identContactAdmin => 'Contact admin';
+  String get identContactAdmin => 'Liên hệ quản trị';
 
   @override
-  String get identTestOverride => 'This is test data: override';
+  String get identTestOverride => 'Đây là dữ liệu thử: ghi đè';
 
   @override
-  String get identItShouldBe => 'It should be';
+  String get identItShouldBe => 'Đúng ra là';
 
   @override
-  String get identMale => 'Male';
+  String get identMale => 'Nam';
 
   @override
-  String get identFemale => 'Female';
+  String get identFemale => 'Nữ';
 
   @override
-  String get identAsOnId => 'As on your ID';
+  String get identAsOnId => 'Như trên giấy tờ';
 
   @override
-  String get identWhatsWrong => 'What\'s wrong?';
+  String get identWhatsWrong => 'Sai ở đâu?';
 
   @override
   String get identTickVerified =>
-      'Tick each line that is wrong and tell us what it should be. You stay verified; our team checks your ID and corrects it.';
+      'Đánh dấu từng dòng bị sai và cho chúng tôi biết đúng ra là gì. Bạn vẫn được xác minh; đội ngũ của chúng tôi sẽ kiểm tra giấy tờ và sửa lại.';
 
   @override
   String get identTickSaved =>
-      'Tick each line that is wrong and tell us what it should be. We save your details as read; our team checks your ID and corrects them.';
+      'Đánh dấu từng dòng bị sai và cho chúng tôi biết đúng ra là gì. Chúng tôi lưu thông tin như đã đọc; đội ngũ của chúng tôi sẽ kiểm tra giấy tờ và sửa lại.';
 
   @override
-  String get identAnythingElse => 'Anything else (optional)';
+  String get identAnythingElse => 'Khác (không bắt buộc)';
 
   @override
-  String get identSendToTeam => 'Send to the team';
+  String get identSendToTeam => 'Gửi cho đội ngũ';
 
   @override
-  String get installTitle => 'Install GET.ride';
+  String get installTitle => 'Cài đặt GET.ride';
 
   @override
-  String get installNoBuild => 'There is no build for that platform.';
+  String get installNoBuild => 'Không có bản dựng cho nền tảng đó.';
 
   @override
   String installFor(String platform) {
-    return 'GET.ride for $platform';
+    return 'GET.ride cho $platform';
   }
 
   @override
-  String get installCouldNotLoad => 'Couldn\'t load the latest build.';
+  String get installCouldNotLoad => 'Không tải được bản dựng mới nhất.';
 
   @override
-  String get installTryAgain => 'Try again';
+  String get installTryAgain => 'Thử lại';
 
   @override
-  String get installScanIphone => 'On a computer? Scan this with the iPhone.';
+  String get installScanIphone =>
+      'Đang dùng máy tính? Quét mã này bằng iPhone.';
 
   @override
   String get installScanAndroid =>
-      'On a computer? Scan this with the Android phone.';
+      'Đang dùng máy tính? Quét mã này bằng điện thoại Android.';
 
   @override
   String installLookingFor(String platform) {
-    return 'Looking for $platform?';
+    return 'Bạn tìm bản $platform?';
   }
 
   @override
-  String get reviewChargedTwice => 'I was charged twice';
+  String get reviewChargedTwice => 'Tôi bị trừ tiền hai lần';
 
   @override
-  String get reviewLeftSomething => 'I left something in the car';
+  String get reviewLeftSomething => 'Tôi để quên đồ trên xe';
 
   @override
-  String get reviewThankYou => 'Thank you';
+  String get reviewThankYou => 'Cảm ơn';
 
   @override
-  String get reviewImOutside => 'I\'m outside';
+  String get reviewImOutside => 'Tôi đang ở bên ngoài';
 
   @override
-  String get reviewWhereAreYou => 'Where are you?';
+  String get reviewWhereAreYou => 'Bạn đang ở đâu?';
 
   @override
-  String get reviewWait2Min => 'Please wait 2 minutes';
+  String get reviewWait2Min => 'Vui lòng chờ 2 phút';
 
   @override
-  String get reviewCall => 'Call';
+  String get reviewCall => 'Gọi';
 
   @override
-  String get reviewRoleDriver => 'Driver';
+  String get reviewRoleDriver => 'Tài xế';
 
   @override
-  String get reviewRolePassenger => 'Passenger';
+  String get reviewRolePassenger => 'Hành khách';
 
   @override
-  String get reviewRoleCourier => 'Courier';
+  String get reviewRoleCourier => 'Người giao hàng';
 
   @override
-  String get reviewRoleSupport => 'Support';
+  String get reviewRoleSupport => 'Hỗ trợ';
 
   @override
   String get reviewDemoChatBanner =>
-      'Demo chat: the replies are simulated. No message is sent to anyone.';
+      'Trò chuyện mẫu: các câu trả lời là mô phỏng. Không có tin nhắn nào được gửi đi.';
 
   @override
   String reviewTyping(String name) {
-    return '$name is typing…';
+    return '$name đang nhập…';
   }
 
   @override
-  String get reviewMessage => 'Message';
+  String get reviewMessage => 'Tin nhắn';
 
   @override
-  String get reviewSend => 'Send';
+  String get reviewSend => 'Gửi';
 
   @override
-  String get reviewRinging => 'Ringing…';
+  String get reviewRinging => 'Đang đổ chuông…';
 
   @override
   String reviewConnected(String time) {
-    return 'Connected · $time';
+    return 'Đã kết nối · $time';
   }
 
   @override
-  String get reviewCallEnded => 'Call ended';
+  String get reviewCallEnded => 'Cuộc gọi đã kết thúc';
 
   @override
   String get reviewDemoCallBanner =>
-      'Demo call: simulated on this phone. No real call is made and the microphone is not used.';
+      'Cuộc gọi mẫu: mô phỏng trên điện thoại này. Không có cuộc gọi thật và micro không được sử dụng.';
 
   @override
   String reviewDemoVoice(String name) {
-    return '\"Hello, this is $name. I can hear you.\" (demo voice)';
+    return '\"Xin chào, tôi là $name. Tôi nghe thấy bạn.\" (giọng mẫu)';
   }
 
   @override
-  String get reviewUnmute => 'Unmute';
+  String get reviewUnmute => 'Bật tiếng';
 
   @override
-  String get reviewMute => 'Mute';
+  String get reviewMute => 'Tắt tiếng';
 
   @override
-  String get reviewEndCall => 'End call';
+  String get reviewEndCall => 'Kết thúc cuộc gọi';
 
   @override
-  String get reviewSpeakerOff => 'Speaker off';
+  String get reviewSpeakerOff => 'Tắt loa ngoài';
 
   @override
-  String get reviewSpeaker => 'Speaker';
+  String get reviewSpeaker => 'Loa ngoài';
 
   @override
-  String get reviewClose => 'Close';
+  String get reviewClose => 'Đóng';
 
   @override
   String get reviewDemoSosBanner =>
-      'Demo SOS: you see every step, but nothing is sent to anyone.';
+      'SOS mẫu: bạn thấy mọi bước, nhưng không có gì được gửi đi.';
 
   @override
-  String get reviewAlertSafety => 'Alert the GET.ride safety team';
+  String get reviewAlertSafety => 'Báo đội an toàn GET.ride';
 
   @override
   String get reviewAlertSafetySub =>
-      'They see your trip and location, and get in touch';
+      'Họ xem chuyến đi và vị trí của bạn, và liên lạc với bạn';
 
   @override
-  String get reviewCall999 => 'Call 999';
+  String get reviewCall999 => 'Gọi 999';
 
   @override
-  String get reviewPolice => 'Police, ambulance and fire';
+  String get reviewPolice => 'Cảnh sát, cấp cứu và cứu hỏa';
 
   @override
-  String get reviewAlertContacts => 'Alert my emergency contacts';
+  String get reviewAlertContacts => 'Báo cho liên hệ khẩn cấp của tôi';
 
   @override
-  String get reviewAlertContactsSub => 'SMS with your location, driver and car';
+  String get reviewAlertContactsSub => 'SMS kèm vị trí, tài xế và xe của bạn';
 
   @override
   String get reviewRealCalls999 =>
-      'In a real emergency this calls 999 from your phone.';
+      'Trong trường hợp khẩn cấp thật, nút này gọi 999 từ điện thoại của bạn.';
 
   @override
   String get reviewRealContacts =>
-      'In a real emergency this opens a text to your emergency contacts with your location.';
+      'Trong trường hợp khẩn cấp thật, nút này mở tin nhắn gửi liên hệ khẩn cấp kèm vị trí của bạn.';
 
   @override
   String get reviewRealSafety =>
-      'In a real emergency GET.ride\'s safety team is alerted at once.';
+      'Trong trường hợp khẩn cấp thật, đội an toàn của GET.ride được báo ngay lập tức.';
 
   @override
-  String get reviewSosDemo => 'SOS (demo)';
+  String get reviewSosDemo => 'SOS (mẫu)';
 
   @override
   String get reviewRealSosAlso =>
-      'Whichever you choose, a real SOS also does this:';
+      'Dù bạn chọn gì, SOS thật cũng sẽ làm điều này:';
 
   @override
   String get reviewOk => 'OK';
 
   @override
-  String get reviewPayByQr => 'Pay by QR';
+  String get reviewPayByQr => 'Thanh toán bằng QR';
 
   @override
   String reviewQrScanned(String amount) {
-    return 'Scanned: Kedai Demo (a demo shop).\nAmount: $amount\n\nPaid from your demo GET.wallet. No real money moves.';
+    return 'Đã quét: Kedai Demo (cửa hàng mẫu).\nSố tiền: $amount\n\nĐã trả từ GET.wallet mẫu của bạn. Không có tiền thật nào được chuyển.';
   }
 
   @override
-  String get reviewCancel => 'Cancel';
+  String get reviewCancel => 'Hủy';
 
   @override
-  String get reviewPay => 'Pay';
+  String get reviewPay => 'Thanh toán';
 
   @override
-  String get reviewPaidDemo => 'Paid (demo)';
+  String get reviewPaidDemo => 'Đã thanh toán (mẫu)';
 
   @override
   String reviewYouPaid(String amount, String balance) {
-    return 'You paid $amount to Kedai Demo. New demo GET.wallet balance: $balance.';
+    return 'Bạn đã trả $amount cho Kedai Demo. Số dư GET.wallet mẫu mới: $balance.';
   }
 
   @override
   String get reviewNotEnough =>
-      'Not enough in the demo GET.wallet. Top it up in Wallet first.';
+      'GET.wallet mẫu không đủ tiền. Hãy nạp tiền trong Ví trước.';
 
   @override
-  String get reviewQuickTrip => 'Quick demo trip';
+  String get reviewQuickTrip => 'Chuyến đi mẫu nhanh';
 
   @override
-  String get reviewOpen => 'Open';
+  String get reviewOpen => 'Mở';
 
   @override
-  String get reviewTryEvery => 'Try every feature';
+  String get reviewTryEvery => 'Thử mọi tính năng';
 
   @override
-  String get reviewAsPassenger => 'As a passenger';
+  String get reviewAsPassenger => 'Với vai trò hành khách';
 
   @override
-  String get reviewAsDriver => 'As a driver';
+  String get reviewAsDriver => 'Với vai trò tài xế';
 
   @override
-  String get reviewTopUp => 'Top up GET.wallet';
+  String get reviewTopUp => 'Nạp tiền GET.wallet';
 
   @override
   String get reviewTopUpHelp =>
-      'Demo account: the top-up succeeds at once and no real money moves.';
+      'Tài khoản mẫu: nạp tiền thành công ngay và không có tiền thật nào được chuyển.';
 
   @override
   String get reviewNotEnoughCash =>
-      'Not enough in the demo GET.wallet. Top it up in Wallet, or pay cash.';
+      'GET.wallet mẫu không đủ tiền. Hãy nạp tiền trong Ví, hoặc trả tiền mặt.';
 
   @override
-  String get reviewCash => 'Cash';
+  String get reviewCash => 'Tiền mặt';
 
   @override
   String reviewPayFare(String fare) {
-    return 'Pay $fare';
+    return 'Trả $fare';
   }
 
   @override
   String reviewPayWithWallet(String balance) {
-    return 'Pay with GET.wallet ($balance)';
+    return 'Trả bằng GET.wallet ($balance)';
   }
 
   @override
-  String get reviewPaidCash => 'Paid cash';
+  String get reviewPaidCash => 'Đã trả tiền mặt';
 
   @override
   String reviewRate(String driver) {
-    return 'Rate $driver';
+    return 'Đánh giá $driver';
   }
 
   @override
-  String get reviewOneStar => '1 star';
+  String get reviewOneStar => '1 sao';
 
   @override
   String reviewStars(String count) {
-    return '$count stars';
+    return '$count sao';
   }
 
   @override
-  String get reviewSubmitRating => 'Submit rating';
+  String get reviewSubmitRating => 'Gửi đánh giá';
 
   @override
-  String get reviewReceipt => 'Receipt';
+  String get reviewReceipt => 'Hóa đơn';
 
   @override
   String reviewDriverRated(String driver, String stars) {
-    return 'Driver: $driver · rated $stars of 5';
+    return 'Tài xế: $driver · đánh giá $stars/5';
   }
 
   @override
   String reviewFarePaidBy(String fare, String method) {
-    return 'Fare $fare · paid by $method';
+    return 'Cước $fare · trả bằng $method';
   }
 
   @override
-  String get reviewSimulated => 'Simulated: no money moved.';
+  String get reviewSimulated => 'Mô phỏng: không có tiền được chuyển.';
 
   @override
-  String get reviewHowUse => 'How do you want to use GET.ride?';
+  String get reviewHowUse => 'Bạn muốn dùng GET.ride thế nào?';
 
   @override
   String get reviewDemoIntro =>
-      'This is the store review demo account. Everything works as for a real user, on simulated riders, drivers, trips and money: nothing reaches real people or real payments. You can switch any time from the menu, under How it works.';
+      'Đây là tài khoản mẫu dành cho việc duyệt trên cửa hàng ứng dụng. Mọi thứ hoạt động như với người dùng thật, trên hành khách, tài xế, chuyến đi và tiền mô phỏng: không gì đến người thật hay thanh toán thật. Bạn có thể chuyển đổi bất cứ lúc nào từ menu, trong mục Cách hoạt động.';
 
   @override
-  String get reviewUsePassenger => 'Use as a passenger';
+  String get reviewUsePassenger => 'Dùng với vai trò hành khách';
 
   @override
-  String get reviewUseDriver => 'Use as a driver';
+  String get reviewUseDriver => 'Dùng với vai trò tài xế';
 
   @override
-  String get reviewShowAroundQ => 'Show me around?';
+  String get reviewShowAroundQ => 'Xem hướng dẫn?';
 
   @override
   String get reviewTourDriverHelp =>
-      'A few short step cards point out how the driver side works while you use it. Skip them any time; restart them from the menu, under How it works.';
+      'Một vài thẻ hướng dẫn ngắn chỉ ra cách phía tài xế hoạt động khi bạn sử dụng. Bỏ qua bất cứ lúc nào; bắt đầu lại từ menu, trong mục Cách hoạt động.';
 
   @override
   String get reviewTourPassengerHelp =>
-      'A few short step cards point out how the passenger side works while you use it. Skip them any time; restart them from the menu, under How it works.';
+      'Một vài thẻ hướng dẫn ngắn chỉ ra cách phía hành khách hoạt động khi bạn sử dụng. Bỏ qua bất cứ lúc nào; bắt đầu lại từ menu, trong mục Cách hoạt động.';
 
   @override
-  String get reviewNotNow => 'Not now';
+  String get reviewNotNow => 'Để sau';
 
   @override
-  String get reviewShowAround => 'Show me around';
+  String get reviewShowAround => 'Xem hướng dẫn';
 
   @override
-  String get reviewHowItWorks => 'How it works';
+  String get reviewHowItWorks => 'Cách hoạt động';
 
   @override
   String get reviewDemoDataOnly =>
-      'Store review demo account: simulated data only.';
+      'Tài khoản mẫu cho việc duyệt cửa hàng: chỉ có dữ liệu mô phỏng.';
 
   @override
-  String get reviewTryEverySub =>
-      'Each feature, how to try it, and a button to open it';
+  String get reviewTryEverySub => 'Từng tính năng, cách dùng thử, và nút để mở';
 
   @override
-  String get reviewPassengerTour => 'Passenger tour';
+  String get reviewPassengerTour => 'Hướng dẫn cho hành khách';
 
   @override
-  String get reviewDriverTour => 'Driver tour';
+  String get reviewDriverTour => 'Hướng dẫn cho tài xế';
 
   @override
-  String get reviewSwitchMode => 'Switch passenger / driver';
+  String get reviewSwitchMode => 'Chuyển hành khách / tài xế';
 
   @override
-  String get reviewPermissions => 'What the app asks your phone for';
+  String get reviewPermissions => 'Ứng dụng yêu cầu những gì từ điện thoại';
 
   @override
-  String get reviewStopTour => 'Stop the tour';
+  String get reviewStopTour => 'Dừng hướng dẫn';
 
   @override
   String reviewTourPill(String step) {
-    return 'Tour · $step';
+    return 'Hướng dẫn · $step';
   }
 
   @override
@@ -9519,41 +9530,41 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get reviewHide => 'Hide';
+  String get reviewHide => 'Ẩn';
 
   @override
-  String get reviewSkip => 'Skip';
+  String get reviewSkip => 'Bỏ qua';
 
   @override
-  String get reviewBack => 'Back';
+  String get reviewBack => 'Quay lại';
 
   @override
-  String get reviewFinish => 'Finish';
+  String get reviewFinish => 'Hoàn tất';
 
   @override
-  String get reviewNext => 'Next';
+  String get reviewNext => 'Tiếp';
 
   @override
-  String get reviewDemoSimulated => 'Demo · simulated';
+  String get reviewDemoSimulated => 'Mẫu · mô phỏng';
 
   @override
-  String get evNoPlans => 'No plans of this kind are available.';
+  String get evNoPlans => 'Không có gói nào thuộc loại này.';
 
   @override
-  String get dispCantDoThat => 'You can\'t do that here.';
+  String get dispCantDoThat => 'Bạn không thể làm điều đó ở đây.';
 
   @override
   String dispCashStillWorks(String topUp) {
-    return '$topUp. Cash to driver still works.';
+    return '$topUp. Trả tiền mặt cho tài xế vẫn hoạt động.';
   }
 
   @override
   String get dispOrderMovedOn =>
-      'The order has moved on; the board shows it as it is now.';
+      'Đơn đã thay đổi; bảng hiển thị trạng thái hiện tại.';
 
   @override
-  String get dispCheckOrder => 'Check the order and try again.';
+  String get dispCheckOrder => 'Kiểm tra đơn rồi thử lại.';
 
   @override
-  String get dispCouldNotReach => 'Couldn\'t reach the server. Try again.';
+  String get dispCouldNotReach => 'Không kết nối được máy chủ. Thử lại.';
 }
