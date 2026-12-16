@@ -26,6 +26,11 @@ bool userMatches(Map<String, dynamic> row, String filter) => switch (filter) {
       _ => userStatus(row) == filter,
     };
 
+/// Whether a user has an ID on record: a photo of their ID card or
+/// passport on the profile (`id_image`, kept when an ID check is approved or
+/// the admin uploads one). Without it the list card's Approve is greyed out.
+bool userHasIdOnRecord(Map<String, dynamic> row) => '${row['id_image'] ?? ''}'.trim().isNotEmpty;
+
 /// Partners and vehicles share `partner_status` + `permit_status`.
 bool partnerMatches(Map<String, dynamic> row, String filter) => switch (filter) {
       'all' => true,

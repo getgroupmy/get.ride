@@ -85,6 +85,7 @@ class _RecordCard extends ConsumerWidget {
     required this.phone,
     required this.canEdit,
     required this.onAction,
+    this.approveBlocked,
   });
 
   final String id;
@@ -95,6 +96,10 @@ class _RecordCard extends ConsumerWidget {
   final Object? phone;
   final bool canEdit;
   final Future<void> Function(QuickStatusAction) onAction;
+
+  /// Why Approve can't be pressed (shown as its tooltip), or null when it
+  /// can: a user with no ID on record.
+  final String? approveBlocked;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -141,13 +146,23 @@ class _RecordCard extends ConsumerWidget {
             onPressed: () => onAction(a),
             child: Text(a.label),
           )
-        : FilledButton.tonal(
-            key: ValueKey('quick-${a.next}-$id'),
-            // Not the theme's full-width filled button.
-            style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
-            onPressed: () => onAction(a),
-            child: Text(a.label),
-          );
+        : a.next == 'approved' && approveBlocked != null
+            ? Tooltip(
+                message: approveBlocked!,
+                child: FilledButton.tonal(
+                  key: ValueKey('quick-${a.next}-$id'),
+                  style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
+                  onPressed: null,
+                  child: Text(a.label),
+                ),
+              )
+            : FilledButton.tonal(
+                key: ValueKey('quick-${a.next}-$id'),
+                // Not the theme's full-width filled button.
+                style: FilledButton.styleFrom(minimumSize: const Size(64, 48)),
+                onPressed: () => onAction(a),
+                child: Text(a.label),
+              );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       ListTile(
         key: ValueKey('record-tile-$id'),
@@ -547,6 +562,7 @@ class AdminUsersScreen extends ConsumerWidget {
           phone: u['phone'],
           canEdit: canEdit,
           onAction: (a) => _quick(context, ref, u, a),
+          approveBlocked: userHasIdOnRecord(u) ? null : 'No ID on record',
         ),
       );
   }
