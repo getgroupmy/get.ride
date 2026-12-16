@@ -5,6 +5,7 @@ import '../core/vehicle_colours.dart';
 import '../providers.dart' show supabaseProvider;
 import 'page_style_host.dart' show showAppDialog;
 import 'search_select.dart';
+import '../l10n/l10n.dart';
 
 /// The colours a vehicle can have (migration 0538), in the admin's order;
 /// the built-in list when the server's can't be read.
@@ -46,14 +47,15 @@ class VehicleColourField extends ConsumerStatefulWidget {
     super.key,
     required this.controller,
     this.enabled = true,
-    this.label = 'Colour',
+    this.label,
     this.before,
     this.onChanged,
   });
 
   final TextEditingController controller;
   final bool enabled;
-  final String label;
+  /// The field's label; "Colour" when null.
+  final String? label;
   final String? before;
   final ValueChanged<String>? onChanged;
 
@@ -118,29 +120,29 @@ class _VehicleColourFieldState extends ConsumerState<VehicleColourField> {
       context: context,
       builder: (c) => AlertDialog(
         key: const ValueKey('vehicle-colour-tones'),
-        title: const Text("Vehicle body colour"),
-        content: const Text('Is the body of the vehicle more than one colour?'),
+        title: Text(c.t.wVehicleColourFieldBodyColour),
+        content: Text(c.t.wVehicleColourFieldMoreThanOne),
         actions: [
           TextButton(
             key: const ValueKey('vehicle-colour-two'),
             onPressed: () => Navigator.pop(c, 2),
-            child: const Text('Yes, two colours'),
+            child: Text(c.t.wVehicleColourFieldTwo),
           ),
           FilledButton(
             key: const ValueKey('vehicle-colour-one'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
             onPressed: () => Navigator.pop(c, 1),
-            child: const Text('No, one colour'),
+            child: Text(c.t.wVehicleColourFieldOne),
           ),
         ],
       ),
     );
     if (tones == null || !mounted) return;
-    final first = await _pick(tones == 2 ? 'Pick the main colour' : 'Pick the colour', selected: picked.firstOrNull?.name);
+    final first = await _pick(tones == 2 ? context.t.wVehicleColourFieldPickMain : context.t.wVehicleColourFieldPickColour, selected: picked.firstOrNull?.name);
     if (first == null || !mounted) return;
     if (tones == 1) return _set([first]);
     final second = await _pick(
-      'Pick the second colour',
+      context.t.wVehicleColourFieldPickSecond,
       selected: picked.length == 2 ? picked.last.name : null,
       leaveOut: first.name,
     );
@@ -166,15 +168,15 @@ class _VehicleColourFieldState extends ConsumerState<VehicleColourField> {
             child: InputDecorator(
               isEmpty: picked.isEmpty,
               decoration: InputDecoration(
-                labelText: widget.label,
+                labelText: widget.label ?? context.t.wVehicleColourFieldColour,
                 border: const OutlineInputBorder(),
                 enabled: on,
-                helperText: before.isEmpty || picked.isNotEmpty ? null : 'Was: $before. Pick it from the list.',
-                errorText: unknown ? '"${widget.controller.text.trim()}" is not on the list. Pick it again.' : null,
+                helperText: before.isEmpty || picked.isNotEmpty ? null : context.t.wVehicleColourFieldWas(before),
+                errorText: unknown ? context.t.wVehicleColourFieldNotOnList(widget.controller.text.trim()) : null,
                 suffixIcon: const Icon(Icons.arrow_drop_down),
               ),
               child: picked.isEmpty
-                  ? Text('Pick a colour', style: t.textTheme.bodyLarge?.copyWith(color: t.hintColor))
+                  ? Text(context.t.wVehicleColourFieldPickA, style: t.textTheme.bodyLarge?.copyWith(color: t.hintColor))
                   : Row(children: [
                       for (final c in picked) ...[ColourSwatch(c, key: ValueKey('swatch-${c.name}')), const SizedBox(width: 6)],
                       const SizedBox(width: 4),

@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import '../l10n/l10n.dart';
 
 /// The browser tab's name for an app path: "Trips · GET.ride",
 /// "Fare tariffs · Admin · GET.ride", plain "GET.ride" for home and any
 /// page without a name of its own. Matched on the longest known prefix,
 /// so `/trips/<id>` is a trip and `/drive/vehicles/new` a new vehicle.
-String pageTitleFor(String path) {
+String pageTitleFor(String path, [AppLocalizations? l]) {
   const app = 'GET.ride';
   var p = Uri.tryParse(path)?.path ?? path;
   if (p.length > 1 && p.endsWith('/')) p = p.substring(0, p.length - 1);
@@ -16,7 +17,7 @@ String pageTitleFor(String path) {
   }
   String? best;
   var bestLength = -1;
-  for (final e in _titles.entries) {
+  for (final e in _titles(l ?? appText).entries) {
     final k = e.key;
     final hit = p == k || (k.endsWith('/') ? p.startsWith(k) : p.startsWith('$k/'));
     if (hit && k.length > bestLength) {
@@ -27,70 +28,70 @@ String pageTitleFor(String path) {
   return best == null ? app : '$best · $app';
 }
 
-/// Path (or path prefix ending in `/`) → page name.
-const _titles = {
-  '/login': 'Sign in',
-  '/signup/photo': 'Profile photo',
-  '/trips': 'Trips',
-  '/trips/': 'Trip',
-  '/trips/scheduled': 'Scheduled rides',
-  '/ride/': 'Your ride',
-  '/wallet': 'Wallet',
-  '/wallet/history': 'Transaction history',
-  '/wallet/receive': 'Receive',
-  '/wallet/scan': 'Scan to pay',
+/// Path (or path prefix ending in `/`) → page name, in [l]'s language.
+Map<String, String> _titles(AppLocalizations l) => {
+  '/login': l.wRouteTitleSignIn,
+  '/signup/photo': l.wRouteTitleProfilePhoto,
+  '/trips': l.wRouteTitleTrips,
+  '/trips/': l.wRouteTitleTrip,
+  '/trips/scheduled': l.wRouteTitleScheduledRides,
+  '/ride/': l.wRouteTitleYourRide,
+  '/wallet': l.wRouteTitleWallet,
+  '/wallet/history': l.wRouteTitleTransactionHistory,
+  '/wallet/receive': l.wRouteTitleReceive,
+  '/wallet/scan': l.wRouteTitleScanToPay,
   '/wallet/trade': 'GET.coin',
-  '/account': 'Account',
-  '/account/profile': 'Profile',
-  '/account/profile/edit': 'Edit profile',
-  '/account/settings': 'Settings',
-  '/account/notifications': 'Notifications',
-  '/account/safety': 'Safety',
-  '/account/emergency': 'Emergency contacts',
-  '/account/support': 'Support',
-  '/account/help': 'Help assistant',
-  '/account/guide': 'User guide',
-  '/account/referral': 'Invite friends',
+  '/account': l.wRouteTitleAccount,
+  '/account/profile': l.wRouteTitleProfile,
+  '/account/profile/edit': l.wRouteTitleEditProfile,
+  '/account/settings': l.wRouteTitleSettings,
+  '/account/notifications': l.wRouteTitleNotifications,
+  '/account/safety': l.wRouteTitleSafety,
+  '/account/emergency': l.wRouteTitleEmergencyContacts,
+  '/account/support': l.wRouteTitleSupport,
+  '/account/help': l.wRouteTitleHelpAssistant,
+  '/account/guide': l.wRouteTitleUserGuide,
+  '/account/referral': l.wRouteTitleInviteFriends,
   '/account/my-ride': 'My Ride',
-  '/account/my-qr': 'My QR',
-  '/drive': 'Drive',
-  '/drive/earnings': 'Earnings',
-  '/drive/history': 'Trip history',
-  '/drive/permits': 'My permit',
-  '/drive/services': 'Services',
-  '/drive/my-ride': 'My Ride code',
+  '/account/my-qr': l.wRouteTitleMyQR,
+  '/drive': l.wRouteTitleDrive,
+  '/drive/earnings': l.wRouteTitleEarnings,
+  '/drive/history': l.wRouteTitleTripHistory,
+  '/drive/permits': l.wRouteTitleMyPermit,
+  '/drive/services': l.wRouteTitleServices,
+  '/drive/my-ride': l.wRouteTitleMyRideCode,
   '/drive/mygig': 'myGiG',
-  '/drive/mygig/settings': 'myGiG settings',
-  '/drive/mygig/pass': 'myGiG pass',
-  '/drive/mygig/scheduled': 'Scheduled myGiG',
-  '/drive/mygig/reassign': 'Reassign the ride',
-  '/drive/mygig/reassign/': 'Take over this ride?',
-  '/drive/mygig/hotspots': 'myGiG hotspots',
-  '/drive/mygig/delivery': 'myGiG delivery',
-  '/drive/mygig/delivery/settings': 'Delivery settings',
-  '/mygig/delivery/': 'Your delivery',
-  '/mygig/reassign/': 'Your driver is changing',
-  '/mygig/offer/': 'Accept your ride',
-  '/drive/onboarding': 'Become a partner',
-  '/drive/permit': 'Taxi permit',
-  '/drive/scheduled': 'Scheduled rides',
-  '/drive/statements': 'Statements',
-  '/drive/ratings': 'My ratings',
-  '/drive/trip/': 'Current trip',
-  '/drive/vehicles': 'My vehicles',
-  '/drive/vehicles/new': 'Add vehicle',
-  '/meter': 'Meter',
-  '/meter/printer': 'Printer',
-  '/meter/reader': 'OBD reader',
-  '/meter/vehicle': 'Vehicle info',
-  '/meter/destination': 'Destination',
+  '/drive/mygig/settings': l.wRouteTitleMyGiGSettings,
+  '/drive/mygig/pass': l.wRouteTitleMyGiGPass,
+  '/drive/mygig/scheduled': l.wRouteTitleScheduledMyGiG,
+  '/drive/mygig/reassign': l.wRouteTitleReassignTheRide,
+  '/drive/mygig/reassign/': l.wRouteTitleTakeOverThisRide,
+  '/drive/mygig/hotspots': l.wRouteTitleMyGiGHotspots,
+  '/drive/mygig/delivery': l.wRouteTitleMyGiGDelivery,
+  '/drive/mygig/delivery/settings': l.wRouteTitleDeliverySettings,
+  '/mygig/delivery/': l.wRouteTitleYourDelivery,
+  '/mygig/reassign/': l.wRouteTitleYourDriverIsChanging,
+  '/mygig/offer/': l.wRouteTitleAcceptYourRide,
+  '/drive/onboarding': l.wRouteTitleBecomeAPartner,
+  '/drive/permit': l.wRouteTitleTaxiPermit,
+  '/drive/scheduled': l.wRouteTitleScheduledRides,
+  '/drive/statements': l.wRouteTitleStatements,
+  '/drive/ratings': l.wRouteTitleMyRatings,
+  '/drive/trip/': l.wRouteTitleCurrentTrip,
+  '/drive/vehicles': l.wRouteTitleMyVehicles,
+  '/drive/vehicles/new': l.wRouteTitleAddVehicle,
+  '/meter': l.wRouteTitleMeter,
+  '/meter/printer': l.wRouteTitlePrinter,
+  '/meter/reader': l.wRouteTitleOBDReader,
+  '/meter/vehicle': l.wRouteTitleVehicleInfo,
+  '/meter/destination': l.wRouteTitleDestination,
   '/ev': 'TEKSI EV',
-  '/share/': 'Shared ride',
-  '/gig/d/': 'Your delivery',
-  '/gig/': 'Your trip',
-  '/verify/': 'Verify statement',
-  '/diagnostics': 'Diagnostics',
-  '/delete-account': 'Delete your account',
+  '/share/': l.wRouteTitleSharedRide,
+  '/gig/d/': l.wRouteTitleYourDelivery,
+  '/gig/': l.wRouteTitleYourTrip,
+  '/verify/': l.wRouteTitleVerifyStatement,
+  '/diagnostics': l.wRouteTitleDiagnostics,
+  '/delete-account': l.wRouteTitleDeleteYourAccount,
 };
 
 /// Keeps the browser tab's title on the page shown: re-read from
@@ -108,7 +109,7 @@ class RouteTitle extends StatelessWidget {
     listenable: listenable,
     child: child,
     builder: (context, child) => Title(
-      title: pageTitleFor(location()),
+      title: pageTitleFor(location(), context.t),
       color: Theme.of(context).colorScheme.primary.withValues(alpha: 1),
       child: child!,
     ),

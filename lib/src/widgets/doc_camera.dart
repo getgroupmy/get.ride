@@ -18,6 +18,7 @@ import '../admin/screens/meterapp/pick_image.dart' show PickedImage, imageConten
 import '../core/doc_detect.dart';
 import 'live_selfie/on_device.dart';
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// A photo from the document camera.
 typedef DocPhoto = ({Uint8List bytes, String name});
@@ -203,7 +204,7 @@ class _DocCameraScreenState extends State<DocCameraScreen> {
       if (!mounted) return;
       setState(() {
         _taking = false;
-        _error = "Couldn't take the photo. Try again.";
+        _error = context.t.wDocCameraTakeFailed;
       });
       if (_text != null && !cam.value.isStreamingImages) {
         try {
@@ -229,10 +230,10 @@ class _DocCameraScreenState extends State<DocCameraScreen> {
     final cam = _cam;
     final ready = _detector?.ready ?? false;
     final hint = switch (_mode) {
-      _Mode.starting => 'Opening the camera',
-      _Mode.detect => _taking ? 'Hold still' : (_detector?.hint ?? DocHint.none).text,
-      _Mode.plain => 'Fit the whole page in the frame, then take the photo',
-      _Mode.noCamera => 'This device has no camera we can use. Choose a photo from the gallery instead.',
+      _Mode.starting => context.t.wDocCameraOpening,
+      _Mode.detect => _taking ? context.t.wDocCameraHoldStill : (_detector?.hint ?? DocHint.none).text,
+      _Mode.plain => context.t.wDocCameraFitPage,
+      _Mode.noCamera => context.t.wDocCameraNoCamera,
     };
     final guideColor = ready || _mode == _Mode.plain ? Colors.greenAccent : Colors.white;
     return Scaffold(
@@ -276,7 +277,7 @@ class _DocCameraScreenState extends State<DocCameraScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    'Lay the page flat in good light, with no glare, and hold the phone straight above it.',
+                    context.t.wDocCameraTip,
                     key: const ValueKey('doc-tip'),
                     textAlign: TextAlign.center,
                     style: t.textTheme.bodySmall?.copyWith(color: Colors.white70),
@@ -292,14 +293,14 @@ class _DocCameraScreenState extends State<DocCameraScreen> {
                 FilledButton(
                   key: const ValueKey('doc-close'),
                   onPressed: () => Navigator.of(context).maybePop(),
-                  child: const Text('OK'),
+                  child: Text(context.t.wCommonOk),
                 )
               else
                 Center(
                   child: Semantics(
                     button: true,
                     enabled: _canTake,
-                    label: 'Take the photo',
+                    label: context.t.wDocCameraTakePhoto,
                     child: GestureDetector(
                       key: const ValueKey('doc-shutter'),
                       onTap: _canTake ? _take : null,
@@ -326,7 +327,7 @@ class _DocCameraScreenState extends State<DocCameraScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    "The page check isn't available in a browser.",
+                    context.t.wDocCameraNoBrowserCheck,
                     textAlign: TextAlign.center,
                     style: t.textTheme.bodySmall?.copyWith(color: Colors.white70),
                   ),

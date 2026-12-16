@@ -20,6 +20,7 @@ import '../admin/screens/meterapp/pick_image.dart';
 import '../core/liveness.dart';
 import 'page_style_host.dart';
 import 'live_selfie/on_device.dart';
+import '../l10n/l10n.dart';
 
 /// A selfie and how it was taken.
 class LiveSelfie {
@@ -200,17 +201,14 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
       builder: (c) => AlertDialog(
         key: const ValueKey('selfie-check-failed'),
         icon: const Icon(Icons.face_retouching_off),
-        title: const Text("The face check couldn't start"),
-        content: const Text(
-          'The selfie is taken once you follow the moves on the screen, checked on this phone. Close other apps '
-          'using the camera, allow camera access for GET.ride, then try again.',
-        ),
+        title: Text(c.t.wLiveSelfieCheckFailedTitle),
+        content: Text(c.t.wLiveSelfieCheckFailedBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.t.wCommonCancel)),
           FilledButton(
             key: const ValueKey('selfie-check-retry'),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Try again'),
+            child: Text(c.t.wCommonTryAgain),
           ),
         ],
       ),
@@ -267,7 +265,7 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
       if (mounted) {
         setState(() {
           _taking = false;
-          _error = "Couldn't take the photo. Try again.";
+          _error = context.t.wDocCameraTakeFailed;
         });
       }
     }
@@ -294,14 +292,14 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
     final t = Theme.of(context);
     final cam = _cam;
     final hint = switch (_mode) {
-      _Mode.starting => 'Opening the camera',
-      _Mode.live => _taking ? 'Hold still' : _tracker.text,
-      _Mode.plain => 'Look at the camera, then take the photo',
-      _Mode.noCamera => "This device has no camera we can use. Choose a clear photo of your face.",
-      _Mode.checkFailed => "The face check couldn't start.",
+      _Mode.starting => context.t.wDocCameraOpening,
+      _Mode.live => _taking ? context.t.wDocCameraHoldStill : _tracker.text,
+      _Mode.plain => context.t.wLiveSelfieLookAtCamera,
+      _Mode.noCamera => context.t.wLiveSelfieNoCamera,
+      _Mode.checkFailed => context.t.wLiveSelfieCheckFailedHint,
     };
     return Scaffold(
-      appBar: AppBar(title: const Text('Take a selfie')),
+      appBar: AppBar(title: Text(context.t.wLiveSelfieTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -352,7 +350,7 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
-                        '${liveStepText(_tracker)} · Checked on this phone, to show it is really you.',
+                        context.t.wLiveSelfieStepLine(liveStepText(_tracker)),
                         key: const ValueKey('selfie-step'),
                         textAlign: TextAlign.center,
                         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
@@ -369,12 +367,12 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
                       key: const ValueKey('selfie-take'),
                       onPressed: _taking ? null : () => _take(live: false),
                       icon: const Icon(Icons.photo_camera_outlined),
-                      label: const Text('Take photo'),
+                      label: Text(context.t.wLiveSelfieTakePhoto),
                     ),
                   // No way round the check on a phone: a tip instead.
                   if (_mode == _Mode.live && _giveUp)
                     Text(
-                      'Face the light, hold the phone at eye level and keep your whole face in the frame.',
+                      context.t.wLiveSelfieTip,
                       key: const ValueKey('selfie-tip'),
                       textAlign: TextAlign.center,
                       style: t.textTheme.bodyMedium,
@@ -384,20 +382,20 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
                       key: const ValueKey('selfie-retry'),
                       onPressed: _start,
                       icon: const Icon(Icons.refresh),
-                      label: const Text('Try again'),
+                      label: Text(context.t.wCommonTryAgain),
                     ),
                   if (_mode == _Mode.noCamera)
                     FilledButton.icon(
                       key: const ValueKey('selfie-file'),
                       onPressed: _fromFile,
                       icon: const Icon(Icons.image_outlined),
-                      label: const Text('Choose a photo'),
+                      label: Text(context.t.wLiveSelfieChoosePhoto),
                     ),
                   if (kIsWeb && _mode != _Mode.noCamera)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: Text(
-                        "The live check isn't available in a browser. The photo is marked as not checked.",
+                        context.t.wLiveSelfieNoBrowserCheck,
                         textAlign: TextAlign.center,
                         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
                       ),
@@ -415,7 +413,7 @@ class _LiveSelfieScreenState extends State<LiveSelfieScreen> {
 /// "Move 1 of 2", then "Photo" once the moves are done.
 String liveStepText(LivenessTracker t) {
   final m = t.move;
-  return m == null ? 'Photo' : 'Move ${t.done + 1} of ${t.moves.length}';
+  return m == null ? appText.wLiveSelfiePhoto : appText.wLiveSelfieMoveOf('${t.done + 1}', '${t.moves.length}');
 }
 
 /// The arrow on the camera: which way to turn or look, on the side it means.

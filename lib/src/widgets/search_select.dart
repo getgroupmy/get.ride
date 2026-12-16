@@ -6,6 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'page_style_host.dart';
+import '../l10n/l10n.dart';
 
 /// How many choices make a dropdown searchable.
 const kSearchSelectFrom = 8;
@@ -214,7 +215,7 @@ class _SearchDialogState<T> extends State<_SearchDialog<T>> {
       : Row(
           children: [
             Expanded(child: field),
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.wCommonCancel)),
           ],
         );
 
@@ -250,12 +251,12 @@ class _SearchDialogState<T> extends State<_SearchDialog<T>> {
             autofocus: true,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
-              hintText: compact && (widget.title ?? '').isNotEmpty ? 'Search ${widget.title}' : 'Search',
+              hintText: compact && (widget.title ?? '').isNotEmpty ? context.t.wSearchSelectSearchIn(widget.title!) : context.t.wSearchSelectSearch,
               prefixIcon: const Icon(Icons.search),
               suffixIcon: q.isEmpty
                   ? null
                   : IconButton(
-                      tooltip: 'Clear',
+                      tooltip: context.t.wSearchSelectClear,
                       icon: const Icon(Icons.close),
                       onPressed: () => setState(_query.clear),
                     ),
@@ -277,7 +278,7 @@ class _SearchDialogState<T> extends State<_SearchDialog<T>> {
         if (searchable && !compact) Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-            q.isEmpty ? '${widget.items.length} choices' : '${shown.length} of ${widget.items.length}',
+            q.isEmpty ? context.t.wSearchSelectChoices('${widget.items.length}') : context.t.wSearchSelectOf('${shown.length}', '${widget.items.length}'),
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
         ),
@@ -285,7 +286,7 @@ class _SearchDialogState<T> extends State<_SearchDialog<T>> {
           child: shown.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text('Nothing matches "$q".', textAlign: TextAlign.center),
+                  child: Text(context.t.wSearchSelectNothingMatches(q), textAlign: TextAlign.center),
                 )
               : ListView.builder(
                   shrinkWrap: !sheet,
@@ -313,7 +314,7 @@ class _SearchDialogState<T> extends State<_SearchDialog<T>> {
           alignment: Alignment.centerRight,
           child: Padding(
             padding: const EdgeInsets.all(8),
-            child: TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            child: TextButton(onPressed: () => Navigator.pop(context), child: Text(context.t.wCommonCancel)),
           ),
         ),
       ],
@@ -422,14 +423,15 @@ class ListSearchFilter extends StatefulWidget {
     super.key,
     required this.count,
     required this.builder,
-    this.hint = 'Search',
+    this.hint,
     this.from = kSearchSelectFrom,
     this.fieldKey = const ValueKey('list-search'),
   });
 
   final int count;
   final Widget Function(BuildContext context, String query) builder;
-  final String hint;
+  /// The box's hint; "Search" when null.
+  final String? hint;
   final int from;
   final Key fieldKey;
 
@@ -460,11 +462,11 @@ class _ListSearchFilterState extends State<ListSearchFilter> {
             key: widget.fieldKey,
             controller: _query,
             decoration: InputDecoration(
-              hintText: widget.hint,
+              hintText: widget.hint ?? context.t.wSearchSelectSearch,
               prefixIcon: const Icon(Icons.search),
               suffixIcon: q.isEmpty
                   ? null
-                  : IconButton(tooltip: 'Clear', icon: const Icon(Icons.close), onPressed: () => setState(_query.clear)),
+                  : IconButton(tooltip: context.t.wSearchSelectClear, icon: const Icon(Icons.close), onPressed: () => setState(_query.clear)),
               border: const OutlineInputBorder(),
               isDense: true,
             ),
