@@ -208,13 +208,16 @@ jobs:
           out=.vercel/output/static/.well-known
           deno run --allow-read --allow-write --allow-env scripts/ci/app_links.ts "$out"
 
-          # The Apple file has no extension: give it its type as a static
-          # file too, not only through the route header.
-          if [ -f "$out/apple-app-site-association" ]; then
-            jq '.overrides = {".well-known/apple-app-site-association": {"contentType": "application/json"}}' \
-              .vercel/output/config.json > "$work/config.json"
-            mv "$work/config.json" .vercel/output/config.json
-          fi
+          # The Apple file and the passkey origins file have no extension:
+          # give them their type as static files too, not only through the
+          # route header.
+          for f in apple-app-site-association webauthn; do
+            if [ -f "$out/$f" ]; then
+              jq --arg p ".well-known/$f" '.overrides = ((.overrides // {}) + {($p): {"contentType": "application/json"}})' \
+                .vercel/output/config.json > "$work/config.json"
+              mv "$work/config.json" .vercel/output/config.json
+            fi
+          done
 
       - name: Deploy
         id: deploy

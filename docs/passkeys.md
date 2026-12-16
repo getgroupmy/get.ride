@@ -16,8 +16,8 @@ it once after sign-in, and Settings → Passkeys saves, lists and removes them.
 1. **Supabase → Authentication → Configuration → Passkeys** (beta): on,
    Relying Party ID **`www.getride.my`** (never change it once passkeys are
    saved: every one is bound to it), Display Name `get.ride`, Relying Party
-   Origins: `https://www.getride.my`, plus the two `android:apk-key-hash:…`
-   origins (below). Not the bare `getride.my`: it redirects to `www`, and
+   Origins: `https://www.getride.my`, `https://app.getride.my` (the web app),
+   plus the two `android:apk-key-hash:…` origins (below). Not the bare `getride.my`: it redirects to `www`, and
    Apple and Android refuse an association file behind a redirect.
 2. **Android**: `assetlinks.json` (written by `scripts/ci/app_links.ts` on
    every web deploy) carries `get_login_creds` and both signing keys. The
@@ -29,7 +29,13 @@ it once after sign-in, and Settings → Passkeys saves, lists and removes them.
    ID `com.taxxee.teksi` has Associated Domains, and the App Store
    provisioning profile must be generated after that was enabled.
    `apple-app-site-association` carries `webcredentials`.
-4. Both files must be served by `https://www.getride.my/.well-known/…`
+4. **Web app on app.getride.my**: passkeys stay bound to `www.getride.my`;
+   the browser lets `app.getride.my` use them because
+   `https://www.getride.my/.well-known/webauthn` lists it (Related Origin
+   Requests; written by `scripts/ci/app_links.ts` on every web deploy).
+   Chrome, Edge and Safari 18+ follow it; Firefox does not yet, so there
+   the website's passkey button fails and the PIN is the way in.
+5. The files must be served by `https://www.getride.my/.well-known/…`
    itself (the relying party's host), as `application/json`, with no redirect.
 
 Then: website switch, Android switch, iOS switch, each when its surface is
