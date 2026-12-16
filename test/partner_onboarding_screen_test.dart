@@ -26,6 +26,8 @@ import 'package:get_ride/src/data/partner_onboarding_repository.dart';
 import 'package:get_ride/src/data/vehicle_onboarding_repository.dart';
 import 'package:get_ride/src/features/partner/driver_permit_screen.dart' show permitDocumentsRoute;
 import 'package:get_ride/src/features/partner/partner_onboarding_screen.dart';
+import 'package:get_ride/src/core/partner_id_gate.dart' show PartnerIdGateConfig;
+import 'package:get_ride/src/features/partner/partner_id_gate_flow.dart' show partnerIdGateConfigProvider;
 import 'package:get_ride/src/features/partner/registration_parts.dart' show registrationLocatorProvider;
 import 'package:get_ride/src/providers.dart';
 import 'package:get_ride/src/widgets/live_selfie.dart' show LiveSelfie;
@@ -295,6 +297,9 @@ Future<_Harness> _pump(
       vehicleOnboardingRepositoryProvider.overrideWithValue(h.vehicles),
       peopleRepositoryProvider.overrideWithValue(people ?? _FakePeople()),
       partnerProvider.overrideWith((_) async => null),
+      // No country requires the identity step here (an unreadable rule would
+      // require it: fail closed).
+      partnerIdGateConfigProvider.overrideWith((_) async => const PartnerIdGateConfig({'master': false})),
       appDisplayProvider.overrideWith((_) async => display),
       liveTablesProvider.overrideWith(_QuietLive.new),
       documentTextReaderProvider.overrideWithValue((bytes, {fileUrl}) async {

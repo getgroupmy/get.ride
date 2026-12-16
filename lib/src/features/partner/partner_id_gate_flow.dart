@@ -13,6 +13,7 @@ import '../../core/document_text.dart' show IdDocType;
 import '../../core/partner_id_gate.dart';
 import '../../core/rider_id_gate.dart' show RiderIdGateRule;
 import '../../providers.dart';
+import '../../widgets/common.dart' show showError;
 import '../../widgets/page_style_host.dart';
 import '../identity/ekyc_check.dart' show offerHeldMykadReread;
 import '../ride/rider_id_gate_flow.dart' show idCheckPending, runIdVerification, showIdUnderReview;
@@ -61,9 +62,12 @@ Future<bool> ensurePartnerIdVerified(
     idType = IdDocType.parse(profile?.raw['id_type']);
     nationality = profile?.nationality;
   } catch (_) {
-    // Unreadable config or profile: don't trap the partner (the admin review
-    // of the application is the backstop).
-    return true;
+    // Unreadable profile: don't let them past without knowing whether they
+    // are verified (fail closed); they can try again once it reads.
+    if (context.mounted) {
+      showError(context, "We couldn't check your identity just now. Please check your connection and try again.");
+    }
+    return false;
   }
 
   final blocked = partnerIdGateBlocks(

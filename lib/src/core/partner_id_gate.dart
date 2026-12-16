@@ -21,8 +21,9 @@ class PartnerIdGateConfig {
   /// country name (or 'master') -> required.
   final Map<String, bool> require;
 
-  /// False when the rules could not be read (offline, an error): then no
-  /// country is gated here, and the admin review stays the backstop.
+  /// False when the rules could not be read (offline, an error): then every
+  /// country is gated (fail closed), so a partner never skips GET.eKYC
+  /// because a setting could not be read.
   final bool readable;
 
   static const empty = PartnerIdGateConfig({}, readable: false);
@@ -39,7 +40,7 @@ class PartnerIdGateConfig {
   /// (their first service country, else their nationality): the country's own
   /// rule, else the master default, else required.
   bool requiredIn(String? country) {
-    if (!readable) return false;
+    if (!readable) return true;
     final key = gateCountryKey(country, require.keys);
     // Required unless the admin said otherwise for the country or the master
     // rule: a country with no rule of its own verifies too.

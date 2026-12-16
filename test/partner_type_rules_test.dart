@@ -20,6 +20,8 @@ import 'package:get_ride/src/data/vehicle_onboarding_repository.dart';
 import 'package:get_ride/src/features/partner/partner_onboarding_screen.dart';
 import 'package:get_ride/src/features/partner/partner_screen.dart';
 import 'package:get_ride/src/features/partner/vehicle_screens.dart';
+import 'package:get_ride/src/core/partner_id_gate.dart' show PartnerIdGateConfig;
+import 'package:get_ride/src/features/partner/partner_id_gate_flow.dart' show partnerIdGateConfigProvider;
 import 'package:get_ride/src/providers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -415,6 +417,8 @@ Future<void> _pumpOnboarding(WidgetTester tester, Brightness b) async {
       partnerOnboardingRepositoryProvider.overrideWithValue(_Onboarding(partner)),
       peopleRepositoryProvider.overrideWithValue(_People()),
       partnerProvider.overrideWith((_) async => null),
+      // No identity step here (an unreadable rule would require it).
+      partnerIdGateConfigProvider.overrideWith((_) async => const PartnerIdGateConfig({'master': false})),
       appDisplayProvider.overrideWith((_) async => const AppDisplay()),
       liveTablesProvider.overrideWith(_QuietLive.new),
     ],

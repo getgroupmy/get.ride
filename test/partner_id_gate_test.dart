@@ -18,10 +18,10 @@ void main() {
       expect(parsed.requiredIn('Malaysia'), isTrue);
       expect(parsed.requiredIn('Singapore'), isTrue);
       expect(parsed.requiredIn('Indonesia'), isFalse);
-      // Rules that could not be read gate nobody (the admin review is the
-      // backstop); rules read with nothing for the country are required.
-      expect(PartnerIdGateConfig.fromJson(null).requiredIn('Malaysia'), isFalse);
-      expect(PartnerIdGateConfig.empty.requiredIn('Malaysia'), isFalse);
+      // Rules that could not be read gate everybody (fail closed); rules read
+      // with nothing for the country are required too.
+      expect(PartnerIdGateConfig.fromJson(null).requiredIn('Malaysia'), isTrue);
+      expect(PartnerIdGateConfig.empty.requiredIn('Indonesia'), isTrue);
       expect(PartnerIdGateConfig.fromJson(const {}).requiredIn('Malaysia'), isTrue);
     });
 
