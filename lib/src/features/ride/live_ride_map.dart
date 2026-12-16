@@ -30,6 +30,7 @@ import '../../widgets/radar_pulse.dart';
 import '../../widgets/map_vehicle_icon.dart';
 import '../../widgets/ride_map.dart';
 import '../../widgets/road_info_layers.dart';
+import '../../l10n/l10n.dart';
 
 LatLng? _ll(double? lat, double? lng) => lat == null || lng == null ? null : LatLng(lat, lng);
 
@@ -891,7 +892,7 @@ class _LiveRideMapState extends ConsumerState<LiveRideMap> with SingleTickerProv
               // Expo's trip maps recenter on the car; before a driver is on
               // the way, on the pickup.
               RecenterButton(
-                tooltip: driver == null && _car.value == null ? 'Recenter' : 'Follow the car',
+                tooltip: driver == null && _car.value == null ? context.t.mLiveRideMapRecenter : context.t.mLiveRideMapFollowCar,
                 onPressed: _recenter,
               ),
             ]),
@@ -1019,7 +1020,7 @@ Marker passengerHereMarker(LatLng at, {bool label = true}) => Marker(
     builder: (context) {
       final t = Theme.of(context);
       return Semantics(
-        label: 'Passenger is here',
+        label: context.t.mLiveRideMapPassengerHere,
         child: Column(
           key: const ValueKey('passenger-here'),
           mainAxisSize: MainAxisSize.min,
@@ -1041,7 +1042,7 @@ Marker passengerHereMarker(LatLng at, {bool label = true}) => Marker(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(color: t.colorScheme.surface, borderRadius: BorderRadius.circular(6)),
                 child: Text(
-                  'Passenger',
+                  context.t.mLiveRideMapPassenger,
                   maxLines: 1,
                   overflow: TextOverflow.fade,
                   softWrap: false,

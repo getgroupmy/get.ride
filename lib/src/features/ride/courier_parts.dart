@@ -34,7 +34,7 @@ class CourierParcelLines extends ConsumerWidget {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              'Parcel ${parcelSizeText(size, config)}',
+              context.t.mCourierPartsParcel(parcelSizeText(size, config)),
               key: const ValueKey('courier-parcel-size'),
               style: t.textTheme.bodySmall,
             ),
@@ -170,9 +170,9 @@ class _CourierCodeDialogState extends ConsumerState<CourierCodeDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     key: const ValueKey('courier-code-dialog'),
-    title: const Text('Enter the confirmation code'),
+    title: Text(context.t.mCourierPartsEnterCode),
     content: Column(mainAxisSize: MainAxisSize.min, children: [
-      const Text('Ask the recipient for the 4-digit code. Hand over the parcel once it is right.'),
+      Text(context.t.mCourierPartsAskRecipient),
       const SizedBox(height: 12),
       CodeField(
         key: const ValueKey('courier-code-field'),
@@ -183,7 +183,7 @@ class _CourierCodeDialogState extends ConsumerState<CourierCodeDialog> {
       ),
     ]),
     actions: [
-      TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: const Text('Cancel')),
+      TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(context.t.mCourierPartsCancel)),
       ValueListenableBuilder<TextEditingValue>(
         valueListenable: _code,
         builder: (_, v, _) => FilledButton(
@@ -191,7 +191,7 @@ class _CourierCodeDialogState extends ConsumerState<CourierCodeDialog> {
           onPressed: _busy || !courierCodeOk(v.text) ? null : _submit,
           child: _busy
               ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Text('Confirm'),
+              : Text(context.t.mCourierPartsConfirm),
         ),
       ),
     ],

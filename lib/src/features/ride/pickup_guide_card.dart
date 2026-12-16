@@ -10,6 +10,7 @@ import '../../data/airport_repository.dart';
 import '../../data/models.dart';
 import '../../widgets/page_style_host.dart';
 import 'airport_door_sheet.dart' show AirportGuideViewer;
+import '../../l10n/l10n.dart';
 
 /// The guide's door for [ride], or null when there is no guide to show: no
 /// door, a door without steps, the area's guide switched off, or the trip
@@ -48,8 +49,8 @@ class PickupGuideCard extends ConsumerWidget {
       key: const ValueKey('pickup-guide-card'),
       child: ListTile(
         leading: const Icon(Icons.directions_walk),
-        title: Text('How to find your driver at ${door.name}'),
-        subtitle: Text('$n step${n == 1 ? '' : 's'} with photos'),
+        title: Text(context.t.mPickupGuideCardTitle(door.name)),
+        subtitle: Text(n == 1 ? context.t.mPickupGuideCardStep('$n') : context.t.mPickupGuideCardSteps('$n')),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => showAppSheet<void>(
           id: 'ride.pickup-guide',
@@ -60,8 +61,8 @@ class PickupGuideCard extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: AirportGuideViewer(
               door: door,
-              backLabel: 'Close',
-              doneLabel: 'Done',
+              backLabel: context.t.mPickupGuideCardClose,
+              doneLabel: context.t.mPickupGuideCardDone,
               onBack: () => Navigator.of(c).pop(),
               onPickHere: () => Navigator.of(c).pop(),
             ),

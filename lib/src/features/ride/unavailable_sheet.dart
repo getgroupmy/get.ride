@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/ride_bidding.dart';
 import 'castaway_illustration.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// Which point of a trip GET.ride can't serve.
 enum UnavailableAt { pickup, stop, drop }
@@ -17,27 +18,28 @@ enum UnavailableAt { pickup, stop, drop }
   String? region,
   RegionBlock block = RegionBlock.both,
 }) {
-  final place = switch (at) {
-    UnavailableAt.pickup => 'pickup',
-    UnavailableAt.stop => 'stop',
-    UnavailableAt.drop => 'destination',
-  };
-  final where = region == null ? 'there' : 'in $region';
+  final l = appText;
   final why = switch (gap) {
-    CoverageGap.blocked when block == RegionBlock.pickup => "GET.ride doesn't pick up $where right now.",
-    CoverageGap.blocked when block == RegionBlock.drop => "GET.ride doesn't drop off $where right now.",
-    CoverageGap.blocked when region != null => 'GET.ride is paused in $region right now.',
-    CoverageGap.blocked => 'GET.ride is paused there right now.',
-    CoverageGap.outside when region != null => "GET.ride doesn't run in that part of $region yet.",
-    CoverageGap.outside => at == UnavailableAt.pickup ? "We don't pick up there yet." : "We don't go there yet.",
+    CoverageGap.blocked when block == RegionBlock.pickup =>
+      region == null ? l.mUnavailableSheetPickUpThere : l.mUnavailableSheetPickUpWhereIn(region),
+    CoverageGap.blocked when block == RegionBlock.drop =>
+      region == null ? l.mUnavailableSheetDropOffThere : l.mUnavailableSheetDropOffIn(region),
+    CoverageGap.blocked when region != null => l.mUnavailableSheetPausedIn(region),
+    CoverageGap.blocked => l.mUnavailableSheetPausedThere,
+    CoverageGap.outside when region != null => l.mUnavailableSheetOutsideIn(region),
+    CoverageGap.outside => at == UnavailableAt.pickup ? l.mUnavailableSheetNoPickupYet : l.mUnavailableSheetNoGoYet,
   };
-  final next = at == UnavailableAt.stop ? 'Try removing or changing the stop.' : 'Try changing your $place.';
+  final next = switch (at) {
+    UnavailableAt.pickup => l.mUnavailableSheetTryPickup,
+    UnavailableAt.stop => l.mUnavailableSheetTryStop,
+    UnavailableAt.drop => l.mUnavailableSheetTryDestination,
+  };
   return (
-    message: '$why $next',
+    message: l.mUnavailableSheetMessage(why, next),
     action: switch (at) {
-      UnavailableAt.pickup => 'Change pickup',
-      UnavailableAt.stop => 'Remove stop',
-      UnavailableAt.drop => 'Change destination',
+      UnavailableAt.pickup => l.mUnavailableSheetChangePickup,
+      UnavailableAt.stop => l.mUnavailableSheetRemoveStop,
+      UnavailableAt.drop => l.mUnavailableSheetChangeDestination,
     },
   );
 }
@@ -103,7 +105,7 @@ class ServiceUnavailableSheet extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: IconButton.filledTonal(
               key: const ValueKey('service-unavailable-close'),
-              tooltip: 'Close',
+              tooltip: context.t.mUnavailableSheetClose,
               icon: const Icon(Icons.close),
               onPressed: () => Navigator.pop(context),
             ),
@@ -111,7 +113,7 @@ class ServiceUnavailableSheet extends StatelessWidget {
           const Center(child: CastawayIllustration()),
           const SizedBox(height: 28),
           Text(
-            'Unfortunately, GET.ride is currently unavailable',
+            context.t.mUnavailableSheetTitle,
             textAlign: TextAlign.center,
             style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
           ),

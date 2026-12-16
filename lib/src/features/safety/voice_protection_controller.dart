@@ -10,6 +10,7 @@ import '../../core/voice_protection.dart';
 import '../../data/voice_protection_repository.dart';
 import '../../providers.dart';
 import 'rider_audio_controller.dart';
+import '../../l10n/l10n.dart';
 
 class VoiceProtectionState {
   const VoiceProtectionState({this.enabled = false, this.loaded = false, this.recording = false, this.error});
@@ -74,7 +75,7 @@ class VoiceProtectionController extends Notifier<VoiceProtectionState> {
     try {
       if (!await recorder.hasPermission()) {
         _recordingId = null;
-        state = state.copyWith(error: 'Microphone access is off, so this trip is not being recorded.');
+        state = state.copyWith(error: appText.mVoiceProtectionControllerMicOff);
         return;
       }
       final path = await ref.read(voiceDeviceStoreProvider).newRecordingPath(id);
@@ -87,7 +88,7 @@ class VoiceProtectionController extends Notifier<VoiceProtectionState> {
       if (rideId != null) unawaited(_tellRide(rideId, true));
     } catch (_) {
       _recordingId = null;
-      state = state.copyWith(recording: false, error: 'Trip recording could not start.');
+      state = state.copyWith(recording: false, error: appText.mVoiceProtectionControllerStartFailed);
     }
   }
 

@@ -4,6 +4,7 @@ import '../../core/format.dart';
 import '../../core/ride_draft.dart';
 import '../../core/saved_drafts.dart';
 import '../../widgets/page_style_host.dart';
+import '../../l10n/l10n.dart';
 
 /// "Welcome back": the booking the rider left on the confirm step, offered
 /// again as the app opens (ride_draft.dart). True: Continue booking; false:
@@ -42,18 +43,18 @@ class WelcomeBackOffer {
   factory WelcomeBackOffer.ride(RideDraft d, DateTime now) {
     final t = d.trip;
     final fare = t.fare;
-    final detail = [?t.service, if (t.forName != null) 'for ${t.forName}'].join(' · ');
+    final detail = [?t.service, if (t.forName != null) appText.mWelcomeBackSheetFor(t.forName!)].join(' · ');
     return WelcomeBackOffer(
       line: rideDraftLine(d, now),
-      go: 'Continue booking',
-      other: 'Start over',
+      go: appText.mWelcomeBackSheetContinue,
+      other: appText.mWelcomeBackSheetStartOver,
       pickup: t.pickup.name,
       drop: t.drop.name,
       stops: t.stops.length,
       detail: detail.isEmpty && fare == null ? null : detail,
       icon: t.forName != null ? Icons.person_outline : Icons.directions_car_outlined,
       amount: fare == null ? null : formatMoney(fare, d.currency ?? 'MYR'),
-      note: 'The fare is checked again when you continue.',
+      note: appText.mWelcomeBackSheetFareNote,
     );
   }
 
@@ -75,7 +76,7 @@ class WelcomeBackOffer {
         SavedDraftKind.vehicle => Icons.directions_car_outlined,
       },
       amount: offer == null ? null : formatMoney(offer, draftText(m['currency']) ?? 'MYR'),
-      note: vehicle ? 'It stays in My vehicles either way.' : 'Prices are checked again when you continue.',
+      note: vehicle ? appText.mWelcomeBackSheetVehicleNote : appText.mWelcomeBackSheetPricesNote,
     );
   }
 
@@ -133,7 +134,7 @@ class WelcomeBackSheet extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Semantics(header: true, child: Text('Welcome back', style: t.textTheme.titleLarge)),
+                      Semantics(header: true, child: Text(context.t.mWelcomeBackSheetTitle, style: t.textTheme.titleLarge)),
                       Text(o.line, style: t.textTheme.bodyMedium?.copyWith(color: c.onSurfaceVariant)),
                     ],
                   ),
@@ -152,14 +153,14 @@ class WelcomeBackSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (o.pickup case final p?) ...[
-                      end('Pickup', p, Icon(Icons.circle, size: 12, color: c.primary)),
+                      end(context.t.mWelcomeBackSheetPickup, p, Icon(Icons.circle, size: 12, color: c.primary)),
                       const SizedBox(height: 12),
                     ],
                     if (o.stops > 0) ...[
-                      Text(o.stops == 1 ? '1 stop on the way' : '${o.stops} stops on the way', style: muted),
+                      Text(o.stops == 1 ? context.t.mWelcomeBackSheetOneStop : context.t.mWelcomeBackSheetStops('${o.stops}'), style: muted),
                       const SizedBox(height: 12),
                     ],
-                    if (o.drop case final d?) end('Destination', d, Icon(Icons.square, size: 12, color: c.onSurface)),
+                    if (o.drop case final d?) end(context.t.mWelcomeBackSheetDestination, d, Icon(Icons.square, size: 12, color: c.onSurface)),
                     if (o.detail != null || o.amount != null) ...[
                       if (o.pickup != null || o.drop != null) const Divider(height: 24),
                       Row(

@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import '../../core/web_build.dart';
 import '../../platform/web_page.dart';
+import '../../l10n/l10n.dart';
 
 /// Reads the deployed build id, or null when it cannot be read.
 typedef WebBuildFetcher = Future<String?> Function();
@@ -176,20 +177,20 @@ class WebBuildCard extends StatelessWidget {
               children: [
                 Icon(Icons.refresh, color: cs.primary),
                 const SizedBox(width: 10),
-                Expanded(child: Text('GET.ride has been updated', style: Theme.of(context).textTheme.titleMedium)),
+                Expanded(child: Text(context.t.mWebBuildGateUpdated, style: Theme.of(context).textTheme.titleMedium)),
               ],
             ),
             const SizedBox(height: 6),
-            const Text('Reload this page to get the latest version.'),
+            Text(context.t.mWebBuildGateReloadHint),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TextButton(onPressed: onLater, child: const Text('Later')),
+                TextButton(onPressed: onLater, child: Text(context.t.mWebBuildGateLater)),
                 // The theme's filled buttons are full width; this one sits in a row.
                 FilledButton(
                   style: FilledButton.styleFrom(minimumSize: const Size(96, 40)),
                   onPressed: onReload,
-                  child: const Text('Reload'),
+                  child: Text(context.t.mWebBuildGateReload),
                 ),
               ],
             ),

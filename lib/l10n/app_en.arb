@@ -36623,5 +36623,748 @@
         "type": "String"
       }
     }
-  }
+  },
+  "mTripsScreenTitle": "Trips",
+  "@mTripsScreenTitle": {
+    "description": "Title of the rider's Trips screen and its first tab (past trips)."
+  },
+  "mTripsScreenScheduledTab": "Scheduled",
+  "@mTripsScreenScheduledTab": {
+    "description": "Tab: the rider's scheduled (booked ahead) rides."
+  },
+  "mCancelledCountdownClosing": "Closing",
+  "@mCancelledCountdownClosing": {
+    "description": "Default label of the countdown bar on a cancelled trip: the screen is closing."
+  },
+  "mCancelledCountdownIn": "{label} in {seconds}s",
+  "@mCancelledCountdownIn": {
+    "description": "Countdown on a cancelled trip. {label} is what happens at the end (e.g. \"Closing\", \"Back to requests\"); {seconds} is a number of seconds.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "mPickupGuideCardTitle": "How to find your driver at {door}",
+  "@mPickupGuideCardTitle": {
+    "description": "{door} is the name of a pickup door or gate at an airport or place.",
+    "placeholders": {
+      "door": {
+        "type": "String"
+      }
+    }
+  },
+  "mPickupGuideCardStep": "{n} step with photos",
+  "@mPickupGuideCardStep": {
+    "description": "Exactly one step in the walking guide; {n} is 1.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mPickupGuideCardSteps": "{n} steps with photos",
+  "@mPickupGuideCardSteps": {
+    "description": "Number of steps in the walking guide; {n} is the count.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mPickupGuideCardClose": "Close",
+  "mPickupGuideCardDone": "Done",
+  "mDriverCodeSheetLabel": "Driver's code",
+  "mDriverCodeSheetHelper": "Their My Ride code (8 characters), or their GET.me link",
+  "@mDriverCodeSheetHelper": {
+    "description": "My Ride and GET.me are product names."
+  },
+  "mDriverCodeSheetScan": "Scan their QR",
+  "mCityCancelPartsFeeNoteCourier": "Your courier is at the pickup: cancelling now costs {fee}, added to your next request.",
+  "@mCityCancelPartsFeeNoteCourier": {
+    "description": "Cancel dialog for a courier booking. {fee} is an amount of money, e.g. RM 5.00.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityCancelPartsFeeNoteDriver": "Your driver is at the pickup: cancelling now costs {fee}, added to your next request.",
+  "@mCityCancelPartsFeeNoteDriver": {
+    "description": "Cancel dialog for a freight booking. {fee} is an amount of money, e.g. RM 5.00.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityCancelPartsFeeNote": "Cancelling now costs {fee}, paid to your driver from GET.wallet (or added to your next trip). \"Driver isn't moving\" and \"Car doesn't match\" are always free.",
+  "@mCityCancelPartsFeeNote": {
+    "description": "Cancel dialog. {fee} is an amount of money. The quoted reasons are cancel reasons the rider can pick; GET.wallet is a product name.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityCancelPartsNoShowTitle": "Rider didn't come?",
+  "mCityCancelPartsNoShowBody": "The ride ends as a no-show.",
+  "mCityCancelPartsNoShowBodyFee": "The ride ends as a no-show. The rider pays a no-show fee of {fee}, paid to you less commission.",
+  "@mCityCancelPartsNoShowBodyFee": {
+    "description": "Driver's no-show dialog. {fee} is an amount of money.",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityCancelPartsKeepWaiting": "Keep waiting",
+  "mCityCancelPartsEndNoShow": "End as no-show",
+  "mCityCancelPartsWaitingFor": "Waiting for {name}",
+  "@mCityCancelPartsWaitingFor": {
+    "description": "{name} is the rider's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityCancelPartsUnlocksIn": "\"Rider didn't come\" unlocks in {time}",
+  "@mCityCancelPartsUnlocksIn": {
+    "description": "{time} is a countdown like 1:42 (minutes:seconds). The quoted part is the button label.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityCancelPartsCanEnd": "You can end it as a no-show",
+  "mCityCancelPartsRiderDidntCome": "Rider didn't come",
+  "@mCityCancelPartsRiderDidntCome": {
+    "description": "Driver's button: the rider did not show up at the pickup."
+  },
+  "mCityCancelPartsPausedUntil": "{rate} Offers are paused until {time}.",
+  "@mCityCancelPartsPausedUntil": {
+    "description": "{rate} is a sentence about the driver's cancel rate; {time} is a clock time like 14:05.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mWelcomeBackSheetFor": "for {name}",
+  "@mWelcomeBackSheetFor": {
+    "description": "Part of a line like \"Car · for Aisha\": the ride is booked for {name}.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mWelcomeBackSheetContinue": "Continue booking",
+  "mWelcomeBackSheetStartOver": "Start over",
+  "mWelcomeBackSheetFareNote": "The fare is checked again when you continue.",
+  "mWelcomeBackSheetVehicleNote": "It stays in My vehicles either way.",
+  "@mWelcomeBackSheetVehicleNote": {
+    "description": "My vehicles is the name of a page in the app."
+  },
+  "mWelcomeBackSheetPricesNote": "Prices are checked again when you continue.",
+  "mWelcomeBackSheetTitle": "Welcome back",
+  "mWelcomeBackSheetPickup": "Pickup",
+  "@mWelcomeBackSheetPickup": {
+    "description": "Label: where the rider is picked up."
+  },
+  "mWelcomeBackSheetOneStop": "1 stop on the way",
+  "mWelcomeBackSheetStops": "{n} stops on the way",
+  "@mWelcomeBackSheetStops": {
+    "description": "{n} is a number of stops (2 or more).",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mWelcomeBackSheetDestination": "Destination",
+  "mUnavailableSheetPickUpWhereIn": "GET.ride doesn't pick up in {region} right now.",
+  "@mUnavailableSheetPickUpWhereIn": {
+    "description": "{region} is a region name, e.g. Selangor.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "mUnavailableSheetPickUpThere": "GET.ride doesn't pick up there right now.",
+  "mUnavailableSheetDropOffIn": "GET.ride doesn't drop off in {region} right now.",
+  "@mUnavailableSheetDropOffIn": {
+    "description": "{region} is a region name.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "mUnavailableSheetDropOffThere": "GET.ride doesn't drop off there right now.",
+  "mUnavailableSheetPausedIn": "GET.ride is paused in {region} right now.",
+  "@mUnavailableSheetPausedIn": {
+    "description": "{region} is a region name.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "mUnavailableSheetPausedThere": "GET.ride is paused there right now.",
+  "mUnavailableSheetOutsideIn": "GET.ride doesn't run in that part of {region} yet.",
+  "@mUnavailableSheetOutsideIn": {
+    "description": "{region} is a region name.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "mUnavailableSheetNoPickupYet": "We don't pick up there yet.",
+  "mUnavailableSheetNoGoYet": "We don't go there yet.",
+  "mUnavailableSheetTryStop": "Try removing or changing the stop.",
+  "mUnavailableSheetTryPickup": "Try changing your pickup.",
+  "mUnavailableSheetTryDestination": "Try changing your destination.",
+  "mUnavailableSheetMessage": "{why} {next}",
+  "@mUnavailableSheetMessage": {
+    "description": "Two sentences joined: {why} says why the trip can't be served, {next} what to try.",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "mUnavailableSheetChangePickup": "Change pickup",
+  "mUnavailableSheetRemoveStop": "Remove stop",
+  "mUnavailableSheetChangeDestination": "Change destination",
+  "mUnavailableSheetClose": "Close",
+  "mUnavailableSheetTitle": "Unfortunately, GET.ride is currently unavailable",
+  "@mUnavailableSheetTitle": {
+    "description": "GET.ride is the product name."
+  },
+  "mTripHistoryViewRateRider": "Rate rider",
+  "mTripHistoryViewLoadError": "Couldn't load your trips",
+  "mTripHistoryViewTryAgain": "Try again",
+  "mTripHistoryViewNoTrips": "No trips yet",
+  "mTripHistoryViewNoFilteredTrips": "No {filter} trips",
+  "@mTripHistoryViewNoFilteredTrips": {
+    "description": "{filter} is a lowercase status filter name, e.g. \"completed\" or \"cancelled\".",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "mTripHistoryViewDriverEmpty": "Trips you drive will show up here.",
+  "mTripHistoryViewRiderEmpty": "Rides you book will show up here.",
+  "mTripHistoryViewLoadMore": "Load more",
+  "mTripHistoryViewTo": "to {place}",
+  "@mTripHistoryViewTo": {
+    "description": "Second line of a trip row: the drop-off. {place} is an address.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "mTripHistoryViewNotCharged": "Not charged",
+  "@mTripHistoryViewNotCharged": {
+    "description": "A cancelled or expired trip: the rider was not billed."
+  },
+  "mTripHistoryViewPromo": "Promo {code} −{amount}",
+  "@mTripHistoryViewPromo": {
+    "description": "{code} is a promo code, {amount} the discount in money.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mBookForSheetTitle": "Who's riding?",
+  "mBookForSheetIntro": "The driver will meet and call them. You can follow the ride here.",
+  "mBookForSheetFamily": "Your family",
+  "mBookForSheetAdult": "An adult rides with them",
+  "mBookForSheetTooYoung": "{name} is too young to ride alone.",
+  "@mBookForSheetTooYoung": {
+    "description": "{name} is a child's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mBookForSheetPickupCode": "The driver checks a 4-digit pickup code you get in the app.",
+  "mBookForSheetContacts": "Choose from contacts",
+  "mBookForSheetNoPhone": "That contact has no phone number.",
+  "mBookForSheetContactsError": "Couldn't open your contacts. Please try again.",
+  "mBookForSheetName": "Passenger's name",
+  "mBookForSheetPhone": "Passenger's phone",
+  "mBookForSheetDone": "Done",
+  "mRiderLivenessFlowPending": "Your live selfie is being reviewed. You can continue once it is approved.",
+  "mRiderLivenessFlowTitle": "Take a live selfie",
+  "mRiderLivenessFlowBody": "Your profile needs a fresh live selfie before you can continue. It takes a few seconds and goes to an approver to verify.",
+  "mRiderLivenessFlowNotNow": "Not now",
+  "mRiderLivenessFlowTake": "Take selfie",
+  "mRiderLivenessFlowSendError": "We couldn't send your selfie. Please try again.",
+  "mRiderLivenessFlowThanks": "Thanks — your selfie is being reviewed. You can continue once it is approved.",
+  "mDriverCardPlate": "Number plate {plate}",
+  "@mDriverCardPlate": {
+    "description": "Screen reader label. {plate} is a vehicle registration number.",
+    "placeholders": {
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "mDriverCardYourDriver": "Your driver",
+  "mDriverCardRated": "Rated {rating} out of 5",
+  "@mDriverCardRated": {
+    "description": "Screen reader label. {rating} is a star rating like 4.8.",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "mRouteCheckAlerted": "We told your emergency contacts and GET.ride support.",
+  "@mRouteCheckAlerted": {
+    "description": "GET.ride is the product name."
+  },
+  "mRouteCheckOk": "I'm OK",
+  "@mRouteCheckOk": {
+    "description": "Button: the rider says they are safe."
+  },
+  "mRouteCheckSos": "SOS",
+  "@mRouteCheckSos": {
+    "description": "Emergency button. Keep as SOS unless your language uses another common emergency word."
+  },
+  "mRouteCheckNoAnswer": "No answer in {seconds} s: we tell your emergency contacts and support.",
+  "@mRouteCheckNoAnswer": {
+    "description": "{seconds} is a number of seconds counting down.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "mVoiceProtectionControllerMicOff": "Microphone access is off, so this trip is not being recorded.",
+  "mVoiceProtectionControllerStartFailed": "Trip recording could not start.",
+  "mWebBuildGateUpdated": "GET.ride has been updated",
+  "@mWebBuildGateUpdated": {
+    "description": "GET.ride is the product name; the website has a newer version."
+  },
+  "mWebBuildGateReloadHint": "Reload this page to get the latest version.",
+  "mWebBuildGateLater": "Later",
+  "mWebBuildGateReload": "Reload",
+  "@mWebBuildGateReload": {
+    "description": "Button: reload the web page."
+  },
+  "mMapPlacePickerFinding": "Finding address…",
+  "mMapPlacePickerNoFix": "Can't find your location. Turn location on and try again.",
+  "mMapPlacePickerBack": "Back",
+  "mMapPlacePickerThisPlace": "This place",
+  "mMapPlacePickerChooseEntrance": "Choose an entrance",
+  "@mMapPlacePickerChooseEntrance": {
+    "description": "An entrance or gate of an airport, mall or other place."
+  },
+  "mMapPlacePickerDone": "Done",
+  "mMapPlacePickerUseMyLocation": "Use my location",
+  "mLiveRideMapRecenter": "Recenter",
+  "mLiveRideMapFollowCar": "Follow the car",
+  "mLiveRideMapPassengerHere": "Passenger is here",
+  "@mLiveRideMapPassengerHere": {
+    "description": "Screen reader label for the passenger's position on the driver's map."
+  },
+  "mLiveRideMapPassenger": "Passenger",
+  "@mLiveRideMapPassenger": {
+    "description": "Short label under the passenger's marker on the map."
+  },
+  "mHirePartsAskMoreTime": "Ask the rider for more time",
+  "mHirePartsLonger": "The hire is {time} longer.",
+  "@mHirePartsLonger": {
+    "description": "{time} is a duration like \"30 min\" or \"1 h\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mHirePartsAsked": "Asked. The rider is told and answers in the app.",
+  "mHirePartsTimeUsed": "Time used: {time}",
+  "@mHirePartsTimeUsed": {
+    "description": "{time} is the hire time used so far, e.g. \"1 h 20 min\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mHirePartsEndsAt": "Ends at {time}",
+  "@mHirePartsEndsAt": {
+    "description": "{time} is a clock time like 14:05.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mHirePartsTimeUp": "The booked time is up.",
+  "mHirePartsNearlyUp": "Hire time nearly up.",
+  "mHirePartsClockStarts": "The clock starts when you start the trip.",
+  "mHirePartsKmIncluded": "{km} km included, then {rate} / km",
+  "@mHirePartsKmIncluded": {
+    "description": "{km} is a number of kilometres; {rate} an amount of money per km.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "mHirePartsWaitingRider": "Waiting for the rider on {time} more.",
+  "@mHirePartsWaitingRider": {
+    "description": "The driver asked for {time} more (a duration); the rider has not answered yet.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mHirePartsRiderAsked": "The rider asked for {time} more.",
+  "@mHirePartsRiderAsked": {
+    "description": "{time} is a duration like \"30 min\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mHirePartsAskExtend": "Ask to extend",
+  "mHirePartsEndHire": "End hire",
+  "@mHirePartsEndHire": {
+    "description": "Driver's button: end the hourly hire."
+  },
+  "mHirePartsEndTitle": "End the hire",
+  "mHirePartsKmAreIncluded": "{km} km are included. Km past that are added to the price.",
+  "@mHirePartsKmAreIncluded": {
+    "description": "{km} is a number of kilometres.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mHirePartsKmDriven": "Km driven on this hire",
+  "mHirePartsMeasured": "Measured by the app",
+  "mHirePartsKm": "km",
+  "@mHirePartsKm": {
+    "description": "Unit: kilometres."
+  },
+  "mHirePartsCancel": "Cancel",
+  "mHirePartsTakeHire": "Take hourly hire",
+  "mHirePartsTakeHireHint": "Riders hire you and your car by the hour, at a fixed price. You stay with them until the time is up.",
+  "mMultiHirePartsOneDay": "1 day",
+  "mMultiHirePartsDays": "{n} days",
+  "@mMultiHirePartsDays": {
+    "description": "{n} is a number of days (2 or more).",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsOneWeekDays": "1 week, {days} days",
+  "@mMultiHirePartsOneWeekDays": {
+    "description": "A weekly hire package of one week; {days} is the number of hire days in it.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsWeeksDays": "{n} weeks, {days} days",
+  "@mMultiHirePartsWeeksDays": {
+    "description": "{n} weeks (2 or more) of a weekly hire package; {days} is the number of hire days.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsOneMonthDays": "1 month, {days} days",
+  "@mMultiHirePartsOneMonthDays": {
+    "description": "A monthly hire package of one month; {days} is the number of hire days in it.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsMonthsDays": "{n} months, {days} days",
+  "@mMultiHirePartsMonthsDays": {
+    "description": "{n} months (2 or more) of a monthly hire package; {days} is the number of hire days.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsHoursADay": "{hours} a day",
+  "@mMultiHirePartsHoursADay": {
+    "description": "{hours} is a number of hours like \"8 h\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsKmADay": "{km} km a day",
+  "@mMultiHirePartsKmADay": {
+    "description": "{km} is a number of kilometres.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsOvernight": "overnight",
+  "@mMultiHirePartsOvernight": {
+    "description": "The hire includes overnight stays (lowercase, part of a list)."
+  },
+  "mMultiHirePartsKmAWeek": "{km} km a week",
+  "@mMultiHirePartsKmAWeek": {
+    "description": "{km} is a number of kilometres.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsKmAMonth": "{km} km a month",
+  "@mMultiHirePartsKmAMonth": {
+    "description": "{km} is a number of kilometres.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsMoreDays": "and {n} more days, to {date}",
+  "@mMultiHirePartsMoreDays": {
+    "description": "{n} is a number of days; {date} the last day's date.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsFrom": "From {place}",
+  "@mMultiHirePartsFrom": {
+    "description": "{place} is the pickup address.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsFromPickup": "From pickup",
+  "mMultiHirePartsTo": "To {place}",
+  "@mMultiHirePartsTo": {
+    "description": "{place} is the drop-off address.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsTaken": "Every day is yours, from {date}. The passenger is told.",
+  "@mMultiHirePartsTaken": {
+    "description": "{date} is the first day of the hire.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mMultiHirePartsTakeEveryDay": "Take every day",
+  "mCourierPartsParcel": "Parcel {size}",
+  "@mCourierPartsParcel": {
+    "description": "{size} is the parcel size, e.g. \"Small (up to 5 kg)\".",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "mCourierPartsEnterCode": "Enter the confirmation code",
+  "mCourierPartsAskRecipient": "Ask the recipient for the 4-digit code. Hand over the parcel once it is right.",
+  "mCourierPartsCancel": "Cancel",
+  "mCourierPartsConfirm": "Confirm",
+  "mFreightPartsClosedBody": "closed body",
+  "@mFreightPartsClosedBody": {
+    "description": "A lorry/van with an enclosed cargo area (lowercase, in a list)."
+  },
+  "mFreightPartsDeclaredValue": "Declared value {amount}",
+  "@mFreightPartsDeclaredValue": {
+    "description": "{amount} is the money value the sender declared for the goods.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mFreightPartsPhotoLocked": "The photo shows once you accept.",
+  "mFreightPartsPhotoTap": "Tap the photo to see it larger.",
+  "mFreightPartsWaiting": "Waiting {time}",
+  "@mFreightPartsWaiting": {
+    "description": "The driver has waited {time} at the pickup, e.g. \"5:30\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mFreightPartsSoFar": "{rule} · {fee} so far",
+  "@mFreightPartsSoFar": {
+    "description": "{rule} is the waiting-fee rule text; {fee} the waiting fee charged so far.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "mFreightPartsCameraError": "Couldn't open the camera. Check that GET.ride may use it in Settings.",
+  "@mFreightPartsCameraError": {
+    "description": "GET.ride is the product name; Settings is the phone's settings."
+  },
+  "mFreightPartsPhotoAdded": "Photo added.",
+  "mFreightPartsAskCancelTitle": "Ask the sender to cancel?",
+  "mFreightPartsAskCancelParcel": "The parcel is on board, so the sender decides. If they don't answer in {minutes} min, the request is cancelled.",
+  "@mFreightPartsAskCancelParcel": {
+    "description": "{minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "mFreightPartsAskCancelGoods": "The goods are on board, so the sender decides. If they don't answer in {minutes} min, the request is cancelled.",
+  "@mFreightPartsAskCancelGoods": {
+    "description": "{minutes} is a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "mFreightPartsKeepTrip": "Keep the trip",
+  "mFreightPartsAskToCancel": "Ask to cancel",
+  "mFreightPartsSenderAsked": "The sender has been asked.",
+  "mFreightPartsAgain": "{label} (again)",
+  "@mFreightPartsAgain": {
+    "description": "A button that was already used once; {label} is its label, e.g. \"Take the pickup photo\".",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "mFreightPartsWaitingFee": "Waiting {minutes} min: + {fee} on the fare",
+  "@mFreightPartsWaitingFee": {
+    "description": "{minutes} is a number of minutes; {fee} an amount of money.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "mFreightPartsPickupPhoto": "Take the pickup photo",
+  "mFreightPartsDropoffPhoto": "Take the drop-off photo",
+  "mFreightPartsCancelAsked": "Waiting for the sender to answer your cancel request.",
+  "mFreightPartsAskSenderCancel": "Ask the sender to cancel",
+  "mCityExtrasPartsTippedAll": "{name} tipped {amount} (all yours).",
+  "@mCityExtrasPartsTippedAll": {
+    "description": "{name} is the rider's first name; {amount} the tip. The driver keeps all of it.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityExtrasPartsTippedNet": "{name} tipped {amount} ({net} after commission).",
+  "@mCityExtrasPartsTippedNet": {
+    "description": "{name} is the rider's first name; {amount} the tip; {net} what the driver keeps after commission.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityExtrasPartsRiderTippedAll": "Your rider tipped {amount} (all yours).",
+  "@mCityExtrasPartsRiderTippedAll": {
+    "description": "{amount} is the tip. The driver keeps all of it.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityExtrasPartsRiderTippedNet": "Your rider tipped {amount} ({net} after commission).",
+  "@mCityExtrasPartsRiderTippedNet": {
+    "description": "{amount} is the tip; {net} what the driver keeps after commission.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "mCityExtrasPartsCashTip": "Got a cash tip (for your earnings only)",
+  "mCityExtrasPartsHowMuch": "How much (optional)",
+  "mCityExtrasPartsOnlyYou": "Only you see this",
+  "mCityExtrasPartsSave": "Save"
 }

@@ -394,8 +394,13 @@ class _DriverTipCardState extends ConsumerState<DriverTipCard> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (given != null)
             Text(
-              '${rider == null || rider.isEmpty ? 'Your rider' : rider} tipped ${money(given.amount)}'
-              '${given.driverAmount == null || given.driverAmount! >= given.amount ? ' (all yours)' : ' (${money(given.driverAmount!)} after commission)'}.',
+              given.driverAmount == null || given.driverAmount! >= given.amount
+                  ? (rider == null || rider.isEmpty
+                      ? context.t.mCityExtrasPartsRiderTippedAll(money(given.amount))
+                      : context.t.mCityExtrasPartsTippedAll(rider, money(given.amount)))
+                  : (rider == null || rider.isEmpty
+                      ? context.t.mCityExtrasPartsRiderTippedNet(money(given.amount), money(given.driverAmount!))
+                      : context.t.mCityExtrasPartsTippedNet(rider, money(given.amount), money(given.driverAmount!))),
               key: const ValueKey('driver-tip-given'),
               style: t.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
             ),
@@ -405,7 +410,7 @@ class _DriverTipCardState extends ConsumerState<DriverTipCard> {
             controlAffinity: ListTileControlAffinity.leading,
             value: marked,
             onChanged: (v) => _save(on: v ?? false),
-            title: const Text('Got a cash tip (for your earnings only)'),
+            title: Text(context.t.mCityExtrasPartsCashTip),
           ),
           if (marked)
             Row(children: [
@@ -415,14 +420,14 @@ class _DriverTipCardState extends ConsumerState<DriverTipCard> {
                   controller: _amount,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-                  decoration: InputDecoration(labelText: 'How much (optional)', helperText: 'Only you see this', helperStyle: TextStyle(color: muted)),
+                  decoration: InputDecoration(labelText: context.t.mCityExtrasPartsHowMuch, helperText: context.t.mCityExtrasPartsOnlyYou, helperStyle: TextStyle(color: muted)),
                 ),
               ),
               const SizedBox(width: 8),
               BusyButton.text(
                 key: const ValueKey('driver-cash-tip-save'),
                 onPressed: () => _save(on: true),
-                child: const Text('Save'),
+                child: Text(context.t.mCityExtrasPartsSave),
               ),
             ]),
         ]),

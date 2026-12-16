@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ride_chat.dart' show rideCancelledClose;
+import '../../l10n/l10n.dart';
 
 /// The bar on a cancelled trip: it drains over [duration], says how long is
 /// left, and calls [onDone] once when it runs out.
@@ -43,14 +44,14 @@ class _CancelledCountdownState extends State<CancelledCountdown> with SingleTick
             child: LinearProgressIndicator(
               value: 1 - _c.value,
               minHeight: 6,
-              semanticsLabel: '${widget.label ?? 'Closing'} in ${left}s',
+              semanticsLabel: context.t.mCancelledCountdownIn(widget.label ?? context.t.mCancelledCountdownClosing, '$left'),
               color: t.colorScheme.error,
               backgroundColor: t.colorScheme.errorContainer,
             ),
           ),
           const SizedBox(height: 6),
           Text(
-            '${widget.label ?? 'Closing'} in ${left}s',
+            context.t.mCancelledCountdownIn(widget.label ?? context.t.mCancelledCountdownClosing, '$left'),
             textAlign: TextAlign.center,
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
           ),
