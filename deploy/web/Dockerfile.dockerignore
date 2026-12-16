@@ -1,0 +1,20 @@
+# The build context of deploy/web/Dockerfile: what the web build reads.
+# .git stays: the commit names the build (scripts/ci/web_build.sh).
+.dart_tool
+.idea
+.vscode
+build
+coverage
+android
+ios
+macos
+linux
+windows
+gateway
+supabase
+docs
+test
+cloudflare
+deploy/*
+!deploy/vercel_output_config.json
+**/.DS_Store

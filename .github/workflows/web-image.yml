@@ -1,0 +1,62 @@
+name: Web image
+
+# Builds the web app's nginx image (deploy/web/Dockerfile), the one GET.host
+# builds and serves, and checks it answers like the Vercel deploy: the
+# getride.my -> www redirect, the landing and go pages, the app for deep
+# links, no-cache boot files, app-link files and the security headers
+# (scripts/ci/web_image_check.sh). On an arm64 runner, like the Mac mini
+# GET.host runs on.
+#
+# Only when something the image is made from changes; runnable by hand too.
+
+on:
+  pull_request:
+    paths:
+      - deploy/web/**
+      - deploy/vercel_output_config.json
+      - scripts/ci/web_build.sh
+      - scripts/ci/nginx_conf.ts
+      - scripts/ci/web_image_check.sh
+      - scripts/ci/map_defines.sh
+      - scripts/ci/stats_meta.sh
+      - scripts/ci/app_links.ts
+      - pubspec.yaml
+      - pubspec.lock
+      - .github/workflows/web-image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the image
+        run: |
+          # A made-up Play signing fingerprint, so the check sees an
+          # assetlinks.json served as the real one would be.
+          docker build -f deploy/web/Dockerfile -t getride-web \
+            --build-arg WEB_BUILD_ID="$GITHUB_SHA" \
+            --build-arg ANDROID_APP_LINK_SHA256=00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF \
+            .
+
+      - name: Check what it serves
+        run: |
+          docker run -d --name getride-web -p 8080:80 getride-web
+          for _ in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:8080/build.json && break
+            sleep 1
+          done
+          scripts/ci/web_image_check.sh http://127.0.0.1:8080 "$GITHUB_SHA"
+
+      - name: Server log
+        if: always()
+        run: docker logs getride-web 2>&1 | tail -100 || true

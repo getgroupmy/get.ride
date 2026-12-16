@@ -33,6 +33,13 @@ name: Deploy web
 #
 # See docs/store-release.md, "App links".
 #
+# GET.host (deploy/web/README.md): when the GETHOST_DEPLOY_URL secret is
+# set, the `gethost` job below asks the GET.host app to deploy this commit.
+# GET.host builds the image itself (deploy/web/Dockerfile) from the commit,
+# with its own build variables, so nothing is built or uploaded here. Its
+# pull request previews come from GitHub's webhook, not from this workflow.
+# Without the secret it skips with a notice; the Vercel deploy is unaffected.
+#
 # The only credential is the VERCEL_TOKEN secret. The org and project ids
 # are identifiers, not credentials, so they are written down below; a
 # secret or repository variable of the same name overrides them. Without
@@ -252,3 +259,36 @@ jobs:
           deno run --allow-read --allow-env --allow-net=api.vercel.com,api.cloudflare.com \
             --allow-write="$GITHUB_STEP_SUMMARY" \
             scripts/ci/vercel_domains.ts deploy/domains.txt
+
+  gethost:
+    runs-on: ubuntu-latest
+    # Production only: previews are GET.host's own, one per pull request.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    concurrency:
+      group: deploy-gethost-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      GETHOST_DEPLOY_URL: ${{ secrets.GETHOST_DEPLOY_URL }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Deploy on GET.host
+        run: |
+          if [ -z "$GETHOST_DEPLOY_URL" ]; then
+            echo "::notice::GETHOST_DEPLOY_URL is not set; skipping the GET.host deploy."
+            exit 0
+          fi
+          # GET.host builds exactly the commit it is given. When CI for an
+          # older merge finishes after a newer one's, deploying it would put
+          # the older code back: only the branch's newest commit is sent.
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::notice::$GITHUB_REF_NAME has moved on to $head; its own run deploys it."
+            exit 0
+          fi
+          # The URL is the application's "Deploy link" in GET.host, secret
+          # included; GitHub masks it in the log. A retry after a lost answer
+          # at worst queues the same commit twice.
+          curl -fsS --retry 3 --retry-all-errors --max-time 60 \
+            -X POST --url-query "commit=$GITHUB_SHA" "$GETHOST_DEPLOY_URL"
+          echo
+          echo "GET.host is deploying $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
