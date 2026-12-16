@@ -1,0 +1,16 @@
+{
+  "@@locale": "kn",
+  "settingsTitle": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "appearance": "ನೋಟ",
+  "themeSystem": "ಸಿಸ್ಟಂ",
+  "themeLight": "ಲೈಟ್",
+  "themeDark": "ಡಾರ್ಕ್",
+  "language": "ಭಾಷೆ",
+  "languagePhone": "ಫೋನ್‌ನ ಭಾಷೆ",
+  "languageSearch": "ಭಾಷೆಗಳನ್ನು ಹುಡುಕಿ",
+  "changePhoneNumber": "ಫೋನ್ ಸಂಖ್ಯೆ ಬದಲಿಸಿ",
+  "setSignInPin": "ಸೈನ್-ಇನ್ PIN ಹೊಂದಿಸಿ",
+  "changeSignInPin": "ಸೈನ್-ಇನ್ PIN ಬದಲಿಸಿ",
+  "deleteAccount": "ಖಾತೆ ಅಳಿಸಿ",
+  "backend": "ಸರ್ವರ್"
+}

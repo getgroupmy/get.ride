@@ -1,0 +1,16 @@
+{
+  "@@locale": "hi",
+  "settingsTitle": "सेटिंग्स",
+  "appearance": "रूप-रंग",
+  "themeSystem": "सिस्टम",
+  "themeLight": "लाइट",
+  "themeDark": "डार्क",
+  "language": "भाषा",
+  "languagePhone": "फ़ोन की भाषा",
+  "languageSearch": "भाषा खोजें",
+  "changePhoneNumber": "फ़ोन नंबर बदलें",
+  "setSignInPin": "साइन-इन PIN सेट करें",
+  "changeSignInPin": "साइन-इन PIN बदलें",
+  "deleteAccount": "खाता हटाएं",
+  "backend": "सर्वर"
+}

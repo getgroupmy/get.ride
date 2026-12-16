@@ -1,0 +1,16 @@
+{
+  "@@locale": "am",
+  "settingsTitle": "ቅንብሮች",
+  "appearance": "መልክ",
+  "themeSystem": "ሲስተም",
+  "themeLight": "ብሩህ",
+  "themeDark": "ጨለማ",
+  "language": "ቋንቋ",
+  "languagePhone": "የስልኩ ቋንቋ",
+  "languageSearch": "ቋንቋ ፈልግ",
+  "changePhoneNumber": "ስልክ ቁጥር ቀይር",
+  "setSignInPin": "የመግቢያ PIN አዘጋጅ",
+  "changeSignInPin": "የመግቢያ PIN ቀይር",
+  "deleteAccount": "መለያ ሰርዝ",
+  "backend": "አገልጋይ"
+}

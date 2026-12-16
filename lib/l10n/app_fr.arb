@@ -1,0 +1,16 @@
+{
+  "@@locale": "fr",
+  "settingsTitle": "Paramètres",
+  "appearance": "Apparence",
+  "themeSystem": "Système",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "language": "Langue",
+  "languagePhone": "Langue du téléphone",
+  "languageSearch": "Rechercher une langue",
+  "changePhoneNumber": "Changer de numéro de téléphone",
+  "setSignInPin": "Définir un code PIN de connexion",
+  "changeSignInPin": "Modifier le code PIN de connexion",
+  "deleteAccount": "Supprimer le compte",
+  "backend": "Serveur"
+}

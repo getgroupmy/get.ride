@@ -1,0 +1,16 @@
+{
+  "@@locale": "zh",
+  "settingsTitle": "设置",
+  "appearance": "外观",
+  "themeSystem": "系统",
+  "themeLight": "浅色",
+  "themeDark": "深色",
+  "language": "语言",
+  "languagePhone": "手机语言",
+  "languageSearch": "搜索语言",
+  "changePhoneNumber": "更改手机号码",
+  "setSignInPin": "设置登录 PIN",
+  "changeSignInPin": "更改登录 PIN",
+  "deleteAccount": "删除账户",
+  "backend": "服务器"
+}

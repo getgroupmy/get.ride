@@ -146,6 +146,7 @@ import 'features/settings/change_pin_screen.dart';
 import 'features/settings/delete_account_screen.dart';
 import 'features/settings/delete_account_web_screen.dart';
 import 'features/settings/passkeys_screen.dart';
+import 'features/settings/language_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/settings/show_location_screen.dart';
 import 'features/shell/app_shell.dart';
@@ -579,6 +580,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                             ),
                           ),
                           GoRoute(path: 'pin', builder: (_, _) => const ChangePinScreen()),
+                          GoRoute(path: 'language', builder: (_, _) => const LanguageScreen()),
                           GoRoute(path: 'passkeys', builder: (_, _) => const PasskeysScreen()),
                           GoRoute(path: 'delete', builder: (_, _) => const DeleteAccountScreen()),
                           GoRoute(path: 'show-location', builder: (_, _) => const ShowLocationScreen()),
@@ -1414,12 +1416,12 @@ class _GetRideAppState extends ConsumerState<GetRideApp> {
   Widget _app(AppBranding? branding, ThemeMode mode, GoRouter router, PageStyles styles, MapAppearance maps) {
     return MaterialApp.router(
       title: 'GET.ride',
-      // English or Bahasa Melayu (lib/src/l10n/l10n.dart): the user's choice,
+      // The language (lib/src/l10n/l10n.dart): the user's choice,
       // else the phone's language.
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: appSupportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
       localeListResolutionCallback: (phone, _) => resolveAppLocale(_language, phone ?? const []),
-      locale: _language == null ? null : Locale(_language!),
+      locale: appLanguageFor(_language)?.locale,
       scaffoldMessengerKey: _messenger,
       debugShowCheckedModeBanner: false,
       theme: appTheme(Brightness.light, colors: branding?.lightColors ?? const {}),

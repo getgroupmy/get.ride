@@ -1,0 +1,16 @@
+{
+  "@@locale": "ur",
+  "settingsTitle": "ترتیبات",
+  "appearance": "ظاہری شکل",
+  "themeSystem": "سسٹم",
+  "themeLight": "روشن",
+  "themeDark": "تاریک",
+  "language": "زبان",
+  "languagePhone": "فون کی زبان",
+  "languageSearch": "زبانیں تلاش کریں",
+  "changePhoneNumber": "فون نمبر تبدیل کریں",
+  "setSignInPin": "سائن ان PIN سیٹ کریں",
+  "changeSignInPin": "سائن ان PIN تبدیل کریں",
+  "deleteAccount": "اکاؤنٹ حذف کریں",
+  "backend": "سرور"
+}

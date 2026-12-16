@@ -21,7 +21,7 @@ select pg_temp.check(public.profile_language('00000000-0000-0000-0000-0000000539
 
 do $$
 begin
-  perform public.set_my_language('fr');
+  perform public.set_my_language('xx');
   raise exception 'FAILED: a language the app is not written in was kept';
 exception when others then
   if sqlerrm not like 'LANGUAGE_NOT_OFFERED%' then raise; end if;

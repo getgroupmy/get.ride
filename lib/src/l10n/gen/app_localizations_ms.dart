@@ -28,13 +28,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get language => 'Bahasa';
 
   @override
-  String get languagePhone => 'Telefon';
+  String get languagePhone => 'Bahasa telefon';
 
   @override
-  String get languageEnglish => 'English';
-
-  @override
-  String get languageMalay => 'Bahasa Melayu';
+  String get languageSearch => 'Cari bahasa';
 
   @override
   String get changePhoneNumber => 'Tukar nombor telefon';

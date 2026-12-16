@@ -1,0 +1,16 @@
+{
+  "@@locale": "ta",
+  "settingsTitle": "அமைப்புகள்",
+  "appearance": "தோற்றம்",
+  "themeSystem": "சிஸ்டம்",
+  "themeLight": "ஒளி",
+  "themeDark": "இருள்",
+  "language": "மொழி",
+  "languagePhone": "தொலைபேசியின் மொழி",
+  "languageSearch": "மொழிகளைத் தேடு",
+  "changePhoneNumber": "தொலைபேசி எண்ணை மாற்று",
+  "setSignInPin": "உள்நுழைவு PIN அமை",
+  "changeSignInPin": "உள்நுழைவு PIN மாற்று",
+  "deleteAccount": "கணக்கை நீக்கு",
+  "backend": "சர்வர்"
+}

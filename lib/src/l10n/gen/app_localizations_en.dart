@@ -28,13 +28,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
-  String get languagePhone => 'Phone';
+  String get languagePhone => 'Phone\'s language';
 
   @override
-  String get languageEnglish => 'English';
-
-  @override
-  String get languageMalay => 'Bahasa Melayu';
+  String get languageSearch => 'Search languages';
 
   @override
   String get changePhoneNumber => 'Change phone number';

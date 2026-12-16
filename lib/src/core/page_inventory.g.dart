@@ -495,6 +495,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('route:/account/settings/app-icon', SurfaceKind.page, 'App icon', 'lib/src/app.dart', path: '/account/settings/app-icon'),
   SurfaceEntry('route:/account/settings/blocked-drivers', SurfaceKind.page, 'Blocked drivers', 'lib/src/app.dart', path: '/account/settings/blocked-drivers'),
   SurfaceEntry('route:/account/settings/delete', SurfaceKind.page, 'Delete account', 'lib/src/app.dart', path: '/account/settings/delete'),
+  SurfaceEntry('route:/account/settings/language', SurfaceKind.page, 'Language', 'lib/src/app.dart', path: '/account/settings/language'),
   SurfaceEntry('route:/account/settings/passkeys', SurfaceKind.page, 'Passkeys', 'lib/src/app.dart', path: '/account/settings/passkeys'),
   SurfaceEntry('route:/account/settings/phone', SurfaceKind.page, 'Change phone', 'lib/src/app.dart', path: '/account/settings/phone'),
   SurfaceEntry('route:/account/settings/pin', SurfaceKind.page, 'Change pin', 'lib/src/app.dart', path: '/account/settings/pin'),

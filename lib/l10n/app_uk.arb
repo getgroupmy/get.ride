@@ -1,0 +1,16 @@
+{
+  "@@locale": "uk",
+  "settingsTitle": "Налаштування",
+  "appearance": "Вигляд",
+  "themeSystem": "Системна",
+  "themeLight": "Світла",
+  "themeDark": "Темна",
+  "language": "Мова",
+  "languagePhone": "Мова телефона",
+  "languageSearch": "Пошук мови",
+  "changePhoneNumber": "Змінити номер телефону",
+  "setSignInPin": "Установити PIN для входу",
+  "changeSignInPin": "Змінити PIN для входу",
+  "deleteAccount": "Видалити акаунт",
+  "backend": "Сервер"
+}

@@ -1,0 +1,16 @@
+{
+  "@@locale": "bn",
+  "settingsTitle": "সেটিংস",
+  "appearance": "চেহারা",
+  "themeSystem": "সিস্টেম",
+  "themeLight": "লাইট",
+  "themeDark": "ডার্ক",
+  "language": "ভাষা",
+  "languagePhone": "ফোনের ভাষা",
+  "languageSearch": "ভাষা খুঁজুন",
+  "changePhoneNumber": "ফোন নম্বর পরিবর্তন করুন",
+  "setSignInPin": "সাইন-ইন PIN সেট করুন",
+  "changeSignInPin": "সাইন-ইন PIN পরিবর্তন করুন",
+  "deleteAccount": "অ্যাকাউন্ট মুছুন",
+  "backend": "সার্ভার"
+}
