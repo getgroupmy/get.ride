@@ -36,6 +36,7 @@ import 'security/sign_in_security_card.dart';
 import '../../data/live_tables.dart';
 import '../../widgets/page_style_host.dart';
 import '../../core/date_order.dart' show formatStoredDateForUser;
+import '../widgets/vehicle_markers.dart' show vehicleMarkers;
 
 /// How many users the list has loaded and what it searches the server for
 /// (PERF-55: a page at a time), by page size ([adminPeoplePageSizeFor]: 50
@@ -64,6 +65,13 @@ final adminVehiclesProvider = FutureProvider.autoDispose((ref) {
   return ref.watch(adminRepositoryProvider).vehicles();
 });
 
+/// Each vehicle's required-permit shield (0536), by vehicle id.
+final adminVehiclePermitShieldsProvider = FutureProvider.autoDispose((ref) {
+  ref.watchAdminLive('vehicle');
+  ref.watchAdminLive('vehicle_documents');
+  return ref.watch(adminRepositoryProvider).vehiclePermitShields();
+});
+
 /// Opens the phone's dialer for a list card's call button (overridden in tests).
 final adminDialerProvider = Provider<Future<bool> Function(Uri)>((ref) => launchUrl);
 
@@ -86,6 +94,7 @@ class _RecordCard extends ConsumerWidget {
     required this.canEdit,
     required this.onAction,
     this.approveBlocked,
+    this.marker,
   });
 
   final String id;
@@ -100,6 +109,9 @@ class _RecordCard extends ConsumerWidget {
   /// Why Approve can't be pressed (shown as its tooltip), or null when it
   /// can: a user with no ID on record.
   final String? approveBlocked;
+
+  /// Shown before the status (a vehicle's permit shield).
+  final Widget? marker;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -173,6 +185,7 @@ class _RecordCard extends ConsumerWidget {
             ? null
             : Row(mainAxisSize: MainAxisSize.min, children: [
                 ?callButton,
+                if (marker != null) ...[marker!, const SizedBox(width: 4)],
                 StatusChip(status),
                 if (wide)
                   for (final a in actions) ...[const SizedBox(width: 8), actionButton(a)],
@@ -183,6 +196,7 @@ class _RecordCard extends ConsumerWidget {
           key: ValueKey('record-meta-$id'),
           padding: const EdgeInsets.only(left: 72, right: 16),
           child: Row(children: [
+            if (marker != null) ...[marker!, const SizedBox(width: 4)],
             StatusChip(status),
             const Spacer(),
             ?callButton,
@@ -818,6 +832,9 @@ class AdminPartnersScreen extends ConsumerWidget {
     final flags = vehicles ? const <String, List<String>>{} : (ref.watch(adminRatingFlagsProvider).value ?? const {});
     // Trip reports and blocks (0311).
     final safety = vehicles ? const <String, DriverSafetyFlag>{} : (ref.watch(adminDriverSafetyFlagsProvider).value ?? const {});
+    final shields = vehicles
+        ? (ref.watch(adminVehiclePermitShieldsProvider).value ?? const <String, Map<String, dynamic>>{})
+        : const <String, Map<String, dynamic>>{};
     return _RecordList(
         title: vehicles ? 'Vehicles' : 'Partners',
         module: _module,
@@ -857,6 +874,7 @@ class AdminPartnersScreen extends ConsumerWidget {
           phone: vehicles ? p['owner_phone'] : p['phone'],
           canEdit: canEdit,
           onAction: (a) => _quick(context, ref, p, a),
+          marker: vehicles ? vehicleMarkers(p, shields['${p['id']}']) : null,
         ),
       );
   }

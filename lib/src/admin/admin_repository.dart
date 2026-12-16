@@ -204,6 +204,22 @@ class AdminRepository {
   Future<List<Map<String, dynamic>>> vehicles() async =>
       List<Map<String, dynamic>>.from(await _db.from('vehicle').select().order('joined_at', ascending: false));
 
+  /// Each vehicle's required-permit shield (0536): vehicle id -> { state:
+  /// ok / temp / nil, permit, pending, valid_until, exempt_until }. Empty
+  /// when it can't be read (the cards then show no shield).
+  Future<Map<String, Map<String, dynamic>>> vehiclePermitShields() async {
+    try {
+      final res = await _db.rpc('vehicle_permit_shields');
+      if (res is! Map) return const {};
+      return {
+        for (final e in res.entries)
+          if (e.value is Map) '${e.key}': Map<String, dynamic>.from(e.value as Map),
+      };
+    } catch (_) {
+      return const {};
+    }
+  }
+
   Future<void> updateVehicle(String id, Map<String, dynamic> patch) =>
       _updateOne('vehicle', id, {...patch, 'updated_at': _now});
 
