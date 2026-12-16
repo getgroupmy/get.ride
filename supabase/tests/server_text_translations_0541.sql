@@ -77,9 +77,12 @@ insert into public.server_text_translations (en, lang, text)
 values ('Your GET.ride code is {code}. Do not share it.', 'ms', 'Kod GET.ride anda ialah {code}. Jangan kongsi.')
 on conflict do nothing;
 update public.sms_settings set message_template = 'Your GET.ride code is {code}. Do not share it.' where id = 1;
-select public.send_sms_hook(jsonb_build_object(
+-- Test numbers, as 0292's test: past the sign-up rules and limits.
+insert into public.otp_safe_numbers (phone, note) values ('+60123400541', 'test 0541'), ('+60123400542', 'test 0541')
+on conflict do nothing;
+select pg_temp.check(public.send_sms_hook(jsonb_build_object(
   'user', jsonb_build_object('phone', '+60123400541', 'user_metadata', jsonb_build_object('language', 'ms')),
-  'sms', jsonb_build_object('otp', '123456')));
+  'sms', jsonb_build_object('otp', '123456'))) = '{}'::jsonb, 'the code was sent');
 select pg_temp.check(pg_temp.sent('+60123400541')
   = (select replace(text, '{code}', '123456') from public.server_text_translations
       where en = 'Your GET.ride code is {code}. Do not share it.' and lang = 'ms'),
