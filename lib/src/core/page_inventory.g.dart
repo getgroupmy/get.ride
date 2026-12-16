@@ -387,6 +387,7 @@ const pageInventory = <SurfaceEntry>[
   SurfaceEntry('modal:vehicle-permits.reminder-days', SurfaceKind.modal, 'Vehicle permits · Reminder days', 'lib/src/admin/screens/people/vehicle_permits_screen.dart'),
   SurfaceEntry('modal:vehicle-permits.upload', SurfaceKind.modal, 'Vehicle permits · Upload', 'lib/src/admin/screens/people/permit_type_editor.dart'),
   SurfaceEntry('modal:vehicle-picker.hand-back', SurfaceKind.modal, 'Vehicle picker · Hand back', 'lib/src/features/partner/vehicle_picker.dart'),
+  SurfaceEntry('modal:vehicle.colour-tones', SurfaceKind.modal, 'Vehicle · Colour tones', 'lib/src/widgets/vehicle_colour_field.dart'),
   SurfaceEntry('modal:vehicle.confirm-vehicle-approvable', SurfaceKind.modal, 'Vehicle · Confirm vehicle approvable', 'lib/src/admin/screens/people/vehicle_screens.dart'),
   SurfaceEntry('modal:vehicles.remove-draft', SurfaceKind.modal, 'Vehicles · Remove draft', 'lib/src/features/partner/vehicle_screens.dart'),
   SurfaceEntry('modal:vehicles.remove-service', SurfaceKind.modal, 'Vehicles · Remove service', 'lib/src/features/partner/vehicle_screens.dart'),

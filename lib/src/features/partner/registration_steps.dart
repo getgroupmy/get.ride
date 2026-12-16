@@ -10,6 +10,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/vehicle_colours.dart' show vehicleColourCanonical;
+import '../../widgets/vehicle_colour_field.dart';
 
 import '../../admin/screens/meterapp/pick_image.dart' show PickedImage;
 import '../../admin/screens/people/doc_pdf.dart';
@@ -1255,7 +1257,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
       put(_make, r.make);
       put(_model, r.model);
       put(_year, r.year ?? r.registrationDate?.year);
-      put(_colour, r.colour);
+      put(_colour, vehicleColourCanonical(r.colour));
       put(_engine, r.engineNo);
       put(_chassis, r.chassisNo);
       put(_registered, r.registrationDate == null ? null : isoDate(r.registrationDate!));
@@ -1340,7 +1342,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
         'make': _make.text.trim().toUpperCase(),
         'model': _model.text.trim().toUpperCase(),
         'year': _year.text.trim(),
-        'color': _colour.text.trim().toUpperCase(),
+        'color': _colour.text.trim(),
         'engine_number': _engine.text.trim().isEmpty ? null : _engine.text.trim().toUpperCase(),
         'vin': _chassis.text.trim().isEmpty ? null : _chassis.text.trim().toUpperCase(),
         'registration_date': _registered.text.trim(),
@@ -1514,7 +1516,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
             }),
           ),
           RegField(controller: _year, label: 'Year made', enabled: !busy, keyboard: TextInputType.number),
-          RegField(controller: _colour, label: 'Colour', enabled: !busy),
+          VehicleColourField(controller: _colour, enabled: !busy),
           RegField(controller: _engine, label: 'Engine number', enabled: !busy),
           RegField(controller: _chassis, label: 'Chassis number', enabled: !busy),
           DateBoxesField(
@@ -1578,7 +1580,7 @@ class _VehicleRegistrationStepState extends ConsumerState<VehicleRegistrationSte
               'make' => RegField(controller: _make, label: 'Make', enabled: !busy),
               'model' => RegField(controller: _model, label: 'Model', enabled: !busy),
               'year' => RegField(controller: _year, label: 'Year made', enabled: !busy, keyboard: TextInputType.number),
-              'colour' => RegField(controller: _colour, label: 'Colour', enabled: !busy),
+              'colour' => VehicleColourField(controller: _colour, enabled: !busy),
               'registered' => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: DateBoxesField(
